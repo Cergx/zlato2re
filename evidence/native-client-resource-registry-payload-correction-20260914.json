@@ -1,0 +1,18 @@
+{
+  "date": "2026-09-14",
+  "subject": "Correction: node+0x04 writer and 0x1201A70C classification",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "correction": "0x1201A70C is not the resource-registry node payload writer. It operates on registry/object fields +0x18 and +0x1C as a sorted interval/entry collection and has no store to [node+0x04].",
+  "actual_writer": {
+    "routine": "0x12004384",
+    "node_payload_store": "At 0x1200440E, newly allocated node+0x04 receives the second insertion argument. At 0x12004483, an existing node+0x04 is replaced with the second insertion argument.",
+    "node_key_store": "The key is duplicated into the newly allocated node+0x00 at 0x12004445-0x1200445F.",
+    "node_next_store": "The previous bucket head is stored at node+0x08 at 0x12004414."
+  },
+  "callers": {
+    "font_candidate": "0x1203032B is a direct caller immediately after CreateFontA payload construction and passes the created object as the insertion payload.",
+    "other_static_callers": ["0x12034B2E", "0x12036F9D", "0x1203FB75", "0x1203FB84", "0x12042B71", "0x12043FCE-0x120441B8", "0x120B8E1E", "0x120BF06F", "0x120BF0C6", "0x120CC08A"],
+    "debug_info": "The debug_info lookup path calls 0x1201A548 through 0x1200454C; no direct debug_info-specific call to 0x12004384 was established in this pass."
+  },
+  "conclusion": "node+0x04 is an insertion payload field, but its semantic identity must be determined per caller. The CreateFontA path proves a font payload for its own insertion; it does not by itself prove that the debug_info lookup returns that payload."
+}

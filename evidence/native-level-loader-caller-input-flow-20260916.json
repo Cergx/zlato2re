@@ -1,0 +1,33 @@
+{
+  "date": "20260916",
+  "step": "bounded input-flow inspection for proven level-loader caller",
+  "scope": "Inspect GoldenLand.exe 0x004103F0..0x004104B0 around 0x0041044D to identify the value passed to vtable 0x484A00 +0x7C.",
+  "provenance": [
+    "evidence/native-level-loader-caller-41044d-disassembly-20260916.txt",
+    "evidence/native-level-loader-slot7c-callsite-census-20260916.json",
+    "evidence/native-level-loader-door-dispatch-20260915.json"
+  ],
+  "classification": {
+    "PROVEN": [
+      "At 0x00410432 the caller invokes 0x00412F40 with ECX=EBX; the returned pointer is used as a byte/string pointer at 0x00410437.",
+      "The caller branches away when the returned first byte is zero at 0x0041043B..0x0041043D.",
+      "It reads transition/state count [0x00469BC8]+0x8C at 0x0041043D..0x00410449 and only enters the loader call when that count is zero.",
+      "At 0x0041044D..0x00410456 it loads level object [0x00469D64], pushes the returned pointer, and dispatches vtable slot +0x7C; existing vtable provenance resolves this to 0x00426490.",
+      "After the loader call, the same caller dispatches selector 0x127 through [0x0046C368] vtable +0x30, forwards the result through [0x0046D858] vtable +0x10, calls callback [0x0046D88C], then repeats with selector 0x129.",
+      "The inspected caller does not directly reference BLK_DOOR or Client.dll EF_DOOR registration; BLK_DOOR parsing remains inside 0x00426490."
+    ],
+    "INFERRED": [
+      "The value returned by 0x00412F40 is a pointer to a byte sequence whose first byte is tested for zero before the level-loader call; its string/name/path semantics are unresolved.",
+      "The zero-count guard is consistent with an initial level/resource load rather than a repeated transition refresh, but runtime invocation is not proven."
+    ],
+    "OPEN": [
+      "Exact contract and source field for 0x00412F40's returned pointer.",
+      "The runtime string/value passed at 0x00410453 for the target level.",
+      "Whether the subsequent selector 0x127/0x129 service calls consume parsed BLK_DOOR records or unrelated transition state.",
+      "The later engine-side conversion from native level records to Client descriptors."
+    ],
+    "CONTRADICTED": []
+  },
+  "decision": "The level-loader caller input is now bounded to 0x00412F40 -> non-empty returned pointer -> guarded call 0x00410456. Do not infer the concrete level name or Client descriptor conversion without resolving 0x00412F40 or capturing the runtime argument.",
+  "next_preferred_step": "Bound 0x00412F40's return-value source and contract, or capture the runtime argument at 0x00410453 during the target level load."
+}

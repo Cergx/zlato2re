@@ -1,0 +1,35 @@
+{
+  "binary": "E:/Games/zlato22/Client.dll",
+  "helper": "0x120215B4",
+  "facts": {
+    "creator_delegation": "The helper forwards a resource identifier and creator arguments to 0x12015C04. It returns -1 when the creator returns nonzero.",
+    "koleso_callsite": {
+      "caller": "0x120BB0BE",
+      "resource": "engineres\\globalmap\\interface\\koleso_gm",
+      "visible_parameters": ["0x3F", "0x46", "1", "0"],
+      "interpretation": "The helper later uses the 0x3F argument as the frame-height divisor and the 0x46 argument as the frame width stored in each frame record."
+    },
+    "frame_math": {
+      "object_width": "object +0xB4",
+      "object_height": "object +0xB8",
+      "frame_count": "object +0xB8 divided by the requested frame-height argument",
+      "frame_records": "Each frame record receives x=0, y=index*frame_height, width=object +0xB4, height=frame_height; the records are written at helper object +0x28 with 0x10-byte stride.",
+      "guard": "The computed frame count must not exceed 0x80; nonpositive requested dimensions select a fallback path."
+    },
+    "real_asset_geometry": {
+      "file": "build/native-stage/engineres/globalmap/interface/koleso_gm.bmp",
+      "bmp_size_bytes": 327672,
+      "width": 70,
+      "height": 4536,
+      "planes": 1,
+      "bits_per_pixel": 8,
+      "compression": 0,
+      "derived_frames": "4536 / 63 = 72 frames of 70x63"
+    },
+    "comparison": "This is not a second BMP decoder: 0x120215B4 delegates loading to 0x12015C04 and adds sprite-sheet frame slicing. The separate helper explains why koleso_gm is routed through 0x120215B4 rather than directly through the global-map creator callsites."
+  },
+  "boundaries": [
+    "The frame-count and frame-record interpretation is directly supported by the helper's integer division and stores; animation timing or frame selection is outside this step.",
+    "The BMP dimensions are read from the extracted file header; packed-only overlays were not searched beyond the native-stage tree."
+  ]
+}

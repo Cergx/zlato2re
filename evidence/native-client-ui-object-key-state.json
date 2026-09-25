@@ -1,0 +1,11 @@
+{
+  "schema":"zlato2re.native-client-ui-object-key-state.v2",
+  "binary":"E:\\Games\\zlato22\\Client.dll",
+  "ui_object_handler":"0x1203f374",
+  "caller_chain":{"wndproc":"0x120c99d8","message_case":"0x102 WM_CHAR-like branch","callsites":["0x120c9ad7","0x120c9aea","0x120c9afb"]},
+  "structure":{"object+0x90":"child UI object","child+0xd0":"text buffer","child+0xcc":"bounded cursor/length index","child+0x34":"changed/dirty state"},
+  "observed":"The handler consumes message-derived value from the WndProc stack frame, handles values 0x23, 0x24, 0x25, 0x27, 0x2e, and 0x0d, forwards selected values through child vtable +0x20/+0x24/+0x28 and helpers 0x12047ccc/0x1203f6c8, updates child+0xcc, compares generated text, and sets child+0x34 when changed.",
+  "mouse_separation":"No mouse classification assigned. WndProc mouse cases 0x203/0x206/0x209 separately call UI object vtable +0x08 at 0x120c9a7e.",
+  "classification":"WM_CHAR/UI text-state candidate; not mouse mechanics",
+  "runtime_status":"static only"
+}

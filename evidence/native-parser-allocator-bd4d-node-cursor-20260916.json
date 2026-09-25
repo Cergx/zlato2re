@@ -1,0 +1,33 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded BD4D success cursor update recovery",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74549-74559",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74481-74518",
+    "evidence/native-parser-allocator-bf55-final-eax-formation-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "On BF55 success, 0x0043BE18 stores the current allocator node pointer ESI into global 0x0044AE50.",
+      "The same success path subtracts the requested quantity EBX from the candidate record first field at [EDI].",
+      "It then stores the candidate record pointer EDI into the current node's +0x08 field at 0x0043BE20.",
+      "BD4D proceeds to its own 0x0043BF50 epilogue after these updates; the destination EAX retained from BF55 is not replaced by the node+8 store.",
+      "After node+0x2018, 0x0043BDC3 sets EDI=node+0x18 and saves prior node+0x08 as boundary; it scans while EDI is below that boundary, then 0x0043BE09 follows the node link."
+    ],
+    "INFERRED":[
+      "The node+0x08 value is a success-cached record pointer; whether it can become stale or how invalidation is handled is not established by this range.",
+      "Subtracting requested from the record first field tracks remaining candidate capacity after successful placement.",
+      "global 0x44AE50 caches the allocator node containing the last successful record and is reused as the current scan node."
+    ],
+    "OPEN":[
+      "Whether code outside BD4D uses node+0x08 and how stale records are invalidated before the next BD4D call.",
+      "Exact unit of the first-field subtraction.",
+      "Whether BF55's stream coordinate and the cached record pointer can be algebraically related to the returned destination."
+    ],
+    "CONTRADICTED":[
+      "The claim that node+0x08 stores BF55's destination EAX; it stores the candidate record pointer EDI.",
+      "The claim that node+0x08 is the generic traversal cursor used for every scan iteration."
+    ]
+  },
+  "decision":"Model BD4D as a circular current-node scan: first segment starts at cached node+0x08 and runs to node+0x2018; second segment resets EDI to fixed node+0x18 and scans up to the saved cached-record boundary. Only after both segments are exhausted does BD4D follow the node link."
+}

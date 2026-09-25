@@ -1,0 +1,9 @@
+{
+  "schema":"zlato2.native-temple-guardian-observed-answer.v1",
+  "runtime":{"pid":20020,"dialogue_phrase_id":5209,"dialogue_phrase":"Видать, скоро будет дождь...","visible_option_id":568,"visible_option":"*уйти*","post_click":"dialogue closed; normal HUD"},
+  "phrase_source":"build/native-stage/sdb/dialogs/dialogsphrases.sdb",
+  "age_branch":{"condition":"LastAnswer == 568","record":269,"assignment_record":275,"target":"L1_Temple_guard_povtor","value":1.0},
+  "mapping_basis":"dialogsphrases.sdb maps numeric ID 568 to *уйти*; AGE graph maps LastAnswer 568 to assignment value 1.0",
+  "conclusion":"The observed guardian option is now tied to LastAnswer=568 and statically proven to assign L1_Temple_guard_povtor=1.0 when its branch executes. The post-click frame proves dialogue closure, but does not independently prove the assignment executed or that any door consumer reads the variable.",
+  "door_scope":"No text-readable L1_3 scene/door script consumes L1_Temple_guard_povtor; transition linkage remains unproven."
+}

@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded parser vtable neighborhood decode",
+  "provenance":["evidence/native-level-parser-object-init-40f1a8-address-map-corrected-20260916.json","evidence/native-level-parser-object-init-40f1a8-vtable-neighborhood-20260916.json"],
+  "classification":{
+    "PROVEN":["The data table at VA 0x004813C8 contains consecutive code pointers: +0x00=0x0040F1A8, +0x04=0x0040F238, +0x08=0x0040F43C, +0x0C=0x0040FB88, +0x10=0x0040FC2C, +0x14=0x00411E84.","The table is therefore a vtable-like dispatch table, not an isolated data constant.","Initializer 0x0040F1A8 and parser routine 0x0040F238 are adjacent entries in the same dispatch table; parser object EDI can be mapped to this class family, although a concrete object instance pointer is not present in this static table dump."],
+    "INFERRED":["0x004813C8 is the primary vtable for the parser object family; 0x0040F1A8 is its first method and 0x0040F238 its next method."],
+    "OPEN":["Which allocation site installs vtable 0x004813C8 into the exact EDI instance.","Whether +0x11C stream metadata is initialized by a base/subobject constructor invoked before vtable installation."],
+    "CONTRADICTED":["The hypothesis that 0x004813C8 is an unrelated table with only one function reference."]
+  },
+  "decision":"Promote 0x004813C8 to proven parser-class vtable candidate and connect 0x0040F1A8/0x0040F238 as same-vtable methods.",
+  "next_preferred_step":"Find writes of vtable pointer 0x004813C8 and recover the exact allocation/constructor site for parser EDI."
+}

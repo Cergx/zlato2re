@@ -1,0 +1,80 @@
+{
+  "schema": "zlato2.native-main-menu-cp1251.v2",
+  "source": "build/native-stage/scripts/ui/main_menu.scr",
+  "encoding": "cp1251",
+  "objects": [
+    {
+      "id": 1,
+      "label": "\u0418\u0433\u0440\u0430\u0442\u044c",
+      "type": "GUI_SIMPLE_BUTTON",
+      "left": 652,
+      "top": 113,
+      "width": 227,
+      "height": 64,
+      "sound": "sounds\\ui\\inventory\\select"
+    },
+    {
+      "id": 2,
+      "label": "\u0417\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044c",
+      "type": "GUI_SIMPLE_BUTTON",
+      "left": 652,
+      "top": 203,
+      "width": 227,
+      "height": 64,
+      "sound": "sounds\\ui\\inventory\\select"
+    },
+    {
+      "id": 3,
+      "label": "\u0421\u0435\u0442\u0435\u0432\u0430\u044f \u0438\u0433\u0440\u0430",
+      "type": "GUI_SIMPLE_BUTTON",
+      "left": 652,
+      "top": 293,
+      "width": 227,
+      "height": 64,
+      "sound": "sounds\\ui\\inventory\\select"
+    },
+    {
+      "id": 4,
+      "label": "\u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438",
+      "type": "GUI_SIMPLE_BUTTON",
+      "left": 652,
+      "top": 382,
+      "width": 227,
+      "height": 64,
+      "sound": "sounds\\ui\\inventory\\select"
+    },
+    {
+      "id": 5,
+      "label": "\u041e\u0431 \u0430\u0432\u0442\u043e\u0440\u0430\u0445",
+      "type": "GUI_SIMPLE_BUTTON",
+      "left": 652,
+      "top": 472,
+      "width": 227,
+      "height": 64,
+      "sound": "sounds\\ui\\inventory\\select"
+    },
+    {
+      "id": 6,
+      "label": "\u0412\u044b\u0445\u043e\u0434",
+      "type": "GUI_SIMPLE_BUTTON",
+      "left": 652,
+      "top": 619,
+      "width": 227,
+      "height": 64,
+      "sound": "sounds\\ui\\inventory\\select"
+    }
+  ],
+  "callback_mapping": {
+    "status": "OPEN",
+    "proven": "GUI_SIMPLE_BUTTON records and PLAY_ON_CLICK sound",
+    "not_proven": "object ID to native callback/consumer mapping"
+  },
+  "runtime_separation": {
+    "current_verified_pid": 9336,
+    "current_verified_hwnd": "0x0807CE",
+    "legacy_directinput_pid": 20468,
+    "policy": "legacy PID excluded from current runtime claims"
+  },
+  "source_encoding": "cp1251",
+  "evidence_encoding": "utf-8"
+}

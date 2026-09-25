@@ -1,0 +1,25 @@
+{
+  "container_vtable": "0x0047FCE0 at [this]",
+  "container_proof": "0x0040C1DF: mov [this],0x0047FCE0",
+  "owned_com_objects": {
+    "F88": "DirectInput root object; created by DirectInputCreateEx",
+    "F8C": "GUID_SysMouse DirectInput device",
+    "F90": "GUID_SysKeyboard DirectInput device"
+  },
+  "important_separation": "F88/F8C/F90 each carry runtime COM vtables; their method offsets are not the container slots at 0x47FCE0.",
+  "teardown_order": [
+    "F8C: COM vtable+0x20 then +0x08; clear",
+    "F90: COM vtable+0x20 then +0x08; clear",
+    "F88: COM vtable+0x08; clear",
+    "F08: final conditional callback"
+  ],
+  "container_slots": {
+    "0x08": "0x0040A518 message adapter",
+    "0x18": "0x0040A630 active-binding predicate",
+    "0x1C": "0x0040C3B4 cursor-X getter",
+    "0x20": "0x0040C3AC cursor-Y getter",
+    "0x70": "0x0040A67C state poll/reconciliation",
+    "0x74": "0x0040AD04 repeat-state update"
+  },
+  "timestamp_utc": "2026-09-13T11:00:00Z"
+}

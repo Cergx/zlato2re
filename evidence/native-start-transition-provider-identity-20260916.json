@@ -1,0 +1,34 @@
+{
+  "date": "20260916",
+  "step": "bounded start-transition receiver identity correction",
+  "scope": "Reconcile the start/load callback receiver [0x0046D830] with existing Server API provenance before treating its vtable +0x04 path as a level-loader candidate.",
+  "method": "Cross-check existing bounded executable and Server.dll provenance only; no new disassembly extraction, no manifest change, no runtime attach.",
+  "provenance": [
+    "evidence/native-start-load-area-callbacks.json",
+    "evidence/native-selected-load-vtable-callsites.json",
+    "evidence/native-lvl-binary-blocks.json (native_provider_server_api_provenance_20260914)",
+    "evidence/native-server-sync-dispatcher-41856c.json",
+    "evidence/native-start-to-blk-door-boundary-join-20260916.json"
+  ],
+  "classification": {
+    "PROVEN": [
+      "Start/load callbacks call [0x0046D830]->vtable +0x04 with no stack argument before invoking transition helper 0x00418600.",
+      "Server GetServerAPI provenance constructs the provider object through Server.dll 0x1405CD78, installs vtable 0x14092EA0, and stores the object pointer in GoldenLand global 0x0046D830.",
+      "The same global [0x0046D830] is consumed by transition-side Server provider calls, including vtable slots +0x2C and +0xDC in the post-transition record-table path.",
+      "Therefore the [0x0046D830]->vtable +0x04 call is a Server-provider operation, not evidence of the GoldenLand level-loader vtable 0x484A00 +0x7C or Client EF_DOOR registration."
+    ],
+    "INFERRED": [
+      "The prior candidate edge from the [0x46D830] +0x04 start/load call to BLK_DOOR level-loader dispatch is a receiver-identity false lead."
+    ],
+    "OPEN": [
+      "Exact semantic contract of Server provider vtable +0x04 at the start/load callsites.",
+      "The actual caller path for GoldenLand level-loader vtable 0x484A00 +0x7C.",
+      "The engine-side object and callsite that submits descriptors to Client vtable 0x121332A0 +0x50."
+    ],
+    "CONTRADICTED": [
+      "The hypothesis that [0x0046D830]->vtable +0x04 is a proven level-loader receiver is contradicted by the Server-provider vptr provenance."
+    ]
+  },
+  "decision": "Remove [0x0046D830] vtable +0x04 from the level-loader candidate set. Keep BLK_DOOR -> Client registration and intermediate-record writer paths OPEN; do not add a manifest range.",
+  "next_preferred_step": "Bound the actual caller of GoldenLand level-loader vtable 0x484A00 +0x7C, or obtain module-validated runtime identity at Client vtable 0x121332A0 +0x50."
+}

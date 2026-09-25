@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded exact body of parser method 0x004111D4",
+  "provenance":["evidence/native-parser-method-4111d4-disassembly-20260916.txt","evidence/native-parser-global-454a48-consumer-contract-20260916.json"],
+  "classification":{
+    "PROVEN":["0x004111D4 is a __thiscall-like method: ECX is retained as EBP and the stack argument at [ESP+0x10] is consumed by ret 4.","The method first gates on [0x00469BC8]+0x8C and [0x00469A08]+0x7144; if both are nonzero it calls 0x0041856C with constant 0x00481814 and then virtual slot +0xE8 of [0x0046D858].","It always calls 0x0040FD90 with ECX=this before comparing the argument against constant data at 0x00481708.","On argument mismatch, it calls 0x00413B88(2), copies the NUL-terminated argument into this+0x2144, writes 0xC61C3C00 to this+0x2248, and writes 2 to this+0x2134.","On argument match, it calls 0x00418600 with ECX=[0x00469A08] and argument 0, then follows the same copy/state-write path.","The method therefore changes parser object state at +0x2144, +0x2248, and +0x2134 based on a string comparison."],
+    "INFERRED":["The argument is likely a level/config identifier string; 0x00481708 is the special/default identifier used to select the 0x00418600 path.","0x0040FD90 is a parser-object preparation/reset method because it is called with ECX=this before the string decision."],
+    "OPEN":["Decoded textual values at 0x00481708 and 0x00481814.","Semantic meaning of state +0x2144, +0x2248, +0x2134 and callees 0x00413B88/0x00418600.","Whether 0xC61C3C00 is a sentinel float or encoded state constant."],
+    "CONTRADICTED":["The hypothesis that 0x004111D4 only forwards strings without mutating parser state."]
+  },
+  "decision":"Promote 0x004111D4 as a proven string-dispatch/state-transition method on parser singleton 0x00454A48.",
+  "next_preferred_step":"Decode UTF-16/ASCII strings at 0x00481708 and 0x00481814, then inspect 0x0040FD90 or 0x00418600 for the selected transition."
+}

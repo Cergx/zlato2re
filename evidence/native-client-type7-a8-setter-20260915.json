@@ -1,0 +1,10 @@
+{
+  "schema":"zlato2.native-client-type7-a8-setter.v1",
+  "module":"G:/goldenLand2/game/Client.dll",
+  "setter":"0x12047C1C",
+  "disassembly":"mov eax,[esp+4]; mov [ecx+0xA8],eax; ret 4",
+  "meaning":"This routine directly assigns the receiver +0xA8 field from its stack argument. It is a generic setter; the inspected bytes do not prove that the receiver is the type-7 object.",
+  "nearby_setters":{"0x12047C2C":"+0xA4","0x12047C3C":"+0x9C","0x12047C4C":"+0x98"},
+  "runtime_implication":"The 0x53 branch value can be supplied dynamically through this setter or an indirect call path; absence of a direct relative E8 caller in the raw scan is not proof of absence of callers.",
+  "source":"llvm-objdump -D -Mintel Client.dll range 0x12047BF0..0x12047C60"
+}

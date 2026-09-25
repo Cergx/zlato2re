@@ -1,0 +1,7 @@
+{
+  "schema":"zlato2.native-door-bridge-runtime-dialogue-complete.v1",
+  "run":{"pid":20020,"mode":"attach-only, existing process, paired targets","targets":["0x140312C0","0x120C6130"],"input":"two dialogue choices advanced; no launcher"},
+  "result":{"both_armed_and_verified":true,"hits":[],"exception_counts":{"0x80000003":1},"scene":"same indoor gameplay scene; dialogue closed"},
+  "frame":"evidence/native-runtime-dialogue-finished-20260915.png",
+  "conclusion":"Closing the observed dialogue did not trigger either Server dispatcher or Client EF_DOOR registration. This remains scoped to the current already-loaded scene; no level transition occurred and no bridge correlation is inferred."
+}

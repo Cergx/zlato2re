@@ -1,0 +1,35 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded mode-3 allocator initializer recovery",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73265-73281",
+    "evidence/native-parser-heap-handle-init-43aeb1-20260916.json",
+    "evidence/native-parser-aux-cleanup-iat-44316c-heapalloc-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "IAT slot 0x0044316C is KERNEL32!HeapAlloc, as established by the independent IAT mapping evidence.",
+      "0x0043AF0E passes the private heap handle at 0x0047DD04, flags 0, and size 0x140 to IAT call 0x0044316C, matching HeapAlloc(handle,0,0x140) argument order.",
+      "The returned block is first stored at 0x0047DCFC; a zero return exits immediately at 0x0043AF2A with no success-field initialization.",
+      "On success, 0x0043AF2F clears 0x0047DCF4 and 0x0047DCF8, then 0x0043AF3F copies the returned block pointer from EAX into 0x0047DCF0.",
+      "On success the routine stores its caller argument at 0x0047DD00, sets 0x0047DCE8 to 0x10, and returns one.",
+      "The mode-3 branch pushes literal 0x3F8 before entering 0x0043AF0E, so the observed initializer input stored at 0x0047DD00 is 0x3F8.",
+      "This routine is entered from the mode-3 initialization branch after HeapCreate and mode selection."
+    ],
+    "INFERRED":[
+      "Mode 3 initializes a private-heap-backed allocator state object of 0x140 bytes before later allocation operations.",
+      "0x0047DCFC is the immediate HeapAlloc result/temporary publication slot, while 0x0047DCF0 is the success-state pointer consumed by later mode-3 helpers.",
+      "0x0047DD00 is an initializer input/parameter slot; its observed value on this path is 0x3F8."
+    ],
+    "OPEN":[
+      "Meaning of the state fields at 0x0047DCE8..0x0047DD00 beyond the observed values.",
+      "Mode-2 initializer and whether it shares this state layout."
+    ],
+    "CONTRADICTED":[
+      "The hypothesis that mode 3 only stores a selector integer without allocating backend state.",
+      "The previous claim that the HeapAlloc result is written directly to 0x0047DCF0.",
+      "The unsupported claim that 0x0047DD00 is already proven to be a callback or context pointer."
+    ]
+  },
+  "decision":"Mode 3 has a concrete private-heap-backed initializer: KERNEL32!HeapAlloc publishes the result first at 0x0047DCFC, then successful initialization copies that pointer to 0x0047DCF0 and initializes adjacent state fields. The only established input stored at 0x0047DD00 is literal 0x3F8 on the observed branch."
+}

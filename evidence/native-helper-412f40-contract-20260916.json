@@ -1,0 +1,32 @@
+{
+  "date": "20260916",
+  "step": "bounded 0x00412F40 return-helper contract",
+  "scope": "Inspect exact function body 0x00412F40..0x00412F82, called by the proven level-loader caller at 0x00410432.",
+  "provenance": [
+    "evidence/native-helper-412f40-disassembly-20260916.txt",
+    "evidence/native-level-loader-caller-input-flow-20260916.json"
+  ],
+  "classification": {
+    "PROVEN": [
+      "0x00412F40 preserves the input object in ESI and repeatedly calls 0x00412E6C with ECX equal to that object.",
+      "Each returned value is tested: -1 or 0 terminates accumulation; otherwise its low byte is written to static buffer 0x00454A80 and the output count increments.",
+      "The loop stops after at most 0x7FF accepted bytes, writes a terminating zero at 0x00454A80 + count, returns pointer 0x00454A80, and restores registers.",
+      "The helper therefore returns a pointer to a newly assembled NUL-terminated byte string in static buffer 0x00454A80; it does not return a direct pointer into the input object.",
+      "The caller at 0x00410432 passes the value from EBX as ECX, tests the returned first byte, and forwards the returned buffer pointer as the sole argument to level-loader vtable slot +0x7C."
+    ],
+    "INFERRED": [
+      "0x00412F40 is a bounded byte-string builder/reader over the ECX object; the exact meaning of the source stream and each byte-reader return code remains unresolved.",
+      "The level-loader receives a copied temporary string rather than the source object's address."
+    ],
+    "OPEN": [
+      "Exact 0x00412E6C byte-reader contract and source-buffer layout.",
+      "Semantic identity of the assembled string and the target level/resource selected by the caller.",
+      "Whether the subsequent selector 0x127/0x129 calls consume the loader's parsed BLK_DOOR records."
+    ],
+    "CONTRADICTED": [
+      "The previous characterization of 0x00412F40 as merely an unresolved string-return helper is superseded: its bounded body proves explicit byte accumulation into static buffer 0x00454A80."
+    ]
+  },
+  "decision": "Model 0x00412F40 as a bounded string assembly helper returning static buffer 0x00454A80. Do not assign a level/path semantic until 0x00412E6C or the caller's EBX object is decoded.",
+  "next_preferred_step": "Bound 0x00412E6C and identify the ECX/EBX source object contract; this is the shortest route to naming the string passed into the level loader."
+}

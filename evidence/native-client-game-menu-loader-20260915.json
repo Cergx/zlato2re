@@ -1,0 +1,29 @@
+{
+  "date": "2026-09-15",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "asset": "build/native-stage/scripts/ui/game_menu.scr",
+  "inventory": {
+    "object_start": 6,
+    "gui_simple_button": 6,
+    "records": [
+      {"object_id":1,"text":"Назад","top":483,"image_lighted":"engineres\\interface\\game_menu\\6","image_pressed":"engineres\\interface\\game_menu\\6_down"},
+      {"object_id":2,"text":"Сохранить","top":120,"image_lighted":"engineres\\interface\\game_menu\\1","image_pressed":"engineres\\interface\\game_menu\\1_down"},
+      {"object_id":3,"text":"Загрузить","top":185,"image_lighted":"engineres\\interface\\game_menu\\2","image_pressed":"engineres\\interface\\game_menu\\2_down"},
+      {"object_id":4,"text":"Настройки","top":250,"image_lighted":"engineres\\interface\\game_menu\\3","image_pressed":"engineres\\interface\\game_menu\\3_down"},
+      {"object_id":5,"text":"Меню","top":315,"image_lighted":"engineres\\interface\\game_menu\\4","image_pressed":"engineres\\interface\\game_menu\\4_down"},
+      {"object_id":6,"text":"Выход","top":380,"image_lighted":"engineres\\interface\\game_menu\\5","image_pressed":"engineres\\interface\\game_menu\\5_down"}
+    ],
+    "common_geometry": "All six records use left=412, width=195, height=61.",
+    "font": "All six records use button_heads_interface.",
+    "sound": "All six records use sounds\\ui\\inventory\\select on click.",
+    "decoding": "OBJECT_BTN_TEXT values were decoded from the asset bytes as Windows-1251; no labels were reconstructed from mojibake."
+  },
+  "native_loader": {
+    "address": "0x1208A1D0",
+    "background": "Registers engineres\\interface\\game_menu\\background through 0x12015C04 into owner+0xD0.",
+    "script": "Calls 0x1203F95C with scripts\\ui\\game_menu.scr using parser state at owner+0x04.",
+    "failure": "If parsing returns null, formats Can't init GUI( \"%s\" ) using the script path.",
+    "ownership": "The bounded body proves background ownership at owner+0xD0 and parser state rooted at owner+0x04; it does not prove click-handler ownership for the six parsed buttons."
+  },
+  "correction": "OBJECT_ID is not the image index: ID 1 maps to image 6; IDs 2..6 map to images 1..5."
+}

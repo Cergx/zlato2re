@@ -1,0 +1,32 @@
+{
+  "date": "2026-09-16",
+  "step": "first parser+0x11C payload consumer after producer copy",
+  "provenance": [
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:29125-29218",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:23079-23102",
+    "evidence/native-parser-payload-copy-414afc-parser-11c-20260916.json"
+  ],
+  "classification": {
+    "PROVEN": [
+      "0x00417FB8 computes EBX=EDI+0x11C and retains that pointer through the producer call at 0x00417FD1.",
+      "After a successful producer return, 0x00417FF9 clears EDI+0x2128, then 0x00418003 calls 0x00412EF8 with ECX=EBX=EDI+0x11C; the reader consumes exactly four bytes little-endian and advances stream cursor +0x200C by four.",
+      "0x0041800C immediately calls 0x00412EF8 again on the same parser+0x11C stream. Its result is the value tested at 0x00418011 for bit 0x80000000. In the immediate 0x00418003-0x0041800C segment the first DWORD's EAX value is overwritten by the second read; later 0x00418106 passes the same stream to 0x00413A04, which consumes and compares that first DWORD as part of its two-reader input.",
+      "If the second dword has bit 31 set, 0x0041801A consumes a third little-endian dword from the same parser+0x11C stream. Otherwise 0x00418021 reads a little-endian 16-bit value and 0x00418037 stores its zero-extended result in the stack-local slot [ESP+0x08]; 0x00418026 separately loads the pre-existing value at EDI+0x2130.",
+      "The producer copy established parser+0x11C as the destination and +0x2008 as length; the post-copy reader now proves direct sequential consumption from that same object."
+    ],
+    "INFERRED": [
+      "The first dword is likely a record/header field whose value is not retained by the immediate 0x00418003-0x0041800C segment, while the second dword carries a high-bit control marker.",
+      "The 16-bit value read at 0x00418021 is a subsequent record-local field saved in [ESP+0x08]; the separately loaded EDI+0x2130 value has a different role that is not established."
+    ],
+    "OPEN": [
+      "Semantic meaning of the first dword despite its later masked comparison by 0x00413A04.",
+      "Whether the first dword is validated or used by another branch/caller before or after 0x00418003.",
+      "Exact meaning of second-dword bit 31 and the optional third dword."
+    ],
+    "CONTRADICTED": [
+      "The hypothesis that 0x00413A04 is unrelated to parser+0x11C consumption.",
+      "The hypothesis that the first parser+0x11C item is directly interpreted by the immediate 0x00418003-0x0041800C segment as a retained dword value; that segment overwrites EAX with the second read."
+    ]
+  },
+  "decision": "Promote 0x00418003 as the first sequential consumer after producer copy and 0x00413A04 as a later consumer of the same stream. The first DWORD is only locally overwritten in the immediate segment; global semantic use remains proven-but-unresolved."
+}

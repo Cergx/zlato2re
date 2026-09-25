@@ -1,0 +1,57 @@
+{
+  "binary": "E:\\Games\\zlato22\\GoldenLand.exe",
+  "section": ".text",
+  "patterns": [
+    "+0x2008 write",
+    "+0x200C write",
+    "+0x2008 immediate",
+    "+0x200C immediate"
+  ],
+  "matches": [
+    {
+      "va": "0x412845",
+      "kind": "+0x2008 write",
+      "bytes": "33ed8bc28d540d008981082000008bc25dc204009090906a"
+    },
+    {
+      "va": "0x412e5d",
+      "kind": "+0x200C write",
+      "bytes": "00007f0d0fbe141189810c2000008bc2c3b8ffffffffc38b"
+    },
+    {
+      "va": "0x412e81",
+      "kind": "+0x200C write",
+      "bytes": "00007f0d0fb6141189810c2000008bc2c3b8ffffffffc353"
+    },
+    {
+      "va": "0x412eb3",
+      "kind": "+0x200C write",
+      "bytes": "c1e30803d30fbfd289810c2000008bc25bc3b8ffffffff5b"
+    },
+    {
+      "va": "0x412ee7",
+      "kind": "+0x200C write",
+      "bytes": "c1e30803d30fb7d289810c2000008bc25bc3b8ffffffff5b"
+    },
+    {
+      "va": "0x41341a",
+      "kind": "+0x2008 write",
+      "bytes": "5e5fc208009033c0898108200000888101200000c390578b"
+    },
+    {
+      "va": "0x413a11",
+      "kind": "+0x200C immediate",
+      "bytes": "ec0c8be98b4c2420c7810c20000000000000e8d8f4ffff8b"
+    }
+  ],
+  "classification": {
+    "PROVEN": [
+      "Exact immediate store encodings only; function ownership and indirect writes are not inferred."
+    ],
+    "INFERRED": [],
+    "OPEN": [
+      "Which candidate initializes the stream object primary+0x11C."
+    ],
+    "CONTRADICTED": []
+  }
+}

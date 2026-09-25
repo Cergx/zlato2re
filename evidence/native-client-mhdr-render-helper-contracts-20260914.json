@@ -1,0 +1,11 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "helpers": {
+    "0x12017AE8": "Entry reads a floating-point argument at stack +0x1C, rejects two sentinel/degenerate float values, converts the scaled value to an integer, copies render-object fields from ECX offsets +0x9C/+0xA0/+0xA4/+0xA8/+0xAC/+0xB0, and consumes a four-DWORD vector/payload pointer at stack +0x08 through +0x14. It returns with ret 0x18.",
+    "0x12008E00": "Entry has the same broad contract shape: floating-point argument at stack +0x1C, sentinel checks, scaled integer conversion, render-object fields from ECX offsets +0x9C..+0xB0, and a four-DWORD payload/vector at stack +0x08. It returns with ret 0x18 and continues through a separate implementation body.",
+    "dispatch_usage": "Mode routine 0x1202C424 calls 0x12017AE8 for one flag path and 0x12008E00 for another. Both receive the same screen-relative coordinate basis and descriptor-derived payload address, but their helper bodies are distinct.",
+    "boundary": "Static evidence establishes a shared render-helper ABI and distinct helper implementations. It does not yet assign whether these paths are sprite, shadow, mask, or effect rendering, and no semantic name is assigned to the float parameter."
+  },
+  "conclusion": "The mode dispatch hands descriptor-derived geometry to two distinct render helper implementations through a common ret-0x18 contract. Further naming requires tracing their downstream resource/blit calls or runtime output."
+}

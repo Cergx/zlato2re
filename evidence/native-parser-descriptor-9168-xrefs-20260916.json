@@ -1,0 +1,146 @@
+{
+  "binary": "E:/Games/zlato22/GoldenLand.exe",
+  "needle": "this+0x9168 displacement",
+  "hits": [
+    {
+      "line": "  417c77: 8b 87 68 91 00 00            \tmovl\t0x9168(%edi), %eax",
+      "context": [
+        "  417c70: 8b 43 38                     \tmovl\t0x38(%ebx), %eax",
+        "  417c73: 89 44 0a 38                  \tmovl\t%eax, 0x38(%edx,%ecx)",
+        "  417c77: 8b 87 68 91 00 00            \tmovl\t0x9168(%edi), %eax",
+        "  417c7d: c7 45 f4 01 00 00 00         \tmovl\t$0x1, -0xc(%ebp)",
+        "  417c84: 89 45 d0                     \tmovl\t%eax, -0x30(%ebp)"
+      ]
+    },
+    {
+      "line": "  4189a1: 8b 96 68 91 00 00            \tmovl\t0x9168(%esi), %edx",
+      "context": [
+        "  41899d: 8b f1                        \tmovl\t%ecx, %esi",
+        "  41899f: 33 c0                        \txorl\t%eax, %eax",
+        "  4189a1: 8b 96 68 91 00 00            \tmovl\t0x9168(%esi), %edx",
+        "  4189a7: 8b 3a                        \tmovl\t(%edx), %edi",
+        "  4189a9: 8b 4a 08                     \tmovl\t0x8(%edx), %ecx"
+      ]
+    },
+    {
+      "line": "  418aa6: 8b 83 68 91 00 00            \tmovl\t0x9168(%ebx), %eax",
+      "context": [
+        "  418a9f: 8b 7f 38                     \tmovl\t0x38(%edi), %edi",
+        "  418aa2: 89 7c 08 38                  \tmovl\t%edi, 0x38(%eax,%ecx)",
+        "  418aa6: 8b 83 68 91 00 00            \tmovl\t0x9168(%ebx), %eax",
+        "  418aac: 8b 5d b4                     \tmovl\t-0x4c(%ebp), %ebx",
+        "  418aaf: 89 45 8c                     \tmovl\t%eax, -0x74(%ebp)"
+      ]
+    },
+    {
+      "line": "  418ebc: 8b 91 68 91 00 00            \tmovl\t0x9168(%ecx), %edx",
+      "context": [
+        "  418eb8: eb 57                        \tjmp\t0x418f11 <.text+0x17f11>",
+        "  418eba: 8b c8                        \tmovl\t%eax, %ecx",
+        "  418ebc: 8b 91 68 91 00 00            \tmovl\t0x9168(%ecx), %edx",
+        "  418ec2: 89 95 5c fb ff ff            \tmovl\t%edx, -0x4a4(%ebp)",
+        "  418ec8: 89 bd 60 fb ff ff            \tmovl\t%edi, -0x4a0(%ebp)"
+      ]
+    },
+    {
+      "line": "  418f26: 8b 91 68 91 00 00            \tmovl\t0x9168(%ecx), %edx",
+      "context": [
+        "  418f1e: e9 7f 00 00 00               \tjmp\t0x418fa2 <.text+0x17fa2>",
+        "  418f23: 8b 4d f0                     \tmovl\t-0x10(%ebp), %ecx",
+        "  418f26: 8b 91 68 91 00 00            \tmovl\t0x9168(%ecx), %edx",
+        "  418f2c: 89 95 64 fb ff ff            \tmovl\t%edx, -0x49c(%ebp)",
+        "  418f32: 89 bd 68 fb ff ff            \tmovl\t%edi, -0x498(%ebp)"
+      ]
+    },
+    {
+      "line": "  41951f: 8b 91 68 91 00 00            \tmovl\t0x9168(%ecx), %edx",
+      "context": [
+        "  41951b: eb 4b                        \tjmp\t0x419568 <.text+0x18568>",
+        "  41951d: 8b ca                        \tmovl\t%edx, %ecx",
+        "  41951f: 8b 91 68 91 00 00            \tmovl\t0x9168(%ecx), %edx",
+        "  419525: 89 95 b4 fb ff ff            \tmovl\t%edx, -0x44c(%ebp)",
+        "  41952b: 89 85 b8 fb ff ff            \tmovl\t%eax, -0x448(%ebp)"
+      ]
+    },
+    {
+      "line": "  419593: 8b 91 68 91 00 00            \tmovl\t0x9168(%ecx), %edx",
+      "context": [
+        "  41958b: 0f 8d 2c 01 00 00            \tjge\t0x4196bd <.text+0x186bd>",
+        "  419591: 8b ca                        \tmovl\t%edx, %ecx",
+        "  419593: 8b 91 68 91 00 00            \tmovl\t0x9168(%ecx), %edx",
+        "  419599: c7 85 c4 fb ff ff 00 00 00 00\tmovl\t$0x0, -0x43c(%ebp)",
+        "  4195a3: 89 55 e4                     \tmovl\t%edx, -0x1c(%ebp)"
+      ]
+    },
+    {
+      "line": "  41a0bb: 8b 8a 68 91 00 00            \tmovl\t0x9168(%edx), %ecx",
+      "context": [
+        "  41a0b5: 89 5d c0                     \tmovl\t%ebx, -0x40(%ebp)",
+        "  41a0b8: 8b 55 c0                     \tmovl\t-0x40(%ebp), %edx",
+        "  41a0bb: 8b 8a 68 91 00 00            \tmovl\t0x9168(%edx), %ecx",
+        "  41a0c1: 89 4d d0                     \tmovl\t%ecx, -0x30(%ebp)",
+        "  41a0c4: 89 7d d4                     \tmovl\t%edi, -0x2c(%ebp)"
+      ]
+    },
+    {
+      "line": "  41a13e: 8b 8a 68 91 00 00            \tmovl\t0x9168(%edx), %ecx",
+      "context": [
+        "  41a135: 0f 8d 8d 00 00 00            \tjge\t0x41a1c8 <.text+0x191c8>",
+        "  41a13b: 8b 55 c0                     \tmovl\t-0x40(%ebp), %edx",
+        "  41a13e: 8b 8a 68 91 00 00            \tmovl\t0x9168(%edx), %ecx",
+        "  41a144: 89 4d d8                     \tmovl\t%ecx, -0x28(%ebp)",
+        "  41a147: 89 7d dc                     \tmovl\t%edi, -0x24(%ebp)"
+      ]
+    },
+    {
+      "line": "  41a18a: 8b 8b 68 91 00 00            \tmovl\t0x9168(%ebx), %ecx",
+      "context": [
+        "  41a185: 7d 41                        \tjge\t0x41a1c8 <.text+0x191c8>",
+        "  41a187: 8b 5d c0                     \tmovl\t-0x40(%ebp), %ebx",
+        "  41a18a: 8b 8b 68 91 00 00            \tmovl\t0x9168(%ebx), %ecx",
+        "  41a190: 89 4d e0                     \tmovl\t%ecx, -0x20(%ebp)",
+        "  41a193: 89 7d e4                     \tmovl\t%edi, -0x1c(%ebp)"
+      ]
+    },
+    {
+      "line": "  41b84d: 8b 8b 68 91 00 00            \tmovl\t0x9168(%ebx), %ecx",
+      "context": [
+        "  41b842: 59                           \tpopl\t%ecx",
+        "  41b843: c7 83 64 91 00 00 00 00 00 00\tmovl\t$0x0, 0x9164(%ebx)",
+        "  41b84d: 8b 8b 68 91 00 00            \tmovl\t0x9168(%ebx), %ecx",
+        "  41b853: 85 c9                        \ttestl\t%ecx, %ecx",
+        "  41b855: 74 13                        \tje\t0x41b86a <.text+0x1a86a>"
+      ]
+    },
+    {
+      "line": "  41b860: c7 83 68 91 00 00 00 00 00 00\tmovl\t$0x0, 0x9168(%ebx)",
+      "context": [
+        "  41b859: 6a 01                        \tpushl\t$0x1",
+        "  41b85b: e8 64 0a 00 00               \tcalll\t0x41c2c4 <.text+0x1b2c4>",
+        "  41b860: c7 83 68 91 00 00 00 00 00 00\tmovl\t$0x0, 0x9168(%ebx)",
+        "  41b86a: 33 c0                        \txorl\t%eax, %eax",
+        "  41b86c: 89 83 6c 91 00 00            \tmovl\t%eax, 0x916c(%ebx)"
+      ]
+    },
+    {
+      "line": "  439168: 50                           \tpushl\t%eax",
+      "context": [
+        "  439160: a1 78 8b 44 00               \tmovl\t0x448b78, %eax",
+        "  439165: 89 45 f8                     \tmovl\t%eax, -0x8(%ebp)",
+        "  439168: 50                           \tpushl\t%eax",
+        "  439169: e9 8e 00 00 00               \tjmp\t0x4391fc <?SFINIT0_Init@@YAXXZ+0xa4c0>",
+        "  43916e: 75 0c                        \tjne\t0x43917c <?SFINIT0_Init@@YAXXZ+0xa440>"
+      ]
+    }
+  ],
+  "classification": {
+    "PROVEN": [
+      "All disassembly lines containing displacement 0x9168 were enumerated from llvm-objdump output."
+    ],
+    "INFERRED": [],
+    "OPEN": [
+      "Which hits are writes versus reads and belong to parser object."
+    ],
+    "CONTRADICTED": []
+  }
+}

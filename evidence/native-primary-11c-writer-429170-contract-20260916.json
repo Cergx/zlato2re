@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded 0x00429170 receiver inspection",
+  "provenance":["evidence/native-primary-11c-writer-429170-20260916.txt","evidence/native-primary-11c-boundary-write-census-20260916.json"],
+  "classification":{
+    "PROVEN":["At 0x00429159..0x0042916D the routine reads a scalar through helper 0x00404134, converts it with floating multiply by global constant 0x00484CC4, and at 0x00429170 stores the resulting single-precision value to [arg2+0x11C].","The same routine writes other typed fields in arg2, including +0x114 and bit flags at +0x10C, and handles multiple parser field cases.","This write is a float field assignment, not a pointer/stream-object assignment; no +0x2008/+0x200C stream access occurs in the inspected context."],
+    "INFERRED":["0x00429170 belongs to a generic typed record/config parser, with +0x11C holding a scaled numeric value."],
+    "OPEN":["Exact record type and field name for +0x11C."],
+    "CONTRADICTED":["0x00429170 as level-loader embedded stream initialization."]
+  },
+  "decision":"Exclude 0x00429170 from primary+0x11C stream candidates; all inspected direct +0x11C write candidates are now classified as unrelated string, state, or float fields.",
+  "next_preferred_step":"Stop the +0x11C write-candidate branch and return to proven level-loader reader path at 0x004103E4/0x00412F40, focusing on runtime or caller-specific object identity."
+}

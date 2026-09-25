@@ -1,0 +1,33 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded caller recovery for 0x0043BD08 record writer",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67747-67768",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:72060-72122",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74462-74480"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x0043BD08 is called at 0x0043A2AB, 0x0043A2ED, and 0x004374A3.",
+      "The 0x0043A2xx callers first obtain a descriptor through 0x0043BCB1 or allocate a fallback descriptor, then pass the descriptor, a caller-local value, and an external object/value into 0x0043BD08.",
+      "The 0x004374A3 caller is selected when allocator mode global 0x0047DD08 equals 2; it passes local -0x4(%ebp), original argument +0x08, and the returned descriptor/object into 0x0043BD08.",
+      "Inside 0x0043BD08, the byte at the third argument is read, added to the selected record count, then cleared; the selected record metadata is written as 0xF1.",
+      "When the updated record count reaches 0xF0, global 0x0046C450 is incremented; when that global reaches 0x20, 0x0043BBEF is called with limit 0x10."
+    ],
+    "INFERRED":[
+      "The third writer argument is a consumable count delta encoded as one byte.",
+      "The 0x0043A2xx callers are higher-level allocation/descriptor consumers that feed page usage into the same BD4D record accounting path.",
+      "Global 0x0046C450 counts records reaching the committed/active threshold rather than raw VirtualAlloc calls."
+    ],
+    "OPEN":[
+      "Exact meaning of the first two 0x0043BD08 arguments at each caller.",
+      "Origin and units of the consumed byte supplied by 0x0043A2xx and 0x004374A3.",
+      "Why reclaim is triggered at global count 0x20 and limited to 0x10 records."
+    ],
+    "CONTRADICTED":[
+      "The assumption that 0x0043BD08 is called only by the BA55 constructor path.",
+      "The assumption that record count is written directly as 0xF0 by every caller; the writer accumulates a supplied byte delta and only writes metadata 0xF1 directly."
+    ]
+  },
+  "decision":"Treat 0x0043BD08 as a shared BD4D record-accounting writer. Keep caller argument semantics open until the producer of the consumed byte is decoded."
+}

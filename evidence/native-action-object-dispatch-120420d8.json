@@ -1,0 +1,19 @@
+{
+  "module": "Client.dll",
+  "address_range": "0x120420D8-0x120421AB",
+  "receiver": "input/gameplay state object",
+  "state_field": "[object+0x8C]+0xC0",
+  "dispatch": {
+    "1": "0x12040694",
+    "2": "0x120407D8",
+    "3": "0x1204164C",
+    "4": "0x120417E0",
+    "5": "0x1204199C",
+    "6": "0x12041E30",
+    "7": "guarded terminal/no-op path",
+    "8": "guarded terminal/no-op path"
+  },
+  "guards": "states 6/7 use 0x12040084; action handlers are suppressed by [object+0x98]/[object+0xA0] flags",
+  "input_edge": "0x0040AECB sets container F4C=1 for current-left=1, previous-left=0",
+  "runtime_screen": "hero_generator on fresh PID 24156"
+}

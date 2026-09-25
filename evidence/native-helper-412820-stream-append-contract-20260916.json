@@ -1,0 +1,34 @@
+{
+  "date": "20260916",
+  "step": "bounded 0x00412820 stream append inspection",
+  "scope": "Inspect exact routine body 0x00412820..0x0041284E containing the remaining nonzero +0x2008 store candidate 0x00412845.",
+  "provenance": [
+    "evidence/native-helper-412845-limit-writer-20260916.txt",
+    "evidence/native-helper-412e6c-contract-20260916.json",
+    "evidence/native-level-loader-source-object-flow-20260916.json"
+  ],
+  "classification": {
+    "PROVEN": [
+      "0x00412820 reads current stream limit [ECX+0x2008] and requested byte count from [ESP+0x08].",
+      "It computes current_limit + requested_count and compares it with stream capacity [ECX+0x2004].",
+      "On the normal branch it returns pointer ECX + current_limit and stores the new limit current_limit + requested_count to [ECX+0x2008] at 0x00412845.",
+      "The surrounding continuation at 0x00412805 copies a source buffer into the returned destination and also stores the supplied count at destination-object +0x2008, confirming this code is append/copy machinery rather than a constructor.",
+      "On overflow it sets stream flag [ECX+0x2001]=1 and follows a distinct fallback path; the inspected routine does not establish a primary+0x11C receiver.",
+      "Helpers 0x00412854 and 0x0041286C use 0x00412820 to append 2-byte and 4-byte little-endian values, respectively."
+    ],
+    "INFERRED": [
+      "The embedded stream object is populated incrementally through append operations, with +0x2004 as capacity and +0x2008 as current used length.",
+      "0x00412845 is a nonzero limit update during stream population, not the initial source producer."
+    ],
+    "OPEN": [
+      "Which caller supplies the source buffer/count to the copy continuation at 0x00412805.",
+      "Who constructs or resets the embedded stream object before append operations.",
+      "The semantic record encoded in the bytes later consumed by 0x00412F40."
+    ],
+    "CONTRADICTED": [
+      "0x00412845 as a standalone stream-header initializer for primary+0x11C."
+    ]
+  },
+  "decision": "Reclassify 0x00412845 as the stream append/copy limit update. The producer boundary is now the caller that feeds source buffer and count into 0x00412805/0x00412820.",
+  "next_preferred_step": "Bound callers of 0x00412820 or the copy continuation at 0x00412805 to locate the source bytes entering primary+0x11C."
+}

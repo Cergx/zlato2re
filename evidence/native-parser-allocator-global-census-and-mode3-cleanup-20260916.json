@@ -1,0 +1,49 @@
+{
+  "date":"2026-09-16",
+  "step":"full-file allocator-global census and bounded mode-3 selected-record cleanup recovery",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73270-73293",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73489-73656",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67017-67123 (0x00436D30 forward callee)",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67167-67321 (0x00436EC8-0x00437064 backward branch and all visible return stubs)",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67796-67823 (0x0043752E/0x00437546 caller)",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73836-73888"
+  ],
+  "census":{
+    "source_lines":83335,
+    "matching_lines":23,
+    "terms":{
+      "0x0047DCF0":4,
+      "0x0047DCF8":8,
+      "0x0047DCFC":8,
+      "0x0047DCE8":3
+    },
+    "method":"Full UTF-8 line scan of the 83,335-line disassembly; each raw term was normalized to lowercase hex without the 0x004 prefix for matching, while evidence keys retain canonical addresses."
+  },
+  "classification":{
+    "PROVEN":[
+      "The normalized full-file census found 23 matching lines, all in initialization/allocator code at disassembly lines 73270-73656 and growth code at 73836-73888; this is bounded coverage, not a claim about unseen binaries.",
+      "0x00436D30 is an overlap-safe copy primitive: the visible forward path checks alignment and uses rep movsl, while the visible backward branch at 0x00436EC8 adjusts source/destination to end-4 and executes std; rep movsl; cld. Visible byte-tail copies and register-restore returns are present through 0x00437064; exact jump-table stub mapping remains open. The shown body does not traverse allocator records or free memory.",
+      "The selected-record release path in the 0x0043AF81 function reaches 0x0043B246 HeapFree(metadata) after decommit handling, decrements 0x0047DCF8, then calls 0x00436D30 as memmove(dst=current_record+0x14, src=current_record, len=array_base+count*0x14-current_record-0x14); this proves state shift/removal after selected-record cleanup, not an allocator free.",
+      "The only shown caller of entry 0x0043B2AA is 0x0043752E at 0x00437546 in the mode-3 branch of the allocator wrapper; 0x0043B376 is instead an in-function call from the 0x0043AF81 selected-record allocation path to growth helper 0x0043B5B3.",
+      "The 0x0043B5B3 downstream metadata/reserve failure returns zero after successful array publication, before 0x0047DCF8 is incremented for the new record; no direct failure-edge call to the selected-record release path is shown."
+    ],
+    "INFERRED":[
+      "0x00436D30 is memmove-compatible and is used to close the removed 0x14-byte record slot.",
+      "The 0x0043AF81 removal path operates on a selected live record and is not an outer-array destructor that scans every slot.",
+      "Because downstream construction failure occurs before the new record count increment, the new slot is outside the live-record range represented by 0x0047DCF8."
+    ],
+    "OPEN":[
+      "Whether another unlisted binary/runtime path invokes selected-record release for a partially initialized slot; the complete disassembly census supplies no such direct edge.",
+      "The jump-table remainder/return stub mapping inside 0x00436D30 remains only partially named; the direction, bulk-copy, byte-tail, and register-restore behavior are proven.",
+      "Whether 0x0043752E's caller-level failure handling eventually releases an expanded array containing an unused slot."
+    ],
+    "CONTRADICTED":[
+      "The claim that 0x00436D30 itself traverses or frees the outer array; it is a copy primitive.",
+      "The claim that 0x0043AF81-0x0043B2A9 is proven to be a global outer-array destructor; the shown path removes one selected record and compacts, while 0x0043B2AA is a separate allocator entry.",
+      "The claim that the complete global census proves safe handling of an unpopulated post-reallocation slot.",
+      "The claim that downstream constructor failure decrements 0x0047DCF8; the constructor increments that global only after reserve succeeds."
+    ]
+  },
+  "decision":"Promote only the bounded selected-record cleanup contract: decommit/free the selected region, decrement live record count, and compact one removed 0x14-byte record through 0x00436D30. Record a negative result for outer-array destructor/traversal and unpopulated-slot safety; neither is proven by the complete 23-hit global census or the shown callers."
+}

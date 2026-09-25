@@ -1,0 +1,55 @@
+
+E:/Games/zlato22/GoldenLand.exe:	file format coff-i386
+
+Disassembly of section .text:
+
+00401000 <.text>:
+  412800: 5e                           	popl	%esi
+  412801: 5f                           	popl	%edi
+  412802: c2 08 00                     	retl	$0x8
+  412805: 8b f8                        	movl	%eax, %edi
+  412807: 8b ca                        	movl	%edx, %ecx
+  412809: 51                           	pushl	%ecx
+  41280a: c1 e9 02                     	shrl	$0x2, %ecx
+  41280d: f3 a5                        	rep		movsl	(%esi), %es:(%edi)
+  41280f: 59                           	popl	%ecx
+  412810: 83 e1 03                     	andl	$0x3, %ecx
+  412813: f3 a4                        	rep		movsb	(%esi), %es:(%edi)
+  412815: 89 90 08 20 00 00            	movl	%edx, 0x2008(%eax)
+  41281b: 5e                           	popl	%esi
+  41281c: 5f                           	popl	%edi
+  41281d: c2 08 00                     	retl	$0x8
+  412820: 55                           	pushl	%ebp
+  412821: 8b a9 08 20 00 00            	movl	0x2008(%ecx), %ebp
+  412827: 8b 54 24 08                  	movl	0x8(%esp), %edx
+  41282b: 8d 04 2a                     	leal	(%edx,%ebp), %eax
+  41282e: 3b 81 04 20 00 00            	cmpl	0x2004(%ecx), %eax
+  412834: 7e 0b                        	jle	0x412841 <.text+0x11841>
+  412836: c6 81 01 20 00 00 01         	movb	$0x1, 0x2001(%ecx)
+  41283d: 33 ed                        	xorl	%ebp, %ebp
+  41283f: 8b c2                        	movl	%edx, %eax
+  412841: 8d 54 0d 00                  	leal	(%ebp,%ecx), %edx
+  412845: 89 81 08 20 00 00            	movl	%eax, 0x2008(%ecx)
+  41284b: 8b c2                        	movl	%edx, %eax
+  41284d: 5d                           	popl	%ebp
+  41284e: c2 04 00                     	retl	$0x4
+  412851: 90                           	nop
+  412852: 90                           	nop
+  412853: 90                           	nop
+  412854: 6a 02                        	pushl	$0x2
+  412856: e8 c5 ff ff ff               	calll	0x412820 <.text+0x11820>
+  41285b: 8b 54 24 04                  	movl	0x4(%esp), %edx
+  41285f: 88 10                        	movb	%dl, (%eax)
+  412861: c1 fa 08                     	sarl	$0x8, %edx
+  412864: 88 50 01                     	movb	%dl, 0x1(%eax)
+  412867: c2 04 00                     	retl	$0x4
+  41286a: 90                           	nop
+  41286b: 90                           	nop
+  41286c: 53                           	pushl	%ebx
+  41286d: 8b 5c 24 08                  	movl	0x8(%esp), %ebx
+  412871: 6a 04                        	pushl	$0x4
+  412873: e8 a8 ff ff ff               	calll	0x412820 <.text+0x11820>
+  412878: 88 18                        	movb	%bl, (%eax)
+  41287a: 8b d3                        	movl	%ebx, %edx
+  41287c: c1 fa 08                     	sarl	$0x8, %edx
+  41287f: 88 50 01                     	movb	%dl, 0x1(%eax)

@@ -1,0 +1,41 @@
+{
+  "date":"2026-09-16",
+  "step":"primary COFF import plus call-sequence proof for IAT 0x00443064",
+  "source_module":"E:/Games/zlato2/GoldenLand.exe",
+  "primary_tool":"C:/Users/serfe/AppData/Local/Microsoft/WinGet/Packages/MartinStorsjo.LLVM-MinGW.MSVCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/llvm-mingw-20260616-msvcrt-x86_64/bin/llvm-readobj.EXE",
+  "raw_import_record":{
+    "command":"llvm-readobj --coff-imports E:/Games/zlato2/GoldenLand.exe",
+    "dll":"KERNEL32.dll",
+    "ImportAddressTableRVA":"0x43020",
+    "symbol_slot_zero_based":17,
+    "symbol":"ReadFile",
+    "ordinal":536,
+    "slot_formula":"0x43020 + 17*4 = 0x43064"
+  },
+  "classification":{
+    "PROVEN":[
+      "The primary COFF import record reports KERNEL32.dll, ImportAddressTableRVA 0x43020, and ReadFile as zero-based symbol slot 17.",
+      "The IAT slot calculation is 0x43020 + 17*4 = 0x43064, therefore IAT 0x00443064 resolves to KERNEL32.ReadFile.",
+      "Raw bytes at 0x439792-0x4397A7 push five ReadFile arguments in cdecl order: NULL, &local_bytes_read, [ebp+0x10], output_pointer, fd_table_entry; the indirect call is specifically at 0x4397A1 and the result check is at 0x4397A7.",
+      "For the 0x00439676 descriptor path, [ebp+0x10] is descriptor+0x18, [ebp+0x0C] is descriptor+0x08, and [ebp+0x08] is descriptor+0x10; thus this path passes fd=descriptor+0x10, destination=descriptor+0x08, byte_count=descriptor+0x18 to ReadFile."
+    ],
+    "INFERRED":[
+      "In binary mode the helper return is the number of bytes produced; in text mode the raw input is transformed and the returned value is the translated output count, based on the complete epilogue arithmetic.",
+      "The caller-side descriptor+0x04 value is the helper's returned byte/output count before the caller decrements it for its own cursor operation."
+    ],
+    "OPEN":[
+      "Whether other 0x0043971D branches or callers repurpose descriptor+0x18.",
+      "Complete cross-path semantics of descriptor+0x04 outside this helper's ReadFile/text-translation paths."
+    ],
+    "CONTRADICTED":[
+      "The claim that the import identity of IAT 0x00443064 is unsupported by primary evidence.",
+      "The claim that the 0x4397A1 call is an unresolved indirect callback rather than ReadFile."
+    ]
+  },
+  "provenance":[
+    "evidence/pe-inventory.json:3-29 (tool path, source module, and recorded COFF command/result metadata)",
+    "primary command: llvm-readobj --coff-imports E:/Games/zlato2/GoldenLand.exe; raw KERNEL32 import record preserved above",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:71065-71074",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:71098-71201"
+  ]
+}

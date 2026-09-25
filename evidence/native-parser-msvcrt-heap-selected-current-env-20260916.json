@@ -1,0 +1,7 @@
+{
+  "variable": "__MSVCRT_HEAP_SELECTED",
+  "present": false,
+  "value": null,
+  "source": "current analysis process environment",
+  "note": "not a native GoldenLand process capture"
+}

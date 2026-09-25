@@ -1,0 +1,23 @@
+{
+  "artifact": "native-46d800-timestamp-writer-census",
+  "date": "2026-09-16",
+  "source": "evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+  "validator": "evidence/native-46d800-timestamp-writer-census-20260916-validator.py",
+  "validator_sha256": "af8c49cbaf0706e173479ee45481025f794e7294599a10f43825d6c87d3204ed",
+  "source_sha256": "79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+  "object": "0x0046D800",
+  "PROVEN": [
+    "The static disassembly contains no direct absolute references to 0x0046D808, 0x0046D80C, 0x0046D810, or 0x0046D814; no direct writer for the raw timestamp fields is recovered in this artifact.",
+    "0x00408FD8 passes object+0x08 to KERNEL32 QueryPerformanceCounter through IAT 0x00443038 after clearing derived outputs.",
+    "0x00408FF0 passes object+0x10 to the same KERNEL32 QueryPerformanceCounter entry, then consumes object+0x18 as frequency and object+0x10/+0x14 as the current timestamp pair.",
+    "The direct field writer is not present as a project-code store; it is the resolved KERNEL32 QueryPerformanceCounter call through IAT 0x00443038."
+  ],
+  "INFERRED": [
+    "The static writer boundary was initially unresolved by disassembly-only census and is now resolved by PE IAT mapping: 0x00443038 is KERNEL32 QueryPerformanceCounter."
+  ],
+  "OPEN": [
+    "Initial population ordering of the frequency field at object+0x18 in every lifecycle path."
+  ],
+  "CONTRADICTED": [],
+  "result": "46d800_direct_writer_boundary_resolved_via_pe_iat"
+}

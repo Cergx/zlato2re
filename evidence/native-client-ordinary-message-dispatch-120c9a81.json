@@ -1,0 +1,15 @@
+{
+  "entry": "0x120C9A81",
+  "range": "0x120C9A81..0x120C9A96",
+  "default_call": [
+    "push [ESP+0x20] after load (lParam-like)",
+    "push ESI (wParam-like)",
+    "push EDI (uMsg)",
+    "push original window handle from [ESP+0x20]",
+    "call dword ptr [0x120F5238]",
+    "ret 0x10"
+  ],
+  "ordinary_click": "uMsg 0x0201 reaches this default callback; no direct 0x0040A518 call",
+  "iat_slot": "[0x120F5238] runtime-resolved function pointer; static file bytes 0x000F6A0A are not a callable address",
+  "classification": "ordinary window-message callback boundary; exact import/consumer OPEN"
+}

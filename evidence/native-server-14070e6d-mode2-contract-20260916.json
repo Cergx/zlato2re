@@ -1,0 +1,34 @@
+{
+  "artifact": "native-server-14070e6d-mode2-contract",
+  "date": "2026-09-16",
+  "binary": "E:\\Games\\zlato2\\Server.dll",
+  "entry": "0x14070E6D",
+  "sources": {
+    "head": {"path": "evidence/native-server-14070e6d-mode2-20260916.txt", "sha256": "274487f983794ca8d5fc2ca7fe32e62c53c90ed2286ba6a7707ce2f3e0f7c922"},
+    "tail": {"path": "evidence/native-server-14070e6d-mode2-tail-20260916.txt", "sha256": "78e602edd522b24a342cb321bad6dee6afd2ee80b0462b655f3aaae4ea90499d"},
+    "fill_helper": {"path": "evidence/native-server-14072610-mode2-init-helper-20260916.txt", "sha256": "dc2557ee43c13d431e645951c3c95ad4650f3c706a77b9b3a5ad9747650bc6d4"}
+  },
+  "imports": "evidence/native-server-imports-20260916.txt",
+  "imports_sha256": "360105d0d91cdbe5180b98898c7a9f20ddf267921f85f43629f52e5f3763335f",
+  "PROVEN": [
+    "Mode 2 enters 0x14070E6D from selector caller 0x14070241 and returns the allocator root pointer in EAX on success or zero on failure.",
+    "When global 0x1407D128 is -1, the initializer uses static root 0x1407D118; otherwise it allocates a 0x2020-byte root through Server HeapAlloc IAT 0x140770A4 using heap handle 0x1408A244.",
+    "The initializer reserves a 0x400000-byte VirtualAlloc region with MEM_RESERVE=0x2000 and PAGE_READWRITE=4, then commits 0x10000 bytes at its base with MEM_COMMIT=0x1000 and PAGE_READWRITE=4.",
+    "The root stores region base at +0x10, region end/base-plus-0x400000 at +0x14, and a page-list anchor at +0x0C; the first 0x400 page descriptors are spaced 8 bytes apart.",
+    "For descriptor indices 0..15 the first descriptor word is 0xFFFFFFF0; for indices 16..0x3FF it is 0xFFFFFFFF; every descriptor second word is 0xF1.",
+    "The initializer calls fill helper 0x14072610 once with byte 0 and length 0x10000, then initializes metadata for the 16 initially committed 0x1000-byte pages: page metadata byte +0xF8 = 0xFF, self-plus-8 at +0, and size 0xF0 at +4.",
+    "If the second VirtualAlloc fails, the initializer releases the reserved region with VirtualFree IAT 0x1407711C and HeapFree IAT 0x140770A0 when the root was heap-allocated; the static root is not freed."
+  ],
+  "INFERRED": [
+    "Mode 2 constructs a private 4 MiB arena with an initial 64 KiB commit and a 1024-entry page allocator/free-list metadata layer.",
+    "Descriptor words 0xFFFFFFF0 and 0xFFFFFFFF likely distinguish the first 16 bootstrap descriptors from ordinary descriptors, but their semantic labels are not assigned."
+  ],
+  "OPEN": [
+    "Exact meaning of root fields +0x00..+0x08 and descriptor words 0xFFFFFFF0/0xFFFFFFFF/0xF1/0xF0.",
+    "Exact page-state transitions after initial commit and the allocator's root-link updates during growth."
+  ],
+  "CONTRADICTED": [
+    "The former open question whether later growth recommits pages is closed by 0x14071240: additional pages are recommitted in batches of up to 16."
+  ],
+  "result": "14070e6d_proven_mode2_private_arena_initializer"
+}

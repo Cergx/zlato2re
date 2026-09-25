@@ -1,0 +1,41 @@
+{
+  "date": "2026-09-14",
+  "subject": "Exact Data PAK provenance for globalmap interface BMP resources",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "archives": {
+    "base": "E:/Games/zlato22/Data/engineres.pak",
+    "update": "E:/Games/zlato22/Data/engineres.update.3.pak"
+  },
+  "parser": {
+    "header": "Raw bytes begin 50 41 4B 20 (ASCII PAK followed by a space); reserved uint32 at +0x04 and entry count uint32 at +0x08",
+    "entry": "path_length, native path bytes, logical/uncompressed size, payload offset; payload begins with codec uint32; payload_sha256 below is over decoded bytes",
+    "path_spelling": "Archive entries use native backslash separators. This is distinct from slash-separated workspace manifest paths; equality below is by separator-normalized relative path plus payload hash, not visual spelling alone.",
+    "loader_suffix_construction": {
+      "csx_suffix_va": "0x12123BE4",
+      "csx_suffix": ".csx",
+      "bmp_suffix_va": "0x12123BDC",
+      "bmp_suffix": ".bmp",
+      "conclusion": "Client creator callsites pass extensionless resource bases; 0x120061F4 appends .csx and 0x12005B60 appends .bmp before vtable +0x14 lookup. Archive entry paths therefore validate the constructed lookup path, not the literal base alone."
+    }
+  },
+  "globalmap_interface_entries": [
+    {"archive": "engineres.pak", "native_path": "engineres\\\\globalmap\\\\interface\\\\top.bmp", "logical_size": 10292, "payload_offset": 2514373, "codec": 1, "payload_sha256": "566f1c10ac696e59035b28b62b3d75bef7feb2f0323ecf2e3c0c2d7a0b30c919"},
+    {"archive": "engineres.pak", "native_path": "engineres\\\\globalmap\\\\interface\\\\left.bmp", "logical_size": 10296, "payload_offset": 2469059, "codec": 1, "payload_sha256": "8adaebc6f8c018c9e0ade05fdf69198833144523f5a121246f8c2460f572304c"},
+    {"archive": "engineres.pak", "native_path": "engineres\\\\globalmap\\\\interface\\\\right.bmp", "logical_size": 10296, "payload_offset": 2498779, "codec": 1, "payload_sha256": "c83467282e47b50a3c907c1fbd7d82380d615f1ef3729d1e92b9d1ff2e19c929"},
+    {"archive": "engineres.pak", "native_path": "engineres\\\\globalmap\\\\interface\\\\bottom.bmp", "logical_size": 11316, "payload_offset": 2225575, "codec": 1, "payload_sha256": "d0c6553d8166dfec7326602b6e9de0fb5aa5c924ec3bd797684bfc319c42db91"},
+    {"archive": "engineres.pak", "native_path": "engineres\\\\globalmap\\\\interface\\\\left_bottom.bmp", "logical_size": 18964, "payload_offset": 2474443, "codec": 0, "payload_sha256": "2363953d0b521f81c9a1f559adbc68b6a2ce4e7472ceaee97a725eb6cee018d5"},
+    {"archive": "engineres.pak", "native_path": "engineres\\\\globalmap\\\\interface\\\\right_bottom.bmp", "logical_size": 31524, "payload_offset": 2505355, "codec": 1, "payload_sha256": "8c7e92f7190e0a616771af38f10422957569938c7fc08a7a691d7eaadb59ac04"}
+  ],
+  "overlay_check": {
+    "duplicate_interface_entries_in_update": false,
+    "update_globalmap_entry": {"native_path": "engineres\\\\globalmap\\\\map_noway.csx", "logical_size": 10919, "payload_offset": 1096, "codec": 1, "payload_sha256": "738d9c62cc5b8d81b64da32c8cd1164b0511948e9873b0b43088f696a718c404"},
+    "base_map_noway_sha256": "759bab9ff1e85c0ad8823dc6a43d88c702ce924151e718aa04621aad3f6f2cf2",
+    "conclusion": "The six interface BMPs are base-package entries; engineres.update.3.pak contains no duplicate interface BMPs. The update archive does replace map_noway.csx, demonstrating the resolver's later-package override on a different globalmap key."
+  },
+  "loader_lookup_flags": {
+    "csx_loader_0x120061f4": {"host_global": "0x12110F38", "vtable_slot": "0x14", "path_argument": "local normalized string at [esp+4]", "boolean_argument": 0, "evidence": "0x1200623B-0x1200624A"},
+    "bmp_loader_0x12005B60": {"host_global": "0x12110F38", "vtable_slot": "0x14", "path_argument": "local normalized string at [esp+0x0C]", "boolean_argument": 0, "evidence": "0x12005BA8-0x12005BB7"},
+    "meaning": "Both loaders explicitly pass flag 0. The generic resolver evidence therefore applies to these calls, including OS-probe-first then normalized package-index lookup."
+  },
+  "status": "proven"
+}

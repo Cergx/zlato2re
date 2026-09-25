@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "status": "STATIC_COMMAND_REGISTRY_RECOVERED",
+  "binary": "E:/Games/zlato22/GoldenLand.exe",
+  "execution_status": "registered_only; command execution not observed",
+  "function": "0x0041de24",
+  "called_from": "0x0042cbaf",
+  "registration_api": "[0x00454800]->vtable+0x04",
+  "commands": [
+    "set_context",
+    "client_spawn",
+    "game_load",
+    "map",
+    "list",
+    "connection_error",
+    "load_area",
+    "play_demo",
+    "rec_demo",
+    "restart",
+    "connect",
+    "cmd",
+    "ping",
+    "say",
+    "mem_usage",
+    "broadcast_print",
+    "exit",
+    "disconnect",
+    "bind",
+    "apply_settings",
+    "test_weather",
+    "test_dialog",
+    "test_inv",
+    "set_anim_object_visibility",
+    "fetch_sync_svars",
+    "fetch_sounds",
+    "fetch_baselines",
+    "fetch_itembaselines",
+    "fetch_questbaselines",
+    "load_all",
+    "choice_magic",
+    "single_start"
+  ],
+  "callback_bodies": {
+    "game_load": {
+      "entry": "0x0041d504",
+      "end": "0x0041D615",
+      "role": "save-slot loader",
+      "calling_convention": "cdecl, one 32-bit argument",
+      "local_mode": "0x11 at [ESP+0x14]",
+      "verified_boundary": "0x0041D504..0x0041D615",
+      "argument": "[ESP+4] (appears as [ESP+0x178] after 0x16C local allocation); used by 0x00402B94",
+      "load_transition_call": "mov ecx,[0x00469A08]; push 1; call 0x00418600"
+    },
+    "load_area": {
+      "entry": "0x0041d828",
+      "end": "0x0041d868",
+      "role": "cdecl callback arg1=[ESP+4]; 0x00402B0C(ECX=arg1) returns EAX=arg1+4/string buffer; 0x00402354(ECX=[0x00469B7C], stack=EAX); area identity OPEN",
+      "helper_abi": "0x00402B0C is thiscall-like with ECX=arg1 and plain ret"
+    },
+    "single_start": {
+      "entry": "0x0041d8b0",
+      "end": "0x0041d8d8",
+      "role": "single-player state switch + 0x00418600 caller"
+    },
+    "video_load": {
+      "entry": "0x0041d8d8",
+      "role": "adjacent candidate; prologue/ret/xref boundary not verified"
+    },
+    "network_connect": {
+      "entry": "0x0041d9ac",
+      "role": "network callback; boundary continues beyond inspected range"
+    },
+    "apply_settings": {
+      "entry": "0x0041e18c",
+      "end": "0x0041e196",
+      "role": "registered callback; sets global flag at 0x0046c2e4; execution not observed"
+    },
+    "test_weather": {
+      "entry": "0x0041e13c",
+      "end": "0x0041e147",
+      "role": "registered callback; loads Server provider object pointer [0x0046D830], dispatches provider vtable slot +0x70 (statically resolved to Server.dll 0x1402C568), and returns; invocation timing remains unobserved"
+    },
+    "test_dialog": {
+      "entry": "0x0041e12c",
+      "end": "0x0041e13a",
+      "role": "registered callback; calls object vtable slot +0xF4; execution not observed"
+    },
+    "test_inv": {
+      "entry": "0x0041e11c",
+      "end": "0x0041e12b",
+      "role": "registered callback; calls object vtable slot +0x08 with 14/-1 arguments; execution not observed"
+    },
+    "load_all": {
+      "entry": "0x0041e20c",
+      "end": "0x0041e21b",
+      "role": "registered callback; forwards argument to 0x00411058 through object [0x00454a48]; execution not observed"
+    },
+    "choice_magic": {
+      "entry": "0x0041d804",
+      "end": "0x0041d827",
+      "role": "registered callback; opens DialogBoxParamA template 0x65 with dialog proc 0x0041d618; execution not observed"
+    }
+  },
+  "registration_call_sites": {
+    "game_load": "0x0041de61",
+    "load_all": "0x0041e0e0",
+    "choice_magic": "0x0041e101",
+    "apply_settings": "0x0041dffa",
+    "single_start": "0x0041e113",
+    "test_weather": "0x0041e016",
+    "test_dialog": "0x0041e02d",
+    "test_inv": "0x0041e044"
+  },
+  "interpretation": "Startup registers the script-facing command dispatcher before game data execution. Callback roles describe static instruction effects only; command execution and adjacent callback boundaries remain unverified.",
+  "callback_embedded_data": {
+    "game_load": {
+      "0x00483308": "Goldenland II save ",
+      "0x0048331c": "Saves\\slot%d.sav",
+      "0x00481108": "rb"
+    },
+    "choice_magic": {
+      "0x00483330": "Choice magic",
+      "0x00483340": "scripts\\magic.scr",
+      "0x00483354": "magic:"
+    }
+  }
+}

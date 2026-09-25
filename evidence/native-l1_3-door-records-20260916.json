@@ -1,0 +1,36 @@
+{
+  "date": "20260916",
+  "asset": "G:/ws/zlato2re/build/native-stage/levels/lvl/l1_3.lvl",
+  "sha256": "21197ef0a4c90153e24af75c97e31bea0bd814532ce59485d894bd2f37f01417",
+  "block": {
+    "name": "BLK_DOOR",
+    "file_offset": "0xB2C02",
+    "payload_length": 584,
+    "record_count": 5,
+    "grammar": "count followed by repetitions of six little-endian-u32-length-prefixed byte strings",
+    "payload_end": "0xB2E56"
+  },
+  "records": [
+    ["door_mainkelya", "L1_3_T15_to_open_mainkelya", "L1_3_T14_to_close_mainkelya", "CG_mainkelya", "ALT_mainkelya", "L1_3_static_4"],
+    ["door_sklad", "L1_3_T16_to_open_sklad", "L1_3_T13_to_close_sklad", "CG_sklad", "ALT_sklad", "L1_3_static_3"],
+    ["door_kelya3", "L1_3_T15_to_open_kelya3", "L1_3_T14_to_close_kelya3", "CG_kelya3", "ALT_kelya3", "L1_3_static_2"],
+    ["door_kelya2", "L1_3_T15_to_open_kelya2", "L1_3_T14_to_close_kelya2", "CG_kelya2", "ALT_kelya2", "L1_3_static_1"],
+    ["door_kelya1", "L1_3_T15_to_open_kelya1", "L1_3_T14_to_close_kelya1", "CG_kelya1", "ALT_kelya1", "L1_3_static_0"]
+  ],
+  "facts": [
+    "L1_3 contains five BLK_DOOR records, each with exactly six serialized strings; decoding consumed the declared payload boundary exactly.",
+    "The six positions are stable within each record: door identifier, open-trigger identifier, close-trigger identifier, collision-group identifier, alternate identifier, and static-resource identifier. These are positional labels only; native field offsets are not inferred here.",
+    "The record names provide concrete runtime targets for a future classified EF_DOOR descriptor capture: door_mainkelya, door_sklad, door_kelya3, door_kelya2, and door_kelya1."
+  ],
+  "limits": [
+    "No descriptor pointer or Client.dll runtime registration was captured in this pass.",
+    "No claim is made that descriptor+0x38 equals any particular serialized string or record position.",
+    "file_offset and payload_end are offsets in the staged l1_3.lvl file, not virtual addresses."
+  ],
+  "verification": {
+    "method": "bounded Python parser using the established BLK_DOOR grammar",
+    "consumed_bytes": 584,
+    "boundary_match": true
+  },
+  "status": "static asset inventory verified; Client descriptor correlation pending"
+}

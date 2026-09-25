@@ -1,0 +1,27 @@
+{
+  "date": "2026-09-14",
+  "subject": "Globalmap no-way image dimensions and grid use",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "initialization": {
+    "creator_call": "0x120BB350",
+    "resource": "engineres\\\\globalmap\\\\map_noway",
+    "owner_field": "globalmap+0x192DC",
+    "dimensions": [
+      {"owner_field": "globalmap+0x192E0", "source": "resource+0xB4", "meaning": "image width"},
+      {"owner_field": "globalmap+0x192E4", "source": "resource+0xB8", "meaning": "image height"}
+    ]
+  },
+  "grid_consumers": [
+    {
+      "routine": "0x120B987C",
+      "behavior": "Reads a coordinate pair, divides each coordinate by four, multiplies the row component by globalmap+0x192E0, then tests a bit in the no-way grid pointer at globalmap+0x192D8.",
+      "conclusion": "The copied no-way image width is used as the linear grid row stride; the no-way image dimensions are structural map-grid dimensions, not only render metadata."
+    },
+    {
+      "routine": "0x120B9944",
+      "behavior": "Uses resource+0xB4 and resource+0xB8 to size/initialize the no-way backing grid before later consumers read globalmap+0x192D8.",
+      "conclusion": "The no-way resource dimensions drive allocation of the occupancy bit grid."
+    }
+  ],
+  "status": "proven"
+}

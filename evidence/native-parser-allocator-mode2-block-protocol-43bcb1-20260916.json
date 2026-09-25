@@ -1,0 +1,31 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded mode-2 block protocol recovery",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74428-74480",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:72042-72131",
+    "evidence/native-parser-allocator-mode-dispatch-split-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x0043BCB1 searches the allocator registry rooted at 0x00448E30 for an address range containing the requested address.",
+      "It accepts the address only when the low nibble is zero and the address's page-relative low 12 bits are at least 0x100; on success it writes two derived outputs and returns an aligned derived address, otherwise returns zero.",
+      "0x0043BD08 converts the address to a 0x1000-page index and selects an 8-byte page record across the table spanning node+0x18 through node+0x2010; it adds a byte count from the caller, clears that byte, and sets the record's second field to 0xF1.",
+      "When the per-page count reaches 0xF0, 0x0043BD08 increments global counter 0x0046C450 and triggers 0x0043BBEF at threshold 0x20.",
+      "Mode-2 callsites invoke 0x0043BCB1 and then 0x0043BD08 instead of the mode-3 arena helpers."
+    ],
+    "INFERRED":[
+      "Mode 2 manages page-granular metadata/blocks in a registry table rather than using mode-3's large reserved arena state.",
+      "The 0xF1 record value likely marks a page/block transition or reclamation state, but its semantic name remains unassigned."
+    ],
+    "OPEN":[
+      "Exact structure layout rooted at 0x00448E30 and the two output meanings of 0x0043BCB1.",
+      "Meaning of global counter 0x0046C450 and threshold handler 0x0043BBEF.",
+      "Whether 0x0043BD08 is release, coalescing, or transition bookkeeping for mode 2."
+    ],
+    "CONTRADICTED":[
+      "The hypothesis that mode 2 shares mode-3's 0x140-byte arena state and large-reserve suballocator."
+    ]
+  },
+  "decision":"Promote mode 2 as a distinct page-registry/block-state protocol; defer naming its records until registry root and threshold helper are decoded."
+}

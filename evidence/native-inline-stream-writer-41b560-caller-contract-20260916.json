@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded 0x0041B560 caller identity",
+  "provenance":["evidence/native-inline-stream-writer-41b560-callers-20260916.json","evidence/native-inline-stream-writer-41b560-caller-42d636-20260916.txt","evidence/native-inline-stream-writer-41b560-contract-20260916.json"],
+  "classification":{
+    "PROVEN":["The only decoded direct caller of 0x0041B560 is 0x0042D636.","The caller allocates descriptor/size 0x123C0 through 0x00402FDC, passes the result in ECX, and calls 0x0041B560.","After construction, it stores the object pointer in global 0x00469A08."],
+    "INFERRED":["0x0041B560 initializes a global/service object at 0x00469A08 rather than the 0x0040F238 parser EDI object, unless that parser later aliases the global."],
+    "OPEN":["Whether global 0x00469A08 is the source/provider for parser object EDI.","Direct constructor for the 0x0040F238 EDI object."],
+    "CONTRADICTED":["The hypothesis that 0x0041B560's receiver is already proven to be the parser EDI object."]
+  },
+  "decision":"Demote 0x0041B560 from exact parser-object constructor to shared/global layout constructor; retain its field-layout evidence but do not map it to EDI.",
+  "next_preferred_step":"Find the constructor/allocation path for the object whose vtable and fields are used by 0x0040F238, avoiding global 0x00469A08 unless alias evidence appears."
+}

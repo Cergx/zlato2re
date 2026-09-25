@@ -1,0 +1,27 @@
+{
+  "artifact":"native-goldenland-411fbc-context-lookup",
+  "date":"2026-09-16",
+  "source":"evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+  "source_sha256":"79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+  "validator":"evidence/native-goldenland-411fbc-context-lookup-20260916-validator.py",
+  "validator_sha256":"1754ad429a89353a5fdbaa2435bb7a836e46c03602663f55fc7d432710b4b8b1",
+  "scope":"0x00411FBC complete body and 0x004121D3 caller setup",
+  "PROVEN":[
+    "After saving four registers, 0x00411FBC reads arg1 from [ESP+0x14], arg2 from [ESP+0x18], arg3 from [ESP+0x1C], and arg4 from [ESP+0x20].",
+    "The 0x004121D3 caller pushes output-local, block base, incremented context state, then ECX; therefore arg1=context, arg2=record count, arg3=block-base string, arg4=output pointer.",
+    "The helper scans arg2 records using a 0x46-byte stride: record base = arg1 + index*0x46.",
+    "For each record it tests record +0x108, compares the NUL-terminated record key at record +0x0 with arg3, and on equality writes record +0x104 through arg4, increments record +0x108, returns 1, and cleans four stack arguments with RET 0x10.",
+    "If no record matches, it returns 0 with RET 0x10."
+  ],
+  "INFERRED":[
+    "The parser block base passed as arg3 is a NUL-terminated lookup key, not the base of the context record array.",
+    "Record +0x104 is the materialized value/handle later consumed by 0x00412190, while +0x108 is an active/use counter."
+  ],
+  "OPEN":[
+    "Semantic names for record +0x104 and +0x108.",
+    "Origin and lifetime of the arg3 key buffer.",
+    "Whether record stride 0x46 is a packed persistent format or a temporary table layout."
+  ],
+  "CONTRADICTED":[],
+  "result":"411fbc_context_record_lookup_contract_proven_key_value_counter_open_semantics"
+}

@@ -1,0 +1,10 @@
+{
+  "schema":"zlato2.native-input-vtable-provenance.v1",
+  "constructor":"0x0040B44C writes [ECX]=0x0047FCE0; 0x0040C1D4 also writes [EDI]=0x0047FCE0 during destruction/reset boundary.",
+  "vtable":"0x0047FCE0",
+  "slot":"+0x74",
+  "slot_target":"0x0047FD54 contains 0x0040AD04",
+  "classification":{"0x0040B22A":"slot-offset collision in adjacent teardown/setup boundary; receiver provenance not established.","0x00411C80":"slot-offset collision on global object [0x46D858]; no static proof that [0x46D858] has vptr 0x0047FCE0.","0x00415038":"slot-offset collision on global object [0x46D830]; no static proof that [0x46D830] has vptr 0x0047FCE0."},
+  "requirement":"Treat a +0x74 call as an input-poll caller only when static construction reaches vptr 0x0047FCE0 or runtime capture proves [this]==0x0047FCE0.",
+  "conclusion":"No caller of 0x0040AD04 is currently proven beyond the vtable slot itself. The three executable FF [reg]+0x74 matches are not input-poller evidence."
+}

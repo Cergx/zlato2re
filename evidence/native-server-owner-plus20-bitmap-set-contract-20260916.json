@@ -1,0 +1,32 @@
+{
+  "artifact":"native-server-owner-plus20-bitmap-set-contract",
+  "date":"2026-09-16",
+  "source":"evidence/native-server-full-disassembly-20260916.txt",
+  "source_sha256":"407dcf3bbb495d0df70c22fdfe4303e26f4c6f84b2cbb681166d71f1515e4669",
+  "validator":"evidence/native-server-owner-plus20-bitmap-set-contract-20260916-validator.py",
+  "validator_sha256":"525a505074b71f0376cf79a3300494fb7a43343773e1c5354df9ac75cb4b8af1",
+  "contract":{
+    "PROVEN":[
+      "Registration path A begins at 0x1404E732, loads global owner at 0x1404E73D, compares requested id with owner+0x1C, and resizes owner+0x14 through 0x1404C048 when needed.",
+      "Path A computes byte index id>>3 at 0x1404E75D..0x1404E762, mask 1<<(id&7) at 0x1404E765..0x1404E76F, then sets bitmap[byte] with ORB at 0x1404E771.",
+      "Path A stores the registered object pointer into the word slot array at 0x1404E77D using index id.",
+      "Registration path B begins at 0x1404EE3E, loads global owner, applies the same resize condition, computes id>>3 and 1<<(id&7), then sets bitmap[byte] with ORB at 0x1404EE6F.",
+      "Path B stores the registered object pointer into the owner word slot array at 0x1404EE78 using index id.",
+      "The bitmap set operation is therefore proven as occupancy registration: OR mask 1<<(id&7) into owner+0x20[id>>3].",
+      "Callers 0x1402EB69 and 0x1402EB7E invoke consumer 0x1404EC2C, then set caller-owned bitmap byte 0x10E6(%ebx,%esi) using the same id>>3/mask pattern; these writes are not owner+0x20 and are excluded from the owner bitmap set contract."
+    ],
+    "INFERRED":[
+      "owner+0x18 is the object slot array and owner+0x20 is the separate occupancy bitmap, keyed by the same logical id.",
+      "The two paths likely register distinct object categories sharing the owner allocator, but their higher-level category distinction remains unresolved."
+    ],
+    "OPEN":[
+      "The exact clear/unregister path for owner+0x20 bits remains unidentified.",
+      "The runtime meaning of the registered object categories remains open."
+    ],
+    "CONTRADICTED":[
+      "Bitmap bits are only read and never set by registration paths.",
+      "The set mask is based on byte offset rather than id bit position."
+    ]
+  },
+  "result":{"status":"bitmap_set_registration_proven","paths":["0x1404E732->0x1404E771","0x1404EE3E->0x1404EE6F"],"operation":"bitmap[id>>3] |= 1<<(id&7)","slot_array":"owner+0x18","bitmap":"owner+0x20"}
+}

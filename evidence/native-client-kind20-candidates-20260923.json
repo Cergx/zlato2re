@@ -1,0 +1,90 @@
+{
+  "date": "20260923",
+  "status": "SUCCESS",
+  "scope": "bounded runtime census only",
+  "process": {
+    "pid": 38440,
+    "path": "E:/Games/zlato22/GoldenLand.exe",
+    "title": "pid-only",
+    "capture_seconds": 10,
+    "drive": "attach-only",
+    "save_identity": "UNKNOWN"
+  },
+  "client_module": {
+    "module": "Client.dll",
+    "path": "E:/Games/zlato22/Client.dll",
+    "base": "0x12000000",
+    "size": 1441792,
+    "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "target_rva": "0x2e1fc",
+    "target_va": "0x1202e1fc",
+    "original_byte": "57",
+    "armed_byte": "cc",
+    "restored_byte": "57"
+  },
+  "guard": {
+    "entry": "0x2e1fc",
+    "field": "embedded+0x0 / drawable+0x3bc",
+    "zero_path": "0x2e20d",
+    "post_guard": "0x2e214",
+    "interpretation": "static guard confirmed; runtime census classified records at entry without claiming downstream resource semantics"
+  },
+  "runtime": {
+    "entry_break_hits": 4789,
+    "unique_kind20_candidates": 2,
+    "candidate_bound": 20,
+    "candidate_key": "derived_drawable",
+    "caller_returns_observed": ["0x1202e1c2"],
+    "field_3bc_classes": {"zero": 2, "nonzero": 0},
+    "raw_kind_values": ["0x220"],
+    "masked_kind_values": ["0x20"]
+  },
+  "candidates": [
+    {
+      "derived_drawable": "0x13907980",
+      "embedded_record": "0x13907d3c",
+      "raw_kind": "0x220",
+      "masked_kind": "0x20",
+      "field_3bc": "0x0",
+      "field_3c8": "0x14",
+      "caller_return": "0x1202e1c2",
+      "caller_rva": "0x2e1c2",
+      "first_timestamp": 1790177215.5013967,
+      "hit_count": 532,
+      "caller_returns": ["0x1202e1c2"]
+    },
+    {
+      "derived_drawable": "0x13907d78",
+      "embedded_record": "0x13908134",
+      "raw_kind": "0x220",
+      "masked_kind": "0x20",
+      "field_3bc": "0x0",
+      "field_3c8": "0x16",
+      "caller_return": "0x1202e1c2",
+      "caller_rva": "0x2e1c2",
+      "first_timestamp": 1790177215.5017364,
+      "hit_count": 532,
+      "caller_returns": ["0x1202e1c2"]
+    }
+  ],
+  "cleanup": {
+    "debug_detached": true,
+    "restore_verified": true,
+    "target_byte_matches_original": true
+  },
+  "claims": {
+    "PROVEN": [
+      "Two readable runtime records reached Client.dll RVA 0x2e1fc in the captured scene.",
+      "Both records classify as raw 0x220 masked kind 0x20.",
+      "Both have field_3bc equal to zero at handler entry.",
+      "Both were called from RVA 0x2e1c2.",
+      "The target software breakpoint was restored successfully."
+    ],
+    "OPEN": [
+      "No nonzero field_3bc record was observed in this 10-second scene.",
+      "No temporal door-open correlation was captured.",
+      "No resource identity or door index is assigned by this artifact."
+    ]
+  },
+  "source_command": "python tools/_native_door_registration_probe.py 10 38440 --door-candidates --no-drive"
+}

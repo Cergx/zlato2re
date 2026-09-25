@@ -1,0 +1,31 @@
+{
+  "artifact":"native-goldenland-host-plus98-vtable-boundary",
+  "date":"2026-09-16",
+  "source":"E:/Games/zlato22/GoldenLand.exe",
+  "source_sha256":"7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+  "disassembly_source":"evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+  "disassembly_source_sha256":"79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+  "validator":"evidence/native-goldenland-host-plus98-vtable-boundary-20260916-validator.py",
+  "validator_sha256":"0533d0b310457f9032a5fc9d93c1e7c9e165d13c4211c639f804c777bb3849fd",
+  "pe_mapping":{"image_base":"0x00400000","data1_rva":"0x0007F000","data1_raw":"0x0004C000","vtable_va":"0x004852D8","vtable_raw":"0x000522D8"},
+  "host_object":"0x0046C200",
+  "pointed_object":"0x0046C1E8",
+  "host_field":"0x0046C200+0x98",
+  "vtable":"0x004852D8",
+  "PROVEN":[
+    "GoldenLand initializer 0x0042C350..0x0042C61D loads global 0x0046C1E8 at 0x0042C492 and stores it to host field 0x0046C200+0x98 at 0x0042C497.",
+    "Global 0x0046C1E8 is populated at 0x0042CCEB with the object returned by initializer 0x0042C098 after allocation of 0x54 bytes at 0x0042CCC0..0x0042CCD4.",
+    "Initializer 0x0042C098 installs final vtable 0x004852D8 at object offset 0 and 0x004852FC at object offset +0x04 after transitional vtables 0x004852A8 and 0x004852CC.",
+    "Read-only PE bytes at raw offset 0x00522D8 decode vtable 0x004852D8 entries: +0x00=0x0042B2B8, +0x04=0x0042B3F8, +0x08=0x0042BD08, +0x0C=0x0042BD34, +0x10=0x0042BEDC, +0x14=0x0042BF60, +0x18=0x0042C024, +0x1C=0x0042C1B8.",
+    "Therefore Server.dll host +0x98 dispatch at 0x140334ED resolves statically to GoldenLand.exe 0x0042B3F8 when host object identity is 0x0046C200."
+  ],
+  "INFERRED":[
+    "The host +0x98 callback 0x0042B3F8 is the normal GoldenLand implementation reached by Server.dll slot +0x2C before the host +0xC8 callback."
+  ],
+  "OPEN":[
+    "Calling convention and semantic effect of GoldenLand callback 0x0042B3F8.",
+    "Runtime receiver/context at Server.dll 0x140334ED."
+  ],
+  "CONTRADICTED":[],
+  "result":"host_plus98_slot04_static_target_resolved"
+}

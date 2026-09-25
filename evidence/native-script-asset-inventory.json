@@ -1,0 +1,133 @@
+{
+  "schema": "zlato2re.native-script-asset-inventory.v1",
+  "source": "build/native-stage/scripts/**/*",
+  "file_count": 4485,
+  "extension_counts": {
+    ".scr": 826,
+    ".cs": "dialogue script binaries under scripts/dialogs; not level triggers",
+    ".ini": 2,
+    ".h": 1,
+    ".inv": 238,
+    ".inf": 54,
+    ".prs": 277,
+    ".ssh": 2502,
+    ".pssh": 1,
+    ".dsc": 26,
+    ".bin": 3
+  },
+  "interpretation": {
+    ".scr": "AGE/script definitions",
+    ".inv": "inventory definitions",
+    ".cs": "binary dialogue script assets under scripts/dialogs",
+    ".prs": "person/resource definitions",
+    ".ssh": "sound resources",
+    ".inf": "asset metadata",
+    ".dsc": "descriptor/mapping files",
+    ".ini": "configuration/mapping files",
+    ".csx": "binary level trigger/cell/mask assets under levels; inventory only"
+  },
+  "runtime_status": "static asset inventory; native runtime blocked by Windows LockApp",
+  "level_csx_inventory": {
+    "file_count": 8454,
+    "total_bytes": 200040190,
+    "categories": {
+      "bitmaps": 175,
+      "masks": 5702,
+      "triggers": 2018,
+      "animated": 84,
+      "static": 318,
+      "alt": 157
+    },
+    "status": "binary inventory only; trigger/cell grammar not decoded",
+    "trigger_assets": {
+      "file_count": 2018,
+      "total_bytes": 9592699,
+      "size_range": [
+        1247,
+        97275
+      ],
+      "grammar_status": "binary trigger grammar not decoded; retained as inventory only"
+    },
+    "priority_note": "trigger assets are scenario-logic candidates; masks/bitmaps remain non-logic binary inventories",
+    "header_analysis": {
+      "method": "first 16 raw bytes grouped by asset category",
+      "common_prefix": "00010000",
+      "status": "bounded header inventory only; no trigger/cell grammar inferred",
+      "dominant_headers": {
+        "triggers": "00010000ff00ff00ff00ff00ffffff00",
+        "masks": "00010000ffffff00ff00ff00ffffff00"
+      }
+    }
+  },
+  "dialogue_bytecode": {
+    "file_count": 555,
+    "embedded_marker_files": {
+      "LastPhrase": 549,
+      "LastAnswer": 549
+    },
+    "embedded_identifier_extraction": "ASCII-like strings only; no bytecode grammar claim",
+    "sef_scr_dialog_reference_count": 1268,
+    "sef_unique_scr_dialog_references": 392,
+    "direct_path_matches": 389,
+    "unresolved_references": [
+      "l0_traider_armor.age"
+    ],
+    "resolved_by_normalized_filename": [
+      "L10_male2.age.scr",
+      "L0.P101_guard2.age.scr"
+    ],
+    "note": "two references resolve after removing .scr/normalizing paths; l0_traider_armor.age has no matching dialogue bytecode file",
+    "global_search": {
+      "searched_roots": [
+        "workspace .",
+        "build/native-stage",
+        "evidence"
+      ],
+      "filename_glob": "**/*traider*armor*",
+      "text_match": "traider_armor",
+      "result": "only the SEF reference and evidence mention; no dialogue bytecode/archive manifest match"
+    }
+  },
+  "level_l​vl_inventory": {
+    "path": "build/native-stage/levels/lvl/*.lvl",
+    "file_count": 175,
+    "total_bytes": 37298295,
+    "size_range": [
+      44859,
+      1391874
+    ],
+    "common_header": "424c4b5f4c564552",
+    "status": "binary level containers; grammar not decoded"
+  },
+  "level_lvl_inventory": {
+    "path": "build/native-stage/levels/lvl/*.lvl",
+    "file_count": 175,
+    "total_bytes": 37298295,
+    "size_range": [
+      44859,
+      1391874
+    ],
+    "common_header": "424c4b5f4c564552",
+    "status": "binary level containers; grammar not decoded"
+  },
+  "csx_manifest_hash_validation": {
+    "manifest_csx_entries": 19698,
+    "extracted_csx_files": 19694,
+    "path_normalization": "exact build/native-stage relative path; case/slash normalization",
+    "matched_and_hash_checked": 19694,
+    "sha256_mismatches": 1,
+    "manifest_only_or_unmatched": 4,
+    "status": "19694 exact-path entries mapped; 19693 hashes match current extracted files; map_noway is an older/base-vs-patch revision mismatch; 4 patch icon entries are not extracted",
+    "exact_path_matches": 19694,
+    "mismatch_paths": [
+      "engineres/globalmap/map_noway.csx"
+    ],
+    "missing_manifest_paths": [
+      "engineres/interface/icons/blind.csx",
+      "engineres/interface/icons/cold.csx",
+      "engineres/interface/icons/overload.csx",
+      "engineres/interface/icons/poison.csx"
+    ],
+    "hash_matches": 19693
+  }
+}

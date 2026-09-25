@@ -1,0 +1,30 @@
+{
+  "date": "2026-09-16",
+  "step": "bounded resolution of initializer key 0x482384",
+  "provenance": [
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:1762-1793",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:1586-1618",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:1784-1790"
+  ],
+  "classification": {
+    "PROVEN": [
+      "Helper 0x0040219C receives key argument from stack +0x18 and passes it to 0x00401FE4 before copying data into the supplied destination.",
+      "Resolver 0x00401FE4 reads its explicit key argument at original stack position +0x1C after its prologue and compares it with the receiver-side byte sequence beginning at receiver+0x114, advancing both pointers by two bytes until mismatch or terminator.",
+      "The resolver is therefore a key/name comparison and lookup gate; key 0x482384 is consumed as a lookup/comparison pointer, not as a copy-format argument.",
+      "After the resolver path, helper 0x0040219C copies bytes from receiver+0x114 into the caller destination and enforces the caller-supplied bound; the resolver return gates continuation, while any indirect source mutation remains unproven."
+    ],
+    "INFERRED": [
+      "entry+0x208 is initialized from a named/keyed object associated with key 0x482384 before provider slot +0x48 submission."
+    ],
+    "OPEN": [
+      "Decoded bytes at VA 0x482384 and the concrete object owning receiver+0x114.",
+      "Whether provider slot +0x48 mutates entry+0x208 or only consumes it.",
+      "Producer of entry+0x2634."
+    ],
+    "CONTRADICTED": [
+      "The interpretation of 0x482384 as a formatting template for the copied buffer."
+    ]
+  },
+  "decision": "Promote 0x00401FE4 as the immediate name/key resolver behind entry+0x208 initialization; keep the literal text and provider semantics unresolved.",
+  "next_preferred_step": "Resolve the owner/source object for receiver+0x114 or obtain module-validated bytes for VA 0x482384; do not infer +0x2634 from this helper."
+}

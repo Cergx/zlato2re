@@ -1,0 +1,31 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded caller-role classification for 0x00437456",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:3058-3065",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:7506-7509",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:65892-65896",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67726-67770",
+    "evidence/native-lvl-binary-blocks.json:1390"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x00437456 is called from multiple non-identical cleanup paths, including wrappers at 0x402FC8/0x402FD1 and stream finalizer 0x43619F.",
+      "The stream buffer cleanup path 0x438B38 passes object+0x08 to 0x00437456, while the stream finalizer passes object+0x1C.",
+      "The helper has mode-dependent internal dispatch and is not itself a single fixed allocator/free primitive."
+    ],
+    "INFERRED":[
+      "0x00437456 is a shared polymorphic resource-release gateway used for both stream buffer storage and auxiliary stream resources.",
+      "The resource type is selected by global runtime mode and/or the pointer's backing subsystem."
+    ],
+    "OPEN":[
+      "IAT 0x443168 identity and exact ABI.",
+      "Whether modes 2/3 represent CRT heap variants, custom allocators, or subsystem-owned release protocols."
+    ],
+    "CONTRADICTED":[
+      "The model that 0x00437456 means 'free stream+0x1C' with one universal deallocator implementation."
+    ]
+  },
+  "decision":"Treat 0x00437456 as a shared mode-dispatched cleanup gateway; do not assign a concrete allocator identity yet.",
+  "next_preferred_step":"Resolve IAT 0x443168 from PE import evidence or decode one mode-specific helper pair."
+}

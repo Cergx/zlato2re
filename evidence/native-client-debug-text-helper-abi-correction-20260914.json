@@ -1,0 +1,16 @@
+{
+  "date": "2026-09-14",
+  "subject": "0x12030584 ABI boundary correction",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "boundary": {
+    "entry": "0x12030584",
+    "end": "0x12030674",
+    "return": "0x12030674: retl $0x10",
+    "next_function": "0x12030678 begins a separate routine and ends at 0x120306DC with retl $0x14."
+  },
+  "abi": {
+    "0x12030584": "Four stack arguments with callee cleanup ret 0x10: HDC, x accumulator, y, NUL-terminated text.",
+    "earlier_confusion": "The retl $0x14 at 0x120306DC belongs to adjacent routine 0x12030678, not text helper 0x12030584."
+  },
+  "status": "ABI contradiction resolved by function boundary; HDC/text mapping remains valid."
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "zlato2.native-gui-play-boundary.v4",
+  "module": "E:/Games/zlato22/Client.dll",
+  "static_contract": {
+    "update_callsite": "0x1203F8A1",
+    "event_processor": "0x1203E6E4",
+    "event_packet_entry_argument": "ESP+0x04 at INT3 function entry",
+    "event_packet_fields": {"+0x00": "object lookup key/payload", "+0x04": "event code", "+0x08": "payload", "+0x0C": "payload", "+0x10": "linked-list next"},
+    "object_lookup": "0x1203FBD4",
+    "resolved_object_fields": {"+0xC0": "object kind", "+0xC4": "object identifier/value"},
+    "resolved_object_sites": ["0x1203E739", "0x1203E78D", "0x1203E7B0"]
+  },
+  "probe_health_contract": {
+    "exception_code": "raw+0x00",
+    "exception_address_32": "raw+0x0C",
+    "raw+0x10": "NumberParameters in the 32-bit EXCEPTION_RECORD",
+    "arm_status": "exact original-byte read plus read-back requiring b'\\xcc'",
+    "event_counts": "DEBUG_EVENT code counters",
+    "exception_counts": "ExceptionCode counters",
+    "exception_addresses": "bounded 32-bit ExceptionAddress counters"
+  },
+  "coverage": {
+    "mode": "attach-after-window",
+    "arm_order": "INT3 patch/read-back occurs while DebugActiveProcess has the target stopped, before the first ContinueDebugEvent in the probe loop",
+    "limitation": "does not cover execution before DebugActiveProcess attaches; not launch-time coverage"
+  },
+  "last_runtime_attempt": {
+    "pid": 26408,
+    "hwnd": "0x490ADC",
+    "approved_launcher": "runtime/launcher/start-dxwnd.cmd",
+    "result": "no runtime claim; prior run superseded by health instrumentation"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "date": "20260915",
+  "binary": "E:/Games/zlato22/Server.dll",
+  "facts": [
+    "Server loader 0x140312C0 resolves a level section token and dispatches the literal section names doors:, triggers:, cell_groups:, points_entrance:, and persons:.",
+    "The doors: branch compares against string VA 0x1408FF04 and calls handler 0x140315F4 with type argument 0x20. The adjacent branches dispatch triggers: to 0x140315F4 with type 0x10, cell_groups: to 0x140319A0, points_entrance: to 0x14031844, and persons: to 0x140315F4 with type 0x02.",
+    "The proposed payload relation is position-compatible: Server method 0x14024584 copies a 0x108-byte BLK_DOOR record into server-object+0x48, while the Client registration/initializer path at 0x120C6130 and 0x12038D94 consumes descriptor fields through +0x38 and uses descriptor+0x10 as its Client-side kind selector. Server-object+0x48 is therefore a static candidate for the Client descriptor pointer; runtime pointer or byte equality remains unconfirmed.",
+    "Type-0x20 object allocation occurs in factory 0x1405C83C: it allocates 0x374 bytes, calls initializer 0x14024858, and the initializer installs vtable 0x1408F6C8. Vtable slot +0x18 resolves to method 0x14024584.",
+    "Method 0x14024584 receives the section stream as its first argument and a record/context value as its second argument, stores the second argument at object+0x04, parses the stream record, and copies exactly 0x42 dwords (0x108 bytes) into object+0x48. This is the Server-side consumer of one BLK_DOOR 0x108-byte record slot.",
+    "The door record path tests record+0x14 bit 0x02. When set, it passes record+0x4C and the record to helper 0x14005E78, then invokes 0x14017528 on the record. Helper 0x14005E78 resolves or creates a named server-side string/object entry; 0x14017528 updates record fields +0x14FC, +0x1500, +0x1504 and calls 0x140182F4.",
+    "No direct Client.dll EF_DOOR factory call is present in the statically decoded Server door handler. The static evidence supports a candidate shared payload layout, not a confirmed cross-module boundary: Server method 0x14024584 consumes a full BLK_DOOR slot, while Client parser 0x12038D94 consumes descriptor fields through +0x38. Exact runtime identity still requires a classified EF_DOOR hit."
+  ],
+  "verification": {
+    "section_dispatch": "llvm-objdump 0x140312C0..0x140315F4",
+    "door_handler": "llvm-objdump 0x140315F4..0x1403183F",
+    "door_factory": "llvm-objdump 0x1405C83C..0x1405C9D4",
+    "door_initializer": "llvm-objdump 0x14024858..0x1402489B",
+    "door_object_method": "llvm-objdump 0x14024584..0x14024855",
+    "door_helper": "llvm-objdump 0x14005E78..0x14005F83",
+    "door_state_update": "llvm-objdump 0x14017528..0x1401757B",
+    "literal_resolution": "PE section mapping; Server.dll .rdata VA 0x1408FF04..0x1408FF48",
+    "status": "static verified"
+  },
+  "next_pivot": "Compare Server method 0x14024584 field-by-field with Client EF_DOOR parser 0x12038D94 and then capture one runtime descriptor to prove the shared record identity."
+}

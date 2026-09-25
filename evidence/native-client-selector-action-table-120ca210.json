@@ -1,0 +1,21 @@
+{
+  "schema":"zlato2re.native-client-selector-action-table.v1",
+  "binary":"E:\\Games\\zlato22\\Client.dll",
+  "handler":"0x120ca210",
+  "boundary":{"handler_tail":"0x120ca717..0x120ca721","separate_helper":"0x120ca724"},
+  "selector_to_action":[
+    {"selector":"0x12","action":0,"callsite":"0x120ca32f","payload_call":"0x120ca33e"},
+    {"selector":"0x13","action":1,"callsite":"0x120ca352","payload_call":"0x120ca361"},
+    {"selector":"0x14","action":2,"callsite":"0x120ca375","payload_call":"0x120ca384"},
+    {"selector":"0x15","action":3,"callsite":"0x120ca398","payload_call":"0x120ca3a7"},
+    {"selector":"0x16","action":4,"callsite":"0x120ca3bb","payload_call":"0x120ca3ca"},
+    {"selector":"0x17","action":5,"callsite":"0x120ca3de","payload_call":"0x120ca3ed"},
+    {"selector":"0x18","action":6,"callsite":"0x120ca401","payload_call":"0x120ca410"},
+    {"selector":"0x19","action":7,"callsite":"0x120ca421","payload_call":"0x120ca430"},
+    {"selector":"0x1a","action":8,"callsite":"0x120ca441","payload_call":"0x120ca450"},
+    {"selector":"0x11","action":9,"callsite":"0x120ca461","payload_call":"0x120ca470"}
+  ],
+  "dispatcher_xrefs":{"target":"0x120a2354","count":10,"callers":["0x120ca33e","0x120ca361","0x120ca384","0x120ca3a7","0x120ca3ca","0x120ca3ed","0x120ca410","0x120ca430","0x120ca450","0x120ca470"]},
+  "classification":"state-gated selector/action dispatch; action names OPEN",
+  "runtime_status":"static only"
+}

@@ -1,0 +1,32 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded recovery of BCB1 returned-byte consumer",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:72169-72208",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74428-74458"
+  ],
+  "classification":{
+    "PROVEN":[
+      "At allocator mode 2, 0x0043A3AF calls 0x0043BCB1 with the input address and two output locations.",
+      "On nonzero return from 0x0043BCB1, 0x0043A3BB reads the byte at the returned pointer and shifts it left by 4 before returning that derived value.",
+      "On zero return, 0x0043A3C3 falls back to the alternate allocator IAT path instead of reading a returned-object byte.",
+      "The BCB1 implementation extracts a page-base component with &0xF000 and returns a pointer computed from that base plus an offset-derived subobject; it rejects addresses with (address & 0xF) != 0 and offsets below 0x100.",
+      "The same BCB1 returned pointer is passed as the third argument to BD08 in the fallback accounting subpaths at 0x0043A2AB and 0x0043A2ED, where BD08 consumes and clears its first byte."
+    ],
+    "INFERRED":[
+      "The returned object's first byte is a compact count whose unit is likely 16 bytes when converted by the A3AF caller's shift-left-four operation.",
+      "The A3AF caller is a size/accounting query over the same per-subpage object used by BD08.",
+      "BCB1's output locations likely expose aligned page base and residual allocator state to its caller."
+    ],
+    "OPEN":[
+      "Whether the byte counts 16-byte blocks, suballocations, or another unit.",
+      "Which routines increment the returned object's first byte.",
+      "Exact semantics of BCB1 output arguments and the alternate mode-2 allocator IAT path."
+    ],
+    "CONTRADICTED":[
+      "The assumption that BCB1's returned byte is only an opaque BD08 delta with no other consumer.",
+      "The assumption that BCB1 return values are used solely as pointers; A3AF also converts the first byte into a shifted scalar."
+    ]
+  },
+  "decision":"Treat the BCB1 returned object as shared per-subpage accounting state: A3AF reads its first byte as a shifted size/count, while A2AB/A2ED pass it to BD08 for accumulation and clearing."
+}

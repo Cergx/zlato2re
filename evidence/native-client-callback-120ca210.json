@@ -1,0 +1,17 @@
+{
+  "schema":"zlato2re.native-client-callback.v1",
+  "binary":"E:\\Games\\zlato22\\Client.dll",
+  "function":{"entry":"0x120ca210","inspected_end":"0x120ca2ca","calling_convention":"ret 4"},
+  "observed":[
+    "Reads callback argument from [esp+0x14]",
+    "Calls global object vtable +0x6c",
+    "Calls 0x1201aed8 with callback argument and stores result at global object +0x5b0",
+    "Calls 0x120c7358 with four zero arguments",
+    "If global state +0x4434 is zero, calls 0x12026834 and returns",
+    "Otherwise calls 0x120232d4; on success checks globals including state value 0x0d",
+    "When guards permit, calls global object vtable +0x14 with selector argument 1 at 0x120ca2c3"
+  ],
+  "classification":"Client-side callback/state dispatch; exact external event semantics OPEN",
+  "runtime_status":"static only",
+  "mapping":"PE .text RVA 0xca210; raw offset 0xca210; preferred base 0x12000000"
+}

@@ -1,0 +1,29 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded reconciliation of 0x46C3A4, 0x46C39C, and 0x46C3D8 roles",
+  "provenance":["evidence/native-parser-dispatcher-full-disassembly-20260916.txt:75496-75566","evidence/native-parser-dispatcher-full-disassembly-20260916.txt:80024-80039","evidence/native-parser-environment-table-abi-20260916.json","evidence/native-parser-environment-global-origin-blocker-20260916.json"],
+  "classification":{
+    "PROVEN":[
+      "Producer 0x43C7FB reads the temporary converted byte buffer from 0x46C3D8, parses NUL-terminated records, allocates the ANSI pointer table, stores its root in 0x46C39C, and finally frees 0x46C3D8 at 0x43C892-0x43C8A4.",
+      "The lazy initializer path around 0x43F862/0x43F994 instead reads 0x46C3A4 and traverses it as a NULL-terminated pointer array; this is a distinct global from both 0x46C39C and 0x46C3D8.",
+      "The only direct 0x46C3A4 write in the extracted dispatcher remains 0x43FD43, while 0x46C39C has separate producer writes at 0x43C83F and 0x43FCEF.",
+      "Therefore the converted-byte-buffer source used by 0x43C7FB cannot be identified with 0x46C3A4 from these call paths: 0x43C7FB explicitly uses 0x46C3D8.",
+      "The extracted evidence contains no static assignment that populates 0x46C3A4 from 0x46C3D8 or from a Windows environment API."
+    ],
+    "INFERRED":[
+      "0x46C3D8 is the temporary ANSI byte buffer for one table-building path, whereas 0x46C3A4 is an independent pointer-array source or cache consumed by the 0x43F994 path.",
+      "The two environment-style table paths may represent separate initialization stages or separate source formats."
+    ],
+    "OPEN":[
+      "Origin and owner of the initial nonzero 0x46C3A4 value.",
+      "Whether 0x46C3A4 entries are wide strings or pointers to another structure.",
+      "Why both the 0x46C3D8→0x46C39C producer and 0x46C3A4→0x43F994 path exist."
+    ],
+    "CONTRADICTED":[
+      "0x46C3A4 is the temporary converted byte buffer consumed by 0x43C7FB.",
+      "0x46C39C is populated exclusively by 0x43F994.",
+      "The existing static evidence identifies one unified source global for both table-building paths."
+    ]
+  },
+  "decision":"Reconciliation result: 0x46C3D8→0x43C7FB→0x46C39C is a separate, proven temporary-buffer/table producer path; 0x46C3A4→0x43F994 remains an independent unresolved pointer-array source. The origin blocker for 0x46C3A4 is confirmed, not widened."
+}

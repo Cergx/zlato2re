@@ -1,0 +1,167 @@
+{
+  "generated_by": "tools/snapshot_runtime.py",
+  "original": {
+    "root": "E:\\Games\\zlato2",
+    "files": {
+      "GoldenLand.exe": {
+        "path": "E:\\Games\\zlato2\\GoldenLand.exe",
+        "size": 372736,
+        "sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff"
+      },
+      "Client.dll": {
+        "path": "E:\\Games\\zlato2\\Client.dll",
+        "size": 1331200,
+        "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+      },
+      "Server.dll": {
+        "path": "E:\\Games\\zlato2\\Server.dll",
+        "size": 589824,
+        "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+      },
+      "dare.dll": {
+        "path": "E:\\Games\\zlato2\\dare.dll",
+        "size": 208896,
+        "sha256": "5060b2a671619744e09b3b1fea9354be023a89d8759f5083df3bdaa20d2d9a31"
+      },
+      "protect.dll": {
+        "path": "E:\\Games\\zlato2\\protect.dll",
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "saves": {
+      "slot0.sav": {
+        "path": "E:\\Games\\zlato2\\Saves\\slot0.sav",
+        "size": 555709,
+        "sha256": "a33787b16b91d770858a802ab489df246320af5af3914d0e2858c570e20a2d1c"
+      },
+      "slot1.sav": {
+        "path": "E:\\Games\\zlato2\\Saves\\slot1.sav",
+        "size": 495544,
+        "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+      },
+      "slot2.sav": {
+        "path": "E:\\Games\\zlato2\\Saves\\slot2.sav",
+        "size": 485433,
+        "sha256": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23"
+      },
+      "slot3.sav": {
+        "path": "E:\\Games\\zlato2\\Saves\\slot3.sav",
+        "size": 510851,
+        "sha256": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4"
+      },
+      "slot4.sav": {
+        "path": "E:\\Games\\zlato2\\Saves\\slot4.sav",
+        "size": 200091,
+        "sha256": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026"
+      },
+      "slot5.sav": {
+        "path": "E:\\Games\\zlato2\\Saves\\slot5.sav",
+        "size": 296462,
+        "sha256": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027"
+      },
+      "slot6.sav": {
+        "path": "E:\\Games\\zlato2\\Saves\\slot6.sav",
+        "size": 417845,
+        "sha256": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811"
+      }
+    }
+  },
+  "dxwnd": {
+    "root": "E:\\Games\\zlato22",
+    "files": {
+      "GoldenLand.exe": {
+        "path": "E:\\Games\\zlato22\\GoldenLand.exe",
+        "size": 372736,
+        "sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff"
+      },
+      "Client.dll": {
+        "path": "E:\\Games\\zlato22\\Client.dll",
+        "size": 1331200,
+        "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+      },
+      "Server.dll": {
+        "path": "E:\\Games\\zlato22\\Server.dll",
+        "size": 589824,
+        "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+      },
+      "dare.dll": {
+        "path": "E:\\Games\\zlato22\\dare.dll",
+        "size": 208896,
+        "sha256": "5060b2a671619744e09b3b1fea9354be023a89d8759f5083df3bdaa20d2d9a31"
+      },
+      "protect.dll": {
+        "path": "E:\\Games\\zlato22\\protect.dll",
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "version.dll": {
+        "path": "E:\\Games\\zlato22\\version.dll",
+        "size": 783360,
+        "sha256": "81a67d01f7ba6c4739f399d5ffe59dfd76244ec3cd33c3e0233ebb9376eb3a2a"
+      },
+      "dxwnd.ini": {
+        "path": "E:\\Games\\zlato22\\dxwnd.ini",
+        "size": 23,
+        "sha256": "396777a16d0084015d6bbad7b4e1041c8a0416a270a1c150ccb895276c7b9a12"
+      }
+    },
+    "saves": {
+      "slot0.sav": {
+        "path": "E:\\Games\\zlato22\\Saves\\slot0.sav",
+        "size": 159522,
+        "sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438"
+      },
+      "slot1.sav": {
+        "path": "E:\\Games\\zlato22\\Saves\\slot1.sav",
+        "size": 495544,
+        "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+      },
+      "slot2.sav": {
+        "path": "E:\\Games\\zlato22\\Saves\\slot2.sav",
+        "size": 485433,
+        "sha256": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23"
+      },
+      "slot3.sav": {
+        "path": "E:\\Games\\zlato22\\Saves\\slot3.sav",
+        "size": 510851,
+        "sha256": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4"
+      },
+      "slot4.sav": {
+        "path": "E:\\Games\\zlato22\\Saves\\slot4.sav",
+        "size": 200091,
+        "sha256": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026"
+      },
+      "slot5.sav": {
+        "path": "E:\\Games\\zlato22\\Saves\\slot5.sav",
+        "size": 296462,
+        "sha256": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027"
+      },
+      "slot6.sav": {
+        "path": "E:\\Games\\zlato22\\Saves\\slot6.sav",
+        "size": 417845,
+        "sha256": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811"
+      },
+      "slot7.sav": {
+        "path": "E:\\Games\\zlato22\\Saves\\slot7.sav",
+        "size": 52716,
+        "sha256": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810"
+      },
+      "slot8.sav": {
+        "path": "E:\\Games\\zlato22\\Saves\\slot8.sav",
+        "size": 341782,
+        "sha256": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168"
+      },
+      "slot9.sav": {
+        "path": "E:\\Games\\zlato22\\Saves\\slot9.sav",
+        "size": 160032,
+        "sha256": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60"
+      },
+      "Вертас.hero": {
+        "path": "E:\\Games\\zlato22\\Saves\\Вертас.hero",
+        "size": 284,
+        "sha256": "6dfdfa82e66539dac28fa3c5870a046bb628b7632b379abb8e6fb88f90ec9a38"
+      }
+    }
+  }
+}

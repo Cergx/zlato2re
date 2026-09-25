@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded 0x004100EC caller provenance",
+  "provenance":["evidence/native-level-stream-4100ec-callers-20260916.json","evidence/native-level-stream-4100ec-caller-40f42f-20260916.txt","evidence/native-level-stream-setup-41010c-contract-20260916.json"],
+  "classification":{
+    "PROVEN":["The only boundary-aware direct caller found for 0x004100EC is 0x0040F42F.","At 0x0040F42D it sets ECX=EDI, then calls 0x004100EC; therefore the consumer's EBX=EDI is the containing routine's object receiver.","Immediately before the consumer call, 0x0040F41A computes ECX=EDI+0x236C and calls 0x00413A04, then tests its result.","The caller dispatches this path only after object state checks involving [EDI+0x2134] and timer/state field [EDI+0x2364]."],
+    "INFERRED":["0x00413A04 is a pre-consumer reset/prepare operation on a separate inline subobject at EDI+0x236C, not the stream at EDI+0x11C.","0x0040F42F is a runtime update/reparse path for the same object whose inline stream fields are consumed by 0x004100EC."],
+    "OPEN":["Where EDI object's inline stream +0x2120/+0x2124/+0x2128 is initialized before this runtime path.","Whether 0x00413A04 prepares source data later consumed by EDI+0x11C or an independent subobject."],
+    "CONTRADICTED":["The hypothesis that 0x004100EC is called directly from the level loader without an object-specific pre-consumer preparation step."]
+  },
+  "decision":"Promote 0x0040F41A->0x00413A04->0x0040F42F->0x004100EC as the concrete runtime caller chain for the inline stream consumer.",
+  "next_preferred_step":"Inspect 0x00413A04 with its proven receiver EDI+0x236C and determine whether it copies/rebuilds bytes for the EDI+0x11C stream."
+}

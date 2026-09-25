@@ -1,0 +1,12 @@
+{
+  "schema": "zlato2re.native-goldenland-resource-service.v1",
+  "binary": "E:/Games/zlato22/GoldenLand.exe",
+  "facts": {
+    "client_mapping": "Client GetClientAPI copies context+0x04 into Client global 0x12110F38. GoldenLand context initialization sets context+0x04 from global 0x46C304. Therefore Client's host file/resource service receiver resolves to GoldenLand global 0x46C304.",
+    "bounded_wrapper": "GoldenLand routine 0x4012F4..0x40136D uses global 0x46C304 as an object. It reads the object's vtable, calls slot +0x14 with a caller argument plus a derived boolean (arg value == 1), and treats zero as success. On nonzero it calls slot +0x08 with the returned value, then slot +0x20 with the handle plus caller-owned data, stores the handle in wrapper object +0x08, clears +0x0C, calls slot +0x18 with a local output address, and returns 1. A zero slot +0x14 result returns zero immediately.",
+    "contract_boundary": "This proves 0x46C304 is an engine-owned resource/file service used by Client through 0x12110F38, and that at least one engine wrapper treats vtable +0x14 as a lookup/open-like operation and +0x08 as release. The exact resource-name normalization, VFS/package lookup, and meanings of slots +0x20/+0x18 require tracing the concrete object implementation or runtime calls.",
+    "globalmap_implication": "The globalmap creator's .csx/.bmp opens are therefore delegated from Client into the GoldenLand host service at 0x46C304; this is the correct next runtime/static boundary for proving packed asset resolution."
+  },
+  "raw_disassembly": "GoldenLand.exe 0x4012F4..0x40136D: mov ecx,[0x46C304]; mov ebp,[ecx]; ... call *0x14(%ebp); test eax,eax; ... call *0x8(%edx); ... call *0x20(%edx); ... call *0x18(%edx); mov eax,1; ret 8.",
+  "runtime_status": "static only"
+}

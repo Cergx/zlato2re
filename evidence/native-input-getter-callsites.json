@@ -1,0 +1,133 @@
+{
+  "callsites": [
+    [
+      "0x409945",
+      "dword ptr [eax + 0x6c]"
+    ],
+    [
+      "0x40b223",
+      "dword ptr [eax + 0x70]"
+    ],
+    [
+      "0x40b22a",
+      "dword ptr [eax + 0x74]"
+    ],
+    [
+      "0x40eaf3",
+      "dword ptr [edx + 0x6c]"
+    ],
+    [
+      "0x40eb10",
+      "dword ptr [esi + 0x64]"
+    ],
+    [
+      "0x40edf6",
+      "dword ptr [esi + 0x70]"
+    ],
+    [
+      "0x4107ca",
+      "dword ptr [edx + 0x50]"
+    ],
+    [
+      "0x410878",
+      "dword ptr [edx + 0x54]"
+    ],
+    [
+      "0x4109fd",
+      "dword ptr [edx + 0x58]"
+    ],
+    [
+      "0x410abd",
+      "dword ptr [edx + 0x4c]"
+    ],
+    [
+      "0x410d05",
+      "dword ptr [edx + 0x48]"
+    ],
+    [
+      "0x410d1b",
+      "dword ptr [edx + 0x44]"
+    ],
+    [
+      "0x410f05",
+      "dword ptr [eax + 0x54]"
+    ],
+    [
+      "0x411885",
+      "dword ptr [edx + 0x68]"
+    ],
+    [
+      "0x411c80",
+      "dword ptr [edx + 0x74]"
+    ],
+    [
+      "0x411cba",
+      "dword ptr [eax + 0x60]"
+    ],
+    [
+      "0x411cd6",
+      "dword ptr [eax + 0x5c]"
+    ],
+    [
+      "0x414f9d",
+      "dword ptr [esi + 0x58]"
+    ],
+    [
+      "0x414fd1",
+      "dword ptr [esi + 0x54]"
+    ],
+    [
+      "0x415038",
+      "dword ptr [esi + 0x74]"
+    ],
+    [
+      "0x415785",
+      "dword ptr [esi + 0x60]"
+    ],
+    [
+      "0x415f70",
+      "dword ptr [esi + 0x64]"
+    ],
+    [
+      "0x415f9c",
+      "dword ptr [edx + 0x68]"
+    ],
+    [
+      "0x415fe9",
+      "dword ptr [ebp + 0x5c]"
+    ],
+    [
+      "0x4171f7",
+      "dword ptr [eax + 0x48]"
+    ],
+    [
+      "0x4189f7",
+      "dword ptr [edx + 0x44]"
+    ],
+    [
+      "0x419825",
+      "dword ptr [ebx + 0x4c]"
+    ],
+    [
+      "0x419abe",
+      "dword ptr [eax + 0x54]"
+    ],
+    [
+      "0x41b513",
+      "dword ptr [ebx + 0x50]"
+    ],
+    [
+      "0x41e144",
+      "dword ptr [eax + 0x70]"
+    ],
+    [
+      "0x42640d",
+      "dword ptr [eax + 0x6c]"
+    ],
+    [
+      "0x42646d",
+      "dword ptr [eax + 0x68]"
+    ]
+  ],
+  "note": "indirect call offsets may include other objects sharing slots; each caller requires receiver identity and bounded context"
+}

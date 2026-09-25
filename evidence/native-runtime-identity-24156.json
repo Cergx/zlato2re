@@ -1,0 +1,21 @@
+{
+  "schema": "zlato2.native-runtime-identity.v2",
+  "pid": 24156,
+  "hwnd": "0x2410798",
+  "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+  "launcher": "runtime/launcher/start-dxwnd.cmd",
+  "status": "fresh-authoritative-run; rendered-main-menu-confirmed",
+  "evidence": [
+    "evidence/native-pid24156-postload.png"
+  ],
+  "discarded": [
+    "evidence/native-pid24156-fresh-launch.png: black initialization frame, not failure"
+  ],
+  "previous_pids": [
+    "9336",
+    "13648",
+    "10468",
+    "20468",
+    "40976"
+  ]
+}

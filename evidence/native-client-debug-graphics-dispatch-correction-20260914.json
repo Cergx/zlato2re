@@ -1,0 +1,19 @@
+{
+  "date": "2026-09-14",
+  "subject": "Correction: debug graphics slot provenance",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "callsite": {
+    "function": "0x1203509C",
+    "selection": "Reads [0x1210FD04]. If [ESI+0x00] is nonzero, selects [0x1210FD04+0x442C]; otherwise selects [0x1210FD04+0x4434].",
+    "store": "Selected object is stored in [0x12110804] at 0x120350DB.",
+    "dispatch": "At 0x1203510F-0x12035124, loads [0x12110804], reads its vtable, and calls vtable slot +0x44 with (selected_object, &local_zero).",
+    "result": "Return value is tested for negative at 0x12035125. Nonnegative results continue to text helper 0x12030584; negative results skip it.",
+    "cleanup": "On success, the same selected object is dispatched through vtable slot +0x68 at 0x1203514B-0x12035153."
+  },
+  "provenance": {
+    "selected_object": "The object is selected from manager/global fields +0x442C or +0x4434, not produced by 0x1202FE38.",
+    "debug_lookup": "0x1202FE38 is called separately at 0x120350FE for debug_info and updates the debug owner cache.",
+    "vtable_implementation": "Not statically resolved in this pass; no claim is made that slot +0x44 creates or returns an HDC."
+  },
+  "status": "indirect dispatch and object provenance proven; concrete vtable implementation remains unresolved"
+}

@@ -1,0 +1,133 @@
+{
+  "schema": "zlato2re.native-cgrp-mask-footprints.v1",
+  "source": "build/native-stage/levels/lvl/l10_1.lvl",
+  "formula": "cell=(x>>1,y>>1), bit=(x&1)+2*(y&1)",
+  "groups": [
+    {
+      "name": "default",
+      "count": 0,
+      "bbox": null,
+      "cells": 0,
+      "bits": []
+    },
+    {
+      "name": "cellgrp_into_top_house",
+      "count": 19,
+      "bbox": [
+        29,
+        39,
+        34,
+        43
+      ],
+      "cells": 8,
+      "bits": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "cellgrp_into_gray_house",
+      "count": 32,
+      "bbox": [
+        94,
+        48,
+        102,
+        55
+      ],
+      "cells": 12,
+      "bits": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "cellgrp_into_veranda",
+      "count": 20,
+      "bbox": [
+        144,
+        65,
+        149,
+        70
+      ],
+      "cells": 8,
+      "bits": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "cellgrp_into_lachuga",
+      "count": 21,
+      "bbox": [
+        26,
+        104,
+        32,
+        108
+      ],
+      "cells": 8,
+      "bits": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "cellgrp_into_kuznya",
+      "count": 38,
+      "bbox": [
+        24,
+        188,
+        31,
+        196
+      ],
+      "cells": 14,
+      "bits": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "cellgrp_into_furgon",
+      "count": 23,
+      "bbox": [
+        107,
+        129,
+        112,
+        134
+      ],
+      "cells": 10,
+      "bits": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "cellgrp_into_storozhka",
+      "count": 24,
+      "bbox": [
+        218,
+        120,
+        224,
+        126
+      ],
+      "cells": 10,
+      "bits": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ]
+}

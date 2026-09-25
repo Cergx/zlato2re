@@ -1,0 +1,45 @@
+{
+  "module": "Client.dll",
+  "function_range": "0x120C26FC-0x120C2778",
+  "receiver": "global input container [0x12110F48]",
+  "queries": [
+    {
+      "offset": "0x1B",
+      "absolute": "0x03C3B71B",
+      "binding": "0xCB",
+      "meaning": "DIK_LEFT"
+    },
+    {
+      "offset": "0x1C",
+      "absolute": "0x03C3B71C",
+      "binding": "0xCD",
+      "meaning": "DIK_RIGHT"
+    },
+    {
+      "offset": "0x1D",
+      "absolute": "0x03C3B71D",
+      "binding": "0xC8",
+      "meaning": "DIK_UP"
+    },
+    {
+      "offset": "0x1E",
+      "absolute": "0x03C3B71E",
+      "binding": "0xD0",
+      "meaning": "DIK_DOWN"
+    }
+  ],
+  "actions": {
+    "0x1B": "0x1202ED30(push 0x10, push 2)",
+    "0x1C": "0x1202ED30(push 0x10, push 1)",
+    "0x1D": "0x1202ED30(push 0x10, push 3)",
+    "0x1E": "0x1202ED30(push 0x10, push 4)"
+  },
+  "runtime_up": {
+    "identity": "PID 9336 HWND 0x0807CE",
+    "poll_breakpoint": "0x0040A6C4 if EAX=0xC8 and ECX=0x80",
+    "post_store_breakpoint": "0x0040A6CB hit",
+    "frame": "evidence/native-pid9336-after-up.png"
+  },
+  "correction": "mapping dump starts at absolute 0x03C3B708, which is mapping_base+0x08; prior offset labels were shifted by 8",
+  "limits": "visual frame unchanged; logical selection transition not claimed"
+}

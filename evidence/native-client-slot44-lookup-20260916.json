@@ -1,0 +1,12 @@
+{
+  "schema":"zlato2.native-client-slot44-lookup.v1",
+  "binary":"G:/goldenLand2/game/Client.dll",
+  "entry":"0x120CBF8C",
+  "chain":"0x120CBF8C -> 0x1200454C -> 0x1201A548",
+  "facts":[
+    "0x1200454C passes its caller-supplied key to 0x1201A548 and returns the found record's +0x04 value, or the original fallback value when lookup fails.",
+    "0x1201A548 hashes the supplied NUL-terminated key through 0x12003FC0, walks a bucket/tree rooted at object +0x0C, compares strings at node +0x00, follows node +0x08 on mismatch, and returns the matching node.",
+    "0x120CBF8C creates/obtains the Client-side keyed object, initializes its +0x339C field, and stores it in global [0x12110F5C]."
+  ],
+  "conclusion":"Client slot +0x44 is keyed-object lookup/initialization infrastructure. It is not an input-container accessor. The GoldenLand +0x44 call at 0x00410D1B supplies a key/value used to obtain the Client-side object later consumed by slot +0x48/+0x4C paths."
+}

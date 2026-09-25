@@ -1,0 +1,11 @@
+{
+  "source": "evidence\\native-parser-dispatcher-full-disassembly-20260916.txt",
+  "scan": "complete file line scan",
+  "hit_count": 1,
+  "hits": [
+    {
+      "line": 73162,
+      "text": "  43adf7: 68 68 34 44 00               \tpushl\t$0x443468               # imm = 0x443468"
+    }
+  ]
+}

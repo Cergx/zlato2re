@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded receiver/dataflow proof for 0x00418080",
+  "provenance":["evidence/native-parser-entry-state-transition-417f60-20260916.txt","evidence/native-parser-2634-operand-census-20260916.txt","evidence/native-parser-state2-producer-416eb0-20260916.txt"],
+  "classification":{
+    "PROVEN":["At 0x00418026..0x00418032, transition context field +0x2130 is loaded and stored into context +0x91AC as the current entry pointer.","The loop at 0x00418051..0x00418096 advances that current entry pointer by exactly 0x6688 and writes it back to context +0x91AC.","At 0x0041807A, the loop reloads context +0x91AC into ECX; 0x00418080 therefore compares the current per-entry object's +0x2634 against EBX as a DWORD.","The same current entry pointer is used at 0x004180E0 for +0x2630 and at 0x00418100 for +0x2614, proving the receiver identity within this transition loop.","No write to this per-entry +0x2634 is present in the bounded transition range."],
+    "INFERRED":["The ESI-based candidate at 0x004170DC likely refers to the same 0x6688-stride entry family, but direct ESI-to-+0x91AC alias proof is not present in this slice."],
+    "OPEN":["Producer of per-entry +0x2634.","Whether ESI at 0x004170DC aliases the current entry pointer used through +0x91AC.","Semantic meaning of the full DWORD +0x2634."],
+    "CONTRADICTED":["The hypothesis that ECX at 0x00418080 is an unrelated receiver; the bounded loop explicitly derives it from transition context +0x91AC, the 0x6688-stride entry pointer."]
+  },
+  "decision":"Promote ECX at 0x00418080 as a proven per-entry receiver in the transition allocation; keep ESI alias and +0x2634 producer unresolved.",
+  "next_preferred_step":"Trace the write-side path for +0x2634 within the 0x6688 entry initialization/loader routines, not the already-proven read loop."
+}

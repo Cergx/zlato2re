@@ -1,0 +1,25 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "callsite_dataflow": {
+    "address_range": "0x120C9F94..0x120C9FB5",
+    "lookup": "0x120C9F94 pushes 0x12125800 = console, sets ECX=0x121106A4, and calls 0x1202FE38.",
+    "result_use": "The lookup return in EAX is not consumed by the immediately following initializer call.",
+    "initializer_ecx": "0x120C9FA4 loads ECX=0x12110D9C, then calls 0x120980C4 at 0x120C9FAA.",
+    "classification": "The console lookup and 0x120980C4 call are adjacent initialization steps; a direct lookup-result → initializer dataflow is not proven here."
+  },
+  "initializer": {
+    "address": "0x120980C4",
+    "object": "ECX = 0x12110D9C at the callsite",
+    "object_field": "+0x54BC is passed to 0x120228A8 with global context 0x1210FD04, then reset to -1",
+    "local_setup": "Constructs a 0x54E4-byte local/state object through 0x12097DFC and 0x1209804C.",
+    "final_setup": "Calls 0x12098E34 on the initialized object."
+  },
+  "console_state_setup": {
+    "address": "0x12098E34",
+    "resource_field": "Consumes object+0x54BC through global context 0x1210FD04.",
+    "global_state": "Initializes global 0x12110D20..0x12110D88; sets 0x12110D20=0x7C, 0x12110D24=7, 0x12110D28=0x400, 0x12110D2C=0x258, 0x12110D88=0x800.",
+    "backend": "Passes the state block to 0x120223B8; on success obtains resources through 0x12022838, applies magenta color 0x00FF00FF, and issues a vtable +0x14 operation with flags 0x01000400."
+  },
+  "certainty": "The post-font sequence contains a console-key lookup followed by a separate initializer of global object 0x12110D9C. The initializer's internal resource/state behavior is proven; the direct relationship to the lookup result remains unresolved."
+}

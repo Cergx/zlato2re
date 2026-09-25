@@ -1,0 +1,49 @@
+{
+  "date": "20260916",
+  "step": "bounded BLK_DOOR to EF_DOOR lookup-field static join",
+  "scope": "Check whether the six serialized BLK_DOOR strings are statically proven to feed Client lookup fields +0x10C/+0x214; do not infer correlation from matching names.",
+  "provenance": {
+    "blk_door": "evidence/native-l1_3-door-records-20260916.json",
+    "tdsc_consumers": "evidence/native-client-tdsc-consumers-20260916.json",
+    "ef_door_fields": "evidence/native-client-ef-door-field-consumers-20260915.json",
+    "ef_door_parser": "evidence/native-client-ef-door-factory-parser-20260915.json",
+    "live_geometry": "evidence/native-client-geometry-live-trace-20260916.json"
+  },
+  "static_join": {
+    "blk_door_shape": {
+      "PROVEN": "L1_3 BLK_DOOR contains five records of six length-prefixed strings: door identifier, open trigger, close trigger, collision group, alternate identifier, and static-resource identifier.",
+      "OPEN": "No serialized field offset or parser instruction maps any of these six positions to an EF_DOOR incoming descriptor field or to intermediate-record fields +0x10C/+0x214."
+    },
+    "ef_door_descriptor": {
+      "PROVEN": "Client EF_DOOR parser copies incoming descriptor offsets 0x00..0x38 and separately resolves descriptor fields +0x2C and +0x30 through the external API string/resource lookup.",
+      "PROVEN_internal": "After the common copier, object +0x214 corresponds to source slot +0x210 in the six 0x108-byte internal chunks; this is an internal object/source relation, not proof of a serialized BLK_DOOR position.",
+      "OPEN": "The incoming descriptor fields copied at +0x00..0x38 are not statically joined to the six BLK_DOOR strings."
+    },
+    "tdsc_lookup_fields": {
+      "PROVEN": "The EF_DOOR resource path unconditionally invokes shared service slot +0x0C with fields +0x10C and +0x214 of the intermediate record returned by the descriptor/object predecessor. Valid indices then reach slot +0x1C and slot +0x34 to derive expanded TDSC records and descriptor entries.",
+      "OPEN": "The intermediate record containing +0x10C/+0x214 is not statically proven to be a BLK_DOOR record, and no instruction in this bounded evidence maps either field to one of the six serialized BLK_DOOR positions."
+    },
+    "runtime_sample_join": {
+      "PROVEN_under_assumed_va": "The existing live trace captured repeated kind-20 vtable calls and samples with +0x184/+0x188 pointer-like values; its return addresses match the static callers under the assumed VA mapping.",
+      "INFERRED": "The live +0x184/+0x188 values are consistent with the static geometry consumer's resolved TDSC/descriptor-entry pointer roles.",
+      "OPEN": "Runtime identity is address-assumed: loaded module base and image identity were not captured before arming. The samples do not identify a BLK_DOOR record or prove that a door string reached +0x10C/+0x214."
+    }
+  },
+  "classification": {
+    "PROVEN": [
+      "Client has a TDSC/trigger-resource lookup bridge through fields +0x10C and +0x214 of an intermediate record.",
+      "BLK_DOOR has six stable serialized string positions per record.",
+      "The bounded static evidence does not provide the missing BLK_DOOR-to-intermediate-record field mapping."
+    ],
+    "INFERRED": [
+      "The trigger names in BLK_DOOR and the TDSC lookup path may belong to the same runtime subsystem, but this remains a hypothesis rather than a name-based correlation claim."
+    ],
+    "OPEN": [
+      "Which parser/loader writes the intermediate record fields +0x10C and +0x214.",
+      "Whether either field is sourced from BLK_DOOR positions 1 or 2, or from another lookup/record layer.",
+      "A module-validated runtime descriptor capture that identifies one concrete EF_DOOR instance and its source record."
+    ],
+    "CONTRADICTED": []
+  },
+  "decision": "Do not change the game implementation or claim BLK_DOOR-to-EF_DOOR correlation. The next preferred step is a bounded static search for writers/constructors of the intermediate record fields +0x10C and +0x214, followed only if needed by a module-validated runtime descriptor capture."
+}

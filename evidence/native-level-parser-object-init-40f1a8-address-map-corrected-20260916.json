@@ -1,0 +1,7 @@
+{
+  "file_offset": "0x4e3c8",
+  "image_base": "0x400000",
+  "section": ".data1",
+  "mapped_rva": "0x813c8",
+  "mapped_va": "0x4813c8"
+}

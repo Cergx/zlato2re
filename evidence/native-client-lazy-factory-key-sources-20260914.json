@@ -1,0 +1,22 @@
+{
+  "date": "2026-09-14",
+  "subject": "Callers and keys of lazy registry factory 0x120CBF8C",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "callers": {
+    "0x120B727F": {
+      "key": "0x1213192C, within the crime-zone formatter string family; adjacent decoded literal at 0x12131930 is \"crime zone: \\t%s\"",
+      "role": "formats crime-zone output"
+    },
+    "0x120C29F7": {
+      "key": "0x12133440, literal \"Client\"",
+      "role": "formats client/location UI output"
+    }
+  },
+  "debug_info_comparison": {
+    "debug_key": "0x12125560 = \"debug_info\"",
+    "direct_reference_in_callers": false,
+    "result": "Neither discovered caller passes 0x12125560 directly. The observed lazy-factory callers are generic formatter/UI paths, not the debug_info owner path."
+  },
+  "conclusion": "The lazy factory at 0x120CBF8C is a generic key-to-payload registry accessor. Its two statically identified callers use formatter/UI keys; no debug_info registration is established by this path.",
+  "status": "proven static caller/key separation"
+}

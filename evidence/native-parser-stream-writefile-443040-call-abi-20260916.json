@@ -1,0 +1,35 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded IAT call-site ABI recovery for 0x443040",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:69406-69416 (instructions 0x438549-0x438566)",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:69441-69448 (instructions 0x4385BE-0x4385D3)",
+    "evidence/native-level-parser-object-init-40f1a8-address-map-dump-20260916.txt:16620-16622",
+    "evidence/native-lvl-binary-blocks.json:1366, 1370-1371"
+  ],
+  "classification":{
+    "PROVEN":[
+      "IAT VA 0x443040 is identified by the project import evidence as KERNEL32.WriteFile; 0x443034 is KERNEL32.GetLastError.",
+      "The descriptor-flag-0x80 staging branch at 0x438549 pushes five arguments in reverse order: overlapped=0, out-count pointer=&local(-0x0C), count=staged length, buffer=local 0x400-byte buffer, and resolved HANDLE.",
+      "The staging branch therefore matches WriteFile(HANDLE, buffer, count, &written, NULL), and its returned out-count is accumulated into the helper result.",
+      "The non-staging branch at 0x4385BE also pushes five arguments in reverse order: overlapped=0, out-count pointer=&local(-0x0C), count=[EBP+0x10], buffer=[EBP+0x0C], and resolved HANDLE from descriptor entry +0x00.",
+      "Both branches test the IAT return value; zero invokes GetLastError, while a nonzero return consumes the out-count and continues byte-count accounting."
+    ],
+    "INFERRED":[
+      "Both staging and non-staging branches use the same synchronous WriteFile ABI; the only difference is whether the source buffer is CRLF-staged or passed directly.",
+      "The returned out-count is the byte count consumed by 0x0043848E; 0x00438676 compares it against the pending span and sets stream flag 0x20 on a mismatch.",
+      "The earlier four-push discrepancy interpretation is invalid: the first push at 0x4385C1 supplies the fifth argument, overlapped=NULL."
+    ],
+    "OPEN":[
+      "Exact return/count behavior for partial writes where WriteFile succeeds but written bytes are less than requested.",
+      "Precise meaning of descriptor flags 0x20, 0x40, and 0x80.",
+      "Whether the stream error bit 0x20 is cleared by any later recovery path."
+    ],
+    "CONTRADICTED":[
+      "The claim that the non-staging branch exposes only four arguments.",
+      "The claim that the two 0x443040 call sites have unresolved or different stack ABIs."
+    ]
+  },
+  "decision":"Promote one shared five-argument KERNEL32.WriteFile ABI for both 0x0043848E branches; retain partial-write propagation as the remaining open behavior.",
+  "next_preferred_step":"Bounded trace of WriteFile success with written<count and the resulting stream flag 0x20 propagation."
+}

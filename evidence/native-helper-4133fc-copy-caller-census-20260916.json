@@ -1,0 +1,80 @@
+{
+  "binary": "E:\\Games\\zlato22\\GoldenLand.exe",
+  "section": ".text",
+  "targets": {
+    "4273136": "0x004133F0",
+    "4273148": "0x004133FC"
+  },
+  "matches": [
+    {
+      "va": "0x4134b1",
+      "target": "0x004133F0",
+      "bytes": "00ffb42414210000e83affffff8d0424508bcdff"
+    },
+    {
+      "va": "0x413817",
+      "target": "0x004133F0",
+      "bytes": "008d835420000050e8d4fbffff8b842434420000"
+    },
+    {
+      "va": "0x413853",
+      "target": "0x004133F0",
+      "bytes": "8b84243842000050e898fbffff8d44242050ff73"
+    },
+    {
+      "va": "0x4138d9",
+      "target": "0x004133F0",
+      "bytes": "008d835420000050e812fbffff8b842434420000"
+    },
+    {
+      "va": "0x41390a",
+      "target": "0x004133F0",
+      "bytes": "8b84243842000050e8e1faffff8b54240833c033"
+    },
+    {
+      "va": "0x413964",
+      "target": "0x004133F0",
+      "bytes": "202100005603d352e887faffff03de2bee75168b"
+    },
+    {
+      "va": "0x4156ed",
+      "target": "0x004133F0",
+      "bytes": "0000006a0c508bcbe8fedcffff33f6ffb4b4e800"
+    },
+    {
+      "va": "0x41572e",
+      "target": "0x004133F0",
+      "bytes": "0100006a06508bcbe8bddcffff8d842422010000"
+    },
+    {
+      "va": "0x41573f",
+      "target": "0x004133F0",
+      "bytes": "0100006a24508bcbe8acdcffff8b0d30d846008b"
+    },
+    {
+      "va": "0x415e21",
+      "target": "0x004133F0",
+      "bytes": "008d851804000050e8cad5ffff8d8d18040000e8"
+    },
+    {
+      "va": "0x419397",
+      "target": "0x004133F0",
+      "bytes": "008d834c71000050e854a0ffffa1c09b46008b80"
+    },
+    {
+      "va": "0x4193e7",
+      "target": "0x004133F0",
+      "bytes": "008d834c71000050e804a0ffffa1c09b46008b80"
+    }
+  ],
+  "classification": {
+    "PROVEN": [
+      "Exact relative-call target matches only."
+    ],
+    "INFERRED": [],
+    "OPEN": [
+      "Which caller copies bytes into primary+0x11C."
+    ],
+    "CONTRADICTED": []
+  }
+}

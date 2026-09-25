@@ -1,0 +1,33 @@
+{
+  "date":"2026-09-16",
+  "step":"static fallback mode determination from PE linker version",
+  "provenance":[
+    "evidence/pe-inventory.json:9-30",
+    "evidence/pe-inventory.json:210-231",
+    "evidence/native-parser-allocator-fallback-43ad3c-20260916.json",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73103-73119",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73225-73234"
+  ],
+  "classification":{
+    "PROVEN":[
+      "Original E:\\Games\\zlato2\\GoldenLand.exe is PE32 with MajorLinkerVersion=6 and MinorLinkerVersion=0.",
+      "DXWnd E:\\Games\\zlato22\\GoldenLand.exe has the same SHA-256 7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff and the same PE inventory record, so it is byte-identical for this selector input.",
+      "Fallback helper 0x0043AD3C reads NT-header byte +0x1A (MajorLinkerVersion) and byte +0x1B, returning both to the selector.",
+      "Selector code at 0x0043AEA4-0x0043AEAB compares MajorLinkerVersion against 6 and derives mode 3 for >=6, mode 2 otherwise.",
+      "Therefore the PE-header fallback for both inventoried GoldenLand.exe copies derives allocator mode 3."
+    ],
+    "INFERRED":[
+      "When the environment selector does not yield accepted mode 1/2/3, a normal launch of either inventoried executable should publish mode 3, assuming the module remains the same image at runtime.",
+      "MinorLinkerVersion is captured but does not affect the observed threshold branch."
+    ],
+    "OPEN":[
+      "Whether runtime environment data bypasses fallback with an explicit mode 1, 2, or 3 token.",
+      "Runtime verification of global 0x0047DD08 remains unavailable without a safely launched native process."
+    ],
+    "CONTRADICTED":[
+      "The hypothesis that the fallback selects mode 2 for the shipped executable.",
+      "The hypothesis that original and DXWnd copies have different selector-relevant PE linker metadata."
+    ]
+  },
+  "decision":"Static PE evidence closes the fallback branch for the shipped executable: MajorLinkerVersion=6 reaches the >=6 threshold, so fallback mode is 3. This does not prove the runtime environment path bypasses fallback."
+}

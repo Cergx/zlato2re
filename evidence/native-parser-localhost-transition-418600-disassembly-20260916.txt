@@ -1,0 +1,73 @@
+
+E:/Games/zlato22/GoldenLand.exe:	file format coff-i386
+
+Disassembly of section .text:
+
+00401000 <.text>:
+  418600: 55                           	pushl	%ebp
+  418601: 8b ec                        	movl	%esp, %ebp
+  418603: 6a ff                        	pushl	$-0x1
+  418605: 68 7c 16 44 00               	pushl	$0x44167c               # imm = 0x44167C
+  41860a: 64 a1 00 00 00 00            	movl	%fs:0x0, %eax
+  418610: 50                           	pushl	%eax
+  418611: 64 89 25 00 00 00 00         	movl	%esp, %fs:0x0
+  418618: 83 ec 20                     	subl	$0x20, %esp
+  41861b: 89 65 f0                     	movl	%esp, -0x10(%ebp)
+  41861e: 89 7d d4                     	movl	%edi, -0x2c(%ebp)
+  418621: 89 75 d8                     	movl	%esi, -0x28(%ebp)
+  418624: 89 5d dc                     	movl	%ebx, -0x24(%ebp)
+  418627: 89 4d e0                     	movl	%ecx, -0x20(%ebp)
+  41862a: e8 99 c8 ff ff               	calll	0x414ec8 <.text+0x13ec8>
+  41862f: 83 f8 02                     	cmpl	$0x2, %eax
+  418632: 74 27                        	je	0x41865b <.text+0x1765b>
+  418634: 8b 0d 68 c3 46 00            	movl	0x46c368, %ecx
+  41863a: 68 2a 01 00 00               	pushl	$0x12a                  # imm = 0x12A
+  41863f: 8b 01                        	movl	(%ecx), %eax
+  418641: ff 50 30                     	calll	*0x30(%eax)
+  418644: 8b 0d 58 d8 46 00            	movl	0x46d858, %ecx
+  41864a: 50                           	pushl	%eax
+  41864b: 8b 11                        	movl	(%ecx), %edx
+  41864d: ff 52 10                     	calll	*0x10(%edx)
+  418650: 8b 0d 58 d8 46 00            	movl	0x46d858, %ecx
+  418656: 8b 01                        	movl	(%ecx), %eax
+  418658: ff 50 14                     	calll	*0x14(%eax)
+  41865b: 8b 45 e0                     	movl	-0x20(%ebp), %eax
+  41865e: 8b 90 2c 21 00 00            	movl	0x212c(%eax), %edx
+  418664: 85 d2                        	testl	%edx, %edx
+  418666: 74 1a                        	je	0x418682 <.text+0x17682>
+  418668: 8b c8                        	movl	%eax, %ecx
+  41866a: 6a 01                        	pushl	$0x1
+  41866c: 68 70 23 48 00               	pushl	$0x482370               # imm = 0x482370
+  418671: e8 f6 fe ff ff               	calll	0x41856c <.text+0x1756c>
+  418676: 8b 45 e0                     	movl	-0x20(%ebp), %eax
+  418679: 83 80 38 21 00 00 01         	addl	$0x1, 0x2138(%eax)
+  418680: eb 2d                        	jmp	0x4186af <.text+0x176af>
+  418682: ff 15 0c 31 44 00            	calll	*0x44310c
+  418688: 50                           	pushl	%eax
+  418689: e8 14 ef 01 00               	calll	0x4375a2 <?SFINIT0_Init@@YAXXZ+0x8866>
+  41868e: 59                           	popl	%ecx
+  41868f: e8 18 ef 01 00               	calll	0x4375ac <?SFINIT0_Init@@YAXXZ+0x8870>
+  418694: 8b d8                        	movl	%eax, %ebx
+  418696: e8 11 ef 01 00               	calll	0x4375ac <?SFINIT0_Init@@YAXXZ+0x8870>
+  41869b: 8b 4d e0                     	movl	-0x20(%ebp), %ecx
+  41869e: 83 e3 0f                     	andl	$0xf, %ebx
+  4186a1: c1 e3 10                     	shll	$0x10, %ebx
+  4186a4: 0f b7 d0                     	movzwl	%ax, %edx
+  4186a7: 0b da                        	orl	%edx, %ebx
+  4186a9: 89 99 38 21 00 00            	movl	%ebx, 0x2138(%ecx)
+  4186af: 8b 4d e0                     	movl	-0x20(%ebp), %ecx
+  4186b2: e8 d1 ef ff ff               	calll	0x417688 <.text+0x16688>
+  4186b7: 8b 45 e0                     	movl	-0x20(%ebp), %eax
+  4186ba: 8b 0d c8 9b 46 00            	movl	0x469bc8, %ecx
+  4186c0: ba 01 00 00 00               	movl	$0x1, %edx
+  4186c5: 52                           	pushl	%edx
+  4186c6: 89 90 2c 21 00 00            	movl	%edx, 0x212c(%eax)
+  4186cc: e8 ff 9c fe ff               	calll	0x4023d0 <.text+0x13d0>
+  4186d1: a1 64 9c 46 00               	movl	0x469c64, %eax
+  4186d6: 8b 90 8c 00 00 00            	movl	0x8c(%eax), %edx
+  4186dc: 85 d2                        	testl	%edx, %edx
+  4186de: 75 0d                        	jne	0x4186ed <.text+0x176ed>
+  4186e0: 8b 0d 84 9c 46 00            	movl	0x469c84, %ecx
+  4186e6: 6a 00                        	pushl	$0x0
+  4186e8: e8 e3 9c fe ff               	calll	0x4023d0 <.text+0x13d0>
+  4186ed: a1 84 9c 46 00               	movl	0x469c84, %eax

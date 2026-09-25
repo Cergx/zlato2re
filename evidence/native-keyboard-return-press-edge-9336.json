@@ -1,0 +1,25 @@
+{
+  "identity": {
+    "pid": 9336,
+    "hwnd": "0x0807CE"
+  },
+  "key": "DIK_RETURN",
+  "index": "0x1C",
+  "current_state_cell": "0x03C3B370",
+  "press_edge_cell": "0x03C3AB70",
+  "release_edge_cell": "0x03C3AF70",
+  "down": {
+    "input": "verified foreground Enter key-down sent after conditional breakpoint installed",
+    "pre_store": {
+      "EAX": 28,
+      "ECX": "0x80",
+      "EDX": 28,
+      "A08_0x1c": "0x00000000",
+      "208_0x1c": "0x00000000"
+    },
+    "store": "0x0040A72E: [EBX+EDX*4+0x208] = 1",
+    "post_store_breakpoint": "0x0040A739",
+    "post_208_0x1c": "0x00000001"
+  },
+  "conclusion": "DIK_RETURN transition 0\u21920x80 and press-edge 0\u21921 proven for one native poll frame; release-edge not measured in this frame"
+}

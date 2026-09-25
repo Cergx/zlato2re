@@ -1,0 +1,79 @@
+{
+  "date": "20260916",
+  "step": "bounded Client exported setup callback inspection",
+  "scope": "Inspect only Client.dll 0x120C9CC0..0x120CA0CD, the concrete callback installed by GetClientAPI output slot +0x04, for descriptor construction or EF_DOOR registration edges.",
+  "provenance": {
+    "manifest": "tools/address-manifest.json",
+    "extraction": "evidence/client-disassembly-ranges.json",
+    "callback_boundary": "evidence/native-client-callback-boundaries.json",
+    "api_boundary": "evidence/native-client-getclientapi-boundary-20260915.json"
+  },
+  "range": {
+    "requested": "0x120C9CC0..0x120CA0CD",
+    "extracted": "0x120C9CC0..0x120CA0CD",
+    "boundary_mismatch": false,
+    "instructions": 251
+  },
+  "observed_direct_calls": [
+    "0x12003F58",
+    "0x12005430",
+    "0x12022990",
+    "0x120232D4",
+    "0x12025634",
+    "0x12026194",
+    "0x12026824",
+    "0x12028A00",
+    "0x12029134",
+    "0x1202935C",
+    "0x1202A174",
+    "0x1202E548",
+    "0x1202FE38",
+    "0x12030BBC",
+    "0x1203183C",
+    "0x12031FAC",
+    "0x120345C4",
+    "0x12036184",
+    "0x120365E8",
+    "0x12036E30",
+    "0x1204E01C",
+    "0x1205FE20",
+    "0x120708E0",
+    "0x12081400",
+    "0x1208A1D0",
+    "0x1208A6EC",
+    "0x1208C810",
+    "0x1208D414",
+    "0x120905EC",
+    "0x120980C4",
+    "0x1209A02C",
+    "0x1209A604",
+    "0x1209BEF0",
+    "0x1209C53C",
+    "0x1209FD10",
+    "0x120A96D4",
+    "0x120C0600",
+    "0x120C13E8",
+    "0x120C15B0",
+    "0x120C2460",
+    "0x120C2D38"
+  ],
+  "classification": {
+    "PROVEN": [
+      "The exact extracted range has no direct call target 0x120C6130 (EF_DOOR registration dispatcher).",
+      "The exact extracted range has no direct call target 0x120C20CC (EF_DOOR descriptor copier).",
+      "The callback directly reaches initialization/resource routines including 0x120C0600, 0x120C15B0, 0x1203183C, and 0x12031FAC.",
+      "The callback is the GetClientAPI output slot +0x04 target, while EF_DOOR registration remains Client-object vtable +0x50 rather than an exported callback."
+    ],
+    "INFERRED": [
+      "Within this bounded callback body, exported setup is a Client initialization/resource path, not the direct descriptor-registration producer."
+    ],
+    "OPEN": [
+      "Whether any called initialization routine indirectly constructs descriptors or reaches the external registration boundary.",
+      "The engine-context callback that invokes Client-object vtable +0x50 with a descriptor.",
+      "The intermediate-record constructor/copy writer for fields +0x10C/+0x214."
+    ],
+    "CONTRADICTED": []
+  },
+  "decision": "The exported setup callback is not a justified source range for intermediate-record writers or EF_DOOR registration. Keep the existing manifest range because it is now evidence-backed, but do not expand into its callees in this step.",
+  "next_preferred_step": "Bound one concrete callee only if its existing provenance shows descriptor/registration relevance; otherwise pivot to the engine-context caller of Client vtable 0x121332A0 +0x50."
+}

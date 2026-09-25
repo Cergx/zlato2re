@@ -1,0 +1,21 @@
+{
+  "date":"2026-09-15",
+  "binary":"E:/Games/zlato22/Client.dll",
+  "function":"0x1203E6E4",
+  "bridge":"0x120C141C -> 0x120C1370 -> 0x120BF928",
+  "observed_parameter_paths":[
+    {"source":"event class 0x47/0x48/0x49, resolved object type 6, lookup result 0x42","dispatch_index":"0x42","meaning":"index supplied to 0x120C1EEC before entering the 0x120C1370/DARE playback path"},
+    {"source":"event class 0x47/0x48/0x49, resolved object type 6, lookup result other than 0x42","dispatch_index":"0x53","meaning":"alternate index supplied to 0x120C1EEC before entering the 0x120C1370/DARE playback path"},
+    {"source":"event class 0x27/0x3F, no resolved result, boolean flag path","dispatch_index":0,"meaning":"index supplied to 0x120C1EEC"},
+    {"source":"event class 0x27/0x3F, no resolved result, alternate boolean path","dispatch_index":1,"meaning":"index supplied to 0x120C1EEC"},
+    {"source":"event class 0x27/0x3F, resolved result available","dispatch_index":"resolved_result","meaning":"resolved value supplied to 0x120C1EEC"}
+  ],
+  "resolved_table_value":"0x120C1EEC returns [runtime_global_0x12110F1C + dispatch_index*4]; its downstream semantic value is not established by the current trace.",
+  "consumer":"0x120BF928 is proven by DARE evidence to perform sample/stream playback and channel-attribute updates; literal -0x65 is a DARE_ChannelSetAttributes attribute value, not a generic host-action code.",
+  "native_menu_scope":{
+    "game_menu_object_ids":[1,2,3,4,5,6],
+    "labels":["Назад","Сохранить","Загрузить","Настройки","Меню","Выход"],
+    "status":"No producer-side store or runtime packet capture links these six script IDs to the resolved lookup key, child+0x9C, object+0x40, object+0xC4, or the observed playback parameters."
+  },
+  "conclusion":"The GUI-to-DARE parameter path is mapped, but no menu-action mapping is claimed. OBJECT_ID remains parser_frame+0x40 only; menu correlation requires a producer-side assignment or runtime packet capture."
+}

@@ -1,0 +1,13 @@
+{
+  "entry": "0x00402B94",
+  "range": "0x00402B94..0x00402C19",
+  "abi": "ECX state object; cdecl-like ret no args",
+  "guard": "[this+2] bit 0x4 controls recomputation",
+  "cases": [
+    "word [this] == 0: parse [this+4] via 0x00436499 into [this+0x108]",
+    "word [this] == 3: convert float [this+0x10C] to integer into [this+0x108]",
+    "other: [this+0x108]=0"
+  ],
+  "cleanup": "clears bit 0x4 in word [this+2]",
+  "interpretation": "generic state-value resolver used by game_load before save path formatting; exact UI slot ownership remains OPEN"
+}

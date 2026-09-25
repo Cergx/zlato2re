@@ -1,0 +1,13 @@
+{
+  "schema":"zlato2.native-input-loop-ownership.v1",
+  "module":"G:/goldenLand2/game/GoldenLand.exe",
+  "routine_range":"0x40AD7C..0x40B16F",
+  "findings":[
+    "0x40ADD5 calls an object vtable slot +0x24 with 0x10-byte argument and stores returned status at 0x454804.",
+    "0x40AE04 calls GetCursorPos for state at EBX+0xF94; 0x40AE0A obtains the current window; 0x40AE12 calls ScreenToClient.",
+    "Client coordinates are compared against previous coordinates at 0x40AE22..0x40AE3C and set a movement/input-changed flag at EBX+0xF68.",
+    "The remainder updates keyboard edge flags at EBX+0xF34..0xF54 and timing counters at EBX+0xFB4..0xFD0; no world projection or TDSC rectangle calculation appears in this range."
+  ],
+  "conclusion":"0x40AD7C is the executable input/state polling loop, not the world-coordinate projection hook. Future projection tracing should follow the changed-coordinate flag at EBX+0xF68 or the 0x40ADD5 vtable call, rather than repeating cursor screen points.",
+  "source":"llvm-objdump -D -Mintel GoldenLand.exe 0x40AD7C..0x40B170"
+}

@@ -1,0 +1,10 @@
+{
+  "schema":"zlato2.native-runtime-type7-only-accounting.v1",
+  "process":{"pid":8720,"scene":"L1_3 opening tutorial after dialogue completion"},
+  "probe":"--type7-only --no-drive",
+  "targets":["Client.dll:0x120451CC"],
+  "counts":{"exception_addresses_0x120451cc":5991,"raw_target_counts_0x120451cc":5991,"hits_0x120451cc":5991,"context_failures":{}},
+  "sample":{"receiver":"0x455A0A8","+0x1C":"0xD4","+0x20":"0x112","+0xA8":"0x54","+0xB0":"0x2DE","+0xB4":"0x22","+0xC4":"0x455ADE8"},
+  "conclusion":"The earlier mismatch was breakpoint flooding from the rectangle helper: single-step events for the flooded thread prevented reliable hit-list attribution. With only 0x120451CC armed, raw counter, exception address count, and hits agree exactly. All captured type-7 receivers in the sample are kind 0x54; no 0x53 was observed in this window.",
+  "source":"artifact://7376"
+}

@@ -1,0 +1,25 @@
+{
+  "method": "dynamic PostMessageW WM_MOUSEMOVE/LBUTTONDOWN/LBUTTONUP",
+  "window": [
+    18156148,
+    "GoldenLand v1.3 (Apr 19 2004 10:44:02)"
+  ],
+  "client": [
+    768,
+    236
+  ],
+  "screen": [
+    777,
+    272
+  ],
+  "before": {
+    "hwnd": 18156148,
+    "pid": 17328,
+    "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)"
+  },
+  "after": {
+    "hwnd": 18156148,
+    "pid": 17328,
+    "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)"
+  }
+}

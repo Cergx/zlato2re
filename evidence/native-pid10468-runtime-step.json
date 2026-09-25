@@ -1,0 +1,9 @@
+{
+  "pid": 10468,
+  "hwnd": 132726,
+  "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+  "timestamp_utc": "2026-09-13T10:08:02.856462+00:00",
+  "before": "evidence/native-pid10468-before-input.png",
+  "after_enter": "evidence/native-pid10468-after-enter.png",
+  "observation": "Foreground validation passed; Enter sent; menu remained visually on main menu."
+}

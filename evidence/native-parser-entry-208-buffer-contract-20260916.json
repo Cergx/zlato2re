@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded destination contract for entry+0x208 helper path",
+  "provenance":["evidence/native-parser-dispatcher-full-disassembly-20260916.txt:1762-1828","evidence/native-parser-dispatcher-full-disassembly-20260916.txt:31080-31088","evidence/native-parser-state2-producer-416eb0-20260916.txt:208-214"],
+  "classification":{
+    "PROVEN":["At 0x004198F3, the initializer forms destination pointer entry+0x208 and passes it as the first explicit argument to 0x0040219C, with size 0x104 and key pointer 0x482384 as the other arguments.","Helper 0x0040219C treats its first explicit argument as destination buffer, checks it, and copies/terminates formatted byte data into that buffer; its callee cleanup is ret 0xC.","The helper's visible writes target the supplied destination buffer and its own receiver-side allocation state; no write targets entry+0x2634.","The same entry+0x208 pointer is later passed as arg2 to provider slot +0x48 at 0x004171F7."],
+    "INFERRED":["entry+0x208 is a bounded text/resource buffer or buffer subobject initialized before provider submission."],
+    "OPEN":["Whether provider slot +0x48 reads or mutates this buffer.","Exact format represented by key 0x482384.","Producer of entry+0x2634 remains unresolved."],
+    "CONTRADICTED":["The hypothesis that helper 0x0040219C writes the per-entry +0x2634 field; its destination is entry+0x208."]
+  },
+  "decision":"Treat entry+0x208 as the provider-facing buffer boundary and exclude 0x0040219C from +0x2634 producers.",
+  "next_preferred_step":"Resolve provider slot +0x48 target or inspect its handling of the entry+0x208 buffer."
+}

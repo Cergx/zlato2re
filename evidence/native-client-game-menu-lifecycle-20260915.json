@@ -1,0 +1,24 @@
+{
+  "date":"2026-09-15",
+  "binary":"E:/Games/zlato22/Client.dll",
+  "global":"0x12110BEC",
+  "helpers":{
+    "0x1208A264":{
+      "argument":"ret 4; argument at [esp+0x2C]",
+      "active_gate":"returns immediately when object+0x198 is zero",
+      "active_path":"argument nonzero selects service/resource update using manager dimensions; argument zero uses alternate service path",
+      "common_tail":"resets 0x121106A4+0x14 to 0xFFFFFF; calls 0x1203E50C with object+0x04 and the argument; queries service event 0x2B",
+      "deactivate":"on successful event query, calls 0x1204BF60, clears object+0x198, sends literal gv_pause 0 through 0x12110F44.vtable+0x10, then calls 0x12110F48.vtable+0x6C",
+      "meaning":"object+0x198 is an active/visible menu state gate; argument zero is a confirmed close/deactivation path"
+    },
+    "0x1208A36C":{
+      "gate":"returns if 0x12110924 pointee is zero or object+0x198 is zero",
+      "active_path":"resolves object+0x04 through 0x1203F7E4, updates GUI/resource state through 0x1203E3A8 and 0x12089C90, then iterates linked object+0x10 entries",
+      "meaning":"post-update/render/resource traversal for active game menu; no button ID dispatch observed"
+    },
+    "0x1208A3EC":{
+      "meaning":"constructor/reset path: sets object+0x19C=-1, +0x198=0, +0x1A0=0, +0x1A4=0 and initializes object+0xD0"
+    }
+  },
+  "conclusion":"The menu lifecycle is now bounded: 0x198 gates active visibility, 0x1208A264(0) closes and issues gv_pause 0, while 0x1208A36C traverses active GUI resources. Button action routing remains outside these helpers."
+}

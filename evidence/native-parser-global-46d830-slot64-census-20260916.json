@@ -1,0 +1,36 @@
+{
+  "date": "20260916",
+  "step": "bounded owner and slot +0x64 census for opcode 18 provider call",
+  "provenance": [
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt (full 83335-line corpus)",
+    "evidence/native-parser-opcode-case-415f09-20260916.json"
+  ],
+  "method": "Boundary-aware text census over the complete disassembly file; correlate exact FF /reg +0x64 call encodings with the preceding absolute global load. No binary or external file modified.",
+  "classification": {
+    "PROVEN": [
+      "The complete corpus contains 64 textual references to absolute global address 0x0046D830.",
+      "The complete corpus contains exactly two direct call patterns with displacement +0x64: 0x0040EB10 and 0x00415F70.",
+      "At 0x00415F70, the preceding setup at 0x00415F5E loads ECX from global 0x0046D830, then 0x00415F64-0x00415F6E prepares and pushes the case values before call [ESI+0x64].",
+      "The other direct +0x64 call at 0x0040EB10 is preceded by a load from different global 0x0046D858, not 0x0046D830.",
+      "This census provides no direct static vtable pointer value for the object stored at 0x0046D830 and no direct target address for its slot +0x64."
+    ],
+    "INFERRED": [
+      "Within the inspected opcode-18 path, 0x0046D830 is the global provider/service object whose vtable slot +0x64 receives the observed call.",
+      "The provider target may be recoverable only after resolving the runtime/static value stored at 0x0046D830 or finding a constructor/vtable assignment path."
+    ],
+    "OPEN": [
+      "Vtable pointer and concrete target address for [0x0046D830]+0x64.",
+      "Owner type and provider side effects.",
+      "Whether indirect calls through other registers reference the same slot without the exact FF /reg +0x64 byte pattern."
+    ],
+    "CONTRADICTED": [
+      "The hypothesis that the opcode-18 callsite alone proves the concrete provider target or full ABI.",
+      "The hypothesis that the second direct +0x64 call is another 0x0046D830 callsite; it uses 0x0046D858."
+    ]
+  },
+  "callsite_census": [
+    {"address":"0x0040EB10","global_load":"0x0046D858","encoding":"call [ESI+0x64]","same_owner":false},
+    {"address":"0x00415F70","global_load":"0x0046D830","encoding":"call [ESI+0x64]","same_owner":true}
+  ],
+  "decision": "Resolve the bounded owner census only to global-object identity: opcode 18 calls slot +0x64 on the object loaded from 0x0046D830. Concrete vtable target, owner type, cleanup, and provider ABI remain unresolved rather than inferred from the callsite."
+}

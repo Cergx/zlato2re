@@ -1,0 +1,29 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded environment-table runtime allocator-mode order census",
+  "provenance":["evidence/native-parser-dispatcher-full-disassembly-20260916.txt:78225-78245","evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73120-73264","evidence/native-parser-dispatcher-full-disassembly-20260916.txt:79924-80050","evidence/native-parser-dispatcher-full-disassembly-20260916.txt:80134-80191","evidence/native-parser-dispatcher-full-disassembly-20260916.txt:80451-80520","evidence/native-parser-dispatcher-full-disassembly-20260916.txt:68473-68515","evidence/native-parser-environment-table-abi-20260916.json","evidence/native-parser-environment-global-origin-blocker-20260916.json"],
+  "classification":{
+    "PROVEN":[
+      "The complete extracted disassembly has one direct call to 0x43F862, at 0x43E40F; the target function entry is 0x43F862.",
+      "0x43F862 calls 0x43F994 at 0x43F880 when its auxiliary list is absent; 0x43F994 calls 0x43FCAA at 0x43F9E4, and 0x43FCAA performs environment-table growth through 0x43A0D6 at 0x43FD8E or 0x43FDB6.",
+      "The complete evidence corpus contains no additional direct caller of 0x43F862 and no recovered absolute function-pointer assignment whose value is 0x43F862; an indirect entry not represented in the extracted corpus remains possible.",
+      "Allocator initialization at 0x437BF8 calls 0x43AEB1, and 0x43AEB1 stores selector output into 0x47DD08 at 0x43AED9."
+    ],
+    "INFERRED":[
+      "The normal direct caller 0x43E40F may reach 0x43F862 after allocator initialization if its surrounding startup sequence invokes 0x437BF8 first, but that temporal order is not established by this census.",
+      "The table growth callsite itself does not override or force a concrete allocator mode; 0x43A376 reads the current global 0x47DD08."
+    ],
+    "OPEN":[
+      "Top-level caller and complete call order for 0x43E40F and 0x43F862.",
+      "Any indirect entry into 0x43F862 through an unrecovered function pointer or external module.",
+      "Runtime value of 0x47DD08 immediately before an actual 0x43A0D6 environment-table resize.",
+      "Whether any path reaches table growth before allocator initialization."
+    ],
+    "CONTRADICTED":[
+      "The claim that 0x437BF8→0x43AEB1 alone proves temporal ordering before every 0x43F862 call.",
+      "The claim that environment-table growth statically always uses HeapReAlloc.",
+      "The claim that the table manager itself assigns allocator mode."
+    ]
+  },
+  "decision":"Reproducible static order-blocker: the direct caller census, grounded at dispatcher lines 78225-78245, finds only 0x43E40F→0x43F862 and no recovered indirect entry, but the caller of 0x43E40F and its order relative to allocator initialization are not present in the recovered call graph. Therefore runtime mode remains OPEN; no temporal inference is promoted to PROVEN."
+}

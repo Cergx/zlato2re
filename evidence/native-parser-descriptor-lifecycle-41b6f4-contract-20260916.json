@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded enclosing routine for descriptor release",
+  "provenance":["evidence/native-parser-descriptor-release-41b860-entry-20260916.txt","evidence/native-parser-descriptor-release-41b860-context-20260916.txt","evidence/native-parser-descriptor-9168-xref-contract-20260916.json"],
+  "classification":{
+    "PROVEN":["The 0x0041B860 clear lies inside routine 0x0041B6F4, whose prologue saves ECX at [EBP-0x14] and writes vtable 0x00482070 to [ECX].","Routine 0x0041B6F4 calls 0x00417688 immediately after vtable installation, then initializes/clears parser fields around +0x919C/+0x91A0/+0x91A8 and later releases +0x9164 and +0x9168 through 0x00402FAC/0x0041C2C4 before zeroing +0x9168/+0x916C/+0x9170.","No direct E8 caller of address 0x0041B860 exists; 0x0041B860 is an internal basic-block address, not a standalone function entry.","The strongest candidate for +0x9168 initialization is the early call 0x00417688 or an indirect path reached from it; the shown routine itself only proves cleanup/zeroing of +0x9168."],
+    "INFERRED":["0x0041B6F4 is a parser-object lifecycle routine (constructor/reset or destructor-compatible reinitialization) whose vtable setup and cleanup sequence bracket descriptor ownership.","0x00417688 likely initializes the descriptor-related field family before later cleanup code runs."],
+    "OPEN":["Exact semantics of 0x00417688 and whether it writes this+0x9168.","Whether 0x0041B6F4 is constructor, reset, or exception-cleanup path despite its vtable write."],
+    "CONTRADICTED":["The hypothesis that 0x0041B860 is an independent release function with direct callers."]
+  },
+  "decision":"Promote 0x0041B6F4 as the enclosing descriptor lifecycle routine and pivot from nonexistent 0x0041B860 callers to the early initializer call 0x00417688.",
+  "next_preferred_step":"Inspect exact body 0x00417688 for writes to +0x9168/+0x9164/+0x916C/+0x9170."
+}

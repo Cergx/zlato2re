@@ -1,0 +1,33 @@
+{
+  "date": "20260916",
+  "step": "bounded stream-copy caller cluster inspection",
+  "scope": "Inspect 0x00413780..0x004139A0 around copy-helper callers 0x00413817, 0x00413853, 0x004138D9, 0x0041390A, and 0x00413964.",
+  "provenance": [
+    "evidence/native-helper-4133f0-caller-cluster-20260916.txt",
+    "evidence/native-helper-4133fc-copy-caller-census-20260916.json",
+    "evidence/native-helper-412820-stream-append-contract-20260916.json"
+  ],
+  "classification": {
+    "PROVEN": [
+      "The inspected routine uses a local stream object at stack address ESP+0x20; its setup path calls 0x0041286C and later 0x00413428 on that local object.",
+      "At 0x0041380A..0x00413817 it passes source pointer EBX+0x2054 and count EBX+0x405C to copy helper 0x004133F0, with destination stream object ESP+0x20.",
+      "At 0x004138D2..0x004138D9 it repeats the same source-to-local-stream copy path after resetting a separate local stream state.",
+      "At 0x0041395D..0x00413964 it copies chunks from a local source region into the same local stream object through 0x004133F0.",
+      "These inspected callers do not pass primary+0x11C as the destination receiver; they populate stack-local stream objects used by this routine."
+    ],
+    "INFERRED": [
+      "The 0x00413780..0x004139A0 routine is a parser/serialization staging path that constructs temporary bounded streams from object-owned buffers.",
+      "Its copy-helper callers are not the direct producer of the level-loader caller's embedded stream unless a separate, unobserved copy of identity exists."
+    ],
+    "OPEN": [
+      "Which caller, if any, copies into primary+0x11C rather than a stack-local stream.",
+      "Semantic identity of object fields +0x2054 and +0x405C in this staging routine.",
+      "Remaining copy-helper callers outside this inspected cluster."
+    ],
+    "CONTRADICTED": [
+      "The hypothesis that copy-helper callers 0x00413817/0x00413853/0x004138D9/0x0041390A/0x00413964 directly populate primary+0x11C."
+    ]
+  },
+  "decision": "Exclude the inspected 0x00413780..0x004139A0 local-stream cluster from the primary+0x11C producer path; retain it as a separate temporary serialization path.",
+  "next_preferred_step": "Bound the remaining copy-helper caller candidates with receiver identity, prioritizing 0x00415xxx only if its destination can be proven equal to primary+0x11C."
+}

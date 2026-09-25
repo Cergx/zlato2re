@@ -1,0 +1,36 @@
+{
+  "artifact": "native-server-helper-1404dd6c-index-dataflow",
+  "date": "2026-09-16",
+  "derived_from": [
+    {"path": "evidence/native-server-helper-1404dd6c-type4-20260916.txt", "sha256": "66941437a82b57739df19ab9af081a73fee32b603f5af92c642d7bd37c47b8d1"},
+    {"path": "evidence/native-server-helper-1404dd6c-match-vs-insert-cfg-20260916.json", "sha256": "8d4c8ceb4855f65e6b3cf08d55391aadadcc93bae1a1cb2cb64e57f02db0f7d8"}
+  ],
+  "symbolic_data_flow": {
+    "match_route": {
+      "index": "i = EBX at 0x1404E154",
+      "scale": "EDX = 2*i at 0x1404E151; saved at 0x1404E2E6; restored as EAX at 0x1404E355",
+      "clear_address": "table + (2*i)*4 + 4 at 0x1404E35C"
+    },
+    "insertion_route": {
+      "index": "i = EBX after free-slot scan; EBX may equal old bound via 0x1404E1AF",
+      "growth": "When EBX >= bound at 0x1404E1B1, capacity growth is requested at 0x1404E1B5..0x1404E1BD before insertion",
+      "writes": ["table + 8*i + 4 = 0 at 0x1404E1EF", "table + 8*i = input at 0x1404E1F7"]
+    },
+    "algebraic_identity": "For a common numeric index i: table + 8*i + 4 == table + (2*i)*4 + 4.",
+    "route_constraint": "This identity is arithmetic only; match and insertion operations are mutually exclusive paths in one helper invocation and do not prove simultaneous writes to one slot."
+  },
+  "classification": {
+    "PROVEN": [
+      "Match route derives its clear address from the scan-selected EBX through EDX=2*EBX.",
+      "Insertion route uses the chosen insertion/new-slot EBX after free-slot scan, including the old-bound growth case.",
+      "The two address expressions are algebraically identical for a common numeric index i."
+    ],
+    "INFERRED": ["The matched clear and insertion write the same slot layout when compared across invocations with equal index values."],
+    "OPEN": ["Semantic role of the two DWORD fields.", "Whether runtime invocations reuse an index across routes."],
+    "CONTRADICTED": ["The claim that algebraic address identity proves both writes occur in one invocation."]
+  },
+  "provenance": [
+    "evidence/native-server-helper-1404dd6c-type4-20260916.txt",
+    "evidence/native-server-helper-1404dd6c-match-vs-insert-cfg-20260916.json"
+  ]
+}

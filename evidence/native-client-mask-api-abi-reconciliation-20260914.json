@@ -1,0 +1,11 @@
+{
+  "date": "2026-09-14",
+  "binary": "runtime/original-game/GoldenLand.exe",
+  "facts": {
+    "loader_tail": "At 0x0042C6D2 the loader reads pointer 0x0046C208, copies six DWORDs from [0x0046C208] into 0x0046D8A0..0x0046D8B4, returns 1, and does not write 0x0046C208 in this tail.",
+    "client_abi": "Client.dll GetClientAPI at 0x120CA88C receives arg1=[ESP+0x0C] and arg2=[ESP+0x10]. It stores arg1 in 0x121112F0, initializes the arg2 table, installs callback/function pointers into that table, then reads arg1 fields including +0xA4 into Client globals. It does not establish ownership of GoldenLand 0x0046C208 from the inspected body.",
+    "server_abi": "Server.dll GetServerAPI at 0x1405CBF0 receives arg1=[EBP+0x08] and arg2=[EBP+0x0C], stores arg1 in 0x140891BC, initializes the arg2 table, and reads arg1 +0xA4 into Server global 0x14088E30.",
+    "shared_service": "Separately, GoldenLand initialization at 0x0042C479 writes global 0x00469D64 to host API field 0x0046C2A4, i.e. host object 0x0046C200 +0xA4, before the plugin callbacks."
+  },
+  "conclusion": "The shared-service bridge is proven through host API +0xA4 and does not depend on assigning ownership of the post-callback pointer 0x0046C208 or output table 0x0046D8A0. Those loader-tail roles remain distinct until a writer trace for 0x0046C208 is recovered."
+}

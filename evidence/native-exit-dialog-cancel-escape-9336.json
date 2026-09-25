@@ -1,0 +1,11 @@
+{
+  "identity": {
+    "pid": 9336,
+    "hwnd": "0x0807CE"
+  },
+  "pre": "native exit confirmation dialog visible",
+  "input": "verified Escape key-down/up",
+  "post_frame": "evidence/native-pid9336-after-dialog-escape.png",
+  "result": "exit confirmation dialog closed; main menu restored",
+  "conclusion": "Escape action is also native dialog cancel/back path; no process termination"
+}

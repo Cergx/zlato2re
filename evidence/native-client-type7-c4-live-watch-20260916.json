@@ -1,0 +1,30 @@
+{
+  "date": "20260916",
+  "tool": "tools/_native_type7_c4_watch_attach.py",
+  "launch_provenance": {
+    "launcher": "runtime/launcher/start-dxwnd.cmd",
+    "executable": "E:/Games/zlato22/GoldenLand.exe",
+    "pid": 26908,
+    "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+    "scene_precondition": "foreground-validated active gameplay frame captured in native-runtime-startup-20260916.png"
+  },
+  "probe": {
+    "target_constructor": "Client.dll 0x1204540C",
+    "target_receiver_field": "+0xC4",
+    "duration_seconds": 20,
+    "constructor_hit": false,
+    "receiver": null,
+    "watch_address": null,
+    "data_watch_hits": [],
+    "exception_counts": {"0x80000003": 1},
+    "constructor_byte_restored": true,
+    "debug_active_process_stop": true
+  },
+  "interpretation": "The attach completed safely against the live manifest-launched gameplay PID. The only exception was the debugger attach breakpoint; constructor 0x1204540C did not execute during the post-attach 20-second window, so the result is inconclusive for type-7 activity and no receiver+0xC4 write or callback is claimed.",
+  "limits": [
+    "This is not native initialization proof.",
+    "The no-hit result may mean the constructor ran before attach or this scene does not instantiate the targeted type-7 object.",
+    "No input was sent by the watcher."
+  ],
+  "status": "live attach verified; post-attach type7 observation inconclusive"
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "native-level-interface-construction-caller-v1",
+  "binary": {
+    "path": "E:/Games/zlato22/GoldenLand.exe",
+    "image_base": "0x00400000",
+    "sha256": "not recorded in this artifact"
+  },
+  "target": {
+    "level_interface_constructor": "0x00427890",
+    "level_interface_vtable": "0x00484A00",
+    "door_table_field": "object+0x24154",
+    "door_record_stride": "0x630",
+    "constructor_direct_caller": "0x0042CCA8",
+    "owner_initializer": "0x0042CA7C",
+    "owner_initializer_caller": "0x0042DE1E",
+    "startup_initializer": "0x0042DCE8",
+    "startup_initializer_caller": "0x00437C67",
+    "entry_wrapper": "0x00437B9E"
+  },
+  "evidence": [
+    {
+      "address": "0x0042CCA8",
+      "disassembly": "mov ecx,eax; call 0x00427890; mov eax,[ebp-0x14]; mov [0x469D64],eax",
+      "claim": "The level-interface constructor is called on a newly allocated object and the same object is published at global 0x469D64."
+    },
+    {
+      "address": "0x0042CA7C",
+      "disassembly": "allocations include size 0x3D5D0; the 0x3D5D0 object is stored at [ebp-0x50]; at 0x42CCA8 it is passed as ECX to 0x427890; adjacent initialization publishes globals for other subsystems.",
+      "claim": "0x42CA7C is a broad executable subsystem initializer, not a level-file parser. It constructs the level-interface object as one of the startup subsystem objects."
+    },
+    {
+      "address": "0x0042DE1E",
+      "disassembly": "call 0x0042CA7C; call 0x0042E344; then continue global startup/resource setup",
+      "claim": "The level-interface construction is sequenced from the larger initialization routine 0x42DCE8."
+    },
+    {
+      "address": "0x00437C67",
+      "disassembly": "push eax; call 0x0042DCE8; store returned value at [ebp-0x60]; call 0x00436B17",
+      "claim": "The 0x42DCE8 initialization routine is called by the executable startup path at 0x437B9E, after platform/configuration setup and before subsequent startup calls."
+    },
+    {
+      "address": "0x00437B9E",
+      "disassembly": "function prologue; calls platform setup at 0x443138, 0x43AEB1, 0x439DC5, then calls 0x42DCE8",
+      "claim": "Static call-chain evidence places construction of the object containing the BLK_DOOR table in executable startup initialization."
+    }
+  ],
+  "commands": [
+    "llvm-objdump -d --start-address=0x42c900 --stop-address=0x42cf50 E:/Games/zlato22/GoldenLand.exe",
+    "llvm-objdump -d --start-address=0x42dbe0 --stop-address=0x42df20 E:/Games/zlato22/GoldenLand.exe",
+    "llvm-objdump -d --start-address=0x437ae0 --stop-address=0x437d20 E:/Games/zlato22/GoldenLand.exe",
+    "llvm-objdump -d E:/Games/zlato22/GoldenLand.exe | findstr /I \"42ca7c 42c7c8 42c930\""
+  ],
+  "status": {
+    "verified": true,
+    "new_runtime_run": false,
+    "runtime_boundary": "This artifact is static-only; it does not claim that a specific level file was parsed before the first window."
+  },
+  "next_pivot": "Trace post-construction callers that populate the level-interface object and invoke its virtual parser/resource methods, then map those calls to BLK_DOOR loading."
+}

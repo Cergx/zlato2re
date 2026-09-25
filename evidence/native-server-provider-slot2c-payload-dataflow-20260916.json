@@ -1,0 +1,27 @@
+{
+  "artifact":"native-server-provider-slot2c-payload-dataflow",
+  "date":"2026-09-16",
+  "source":"evidence/native-server-full-disassembly-20260916.txt",
+  "source_sha256":"407dcf3bbb495d0df70c22fdfe4303e26f4c6f84b2cbb681166d71f1515e4669",
+  "caller":"0x1404EC2C",
+  "callsite":"0x1404ED8D-0x1404ED9E",
+  "target":"0x140334D8",
+  "target_range":"0x140334D8-0x14033F07",
+  "PROVEN":[
+    "Caller 0x1404EC2C loads [EBP+0x08] into EDX and passes it to provider vtable slot +0x2C at 0x1404ED9E; it also passes the address of local status/index storage as the second explicit stack argument.",
+    "The statically resolved target 0x140334D8 saves ECX as its context and contains no direct read of [EBP+0x08], [EBP+0x0C], or [EBP+0x10] across 0x140334D8-0x14033F07, including reachable tail jump stubs.",
+    "The target contains no explicit EAX assignment establishing a documented scalar result; its final EAX may be incidental to the callee reached at 0x14033E8C, and caller-side EAX is tested immediately after return.",
+    "The target performs context/global state processing through host vtable calls, bitmap-backed arrays, record vtable calls, and cleanup helpers; these are the only proven downstream operations in the bounded target."
+  ],
+  "INFERRED":[
+    "The two explicit stack arguments at the caller callsite are either intentionally ignored by this implementation or consumed only by an indirect operation reached through target context/host calls.",
+    "The payload may affect or be consumed outside this bounded target; the observed instructions do not establish whether that occurs before, after, or through indirect shared state."
+  ],
+  "OPEN":[
+    "Whether runtime provider vtable contents differ from the statically resolved 0x140334D8 target.",
+    "Whether host slot +0x04/+0xC8 or record slots +0x20/+0x14/+0x28 consume caller payload through shared context state.",
+    "Semantic meaning of the caller local status/index value at [EBP-0x60]."
+  ],
+  "CONTRADICTED":[],
+  "result":"direct_payload_consumer_not_found_in_target"
+}

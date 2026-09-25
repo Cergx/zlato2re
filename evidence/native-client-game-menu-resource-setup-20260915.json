@@ -1,0 +1,14 @@
+{
+  "date":"2026-09-15",
+  "binary":"E:/Games/zlato22/Client.dll",
+  "function":"0x12089F94",
+  "facts":[
+    "After copying a 0x7C-byte descriptor, the handler computes a byte size from two stack dimensions and stores it at object+0x1A4.",
+    "A service at 0x12110F4C vtable+0x04 allocates that many bytes; returned pointer is stored at object+0x1A0.",
+    "The allocated buffer is initialized from the copied descriptor data.",
+    "An existing object/resource at stack slot [esp] is released through its vtable+0x80 and then vtable+0x08.",
+    "Service 0x1210FD04 calls 0x120223B8, 0x12022838, and 0x1202688C using object+0x19C; failure branches to 0x12089E64.",
+    "0x1208A1D0 separately initializes resource path engineres\\interface\\game_menu\\background and parses scripts\\ui\\game_menu.scr."
+  ],
+  "conclusion":"The activation handler allocates and replaces a dimension-sized menu buffer/resource, then invokes the GUI parser/resource services. This strengthens the resource/state ownership model but still exposes no per-button action table."
+}

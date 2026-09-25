@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded contracts for 0x00414A98 and 0x00413A04",
+  "provenance":["evidence/native-parser-provider-match-contracts-20260916.txt","evidence/native-parser-provider-match-contracts-tail-20260916.txt","evidence/native-parser-entry-state-contract-20260916.json"],
+  "classification":{
+    "PROVEN":["0x00414A98 is a thiscall-like predicate with one argument at [ESP+0x0C] and ret 4. It compares the first dword of this and the argument; mismatch returns 0.","If the first dword matches and is 0, the predicate returns 1. If it matches and is not 2, it also returns 1. If it matches and equals 2, it compares the next four bytes byte-by-byte and returns 1 only when they match.","0x00413A04 is a thiscall-like routine with an object argument at [ESP+0x20] and ret 4. It reads two stream values from that object's +0x11C stream, strips the sign bit from the second value, compares against this+0x24, and returns 1 only when the unsigned magnitude is greater than this+0x24; otherwise it returns 0.","On the success path 0x00413A04 updates this+0x08, this+0x24, this+0x28; conditionally this+0x30 and this+0x2C; conditionally sets this+0x40=8; and stores a computed float at this+0x0C. It also resets argument_object+0x200C to zero before reading.","Neither routine directly writes entry state at current_entry+0x100 in the inspected ranges."],
+    "INFERRED":["0x00414A98 is a compact record identity/match predicate with special handling for records whose first dword is 2.","0x00413A04 is a state/metadata update routine driven by stream data, not the direct source of current_entry+0x100 state transitions.","The caller's state gating and these routines together suggest provider-side validation/update precedes dispatcher processing."],
+    "OPEN":["Exact types and meanings of the compared dwords and fields +0x08/+0x24/+0x28/+0x30/+0x40.","The actual writer of current_entry+0x100 and the transition source for states 1/2/3.","Whether 0x00414A98's argument is a provider entry or a small key object."],
+    "CONTRADICTED":["The hypothesis that 0x00413A04 itself writes the entry state field +0x100.","The hypothesis that 0x00414A98 is a general deep record comparison; only the first dword and, for value 2, the next four bytes are compared."]
+  },
+  "decision":"Do not label 0x00413A04 as the state transition source. Treat 0x00414A98 as a shallow identity predicate and 0x00413A04 as a stream-driven metadata updater.",
+  "next_preferred_step":"Locate writers of displacement +0x100 on the entry object, then classify the state transition writer rather than revisiting these callees."
+}

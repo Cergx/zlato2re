@@ -1,0 +1,24 @@
+{
+  "schema": "zlato2re.native-runtime-current.v3",
+  "status": "PARTIAL_NATIVE_RUNTIME",
+  "launcher": "runtime/launcher/dxwnd_zlato2.lnk -> runtime/launcher/start-dxwnd.cmd",
+  "current_process": {
+    "GoldenLand": {"pid":40976,"path":"E:\\Games\\zlato22\\GoldenLand.exe","window_hwnd":3672958,"window_title":"GoldenLand v1.3 (Apr 19 2004 10:44:02)"},
+    "dxwnd": {"pid":40232}
+  },
+  "current_pid_40976": {
+    "observed": [
+      {"state":"main_menu_rendered","evidence":"evidence/native-runtime-latest.png","sha256":"cfe9c5f6e5870ee1a3122706031eae3d80b1a9a605163d7737743044bbeebc0"},
+      {"state":"play_click_attempt_no_transition","before":"evidence/native-before-play.png","after":"evidence/native-after-play-1.png","causal_status":"not_validated: input provenance belongs to another PID"}
+    ],
+    "not_same_process_proven": ["character_creation","settings","load","network","about","exit","gameplay","combat","inventory","trade","magic","travel","doors"]
+  },
+  "legacy_pid_20468": {
+    "status":"SEPARATE_RUNTIME_NOT_CURRENT",
+    "window_hwnd":16125160,
+    "artifacts":["evidence/native-enter-attempt.json","evidence/native-nav-attempt.json","evidence/native-dik1-attempt.json","evidence/native-tab-enter-attempt.json"],
+    "observed":"character creation screenshot/transition evidence may belong to this PID only; do not merge with PID 40976"
+  },
+  "foreground_blocker":"GoldenLand PID 40976 is not foreground; controlled same-process input unavailable",
+  "provenance":"evidence/native-runtime-binary-provenance.json"
+}

@@ -1,0 +1,26 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded generic 0x43A0D6 caller ownership analysis",
+  "provenance":["evidence/native-parser-dispatcher-full-disassembly-20260916.txt:66758-66788","evidence/native-parser-dispatcher-full-disassembly-20260916.txt:71923-72168"],
+  "classification":{
+    "PROVEN":[
+      "Generic caller 0x436A3C-0x436AA1 passes global vector 0x47EE54 as the old-pointer argument to 0x43A0D6 and passes a computed expanded byte size as the size argument.",
+      "On nonzero return, the caller publishes EAX as the new 0x47EE54 root and derives the new end pointer 0x47EE50 from the returned base and prior element count.",
+      "On zero return, the caller returns immediately without publishing a new root.",
+      "The recovered 0x43A0D6 body has a direct 0x437456 call only for the zero-size request branch; nonzero mode branches call allocator/page helpers and return their result."
+    ],
+    "INFERRED":[
+      "0x43A0D6 is a generic vector replacement/reallocation primitive, not an environment-table-specific destructor.",
+      "The generic caller relies on the allocator path to resolve old-vector ownership when a new root is returned."
+    ],
+    "OPEN":[
+      "Whether the nonzero mode branches release the old pointer internally or transfer responsibility to a later owner.",
+      "Whether the same allocator mode is active for 0x46C39C environment-table calls."
+    ],
+    "CONTRADICTED":[
+      "A nonzero 0x43A0D6 return is an in-place update of the caller's root without root publication.",
+      "0x43A0D6's direct zero-size free proves nonzero old-pointer reclamation."
+    ]
+  },
+  "decision":"The generic caller resolves the return contract: nonzero 0x43A0D6 returns a replacement base that the caller publishes; zero means failure. It does not resolve old-pointer release for nonzero modes, so environment-vector teardown remains open."
+}

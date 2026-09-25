@@ -1,0 +1,30 @@
+{
+  "artifact": "native-receiver-slot10-target-contract",
+  "date": "2026-09-16",
+  "source": "evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+  "source_sha256": "79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+  "table_source": "evidence/native-level-parser-object-init-40f1a8-address-map-dump-20260916.txt",
+  "table_source_sha256": "6223d77bc7febcaa6f169c009d6addaafb9acbc5ccc4788e05bdf5ad86582cc1",
+  "validator": "evidence/native-receiver-slot10-target-contract-20260916-validator.py",
+  "validator_sha256": "2d37cb09a42777ee6da0305e38f17228a1d3709a095bce7f5b929f663f9b5d24",
+  "PROVEN": [
+    "Constructor 0x004112D8 stores table marker 0x004813C8 into objects published at global 0x00454A48; the address dump decodes table slot +0x10 as function 0x0040FC2C.",
+    "Constructor 0x0041B560 stores table marker 0x00482070 into objects published at global 0x00469A08; the address dump decodes table slot +0x10 as function 0x004184AC.",
+    "The main dispatch at 0x0042DEB1 loads object 0x00469A08 and calls vtable slot +0x10 with argument 0x0046D800, therefore its static target is 0x004184AC.",
+    "The main dispatch at 0x0042DEC1 loads object 0x00454A48 and calls vtable slot +0x10 with argument 0x0046D800, therefore its static target is 0x0040FC2C.",
+    "Target 0x0040FC2C reads the passed timer integer through 0x00408FD4, stores a float conversion at receiver+0x04, invokes receiver slot +0x04, invokes indirect callback 0x0046D84C with the timer argument, invokes receiver slot +0x0C, and increments receiver+0x2138.",
+    "Target 0x004184AC first checks receiver+0x212C, invokes receiver slot +0x04, applies an elapsed-time threshold using receiver+0x04 and the passed timer integer, then invokes indirect callback 0x0046D82C and increments receiver+0x9160 when the threshold path is taken."
+  ],
+  "INFERRED": [
+    "0x0040FC2C is the stream/parser update method for the large object at 0x00454A48.",
+    "0x004184AC is a periodic update/dispatch method for the object at 0x00469A08; its threshold path likely controls polling cadence."
+  ],
+  "OPEN": [
+    "Concrete targets and ABI semantics of indirect callbacks 0x0046D84C and 0x0046D82C.",
+    "Exact object type represented by global 0x00469A08 and the meaning of counters +0x2138/+0x9160."
+  ],
+  "CONTRADICTED": [
+    "The previous claim that receiver slot +0x10 had no recoverable static target is superseded by the decoded table entries."
+  ],
+  "result": "receiver_slot10_targets_resolved_40fc2c_and_4184ac"
+}

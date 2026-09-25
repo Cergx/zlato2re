@@ -1,0 +1,35 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded mode-2 byte update helper recovery",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74786-74854",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:72056-72074",
+    "evidence/native-parser-allocator-mode2-record-bound-semantics-20260916.json",
+    "evidence/native-parser-allocator-mode2-adjust-helper-43bf55-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x0043C079 has four stack arguments: arg1=[EBP-0x4], arg2=[EBP+0x0C], arg3=EBX (the BCB1 result), and arg4=EDI (aligned_size >> 4) as established by the push sequence at 0x0043A263-0x0043A270.",
+      "BCB1's output at 0x0043BCE8 stores the covering registry-node pointer through its first output pointer, and its output at 0x0043BCF7 stores the page-base component (address & 0xF000) through its second output pointer; therefore C079 arg1 is the node pointer and arg2 is the page base.",
+      "0x0043C079 reads arg3[0] at 0x0043C085, computes the record index as (arg2 - node+0x10) >> 12, and selects record node+0x18 + index*8.",
+      "When arg3[0] exceeds arg4, it writes arg4 as the new slot byte at 0x0043C0A6, adds the residual arg3[0]-arg4 to the selected record first field at 0x0043C0A8, and resets record+4 to 0xF1.",
+      "When arg3[0] is not greater than arg4, the helper validates the target range against node+0xF8, searches zero runs, writes arg4 at 0x0043C0DB on the fresh-slot path, and updates the backing stream's current pointer/length fields.",
+      "The page index shift is 12 bits, matching the 0x1000 page stride used by the mode-2 record table and VirtualFree MEM_DECOMMIT scan."
+    ],
+    "INFERRED":[
+      "The first record field is a page-local aggregate of byte quantities, and the backing stream is partitioned by 0x1000-byte pages.",
+      "The helper is a byte/extent accounting update rather than a generic allocator operation; it maintains both a packed byte stream and per-page aggregates.",
+      "The 0xF1 reset restores the selected page record's full upper bound after an update."
+    ],
+    "OPEN":[
+      "Exact interpretation of the caller byte and requested value: allocation size, run length, or packed extent code.",
+      "Meaning of node+0xF8 backing-stream sentinel/end pointer.",
+      "Exact invariant linking backing-stream bytes to per-page first-field aggregates."
+    ],
+    "CONTRADICTED":[
+      "The hypothesis that the first field is only an abstract counter independent of backing memory.",
+      "The hypothesis that 0x0043C079 uses a record index unrelated to 0x1000 page boundaries."
+    ]
+  },
+  "decision":"Model 0x0043C079 as the page-indexed byte/extent accounting path: it updates backing-stream bytes and the corresponding per-page aggregate record together; defer naming the byte unit."
+}

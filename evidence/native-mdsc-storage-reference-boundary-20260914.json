@@ -1,0 +1,11 @@
+{
+  "date": "2026-09-14",
+  "binary": "runtime/original-game/GoldenLand.exe",
+  "facts": {
+    "storage_scan": "PE raw scan found object+0x8D3C references only at loader write 0x0042778F and accessor body 0x00427F42. Expanded field addresses object+0x8D40, +0x8D44, and +0x8D48 occur only at loader writes 0x00427799, 0x004277A3, and 0x004277AA.",
+    "loader_writes": "The loader writes raw MDSC fields 2/3/0/1 to expanded offsets +0x00/+0x04/+0x08/+0x0C respectively, with record stride 0x20.",
+    "native_consumer_boundary": "No additional direct GoldenLand.exe instruction references expanded MDSC fields +0x00/+0x04/+0x08/+0x0C were found by the complete raw immediate scan. The observed field consumer is therefore the Client mask path through the shared vtable accessor 0x00427F38, not a separate native direct consumer.",
+    "separate_grid_path": "Method 0x00426360 reads object+0x330 and dispatches vtable +0x6C; it is MHDR/grid logic and must not be classified as an MDSC field consumer."
+  },
+  "conclusion": "Static native analysis cannot refine MDSC field semantics beyond loader reorder and the Client accessor consumer. Runtime capture at 0x00427F38 remains the shortest path to actual indices and record coordinates; no further native direct-field detour is justified."
+}

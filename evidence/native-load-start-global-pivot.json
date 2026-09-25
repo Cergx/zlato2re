@@ -1,0 +1,22 @@
+{
+  "entry": "0x00418600",
+  "known_callers": [
+    "game_load",
+    "single_start"
+  ],
+  "global_pivot": "[0x0046D858]",
+  "calls": [
+    "0x0041864D: receiver=[0x46D858], vtable+0x10",
+    "0x00418658: receiver=[0x46D858], vtable+0x14"
+  ],
+  "preceding": "0x00418641 calls object vtable+0x30 with selector 0x12A",
+  "initialization_after": [
+    "context flags at +0x2418/+0x4658/+0x6668",
+    "indexed buffer root +0x2130",
+    "buffer links +0x9174/+0x9190",
+    "packed state +0x9178/+0x917C/+0x9194/+0x9198"
+  ],
+  "identity_status": "vtable identity of runtime global 0x46D858 remains OPEN; do not equate it with input vtable 0x47FCE0 without live memory proof",
+  "timestamp_utc": "2026-09-13T11:07:06.324740+00:00",
+  "game_load_call_contract": "caller 0x0041D504 sets ECX=[0x00469A08], pushes literal 1, then calls 0x00418600; game_load arg1 is not passed to 0x00418600"
+}

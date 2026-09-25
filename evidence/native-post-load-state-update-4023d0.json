@@ -1,0 +1,12 @@
+{
+  "entry": "0x004023D0",
+  "range": "0x004023D0..0x00402403",
+  "abi": "thiscall: ECX=state object, stack arg=ebx value; ret 4",
+  "behavior": [
+    "formats integer argument into [this+4] using format %i at 0x0047F1D0",
+    "stores float conversion into [this+0x88]",
+    "stores integer into [this+0x8C]"
+  ],
+  "caller_context": "game_load invokes this after save record read and before object [0x46D830]->vtable+0x04",
+  "interpretation": "post-load state value update; exact field name/open semantic remains unresolved"
+}

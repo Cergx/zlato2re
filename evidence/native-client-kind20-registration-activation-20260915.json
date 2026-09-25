@@ -1,0 +1,54 @@
+{
+  "date": "20260915",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "registration": {
+    "dispatcher": "0x120C6130",
+    "kind_selector": "descriptor+0x10 masked with 0x3E at 0x120C6144..0x120C614A",
+    "factory": "0x120C1EF8",
+    "kind20_factory_branch": "0x120C1F8A",
+    "allocation_size": "0x3EC",
+    "constructor": "0x12039410",
+    "post_factory_virtual_init": "result vtable slot +0x04; vtable 0x12125D08 + 0x04 = 0x12038D94",
+    "descriptor_argument": "the same descriptor pointer passed to the new object's vtable +0x04 at 0x120C6158..0x120C615F",
+    "array_registration": "result stored into registration context array at [context+0x3D8 + 4*descriptor[0]]"
+  },
+  "initializer_0x12038D94": {
+    "descriptor_reads": [
+      "descriptor+0x2C and descriptor+0x30 are looked up through global service [0x12110F3C] vtable slot +0x08 and copied into object string buffers +0x1AC and +0x2B4",
+      "descriptor+0x08 is passed through global service vtable slot +0x2C to obtain an auxiliary resource object"
+    ],
+    "resource_fields": [
+      "object+0x18C, +0x190 receive service-derived values",
+      "object+0x198, +0x19C receive service-derived values",
+      "object+0x1A4 and +0x1A8 receive derived coordinate values",
+      "object+0x3C8 receives object+0x18C or object+0x190 depending on object+0x24/object+0x28 state",
+      "object+0x3C0 and +0x3C4 accumulate auxiliary resource extents, then are normalized into renderer coordinates",
+      "object+0x3CC is set to 1",
+      "object+0x3D0 is initialized to 0"
+    ],
+    "embedded_flag": "object+0x3BC is explicitly initialized to 0 at 0x1203907D"
+  },
+  "activation_method": {
+    "address": "0x12039244",
+    "signature": "method(this, x, y); callee cleans 0x08",
+    "entry": "object+0x3BC is reset to 0",
+    "geometry_gate": "x/y must fall inside the two resource rectangles derived from object+0x184/+0x188 and their +0x108/+0x10C dimensions; then 0x12015AB0 must accept the local coordinates",
+    "success_path": [
+      "updates animation/transition fields object+0x3D4,+0x3D8,+0x3DC,+0x3D0",
+      "sets object+0x3BC = 1 at 0x12039396",
+      "returns 1"
+    ],
+    "failure_path": "leaves object+0x3BC cleared; returns 0"
+  },
+  "phase7_relation": {
+    "dispatcher": "0x1202E148",
+    "argument": "address(object+0x3BC)",
+    "meaning": "phase-7 embedded+0x00 is a readiness/active scalar flag, not an owner pointer",
+    "downstream": "phase-7 proceeds only when this flag is nonzero, then uses embedded+0x0C (=object+0x3C8), embedded+0x10 (=object+0x3CC), and embedded+0x14 (=object+0x3D0)"
+  },
+  "conclusion": [
+    "The EF_DOOR +0x3BC producer is now resolved: registration invokes 0x12038D94, which initializes it to 0; runtime method 0x12039244 sets it to 1 only after coordinate/geometry acceptance.",
+    "The prior owner-pointer interpretation is retired and corrected in native-client-kind20-renderer-operands-20260915.json.",
+    "The descriptor-to-resource and activation path is static-only; no runtime registration/resource correlation is claimed."
+  ]
+}

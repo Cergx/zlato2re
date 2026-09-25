@@ -1,0 +1,17 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "correction": "The immediate 0x120CC272 operand 0x12125560 resolves to debug_info, not console_lines. The actual console_lines literal is at 0x1212255C.",
+  "callsite": {
+    "address": "0x120CC272",
+    "key_address": "0x12125560",
+    "key": "debug_info",
+    "owner": "0x121106A4",
+    "color": "owner+0x14 = 0x00FF00FF",
+    "cache": "calls 0x1202FE38",
+    "surface": "context+0x4434",
+    "dc": "surface vtable +0x44 receives HDC",
+    "text": "iterates debug_info records and calls 0x12030584 at 0x120CC336"
+  },
+  "certainty": "This is a debug_info resource path. It must not be used as proof that the owner cache is keyed by console_lines."
+}

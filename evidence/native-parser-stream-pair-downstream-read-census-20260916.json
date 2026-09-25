@@ -1,0 +1,39 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded downstream read census for receiver+0x520/+0x524",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:1224-1227",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:1495-1501",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:1575-1583",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:49969-49973",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:66346-66366",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:66389-66428",
+    "evidence/native-lvl-binary-blocks.json:1397-1398"
+  ],
+  "scan_result":"Full-file instruction scan found 5 pair-offset matches: two LEA destinations at 0x00401C15/0x00401C55, two stores at 0x00401EF6/0x00401EFE, and one LEA destination at 0x00401FC8; no receiver-relative load/compare/arithmetic/push of +0x520/+0x524 was found.",
+  "classification":{
+    "PROVEN":[
+      "The stored disassembly has no direct downstream read of receiver-relative +0x520 or +0x524 after the 0x004365F1 callsites.",
+      "The only apparent read matches at 0x004293AB and 0x004293B2 are local stack arguments [ESP+0x520] and [ESP+0x524], not receiver fields.",
+      "At 0x00401C15, 0x004365D9 forwards stream=[receiver+0], the two DWORDs at receiver+0x520/+0x524, and literal origin=0 to opaque 0x00439A2B; this establishes argument flow only.",
+      "At 0x00401EE9, 0x00436644 is classified by existing evidence as a logical stream-position query; CLTD stores its EDX:EAX at receiver+0x520/+0x524.",
+      "Both 0x004365F1 callers ignore that helper's EAX return value."
+    ],
+    "INFERRED":[
+      "The pair is likely a logical stream-position snapshot rather than an availability or mask descriptor.",
+      "The +0x518 branches may implement save/restore-style state handling, but direction and restore semantics are not proven without 0x00439A2B/0x00439ABB bodies or a downstream consumer."
+    ],
+    "OPEN":[
+      "Exact numeric semantics of the pair returned by 0x00439ABB.",
+      "Exact operation and argument meanings of 0x00439A2B.",
+      "Any downstream consumer outside this module or outside the stored disassembly artifact.",
+      "Whether the pair is byte position, logical position, or another stream coordinate."
+    ],
+    "CONTRADICTED":[
+      "Treating the observed [ESP+0x520]/[ESP+0x524] matches as receiver-field consumers.",
+      "Calling save/restore direction or availability/mask semantics proven from the current evidence."
+    ]
+  },
+  "decision":"The bounded search yields a negative downstream-consumer result; retain only argument flow and independent position-query storage evidence, with round-trip semantics INFERRED.",
+  "next_preferred_step":"Acquire or decode a module-validated range containing 0x00439A2B/0x00439ABB, or a broader disassembly range that includes real receiver-relative pair consumers."
+}

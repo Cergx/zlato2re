@@ -1,0 +1,48 @@
+{
+  "artifact": "native-server-14088e7c-writer-census",
+  "date": "2026-09-16",
+  "binary": "E:\\Games\\zlato2\\Server.dll",
+  "raw_slot_dump": "evidence/native-server-14088e7c-raw-slot-20260916.txt",
+  "raw_slot_dump_sha256": "cbda23b08f925407d3b46af22f00f90ecd8fd4e63d7fde9deca92744c9ff5641",
+  "section_map": "evidence/native-server-readobj-sections-20260916.txt",
+  "section_map_sha256": "0f2aac6878b91b1bbdd3bec133bf281cdaa7f3248e079ce1bf825946d90618e6",
+  "writer_disassembly": "evidence/native-server-guards-writers-14072ad0-20260916.txt",
+  "writer_disassembly_sha256": "e0568c2618174a7daeb1633043ebee2790b634152e4f7b43eb20eb31d1f3e128",
+  "slot": {
+    "va": "0x14088E7C",
+    "image_base": "0x14000000",
+    "rva": "0x88E7C",
+    "section": ".data",
+    "section_virtual_address": "0x79000",
+    "section_pointer_to_raw_data": "0x79000",
+    "section_raw_size": "0x7000",
+    "section_relative_offset": "0xFE7C",
+    "raw_offset": null,
+    "file_bytes": null,
+    "virtual_zero_fill_bytes": "00 00 00 00",
+    "loader_initial_value": 0
+  },
+  "references": {
+    "0x1406B960": "cmp 0x14088E7C, 1",
+    "0x1406B9EE": "movl edi, 0x14088E7C; EDI was set to 1 at 0x1406B95B"
+  },
+  "PROVEN": [
+    "The guard slot is in writable .data, with section VA/raw start 0x79000 and section-relative offset 0xFE7C; its RVA 0x88E7C lies beyond the 0x7000 raw bytes and is loader zero-fill.",
+    "The loader-visible initial value at 0x14088E7C is zero; no file-backed bytes exist for this slot.",
+    "The only Server.dll absolute references found are the read at 0x1406B960 and the store at 0x1406B9EE.",
+    "The store writes value 1 immediately before the fallback ExitProcess path; it is not an independent startup initializer.",
+    "No literal reference to 0x14088E7C was found in GoldenLand.exe, Client.dll, dare.dll, or version.dll."
+  ],
+  "INFERRED": [
+    "Absent prior runtime mutation, the zero file value selects the ExitProcess branch on the first execution.",
+    "The 0x1406B9EE store is terminal-path bookkeeping after the branch decision, because the same path then calls ExitProcess(0xFF)."
+  ],
+  "OPEN": [
+    "Any runtime writer before 0x1406B960 that uses relocation/indirect addressing rather than the scanned absolute literal.",
+    "Whether host startup mutates 0x14088E7C before this error path is entered."
+  ],
+  "CONTRADICTED": [
+    "The hypothesis that 0x14088E7C has a separate static startup initializer in the scanned modules is contradicted."
+  ],
+  "result": "14088e7c_only_terminal_path_static_writer_initial_zero"
+}

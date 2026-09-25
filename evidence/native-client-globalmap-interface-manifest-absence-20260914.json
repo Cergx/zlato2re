@@ -1,0 +1,20 @@
+{
+  "binary": "E:/Games/zlato22/Client.dll",
+  "scope": "engineres/globalmap/interface",
+  "facts": {
+    "workspace_search": "No matching .csx files were found anywhere under the workspace for top, left, right, bottom, left_bottom, or right_bottom.",
+    "pak_manifest": {
+      "manifest": "resources/pak-manifest.json",
+      "entries": {
+        "bottom.bmp": {"size": 11316, "sha256": "d0c6553d8166dfec7326602b6e9de0fb5aa5c924ec3bd797684bfc319c42db91"},
+        "left.bmp": {"size": 10296, "sha256": "8adaebc6f8c018c9e0ade05fdf69198833144523f5a121246f8c2460f572304c"},
+        "left_bottom.bmp": {"size": 18964, "sha256": "2363953d0b521f81c9a1f559adbc68b6a2ce4e7472ceaee97a725eb6cee018d5"},
+        "right.bmp": {"size": 10296, "sha256": "c83467282e47b50a3c907c1fbd7d82380d615f1ef3729d1e92b9d1ff2e19c929"},
+        "right_bottom.bmp": {"size": 31524, "sha256": "8c7e92f7190e0a616771af38f10422957569938c7fc08a7a691d7eaadb59ac04"},
+        "top.bmp": {"size": 10292, "sha256": "566f1c10ac696e59035b28b62b3d75bef7feb2f0323ecf2e3c0c2d7a0b30c919"}
+      }
+    },
+    "loader_branch": "0x120061F4 returns 0x80010000 when the .csx open fails; 0x12015C04 treats that nonzero result as the branch that proceeds into 0x12005B60. The BMP loader then allocates and fills the shared +0x94 palette/entry buffer and +0x98 converted-entry buffer before creator conversion."
+  },
+  "conclusion": "The six globalmap interface resources are manifest-backed BMP-only assets. Their missing .csx companions route them to the native BMP fallback; this fallback repopulates +0x94 and allocates +0x98, so the static lifecycle is compatible with activation. Runtime VFS lookup and caller return handling remain to be traced."
+}

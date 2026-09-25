@@ -1,0 +1,30 @@
+{
+  "date": "20260916",
+  "step": "bounded 0x00413A04 stream reset inspection",
+  "scope": "Inspect exact routine body beginning 0x00413A04 around candidate write 0x00413A11.",
+  "provenance": [
+    "evidence/native-helper-413a11-reset-candidate-20260916.txt",
+    "evidence/native-helper-412ef8-contract-20260916.json",
+    "evidence/native-helper-412e6c-header-writer-census-20260916.json",
+    "evidence/native-parser-413a04-receiver-separation-20260916.json"
+  ],
+  "classification": {
+    "PROVEN": [
+      "Routine 0x00413A04 saves ECX as its receiver in EBP at 0x00413A0B and loads a separate explicit stream pointer from [ESP+0x20] at 0x00413A0D.",
+      "It explicitly zeros [stream_arg+0x200C] at 0x00413A11 before reading two sequential 32-bit little-endian values through 0x00412EF8 at 0x00413A1B and 0x00413A26.",
+      "The routine's receiver is ECX and the explicit stream argument is stack-supplied; on the dispatcher-side caller the receiver is current-entry+0x2614 and the stream argument is parser+0x11C.",
+      "Therefore 0x00413A11 is a cursor-reset consumer/parser entry, not proven initialization of the level-loader caller's embedded stream fields."
+    ],
+    "INFERRED": [
+      "0x00413A04 reparses or resets an existing stream before consuming its first two 32-bit values, while applying the decoded values to receiver state."
+    ],
+    "OPEN": [
+      "Semantic meaning of the two 32-bit stream values.",
+      "Writer of stream limit +0x2008; this routine only proves cursor reset +0x200C."
+    ],
+    "CONTRADICTED": [
+      "The candidate 0x00413A11 as a proven constructor/initializer for primary+0x11C is contradicted by its separate stream argument and immediate parse sequence."
+    ]
+  },
+  "decision": "Keep 0x00413A04 out of the primary stream-construction source set. It consumes parser+0x11C only when a caller supplies that object as the explicit stream argument; its receiver remains a separate state object."
+}

@@ -1,0 +1,3 @@
+image_base=0x14000000 rva=0x88E7C section=.data section_va=0x79000 raw_ptr=0x79000 raw_size=0x7000
+section_relative_offset=0xFE7C; raw_offset=not file-backed (RVA exceeds .data raw end 0x80000)
+virtual_zero_fill_bytes=00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00

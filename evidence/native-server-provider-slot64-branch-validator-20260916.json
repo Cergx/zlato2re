@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "checks": {
+    "scope_end": true,
+    "neighbor_boundary": true,
+    "type_values": true,
+    "type3_entry": true,
+    "type3_b4_addresses": true,
+    "type3_b0_address": true,
+    "type3_cleanup_join": true,
+    "type3_excludes_type4_loop": true,
+    "type4_entry": true,
+    "type4_conditional_join": true,
+    "type4_b0_addresses": true,
+    "type4_conditional_call": true,
+    "early_rejection_returns": true,
+    "orb": true,
+    "type5": true,
+    "classification": true,
+    "provenance": true
+  },
+  "predicates": {
+    "type3": "0x1402E09B path; writes +0xB4 at 0x1402E289/0x1402E295, writes +0xB0 at 0x1402E2A9, and joins cleanup through 0x1402E2D2",
+    "type3_exclusion": "0x1402E483/0x1402E72B/0x1402E88F and 0x1402E8AA/0x1402E8B3 are not attributed to type 3",
+    "type4": "0x1402E2D7 payload[0]==4 path reaches 0x1402E483 -> 0x1402E72B -> 0x1402E88F",
+    "type4_writes": ["0x1402E8AA", "0x1402E8B3"],
+    "type4_call": "0x1402E8C6 calls 0x1404DD6C after 0x1402E8BF test",
+    "early_rejection": ["0x1402DF7B", "0x1402E023"]
+  },
+  "contract": "evidence/native-server-provider-slot64-contract-20260916.json",
+  "target": "evidence/native-server-slot64-target-1402ded8-reachable-20260916.txt"
+}

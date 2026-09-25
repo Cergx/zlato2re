@@ -1,0 +1,15 @@
+{
+  "schema":"zlato2.native-input-directinput-state.v1",
+  "module":"G:/goldenLand2/game/GoldenLand.exe",
+  "routine":"0x40AD04..0x40B21A",
+  "callsite":"0x40ADD5",
+  "facts":[
+    "EBX is the input manager; [EBX+0xF8C] is loaded into EAX and treated as an interface pointer.",
+    "The call uses EBP=[EAX], pushes EAX as this, 0x10 as size, and EDX=[EBX+0xF20] as destination buffer.",
+    "Vtable slot +0x24 is IDirectInputDevice::GetDeviceState(DWORD cbData, LPVOID lpvData).",
+    "The returned HRESULT is stored at global 0x454804 and tested for failure at 0x40ADDF/0x40ADE5.",
+    "Therefore 0x40ADD5 is raw DirectInput device-state polling, not world projection or a Client type7 dispatch.",
+    "After the poll, the routine copies cursor state +0xF94/+0xF98 to previous-state fields +0xF9C/+0xFA0."
+  ],
+  "conclusion":"The previously unresolved executable input pivot is closed as DirectInput polling; it is not a useful type7 provenance pivot. Further projection work should target consumers of the populated input state, not this callsite."
+}

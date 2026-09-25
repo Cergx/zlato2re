@@ -1,0 +1,10 @@
+{
+  "schema":"zlato2.native-runtime-input-heartbeat.v1",
+  "process":{"pid":8340,"window":"0xE60762"},
+  "probe":"--cursor-only --no-drive",
+  "event_code_semantics":{"1":"EXCEPTION_DEBUG_EVENT","2":"CREATE_THREAD_DEBUG_EVENT","3":"CREATE_PROCESS_DEBUG_EVENT","4":"EXIT_THREAD_DEBUG_EVENT","5":"EXIT_PROCESS_DEBUG_EVENT","6":"LOAD_DLL_DEBUG_EVENT"},
+  "observed":{"exception_events":23242,"input_poll_0x40AD7C":1163,"cursor_getpos_0x40AE04":1162,"cursor_screentoclient_0x40AE12":1162,"exit_thread_events":1,"exit_process_events":0},
+  "cursor_samples":{"client_coordinates":[681,234],"current_equals_previous":true},
+  "conclusion":"The selected PID was executing normally after DebugActiveProcess: input polling and cursor conversion ran continuously. Event code 4 is EXIT_THREAD, not EXIT_PROCESS; no process-exit event was observed. This separates the debugger/frame-loop heartbeat from the unresolved type7 transition path.",
+  "source":"artifact://7398"
+}

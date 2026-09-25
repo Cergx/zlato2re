@@ -1,0 +1,10 @@
+{
+  "schema":"zlato2.native-runtime-cursor-state-capture.v1",
+  "process":{"pid":12892,"attach_only":true,"launcher":"runtime/launcher/start-dxwnd.cmd"},
+  "capture":{"mode":"cursor-only","duration_seconds":20,"all_targets_armed_verified":true,"poll_iterations_observed":2217},
+  "registers":{"at_0x40AD7C":{"ebx":"0x03C6A1D8","edi":"0x0","ebx_f64":"0x0"}},
+  "cursor":{"ebx_f94_f98_f9c_fa0":"ba010000ea010000ba010000ea010000","signed":[442,490,442,490],"at_0x40AE04_point_before":"[442,490]","at_0x40AE12_point_pre_convert":"[442,490]","at_0x40AE18_point_after_convert":"[442,490]"},
+  "device":{"eax":0,"global_454804_before_store":0,"global_454804_after_store":0,"branch":"non-negative"},
+  "conclusion":"Corrected WOW64 offsets now produce a coherent native input object: current and previous cursor coordinates are both (442,490), F64 is zero, DirectInput result is zero, and the cursor API path executes continuously. This establishes the live input state path but not TDSC projection or trigger dispatch.",
+  "next":"Use Client.dll trigger handler hooks 0x120451CC/0x12047A6C/0x12040C28, with module-aware attach handling, to capture projected hit rectangles and hover event packets."
+}

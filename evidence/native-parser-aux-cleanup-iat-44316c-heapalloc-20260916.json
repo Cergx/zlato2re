@@ -1,0 +1,36 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded IAT and ABI recovery for 0x0044316C",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67812-67857",
+    "evidence/native-level-parser-object-init-40f1a8-address-map-dump-20260916.txt:16637-16639",
+    "evidence/native-level-parser-object-init-40f1a8-address-map-dump-20260916.txt:16863-16865",
+    "evidence/pe-inventory.json:9-29"
+  ],
+  "mapping":{
+    "iat_va":"0x0044316C",
+    "iat_rva":"0x0004316C",
+    "import":"KERNEL32.dll!HeapAlloc",
+    "ordinal":409,
+    "relationship":"immediately follows HeapFree at 0x00443168 in the KERNEL32 IAT"
+  },
+  "classification":{
+    "PROVEN":[
+      "0x0043752E reaches the IAT slot 0x0044316C after pushing size, zero flags, and global 0x0047DD04.",
+      "The adjacent PE import name records are HeapFree then HeapAlloc, matching IAT slots 0x00443168 and 0x0044316C.",
+      "The call shape is Win32 HeapAlloc(HANDLE hHeap, DWORD dwFlags, SIZE_T dwBytes), with callee-side stdcall cleanup; 0x0043752E returns the IAT result directly."
+    ],
+    "INFERRED":[
+      "0x0043752E is the default-mode allocator counterpart to 0x00437456 cleanup.",
+      "0x0047DD04 is a heap handle shared by the default allocation and release paths."
+    ],
+    "OPEN":[
+      "The exact initialization write/API for 0x0047DD04.",
+      "Alternate mode 2/3 allocation and release backends."
+    ],
+    "CONTRADICTED":[
+      "The hypothesis that 0x0044316C is an arbitrary callback rather than HeapAlloc."
+    ]
+  },
+  "decision":"Promote 0x0044316C to KERNEL32!HeapAlloc and 0x0043752E to the default-mode allocation wrapper."
+}

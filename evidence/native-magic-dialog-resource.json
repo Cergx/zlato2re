@@ -1,0 +1,14 @@
+{
+  "schema": "zlato2re.native-magic-dialog-resource.v1",
+  "binary": "E:/Games/zlato22/GoldenLand.exe",
+  "resource_type": "RT_DIALOG",
+  "resource_id": 101,
+  "language": 1049,
+  "size": 166,
+  "title": "Choice",
+  "font": "MS Sans Serif",
+  "control_count": 3,
+  "control_texts": ["OK", "Cancel"],
+  "dialog_proc": "0x0041d618",
+  "runtime_status": "not executed; static resource extraction only"
+}

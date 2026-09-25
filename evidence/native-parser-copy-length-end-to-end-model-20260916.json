@@ -1,0 +1,42 @@
+{
+  "date": "2026-09-16",
+  "step": "end-to-end copy length dispatch model for lengths 0 through 8",
+  "provenance": [
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67017-67048 (arguments, overlap test, forward dispatch)",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67167-67190 (backward dispatch and aligned split)",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67262-67321 (dword-count and remainder bodies)",
+    "evidence/native-parser-unaligned-dispatch-targets-20260916.json",
+    "evidence/native-parser-backward-unaligned-dispatch-20260916.json"
+  ],
+  "aligned_cases": [
+    {"length":0,"dwords":0,"remainder":0,"dword_path":"0x00436FC0[0] / short return","remainder_path":"0x00437020"},
+    {"length":1,"dwords":0,"remainder":1,"dword_path":"0x00436FC0[0] / short return","remainder_path":"0x00437028"},
+    {"length":2,"dwords":0,"remainder":2,"dword_path":"0x00436FC0[0] / short return","remainder_path":"0x00437038"},
+    {"length":3,"dwords":0,"remainder":3,"dword_path":"0x00436FC0[0] / short return","remainder_path":"0x0043704C"},
+    {"length":4,"dwords":1,"remainder":0,"dword_path":"0x00436FC0[1]","remainder_path":"0x00437020"},
+    {"length":5,"dwords":1,"remainder":1,"dword_path":"0x00436FC0[1]","remainder_path":"0x00437028"},
+    {"length":6,"dwords":1,"remainder":2,"dword_path":"0x00436FC0[1]","remainder_path":"0x00437038"},
+    {"length":7,"dwords":1,"remainder":3,"dword_path":"0x00436FC0[1]","remainder_path":"0x0043704C"},
+    {"length":8,"dwords":2,"remainder":0,"dword_path":"0x00436FC0[2]","remainder_path":"0x00437020"}
+  ],
+  "classification": {
+    "PROVEN": [
+      "For aligned length 0..8, the split is dwords=length>>2 and remainder=length&3; dword counts 0..7 use the unrolled 0x00436FC0 variants, while counts >=8 use std; rep movsl; cld, followed by 0x00437010 remainder dispatch.",
+      "Aligned lengths 0..3 return through the direct short-copy bodies with 0, 1, 2, or 3 bytes; lengths 4..7 use one dword plus remainder 0..3; length 8 uses two dwords and zero remainder.",
+      "Forward unaligned length>=4 copies prefix 4-(destination&3), then continues with remaining length=length-4+(destination&3); backward unaligned copies suffix a=(adjusted_end_destination&3), then continues with length-a.",
+      "The model preserves total copied bytes for every listed length and dispatches remainder 0..3 through the proven 0x00437010 targets."
+    ],
+    "INFERRED": [
+      "For unaligned length>=4, the prefix/suffix adjustment is intended to align the subsequent dword phase while preserving the public byte length."
+    ],
+    "OPEN": [
+      "The model does not assign the unresolved caller-side overlap relation or prove every unaligned source/destination alignment combination at runtime.",
+      "The exact entry semantics of the separate forward short-prefix table 0x00436D90 beyond reachable indices 1..3 are not needed for the listed aligned cases."
+    ],
+    "CONTRADICTED": [
+      "The claim that lengths 4..7 enter the >=8 bulk path; their dword count is 1 and they use unrolled dispatch.",
+      "The claim that length 8 has a nonzero remainder; length&3 is zero."
+    ]
+  },
+  "decision": "Promote the bounded end-to-end aligned length contract for 0..8 and the proven unaligned prefix/suffix arithmetic. Keep runtime validation of all alignment combinations open."
+}

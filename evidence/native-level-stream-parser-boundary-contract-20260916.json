@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded exact parser routine boundary and stream mapping",
+  "provenance":["evidence/native-level-stream-parser-boundary-20260916.txt","evidence/native-level-stream-arg-40f41a-trace-20260916.txt","evidence/native-level-stream-enclosing-contract-20260916.json"],
+  "classification":{
+    "PROVEN":["Routine entry is 0x0040F238: it saves ECX in EDI.","At 0x0040F240 it sets EBP=EDI+0x110; at 0x0040F246 it sets EBX=EDI+0x11C.","At 0x0040F24C it pushes EBX, proving EDI+0x11C is explicitly passed to 0x00414324 as an argument in this routine.","The routine later calls 0x00413A04 with ECX=EDI+0x236C and then calls 0x004100EC with ECX=EDI.","The earlier EBP stream-receiver evidence came from a different routine/window and must not be used as the exact 0x0040F41A stream mapping."],
+    "INFERRED":["The stream used by the parser path is likely EDI+0x11C because this routine explicitly stages that address before its stream-processing call; direct identity with callee [ESP+0x20] is still not proven from the inspected range."],
+    "OPEN":["Whether stack value consumed as [ESP+0x20] inside 0x00413A04 is the earlier staged EDI+0x11C argument after 0x00414324 call-frame effects.","Exact stack cleanup/frame behavior of 0x00414324 and intervening routines."],
+    "CONTRADICTED":["The prior inference that EBP is the strongest stream receiver for this exact enclosing parser routine."]
+  },
+  "decision":"Correct the stream candidate: exact routine base is 0x0040F238, with EDI+0x11C explicitly staged; retain final [ESP+0x20] alias as OPEN pending stack-frame accounting.",
+  "next_preferred_step":"Inspect 0x00414324 ABI/stack cleanup and the immediate return path to prove whether its EDI+0x11C argument becomes 0x00413A04 [ESP+0x20]."
+}

@@ -1,0 +1,15 @@
+{
+  "binary": "E:\\Games\\zlato22\\GoldenLand.exe",
+  "target": "0x0041B860",
+  "direct_callers": [],
+  "classification": {
+    "PROVEN": [
+      "All direct E8 callers targeting 0x0041B860 enumerated."
+    ],
+    "INFERRED": [],
+    "OPEN": [
+      "Indirect callers and full lifecycle ownership."
+    ],
+    "CONTRADICTED": []
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded recovery of 0x00439A2B and 0x00439ABB",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:66346-66366",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:71316-71373",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:71374-71517"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x00439ABB receives one stream-object pointer at [EBP+0x08], reads stream fields +0x04, +0x08, +0x0C and +0x10, and returns a two-DWORD result in EDX:EAX on its normal paths.",
+      "0x00439ABB computes the result from stream state and calls 0x0043E1B6 with stream-derived arguments; failure paths set global 0x0046C374 to 0x16 and return an all-ones result.",
+      "0x00439A2B receives a stream pointer plus a two-DWORD input pair and a fourth control/origin argument; it conditionally calls 0x00439ABB, adds the returned EDX:EAX to the input pair, then calls 0x00438676 and 0x0043E1B6 before returning.",
+      "At 0x004365D9, the caller supplies stream=[receiver+0], pair low/high from receiver+0x520/+0x524, and literal origin=0 to 0x00439A2B.",
+      "At 0x004365F1, the caller supplies stream=[receiver+0] to 0x00439ABB and stores its returned EAX/EDX into receiver+0x520/+0x524.",
+      "The recovered bodies establish that the pair is actively queried and passed back into stream-state machinery; this is stronger than a passive descriptor-storage interpretation."
+    ],
+    "INFERRED":[
+      "The pair is a stream-relative position or position delta represented as two DWORDs; the surrounding calls are consistent with save/restore or repositioning.",
+      "0x00439ABB is a stream position query and 0x00439A2B is a stream position application/adjustment helper, but exact units and origin semantics remain open."
+    ],
+    "OPEN":[
+      "Exact field semantics of stream +0x04/+0x08/+0x0C/+0x10.",
+      "Exact four-argument contract of 0x0043E1B6 and meaning of 0x00438676 in this path.",
+      "Whether the pair is absolute file position, logical position, or a signed delta.",
+      "Meaning of the fourth/origin argument values 0, 1, and 2."
+    ],
+    "CONTRADICTED":[
+      "The hypothesis that 0x00439ABB/0x00439A2B are unavailable opaque callees.",
+      "The hypothesis that receiver+0x520/+0x524 are only an availability or mask descriptor."
+    ]
+  },
+  "decision":"Promote 0x00439ABB to a recovered stream-position query candidate and 0x00439A2B to a recovered position-application candidate; keep exact units and origin semantics OPEN.",
+  "next_preferred_step":"Bound 0x0043E1B6's stream operation and reconcile its arguments with the +0x04/+0x08/+0x0C/+0x10 fields."
+}

@@ -1,0 +1,24 @@
+{
+  "binary": "E:\\Games\\zlato22\\GoldenLand.exe",
+  "target": "0x004176F8",
+  "direct_callers": [
+    {
+      "call_file_offset": "0x163b8",
+      "call_va": "0x4163b8"
+    },
+    {
+      "call_file_offset": "0x1b519",
+      "call_va": "0x41b519"
+    }
+  ],
+  "classification": {
+    "PROVEN": [
+      "All direct E8 callers targeting 0x004176F8 enumerated."
+    ],
+    "INFERRED": [],
+    "OPEN": [
+      "Indirect callers and destination record types."
+    ],
+    "CONTRADICTED": []
+  }
+}

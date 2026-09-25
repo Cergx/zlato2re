@@ -1,0 +1,14 @@
+{
+  "date":"2026-09-15",
+  "binary":"E:/Games/zlato22/Client.dll",
+  "lookup_function":"0x1203FBD4",
+  "facts":[
+    "0x1203FBD4 receives a caller-supplied lookup value and first probes parent+0xBC through 0x12003600.",
+    "If that probe succeeds, it calls 0x12003A1C on parent+0xBC and returns the value stored in the selected two-word entry's second word.",
+    "If the first probe fails, it repeats the same sequence on parent+0xC4; this confirms parent+0xC4 is a separate fallback holder/container, not a scalar copy of parser OBJECT_ID.",
+    "The function contains no store of parser_frame+0x40 into parent+0x9C, parent+0xC4, or resolved_object+0x40.",
+    "The GUI object constructor at 0x1203FC48 initializes parent+0x9C to zero together with neighboring state fields; this is initialization only, not an OBJECT_ID assignment.",
+    "0x12003600/0x12003A1C operate on dynamic two-word entries; 0x12003A1C returns the selected entry's second word through its out parameter."
+  ],
+  "conclusion":"The actual producer for the caller-supplied lookup key and the child/object+0x9C/+0x40 stores remains outside 0x1203FBD4. Current evidence explicitly rejects mapping game_menu OBJECT_ID values 1..6 to those fields without a producer-side assignment or runtime packet capture."
+}

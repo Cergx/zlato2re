@@ -1,0 +1,19 @@
+{
+  "date": "2026-09-14",
+  "subject": "Graphics manager selected-object lifecycle",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "manager_init": {
+    "allocation_site": "0x120CAAF5",
+    "allocation_size": "0x4854",
+    "constructor": "0x12026658",
+    "global": "0x1210FD04",
+    "vtable": "0x121243A0",
+    "selected_slots": "Constructor zeroes +0x442C and +0x4434."
+  },
+  "manager_cleanup": {
+    "function": "0x1202651C",
+    "behavior": "For +0x4434 and +0x442C, if non-null, passes the object as explicit self to vtable slot +0x08, then clears the field.",
+    "other_slots": "+0x4424, +0x4428, +0x4430, and +0x4438 are cleaned by the same slot +0x08 pattern."
+  },
+  "conclusion": "Selected objects have a paired cleanup dispatch at +0x08 in manager teardown. Their population and concrete vtable targets remain unresolved; no HDC or COM identity is inferred."
+}

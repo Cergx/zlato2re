@@ -1,0 +1,36 @@
+{
+  "schema": "zlato2re.native-attack-sound-contracts.v1",
+  "source": "build/native-stage/scripts/attack_sounds.scr",
+  "attack_apply_matrix": {
+    "rows": 13,
+    "materials": [
+      "flesh",
+      "metal",
+      "stone",
+      "wood"
+    ],
+    "sound_assets": "attack/01.ssh..attack/52.ssh"
+  },
+  "hero_attack_matrix": {
+    "weapon_rows": [
+      "HAND",
+      "T_SWORD",
+      "T_AXE",
+      "T_SPEAR",
+      "T_BOW",
+      "T_CROSSBOW",
+      "T_HANDGUNS",
+      "T_CROSIER",
+      "T_MACE"
+    ],
+    "damage_columns": [
+      "HACKING",
+      "CRUSHING",
+      "PRICKING",
+      "DISTANCE_ATTACK"
+    ],
+    "sound_assets": "attack/53.ssh..attack/88.ssh"
+  },
+  "total_sound_slots": 88,
+  "runtime_status": "static combat audio contract; dynamic combat execution blocked by Windows LockApp"
+}

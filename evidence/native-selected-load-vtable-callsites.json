@@ -1,0 +1,28 @@
+{
+  "selected_callsites": [
+    {
+      "site": "0x0041D5EF",
+      "instruction_sequence": [
+        "mov ecx,[0x0046D830]",
+        "mov eax,[ecx]",
+        "call dword ptr [eax+4]"
+      ],
+      "caller": "game_load 0x0041D504",
+      "abi_at_site": "ECX receiver=[0x0046D830]; indirect vtable slot +0x04; no stack arg",
+      "classification": "receiver/vtable identity OPEN; call occurs after save record read and state update"
+    },
+    {
+      "site": "0x0041D8B5",
+      "instruction_sequence": [
+        "mov ecx,[0x0046D830]",
+        "mov edx,[ecx]",
+        "call dword ptr [edx+4]"
+      ],
+      "caller": "single_start 0x0041D8B0",
+      "abi_at_site": "ECX receiver=[0x0046D830]; indirect vtable slot +0x04; no stack arg",
+      "classification": "receiver/vtable identity OPEN; do not infer manager/API role"
+    }
+  ],
+  "unselected_xrefs": "all other mov ecx,[0x46D830] sites remain unclassified until bounded body inspection",
+  "runtime_status": "static only"
+}

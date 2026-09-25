@@ -1,0 +1,22 @@
+{
+  "entry": "0x120C9A31",
+  "range": "0x120C9A31..0x120C9A96",
+  "switch_cases": {
+    "0x0203": "branch 0x120C9A62",
+    "0x0206": "branch 0x120C9A62",
+    "0x0209": "branch 0x120C9A62",
+    "0x0112 with wParam 0xF140": "early ret 0x10"
+  },
+  "branch_0x120c9a62": [
+    "load [0x121112F0]",
+    "ECX=[object+0x90]",
+    "push lParam-like [ESP+0x20]",
+    "push wParam-like ESI",
+    "push uMsg EDI",
+    "call [object_vtable+0x08]",
+    "then call [0x120F5238] with window message args",
+    "ret 0x10"
+  ],
+  "excluded": "0x0201 WM_LBUTTONDOWN has no case in this bounded switch; it reaches default path before 0x120C9A31 branch",
+  "classification": "double-click WndProc forwarding branch; exact object/vtable identity OPEN"
+}

@@ -1,0 +1,13 @@
+{
+  "date":"2026-09-15",
+  "binary":"E:/Games/zlato22/Client.dll",
+  "function":"0x1203E6E4",
+  "facts":[
+    "Input is a linked packet chain: packet+0 is lookup identifier, packet+4 is event code, packet+0x10 is next packet.",
+    "For packet code 0x3F, lookup resolves an object and requires resolved_object+0xC0 == 2; result is resolved_object+0x40.",
+    "For packet code 0x27, lookup resolves an object and requires resolved_object+0xC0 != 2; result is resolved_object+0x40, with type 1 passing through 0x12049124.",
+    "For packet codes 0x47, 0x48, and 0x49, resolved_object+0xC0 == 6 and resolved_object+0xC4 is passed to 0x120A2390; its returned host/resource code is forwarded to 0x120C141C.",
+    "The same function forwards result values through 0x120C141C when no resolved key exists, using event-state flags."
+  ],
+  "conclusion":"GUI object+0x40 is the concrete result field for event codes 0x27/0x3F. This confirms its event semantic, but still does not prove that parser OBJECT_ID frame+0x40 is copied into this resolved object field. Resolved-object+C4 is a separate host lookup input used only by the type-6 event path."
+}

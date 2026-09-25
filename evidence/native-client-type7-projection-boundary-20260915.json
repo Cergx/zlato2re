@@ -1,0 +1,8 @@
+{
+  "schema":"zlato2.native-client-projection-boundary.v1",
+  "native":"Earlier live 0x120451CC samples exposed receiver coordinate fields +0xD4/+0x112 and +0x125/+0x1B4; these are byte values observed in native object state, not yet tied to a caller or screen projection.",
+  "port":"zlato2 MapRenderer uses 12x9 world cells, cellToWorld/worldToCell, and renders person worldX from runtime.position.x - anchorFrameX + 6; worldY is runtime.position.y - metadata.anchorY.",
+  "comparison":"No valid direct invariant can be asserted between the native samples and port world coordinates: the native values were captured from a type7 vtable receiver with mode +0xA8=0x54, while the caller selector +0xA0 and object provenance were not captured in the same run.",
+  "status":"projection_correlation_unproven",
+  "next_discriminating_capture":"Capture caller receiver +0xA0/+0xA8 and the same receiver's coordinate fields in a loaded scene, then compare against window.__playerFrame and tile coordinates."
+}

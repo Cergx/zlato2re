@@ -1,0 +1,14 @@
+{
+  "schema":"zlato2.native-input-directinput-device-init.v1",
+  "binary":"G:/goldenLand2/game/GoldenLand.exe",
+  "routine":"0x40B240..0x40B340",
+  "facts":[
+    "0x40B2A0 calls the imported DirectInput root creation function and stores the root interface at EBX+0xF88.",
+    "0x40B2C7 calls root vtable slot +0x24 with (root, 0x443230, 0x443280, &EBX+0xF8C); this is IDirectInput8::CreateDevice, not device-state polling.",
+    "The returned device interface is stored at EBX+0xF8C.",
+    "0x40B2EE calls device vtable slot +0x2C with (device, 0x443208); this is IDirectInputDevice::SetDataFormat.",
+    "The later 0x40ADD5 call on the same device vtable slot +0x24 is therefore IDirectInputDevice::GetDeviceState with a 0x10-byte destination at EBX+0xF20.",
+    "The fallback 0x40B200 call uses device vtable slot +0x1C, IDirectInputDevice::Acquire, after a failed GetDeviceState."
+  ],
+  "conclusion":"The executable input subsystem is now identified through initialization, polling, data format setup, and reacquisition. Its state buffer is DirectInput-defined; world projection is downstream of the input manager fields, not inside DirectInput calls."
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "zlato2re.native-asset-family-inventory.v1",
+  "source": "resources/pak-base-manifest.json; clean base extraction from E:\\Games\\zlato22\\Data",
+  "status": "STATIC_PROVEN_CLEAN_BASE_EXTRACTION_COMPLETE",
+  "staged_observed_file_count": 33646,
+  "staged_extraction_complete": true,
+  "engine_families": ["_debug", "aimed", "blood", "diary", "editor", "fonts", "globalmap", "gpanel", "hero_generator", "hero_states", "interface", "item_desc", "msg_box", "newinv", "relax", "skills", "stacks", "status_bar", "trade", "weather"],
+  "interface_families": ["about_menu", "ally", "create_game_menu", "game_menu", "icons", "loading", "logos", "magic_book", "main_menu", "multiplayer_menu", "options_menu", "save_load_menu", "select_player_menu"],
+  "mechanic_assets": ["aimed", "blood", "globalmap", "gpanel", "hero_states", "newinv", "relax", "skills", "trade", "weather"],
+  "runtime_status": "Native process remains running; dynamic menu/mechanic input is not attributed while user shares focus."
+}

@@ -1,0 +1,40 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded unified dataflow of direct 0x0043D7CA callers",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:69268-69340",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:70950-71027",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:71028-71201",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:77099-77117",
+    "evidence/native-parser-readfile-iat-primary-20260916.json",
+    "evidence/native-parser-439676-result-contract-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x004383E5 passes ESI to 0x0043D7CA; after return it tests descriptor+0x0C against mask 0x108, reads descriptor+0x08 as the base storage pointer, computes current-minus-base using descriptor[0], decrements descriptor+0x18 into descriptor+0x04, and uses the base pointer in the byte destination/source path.",
+      "0x00439676 passes ESI to 0x0043D7CA; after return it reads descriptor+0x18, descriptor+0x08, and descriptor+0x10 as arguments to 0x0043971D, stores that helper result at descriptor+0x04, then reads descriptor[0] and advances it by one byte.",
+      "The 0x00439676 path has an explicit descriptor+0x18 normalization branch: when +0x18 == 0x200, flag bit 0x08 is set, and flag bit 0x400 is clear, it stores 0x1000 at +0x18; it then loads descriptor[0], decrements the helper result into +0x04, reads one byte, increments descriptor[0], and returns.",
+      "The 0x0043D7CA implementation writes descriptor+0x08, descriptor+0x0C, descriptor+0x18, and descriptor[0] before these callers consume them; its success path stores 0x1000 at +0x18 and its fallback path stores 2 at +0x18 and points +0x08 to +0x14.",
+      "On the 0x0043971D path, primary import evidence plus raw setup/call bytes prove descriptor+0x10 is passed as ReadFile fd, descriptor+0x08 as destination/base, and descriptor+0x18 as ReadFile byte_count.",
+      "For positive helper results, 0x00439676 stores helper_return-1 in descriptor+0x04, reads one byte from descriptor[0], advances descriptor[0], and returns that byte; zero/-1 helper results clear +0x04, set error flags, and return -1.",
+      "The helper returns produced-byte delta in binary mode and translated output delta in its post-0x4397F5 text-translation path; the earlier 0x439770-0x43978D branch is a separate pending pipe/character-byte path."
+    ],
+    "INFERRED":[
+      "descriptor+0x08 is a base storage pointer and descriptor[0] is a mutable cursor used by both callers.",
+      "For caller 0x00439676, descriptor+0x04 behaves as a post-consumption remaining/output scalar, with units following helper mode; it is not a universal capacity field.",
+      "The broader cross-path semantic units of descriptor+0x18 remain unresolved despite its proven ReadFile byte-count use on the 0x0043971D path."
+    ],
+    "OPEN":[
+      "Whether other callers interpret descriptor+0x04 as remaining bytes, output length, or another mode-specific scalar.",
+      "Whether descriptor+0x18 is always a ReadFile byte count or is repurposed by other callers/branches.",
+      "Whether descriptor+0x14 inline storage is large enough for every consumer path."
+    ],
+    "CONTRADICTED":[
+      "The assumption that 0x0043D7CA callers ignore its descriptor side effects.",
+      "The assumption that descriptor+0x08 is only an allocation result and not a base pointer paired with a mutable cursor at descriptor[0].",
+      "The assumption that descriptor+0x18 has one unconditional semantic value across all paths.",
+      "The assumption that descriptor+0x04 is an untouched helper return or has no relation to the consumed cursor byte."
+    ]
+  },
+  "decision":"Model 0x0043D7CA as descriptor initialization consumed through ESI: +0x08 supplies base storage, [0] is the advancing byte cursor, +0x0C carries branch flags, and +0x18 is an observed downstream scalar/condition. For 0x00439676, +0x04 is helper_return-1 after one byte consumption; broader cross-path units remain open."
+}

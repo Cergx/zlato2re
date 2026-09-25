@@ -1,0 +1,32 @@
+{
+  "artifact": "native-4813c8-pointer-census",
+  "date": "2026-09-16",
+  "binary": "E:/Games/zlato2/GoldenLand.exe",
+  "validator": "evidence/native-4813c8-pointer-census-20260916-validator.py",
+  "validator_sha256": "f0e2582b5e10ef13ffd94037d5d2e93e5eac8ec441039d42ebe7a84935361473",
+  "binary_sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+  "image_base": "0x00400000",
+  "needle_le": "c8 13 48 00",
+  "occurrences": 2,
+  "mapped_occurrences": [
+    {"section": ".text", "raw_offset": "0x000112E6", "va": "0x004112E6", "instruction": "0x004112E3"},
+    {"section": ".text", "raw_offset": "0x00011E7A", "va": "0x00411E7A", "instruction": "0x00411E78"}
+  ],
+  "PROVEN": [
+    "A complete raw-byte scan of the original PE finds exactly two occurrences of little-endian pointer bytes c8 13 48 00.",
+    "Both occurrences are embedded in .text immediate stores at 0x004112E3 and 0x00411E78; no occurrence exists in .data, .data1, .rdata, reloc, or resource sections.",
+    "The static image contains no additional pointer literal that could identify another direct writer or reader of 0x004813C8.",
+    "The raw target bytes at 0x004813C8 remain string-pool data, so the vtable interpretation is not supported by either target contents or pointer census."
+  ],
+  "INFERRED": [
+    "Any runtime replacement of the target contents would have to be generated through computed addressing, external-module code, or runtime mutation not represented by a static pointer literal in this executable."
+  ],
+  "OPEN": [
+    "Computed-address writes or reads to 0x004813C8 at runtime.",
+    "Whether another loaded module mutates the target region."
+  ],
+  "CONTRADICTED": [
+    "A static executable-wide pointer-table/vtable reference model for 0x004813C8."
+  ],
+  "result": "4813c8_static_pointer_census_complete_no_additional_literals"
+}

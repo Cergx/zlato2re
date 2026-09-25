@@ -1,0 +1,12 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "facts": {
+    "caller": "0x12015C04 receives three stack inputs at +0x14, +0x18, and +0x20. It forwards them plus a local output address to 0x120061F4. A zero return from the CSX loader exits through 0x12015C8D; a nonzero/error return enters 0x12005B60 as the BMP fallback.",
+    "palette_selection": "The BMP loader itself allocates and fills object +0x94 with palette/entry data, sets +0xC0 to the entry count, and allocates +0x98 for converted 16-bit entries. The creator then scans the shared +0x94 table using +0xC0 and compares entries against caller arg3, writing matching indices to +0xC2.",
+    "activation": "The BMP-fallback continuation calls 0x120070F8 with caller arg2 after the BMP loader has prepared +0x94/+0x98, then completes the creator success path. The separate post-load branch may call 0x120197E8 when caller arg4 is nonzero.",
+    "render_link": "The packed-pixel helpers gate their compositor on object +0xC4 and select lookup/palette data through object +0xC2. BMP fallback therefore supplies the shared table and converted buffer required by the indexed render path.",
+    "resource_boundary": "0x120061F4 is the preceding .csx loader and 0x12005B60 is reached on its nonzero/error branch. Both can populate the shared +0x94 entry-table field, while the BMP path additionally proves allocation of +0x88 and +0x98."
+  },
+  "conclusion": "0x12015C04 is a CSX-first loader with a BMP fallback. The fallback is not intrinsically invalid for BMP-only assets: 0x12005B60 repopulates +0x94 and allocates +0x98 before palette selection/conversion. Remaining activation uncertainty is limited to native VFS availability and caller-specific post-load behavior."
+}

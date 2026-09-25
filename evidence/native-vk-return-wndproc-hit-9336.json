@@ -1,0 +1,23 @@
+{
+  "identity": {
+    "pid": 9336,
+    "hwnd": "0x0807CE",
+    "foreground_verified": true,
+    "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)"
+  },
+  "input": "one VK_RETURN sent after identity refresh",
+  "debug": "conditional breakpoint stop at 0x120C99D8 with condition uMsg==0x0100 && wParam==0x000D; stop reason=breakpoint",
+  "frame": "evidence/native-pid9336-exact-enter-wndproc.png",
+  "observed": "main menu remains rendered; no game_load/load_area/single_start/0x418600 hit",
+  "interpretation": "exact VK_RETURN WM_KEYDOWN reached registered Client.dll WndProc; no load transition breakpoint hit; main menu remains rendered",
+  "removed_after_capture": [
+    "0x120C99D8 to avoid repeat stops"
+  ],
+  "runtime_status": "input boundary hit; no state transition",
+  "message": {
+    "uMsg": "0x0100 WM_KEYDOWN",
+    "wParam": "0x000D VK_RETURN",
+    "lParam": "not captured"
+  },
+  "causal_status": "message identity proven by conditional breakpoint; downstream handling not proven"
+}

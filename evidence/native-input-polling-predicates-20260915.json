@@ -1,0 +1,22 @@
+{
+  "schema":"zlato2.native-input-polling-predicates.v1",
+  "source":"G:/goldenLand2/game/GoldenLand.exe",
+  "range":"0x0040AD7C..0x0040AFB3",
+  "decoded_with":"Capstone x86 32-bit",
+  "predicates":{
+    "0x40ADA7":"test [EBX+0xF64], [EBX+0xF64]",
+    "0x40ADDD":"test EAX, EAX after [EBP+0x24] device poll; JL 0x40B200 on negative result",
+    "0x40AE1E":"test [EBX+0xF28], [EBX+0xF28]; JNE changed",
+    "0x40AE28":"previous X [EBX+0xF9C] != current X [EBX+0xF94]",
+    "0x40AE36":"previous Y [EBX+0xFA0] != current Y [EBX+0xF98]",
+    "0x40AE3C":"JE unchanged"
+  },
+  "state_flow":[
+    "[EBX+0xF64] is tested before the DirectInput poll; zero clears F58/F60/F5C.",
+    "DirectInput call at 0x40ADD5 stores EAX to absolute global [0x00454804].",
+    "Negative poll result branches to 0x40B200; non-negative continues to mouse cursor sampling.",
+    "Current cursor POINT is copied to previous fields F9C/FA0 before GetCursorPos, then movement is detected by comparing F94/F98 against F9C/FA0 unless F28 is nonzero.",
+    "F68 becomes 1 exactly when F28 is nonzero or either cursor coordinate changed."
+  ],
+  "conclusion":"The input gate predicate is now exact. The earlier task label was too broad; live capture remains necessary for values and transition dispatch, not for recovering these branch conditions."
+}

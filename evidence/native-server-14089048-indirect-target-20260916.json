@@ -1,0 +1,43 @@
+{
+  "artifact": "native-server-14089048-indirect-target",
+  "date": "2026-09-16",
+  "binary": "E:\\Games\\zlato2\\Server.dll",
+  "binary_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+  "body_disassembly": "evidence/native-server-14071be8-body-20260916.txt",
+  "body_disassembly_sha256": "ff307946a24f18a822766a315a06116bc53b40870833c8ae7eb724e3efdeb67d",
+  "pointer_references": "evidence/native-server-14089048-references-20260916.txt",
+  "pointer_references_sha256": "b22ecd9df8ba76e278d1db26e105931b100709183fc76df0f9c509b482ffc222",
+  "section_map": "evidence/native-server-readobj-sections-20260916.txt",
+  "section_map_sha256": "0f2aac6878b91b1bbdd3bec133bf281cdaa7f3248e079ce1bf825946d90618e6",
+  "raw_census": "evidence/native-server-14089048-raw-census-20260916.json",
+  "raw_census_sha256": "d5a8b769213f6eea48d3778545464c79a68c47ed159b9da3fba2c5f438e06de3",
+  "validator": "evidence/native-server-14089048-indirect-target-20260916-validator.py",
+  "validator_sha256": "f8d5f8c6235940a59d9e2dcbf66e9fee3d218662b9bd5e6d652d8b174b315952",
+  "contract": {
+    "pointer_va": "0x14089048",
+    "section": ".data",
+    "section_rva": "0x79000",
+    "section_virtual_size": "0x1239C",
+    "section_raw_size": "0x7000",
+    "pointer_storage": "virtual tail of .data, RVA 0x89048; no raw file bytes at this address",
+    "only_static_reference": "0x14071C09 loads [0x14089048]"
+  },
+  "PROVEN": [
+    "PE section metadata places 0x14089048 in .data virtual range RVA 0x79000..0x8B39B, beyond initialized raw range RVA 0x79000..0x80000.",
+    "The complete disassembly contains one literal reference to 0x14089048 at 0x14071C09, which loads the runtime pointer into EAX.",
+    "0x14071BE8 conditionally calls the loaded pointer only when EAX is nonzero, using call *EAX at 0x14071C13.",
+    "The static binary therefore does not identify the indirect target address or prove its runtime receiver side effects."
+  ],
+  "INFERRED": [
+    "0x14089048 is a runtime-initialized callback/function pointer in the zero-filled .data tail, likely installed during initialization outside this bounded slice."
+  ],
+  "OPEN": [
+    "Runtime value written to 0x14089048.",
+    "Writer/initializer for 0x14089048 and its ABI.",
+    "Whether the indirect target uses live ECX to mutate outer context+0x48/+0x4C."
+  ],
+  "CONTRADICTED": [
+    "The assumption that the indirect target can be resolved from a static pointer literal in Server.dll is contradicted by the pointer's zero-filled .data-tail location and absence of an initialized raw value."
+  ],
+  "result": "14089048_runtime_pointer_static_target_unresolved"
+}

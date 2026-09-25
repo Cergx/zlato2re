@@ -1,0 +1,21 @@
+{
+  "artifact": "native-server-helper-1404dd6c-return-partition",
+  "date": "2026-09-16",
+  "scope": "All visible return terminals in extracted helper 0x1404DD6C..0x1404E39D",
+  "derived_from": [
+    {"path":"evidence/native-server-helper-1404dd6c-type4-20260916.txt","sha256":"66941437a82b57739df19ab9af081a73fee32b603f5af92c642d7bd37c47b8d1"},
+    {"path":"evidence/native-server-helper-1404dd6c-runtime-index-probe-blocker-20260916.json","sha256":"63cd27d180eeac85e3d88bf0f8af57d402b1d94f36944cd4c757f0bfb3bed94e"}
+  ],
+  "terminals": [
+    {"address":"0x1404DEDC","value":"EAX=0","return":"0x1404DEE8 retl $0x4","predecessors":["0x1404DD96","0x1404DDC2","0x1404DED7"]},
+    {"address":"0x1404E2CA","value":"EAX=1","return":"0x1404E2D9 retl $0x4","predecessors":["0x1404E2C1","0x1404E2C3"]}
+  ],
+  "negative_result": "The extracted helper contains exactly two retl terminals; no third return instruction or explicit return value other than 0 and 1 is present in the bounded extraction.",
+  "classification": {
+    "PROVEN":["Visible rejection terminal returns EAX=0.","Visible success terminal returns EAX=1.","The bounded extraction has exactly two retl terminals."],
+    "INFERRED":["Within the extracted range, the helper's observable return partition is binary: 0=rejection and 1=success."],
+    "OPEN":["Whether omitted/unextracted code outside 0x1404DD6C..0x1404E39D changes the partition."],
+    "CONTRADICTED":["The claim that the bounded extraction contains an unaccounted third return value."]
+  },
+  "provenance":["evidence/native-server-helper-1404dd6c-type4-20260916.txt","evidence/native-server-helper-1404dd6c-runtime-index-probe-blocker-20260916.json"]
+}

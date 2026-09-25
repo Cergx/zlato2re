@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded immediate contract of 0x0041351C and state-2 preparation",
+  "provenance":["evidence/native-parser-entry-load-41351c-20260916.txt","evidence/native-parser-state2-producer-contract-20260916.json","evidence/native-start-transition-provider-identity-20260916.json"],
+  "classification":{
+    "PROVEN":["0x0041351C is a thiscall-like initializer/update routine with ECX as destination object, five stack arguments, and ret 0x14.","It passes the destination object to allocator/clear helper 0x004403B0 with size 0x4064 and zero-fill control, then copies five incoming DWORD arguments into destination offsets +0x04, +0x14, +0x18, +0x1C, and +0x20.","It computes and stores a float-like value at destination +0x0C, clears +0x24/+0x2C/+0x30/+0x40, sets +0x38=1 and +0x34=1, initializes subobject/buffer at +0x44 with size 0x2000, and sets +0x2044=1.","The state-2 producer invokes 0x0041351C immediately before writing entry+0x100=2, so this routine is a concrete preparation step for activation.","The provider vtable +0x48 target was not resolved in this step because the executable global [0x0046D830] has runtime-installed Server-provider vptr provenance rather than a file-image vtable value."],
+    "INFERRED":["0x0041351C constructs or resets a 0x4064-byte stream/resource state object used by the entry activation path.","The five copied arguments are likely parsed record metadata, but their semantic names remain unproven."],
+    "OPEN":["Exact source values and semantic types of the five arguments to 0x0041351C.","Provider slot +0x48 implementation and its relation to the initialized object.","Whether the +0x4064 object is per-entry state or shared loader state."],
+    "CONTRADICTED":["The hypothesis that 0x0041351C is merely a state flag setter; it performs structured object initialization and buffer setup before the state write."]
+  },
+  "decision":"Promote 0x0041351C as the concrete structured preparation boundary immediately preceding state=2; keep provider slot +0x48 unresolved pending module-validated vptr/target evidence.",
+  "next_preferred_step":"Recover the five argument values at the 0x00417262 callsite and resolve provider slot +0x48 only after obtaining runtime/provider-vtable identity."
+}

@@ -1,0 +1,10 @@
+{
+  "schema":"zlato2re.native-state-transition-allocation.v3",
+  "binary":"E:\\Games\\zlato22\\GoldenLand.exe",
+  "inspected_range":{"start":"0x00418714","inspected_end":"0x00418980"},
+  "observed":"From valid instruction boundaries, the continuation clears context+0x04, computes allocation sizes from global index [0x469bc0+0x8c], allocates through 0x402fdc, initializes records with zero/default fields and 0xffffffff sentinels, stores buffers at context+0x2130, context+0x9174, and context+0x9190, then calls 0x413b88 and conditionally 0x412054/object vtable +0x28. Normal epilogue is visible at 0x41896b..0x418975 with ret 4; failure branches at 0x418978/0x41897f continue into cleanup/control flow.",
+  "classification":"native load/start data-structure allocation and initialization",
+  "runtime_status":"static only",
+  "boundary_note":"Previous 0x418730 prefix was mid-instruction and removed. This evidence begins at 0x418714; 0x41897f is an inspected failure branch, not asserted as function end.",
+  "semantic_names":"OPEN"
+}

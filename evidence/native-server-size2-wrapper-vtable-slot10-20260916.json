@@ -1,0 +1,57 @@
+{
+  "artifact": "native-server-size2-wrapper-vtable-slot10",
+  "date": "2026-09-16",
+  "binary": "E:\\Games\\zlato2\\Server.dll",
+  "binary_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+  "source": "evidence/native-server-full-disassembly-20260916.txt",
+  "source_sha256": "407dcf3bbb495d0df70c22fdfe4303e26f4c6f84b2cbb681166d71f1515e4669",
+  "validator": "evidence/native-server-size2-wrapper-vtable-slot10-20260916-validator.py",
+  "validator_sha256": "05f4b1bb96b5ba9f7b8aa75f8849ad8443eddb87fa51133fe71f24803083ddb9",
+  "scope": "size-2 family created by 0x14036978 -> 0x1405C83C(2) -> 0x14018F7C",
+  "registration_path": {
+    "caller": "0x14036978",
+    "factory_call": "0x1403698B calls 0x1405C83C after pushing immediate 2",
+    "result_store": "factory result stored at local -0x34 and passed to 0x14018990",
+    "registry_insert": "result is stored into receiver+0x2564[index]"
+  },
+  "vtable": {
+    "address": "0x1408E4A8",
+    "section": ".data1",
+    "file_offset": "0x824A8",
+    "window_0x20": "40ec011458e70114a47a011448860114508301143c8e0114c4ed011460d30114",
+    "slot_plus_0x10": {
+      "raw_dword": "0x14018350",
+      "target": "0x14018350"
+    }
+  },
+  "target_contract": {
+    "entry": "0x14018350",
+    "receiver": "ECX = size-2 wrapper entry",
+    "reads": ["entry+0x150", "entry+0x154", "entry+0x04", "global 0x14088E1C"],
+    "precondition": "returns through 0x1401861E when global 0x1407FB84+0x8C is nonzero",
+    "expired_path": "if entry+0x150 != 0 and entry+0x154 < global 0x14088E1C, calls 0x14038188(global Server 0x14088DC4, entry+0x04)",
+    "post_update": "continues through 0x140182F4 after the timestamp check",
+    "return": "plain ret after restoring EBP/EDI/ESI"
+  },
+  "PROVEN": [
+    "0x14036978 pushes immediate 2 and calls 0x1405C83C at 0x1403698B; the factory result is passed to 0x14018990 and later inserted into receiver+0x2564[index].",
+    "0x14018F7C installs vptr 0x1408E4A8 for the size-2 constructor family.",
+    "The PE image base is 0x14000000 and VA 0x1408E4A8 maps to .data1 file offset 0x824A8.",
+    "The raw DWORD at 0x1408E4A8+0x10 is exactly 0x14018350.",
+    "0x14018350 is a Server.dll function entry using ECX as receiver.",
+    "0x14018350 compares entry+0x154 with global current timestamp 0x14088E1C.",
+    "On expiry it calls 0x14038188 with Server global 0x14088DC4 and entry+0x04.",
+    "The size-2 target is distinct from size-8 target 0x14024960 and proceeds to 0x140182F4."
+  ],
+  "INFERRED": [
+    "The size-2 wrapper slot +0x10 is also a timestamp-gated update path, with a different implementation and post-update routine from the size-8 family."
+  ],
+  "OPEN": [
+    "Semantic identity of 0x140182F4 and the size-2 wrapper fields beyond the proven timestamp path.",
+    "Whether 0x14018350 and 0x14024960 are intentionally parallel handlers for different entry categories."
+  ],
+  "CONTRADICTED": [
+    "The claim that all receiver+0x2564 entries share vtable target 0x14024960 is contradicted by the size-2 table resolving to 0x14018350."
+  ],
+  "result": "size2_server_wrapper_vtable_slot10_resolved_to_distinct_timestamp_update"
+}

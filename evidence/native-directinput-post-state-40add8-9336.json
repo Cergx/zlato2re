@@ -1,0 +1,15 @@
+{
+  "pid": 9336,
+  "address": "0x0040ADD8",
+  "registers": {
+    "eax": "0",
+    "ebx": "0x03C3A8F8",
+    "ebp": "0x6DF9E050",
+    "edi": "0",
+    "eip": "0x0040ADD8"
+  },
+  "getdevicestate_return": "S_OK",
+  "mouse_buffer": "00 00 00 00 00 00 00 00 00 00 00 00 80 00 00 00",
+  "interpretation": "post-device-state branch sees no new mouse delta/event; byte 0x0c remains 0x80; no input-field writer was reached",
+  "limits": "synthetic input does not alter DirectInput buffer; UI hit-test/dispatcher still unresolved"
+}

@@ -1,0 +1,10 @@
+{
+  "schema":"zlato2re.native-client-handler-xrefs.v1",
+  "binary":"E:\\Games\\zlato22\\Client.dll",
+  "targets":{
+    "0x1201aed8":{"direct_call_xref_count":4,"callers":["0x1203dcbe","0x1207ef60","0x1207ef93","0x120ca225"]},
+    "0x120c7358":{"direct_call_xref_count":39,"notable_callers":["0x12036d58","0x12036da5","0x12036dbe","0x12036dfb","0x1203be87","0x1204c7bf","0x120567ea","0x1206dc54","0x12070e4d","0x12099599","0x120c8087","0x120c8189","0x120c821a","0x120c8c01","0x120c8d81","0x120ca23c"]}
+  },
+  "method":"Capstone x86 scan over PE .text using RVA/raw mapping; direct call targets only.",
+  "classification":"static xref map; caller semantics OPEN"
+}

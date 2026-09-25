@@ -1,0 +1,33 @@
+{
+  "artifact":"native-server-owner-plus20-bitmap-resize-contract",
+  "date":"2026-09-16",
+  "source":"evidence/native-server-full-disassembly-20260916.txt",
+  "source_sha256":"407dcf3bbb495d0df70c22fdfe4303e26f4c6f84b2cbb681166d71f1515e4669",
+  "validator":"evidence/native-server-owner-plus20-bitmap-resize-contract-20260916-validator.py",
+  "validator_sha256":"69e6d3cae70275bd139979518f159da97aa324d4d8ea0d90481bd5fd0995b090",
+  "contract":{
+    "PROVEN":[
+      "At 0x1403002D allocator 0x140057CC returns an object pointer in EAX, which is saved unchanged in -0x60(%ebp) at 0x14030032.",
+      "The same saved pointer is loaded at 0x14030051 and stored unchanged into global owner slot 0x14088DF8 at 0x14030054.",
+      "Between those operations, 0x1403004A reloads the same -0x60(%ebp) into ECX and calls constructor 0x1404BC98; no base-changing assignment intervenes before the global store.",
+      "Global owner constructor 0x1404BC98 saves incoming ECX at -0x14(%ebp) and restores it into EDX at 0x1404BCD7.",
+      "Constructor passes subobject base owner+0x14 to helper 0x1404C048 via LEA at 0x1404BCE1 and invokes it at 0x1404BCF4 with count 0x3E8.",
+      "Helper 0x1404C048 treats ECX as a container: base+0x04 is an existing word-buffer, base+0x08 is element count, and base+0x0C is an existing bit-buffer.",
+      "Helper allocates a word buffer sized count*4 and a zeroed bit-buffer sized ceil(count/8), copies old contents when applicable, then commits the new pointers at base+0x04 and base+0x0C and count at base+0x08.",
+      "With base=owner+0x14, helper commit at 0x1404C14A (movl %ebx,0xc(%ebp)) writes owner+0x20; this is the proven semantic writer for owner+0x20.",
+      "The constructor's direct zero at 0x1404BCEE is initialization; population occurs through helper 0x1404C048.",
+      "The resulting owner bitmap capacity is 1000 logical elements and 125 bytes for the bit-buffer (ceil(1000/8))."
+    ],
+    "INFERRED":[
+      "owner+0x20 is the owner bitmap used by consumer routines that read owner+0x20 as a byte-addressed bitset."
+    ],
+    "OPEN":[
+      "Exact higher-level meaning of each bitmap bit and the event paths that call resize after construction remain open."
+    ],
+    "CONTRADICTED":[
+      "The owner+0x20 writer must be a direct literal store in the owner constructor.",
+      "The nearby 0x1404DA38 or 0x1405CB22 stores are owner+0x20 writers."
+    ]
+  },
+  "result":{"status":"global_owner_identity_and_plus20_writer_proven","allocator":"0x140057CC","owner_install":"0x14030054","constructor":"0x1404BC98","writer_function":"0x1404C048","writer_commit":"0x1404C14A","owner_subobject_base":"owner+0x14","logical_count":1000,"bit_buffer_bytes":125}
+}

@@ -1,0 +1,21 @@
+{
+  "date": "2026-09-14",
+  "subject": "Indexed globalmap interface resource-base table",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "table": {
+    "address": "0x120F8FB0",
+    "entry_count": 6,
+    "entry_width": 4,
+    "entries": [
+      {"index": 0, "pointer": "0x12131A30", "base": "engineres\\\\globalmap\\\\interface\\\\top", "constructed_lookup": "engineres\\\\globalmap\\\\interface\\\\top.bmp"},
+      {"index": 1, "pointer": "0x12131A54", "base": "engineres\\\\globalmap\\\\interface\\\\left", "constructed_lookup": "engineres\\\\globalmap\\\\interface\\\\left.bmp"},
+      {"index": 2, "pointer": "0x12131A78", "base": "engineres\\\\globalmap\\\\interface\\\\right", "constructed_lookup": "engineres\\\\globalmap\\\\interface\\\\right.bmp"},
+      {"index": 3, "pointer": "0x12131A9C", "base": "engineres\\\\globalmap\\\\interface\\\\bottom", "constructed_lookup": "engineres\\\\globalmap\\\\interface\\\\bottom.bmp"},
+      {"index": 4, "pointer": "0x12131AC4", "base": "engineres\\\\globalmap\\\\interface\\\\left_bottom", "constructed_lookup": "engineres\\\\globalmap\\\\interface\\\\left_bottom.bmp"},
+      {"index": 5, "pointer": "0x12131AF0", "base": "engineres\\\\globalmap\\\\interface\\\\right_bottom", "constructed_lookup": "engineres\\\\globalmap\\\\interface\\\\right_bottom.bmp"}
+    ]
+  },
+  "consumer": "0x120BB130 indexes this table with local index 0..5 and passes each base to creator 0x12015C04; creator's BMP loader appends .bmp.",
+  "provenance_link": "All six constructed lookup keys are present in base engineres.pak and match the decoded payload hashes recorded in native-globalmap-data-pak-provenance-20260914.json.",
+  "status": "proven"
+}

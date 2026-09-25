@@ -1,0 +1,10 @@
+{
+  "schema":"zlato2re.native-client-keyboard-transitions.v1",
+  "binary":"E:\\Games\\zlato22\\Client.dll",
+  "handlers":{
+    "0x12035758":{"input":"WM_KEYDOWN wParam from [esp+0x120]","dispatch":"jump table at 0x1212555c after range check wParam-9 <= 0x6f","observed":"uses keyboard state checks, edits text buffer at object+0x52178, updates object+0x52210, and calls 0x120352d0 in one branch"},
+    "0x120891a4":{"input":"WM_CHAR/key value from [esp+0xc]","guard":"object+0x1c0 must be nonzero","dispatch":"jump table at 0x1212c700 after value-8 <= 0x26","state":"updates object+0x1c8 with increment/decrement/reset/set operations","effects":["0x1201a270","0x12088c0c","0x12089358","0x12088ce4","global vtable +0x10 with payload 0x1212bc70","0x1208a5c0"]}
+  },
+  "classification":"numeric key/message to UI state transitions; menu semantics OPEN",
+  "runtime_status":"static only"
+}

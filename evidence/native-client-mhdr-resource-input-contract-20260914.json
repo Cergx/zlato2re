@@ -1,0 +1,15 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "routine": "0x120061F4",
+  "facts": {
+    "input": "The routine receives a path/resource string at stack +0x130, copies it to a local buffer, appends the literal suffix '.csx' referenced by global 0x12123BE4, and opens it through host service 0x12110F38 vtable +0x14.",
+    "header": "The first 4-byte value is kept in a local count field and controls allocation/read size: object +0x94 receives a DWORD array of first_value entries, with exact byte count first_value * 4. The second 4-byte value is stored in object +0xB4; a third 4-byte read is stored in object +0xB8.",
+    "state_fields": "The visible movw at 0x120062EA stores the successful reader return value (4) into object +0xC0, not the first header value. The later BMP loader overwrites +0xC0 with its palette-entry count before the caller scans +0x94.",
+    "format": "The loaded .csx stream therefore begins with a count-prefixed DWORD table followed by two additional DWORD metadata values in this routine's read order. A representative extracted anim_0.csx begins with 0x00000100, followed by 256-color-looking DWORD values including 0x00FF00FF; this corroborates the count/table interpretation, while subtype semantics remain asset-dependent.",
+    "data_allocation": "It allocates object +0x94 with size first_value * 4 through host service 0x12110F4C vtable +0x04, then reads exactly that many bytes from the stream into the allocation.",
+    "state_reset": "Before accepting the loaded data it releases and clears object +0x88 and +0x8C, sets object +0xC4 = 0, and rejects zero header values or short reads.",
+    "boundary": "The suffix is statically resolved as '.csx'. This routine proves a count-prefixed DWORD table plus two metadata DWORD reads for this loader path; it does not by itself identify the higher-level CSX subtype or prove that every caller's requested resource exists in the extracted asset tree."
+  },
+  "conclusion": "The render object is assembled from two related resources: a suffix-derived .csx DWORD table loaded into +0x94 using its leading entry count, and a second resource opened by the separate loader with a statically proven '.bmp' suffix and decoded pixels at +0x88. The BMP stage supplies the final palette-entry count at +0xC0 before the caller scans the CSX table and activates the compositor; caller-to-asset-family mapping remains separate."
+}

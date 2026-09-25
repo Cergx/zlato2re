@@ -1,0 +1,76 @@
+{
+  "date": "2026-09-14",
+  "subject": "Globalmap image creator return and owner lifecycle",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "creator": {
+    "address": "0x12015C04",
+    "signature_observed": "ECX=destination resource object; __thiscall-style/callee-cleaned ABI (ret 0x10); stack argument order is cdecl-style (path, auxiliary object pointer, color/descriptor, control), with source push order control, color/descriptor, auxiliary pointer, path",
+    "return_contract": {"eax_0": "success", "eax_1": "failure"},
+    "failure_paths": "CSX lookup/parse failure or BMP fallback failure leaves nonzero status; creator returns 1.",
+    "success_paths": "CSX success returns zero after object initialization; BMP fallback success also reaches zero after +0xC4 initialization/post-init."
+  },
+  "globalmap_callers": [
+    {
+      "call_site": "0x120BAF9E",
+      "resource_literal": "engineres\\\\globalmap\\\\hero",
+      "ecx_owner": "object pointer loaded from [edx+0x193B8] at 0x120BAF86",
+      "arg2_auxiliary": "object pointer [0x1210FD04]+0x4740 pushed at 0x120BAF98",
+      "arg3_color_descriptor": "0x00FF00FF",
+      "control": 1,
+      "return_use": "ignored; next instruction loads [0x1210FD04] and prepares the next creator call"
+    },
+    {
+      "call_site": "0x120BAFC3",
+      "resource_literal": "engineres\\\\globalmap\\\\hero_mask",
+      "ecx_owner": "object pointer loaded from [edx+0x193BC] at 0x120BAFAC",
+      "arg2_auxiliary": "object pointer [0x1210FD04]+0x4740 pushed at 0x120BAFBD",
+      "arg3_color_descriptor": "0x00FF00FF",
+      "control": 1,
+      "return_use": "ignored"
+    },
+    {
+      "call_site": "0x120BAFE8",
+      "resource_literal": "engineres\\\\globalmap\\\\target",
+      "ecx_owner": "object pointer loaded from [edx+0x193C0] at 0x120BAFCB",
+      "arg2_auxiliary": "object pointer [0x1210FD04]+0x4740 pushed at 0x120BAFE2",
+      "arg3_color_descriptor": "0x00FF00FF",
+      "control": 1,
+      "return_use": "ignored"
+    },
+    {
+      "call_site": "0x120BB00D",
+      "resource_literal": "engineres\\\\globalmap\\\\other\\\\route_img",
+      "ecx_owner": "object pointer loaded from [edx+0x197B8] at 0x120BAFF0",
+      "arg2_auxiliary": "object pointer [0x1210FD04]+0x4740 pushed at 0x120BB008",
+      "arg3_color_descriptor": "0x00FF00FF",
+      "control": 1,
+      "return_use": "ignored; dimensions are consumed from the previously loaded image owners immediately afterward"
+    },
+    {
+      "call_site": "0x120BB0BE",
+      "helper": "0x120215B4",
+      "resource_literal": "engineres\\\\globalmap\\\\interface\\\\koleso_gm",
+      "return_use": "Separate helper path; helper delegates to the creator and maps failure to its own error result."
+    },
+    {
+      "call_site": "0x120BB130",
+      "resource_source": "DWORD table at 0x120F8FB0 indexed by loop index 0..5",
+      "ecx_owner": "object pointer loaded from [ebp-0x14] at each loop iteration",
+      "arg2_auxiliary": "object pointer [0x1210FD04]+0x4740 pushed at 0x120BB128",
+      "arg3_color_descriptor": "0x00FF00FF",
+      "control": 1,
+      "return_use": "ignored; immediately increments local index at 0x120BB135-0x120BB13B and loops at 0x120BB13E-0x120BB140"
+    }
+  ],
+  "post_load_consumption": {
+    "after_four_static_calls": "0x120BB015 loads owner pointers from offsets +0x193B8/+0x193C0, reads image dimensions +0xB4/+0xB8, halves them, stores derived bounds at +0x197C4..+0x197D0.",
+    "interface_loop_owner_storage": "Each table entry is passed as the resource base-path argument; ECX is the destination resource object loaded from [ebp-0x14]. The +0x4740 object is a separate auxiliary stack argument. No returned pointer is stored because the creator mutates the ECX destination object."
+  },
+  "handle_lifecycle": {
+    "creator_output": "in-place resource-object state, including dimensions and decoded pixel/palette fields; EAX is status only",
+    "separate_handle_from_creator": false,
+    "consumer_rule": "Globalmap setup consumes owner fields after the calls and does not branch on individual image-load status; a failed resource can therefore surface later through missing/invalid owner fields rather than a local creator error branch."
+  },
+  "evidence": ["0x120BAF81-0x120BB13E", "0x12015C04-0x12015C8D"],
+  "status": "proven"
+}

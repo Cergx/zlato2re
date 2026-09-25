@@ -1,0 +1,8 @@
+{
+  "schema":"zlato2.native-runtime-cursor-api-probe.v1",
+  "process":{"pid":20020,"launcher_used":false,"window_before":"0x1202c6"},
+  "instrumentation":{"targets":["0x40AD7C","0x40AE04","0x40AE12","0x40B004","0x40B057"],"rearm":"software breakpoint byte restore plus WOW64 single-step"},
+  "result":{"all_18_targets_armed_verified":true,"hits":[{"target":"0x40AD7C","context_valid":true,"esp":"0x1AFC34","ebp":"0x03942040","ecx":"0x03BDB808","eax":"0x0"}],"cursor_api_hits":[],"coordinate_branch_hits":[],"exceptions":{"0x80000003":1,"0x4000001F":1,"0x4000001E":2,"0xE06D7363":1},"drive_error":"GoldenLand window disappeared; process enumeration after probe returned []"},
+  "conclusion":"The input polling entry 0x40AD7C executed once, but the process terminated before 0x40AE04/0x40AE12 or coordinate branches yielded a capture. No cursor projection was recovered. This run is invalid for trigger reachability and is retained as a probe failure, not a gameplay result.",
+  "next":"Repair/reduce the WOW64 rearm instrumentation before another native attach. Do not launch a replacement process automatically."
+}

@@ -1,0 +1,126 @@
+
+E:/Games/zlato22/GoldenLand.exe:	file format coff-i386
+
+Disassembly of section .text:
+
+00401000 <.text>:
+  417f60: 89 83 30 21 00 00            	movl	%eax, 0x2130(%ebx)
+  417f66: c7 83 5c 91 00 00 00 00 00 00	movl	$0x0, 0x915c(%ebx)
+  417f70: 89 83 ac 91 00 00            	movl	%eax, 0x91ac(%ebx)
+  417f76: 89 83 34 21 00 00            	movl	%eax, 0x2134(%ebx)
+  417f7c: c7 83 b0 91 00 00 ff ff ff ff	movl	$0xffffffff, 0x91b0(%ebx) # imm = 0xFFFFFFFF
+  417f86: 89 83 3c 21 00 00            	movl	%eax, 0x213c(%ebx)
+  417f8c: 89 83 40 21 00 00            	movl	%eax, 0x2140(%ebx)
+  417f92: 89 83 44 71 00 00            	movl	%eax, 0x7144(%ebx)
+  417f98: 88 43 08                     	movb	%al, 0x8(%ebx)
+  417f9b: 89 83 48 71 00 00            	movl	%eax, 0x7148(%ebx)
+  417fa1: 8d 8b 4c 71 00 00            	leal	0x714c(%ebx), %ecx
+  417fa7: e8 6c b4 ff ff               	calll	0x413418 <.text+0x12418>
+  417fac: c7 83 b4 23 01 00 00 00 00 00	movl	$0x0, 0x123b4(%ebx)
+  417fb6: 5b                           	popl	%ebx
+  417fb7: c3                           	retl
+  417fb8: 57                           	pushl	%edi
+  417fb9: 56                           	pushl	%esi
+  417fba: 53                           	pushl	%ebx
+  417fbb: 83 ec 0c                     	subl	$0xc, %esp
+  417fbe: 8b f9                        	movl	%ecx, %edi
+  417fc0: 8d b7 10 01 00 00            	leal	0x110(%edi), %esi
+  417fc6: 8d 9f 1c 01 00 00            	leal	0x11c(%edi), %ebx
+  417fcc: 8b ce                        	movl	%esi, %ecx
+  417fce: 53                           	pushl	%ebx
+  417fcf: 6a 01                        	pushl	$0x1
+  417fd1: e8 4e c3 ff ff               	calll	0x414324 <.text+0x13324>
+  417fd6: 85 c0                        	testl	%eax, %eax
+  417fd8: 0f 84 f8 00 00 00            	je	0x4180d6 <.text+0x170d6>
+  417fde: 89 6c 24 04                  	movl	%ebp, 0x4(%esp)
+  417fe2: 8b 87 1c 01 00 00            	movl	0x11c(%edi), %eax
+  417fe8: 83 f8 ff                     	cmpl	$-0x1, %eax
+  417feb: 75 0c                        	jne	0x417ff9 <.text+0x16ff9>
+  417fed: 8b 07                        	movl	(%edi), %eax
+  417fef: 8b cf                        	movl	%edi, %ecx
+  417ff1: ff 50 08                     	calll	*0x8(%eax)
+  417ff4: e9 c7 00 00 00               	jmp	0x4180c0 <.text+0x170c0>
+  417ff9: c7 87 28 21 00 00 00 00 00 00	movl	$0x0, 0x2128(%edi)
+  418003: 8b cb                        	movl	%ebx, %ecx
+  418005: e8 ee ae ff ff               	calll	0x412ef8 <.text+0x11ef8>
+  41800a: 8b cb                        	movl	%ebx, %ecx
+  41800c: e8 e7 ae ff ff               	calll	0x412ef8 <.text+0x11ef8>
+  418011: a9 00 00 00 80               	testl	$0x80000000, %eax       # imm = 0x80000000
+  418016: 74 07                        	je	0x41801f <.text+0x1701f>
+  418018: 8b cb                        	movl	%ebx, %ecx
+  41801a: e8 d9 ae ff ff               	calll	0x412ef8 <.text+0x11ef8>
+  41801f: 8b cb                        	movl	%ebx, %ecx
+  418021: e8 6a ae ff ff               	calll	0x412e90 <.text+0x11e90>
+  418026: 8b 8f 30 21 00 00            	movl	0x2130(%edi), %ecx
+  41802c: 89 8f ac 91 00 00            	movl	%ecx, 0x91ac(%edi)
+  418032: 0f b7 c0                     	movzwl	%ax, %eax
+  418035: 33 ed                        	xorl	%ebp, %ebp
+  418037: 89 44 24 08                  	movl	%eax, 0x8(%esp)
+  41803b: a1 c0 9b 46 00               	movl	0x469bc0, %eax
+  418040: 8b 90 8c 00 00 00            	movl	0x8c(%eax), %edx
+  418046: 85 d2                        	testl	%edx, %edx
+  418048: 7e 5d                        	jle	0x4180a7 <.text+0x170a7>
+  41804a: 89 1c 24                     	movl	%ebx, (%esp)
+  41804d: 8b 5c 24 08                  	movl	0x8(%esp), %ebx
+  418051: 8b 91 00 01 00 00            	movl	0x100(%ecx), %edx
+  418057: 85 d2                        	testl	%edx, %edx
+  418059: 74 32                        	je	0x41808d <.text+0x1708d>
+  41805b: 81 c1 28 26 00 00            	addl	$0x2628, %ecx           # imm = 0x2628
+  418061: 51                           	pushl	%ecx
+  418062: 8b ce                        	movl	%esi, %ecx
+  418064: e8 2f ca ff ff               	calll	0x414a98 <.text+0x13a98>
+  418069: 85 c0                        	testl	%eax, %eax
+  41806b: 75 0d                        	jne	0x41807a <.text+0x1707a>
+  41806d: 8b 8f ac 91 00 00            	movl	0x91ac(%edi), %ecx
+  418073: a1 c0 9b 46 00               	movl	0x469bc0, %eax
+  418078: eb 13                        	jmp	0x41808d <.text+0x1708d>
+  41807a: 8b 8f ac 91 00 00            	movl	0x91ac(%edi), %ecx
+  418080: 3b 99 34 26 00 00            	cmpl	0x2634(%ecx), %ebx
+  418086: 74 55                        	je	0x4180dd <.text+0x170dd>
+  418088: a1 c0 9b 46 00               	movl	0x469bc0, %eax
+  41808d: 83 c5 01                     	addl	$0x1, %ebp
+  418090: 81 c1 88 66 00 00            	addl	$0x6688, %ecx           # imm = 0x6688
+  418096: 89 8f ac 91 00 00            	movl	%ecx, 0x91ac(%edi)
+  41809c: 3b a8 8c 00 00 00            	cmpl	0x8c(%eax), %ebp
+  4180a2: 7c ad                        	jl	0x418051 <.text+0x17051>
+  4180a4: 8b 1c 24                     	movl	(%esp), %ebx
+  4180a7: c7 87 ac 91 00 00 00 00 00 00	movl	$0x0, 0x91ac(%edi)
+  4180b1: 3b a8 8c 00 00 00            	cmpl	0x8c(%eax), %ebp
+  4180b7: 75 07                        	jne	0x4180c0 <.text+0x170c0>
+  4180b9: 8b ce                        	movl	%esi, %ecx
+  4180bb: e8 30 c8 ff ff               	calll	0x4148f0 <.text+0x138f0>
+  4180c0: 53                           	pushl	%ebx
+  4180c1: 6a 01                        	pushl	$0x1
+  4180c3: 8b ce                        	movl	%esi, %ecx
+  4180c5: e8 5a c2 ff ff               	calll	0x414324 <.text+0x13324>
+  4180ca: 85 c0                        	testl	%eax, %eax
+  4180cc: 0f 85 10 ff ff ff            	jne	0x417fe2 <.text+0x16fe2>
+  4180d2: 8b 6c 24 04                  	movl	0x4(%esp), %ebp
+  4180d6: 83 c4 0c                     	addl	$0xc, %esp
+  4180d9: 5b                           	popl	%ebx
+  4180da: 5e                           	popl	%esi
+  4180db: 5f                           	popl	%edi
+  4180dc: c3                           	retl
+  4180dd: 8b 1c 24                     	movl	(%esp), %ebx
+  4180e0: 0f b7 81 30 26 00 00         	movzwl	0x2630(%ecx), %eax
+  4180e7: 0f b7 97 18 01 00 00         	movzwl	0x118(%edi), %edx
+  4180ee: 3b c2                        	cmpl	%edx, %eax
+  4180f0: 74 0d                        	je	0x4180ff <.text+0x170ff>
+  4180f2: 66 89 91 30 26 00 00         	movw	%dx, 0x2630(%ecx)
+  4180f9: 8b 8f ac 91 00 00            	movl	0x91ac(%edi), %ecx
+  4180ff: 53                           	pushl	%ebx
+  418100: 81 c1 14 26 00 00            	addl	$0x2614, %ecx           # imm = 0x2614
+  418106: e8 f9 b8 ff ff               	calll	0x413a04 <.text+0x12a04>
+  41810b: 85 c0                        	testl	%eax, %eax
+  41810d: 74 3b                        	je	0x41814a <.text+0x1714a>
+  41810f: 8b 97 ac 91 00 00            	movl	0x91ac(%edi), %edx
+  418115: 8b 82 00 01 00 00            	movl	0x100(%edx), %eax
+  41811b: 83 f8 01                     	cmpl	$0x1, %eax
+  41811e: 74 20                        	je	0x418140 <.text+0x17140>
+  418120: 8b 47 04                     	movl	0x4(%edi), %eax
+  418123: 89 82 28 24 00 00            	movl	%eax, 0x2428(%edx)
+  418129: ff b7 ac 91 00 00            	pushl	0x91ac(%edi)
+  41812f: 8b cf                        	movl	%edi, %ecx
+  418131: e8 52 dd ff ff               	calll	0x415e88 <.text+0x14e88>
+  418136: a1 c0 9b 46 00               	movl	0x469bc0, %eax
+  41813b: e9 67 ff ff ff               	jmp	0x4180a7 <.text+0x170a7>

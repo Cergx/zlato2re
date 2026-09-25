@@ -1,0 +1,36 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded BD4D secondary lazy-commit growth recovery",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74560-74630",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74600-74618",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74631-74660",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:76825-76864"
+  ],
+  "classification":{
+    "PROVEN":[
+      "BD4D secondary growth starts from node+0x0C as the current record cursor at 0x0043BE47 and derives the corresponding page address as node+0x10 + (((cursor - node - 0x18) >> 3) << 12) at 0x0043BE4E-0x0043BE5D.",
+      "The helper scans consecutive records whose record[0] == 0xFFFFFFFF, advancing the record cursor by 8 bytes while the count is below 0x10. If the current record is not -1, scan_count remains zero and control still proceeds to the VirtualAlloc call at 0x0043BE76.",
+      "It forms the commit size as scan_count << 0x0C and calls VirtualAlloc MEM_COMMIT, PAGE_READWRITE at the derived page address: size is formed at 0x0043BE76-0x0043BE83 and lpAddress is ESI at 0x0043BE84-0x0043BE88. The zero-count branch therefore requests a zero-byte commit rather than being an implicit no-op.",
+      "If VirtualAlloc returns an address different from ESI, the branch at 0x0043BE8E-0x0043BF4E returns zero immediately; it does not reach D4B0, page/record initialization, or the node+0x0C update, so the cursor is preserved on this failure path.",
+      "After a successful commit, D4B0 zero-fills the committed range; the loop initializes each page with page[0xF8] |= 0xFF, page[0x0] = page+8, page[0x4] = 0xF0, and its corresponding record with record[0] = 0xF0, record[1] = 0xF1, advancing page by 0x1000 and record by 8 bytes at 0x0043BEA7-0x0043BEDB.",
+      "After successful growth, node+0x0C is updated at 0x0043BEE3-0x0043BEFD to the first record with record[0] == 0xFFFFFFFF inside node+0x18..node+0x2018; if the cursor reaches the table end without finding one, 0x0043BEF9-0x0043BEFB stores zero (NULL), not the table-end address. The update is unreachable on the VirtualAlloc failure branch."
+    ],
+    "INFERRED":[
+      "BD4D grows the reserved 0x400-page arena in contiguous batches of 1..16 pages only when the current record has record[0] == 0xFFFFFFFF and the scan finds at least one such entry; when the current record is not -1, scan_count remains zero and the same VirtualAlloc call receives size zero.",
+      "The node+0x0C cursor and record[0] == -1 together encode the next lazy-commit location only on the successful growth path; failed or zero-byte requests return before cursor advancement.",
+      "The first constructor-prepared 16-page window and later secondary commits use the same page/record metadata layout: page offsets 0, 4, and 0xF8 plus record offsets 0 and 4."
+    ],
+    "OPEN":[
+      "Whether the zero-count VirtualAlloc call has any observable platform-specific behavior beyond the observed return-value failure branch.",
+      "Whether another path commits the remaining arena with a batch larger than 16 pages.",
+      "What allocator state is returned to the caller at 0x0043BF00-0x0043BF4C after successful growth."
+    ],
+    "CONTRADICTED":[
+      "The assumption that BD4D secondary commits are one-shot construction only.",
+      "The assumption that the remaining reserved arena is committed eagerly after the initial 0x10000-byte window.",
+      "The assumption that lazy growth commits a fixed 0x10000-byte batch unconditionally; the nonzero batch is scan_count*0x1000 with scan_count capped at 0x10."
+    ]
+  },
+  "decision":"Model BD4D secondary allocation as a conditional lazy growth path: scan up to 16 consecutive -1 records; a nonzero run commits exactly that many 0x1000 pages, zero-fills and initializes them using the same page/record layout as constructor, then advances node+0x0C to the first in-table -1 record or NULL/0 when no such record remains. A zero-count request and any VirtualAlloc address mismatch return before initialization and cursor advancement."
+}

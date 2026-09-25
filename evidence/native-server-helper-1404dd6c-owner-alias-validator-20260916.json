@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "checks": {
+    "source": true,
+    "path": true,
+    "table_load": true,
+    "restore": true,
+    "alias": true,
+    "negative_result": true,
+    "provenance": true
+  },
+  "artifacts": [
+    "evidence/native-server-helper-1404dd6c-type4-contract-20260916.json",
+    "evidence/native-server-helper-1404dd6c-indexed-write-consumer-search-20260916.json"
+  ]
+}

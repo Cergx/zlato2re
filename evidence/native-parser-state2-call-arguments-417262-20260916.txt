@@ -1,0 +1,12 @@
+417241: 8b 45 e4                     	movl	-0x1c(%ebp), %eax
+  417244: 8b 55 e0                     	movl	-0x20(%ebp), %edx
+  417247: 52                           	pushl	%edx
+  417248: 8d 88 14 26 00 00            	leal	0x2614(%eax), %ecx
+  41724e: ff b5 90 fc ff ff            	pushl	-0x370(%ebp)
+  417254: ff b5 8c fc ff ff            	pushl	-0x374(%ebp)
+  41725a: ff b5 88 fc ff ff            	pushl	-0x378(%ebp)
+  417260: 6a 01                        	pushl	$0x1
+  417262: e8 b5 c2 ff ff               	calll	0x41351c <.text+0x1251c>
+  417267: 8b 45 e4                     	movl	-0x1c(%ebp), %eax
+  41726a: c7 80 00 01 00 00 02 00 00 00	movl	$0x2, 0x100(%eax)
+  

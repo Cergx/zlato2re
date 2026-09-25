@@ -1,0 +1,45 @@
+{
+  "schema": "zlato2.native-level-accessor-indirect-callsite-census.v1",
+  "date": "2026-09-15",
+  "binary": "E:/Games/zlato22/GoldenLand.exe",
+  "image_base": "0x00400000",
+  "mapping": {
+    "section": ".text",
+    "pointer_to_raw_data": "0x1000",
+    "virtual_address": "0x1000",
+    "rule": "VA = 0x00400000 + raw_file_offset for .text in this image",
+    "correction": "The earlier scan labels were 0x1000 too high because the scan added 0x401000 to raw offsets instead of applying the PE section mapping. The addresses below use the actual .text mapping VA = 0x00400000 + raw_file_offset."
+  },
+  "facts": [
+    "A bounded raw-byte scan found seven ff 50 2c indirect calls in .text; no ff 51 2c or ff 90 2c00000000 form was found.",
+    "Only 0x00428911 is the already identified generic wrapper: it receives an object in ECX, loads [object+0x04] as the level-interface object, and calls that object's vtable slot +0x2C with the caller index.",
+    "The wrapper at 0x00428911 is not itself door-specific; its result is only a generic [level+0x04] vtable +0x2C lookup. The slot target 0x00427ED4 remains the BLK_DOOR accessor only when the receiver's vtable is 0x00484A00.",
+    "0x0042307B and 0x0042314E belong to one routine that calls vtable +0x2C on objects loaded from [0x0046C358] and from an indexed table at [ebp-0x1C]+index*4+4. The inspected bytes do not establish either object's vtable as 0x00484A00.",
+    "0x004203DB is a helper that calls vtable +0x2C on [object+0x10C]; this is an embedded/companion object and is not proven to be the level-interface receiver.",
+    "0x004185A2 calls vtable +0x2C on the global object at 0x0046D830 after testing [0x00469C90+0x8C]; no level-interface vtable identity is present in the callsite.",
+    "0x0041F811 calls vtable +0x2C on the stack-local object at [ebp+0x38]; no level-interface vtable identity is present in the callsite.",
+    "0x0042DC78 is cleanup code calling vtable +0x2C on global object 0x00469D54 before clearing that global; it is not the level-interface object.",
+    "The scan therefore finds the generic level-interface bridge but no additional statically proven direct door-accessor callsite."
+  ],
+  "callsites": [
+    {"address":"0x004185A2","receiver":"global [0x0046D830]","classification":"unresolved unrelated object"},
+    {"address":"0x0041F811","receiver":"[ebp+0x38]","classification":"unresolved stack-local object"},
+    {"address":"0x004203DB","receiver":"[object+0x10C]","classification":"unresolved embedded companion object"},
+    {"address":"0x0042307B","receiver":"global [0x0046C358]","classification":"unresolved service/provider object"},
+    {"address":"0x0042314E","receiver":"indexed object [ebp-0x1C]+index*4+4","classification":"unresolved indexed object"},
+    {"address":"0x00428911","receiver":"[ECX+0x04]","classification":"generic level-interface wrapper; proven bridge to vtable +0x2C"},
+    {"address":"0x0042DC78","receiver":"global [0x00469D54]","classification":"cleanup object; not level interface"}
+  ],
+  "verification": [
+    "llvm-readobj --sections E:/Games/zlato22/GoldenLand.exe",
+    "python bounded raw scan for ff 50 2c, ff 51 2c, and ff 90 2c00000000 over .text raw range",
+    "llvm-objdump -d --start-address=0x00418560 --stop-address=0x004185C0 E:/Games/zlato22/GoldenLand.exe",
+    "llvm-objdump -d --start-address=0x0041F7D0 --stop-address=0x0041F830 E:/Games/zlato22/GoldenLand.exe",
+    "llvm-objdump -d --start-address=0x004203C0 --stop-address=0x00420400 E:/Games/zlato22/GoldenLand.exe",
+    "llvm-objdump -d --start-address=0x00423020 --stop-address=0x004231A0 E:/Games/zlato22/GoldenLand.exe",
+    "llvm-objdump -d --start-address=0x004288F0 --stop-address=0x00428920 E:/Games/zlato22/GoldenLand.exe",
+    "llvm-objdump -d --start-address=0x0042DC40 --stop-address=0x0042DC90 E:/Games/zlato22/GoldenLand.exe"
+  ],
+  "status": "STATIC_VERIFIED",
+  "next_pivot": "Classify post-load consumers and dataflow around generic wrapper 0x00428900 and its callers; do not infer BLK_DOOR semantics from unresolved vtable +0x2C sites."
+}

@@ -1,0 +1,108 @@
+{
+  "target": "E:\\Games\\zlato22\\Saves",
+  "observed_at": "current runtime probe",
+  "files": [
+    {
+      "name": "slot0.sav",
+      "size": 159522,
+      "mtime_ns": 1788945818000000000,
+      "sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+      "baseline_size": 159522,
+      "baseline_sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+      "unchanged": true
+    },
+    {
+      "name": "slot1.sav",
+      "size": 495544,
+      "mtime_ns": 1738852232000000000,
+      "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "baseline_size": 495544,
+      "baseline_sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "unchanged": true
+    },
+    {
+      "name": "slot2.sav",
+      "size": 485433,
+      "mtime_ns": 1738669894000000000,
+      "sha256": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23",
+      "baseline_size": 485433,
+      "baseline_sha256": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23",
+      "unchanged": true
+    },
+    {
+      "name": "slot3.sav",
+      "size": 510851,
+      "mtime_ns": 1738555538000000000,
+      "sha256": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4",
+      "baseline_size": 510851,
+      "baseline_sha256": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4",
+      "unchanged": true
+    },
+    {
+      "name": "slot4.sav",
+      "size": 200091,
+      "mtime_ns": 1738545518000000000,
+      "sha256": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026",
+      "baseline_size": 200091,
+      "baseline_sha256": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026",
+      "unchanged": true
+    },
+    {
+      "name": "slot5.sav",
+      "size": 296462,
+      "mtime_ns": 1738545696000000000,
+      "sha256": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027",
+      "baseline_size": 296462,
+      "baseline_sha256": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027",
+      "unchanged": true
+    },
+    {
+      "name": "slot6.sav",
+      "size": 417845,
+      "mtime_ns": 1738556772000000000,
+      "sha256": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811",
+      "baseline_size": 417845,
+      "baseline_sha256": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811",
+      "unchanged": true
+    },
+    {
+      "name": "slot7.sav",
+      "size": 52716,
+      "mtime_ns": 1785092890000000000,
+      "sha256": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810",
+      "baseline_size": 52716,
+      "baseline_sha256": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810",
+      "unchanged": true
+    },
+    {
+      "name": "slot8.sav",
+      "size": 341782,
+      "mtime_ns": 1785592442000000000,
+      "sha256": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168",
+      "baseline_size": 341782,
+      "baseline_sha256": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168",
+      "unchanged": true
+    },
+    {
+      "name": "slot9.sav",
+      "size": 160032,
+      "mtime_ns": 1787348902000000000,
+      "sha256": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60",
+      "baseline_size": 160032,
+      "baseline_sha256": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60",
+      "unchanged": true
+    },
+    {
+      "name": "Вертас.hero",
+      "size": 284,
+      "mtime_ns": 1787620990000000000,
+      "sha256": "6dfdfa82e66539dac28fa3c5870a046bb628b7632b379abb8e6fb88f90ec9a38",
+      "baseline_size": 284,
+      "baseline_sha256": "6dfdfa82e66539dac28fa3c5870a046bb628b7632b379abb8e6fb88f90ec9a38",
+      "unchanged": true
+    }
+  ],
+  "all_baseline_hashes_unchanged": true,
+  "save_write_proven": false,
+  "conclusion": "UI transition only; native save-file write not proven"
+}

@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded serializer callsite validation",
+  "provenance":["evidence/native-helper-4156-callsite-census-20260916.json","evidence/native-helper-4156-callsite-validation-20260916.txt"],
+  "classification":{
+    "PROVEN":["The raw-byte E8 census produced one candidate near 0x0040BD1E, but exact llvm-objdump decoding shows 0x0040BD1E is the middle of the instruction beginning at 0x0040BD1C; no call to 0x0041508B exists there."],
+    "INFERRED":["The prior byte-level call census cannot establish direct callers without instruction-boundary validation."],
+    "OPEN":["Containing routine entry and valid direct callers remain unresolved."],
+    "CONTRADICTED":["The raw-byte candidate 0x0040BD1E -> 0x0041508B as a valid serializer callsite."]
+  },
+  "decision":"Discard the raw-byte callsite candidate; use disassembler instruction boundaries for the next caller search.",
+  "next_preferred_step":"Run a boundary-aware disassembly search for calls targeting the recovered routine entry, once its entry address is identified."
+}

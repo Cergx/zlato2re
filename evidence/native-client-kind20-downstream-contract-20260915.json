@@ -1,0 +1,21 @@
+{
+  "date": "20260915",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "source": "llvm-objdump bounded disassembly",
+  "indirect_pointer_snapshot": "Raw Client.dll DWORD at VA 0x120F52C8 is 0x000F6790, not a relocated in-module code VA in the inspected image; the effective function target is runtime-initialized or otherwise unresolved statically.",
+  "facts": [
+    "0x1200D7F0 is called from the EF_DOOR branch with ECX equal to a slot-relative address derived from renderer return+0x110 and renderer context+0x97D8. Its stack arguments include a rectangle pointer at [EBP+0x08], coordinates/values at [EBP+0x0C] and [EBP+0x10], and an additional value at [EBP+0x14].",
+    "At 0x1200D8CD..0x1200D8E2, 0x1200D7F0 passes a local RECT pointer plus four edge values to imported Win32 SetRect through [0x120F52C8]. A second local RECT is built from context fields +0xB4/+0xB8 and zero values and is passed through the same SetRect import.",
+    "0x1200D7F0 then selects between the original and copied RECT based on its argument at [EBP+0x14], computes a clipped rectangle through 0x12015C98, and later reads owner/context +0x98 and +0xC4. The SetRect identity is proven; the subsequent resource/state-dependent rendering path remains unresolved.",
+    "0x1201996C is a stack-argument routine ending ret 0x24, so the callee cleans 0x24 bytes; exact calling convention remains unresolved. It receives a rectangle pointer at [EBP+0x0C], coordinate/value arguments at +0x10 and +0x14, a branch/control argument at +0x18, and another value at +0x1C.",
+    "0x1201996C copies the four words from its rectangle argument into a local rectangle, computes intersection/clipping with 0x12015C98 when [EBP+0x1C] is zero, and otherwise performs explicit bounds comparisons against a second local rectangle.",
+    "The EF_DOOR one-branch call at 0x1202E2C3 passes embedded+0x14 (drawable+0x3D0) as the fifth value in its stack sequence; exact parameter naming is intentionally not inferred from this call alone.",
+    "No conclusion is made that either downstream routine is door-specific: both consume generic rectangle/resource state and may be shared compositor helpers."
+  ],
+  "open": [
+    "The imported target behind [0x120F52C8] is Win32 SetRect with a RECT pointer plus four edge arguments; do not classify it as a render callback.",
+    "Resolve the resource record layout addressed by the slot-relative ECX in 0x1200D7F0 and 0x1201996C.",
+    "Correlate those records with BLK_DOOR only after producer/type evidence or runtime identity evidence."
+  ],
+  "runtime_status": "No runtime linkage claimed."
+}

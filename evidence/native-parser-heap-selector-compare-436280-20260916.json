@@ -1,0 +1,29 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded string-comparison helper recovery",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:65982-66012",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73159-73168",
+    "evidence/native-level-parser-object-init-40f1a8-address-map-dump-20260916.txt:16687-16689"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x00436280 takes two string pointers and a maximum length; it scans the first pointer for NUL within the bound, then compares bytes with rep cmpsb.",
+      "Return convention is 0 for equal strings, positive when the first differing byte in the first string is greater, and negative otherwise.",
+      "Allocator selector 0x0043AD69 calls it with first pointer 0x00443468 (__GLOBAL_HEAP_SELECTED), second pointer the GetEnvironmentVariableA result, and length 0x16.",
+      "The helper is a bounded, case-sensitive comparison; uppercasing is performed by the caller before this call."
+    ],
+    "INFERRED":[
+      "The selector tests whether __MSVCRT_HEAP_SELECTED matches __GLOBAL_HEAP_SELECTED after caller-side uppercasing.",
+      "A matching environment value likely selects the special heap mode path, but the exact mode assignment remains in the surrounding branches."
+    ],
+    "OPEN":[
+      "Exact return-to-mode mapping after the comparison.",
+      "Whether the maximum length 0x16 is inclusive or exclusive at the caller contract boundary."
+    ],
+    "CONTRADICTED":[
+      "The hypothesis that 0x00436280 parses a numeric allocator mode directly."
+    ]
+  },
+  "decision":"Promote 0x00436280 to the bounded case-sensitive comparator between __GLOBAL_HEAP_SELECTED and the uppercased environment value."
+}

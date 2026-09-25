@@ -1,0 +1,52 @@
+{
+  "artifact": "native-server-wrapper-vtable-slot10",
+  "date": "2026-09-16",
+  "binary": "E:\\Games\\zlato2\\Server.dll",
+  "binary_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+  "source": "evidence/native-server-full-disassembly-20260916.txt",
+  "source_sha256": "407dcf3bbb495d0df70c22fdfe4303e26f4c6f84b2cbb681166d71f1515e4669",
+  "validator": "evidence/native-server-wrapper-vtable-slot10-20260916-validator.py",
+  "validator_sha256": "ac7b124ac164458b638250924a0bd222869fe4f285b1e5de23ebe7bfd23659c2",
+  "scope": "wrapper family created by 0x14028AF8 -> 0x1405C83C(8) -> 0x14024A30",
+  "vtable": {
+    "address": "0x1408F778",
+    "section": ".data1",
+    "file_offset": "0x83778",
+    "window_0x20": "a84a021428490214849701147c97011460490214f8490214809701147c970114",
+    "slot_plus_0x10": {
+      "raw_dword": "0x14024960",
+      "target": "0x14024960"
+    }
+  },
+  "target_contract": {
+    "receiver": "ECX = size-8 wrapper entry",
+    "reads": ["entry+0x150", "entry+0x154", "entry+0x158", "entry+0x04", "entry+0x10", "global 0x14088E1C"],
+    "expired_path": "if entry+0x150 != 0, entry+0x154 != 0, and entry+0x154 < global 0x14088E1C, calls 0x14038188(global Server 0x14088DC4, entry+0x04)",
+    "refresh_path": "if entry+0x158 != 0 and 0x1402DC34(Server, entry+0x10) returns zero, sets entry+0x150=1 and entry+0x154=global 0x14088E1C + [0x1407FA98]+0x8C",
+    "return": "plain ret after restoring ESI"
+  },
+  "PROVEN": [
+    "The raw DWORD at vtable+0x10 is exactly 0x14024960.",
+    "0x14028AF8 calls 0x1405C83C with size 8 and inserts the resulting wrapper into receiver+0x2564[index].",
+    "0x14024A30 installs vptr 0x1408F778 for this size-8 wrapper family.",
+    "0x14024960 is a Server.dll function entry and uses ECX as wrapper receiver.",
+    "0x14024960 compares entry+0x154 against global current timestamp 0x14088E1C on its expired path.",
+    "The expired path calls 0x14038188 with Server global 0x14088DC4 and entry+0x04.",
+    "The refresh path reads entry+0x158, calls 0x1402DC34 with Server global and entry+0x10, and on zero result schedules entry+0x154 from current timestamp plus server timing offset +0x8C."
+  ],
+  "INFERRED": [
+    "The wrapper vtable +0x10 method is a timestamp-gated per-entry update/refresh operation.",
+    "entry+0x154 is a next-due timestamp or deadline, while entry+0x150 is an initialized/armed flag."
+  ],
+  "OPEN": [
+    "Semantic identity of 0x14038188 and 0x1402DC34.",
+    "Meaning of wrapper fields +0x04, +0x10, and +0x158 beyond their proven dataflow.",
+    "Vtable/constructor for the distinct 0x14036978 -> 0x1405C83C(2) registration family."
+  ],
+  "CONTRADICTED": [
+    "The prior blocker that static vtable resolution was unavailable is superseded by the PE .data1 probe.",
+    "The wrapper field at +0x10 is not the vtable target; the target comes from [0x1408F778+0x10].",
+    "The resolved 0x1408F778 target applies to the size-8 wrapper family, not every receiver+0x2564 entry."
+  ],
+  "result": "size8_server_wrapper_vtable_slot10_resolved_to_timestamp_gated_update"
+}

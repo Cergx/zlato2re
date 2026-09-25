@@ -1,0 +1,10 @@
+{
+  "schema":"zlato2.native-l1-3-transition-geometry.v1",
+  "source":"build/native-stage/levels/single/l1_3/l1_3.sef",
+  "exit_trigger":{"name":"L1_3_T11_exit_to_L1_2","script":"tg_exit_L1_2.scr","active":1,"is_transition":1},
+  "exit_point":{"name":"L1_3_e_L1_2","position":[8,324],"direction":"UP_RIGHT"},
+  "guard":{"name":"L1_2.P134_Svetlograd_Guardian","position":[67,279],"dialogue":"zlato_czen_1\\l1_2.p134_svetlograd_guardian.d14.age"},
+  "path_trace":"trac0 cell sequence is [25,308] -> [67,279]; this is static path/track data, not proof of runtime player position.",
+  "answer_mapping":{"sdb_id":568,"sdb_text":"*уйти*","dialogue_phrase_id":5209,"dialogue_phrase":"Видать, скоро будет дождь...","age_effect":"LastAnswer == 568 -> L1_Temple_guard_povtor = 1.0"},
+  "boundary":"The answer ID/effect mapping is static and exact. The observed click closed the dialogue, but assignment execution, native variable readback, and transition reachability remain unproven."
+}

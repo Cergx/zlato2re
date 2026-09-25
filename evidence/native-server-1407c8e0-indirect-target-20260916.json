@@ -1,0 +1,63 @@
+{
+  "artifact": "native-server-1407c8e0-indirect-target",
+  "date": "2026-09-16",
+  "binary": "E:\\Games\\zlato2\\Server.dll",
+  "data_dump": "evidence/native-server-1407c8e0-data-20260916.txt",
+  "data_dump_sha256": "32776f75029819f1cbeb753ec0f4612e9e0a679212ad82421dfb755fb3b1ae8",
+  "target_disassembly": "evidence/native-server-1406b935-target-20260916.txt",
+  "target_disassembly_sha256": "dd3e21ac713faf680dd6d150bac5aa779c07852507a003d6ead92c140e7b23c4",
+  "caller_disassembly": "evidence/native-server-1406c9e0-caller-full-20260916.txt",
+  "caller_disassembly_sha256": "fd351026528b00fd7c4c61d9b34776db82ebc440f1e84bce5fff2a0e62d8cd07",
+  "rdata_dump": "evidence/native-server-14079000-rdata-20260916.txt",
+  "rdata_dump_sha256": "61a85ecf5069a8706daa34cef7674f9ae765c11bfa759981ca2a8c538428486a",
+  "imports_dump": "evidence/native-server-imports-20260916.txt",
+  "imports_dump_sha256": "360105d0d91cdbe5180b98898c7a9f20ddf267921f85f43629f52e5f3763335f",
+  "va_raw_mapping": {
+    "image_base": "0x14000000",
+    "rva": "0x7C8E0",
+    "section": ".data",
+    "section_virtual_address": "0x79000",
+    "section_pointer_to_raw_data": "0x79000",
+    "va_dump_offset": "0x7C8E0",
+    "raw_offset": "0x793E0",
+    "va_dump_bytes": "35 B9 06 14",
+    "file_offset_bytes": "12 07 17 00",
+    "decoded_little_endian_value": "0x1406B935"
+  },
+  "contract": {
+    "pointer": "0x1407C8E0",
+    "initialized_value": "0x1406B935",
+    "caller": "0x1406C9E0",
+    "callsite": "0x1406CA05-0x1406CA0A",
+    "argument": "push 0xFF; indirect call; caller then pops two dwords",
+    "target": "0x1406B935 pushes (0, 1, caller_argument_at_0xC) and calls 0x1406B955"
+  },
+  "target_behavior": {
+    "0x1406B955": "with callee stack arguments [0xFF, 1, 0], calls 0x1406B9FA, then terminates the process through one of two proven branches",
+    "guard_branch": "when 0x14088E7C == 1, 0x1406B966-0x1406B974 call GetCurrentProcess() through 0x14077098, then TerminateProcess(handle, 0xFF) through 0x14077094",
+    "fallback_branch": "otherwise, 0x1406B977 observes second argument 1, clears the third-argument copy in EBX, then 0x1406B9E8-0x1406B9F5 call ExitProcess(0xFF) through 0x14077090",
+    "0x1406B9FA": "pushes 0x0D and calls 0x1406EF3B",
+    "strings_context": "nearby CRT diagnostic strings include Microsoft Visual C++ Runtime Library and Runtime Error!, but the 0x1406B935 target itself does not directly reference those strings"
+  },
+  "PROVEN": [
+    "The 0x1407C8E0 data slot contains function pointer 0x1406B935.",
+    "0x1406C9E0 calls that pointer after calling 0x14071C21 and pushing 0xFF.",
+    "0x1406B935 forwards three values (0, 1, and the caller's 0xFF argument), producing callee stack arguments [0xFF, 1, 0].",
+    "The imports evidence identifies 0x14077094 as TerminateProcess, 0x14077098 as GetCurrentProcess, and 0x14077090 as ExitProcess under the IAT base 0x14077008.",
+    "When 0x14088E7C == 1, 0x1406B955 calls TerminateProcess(GetCurrentProcess(), 0xFF).",
+    "When 0x14088E7C != 1, the fixed tuple reaches ExitProcess(0xFF).",
+    "The post-diagnostic path therefore terminates the process in both branches; it is not the 0x14089048 hook and does not directly call MessageBoxA in the bounded disassembly."
+  ],
+  "INFERRED": [
+    "The 0x1407C8E0 call is a post-diagnostic process-termination stage, separate from guarded CRT text formatting and the 0xFC hook.",
+    "The guard selects termination API/exit code behavior, while the guard's runtime writer and value remain open."
+  ],
+  "OPEN": [
+    "Exact ABI and semantic names for 0x1406B955 and callback-list state before termination.",
+    "The runtime initialization/value of 0x14088E7C."
+  ],
+  "CONTRADICTED": [
+    "The hypothesis that 0x1407C8E0 is another direct MessageBoxA callback is contradicted by the resolved target body."
+  ],
+  "result": "1407c8e0_proven_process_termination_both_branches"
+}

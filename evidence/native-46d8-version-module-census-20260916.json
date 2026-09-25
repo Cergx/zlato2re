@@ -1,0 +1,26 @@
+{
+  "artifact": "native-46d8-version-module-census",
+  "date": "2026-09-16",
+  "module": {
+    "name": "version.dll",
+    "path": "E:/Games/zlato22/version.dll",
+    "sha256": "81a67d01f7ba6c4739f399d5ffe59dfd76244ec3cd33c3e0233ebb9376eb3a2a",
+    "size": 783360,
+    "refs_46d82c": 0,
+    "refs_46d84c": 0
+  },
+  "validator": "evidence/native-46d8-version-module-census-20260916-validator.py",
+  "validator_sha256": "308ee4f167f58c1c758e071bf6942c3987c96e984cc9b20251c03a8e618882b4",
+  "PROVEN": [
+    "The DXWnd version.dll listed by runtime/inventory.json contains no literal reference to 0x0046D82C or 0x0046D84C.",
+    "The module hash and size match the recorded DXWnd runtime inventory."
+  ],
+  "INFERRED": [
+    "The DXWnd shim is not the source of these callback slot writes through direct absolute-address literals."
+  ],
+  "OPEN": [
+    "Computed-address registration and runtime writes remain unresolved."
+  ],
+  "CONTRADICTED": [],
+  "result": "46d8_version_module_no_literal_refs"
+}

@@ -1,0 +1,73 @@
+
+E:/Games/zlato22/GoldenLand.exe:	file format coff-i386
+
+Disassembly of section .text:
+
+00401000 <.text>:
+  415680: e8 5b dd ff ff               	calll	0x4133e0 <.text+0x123e0>
+  415685: 83 c6 01                     	addl	$0x1, %esi
+  415688: 83 fe 1b                     	cmpl	$0x1b, %esi
+  41568b: 72 ed                        	jb	0x41567a <.text+0x1467a>
+  41568d: ff b4 24 c4 00 00 00         	pushl	0xc4(%esp)
+  415694: 8b cb                        	movl	%ebx, %ecx
+  415696: e8 b9 d1 ff ff               	calll	0x412854 <.text+0x11854>
+  41569b: ff b4 24 c8 00 00 00         	pushl	0xc8(%esp)
+  4156a2: 8b cb                        	movl	%ebx, %ecx
+  4156a4: e8 37 dd ff ff               	calll	0x4133e0 <.text+0x123e0>
+  4156a9: ff b4 24 cc 00 00 00         	pushl	0xcc(%esp)
+  4156b0: 8b cb                        	movl	%ebx, %ecx
+  4156b2: e8 29 dd ff ff               	calll	0x4133e0 <.text+0x123e0>
+  4156b7: ff b4 24 d0 00 00 00         	pushl	0xd0(%esp)
+  4156be: 8b cb                        	movl	%ebx, %ecx
+  4156c0: e8 1b dd ff ff               	calll	0x4133e0 <.text+0x123e0>
+  4156c5: ff b4 24 d4 00 00 00         	pushl	0xd4(%esp)
+  4156cc: 8b cb                        	movl	%ebx, %ecx
+  4156ce: e8 99 d1 ff ff               	calll	0x41286c <.text+0x1186c>
+  4156d3: ff b4 24 d8 00 00 00         	pushl	0xd8(%esp)
+  4156da: 8b cb                        	movl	%ebx, %ecx
+  4156dc: e8 73 d1 ff ff               	calll	0x412854 <.text+0x11854>
+  4156e1: 8d 84 24 dc 00 00 00         	leal	0xdc(%esp), %eax
+  4156e8: 6a 0c                        	pushl	$0xc
+  4156ea: 50                           	pushl	%eax
+  4156eb: 8b cb                        	movl	%ebx, %ecx
+  4156ed: e8 fe dc ff ff               	calll	0x4133f0 <.text+0x123f0>
+  4156f2: 33 f6                        	xorl	%esi, %esi
+  4156f4: ff b4 b4 e8 00 00 00         	pushl	0xe8(%esp,%esi,4)
+  4156fb: 8b cb                        	movl	%ebx, %ecx
+  4156fd: e8 de dc ff ff               	calll	0x4133e0 <.text+0x123e0>
+  415702: 83 c6 01                     	addl	$0x1, %esi
+  415705: 83 fe 09                     	cmpl	$0x9, %esi
+  415708: 7c ea                        	jl	0x4156f4 <.text+0x146f4>
+  41570a: 33 f6                        	xorl	%esi, %esi
+  41570c: ff b4 b4 0c 01 00 00         	pushl	0x10c(%esp,%esi,4)
+  415713: 8b cb                        	movl	%ebx, %ecx
+  415715: e8 3a d1 ff ff               	calll	0x412854 <.text+0x11854>
+  41571a: 83 c6 01                     	addl	$0x1, %esi
+  41571d: 83 fe 04                     	cmpl	$0x4, %esi
+  415720: 7c ea                        	jl	0x41570c <.text+0x1470c>
+  415722: 8d 84 24 1c 01 00 00         	leal	0x11c(%esp), %eax
+  415729: 6a 06                        	pushl	$0x6
+  41572b: 50                           	pushl	%eax
+  41572c: 8b cb                        	movl	%ebx, %ecx
+  41572e: e8 bd dc ff ff               	calll	0x4133f0 <.text+0x123f0>
+  415733: 8d 84 24 22 01 00 00         	leal	0x122(%esp), %eax
+  41573a: 6a 24                        	pushl	$0x24
+  41573c: 50                           	pushl	%eax
+  41573d: 8b cb                        	movl	%ebx, %ecx
+  41573f: e8 ac dc ff ff               	calll	0x4133f0 <.text+0x123f0>
+  415744: 8b 0d 30 d8 46 00            	movl	0x46d830, %ecx
+  41574a: 8b 31                        	movl	(%ecx), %esi
+  41574c: 8b bd 30 21 00 00            	movl	0x2130(%ebp), %edi
+  415752: f7 df                        	negl	%edi
+  415754: b8 35 91 cb 9f               	movl	$0x9fcb9135, %eax       # imm = 0x9FCB9135
+  415759: 03 bc 24 2c 04 00 00         	addl	0x42c(%esp), %edi
+  415760: f7 ef                        	imull	%edi
+  415762: 8d 84 24 4c 01 00 00         	leal	0x14c(%esp), %eax
+  415769: 03 d7                        	addl	%edi, %edx
+  41576b: c1 fa 0e                     	sarl	$0xe, %edx
+  41576e: c1 ff 1f                     	sarl	$0x1f, %edi
+  415771: 2b d7                        	subl	%edi, %edx
+  415773: 8d bc 24 48 01 00 00         	leal	0x148(%esp), %edi
+  41577a: 57                           	pushl	%edi
+  41577b: 50                           	pushl	%eax
+  41577c: 8d 84 24 58 01 00 00         	leal	0x158(%esp), %eax

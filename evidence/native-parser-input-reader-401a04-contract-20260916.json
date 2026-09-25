@@ -1,0 +1,32 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded ABI recovery for input reader 0x00401A04",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:998-1041",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:402-412",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:449-460"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x00401A04 is a thiscall-style routine: ECX is preserved as receiver context and the epilogue consumes four stack arguments with ret 0x10.",
+      "At entry it loads four explicit arguments from original stack positions +0x1C, +0x20, +0x24 and +0x28 into EBP, ECX, EDX and EAX respectively.",
+      "When receiver+0x518 is nonzero, it computes total work as arg2*arg3, repeatedly calls 0x004019EC, copies one returned byte into the destination stream beginning at arg1, advances the source cursor at the pointer passed to 0x004019EC, and returns floor(bytes_read/arg2).",
+      "When receiver+0x518 is zero, it calls fallback 0x004364A4 with the destination pointer, arg2, arg4 and arg1-related state, then returns with the same four-argument cleanup convention.",
+      "The 0x004013D8 callsites pass a local output buffer as arg1, receiver-owned stream/context as the remaining arguments, and write the resulting bytes into receiver+0x114 with an explicit zero terminator."
+    ],
+    "INFERRED":[
+      "0x00401A04 is a bounded record/input-stream reader rather than a string lookup primitive; 0x004013D8 uses it to materialize receiver+0x114 from parser input."
+    ],
+    "OPEN":[
+      "Exact semantic units represented by arg2 and arg3 and the concrete source object behind 0x004019EC.",
+      "Fallback 0x004364A4 behavior when receiver+0x518 is zero.",
+      "Encoding of receiver+0x114 and key-match semantics for 0x482384.",
+      "Producer of entry+0x2634."
+    ],
+    "CONTRADICTED":[
+      "The hypothesis that receiver+0x114 is produced only by a passive string-copy helper; its producer path invokes a four-argument input reader."
+    ]
+  },
+  "decision":"Promote 0x00401A04 as the immediate bounded input-reader ABI feeding 0x004013D8; keep source-object and unit semantics unresolved.",
+  "next_preferred_step":"Resolve 0x004019EC's source/cursor contract, preferably from its exact body and the pointer state at the 0x00401A04 callsite."
+}

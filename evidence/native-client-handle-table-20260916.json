@@ -1,0 +1,14 @@
+{
+  "schema":"zlato2.native-client-handle-table.v1",
+  "binary":"G:/goldenLand2/game/Client.dll",
+  "helpers":{
+    "0x12022838":"validates index < 0x80, checks table entry +0x04 and +0x0C, invokes entry-object vtable +0x60/+0x6C on active entries, clears entry +0x08, returns entry object",
+    "0x120228A8":"validates index < 0x80, addresses table with 0x88-byte stride, zeroes entry payload +0x10..+0x78, releases entry object at +0x0C through vtable +0x08, then clears +0x04/+0x08"
+  },
+  "facts":[
+    "0x1202B608 calls 0x120228A8 when replacing a previous current handle and calls 0x12022838 when registering/activating a current handle.",
+    "The Client synchronization object therefore uses an indexed 0x80-entry handle table with 0x88-byte records; +0x0C is an owned object pointer and +0x04/+0x08 are entry state fields.",
+    "The stack record forwarded by GoldenLand 0x00410A5C is not the handle-table index argument consumed by these helpers; the synchronization helper derives its index from object +0x22C."
+  ],
+  "conclusion":"The +0x4C Client path is a bounded handle-table activation/release state machine, further ruling out direct input-event semantics."
+}

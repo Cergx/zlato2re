@@ -1,0 +1,37 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded PE IAT mapping for 0x00443168",
+  "provenance":[
+    "evidence/pe-inventory.json:9-29",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67726-67770",
+    "evidence/native-parser-stream-aux-cleanup-437456-contract-20260916.json"
+  ],
+  "mapping":{
+    "image_base":"0x00400000",
+    "iat_va":"0x00443168",
+    "iat_rva":"0x00043168",
+    "kernel32_iat_base":"0x00043020",
+    "slot_index":82,
+    "import":"KERNEL32.dll!HeapFree",
+    "ordinal":415
+  },
+  "classification":{
+    "PROVEN":[
+      "PE import table maps VA 0x00443168 to KERNEL32.dll!HeapFree by RVA slot arithmetic: (0x43168-0x43020)/4 = 82.",
+      "0x00437456 calls the slot with three cdecl stack arguments: global 0x0047DD04, zero flags, and the resource pointer.",
+      "Therefore the default 0x00437456 mode is a HeapFree(global heap handle, 0, pointer) release path."
+    ],
+    "INFERRED":[
+      "Global 0x0047DD04 is the process heap handle passed to HeapFree in the default mode.",
+      "Mode 2 and mode 3 are alternate resource release backends rather than the default HeapFree path."
+    ],
+    "OPEN":[
+      "Exact initialization and ownership of global 0x0047DD04.",
+      "Concrete contracts of alternate mode 2/3 helper pairs."
+    ],
+    "CONTRADICTED":[
+      "The hypothesis that 0x00443168 is an unresolved custom callback or arbitrary allocator import."
+    ]
+  },
+  "decision":"Promote 0x00443168 to KERNEL32!HeapFree and classify default-mode 0x00437456 as HeapFree(global heap handle, 0, pointer)."
+}

@@ -1,0 +1,14 @@
+{
+  "entry": "0x0041856C",
+  "abi": "ECX=context; arg1 at ESP+0x10; arg2/flag at ESP+0x14; ret 8",
+  "steps": [
+    "if context+0x2134 != 0: call 0x415C20(context,arg1,arg2)",
+    "if [0x469C90]+0x8C != 0: [0x46D830]->vtable+0x2C(); call 0x412054([0x454A60])",
+    "clear context+0x2130 buffer size = [0x469BC0]+0x8C * 0x6688",
+    "context+0x917C = 0",
+    "if arg2 == 0: call 0x4023D0([0x469BC8],0); context+0x212C=0"
+  ],
+  "interpretation": "server sync dispatcher resets indexed game-state buffer and optionally invokes transport/cleanup before issuing fetch command template",
+  "timestamp_utc": "2026-09-13T11:11:19.250525+00:00",
+  "template_status": "0x00482370 is a pointer/template passed into 0x0041856C; actual command writing/sending is not proven at this callsite. 0x00415C20 performs the downstream state writer path."
+}

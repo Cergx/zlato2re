@@ -1,0 +1,272 @@
+{
+  "start": "0x40ad7c",
+  "end": "0x40afb3",
+  "instruction_count": 126,
+  "calls": [
+    {
+      "va": "0x40add5",
+      "op": "call dword ptr [ebp + 0x24]",
+      "succ": [
+        "0x40add8"
+      ]
+    },
+    {
+      "va": "0x40ae04",
+      "op": "call dword ptr [0x44318c]",
+      "succ": [
+        "0x40ae0a"
+      ]
+    },
+    {
+      "va": "0x40ae0a",
+      "op": "call dword ptr [0x46d870]",
+      "succ": [
+        "0x40ae10"
+      ]
+    },
+    {
+      "va": "0x40ae12",
+      "op": "call dword ptr [0x443188]",
+      "succ": [
+        "0x40ae18"
+      ]
+    }
+  ],
+  "branch_successors": [
+    [
+      "0x40ada9",
+      [
+        "0x40adbf",
+        "0x40adab"
+      ]
+    ],
+    [
+      "0x40addf",
+      [
+        "0x40b200",
+        "0x40ade5"
+      ]
+    ],
+    [
+      "0x40ae20",
+      [
+        "0x40ae3e",
+        "0x40ae22"
+      ]
+    ],
+    [
+      "0x40ae2e",
+      [
+        "0x40ae3e",
+        "0x40ae30"
+      ]
+    ],
+    [
+      "0x40ae3c",
+      [
+        "0x40ae4c",
+        "0x40ae3e"
+      ]
+    ],
+    [
+      "0x40ae4a",
+      [
+        "0x40ae58"
+      ]
+    ],
+    [
+      "0x40ae98",
+      [
+        "0x40aee3",
+        "0x40ae9a"
+      ]
+    ],
+    [
+      "0x40aea7",
+      [
+        "0x40aeb9",
+        "0x40aea9"
+      ]
+    ],
+    [
+      "0x40aeab",
+      [
+        "0x40aeb9",
+        "0x40aead"
+      ]
+    ],
+    [
+      "0x40aeb7",
+      [
+        "0x40aec3"
+      ]
+    ],
+    [
+      "0x40aec5",
+      [
+        "0x40aed7",
+        "0x40aec7"
+      ]
+    ],
+    [
+      "0x40aec9",
+      [
+        "0x40aed7",
+        "0x40aecb"
+      ]
+    ],
+    [
+      "0x40aed5",
+      [
+        "0x40aef1"
+      ]
+    ],
+    [
+      "0x40aee1",
+      [
+        "0x40aef1"
+      ]
+    ],
+    [
+      "0x40aef9",
+      [
+        "0x40af44",
+        "0x40aefb"
+      ]
+    ],
+    [
+      "0x40af08",
+      [
+        "0x40af1a",
+        "0x40af0a"
+      ]
+    ],
+    [
+      "0x40af0c",
+      [
+        "0x40af1a",
+        "0x40af0e"
+      ]
+    ],
+    [
+      "0x40af18",
+      [
+        "0x40af24"
+      ]
+    ],
+    [
+      "0x40af26",
+      [
+        "0x40af38",
+        "0x40af28"
+      ]
+    ],
+    [
+      "0x40af2a",
+      [
+        "0x40af38",
+        "0x40af2c"
+      ]
+    ],
+    [
+      "0x40af36",
+      [
+        "0x40af52"
+      ]
+    ],
+    [
+      "0x40af42",
+      [
+        "0x40af52"
+      ]
+    ],
+    [
+      "0x40af5a",
+      [
+        "0x40afa5",
+        "0x40af5c"
+      ]
+    ],
+    [
+      "0x40af69",
+      [
+        "0x40af7b",
+        "0x40af6b"
+      ]
+    ],
+    [
+      "0x40af6d",
+      [
+        "0x40af7b",
+        "0x40af6f"
+      ]
+    ],
+    [
+      "0x40af79",
+      [
+        "0x40af85"
+      ]
+    ],
+    [
+      "0x40af87",
+      [
+        "0x40af99",
+        "0x40af89"
+      ]
+    ],
+    [
+      "0x40af8b",
+      [
+        "0x40af99",
+        "0x40af8d"
+      ]
+    ],
+    [
+      "0x40af97",
+      [
+        "0x40afb3"
+      ]
+    ],
+    [
+      "0x40afa3",
+      [
+        "0x40afb3"
+      ]
+    ]
+  ],
+  "entry_refs": [
+    [
+      "0x40aed5",
+      "jmp",
+      "0x40aef1"
+    ],
+    [
+      "0x40aee1",
+      "jmp",
+      "0x40aef1"
+    ],
+    [
+      "0x40af36",
+      "jmp",
+      "0x40af52"
+    ],
+    [
+      "0x40af42",
+      "jmp",
+      "0x40af52"
+    ]
+  ],
+  "note": "bounded disassembly starts at confirmed instruction 0x40ad7c; no linear bytes before it used; extended to reachable RET targets 0x40B200-0x40B22E",
+  "reachable_targets_extended": {
+    "0x40B200": {
+      "entry": "0x40B200",
+      "operation": "push [EBX+0xF8C]; call object vtable slot +0x1C; store return in [0x454804]",
+      "vtable_receiver": "[EBX+0xF8C]",
+      "return": "0x40B218"
+    },
+    "0x40B21C": {
+      "operation": "object vtable slots +0x70 then +0x74",
+      "return": "0x40B22E"
+    }
+  }
+}

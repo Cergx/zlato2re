@@ -1,0 +1,15 @@
+{
+  "schema":"zlato2.native-temple-guardian-branch-consumer-scope.v1",
+  "dialogue":"build/native-stage/scripts/dialogs/zlato_czen_1/l1_2.p134_svetlograd_guardian.d14.age.cs",
+  "root_to_terminal_branches":{
+    "value_3":[1475],
+    "value_2":[176,12033,12036,12040,12035,12032,12030],
+    "value_1":[568,1529,65,12027,12025,7287,12026],
+    "value_0":"initial declaration; no assignment to 0 in this dialogue"
+  },
+  "branch_mechanics":"Each listed LastAnswer comparison takes its nonzero successor to an assignment tag 50 targeting L1_Temple_guard_povtor; zero successors continue through the prior dialogue graph. The 12026 branch first calls RS_GetPersonParameterI and assigns 1 from its result path.",
+  "terminal_reads":["L1_Temple_guard_povtor == 1.0","L1_Temple_guard_povtor == 0.0","L1_Temple_guard_povtor < 2.0","L1_Temple_guard_povtor == 2.0","L1_Temple_guard_povtor == 3.0"],
+  "consumer_search":{"scope":"all text-readable build/native-stage scripts plus l1_3 level scripts","matches":["declaration in scripts/dialogs_special/zlato_vars.scr","guardian AGE bytecode variable records","l1_3 trigger script WD_LoadArea"],"door_or_scene_read":"not found in text-readable scripts"},
+  "conclusion":"The observed option cannot be assigned a LastAnswer ID from the screenshot alone, so its resulting state remains unknown. No text-readable L1_3 door/scene script consumes L1_Temple_guard_povtor; current evidence does not connect the dialogue variable to the transition trigger. The declaration comment value 11 is not promoted to a runtime value or index.",
+  "runtime_scope":"static graph plus exhaustive text-readable script search; no variable readback"
+}

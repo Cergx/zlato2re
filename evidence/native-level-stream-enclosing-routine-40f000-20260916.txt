@@ -1,0 +1,116 @@
+
+E:/Games/zlato22/GoldenLand.exe:	file format coff-i386
+
+Disassembly of section .text:
+
+00401000 <.text>:
+  40f000: 46                           	incl	%esi
+  40f001: 18 8d af 1c 01 00            	sbbb	%cl, 0x11caf(%ebp)
+  40f007: 00 8b cd e8 e9 3e            	addb	%cl, 0x3ee9e8cd(%ebx)
+  40f00d: 00 00                        	addb	%al, (%eax)
+  40f00f: 89 87 e0 63 00 00            	movl	%eax, 0x63e0(%edi)
+  40f015: 8b cd                        	movl	%ebp, %ecx
+  40f017: e8 dc 3e 00 00               	calll	0x412ef8 <.text+0x11ef8>
+  40f01c: 8b 1d 58 d8 46 00            	movl	0x46d858, %ebx
+  40f022: 89 87 e4 63 00 00            	movl	%eax, 0x63e4(%edi)
+  40f028: 8b cd                        	movl	%ebp, %ecx
+  40f02a: e8 3d 3e 00 00               	calll	0x412e6c <.text+0x11e6c>
+  40f02f: 50                           	pushl	%eax
+  40f030: 8b 13                        	movl	(%ebx), %edx
+  40f032: 8b cb                        	movl	%ebx, %ecx
+  40f034: ff 52 2c                     	calll	*0x2c(%edx)
+  40f037: 8b 97 e4 63 00 00            	movl	0x63e4(%edi), %edx
+  40f03d: 83 fa ff                     	cmpl	$-0x1, %edx
+  40f040: 75 0e                        	jne	0x40f050 <.text+0xe050>
+  40f042: c7 87 d4 63 00 00 01 00 00 00	movl	$0x1, 0x63d4(%edi)
+  40f04c: 33 c0                        	xorl	%eax, %eax
+  40f04e: eb 2c                        	jmp	0x40f07c <.text+0xe07c>
+  40f050: 8b c2                        	movl	%edx, %eax
+  40f052: 83 e0 0f                     	andl	$0xf, %eax
+  40f055: 03 c0                        	addl	%eax, %eax
+  40f057: 03 c0                        	addl	%eax, %eax
+  40f059: 8d 1c 00                     	leal	(%eax,%eax), %ebx
+  40f05c: 03 db                        	addl	%ebx, %ebx
+  40f05e: 03 db                        	addl	%ebx, %ebx
+  40f060: 2b d8                        	subl	%eax, %ebx
+  40f062: 3b 94 3b fc 63 00 00         	cmpl	0x63fc(%ebx,%edi), %edx
+  40f069: 8d 84 1f f0 63 00 00         	leal	0x63f0(%edi,%ebx), %eax
+  40f070: 75 0a                        	jne	0x40f07c <.text+0xe07c>
+  40f072: c7 87 d4 63 00 00 01 00 00 00	movl	$0x1, 0x63d4(%edi)
+  40f07c: 56                           	pushl	%esi
+  40f07d: 50                           	pushl	%eax
+  40f07e: 8b cf                        	movl	%edi, %ecx
+  40f080: e8 a7 1a 00 00               	calll	0x410b2c <.text+0xfb2c>
+  40f085: 8b 87 e0 63 00 00            	movl	0x63e0(%edi), %eax
+  40f08b: 8b 97 d4 63 00 00            	movl	0x63d4(%edi), %edx
+  40f091: 83 e0 0f                     	andl	$0xf, %eax
+  40f094: 03 c0                        	addl	%eax, %eax
+  40f096: 03 c0                        	addl	%eax, %eax
+  40f098: 8d 1c 00                     	leal	(%eax,%eax), %ebx
+  40f09b: 03 db                        	addl	%ebx, %ebx
+  40f09d: 03 db                        	addl	%ebx, %ebx
+  40f09f: 2b d8                        	subl	%eax, %ebx
+  40f0a1: 89 94 3b f0 63 00 00         	movl	%edx, 0x63f0(%ebx,%edi)
+  40f0a8: 8b af e0 63 00 00            	movl	0x63e0(%edi), %ebp
+  40f0ae: 8b b7 d8 63 00 00            	movl	0x63d8(%edi), %esi
+  40f0b4: 83 e5 0f                     	andl	$0xf, %ebp
+  40f0b7: 03 ed                        	addl	%ebp, %ebp
+  40f0b9: 03 ed                        	addl	%ebp, %ebp
+  40f0bb: 8d 44 2d 00                  	leal	(%ebp,%ebp), %eax
+  40f0bf: 03 c0                        	addl	%eax, %eax
+  40f0c1: 03 c0                        	addl	%eax, %eax
+  40f0c3: 2b c5                        	subl	%ebp, %eax
+  40f0c5: 89 b4 38 f4 63 00 00         	movl	%esi, 0x63f4(%eax,%edi)
+  40f0cc: 8b 87 e0 63 00 00            	movl	0x63e0(%edi), %eax
+  40f0d2: 83 e0 0f                     	andl	$0xf, %eax
+  40f0d5: 03 c0                        	addl	%eax, %eax
+  40f0d7: 03 c0                        	addl	%eax, %eax
+  40f0d9: 8d 14 00                     	leal	(%eax,%eax), %edx
+  40f0dc: 03 d2                        	addl	%edx, %edx
+  40f0de: 03 d2                        	addl	%edx, %edx
+  40f0e0: 2b d0                        	subl	%eax, %edx
+  40f0e2: 8b 87 dc 63 00 00            	movl	0x63dc(%edi), %eax
+  40f0e8: 89 84 3a f8 63 00 00         	movl	%eax, 0x63f8(%edx,%edi)
+  40f0ef: 8b 97 e0 63 00 00            	movl	0x63e0(%edi), %edx
+  40f0f5: 8b c2                        	movl	%edx, %eax
+  40f0f7: 83 e0 0f                     	andl	$0xf, %eax
+  40f0fa: 03 c0                        	addl	%eax, %eax
+  40f0fc: 03 c0                        	addl	%eax, %eax
+  40f0fe: 8d 1c 00                     	leal	(%eax,%eax), %ebx
+  40f101: 03 db                        	addl	%ebx, %ebx
+  40f103: 03 db                        	addl	%ebx, %ebx
+  40f105: 2b d8                        	subl	%eax, %ebx
+  40f107: 89 94 3b fc 63 00 00         	movl	%edx, 0x63fc(%ebx,%edi)
+  40f10e: 8b 87 e0 63 00 00            	movl	0x63e0(%edi), %eax
+  40f114: 83 e0 0f                     	andl	$0xf, %eax
+  40f117: 03 c0                        	addl	%eax, %eax
+  40f119: 03 c0                        	addl	%eax, %eax
+  40f11b: 8d 14 00                     	leal	(%eax,%eax), %edx
+  40f11e: 03 d2                        	addl	%edx, %edx
+  40f120: 03 d2                        	addl	%edx, %edx
+  40f122: 2b d0                        	subl	%eax, %edx
+  40f124: 8b 87 e4 63 00 00            	movl	0x63e4(%edi), %eax
+  40f12a: 89 84 3a 00 64 00 00         	movl	%eax, 0x6400(%edx,%edi)
+  40f131: 8b 87 e0 63 00 00            	movl	0x63e0(%edi), %eax
+  40f137: 83 e0 0f                     	andl	$0xf, %eax
+  40f13a: 03 c0                        	addl	%eax, %eax
+  40f13c: 03 c0                        	addl	%eax, %eax
+  40f13e: 8d 14 00                     	leal	(%eax,%eax), %edx
+  40f141: 03 d2                        	addl	%edx, %edx
+  40f143: 03 d2                        	addl	%edx, %edx
+  40f145: 2b d0                        	subl	%eax, %edx
+  40f147: 8b 87 e8 63 00 00            	movl	0x63e8(%edi), %eax
+  40f14d: 89 84 3a 04 64 00 00         	movl	%eax, 0x6404(%edx,%edi)
+  40f154: 8b 87 e0 63 00 00            	movl	0x63e0(%edi), %eax
+  40f15a: 83 e0 0f                     	andl	$0xf, %eax
+  40f15d: 03 c0                        	addl	%eax, %eax
+  40f15f: 03 c0                        	addl	%eax, %eax
+  40f161: 8d 14 00                     	leal	(%eax,%eax), %edx
+  40f164: 03 d2                        	addl	%edx, %edx
+  40f166: 03 d2                        	addl	%edx, %edx
+  40f168: 2b d0                        	subl	%eax, %edx
+  40f16a: 8b 87 ec 63 00 00            	movl	0x63ec(%edi), %eax
+  40f170: 89 84 3a 08 64 00 00         	movl	%eax, 0x6408(%edx,%edi)
+  40f177: 8b 87 d4 63 00 00            	movl	0x63d4(%edi), %eax
+  40f17d: 85 c0                        	testl	%eax, %eax
+  40f17f: 74 15                        	je	0x40f196 <.text+0xe196>

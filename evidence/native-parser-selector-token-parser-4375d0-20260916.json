@@ -1,0 +1,32 @@
+{
+  "date":"2026-09-16",
+  "step":"correction of 0x4375D0 selector helper attribution",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67874-67939",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73169-73198",
+    "evidence/native-parser-module-path-helper-4375d0-20260916.json",
+    "evidence/native-parser-selector-precomma-grammar-negative-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x4375D0 is a NUL-terminated strstr-like search: arg1 is the haystack, arg2 is the needle; an empty needle returns the haystack, a missing needle returns zero, and a match returns its start address.",
+      "At allocator selector callsite 0x43AE52, arg1 is environment buffer local -0x122C and arg2 is uppercased module-path buffer local -0x19C.",
+      "The selector uppercases environment and module-path buffers independently before the call, then passes the returned haystack match to 0x437360 for first-comma search.",
+      "The full-file census finds unrelated calls at 0x403D6B and 0x403E53; those callers use local pointer/length data and are excluded from allocator-selector grammar inference."
+    ],
+    "INFERRED":[
+      "The allocator selector tests whether the executable module path occurs inside the environment-derived heap-selection string.",
+      "The helper is CRT-style substring search, not a token parser or delimiter-pair matcher."
+    ],
+    "OPEN":[
+      "Exact allocator environment grammar before and after the module-path match.",
+      "Runtime value of __MSVCRT_HEAP_SELECTED."
+    ],
+    "CONTRADICTED":[
+      "The previous claims that 0x4375D0 reads delimiter bytes and validates a delimiter pair.",
+      "The previous claim that 0x4375D0 optionally processes a second delimiter specification.",
+      "The previous claim that 0x4375D0 returns an encoded token/field result for 0x437360."
+    ]
+  },
+  "decision":"Supersede the delimiter-pair attribution. 0x4375D0 is a strstr-like helper; comma and semicolon handling belong to the subsequent selector stages 0x437360 and 0x43AE6B-0x43AE7E."
+}

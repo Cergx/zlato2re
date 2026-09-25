@@ -1,0 +1,42 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "startup": {
+    "caller": "0x120C9FF1 -> 0x12036E30",
+    "asset": "scripts\\ally_sprite.scr",
+    "parser_key": "ally:",
+    "resource_paths": [
+      "engineres\\interface\\ally\\frame",
+      "engineres\\interface\\ally\\life",
+      "engineres\\interface\\ally\\mana"
+    ]
+  },
+  "parser": {
+    "record_parser": "0x12004B3C consumes parser state fields at +0x110/+0x118 and compares the next parsed key against literal storage at 0x1210FA40.",
+    "resource_parse": "0x12004C44 initializes parser state+0x104 to zero, reads one byte through 0x120048D8, and continues until the parser reports completion or a record/error condition.",
+    "result": "The helper returns a boolean-like result in EAX; failure/error state is stored at parser object+0x104. Exact grammar beyond the ally: key is not claimed from this bounded trace."
+  },
+  "native_flow": {
+    "record_copy": "The 0x12036E30 path copies each parsed record as 0x108 bytes into local buffers using rep movsl.",
+    "resource_create": "Calls 0x12003F58 with type/size arguments, then 0x12019E44 for the created resource object.",
+    "registration": "Registers the created object through 0x12015C04 using manager+0x4740 and magenta 0x00FF00FF, then inserts the record through 0x12004384.",
+    "additional_slots": "Creates three additional resources from the ally object at offsets +0x10, +0xD8, and +0x1A0, corresponding to frame/life/mana paths."
+  },
+  "asset_inventory": {
+    "active_ally_records": 10,
+    "source": "build/native-stage/scripts/ally_sprite.scr",
+    "records": [
+      "L0.P1044_Zemfira",
+      "L0.P1059_Hunters_Male01",
+      "L0.P1011_Dark_Servant",
+      "L0.M14_Ghost_Guard",
+      "L0.P1065_Sluts_Female01",
+      "L0.P1023_Katorjnik",
+      "L0.P1119_Worker01",
+      "L0.P1012_Desperado_Noji",
+      "L0.P1015_Gartranger",
+      "L0.A40(b)_Sheep2"
+    ]
+  },
+  "conclusion": "0x12036E30 is an ally sprite/resource initializer. It consumes ally: records and prepares three related interface resource slots per parsed ally record. The parser's exact field grammar and runtime ownership beyond the shown object offsets remain unresolved."
+}

@@ -1,0 +1,40 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded allocator-mode selector helper and fallback boundary recovery",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:65982-66012",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73043-73119",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73120-73234",
+    "evidence/native-parser-allocator-selector-imports-20260916.json",
+    "evidence/native-parser-heap-handle-init-43aeb1-20260916.json",
+    "evidence/native-parser-allocator-mode1-os-gate-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x0043AD69 initializes a 0x94-byte version structure and calls GetVersionExA; successful return plus dwPlatformId=2 and dwMajorVersion>=5 returns mode 1 before reading __MSVCRT_HEAP_SELECTED.",
+      "When GetVersionExA fails or its platform/version gate is not satisfied, control reaches the __MSVCRT_HEAP_SELECTED environment selector.",
+      "The environment selector has a zero-return gate, exact 22-byte marker comparison, and non-marker module-path search before common comma/decimal parsing.",
+      "The selector separately calls GetModuleFileNameA(hModule=0) into a 0x104-byte local buffer; this is module-path retrieval, not an environment/config read.",
+      "If the accepted mode is not 1/2/3, the selector calls 0x0043AD3C and normalizes its output through cmp/sbb/add: values below 6 derive mode 2, values 6 or greater derive mode 3.",
+      "The final selected mode is stored globally at 0x0047DD08 by 0x0043AEB1 after HeapCreate succeeds."
+    ],
+    "INFERRED":[
+      "The environment variable __MSVCRT_HEAP_SELECTED and executable module path participate only when the earlier mode-1 OS gate does not return 1.",
+      "Mode 1 is a compatibility path; modes 2 and 3 select alternate allocator backends initialized after HeapCreate.",
+      "Helper 0x004375D0 performs module-path substring search for the non-marker environment selector path; its unrelated callsites are not used for allocator grammar inference."
+    ],
+    "OPEN":[
+      "Runtime GetVersionExA result and whether the mode-1 gate is taken in the native process.",
+      "Runtime selector output when the mode-1 gate is not taken.",
+      "Exact meaning of bytes between marker and first comma and suffix after semicolon.",
+      "Behavior of 0x0043AD3C on NULL or invalid dereference targets."
+    ],
+    "CONTRADICTED":[
+      "The claim that every launch must read __MSVCRT_HEAP_SELECTED before selecting a mode.",
+      "The previous classification of 0x00436280 as an unresolved opaque parser.",
+      "The previous claim that GetModuleFileNameA output is a second environment/config value.",
+      "The hypothesis that global mode 0x0047DD08 is selected solely by a fixed build-time constant."
+    ]
+  },
+  "decision":"The complete static selector order is: mode 1 from successful GetVersionExA with dwPlatformId=2 and dwMajorVersion>=5; otherwise nonempty __MSVCRT_HEAP_SELECTED parsing; otherwise fallback normalization to mode 2 or 3. Runtime branch selection remains open."
+}

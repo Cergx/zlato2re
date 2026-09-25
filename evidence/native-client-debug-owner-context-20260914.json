@@ -1,0 +1,24 @@
+{
+  "date": "2026-09-14",
+  "subject": "Debug owner +0x04 context provenance",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "allocation": {
+    "site": "0x120CAC7D",
+    "size": "0x124",
+    "constructor": "0x12031198",
+    "global_store": "0x120CACA7 -> [0x121106A4] = new owner"
+  },
+  "constructor": {
+    "owner+0x00": "initialized to NULL",
+    "owner+0x04": "constructed by calling 0x12004494 with ECX=owner+0x04 and argument 0x08",
+    "owner+0x14": "initialized to 0x00FFFFFF",
+    "owner+0x20": "initialized to NUL",
+    "interpretation": "owner+0x04 is a nested registry/resource context object, not the cached resource value itself."
+  },
+  "destructor": {
+    "site": "0x120CBAA1-0x120CBAB4",
+    "behavior": "Calls owner destructor 0x120CBE14 when global owner exists, then clears [0x121106A4]."
+  },
+  "debug_calls": "Both 0x120350D0 and 0x120CC272 pass the same owner global to 0x1202FE38; that routine uses owner+0x20 as key cache and owner+0x00 as cached lookup value, while owner+0x04 remains the nested context forwarded to the registry lookup.",
+  "status": "owner allocation, nested context construction, and teardown proven statically"
+}

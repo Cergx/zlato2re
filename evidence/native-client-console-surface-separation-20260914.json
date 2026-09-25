@@ -1,0 +1,17 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "manager_fields": {
+    "+0x4438": {
+      "role": "resource/backend object for 0x120223B8 and related slot loaders",
+      "evidence": "0x120223B8, 0x1202202C, 0x1202268E, and 0x12022F00 load manager+0x4438 and call its vtable +0x18; lifecycle cleanup calls vtable +0x50 then +0x08.",
+      "boundary": "This proves the resource backend path, not an HDC/text surface."
+    },
+    "+0x4434": {
+      "role": "text rendering surface candidate",
+      "evidence": "0x1202FDEC loads manager+0x4434, calls vtable +0x44 to obtain HDC, selects the registered HFONT, calls GetCharABCWidthsA, and releases through the same surface object; 0x12030584 consumes that HDC and calls TextOutA.",
+      "boundary": "Actual runtime execution remains unobserved."
+    }
+  },
+  "conclusion": "The console resource loader's +0x4438 object is distinct from the debug text surface path at +0x4434. The static text surface linkage is therefore +0x4434; +0x4438 supplies/updates console resource records rather than directly proving an HDC."
+}

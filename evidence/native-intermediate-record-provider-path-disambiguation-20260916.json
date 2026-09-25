@@ -1,0 +1,30 @@
+{
+  "date": "20260916",
+  "step": "bounded provider-path disambiguation for EF_DOOR intermediate record",
+  "scope": "Check whether the already documented Client provider-result path 0x12037B5F -> 0x12037A59 is a proven writer/source for the EF_DOOR intermediate record fields +0x10C/+0x214.",
+  "method": "Compare only existing bounded evidence; no full disassembly scan, manifest change, extractor run, runtime attach, or external-file mutation.",
+  "provenance": [
+    "evidence/native-client-tdsc-consumers-20260916.json",
+    "evidence/native-lvl-binary-blocks.json (native_client_provider_result_consumer_12037b5f_20260916)",
+    "evidence/native-intermediate-record-source-range-gate-20260916.json"
+  ],
+  "classification": {
+    "PROVEN": [
+      "The EF_DOOR path obtains an object through service vtable slot +0x2C and then passes that object's fields +0x10C and +0x214 to service slot +0x0C.",
+      "The separately documented 0x12037B5F path calls provider vtable slot +0x0C with (0, &local_output), stores the returned provider object at Client +0xA5C, and consumes it at 0x12037A59 as an indexed container whose selected entry is stored at Client +0x2B4.",
+      "The bounded provider-result description contains no write to an object field +0x10C or +0x214 and identifies the returned value as a provider-owned container, not as the final selected record pointer.",
+      "Existing evidence does not establish that the provider object used by 0x12037B5F is the same object returned by the EF_DOOR descriptor-field +0x2C call in the relevant registration instance."
+    ],
+    "INFERRED": [
+      "The 0x12037B5F -> 0x12037A59 map-container path is not a proven source path for EF_DOOR intermediate fields and should not be used to select a manifest range for +0x10C/+0x214 writers."
+    ],
+    "OPEN": [
+      "Identity and lifecycle relationship between the provider object in 0x12037B5F and the EF_DOOR predecessor object.",
+      "Concrete constructor/copy writer and bounded VA range for intermediate-record +0x10C/+0x214.",
+      "Whether the two service-slot +0x0C callsites share a common provider implementation with different record layouts."
+    ],
+    "CONTRADICTED": []
+  },
+  "decision": "Exclude the documented 0x12037B5F/0x12037A59 map-container path as an unproven source candidate. Keep the intermediate writer range OPEN; do not alter tools/address-manifest.json.",
+  "next_preferred_step": "Recover the receiver/object identity at the external EF_DOOR registration boundary, then trace the specific +0x2C return object to its constructor or copy path before extracting any new range."
+}

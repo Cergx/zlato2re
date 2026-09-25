@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded operand census of +0x2634",
+  "provenance":["evidence/native-parser-2634-operand-census-20260916.txt","evidence/native-parser-match-fields-dataflow-contract-20260916.json"],
+  "classification":{
+    "PROVEN":["After excluding instruction-address false positives, exactly three operands use displacement +0x2634: BYTE read at 0x0040DF19 on EBX receiver, DWORD compare at 0x004170DC on ESI candidate, and DWORD compare at 0x00418080 on ECX candidate.","The filtered operand census contains no direct store instruction targeting +0x2634.","The 0x004170DC and 0x00418080 comparisons use distinct receiver registers, ESI and ECX; no alias is proven."],
+    "INFERRED":["The producer for candidate +0x2634 is outside the direct literal operand set, or uses an indirect/computed address."],
+    "OPEN":["The producer and semantic type of the ESI-based candidate +0x2634.","Alias identity between ESI at 0x004170DC, ECX at 0x00418080, and EBX at 0x0040DF19."],
+    "CONTRADICTED":["The hypothesis that a direct +0x2634 store exists in the saved disassembly.","The hypothesis that the three consumers prove one shared receiver/type."]
+  },
+  "decision":"Use only true +0x2634 operands in the contract; exclude instruction-address strings such as 0x402634, 0x412634, 0x426344, and 0x432634.",
+  "next_preferred_step":"Trace computed/indirect writes to +0x2634 or obtain a wider disassembly/byte corpus."
+}

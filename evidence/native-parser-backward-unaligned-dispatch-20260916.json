@@ -1,0 +1,31 @@
+{
+  "date": "2026-09-16",
+  "step": "backward unaligned suffix dispatch decode",
+  "provenance": [
+    "evidence/native-level-parser-object-init-40f1a8-address-map-dump-20260916.txt:13813-13821 (raw 0x00436F18 region and target words)",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67167-67190 (backward setup and 0x00436F18 dispatch)",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67207-67239 (backward suffix bodies and common dword dispatch)"
+  ],
+  "classification": {
+    "PROVEN": [
+      "The backward unaligned branch sets eax=adjusted_end_destination, masks a=eax&3, subtracts a from ecx, and dispatches through jmpl *0x00436F18(,eax,4); because the branch is unaligned, reachable a values are 1, 2, and 3.",
+      "Raw little-endian words at 0x00436F18+4a decode reachable targets a=1→0x00436F28, a=2→0x00436F48, and a=3→0x00436F70. The a=0 word at 0x00436F18 is overlapped with the preceding jump instruction and is not selected by this branch.",
+      "Target 0x00436F28 copies one trailing byte at source/destination offset +3, adjusts both pointers backward by one, and continues to the dword-count test.",
+      "Target 0x00436F48 copies two trailing bytes at offsets +3 and +2, adjusts both pointers backward by two, and continues to the dword-count test.",
+      "Target 0x00436F70 copies three trailing bytes at offsets +3, +2, and +1, adjusts both pointers backward by three, and continues to the dword-count test.",
+      "The backward unaligned suffix byte count is therefore a, and the adjusted dword-count register is ecx=length-a before the subsequent length>>2 transformation."
+    ],
+    "INFERRED": [
+      "The suffix dispatch makes the adjusted destination end 4-byte aligned before entering the shared backward dword-copy loop."
+    ],
+    "OPEN": [
+      "The semantic role of the overlapped a=0 word at 0x00436F18 in any alternate caller context is not established.",
+      "Caller-side proof that every nonzero adjusted-end alignment reaches only a=1..3 is limited to the shown backward branch predicate."
+    ],
+    "CONTRADICTED": [
+      "The claim that the backward unaligned 0x00436F18 targets cannot be mapped from the supplied raw bytes.",
+      "The claim that backward unaligned a=1..3 copies forward prefix bytes; the visible bodies copy trailing offsets and decrement pointers before dword copying."
+    ]
+  },
+  "decision": "Promote the reachable 0x00436F18 mapping: a=1,2,3 copy 1,2,3 trailing bytes respectively, then enter the shared backward dword path. Keep only the overlapped a=0 context open."
+}

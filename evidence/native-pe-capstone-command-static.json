@@ -1,0 +1,571 @@
+{
+  "status": "static-only",
+  "binary": "G:/goldenLand2/game/GoldenLand.exe",
+  "client_binary": {
+    "canonical_path": "E:/Games/zlato2/Client.dll",
+    "alternate_path": "G:/goldenLand2/game/Client.dll",
+    "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "identity": "both paths hash identically; llvm-readobj/llvm-objdump decode used canonical E path"
+  },
+  "image_base": "0x400000",
+  "sections": {
+    ".text": {
+      "rva": "0x1000",
+      "raw": "0x1000",
+      "virtual_size": "0x3f866",
+      "raw_size": "0x40000"
+    },
+    ".data1": {
+      "rva": "0x7f000",
+      "raw": "0x4c000",
+      "virtual_size": "0x7318",
+      "raw_size": "0x8000"
+    }
+  },
+  "decoder": "Capstone CS_ARCH_X86 / CS_MODE_32 for GoldenLand.exe; llvm-readobj/llvm-objdump loaded-origin decode for canonical Client.dll",
+  "ranges": [
+    {
+      "start": "0x402b0c",
+      "end": "0x402b93",
+      "detail": "typed-slot finalizer: ECX=slot; bit +0x02&1 selects materialization by type +0x00; type 2/3 call 0x4362B8 using slot +0x108 or +0x10C; other type copies literal to slot +4; clears bit 1 and returns slot +4"
+    },
+    {
+      "start": "0x4362b8",
+      "end": "0x436309",
+      "detail": "typed formatter wrapper; uses format [EBP+0xC] and value storage beginning [EBP+0x10], bounded formatter 0x438DFC; failure clears destination"
+    },
+    {
+      "start": "0x438379",
+      "end": "0x43848d",
+      "detail": "special-output handler path; invokes 0x43848e when writer state requires it; no realloc/relocation visible"
+    },
+    {
+      "start": "0x43848e",
+      "end": "0x43863a",
+      "detail": "descriptor/stream output fallback: stages up to 0x400 bytes in local 0x414 buffer, normalizes LF to CRLF, calls KERNEL32.WriteFile through IAT VA 0x443040, and calls KERNEL32.GetLastError through IAT VA 0x443034 on failure; the fd-to-HANDLE source is CRT descriptor state, not a conversion table"
+    },
+    {
+      "start": "0x439490",
+      "end": "0x43951c",
+      "detail": "visible formatter epilogue emits pending output, resumes format loop at 0x438e28, returns local status -0x14; 0x4362b8 clears destination on negative result"
+    },
+    {
+      "start": "0x443034",
+      "end": "0x443040",
+      "section": ".rdata/IAT",
+      "detail": "ImageBase 0x400000; IAT RVA 0x43020. VA 0x443034 is KERNEL32.GetLastError import slot index 5; VA 0x443040 is KERNEL32.WriteFile import slot index 8. Raw file values 0x00043C16 and 0x00043C5C are import lookup values; no base-relocation entries for these cells."
+    },
+    {
+      "start": "0x439dc5",
+      "end": "0x439f6f",
+      "detail": "CRT-like low-level descriptor initialization: allocates one 0x100-byte block, initializes 8-byte fd entries, stores its pointer at 0x47DD20, sets mutable descriptor limit 0x47DE20=0x20 (32 descriptors), grows in 0x20-descriptor increments, loads descriptor values/flags; entry +0x04 is flags and +0x05 is pipech initialized to 0x0A; IAT calls: KERNEL32.GetStartupInfoA 0x443140, GetFileType 0x44311C, GetStdHandle 0x443120, SetHandleCount 0x443124"
+    },
+    {
+      "start": "0x439f70",
+      "end": "0x43a009",
+      "detail": "fd-to-entry/handle path: bounds-checks index against 0x47DE20, requires entry flag bit 0x01 and value != -1, passes stored OS HANDLE/value to KERNEL32.SetFilePointer at IAT 0x443060, clears entry flag bit 0x02 on success; missing entries set CRT-style error globals"
+    },
+    {
+      "start": "0x43da11",
+      "end": "0x43da4d",
+      "detail": "descriptor lookup: index < 0x47DE20, entry flag bit 0x01, value != -1; returns stored descriptor HANDLE/value or sets error globals 0x46C374=9"
+    },
+    {
+      "start": "0x47dd20",
+      "end": "0x47de20",
+      "section": ".data zero-fill/runtime storage",
+      "detail": "CRT low-level fd table: index>>5 selects a 0x100-byte block pointer, index&31 selects one of 32 8-byte entries, +0x00 HANDLE/value initialized -1, +0x04 descriptor flags, +0x05 pipech initialized 0x0A; 0x47DE20 is descriptor capacity, not block count"
+    },
+    {
+      "start": "0x43848e",
+      "end": "0x43863a",
+      "detail": "descriptor/stream output path with exact ABI: [EBP+8]=fd, [EBP+0xC]=source buffer, [EBP+0x10]=byte count; dynamic CRT fd-table lookup resolves fd to entry HANDLE +0x00, then KERNEL32.WriteFile through IAT 0x443040; stages up to 0x400 bytes and normalizes LF to CRLF; GetLastError via 0x443034 on failure; returns bytes written or -1"
+    },
+    {
+      "start": "0x438379",
+      "end": "0x43848d",
+      "detail": "FILE-like stream state: object +0x10 is fd, +0x00 is current write pointer (_ptr), +0x08 is buffer base (_base), +0x0C contains flags, +0x18 is a configured buffer-size/control field; buffered flush calls 0x43848E(fd, source, count), with no destination relocation"
+    },
+    {
+      "start": "0x4386a2",
+      "end": "0x4386d1",
+      "detail": "stream flush caller: object +0x10 fd, pending span count = object +0x00 (_ptr) - object +0x08 (_base); calls 0x43848E and marks stream error flag 0x20 on short/error result"
+    },
+    {
+      "start": "0x43863b",
+      "end": "0x438675",
+      "detail": "per-stream finalization: null object delegates to 0x4386DB; otherwise flushes via 0x438676, then for object byte flag +0x0D bit 0x40 calls fd flush helper 0x43D834, which invokes KERNEL32.FlushFileBuffers via IAT 0x4430B8; no OS handle close proven"
+    },
+    {
+      "start": "0x4386db",
+      "end": "0x438747",
+      "detail": "global stream finalization: iterates object pointer array at 0x47DE24 for 0x47EE40 entries; mode 1 finalizes eligible objects through 0x43863B and counts successes, mode 0 processes only flags bit 0x02 and accumulates failure status"
+    },
+    {
+      "start": "0x43d834",
+      "end": "0x43d88a",
+      "detail": "fd flush helper: validates fd/capacity and descriptor flag bit 0x01, resolves HANDLE through 0x43DA11, calls KERNEL32.FlushFileBuffers at IAT 0x4430B8, records error 9 on failure"
+    },
+    {
+      "start": "0x438a85",
+      "end": "0x438b37",
+      "detail": "actual CRT fd close: validates fd/entry flag, resolves HANDLE via 0x43DA11, preserves shared fd 1/2 handles when equal, otherwise calls KERNEL32.CloseHandle through IAT 0x443074; clears entry value to -1 via 0x43D997 and clears descriptor flags"
+    },
+    {
+      "start": "0x43d997",
+      "end": "0x43da0f",
+      "detail": "CRT fd entry release: validates fd, requires flags bit 0x01 and value != -1, writes entry +0x00=-1; caller clears +0x04 flags, invalid state records error 9"
+    },
+    {
+      "start": "0x43863b",
+      "end": "0x438675",
+      "detail": "stream finalization only flushes buffers/FlushFileBuffers; decoded path does not call CloseHandle. OS HANDLE close is separate at 0x438A85"
+    },
+    {
+      "start": "0x438301",
+      "end": "0x438378",
+      "detail": "FILE-like stream registry: global count 0x47EE40, pointer array 0x47DE24; scans flags +0x0C for free entry, allocates a stream object when needed, initializes fd +0x10=-1 and clears +0x00/+0x04/+0x08/+0x0C/+0x1C"
+    },
+    {
+      "start": "0x43d7ca",
+      "end": "0x43d80d",
+      "detail": "stream buffer init: increments 0x46C438, allocates 0x1000 bytes for +0x08, sets flags bit 0x08 and +0x18=0x1000, sets _ptr +0x00 = _base +0x08; allocation failure uses inline +0x14 storage, flags bit 0x04, +0x18=2"
+    },
+    {
+      "start": "0x43d88b",
+      "end": "0x43d91f",
+      "detail": "CRT fd allocator scans table 0x47DD20 for flags bit 0x01 clear; marks value -1 and returns linear fd index. If full, allocates a 0x100-byte block, increases capacity 0x47DE20 by 0x20, initializes new entries value=-1, flags=0, pipech=0x0A"
+    },
+    {
+      "start": "0x43d920",
+      "end": "0x43d980",
+      "detail": "fd HANDLE installer validates an unused descriptor entry; when global 0x448944==1, fd 0/1/2 update process standard handles through KERNEL32.SetStdHandle IAT 0x4430B4 with -10/-11/-12, then stores HANDLE/descriptor flags; invalid entries set error 9. Sharing-mode semantics are not proven here"
+    },
+    {
+      "start": "0x43d511",
+      "end": "0x43d7c9",
+      "detail": "complete EBP-framed wrapper. At CreateFileA 0x43D6BD cdecl stack mapping: template=0; security-attributes=&local -0x1C; creation-disposition=local -0x08; flags/attributes=ESI; share-mode=local -0x10; desired-access=local -0x0C; filename=[EBP+0x08]. fd allocation precedes call via 0x43D88B; GetFileType at 0x43D6C9, fd install at 0x43D703/0x43D920, rollback close via 0x438A85. Higher-level parameter names remain unassigned"
+    },
+    {
+      "start": "0x438191",
+      "end": "0x438300",
+      "detail": "FILE-style mode parser/stream creator: r=>open flags 0, stream bit 0x01; w=>0x301, bit 0x02; a=>0x109, bit 0x02; byte comparisons recognize modifiers +, D, R, S, T, b, c, n, t with raw open/stream flag effects; calls 0x43D511 on NUL and stores returned fd at stream +0x10"
+    },
+    {
+      "start": "0x47f154",
+      "end": "0x47f156",
+      "section": ".data1",
+      "literals": {
+        "0x47F154": "rt"
+      },
+      "detail": "text-stream mode literal used by file-open callers"
+    },
+    {
+      "start": "0x481108",
+      "end": "0x48110a",
+      "section": ".data1",
+      "literals": {
+        "0x481108": "rb"
+      },
+      "detail": "binary-read mode literal used by 0x40E1A0"
+    },
+    {
+      "start": "0x40a2c0",
+      "end": "0x40a31d",
+      "detail": "text loader: opens caller path with mode literal 0x47F154=\"rt\", reads 0x104-byte chunks through 0x4377B9, passes completed text buffers to command executor 0x409258 with caller ECX, loops while stream flags lack bit 0x10"
+    },
+    {
+      "start": "0x40e128",
+      "end": "0x40e1e9",
+      "detail": "binary-loader initialization: fopen(path, \"rb\") via 0x43603F; stores stream at per-entry +0x22A8; calls 0x4379C3(stream, 0, 2) to seek end; calls 0x436644 and stores logical file size at +0x22B0; calls 0x4379C3(stream, 0, 0) to rewind. This sequence does not consume payload bytes"
+    },
+    {
+      "start": "0x436644",
+      "end": "0x43679b",
+      "detail": "logical stream-position query, not input read: ABI one FILE-like stream pointer at [EBP+0x08]; obtains fd from object +0x10, calls 0x439F70(fd, offset=0, origin=1), then adjusts for buffered bytes using +0x00 _ptr, +0x08 _base, +0x04 state, +0x0C flags and +0x18 buffer/control size; text-mode path accounts for LF/CRLF translation; returns logical position without consuming input"
+    },
+    {
+      "start": "0x4379c3",
+      "end": "0x437a4e",
+      "detail": "stream seek/reset helper ABI: (stream object, signed offset, origin), accepts origins 0/1/2, normalizes buffered-read state, calls 0x436644 for origin 1 and 0x439F70 for fd seek; returns 0 or -1 with error 0x46C374=0x16"
+    },
+    {
+      "start": "0x438b38",
+      "end": "0x438b62",
+      "detail": "stream buffer cleanup: for owned buffer flag +0x0C bit 0x08, frees object +0x08 via 0x437456, clears flags bits 0x08/0x0400 with mask 0xFBF7, then zeros _ptr +0x00, _base +0x08 and +0x04; does not close fd +0x10"
+    },
+    {
+      "start": "0x43615c",
+      "end": "0x4361b1",
+      "detail": "stream close: flushes object via 0x438676, performs stream-side cleanup through 0x438B38, closes object +0x10 fd through 0x438A85, frees object +0x1C via 0x437456, then clears stream flags +0x0C"
+    },
+    {
+      "start": "0x43971d",
+      "end": "0x439912",
+      "detail": "confirmed low-level CRT/OS-file payload read ABI: (fd, destination, byte_count); validates fd table, calls ReadFile IAT 0x443064, returns bytes read, maps EOF-like errors to 0 and records other failures; text-mode branch performs CR/LF and 0x1A handling"
+    },
+    {
+      "start": "0x4364a4",
+      "end": "0x43658a",
+      "detail": "buffered FILE-like read ABI: (destination, element_size, element_count, stream); computes total bytes, uses stream buffering or calls 0x43971D directly, returns complete element count and sets stream EOF/error bits 0x10/0x20"
+    },
+    {
+      "start": "0x40e358",
+      "end": "0x40e3ff",
+      "detail": "confirmed binary resource payload reader: entry index selects +0x22A0/+0x22A8/+0x22B0/+0x22B4; cached path copies and advances +0x22B4, uncached path calls 0x4364A4(destination, 1, requested_bytes, stream) and requires one complete element"
+    },
+    {
+      "start": "0x40e2b8",
+      "end": "0x40e354",
+      "detail": "entry-level seek API: uses entry index and +0x22A8 stream; uncached path calls 0x4379C3(stream, offset, origin), cached path updates +0x22B4 directly for origins 0/1/2 using recorded size +0x22B0; no payload bytes consumed"
+    },
+    {
+      "start": "0x41d504",
+      "end": "0x41d60d",
+      "detail": "save metadata loader: constructs path from 0x483308=\"Goldenland II save \" and 0x48331C=\"Saves\\\\slot%d.sav\", opens with 0x481108=\"rb\", reads exactly 0x68 bytes through 0x4364A4, closes stream, then checks local state against 0x11"
+    },
+    {
+      "start": "0x40a67c",
+      "end": "0x40a6a5",
+      "detail": "reclassified: this is the DirectInput keyboard poller, not resource I/O; receiver is [this+0xF90], receiver vtable slot +0x24 is GetDeviceState, and destination is this+0x108"
+    },
+    {
+      "start": "0x40adbf",
+      "end": "0x40b2ff",
+      "detail": "reclassified: adjacent this-object region is DirectInput setup/polling, not resource I/O; 0x40ADBF invokes receiver [this+0xF8C] vtable slot +0x24 with a 0x10-byte state buffer, and 0x40B2C7 continues COM setup through slots +0x2C/+0x34"
+    },
+    {
+      "start": "0x4386db",
+      "end": "0x438747",
+      "detail": "global stream finalizer consumes the same 0x47DE24/0x47EE40 registry created by 0x438301; per-object finalization flushes buffers and may call FlushFileBuffers, with no OS HANDLE close proven"
+    },
+    {
+      "start": "0x43f3b8",
+      "end": "0x43f430",
+      "detail": "large fd output caller: passes fd, caller-owned buffer, bounded chunk size to 0x43848E and loops until bytes are written; zero-length path uses 0x439F70/0x43DA11 for descriptor position handling"
+    },
+    {
+      "start": "0x47f218",
+      "end": "0x47f228",
+      "section": ".data1",
+      "literals": {
+        "0x47F218": "%d",
+        "0x47F21C": "%f",
+        "0x47F220": "unknown"
+      }
+    },
+    {
+      "start": "0x40934d",
+      "end": "0x409369",
+      "detail": "calls 0x402B0C on local parsed object, then passes returned object+4 pointer as registry lookup key to 0x403754"
+    },
+    {
+      "start": "0x409258",
+      "end": "0x40935e",
+      "parsed_object": "local EBP-0x1248; 0x437659(base,0x110,0x10,0x40A4D0); counters EBP-0x148=0 and EBP-0x144=0x10; parser call ECX=&local, stack arg raw text"
+    },
+    {
+      "start": "0x437659",
+      "end": "0x4376b5",
+      "detail": "iterates count elements at base with stride, calls initializer callback [EBP+0x14] through ECX"
+    },
+    {
+      "start": "0x4376db",
+      "end": "0x437735",
+      "detail": "iterates count elements at base with stride in reverse order, calls teardown callback [EBP+0x14] through ECX"
+    },
+    {
+      "start": "0x40a4d0",
+      "end": "0x40a4f8",
+      "detail": "element initializer: +0x108=0, +0x10C=0, +0x00=2, +0x02=0x7FFF"
+    },
+    {
+      "start": "0x411e80",
+      "end": "0x411ea0",
+      "detail": "element teardown callback entry is immediate ret; neighboring 0x411E84 function not assigned"
+    },
+    {
+      "start": "0x402c80",
+      "end": "0x402f30",
+      "parsed_object": "count +0x1100; capacity +0x1104; record stride 0x90; token bytes record +4; metadata +0x108/+0x10C + index*0x90; field meanings unassigned"
+    },
+    {
+      "start": "0x4095f0",
+      "end": "0x409603",
+      "detail": "one cdecl-compatible stack argument and caller cleanup; incoming ECX usage unproven; callback return ignored"
+    },
+    {
+      "start": "0x12003b74",
+      "end": "0x12003bf9",
+      "binary": "canonical Client.dll",
+      "parsed_object": "ECX; typed-value resolver; reads +0/+2/+0x10C and writes/returns +0x108; no stack argument"
+    },
+    {
+      "start": "0x409f84",
+      "end": "0x409fe4",
+      "record": {
+        "+0x00": "callback",
+        "+0x04": "flags",
+        "+0x08": 0
+      },
+      "epilogue": "ret 0xc"
+    },
+    {
+      "start": "0x409fe8",
+      "end": "0x40a1c7",
+      "recursive_args": [
+        "input",
+        1
+      ],
+      "epilogue": "ret 0x8"
+    },
+    {
+      "start": "0x40a224",
+      "end": "0x40a2c0",
+      "queue": "mode=1 copies text into +0x08 + count*0x80 and increments count; no capacity comparison visible"
+    },
+    {
+      "start": "0x42ca7c",
+      "end": "0x42cb5e",
+      "store": "0x42cb59: [0x454800] = allocated object"
+    },
+    {
+      "start": "0x4012f4",
+      "end": "0x40136d",
+      "detail": "memory-backed resource stream creator: ECX local stream with +0x08 end bound, +0x0C cursor, +0x10 base; resolves path through resource manager global 0x46C304 vtable slot +0x14, queries size through slot +0x08, grows buffer via 0x4011CC, fills base through slot +0x20, resets cursor, returns success/failure"
+    },
+    {
+      "start": "0x40397c",
+      "end": "0x4039af",
+      "detail": "path formatter wrapper: selects one of two 0x400-byte output regions using global 0x454520 parity, passes output descriptor, format string and varargs to 0x436BEC, then returns the selected output pointer"
+    },
+    {
+      "start": "0x426794",
+      "end": "0x4267bc",
+      "detail": "level-load bridge: formats levels\\lvl\\%s.lvl using 0x4362B8, obtains path via 0x40397C, materializes it with 0x4012F4 into local stream [ebp-0x285C], then performs BLK_LVER lookup"
+    },
+    {
+      "start": "0x46c304",
+      "end": "0x46c304",
+      "detail": "global resource-manager object pointer used by 0x4012F4; vtable 0x4810D8 is installed by 0x40E510. Slots +0x08=size, +0x14=path lookup, +0x20=payload transfer are independently cross-checked by 0x4039B0; slot +0x18 remains unresolved"
+    },
+    {
+      "start": "0x436bec",
+      "end": "0x436c3c",
+      "detail": "bounded formatted-string helper: builds an output descriptor around caller buffer, passes format plus varargs to 0x438DFC printf-style parser, returns formatter result; on negative result clears output through 0x438379"
+    },
+    {
+      "start": "0x4039b0",
+      "end": "0x403a4a",
+      "detail": "resource-manager consumer: global 0x46C304 vtable +0x14(path,0) returns handle; +0x08(handle) yields payload size; separate allocator 0x454810 reserves size+1; +0x20(handle,destination,size) transfers payload and returns transferred count; +0x18 is then called with a local status/result slot; successful path NUL-terminates the buffer, optionally returns size, and failed transfer frees it"
+    },
+    {
+      "start": "0x40e510",
+      "end": "0x40e5cd",
+      "detail": "resource-manager constructor: writes vtable pointer 0x4810D8 at object +0x00, initializes object state, and clears resource table/storage fields through +0x2214/+0x2218/+0x221C"
+    },
+    {
+      "start": "0x42cbca",
+      "end": "0x42cbfd",
+      "detail": "startup allocation/installation: allocates 0x3520-byte object, initializes it through 0x40E510, stores pointer in global 0x46C304, then calls 0x40E404(object, 0x485A80)"
+    },
+    {
+      "start": "0x4810d8",
+      "end": "0x481100",
+      "section": ".data1",
+      "literals": {
+        "vtable": [
+          "0x40DD8C",
+          "0x40E67C",
+          "0x40E630",
+          "0x40DDF8",
+          "0x40DE44",
+          "0x40DE90",
+          "0x40E20C",
+          "0x40E2B8",
+          "0x40E358",
+          "0x40E6A0"
+        ]
+      },
+      "detail": "resource-manager vtable proven by constructor 0x40E510; slots +0x14/+0x20 match path-handle and payload-transfer callers"
+    },
+    {
+      "start": "0x40e20c",
+      "end": "0x40e2b3",
+      "detail": "resource-manager release slot +0x18: receives pointer to resource index, checks entry active/cached flags, frees cached payload through allocator 0x454810 or closes uncached stream through 0x43615C, clears entry active state and zeroes the caller index"
+    },
+    {
+      "start": "0x40de90",
+      "end": "0x40e0f8",
+      "detail": "resource-manager path lookup slot +0x14: resolves requested name through 0x40DA80 and checks up to 0x20 registered resource slots, returning an entry/index handle on match or zero on failure"
+    },
+    {
+      "start": "0x40e404",
+      "end": "0x40e4b2",
+      "detail": "resource-manager root/path initialization: copies root path into object +0x04, formats candidate paths using literals around 0x48110C/0x481114, enumerates/open-checks candidates, and routes accepted entries through 0x40D6AC"
+    },
+    {
+      "start": "0x40d6ac",
+      "end": "0x40d848",
+      "detail": "package candidate loader: opens candidate path read-only through CreateFileA, reads 4-byte magic 0x204B4150 (ASCII \"PAK \"), reads a 4-byte count/field, closes on invalid header, then derives a package name by appending literal 0x481100=\"update\" to the candidate base and registers the accepted package entry; exact package record fields remain partly unresolved"
+    },
+    {
+      "start": "0x40e404",
+      "end": "0x40e4b2",
+      "detail": "resource-manager root/path initialization: copies root path, formats enumeration pattern using 0x48110C=\"%s\\*%s\" and 0x481114=\".pak\", enumerates candidate packages, and passes each candidate to 0x40D6AC"
+    },
+    {
+      "start": "0x481100",
+      "end": "0x481114",
+      "section": ".data1",
+      "literals": {
+        "0x481100": "update",
+        "0x48110C": "%s\\*%s",
+        "0x481114": ".pak"
+      },
+      "detail": "package discovery literals used by 0x40E404/0x40D6AC"
+    },
+    {
+      "start": "0x40d84c",
+      "end": "0x40da7d",
+      "detail": "package index registration: allocates aggregate storage from manager +0x221C, iterates package slots counted by +0x2214, opens each registered package, reads its index metadata through repeated 4-byte reads, stores package-derived fields into manager tables, registers names through 0x403728/0x40358C, and closes the package handle; exact per-record field semantics remain unresolved"
+    },
+    {
+      "start": "0x40da80",
+      "end": "0x40db28",
+      "detail": "resource lookup helper behind vtable +0x14: for flag 0 it first uses OS file attributes/open-check; otherwise or on failure it normalizes the path and searches the registered resource-name structure at manager +0x84 via 0x403728, returning status codes 2/3/4 for distinct lookup outcomes"
+    },
+    {
+      "start": "0x40d6ac",
+      "end": "0x40d848",
+      "detail": "package candidate/index loader: validates PAK header, reads package index metadata, derives package entry strings, appends accepted record data into manager tables, increments package count +0x2214 and aggregate index/storage measure +0x221C"
+    },
+    {
+      "start": "0x403044",
+      "end": "0x4031c1",
+      "detail": "resource-name hash: computes a length-sensitive byte-weighted hash, folds it with manager hash-table parameters at +0x04/+0x08, and returns a bucket index masked by capacity-1"
+    },
+    {
+      "start": "0x4031c4",
+      "end": "0x40321e",
+      "detail": "resource-name lookup: hashes input string, walks bucket chain at table +0x0C, compares names byte-for-byte, and returns the matching node or null"
+    },
+    {
+      "start": "0x40358c",
+      "end": "0x403697",
+      "detail": "resource-name insertion/update: hashes name, walks exact-name chain, updates existing node value when found; otherwise allocates a 0x0C-byte node with name pointer at +0, value at +4, next at +8, duplicates the NUL-terminated name through allocator 0x454810, and links the node into the bucket"
+    },
+    {
+      "start": "0x403728",
+      "end": "0x40374f",
+      "detail": "resource-name lookup wrapper: calls 0x4031C4 and, on match, writes node value (+4) to caller output and returns success"
+    },
+    {
+      "start": "0x40d6ac",
+      "end": "0x40d848",
+      "detail": "validated against Data/*.pak: header layout is magic \"PAK \" at +0x00, zero/reserved DWORD at +0x04, entry count at +0x08; package candidate loader accepts this header and prepares package registration"
+    },
+    {
+      "start": "0x40d84c",
+      "end": "0x40da7d",
+      "detail": "validated against Data/*.pak index bytes: each entry is path_length DWORD, exactly path_length path bytes, byteLength DWORD (decoded payload size), offset DWORD; loader reads these fields, stores package metadata, and inserts normalized names into the resource hash index"
+    },
+    {
+      "start": "0x40d84c",
+      "end": "0x40da7d",
+      "detail": "validated on levels.pak: l10_1.lvl has directory byteLength 0x558C7 and data offset 0x866D6. Payload begins with codec DWORD 1, compressedLength 0x3186, then zlib data; decompressing from data_offset+8 reproduces the extracted l10_1.lvl byte-for-byte."
+    },
+    {
+      "start": "0x40e404",
+      "end": "0x40e4a8",
+      "detail": "native FindFirstFileA/FindNextFileA enumeration passes each Data\\*.pak candidate to 0x40D6AC in returned filesystem order; current game directory order is base then matching .update.3.pak (engineres, items, levels, scripts, sdb, sounds)"
+    },
+    {
+      "start": "0x40358c",
+      "end": "0x403687",
+      "detail": "duplicate resource names replace the existing hash-node value rather than creating a second exact-name match; therefore later package registration wins for an overlapping path"
+    },
+    {
+      "start": "0x40db2c",
+      "end": "0x40dd8a",
+      "detail": "packaged payload opener: selects package-entry byteLength and offset, opens the package path, seeks with SetFilePointer to entry.offset, reads the codec DWORD, then codec 0 reads byteLength raw bytes while codec 1 reads compressedLength and routes the compressed bytes through the decompressor callback path before publishing the decoded buffer; failure frees the temporary buffer."
+    },
+    {
+      "start": "0x430018",
+      "end": "0x430184",
+      "detail": "native codec support helpers: 0x430018 returns the decompression backend/context pointer; 0x430184 configures the codec-1 stream with the 0x43008C state initializer and a 0x0F window/parameter value"
+    },
+    {
+      "start": "0x4302bc",
+      "end": "0x43033f",
+      "detail": "codec-1 decompressor entry: validates input/output stream state, initializes the decompressor state machine, and consumes the compressed input through the configured stream callbacks; called by 0x40DB2C after reading codec and compressedLength"
+    },
+    {
+      "start": "0x426760",
+      "end": "0x426b2c",
+      "detail": "native level initialization after 0x4012F4: formats levels\\pack\\%s and levels\\lvl\\%s.lvl, loads BLK_LVER, stores its DWORD at state +0x314, loads BLK_MPSZ as two DWORDs into +0x318/+0x31C with fallback 0x64/0x64, calls global 0x46D858 vtable +0x20 with a derived size, then loads BLK_MHDR into +0x320/+0x324 and allocates per-level arrays before requesting BLK_MDSC and BLK_SDSC."
+    },
+    {
+      "start": "0x426b00",
+      "end": "0x426d87",
+      "detail": "BLK_SDSC record-table load: count is read with 0x4011AC; each record reads version-dependent DWORD/word fields, copies the default name literal 0x484C68=\"_NOT_DEFINED_\" into a bounded local, and stores records in state table base +0x9D48 with auxiliary values +0x9E50/+0x9E54/+0x9E58. Generated names are inserted into the local hash/index through 0x40358C; semantic classification remains unresolved."
+    },
+    {
+      "start": "0x426d87",
+      "end": "0x42725f",
+      "detail": "post-SDSC level tables: BLK_ADSC records are read with version-dependent fields and stored at state +0x1B550 with auxiliary values +0x1B658/+0x1B65C/+0x1B660; generated names are inserted into the local hash. BLK_TDSC then reads records into table +0x334 with auxiliary values +0x43C/+0x440/+0x444 and updates max-id state +0x3D568. BLK_CGRP is entered only when state +0x314 == 0x10003 and begins another named-record loop."
+    },
+    {
+      "start": "0x4010e8",
+      "end": "0x4011c4",
+      "detail": "level stream field helpers: 0x4010E8 reads two consecutive 4-byte values through 0x401234 and returns a pointer to the pair; 0x401188 reads a signed 16-bit value; 0x4011AC reads one 4-byte value. These helper widths are direct native evidence for subsequent block-field decoding."
+    },
+    {
+      "start": "0x4271eb",
+      "end": "0x4272cf",
+      "detail": "BLK_CGRP handling is gated by state +0x314 == 0x10003. The block count is read with 0x4011AC, each raw packed u32 value is expanded into two native 32-bit coordinates from signed i16 low/high halves, and a count*8 zeroed allocation is created through 0x402FDC. The loader then enters BLK_SENV at literal 0x484CA8; if present, global object 0x46D864 receives the local stream/parser object through vtable slot +0."
+    },
+    {
+      "start": "0x4272cf",
+      "end": "0x4276a3",
+      "detail": "BLK_DOOR native load: presence is checked for literal 0x484CB4; 0x428040 initializes the record context, then each counted record reads six length-prefixed strings through 0x401150. The copied record is stored in a fixed 0x18C-dword entry region selected by state counters +0x3CD54/+0x3CD58, and the first string is registered through 0x40358C using hash-table base state +0x3D58C and the loop index."
+    }
+  ],
+  "client_callbacks": {
+    "registration": "canonical E:/Games/zlato2/Client.dll 0x120365E8..0x1203665B",
+    "entries": [
+      [
+        "ch_finish_game",
+        "0x120364FC",
+        0
+      ],
+      [
+        "change_state",
+        "0x120365A8",
+        0
+      ],
+      [
+        "build_save_list",
+        "0x1203665C",
+        0
+      ],
+      [
+        "show_panel",
+        "0x120365C4",
+        0
+      ],
+      [
+        "show_quick_save",
+        "0x12036668",
+        2
+      ]
+    ],
+    "abi": "one cdecl-compatible stack argument is proven for the executor caller; callback return ignored; incoming ECX and complete prototype remain unproven"
+  },
+  "registry_structure": "0x40358c creates separate hash node {+0x00 copied name,+0x04 command record,+0x08 next}; command record is not the name node.",
+  "limitations": [
+    "No IDA available",
+    "No runtime progression/crash-EIP probe",
+    "slot plus eight status meanings and parsed metadata meanings remain unverified"
+  ]
+}

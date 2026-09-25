@@ -1,0 +1,32 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded initial arena zeroing and first-page sentinel preparation",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74281-74316",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:76825-76864"
+  ],
+  "classification":{
+    "PROVEN":[
+      "Constructor 0x0043BB39 calls 0x0043D4B0 with base=EDI, fill_byte=0, and length=0x10000; D4B0 writes zero bytes across that requested range and returns the fill byte.",
+      "D4B0's length argument is the third stack argument at 0x0043D4B0 and its fill byte is the second argument at 0x0043D4B0; the call's push order at 0x0043BB39-0x0043BB3D therefore proves the 0x10000-byte zeroing range.",
+      "After zeroing, the constructor iterates page addresses from EDI in 0x1000 steps while page_address < EDI+0x10000; each of these first 0x10 pages gets page[0xF8] |= 0xFF, page[0] = page+8, and page[4] = 0xF0 at 0x0043BB45-0x0043BB67.",
+      "The first 0x10 record-table entries at node+0x18 correspond to the same initial 0x10-page span and receive record[0] = 0xFFFFFFF0, while later entries receive record[0] = 0xFFFFFFFF.",
+      "The initialized arena span is exactly 0x10000 bytes, whereas node+0x10..node+0x14 reserves 0x400000 bytes; the constructor therefore eagerly prepares only the first 16 pages and leaves the remaining reserved arena outside this initialization loop."
+    ],
+    "INFERRED":[
+      "The first 0x10 records and first 0x10 arena pages represent an eagerly available initial window, not merely unrelated sentinels.",
+      "Page header fields at offsets 0, 4, and 0xF8 are free-list/availability metadata consumed by later allocation paths.",
+      "The remaining 0x3F0 pages are committed or initialized lazily as allocator demand grows."
+    ],
+    "OPEN":[
+      "Whether the 0x400000 reservation is committed in additional 0x10000 or 0x8000 chunks.",
+      "Exact semantics of page[0], page[4], and page[0xF8] after the first allocation.",
+      "Whether later growth preserves the same 16-page initialization granularity."
+    ],
+    "CONTRADICTED":[
+      "The assumption that all 0x400 reserved pages are eagerly zeroed by the constructor.",
+      "The assumption that first-16 record sentinel values are independent of arena-page initialization."
+    ]
+  },
+  "decision":"Treat the allocator as a 0x400-page reserved arena with an eagerly zeroed 0x10000-byte initial window; correlate its first 0x10 initialized pages with the first 0x10 record-table sentinels and defer later growth semantics."
+}

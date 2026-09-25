@@ -1,0 +1,16 @@
+{
+  "schema":"zlato2.native-client-type6-descriptor-mode53-chain.v1",
+  "binary":"G:/goldenLand2/game/Client.dll",
+  "creation_entry":"0x1203E89C",
+  "facts":[
+    "0x1203E89C receives a parsed descriptor in EBX and tests descriptor+0x28 for requested factory state 6; state 6 allocates the 0x110-byte object through 0x12040CF4 and initializer 0x1204660C.",
+    "After creation, the child is linked through child+0x8C and inserted into the parent's +0xC4 table when descriptor state is 6.",
+    "At 0x1203E8F3-0x1203E8FC, setter 0x12047C4C writes descriptor+0x20 into the new child+0x98. This is the proven bridge between the creation descriptor key and the resolver's child+0x98 lookup key.",
+    "The same creation path emits selector-dispatch calls through 0x1203F6C8. At 0x1203EAD7 it tests descriptor+0x38; nonzero sends a 0x53/0x53 pair, while zero sends a 0x53/0x54 pair, with parent ECX and descriptor key [EBX+0x20].",
+    "Resolver 0x1203F6C8 searches the parent's +0xBC and +0xC4 child tables by child+0x98 key. On a match it invokes the selected child virtual slot +0x6C at 0x1203F7B5 or 0x1203F7D3.",
+    "The serialized-record parser initializes the descriptor local at 0x12042A30 and writes descriptor+0x38 through stack local +0x58 at 0x12042C5F/0x12042C6C. The value is the success/non-success result of the 0x12004520 lookup path; its asset/property name is not yet identified.",
+    "For state-6 children, vtable slot +0x6C is 0x120456B0; its selector handler writes child+0xA8 through 0x12047C1C. Therefore the descriptor+0x38 branch is a static source-side path into the type-6 mode 0x53/0x54 state pair."
+  ],
+  "conclusion":"The static chain is closed from serialized descriptor parsing to type-6 selector dispatch: descriptor state 6 creates the type-6 child, setter 0x12047C4C copies descriptor+0x20 into child+0x98, descriptor+0x38 selects the 0x53/0x54 pair, the resolver finds that keyed child, and virtual slot +0x6C reaches the mode handler. The exact serialized property behind +0x38 and runtime L1_3 correlation remain unclaimed.",
+  "source_ranges":["0x12042A30..0x12042C6C","0x1203E89C..0x1203EB03","0x1203F6C8..0x1203F7D7","0x120456B0..0x12045970"]
+}

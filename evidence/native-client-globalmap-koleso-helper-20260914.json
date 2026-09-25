@@ -1,0 +1,33 @@
+{
+  "date": "2026-09-14",
+  "subject": "Globalmap koleso helper wrapper and route creator callsites",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "static_creator_calls": {
+    "hero": "0x120BAF9E",
+    "hero_mask": "0x120BAFC3",
+    "target": "0x120BAFE8",
+    "route_img": "0x120BB00D",
+    "indexed_creator": "0x120BB130",
+    "note": "These addresses are the call instructions; preceding addresses are literal push instructions."
+  },
+  "koleso_helper": {
+    "call_site": "0x120BB0BE",
+    "helper": "0x120215B4",
+    "dispatch": "Loads ECX from [helper_object+0x08], forwards four resource-creation arguments to 0x12015C04, then tests creator EAX.",
+    "creator_failure": "nonzero EAX returns helper EAX=-1 at 0x120216AC",
+    "creator_success": "zero EAX continues into dimension/scale setup; helper eventually returns zero at 0x120216A2",
+    "post_success": "Reads destination image height from [helper_object+0x08]+0xB8, clamps requested divisor/size, stores derived scale at helper +0x1C; later paths initialize or copy geometry fields.",
+    "status": "proven"
+  },
+  "route_creator": {
+    "call_site": "0x120BB00D",
+    "resource_base": "engineres\\\\globalmap\\\\other\\\\route_img",
+    "ecx_destination": "object pointer loaded from [edx+0x197B8] at 0x120BAFF5",
+    "arg2_auxiliary": "object pointer [0x1210FD04]+0x4740 pushed at 0x120BB008",
+    "arg3_color_descriptor": "0x00FF00FF",
+    "arg4_control": 1,
+    "return_use": "No immediate EAX test; subsequent instructions consume dimensions from the loaded image owners.",
+    "status": "proven"
+  },
+  "evidence": ["0x120BAF81-0x120BB13E", "0x120215B4-0x120216B6", "0x120216B9-0x1202174A"]
+}

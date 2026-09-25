@@ -1,0 +1,18 @@
+{
+  "identity": {
+    "pid": 9336,
+    "hwnd": "0x0807CE"
+  },
+  "caller": "Client.dll 0x1208409E",
+  "query_arg": "0x2B",
+  "receiver": "native input container 0x03C3A8F8 / vtable 0x0047FCE0",
+  "getter_semantics": "arg 0x2B is byte offset into container mapping region +0xE08; getter reads mapping[this+0xE08+0x2B] then indexes A08",
+  "runtime_mapping": {
+    "address": "0x03C3B72B",
+    "value": "0x01",
+    "resolved_current_state_cell": "base + 0xA08 + 0x1*4 = 0x03C3A8FC"
+  },
+  "post_call_result": "EAX=0 on captured frame",
+  "interpretation": "query 0x2B selects mapped DIK index 0x01 (Escape), not DIK_RETURN 0x1C; zero result is consistent with Escape not held and explains why Enter tests did not activate this consumer path",
+  "limits": "full mapping table and downstream action semantics remain OPEN"
+}

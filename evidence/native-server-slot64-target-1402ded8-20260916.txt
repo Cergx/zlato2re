@@ -1,0 +1,136 @@
+
+G:\goldenLand2\game\Server.dll:	file format coff-i386
+
+Disassembly of section .text:
+
+14001000 <.text>:
+1402ded8: 55                           	pushl	%ebp
+1402ded9: 8b ec                        	movl	%esp, %ebp
+1402dedb: 51                           	pushl	%ecx
+1402dedc: b8 a8 32 00 00               	movl	$0x32a8, %eax           # imm = 0x32A8
+1402dee1: e8 5a cb 03 00               	calll	0x1406aa40 <GetServerAPI+0xde50>
+1402dee6: 8b 8c 24 a8 32 00 00         	movl	0x32a8(%esp), %ecx
+1402deed: 89 7d f8                     	movl	%edi, -0x8(%ebp)
+1402def0: 89 75 f4                     	movl	%esi, -0xc(%ebp)
+1402def3: 89 5d f0                     	movl	%ebx, -0x10(%ebp)
+1402def6: 89 4d d8                     	movl	%ecx, -0x28(%ebp)
+1402def9: 8b 45 08                     	movl	0x8(%ebp), %eax
+1402defc: 85 c0                        	testl	%eax, %eax
+1402defe: 7c 0d                        	jl	0x1402df0d <.text+0x2cf0d>
+1402df00: 8b 55 08                     	movl	0x8(%ebp), %edx
+1402df03: 8b c1                        	movl	%ecx, %eax
+1402df05: 3b 90 fc 1c 00 00            	cmpl	0x1cfc(%eax), %edx
+1402df0b: 7c 04                        	jl	0x1402df11 <.text+0x2cf11>
+1402df0d: b0 00                        	movb	$0x0, %al
+1402df0f: eb 5a                        	jmp	0x1402df6b <.text+0x2cf6b>
+1402df11: 8b d8                        	movl	%eax, %ebx
+1402df13: 8b 4d 08                     	movl	0x8(%ebp), %ecx
+1402df16: 8b 93 f8 1c 00 00            	movl	0x1cf8(%ebx), %edx
+1402df1c: 89 95 54 cd ff ff            	movl	%edx, -0x32ac(%ebp)
+1402df22: 89 8d 58 cd ff ff            	movl	%ecx, -0x32a8(%ebp)
+1402df28: 8b 02                        	movl	(%edx), %eax
+1402df2a: 89 85 64 cd ff ff            	movl	%eax, -0x329c(%ebp)
+1402df30: 8b 8d 58 cd ff ff            	movl	-0x32a8(%ebp), %ecx
+1402df36: 8b d9                        	movl	%ecx, %ebx
+1402df38: c1 eb 03                     	shrl	$0x3, %ebx
+1402df3b: 83 e1 07                     	andl	$0x7, %ecx
+1402df3e: b8 01 00 00 00               	movl	$0x1, %eax
+1402df43: d2 e0                        	shlb	%cl, %al
+1402df45: 8b b5 64 cd ff ff            	movl	-0x329c(%ebp), %esi
+1402df4b: 8a 14 1e                     	movb	(%esi,%ebx), %dl
+1402df4e: 22 c2                        	andb	%dl, %al
+1402df50: 89 85 68 cd ff ff            	movl	%eax, -0x3298(%ebp)
+1402df56: 8b 85 68 cd ff ff            	movl	-0x3298(%ebp), %eax
+1402df5c: 85 c0                        	testl	%eax, %eax
+1402df5e: 74 04                        	je	0x1402df64 <.text+0x2cf64>
+1402df60: b0 01                        	movb	$0x1, %al
+1402df62: eb 02                        	jmp	0x1402df66 <.text+0x2cf66>
+1402df64: b0 00                        	movb	$0x0, %al
+1402df66: 84 c0                        	testb	%al, %al
+1402df68: 0f 95 c0                     	setne	%al
+1402df6b: 84 c0                        	testb	%al, %al
+1402df6d: 75 0f                        	jne	0x1402df7e <.text+0x2cf7e>
+1402df6f: 8b 5d f0                     	movl	-0x10(%ebp), %ebx
+1402df72: 8b 75 f4                     	movl	-0xc(%ebp), %esi
+1402df75: 8b 7d f8                     	movl	-0x8(%ebp), %edi
+1402df78: 8b e5                        	movl	%ebp, %esp
+1402df7a: 5d                           	popl	%ebp
+1402df7b: c2 08 00                     	retl	$0x8
+1402df7e: 8b 5d d8                     	movl	-0x28(%ebp), %ebx
+
+G:\goldenLand2\game\Server.dll:	file format coff-i386
+
+Disassembly of section .text:
+
+14001000 <.text>:
+1402df78: 8b e5                        	movl	%ebp, %esp
+1402df7a: 5d                           	popl	%ebp
+1402df7b: c2 08 00                     	retl	$0x8
+1402df7e: 8b 5d d8                     	movl	-0x28(%ebp), %ebx
+1402df81: 8b 55 08                     	movl	0x8(%ebp), %edx
+1402df84: 8b 8b f4 1c 00 00            	movl	0x1cf4(%ebx), %ecx
+1402df8a: 8b 04 91                     	movl	(%ecx,%edx,4), %eax
+1402df8d: 8b 38                        	movl	(%eax), %edi
+1402df8f: 85 ff                        	testl	%edi, %edi
+1402df91: 7c 0a                        	jl	0x1402df9d <.text+0x2cf9d>
+1402df93: 8b c3                        	movl	%ebx, %eax
+1402df95: 3b b8 6c 25 00 00            	cmpl	0x256c(%eax), %edi
+1402df9b: 7c 04                        	jl	0x1402dfa1 <.text+0x2cfa1>
+1402df9d: b0 00                        	movb	$0x0, %al
+1402df9f: eb 57                        	jmp	0x1402dff8 <.text+0x2cff8>
+1402dfa1: 8b c8                        	movl	%eax, %ecx
+1402dfa3: 8b 91 68 25 00 00            	movl	0x2568(%ecx), %edx
+1402dfa9: 89 95 5c cd ff ff            	movl	%edx, -0x32a4(%ebp)
+1402dfaf: 89 bd 60 cd ff ff            	movl	%edi, -0x32a0(%ebp)
+1402dfb5: 8b 02                        	movl	(%edx), %eax
+1402dfb7: 89 85 6c cd ff ff            	movl	%eax, -0x3294(%ebp)
+1402dfbd: 8b 8d 60 cd ff ff            	movl	-0x32a0(%ebp), %ecx
+1402dfc3: 8b d9                        	movl	%ecx, %ebx
+1402dfc5: c1 eb 03                     	shrl	$0x3, %ebx
+1402dfc8: 83 e1 07                     	andl	$0x7, %ecx
+1402dfcb: b8 01 00 00 00               	movl	$0x1, %eax
+1402dfd0: d2 e0                        	shlb	%cl, %al
+1402dfd2: 8b b5 6c cd ff ff            	movl	-0x3294(%ebp), %esi
+1402dfd8: 8a 14 1e                     	movb	(%esi,%ebx), %dl
+1402dfdb: 22 c2                        	andb	%dl, %al
+1402dfdd: 89 85 70 cd ff ff            	movl	%eax, -0x3290(%ebp)
+1402dfe3: 8b 85 70 cd ff ff            	movl	-0x3290(%ebp), %eax
+1402dfe9: 85 c0                        	testl	%eax, %eax
+1402dfeb: 74 04                        	je	0x1402dff1 <.text+0x2cff1>
+1402dfed: b0 01                        	movb	$0x1, %al
+1402dfef: eb 02                        	jmp	0x1402dff3 <.text+0x2cff3>
+1402dff1: b0 00                        	movb	$0x0, %al
+1402dff3: 84 c0                        	testb	%al, %al
+1402dff5: 0f 95 c0                     	setne	%al
+1402dff8: 84 c0                        	testb	%al, %al
+1402dffa: 75 04                        	jne	0x1402e000 <.text+0x2d000>
+1402dffc: 33 db                        	xorl	%ebx, %ebx
+1402dffe: eb 0c                        	jmp	0x1402e00c <.text+0x2d00c>
+1402e000: 8b 55 d8                     	movl	-0x28(%ebp), %edx
+1402e003: 8b 82 64 25 00 00            	movl	0x2564(%edx), %eax
+1402e009: 8b 1c b8                     	movl	(%eax,%edi,4), %ebx
+1402e00c: 85 db                        	testl	%ebx, %ebx
+1402e00e: 75 16                        	jne	0x1402e026 <.text+0x2d026>
+1402e010: 8b 43 14                     	movl	0x14(%ebx), %eax
+1402e013: a8 02                        	testb	$0x2, %al
+1402e015: 75 0f                        	jne	0x1402e026 <.text+0x2d026>
+1402e017: 8b 5d f0                     	movl	-0x10(%ebp), %ebx
+1402e01a: 8b 75 f4                     	movl	-0xc(%ebp), %esi
+1402e01d: 8b 7d f8                     	movl	-0x8(%ebp), %edi
+1402e020: 8b e5                        	movl	%ebp, %esp
+1402e022: 5d                           	popl	%ebp
+1402e023: c2 08 00                     	retl	$0x8
+1402e026: ff 73 10                     	pushl	0x10(%ebx)
+1402e029: 8b 0d f8 8d 08 14            	movl	0x14088df8, %ecx
+1402e02f: e8 58 df 01 00               	calll	0x1404bf8c <.text+0x4af8c>
+1402e034: 89 45 dc                     	movl	%eax, -0x24(%ebp)
+1402e037: 85 c0                        	testl	%eax, %eax
+1402e039: 0f 84 b5 06 00 00            	je	0x1402e6f4 <.text+0x2d6f4>
+1402e03f: 8b 7d d8                     	movl	-0x28(%ebp), %edi
+1402e042: 8b 55 08                     	movl	0x8(%ebp), %edx
+1402e045: 8b 0d f8 8d 08 14            	movl	0x14088df8, %ecx
+1402e04b: 8b b7 f4 1c 00 00            	movl	0x1cf4(%edi), %esi
+1402e051: 8b 04 96                     	movl	(%esi,%edx,4), %eax
+1402e054: ff b0 ec 04 00 00            	pushl	0x4ec(%eax)
+1402e05a: e8 2d df 01 00               	calll	0x1404bf8c <.text+0x4af8c>
+1402e05f: 89 45 e0                     	movl	%eax, -0x20(%ebp)

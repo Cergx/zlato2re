@@ -1,0 +1,23 @@
+{
+  "date":"2026-09-15",
+  "binary":"E:/Games/zlato22/Client.dll",
+  "registry_object":"two-word object: +0 count, +4 pointer to sorted 8-byte entries",
+  "entry_layout":{"+0":"key","+4":"resolved value"},
+  "lookup":"0x120034D0(ECX=registry, key, out_index)",
+  "lookup_behavior":[
+    "returns false and writes out_index=0 when registry is empty or key is absent",
+    "linear search for count < 5; binary search for count >= 5",
+    "compares caller key against entry +0",
+    "returns true and writes matching index"
+  ],
+  "accessors":{
+    "0x12003A1C":"lookup key then returns entry[index]+4 through out parameter",
+    "0x120039D4":"lookup key then returns entry[index]+0 through out parameter",
+    "0x120035B0":"returns count and table pointer",
+    "0x12003600":"lookup wrapper with null out-index",
+    "0x12003A6C":"initializes registry count and pointer to zero"
+  },
+  "mutation":"0x12003707 appends key/value entries and grows storage; 0x120037C0 inserts/replaces sorted entries; 0x120039D4 reads the key word; 0x12003A1C reads the resolved-value word.",
+  "gui_use":"0x1203FBD4 probes GUI parent+0xBC and then parent+0xC4 using a caller key, then calls 0x12003A1C to obtain the resolved value. The registry contract explains the key-to-value lookup but does not establish that parser OBJECT_ID is the key source.",
+  "established_boundary":"Native GUI resource resolution is a sorted key/value registry, not a direct OBJECT_ID-to-field assignment. The remaining producer question is where the caller obtains the key passed into parent+0xBC/+0xC4."
+}

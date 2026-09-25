@@ -1,0 +1,23 @@
+{
+  "artifact": "native-14089048-runtime-watch-blocker",
+  "date": "2026-09-16",
+  "target": "Server.dll+0x89048 (VA 0x14089048)",
+  "process_check": "evidence/native-14089048-runtime-process-check-20260916.txt",
+  "process_check_sha256": "046bcd0a03406d18f8e0b046fc4eab2d73c584954ac0638434f2aea2474952d8",
+  "command": "tasklist /FI \"IMAGENAME eq GoldenLand.exe\" /FO CSV /NH",
+  "harness": "tools/_native_shared_field_watch.py",
+  "PROVEN": [
+    "The process check returned no CSV process row for GoldenLand.exe.",
+    "The existing harness is a debug-create/watch harness and is not an attach to an already-running target.",
+    "No external executable was launched because the repository boundary forbids an uncontrolled launch that may write configs/logs outside zlato2re."
+  ],
+  "INFERRED": [
+    "A write watchpoint cannot be armed in this slice without a live native PID or an approved controlled launch configuration."
+  ],
+  "OPEN": [
+    "Runtime writer and value of 0x14089048.",
+    "Indirect target ABI and live-ECX side effects."
+  ],
+  "CONTRADICTED": [],
+  "result": "14089048_runtime_watch_blocked_no_live_pid"
+}

@@ -1,0 +1,15 @@
+{
+  "date": "20260915",
+  "pid": 6888,
+  "window": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+  "modules": {
+    "GoldenLand.exe": "0x00400000",
+    "Client.dll": "0x12000000",
+    "Server.dll": "0x14000000"
+  },
+  "facts": [
+    "Client.dll and Server.dll loaded at the preferred image bases used by the static addresses; no ASLR rebase adjustment is required for 0x120C6130 or 0x140245EB in PID 6888.",
+    "This validates breakpoint address selection only. It does not prove that the level-load path executed or that Server and Client payload pointers are identical."
+  ],
+  "verification": "EnumProcessModulesEx/GetModuleFileNameExW against live PID 6888"
+}

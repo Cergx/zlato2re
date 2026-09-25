@@ -1,0 +1,11 @@
+host=E:/Games/zlato2/GoldenLand.exe
+host_sha256=7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff
+DOS_e_lfanew=0x100
+NT_header=0x100
+helper_reads=NT_header+0x1A and NT_header+0x1B
+optional_header_fields=MajorLinkerVersion, MinorLinkerVersion
+bytes_at_NT+0x1A=06 00
+major_linker_version=6
+minor_linker_version=0
+selector_fallback=major_linker_version >= 6 -> mode 3
+scope=shipped GoldenLand.exe host only; this does not assign Server.dll linker metadata

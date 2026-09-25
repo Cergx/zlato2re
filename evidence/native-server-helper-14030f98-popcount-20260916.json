@@ -1,0 +1,13 @@
+{
+  "artifact":"native-server-helper-14030f98-popcount",
+  "date":"2026-09-16",
+  "scope":{"callee":"0x14030F98","body":"0x14030F98..0x14031028"},
+  "derived_from":[
+    {"path":"evidence/native-server-full-disassembly-20260916.txt","sha256":"407dcf3bbb495d0df70c22fdfe4303e26f4c6f84b2cbb681166d71f1515e4669"},
+    {"path":"evidence/native-server-helper-14030f98-popcount-validator.py","sha256":"8eaff1420b90ba9bdb7ef42704e37d1d6d5815464e702ece296d80a432c983dc"}
+  ],
+  "callers":["0x140249B4","0x14024B9E","0x14028B22","0x1402C843","0x140308E1","0x14048B55","0x14048CEB","0x14048FCC","0x14049487","0x14049716","0x14049DAB","0x1404B486","0x1404B819","0x1404C7B7","0x1404E07F","0x1404E42B","0x1404ECA7","0x140587EB","0x14059639","0x1405A48A","0x1405AAB8"],
+  "contract":{"input":"ECX points to object; object+0x08 is a bit-count/bitmap bound, object+0x0C points to byte array","algorithm":"ceil((object+0x08+7)>>3) bytes; sum set bits in each byte","sentinel":"byte 0xFF contributes 8 set bits via addl $0x8","return":"EAX = total set-bit count; zero-length input returns 0","side_effects":"none visible in body"},
+  "classification":{"PROVEN":["The callee scans ceil((object+0x08+7)>>3) bytes from object+0x0C and returns their population count in EAX.","0xFF is handled as a fast path adding 8.","Caller 0x1404E07F invokes the helper and 0x1404E084 tests the returned count for nonzero; this establishes a nonempty gate over the scanned bitmap bytes, not a boolean helper contract."],"INFERRED":["The object is a bitmap-backed structure."],"OPEN":["Semantic identity of the bitmap and object fields.","Whether other callers rely on exact count or only nonzero.","Unused high bits in a partial final byte are not masked; logical-entry nonemptiness therefore requires an unproven padding invariant."],"CONTRADICTED":["The hypothesis that 0x14030F98 returns a boolean readiness or capacity flag."]},
+  "provenance":["evidence/native-server-full-disassembly-20260916.txt"]
+}

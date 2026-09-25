@@ -1,0 +1,12 @@
+{
+  "schema":"zlato2.native-client-slot4c-helper.v1",
+  "binary":"G:/goldenLand2/game/Client.dll",
+  "entry":"0x120CBCBC",
+  "facts":[
+    "The exported Client object slot +0x4C target 0x120CBCBC loads [0x121103E0] into ECX and calls 0x1202B608; it does not read the caller's forwarded stack argument before that call.",
+    "Helper 0x1202B608 obtains a pointer from [0x12110F3C] vtable +0x50, compares its returned NUL-terminated string with Client object +0x124, and conditionally checks Client object +0x228.",
+    "When the global state gate [0x12106AE4]+0x8C is nonzero, it compares the returned string with Client object +0x8. On equality it updates the helper object's current pointer from +0x22C, calls Client global 0x12110F28 vtable +0x1C, then copies 0x108 bytes into Client object +0x4.",
+    "This is a Client state/resource synchronization path, not proof of consuming the record produced by GoldenLand 0x00410A5C."
+  ],
+  "status":"bounded static semantics; downstream helper calls remain open"
+}

@@ -1,0 +1,93 @@
+{
+  "source": "G:\\ws\\zlato2re\\evidence\\native-parser-dispatcher-full-disassembly-20260916.txt",
+  "scan": "complete file line scan",
+  "terms": [
+    "47dd08",
+    "47dcf0",
+    "47dce8",
+    "44316c"
+  ],
+  "hit_count": 20,
+  "hits": [
+    {
+      "line": 67733,
+      "text": "  437462: a1 08 dd 47 00               \tmovl\t0x47dd08, %eax"
+    },
+    {
+      "line": 67812,
+      "text": "  43752e: a1 08 dd 47 00               \tmovl\t0x47dd08, %eax"
+    },
+    {
+      "line": 67855,
+      "text": "  43759a: ff 15 6c 31 44 00            \tcalll\t*0x44316c"
+    },
+    {
+      "line": 71942,
+      "text": "  43a106: a1 08 dd 47 00               \tmovl\t0x47dd08, %eax"
+    },
+    {
+      "line": 71998,
+      "text": "  43a19c: ff 15 6c 31 44 00            \tcalll\t*0x44316c"
+    },
+    {
+      "line": 72105,
+      "text": "  43a2c4: ff 15 6c 31 44 00            \tcalll\t*0x44316c"
+    },
+    {
+      "line": 72173,
+      "text": "  43a37b: a1 08 dd 47 00               \tmovl\t0x47dd08, %eax"
+    },
+    {
+      "line": 73247,
+      "text": "  43aed9: a3 08 dd 47 00               \tmovl\t%eax, 0x47dd08"
+    },
+    {
+      "line": 73268,
+      "text": "  43af1b: ff 15 6c 31 44 00            \tcalll\t*0x44316c"
+    },
+    {
+      "line": 73277,
+      "text": "  43af3f: a3 f0 dc 47 00               \tmovl\t%eax, 0x47dcf0"
+    },
+    {
+      "line": 73279,
+      "text": "  43af4a: c7 05 e8 dc 47 00 10 00 00 00\tmovl\t$0x10, 0x47dce8"
+    },
+    {
+      "line": 73552,
+      "text": "  43b292: a3 f0 dc 47 00               \tmovl\t%eax, 0x47dcf0"
+    },
+    {
+      "line": 73591,
+      "text": "  43b2fa: a1 f0 dc 47 00               \tmovl\t0x47dcf0, %eax"
+    },
+    {
+      "line": 73656,
+      "text": "  43b39f: 89 1d f0 dc 47 00            \tmovl\t%ebx, 0x47dcf0"
+    },
+    {
+      "line": 73837,
+      "text": "  43b5b8: 8b 0d e8 dc 47 00            \tmovl\t0x47dce8, %ecx"
+    },
+    {
+      "line": 73852,
+      "text": "  43b5e5: 83 05 e8 dc 47 00 10         \taddl\t$0x10, 0x47dce8"
+    },
+    {
+      "line": 73861,
+      "text": "  43b60f: ff 15 6c 31 44 00            \tcalll\t*0x44316c"
+    },
+    {
+      "line": 74244,
+      "text": "  43ba76: ff 15 6c 31 44 00            \tcalll\t*0x44316c"
+    },
+    {
+      "line": 78089,
+      "text": "  43e28f: a1 08 dd 47 00               \tmovl\t0x47dd08, %eax"
+    },
+    {
+      "line": 78117,
+      "text": "  43e2db: ff 15 6c 31 44 00            \tcalll\t*0x44316c"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded IAT identity and outcome check for nonzero 0x43A0D6 default branch",
+  "provenance":["evidence/native-parser-dispatcher-full-disassembly-20260916.txt:71923-72168","evidence/native-level-parser-object-init-40f1a8-address-map-dump-20260916.txt:16631-16634","evidence/native-level-parser-object-init-40f1a8-address-map-dump-20260916.txt:16880-16882","evidence/pe-inventory.json:19-30","evidence/native-parser-allocator-mode-dispatch-split-20260916.json:14-26"],
+  "classification":{
+    "PROVEN":[
+      "Default/non-mode-2/non-mode-3 branch 0x43A331-0x43A35B aligns the requested size, pushes the old pointer at [EBP+8], zero flags, and private heap handle before calling IAT slot 0x00443118.",
+      "The raw IAT entry at 0x00443118 resolves to hint/name VA 0x0044408E, whose bytes are the ASCII import name HeapReAlloc.",
+      "The call argument order is compatible with HeapReAlloc(hHeap, dwFlags=0, lpMem=old_pointer, dwBytes=aligned_size).",
+      "A nonzero return jumps to 0x43A371 and continues with the replacement pointer. A NULL return checks 0x46C454; when nonzero it calls 0x43C1B4 and retries from 0x43A331. After retry exhaustion, 0x43A36F returns zero."
+    ],
+    "INFERRED":[
+      "For a successful default-mode reallocation, ownership of the replacement block is transferred to the caller, which may publish the new root; the old block is not separately freeable after successful HeapReAlloc.",
+      "Under the documented Win32 HeapReAlloc contract, a NULL return preserves the old allocation, but that API-level failure semantic is not independently proven by the repository's disassembly alone.",
+      "The 0x43C1B4 retry helper likely releases or prepares allocator state, but its exact effect on the old table block is not established by this slice."
+    ],
+    "OPEN":[
+      "Whether allocator mode 0/default is active for environment table 0x46C39C at its resize sites.",
+      "Final destructor traversal for 0x46C39C and separately allocated strings.",
+      "Repository-local runtime evidence of NULL/failure preservation for this exact callsite.",
+      "Exact ownership effect of 0x43C1B4 during retry."
+    ],
+    "CONTRADICTED":[
+      "The prior unsupported attribution that IAT 0x00443118 has unknown identity.",
+      "The claim that a NULL HeapReAlloc result immediately returns failure without retry handling.",
+      "The claim that this branch performs an unconditional free of the old pointer on every return path."
+    ]
+  },
+  "decision":"The IAT blocker is resolved: 0x00443118 is KERNEL32 HeapReAlloc. Static evidence proves the call ABI, success path, immediate NULL-to-retry path, and final NULL failure after retry exhaustion. API-level NULL preservation remains INFERRED because no external API-contract source or exact runtime failure trace is stored in this repository. The environment-table allocator mode remains runtime-dependent through global 0x0047DD08."
+}

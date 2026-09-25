@@ -1,0 +1,27 @@
+{
+  "helpers": {
+    "0x00402B0C": {
+      "range": "0x00402B0C..0x00402B93",
+      "abi": "thiscall-like ECX=state object; no stack argument; plain ret",
+      "formats": {
+        "type 2": "%d at 0x0047F218 using [this+0x108]",
+        "type 3": "%f at 0x0047F21C using [this+0x10C]",
+        "other": "copies \"unknown\" at 0x0047F220"
+      },
+      "guard": "word [this+2] bit 0x1; clears bit after formatting",
+      "return": "EAX = this+4 string pointer"
+    },
+    "0x00402354": {
+      "range": "0x00402354..0x004023CA",
+      "abi": "thiscall-like ECX=state object, one stack arg string pointer; ret 4",
+      "behavior": [
+        "copies input string to [this+4]",
+        "0x004022E8 tests/normalizes input",
+        "if recognizer returns nonzero: 0x0043681D parses the hex-prefixed value",
+        "if recognizer returns zero: 0x0043658C and 0x00436499 derive numeric fields"
+      ]
+    }
+  },
+  "load_area_context": "0x0041D828 sets [0x469C38]+0x8C=1; 0x00402B0C(ECX=arg1) returns EAX=arg1+4/string buffer; 0x00402354(ECX=[0x00469B7C], stack=EAX)",
+  "runtime_status": "static only"
+}

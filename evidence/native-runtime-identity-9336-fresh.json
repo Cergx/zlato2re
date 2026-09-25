@@ -1,0 +1,14 @@
+{
+  "pid": 9336,
+  "hwnd": "0x0807CE",
+  "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+  "visible": true,
+  "foreground_hwnd": "0x0807CE",
+  "foreground_pid": 9336,
+  "identity_verified_at": "2026-09-13T11:18:12.495327+00:00",
+  "stale_records": [
+    "evidence/native-runtime-current.json PID 40976",
+    "legacy DirectInput runtime PID 20468"
+  ],
+  "input_exercised": false
+}

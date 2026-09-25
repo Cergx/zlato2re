@@ -1,0 +1,24 @@
+{
+  "target": "G:/goldenLand2/game/GoldenLand.exe",
+  "dynamic_check": "process_and_window_enumeration",
+  "process_observed": {
+    "image": "GoldenLand.exe",
+    "pid": 24804,
+    "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+    "hwnd": "0x280c1e"
+  },
+  "observed_at": "2026-09-14",
+  "window_state": {
+    "initial_rect": [-32000, -32000, -31814, -31968],
+    "initial_rect_valid": false,
+    "foreground_revalidation_after_restore": {
+      "foreground_hwnd": "0x50460",
+      "foreground_pid": 30796,
+      "foreground_title": "Orca",
+      "rect": [-32000, -32000, -31814, -31968],
+      "valid": false
+    }
+  },
+  "capture_status": "not_counted",
+  "caveat": "The native process and GoldenLand window were observed, but the window remained minimized/offscreen and foreground validation failed. No gameplay or weather initialization is claimed from this run."
+}

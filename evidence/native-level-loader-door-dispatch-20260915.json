@@ -1,0 +1,43 @@
+{
+  "schema": "native-level-loader-door-dispatch-v1",
+  "binary": "E:/Games/zlato22/GoldenLand.exe",
+  "entry": {
+    "vtable": "0x484A00",
+    "slot": "+0x7C",
+    "target": "0x426490",
+    "role": "level/resource loader virtual method"
+  },
+  "door_dispatch": {
+    "loader_range": "0x426490-0x4278A0",
+    "label_address": "0x484CB4",
+    "label": "BLK_DOOR",
+    "key_immediate_site": "0x4272CF (push 0x484CB4)",
+    "helper_call": "0x4272DA -> 0x401000",
+    "initializer_callsite": "0x4272E7",
+    "initializer": "0x428040",
+    "record_loop_start": "0x427318",
+    "record_storage_base": "level+0x24154",
+    "record_stride": "0x630",
+    "claim": "The +0x7C level-loader body reaches a BLK_DOOR label match and calls the six-slot record initializer 0x428040 before iterating records. At 0x427667 it copies 0x18C dwords (0x630 bytes) into level+0x24154+index*0x630."
+  },
+  "surrounding_blocks": [
+    {"label_address": "0x484C90", "label": "BLK_TDSC", "match_site": "0x427031"},
+    {"label_address": "0x484C9C", "label": "BLK_ADSC", "match_site": "0x4271EB"},
+    {"label_address": "0x484CA8", "label": "BLK_CGRP", "match_site": "0x4272AA"},
+    {"label_address": "0x484CB4", "label": "BLK_DOOR", "key_immediate_site": "0x4272CF", "helper_call": "0x4272DA -> 0x401000"}
+  ],
+  "chain": [
+    "0x437B9E -> 0x42DCE8 -> 0x42CA7C -> 0x42CCA8 -> 0x427890",
+    "level object vtable 0x484A00[+0x7C] -> 0x426490",
+    "0x426490 -> BLK_DOOR key 0x484CB4 at 0x4272CF; helper call 0x4272DA -> 0x401000",
+    "0x4272E7 -> 0x428040",
+    "0x428040 initializes record slots; 0x427667 copies each parsed 0x630-byte record into level+0x24154+index*0x630"
+  ],
+  "negative_finding": "This static chain proves executable level-loader dispatch into BLK_DOOR, but does not prove a specific l10_1.lvl parse occurred before the first window in the runtime process.",
+  "commands": [
+    "llvm-objdump -s --section=.data1 E:/Games/zlato22/GoldenLand.exe | findstr /I \"484c\"",
+    "llvm-objdump -d --start-address=0x426f80 --stop-address=0x4273e0 E:/Games/zlato22/GoldenLand.exe",
+    "llvm-objdump -d --start-address=0x427318 --stop-address=0x4276B0 E:/Games/zlato22/GoldenLand.exe"
+  ],
+  "status": {"verified": true, "runtime_run": false}
+}

@@ -1,0 +1,22 @@
+{
+  "identity": {
+    "pid": 9336,
+    "hwnd": "0x0807CE"
+  },
+  "callsite": "0x1208409E",
+  "post_call": "0x120840A1",
+  "receiver": {
+    "ECX": "0x03C3A8F8",
+    "vtable": "0x0047FCE0",
+    "slot": "0x0C",
+    "confirmed_container_vtable": true
+  },
+  "argument": "0x2B",
+  "result": {
+    "EAX": "0x00000000",
+    "at": "0x120840A1"
+  },
+  "static_followup": "test eax,eax; je 0x120840D7; nonzero path checks [ESI+0xD8] then calls 0x120838B0",
+  "conclusion": "Client.dll directly queries native input container slot +0x0C with index/value 0x2B; current runtime result is zero, so this query does not enter downstream action path",
+  "limits": "meaning of 0x2B and caller object ESI=0x041173D8 remain OPEN"
+}

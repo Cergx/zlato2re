@@ -1,0 +1,31 @@
+{
+  "date": "2026-09-16",
+  "step": "unaligned copy prefix arithmetic",
+  "provenance": [
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67031-67048 (forward unaligned setup and dispatch)",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67167-67190 (backward unaligned setup and dispatch)",
+    "evidence/native-level-parser-object-init-40f1a8-address-map-dump-20260916.txt:13813-13821 (raw overlapping table/code region)"
+  ],
+  "classification": {
+    "PROVEN": [
+      "Forward unaligned entry is selected when destination low two bits are nonzero: test edi,$3; jne 0x00436D6C.",
+      "Forward unaligned setup computes prefix selector a=destination&3, sets edx=3, subtracts 4 from length in ecx, then adds a back: ecx=length-4+a for length>=4; it dispatches the prefix operation through 0x00436D90 indexed by a.",
+      "For forward unaligned length>=4, the arithmetic makes remaining_length=length-(4-a), so the prefix byte count is 4-a and the remainder is aligned for the subsequent dword path.",
+      "Backward unaligned setup reaches 0x00436EFC, copies destination into eax, sets edx=3, and for length>=4 computes a=(adjusted_end_destination)&3 followed by ecx=length-a; it dispatches through the apparent 0x00436F18 area indexed by a.",
+      "The supplied raw/disassembly evidence shows the 0x00436F18 region overlaps the preceding indirect-jump instruction and must not be treated as a clean forward table."
+    ],
+    "INFERRED": [
+      "The backward unaligned prefix selector likely represents the number of trailing bytes needed to align the adjusted end destination before dword copying; the exact byte-copy count requires resolving the overlapping dispatch targets.",
+      "The forward 0x00436D90 dispatch likely performs the analogous prefix byte copy, but its complete target mapping is outside this slice."
+    ],
+    "OPEN": [
+      "Exact target mapping and byte counts for 0x00436D90, 0x00436E88, and the apparent 0x00436F18 dispatch.",
+      "Whether the backward unaligned formula's adjusted-end selector is expressed as a prefix or suffix count at the public API boundary."
+    ],
+    "CONTRADICTED": [
+      "The claim that unaligned handling simply uses length>>2 and length&3 without a destination-alignment prefix adjustment.",
+      "The claim that 0x00436F18 is a clean table whose entries can be read linearly from its displayed operand address."
+    ]
+  },
+  "decision": "Promote the unaligned arithmetic formulas and the forward prefix count 4-(destination&3) for length>=4. Keep backward prefix/suffix naming and all overlapping table targets open until their dispatch bodies are independently resolved."
+}

@@ -1,0 +1,20 @@
+{
+  "schema":"zlato2.native-client-type7-a8-mode-setters.v1",
+  "setter":"0x12047C1C",
+  "field":"receiver +0xA8",
+  "setter_contract":"arg [ESP+4] copied to [ECX+0xA8], ret 4",
+  "direct_callsites":[
+    {"call":"0x12044D0A","value":"0x53","context":"preceded by cmp EDI,0x53; cmp EBP,0x53; ECX=EBX"},
+    {"call":"0x12044D21","value":"0x54","context":"same selector family; ECX=EBX"},
+    {"call":"0x120458C9","value":"0x53","context":"preceded by cmp EDI,0x53; cmp [ESP+0x18],0x53; ECX=EBX"},
+    {"call":"0x120458E3","value":"0x54","context":"same selector family; ECX=EBX"},
+    {"call":"0x120494F1","value":"0x53","context":"preceded by cmp EDI,0x53; cmp EBP,0x53; ECX=EBX"},
+    {"call":"0x12049508","value":"0x54","context":"same selector family; ECX=EBX"},
+    {"call":"0x1204A605","value":"0x53","context":"preceded by cmp [ESP+0x24],0x53; inherited ECX"},
+    {"call":"0x1204A621","value":"0x54","context":"same selector family; inherited ECX"},
+    {"call":"0x1204B801","value":"0x53","context":"preceded by cmp [ESP+0x24],0x53; inherited ECX"},
+    {"call":"0x1204B81D","value":"0x54","context":"same selector family; inherited ECX"}
+  ],
+  "conclusion":"+0xA8=0x53 is not an isolated constructor constant. It is actively selected by several generic mode/selector handlers, paired with 0x54, and written through a shared setter. The remaining runtime question is which handler receiver identity corresponds to the L1_3 TDSC transition object.",
+  "source":"llvm-objdump -D -Mintel Client.dll ranges around 0x12044D0A, 0x120458C9, 0x120494F1, 0x1204A605, 0x1204B801"
+}

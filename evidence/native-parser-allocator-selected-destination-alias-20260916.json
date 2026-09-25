@@ -1,0 +1,33 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded selected-destination alias chain recovery",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:72056-72098",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74481-74600",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:69606-69627"
+  ],
+  "classification":{
+    "PROVEN":[
+      "Mode-2 0x0043A249 calls 0x0043BCB1, receiving the allocator node through [ebp-4], the page-base output through the caller's [ebp+0x0C], and a backing-slot pointer as the return value in EBX; BCB1 overwrites that [ebp+0x0C] output argument.",
+      "0x0043A270 calls 0x0043C079 with the node, page/backing pointer, backing-slot pointer, and aligned_size >> 4; the helper writes the requested block-count byte into that slot.",
+      "On the fallback path, 0x0043A281 calls 0x0043BD4D with the requested block count, then replaces EDI with its return value at 0x0043A282; this returned value is passed as arg8 destination to 0x00438750 at 0x0043A29F.",
+      "0x00438750 treats arg8 as destination and arg9 as source, so the selected destination is exactly the pointer returned by 0x0043BD4D, while the source is the original caller pointer.",
+      "After the copy, 0x0043A2AB calls 0x0043BD08 with the node, the overwritten caller [ebp+0x0C] page-base value, and the same saved backing-slot pointer; BD08 selects the page record from that page-base value, not from the copy destination."
+    ],
+    "INFERRED":[
+      "0x0043BD4D returns a writable destination extent selected from allocator page records, suitable for copying the requested payload.",
+      "The backing slot identifies the encoded extent associated with the selected destination, while the original/page pointer identifies its page record for final accounting.",
+      "The fallback path likely allocates/places data into an alternate extent when the initial slot update cannot satisfy the request."
+    ],
+    "OPEN":[
+      "Whether 0x0043BD4D's returned destination aliases the backing slot or only the same page region.",
+      "Dynamic lifetime equality of the saved slot byte across 0x00438750.",
+      "Exact reason BD08 uses the original/page pointer rather than the copy destination."
+    ],
+    "CONTRADICTED":[
+      "The claim that 0x00438750 destination is directly returned by 0x0043BCB1; fallback destination comes from 0x0043BD4D.",
+      "The claim that BD08 derives its page record from the copy destination."
+    ]
+  },
+  "decision":"Model the alias chain as BCB1 slot/node discovery -> C079 slot write -> BD4D fallback destination selection -> 438750 copy to returned destination -> BD08 accounting via original/page pointer; keep slot aliasing and lifetime equality open."
+}

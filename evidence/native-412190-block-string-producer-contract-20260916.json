@@ -1,0 +1,43 @@
+{
+  "artifact":"native-402b0c-string-normalizer-to-materializer-block",
+  "source":"evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+  "source_sha256":"79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+  "literal_source":"evidence/native-level-parser-object-init-40f1a8-address-map-dump-20260916.txt",
+  "literal_source_sha256":"6223d77bc7febcaa6f169c009d6addaafb9acbc5ccc4788e05bdf5ad86582cc1",
+  "validator":"evidence/native-412190-block-string-producer-contract-20260916-validator.py",
+  "validator_sha256":"163bcf2a6d722bd0276171d78bb32432fc9ccb4ea94e9d83e37e54b46d768cff",
+  "scope":"0x00402B0C producer and 0x0040EA59/0x00425B2A block preparation",
+  "PROVEN":[
+    "At 0x00402AC0, the object initializer zeros object+0x108 and object+0x10C, sets uint16_t flags@+0x02 to 0x7FFE, copies an optional input string into object+0x04, and sets uint16_t type@+0x00 to 0.",
+    "At 0x00402C80, after accepting a non-null non-empty input and preparing the parser record area, the writer calls 0x00402AC0 for the local record template at EBP-0x244.",
+    "At 0x00402B00, 0x00402AC0 stores uint16_t type@+0x00 = 0 after initializing the template fields.",
+    "At 0x00402DC4-0x00402DCD, the writer computes the destination record base as the record-array base plus 0x110 times the current record index: 2i→4i→8i→16i, +i→17i, +17i→34i, then scale 8.",
+    "At 0x00402DD1 and 0x00402DDC, the writer copies local uint16_t fields EBP-0x244 and EBP-0x242 into record offsets +0x00 and +0x02.",
+    "At 0x0040E9D6, the parser callsite invokes 0x00402C80 with the local parser object at EBP-0x1234; it then invokes 0x00402B94 on that same object at 0x0040E9E1, while the subsequent normalizer receives the object address EBP-0x1124 as ECX at 0x0040E9EC.",
+    "At 0x00402DF7 and 0x00402E04, the writer copies local dwords EBP-0x13C and EBP-0x138 into record offsets +0x108 and +0x10C respectively.",
+    "At 0x00402B94, when flags@+0x02 bit 2 is set, type 0 parses object+0x04 into object+0x108, type 3 converts the single-precision float at object+0x10C to integer object+0x108, and other types set object+0x108 to zero; it then clears bit 2.",
+    "At 0x00402C1C, when flags@+0x02 bit 3 is set, type 0 parses object+0x04 into float object+0x10C, type 2 converts integer object+0x108 into single-precision float object+0x10C, and other types set object+0x10C to zero; it then clears bit 3.",
+    "At 0x00402B0C, ECX is treated as an object: uint16_t type@+0x00 selects the branch, uint16_t flags@+0x02 controls normalization, and the returned pointer is object+0x04.",
+    "If flags@+0x02 bit 0 is clear, 0x00402B0C bypasses normalization and returns object+0x04 unchanged.",
+    "If flags@+0x02 bit 0 is set and type is 2, object+0x108 is formatted through 0x004362B8 with literal 0x0047F218 (\"%d\") into object+0x04.",
+    "If flags@+0x02 bit 0 is set and type is 3, the 32-bit single-precision float at object+0x10C is loaded by FLDS and widened by FSTPL into the 8-byte argument area consumed by 0x004362B8 with literal 0x0047F21C (\"%f\"), producing object+0x04.",
+    "If flags@+0x02 bit 0 is set and type is neither 2 nor 3, literal 0x0047F220 (\"unknown\") is copied into object+0x04.",
+    "Only the normalization branch clears flag bit 0 with flags@+0x02 = flags@+0x02 & 0xFFFE, then returns object+0x04.",
+    "At 0x0040E9F2, the returned object+0x04 pointer is placed in EDI; 0x00436310 copies that string into the materializer block destination caller ESP+0x04 before 0x0040EA59.",
+    "At 0x00425B2A, the analogous source buffer is filled by 0x00404064 and selected into EDI before 0x00436310 copies it into caller ESP+0x04."
+  ],
+  "INFERRED":[
+    "The inline block string consumed by 0x00412190 is the normalized textual representation of the object passed to 0x00402B0C.",
+    "Type 2 is an integer representation and type 3 is a single-precision floating-point representation; the exact object domain remains unresolved.",
+    "The object is a lazy conversion container: flags bits 2 and 3 request integer or float materialization from its current string/numeric representation.",
+    "The 0x0040E9F2 object pointer has offsets compatible with the 0x00402C80 record/template layout, but this slice does not prove that it originated from that record-array slot; type-0 and flags 0x7FFE therefore remain an inference for that consumer path, not a proven attribution."
+  ],
+  "OPEN":[
+    "Semantic identity of object type values 2 and 3.",
+    "Whether the 0x00425B2A 0x00404064 path normalizes the same object class or another parser input.",
+    "Direct dataflow from the 0x00402C80 record-array slot to the 0x0040E9F2 record at EBP-0x1124 is not proven here; the field layout and offsets are compatible.",
+    "Type-3 semantics are not established by the 0x0040E9F2 path; another 0x00402C80 caller or upstream parser helper is required."
+  ],
+  "CONTRADICTED":[],
+  "result":"402b0c_conversion_container_to_materializer_block_proven"
+}

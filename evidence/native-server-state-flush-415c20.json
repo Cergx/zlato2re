@@ -1,0 +1,18 @@
+{
+  "entry": "0x00415C20",
+  "args": "ECX=game context; ret 8; arg2 controls command mode",
+  "setup": [
+    "stream/context = context+0x11C",
+    "413418()",
+    "4133E0(4)",
+    "412894(arg1)"
+  ],
+  "mode_branch": {
+    "arg2_nonzero": "4133E0(3)",
+    "arg2_zero": "4133E0(2)"
+  },
+  "loop": "iterate [context+0x2130] entries, stride 0x6688, count [0x469BC0+0x8C]; inspect entry+0x100 type",
+  "types_handled": "type 2 or 3 \u2192 call 0x004135A8(entry+0x2614)",
+  "interpretation": "serializes/flushes selected indexed game-state records into the context+0x11C stream during server sync/reset",
+  "timestamp_utc": "2026-09-13T11:11:43.599545+00:00"
+}

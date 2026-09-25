@@ -1,0 +1,29 @@
+{
+  "date": "2026-09-16",
+  "step": "project-local native harness prerequisite check",
+  "provenance": [
+    "CMakeLists.txt:1-16",
+    "probe/README.md:1-7",
+    "probe/README.md:24-26",
+    "evidence/native-parser-copy-native-harness-blocker-20260916.json"
+  ],
+  "classification": {
+    "PROVEN": [
+      "The root CMake project builds portable trace_validate, trace_recorder, and recorder_smoke targets only; it defines no native copy-call harness target.",
+      "The probe README requires the ABI-sensitive probe directory to be built as Win32/x86 and states that TraceRecorder is serialization only, not attached to Client.dll hooks.",
+      "The probe README requires an authorized runtime before claiming native callbacks, and permits Windows/x86 ABI code only in the separate probe boundary.",
+      "No project-local target currently exposes a callable 0x00436D30 wrapper with controlled buffers."
+    ],
+    "INFERRED": [
+      "A native memory-effect test would require adding a new Win32/x86 probe target and an explicit ABI-safe call wrapper, not reusing the portable recorder smoke target."
+    ],
+    "OPEN": [
+      "The exact calling convention and build toolchain for a new 0x00436D30 wrapper are not specified in the repository.",
+      "An authorized native runtime process with contained mutable outputs is still required for an oracle comparison."
+    ],
+    "CONTRADICTED": [
+      "The claim that the existing portable CMake targets can directly execute the native 32-bit copy routine."
+    ]
+  },
+  "decision": "Record a project-local build-boundary blocker instead of adding speculative ABI code: the repository explicitly separates portable targets from the Win32/x86 probe, and no authorized runtime is currently available."
+}

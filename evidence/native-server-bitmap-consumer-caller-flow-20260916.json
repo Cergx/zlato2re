@@ -1,0 +1,12 @@
+{
+  "artifact":"native-server-bitmap-consumer-caller-flow",
+  "date":"2026-09-16",
+  "date_corrected":"2026-09-16",
+  "source":"evidence/native-server-full-disassembly-20260916.txt",
+  "source_sha256":"407dcf3bbb495d0df70c22fdfe4303e26f4c6f84b2cbb681166d71f1515e4669",
+  "validator":"evidence/native-server-bitmap-consumer-caller-flow-20260916-validator.py",
+  "validator_sha256":"46807eecae740350715c4be083864fdb9149c0ce4049db9504a7ffedee3f3595",
+  "contract":{"PROVEN":["Consumer 0x1404E3A4 loads global 0x14088DF8 into ECX at 0x1404E3DD, then loads 0x20(%ecx) at 0x1404E3F6.","Consumer 0x1404EC2C loads global 0x14088DF8 into ECX at 0x1404EC59, then loads 0x20(%ecx) at 0x1404EC72.","The complete direct callsite list is recorded in result.callers_0x1404E3A4 and result.callers_0x1404EC2C.","Callers pass distinct caller-owned ECX values: ESI at 0x1401E31F, -0x20(%ebp) at 0x1402EB5D, and stack-derived values at 0x14049699/0x1404CFC8. Each consumer overwrites ECX with global owner before the +0x20 load.","Therefore caller ECX cannot select the owner map; both functions read the same global owner's +0x20 pointer and use caller arguments only for their separate operation."],"INFERRED":["The duplicated consumers are two operation variants sharing the same global auxiliary byte-map and differing in later processing/caller arguments."],"OPEN":["The writer that populates global owner+0x20 before either consumer."],"CONTRADICTED":["Caller-passed ECX is the base of the owner+0x20 map in these functions."]},
+  "result":{"callers_0x1404E3A4":["0x1401E321","0x14048CBF","0x1404969D","0x1404AB27","0x1404B46C","0x1404B80C","0x1404CF6D","0x1404CFCC"],"callers_0x1404EC2C":["0x1402EB69","0x1402EB7E","0x1402EDF0","0x1404A138","0x1404AFB0","0x1404C964"],"consumer_0x1404E3A4_callers":8,"consumer_0x1404EC2C_callers":6,"direct_callers_total":14,"caller_ecx_controls_owner_map":false,"status":"global_owner_consumer_contract_proven"},
+  "provenance":["evidence/native-server-full-disassembly-20260916.txt"]
+}

@@ -1,0 +1,28 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded static census of mode-2 node +0x18 terminal writers",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt (complete extracted dispatcher; static search for writes targeting displacement 0x18)",
+    "evidence/native-parser-allocator-mode2-teardown-trigger-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "The complete extracted dispatcher contains no direct immediate/sentinel write matching -1 to a memory operand at displacement +0x18.",
+      "The teardown consumer at 0x0043BC6E compares node field +0x18 against -1, but the examined extraction does not expose a direct constant writer for that field.",
+      "The +0x18 displacement has many unrelated object/stack uses across the executable, so displacement-only matches cannot identify the mode-2 node writer."
+    ],
+    "INFERRED":[
+      "Mode-2 field +0x18 is likely assigned indirectly through a helper, copied from another node/state object, or produced by a writer outside the extracted dispatcher range.",
+      "A direct search for mov/or immediate -1 is insufficient to recover the writer if the sentinel is loaded from a register or global."
+    ],
+    "OPEN":[
+      "The exact writer of mode-2 node +0x18 = -1.",
+      "The unique object identity/register flow needed to distinguish mode-2 node writes from unrelated +0x18 accesses.",
+      "Whether the writer is in another module or omitted from the current disassembly extraction."
+    ],
+    "CONTRADICTED":[
+      "The assumption that a direct constant -1 store to displacement +0x18 must be present in the recovered dispatcher."
+    ]
+  },
+  "decision":"Do not assign any candidate +0x18 write by displacement alone; next recover the mode-2 node constructor/registry insertion path and follow the node register into field +0x18 consumers."
+}

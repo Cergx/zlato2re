@@ -1,0 +1,16 @@
+{
+  "date":"2026-09-15",
+  "binary":"E:/Games/zlato22/Client.dll",
+  "dispatch":"0x120C141C -> 0x120C1370",
+  "facts":[
+    "0x120C141C checks global GUI/event state at 0x12106B08+0x8C.",
+    "When active, it loads the runtime global at 0x12110F1C and calls 0x120C1EEC with the supplied result code as an index.",
+    "It then loads the runtime global at 0x12110F18 and calls 0x120C1370 with the indexed value and active GUI state.",
+    "Runtime validation in PID 25876 observed [0x12110F1C]=0x036B9BF8, an indexed table beginning 0x10000000, 0x10000001, 0x10000002; [0x12110F18]=0x036B5B80, a live object pointer.",
+    "The raw image bytes at these VAs are adjacent string-pool bytes, so they must not be treated as the runtime table/object values.",
+    "0x120C1370 builds a nine-argument call to 0x120BF928 with literal -0x65 and default arguments -1/0.",
+    "Independent DARE evidence identifies 0x120BF928 as the sample/stream playback and channel-attribute update helper; literal -0x65 is passed to DARE_ChannelSetAttributes, not a generic host-event category.",
+    "The proven GUI path therefore supplies audio playback/update parameters through the runtime table/object bridge; 0x120C141C is not the menu action switch."
+  ],
+  "conclusion":"Static and runtime evidence establish a runtime-indexed object bridge at 0x120C141C -> 0x120C1EEC/0x120C1370 -> DARE playback/update code. Exact audio parameter semantics and any relationship to menu actions require separate producer/runtime correlation; the previous host-event interpretation is withdrawn."
+}

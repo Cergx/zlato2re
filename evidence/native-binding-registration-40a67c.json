@@ -1,0 +1,18 @@
+{
+  "entry": "0x0040A67C",
+  "loop": "256 entries (0..0xFF)",
+  "source": "new state bytes filled by [F90]+0x24 into this+0x108",
+  "external": "receiver [this+0xF90] vtable+0x24(this+0xF90, 0x100, this+0x108)",
+  "tables": {
+    "0xA08": "new[i] & 0x80",
+    "0x608": "release edge: old[i] != 0 and new[i]&0x80 == 0 (down\u2192up)",
+    "0x208": "press edge: old[i] == 0 and new[i]&0x80 != 0 (up\u2192down)"
+  },
+  "failure": "on vtable+0x24 failure, call receiver vtable+0x1C then clear 0x100 entries in 0x108/0x08/A08/608/208",
+  "note": "This is active binding registration/reconciliation, not menu command dispatch.",
+  "timestamp_utc": "2026-09-13T11:01:39.182803+00:00",
+  "interpretation": "edge detection compares retained old state this+0x08 against new backend state this+0x108; 608 is release and 208 is press under the encoded branches.",
+  "old_state": "this+0x08, copied to a local/retained old state before callback",
+  "entry_role": "state poll/reconciliation, not binding registration",
+  "registration_status": "binding registration not proven here; this entry reads new backend state from F90->vtable+0x24 into +0x108 and computes edges"
+}

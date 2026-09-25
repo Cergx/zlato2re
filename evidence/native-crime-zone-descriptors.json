@@ -1,0 +1,1744 @@
+{
+  "schema": "zlato2re.native-crime-zone-descriptors.v1",
+  "source": "build/native-stage/scripts/globalmap/czdescriptions/*.dsc",
+  "descriptor_file_count": 22,
+  "group_count": 50,
+  "person_entry_count": 177,
+  "evil_distribution": {
+    "2": 5,
+    "3": 17,
+    "?": 4
+  },
+  "chance_distribution": {
+    "50": 21,
+    "100": 1,
+    "absent": 4
+  },
+  "grammar_fields": [
+    "chance",
+    "evil",
+    "groups",
+    "person",
+    "min/max encounter parameters"
+  ],
+  "runtime_status": "static encounter contract; dynamic global-map encounter testing blocked by Windows LockApp",
+  "person_reference_validation": {
+    "person_rows": 177,
+    "unique_person_references": 86,
+    "matched_person_scripts": 86,
+    "missing": [],
+    "normalization": "case-insensitive basename matching",
+    "comments_excluded": true
+  },
+  "person_row_numeric_columns": {
+    "three_columns": 177,
+    "other_lengths": 1
+  },
+  "person_row_numeric_semantics": "retained positionally; source-only parser does not assign meanings",
+  "descriptor_source": "build/native-stage/scripts/globalmap/czdescriptions/*.dsc",
+  "gmsound_dsc_excluded": true,
+  "person_rows": [
+    {
+      "file": "cz_1.dsc",
+      "person": "L0.M8_Shishkun",
+      "numeric_fields": [
+        "1",
+        "70",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_1.dsc",
+      "person": "L0.M9_Chud",
+      "numeric_fields": [
+        "1",
+        "30",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_1.dsc",
+      "person": "L0.M10_Violia",
+      "numeric_fields": [
+        "2",
+        "60",
+        "30"
+      ]
+    },
+    {
+      "file": "cz_1.dsc",
+      "person": "L0.M5_Aspid",
+      "numeric_fields": [
+        "2",
+        "40",
+        "70"
+      ]
+    },
+    {
+      "file": "cz_1.dsc",
+      "person": "L0.P755_killer1",
+      "numeric_fields": [
+        "0",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_1.dsc",
+      "person": "L0.P645_hunter1",
+      "numeric_fields": [
+        "1",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_1.dsc",
+      "person": "L0.P778_sister2",
+      "numeric_fields": [
+        "2",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_1.dsc",
+      "person": "L0.P734_artist2",
+      "numeric_fields": [
+        "0",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_1.dsc",
+      "person": "L0.P7_Kolbasens_Rodstvennik1",
+      "numeric_fields": [
+        "3",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_1.dsc",
+      "person": "L0.P767_citizen21",
+      "numeric_fields": [
+        "4",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_10.dsc",
+      "person": "L0.M12_Golden Bull",
+      "numeric_fields": [
+        "1",
+        "70",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_10.dsc",
+      "person": "L0.M58_Walkiria",
+      "numeric_fields": [
+        "1",
+        "30",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_10.dsc",
+      "person": "L0.M35_Stone_Elemental",
+      "numeric_fields": [
+        "2",
+        "80",
+        "40"
+      ]
+    },
+    {
+      "file": "cz_10.dsc",
+      "person": "L0.M62_Stepfoot_Rock",
+      "numeric_fields": [
+        "2",
+        "20",
+        "60"
+      ]
+    },
+    {
+      "file": "cz_10.dsc",
+      "person": "L0.P732_bandit5",
+      "numeric_fields": [
+        "0",
+        "30",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_10.dsc",
+      "person": "L0.P776_bandit6",
+      "numeric_fields": [
+        "0",
+        "70",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_10.dsc",
+      "person": "L0.P647_hunter2",
+      "numeric_fields": [
+        "1",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_10.dsc",
+      "person": "L0.P677_citizen3",
+      "numeric_fields": [
+        "0",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_10.dsc",
+      "person": "L0.P767_citizen21",
+      "numeric_fields": [
+        "2",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_11.dsc",
+      "person": "L0.M58_Walkiria",
+      "numeric_fields": [
+        "1",
+        "40",
+        "25"
+      ]
+    },
+    {
+      "file": "cz_11.dsc",
+      "person": "L0.M37_Dragon_Small",
+      "numeric_fields": [
+        "1",
+        "20",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_11.dsc",
+      "person": "L0.M40_Ice_Giant",
+      "numeric_fields": [
+        "1",
+        "40",
+        "25"
+      ]
+    },
+    {
+      "file": "cz_11.dsc",
+      "person": "L0.P703_blacksoldier1",
+      "numeric_fields": [
+        "0",
+        "10",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_11.dsc",
+      "person": "L0.P776_bandit6",
+      "numeric_fields": [
+        "0",
+        "90",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_11.dsc",
+      "person": "L0.P657_travelman1",
+      "numeric_fields": [
+        "1",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_11.dsc",
+      "person": "L0.P768_citizen22",
+      "numeric_fields": [
+        "0",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_11.dsc",
+      "person": "L0.P786_lekar4",
+      "numeric_fields": [
+        "2",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_12.dsc",
+      "person": "L0.M12_Golden Bull",
+      "numeric_fields": [
+        "1",
+        "35",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_12.dsc",
+      "person": "L0.M52_Cock_Roach",
+      "numeric_fields": [
+        "1",
+        "35",
+        "25"
+      ]
+    },
+    {
+      "file": "cz_12.dsc",
+      "person": "L0.M56_Sand_Serpent",
+      "numeric_fields": [
+        "1",
+        "30",
+        "25"
+      ]
+    },
+    {
+      "file": "cz_12.dsc",
+      "person": "L0.P636_Headcutter1",
+      "numeric_fields": [
+        "0",
+        "80",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_12.dsc",
+      "person": "L0.P705_blacksoldier3",
+      "numeric_fields": [
+        "0",
+        "20",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_12.dsc",
+      "person": "L0.P657_travelman1",
+      "numeric_fields": [
+        "1",
+        "20",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_12.dsc",
+      "person": "L0.P733_artist1",
+      "numeric_fields": [
+        "1",
+        "30",
+        "0"
+      ]
+    },
+    {
+      "file": "cz_12.dsc",
+      "person": "L0.P786_lekar4",
+      "numeric_fields": [
+        "1",
+        "50",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_12.dsc",
+      "person": "L0.P735_weapontraider3",
+      "numeric_fields": [
+        "2",
+        "34",
+        "34"
+      ]
+    },
+    {
+      "file": "cz_12.dsc",
+      "person": "L0.P715_kingguard1",
+      "numeric_fields": [
+        "2",
+        "66",
+        "66"
+      ]
+    },
+    {
+      "file": "cz_12.dsc",
+      "person": "L0.A38_Sawhorse1",
+      "numeric_fields": [
+        "0",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_13.dsc",
+      "person": "L0.M15_Spider",
+      "numeric_fields": [
+        "1",
+        "100",
+        "0"
+      ]
+    },
+    {
+      "file": "cz_13.dsc",
+      "person": "L0.M16_Great_Spider",
+      "numeric_fields": [
+        "1",
+        "0",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_13.dsc",
+      "person": "L0.M56_Sand_Serpent",
+      "numeric_fields": [
+        "2",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_13.dsc",
+      "person": "L0.P782_bandit7",
+      "numeric_fields": [
+        "0",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_13.dsc",
+      "person": "L0.P637_sailor1",
+      "numeric_fields": [
+        "0",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_13.dsc",
+      "person": "L0.P768_citizen22",
+      "numeric_fields": [
+        "1",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_14.dsc",
+      "person": "L0.M15_Spider",
+      "numeric_fields": [
+        "1",
+        "80",
+        "30"
+      ]
+    },
+    {
+      "file": "cz_14.dsc",
+      "person": "L0.M16_Great_Spider",
+      "numeric_fields": [
+        "1",
+        "20",
+        "70"
+      ]
+    },
+    {
+      "file": "cz_14.dsc",
+      "person": "L0.M31_Xdemon",
+      "numeric_fields": [
+        "0",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_14.dsc",
+      "person": "L0.P637_sailor1",
+      "numeric_fields": [
+        "0",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_15.dsc",
+      "person": "L0.M36_Dragon_Fly",
+      "numeric_fields": [
+        "1",
+        "10",
+        "70"
+      ]
+    },
+    {
+      "file": "cz_15.dsc",
+      "person": "L0.M36_Dragon_Fly_Small",
+      "numeric_fields": [
+        "1",
+        "90",
+        "30"
+      ]
+    },
+    {
+      "file": "cz_15.dsc",
+      "person": "L0.M60_Beast",
+      "numeric_fields": [
+        "2",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_15.dsc",
+      "person": "L0.P728_bandit4",
+      "numeric_fields": [
+        "0",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_15.dsc",
+      "person": "L0.P657_travelman1",
+      "numeric_fields": [
+        "0",
+        "50",
+        "0"
+      ]
+    },
+    {
+      "file": "cz_15.dsc",
+      "person": "L0.P786_lekar4",
+      "numeric_fields": [
+        "0",
+        "50",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_15.dsc",
+      "person": "L0.P570_Marvia_civil2",
+      "numeric_fields": [
+        "2",
+        "50",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_15.dsc",
+      "person": "L0.P677_citizen3",
+      "numeric_fields": [
+        "2",
+        "50",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_15.dsc",
+      "person": "L0.A38_Sawhorse1",
+      "numeric_fields": [
+        "1",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_16.dsc",
+      "person": "L0.M48_Triffid",
+      "numeric_fields": [
+        "1",
+        "30",
+        "25"
+      ]
+    },
+    {
+      "file": "cz_16.dsc",
+      "person": "L0.M22_Rare_Alive_Bush",
+      "numeric_fields": [
+        "1",
+        "50",
+        "25"
+      ]
+    },
+    {
+      "file": "cz_16.dsc",
+      "person": "L0.M34_Fire_Buka",
+      "numeric_fields": [
+        "1",
+        "20",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_16.dsc",
+      "person": "L0.P636_Headcutter1",
+      "numeric_fields": [
+        "0",
+        "20",
+        "30"
+      ]
+    },
+    {
+      "file": "cz_16.dsc",
+      "person": "L0.P732_bandit5",
+      "numeric_fields": [
+        "0",
+        "40",
+        "35"
+      ]
+    },
+    {
+      "file": "cz_16.dsc",
+      "person": "L0.P776_bandit6",
+      "numeric_fields": [
+        "0",
+        "40",
+        "35"
+      ]
+    },
+    {
+      "file": "cz_16.dsc",
+      "person": "L0.P657_travelman1",
+      "numeric_fields": [
+        "0",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_16.dsc",
+      "person": "L0.P714_citizen9",
+      "numeric_fields": [
+        "2",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_16.dsc",
+      "person": "L0.A38_Sawhorse1",
+      "numeric_fields": [
+        "1",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_17.dsc",
+      "person": "L0.M50_Bolotnoe_Sozdanie",
+      "numeric_fields": [
+        "1",
+        "40",
+        "0"
+      ]
+    },
+    {
+      "file": "cz_17.dsc",
+      "person": "L0.M51_Bolotnoe_Creature",
+      "numeric_fields": [
+        "1",
+        "10",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_17.dsc",
+      "person": "L0.M53_Hydra",
+      "numeric_fields": [
+        "1",
+        "40",
+        "10"
+      ]
+    },
+    {
+      "file": "cz_17.dsc",
+      "person": "L0.M54_Parahydra",
+      "numeric_fields": [
+        "1",
+        "10",
+        "40"
+      ]
+    },
+    {
+      "file": "cz_17.dsc",
+      "person": "L0.P776_bandit6",
+      "numeric_fields": [
+        "0",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_17.dsc",
+      "person": "L0.P786_lekar4",
+      "numeric_fields": [
+        "0",
+        "50",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_17.dsc",
+      "person": "L0.P714_citizen9",
+      "numeric_fields": [
+        "0",
+        "50",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_17.dsc",
+      "person": "L0.P721_citizen12",
+      "numeric_fields": [
+        "1",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_17.dsc",
+      "person": "L0.P735_weapontraider3",
+      "numeric_fields": [
+        "2",
+        "34",
+        "34"
+      ]
+    },
+    {
+      "file": "cz_17.dsc",
+      "person": "L0.P718_citizen10",
+      "numeric_fields": [
+        "2",
+        "66",
+        "66"
+      ]
+    },
+    {
+      "file": "cz_18.dsc",
+      "person": "L0.M33_Triceratops",
+      "numeric_fields": [
+        "1",
+        "40",
+        "30"
+      ]
+    },
+    {
+      "file": "cz_18.dsc",
+      "person": "L0.M38_Heavy_Dragon_Small",
+      "numeric_fields": [
+        "1",
+        "10",
+        "20"
+      ]
+    },
+    {
+      "file": "cz_18.dsc",
+      "person": "L0.M39_Dragon_Small_Red",
+      "numeric_fields": [
+        "1",
+        "50",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_18.dsc",
+      "person": "L0.P636_Headcutter1",
+      "numeric_fields": [
+        "0",
+        "50",
+        "0"
+      ]
+    },
+    {
+      "file": "cz_18.dsc",
+      "person": "L0.P728_bandit4",
+      "numeric_fields": [
+        "0",
+        "50",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_18.dsc",
+      "person": "L0.P645_hunter1",
+      "numeric_fields": [
+        "0",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_18.dsc",
+      "person": "L0.P721_citizen12",
+      "numeric_fields": [
+        "1",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_18.dsc",
+      "person": "L0.P767_citizen21",
+      "numeric_fields": [
+        "2",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_19.dsc",
+      "person": "L0.M17_Griffon",
+      "numeric_fields": [
+        "2",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_19.dsc",
+      "person": "L0.M41_Dbl_Ice_Giant",
+      "numeric_fields": [
+        "1",
+        "80",
+        "30"
+      ]
+    },
+    {
+      "file": "cz_19.dsc",
+      "person": "L0.M63_Sectoid",
+      "numeric_fields": [
+        "1",
+        "20",
+        "70"
+      ]
+    },
+    {
+      "file": "cz_19.dsc",
+      "person": "L0.P732_bandit5",
+      "numeric_fields": [
+        "0",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_19.dsc",
+      "person": "L0.P657_travelman1",
+      "numeric_fields": [
+        "0",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_19.dsc",
+      "person": "L0.P714_citizen9",
+      "numeric_fields": [
+        "1",
+        "50",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_19.dsc",
+      "person": "L0.P721_citizen12",
+      "numeric_fields": [
+        "1",
+        "50",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_19.dsc",
+      "person": "L0.P768_citizen22",
+      "numeric_fields": [
+        "2",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_2.dsc",
+      "person": "L0.M2_Buka",
+      "numeric_fields": [
+        "1",
+        "40",
+        "0"
+      ]
+    },
+    {
+      "file": "cz_2.dsc",
+      "person": "L0.M3_Baga",
+      "numeric_fields": [
+        "1",
+        "0",
+        "40"
+      ]
+    },
+    {
+      "file": "cz_2.dsc",
+      "person": "L0.M10_Violia",
+      "numeric_fields": [
+        "1",
+        "40",
+        "20"
+      ]
+    },
+    {
+      "file": "cz_2.dsc",
+      "person": "L0.M5_Aspid",
+      "numeric_fields": [
+        "1",
+        "20",
+        "40"
+      ]
+    },
+    {
+      "file": "cz_2.dsc",
+      "person": "L0.P755_killer1",
+      "numeric_fields": [
+        "0",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_2.dsc",
+      "person": "L0.P656_travelwoman1",
+      "numeric_fields": [
+        "0",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_2.dsc",
+      "person": "L0.P767_citizen21",
+      "numeric_fields": [
+        "2",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_2.dsc",
+      "person": "L0.P711_citizen8",
+      "numeric_fields": [
+        "3",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_2.dsc",
+      "person": "L0.P742_soldier4",
+      "numeric_fields": [
+        "1",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_20.dsc",
+      "person": "L0.M13_Guard",
+      "numeric_fields": [
+        "1",
+        "70",
+        "30"
+      ]
+    },
+    {
+      "file": "cz_20.dsc",
+      "person": "L0.M26_Nav_Guard",
+      "numeric_fields": [
+        "1",
+        "30",
+        "70"
+      ]
+    },
+    {
+      "file": "cz_20.dsc",
+      "person": "L0.M38_Heavy_Dragon_Small",
+      "numeric_fields": [
+        "0",
+        "20",
+        "60"
+      ]
+    },
+    {
+      "file": "cz_20.dsc",
+      "person": "L0.M63_Sectoid",
+      "numeric_fields": [
+        "0",
+        "80",
+        "40"
+      ]
+    },
+    {
+      "file": "cz_20.dsc",
+      "person": "L0.P647_hunter2",
+      "numeric_fields": [
+        "0",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_20.dsc",
+      "person": "L0.P767_citizen21",
+      "numeric_fields": [
+        "1",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_21.dsc",
+      "person": "L0.M63_Sectoid",
+      "numeric_fields": [
+        "1",
+        "20",
+        "25"
+      ]
+    },
+    {
+      "file": "cz_21.dsc",
+      "person": "L0.M13_Guard",
+      "numeric_fields": [
+        "1",
+        "60",
+        "25"
+      ]
+    },
+    {
+      "file": "cz_21.dsc",
+      "person": "L0.M26_Nav_Guard",
+      "numeric_fields": [
+        "1",
+        "20",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_21.dsc",
+      "person": "L0.M17_Griffon",
+      "numeric_fields": [
+        "0",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_21.dsc",
+      "person": "L0.P657_travelman1",
+      "numeric_fields": [
+        "0",
+        "50",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_21.dsc",
+      "person": "L0.P654_spelltraider1",
+      "numeric_fields": [
+        "1",
+        "50",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_21.dsc",
+      "person": "L0.P715_kingguard1",
+      "numeric_fields": [
+        "1",
+        "50",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_21.dsc",
+      "person": "L0.P785_witch3",
+      "numeric_fields": [
+        "0",
+        "50",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_22.dsc",
+      "person": "L0.M9_Chud",
+      "numeric_fields": [
+        "1",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_22.dsc",
+      "person": "L0.P713_bandit3",
+      "numeric_fields": [
+        "0",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_22.dsc",
+      "person": "L0.P648_monk1",
+      "numeric_fields": [
+        "0",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_3.dsc",
+      "person": "L0.M6_Nawia",
+      "numeric_fields": [
+        "1",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_3.dsc",
+      "person": "L0.M7_Umran",
+      "numeric_fields": [
+        "0",
+        "80",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_3.dsc",
+      "person": "L0.M61_Died_Rising",
+      "numeric_fields": [
+        "0",
+        "20",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_3.dsc",
+      "person": "L0.P648_monk1",
+      "numeric_fields": [
+        "1",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_3.dsc",
+      "person": "L0.P767_citizen21",
+      "numeric_fields": [
+        "2",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_3.dsc",
+      "person": "L0.P768_citizen22",
+      "numeric_fields": [
+        "3",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_3.dsc",
+      "person": "L0.P742_soldier4",
+      "numeric_fields": [
+        "0",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_4.dsc",
+      "person": "L0.M2_Buka",
+      "numeric_fields": [
+        "1",
+        "10",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_4.dsc",
+      "person": "L0.M3_Baga",
+      "numeric_fields": [
+        "1",
+        "50",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_4.dsc",
+      "person": "L0.M5_Aspid",
+      "numeric_fields": [
+        "1",
+        "40",
+        "0"
+      ]
+    },
+    {
+      "file": "cz_4.dsc",
+      "person": "L0.M42_Maggot",
+      "numeric_fields": [
+        "2",
+        "90",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_4.dsc",
+      "person": "L0.M43_Blood_Maggot",
+      "numeric_fields": [
+        "2",
+        "10",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_4.dsc",
+      "person": "L0.P635_FreeBandit1",
+      "numeric_fields": [
+        "0",
+        "70",
+        "20"
+      ]
+    },
+    {
+      "file": "cz_4.dsc",
+      "person": "L0.P713_bandit3",
+      "numeric_fields": [
+        "0",
+        "30",
+        "80"
+      ]
+    },
+    {
+      "file": "cz_4.dsc",
+      "person": "L0.P735_weapontraider3",
+      "numeric_fields": [
+        "0",
+        "34",
+        "34"
+      ]
+    },
+    {
+      "file": "cz_4.dsc",
+      "person": "L0.P718_citizen10",
+      "numeric_fields": [
+        "0",
+        "66",
+        "66"
+      ]
+    },
+    {
+      "file": "cz_4.dsc",
+      "person": "L0.P711_citizen8",
+      "numeric_fields": [
+        "1",
+        "100",
+        "0"
+      ]
+    },
+    {
+      "file": "cz_4.dsc",
+      "person": "L0.P768_citizen22",
+      "numeric_fields": [
+        "1",
+        "0",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_4.dsc",
+      "person": "L0.P768_citizen22",
+      "numeric_fields": [
+        "2",
+        "50",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_4.dsc",
+      "person": "L0.P778_sister2",
+      "numeric_fields": [
+        "2",
+        "50",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_5.dsc",
+      "person": "L0.M8_Shishkun",
+      "numeric_fields": [
+        "1",
+        "10",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_5.dsc",
+      "person": "L0.M20_Alive_Tree",
+      "numeric_fields": [
+        "1",
+        "40",
+        "30"
+      ]
+    },
+    {
+      "file": "cz_5.dsc",
+      "person": "L0.M21_Alive_Bush",
+      "numeric_fields": [
+        "1",
+        "20",
+        "20"
+      ]
+    },
+    {
+      "file": "cz_5.dsc",
+      "person": "L0.P756_killer2",
+      "numeric_fields": [
+        "0",
+        "60",
+        "30"
+      ]
+    },
+    {
+      "file": "cz_5.dsc",
+      "person": "L0.P783_bandit8",
+      "numeric_fields": [
+        "0",
+        "40",
+        "70"
+      ]
+    },
+    {
+      "file": "cz_5.dsc",
+      "person": "L0.P657_travelman1",
+      "numeric_fields": [
+        "1",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_5.dsc",
+      "person": "L0.P785_witch3",
+      "numeric_fields": [
+        "0",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_6.dsc",
+      "person": "L0.M9_Chud",
+      "numeric_fields": [
+        "1",
+        "40",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_6.dsc",
+      "person": "L0.M27_Giant_Triton",
+      "numeric_fields": [
+        "1",
+        "40",
+        "0"
+      ]
+    },
+    {
+      "file": "cz_6.dsc",
+      "person": "L0.M28_Giant_Triton_Green",
+      "numeric_fields": [
+        "1",
+        "20",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_6.dsc",
+      "person": "L0.P635_FreeBandit1",
+      "numeric_fields": [
+        "0",
+        "100",
+        "0"
+      ]
+    },
+    {
+      "file": "cz_6.dsc",
+      "person": "L0.P713_bandit3",
+      "numeric_fields": [
+        "0",
+        "0",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_6.dsc",
+      "person": "L0.P654_spelltraider1",
+      "numeric_fields": [
+        "1",
+        "34",
+        "34"
+      ]
+    },
+    {
+      "file": "cz_6.dsc",
+      "person": "L0.P715_kingguard1",
+      "numeric_fields": [
+        "1",
+        "66",
+        "66"
+      ]
+    },
+    {
+      "file": "cz_6.dsc",
+      "person": "L0.P7_Kolbasens_Rodstvennik1",
+      "numeric_fields": [
+        "0",
+        "0",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_6.dsc",
+      "person": "L0.P786_lekar4",
+      "numeric_fields": [
+        "0",
+        "100",
+        "0"
+      ]
+    },
+    {
+      "file": "cz_7.dsc",
+      "person": "L0.M29_Ruirri",
+      "numeric_fields": [
+        "1",
+        "100",
+        "0"
+      ]
+    },
+    {
+      "file": "cz_7.dsc",
+      "person": "L0.M30_Rare_Ruirri",
+      "numeric_fields": [
+        "1",
+        "0",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_7.dsc",
+      "person": "L0.M45_Stone_Zaur",
+      "numeric_fields": [
+        "0",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_7.dsc",
+      "person": "L0.P647_hunter2",
+      "numeric_fields": [
+        "1",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_7.dsc",
+      "person": "L0.P767_citizen21",
+      "numeric_fields": [
+        "3",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_7.dsc",
+      "person": "L0.P657_travelman1",
+      "numeric_fields": [
+        "2",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_7.dsc",
+      "person": "L0.P786_lekar4",
+      "numeric_fields": [
+        "0",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_8.dsc",
+      "person": "L0.M8_Shishkun",
+      "numeric_fields": [
+        "1",
+        "30",
+        "70"
+      ]
+    },
+    {
+      "file": "cz_8.dsc",
+      "person": "L0.M11_Wolkodlak",
+      "numeric_fields": [
+        "1",
+        "70",
+        "30"
+      ]
+    },
+    {
+      "file": "cz_8.dsc",
+      "person": "L0.M9_Chud",
+      "numeric_fields": [
+        "0",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_8.dsc",
+      "person": "L0.P648_monk1",
+      "numeric_fields": [
+        "0",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_8.dsc",
+      "person": "L0.P657_travelman1",
+      "numeric_fields": [
+        "1",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_8.dsc",
+      "person": "L0.P785_witch3",
+      "numeric_fields": [
+        "2",
+        "70",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_8.dsc",
+      "person": "L0.P786_lekar4",
+      "numeric_fields": [
+        "2",
+        "30",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_9.dsc",
+      "person": "L0.M12_Golden Bull",
+      "numeric_fields": [
+        "1",
+        "50",
+        "80"
+      ]
+    },
+    {
+      "file": "cz_9.dsc",
+      "person": "L0.M36_Dragon_Fly_Small",
+      "numeric_fields": [
+        "1",
+        "50",
+        "20"
+      ]
+    },
+    {
+      "file": "cz_9.dsc",
+      "person": "L0.M45_Stone_Zaur",
+      "numeric_fields": [
+        "0",
+        "100",
+        "0"
+      ]
+    },
+    {
+      "file": "cz_9.dsc",
+      "person": "L0.M46_Cursed_Stone_Zaur",
+      "numeric_fields": [
+        "0",
+        "0",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_9.dsc",
+      "person": "L0.P786_lekar4",
+      "numeric_fields": [
+        "0",
+        "100",
+        "100"
+      ]
+    },
+    {
+      "file": "cz_9.dsc",
+      "person": "L0.P735_weapontraider3",
+      "numeric_fields": [
+        "2",
+        "34",
+        "34"
+      ]
+    },
+    {
+      "file": "cz_9.dsc",
+      "person": "L0.P718_citizen10",
+      "numeric_fields": [
+        "2",
+        "66",
+        "66"
+      ]
+    },
+    {
+      "file": "cz_9.dsc",
+      "person": "L0.P570_Marvia_civil2",
+      "numeric_fields": [
+        "1",
+        "50",
+        "50"
+      ]
+    },
+    {
+      "file": "cz_9.dsc",
+      "person": "L0.P677_citizen3",
+      "numeric_fields": [
+        "1",
+        "50",
+        "50"
+      ]
+    }
+  ],
+  "location_descriptor_files": 3,
+  "location_descriptors": [
+    {
+      "file": "loc1.dsc",
+      "color": [
+        255,
+        0,
+        0
+      ],
+      "sub_location": "loc1_sl1"
+    },
+    {
+      "file": "loc1.dsc",
+      "color": [
+        0,
+        255,
+        0
+      ],
+      "sub_location": "loc1_sl2"
+    },
+    {
+      "file": "loc1.dsc",
+      "color": [
+        0,
+        0,
+        255
+      ],
+      "sub_location": "loc1_sl3"
+    },
+    {
+      "file": "loc2.dsc",
+      "color": [
+        255,
+        0,
+        0
+      ],
+      "sub_location": "loc2_sl1"
+    },
+    {
+      "file": "loc2.dsc",
+      "color": [
+        0,
+        255,
+        0
+      ],
+      "sub_location": "loc2_sl2"
+    },
+    {
+      "file": "loc2.dsc",
+      "color": [
+        0,
+        0,
+        255
+      ],
+      "sub_location": "loc2_sl3"
+    },
+    {
+      "file": "loc3.dsc",
+      "color": [
+        255,
+        0,
+        0
+      ],
+      "sub_location": "loc3_sl1"
+    },
+    {
+      "file": "loc3.dsc",
+      "color": [
+        0,
+        255,
+        0
+      ],
+      "sub_location": "loc3_sl2"
+    },
+    {
+      "file": "loc3.dsc",
+      "color": [
+        0,
+        0,
+        255
+      ],
+      "sub_location": "loc3_sl3"
+    }
+  ],
+  "file_scope": "czdescriptions/*.dsc only; locdescriptions/*.dsc are recorded separately",
+  "commented_person_rows_retained": [
+    {
+      "file": "cz_17.dsc",
+      "raw": "// person: \"L0.A38_Sawhorse1\" 1",
+      "reason": "commented source row; excluded from active encounter counts"
+    }
+  ],
+  "person_row_numeric_anomalies": [
+    {
+      "file": "cz_17.dsc",
+      "person": "L0.A38_Sawhorse1",
+      "numeric_fields": [
+        "1"
+      ],
+      "active": false,
+      "reason": "commented source row"
+    }
+  ],
+  "location_descriptor_validation": {
+    "references": 9,
+    "level_directory_exact_matches": 0,
+    "semantics": "loc*_sl* action/sub-location identifiers; not expected to equal level directory names",
+    "catalog_validation": "not applicable without location-action catalog"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "checks": {
+    "hash_current": true,
+    "hash_inventory": true,
+    "image_base": true,
+    "bounded_range": true,
+    "slot_va": true,
+    "slot_raw": true,
+    "slot_target": true,
+    "target_exec": true,
+    "writer": true,
+    "vptr": true,
+    "two_pushes": true,
+    "target_final_ret": true,
+    "artifacts": true,
+    "open": true,
+    "contradicted": true
+  },
+  "status": "passed",
+  "scope": "current G: Server.dll; unified target through 0x1402E700"
+}

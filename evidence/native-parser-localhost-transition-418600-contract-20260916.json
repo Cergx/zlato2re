@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded exact localhost transition body",
+  "provenance":["evidence/native-parser-localhost-transition-418600-disassembly-20260916.txt","evidence/native-parser-localhost-transition-418600-tail-20260916.txt","evidence/native-parser-localhost-transition-418600-allocation-tail-20260916.txt","evidence/native-parser-method-4111d4-contract-20260916.json"],
+  "classification":{
+    "PROVEN":["0x00418600 calls 0x00414EC8 and, when its result is not 2, sends event 0x12A through [0x0046C368] vtable +0x30, then calls [0x0046D858] vtable +0x10 and +0x14.","It branches on parser this+0x212C. If nonzero, it calls 0x0041856C(this, 0x00482370, 1), increments this+0x2138, and skips the random/allocator branch.","If this+0x212C is zero, it derives a count from [0x00469BC0]+0x8C, allocates count*0x6688 bytes through 0x00402FDC, stores the result in this+0x2130, and initializes repeated per-entry blocks with stream metadata: +0x2418=1, +0x2419=0, +0x241C=0x2000, +0x2420=0, +0x2424=0, plus analogous blocks at +0x4658 and +0x6668.","After allocation it clears count*0x6688 bytes and begins deriving/storing dimensions from [0x00469BC0]+0x8C into this+0x9178."],
+    "INFERRED":["0x00418600 is a local/server transition initializer that creates a per-level/per-connection array of 0x6688-byte entries.","this+0x2130 is likely the active entry-array pointer and this+0x2138 is a transition/progress counter."],
+    "OPEN":["Remaining body after 0x00418820 and exact meaning of event 0x12A/0x482370.","Whether the allocated entries are map levels, server slots, or connection buffers.","How this allocation connects to Client.dll/Server.dll runtime state."],
+    "CONTRADICTED":["The hypothesis that the \"localhost\" path only toggles a small flag without allocating or initializing parser-owned state."]
+  },
+  "decision":"Promote 0x00418600 as a proven substantial localhost transition initializer with parser-owned allocation and repeated stream-entry initialization.",
+  "next_preferred_step":"Continue from 0x00418820 only far enough to identify the first consumer/registration of this+0x2130, avoiding a broad function sweep."
+}

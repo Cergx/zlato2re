@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded origin of state-two preparation arg5",
+  "provenance":["evidence/native-parser-state2-producer-416eb0-20260916.txt","evidence/native-save-slot-value-resolver-402b94.json","evidence/native-parser-state2-call-arguments-contract-20260916.json"],
+  "classification":{
+    "PROVEN":["Local [EBP-0x20] is assigned at 0x00416F76 from EAX returned by 0x00402B94.","The 0x00402B94 call at 0x00416F71 uses ECX=0x0046C900, so [EBP-0x20] equals resolver(0x0046C900).","The resolver contract is ECX state object, no explicit stack argument; it returns the state value in EAX and clears its dirty bit.","The returned [EBP-0x20] value is later compared with entry+0x2634 and is passed as arg5 to entry+0x2614 initializer at 0x00417262.","No direct load from entry+0x2634 is used to produce [EBP-0x20]; the value comes from the independent global state object 0x0046C900."],
+    "INFERRED":["0x0046C900 is a global state-value object whose resolved value participates in selecting/preparing the active entry.","Arg5 likely carries a resolved save/load or mode-related scalar into entry+0x2614."],
+    "OPEN":["Semantic identity of global 0x0046C900.","Whether the resolver result is integer, parsed numeric, or mode value for this specific path.","Why the resolver result is compared against entry+0x2634 before activation."],
+    "CONTRADICTED":["The hypothesis that arg5 is copied from the candidate entry's +0x2634 field; the producer loads it from resolver 0x00402B94(ECX=0x0046C900)."]
+  },
+  "decision":"Promote arg5 origin to a proven global-state resolver path; keep the global object's semantic label unresolved.",
+  "next_preferred_step":"Resolve global 0x0046C900's initialization/field provenance, not the already-proven 0x00402B94 ABI."
+}

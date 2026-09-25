@@ -1,0 +1,26 @@
+{
+  "artifact":"native-goldenland-plus98-consumer-4032a8",
+  "date":"2026-09-16",
+  "source":"evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+  "source_sha256":"79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+  "related_allocator":"evidence/native-goldenland-allocator-4374f0-contract-20260916.json",
+  "validator":"evidence/native-goldenland-plus98-consumer-4032a8-20260916-validator.py",
+  "validator_sha256":"b90f72f05852a8d1c13cb480f5646425bfcc09c68866a11bfb7912c9ac80bd47",
+  "PROVEN":[
+    "The function has three explicit stack arguments and returns with RET 0xC; arg0 is read from [ESP+0x0C] after the two register saves, arg1 from [ESP+0x10], and arg2 is not read in the body.",
+    "For non-null arg0, it reads value=*arg0, calls global object 0x00454810 vtable slot +0x08 with that value, then writes NULL to *arg0.",
+    "For non-null arg1, it reads value=*arg1, calls the same vtable slot +0x08, then writes NULL to *arg1.",
+    "The plus98 callback calls 0x004032A8 with arg0=0, arg1=&local_array, and arg2=count; therefore the allocated node+0x04 output array is released through global 0x00454810 vtable slot +0x08 and the local pointer is cleared.",
+    "The count argument is not used by 0x004032A8; ownership is expressed by pointer-to-pointer cleanup, not by count-based iteration."
+  ],
+  "INFERRED":[
+    "Global object 0x00454810 vtable slot +0x08 is the matching release/free operation for buffers returned by slot +0x04.",
+    "The two pointer-to-pointer arguments allow the same cleanup helper to release up to two independent allocations; plus98 uses only the second slot in this callsite."
+  ],
+  "OPEN":[
+    "Exact backend semantics of vtable slot +0x08 beyond the ownership contract.",
+    "Meaning of callback entry field +0x548 and runtime input state."
+  ],
+  "CONTRADICTED":[],
+  "result":"plus98_output_array_ownership_and_release_contract_resolved"
+}

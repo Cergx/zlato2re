@@ -1,0 +1,50 @@
+{
+  "artifact": "native-server-14007fb0-boundary-contract",
+  "date": "2026-09-16",
+  "binary": "E:\\Games\\zlato2\\Server.dll",
+  "binary_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+  "source": "evidence/native-server-full-disassembly-20260916.txt",
+  "source_sha256": "407dcf3bbb495d0df70c22fdfe4303e26f4c6f84b2cbb681166d71f1515e4669",
+  "validator": "evidence/native-server-14007fb0-boundary-contract-20260916-validator.py",
+  "validator_sha256": "02ebcb115962c729063946e1fa7fa72daee87c4d1f6fb9fd52d35305b5eca072",
+  "scope": "0x14007DE4 constructor, 0x1400C304 -> 0x14007E20 lifecycle preparation, 0x1400DE2C cleanup, and 0x14007FB0 receiver provenance",
+  "contract": {
+    "entry": "0x14007FB0",
+    "receiver": "ECX is the outer context object; context+0x48 and context+0x4C are direct fields",
+    "arguments": ["float input at [EBP+0x08]", "selector at [EBP+0x0C]"],
+    "fast_path": "if context+0x48 is null or context+0x18 is null, returns the input float widened to x87 ST(0)",
+    "active_path": "uses context+0x48 as count and context+0x4C as bitmap pointer, then scans bitmap-gated table entries",
+    "return": "x87 ST(0), retl $8"
+  },
+  "PROVEN": [
+    "0x14007FB0 reads the input float from [EBP+0x08] and saves it as an 80-bit/x87-compatible value.",
+    "The second stack argument is read at [EBP+0x0C] for selector comparisons.",
+    "At 0x14007FE6 EAX receives [outer context+0x48] and is saved separately at [EBP-0x20].",
+    "At 0x14007FF9 EAX is overwritten with outer ECX, and 0x14007FFB reads [outer context+0x18]; the fast-path test is therefore outer context+0x18, not descriptor+0x18.",
+    "The active path at 0x14008058 reads [outer context+0x48] as the loop bound and at 0x14008063 reads [outer context+0x4C] as bitmap pointer.",
+    "The 0x1400D7E4 constructor writes outer context+0x48 = 0 and outer context+0x4C = 0 through ECX directly.",
+    "The same constructor writes outer context+0x18 = 1 through ECX directly; stores through EAX = ECX+0x16C are nested-object initialization and are not attributed to the outer fields.",
+    "The 0x1400DE2C cleanup frees outer context+0x44 when non-null, frees outer context+0x4C when non-null, then zeros outer context+0x4C and outer context+0x48; it does not free outer context+0x48.",
+    "The 0x1400C304 lifecycle path calls 0x14007E20 on the same outer receiver before 0x14007FB0.",
+    "0x14007E20 copies 0x47 dwords from the provider result into outer context+0x50, then invokes outer-vtable slots +0x0C and +0x10 with the outer receiver; callback bodies and any direct field stores remain unresolved.",
+    "The call from 0x1400C304 passes selector immediate 0x16 before calling 0x14007FB0.",
+    "The function returns an x87 floating result and consumes two stack arguments with retl $8."
+  ],
+  "INFERRED": [
+    "Outer context+0x48 is a scalar loop bound and context+0x4C is bitmap state; their values are prepared by the 0x14007E20 callback chain, while separately freed outer context+0x44 remains a distinct table/storage pointer.",
+    "0x14007FB0 is a context-backed table/bitmap lookup or aggregation routine whose output is later rounded by 0x1400619C.",
+    "The selector argument likely selects a metric/channel, but its semantic identity is not established."
+  ],
+  "OPEN": [
+    "Which 0x14007E20 virtual callback installs or updates outer context+0x48 and context+0x4C.",
+    "Exact table element layout and aggregation rule on the active path.",
+    "Meaning of outer context+0x18 and selector 0x16.",
+    "Meaning of the returned float for gameplay state."
+  ],
+  "CONTRADICTED": [
+    "The descriptor reinterpretation of context+0x48 and descriptor+0x18 is contradicted by 0x14007FF9-0x14007FFB, which explicitly restores outer ECX before reading +0x18, and by direct outer +0x48/+0x4C reads in the active path.",
+    "The unfiltered attribution that nested EAX=ECX+0x16C stores described the 0x14007FB0 receiver is contradicted by explicit base-register provenance.",
+    "The hypothesis that 0x14007FB0 is a simple arithmetic helper is contradicted by its context checks, bitmap access, and table iteration."
+  ],
+  "result": "14007fb0_direct_outer_field_contract_restored"
+}

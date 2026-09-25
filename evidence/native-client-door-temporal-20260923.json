@@ -1,0 +1,65 @@
+{
+  "date": "20260923",
+  "status": "temporal_observation",
+  "same_pid": true,
+  "pid": 36144,
+  "process": "E:/Games/zlato22/GoldenLand.exe",
+  "client": {
+    "module": "Client.dll",
+    "base": "0x12000000",
+    "rva": "0x2e1fc",
+    "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+  },
+  "raw_capture": "artifact://10264",
+  "operator_window": "user reported close, wait, open during this one-PID capture; exact action timestamps and visual polarity unavailable",
+  "polarity": "unknown",
+  "candidates": [
+    {
+      "derived_drawable": "0x13b73c70",
+      "embedded_record": "0x13b7402c",
+      "initial_time": 1790177613.2955177,
+      "transitions": [
+        {
+          "time": 1790177628.1131966,
+          "relative_seconds": 14.8176789,
+          "field_3bc": "0x0 -> 0x1",
+          "field_3d0": "0x0 -> animation/value sequence"
+        },
+        {
+          "time": 1790177636.963,
+          "relative_seconds": 23.6674823,
+          "field_3bc": "0x1 -> 0x0",
+          "field_3d0": "animation/value sequence -> 0x0"
+        }
+      ],
+      "field_3c8": "0x14 -> 0x13 observed during the same sequence",
+      "field_3cc": "0x1",
+      "interpretation": "activation/animation sequence temporally overlaps the reported door interaction window; close/open polarity and resource identity unknown"
+    },
+    {
+      "derived_drawable": "0x13b74068",
+      "embedded_record": "0x13b74424",
+      "initial_time": 1790177613.2958856,
+      "relative_seconds_to_last_sample": 24.9674109,
+      "field_3bc": "0x0",
+      "field_3c8": "0x16",
+      "field_3cc": "0x1",
+      "field_3d0": "0x0",
+      "interpretation": "no discrete transition observed"
+    }
+  ],
+  "claims": {
+    "proven": [
+      "Candidate 0x13b73c70 changed 0->1 and later 1->0 in field_3BC within one PID.",
+      "Candidate 0x13b73c70 showed field_3C8 0x14->0x13 during that sequence.",
+      "Candidate 0x13b74068 remained unchanged in the observed fields.",
+      "The breakpoint byte was restored successfully."
+    ],
+    "not_proven": [
+      "Which transition corresponds to closing versus opening.",
+      "That either candidate is the visible door.",
+      "Door resource identity or index."
+    ]
+  },
+  "next_experiment": "If polarity is required, repeat with an externally recorded timestamp or visible frame immediately before and after exactly one door action; do not infer polarity from field_3BC alone."
+}

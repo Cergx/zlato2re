@@ -1,0 +1,13 @@
+{
+  "schema":"zlato2re.native-client-window-registration.v2",
+  "binary":"E:\\Games\\zlato22\\Client.dll",
+  "setup_range":"0x120261e8..0x1202631e",
+  "wndclassex_base":"frame+0x4778",
+  "fields":{"+0x00":"cbSize = 0x30","+0x04":"style = 0x08 or 0x0b depending on flag at frame+0x46b0","+0x08":"lpfnWndProc = 0x120c99d8","+0x24":"lpszMenuName (not resolved)","+0x28":"lpszClassName = frame+0x47a0"},
+  "class_name_source":"0x121243d4 copied into frame buffer at frame+0x46c8, then referenced through frame+0x47a0",
+  "RegisterClassExA":{"iat":"0x120f527c","callsite":"0x1202631e"},
+  "CreateWindowExA":{"iat":"0x120f5280","callsites":["0x12026379","0x120263ee"]},
+  "window_handle":"stored at frame+0x4774",
+  "wndproc":"0x120c99d8",
+  "runtime_status":"static only"
+}

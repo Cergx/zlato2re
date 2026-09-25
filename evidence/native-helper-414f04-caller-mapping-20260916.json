@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded direct caller argument mapping",
+  "provenance":["evidence/native-helper-414f04-direct-callers-20260916.json","evidence/native-helper-414f04-caller-415d7e-20260916.txt","evidence/native-helper-4156-receiver-provenance-20260916.json"],
+  "classification":{
+    "PROVEN":["Boundary-aware objdump found one decoded direct call to 0x00414F04 at 0x00415D7E.","Immediately before the call, 0x00415D77 computes EAX=ESP, then pushes EAX and EBP; ECX is set to ESI.","The call therefore receives a caller-owned stack-local object pointer as its first explicit argument, with EBP as the next explicit argument.","The callee's entry rule EBX=[first_argument+0x2658] therefore maps this path to the caller's stack-local object plus offset 0x2658, not directly to primary+0x11C.","The same caller initializes a stream-like object at caller ESP+0x2000: +0x2001=0, +0x2004=0x2000, +0x2008=0, +0x200C=0, then calls 0x00413428 with size 0x2000."],
+    "INFERRED":["0x00414F04 is a generic serializer/record builder operating on a large caller stack frame, likely for a temporary native record.","The stack-local stream at +0x2000 and the serializer receiver at +0x2658 are fields within the same caller-owned staging object."],
+    "OPEN":["Whether the staging object is later copied into a level-loader object or is unrelated to primary+0x11C.","Meaning of EBP second argument and ESI this/context argument.","Direct caller chain of 0x00415D7E."],
+    "CONTRADICTED":["The hypothesis that this 0x00414F04 path directly populates primary+0x11C."]
+  },
+  "decision":"Exclude 0x00415D7E/0x00414F04 from direct primary+0x11C producer candidates; retain as a proven stack-local staging serializer.",
+  "next_preferred_step":"Trace the post-serializer consumer at 0x00418D34 or the caller's transfer from the staging object into persistent level state."
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "status": "STATIC_CALLBACK_BOUNDARIES_RECOVERED",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "callbacks": [
+    {"offset":"0x04","entry":"0x120c9cc0","size":1037,"end_exclusive":"0x120ca0cd"},
+    {"offset":"0x08","entry":"0x120ca0d0","size":318,"end_exclusive":"0x120ca20e"},
+    {"offset":"0x0c","entry":"0x120ca210","size":1298,"end_exclusive":"0x120ca722"},
+    {"offset":"0x10","entry":"0x120ca75c","size":302,"end_exclusive":"0x120ca88a"},
+    {"offset":"0x14","entry":"0x120cbd3c","size":22,"end_exclusive":"0x120cbd52"},
+    {"offset":"0x30","entry":"0x120cbd54","size":12,"end_exclusive":"0x120cbd60"},
+    {"offset":"0x34","entry":"0x120ca724","size":55,"end_exclusive":"0x120ca75b"},
+    {"offset":"0x38","entry":"0x120cbd18","size":33,"end_exclusive":"0x120cbd39"},
+    {"offset":"0x3c","entry":"0x120cbcf4","size":33,"end_exclusive":"0x120cbd15"},
+    {"offset":"0x40","entry":"0x120cbcc8","size":41,"end_exclusive":"0x120cbcf1"},
+    {"offset":"0x44","entry":"0x120cbf8c","size":366,"end_exclusive":"0x120cc0fa"},
+    {"offset":"0x48","entry":"0x120cc188","size":215,"end_exclusive":"0x120cc25f"},
+    {"offset":"0x4c","entry":"0x120cbcbc","size":12,"end_exclusive":"0x120cbcc8"},
+    {"offset":"0x50","entry":"0x120c9c14","size":171,"end_exclusive":"0x120c9cbf"},
+    {"offset":"0x54","entry":"0x12098fec","size":24,"end_exclusive":"0x12099004"}
+  ],
+  "directdraw_chain": "callback +0x04 body calls 0x12026194 and 0x12025634; these route through 0x12021db4, which invokes the DirectDraw setup routines 0x12024a60 and 0x12023ff4",
+  "interpretation": "Boundaries were recovered with af/afij at every populated callback address. DirectDraw setup is statically connected to callback +0x04 through concrete calls. Flip/Blt/present remains a separate unresolved call-site question."
+}

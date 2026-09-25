@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded adjacent parser-object initializer inspection",
+  "provenance":["evidence/native-level-stream-parser-boundary-20260916.txt","evidence/native-level-stream-parser-boundary-contract-20260916.json"],
+  "classification":{
+    "PROVEN":["Routine beginning 0x0040F1A8 receives ECX and writes parser-object state fields +0x2134=1, +0x2138=0, +0x213C=0, +0x2140=0, +0x235C=0, +0x2248=0, +0x1965B4=0, +0x2364=0, +0x2368=0, +0x2358=2, +0x63D0=0, +0x63E0=-1.","The routine ends at 0x0040F237; the next routine 0x0040F238 immediately consumes the same object family through ECX->EDI and EDI+0x11C.","This initializer does not write +0x2120/+0x2124/+0x2128 in the inspected body."],
+    "INFERRED":["0x0040F1A8 is a same-class reset/initializer adjacent to the parser routine and likely establishes non-stream state before parsing."],
+    "OPEN":["Whether 0x0040F1A8 is invoked on the exact object later entering 0x0040F238.","Which constructor or helper initializes the stream metadata +0x2120/+0x2124/+0x2128 for that object."],
+    "CONTRADICTED":["The hypothesis that the adjacent initializer alone establishes all parser stream fields."]
+  },
+  "decision":"Promote 0x0040F1A8 as the highest-priority same-class state initializer candidate, but keep stream metadata initialization separate and OPEN.",
+  "next_preferred_step":"Find boundary-aware callers of 0x0040F1A8 and compare their ECX receiver with the object entering 0x0040F238."
+}

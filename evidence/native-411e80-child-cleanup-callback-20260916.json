@@ -1,0 +1,27 @@
+{
+  "artifact": "native-411e80-child-cleanup-callback",
+  "date": "2026-09-16",
+  "source": "evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+  "source_sha256": "79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+  "validator": "evidence/native-411e80-child-cleanup-callback-20260916-validator.py",
+  "validator_sha256": "1128d885264ae690d9ef0b30dc192d59f49af3ff942de6799ce9df221c1e7e06",
+  "scope": "0x004376DB callback dispatch and 0x00411E80 callback in 0x0042EE0C destructor",
+  "PROVEN": [
+    "0x004376DB receives base pointer at +0x08, element stride at +0x0C, count at +0x10, and callback at +0x14; it walks count elements backward by stride and invokes callback with each element address in ECX.",
+    "0x0042EE0C invokes 0x004376DB twice with callback 0x00411E80, stride 0x108, count 0x80, and bases object+0x4B408 and object+0x43008.",
+    "0x00411E80 preserves the element pointer, calls 0x00411E78, and returns RETL 0x4.",
+    "0x00411E78 overwrites the element's first dword with 0x004813C8; this is the callback's direct per-element mutation.",
+    "After the callback call from 0x004376DB, callback stack slot +0x08 maps to the helper's original base-pointer argument because the helper passes no separate callback flag. 0x00411E80 tests that dword's low bit and only then calls 0x00402FAC on the element pointer.",
+    "The owner destructor separately calls 0x00402FAC on the whole context object with explicit flag 1, so owner release does not depend on the child callback's conditional path."
+  ],
+  "INFERRED": [
+    "For normally aligned child-region bases, the callback's low-bit test is expected to skip per-element deallocation and perform marker/state reset only; the static slice does not prove runtime alignment for every invocation.",
+    "0x00411E78 is a child element cleanup prologue that restores a shared marker/state value before owner storage release; vtable semantics are not established."
+  ],
+  "OPEN": [
+    "Exact class or descriptor identity represented by marker 0x004813C8.",
+    "Whether any caller intentionally supplies an odd base pointer to activate the callback's conditional element release."
+  ],
+  "CONTRADICTED": [],
+  "result": "411e80_callback_resets_child_elements_and_42ee0c_releases_owner_proven"
+}

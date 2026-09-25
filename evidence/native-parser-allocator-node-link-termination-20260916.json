@@ -1,0 +1,33 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded BD4D node-link termination recovery",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74546-74559",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74560-74624",
+    "evidence/native-parser-allocator-bd4d-node-cursor-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "After the circular scan of the current node is exhausted, 0x0043BE09 loads the next node pointer from [ESI].",
+      "The new node pointer is compared with global 0x0044AE50 at 0x0043BE0B.",
+      "If the linked node differs from 0x0044AE50, control jumps to 0x0043BD5B and restarts the node scan using that node's state.",
+      "If the linked node equals 0x0044AE50, control goes to 0x0043BE28 instead of scanning the node again; this is the node-link termination condition for the circular node list.",
+      "The 0x0043BE28 path searches a separate descriptor/table structure rooted at 0x00448E30, checks descriptor fields at +0x10 and +0x0C, and eventually derives a backing address before the later allocation/copy path."
+    ],
+    "INFERRED":[
+      "0x0044AE50 acts as the traversal sentinel: reaching it again means all allocator nodes in the circular list have been visited.",
+      "The 0x0043BE28 structure is a secondary allocation source or expansion path, not another ordinary node in the same linked-list scan.",
+      "The node list is circular or at least self-terminating through the cached start node rather than a null link."
+    ],
+    "OPEN":[
+      "Whether 0x0044AE50 is always the original traversal start or can change during a failed search.",
+      "Exact descriptor structure and allocation semantics rooted at 0x00448E30.",
+      "Whether the +0x10/-1 and +0x0C/nonzero checks represent descriptor availability, initialization, or a type filter."
+    ],
+    "CONTRADICTED":[
+      "The claim that node traversal terminates on a null link in this path.",
+      "The claim that reaching the cached node causes an immediate failure return; it dispatches to the separate 0x00448E30 path instead."
+    ]
+  },
+  "decision":"Model BD4D node traversal as a circular walk terminated when the next link returns to global 0x0044AE50; only then enter the separate 0x00448E30 descriptor path."
+}

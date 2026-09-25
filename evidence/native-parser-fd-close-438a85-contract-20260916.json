@@ -1,0 +1,32 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded ABI recovery for 0x00438A85",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:69902-69967",
+    "evidence/native-parser-stream-finalizer-43615c-contract-20260916.json",
+    "evidence/native-lvl-binary-blocks.json:1381-1382"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x00438A85 receives one fd/descriptor index and validates it against 0x47DE20 plus descriptor flag bit 0x01.",
+      "It resolves the descriptor value through 0x0043DA11 and preserves the shared standard-handle cases for fd 1 and fd 2 when both handles compare equal.",
+      "For the normal close path it invokes IAT 0x443074 with the resolved descriptor value, then queries IAT 0x443034 on a zero return.",
+      "It calls 0x0043D997 for descriptor release, clears the descriptor flags byte, and propagates a nonzero close error through 0x0043C2C0 before returning.",
+      "Invalid descriptor paths set CRT-style error 9 and return -1; the stream finalizer uses a negative 0x00438A85 result to force its own status to -1."
+    ],
+    "INFERRED":[
+      "Existing project import evidence identifies IAT 0x443074 as KERNEL32.CloseHandle, so 0x00438A85 is the CRT fd-to-HANDLE close candidate.",
+      "0x00438A85 is the descriptor-close status contributor used by 0x0043615C, but exact ownership and lifecycle semantics remain caller-dependent."
+    ],
+    "OPEN":[
+      "Whether the standard-handle preservation branch intentionally avoids CloseHandle for both fd 1 and fd 2 in all cases.",
+      "Exact error mapping performed by 0x0043C2C0 and 0x0043D997.",
+      "Whether every caller of 0x00438A85 is a true close operation rather than rollback/release cleanup."
+    ],
+    "CONTRADICTED":[
+      "The hypothesis that 0x0043615C ignores the negative status returned by 0x00438A85."
+    ]
+  },
+  "decision":"Promote 0x00438A85 as the fd-close/release candidate with proven status propagation into 0x0043615C; retain exact CloseHandle ownership semantics as OPEN.",
+  "next_preferred_step":"Bounded decode of 0x0043D997 to separate descriptor entry release from OS-handle close and resolve error propagation."
+}

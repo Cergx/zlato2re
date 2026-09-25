@@ -1,0 +1,34 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded ABI recovery for 0x00438676",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:69509-69548",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:71341-71342",
+    "evidence/native-lvl-binary-blocks.json:1370, 1397-1398"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x00438676 receives one stream-object pointer and reads stream fields +0x00, +0x08, +0x0C, and +0x10.",
+      "It enters the output path only when stream flags low bits equal 2 and flag mask 0x108 is present.",
+      "It computes pending byte count as stream+0 minus stream+0x08; when positive, it calls 0x0043848E with (fd=stream+0x10, buffer=stream+0x08, count=pending).",
+      "If bytes written differ from pending count, it sets stream flag 0x20 and returns -1.",
+      "On successful flush, it conditionally clears stream flag bit 0x02 when bit 0x80 is present, then resets stream+0x04 to zero and stream+0x00 to stream+0x08.",
+      "The helper returns zero on the normal path and -1 on short-write failure; 0x00439A2B calls it before its seek operation."
+    ],
+    "INFERRED":[
+      "stream+0x00 is the current write pointer, +0x08 is the buffer base, +0x10 is a descriptor index/handle field, and +0x04 is buffered-state metadata.",
+      "0x00438676 is a buffered stream flush/reset helper, not a position arithmetic routine."
+    ],
+    "OPEN":[
+      "Exact meaning of stream flags 0x02, 0x80, 0x108, and 0x20.",
+      "Whether +0x10 is always a CRT descriptor index or can hold another handle representation.",
+      "Why 0x00439A2B flushes before applying the position operation."
+    ],
+    "CONTRADICTED":[
+      "The hypothesis that 0x00438676 is an unrelated helper or passive descriptor operation.",
+      "The hypothesis that 0x00438676 itself performs the seek; the seek is performed later through 0x0043E1B6."
+    ]
+  },
+  "decision":"Promote 0x00438676 as the buffered stream flush/reset stage preceding 0x0043E1B6 seek; retain exact flag semantics OPEN.",
+  "next_preferred_step":"Trace 0x0043848E's concrete write ABI and verify how its short-write result propagates into stream flag 0x20."
+}

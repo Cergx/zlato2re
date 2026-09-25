@@ -1,0 +1,37 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded census and negative cross-caller result for direct 0x0043971D callers",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:66223-66308",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:70967-71027",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:76984-77093",
+    "evidence/native-parser-43971d-helper-contract-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "The disassembly contains exactly three direct calls to 0x0043971D: 0x00436534, 0x0043968C, and 0x0043D76C.",
+      "0x00436534 is a chunk caller inside the function entered at 0x004364A4: its ESI comes from [ebp+0x14] at 0x4364C8, the descriptor-like object is then used at ESI+0x04, ESI+0x10, and ESI+0x18. It passes fd=[ESI+0x10], destination=EBX, and count=min(local remaining, [ESI+0x18]) when the 0x10C flags are set, otherwise count=min(local remaining, 0x1000).",
+      "After the bulk-copy callee 0x00438750, the same chunk path subtracts the copied chunk EDI from its local remaining counter at 0x436507 and separately subtracts EDI from [ESI+0x04] at 0x43650A, then advances ESI[0] and EBX. This proves a path-specific remaining-count update for [ESI+0x04], but does not prove its text-mode units or that 0x00438750 has the same helper contract.",
+      "0x00436534 then passes the chunk-derived count, destination=EBX, and fd=[ESI+0x10] to 0x0043971D; positive EAX is subtracted from the local remaining counter and added to EBX. Zero and -1 enter separate failure handling.",
+      "0x0043968C is the only direct caller among these three that writes helper EAX into descriptor+0x04 and then performs the helper_return-1 one-byte-consumption update; 0x00436534 independently decrements an already-existing [ESI+0x04] after bulk-copy and does not establish that field from the 0x0043971D return.",
+      "0x0043D76C is a standalone one-byte probe: it passes fd=EBX, destination=&local_byte, and count=1. At 0x43D774, nonzero helper EAX skips the 0x1A comparison; only EAX==0 reaches the comparison at 0x43D778, and a matching 0x1A calls 0x43F30E before later failure handling may occur. It does not pass a descriptor and provides no evidence about +0x04 or +0x18.",
+      "The 0x0043971D helper's universal observed result remains produced-byte count or failure sentinel; this is supported by the chunk progress arithmetic and the one-byte probe, while descriptor-field semantics are caller-specific."
+    ],
+    "INFERRED":[
+      "The 0x00436534 path treats [ESI+0x04] as remaining work after the separate bulk-copy operation, but its relationship to the later 0x0043971D EAX and its text-mode units remain unresolved.",
+      "The 0x0043D76C path likely checks an EOF/control marker, but the higher-level meaning of byte 0x1A is not proven."
+    ],
+    "OPEN":[
+      "Whether 0x00438750 and 0x0043971D share byte-count units in text modes.",
+      "Exact semantics of the 0x00436534 failure branches and the 0x0043D76C downstream 0x1A handling.",
+      "Whether indirect callers reach 0x0043971D beyond the exact three direct callsites."
+    ],
+    "CONTRADICTED":[
+      "The claim that only 0x0043968C consumes 0x0043971D's return value.",
+      "The claim that every caller stores the result in descriptor+0x04.",
+      "The claim that 0x0043D76C confirms descriptor +0x04/+0x18 semantics.",
+      "The claim that 0x0043971D's third argument is universally descriptor+0x18: the chunk caller computes a count and the standalone probe supplies 1."
+    ]
+  },
+  "decision":"Narrow the cross-caller model: only 0x0043968C proves the one-byte descriptor+0x04 contract; 0x00436534 proves [ESI+0x04] decrement after bulk-copy and uses [ESI+0x18] only as a chunk-count source; 0x0043D76C is descriptor-independent. Keep text-unit and cross-callee equivalence open."
+}

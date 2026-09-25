@@ -1,0 +1,23 @@
+{
+  "date": "2026-09-14",
+  "subject": "Static link between CreateFontA and resource registry node payload",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "registry_insert": {
+    "routine": "0x12004384",
+    "abi": "ECX=registry object; two stack arguments; callee cleanup ret 0x8.",
+    "new_node": "Allocates 0x0C bytes, stores payload at node+0x04, links prior bucket head at node+0x08, duplicates the key into node+0x00, then publishes the node as the bucket head.",
+    "existing_key": "For an existing key, replaces node+0x04 with the supplied payload and returns the existing node."
+  },
+  "font_producer": {
+    "routine_region": "0x120301CE-0x12030346",
+    "anchors": [
+      "0x120301CE calls GDI32!AddFontResourceA with the local resource/font path.",
+      "0x1203022A calls GDI32!CreateFontA.",
+      "The returned CreateFontA handle is stored in the newly allocated font object at object+0x00.",
+      "The same object receives object+0x04 from the resource manager and object+0x08 as the computed font height.",
+      "At 0x12030329 the newly created object is passed as the payload argument to 0x12004384 together with the cached key pointer."
+    ],
+    "link": "This is a direct static producer chain: CreateFontA result -> font object -> registry insertion payload -> lookup result node+0x04. The identity of the debug_info payload is proven only where the caller's key pointer is confirmed equal to the debug_info key; the generic producer routine also supports other keys."
+  },
+  "status": "CreateFontA-to-registry payload path proven; exact runtime key value for this producer invocation remains to be captured or resolved from its caller data"
+}

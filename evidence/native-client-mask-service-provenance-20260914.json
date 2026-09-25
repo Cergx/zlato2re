@@ -1,0 +1,11 @@
+{
+  "date": "2026-09-14",
+  "binary": "runtime/original-game/GoldenLand.exe",
+  "facts": {
+    "host_api_field": "GoldenLand host API object at 0x46C200 is zero-initialized at 0x0042C350; its field +0xA4 is populated at 0x0042C479 from global 0x00469D64.",
+    "client_propagation": "Client.dll GetClientAPI copies [EDX+0xA4] into Client service global 0x12110F3C at 0x120CA981. Therefore the Client mask service root is the same host-owned object 0x00469D64, not a Client-created MDSC object.",
+    "server_propagation": "Server.dll GetServerAPI independently copies [EDX+0xA4] into Server global 0x14088E30 at 0x1405CC5C, confirming +0xA4 is a shared host-service slot.",
+    "service_lifecycle": "Global 0x00469D64 is allocated during subsystem initialization at 0x0042CC44 via allocator size 0x3D5D0 and initialized by 0x00427890; shutdown releases it at 0x0042D8A5. A sibling object 0x00469D5C is allocated at 0x0042CBEF with size 0x980 and initialized by 0x0042589C."
+  },
+  "conclusion": "The Client mask bridge is resolved through the host-owned service object 0x00469D64: GoldenLand writes it to host API +0xA4 at 0x0042C479, Client stores [EDX+0xA4] at 0x12110F3C, and Client service vtable +0x20 reaches host vtable[8] 0x00427F38, returning object+0x8D3C+index*0x20. Constructor 0x00427890 is the source of the expanded MDSC storage; the generic resource bridge 0x00406CA8 is unrelated."
+}

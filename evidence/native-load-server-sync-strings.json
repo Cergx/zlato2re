@@ -1,0 +1,17 @@
+{
+  "address": "0x00482370",
+  "strings": [
+    "Server restarted",
+    "name",
+    "cmd fetch_sync_svars %d 0",
+    "FetchSyncCVars %d %d",
+    "cmd fetch_sounds %d 0",
+    "FetchSounds %d %d",
+    "cmd fetch_baselines %d 0",
+    "FetchBaselines %d %d",
+    "cmd fetch_itembaselines %d 0"
+  ],
+  "use": "passed as message/template context to 0x0041856C(context, 0x482370, 1) on load/start branch when context+0x212C is nonzero",
+  "interpretation": "load/start transition includes server synchronization command/state fetch phase after selector 0x12A dispatch",
+  "timestamp_utc": "2026-09-13T11:10:58.369710+00:00"
+}

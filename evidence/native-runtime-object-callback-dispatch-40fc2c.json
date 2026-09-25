@@ -1,0 +1,17 @@
+{
+  "schema": "zlato2re.native-runtime-object-callback-dispatch.v1",
+  "binary": "E:\\Games\\zlato22\\GoldenLand.exe",
+  "binary_sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+  "function_range": {
+    "start": "0x0040fc2c",
+    "end": "0x0040fc94"
+  },
+  "observed_callsite": "0x0040fc78 indirect call [0x0046d84c], return 0x0040fc7e; then object vtable +0x0c at 0x0040fc82; increment [esi+0x2138] at 0x0040fc85.",
+  "runtime_hit": {
+    "client_callback": "0x120ca210",
+    "return": "0x0040fc7e",
+    "arg1": "0x0046d800",
+    "classification": "startup-instance of repeatable runtime object callback dispatch; event/input semantics OPEN"
+  },
+  "raw_disassembly": "\nE:\\Games\\zlato22\\GoldenLand.exe:\tfile format coff-i386\n\nDisassembly of section .text:\n\n00401000 <.text>:\n  40fc2c: 56                           \tpushl\t%esi\n  40fc2d: 83 ec 08                     \tsubl\t$0x8, %esp\n  40fc30: 8b f1                        \tmovl\t%ecx, %esi\n  40fc32: a1 c4 9b 46 00               \tmovl\t0x469bc4, %eax\n  40fc37: 8b 90 8c 00 00 00            \tmovl\t0x8c(%eax), %edx\n  40fc3d: 85 d2                        \ttestl\t%edx, %edx\n  40fc3f: 74 07                        \tje\t0x40fc48 <.text+0xec48>\n  40fc41: 83 c4 08                     \taddl\t$0x8, %esp\n  40fc44: 5e                           \tpopl\t%esi\n  40fc45: c2 04 00                     \tretl\t$0x4\n  40fc48: 6a 00                        \tpushl\t$0x0\n  40fc4a: e8 81 52 00 00               \tcalll\t0x414ed0 <.text+0x13ed0>\n  40fc4f: 59                           \tpopl\t%ecx\n  40fc50: 8b 4c 24 10                  \tmovl\t0x10(%esp), %ecx\n  40fc54: e8 7b 93 ff ff               \tcalll\t0x408fd4 <.text+0x7fd4>\n  40fc59: 89 04 24                     \tmovl\t%eax, (%esp)\n  40fc5c: db 04 24                     \tfildl\t(%esp)\n  40fc5f: c1 e8 1f                     \tshrl\t$0x1f, %eax\n  40fc62: d8 04 85 28 11 48 00         \tfadds\t0x481128(,%eax,4)\n  40fc69: 8b 06                        \tmovl\t(%esi), %eax\n  40fc6b: d9 5e 04                     \tfstps\t0x4(%esi)\n  40fc6e: 8b ce                        \tmovl\t%esi, %ecx\n  40fc70: ff 50 04                     \tcalll\t*0x4(%eax)\n  40fc73: 8b 44 24 10                  \tmovl\t0x10(%esp), %eax\n  40fc77: 50                           \tpushl\t%eax\n  40fc78: ff 15 4c d8 46 00            \tcalll\t*0x46d84c\n  40fc7e: 8b 06                        \tmovl\t(%esi), %eax\n  40fc80: 8b ce                        \tmovl\t%esi, %ecx\n  40fc82: ff 50 0c                     \tcalll\t*0xc(%eax)\n  40fc85: 83 86 38 21 00 00 01         \taddl\t$0x1, 0x2138(%esi)\n  40fc8c: 83 c4 08                     \taddl\t$0x8, %esp\n  40fc8f: 5e                           \tpopl\t%esi\n  40fc90: c2 04 00                     \tretl\t$0x4\n  40fc93: 90                           \tnop\n"
+}

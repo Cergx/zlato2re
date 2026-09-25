@@ -1,0 +1,32 @@
+{
+  "date":"2026-09-16",
+  "status":"corrected",
+  "step":"bounded recovery of environment lookup comparator wrapper",
+  "provenance":["evidence/native-parser-dispatcher-full-disassembly-20260916.txt:80110-80133","evidence/native-parser-dispatcher-full-disassembly-20260916.txt:80058-80064","evidence/native-parser-environment-comparator-case-semantics-20260916.json","evidence/native-parser-environment-comparator-edge-20260916.json"],
+  "classification":{
+    "PROVEN":[
+      "0x0043F955 returns zero immediately when its third argument at [EBP+0x10] is NULL.",
+      "For non-NULL input, 0x0043F955 forwards seven arguments to 0x0043FA02: globals 0x47DCE4 and 0x47DAC0, a literal 1, and its three caller arguments with the third caller argument repeated.",
+      "If 0x0043FA02 returns zero, 0x0043F955 returns 0x7FFFFFFF; otherwise it returns backend EAX minus 2.",
+      "Lookup caller 0x43F8C0 treats comparator return zero as the successful key match and returns entry+key_length+1 at 0x43F8D1; nonzero comparator results advance to the next table entry.",
+      "Mode 2 is locale-aware CompareStringA with flags=1. Mode 1 with both normalized lengths nonzero uses MultiByteToWideChar followed by CompareStringW with flags=1; special empty/short branches use CPINFO scan logic with explicit return codes.",
+      "0x47DAC0 is the code page and 0x47DCE4 is the LCID used by the conversion/comparison policy."
+    ],
+    "INFERRED":[
+      "The repeated third argument supplies the lookup string length to bounded backend logic.",
+      "The mode-1 short/empty path is boundary handling around the ordinary locale-aware comparison path."
+    ],
+    "OPEN":[
+      "Business meaning of no-lead-byte return 1/3 decisions in short/empty branches.",
+      "Whether shipped environment keys exercise those branches.",
+      "Whether NULL third-argument handling is reachable from the environment lookup caller."
+    ],
+    "CONTRADICTED":[
+      "The claim that case sensitivity is unresolved after decoding 0x43FA02.",
+      "The claim that no-lead-byte mode 1 is proven raw case-sensitive string comparison.",
+      "The claim that 0x0043F955 is itself a simple direct case-sensitive comparison loop.",
+      "The claim that any nonzero comparator return denotes a successful environment-key match."
+    ]
+  },
+  "decision":"Corrected contract: ordinary both-nonzero mode 1 is CompareStringW/NORM_IGNORECASE after conversion; mode 2 is CompareStringA/NORM_IGNORECASE; special empty/short mode-1 branches have explicit return codes but unresolved business meaning. Equality is wrapper result zero."
+}

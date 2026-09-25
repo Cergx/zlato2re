@@ -1,0 +1,13 @@
+{
+  "schema":"zlato2.native-client-slot-producers.v1",
+  "binary":"G:/goldenLand2/game/Client.dll",
+  "receiver":"Client object [0x12110F28], exported to GoldenLand [0x0046D858]",
+  "vtable":"0x121332A0",
+  "slots":{
+    "+0x44":{"target":"0x120CBF8C","facts":["checks global [0x12110F54] and obtains [0x12110F58]","calls 0x1200454C with a caller-supplied argument and zero","on success writes returned object to [0x12110F5C] and initializes its record/object fields"]},
+    "+0x48":{"target":"0x120CC188","facts":["returns immediately if [0x12110F5C] is null","copies a bounded NUL-terminated caller string into a local 0x108-byte payload","appends 0x108 bytes plus one DWORD auxiliary value to [0x12110F5C]+0x0C using count [object+0x339C] and stride 0x10C","increments [0x12110F5C]+0x339C"]},
+    "+0x4C":{"target":"0x120CBCBC","facts":["loads [0x121103E0] and calls 0x1202B608","does not consume the forwarded stack record before the helper call"]}
+  },
+  "goldenland_chain":"0x00410D05/+0x48 and 0x00410D1B/+0x44 feed values into 0x00410A5C; 0x00410A5C builds a separate caller ring record and calls Client +0x4C.",
+  "conclusion":"The path is Client service/resource bookkeeping plus a later synchronization call. It is not an input-container getter path; event-submission semantics remain unproven."
+}

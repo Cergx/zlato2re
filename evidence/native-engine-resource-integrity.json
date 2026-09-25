@@ -1,0 +1,30 @@
+{
+  "schema": "zlato2re.native-engine-resource-integrity.v1",
+  "manifest_paths": 1054,
+  "workspace_files": 33646,
+  "matched_paths": 1041,
+  "unmatched_paths": [
+    "engineres/interface/icons/blind.csx",
+    "engineres/interface/icons/cold.csx",
+    "engineres/interface/icons/overload.csx",
+    "engineres/interface/icons/poison.csx",
+    "engineres/interface/loading_jpg/background_0.jpg",
+    "engineres/interface/loading_jpg/background_1.jpg",
+    "engineres/interface/loading_jpg/background_2.jpg",
+    "engineres/interface/loading_jpg/background_3.jpg",
+    "engineres/interface/loading_jpg/background_4.jpg",
+    "engineres/interface/loading_jpg/background_5.jpg",
+    "engineres/interface/loading_jpg/background_6.jpg",
+    "engineres/interface/loading_jpg/background_7.jpg",
+    "engineres/interface/loading_jpg/background_8.jpg"
+  ],
+  "hash_checked": 1041,
+  "sha256_mismatches": 0,
+  "revision_paths": [
+    [
+      "engineres/globalmap/map_noway.csx",
+      2
+    ]
+  ],
+  "status": "all matched engine resource files hash-match at least one manifest revision"
+}

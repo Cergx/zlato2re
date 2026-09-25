@@ -1,0 +1,20 @@
+{
+  "date":"2026-09-16",
+  "source":"E:\\Games\\zlato2\\GoldenLand.exe",
+  "sha256":"7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+  "va":"0x443468",
+  "rva":"0x43468",
+  "file_offset":"0x43468",
+  "section":".rdata",
+  "exact_target_ascii":"__GLOBAL_HEAP_SELECTED",
+  "pre_context":"The earlier 96-byte window was requested from file_offset-0x20, so its first 32 bytes were context before the target and must not be attributed to VA 0x443468.",
+  "classification":{
+    "PROVEN":[
+      "The bytes at the exact mapped file offset 0x43468 begin with __GLOBAL_HEAP_SELECTED.",
+      "The PE identity matches the inventory hash, so this address reconciliation uses the inventoried executable."
+    ],
+    "OPEN":[
+      "No address mismatch remains for the literal; runtime environment value remains unresolved."
+    ]
+  }
+}

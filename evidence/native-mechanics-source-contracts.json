@@ -1,0 +1,365 @@
+{
+  "schema": "zlato2re.native-mechanics-source-contracts.v1",
+  "status": "STATIC_ONLY",
+  "sources": {
+    "scripts/hero.scr": {
+      "encoding": "cp1251",
+      "contracts": [
+        "Default",
+        "Fighter",
+        "Mage"
+      ],
+      "fighter_stats": {
+        "strength": 14,
+        "constitution": 12,
+        "dexterity": 11,
+        "perception": 10,
+        "intelligence": 7,
+        "wisdom": 7,
+        "luck": 9
+      },
+      "fighter_skills": {
+        "SKILL_ATHLETIC": 2,
+        "SKILL_WPN_SWORD": 1,
+        "SKILL_CRITICAL_HIT": 2,
+        "SKILL_TACTIC": 2
+      }
+    },
+    "scripts/attack_sounds.scr": {
+      "encoding": "cp1251",
+      "contracts": [
+        "attack_apply: 13 material/attack rows x 4 impact materials = 52 entries",
+        "hero_attack: 9 weapon types x 4 attack modes = 36 entries"
+      ],
+      "hero_attack_modes": [
+        "HACKING",
+        "CRUSHING",
+        "PRICKING",
+        "DISTANCE_ATTACK"
+      ],
+      "provenance": {
+        "selected_revision": "current staged source",
+        "size": 2813,
+        "sha256": "f1bbaebb14a400dd2bc39fabcdaaa49e287793f08c4341a6ae7a49f272b78054"
+      }
+    },
+    "scripts/magic.scr": {
+      "encoding": "cp1251",
+      "contracts": [
+        "magic entries define AP/EP costs, school, flags, timing, trace and special effects",
+        "parsed groups: WEAPON 10, EFFECT 9, GOD/LIGHT/NATURE/ELEMENTALS/SHADOW/DARK 13 each",
+        "bounded parser count: 97 magic entries in staged source"
+      ],
+      "provenance": {
+        "selected_revision": "base/current staged source",
+        "size": 80163,
+        "sha256": "4eca18867ed50be8f01fc0c0c9357d2dc7900cfe48de7c86f6c95e5ae4cfd214",
+        "base_manifest": "resources/pak-base-manifest.json",
+        "patch_revision_not_selected": {
+          "size": 78734,
+          "sha256": "c36ae0ae87f06328298c8f0e3645b4303c35a8cf80e106974e49b2fbefc418f8",
+          "manifest": "resources/pak-patch-manifest.json"
+        }
+      }
+    },
+    "scripts/magic_schools.scr": {
+      "encoding": "cp1251",
+      "contracts": [
+        "schools: GOD",
+        "schools: LIGHT",
+        "schools: NATURE",
+        "schools: ELEMENTALS",
+        "schools: SHADOW",
+        "schools: DARK"
+      ]
+    },
+    "scripts/weather.scr": {
+      "encoding": "cp1251",
+      "contracts": [
+        "WEATHER_RAIN active with rain sprite, storm sound and lightning",
+        "WEATHER_SNOW active with snow sprite",
+        "storm/sand variants commented out"
+      ]
+    },
+    "scripts/globalmap/actions/go_to_svetlograd.scr": {
+      "encoding": "cp1251",
+      "contracts": [
+        "goto coordinates 100 120",
+        "fight selected l_name_2",
+        "monster 5 buka",
+        "monster 2 baga",
+        "goto location loc2"
+      ]
+    },
+    "scripts/ui/gpanel_new.scr": {
+      "encoding": "cp1251",
+      "object_count": 46,
+      "contracts": [
+        "smith F1",
+        "alchemy F2",
+        "repairing F3",
+        "staff charging F4",
+        "gpanel UI resource family"
+      ]
+    },
+    "scripts/ui/inv_gui.scr": {
+      "encoding": "cp1251",
+      "object_count": 167,
+      "contracts": [
+        "inventory drag/drop containers",
+        "item slot/button UI declarations"
+      ]
+    },
+    "scripts/ui/trade.scr": {
+      "encoding": "cp1251",
+      "object_count": 64,
+      "contracts": [
+        "trade drag/drop containers",
+        "buy/sell UI declarations"
+      ]
+    },
+    "scripts/inventory/**/*.inv": {
+      "encoding": "cp1251",
+      "file_count": 238,
+      "sample_paths": [
+        "scripts/inventory/boxes/iron.inv",
+        "scripts/inventory/boxes/l10_2_1.t8_sunduk.inv",
+        "scripts/inventory/boxes/l10_2_1_t10_sunduk.inv",
+        "scripts/inventory/boxes/l10_2_1_t7_sunduk.inv",
+        "scripts/inventory/boxes/l11_2_t2_bochka.inv",
+        "scripts/inventory/boxes/l11_2_t4_bochka.inv",
+        "scripts/inventory/boxes/l14_1_t3_bochka.inv",
+        "scripts/inventory/boxes/l14_2_t1_bochonok.inv",
+        "scripts/inventory/boxes/l14_2_t7_bochka.inv",
+        "scripts/inventory/boxes/l14_3.t0_bochka.inv",
+        "scripts/inventory/boxes/l32_t6_bochka.inv",
+        "scripts/inventory/boxes/l6_1_t5_bochka.inv",
+        "scripts/inventory/boxes/l6_1_t7_urna.inv",
+        "scripts/inventory/boxes/l6_2_2_t0_tumba.inv",
+        "scripts/inventory/boxes/l6_2_t0_bochka.inv",
+        "scripts/inventory/boxes/l78_t0_sunduk.inv",
+        "scripts/inventory/boxes/l7_2_t2_kuvshin.inv",
+        "scripts/inventory/boxes/l99_2_t2_skeleton.inv",
+        "scripts/inventory/boxes/l9_2_3_t2_tumba.inv",
+        "scripts/inventory/boxes/l9_2_t6_bochka.inv"
+      ],
+      "contracts": [
+        "header controls: regenerate_chance, chance_decrease, quantity_decrease",
+        "inv015_weapon.inv header: item <tech_name> <min_chance> <max_chance> <min_count> <max_count>",
+        "inv015_weapon.inv active rows contain AXE/SWR/SPR item families; commented //item rows include CanCraft/Unique annotations and are not executable entries",
+        "hero_items.inv contains MON_1_0_1 with regeneration defaults",
+        "inv008_weapon_trader.inv contains trader item rows with trailing price/quantity-like values; column semantics unresolved without authoritative parser",
+        "q1.inv contains QST_1_0_1 quest item row"
+      ]
+    },
+    "scripts/dialogs/**/*.age.cs": {
+      "encoding": "cp1251",
+      "file_count": 558,
+      "sample_paths": [
+        "scripts/dialogs/demon.d1.age.cs",
+        "scripts/dialogs/ghost.age.cs",
+        "scripts/dialogs/inter_clerk2.age.cs",
+        "scripts/dialogs/inter_good_guard2.age.cs",
+        "scripts/dialogs/inter_kid1.age.cs",
+        "scripts/dialogs/inter_kid2.age.cs",
+        "scripts/dialogs/inter_kid3.age.cs",
+        "scripts/dialogs/inter_rouge2.age.cs",
+        "scripts/dialogs/l0.p0.barman.age.cs",
+        "scripts/dialogs/l0.p100_guard1.age.cs",
+        "scripts/dialogs/l0.p101_guard2.age.cs",
+        "scripts/dialogs/l0.p102_guard3.age.cs",
+        "scripts/dialogs/l0.p103_guard4.age.cs",
+        "scripts/dialogs/l0.p104_guard5.age.cs",
+        "scripts/dialogs/l0.p228_nazgul.d228.age.cs",
+        "scripts/dialogs/l0.p358_good_ghost.d358.age.cs",
+        "scripts/dialogs/l0_alchemimist.age.cs",
+        "scripts/dialogs/l0_universal_traider.age.cs",
+        "scripts/dialogs/l10.p541_mangaurs_oficial.d541.age.cs",
+        "scripts/dialogs/l10_1/l10.p540_turbernian_commander.d540.age.cs"
+      ],
+      "contracts": [
+        "dialogue script data root"
+      ]
+    },
+    "scripts/dialogs_special/gui.scr": {
+      "encoding": "cp1251",
+      "contracts": [
+        "two commented GUI_SIMPLE_BUTTON objects",
+        "button 1: visible/enabled, rect 670,400,100,70, rect4 image states",
+        "button 2: visible/enabled, rect 670,500,100,70, rect5 image states",
+        "objects are declarative GUI definitions; runtime action mapping not exercised"
+      ]
+    },
+    "scripts/ui/options_menu.scr": {
+      "encoding": "cp1251",
+      "object_count": 17,
+      "contracts": [
+        "GUI_SIMPLE_BUTTON objects: Close id 1, OK id 15, Default id 16",
+        "GUI_SLIDER ids 2,5,6,7,9,10,11",
+        "GUI_CHECK_BUTTON ids 3,4,8,12,13,14,17",
+        "gamma slider id 2: 50..300 step 2 default 100",
+        "sound sliders ids 5,6,7: 0..100 step 1 default 50",
+        "animation slider id 9: 0..100 step 1 default 50",
+        "scroll screen slider id 10: 0..6 step 1 default 50",
+        "scroll mouse slider id 11: 0..100 step 1 default 50",
+        "button actions and runtime settings persistence not exercised"
+      ]
+    },
+    "scripts/ui/main_menu.scr": {
+      "encoding": "cp1251",
+      "object_count": 6,
+      "contracts": [
+        "main menu object set: Play, Load, Network Game, Settings, About, Exit",
+        "static object contract only; menu actions not runtime-exercised"
+      ]
+    },
+    "scripts/ui/game_menu.scr": {
+      "encoding": "cp1251",
+      "object_count": 6,
+      "contracts": [
+        "in-game menu object set parsed from native script",
+        "static object contract only; menu actions not runtime-exercised"
+      ]
+    },
+    "scripts/ui/save_load_menu.scr": {
+      "encoding": "cp1251",
+      "object_count": 6,
+      "contracts": [
+        "Close id 1 and OK id 2 GUI_SIMPLE_BUTTON objects",
+        "page selectors ids 3..6 GUI_CHECK_BUTTON objects",
+        "save/load action and slot persistence not runtime-exercised"
+      ]
+    },
+    "levels/single/l28_2/scripts/door.scr": {
+      "encoding": "cp1251",
+      "contracts": [
+        "checks Hero for QST_1_0_53",
+        "when core_70 is zero, consumes one QST_1_0_53",
+        "opens only when item check succeeds"
+      ]
+    },
+    "levels/single/l2_2_3/scripts/door.scr": {
+      "encoding": "cp1251",
+      "contracts": [
+        "checks NEW_L0.M14_Ghost_Guard and L0.M14_Ghost_Guard existence",
+        "opens when both Ghost Guard instances are absent"
+      ]
+    },
+    "levels/single/l6_2/scripts/door.scr": {
+      "encoding": "cp1251",
+      "contracts": [
+        "opens according to shurba_door state variable"
+      ]
+    },
+    "scripts/ui/about_menu.scr": {
+      "encoding": "cp1251",
+      "object_count": 1,
+      "contracts": ["GUI_SIMPLE_BUTTON object; runtime action not exercised"]
+    },
+    "scripts/ui/multiplayer_menu.scr": {
+      "encoding": "cp1251",
+      "object_count": 5,
+      "contracts": ["4 GUI_SIMPLE_BUTTON and 1 GUI_LISTBOX objects; runtime action not exercised"]
+    },
+    "scripts/ui/select_player_menu.scr": {
+      "encoding": "cp1251",
+      "object_count": 5,
+      "contracts": ["4 GUI_SIMPLE_BUTTON and 1 GUI_LISTBOX objects; runtime action not exercised"]
+    },
+    "scripts/ui/create_player_menu.scr": {
+      "encoding": "cp1251",
+      "object_count": 3,
+      "contracts": ["2 GUI_SIMPLE_BUTTON and 1 GUI_LISTBOX objects; runtime action not exercised"]
+    },
+    "scripts/ui/create_game_menu.scr": {
+      "encoding": "cp1251",
+      "object_count": 5,
+      "contracts": ["2 GUI_SIMPLE_BUTTON, 1 GUI_EDIT, 1 GUI_CHECK_BUTTON and 1 GUI_LISTBOX; runtime action not exercised"]
+    },
+    "scripts/ui/magic_book.scr": {
+      "encoding": "cp1251",
+      "object_count": 30,
+      "contracts": ["24 GUI_SIMPLE_BUTTON and 6 GUI_CHECK_BUTTON objects; runtime action not exercised"]
+    },
+    "scripts/ui/hero_generator.scr": {
+      "encoding": "cp1251",
+      "object_count": 111,
+      "contracts": ["106 GUI_SIMPLE_BUTTON, 4 GUI_CHECK_BUTTON and 1 GUI_EDIT; runtime action not exercised"]
+    },
+    "scripts/ui/skills_gui.scr": {
+      "encoding": "cp1251",
+      "object_count": 26,
+      "contracts": ["15 GUI_SIMPLE_BUTTON, 7 GUI_CHECK_BUTTON and 4 GUI_DD_CONTAINER objects; runtime action not exercised"]
+    },
+    "scripts/ui/diary.scr": {
+      "encoding": "cp1251",
+      "object_count": 10,
+      "contracts": ["5 GUI_SIMPLE_BUTTON and 5 GUI_CHECK_BUTTON objects; runtime action not exercised"]
+    },
+    "scripts/ui/globalmap.scr": {
+      "encoding": "cp1251",
+      "object_count": 2,
+      "contracts": ["2 GUI_SIMPLE_BUTTON objects; runtime action not exercised"]
+    },
+    "scripts/ui/relax.scr": {
+      "encoding": "cp1251",
+      "object_count": 6,
+      "contracts": ["6 GUI_SIMPLE_BUTTON objects; runtime action not exercised"]
+    },
+    "scripts/ui/aimed_gui.scr": {
+      "encoding": "cp1251",
+      "object_count": 7,
+      "contracts": ["7 GUI_SIMPLE_BUTTON objects; runtime action not exercised"]
+    },
+    "scripts/ui/icons_button.scr": {
+      "encoding": "cp1251",
+      "object_count": 3,
+      "contracts": ["3 GUI_SIMPLE_BUTTON objects; runtime action not exercised"]
+    },
+    "scripts/ui/stacks_gui.scr": {
+      "encoding": "cp1251",
+      "object_count": 7,
+      "contracts": ["6 GUI_SIMPLE_BUTTON and 1 GUI_SLIDER objects; runtime action not exercised"]
+    },
+    "scripts/ui/status_bar.scr": {
+      "encoding": "cp1251",
+      "object_count": 2,
+      "contracts": ["2 GUI_SIMPLE_BUTTON objects; runtime action not exercised"]
+    },
+    "scripts/ui/main_menu_obj.scr": {
+      "encoding": "cp1251",
+      "object_count": 0,
+      "contracts": ["empty declarative object file; runtime action not exercised"]
+    },
+    "levels/**": {
+      "file_count": 10111,
+      "sample_paths": [
+        "levels/lvl/l10_1.lvl",
+        "levels/lvl/l10_2.lvl",
+        "levels/lvl/l10_2_1.lvl",
+        "levels/lvl/l10_4.lvl",
+        "levels/lvl/l10_5.lvl",
+        "levels/lvl/l11_1.lvl",
+        "levels/lvl/l11_2.lvl",
+        "levels/lvl/l12_1.lvl",
+        "levels/lvl/l12_2.lvl",
+        "levels/lvl/l12_3.lvl",
+        "levels/lvl/l13_1.lvl",
+        "levels/lvl/l13_2.lvl",
+        "levels/lvl/l14_1.lvl",
+        "levels/lvl/l14_2.lvl",
+        "levels/lvl/l14_3.lvl",
+        "levels/lvl/l15.lvl",
+        "levels/lvl/l16.lvl",
+        "levels/lvl/l18_1.lvl",
+        "levels/lvl/l18_2.lvl",
+        "levels/lvl/l19.lvl"
+      ],
+      "contracts": [
+        "level SDB/SEF/script data root"
+      ]
+    }
+  },
+  "runtime_exercised": [],
+  "caveat": "These are extracted source contracts; no runtime execution or gameplay attribution is claimed."
+}

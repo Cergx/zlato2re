@@ -1,0 +1,24 @@
+{
+  "schema": "zlato2re.native-runtime-eip-sample.v1",
+  "pid": 40976,
+  "duration_seconds": 5,
+  "sample_count": 109010,
+  "modules": {
+    "Client.dll": {
+      "base": "0x12000000",
+      "observed": [
+        {
+          "address": "0x12022338",
+          "module_offset": "0x22338",
+          "count": 21
+        },
+        {
+          "address": "0x120164ea",
+          "module_offset": "0x164ea",
+          "count": 9
+        }
+      ]
+    }
+  },
+  "runtime_scope": "execution sampling only; no menu transition, render, or gameplay semantics claimed"
+}

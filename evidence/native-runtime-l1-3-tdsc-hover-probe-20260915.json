@@ -1,0 +1,10 @@
+{
+  "schema":"zlato2.native-runtime-l1-3-tdsc-hover-probe.v1",
+  "process":{"pid":20020,"launcher_used":false,"window":"GoldenLand v1.3"},
+  "static_target":{"name":"L1_3_T11_exit_to_L1_2","tdsc":{"number":11,"x":-1,"y":2933},"script":"tg_exit_l1_2.scr","event":"OnHover"},
+  "runtime_actions":[{"client_point":[429,471],"mode":"hover","duration_seconds":8},{"client_point":[442,490],"mode":"hover","duration_seconds":8}],
+  "runtime_result":{"targets_armed_verified":13,"hits":[],"level_transition":false,"exception_counts":{"0x80000003":1},"event_counts":{"1":1,"2":10,"3":1,"4":1,"6":81}},
+  "cursor_boundary":"The probe records client coordinates and moves the cursor through ClientToScreen. It does not yet derive a world-cell coordinate from the camera transform.",
+  "conclusion":"Hover was tested over the visible arch at two nearby client points; no configured load-area, level-loader, Client door, or Server dispatcher hit occurred. This is not a trigger-negative proof because the TDSC descriptor's x=-1,y=2933 has not been projected into the current screen/camera coordinate system.",
+  "next":"Recover the runtime camera/world-to-screen transform or a trigger-hover dispatch breakpoint, then target the projected TDSC descriptor directly. Keep L1_Temple_guard_povtor classified as dialogue-only."
+}

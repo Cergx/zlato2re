@@ -1,0 +1,128 @@
+{
+  "schema": "zlato2re.native-level-sef-contracts.v1",
+  "source": "build/native-stage/levels/**/*.sef",
+  "sef_file_count": 261,
+  "person_spawn_entries": 3925,
+  "route_type_counts": {
+    "STAY": 765,
+    "RANDOM_RADIUS": 466,
+    "STAY_ROTATE": 34,
+    "RANDOM": 117,
+    "MOVED_FLIP": 58,
+    "MOVED": 38
+  },
+  "weather_id_counts": {
+    "1": 63,
+    "2": 27
+  },
+  "unique_inventory_references": 137,
+  "dialogue_reference_count": 1268,
+  "inventory_reference_top": [
+    [
+      "inv012_civil",
+      368
+    ],
+    [
+      "inv001_swordsman",
+      197
+    ],
+    [
+      "inv014_money",
+      90
+    ],
+    [
+      "inv004_maceman",
+      62
+    ],
+    [
+      "inv003_axeman",
+      55
+    ],
+    [
+      "inv018_food_potion",
+      44
+    ],
+    [
+      "inv018_animal",
+      43
+    ],
+    [
+      "inv018_garbage_reagent",
+      35
+    ],
+    [
+      "inv011_caster",
+      34
+    ],
+    [
+      "inv019_alchemist_trader",
+      21
+    ],
+    [
+      "inv009_armor_trader",
+      20
+    ],
+    [
+      "inv008_weapon_trader",
+      20
+    ],
+    [
+      "inv012_rich_civil",
+      18
+    ],
+    [
+      "inv020_caster_trader",
+      17
+    ],
+    [
+      "inv019_jeveler",
+      17
+    ],
+    [
+      "inv013_barman",
+      17
+    ],
+    [
+      "inv001_swordsman_2handed",
+      15
+    ],
+    [
+      "inv012_poor_civil",
+      14
+    ],
+    [
+      "inv017_bookstore",
+      14
+    ],
+    [
+      "l0.m7_umran",
+      13
+    ]
+  ],
+  "grammar_fields": [
+    "version",
+    "pack",
+    "internal_location",
+    "exit_to_globalmap",
+    "weather",
+    "persons.name",
+    "position",
+    "literary_name",
+    "direction",
+    "route_type",
+    "route",
+    "radius",
+    "delay_min",
+    "delay_max",
+    "tribe",
+    "scr_dialog",
+    "scr_inv"
+  ],
+  "runtime_status": "static level population contract; dynamic level loading blocked by Windows LockApp",
+  "inventory_reference_validation": {
+    "unique_references": 137,
+    "matched_inventory_files": 137,
+    "missing": [],
+    "normalization": "case-insensitive path separators"
+  }
+}

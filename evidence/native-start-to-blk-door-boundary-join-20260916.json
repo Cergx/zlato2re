@@ -1,0 +1,32 @@
+{
+  "date": "20260916",
+  "step": "bounded start/load to BLK_DOOR boundary join",
+  "scope": "Test whether existing bounded evidence directly joins the executable start/load callbacks to the proven BLK_DOOR loader dispatch and therefore identifies a descriptor-registration producer.",
+  "method": "Evidence-only join of exact callback ranges and the exact BLK_DOOR loader range; no full disassembly scan, no manifest change, no extractor run, no runtime launch.",
+  "provenance": [
+    "evidence/native-start-load-area-callbacks.json",
+    "evidence/native-game-load-callback-41d504.json",
+    "evidence/native-level-loader-door-dispatch-20260915.json",
+    "evidence/native-client-getclientapi-boundary-20260915.json"
+  ],
+  "classification": {
+    "PROVEN": [
+      "The single-player start callback 0x0041D8B0..0x0041D8D7 sets the start-state flag, calls object [0x46D830] vtable +0x04, then calls 0x00418600 with ECX=[0x469A08] and argument 0.",
+      "The load-area callback 0x0041D828..0x0041D868 calls 0x00402B0C and 0x00402354, then calls 0x00418600 with ECX=[0x469A08] and argument 0.",
+      "The save-load callback 0x0041D504..0x0041D615 performs the load transition and calls [0x46D894] after 0x00418600.",
+      "The level-loader vtable slot +0x7C reaches 0x00426490, whose bounded body dispatches BLK_DOOR at 0x004272CF, initializes six-slot records through 0x00428040, and copies parsed records at 0x00427667.",
+      "Existing provenance does not report a direct call or dataflow edge from the three start/load callbacks or 0x00418600 to level-loader method 0x00426490."
+    ],
+    "INFERRED": [
+      "The callbacks are plausible lifecycle entrypoints preceding area/level work, but their relationship to BLK_DOOR parsing is not statically established by the bounded evidence currently available."
+    ],
+    "OPEN": [
+      "Whether 0x00418600 or the [0x46D830] vtable +0x04 path invokes the level-loader vtable +0x7C.",
+      "Whether the BLK_DOOR parsed six-slot records are converted into Client registration descriptors at a later external/API boundary.",
+      "The exact engine-context callback or object that supplies descriptors to Client vtable 0x121332A0 +0x50."
+    ],
+    "CONTRADICTED": []
+  },
+  "decision": "Do not claim start/load -> BLK_DOOR or BLK_DOOR -> EF_DOOR linkage from these separate bounded ranges. Do not add a manifest range until an intermediate call/dataflow edge is concretely identified.",
+  "next_preferred_step": "Bound the caller/callee body of 0x00418600 and the [0x46D830] vtable +0x04 target, using existing executable provenance, to test whether either path reaches the level-loader vtable +0x7C."
+}

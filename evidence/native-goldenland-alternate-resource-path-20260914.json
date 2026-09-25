@@ -1,0 +1,11 @@
+{
+  "date": "2026-09-14",
+  "binary": "runtime/original-game/GoldenLand.exe",
+  "facts": {
+    "0x004060E0": "ECX is a descriptor/effect object and stack arg is a 0x46D8A0-style six-DWORD color/format descriptor. The routine copies descriptor words into object+0x9C..+0xB0, reads palette table object+0x94 and signed entry count object+0xC0, converts each entry through 0x00404630, and writes 16-bit results to object+0x98. It returns zero.",
+    "0x0040827C": "ECX is the same object. Unless object+0xC4 already equals 2, it allocates backing storage from object+0xB8 and object+0xB4, iterates rows through 0x00404810, and sets object+0xC4 to 2. This is post-load backing-buffer construction, not the 0x00406CA8 resource-descriptor bridge.",
+    "0x00422B9A": "The 0x46D8A0 pointer is consumed by 0x004060E0 with ECX = descriptor entry +0x24; the preceding code sets that object +0xC4 to 1, then invokes 0x0040827C.",
+    "0x00422E06": "The 0x46D8A0 pointer is consumed by 0x004060E0 with ECX = descriptor entry +0x28; the preceding code sets that object +0xC4 to 1, then invokes 0x0040827C."
+  },
+  "conclusion": "The two additional 0x46D8A0 references are palette/effect-object initialization paths. They do not expand the direct 0x00406CA8 census and do not establish a Client.dll MDSC bridge."
+}

@@ -1,0 +1,31 @@
+{
+  "artifact":"native-goldenland-plus98-output-allocator",
+  "date":"2026-09-16",
+  "source":"E:/Games/zlato22/GoldenLand.exe",
+  "source_sha256":"7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+  "disassembly_source":"evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+  "disassembly_source_sha256":"79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+  "validator":"evidence/native-goldenland-plus98-output-allocator-20260916-validator.py",
+  "validator_sha256":"19116666efe2d25b0523b801d2b97e28502a4537920c481de356f9fb894e1ad2",
+  "global":"0x00454810",
+  "initializer":"0x0040D0F8",
+  "vtable":"0x00480FA8",
+  "slot04":"0x0040D13C",
+  "PROVEN":[
+    "Initializer 0x0040D0F8 calls allocator 0x00437917 with size 4, writes vtable 0x00480FA8 to the returned object, and stores that object in global 0x00454810.",
+    "Read-only PE bytes at raw offset 0x0044DFA8 resolve vtable 0x00480FA8 entries: +0x00=0x0040D14C, +0x04=0x0040D13C, +0x08=0x0040D128, +0x0C=0x0040D150.",
+    "Vtable slot +0x04 target 0x0040D13C forwards the first explicit argument to helper 0x004374F0 and returns with RET 0xC; it ignores the two zero arguments except for callee cleanup.",
+    "At 0x004033F4 the call pushes (0, 0, 4*count), so 0x0040D13C forwards allocation size 4*count to 0x004374F0 and consumes all three stack arguments.",
+    "The global object is runtime-initialized; its file-time .data pointer is not a valid vtable object and must not be used as static object bytes."
+  ],
+  "INFERRED":[
+    "0x004374F0 is the actual output-buffer allocator for the single node+0x04 pointer array produced by 0x004033F4.",
+    "The two zero call arguments are ABI padding or unused allocator parameters for this vtable implementation."
+  ],
+  "OPEN":[
+    "Internal mode-2 and mode-3 allocator semantics remain in the authority artifact evidence/native-goldenland-allocator-4374f0-contract-20260916.json.",
+    "Runtime object value of global 0x00454810 before callback 0x0042B3F8."
+  ],
+  "CONTRADICTED":[],
+  "result":"plus98_output_allocator_target_and_forwarded_size_resolved"
+}

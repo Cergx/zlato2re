@@ -1,0 +1,30 @@
+{
+  "binary": "E:\\Games\\zlato22\\GoldenLand.exe",
+  "mapping_basis": "0x4813C8 <-> file offset 0x4E3C8",
+  "strings": [
+    {
+      "va": "0x481708",
+      "file_offset": "0x4e708",
+      "hex": "6c6f63616c686f73740000",
+      "ascii_lossy": "localhost",
+      "utf16le": "\u6f6c\u6163\u686c\u736ft\ufffd"
+    },
+    {
+      "va": "0x481814",
+      "file_offset": "0x4e814",
+      "hex": "5365727665722071756974006765745f696e666f20256400636c5f7265636f6e6e65637474696d650000",
+      "ascii_lossy": "Server quit\u0000get_info %d\u0000cl_reconnecttime",
+      "utf16le": "\u6553\u7672\u7265\u7120\u6975t\u6567\u5f74\u6e69\u6f66\u2520d\u6c63\u725f\u6365\u6e6f\u656e\u7463\u6974\u656d"
+    }
+  ],
+  "classification": {
+    "PROVEN": [
+      "Bytes at both parser-referenced VAs decoded and saved with file offsets."
+    ],
+    "INFERRED": [],
+    "OPEN": [
+      "Whether values are runtime identifiers or UI/resource strings."
+    ],
+    "CONTRADICTED": []
+  }
+}

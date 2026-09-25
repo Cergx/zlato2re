@@ -1,0 +1,13 @@
+{
+  "schema":"zlato2.native-client-type6-mode53-producer.v1",
+  "binary":"G:/goldenLand2/game/Client.dll",
+  "handler":"0x120456B0",
+  "facts":[
+    "0x120456B0 is a selector/jump-table handler with ECX copied to EBX and selector arguments read from the stack; it returns with ret 0xC.",
+    "Its branch at 0x120458B7 accepts selector value 0x53 and compares a second selector/value at [ESP+0x18]. When that value is 0x53, it pushes 0x53 and calls setter 0x12047C1C at 0x120458C9 with ECX=EBX.",
+    "The same branch accepts 0x54 and writes 0x54 through the same setter at 0x120458E3; this is the proven 0x53/0x54 selector pair.",
+    "The neighboring branch at 0x12045829 handles the same selector family with a different argument location and also writes 0x53/0x54 through 0x12047C1C.",
+    "Initializer 0x1204660C installs vtable 0x12126D60 and sets +0xC0=6; therefore this handler is part of the type-6 object family."
+  ],
+  "conclusion":"Type-6 +0xA8=0x53 is statically produced by a concrete selector handler, not only observed as an isolated setter constant. The remaining gap is runtime proof that the L1_3 transition reaches this handler with selector 0x53."
+}

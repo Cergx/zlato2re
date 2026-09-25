@@ -1,0 +1,39 @@
+{
+  "artifact": "native-server-1406c9e0-callee",
+  "date": "2026-09-16",
+  "binary": "E:\\Games\\zlato2\\Server.dll",
+  "binary_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+  "callee_disassembly": "evidence/native-server-1406c9e0-disassembly-20260916.txt",
+  "callee_disassembly_sha256": "93c5cd9e6945cb6c2a54b4ab352a60b8a9f5611e85c180207c65c3139fd2725a",
+  "downstream_disassembly": "evidence/native-server-14071be8-14071c21-disassembly-20260916.txt",
+  "downstream_disassembly_sha256": "92aff39d09bee1ffcfdcc49ef0378c1b8c280d7909715f842de5038b0613b484",
+  "callsite_disassembly": "evidence/native-server-14007e20-callback-callsite-20260916.txt",
+  "callsite_disassembly_sha256": "086520d845e563321757f6a7f7286bde18288fab03dde2439234780ba6974fff",
+  "validator": "evidence/native-server-1406c9e0-callee-20260916-validator.py",
+  "validator_sha256": "89ccf1ed0a413f1aad117aeda97240d0d7101aecee03478b7d5de6235a4e9678",
+  "contract": {
+    "entry": "0x1406C9E0",
+    "argument": "[ESP+0x04] is consumed as the event/type value; callback supplies 0x19",
+    "receiver": "ECX remains unchanged across 0x1406B0CE -> 0x1406C9E0, but 0x1406C9E0 does not read ECX in the bounded body",
+    "cleanup": "0x14007E53 pushes outer+0x40 and removes the argument at 0x14007E56; the callback call is thiscall-shaped with outer ECX"
+  },
+  "PROVEN": [
+    "0x1406B0CE calls 0x1406C9E0 after pushing event/type 0x19.",
+    "0x1406C9E0 reads global state at 0x14088E8C/0x14088E90, conditionally calls 0x14071BE8, then calls 0x14071C21 with the original stack argument.",
+    "0x14071C21 consumes the event/type argument, scans the table at 0x1407F140..0x1407F1D0, and performs local-buffer/global-helper work; its bounded body has no proven receiver-based access to outer context+0x48 or context+0x4C.",
+    "ECX remains live from the callback callsite into 0x1406C9E0 and 0x14071BE8 entry; the later 0x14071C0E pop overwrites ECX with 0xFC before call *0x14089048.",
+    "At 0x14007E53 ECX is explicitly loaded with the outer object before the indirect call, and the pushed outer+0x40 argument is cleaned at 0x14007E56."
+  ],
+  "INFERRED": [
+    "The callback is a process/global event dispatch path rather than an outer-object field initializer."
+  ],
+  "OPEN": [
+    "The runtime value/writer and behavior of indirect call *0x14089048.",
+    "Whether indirect helpers reached from 0x14071C21 mutate outer state through unrelated globals.",
+    "The semantic meaning of event/type 0x19 and the table entries at 0x1407F140."
+  ],
+  "CONTRADICTED": [
+    "The hypothesis that 0x1406C9E0 receives the outer receiver as an explicit stack argument is contradicted by its stack-argument use; the separate hypothesis that outer ECX survives into call *0x14089048 is contradicted by 0x14071C0E."
+  ],
+  "result": "1406c9e0_event19_global_dispatch_no_direct_outer_field_path"
+}

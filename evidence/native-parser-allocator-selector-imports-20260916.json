@@ -1,0 +1,38 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded PE import mapping for allocator selector inputs",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73120-73144",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73159-73174",
+    "evidence/native-level-parser-object-init-40f1a8-address-map-dump-20260916.txt:16687-16689",
+    "evidence/pe-inventory.json:9-29"
+  ],
+  "mapping":{
+    "0x00443024":"KERNEL32.dll!GetVersionExA",
+    "0x004430DC":"KERNEL32.dll!GetEnvironmentVariableA",
+    "0x004430E4":"KERNEL32.dll!GetModuleFileNameA",
+    "0x00443468":"__GLOBAL_HEAP_SELECTED",
+    "0x00443480":"__MSVCRT_HEAP_SELECTED"
+  },
+  "classification":{
+    "PROVEN":[
+      "The selector's GetVersionExA call uses the local version structure pointer as its sole API argument; push %ebx at 0x0043AD7C is register preservation and pop %ebx at 0x0043AEAE restores it.",
+      "The selector calls GetEnvironmentVariableA with name pointer 0x00443480 (__MSVCRT_HEAP_SELECTED), destination buffer, and size 0x1090.",
+      "The selector calls GetModuleFileNameA with hModule 0, destination buffer, and size 0x104; this is module-path retrieval, not a second environment/config read.",
+      "The related literal at 0x00443468 is __GLOBAL_HEAP_SELECTED and is passed to a separate parser helper after the environment-variable read."
+    ],
+    "INFERRED":[
+      "The environment variable __MSVCRT_HEAP_SELECTED influences allocator-mode selection.",
+      "The module path is an independent runtime input used in the fallback path."
+    ],
+    "OPEN":[
+      "Exact branch semantics after GetEnvironmentVariableA/GetModuleFileNameA.",
+      "Exact relationship between selector result and 0x0043AF0E/0x0043BA55."
+    ],
+    "CONTRADICTED":[
+      "The previous classification of the GetModuleFileNameA result as a second environment/config value.",
+      "The previous identity assigned to the literal at 0x00443468."
+    ]
+  },
+  "decision":"Promote the exact selector inputs: Windows version, environment variable __MSVCRT_HEAP_SELECTED, literal __GLOBAL_HEAP_SELECTED, and independent module path."
+}

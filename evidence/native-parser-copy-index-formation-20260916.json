@@ -1,0 +1,30 @@
+{
+  "date": "2026-09-16",
+  "step": "copy primitive length and dispatch-index formation",
+  "provenance": [
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67017-67038 (0x00436D30 prologue, arguments, overlap test, aligned forward setup)",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67039-67048 (unaligned forward setup and dword/remainder dispatch)",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67167-67190 (backward setup, dword dispatch, and remainder dispatch)"
+  ],
+  "classification": {
+    "PROVEN": [
+      "The callee receives destination at [ebp+8], source at [ebp+0xC], and byte length at [ebp+0x10]; it copies the length into ecx, then derives eax=source+length and edx=length.",
+      "The overlap test selects backward copy only when destination is above source and below source+length: cmp esi,edi; jbe forward; cmp eax,edi; jb backward.",
+      "In the aligned forward path, ecx is transformed to length>>2 and edx to length&3; ecx is compared with 8, so the bulk path copies dwords and dispatches the remainder through 0x00436E78.",
+      "In the backward aligned path, ecx is transformed to length>>2 and edx to length&3 after end-4 source/destination adjustment; ecx<8 selects the backward unrolled count table at 0x00436FC0, while ecx>=8 executes std; rep movsl; cld and then dispatches the remainder through 0x00437010.",
+      "The backward dispatch therefore uses q=length>>2 as the dword-count index and remainder=length&3 as the 0x00437010 tail index for the aligned branch."
+    ],
+    "INFERRED": [
+      "The unaligned branches first adjust the destination/source and use separate dispatch tables to copy prefix bytes before applying the same dword/remainder split."
+    ],
+    "OPEN": [
+      "The exact prefix-byte index formula and target mapping for the apparent 0x00436F18 area remain unresolved because its bytes overlap the preceding jump instruction in the supplied disassembly/hexdump.",
+      "Whether all unaligned branches preserve the same public byte-length semantics under every boundary case is not proven by this static slice."
+    ],
+    "CONTRADICTED": [
+      "The claim that ecx is an arbitrary table selector in the aligned backward path; the visible shift proves it is length>>2 before the 0x00436FC0 dispatch.",
+      "The claim that edx selects dword count in the aligned backward path; the visible and operation order proves edx=length&3 selects the 0x00437010 remainder table."
+    ]
+  },
+  "decision": "Promote the aligned copy contract: length is split into dword count length>>2 and byte remainder length&3, with backward overlap selecting 0x00436FC0 for counts below 8 and 0x00437010 for remainder tails. Keep unaligned prefix-table mapping open."
+}

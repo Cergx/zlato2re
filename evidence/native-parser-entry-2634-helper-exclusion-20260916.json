@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded destination check for helpers 0x00401E20 and 0x0040219C",
+  "provenance":["evidence/native-parser-dispatcher-full-disassembly-20260916.txt:1429-1466","evidence/native-parser-dispatcher-full-disassembly-20260916.txt:1762-1828","evidence/native-parser-dispatcher-full-disassembly-20260916.txt:31059-31097","evidence/native-parser-state2-producer-416eb0-20260916.txt:208-214"],
+  "classification":{
+    "PROVEN":["At 0x00419890, helper 0x00401E20 receives ECX=&entry+0x104 and writes only within that helper receiver's small state fields, including receiver+0x00/+0x04/+0x08/+0x0C and receiver+0x518/+0x51C.","At 0x00419890, helper 0x0040219C receives ECX=&entry+0x208, with destination buffer pointer and size 0x104; its body copies/terminates data through the supplied buffer and does not address entry+0x2634.","Neither helper body contains a direct +0x2634 displacement reference or a visible destination calculation reaching entry+0x2634.","The nearest explicit write-side chain 0x00419890 -> 0x00401E20/0x0040219C is therefore excluded as a direct producer of entry+0x2634."],
+    "INFERRED":["The +0x2634 producer is likely in another entry-construction path or an indirect/provider routine."],
+    "OPEN":["Indirect/computed producer of entry+0x2634.","Whether provider slot +0x48 writes the field through an opaque destination contract."],
+    "CONTRADICTED":["The hypothesis that either helper 0x00401E20 or 0x0040219C directly writes entry+0x2634."]
+  },
+  "decision":"Exclude both inspected helpers from the direct +0x2634 producer set; keep provider/indirect writes open.",
+  "next_preferred_step":"Inspect provider slot +0x48 only when its concrete target or runtime destination contract is available."
+}

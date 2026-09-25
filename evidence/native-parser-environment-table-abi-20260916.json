@@ -1,0 +1,30 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded recovery of environment pointer-table producer and first lookup consumer",
+  "provenance":["evidence/native-parser-dispatcher-full-disassembly-20260916.txt:75496-75566","evidence/native-parser-dispatcher-full-disassembly-20260916.txt:80024-80074","evidence/native-parser-dispatcher-full-disassembly-20260916.txt:68498-68515"],
+  "classification":{
+    "PROVEN":[
+      "Producer 0x0043C7FB allocates a pointer table sized (entry_count*4)+4, stores its root in 0x0046C39C, writes one separately allocated string pointer per accepted environment entry, and terminates the table with a zero slot at 0x43C8A4.",
+      "The producer frees temporary converted storage 0x0046C3D8 and sets initialization flag 0x0047EE48 to 1 before return.",
+      "Consumer 0x0043F862 loads 0x0046C39C into ESI at 0x43F86B; it iterates table slots by loading [ESI], advances ESI by 4 at 0x43F8CC, and stops when the slot pointer is null or lookup fails.",
+      "For each entry, the consumer computes the requested key length with 0x004399B0, checks that the entry has '=' at the key-length offset, and calls 0x0043F955 with entry pointer, key length, and the requested key.",
+      "On a successful match, 0x0043F862 returns entry + key_length + 1 at 0x43F8D1-0x43F8D7, which is the value substring after '='; on failure it returns NULL at 0x43F8D9.",
+      "The caller at 0x00437C1D invokes 0x0043C7FB after publishing the converted buffer, and the table is subsequently available through 0x0046C39C."
+    ],
+    "INFERRED":[
+      "0x0046C39C is an environment-style NULL-terminated table of separately owned 'NAME=value' strings.",
+      "0x0043F862 is a getenv-like lookup routine returning a pointer into the stored value substring, not a newly allocated copy.",
+      "The four-byte terminal slot is intended as a NULL sentinel."
+    ],
+    "OPEN":[
+      "Exact case-sensitivity semantics of comparator 0x0043F955.",
+      "Ownership cleanup for per-entry strings in 0x0046C39C.",
+      "Callers and semantic use of the returned value pointer."
+    ],
+    "CONTRADICTED":[
+      "The claim that 0x0046C39C is only an initialization-local table with no direct lookup consumer.",
+      "The claim that the converted buffer remains the persistent environment representation after producer completion."
+    ]
+  },
+  "decision":"The table contract is established: converted environment bytes are split into separately allocated NAME=value entries, indexed by a NULL-terminated pointer table at 0x0046C39C, and consumed by 0x0043F862 as a getenv-like key lookup returning an interior value pointer."
+}

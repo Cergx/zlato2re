@@ -1,0 +1,14 @@
+{
+  "date":"20260916",
+  "step":"bounded evidence census for global 0x0046C900",
+  "scope":["evidence/native-parser-dispatcher-full-disassembly-20260916.txt","evidence/*.json","evidence/*.txt"],
+  "method":"Exact textual address search across available in-project disassembly and evidence; no binary outside zlato2re and no runtime attach.",
+  "classification":{
+    "PROVEN":["The available in-project full disassembly contains one code reference to immediate address 0x0046C900: 0x00416F6C loads it into ECX before calling 0x00402B94.","That call's return is stored at [EBP-0x20] and later supplied as arg5 to 0x0041351C at 0x00417262.","No initializer, direct field store, vptr store, or other consumer of 0x0046C900 is present in the searched evidence corpus."],
+    "INFERRED":["The current evidence corpus is insufficient to identify 0x0046C900's owner or initialization path.","The object is likely initialized outside the currently captured parser/transition ranges or through an indirect/global setup path."],
+    "OPEN":["All writes and initialization callsites for 0x0046C900.","Object layout and field offsets used by 0x00402B94 for this instance.","Whether the missing provenance is in an unextracted executable range or runtime-only construction."],
+    "CONTRADICTED":["The hypothesis that the current parser disassembly proves a local initializer for 0x0046C900; the bounded corpus contains only the consumer-side load at 0x00416F6C."]
+  },
+  "decision":"Do not assign semantics or add a fake initializer edge for 0x0046C900. The next useful step requires broader executable coverage or runtime provenance, not another parser-range reread.",
+  "next_preferred_step":"Obtain an in-project full executable byte/disassembly corpus or a runtime capture of writes to 0x0046C900, then classify its initializer and vptr."
+}

@@ -1,0 +1,29 @@
+{
+  "artifact":"native-goldenland-host-c8-static-resolution",
+  "date":"2026-09-16",
+  "source":"evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+  "source_sha256":"79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+  "validator":"evidence/native-goldenland-host-c8-static-resolution-20260916-validator.py",
+  "validator_sha256":"8029e2a58af046c2edd3fb17aeb3aceba8b26e6b0a194f3923352ff12b614a7a",
+  "host_object":"0x0046C200",
+  "initializer_range":"0x0042C350-0x0042C61D",
+  "PROVEN":[
+    "GoldenLand initializer zeroes host object 0x0046C200 through offset +0xD0, including +0xC8 and +0xCC.",
+    "At 0x0042C45F, the initializer writes literal callback address 0x0042CA04 to host field 0x0046C200+0xC8.",
+    "At 0x0042C483, the initializer writes literal callback address 0x0042CA74 to host field 0x0046C200+0xCC; this is distinct from +0xC8.",
+    "Target 0x0042CA04 loads global 0x0046D860, reads its object vtable, calls vtable slot +0x04, then calls 0x00412054 with ECX=global 0x00454A60 and returns.",
+    "The Server.dll dispatch call *([0x140891BC]+0xC8) therefore resolves statically to GoldenLand.exe 0x0042CA04 when 0x140891BC points to the normal host object 0x0046C200.",
+    "The previously resolved +0xCC callback 0x0042CA74 is a getter returning global 0x0046D840 and is not the +0xC8 target."
+  ],
+  "INFERRED":[
+    "The +0xC8 callback is a host-side notification/finalization path because it has no explicit stack arguments at the Server.dll callsite; its exact semantic event remains open.",
+    "Server.dll slot +0x2C host dispatch at 0x14033503 can reach 0x0042CA04 during normal GoldenLand startup/runtime, subject to host object identity remaining 0x0046C200."
+  ],
+  "OPEN":[
+    "Runtime register/context values at Server.dll 0x14033503 and GoldenLand 0x0042CA04.",
+    "Exact object and callback semantics behind 0x0046D860 vtable slot +0x04.",
+    "Runtime receiver/context for host field +0x98 dispatch; static object 0x0046C1E8, vtable 0x004852D8, and slot +0x04 target 0x0042B3F8 are resolved."
+  ],
+  "CONTRADICTED":[],
+  "result":"host_c8_static_target_resolved_runtime_semantics_open"
+}

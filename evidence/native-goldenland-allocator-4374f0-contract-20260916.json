@@ -1,0 +1,27 @@
+{
+  "artifact":"native-goldenland-allocator-4374f0-contract",
+  "date":"2026-09-16",
+  "source":"evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+  "source_sha256":"79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+  "related":"evidence/native-parser-heap-handle-init-43aeb1-20260916.json; evidence/native-parser-aux-cleanup-iat-44316c-heapalloc-20260916.json",
+  "validator":"evidence/native-goldenland-allocator-4374f0-contract-20260916-validator.py",
+  "validator_sha256":"eb4c8da4d48a40261f5b12e8e8dff3090e8e132df23c215c2d36f3946d50c9ca",
+  "PROVEN":[
+    "0x004374F0 forwards one requested size argument together with global context 0x0046C454 to 0x00437502 and returns its EAX unchanged.",
+    "0x00437502 rejects a requested size greater than unsigned 0xFFFFFFE0 and otherwise retries through 0x0043752E; a zero result may trigger retry helper 0x0043C1B4 when context 0x0046C454 is nonzero.",
+    "0x0043752E dispatches on allocator mode global 0x0047DD08: mode 3 calls 0x0043B2AA(size), mode 2 rounds nonzero size up to a 16-byte boundary and calls 0x0043BD4D(size/16), and other modes use the default private-heap path.",
+    "The default path rounds a zero size to 1, rounds nonzero size up to a 16-byte boundary, then calls KERNEL32 HeapAlloc IAT 0x0044316C with private heap handle 0x0047DD04, flags 0, and the aligned size.",
+    "All paths return the allocator result in EAX; zero is the observable allocation-failure result.",
+    "For the plus98 output array, 0x0040D13C forwards size 4*count to 0x004374F0, so the allocation is mode-dependent but byte-sized at this boundary."
+  ],
+  "INFERRED":[
+    "0x004374F0 is the shared allocation facade for the plus98 single output array and many unrelated buffers; its storage layout depends on allocator mode.",
+    "The mode-1/default path uses the private HeapCreate handle established at 0x0043AEB1."
+  ],
+  "OPEN":[
+    "Internal allocation and ownership semantics of mode-2 0x0043BD4D and mode-3 0x0043B2AA.",
+    "Whether plus98 output arrays are freed by the callback consumer or by a later provider lifecycle path."
+  ],
+  "CONTRADICTED":[],
+  "result":"allocator_4374f0_mode_dispatch_and_default_heap_contract_resolved"
+}

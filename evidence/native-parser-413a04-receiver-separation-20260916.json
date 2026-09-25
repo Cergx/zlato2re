@@ -1,0 +1,35 @@
+{
+  "date": "2026-09-16",
+  "step": "correct receiver versus explicit stream argument for 0x00413A04",
+  "provenance": [
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:23964-24041",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:18540-18547",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:29193-29218",
+    "evidence/native-parser-stream-reader-412ef8-contract-20260916.json",
+    "evidence/native-stream-alias-413a04-20260916.json"
+  ],
+  "classification": {
+    "PROVEN": [
+      "0x00413A04 sets EBP=ECX at 0x00413A0B as its receiver object. It loads the explicit stream argument from [ESP+0x20] at 0x00413A0D and clears that stream argument's +0x200C cursor at 0x00413A11 before calling 0x00412EF8 twice.",
+      "The direct caller at 0x0040F420 passes ECX=&(EDI+0x236C) and has no visible parser+0x11C explicit stream argument in this bounded callsite.",
+      "The dispatcher-side caller restores EBX=parser+0x11C at 0x0041804A/0x004180A4, loads ECX=(EDI+0x91AC)+0x2614 at 0x00418100, pushes EBX at 0x004180FF, and calls 0x00413A04 at 0x00418106. Thus receiver=(EDI+0x91AC)+0x2614 and explicit stream argument=parser+0x11C.",
+      "The dispatcher-side call's preceding code compares current-entry+0x2630 with EDI+0x118 before invoking 0x00413A04.",
+      "0x00413A04 reads two values from its explicit stream argument via 0x00412EF8, compares their masked 31-bit results against receiver+0x24, updates receiver fields +0x08, +0x24, +0x28 and conditionally +0x2C/+0x30/+0x40, then returns one.",
+      "No direct callsite in the scanned disassembly passes parser+0x11C as ECX receiver to 0x00413A04; the dispatcher call passes parser+0x11C as the explicit stream argument."
+    ],
+    "INFERRED": [
+      "0x00413A04 is a state/position comparison routine over its ECX receiver while consuming a separate explicit stream argument.",
+      "The first parser+0x11C dword is part of the two-reader input on the dispatcher-side call, but its semantic field meaning is not established by this routine."
+    ],
+    "OPEN": [
+      "Exact semantic meaning of the two values returned by 0x00412EF8 in the dispatcher-side stream.",
+      "Semantic format of the first parser+0x11C dword beyond its consumption by 0x00413A04.",
+      "Whether an indirect or unscanned call aliases parser+0x11C as the 0x00413A04 receiver."
+    ],
+    "CONTRADICTED": [
+      "The hypothesis that the observed 0x00413A04 dispatcher-side call does not consume the producer payload stream at parser+0x11C.",
+      "The hypothesis that 0x00413A04 itself proves the semantic format of the first parser+0x11C dword."
+    ]
+  },
+  "decision": "Correct the stack mapping: 0x00413A04 receiver is current-entry+0x2614, while parser+0x11C is its explicit stream argument. Promote this consumption fact; keep only semantic field format and receiver aliasing open."
+}

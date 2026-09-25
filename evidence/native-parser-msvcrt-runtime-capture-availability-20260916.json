@@ -1,0 +1,25 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded native process availability check for selector capture",
+  "provenance":[
+    "evidence/native-parser-goldenland-process-availability-20260916.json",
+    "evidence/native-parser-msvcrt-heap-selected-environment-evidence-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "At capture time no GoldenLand.exe process was running on the workstation.",
+      "No process-specific environment block or selector-time value of __MSVCRT_HEAP_SELECTED can be captured without a running native process."
+    ],
+    "INFERRED":[
+      "The current evidence cannot distinguish an unset variable from a launcher-injected variable in the native game process."
+    ],
+    "OPEN":[
+      "The native process environment value at selector execution.",
+      "Whether the DXWnd launch path injects __MSVCRT_HEAP_SELECTED."
+    ],
+    "CONTRADICTED":[
+      "Any claim that the current shell environment or absent process proves the native selector value."
+    ]
+  },
+  "decision":"Stop runtime capture without launching an external executable; require a user-launched GoldenLand.exe process for the next process-specific capture."
+}

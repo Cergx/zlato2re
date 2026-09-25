@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded first field reads of helper 0x00418988",
+  "provenance":["evidence/native-parser-helper-418988-entry-20260916.txt","evidence/native-parser-localhost-array-registration-contract-20260916.json"],
+  "classification":{
+    "PROVEN":["0x00418988 receives parser object in ECX and stores it in ESI.","It reads this+0x9168 as a descriptor pointer, takes descriptor->data at +0x00 and descriptor->size at +0x08, clears descriptor->field +0x0C, and zeroes exactly descriptor->size bytes at descriptor->data.","It then clears this+0x9170 and calls provider object [0x0046D830] virtual slot +0xF8.","The first field reads of 0x00418988 do not read this+0x9174, this+0x9190, or this+0x2130 directly; they operate through this+0x9168 descriptor state."],
+    "INFERRED":["this+0x9168 is a buffer descriptor governing a provider-facing reset/refresh operation.","0x00418988 is a provider synchronization/reset helper, not the direct consumer of the newly allocated arrays at +0x9174/+0x9190."],
+    "OPEN":["Where this+0x9168 is populated and whether it aliases one of the localhost allocations indirectly.","Semantic meaning of provider slot +0xF8 and the later branch after its return."],
+    "CONTRADICTED":["The hypothesis that 0x00418988 directly consumes this+0x9174 or this+0x9190 as its first input."]
+  },
+  "decision":"Demote 0x00418988 as the direct array consumer; promote this+0x9168 descriptor and provider slot +0xF8 as the next linkage point.",
+  "next_preferred_step":"Find writes to this+0x9168 within the same parser constructor/transition family, or inspect the caller-side setup immediately before 0x00418988 if available."
+}

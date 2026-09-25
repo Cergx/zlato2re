@@ -1,0 +1,12 @@
+{
+  "date": "2026-09-14",
+  "subject": "Correction to lazy factory key decoding",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "verification": "llvm-objdump -s --section=.data1 ... | findstr /C:\"12133440\" /C:\"12131920\" /C:\"12131930\"",
+  "corrections": {
+    "0x120B727F": "The callsite pushes 0x1213192C, whose bytes begin 67 6D 00 00, so the actual C string is \"gm\". The adjacent string at 0x12131930 is \"crime zone: \\t%s\" but is not the pointer passed by this call.",
+    "0x120C29F7": "The callsite pushes 0x12133440, verified as the literal \"Client\"."
+  },
+  "debug_info_comparison": "Neither verified key is 0x12125560 (\"debug_info\").",
+  "supersedes": "Corrects the 0x120B727F key description in native-client-lazy-factory-key-sources-20260914.json; the generic-factory and no-debug_info conclusions remain unchanged."
+}

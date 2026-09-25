@@ -1,0 +1,31 @@
+{
+  "date": "20260916",
+  "binary": "E:/Games/zlato22/GoldenLand.exe",
+  "routine": "0x00426000",
+  "range": "0x00426000..0x004260DB",
+  "facts": [
+    "The routine allocates a counted descriptor array through 0x00402FDC, stores the count at the allocated base, and exposes the first element at object+0x3D564; the count is read from object+0x3D568.",
+    "The loop at 0x00426070..0x004260C3 formats the path template at 0x00484A80 for each zero-based index and passes the resulting path into descriptor bridge 0x00406CA8 with context 0x0046D8A0, color/key 0x00FF00FF, and a computed per-entry auxiliary value.",
+    "The per-entry destination stride is 0xC8 bytes: the arithmetic at 0x00426091..0x004260AC computes 0xC8*index before adding the descriptor-array base.",
+    "The path template is levels\\pack\\%s\\bitmaps\\triggers\\trigger_%d; this is direct executable evidence that the counted array is a trigger bitmap/resource descriptor family."
+  ],
+  "producer_correlation": {
+    "routine": "0x0042702A..0x004271E5",
+    "section_literal": "0x00484C90 = BLK_TDSC",
+    "facts": [
+      "The TDSC loader zeros object+0x3D568 at 0x0042703F, reads the serialized TDSC count through 0x004011AC, and iterates that many records.",
+      "Each TDSC record is copied into the expanded table at object+0x334 with the established 0x114-byte stride. The second u32 in each record prefix is read at 0x0042707D..0x0042708A into local -0x66C; object+0x3D568 is updated through max(previous, local+1) at 0x004271C6..0x004271D1. This establishes a running maximum of the TDSC prefix field-1/asset-number slot, without assigning a higher-level semantic name.",
+      "The same loop calls general chained string-to-associated-value registry routine 0x0040358C with ECX=object+0x3D57C, string pointer local -0x778, and loop index local -0x1C; this is string-to-record-index insertion/update, not transmission of the expanded TDSC record and not proof that 0x0040358C writes compact trigger descriptors."
+    ]
+  },
+  "limits": [
+    "The TDSC field-1 slot is established as the serialized asset number by the parser-aligned record grammar; the trigger-resource builder emits zero-based trigger_%d paths and allocates capacity from max(asset number+1). A direct per-record call from this parser into the trigger-resource descriptor bridge is not proven.",
+    "This is not proof of Client.dll EF_DOOR descriptor field offsets."
+  ],
+  "verification": {
+    "method": "bounded llvm-objdump disassembly",
+    "path_literal": "0x00484A80",
+    "descriptor_bridge_call": "0x004260B2"
+  },
+  "status": "static trigger-resource builder and BLK_TDSC asset-number capacity correlation verified; direct per-record descriptor association and Client.dll EF_DOOR handoff remain unproven"
+}

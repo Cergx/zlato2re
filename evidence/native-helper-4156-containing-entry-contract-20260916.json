@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded containing serializer entry inspection",
+  "provenance":["evidence/native-helper-4156-containing-entry-20260916.txt","evidence/native-helper-4156-ebx-setup-contract-20260916.json"],
+  "classification":{
+    "PROVEN":["The inspected containing routine builds a large stack-local record beginning at ESP+0x2C, clearing fields through at least +0x118 before a global vtable callback at 0x004152BD.","The routine contains multiple structured serialization branches that use EBX as a receiver for 0x004133E0/0x00412854/0x0041286C/0x004133F0.","In the branch leading to 0x004156ED..0x0041573F, EBX is loaded from caller stack argument [ESP+0x430] at 0x0041543C; it is not derived from the local record at ESP+0x2C in the inspected bytes.","The routine also dispatches through global object 0x0046D830 vtable slots +0x74, +0x7C, and +0x94, so it is a general record/serialization dispatcher rather than a proven level-loader stream initializer."],
+    "INFERRED":["The stack-local record is an intermediate decoded/assembled record passed to a global provider callback.","The EBX receiver supplied at [ESP+0x430] is likely another structured stream/object selected by the caller for one serialization branch."],
+    "OPEN":["Routine entry before 0x00415000 and its direct caller.","Whether [ESP+0x430] is populated from primary+0x11C at any caller.","Meaning of the global provider callbacks and record fields."],
+    "CONTRADICTED":["The hypothesis that the 0x00415xxx copy cluster itself proves direct population of primary+0x11C."]
+  },
+  "decision":"Receiver provenance is narrowed to a caller-supplied argument [ESP+0x430] within a general serialization dispatcher; primary+0x11C identity remains unproven.",
+  "next_preferred_step":"Recover the direct caller of the containing routine and inspect how its argument corresponding to [ESP+0x430] is formed."
+}

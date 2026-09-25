@@ -1,0 +1,10 @@
+{
+  "schema":"zlato2re.native-client-wndproc.v1",
+  "binary":"E:\\Games\\zlato22\\Client.dll",
+  "wndproc":"0x120c99d8",
+  "observed_messages":{"0x06":"window activation path","0x8001":"private/custom message","0x20":"WM_SETCURSOR-like path","0x24":"WM_GETMINMAXINFO-like sizing path","0x03":"WM_MOVE-like path","0x100":"WM_KEYDOWN path","0x102":"WM_CHAR-like path","0x10":"WM_CLOSE path","0x203":"mouse button message path","0x206":"mouse button message path","0x209":"mouse button message path","0x112":"WM_SYSCOMMAND-like path; lParam/value guard 0xf140 returns zero"},
+  "delegation":"mouse messages route through object at global 0x121112f0 +0x90 vtable +0x08 then DefWindowProcA fallback; keyboard paths dispatch to 0x12035758/0x120891a4 and related input handlers; activation/close routes use global UI objects.",
+  "wndproc_registration":"RegisterClassExA call 0x1202631e with lpfnWndProc 0x120c99d8",
+  "runtime_status":"static only",
+  "semantic_names":"OPEN until UI/runtime correlation"
+}

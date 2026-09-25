@@ -1,0 +1,31 @@
+{
+  "date": "20260916",
+  "step": "bounded source-object flow for level-loader input",
+  "scope": "Inspect GoldenLand.exe 0x004103C8..0x00410432 to resolve EBX before the 0x00412F40 string builder call.",
+  "provenance": [
+    "evidence/native-level-loader-caller-ebx-source-20260916.txt",
+    "evidence/native-helper-412f40-contract-20260916.json",
+    "evidence/native-helper-412e6c-contract-20260916.json"
+  ],
+  "classification": {
+    "PROVEN": [
+      "Routine 0x004103C8 receives its primary object in ECX and copies it to ESI at 0x004103CA.",
+      "It clears primary object fields +0x63D0, +0x2364, and +0x2368 at 0x004103CC..0x004103E2.",
+      "At 0x004103E4 it computes EBX = ESI + 0x11C, then passes EBX as ECX to helper 0x00412EF8 at 0x004103EA..0x004103EE.",
+      "At 0x00410430 it again passes the same EBX = ESI+0x11C as ECX to 0x00412F40; 0x00412F40 therefore reads its cursor/limit fields from the embedded object at primary+0x11C, not from an unrelated global.",
+      "The embedded object is then consumed by 0x00412E6C through cursor +0x200C and limit +0x2008, producing bytes for static buffer 0x00454A80 before the guarded level-loader call."
+    ],
+    "INFERRED": [
+      "0x00412EF8 is an initializer/reader for the embedded byte-stream object because it runs immediately after EBX=ESI+0x11C and before 0x00412F40 consumes that object.",
+      "The level-loader input string is assembled from state owned by the primary object at +0x11C."
+    ],
+    "OPEN": [
+      "Exact fields written by 0x00412EF8 and how it establishes +0x2008/+0x200C.",
+      "The semantic identity of the byte stream stored in primary object +0x11C.",
+      "Whether the source stream is populated from the current level/resource before this routine executes."
+    ],
+    "CONTRADICTED": []
+  },
+  "decision": "The producer boundary is narrowed from unknown EBX to embedded source object primary+0x11C, with initializer/reader candidate 0x00412EF8. Do not label the assembled bytes as a level/path name yet.",
+  "next_preferred_step": "Bound 0x00412EF8 to recover the initialization of the embedded stream cursor/limit fields."
+}

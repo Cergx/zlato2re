@@ -1,0 +1,18 @@
+{
+  "date":"2026-09-15",
+  "binary":"E:/Games/zlato22/Client.dll",
+  "vtable":"0x121261B4",
+  "method_family":{
+    "0x1203DD80":"constructor; stores vtable and initializes embedded registry at +0x04",
+    "0x1203E1A8":"destructor; restores exception frame and leaves registry cleanup to the class teardown path",
+    "0x1203E204":"packs two 16-bit arguments into one key and calls 0x12003610 on this+0x04; helper inserts key with resolved value zero",
+    "0x1203E220":"packs two 16-bit arguments and calls 0x120037C0 on this+0x04 with caller-provided resolved value",
+    "0x1203E240":"tests object+0x20, clears it, returns whether it was set",
+    "0x1203E258":"returns object+0x24 and resets it to -1",
+    "0x1203E264":"sets object+0x20 to one",
+    "0x1203E2E4":"deleting wrapper that calls 0x1203E1A8",
+    "0x1203E304":"deleting wrapper that calls 0x1203E26C"
+  },
+  "boundary":"The packed-key methods are a registry-management API with side state at +0x20/+0x24. Static code proves the method bodies and constructor vtable identity, but not the runtime vtable slot numbers because the vtable contents are runtime-initialized in this image.",
+  "next_static_target":"Trace the callers of the registry-bearing object through constructors or indirect calls; do not assign vtable slot numbers from method adjacency alone."
+}

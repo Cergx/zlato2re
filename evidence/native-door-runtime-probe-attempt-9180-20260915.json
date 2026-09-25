@@ -1,0 +1,18 @@
+{
+  "date": "20260915",
+  "owner": {
+    "hwnd": "0xA0AD0",
+    "pid": 9180,
+    "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)"
+  },
+  "module_bases": {
+    "Client.dll": "0x12000000",
+    "Server.dll": "0x14000000"
+  },
+  "probe_targets": ["0x120C6130", "0x140245EB", "0x427ED4", "0x427EFB"],
+  "probe_result": {"hits": [], "server_client_matches": []},
+  "screen_observation": "native-door-runtime-postprobe.png shows active in-game combat, with owner PID 9180 and title above.",
+  "interpretation": "Scoped negative for this loaded gameplay scene: none of the four targets executed during the 150-second probe window. This does not exclude levels whose BLK_DOOR load/registration path executes outside this scene, nor does it disprove the static payload-layout candidate.",
+  "status": "inconclusive for cross-module identity; scoped runtime no-hit recorded",
+  "verification": "EnumProcessModulesEx/GetModuleFileNameExW against PID 9180; foreground-owned frame capture; fresh probe JSON for PID 9180"
+}

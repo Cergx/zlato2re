@@ -1,0 +1,23 @@
+{
+  "date":"2026-09-15",
+  "script":"build/native-stage/scripts/ui/game_menu.scr",
+  "records":[
+    {"object_id":1,"label":"Назад","image":"game_menu/6"},
+    {"object_id":2,"label":"Сохранить","image":"game_menu/1"},
+    {"object_id":3,"label":"Загрузить","image":"game_menu/2"},
+    {"object_id":4,"label":"Настройки","image":"game_menu/3"},
+    {"object_id":5,"label":"Меню","image":"game_menu/4"},
+    {"object_id":6,"label":"Выход","image":"game_menu/5"}
+  ],
+  "native_event_contract":"0x1203E6E4 consumes packet+0 as lookup identifier, resolves an object, and for event codes 0x27/0x3F reads resolved_object+0x40 as the result.",
+  "proven": [
+    "The six script OBJECT_ID values are parser inputs and are distinct from image suffixes.",
+    "The native event processor has a lookup-identifier input and a resolved-object result field.",
+    "The static evidence is consistent with menu OBJECT_ID values feeding the lookup identifier."
+  ],
+  "not_proven": [
+    "No static direct assignment yet proves game_menu parser OBJECT_ID -> event packet+0.",
+    "No static direct assignment yet proves the resolved object+0x40 value equals the original menu OBJECT_ID.",
+    "Runtime menu activation remains required to correlate each of IDs 1..6 with packet codes and host actions."
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "date": "2026-09-15",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "parser": {
+    "entry": "0x120421AC",
+    "token_registration": "0x12043FC0",
+    "dispatch_table": "0x1212633C",
+    "token_registration_object_id": {
+      "string_va": "0x12126618",
+      "token_id": 6,
+      "registration_call": "0x12044022"
+    },
+    "token_case": {
+      "dispatch_target": "0x1204384C",
+      "value_read": "0x12001CD8",
+      "parsed_value_local": "parser_frame+0x40",
+      "evidence": "case 6 reads a numeric token value and stores it at parser_frame+0x40"
+    }
+  },
+  "field_separation": {
+    "proven": "OBJECT_ID -> parser_frame+0x40",
+    "not_yet_proven": [
+      "parser_frame+0x40 -> GUI object+0xC4",
+      "OBJECT_ID -> packet key used by 0x1203FBD4",
+      "OBJECT_ID -> host action/event code"
+    ],
+    "reason": "0x1203FBD4 lookup compares its packet key through the generic registry path; existing child-field evidence identifies +0x98 as the lookup-comparison field, while +0xC4 is consumed downstream by 0x120A2390."
+  },
+  "dispatch_confirmation": {
+    "table": "0x1212633C",
+    "case_6_target": "0x1204384C",
+    "case_6_store": "0x120438BD -> parser_frame+0x40",
+    "case_1_to_5_targets": [
+      "0x12043B76",
+      "0x12043ACA",
+      "0x12043A1E",
+      "0x12043972",
+      "0x120438C6"
+    ],
+    "fact": "The parser dispatch table confirms token id 6 is a dedicated numeric OBJECT_ID case; cases 1..5 are independent string/resource cases and do not share the +0x40 store."
+  },
+  "constructor_boundary": {
+    "parser_finalizer": "0x1203F95C",
+    "parser_call": "0x1203FAB3 -> 0x120421AC",
+    "post_call": "0x1203FAC6 -> 0x12001F2C",
+    "fact": "The inspected 0x1203F95C post-parser path finalizes temporary parser state and releases resources; it contains no direct copy from parser_frame+0x40 into GUI object+0xC4."
+  },
+  "conclusion": "The parser token named OBJECT_ID is numeric token id 6 and is stored in the parser's +0x40 local. The dispatch table and parser finalizer now independently confirm the field boundary; no direct assignment into GUI object+0xC4 is claimed without the constructor copy or runtime trace."
+}

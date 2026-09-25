@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "checks": {
+    "global_table_load": true,
+    "loop_bound": true,
+    "global_table_predicate": true,
+    "selector_match": true,
+    "scaled_offset": true,
+    "guard_separate": true,
+    "provenance": true
+  },
+  "artifact": "evidence/native-server-helper-1404dd6c-indexed-write-consumer-search-20260916.json"
+}

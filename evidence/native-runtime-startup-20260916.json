@@ -1,0 +1,35 @@
+{
+  "date": "20260916",
+  "process": {
+    "executable": "GoldenLand.exe",
+    "pid": 26908,
+    "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+    "hwnd": "0x0144A728",
+    "window_rect": [0, 0, 1042, 813]
+  },
+  "foreground_validation": {
+    "foreground_matches_hwnd": true,
+    "owner_pid_matches": true,
+    "title_prefix_matches": true,
+    "capture_policy": "screen bbox captured only after foreground and non-empty rect validation"
+  },
+  "observed_frame": {
+    "image": "native-runtime-startup-20260916.png",
+    "state": "in-game native scene, not launcher/menu",
+    "visible_elements": ["terrain/map background", "bottom chat panel", "right-side party/status HUD", "vehicle or mounted object at lower right"],
+    "interpretation": "native runtime reached an active gameplay scene; this frame does not identify the preceding initialization routine or level name"
+  },
+  "input_probe": {
+    "key": "ESC",
+    "attempted": true,
+    "delivered_to_verified_game_window": false,
+    "post_attempt_foreground": {"hwnd": "0x0193C8EA", "pid": 6884, "title": "- ArcheAge DX11 - 1.8.1.0.RM (r.682731) Sep 7 2026 (11:54:24) Ксанатос"},
+    "result": "discarded; no menu transition or frame classified because foreground validation failed"
+  },
+  "limits": [
+    "No validated game input was delivered after the initial capture.",
+    "No native memory snapshot or execute trace was collected in this step.",
+    "The frame alone cannot attribute the visible scene to a particular loader callsite."
+  ],
+  "status": "foreground-validated native gameplay frame captured"
+}

@@ -1,0 +1,10 @@
+{
+  "schema":"zlato2.native-runtime-gameplay-type7-dispatch.v1",
+  "process":{"pid":1940,"scene":"new-game tutorial area","frame":"native-tutorial-finished.png"},
+  "targets":{"dispatch":"Client.dll:0x120451CC","rectangle":"Client.dll:0x12047A6C","event_builder":"Client.dll:0x12040C28"},
+  "counts":{"dispatch_0x120451CC":1757,"rectangle_0x12047A6C":37870,"event_builder_0x12040C28":0},
+  "sample":{"receiver":"0x464AFC0","fields":{"+0x1C":"0xD4","+0x20":"0x112","+0xA8":"0x54","+0xB0":"0x2DE","+0xB4":"0x22","+0xC4":"0x464BD00"},"stack_dwords_from_esp_plus_4":["0x187","0x28E","0x0","0x12041ED8","0x11","0x3CAA1D8","0x12041535"]},
+  "interpretation":"After entering the actual gameplay/tutorial scene, the type-7 dispatch routine is reached repeatedly and invokes the rectangle helper. This proves the Client-side gameplay dispatch path is live. The sampled receiver has +0xA8=0x54, so it is not yet attributed to the L1_3 exit TDSC path whose static branch requires the distinct 0x53 case. No GUI event-builder hit occurred in this attach-only window.",
+  "conclusion":"The previous menu-state negative result was not a dead hook. Runtime gameplay reaches 0x120451CC. L1_3 exit hover remains unverified.",
+  "source":"artifact://7360"
+}

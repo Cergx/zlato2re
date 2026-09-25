@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "status": "STATIC_MAIN_CHAIN_RECOVERED",
+  "binary": "E:/Games/zlato22/GoldenLand.exe",
+  "main": "0x0042dce8",
+  "chain": [
+    {"address":"0x0042de1e","call":"0x0042ca7c","role":"runtime/data bootstrap"},
+    {"address":"0x0042de23","call":"0x0042e344","role":"post-bootstrap initialization"},
+    {"address":"0x0042de47","call":"0x0042c624","args":["Server.dll","Client.dll"],"role":"native module load/attach"},
+    {"address":"0x0042de72","call":"0x00418600","arg":0,"role":"runtime state transition"},
+    {"address":"0x0042de82","call":"0x00408ff0","object":"0x0046d800","role":"object initialization"},
+    {"address":"0x0042de8c","call":"0x00408fd4","object":"0x0046d800","role":"object finalization/dispatch"},
+    {"address":"0x0042dea4","call":"0x0042e074","role":"main-loop setup"},
+    {"address":"0x0042deb6","vtable_offset":"0x10","object":"0x0046d800","role":"attach runtime object"},
+    {"address":"0x0042dec6","vtable_offset":"0x10","object":"0x00454a48","role":"attach runtime object"},
+    {"address":"0x0042decf","call":"0x0040a1cc","object":"0x00454800","role":"input/command runtime setup"}
+  ],
+  "configuration": {
+    "file":"goldenland.ini",
+    "disk_probe":"iterates drive letters A:..Z: and opens goldenland.ini",
+    "memory_gate":"GlobalMemoryStatus checks before bootstrap"
+  },
+  "interpretation":"main performs environment checks, runs the data/runtime bootstrap, loads Server.dll and Client.dll, initializes the global runtime object, then enters the main-loop setup path."
+}

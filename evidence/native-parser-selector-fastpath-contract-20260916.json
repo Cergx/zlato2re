@@ -1,0 +1,36 @@
+{
+  "date":"2026-09-16",
+  "step":"allocator selector exact-marker fast-path contract",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73138-73218",
+    "evidence/native-parser-global-heap-marker-raw-evidence-20260916.json",
+    "evidence/native-parser-allocator-fallback-pe-linker-version-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "GetEnvironmentVariableA returns its character count in EAX; the test at 0x43ADC3 and je 0x43ADC5 send a zero-length or unset __MSVCRT_HEAP_SELECTED directly to fallback 0x43AE9B.",
+      "Only a nonzero environment return reaches uppercase normalization and the marker comparison.",
+      "At 0x43ADFC, 0x436280 receives arg1=__GLOBAL_HEAP_SELECTED, arg2=environment buffer, and bound=0x16; its zero result means the first 22 bytes of the environment value equal the 22-byte marker literal.",
+      "The jne at 0x43AE06 makes precedence static: zero result selects the marker fast path at 0x43AE08; nonzero result selects the module-path path at 0x43AE10.",
+      "On the exact-marker path, 0x43AE08 selects the environment buffer itself as the subsequent search base and bypasses GetModuleFileNameA and 0x4375D0.",
+      "The selector then searches the first comma from the beginning of that environment buffer through 0x437360, advances one byte, truncates at NUL or semicolon, and parses the resulting token with base 10 through 0x43681D.",
+      "Because __GLOBAL_HEAP_SELECTED is 22 bytes and the comparison bound is 0x16, the marker comparison does not require the environment value to terminate immediately after the marker; non-NUL bytes after the marker remain eligible before the first comma, while NUL before a comma ends the search path.",
+      "If the marker comparison is nonzero, the selector obtains and uppercases the module path, then uses 0x4375D0 to find that path inside the environment value before comma parsing.",
+      "The shipped executable's PE fallback is independently mode 3 because MajorLinkerVersion=6, but fallback is reached only when the environment path fails to yield accepted mode 1/2/3."
+    ],
+    "INFERRED":[
+      "The exact-marker branch may be intended as a distinguished selector record, but the bytes between the 22-byte marker and the first comma are not semantically identified by this callsite.",
+      "The non-marker branch likely uses an executable-path substring before the first comma as a selector record."
+    ],
+    "OPEN":[
+      "Runtime value of __MSVCRT_HEAP_SELECTED and which statically defined branch is selected by that value.",
+      "Meaning of bytes between the marker and first comma, and optional text after the first semicolon."
+    ],
+    "CONTRADICTED":[
+      "The prior broad statement that the pre-comma text is unconstrained for every selector path.",
+      "The hypothesis that exact-marker match terminates the environment string before numeric parsing.",
+      "The hypothesis that module-path search is mandatory for all environment selector values."
+    ]
+  },
+  "decision":"A zero-length or unset environment variable is an earlier fallback case and cannot reach either marker or module-path matching. For nonempty values, the selector has two statically ordered pre-comma branches: exact first-22-byte marker match or non-marker module-path search. The marker path searches first comma from buffer start, subject to NUL termination; immediate marker-to-comma grammar is not proven."
+}

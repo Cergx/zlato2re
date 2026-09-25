@@ -1,0 +1,28 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded resolution of WideCharToMultiByte CodePage=1 semantics",
+  "provenance":["evidence/native-parser-dispatcher-full-disassembly-20260916.txt:80144-80171","evidence/native-parser-environment-wide-entry-conversion-20260916.json"],
+  "runtime_check":{"command":"python -c \"import ctypes; k=ctypes.windll.kernel32; print('GetACP=',k.GetACP()); print('GetOEMCP=',k.GetOEMCP()); print('CP_ACP=',0,'CP_OEMCP=',1)\"","result":"GetACP=1251; GetOEMCP=866; CP_ACP=0; CP_OEMCP=1","scope":"current Windows host only"},
+  "classification":{
+    "PROVEN":[
+      "Both WideCharToMultiByte calls in 0x43F994 push literal 1 as the CodePage argument and literal 0 as dwFlags.",
+      "Win32 constant identity is CP_OEMCP=1; CP_ACP=0. The current host reports ACP 1251 and OEMCP 866.",
+      "Therefore this conversion path explicitly requests the process/system OEM code page, not the ACP selected by 0x47DAC0 and not an implicit default code page.",
+      "The conversion is per-entry and uses cchWideChar=-1 for NUL-terminated source strings."
+    ],
+    "INFERRED":[
+      "The ANSI pointer list populated by 0x43FCAA is OEM-encoded on this host (Windows code page 866), subject to the native process environment matching the host probe.",
+      "The separate 0x47DAC0 ACP global belongs to the comparator path and is not the encoding selector for this WideCharToMultiByte conversion."
+    ],
+    "OPEN":[
+      "Whether the native process changes its OEM code page or conversion behavior before 0x43F994.",
+      "Whether downstream consumers assume OEM encoding or only use ASCII key names."
+    ],
+    "CONTRADICTED":[
+      "CodePage=1 means ACP 1251 on this host.",
+      "The 0x43F994 conversion implicitly uses 0x47DAC0.",
+      "CodePage=1 is an unresolved arbitrary selector."
+    ]
+  },
+  "decision":"CodePage selection is resolved statically: 0x43F994 explicitly converts each wide entry with CP_OEMCP (literal 1), while comparator ACP 0x47DAC0 is a separate subsystem. Host probe maps CP_OEMCP to 866; native-process override remains open."
+}

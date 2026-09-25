@@ -1,0 +1,38 @@
+{
+  "artifact": "native-server-140770a4-heapalloc-contract",
+  "date": "2026-09-16",
+  "binary": "E:\\Games\\zlato2\\Server.dll",
+  "image_base": "0x14000000",
+  "imports": "evidence/native-server-imports-20260916.txt",
+  "imports_sha256": "360105d0d91cdbe5180b98898c7a9f20ddf267921f85f43629f52e5f3763335f",
+  "slot": "0x140770A4",
+  "slot_rva": "0x770A4",
+  "kernel32_iat_base": "0x14077008",
+  "heapfree_index": 38,
+  "heapalloc_index": 39,
+  "slot_arithmetic": "0x14077008 + 39*4 = 0x140770A4",
+  "heapfree_adjacency": "0x14077008 + 38*4 = 0x140770A0; HeapFree immediately precedes HeapAlloc",
+  "raw_slot_evidence": "evidence/native-server-140770a4-raw-slot-20260916.txt",
+  "raw_slot_evidence_sha256": "4ea4e93fc95eb1d072cb96c772ddc96407c971a64c4bc184d710b9e5044cf74d",
+  "section_map": "evidence/native-server-readobj-sections-20260916.txt",
+  "section_map_sha256": "0f2aac6878b91b1bbdd3bec133bf281cdaa7f3248e079ce1bf825946d90618e6",
+  "slot_file_bytes": "32 7D 07 00",
+  "caller_disassembly": "evidence/native-server-1406c18e-contract-20260916.txt",
+  "caller_disassembly_sha256": "17753e85e41a5c36231a7fc154fbdcc1ed6092e9baaf42a59f8d1948267ab8f5",
+  "PROVEN": [
+    "The KERNEL32 import list places HeapFree at ordinal index 38 and HeapAlloc at index 39, with IAT base 0x14077008; index 39 resolves to slot 0x140770A4.",
+    "The KERNEL32 IAT arithmetic is explicit: 0x14077008 + 39*4 = 0x140770A4, while 0x14077008 + 38*4 = 0x140770A0 for adjacent HeapFree.",
+    "The fallback callsite at 0x1406C26D-0x1406C275 pushes rounded_size, flags 0, and heap handle [0x1408A244], then calls through *0x140770A4.",
+    "The push order matches WINAPI HeapAlloc(hHeap, dwFlags, dwBytes); the callee-side cleanup is consistent with stdcall.",
+    "The fallback path therefore uses KERNEL32 HeapAlloc with heap handle [0x1408A244], flags 0, and the aligned size."
+  ],
+  "INFERRED": [
+    "The zero EAX tested by event-09 callers is the HeapAlloc failure result when the fallback mode is active; mode-2 and mode-3 backend failure semantics remain separate."
+  ],
+  "OPEN": [
+    "Runtime value and initialization provenance of heap handle global 0x1408A244.",
+    "Whether fallback mode is active in the target game runtime path."
+  ],
+  "CONTRADICTED": [],
+  "result": "140770a4_proven_kernel32_heapalloc_fallback_abi"
+}

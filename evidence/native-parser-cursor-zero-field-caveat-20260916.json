@@ -1,0 +1,33 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded validation of receiver+0 cursor interpretation",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:356-363",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:396-412",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:987-994",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:1018-1031"
+  ],
+  "classification":{
+    "PROVEN":[
+      "At the 0x004013D8 callsite, [receiver+0] is pushed as the fourth explicit argument to 0x00401A04.",
+      "0x00401A04 forwards that fourth argument to 0x004019EC as the cursor-cell pointer; 0x004019EC dereferences it and tests the current byte, while 0x00401A04 advances the cell after copying.",
+      "A separate initializer at 0x00401370 writes constant 0x0047F014 to object offset 0 and clears offsets +0x04 through +0x10; its only shown caller uses a local object at 0x004264CF.",
+      "The available static evidence does not prove that the object initialized by 0x00401370 is the same receiver object used by 0x004013D8."
+    ],
+    "INFERRED":[
+      "For the 0x004013D8 instance, receiver+0 must be pointer-like cursor state at the moment of the 0x00401A04 call, but its lifecycle role cannot be named from this bounded evidence alone."
+    ],
+    "OPEN":[
+      "Identity and initializer of the 0x004013D8 receiver object.",
+      "Whether 0x0047F014 is a vtable for the same object family or an unrelated local parser object.",
+      "Backing stream storage reached through receiver+0.",
+      "Producer of entry+0x2634."
+    ],
+    "CONTRADICTED":[
+      "The earlier unconditional claim that receiver+0 is established as a parser cursor cell by object-lifecycle evidence; only its callsite use as cursor input is proven.",
+      "The claim that the 0x00401370 initializer can be used as the receiver+0 initializer for 0x004013D8 without an alias proof."
+    ]
+  },
+  "decision":"Narrow receiver+0 to a callsite cursor-input role and remove any stronger lifecycle/type claim until receiver identity is linked.",
+  "next_preferred_step":"Recover the 0x004013D8 receiver allocation/caller chain and link it to the writes at offset 0 before naming the field."
+}

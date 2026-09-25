@@ -1,0 +1,109 @@
+
+File: E:/Games/zlato2/Server.dll
+Format: COFF-i386
+Arch: i386
+AddressSize: 32bit
+Import {
+  Name: KERNEL32.dll
+  ImportLookupTableRVA: 0x77930
+  ImportAddressTableRVA: 0x77008
+  Symbol: GlobalLock (396)
+  Symbol: GlobalReAlloc (399)
+  Symbol: GlobalAlloc (385)
+  Symbol: GlobalFree (392)
+  Symbol: IsBadReadPtr (437)
+  Symbol: CreateFileA (52)
+  Symbol: GetModuleFileNameA (292)
+  Symbol: CloseHandle (27)
+  Symbol: GetVersionExA (373)
+  Symbol: GetComputerNameA (206)
+  Symbol: GetSystemInfo (347)
+  Symbol: GlobalMemoryStatus (397)
+  Symbol: GetLocalTime (283)
+  Symbol: GlobalHandle (395)
+  Symbol: GetLastError (282)
+  Symbol: QueryPerformanceCounter (518)
+  Symbol: QueryPerformanceFrequency (519)
+  Symbol: WriteFile (735)
+  Symbol: FindNextFileA (157)
+  Symbol: FindFirstFileA (148)
+  Symbol: FindClose (144)
+  Symbol: CreateDirectoryA (45)
+  Symbol: ReadFile (536)
+  Symbol: GetFileSize (274)
+  Symbol: SetEndOfFile (609)
+  Symbol: LoadLibraryA (450)
+  Symbol: GetOEMCP (305)
+  Symbol: GetCurrentDirectoryA (245)
+  Symbol: GlobalUnlock (403)
+  Symbol: GetACP (185)
+  Symbol: GetStringTypeW (342)
+  Symbol: RtlUnwind (559)
+  Symbol: InterlockedDecrement (429)
+  Symbol: InterlockedIncrement (432)
+  Symbol: ExitProcess (125)
+  Symbol: TerminateProcess (670)
+  Symbol: GetCurrentProcess (247)
+  Symbol: RaiseException (523)
+  Symbol: HeapFree (415)
+  Symbol: HeapAlloc (409)
+  Symbol: GetCommandLineA (202)
+  Symbol: GetVersion (372)
+  Symbol: EnterCriticalSection (102)
+  Symbol: LeaveCriticalSection (449)
+  Symbol: GetProcAddress (318)
+  Symbol: GetModuleHandleA (294)
+  Symbol: InitializeCriticalSection (426)
+  Symbol: GetCurrentThreadId (250)
+  Symbol: TlsSetValue (677)
+  Symbol: TlsAlloc (674)
+  Symbol: TlsFree (675)
+  Symbol: SetLastError (625)
+  Symbol: TlsGetValue (676)
+  Symbol: DeleteCriticalSection (85)
+  Symbol: WideCharToMultiByte (722)
+  Symbol: MultiByteToWideChar (484)
+  Symbol: LCMapStringA (447)
+  Symbol: LCMapStringW (448)
+  Symbol: SetHandleCount (621)
+  Symbol: GetStdHandle (338)
+  Symbol: GetFileType (277)
+  Symbol: GetStartupInfoA (336)
+  Symbol: SetFilePointer (618)
+  Symbol: HeapReAlloc (418)
+  Symbol: HeapSize (419)
+  Symbol: SetUnhandledExceptionFilter (651)
+  Symbol: GetEnvironmentVariableA (265)
+  Symbol: HeapDestroy (413)
+  Symbol: HeapCreate (411)
+  Symbol: VirtualFree (703)
+  Symbol: VirtualAlloc (699)
+  Symbol: IsBadWritePtr (440)
+  Symbol: FreeEnvironmentStringsA (178)
+  Symbol: FreeEnvironmentStringsW (179)
+  Symbol: GetEnvironmentStrings (262)
+  Symbol: GetEnvironmentStringsW (264)
+  Symbol: SetStdHandle (636)
+  Symbol: FlushFileBuffers (170)
+  Symbol: IsBadCodePtr (434)
+  Symbol: GetCPInfo (191)
+  Symbol: GetStringTypeA (339)
+}
+Import {
+  Name: USER32.dll
+  ImportLookupTableRVA: 0x77A78
+  ImportAddressTableRVA: 0x77150
+  Symbol: MessageBoxA (446)
+}
+Import {
+  Name: ADVAPI32.dll
+  ImportLookupTableRVA: 0x77928
+  ImportAddressTableRVA: 0x77000
+  Symbol: GetUserNameA (215)
+}
+Import {
+  Name: WINMM.dll
+  ImportLookupTableRVA: 0x77A80
+  ImportAddressTableRVA: 0x77158
+  Symbol: timeGetTime (152)
+}

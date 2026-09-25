@@ -1,0 +1,19 @@
+{
+  "date": "2026-09-14",
+  "subject": "Native resource loader used by text owner",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "routine": "0x1200454C",
+  "abi": "ECX is a caller context; two stack arguments; callee cleanup ret 0x8.",
+  "behavior": [
+    "Preserves the second stack argument in EBX.",
+    "Calls 0x1201A548 with the first stack argument, interpreted here only as a registry lookup key.",
+    "If the lookup returns a record, returns record+0x04; otherwise returns the original second argument.",
+    "The caller 0x1202FE7C supplies key=0x12125560 (debug_info) and fallback=0, with ECX=owner+0x04, so successful reload stores the registry record's +0x04 value into owner+0x00."
+  ],
+  "owner_fields": {
+    "owner+0x00": "cached value returned by 0x1200454C",
+    "owner+0x04": "context passed as ECX to 0x1200454C",
+    "owner+0x20": "cached resource key; compared before reload"
+  },
+  "status": "proven statically; 0x1201A548 registry record semantics remain the next unresolved layer"
+}

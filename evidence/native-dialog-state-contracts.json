@@ -1,0 +1,51 @@
+{
+  "schema": "zlato2re.native-dialog-state-contracts.v1",
+  "source": "build/native-stage/scripts/dialogs_special/zlato_vars.scr",
+  "integer_variable_count": 778,
+  "float_variable_count": 2,
+  "location_state_variable_count": 21,
+  "location_state_variables": [
+    "ZLATO_state",
+    "MARVIA_state",
+    "L7_1_state",
+    "L10_1_state",
+    "L8_1_state",
+    "L6_1_state",
+    "L9_1_state",
+    "L42_state",
+    "L11_1_state",
+    "L12_1_state",
+    "L13_1_state",
+    "L14_1_state",
+    "L1_1_state",
+    "L89_1_A_state",
+    "L2_1_state",
+    "L3_3_state",
+    "L4_1_state",
+    "L5_1_state",
+    "L19_state",
+    "L31_1_state",
+    "bStateDoor"
+  ],
+  "notable_variables": [
+    "bOpenTrigger",
+    "bOpenDoor",
+    "bStateDoor",
+    "dialog1",
+    "dialog2",
+    "money",
+    "alk",
+    "slava",
+    "priest_povtor",
+    "demon_univ"
+  ],
+  "runtime_status": "static scenario contract; dialogue state execution blocked by Windows LockApp",
+  "variable_category_counts": {
+    "other": 735,
+    "location_state": 20,
+    "door_trigger": 3,
+    "quest_resources": 13,
+    "dialog": 6
+  },
+  "classification_note": "name-based inventory of globals; other retains unclassified quest/NPC flags"
+}

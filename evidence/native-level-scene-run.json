@@ -1,0 +1,21 @@
+{
+  "schema": "zlato2re.native-level-scene-run.v1",
+  "status": "SUPPORTED_NATIVE_RENDER",
+  "run_start": "12.09.2026 22:26:15",
+  "processes": {
+    "GoldenLand.exe": {"pid": 13648, "path": "E:\\Games\\zlato22\\GoldenLand.exe", "responding": true},
+    "dxwnd.exe": {"pid": 31012, "path": "E:\\Games\\dxwnd\\dxwnd.exe", "responding": true}
+  },
+  "scene": "level gameplay render; exact level identifier OPEN",
+  "transition": "startup/main-menu evidence followed by rendered level frames in the same native process",
+  "frames": [
+    {"ordinal": 1, "path": "evidence/native-virtual-current.png", "sha256": "ee9761dec5b9d2786ddeebb69efa1728348c7febe093310d01a3197304ae13d9", "input": "none"},
+    {"ordinal": 2, "path": "evidence/native-after-esc-2.png", "sha256": "d8e710598ede1172c7d55d2650fdb11c0716f3eaa75e5118f6911115172bcd40", "input": "ESC sent; focus may have been user-intercepted"},
+    {"ordinal": 3, "path": "evidence/native-stable-gameplay.png", "sha256": "c68f53850ae0e9a24cd5a6933c1d489b358222487caf3fdd7191d2b38953ba79", "input": "none"}
+  ],
+  "executable_hashes": "runtime/inventory.json:dxwnd.files",
+  "trace_hash": "OPEN: no native recorder trace",
+  "actor_positions": "OPEN",
+  "input_to_state_to_frame": "OPEN: no controlled input interval; user shares window focus",
+  "notes": ["This record is separate from startup/menu comparison artifacts.", "Do not treat the frame as proof of exact level identity or a specific mechanic."]
+}

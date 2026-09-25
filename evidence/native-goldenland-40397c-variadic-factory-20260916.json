@@ -1,0 +1,34 @@
+{
+  "artifact":"native-goldenland-40397c-variadic-formatter",
+  "date":"2026-09-16",
+  "source":"evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+  "source_sha256":"79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+  "literal_source":"evidence/native-level-parser-object-init-40f1a8-address-map-dump-20260916.txt",
+  "literal_source_sha256":"6223d77bc7febcaa6f169c009d6addaafb9acbc5ccc4788e05bdf5ad86582cc1",
+  "validator":"evidence/native-goldenland-40397c-variadic-factory-20260916-validator.py",
+  "validator_sha256":"c2d19f3353f212f0313f5e425b3ad084f4cd73e6dc53b0e7e6b8bf5343af4128",
+  "scope":"0x0040397C body, 0x00436BEC bridge, and 0x0041221D call setup",
+  "PROVEN":[
+    "0x0040397C saves EBX, selects output buffer 0x00453D20 + ((global 0x00454520 & 1) << 10), and increments global 0x00454520; the two slots are separated by 0x400 bytes.",
+    "Because EBX is saved first, 0x0040397C treats its original arg1 as the format pointer and forms a pointer to original arg2, the first variadic value.",
+    "0x0040397C passes the selected output buffer, format pointer, and pointer to the remaining variadic arguments into 0x00436BEC.",
+    "0x00436BEC builds an output descriptor around the selected buffer, forwards format plus varargs to 0x00438DFC, and returns the formatter result.",
+    "0x0040397C returns the selected formatted buffer pointer and uses caller-cleaned cdecl stack semantics.",
+    "At 0x0041221D the push order is literal 0x004818D8, ECX, lookup result, block base; therefore the literal is the format pointer and ECX, lookup result, and block base are the three variadic values.",
+    "The same formatter shape is used at 0x004123DD with literal 0x0048193C and at 0x00412446 with literal 0x00481910.",
+    "0x004818D8 decodes to \"Forced index %d does not match index %d for sound %s\"; its three conversions match ECX, lookup result, and block base respectively.",
+    "0x0048193C decodes to \"Can't register sound %s\"; its single conversion consumes block base.",
+    "0x00481910 decodes to \"Can't register sound (out of freepos) %s\"; its single conversion consumes block base."
+  ],
+  "INFERRED":[
+    "0x0040397C is a two-slot rotating 0x400-byte formatted-string buffer wrapper, not a generic serializer or direct key lookup.",
+    "Block base is consumed as a variadic %s formatter value."
+  ],
+  "OPEN":[
+    "Whether the two rotating buffers can be concurrently observed by callers."
+  ],
+  "CONTRADICTED":[
+    "The previous classification as a workspace factory/serializer with downstream record schema is contradicted by the stack-adjusted ABI and bounded formatter bridge."
+  ],
+  "result":"40397c_rotating_400_byte_variadic_formatter_contract_proven_format_semantics_open"
+}

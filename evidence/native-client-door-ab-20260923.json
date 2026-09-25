@@ -1,0 +1,68 @@
+{
+  "date": "20260923",
+  "status": "PARTIAL_TEMPORAL_CORRELATION",
+  "process": {
+    "pid": 36144,
+    "path": "E:/Games/zlato22/GoldenLand.exe",
+    "capture_seconds": 25,
+    "target": "Client.dll+0x2e1fc",
+    "client_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "save_identity": "UNKNOWN",
+    "window": "pid-only"
+  },
+  "operator_action": {
+    "reported": "closed then opened the same visible door during the capture",
+    "exact_action_timestamps": "UNKNOWN",
+    "visual_door_identity": "not independently recorded"
+  },
+  "capture": {
+    "entry_hits": 12610,
+    "unique_kind20_candidates": 2,
+    "caller_returns": ["0x1202e1c2"],
+    "restore_verified": true,
+    "target_original_byte": "57",
+    "target_restored_byte": "57"
+  },
+  "candidates": [
+    {
+      "derived_drawable": "0x13b73c70",
+      "embedded_record": "0x13b7402c",
+      "raw_kind": "0x220",
+      "masked_kind": "0x20",
+      "hit_count": 1401,
+      "initial_state": {"time": 1790177613.2955177, "field_3bc": "0x0", "field_3c8": "0x14", "field_3cc": "0x1", "field_3d0": "0x0"},
+      "observed_changes": [
+        {"time": 1790177628.1131966, "field_3bc": "0x1", "field_3c8": "0x14", "field_3cc": "0x1", "field_3d0": "0x3bece918"},
+        {"time": 1790177628.1295857, "field_3bc": "0x1", "field_3c8": "0x14", "field_3cc": "0x1", "field_3d0": "0x3c6ce918"}
+      ],
+      "later_observation": "field_3c8 subsequently appeared as 0x13 while field_3bc stayed 0x1; field_3d0 varied continuously"
+    },
+    {
+      "derived_drawable": "0x13b74068",
+      "embedded_record": "0x13b74424",
+      "raw_kind": "0x220",
+      "masked_kind": "0x20",
+      "hit_count": 1401,
+      "initial_state": {"time": 1790177613.2958856, "field_3bc": "0x0", "field_3c8": "0x16", "field_3cc": "0x1", "field_3d0": "0x0"},
+      "observed_changes": [],
+      "last_state": {"time": 1790177638.2632966, "field_3bc": "0x0", "field_3c8": "0x16", "field_3cc": "0x1", "field_3d0": "0x0"}
+    }
+  ],
+  "interpretation": {
+    "PROVEN": [
+      "Both runtime records reached the kind-0x20 handler in one PID.",
+      "Candidate 0x13b73c70 changed field_3bc from 0x0 to 0x1 during the capture.",
+      "Candidate 0x13b74068 remained at field_3bc=0x0 and field_3c8=0x16.",
+      "The handler target was restored successfully."
+    ],
+    "SUPPORTED_BUT_NOT_PROVEN": [
+      "The first candidate transition temporally overlaps the operator-reported close/open interaction."
+    ],
+    "OPEN": [
+      "The transition cannot be assigned specifically to close versus open because exact action timestamps were not captured.",
+      "field_3d0 varied continuously and is not assigned door semantics.",
+      "No resource identity, door index, or definitive open/closed mapping is proven."
+    ]
+  },
+  "next_experiment": "Repeat with a visible screen timestamp or explicit pre-action/post-action operator timestamps while keeping the same PID; breakpoint the post-guard 0x2e214 path for the transitioning candidate."
+}

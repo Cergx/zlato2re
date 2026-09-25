@@ -1,0 +1,17 @@
+{
+  "schema":"zlato2.native-client-slot-handoff.v1",
+  "binary":"G:/goldenLand2/game/Client.dll",
+  "receiver":"Client object [GoldenLand 0x0046D858]",
+  "vtable":"0x121332A0",
+  "slots":{
+    "+0x44":{"target":"0x120CBF8C","bounded_status":"target entry and initialization path decoded; complete semantic label not assigned"},
+    "+0x48":{"target":"0x120CC188","bounded_status":"target entry decoded; builds local string/state work from Client global +0x339C path; complete semantic label not assigned"},
+    "+0x4C":{"target":"0x120CBCBC","bounded_status":"entry loads Client global [0x121103E0] into ECX and calls helper 0x1202B608; no read of its stack argument in the bounded entry"}
+  },
+  "goldenland_callsites":{
+    "0x00410D05":"global Client slot +0x48, pushes ESI",
+    "0x00410D1B":"global Client slot +0x44, pushes ESI",
+    "0x00410ABC":"global Client slot +0x4C, pushes selected record EBX"
+  },
+  "conclusion":"These calls must not be mapped to native input-container accessors 0x40C2A0/0x40C2B4/0x40C2C8. The 0x00410A5C record is definitely produced before the Client +0x4C call, but the first bounded Client instructions do not consume the forwarded record; downstream helper analysis is required before calling it event submission."
+}

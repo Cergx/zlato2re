@@ -1,0 +1,45 @@
+{
+  "date":"2026-09-16",
+  "step":"complete allocator selector branch map with mode-1 OS gate, environment continuation, return contract, and corrected helper contracts",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73138-73224",
+    "evidence/native-parser-selector-fastpath-contract-20260916.json",
+    "evidence/native-parser-selector-token-parser-4375d0-20260916.json",
+    "evidence/native-parser-selector-delimiter-search-437360-20260916.json",
+    "evidence/native-parser-allocator-token-parser-43681d-20260916.json",
+    "evidence/native-parser-selector-precomma-grammar-negative-20260916.json",
+    "evidence/native-parser-allocator-selector-return-contract-20260916.json",
+    "evidence/native-parser-allocator-mode1-os-gate-20260916.json",
+    "evidence/native-parser-allocator-mode-init-contract-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "The selector first initializes a 0x94-byte version structure and calls GetVersionExA; success with dwPlatformId=2 and dwMajorVersion>=5 returns mode 1 before any environment read.",
+      "Only GetVersionExA failure or an unsatisfied mode-1 gate reaches GetEnvironmentVariableA for __MSVCRT_HEAP_SELECTED; its zero return at 0x43ADC3 branches directly to fallback 0x43AE9B, so unset or empty values cannot reach marker/module-path matching.",
+      "A zero result from 0x436280 at 0x43AE04 means the first 0x16 bytes equal __GLOBAL_HEAP_SELECTED, and the jne at 0x43AE06 makes this the statically selected marker fast path.",
+      "The marker path at 0x43AE08 continues with the environment buffer and bypasses module-path retrieval/search.",
+      "A nonzero comparison selects the module-path path at 0x43AE10, retrieves the executable path through GetModuleFileNameA, uppercases it, and calls 0x4375D0 with haystack=environment buffer and needle=module path.",
+      "0x4375D0 returns a haystack match pointer or zero; zero enters fallback at 0x43AE9B.",
+      "Both branches converge on 0x437360 with delimiter comma 0x2C; the marker branch searches from buffer start, while the module-path branch searches from the returned module-path match.",
+      "The returned pointer is incremented, scanned to NUL/semicolon, and parsed through 0x43681D with base 10.",
+      "The parsed result is accepted only when equal to 1, 2, or 3; otherwise 0x43AD3C derives normalized fallback mode 2 or 3 through cmp/sbb/add.",
+      "The fallback for the inventoried GoldenLand image is conditionally mode 3 because its observed MZ/nonzero-e_lfanew path reaches MajorLinkerVersion=6."
+    ],
+    "INFERRED":[
+      "The exact-marker branch may be a distinguished selector record, but this callsite does not identify bytes between marker and first comma.",
+      "The non-marker environment value likely embeds an executable-path substring followed by comma and decimal allocator mode."
+    ],
+    "OPEN":[
+      "Runtime value of __MSVCRT_HEAP_SELECTED and which statically defined branch it selects when nonempty.",
+      "Meaning of bytes between the marker and first comma, optional text after the first semicolon, and invalid-target behavior in 0x43AD3C.",
+      "Semantic meaning of the second byte copied by 0x43AD3C."
+    ],
+    "CONTRADICTED":[
+      "The previous description of 0x4375D0 as a delimiter-pair/token parser.",
+      "The previous claim that 0x4375D0 ABI and 0x437360 semantics were unresolved.",
+      "The hypothesis that module-path search is mandatory for an exact-marker environment value.",
+      "The hypothesis that the marker is necessarily immediately followed by the mode comma."
+    ]
+  },
+  "decision":"The complete static order is GetVersionExA mode-1 gate, then nonempty environment marker/module-path parsing, then fallback for unsupported or missing environment selection. Accepted modes pass unchanged; fallback normalizes through 0x43AD3C to mode 2 or 3. The shipped-image PE interpretation remains conditional on the helper's observed dereference path."
+}

@@ -1,0 +1,26 @@
+{
+  "binary": "E:/Games/zlato22/Client.dll",
+  "routine": "0x12015C04",
+  "facts": {
+    "static_resource_identifiers": {
+      "0x120BAF9E": "engineres\\globalmap\\hero",
+      "0x120BAFC3": "engineres\\globalmap\\hero_mask",
+      "0x120BAFE8": "engineres\\globalmap\\target",
+      "0x120BB00D": "engineres\\globalmap\\other\\route_img",
+      "0x120BB1A3": "engineres\\globalmap\\soundmap\\map_snd_effects_volume",
+      "0x120BB130": "indexed resource pointer from table base 0x120F8FB0, loop index 0..5"
+    },
+    "common_creator_arguments": "The static calls push control=1, descriptor pointer 0x1210FD04+0x4740, color/key 0x00FF00FF, then the resource identifier. The indexed call uses the same descriptor and control values but obtains the identifier from the table.",
+    "post_creation_geometry": "After hero and hero_mask creation, the caller reads object +0xB4 and +0xB8, arithmetic-shifts each right by one, and stores the resulting half-dimensions in caller fields. This proves those fields are consumed as image dimensions in this global-map path, without assigning signedness or origin convention beyond the observed shift.",
+    "asset_inventory": {
+      "hero": "engineres\\globalmap\\hero.csx exists; matching hero.bmp was not found by exact stem search.",
+      "hero_mask": "engineres\\globalmap\\hero_mask.csx exists; matching hero_mask.bmp was not found by exact stem search.",
+      "target": "engineres\\globalmap\\target.csx exists; matching target.bmp was not found by exact stem search.",
+      "route_img": "engineres\\globalmap\\other\\route_img.bmp exists; matching route_img.csx was not found by exact stem search.",
+      "koleso_gm": "engineres\\globalmap\\interface\\koleso_gm.bmp exists; the inspected 0x120BB0BE call passes this identifier to separate helper 0x120215B4, not directly to 0x12015C04.",
+      "map_snd_effects_volume": "engineres\\globalmap\\soundmap\\map_snd_effects_volume.csx exists; matching BMP was not found by exact stem search."
+    },
+    "format_boundary": "The executable statically proves that every creator object requests both identifier+'.csx' and identifier+'.bmp' through the shared creator path. The inventory shows that the shipped tree contains asymmetric families, so successful runtime resolution may depend on alternate overlays, pack contents, or a caller-specific failure/optional path; no universal same-stem pair is claimed."
+  },
+  "conclusion": "Global-map code reuses the generic effect creator for hero, hero_mask, target, route_img, and sound-map resources. The caller uses decoded dimensions for geometry, while the extracted asset tree demonstrates that CSX and BMP presence is resource-specific rather than uniformly paired."
+}

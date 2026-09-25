@@ -1,0 +1,15 @@
+{
+  "pid": 9336,
+  "client_base": "0x12000000",
+  "live_iat": {
+    "0x443184": "0x100C06C0 (DxWnd GetAsyncKeyState wrapper)",
+    "0x443188": "0x100B4C30 (DxWnd ScreenToClient wrapper)",
+    "0x44318C": "0x100B3A40 (DxWnd GetCursorPos wrapper)",
+    "0x46D870": "0x120CBD54 (Client.dll get_current_HWND wrapper)"
+  },
+  "helper": "0x120CBD54 loads [context+0x4774] then calls 0x12026824; 0x12026824 returns HWND from [object+0x4774]",
+  "context": "0x03EBEA18",
+  "context_0x4774": "0x0008066E (runtime HWND value in this process)",
+  "timestamp_utc": "2026-09-13T10:54:15.382658+00:00",
+  "abi": "GetCursorPos(&EBX+0xF94/F98) \u2192 get_current_HWND() \u2192 ScreenToClient(HWND,&EBX+0xF94/F98)"
+}

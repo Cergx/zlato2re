@@ -1,0 +1,17 @@
+{
+  "schema": "zlato2re.native-launch-current.v2",
+  "status": "RUNNING_FOREGROUND_BLOCKED",
+  "launcher": "runtime/launcher/dxwnd_zlato2.lnk -> runtime/launcher/start-dxwnd.cmd",
+  "target": "E:\\Games\\dxwnd\\dxwnd.exe /R:1",
+  "game_root": "E:\\Games\\zlato22",
+  "processes": [
+    {"name":"dxwnd","pid":40232,"path":"E:\\Games\\dxwnd\\dxwnd.exe","responding":true},
+    {"name":"GoldenLand","pid":40976,"path":"E:\\Games\\zlato22\\GoldenLand.exe","window_hwnd":3672958,"window_title":"GoldenLand v1.3 (Apr 19 2004 10:44:02)","responding":true}
+  ],
+  "module_hashes": "evidence/native-runtime-binary-provenance.json",
+  "foreground": "not GoldenLand during last controlled-runtime attempt",
+  "input_status": "BLOCKED; no input sent while another application owns foreground",
+  "supersedes": "evidence/native-launch-current.json.v1",
+  "dynamic_trace": "execution sampling exists separately in evidence/native-runtime-eip-sample-40976.json",
+  "frame_evidence": {"path":"evidence/native-passive-current-4.png","sha256":"b422cc54bde5bd7b53214807c5089692a7378bd4698086186e91961efad00543","classification":"UI-free passive render only"}
+}

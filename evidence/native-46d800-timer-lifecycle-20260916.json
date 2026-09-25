@@ -1,0 +1,26 @@
+{
+  "artifact": "native-46d800-timer-lifecycle",
+  "date": "2026-09-16",
+  "source": "evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+  "validator": "evidence/native-46d800-timer-lifecycle-20260916-validator.py",
+  "validator_sha256": "1ecae4fb027b8d5399fadae3d1c7311ed613aee001df5c1c429552d44c7cbb0b",
+  "source_sha256": "79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+  "object": "0x0046D800",
+  "PROVEN": [
+    "Teardown path at 0x0042C96A calls 0x00409050 with ECX=0x0046D800; 0x00409050 passes object+0x18 to indirect callback 0x0044303C and then calls 0x00408FD8. No release semantics are proven for either callback.",
+    "The matching registration at 0x0042C97F calls 0x00409068 with ECX=0x0046D800; 0x00409068 is a no-op return, so no additional timing mutation is proven there.",
+    "At 0x0042DE7D the main update path calls 0x00408FF0 with ECX=0x0046D800, then at 0x0042DE87 calls 0x00408FD4 to read the derived integer result.",
+    "On the alternate path, 0x0042DE9A repeats 0x00408FF0 with ECX=0x0046D800 before receiver dispatch.",
+    "The same path then passes 0x0046D800 to receiver slot +0x10 at 0x0042DEB1 and 0x0042DEC1, proving the ordering: timing update/read precedes receiver slot +0x10 dispatch."
+  ],
+  "INFERRED": [
+    "0x0042DE7D/0x0042DE9A are frame or iteration timing updates, and receiver slot +0x10 consumes the resulting timing context."
+  ],
+  "OPEN": [
+    "The exact lifecycle role of 0x0042DE7D/0x0042DE9A beyond their proven QPC update ordering.",
+    "The runtime target and full side effects of receiver slot +0x10."
+  ],
+  "qpc_contract": "evidence/native-46d800-qpc-contract-20260916.json",
+  "CONTRADICTED": [],
+  "result": "46d800_timer_update_precedes_receiver_slot10_proven"
+}

@@ -1,0 +1,13 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "initializer": "0x1202BF60..0x1202C125",
+  "facts": {
+    "initial_entry": "The initializer sets Client+0x84B8 to 1, stores Client+0x9588 into Client+0x84BC, and stores Client+0x958C into Client+0x84F0.",
+    "array_fill": "It then fills selector entries with Client+0x84BC[i] = start_x + i and Client+0x84F0[i] = constant_y for i in the bounded selector loop. The loop count is held in Client+0x84B8 and is clamped to at most 13.",
+    "producer_link": "Caller 0x1202CAE5 passes Client+0x84BC[i] as producer arg1 x, Client+0x84F0[i] as producer arg2 y, and i as producer arg3 selector. Therefore selector columns correspond to a horizontal sequence of MHDR x coordinates at a shared y coordinate.",
+    "consumer_link": "Mask consumer caller 0x1202CDF1 passes entity_index % Client+0x84B8 as the selector, matching this initialized selector domain.",
+    "boundary": "The array construction proves coordinate-domain provenance for selector columns. The surrounding routine adjusts the start/count using viewport and mode-dependent arithmetic, but this evidence does not assign a higher-level animation or resource name to the sequence."
+  },
+  "conclusion": "Client+0x84BC/+0x84F0 are parallel selector-coordinate arrays, not arbitrary filter metadata: each selector i maps to x=start_x+i and a common y. The producer consumes these coordinates to derive MHDR enable and expected-candidate entries."
+}

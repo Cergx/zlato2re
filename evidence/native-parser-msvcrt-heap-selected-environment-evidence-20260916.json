@@ -1,0 +1,28 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded environment-source check for allocator selector",
+  "provenance":[
+    "evidence/native-parser-msvcrt-heap-selected-current-env-20260916.json",
+    "evidence/native-parser-global-heap-marker-raw-evidence-20260916.json",
+    "evidence/native-parser-allocator-selector-imports-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "The current analysis process environment does not define __MSVCRT_HEAP_SELECTED.",
+      "The selector requests this variable from the native process environment via GetEnvironmentVariableA; the current analysis-process result is not evidence of the native game's value.",
+      "No repository-side launcher/config evidence setting __MSVCRT_HEAP_SELECTED was found in the bounded search corpus; existing matches are evidence records describing the selector itself."
+    ],
+    "INFERRED":[
+      "If the native game is launched without an external environment override, GetEnvironmentVariableA may return zero and the selector will follow its fallback path.",
+      "The comma-delimited mode grammar is likely an optional diagnostic/compatibility override rather than a value embedded in the executable."
+    ],
+    "OPEN":[
+      "The actual environment block of a running GoldenLand.exe process at selector execution.",
+      "Whether DXWnd, launcher, or user shell injects __MSVCRT_HEAP_SELECTED before native startup."
+    ],
+    "CONTRADICTED":[
+      "The claim that the current analysis process environment capture proves the native game's selector value."
+    ]
+  },
+  "decision":"Do not treat the absent variable in the analysis shell as native runtime proof; require a process-specific capture or launch trace for final grammar/mode claims."
+}

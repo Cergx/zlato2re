@@ -1,0 +1,25 @@
+{
+  "schema": "zlato2.native-door-server-client-field-comparison.v1",
+  "date": "2026-09-15",
+  "server": {
+    "producer": "Server.dll 0x14024584",
+    "record_base": "server_object+0x48",
+    "record_size": "0x108",
+    "known_behavior": "copies 0x42 DWORDs from parsed doors record into object+0x48",
+    "post_parse": ["record+0x14 bit 0x02 gates helper 0x14005E78(record+0x4C, record)", "0x14017528 consumes the record"]
+  },
+  "client": {
+    "consumer": "Client.dll initializer 0x12038D94 reached through registration method 0x120C6130",
+    "input": "15-DWORD descriptor",
+    "known_fields": {"+0x10": "Client-side kind selector", "+0x38": "consumed by initializer/resource path"}
+  },
+  "positional_candidates": [
+    {"offset": "0x00", "status": "candidate only", "reason": "same fixed record base; no proven cross-module pointer identity"},
+    {"offset": "0x10", "status": "candidate only", "reason": "Client uses descriptor+0x10 as kind selector; Server record field semantics not proven equivalent"},
+    {"offset": "0x2C", "status": "candidate only", "reason": "Client initializer reaches descriptor fields through +0x2C; Server record has no proven matching consumer"},
+    {"offset": "0x30", "status": "candidate only", "reason": "positional compatibility only"},
+    {"offset": "0x38", "status": "candidate only", "reason": "Client resource lookup consumes through +0x38; Server-side record field identity unresolved"}
+  ],
+  "negative_scope": "No byte equality, pointer equality, or direct Server.dll→Client.dll handoff is proven.",
+  "next_runtime_test": "capture Server object+0x48 and Client descriptor simultaneously at classified hits; compare offsets 0x00/0x10/0x2C/0x30/0x38 only after PID/context validation"
+}

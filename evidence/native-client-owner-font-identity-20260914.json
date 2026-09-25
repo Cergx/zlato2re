@@ -1,0 +1,23 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "owner": "0x121106A4",
+  "init_caller": {
+    "address": "0x120C9EEF",
+    "instruction": "mov ecx, 0x121106A4",
+    "call": "0x12030BBC"
+  },
+  "shared_registry_context": {
+    "font_init": "0x1202FFD0 receives ECX=owner, computes ECX=owner+0x04, and calls 0x1201A548 with descriptor+0x04 before construction; after construction it calls 0x12004384 with ECX=owner+0x04.",
+    "font_registration": "0x12004384 hashes descriptor+0x04 in the table rooted from its ECX context and stores the wrapper pointer in registry_node+0x04.",
+    "owner_lookup": "0x1202FE38 computes ECX=owner+0x04 and calls 0x1200454C; 0x1200454C preserves that ECX registry context while calling 0x1201A548 and returns lookup_record+0x04.",
+    "identity": "The insertion and lookup paths use the same concrete context pointer owner+0x04 and the same backend 0x1201A548, not merely similarly shaped objects."
+  },
+  "key_equality": {
+    "font_script": "build/native-stage/scripts/fonts.scr contains name: debug_info.",
+    "owner_callsite": "0x120350FE pushes address 0x12125560, whose raw bytes are debug_info\\0, before 0x1202FE38.",
+    "meaning": "The font descriptor registration key and owner lookup key are the same literal debug_info."
+  },
+  "static_conclusion": "If the 0x120C9EEF initializer executes successfully, the debug_info resource loads, and the registration path reaches 0x12004384, then owner lookup debug_info resolves the registered font wrapper and wrapper+0x00 is the CreateFontA HFONT consumed by 0x12030584.",
+  "runtime_boundary": "Static disassembly does not establish successful initialization, resource loading, CreateFontA success, or actual GetDC/TextOutA/ReleaseDC execution."
+}

@@ -1,0 +1,49 @@
+
+E:/Games/zlato2/Server.dll:	file format coff-i386
+
+Disassembly of section .text:
+
+1405cbf0 <GetServerAPI>:
+14072610: 8b 54 24 0c                  	movl	0xc(%esp), %edx
+14072614: 8b 4c 24 04                  	movl	0x4(%esp), %ecx
+14072618: 85 d2                        	testl	%edx, %edx
+1407261a: 74 47                        	je	0x14072663 <GetServerAPI+0x15a73>
+1407261c: 33 c0                        	xorl	%eax, %eax
+1407261e: 8a 44 24 08                  	movb	0x8(%esp), %al
+14072622: 57                           	pushl	%edi
+14072623: 8b f9                        	movl	%ecx, %edi
+14072625: 83 fa 04                     	cmpl	$0x4, %edx
+14072628: 72 2d                        	jb	0x14072657 <GetServerAPI+0x15a67>
+1407262a: f7 d9                        	negl	%ecx
+1407262c: 83 e1 03                     	andl	$0x3, %ecx
+1407262f: 74 08                        	je	0x14072639 <GetServerAPI+0x15a49>
+14072631: 2b d1                        	subl	%ecx, %edx
+14072633: 88 07                        	movb	%al, (%edi)
+14072635: 47                           	incl	%edi
+14072636: 49                           	decl	%ecx
+14072637: 75 fa                        	jne	0x14072633 <GetServerAPI+0x15a43>
+14072639: 8b c8                        	movl	%eax, %ecx
+1407263b: c1 e0 08                     	shll	$0x8, %eax
+1407263e: 03 c1                        	addl	%ecx, %eax
+14072640: 8b c8                        	movl	%eax, %ecx
+14072642: c1 e0 10                     	shll	$0x10, %eax
+14072645: 03 c1                        	addl	%ecx, %eax
+14072647: 8b ca                        	movl	%edx, %ecx
+14072649: 83 e2 03                     	andl	$0x3, %edx
+1407264c: c1 e9 02                     	shrl	$0x2, %ecx
+1407264f: 74 06                        	je	0x14072657 <GetServerAPI+0x15a67>
+14072651: f3 ab                        	rep		stosl	%eax, %es:(%edi)
+14072653: 85 d2                        	testl	%edx, %edx
+14072655: 74 06                        	je	0x1407265d <GetServerAPI+0x15a6d>
+14072657: 88 07                        	movb	%al, (%edi)
+14072659: 47                           	incl	%edi
+1407265a: 4a                           	decl	%edx
+1407265b: 75 fa                        	jne	0x14072657 <GetServerAPI+0x15a67>
+1407265d: 8b 44 24 08                  	movl	0x8(%esp), %eax
+14072661: 5f                           	popl	%edi
+14072662: c3                           	retl
+14072663: 8b 44 24 04                  	movl	0x4(%esp), %eax
+14072667: c3                           	retl
+14072668: 6a 02                        	pushl	$0x2
+1407266a: e8 71 a3 ff ff               	calll	0x1406c9e0 <GetServerAPI+0xfdf0>
+1407266f: 59                           	popl	%ecx

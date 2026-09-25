@@ -1,0 +1,12 @@
+{
+  "pid": 9336,
+  "hwnd": "0x8066e",
+  "input": "VK_DOWN key down/up while native pause overlay visible",
+  "result": "overlay unchanged; no visible selection/navigation",
+  "evidence": "evidence/native-pid9336-pause-key-down.png",
+  "static_next": "0x0040AFB3 cursor timing/state branch, not hit-test proven",
+  "claims": [
+    "0x40AFB3 reads/updates EBX+0xFC8/+0xFCC/+0xFD0 and timing counters",
+    "no pause command semantics inferred"
+  ]
+}

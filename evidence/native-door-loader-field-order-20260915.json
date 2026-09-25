@@ -1,0 +1,28 @@
+{
+  "date": "20260915",
+  "scope": "GoldenLand.exe BLK_DOOR loader and serialized l10_1.lvl payload",
+  "binary": "G:/goldenLand2/game/GoldenLand.exe",
+  "asset": "G:/goldenLand2/app/public/assets/levels/lvl/l10_1.lvl",
+  "facts": [
+    "The BLK_DOOR parser starts at 0x4272CF, looks up literal key 0x484CB4, initializes its six-field aggregate at EBP-0x664 through 0x428040, and reads a signed record count via 0x4011AC.",
+    "The six serialized strings are copied into aggregate offsets +0x000, +0x210, +0x108, +0x318, +0x420, and +0x528 respectively. The order is: door/static key, open TDSC name, close TDSC name, CGRP name, parameter-1 group name, static name.",
+    "Each string is bounded to at most 0x103 bytes before copying; each aggregate string slot is 0x108 bytes, matching 0x428040 zero stores at offsets 0x000, 0x108, 0x210, 0x318, 0x420, and 0x528.",
+    "The completed aggregate is copied as 0x18C DWORDs (0x630 bytes) from EBP-0x664 into the level record table at level+0x24154+index*0x630. The record index is incremented at 0x42763D.",
+    "Immediately after the record copy, 0x427679..0x42768A inserts the first aggregate string through 0x40358C with associated value equal to the record index. The helper is a chained string-key registry insert/update, not a Client.dll descriptor registration call.",
+    "Concrete l10_1.lvl evidence: BLK_DOOR at file offset 0x55517 has declared payload size 916 and count 7. Record 0 starts with door_top_1, open TDSC L10_1_T22_to_open_top_house, close TDSC L10_1_T18_to_close_top_house, CGRP cellgrp_into_top_house, parameter-1 default, and static name L10_1_static_0. The six-string record sequence consumes the declared block boundary; no extra field is implied.",
+    "The native GoldenLand loader therefore establishes a six-string level-record schema and a key-to-index registry, but the inspected code contains no call into Client.dll 0x120C6130 and no descriptor pointer. The BLK_DOOR-to-Client descriptor mapping remains an external/indirect boundary, not a proven direct handoff.",
+    "This distinction is independent of the Client export table: out_client_api+0x50 is 0x120C9C14, while Client-object vtable 0x121332A0+0x50 is 0x120C6130; neither is promoted as a BLK_DOOR caller here."
+  ],
+  "disassembly": {
+    "door_loader": "0x4272CF..0x42769D",
+    "door_initializer": "0x428040..0x42807D",
+    "string_registry": "0x40358C..0x403696",
+    "record_accessor": "0x428900..0x428925"
+  },
+  "verification": {
+    "binary_disassembly": "llvm-objdump bounded ranges",
+    "asset_parse": "stdlib parser decoded count and six length-prefixed strings per record",
+    "status": "static verified"
+  },
+  "next_pivot": "Trace consumers of GoldenLand door-record accessor 0x428900 and the level interface vtable +0x2C; search for the external bridge that turns the record index/key into Client descriptor data, without repeating the Client vtable +0x50 receiver census."
+}

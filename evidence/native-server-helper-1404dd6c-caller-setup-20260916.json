@@ -1,0 +1,13 @@
+{
+  "artifact":"native-server-helper-1404dd6c-caller-setup",
+  "date":"2026-09-16",
+  "scope":{"caller":"0x1404E07F","global":"0x14088DF8"},
+  "derived_from":[
+    {"path":"evidence/native-server-helper-1404dd6c-type4-20260916.txt","sha256":"66941437a82b57739df19ab9af081a73fee32b603f5af92c642d7bd37c47b8d1"},
+    {"path":"evidence/native-server-helper-1404dd6c-caller-setup-validator.py","sha256":"0003bfe73954f74fca8c104f958bbf9053b40ba8068b3fb03ebf4bdea67abd7f"}
+  ],
+  "setup":["0x1404E076 movl [0x14088DF8],ECX","0x1404E07C addl $0x24,ECX; object alias = [global]+0x24","0x1404E07F call 0x14030F98 with that object alias","0x1404E08C reloads [global] and 0x1404E092 forms the same global+0x24 alias","0x1404E095 stores that alias for the nonzero scan path","0x1404E099 loads [global+0x2C], which aliases object+0x8"],
+  "contract":{"gate":"EAX from popcount(object=[global]+0x24) is tested at 0x1404E084; zero selects E202 and nonzero selects E08C","fields":{"object_plus_8":"bitmap size/bit-count basis; [global+0x2C]","object_plus_c":"bitmap data pointer; [global+0x30]","scan_bound":"same value as bitmap_size: [global+0x2C] == object+0x8"}},
+  "classification":{"PROVEN":["0x1404E076 loads [0x14088DF8], 0x1404E07C adds 0x24, and 0x1404E07F calls 0x14030F98 with the resulting alias.","The same [global]+0x24 alias is retained at 0x1404E095 for the nonzero branch.","0x1404E099 reads [global+0x2C], exactly object+0x8 for the alias; callee 0x14030F9E consumes object+0x8 as the bit-count basis.","Therefore scan_bound == bitmap_size == dword([global+0x24]+0x8)."],"INFERRED":["The alias [global]+0x24 is the bitmap object consumed by popcount.","object+0xC / [global+0x30] is the bitmap data pointer."],"OPEN":["Runtime contents and allocation of bitmap data at [global+0x30]."],"CONTRADICTED":["The former hypothesis that [global+0x2C] was an independent scan bound."]},
+  "provenance":["evidence/native-server-helper-1404dd6c-type4-20260916.txt","evidence/native-server-helper-1404dd6c-caller-setup-validator.py"]
+}

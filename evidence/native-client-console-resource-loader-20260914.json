@@ -1,0 +1,22 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "loader": {
+    "address": "0x120223B8",
+    "context": "ECX is the console/resource manager context.",
+    "input_validation": "Normalizes record index at *arg2 to -1 when >=0x80; valid indices address 0x88-byte slots.",
+    "comparison": "Compares 0x7C bytes at slot+0x10 against the incoming record payload.",
+    "unchanged": "If payload matches and slot+0x0C is non-null, returns success without backend work.",
+    "replacement": "On mismatch, releases the old slot resource through 0x120228A8, then invokes context+0x4438 vtable slot +0x18 with the new record/resource arguments.",
+    "copy": "On successful backend update, copies the record payload into the selected 0x88-byte slot."
+  },
+  "accessors": {
+    "0x12022838": "For resource index <0x80, checks slot+0x04 and slot+0x0C; invokes resource vtable +0x60, and on success marks context+0x4404=1, releases the prior resource through vtable +0x6C, clears slot+0x08, and returns slot+0x0C.",
+    "0x120228A8": "For resource index <0x80, clears the 0x88-byte slot and releases slot+0x0C through vtable +0x08."
+  },
+  "console_callsite": {
+    "initializer": "0x12098E34 sets global state 0x12110D20..0x12110D88 and calls 0x120223B8.",
+    "surface_or_backend": "The loader explicitly uses manager+0x4438 vtable +0x18; this is a console resource backend path, not yet identified as the text surface at manager+0x4434."
+  },
+  "certainty": "Slot size, payload comparison, replacement, release, copy, and vtable offsets are directly established. Exact semantic names for the 0x88-byte record and +0x18 backend operation remain open."
+}

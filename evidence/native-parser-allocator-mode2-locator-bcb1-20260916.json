@@ -1,0 +1,34 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded mode-2 locator and 0x0043BD08 quantity contract",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67726-67763",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74428-74461",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74462-74478",
+    "evidence/native-parser-allocator-mode2-record-update-callers-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "Mode-2 cleanup caller 0x00437456 selects the 0x0043BCB1 path only when global allocator mode 0x0047DD08 equals 2.",
+      "0x0043BCB1 locates a registry node covering the supplied address, rejects addresses not 16-byte aligned, and rejects offsets below 0x100 within the 0x1000 page.",
+      "For an accepted address, 0x0043BCB1 returns a pointer into the page's backing byte area and outputs the registry node and page base through its pointer arguments.",
+      "At 0x004374A3, the returned backing-byte pointer is passed to 0x0043BD08; 0x0043BD08 reads that saved byte-code, adds it to the selected page record first field, clears the byte to zero, and resets record+4 to 0xF1.",
+      "The same 0x0043BD08 helper maps its second pointer argument to a page record using a 0x1000 shift, but this mode-2 caller provides no explicit size>>4 scaling at the call site."
+    ],
+    "INFERRED":[
+      "The mode-2 caller is releasing/finalizing a previously recorded backing-stream extent rather than creating a new 16-byte-scaled request.",
+      "The saved backing byte-code is likely already expressed in the record first-field unit, because BD08 adds it directly without conversion.",
+      "The locator's 16-byte alignment requirement suggests the backing-stream positions are 16-byte-granular, but it does not alone prove the byte-code's numeric unit."
+    ],
+    "OPEN":[
+      "Whether the mode-2 saved byte-code numerically equals 16-byte blocks or uses a separate compact code.",
+      "Exact lifecycle meaning of 0x00437456's object argument and why it finalizes the located byte.",
+      "Whether indirect callers add other quantity representations before 0x0043BD08."
+    ],
+    "CONTRADICTED":[
+      "The claim that mode-2 caller 0x004374A3 independently proves the explicit size>>4 scaling seen in the A2xx producer loop.",
+      "The claim that 0x0043BD08 receives a freshly computed size in this mode-2 caller; it receives a saved backing-byte pointer."
+    ]
+  },
+  "decision":"For the A2xx loop, mode-2 dispatch and 16-byte producer scaling are proven through A106-A10E and A216-A270. Keep the separate 0x004374A3 mode-2 cleanup caller distinct: it passes a saved backing-byte pointer and has no immediate size>>4 at its callsite."
+}

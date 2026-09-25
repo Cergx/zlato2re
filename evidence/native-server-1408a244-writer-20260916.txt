@@ -1,0 +1,81 @@
+
+E:/Games/zlato2/Server.dll:	file format coff-i386
+
+Disassembly of section .text:
+
+1405cbf0 <GetServerAPI>:
+140701d0: e8 fb bb ff ff               	calll	0x1406bdd0 <GetServerAPI+0xf1e0>
+140701d5: 59                           	popl	%ecx
+140701d6: 3b c3                        	cmpl	%ebx, %eax
+140701d8: 59                           	popl	%ecx
+140701d9: 74 30                        	je	0x1407020b <GetServerAPI+0x1361b>
+140701db: 40                           	incl	%eax
+140701dc: 8b c8                        	movl	%eax, %ecx
+140701de: 38 18                        	cmpb	%bl, (%eax)
+140701e0: 74 0e                        	je	0x140701f0 <GetServerAPI+0x13600>
+140701e2: 80 39 3b                     	cmpb	$0x3b, (%ecx)
+140701e5: 75 04                        	jne	0x140701eb <GetServerAPI+0x135fb>
+140701e7: 88 19                        	movb	%bl, (%ecx)
+140701e9: eb 01                        	jmp	0x140701ec <GetServerAPI+0x135fc>
+140701eb: 41                           	incl	%ecx
+140701ec: 38 19                        	cmpb	%bl, (%ecx)
+140701ee: 75 f2                        	jne	0x140701e2 <GetServerAPI+0x135f2>
+140701f0: 6a 0a                        	pushl	$0xa
+140701f2: 53                           	pushl	%ebx
+140701f3: 50                           	pushl	%eax
+140701f4: e8 34 b4 ff ff               	calll	0x1406b62d <GetServerAPI+0xea3d>
+140701f9: 83 c4 0c                     	addl	$0xc, %esp
+140701fc: 83 f8 02                     	cmpl	$0x2, %eax
+140701ff: 74 1d                        	je	0x1407021e <GetServerAPI+0x1362e>
+14070201: 83 f8 03                     	cmpl	$0x3, %eax
+14070204: 74 18                        	je	0x1407021e <GetServerAPI+0x1362e>
+14070206: 83 f8 01                     	cmpl	$0x1, %eax
+14070209: 74 13                        	je	0x1407021e <GetServerAPI+0x1362e>
+1407020b: 8d 45 fc                     	leal	-0x4(%ebp), %eax
+1407020e: 50                           	pushl	%eax
+1407020f: e8 98 fe ff ff               	calll	0x140700ac <GetServerAPI+0x134bc>
+14070214: 80 7d fc 06                  	cmpb	$0x6, -0x4(%ebp)
+14070218: 59                           	popl	%ecx
+14070219: 1b c0                        	sbbl	%eax, %eax
+1407021b: 83 c0 03                     	addl	$0x3, %eax
+1407021e: 5b                           	popl	%ebx
+1407021f: c9                           	leave
+14070220: c3                           	retl
+14070221: 33 c0                        	xorl	%eax, %eax
+14070223: 6a 00                        	pushl	$0x0
+14070225: 39 44 24 08                  	cmpl	%eax, 0x8(%esp)
+14070229: 68 00 10 00 00               	pushl	$0x1000                 # imm = 0x1000
+1407022e: 0f 94 c0                     	sete	%al
+14070231: 50                           	pushl	%eax
+14070232: ff 15 18 71 07 14            	calll	*0x14077118
+14070238: 85 c0                        	testl	%eax, %eax
+1407023a: a3 44 a2 08 14               	movl	%eax, 0x1408a244
+1407023f: 74 36                        	je	0x14070277 <GetServerAPI+0x13687>
+14070241: e8 93 fe ff ff               	calll	0x140700d9 <GetServerAPI+0x134e9>
+14070246: 83 f8 03                     	cmpl	$0x3, %eax
+14070249: a3 48 a2 08 14               	movl	%eax, 0x1408a248
+1407024e: 75 0d                        	jne	0x1407025d <GetServerAPI+0x1366d>
+14070250: 68 f8 03 00 00               	pushl	$0x3f8                  # imm = 0x3F8
+14070255: e8 cc 00 00 00               	calll	0x14070326 <GetServerAPI+0x13736>
+1407025a: 59                           	popl	%ecx
+1407025b: eb 0a                        	jmp	0x14070267 <GetServerAPI+0x13677>
+1407025d: 83 f8 02                     	cmpl	$0x2, %eax
+14070260: 75 18                        	jne	0x1407027a <GetServerAPI+0x1368a>
+14070262: e8 06 0c 00 00               	calll	0x14070e6d <GetServerAPI+0x1427d>
+14070267: 85 c0                        	testl	%eax, %eax
+14070269: 75 0f                        	jne	0x1407027a <GetServerAPI+0x1368a>
+1407026b: ff 35 44 a2 08 14            	pushl	0x1408a244
+14070271: ff 15 14 71 07 14            	calll	*0x14077114
+14070277: 33 c0                        	xorl	%eax, %eax
+14070279: c3                           	retl
+1407027a: 6a 01                        	pushl	$0x1
+1407027c: 58                           	popl	%eax
+1407027d: c3                           	retl
+1407027e: a1 48 a2 08 14               	movl	0x1408a248, %eax
+14070283: 56                           	pushl	%esi
+14070284: 83 f8 03                     	cmpl	$0x3, %eax
+14070287: 57                           	pushl	%edi
+14070288: 75 66                        	jne	0x140702f0 <GetServerAPI+0x13700>
+1407028a: 53                           	pushl	%ebx
+1407028b: 33 db                        	xorl	%ebx, %ebx
+1407028d: 39 1d 38 a2 08 14            	cmpl	%ebx, 0x1408a238

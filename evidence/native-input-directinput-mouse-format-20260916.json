@@ -1,0 +1,23 @@
+{
+  "schema":"zlato2.native-input-directinput-mouse-format.v2",
+  "binary":"G:/goldenLand2/game/GoldenLand.exe",
+  "format_pointer":"0x00443208",
+  "object_table":"0x0042FFA0",
+  "raw_facts":{
+    "dwSize":"0x18",
+    "dwObjSize":"0x10",
+    "dwFlags":"0x2",
+    "dwDataSize":"0x10",
+    "dwNumObjs":7
+  },
+  "objects":[
+    {"offset":"0x0","type":"0xFFFF03","optional":false,"meaning":"relative axis"},
+    {"offset":"0x4","type":"0xFFFF03","optional":false,"meaning":"relative axis"},
+    {"offset":"0x8","type":"0x80FFFF03","optional":true,"meaning":"relative axis Z"},
+    {"offset":"0xC","type":"0xFFFF0C","optional":false,"meaning":"button 0"},
+    {"offset":"0xD","type":"0xFFFF0C","optional":false,"meaning":"button 1"},
+    {"offset":"0xE","type":"0x80FFFF0C","optional":true,"meaning":"button 2"},
+    {"offset":"0xF","type":"0x80FFFF0C","optional":true,"meaning":"button 3"}
+  ],
+  "conclusion":"EBX+0xF20 is a 16-byte DirectInput relative mouse state: three 32-bit relative axes followed by four button bytes. X/Y and buttons 0/1 are required; Z and buttons 2/3 carry DIDFT_OPTIONAL. The input manager's F2C/F2D/F2E reads are therefore button-state reads from this buffer; F58/F5C/F60 are separate window-event latches."
+}

@@ -1,0 +1,21 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "initializer_callers": [
+    "0x12028835",
+    "0x120288C8",
+    "0x12028951",
+    "0x1202DE0D",
+    "0x1202DE6D",
+    "0x1202E0CF",
+    "0x1202E187"
+  ],
+  "facts": {
+    "common_entry": "All listed callsites invoke routine 0x1202C8AC, whose second stack argument is the mode value later compared against 1, 2, 3, and 4.",
+    "coordinate_source": "At 0x1202C8CD..0x1202C8DA the first descriptor argument fields +0x04 and +0x08 are arithmetic-shifted right by one and stored as the initial Client coordinate pair +0x9588/+0x958C.",
+    "post_init_scan": "After 0x1202BF60 returns, 0x1202C96D..0x1202C9B2 iterates the selector coordinates and tests bit 0x1 in each of the four MHDR uint32 fields at chunk offsets +0x00/+0x04/+0x08/+0x0C.",
+    "dispatch": "The resulting scan state dispatches to mode-specific routines: mode 4 to 0x1202C6F0, mode 3 to 0x1202C868, and other values to 0x1202C424. The disassembly does not assign high-level names to these paths.",
+    "boundary": "This establishes the shared setup/scan pipeline and the mode dispatch targets. It does not prove that MHDR bit 0x1 has a named semantic beyond candidate-availability gating, nor does it assign names to modes 1..4."
+  },
+  "conclusion": "Multiple callsites share one descriptor-derived selector initialization and MHDR flag scan. The selector sequence is consumed before mode-specific rendering/setup dispatch, confirming that candidate availability is a precondition for those paths."
+}

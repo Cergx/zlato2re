@@ -1,0 +1,34 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded mode-2 record second-field semantics recovery",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74481-74518",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74606-74618",
+    "evidence/native-parser-allocator-mode2-registry-constructor-43ba55-20260916.json",
+    "evidence/native-parser-allocator-mode2-block-protocol-43bcb1-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "Constructor initializes every page record's second field at +0x04 to 0xF1.",
+      "0x0043BD4D scans records and requires first_field >= requested_value and second_field > requested_value before calling 0x0043BF55.",
+      "After 0x0043BF55 succeeds, 0x0043BD4D writes the requested value into record+0x04; thus the second field is a mutable strict upper bound/capacity boundary for the record's first-field value.",
+      "0x0043BD08 increments the record first field by a caller byte count, clears the caller byte, and resets record+0x04 to 0xF1 after the update.",
+      "The same record layout is used from both node+0x18 and later records at +8-byte intervals; the second field is not a fixed type tag because 0x0043BD4D overwrites it with the new bound."
+    ],
+    "INFERRED":[
+      "0xF1 is an initial/reset upper bound (241 decimal), not a record kind or lifecycle enum.",
+      "The first field tracks a per-page quantity or occupancy, while the second field limits the largest value that can be accepted before 0x0043BF55 adjusts/extends state.",
+      "The 0x0043BD08 reset to 0xF1 likely reopens the record's full bound after its byte counter is consumed."
+    ],
+    "OPEN":[
+      "Exact unit of the first-field quantity and why its threshold is 0xF0.",
+      "Full allocation/adjustment semantics of 0x0043BF55.",
+      "Whether 0xF1 represents byte capacity, block count, or another 8-bit page-local limit."
+    ],
+    "CONTRADICTED":[
+      "The hypothesis that record+0x04 = 0xF1 is an immutable type/state tag.",
+      "The hypothesis that 0x0043BD08's 0xF1 write is merely initialization; it also resets a live record after each update."
+    ]
+  },
+  "decision":"Model each 8-byte record as (mutable quantity, strict upper bound); treat 0xF1 as reset bound and defer the quantity's unit until 0x0043BF55 is decoded."
+}

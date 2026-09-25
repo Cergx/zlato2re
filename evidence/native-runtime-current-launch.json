@@ -1,0 +1,12 @@
+{
+  "launcher": "runtime/launcher/start-dxwnd.cmd",
+  "launch_result": "approved launcher executed successfully; existing native instance remained active",
+  "pid": 9336,
+  "hwnd": "0x0807CE",
+  "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+  "visible": true,
+  "binary": "E:/Games/zlato22/GoldenLand.exe",
+  "sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+  "runtime_scope": "process/window existence only; no input transition claimed",
+  "timestamp_utc": "2026-09-13T11:14:19.141112+00:00"
+}

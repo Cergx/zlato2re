@@ -1,0 +1,28 @@
+{
+  "date": "20260916",
+  "assets": "G:/ws/zlato2re/build/native-stage/levels/lvl/*.lvl",
+  "coverage": {
+    "level_files": 175,
+    "files_with_blk_door": 175,
+    "records": 226,
+    "parser": "established BLK_DOOR grammar: count plus six length-prefixed byte strings"
+  },
+  "observed_position_patterns": {
+    "0": "door identifier; all 226 values match /^(door_|DOOR_|low_|high_)/",
+    "1": "open/action trigger identifier; all 226 values are level-prefixed trigger-like identifiers",
+    "2": "close/action trigger identifier; all 226 values are level-prefixed trigger-like identifiers",
+    "3": "collision-group-like identifier; 216 values begin CG/cg/Cg, remaining names are non-empty custom identifiers",
+    "4": "alternate/default identifier; 222 values begin default/ALT/alt/Alt/alternate, remaining names are custom identifiers",
+    "5": "level static-resource-like identifier; all 226 values are level-prefixed identifiers"
+  },
+  "facts": [
+    "Across every staged level, BLK_DOOR records preserve a six-position naming convention consistent with door identity, open trigger, close trigger, collision group, alternate/default resource, and static resource.",
+    "The two non-door-prefixed identifiers are low_door_to_portal and high_door_to_portal in l18_2; they retain the same six-position record grammar and trigger/collision/alternate/static naming pattern.",
+    "This is serialized asset evidence only. It does not map any position to Client descriptor offsets or prove descriptor+0x38 semantics."
+  ],
+  "verification": {
+    "boundary_validation": "inherited established parser validation for all 175 files",
+    "additional_check": "all 226 records decoded as six strings; no record-count or payload-boundary exception"
+  },
+  "status": "cross-level positional inventory verified; native field mapping pending"
+}

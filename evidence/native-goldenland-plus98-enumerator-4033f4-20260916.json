@@ -1,0 +1,33 @@
+{
+  "artifact":"native-goldenland-plus98-enumerator-4033f4",
+  "date":"2026-09-16",
+  "source":"evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+  "source_sha256":"79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+  "validator":"evidence/native-goldenland-plus98-enumerator-4033f4-20260916-validator.py",
+  "validator_sha256":"ef7d8ee2f73f63dac9222bcdae8b6801d643df94cc851e9d9c9cd2ef385ce329",
+  "target":"0x004033F4",
+  "range":"0x004033F4-0x0040346A",
+  "receiver":"0x0046C1E8+0x08",
+  "PROVEN":[
+    "The function saves ECX as receiver, reads one explicit stack argument at 0x14 after its four register saves, and returns with RET 0x4; ABI is ECX receiver plus out_array pointer.",
+    "It calls 0x00403470 with the same ECX receiver and treats EAX as total linked-node count.",
+    "When out_array is non-null and count is nonzero, it loads global 0x00454810, calls its vtable slot +0x04 with zero, zero, and 4*count, and stores the returned output-array pointer through *out_array.",
+    "When out_array is null, allocation and fill are skipped, but the total count is still returned.",
+    "It reads receiver field +0x04 as an upper-level slot count and receiver field +0x0C as an array of slot pointers.",
+    "For each non-null slot, it traverses node chains through node+0x08 and writes node+0x04 into the single allocated output array; node+0x00 is not copied by this function.",
+    "It returns the count from 0x00403470 and caller-cleans the out_array argument with RET 0x4."
+  ],
+  "INFERRED":[
+    "The output array contains the node+0x04 values consumed by 0x0042B3F8; the outer slot pointers and node objects remain internal enumeration structures.",
+    "The linked-list nodes represent nested provider entries grouped by receiver upper-level slot."
+  ],
+  "OPEN":[
+    "Exact identity and ownership of global object 0x00454810 and its vtable slot +0x04.",
+    "Whether each node+0x04 value is always the object whose +0x548 flag is set by 0x0042B3F8.",
+    "Semantic meaning of node+0x00."
+  ],
+  "CONTRADICTED":[
+    "Previous version incorrectly claimed node+0x00 was copied to a first output stream and that a second output stream existed; the disassembly proves a single node+0x04 output stream."
+  ],
+  "result":"plus98_single_node_value_output_contract_corrected"
+}

@@ -1,0 +1,246 @@
+
+E:/Games/zlato22/GoldenLand.exe:	file format coff-i386
+
+Disassembly of section .text:
+
+00401000 <.text>:
+  415000: 85 a6 08 00 00 8b            	testl	%esp, -0x74fffff8(%esi)
+  415006: 0d 30 d8 46 00               	orl	$0x46d830, %eax         # imm = 0x46D830
+  41500b: 8b 31                        	movl	(%ecx), %esi
+  41500d: 8b bd 30 21 00 00            	movl	0x2130(%ebp), %edi
+  415013: f7 df                        	negl	%edi
+  415015: b8 35 91 cb 9f               	movl	$0x9fcb9135, %eax       # imm = 0x9FCB9135
+  41501a: 03 bc 24 2c 04 00 00         	addl	0x42c(%esp), %edi
+  415021: f7 ef                        	imull	%edi
+  415023: 8d 44 24 1c                  	leal	0x1c(%esp), %eax
+  415027: 03 d7                        	addl	%edi, %edx
+  415029: c1 fa 0e                     	sarl	$0xe, %edx
+  41502c: c1 ff 1f                     	sarl	$0x1f, %edi
+  41502f: 2b d7                        	subl	%edi, %edx
+  415031: 8d 7c 24 0c                  	leal	0xc(%esp), %edi
+  415035: 57                           	pushl	%edi
+  415036: 50                           	pushl	%eax
+  415037: 52                           	pushl	%edx
+  415038: ff 56 74                     	calll	*0x74(%esi)
+  41503b: 8b f0                        	movl	%eax, %esi
+  41503d: 33 ff                        	xorl	%edi, %edi
+  41503f: 85 f6                        	testl	%esi, %esi
+  415041: 0f 86 52 08 00 00            	jbe	0x415899 <.text+0x14899>
+  415047: 6a 18                        	pushl	$0x18
+  415049: 8b cb                        	movl	%ebx, %ecx
+  41504b: e8 90 e3 ff ff               	calll	0x4133e0 <.text+0x123e0>
+  415050: ff 74 bc 1c                  	pushl	0x1c(%esp,%edi,4)
+  415054: 8b cb                        	movl	%ebx, %ecx
+  415056: e8 85 e3 ff ff               	calll	0x4133e0 <.text+0x123e0>
+  41505b: ff 74 bc 0c                  	pushl	0xc(%esp,%edi,4)
+  41505f: 8b cb                        	movl	%ebx, %ecx
+  415061: e8 06 d8 ff ff               	calll	0x41286c <.text+0x1186c>
+  415066: 83 c7 01                     	addl	$0x1, %edi
+  415069: 3b fe                        	cmpl	%esi, %edi
+  41506b: 72 da                        	jb	0x415047 <.text+0x14047>
+  41506d: 8b 84 24 2c 04 00 00         	movl	0x42c(%esp), %eax
+  415074: 8b 80 60 46 00 00            	movl	0x4660(%eax), %eax
+  41507a: 3d 55 15 00 00               	cmpl	$0x1555, %eax           # imm = 0x1555
+  41507f: 7d 4d                        	jge	0x4150ce <.text+0x140ce>
+  415081: 8b 0d 30 d8 46 00            	movl	0x46d830, %ecx
+  415087: 8b 31                        	movl	(%ecx), %esi
+  415089: 8b bd 30 21 00 00            	movl	0x2130(%ebp), %edi
+  41508f: f7 df                        	negl	%edi
+  415091: b8 35 91 cb 9f               	movl	$0x9fcb9135, %eax       # imm = 0x9FCB9135
+  415096: 03 bc 24 2c 04 00 00         	addl	0x42c(%esp), %edi
+  41509d: f7 ef                        	imull	%edi
+  41509f: 68 00 5c 46 00               	pushl	$0x465c00               # imm = 0x465C00
+  4150a4: 68 00 5d 46 00               	pushl	$0x465d00               # imm = 0x465D00
+  4150a9: 03 d7                        	addl	%edi, %edx
+  4150ab: c1 fa 0e                     	sarl	$0xe, %edx
+  4150ae: c1 ff 1f                     	sarl	$0x1f, %edi
+  4150b1: 2b d7                        	subl	%edi, %edx
+  4150b3: 52                           	pushl	%edx
+  4150b4: ff 56 7c                     	calll	*0x7c(%esi)
+  4150b7: 8b f0                        	movl	%eax, %esi
+  4150b9: 85 f6                        	testl	%esi, %esi
+  4150bb: 0f 85 f6 06 00 00            	jne	0x4157b7 <.text+0x147b7>
+  4150c1: 8b 84 24 2c 04 00 00         	movl	0x42c(%esp), %eax
+  4150c8: 8b 80 60 46 00 00            	movl	0x4660(%eax), %eax
+  4150ce: 3d 55 15 00 00               	cmpl	$0x1555, %eax           # imm = 0x1555
+  4150d3: 0f 8d 56 02 00 00            	jge	0x41532f <.text+0x1432f>
+  4150d9: 8d 44 24 2c                  	leal	0x2c(%esp), %eax
+  4150dd: 33 d2                        	xorl	%edx, %edx
+  4150df: 89 10                        	movl	%edx, (%eax)
+  4150e1: 89 50 04                     	movl	%edx, 0x4(%eax)
+  4150e4: 89 50 08                     	movl	%edx, 0x8(%eax)
+  4150e7: 89 50 0c                     	movl	%edx, 0xc(%eax)
+  4150ea: 89 50 10                     	movl	%edx, 0x10(%eax)
+  4150ed: 89 50 14                     	movl	%edx, 0x14(%eax)
+  4150f0: 89 50 18                     	movl	%edx, 0x18(%eax)
+  4150f3: 89 50 1c                     	movl	%edx, 0x1c(%eax)
+  4150f6: 89 50 20                     	movl	%edx, 0x20(%eax)
+  4150f9: 89 50 24                     	movl	%edx, 0x24(%eax)
+  4150fc: 89 50 28                     	movl	%edx, 0x28(%eax)
+  4150ff: 89 50 2c                     	movl	%edx, 0x2c(%eax)
+  415102: 89 50 30                     	movl	%edx, 0x30(%eax)
+  415105: 89 50 34                     	movl	%edx, 0x34(%eax)
+  415108: 89 50 38                     	movl	%edx, 0x38(%eax)
+  41510b: 89 50 3c                     	movl	%edx, 0x3c(%eax)
+  41510e: 89 50 40                     	movl	%edx, 0x40(%eax)
+  415111: 89 50 44                     	movl	%edx, 0x44(%eax)
+  415114: 89 50 48                     	movl	%edx, 0x48(%eax)
+  415117: 89 50 4c                     	movl	%edx, 0x4c(%eax)
+  41511a: 89 50 50                     	movl	%edx, 0x50(%eax)
+  41511d: 89 50 54                     	movl	%edx, 0x54(%eax)
+  415120: 89 50 58                     	movl	%edx, 0x58(%eax)
+  415123: 89 50 5c                     	movl	%edx, 0x5c(%eax)
+  415126: 89 50 60                     	movl	%edx, 0x60(%eax)
+  415129: 89 50 64                     	movl	%edx, 0x64(%eax)
+  41512c: 89 50 68                     	movl	%edx, 0x68(%eax)
+  41512f: 89 50 6c                     	movl	%edx, 0x6c(%eax)
+  415132: 89 50 70                     	movl	%edx, 0x70(%eax)
+  415135: 89 50 74                     	movl	%edx, 0x74(%eax)
+  415138: 89 50 78                     	movl	%edx, 0x78(%eax)
+  41513b: 89 50 7c                     	movl	%edx, 0x7c(%eax)
+  41513e: 89 90 80 00 00 00            	movl	%edx, 0x80(%eax)
+  415144: 89 90 84 00 00 00            	movl	%edx, 0x84(%eax)
+  41514a: 89 90 88 00 00 00            	movl	%edx, 0x88(%eax)
+  415150: 89 90 8c 00 00 00            	movl	%edx, 0x8c(%eax)
+  415156: 89 90 90 00 00 00            	movl	%edx, 0x90(%eax)
+  41515c: 89 90 94 00 00 00            	movl	%edx, 0x94(%eax)
+  415162: 89 90 98 00 00 00            	movl	%edx, 0x98(%eax)
+  415168: 89 90 9c 00 00 00            	movl	%edx, 0x9c(%eax)
+  41516e: 89 90 a0 00 00 00            	movl	%edx, 0xa0(%eax)
+  415174: 89 90 a4 00 00 00            	movl	%edx, 0xa4(%eax)
+  41517a: 89 90 a8 00 00 00            	movl	%edx, 0xa8(%eax)
+  415180: 89 90 ac 00 00 00            	movl	%edx, 0xac(%eax)
+  415186: 89 90 b0 00 00 00            	movl	%edx, 0xb0(%eax)
+  41518c: 89 90 b4 00 00 00            	movl	%edx, 0xb4(%eax)
+  415192: 89 90 b8 00 00 00            	movl	%edx, 0xb8(%eax)
+  415198: 89 90 bc 00 00 00            	movl	%edx, 0xbc(%eax)
+  41519e: 89 90 c0 00 00 00            	movl	%edx, 0xc0(%eax)
+  4151a4: 89 90 c4 00 00 00            	movl	%edx, 0xc4(%eax)
+  4151aa: 89 90 c8 00 00 00            	movl	%edx, 0xc8(%eax)
+  4151b0: 89 90 cc 00 00 00            	movl	%edx, 0xcc(%eax)
+  4151b6: 89 90 d0 00 00 00            	movl	%edx, 0xd0(%eax)
+  4151bc: 89 90 d4 00 00 00            	movl	%edx, 0xd4(%eax)
+  4151c2: 89 90 d8 00 00 00            	movl	%edx, 0xd8(%eax)
+  4151c8: 89 90 dc 00 00 00            	movl	%edx, 0xdc(%eax)
+  4151ce: 89 90 e0 00 00 00            	movl	%edx, 0xe0(%eax)
+  4151d4: 89 90 e4 00 00 00            	movl	%edx, 0xe4(%eax)
+  4151da: 89 90 e8 00 00 00            	movl	%edx, 0xe8(%eax)
+  4151e0: 89 90 ec 00 00 00            	movl	%edx, 0xec(%eax)
+  4151e6: 89 90 f0 00 00 00            	movl	%edx, 0xf0(%eax)
+  4151ec: 89 90 f4 00 00 00            	movl	%edx, 0xf4(%eax)
+  4151f2: 89 90 f8 00 00 00            	movl	%edx, 0xf8(%eax)
+  4151f8: 89 90 fc 00 00 00            	movl	%edx, 0xfc(%eax)
+  4151fe: 89 90 00 01 00 00            	movl	%edx, 0x100(%eax)
+  415204: 89 90 04 01 00 00            	movl	%edx, 0x104(%eax)
+  41520a: 89 90 08 01 00 00            	movl	%edx, 0x108(%eax)
+  415210: 89 90 0c 01 00 00            	movl	%edx, 0x10c(%eax)
+  415216: 89 90 10 01 00 00            	movl	%edx, 0x110(%eax)
+  41521c: 89 90 14 01 00 00            	movl	%edx, 0x114(%eax)
+  415222: 89 90 18 01 00 00            	movl	%edx, 0x118(%eax)
+  415228: 8b 0d 30 d8 46 00            	movl	0x46d830, %ecx
+  41522e: 8b bd 30 21 00 00            	movl	0x2130(%ebp), %edi
+  415234: b8 ff ff ff ff               	movl	$0xffffffff, %eax       # imm = 0xFFFFFFFF
+  415239: 89 84 24 d8 00 00 00         	movl	%eax, 0xd8(%esp)
+  415240: f7 df                        	negl	%edi
+  415242: 03 bc 24 2c 04 00 00         	addl	0x42c(%esp), %edi
+  415249: 89 84 24 e8 00 00 00         	movl	%eax, 0xe8(%esp)
+  415250: 89 84 24 ec 00 00 00         	movl	%eax, 0xec(%esp)
+  415257: 89 84 24 f0 00 00 00         	movl	%eax, 0xf0(%esp)
+  41525e: 89 84 24 f4 00 00 00         	movl	%eax, 0xf4(%esp)
+  415265: 89 84 24 f8 00 00 00         	movl	%eax, 0xf8(%esp)
+  41526c: 89 84 24 fc 00 00 00         	movl	%eax, 0xfc(%esp)
+  415273: 89 84 24 00 01 00 00         	movl	%eax, 0x100(%esp)
+  41527a: 89 84 24 04 01 00 00         	movl	%eax, 0x104(%esp)
+  415281: 89 84 24 08 01 00 00         	movl	%eax, 0x108(%esp)
+  415288: 89 84 24 0c 01 00 00         	movl	%eax, 0x10c(%esp)
+  41528f: 89 84 24 10 01 00 00         	movl	%eax, 0x110(%esp)
+  415296: 89 84 24 14 01 00 00         	movl	%eax, 0x114(%esp)
+  41529d: 89 84 24 18 01 00 00         	movl	%eax, 0x118(%esp)
+  4152a4: 8b 31                        	movl	(%ecx), %esi
+  4152a6: b8 35 91 cb 9f               	movl	$0x9fcb9135, %eax       # imm = 0x9FCB9135
+  4152ab: f7 ef                        	imull	%edi
+  4152ad: 8d 44 24 2c                  	leal	0x2c(%esp), %eax
+  4152b1: 50                           	pushl	%eax
+  4152b2: 03 d7                        	addl	%edi, %edx
+  4152b4: c1 fa 0e                     	sarl	$0xe, %edx
+  4152b7: c1 ff 1f                     	sarl	$0x1f, %edi
+  4152ba: 2b d7                        	subl	%edi, %edx
+  4152bc: 52                           	pushl	%edx
+  4152bd: ff 96 94 00 00 00            	calll	*0x94(%esi)
+  4152c3: 85 c0                        	testl	%eax, %eax
+  4152c5: 0f 85 2b 03 00 00            	jne	0x4155f6 <.text+0x145f6>
+  4152cb: 8b 0d 30 d8 46 00            	movl	0x46d830, %ecx
+  4152d1: 8b bd 30 21 00 00            	movl	0x2130(%ebp), %edi
+  4152d7: 33 c0                        	xorl	%eax, %eax
+  4152d9: 89 84 24 54 01 00 00         	movl	%eax, 0x154(%esp)
+  4152e0: f7 df                        	negl	%edi
+  4152e2: 03 bc 24 2c 04 00 00         	addl	0x42c(%esp), %edi
+  4152e9: 89 84 24 58 01 00 00         	movl	%eax, 0x158(%esp)
+  4152f0: 8b 31                        	movl	(%ecx), %esi
+  4152f2: b8 35 91 cb 9f               	movl	$0x9fcb9135, %eax       # imm = 0x9FCB9135
+  4152f7: f7 ef                        	imull	%edi
+  4152f9: 8d 84 24 54 01 00 00         	leal	0x154(%esp), %eax
+  415300: 03 d7                        	addl	%edi, %edx
+  415302: c1 fa 0e                     	sarl	$0xe, %edx
+  415305: c1 ff 1f                     	sarl	$0x1f, %edi
+  415308: 2b d7                        	subl	%edi, %edx
+  41530a: 8d bc 24 58 01 00 00         	leal	0x158(%esp), %edi
+  415311: 57                           	pushl	%edi
+  415312: 50                           	pushl	%eax
+  415313: 52                           	pushl	%edx
+  415314: ff 96 88 00 00 00            	calll	*0x88(%esi)
+  41531a: 85 c0                        	testl	%eax, %eax
+  41531c: 0f 85 19 02 00 00            	jne	0x41553b <.text+0x1453b>
+  415322: 8b 84 24 2c 04 00 00         	movl	0x42c(%esp), %eax
+  415329: 8b 80 60 46 00 00            	movl	0x4660(%eax), %eax
+  41532f: 3d 55 15 00 00               	cmpl	$0x1555, %eax           # imm = 0x1555
+  415334: 7d 40                        	jge	0x415376 <.text+0x14376>
+  415336: 8b 0d 30 d8 46 00            	movl	0x46d830, %ecx
+  41533c: 8b b4 24 2c 04 00 00         	movl	0x42c(%esp), %esi
+  415343: 8b 19                        	movl	(%ecx), %ebx
+  415345: b8 35 91 cb 9f               	movl	$0x9fcb9135, %eax       # imm = 0x9FCB9135
+  41534a: 2b b5 30 21 00 00            	subl	0x2130(%ebp), %esi
+  415350: f7 ee                        	imull	%esi
+  415352: 8d ac 24 5c 01 00 00         	leal	0x15c(%esp), %ebp
+  415359: 55                           	pushl	%ebp
+  41535a: 03 d6                        	addl	%esi, %edx
+  41535c: c1 fa 0e                     	sarl	$0xe, %edx
+  41535f: c1 fe 1f                     	sarl	$0x1f, %esi
+  415362: 2b d6                        	subl	%esi, %edx
+  415364: 52                           	pushl	%edx
+  415365: ff 93 b8 00 00 00            	calll	*0xb8(%ebx)
+  41536b: 8b 84 24 5c 01 00 00         	movl	0x15c(%esp), %eax
+  415372: 85 c0                        	testl	%eax, %eax
+  415374: 75 0d                        	jne	0x415383 <.text+0x14383>
+  415376: 81 c4 18 04 00 00            	addl	$0x418, %esp            # imm = 0x418
+  41537c: 5b                           	popl	%ebx
+  41537d: 5d                           	popl	%ebp
+  41537e: 5e                           	popl	%esi
+  41537f: 5f                           	popl	%edi
+  415380: c2 08 00                     	retl	$0x8
+  415383: 6a 0c                        	pushl	$0xc
+  415385: 8b 8c 24 34 04 00 00         	movl	0x434(%esp), %ecx
+  41538c: e8 4f e0 ff ff               	calll	0x4133e0 <.text+0x123e0>
+  415391: 0f b6 84 24 5c 01 00 00      	movzbl	0x15c(%esp), %eax
+  415399: 50                           	pushl	%eax
+  41539a: 8b 8c 24 34 04 00 00         	movl	0x434(%esp), %ecx
+  4153a1: e8 3a e0 ff ff               	calll	0x4133e0 <.text+0x123e0>
+  4153a6: 8b 84 24 5c 01 00 00         	movl	0x15c(%esp), %eax
+  4153ad: c1 e8 08                     	shrl	$0x8, %eax
+  4153b0: 0f b6 e8                     	movzbl	%al, %ebp
+  4153b3: 55                           	pushl	%ebp
+  4153b4: 8b 8c 24 34 04 00 00         	movl	0x434(%esp), %ecx
+  4153bb: e8 20 e0 ff ff               	calll	0x4133e0 <.text+0x123e0>
+  4153c0: 0f b7 84 24 5e 01 00 00      	movzwl	0x15e(%esp), %eax
+  4153c8: 0f b6 e8                     	movzbl	%al, %ebp
+  4153cb: 55                           	pushl	%ebp
+  4153cc: 8b 8c 24 34 04 00 00         	movl	0x434(%esp), %ecx
+  4153d3: e8 08 e0 ff ff               	calll	0x4133e0 <.text+0x123e0>
+  4153d8: 0f b6 84 24 5f 01 00 00      	movzbl	0x15f(%esp), %eax
+  4153e0: 50                           	pushl	%eax
+  4153e1: 8b 8c 24 34 04 00 00         	movl	0x434(%esp), %ecx
+  4153e8: e8 f3 df ff ff               	calll	0x4133e0 <.text+0x123e0>
+  4153ed: 0f b6 84 24 60 01 00 00      	movzbl	0x160(%esp), %eax
+  4153f5: 50                           	pushl	%eax
+  4153f6: 8b 8c 24 34 04 00 00         	movl	0x434(%esp), %ecx
+  4153fd: e8 de df ff ff               	calll	0x4133e0 <.text+0x123e0>

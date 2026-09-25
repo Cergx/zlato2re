@@ -1,0 +1,11 @@
+{
+  "schema":"zlato2.native-client-type7-child-fields.v1",
+  "static":{
+    "mode53_function":"0x12045970",
+    "mode_gate":"[receiver+0xA8] == 0x53",
+    "action_child":"[receiver+0xD8] is loaded into ECX immediately before action call 0x12021580 at 0x120459C5",
+    "alternate_method":"0x120451CC uses receiver+0xC4, then follows [receiver+0xC4]+0x8 and reads that object's +0xC4 before selecting one of two rectangle paths",
+    "coordinate_inputs":"Both methods derive rectangle bounds from receiver +0x1C/+0x20 and +0xB0/+0xB4."
+  },
+  "interpretation":"The +0xC4 field observed in the earlier runtime samples must not be assumed to be the action child used by 0x12045970; the mode53 action path explicitly consumes +0xD8."
+}

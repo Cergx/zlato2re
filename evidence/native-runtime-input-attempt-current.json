@@ -1,0 +1,10 @@
+{
+  "schema": "zlato2re.native-runtime-input-attempt-current.v1",
+  "pid": 20468,
+  "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+  "attempts": [
+    {"method":"mouse_event","target":"hero_generator_ok","client":[842,722],"before":"evidence/native-character-before-ok.png","after":"evidence/native-character-after-ok.png","foreground_lost":false,"transition":false},
+    {"method":"SendInput","target":"hero_generator_ok","client":[842,722],"before":"not_captured_separately","after":"evidence/native-sendinput-ok-after-retry.png","log":"evidence/native-sendinput-ok-attempt-retry.json","foreground_lost":false,"transition":false}
+  ],
+  "runtime_exercised_unchanged": true
+}

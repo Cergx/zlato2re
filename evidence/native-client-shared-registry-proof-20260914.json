@@ -1,0 +1,24 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "lookup": {
+    "address": "0x1201A548",
+    "context": "ECX is copied to ESI; table root is [context+0x0C].",
+    "hash": "Calls 0x12003FC0(key) and indexes table[hash].",
+    "compare": "Traverses node chain through node+0x08 and compares node+0x00 string with the requested key.",
+    "return": "Returns the matching registry node pointer; returns NULL when absent."
+  },
+  "owner_adapter": {
+    "address": "0x1200454C",
+    "behavior": "Calls 0x1201A548 with unchanged ECX context and returns lookup_node+0x04, or the caller fallback when lookup is NULL."
+  },
+  "font_registration": {
+    "address": "0x12004384",
+    "context": "ECX is the same owner+0x04 context; it uses [ECX+0x0C], 0x12003FC0, node+0x00 key, node+0x08 chain, and stores wrapper at node+0x04."
+  },
+  "owner_lookup": {
+    "address": "0x1202FE38",
+    "context": "Computes ECX=owner+0x04 before calling 0x1200454C."
+  },
+  "conclusion": "The insertion and owner lookup paths share the same concrete table root and key-chain algorithm. For key debug_info, owner+0x00 resolves the registered debug_info font wrapper."
+}

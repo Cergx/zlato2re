@@ -1,0 +1,47 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded mode-3 growth and new-region finalization recovery",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73836-73973",
+    "evidence/native-parser-allocator-mode3-af81-operation-boundary-20260916.json",
+    "evidence/native-parser-allocator-virtualalloc-growth-43b6b5-20260916.json",
+    "evidence/native-parser-allocator-iat-443118-blocker-20260916.json",
+    "https://learn.microsoft.com/en-us/windows/win32/api/heapapi/nf-heapapi-heapalloc"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x0043B5B3 compares 0x0047DCF8 with 0x0047DCE8; when equal it calls KERNEL32!HeapReAlloc IAT 0x00443118 with private heap handle, flags 0, old array pointer 0x0047DCFC, and size 4*(5*0x0047DCE8 + 0x50).",
+      "The HeapReAlloc result is tested for NULL at 0x0043B5E1; NULL branches to 0x0043B646 and returns zero without increasing 0x0047DCE8 or publishing a replacement array base. A non-NULL result increments 0x0047DCE8 and publishes the new base in 0x0047DCFC.",
+      "0x0043B5B3 computes a new outer record at array_base + 0x14*old_count, calls KERNEL32!HeapAlloc IAT 0x0044316C as HeapAlloc(privateHeap, 8, 0x41C4), and stores the returned metadata pointer at record+0x10.",
+      "Win32 defines HeapAlloc flag 0x00000008 as HEAP_ZERO_MEMORY; therefore the 0x41C4-byte metadata allocation is requested zero-initialized, subject to the observed call reaching KERNEL32!HeapAlloc.",
+      "It reserves a 0x100000-byte region through VirtualAlloc IAT 0x00443084 with lpAddress=0, size 0x100000, allocation type 0x2000, and protection 0x04; the returned base is stored at record+0x0C.",
+      "If the 0x100000-byte reserve fails, the helper frees record+0x10 through private-heap free IAT 0x00443168 and returns zero.",
+      "After successful HeapReAlloc publication at 0x0043B5EC-0x0043B5F3, the metadata-allocation NULL path at 0x0043B61A and reserve-failure path at 0x0043B634 return zero without decrementing 0x0047DCF8 (record count) or 0x0047DCE8 (capacity), and without freeing the expanded array; reserve failure visibly frees only record+0x10 metadata.",
+      "On successful reserve, the new record receives record+0x08 = -1, record[0] = 0, record[1] = 0, the global record count increments, and the backing metadata's first dword is set to -1; the helper returns the new record pointer.",
+      "0x0043B664 derives chunk_index from record+0x08 and selects metadata entry record+0x10+0x144+chunk_index*0x204; within that selected entry it runs the observed 0x3f-count loop that self-links the selected list heads through offsets +0x04/+0x08.",
+      "0x0043B664 commits one 0x8000-byte chunk at record+0x0C + (chunk_index << 0x0F) with VirtualAlloc(MEM_COMMIT=0x1000, PAGE_READWRITE=0x04); a zero result returns -1.",
+      "On successful commit, 0x0043B664 initializes the committed pages' metadata, links the outer record into the corresponding lists, clears bitmap +0x44 for the selected chunk, writes 1 to bitmap +0xC4, increments the backing metadata byte at +0x43, and returns the chunk index."
+    ],
+    "INFERRED":[
+      "0x0043B5B3 is the mode-3 region constructor/growth helper, not merely a generic record allocator.",
+      "Each outer record owns a 0x100000-byte reserved region and a 0x41C4-byte zero-initialized metadata allocation; 0x8000 is the lazy commit quantum.",
+      "0x0043B664 finalizes one selected outer record by creating its initial committed chunk and linking it into mode-3 free/occupancy structures.",
+      "A failed HeapReAlloc leaves the old array publication unchanged on this path because the replacement is not stored after the NULL branch."
+    ],
+    "OPEN":[
+      "Whether the zero-initialized metadata is subsequently overwritten before every consumer; the allocation flag itself is proven.",
+      "Meaning of bitmap polarity and the metadata byte at +0x43.",
+      "Why the growth helper's HeapReAlloc size formula adds 0x50 bytes beyond 5*capacity words.",
+      "Whether caller-level handling releases or reuses a published expanded array whose new slot remains outside 0x0047DCF8 (record count) after downstream metadata or reserve failure; the recovered mode-3 release path handles live records, not this constructor edge."
+    ],
+    "CONTRADICTED":[
+      "The claim that IAT 0x00443118 is HeapAlloc; it is KERNEL32!HeapReAlloc.",
+      "The claim that this path allocates only 8 bytes for region metadata; 8 is HeapAlloc flags and the size is 0x41C4.",
+      "The claim that the shown 0x0043B664 loop initializes every metadata table entry; the body only proves initialization of the selected entry/list heads.",
+      "The claim that mode-3 growth reserves only 0x8000 bytes; the outer region reserve is 0x100000 and 0x8000 is the commit quantum.",
+      "The claim that 0x0043B664 only relinks an existing record without committing memory.",
+      "The claim that new mode-3 records are created without separate backing metadata and reserved-region fields."
+    ]
+  },
+  "decision":"Promote 0x0043B5B3 + 0x0043B664 as the complete mode-3 new-region path. The failure contract is asymmetric: HeapReAlloc NULL preserves the old publication; after successful reallocation, downstream metadata/reserve failure leaves published capacity with an unpopulated slot, while reserve failure visibly frees only metadata."
+}

@@ -1,0 +1,27 @@
+{
+  "artifact":"native-goldenland-entry-548-downstream",
+  "date":"2026-09-16",
+  "source":"evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+  "source_sha256":"79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+  "validator":"evidence/native-goldenland-entry-548-downstream-20260916-validator.py",
+  "validator_sha256":"6d2950e4fa823eea50866db56dddd76ed8420fc9578def919b2c5ef5dd6c5111",
+  "scope":"nonzero path of 0x0042B2B8..0x0042B3F3 and callees directly invoked there",
+  "PROVEN":[
+    "0x0042B2E8 tests object+0x548; zero branches to the function epilogue, while nonzero continues processing.",
+    "On the nonzero path, 0x0042B018 is called with two explicit stack arguments; its first explicit argument is a temporary parser/descriptor object prepared by 0x00403CB0, and its body compares that object's data against several literals before writing parsed/derived results into object-relative fields 0x54C, 0x550, 0x554 and 0x558, while maintaining 0x590.",
+    "0x00403C54 reads object+0x11C, and when that pointer is non-null calls global 0x00454810 vtable slot +0x08 with it, then clears object+0x11C. When null it returns without a release call.",
+    "The latch handler writes object+0x548 = 0 only after the calls to 0x0042B018 and 0x00403C54, so the observed gate is cleared after downstream processing and pending-resource cleanup.",
+    "The exact read-gate opcode and branch are validated at 0x0042B2E8, 0x0042B2EE and 0x0042B2F0."
+  ],
+  "INFERRED":[
+    "0x0042B018 is a request payload parser/initializer rather than the release operation itself.",
+    "The +0x548 request gate coordinates parsing/initialization followed by release of an optional pending resource at +0x11C."
+  ],
+  "OPEN":[
+    "Concrete semantic names of fields 0x54C, 0x550, 0x554, 0x558 and 0x590.",
+    "Exact input format and caller-level meaning of the temporary string consumed by 0x0042B018.",
+    "Whether the handler is invoked synchronously for every plus98-armed entry or through a later scheduler."
+  ],
+  "CONTRADICTED":[],
+  "result":"entry_548_nonzero_path_parser_and_pending_resource_cleanup_resolved"
+}

@@ -1,0 +1,36 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded partial-write propagation from 0x0043848E to 0x00438676",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:69378-69424",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:69425-69440",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:65858-65864 (writer 0x00436148)",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:66307-66314 (writer 0x0043657C)",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:69526-69540",
+    "evidence/native-parser-stream-flush-438676-contract-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "In the CRLF staging path, written<staged_count enters post-write accounting at 0x438585; when accumulated written bytes are nonzero it reaches the short-count return at 0x43861D, while the zero-accumulated case follows the special/error branch at 0x438592-0x43860B. A full staged-chunk write with original input remaining returns to 0x43850F for another chunk.",
+      "0x0043848E stores each successful WriteFile out-count in local state and accumulates it into the returned byte count.",
+      "In the direct path, a successful WriteFile with a nonzero written count reaches the accumulated-count return path; a zero return queries GetLastError at 0x4385E0 and continues through the helper's error/accounting path at 0x438587 without a visible second WriteFile call.",
+      "0x00438676 compares 0x0043848E's returned count against pending = stream+0x00 - stream+0x08.",
+      "Any returned count different from pending sets stream flag bit 0x20; only equality reaches the normal reset path."
+    ],
+    "INFERRED":[
+      "A successful partial WriteFile is surfaced as a short write, not converted to a successful flush; the caller marks the stream as errored via bit 0x20.",
+      "The CRLF branch can make repeated WriteFile calls only after a full staged-chunk write when original input remains; a partial staged-chunk write is surfaced immediately as a short-count/error path."
+    ],
+    "OPEN":[
+      "Whether the direct branch's zero-written/error loop can retry after a transient error or always terminates with -1.",
+      "Exact stream recovery/clear path for flag 0x20.",
+      "Whether CRLF conversion makes returned count represent source bytes or transformed output bytes in every case."
+    ],
+    "CONTRADICTED":[
+      "The hypothesis that every successful WriteFile return is treated as a complete flush regardless of written count.",
+      "The hypothesis that flag 0x20 is set only on an explicit Win32 WriteFile failure; it is also set on count mismatch."
+    ]
+  },
+  "decision":"Promote short-write propagation as the stream invariant: flush success requires returned bytes exactly equal to pending bytes; otherwise flag 0x20 is set.",
+  "next_preferred_step":"Bounded trace of the stream flag-0x20 recovery/clear callers, avoiding another write or IAT identity pass."
+}

@@ -1,0 +1,28 @@
+{
+  "date":"2026-09-16",
+  "status":"corrected",
+  "step":"bounded host-only ACP/CPINFO probe supporting static comparator CFG",
+  "provenance":["evidence/native-parser-dispatcher-full-disassembly-20260916.txt:79097-79103","evidence/native-parser-dispatcher-full-disassembly-20260916.txt:78787-78903","evidence/native-parser-environment-comparator-edge-20260916.json"],
+  "runtime_check":{"commands":["python -c \"import ctypes; print('GetACP=',ctypes.windll.kernel32.GetACP())\"","python -c \"import ctypes; CPINFO=type('CPINFO',(ctypes.Structure,),{'_fields_':[('MaxCharSize',ctypes.c_uint),('DefaultChar',ctypes.c_ubyte*2),('LeadByte',ctypes.c_ubyte*12)]}); c=CPINFO(); ok=ctypes.windll.kernel32.GetCPInfo(1251,ctypes.byref(c)); print('GetCPInfo=',ok,'MaxCharSize=',c.MaxCharSize,'LeadByte=',list(c.LeadByte))\""],"results":["GetACP= 1251","GetCPInfo= 1 MaxCharSize= 1 LeadByte= [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]"],"scope":"current Windows host only; no game process launched"},
+  "classification":{
+    "PROVEN":[
+      "The sole callsite of locale initializer 0x43EA71 is 0x43EE40, preceded by push -3; selector -3 reaches GetACP and its result is stored as 0x47DAC0.",
+      "The current Windows host GetACP is 1251, and an independent GetCPInfo(1251) probe returned MaxCharSize=1 with all LeadByte entries zero.",
+      "For inputs that reach the CPINFO short/empty branches, this host CPINFO has no lead-byte ranges; ordinary both-nonzero inputs bypass CPINFO and branch directly to conversion."
+    ],
+    "INFERRED":[
+      "The shipped game may inherit ACP 1251 when launched on this host, unless it overrides ACP before initialization."
+    ],
+    "OPEN":[
+      "Native process ACP and actual 0x43FA02 branch, because no game process was launched.",
+      "Business meaning of the CPINFO-reached short/empty return 1/3 decisions.",
+      "Whether the native game overrides ACP or locale initialization.",
+      "Actual environment-key corpus and branch coverage."
+    ],
+    "CONTRADICTED":[
+      "Host ACP/CPINFO probes alone prove native-process behavior.",
+      "All mode-1 inputs pass through CPINFO."
+    ]
+  },
+  "decision":"Host-only result: ACP 1251 and CPINFO MaxCharSize=1/no LeadByte entries are proven for this workstation. They constrain only CPINFO-reached short/empty inputs; ordinary both-nonzero mode-1 inputs bypass CPINFO and use the conversion path."
+}

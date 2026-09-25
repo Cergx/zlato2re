@@ -1,0 +1,15 @@
+{
+  "binary": "E:/Games/zlato22/Client.dll",
+  "routine": "0x12015C04",
+  "facts": {
+    "csx_loader": "0x120061F4 appends .csx and returns 0x80010000 on open/read/validation failure; the success path returns zero after populating the CSX-derived fields.",
+    "creator_branch": "At 0x12015C25, zero from 0x120061F4 jumps directly to creator success at 0x12015C8D. Nonzero from 0x120061F4 enters 0x12005B60, so the .bmp stage is the fallback/error path after CSX loading fails.",
+    "bmp_requirement": "The fallback .bmp loader must return zero for creator success. Its nonzero result reaches 0x12015C81 and creator returns 1. On BMP fallback success, dimensions/surface are available; the CSX table is not available from the failed CSX attempt.",
+    "missing_csx_consequence": "A missing same-stem .csx is not automatically fatal: it triggers the .bmp fallback. Whether the resulting object is usable depends on later consumers not requiring the CSX-derived table/key.",
+    "interface_application": "The six globalmap interface identifiers are manifest-backed BMP-only assets. Static code proves they enter the creator's CSX-failure → BMP-fallback branch if no .csx is present; runtime activation still requires the BMP fallback to succeed and downstream code to tolerate absent CSX metadata."
+  },
+  "boundaries": [
+    "The extracted tree was not executed through the native loader in this step; the fallback is proven from return codes and branches.",
+    "The exact default value of object +0xC2 after the no-CSX path is not assigned here; it must be recovered from object construction or the BMP loader's initialization."
+  ]
+}

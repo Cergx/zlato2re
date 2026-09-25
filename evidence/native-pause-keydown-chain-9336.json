@@ -1,0 +1,31 @@
+{
+  "pid": 9336,
+  "hwnd": "0x8066e",
+  "input": {
+    "message": "WM_KEYDOWN",
+    "vk": "VK_DOWN",
+    "uMsg": "0x100",
+    "wParam": "0x28"
+  },
+  "chain": [
+    {
+      "address": "0x12035758",
+      "ecx": "0x04081F68",
+      "result": "keyboard handler entered"
+    },
+    {
+      "address": "0x120891A4",
+      "ecx": "0x04117610",
+      "eax": 1,
+      "result": "temporal downstream breakpoint hit; event causality not independently proven"
+    },
+    {
+      "address": "0x1203F16C",
+      "eax": "0x03E8E5E8",
+      "ecx": "0x046C0C20",
+      "result": "temporal downstream breakpoint hit; event causality not independently proven"
+    }
+  ],
+  "visual": "pause overlay unchanged",
+  "semantics": "same-event input chain proven; UI selection effect not proven"
+}

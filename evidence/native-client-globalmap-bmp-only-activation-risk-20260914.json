@@ -1,0 +1,16 @@
+{
+  "binary": "E:/Games/zlato22/Client.dll",
+  "caller": "0x120BB0BE / 0x120BB130",
+  "facts": {
+    "direct_calls": "0x120BB0BE calls 0x120215B4 for koleso_gm with frame height 0x3F and width 0x46. The six-entry loop at 0x120BB0C8..0x120BB141 calls 0x12015C04 at 0x120BB130 with each table entry from 0x120F8FB0 and creator arguments color/key 0x00FF00FF, descriptor *(0x1210FD04)+0x4740, and post-init flag 1.",
+    "asset_set": "The six table entries resolve to top, left, right, bottom, left_bottom, and right_bottom globalmap interface identifiers; the workspace has no matching .csx files, while resources/pak-manifest.json contains all six .bmp files.",
+    "branch_contract": "0x120061F4 returns 0x80010000 on .csx open/read failure. 0x12015C04 branches from test eax/je at 0x12015C25: zero returns through 0x12015C8D; nonzero/error enters .bmp loader 0x12005B60.",
+    "fallback_lifecycle": "0x12005B60 allocates object +0x88 for indexed pixels, object +0x94 for BMP palette/entry data, and object +0x98 for converted 16-bit entries. It sets +0xB4/+0xB8 dimensions and +0xC0 entry count before the creator scans the shared +0x94 table.",
+    "activation": "BMP presence plus successful native BMP reads is sufficient for the fallback object fields required by the indexed path; the remaining unknown is runtime file-service resolution and any caller-specific post-load failure handling.",
+    "observed_caller_error_handling": "The six calls at 0x120BB130 are made without an immediately visible test of the creator return value; the caller proceeds to initialize geometry/state after the loop. Runtime tracing of the native file-open service remains the highest-value confirmation."
+  },
+  "conclusion": "The six BMP-only globalmap resources are statically compatible with the creator fallback. Their actual activation still needs runtime VFS/return-value evidence, not because +0x94 is CSX-only, but because the native resource service and caller error handling remain unobserved.",
+  "boundaries": [
+    "An alternate packed/overlay .csx source remains possible until the native file-open service is traced for one of these identifiers."
+  ]
+}

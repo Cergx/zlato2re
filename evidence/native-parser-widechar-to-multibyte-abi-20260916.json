@@ -1,0 +1,29 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded recovery of WideCharToMultiByte call ABI and two-pass conversion contract",
+  "provenance":["evidence/native-parser-dispatcher-full-disassembly-20260916.txt:75860-75900","evidence/native-parser-43cb7f-edi-lifetime-negative-20260916.json"],
+  "classification":{
+    "PROVEN":[
+      "IAT 0x00443134 is KERNEL32.WideCharToMultiByte.",
+      "The first call at 0x43CB94 has eight cdecl push positions consumed as the stdcall argument tuple (CodePage=0, dwFlags=0, lpWideCharStr=ESI, cchWideChar=EAX count, lpMultiByteStr=NULL, cbMultiByte=0, lpDefaultChar=NULL, lpUsedDefaultChar=NULL).",
+      "The first call return is saved in EBP at 0x43CB96 and passed as the allocation size to 0x004374F0 at 0x43CB9C.",
+      "The second call at 0x43CBB6 has tuple (CodePage=0, dwFlags=0, lpWideCharStr=ESI, cchWideChar=saved count, lpMultiByteStr=EAX allocation, cbMultiByte=EBP allocated byte count, lpDefaultChar=NULL, lpUsedDefaultChar=NULL).",
+      "The second call return is tested at 0x43CBB8; failure frees the allocation through 0x437456, while success continues to wide-environment cleanup at 0x43CBCF with ESI.",
+      "Both calls push eight 32-bit arguments, matching the stdcall Win32 API contract; the callee removes the 32-byte argument block before the caller's subsequent stack operations."
+    ],
+    "INFERRED":[
+      "The first pass queries the required multibyte byte count without an output buffer.",
+      "The second pass converts the wide environment block into the allocated ANSI buffer.",
+      "The saved-count stack expression at 0x43CBAF resolves to the first-pass wide-character count; exact local offset normalization is inferred from push-depth rather than independently runtime-observed."
+    ],
+    "OPEN":[
+      "Whether the first-pass cchWideChar includes the terminating NUL in every mode; the visible EAX increment indicates inclusion on this path.",
+      "The higher-level consumer of the converted buffer after 0x43CC17."
+    ],
+    "CONTRADICTED":[
+      "The prior possibility that the conversion calls had an unresolved or non-Win32 argument contract.",
+      "The prior possibility that 0x43CBB6 copied from the API function pointer rather than converting ESI into the allocated EAX buffer."
+    ]
+  },
+  "decision":"The conversion ABI is proven: this is a two-pass stdcall WideCharToMultiByte sequence. First pass computes required bytes; 0x4374F0 allocates EBP bytes; second pass writes from ESI to EAX using EBP as capacity; failure frees EAX, success then frees the original wide block via 0x43CBCF."
+}

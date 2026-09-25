@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded direct caller recovery for 0x00415E88",
+  "provenance":["evidence/native-parser-dispatcher-callers-20260916.txt","evidence/native-parser-dispatcher-caller-418131-context-20260916.txt","evidence/native-parser-dispatcher-prologue-contract-20260916.json"],
+  "classification":{
+    "PROVEN":["The only direct call to dispatcher 0x00415E88 is at 0x00418131.","Caller sets ECX=EDI and pushes dword [EDI+0x91AC] as the explicit argument immediately before the call.","Therefore inside dispatcher, [ESP+0x1328] is the caller-provided pointer this+0x91AC, not an arbitrary temporary.","Dispatcher index arithmetic computes (this+0x91AC - this+0x2130) and the surrounding traversal independently advances by 0x6688, proving the pointer belongs to the +0x2130 entry allocation family with a known entry stride."],
+    "INFERRED":["The record at this+0x91AC is the current parser/provider entry selected for processing.","The magic multiply/shift converts the byte offset between current entry and allocation base into its entry number."],
+    "OPEN":["Exact semantics of the entry state at [this+0x91AC]+0x100 and provider slots consuming the decoded record.","Whether entries can be selected outside the contiguous +0x2130 allocation during error/recovery paths."],
+    "CONTRADICTED":["The hypothesis that the dispatcher argument origin was unresolved or external to the parser object."]
+  },
+  "decision":"Promote the complete pointer chain: caller 0x00418131 -> ECX=EDI -> argument [EDI+0x91AC] -> dispatcher index relative to this+0x2130.",
+  "next_preferred_step":"Inspect the entry state transition around 0x004180DD-0x00418131 and the record decoder call path to map state 1/2/3 to provider operations."
+}

@@ -1,0 +1,7 @@
+{
+  "modules_discovered": ["Client.dll", "Dare.dll", "GoldenLand.exe", "Server.dll", "protect.dll", "uninstall.exe"],
+  "modules_scanned": 5,
+  "omitted": [{"module": "protect.dll", "reason": "zero-byte file; no PE sections or executable bytes"}],
+  "scan_scope": "PE .text/.code sections only; little-endian immediate byte candidates for 0x00010001, 0x00010002, and 0x00010004. This does not cover memory operands, indirect calls, or data-driven dispatch.",
+  "candidates": []
+}

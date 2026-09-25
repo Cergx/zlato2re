@@ -1,0 +1,28 @@
+{
+  "artifact": "native-411ea4-free-entry-index-contract",
+  "date": "2026-09-16",
+  "source": "evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+  "source_sha256": "79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+  "validator": "evidence/native-411ea4-free-entry-index-contract-20260916-validator.py",
+  "validator_sha256": "30796c414625078037f3aff8a43e0e88f4a7e656f0c5a2c408c45ac18525f912",
+  "scope": "0x00411EA4 and its sole call from 0x00412190 miss path",
+  "PROVEN": [
+    "0x00411EA4 has two stack arguments and returns RET 0x8; after saving EBX and ESI, arg1 is loaded into EBX from ESP+0x0C and arg2 into ECX from ESP+0x10.",
+    "Arg1 is treated as the base of the 0x10C-byte context-entry table: each candidate index is converted to 0x10C*index and field +0x108 is tested.",
+    "The resolver returns the first candidate index whose entry +0x108 is zero, scanning indices from zero while index < arg2; if arg2 <= 0 or all candidates are occupied, it returns 0xFFFFFFFF.",
+    "At 0x00412272, 0x00412190 calls 0x00411EA4 with ECX=context and immediate arg2=0x400 on the miss path, then treats EAX=-1 as allocation failure.",
+    "The only direct static call to 0x00411EA4 is the 0x00412272 call from 0x00412190.",
+    "Within the context-specific reference census, initialization of context +0x43000/+0x43004 occurs in 0x00412053; on a lookup miss 0x00412190 writes key at entry +0x00, sets entry +0x108 to 1, stores the result at +0x104, and updates context +0x43004/+0x43000. No external upstream writer of this context-table allocation metadata was found in the reviewed source census.",
+    "On a lookup hit, 0x00411FBC itself increments entry +0x108 at 0x0041203E; therefore +0x108 is both the nonzero occupancy/validity marker used by the allocator and a hit/use counter.",
+    "The context table is self-populated by 0x00412190 on misses, while hit accounting is performed by 0x00411FBC; these are distinct write paths.",
+    "Because the sole call site pushes immediate 0x400 immediately before the call, this caller contract proves a scan capacity of 0x400 entries; it is not a requested insertion index.",
+    "Because the resolver returns the first free slot in the scanned range, including holes before the current high-water mark, gap reuse is proven."
+  ],
+  "INFERRED":[],
+  "OPEN": [
+    "Whether callers outside this disassembly initialize or replace the context object before 0x00412190.",
+    "Whether 0x00411EA4 is a general free-slot allocator reused by unrelated tables with the same +0x108 convention."
+  ],
+  "CONTRADICTED": [],
+  "result": "411ea4_first_free_context_slot_and_412190_self_population_proven"
+}

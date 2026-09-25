@@ -1,0 +1,16 @@
+{
+  "checks": {
+    "json": true,
+    "artifacts": true,
+    "hash": true,
+    "slot64_entry": true,
+    "slot64_target": true,
+    "writer": true,
+    "constructor": true,
+    "abi": true,
+    "open": true,
+    "decision": true
+  },
+  "status": "passed",
+  "artifact": "evidence/native-server-provider-slot64-contract-20260916.json"
+}

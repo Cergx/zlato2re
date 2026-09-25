@@ -1,0 +1,12 @@
+{
+  "schema":"zlato2.native-client-mode53-action.v2",
+  "function":"0x12045970",
+  "receiver_at_entry":"ECX is copied to EBX at 0x12045974; later field accesses use EBX.",
+  "gate":"[receiver+0xA8] == 0x53",
+  "bounds":"Uses receiver +0x1C/+0x20 and +0xB0/+0xB4 to call rectangle helper 0x12047A6C.",
+  "action":"Successful mode-0x53 path reaches 0x120459C5 and calls shared action 0x12021580; action entry must be attributed only when [ESP] == 0x12045284 for the type-7 path, or separately to 0x120459C5 for this path.",
+  "class_correction":"Vtable 0x12126D60 is installed by type-6 initializer 0x1204660C (+0xC0=6). Therefore 0x12045970 is a type-6 mode-53 path, not the proven type-7 dispatch method.",
+  "type7_path":"Type-7 vtable 0x12126AE0 slot +0x40 targets 0x120451CC; its earlier live capture observed +0xA8=0x54.",
+  "runtime_status":"The focused corrected run armed both families but observed no target hit; this is a bounded negative and does not establish path absence.",
+  "next_step":"Trace the type-6 producer separately and retain 0x120451CC as the type-7 target."
+}

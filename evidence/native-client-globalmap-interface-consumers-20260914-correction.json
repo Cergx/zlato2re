@@ -1,0 +1,13 @@
+{
+  "date": "2026-09-14",
+  "subject": "Correction to globalmap interface consumer/producer evidence",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "supersedes": "The producer callsite source-stride claim in native-client-globalmap-interface-consumers-20260914.json record_producer.callsite_argument_facts.",
+  "correction": {
+    "producer_callsite": "At 0x120B7288-0x120B729B, the arithmetic computes 0x121C bytes per index: 9*i, four doublings, +i, three doublings, -i, then LEA scale 4. The %s source expression is therefore EBP+0x2F4 + i*0x121C, not EBP+0x2F4 + i*0x108.",
+    "producer_followup_fields": "The same indexed state structure uses offsets +0x2E8, +0x2EC, and +0x2F0 in nearby calls; these offsets are within the 0x121C-byte indexed state record and must not be confused with the output record stride.",
+    "consumer_stride": "Separately, 0x120CC2FA-0x120CC310 computes 0x10 + i*0x108 and adds ESI, proving the post-render consumer record stride entry+0x10 + i*0x108.",
+    "consumer_arguments": "At 0x120CC320-0x120CC336, the consumer passes EBX (the 0x108-stride record pointer), accumulator+[outer entry+0x08], outer entry+0x04, and a saved local/query-derived argument to 0x12030584. Only the explicit field accesses are claimed; semantic names remain unresolved."
+  },
+  "status": "corrected; original dated evidence retained"
+}

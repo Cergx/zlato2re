@@ -1,0 +1,11 @@
+{
+  "date": "20260915",
+  "owner": {"hwnd": "0x100882", "pid": 14056, "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)"},
+  "module_bases": {"Client.dll": "0x12000000", "Server.dll": "0x14000000"},
+  "probe_targets": ["0x120C6130", "0x140245EB", "0x4272CF", "0x427ED4", "0x427EFB"],
+  "probe_result": {"hits": [], "server_client_matches": []},
+  "screen_observation": "native-door-runtime-guided-postdrive.png shows a gameplay scene inside the HWND 0x100882 bounding box for PID 14056; foreground ownership was not independently verified.",
+  "interpretation": "Scoped negative for this loaded gameplay scene: none of the five targets executed during the 150-second probe window. This does not exclude other levels whose BLK_DOOR load/registration path executes; no pointer or byte identity claim is made.",
+  "status": "runtime no-hit for this scene; cross-module identity pending",
+  "verification": "EnumProcessModulesEx/GetModuleFileNameExW against PID 14056; captured post-drive gameplay frame; fresh probe JSON for PID 14056"
+}

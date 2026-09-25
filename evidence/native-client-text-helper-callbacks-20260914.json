@@ -1,0 +1,29 @@
+{
+  "date": "2026-09-14",
+  "subject": "Native text helper callback and GDI ABI",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "helper": {
+    "routine": "0x12030584",
+    "abi": "Four stack arguments, callee cleanup ret 0x10. arg1 is an HDC/context passed to GDI calls; arg2 is the horizontal position accumulator; arg3 is the vertical position forwarded to TextOutA; arg4 is the NUL-terminated text pointer.",
+    "printable_path": "At 0x120305F6-0x12030603 the helper calls TextOutA with len=1, current character pointer, arg3 as y, arg2 as x, and arg1 as HDC. It then adds three glyph-width values from the returned metric table to arg2.",
+    "tab_path": "TAB (0x09) bypasses TextOutA and computes the next horizontal position using the helper's fixed tab arithmetic at 0x1203064D-0x12030668.",
+    "font_setup": "Before walking text, the helper calls SelectObject, SetMapMode(1), SetBkMode(1), and SetTextColor using the owner state; after the walk it restores the selected object with SelectObject."
+  },
+  "iat_slots": {
+    "0x120F50A0": "GDI32!SetMapMode",
+    "0x120F50A4": "GDI32!AddFontResourceA",
+    "0x120F50A8": "GDI32!CreateFontA",
+    "0x120F50AC": "GDI32!GetDeviceCaps",
+    "0x120F50B0": "GDI32!TextOutA",
+    "0x120F50B4": "GDI32!SetTextColor",
+    "0x120F50B8": "GDI32!SetBkMode",
+    "0x120F50BC": "GDI32!SetBkColor",
+    "0x120F50C0": "GDI32!MoveToEx",
+    "0x120F50C4": "GDI32!SelectObject",
+    "0x120F50C8": "GDI32!LineTo",
+    "0x120F50CC": "GDI32!GetCharABCWidthsA",
+    "0x120F50D0": "GDI32!CreateBrushIndirect"
+  },
+  "evidence": "llvm-readobj --coff-imports maps the IAT range 0x120F509C onward to GDI32 imports. The helper's indirect calls at 0x120305A4, 0x120305B3, 0x120305BC, 0x120305C9, 0x12030603, and 0x1203063D therefore resolve to SelectObject, SetMapMode, SetBkMode, SetTextColor, TextOutA, and SelectObject respectively.",
+  "status": "proven statically; runtime HDC/font values not yet captured"
+}

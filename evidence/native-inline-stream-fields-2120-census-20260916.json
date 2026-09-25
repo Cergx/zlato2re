@@ -1,0 +1,105 @@
+{
+  "binary": "E:/Games/zlato22/GoldenLand.exe",
+  "fields": {
+    "capacity": "object+0x2120",
+    "limit": "object+0x2124",
+    "cursor": "object+0x2128"
+  },
+  "method": "decoded llvm-objdump line census",
+  "matches": [
+    {
+      "va": "0x40f264",
+      "instruction": "movl\t0x2124(%edi), %eax"
+    },
+    {
+      "va": "0x40f2b2",
+      "instruction": "movl\t0x2124(%edi), %eax"
+    },
+    {
+      "va": "0x40f2e8",
+      "instruction": "movl\t0x2124(%edi), %eax"
+    },
+    {
+      "va": "0x40f328",
+      "instruction": "movl\t0x2124(%edi), %eax"
+    },
+    {
+      "va": "0x40f4b0",
+      "instruction": "movl\t$0x0, 0x2128(%eax)"
+    },
+    {
+      "va": "0x41010c",
+      "instruction": "movl\t0x2128(%ebx), %eax"
+    },
+    {
+      "va": "0x410112",
+      "instruction": "cmpl\t0x2124(%ebx), %eax"
+    },
+    {
+      "va": "0x4112f7",
+      "instruction": "movl\t%ecx, 0x2120(%ebp)"
+    },
+    {
+      "va": "0x4112fd",
+      "instruction": "movl\t%edx, 0x2124(%ebp)"
+    },
+    {
+      "va": "0x411303",
+      "instruction": "movl\t%edx, 0x2128(%ebp)"
+    },
+    {
+      "va": "0x41388d",
+      "instruction": "leal\t0x2120(%esp), %ecx"
+    },
+    {
+      "va": "0x4138c5",
+      "instruction": "leal\t0x2120(%esp), %ecx"
+    },
+    {
+      "va": "0x4138fa",
+      "instruction": "leal\t0x2120(%esp), %ecx"
+    },
+    {
+      "va": "0x413959",
+      "instruction": "leal\t0x2120(%esp), %edx"
+    },
+    {
+      "va": "0x415ea9",
+      "instruction": "movl\t0x2128(%ebx), %edx"
+    },
+    {
+      "va": "0x415eaf",
+      "instruction": "cmpl\t0x2124(%ebx), %edx"
+    },
+    {
+      "va": "0x417ff9",
+      "instruction": "movl\t$0x0, 0x2128(%edi)"
+    },
+    {
+      "va": "0x418162",
+      "instruction": "movl\t$0x0, 0x2128(%esi)"
+    },
+    {
+      "va": "0x41b5c8",
+      "instruction": "movl\t%edx, 0x2120(%ecx)"
+    },
+    {
+      "va": "0x41b5ce",
+      "instruction": "movl\t%ebx, 0x2124(%ecx)"
+    },
+    {
+      "va": "0x41b5d4",
+      "instruction": "movl\t%ebx, 0x2128(%ecx)"
+    }
+  ],
+  "classification": {
+    "PROVEN": [
+      "Decoded references to inline stream field offsets are listed."
+    ],
+    "INFERRED": [],
+    "OPEN": [
+      "Which writes occur before 0x004103E4."
+    ],
+    "CONTRADICTED": []
+  }
+}

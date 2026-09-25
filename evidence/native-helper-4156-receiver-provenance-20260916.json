@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded serializer entry receiver provenance",
+  "provenance":["evidence/native-helper-4156-boundary-scan-20260916.txt","evidence/native-helper-4156-ebx-setup-20260916.txt","evidence/native-helper-4133f0-caller-4156-cluster-20260916.txt"],
+  "classification":{
+    "PROVEN":["Routine entry is 0x00414F04: pushes EDI/ESI/EBP/EBX and reserves 0x418 bytes.","At 0x00414F10 it loads stack argument [ESP+0x42C] into EAX, then at 0x00414F17 sets EBX = EAX + 0x2658.","The later 0x00415xxx copy-helper calls use ECX=EBX, so their receiver is the +0x2658 subobject of the first stack argument, not a receiver directly loaded from [ESP+0x430].","The previous interpretation of 0x0041543C as EBX setup was wrong: that instruction is in a different branch/context and does not replace the entry-derived EBX provenance."],
+    "INFERRED":["This routine serializes the +0x2658 subobject of its first stack argument and may be a native object record builder.","The +0x2658 subobject is a stronger concrete receiver candidate than an anonymous caller-supplied stream argument."],
+    "OPEN":["Identity of the first stack argument at the direct caller.","Whether first-argument+0x2658 aliases or contains primary+0x11C.","Exact semantics of the +0x2658 subobject."],
+    "CONTRADICTED":["The earlier claim that EBX receiver provenance is simply [ESP+0x430].","Direct proof that this receiver is primary+0x11C remains absent."]
+  },
+  "decision":"Use entry-derived EBX = first_stack_argument + 0x2658 as authoritative receiver provenance; downgrade the prior [ESP+0x430] interpretation.",
+  "next_preferred_step":"Find the boundary-aware direct callers of routine 0x00414F04 and identify the first stack argument."
+}

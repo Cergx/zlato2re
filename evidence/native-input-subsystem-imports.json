@@ -1,0 +1,11 @@
+{
+  "schema":"zlato2re.native-input-subsystem-imports.v1",
+  "binary":"E:\\Games\\zlato22\\GoldenLand.exe",
+  "imports":{
+    "USER32.dll":["GetAsyncKeyState","GetCursorPos","ScreenToClient","PeekMessageA","TranslateMessage","DispatchMessageA","SendMessageA","DialogBoxParamA","GetDlgItem","EndDialog"],
+    "DINPUT.dll":["DirectInputCreateEx"]
+  },
+  "observed_role":"Native input/UI boundary candidates: Windows message pump, keyboard polling, cursor coordinate conversion, dialog dispatch, and DirectInput initialization.",
+  "runtime_status":"static imports only",
+  "semantic_mapping":"WndProc and command names OPEN; requires xrefs/runtime frame correlation"
+}

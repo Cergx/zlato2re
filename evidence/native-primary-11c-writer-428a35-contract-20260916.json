@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded 0x00428A35 receiver inspection",
+  "provenance":["evidence/native-primary-11c-writer-428a35-20260916.txt","evidence/native-primary-11c-boundary-write-census-20260916.json"],
+  "classification":{
+    "PROVEN":["0x004028FD/0x00402FDC allocation path returns object pointer in EAX, moved to EDX at 0x00428A15.","The initializer writes object fields +0x000, +0x004, +0x108, +0x10C, +0x110, +0x114, +0x11C, +0x120, and +0x124.","At 0x00428A35 it sets [EDX+0x11C]=0 as part of object initialization, immediately alongside the +0x108..+0x124 field block.","This object has a separate initialization region and is not shown as the level-loader object whose +0x11C is used at 0x004103E4."] ,
+    "INFERRED":["0x00428A35 initializes a native object type with a structured field block; +0x11C is one ordinary state field here, not the embedded stream pointer proven in the level-loader path."],
+    "OPEN":["Exact type/name of the allocated object returned by 0x00402FDC.","Whether this object later participates in level loading through an indirect provider path."],
+    "CONTRADICTED":["0x00428A35 as the initializer for level-loader embedded stream primary+0x11C."]
+  },
+  "decision":"Exclude 0x00428A35 from primary+0x11C stream initialization; retain it as an unrelated object-state initializer.",
+  "next_preferred_step":"Inspect the remaining direct write candidates 0x00403C11/0x00403C6D or 0x00429170 with receiver provenance."
+}

@@ -1,0 +1,28 @@
+{
+  "date": "20260915",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "factory": {
+    "address": "0x120C1F8A",
+    "kind": "0x20",
+    "allocation_size": "0x3EC",
+    "constructor": "0x12039410",
+    "allocation_call": "0x12003F58"
+  },
+  "constructor": {
+    "address": "0x12039410",
+    "vtable_written": "0x12125D08",
+    "fields": [
+      "Base initialization writes dword fields at object+0x04..+0x3C to zero, then object+0x04,+0x08,+0x0C,+0x10 to -1.",
+      "A nested block at object+0x148 is zeroed and object+0x148,+0x14C,+0x150,+0x154 are then set to -1.",
+      "Object+0x184,+0x188 are zeroed; object+0x18C,+0x190,+0x194 are set to -1; object+0x198,+0x19C,+0x1A4,+0x1A8,+0x1AC are zeroed and object+0x1B0 is cleared.",
+      "Object+0x2B4 is zeroed and object+0x2B8 is cleared.",
+      "Object+0x3D4,+0x3D8 are zeroed and object+0x3DC is explicitly zeroed before optional global initialization."
+    ],
+    "embedded_record_boundary": "The phase-7 dispatcher passes object+0x3BC as the embedded EF_DOOR record base. This constructor does not contain an explicit store to object+0x3BC in the bounded constructor body; its value is therefore not proven to be established here.",
+    "runtime_status": "Static only; no runtime linkage claimed."
+  },
+  "conclusion": [
+    "Kind 0x20 allocation and constructor are now proven to be the 0x3EC-byte object whose +0x3BC embedded record is consumed by phase 7.",
+    "The constructor alone does not identify the producer of embedded+0x00 (drawable+0x3BC); that producer remains open and must be recovered from post-construction initialization or indirect/base-class dataflow."
+  ]
+}

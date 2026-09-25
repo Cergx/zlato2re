@@ -1,0 +1,33 @@
+# Build outputs and generated runtime/resource trees
+/build/
+/out/
+/resources/unpacked/
+/runtime/dxwnd-game/
+/runtime/original-game/
+/vendor/
+/.vendor/
+/runs/
+/runtime/disposable/
+
+# Python and native build artifacts
+__pycache__/
+*.py[cod]
+*.obj
+*.o
+*.a
+*.lib
+*.exe
+*.dll
+*.pdb
+*.ilk
+*.ninja_log
+*.ninja_deps
+CMakeCache.txt
+CMakeFiles/
+
+# Local editor/OS state
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+%TEMP%*

@@ -1,0 +1,17 @@
+{
+  "date": "2026-09-15",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "global": "0x12110BEC",
+  "references": [
+    {"address":"0x120C9FE6","target":"0x1208A1D0","role":"initializes game-menu GUI/resource object"},
+    {"address":"0x1203CAA1","target":"0x1208A264","argument":1,"role":"game-menu update/activation path"},
+    {"address":"0x1203CAAE","target":"0x1208A36C","role":"game-menu follow-up path"},
+    {"address":"0x12057431","target":"0x12089F94","event_code":"0x27","argument":1,"role":"event-driven menu activation"}
+  ],
+  "event_0x12089F94": {
+    "guard": "Argument zero clears game-menu object+0x198 and returns.",
+    "activation": "Nonzero argument clears global 0x12110F28+0x44C, performs resource operation through 0x12110F44 vtable+0x10 with literal gv_pause 1, removes prior resource at game-menu object+0x19C, and calls 0x12022DC4 with width=0x1F4, height=0x177 and an output slot.",
+    "state": "Copies a 0x7C-byte descriptor from 0x1212CB80 into a local buffer, then proceeds through GUI/resource setup."
+  },
+  "conclusion": "Static evidence identifies event code 0x27 as a caller-side trigger for game-menu activation via 0x12089F94(+1). The bounded body proves pause command gv_pause 1 and menu resource setup, but not individual button click routing."
+}

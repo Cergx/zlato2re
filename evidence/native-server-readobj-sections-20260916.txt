@@ -1,0 +1,108 @@
+
+File: E:/Games/zlato2/Server.dll
+Format: COFF-i386
+Arch: i386
+AddressSize: 32bit
+Sections [
+  Section {
+    Number: 1
+    Name: .text (2E 74 65 78 74 00 00 00)
+    VirtualSize: 0x739B6
+    VirtualAddress: 0x1000
+    RawDataSize: 475136
+    PointerToRawData: 0x1000
+    PointerToRelocations: 0x0
+    PointerToLineNumbers: 0x0
+    RelocationCount: 0
+    LineNumberCount: 0
+    Characteristics [ (0x60000020)
+      IMAGE_SCN_CNT_CODE (0x20)
+      IMAGE_SCN_MEM_EXECUTE (0x20000000)
+      IMAGE_SCN_MEM_READ (0x40000000)
+    ]
+  }
+  Section {
+    Number: 2
+    Name: .text1 (2E 74 65 78 74 31 00 00)
+    VirtualSize: 0x112C
+    VirtualAddress: 0x75000
+    RawDataSize: 8192
+    PointerToRawData: 0x75000
+    PointerToRelocations: 0x0
+    PointerToLineNumbers: 0x0
+    RelocationCount: 0
+    LineNumberCount: 0
+    Characteristics [ (0x60000020)
+      IMAGE_SCN_CNT_CODE (0x20)
+      IMAGE_SCN_MEM_EXECUTE (0x20000000)
+      IMAGE_SCN_MEM_READ (0x40000000)
+    ]
+  }
+  Section {
+    Number: 3
+    Name: .rdata (2E 72 64 61 74 61 00 00)
+    VirtualSize: 0x10CA
+    VirtualAddress: 0x77000
+    RawDataSize: 8192
+    PointerToRawData: 0x77000
+    PointerToRelocations: 0x0
+    PointerToLineNumbers: 0x0
+    RelocationCount: 0
+    LineNumberCount: 0
+    Characteristics [ (0x40000040)
+      IMAGE_SCN_CNT_INITIALIZED_DATA (0x40)
+      IMAGE_SCN_MEM_READ (0x40000000)
+    ]
+  }
+  Section {
+    Number: 4
+    Name: .data (2E 64 61 74 61 00 00 00)
+    VirtualSize: 0x1239C
+    VirtualAddress: 0x79000
+    RawDataSize: 28672
+    PointerToRawData: 0x79000
+    PointerToRelocations: 0x0
+    PointerToLineNumbers: 0x0
+    RelocationCount: 0
+    LineNumberCount: 0
+    Characteristics [ (0xC0000040)
+      IMAGE_SCN_CNT_INITIALIZED_DATA (0x40)
+      IMAGE_SCN_MEM_READ (0x40000000)
+      IMAGE_SCN_MEM_WRITE (0x80000000)
+    ]
+  }
+  Section {
+    Number: 5
+    Name: .data1 (2E 64 61 74 61 31 00 00)
+    VirtualSize: 0x893C
+    VirtualAddress: 0x8C000
+    RawDataSize: 36864
+    PointerToRawData: 0x80000
+    PointerToRelocations: 0x0
+    PointerToLineNumbers: 0x0
+    RelocationCount: 0
+    LineNumberCount: 0
+    Characteristics [ (0xC0000040)
+      IMAGE_SCN_CNT_INITIALIZED_DATA (0x40)
+      IMAGE_SCN_MEM_READ (0x40000000)
+      IMAGE_SCN_MEM_WRITE (0x80000000)
+    ]
+  }
+  Section {
+    Number: 6
+    Name: .reloc (2E 72 65 6C 6F 63 00 00)
+    VirtualSize: 0x6E8C
+    VirtualAddress: 0x95000
+    RawDataSize: 28672
+    PointerToRawData: 0x89000
+    PointerToRelocations: 0x0
+    PointerToLineNumbers: 0x0
+    RelocationCount: 0
+    LineNumberCount: 0
+    Characteristics [ (0x42000040)
+      IMAGE_SCN_CNT_INITIALIZED_DATA (0x40)
+      IMAGE_SCN_MEM_DISCARDABLE (0x2000000)
+      IMAGE_SCN_MEM_READ (0x40000000)
+    ]
+  }
+]

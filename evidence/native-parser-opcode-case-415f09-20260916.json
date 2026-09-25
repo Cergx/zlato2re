@@ -1,0 +1,40 @@
+{
+  "date": "20260916",
+  "step": "bounded command-stream case at 0x00415F09",
+  "provenance": [
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:26747-26791",
+    "evidence/native-parser-command-dispatcher-415e88-20260916.json",
+    "evidence/native-parser-stream-reader-412ef8-contract-20260916.json",
+    "evidence/native-helper-412e6c-contract-20260916.json",
+    "evidence/native-helper-412e90-level-stream-contract-20260916.json",
+    "evidence/native-parser-dispatch-table-481d7c-20260916.json"
+  ],
+  "scope": "Analyze only raw opcode 18, whose table entry at 0x00481D7C+18*4 targets 0x00415F09; do not assign semantic names to its fields without further evidence.",
+  "classification": {
+    "PROVEN": [
+      "The setup sequence at 0x00415F09-0x00415F2B loads EDI=[parser_object+0x2130], subtracts it from the explicit current-entry pointer [ESP+0x1328], and derives a normalized integer in EBP through the multiply/shift sequence; this EBP value is setup-derived, not a stream field.",
+      "The payload record begins with one byte read from parser_object+0x11C through 0x00412E6C at 0x00415F2D, stored at local [ESP+0x10].",
+      "The case then reads two little-endian DWORDs through 0x00412EF8 at 0x00415F38 and 0x00415F43, storing results at locals [ESP+0x14] and [ESP+0x18].",
+      "It reads two signed little-endian WORDs through 0x00412E90 at 0x00415F4E and 0x00415F59, storing them at locals [ESP+0x1C] and [ESP+0x20].",
+      "The five payload values occupy the contiguous local block [ESP+0x10..0x20] and its pointer is pushed at 0x00415F6E. The setup-derived EBP value is pushed separately at 0x00415F6F.",
+      "The indirect call observes ECX=[0x0046D830], loads its vtable, and calls slot +0x64 at 0x00415F70.",
+      "Control returns to the common loop at 0x00415EA9. The bounded caller evidence does not prove provider cleanup, return-value use, field semantics, or a complete provider ABI."
+    ],
+    "INFERRED": [
+      "The five local payload values form a provider-facing record in stream order: byte, DWORD, DWORD, signed WORD, signed WORD.",
+      "The setup-derived EBP value may be an entry-relative index or coordinate, but its semantic unit is unresolved.",
+      "The provider likely receives the setup-derived value and payload-record pointer as two arguments, but argument names and calling convention details remain unassigned."
+    ],
+    "OPEN": [
+      "Semantic name of raw opcode 18 remains unresolved.",
+      "Semantic fields represented by the five payload values and the setup-derived EBP value remain unresolved.",
+      "The exact provider ABI, cleanup behavior, return-value contract, and side effects of [0x0046D830] vtable slot +0x64."
+    ],
+    "CONTRADICTED": [
+      "The hypothesis that EBP at 0x00415F09-0x00415F2B is read from the stream payload.",
+      "The hypothesis that this case only reads a byte and forwards no structured payload.",
+      "The hypothesis that WORDs in this case are consumed through 0x00412EF8; DWORD and WORD reader entry points are distinct."
+    ]
+  },
+  "decision": "Separate setup-derived EBP from the five stream payload fields. Raw opcode 18 dispatches to 0x00415F09. Classify the call only as an observed indirect dispatch with ECX=[0x0046D830], slot +0x64, and two pushed values; do not claim the provider's full ABI or semantics."
+}

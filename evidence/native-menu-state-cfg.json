@@ -1,0 +1,12 @@
+{
+  "image": "E:\\Games\\zlato22\\GoldenLand.exe",
+  "image_base": "0x400000",
+  "analysis": "bounded Capstone CFG scan around UI state handler",
+  "findings": {
+    "full_reset": "0x40AC15/0x40AC1B/0x40AC21 clear F58/F5C/F60; 0x40ABD9 and 0x40ADC5 clear F64",
+    "event_writer": "0x40A52F/F60, 0x40A549/F5C, 0x40A55C/F58",
+    "consumer": "0x40AD7C gates F64; 0x40AE6D derives F40/F4C from F58; 0x40AEF1 derives F48/F54 from F60; 0x40AF52 derives F44 from F5C",
+    "accessors": "0x40C2A0 F60, 0x40C2B4 F5C, 0x40C2C8 F58"
+  },
+  "timestamp_utc": "2026-09-13T10:49:53.993312+00:00"
+}

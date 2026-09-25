@@ -1,0 +1,33 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded 0x0043BD4D destination-selector transition recovery",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74481-74559",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74560-74600",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74661-74779"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x0043BD4D scans the current allocator node's 8-byte records from the current record pointer toward node+0x2018, deriving a page/backing address from record index << 12 plus node+0x10.",
+      "For each candidate record, it requires first_field >= requested quantity and second_field > requested quantity, then calls 0x0043BF55 with the derived page address, first_field, and requested quantity.",
+      "When 0x0043BF55 succeeds, it returns computed EAX through its 0x0043C078 epilogue; BD4D receives that EAX at 0x0043BE18, performs its success-path record/node updates, then returns the preserved EAX through its own 0x0043BF50 epilogue for use as the 0x00438750 destination. The record+4=requested write at 0x0043BDA6 belongs to the BF55==0 scan-continuation path.",
+      "If the current-node scan fails, 0x0043BD4D scans the node table from node+0x18 across all records with the same first/bound checks and helper call, then returns failure if no candidate succeeds.",
+      "The destination used by the caller is the BF55 EAX retained through success handling and the 0x0043BF50 epilogue after record-first-field subtraction and node+8 update; its exact alias to the backing slot remains open."
+    ],
+    "INFERRED":[
+      "BD4D selects or extends a free/available packed-stream extent whose record aggregate can satisfy the requested quantity.",
+      "The record+4 write at 0x0043BDA6 is part of the 0x0043BF55-failure recovery path; it must not be modeled as narrowing the bound after successful placement.",
+      "The current-node-first scan is likely a locality optimization before global record fallback."
+    ],
+    "OPEN":[
+      "Exact meaning of BF55 return pointer relative to the selected record and backing slot.",
+      "Whether BD4D candidate first_field is free capacity, reclaimable extent, or another aggregate.",
+      "Exact conditions under which current-node scan differs from global fallback scan."
+    ],
+    "CONTRADICTED":[
+      "The claim that BD4D directly returns a raw page-table address; it returns BF55's adjusted-stream result.",
+      "The claim that BCB1 itself supplies the final copy destination on the fallback path."
+    ]
+  },
+  "decision":"Model BD4D as a record candidate selector that delegates placement to BF55, returns BF55's computed destination on success, and uses the record+4 write only on BF55 failure recovery; keep exact pointer aliasing open."
+}

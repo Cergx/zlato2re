@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded 0x00414324 ABI and alias boundary",
+  "provenance":["evidence/native-stream-414324-abi-20260916.txt","evidence/native-stream-414324-return-20260916.txt","evidence/native-level-stream-parser-boundary-contract-20260916.json"],
+  "classification":{
+    "PROVEN":["0x00414324 saves its ECX context and allocates a 0x2540-byte local frame via the stack-probe helper.","It reads two caller-supplied stack arguments at normalized offsets 0x2558 and 0x255C, and returns with retl $0x8 at 0x004147AF/0x004147BE, proving two 32-bit stack arguments.","At 0x0040F24C the parser caller pushes EBX=EDI+0x11C, then pushes zero, and calls 0x00414324; no caller-side addl is needed because callee pops 8 bytes.","The inspected 0x00414324 body does not provide a direct write proving that its stream argument becomes 0x00413A04 [ESP+0x20]."],
+    "INFERRED":["The two arguments are likely (zero, EDI+0x11C) in source order reversed by pushes, but exact formal parameter ordering is not proven solely from this fragment."],
+    "OPEN":["Whether 0x00414324 returns while preserving or transforming the EDI+0x11C stream object for the later 0x00413A04 call.","Exact stack-frame alias from the earlier pushed EDI+0x11C argument to 0x00413A04 [ESP+0x20]."],
+    "CONTRADICTED":["The earlier claim that EBP is the exact stream receiver in this parser routine."]
+  },
+  "decision":"Confirm 0x00414324 as a two-stack-argument callee and strengthen EDI+0x11C as the parser stream candidate; keep direct alias to 0x00413A04 input OPEN.",
+  "next_preferred_step":"Trace 0x00414324's return-side handling of its stream argument or perform exact stack accounting across 0x00414324 to 0x00413A04."
+}

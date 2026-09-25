@@ -1,0 +1,29 @@
+{
+  "artifact": "native-server-1406c18e-contract",
+  "date": "2026-09-16",
+  "binary": "E:\\Games\\zlato2\\Server.dll",
+  "image_base": "0x14000000",
+  "disassembly": "evidence/native-server-1406c18e-contract-20260916.txt",
+  "disassembly_sha256": "17753e85e41a5c36231a7fc154fbdcc1ed6092e9baaf42a59f8d1948267ab8f5",
+  "iat_evidence": "evidence/native-server-140770a4-heapalloc-contract-20260916.json",
+  "entry": "0x1406C18E",
+  "calling_convention": "cdecl_one_size_argument",
+  "PROVEN": [
+    "0x1406C18E returns with plain RET; its caller removes the one pushed argument, establishing a cdecl one-size-argument interface.",
+    "Allocator mode is read from global 0x1408A248.",
+    "Mode 3 calls 0x140706C2 with the requested size when size <= global limit 0x1408A240; otherwise it uses the fallback branch.",
+    "Mode 2 rounds a zero size to 0x10 or a nonzero size to (size + 0x0F) & 0xFFFFFFF0, checks limit 0x1407F13C, then calls 0x14071165 with rounded_size >> 4.",
+    "The fallback path rounds zero/nonzero size to 0x10/(size + 0x0F) & 0xFFFFFFF0 and calls the indirect import at 0x140770A4 with heap handle global 0x1408A244, flags 0, and rounded size.",
+    "The helper returns the backend result in EAX; event-09 callers test that result for zero before calling 0x1406C9E0(0x09)."
+  ],
+  "INFERRED": [
+    "The helper is an allocator or allocation facade because all branches consume a size and return a backend pointer-like result; exact backend identities for 0x140706C2 and 0x14071165 remain unresolved.",
+    "The event-09 zero branch is consistent with allocation failure, now supported by the helper contract but not by runtime observation of a failed allocation."
+  ],
+  "OPEN": [
+    "Exact allocator semantics of 0x140706C2 and 0x14071165.",
+    "Runtime values of mode 0x1408A248 and limits 0x1408A240/0x1407F13C in the relevant game path."
+  ],
+  "CONTRADICTED": [],
+  "result": "1406c18e_size_allocator_facade_three_modes"
+}

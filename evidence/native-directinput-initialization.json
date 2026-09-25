@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "status": "STATIC_INITIALIZER_RECOVERED",
+  "binary": "E:/Games/zlato22/GoldenLand.exe",
+  "image_base": "0x00400000",
+"code_range": "0x0040b230-0x0040b447",
+"registration_function": "0x0040b44c-0x0040c1cd",
+  "evidence": {
+    "module_handle": "KERNEL32.GetModuleHandleA(NULL)",
+    "directinput_create_ex": {
+      "call_site": "0x0040b2ba",
+      "iat_stub": "0x00443018",
+      "version": "0x0700",
+      "out_object": "[this+0x0f88]",
+      "riid_or_guid_pointer": "0x00443290",
+      "failure": "HRESULT < 0 -> 0x0040b438"
+    },
+    "mouse_device": {
+      "call_site": "0x0040b2e3",
+      "method_offset": "0x24",
+      "device_guid": "0x00443230",
+      "device_guid_identity": "GUID_SysMouse",
+      "device_refiid": "0x00443280",
+      "outer_unknown": 0,
+      "out_device": "[this+0x0f8c]",
+      "failure": "HRESULT < 0 -> 0x0040b438"
+    },
+    "keyboard_device": {
+      "call_site": "0x0040b394",
+      "method_offset": "0x0c",
+      "device_guid": "0x00443220",
+      "device_guid_identity": "GUID_SysKeyboard",
+      "outer_unknown": 0,
+      "out_device": "[this+0x0f90]",
+      "failure": "later setup failures -> 0x0040b442"
+    },
+    "mouse_data_format": {
+      "call_site": "0x0040b2fc",
+      "method_offset": "0x2c",
+      "data_format_pointer": "0x00443208"
+    },
+    "mouse_cooperative_level": {
+      "call_site": "0x0040b322",
+      "method_offset": "0x34",
+      "flags": "0x16",
+      "window_handle": "ebp"
+    },
+    "keyboard_data_format": {
+      "call_site": "0x0040b3a5",
+      "method_offset": "0x2c",
+      "data_format_pointer": "0x004431f0"
+    },
+    "keyboard_cooperative_level": {
+      "call_site": "0x0040b3c3",
+      "method_offset": "0x34",
+      "flags": "0x16",
+      "window_handle": "ebp"
+    },
+    "mouse_method_0x18_setup": {
+      "call_site": "0x0040b366",
+      "method_offset": "0x18",
+      "device": "[this+0x0f8c]",
+      "failure": "HRESULT < 0 -> 0x0040b442"
+    },
+    "acquire_and_register": {
+      "mouse_acquire_call": "0x0040b378",
+      "keyboard_acquire_call": "0x0040b3e0",
+      "keyboard_guid_pointer": "0x00443220",
+      "registration_function": "0x0040b44c-0x0040c1cd",
+      "registration_start": "0x0040b50f",
+      "registration_helper": "0x0040358c",
+      "first_registered_key": "DIK_ESCAPE",
+      "first_registered_id": 1,
+      "last_registered_key": "DIK_MEDIASELECT",
+      "last_registered_id": 237,
+      "numeric_key_registration": "DIK_1..DIK_0 -> ids 2..11",
+      "registered_key_count": 237
+    }
+  },
+  "runtime_context": {
+    "pid": 20468,
+    "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+    "window_hwnd": 16125160,
+    "input_attempt_artifact": "evidence/native-runtime-input-attempt-current.json"
+  },
+  "interpretation": "The native initializer creates mouse and keyboard DirectInput devices. 0x0040b2e3 uses GUID_SysMouse at 0x00443230; 0x0040b394 uses GUID_SysKeyboard at 0x00443220. Script-visible DIK registration follows keyboard setup. The current hero-generator click barrier is downstream of a running input subsystem, not evidence of process failure."
+}

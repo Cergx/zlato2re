@@ -1,0 +1,25 @@
+{
+  "date":"2026-09-15",
+  "binary":"E:/Games/zlato22/Client.dll",
+  "handler":"0x12089F94",
+  "callers":[
+    {
+      "function_start":"0x1205625C",
+      "predicate":"event[0] == 3 && event[4] == 0x27",
+      "action":"ECX=0x12110BEC; push 1; call 0x12089F94",
+      "context":"Before dispatch, event code 0x27 also resets global 0x12110F28 fields +0x6F0/+0x6F4 when +0x6F0 == 0x10. The function then resolves an active resource through 0x120C4DFC and continues generic event routing."
+    },
+    {
+      "function_start":"0x1204CC40",
+      "predicate":"multiple global gameplay/UI gates pass; later path reaches resource/service event 0x2B and branch on argument values 1..4",
+      "action":"for argument values 1..4, the branch at 0x1204CDD1 precedes the call; call 0x12089F94(+1) begins at 0x1204CDD9",
+      "context":"The exact argument semantic is unresolved; surrounding gates include game-menu object+0x198 == 0, global flags, and a state field at 0x120? object+0x68 == -1."
+    },
+    {
+      "function_start":"0x12057422",
+      "predicate":"event code == 0x27",
+      "action":"ECX=0x12110BEC; push 1; call 0x12089F94"
+    }
+  ],
+  "conclusion":"The strongest decoded trigger is a compound event predicate event[0]=3 and event[4]=0x27 in function 0x1205625C. Static code proves activation triggers, pause/resource setup, and state gates; it still does not map game-menu button object IDs to Save/Load/Settings/Menu/Exit actions."
+}

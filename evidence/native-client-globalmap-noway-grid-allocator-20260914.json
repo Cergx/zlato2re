@@ -1,0 +1,28 @@
+{
+  "date": "2026-09-14",
+  "subject": "Globalmap no-way packed-grid allocator",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "routine": {
+    "address": "0x120BC2A8",
+    "abi": "ECX=grid object; stack args width at +0x08 and height at +0x0C",
+    "stored_fields": [
+      {"field": "+0x44", "value": "width argument"},
+      {"field": "+0x48", "value": "height argument"},
+      {"field": "+0x4C", "value": "allocated packed-bit buffer"}
+    ],
+    "lifecycle": [
+      "Releases prior auxiliary buffers at +0x0C, +0x10, and +0x18 when present.",
+      "Releases the previous +0x4C buffer through service 0x12110F4C vtable slot +0x08.",
+      "Allocates a new buffer through the same service vtable slot +0x04.",
+      "Clears the allocated buffer before returning."
+    ],
+    "allocation_size": "4 * ((width * height) >> 5) + 4 bytes, as computed by q=(width*height)>>5; lea ebx,[q+2*q+2]; add ebx,ebx at 0x120BC37D-0x120BC39B"
+  },
+  "caller": {
+    "address": "0x120B9974",
+    "arguments": "resource+0xB4 and resource+0xB8 from engineres\\\\globalmap\\\\map_noway",
+    "meaning": "The no-way image dimensions are passed directly as packed-grid dimensions."
+  },
+  "consumer_link": "0x120B987C uses +0x4C as a bit array after converting coordinate inputs to the packed grid index.",
+  "status": "proven"
+}

@@ -1,0 +1,33 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded caller recovery for 0x0043C079 quantity unit",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:71923-71949",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:72042-72098",
+    "evidence/native-parser-allocator-mode2-byte-update-43c079-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "The function at 0x0043A0D6 dispatches allocator modes; its mode-3 path is selected by 0x0043A106-0x0043A10E and is distinct from the later mode-2 branch.",
+      "The mode-2 branch at 0x0043A216-0x0043A274 aligns requested size upward to a 16-byte multiple, computes aligned_size >> 4, and passes that quantity as arg4 to 0x0043C079.",
+      "The same mode-2 branch passes the backing-stream/node pointers returned by 0x0043BCB1 and treats 0x0043C079 failure by calling 0x0043BD4D with the same quantity.",
+      "The mode-2 allocation producer/consumer path decodes the backing byte as count << 4 after 0x0043A28E-0x0043A291, establishing a 16-byte-block encoding for that path.",
+      "The mode-3 path at 0x0043A106-0x0043A1C6 does not itself reach 0x0043C079 in this control-flow window; its quantity semantics are separate."
+    ],
+    "INFERRED":[
+      "Mode-2 allocation first fields likely aggregate 16-byte allocation blocks per 0x1000 page, but cleanup raw-byte accumulation remains unresolved.",
+      "The backing stream byte likely encodes a run length in 16-byte units, with zero marking a free/unassigned position.",
+      "The 0xF1 bound may represent a 0xF0-unit capacity plus one strict sentinel."
+    ],
+    "OPEN":[
+      "Exact first-field invariant when mode-2 cleanup adds a raw slot byte in 0x0043BD08.",
+      "Whether the separate mode-3 path uses the same slot encoding.",
+      "Full object/resource semantics of the 0x00438750 and 0x0043BD08 follow-up calls."
+    ],
+    "CONTRADICTED":[
+      "The claim that 0x0043A0D6's mode-3 path reaches 0x0043C079.",
+      "The claim that mode-3 scaling alone proves the mode-2 quantity unit."
+    ]
+  },
+  "decision":"Attribute proven 16-byte-block encoding to the mode-2 0x0043A216-0x0043A274 path; keep the 0x0043A0D6 mode-3 path and cleanup first-field invariant separate."
+}

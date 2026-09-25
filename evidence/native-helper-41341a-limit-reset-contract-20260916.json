@@ -1,0 +1,31 @@
+{
+  "date": "20260916",
+  "step": "bounded 0x0041341A stream-limit candidate inspection",
+  "scope": "Inspect exact routine body around candidate store 0x0041341A.",
+  "provenance": [
+    "evidence/native-helper-41341a-limit-writer-20260916.txt",
+    "evidence/native-helper-412e6c-contract-20260916.json",
+    "evidence/native-helper-412e6c-header-writer-census-20260916.json"
+  ],
+  "classification": {
+    "PROVEN": [
+      "Routine 0x00413418 clears EAX and stores zero to [ECX+0x2008] at 0x0041341A.",
+      "The same routine stores byte zero to [ECX+0x2001] at 0x00413420 and returns immediately.",
+      "This routine does not write [ECX+0x200C], does not populate a limit value, and has no visible relation to primary+0x11C in the bounded body.",
+      "The adjacent routine 0x00413428 zeroes 0x804 DWORDs from ECX and stores its argument at [ECX+0x2004], but does not write +0x2008/+0x200C."
+    ],
+    "INFERRED": [
+      "0x00413418 is a stream-limit/flag reset helper, not the producer that establishes the readable byte count for 0x00412E6C."
+    ],
+    "OPEN": [
+      "The writer that assigns a nonzero [stream+0x2008] limit.",
+      "The caller and receiver identity for 0x00413418.",
+      "Whether +0x2001/+0x2004 participate in stream construction."
+    ],
+    "CONTRADICTED": [
+      "0x0041341A as the initializer of a usable primary+0x11C stream limit."
+    ]
+  },
+  "decision": "Exclude 0x0041341A from nonzero stream-header writer candidates; retain it only as a reset path. Prioritize 0x00412845 for the remaining +0x2008 writer inspection.",
+  "next_preferred_step": "Bound 0x00412845 and its receiver/caller to locate the first nonzero stream limit assignment."
+}

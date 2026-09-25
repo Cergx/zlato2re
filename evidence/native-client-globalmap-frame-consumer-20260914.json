@@ -1,0 +1,40 @@
+{
+  "binary": "E:/Games/zlato22/Client.dll",
+  "facts": {
+    "helper_callers": [
+      "0x1202AEFE",
+      "0x12045012",
+      "0x120455B2",
+      "0x1204E1A4",
+      "0x12086D86",
+      "0x120BB0BE"
+    ],
+    "koleso_consumer": {
+      "loader": "0x120215B4",
+      "resource": "engineres\\globalmap\\interface\\koleso_gm",
+      "frame_table": "helper object +0x28, 0x10-byte records",
+      "current_frame_lookup": "0x12021B60 computes the active record address from animation state and returns 0x28 + 0x10*frame_index.",
+      "render_bridge": "0x12021924 calls 0x12021AFC with helper state +0x848. 0x12021AFC calls 0x12021B60 for the active frame, then passes the returned four DWORD fields to imported Win32 SetRect through 0x120F52C8 and copies the rectangle into helper state at +0x828. The 0x12021924 wrapper then calls compositor 0x12015D38 with the frame rectangle and resource object at helper +0x08.",
+      "fallback": "When no active record exists, 0x12021AFC passes x=0,y=0,width=object+0xB4,height=object+0xB8 to imported SetRect at 0x120F52C8; 0x12021924 subsequently sends the resulting rectangle through compositor 0x12015D38."
+    },
+    "animation_selection": {
+      "state_fields": {
+        "+0x10": "animation/phase mode flag",
+        "+0x14": "phase or start frame state",
+        "+0x18": "phase endpoint",
+        "+0x1C": "frame count",
+        "+0x20": "frame duration/divisor",
+        "+0x38": "animation time origin",
+        "+0x3C": "animation enabled/loop mode",
+        "+0x40": "animation completion flag"
+      },
+      "proof": "0x12021B60 divides elapsed time from the clock global 0x120F51B0 by +0x20, applies +0x14/+0x18 or +0x1C bounds, stores the selected index at +0x04, and returns +0x28 + 0x10*index."
+    },
+    "real_surface_alignment": "The koleso_gm BMP is 70x4536. The loader receives frame width 70 and frame height 63, producing 72 records whose y fields are index*63. The 0x12021AFC bridge builds a source RECT through Win32 SetRect, and the 0x12021924 wrapper passes that rectangle plus the decoded resource object to compositor 0x12015D38. The external pixel/palette implementation is therefore downstream of 0x12015D38, not 0x120F52C8."
+  },
+  "boundaries": [
+    "0x120F52C8 is Win32 SetRect, not a render callback. The earlier callback classification was incorrect and is superseded by the explicit calls at 0x12021B1B and 0x12021B57.",
+    "0x12015D38 is the compositor entry reached by the 0x12021924 wrapper; its pixel/palette path is documented separately.",
+    "The exact semantic names of animation state fields remain provisional; their arithmetic roles are proven by 0x12021B60."
+  ]
+}

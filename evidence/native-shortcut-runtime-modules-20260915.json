@@ -1,0 +1,30 @@
+{
+  "schema": "zlato2.native-shortcut-runtime-modules.v1",
+  "launcher": "runtime/launcher/dxwnd_zlato2.lnk",
+  "source_log": "E:/Games/dxwnd/dxwnd.gui.log",
+  "launch_log": [
+    "OnRun idx=0 prog=E:\\Games\\zlato22\\GoldenLand.exe mode=0",
+    "InjectSuspended: exe=E:\\Games\\zlato22\\GoldenLand.exe dir=E:\\Games\\zlato22 commit=0",
+    "injection start address=0x437b9e",
+    "InjectSuspended done!"
+  ],
+  "process": {
+    "pid": 25780,
+    "image": "E:/Games/zlato22/GoldenLand.exe",
+    "image_base": "0x400000"
+  },
+  "modules": {
+    "Client.dll": "0x12000000",
+    "Server.dll": "0x14000000",
+    "dxwnd.dll": "0x10000000",
+    "dare.dll": "0x04790000",
+    "version.dll": "0x5cef0000",
+    "ddraw.dll": "0x5cdf0000",
+    "dsound.dll": "0x5cd60000"
+  },
+  "debug_trace": {
+    "event_counts": {"CREATE_PROCESS": 1, "LOAD_DLL": 81, "CREATE_THREAD": 17, "EXCEPTION_DEBUG_EVENT": 1, "EXIT_THREAD": 2, "UNLOAD_DLL": 4},
+    "exceptions": {"0x80000003": 1}
+  },
+  "status": "shortcut launch and injected GoldenLand module identity verified; this attach trace is post-window and does not prove pre-window level initialization"
+}

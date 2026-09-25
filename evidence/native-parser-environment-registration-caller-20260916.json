@@ -1,0 +1,32 @@
+{
+  "date":"2026-09-16",
+  "status":"corrected",
+  "date_correction":"2026-09-16",
+  "step":"bounded recovery of sole direct caller 0x43F9E4 for registration routine 0x43FCAA",
+  "provenance":["evidence/native-parser-dispatcher-full-disassembly-20260916.txt:80134-80191","evidence/native-parser-dispatcher-full-disassembly-20260916.txt:80451-80496","evidence/native-parser-environment-wide-entry-conversion-20260916.json"],
+  "classification":{
+    "PROVEN":[
+      "The extracted corpus contains exactly one direct call to 0x43FCAA: 0x43F9E4.",
+      "Caller 0x43F994 traverses the NULL-terminated 0x46C3A4 pointer array; each non-NULL source entry is converted independently before registration.",
+      "IAT 0x443134 is KERNEL32.WideCharToMultiByte. Caller 0x43F994 first invokes it at 0x43F9B7 for sizing, allocates the returned byte count through 0x4374F0, then invokes the conversion again at 0x43F9D9 into the allocated buffer.",
+      "Only after successful per-entry conversion does 0x43F9DF-0x43F9E4 call 0x43FCAA. The pushed arguments are the converted buffer pointer as the primary string and zero as [EBP+0xC] flag.",
+      "Routine 0x43FCAA then searches the converted entry for '=' and derives its key offset before calling 0x43FE31.",
+      "If a source entry, conversion, or allocation fails, the caller follows its failure path and does not invoke 0x43FCAA for that entry."
+    ],
+    "INFERRED":[
+      "The converted entries are likely environment/configuration records, but their high-level source identity is not proven.",
+      "The zero flag selects pointer registration/no owned-copy update for this initialization path."
+    ],
+    "OPEN":[
+      "Exact identity and lifecycle of the 0x46C3A4 pointer array.",
+      "Whether its entries are environment variables, configuration records, or another wide-string table.",
+      "Other indirect callers of 0x43FCAA."
+    ],
+    "CONTRADICTED":[
+      "0x43FCAA receives a complete multi-string blob in one call.",
+      "The sole callsite requests the owned-copy path with a nonzero flag.",
+      "Registration occurs before per-entry conversion succeeds."
+    ]
+  },
+  "decision":"The sole recovered registration call is per-entry initialization: each pointer-array source entry is sized, converted, allocated, and then passed to 0x43FCAA with flag zero; no complete multi-string blob is passed as one registration record."
+}

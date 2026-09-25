@@ -1,0 +1,35 @@
+{
+  "date": "2026-09-14",
+  "subject": "Debug text helper HDC and GDI dataflow",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "routine": {
+    "address": "0x12030584",
+    "calling_convention": "callee cleanup ret 0x10",
+    "arguments": {
+      "arg1": "HDC/context passed to GDI calls",
+      "arg2": "horizontal position accumulator",
+      "arg3": "vertical position forwarded to TextOutA",
+      "arg4": "NUL-terminated text pointer"
+    }
+  },
+  "font_setup": [
+    "SelectObject(hdc, owner-derived object)",
+    "SetMapMode(hdc, 1)",
+    "SetBkMode(hdc, 1)",
+    "SetTextColor(hdc, owner+0x14)"
+  ],
+  "text_loop": {
+    "printable": "Calls TextOutA one character at a time with current x/y and character pointer.",
+    "advance": "Uses owner vtable metric table entries to advance horizontal position by three glyph-width values.",
+    "tab": "TAB (0x09) uses fixed tab arithmetic and does not call TextOutA.",
+    "restore": "Restores the previous selected GDI object through SelectObject before returning."
+  },
+  "imports": {
+    "0x120F50A0": "GDI32!SetMapMode",
+    "0x120F50B0": "GDI32!TextOutA",
+    "0x120F50B4": "GDI32!SetTextColor",
+    "0x120F50B8": "GDI32!SetBkMode",
+    "0x120F50C4": "GDI32!SelectObject"
+  },
+  "status": "static HDC/text/GDI dataflow proven; font-handle provenance remains open"
+}

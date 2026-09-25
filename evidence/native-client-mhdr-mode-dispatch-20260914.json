@@ -1,0 +1,12 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "routines": {
+    "0x1202C424": "Receives Client this and a descriptor/object argument. It computes screen-relative coordinates from Client +0x95BC/+0x9590 and +0x95C0/+0x9594 plus descriptor +0x2C/+0x30. It branches on mode values 1 and 2, tests descriptor flags 0x400 and 0x200, and dispatches to rendering helpers 0x12017AE8 or 0x12008E00 with float constants 0x3F000000/0x3E75C28F.",
+    "0x1202C6F0": "Receives a descriptor/object argument, computes the same screen-relative coordinate basis, stores the descriptor pointer at Client+0x1211042C, and dispatches on descriptor field +0x2C masked with 0x1F8. Observed cases 0x08, 0x10, 0x20, 0x40, 0x80, and 0x100 call distinct rendering helpers; unknown masked values return without a draw call.",
+    "0x1202C868": "Receives an object argument and emits one rendering helper call using screen-relative coordinates and object +0x2C/+0x30. Null object returns immediately.",
+    "shared_boundary": "All three routines are reached after the selector/MHDR availability scan and are mode-specific rendering/setup dispatches."
+  },
+  "semantic_boundary": "The disassembly proves distinct dispatch predicates and helper calls but does not assign names to descriptor flags, mode values, or rendering helper effects without tracing the helper contracts/runtime output.",
+  "verification": "Disassembled Client.dll VA 0x1202C424..0x1202C8A7 on 2026-09-14."
+}

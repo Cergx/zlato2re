@@ -1,0 +1,19 @@
+{
+  "schema":"zlato2.native-client-type7-dispatch.v1",
+  "static":{
+    "vtable":"0x12126AE0",
+    "slot":"+0x40",
+    "slot_target":"0x120451CC",
+    "slot_target_semantics":"Checks receiver+0xC4 and receiver+0xA8, then calls rectangle helper 0x12047A6C with receiver coordinates and returns hit/miss.",
+    "dispatch_callers":["0x1203F052","0x1203F096"],
+    "caller_filter":"Each caller obtains an object, calls 0x12047C74, requires returned kind 0x34, then dispatches vtable[+0x40] with two coordinate arguments and a zero argument."
+  },
+  "runtime":{
+    "probe":"tools/_native_door_registration_probe.py --type7-dispatch",
+    "initial_capture":"The earlier 12-second attach-only trace was captured before the tutorial dialogue was closed; all targets armed, but no target executed.",
+    "superseded_by":"evidence/native-client-type7-runtime-20260915.json",
+    "result":"A later 20-second attach-only capture in the loaded tutorial reached 0x120451CC 12065 times; every sample matched vtable 0x12126AE0.",
+    "interpretation":"The earlier no-hit interval was modal/intro state evidence only and is not a negative reachability result."
+  },
+  "next":"Correlate the proven live receivers and their +0xC4 child objects with the world projection/hover path."
+}

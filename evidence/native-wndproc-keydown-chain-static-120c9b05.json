@@ -1,0 +1,17 @@
+{
+  "function": "Client.dll 0x120C99D8",
+  "message": "WM_KEYDOWN 0x100",
+  "branch": "0x120C9B05",
+  "flow": [
+    "push ESI",
+    "call 0x12035758",
+    "test EAX,EAX",
+    "if nonzero call 0x120891A4",
+    "then call 0x1203F16C on [0x12110BD8]+4 if present",
+    "then call 0x1203F16C on [0x12110EC8]+0x120"
+  ],
+  "vk_argument": "0x12035758 reads [ESP+0x120] after its prologue, corresponding to pushed ESI",
+  "vk_down_target": "static-only; table operand resolves slot address 0x121255D8 = 0x12035A9A",
+  "runtime": "same-PID WM_KEYDOWN boundary proven earlier; downstream hits were not independently conditioned",
+  "status": "static control-flow contract; pause selection semantics OPEN"
+}

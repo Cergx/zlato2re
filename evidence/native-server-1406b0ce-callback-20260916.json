@@ -1,0 +1,35 @@
+{
+  "artifact": "native-server-1406b0ce-callback",
+  "date": "2026-09-16",
+  "binary": "E:\\Games\\zlato2\\Server.dll",
+  "binary_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+  "source_disassembly": "evidence/native-server-1406b0ce-disassembly-20260916.txt",
+  "source_disassembly_sha256": "bc79e4f8ac5780a56f591ea0d08f919467fe81f14ee2e509d390752bb6fea1ec",
+  "function_va": "0x1406B0CE",
+  "bytes": "6a 19 e8 0b 19 00 00 59 c3",
+  "instructions": [
+    "0x1406B0CE: push 0x19",
+    "0x1406B0D0: call 0x1406C9E0",
+    "0x1406B0D5: pop ecx",
+    "0x1406B0D6: ret"
+  ],
+  "validator": "evidence/native-server-1406b0ce-callback-20260916-validator.py",
+  "validator_sha256": "832730a9deb0c3ca503304ca8f6f8b58089abcd62c95ef7228f71460ae9b9868",
+  "linked_callee_evidence": "evidence/native-server-1406c9e0-callee-20260916.json",
+  "PROVEN": [
+    "The resolved target 0x1406B0CE has a 9-byte body ending in ret and does not read ECX.",
+    "The body contains no memory access to outer context+0x48 or context+0x4C and no indirect vtable dispatch.",
+    "Both outer-vtable slots +0x0C and +0x10 therefore share a callback that cannot directly install the count/bitmap fields in this body."
+  ],
+  "INFERRED": [
+    "The helper likely emits or registers event/type 0x19 through 0x1406C9E0; its exact side effect is not established."
+  ],
+  "OPEN": [
+    "Whether indirect helpers reached from 0x14071C21 mutate outer state through unrelated globals.",
+    "Which other lifecycle callback or callee populates outer context+0x48 and context+0x4C."
+  ],
+  "CONTRADICTED": [
+    "The hypothesis that vtable slots +0x0C/+0x10 directly populate outer context+0x48 or context+0x4C is contradicted by the complete target body."
+  ],
+  "result": "1406b0ce_shared_callback_is_event19_helper_not_field_installer"
+}

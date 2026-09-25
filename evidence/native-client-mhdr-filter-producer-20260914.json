@@ -1,0 +1,14 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "routine": "0x1202BD1F..0x1202BEB5",
+  "facts": {
+    "iteration": "The producer iterates candidate slot/index ECX from 0 through 3. The local offset used for Client+0x838C advances by 4 each iteration, while the local expected-table row base advances by 0x3C.",
+    "expected_reset": "At 0x1202BD71 it resets the current row entry Client+0x839C + 0x3C*slot + 4*selector to -1 before evaluating the current candidate slot. The row base comes from the local value at [ESP+0x18], which advances by 0x3C with the slot loop; the selector is the routine argument loaded from stack +0x5C.",
+    "enable_write": "At 0x1202BE64, after the candidate and flag checks succeed, it writes DWORD 1 to Client+0x838C + 4*slot. This proves the table entry is a per-slot enable/usable marker, not a 16-bit field.",
+    "expected_write": "At 0x1202BE84 it writes the selected MHDR candidate value to Client+0x839C + 0x3C*slot + 4*selector. This is the same address later compared by consumer 0x1202F17C.",
+    "mhdr_flags": "The producer reads MHDR cell data and tests bit 0x1 and bit 0x2 in two candidate-selection paths. It also compares the current candidate against another MHDR field before advancing or accepting. These flags are part of the producer's eligibility policy; their semantic names are not assigned here.",
+    "candidate_predicate": "The consumer and producer use -1 as the explicit rejected/unset sentinel. The producer evidence does not justify a separate signed >=0 predicate. Corpus bounds independently show that all nonnegative serialized MHDR references are valid local BLK_MDSC indices."
+  },
+  "conclusion": "The producer establishes the meaning boundary of both filter tables: +0x838C+4*slot marks a slot usable for the current pass, and +0x839C+0x3C*slot+4*selector stores the MHDR candidate index expected for that slot/selector. It derives both values from MHDR candidate data and flag bits 0x1/0x2. Exact flag names and the higher-level pass/selector identity remain unresolved."
+}

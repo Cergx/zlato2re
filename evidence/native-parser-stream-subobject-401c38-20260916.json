@@ -1,0 +1,34 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded receiver+0 stream-subobject mapping",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:1238-1262",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:1067-1076",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:987-994",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:1018-1031"
+  ],
+  "classification":{
+    "PROVEN":[
+      "Before 0x004013D8, caller 0x00401AA0 invokes 0x00401C38 with the same receiver.",
+      "0x00401C38 reads receiver+0x0C and receiver+0x518, then dereferences [receiver+0] as a subobject pointer; in one branch it reads/writes that subobject's first and +0x1C fields, and in the other passes [receiver+0] with receiver+0x520 to helper 0x004365F1.",
+      "The subsequent 0x004013D8 call passes [receiver+0] as arg4 to 0x00401A04.",
+      "0x00401A04 passes that arg4 to 0x004019EC; 0x004019EC reads the first DWORD of the pointed subobject, tests its current byte, and 0x00401A04 increments that first DWORD after copying.",
+      "Therefore receiver+0 is proven to point to a stream/cursor subobject; the mutable cursor cell is the first DWORD of that subobject, not receiver+0 itself."
+    ],
+    "INFERRED":[
+      "0x00401C38 is a stream-state synchronization/reset boundary immediately before buffer materialization into receiver+0x114."
+    ],
+    "OPEN":[
+      "Initializer and concrete type of the subobject at [receiver+0].",
+      "Meaning of its first DWORD and +0x1C field.",
+      "Exact behavior of helper 0x004365F1 and backing stream storage.",
+      "Encoding of receiver+0x114 and producer of entry+0x2634."
+    ],
+    "CONTRADICTED":[
+      "The prior claim that receiver+0 itself is the cursor cell; it is dereferenced as a subobject pointer before cursor access.",
+      "The prior claim that cursor provenance was established without an intermediate stream object."
+    ]
+  },
+  "decision":"Correct the model to receiver+0 -> stream/cursor subobject -> first-DWORD cursor cell; retain subobject initializer and backing storage as open.",
+  "next_preferred_step":"Trace initialization/allocation of the subobject at [receiver+0], starting from helper 0x004365F1 or the receiver constructor chain."
+}

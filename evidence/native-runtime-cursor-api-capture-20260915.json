@@ -1,0 +1,10 @@
+{
+  "schema":"zlato2.native-runtime-cursor-api-capture.v1",
+  "process":{"pid":8176,"launcher":"runtime/launcher/start-dxwnd.cmd","attach_only":true},
+  "targets":"--cursor-only",
+  "observed":{"poll_entry":"0x40AD7C","device_poll":"0x40ADD5","result_store":"0x40ADD8","result_test":"0x40ADDD","get_cursor_pos":"0x40AE04","get_hwnd":"0x40AE0A","screen_to_client":"0x40AE12","post_screen_to_client":"0x40AE18"},
+  "cursor":{"point_pointer":"0x03BBB16C","screen_point_bytes":"ba010000ea010000","screen_point_signed":[442,490],"screen_to_client_hwnd":"0x004D0868"},
+  "device":{"eax":0,"global_454804_before_store":0,"global_454804_after_store":0},
+  "caveat":"The first run used incorrect WOW64 register offsets for EDI/EBX; screen POINT pointer and API stack layout are valid, but EBX-relative field captures from this run are discarded. Probe offsets were corrected to EDI=156, EBX=164, ECX=172, EAX=176, EBP=180, EIP=184, EFlags=192, ESP=196.",
+  "conclusion":"Input poll and cursor API path execute continuously in the launched native process. The screen cursor sample is confirmed as [442,490] before ScreenToClient. A fresh run is required for corrected EBX-relative fields and post-conversion POINT."
+}

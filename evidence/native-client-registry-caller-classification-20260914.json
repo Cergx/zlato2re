@@ -1,0 +1,15 @@
+{
+  "date": "2026-09-14",
+  "subject": "Registry caller separation at GetClientAPI path",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "caller": "0x120CBF8C-0x120CC09B",
+  "facts": [
+    "The caller uses global registry object 0x12110F58 and initialization flag 0x12110F54.",
+    "Its lookup key is the external function argument [EBP+0x08], passed to 0x1200454C at 0x120CBFF1.",
+    "On lookup miss it allocates a 0x33A0-byte payload, initializes a 0x108-byte entry area at payload+0x0C, and calls 0x12004384 at 0x120CC08A.",
+    "At that insert, the key is [EBP+0x08] and the payload is the newly allocated object; [EBP+0x10] and [EBP+0x0C] populate payload fields +0x08 and +0x04 before insertion.",
+    "The callsite contains no direct reference to literal 0x12125560 (debug_info); equality with debug_info depends on the caller-supplied API key."
+  ],
+  "separation": "This path is a generic key-to-0x33A0-byte-object registry path, distinct from the font producer's payload shape and insufficient to identify debug_info without the caller argument value.",
+  "status": "static key source and payload layout proven; debug_info identity remains input-dependent"
+}

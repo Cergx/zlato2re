@@ -1,0 +1,32 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded BD4D record-table traversal and BCB1 relation",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74481-74558",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74428-74458"
+  ],
+  "classification":{
+    "PROVEN":[
+      "BD4D starts its primary record scan at node+0x18 and advances the record cursor by 0x8 bytes per entry at 0x0043BDA9 and 0x0043BDFC.",
+      "For the primary scan, BD4D derives a page-associated address from (node+0x08 - node - 0x18) >> 3, scales it by 0x1000, and adds the node page/base field at node+0x10; this derived value is updated by +0x1000 for each record-table step.",
+      "Each record entry is tested as a half-open range using record[0] <= requested_value < record[1] before BD4D calls 0x0043BF55; otherwise BD4D advances to the next 8-byte record.",
+      "The BCB1 helper independently maps an input address to page_base = address & 0xFFFFF000 and slot_ptr = page_base + 8 + (((address - page_base) - 0x100) >> 4), while C079 selects a record with node+0x18 + (((page_base - (node+0x10)) >> 0xC) << 3).",
+      "Therefore the proven relationship is: BCB1 page_base selects the 0x1000-spaced record-table index used by C079; BD4D scans the same node+0x18 8-byte record table directly."
+    ],
+    "INFERRED":[
+      "The node+0x18 table is a sequence of 8-byte page records, with record[0]/record[1] serving as range or aggregate bounds.",
+      "The page-associated address derived by BD4D is the same address domain as BCB1's page_base, because both advance in 0x1000 units and index node+0x18 records.",
+      "The BCB1 page slot area and the node record table are separate structures: BCB1 returns a byte slot at page_base+0x8, while C079/BD4D address records at node+0x18+index*8."
+    ],
+    "OPEN":[
+      "Exact meaning of record[0] and record[1] outside the range-test context.",
+      "Whether BD4D's derived page address is always equal to the BCB1 page_base or can refer to an alternate backing allocation.",
+      "How node+0x08 and node+0x10 are initialized for each allocator mode."
+    ],
+    "CONTRADICTED":[
+      "The assumption that BCB1's returned slot pointer is itself an 8-byte page-record entry.",
+      "The assumption that BD4D scans one record per byte slot; its cursor advances by 8 bytes while BCB1 slot indices advance by 16-byte input units."
+    ]
+  },
+  "decision":"Model BD4D/C079 as consumers of the node+0x18 8-byte page-record table, distinct from the BCB1 page-local byte-slot address; retain their shared 0x1000 page-index relation as proven and the backing-allocation identity as open."
+}

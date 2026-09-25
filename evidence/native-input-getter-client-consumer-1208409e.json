@@ -1,0 +1,12 @@
+{
+  "runtime": {
+    "pid": 9336,
+    "hwnd": "0x0807CE",
+    "getter": "0x0040A5AC",
+    "caller_return": "0x120840A1",
+    "caller_callsite": "0x1208409E",
+    "stack_at_getter": "return=0x120840A1, arg1=0x2B, arg2=0xCF, arg3=0x3F"
+  },
+  "static_caller": "Client.dll 0x12084074..0x120840A1: object [0x12110F48] vtable+0x0C called with push 0x2B; return tested before downstream calls",
+  "conclusion": "indexed current-state getter is consumed by Client.dll routine at 0x1208409E; this is first concrete consumer caller, but semantic identity of argument 0x2B and downstream command remains OPEN"
+}

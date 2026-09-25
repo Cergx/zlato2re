@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "checks": {
+    "exact_instruction": true,
+    "not_addressed_as_instruction": true,
+    "evidence_range": true,
+    "validator_contract": true,
+    "provenance": true
+  },
+  "source_instruction": "0x1404E35C",
+  "artifact": "evidence/native-server-helper-1404dd6c-type4-contract-20260916.json"
+}

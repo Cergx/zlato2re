@@ -1,0 +1,17 @@
+{
+  "binary": "E:/Games/zlato22/Client.dll",
+  "routines": {
+    "0x120070F8": "Copies a six-field pixel-format descriptor and converts each entry from the CSX-derived table at object +0x94 into 16-bit entries at object +0x98. Count is object +0xC0.",
+    "0x12005710": "Extracts three masked channels from a source value and packs them into a 16-bit result; called once per palette/table entry by 0x120070F8.",
+    "0x1200577C": "Related inverse/packing helper for a 16-bit source value; it confirms the descriptor is channel masks plus destination shifts."
+  },
+  "contract": {
+    "descriptor": "The descriptor is six DWORD fields at +0,+4,+8,+0xC,+0x10,+0x14: channel destination shift, source mask, channel destination shift, source mask, channel destination shift, source mask as consumed by 0x12005710. The live descriptor pointer is loaded from global 0x1210FD04, so its runtime values are not recoverable from the zero-initialized file image alone.",
+    "output": "Each converted entry is truncated to 16 bits and stored at object +0x98 + 2*index.",
+    "renderer_use": "0x12015D38 uses this +0x98 table as the indexed source-byte to 16-bit destination mapping in its mode-1 path."
+  },
+  "boundaries": [
+    "The exact live RGB/BGR masks and shifts still require a runtime capture or the initializer that writes the object referenced by 0x1210FD04.",
+    "This evidence does not claim that the six BMP-only globalmap objects reach 0x120070F8; that depends on the creator caller and downstream consumer contract."
+  ]
+}

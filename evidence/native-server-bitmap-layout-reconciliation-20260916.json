@@ -1,0 +1,22 @@
+{
+  "artifact": "native-server-bitmap-layout-reconciliation-corrected",
+  "date": "2026-09-16",
+  "source": "evidence/native-server-full-disassembly-20260916.txt",
+  "ranges": ["0x1404E076..0x1404E1E2", "0x1404E3DD..0x1404E4A0", "0x1404EC59..0x1404ED46", "0x1404BC30..0x1404BC78", "0x1404F08F..0x1404F0DC"],
+  "classification": {
+    "PROVEN": [
+      "Main path forms popcount receiver=owner+0x24 at 0x1404E076..0x1404E07C before call 0x1404E07F; the two sibling paths form the same receiver at 0x1404E428 and 0x1404ECA4 after their pre-scan reads.",
+      "At 0x1404E3F6 and 0x1404EC72 ECX is still owner loaded from 0x14088DF8; those reads are owner+0x20, not receiver+0x20 or owner+0x44.",
+      "Main insertion path reads owner+0x30 through the inline receiver alias at 0x1404E0C0 and 0x1404E1C6, then writes the selected bit at 0x1404E1E2.",
+      "Constructor 0x1404BC98 zero-initializes owner+0x20 at 0x1404BCEE; the separate 0x1404F08F..0x1404F0DC routine zeroes a newly allocated local object's +0x20 and is not proven to receive owner+0x24.",
+      "In the post-scan loop, EDI is loaded from saved LEA owner+0x24 at 0x1404E444..0x1404E449 and again in the sibling path; therefore 0x1404E46C and 0x1404ECE8 read receiver+0x0C.",
+      "Resize 0x1404F1E4..0x1404F2F7 operates receiver +0x04/+0x08/+0x0C and contains no owner+0x44 write.",
+      "The 0x14018BEE store uses local object base EDX from -0x14(%ebp), while the nearby owner load is only a separate call argument; owner+0x44 is not proven there."
+    ],
+    "INFERRED": ["owner+0x20 is an auxiliary field distinct from the inline bitmap subobject owner+0x24."],
+    "OPEN": ["Semantic type and later writers of owner+0x20 and owner+0x44; caller chain that could alias 0x1404F090 ECX to owner+0x24."],
+    "CONTRADICTED": ["The previous claims that sibling pre-scan reads prove receiver+0x20 or owner+0x44.", "Attributing 0x14018BEE to owner+0x44."]
+  },
+  "result": {"popcount_receiver": "owner+0x24", "proven_owner_plus_0x20_reads": ["0x1404E3F6", "0x1404EC72"], "proven_receiver_plus_0x20_reads": [], "proven_receiver_plus_0x0C_reads": ["0x1404E46C", "0x1404ECE8"], "proven_owner_plus_0x44_reads": [], "proven_owner_plus_0x44_writers": [], "status": "corrected_provenance_blocker"},
+  "provenance": ["evidence/native-server-full-disassembly-20260916.txt", "evidence/native-server-global-14088df8-constructor-1404bc98-20260916.json", "evidence/native-server-bitmap-plus20-provenance-blocker-20260916.json"]
+}

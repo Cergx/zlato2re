@@ -1,0 +1,17 @@
+{
+  "module": "Client.dll",
+  "address_range": "0x120407D8-0x12040C1B",
+  "state": 2,
+  "observed_nested_type": "0x32",
+  "semantics": [
+    "updates nested object coordinates from input position fields +0x50/+0x54",
+    "tests vtable+0x40 hit/acceptance",
+    "calls 0x12047C74 and compares result 0x34",
+    "emits command 0x4B through 0x12040C28 on accepted path",
+    "emits command 0x47 through 0x12040C28 after movement change",
+    "iterates [controller+0xBC] and [controller+0xC4] object collections"
+  ],
+  "not_confirm_callback": true,
+  "runtime_screen": "hero_generator",
+  "pid": 24156
+}

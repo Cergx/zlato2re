@@ -1,0 +1,14 @@
+{
+  "date":"2026-09-15",
+  "binary":"E:/Games/zlato22/Client.dll",
+  "function":"0x120035B0",
+  "facts":[
+    "ECX is a two-word holder/subobject at the supplied address.",
+    "If an output pointer is supplied, [ECX+0x04] is copied to *output.",
+    "The return value is [ECX].",
+    "0x120035C8 clears/releases both holder words, confirming container/owned-resource semantics."
+  ],
+  "caller":"0x1203F95C invokes 0x120035B0 with ECX=parent+0xBC and then parent+0xC4; these are holder/container fields, not scalar parser values.",
+  "boundary":"This establishes storage/type for the parent +0xC4 field only. Separately, 0x120A2390 receives a resolved object's +0xC4 as an input key to service 0x12110EEC.vtable+0x28; the resolved object's key role is proven, while its concrete storage type remains to be recovered.",
+  "conclusion":"Do not equate parent+0xC4 container storage with the resolved child+0xC4 lookup key. Both offsets occur in different object layouts/roles."
+}

@@ -1,0 +1,13 @@
+{
+  "entry": "0x004148F0",
+  "arg": "ECX=record+0x14 pointer",
+  "fast_path": "if [record]==0: return pointer/string at 0x00481CF8 = loopback",
+  "normal_path": [
+    "read word record+8",
+    "read bytes record+4..+7",
+    "format via 0x004362B8 using format string at 0x00481D04 = %i.%i.%i.%i:%i",
+    "output buffer/static at 0x00457AA0"
+  ],
+  "interpretation": "serializes endpoint/record address data into dotted numeric host:port-like representation; confirms 0x415C20 is preparing network/server state records",
+  "timestamp_utc": "2026-09-13T11:12:44.787325+00:00"
+}

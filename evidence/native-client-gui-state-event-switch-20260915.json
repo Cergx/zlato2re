@@ -1,0 +1,13 @@
+{
+  "date":"2026-09-15",
+  "binary":"E:/Games/zlato22/Client.dll",
+  "function":"0x120831A4",
+  "facts":[
+    "The handler reads packet+4 as event class and packet+0 as event/object ID.",
+    "For class 0x3A, IDs 2, 5, 6, and 7 are explicit branches; ID 11 drives a timer/value update; ID 9 is a separate numeric branch.",
+    "For class 0x3F, IDs 3, 4, 8, 12, 13, and 17 are explicit branches; IDs 12 and 13 call 0x1203F6C8 with category 2 and resource ID 0x38, then update boolean state based on equality/inequality with 0x38.",
+    "For class 0x27, IDs 1, 15, and 16 have explicit branches; ID 15/1 invoke resource/UI handlers and transition logic, while ID 16 invokes a service call with a resource argument.",
+    "The same handler routes class 0x3F IDs 12/13 to host/resource state, proving packet IDs are not globally interchangeable with every script OBJECT_ID."
+  ],
+  "conclusion":"The native GUI event switch is class- and context-specific. It provides concrete event-ID behavior, but it is not sufficient to assign game_menu.scr OBJECT_ID 1..6 without runtime or the menu-specific caller context."
+}

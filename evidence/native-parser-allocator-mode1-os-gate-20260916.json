@@ -1,0 +1,30 @@
+{
+  "date":"2026-09-16",
+  "step":"allocator selector mode-one OS gate",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73120-73138",
+    "evidence/native-parser-allocator-selector-imports-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x43AD69 sets local version-structure size to 0x94 and calls GetVersionExA through IAT 0x443024 with that structure pointer.",
+      "A zero GetVersionExA return branches at 0x43AD90 to the environment selector path at 0x43ADAC.",
+      "A successful call reaches mode 1 only when local field -0x88 equals 2 and local field -0x94 is at least 5; 0x43ADA4 loads EAX=1 and jumps to the common return.",
+      "Given the 0x94-byte OSVERSIONINFO structure layout, local -0x94 corresponds to dwMajorVersion at structure offset 0x04 and local -0x88 corresponds to dwPlatformId at offset 0x10.",
+      "Therefore mode 1 is selected before __MSVCRT_HEAP_SELECTED is read whenever GetVersionExA succeeds with dwPlatformId=2 and dwMajorVersion>=5."
+    ],
+    "INFERRED":[
+      "The gate targets the legacy Windows NT platform family (dwPlatformId=2) and major version 5 or newer.",
+      "Mode 1 is a platform compatibility allocator path, but its backend semantics remain separate from this OS gate."
+    ],
+    "OPEN":[
+      "Runtime GetVersionExA result in the native process and whether this gate is actually taken.",
+      "Meaning of mode 1 backend operations after selector return."
+    ],
+    "CONTRADICTED":[
+      "The claim that every launch must read __MSVCRT_HEAP_SELECTED before selecting a mode.",
+      "The claim that mode 1 is selected solely by an environment token."
+    ]
+  },
+  "decision":"The selector has an earlier, statically proven mode-1 gate: successful GetVersionExA plus dwPlatformId=2 and dwMajorVersion>=5 returns 1 and bypasses environment/fallback selection."
+}

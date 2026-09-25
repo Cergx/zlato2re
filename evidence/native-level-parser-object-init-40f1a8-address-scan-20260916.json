@@ -1,0 +1,17 @@
+{
+  "binary": "E:\\Games\\zlato22\\GoldenLand.exe",
+  "target": "0x0040F1A8",
+  "raw_little_endian_file_offsets": [
+    "0x4e3c8"
+  ],
+  "classification": {
+    "PROVEN": [
+      "Raw little-endian address occurrences saved; file offsets are not yet mapped to virtual addresses."
+    ],
+    "INFERRED": [],
+    "OPEN": [
+      "Which occurrences are vtable/data references."
+    ],
+    "CONTRADICTED": []
+  }
+}

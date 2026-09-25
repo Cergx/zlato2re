@@ -1,0 +1,16 @@
+{
+  "date": "20260915",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "facts": [
+    "The EF_DOOR registration method 0x120C6130 is present at Client vtable 0x121332A0 offset +0x50.",
+    "A raw-image direct-call census found no E8 caller targeting 0x120C6130.",
+    "Many unrelated objects also dispatch their own virtual slot +0x50, including callsites around 0x1203C1E3..0x1203C23A. Those callsites pass receiver-specific argument layouts and cannot be assigned to 0x120C6130 without resolving the receiver vtable.",
+    "The previously observed slot +0x50 calls therefore do not yet identify the descriptor source for Client object registration. The correct next edge is receiver-vtable recovery, not treating every slot +0x50 call as an EF_DOOR registration caller.",
+    "The EF_DOOR vtable itself is resolved: vtable 0x12125D08 +0x04 = initializer 0x12038D94. No thunk to 0x120C73BC is present in this entry."
+  ],
+  "open": [
+    "Recover the object/vtable that invokes Client vtable 0x121332A0+0x50 and supplies the descriptor to 0x120C6130.",
+    "Correlate descriptor+0x2C/+0x30 with level BLK_DOOR data after the receiver path is identified."
+  ],
+  "runtime_status": "Static only; no runtime linkage claimed."
+}

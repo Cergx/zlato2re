@@ -1,0 +1,12 @@
+{
+  "module": "Client.dll",
+  "range": "0x12040861-0x120408C3",
+  "conditions": [
+    "vtable+0x40(child, ebp+0x50) returns nonzero",
+    "0x12047C74(child) returns 0x34"
+  ],
+  "action": "record[+4]=0x4B; record[0]=0x12047CCC(child); record[8]=0; record[12]=0; emit via 0x12040C28",
+  "then": "0x12047C74(child) is called again",
+  "classification": "generic state-2 accepted-event path; not proven OK callback",
+  "runtime_context": "hero_generator PID 24156"
+}

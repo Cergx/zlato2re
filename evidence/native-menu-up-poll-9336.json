@@ -1,0 +1,17 @@
+{
+  "identity": "PID 9336 HWND 0x0807CE",
+  "mapping": {
+    "offset": "0x1D",
+    "absolute": "0x03C3B71D",
+    "binding": "0xC8",
+    "meaning": "DIK_UP"
+  },
+  "runtime_test": {
+    "identity": "PID 9336 HWND 0x0807CE",
+    "poll_breakpoint": "0x0040A6C4 if EAX=0xC8 and ECX=0x80",
+    "post_store_breakpoint": "0x0040A6CB hit",
+    "frame": "evidence/native-pid9336-after-up.png"
+  },
+  "result": "physical Up reached native DirectInput poller and post-store state write; menu frame visually unchanged",
+  "limits": "visual frame unchanged; logical selection transition not claimed"
+}

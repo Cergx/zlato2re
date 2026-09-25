@@ -1,0 +1,41 @@
+{
+  "artifact": "native-server-14071007-mode2-consumer-contract",
+  "date": "2026-09-16",
+  "binary": "E:\\Games\\zlato2\\Server.dll",
+  "entries": {
+    "release_pages": "0x14071007",
+    "address_to_page": "0x140710C9",
+    "page_state_update": "0x14071120",
+    "grow_or_allocate": "0x14071165"
+  },
+  "source": {
+    "path": "evidence/native-server-14071007-mode2-consumers-20260916.txt",
+    "sha256": "11c5bdda904ed71d5bbb0d44a87845d50c8a51b14eb1c3c9c9f0e7048e6ce30a"
+  },
+  "metadata_census": {
+    "path": "evidence/native-server-mode2-metadata-census-20260916.txt",
+    "sha256": "a6379cb4f185bf17f6ccfc06c643c09b707077a102bf4161feed784c40cf3d23"
+  },
+  "PROVEN": [
+    "0x14071007 walks descriptor entries backward from root+0x2010, identifies descriptors whose first word is 0xF0, decommits their corresponding 0x1000 page with VirtualFree(MEM_DECOMMIT=0x4000), and changes the descriptor first word to 0xFFFFFFFF.",
+    "0x140710C9 validates an address against the arena [root+0x10, root+0x14) range, rejects addresses outside the range, rejects non-page-aligned addresses, and maps a valid address to the 8-byte descriptor at root+0x18 + page_index*8; it also returns the aligned page base through an output pointer.",
+    "0x14071120 maps a page address to its descriptor, adds the caller-supplied byte to descriptor word 0, clears that caller byte, and restores descriptor word 1 to 0xF1.",
+    "When 0x14071120 makes descriptor word 0 equal 0xF0, it increments global 0x14088F34; when that count reaches 0x20 it invokes 0x14071007 with a request for 0x10 pages.",
+    "0x14071165 scans descriptors for a range able to satisfy a requested size, invokes 0x1407136D for an existing page range, and falls back to 0x14071240 when the current arena has no suitable committed range.",
+    "0x14071240 locates the first run of descriptors with word 0 equal to 0xFFFFFFFF, commits pages one at a time with VirtualAlloc(MEM_COMMIT=0x1000, PAGE_READWRITE=4), zero-fills each committed page with 0x14072610, and initializes its page metadata with byte +0xF4=0xFF, next pointer chaining, word 0=0xF0, and word 1=0xF1.",
+    "The grow path commits up to 16 pages from the first free descriptor run, records the new free-descriptor anchor at root+0x0C, and updates the active allocator root/remaining-size fields before returning a page address; if the commit fails it returns zero.",
+    "When the static/root chain is exhausted, 0x14071240 calls 0x14070E6D to create another arena root, initializes its first page with the requested size, and links the new root into the global chain."
+  ],
+  "INFERRED": [
+    "Descriptor word 0 is a page state/size accumulator: 0xFFFFFFFF means uncommitted, 0xF0 marks a committed free page, and positive/other values track allocation occupancy or residual space.",
+    "0x14071007 is a trimming pass that returns fully free pages to the OS and keeps the 4 MiB reservation available for later recommit."
+  ],
+  "OPEN": [
+    "Exact allocation semantics of 0x1407136D and the meaning of descriptor word 0 values between 0xF0 and allocated states.",
+    "Exact meaning of page metadata byte +0xF4 and the root fields updated after a successful allocation."
+  ],
+  "CONTRADICTED": [
+    "The earlier model that only the initial 16 pages ever receive page metadata is contradicted: 0x14071240 recommits and initializes additional pages in up-to-16-page growth batches."
+  ],
+  "result": "14071007_proven_mode2_trim_mapping_and_growth_transition"
+}

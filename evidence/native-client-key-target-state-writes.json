@@ -1,0 +1,8 @@
+{
+  "schema":"zlato2re.native-client-key-target-state-writes.v1",
+  "binary":"E:\\Games\\zlato22\\Client.dll",
+  "targets":{"0x1203592b":"increment object+0x420e8, copy selected text record, call 0x120352d0, clear object+0x52210","0x120359a8":"decrement object+0x5220c, compact buffer object+0x520f8, call 0x1202febc, update object+0x52208","0x120359fc":"clear object+0x5220c and +0x52208","0x12035a1d":"if index differs, call 0x120352d0","0x12035a2e":"call 0x120352ac","0x12035a37":"call 0x12035278","0x12035a40":"call 0x12035240, clear +0x52210","0x12035a60":"if input present, call 0x1203517c and global vtable +0x10(payload input), then clear text/input state","0x12035aac":"branch based on object+0x52210 and routes current buffer/record"},
+  "state_fields":["object+0x420e8","object+0x520f8","object+0x52178","object+0x52208","object+0x5220c","object+0x52210","object+0x52214"],
+  "classification":"numeric keyboard target handlers and text/input state transitions; UX names OPEN",
+  "runtime_status":"static plus live jump-table target addresses"
+}

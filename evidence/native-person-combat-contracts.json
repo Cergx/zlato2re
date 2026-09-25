@@ -1,0 +1,61 @@
+{
+  "schema": "zlato2re.native-person-combat-contracts.v1",
+  "source": "build/native-stage/scripts/persons/*.scr",
+  "person_script_count": 782,
+  "level_range": [
+    1,
+    99
+  ],
+  "all_scripts_have": [
+    "ai",
+    "trade_panel",
+    "magic"
+  ],
+  "fields_observed": [
+    "res_name",
+    "radius_see",
+    "radius_hear",
+    "level",
+    "seven attributes",
+    "experience_value",
+    "reputation_delta",
+    "weapon",
+    "skills",
+    "magic",
+    "ai.battle_magic_use",
+    "ai.life_escape",
+    "ai.life_healing",
+    "trade_panel.change",
+    "trade_panel.repair",
+    "trade_panel.charging",
+    "trade_panel.identification",
+    "trade_panel.take_off_curse"
+  ],
+  "representative": "l0.m13_guard.scr",
+  "runtime_status": "static NPC contract; dynamic combat/trade execution blocked by Windows LockApp",
+  "skill_kinds": 19,
+  "skill_fields_present_in_all_scripts": [
+    "SKILL_ATHLETIC",
+    "SKILL_CRITICAL_HIT",
+    "SKILL_DARKMAG",
+    "SKILL_ELEMMAG",
+    "SKILL_GODSMAG",
+    "SKILL_HEALING",
+    "SKILL_LGHTMAG",
+    "SKILL_MAGICUSE",
+    "SKILL_NATRMAG",
+    "SKILL_SHADMAG",
+    "SKILL_TACTIC",
+    "SKILL_WPN_AXE",
+    "SKILL_WPN_CRUSH",
+    "SKILL_WPN_DIST",
+    "SKILL_WPN_HAND",
+    "SKILL_WPN_SPEAR",
+    "SKILL_WPN_STAFF",
+    "SKILL_WPN_SWORD",
+    "SKILL_WPN_THROW"
+  ],
+  "weapon_assignment_count": 198,
+  "magic_reference_count": 0,
+  "note": "skill token counts are field presence counts; weapon assignment count counts concrete three-field weapon rows"
+}

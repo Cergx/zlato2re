@@ -1,0 +1,35 @@
+
+E:/Games/zlato22/GoldenLand.exe:	file format coff-i386
+
+Disassembly of section .text:
+
+00401000 <.text>:
+  418988: 55                           	pushl	%ebp
+  418989: 8b ec                        	movl	%esp, %ebp
+  41898b: 81 ec 84 00 00 00            	subl	$0x84, %esp
+  418991: 89 bd 7c ff ff ff            	movl	%edi, -0x84(%ebp)
+  418997: 89 75 98                     	movl	%esi, -0x68(%ebp)
+  41899a: 89 5d 9c                     	movl	%ebx, -0x64(%ebp)
+  41899d: 8b f1                        	movl	%ecx, %esi
+  41899f: 33 c0                        	xorl	%eax, %eax
+  4189a1: 8b 96 68 91 00 00            	movl	0x9168(%esi), %edx
+  4189a7: 8b 3a                        	movl	(%edx), %edi
+  4189a9: 8b 4a 08                     	movl	0x8(%edx), %ecx
+  4189ac: 8d 9e 64 91 00 00            	leal	0x9164(%esi), %ebx
+  4189b2: c7 42 0c 00 00 00 00         	movl	$0x0, 0xc(%edx)
+  4189b9: 51                           	pushl	%ecx
+  4189ba: c1 e9 02                     	shrl	$0x2, %ecx
+  4189bd: f3 ab                        	rep		stosl	%eax, %es:(%edi)
+  4189bf: 59                           	popl	%ecx
+  4189c0: 83 e1 03                     	andl	$0x3, %ecx
+  4189c3: f3 aa                        	rep		stosb	%al, %es:(%edi)
+  4189c5: c7 86 70 91 00 00 00 00 00 00	movl	$0x0, 0x9170(%esi)
+  4189cf: 8b 0d 30 d8 46 00            	movl	0x46d830, %ecx
+  4189d5: 8b 01                        	movl	(%ecx), %eax
+  4189d7: ff 90 f8 00 00 00            	calll	*0xf8(%eax)
+  4189dd: 83 f8 ff                     	cmpl	$-0x1, %eax
+  4189e0: 0f 84 f9 01 00 00            	je	0x418bdf <.text+0x17bdf>
+  4189e6: 89 5d 90                     	movl	%ebx, -0x70(%ebp)
+  4189e9: 8b d8                        	movl	%eax, %ebx
+  4189eb: 89 75 94                     	movl	%esi, -0x6c(%ebp)
+  4189ee: 8b 0d 30 d8 46 00            	movl	0x46d830, %ecx

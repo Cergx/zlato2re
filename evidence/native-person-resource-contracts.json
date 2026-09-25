@@ -1,0 +1,52 @@
+{
+  "schema": "zlato2re.native-person-resource-contracts.v1",
+  "source": "build/native-stage/scripts/**/*.prs",
+  "prs_file_count": 277,
+  "person_type_counts": {
+    "animal": 12,
+    "child": 3
+  },
+  "material_armor_counts": {
+    "flesh": 209,
+    "metal": 47,
+    "stone": 11,
+    "wood": 8
+  },
+  "material_weapon_counts": {
+    "hand": 100,
+    "metal_hack": 45,
+    "wood_throw": 5,
+    "wood_crush": 34,
+    "stone_throw": 12,
+    "stone_hack": 4,
+    "stone_crush": 8,
+    "gun": 4,
+    "wood_hack": 4,
+    "metal_crush": 15,
+    "bow": 12,
+    "metal_throw": 30,
+    "stone": 2
+  },
+  "distance_attack_field_count": 276,
+  "distance_attack_range": [
+    5,
+    9
+  ],
+  "snd_shader_count": 276,
+  "body_part_count": 120,
+  "observed_fields": [
+    "height",
+    "shader",
+    "container_after_die",
+    "play_to_the_end",
+    "distance_attack",
+    "person_type",
+    "material_armor",
+    "material_weapon",
+    "body_part",
+    "snd_shader",
+    "moved.step",
+    "moved.grass/ground/sand/snow/stone/water/wood"
+  ],
+  "runtime_status": "static animation/audio resource contract; native runtime blocked by Windows LockApp"
+}

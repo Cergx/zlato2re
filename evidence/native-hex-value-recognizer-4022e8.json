@@ -1,0 +1,14 @@
+{
+  "entry": "0x004022E8",
+  "range": "0x004022E8..0x00402353",
+  "abi": "cdecl, one string pointer; ret boolean",
+  "behavior": [
+    "computes string length",
+    "requires length >= 3",
+    "checks every character from offset 2 through end with 0x004367F0",
+    "requires prefix 0x or 0X",
+    "returns 1 only when all checks pass"
+  ],
+  "use": "0x00402354 branches to 0x0043681D when recognizer returns nonzero; exact parser role remains OPEN",
+  "classification": "hex-prefixed numeric string recognizer; no area-name semantics inferred"
+}

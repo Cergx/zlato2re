@@ -1,0 +1,28 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded optimized byte-search helper recovery",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67618-67701",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67874-67939"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x00437366 is the internal single-byte search point entered with the search byte in AL and the string pointer at stack argument +0x08.",
+      "It scans the NUL-terminated string for the byte, using scalar unaligned-prefix handling and an aligned word-at-a-time zero-byte detector.",
+      "On a match it returns the address of the matched byte; on NUL or no match it returns zero.",
+      "0x004375D0 enters this internal fast path for a one-byte needle; it is not a token parser or independent allocator-mode helper."
+    ],
+    "INFERRED":[
+      "The fast path is CRT-style optimized strchr-like logic shared by the broader substring search.",
+      "The returned matched address is consumed by 0x004375D0 as the candidate pointer."
+    ],
+    "OPEN":[
+      "Exact internal entry naming and register contract at 0x00437350/0x00437366.",
+      "Full downstream interpretation of the pointer returned by 0x004375D0."
+    ],
+    "CONTRADICTED":[
+      "The previous claim that the helper returns a pre-match pointer."
+    ]
+  },
+  "decision":"Correct 0x00437366 classification to an internal matched-byte fast path returning the matched address."
+}

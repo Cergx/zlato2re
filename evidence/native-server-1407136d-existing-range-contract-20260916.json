@@ -1,0 +1,39 @@
+{
+  "artifact": "native-server-1407136d-existing-range-contract",
+  "date": "2026-09-16",
+  "binary": "E:\\Games\\zlato2\\Server.dll",
+  "entry": "0x1407136D",
+  "source": {
+    "path": "evidence/native-server-1407136d-existing-range-20260916.txt",
+    "sha256": "ae6ac29128f41d8fab9bd89d65a2af408b552a136462eee208af5f86df3f2b6e"
+  },
+  "caller_source": {
+    "path": "evidence/native-server-14071007-mode2-consumers-20260916.txt",
+    "sha256": "11c5bdda904ed71d5bbb0d44a87845d50c8a51b14eb1c3c9c9f0e7048e6ce30a"
+  },
+  "census_source": {
+    "path": "evidence/native-server-mode2-metadata-census-20260916.txt",
+    "sha256": "a6379cb4f185bf17f6ccfc06c643c09b707077a102bf4161feed784c40cf3d23",
+    "input_path": "evidence/native-server-full-disassembly-20260916.txt",
+    "input_sha256": "46dcc59ffb848d30c207079a73a3ce0d0f83410a7e68fc05af022095c8f313c0"
+  },
+  "PROVEN": [
+    "0x1407136D receives a current page base, a descriptor-range end pointer, and a requested size byte from caller 0x14071165; it uses page-base+0xF8 as the page free-list head.",
+    "If the current free block has at least the requested size, the helper writes the requested size byte at the block start, reduces the free-block remainder, and returns a transformed pointer derived from the block address and page base.",
+    "When the current block is insufficient, the helper scans subsequent blocks within the descriptor/page boundary, recognizes zero bytes as free-block markers, merges adjacent zero-marked bytes, and rejects the request when the scan would exceed the supplied range or available remainder.",
+    "When a free block is split, the helper writes the requested size byte at the allocated block start and updates the preceding/free-list link fields; when the allocation consumes the tail, it clears the page free-list remainder and links the page-local sentinel at page base+8.",
+    "The successful return path advances the block pointer by 8 bytes before applying the page-relative transformation; the failure path returns zero.",
+    "The helper is called by 0x14071165 for already committed pages before the caller falls back to the separate recommit/growth path at 0x14071240."
+  ],
+  "INFERRED": [
+    "The page-local allocator uses byte-sized block headers and a page-local free-list rooted at +0xF8; the 8-byte return adjustment likely skips allocator metadata.",
+    "The final arithmetic maps a page-local block pointer into the allocator's externally returned address/unit representation; the exact unit scale is not assigned here."
+  ],
+  "OPEN": [
+    "Exact meaning of page fields +0xF8 and +0xFC and the block-link layout around each allocated block.",
+    "Exact external address representation produced by the final 16x arithmetic.",
+    "Whether requested sizes are rounded before entering 0x1407136D or are already normalized by caller 0x14071165."
+  ],
+  "CONTRADICTED": [],
+  "result": "1407136d_proven_existing_page_block_allocator"
+}

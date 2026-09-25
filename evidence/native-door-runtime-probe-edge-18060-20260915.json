@@ -1,0 +1,10 @@
+{
+  "date": "20260915",
+  "owner": {"hwnd": "0x7708A2", "pid": 18060, "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)"},
+  "probe_targets": ["0x120C6130", "0x140245EB", "0x140315F4", "0x1405C83C", "0x140312C0", "0x4272CF", "0x427ED4", "0x427EFB"],
+  "probe_result": {"hits": [], "server_client_matches": []},
+  "postdrive_state": "native-door-runtime-server-edge-postdrive.png shows the main menu, not a loaded level; the scripted PostMessage Play click did not establish a level transition.",
+  "interpretation": "No runtime conclusion about BLK_DOOR parsing or Server door publication is drawn from this run. The probe target set is valid, but the drive was not a verified level transition.",
+  "status": "input-path failure; no-hit discarded for level-path inference",
+  "stdout": "native-door-runtime-probe-stdout-18060.json"
+}

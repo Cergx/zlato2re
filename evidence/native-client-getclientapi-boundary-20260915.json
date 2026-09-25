@@ -1,0 +1,12 @@
+{
+  "date": "20260915",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "facts": [
+    "The DLL exports only GetClientAPI at 0x120CA88C.",
+    "GetClientAPI receives an engine/context pointer at [ESP+0x0C] and an output API-table pointer at [ESP+0x10]. It stores the context globally at 0x121112F0 and populates the caller table with Client entrypoints, including 0x120C9CC0, 0x120CA0D0, 0x120CA210, 0x120CBD3C, 0x120CBDBC, 0x120C9C14 and others.",
+    "GetClientAPI separately constructs internal globals 0x12110F28 (0x718-byte Client object), 0x12110F18, 0x12110F1C, and 0x121103C4. The Client object vptr is initialized by 0x120C6870 to 0x121332A0.",
+    "The EF_DOOR registration method 0x120C6130 is not installed into the exported API table in the observed initialization sequence; it is only the Client vtable +0x50 entry. This supports treating its caller as an internal/engine object boundary rather than an exported API callsite."
+  ],
+  "pivot": "Use GetClientAPI's engine context and exported entrypoints to locate level-load callbacks, then correlate their descriptor construction with Client registration. Do not continue exhaustive slot+0x50 opcode scans.",
+  "runtime_status": "Static only; no runtime linkage claimed."
+}

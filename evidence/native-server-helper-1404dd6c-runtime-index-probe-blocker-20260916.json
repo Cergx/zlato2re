@@ -1,0 +1,29 @@
+{
+  "artifact": "native-server-helper-1404dd6c-runtime-index-probe-blocker",
+  "date": "2026-09-16",
+  "scope": "Runtime confirmation of EBX chosen insertion/new-slot index and EDX=2*EBX for Server.dll helper 0x1404DD6C",
+  "method": {
+    "command": "tasklist /FO CSV | findstr /I \"GoldenLand.exe\"",
+    "exit_code": 1,
+    "stdout": "",
+    "working_directory": "G:/ws/zlato2re"
+  },
+  "result": "No GoldenLand.exe process is running, so an attach/watchpoint probe cannot be executed in this bounded step.",
+  "safety_boundary": "Launching the external native game was not attempted: the repository rules require preventing external autosaves/configs/logs, and no prepared in-repository launch configuration for this probe was available.",
+  "static_facts_reused": [
+    "0x1404E1AF copies the old bound into EBX after scan exhaustion.",
+    "0x1404E1B5..0x1404E1BD requests capacity growth when EBX >= bound.",
+    "0x1404E1EF and 0x1404E1F7 write the chosen insertion/new-slot index.",
+    "0x1404E151 computes EDX=2*EBX on the matched route."
+  ],
+  "classification": {
+    "PROVEN": ["The runtime probe is currently blocked by absence of a running GoldenLand.exe process."],
+    "INFERRED": [],
+    "OPEN": ["Runtime values of EBX, bound, capacity-growth outcome, and EDX on concrete invocations."],
+    "CONTRADICTED": []
+  },
+  "provenance": [
+    "evidence/native-server-helper-1404dd6c-type4-20260916.txt",
+    "evidence/native-server-helper-1404dd6c-index-dataflow-20260916.json"
+  ]
+}

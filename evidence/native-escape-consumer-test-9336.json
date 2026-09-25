@@ -1,0 +1,12 @@
+{
+  "identity": {
+    "pid": 9336,
+    "hwnd": "0x0807CE"
+  },
+  "input": "one verified Escape key-down then key-up",
+  "consumer": "0x1208409E \u2192 input container vtable+0x0C query arg 0x2B",
+  "expected_mapping": "container +0xE08+0x2B = 0x01 (DIK_ESCAPE)",
+  "runtime": "post-call breakpoint 0x120840A1 observed EAX=0; conditional EAX!=0 breakpoint did not hit while key was held",
+  "conclusion": "this consumer did not observe a nonzero Escape state in the tested interval; no menu transition claimed",
+  "limits": "input timing/focus-to-DirectInput state propagation remains OPEN"
+}

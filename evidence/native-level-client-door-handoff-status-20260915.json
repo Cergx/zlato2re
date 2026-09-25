@@ -1,0 +1,31 @@
+{
+  "schema": "zlato2.native-level-client-door-handoff-status.v1",
+  "date": "2026-09-15",
+  "modules": {
+    "host": "E:/Games/zlato22/GoldenLand.exe",
+    "client": "E:/Games/zlato22/Client.dll",
+    "server": "E:/Games/zlato22/Server.dll"
+  },
+  "proven": [
+    "Host level object constructor 0x00427890 installs vtable 0x00484A00; vtable entry +0x2C is 0x00427ED4, which returns level+0x24154+index*0x630, the BLK_DOOR record table.",
+    "Host generic wrapper 0x00428900 reaches [level+0x04] vtable +0x2C and is consumed by generic host routines at 0x00429BD1, 0x00429C0D and 0x00429C55.",
+    "Client EF_DOOR registration method 0x120C6130 is Client vtable 0x121332A0 slot +0x50; its initializer 0x12038D94 copies a 15-DWORD descriptor and performs Client API resource lookups.",
+    "Server doors-section handler 0x140315F4 is a separate server-side type-0x20 parser; no direct Server.dll-to-Client.dll EF_DOOR factory call is established."
+  ],
+  "unresolved": [
+    "No in-image direct call to Client method 0x120C6130 was found; slot +0x50 callsites lack a proven receiver vtable and descriptor provenance.",
+    "No static evidence maps a specific BLK_DOOR record index or 0x630-byte record into the 15-DWORD EF_DOOR descriptor.",
+    "No runtime trace currently captures a classified EF_DOOR registration with descriptor fields and the corresponding host BLK_DOOR index.",
+    "Therefore the host BLK_DOOR table, Client EF_DOOR object, and Server doors record are established as related subsystems but not as one proven end-to-end handoff."
+  ],
+  "negative_scope": "These are scoped static negatives, not proof that the handoff never occurs; it may cross an external callback, opaque virtual boundary, or runtime-generated descriptor.",
+  "verification": [
+    "native-level-accessor-indirect-callsite-census-20260915.json",
+    "native-level-postload-door-consumer-classification-20260915.json",
+    "native-client-kind20-registration-external-boundary-20260915.json",
+    "native-client-ef-door-factory-parser-20260915.json",
+    "native-client-registration-slot50-dispatch-boundary-20260915.json"
+  ],
+  "status": "STATIC_VERIFIED_HANDOFF_OPEN",
+  "next_pivot": "Stop exhaustive host +0x2C scanning. Resume runtime only with an actual OnRun/InjectSuspended process, or trace the external caller that invokes Client vtable slot +0x50."
+}

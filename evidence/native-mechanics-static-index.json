@@ -1,0 +1,232 @@
+{
+  "schema": "zlato2re.native-mechanics-static-index.v2",
+  "status": "STATIC_ONLY",
+  "source_root": "build/native-stage/scripts",
+  "classification": "content and filename regex over every staged script file; overlap allowed",
+  "families": {
+    "items": {
+      "file_count": 374,
+      "sample_paths": [
+        "scripts/dialogs/l0.p358_good_ghost.d358.age.cs",
+        "scripts/dialogs/l0_alchemimist.age.cs",
+        "scripts/dialogs/l0_universal_traider.age.cs",
+        "scripts/dialogs/l10_1/l10.p540_turbernian_commander.d540.age.cs",
+        "scripts/dialogs/l10_1/l10.p548_suburb_starosta.d548.age.cs",
+        "scripts/dialogs/l10_1/l10.p553_suburb_healer.d553.age.cs",
+        "scripts/dialogs/l10_1/l41.p549_grifon_leader.d549.age.cs",
+        "scripts/dialogs/l11_1/l11.p527_witch_doctor.d527.age.cs",
+        "scripts/dialogs/l11_1/l11.p528_hustler.d528.age.cs",
+        "scripts/dialogs/l12_1/l12.p529_well_wisher.d529.age.cs",
+        "scripts/dialogs/l12_1/l6.p575_hunter1.d575.age.cs",
+        "scripts/dialogs/l12_1/l82.p537_son.d537.age.cs",
+        "scripts/dialogs/l12_2.p234_nature_wizard.d234.age.cs",
+        "scripts/dialogs/l13_1.p512_mangaur_fisher.d512.age.cs",
+        "scripts/dialogs/l13_1/l13_1.p512_mangaur_fisher.d512.age.cs",
+        "scripts/dialogs/l14_1/l14_1.p501_fairy_taler.d501.age.cs",
+        "scripts/dialogs/l14_1/l14_1.p502_florofil.d502.age.cs",
+        "scripts/dialogs/l14_1/l14_2.p507_astrologist_leader.d507.age.cs",
+        "scripts/dialogs/l14_1/l14_2.p508_mechanic_leader.d508.age.cs",
+        "scripts/dialogs/l19/l0.a11_cock1.age.cs"
+      ]
+    },
+    "combat": {
+      "file_count": 655,
+      "sample_paths": [
+        "scripts/attack_sounds.scr",
+        "scripts/dialogs/ghost.age.cs",
+        "scripts/dialogs/l10_1/l10.p540_turbernian_commander.d540.age.cs",
+        "scripts/dialogs/l11_2.p242_serugen_marksman_leader.d242.age.cs",
+        "scripts/dialogs/l12_1/l7_2.p217_weak_hunter.d217.age.cs",
+        "scripts/dialogs/l6_1/l6_2.p458_architechtor.d458.age.cs",
+        "scripts/dialogs/l6_1/l6_2.p464_fist_fighter_leader.d464.age.cs",
+        "scripts/dialogs/l9_1/l9_3.p456_port_slut.d456.age.cs",
+        "scripts/dialogs/multic/l10.p540_turbernian_commander.d540.age.cs",
+        "scripts/dialogs/rebel.age.cs",
+        "scripts/dialogs/scen1/l11_1_1.p247_mangaur_leader.d247.age.cs",
+        "scripts/dialogs/scen1/l11_2.p242_serugen_marksman_leader.d242.age.cs",
+        "scripts/dialogs/zlato_czen_1/l2_1.p143_zemfira.d143.age.cs",
+        "scripts/dialogs_special/zlato_vars.scr",
+        "scripts/globalmap/actions/go_to_svetlograd.scr",
+        "scripts/globalmap/czdescriptions/cz_5.dsc",
+        "scripts/globalmap/czdescriptions/cz_7.dsc",
+        "scripts/hero.scr",
+        "scripts/magic.scr",
+        "scripts/monsters/l0.m10_violia.inf"
+      ]
+    },
+    "skills": {
+      "file_count": 786,
+      "sample_paths": [
+        "scripts/hero.scr",
+        "scripts/persons/l0.a11_cock1.scr",
+        "scripts/persons/l0.a1_bear1.scr",
+        "scripts/persons/l0.a20_goose1.scr",
+        "scripts/persons/l0.a22_hen1.scr",
+        "scripts/persons/l0.a23(b)_ciplenok.scr",
+        "scripts/persons/l0.a23_hen2.scr",
+        "scripts/persons/l0.a36(b)_pig2.scr",
+        "scripts/persons/l0.a36_pig1.scr",
+        "scripts/persons/l0.a38_sawhorse1.scr",
+        "scripts/persons/l0.a40(b)_sheep2.scr",
+        "scripts/persons/l0.a40(c)_sheep3.scr",
+        "scripts/persons/l0.a40_sheep1.scr",
+        "scripts/persons/l0.a_rat.scr",
+        "scripts/persons/l0.m10_violia.scr",
+        "scripts/persons/l0.m11_wolkodlak.scr",
+        "scripts/persons/l0.m12_golden bull.scr",
+        "scripts/persons/l0.m13_guard.scr",
+        "scripts/persons/l0.m14_ghost_guard.scr",
+        "scripts/persons/l0.m15_spider.scr"
+      ]
+    },
+    "weather": {
+      "file_count": 509,
+      "sample_paths": [
+        "scripts/dialogs/zlato_scen2/l4_2_1.p77_forpost_trainer.d77.age.bin",
+        "scripts/dialogs/zlato_scen2/l4_2_1.p77_forpost_trainer.d77.age.cs",
+        "scripts/dialogs_special/main.scr",
+        "scripts/magic.scr",
+        "scripts/magic_schools.scr",
+        "scripts/persons/l0.m53_hydra.scr",
+        "scripts/persons/l0.m57_krokodil.scr",
+        "scripts/persons/l0.p142_siger.scr",
+        "scripts/persons/l0.p664_doctor2.scr",
+        "scripts/persons/l0.p685_gmur2.scr",
+        "scripts/persons/l0.p876_old_wizard.scr",
+        "scripts/persons/l0.p879_kolduns_sister.scr",
+        "scripts/persons/l0.p891_julian.scr",
+        "scripts/persons/l0.p898_victor.scr",
+        "scripts/persons/l0.p900_ginungagap.scr",
+        "scripts/persons/l0.p912_lola.scr",
+        "scripts/persons/l11.p527_witch_doctor.scr",
+        "scripts/persons/l13_2.p240_krokodil.scr",
+        "scripts/persons/l1_1.p385_snake_summoner.scr",
+        "scripts/persons/l1_3.p1_kotar.scr"
+      ]
+    },
+    "magic": {
+      "file_count": 802,
+      "sample_paths": [
+        "scripts/dialogs/l0.p358_good_ghost.d358.age.cs",
+        "scripts/dialogs/l1_3.p2_kotar_ghost.d2.age.cs",
+        "scripts/dialogs/l2_1/l0.p358_good_ghost.d358.age.cs",
+        "scripts/dialogs/l2_1/l2.p594_kor_mage2.d594.age.cs",
+        "scripts/dialogs/l2_1/l2_1.p356_scroll_man.d356.age.cs",
+        "scripts/dialogs/l2_1/l2_1.p359_scroll_wizard.d359.age.cs",
+        "scripts/dialogs/l2_1/l56.p360_monstr_wizard.d360.age.cs",
+        "scripts/dialogs/l37_1.p572_grodval.d572.age.cs",
+        "scripts/dialogs/l9_2.p265_sea_koldunsha.d265.age.cs",
+        "scripts/dialogs/scen2/l9_2.p265_sea_koldunsha.d265.age.cs",
+        "scripts/dialogs_special/zlato_vars.scr",
+        "scripts/globalmap/czdescriptions/cz_21.dsc",
+        "scripts/globalmap/czdescriptions/cz_6.dsc",
+        "scripts/hero.scr",
+        "scripts/item_class_specials/init.scr",
+        "scripts/item_class_specials/specials.scr",
+        "scripts/magic.scr",
+        "scripts/magic_schools.scr",
+        "scripts/persons/l0.a11_cock1.scr",
+        "scripts/persons/l0.a1_bear1.scr"
+      ]
+    },
+    "travel": {
+      "file_count": 303,
+      "sample_paths": [
+        "scripts/dialogs/l7_nap/inter_slut1.age.bin",
+        "scripts/dialogs/l89/l89_3.p15_zazabornaya_bandit1.d15.age.bin",
+        "scripts/dialogs/random/l0.p656_travelwoman1.d656.age.cs",
+        "scripts/dialogs/zlato_scen2/l4_2_1.p77_forpost_trainer.d77.age.bin",
+        "scripts/dialogs_special/zlato_vars.scr",
+        "scripts/globalmap/czdescriptions/cz_11.dsc",
+        "scripts/globalmap/czdescriptions/cz_12.dsc",
+        "scripts/globalmap/czdescriptions/cz_15.dsc",
+        "scripts/globalmap/czdescriptions/cz_16.dsc",
+        "scripts/globalmap/czdescriptions/cz_19.dsc",
+        "scripts/globalmap/czdescriptions/cz_2.dsc",
+        "scripts/globalmap/czdescriptions/cz_21.dsc",
+        "scripts/globalmap/czdescriptions/cz_5.dsc",
+        "scripts/globalmap/czdescriptions/cz_7.dsc",
+        "scripts/globalmap/czdescriptions/cz_8.dsc",
+        "scripts/globalmap/soundmap/gmsound.dsc",
+        "scripts/persons/l0.p562_alana.scr",
+        "scripts/persons/l0.p656_travelwoman1.scr",
+        "scripts/persons/l0.p657_travelman1.scr",
+        "scripts/persons/l0.p658_doctor1.scr"
+      ]
+    },
+    "trade": {
+      "file_count": 823,
+      "sample_paths": [
+        "scripts/dialogs/l13_1/l13_1.p516_boat_fisher.d516.age.cs",
+        "scripts/dialogs/l13_1/l13_1.p517_boat_trader.d517.age.cs",
+        "scripts/dialogs/l19/l89_1_diimer.age.cs",
+        "scripts/dialogs/l2_1/l2_1.p352_vinovny_trader.d352.age.cs",
+        "scripts/dialogs/l2_1/l2_2.p351_krutaya_mafia_leader.d351.age.cs",
+        "scripts/dialogs/l3_1/l3_3.p318_bugs_trader.d318.age.cs",
+        "scripts/dialogs/l3_3.p318_bugs_trader.d318.age.cs",
+        "scripts/dialogs/l4_1/l4_1.p300_marvian_trader.d300.age.cs",
+        "scripts/dialogs/l4_1/l4_2.p301_paper_guardian.d301.age.cs",
+        "scripts/dialogs/l6_1/l6_2.p474_trading_minister.d474.age.cs",
+        "scripts/dialogs/l7_1/l7.p578_karav_1generalguard.d578.age.cs",
+        "scripts/dialogs/l7_1/l7_1.p416_fok_leader.d416.age.cs",
+        "scripts/dialogs/l7_1/l7_1.p419_radar_seller.d419.age.cs",
+        "scripts/dialogs/l7_1/l7_2.p418_prolem_ustranitel.d418.age.cs",
+        "scripts/dialogs/l89/l89_3.p15_zazabornaya_bandit1.d15.age.cs",
+        "scripts/dialogs/l9_1/l9_1.p453_sea_admin.d453.age.cs",
+        "scripts/dialogs/l9_1/l9_2.p447_trash_trader.d447.age.cs",
+        "scripts/dialogs/l9_1/l9_2.p449_ship_trader.d449.age.cs",
+        "scripts/dialogs/l9_1/l9_2_1.p450_sailor_leader.d450.age.cs",
+        "scripts/dialogs/scen/l6_2.p195_capital_trader.d195.age.cs"
+      ]
+    },
+    "dialogue": {
+      "file_count": 6,
+      "sample_paths": [
+        "scripts/dialogs_special/main.scr",
+        "scripts/dialogs_special/zlato_vars.scr",
+        "scripts/fonts.scr",
+        "scripts/item_class_specials/init.scr",
+        "scripts/item_class_specials/specials.scr",
+        "scripts/ui/options_menu.scr"
+      ]
+    },
+    "doors": {
+      "file_count": 6,
+      "sample_paths": [
+        "scripts/dialogs/scen/l6_2.p200_shurba_hals_guardian.d200.age.cs",
+        "scripts/dialogs/scen1/l14.p238_volxv.d238.age.cs",
+        "scripts/dialogs/scen1/l43_1.p1_wall.d1.age.cs",
+        "scripts/dialogs_special/zlato_vars.scr",
+        "scripts/shaders/door_close.ssh",
+        "scripts/shaders/door_open.ssh"
+      ]
+    }
+  },
+  "unclassified": {
+    "file_count": 2448,
+    "sample_paths": [
+      "scripts/ally_sprite.scr",
+      "scripts/blood.scr",
+      "scripts/credits.scr",
+      "scripts/dialogs/demon.d1.age.cs",
+      "scripts/dialogs/inter_clerk2.age.cs",
+      "scripts/dialogs/inter_good_guard2.age.cs",
+      "scripts/dialogs/inter_kid1.age.cs",
+      "scripts/dialogs/inter_kid2.age.cs",
+      "scripts/dialogs/inter_kid3.age.cs",
+      "scripts/dialogs/inter_rouge2.age.cs",
+      "scripts/dialogs/l0.p0.barman.age.cs",
+      "scripts/dialogs/l0.p100_guard1.age.cs",
+      "scripts/dialogs/l0.p101_guard2.age.cs",
+      "scripts/dialogs/l0.p102_guard3.age.cs",
+      "scripts/dialogs/l0.p103_guard4.age.cs",
+      "scripts/dialogs/l0.p104_guard5.age.cs",
+      "scripts/dialogs/l0.p228_nazgul.d228.age.cs",
+      "scripts/dialogs/l10.p541_mangaurs_oficial.d541.age.cs",
+      "scripts/dialogs/l10_1/l10.p541_mangaurs_oficial.d541.age.cs",
+      "scripts/dialogs/l10_1/l10.p543_anarchists_agent.d543.age.cs"
+    ]
+  },
+  "runtime_exercised": [],
+  "caveat": "Categories are navigation anchors, not proof of execution or recovered semantics."
+}

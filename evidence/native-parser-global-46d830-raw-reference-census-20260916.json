@@ -1,0 +1,43 @@
+{
+  "date": "20260916",
+  "step": "raw-byte census for absolute global reference 0x0046D830",
+  "provenance": [
+    "G:/goldenLand2/game/GoldenLand.exe (read-only input)",
+    "evidence/pe-inventory.json",
+    "evidence/native-parser-global-46d830-writer-census-20260916.json"
+  ],
+  "input_integrity": {
+    "sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+    "size": 372736,
+    "pattern_le": "30d84600"
+  },
+  "method": "Read the verified PE32 bytes, scan all file offsets for little-endian bytes 30 D8 46 00, map every hit through the PE section table, and classify by section. No external file was modified.",
+  "census": {
+    "total_hits": 64,
+    "by_section": {".text": 64},
+    "non_text_hits": 0,
+    "sample_file_offsets": ["0x000098D0", "0x00014F30", "0x00015F60", "0x0001B4E5", "0x0001E13E"],
+    "opcode18_reference_file_offset": "0x00015F60",
+    "opcode18_reference_va": "0x00415F60"
+  },
+  "classification": {
+    "PROVEN": [
+      "All 64 raw occurrences of little-endian global address 0x0046D830 lie in the executable .text section.",
+      "No occurrence lies in .data, .rdata, relocation, or another non-code section; this raw census finds no data-table pointer occurrence for the global.",
+      "The opcode-18 global reference is the .text occurrence at file offset 0x15F60 / VA 0x415F60, within the known 0x00415F09 case setup.",
+      "Combined with the full disassembly writer census, the available static input has neither a non-code pointer occurrence nor a direct absolute store for 0x0046D830."
+    ],
+    "INFERRED": [
+      "The global's object pointer is likely published by an indirect call/return path or startup code whose assignment is not encoded as an absolute store in the inspected image."
+    ],
+    "OPEN": [
+      "The concrete initialization path and runtime value of [0x0046D830].",
+      "Whether relocation/import metadata or runtime capture can resolve the object's vtable pointer."
+    ],
+    "CONTRADICTED": [
+      "The hypothesis that a data-section table directly stores the global pointer value.",
+      "The hypothesis that the raw reference census was incomplete because only disassembly text had been searched."
+    ]
+  },
+  "decision": "Promote a reproducible raw negative result: every direct absolute reference to 0x0046D830 is code-section material, and no data-section occurrence or absolute writer is present in the verified executable. Static vtable recovery is blocked at this boundary."
+}

@@ -1,0 +1,40 @@
+
+E:/Games/zlato22/GoldenLand.exe:	file format coff-i386
+
+Disassembly of section .text:
+
+00401000 <.text>:
+  412e90: 53                           	pushl	%ebx
+  412e91: 8b 99 0c 20 00 00            	movl	0x200c(%ecx), %ebx
+  412e97: 8d 43 02                     	leal	0x2(%ebx), %eax
+  412e9a: 3b 81 08 20 00 00            	cmpl	0x2008(%ecx), %eax
+  412ea0: 7f 1b                        	jg	0x412ebd <.text+0x11ebd>
+  412ea2: 0f b6 14 19                  	movzbl	(%ecx,%ebx), %edx
+  412ea6: 0f b6 5c 19 01               	movzbl	0x1(%ecx,%ebx), %ebx
+  412eab: c1 e3 08                     	shll	$0x8, %ebx
+  412eae: 03 d3                        	addl	%ebx, %edx
+  412eb0: 0f bf d2                     	movswl	%dx, %edx
+  412eb3: 89 81 0c 20 00 00            	movl	%eax, 0x200c(%ecx)
+  412eb9: 8b c2                        	movl	%edx, %eax
+  412ebb: 5b                           	popl	%ebx
+  412ebc: c3                           	retl
+  412ebd: b8 ff ff ff ff               	movl	$0xffffffff, %eax       # imm = 0xFFFFFFFF
+  412ec2: 5b                           	popl	%ebx
+  412ec3: c3                           	retl
+  412ec4: 53                           	pushl	%ebx
+  412ec5: 8b 99 0c 20 00 00            	movl	0x200c(%ecx), %ebx
+  412ecb: 8d 43 02                     	leal	0x2(%ebx), %eax
+  412ece: 3b 81 08 20 00 00            	cmpl	0x2008(%ecx), %eax
+  412ed4: 7f 1b                        	jg	0x412ef1 <.text+0x11ef1>
+  412ed6: 0f b6 14 19                  	movzbl	(%ecx,%ebx), %edx
+  412eda: 0f b6 5c 19 01               	movzbl	0x1(%ecx,%ebx), %ebx
+  412edf: c1 e3 08                     	shll	$0x8, %ebx
+  412ee2: 03 d3                        	addl	%ebx, %edx
+  412ee4: 0f b7 d2                     	movzwl	%dx, %edx
+  412ee7: 89 81 0c 20 00 00            	movl	%eax, 0x200c(%ecx)
+  412eed: 8b c2                        	movl	%edx, %eax
+  412eef: 5b                           	popl	%ebx
+  412ef0: c3                           	retl
+  412ef1: b8 ff ff ff ff               	movl	$0xffffffff, %eax       # imm = 0xFFFFFFFF
+  412ef6: 5b                           	popl	%ebx
+  412ef7: c3                           	retl

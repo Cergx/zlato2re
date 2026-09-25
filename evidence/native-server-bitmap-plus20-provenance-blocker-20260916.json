@@ -1,0 +1,26 @@
+{
+  "artifact": "native-server-bitmap-plus20-provenance-correction",
+  "date": "2026-09-16",
+  "source": "evidence/native-server-full-disassembly-20260916.txt",
+  "source_lines_total": 148661,
+  "source_rows_total": 148649,
+  "candidate_raw_offset_0x44_hits": 594,
+  "scope": {"paths": ["0x1404E3A4..0x1404E50B", "0x1404EC2C..0x1404ED00"], "owner_global": "0x14088DF8", "receiver_alias": "owner+0x24"},
+  "classification": {
+    "PROVEN": [
+      "At 0x1404E3F6 and 0x1404EC72, ECX still contains owner loaded from 0x14088DF8; the later addl $0x24 occurs only at 0x1404E428/0x1404ECA4 before the popcount call.",
+      "Therefore both 0x20(%ecx) reads are owner+0x20, not receiver+0x20 and not owner+0x44.",
+      "Resize function 0x1404F1E4..0x1404F2F7 contains no 0x44 operand and is not an initializer for owner+0x44.",
+      "The raw full-source scan finds 594 overloaded 0x44 candidates, but none is proven to be owner+0x44 by this slice."
+    ],
+    "INFERRED": ["owner+0x20 is a pre-call auxiliary field distinct from inline bitmap receiver owner+0x24."],
+    "OPEN": ["Later writers and semantic type of owner+0x20 and owner+0x44; exact relationship between owner+0x20 and the receiver bitmap remains unresolved. Constructor zero-init of owner+0x20 is proven at 0x1404BCEE."],
+    "CONTRADICTED": ["The earlier claim that 0x1404E3F6/0x1404EC72 prove receiver+0x20==owner+0x44.", "The earlier claim that 0x1404E3F6/0x1404EC72 read receiver+0x20; the proven post-scan receiver+0x0C reads remain valid."]
+  },
+  "result": {"proven_owner_plus_0x20_reads": ["0x1404E3F6", "0x1404EC72"], "proven_receiver_plus_0x20_reads": [], "proven_owner_plus_0x44_writers": [], "resize_plus_0x44_writes": 0, "unattributed_raw_candidates": 594, "status": "provenance_correction_blocker"},
+  "provenance": ["evidence/native-server-full-disassembly-20260916.txt", "evidence/native-server-global-14088df8-constructor-1404bc98-20260916.json", "evidence/native-server-bitmap-plus20-provenance-blocker-validator.py"],
+  "derived_from": [
+    {"path": "evidence/native-server-full-disassembly-20260916.txt", "sha256": "407dcf3bbb495d0df70c22fdfe4303e26f4c6f84b2cbb681166d71f1515e4669"},
+    {"path": "evidence/native-server-bitmap-plus20-provenance-blocker-validator.py", "sha256": "60ac6915708d7928b26e5ce158344b9d2eb34f3b8eb6115aac888468b02b0754"}
+  ]
+}

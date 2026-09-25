@@ -1,0 +1,38 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded census of 0x00438750 ABI across all direct callers",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:65764-65828",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:66223-66308",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:69606-69901",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:71970-72015",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:72080-72122",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:75920-75939"
+  ],
+  "classification":{
+    "PROVEN":[
+      "At 0x438755-0x43875B, the callee maps cdecl arguments explicitly: [EBP+0x08]=dst and is loaded into EDI, [EBP+0x0C]=src and is loaded into ESI, and [EBP+0x10]=count and is loaded into ECX.",
+      "Caller 0x004360B0 pushes EDI, [EBP+0x08], and [ESI]; therefore arg1=[ESI] destination, arg2=[EBP+0x08] source, and arg3=EDI byte count. It then decrements [ESI+0x04], advances [ESI], decreases local remaining, and advances its source pointer.",
+      "Caller 0x00436502 pushes EDI, [ESI], and EBX; therefore arg1=EBX destination, arg2=[ESI] source, and arg3=EDI byte count. It then decrements local remaining and [ESI+0x04], and advances [ESI] and EBX.",
+      "Callers 0x0043A169, 0x0043A1B8, 0x0043A29F, and 0x0043A2E1 all use the same callee argument order: count is the first push, source is the second push, and destination is the third push. Their pointer expressions differ (respectively dst=EDI/src=EBX, dst=EDI/src=ECX, dst=EDI/src=[EBP+0x08], and dst=EDI/src=[EBP+0x08]).",
+      "Caller 0x0043CC17 pushes EBP, EDI, and ESI; therefore arg1=ESI destination, arg2=EDI source, and arg3=EBP byte count, then ignores the destination-pointer return while continuing with its own ESI result state.",
+      "The helper copies bytes through aligned/unaligned byte and rep movsl paths and has an overlap-aware reverse-copy branch at 0x4388E8 using std/rep movsl/cld.",
+      "Normal and short-copy return tails through the complete 0x438750-0x438A84 body load the original destination argument [EBP+0x08] into EAX before returning; the direct callers use their preselected count registers/locals rather than this return as a copied-byte count."
+    ],
+    "INFERRED":[
+      "0x00438750 is a memmove-like primitive with a stable cdecl dst/src/count ABI across the direct callers examined.",
+      "The repeated [ESI+0x04] decrements in the two chunk-family callers indicate a shared remaining-count field there, but this does not establish text-mode units or extend descriptor semantics to other callers."
+    ],
+    "OPEN":[
+      "Whether any indirect callers reach 0x00438750 beyond the direct-call census.",
+      "The higher-level meaning and units of [ESI+0x04] outside the two chunk-family callers.",
+      "Whether text-mode data can make caller-selected count differ from logical translated output units."
+    ],
+    "CONTRADICTED":[
+      "The claim that 0x00438750 has caller-dependent cdecl argument order.",
+      "The claim that 0x00438750 returns copied byte count.",
+      "The claim that every 0x00438750 caller updates descriptor fields or that its return establishes [ESI+0x04]."
+    ]
+  },
+  "decision":"The direct-call census supports one stable callee ABI—dst, src, count—while pointer expressions vary by caller. 0x004360B0 and 0x00436502 independently decrement their chunk-family remaining fields using EDI; other callers do not establish descriptor +0x04/+0x18 semantics."
+}

@@ -1,0 +1,10 @@
+{
+  "date": "20260915",
+  "owner": {"pid": 10740, "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)"},
+  "module_bases": {"Client.dll": "0x12000000", "Server.dll": "0x14000000"},
+  "probe_targets": ["0x120C6130", "0x140245EB", "0x140312C0", "0x4272CF", "0x427ED4", "0x427EFB"],
+  "probe_result": {"hits": [], "server_client_matches": []},
+  "screen_observation": "native-door-runtime-newgame-postdrive.png shows a gameplay scene after the probe's Play transition click; foreground ownership was not independently verified.",
+  "interpretation": "No target executed during this actual Play-transition run. The scene is gameplay, but the targeted BLK_DOOR loader/registration path was not observed; this does not exclude another level or a different load path.",
+  "status": "scoped runtime no-hit; identity pending"
+}

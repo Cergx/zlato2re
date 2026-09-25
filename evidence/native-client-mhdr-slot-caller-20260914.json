@@ -1,0 +1,17 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "caller": "0x1202CDEF",
+  "call": {
+    "instruction": "0x1202CDF1 calls 0x1202F17C",
+    "arguments": {
+      "first_stack_argument": "Client+0x8524[entity_index]",
+      "second_stack_argument": "Client+0x8D24[entity_index]",
+      "third_stack_argument": "remainder of entity_index / Client+0x84B8",
+      "fourth_stack_argument": "constant 1"
+    }
+  },
+  "consequence": "The only direct caller found invokes the filtered selection path on every call because the fourth argument is always 1. The selector used for the expected-value table is the entity-index remainder modulo Client+0x84B8, not an arbitrary runtime flag.",
+  "selection_table": "For this caller, the comparison table address is Client+0x839C + 0x3C*slot + 4*(entity_index % Client+0x84B8).",
+  "boundary": "This establishes caller-side control flow and selector provenance. It does not yet identify the semantic meaning of Client+0x838C enable entries or the values in Client+0x839C."
+}

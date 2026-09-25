@@ -1,0 +1,84 @@
+{
+  "date": "2026-09-14",
+  "subject": "Globalmap interface image consumers",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "consumer": {
+    "routine_entry": "0x120BA1E8",
+    "routine_boundary": "0x120BA1E8-0x120BAB6A; clean next-function prologue begins at 0x120BAB6C",
+    "returns": ["0x120BA221", "0x120BA99E", "0x120BAAC0", "0x120BAAFD"],
+    "consumer_callsite_subrange": "0x120BA58F-0x120BA67E",
+    "draw_helper": "0x12015D38",
+    "owner": "ECX is copied to EBX at 0x120BA1FA; EBX is the consumer object's base for +0x19198..+0x191AC",
+    "local_destination": "-0x2B8(EBP)",
+    "calls": [
+      {"address": "0x120BA58F", "field": "EBX+0x19198", "table_index": 0, "resource": "top", "stack_expressions": {"source_rect": "-0x2B8(EBP)", "arg_0C": 0, "arg_10": 0, "arg_14": 0, "arg_18": 1}},
+      {"address": "0x120BA5A8", "field": "EBX+0x1919C", "table_index": 1, "resource": "left", "stack_expressions": {"source_rect": "-0x2B8(EBP)", "arg_0C": 0, "arg_10": 0, "arg_14": 0, "arg_18": 1}},
+      {"address": "0x120BA5C1", "field": "EBX+0x191A4", "table_index": 3, "resource": "bottom", "stack_expressions": {"source_rect": "-0x2B8(EBP)", "arg_0C": 0, "arg_10": "*(0x1210FD04)+0x46BC - image+0xB8", "arg_14": 0, "arg_18": 1}},
+      {"address": "0x120BA5EC", "field": "EBX+0x191A8", "table_index": 4, "resource": "left_bottom", "stack_expressions": {"source_rect": "-0x2B8(EBP)", "arg_0C": 0, "arg_10": "*(0x1210FD04)+0x46BC - image+0xB8", "arg_14": 0, "arg_18": 1}},
+      {"address": "0x120BA61D", "field": "EBX+0x191A0", "table_index": 2, "resource": "right", "stack_expressions": {"source_rect": "-0x2B8(EBP)", "arg_0C": "*(0x1210FD04)+0x46B8 - image+0xB4", "arg_10": "*(0x1210FD04)+0x46BC - image+0xB8", "arg_14": 0, "arg_18": 1}},
+      {"address": "0x120BA653", "field": "EBX+0x191AC", "table_index": 5, "resource": "right_bottom", "stack_expressions": {"source_rect": "-0x2B8(EBP)", "arg_0C": "*(0x1210FD04)+0x46B8 - image+0xB4", "arg_10": "*(0x1210FD04)+0x46BC - image+0xB8", "arg_14": 0, "arg_18": 1}}
+    ]
+  },
+  "endpoint_producer": {
+    "routine_entry": "0x12023FF4",
+    "object": "graphics object passed in ECX at 0x12023FF4; ESI is that object base",
+    "writes": {
+      "+0x46B8": "parameter-1 from [ESP+0x22C] loaded into EBP at 0x12024008, stored exactly at 0x120245A2",
+      "+0x46BC": "parameter-2 from [ESP+0x230] loaded into EBX at 0x1202400F, stored exactly at 0x120245A8"
+    },
+    "followup": "Routine 0x12023F84-0x12023FF1 copies these fields into *(0x1210FD04)+0x4764/+0x4768 at 0x12023FD0-0x12023FE2 when the producer's +0x46B0 state is zero",
+    "caller_and_units": "Caller 0x12021EDC passes object+0x46B8 and object+0x46BC as arg1/arg2 to 0x12023FF4; the callee writes arg1 to DDSURFACEDESC2.dwWidth (+0x0C) and arg2 to dwHeight (+0x08) at 0x12024430-0x12024439. These are proven render width/height fields; numeric runtime values remain unresolved."
+  },
+  "direct_callers": {
+    "count": 1,
+    "callsite": "0x1203BFDD",
+    "caller_context": "The enclosing routine at 0x1203BFB8 loads [0x12110F04] into ECX at 0x1203BFD5, pushes control=1 at 0x1203BFDB, and directly calls 0x120BA1E8. The consumer receiver is therefore the global object pointer stored at 0x12110F04; it is separate from graphics object [0x1210FD04]."
+  },
+  "dispatch_trigger": {
+    "dispatcher": "0x1203CE10",
+    "selector_load": "0x1203CEBF loads [EDI+0x10]; jump-table dispatch uses selector-1 at 0x1203CEC2-0x1203CED5",
+    "globalmap_case": "jump-table case selector=3 reaches 0x1203CEEF, which loads EDI into ECX and calls 0x1203BFB8",
+    "render_update": "0x1203BFB8 performs the pre-consumer update path and then calls 0x120BA1E8 through the direct call at 0x1203BFDD"
+  },
+  "post_render_collection": {
+    "routine": "0x120CC260",
+    "manager_global": "0x12110F58",
+    "manager_guard": "routine returns through 0x120CC3A6 when [0x12110F58] is null",
+    "outer_query": "Calls 0x1200420C with ECX=[0x12110F58], arg0=0, out-array=&stack+0x24; EAX is the outer entry count and the returned array is consumed at [stack+0x24].",
+    "query_helper_abi": "0x1200420C calls 0x1201A5B0 to obtain the manager count, allocates two count-sized pointer arrays through 0x12110F4C vtable +0x04, and walks the manager's [object+0x0C] entry-pointer array. Each entry contributes entry+0x00 to the first output array and entry+0x04 to the second; entry+0x08 is followed as a linked continuation.",
+    "entry_iteration": "For each outer entry ESI, the routine reads ESI+0x339C as inner count and iterates inner records at ESI+0x10 + index*0x108.",
+    "active_entry": "Each outer entry is gated by its first DWORD at entry+0x00. If nonzero, each inner record is processed.",
+    "record_arguments": "For each record pointer EBX=entry+0x10 + index*0x108, the consumer passes EBX as 0x12030584's fourth argument, passes ESI+0x04 as another argument, and passes the running horizontal accumulator plus ESI+0x08 as another argument. The loop then adds the font metric returned by 0x12031268 to that accumulator. These accesses prove outer-entry fields +0x04 and +0x08 participate in record placement, but do not establish their independent semantic names.",
+    "text_helper_abi": "0x12030584 has four stack arguments and returns with ret 0x10. Its fourth argument is the NUL-terminated text pointer. Its second argument initializes the running glyph-position accumulator and is updated by glyph advances before being returned in EAX. Its first argument is retained as callback/context input; its third argument is forwarded through the printable-glyph callback. The helper also handles TAB (0x09) by applying a fixed tab-position calculation.",
+    "text_path": "The helper initializes font-owner state through indirect callbacks, walks the text bytes, skips controls below space, dispatches printable glyphs, and accumulates three metric-table values per glyph. The consumer then adds the separate 0x12031268 metric to its horizontal accumulator."
+  },
+  "record_producer": {
+    "routine": "0x120CC188",
+    "active_entry_global": "0x12110F5C",
+    "formatting": "The routine returns without writing when [0x12110F5C] is null; otherwise it calls 0x120E75F4 with caller-supplied format/value arguments and a local output block.",
+    "formatter_wrapper": "0x120E75F4 receives destination, format-string, and value/varargs arguments; it initializes a 0x42-byte output limit and dispatches to 0x120E96F0. The latter is a custom printf-like parser: it scans the format string and dispatches conversion classes including %s, %d, and %f.",
+    "decoded_format_strings": {
+      "0x12131930": "crime zone: \\t%s",
+      "0x12131940": "position: \\tx:%d y:%d",
+      "0x12131958": "chance: \\t%.3f",
+      "0x12131968": "probability: \\t%.3f",
+      "0x12122710": "",
+      "0x1213197C": "persons evil: \\t%d",
+      "0x12131990": "   p(%d): \\t%s %d",
+      "0x121319A4": "persons good: \\t%d"
+    },
+    "callsite_argument_facts": "At 0x120B72AA the %s argument is a pointer to the indexed state record at EBP+0x2F4 + index*0x108. At 0x120B72C0 the %d arguments are [EBP+0x19460] and [EBP+0x19464]. At 0x120B72F3 and 0x120B7307 the %.3f arguments are an indexed float at record offset +0x2E8 and a caller-local double value respectively. 0x120B733B passes an indexed field at record offset +0x2EC to the persons-evil counter. The repeated 0x120B73A7/0x120B7484 calls use the p(%d): %s %d format with an index, text pointer, and integer fields; the exact semantic names of those fields remain unresolved. The empty string at 0x12122710 is intentionally emitted as a blank record.",
+    "record_store": "It reads count=[active_entry+0x339C], computes destination active_entry+0x0C + count*0x108, copies 0x42 DWORDs (0x108 bytes) from the local formatted block, then increments active_entry+0x339C.",
+    "conclusion": "The 0x108-byte records are produced as formatted text/state blocks, not merely allocated blank slots. Exact subfield offsets inside the copied block remain unresolved."
+  },
+  "interpretation": {
+    "proven": [
+      "The six indexed creator outputs are consumed individually by the same 0x12015D38 helper.",
+      "The first two calls pass zero for the observed +0x0C and +0x10 stack expressions.",
+      "The bottom and left_bottom calls pass 0 for +0x0C and *(0x1210FD04)+0x46BC - image+0xB8 for +0x10.",
+      "The right and right_bottom calls pass *(0x1210FD04)+0x46B8 - image+0xB4 for +0x0C and *(0x1210FD04)+0x46BC - image+0xB8 for +0x10."
+    ],
+    "not_claimed": "The expressions are recorded without assigning map-width/map-height semantics. The complete 0x12015D38 stack shape, including +0x18 control=1, is documented in native-client-globalmap-draw-helper-20260914.json."
+  },
+  "status": "proven"
+}

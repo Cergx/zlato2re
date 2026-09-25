@@ -1,0 +1,16 @@
+{
+  "date": "2026-09-14",
+  "subject": "Correction: owner+0x04 nested context type",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "constructor": "0x12004494",
+  "proven_facts": {
+    "vtable": "context+0x00 = 0x121233C0",
+    "argument": "constructor argument 0x08 is stored at context+0x08",
+    "mask": "context+0x04 = 1 << argument = 0x100",
+    "array": "context+0x0C receives an allocation sized 4 * context+0x04 and its entries are zeroed",
+    "destructor": "0x120044F0 releases the context+0x0C allocation through the allocator vtable"
+  },
+  "classification": "These facts support a mask/table context interpretation. The type is not proven to be a registry object.",
+  "unsupported_link": "No claim is made here that this context directly links to 0x1201A548; that relationship requires a traced call chain.",
+  "debug_owner_relation": "0x12031198 constructs this context at owner+0x04, and 0x1202FE38 passes owner+0x04 into 0x1200454C. The downstream semantic type remains unresolved."
+}

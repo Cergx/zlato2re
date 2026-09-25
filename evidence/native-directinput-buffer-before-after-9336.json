@@ -1,0 +1,14 @@
+{
+  "identity": {
+    "pid": 9336,
+    "hwnd": "0x0807CE"
+  },
+  "callee_entry": "0x10031410",
+  "post_call": "0x0040ADD8",
+  "buffer": "0x03C3B818",
+  "bytes_before": "00 00 00 00 00 00 00 00 00 00 00 00 80 00 00 00",
+  "bytes_after": "00 00 00 00 00 00 00 00 00 00 00 00 80 00 00 00",
+  "eax_after": "0x00000000",
+  "conclusion": "GetDeviceState wrote no change in this poll frame and returned EAX=0; no click/no-click meaning assigned",
+  "limits": "one idle frame only; mapping state bytes to F58/F5C/F60 remains OPEN"
+}

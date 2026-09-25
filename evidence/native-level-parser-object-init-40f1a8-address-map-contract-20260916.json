@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded PE mapping of raw initializer reference",
+  "provenance":["evidence/native-level-parser-object-init-40f1a8-address-scan-20260916.json","evidence/native-level-parser-object-init-40f1a8-address-map-corrected-20260916.json","evidence/native-level-parser-object-init-40f1a8-vtable-dump-20260916.txt"],
+  "classification":{
+    "PROVEN":["Raw file offset 0x4E3C8 maps through PE section .data1 to RVA 0x813C8 and VA 0x004813C8 using image base 0x00400000.","The mapped VA 0x004813C8 is distinct from initializer code VA 0x0040F1A8 and lies in data, so the occurrence is a data-table/vtable candidate rather than executable callsite."],
+    "INFERRED":["0x004813C8 is likely a vtable or dispatch table containing a reference to 0x0040F1A8, because the raw occurrence is in .data1."],
+    "OPEN":["Exact slot index and neighboring table entries at 0x004813C8.","Whether this table is the vtable used by parser object EDI."],
+    "CONTRADICTED":["The hypothesis that the raw occurrence is a code direct-call reference."]
+  },
+  "decision":"Promote 0x004813C8 as a concrete data-table candidate; do not call it a parser vtable until neighboring entries and object vtable identity are decoded.",
+  "next_preferred_step":"Read the PE data bytes at VA 0x004813C8 with a file-offset-aware byte dump and enumerate adjacent DWORD entries as candidate vtable slots."
+}

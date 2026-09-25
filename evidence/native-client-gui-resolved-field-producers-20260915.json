@@ -1,0 +1,15 @@
+{
+  "date":"2026-09-15",
+  "binary":"E:/Games/zlato22/Client.dll",
+  "resolved_getter":"0x12047CCC returns GUI_object+0x98",
+  "resolved_field_stores":[
+    {"address":"0x12040731","sequence":"event code 0x43 -> 0x12040C28 -> [0x12047CCC] -> object+0x9C","source":"object+0x98 is set to literal 1 immediately before the getter"},
+    {"address":"0x12040727","store":"object+0x98 = 1"},
+    {"address":"0x1204075B","sequence":"event code 0x46 -> 0x12040C28"},
+    {"address":"0x12041F50","sequence":"event code 0x3F -> 0x12040C28 -> [0x12047CCC] -> object+0x9C","source":"object+0x98 is set to literal 1 at 0x12041F46"},
+    {"address":"0x1204173A","sequence":"virtual call object-vtable+0x14 -> 0x12047CCC -> object+0x9C","source":"object+0x98 was set to literal 1 at 0x1204172B"},
+    {"address":"0x120418BA","sequence":"virtual call object-vtable+0x14 -> 0x12047CCC -> object+0x9C","source":"object+0x98 is the getter input; no parser OBJECT_ID load is present"}
+  ],
+  "lookup_boundary":"0x1203FBD4 probes parent+0xBC, then parent+0xC4, using a caller-supplied key. It does not copy parser_frame+0x40 into parent+0x9C, parent+0xC4, or resolved_object+0x40.",
+  "conclusion":"The inspected GUI producer stores show object+0x9C being derived from object+0x98 or an indirect object-vtable result, not from game_menu.scr OBJECT_ID. The six script IDs remain unlinked until a producer-side parser-to-object assignment or runtime packet capture is found."
+}

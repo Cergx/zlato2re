@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded exact stack alias proof",
+  "provenance":["evidence/native-level-stream-parser-boundary-20260916.txt","evidence/native-stream-414324-return-20260916.txt","evidence/native-level-stream-prepare-413a04-20260916.txt"],
+  "classification":{
+    "PROVEN":["At 0x0040F246 EBX=EDI+0x11C.","0x00414324 returns with retl $0x8, consuming the preceding push EBX and push 0 at 0x0040F24C/0x0040F24D.","At 0x0040F419 the caller pushes EBX, then calls 0x00413A04 without another stream push.","0x00413A04 prologue pushes EDI,ESI,EBP,EBX and subtracts 0xC; therefore its [ESP+0x20] resolves exactly to the caller's pre-call ESP after push EBX, i.e. the value pushed there: EBX=EDI+0x11C.","Therefore 0x00413A04 input stream argument [ESP+0x20] == EDI+0x11C, while ECX remains parser context EDI+0x236C."],
+    "INFERRED":["The parser preparation routine resets and reads the exact inline stream subobject EDI+0x11C before 0x004100EC consumes its metadata."],
+    "OPEN":["What 0x00414324 does semantically beyond consuming the two stack arguments.","Where EDI+0x2120/+0x2124/+0x2128 are initially populated for this object."],
+    "CONTRADICTED":["The hypothesis that 0x00413A04 input stream is an unrelated stack-local object.","The hypothesis that EDI+0x236C is the stream input rather than parser context."]
+  },
+  "decision":"Promote the exact alias EDI+0x11C == 0x00413A04 [ESP+0x20] to PROVEN via stack-frame accounting.",
+  "next_preferred_step":"Use this proven object map to locate the constructor/reset that writes EDI+0x2120/+0x2124/+0x2128 before the 0x0040F238 parser routine runs."
+}

@@ -1,0 +1,27 @@
+{
+  "artifact":"native-server-helper-1404dd6c-shared-cleanup",
+  "date":"2026-09-16",
+  "scope":{"helper":"0x1404DD6C","range":"0x1404DD6C..0x1404E39D"},
+  "derived_from":[
+    {"path":"evidence/native-server-helper-1404dd6c-type4-20260916.txt","sha256":"66941437a82b57739df19ab9af081a73fee32b603f5af92c642d7bd37c47b8d1"},
+    {"path":"evidence/native-server-helper-1404dd6c-shared-cleanup-validator.py","sha256":"a71658e424ef220129b0ab92f6f67c6f3e1a6b5f3b146454bbf81846437e3195"}
+  ],
+  "incoming_edges":[
+    {"from":"0x1404DE30","to":"0x1404E076","kind":"jbe"},
+    {"from":"0x1404DED7","to":"0x1404E076","kind":"jmp"},
+    {"from":"0x1404DF5B","to":"0x1404E076","kind":"jbe"},
+    {"from":"0x1404E006","to":"0x1404E076","kind":"jmp"},
+    {"from":"0x1404E066","to":"0x1404E076","kind":"jmp"},
+    {"from":"0x1404E073","to":"0x1404E076","kind":"fallthrough"}
+  ],
+  "control_flow":{
+    "entry":"0x1404E076 loads ECX=global+0x24 and calls 0x14030F98 at 0x1404E07F",
+    "gate":"0x1404E084 tests callee EAX; zero branches to 0x1404E202, nonzero continues to 0x1404E08C; the numeric contract of 0x14030F98 remains open",
+    "zero_branch":"0x1404E202..0x1404E230 performs alternate global flag/record mutation, then joins 0x1404E238",
+    "nonzero_branch":"0x1404E08C..0x1404E1F7 scans bitmap/table, inserts or reaches later cleanup, then joins 0x1404E238",
+    "shared_join":"0x1404E238 compares helper index against global+0x1C; both outcomes continue through 0x1404E29F and the downstream success path",
+    "final_success":"After the E238 join, the visible paths reach 0x1404E2CA (EAX=1) and 0x1404E2D9 (retl $0x4). The EAX tested at E084 is only an intermediate gate result."
+  },
+  "classification":{"PROVEN":["The complete listed incoming set reaches 0x1404E076, including fallthrough from 0x1404E073.","The call result at 0x1404E07F controls the 0x1404E202 alternate mutation path versus the 0x1404E08C scan path.","Both gate branches join at 0x1404E238 and the visible downstream paths reach EAX=1 at 0x1404E2CA before 0x1404E2D9.","The numeric return contract of 0x14030F98 is not used as the helper's final return value."],"INFERRED":["0x14030F98 is a state/registry readiness or mutation helper; its semantic contract is not recoverable from this bounded caller alone."],"OPEN":["Return contract and side effects of 0x14030F98.","Whether 0x1404E202 represents initialization, reset, or fallback registration."],"CONTRADICTED":["The hypothesis that 0x1404E076 is only a return-value cleanup with no state-dependent branch."]},
+  "provenance":["evidence/native-server-helper-1404dd6c-type4-20260916.txt","evidence/native-server-helper-1404dd6c-shared-cleanup-validator.py"]
+}

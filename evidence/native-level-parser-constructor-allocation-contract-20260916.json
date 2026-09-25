@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded parser constructor caller mapping",
+  "provenance":["evidence/native-level-parser-constructor-4112d8-callers-20260916.json","evidence/native-level-parser-constructor-caller-42d670-20260916.txt"],
+  "classification":{
+    "PROVEN":["Only one direct E8 caller of 0x004112D8 exists: callsite 0x0042D670.","Caller allocates 0x1965D4 bytes via 0x00402FDC at 0x0042D650; returned pointer is moved to ECX at 0x0042D670 and passed to 0x004112D8.","After construction caller stores the same pointer in global 0x00454A48 at 0x0042D675.","The earlier 0x123C0 allocation is a separate object initialized by 0x0041B560 and stored in global 0x00469A08; it is not the 0x004112D8 parser object."],
+    "INFERRED":["Global 0x00454A48 is the primary parser-object instance used by the level/parser subsystem."],
+    "OPEN":["Exact semantic role of the 0x1965D4 object and the later consumers of global 0x00454A48."],
+    "CONTRADICTED":["The hypothesis that 0x004112D8 constructs the earlier 0x123C0 global object at 0x00469A08."]
+  },
+  "decision":"Promote 0x0042D650..0x0042D675 as the proven allocation-to-constructor chain for the parser vtable object.",
+  "next_preferred_step":"Trace direct reads of global 0x00454A48 to connect the constructed parser instance to level parsing calls."
+}

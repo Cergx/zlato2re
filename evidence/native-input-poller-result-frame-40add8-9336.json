@@ -1,0 +1,21 @@
+{
+  "identity": {
+    "pid": 9336,
+    "hwnd": "0x0807CE"
+  },
+  "breakpoint": "0x0040ADD8",
+  "stop_reason": "breakpoint",
+  "registers": {
+    "eip": "0x0040ADD8",
+    "eax": "0x00000000",
+    "ebx": "0x03C3A8F8",
+    "ebp": "0x6DF9E050"
+  },
+  "memory": {
+    "[EBX+0xF8C]": "0x0E29D9A4",
+    "[EBX+0x454804]": "0x00000000",
+    "[0x0E29D9A4]": "0x6DF9E050"
+  },
+  "interpretation": "single bounded poller result frame captured immediately after call [EBP+0x24]; result EAX=0 and global result slot is zero",
+  "limits": "HRESULT/API semantics and UI hit-test ownership remain OPEN"
+}

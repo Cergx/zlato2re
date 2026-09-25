@@ -1,0 +1,30 @@
+{
+  "date": "20260916",
+  "step": "bounded absolute-writer census for global 0x0046D830",
+  "provenance": [
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt (full 83335-line corpus)",
+    "evidence/native-parser-global-46d830-slot64-census-20260916.json"
+  ],
+  "method": "Boundary-aware full-file census for absolute address 0x0046D830, separating memory-load encodings from store operands; no external input modified.",
+  "classification": {
+    "PROVEN": [
+      "The complete corpus contains 64 textual references to 0x0046D830.",
+      "62 references decode as absolute memory loads using 8B 0D or 8B 3D with displacement 0x0046D830.",
+      "No reference in the complete corpus is an absolute store whose destination operand is 0x0046D830.",
+      "Therefore the GoldenLand.exe corpus does not contain a direct writer or constructor assignment for the pointer value stored at global 0x0046D830.",
+      "The opcode-18 callsite remains proven as a consumer of the object loaded from 0x0046D830, but the object's vtable assignment is not statically recovered inside GoldenLand.exe by this census."
+    ],
+    "INFERRED": [
+      "The missing GoldenLand.exe writer is consistent with publication by the external Server.dll API path; this is an inference here and requires separate Server.dll provenance."
+    ],
+    "OPEN": [
+      "The exact Server.dll writer/constructor provenance and vtable pointer must be tracked in cross-module evidence.",
+      "Whether the two non-load references omitted from the 8B load count are data/annotation occurrences rather than executable writers.",
+      "Runtime value of [0x0046D830] at opcode-18 dispatch."
+    ],
+    "CONTRADICTED": [
+      "The hypothesis that a direct absolute assignment to 0x0046D830 is present in the inspected full disassembly corpus."
+    ]
+  },
+  "decision": "Record a reproducible module-scoped negative result: no direct absolute writer for global 0x0046D830 is present in the full 83335-line GoldenLand.exe disassembly. Cross-module Server.dll ownership is tracked separately and must not be treated as absent."
+}

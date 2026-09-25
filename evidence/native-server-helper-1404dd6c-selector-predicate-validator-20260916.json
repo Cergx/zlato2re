@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "checks": {
+    "loop_bound_bytes": true,
+    "selector_compare": true,
+    "save_scaled_offset": true,
+    "post_match_guard": true,
+    "convergence": true,
+    "predicate_claim": true,
+    "separation_claim": true,
+    "provenance": true
+  },
+  "artifact": "evidence/native-server-helper-1404dd6c-indexed-write-consumer-search-20260916.json"
+}

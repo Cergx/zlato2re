@@ -1,0 +1,27 @@
+{
+  "artifact": "native-454a48-vtable-slot-abi",
+  "date": "2026-09-16",
+  "source": "evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+  "validator": "evidence/native-454a48-vtable-slot-abi-20260916-validator.py",
+  "validator_sha256": "ecbbfb3d73f7b36843c8bb14196c6d08f3ce72bbea92d9460f9dc4b213ef8c75",
+  "source_sha256": "79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+  "receiver_global": "0x00454A48",
+  "PROVEN": [
+    "At 0x0042DE66 the receiver is loaded from global 0x00454A48, its first dword is loaded as a table pointer, and slot +0x00 is called with no explicit stack argument visible immediately before the call.",
+    "At 0x0042DEB9 the receiver is loaded from global 0x00454A48, its first dword is loaded as a table pointer, constant 0x0046D800 is pushed, and slot +0x10 is called indirectly.",
+    "The same slot +0x10 call shape repeats at 0x0042DEC6 with receiver global 0x00454A48 and argument 0x0046D800.",
+    "At 0x0042DF18 the receiver global is passed directly to 0x0040FD90, a separate non-indirect cleanup/finalization path.",
+    "The concrete function addresses stored in table slots +0x00 and +0x10 are not present in the static call sites."
+  ],
+  "INFERRED": [
+    "Slot +0x00 is a receiver-only operation at this call site.",
+    "Slot +0x10 is an operation receiving one dword/pointer argument, likely a context/finalization operation for object 0x00454A48."
+  ],
+  "OPEN": [
+    "Runtime slot target addresses.",
+    "Whether slot +0x10 uses callee cleanup or caller cleanup; the observed caller does not add 4 immediately after the indirect call.",
+    "Semantic names and side effects of both operations."
+  ],
+  "CONTRADICTED": [],
+  "result": "454a48_vtable_slots_0_and_10_abi_proven_targets_open"
+}

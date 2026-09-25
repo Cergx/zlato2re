@@ -1,0 +1,50 @@
+{
+  "schema": "zlato2re.native-callback-disassembly.v1",
+  "binary": "E:\\Games\\zlato22\\GoldenLand.exe",
+  "binary_sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+  "ranges": [
+    {
+      "start": "0x0041d8d8",
+      "end": "0x0041da30",
+      "labels": {
+        "0x0041d8d8": "video_load_candidate",
+        "0x0041d9ac": "network_connect"
+      }
+    }
+  ],
+  "runtime_status": "registered_only; command execution not observed",
+  "raw_disassembly": "\nE:\\Games\\zlato22\\GoldenLand.exe:\tfile format coff-i386\n\nDisassembly of section .text:\n\n00401000 <.text>:\n  41d8d8: 57                           \tpushl\t%edi\n  41d8d9: 56                           \tpushl\t%esi\n  41d8da: 56                           \tpushl\t%esi\n  41d8db: 8b 4c 24 10                  \tmovl\t0x10(%esp), %ecx\n  41d8df: c6 04 24 56                  \tmovb\t$0x56, (%esp)\n  41d8e3: c6 44 24 01 49               \tmovb\t$0x49, 0x1(%esp)\n  41d8e8: c6 44 24 02 44               \tmovb\t$0x44, 0x2(%esp)\n  41d8ed: c6 44 24 03 00               \tmovb\t$0x0, 0x3(%esp)\n  41d8f2: e8 15 52 fe ff               \tcalll\t0x402b0c <.text+0x1b0c>\n  41d8f7: 50                           \tpushl\t%eax\n  41d8f8: 68 78 33 48 00               \tpushl\t$0x483378               # imm = 0x483378\n  41d8fd: e8 7a 60 fe ff               \tcalll\t0x40397c <.text+0x297c>\n  41d902: 68 1c f0 47 00               \tpushl\t$0x47f01c               # imm = 0x47F01C\n  41d907: 50                           \tpushl\t%eax\n  41d908: e8 32 87 01 00               \tcalll\t0x43603f <?SFINIT0_Init@@YAXXZ+0x7303>\n  41d90d: 8b f0                        \tmovl\t%eax, %esi\n  41d90f: 83 c4 10                     \taddl\t$0x10, %esp\n  41d912: 8b 15 08 9a 46 00            \tmovl\t0x469a08, %edx\n  41d918: 89 b2 bc 23 01 00            \tmovl\t%esi, 0x123bc(%edx)\n  41d91e: 85 f6                        \ttestl\t%esi, %esi\n  41d920: 74 36                        \tje\t0x41d958 <.text+0x1c958>\n  41d922: 8d 3c 24                     \tleal\t(%esp), %edi\n  41d925: 33 c0                        \txorl\t%eax, %eax\n  41d927: 8a 37                        \tmovb\t(%edi), %dh\n  41d929: 8b cf                        \tmovl\t%edi, %ecx\n  41d92b: 84 f6                        \ttestb\t%dh, %dh\n  41d92d: 74 0c                        \tje\t0x41d93b <.text+0x1c93b>\n  41d92f: 83 c1 01                     \taddl\t$0x1, %ecx\n  41d932: 83 c0 01                     \taddl\t$0x1, %eax\n  41d935: 8a 11                        \tmovb\t(%ecx), %dl\n  41d937: 84 d2                        \ttestb\t%dl, %dl\n  41d939: 75 f4                        \tjne\t0x41d92f <.text+0x1c92f>\n  41d93b: 8d 14 24                     \tleal\t(%esp), %edx\n  41d93e: 56                           \tpushl\t%esi\n  41d93f: 6a 01                        \tpushl\t$0x1\n  41d941: 50                           \tpushl\t%eax\n  41d942: 52                           \tpushl\t%edx\n  41d943: e8 0a 87 01 00               \tcalll\t0x436052 <?SFINIT0_Init@@YAXXZ+0x7316>\n  41d948: 83 c4 10                     \taddl\t$0x10, %esp\n  41d94b: 8b 0d b0 9b 46 00            \tmovl\t0x469bb0, %ecx\n  41d951: 6a 01                        \tpushl\t$0x1\n  41d953: e8 78 4a fe ff               \tcalll\t0x4023d0 <.text+0x13d0>\n  41d958: 59                           \tpopl\t%ecx\n  41d959: 5e                           \tpopl\t%esi\n  41d95a: 5f                           \tpopl\t%edi\n  41d95b: c3                           \tretl\n  41d95c: 8b 4c 24 04                  \tmovl\t0x4(%esp), %ecx\n  41d960: e8 a7 51 fe ff               \tcalll\t0x402b0c <.text+0x1b0c>\n  41d965: 50                           \tpushl\t%eax\n  41d966: 68 78 33 48 00               \tpushl\t$0x483378               # imm = 0x483378\n  41d96b: e8 0c 60 fe ff               \tcalll\t0x40397c <.text+0x297c>\n  41d970: 68 08 11 48 00               \tpushl\t$0x481108               # imm = 0x481108\n  41d975: 50                           \tpushl\t%eax\n  41d976: e8 c4 86 01 00               \tcalll\t0x43603f <?SFINIT0_Init@@YAXXZ+0x7303>\n  41d97b: 83 c4 10                     \taddl\t$0x10, %esp\n  41d97e: 8b 15 08 9a 46 00            \tmovl\t0x469a08, %edx\n  41d984: 89 82 bc 23 01 00            \tmovl\t%eax, 0x123bc(%edx)\n  41d98a: 85 c0                        \ttestl\t%eax, %eax\n  41d98c: 74 1a                        \tje\t0x41d9a8 <.text+0x1c9a8>\n  41d98e: 6a 00                        \tpushl\t$0x0\n  41d990: 6a 03                        \tpushl\t$0x3\n  41d992: 50                           \tpushl\t%eax\n  41d993: e8 2b a0 01 00               \tcalll\t0x4379c3 <?SFINIT0_Init@@YAXXZ+0x8c87>\n  41d998: 83 c4 0c                     \taddl\t$0xc, %esp\n  41d99b: 8b 0d b4 9b 46 00            \tmovl\t0x469bb4, %ecx\n  41d9a1: 6a 01                        \tpushl\t$0x1\n  41d9a3: e8 28 4a fe ff               \tcalll\t0x4023d0 <.text+0x13d0>\n  41d9a8: c3                           \tretl\n  41d9a9: 90                           \tnop\n  41d9aa: 90                           \tnop\n  41d9ab: 90                           \tnop\n  41d9ac: 57                           \tpushl\t%edi\n  41d9ad: 56                           \tpushl\t%esi\n  41d9ae: 55                           \tpushl\t%ebp\n  41d9af: 8b 6c 24 10                  \tmovl\t0x10(%esp), %ebp\n  41d9b3: 8b 85 00 11 00 00            \tmovl\t0x1100(%ebp), %eax\n  41d9b9: 85 c0                        \ttestl\t%eax, %eax\n  41d9bb: 75 14                        \tjne\t0x41d9d1 <.text+0x1c9d1>\n  41d9bd: 68 08 17 48 00               \tpushl\t$0x481708               # imm = 0x481708\n  41d9c2: 8b 0d 48 4a 45 00            \tmovl\t0x454a48, %ecx\n  41d9c8: e8 07 38 ff ff               \tcalll\t0x4111d4 <.text+0x101d4>\n  41d9cd: 5d                           \tpopl\t%ebp\n  41d9ce: 5e                           \tpopl\t%esi\n  41d9cf: 5f                           \tpopl\t%edi\n  41d9d0: c3                           \tretl\n  41d9d1: 8b cd                        \tmovl\t%ebp, %ecx\n  41d9d3: e8 34 51 fe ff               \tcalll\t0x402b0c <.text+0x1b0c>\n  41d9d8: bf d4 33 48 00               \tmovl\t$0x4833d4, %edi         # imm = 0x4833D4\n  41d9dd: 8b f0                        \tmovl\t%eax, %esi\n  41d9df: 8a 17                        \tmovb\t(%edi), %dl\n  41d9e1: 3a 16                        \tcmpb\t(%esi), %dl\n  41d9e3: 75 1a                        \tjne\t0x41d9ff <.text+0x1c9ff>\n  41d9e5: 0a d2                        \torb\t%dl, %dl\n  41d9e7: 74 12                        \tje\t0x41d9fb <.text+0x1c9fb>\n  41d9e9: 8a 57 01                     \tmovb\t0x1(%edi), %dl\n  41d9ec: 3a 56 01                     \tcmpb\t0x1(%esi), %dl\n  41d9ef: 75 0e                        \tjne\t0x41d9ff <.text+0x1c9ff>\n  41d9f1: 83 c7 02                     \taddl\t$0x2, %edi\n  41d9f4: 83 c6 02                     \taddl\t$0x2, %esi\n  41d9f7: 0a d2                        \torb\t%dl, %dl\n  41d9f9: 75 e4                        \tjne\t0x41d9df <.text+0x1c9df>\n  41d9fb: 33 c0                        \txorl\t%eax, %eax\n  41d9fd: eb 05                        \tjmp\t0x41da04 <.text+0x1ca04>\n  41d9ff: 1b c0                        \tsbbl\t%eax, %eax\n  41da01: 83 c8 01                     \torl\t$0x1, %eax\n  41da04: 85 c0                        \ttestl\t%eax, %eax\n  41da06: 75 15                        \tjne\t0x41da1d <.text+0x1ca1d>\n  41da08: 68 a0 33 48 00               \tpushl\t$0x4833a0               # imm = 0x4833A0\n  41da0d: 8b 0d 48 4a 45 00            \tmovl\t0x454a48, %ecx\n  41da13: e8 bc 37 ff ff               \tcalll\t0x4111d4 <.text+0x101d4>\n  41da18: e9 a5 00 00 00               \tjmp\t0x41dac2 <.text+0x1cac2>\n  41da1d: 8b cd                        \tmovl\t%ebp, %ecx\n  41da1f: e8 e8 50 fe ff               \tcalll\t0x402b0c <.text+0x1b0c>\n  41da24: bf cc 33 48 00               \tmovl\t$0x4833cc, %edi         # imm = 0x4833CC\n  41da29: 8b f0                        \tmovl\t%eax, %esi\n  41da2b: 8a 17                        \tmovb\t(%edi), %dl\n  41da2d: 3a 16                        \tcmpb\t(%esi), %dl\n  41da2f: 75 1a                        \tjne\t0x41da4b <.text+0x1ca4b>\n",
+  "embedded_data": [
+    {
+      "va": "0x004833a0",
+      "section": ".data1",
+      "file_offset": "0x503a0",
+      "bytes_ascii": "10.0.15.17"
+    },
+    {
+      "va": "0x004833cc",
+      "section": ".data1",
+      "file_offset": "0x503cc",
+      "bytes_ascii": "Belaz"
+    },
+    {
+      "va": "0x004833d4",
+      "section": ".data1",
+      "file_offset": "0x503d4",
+      "bytes_ascii": "Sero"
+    },
+    {
+      "va": "0x00483378",
+      "section": ".data1",
+      "file_offset": "0x50378",
+      "bytes_ascii": "Video\\%s"
+    },
+    {
+      "va": "0x00481708",
+      "section": ".data1",
+      "file_offset": "0x4e708",
+      "bytes_ascii": "localhost"
+    }
+  ],
+  "interpretation": "network_connect compares the runtime mode string against Belaz and Sero; failure/alternate paths are static only and callback execution remains unobserved."
+}

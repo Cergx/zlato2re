@@ -1,0 +1,31 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded BCB1-to-C079 address formula verification",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74428-74458",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:72056-72074"
+  ],
+  "classification":{
+    "PROVEN":[
+      "BCB1 extracts page_base = address & 0xFFFFF000 at 0x0043BCF0-0x0043BCF7; the 66-prefixed 0xF000 word mask preserves the upper 16 bits while clearing the lower 12. It computes residual = address - page_base - 0x100 at 0x0043BCF2-0x0043BCF5 and 0x0043BCF9-0x0043BCFB.",
+      "BCB1 returns slot_ptr = page_base + 0x8 + (residual >> 4) at 0x0043BCFC-0x0043BD03; its earlier testb $0xF and residual >= 0x100 checks restrict valid inputs.",
+      "For offsets 0x100, 0x110, and 0xFF0 within one 0x1000 page, the formula yields page_base+0x8, page_base+0x9, and page_base+0xF7 respectively; an address at the next page offset 0x1000 has offset zero after masking and fails the >=0x100 check.",
+      "C079 receives the BCB1 slot pointer as arg3 and page_base as arg2, then selects record = node+0x18 + (((page_base - (node+0x10)) >> 0xC) << 3)."
+    ],
+    "INFERRED":[
+      "The page contains 0xF0 addressable slot bytes beginning at page_base+0x8, one slot per 16-byte input unit after the 0x100 metadata prefix.",
+      "The node+0xF8 boundary is consistent with a 0xF0-slot backing stream plus an 8-byte header area.",
+      "The slot table and page record table are parallel accounting structures indexed by 16-byte units and 0x1000-byte pages respectively."
+    ],
+    "OPEN":[
+      "Whether offset 0x1000 is rejected by the node range check in all registry-node layouts or only by the stream boundary.",
+      "Whether slots at page_base+0x8 through page_base+0xF7 are byte records or packed metadata entries.",
+      "Exact meaning of the node+0x10 and node+0x14 range fields."
+    ],
+    "CONTRADICTED":[
+      "A page-aligned-only interpretation of BCB1 input validation.",
+      "A slot mapping with one entry per byte rather than one entry per 16-byte unit."
+    ]
+  },
+  "decision":"Use page_base = address & 0xFFFFF000 and slot_ptr = page_base + 0x8 + (((address - page_base) - 0x100) >> 4) as the proven BCB1 mapping, with 16-byte alignment and page-offset constraints explicit."
+}

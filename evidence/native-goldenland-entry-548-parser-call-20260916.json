@@ -1,0 +1,27 @@
+{
+  "artifact":"native-goldenland-entry-548-parser-call",
+  "date":"2026-09-16",
+  "source":"evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+  "source_sha256":"79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+  "validator":"evidence/native-goldenland-entry-548-parser-call-20260916-validator.py",
+  "validator_sha256":"f6ccdfca212cae8beacf7096727e09fa8c282ba5fc9dab22703e03d7617f205a",
+  "scope":"the sole static caller of 0x0042B018 and the callee entry/selected parser branches",
+  "PROVEN":[
+    "0x0042B018 has two explicit stack arguments and returns RET 0x8; the caller at 0x0042B3A4..0x0042B3A6 pushes object pointer first and the address of local parser object -0x548 second, so arg1=&local_parser_object and arg2=object.",
+    "Before the call, 0x0042B37D..0x0042B396 invokes 0x00403CB0 with ECX=&local_parser_object, literal 0x004854B4, and explicit values 1 and 1; only a nonzero return permits the 0x0042B018 call.",
+    "At entry, 0x0042B018 loads arg1 into EBP and arg2 into EBX, calls 0x00403EE4 with ECX=arg1 and literal 0x004842F8, then writes parsed/derived results into arg2-relative fields 0x54C, 0x550, 0x554, 0x558 and initializes arg2-relative field 0x590 to zero on this path.",
+    "The parser body compares the temporary object data against literals at 0x004854AC, 0x004854A4, 0x0048549C and 0x00485494; a separate branch parses a token with literal 0x0048548C and length/selector 7.",
+    "No second static caller of 0x0042B018 was found in native-parser-dispatcher-full-disassembly."
+  ],
+  "INFERRED":[
+    "The first explicit argument is a temporary parser/descriptor object, not a raw NUL-terminated string pointer; 0x00403CB0 prepares it and 0x00403EE4 consumes its string-like data.",
+    "0x0042B018 is a parser/initializer for object-relative fields, gated by successful preparation of that temporary object."
+  ],
+  "OPEN":[
+    "Exact C++ type/layout of the temporary object at -0x548 and the meanings of 0x004854B4/0x004842F8/0x004854AC..0x0048548C.",
+    "Semantic names and value domains of destination fields +0x54C, +0x550, +0x554, +0x558 and +0x590.",
+    "Whether the parser input ultimately originates from external data or a fixed engine-generated command."
+  ],
+  "CONTRADICTED":[],
+  "result":"entry_548_parser_abi_and_temporary_object_contract_resolved_format_open"
+}

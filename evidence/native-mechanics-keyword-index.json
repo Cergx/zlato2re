@@ -1,0 +1,1324 @@
+{
+  "schema": "zlato2re.native-mechanics-keyword-index.v4",
+  "status": "STATIC_ONLY",
+  "source_root": "build/native-stage/scripts",
+  "metrics": {
+    "lexical_substring_hits": "substring presence; contaminated by shared identifiers",
+    "identifier_anchor_hits": "AGE identifier tokenizer [A-Za-z_][A-Za-z0-9_]*; exact name or name_ prefix; navigation only"
+  },
+  "keywords": {
+    "weapon": {
+      "lexical_file_count": 1071,
+      "identifier_anchor_file_count": 787,
+      "match_examples": [
+        {
+          "path": "scripts/herowear.scr",
+          "identifiers": [
+            "weapon"
+          ]
+        },
+        {
+          "path": "scripts/magic.scr",
+          "identifiers": [
+            "weapon"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a11_cock1.scr",
+          "identifiers": [
+            "weapon"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a1_bear1.scr",
+          "identifiers": [
+            "weapon"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a20_goose1.scr",
+          "identifiers": [
+            "weapon"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a22_hen1.scr",
+          "identifiers": [
+            "weapon"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a23(b)_ciplenok.scr",
+          "identifiers": [
+            "weapon"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a23_hen2.scr",
+          "identifiers": [
+            "weapon"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a36(b)_pig2.scr",
+          "identifiers": [
+            "weapon"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a36_pig1.scr",
+          "identifiers": [
+            "weapon"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a38_sawhorse1.scr",
+          "identifiers": [
+            "weapon"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a40(b)_sheep2.scr",
+          "identifiers": [
+            "weapon"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a40(c)_sheep3.scr",
+          "identifiers": [
+            "weapon"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a40_sheep1.scr",
+          "identifiers": [
+            "weapon"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a_rat.scr",
+          "identifiers": [
+            "weapon"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.m10_violia.scr",
+          "identifiers": [
+            "weapon"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.m11_wolkodlak.scr",
+          "identifiers": [
+            "weapon"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.m12_golden bull.scr",
+          "identifiers": [
+            "weapon"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.m13_guard.scr",
+          "identifiers": [
+            "weapon"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.m14_ghost_guard.scr",
+          "identifiers": [
+            "weapon"
+          ]
+        }
+      ]
+    },
+    "skill": {
+      "lexical_file_count": 786,
+      "identifier_anchor_file_count": 783,
+      "match_examples": [
+        {
+          "path": "scripts/hero.scr",
+          "identifiers": [
+            "skill_alchemy",
+            "skill_athletic",
+            "skill_critical_hit",
+            "skill_darkmag",
+            "skill_elemmag",
+            "skill_godsmag",
+            "skill_hack",
+            "skill_healing",
+            "skill_identify",
+            "skill_lghtmag",
+            "skill_magicuse",
+            "skill_natrmag"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a11_cock1.scr",
+          "identifiers": [
+            "skill_athletic",
+            "skill_critical_hit",
+            "skill_darkmag",
+            "skill_elemmag",
+            "skill_godsmag",
+            "skill_healing",
+            "skill_lghtmag",
+            "skill_magicuse",
+            "skill_natrmag",
+            "skill_shadmag",
+            "skill_tactic",
+            "skill_wpn_axe"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a1_bear1.scr",
+          "identifiers": [
+            "skill_athletic",
+            "skill_critical_hit",
+            "skill_darkmag",
+            "skill_elemmag",
+            "skill_godsmag",
+            "skill_healing",
+            "skill_lghtmag",
+            "skill_magicuse",
+            "skill_natrmag",
+            "skill_shadmag",
+            "skill_tactic",
+            "skill_wpn_axe"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a20_goose1.scr",
+          "identifiers": [
+            "skill_athletic",
+            "skill_critical_hit",
+            "skill_darkmag",
+            "skill_elemmag",
+            "skill_godsmag",
+            "skill_healing",
+            "skill_lghtmag",
+            "skill_magicuse",
+            "skill_natrmag",
+            "skill_shadmag",
+            "skill_tactic",
+            "skill_wpn_axe"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a22_hen1.scr",
+          "identifiers": [
+            "skill_athletic",
+            "skill_critical_hit",
+            "skill_darkmag",
+            "skill_elemmag",
+            "skill_godsmag",
+            "skill_healing",
+            "skill_lghtmag",
+            "skill_magicuse",
+            "skill_natrmag",
+            "skill_shadmag",
+            "skill_tactic",
+            "skill_wpn_axe"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a23(b)_ciplenok.scr",
+          "identifiers": [
+            "skill_athletic",
+            "skill_critical_hit",
+            "skill_darkmag",
+            "skill_elemmag",
+            "skill_godsmag",
+            "skill_healing",
+            "skill_lghtmag",
+            "skill_magicuse",
+            "skill_natrmag",
+            "skill_shadmag",
+            "skill_tactic",
+            "skill_wpn_axe"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a23_hen2.scr",
+          "identifiers": [
+            "skill_athletic",
+            "skill_critical_hit",
+            "skill_darkmag",
+            "skill_elemmag",
+            "skill_godsmag",
+            "skill_healing",
+            "skill_lghtmag",
+            "skill_magicuse",
+            "skill_natrmag",
+            "skill_shadmag",
+            "skill_tactic",
+            "skill_wpn_axe"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a36(b)_pig2.scr",
+          "identifiers": [
+            "skill_athletic",
+            "skill_critical_hit",
+            "skill_darkmag",
+            "skill_elemmag",
+            "skill_godsmag",
+            "skill_healing",
+            "skill_lghtmag",
+            "skill_magicuse",
+            "skill_natrmag",
+            "skill_shadmag",
+            "skill_tactic",
+            "skill_wpn_axe"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a36_pig1.scr",
+          "identifiers": [
+            "skill_athletic",
+            "skill_critical_hit",
+            "skill_darkmag",
+            "skill_elemmag",
+            "skill_godsmag",
+            "skill_healing",
+            "skill_lghtmag",
+            "skill_magicuse",
+            "skill_natrmag",
+            "skill_shadmag",
+            "skill_tactic",
+            "skill_wpn_axe"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a38_sawhorse1.scr",
+          "identifiers": [
+            "skill_athletic",
+            "skill_critical_hit",
+            "skill_darkmag",
+            "skill_elemmag",
+            "skill_godsmag",
+            "skill_healing",
+            "skill_lghtmag",
+            "skill_magicuse",
+            "skill_natrmag",
+            "skill_shadmag",
+            "skill_tactic",
+            "skill_wpn_axe"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a40(b)_sheep2.scr",
+          "identifiers": [
+            "skill_athletic",
+            "skill_critical_hit",
+            "skill_darkmag",
+            "skill_elemmag",
+            "skill_godsmag",
+            "skill_healing",
+            "skill_lghtmag",
+            "skill_magicuse",
+            "skill_natrmag",
+            "skill_shadmag",
+            "skill_tactic",
+            "skill_wpn_axe"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a40(c)_sheep3.scr",
+          "identifiers": [
+            "skill_athletic",
+            "skill_critical_hit",
+            "skill_darkmag",
+            "skill_elemmag",
+            "skill_godsmag",
+            "skill_healing",
+            "skill_lghtmag",
+            "skill_magicuse",
+            "skill_natrmag",
+            "skill_shadmag",
+            "skill_tactic",
+            "skill_wpn_axe"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a40_sheep1.scr",
+          "identifiers": [
+            "skill_athletic",
+            "skill_critical_hit",
+            "skill_darkmag",
+            "skill_elemmag",
+            "skill_godsmag",
+            "skill_healing",
+            "skill_lghtmag",
+            "skill_magicuse",
+            "skill_natrmag",
+            "skill_shadmag",
+            "skill_tactic",
+            "skill_wpn_axe"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a_rat.scr",
+          "identifiers": [
+            "skill_athletic",
+            "skill_critical_hit",
+            "skill_darkmag",
+            "skill_elemmag",
+            "skill_godsmag",
+            "skill_healing",
+            "skill_lghtmag",
+            "skill_magicuse",
+            "skill_natrmag",
+            "skill_shadmag",
+            "skill_tactic",
+            "skill_wpn_axe"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.m10_violia.scr",
+          "identifiers": [
+            "skill_athletic",
+            "skill_critical_hit",
+            "skill_darkmag",
+            "skill_elemmag",
+            "skill_godsmag",
+            "skill_healing",
+            "skill_lghtmag",
+            "skill_magicuse",
+            "skill_natrmag",
+            "skill_shadmag",
+            "skill_tactic",
+            "skill_wpn_axe"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.m11_wolkodlak.scr",
+          "identifiers": [
+            "skill_athletic",
+            "skill_critical_hit",
+            "skill_darkmag",
+            "skill_elemmag",
+            "skill_godsmag",
+            "skill_healing",
+            "skill_lghtmag",
+            "skill_magicuse",
+            "skill_natrmag",
+            "skill_shadmag",
+            "skill_tactic",
+            "skill_wpn_axe"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.m12_golden bull.scr",
+          "identifiers": [
+            "skill_athletic",
+            "skill_critical_hit",
+            "skill_darkmag",
+            "skill_elemmag",
+            "skill_godsmag",
+            "skill_healing",
+            "skill_lghtmag",
+            "skill_magicuse",
+            "skill_natrmag",
+            "skill_shadmag",
+            "skill_tactic",
+            "skill_wpn_axe"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.m13_guard.scr",
+          "identifiers": [
+            "skill_athletic",
+            "skill_critical_hit",
+            "skill_darkmag",
+            "skill_elemmag",
+            "skill_godsmag",
+            "skill_healing",
+            "skill_lghtmag",
+            "skill_magicuse",
+            "skill_natrmag",
+            "skill_shadmag",
+            "skill_tactic",
+            "skill_wpn_axe"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.m14_ghost_guard.scr",
+          "identifiers": [
+            "skill_athletic",
+            "skill_critical_hit",
+            "skill_darkmag",
+            "skill_elemmag",
+            "skill_godsmag",
+            "skill_healing",
+            "skill_lghtmag",
+            "skill_magicuse",
+            "skill_natrmag",
+            "skill_shadmag",
+            "skill_tactic",
+            "skill_wpn_axe"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.m15_spider.scr",
+          "identifiers": [
+            "skill_athletic",
+            "skill_critical_hit",
+            "skill_darkmag",
+            "skill_elemmag",
+            "skill_godsmag",
+            "skill_healing",
+            "skill_lghtmag",
+            "skill_magicuse",
+            "skill_natrmag",
+            "skill_shadmag",
+            "skill_tactic",
+            "skill_wpn_axe"
+          ]
+        }
+      ]
+    },
+    "magic": {
+      "lexical_file_count": 789,
+      "identifier_anchor_file_count": 785,
+      "match_examples": [
+        {
+          "path": "scripts/magic.scr",
+          "identifiers": [
+            "magic"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a11_cock1.scr",
+          "identifiers": [
+            "magic"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a1_bear1.scr",
+          "identifiers": [
+            "magic"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a20_goose1.scr",
+          "identifiers": [
+            "magic"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a22_hen1.scr",
+          "identifiers": [
+            "magic"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a23(b)_ciplenok.scr",
+          "identifiers": [
+            "magic"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a23_hen2.scr",
+          "identifiers": [
+            "magic"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a36(b)_pig2.scr",
+          "identifiers": [
+            "magic"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a36_pig1.scr",
+          "identifiers": [
+            "magic"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a38_sawhorse1.scr",
+          "identifiers": [
+            "magic"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a40(b)_sheep2.scr",
+          "identifiers": [
+            "magic"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a40(c)_sheep3.scr",
+          "identifiers": [
+            "magic"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a40_sheep1.scr",
+          "identifiers": [
+            "magic"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a_rat.scr",
+          "identifiers": [
+            "magic"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.m10_violia.scr",
+          "identifiers": [
+            "magic"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.m11_wolkodlak.scr",
+          "identifiers": [
+            "magic"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.m12_golden bull.scr",
+          "identifiers": [
+            "magic"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.m13_guard.scr",
+          "identifiers": [
+            "magic"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.m14_ghost_guard.scr",
+          "identifiers": [
+            "magic"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.m15_spider.scr",
+          "identifiers": [
+            "magic"
+          ]
+        }
+      ]
+    },
+    "trade": {
+      "lexical_file_count": 812,
+      "identifier_anchor_file_count": 784,
+      "match_examples": [
+        {
+          "path": "scripts/persons/l0.a11_cock1.scr",
+          "identifiers": [
+            "trade_panel"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a1_bear1.scr",
+          "identifiers": [
+            "trade_panel"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a20_goose1.scr",
+          "identifiers": [
+            "trade_panel"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a22_hen1.scr",
+          "identifiers": [
+            "trade_panel"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a23(b)_ciplenok.scr",
+          "identifiers": [
+            "trade_panel"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a23_hen2.scr",
+          "identifiers": [
+            "trade_panel"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a36(b)_pig2.scr",
+          "identifiers": [
+            "trade_panel"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a36_pig1.scr",
+          "identifiers": [
+            "trade_panel"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a38_sawhorse1.scr",
+          "identifiers": [
+            "trade_panel"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a40(b)_sheep2.scr",
+          "identifiers": [
+            "trade_panel"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a40(c)_sheep3.scr",
+          "identifiers": [
+            "trade_panel"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a40_sheep1.scr",
+          "identifiers": [
+            "trade_panel"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a_rat.scr",
+          "identifiers": [
+            "trade_panel"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.m10_violia.scr",
+          "identifiers": [
+            "trade_panel"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.m11_wolkodlak.scr",
+          "identifiers": [
+            "trade_panel"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.m12_golden bull.scr",
+          "identifiers": [
+            "trade_panel"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.m13_guard.scr",
+          "identifiers": [
+            "trade_panel"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.m14_ghost_guard.scr",
+          "identifiers": [
+            "trade_panel"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.m15_spider.scr",
+          "identifiers": [
+            "trade_panel"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.m16_great_spider.scr",
+          "identifiers": [
+            "trade_panel"
+          ]
+        }
+      ]
+    },
+    "attack": {
+      "lexical_file_count": 626,
+      "identifier_anchor_file_count": 535,
+      "match_examples": [
+        {
+          "path": "scripts/attack_sounds.scr",
+          "identifiers": [
+            "attack",
+            "attack_apply"
+          ]
+        },
+        {
+          "path": "scripts/persons_res/l0.a1_bear1.prs",
+          "identifiers": [
+            "attack_0"
+          ]
+        },
+        {
+          "path": "scripts/persons_res/l0.m10_violia.prs",
+          "identifiers": [
+            "attack_0"
+          ]
+        },
+        {
+          "path": "scripts/persons_res/l0.m11_wolkodlak.prs",
+          "identifiers": [
+            "attack_0"
+          ]
+        },
+        {
+          "path": "scripts/persons_res/l0.m12_golden bull.prs",
+          "identifiers": [
+            "attack_2"
+          ]
+        },
+        {
+          "path": "scripts/persons_res/l0.m13_guard.prs",
+          "identifiers": [
+            "attack_1"
+          ]
+        },
+        {
+          "path": "scripts/persons_res/l0.m14_ghost_guard.prs",
+          "identifiers": [
+            "attack_1"
+          ]
+        },
+        {
+          "path": "scripts/persons_res/l0.m15_spider.prs",
+          "identifiers": [
+            "attack_2"
+          ]
+        },
+        {
+          "path": "scripts/persons_res/l0.m16_great_spider.prs",
+          "identifiers": [
+            "attack_2"
+          ]
+        },
+        {
+          "path": "scripts/persons_res/l0.m17_griffon.prs",
+          "identifiers": [
+            "attack_0"
+          ]
+        },
+        {
+          "path": "scripts/persons_res/l0.m19_alive_big_tree.prs",
+          "identifiers": [
+            "attack_0"
+          ]
+        },
+        {
+          "path": "scripts/persons_res/l0.m20_alive_tree.prs",
+          "identifiers": [
+            "attack_0"
+          ]
+        },
+        {
+          "path": "scripts/persons_res/l0.m21_alive_bush.prs",
+          "identifiers": [
+            "attack_0",
+            "attack_3"
+          ]
+        },
+        {
+          "path": "scripts/persons_res/l0.m22_rare_alive_bush.prs",
+          "identifiers": [
+            "attack_0",
+            "attack_3"
+          ]
+        },
+        {
+          "path": "scripts/persons_res/l0.m25_salamandr.prs",
+          "identifiers": [
+            "attack_0",
+            "attack_1"
+          ]
+        },
+        {
+          "path": "scripts/persons_res/l0.m26_nav_guard.prs",
+          "identifiers": [
+            "attack_1"
+          ]
+        },
+        {
+          "path": "scripts/persons_res/l0.m27_giant_triton.prs",
+          "identifiers": [
+            "attack_0"
+          ]
+        },
+        {
+          "path": "scripts/persons_res/l0.m28_giant_triton_green.prs",
+          "identifiers": [
+            "attack_0"
+          ]
+        },
+        {
+          "path": "scripts/persons_res/l0.m29_ruirri.prs",
+          "identifiers": [
+            "attack_1"
+          ]
+        },
+        {
+          "path": "scripts/persons_res/l0.m2_buka.prs",
+          "identifiers": [
+            "attack_0"
+          ]
+        }
+      ]
+    },
+    "fight": {
+      "lexical_file_count": 28,
+      "identifier_anchor_file_count": 1,
+      "match_examples": [
+        {
+          "path": "scripts/globalmap/actions/go_to_svetlograd.scr",
+          "identifiers": [
+            "fight"
+          ]
+        }
+      ]
+    },
+    "monster": {
+      "lexical_file_count": 5,
+      "identifier_anchor_file_count": 3,
+      "match_examples": [
+        {
+          "path": "scripts/globalmap/actions/go_to_svetlograd.scr",
+          "identifiers": [
+            "monster"
+          ]
+        },
+        {
+          "path": "scripts/globalmap/czdescriptions/cz_5.dsc",
+          "identifiers": [
+            "monster"
+          ]
+        },
+        {
+          "path": "scripts/globalmap/czdescriptions/cz_7.dsc",
+          "identifiers": [
+            "monster"
+          ]
+        }
+      ]
+    },
+    "damage": {
+      "lexical_file_count": 2,
+      "identifier_anchor_file_count": 1,
+      "match_examples": [
+        {
+          "path": "scripts/ui/gpanel_new.scr",
+          "identifiers": [
+            "damage"
+          ]
+        }
+      ]
+    },
+    "weather": {
+      "lexical_file_count": 2,
+      "identifier_anchor_file_count": 1,
+      "match_examples": [
+        {
+          "path": "scripts/weather.scr",
+          "identifiers": [
+            "weather",
+            "weather_rain",
+            "weather_sand",
+            "weather_sandstorm",
+            "weather_snow",
+            "weather_snowstorm",
+            "weather_storm"
+          ]
+        }
+      ]
+    },
+    "door": {
+      "lexical_file_count": 6,
+      "identifier_anchor_file_count": 0,
+      "match_examples": []
+    },
+    "globalmap": {
+      "lexical_file_count": 2,
+      "identifier_anchor_file_count": 2,
+      "match_examples": [
+        {
+          "path": "scripts/globalmap/soundmap/gmsound.dsc",
+          "identifiers": [
+            "globalmap"
+          ]
+        },
+        {
+          "path": "scripts/ui/globalmap.scr",
+          "identifiers": [
+            "globalmap"
+          ]
+        }
+      ]
+    },
+    "inventory": {
+      "lexical_file_count": 19,
+      "identifier_anchor_file_count": 19,
+      "match_examples": [
+        {
+          "path": "scripts/ui/about_menu.scr",
+          "identifiers": [
+            "inventory"
+          ]
+        },
+        {
+          "path": "scripts/ui/create_game_menu.scr",
+          "identifiers": [
+            "inventory"
+          ]
+        },
+        {
+          "path": "scripts/ui/create_player_menu.scr",
+          "identifiers": [
+            "inventory"
+          ]
+        },
+        {
+          "path": "scripts/ui/diary.scr",
+          "identifiers": [
+            "inventory"
+          ]
+        },
+        {
+          "path": "scripts/ui/game_menu.scr",
+          "identifiers": [
+            "inventory"
+          ]
+        },
+        {
+          "path": "scripts/ui/globalmap.scr",
+          "identifiers": [
+            "inventory"
+          ]
+        },
+        {
+          "path": "scripts/ui/gpanel_new.scr",
+          "identifiers": [
+            "inventory"
+          ]
+        },
+        {
+          "path": "scripts/ui/hero_generator.scr",
+          "identifiers": [
+            "inventory"
+          ]
+        },
+        {
+          "path": "scripts/ui/inv_gui.scr",
+          "identifiers": [
+            "inventory"
+          ]
+        },
+        {
+          "path": "scripts/ui/magic_book.scr",
+          "identifiers": [
+            "inventory"
+          ]
+        },
+        {
+          "path": "scripts/ui/main_menu.scr",
+          "identifiers": [
+            "inventory"
+          ]
+        },
+        {
+          "path": "scripts/ui/multiplayer_menu.scr",
+          "identifiers": [
+            "inventory"
+          ]
+        },
+        {
+          "path": "scripts/ui/options_menu.scr",
+          "identifiers": [
+            "inventory"
+          ]
+        },
+        {
+          "path": "scripts/ui/relax.scr",
+          "identifiers": [
+            "inventory"
+          ]
+        },
+        {
+          "path": "scripts/ui/save_load_menu.scr",
+          "identifiers": [
+            "inventory"
+          ]
+        },
+        {
+          "path": "scripts/ui/select_player_menu.scr",
+          "identifiers": [
+            "inventory"
+          ]
+        },
+        {
+          "path": "scripts/ui/skills_gui.scr",
+          "identifiers": [
+            "inventory"
+          ]
+        },
+        {
+          "path": "scripts/ui/stacks_gui.scr",
+          "identifiers": [
+            "inventory"
+          ]
+        },
+        {
+          "path": "scripts/ui/trade.scr",
+          "identifiers": [
+            "inventory"
+          ]
+        }
+      ]
+    },
+    "steal": {
+      "lexical_file_count": 194,
+      "identifier_anchor_file_count": 0,
+      "match_examples": []
+    },
+    "repair": {
+      "lexical_file_count": 783,
+      "identifier_anchor_file_count": 783,
+      "match_examples": [
+        {
+          "path": "scripts/persons/l0.a11_cock1.scr",
+          "identifiers": [
+            "repair"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a1_bear1.scr",
+          "identifiers": [
+            "repair"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a20_goose1.scr",
+          "identifiers": [
+            "repair"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a22_hen1.scr",
+          "identifiers": [
+            "repair"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a23(b)_ciplenok.scr",
+          "identifiers": [
+            "repair"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a23_hen2.scr",
+          "identifiers": [
+            "repair"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a36(b)_pig2.scr",
+          "identifiers": [
+            "repair"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a36_pig1.scr",
+          "identifiers": [
+            "repair"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a38_sawhorse1.scr",
+          "identifiers": [
+            "repair"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a40(b)_sheep2.scr",
+          "identifiers": [
+            "repair"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a40(c)_sheep3.scr",
+          "identifiers": [
+            "repair"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a40_sheep1.scr",
+          "identifiers": [
+            "repair"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.a_rat.scr",
+          "identifiers": [
+            "repair"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.m10_violia.scr",
+          "identifiers": [
+            "repair"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.m11_wolkodlak.scr",
+          "identifiers": [
+            "repair"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.m12_golden bull.scr",
+          "identifiers": [
+            "repair"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.m13_guard.scr",
+          "identifiers": [
+            "repair"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.m14_ghost_guard.scr",
+          "identifiers": [
+            "repair"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.m15_spider.scr",
+          "identifiers": [
+            "repair"
+          ]
+        },
+        {
+          "path": "scripts/persons/l0.m16_great_spider.scr",
+          "identifiers": [
+            "repair"
+          ]
+        }
+      ]
+    },
+    "alchemy": {
+      "lexical_file_count": 1,
+      "identifier_anchor_file_count": 0,
+      "match_examples": []
+    },
+    "smith": {
+      "lexical_file_count": 25,
+      "identifier_anchor_file_count": 3,
+      "match_examples": [
+        {
+          "path": "scripts/dialogs/zlato_czen_1/l53_2.p167_smith_hermit.d167.age.cs",
+          "identifiers": [
+            "smith_hermit",
+            "smith_hermit_povtor"
+          ]
+        },
+        {
+          "path": "scripts/dialogs_special/zlato_vars.scr",
+          "identifiers": [
+            "smith_hermit_povtor"
+          ]
+        },
+        {
+          "path": "scripts/tribes.scr",
+          "identifiers": [
+            "smith_unique"
+          ]
+        }
+      ]
+    },
+    "relax": {
+      "lexical_file_count": 2,
+      "identifier_anchor_file_count": 2,
+      "match_examples": [
+        {
+          "path": "scripts/ui/gpanel_new.scr",
+          "identifiers": [
+            "relax"
+          ]
+        },
+        {
+          "path": "scripts/ui/relax.scr",
+          "identifiers": [
+            "relax",
+            "relax_do"
+          ]
+        }
+      ]
+    }
+  },
+  "authoritative_source_files": [
+    {
+      "path": "scripts/hero.scr",
+      "encoding": "cp1251",
+      "sha256": "a60c8930abf9efbd9363d9883595f4efadcbca8e749d6cf71890391af317e0c5",
+      "reason": "skills and SKILL_* identifiers"
+    },
+    {
+      "path": "scripts/herowear.scr",
+      "encoding": "cp1251",
+      "sha256": "faea000949e132dfcb6f24c6d6245400ae16ff60148c9a9ca023d5d591f6db83",
+      "reason": "weapon/item category declarations"
+    },
+    {
+      "path": "scripts/magic.scr",
+      "encoding": "cp1251",
+      "sha256": "4eca18867ed50be8f01fc0c0c9357d2dc7900cfe48de7c86f6c95e5ae4cfd214",
+      "reason": "magic and spell identifiers"
+    },
+    {
+      "path": "scripts/magic_schools.scr",
+      "encoding": "cp1251",
+      "sha256": "1c4dfcbb1f411fb212e4eb1d9f17e8bcddd38c8501d0976171de817808d798cd",
+      "reason": "magic school declarations"
+    },
+    {
+      "path": "scripts/attack_sounds.scr",
+      "encoding": "cp1251",
+      "sha256": "f1bbaebb14a400dd2bc39fabcdaaa49e287793f08c4341a6ae7a49f272b78054",
+      "reason": "attack_apply and hero_attack identifiers"
+    },
+    {
+      "path": "scripts/weather.scr",
+      "encoding": "cp1251",
+      "sha256": "370eaa97218803d305b85a79086de9c60aac512bb203d6699bd50fb3171f88ac",
+      "reason": "weather runtime resource script"
+    },
+    {
+      "path": "scripts/globalmap/actions/go_to_svetlograd.scr",
+      "encoding": "cp1251",
+      "sha256": "3cd6ede87a057e4bc376bc5e09b910b5297427c5476ea57ac0c4091054244376",
+      "reason": "fight and monster action path"
+    },
+    {
+      "path": "scripts/ui/gpanel_new.scr",
+      "encoding": "cp1251",
+      "sha256": "f10f443a76fb724424808d50e498fd7e479e826a21bd8c97bd689522235a608d",
+      "reason": "crafting and damage-related UI fields"
+    },
+    {
+      "path": "scripts/ui/inv_gui.scr",
+      "encoding": "cp1251",
+      "sha256": "26292b321f93bea2f472d54c76d50c45e2b2ae314c12e88235bda2f010e5af3d",
+      "reason": "inventory drag/drop UI declarations"
+    },
+    {
+      "path": "scripts/ui/trade.scr",
+      "encoding": "cp1251",
+      "sha256": "4c3036f4392f17a2c8147052f75dcf28e50f1a28b7629950fadb25d9b1a5c50a",
+      "reason": "trade drag/drop UI declarations"
+    },
+    {
+      "path": "scripts/inventory/**/*.inv",
+      "encoding": "cp1251",
+      "sha256": "per-file; glob source family",
+      "reason": "inventory data roots"
+    }
+  ],
+  "runtime_exercised": [],
+  "caveat": "Counts are static navigation anchors, not semantic totals or execution proof."
+}

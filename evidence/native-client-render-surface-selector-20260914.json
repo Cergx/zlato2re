@@ -1,0 +1,21 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "selector_0x1203509C": {
+    "guard": "Reads selector object+0x08; zero returns immediately without selecting a surface or acquiring an HDC.",
+    "selection": "After the guard, reads selector object+0x00 at 0x120350B0: nonzero selects manager+0x442C; zero selects manager+0x4434.",
+    "get_dc": "Calls selected surface vtable +0x44 with a local HDC output slot.",
+    "resource": "Calls owner lookup with literal 0x12125560 = debug_info after preparing the text record."
+  },
+  "caller_0x12035EE8": {
+    "chain": "Calls 0x1203509C, then sets owner color 0x00A0FF11 and calls 0x12030584 with text-record coordinates and strings.",
+    "text_helper": "0x12030584 performs SelectObject/TextOutA and is reached from this selector path."
+  },
+  "surface_lifecycle_0x12023B0B": {
+    "condition": "Uses manager+0x47BC as its own backend-selection flag: nonzero selects manager+0x4434; zero selects manager+0x442C.",
+    "get_dc": "Calls selected surface vtable +0x44.",
+    "release": "Releases the acquired DC through the selected surface vtable +0x68.",
+    "draw": "Sets DC text mode/color, iterates text records, and sends each string to the draw API before release."
+  },
+  "conclusion": "The concrete text render surfaces are manager+0x4434 and manager+0x442C, selected by separate caller-specific flags. Both use vtable +0x44 for GetDC and +0x68 for release; manager+0x4438 is not the text surface."
+}

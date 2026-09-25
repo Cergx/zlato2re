@@ -1,0 +1,57 @@
+{
+  "binary": "E:\\Games\\zlato2\\Server.dll",
+  "binary_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+  "image_base": "0x14000000",
+  "vtable": "0x1408E4A8",
+  "target_rva": "0x8e4a8",
+  "target": {
+    "section": ".data1",
+    "file_offset": "0x824a8",
+    "bytes": "40ec011458e70114a47a011448860114508301143c8e0114c4ed011460d30114",
+    "slot_plus_0x10": "0x14018350"
+  },
+  "sections": [
+    {
+      "name": ".text",
+      "va": "0x1000",
+      "virtual_size": "0x739b6",
+      "raw_size": "0x74000",
+      "raw_ptr": "0x1000"
+    },
+    {
+      "name": ".text1",
+      "va": "0x75000",
+      "virtual_size": "0x112c",
+      "raw_size": "0x2000",
+      "raw_ptr": "0x75000"
+    },
+    {
+      "name": ".rdata",
+      "va": "0x77000",
+      "virtual_size": "0x10ca",
+      "raw_size": "0x2000",
+      "raw_ptr": "0x77000"
+    },
+    {
+      "name": ".data",
+      "va": "0x79000",
+      "virtual_size": "0x1239c",
+      "raw_size": "0x7000",
+      "raw_ptr": "0x79000"
+    },
+    {
+      "name": ".data1",
+      "va": "0x8c000",
+      "virtual_size": "0x893c",
+      "raw_size": "0x9000",
+      "raw_ptr": "0x80000"
+    },
+    {
+      "name": ".reloc",
+      "va": "0x95000",
+      "virtual_size": "0x6e8c",
+      "raw_size": "0x7000",
+      "raw_ptr": "0x89000"
+    }
+  ]
+}

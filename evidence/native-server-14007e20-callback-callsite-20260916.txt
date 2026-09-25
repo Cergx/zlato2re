@@ -1,0 +1,36 @@
+
+E:/Games/zlato2/Server.dll:	file format coff-i386
+
+Disassembly of section .text:
+
+14001000 <.text>:
+14007e20: 57                           	pushl	%edi
+14007e21: 56                           	pushl	%esi
+14007e22: 53                           	pushl	%ebx
+14007e23: 8b d9                        	movl	%ecx, %ebx
+14007e25: 8b 7c 24 10                  	movl	0x10(%esp), %edi
+14007e29: 57                           	pushl	%edi
+14007e2a: 8b 03                        	movl	(%ebx), %eax
+14007e2c: 8b cb                        	movl	%ebx, %ecx
+14007e2e: ff 50 04                     	calll	*0x4(%eax)
+14007e31: 85 c0                        	testl	%eax, %eax
+14007e33: 74 27                        	je	0x14007e5c <.text+0x6e5c>
+14007e35: 89 7b 14                     	movl	%edi, 0x14(%ebx)
+14007e38: 8d 7b 50                     	leal	0x50(%ebx), %edi
+14007e3b: 8b f0                        	movl	%eax, %esi
+14007e3d: b9 47 00 00 00               	movl	$0x47, %ecx
+14007e42: f3 a5                        	rep		movsl	(%esi), %es:(%edi)
+14007e44: 8b 03                        	movl	(%ebx), %eax
+14007e46: 8b cb                        	movl	%ebx, %ecx
+14007e48: ff 50 0c                     	calll	*0xc(%eax)
+14007e4b: 8b 13                        	movl	(%ebx), %edx
+14007e4d: 8d 43 40                     	leal	0x40(%ebx), %eax
+14007e50: 50                           	pushl	%eax
+14007e51: 8b cb                        	movl	%ebx, %ecx
+14007e53: ff 52 10                     	calll	*0x10(%edx)
+14007e56: 5b                           	popl	%ebx
+14007e57: 5e                           	popl	%esi
+14007e58: 5f                           	popl	%edi
+14007e59: c2 04 00                     	retl	$0x4
+14007e5c: 83 c3 50                     	addl	$0x50, %ebx
+14007e5f: 33 c0                        	xorl	%eax, %eax

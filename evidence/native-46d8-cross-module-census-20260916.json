@@ -1,0 +1,27 @@
+{
+  "artifact": "native-46d8-cross-module-census",
+  "date": "2026-09-16",
+  "slots": ["0x0046D82C", "0x0046D84C"],
+  "modules": {
+    "GoldenLand.exe": {"path": "E:/Games/zlato2/GoldenLand.exe", "sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff", "size": 372736, "refs_46d82c": 1, "refs_46d84c": 1},
+    "Client.dll": {"path": "E:/Games/zlato2/Client.dll", "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16", "size": 1331200, "refs_46d82c": 0, "refs_46d84c": 0},
+    "Server.dll": {"path": "E:/Games/zlato2/Server.dll", "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837", "size": 589824, "refs_46d82c": 0, "refs_46d84c": 0},
+    "dare.dll": {"path": "E:/Games/zlato2/dare.dll", "sha256": "5060b2a671619744e09b3b1fea9354be023a89d8759f5083df3bdaa20d2d9a31", "size": 208896, "refs_46d82c": 0, "refs_46d84c": 0},
+    "protect.dll": {"path": "E:/Games/zlato2/protect.dll", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "size": 0, "refs_46d82c": 0, "refs_46d84c": 0}
+  },
+  "validator": "evidence/native-46d8-cross-module-census-20260916-validator.py",
+  "validator_sha256": "e9f34a4341382f54650775bee4c9e4607729503779491a26287645d80bd673ab",
+  "PROVEN": [
+    "Across the present immutable module set, only GoldenLand.exe contains literal references to either callback slot; Client.dll, Server.dll, dare.dll, and the zero-byte protect.dll contain none.",
+    "No external-module literal writer/reference was recovered for 0x0046D82C or 0x0046D84C."
+  ],
+  "INFERRED": [
+    "Callback registration likely uses computed addresses, exported host callbacks, or runtime process memory mutation rather than embedding these absolute slot addresses in the external modules."
+  ],
+  "OPEN": [
+    "Runtime writer and concrete callback values remain unresolved.",
+    "Modules not present in the scanned directory, including version.dll, were not part of this census."
+  ],
+  "CONTRADICTED": [],
+  "result": "46d8_no_external_module_literal_writer_found_runtime_boundary_remains"
+}

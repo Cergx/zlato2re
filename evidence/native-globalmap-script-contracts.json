@@ -1,0 +1,518 @@
+{
+  "schema": "zlato2re.native-globalmap-scripts.v1",
+  "pictures": [
+    {
+      "location": "L73_A",
+      "position": [
+        1080,
+        326
+      ],
+      "asset": "1080_326",
+      "comment": "ассасины"
+    },
+    {
+      "location": "L75",
+      "position": [
+        1151,
+        772
+      ],
+      "asset": "1151_772",
+      "comment": "солнечная долина"
+    },
+    {
+      "location": "L33_1",
+      "position": [
+        1170,
+        413
+      ],
+      "asset": "1170_413",
+      "comment": "ставка посла"
+    },
+    {
+      "location": "L18_1",
+      "position": [
+        121,
+        485
+      ],
+      "asset": "121_485",
+      "comment": "замок казимира"
+    },
+    {
+      "location": "L41",
+      "position": [
+        124,
+        808
+      ],
+      "asset": "124_808",
+      "comment": "грифоны"
+    },
+    {
+      "location": "L31_2",
+      "position": [
+        1298,
+        670
+      ],
+      "asset": "1298_670",
+      "comment": "повстанцы"
+    },
+    {
+      "location": "L32",
+      "position": [
+        1303,
+        82
+      ],
+      "asset": "1303_82",
+      "comment": "гора эльма"
+    },
+    {
+      "location": "L35",
+      "position": [
+        1333,
+        933
+      ],
+      "asset": "1333_933",
+      "comment": "черный алтарь"
+    },
+    {
+      "location": "L91",
+      "position": [
+        1391,
+        454
+      ],
+      "asset": "1391_454",
+      "comment": "рыбка отшельник"
+    },
+    {
+      "location": "L97",
+      "position": [
+        159,
+        730
+      ],
+      "asset": "159_730",
+      "comment": "охота гентрангера"
+    },
+    {
+      "location": "L77",
+      "position": [
+        177,
+        1049
+      ],
+      "asset": "117_1049",
+      "comment": "нападение пиратов"
+    },
+    {
+      "location": "L85",
+      "position": [
+        204,
+        944
+      ],
+      "asset": "204_944",
+      "comment": "плен лекаря"
+    },
+    {
+      "location": "L15",
+      "position": [
+        213,
+        286
+      ],
+      "asset": "213_286",
+      "comment": "пленный плотник"
+    },
+    {
+      "location": "L27",
+      "position": [
+        240,
+        532
+      ],
+      "asset": "240_532",
+      "comment": "амулет гипноза"
+    },
+    {
+      "location": "L26",
+      "position": [
+        266,
+        396
+      ],
+      "asset": "266_396",
+      "comment": "звенящий родник"
+    },
+    {
+      "location": "L56",
+      "position": [
+        300,
+        26
+      ],
+      "asset": "300_26",
+      "comment": "колдун-монстр свитка"
+    },
+    {
+      "location": "L16",
+      "position": [
+        342,
+        202
+      ],
+      "asset": "342_202",
+      "comment": "тюрьма на колесах"
+    },
+    {
+      "location": "L40_2",
+      "position": [
+        366,
+        778
+      ],
+      "asset": "366_778",
+      "comment": "пещера колдуна"
+    },
+    {
+      "location": "L48",
+      "position": [
+        381,
+        141
+      ],
+      "asset": "381_141",
+      "comment": "покупатель шкатулки"
+    },
+    {
+      "location": "L24",
+      "position": [
+        418,
+        412
+      ],
+      "asset": "418_412",
+      "comment": "дивная роща с медведями"
+    },
+    {
+      "location": "L22",
+      "position": [
+        418,
+        606
+      ],
+      "asset": "418_606",
+      "comment": "велеградский пруд"
+    },
+    {
+      "location": "L49",
+      "position": [
+        435,
+        487
+      ],
+      "asset": "435_487",
+      "comment": "стоянка спеха"
+    },
+    {
+      "location": "L94",
+      "position": [
+        439,
+        336
+      ],
+      "asset": "439_336",
+      "comment": "друг врача"
+    },
+    {
+      "location": "L54",
+      "position": [
+        536,
+        498
+      ],
+      "asset": "536_498",
+      "comment": "багровая роща"
+    },
+    {
+      "location": "L64",
+      "position": [
+        580,
+        113
+      ],
+      "asset": "580_113",
+      "comment": "заклинание вызова духов"
+    },
+    {
+      "location": "L23",
+      "position": [
+        585,
+        225
+      ],
+      "asset": "585_225",
+      "comment": "ивлис"
+    },
+    {
+      "location": "L99_1",
+      "position": [
+        587,
+        716
+      ],
+      "asset": "587_716",
+      "comment": "ложный вход в маривю"
+    },
+    {
+      "location": "L52_1",
+      "position": [
+        628,
+        50
+      ],
+      "asset": "628_50",
+      "comment": "жилище навий"
+    },
+    {
+      "location": "L83",
+      "position": [
+        638,
+        997
+      ],
+      "asset": "638_997",
+      "comment": "болото со мхом"
+    },
+    {
+      "location": "L96",
+      "position": [
+        743,
+        117
+      ],
+      "asset": "743_117",
+      "comment": "истиный храм"
+    },
+    {
+      "location": "L66",
+      "position": [
+        772,
+        566
+      ],
+      "asset": "772_566",
+      "comment": "шелковая мануфактура"
+    },
+    {
+      "location": "L25_1",
+      "position": [
+        796,
+        297
+      ],
+      "asset": "796_297",
+      "comment": "вход в рудник"
+    },
+    {
+      "location": "L43_1",
+      "position": [
+        797,
+        730
+      ],
+      "asset": "797_730",
+      "comment": "пещера с амулетом"
+    },
+    {
+      "location": "L53",
+      "position": [
+        96,
+        321
+      ],
+      "asset": "96_321",
+      "comment": "жилище кузнеца"
+    },
+    {
+      "location": "L78",
+      "position": [
+        990,
+        669
+      ],
+      "asset": "990_669",
+      "comment": "тайный склад"
+    },
+    {
+      "location": "L21_1",
+      "position": [
+        832,
+        525
+      ],
+      "asset": "832_525",
+      "comment": "вход в марвию"
+    },
+    {
+      "location": "L29_1",
+      "position": [
+        913,
+        531
+      ],
+      "asset": "913_531",
+      "comment": "вход в здатогорье"
+    }
+  ],
+  "region_names": [
+    {
+      "position": [
+        54,
+        320
+      ],
+      "string_id": 253,
+      "comment": "Светлоградский лес"
+    },
+    {
+      "position": [
+        288,
+        104
+      ],
+      "string_id": 254,
+      "comment": "Северные земли"
+    },
+    {
+      "position": [
+        542,
+        120
+      ],
+      "string_id": 255,
+      "comment": "Мертвые поля"
+    },
+    {
+      "position": [
+        245,
+        375
+      ],
+      "string_id": 256,
+      "comment": "Центральная равнина"
+    },
+    {
+      "position": [
+        179,
+        490
+      ],
+      "string_id": 257,
+      "comment": "Молчаливый лес"
+    },
+    {
+      "position": [
+        530,
+        455
+      ],
+      "string_id": 258,
+      "comment": "Охотничьи рощи"
+    },
+    {
+      "position": [
+        741,
+        500
+      ],
+      "string_id": 259,
+      "comment": "Пустошь"
+    },
+    {
+      "position": [
+        538,
+        647
+      ],
+      "string_id": 260,
+      "comment": "Южный лес"
+    },
+    {
+      "position": [
+        995,
+        615
+      ],
+      "string_id": 261,
+      "comment": "Восточные джунгли"
+    },
+    {
+      "position": [
+        1058,
+        330
+      ],
+      "string_id": 262,
+      "comment": "Дикие холмы"
+    },
+    {
+      "position": [
+        1253,
+        214
+      ],
+      "string_id": 263,
+      "comment": "Северные джунгли"
+    },
+    {
+      "position": [
+        1168,
+        507
+      ],
+      "string_id": 264,
+      "comment": "Старая Марвия"
+    },
+    {
+      "position": [
+        1282,
+        770
+      ],
+      "string_id": 265,
+      "comment": "Жестокие пески"
+    },
+    {
+      "position": [
+        1268,
+        932
+      ],
+      "string_id": 266,
+      "comment": "Огнедышащая пустыня"
+    },
+    {
+      "position": [
+        1084,
+        744
+      ],
+      "string_id": 267,
+      "comment": "Хищные джунгли"
+    },
+    {
+      "position": [
+        769,
+        817
+      ],
+      "string_id": 268,
+      "comment": "Лес огненной буки"
+    },
+    {
+      "position": [
+        809,
+        915
+      ],
+      "string_id": 269,
+      "comment": "Топкие болота"
+    },
+    {
+      "position": [
+        500,
+        925
+      ],
+      "string_id": 270,
+      "comment": "Восточный Турберн"
+    },
+    {
+      "position": [
+        188,
+        809
+      ],
+      "string_id": 271,
+      "comment": "Холмы грифонов"
+    },
+    {
+      "position": [
+        319,
+        1018
+      ],
+      "string_id": 272,
+      "comment": "Мерзлые земли"
+    },
+    {
+      "position": [
+        148,
+        955
+      ],
+      "string_id": 273,
+      "comment": "Западный Турберн"
+    }
+  ],
+  "actions": {
+    "go_to_svetlograd": [
+      "goto coordinates 100 120",
+      "fight selected \"l_name_2\"",
+      "monster 5 \"buka\"",
+      "monster 2 \"baga\"",
+      "goto location \"loc2\""
+    ]
+  },
+  "runtime_status": "static contract; runtime global-map traversal blocked by Windows LockApp"
+}

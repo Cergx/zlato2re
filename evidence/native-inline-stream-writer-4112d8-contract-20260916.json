@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded inline stream initializer inspection",
+  "provenance":["evidence/native-inline-stream-writer-4112f7-20260916.txt","evidence/native-inline-stream-fields-2120-census-20260916.json","evidence/native-helper-412e90-level-stream-contract-20260916.json"],
+  "classification":{
+    "PROVEN":["Routine 0x004112D8 receives object ECX and initializes its vtable/object header: [ECX]=0x004813C8 and [ECX+0x211C]=1, [ECX+0x211D]=0.","It initializes inline stream fields at object offsets +0x2120=0x2000, +0x2124=0, +0x2128=0.","Offsets +0x2120/+0x2124/+0x2128 equal inline stream subobject +0x11C plus reader fields +0x2004/+0x2008/+0x200C.","The same routine initializes additional repeated stream-like blocks at +0x43B0 and +0x63C0 with capacity 0x2000 and zero limit/cursor."],
+    "INFERRED":["0x004112D8 is the concrete constructor/reset path for the object layout used by the level-loader inline stream.","The stream backing storage begins at the inline subobject base object+0x11C, while capacity/limit/cursor are object+0x2120/+0x2124/+0x2128."],
+    "OPEN":["Whether 0x004112D8 initializes the exact ESI object at 0x004103E4 or a sibling object with the same layout.","Where stream bytes are copied into object+0x11C after initialization."],
+    "CONTRADICTED":["The hypothesis that +0x2120/+0x2124/+0x2128 are only parser-local fields with no object initializer."]
+  },
+  "decision":"Promote 0x004112D8 as the highest-priority concrete inline stream initializer candidate; map its caller/receiver to ESI before 0x004103E4 next.",
+  "next_preferred_step":"Find the boundary-aware caller of 0x004112D8 and determine whether its ECX receiver is the level-loader object consumed at 0x004103E4."
+}

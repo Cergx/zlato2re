@@ -1,0 +1,45 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded allocator token parser recovery and malformed-input contract",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:1959-1979",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:66557-66603",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:66638-66757",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73214-73224",
+    "evidence/native-parser-allocator-mode-branch-map-20260916.json"
+  ],
+  "callsite_census":{
+    "method":"full-file literal scan of native-parser-dispatcher-full-disassembly-20260916.txt",
+    "coverage":"83335 disassembly lines, including the region beyond the first 4 MB",
+    "matches":["0x004023A9","0x0043681D function entry","0x0043AE84"],
+    "result":"Exactly two direct callsites of the wrapper were found: 0x004023A9 and 0x0043AE84."
+  },
+  "classification":{
+    "PROVEN":[
+      "0x0043681D is a wrapper into numeric conversion body 0x00436834; the allocator selector at 0x0043AE80-0x0043AE84 passes token pointer, null end-pointer output, base 10, and zero flags.",
+      "A separate direct callsite at 0x004023A4-0x004023A9 passes input pointer, null end-pointer output, base 0x10, and stores the returned value as area state at receiver +0x8C; this is not allocator-mode selection.",
+      "The conversion body handles an optional leading '-' or '+', skips recognized leading character classes, and supports base selection including decimal and hexadecimal-prefix handling.",
+      "With base 10 at the allocator selector callsite, a token beginning with decimal digits is accumulated as a base-10 unsigned value; parsing stops at the first character not accepted by the active character-class table.",
+      "If the base is invalid (negative, 1, or greater than 0x24), the body returns zero and writes the original token pointer to the end-pointer output when that output is non-null.",
+      "After a valid parse, a non-null end-pointer output receives the first unconsumed character address; the allocator selector passes null, so it discards that diagnostic pointer.",
+      "The allocator selector accepts the returned numeric value only when it equals 1, 2, or 3; all other values enter fallback mode derivation.",
+      "The token source is the substring after the module-path/environment match, truncated at NUL or semicolon before the allocator call. Therefore the normal selector path parses one semicolon-bounded decimal token.",
+      "A token with no accepted digit contributes zero and follows the same selector fallback as any result outside 1/2/3."
+    ],
+    "INFERRED":[
+      "The semicolon-bounded selector value is a decimal allocator mode token in the normal path.",
+      "Hex parsing support belongs to the shared numeric conversion body but is used by the separate area-state callsite, not by the allocator selector because that caller supplies base 10.",
+      "The zero result for malformed or empty selector text is intentionally handled by the PE-header linker-version fallback rather than reported as a hard initialization error."
+    ],
+    "OPEN":[
+      "Exact overflow behavior for values exceeding the parser's representable range; the body contains range checks and sets an error code, but the allocator selector never consumes that error state.",
+      "Whether native configuration data supplies a valid selector token 1, 2, or 3 at runtime."
+    ],
+    "CONTRADICTED":[
+      "The hypothesis that the selector token path only compares literal strings and never performs numeric conversion.",
+      "The hypothesis that malformed selector text can directly publish an arbitrary allocator mode.",
+      "The overgeneralization that every 0x43681D callsite is an allocator-mode parser."
+    ]
+  },
+  "decision":"The shared numeric wrapper is separated from its callers: the allocator path is base-10 and gates 1/2/3, while 0x4023A9 is an independent base-16 area-state conversion. Malformed-input, invalid-base, and end-pointer paths are statically proven; only overflow details and runtime configuration remain open."
+}

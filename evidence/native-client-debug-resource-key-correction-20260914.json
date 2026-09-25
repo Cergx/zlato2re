@@ -1,0 +1,18 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "method": "PE section-aware raw extraction: .data1 VA 0x12122000, raw 0x107000",
+  "keys": {
+    "0x12125560": {
+      "raw_offset": "0x10A560",
+      "value": "debug_info\\0"
+    },
+    "0x1212255C": {
+      "raw_offset": "0x10755C",
+      "value": "console_lines\\0"
+    }
+  },
+  "xref_result": "No direct code operand for 0x1212255C was found in the Client.dll disassembly search. The previously analyzed 0x120CC272 and 0x120350FE operands are 0x12125560 and therefore request debug_info.",
+  "record_semantics": "The 0x120CC2D6..0x120CC365 loop is a debug_info record renderer. Its arg2 is fixed X from record+0x04; its arg3 is cumulative Y/offset from record+0x08 plus the helper return.",
+  "font_boundary": "The debug_info lookup result and CreateFontA wrapper remain structurally compatible but not pointer-equal by static proof."
+}

@@ -1,0 +1,30 @@
+{
+  "identity": {
+    "pid": 9336,
+    "hwnd": "0x0807CE"
+  },
+  "instruction": "0x0040ADD5",
+  "registers": {
+    "eax_this": "0x0E29D9A4",
+    "ebp_vtable": "0x6DF9E050",
+    "edx_buffer": "0x03C3B818",
+    "ecx": "0x03C3A908"
+  },
+  "setup": [
+    "push EDX buffer",
+    "push 0x10 cbData",
+    "push EAX device this",
+    "call [EBP+0x24]"
+  ],
+  "vtable": {
+    "device_vtable": "0x6DF9E050",
+    "slot_0x24": "0x10031410",
+    "slot_0x28": "0x10033980",
+    "module": "SysWOW64 dinput.dll range 0x10000000"
+  },
+  "abi": "IDirectInputDevice::GetDeviceState(this, 0x10, buffer)",
+  "buffer_before": "00 00 00 00 00 00 00 00 00 00 00 00 80 00 00 00",
+  "buffer_after": "00 00 00 00 00 00 00 00 00 00 00 00 80 00 00 00",
+  "status": "corrected after reconciling EDX decimal 63158296 = 0x03C3B818; prior 0x03C3A918 address and bytes were invalid",
+  "interpretation": "runtime poller definitely calls DirectInput device vtable slot +0x24/GetDeviceState with 16-byte state buffer; this idle frame produced no buffer delta; decoding and field-to-F58/F5C/F60 mapping remain OPEN"
+}

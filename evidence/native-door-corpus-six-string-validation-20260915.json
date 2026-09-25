@@ -1,0 +1,19 @@
+{
+  "date": "20260915",
+  "scope": "all shipped LVL files",
+  "facts": [
+    "Independent stdlib parsing scanned 175 LVL files and found exactly 175 BLK_DOOR blocks, 226 records, zero malformed records, and zero leftover bytes after six length-prefixed strings per record.",
+    "Record-count distribution across blocks is {0:97, 1:31, 2:12, 3:15, 4:4, 5:7, 6:1, 7:3, 8:2, 9:2, 14:1}.",
+    "The six-string layout is stable across the complete corpus and matches the native parser's six 0x108-byte slots: source offsets +0x000, +0x108, +0x210, +0x318, +0x420, +0x528. Serialized read order is slot 0, slot +0x210, slot +0x108, slot +0x318, slot +0x420, slot +0x528.",
+    "Existing corpus cross-checks establish: all 226 sixth-string staticName values resolve to same-level SDSC names; 450 of 452 open/close references resolve to same-level TDSC names; the two exceptions are explicit __NOT_DEFINED__ sentinels in l9_2_1.lvl.",
+    "All 226 cellGroup references and all 226 parameter-1 mask-toggle references resolve to same-level BLK_CGRP names except the same explicit __NOT_DEFINED__ sentinel cases. There are 91 distinct non-empty parameter-1 group names.",
+    "SEF is a separate namespace. In the l10_1 comparison, SEF doors.cells_name are door1..door4 while BLK_DOOR uses LVL cellGroup names such as cellgrp_into_top_house and parameter-1 default. No direct BLK_DOOR-to-SEF name mapping is inferred.",
+    "The generic byte-presence check against sibling SEF payloads is not treated as semantic evidence because some level stems have single/multiplayer variants and binary text can contain unrelated repeated strings. Semantic matching remains the established same-level SDSC/TDSC/CGRP validation above."
+  ],
+  "verification": {
+    "asset_root": "G:/goldenLand2/app/public/assets/levels/lvl/*.lvl",
+    "parser": "Python stdlib struct and bounded length checks",
+    "status": "static corpus verified"
+  },
+  "next_pivot": "Use the proven native method table entry 0x484A2C -> 0x427ED4 for door record identity; do not classify generic 0x428900 callers as door consumers. The remaining BLK_DOOR-to-Client handoff requires runtime tracing at the opaque Client registration edge."
+}

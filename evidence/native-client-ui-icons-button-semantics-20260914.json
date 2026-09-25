@@ -1,0 +1,26 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "script_loader": {
+    "address": "0x1203F95C",
+    "path_consumer": "Receives the icons_button script path from 0x1209BEF0, clears/initializes internal resource lists at object+0xBC and +0xC4, then parses the script through 0x120046F8.",
+    "result": "Returns a parsed resource/object handle consumed by the caller's internal setup loop; the loop count is 0x0B (11) and is not evidence of 11 script button objects."
+  },
+  "button_entry_builder": {
+    "address": "0x12021750",
+    "source": "Uses object+0x08 dimensions, including subobject+0xB8 and +0xB4, and a caller-provided size parameter.",
+    "layout": {
+      "object+0x1C": "computed number of entries/columns, clamped by source dimension",
+      "object+0x20": "initial dimension/step input",
+      "object+0x24": "same initial dimension/step input",
+      "entry_stride": "0x10 bytes at object+0x28",
+      "entry+0x00": "zero-initialized",
+      "entry+0x04": "cumulative offset, starting at zero",
+      "entry+0x08": "source dimension from subobject+0xB4",
+      "entry+0x0C": "next cumulative offset after adding the step"
+    },
+    "backend": "Calls 0x12015C04 with magenta color 0x00FF00FF, then constructs the entry grid and invokes 0x120218B4 for the final object update.",
+    "failure": "Returns -1 for backend failure or invalid dimensions; returns 1 when computed count exceeds 0x80."
+  },
+  "conclusion": "icons_button.scr is parsed at startup and feeds an internal bounded button/resource-slot setup. Independent asset inventory reports 3 GUI_SIMPLE_BUTTON records; the native 0x0B count is therefore treated as internal slots/states, not script-object count. Exact button names/states require parsing the script payload itself."
+}

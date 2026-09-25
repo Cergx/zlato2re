@@ -1,0 +1,31 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded module-path pattern helper recovery",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67874-67939",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73169-73195",
+    "evidence/native-parser-allocator-mode-branch-map-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x004375D0 is a NUL-terminated strstr-like search over two pointer arguments, not a bounded-length comparator.",
+      "At selector callsite 0x0043AE44..0x0043AE52, push order gives arg1=environment buffer (haystack) and arg2=uppercased module path (needle).",
+      "An empty needle returns the haystack; a missing needle returns zero; a found needle returns the start of the matching candidate in the haystack.",
+      "The one-byte needle path enters the internal fast-search point 0x00437366; 0x00437366 is not a separate token parser.",
+      "The zero/nonzero result controls fallback versus semicolon-token parsing in the selector."
+    ],
+    "INFERRED":[
+      "The selector tests whether the module-path string occurs inside the environment-derived heap-selection string.",
+      "The helper is CRT-style substring search used to gate subsequent allocator mode parsing."
+    ],
+    "OPEN":[
+      "Exact downstream meaning of the found haystack pointer.",
+      "How semicolon token parsing maps to modes 1/2/3."
+    ],
+    "CONTRADICTED":[
+      "The previous bounded-pattern and argument-orientation classifications.",
+      "The hypothesis that 0x004375D0 directly compares two complete strings for equality."
+    ]
+  },
+  "decision":"Promote 0x004375D0 to a NUL-terminated strstr-like helper with proven selector orientation; keep only downstream token semantics open."
+}

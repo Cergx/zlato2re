@@ -1,0 +1,37 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded caller census for 0x0043679C and 0x0043615C",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:1551-1585",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:1467-1482",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:1536-1548",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:1867-1882",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:17251-17255",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:35818-35829",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:55890-55895",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:78148-78161"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x0043679C has one direct caller in the saved disassembly: 0x00401FC3, reached only when object field +0x518 is zero; the caller then invokes 0x004365F1 and sets object field +0x04 to one.",
+      "0x0043615C has seven direct callers: 0x00401E9F, 0x00401F6A, 0x004022D8, 0x0040E27F, 0x0041D591, 0x0042E059, and 0x0043E33A.",
+      "0x00401E9F calls 0x0043615C before clearing object fields +0x518 and +0x51C; 0x00401F6A calls it before zeroing the stream pair fields at +0x00 and +0x0C.",
+      "0x004022D8 and 0x0040E27F call 0x0043615C while releasing stored pointers/array entries; 0x0041D591 calls it after a helper-created temporary object; 0x0042E059 calls it on a branch before setting a local success byte; 0x0043E33A calls it while scanning descriptor entries whose flags match 0x83."
+    ],
+    "INFERRED":[
+      "0x0043615C is a broad stream/object finalizer used by multiple teardown and descriptor-cleanup paths, whereas 0x0043679C is a narrow reset/reinitialize path tied to the +0x518 condition.",
+      "The +0x518==0 branch at 0x00401FC1 is an object reset choice, not evidence that 0x0043679C is the universal stream close routine."
+    ],
+    "OPEN":[
+      "Exact ABI and return semantics of 0x0043615C across its seven callers.",
+      "Whether 0x0043E33A is CRT descriptor shutdown or a higher-level cleanup loop.",
+      "Whether any indirect callers of either helper exist outside the direct call census."
+    ],
+    "CONTRADICTED":[
+      "The hypothesis that 0x0043679C is the common finalizer for all stream objects.",
+      "The hypothesis that every 0x0043615C call is part of the same object-reset path."
+    ]
+  },
+  "decision":"Keep 0x0043679C classified as conditional object reset and 0x0043615C as the shared finalizer candidate; caller contexts are materially heterogeneous.",
+  "next_preferred_step":"Bounded decode of 0x0043615C itself, focusing on its return value and the flag/descriptor cleanup it performs before all callers."
+}

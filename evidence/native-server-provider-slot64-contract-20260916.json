@@ -1,0 +1,52 @@
+{
+  "date": "20260916",
+  "step": "bounded Server.dll provider slot +0x64 recovery",
+  "provenance": [
+    "evidence/native-server-primary-disassembly-1405cbf0-20260916.json",
+    "evidence/native-server-primary-disassembly-1405cbf0-20260916.txt",
+    "evidence/native-server-slot64-target-1402ded8-reachable-20260916.txt",
+    "evidence/native-parser-opcode-case-415f09-20260916.json"
+  ],
+  "input": {
+    "path": "G:/goldenLand2/game/Server.dll",
+    "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+    "size": 589824,
+    "image_base": "0x14000000"
+  },
+  "scope": "Bounded target artifact covers target instructions from 0x1402DED8 through 0x1402EE5E, ending before the neighboring function prologue at 0x1402EE5F. It includes the observed target branches at 0x1402E8D8, 0x1402E8F6, 0x1402EBDF, and 0x1402EE3C. No bytes after 0x1402EE5E are used as slot-target evidence.",
+  "classification": {
+    "PROVEN": [
+      "The current G: Server.dll hash matches the recorded inventory hash exactly.",
+      "GetServerAPI 0x1405CBF0 allocates provider size 0x6060 through 0x140057CC, initializes it with constructor 0x1405CD78, and stores the provider pointer into output table +0x10 at 0x1405CD1E.",
+      "Constructor 0x1405CD78 writes provider vptr 0x14092EA0 at 0x1405CDA4.",
+      "PE VA 0x14092F04 maps to RVA 0x92F04, section .data1, raw offset 0x86F04; the exact little-endian DWORD there is 0x1402DED8.",
+      "The target VA 0x1402DED8 maps to RVA 0x2DED8 in executable section .text.",
+      "At GoldenLand 0x00415F6E the first push is the local payload pointer, and at 0x00415F6F the second push is the setup-derived EBP/index value; after the callee prologue this gives [EBP+0x08]=setup-derived index and [EBP+0x0C]=payload-record pointer.",
+      "Target 0x1402DED8 dereferences the payload-record argument from [EBP+0x0C] at 0x1402E06A; payload[0] is then compared against literal values 0, 1, 2, 3, 4, and 5 to select distinct branches.",
+      "The common bitmap/eligibility gates precede payload[0] dispatch and have early rejection paths: the gate at 0x1402DF28..0x1402DF68 can return directly at 0x1402DF7B, and another rejection path reaches 0x1402E023; these paths do not pass through 0x1402E6F4.",
+      "The bounded payload[0] == 3 path begins at 0x1402E09B and its visible state-processing path performs the +0xB4 updates at 0x1402E289 or 0x1402E295, writes the computed EAX to object field +0xB0 at 0x1402E2A9, and reaches cleanup through 0x1402E2D2; these writes occur after the branch-local checks, while the separate +0xB0 sequence at 0x1402E8AA/0x1402E8B3 is not attributed to this type-3 path.",
+      "The loop 0x1402E483 -> 0x1402E72B -> 0x1402E88F is reached from 0x1402E2D7 after the payload[0] == 4 comparison, not from type 3. It reaches state writes only when the comparison at 0x1402E873 succeeds: 0x1402E8AA writes a derived value to +0xB0 of one object, 0x1402E8B3 adds a derived value to +0xB0 of another, and 0x1402E8C6 conditionally calls 0x1404DD6C when the first resulting +0xB0 becomes zero. Earlier checks can join cleanup without these writes.",
+      "The bounded payload[0] == 0 path contains the indexed operation sequence ending in bitmap OR at 0x1402EBBF, writing one bit into the object-relative bitmap region at +0x10E6; it then joins cleanup at 0x1402E6F4.",
+      "The bounded payload[0] == 1 and payload[0] == 2 paths each contain branch-local calls and indexed object processing before joining the common cleanup; their semantic effects are not named here.",
+      "The bounded type-5 path has a proven object-field write: 0x1402EE4A writes zero to +0x228, then calls 0x140173EC and joins cleanup at 0x1402E6F4.",
+      "A bounded +0xB0 write also occurs at 0x1402E6CE in a later indexed sequence; its payload[0] branch attribution remains open.",
+      "The bounded target artifact reaches common cleanup at 0x1402E6F4 followed by retl $0x8 at 0x1402E700 on the covered path."
+    ],
+    "INFERRED": [
+      "Provider slot +0x64 is a bitmap-gated indexed operation followed by a payload[0]-selected type/state dispatch.",
+      "Opcode 18 supplies the normalized entry index as the first target argument and the five-field local record pointer as the second target argument.",
+      "Only selected payload[0] branches perform stateful side effects; no uniform side-effect contract is assigned to the whole operation."
+    ],
+    "OPEN": [
+      "Semantic names and meaning of the opcode-18 payload fields and payload[0] type values.",
+      "Exact state/side-effect semantics of payload[0] branches beyond the explicitly recorded writes, bitmap OR, and branch-local calls."
+    ],
+    "CONTRADICTED": [
+      "The hypothesis that slot +0x64 is a pure predicate on all paths.",
+      "The hypothesis that the second argument role is unresolved: it is the first pushed local payload pointer and is dereferenced at 0x1402E06A.",
+      "The hypothesis that every path through slot +0x64 has the same side effect.",
+      "The hypothesis that bytes after 0x1402EE5E belong to the slot-target artifact."
+    ]
+  },
+  "decision": "Keep the common bitmap gate separate from the payload[0] switch. Attribute +0xB4 updates and cleanup to the visible type-3 path, and attribute the 0x1402E483 -> 0x1402E88F conditional +0xB0 sequence to type 4. Retain branch-local calls without semantic payload names, and stop extraction before the neighboring function."
+}

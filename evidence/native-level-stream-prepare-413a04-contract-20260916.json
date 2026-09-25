@@ -1,0 +1,30 @@
+{
+  "date": "20260916",
+  "step": "bounded 0x00413A04 preparation inspection",
+  "provenance": [
+    "evidence/native-level-stream-prepare-413a04-20260916.txt",
+    "evidence/native-level-stream-4100ec-caller-contract-20260916.json",
+    "evidence/native-parser-413a04-receiver-separation-20260916.json"
+  ],
+  "classification": {
+    "PROVEN": [
+      "0x00413A04 saves ECX as receiver EBP at 0x00413A0B and loads a separate stream argument from [ESP+0x20] at 0x00413A0D.",
+      "It clears stream_arg+0x200C at 0x00413A11 and reads two 32-bit little-endian values through 0x00412EF8.",
+      "It masks the high-bit marker from the second value, compares decoded values with receiver fields EBP+0x24 and EBP+0x04, and updates receiver fields EBP+0x08/E+0x34 on mismatch/overflow paths.",
+      "In the proven dispatcher caller, receiver ECX=(EDI+0x91AC)+0x2614, while parser+0x11C is supplied separately as the explicit stream argument."
+    ],
+    "INFERRED": [
+      "0x00413A04 is parser-state preparation over a receiver object plus a separately supplied input stream.",
+      "It is not the initializer for EDI+0x11C; it may consume EDI+0x11C when the caller passes that pointer as [ESP+0x20]."
+    ],
+    "OPEN": [
+      "Meaning of the two 32-bit stream values and receiver fields EBP+0x04/+0x08/+0x24/+0x34.",
+      "How the prepared receiver state relates to the parser stream's later command dispatch."
+    ],
+    "CONTRADICTED": [
+      "The hypothesis that 0x00413A04 directly resets or populates EDI+0x11C stream fields."
+    ]
+  },
+  "decision": "Classify 0x00413A04 as state preparation over ECX receiver plus explicit stream input. In the dispatcher path it consumes parser+0x11C, but it does not use parser+0x11C as receiver or prove its semantic field format.",
+  "next_preferred_step": "Trace the post-0x00413A04 command consumer while preserving the receiver/stream-argument distinction."
+}

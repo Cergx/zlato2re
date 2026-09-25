@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded first registration after localhost allocations",
+  "provenance":["evidence/native-parser-localhost-transition-418820-registration-20260916.txt","evidence/native-parser-localhost-transition-418600-contract-20260916.json"],
+  "classification":{
+    "PROVEN":["After the 0x2130 allocation, 0x00418600 allocates a second array of 0x3C-byte entries: pointer is stored at this+0x9174, entries are initialized to -1, and this+0x917C is zeroed.","It computes this+0x9194 from [0x00469BC0]+0x8C times 0x3E80, allocates the resulting scaled buffer through 0x00402FDC, stores it at this+0x9190, and zeroes this+0x9198.","When [0x00469C88]+0x8C is nonzero, it calls 0x00412054 using global [0x00454A60], then calls vtable slot +0x28 on object [0x0046D830] with argument [0x00469B7C]+4 and the caller stack argument.","It then calls 0x00418988(this), and finally sets this+0x7144 = 2 before returning with ret 4.","The first post-allocation registration boundary is therefore the [0x0046D830] vtable +0x28 call followed by helper 0x00418988."],
+    "INFERRED":["this+0x9174 is an index/record table and this+0x9190 is a larger backing buffer associated with the localhost transition.","The [0x0046D830] provider call likely registers the newly initialized parser/session state with a shared native provider."],
+    "OPEN":["Exact argument order and semantic types at vtable +0x28.","Whether 0x00418988 consumes this+0x9174 or this+0x9190 as its primary input.","Meaning of this+0x7144 state value 2."],
+    "CONTRADICTED":["The hypothesis that the 0x2130 allocation is the only parser-owned allocation in the localhost transition."]
+  },
+  "decision":"Promote the +0x9174/+0x9190 allocations and provider +0x28 registration as the first proven post-allocation handoff.",
+  "next_preferred_step":"Inspect only helper 0x00418988 entry and its first field reads to identify which newly allocated table it consumes."
+}

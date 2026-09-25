@@ -1,0 +1,36 @@
+{
+  "date": "2026-09-16",
+  "step": "stream object initialization and payload length writers",
+  "provenance": [
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:22458-22493",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:23537-23578",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:24679-24699",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:24871-24883",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:29125-29218"
+  ],
+  "classification": {
+    "PROVEN": [
+      "0x00412820 appends a requested byte count to the stream object. On success it reads old length +0x2008, checks old_length+count against capacity +0x2004, returns stream+old_length as destination, and stores new length old_length+count in +0x2008. On overflow at 0x00412836 it sets +0x2001=1, clears EBP, returns ECX as the destination, and stores requested count EDX in +0x2008; old/new length semantics therefore apply only on success.",
+      "0x004127EC is a separate bounded bulk-copy routine, not a callee of 0x004133F0 in the cited path: with ECX as its stream base it copies count bytes from [ESP+0x0C] to the stream base and stores count as +0x2008 before returning with ret $8.",
+      "0x00413428 zeroes a 0x2010-byte stream object and stores the supplied capacity at +0x2004; 0x00413418 resets +0x2008 to zero and clears +0x2001.",
+      "0x00413462 initializes a 0x2100-byte local stream, sets cursor +0x200C and length +0x2008 to zero, capacity +0x2004 to 0x2000, calls 0x00413428, appends a source buffer through 0x004133F0, then passes the filled stream onward.",
+      "At 0x004143EE and 0x00414681, separate object-base producer paths write payload length into base+0x2008; the latter preserves the high bit of the first dword while storing the new length.",
+      "In routine 0x00417FB8, EBX is initialized to parser+0x11C at 0x00417FC6; 0x0041804A stores that EBX value in the stack slot [ESP], and the loop reaches 0x004180DD where EBX is reloaded from [ESP] before being pushed at 0x00418100. Thus the object passed to 0x00413A04 at 0x00418100 is proven to be parser+0x11C, and the analyzed stream layout applies to that caller argument."
+    ],
+    "INFERRED": [
+      "The first two dwords consumed by 0x00413A04 are the first eight payload bytes of a producer-generated record stream.",
+      "The high-bit preservation at 0x00414681 likely carries a producer flag in the first dword, but its semantic name is unresolved."
+    ],
+    "OPEN": [
+      "Exact payload record format for the parser+0x11C stream.",
+      "Whether the 0x00414681 alternate branch is reached for a given producer invocation; its output base is proven as parser+0x11C.",
+      "Overflow behavior of 0x00412820 beyond the observed error-byte update.",
+      "The broad writer census was limited to the first 4 MiB of a 4.9 MiB disassembly file; writers in the unscanned tail are not covered by this evidence."
+    ],
+    "CONTRADICTED": [
+      "The hypothesis that +0x2008 is only a static capacity/limit field; it is actively rewritten as payload length by multiple producers.",
+      "The hypothesis that 0x00412EF8 reads an entry object's state storage; it reads the stream payload from offset zero after the helper reset."
+    ]
+  },
+  "decision": "Promote both producer writer identities to parser+0x11C using the shared [ESP+0x255C] stack mapping proven in 0x00414324. Keep only alternate-branch reachability, payload format, overflow details, and the unscanned disassembly tail open; see native-parser-stream-producer-414324-to-417fb8-20260916.json."
+}

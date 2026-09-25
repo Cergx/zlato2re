@@ -1,0 +1,17 @@
+{
+  "range": "0x0041862A-0x0041868E",
+  "precondition": "0x414EC8() returns != 2",
+  "selector_source": "global object [0x0046C368]->vtable+0x30(0x12A)",
+  "pivot": "global [0x0046D858]",
+  "calls": [
+    "pivot->vtable+0x10(return from selector source)",
+    "pivot->vtable+0x14()"
+  ],
+  "post": [
+    "if context+0x212C nonzero: 0x41856C(context,0x482370,1), increment context+0x2138",
+    "else: IAT call [0x44310C] then 0x4375A2(result)"
+  ],
+  "identity_status": "vtable identities of globals 0x46C368 and 0x46D858 are runtime-open",
+  "interpretation": "load/start transition dispatches selector 0x12A result through global pivot before buffer/state construction",
+  "timestamp_utc": "2026-09-13T11:10:18.641828+00:00"
+}

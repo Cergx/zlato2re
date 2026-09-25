@@ -1,0 +1,280 @@
+{
+  "binary": "E:/Games/zlato22/GoldenLand.exe",
+  "method": "decoded llvm-objdump line census",
+  "matches": [
+    {
+      "va": "0x401115",
+      "instruction": "jmp\t0x40111c <.text+0x11c>"
+    },
+    {
+      "va": "0x40184b",
+      "instruction": "movl\t0x11c(%esp), %edi"
+    },
+    {
+      "va": "0x401864",
+      "instruction": "movl\t0x11c(%esp), %edi"
+    },
+    {
+      "va": "0x40188e",
+      "instruction": "movl\t0x11c(%esp), %esi"
+    },
+    {
+      "va": "0x401902",
+      "instruction": "movl\t0x11c(%esp), %esi"
+    },
+    {
+      "va": "0x403ae6",
+      "instruction": "movl\t0x11c(%ecx), %eax"
+    },
+    {
+      "va": "0x403c11",
+      "instruction": "movl\t%eax, 0x11c(%ebp)"
+    },
+    {
+      "va": "0x403c22",
+      "instruction": "movl\t0x11c(%ebp), %edx"
+    },
+    {
+      "va": "0x403c38",
+      "instruction": "pushl\t0x11c(%ebp)"
+    },
+    {
+      "va": "0x403c57",
+      "instruction": "movl\t0x11c(%esi), %edx"
+    },
+    {
+      "va": "0x403c6d",
+      "instruction": "movl\t$0x0, 0x11c(%esi)"
+    },
+    {
+      "va": "0x405420",
+      "instruction": "movl\t$0x0, 0x11c(%esp)"
+    },
+    {
+      "va": "0x40542d",
+      "instruction": "leal\t0x11c(%esp), %eax"
+    },
+    {
+      "va": "0x405446",
+      "instruction": "movl\t0x11c(%esp), %edx"
+    },
+    {
+      "va": "0x4054ea",
+      "instruction": "movl\t0x11c(%esp), %edx"
+    },
+    {
+      "va": "0x40550a",
+      "instruction": "cmpl\t0x11c(%esp), %esi"
+    },
+    {
+      "va": "0x40e719",
+      "instruction": "addl\t$0x11c, %ecx            # imm = 0x11C"
+    },
+    {
+      "va": "0x40e894",
+      "instruction": "subl\t$0x11c, %esp            # imm = 0x11C"
+    },
+    {
+      "va": "0x40e8a6",
+      "instruction": "addl\t$0x11c, %ecx            # imm = 0x11C"
+    },
+    {
+      "va": "0x40e9c4",
+      "instruction": "addl\t$0x11c, %ecx            # imm = 0x11C"
+    },
+    {
+      "va": "0x40f002",
+      "instruction": "leal\t0x11c(%edi), %ebp"
+    },
+    {
+      "va": "0x40f246",
+      "instruction": "leal\t0x11c(%edi), %ebx"
+    },
+    {
+      "va": "0x40f304",
+      "instruction": "movl\t0x11c(%edi), %eax"
+    },
+    {
+      "va": "0x40f4ba",
+      "instruction": "leal\t0x11c(%eax), %ebx"
+    },
+    {
+      "va": "0x40ffec",
+      "instruction": "addl\t$0x11c, %ecx            # imm = 0x11C"
+    },
+    {
+      "va": "0x41015d",
+      "instruction": "leal\t0x11c(%ebx), %esi"
+    },
+    {
+      "va": "0x4103e4",
+      "instruction": "leal\t0x11c(%esi), %ebx"
+    },
+    {
+      "va": "0x4104d5",
+      "instruction": "leal\t0x11c(%ecx), %ecx"
+    },
+    {
+      "va": "0x41071e",
+      "instruction": "addl\t$0x11c, %esi            # imm = 0x11C"
+    },
+    {
+      "va": "0x410822",
+      "instruction": "addl\t$0x11c, %ebp            # imm = 0x11C"
+    },
+    {
+      "va": "0x41089e",
+      "instruction": "addl\t$0x11c, %ebx            # imm = 0x11C"
+    },
+    {
+      "va": "0x4109d6",
+      "instruction": "addl\t$0x11c, %ecx            # imm = 0x11C"
+    },
+    {
+      "va": "0x410a0e",
+      "instruction": "addl\t$0x11c, %ebx            # imm = 0x11C"
+    },
+    {
+      "va": "0x410a9e",
+      "instruction": "leal\t0x11c(%ebp), %ecx"
+    },
+    {
+      "va": "0x410afe",
+      "instruction": "leal\t0x11c(%edi), %ecx"
+    },
+    {
+      "va": "0x410c5e",
+      "instruction": "leal\t0x11c(%ecx), %edx"
+    },
+    {
+      "va": "0x4110af",
+      "instruction": "movl\t0x11c(%esp), %edx"
+    },
+    {
+      "va": "0x4113db",
+      "instruction": "addl\t$0x11c, %ecx            # imm = 0x11C"
+    },
+    {
+      "va": "0x411427",
+      "instruction": "addl\t$0x11c, %ebx            # imm = 0x11C"
+    },
+    {
+      "va": "0x411534",
+      "instruction": "addl\t$0x11c, %ecx            # imm = 0x11C"
+    },
+    {
+      "va": "0x411557",
+      "instruction": "subl\t$0x11c, %esp            # imm = 0x11C"
+    },
+    {
+      "va": "0x4116c0",
+      "instruction": "addl\t$0x11c, %esi            # imm = 0x11C"
+    },
+    {
+      "va": "0x41189a",
+      "instruction": "addl\t$0x11c, %esp            # imm = 0x11C"
+    },
+    {
+      "va": "0x4118ac",
+      "instruction": "addl\t$0x11c, %ebx            # imm = 0x11C"
+    },
+    {
+      "va": "0x411988",
+      "instruction": "addl\t$0x11c, %ebx            # imm = 0x11C"
+    },
+    {
+      "va": "0x411b6a",
+      "instruction": "addl\t$0x11c, %ebx            # imm = 0x11C"
+    },
+    {
+      "va": "0x411c60",
+      "instruction": "addl\t$0x11c, %ebp            # imm = 0x11C"
+    },
+    {
+      "va": "0x411c88",
+      "instruction": "addl\t$0x11c, %ecx            # imm = 0x11C"
+    },
+    {
+      "va": "0x411ca4",
+      "instruction": "addl\t$0x11c, %ecx            # imm = 0x11C"
+    },
+    {
+      "va": "0x411cc0",
+      "instruction": "addl\t$0x11c, %ecx            # imm = 0x11C"
+    },
+    {
+      "va": "0x41215b",
+      "instruction": "movl\t0x11c(%esp), %edi"
+    },
+    {
+      "va": "0x415722",
+      "instruction": "leal\t0x11c(%esp), %eax"
+    },
+    {
+      "va": "0x415c26",
+      "instruction": "leal\t0x11c(%esi), %ebx"
+    },
+    {
+      "va": "0x415ed5",
+      "instruction": "leal\t0x11c(%ebx), %esi"
+    },
+    {
+      "va": "0x4176fe",
+      "instruction": "addl\t$0x11c, %ebx            # imm = 0x11C"
+    },
+    {
+      "va": "0x417806",
+      "instruction": "addl\t$0x11c, %ebx            # imm = 0x11C"
+    },
+    {
+      "va": "0x417fc6",
+      "instruction": "leal\t0x11c(%edi), %ebx"
+    },
+    {
+      "va": "0x417fe2",
+      "instruction": "movl\t0x11c(%edi), %eax"
+    },
+    {
+      "va": "0x41815a",
+      "instruction": "leal\t0x11c(%esi), %ebx"
+    },
+    {
+      "va": "0x4197e4",
+      "instruction": "subl\t$0x11c, %esp            # imm = 0x11C"
+    },
+    {
+      "va": "0x419987",
+      "instruction": "leal\t0x11c(%eax), %ecx"
+    },
+    {
+      "va": "0x41b4c6",
+      "instruction": "leal\t0x11c(%ebp), %ecx"
+    },
+    {
+      "va": "0x428a35",
+      "instruction": "movl\t$0x0, 0x11c(%edx)"
+    },
+    {
+      "va": "0x429170",
+      "instruction": "fstps\t0x11c(%eax)"
+    },
+    {
+      "va": "0x42bdbd",
+      "instruction": "movl\t$0x47f2e8, 0x11c(%esp)  # imm = 0x47F2E8"
+    },
+    {
+      "va": "0x42bdef",
+      "instruction": "leal\t0x11c(%esp), %eax"
+    }
+  ],
+  "classification": {
+    "PROVEN": [
+      "Only decoded instructions containing 0x11C operand text are listed."
+    ],
+    "INFERRED": [],
+    "OPEN": [
+      "Base object identity for each 0x11C operand."
+    ],
+    "CONTRADICTED": []
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "status": "STATIC_CLIENT_API_SURFACE_RECOVERED",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "export": "GetClientAPI",
+  "export_address": "0x120ca88c",
+  "image_base": "0x12000000",
+  "compiled": "2004-04-19 11:42:18",
+  "render_and_window_imports": [
+    "DDRAW.dll!DirectDrawCreateEx",
+    "USER32.dll!RegisterClassExA",
+    "USER32.dll!CreateWindowExA",
+    "USER32.dll!ChangeDisplaySettingsA",
+    "USER32.dll!EnumDisplaySettingsA",
+    "USER32.dll!AdjustWindowRectEx",
+    "USER32.dll!SetWindowLongA",
+    "USER32.dll!SetWindowPos",
+    "USER32.dll!ShowWindow",
+    "USER32.dll!UpdateWindow",
+    "USER32.dll!GetClientRect",
+    "USER32.dll!ClientToScreen",
+    "GDI32.dll!CreateFontA",
+    "GDI32.dll!TextOutA",
+    "GDI32.dll!SetPixel",
+    "GDI32.dll!GetPixel"
+  ],
+  "audio_import_surface": [
+    "Dare.dll!_DARE_Init@16",
+    "Dare.dll!_DARE_Start@0",
+    "Dare.dll!_DARE_StreamCreateFile@20",
+    "Dare.dll!_DARE_SamplePlayEx@24",
+    "Dare.dll!_DARE_SamplePlay3DEx@32",
+    "Dare.dll!_DARE_Apply3D@0"
+  ],
+  "interpretation":"Client.dll owns the native window/render/audio surface. The executable's Server/Client attach contract reaches this exported API; DirectDrawCreateEx and window/display imports identify the next static tracing target."
+}

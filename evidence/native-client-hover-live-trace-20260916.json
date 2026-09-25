@@ -1,0 +1,35 @@
+{
+  "date": "20260916",
+  "tool": "tools/_native_door_registration_probe.py",
+  "launch_provenance": {
+    "launcher": "runtime/launcher/start-dxwnd.cmd",
+    "executable": "E:/Games/zlato22/GoldenLand.exe",
+    "pid": 26908,
+    "precondition_frame": "evidence/native-runtime-startup-20260916.png"
+  },
+  "probe": {
+    "mode": "--client-hover --no-drive",
+    "duration_seconds": 20,
+    "targets": ["0x120451CC", "0x12047A6C", "0x12040C28"],
+    "arm_verified": true,
+    "event_counts": {"CREATE_PROCESS": 1, "LOAD_DLL": 81, "EXCEPTION": 57410, "EXIT_THREAD": 1},
+    "exception_counts": {"0x80000003": 1, "0x4000001F": 28705, "0x4000001E": 28704},
+    "target_counts": {"0x12047A6C": 28705, "0x120451CC": 0, "0x12040C28": 0},
+    "context_failures": 0,
+    "cleanup": "all breakpoints restored and DebugActiveProcessStop completed"
+  },
+  "observed_rectangle_tests": {
+    "count": 28705,
+    "examples": [
+      {"ecx": "0x4169348", "args": ["0x3ff", "0x2ff", "0x28c", "0x71", "0x36f", "0xb1"], "result_eax": "0xb1"},
+      {"ecx": "0x4176570", "args": ["0x3ff", "0x2ff", "0x28c", "0xcb", "0x36f", "0x10b"], "result_eax": "0x10b"}
+    ],
+    "interpretation": "The live scene continuously executes the shared rectangle predicate 0x12047A6C, but no execution of 0x120451CC or GUI event builder 0x12040C28 occurred in this 20-second no-input window. This is positive rectangle-consumer evidence, not a negative reachability claim for the type-7 vtable entry."
+  },
+  "limits": [
+    "No input was sent by this probe.",
+    "The probe attached after process startup; it cannot observe constructor execution that preceded attachment.",
+    "No type-7 receiver/vtable identity was captured in this run."
+  ],
+  "status": "live rectangle-consumer activity verified; type7 dispatch not reached during bounded no-input window"
+}

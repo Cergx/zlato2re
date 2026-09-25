@@ -1,0 +1,33 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded BD4D secondary descriptor path recovery",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74560-74654",
+    "evidence/native-parser-allocator-node-link-termination-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "After node-link termination, 0x0043BE28 starts from descriptor root 0x00448E30 and walks descriptor links through [EDI]. It skips entries with +0x10 == -1 or +0x0C == 0 until reaching a usable entry or the root boundary.",
+      "For a usable descriptor, 0x0043BE47 loads its +0x0C value as a backing base, computes an index from the descriptor address relative to the descriptor table, and adds descriptor +0x10 to form the candidate page address in ESI.",
+      "The path computes run_length from the consecutive -1 records (capped at 0x10), then requests a run_length<<0x0C byte MEM_COMMIT at ESI with flProtect=0x04; it compares the returned pointer with ESI and takes the failure return at 0x0043BF4E on mismatch.",
+      "On allocation success, 0x0043BE9C calls 0x0043D4B0 with ESI, the computed index-derived offset, and zero, then initializes descriptor/record state including a byte at ESI+8, a next pointer at ESI, and a bound at ESI+4.",
+      "If no usable descriptor is found, 0x0043BF1C calls 0x0043BA55; on success it initializes the returned node's record state, stores that node in global 0x0044AE50, and updates the node's remaining quantity at +0x18 before returning through 0x0043BF50."
+    ],
+    "INFERRED":[
+      "0x00448E30 is a descriptor registry for obtaining or expanding allocator backing pages after the circular node list is exhausted.",
+      "The pointer-equality check enforces that the allocation returned at the computed page address, rather than merely accepting any allocated block.",
+      "0x0043BA55 is a new-node creation/expansion helper used when the descriptor registry cannot supply a usable entry."
+    ],
+    "OPEN":[
+      "Exact API behind IAT 0x00443084 and the meaning of its four arguments.",
+      "Exact layout and sentinel semantics of descriptors rooted at 0x00448E30.",
+      "Whether 0x0043D4B0 commits a page mapping, zeroes storage, or registers the backing range.",
+      "How the initialized secondary path reconnects to BF55 and the normal copy destination flow."
+    ],
+    "CONTRADICTED":[
+      "The claim that node-link exhaustion immediately returns failure.",
+      "The claim that 0x00448E30 is traversed as an ordinary allocator node list; it has distinct descriptor checks and setup logic."
+    ]
+  },
+  "decision":"Model 0x0043BE28 as the post-circular-scan backing-page provisioning path: reuse a usable descriptor when possible, otherwise create/expand a node through 0x0043BA55."
+}

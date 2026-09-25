@@ -1,0 +1,28 @@
+{
+  "artifact":"native-goldenland-412190-block-consumers",
+  "date":"2026-09-16",
+  "source":"evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+  "source_sha256":"79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+  "validator":"evidence/native-goldenland-412190-block-consumers-20260916-validator.py",
+  "validator_sha256":"78f81a1b207df6bdf9a7ec0c9f74376f4a3e46acf2f3425c6410f2156a8e82d8",
+  "scope":"seven LEA 0x0C(%ebp) block-base consumers in 0x00412190",
+  "PROVEN":[
+    "0x004121D3 passes the block base to 0x00411FBC after pushing local output, the block pointer, incremented context state, and ECX context in that order.",
+    "0x0041221D passes the block base as the final pushed argument of a four-argument call to 0x0040397C with literal 0x004818D8, ECX, and the lookup result as the preceding pushes.",
+    "0x00412298 passes the block base to the indirect vtable call at 0x0041229C after pushing the current object field; the returned value becomes the resource/index result.",
+    "0x004122BD uses the block base as a byte-source pointer in a NUL-terminated copy loop into a context-indexed table; it is not a direct helper argument at that instruction.",
+    "0x004123DD and 0x00412446 each pass the block base as the final pushed argument of a two-argument call to 0x0040397C, paired with literals 0x0048193C and 0x00481910 respectively.",
+    "0x00412435 passes the block base to an indirect vtable call after pushing -1; its return is stored as the lookup result used by the common path."
+  ],
+  "INFERRED":[
+    "The block is a shared NUL-terminated textual/record buffer consumed by multiple lookup, diagnostic, and table-update paths.",
+    "The differing push positions show that block-base routing is helper-specific rather than one uniform materializer argument ABI."
+  ],
+  "OPEN":[
+    "Semantic type and field layout of the block bytes.",
+    "Exact argument names for 0x00411FBC, 0x0040397C, and the two indirect vtable calls.",
+    "Meaning of literals 0x004818D8, 0x0048193C and 0x00481910."
+  ],
+  "CONTRADICTED":[],
+  "result":"412190_block_base_consumer_routing_proven_semantics_open"
+}

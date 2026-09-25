@@ -1,0 +1,21 @@
+{
+  "entry": "0x120C99D8",
+  "range": "0x120C99D8..0x120C9A96",
+  "message_field": "EDI = uMsg",
+  "mouse_dispatch": {
+    "messages": [
+      "0x0203 WM_LBUTTONDBLCLK",
+      "0x0206 WM_RBUTTONDBLCLK",
+      "0x0209 WM_MBUTTONDBLCLK"
+    ],
+    "path": "global [0x121112F0] -> +0x90 -> vtable+0x08(EDI,ESI,[ESP+0x20])",
+    "note": "0x0201 WM_LBUTTONDOWN is not in this direct +0x08 branch"
+  },
+  "default_path": "unhandled/other messages call [0x120F5238](hwnd,uMsg,wParam,lParam-like values)",
+  "key_dispatch": {
+    "0x0100": "0x12035758",
+    "0x0102": "0x120891A4"
+  },
+  "runtime_correlation": "conditional WM_LBUTTONDOWN settings hit at WndProc; no 0x0040A518 hit; static path explains why 0x0040A518 should not be expected for WM_LBUTTONDOWN",
+  "classification": "WndProc message routing; downstream consumer identity OPEN"
+}

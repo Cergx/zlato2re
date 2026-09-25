@@ -1,0 +1,13 @@
+{
+  "date":"2026-09-15",
+  "binary":"E:/Games/zlato22/Client.dll",
+  "initializer":"0x1203DD80",
+  "facts":[
+    "The object installs vtable 0x121261B4 and initializes its embedded registry at object+0x04 through 0x12003A6C.",
+    "The initializer inserts packed keys through 0x120037C0 with resolved value 0 for the observed built-in entries.",
+    "Observed packed keys include 0x20001, 0xC0002, 0x40002, 0x50002, 0x90002, 0xA0002, 0xB0002, 0x130001, 0x20013, 0x60002, 0x60005, 0x70005, 0x20005, 0x50006, 0x20006, 0xC0006, 0xC0007, 0x50007, 0x80007, 0x20009, 0xD0009, 0x2000A, 0xD0003, 0x20004, 0xC0004, 0xD0004, and a sequence beginning at 0x3000D through 0x12000D.",
+    "0x1203E204 builds a packed key as ((uint32)high_word << 16) | low_word and calls 0x12003610; 0x1203E220 uses the same packing and calls 0x120037C0 with a caller-provided resolved value."
+  ],
+  "interpretation_boundary":"This proves a two-component numeric key encoding and the existence of a built-in registry population path. It does not yet prove that the game-menu script OBJECT_ID values are either component of these keys.",
+  "relation_to_gui":"0x1203FBD4 uses registry-shaped objects at parent+0xBC and parent+0xC4, but the vtable identity of those per-GUI instances has not been dynamically matched to 0x121261B4."
+}

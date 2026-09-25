@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded entry state transition around dispatcher caller",
+  "provenance":["evidence/native-parser-entry-state-transition-417f60-20260916.txt","evidence/native-parser-dispatcher-caller-contract-20260916.json"],
+  "classification":{
+    "PROVEN":["Routine 0x00417FB8 initializes current entry pointer this+0x91AC from allocation base this+0x2130 at 0x00418026-0x00418032, then advances it by exactly 0x6688 while scanning entries at 0x0041808D-0x00418096.","The scan reads entry state at current_entry+0x100. State zero follows the normal scan path; after a provider check, state values 2 or 3 branch to entry processing at 0x004180DD.","At 0x004180DD, the routine compares parser field +0x2630 with current_entry+0x118, updates +0x2630 on mismatch, calls 0x00413A04 with current_entry+0x2614, and then the direct dispatcher caller at 0x00418131 pushes current_entry (this+0x91AC) into 0x00415E88.","When the provider check at 0x00418061 succeeds and parser field +0x2634 equals current_entry+0x2634, the same state-processing branch is selected."],
+    "INFERRED":["Entry state 2/3 denotes records eligible for parser dispatch; state 1 is excluded by the explicit check in the dispatcher caller.","Fields +0x2614, +0x2634, and +0x118 participate in entry matching/processing, but their semantic types are not yet proven."],
+    "OPEN":["Exact meanings of entry state values 0/1/2/3.","Semantics of 0x00413A04 and provider check 0x00414A98.","Whether state 3 is a post-dispatch state or an independently eligible state."],
+    "CONTRADICTED":["The hypothesis that +0x91AC is a detached temporary pointer; this routine explicitly walks the contiguous +0x2130 allocation and writes each selected entry pointer into +0x91AC."]
+  },
+  "decision":"Promote 0x00417FB8 as the entry scanner/selector feeding 0x00415E88, with confirmed contiguous record walk and state-gated dispatch.",
+  "next_preferred_step":"Inspect only 0x00414A98 and 0x00413A04 contracts to identify the provider match predicate and state transition source."
+}

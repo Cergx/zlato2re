@@ -1,0 +1,51 @@
+{
+  "status": "STATIC_ONLY",
+  "source_trace": "evidence/example.trace.jsonl",
+  "source_kind": "synthetic_schema_smoke_fixture",
+  "native_evidence": false,
+  "native_run": {
+    "launcher": "runtime/launcher/dxwnd_zlato2.lnk",
+    "process": "GoldenLand.exe",
+    "pid": 13648,
+    "dxwnd_pid": 31012,
+    "run_start": "12.09.2026 22:26:15",
+    "scene": "startup_main_menu",
+    "frame": "evidence/native-current-window.png",
+    "frame_sha256": "c5a555baba8d3142815f13d564af46aa58dff828ffd6feda9f6f5f64af276385",
+    "init_log": "evidence/native-dxwnd-resource-probe-log.txt",
+    "init_log_sha256": "bbc9c4f6af40bee2260a6acb5707807a68ca012fb3e7f025d31dd1b8dc7a4c9c"
+  },
+  "native_replay_scope": "startup frame and visible menu controls only; no gameplay input or archive path captured",
+  "stable_identity": {
+    "scene": "l1_3-door-254-110",
+    "fixture": "l1_3-door-254-110",
+    "registrations": [
+      {"ordinal": 1, "resource_id": "door_sklad", "kind": 4}
+    ],
+    "raw_pointers": "diagnostic_only"
+  },
+  "kind_key_table": [
+    {"ordinal": 1, "resource_id": "door_sklad", "kind": 4, "key": 1234, "key_source": "synthetic snapshot field 0x6cc"},
+    {"ordinal": 2, "resource_id": "OPEN: no registration record in synthetic fixture", "kind": 2, "key": 987, "key_source": "synthetic compare record"}
+  ],
+  "execution_order": {
+    "phase": 7,
+    "ordinals": [1],
+    "entrypoints": ["0x1202e410"],
+    "blits": [{"ordinal": 1, "entry": "0x1202c6f0", "mode": 4}]
+  },
+  "unresolved_fields": [
+    "synthetic binary_sha256 is not a runtime hash",
+    "object registration snapshot is incomplete in current recorder implementation",
+    "camera, viewport, actor positions, animation state, and output frame hash are not replayed",
+    "cross-run contradiction detection is not available from one synthetic trace"
+  ],
+  "contradictions": [],
+  "contradiction_status": "OPEN: requires at least two native traces",
+  "validation": {
+    "structural_gate": "PASS: python tools/validate_trace.py evidence/example.trace.jsonl",
+    "recorder_contract": "PASS: build/recorder_smoke.exe output validates with tools/validate_trace.py",
+    "portable_executable": "COMPILE_SMOKE_ONLY: replay/trace_validate remains marker-only",
+    "next_required": "native recorder trace before replay semantics are implemented"
+  }
+}

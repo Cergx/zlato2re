@@ -1,0 +1,14 @@
+{
+  "date":"20260916",
+  "step":"bounded prerequisite audit for resolving 0x0046C900 initialization",
+  "provenance":["evidence/pe-inventory.json","runtime/inventory.json","evidence/native-parser-global-46c900-census-20260916.json"],
+  "classification":{
+    "PROVEN":["The project contains PE metadata, hashes, and extracted disassembly/evidence, but no GoldenLand.exe byte image under zlato2re/native or another project-local executable input directory.","pe-inventory.json records source paths E:\\Games\\zlato2\\GoldenLand.exe and E:\\Games\\zlato22\\GoldenLand.exe outside zlato2re.","Therefore a new full-byte census of writes/initializers for 0x0046C900 cannot be performed without a project-local executable copy."],
+    "INFERRED":["The missing 0x0046C900 provenance is likely recoverable from a full executable scan once the byte image is available inside the project."],
+    "OPEN":["Which runtime image (original or DXWnd) contains the relevant initializer.","All writes, vptr stores, and constructor callsites for 0x0046C900."],
+    "CONTRADICTED":["The assumption that the existing metadata/evidence corpus is sufficient to resolve new binary references to 0x0046C900."]
+  },
+  "decision":"Stop this bounded step at the input-availability gate; do not read external E:\\Games paths or create outputs outside zlato2re.",
+  "required_user_action":"Copy the relevant GoldenLand.exe byte image into G:\\ws\\zlato2re\\native\\GoldenLand.exe (and optionally the DXWnd image as G:\\ws\\zlato2re\\native\\GoldenLand-dxwnd.exe). Then resume for a full in-project 0x0046C900 write/initializer census.",
+  "next_preferred_step":"Scan the project-local PE bytes for direct/indirect references and initializer stores to 0x0046C900."
+}

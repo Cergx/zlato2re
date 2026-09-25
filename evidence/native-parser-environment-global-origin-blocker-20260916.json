@@ -1,0 +1,28 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded full-corpus origin census for global 0x46C3A4",
+  "method":"python full-file scan over evidence/native-parser-dispatcher-full-disassembly-20260916.txt plus regex search over evidence/*.json and evidence/*.txt; classify absolute-address references by instruction form",
+  "reproduction":"python -c \"from pathlib import Path; p=Path('G:/ws/zlato2re/evidence/native-parser-dispatcher-full-disassembly-20260916.txt'); xs=[(i+1,l) for i,l in enumerate(p.read_text(errors='replace').splitlines()) if '46c3a4' in l.lower()]; print('\\n'.join(f'{n}:{l}' for n,l in xs))\"",
+  "classification":{
+    "PROVEN":[
+      "The full dispatcher disassembly contains five absolute references to 0x46C3A4: one write at 0x43FD43 and four reads/comparisons at 0x43F878, 0x43F998, 0x43FCFD, and 0x43FD31.",
+      "The only write is 0x43FD43, storing an allocator result; no static instruction in that full file assigns 0x46C3A4 from a Windows environment API return or another external source.",
+      "The evidence text corpus contains no additional 0x46C3A4 references beyond the synchronized artifacts and the same dispatcher references.",
+      "The recovered readers prove lazy use: 0x43F862 can call 0x43F994 when the ANSI list is absent, and 0x43F994 traverses 0x46C3A4 as a NULL-terminated pointer array."
+    ],
+    "INFERRED":[
+      "The pointer array is likely populated by a caller or initialization path outside the extracted dispatcher range, or through a data relocation/indirect write not represented by an absolute reference in this corpus."
+    ],
+    "OPEN":[
+      "Actual origin and writer of the initial nonzero 0x46C3A4 value.",
+      "Whether a runtime constructor, imported API, or external module populates the array.",
+      "Whether the one recovered writer is replacement/growth logic or the initial allocation path."
+    ],
+    "CONTRADICTED":[
+      "The current static corpus proves a Windows GetEnvironmentStringsW-style source assignment to 0x46C3A4.",
+      "The five dispatcher references alone identify the initial contents of the pointer array.",
+      "No origin search was performed."
+    ]
+  },
+  "decision":"Reproducible negative result: within the complete extracted dispatcher and evidence text corpus, initial origin of 0x46C3A4 is not recoverable. Only one writer exists (0x43FD43 allocator result), while the nonzero source assignment remains outside static coverage or indirect/runtime-only."
+}

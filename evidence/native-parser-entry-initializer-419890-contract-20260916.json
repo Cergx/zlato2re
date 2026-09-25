@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded write-side check of entry initializer 0x00419890",
+  "provenance":["evidence/native-parser-dispatcher-full-disassembly-20260916.txt:31059-31097","evidence/native-parser-state2-producer-416eb0-20260916.txt:208-214","evidence/native-parser-entry-2634-receiver-identity-20260916.json"],
+  "classification":{
+    "PROVEN":["At 0x004171A8, routine 0x00419890 is called with the current entry pointer from local [EBP-0x1C] as its single stack argument.","Routine 0x00419890 writes entry+0x2608=0x186A0, initializes entry+0x104 through helper 0x00401E20, and initializes entry+0x208 through helper 0x0040219C with size 0x104 and key 0x482384.","The complete bounded body 0x00419890..0x00419937 contains no write or read of entry+0x2634.","Therefore this nearest explicit entry initializer is not the producer of entry+0x2634."],
+    "INFERRED":["Entry+0x2634 is populated by a different initializer, an indirect helper, or a later provider operation rather than 0x00419890 itself."],
+    "OPEN":["Producer of entry+0x2634.","Whether helper 0x00401E20 or 0x0040219C writes beyond the shown destination ranges through hidden/indirect state.","Exact callsite that first assigns the field before 0x004170DC/0x00418080 reads."],
+    "CONTRADICTED":["The hypothesis that 0x00419890 directly initializes entry+0x2634."]
+  },
+  "decision":"Exclude 0x00419890 as a direct +0x2634 producer; retain indirect helper effects as OPEN.",
+  "next_preferred_step":"Inspect the two helper contracts 0x00401E20 and 0x0040219C only for destination aliasing to entry+0x2634."
+}

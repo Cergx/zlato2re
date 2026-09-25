@@ -1,0 +1,12 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "routine_boundary": "Initialization sequence 0x1202CA1D..0x1202CA99",
+  "facts": {
+    "enable_table": "The loop writes zero DWORDs at Client+0x838C, +0x8390, +0x8394, and +0x8398. The next loop iteration targets +0x839C, which is also the start of the expected-value table and is immediately initialized to -1; therefore the independently used enable table is four uint32 slots at Client+0x838C with stride 4.",
+    "expected_table": "Each loop iteration writes thirteen DWORD values -1 at Client+0x839C through +0x83CC, then advances the row base by 0x3C. The loop produces five initialized rows with row stride 0x3C and 13 DWORD columns.",
+    "consumer_relation": "The mask consumer selects a row by candidate slot using Client+0x839C + 0x3C*slot and a column by the stack +0x48 selector using +4*selector. The direct caller supplies selector = entity_index modulo Client+0x84B8 and fourth argument = 1.",
+    "static_filter_boundary": "The consumer instruction sequence tests candidate != -1; it does not perform a signed candidate >= 0 comparison. Corpus analysis separately establishes that -1 is the only negative decoded MHDR sentinel and all other nonnegative references are within local BLK_MDSC bounds."
+  },
+  "conclusion": "Static initialization establishes a four-element uint32 enable table and a five-by-thirteen DWORD expected-value table with 0x3C-byte row stride. The active consumer uses candidate slots 0..3; the fifth initialized row is not assigned a role here. Table value semantics remain unresolved."
+}

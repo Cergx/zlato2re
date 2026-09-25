@@ -1,0 +1,14 @@
+{
+  "function": "0x12035758",
+  "table_operand": "0x1212555C",
+  "runtime_table_bytes": "e c 23 0f 12 64 65 62 75 67 5f 69 6e 66 6f 00 00 ...",
+  "status": "NOT_VALIDATED_AS_PLAIN_FUNCTION_POINTER_TABLE",
+  "reason": "live bytes include pointer, ASCII debug_info, zero padding, then aligned code pointers; contiguous VK mapping is not established",
+  "confirmed": {
+    "handler_reads": "[ESP+0x120]",
+    "index_formula": "VK-9",
+    "VK_DOWN_slot_address_if_formula_applies": "0x121255D8",
+    "VK_DOWN_live_slot_value": "0x12035A9A"
+  },
+  "caveat": "Do not classify other VK targets or call this a complete control table without CFG/data-boundary recovery"
+}

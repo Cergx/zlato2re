@@ -1,0 +1,11 @@
+{
+  "schema": "zlato2re.native-all-script-shader-reference-validation.v1",
+  "source": "build/native-stage/scripts/**/* text-readable assets",
+  "descriptor_root": "build/native-stage/scripts/shaders/**/*.ssh",
+  "extracted_references": 3288,
+  "unique_paths": 2399,
+  "descriptor_paths": 2502,
+  "missing_paths": 0,
+  "missing": [],
+  "status": "all quoted .ssh references resolve"
+}

@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded immediate consumer after 0x004176F8",
+  "provenance":["evidence/native-parser-record-consumer-4163bd-20260916.txt","evidence/native-parser-stream-record-reader-4176f8-caller-contract-20260916.json"],
+  "classification":{
+    "PROVEN":["After 0x004176F8 fills stack record at ESP+0x10DC, 0x004163BD loads provider object [0x0046D830] and passes the record pointer plus a computed index to provider vtable slot +0x8C.","The index calculation uses [ESP+0x1328] minus this+0x2130, followed by signed multiply 0x9FCB9135 and shift 14; the same calculation pattern is repeated for subsequent scalar stream records at 0x004163F9 and 0x00416439, dispatched through provider slots +0x9C and +0x98.","At 0x004163F9 and 0x00416439, the next scalar is read from the same inline stream base and passed with the computed entry index to provider slots +0x9C and +0x98.","The decoded record is therefore submitted as a whole to the shared provider, not interpreted field-by-field in this caller."],
+    "INFERRED":["The magic multiply/shift computes an integer entry index from a pointer or address relative to the +0x2130 allocation, likely dividing by 0x6688-byte record stride.","Provider slots +0x8C/+0x9C/+0x98 likely populate different fields or phases of one entry record."],
+    "OPEN":["Exact source of [ESP+0x1328] and whether it is a pointer into this+0x2130.","Exact record stride represented by the magic division and whether it is exactly 0x6688.","Semantic mapping of provider slots +0x8C/+0x9C/+0x98."],
+    "CONTRADICTED":["The hypothesis that 0x004176F8's decoded fields are immediately interpreted locally by 0x004163B8."]
+  },
+  "decision":"Promote 0x004163BD..0x00416474 as a proven provider submission bridge: decoded records and scalar fields are indexed relative to the +0x2130 allocation and sent through provider vtable slots.",
+  "next_preferred_step":"Trace the origin of [ESP+0x1328] immediately before 0x004163B8 to prove the pointer-to-entry index relation."
+}

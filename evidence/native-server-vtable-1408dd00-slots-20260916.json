@@ -1,0 +1,35 @@
+{
+  "artifact": "native-server-vtable-1408dd00-slots",
+  "date": "2026-09-16",
+  "binary": "E:\\Games\\zlato2\\Server.dll",
+  "binary_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+  "source_dump": "evidence/native-server-vtable-1408dd00-targets-20260916.txt",
+  "source_dump_sha256": "bbf24b865d5ed9b197a3b51c506dc7fdebe7976b3133a191b69176b137029377",
+  "extraction": "llvm-objdump -s -j .data1 E:/Games/zlato2/Server.dll | findstr /R \"1408dd0[0-9a-f] 1408dd1[0-9a-f]\"",
+  "validator": "evidence/native-server-vtable-1408dd00-slots-20260916-validator.py",
+  "validator_sha256": "0cc120f4fa9830b475e4d81e04a9ab3414fa1dddf1bafc3d65ee6117e6c718f5",
+  "linked_body_evidence": "evidence/native-server-1406b0ce-callback-20260916.json",
+  "vtable_va": "0x1408DD00",
+  "slots": {
+    "+0x0C": "0x1406B0CE",
+    "+0x10": "0x1406B0CE"
+  },
+  "PROVEN": [
+    "Server.dll .data1 at 0x1408DD00 contains repeated little-endian dword bytes ce b0 06 14.",
+    "Outer-vtable slot +0x0C resolves to 0x1406B0CE.",
+    "Outer-vtable slot +0x10 resolves to 0x1406B0CE.",
+    "The lifecycle calls at 0x14007E48 and 0x14007E53 therefore share the same statically resolved callback target.",
+    "The resolved target body is a 9-byte push/call/pop/ret helper with no direct access to outer context+0x48 or context+0x4C."
+  ],
+  "INFERRED": [
+    "The repeated target likely represents a shared event/type helper for these vtable entries."
+  ],
+  "OPEN": [
+    "The ABI and side effects of callee 0x1406C9E0.",
+    "Why the +0x0C and +0x10 entries intentionally repeat this helper."
+  ],
+  "CONTRADICTED": [
+    "The hypothesis that 0x1406B0CE directly populates outer context+0x48 or context+0x4C is contradicted by its complete body."
+  ],
+  "result": "1408dd00_slots0c10_resolved_shared_1406b0ce"
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "zlato2.native-save-load-callback.v1",
+  "entry": "0x0041D504",
+  "range": "0x0041D504..0x0041D616",
+  "strings": {
+    "0x00483308": "Goldenland II save ",
+    "0x0048331C": "Saves\\slot%d.sav",
+    "0x00481108": "rb"
+  },
+  "flow": [
+    "formats save path Saves\\slot%d.sav via 0x004362B8",
+    "opens/reads selected slot through runtime IAT helpers",
+    "on mode 0x11 sets [0x469C84]+0x8C=0, [0x469C88]+0x8C=1, [0x469C90]+0x8C=1",
+    "calls 0x004023D0 then object [0x46D830]->vtable+0x04",
+    "calls 0x00418600 with ECX=[0x00469A08] and stack argument 1",
+    "calls [0x46D894]"
+  ],
+  "classification": "save-slot loader and load transition; exact slot UI object callback remains OPEN",
+  "runtime_status": "static only; no current-PID input attribution",
+  "abi": {
+    "prologue": "push edi; push esi; sub esp,0x16c",
+    "return": "0x0041D615 ret",
+    "calling_convention": "cdecl, one 32-bit argument at [ESP+4]",
+    "argument": "[ESP+0x178] after local allocation; passed to 0x00402B94 only; load transition uses ECX=[0x00469A08]"
+  },
+  "verified_boundary": "0x0041D504..0x0041D615",
+  "flow_exact": [
+    "copy label Goldenland II save into local buffer",
+    "call 0x00402B94(arg1) to obtain slot/index-derived value",
+    "format Saves\\slot%d.sav at 0x004362B8 into local path",
+    "open path with rb via 0x0043603F",
+    "if open succeeds read/parse 0x68-byte record via 0x004364A4 then close 0x0043615C",
+    "call 0x004023D0",
+    "call object [0x0046D830]->vtable+0x04",
+    "mov ecx,[0x00469A08]; push 1; call 0x00418600",
+    "call [0x0046D894]"
+  ],
+  "correction": "[ESP+0x178] resolves to original caller argument [ESP+4]; it is not local mode. Local mode remains [ESP+0x14]=0x11."
+}

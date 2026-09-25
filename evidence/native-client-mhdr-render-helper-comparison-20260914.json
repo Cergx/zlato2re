@@ -1,0 +1,12 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "facts": {
+    "0x12017AE8_downstream": "After the same two Win32 SetRect calls through import slot *0x120F52C8, helper 0x12017AE8 performs rectangle clipping and enters direct MMX packed-pixel loops. It reads source data through render object +0x88 with row stride +0xB4, selects a 16-bit lookup entry using render object +0xC2, and writes the composited result to the payload-derived destination surface.",
+    "0x12017AE8_compositing": "The inner loop expands source bytes through the lookup table, interpolates/combines packed channels with MMX arithmetic, compares source pixels against a selected lookup value via PCMPEQW, and preserves the destination pixel for matching values before storing output.",
+    "shared_output_shape": "Both 0x12017AE8 and 0x12008E00 use the same SetRect import slot, the same render-object fields +0x88/+0xB4/+0xC2/+0xC4, clipped rectangle geometry, lookup-table expansion, MMX channel operations, and 16-bit destination writes.",
+    "difference": "The implementations are not byte-identical: 0x12017AE8 has an explicit source-key compare/preserve branch in the shown loop and separate full-word/tail handling; 0x12008E00 uses a different masking/compositing sequence in its shown loop. They therefore share a compositor family/ABI but remain distinct implementations or variants.",
+    "semantic_boundary": "The common path proves packed-pixel render/compositing behavior for both helpers. It does not prove whether the source content is a sprite, shadow, mask, or effect; source asset provenance remains unresolved."
+  },
+  "conclusion": "0x12017AE8 is not an unrelated helper: it reaches the same packed-pixel compositor family as 0x12008E00. The two paths share RECT setup, geometry, lookup, and 16-bit output conventions but differ in pixel-key/masking details."
+}

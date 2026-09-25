@@ -1,0 +1,16 @@
+{
+  "identity": {
+    "pid": 9336,
+    "hwnd": "0x0807CE",
+    "foreground_verified_before_confirm": true
+  },
+  "input": "native mouse click on selected Quick save confirm control at (626,728)",
+  "runtime_trace": [
+    "breakpoint 0x0041D504 hit after click",
+    "continue reached persistent 0x00418600 transition breakpoint",
+    "transition breakpoints then cleared for unobstructed run"
+  ],
+  "post_frame": "evidence/native-pid9336-loaded-gameplay-confirmed.png",
+  "result": "real gameplay outside load preview: Temple of Great Heroes interior, player/companions/NPCs, HUD, minimap, doors and scene geometry rendered",
+  "not_preview": true
+}

@@ -1,0 +1,26 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "startup_order": {
+    "console_init": "0x120C9FA4 -> 0x120980C4",
+    "second_font_load": "0x120C9FFC sets ECX=0x121107E4, pushes 0x121338AC = test, and calls 0x120345C4.",
+    "next_startup_call": "0x120CA00C sets ECX=0x12110EC4 and calls 0x1209BEF0 after the test font call returns."
+  },
+  "function_identity": {
+    "address": "0x120345C4",
+    "embedded_strings": {
+      "0x12125458": "engineres\\interface\\%s.f2d",
+      "0x12125474": "CFont::LoadFont : Font '%s' not found",
+      "0x1212549C": "engineres\\interface\\%s",
+      "0x121254B4": "CFont::LoadFont : Font size data is bad"
+    },
+    "classification": "Second interface font load, not a separate UI subsystem. The argument test is a font/resource name."
+  },
+  "success_failure_abi": {
+    "load": "Builds engineres\\interface\\test.f2d through 0x120E692A and calls font service 0x12110F38 vtable +0x14; result is stored at local+0x104.",
+    "failure": "If local+0x104 is null, formats the CFont::LoadFont error path and exits through the failure cleanup branch.",
+    "success": "Passes the loaded object to font service vtable +0x20 with size 0x2C metadata; reads interface metadata through 0x1201A250 and 0x12033EA8 and stores converted values at object+0x1294/+0x1298.",
+    "owner": "The caller supplies ECX=0x121107E4; exact owner-field/registry storage for this second font is not claimed without tracing the remainder of 0x120345C4."
+  },
+  "conclusion": "The startup order is console init, then a second interface font load named test, then the direct call 0x1209BEF0. The string test is not itself a subsystem name."
+}

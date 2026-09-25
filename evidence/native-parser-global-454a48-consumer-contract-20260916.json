@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded parser global consumer trace",
+  "provenance":["evidence/native-parser-global-454a48-raw-refs-20260916.json","evidence/native-parser-global-454a48-consumers-20260916.txt","evidence/native-level-parser-vtable-4813c8-contract-20260916.json"],
+  "classification":{
+    "PROVEN":["0x0041D9C2, 0x0041DA0D, 0x0041DA59, 0x0041DAA2, and 0x0041DAB6 load global 0x00454A48 into ECX and call 0x004111D4, passing parser/config string pointers; this is a repeated parser-global consumer path.","Shutdown path 0x0042D7E7 loads 0x00454A48, tests it, calls virtual slot +0x14, then clears global 0x00454A48 at 0x0042D7FA.","Initialization/use path 0x0042DE66 loads 0x00454A48 and calls virtual slot +0x00; later 0x0042DEB9 loads it and calls virtual slot +0x10 with 0x46D800; 0x0042DF18 loads it and calls 0x0040FD90.","The parser global has distinct lifecycle and active-use references; it is not only an allocation cache."],
+    "INFERRED":["0x004111D4 is a parser method accepting a string/config key, because multiple constant string addresses are passed with ECX=global parser object."],
+    "OPEN":["Exact meanings of vtable slots +0x00/+0x10/+0x14 and strings at 0x4833A0..0x4833CC.","Whether 0x0040FD90 is parser method wrapper or higher-level teardown helper."],
+    "CONTRADICTED":["The hypothesis that global 0x00454A48 is only stored after construction and never consumed by level parsing." ]
+  },
+  "decision":"Promote 0x00454A48 as proven active parser singleton with string-driven use and shutdown lifecycle; next trace 0x004111D4 or vtable slot +0x10 using exact method bodies.",
+  "next_preferred_step":"Disassemble 0x004111D4 exact body and map its input string/data flow to parser state writes."
+}

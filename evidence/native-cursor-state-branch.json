@@ -1,0 +1,13 @@
+{
+  "range": "0x40AFB3-0x40B170",
+  "facts": [
+    "F68/derived state gate enters cursor timing branch",
+    "0x40AFBB/0x40B018 select two global coordinate/scaling paths",
+    "0x40B004/0x40B057 compare normalized/scaled coordinate against EBX+0xFCC",
+    "0x40B00A/0x40B062 update EBX+0xFC8/0xFCC/0xFD0",
+    "0x40B095-0x40B10B compute timing thresholds using globals 0x47FC80/0x47FC88 and 0x469CC0/0x469CBC",
+    "0x40B11C-0x40B163 update counters/flags FB4/FB8/FC0/FC4"
+  ],
+  "note": "bounded decode starts at known instruction boundaries; no bytes before 0x40AFB3 interpreted",
+  "timestamp_utc": "2026-09-13T10:55:34.189604+00:00"
+}

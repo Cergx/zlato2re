@@ -1,0 +1,16 @@
+{
+  "entry": "0x004135A8",
+  "arg": "ECX/stack record pointer; ret 4",
+  "locals": "large temporary state buffer around 0x421C",
+  "initial_state": [
+    "record+0x2045 controls fast path",
+    "local flag +0x2020=1",
+    "local flag +0x2021=0",
+    "local size/limit +0x2024=0x2000",
+    "local counters +0x2028/+0x202C=0"
+  ],
+  "fast_path": "if byte [record+0x2045] != 0: [record]=1; call 0x4148F0(record+0x14)",
+  "gates": "otherwise checks record+0x30 vs +0x3C, +0x405C, +0x204C before continuing serializer logic",
+  "interpretation": "record preparation/serialization routine for indexed type-2/3 state records; exact wire fields remain OPEN",
+  "timestamp_utc": "2026-09-13T11:12:07.929098+00:00"
+}

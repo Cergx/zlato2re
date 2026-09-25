@@ -1,0 +1,11 @@
+{
+  "binary": "E:/Games/zlato22/Client.dll",
+  "facts": {
+    "csx_path": "0x120061F4 allocates object +0x94 from the CSX leading count and fills it with DWORD entries; it also writes +0xB4/+0xB8 metadata and +0xC0 from the successful read path.",
+    "bmp_path": "0x12005B60 independently allocates object +0x94 after reading BMP dimensions. The allocation size is the BMP palette-byte span (header palette offset minus 0x36), and the loader reads the palette/entry data into that buffer. It derives +0xC0 as palette-byte-span >> 2.",
+    "bmp_surface": "The same BMP loader allocates object +0x88 for width*height indexed pixels and object +0x98 for 16-bit converted entries (raw allocation 2*+0xC0+4). It stores width at +0xB4 and height at +0xB8.",
+    "shared_field": "+0x94 is a shared entry-table/palette buffer, not exclusively CSX-owned. The creator's later scan can consume the buffer produced by either loader path; a missing CSX does not by itself make +0x94 unavailable when BMP fallback reaches 0x12005B60.",
+    "error_boundary": "If BMP open, signature, pixel allocation, palette allocation, row read, or output allocation fails, 0x12005B60 cleans up +0x88/+0x94/+0x98 and returns a nonzero HRESULT-like error."
+  },
+  "conclusion": "The earlier claim that a failed CSX necessarily leaves +0x94 unavailable was incorrect. BMP fallback explicitly repopulates +0x94 and allocates +0x98; globalmap BMP-only assets remain statically compatible with the fallback, subject to native VFS lookup and downstream caller behavior."
+}

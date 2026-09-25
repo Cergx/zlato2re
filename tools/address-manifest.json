@@ -1,0 +1,17 @@
+{
+  "disassembly": "G:\\ws\\zlato2\\.tmp\\Client.full.dis",
+  "base": "0x12000000",
+  "ranges": [
+    {"name":"queue_setup","start":"0x1202effc","end":"0x1202f020"},
+    {"name":"comparator","start":"0x1202bb10","end":"0x1202bc60"},
+    {"name":"phase7_dispatch","start":"0x1202e0ec","end":"0x1202e1fc"},
+    {"name":"type4_renderer","start":"0x1202e410","end":"0x1202e53b"},
+    {"name":"kind8_renderer","start":"0x1202dd6c","end":"0x1202df20"},
+    {"name":"low_level_blitter","start":"0x1202c6f0","end":"0x1202c862"},
+    {"name":"mask_scene_loop","start":"0x1202f17c","end":"0x1202f2c0"},
+    {"name":"mask_parity","start":"0x1202f6d0","end":"0x1202f7b0"},
+    {"name":"mask_selection","start":"0x1202f2f0","end":"0x1202f360"},
+    {"name":"door_toggle","start":"0x1202b460","end":"0x1202b520"},
+    {"name":"client_export_setup_callback","start":"0x120c9cc0","end":"0x120ca0cd"}
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "status": "passed",
+  "checks": {
+    "scope_end": true,
+    "neighbor_boundary": true,
+    "type3_entry": true,
+    "type3_cleanup_join": true,
+    "type3_b4_addresses": true,
+    "type3_excludes_type4_loop": true,
+    "type4_entry": true,
+    "type4_conditional_join": true,
+    "type4_b0_addresses": true,
+    "type4_conditional_call": true,
+    "early_rejection_returns": true,
+    "contract_cfg_text": true,
+    "provenance": true
+  },
+  "predicates": {
+    "type3_entry": "0x1402E092 compares payload[0] with 3 and 0x1402E095 routes non-3 values away; the type-3 path starts at 0x1402E09B",
+    "type3_cleanup_join": "type-3 visible state path reaches cleanup through 0x1402E2D2 -> 0x1402E6F4",
+    "type3_b4_addresses": ["0x1402E289", "0x1402E295"],
+    "type3_excludes_type4_loop": "type-3 claim contains no attribution of 0x1402E483/0x1402E72B/0x1402E88F or 0x1402E8AA/0x1402E8B3",
+    "type4_entry": "0x1402E2D7 compares payload[0] with 4 and 0x1402E2DA rejects other values",
+    "type4_conditional_join": "0x1402E483 -> 0x1402E72B; 0x1402E873 conditionally reaches 0x1402E88F",
+    "type4_b0_addresses": ["0x1402E8AA", "0x1402E8B3"],
+    "type4_conditional_call": "0x1402E8C6 calls 0x1404DD6C after the 0x1402E8BF zero test",
+    "early_rejection_returns": ["0x1402DF7B", "0x1402E023"]
+  },
+  "contract": "evidence/native-server-provider-slot64-contract-20260916.json",
+  "target": "evidence/native-server-slot64-target-1402ded8-reachable-20260916.txt",
+  "provenance": [
+    "evidence/native-server-slot64-target-1402ded8-reachable-20260916.txt: lines 139-140, 299-308",
+    "evidence/native-server-slot64-target-1402ded8-reachable-20260916.txt: lines 432-434, 724-757"
+  ]
+}

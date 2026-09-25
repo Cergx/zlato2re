@@ -1,0 +1,33 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded mode-2 page lifecycle recovery",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74335-74361",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74362-74427",
+    "evidence/native-parser-allocator-mode2-threshold-reclaim-43bbef-20260916.json",
+    "evidence/pe-inventory.json:29 (GoldenLand.exe COFF import inventory; IAT RVA 0x43020 and import order identify entry 26 at 0x43088 as VirtualFree)"
+  ],
+  "classification":{
+    "PROVEN":[
+      "IAT 0x00443088 is VirtualFree: GoldenLand.exe import table starts at IAT RVA 0x43020, and entry (0x43088-0x43020)/4 = 26 is VirtualFree in the recorded import order.",
+      "0x0043BBEF calls VirtualFree with a three-argument stdcall shape: candidate address, 0x1000, and 0x4000; 0x4000 is MEM_DECOMMIT and success marks the page record -1 and decrements 0x0046C450.",
+      "0x0043BB99 calls VirtualFree with [node+0x10], size 0, and 0x8000 (MEM_RELEASE), then unlinks a non-root registry node and frees it through IAT 0x00443168 using heap 0x0047DD04.",
+      "0x0043BBEF loads the registry head pointer from global storage at 0x00448E34; the root node constant compared by 0x0043BB99 is 0x00448E30.",
+      "When the node is the root 0x00448E30, 0x0043BB99 does not free the node; it sets global 0x00448E40 to -1."
+    ],
+    "INFERRED":[
+      "0x0043BBEF decommits eligible pages; 0x0043BB99 releases the entire reserved node region and removes its registry node.",
+      "The root node is retained as a reusable registry anchor, with 0x00448E40 acting as root lifecycle state.",
+      "Mode 2 therefore has a two-stage page transition followed by registry-node teardown or root reset."
+    ],
+    "OPEN":[
+      "Exact meaning of registry node fields +0x0C, +0x10, +0x14, +0x18 and +0x2010.",
+      "Whether 0x0043BB99 is called only after all page records are decommitted or also from independent teardown paths.",
+      "The precise post-reset lifecycle represented by global 0x00448E40."
+    ],
+    "CONTRADICTED":[
+      "The earlier possibility that 0x0043BBEF and 0x0043BB99 were generic allocation/recycling helpers without a decommit/release distinction."
+    ]
+  },
+  "decision":"Use a two-stage mode-2 lifecycle model: VirtualFree MEM_DECOMMIT for eligible pages at 0x0043BBEF, then VirtualFree MEM_RELEASE plus registry unlink or root reset at 0x0043BB99. Treat 0x00448E34 as head-pointer storage, not as the root node itself."
+}

@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded parser vtable write provenance",
+  "provenance":["evidence/native-level-parser-vtable-4813c8-raw-refs-20260916.json","evidence/native-level-parser-vtable-write-sites-20260916.txt","evidence/native-inline-stream-writer-4112d8-contract-20260916.json"],
+  "classification":{
+    "PROVEN":["0x004112D8 writes vtable 0x004813C8 to [ECX] before initializing +0x2120/+0x2124/+0x2128.","A second executable write exists at 0x00411E78: mov [ECX],0x004813C8; it returns immediately and is called by 0x00411E84.","The parser vtable is therefore installed both by the concrete stream constructor 0x004112D8 and by a separate vtable-reset helper 0x00411E78."],
+    "INFERRED":["0x00411E78 is likely a base/subobject vtable reset or destructor/constructor phase helper, while 0x004112D8 is the full stream-bearing constructor."],
+    "OPEN":["Which allocation site invokes 0x004112D8 for parser EDI.","Whether 0x00411E78 is used on the same object during lifecycle transitions."],
+    "CONTRADICTED":["The hypothesis that 0x004813C8 occurs only as passive table data with no executable installation writes."]
+  },
+  "decision":"Promote 0x004112D8 as proven vtable+stream constructor and 0x00411E78 as proven vtable installation helper; continue allocation mapping from these write sites.",
+  "next_preferred_step":"Trace callers of 0x004112D8 beyond the already known global allocation and inspect callers of 0x00411E84/0x00411E78 for parser-object allocation evidence."
+}

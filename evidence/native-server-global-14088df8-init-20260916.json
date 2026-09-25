@@ -1,0 +1,16 @@
+{
+  "artifact":"native-server-global-14088df8-init",
+  "date":"2026-09-16",
+  "scope":{"global":"0x14088DF8","initializer":"0x1402FFAC..0x14030054"},
+  "derived_from":[
+    {"path":"evidence/native-server-full-disassembly-20260916.txt","sha256":"407dcf3bbb495d0df70c22fdfe4303e26f4c6f84b2cbb681166d71f1515e4669"},
+    {"path":"evidence/native-server-global-14088df8-init-validator.py","sha256":"a85aa47f7ec8a6a030130ffa94a0d7714ddcc5233538f98cdec3759198d1f5c6"},
+    {"path":"evidence/native-server-global-14088df8-constructor-1404bc98-20260916.json","sha256":"d1cbd96fea1c410b61e3d60f8dde8eb7685ba9743a6606fd8a67c93b6d2b0871"},
+    {"path":"evidence/native-server-global-14088df8-constructor-1404bc98-validator.py","sha256":"dd44419decb34a2b61dd4e1cf720f08e5e41d3b617999fac591df0b9bce214fb"},
+    {"path":"evidence/native-server-inline-bitmap-14092038-census-20260916.json","sha256":"2fc39d108fc198e8aa53b31ea55e1704f6bbe31241308c41dbe7484506e8f140"},
+    {"path":"evidence/native-server-inline-bitmap-14092038-census-validator.py","sha256":"9e57ff1bbc1e6e0d7273afa0d70640fec3d6f429d69065dc7967f3f23759bc4b"}
+  ],
+  "initialization":{"allocation":"0x14030024 pushes size 0x16C and calls allocator 0x140057CC","construction":"0x1403004C calls constructor/helper 0x1404BC98 with allocated pointer in ECX","writer":"0x14030054 writes constructed pointer to global 0x14088DF8"},
+  "classification":{"PROVEN":["Global 0x14088DF8 is assigned at 0x14030054 from the allocation result retained at -0x60(%ebp).","The allocated block size passed at 0x14030024 is 0x16C.","Constructor/helper 0x1404BC98 runs before the global writer.","Constructor writes inline owner+0x24 vtable 0x14092038 and zeroes owner+0x2C/+0x30.","The complete exact-reference census finds no standalone immediate initializer for vtable 0x14092038."],"INFERRED":["The inline subobject at owner+0x24 is the bitmap object consumed through alias object+0x24."],"OPEN":["Indirect/runtime initialization of inline subobject vtable 0x14092038.","Semantic meaning of owner+0x2C beyond its observed zero initialization and later use as bitmap size."],"CONTRADICTED":[]},
+  "provenance":["evidence/native-server-full-disassembly-20260916.txt"]
+}

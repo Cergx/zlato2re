@@ -1,0 +1,887 @@
+{
+  "schema": "zlato2re.native-lvl-block-reader.v1",
+  "module": "GoldenLand.exe",
+  "routine": "0x00401000",
+  "callees": {
+    "0x00401234": "bounded stream read: copies requested bytes, clamps to end, advances cursor",
+    "0x004012C0": "cursor adjust/seek mode 0/1/2"
+  },
+  "observed_contract": [
+    "receiver in ECX owns stream state offsets +0x08,+0x0C,+0x10",
+    "routine takes block descriptor/key pointer as stack argument and returns success EAX 0/1 with ret 4",
+    "reads two 4-byte values from descriptor/stream and compares them while iterating",
+    "BLK_LVER callsites at 0x00426807 and 0x00426833 push 0x00484C20 then call 0x00401000"
+  ],
+  "limits": [
+    "field semantics after each block lookup remain unresolved",
+    "routine 0x401000 is a block lookup/stream operation, not by itself a complete .lvl parser"
+  ],
+  "bounded_caller": {
+    "start": "0x00426490",
+    "early_return": "0x00427723 (ret 4)",
+    "final_epilogue": "0x00427AC1 (ret)",
+    "calling_convention_note": "control-flow region contains mixed exit conventions; 0x427726 is reachable continuation in the same frame, not a separate function",
+    "block_key_sequence": [
+      {
+        "site": "0x426807",
+        "key": "BLK_LVER"
+      },
+      {
+        "site": "0x426834",
+        "key": "BLK_LVER"
+      },
+      {
+        "site": "0x426880",
+        "key": "BLK_MPSZ"
+      },
+      {
+        "site": "0x4268ed",
+        "key": "BLK_MHDR"
+      },
+      {
+        "site": "0x426901",
+        "key": "BLK_MHDR"
+      },
+      {
+        "site": "0x426ada",
+        "key": "BLK_MDSC"
+      },
+      {
+        "site": "0x426b07",
+        "key": "BLK_SDSC"
+      },
+      {
+        "site": "0x426d9c",
+        "key": "BLK_ADSC"
+      },
+      {
+        "site": "0x427031",
+        "key": "BLK_TDSC"
+      },
+      {
+        "site": "0x4271eb",
+        "key": "BLK_CGRP"
+      },
+      {
+        "site": "0x4272aa",
+        "key": "BLK_SENV"
+      },
+      {
+        "site": "0x4272cf",
+        "key": "BLK_DOOR"
+      }
+    ]
+  },
+  "stream_reader_401234": {
+    "receiver_state_offsets": {
+      "end": "+0x08",
+      "cursor": "+0x0C",
+      "base": "+0x10"
+    },
+    "size_arg": "stack +0x10",
+    "destination_arg": "stack +0x0C",
+    "behavior": "copy min(size,end-cursor) bytes from base+cursor; advance cursor by copied count"
+  },
+  "caller_dataflow": {
+    "lver_success": "0x401000 returns success; 0x4011AC reads exactly 4 bytes through 0x401234 and stores value at object +0x314",
+    "lver_failure": "fallback path builds another resource/descriptor through 0x40397C and 0x43741C, then continues at MPSZ",
+    "mpsz_success": "0x4010E8 reads two 4-byte values through 0x401234; stores them at object +0x318 and +0x31C",
+    "mpsz_failure": "stores default 0x64 at object +0x318 and +0x31C",
+    "descriptor_setup_near_lver": [
+      "0x426782: local buffer passed to 0x40442C",
+      "0x426794: local buffer plus constants 0x484B6C/0x484B94 passed to 0x4362B8/0x40397C",
+      "0x4267AE: stream state at [ebp-0x285C] passed to 0x4012F4 before BLK_LVER lookup"
+    ],
+    "lver_fallback": "0x426794 formats levels\\lvl\\%s.lvl; 0x40397C selects a temporary output buffer, calls 0x436BEC→0x438DFC with format/varargs, and returns the path string; 0x4012F4 resolves and materializes that path through resource manager 0x46C304 into the local memory stream, then parsing resumes with BLK_LVER."
+  },
+  "interpretation": "Header count fields are raw signed loop controls in these call-sites, not independently validated unsigned record counts. Stored-record limits and short-read behavior remain separate questions.",
+  "m_h_d_r_dataflow": {
+    "lookup": "0x4268ED/0x426901 BLK_MHDR; fallback loads resource via 0x40397C and 0x43741C",
+    "read_helper": "0x4010E8 is a scratch-buffer helper: two reads → globals 0x44B604/0x44B608 → returned pointer",
+    "object_fields": {
+      "0x320": "first dimension/count",
+      "0x324": "second dimension/count",
+      "0x328": "first dimension * 2",
+      "0x32C": "second dimension * 2",
+      "0x330": "allocated array/table pointer"
+    },
+    "allocation": "allocates object +0x330 using size derived from first dimension*second dimension*4; then allocates per-first-dimension entries using second dimension*20 bytes",
+    "nested_records": "for each pair of dimensions, reads one 4-byte value and one 2-byte signed value per 4-slot inner iteration; initializes record offsets +0x20/+0x24 to zero",
+    "limits": [
+      "dimension labels are not named yet",
+      "record semantic meaning is unresolved"
+    ]
+  },
+  "mdsc_sdsс_boundary": {
+    "mdsc": "0x426ADA lookup; success jumps to 0x427726 cleanup/continuation, failure continues into defaults",
+    "sdsc": "0x426B07 lookup; success reads 4-byte count through 0x4011AC; absent path 0x426D87"
+  },
+  "helper_4010E8_exact": {
+    "range": "0x004010E8..0x00401149",
+    "behavior": "reads two 4-byte values from stream using 0x401234; stores first at global 0x0044B604 and second at global 0x0044B608; returns pointer 0x0044B604",
+    "caller_implication": "callers dereference [EAX] and [EAX+4], therefore EAX is a scratch-buffer pointer, not a direct two-value return",
+    "distinction_from_4011AC": "0x4011AC reads one 4-byte value into its local stack and returns scalar EAX; it does not use the 0x44B604/0x44B608 scratch globals"
+  },
+  "sdsc_dataflow": {
+    "count": "0x426B27 reads 4-byte count via 0x4011AC",
+    "per_entry": "for version 0x10003, one packed 4-byte param value (frontend param1=u16 low and param2=u16 high), then one 4-byte asset number, two raw 4-byte values via 0x4010E8 mapped to semantic coordinates by the frontend, and a bounded string/resource token copied into a 0x42-dword local record; non-0x10003 has a separate three-scalar plus fixed-name path not present in the shipped LVL corpus",
+    "storage": "increments object counter at +0x1B544; stores copied record in object region based on index; stores scalar values at record-relative offsets corresponding to object +0x9E50/+0x9E54/+0x9E58 and calls 0x40358C with another copied string",
+    "limits": [
+      "record field names and exact object layout remain unresolved",
+      "do not label this block as sound/descriptor without corroborating format metadata"
+    ],
+    "raw_record_correlation": {
+      "for_version_0x10003": "one packed u32 decoded as param1=u16 low/param2=u16 high, one u32 asset number, one raw 8-byte value pair via 0x4010E8 mapped as semantic signed i32 x/y by the parser, then bounded string via 0x401150",
+      "raw_binary_grammar": "16-byte prefix: packed u32 params, u32 number, two raw u32 coordinate words; followed by u32 string_length and bytes",
+      "runtime_copy": "prefix/string staging copied into 0x42 dwords before storage",
+      "corrected_note": "the apparent third scalar in earlier reading is the pair helper return, not a separate scalar"
+    },
+    "runtime_destination": "record base +0x9D48; expanded record stride 0x118 (280 bytes); auxiliary scalar fields +0x9E50/+0x9E54/+0x9E58; counter +0x9D3C; capacity +0x9D40"
+  },
+  "adsc_dataflow": {
+    "lookup": "0x426D9C BLK_ADSC",
+    "count": "4-byte count via 0x4011AC at 0x426DBC",
+    "per_entry": "for shipped version 0x10003, one packed 4-byte value decoded by the frontend as param1=u16 low and param2=u16 high, then one 4-byte asset number via 0x4011AC, two raw 4-byte values via 0x4010E8 mapped to semantic coordinates by the frontend, then a bounded string copied into the local record; non-0x10003 has a separate pair-first plus fixed-name path not present in the shipped LVL corpus",
+    "storage": "increments object counter at +0x2414C; copies record into object region beginning +0x1B550; stores three scalar values at record-relative locations mapping to +0x1B658/+0x1B65C/+0x1B660; calls 0x40358C",
+    "limits": [
+      "field names/semantics unresolved"
+    ],
+    "raw_record_correlation": {
+      "for_version_0x10003": "one packed u32 decoded as param1=u16 low/param2=u16 high, one u32 asset number, one raw 8-byte value pair via 0x4010E8 mapped as semantic signed i32 x/y by the parser, then bounded string via 0x401150",
+      "raw_binary_grammar": "16-byte prefix: packed u32 params, u32 number, two raw u32 coordinate words; followed by u32 string_length and bytes",
+      "runtime_destination": "record base +0x1B550 stride 0x118; scalar fields +0x1B658/+0x1B65C/+0x1B660"
+    }
+  },
+  "tdsc_dataflow": {
+    "lookup": "0x427031 BLK_TDSC",
+    "count": "4-byte count via 0x4011AC at 0x42705E",
+    "per_entry": "one packed 4-byte param value (frontend param1/param2 are its little-endian u16 halves), one 4-byte asset number, two raw 4-byte values via scratch helper 0x4010E8 mapped to semantic coordinates by the frontend, and one bounded string copied into the 0x42-dword local record",
+    "storage": "copies records into object region beginning +0x334; stores three scalar values at +0x43C/+0x440/+0x444; calls 0x40358C; after each record computes local field +0x66C + 1 and updates object +0x3D568 when larger",
+    "limits": [
+      "object +0x3D568 is a running maximum of the per-record serialized asset-number field plus one; the direct relationship from that capacity to an individual trigger-resource descriptor remains unproven",
+      "object +0x3D564 is an auxiliary pointer used by cleanup/allocation code; exact ownership remains unresolved"
+    ],
+    "raw_record_correlation": {
+      "for_version_0x10003": "one packed u32 decoded as param1=u16 low/param2=u16 high, one u32 asset number, one raw 8-byte value pair via 0x4010E8 mapped as semantic signed i32 x/y by the parser, then bounded string via 0x401150",
+      "raw_binary_grammar": "16-byte prefix: packed u32 params, u32 number, two raw u32 coordinate words; followed by u32 string_length and bytes",
+      "runtime_destination": "record base +0x334; expanded record stride 0x114 (276 bytes), scalar fields +0x43C/+0x440/+0x444; counter +0x8D34"
+    },
+    "corpus_validation": "All 175 BLK_TDSC blocks match the 16-byte-prefix plus length-prefixed-name grammar: 1,861 records, zero malformed records, zero leftover bytes. In the shipped 0x10003 corpus, the second scalar (raw field 1) ranges 0..64 and the observed running maximum is field[1]+1, so object +0x3D568 reaches at most 65."
+  },
+  "descriptor_asset_crosscheck": {
+    "scope": "129 levels with matching SEF pack metadata and local LVL payload",
+    "SDSC": {
+      "references": 281,
+      "missing_static_csx": 0,
+      "path_template": "levels/pack/<pack>/bitmaps/static/static_<raw field 1>.csx"
+    },
+    "TDSC": {
+      "references": 1752,
+      "missing_trigger_csx": 0,
+      "path_template": "levels/pack/<pack>/bitmaps/triggers/trigger_<raw field 1>.csx"
+    },
+    "ADSC": {
+      "references": 85,
+      "missing_animation_csx": 0,
+      "missing_lao": 0,
+      "lao_row_shortfall": 1,
+      "shortfall_case": "l89_1_a: LAO has 4 rows (indices 0..3), ADSC references number 4, anim_4.csx exists but laoData[4] is absent; Level.ts intentionally skips this entry through !animationInfo",
+      "path_templates": "levels/pack/<pack>/bitmaps/animated/anim_<raw field 1>.csx; levels/pack/<pack>/data/animated/<pack>.lao"
+    },
+    "packed_field_validation": {
+      "SDSC": "309 records; pairs {(1,2),(3,2)}; number range 0..14; zero malformed records",
+      "ADSC": "85 records; pairs {(1,2),(3,2),(3,8)}; number range 0..9; one negative coordinate record retained",
+      "TDSC": "1861 records; pairs {(0,0),(5,0)}; number range 0..64; 84 records have at least one negative coordinate",
+      "sample": "raw 0x00020001 decodes to param1=1, param2=2",
+      "consumer_correlations": "frontend corpus distributions: SDSC param1=1 for 239/309 and param1=3 for 70/309; ADSC param1=1 for 4/85 and param1=3 for 81/85; TDSC param1=5 for 1860/1861 and param1=0 for 1/1861",
+      "consumer_evidence": "MapRenderer uses SDSC param1 bit 0x2 as STATIC_SCENERY_VISIBLE, while TDSC param1=5 is the reference-trigger discriminator in isReferenceTrigger; these are consumer semantics, not native helper signedness claims."
+    }
+  },
+  "loop_strength_notes": {
+    "ADSC": "header count loaded at 0x426DBC; signed test/jle rejects non-positive; loop index increments at 0x427008 and uses signed jl at 0x427016; object capacity guard compares current counter against limit before storing",
+    "TDSC": "header count loaded at 0x42705E; signed test/jle rejects non-positive; loop index increments at 0x4271D7 and uses signed jl at 0x4271E5; per-entry max field update at 0x4271C9..0x4271D7",
+    "CGRP": "only entered when object field +0x314 equals 0x10003; signed count test/jle; index increments and signed jl at 0x4272A0; each named-group insertion compares object +0x3D55C against +0x3D560 before storing the expanded pair; native constructor initializes +0x3D560 to 0x100",
+    "SENV": "block lookup at 0x4272AA; success dispatches stream/object to vtable call at 0x46D864; no record-count loop assigned in inspected slice",
+    "DOOR": "count is signed loop control; non-positive skips. Each iteration has six bounded string transfers, one fixed 0x18C-dword copy, capacity guard, and signed jl back-edge."
+  },
+  "door_dataflow": {
+    "lookup": "0x4272CF BLK_DOOR",
+    "count": "0x4011AC at 0x427301",
+    "count_guard": "signed test/jle at 0x42730D..0x427312; zero/non-positive skips to 0x427859",
+    "per_entry": "six bounded strings are read/copied, then a raw 0x18C-dword rep movsd span is copied at 0x42766E",
+    "storage": "capacity guard compares object +0x3CD54 against +0x3CD58; index increment at 0x42763D; destination is object +0x24154 + index*0x630; post-processing calls 0x40358C",
+    "loop_end": "entry index increments at 0x427692 and signed jl at 0x42769D back to 0x427318",
+    "limits": [
+      "short reads governed by 0x401234 but no independent validity check proven here"
+    ],
+    "corpus_validation": "All 175 BLK_DOOR blocks match six length-prefixed strings per record: 226 records, zero malformed records, zero leftover bytes. Every record staticName resolves to a same-level SDSC name. Of 452 open/close action references, 450 resolve to same-level TDSC names; the two remaining references are the explicit __NOT_DEFINED__ sentinel in l9_2_1.lvl.",
+    "field_crosscheck": "All 226 LVL cellGroup references and all 226 LVL param1 mask-toggle references resolve to same-level BLK_CGRP names except the same explicit __NOT_DEFINED__ sentinel in l9_2_1.lvl; 91 distinct non-empty param1 group names are used.",
+    "sef_barrier_namespace": "Separate SEF corpus check: 201 non-empty/empty cells_name references across matching SEF files; every non-empty SEF cells_name resolves to a group in that same SEF cell-groups namespace, while 29 empty cells_name values are retained as empty sentinels. These are not BLK_CGRP references.",
+    "door_namespace_l10_1_probe": "For l10_1, SEF doors.cells_name are door3/door2/door1/door4, while the seven BLK_DOOR records use LVL cellGroup names cellgrp_into_top_house, cellgrp_into_gray_house, cellgrp_into_veranda, cellgrp_into_lachuga, cellgrp_into_kuznya, cellgrp_into_furgon, cellgrp_into_storozhka and param1=default. The namespaces and cardinalities differ; no direct cells_name-to-BLK_CGRP mapping is inferred."
+  },
+  "helper_40358C": {
+    "range": "0x0040358C..0x00403697",
+    "calling_convention": "ret 8",
+    "arguments_observed": "ECX table/object; stack argument at +0x20 is string pointer; stack argument at +0x24 is associated value/index",
+    "behavior": "looks up string in chained table using 0x403044-derived bucket; compares bytes; on existing match updates associated value; on miss allocates 0x0C-byte node, copies NUL-terminated string, links node into bucket",
+    "allocation": "node allocation call 0x402FDC with size 0x0C; string allocation uses length+1",
+    "interpretation": "0x40358C is string-to-associated-value table insertion/update, not a generic post-processing black box"
+  },
+  "door_setup_helper": {
+    "routine": "0x00428040",
+    "calling_convention": "ECX object, returns EAX=ECX",
+    "behavior": "zeros six repeated door-state slots at offsets 0x000,0x108,0x210,0x318,0x420,0x528 and clears companion byte flags at +0x04/+0x10C/+0x214/+0x31C/+0x424/+0x52C",
+    "callsite": "0x4272E7 calls 0x428040 before reading BLK_DOOR entries",
+    "limits": [
+      "slot names and field meanings unresolved"
+    ],
+    "source_layout_relation": "initializer offsets 0x000/0x108/0x210/0x318/0x420/0x528 match six 0x108-byte chunks copied into the aggregate before rep movsd"
+  },
+  "door_storage_addressing": {
+    "index_expression": "0x427646..0x427660 simplifies to index * 0x630",
+    "destination_expression": "object + 0x24154 + index*0x630 at 0x427667",
+    "copied_count": "0x18C passed to rep movsd at 0x42766E (raw dword count = 0x630 bytes)",
+    "stride_resolution": "constructor allocator at 0x4279D3 passes element size 0x630 and capacity 0x40; writer and direct accessor use the same 0x630-byte element stride",
+    "writer_index_expression": "0x427646..0x427660 simplifies to index * 0x630",
+    "consumer_index_expression": "0x427ED4..0x427EFB simplifies to index * 0x630",
+    "consumer": "accessor returns object +0x24154 + index*0x630"
+  },
+  "door_accessor_call_chain": {
+    "helper": "0x428900 loads level interface object +0x04, passes caller index unchanged to vtable slot +0x2C, writes returned pointer to caller output, returns -1 on null",
+    "callers": [
+      "0x429BC4..0x429BFB passes its incoming index to 0x428900, then consumes the returned pointer through subobject +0x24 vtable slot +0x28 with copy size 0x104",
+      "0x429C00..0x429C36 passes its incoming index to 0x428900, then consumes the returned pointer through subobject +0x44 vtable slot +0x28 with copy size 0x2000",
+      "0x429C3C..0x429C65 passes its incoming index to 0x428900 and stores the returned pointer at result +0x4CAC"
+    ],
+    "conclusion": "no scaling is observed inside 0x428900 or in this caller/callsite slice; the origin and any earlier transformation of each incoming index remain unresolved"
+  },
+  "control_flow_caution": {
+    "0x427723": "early return block: restores frame and ret 4",
+    "0x427726": "same-frame continuation reached by branch from 0x426AEC; parses additional records",
+    "0x427AC1": "later terminal epilogue: restores frame and plain ret",
+    "conclusion": "0x426490..0x427AC1 is the bounded caller region; do not use 0x427723 as its normal return"
+  },
+  "door_aggregate_source_layout": {
+    "source_base": "ebp-0x664",
+    "chunk_size": "0x108 bytes",
+    "chunk_destinations": [
+      "ebp-0x664",
+      "ebp-0x55C",
+      "ebp-0x454",
+      "ebp-0x34C",
+      "ebp-0x244",
+      "ebp-0x13C"
+    ],
+    "chunk_offsets_from_source_base": [
+      "0x000",
+      "0x108",
+      "0x210",
+      "0x318",
+      "0x420",
+      "0x528"
+    ],
+    "raw_copy": "0x18C dwords = 0x630 bytes, exactly six 0x108-byte chunks in source aggregate",
+    "interpretation": "source aggregate contains six initialized 0x108-byte door-state chunks; writer, allocator, and direct consumer accessor all use the same 0x630-byte element stride."
+  },
+  "door_consumer_accessors": {
+    "0x427ED4..0x427EFB": {
+      "argument": "stack index",
+      "returns": "object +0x24154 + index*0x630",
+      "convention": "ret 4",
+      "raw_role": "door aggregate accessor"
+    },
+    "0x427F70..0x427FBD": {
+      "role": "accessors for unrelated object regions +0x3D57C/+0x3D58C/+0x3D59C/+0x3D57C via 0x403754"
+    },
+    "verification": "writer at 0x427667, allocator at 0x4279D3, and direct accessor at 0x427EF4 all establish object +0x24154 + index*0x630.",
+    "callsite_scan": {
+      "targets": [
+        "0x427ED4",
+        "0x427F00",
+        "0x427F1C",
+        "0x427F4C"
+      ],
+      "direct_rel32_calls_in_text": 0,
+      "immediate_pointer_refs_in_text": 0,
+      "interpretation": "these small accessors are not reached by direct rel32 calls or immediate .text pointer references in the scanned text section; likely installed through a vtable/table outside this bounded scan, so caller index scaling remains unresolved"
+    },
+    "registration_table": {
+      "table_va": "0x00484A00",
+      "table_file_offset": "0x51A00",
+      "entries_near_door_accessor": {
+        "0x00484A0C": "0x00427FAC",
+        "0x00484A10": "0x00427F98",
+        "0x00484A14": "0x00427F84",
+        "0x00484A18": "0x00427F70",
+        "0x00484A1C": "0x00427F4C",
+        "0x00484A20": "0x00427F38",
+        "0x00484A24": "0x00427F1C",
+        "0x00484A28": "0x00427F00",
+        "0x00484A2C": "0x00427ED4",
+        "0x00484A30": "0x00427EC4"
+      },
+      "interpretation": "accessors are registered in a contiguous native method table; direct .text calls are absent because dispatch is indirect through this table",
+      "limits": "table slot names/signature metadata not yet recovered"
+    },
+    "registration_assignment": {
+      "references_to_table_va": "0x004278BD, 0x00427B39",
+      "observed_assignment": "0x00427B39 writes 0x00484A00 into object field [ECX]",
+      "interpretation": "0x00484A00 is assigned as the object method table/vtable during native object initialization; door accessors are part of that table"
+    },
+    "object_initializer": {
+      "routine_start": "0x00427890",
+      "vtable_assignment": "[ECX]=0x00484A00 at 0x004278BB",
+      "state_init": "object +0x318 = 0 at 0x004278C4; subsequent allocation uses initializer 0x428094 with element size 0x114 and capacity 0x80",
+      "interpretation": "0x00484A00 is the method table for the initialized native level/object instance, not merely an isolated door table"
+    }
+  },
+  "native_object_vtable": {
+    "va": "0x00484A00",
+    "entry_count_before_embedded_strings": 32,
+    "entries": [
+      {
+        "slot": "0x0",
+        "va": "0x427fe0"
+      },
+      {
+        "slot": "0x4",
+        "va": "0x427e44"
+      },
+      {
+        "slot": "0x8",
+        "va": "0x427fc8"
+      },
+      {
+        "slot": "0xc",
+        "va": "0x427fac"
+      },
+      {
+        "slot": "0x10",
+        "va": "0x427f98"
+      },
+      {
+        "slot": "0x14",
+        "va": "0x427f84"
+      },
+      {
+        "slot": "0x18",
+        "va": "0x427f70"
+      },
+      {
+        "slot": "0x1c",
+        "va": "0x427f4c"
+      },
+      {
+        "slot": "0x20",
+        "va": "0x427f38"
+      },
+      {
+        "slot": "0x24",
+        "va": "0x427f1c"
+      },
+      {
+        "slot": "0x28",
+        "va": "0x427f00"
+      },
+      {
+        "slot": "0x2c",
+        "va": "0x427ed4"
+      },
+      {
+        "slot": "0x30",
+        "va": "0x427ec4"
+      },
+      {
+        "slot": "0x34",
+        "va": "0x427fc0"
+      },
+      {
+        "slot": "0x38",
+        "va": "0x427ebc"
+      },
+      {
+        "slot": "0x3c",
+        "va": "0x427eb4"
+      },
+      {
+        "slot": "0x40",
+        "va": "0x427eac"
+      },
+      {
+        "slot": "0x44",
+        "va": "0x427e8c"
+      },
+      {
+        "slot": "0x48",
+        "va": "0x427e74"
+      },
+      {
+        "slot": "0x4c",
+        "va": "0x427e5c"
+      },
+      {
+        "slot": "0x50",
+        "va": "0x427e38"
+      },
+      {
+        "slot": "0x54",
+        "va": "0x427e30"
+      },
+      {
+        "slot": "0x58",
+        "va": "0x427e24"
+      },
+      {
+        "slot": "0x5c",
+        "va": "0x427e1c"
+      },
+      {
+        "slot": "0x60",
+        "va": "0x427ea4"
+      },
+      {
+        "slot": "0x64",
+        "va": "0x426234"
+      },
+      {
+        "slot": "0x68",
+        "va": "0x426290"
+      },
+      {
+        "slot": "0x6c",
+        "va": "0x4262ec"
+      },
+      {
+        "slot": "0x70",
+        "va": "0x427c6c"
+      },
+      {
+        "slot": "0x74",
+        "va": "0x4263d0"
+      },
+      {
+        "slot": "0x78",
+        "va": "0x426430"
+      },
+      {
+        "slot": "0x7c",
+        "va": "0x426490"
+      }
+    ],
+    "loader_entry": {
+      "slot": "0x7C",
+      "va": "0x00426490",
+      "interpretation": "the bounded level block-loading region is installed as vtable slot +0x7C"
+    },
+    "limits": [
+      "slot names/signatures remain partially unresolved"
+    ],
+    "setter_getter_pair": {
+      "slot_plus_0x04": "0x00427E44 sets object +0x318/+0x31C from two args",
+      "slot_plus_0x10": "0x00427E5C copies object +0x318/+0x31C to output pair"
+    },
+    "decoded_accessors": {
+      "slot_0x04": "0x00427E44 sets object +0x318/+0x31C from two args",
+      "slot_0x10": "0x00427F98 unrelated/other object accessor; not assigned field semantics here",
+      "slot_0x2C": "0x00427ED4 returns object +0x24154 + index*0x630",
+      "slot_0x30": "0x00427EC4 returns object +0x3CD5C + index*8",
+      "slot_0x38": "0x00427EBC returns object +0x9D3C",
+      "slot_0x3C": "0x00427EB4 returns object +0x2414C",
+      "slot_0x40": "0x00427EAC returns object +0x1B544",
+      "slot_0x44": "0x00427E8C copies object +0x320/+0x324 to output pair",
+      "slot_0x48": "0x00427E74 copies object +0x328/+0x32C to output pair",
+      "slot_0x4C": "0x00427E5C copies object +0x318/+0x31C to output pair",
+      "slot_0x50": "0x00427E38 returns object +0x108",
+      "slot_0x54": "0x00427E30 returns object +0x04",
+      "slot_0x58": "0x00427E24 returns object +0x20C",
+      "slot_0x5C": "0x00427E1C returns object +0x330",
+      "slot_0x60": "0x00427EA4 returns object +0x310",
+      "slot_0x7C": "0x00426490 level block-loading region",
+      "slot_0x64": "0x00426234 reads bitmask from table object +0x330 using (x,y,mask) transformed by low-bit coordinate shifts; ret 0x0C",
+      "slot_0x68": "0x00426290 ORs transformed mask into table object +0x330 using (x,y,mask); ret 0x0C",
+      "slot_0x6C": "0x004262EC clears transformed mask from table object +0x330 using (x,y,mask); ret 0x0C",
+      "slot_0x70": "0x00427C6C validates positive coordinates against object +0x328/+0x32C; returns 1 only when x<+0x328 and y<+0x32C",
+      "slot_0x74": "0x004263D0 loops object +0x3CD5C count; for each entry loads pair at object +0x3CD60 + index*8 and dispatches vtable +0x6C",
+      "slot_0x78": "0x00426430 loops object +0x3CD5C count; for each entry loads pair at object +0x3CD60 + index*8 and dispatches vtable +0x68"
+    },
+    "correction": "slots +0x74/+0x78 are bulk mask dispatch loops, not allocators; allocator calls seen elsewhere at 0x4376DB",
+    "descriptor_accessor_map": {
+      "+0x1C": "0x427F4C → object +0x334 + index*0x114 (TDSC expanded record)",
+      "+0x20": "0x427F38 → object +0x8D3C + index*0x20 (MDSC expanded record)",
+      "+0x24": "0x427F1C → object +0x9D44 + index*0x118 (SDSC slot/header; payload record data begins at +0x9D48)",
+      "+0x28": "0x427F00 → object +0x1B54C + index*0x118 (ADSC slot/header; payload record data begins at +0x1B550)",
+      "+0x2C": "0x427ED4 → door aggregate accessor; writer/consumer stride discrepancy remains documented separately"
+    },
+    "metadata_accessor_map": {
+      "+0x38": "0x427EBC → SDSC count object +0x9D3C",
+      "+0x3C": "0x427EB4 → door count object +0x2414C",
+      "+0x40": "0x427EAC → ADSC count object +0x1B544",
+      "+0x44": "0x427EA4 → object +0x310",
+      "+0x48": "0x427E8C → MHDR dimensions pair object +0x320/+0x324",
+      "+0x4C": "0x427E74 → expanded MHDR dimensions pair object +0x328/+0x32C",
+      "+0x50": "0x427E38 → object +0x108",
+      "+0x54": "0x427E30 → object +0x04",
+      "+0x58": "0x427E24 → object +0x20C",
+      "+0x5C": "0x427E1C → grid table pointer object +0x330",
+      "+0x30": "0x427EC4 → CGRP pair address object +0x3CD5C + index*8",
+      "+0x1C": "0x427F4C → TDSC expanded record object +0x334 + index*0x114 (TDSC count is object +0x8D34)"
+    },
+    "initializer_allocator_contract": {
+      "TDSC": "object +0x334, element_size 0x114, capacity 0x80; count +0x8D34, capacity field +0x8D38",
+      "SDSC": "object +0x9D44, element_size 0x118, capacity 0x100; count +0x9D3C, capacity field +0x9D40",
+      "ADSC": "object +0x1B54C, element_size 0x118, capacity 0x80; count +0x1B544, capacity field +0x1B548",
+      "DOOR": "object +0x24154, element_size 0x630, capacity 0x40; count +0x2414C, capacity field +0x24150"
+    },
+    "shipped_corpus_crosscheck": {
+      "files": 175,
+      "errors": 0,
+      "versions": ["1.3"],
+      "max_observed": {
+        "TDSC_statics": 14,
+        "SDSC_animations": 10,
+        "ADSC_triggers": 62,
+        "DOOR_records": 14,
+        "CGRP_named_groups": 19,
+        "CGRP_cells": 2023
+      },
+      "interpretation": "The six maxima are coverage facts from the 175 shipped levels, not loader limits. Native constructor capacities are independently established only for TDSC/SDSC/ADSC/DOOR; the CGRP group/cell maxima are intentionally not compared to those table capacities."
+    }
+  },
+  "native_grid_accessors": {
+    "table": "object +0x330",
+    "coordinate_transform": "x and y are each shifted right by one; mask shift is (x & 1) + 2*(y & 1), yielding shifts 0,1,2,3",
+    "row_selection": "table[x>>1]",
+    "cell_selection": "row[(y>>1)*5] via scale *8 on y*5",
+    "slot_0x64": "reads cell mask and ANDs with transformed mask",
+    "slot_0x68": "ORs transformed mask into cell",
+    "slot_0x6C": "clears transformed mask from cell via same-address OR/XOR sequence",
+    "limits": [
+      "exact meaning of five 64-bit cell words and mask bit ownership unresolved"
+    ],
+    "bulk_methods": {
+      "0x004263D0": "signed count test/jle; index increment; calls method slot +0x6C with each stored pair",
+      "0x00426430": "signed count test/jle; index increment; calls method slot +0x68 with each stored pair",
+      "argument_flow": {
+        "0x4263D0": "takes object index at stack +0x10 and forwards caller argument stack +0x14 plus each stored pair to slot +0x6C",
+        "0x426430": "takes object index at stack +0x10 and forwards caller argument stack +0x14 plus each stored pair to slot +0x68",
+        "pair_source": "object +0x3CD60 + selected_index*8; pair count from object +0x3CD5C"
+      }
+    },
+    "pair_source_semantics": "the pair table at object +0x3CD5C/+0x3CD60 is populated by the BLK_CGRP loop, not by BLK_DOOR",
+    "slot_semantics": {
+      "vtable_0x64": "reads transformed cell and ANDs caller mask; query/filter path",
+      "vtable_0x68": "ORs transformed mask into grid cell; set/mark path",
+      "vtable_0x6C": "ORs transformed mask then XORs the same mask in the same cell, clearing those mask bits; clear/unmark path",
+      "vtable_0x74_bulk": "iterates CGRP pairs and dispatches each to slot +0x6C",
+      "vtable_0x78_bulk": "iterates CGRP pairs and dispatches each to slot +0x68"
+    },
+    "mask_formula": {
+      "input_coordinates": "CGRP pair x,y or equivalent caller coordinates",
+      "cell_x": "x >> 1",
+      "cell_y": "y >> 1",
+      "subcell_bit_shift": "(x & 1) + 2*(y & 1)",
+      "cell_address": "object +0x330[cell_x][cell_y*5]",
+      "operation": "mask << subcell_bit_shift",
+      "supported_by": "0x426234, 0x426290, 0x4262EC, 0x4263D0, 0x426430"
+    }
+  },
+  "native_grid_allocation_426925": {
+    "dimensions": "BLK_MHDR pair is stored as object +0x320 = width and +0x324 = height; doubled values are stored at +0x328/+0x32C",
+    "top_level": "object +0x330 receives an allocated pointer array with one 4-byte row pointer per MHDR width entry",
+    "row_allocation": "for each MHDR width entry, native allocator receives height * 0x28 bytes; each 0x28-byte element is one four-tile MHDR chunk",
+    "chunk_layout": "within each 0x28-byte native chunk, four uint32 values occupy offsets +0x00/+0x04/+0x08/+0x0C, four sign-extended mask-index values occupy +0x10/+0x14/+0x18/+0x1C, and +0x20/+0x24 are zeroed",
+    "initialization": "0x4269A6..0x4269DF allocates and stores one row pointer per MHDR width entry; 0x4269E1..0x426AC0 reads each four-record MHDR chunk through 0x4011AC/0x401188 and clears per-chunk fields at offsets +0x20/+0x24. The 0x426A70..0x426A7C compare against 0xFFFF follows movswl from the signed 16-bit reader and is not reachable for a raw 0xFFFF sentinel under this call sequence; raw 0xFFFF therefore becomes native -1.",
+    "mask_index_corpus": "Across 6,141,316 serialized MHDR tiles, 5,082,024 (82.79%) contain raw mask index 0xFFFF; the native 0x401188 reader sign-extends these to -1. There are 150 distinct raw uint16 mask-index values.",
+    "mask_index_mdsc_crosscheck": "Across all 175 LVL files, every nonnegative MHDR mask index is below that level's BLK_MDSC count: 1,059,292 nonnegative references, 149 distinct indices, zero out-of-range references. The 5,082,024 raw 0xFFFF values become -1 and represent the no-reference case; this establishes an index relation to MDSC records, not the semantics of those records.",
+    "mask_index_per_level_validation": "The bound check is local to each file's own BLK_MDSC count: all 175 files pass, with 1,059,292 nonnegative references and zero local violations. Across all raw mask-index uint16 values, the only high-bit value is 0xFFFF; no other negative candidate occurs. Largest local valid index is 148 in l93_3.lvl, whose MDSC count is 149.",
+    "boundary": "this allocation path is driven by object +0x320/+0x324 from BLK_MHDR; it does not use TDSC auxiliary field +0x3D568"
+  },
+  "cgrp_dataflow": {
+    "lookup": "0x4271EB BLK_CGRP; only parsed when object +0x314 == 0x10003",
+    "header_count": "4-byte count via 0x4011AC at 0x427220; signed test/jle at 0x42722F..0x427231",
+    "per_entry": "copies one bounded group name via 0x401150/0x40358C; reads packed_value_count via 0x4011AC; allocates count*8 bytes through 0x402FDC and expands raw packed u32 values into two native 32-bit coordinate fields",
+    "coordinate_table_write": "after per-entry processing, stores two expanded coordinate values into object +0x3CD5C + index*8 and object +0x3CD60 + index*8",
+    "table_counter": "object +0x3D55C is the named-group count; 0x427809 compares it against capacity field +0x3D560, and 0x427822 increments it after a successful insertion",
+    "capacity": "native constructor 0x4279FE initializes object +0x3D560 to 0x100 (256 named groups); this is an independently disassembled loader capacity, not inferred from corpus maxima",
+    "bulk_consumer_link": "0x4263D0 and 0x426430 treat +0x3CD5C as per-group positive pair count and +0x3CD60 as a pointer to an array of 8-byte pairs; each loop passes pair[0] then pair[1] plus the caller's extra argument to vtable +0x6C or +0x68 respectively",
+    "vtable_targets": {
+      "slot_0x68": "0x426290; shifts x/y right by one, derives a low-bit mask shift, then ORs the transformed mask into table object +0x330 at row[x>>1] and cell[(y>>1)*5]",
+      "slot_0x6C": "0x4262EC; computes the same table[x>>1][(y>>1)*5] cell and first ORs the transformed mask, then XORs the same mask at that identical address, yielding old_value & ~mask; this is the native clear operation"
+    },
+    "limits": [
+      "CGRP field names and auxiliary object semantics unresolved"
+    ]
+  },
+  "mdsc_runtime_dataflow": {
+    "lookup": "0x426ADA then same-frame continuation 0x427726",
+    "count": "u32 via 0x4011AC at 0x42772E; signed test/jle path",
+    "per_record_raw": "two scalar u32 reads at 0x427748 and 0x427758, followed by 0x4010E8 pair (two u32) at 0x427766",
+    "raw_size": "16 bytes per record, matching binary formula 4 + count*16",
+    "runtime_destination": "expanded record base +0x8D3C; index stride 0x20 (32 bytes); native stores raw record fields 2/3 at expanded +0x00/+0x04, raw field 0 at +0x08, and raw field 1 at +0x0C. Counter +0x9D3C and capacity +0x9D40 govern the corresponding MDSC array.",
+    "asset_crosscheck_boundary": "asset evidence supports raw field 1 as the mask filename candidate and frontend Level.ts uses raw field 0 bit 0 for alternate-mask loading on the checked SEF/pack set; the traced native code does not inspect field 0 bit 0 here, and native field semantics remain limited to the observed reorder and consumer storage.",
+    "limits": "field semantics unresolved"
+  },
+  "lookup_return_behavior": {
+    "match": "0x401075 reads one additional u32 through stream read helper, returns EAX=1 with parser cursor advanced",
+    "miss": "0x40106A returns EAX=0",
+    "calling_convention": "ret 4; ECX parser object; key pointer stack argument",
+    "implication": "successful block lookup leaves the shared parser/stream positioned for the block consumer; SENV dispatch passes this same parser object to global vtable slot 0. A full static reference scan found only the load call at 0x4272BE..0x4272CD and teardown call at 0x426214..0x426220; the vtable target and SENV record loop remain runtime/unresolved."
+  },
+  "stream_read_helper_401234": {
+    "calling_convention": "ret 8; ECX stream object; stack args destination pointer, requested byte count",
+    "fields": {
+      "stream_plus_08": "absolute/end bound used for clamp",
+      "stream_plus_0C": "current cursor/offset, incremented by actual bytes copied",
+      "stream_plus_10": "source base pointer"
+    },
+    "behavior": "copies min(requested, bound-cursor) bytes to destination and advances cursor; returns no byte count"
+  },
+  "memory_stream_bridge_4012f4": {
+    "caller_sites": [
+      "0x4267AE"
+    ],
+    "stream_object": "ECX points to local stream state; offsets +0x08=end/bound, +0x0C=cursor, +0x10=base",
+    "resource_manager": "global 0x46C304; vtable is loaded from [0x46C304]",
+    "sequence": [
+      "slot +0x14 receives resource path and boolean (caller passes 0 for these level loads); returns resource handle",
+      "slot +0x08 is called with that handle and its result is used as the memory size",
+      "0x4011CC grows/reallocates the memory stream to the aligned size",
+      "slot +0x20 receives handle and stream base, filling the memory buffer",
+      "stream cursor +0x0C is reset to zero; success returns 1, failure returns 0"
+    ],
+    "level_path_chain": "0x426794 formats levels\\lvl\\%s.lvl through 0x4362B8; 0x40397C selects a temporary 0x400-byte output region and formats the path through 0x436BEC→0x438DFC; 0x4012F4 then materializes that path as a memory-backed stream before BLK_LVER lookup",
+    "bounded_interpretation": "This establishes the level parser bridge from path string to memory stream and identifies the registry operations, but does not yet assign exact semantic names to manager slots +0x08/+0x14/+0x20.",
+    "helper_contract_40397c": "0x40397C is a path formatter wrapper, not a stream creator; 0x436BEC passes the selected output descriptor and format/varargs to 0x438DFC and returns the selected buffer pointer",
+    "resource_manager_slot_crosscheck": {
+      "crosscheck_site": "0x4039B0..0x403A4A",
+      "slot_0x14": "path lookup with flag 0; returns resource handle",
+      "slot_0x08": "handle-to-payload-size query",
+      "slot_0x20": "handle-to-destination payload transfer; caller compares returned count with expected size",
+      "slot_0x18": "resource-index release: frees cached payload through allocator 0x454810 or closes uncached stream through 0x43615C, clears entry state and zeroes caller index",
+      "confidence": "slot +0x14/+0x08/+0x20 semantics are independently supported by this second caller; +0x18 remains intentionally unresolved"
+    },
+    "resource_manager_vtable": "0x4810D8, installed by constructor 0x40E510",
+    "resource_manager_startup": "0x42CBCA allocates 0x3520 bytes, calls 0x40E510, stores object at global 0x46C304, then calls 0x40E404(object, 0x485A80=\"Data\")",
+    "resource_manager_vtable_layout": {
+      "0x00": "0x40DD8C",
+      "0x04": "0x40E67C",
+      "0x08": "0x40E630",
+      "0x0C": "0x40DDF8",
+      "0x10": "0x40DE44",
+      "0x14": "0x40DE90 (path lookup)",
+      "0x18": "0x40E20C (release resource index)",
+      "0x1C": "0x40E2B8",
+      "0x20": "0x40E358",
+      "0x24": "0x40E6A0"
+    },
+    "resource_manager_root_init": "0x40E404 copies root Data, formats the package enumeration pattern \"%s\\*%s\" with extension \".pak\", enumerates candidate packages, and routes accepted candidates through 0x40D6AC",
+    "package_candidate_loader": "0x40D6AC opens a candidate read-only, validates magic 0x204B4150 (\"PAK \"), reads a following 4-byte field, then registers accepted package metadata; package record field meanings remain partly unresolved",
+    "package_index_registration": "0x40D84C iterates registered package records, reads package index metadata, populates manager tables, and builds name lookup nodes through 0x403728/0x40358C; package record field meanings remain unresolved",
+    "resource_lookup": "vtable +0x14 dispatches through 0x40DE90→0x40DA80; flag-0 path performs OS file probing first, then normalized-name lookup through manager +0x84",
+    "resource_resolver_40da80": "0x40DA80 receives the caller-supplied path, copies it to a local buffer, invokes 0x437925, then performs manager +0x84 lookup. 0x437925 lowercases ASCII A-Z in place (with an alternate locale path when global 0x46C400 is initialized); no insertion of locations\\, level directory, or .wav→.ogg extension is present in this resolver path. Thus contextual SENV rewrites must occur before this native lookup or in a higher-level caller.",
+    "resource_name_index": "The manager name index is a chained hash table: 0x403044 computes the bucket, 0x4031C4 performs exact byte-string lookup, and 0x40358C inserts/updates nodes {name*, value*, next*}; 0x403728 exposes lookup result to resource manager.",
+    "pak_header_verified": "Real Data/*.pak files confirm header: +0x00 \"PAK \", +0x04 zero, +0x08 entry count. Entry records are path_length, exactly path_length bytes, byteLength (decoded payload size), offset; e.g. levels.pak first entry levels\\lvl\\l10_1.lvl has byteLength 0x558C7 and offset 0x866D6.",
+    "pak_payload_verified": "levels.pak l10_1.lvl index record is {byteLength=0x558C7, offset=0x866D6}; payload header DWORD0=1, compressedLength=0x3186 at DWORD1, then zlib stream. Decompression from offset+8 for 0x3186 bytes matches app/public/assets/levels/lvl/l10_1.lvl exactly; codec-1 payload semantics are confirmed.",
+    "package_overlay_precedence": "Native 0x40E404 uses FindFirstFileA/FindNextFileA to enumerate Data\\*.pak; the observed Windows enumeration order has each base archive immediately followed by its .update.3.pak. The native name index updates an existing exact-name node, so the later update entry overrides the base entry. In-tree parser comparison: engineres 7 overlaps/1 different; items 1/1; levels 5/5; scripts 559/20; sdb 7/7; sounds 0.",
+    "pak_parser_validation": "node G:/ws/zlato2/tools/inspect-pak.mjs Data --json validated all 16 archives with zero parser errors; codec 0/1 handling and decoded payload sizes accepted.",
+    "native_payload_consumption": "0x40DB2C confirms package entry consumption order: SetFilePointer(package handle, entry.offset), ReadFile(codec), codec 0 reads entry.byteLength raw bytes; codec 1 reads compressedLength then invokes the decompressor callback path and publishes decoded bytes. This matches tools/inspect-pak.mjs parsePayload.",
+    "native_codec_backend": "0x40DB2C configures codec 1 through 0x430018/0x430184 and invokes decompressor entry 0x4302BC. The codec state is given allocator callback 0x40E660 (allocator vtable +0x04, size multiplication) and release callback 0x40D694 (allocator vtable +0x08); this is the native implementation behind the parser's zlib branch."
+  },
+  "level_initialization_426760": {
+    "path_formats": [
+      "0x484B60=\"%s\\%s.sdb\"",
+      "0x484B6C=\"levels\\pack\\%s\"",
+      "0x484B94=\"levels\\lvl\\%s.lvl\""
+    ],
+    "block_sequence": [
+      "BLK_LVER → state +0x314",
+      "BLK_MPSZ → state +0x318/+0x31C, fallback 0x64/0x64",
+      "global 0x46D858 vtable +0x20 derived allocation",
+      "BLK_MHDR → state +0x320/+0x324",
+      "per-level array initialization",
+      "BLK_MDSC",
+      "BLK_SDSC"
+    ],
+    "detail": "Confirmed static level bootstrap sequence from 0x426760..0x426B2C; this is after the resource-manager memory-stream bridge.",
+    "sdsc_record_table": "BLK_SDSC records are version-dependent, use _NOT_DEFINED_ as bounded default name, store records at state +0x9D48 and auxiliary values +0x9E50/+0x9E54/+0x9E58, and register generated names through 0x40358C; semantic classification remains unresolved.",
+  "sdsc_serialized_validation": {
+    "levels": 175,
+    "records": 309,
+    "record_shape": "u32 packed_param_pair + u32 number + i32 x + i32 y + length-prefixed name",
+    "frontend_split": "the first native u32 is represented by source parser as uint16 param1 + uint16 param2; native reads it as one scalar",
+    "validation": "all BLK_SDSC blocks consume exactly with no malformed records or leftover bytes",
+    "native_alignment": "matches the shipped version 0x10003 branch: two scalar reads, one two-u32 read, then bounded string copy"
+  },
+    "post_descriptor_tables": "BLK_ADSC → table +0x1B550 and aux +0x1B658/+0x1B65C/+0x1B660; BLK_TDSC → table +0x334 and aux +0x43C/+0x440/+0x444, max-id +0x3D568; BLK_CGRP is conditional on version 0x10003.",
+    "wthr_lfls_corpus_validation": "All 175 shipped LVL files contain exactly 4-byte BLK_WTHR and BLK_LFLS payloads. WTHR tuples (type,intensity): (0,0)=80, (1,1)=72, (2,1)=20, (3,1)=2, (2,0)=1. LFLS floor values: 0=26, 1=66, 2=83. This matches the frontend readers and establishes the serialized domains; native weather-manager field semantics remain separately tracked.",
+    "native_key_scope": "PE mapping: image base 0x400000, .data1 RVA 0x7F000, .data1 raw start 0x4C000; key VA 0x484C20 maps to raw file offset 0x51C20. Complete decoded LVL table: 0x484C20 BLK_LVER, 0x484C2C BLK_MPSZ, 0x484C38 diagnostic format \"Block '%s' not found\" (not a block key), 0x484C50 BLK_MHDR, 0x484C5C BLK_MDSC, 0x484C68 _NOT_DEFINED_ sentinel, 0x484C78 BLK_SDSC, 0x484C84 BLK_ADSC, 0x484C90 BLK_TDSC, 0x484C9C BLK_CGRP, 0x484CA8 BLK_SENV, 0x484CB4 BLK_DOOR. BLK_WTHR and BLK_LFLS are absent from this complete verified literal-key table; this does not exclude other native handling paths.",
+    "cgrp_senv_transition": "For version 0x10003, BLK_CGRP count is read, raw packed u32 values expand as signed i16 low/high halves into native coordinate pairs, and a count*8 zeroed allocation is created through 0x402FDC; then BLK_SENV is looked up and, when present, its local parser object is passed to global 0x46D864 vtable slot +0.",
+    "senv_global_abi": "Verified exact loader boundary with llvm-objdump starting at 0x4272BE: 8B 0D 64 D8 46 00 loads global 0x46D864 into ECX; 8D 85 A4 D7 FF FF computes local parser/stream state -0x285C(%ebp); 50 pushes it; 8B 11 loads the vtable; FF 12 at 0x4272CD calls slot +0, and the post-call return EIP is exactly 0x4272CF. A live process capture first read [0x46D864]=0x037479F0, then separately read [0x037479F0]=0x12131E70; VirtualQueryEx classified 0x037479F0 as private heap memory and 0x12131E70 as image memory allocated at Client.dll base 0x12000000. Vtable entries are +0=0x120BDBC0 and +4=0x120BE598, both also Client.dll image addresses. At 0x426214..0x426220, the same global object's slot +4 is called with ECX=this and no explicit stack argument after local state cleanup.",
+    "senv_consumer_layout": "The function boundary is verified from Client.dll 0x120BDBC0: prologue 57 56 55 53 81 EC 1C 01 00 00, this=ECX is copied to EBP, parser argument is loaded from [ESP+0x130] at 0x120BDBCC, the first integer-reader argument push -1 is at 0x120BDBE0, and the corresponding reader call is at 0x120BDBE2. Static disassembly reached from this entry shows the method consuming the parser argument passed by the loader; the live capture confirms the class/vtable target but does not by itself prove a +0 execution hit for an SENV block. It reads header param1 through integer reader 0x12001190, then three 4-byte floating values through 0x12001170, then u32 otherSounds count through 0x12001190. It allocates 0x3C bytes per sound record; the verified string-allocation/copy path stores the resulting string buffer pointer at +0x08, +0x0C..+0x28 are eight 4-byte floating reads, and +0x2C..+0x38 are four integer reads. The numeric record tail is therefore exactly 0x30 bytes / 12 fields; native field meanings are not assigned beyond these widths and offsets.",
+    "senv_table_ownership": "The same 0x120BDBC0 function proves table identity: it allocates count*0x3C at 0x120BDEA1..0x120BDEB4, stores the base in manager object +0x04 and count in +0x08 at 0x120BE118..0x120BE122, then iterates that exact base with 0x3C stride. The consumer loop at 0x120BE090 reads object +0x04/+0x08, accesses record +0x34 and +0x08, and dispatches either Client.dll 0x120BFE98 or 0x120BFF54. The separate method beginning 0x120BE250 processes each record, clears record +0x04, and passes record +0x00 to 0x120BF2BC; this is not sufficient to classify it as a destructor or to establish release of record +0x08. This establishes the 0x3C table as the SENV manager table and separates it from the unrelated 0x54-byte weather-transition records. Within this SENV table, bits 0x10, 0x20, and 0x40 of +0x34 are directly tested by the consumer; their domain meanings remain unassigned.",
+    "senv_dispatch_callees": "The SENV consumer's two direct callees were inspected from their own entries: 0x120BFE98 returns ret 4, receives record +0x00 as its key from the consumer, resolves that key through 0x120C0DCC, then checks the matching registry entry +0x00 before calling 0x120BF8C4 and 0x120C0C1C. 0x120BFF54 returns ret 0x14, receives the parsed SENV count as arg1 and record +0x08 as arg2, resolves/registers arg1 through 0x120C0DCC/0x120C1268, and normalizes arg2 through 0x120BEF2C. This establishes two distinct key paths without assigning semantic names to the registry fields.",
+    "senv_resource_registry_lookup": "Client.dll 0x120C0DCC is a registry-index lookup: it requires manager field +0x4068 to be initialized, reads entry count from +0x18 and table base from +0x14, compares the single stack key against entry +0x04 in a table with 0x10-byte entry stride, returns the matching index, and returns -1 on failure. The verified SENV consumer passes record +0x00 to 0x120BFE98, which uses it as the lookup key; the BFC00/BFF54 paths pass their caller arg1, which is the parsed SENV count at this call site. record +0x08 is not directly passed to 0x120C0DCC in these dispatch paths. Helper 0x120C1268 confirms that +0x04 is the registry key slot because it registers a missing key there. Remaining registry entry semantics are unassigned.",
+    "senv_registry_lifecycle": "The registry helpers establish mutable lifecycle semantics. Client.dll 0x120C1268 registers a missing key by allocating a new table, copying count*0x10 bytes, storing the key at new entry +0x04, setting +0x00=-1 and +0x08/+0x0C=0, then incrementing +0x18. Client.dll 0x120C0C1C resolves a key, invokes 0x120C0824 for a new table, copies entries around the removed 0x10-byte slot, calls 0x120C09E4 with the removed entry values, frees the old table, and decrements the registry count. Client.dll 0x120BF8C4 resolves a key and reads entry +0x0C before forwarding it through the import thunk 0x120D248E; therefore +0x0C is an external-API state/handle candidate, but the API semantics remain unassigned.",
+    "senv_key_lifetime": "The registry stores each caller-supplied key pointer/value verbatim at entry +0x04. The verified method at 0x120BE250 passes record +0x00, not record +0x08, to 0x120BF2BC; that helper operates a separate registry area at manager +0x4058/+0x405C and can create an entry for the record +0x00 key. record +0x08 is consumed as a resource-name input by 0x120BEF2C in the BFC00/BFF54 paths, but its ownership and lifetime remain unresolved.",
+    "senv_bff54_argument_mapping": "At the SENV consumer call site 0x120BE1F3..0x120BE203, the five arguments to 0x120BFF54 are pushed in reverse order as: arg1=parsed SENV count (EBX), arg2=record +0x08, arg3=0, arg4=derived flag from record +0x34 bits 0x20/0x40, arg5=0. Inside 0x120BFF54, 0x120C0DCC and 0x120C1268 consume arg1, while 0x120BEF2C consumes arg2. Therefore the BFF54 registry key is the parsed count at this call site, not record +0x08.",
+    "senv_flagged_dispatch_mapping": "The bit-0x10 branch at 0x120BE1B8..0x120BE1CF performs six real pushes before call 0x120BFC00; the callee prologue pushes EDI/ESI and subtracts 0x150, so its original stack parameters are exactly arg1=[ESP+0x15C], arg2=[ESP+0x160], arg3=[ESP+0x164], arg4=[ESP+0x168], arg5=[ESP+0x16C], arg6=[ESP+0x170]. The caller values are arg1=EBX, arg2=record +0x08, arg3=derived bit flag, arg4=0, arg5=the value loaded into ESI before the push sequence, and arg6=0. BFC00 resolves/registers arg1 through 0x120C0DCC/0x120C1268 and passes arg2 to 0x120BEF2C; these are true six ABI parameters, consistent with its ret 0x18.",
+    "senv_record_runtime_slot": "The record table is zero-initialized before parsing. In the consumer, successful BFF54 dispatch at 0x120BE20C..0x120BE20F stores EBX (the parsed SENV count at this method boundary) into record +0x00. The bit-0x10 branch later passes the current record +0x00 to BFE98, so record +0x00 is a runtime registry value/key slot rather than the record +0x08 string buffer. The BFC00 path writes auxiliary-table entry +0x00 as state values 1/2; it does not establish a direct write to the SENV record +0x00.",
+    "senv_bfc00_success_state": "The bounded tail of 0x120BFC00 proves a success-state write in the manager's auxiliary per-key table, not automatically in the primary registry object. With the prologue-adjusted offsets, it reads BFC00 arg3 at [ESP+0x164], writes auxiliary entry +0x00 as 1 when arg3 is nonzero and 2 when arg3 is zero, and writes auxiliary entry +0x0C=0. Before calling 0x120C0E78, the three repeated reads are relative to the changing ESP: the first reads original BFC00 arg6 at pre-push [ESP+0x170], the second reads original arg5 at pre-push [ESP+0x16C], and the third reads original arg4 at pre-push [ESP+0x168]. After BFE63, EAX is not used as the +0x08 value: BFE80..BFE86 load EDX from the secondary table expression [manager+0x401C + secondary_index*0x94 +0x04] and store it through the auxiliary table expression [manager+0x4014 + auxiliary_index*0x10 +0x08]. The primary c0dcc registry is rooted at registry_obj=[manager+0x4068], with registry_obj+0x14/+0x18 holding its table/count; no alias with auxiliary +0x4014/+0x4018 is established.",
+    "senv_c0e78_secondary_table": "Client.dll 0x120C0E78 is a separate five-argument manager method with ret 0x14. At its BFC00 call, the changing-ESP push order is: c0e78 arg1=BFC00 arg3 (state 1/2), arg2=BFC00 local normalized-string buffer pointer, arg3=BFC00 arg4, arg4=BFC00 arg5, arg5=BFC00 arg6. Because BFC00 arg1 is nonzero, this call enters the state-dependent branch at 0x120C10AB and does not execute the arg1=0 new-record/SampleLoad block. A distinct caller at 0x120C0141 pushes c0e78 arg1=0, a local buffer as arg2, and three caller values as args3..5; that zero-arg1 call is the creation/reload path that allocates/grows manager +0x401C/+0x4020 records, copies the normalized string to record +0x10, and can reach DARE_SampleLoad@24. The secondary record +0x04 is written at 0x120C1056 from the SampleLoad EAX on that zero-arg1 path; BFC00 does not store c0e78's return value into auxiliary +0x08.",
+    "senv_c0e78_state_split": "The first c0e78 argument is a real branch selector read from post-prologue [ESP+0x18] at 0x120C0FB4. arg1=0 enters 0x120C0FCE..0x120C1041, the new-secondary/SampleLoad path. arg1=1 jumps to 0x120C11FD, where _DARE_StreamCreateFile@20 returns a new value written to secondary +0x04 at 0x120C121F. arg1=2 enters 0x120C10C1, performs the object-vtable +0x14/+0x08/+0x04/+0x20/+0x18 operations, then calls _DARE_StreamCreateFile@20 and writes its result to secondary +0x04 at 0x120C1182. Thus the SENV BFC00 path is state-dependent reuse-or-stream-create, while the arg1=0 creation/reload path is the separate SampleLoad producer; the direct SENV→SampleLoad connection is not promoted.",
+    "senv_c0e78_zero_path_caller": "The zero-arg1 call at 0x120C0141 is inside the separate method beginning at 0x120C00FC, not inside BFC00. That method first scans the secondary/auxiliary state for an existing key, then on its zero-result branch builds a local string argument and calls c0e78 with final push order corresponding to arg1=0, arg2=local buffer, and three caller-frame values as args3..5. This is the only proven route from the inspected callers into c0e78's SampleLoad creation/reload branch; BFC00's call remains the state-dependent secondary-resource route, where state 1 and state 2 have distinct StreamCreateFile/vtable behavior.",
+    "senv_auxiliary_register_helper": "Client.dll 0x120C1268 is the auxiliary-table registration helper, not a replacement for primary c0dcc lookup. It first calls 0x120C0DCC with its key argument [ESP+0x14] and returns -1 unless that primary lookup reports missing. For a missing primary key it allocates/copies the auxiliary table at manager +0x4014/+0x4018, stores the key at auxiliary entry +0x04, initializes +0x00=-1, +0x08=0, +0x0C=0, increments auxiliary count +0x4018, and returns 0. The primary lookup object is registry_obj=[manager+0x4068], whose table/count fields are registry_obj+0x14/+0x18.",
+    "senv_auxiliary_value_consumer": "Client.dll 0x120C0990 confirms a consumer of auxiliary entry +0x08 without collapsing table ownership. It first resolves the key through primary 0x120C0DCC using registry_obj=[manager+0x4068] and registry_obj+0x14/+0x18, then uses the returned primary index to read [manager+0x4014 + index*0x10 +0x08], passes that value with a local output buffer to import thunk 0x120D2494, and returns 1 only when the imported output has bit 0x08 set. This proves auxiliary +0x08 is an externally consumed per-key value; the shared index relationship is observed, but primary/auxiliary table aliasing is not proven.",
+    "senv_auxiliary_state_invalidation": "Client.dll 0x120C07C4 is a one-argument auxiliary-state maintenance method. It scans manager +0x4014/+0x4018; when the caller value equals an auxiliary entry +0x0C but differs from that entry's +0x08, it clears auxiliary entry +0x0C to zero. It does not alter the primary registry object or the secondary +0x401C table. The separate caller path at 0x120BF8C4 first reads auxiliary +0x0C, pushes that value to thunk 0x120D248E, then compares +0x0C with +0x08 and clears +0x0C when they differ. Live IAT resolution maps 0x120D248E to Dare.dll+0x7BF0, _DARE_ChannelStop@4. Thus the old +0x0C value is explicitly submitted to ChannelStop before conditional table cleanup; c07c4 itself remains state-table cleanup, not the stop operation.",
+    "senv_auxiliary_state_update": "The caller at 0x120BF928 computes a new result through DARE sample-play imports, calls 0x120C07C4(new_result), then stores that same result into the selected auxiliary entry +0x0C. The narrow dump shows this is a separate sequence from the old-state path at 0x120BF8C4: old +0x0C is stopped by DARE_ChannelStop@4 before cleanup, while the new nonzero playback return is only passed to c07c4 and written to +0x0C. No channel-handle type is inferred beyond these observed API arguments and table writes.",
+    "senv_dare_audio_imports": "Separate exact-entry disassembly confirms: Dare.dll 0x10003940 is _DARE_SampleGetInfo@8 and returns 1/0 while copying 15 dwords of sample metadata to its second argument; Dare.dll 0x10005570 is _DARE_SamplePlay3DEx@32 and calls _DARE_SampleGetInfo@8 internally. Live IAT resolution maps Client.dll thunk 0x120D2494 to Dare.dll+0x3940 and thunk 0x120D249A to Dare.dll+0x5570. Therefore auxiliary entry +0x08 is passed as the first sample/resource argument to DARE_SampleGetInfo in 0x120C0990 and to DARE_SamplePlay3DEx in the 0x120BF928 update path. This identifies the SENV auxiliary value as an audio sample/resource reference at the API boundary; channel/state result semantics remain separate and unresolved.",
+    "senv_dare_playback_branch": "The exact Client.dll 0x120BF928 branch resolves three additional IAT targets. Thunk 0x120D24A0 maps to Dare.dll+0x4AC0, _DARE_SamplePlayEx@24; thunk 0x120D24A6 maps to Dare.dll+0x7340, _DARE_StreamPlay@16. When the DARE_SampleGetInfo-derived bit 0x08 is set, c0bf928 calls DARE_SamplePlay3DEx@32 with auxiliary +0x08 as the first argument; otherwise it calls DARE_SamplePlayEx@24 with the same first argument. The nonzero return from either sample-play API is passed to 0x120C07C4 and stored as auxiliary +0x0C. When that playback return is zero, c0bf928 instead calls thunk 0x120D2458, resolved to _DARE_SampleSetVAMParams@12 with the same sample reference and two immediate values, tests its return, and then takes the observed zero-result branch. The evidence establishes only the return/result token and exact table writes; it does not assign a channel-handle type.",
+    "senv_channel_token_lifecycle": "All static Client.dll callsites of thunk 0x120D248E were enumerated. Besides auxiliary +0x0C at 0x120BF905, manager teardown at 0x120C0507 calls DARE_ChannelStop@4 with literal zero, and secondary-table removal paths at 0x120C0BE2 and 0x120C0BFE pass secondary record +0x04 to the same DARE_ChannelStop@4 thunk before removing/replacing the record. In the playback update path 0x120BF928, the nonzero sample-play result is written to auxiliary +0x0C; later the same function passes auxiliary +0x0C as the first argument to thunk 0x120D2482, resolved to DARE_ChannelSetAttributes@16, then calls thunk 0x120D2464, resolved to DARE_Apply3D@0. This establishes a shared audio-token lifecycle across auxiliary +0x0C and secondary record +0x04: values are accepted by ChannelStop, and the auxiliary value is also accepted by ChannelSetAttributes. The exact token type remains unnamed.",
+    "senv_channel_attribute_abi": "At Client.dll 0x120BF928, in the successful post-playback branch at 0x120BFB03-0x120BFB19, the function has returned from the stdcall position call and is back at its base stack pointer. It pushes literal -0x65, then reads `[ESP+0x70]` as original arg7, pushes it, reads `[ESP+0x70]` again as original arg6, and pushes it, followed by auxiliary +0x0C. Stdcall therefore presents `_DARE_ChannelSetAttributes@16` as `(auxiliary +0x0C, original arg6, original arg7, -0x65)`. The zero-result branch at 0x120BFB25-0x120BFB3E reads original arg8, then original arg7, then original arg6, followed by auxiliary +0x0C; it therefore presents `(auxiliary +0x0C, original arg6, original arg7, original arg8)`.",
+    "senv_playback_callers": "Static Client.dll scan found nine direct call instructions to 0x120BF928: 0x120A132D, 0x120BD35C, 0x120BD455, 0x120BF259, 0x120BF725, 0x120C034E, 0x120C1368, 0x120C1387, and internal helper 0x120BFB97. The internal helper is excluded when counting external callers. A concrete external caller at 0x120BF240 pushes the nine stack arguments in order (arg9=1, arg8=-0x65, arg7=0, arg6=-1, arg5=0, arg4=0, arg3=0, arg2=0, arg1=EBX). The arg9>0 test at 0x120BF935 only triggers the preliminary 0x120BF8C4 old-state stop/cleanup call; it does not select the 3D-versus-normal playback branch. That branch is selected later from c0990/SampleGetInfo metadata bit 0x08. The concrete caller therefore confirms the frame mapping, but not a semantic resource name.",
+    "senv_channel_position_abi": "The exact Client.dll thunk 0x120D246A resolves through the live IAT to Dare.dll+0x8F20, _DARE_ChannelSet3DPosition@16. Dare disassembly shows argument 1 is the packed channel token supplied from auxiliary entry +0x0C. Arguments 2-4 are optional pointers: when non-null, DARE loads three scalar components at offsets 0, 4, and 8, compares them with a current vector returned through channel-object vtable slots +0x28, +0x14, and +0x2C, and writes changed components through slots +0x4C, +0x38, and +0x50. In Client.dll 0x120BF928, after the four-register save and 0x40-byte local allocation, original stdcall arguments map to current stack offsets arg1=+0x54 through arg9=+0x74. At 0x120BFAE5-0x120BFAFE, the pushes resolve to original arg4, original arg3, original arg2, then auxiliary +0x0C; stdcall therefore presents `_DARE_ChannelSet3DPosition@16` as `(auxiliary +0x0C, original arg2, original arg3, original arg4)`. The SENV caller at 0x120BD455 consequently supplies one non-null local vector pointer as original arg2 and nulls as original args 3/4; record +0x00 is only original arg1 used by the registry lookup, not a DARE position pointer.",
+    "senv_position_update_sequence": "The direct 0x120BFAFE position call is inside the StreamPlay branch of the 0x120BF928 playback/update routine, after thunk 0x120D24A6 → `_DARE_StreamPlay@16` returns and after the resulting token is placed in auxiliary entry +0x0C. The routine calls ChannelSet3DPosition with original args 2/3/4 as its three optional vector-pointer arguments, then calls ChannelSetAttributes with original args 6/7 and literal -0x65, and finally calls thunk 0x120D2464 → `_DARE_Apply3D@0` with no explicit stack arguments. This wording is branch-specific; it does not claim that the separate SamplePlay branches converge at 0x120BFAFE.",
+    "senv_record_playback_caller_0xbd455": "The concrete SENV scheduler call at Client 0x120BD455 supplies `_120BF928` arguments as exactly nine pushes: arg9 at 0x120BD43C, arg8 at 0x120BD43D, arg7 at 0x120BD441, arg6 at 0x120BD442, arg5/arg4/arg3 at 0x120BD444-0x120BD446, arg2 as the local-vector pointer at 0x120BD451, and arg1=record +0x00 at 0x120BD452. There is no tenth argument push in this sequence; `ret 0x24` removes exactly 36 bytes for these nine arguments. Before the seven final pushes, local vector storage at `(%ESP), 0x4(%ESP), 0x8(%ESP)` is populated from record +0x0C/+0x10/+0x14; the bit-0x04 trigonometric transform updates its first two components. After those pushes, `lea 0x1C(%ESP)` points back to that three-component local vector, which is original arg2. Therefore BF928 receives arg1=record +0x00, arg2=vector*, arg3=0, arg4=0, arg5=0, arg6=-1, arg7=record +0x2C, arg8=-0x65, arg9=(record +0x34 bit 0x80 != 0). In BFAE5, the three position pushes resolve to original arg4, arg3, arg2; the DARE call consequently receives `(auxiliary +0x0C, vector*, 0, 0)`.",
+    "senv_dare_apply3d_contract": "Dare.dll `_DARE_Apply3D@0` at RVA 0x5C20 performs no per-channel lookup and takes no arguments. It checks global object 0x10161034, then calls that object's vtable slot +0x44; success returns 1 and clears global error 0x10161078, while a missing global object returns 0 and sets error 0x15. Therefore the Client call immediately after ChannelSet3DPosition and ChannelSetAttributes is a global commit/apply operation for pending 3D state, not another channel-token update.",
+    "senv_bff54_registry_state": "The five-argument 0x120BFF54 ABI is confirmed by ret 0x14; after its prologue, arg1=[ESP+0x164], arg2=[ESP+0x168], arg3=[ESP+0x16C], arg4=[ESP+0x170], arg5=[ESP+0x174]. It looks up/registers arg1 through primary 0x120C0DCC on registry_obj=[manager+0x4068], registry_obj+0x14/+0x18, normalizes arg2, scans the secondary +0x401C table by normalized string, initializes/updates the separate auxiliary +0x4014/+0x4018 table with +0x00=0 and +0x0C=0, and on a matching secondary record increments auxiliary +0x0C and stores the secondary record's +0x04 value into auxiliary +0x08. arg4 is tested at 0x120C00CC and, when nonzero, triggers the separate 0x120BF730 path. Thus the +0x08 value is proven for the auxiliary per-key table, not for the primary c0dcc registry entry.",
+    "senv_bf730_optional_dispatch": "Client.dll 0x120BF730 is a seven-argument wrapper with ret 0x1C. It looks up its first parameter through primary 0x120C0DCC on registry_obj=[manager+0x4068] and registry_obj+0x14/+0x18, requires that primary registry entry +0x0C to be nonzero, then forwards that primary registry state plus the remaining six arguments to import thunk 0x120D245E. In BFF54, arg4=[ESP+0x170] gates this call; the callsite supplies arg1=EBX, arg2=-1, arg3=0x41700000, arg4=0x42340000, arg5=0, arg6=0x168, arg7=0x64. The imported API semantics remain unresolved; no equivalence between the primary object and auxiliary +0x4014/+0x4018 table is established.",
+    "senv_sample_load_token": "On the zero-arg1 c0e78 creation/reload path only, Client.dll thunk 0x120D24E8 resolves through 0x120F5034 to Dare.dll+0x3EC0, _DARE_SampleLoad@24. Its EAX is written to secondary record +0x04 at 0x120C1056. Secondary removal later passes +0x04 to DARE_ChannelStop@4. This proves the zero-arg1 resource token provenance, but does not assign the same producer to BFC00 state 1/2 updates.",
+    "senv_state_stream_create": "For c0e78 state 1 at 0x120C11FD, thunk 0x120D24EE resolves through IAT 0x120F5030 to Dare.dll+0x6620, _DARE_StreamCreateFile@20. Five pushes precede the call: the pre-branch EBX value, zero, zero, a value loaded from the caller frame into EBX, and zero last; stdcall therefore presents (arg1=0, arg2=loaded-EBX, arg3=0, arg4=0, arg5=pre-branch-EBX). The returned EAX is written to secondary record +0x04 at 0x120C121F. This is a separate state-1 producer and can feed the later BFC00 copy secondary +0x04 → auxiliary +0x08.",
+    "senv_state2_resource_operations": "For c0e78 state 2, 0x120C10C1 calls the object at global 0x12110F38 vtable +0x14 with one caller-derived value and zero; its EAX is passed to the same object's vtable +0x08, whose EAX is then passed with two zero arguments to global 0x12110F4C vtable +0x04. The +0x04 result is stored in secondary record +0x08 at 0x120C1121. The code then calls 0x12110F38 vtable +0x20 with the secondary +0x08 value and vtable +0x18 with a local output pointer; their return values are not consumed in the bounded path. Finally it calls _DARE_StreamCreateFile@20 with five pushes: 1, secondary +0x08, 0, the earlier vtable +0x08 result, and the earlier vtable +0x14 result; the returned EAX is stored in secondary +0x04 at 0x120C1182. Vtable slots remain named only as operations.",
+    "senv_stream_createfile_internal_abi": "Dare.dll _DARE_StreamCreateFile@20 at 0x10006620 uses arg1 as a mode selector. With the post-prologue frame, [ESP+0x9E0] is arg2, [ESP+0x9E8] is arg4, and [ESP+0x9EC] is arg5. When arg1 is nonzero, the diagnostic helper receives pushes (arg5, arg4, format), so its format resolves to `DARE_StreamCreateFile( mem = TRUE, length = arg4, flags = arg5 )`; for Client state 2 these are length=the earlier vtable +0x08 result and flags=the earlier vtable +0x14 result. When arg1 is zero, the helper receives pushes (arg5, arg2, format), resolving to `DARE_StreamCreateFile( mem = FALSE, file = arg2, flags = arg5 )`; the `mp3` literal is then used by the following preparation path. The non-memory branch opens the supplied path through KERNEL32 CreateFileA with (desiredAccess=0x80000000, shareMode=0, security=0, creationDisposition=3, flagsAndAttributes=0, template=0), then uses ReadFile, GetFileSize, and CloseHandle. The function has multiple failure returns of zero and at least one successful music-preparation return of 0x6FFFFFFF; Client.dll nevertheless stores the returned EAX in secondary +0x04. This proves StreamCreateFile's corrected argument roles and concrete file-open operations at the Dare boundary, but does not prove that its result type is identical to DARE_SampleLoad's result beyond their common acceptance by later ChannelStop paths.",
+    "senv_stream_createfile_xrefs": "The complete Client.dll direct-call scan finds exactly two call instructions to thunk 0x120D24EE: 0x120C116B (c0e78 arg1=2 path) and 0x120C1208 (c0e78 arg1=1 path). Their EAX results are stored at secondary record +0x04 at 0x120C1182 and 0x120C121F respectively. The separate c0e78 arg1=0 path uses thunk 0x120D24E8/_DARE_SampleLoad@24 instead. In the adjacent cleanup routine, ChannelStop@4 calls are at 0x120C0BE2 and 0x120C0BFE, while StreamFree@4 thunk 0x120D24E2 is called at 0x120C0BF0 and 0x120C0C11. The BFC00 path reads the same secondary +0x04 field at 0x120BFE80 and copies it to auxiliary +0x08 at 0x120BFE86. No claim is made here that the Dare return 0x6FFFFFFF is a universal sentinel: the bounded body shows it only on one successful music-preparation branch, while other successful branches continue through the common stream-resource construction path.",
+    "senv_stream_createfile_return_token": "The common successful epilogue of Dare.dll _DARE_StreamCreateFile@20 at 0x100070D3 reads local [ESP+0x14], not an original argument. That local is initialized to 1 at 0x10006837 and updated by the free-record scan at 0x10006844/0x10006869; the same value is used at 0x10006E50 as the 1-based stream-record index, where it selects indexed records with stride 0x4C8. The allocation scan increments through indices 1..0x3FF and rejects index 0x400. The epilogue adds 0x60000000 to this stream-record index and stores the token in the indexed slot [0x1002F030 + 0x4C8*index], while the associated record data is rooted at [0x1002F08C + 0x4C8*index]; it then clears global error state 0x10161078 and returns the encoded token in EAX. Thus the result is an encoded Dare stream-record token, not a raw CreateFileA handle, source pointer, or internal stream-object pointer.",
+    "senv_stream_token_channelstop_decode": "Dare.dll _DARE_ChannelStop@4 confirms the returned StreamCreateFile value is a packed stream/channel token, not a raw Win32 handle. It first special-cases token 0x6FFFFFFF to _DARE_MusicStop@0. For other nonzero tokens it derives a channel slot as token & 0x3FF and a stream-record value as token & 0x0FFFFFFF; the latter participates in the 153*value*8 calculation, yielding the 0x4C8 record stride seen in StreamCreateFile, while the former selects the separate channel slot. The selected channel entry is cleared before resource-specific cleanup. This links the token masks to Dare's stream-record and channel tables without conflating their indices.",
+    "senv_streamfree_semantics": "Dare.dll _DARE_StreamFree@4 at 0x10007100 uses the same token contract. Token 0x6FFFFFFF is the music token and calls IsMusicPrepared/MusicFree. Otherwise it masks token to 0x0FFFFFFF, computes the stream-record address with the 0x4C8 stride, and requires the record's stored token high nibble to equal 0x60000000. It separately masks the original token to 0x3FF for the channel-slot table. For the selected stream record, 0x10007181 unconditionally calls vtable slot +0x48 on field [0x1002F08C + 0x4C8*index]; then fields [0x1002F08C + stride*index], [0x1002F090 + stride*index], and [0x1002F094 + stride*index] are conditionally released through vtable slot +0x08 and cleared. The token field [0x1002F030 + stride*index] is cleared. The handle at [0x1002F0C8 + stride*index] is conditionally closed when state [0x1002F0C0 + stride*index] is zero, followed by additional resource cleanup and global error reset. These are indexed absolute fields; the earlier shorthand +0x08/+0x0C/+0x10 was incorrect.",
+    "senv_stream_getlength_decoder": "Dare.dll _DARE_StreamGetLength@4 at 0x10007250 independently confirms the low-10-bit record selector. It computes index = token & 0x3FF, derives the same 0x4C8 stride, checks [0x1002F030 + stride*index] for a live token, and returns the dword at [0x1002F0BC + stride*index]. Missing records return -1 and set global error 5; successful lookup clears the error state. The raw body does not establish that this dword is a numeric length: StreamFree accesses the same field as an object pointer and invokes vtable slot +0x48. Client.dll has no named _DARE_StreamGetLength@4 import in its import table, so no Client consumer is promoted from the current evidence.",
+    "senv_stream_getfileposition_decoder": "Dare.dll _DARE_StreamGetFilePosition@8 at 0x100072B0 repeats index = token & 0x3FF and the 0x4C8 slot lookup. It rejects an empty token with error 5, accepts only mode 0 or mode 2 (other modes return -1 and set error 0x14), clears the error on success, then returns the dword at slot field +0xB8 for mode 0 or +0xBC for mode 2. These fields remain unnamed: the raw function establishes only the mode-to-field mapping, not numeric types. No named Client.dll import for this export was found.",
+    "senv_streamplay_consumer": "Client.dll has exactly one direct call to StreamPlay thunk 0x120D24A6 (the thunk jumps through IAT cell 0x120F505C to Dare.dll _DARE_StreamPlay@16): 0x120BFAD0. Its push order is `push frame_value; push flag; push 1; push [auxiliary +0x08]`, so stdcall receives arg1=auxiliary +0x08 token, arg2=1, arg3=0/4, arg4=frame_value. Dare.dll _DARE_StreamPlay@16 validates non-music tokens by masking token & 0x0FFFFFFF to verify the indexed record high nibble 0x60000000, then token & 0x3FF selects the 0x4C8 record. If the channel is already active, it returns 1. Otherwise it may stop an existing channel token in slot +0x08, update slot +0xB8/+0xB4, set slot +0x9C when flag bit 0x04 is present, and continue the vtable playback setup. The terminal success path returns 1 and clears global error; observed failure paths return 0 with global error 1 or 5. Field types remain unresolved.",
+    "senv_audio_import_crosscheck": "The exact Client import table for 0x120F5044..0x120F5060 is: 0x120F5044=_DARE_Free@0, 0x120F5048=_DARE_Stop@0, 0x120F504C=_DARE_CDFree@0, 0x120F5050=_DARE_MusicFree@0, 0x120F5054=_DARE_MusicStop@0, 0x120F5058=_DARE_Get3DPosition@16, 0x120F505C=_DARE_StreamPlay@16, 0x120F5060=_DARE_SamplePlayEx@24. In the member routine beginning at 0x120C0474 (ECX copied to EDI), call 0x120C04FB invokes thunk 0x120D24B2 through IAT 0x120F5054 with no pushes; the following direct calls are 0x120C0500→thunk 0x120D24B8/IAT 0x120F5050 (MusicFree), 0x120C0507→thunk 0x120D248E/IAT 0x120F506C (ChannelStop) with pushed zero, and 0x120C050C/0x120C0511/0x120C0516→thunks 0x120D24BE/0x120D24C4/0x120D24CA (CDFree/Stop/Free). These are observed neighboring audio imports in the shutdown routine; their deeper semantics are not promoted here. StreamPlay remains 0x120D24A6 → IAT 0x120F505C → _DARE_StreamPlay@16.",
+    "senv_manager_shutdown": "The routine beginning at Client.dll 0x120C0474 is the SENV/audio manager shutdown path. It first checks manager +0x405C; when nonzero it checks +0x4058, calls global 0x12110F4C vtable slot +0x08 on that object if present, then clears +0x4058 and +0x405C. It executes the observed audio shutdown tail (MusicStop, MusicFree, ChannelStop(0), CDFree, Stop, Free). It then checks auxiliary count/table +0x4018/+0x4014, calls global vtable slot +0x08 on the auxiliary table object, and clears +0x4014. For secondary count/table +0x4020/+0x401C, it iterates records with stride 0x94, calls global vtable slot +0x08 on each nonzero record field +0x08, clears that field, then releases the secondary table object. Finally it clears registry/object pointers and counts at +0x4068, +0x4064, +0x4060, +0x4014, +0x4018, +0x401C, +0x4020, +0x4058, +0x405C, and +0x4054. This establishes the caller role as manager destruction/reset, not an isolated MusicStop operation.",
+    "senv_manager_initialize": "The routine at Client.dll 0x120C0600 is the manager initialization/reload path and takes three stdcall arguments at [ESP+0x14], [ESP+0x18], [ESP+0x1C] after its prologue. If manager +0x4068 is already nonzero, it calls shutdown 0x120C0474 first. It then clears +0x4060, +0x4014, +0x4018, +0x401C, +0x4020, +0x4058, +0x405C, and +0x4054. It initializes two local/container objects through IAT 0x120F517C=InitializeCriticalSection, sets +0x4064=1 and +0x4068=1, then calls thunk 0x120D24D0→IAT 0x120F5040=_DARE_Init@16 with pushes `arg3`, `4`, `arg2`, `arg1`; DARE therefore receives `(arg1=manager arg1, arg2=manager arg2, arg3=4, arg4=manager arg3)`. On failure it clears +0x4064 and retries with pushes `arg3`, `0`, `arg2`, `arg1`; finally it clears +0x4068 if the retry also fails. On success it stores manager arg3 at +0x4060, calls thunk 0x120D2488→IAT 0x120F5070=_DARE_CDInit@4 with a single pushed zero, then calls thunk 0x120D24D6→IAT 0x120F503C=_DARE_Start@0 and returns +0x4068. The exact meanings of the DARE_Init payload arguments remain unresolved.",
+    "senv_manager_constructor": "The constructor at Client.dll 0x120C06EC sets vtable 0x12132038, constructs an embedded object at +0x04 via helper 0x12004494 with size 8, then explicitly zeros +0x4014, +0x4018, +0x401C, +0x4020, +0x4054, +0x4058, +0x405C, +0x4060, +0x4064, +0x4068, and +0x406C. It then zeroes 0x1000 dwords starting at manager +0x14. The constructor is distinct from initialization 0x120C0600; the initialization routine has direct caller 0x120C9D7E, while the constructor has direct caller 0x120CAB5A.",
+    "senv_manager_init_callsite": "The direct caller at Client.dll 0x120C9CC0 prepares the manager initialization. It calls 0x120C2460(1), then 0x120365E8, reads global 0x12106C04 +0x8C, converts that value through floating-point multiplication/rounding, and calls 0x12026194 with six pushed values and ECX=0x1210FD04. This helper initializes the source object fields, including an explicit zero store to `[0x1210FD04+0x4774]` at 0x12026234. The caller then invokes accessor 0x12026824, which returns `[ECX+0x4774]`, and calls manager init at 0x120C9D7E with `manager arg3=[0x1210FD04+0x4774]`, `manager arg2=0xAC44` (44100), `manager arg1=-1`. Therefore the observed init sequence itself establishes manager arg3=0 before the DARE argument reorder: DARE receives `arg1=-1`, `arg2=44100`, `arg3=4`, `arg4=0`.",
+    "senv_manager_init_arg3_state": "The source object initializer 0x12026194 writes `[ECX+0x4774]=0` explicitly at 0x12026234 before accessor 0x12026824 is called. Together with the constructor/reset stores at 0x120265FA and 0x1202678D, this proves the inspected init sequence supplies manager arg3=0 and consequently DARE arg4=0. A later nonzero value would require a subsequent indirect/generic write; none is established by current static evidence.",
+    "native_lvl_block_sequence": "GoldenLand.exe level-loader code around 0x4271EB resolves the literal keys in sequence: 0x484C9C=`BLK_CGRP`, then 0x484CA8=`BLK_SENV`, then 0x484CB4=`BLK_DOOR`. The SENV branch at 0x4272AA..0x4272CF calls the generic level-block lookup with `BLK_SENV`; if the block exists, it obtains the global object at 0x46D864, pushes the parser/stream local at [EBP-0x285C], and dispatches vtable slot +0x00 at 0x4272CD. It then immediately advances to the `BLK_DOOR` lookup. The preceding CGRP branch has a separate level field check `[level+0x314] == 0x10003`; that condition gates CGRP processing, not the SENV dispatch itself.",
+    "senv_serialized_l10_1": "The native asset `G:\\goldenLand2\\app\\public\\assets\\levels\\lvl\\l10_1.lvl` contains `BLK_SENV` at file offset 0x5542D. Its declared uint32 size at +0x08 is 0xCE; the block span is key (8 bytes) + size field (4 bytes) + 0xCE bytes, ending exactly at file offset 0x55507, where the neighboring `BLK_WTHR` key begins. The target vtable slot +0 parser at Client.dll 0x120BDBC0 establishes the payload split: header int -1, three floats -1.0, then count 1; three global length-prefixed strings populate object fields +0x20, +0x28, and +0x30 in file order (`music\\GL11.wav`, `sounds\\ambience\\grass, field\\dayloop.wav`, `sounds\\ambience\\grass, field\\nightloop.wav`). The one counted record then contains the fourth length-prefixed string `sounds\\locations\\water.wav` at record +0x08, followed by eight floats `(98.0, 36.0, 0.0, 5.0, 1.0, 1.0, 3.7, 55.4)` at +0x0C..+0x28 and four ints `(0, 40, 128, 0)` at +0x2C..+0x38. The final int 0 occupies file offsets 0x55503..0x55506. The parser masks record +0x34 with `& 0xFFFFFFCF`, and conditionally clears record +0x2C when the masked value has bit 0x80.",
+    "senv_runtime_consumer_scalar": "Client.dll 0x120BD680 is the runtime consumer reached from the SENV object's start path. It iterates the parsed record table using the established 0x3C stride, reads each record float at +0x20, multiplies it by global `[0x12106B00+0x8C]`, rounds with the native FPU control-word sequence, and passes both the original scalar and rounded result to 0x120BF884. That helper resolves the corresponding auxiliary audio entry and invokes Client.dll 0x120D2482 (`_DARE_ChannelSetAttributes@16`) with attribute selector -0x65. Therefore record +0x20 is an audio channel attribute control value, while its exact user-facing name remains unassigned.",
+    "senv_corpus_grammar_validation": "Corpus scan over 175 `*.lvl` files found 175 `BLK_SENV` blocks; every block decoded with the parser-aligned grammar and ended exactly at its declared boundary. Record counts range 0..29: count distribution is `{0:25, 1:27, 2:16, 3:10, 4:13, 5:12, 6:15, 7:13, 8:7, 9:9, 10:3, 11:4, 12:4, 13:5, 14:1, 15:4, 16:2, 17:1, 18:1, 19:1, 25:1, 29:1}`. This independently confirms that the first three strings are block-level fields and the remaining string-plus-48-byte tuples repeat exactly `count` times, including count-zero blocks.",
+    "senv_dare_channel_attribute_semantics": "Dare.dll `_DARE_ChannelSetAttributes@16` is exported at 0x10009120 and called by Client thunk 0x120D2482. In the call shape emitted by Client 0x120BF884, the SENV-derived scaled/rounded value is the third stdcall argument; the fourth argument is literal -0x65. The DARE body validates the third argument as an integer in range 0..100, stores it in global 0x10161064, and for the music-token path routes the result through `_DARE_MusicSetVolume@4`. The non-music path also consumes the value as the channel attribute/volume input. Therefore the SENV record +0x20 scalar is ultimately converted into a bounded 0..100 audio control value; -0x65 is preserved as the selector argument but its final branch-specific role remains unresolved.",
+    "senv_dare_channel_attribute_branch": "The non-music branch of `_DARE_ChannelSetAttributes@16` indexes the DARE channel table by `channel_token & 0x3FF`, validates the SENV-derived value (third argument) as 0..100, and forwards it to the channel object's vtable slot +0x44. The second argument is accepted only for 100..100000 and the fourth argument only for -100..100 in the observed branches; Client supplies -1 and -0x65 respectively, so those optional parameter updates are rejected by range checks. Thus the native evidence supports `record +0x20 → channel volume/level`, while the literal -0x65 currently acts as an out-of-range sentinel rather than a proven selector.",
+    "senv_runtime_lifecycle": "Client.dll SENV start at 0x120BE348 first iterates all parsed records and writes record +0x04 = 1, then calls 0x120BD680. The SENV stop/cleanup path at 0x120BE598 releases the three block-level string allocations at object +0x20, +0x28, and +0x30, then iterates records with stride 0x3C, releases each record path allocation at +0x08, and dispatches record cleanup according to record +0x34 bit 0x10: bit set calls 0x120BFE98, otherwise the service vtable slot +0x0C. The object fields +0x1C, +0x24, and +0x2C are the active handles corresponding respectively to music, day-loop, and night-loop resources; they are used by start-time fade/update and cleanup.",
+    "senv_global_string_handle_mapping": "The three parser string handlers are position-specific. After parsing the first global string into object +0x20, Client calls 0x120BDA3C; that handler allocates/replaces the string, creates the associated audio resource through 0x120BFC00, and stores the active handle in object +0x1C. The second global string is handled by 0x120BD8EC and maps object +0x28 → active handle +0x24; the third is handled by 0x120BD79C and maps object +0x30 → active handle +0x2C. In the serialized corpus these strings are respectively the music path, day-loop path, and night-loop path, so the native structure supports `music: +0x20/+0x1C`, `day: +0x28/+0x24`, `night: +0x30/+0x2C`.",
+    "senv_audio_mode_split": "The global-string handlers also differ by playback constructor. The first/music handler 0x120BDA3C invokes 0x120BFC00 and stores the returned channel handle at +0x1C. The second/day and third/night handlers 0x120BD8EC and 0x120BD79C invoke 0x120BFF54 and store handles at +0x24 and +0x2C respectively. The day/night handlers additionally pass the string handle through the service vtable +0x0C during replacement/cleanup, while the music handler uses 0x120BFE98 for the active handle.",
+    "senv_record_audio_abi": "Client.dll 0x120BD680 passes record +0x00 to 0x120C0DCC, which performs the established primary-registry lookup; the resulting index addresses the auxiliary table at manager +0x4014, whose entry +0x0C supplies the channel handle used by 0x120BF884. That helper applies the rounded/scaled record +0x20 value through Client thunk 0x120D2482 → `_DARE_ChannelSetAttributes@16` with arguments `(channel, -1, level_0_to_100, -0x65)`. Separately, when global state at `[0x12106AFC]+0x8C` is nonzero, 0x120BD680 passes record +0x0C, +0x10, +0x14, and +0x18 unchanged through 0x120C1398 → 0x120D24F4 → IAT 0x120F502C, which is verified against Client's Dare import table as `_DARE_SetEAXParameters@16`; the zero-state fallback replaces the first two values with zero. Dare.dll `_DARE_SetEAXParameters@16` at 0x10009900 consumes the four values directly: its first argument is forwarded as an integer to an internal parameter update, while arguments 2..4 are loaded as floats, converted to doubles, range-checked/transformed, and emitted through internal parameter IDs 0x0B, 0x02, 0x05, and 0x06. Their final user-facing EAX names are not promoted.",
+    "senv_record_unconsumed_fields_scope": "In the inspected 0x120BD680 audio-update loop, record +0x24, +0x28, +0x2C, +0x30, and +0x38 are not read; record +0x34 is not read by that loop. The separate stop/cleanup loop uses record +0x34 bit 0x10 to select 0x120BFE98 versus service vtable +0x0C, while the independent runtime consumer at 0x120BD02C reads other +0x34 bits for scheduling, spatial, and audio branches. This is explicitly path-scoped.",
+    "senv_spatial_runtime_consumer": "A separate Client consumer at 0x120BD02C reads the same 0x3C-byte records beyond the audio-update loop. It uses record +0x04 against object +0x78 and record +0x2C as the current integer/time value; record +0x34 bits 0x01 and 0x02 control interpolation/offset calculations, bit 0x08 gates a comparison of +0x2C against +0x30, and bit 0x04 enables a time-based polar spatial transform. That transform reads float fields +0x0C, +0x10, +0x14 as base XYZ coordinates and +0x18 as a radial multiplier. It calls Client RNG helper 0x120E7DE5 twice; the helper updates its state with `state = state * 0x343FD + 0x269EC3` and returns `(state >> 16) & 0x7FFF`, so each result is an integer in 0..32767. The first result is normalized by the double constant at 0x12131E00, exactly 1/32767, then multiplied by record +0x18. The second result is normalized by the same constant, multiplied by 2.0 at 0x12131DF8 and pi at 0x12131DF0 (3.1415926535), then passed through fsincos. The FPU stack sequence proves `x = base_x + radius*sin(angle)` and `y = base_y + radius*cos(angle)`; +0x14 remains the third coordinate. The transformed position is compared against object coordinates +0x44, +0x48, +0x4C. The same path reads +0x28 in the spatial-distance comparison and reads +0x24/+0x28 as a subsequent bounded range. These are directionally consistent with a randomized radius/angle spatial sound placement, but no user-facing field names are asserted.",
+    "senv_record_flag_audio_branches": "Within 0x120BD02C, record +0x34 bit 0x40 gates an audio/channel update. Bit 0x80 is converted to a boolean and passed as the optional fourth control value; the computed level is passed through 0x120BF928 and ultimately ChannelSetAttributes. Bit 0x100 selects the alternate 0x120BF27C call shape `(record +0x00, 2, 0)` versus `(record +0x00, 0, 0)`. Helper 0x120BF27C resolves the registry key and auxiliary entry, then forwards the two mode values to 0x120D2458 → IAT 0x120F5090 → `_DARE_SampleSetVAMParams@12` together with auxiliary entry +0x08. Thus bit 0x100 selects a concrete sample VAM-parameter update mode, not an unspecified generic helper mode.",
+    "senv_auxiliary_audio_thunks": "Client helper 0x120BF7C4 performs the primary-registry lookup, indexes auxiliary table manager +0x4014, reads entry +0x0C, and calls thunk 0x120D2470. The Client import thunk table maps 0x120D2470 → IAT 0x120F5080 → `_DARE_ChannelSetEAXMix@8`; its two arguments are therefore `(auxiliary_entry_plus_0x0C, record_value)`. The sibling helpers are ABI-confirmed by their push counts: 0x120BF7AC → 0x120D246A → `_DARE_ChannelSet3DPosition@16` with channel plus three values, and 0x120BF730 → 0x120D245E → `_DARE_ChannelSet3DAttributes@28` with channel plus six values. Thus record +0x1C is specifically consumed as the second argument of ChannelSetEAXMix in this path.",
+    "senv_effect_creation_abi": "Client helper 0x120BF928 resolves the registry key and auxiliary entry, then obtains the resource/sample pointer from auxiliary entry +0x08. If that pointer is absent, it calls `_DARE_SampleGetInfo@8`; it selects `_DARE_SamplePlay3DEx@32` when its control byte bit 0x08 is set and `_DARE_SamplePlayEx@24` otherwise. The helper passes the caller-supplied level/control values through unchanged, attempts VAM setup with `_DARE_SampleSetVAMParams@12` when playback returns zero, and retries creation. This is the concrete implementation behind the 0x120BD02C bit-0x40 audio branch; no higher-level sound names are inferred.",
+    "senv_dare_eax_mix_semantics": "Dare.dll `_DARE_ChannelSetEAXMix@8` is exported at RVA 0x9810. Client 0x120BF7C4 calls it with `(auxiliary_entry +0x0C, record +0x1C)`. The DARE body loads the second argument as float, compares it with constants -1.0 and 1.0, and for the non-boundary path computes `value * 10000.0 - 10000.0`; it then stores the raw float and forwards the transformed value through an internal channel-object update. The input is therefore a normalized EAX-mix/control scalar with a proven [-1,1]-boundary check and a 10000-scale conversion; no user-facing label is asserted.",
+    "senv_dare_3d_attributes_contract": "The proximity branch at Client 0x120BD4D7 calls helper 0x120BF730 with ordered values `(record +0x00, 0, record +0x24, record +0x28, 0x168, 0x168, 0x64)`; the helper resolves the registry/auxiliary channel and forwards the six non-key values to `_DARE_ChannelSet3DAttributes@28`. Dare.dll RVA 0x8D70 stores the received values into per-channel state fields at offsets +0xF4D0, +0xF4D4, +0xF4D8, +0xF4DC, +0xF4E0, and +0xF4E4, forwards them through channel-object vtable slots +0x48, +0x44, +0x40, +0x34, and +0x3C, and validates the final integer as 0..100. The exact semantic labels of the six Client-controlled arguments remain unassigned, but the static contract and constants are fixed.",
+    "senv_dare_init_argument_uses": "Dare.dll _DARE_Init@16 at 0x10002B80 maps post-prologue registers as EBX=DARE arg1, EBP=DARE arg2, ESI=DARE arg3, EDI=DARE arg4. Client manager pushes `(manager arg3, 4, manager arg2, manager arg1)`, so DARE receives `(arg1=-1, arg2=44100, arg3=4, arg4=[0x1210FD04+0x4774])`. It stores DARE arg4 directly to global 0x1002F010; for the inspected static path this source field is initialized to zero. The function compares DARE arg1 against -1 at 0x10002C48: the Client value -1 selects the default/sentinel branch, which skips the alternate helper path at 0x10002CC8; that alternate path would call helper 0x100028A0 with arg1 and a local output buffer. Bits of DARE arg3 are decoded into globals 0x10161094, 0x1016108C, 0x10161088, and 0x10161084; with DARE arg3=4, the corresponding decoded flags are established by the bit tests, independently of the manager source field.",
+    "senv_dare_init_audio_format": "Within Dare.dll _DARE_Init@16, DARE arg2=EBP is written into the local audio-format structure at local offset +0x04 (0x10002E05), while derived fields are computed from that value at 0x10002E20..0x10002E31 and the structure is passed through the audio object vtable at slot +0x38. In the Client path DARE arg2=0xAC44, so the observed use is consistent with a 44100 sample-rate field, but the field name is not promoted without the callee vtable contract. DARE arg4=EDI is written at local format offset +0x00 and separately stored in global 0x1002F010; in the current static path this value originates from manager field +0x4774, not from the literal 4.",
+    "senv_dare_3d_position_contract": "Dare.dll `_DARE_ChannelSet3DPosition@16` at RVA 0x8F20 validates the channel token and requires its channel state bit 0x08. It treats each of the three remaining arguments as a pointer to a 3-float vector, compares each against a current vector obtained through channel-object vtable slots +0x28, +0x14, and +0x2C, and writes changed vectors through slots +0x4C, +0x38, and +0x50 respectively. Client helper 0x120BF7AC resolves auxiliary entry +0x0C and forwards the three caller values to this API; the wrapper's changing stack offset preserves three distinct source arguments. The DARE path can lazily initialize a missing channel object for token type 0x2 via its internal sample-info helper.",
+    "senv_position_helper_callsite_scope": "A PE-section-aware scan of Client.dll `.text` decoded direct E8 rel32 calls and found no direct call to 0x120BF7AC; this does not invalidate the helper ABI, but means its SENV runtime caller is not established by direct static call edges. The helper itself is confirmed to forward three distinct caller arguments because each successive push reads the same stack displacement after the previous push changes the stack.",
+    "senv_runtime_execution_probe": "Hardware-breakpoint probes are not treated as execution evidence: the initial run used the target as its own sanity gate, and the corrected run used GoldenLand.exe+0x1FCF4 = 0x1401FCF4 but had no sanity hit while the game was idle. The reliable EIP sampler then collected 180873 samples across 11 GoldenLand threads; no sample matched Client.dll 0x120BDBC0 or the SENV loader return EIP 0x4272CF. This is only an idle-session observation, not proof that the SENV path is absent or unexecuted.",
+    "senv_global_reference_scope": "The executable contains exactly two immediate code references to absolute global 0x46D864: cleanup read at 0x426214 and loader-consumer read at 0x4272BE. No direct A3/C705-style immediate store to 0x46D864 is present in the image; object construction/assignment therefore occurs through an indirect or external initialization path and is not promoted here.",
+    "senv_global_storage": "PE section mapping places 0x46D864 at RVA 0x6D864 inside .data virtual range RVA 0x45000..0x7EE58, but beyond its raw file range RVA 0x45000..0x4C000; it is therefore zero-filled image storage with no file-backed initializer. GoldenLand.exe, Client.dll, Server.dll, dare.dll, and protect.dll contain no additional literal 0x46D864 address references. This narrows initialization to runtime code using a computed/relocated address or an external/indirect path.",
+    "door_record_table": "BLK_DOOR presence uses literal 0x484CB4; 0x428040 initializes the record context, each record reads six length-prefixed strings, and the copied record is stored in a fixed 0x18C-dword entry region governed by +0x3CD54/+0x3CD58.",
+    "senv_corpus_validation": {
+      "scope": "all 175 shipped LVL files",
+      "grammar": "16-byte header: i32 param1 plus three raw 4-byte values; u32 otherSounds count; three length-prefixed strings; each other sound = length-prefixed path plus 12 raw 4-byte parameter values",
+      "blocks": 175,
+      "other_sound_records": 920,
+      "malformed": 0,
+      "leftover_bytes": 0,
+      "boundary": "corpus grammar and native 0x120BDBC0 consumer widths now align: header param1 is integer, header words 2..4 are floating reads, and each record has a string pointer plus eight floating and four integer fields; native semantic names remain unresolved"
+    },
+    "senv_audio_asset_crosscheck": {
+      "nonempty_references": 1436,
+      "unique_resources": 143,
+      "direct_resolver_root_misses": 2,
+      "misses": [
+        "l10_2_1.lvl: sounds\\wind1.wav → sounds\\locations\\l10_2_1\\wind1.wav",
+        "l10_5.lvl: sounds\\daywind.wav → sounds\\locations\\daywind.wav"
+      ],
+      "provenance": "sounds.pak contains both normalized targets. The l10_2_1 reference requires the level-directory insertion locations\\l10_2_1\\, not merely a locations\\ prefix; l10_5 uses the shared locations\\daywind.wav target. Both payloads are present, and the frontend limitation is that resolveLevelAudioUrl(source) roots the original direct sound name at Paths.SOUNDS/ without applying these contextual substitutions.",
+      "archive_provenance": {
+        "sounds.pak": {
+          "entry_count": 1857,
+          "directory_end": "0x18EFA",
+          "sounds\\locations\\daywind.wav": "entry index 1039; record start 0x0EC6B; path start 0x0EC6F; pathLength 28; decoded byteLength 0x1D8FF8; payload offset 0xAFB4AFB",
+          "sounds\\locations\\l10_2_1\\wind1.wav": "entry index 1054; record start 0x0EECE; path start 0x0EED2; pathLength 34; decoded byteLength 0x2CBB2C; payload offset 0xBCE5008"
+        }
+      },
+      "namespace_profile": {
+        "unique_resources": 143,
+        "sounds_ambience_refs": 73,
+        "sounds_locations_refs": 46,
+        "sounds_direct_root_refs": 6,
+        "music_wav_refs": 18,
+        "music_wav_to_ogg_archive_matches": 18,
+        "sounds_pak_exact_matches": 123,
+        "normalized_archive_matches": 141,
+        "unresolved_without_contextual_normalization": 2,
+        "interpretation": "Most sound references use sounds\\ambience or sounds\\locations; six use direct sounds\\*.wav names. All music\\*.wav references match music.pak after the frontend's .wav→.ogg normalization. The only two unresolved references require distinct contextual rewrites: sounds\\wind1.wav → sounds\\locations\\l10_2_1\\wind1.wav and sounds\\daywind.wav → sounds\\locations\\daywind.wav."
+      },
+      "invalid_resource_syntax": 0,
+      "emitter_profile": {
+        "records": 920,
+        "nonfinite_float_params_1_to_8": 0,
+        "param1_range": "0..231",
+        "param2_range": "0..228",
+        "param3_range": "-4.2..0 (918/920 exactly zero)",
+        "param6_range": "0.07..1",
+        "param7_range": "1..8",
+        "param8_range": "38.6..100",
+        "param9_range": "0..100",
+        "param10_range": "0..200",
+        "param11_observed_range": "0..144",
+        "param12_range": "0..1",
+        "semantic_consumer_alignment": "frontend-only correspondence: AudioWeatherRuntime labels fields 1/2 as position, 6 as volume, 7/8 as distance bounds, 9/10 as delay bounds, and 11/12 as flags/retained data; these labels are not promoted to native semantics. The native 0x120BDBC0 SENV target has verified widths and offsets, but its 0x3C allocation/table is not linked to the separate 0x54-byte weather-transition records consumed by 0x12031FAC."
+      }
+    }
+  },
+  "senv_position_vector_callers": "Cross-check of direct 0x120BF928 callers: 0x120BF240 supplies original args 2-5 as zero, and 0x120BD35C likewise supplies original args 2-5 as zero; those calls cannot provide a 3D position vector. The concrete 0x120BD455 caller is the distinct path that supplies a non-null original arg2 vector assembled from record +0x0C/+0x10/+0x14, with original args 3/4 null. Thus the vector-pointer contract is optional per callsite, not a universal requirement of SENV playback.",
+  "senv_additional_caller_role_check": "Complete disassembly of Client.dll 0x120C0320-0x120C0354 confirms a one-argument wrapper (`ret 0x04`): it reads its caller argument at [ESP+0x08] after saving EDI, calls 0x120BE7B8, and forwards that helper result as BF928 original arg1; it supplies original args 2-6 as zero, original arg7 from [0x12106B08]+0x8C, original arg8=-0x65, and original arg9=-1. Complete 0x120C1268-0x120C1370 shows 0x120C1268 is a separate one-argument auxiliary-table method ending at 0x120C1341; 0x120C134C and 0x120C1370 are adjacent small wrappers with dynamic ESP-relative pushes, so their BF928 caller argument roles are not promoted without a confirmed entry/call boundary. This avoids assigning their repeated [ESP+0x24] operands as stable caller arguments.",
+  "senv_serialized_to_native_record_mapping": "The 48-byte serialized tuple maps directly to the native 0x3C-byte record after the key field: f0→record +0x0C, f1→+0x10, f2→+0x14, f3→+0x18, f4→+0x1C, f5→+0x20, f6→+0x24, f7→+0x28; u0→+0x2C, u1→+0x30, u2→+0x34, u3→+0x38. Therefore all static tests at +0x34, including bits 0x01/0x02/0x04/0x08/0x40/0x80/0x100, must be correlated against u2. The spatial transform reads f0/f1/f2 as base coordinates, f3 as its radius multiplier, and u2 bit 0x04 as the transform gate.",
+  "senv_u2_joint_mask_correlation": "Joint analysis of all 920 records shows the serialized u2 flags are composed, not mutually exclusive: bits 0x01 and 0x02 never co-occur (0 records), while both commonly co-occur with 0x04 and 0x08. Intersections: 0x01&0x04=227, 0x01&0x08=230; 0x02&0x04=293, 0x02&0x08=295; 0x04&0x08=642. The 0x80 family is mostly separate: 0x80&0x04=4 and 0x80&0x08=4; 0x80 never co-occurs with 0x01, 0x02, 0x40, or 0x100. Exact dominant values are u2=14 (293 records), u2=13 (227), u2=128 (195), u2=12 (121), and u2=8 (60). Representative paths: u2=13 includes `sounds\\\\ambience\\\\grass, field\\\\night\\\\bird3.wav` and `wolf3.wav`; u2=14 includes `sounds\\\\ambience\\\\grass, field\\\\day\\\\bird03.wav`; u2=128 includes `sounds\\\\locations\\\\water.wav`, `sounds\\\\fire22.wav`, and `sounds\\\\locations\\\\L10_2_1\\\\water.wav`. No corpus record has bits 0x40 or 0x100. Thus the static +0x34 branches for 0x01/0x02 represent mutually exclusive mode families layered with common 0x04/0x08 flags, while 0x80 is a mostly separate location/effect family.",
+  "senv_u2_native_branch_alignment": "The joint corpus matches the inspected native branch composition: u2 bit 0x01 and bit 0x02 are mutually exclusive mode families, both usually combined with common bits 0x04 and 0x08; bit 0x04 is the spatial-transform gate, bit 0x08 gates the +0x2C/+0x30 comparison, bit 0x40 is the audio/channel-update gate, bit 0x80 becomes the optional control boolean, and bit 0x100 selects the alternate VAM-parameter call shape. Shipped corpus records contain no 0x40 or 0x100, so those branches are statically real but not exercised by the 920 serialized records. The 0x80 family is concentrated in location/effect paths such as water and fire. Attribute-field ranges remain broad and overlapping: for u2 bit 0x01, f6=1.4..5.0 and f7=50..92.7; bit 0x02, f6=1.4..5.8 and f7=44.5..93.5; bit 0x80, f6=1.0..5.8 and f7=39.4..100. This makes record +0x24/+0x28 the next useful unresolved native-consumer target rather than further marginal flag counting.",
+  "senv_native_branch_effects_by_u2": "Native-alignment table, restricted to confirmed control-flow effects: `test [record+0x34],0x01` occurs in 232 corpus records (u2 values 1/9/13) and enters the first interpolation/offset calculation path; `0x02` occurs in 295 records (u2 values 10/14) and enters the alternate interpolation/offset path; these two masks never co-occur. `0x04` occurs in 646 records and enables the time-based polar transform using +0x0C/+0x10/+0x14/+0x18. `0x08` occurs in 711 records and enables the comparison involving +0x2C and +0x30. `0x10` occurs in 7 records (u2 values 24/144) and, in the separate SENV consumer path, selects the BFC00 flagged dispatch; the same bit also selects the BFE98-versus-service-vtable cleanup branch. `0x40` has zero serialized examples but statically gates the BF928 audio/channel update. `0x80` occurs in 208 records and is converted to the optional boolean/control argument in that audio path. `0x100` has zero serialized examples but statically selects the alternate BF27C/VAM-parameter call shape. These are path-scoped branch effects only; no user-facing flag names are inferred.",
+  "senv_proximity_attributes_abi": "The exact Client proximity branch 0x120BD4D7..0x120BD4EE calls Client helper 0x120BF730 with seven stdcall arguments in final stack order: helper arg1=record +0x00, helper arg2=0, helper arg3=record +0x24, helper arg4=record +0x28, helper arg5=0x168, helper arg6=0x168, helper arg7=0x64. Helper 0x120BF730 resolves helper arg1 through its registry, then emits six pushes at the changing stack address 0x20(%esp), selecting original helper arg7, arg6, arg5, arg4, arg3, arg2, followed by the resolved handle in place of arg1. The indirect dispatch at 0x120D245E is the `_DARE_ChannelSet3DAttributes@28` entry, so its final stdcall arguments are `(resolved_handle, helper_arg2, helper_arg3, helper_arg4, helper_arg5, helper_arg6, helper_arg7)`. Therefore the static mapping is `record +0x24 -> DARE arg3`, `record +0x28 -> DARE arg4`, `0x168 -> DARE arg5/arg6` (runtime-indistinguishable), and `0x64 -> DARE arg7`; only the dispatch target itself is indirect through the Client IAT.",
+  "senv_client_dare_import_resolution": "Client.dll import-table resolution is exact: image addresses 0x120F5088, 0x120F508C, and 0x120F5090 import from Dare.dll `_DARE_Apply3D@0`, `_DARE_ChannelSet3DAttributes@28`, and `_DARE_SampleSetVAMParams@12` respectively. Therefore Client instruction `jmp *0x120F508C` at 0x120D245E is an indirect import dispatch to the DARE channel-attribute export, not an unresolved arbitrary function pointer.",
+  "senv_dare_selector_table_xrefs": "The raw table at Dare.dll+0x2CF10 is a four-entry selector array: index 0→0x1002CF68, index 1→0x1002CF88, index 2→0x1002CFA8, index 3→0x1002CF50. It is actively referenced by code such as 0x1000D2B7..0x1000D2C4 and 0x10015958..0x1001599A, where a runtime type/index selects a table and then a method slot (+0x04, +0x14, +0x18, or +0x1C) is called. This proves 0x1002CF50 is a referenced selector-table target, but does not prove that it is the vtable stored in channel record +0xF090: the observed callers use the array as a type-dispatch table, and no assignment from 0x1002CF50 to a receiver's +0xF090 has been established. The four table targets therefore remain generic DARE dispatch tables until an object write or runtime receiver capture ties one to the channel object.",
+  "senv_dare_2cf090_factory_path": "The DARE init/free paths establish the base-entry ownership path for table base 0x1002F090. In `_DARE_Init@16` at 0x10002F3A..0x10002F4C, the object at 0x1002F08C is called through vtable slot +0 with arguments `(0x1002F08C, 0x10024250, &0x1002F090)`; this supplies the entry at table-base index zero. Init then loads `[0x1002F090]` at 0x10002F52 and calls that returned entry object through its vtable slot +0 with `(object, 0x10024240, 0x101610E0)`. `_DARE_Free@0` at 0x10003047..0x10003059 loads the base entry, calls its vtable slot +8, then clears the base entry. The indexed paths prove that 0x1002F090 is the base of a per-channel table, not one scalar global object; the actual per-entry object vptr is supplied by the factory/runtime path. The static selector table at 0x1002CF10 is not proven to be that vptr.",
+  "senv_dare_channel_table_stride": "The previous scalar wording for 0x1002F090 is too narrow. DARE uses 0x1002F090 as the base of a per-channel record table: in the 0x10001960 path, `(id & 0x3FF)` is expanded to stride `0x4C8`, and accesses such as `[0x1002F090 + stride]`, `[0x1002F0A4 + stride]`, `[0x1002F0AC + stride]`, and `[0x1002F0B0 + stride]` address one channel entry. The repeated sample path at 0x10003B68..0x10003B8F computes the same `id-derived * 0x4C8` stride and loads the entry object pointer from `[0x1002F090 + stride]`, then calls that object's vtable slot +0x0C. Init/free accesses at base index zero are therefore the first table entry, not proof that the whole table is one scalar object. The actual per-entry object vptr remains factory/runtime data.",
+  "senv_dare_channel_attribute_entry_behavior": "At `_DARE_ChannelSet3DAttributes@28` 0x10008D70..0x10008F0F, the entry selected by `(arg1 & 0x3FF) * 0x4C8` is loaded from `[0x1002F090 + stride]`. If its object pointer is null, the function does not create it: it records error 5/15 for the earlier invalid states or simply skips each vtable update and returns success after the normal checks. For a non-null entry object, the actual runtime vptr is read from `*(entry_object)` and slots +0x48, +0x44, +0x40, +0x34, and +0x3C are called. The corresponding entry fields are written first at +0xF4D0, +0xF4D4, +0xF4D8, +0xF4DC, +0xF4E0, and +0xF4E4. This proves the factory/allocation step precedes ChannelSet3DAttributes; this function is an updater/consumer, not the lazy creator. Absolute DARE table base `0x1002F090` and any Client record-relative `record+0xF090` remain distinct address spaces.",
+  "senv_dare_exact_receiver_3c": "The re-read of 0x10008DCC..0x10008ECA confirms the decisive receiver. After `esi = (arg1 & 0x3FF) * 0x4C8`, each update reloads `eax = [0x1002F090 + esi]`, then reads `vptr = [eax]`. At 0x10008EE6 the same expression reloads the receiver into ESI; 0x10008EF0 loads its vptr and 0x10008EF6 calls `vptr[0x3C]` with pushes `(entry_object, computed_eax, 1)`; at callee entry this is receiver followed by `(computed_eax, 1)`, subject to callee cleanup. This is the exact DARE per-entry receiver and must be captured directly before any comparison with a Client `record +0xF090` field. In the same range, +0xF4D0 is assigned from EDI, which is original DARE arg2; +0xF4D4 is assigned from the original arg4 at 0x10008E24..0x10008E28. Remaining slot-source assignments stay conservative until all virtual-call cleanup conventions are resolved.",
+  "senv_dare_3d_attributes_full_body": "Full static body of Dare.dll `_DARE_ChannelSet3DAttributes@28` at 0x10008D70..0x10008F0F was re-read with one consistent entry-relative stack model. At function entry raw stdcall slots are return+0, arg1+4, arg2+8, arg3+12, arg4+16, arg5+20, arg6+24, arg7+28 relative to entry ESP. The exact receiver is `[0x1002F090 + ((arg1 & 0x3FF) * 0x4C8)]`; its vptr is read from the receiver and slots +0x48, +0x44, +0x40, +0x34, and +0x3C are conditionally called. The re-read proves +0xF4D0 receives EDI, which is original arg2, and +0xF4D4 receives the original arg4. +0xF4D8, +0xF4DC, +0xF4E0, and +0xF4E4 are written and consumed by the later calls, but their original-argument identities remain intentionally unresolved until every virtual-call cleanup convention is established. The +0x3C call pushes `(entry_object, computed_eax, 1)`, so the callee sees receiver followed by `(computed_eax, 1)`. This keeps receiver-relative DARE entries separate from Client record-relative fields.",
+  "senv_aligned_corpus_correlation": "Reparsed all 175 BLK_SENV payloads with the verified cursor: 16-byte header, count word, exactly three initial length-prefixed header strings, then each record as `u32 path_length + path bytes + 48-byte tuple`; every block was consumed exactly and produced the expected 920 records. The l10_1 sanity equation is 16 + 4 + (4+14) + (4+40) + (4+42) + (4+26+48) = 206 bytes. Across 920 records, f0 range=0..231, f1=0..228, f2=-4.2..0, f3=0..18.1, f4=0..1, f5=0.07..1, f6=1..8, f7=38.6..100; f0/f1 are integer-valued coordinate candidates, and f3 is the native record +0x18 radial-multiplier field. The native record +0x34 field is serialized u2, not u3; its exact distribution is {0:2, 1:2, 4:1, 8:60, 9:3, 10:2, 12:121, 13:227, 14:293, 24:1, 128:195, 132:3, 136:3, 140:1, 144:6}. For u2 masks, bit 0x04 occurs in 646 records, bit 0x08 in 711, bit 0x01 in 232, bit 0x02 in 295, bit 0x80 in 208; bits 0x10, 0x20, 0x40, and 0x100 are absent or rare in the serialized corpus as listed. This corrected profile supports the native field offset and prevents the prior u3 misclassification; it does not override the native control-flow tests.",
+  "senv_dare_binary_recovery_identity": "The damaged G copy was preserved as `G:/goldenLand2/game/Dare.dll.corrupt-noop-20260914`. The restored `G:/goldenLand2/game/Dare.dll` was copied from `E:/Games/zlato2/dare.dll`; both intact copies are 208896 bytes, SHA-256 `5060b2a671619744e09b3b1fea9354be023a89d8759f5083df3bdaa20d2d9a31`, image base `0x10000000`, entry RVA `0x1AD46`, timestamp `1065782748`, and identical section layout. Anchor disassembly at `_DARE_ChannelSet3DAttributes@28` 0x10008D70 and data references around 0x1002CF10/0x1002F090 match the previously captured evidence. The original PE is therefore restored and safe for further read-only analysis.",
+  "senv_dare_channel_set3dposition_behavior": "Restored Dare.dll export `_DARE_ChannelSet3DPosition@16` at 0x10008F20 confirms the same channel-entry table and adds the position ABI. It masks the channel id with 0x3FF, computes the same `*0x4C8` stride, checks entry state at +0xF030 and flags at +0xF4C4 bit 0x08, then reads the per-entry object from `[0x1002F090 + stride]`. If the entry type has high nibble 0x2 and the object is null, it calls an internal one-argument creator path with the channel id, then rechecks the object; no object still yields error 0x15. For each non-null output vector, it calls object vtable slots +0x28, +0x14, and +0x2C with `(object, &temporary_vec3)` to read three vector variants. When a requested vector differs from the returned vector, it calls slots +0x4C, +0x38, and +0x50 respectively with `(object, x, y, z, 1)`. This independently confirms that 0x1002F090 is a per-channel object table and that the object vtable slots used by Set3DAttributes (+0x48/+0x44/+0x40/+0x34/+0x3C) belong to the same channel object family; DARE disassembly is now unblocked.",
+  "senv_dare_channel_get3dattributes_field_mapping": "Restored Dare.dll `_DARE_ChannelGet3DAttributes@28` at 0x10008390..0x1000849E resolves the six cached fields written by the setter. It optionally refreshes the channel object through vtable slots +0x24, +0x20, and +0x1C into cached storage at +0xF4D0, +0xF4D4, and +0xF4D8, then copies cached +0xF4D0/+0xF4D4/+0xF4D8/+0xF4DC/+0xF4E0/+0xF4E4 to the six caller output pointers at raw stdcall arguments 2..7. Thus +0xF4D0, +0xF4D4, and +0xF4D8 are the first three 3D-attribute outputs, while +0xF4DC/+0xF4E0/+0xF4E4 are the remaining three outputs. The setter’s +0xF4D0 source is therefore definitively the second raw setter argument, not arg3; the prior stack-numbering correction is confirmed independently by the getter.",
+  "senv_client_dare_attribute_wrapper": "Correct PE-section-aware scanning and disassembly establish the complete direct-call set for Client helper 0x120BF730: 0x12038035, 0x120A1353, 0x120BD4EE, 0x120C00E8, 0x120C0307, and 0x120C045A. The helper resolves its first key through 0x120C0DCC, indexes manager +0x4014, rejects a missing auxiliary entry with -1, then forwards original helper args 2..7 unchanged to `_DARE_ChannelSet3DAttributes@28` through thunk 0x120D245E. Proven callsite payloads are: 0x12038035 `(key,0,0x41200000,0x42960000,0x168,0x168,0x64)`; 0x120A1353 `(resource,1,0x3F800000,0x41200000,0x168,0x168,0x64)`; 0x120BD4EE `(record,0,record+0x24,record+0x28,0x168,0x168,0x64)`; 0x120C00E8 `(entry,-1,0x41700000,0x42340000,0x168,0x168,0x64)`; 0x120C0307 and 0x120C045A `(entry,0,caller-computed float pointer/value pair,0x168,0x168,0x64)`. The adjacent wrappers 0x120BF780, 0x120BF7C4, 0x120BF800, and 0x120BF83C dispatch the neighboring DARE channel APIs. Exact semantic labels remain unassigned where the callers supply computed temporaries.",
+  "client_weather_render_mode_parser": "PE-section-aware raw read and complete bounded disassembly of Client parser 0x12031350..0x120314B6 establish the exact literal -> branch -> return mapping: FL_FX_VIS_SIMPLE at 0x12125384 -> branch 0x120314AF -> 0x00010000; FL_FX_VIS_ADDITIVE at 0x12125370 -> 0x120314A7 -> 0x00100000; FL_FX_VIS_ADD at 0x12125360 -> 0x1203149F -> 0x00400000; FL_FX_VIS_SUBTRACTIVE at 0x12125348 -> 0x12031497 -> 0x00800000; FL_FX_VIS_ALPHA at 0x12125338 -> 0x1203148F -> 0x02000000; FL_FX_VIS_ALPHAMASK at 0x12125324 -> 0x12031482 -> 0x04000000. Unknown input returns zero at 0x1203148A. These masks are observed rendermode return values, not native class semantics or weather state IDs.",
+  "client_weather_asset_crosscheck": "The weather script was inspected in both workspaces: G:/ws/zlato2/public/assets/scripts/weather.scr and G:/ws/zlato2re/build/native-stage/scripts/weather.scr are both 1563 bytes with SHA-256 370eaa97218803d305b85a79086de9c60aac512bb203d6699bd50fb3171f88ac. The zlato2re staged copy is therefore directly verified. Active WEATHER_RAIN and WEATHER_SNOW sections use engineres\\\\weather\\\\rain/snow; rain uses the extensionless sound token sounds\\\\weather\\\\storm and active lightning uses only engineres\\\\weather\\\\lightning3; active delays are 70/90 with height 128. WEATHER_STORM, WEATHER_SNOWSTORM, WEATHER_SAND, and WEATHER_SANDSTORM sections are commented out. The zlato2re staged weather directory contains lightning3.bmp, rain.bmp, snow.bmp, and storm.wav. Native parser evidence maps WEATHER_RAIN to 0x10001 and WEATHER_SNOW to 0x10002; this confirms asset-to-native state compatibility, not identity with SEF weather_id values or direct runtime playback/rendering.",
+  "senv_client_dare_attribute_wrapper_narrow_trace": "Narrow disassembly of 0x120BF730..0x120BF77B confirms the six pushes at 0x120BF75C..0x120BF774 all read the changing 0x20(%esp) slot after each push; this preserves original helper args 7,6,5,4,3,2, followed by resolved handle as DARE arg1, and returns with ret 0x1C. Narrow disassembly of 0x120BF7C4..0x120BF7FB confirms the neighboring wrapper has the same resolver/manager lookup but pushes its two helper arguments in reverse stack-adjusted order to DARE thunk 0x120D2470, returning with ret 0x8. Direct callers are 0x12038035, 0x120A1353, 0x120BD4EE, 0x120C00E8, 0x120C0307, and 0x120C045A. Materialized payloads are: 0x12038035 `(key,0,0x41200000,0x42960000,0x168,0x168,0x64)`; 0x120A1353 `(resource,1,0x3F800000,0x41200000,0x168,0x168,0x64)`; 0x120BD4EE `(record,0,record+0x24,record+0x28,0x168,0x168,0x64)`; 0x120C00E8 `(entry,-1,0x41700000,0x42340000,0x168,0x168,0x64)`; 0x120C0307 materializes receiver EBP with stack payload base EDI, zero auxiliary value, and constants 0x168/0x168/0x64; 0x120C045A materializes receiver ESI with payload base EBX, zero auxiliary value, and the same 0x168/0x168/0x64 constants.",
+  "native_lvl_weather_linkage_status": "The verified GoldenLand.exe level-loader sequence resolves BLK_CGRP, BLK_SENV, and BLK_DOOR through the complete decoded native key table, then advances beyond the bounded sequence. BLK_WTHR and BLK_LFLS are absent from that verified key table; this does not exclude other native handling paths or generic dispatch. The weather path instead starts from Client.dll bootstrap 0x120CA071 -> 0x1203183C -> 0x12032558 -> parser record commit 0x12032F87. Current evidence therefore proves two separate serialized domains and does not prove a native BLK_WTHR-to-weather-record call or argument flow.",
+  "native_lvl_post_door_dispatch_0x4272aa": "Fresh disassembly of GoldenLand.exe 0x4271EB..0x42733B shows the level loader performs the BLK_CGRP lookup, then BLK_SENV lookup/dispatch at 0x4272AA..0x4272CD, then immediately performs BLK_DOOR lookup at 0x4272CF..0x4272E1. No BLK_WTHR or BLK_LFLS lookup occurs in this post-CGRP/SENV/DOOR sequence; the following code enters the door payload path.",
+  "native_lvl_generic_block_reader_0x401234": "GoldenLand.exe helper 0x401234 is a bounded byte-copy reader: it copies requested bytes from the level buffer at object+0x10 plus cursor +0x0C, clamps at object+0x08, advances cursor, and returns the copied byte count. It performs no key comparison or per-block dispatch. The key lookup helper at 0x401000 compares requested key payloads against sequential level data and returns only a presence/result flag; unknown keys are not routed by this helper to a weather-specific callback.",
+  "native_lvl_key_literal_pe_mapping": "PE-aware mapping was verified from GoldenLand.exe image base 0x400000 and section table: VA 0x484C9C maps to raw file offset 0x51C9C in .data1 and contains `BLK_CGRP\\\\0`; VA 0x484CA8 maps to raw offset 0x51CA8 and contains `BLK_SENV\\\\0`; VA 0x484CB4 maps to raw offset 0x51CB4 and contains `BLK_DOOR\\\\0`. The earlier objdump -s address selection was not used as evidence.",
+  "native_lvl_key_lookup_callsite_scan": "PE-aware raw scan of the complete GoldenLand.exe .text found exactly ten direct relative calls to helper 0x401000: 0x426812, 0x42688B, 0x4268F8, 0x426AE5, 0x426B12, 0x426DA7, 0x427049, 0x4271F6, 0x4272B5, and 0x4272DA. Their preceding immediate key pushes map through the verified raw literal table to the bounded sequence `BLK_LVER`, `BLK_MPSZ`, `BLK_MHDR`, `BLK_MDSC_NOT_DEFINED`, `BLK_SDSC`, `BLK_ADSC`, `BLK_TDSC`, `BLK_CGRP`, `BLK_SENV`, and `BLK_DOOR`. No direct 0x401000 callsite pushes BLK_WTHR or BLK_LFLS. This is a complete direct-call result for this helper, not a claim about indirect or other-module dispatch.",
+  "native_lvl_key_lookup_text1_scan": "The separate executable GoldenLand.exe .text1 section (RVA 0x41000, raw offset 0x41000, size 0x15A4) was scanned independently for direct relative calls targeting 0x401000. It contains zero such calls. Therefore the ten-call set above covers both executable sections for direct calls to this helper.",
+  "native_weather_module_coverage_scan": "The remaining shipped native-module scan covered G:/goldenLand2/game/Dare.dll, G:/goldenLand2/game/protect.dll, and G:/goldenLand2/game/uninstall.exe, plus discovered staged native executable copies. Dare.dll is a valid x86 PE (ImageBase 0x10000000, 0x33000 bytes) and contains zero ASCII or UTF-16LE/BE occurrences of WTHR, LFLS, weather, WEATHER_RAIN, WEATHER_SNOW, or weather.scr. protect.dll exists as a zero-byte invalid object, so it contains no executable payload to scan. uninstall.exe is an installer/uninstaller executable, not a game runtime module; its raw scan also contains zero occurrences of those weather literals. No additional staged Dare.dll/protect.dll copies were found under G:/ws/zlato2re or G:/ws/zlato2; only unrelated tooling executables were present. This closes literal-string coverage for the discovered remaining shipped executables, not indirect semantic dispatch.",
+  "native_windowed_launcher_probe_20260914": "Runtime probe used only G:/ws/zlato2re/runtime/launcher/start-dxwnd.cmd, which launches E:/Games/dxwnd/dxwnd.exe /R:1; direct GoldenLand.exe was not used. The launcher produced GoldenLand.exe PID 38136 and dxwnd.exe PID 17992. Same-PID window binding resolved GoldenLand.exe PID 38136 to decimal MainWindowHandle 1640444 (hex HWND 0x1907FC) and title `GoldenLand v1.3 (Apr 19 2004 10:44:02)`, with Responding=True. This establishes launcher/process/window identity only; no weather initialization or visual behavior is claimed. The verified probe processes were then terminated.",
+  "native_lvl_post_door_payload_0x4272cf": "The BLK_DOOR branch at 0x4272CF..0x4276A3 is a fixed door-record payload path: it initializes a 0x664-local aggregate through 0x428040, reads a 32-bit record count through 0x4011AC, then copies bounded string/record data into 0x108-byte entries and commits them through 0x40358C. The path contains no BLK_WTHR/BLK_LFLS lookup or indirect weather-manager call.",
+  "native_lvl_unkeyed_tail_reader_0x4277bd": "The post-door continuation at 0x4277BD..0x427806 reads pairs of signed 16-bit values through 0x401188 and stores them into a caller-owned array; 0x401188 is only a width-2 bounded reader over 0x401234. This tail has no key literal, no key lookup, and no weather-specific dispatch, so it cannot be treated as BLK_LFLS without an independent block-boundary proof.",
+  "native_lvl_scalar_reader_helpers": "GoldenLand.exe 0x4011AC reads a 32-bit scalar through 0x401234 and 0x401188 reads a signed 16-bit scalar through the same bounded byte reader. Both helpers are format-agnostic cursor reads; 0x401000 remains the only verified key-presence helper in this loader pass.",
+  "native_lvl_loader_dispatch_result_20260914": "Extending the loader disassembly through 0x427859 shows a fixed keyed sequence followed by payload-specific loops and cleanup/exception paths. No inspected instruction introduces generic unknown-block routing, BLK_WTHR/LFLS lookup, or a direct bridge into Client.dll weather records. The current native evidence therefore supports separate level block data and Client.dll weather-script records, with no proven serialized-domain join.",
+  "native_all_game_native_module_key_scan_20260914": "A recursive ASCII byte scan of all six .exe/.dll files under G:/goldenLand2/game found zero occurrences of BLK_WTHR, BLK_LFLS, WTHR, or LFLS. This closes literal-key coverage for the discovered native game modules; it does not exclude indirect numeric dispatch or data-driven handlers.",
+  "native_lfls_boundary_arithmetic_20260914": "For l10_1.lvl, BLK_DOOR begins at file offset 0x55517 with payload length 0x394 (916); key+size+payload is 0x3A0 bytes, so the next block boundary is exactly 0x558B7, the BLK_LFLS key. This proves the serialized adjacency and boundary arithmetic. It does not prove that the post-door code at 0x4277BD starts from that cursor or consumes LFLS, because the inspected lookup helper's cursor contract at that return path remains unresolved.",
+  "native_early_window_eip_probe_20260914": "A same-launch probe sampled PID 24388 while the DxWnd-launched GoldenLand process was active: 77,980 WoW64 EIP samples over 3 seconds, with the live window enumerated as HWND 0x180F2A, visible=True, title `GoldenLand v1.3 (Apr 19 2004 10:44:02)`. Client.dll activity was observed in the sample set at 0x120180C4 (27 samples); no sample hit the weather manager addresses 0x120318A4/0x12031FAC or the known weather bridge 0x120CA070. This is a valid same-PID early runtime probe, but it did not prove level/weather initialization. PID 24388 was terminated after capture.",
+  "native_execution_breakpoint_probe_20260914": "A corrected ctypes DebugActiveProcess probe discovered the current GoldenLand window/PID dynamically (HWND 0x4D08A2, PID 33008), planted INT3 breakpoints at 0x120318A4 and 0x12031FAC, used ExceptionAddress plus corrected WOW64 context offsets, restored original bytes, rewound EIP, and continued the debug event safely. No breakpoint hit occurred during the 20-second menu/Enter-only interval. This is valid negative evidence for that interval only; it does not test an actual level load and does not claim weather initialization absence.",
+  "native_level_load_breakpoint_probe_20260914": "The corrected dynamic-PID INT3 probe was rerun for 30 seconds with current HWND 0x5708A8, PID 17420, breakpoints at 0x120318A4 and 0x12031FAC, and a current-window click at client coordinate (765,145) followed by Enter events. No breakpoint hit occurred. The run proves only that this particular interaction did not reach either target; it does not establish that a level loaded or that weather initialization is absent.",
+  "native_loader_entry_breakpoint_probe_20260914": "The hardened x64 DebugActiveProcess probe dynamically bound HWND 0x0E09FC and PID 29972, verified the patched opcode at GoldenLand.exe 0x426794, used foreground physical mouse/keyboard input, and waited 25 seconds. The loader-entry breakpoint did not hit. This establishes only that the scripted interaction did not execute 0x426794; it does not prove the level-load path is absent or that a level was loaded.",
+  "native_verified_flow_multianchor_probe_20260914": "A single shortcut-launched GoldenLand process was dynamically attached at HWND 0x120AA0, PID 32212. The hardened probe verified and armed 0x0041D504, 0x00418600, 0x00426794, 0x120318A4, and 0x12031FAC; it continued initial DebugActiveProcess attach events before issuing foreground physical clicks at client (503,56) and (626,728). Input worker completed with ok=true and no exception. Over 35 seconds, the ordered breakpoint hit list was empty. This is valid bounded evidence that this exact foreground interaction did not execute the armed anchors; it does not prove the level transition failed internally or that weather initialization is absent."
+}

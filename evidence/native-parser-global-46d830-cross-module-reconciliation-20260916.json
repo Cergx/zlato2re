@@ -1,0 +1,33 @@
+{
+  "date": "20260916",
+  "step": "resolve GoldenLand.exe negative against Server.dll ownership",
+  "provenance": [
+    "evidence/native-parser-global-46d830-writer-census-20260916.json",
+    "evidence/native-parser-global-46d830-raw-reference-census-20260916.json",
+    "evidence/native-lvl-binary-blocks.json (native_provider_server_api_provenance_20260914)",
+    "evidence/native-start-transition-provider-identity-20260916.json",
+    "evidence/native-loader-attach-to-registration-boundary-20260916.json"
+  ],
+  "classification": {
+    "PROVEN": [
+      "GoldenLand.exe GetServerAPI attach at 0x0042C6BD passes shared host/runtime 0x0046C200 and output table 0x0046D820.",
+      "Server.dll GetServerAPI constructs the provider through 0x1405CD78, installs vtable 0x14092EA0, and stores the constructed object pointer into output table +0x10 at 0x1405CD1E.",
+      "Output table 0x0046D820 + 0x10 is global 0x0046D830, so the Server.dll store is the cross-module writer for the GoldenLand global consumed by later vtable calls.",
+      "The earlier GoldenLand.exe raw/disassembly negative result is therefore module-scoped, not a contradiction of the Server.dll writer provenance.",
+      "The provider vtable identity is 0x14092EA0; this resolves the owner identity for global 0x0046D830, while individual slot target addresses still require slot-specific Server.dll table decoding."
+    ],
+    "INFERRED": [
+      "The opcode-18 call at GoldenLand.exe 0x00415F70 dispatches into the Server.dll provider vtable installed by 0x1405CD78."
+    ],
+    "OPEN": [
+      "Concrete Server.dll vtable entry/target for provider slot +0x64 used by opcode 18.",
+      "Exact Server.dll writer instruction bytes and complete constructor field contract in a dedicated raw disassembly evidence file.",
+      "Runtime confirmation of [0x0046D830] value after loader attach."
+    ],
+    "CONTRADICTED": [
+      "The interpretation that no writer exists anywhere in the loaded module set.",
+      "The interpretation that the GoldenLand.exe-only negative result blocks ownership identification entirely."
+    ]
+  },
+  "decision": "Resolve the apparent contradiction by separating module scope: GoldenLand.exe contains no direct absolute writer, while Server.dll publishes the provider object through the API output table that aliases global 0x0046D830. Keep slot +0x64 target unresolved until Server.dll vtable bytes are decoded."
+}

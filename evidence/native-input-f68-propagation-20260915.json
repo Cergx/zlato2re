@@ -1,0 +1,12 @@
+{
+  "schema":"zlato2.native-input-f68-propagation.v1",
+  "routine":"0x0040AD04",
+  "receiver":"EBX = ECX",
+  "changed_flag_write":"0x0040AE3E stores EBX+0xF68=1 and sets DL=1; 0x0040AE4C stores EBX+0xF68=0 and sets DL=0.",
+  "consumer":"The flag is consumed without reloading memory: 0x0040B118 tests DL, branching to 0x0040B171 when coordinates changed and to 0x0040B11C otherwise.",
+  "changed_branch":"0x0040B171 clears EBX+0xFBC,+0xFB4,+0xFB8,+0xFC0,+0xFC4, computes EBX+0xF6C from the timing/division state, and clamps EBX+0xF94/+0xF98 to EBX+0xF70/+0xF74/+0xF7C/+0xF80.",
+  "unchanged_branch":"0x0040B11C increments EBX+0xFBC and updates transition counters/flags EBX+0xFB4,+0xFB8,+0xFC0,+0xFC4.",
+  "projection_status":"0x0040AD04 itself performs cursor acquisition and coordinate change handling; no direct TDSC/world projection call appears in this routine. The semantic consumer is the DL branch and subsequent input/timing state maintenance.",
+  "additional_virtual_call":"0x0040ADD5 calls vtable slot +0x24 on object EBX+0xF8C with arguments (object,0x10,EBX+0xF20); its return status is stored at 0x454804. The EBX input-container vtable +0x28 call at 0x0040AD3F resolves to 0x0040C364, which validates/clamps an argument into EBX+0xF6C; it is not a keyboard-state getter.",
+  "source":"llvm-objdump -D -Mintel GoldenLand.exe 0x40AD04..0x40B230"
+}

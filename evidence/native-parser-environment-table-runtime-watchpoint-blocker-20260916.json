@@ -1,0 +1,26 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded runtime watchpoint availability check for environment-table allocator mode",
+  "provenance":["tools/_native_eip_sample.py:1-15","tools/_native_shared_field_watch.py:113-122","evidence/native-parser-msvcrt-runtime-capture-availability-20260916.json"],
+  "classification":{
+    "PROVEN":[
+      "The workstation currently has no running GoldenLand.exe process; tasklist filtered for GoldenLand.exe returned no process row.",
+      "The existing _native_shared_field_watch.py launches a default external executable from G:\\goldenLand2\\game\\GoldenLand.exe with working directory G:\\goldenLand2\\game, and its current watch addresses are unrelated to 0x43A0D6/0x47DD08.",
+      "The existing _native_eip_sample.py can attach to an already running GoldenLand window but only samples EIP; it does not capture 0x47DD08 at 0x43A0D6 entry."
+    ],
+    "INFERRED":[
+      "A process-specific mode result cannot be obtained without a user-launched native process or a new target-specific probe.",
+      "Launching the existing watcher unchanged would violate the current bounded slice: it targets an external default path and does not observe the required allocator arguments."
+    ],
+    "OPEN":[
+      "Runtime value of 0x47DD08 immediately before environment-table 0x43A0D6 resize.",
+      "Runtime old pointer and requested size at the resize entry.",
+      "Whether the native launcher writes configs/logs/autosaves outside zlato2re."
+    ],
+    "CONTRADICTED":[
+      "The claim that static mode publication proves the concrete mode during table resize.",
+      "The claim that an existing generic watcher already captures this allocator contract."
+    ]
+  },
+  "decision":"Reproducible runtime blocker: no GoldenLand.exe process is available, and the existing launch watcher targets an external path with unrelated watchpoints. Stop before launching or modifying external state. Next runtime slice requires the user to launch the native game with external writes controlled and provide its PID/window."
+}

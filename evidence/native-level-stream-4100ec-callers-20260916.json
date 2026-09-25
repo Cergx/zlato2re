@@ -1,0 +1,21 @@
+{
+  "binary": "E:/Games/zlato22/GoldenLand.exe",
+  "target": "0x004100EC",
+  "method": "boundary-aware llvm-objdump call parse",
+  "matches": [
+    {
+      "callsite": "0x40f42f",
+      "instruction": "calll\t0x4100ec <.text+0xf0ec>"
+    }
+  ],
+  "classification": {
+    "PROVEN": [
+      "Decoded direct calls targeting 0x004100EC."
+    ],
+    "INFERRED": [],
+    "OPEN": [
+      "Receiver identity and constructor chain."
+    ],
+    "CONTRADICTED": []
+  }
+}

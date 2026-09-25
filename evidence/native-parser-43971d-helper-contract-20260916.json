@@ -1,0 +1,35 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded callee analysis for descriptor helper 0x0043971D",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:70950-71027",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:71028-71201",
+    "evidence/native-parser-readfile-iat-primary-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "The 0x00439676 caller pushes descriptor+0x18, descriptor+0x08, and descriptor+0x10 before calling 0x0043971D; under cdecl this makes +0x10 the first helper argument, +0x08 the second, and +0x18 the third.",
+      "0x0043971D reads its first argument at [ebp+0x08], validates it against global 0x0047DE20, maps it through the table at 0x0047DD20, and rejects out-of-range or inactive entries.",
+      "0x0043971D reads the second argument at [ebp+0x0C] as a caller-provided byte destination/current output pointer and the third argument at [ebp+0x10] as a scalar input forwarded into its read path.",
+      "The setup/call sequence 0x439792-0x4397A7 pushes the descriptor+0x18-derived scalar as ReadFile byte_count, the descriptor+0x08-derived pointer as destination, and the descriptor+0x10-derived value as fd; the indirect call is at 0x4397A1 through IAT 0x00443064, proven by primary COFF import evidence to be KERNEL32.ReadFile.",
+      "The complete epilogue 0x4397A7-0x439912 returns the produced-byte delta at 0x4398F5 for the binary path; the earlier 0x439770-0x43978D branch handles a pending pipe/character byte, while text translation begins after 0x4397F5 and transforms CR/LF and 0x1A before returning its translated output delta; failure returns -1 at 0x43990B and returns at 0x439912.",
+      "The caller stores the helper return value in descriptor+0x04 and then decrements it for its own cursor operation."
+    ],
+    "INFERRED":[
+      "descriptor+0x18 is a scalar/policy input and a ReadFile byte count on this path; its broader cross-caller role remains open.",
+      "descriptor+0x08 remains the base storage pointer; descriptor[0] remains the mutable cursor handled by the caller, not by 0x0043971D itself.",
+      "descriptor+0x04 represents the helper's produced-byte result before caller-side decrement, while its broader cross-mode state meaning remains open."
+    ],
+    "OPEN":[
+      "Whether +0x18 is always a ReadFile byte count or is repurposed by other callers/branches.",
+      "Complete cross-path semantics of descriptor+0x04 outside this ReadFile/text-translation helper.",
+      "Meaning of table entry bytes and non-ReadFile branches in 0x0043971D."
+    ],
+    "CONTRADICTED":[
+      "The claim that 0x0043971D proves descriptor+0x18 is a capacity field.",
+      "The claim that 0x0043971D advances descriptor[0]; cursor reads/increments occur in the caller path.",
+      "The claim that the 0x4397A1 target remains an unresolved indirect callback after primary import mapping."
+    ]
+  },
+  "decision":"The primary import record and complete raw helper epilogue prove: 0x0043971D invokes ReadFile(fd=descriptor+0x10, destination=descriptor+0x08, byte_count=descriptor+0x18), returns produced bytes for binary mode, and returns translated output delta for text mode. Keep broader cross-caller semantics open; +0x08 is base storage and descriptor[0] is cursor."
+}

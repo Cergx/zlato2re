@@ -1,0 +1,44 @@
+{
+  "artifact": "native-server-dispatch-1400c304-contract",
+  "date": "2026-09-16",
+  "binary": "E:\\Games\\zlato2\\Server.dll",
+  "binary_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+  "source": "evidence/native-server-full-disassembly-20260916.txt",
+  "source_sha256": "407dcf3bbb495d0df70c22fdfe4303e26f4c6f84b2cbb681166d71f1515e4669",
+  "validator": "evidence/native-server-dispatch-1400c304-contract-20260916-validator.py",
+  "validator_sha256": "16a8d124f1a839ff27c27e97e05c7e03d76d6f2d27818cd5b57687ce4074d3dd",
+  "scope": "call from size-2 post-update 0x140182F4 at 0x1401832B",
+  "contract": {
+    "entry": "0x1400C304",
+    "receiver": "ECX = global context object [0x14088E00], loaded by upstream caller",
+    "argument": "one stack argument at entry+0x28, copied to EDI",
+    "receiver_calls": ["0x14007E20([0x14088E00], argument) when [0x14088E00]+0x14 != argument", "0x1400D678([0x14088E00], argument)", "0x1400D610([0x14088E00], argument)", "0x1400CBC0([0x14088E00], argument)"],
+    "integer_combination": "d678_result >> 1; then 3*(d678_result >> 1 + d610_result)",
+    "float_path": "fild cbc0_result; multiply by [0x1408DBD4]; add [0x1408DBD8]; multiply by integer_combination",
+    "downstream": "calls 0x14007FB0([0x14088E00], computed_float, immediate 0x16), then calls 0x1400619C",
+    "return": "returns clamped integer: 1 for result <= 1, otherwise min(result, 0x3E7), with retl $4"
+  },
+  "PROVEN": [
+    "0x140182F4 pushes entry+0x04 and loads global [0x14088E00] into ECX before calling 0x1400C304.",
+    "0x1400C304 saves ECX as receiver and reads one stack argument from +0x28.",
+    "0x14007E20 is called only when [0x14088E00]+0x14 differs from the argument.",
+    "0x1400D678, 0x1400D610, and 0x1400CBC0 are called with global context [0x14088E00] and the same argument.",
+    "The function computes integer_combination = 3 * ((0x1400D678 result >> 1) + 0x1400D610 result).",
+    "The 0x1400CBC0 result is converted with x87 FILD, scaled by global 0x1408DBD4, offset by global 0x1408DBD8, and multiplied by integer_combination.",
+    "The computed float is passed to 0x14007FB0 with immediate argument 0x16.",
+    "The final result from 0x1400619C is clamped to [1, 0x3E7] and returned with retl $4."
+  ],
+  "INFERRED": [
+    "0x1400C304 is a global-context metric/update dispatcher that derives a scaled float payload and requests a bounded integer outcome.",
+    "The immediate 0x16 likely selects a field, channel, or update opcode, but its semantic identity is not established."
+  ],
+  "OPEN": [
+    "Semantic identities of 0x14007E20, 0x1400D678, 0x1400D610, 0x1400CBC0, 0x14007FB0, and 0x1400619C.",
+    "Units and runtime values of globals 0x1408DBD4 and 0x1408DBD8.",
+    "Whether the clamped result is a status, level, or resource amount."
+  ],
+  "CONTRADICTED": [
+    "The hypothesis that 0x1400C304 is a direct field getter is contradicted by its receiver calls, FPU computation, downstream dispatch, and clamping."
+  ],
+  "result": "1400c304_receiver_metric_dispatch_and_clamped_result_contract_resolved"
+}

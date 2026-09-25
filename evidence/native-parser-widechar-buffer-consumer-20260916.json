@@ -1,0 +1,26 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded trace of WideCharToMultiByte routine return into its sole direct caller",
+  "provenance":["evidence/native-parser-dispatcher-full-disassembly-20260916.txt:68473-68515","evidence/native-parser-widechar-to-multibyte-abi-20260916.json"],
+  "classification":{
+    "PROVEN":[
+      "Full-file scan finds one direct caller of 0x0043CB01: call at 0x00437C1D.",
+      "The caller stores 0x0043CB01's EAX return into global 0x0046C3D8 at 0x00437C22.",
+      "The caller then invokes 0x0043C8B4, 0x0043C7FB, and 0x00436AEA; these calls occur after the converted-buffer result has been published to 0x0046C3D8.",
+      "The 0x00437C1D caller is an initialization routine with SEH setup, saved nonvolatile registers, and preceding initialization calls at 0x00437BF5-0x00437C12."
+    ],
+    "INFERRED":[
+      "0x0046C3D8 is the temporary consumer-visible handle/pointer for the converted environment-derived buffer returned by 0x0043CB01; 0x0043C7FB consumes it to build the separately allocated persistent pointer table at 0x0046C39C, then frees and zeroes 0x0046C3D8 at 0x0043C892-0x0043C8A4.",
+      "The three subsequent calls consume or finalize state dependent on 0x0046C3D8, with 0x0043C7FB now proven as the table-building consumer."
+    ],
+    "OPEN":[
+      "Whether 0x0043C8B4 or 0x00436AEA performs additional work on state adjacent to the temporary buffer.",
+      "Whether all per-entry allocations made by 0x0043C7FB are released by a later teardown path."
+    ],
+    "CONTRADICTED":[
+      "The claim that the converted buffer has no observable consumer after 0x0043CC17/0x0043CB01.",
+      "The claim that 0x0043CB01 is called from multiple direct sites in the scanned full disassembly."
+    ]
+  },
+  "decision":"The converted-buffer path is connected to initialization state: sole caller 0x00437C1D publishes 0x0043CB01's EAX into temporary global 0x0046C3D8, 0x0043C7FB consumes it to construct persistent table 0x0046C39C, and the producer frees/zeroes 0x0046C3D8. The earlier persistent-buffer inference is superseded; remaining questions concern adjacent follow-on calls and table teardown."
+}

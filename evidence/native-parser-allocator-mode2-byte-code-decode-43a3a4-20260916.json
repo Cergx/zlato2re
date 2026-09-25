@@ -1,0 +1,33 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded mode-2 backing-byte decode cross-check",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:72169-72201",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74428-74461",
+    "evidence/native-parser-allocator-mode2-locator-bcb1-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "The function at 0x0043A376 selects the mode-2 branch when global 0x0047DD08 equals 2 and calls 0x0043BCB1.",
+      "On a successful 0x0043BCB1 result, 0x0043A3BB reads the returned backing byte as an unsigned byte and 0x0043A3BE shifts it left by 4 before returning the derived size.",
+      "Thus this mode-2 consumer interprets a backing byte-code as a size in 16-byte blocks (byte-code << 4).",
+      "The mode-2 cleanup path at 0x004374A3 passes the same kind of saved backing-byte pointer to 0x0043BD08, whose 0x0043BD1E-0x0043BD23 sequence adds the raw byte-code directly to the page record first field and clears the slot.",
+      "The evidence establishes the backing-byte decoding convention and the direct raw-byte accumulation separately; it does not by itself prove that the first field is measured in 16-byte blocks."
+    ],
+    "INFERRED":[
+      "Mode-2 backing bytes represent 16-byte-granular extents or sizes, with the byte value serving as a compact block count.",
+      "The first field may count compact extent codes rather than decoded bytes, because BD08 adds the raw byte-code without <<4.",
+      "The allocator likely maintains two representations: compact per-slot code and decoded byte size for external consumers."
+    ],
+    "OPEN":[
+      "Exact unit of the page record first field after direct raw-byte accumulation.",
+      "Whether first-field values are counts of 16-byte blocks, compact codes, or a weighted aggregate of codes.",
+      "Producer path that writes the backing byte-code and the invariant connecting it to first-field totals."
+    ],
+    "CONTRADICTED":[
+      "The claim that mode-2 BD08's direct byte addition alone proves first-field values are decoded byte sizes.",
+      "The claim that mode-2 quantity semantics can be generalized solely from the mode-3 caller's explicit >>4 path."
+    ]
+  },
+  "decision":"Record mode-2 byte-code << 4 as proven for the 0x0043A376 consumer, while keeping the first-field quantity invariant explicitly open until its producer/consumer relation is recovered."
+}

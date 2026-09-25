@@ -1,0 +1,12 @@
+{
+  "schema":"zlato2.native-input-vtable-mapping.v1",
+  "vtable_va":"0x0047FCE0",
+  "vtable_subtable_va":"0x0047FD00",
+  "vtable_evidence":"Constructor 0x0040B44C writes [ECX]=0x0047FCE0. The vtable entry at 0x0047FD54 (+0x74) is 0x0040AD04; entries at +0x24/+0x28/+0x2C are 0x0040C284/0x0040C364/0x0040C38C.",
+  "slot_mapping":{"+0x24":"0x0040C284 -> input-state method (requires separate decode)","+0x28":"0x0040C364 -> consumes stack argument, bounds-checks against receiver+0xF78/+0xF84, stores accepted value to receiver+0xF6C","+0x2C":"0x0040C38C -> returns boolean from receiver+0xFC8 and +0xFD0"},
+  "input_call":"0x0040AD3F performs receiver->vtable[+0x28](), therefore dispatches to 0x0040C364.",
+  "slot_0x28_semantics":"Consumes the pushed argument at [ESP+0x4], accepts it only when receiver+0xF78 <= argument <= receiver+0xF84, stores the accepted value in receiver+0xF6C, and returns success with ret 0x4. This is an input-state/timing setter, not the TDSC/world projection dispatch.",
+  "changed_coordinate_flag":"receiver+0xF68 is written only at 0x0040AE3E/0x0040AE4C in the executable byte scan; no direct static consumer was found.",
+  "correction":"The earlier hypothesis that the 0x40AD3F vtable call was the projection owner is rejected. The pointer occurrence was first mistaken for a VA; it is a raw-file occurrence mapped here correctly.",
+  "source":"PE section mapping; constructor disassembly 0x0040B44C..0x0040B4BA; llvm-objdump -D -Mintel GoldenLand.exe 0x0040C284..0x0040C3A8"
+}

@@ -1,0 +1,11 @@
+{
+  "schema":"zlato2.native-client-type7-c4-watcher-control.v2",
+  "pid":8776,
+  "launch_path":"E:\\Games\\zlato22\\GoldenLand.exe",
+  "mode":"attach-only --no-watch",
+  "duration_seconds":3,
+  "result":{"hits":[],"watch_status":[],"exception_counts":{"0x80000003":1},"constructor_byte_restored":true,"debug_active_process_stop":true},
+  "safety":"DebugSetProcessKillOnExit(False) is now set immediately after attach; target was not terminated by watcher cleanup.",
+  "meaning":"No DR register was armed. The initial breakpoint is the debugger attach notification; no unrelated exception was swallowed.",
+  "runtime_scene":"not classified; no callback evidence claimed"
+}

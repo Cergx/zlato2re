@@ -1,0 +1,32 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded census of 0x0043BD08 callers",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67726-67763",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:71923-72122",
+    "evidence/native-parser-allocator-mode2-caller-43a0d6-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "Full machine-byte E8-target scan finds exactly three direct callers of 0x0043BD08 in the recovered disassembly: 0x004374A3, 0x0043A2AB, and 0x0043A2ED.",
+      "Caller 0x00437456 dispatches on allocator mode: mode 3 exits through the alternate cleanup path, while mode 2 calls 0x0043BCB1 and then 0x0043BD08 at 0x004374A3.",
+      "The 0x0043A0D6 dispatch compares global 0x0047DD08 at 0x0043A106-0x0043A10E: mode 3 takes the 0x0043A114 path, while mode !=3 jumps to 0x0043A216, which explicitly selects mode 2 before reaching the 0x0043A2xx loop.",
+      "The 0x0043A2AB and 0x0043A2ED calls therefore occur on the mode-2 branch reached through 0x0043A216, not in the mode-3 path; both pass the BCB1/C079-derived backing object and a decoded quantity to 0x0043BD08.",
+      "The 0x0043A0D6 dispatch proves mode selection and branch separation, while the 16-byte block scaling in this loop is established by the mode-2 alignment and ESI>>4 operations at 0x0043A228-0x0043A270."
+    ],
+    "INFERRED":[
+      "0x0043BD08 is a shared record finalization/update helper used by both allocator mode 2 and mode 3 paths.",
+      "The mode-2 branch uses the same 16-byte block convention as the producer evidence: size is aligned at 0x0043A228-0x0043A230 and converted with ESI>>4 at 0x0043A265-0x0043A270.",
+      "The numeric mode label and prior artifact wording should remain qualified: 0x0043A106-0x0043A10E dispatches mode 3 to A114, while A216 is the mode-2 branch."
+    ],
+    "OPEN":[
+      "Whether the mode-2 0x004374A3 caller uses 16-byte blocks, raw bytes, or another unit.",
+      "The exact argument contract of 0x0043BCB1 and how its returned quantity is represented before 0x0043BD08.",
+      "Whether any indirect callers exist outside this recovered disassembly."
+    ],
+    "CONTRADICTED":[
+      "The prior claim that 0x0043A2AB and 0x0043A2ED belong to a mode-3-selected path is contradicted by the A106-A10E dispatch and A216 mode-2 check."
+    ]
+  },
+  "decision":"Keep 16-byte block semantics qualified to the 0x0043A0D6 path; next decode the mode-2 caller 0x00437456/0x0043BCB1 quantity contract before generalizing."
+}

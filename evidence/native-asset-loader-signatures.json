@@ -1,0 +1,120 @@
+{
+  "schema": "zlato2re.native-asset-loader-signatures.v1",
+  "modules": {
+    "GoldenLand.exe": {
+      "source": "E:/Games/zlato2/GoldenLand.exe",
+      "signatures": {
+        ".csx": 313316,
+        "BLK_LVER": 334880,
+        "level_format_strings": [
+          "levels\\pack\\%s",
+          "levels\\lvl\\%s.lvl"
+        ],
+        "block_ids": [
+          "BLK_ADSC",
+          "BLK_CGRP",
+          "BLK_DOOR",
+          "BLK_LVER",
+          "BLK_MDSC",
+          "BLK_MHDR",
+          "BLK_MPSZ",
+          "BLK_SDSC",
+          "BLK_SENV",
+          "BLK_TDSC"
+        ]
+      }
+    },
+    "Client.dll": {
+      "source": "E:/Games/zlato2/Client.dll",
+      "signatures": {
+        ".csx": 1084388,
+        "BLK_LVER": -1
+      }
+    },
+    "Server.dll": {
+      "source": "E:/Games/zlato2/Server.dll",
+      "signatures": {
+        ".csx": 530768,
+        "BLK_LVER": -1
+      }
+    }
+  },
+  "interpretation": "embedded signature/path evidence only; BLK_* confirms block-name strings, .csx confirms embedded resource extension. Loader attribution and field grammar require verified call-site/runtime trace.",
+  "candidate_string_reference_offsets": {
+    "GoldenLand.exe": {
+      "BLK_LVER_file_offset": 334880,
+      "candidate_code_byte_offsets": [
+        4352008,
+        4352053
+      ]
+    }
+  },
+  "verified_string_reference_scan": {
+    "method": "scan .text immediate operands for block-string VAs",
+    "block_references": {
+      "BLK_ADSC": {
+        "string_va": "0x484c84",
+        "immediate_reference_sites": [
+          "0x426d9d"
+        ]
+      },
+      "BLK_CGRP": {
+        "string_va": "0x484c9c",
+        "immediate_reference_sites": [
+          "0x4271ec"
+        ]
+      },
+      "BLK_DOOR": {
+        "string_va": "0x484cb4",
+        "immediate_reference_sites": [
+          "0x4272d0"
+        ]
+      },
+      "BLK_LVER": {
+        "string_va": "0x484c20",
+        "immediate_reference_sites": [
+          "0x426808",
+          "0x426835"
+        ]
+      },
+      "BLK_MDSC": {
+        "string_va": "0x484c5c",
+        "immediate_reference_sites": [
+          "0x426adb"
+        ]
+      },
+      "BLK_MHDR": {
+        "string_va": "0x484c50",
+        "immediate_reference_sites": [
+          "0x4268ee",
+          "0x426902"
+        ]
+      },
+      "BLK_MPSZ": {
+        "string_va": "0x484c2c",
+        "immediate_reference_sites": [
+          "0x426881"
+        ]
+      },
+      "BLK_SDSC": {
+        "string_va": "0x484c78",
+        "immediate_reference_sites": [
+          "0x426b08"
+        ]
+      },
+      "BLK_SENV": {
+        "string_va": "0x484ca8",
+        "immediate_reference_sites": [
+          "0x4272ab"
+        ]
+      },
+      "BLK_TDSC": {
+        "string_va": "0x484c90",
+        "immediate_reference_sites": [
+          "0x427032"
+        ]
+      }
+    },
+    "bounded_interpretation": "references occur in executable .text; BLK_LVER call-site at 0x426807/0x426833 passes block key 0x484c20 to routine 0x401000. This proves key consumption, not complete block grammar."
+  }
+}

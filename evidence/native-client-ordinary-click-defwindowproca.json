@@ -1,0 +1,7 @@
+{
+  "iat": "0x120F5238",
+  "resolved_import": "USER32.dll!DefWindowProcA",
+  "ordinary_click_path": "WM_LBUTTONDOWN 0x0201 reaches WndProc default and is forwarded to DefWindowProcA(hwnd,uMsg,wParam,lParam)",
+  "conclusion": "this callback is OS default handling, not native UI hit-test or command dispatch; DirectInput/hit-test remains OPEN and is not linked by this branch",
+  "source": "Client.dll import table + bounded disassembly 0x120C9A81..0x120C9A96"
+}

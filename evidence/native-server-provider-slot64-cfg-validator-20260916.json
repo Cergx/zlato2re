@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "checks": {
+    "scope_end": true,
+    "boundary": true,
+    "type3_entry": true,
+    "type3_cleanup": true,
+    "type3_b4": true,
+    "type3_not_type4": true,
+    "type4_entry": true,
+    "type4_join": true,
+    "type4_writes": true,
+    "early": true,
+    "no_old_claim": true,
+    "provenance": true
+  },
+  "contract": "evidence/native-server-provider-slot64-contract-20260916.json",
+  "validator": "evidence/native-server-provider-slot64-type3-validator-20260916.json"
+}

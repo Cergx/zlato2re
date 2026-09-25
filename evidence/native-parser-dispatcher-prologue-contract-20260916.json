@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded dispatcher prologue and stride confirmation",
+  "provenance":["evidence/native-parser-dispatcher-prologue-415b80-20260916.txt","evidence/native-parser-record-pointer-setup-415ea9-20260916.txt"],
+  "classification":{
+    "PROVEN":["Dispatcher entry is 0x00415E88: it saves EDI/ESI/EBP/EBX, reserves 0x1310 bytes of stack storage, and returns with ret 4.","At 0x00415EA2 it reads [ESP+0x1328] as the explicit stack argument after the large local-frame allocation; the same argument is later reused for entry-index calculations.","The dispatcher walks entries by adding exactly 0x6688 at 0x00415C85 and 0x00415CBE while traversing records rooted at this+0x2130.","The record decoder path at 0x004163B8 is inside this dispatcher and receives the explicit pointer argument indirectly through the stable [ESP+0x1328] slot."],
+    "INFERRED":["The 0x9FCB9135 / shift-14 transform is intended to invert the observed 0x6688 entry stride and produce the same record index as the explicit pointer walk.","Because the function uses ret 4, its caller supplies one explicit pointer argument in addition to ECX=this."],
+    "OPEN":["The exact machine-code caller of 0x00415E88 was not recovered in this bounded step.","A formal arithmetic proof that the magic transform equals division by 0x6688 remains open."],
+    "CONTRADICTED":["The hypothesis that [ESP+0x1328] is an untracked temporary created by the decoder; the dispatcher prologue establishes it as the function's explicit argument slot."]
+  },
+  "decision":"Treat 0x00415E88 as the parser record dispatcher with one explicit pointer argument and a confirmed 0x6688-byte record stride.",
+  "next_preferred_step":"Recover the direct caller of 0x00415E88, then compare its argument pointer with the +0x2130 allocation." 
+}

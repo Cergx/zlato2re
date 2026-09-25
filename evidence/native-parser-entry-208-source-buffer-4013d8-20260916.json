@@ -1,0 +1,32 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded source provenance for receiver+0x114 used by 0x401FE4/0x40219C",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:396-440",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:485-492",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:522-562",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:1592-1604"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x00401FE4 calls 0x004013D8 with the same receiver before comparing the explicit key argument.",
+      "0x004013D8 reads receiver+0x0C as its input/availability pointer and receiver+0x514 as a mode/branch flag.",
+      "The 0x004013D8 body writes bytes into receiver+0x114, appends a zero terminator, and returns status values on its parse/error paths.",
+      "The bytes written to receiver+0x114 are sourced from repeated input-reader calls 0x00401A04; one branch also normalizes through 0x004361B2 and another validates the resulting buffer through 0x00436280."
+    ],
+    "INFERRED":[
+      "receiver+0x114 is a parser-generated bounded token/path/name buffer, refreshed by 0x00401FE4 before its key comparison."
+    ],
+    "OPEN":[
+      "Exact stream format and encoding of receiver+0x114.",
+      "Whether 0x00401FE4's comparison key 0x482384 is expected to match the freshly refreshed buffer or only gates a side-effect lookup.",
+      "Owner identity of the receiver object at the 0x0040219C callsite.",
+      "Producer of entry+0x2634."
+    ],
+    "CONTRADICTED":[
+      "The earlier model that receiver+0x114 is merely a passive pre-existing source string; 0x004013D8 visibly refreshes it from an input reader on this path."
+    ]
+  },
+  "decision":"Promote 0x004013D8 as the immediate producer/refresh boundary for receiver+0x114; retain encoding and key-match semantics as open.",
+  "next_preferred_step":"Resolve 0x00401A04 input-reader contract or obtain runtime bytes for receiver+0x114, without inferring the unrelated entry+0x2634 field."
+}

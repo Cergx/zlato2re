@@ -1,0 +1,17 @@
+{
+  "checks": {
+    "json": true,
+    "artifacts": true,
+    "scope_bounded": true,
+    "hash": true,
+    "arg_order": true,
+    "payload_deref": true,
+    "bitmap_operation": true,
+    "not_pure": true,
+    "later_open": true,
+    "tail_included": true,
+    "ret": true
+  },
+  "status": "passed",
+  "artifact": "evidence/native-server-provider-slot64-contract-20260916.json"
+}

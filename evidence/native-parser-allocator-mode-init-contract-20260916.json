@@ -1,0 +1,36 @@
+{
+  "date":"2026-09-16",
+  "step":"allocator mode post-selector initialization and failure contract",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73235-73281",
+    "evidence/native-parser-heap-handle-init-43aeb1-20260916.json",
+    "evidence/native-parser-allocator-mode-dispatch-split-20260916.json",
+    "evidence/native-parser-allocator-mode3-init-43af0e-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "After HeapCreate succeeds, 0x0043AEB1 calls selector 0x0043AD69 and stores its result in global 0x0047DD08.",
+      "Mode 3 enters initializer 0x0043AF0E(0x3F8) at 0x0043AEE0; mode 2 enters initializer 0x0043BA55 at 0x0043AEF2.",
+      "Mode 1 skips both mode-specific initializers and reaches the common success return path at 0x0043AF0A.",
+      "The mode-3 and mode-2 initializers are tested for zero return at 0x0043AEF7; failure passes private heap handle 0x0047DD04 to HeapDestroy and returns zero.",
+      "Successful mode-specific initialization reaches 0x0043AF0A and returns one from the outer initialization routine.",
+      "Initializer 0x0043AF0E allocates a 0x140-byte block from private heap 0x0047DD04 through HeapAlloc IAT 0x0044316C, first stores the result at 0x0047DCFC, and copies it to 0x0047DCF0 only after success."
+    ],
+    "INFERRED":[
+      "Mode 1 requires no additional allocator state initialization in this outer routine.",
+      "Mode 2 and mode 3 are operationally distinct setup paths selected after the common private heap is created.",
+      "0x0047DCFC is a temporary/immediate publication slot, while 0x0047DCF0 is the active mode-3 state pointer after successful initialization."
+    ],
+    "OPEN":[
+      "Full internal state semantics of 0x0043BA55 and 0x0043AF0E beyond the observed entry effects.",
+      "Whether mode 1 uses default/private-heap allocation through later consumers.",
+      "External side effects, if any, before HeapDestroy on mode-specific initialization failure."
+    ],
+    "CONTRADICTED":[
+      "The claim that mode 1 always initializes the mode-2 or mode-3 backend in this outer routine.",
+      "The claim that mode-specific initialization failure leaves the private heap alive.",
+      "The previous claim that 0x0043AF0E writes the HeapAlloc result directly to 0x0047DCF0."
+    ]
+  },
+  "decision":"Post-selector setup is statically partitioned: mode 1 has no mode-specific initializer here; mode 2 and mode 3 invoke distinct initializers, and either initializer failure destroys the common private heap before returning failure. Mode 3 publishes the allocation result at 0x0047DCFC, then promotes it to active state pointer 0x0047DCF0 after success."
+}

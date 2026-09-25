@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded schema recovery for state object 0x0046C900 through resolver 0x00402B94",
+  "provenance":["evidence/native-parser-dispatcher-full-disassembly-20260916.txt:2741-2782","evidence/native-parser-state2-opaque-arg-origin-20260916.json","evidence/native-save-slot-value-resolver-402b94.json"],
+  "classification":{
+    "PROVEN":["Resolver 0x00402B94 treats ECX=0x0046C900 as an object with WORD state at +0x00, signed-WORD flags at +0x02, source/value storage at +0x04, integer cache at +0x108, and float storage at +0x10C.","When flags +0x02 contain bit 0x04, WORD state 0 parses the string at +0x04 into integer +0x108; state 3 converts float +0x10C to integer +0x108; other states set +0x108=0.","The resolver clears bit 0x04 in flags +0x02 and returns +0x108 in EAX.","At the state-2 producer, the returned +0x108 value is stored in [EBP-0x20], compared with entry+0x2634, and passed into entry+0x2614 initialization."],
+    "INFERRED":["0x0046C900 is an instance of the generic numeric/string state-value object, not an opaque scalar global.","For this path, arg5 is the object's cached integer representation after optional recomputation."],
+    "OPEN":["Who initializes 0x0046C900 and which code writes its state, flags, source string, or float fields.","The domain meaning of this particular numeric state and entry+0x2634."],
+    "CONTRADICTED":["The hypothesis that 0x0046C900 is only a raw integer global; resolver disassembly proves a structured state object layout."]
+  },
+  "decision":"Promote the object layout and arg5 derivation to proven; defer owner/initializer provenance until executable bytes or runtime write evidence is available.",
+  "next_preferred_step":"Use project-local executable bytes or runtime watch evidence to find writes to 0x0046C900+0x00/+0x02/+0x04/+0x108/+0x10C."
+}

@@ -1,0 +1,13 @@
+{
+  "schema":"zlato2.native-ui-event-handoff-correction.v2",
+  "binary":"G:/goldenLand2/game/GoldenLand.exe",
+  "entry":"0x00410A5C",
+  "facts":[
+    "0x00410A5C allocates/selects a record in the caller-owned ring/table at ECX+0x65B0, increments the record count at ECX+0x04, stores the supplied value into the selected record, then loads global [0x0046D858].",
+    "At 0x00410ABC it pushes the selected record pointer EBX and calls [[0x0046D858] vtable +0x4C]. The argument is real; this is not a no-argument getter call.",
+    "Static ABI evidence closes [0x0046D858] as the exported Client object: GetClientAPI populates output field +0x18 from Client global 0x12110F28, and Client constructor 0x120C6870 installs vptr 0x121332A0. Therefore the call resolves to Client slot +0x4C = 0x120CBCBC, not input-container vtable 0x47FCE0 slot +0x4C = 0x40C2A0.",
+    "The two upstream calls resolve through the same Client object: 0x00410D05 uses slot +0x48 = 0x120CC188 and 0x00410D1B uses slot +0x44 = 0x120CBF8C. They are Client service calls whose returned values feed 0x00410A5C.",
+    "The prior input-container getter/event-handoff interpretation is discarded. This path is a Client-service record handoff candidate; exact Client-side effect still needs bounded callee analysis or runtime capture."
+  ],
+  "remaining_open":"Runtime execution of 0x00410A5C and the Client callees is unavailable in the current main-menu-only capture."
+}

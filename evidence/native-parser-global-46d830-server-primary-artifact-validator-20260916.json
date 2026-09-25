@@ -1,0 +1,20 @@
+{
+  "target": "evidence/native-parser-global-46d830-server-primary-artifact-status-20260916.json",
+  "normalized_provenance": [
+    "evidence/native-parser-global-46d830-cross-module-reconciliation-20260916.json",
+    "evidence/native-lvl-binary-blocks.json",
+    "evidence/native-start-transition-provider-identity-20260916.json"
+  ],
+  "checks": {
+    "valid_json": true,
+    "provenance_files_exist": true,
+    "proven_nonempty": true,
+    "open_nonempty": true,
+    "contradicted_nonempty": true,
+    "decision_present": true,
+    "no_fresh_primary_decode_claim": true
+  },
+  "status": "passed",
+  "negative_search": "No dedicated Server.dll raw-disassembly artifact found under evidence/",
+  "scope": "reconciliation only; aggregate provenance retained; exact writer bytes remain OPEN"
+}

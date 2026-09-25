@@ -1,0 +1,11 @@
+{
+  "schema": "zlato2re.native-client-context-pointer-getter.v2",
+  "binary": "E:\\Games\\zlato22\\Client.dll",
+  "binary_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+  "range": {"start":"0x1201aed8","end":"0x1201aedb"},
+  "observed": "0x1201aed8 is a trivial context/object-pointer getter: EAX = [ECX]; RET. The disassembly beginning at 0x1201aedc is a separate following function and is not included.",
+  "runtime_context": "In callback 0x120ca210, ECX is callback arg1 0x0046d800 and the getter result is stored at [0x12110f28+0x5b0].",
+  "classification": "context/object-pointer getter; no state or gameplay semantics",
+  "runtime_status": "static body plus one runtime caller observation; callback input semantics remain OPEN",
+  "raw_disassembly": "1201aed8: 8b 01    movl (%ecx), %eax\\n1201aeda: c3       retl"
+}

@@ -1,0 +1,32 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded heap-handle initialization recovery",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73235-73264",
+    "evidence/pe-inventory.json:9-29",
+    "evidence/native-level-parser-object-init-40f1a8-address-map-dump-20260916.txt:16637-16639,16886-16887"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x0043AEB1 initializes global 0x0047DD04 with the return value of IAT 0x004430D4.",
+      "PE KERNEL32 IAT mapping identifies 0x004430D4 as HeapCreate and adjacent 0x004430D8 as HeapDestroy.",
+      "At 0x0043AEB3..0x0043AEC1 the cdecl argument push order is: maximum size 0, initial size 0x00001000, and options from sete AL (0 or 1); therefore the call is HeapCreate(options, 0x1000, 0).",
+      "After successful creation, 0x0043AD69 returns the allocator mode stored in 0x0047DD08. Mode 3 calls 0x0043AF0E(0x3F8); mode 2 calls 0x0043BA55().",
+      "On the failure path after mode setup, the function passes 0x0047DD04 to IAT 0x004430D8, the matching HeapDestroy import."
+    ],
+    "INFERRED":[
+      "0x0047DD04 is a private process heap handle created by HeapCreate, not a GetProcessHeap result.",
+      "Mode-specific setup may change the allocator mode before cleanup dispatch selects modes 2/3."
+    ],
+    "OPEN":[
+      "Exact runtime predicate producing HeapCreate options from the sete result.",
+      "Whether 0x0043AF0E/0x0043BA55 switch the mode globally or only initialize backend state.",
+      "Success-path lifetime and final HeapDestroy owner."
+    ],
+    "CONTRADICTED":[
+      "The hypothesis that 0x0047DD04 is initialized by GetProcessHeap or is merely an opaque callback context.",
+      "The previous claim that 0x1000 is the HeapCreate flags/options argument."
+    ]
+  },
+  "decision":"Promote 0x0047DD04 to a HeapCreate-owned private heap handle; classify 0x1000 as initial size and retain options predicate/mode lifetime as open."
+}

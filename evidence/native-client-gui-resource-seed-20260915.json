@@ -1,0 +1,16 @@
+{
+  "date": "20260915",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "subject": "GUI/resource object +0x98 seed and consumers",
+  "facts": [
+    "Factory/descriptor path at 0x1203E89C receives descriptor in [ESP+0x30], reads descriptor+0x20 and descriptor+0x28, and after the descriptor-specific setup calls 0x12047C4C with receiver [EBP+0x8C] and argument descriptor+0x20 at 0x1203E8F3..0x1203E8FC.",
+    "0x12047C4C is a thiscall setter: it loads the stack argument and stores it to [ECX+0x98], then returns with ret 4. The adjacent methods write related fields +0xA8, +0xA4, and +0x9C.",
+    "The same 0x1203E89C path stores the containing object pointer into [receiver+0x04] at 0x1203E907. Thus +0x98 is seeded from descriptor+0x20, while +0x04 links the resource object to its owner/container.",
+    "Initialization/reset path 0x1203FCD6 clears receiver+0x98 together with +0x90..+0xB8; this is reset behavior, not a producer of a nonzero resource value.",
+    "Consumer 0x12040817 reads [object+0x98], compares it with a frame/descriptor value at [EBP+0x9C], and when equal derives object+0x1C from [EBP+0x50]-object+0x0C and object+0xB0 from [EBP+0x54]-object+0x10.",
+    "Consumers 0x1204A778 and 0x1204B965 read [object+0x98] as a presence gate before executing coordinate/geometry calculations and downstream rendering calls; neither site stores GUI object+0xC4.",
+    "The inspected +0x98 chain identifies descriptor+0x20 as a resource/association seed and narrows its later use to presence and coordinate-state preparation. It does not by itself prove the concrete BLK_DOOR record or assign door-specific semantics."
+  ],
+  "runtime_status": "Native scene linkage remains OPEN; no runtime process is required for this static fact.",
+  "next_static_step": "Decode the descriptor/resource producer behind 0x12003600 and correlate descriptor+0x20 with the kind-0x20 renderer service call at 0x1202E1FC."
+}

@@ -1,0 +1,13 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "initializer": "0x1202C8AC",
+  "facts": {
+    "arguments": "The routine receives a descriptor/object at stack +0x28 and a mode value at stack +0x2C. It loads descriptor fields +0x04 and +0x08, arithmetic-shifts them right by one, and stores them as Client+0x9588 and Client+0x958C before calling selector initializer 0x1202BF60.",
+    "mode_branches": "The caller branches on mode values 1, 2, 3, and 4 after selector initialization. The disassembly proves these are distinct rendering/setup paths but does not assign their high-level names.",
+    "coordinate_domain": "Selector initialization uses the shifted descriptor coordinates as the initial x/y pair, then constructs a bounded horizontal selector sequence. Producer 0x1202BC54 consumes each resulting (x,y,selector) tuple for MHDR candidate filtering.",
+    "mhdr_scan": "The same routine checks bit 0x1 in four MHDR per-candidate values while scanning selector coordinates before dispatching to the mode-specific paths. This ties the bit test to candidate availability across the initialized coordinate sequence.",
+    "boundary": "The mode values and shifted descriptor inputs are established. Exact meanings of modes 1..4 and MHDR bit 0x1 remain unresolved; no unsupported names are assigned."
+  },
+  "conclusion": "The selector domain is initialized from descriptor geometry, not an abstract animation counter: descriptor coordinates are halved, expanded along x, and scanned for MHDR candidate availability before mode-specific dispatch."
+}

@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded descriptor field xref census",
+  "provenance":["evidence/native-parser-descriptor-9168-xrefs-20260916.json","evidence/native-parser-helper-418988-entry-20260916.txt"],
+  "classification":{
+    "PROVEN":["The executable disassembly contains one explicit write to parser-object field +0x9168: 0x0041B860 writes zero after testing and releasing the descriptor through 0x0041C2C4.","The census contains many reads of this+0x9168 in routines beginning at 0x00417C70, 0x00418988, 0x00418A06, 0x00418EBC, 0x00418F26, 0x0041951F, 0x00419593, 0x0041A0BB, 0x0041A13E, and 0x0041A18A.","No nonzero initialization write to +0x9168 was found in the disassembled executable census; the field's producer remains unresolved."],
+    "INFERRED":["+0x9168 is a long-lived shared descriptor consumed by multiple parser/transition routines and cleaned up by 0x0041B860.","Descriptor initialization may occur through a generic constructor, indirect provider callback, or a base object layout path not represented by a direct displacement write."],
+    "OPEN":["Exact producer of +0x9168 and descriptor allocation site.","Whether +0x9168 aliases a field in the +0x2130/+0x9174/+0x9190 allocation family.","Semantic roles of the read-heavy routines 0x00417C70, 0x00418A06, and 0x00418EBC."],
+    "CONTRADICTED":["The hypothesis that a nearby direct constructor write to this+0x9168 would immediately reveal the descriptor producer."]
+  },
+  "decision":"Close the direct-displacement writer search as unresolved; pivot to the descriptor release routine 0x0041B860 and its caller/setup chain, which has the strongest concrete ownership evidence.",
+  "next_preferred_step":"Inspect 0x0041B860 caller context around the descriptor release to identify object lifecycle and possible symmetric initialization path."
+}

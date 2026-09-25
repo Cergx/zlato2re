@@ -1,0 +1,33 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded ABI recovery for 0x0043615C",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:65866-65900",
+    "evidence/native-parser-stream-reset-helper-caller-census-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x0043615C takes one stream-object pointer and returns a status in EAX; its default status is -1.",
+      "If stream flags contain bit 0x40, it skips stream processing, clears the full flag word, and returns -1.",
+      "Otherwise it requires at least one of flag bits 0x01, 0x02, or 0x80; if none are set, it clears the full flag word and returns -1.",
+      "For an eligible stream it calls 0x00438676(stream), stores that result as the provisional status, then calls 0x00438B38(stream) and 0x00438A85(stream+0x10).",
+      "If 0x00438A85 returns a negative value, the finalizer forces status -1; otherwise it preserves the flush status.",
+      "If stream+0x1C is nonzero, it calls 0x00437456(stream+0x1C) and then clears stream+0x1C; finally it clears the entire stream flag word before returning status."
+    ],
+    "INFERRED":[
+      "0x0043615C is a stream finalizer/close-like operation: flush, auxiliary stream cleanup, descriptor close, optional callback cleanup, then flag reset.",
+      "The return value reports flush failure or descriptor-close failure, with flush status preserved when descriptor close succeeds."
+    ],
+    "OPEN":[
+      "Exact roles and return contracts of 0x00438B38 and 0x00438A85.",
+      "Meaning of stream flags 0x01, 0x02, 0x40, and 0x80 in finalization eligibility.",
+      "Whether stream+0x1C is an owned callback/resource in every caller."
+    ],
+    "CONTRADICTED":[
+      "The hypothesis that 0x0043615C only clears flags without flushing or descriptor cleanup.",
+      "The hypothesis that descriptor-close failure is ignored after a successful flush."
+    ]
+  },
+  "decision":"Promote 0x0043615C as the shared stream finalizer candidate with flush, auxiliary cleanup, descriptor close, callback cleanup, and unconditional flag reset.",
+  "next_preferred_step":"Bounded decode of 0x00438A85, the descriptor-close status contributor in the finalizer."
+}

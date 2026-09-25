@@ -1,0 +1,30 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded downstream check for 0x0043D7D5 descriptor result",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:69162-69180",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:77099-77117"
+  ],
+  "classification":{
+    "PROVEN":[
+      "The only raw caller of function entry 0x0043D511 is 0x004382D0 in the full-file scan.",
+      "At 0x004382D5-0x004382E0, the caller compares the function return EAX against EBX and returns zero on EAX < EBX; it does not treat this return as the allocated pointer.",
+      "On the non-error path, the caller writes a separate output descriptor at its argument target: flags at +0x0C, values at +0x04 and +0x00, zero at +0x08 and +0x1C, and the 0x0043D511 return value at +0x10.",
+      "The allocation path at 0x0043D7D5 is not inside 0x0043D511: 0x0043D511 returns at 0x0043D7C9, and 0x0043D7CA is a separate function entry that performs the 0x1000 allocation and fallback initialization."
+    ],
+    "INFERRED":[
+      "The 0x0043D511 return EAX is a scalar status/index or processed quantity, distinct from the adjacent 0x0043D7CA descriptor path and its storage pointer.",
+      "The descriptor written by 0x004382D0 is likely a higher-level record that embeds or references the storage descriptor, but field identity beyond observed offsets is open."
+    ],
+    "OPEN":[
+      "Exact relationship between the 0x0043D511 local descriptor and its caller's output descriptor.",
+      "Whether descriptor+0x18 is consumed as a size, mode, or encoding value downstream.",
+      "Lifetime and cleanup path for heap-backed target+0x08 storage."
+    ],
+    "CONTRADICTED":[
+      "The assumption that the 0x0043D511 return value is itself the 0x0043D7D5 allocated pointer.",
+      "The assumption that the inline fallback branch returns null to the external caller."
+    ]
+  },
+  "decision":"Keep the contracts separate: 0x0043D511 returns a scalar success/quantity to 0x004382D0; 0x0043D7D5 belongs to separate function entry 0x0043D7CA, which initializes active storage with inline fallback. The relationship between the two descriptors remains open."
+}

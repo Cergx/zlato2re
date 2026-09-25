@@ -1,0 +1,89 @@
+
+E:/Games/zlato22/GoldenLand.exe:	file format coff-i386
+
+Disassembly of section .text:
+
+00401000 <.text>:
+  41b680: 91                           	xchgl	%ecx, %eax
+  41b681: 00 00                        	addb	%al, (%eax)
+  41b683: 68 80 00 00 00               	pushl	$0x80
+  41b688: 68 24 01 00 00               	pushl	$0x124                  # imm = 0x124
+  41b68d: 50                           	pushl	%eax
+  41b68e: e8 c6 bf 01 00               	calll	0x437659 <?SFINIT0_Init@@YAXXZ+0x891d>
+  41b693: 8b 55 ec                     	movl	-0x14(%ebp), %edx
+  41b696: c7 83 b4 23 01 00 00 00 00 00	movl	$0x0, 0x123b4(%ebx)
+  41b6a0: 8d 82 9c 91 00 00            	leal	0x919c(%edx), %eax
+  41b6a6: c7 83 b8 23 01 00 80 00 00 00	movl	$0x80, 0x123b8(%ebx)
+  41b6b0: 8b ba a8 91 00 00            	movl	0x91a8(%edx), %edi
+  41b6b6: 85 ff                        	testl	%edi, %edi
+  41b6b8: 74 1a                        	je	0x41b6d4 <.text+0x1a6d4>
+  41b6ba: 8b 48 08                     	movl	0x8(%eax), %ecx
+  41b6bd: 83 c1 07                     	addl	$0x7, %ecx
+  41b6c0: c1 e9 03                     	shrl	$0x3, %ecx
+  41b6c3: 33 c0                        	xorl	%eax, %eax
+  41b6c5: 51                           	pushl	%ecx
+  41b6c6: c1 e9 02                     	shrl	$0x2, %ecx
+  41b6c9: f3 ab                        	rep		stosl	%eax, %es:(%edi)
+  41b6cb: 59                           	popl	%ecx
+  41b6cc: 83 e1 03                     	andl	$0x3, %ecx
+  41b6cf: f3 aa                        	rep		stosb	%al, %es:(%edi)
+  41b6d1: 8b 55 ec                     	movl	-0x14(%ebp), %edx
+  41b6d4: c7 45 fc ff ff ff ff         	movl	$0xffffffff, -0x4(%ebp) # imm = 0xFFFFFFFF
+  41b6db: 8b 7d e0                     	movl	-0x20(%ebp), %edi
+  41b6de: 8b 75 e4                     	movl	-0x1c(%ebp), %esi
+  41b6e1: 8b 5d e8                     	movl	-0x18(%ebp), %ebx
+  41b6e4: 8b c2                        	movl	%edx, %eax
+  41b6e6: 8b 4d f4                     	movl	-0xc(%ebp), %ecx
+  41b6e9: 64 89 0d 00 00 00 00         	movl	%ecx, %fs:0x0
+  41b6f0: 8b e5                        	movl	%ebp, %esp
+  41b6f2: 5d                           	popl	%ebp
+  41b6f3: c3                           	retl
+  41b6f4: 55                           	pushl	%ebp
+  41b6f5: 8b ec                        	movl	%esp, %ebp
+  41b6f7: 6a ff                        	pushl	$-0x1
+  41b6f9: 68 98 17 44 00               	pushl	$0x441798               # imm = 0x441798
+  41b6fe: 64 a1 00 00 00 00            	movl	%fs:0x0, %eax
+  41b704: 50                           	pushl	%eax
+  41b705: 64 89 25 00 00 00 00         	movl	%esp, %fs:0x0
+  41b70c: 83 ec 18                     	subl	$0x18, %esp
+  41b70f: 89 65 f0                     	movl	%esp, -0x10(%ebp)
+  41b712: 89 7d dc                     	movl	%edi, -0x24(%ebp)
+  41b715: 89 75 e0                     	movl	%esi, -0x20(%ebp)
+  41b718: 89 5d e4                     	movl	%ebx, -0x1c(%ebp)
+  41b71b: 89 4d ec                     	movl	%ecx, -0x14(%ebp)
+  41b71e: c7 45 fc 00 00 00 00         	movl	$0x0, -0x4(%ebp)
+  41b725: c7 45 fc 01 00 00 00         	movl	$0x1, -0x4(%ebp)
+  41b72c: c7 45 fc 02 00 00 00         	movl	$0x2, -0x4(%ebp)
+  41b733: c7 45 fc 03 00 00 00         	movl	$0x3, -0x4(%ebp)
+  41b73a: 8b 4d ec                     	movl	-0x14(%ebp), %ecx
+  41b73d: c7 01 70 20 48 00            	movl	$0x482070, (%ecx)       # imm = 0x482070
+  41b743: e8 40 bf ff ff               	calll	0x417688 <.text+0x16688>
+  41b748: c7 45 fc 02 00 00 00         	movl	$0x2, -0x4(%ebp)
+  41b74f: 8b 45 ec                     	movl	-0x14(%ebp), %eax
+  41b752: 05 b4 91 00 00               	addl	$0x91b4, %eax           # imm = 0x91B4
+  41b757: 89 45 e8                     	movl	%eax, -0x18(%ebp)
+  41b75a: c7 45 fc 04 00 00 00         	movl	$0x4, -0x4(%ebp)
+  41b761: c7 45 fc 02 00 00 00         	movl	$0x2, -0x4(%ebp)
+  41b768: 68 80 1e 41 00               	pushl	$0x411e80               # imm = 0x411E80
+  41b76d: 68 80 00 00 00               	pushl	$0x80
+  41b772: 68 24 01 00 00               	pushl	$0x124                  # imm = 0x124
+  41b777: ff 75 e8                     	pushl	-0x18(%ebp)
+  41b77a: e8 5c bf 01 00               	calll	0x4376db <?SFINIT0_Init@@YAXXZ+0x899f>
+  41b77f: 8b 5d ec                     	movl	-0x14(%ebp), %ebx
+  41b782: 8b 83 a0 91 00 00            	movl	0x91a0(%ebx), %eax
+  41b788: c7 83 9c 91 00 00 8c 20 48 00	movl	$0x48208c, 0x919c(%ebx) # imm = 0x48208C
+  41b792: 85 c0                        	testl	%eax, %eax
+  41b794: 74 16                        	je	0x41b7ac <.text+0x1a7ac>
+  41b796: 8b 0d 10 48 45 00            	movl	0x454810, %ecx
+  41b79c: 50                           	pushl	%eax
+  41b79d: 8b 11                        	movl	(%ecx), %edx
+  41b79f: ff 52 08                     	calll	*0x8(%edx)
+  41b7a2: c7 83 a0 91 00 00 00 00 00 00	movl	$0x0, 0x91a0(%ebx)
+  41b7ac: 8b 83 a8 91 00 00            	movl	0x91a8(%ebx), %eax
+  41b7b2: 85 c0                        	testl	%eax, %eax
+  41b7b4: 74 16                        	je	0x41b7cc <.text+0x1a7cc>
+  41b7b6: 8b 0d 10 48 45 00            	movl	0x454810, %ecx
+  41b7bc: 50                           	pushl	%eax
+  41b7bd: 8b 11                        	movl	(%ecx), %edx
+  41b7bf: ff 52 08                     	calll	*0x8(%edx)
+  41b7c2: c7 83 a8 91 00 00 00 00 00 00	movl	$0x0, 0x91a8(%ebx)

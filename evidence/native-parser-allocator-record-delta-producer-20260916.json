@@ -1,0 +1,33 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded producer tracing for 0x0043BD08 consumed byte",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:72040-72082",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:72084-72122",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74462-74480"
+  ],
+  "classification":{
+    "PROVEN":[
+      "In the mode-2 loop, 0x0043BCB1 returns a value into EBX at 0x0043A24E; the same EBX is passed as the third argument to 0x0043BD08 at 0x0043A2AB and 0x0043A2ED on their fallback subpaths.",
+      "The 0x0043BD08 writer reads the byte at that third argument, adds it to the selected record count, and clears the byte; therefore the consumed delta in these calls originates from the object returned by 0x0043BCB1.",
+      "The 0x0043A2xx caller derives a batch/index value from ESI (including ESI>>4) and passes the descriptor result from 0x0043BCB1 through 0x0043C079; only the failure/fallback subpaths at 0x0043A2AB and 0x0043A2ED then call 0x0043BD08, while the successful 0x0043C079 path branches to 0x0043A2B3.",
+      "When 0x0043BCB1 fails, the caller takes the 0x0043BD4D fallback path, allocates a descriptor, and does not execute the corresponding 0x0043BD08 call on that failure branch.",
+      "The writer's threshold behavior remains: count reaching 0xF0 increments 0x0046C450, and global 0x20 invokes 0x0043BBEF with limit 0x10."
+    ],
+    "INFERRED":[
+      "0x0043BCB1 likely returns a usage/accounting object whose first byte records pending page-count delta.",
+      "The ESI>>4 value likely selects a 16-byte allocation-unit index, but its exact unit is not yet proven.",
+      "0x0043C079 likely prepares or consumes the returned descriptor before record accounting."
+    ],
+    "OPEN":[
+      "Internal construction and byte writer for the object returned by 0x0043BCB1.",
+      "Exact meaning of the first two 0x0043BD08 arguments.",
+      "Whether 0x0043A2ED is a retry/fallback accounting path or a distinct descriptor source."
+    ],
+    "CONTRADICTED":[
+      "The assumption that BD4D count deltas are supplied directly by the external caller argument.",
+      "The assumption that the 0x0043BD08 third argument is a raw page pointer; in this path it is the object returned by 0x0043BCB1."
+    ]
+  },
+  "decision":"Trace 0x0043BCB1 next as the concrete producer of the consumed BD4D count byte; keep its byte semantics provisional until its writers are decoded."
+}

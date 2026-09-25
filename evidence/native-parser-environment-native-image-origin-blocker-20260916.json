@@ -1,0 +1,25 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded artifact-availability check for static data-origin recovery",
+  "provenance":["evidence/native-parser-environment-global-origin-blocker-20260916.json","evidence/native-parser-environment-global-runtime-origin-blocker-20260916.json"],
+  "method":"repository glob over native image and relocation extensions, followed by evidence-text reference search",
+  "classification":{
+    "PROVEN":[
+      "No native PE image, relocation dump, map file, or raw image artifact is present in zlato2re; the repository artifact set contains evidence JSON/TXT but no executable image suitable for a new byte-level data-reference scan.",
+      "The existing dispatcher disassembly is the only available static image-derived source for 0x46C3A4 and already contains five references with one writer at 0x43FD43.",
+      "The runtime target check previously returned no GoldenLand/GoldenLand2 process, so live memory cannot currently close the origin gap."
+    ],
+    "INFERRED":[
+      "Initial population of 0x46C3A4 must be recovered either from a newly provided read-only native image/relocation artifact or from a user-launched native process."
+    ],
+    "OPEN":[
+      "Initial nonzero assignment and owner of 0x46C3A4.",
+      "Whether the missing write is in an unextracted module, constructor, relocation-initialized data, or indirect runtime path."
+    ],
+    "CONTRADICTED":[
+      "A new static byte-level origin scan can be performed from files currently inside zlato2re.",
+      "The repository currently contains a native executable that can be safely launched for this probe."
+    ]
+  },
+  "decision":"Reproducible artifact blocker: zlato2re has no native image/relocation input beyond the already exhausted dispatcher disassembly, and no live target process; origin recovery cannot advance statically in this slice."
+}

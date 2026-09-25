@@ -1,0 +1,11 @@
+{
+  "schema":"zlato2.native-l1-3-tdsc-exit-descriptor.v1",
+  "parser":"G:/goldenLand2/app/src/lib/lvl.ts parseDescriptors (BLK_TDSC layout)",
+  "asset":"G:/goldenLand2/app/public/assets/levels/lvl/l1_3.lvl",
+  "block":{"id":"BLK_TDSC","count":23,"record_index":21},
+  "descriptor":{"param1":5,"param2":0,"number":11,"x":-1,"y":2933,"name":"L1_3_T11_exit_to_L1_2"},
+  "sef":{"trigger":"L1_3_T11_exit_to_L1_2","script":"tg_exit_l1_2.scr","is_active":1,"is_transition":1,"entrance_point":[8,324]},
+  "script":"OnHover calls WD_LoadArea(\"L1_2\",\"L1_2_e_L1_3\"); OnClick is empty",
+  "interpretation":"The actual BLK_TDSC descriptor uses number=11 and x=-1,y=2933. The SEF entrance point (8,324) is destination/entry metadata, not the TDSC hitbox. x/y are recorded as parser output; their screen/world projection is not inferred here.",
+  "boundary":"This proves the trigger descriptor and script contract, but not runtime hover hit. The guardian variable is absent from this transition script and is not established as a gate."
+}

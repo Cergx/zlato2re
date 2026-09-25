@@ -1,0 +1,14 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "producer": "0x1202BC54",
+  "caller": "0x1202CAE5",
+  "call_arguments": {
+    "arg1_x": "Client+0x84BC[loop_index]",
+    "arg2_y": "Client+0x84F0[loop_index]",
+    "arg3_selector": "loop_index"
+  },
+  "loop_boundary": "The caller loops loop_index from 0 while loop_index < Client+0x84B8. Thus the producer selector is a bounded sequential index over the Client+0x84B8 entry set, not an arbitrary flag value.",
+  "correlation": "The same Client+0x84B8 modulus appears at mask consumer caller 0x1202CDF1, where entity_index % Client+0x84B8 is passed as the third argument selector. This establishes matching selector-domain width between producer initialization and consumer lookup.",
+  "boundary": "The selector domain and source arrays are established. Their semantic names and the meaning of the associated MHDR flag bits remain unresolved."
+}

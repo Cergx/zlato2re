@@ -1,0 +1,13 @@
+{
+  "date": "2026-09-14",
+  "binary": "runtime/original-game/GoldenLand.exe",
+  "shared_object": "0x00469D64",
+  "vtable": "0x00484A00",
+  "facts": {
+    "vtable_bytes": "The vtable at 0x00484A00 decodes as entries: [0]=0x00427FE0, [1]=0x00427E44, [2]=0x00427FC8, [3]=0x00427FAC, [4]=0x00427F98, [5]=0x00427F84, [6]=0x00427F70, [7]=0x00427F4C, [8]=0x00427F38, [9]=0x00427F1C, [10]=0x00427F00, [11]=0x00427ED4, [12]=0x00427EC4, [13]=0x00427FC0, [14]=0x00427EBC, [15]=0x00427EB4, [16]=0x00427EAC, [17]=0x00427E8C, [18]=0x00427E74, [19]=0x00427E5C, [20]=0x00427E38, [21]=0x00427E30, [22]=0x00427E24, [23]=0x00427E1C.",
+    "slot_20": "Client.dll mask consumer calls service vtable +0x20, i.e. entry index 8. On the shared GoldenLand service object this resolves to 0x00427F38, which returns object+0x8D3C + index*0x20.",
+    "record_layout": "The returned pointer is exactly the expanded MDSC record base previously established at object+0x8D3C with stride 0x20.",
+    "slot_5c": "Client.dll mask table initializer calls service vtable +0x5C, i.e. entry index 23, resolving to 0x00427E1C. That method returns object+0x330, a separate service field; it is not the MDSC record accessor."
+  },
+  "conclusion": "The Client mask consumer's service vtable +0x20 is proven to be the native MDSC expanded-record accessor 0x00427F38. The bridge is exact: Client -> host service root 0x00469D64 -> vtable[8] -> object+0x8D3C + index*0x20."
+}

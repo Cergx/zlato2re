@@ -1,0 +1,25 @@
+{
+  "schema":"zlato2.native-temple-guardian-age-decoded.v1",
+  "parser":"Cergx/zlato2 AGEParser.ts; standard prefix and record graph",
+  "file":"build/native-stage/scripts/dialogs/zlato_czen_1/l1_2.p134_svetlograd_guardian.d14.age.cs",
+  "program":{"records":467,"encoding":"plain"},
+  "variable_record_indices":[105,151,165,179,193,276,331,358,367,376,385,394],
+  "assignments":[
+    {"last_answer":1475,"value":3.0,"record":104},
+    {"last_answer":176,"value":2.0,"record":150},
+    {"last_answer":12033,"value":2.0,"record":164},
+    {"last_answer":12036,"value":2.0,"record":178},
+    {"last_answer":12040,"value":2.0,"record":192,"also_assigns":{"Kotar_povtor":6.0}},
+    {"last_answer":568,"value":1.0,"record":275},
+    {"function":"RS_GetPersonParameterI","argument":12026,"value":1.0,"record":330}
+  ],
+  "terminal_conditions":[
+    {"record":357,"operator":"equal","left":"L1_Temple_guard_povtor","right":1.0},
+    {"record":366,"operator":"equal","left":"L1_Temple_guard_povtor","right":0.0},
+    {"record":375,"operator":"less","left":"L1_Temple_guard_povtor","right":2.0},
+    {"record":384,"operator":"equal","left":"L1_Temple_guard_povtor","right":2.0},
+    {"record":393,"operator":"equal","left":"L1_Temple_guard_povtor","right":3.0}
+  ],
+  "conclusion":"The dialogue bytecode proves L1_Temple_guard_povtor is dialogue-owned state written by AGE assignment tag 50. Its values in this dialogue are 0..3; the shipped declaration comment mentioning 11 is a broader marker convention, not the value written by this dialogue. The bytecode contains no assignment of 11. Runtime variable-table/watchpoint tracing is no longer the first pivot; the exact state machine is statically recovered.",
+  "runtime_boundary":"The successful option click closed the dialogue, but no runtime state readback was performed; this evidence is static bytecode proof only."
+}

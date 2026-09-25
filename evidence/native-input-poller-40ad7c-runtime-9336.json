@@ -1,0 +1,29 @@
+{
+  "range": "0x0040AD7C..0x0040AFB3",
+  "runtime": {
+    "pid": 9336,
+    "hwnd": "0x0807CE",
+    "breakpoint": "0x0040ADD5",
+    "stop_reason": "breakpoint",
+    "observation": "poller call reached spontaneously after resume; no new input sent",
+    "stack": "adapter returned two unknown frames"
+  },
+  "static": {
+    "0x40add5": "call dword ptr [EBP+0x24] after EBX+0xF8C device pointer; result\u2192[EBX+0x454804] and edge/state reconciliation",
+    "0x40ae04": "call [0x44318C]",
+    "0x40ae0a": "call [0x46D870]",
+    "0x40ae12": "call [0x443188]",
+    "state_fields": [
+      "+0xF58",
+      "+0xF5C",
+      "+0xF60",
+      "+0xF64",
+      "+0xF68",
+      "+0xF94",
+      "+0xF98",
+      "+0xF9C",
+      "+0xFA0"
+    ]
+  },
+  "classification": "native input poller/state reconciliation; API identity and UI hit-test OPEN"
+}

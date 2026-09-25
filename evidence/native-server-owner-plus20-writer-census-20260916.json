@@ -1,0 +1,9 @@
+{
+  "artifact":"native-server-owner-plus20-writer-census",
+  "date":"2026-09-16",
+  "source":"evidence/native-server-full-disassembly-20260916.txt",
+  "method":"Direct +0x20 stores were inspected with owner absolute-load/register provenance; generic +0x20 stores were not attributed.",
+  "classification":{"PROVEN":["0x1404BCBF saves constructor ECX as owner base in -0x14(%ebp); 0x1404BCD7 restores it into EDX; 0x1404BCEE writes zero to owner+0x20.","0x1402FF1B writes +0x20 of a local object loaded from -0x60(%ebp), then publishes it at 0x14089FC0; it is not owner+0x20.","0x1405CB22 writes +0x20 of a generic object whose base is ECX+0x4; no owner alias is present.","No allocator call or nonzero owner+0x20 writer was proven in the examined alias windows."],"INFERRED":["owner+0x20 is initialized null and later populated by an unresolved path before sibling pre-scan."],"OPEN":["Allocator and later writer for owner+0x20; allocation size and byte encoding."],"CONTRADICTED":["Attributing generic +0x20 stores to owner+0x20."]},
+  "result":{"proven_owner_plus20_writers":["0x1404BCEE"],"proven_owner_plus20_allocator_calls":[],"generic_direct_plus20_candidates":170,"status":"constructor_only_negative_allocator_blocker"},
+  "provenance":["evidence/native-server-full-disassembly-20260916.txt","evidence/native-server-global-14088df8-constructor-1404bc98-20260916.json"]
+}

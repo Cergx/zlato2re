@@ -1,0 +1,13 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "facts": {
+    "caller": "Client routine 0x1202CDEF loops over Client object +0x9524 entries. For loop index i it loads x=object[0x8524+i*4] and y=object[0x8D24+i*4], computes x_screen=24*x+[0x95BC]-[0x9590] and y_screen=18*y+[0x95C0]-[0x9594], then calls 0x1202F17C with arguments (x, y, remainder, 1).",
+    "quotient_remainder": "Before the call, the loop index i is divided by object+0x84B8. The call receives EDX remainder as its third argument; the quotient is not passed directly in the visible call sequence.",
+    "candidate_cell": "Mask consumer 0x1202F17C computes table-cell offset 40*y, selects Client table base object+0x8344 indexed by x, then reads candidate pointer at cell+0x10+candidate_slot*4 for candidate_slot 0..3.",
+    "candidate_match": "When the fourth argument is nonzero, candidate slots are filtered through Client object+0x839C plus candidate_slot*60 plus the third argument's selector*4; when the fourth argument is zero, only candidate pointer != -1 is required.",
+    "native_accessor_arguments": "On a match, the first native service vtable +0x20 call receives the candidate pointer as its index. The second receives 24*x, stored at Client global 0x12111300. Their returned expanded MDSC records are consumed at +0x00 and +0x04; the Client-side x_screen/y_screen values are not passed to the native accessor.",
+    "proven_bridge": "Client global 0x12110F3C is the host-owned 0x00469D64 service root through host API +0xA4; its vtable +0x20 maps to GoldenLand.exe 0x00427F38, returning object+0x8D3C+index*0x20."
+  },
+  "conclusion": "The static contract now proves two native expanded-MDSC lookups per mask cell: candidate_index and 24*x. It also proves the caller's screen-coordinate arithmetic and the candidate table geometry. It does not yet prove what Client object+0x8524/object+0x8D24 represent semantically, why the second index is 24*x, or which native MDSC fields beyond +0x00/+0x04 define the final mask placement."
+}

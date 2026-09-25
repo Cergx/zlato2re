@@ -1,0 +1,69 @@
+
+E:/Games/zlato2/Server.dll:	file format coff-i386
+
+Disassembly of section .text:
+
+1405cbf0 <GetServerAPI>:
+14070e6d: 83 3d 28 d1 07 14 ff         	cmpl	$-0x1, 0x1407d128
+14070e74: 53                           	pushl	%ebx
+14070e75: 55                           	pushl	%ebp
+14070e76: 56                           	pushl	%esi
+14070e77: 57                           	pushl	%edi
+14070e78: 75 07                        	jne	0x14070e81 <GetServerAPI+0x14291>
+14070e7a: be 18 d1 07 14               	movl	$0x1407d118, %esi       # imm = 0x1407D118
+14070e7f: eb 1d                        	jmp	0x14070e9e <GetServerAPI+0x142ae>
+14070e81: 68 20 20 00 00               	pushl	$0x2020                 # imm = 0x2020
+14070e86: 6a 00                        	pushl	$0x0
+14070e88: ff 35 44 a2 08 14            	pushl	0x1408a244
+14070e8e: ff 15 a4 70 07 14            	calll	*0x140770a4
+14070e94: 8b f0                        	movl	%eax, %esi
+14070e96: 85 f6                        	testl	%esi, %esi
+14070e98: 0f 84 0c 01 00 00            	je	0x14070faa <GetServerAPI+0x143ba>
+14070e9e: 8b 2d 20 71 07 14            	movl	0x14077120, %ebp
+14070ea4: 6a 04                        	pushl	$0x4
+14070ea6: 68 00 20 00 00               	pushl	$0x2000                 # imm = 0x2000
+14070eab: 68 00 00 40 00               	pushl	$0x400000               # imm = 0x400000
+14070eb0: 6a 00                        	pushl	$0x0
+14070eb2: ff d5                        	calll	*%ebp
+14070eb4: 8b f8                        	movl	%eax, %edi
+14070eb6: 85 ff                        	testl	%edi, %edi
+14070eb8: 0f 84 d5 00 00 00            	je	0x14070f93 <GetServerAPI+0x143a3>
+14070ebe: 6a 04                        	pushl	$0x4
+14070ec0: bb 00 00 01 00               	movl	$0x10000, %ebx          # imm = 0x10000
+14070ec5: 68 00 10 00 00               	pushl	$0x1000                 # imm = 0x1000
+14070eca: 53                           	pushl	%ebx
+14070ecb: 57                           	pushl	%edi
+14070ecc: ff d5                        	calll	*%ebp
+14070ece: 85 c0                        	testl	%eax, %eax
+14070ed0: 0f 84 af 00 00 00            	je	0x14070f85 <GetServerAPI+0x14395>
+14070ed6: b8 18 d1 07 14               	movl	$0x1407d118, %eax       # imm = 0x1407D118
+14070edb: 3b f0                        	cmpl	%eax, %esi
+14070edd: 75 1e                        	jne	0x14070efd <GetServerAPI+0x1430d>
+14070edf: 83 3d 18 d1 07 14 00         	cmpl	$0x0, 0x1407d118
+14070ee6: 75 05                        	jne	0x14070eed <GetServerAPI+0x142fd>
+14070ee8: a3 18 d1 07 14               	movl	%eax, 0x1407d118
+14070eed: 83 3d 1c d1 07 14 00         	cmpl	$0x0, 0x1407d11c
+14070ef4: 75 1c                        	jne	0x14070f12 <GetServerAPI+0x14322>
+14070ef6: a3 1c d1 07 14               	movl	%eax, 0x1407d11c
+14070efb: eb 15                        	jmp	0x14070f12 <GetServerAPI+0x14322>
+14070efd: 89 06                        	movl	%eax, (%esi)
+14070eff: a1 1c d1 07 14               	movl	0x1407d11c, %eax
+14070f04: 89 46 04                     	movl	%eax, 0x4(%esi)
+14070f07: 89 35 1c d1 07 14            	movl	%esi, 0x1407d11c
+14070f0d: 8b 46 04                     	movl	0x4(%esi), %eax
+14070f10: 89 30                        	movl	%esi, (%eax)
+14070f12: 8d 87 00 00 40 00            	leal	0x400000(%edi), %eax
+14070f18: 8d 8e 98 00 00 00            	leal	0x98(%esi), %ecx
+14070f1e: 89 46 14                     	movl	%eax, 0x14(%esi)
+14070f21: 8d 46 18                     	leal	0x18(%esi), %eax
+14070f24: 89 4e 0c                     	movl	%ecx, 0xc(%esi)
+14070f27: 89 7e 10                     	movl	%edi, 0x10(%esi)
+14070f2a: 89 46 08                     	movl	%eax, 0x8(%esi)
+14070f2d: 33 ed                        	xorl	%ebp, %ebp
+14070f2f: b9 f1 00 00 00               	movl	$0xf1, %ecx
+14070f34: 33 d2                        	xorl	%edx, %edx
+14070f36: 83 fd 10                     	cmpl	$0x10, %ebp
+14070f39: 0f 9d c2                     	setge	%dl
+14070f3c: 4a                           	decl	%edx
+14070f3d: 23 d1                        	andl	%ecx, %edx
+14070f3f: 4a                           	decl	%edx

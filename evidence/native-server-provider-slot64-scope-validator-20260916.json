@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "checks": {
+    "hash": true,
+    "scope_end": true,
+    "neighbor_excluded": true,
+    "bitmap_separate": true,
+    "type5_write": true,
+    "no_uniform_side_effect": true,
+    "no_payload_names": true,
+    "contradicted_neighbor": true,
+    "branches": true,
+    "returns": true,
+    "provenance": true
+  },
+  "contract": "evidence/native-server-provider-slot64-contract-20260916.json",
+  "target": "evidence/native-server-slot64-target-1402ded8-reachable-20260916.txt"
+}

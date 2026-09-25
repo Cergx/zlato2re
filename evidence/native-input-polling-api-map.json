@@ -1,0 +1,17 @@
+{
+  "image": "E:\\Games\\zlato22\\GoldenLand.exe",
+  "image_base": "0x400000",
+  "input_table": {
+    "0x443184": "GetAsyncKeyState",
+    "0x443188": "ScreenToClient",
+    "0x44318c": "GetCursorPos"
+  },
+  "bounded_handler": "0x40AD7C-0x40AFB3",
+  "observed_calls": {
+    "0x40AE04": "[0x44318C] GetCursorPos; pushes EBX+0xF94 cursor struct",
+    "0x40AE12": "[0x443188] ScreenToClient; pushes cursor struct and window/context",
+    "0x40AE0A": "[0x46D870] unresolved runtime-resolved input/timing pointer"
+  },
+  "interpretation": "native handler polls cursor position and converts screen coordinates to client coordinates before consuming F58/F60/F5C derived state",
+  "timestamp_utc": "2026-09-13T10:52:53.373461+00:00"
+}

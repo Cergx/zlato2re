@@ -1,0 +1,32 @@
+{
+  "artifact": "native-46d800-qpc-contract",
+  "date": "2026-09-16",
+  "binary": "E:/Games/zlato2/GoldenLand.exe",
+  "binary_sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+  "source": "evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+  "source_sha256": "79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+  "constant_source": "evidence/native-level-parser-object-init-40f1a8-address-map-dump-20260916.txt",
+  "constant_source_sha256": "6223d77bc7febcaa6f169c009d6addaafb9acbc5ccc4788e05bdf5ad86582cc1",
+  "validator": "evidence/native-46d800-qpc-contract-20260916-validator.py",
+  "validator_sha256": "a057b5bcd91f493a1e49c2765369aea823e9e33130efbfc92dcff867a9471e56",
+  "object": "0x0046D800",
+  "PROVEN": [
+    "The PE import table starts the KERNEL32 IAT at RVA 0x43020; symbol index 6 is QueryPerformanceCounter and index 7 is QueryPerformanceFrequency. Therefore image addresses 0x00443038 and 0x0044303C are those two IAT entries respectively.",
+    "0x00408FD8 clears derived outputs and calls QueryPerformanceCounter(object+0x08), populating the first 64-bit counter pair.",
+    "0x00408FF0 calls QueryPerformanceCounter(object+0x10), subtracts object+0x08/+0x0C from object+0x10/+0x14, and divides the counter delta by the 64-bit frequency at object+0x18.",
+    "0x00409050 calls QueryPerformanceFrequency(object+0x18), then calls 0x00408FD8 to capture a baseline counter at object+0x08.",
+    "The static timestamp writer is therefore resolved: the raw timestamp fields are written by KERNEL32 QueryPerformanceCounter, and the denominator is written by QueryPerformanceFrequency.",
+    "The address dump row for VA 0x0047F858 contains little-endian bytes 00 00 00 00 00 40 8F 40, which decode as double 1000.0.",
+    "The float at object+0x04 is elapsed seconds, and the integer at object+0 is elapsed milliseconds: the code stores the divided counter delta as float, then multiplies by 1000.0 before integer conversion."
+  ],
+  "INFERRED": [
+    "The integer millisecond value is used as the primary coarse elapsed-time result by downstream callers."
+  ],
+  "OPEN": [
+    "Whether every 0x0042DE7D/0x0042DE9A call is a frame tick or whether some are polling/animation updates."
+  ],
+  "CONTRADICTED": [
+    "The former hypothesis that callback slots 0x00443038/0x0044303C were unidentified project callbacks is superseded by the PE IAT mapping."
+  ],
+  "result": "46d800_qpc_frequency_contract_proven"
+}

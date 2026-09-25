@@ -1,0 +1,22 @@
+{
+  "date": "2026-09-14",
+  "subject": "Correction of koleso frame render chain",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "correction": {
+    "wrong_claim": "0x120F52C8 is a render callback.",
+    "correct_fact": "0x120F52C8 is imported Win32 SetRect.",
+    "proof": [
+      "0x12021AFC calls *0x120F52C8 at 0x12021B1B after pushing a RECT pointer and four frame-record edges.",
+      "0x12021AFC calls *0x120F52C8 at 0x12021B57 for the no-frame fallback rectangle.",
+      "0x12015D38 itself calls 0x12015C98 for rectangle intersection/clipping, then continues into its packed-pixel compositor branches."
+    ]
+  },
+  "actual_chain": [
+    "0x12021924 -> 0x12021AFC with helper state +0x848",
+    "0x12021AFC -> 0x12021B60 for current frame record",
+    "0x12021AFC -> Win32 SetRect through 0x120F52C8",
+    "0x12021924 -> 0x12015D38 with resource object helper+0x08 and source rectangle",
+    "0x12015D38 -> 0x12015C98 for clipping -> packed-pixel compositing branches"
+  ],
+  "status": "corrected_and_proven"
+}

@@ -1,0 +1,7 @@
+{
+  "schema":"zlato2.native-client-door-runtime-status.v1",
+  "run":{"pid":20020,"target":"0x120C6130","mode":"attach-only, existing process, no launcher","scene":"loaded gameplay/dialogue"},
+  "result":{"breakpoint_armed_and_verified":true,"accepted_hits":0,"exceptions":{"0x80000003":1},"context_rich_descriptor":false},
+  "comparison":{"server_token":"available only from prior PID-specific Server run v12","client_descriptor":null,"byte_or_pointer_match":false},
+  "conclusion":"Client EF_DOOR registration was not observed in the currently loaded scene. This is scoped to the observed scene and does not disprove registration during a level transition or another level. Server-to-Client bridge remains unresolved."
+}

@@ -1,0 +1,33 @@
+{
+  "date": "2026-09-14",
+  "subject": "Globalmap image draw-helper geometry",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "helper": {
+    "address": "0x12015D38",
+    "abi_observed": "ECX=resource object; five stack words are source rectangle pointer at +0x08, observed destination-origin expression at +0x0C, observed destination-origin expression at +0x10, optional clip rectangle at +0x14, and control/mode value at +0x18. Globalmap callers push source_rect, x-expression, y-expression, clip=NULL, control=1.",
+    "source": "The helper reads resource image dimensions at ECX+0xB4 and ECX+0xB8, builds local source/destination rectangles, and combines the +0x0C/+0x10 arguments with source-rectangle extents.",
+    "backend": "It calls 0x12015C98 for rectangle intersection/clipping; when clipping succeeds it enters the resource mode branches at 0x12015E9B. The fifth argument at +0x18 is consumed at 0x12015FC7 and selects a sub-branch; it is not ignored.",
+    "pixel_branches": {
+      "common_fields": {
+        "+0x88": "source pixel/stream base used to form the row pointer",
+        "+0x98": "16-bit lookup table; indexed values are loaded and written to the destination",
+        "+0xB4": "source row stride used in row-address multiplication",
+        "+0xB8": "source image height/dimension used in rectangle setup",
+        "+0xC2": "byte compared against source indices in the direct indexed branch",
+        "+0xC4": "resource mode selector; observed values 1 and 2 select distinct branches",
+        "+0xBC": "additional stream pointer used by the mode-2 branch"
+      },
+      "mode_1": "At 0x12015EB4-0x12015F93, each source byte is compared with +0xC2; indices unequal to that byte are doubled and used as offsets into the +0x98 table, then the resulting 16-bit value is stored to the destination. +0x18=0 selects the direct indexed loop at 0x12015F2B; nonzero selects the equivalent loop at 0x12015EDB.",
+      "mode_2": "At 0x12015FA1 onward, the helper consumes a stream from +0xBC and branches on byte tags 0x69, 0x6A, 0x6B, and 0x6C. The stream expands into 16-bit destination values through +0x98; +0x18 controls the tagged-stream path versus the fallback at 0x1201615C."
+    }
+  },
+  "globalmap_consumer": {
+    "consumer_entry": "0x120BA1E8",
+    "consumer_routine_boundary": "0x120BA1E8-0x120BAB6A, bounded by returns at 0x120BA99E/0x120BAAC0/0x120BAAFD and next clean prologue at 0x120BAB6C",
+    "receiver_provenance": "The only direct E8 call found is in sequence 0x1203BFD5-0x1203BFE2: caller loads [0x12110F04] into ECX and calls 0x120BA1E8 at 0x1203BFDD; graphics object [0x1210FD04] remains a separate object used for dimensions.",
+    "consumer_callsite_subrange": "0x120BA58F-0x120BA67E",
+    "calls": "The six interface resources use zero clip arguments and destination coordinates derived from the separate graphics object *(0x1210FD04)+0x46B8/+0x46BC and each image +0xB4/+0xB8.",
+    "consequence": "The earlier placement interpretation is confirmed as image-edge anchoring, not arbitrary offsets."
+  },
+  "status": "proven"
+}

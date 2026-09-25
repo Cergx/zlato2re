@@ -1,0 +1,46 @@
+{
+  "schema": "native-level-interface-consumer-census-v1",
+  "binary": "E:/Games/zlato22/GoldenLand.exe",
+  "object": {
+    "global": "0x469D64",
+    "vtable": "0x484A00",
+    "door_table": "object+0x24154",
+    "door_stride": "0x630"
+  },
+  "consumers": [
+    {
+      "address": "0x00419AB0",
+      "sequence": "mov ecx,[0x469D64]; mov eax,[ecx]; call [eax+0x54]; push eax; call 0x412894",
+      "claim": "A runtime/resource path queries the level-interface virtual slot +0x54 and forwards the returned value to 0x412894. The semantic result is not named here."
+    },
+    {
+      "address": "0x0041044D",
+      "sequence": "mov ecx,[0x469D64]; push eax; mov edx,[ecx]; call [edx+0x7C]",
+      "claim": "A string/resource path queries the level-interface virtual slot +0x7C, passing the previously produced string/value as an argument. This is a direct consumer of the level interface, but not proven door-specific."
+    },
+    {
+      "address": "0x0041D4BE",
+      "sequence": "mov ecx,[0x469D64]; push eax; push esi; call 0x426360",
+      "claim": "A direct helper call uses the level-interface object as ECX and passes two values derived from an input object. Helper 0x426360 accesses receiver+0x330 and receiver+0x1B54C, updating indexed map/state storage; this establishes a non-virtual post-construction consumer."
+    },
+    {
+      "address": "0x0042C44A",
+      "sequence": "mov eax,[0x469D64]; mov [0x46C2A4],eax",
+      "claim": "The level-interface pointer is copied into a global callback/dispatch context during subsystem wiring. This is a pointer publication, not evidence of a door handoff."
+    }
+  ],
+  "negative_finding": "The static consumers above do not directly reference 0x427ED4 or BLK_DOOR field +0x24154; the door accessor remains reachable through the level-interface vtable slot +0x2C.",
+  "commands": [
+    "llvm-objdump -d E:/Games/zlato22/GoldenLand.exe | findstr /I \"469d64\"",
+    "llvm-objdump -d --start-address=0x4103d0 --stop-address=0x4104c0 E:/Games/zlato22/GoldenLand.exe",
+    "llvm-objdump -d --start-address=0x419a30 --stop-address=0x419b40 E:/Games/zlato22/GoldenLand.exe",
+    "llvm-objdump -d --start-address=0x41d420 --stop-address=0x41d570 E:/Games/zlato22/GoldenLand.exe",
+    "llvm-objdump -d --start-address=0x4262e0 --stop-address=0x426480 E:/Games/zlato22/GoldenLand.exe",
+    "llvm-objdump -d --start-address=0x42c3b0 --stop-address=0x42c7c0 E:/Games/zlato22/GoldenLand.exe"
+  ],
+  "status": {
+    "verified": true,
+    "runtime_run": false,
+    "next_pivot": "Resolve the level-interface virtual slots +0x54 and +0x7C from vtable 0x484A00 and inspect the parser path that fills object+0x24154 before those consumers execute."
+  }
+}

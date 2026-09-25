@@ -1,0 +1,12 @@
+{
+  "date":"2026-09-15",
+  "binary":"E:/Games/zlato22/Client.dll",
+  "function":"0x12001F2C",
+  "facts":[
+    "Reads parser context+0x518 as an active/ownership state.",
+    "When context+0x0 and context+0x0C hold resources, releases or destroys them and clears both fields.",
+    "Returns -1 when the parser context is inactive or has no current resource; otherwise releases the current record and returns 0.",
+    "No load from parser context+0x40 occurs in this finalizer."
+  ],
+  "conclusion":"0x12001F2C is cleanup/finalization of parser-owned resources, not the missing parser_frame+0x40-to-GUI-object copy. The provenance boundary remains explicitly unresolved."
+}

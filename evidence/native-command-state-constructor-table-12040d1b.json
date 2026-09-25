@@ -1,0 +1,51 @@
+{
+  "module": "Client.dll",
+  "dispatcher": "0x12040D1B",
+  "table_va": "0x121262D0",
+  "lookup": "[state*4 + table]",
+  "state_targets": {
+    "1": {
+      "target": "0x12040ED9",
+      "alloc_size": "0xEC",
+      "initializer": "0x12049AEC"
+    },
+    "2": {
+      "target": "0x12040EA0",
+      "alloc_size": "0xEC",
+      "initializer": "0x12044E2C"
+    },
+    "3": {
+      "target": "0x12040E67",
+      "alloc_size": "0x104",
+      "initializer": "0x1204AC04"
+    },
+    "4": {
+      "target": "0x12040E2B",
+      "alloc_size": "0xF8",
+      "initializer": "0x120477A8"
+    },
+    "5": {
+      "target": "0x12040DEF",
+      "alloc_size": "0xF0",
+      "initializer": "0x12048FE4"
+    },
+    "6": {
+      "target": "0x12040DB3",
+      "alloc_size": "0x110",
+      "initializer": "0x1204660C"
+    },
+    "7": {
+      "target": "0x12040D77",
+      "alloc_size": "0xD4",
+      "initializer": "0x1204540C"
+    },
+    "8": {
+      "target": "0x12040D3B",
+      "alloc_size": "0xF4",
+      "initializer": "0x1204BDE0"
+    }
+  },
+  "common_tail": "stores controller+0x8C = new object; stores new object+0xC0 = requested state",
+  "relevance": "static candidate only: direct state-2 callsites reach 0x12040C28, but no single runtime trace yet correlates command node 0x4B/0x47 with this factory",
+  "runtime_correlation": "not captured"
+}

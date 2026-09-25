@@ -1,0 +1,8 @@
+{
+  "schema":"zlato2.native-runtime-temple-exit-guard.v1",
+  "run":{"pid":20020,"targets":["0x140312C0","0x120C6130"],"mode":"attach-only, existing process, no launcher"},
+  "interaction":{"initial_state":"indoor temple gameplay","door_visual":"green-highlighted doorway","action":"move/click toward visible doorway; dismiss guard response; retry doorway"},
+  "observed":{"dialogue":"Стражник: Видать, скоро будет дождь...","transition":false,"probe_hits":[],"exception_counts":{"0x80000003":1}},
+  "frame":"evidence/native-runtime-after-guard-exit-20260915.png",
+  "conclusion":"The visible temple doorway is an interaction point guarded by scripted dialogue; attempted exit did not produce a level transition in this state. No Server or Client dispatcher execution occurred during the paired observation window."
+}

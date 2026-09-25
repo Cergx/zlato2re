@@ -1,0 +1,31 @@
+{
+  "entry": "0x0040B352-0x0040B435",
+  "sequence": [
+    "F8C->vtable+0x18(1, context, 0x20)",
+    "F8C->vtable+0x1C()",
+    "F88->vtable+0x0C(0x443220, &F90, ...)",
+    "F90->vtable+0x2C(0x4431F0)",
+    "F90->vtable+0x34(16, value)",
+    "F90->vtable+0x1C()",
+    "initialize binding arrays 0..0xFF to zero"
+  ],
+  "objects": {
+    "F8C": "input/message object",
+    "F88": "backend/resource owner used to create F90",
+    "F90": "created backend/device object"
+  },
+  "failure": "F8C vtable+0x18 failure branches to 0x40B442",
+  "note": "0x443220/0x4431F0 are binary descriptor/GUID-like data addresses; not treated as strings without format proof.",
+  "timestamp_utc": "2026-09-13T11:03:16.457525+00:00",
+  "descriptors": {
+    "0x443220": {
+      "bytes": "612b1d6fa0d5cf11bfc7444553540000",
+      "decoded": "GUID_SysKeyboard = 6F1D2B61-D5A0-11CF-BFC7-444553540000"
+    },
+    "0x4431F0": {
+      "bytes": "1800000010000000020000000001000000010000a0ef4200",
+      "decoded": "DIDATAFORMAT-like 24-byte descriptor: dwSize=0x18, dwObjSize=0x10, dwFlags=2, dwDataSize=0x100, dwNumObjs=1, rgodf=0x0042EFA0; consistent with keyboard data format"
+    }
+  },
+  "backend": "F90 is a keyboard input backend/device initialized with GUID_SysKeyboard and a 256-byte DIDATAFORMAT-like descriptor"
+}

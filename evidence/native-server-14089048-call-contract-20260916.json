@@ -1,0 +1,42 @@
+{
+  "artifact": "native-server-14089048-call-contract",
+  "date": "2026-09-16",
+  "binary": "E:\\Games\\zlato2\\Server.dll",
+  "binary_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+  "disassembly": "evidence/native-server-14071c21-downstream-helpers-20260916.txt",
+  "disassembly_sha256": "aa554972b47a16240ff6174994d6ac90c2e744a840b8f61eec95cc6b4ad2bf32",
+  "initializer_helper_disassembly": "evidence/native-server-14073abe-20260916.txt",
+  "initializer_helper_disassembly_sha256": "0c69f51f8b655f16284070073ffa68a554cc37dfc7f0675bfc743ea1d4e07b74",
+  "callsite": {
+    "target_load": "0x14071C09: movl 0x14089048, %eax",
+    "callback_call": "0x14071C13: call *%eax",
+    "preceding_sequence": [
+      "0x14071C04: call 0x14071C21",
+      "0x14071C09: movl 0x14089048, %eax",
+      "0x14071C0E: popl %ecx",
+      "0x14071C0F: testl %eax, %eax",
+      "0x14071C13: call *%eax"
+    ],
+    "argument_setup": "0x14071C00 pushes immediate 0xFC before call 0x14071C21; 0x14071C0E pops that stack slot into ECX",
+    "stack_arguments_at_indirect_call": 0,
+    "ecx_at_indirect_call": "0x000000FC, assuming no asynchronous register mutation between pop and call"
+  },
+  "PROVEN": [
+    "The callback is invoked only after a nonzero load from 0x14089048.",
+    "The immediate stack cleanup instruction loads ECX with 0xFC immediately before the indirect call.",
+    "The indirect call has no explicit stack arguments remaining at the callsite.",
+    "The 0xFC call to 0x14071C21 takes the early branch at 0x14071C7A; the later 0xFF call reaches the diagnostic helper path only if the 0x14071C55/0x14071C63/0x14071C6E state guards select the ordinary formatting branch, where 0x14073ABE resolves/invokes API function pointers at 0x140890BC/0x140890C0/0x140890C4, not 0x14089048."
+  ],
+  "INFERRED": [
+    "0x14089048 is more consistent with a no-stack-argument callback whose ECX input is the event/code 0xFC than with a callback receiving the outer object as ECX."
+  ],
+  "OPEN": [
+    "The runtime value installed at 0x14089048.",
+    "The function that writes 0x14089048 outside the immutable literal census.",
+    "The callback's behavior after entry with ECX=0xFC."
+  ],
+  "CONTRADICTED": [
+    "The prior hypothesis that the outer object remains in ECX at the 0x14089048 indirect call is contradicted by the explicit popl %ecx of the pushed 0xFC value immediately before call *%eax."
+  ],
+  "result": "14089048_no_stack_args_ecx_fc_call_contract"
+}

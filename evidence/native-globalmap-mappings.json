@@ -1,0 +1,1854 @@
+{
+  "schema": "zlato2re.native-globalmap-mappings.v2",
+  "sources": [
+    "build/native-stage/scripts/globalmap/gm_colors.ini",
+    "build/native-stage/scripts/globalmap/soundmap/gmsound.dsc"
+  ],
+  "regions": [
+    {
+      "name": "ZLATO",
+      "locations": [
+        "L1_1",
+        "L89_1_A",
+        "L2_1",
+        "L5_1",
+        "L4_1",
+        "L3_3",
+        "L19",
+        "L15",
+        "L16",
+        "L18_1",
+        "L21_1",
+        "L22",
+        "L23",
+        "L24",
+        "L25_1",
+        "L27",
+        "L96",
+        "L66",
+        "L94",
+        "L48",
+        "L49",
+        "L56",
+        "L64",
+        "L99_1",
+        "L26",
+        "L52_1",
+        "L53",
+        "L54"
+      ],
+      "crime_zones": [
+        "cz_1",
+        "cz_2",
+        "cz_3",
+        "cz_4",
+        "cz_5",
+        "cz_6",
+        "cz_7",
+        "cz_8",
+        "cz_22"
+      ]
+    },
+    {
+      "name": "MARVIA",
+      "locations": [
+        "L7_1",
+        "L6_1",
+        "L9_1",
+        "L8_1",
+        "L42",
+        "L11_1",
+        "L14_1",
+        "L13_1",
+        "L10_1",
+        "L12_1",
+        "L29_1",
+        "L31_2",
+        "L33_1",
+        "L35",
+        "L32",
+        "L73_A",
+        "L91",
+        "L75",
+        "L78",
+        "L40_2",
+        "L41",
+        "L77",
+        "L83",
+        "L85",
+        "L43_1",
+        "L97"
+      ],
+      "crime_zones": [
+        "cz_9",
+        "cz_10",
+        "cz_11",
+        "cz_12",
+        "cz_13",
+        "cz_14",
+        "cz_15",
+        "cz_16",
+        "cz_17",
+        "cz_18",
+        "cz_19",
+        "cz_20",
+        "cz_21"
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "name": "L1_1",
+      "color": [
+        79,
+        248,
+        77
+      ],
+      "position": [
+        173,
+        274
+      ],
+      "comment": "светлоград",
+      "region": "ZLATO",
+      "position_semantics": "declared map position",
+      "sub_locations": [
+        "L1_2",
+        "L1_3"
+      ]
+    },
+    {
+      "name": "L89_1_A",
+      "color": [
+        79,
+        244,
+        189
+      ],
+      "position": [
+        146,
+        190
+      ],
+      "comment": "сом",
+      "region": "ZLATO",
+      "position_semantics": "declared map position",
+      "sub_locations": [
+        "L89_3"
+      ]
+    },
+    {
+      "name": "L2_1",
+      "color": [
+        79,
+        39,
+        180
+      ],
+      "position": [
+        410,
+        230
+      ],
+      "comment": "корчма",
+      "region": "ZLATO",
+      "position_semantics": "declared map position",
+      "sub_locations": [
+        "L2_2_1"
+      ]
+    },
+    {
+      "name": "L5_1",
+      "color": [
+        205,
+        64,
+        179
+      ],
+      "position": [
+        634,
+        169
+      ],
+      "comment": "девичье поле",
+      "region": "ZLATO",
+      "position_semantics": "declared map position",
+      "sub_locations": [
+        "L5_2"
+      ]
+    },
+    {
+      "name": "L4_1",
+      "color": [
+        214,
+        223,
+        26
+      ],
+      "position": [
+        471,
+        413
+      ],
+      "comment": "форпост",
+      "region": "ZLATO",
+      "position_semantics": "declared map position",
+      "sub_locations": [
+        "L4_2"
+      ]
+    },
+    {
+      "name": "L3_3",
+      "color": [
+        214,
+        224,
+        195
+      ],
+      "position": [
+        629,
+        391
+      ],
+      "comment": "ра-город",
+      "region": "ZLATO",
+      "position_semantics": "declared map position",
+      "sub_locations": [
+        "L3_1",
+        "L3_2"
+      ]
+    },
+    {
+      "name": "L19",
+      "color": [
+        150,
+        242,
+        60
+      ],
+      "position": [
+        466,
+        613
+      ],
+      "comment": "велеград",
+      "region": "ZLATO",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L15",
+      "color": [
+        240,
+        43,
+        67
+      ],
+      "position": [
+        234,
+        298
+      ],
+      "comment": "плененный плотник",
+      "region": "ZLATO",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L16",
+      "color": [
+        152,
+        47,
+        144
+      ],
+      "position": [
+        350,
+        239
+      ],
+      "comment": "тюрьма на колесах",
+      "region": "ZLATO",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L18_1",
+      "color": [
+        152,
+        120,
+        176
+      ],
+      "position": [
+        130,
+        507
+      ],
+      "comment": "вход в замок",
+      "region": "ZLATO",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L21_1",
+      "color": [
+        152,
+        209,
+        26
+      ],
+      "position": [
+        842,
+        536
+      ],
+      "comment": "ворота в марвию",
+      "region": "ZLATO",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L22",
+      "color": [
+        152,
+        237,
+        228
+      ],
+      "position": [
+        427,
+        643
+      ],
+      "comment": "велеградский пруд",
+      "region": "ZLATO",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L23",
+      "color": [
+        152,
+        28,
+        217
+      ],
+      "position": [
+        595,
+        259
+      ],
+      "comment": "ивлис",
+      "region": "ZLATO",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L24",
+      "color": [
+        60,
+        220,
+        17
+      ],
+      "position": [
+        427,
+        447
+      ],
+      "comment": "дивная роща с медведями",
+      "region": "ZLATO",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L25_1",
+      "color": [
+        60,
+        152,
+        203
+      ],
+      "position": [
+        819,
+        306
+      ],
+      "comment": "вход в рудник",
+      "region": "ZLATO",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L27",
+      "color": [
+        60,
+        244,
+        126
+      ],
+      "position": [
+        259,
+        542
+      ],
+      "comment": "амулет гипноза",
+      "region": "ZLATO",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L96",
+      "color": [
+        141,
+        29,
+        38
+      ],
+      "position": [
+        762,
+        125
+      ],
+      "comment": "истинный храм",
+      "region": "ZLATO",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L66",
+      "color": [
+        124,
+        70,
+        202
+      ],
+      "position": [
+        783,
+        603
+      ],
+      "comment": "шелковая мануфактура",
+      "region": "ZLATO",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L94",
+      "color": [
+        149,
+        199,
+        91
+      ],
+      "position": [
+        459,
+        380
+      ],
+      "comment": "друг врача",
+      "region": "ZLATO",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L48",
+      "color": [
+        133,
+        54,
+        59
+      ],
+      "position": [
+        402,
+        182
+      ],
+      "comment": "покупатель шкатулки",
+      "region": "ZLATO",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L49",
+      "color": [
+        99,
+        88,
+        63
+      ],
+      "position": [
+        443,
+        518
+      ],
+      "comment": "укромное месть - стоянка офицера спеха",
+      "region": "ZLATO",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L56",
+      "color": [
+        73,
+        181,
+        200
+      ],
+      "position": [
+        310,
+        66
+      ],
+      "comment": "жилище колдуна свитка",
+      "region": "ZLATO",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L64",
+      "color": [
+        139,
+        108,
+        203
+      ],
+      "position": [
+        591,
+        151
+      ],
+      "comment": "заклинание вызова духов",
+      "region": "ZLATO",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L99_1",
+      "color": [
+        111,
+        21,
+        120
+      ],
+      "position": [
+        595,
+        751
+      ],
+      "comment": "ложный вход в марвию",
+      "region": "ZLATO",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L26",
+      "color": [
+        111,
+        222,
+        22
+      ],
+      "position": [
+        275,
+        434
+      ],
+      "comment": "звенящий родник с трупом кукуя",
+      "region": "ZLATO",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L52_1",
+      "color": [
+        114,
+        96,
+        163
+      ],
+      "position": [
+        638,
+        86
+      ],
+      "comment": "жилище навий",
+      "region": "ZLATO",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L53",
+      "color": [
+        78,
+        234,
+        82
+      ],
+      "position": [
+        107,
+        359
+      ],
+      "comment": "жилище кузнеца",
+      "region": "ZLATO",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L54",
+      "color": [
+        95,
+        191,
+        213
+      ],
+      "position": [
+        545,
+        535
+      ],
+      "comment": "багровая роща",
+      "region": "ZLATO",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L7_1",
+      "color": [
+        79,
+        155,
+        154
+      ],
+      "position": [
+        1035,
+        571
+      ],
+      "comment": "цукрамм",
+      "region": "MARVIA",
+      "position_semantics": "declared map position",
+      "sub_locations": [
+        "L7_2"
+      ]
+    },
+    {
+      "name": "L6_1",
+      "color": [
+        150,
+        43,
+        125
+      ],
+      "position": [
+        1230,
+        423
+      ],
+      "comment": "джултхан",
+      "region": "MARVIA",
+      "position_semantics": "declared map position",
+      "sub_locations": [
+        "L6_2"
+      ]
+    },
+    {
+      "name": "L9_1",
+      "color": [
+        150,
+        171,
+        235
+      ],
+      "position": [
+        1470,
+        326
+      ],
+      "comment": "мармарис",
+      "region": "MARVIA",
+      "position_semantics": "declared map position",
+      "sub_locations": [
+        "L9_2",
+        "L9_3"
+      ]
+    },
+    {
+      "name": "L8_1",
+      "color": [
+        200,
+        94,
+        96
+      ],
+      "position": [
+        1034,
+        225
+      ],
+      "comment": "даргош",
+      "region": "MARVIA",
+      "position_semantics": "declared map position",
+      "sub_locations": [
+        "L36"
+      ]
+    },
+    {
+      "name": "L42",
+      "color": [
+        27,
+        118,
+        197
+      ],
+      "position": [
+        1018,
+        934
+      ],
+      "comment": "оазис",
+      "region": "MARVIA",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L11_1",
+      "color": [
+        27,
+        18,
+        183
+      ],
+      "position": [
+        746,
+        947
+      ],
+      "comment": "орог",
+      "region": "MARVIA",
+      "position_semantics": "declared map position",
+      "sub_locations": [
+        "L11_2"
+      ]
+    },
+    {
+      "name": "L14_1",
+      "color": [
+        27,
+        182,
+        142
+      ],
+      "position": [
+        554,
+        1007
+      ],
+      "comment": "вега",
+      "region": "MARVIA",
+      "position_semantics": "declared map position",
+      "sub_locations": [
+        "L14_2",
+        "L14_3"
+      ]
+    },
+    {
+      "name": "L13_1",
+      "color": [
+        248,
+        62,
+        60
+      ],
+      "position": [
+        360,
+        1105
+      ],
+      "comment": "тарвик",
+      "region": "MARVIA",
+      "position_semantics": "declared map position",
+      "sub_locations": [
+        "L13_2"
+      ]
+    },
+    {
+      "name": "L10_1",
+      "color": [
+        238,
+        92,
+        109
+      ],
+      "position": [
+        121,
+        1011
+      ],
+      "comment": "хварунг",
+      "region": "MARVIA",
+      "position_semantics": "declared map position",
+      "sub_locations": [
+        "L10_2"
+      ]
+    },
+    {
+      "name": "L12_1",
+      "color": [
+        238,
+        142,
+        33
+      ],
+      "position": [
+        309,
+        890
+      ],
+      "comment": "хатлендал",
+      "region": "MARVIA",
+      "position_semantics": "declared map position",
+      "sub_locations": [
+        "L12_2",
+        "L12_3"
+      ]
+    },
+    {
+      "name": "L29_1",
+      "color": [
+        76,
+        233,
+        234
+      ],
+      "position": [
+        923,
+        541
+      ],
+      "comment": "вход в златогорье",
+      "region": "MARVIA",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L31_2",
+      "color": [
+        146,
+        216,
+        132
+      ],
+      "position": [
+        1309,
+        715
+      ],
+      "comment": "повстанцы",
+      "region": "MARVIA",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L33_1",
+      "color": [
+        212,
+        46,
+        67
+      ],
+      "position": [
+        1206,
+        455
+      ],
+      "comment": "ставка посла",
+      "region": "MARVIA",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L35",
+      "color": [
+        221,
+        105,
+        99
+      ],
+      "position": [
+        1345,
+        978
+      ],
+      "comment": "черный алтарь",
+      "region": "MARVIA",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L32",
+      "color": [
+        221,
+        75,
+        186
+      ],
+      "position": [
+        1315,
+        126
+      ],
+      "comment": "гора эльма",
+      "region": "MARVIA",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L73_A",
+      "color": [
+        49,
+        78,
+        176
+      ],
+      "position": [
+        1091,
+        371
+      ],
+      "comment": "ассасины",
+      "region": "MARVIA",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L91",
+      "color": [
+        49,
+        43,
+        231
+      ],
+      "position": [
+        1411,
+        503
+      ],
+      "comment": "рыбак отшельник",
+      "region": "MARVIA",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L75",
+      "color": [
+        55,
+        221,
+        218
+      ],
+      "position": [
+        1163,
+        815
+      ],
+      "comment": "солнечная долина",
+      "region": "MARVIA",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L78",
+      "color": [
+        59,
+        151,
+        139
+      ],
+      "position": [
+        1003,
+        715
+      ],
+      "comment": "тайный склад",
+      "region": "MARVIA",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L40_2",
+      "color": [
+        123,
+        203,
+        249
+      ],
+      "position": [
+        375,
+        807
+      ],
+      "comment": "пещера колдуна",
+      "region": "MARVIA",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L41",
+      "color": [
+        123,
+        221,
+        17
+      ],
+      "position": [
+        134,
+        847
+      ],
+      "comment": "грифоны",
+      "region": "MARVIA",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L77",
+      "color": [
+        125,
+        127,
+        38
+      ],
+      "position": [
+        187,
+        1088
+      ],
+      "comment": "нападeние пиратов",
+      "region": "MARVIA",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L83",
+      "color": [
+        125,
+        19,
+        21
+      ],
+      "position": [
+        647,
+        1035
+      ],
+      "comment": "болото со мхом",
+      "region": "MARVIA",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L85",
+      "color": [
+        125,
+        160,
+        75
+      ],
+      "position": [
+        212,
+        980
+      ],
+      "comment": "плен лекаря",
+      "region": "MARVIA",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L43_1",
+      "color": [
+        187,
+        74,
+        42
+      ],
+      "position": [
+        806,
+        755
+      ],
+      "comment": "амулет небесного света",
+      "region": "MARVIA",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    },
+    {
+      "name": "L97",
+      "color": [
+        188,
+        211,
+        135
+      ],
+      "position": [
+        167,
+        747
+      ],
+      "comment": "охота гертрангера",
+      "region": "MARVIA",
+      "position_semantics": "declared map position",
+      "sub_locations": []
+    }
+  ],
+  "crime_zones": [
+    {
+      "name": "cz_1",
+      "color": [
+        118,
+        88,
+        111
+      ],
+      "region": "ZLATO",
+      "sub_locations": [
+        "RL_11",
+        "RL_12",
+        "RL_3",
+        "RL_4"
+      ]
+    },
+    {
+      "name": "cz_2",
+      "color": [
+        126,
+        166,
+        158
+      ],
+      "region": "ZLATO",
+      "sub_locations": [
+        "RL_11",
+        "RL_2",
+        "RL_42",
+        "RL_6",
+        "RL_7"
+      ]
+    },
+    {
+      "name": "cz_3",
+      "color": [
+        133,
+        146,
+        109
+      ],
+      "region": "ZLATO",
+      "sub_locations": [
+        "RL_11",
+        "RL_12",
+        "RL_2",
+        "RL_29",
+        "RL_7",
+        "RL_9"
+      ]
+    },
+    {
+      "name": "cz_4",
+      "color": [
+        198,
+        164,
+        95
+      ],
+      "region": "ZLATO",
+      "sub_locations": [
+        "RL_4",
+        "RL_12",
+        "RL_6",
+        "RL_7"
+      ]
+    },
+    {
+      "name": "cz_5",
+      "color": [
+        137,
+        119,
+        82
+      ],
+      "region": "ZLATO",
+      "sub_locations": [
+        "RL_21",
+        "RL_25",
+        "RL_3",
+        "RL_62"
+      ]
+    },
+    {
+      "name": "cz_6",
+      "color": [
+        152,
+        77,
+        57
+      ],
+      "region": "ZLATO",
+      "sub_locations": [
+        "RL_4",
+        "RL_12",
+        "RL_6"
+      ]
+    },
+    {
+      "name": "cz_7",
+      "color": [
+        132,
+        110,
+        60
+      ],
+      "region": "ZLATO",
+      "sub_locations": [
+        "RL_1",
+        "RL_2",
+        "RL_6",
+        "RL_8",
+        "RL_9"
+      ]
+    },
+    {
+      "name": "cz_8",
+      "color": [
+        150,
+        112,
+        66
+      ],
+      "region": "ZLATO",
+      "sub_locations": [
+        "RL_21",
+        "RL_25",
+        "RL_29",
+        "RL_42",
+        "RL_62"
+      ]
+    },
+    {
+      "name": "cz_22",
+      "color": [
+        0,
+        16,
+        173
+      ],
+      "region": "ZLATO",
+      "sub_locations": [
+        "RL_13"
+      ]
+    },
+    {
+      "name": "cz_9",
+      "color": [
+        185,
+        78,
+        57
+      ],
+      "region": "MARVIA",
+      "sub_locations": [
+        "RL_23",
+        "RL_30",
+        "RL_5",
+        "RL_8"
+      ]
+    },
+    {
+      "name": "cz_10",
+      "color": [
+        228,
+        150,
+        0
+      ],
+      "region": "MARVIA",
+      "sub_locations": [
+        "RL_30",
+        "RL_5",
+        "RL_83"
+      ]
+    },
+    {
+      "name": "cz_11",
+      "color": [
+        255,
+        255,
+        0
+      ],
+      "region": "MARVIA",
+      "sub_locations": [
+        "RL_1",
+        "RL_19",
+        "RL_83"
+      ]
+    },
+    {
+      "name": "cz_12",
+      "color": [
+        194,
+        194,
+        0
+      ],
+      "region": "MARVIA",
+      "sub_locations": [
+        "RL_19",
+        "RL_23",
+        "RL_5"
+      ]
+    },
+    {
+      "name": "cz_13",
+      "color": [
+        174,
+        153,
+        127
+      ],
+      "region": "MARVIA",
+      "sub_locations": [
+        "RL_34",
+        "RL_37"
+      ]
+    },
+    {
+      "name": "cz_14",
+      "color": [
+        255,
+        196,
+        15
+      ],
+      "region": "MARVIA",
+      "sub_locations": [
+        "RL_34",
+        "RL_37"
+      ]
+    },
+    {
+      "name": "cz_15",
+      "color": [
+        197,
+        131,
+        107
+      ],
+      "region": "MARVIA",
+      "sub_locations": [
+        "RL_23",
+        "RL_30",
+        "RL_5",
+        "RL_83"
+      ]
+    },
+    {
+      "name": "cz_16",
+      "color": [
+        175,
+        175,
+        73
+      ],
+      "region": "MARVIA",
+      "sub_locations": [
+        "RL_16",
+        "RL_27",
+        "RL_38",
+        "RL_4",
+        "RL_62"
+      ]
+    },
+    {
+      "name": "cz_17",
+      "color": [
+        148,
+        148,
+        83
+      ],
+      "region": "MARVIA",
+      "sub_locations": [
+        "RL_17",
+        "RL_26",
+        "RL_27",
+        "RL_39"
+      ]
+    },
+    {
+      "name": "cz_18",
+      "color": [
+        16,
+        158,
+        179
+      ],
+      "region": "MARVIA",
+      "sub_locations": [
+        "RL_16",
+        "RL_17",
+        "RL_18",
+        "RL_39"
+      ]
+    },
+    {
+      "name": "cz_19",
+      "color": [
+        149,
+        107,
+        125
+      ],
+      "region": "MARVIA",
+      "sub_locations": [
+        "RL_1",
+        "RL_17",
+        "RL_18",
+        "RL_31",
+        "RL_8",
+        "RL_82"
+      ]
+    },
+    {
+      "name": "cz_20",
+      "color": [
+        186,
+        154,
+        168
+      ],
+      "region": "MARVIA",
+      "sub_locations": [
+        "RL_24",
+        "RL_40"
+      ]
+    },
+    {
+      "name": "cz_21",
+      "color": [
+        90,
+        44,
+        64
+      ],
+      "region": "MARVIA",
+      "sub_locations": [
+        "RL_24",
+        "RL_40",
+        "RL_1"
+      ]
+    }
+  ],
+  "sub_location_references": [
+    {
+      "name": "RL_11",
+      "parent": "cz_1",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_12",
+      "parent": "cz_1",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_3",
+      "parent": "cz_1",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_4",
+      "parent": "cz_1",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_11",
+      "parent": "cz_2",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_2",
+      "parent": "cz_2",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_42",
+      "parent": "cz_2",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_6",
+      "parent": "cz_2",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_7",
+      "parent": "cz_2",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_11",
+      "parent": "cz_3",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_12",
+      "parent": "cz_3",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_2",
+      "parent": "cz_3",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_29",
+      "parent": "cz_3",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_7",
+      "parent": "cz_3",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_9",
+      "parent": "cz_3",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_4",
+      "parent": "cz_4",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_12",
+      "parent": "cz_4",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_6",
+      "parent": "cz_4",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_7",
+      "parent": "cz_4",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_21",
+      "parent": "cz_5",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_25",
+      "parent": "cz_5",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_3",
+      "parent": "cz_5",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_62",
+      "parent": "cz_5",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_4",
+      "parent": "cz_6",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_12",
+      "parent": "cz_6",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_6",
+      "parent": "cz_6",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_1",
+      "parent": "cz_7",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_2",
+      "parent": "cz_7",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_6",
+      "parent": "cz_7",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_8",
+      "parent": "cz_7",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_9",
+      "parent": "cz_7",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_21",
+      "parent": "cz_8",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_25",
+      "parent": "cz_8",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_29",
+      "parent": "cz_8",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_42",
+      "parent": "cz_8",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_62",
+      "parent": "cz_8",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_13",
+      "parent": "cz_22",
+      "region": "ZLATO"
+    },
+    {
+      "name": "RL_23",
+      "parent": "cz_9",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_30",
+      "parent": "cz_9",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_5",
+      "parent": "cz_9",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_8",
+      "parent": "cz_9",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_30",
+      "parent": "cz_10",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_5",
+      "parent": "cz_10",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_83",
+      "parent": "cz_10",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_1",
+      "parent": "cz_11",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_19",
+      "parent": "cz_11",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_83",
+      "parent": "cz_11",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_19",
+      "parent": "cz_12",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_23",
+      "parent": "cz_12",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_5",
+      "parent": "cz_12",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_34",
+      "parent": "cz_13",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_37",
+      "parent": "cz_13",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_34",
+      "parent": "cz_14",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_37",
+      "parent": "cz_14",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_23",
+      "parent": "cz_15",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_30",
+      "parent": "cz_15",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_5",
+      "parent": "cz_15",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_83",
+      "parent": "cz_15",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_16",
+      "parent": "cz_16",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_27",
+      "parent": "cz_16",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_38",
+      "parent": "cz_16",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_4",
+      "parent": "cz_16",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_62",
+      "parent": "cz_16",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_17",
+      "parent": "cz_17",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_26",
+      "parent": "cz_17",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_27",
+      "parent": "cz_17",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_39",
+      "parent": "cz_17",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_16",
+      "parent": "cz_18",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_17",
+      "parent": "cz_18",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_18",
+      "parent": "cz_18",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_39",
+      "parent": "cz_18",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_1",
+      "parent": "cz_19",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_17",
+      "parent": "cz_19",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_18",
+      "parent": "cz_19",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_31",
+      "parent": "cz_19",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_8",
+      "parent": "cz_19",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_82",
+      "parent": "cz_19",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_24",
+      "parent": "cz_20",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_40",
+      "parent": "cz_20",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_24",
+      "parent": "cz_21",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_40",
+      "parent": "cz_21",
+      "region": "MARVIA"
+    },
+    {
+      "name": "RL_1",
+      "parent": "cz_21",
+      "region": "MARVIA"
+    }
+  ],
+  "sound": {
+    "environment": [
+      {
+        "color": [
+          194,
+          189,
+          220
+        ],
+        "asset": "sounds\\globalmap\\effects\\sealoop",
+        "comment": "океан"
+      },
+      {
+        "color": [
+          62,
+          184,
+          2
+        ],
+        "asset": "sounds\\globalmap\\effects\\dayloop2",
+        "comment": "лес"
+      },
+      {
+        "color": [
+          46,
+          12,
+          255
+        ],
+        "asset": "sounds\\globalmap\\effects\\water",
+        "comment": "река"
+      }
+    ],
+    "music": [
+      {
+        "color": [
+          10,
+          200,
+          10
+        ],
+        "asset": "music\\gl01.ogg",
+        "comment": "Златогорие"
+      },
+      {
+        "color": [
+          200,
+          10,
+          10
+        ],
+        "asset": "music\\gl02.ogg",
+        "comment": "Марвия"
+      },
+      {
+        "color": [
+          10,
+          10,
+          200
+        ],
+        "asset": "music\\gl03.ogg",
+        "comment": "Турберн"
+      }
+    ]
+  },
+  "validation": {
+    "declared_location_names": 54,
+    "unique_sub_location_names": 34,
+    "sub_locations_matching_exact_loc_names": 0,
+    "note": "sub_loc identifiers are often zone variants (for example L1_2) rather than standalone loc declarations; unresolved list is retained instead of silently treating them as errors",
+    "sub_location_reference_semantics": "level/map directory identifiers validated case-insensitively against native level catalog",
+    "external_level_reference_count": 34,
+    "catalog_validation": "complete across levels/single and levels/pack",
+    "level_catalog_path": "build/native-stage/levels/single/*",
+    "level_catalog_directory_count": 247,
+    "level_catalog_matches": 34,
+    "level_catalog_missing": [],
+    "top_level_location_validation": {
+      "single_catalog_matches": 51,
+      "pack_catalog_matches": 3,
+      "unresolved_against_levels_root": [],
+      "single_catalog_path": "build/native-stage/levels/single/*",
+      "pack_catalog_path": "build/native-stage/levels/pack/*",
+      "note": "L16, L77, L85 are pack levels, not single-level directories"
+    },
+    "direct_location_sub_location_links": 20,
+    "direct_location_sub_location_missing_against_level_catalog": [],
+    "direct_location_sub_location_validation": "complete"
+  },
+  "runtime_status": "static contract; runtime global-map traversal blocked by Windows LockApp",
+  "locations_coordinate_semantics": "declared map position from loc RGB/name/coordinate tuple; no second coordinate pair is present in gm_colors.ini",
+  "crime_zone_index_source": "build/native-stage/scripts/globalmap/gm_crimezones.ini",
+  "crime_zone_index": {
+    "count": 22,
+    "ids": [
+      "cz_1",
+      "cz_2",
+      "cz_3",
+      "cz_4",
+      "cz_5",
+      "cz_6",
+      "cz_7",
+      "cz_8",
+      "cz_9",
+      "cz_10",
+      "cz_11",
+      "cz_12",
+      "cz_13",
+      "cz_14",
+      "cz_15",
+      "cz_16",
+      "cz_17",
+      "cz_18",
+      "cz_19",
+      "cz_20",
+      "cz_21",
+      "cz_22"
+    ],
+    "matches_declared_colors": true,
+    "missing_from_colors": []
+  }
+}

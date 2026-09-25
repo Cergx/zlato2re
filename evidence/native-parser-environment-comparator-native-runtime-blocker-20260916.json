@@ -1,0 +1,23 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded attempt to obtain native-process ACP and comparator branch proof",
+  "runtime_check":{"command":"powershell -NoProfile -Command \"Get-Process -Name GoldenLand -ErrorAction SilentlyContinue | Select-Object Id,Path\"","result":"no output; exit code 1","scope":"current workstation; no external executable launched"},
+  "classification":{
+    "PROVEN":[
+      "No process named GoldenLand was present during the runtime check.",
+      "No native PID, module base, process ACP, or comparator branch hit can be captured without a running native process.",
+      "The project boundary forbids launching the external game when its saves/config/cache/log destinations cannot be guaranteed to remain inside G:/ws/zlato2re."
+    ],
+    "INFERRED":[
+      "The previously observed host ACP=1251 remains only a current-process host fact, not proof of the native game's inherited ACP."
+    ],
+    "OPEN":[
+      "Native process ACP and actual 0x43FA02 branch selected at runtime.",
+      "Whether the native launcher can be configured to write every mutable output under G:/ws/zlato2re."
+    ],
+    "CONTRADICTED":[
+      "A claim that current host ACP statically proves the native game's runtime branch."
+    ]
+  },
+  "decision":"Runtime proof is blocked safely: no GoldenLand process exists, and external launch is not performed because output containment is unverified. Static comparator contract remains the only valid evidence for this slice."
+}

@@ -1,0 +1,30 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded filtered census of proven mode-2 node +0x18 writers",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:72200-72310",
+    "evidence/native-parser-allocator-mode2-terminal-writer-census-20260916.json",
+    "evidence/native-parser-allocator-mode2-teardown-trigger-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "Within the mode-2 address window 0x0043A000..0x0043C000, the filtered memory operands at displacement +0x18 are reads or stack/local accesses; no mov/and/or write to 0x18(%reg) was found.",
+      "The candidate at 0x0043A3DB loads 0x18(%ebp) from a function argument/local frame into ESI, then validates a 0x19930520 object marker at [ESI]; it does not write node+0x18.",
+      "The candidate at 0x0043A48A loads 0x18(%ebp) into ECX and compares a field at +0x4; it is exception/object handling and does not write node+0x18.",
+      "Therefore no candidate in the filtered mode-2 window has a proven mode-2 node register at the +0x18 memory access."
+    ],
+    "INFERRED":[
+      "The mode-2 node +0x18 writer is likely outside 0x0043A000..0x0043C000, indirect through a helper, or uses a non-obvious register/object alias.",
+      "The previous displacement-only census cannot identify a writer without constructor/registry dataflow."
+    ],
+    "OPEN":[
+      "The exact writer of mode-2 node +0x18 = -1.",
+      "The constructor or registry insertion function that establishes the node register identity.",
+      "Whether the writer is in another module or outside the current disassembly extraction."
+    ],
+    "CONTRADICTED":[
+      "The hypothesis that the mode-2 window contains a direct mov/and/or writer to node+0x18."
+    ]
+  },
+  "decision":"Do not assign 0x0043A3DB or 0x0043A48A as mode-2 node writers; recover registry insertion and node identity before expanding the writer search."
+}

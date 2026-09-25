@@ -1,0 +1,33 @@
+{
+  "date": "2026-09-16",
+  "step": "bounded producer table index and source-length selection",
+  "provenance": [
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:25311-25372",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:25416-25451",
+    "evidence/native-parser-payload-copy-414afc-parser-11c-20260916.json"
+  ],
+  "classification": {
+    "PROVEN": [
+      "0x00414AFC reads mode from [ESP+0x14]. It derives edi from mode using the multiply/add sequence at 0x00414B0E-0x00414B24, then derives ebp=8*edi and sets EBX to 0x0046D8C0 + ebp + edi*4 at 0x00414B26.",
+      "The routine reads the current slot/index from 0x004758D0[ebp+edi*4] and the upper bound from 0x004758D4[ebp+edi*4]. If current index is not below the upper bound, it returns zero at 0x00414B5F.",
+      "For an accepted slot, it computes slot_offset=(current_index & 3)*0x2004: 0x00414B6B forms 4*n, 0x00414B71 shifts it left by 11, and 0x00414B74 adds 4*n. It adds that offset to EBX and passes the resulting source pointer as the first explicit argument to 0x004127EC at 0x00414B85.",
+      "The second explicit argument to 0x004127EC is loaded from 0x0046F8C0[edi*8 + slot_offset]. Since edi=0x1003*mode, the effective mode stride for this length table is 0x8018; the byte count is selected by the same mode/slot offset calculation.",
+      "The producer updates 0x004758D0[ebp+edi*4] by one after the copy at 0x00414B8A; a separate producer path writes 0x0046F8C0 entries from stream length at 0x00414C63-0x00414C77 and advances the corresponding 0x004758D4 cursor at 0x00414C88.",
+      "The table-derived source and count are copied by 0x004127EC with ECX=parser+0x11C, so this indexing contract reaches the parser stream object rather than a stack-local temporary."
+    ],
+    "INFERRED": [
+      "0x0046D8C0 is the mode-indexed source-table base, 0x004758D0/+0x4758D4 are per-mode slot cursors/ranges, and 0x0046F8C0 stores per-slot byte counts.",
+      "The source blocks have a 0x2004-byte stride (0x801 DWORDs) after the low two-bit slot selection; the semantic record fields inside each block remain unknown."
+    ],
+    "OPEN": [
+      "Exact mode values other than the observed caller literal 1 and the corresponding table regions.",
+      "The payload byte format inside the selected source block.",
+      "Whether the producer can exhaust or wrap a slot range before the next 0x00414AFC call."
+    ],
+    "CONTRADICTED": [
+      "The hypothesis that table addresses only serve as opaque constants with no source/count role.",
+      "The hypothesis that payload length is unrelated to the selected source block; 0x0046F8C0 is explicitly populated from stream length before selection."
+    ]
+  },
+  "decision": "Promote the mode/slot/source/count contract and end-to-end table linkage. The source slot offset is n*0x2004; the 0x0046F8C0 mode stride is 0x8018 via edi*8. Keep only payload field semantics and broader mode behavior open."
+}

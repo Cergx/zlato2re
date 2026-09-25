@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "status": "STATIC_DIRECTDRAW_CALLS_RECOVERED",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "import": "DDRAW.dll!DirectDrawCreateEx",
+  "call_sites": [
+    {"function":"0x12023ff4","call":"0x12024025","owner_object_offset":"0x4438","riid_pointer":"0x120f5340","out_device":"[this+0x4438]","failure_branch":"0x120247d2"},
+    {"function":"0x12024a60","call":"0x12024a8a","owner_object_offset":"0x4438","display_setup":"window/display and surface setup continues after DirectDrawCreateEx","failure_branch":"0x12025258"}
+  ],
+  "first_path_observations": [
+    "DirectDrawCreateEx result tested for HRESULT < 0",
+    "device vtable +0x50 is used for cooperative/display setup",
+    "device vtable +0x54 is used during display setup",
+    "device vtable +0x18 at 0x12024310 creates a surface into [this+0x4430]",
+    "surface/object [this+0x442c] is used through vtable +0x14 at 0x12023e0f and 0x12023f10; these are concrete surface Blt call-sites",
+    "surface Blt calls are owned by fcn.12023964; Flip/present remains unresolved"
+  ],
+  "callers": [
+    {"target":"0x12023ff4","caller":"0x12021db4","call_site":"0x12021ef6"},
+    {"target":"0x12024a60","caller":"0x12021db4","call_site":"0x12021ec4"},
+    {"target":"0x12021db4","caller":"0x12022f8c","call_sites":["0x120230d1","0x12023126"]},
+    {"target":"0x12021db4","caller":"0x120235c8","call_site":"0x120238d7"},
+    {"target":"0x12021db4","caller":"0x12025634","call_site":"0x12025cb1"},
+    {"target":"0x12021db4","caller":"0x12026194","call_site":"0x12026476"},
+    {"target":"0x12021db4","caller":"0x12026834","call_site":"0x12026834"}
+  ],
+  "blt_owner": {
+    "function": "0x12023964",
+    "size": 1465,
+    "callers": [
+      {"caller":"0x1203c130","call_site":"0x1203c1a1"},
+      {"caller":"0x1203c2a8","call_site":"0x1203c308"},
+      {"caller":"0x1203c7f0","call_site":"0x1203c8af"},
+      {"caller":"0x1208dfe7","call_site":"0x1208dfe7"}
+    ],
+    "surface_calls": ["0x12023e0f", "0x12023f10"],
+    "surface_receiver_fields": ["[this+0x442c]"],
+    "flip_call_in_inspected_body": false
+  },
+  "interpretation":"DirectDrawCreateEx is executed in Client.dll setup routines, not merely imported. The first bounded target is 0x12023ff4; 0x12024a60 is a separate setup path and remains distinct. This is static execution-path evidence; no dynamic frame/present capture is claimed."
+}

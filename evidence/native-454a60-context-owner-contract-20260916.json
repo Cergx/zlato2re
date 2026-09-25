@@ -1,0 +1,27 @@
+{
+  "artifact": "native-454a60-context-owner-contract",
+  "date": "2026-09-16",
+  "source": "evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+  "source_sha256": "79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+  "validator": "evidence/native-454a60-context-owner-contract-20260916-validator.py",
+  "validator_sha256": "2aceffe2364c8d0e94655cf0f3b28d20c1e07d09b108a618936d4656f05e5b2f",
+  "scope": "global 0x00454A60 construction, publication, and release",
+  "PROVEN": [
+    "The only static writers of global 0x00454A60 are publication at 0x0042CB97 and zeroing at 0x0042D96C.",
+    "At 0x0042CB65..0x0042CB70, the startup path requests a 0x5380C-byte object from 0x00402FDC; the returned pointer is initialized by 0x0041274C and published to global 0x00454A60 at 0x0042CB97.",
+    "0x0041274C receives the new object in ECX, initializes subregions at context+0x43008 and context+0x4B408, and calls 0x00412054 to reset the context table.",
+    "The reset routine clears exactly 0x400 entries and metadata context+0x43000/context+0x43004, so the published object contains the backing region used by 0x00411EA4 and 0x00412190.",
+    "The release path at 0x0042D959 loads global 0x00454A60, calls destructor routine 0x0042EE0C when non-null, and then stores zero to the global at 0x0042D96C.",
+    "Therefore 0x00454A60 is the process-global owner/published pointer for the context-table object during its allocation-to-release lifecycle."
+  ],
+  "INFERRED": [
+    "0x00402FDC is the project-specific object allocator; its exact lower-level allocator backend is outside this slice.",
+    "The 0x5380C allocation size includes the 0x43000 context table plus additional object state."
+  ],
+  "OPEN": [
+    "The exact class/type layout of the 0x5380C-byte object.",
+    "Whether multiple object instances can exist sequentially beyond the single global publication slot."
+  ],
+  "CONTRADICTED": [],
+  "result": "454a60_global_context_owner_and_lifecycle_proven"
+}

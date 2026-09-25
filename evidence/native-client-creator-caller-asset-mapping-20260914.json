@@ -1,0 +1,40 @@
+{
+  "binary": "E:/Games/zlato22/Client.dll",
+  "routine": "0x12015C04",
+  "facts": {
+    "caller_census": "Static callsite scan finds a broad caller set distributed across Client.dll, not a single subsystem. The representative verified callsites below use the same creator ABI.",
+    "item_desc_cluster": {
+      "callsites": [
+        "0x120A995E",
+        "0x120A9983",
+        "0x120A99A8",
+        "0x120A99CD",
+        "0x120A99F2",
+        "0x120A9A17"
+      ],
+      "paths": {
+        "0x120A995E": "engineres\\item_desc\\main",
+        "0x120A9983": "engineres\\item_desc\\left",
+        "0x120A99A8": "engineres\\item_desc\\right",
+        "0x120A99CD": "engineres\\item_desc\\top",
+        "0x120A99F2": "engineres\\item_desc\\<static literal at 0x1212D518>",
+        "0x120A9A17": "engineres\\item_desc\\<static literal at 0x1212D56C>"
+      },
+      "abi": "Each call pushes control=1, descriptor pointer 0x1210FD04+0x4740, color 0x00FF00FF, then a static resource identifier. These are item-description effect objects, not level bitmaps."
+    },
+    "globalmap_cluster": {
+      "callsites": ["0x120BB00D", "0x120BB130"],
+      "paths": {
+        "0x120BB00D": "engineres\\globalmap\\other\\route_img",
+        "0x120BB130": "resource pointer loaded from the caller's indexed table at 0x120F8FB0"
+      },
+      "abi": "0x120BB00D uses a static route_img path with control=1. The indexed loop at 0x120BB130 supplies six resource pointers from a table and uses the same descriptor/color contract."
+    },
+    "suffixes": {
+      "csx": "0x120061F4 appends .csx at 0x12123BE4 and loads the count-prefixed DWORD table into +0x94.",
+      "bmp": "0x12005B60 appends .bmp at 0x12123BDC and validates the opened stream as BMP before decoding it into the object buffers."
+    },
+    "asset_inventory_boundary": "The verified item_desc and globalmap literals map to extracted engineres assets. No claim is made that all creator callers share this family; several callers pass dynamic pointers or other static literals and require separate classification."
+  },
+  "conclusion": "0x12015C04 is a generic resource/effect creator reused by at least item-description and global-map rendering paths. The .csx/.bmp pair is a loader contract selected by the caller's resource identifier, not evidence that all creator callsites refer to level bitmap assets."
+}

@@ -1,0 +1,31 @@
+{
+  "date": "20260916",
+  "step": "bounded source-range gate for EF_DOOR intermediate record",
+  "scope": "Determine whether existing project evidence identifies a concrete constructor/copy path and bounded Client.dll VA range that writes intermediate-record fields +0x10C/+0x214.",
+  "method": "Repository-local evidence audit only. No full disassembly scan, no new manifest range, and no direct .dis selector read.",
+  "provenance": [
+    "evidence/native-client-tdsc-consumers-20260916.json",
+    "evidence/native-client-kind20-descriptor-copy-contract-20260915.json",
+    "evidence/native-client-kind20-registration-activation-20260915.json",
+    "evidence/native-client-registration-slot50-dispatch-boundary-20260915.json",
+    "evidence/native-blk-door-ef-door-static-join-20260916.json"
+  ],
+  "classification": {
+    "PROVEN": [
+      "Fields +0x10C/+0x214 belong to the intermediate record returned by the EF_DOOR predecessor's service vtable slot +0x2C accessor.",
+      "The EF_DOOR descriptor copier 0x120C20CC copies only the incoming descriptor dwords through source +0x38; existing evidence does not identify that copier as the intermediate-record writer.",
+      "The EF_DOOR registration caller/receiver path is not statically resolved: no direct E8 caller to 0x120C6130 was found, and unrelated virtual slot +0x50 calls are excluded without receiver-vtable recovery.",
+      "No existing bounded evidence names a concrete constructor/copy routine that writes intermediate-record +0x10C or +0x214."
+    ],
+    "INFERRED": [],
+    "OPEN": [
+      "Concrete producer object and constructor/copy routine for the intermediate record.",
+      "Bounded Client.dll VA range containing writes to intermediate-record +0x10C/+0x214.",
+      "Whether the intermediate record originates from BLK_TDSC, BLK_DOOR, or another resource layer.",
+      "Registration receiver vtable and descriptor source needed to connect the producer to EF_DOOR."
+    ],
+    "CONTRADICTED": []
+  },
+  "decision": "Do not modify tools/address-manifest.json and do not run extract_address_ranges.py for the EF_DOOR parser range. The required writer/copy source range is not established; any negative writer result without that range would be irrelevant.",
+  "next_preferred_step": "Recover the registration receiver vtable around the proven Client vtable 0x121332A0 +0x50 path, then add exactly the constructor/copy VA range for the identified intermediate record to the manifest and extract only that range."
+}

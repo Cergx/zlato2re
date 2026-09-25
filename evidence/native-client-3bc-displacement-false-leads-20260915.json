@@ -1,0 +1,12 @@
+{
+  "date": "20260915",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "facts": [
+    "0x12087D38 is a constructor with vtable 0x12126198. It initializes a large state object, including a zeroed region beginning at object+0x2D8 and fields through at least object+0x408; its +0x3BC write is object+0x3BC=-1 at 0x12087F4B.",
+    "0x12087D38 is not the kind-0x20 EF_DOOR constructor: the proven EF_DOOR constructor is 0x12039410 and writes vtable 0x12125D08 for a 0x3EC-byte allocation.",
+    "Therefore the direct +0x3BC write at 0x12087F4B is a state-object initialization false lead, not evidence for EF_DOOR embedded-record ownership.",
+    "The EF_DOOR constructor 0x12039410 has no explicit +0x3BC write in its bounded body. The embedded record's first field remains an unresolved post-construction or indirect initialization path.",
+    "The displacement-only search is now deprioritized. The next producer search must follow EF_DOOR object references from the kind-0x20 factory/registration path, not every global +0x3BC access."
+  ],
+  "runtime_status": "Static only; no runtime linkage claimed."
+}

@@ -1,0 +1,27 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded environment-table growth allocator-mode boundary",
+  "provenance":["evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73120-73264","evidence/native-parser-dispatcher-full-disassembly-20260916.txt:80482-80570","evidence/native-parser-dispatcher-full-disassembly-20260916.txt:72169-72208","evidence/native-parser-allocator-mode-selector-43ad69-20260916.json","evidence/native-parser-allocator-iat-443118-blocker-20260916.json"],
+  "classification":{
+    "PROVEN":[
+      "Environment-table growth at 0x43FD8E-0x43FDC8 delegates replacement allocation to 0x43A0D6 with old table root 0x46C39C and a nonzero requested byte count.",
+      "0x43A376 reads global mode 0x0047DD08 on every allocator operation: mode 3 enters 0x43AF56, mode 2 enters 0x43BCB1, and other modes use the private-heap fallback path.",
+      "0x43AED1-0x43AED9 invokes selector 0x43AD69 and stores its result into global 0x0047DD08 before mode-specific backend initialization.",
+      "Selector output is data-dependent: Windows version can return mode 1; otherwise __MSVCRT_HEAP_SELECTED and module path are parsed, with fallback deriving mode 2 or 3."
+    ],
+    "INFERRED":[
+      "If the table resize occurs after allocator initialization, its concrete backend is exactly the mode stored by selector in 0x0047DD08; no environment-table-specific override is visible in the growth callsite.",
+      "When the selected mode is an unhandled value, the 0x443118 HeapReAlloc path is the likely table-growth backend."
+    ],
+    "OPEN":[
+      "The exact caller/order proving that 0x43FD8E growth always occurs after 0x43AED9 mode publication in every process path.",
+      "Observed runtime value of 0x0047DD08 during environment-table initialization and growth.",
+      "Whether selector helpers can return a value outside 1, 2, or 3 after fallback."
+    ],
+    "CONTRADICTED":[
+      "The claim that environment-table growth statically selects HeapReAlloc independent of 0x0047DD08.",
+      "The claim that mode 2 or mode 3 can be inferred solely from the table's 0x43FD8E callsite."
+    ]
+  },
+  "decision":"The apparent allocator contradiction is resolved at the dispatch boundary: 0x43FD8E does not choose a backend itself; 0x43A0D6/0x43A376 dispatch through global 0x47DD08, which is initialized from data-dependent selector output. Static evidence proves the mode boundary but cannot prove the concrete runtime mode for the environment table without a runtime trace or a complete caller-order proof."
+}

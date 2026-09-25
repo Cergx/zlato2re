@@ -1,0 +1,16 @@
+{
+  "schema": "zlato2re.native-passive-frame.v1",
+  "pid": 40976,
+  "window_hwnd": 3672958,
+  "rect": [
+    0,
+    0,
+    1042,
+    813
+  ],
+  "input": "none",
+  "focus_changed": "false",
+  "path": "evidence/native-passive-40976-latest.png",
+  "sha256": "171af89fc791ebda96e8a6f0c7aff2e9fb425af0c769ae1bcdc15517d3f63c1f",
+  "classification": "passive frame; no causal mechanic attribution"
+}

@@ -1,0 +1,18 @@
+{
+  "date": "2026-09-14",
+  "subject": "Font wrapper metric setup and HDC coupling",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "routine": {
+    "address": "0x1202FDEC",
+    "inputs": "First stack input is the 0x114-byte font wrapper; second is an IDirectDrawSurface7-compatible surface/context.",
+    "getdc": "Calls surface vtable +0x44 and receives an HDC in a local.",
+    "font_select": "Passes wrapper+0x00 to SelectObject(hdc,...); wrapper+0x00 is the HFONT returned by CreateFontA.",
+    "metrics": "Passes wrapper+0x04 to GetCharABCWidthsA using the acquired HDC and stores the returned metric table pointer in the wrapper/context result.",
+    "releasedc": "Calls surface vtable +0x68 with the same HDC before returning."
+  },
+  "creation_link": {
+    "0x1202FFD0": "Creates HFONT at 0x1203022A and stores it at the new wrapper object +0x00 at 0x12030299.",
+    "registration": "The wrapper is then routed through 0x12004384 and 0x1202FDEC; exact owner-cache assignment is still being traced."
+  },
+  "conclusion": "The font wrapper, HFONT, GetDC/ReleaseDC, and glyph-metric table form one concrete text-render preparation chain."
+}

@@ -1,0 +1,13 @@
+{
+  "entry": "0x004147C4",
+  "gate": "[object] in 1..2 selects table [arg*4+0x47D908]",
+  "transform": "record+0x2008 divided/rounded into 0x400-sized blocks",
+  "loop": "iterates block offsets, builds 0x10-byte descriptor, calls IAT [0x4431E4]",
+  "errors": [
+    "0x2733",
+    "0x2741"
+  ],
+  "special_case": "error 0x2741 with object type 1 returns without retry",
+  "interpretation": "bounded state commit/stream helper over chunked indexed data; exact IAT API and wire/file destination OPEN",
+  "timestamp_utc": "2026-09-13T11:13:21.106389+00:00"
+}

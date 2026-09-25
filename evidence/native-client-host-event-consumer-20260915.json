@@ -1,0 +1,22 @@
+{
+  "date":"2026-09-15",
+  "binary":"E:/Games/zlato22/Client.dll",
+  "host_switch_case_zero": {
+    "table_slot":"0x1212E7C0[0]",
+    "target":"0x120A26BB",
+    "mapping":"0x50 or 0x51 depending record+0x2C",
+    "branches":[
+      "record+0x2C in {0x0,0x0B,0x0D} -> 0x51",
+      "record+0x2C in {0x0A,0x0E,0xFFFFFFFF} -> 0x4B",
+      "otherwise -> 0x50"
+    ]
+  },
+  "consumer":"0x120C141C",
+  "consumer_flow":[
+    "reads global 0x12106B08+0x8C",
+    "if nonzero, passes incoming event code to 0x120C1EEC",
+    "calls 0x120C1370 with result and global service handle through 0x12110F18",
+    "returns with stdcall cleanup"
+  ],
+  "interpretation":"The host lookup result is an event/action code forwarded into the 0x12110F18 service path; 0x120C141C is not the six-button menu dispatcher itself. Case zero is now resolved as a conditional 0x50/0x51 family with a separate 0x4B branch."
+}

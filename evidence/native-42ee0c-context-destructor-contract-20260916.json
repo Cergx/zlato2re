@@ -1,0 +1,28 @@
+{
+  "artifact": "native-42ee0c-context-destructor-contract",
+  "date": "2026-09-16",
+  "source": "evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+  "source_sha256": "79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+  "validator": "evidence/native-42ee0c-context-destructor-contract-20260916-validator.py",
+  "validator_sha256": "835459c754db14261dae5f7c3be4f3fe5222f8cea05909ba8938341be30a886a",
+  "scope": "0x0042EE0C release path for global context object 0x00454A60",
+  "PROVEN": [
+    "0x0042EE0C receives the context object in ECX and one cleanup flag at stack offset +0x08; it returns RETL 0x4.",
+    "The release caller 0x0042D967 pushes flag 1 before calling 0x0042EE0C, so the destructor is requested to release the object itself after child cleanup.",
+    "The destructor first calls 0x00412054 with the object in ECX, resetting the 0x400-entry context table and metadata.",
+    "It then destroys subregions at object+0x4B408 and object+0x43008 through the repeated-element cleanup helper 0x004376DB, using element size 0x108 and count 0x80 for each region.",
+    "When the cleanup flag bit 0 is set, 0x0042EE0C passes the object pointer to 0x00402FAC.",
+    "0x00402FAC dispatches object release through allocator backend 0x00437456; the default backend passes the pointer and private heap handle 0x0047DD04 to the allocator IAT at 0x00443168, while alternate allocator modes use their own cleanup backends.",
+    "The destructor therefore closes the published context object's child regions, resets its table, and releases the object through the project's allocator backend; 0x0042D96C clears the global publication slot afterward."
+  ],
+  "INFERRED": [
+    "0x0042EE0C is the object's destructor/deallocator entry rather than merely a table reset helper.",
+    "The two 0x80-element regions are independently owned child arrays of the 0x5380C-byte context object."
+  ],
+  "OPEN": [
+    "Exact element type and destructor callback semantics used by 0x004376DB.",
+    "Which allocator mode is active in the observed runtime path."
+  ],
+  "CONTRADICTED": [],
+  "result": "42ee0c_context_destructor_releases_children_and_owner_proven"
+}

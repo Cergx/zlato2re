@@ -1,0 +1,8 @@
+{
+  "pid": 9336,
+  "hwnd": "0x0807CE",
+  "action": "guarded WM_LBUTTONDBLCLK at client (780,414), twice",
+  "frame": "evidence/native-pid9336-settings-dblclk.png",
+  "result": "main menu unchanged; no transition evidence",
+  "status": "input path still not exercised end-to-end"
+}

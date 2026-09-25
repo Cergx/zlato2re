@@ -1,0 +1,21 @@
+{
+  "binary": "E:/Games/zlato22/GoldenLand.exe",
+  "target": "0x004112D8",
+  "method": "boundary-aware llvm-objdump call parse",
+  "matches": [
+    {
+      "callsite": "0x42d670",
+      "instruction": "calll\t0x4112d8 <.text+0x102d8>"
+    }
+  ],
+  "classification": {
+    "PROVEN": [
+      "Decoded direct calls targeting 0x004112D8."
+    ],
+    "INFERRED": [],
+    "OPEN": [
+      "Receiver identity at each callsite."
+    ],
+    "CONTRADICTED": []
+  }
+}

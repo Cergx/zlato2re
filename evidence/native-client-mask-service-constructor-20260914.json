@@ -1,0 +1,13 @@
+{
+  "date": "2026-09-14",
+  "binary": "runtime/original-game/GoldenLand.exe",
+  "object": "global 0x00469D64",
+  "facts": {
+    "constructor": "0x00427890 installs vtable 0x00484A00 and initializes an allocation of 0x3D5D0 bytes.",
+    "mdsc_storage": "The constructor initializes expanded MDSC storage at object+0x8D3C with count/object+0x8D38 = 0x80, and object+0x9D44 with count/object+0x9D40 = 0x100. These are the same regions previously observed for MDSC-backed level data; object+0x8D3C is the confirmed expanded record base.",
+    "other_storage": "It also initializes object+0x334 (0x80 entries), object+0x1B54C (0x80 entries), object+0x24154 (0x40 entries), and object+0x3D56C plus string-like fields at +0x3D57C..+0x3D5BC.",
+    "accessor_slots": "The vtable methods at 0x00427F38 return object+0x8D3C + index*0x20; 0x00427F4C returns object+0x334 + computed index*4; 0x00427F1C returns object+0x9D44 + computed index*8; 0x00427EC4 returns object+0x3CD5C + index*8.",
+    "api_exposure": "GoldenLand writes global 0x00469D64 into host API +0xA4 at 0x0042C479. Client.dll and Server.dll receive that shared pointer through their Get*API input structure and store it as their service root."
+  },
+  "conclusion": "The Client mask service root is the GoldenLand MDSC/level-data service object 0x00469D64. The bridge is fully mapped: Client mask code reaches native MDSC through shared host API +0xA4, service vtable +0x20 (vtable index 8), and 0x00427F38, which returns object+0x8D3C+index*0x20. The initializer's separate +0x5C path resolves to 0x00427E1C and returns object+0x330."
+}

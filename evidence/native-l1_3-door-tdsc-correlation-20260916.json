@@ -1,0 +1,56 @@
+{
+  "date": "20260916",
+  "level": "l1_3",
+  "assets": {
+    "level_file": "G:/ws/zlato2re/build/native-stage/levels/lvl/l1_3.lvl",
+    "level_sha256": "21197ef0a4c90153e24af75c97e31bea0bd814532ce59485d894bd2f37f01417"
+  },
+  "correlation": {
+    "door_records": 5,
+    "tdsc_records": 23,
+    "door_open_close_identifiers": 10,
+    "matching_tdsc_identifiers": 10,
+    "match_rule": "exact byte-string occurrence in the decoded TDSC record payload"
+  },
+  "matches": [
+    {"tdsc_index": 12, "identifier": "L1_3_T13_to_close_sklad", "prefix_hex": "050000000d000000b80b000085030000"},
+    {"tdsc_index": 13, "identifier": "L1_3_T14_to_close_kelya3", "prefix_hex": "050000000e000000840a00008e020000"},
+    {"tdsc_index": 14, "identifier": "L1_3_T15_to_open_kelya3", "prefix_hex": "050000000f0000009d0a000089020000"},
+    {"tdsc_index": 15, "identifier": "L1_3_T15_to_open_kelya2", "prefix_hex": "050000000f0000003a090000c2010000"},
+    {"tdsc_index": 16, "identifier": "L1_3_T15_to_open_kelya1", "prefix_hex": "050000000f000000d4070000fa000000"},
+    {"tdsc_index": 17, "identifier": "L1_3_T14_to_close_kelya1", "prefix_hex": "050000000e000000be07000000010000"},
+    {"tdsc_index": 18, "identifier": "L1_3_T14_to_close_kelya2", "prefix_hex": "050000000e00000022090000c6010000"},
+    {"tdsc_index": 19, "identifier": "L1_3_T15_to_open_mainkelya", "prefix_hex": "050000000f000000c10c0000a8020000"},
+    {"tdsc_index": 20, "identifier": "L1_3_T14_to_close_mainkelya", "prefix_hex": "050000000e000000aa0c0000ae020000"},
+    {"tdsc_index": 22, "identifier": "L1_3_T16_to_open_sklad", "prefix_hex": "0500000010000000e20b0000a0030000"}
+  ],
+  "decoded_prefix_fields": {
+    "field_order": ["u32_0", "u32_1", "i32_2", "i32_3"],
+    "values": {
+      "L1_3_T13_to_close_sklad": [5, 13, 3000, 901],
+      "L1_3_T14_to_close_kelya3": [5, 14, 2692, 654],
+      "L1_3_T15_to_open_kelya3": [5, 15, 2717, 649],
+      "L1_3_T15_to_open_kelya2": [5, 15, 2362, 450],
+      "L1_3_T15_to_open_kelya1": [5, 15, 2004, 250],
+      "L1_3_T14_to_close_kelya1": [5, 14, 1982, 256],
+      "L1_3_T14_to_close_kelya2": [5, 14, 2338, 454],
+      "L1_3_T15_to_open_mainkelya": [5, 15, 3265, 680],
+      "L1_3_T14_to_close_mainkelya": [5, 14, 3242, 686],
+      "L1_3_T16_to_open_sklad": [5, 16, 3042, 928]
+    }
+  },
+  "facts": [
+    "Every BLK_DOOR open/close identifier in l1_3 has an exact matching BLK_TDSC record payload.",
+    "The matching TDSC records all have a 16-byte positional prefix followed by the identifier string under the established TDSC grammar.",
+    "This confirms the door record references an existing trigger-record namespace in the same level asset; it does not yet prove how Client EF_DOOR descriptor fields consume the trigger records."
+  ],
+  "facts_extended": [
+    "For these ten trigger records, prefix field 0 is 5 and field 1 is the trigger number encoded in the identifier (T13-T16); fields 2 and 3 decode to signed coordinate-like values.",
+    "The open/close pairs for each door have nearby but distinct field-2/field-3 values, providing concrete trigger geometry candidates for later native runtime correlation."
+  ],
+  "limits": [
+    "The four prefix DWORDs are recorded as raw bytes; no semantic labels are assigned.",
+    "No runtime EF_DOOR dispatcher hit or descriptor pointer was captured."
+  ],
+  "status": "static cross-block correlation verified; native runtime mapping pending"
+}

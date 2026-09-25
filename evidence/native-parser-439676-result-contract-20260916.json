@@ -1,0 +1,31 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded caller-side result and cursor contract after 0x0043971D",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:70967-71027",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:71065-71201",
+    "evidence/native-parser-readfile-iat-primary-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "After 0x0043971D returns at 0x439691, caller 0x00439676 stores EAX in descriptor+0x04 at 0x439694.",
+      "Return values 0 and -1 enter the failure path at 0x439707; that path sets descriptor flags to 0x10 or 0x20-derived error state, clears descriptor+0x04, and returns -1 at 0x439718.",
+      "For a positive helper result, caller 0x00439676 decrements EAX at 0x4396FB, stores the decremented value in descriptor+0x04 at 0x4396FC, reads one byte from descriptor[0] at 0x4396FF, increments descriptor[0] at 0x439702, and returns that byte.",
+      "Therefore, on the successful byte-consumption path, descriptor+0x04 equals helper_return minus one after the caller consumes the current cursor byte; it is not merely an untouched helper return value.",
+      "The helper epilogue returns produced-byte delta at 0x4398F5 for binary mode and translated output delta after the post-0x4397F5 CR/LF/0x1A transformation path; failure returns -1 at 0x43990B."
+    ],
+    "INFERRED":[
+      "descriptor+0x04 behaves as a post-consumption remaining/output count for this caller, with the exact unit following the helper mode (binary produced bytes versus translated output bytes).",
+      "The byte returned by 0x00439676 is sourced from the base/cursor pair descriptor+0x08 and descriptor[0]."
+    ],
+    "OPEN":[
+      "Whether other callers interpret descriptor+0x04 as remaining bytes, output length, or another mode-specific scalar.",
+      "Whether helper-produced count and caller-consumed byte always share units in all text cases."
+    ],
+    "CONTRADICTED":[
+      "The claim that descriptor+0x04 has no proven relation to the caller's consumed byte.",
+      "The claim that the caller returns the raw helper count without decrementing it."
+    ]
+  },
+  "decision":"For caller 0x00439676, model descriptor+0x04 conservatively as helper_return minus one after one cursor-byte consumption; describe it as a post-consumption remaining/output scalar, not a universal capacity field."
+}

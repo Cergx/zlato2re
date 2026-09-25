@@ -1,0 +1,31 @@
+{
+  "artifact":"native-server-owner-plus20-bitmap-consumer-contract",
+  "date":"2026-09-16",
+  "source":"evidence/native-server-full-disassembly-20260916.txt",
+  "source_sha256":"407dcf3bbb495d0df70c22fdfe4303e26f4c6f84b2cbb681166d71f1515e4669",
+  "validator":"evidence/native-server-owner-plus20-bitmap-consumer-contract-20260916-validator.py",
+  "validator_sha256":"0a8fae83437591473aa4f6a6e2893335ec9bd21d8519fa8d012f66a4a848f6ca",
+  "contract":{
+    "PROVEN":[
+      "Consumers 0x1404E3A4 and 0x1404EC2C both load owner+0x1C at 0x1404E3E3/0x1404EC5F and 0x1404EC62/0x1404EC65 respectively.",
+      "Both compute bitmap byte length as (count+7)>>3 at 0x1404E3E9..0x1404E3EC and 0x1404EC65..0x1404EC68.",
+      "Both load owner+0x20 at 0x1404E3F6 and 0x1404EC72, then read bitmap[byte_index] with byte_index initialized to zero.",
+      "Both skip a byte when it equals 0xFF and increment byte_index, proving 0xFF means all eight slots occupied for that byte.",
+      "For a non-FF byte, both derive candidate index byte_index*8 and repeatedly test bit 0, increment the candidate, and shift the byte right while the low bit is one; the resulting candidate is the first zero bit in that byte.",
+      "When the candidate reaches the current owner+0x2C-backed limit, both call resize helper 0x1404F2F8 through owner+0x14 with candidate+1 (0x1404E4E8..0x1404E4F7 in the first path)."
+    ],
+    "INFERRED":[
+      "owner+0x20 is an occupancy bitmap and these paths implement first-free-slot search.",
+      "The returned/forwarded candidate is a logical slot or ID, not a raw byte offset."
+    ],
+    "OPEN":[
+      "The path that sets or clears the selected occupancy bit is not established in this slice.",
+      "The higher-level semantic identity of each slot remains open."
+    ],
+    "CONTRADICTED":[
+      "owner+0x20 is a generic byte array with no occupancy interpretation.",
+      "The consumer selects the first set bit rather than the first zero bit."
+    ]
+  },
+  "result":{"status":"bitmap_first_free_slot_contract_proven","consumers":["0x1404E3A4","0x1404EC2C"],"count_field":"owner+0x1C","bitmap_field":"owner+0x20","byte_length":"(count+7)>>3","full_byte":"0xFF","selection":"first_zero_bit"}
+}

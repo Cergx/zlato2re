@@ -1,0 +1,29 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded runtime precondition check for 0x46C3A4 origin probe",
+  "provenance":["evidence/native-parser-environment-global-origin-blocker-20260916.json"],
+  "runtime_check":{
+    "command":"powershell -NoProfile -Command 'Get-Process -Name GoldenLand,GoldenLand2 -ErrorAction SilentlyContinue | Select-Object Id,ProcessName,Path | Format-List'",
+    "result":"no output; exit code 1",
+    "scope":"current workstation; no external executable launched"
+  },
+  "classification":{
+    "PROVEN":[
+      "No process named GoldenLand or GoldenLand2 was present during the probe.",
+      "A runtime read of the initial nonzero 0x46C3A4 value and its writer cannot be performed without a live native target process.",
+      "The previously established static corpus has one writer at 0x43FD43 but no initial external/API assignment."
+    ],
+    "INFERRED":[
+      "The next information-gain step is a user-launched native process with a read-only debugger probe at the known dispatcher initialization path."
+    ],
+    "OPEN":[
+      "Initial 0x46C3A4 value and runtime writer.",
+      "Whether a constructor, imported API, or external module populates the pointer array."
+    ],
+    "CONTRADICTED":[
+      "The current host has a live GoldenLand target available for runtime probing.",
+      "Launching the external executable from this session is safe without confirmed output/config containment."
+    ]
+  },
+  "decision":"Reproducible runtime blocker: target GoldenLand process is absent, so origin probing is not executable in this slice; no external executable was launched."
+}

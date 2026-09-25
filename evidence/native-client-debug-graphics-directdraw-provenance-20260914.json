@@ -1,0 +1,38 @@
+{
+  "date": "2026-09-14",
+  "subject": "Selected debug surface provenance and vtable mapping",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "provenance": {
+    "primary_surface": "0x12024309..0x120243B9 calls IDirectDraw7 receiver +0x18 CreateSurface with out-pointer &manager+0x4430.",
+    "attached_surface": "The returned +0x4430 surface calls vtable +0x30 GetAttachedSurface with caps 0x2004 and out-pointer &manager+0x442C.",
+    "secondary_surface": "The later 0x12024558 setup path creates the surface stored at manager+0x4434.",
+    "alias_forms": [
+      "0x120242DB: lea manager+0x4430",
+      "0x12024391: lea manager+0x442C",
+      "0x1202454F: lea manager+0x4434",
+      "0x12024E0A/0x12024ECE/0x12024F43: repeated setup-path aliases"
+    ]
+  },
+  "vtable": {
+    "interface": "IDirectDrawSurface7-compatible",
+    "slot_0x30": "GetAttachedSurface",
+    "slot_0x44": "GetDC",
+    "slot_0x68": "ReleaseDC",
+    "slot_0x6C": "Restore",
+    "slot_0x14": "Blt",
+    "slot_0x60": "IsLost",
+    "slot_0x64": "Lock",
+    "slot_0x80": "Unlock"
+  },
+  "debug_connection": {
+    "0x1203509C": "Selects manager+0x442C or manager+0x4434.",
+    "slot_0x44": "Under the IDirectDrawSurface7-compatible ABI, this is GetDC; the selected surface writes an HDC into the caller local.",
+    "text_use": "0x120A1B50 passes that HDC as the text helper 0x12030584 context argument while taking coordinates from separate arguments/fields.",
+    "slot_0x68": "Under the same ABI, this is ReleaseDC and consumes the same HDC after text rendering."
+  },
+  "certainty": {
+    "static_slot_identity": "Corroborated by bounded GetDC/ReleaseDC dataflow on the same surface fields and the DirectDraw surface ABI.",
+    "runtime_vtable_addresses": "Separate runtime evidence; not inferred from static slot mapping."
+  },
+  "status": "population and ABI slot identity resolved statically; runtime object addresses remain separately evidenced"
+}

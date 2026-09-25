@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "checks": {
+    "source_instruction": true,
+    "byte_span": true,
+    "real_instruction": true,
+    "full_disassembly": true,
+    "negative_artifact": true,
+    "negative_provenance": true,
+    "contract_provenance": true
+  },
+  "contract": "evidence/native-server-helper-1404dd6c-type4-contract-20260916.json",
+  "negative_search": "evidence/native-server-helper-1404dd6c-indexed-write-consumer-search-20260916.json"
+}

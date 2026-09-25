@@ -1,0 +1,129 @@
+{
+  "date": "20260916",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "probe": {
+    "script": "G:/ws/zlato2re/tools/_native_door_registration_probe.py",
+    "mode": "--geometry --no-drive",
+    "pid": 12408,
+    "window": "0x1c0bb4",
+    "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+    "targets": ["0x120391F0", "0x12039244"],
+    "arm_status": "both targets read 0x57 and were verified armed as INT3; cleanup completed by probe"
+  },
+  "runtime_identity": {
+    "status": "address-assumed",
+    "reason": "The probe used absolute target VAs 0x120391F0 and 0x12039244 and verified their initial byte as 0x57, but did not capture loaded module enumeration/base or process image identity before arming.",
+    "static_file": "E:/Games/zlato22/Client.dll",
+    "static_client_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "loaded_base": "not captured in this run"
+  },
+  "hit_summary": {
+    "geometry_entry_hits": 3171,
+    "activation_entry_hits": 3014,
+    "thread": 27476,
+    "context_failures": 0,
+    "geometry_caller_return": "0x120C91C5",
+    "activation_caller_return": "0x1202E344"
+  },
+  "caller_sites": [
+    {
+      "return_address": "0x120C91C5",
+      "callsite": "Client.dll 0x120C91C2",
+      "instruction": "call *0x0C(%eax)",
+      "receiver": "EBX copied to ECX immediately before call",
+      "postcondition": "0x120C91C5 tests EAX and records the object only when geometry returns nonzero"
+    },
+    {
+      "return_address": "0x1202E344",
+      "callsite": "Client.dll 0x1202E341",
+      "instruction": "call *0x10(%eax)",
+      "receiver": "ECX loaded from [ESI-0x04] immediately before call",
+      "postcondition": "0x1202E344 tests EAX and continues the activation loop only on success"
+    }
+  ],
+  "caller_semantics": {
+    "geometry_loop": "Client.dll 0x120C90F0..0x120C91C7 iterates candidate indices, checks a bit in the per-object bitset, resolves [context+0x3D8 + 4*index], pushes the caller rectangle pointer, invokes vtable slot +0x0C, and on EAX!=0 appends the object to 0x1211A930 while incrementing 0x1211AB30 up to 0x1211AB34.",
+    "activation_loop": "Client.dll 0x1202E308..0x1202E36A zeroes EBX before iterating an object range, pushes two caller values, invokes vtable slot +0x10 on each object, tests EAX, and stores the successful object in EBX only while EBX is still zero (therefore retaining the first success).",
+    "vtable_mapping": {
+      "+0x04": "0x12038D94 initializer (static evidence)",
+      "+0x0C": "0x120391F0 geometry overlap method (runtime-correlated through captured indirect call)",
+      "+0x10": "0x12039244 activation method (runtime-correlated through captured indirect call)"
+    },
+    "argument_sources": {
+      "geometry": "At 0x120C8F96, EDX = object_context + 0x3F8 via LEA (address-of embedded tuple), not a dereference; 0x120C8F9C stores that address at [EBP-0x10]. At 0x120C91BD, the local is pushed once, so the callee receives a pointer to the four-word bounds tuple. Subsequent ESP words are caller-frame leftovers, not geometry arguments.",
+      "activation": "At 0x1202E334 and 0x1202E338, the caller pushes [ESP+0x14] twice. Due to the first push, the effective original caller locations are [ESP+0x14] and [ESP+0x10] respectively; these are the two callee arguments (x/y only as a calling-convention hypothesis, not independently typed here). The remaining captured stack words are frame leftovers."
+    }
+  },
+  "bounds_tuple_producer": {
+    "function": "Client.dll 0x120371D4..0x12037362",
+    "fact": "The geometry argument is a pointer to four scalar words beginning at the +0x3F8 slot; +0x3F8 itself is the first tuple word, not a pointer. The producer reads the selected map-record entry through object+0x2B4, derives object+0x294/+0x298/+0x29C/+0x2A0 and spatial fields +0x3D4/+0x3D8/+0x3DC/+0x3E0, then writes tuple words at object+0x3F8 (0x12037290), +0x3FC (0x1203730F/0x12037338), and +0x400 (0x12037326); a separate update path writes +0x404 at 0x12037A81.",
+    "arithmetic": "At 0x1203726C..0x12037290, tuple word +0x3F8 = object+0x1C - WORD(selected_map_record+0x12) + object+0x298. At 0x12037306..0x12037326, tuple word +0x400 is computed from object+0x18, selected map-record WORD +0x04, and object+0x2A0.",
+    "consumer_semantics": "Client.dll 0x120391F0..0x12039241 compares arg+0 against (object+0x188)+0xB4+[object+0x184+0x108], arg+0x8 against [object+0x184+0x108], arg+0x4 against (object+0x188)+0xB8+[object+0x184+0x10C], and arg+0xC against [object+0x184+0x10C]. These are opposing X/Y edge checks; conventional left/top/right/bottom naming is not proven.",
+    "boundary": "The tuple layout, producer arithmetic, and consumer inequalities are established; the upstream semantic name of the selected map record remains unresolved."
+  },
+  "selected_map_record_source": {
+    "function": "Client.dll 0x12037B5C..0x12037BD6 (full selection/update function), 0x1203766C..0x12037766, and 0x12037A45..0x12037A8A",
+    "fact": "The selected record pointer at object+0x2B4 is loaded from [object+0xA5C + object+0x24*4 + 0x190] at 0x12037A59..0x12037A66. Its record fields drive the +0x294/+0x298/+0x29C/+0x2A0 and bounds calculations.",
+    "selection": "At 0x12037B5C..0x12037B77, the function asks the global provider/context at 0x121112F0 through vtable slot +0x0C, passing an output local; the returned pointer is stored in object+0xA5C. If object+0x08 is not -1, vtable slot +0x18 is called with that ID before object+0x08 is replaced by the incoming argument.",
+    "provider_abi": {
+      "+0x0C": "ECX is the provider/context object; stack arguments are 0 and an output pointer (&local at [ESP+0x08] before pushes). The call returns a pointer in EAX, stored as object+0xA5C. The same slot is used at 0x120378BB..0x120378BE with arguments (0, &object+0x08) and return stored in object+0xA5C. Because both callsites use callee stack cleanup and no caller-side add esp, the observed ABI is a thiscall-like method with two stack arguments and return cleanup (likely ret 8), but exact out-parameter semantics remain unproven.",
+      "+0x18": "ECX is the same provider/context object; one stack argument is the prior object+0x08 ID. The call at 0x12037B94 is followed without caller stack cleanup, and the cleanup/destructor-like path at 0x12037D21 uses the same slot with object+0x08, establishing an ID-consuming provider operation. Return value is not consumed; exact operation name remains unresolved.",
+      "static_limit": "The global address 0x121112F0 maps to .data RVA 0x1112F0 and raw file offset 0x1112F0. The inspected bytes begin with ASCII data: \"campaign.scr\\\\0...location:...campaign:...engineres\\\\interface\\\\create_game_menu\\\\background\\\\0scripts\\\\ui\\\\create_game_menu.scr\"; this is not a decodable vtable. No static vptr or provider implementation body is claimed from those bytes; runtime object memory or validated module-base capture is required."
+    },
+    "asset_correlation": "No asset/block identity is claimed. The only established relation is provider-mediated selection: global object 0x121112F0 -> context +0x98 -> vtable slot +0x0C returns the record pointer stored at object+0xA5C; later indexing uses that returned record as a table base.",
+    "boundary": "This establishes provider-mediated record selection, bounded +0x0C/+0x18 call ABIs, and the selected-record table/index arithmetic; the provider's record type and higher-level asset/block identity remain unresolved."
+  },
+  "activation_wrapper_xref": {
+    "search": "Bounded llvm-objdump search of the generated Client.full.dis found only the definition at 0x1202E308 and no decoded direct call or embedded little-endian pointer reference to that wrapper.",
+    "conclusion": "The activation wrapper caller remains unresolved statically; the proven 0x1202E341 site is the indirect vtable call into method 0x12039244, not a wrapper caller."
+  },
+  "camera_helper": {
+    "function": "Client.dll 0x1202ECE4..0x1202ED2A",
+    "fact": "The helper subtracts half-extents object+0x95C4/+0x95C8 from two input values, stores centered coordinates at object+0x9590/+0x9594, then calls 0x1202D444 and 0x1202EC58.",
+    "relation": "It is adjacent to the activation caller's coordinate machinery but no direct write from this helper to the bounds tuple was proven."
+  },
+  "verification": {
+    "disassembly_source": "E:/Games/zlato22/Client.dll via llvm-objdump",
+    "ranges": [
+      "0x120C8F96..0x120C8F9C",
+      "0x120C91BD",
+      "0x120C90F0..0x120C91C7",
+      "0x1203766C..0x12037766",
+      "0x120378BB..0x120378BE",
+      "0x12037A45..0x12037A8A",
+      "0x12037A81",
+      "0x12037B5C..0x12037BD6",
+      "0x12037D14..0x12037D24",
+      "0x1202ECE4..0x1202ED2A",
+      "vtable 0x12125D08 entries +0x04, +0x0C, +0x10"
+    ],
+    "runtime_correlation": "Under address-assumed static VA mapping, return addresses 0x120C91C5 and 0x1202E344 were captured by the paired entry probe and match the static callsites 0x120C91C2 and 0x1202E341; this is not module-validated because loaded base was not captured."
+  },
+  "object_samples": [
+    {
+      "object": "0x12E48208",
+      "vptr": "0x12125D08",
+      "fields": {"+0x184": "0x03BEE534", "+0x188": "0x122E9DF4", "+0x18C": "0x14", "+0x190": "0x13", "+0x1A4": "0x122E9DF4", "+0x1A8": "0x122E9EBC"},
+      "geometry_stack_args": ["0x2FA9700", "0x0", "0x12023400"],
+      "activation_stack_args": ["0xFFFFFFFF", "0x3CC", "0x3E3D888", "0x40C54C8"]
+    },
+    {
+      "object": "0x12E48600",
+      "vptr": "0x12125D08",
+      "fields": {"+0x184": "0x03BEE75C", "+0x188": "0x122E9F84", "+0x18C": "0xC", "+0x190": "0x16", "+0x1A4": "0x122E9D2C", "+0x1A8": "0x122E9F84"},
+      "geometry_stack_args": ["0x2FA9700", "0x0", "0x12023400"],
+      "activation_stack_args": ["0xC01", "0x3CC", "0x3E3D888", "0x40C54C8"]
+    }
+  ],
+  "findings": [
+    "Both methods execute repeatedly on the same kind-20 vptr 0x12125D08 during the captured native state.",
+    "The geometry method caller return is 0x120C91C5; the activation method caller return is 0x1202E344. This crosses the indirect/vtable boundary and identifies live callers for the two methods. This does not conflict with the earlier bounded direct-call search: no direct immediate call target 0x120391F0 was found, while the caller uses indirect call *0x0C(%eax) through the kind-20 vtable.",
+    "Object 0x12E48600 has +0x1A8 equal to +0x188, while object 0x12E48208 has distinct +0x1A8 and +0x188 values; runtime data therefore confirms that +0x1A8 cannot be universally equated with +0x188.",
+    "The probe records entry context and caller arguments, not post-return EAX; return-value classification remains pending."
+  ],
+  "limits": [
+    "Attach-only capture did not inject input or prove a user click caused the hits.",
+    "The probe output contains repeated entry samples; this evidence deliberately records representative object states rather than treating frequency as gameplay semantics."
+  ],
+  "status": "live paired geometry/activation entry trace captured and cleanup completed"
+}

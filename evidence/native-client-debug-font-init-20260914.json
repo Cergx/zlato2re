@@ -1,0 +1,32 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "script_record": {
+    "source": "build/native-stage/scripts/fonts.scr",
+    "record": "name=debug_info",
+    "fields": {
+      "file_name": "arial.ttf",
+      "type_face": "Arial",
+      "weight": 300,
+      "size": 8
+    }
+  },
+  "font_init": {
+    "entry": "0x12030BBC",
+    "caller": "0x1203111B",
+    "caller_argument": "local descriptor at EBP-0xD74",
+    "lookup_precheck": "0x1202FFD0 computes ECX=owner+0x04 and argument+0x04, then calls 0x1201A548. A non-null result causes early return.",
+    "font_path_format": "0x12030040 uses descriptor+0x10C as %s in engineres\\fonts\\ttf\\%s; this is the file_name path and for debug_info resolves to arial.ttf.",
+    "font_service": "global 0x12110F38; vtable +0x14 opens/loads the formatted resource, +0x08 obtains the font input, +0x04 creates the metrics/config object, +0x20 registers the result.",
+    "gdi": "CreateFontA IAT call at 0x1203022A; the call sequence consumes the descriptor-derived font/config values, including the computed height and face/config pointer; returned HFONT is stored at wrapper+0x00.",
+    "wrapper": "0x114-byte wrapper allocated at 0x12030246; wrapper+0x04 receives the font service object, wrapper+0x08 receives the font height/metric, wrapper+0x0C..0x10B receives copied descriptor data.",
+    "consumer": "0x1202FDEC receives the wrapper and selects wrapper+0x00 into the context+0x4434 surface DC before GetCharABCWidthsA."
+  },
+  "parsed_field_boundary": "The source record values are confirmed. file_name is directly tied to the path-format load. The exact native offsets for type_face, weight, and size inside the descriptor/config object are not claimed here beyond their consumption by the CreateFontA preparation sequence.",
+  "resource_literals": {
+    "0x12125100": "engineres\\fonts\\ttf\\%s",
+    "0x12125158": "scripts\\fonts.scr",
+    "0x12125138": "gl_fnt"
+  },
+  "identity_boundary": "The shared-registry proof is recorded separately; runtime GetDC/TextOutA/ReleaseDC execution remains unobserved."
+}

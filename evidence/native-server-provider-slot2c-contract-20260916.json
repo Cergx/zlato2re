@@ -1,0 +1,32 @@
+{
+  "scope": "resolve Server provider vtable slot +0x2C",
+  "provenance": {
+    "module": "E:\\Games\\zlato22\\Server.dll",
+    "module_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+    "image_base": "0x14000000",
+    "vtable_va": "0x14092EA0",
+    "vtable_entry_va": "0x14092ECC",
+    "vtable_entry_rva": "0x92ECC",
+    "raw_section": ".data1",
+    "raw_file_offset": "0x86ECC",
+    "raw_bytes": "d8340314",
+    "dword_le": "0x140334D8",
+    "full_disassembly": "evidence/native-server-full-disassembly-20260916.txt",
+    "full_disassembly_sha256": "407dcf3bbb495d0df70c22fdfe4303e26f4c6f84b2cbb681166d71f1515e4669"
+  },
+  "PROVEN": [
+    "Provider constructor 0x1405CD78 installs vtable 0x14092EA0.",
+    "Vtable entry 0x14092EA0 + 0x2C is stored as little-endian DWORD 0x140334D8 (raw bytes d8 34 03 14 at Server.dll raw offset 0x86ECC).",
+    "The resolved target 0x140334D8 is a function entry in the existing full Server.dll disassembly.",
+    "Therefore provider slot +0x2C resolves statically to Server.dll implementation 0x140334D8; runtime execution is not required to identify this target."
+  ],
+  "INFERRED": [
+    "The slot likely serves the provider callsites that load [0x14088DFC] and call [vtable+0x2C]; argument semantics still require bounded target disassembly and/or runtime registers."
+  ],
+  "OPEN": [
+    "Semantic contract and arguments of implementation 0x140334D8.",
+    "Runtime value of provider object global 0x14088DFC."
+  ],
+  "CONTRADICTED": [],
+  "result": "slot_2c_target_resolved_static"
+}

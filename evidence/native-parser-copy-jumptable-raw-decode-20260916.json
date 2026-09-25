@@ -1,0 +1,63 @@
+{
+  "date": "2026-09-16",
+  "step": "raw relocation-independent copy jump-table decode",
+  "provenance": [
+    "evidence/native-level-parser-object-init-40f1a8-address-map-dump-20260916.txt:13822-13835 (raw bytes 0x00436FA4-0x00437064)",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67262-67280 (0x00436FC4-0x00437007 unrolled dword-copy variants)",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67281-67321"
+  ],
+  "method": "Parsed the hexdump bytes by displayed virtual address, decoded four-byte little-endian words, and for the 0x00436FC0 dispatch accounted for the preceding negl ecx by reading entries backward from the base; each target was checked against code labels or instruction-start bytes in the same raw/disassembly evidence.",
+  "decoded_tables": {
+    "0x00437010": {
+      "raw_words": ["0x00437020", "0x00437028", "0x00437038", "0x0043704C"],
+      "target_labels": ["0x00437020", "0x00437028", "0x00437038", "0x0043704C"],
+      "index_mapping": {
+        "0": "0x00437020",
+        "1": "0x00437028",
+        "2": "0x00437038",
+        "3": "0x0043704C"
+      }
+    },
+    "0x00436F18": {
+      "raw_words": ["0x90004370", "0x00436F28", "0x00436F48", "0x00436F70"],
+      "target_labels": [null, "0x00436F28", "0x00436F48", "0x00436F70"],
+      "status": "not a clean four-entry table at this address in the supplied dump; first word is non-code and the region overlaps decoded instructions"
+    },
+    "0x00436FC0": {
+      "read_addresses_backward_q0_q7": ["0x00436FC0", "0x00436FBC", "0x00436FB8", "0x00436FB4", "0x00436FB0", "0x00436FAC", "0x00436FA8", "0x00436FA4"],
+      "raw_words_backward_n0_n7": ["0x00437007", "0x00436FF4", "0x00436FEC", "0x00436FE4", "0x00436FDC", "0x00436FD4", "0x00436FCC", "0x00436FC4"],
+      "target_labels": ["0x00437007", "0x00436FF4", "0x00436FEC", "0x00436FE4", "0x00436FDC", "0x00436FD4", "0x00436FCC", "0x00436FC4"],
+      "index_mapping": {
+        "n=0": "0x00437007",
+        "n=1": "0x00436FF4",
+        "n=2": "0x00436FEC",
+        "n=3": "0x00436FE4",
+        "n=4": "0x00436FDC",
+        "n=5": "0x00436FD4",
+        "n=6": "0x00436FCC",
+        "n=7": "0x00436FC4"
+      }
+    }
+  },
+  "classification": {
+    "PROVEN": [
+      "The raw little-endian words at 0x00437010 decode exactly to four in-range code targets: 0x00437020, 0x00437028, 0x00437038, and 0x0043704C.",
+      "The four 0x00437010 targets have corresponding visible code labels and byte-tail/register-restore stubs in disassembly lines 67293-67321.",
+      "The 0x00437010 targets implement visible remainder copies: 0x00437020 copies zero tail bytes, 0x00437028 copies byte +3, 0x00437038 copies bytes +3 and +2, and 0x0043704C copies bytes +3, +2, and +1, before restoring the original destination and returning.",
+      "After negl ecx, the 0x00436FC0 dispatch reads base-4q at q=0..7: 0x00436FC0, 0x00436FBC, 0x00436FB8, 0x00436FB4, 0x00436FB0, 0x00436FAC, 0x00436FA8, and 0x00436FA4; these decode respectively to 0x00437007, 0x00436FF4, 0x00436FEC, 0x00436FE4, 0x00436FDC, 0x00436FD4, 0x00436FCC, and 0x00436FC4. Each target is supported by a code label or instruction-start bytes in the raw dump.",
+      "The eight 0x00436FC0 targets are visible unrolled dword-copy variants with counts q=0..7 respectively: 0x00437007→0, 0x00436FF4→1, 0x00436FEC→2, 0x00436FE4→3, 0x00436FDC→4, 0x00436FD4→5, 0x00436FCC→6, and 0x00436FC4→7; each variant proceeds to the 0x00437010 tail dispatch.",
+      "The supplied raw dump does not support treating 0x00436F18 as a clean four-entry table beginning exactly at that address."
+    ],
+    "INFERRED": [
+      "The 0x00437010 table is the return/tail dispatch table used by the indirect jumps shown at 0x00436EE7, 0x00436F14, 0x00436F3E, 0x00436F68, 0x00436F9A, and 0x00437007, subject to the caller-controlled index ranges."
+    ],
+    "OPEN": [
+      "The true base/layout and entry count for the apparent table referenced as 0x00436F18 remains unresolved because the supplied region interleaves instruction bytes and table-like words.",
+      "The caller/index relation that selects each 0x00437010 remainder variant remains open."
+    ],
+    "CONTRADICTED": [
+      "The claim that pseudo-instruction rendering alone establishes complete mappings for 0x00436F18."
+    ]
+  },
+  "decision": "Promote the 0x00437010 four-entry mapping and the eight-entry backward 0x00436FC0 mapping. Record a bounded negative result for clean decoding of 0x00436F18 rather than infer targets from interleaved pseudo-instruction output."
+}

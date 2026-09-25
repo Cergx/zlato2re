@@ -1,0 +1,29 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded reconciliation of 0x43EE35 callers with 0x46C3D8 producer",
+  "provenance":["evidence/native-parser-dispatcher-full-disassembly-20260916.txt:75457-75463","evidence/native-parser-dispatcher-full-disassembly-20260916.txt:75496-75566","evidence/native-parser-dispatcher-full-disassembly-20260916.txt:79097-79103"],
+  "classification":{
+    "PROVEN":[
+      "0x43EE35 is a once-only initializer guarded by 0x47EE4C; on first call it invokes 0x43EA71 with selector -3 and sets 0x47EE4C=1.",
+      "The caller at 0x43C7AC invokes 0x43EE35 only when 0x47EE4C is zero, then continues using source/global 0x47EE44; this path does not reference 0x46C3A4 or 0x46C3D8 at the callsite.",
+      "The caller at 0x43C808 also invokes 0x43EE35 only when 0x47EE4C is zero, then 0x43C7FB reads 0x46C3D8 and builds 0x46C39C from it.",
+      "0x43EE35 itself contains no write to 0x46C3A4 or 0x46C3D8 in the recovered range; it only initializes the selector/codepage-related guard path.",
+      "The 0x46C3D8→0x43C7FB→0x46C39C table producer therefore is not an origin path for 0x46C3A4; 0x43EE35 is a shared prerequisite, not the missing pointer-array initializer."
+    ],
+    "INFERRED":[
+      "0x43EE35 initializes locale/codepage state needed by multiple parser paths, while 0x47EE44 and 0x46C3D8 belong to separate source/configuration flows.",
+      "The 0x43C7AC path likely parses a command/configuration source represented by 0x47EE44."
+    ],
+    "OPEN":[
+      "Origin of 0x46C3D8 and 0x46C3A4 remains unresolved.",
+      "High-level identity of 0x47EE44 and its relation to the 0x46C3D8 source.",
+      "Whether 0x43C7AC and 0x43C808 are two callers of a shared source setup or separate initialization modes."
+    ],
+    "CONTRADICTED":[
+      "0x43EE35 populates 0x46C3A4.",
+      "0x43EE35 is the wide environment acquisition routine.",
+      "The 0x46C3A4 origin blocker is resolved by the 0x46C3D8 producer."
+    ]
+  },
+  "decision":"The proposed 0x43EE35 origin path is disproven: it is a once-only selector/codepage initializer shared by callers, with no 0x46C3A4/0x46C3D8 write. The 0x46C3A4 origin blocker remains valid and is not reducible to the separate 0x46C3D8→0x46C39C producer."
+}

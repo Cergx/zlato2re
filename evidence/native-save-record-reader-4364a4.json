@@ -1,0 +1,15 @@
+{
+  "entry": "0x004364A4",
+  "range": "0x004364A4..0x00436587",
+  "abi": "cdecl(dest, size=0x68, nmemb=1, stream_state)",
+  "game_load_call": "0x0041D58B passes (local_record, 0x68, 1, stream)",
+  "behavior": [
+    "total requested bytes = size * nmemb",
+    "if buffered bytes available, copies through 0x00438750",
+    "otherwise refills through 0x0043971D or single-byte 0x00439644",
+    "returns nmemb ([ebp+0x10]), therefore 1 on complete success",
+    "sets stream flags +0x10 on EOF/short read and +0x20 on failure"
+  ],
+  "interpretation": "generic buffered stream reader; game_load reads one 0x68-byte save record",
+  "runtime_status": "static only"
+}

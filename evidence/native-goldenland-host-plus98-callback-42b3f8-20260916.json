@@ -1,0 +1,28 @@
+{
+  "artifact":"native-goldenland-host-plus98-callback-42b3f8",
+  "date":"2026-09-16",
+  "source":"evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+  "source_sha256":"79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+  "validator":"evidence/native-goldenland-host-plus98-callback-42b3f8-20260916-validator.py",
+  "validator_sha256":"095c5124162c3c424b1b33e40918a60b86932bae4b8b835f9b8a285fc319eb54",
+  "target":"0x0042B3F8",
+  "range":"0x0042B3F8-0x0042B492",
+  "receiver":"0x0046C1E8",
+  "PROVEN":[
+    "The target has no stack arguments at entry: it saves ECX, derives nested receiver ECX=object+0x08 at 0x0042B403..0x0042B406, and returns with plain RET at 0x0042B492.",
+    "At 0x0042B408 it calls 0x004033F4 with ECX=object+0x08 and one pushed pointer to a local array; returned EAX is treated as a count.",
+    "If the count is positive, the target marks entries enumerated into the local array by writing 1 to each entry offset +0x548. For count >= 6 it processes groups of five, then processes the remainder.",
+    "At 0x0042B47F..0x0042B488 it calls 0x004032A8 with ECX=object+0x08 and three stack arguments (0, local-array pointer, returned count), then caller-cleans those 12 bytes.",
+    "The target is exactly the final vtable 0x004852D8 slot +0x04 target used by Server.dll host field +0x98."
+  ],
+  "INFERRED":[
+    "The callback synchronizes or arms a batch of nested provider entries: 0x004033F4 enumerates linked entries into the local array, then the callback writes entry+0x548 = 1 before 0x004032A8 consumes the batch. The direct latch census is evidence/native-goldenland-entry-548-latch-census-20260916.json.",
+    "The callback preserves the outer provider object and operates on its nested subobject at +0x08."
+  ],
+  "OPEN":[
+    "Meaning and lifecycle of the armed/request latch at entry+0x548.",
+    "Runtime input state that determines the count and enumerated entries."
+  ],
+  "CONTRADICTED":[],
+  "result":"host_plus98_callback_batch_state_contract_resolved"
+}

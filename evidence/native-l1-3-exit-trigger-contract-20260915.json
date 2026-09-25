@@ -1,0 +1,9 @@
+{
+  "schema":"zlato2.native-l1-3-exit-trigger-contract.v1",
+  "level":"L1_3",
+  "sef_record":{"name":"L1_3_e_L1_2","position":[8,324],"cursor":"CURSOR_ANOTHER_LOCATION","script":"tg_exit_L1_2.scr","is_active":1,"is_transition":1},
+  "script":"build/native-stage/levels/single/l1_3/scripts/tg_exit_l1_2.scr",
+  "behavior":{"OnHover":"WD_LoadArea(\\\"L1_2\\\", \\\"L1_2_e_L1_3\\\")","OnClick":"empty","OnLeave":"empty","OnEnter":"empty"},
+  "fact":"The L1_3-to-L1_2 transition is active and runs WD_LoadArea on hover, not click. SEF position (8,324) is the named entrance/destination metadata. The authoritative BLK_TDSC descriptor for L1_3_T11_exit_to_L1_2 is number=11, x=-1, y=2933; that descriptor is the current hitbox/projection target.",
+  "runtime_scope":"static trigger contract; two hover probes over the visible arch had no configured dispatcher hits, but native projection from BLK_TDSC coordinates to screen remains unresolved"
+}

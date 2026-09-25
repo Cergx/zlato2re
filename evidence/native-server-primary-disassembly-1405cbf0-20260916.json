@@ -1,0 +1,82 @@
+{
+  "date": "20260916",
+  "input": {
+    "path": "G:/goldenLand2/game/Server.dll",
+    "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+    "size": 589824,
+    "image_base": "0x14000000",
+    "pe_header_offset": "0xe8"
+  },
+  "sections": [
+    {
+      "name": ".text",
+      "virtual_address": "0x1000",
+      "virtual_size": "0x739b6",
+      "raw_size": "0x74000",
+      "raw_offset": "0x1000"
+    },
+    {
+      "name": ".text1",
+      "virtual_address": "0x75000",
+      "virtual_size": "0x112c",
+      "raw_size": "0x2000",
+      "raw_offset": "0x75000"
+    },
+    {
+      "name": ".rdata",
+      "virtual_address": "0x77000",
+      "virtual_size": "0x10ca",
+      "raw_size": "0x2000",
+      "raw_offset": "0x77000"
+    },
+    {
+      "name": ".data",
+      "virtual_address": "0x79000",
+      "virtual_size": "0x1239c",
+      "raw_size": "0x7000",
+      "raw_offset": "0x79000"
+    },
+    {
+      "name": ".data1",
+      "virtual_address": "0x8c000",
+      "virtual_size": "0x893c",
+      "raw_size": "0x9000",
+      "raw_offset": "0x80000"
+    },
+    {
+      "name": ".reloc",
+      "virtual_address": "0x95000",
+      "virtual_size": "0x6e8c",
+      "raw_size": "0x7000",
+      "raw_offset": "0x89000"
+    }
+  ],
+  "bounded_bytes": [
+    {
+      "va_range": "0x1405CBF0..0x1405CD78",
+      "rva_range": "0x0005CBF0..0x0005CD78",
+      "section": ".text",
+      "raw_offset_start": "0x5cbf0",
+      "raw_offset_end": "0x5cd78",
+      "bytes_hex": "558bec6aff681e5f071464a100000000506489250000000083ec188965f0897ddc8975e0895de433d28b45088b4d0c894de8a3bc910814891189510489510889510c8951108b15bc910814c7410460cd0514c7410894cb0514c7410cc4cb05148b9a8c0000008bb2940000008bbaa40000008b42048b4a1c891d248e081489352c8e0814893d308e0814a3288e08148b4210a3208e081450890de48d08148b4a24890dfc8d08148b4a34890d108e08148b4a40890d0c8e08148b4a4c890d088e08148b4a70890df08d08148b4a748b9284000000890dec8d08148915f48d0814e8af6bfaff33c050506a016860600000e8e78afaff83c4148945ec85c07440c745fc000000008b4dece87a0000008b45eca3c48d0814c745fcffffffffa1c48d08148b55e88b7ddc8b75e08b5de48942108b4df464890d000000008be55dc333c0ebce90a10cfc07148b908c00000085d27401c3a1bc910814ff90cc000000ff742408ff7424088b48188b01ff5004c3e8ff56feffe8ba2bfbff8b0dc48d08148b01ff5020c3909055"
+    }
+  ],
+  "vtable_entry": {
+    "vtable_va": "0x14092EA0",
+    "entry_va": "0x14092F04",
+    "entry_rva": "0x92f04",
+    "section": ".data1",
+    "raw_offset": "0x86f04",
+    "dword_le": "0x1402ded8",
+    "target_rva": "0x2ded8",
+    "target_section": ".text"
+  },
+  "commands": [
+    "llvm-objdump -d --start-address=0x1405CBF0 --stop-address=0x1405CE60 G:/goldenLand2/game/Server.dll",
+    "llvm-objdump -d --start-address=0x1402DED8 --stop-address=0x1402E703 G:/goldenLand2/game/Server.dll"
+  ],
+  "artifacts": [
+    "evidence/native-server-primary-disassembly-1405cbf0-20260916.txt",
+    "evidence/native-server-slot64-target-1402ded8-full-20260916.txt"
+  ]
+}

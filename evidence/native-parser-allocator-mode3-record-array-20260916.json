@@ -1,0 +1,38 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded mode-3 first-consumer record-array recovery",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73282-73295",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73265-73281",
+    "evidence/native-parser-allocator-mode3-init-43af0e-20260916.json",
+    "evidence/native-parser-allocator-mode3-region-transform-43af81-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "Helper 0x0043AF56 loads 0x0047DCF8 as an index/count value and 0x0047DCFC as the base pointer for a fixed-stride record array.",
+      "The end address is computed as base + (0x0047DCF8 * 5 * 4), so each record stride is 0x14 bytes.",
+      "The helper compares the unsigned 32-bit result of caller_argument - record_field(+0x0C) against 0x100000 and accepts the record when that subtraction result is at least 0x100000; no explicit caller_argument >= field(+0x0C) guard is present in this helper.",
+      "Records are scanned by adding 0x14 to the candidate pointer; reaching or passing the computed end returns NULL.",
+      "The mode-3 initializer allocates exactly 0x140 bytes at 0x0047DCFC, and 0x140 / 0x14 equals 0x10 (16) record slots if the count is the full allocation capacity.",
+      "Therefore 0x0047DCFC is the array base used by 0x0043AF56 and the observed stride is 0x14 bytes.",
+      "Caller 0x00437456 passes AF56's selected-record result as AF81's first cdecl argument, so AF81's selected-record consumption is established."
+    ],
+    "INFERRED":[
+      "The 0x140-byte block may be a 16-slot mode-3 region descriptor array rather than an opaque monolithic state object.",
+      "Record field +0x0C is a region/base address or comparable progress pointer because the consumer subtracts it from the requested address and applies a 0x100000 threshold.",
+      "0x0047DCF0 likely holds a separate active state pointer; it is not the array base consumed by 0x0043AF56."
+    ],
+    "OPEN":[
+      "Whether 0x0047DCF8 is bounded to 0x10 or can exceed the 0x140 allocation under another initialization path.",
+      "Who initializes 0x0047DCF8 and the records after the outer mode-3 initializer.",
+      "Exact meaning of record fields +0x00, +0x04, +0x08, and +0x10."
+    ],
+    "CONTRADICTED":[
+      "The claim that 0x0047DCFC is only a temporary publication slot with no active consumer role.",
+      "The claim that the 0x140-byte allocation is necessarily one opaque state object with no internal fixed-stride layout.",
+      "The previous claim that the allocation contains 20 records.",
+      "The previous uncertainty that AF81 might not consume AF56's selected record."
+    ]
+  },
+  "decision":"Promote 0x0047DCFC to the proven base of a fixed-stride mode-3 record array consumed by 0x0043AF56, with stride 0x14 and an apparent 16-slot capacity from the 0x140 allocation; AF81's selected-record input is proven by the caller sequence, while the runtime count bound remains open."
+}

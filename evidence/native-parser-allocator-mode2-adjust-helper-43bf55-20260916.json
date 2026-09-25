@@ -1,0 +1,32 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded mode-2 adjustment helper recovery",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74661-74779",
+    "evidence/native-parser-allocator-mode2-record-bound-semantics-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x0043BF55 receives a record pointer, a backing byte-stream pointer, and requested byte count; it reads record first field at +0 and bound at +4.",
+      "If the requested count fits below the record bound, it appends/merges bytes into the current record, increments the record first field, and decreases record+4 by the consumed count.",
+      "When the current record cannot fit, the helper walks zero/nonzero byte runs in the backing stream, advances to the next 8-byte record or fails when the record table boundary is reached, and may update the current record pointer and bound.",
+      "On a boundary transition it clears record+4 and advances the record's next-pointer field at +0 to record+8; it writes the consumed byte value into the backing stream while computing the returned pointer/offset.",
+      "The helper returns zero on insufficient space/failed transition and is called by 0x0043BD4D only after first-field and strict-bound checks."
+    ],
+    "INFERRED":[
+      "The first field is a byte/extent occupancy quantity for a page-local packed stream, not a generic allocation counter.",
+      "The second field is remaining capacity/strict upper bound for the current packed record; 0xF1 is the reset capacity after 0x0043BD08 consumes a caller byte.",
+      "The record table describes a chained packed-byte allocator over the reserved mode-2 region."
+    ],
+    "OPEN":[
+      "Exact encoding of the backing byte stream and meaning of zero/nonzero byte runs.",
+      "Whether first-field units are bytes, 16-byte units, or another packed extent unit.",
+      "Full return-value contract of 0x0043BF55 and callers beyond 0x0043BD4D."
+    ],
+    "CONTRADICTED":[
+      "The hypothesis that 0x0043BF55 only adjusts a scalar counter; it also walks and mutates a backing byte stream and record links.",
+      "The hypothesis that record+4 is a fixed 0xF1 state tag."
+    ]
+  },
+  "decision":"Model 0x0043BF55 as packed-stream record adjustment/merge logic; retain capacity wording for record+4 and defer exact byte-stream format."
+}

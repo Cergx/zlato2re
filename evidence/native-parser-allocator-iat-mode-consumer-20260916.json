@@ -1,0 +1,30 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded allocator IAT and mode-consumer census",
+  "provenance":[
+    "evidence/native-parser-aux-cleanup-iat-44316c-heapalloc-20260916.json",
+    "evidence/native-parser-allocator-mode-consumer-census-20260916.json",
+    "evidence/native-parser-allocator-mode3-init-43af0e-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "IAT slot 0x0044316C is KERNEL32.dll!HeapAlloc; adjacent slot 0x00443168 is HeapFree.",
+      "The complete disassembly census contains 10 references to 0x0044316C, including the mode-3 initializer at 0x0043AF1B and allocator-family calls at 0x0043A19C, 0x0043A2C4, 0x0043B60F, 0x0043BA76, and 0x0043E2DB.",
+      "Mode state global 0x0047DD08 is read by allocator consumers and written by selector at 0x0043AED9.",
+      "Mode-3 initialization and later allocator consumers therefore use the same Win32 HeapAlloc import slot, while mode-specific dispatch occurs before the calls."
+    ],
+    "INFERRED":[
+      "The alternate allocator modes are families of internal state/dispatch around a shared private-heap HeapAlloc backend, not separate imported allocation APIs.",
+      "The 0x0043AF0E allocation is the initial state block; subsequent consumers likely allocate or manage substructures through the same private heap."
+    ],
+    "OPEN":[
+      "Exact distinction between mode-2 and mode-3 internal dispatch at each consumer.",
+      "Meaning of the 0x0047DCF0 state structure and whether all listed HeapAlloc calls use the same heap handle.",
+      "Full import ABI validation for every callsite beyond the already mapped wrapper."
+    ],
+    "CONTRADICTED":[
+      "The hypothesis that mode 3 uses a distinct allocator import instead of KERNEL32 HeapAlloc."
+    ]
+  },
+  "decision":"Promote 0x0044316C as the shared imported allocation backend and stop treating IAT identity as an open question; focus next on mode-specific internal state transitions."
+}

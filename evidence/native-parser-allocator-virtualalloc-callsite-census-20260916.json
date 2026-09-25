@@ -1,0 +1,40 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded complete VirtualAlloc callsite census and allocator-path separation",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:54407-54410",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:56860-56863",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73865-73872",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73916-73924",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74248-74264",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74587-74596",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74600-74618",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:76825-76864"
+  ],
+  "classification":{
+    "PROVEN":[
+      "The complete disassembly contains six literal references to IAT address 0x00443084: direct call operands at 0x0042CAB4, 0x0042ED4A, 0x0043B629, 0x0043B6B5, and 0x0043BE88, plus the BA55 load at 0x0043BA86; these yield seven VirtualAlloc calls because BA55 invokes the loaded pointer twice at 0x0043BA9A and 0x0043BAB4.",
+      "The BA55 reserve call at 0x0043BA9A has lpAddress=0, dwSize=0x400000, flAllocationType=0x2000, and flProtect=0x04; the BA55 commit call at 0x0043BAB4 has lpAddress=EDI, dwSize=0x10000, flAllocationType=0x1000, and flProtect=0x04, with its result tested only for nonzero at 0x0043BAB6.",
+      "The BA55 post-commit loop compares cursor EDI against reserved_base+0x10000 at 0x0043BB45–0x0043BB4C; this is loop termination after initialization, not a returned-address equality check.",
+      "The 0x0043B6B5 call has lpAddress derived from a mode-3 structure at node+0x0C plus index<<0x0F and uses dwSize=0x8000 with MEM_COMMIT; its surrounding HeapAlloc and metadata records are distinct from BA55's node+0x18 page table.",
+      "The 0x0043BE88 call is in BD4D's secondary descriptor path: record pointer is derived from node+0x18 entries, page address ESI is node+0x10 plus (record_index<<0x0C), and the call receives flProtect=0x04, flAllocationType=0x1000, dwSize=(run_length<<0x0C), and lpAddress=ESI; its result is compared with ESI at 0x0043BE8E, then D4B0 zero-fills the committed run and the records are marked count 0xF0 / metadata 0xF1."
+    ],
+    "INFERRED":[
+      "BA55 has one initial 0x10000 commit call, while 0x0043B6B5 is a separate mode-3 commit path.",
+      "The 0x0043BE88 call commits index-scaled ranges for BD4D secondary descriptors, but its allocator growth semantics are not established.",
+      "A whole-file census is necessary because BA55 loads the IAT into EBP instead of using a direct call encoding."
+    ],
+    "OPEN":[
+      "Semantic identity of direct callsites 0x0042CAB4 and 0x0042ED4A.",
+      "Whether 0x0043B629 is reservation, commit, or another mode-3 memory operation.",
+      "Exact relation between the mode-3 structure at 0x0043B6B5 and its preceding HeapAlloc record allocation.",
+      "Whether BD4D secondary-descriptor commits at 0x0043BE88 are expandable growth or one-shot construction."
+    ],
+    "CONTRADICTED":[
+      "The claim that the direct 0x0043B6B5 call is proven to grow the BD4D mode-2 allocator page table.",
+      "The claim that BA55 compares the VirtualAlloc commit return address with reserved_base.",
+      "The claim that direct-call grep alone enumerates all 0x00443084 callsites."
+    ]
+  },
+  "decision":"Keep BA55's indirect reserve/commit ABI separate from mode-3 0x0043B6B5 and BD4D secondary-descriptor 0x0043BE88; classify remaining references only after local decoding."
+}

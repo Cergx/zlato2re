@@ -1,0 +1,13 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "helper": "0x12008E00",
+  "facts": {
+    "source_pointer": "At 0x12009198..0x120091B2 the helper forms a row pointer from render-object +0x88 plus RECT top * render-object +0xB4 plus RECT left, stores it at local -0x5C, then uses it as the read-side pointer in the pixel loop.",
+    "destination_pointer": "At 0x120090A1..0x120090AF the helper forms a second base from payload field +0x10 plus a doubled payload-derived row/column offset and stores it at local -0x88. Before the pixel loop it adds the clipped x offset twice and uses the resulting pointer as the read-modify-write side.",
+    "blend_direction": "The loop loads source-side packed pixels from the -0x5C-derived pointer and destination-side packed pixels from the -0x88-derived pointer. It compares the expanded source against the selected lookup value; matching source values preserve the destination, establishing source-key compositing direction.",
+    "rectangle_setup": "The payload rectangle is initialized through imported SetRect at 0x120F52C8; the pointer is not a decoder or resource resolver.",
+    "boundary": "These formulas recover the two pixel-buffer roles and clipping relationship. They do not identify the higher-level asset/resource that populated the source buffer at render-object +0x88."
+  },
+  "conclusion": "The compositor reads source pixels from a render-object surface/base (+0x88 with row stride +0xB4) and performs keyed read-modify-write into a payload-derived destination region. Source asset provenance remains upstream of this helper."
+}

@@ -1,0 +1,11 @@
+{
+  "schema":"zlato2.native-client-runtime-callback-status.v1",
+  "pid":24948,
+  "frame":"evidence/native-menu-after-5.png",
+  "frame_class":"main_menu",
+  "visual_facts":["GoldenLand v1.3 window is valid","Play button is visible","no gameplay map, actor, or dialogue is visible"],
+  "input_attempt":"Physical SendInput click at client (767,145), corresponding to the visible Play button center; five post-click frames remained menu-class frames.",
+  "probe":"native-client-type7-dispatch-20260915-focused.json",
+  "probe_result":"Relevant breakpoints armed and verified; no target callback hit during the bounded run.",
+  "conclusion":"No type7 or type6 mode53 runtime callback is claimed. Next capture requires a visually confirmed gameplay/save scene."
+}

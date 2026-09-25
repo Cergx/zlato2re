@@ -1,0 +1,38 @@
+{
+  "artifact":"native-goldenland-entry-548-latch-census",
+  "date":"2026-09-16",
+  "source":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+    "evidence/native-server-full-disassembly-20260916.txt"
+  ],
+  "source_sha256":{
+    "native-parser-dispatcher-full-disassembly-20260916.txt":"79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+    "native-server-full-disassembly-20260916.txt":"407dcf3bbb495d0df70c22fdfe4303e26f4c6f84b2cbb681166d71f1515e4669"
+  },
+  "validator":"evidence/native-goldenland-entry-548-latch-census-20260916-validator.py",
+  "validator_sha256":"55f1fb3a58e535b41e9cca6b328935e476120b4bd0ed8406c53e7b963deb893d",
+  "scope":"GoldenLand.exe native-parser-dispatcher exact positive object operands 0x548(%reg), encoded displacement bytes 48 05 00 00, and absolute 0x548 operands; native-server-full-disassembly is a separate negative module check. Stack locals -0x548 and unrelated address suffixes are excluded.",
+  "PROVEN":[
+    "0x0042B2E8 reads object+0x548 and branches around the handler when the value is zero.",
+    "The same 0x0042B2B8..0x0042B3F3 handler writes object+0x548 = 0 at 0x0042B3B9 after its processing calls 0x0042B018 and 0x00403C54.",
+    "0x0042B42E, 0x0042B438, 0x0042B442, 0x0042B44C, 0x0042B456 and 0x0042B46E write value 1 to +0x548 for every enumerated entry in the plus98 local array, including the five-entry batch loop and remainder loop.",
+    "0x0042BE60 writes value 1 to +0x548 of the object loaded from global 0x0046C1E4 before an indirect callback through object vtable slot 0.",
+    "The exact positive-object census finds nine GoldenLand.exe instruction sites: one read gate, one clear, five batch-loop writes, one batch-remainder write, and one independent producer write; the five loop writes are one instruction template repeated at distinct addresses.",
+    "native-server-full-disassembly contains no positive 0x548(%reg) operand and no 48 05 00 00 displacement bytes; its observed -0x548 references are stack locals, not object fields.",
+    "Within this exact direct-field census, observed object+0x548 writers store only 0 or 1; this does not exclude external or undiscovered writers using other values.",
+    "When callback count is positive, it arms enumerated entries before passing the local array to 0x004032A8; 0x004032A8 separately releases that array and does not read entry+0x548."
+  ],
+  "INFERRED":[
+    "Entry+0x548 is consistent with an observed binary-valued request/armed latch: the known handler gates on nonzero and clears it after processing; the full value domain is not proven.",
+    "The plus98 batch writer and the 0x0042BE60 producer are two independent producers of the same latch protocol."
+  ],
+  "OPEN":[
+    "Business meaning of the pending/request gate and the exact effects of 0x0042B018 and 0x00403C54.",
+    "Whether all objects receiving +0x548 writes share the same concrete type and lifecycle.",
+    "Runtime ordering between the plus98 callback, the latch handler, and the 0x0042BE60 producer."
+  ],
+  "CONTRADICTED":[
+    "The earlier unqualified description of +0x548 as a persistent active/state field is contradicted by the direct read-and-clear latch path; it should be replaced by the narrower pending/request gate description."
+  ],
+  "result":"entry_548_exact_object_operand_census_resolved"
+}

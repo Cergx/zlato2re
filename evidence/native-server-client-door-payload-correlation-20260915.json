@@ -1,0 +1,39 @@
+{
+  "date": "20260915",
+  "server": {
+    "binary": "E:/Games/zlato22/Server.dll",
+    "method": "0x14024584",
+    "record_object_size": "0x374",
+    "payload_destination": "server_object+0x48",
+    "payload_size": "0x108",
+    "copy": "rep movsd, 0x42 dwords"
+  },
+  "client": {
+    "binary": "E:/Games/zlato22/Client.dll",
+    "registration": "0x120C6130",
+    "descriptor_extent_proven": "+0x00..+0x38 only in the inspected static path",
+    "descriptor_fields_used": ["+0x00 index", "+0x10 masked kind", "+0x2C resource/name field", "+0x30 resource/name field", "+0x38 last copied dword"]
+  },
+  "field_mapping_candidate": {
+    "descriptor+0x00": "server_object+0x48 (positional candidate; Server semantics unproven)",
+    "descriptor+0x04": "server_object+0x4C (positional candidate)",
+    "descriptor+0x08": "server_object+0x50 (positional candidate)",
+    "descriptor+0x0C": "server_object+0x54 (positional candidate)",
+    "descriptor+0x10": "server_object+0x58 (positional candidate; Server semantics unproven)",
+    "descriptor+0x2C": "server_object+0x74 (positional candidate)",
+    "descriptor+0x30": "server_object+0x78 (positional candidate)",
+    "descriptor+0x38": "server_object+0x80"
+  },
+  "facts": [
+    "The proposed descriptor pointer server_object+0x48 is layout-compatible with every Client descriptor field statically consumed by 0x120C6130 and its created-object initializer through descriptor+0x38; the corresponding Server field meanings remain unproven.",
+    "The kind selector is proven only on the Client side: Client reads descriptor+0x10 and masks it for kind 0x20. Server evidence proves a copy destination at server_object+0x58, not that this Server field is itself a kind value.",
+    "The remaining server copy extent +0x00..+0x107 is a candidate mapping, not proof of Client descriptor size; the Client static path inspected here proves only fields through +0x38.",
+    "The corrected runtime probe was run against fresh PID 5760 after level selection, but recorded no target hits and could not verify foreground gameplay state; no negative conclusion is drawn."
+  ],
+  "verification": [
+    "Server.dll 0x14024584..0x14024855",
+    "Client.dll 0x120C6130..0x120C62F4",
+    "python -m py_compile tools/_native_door_registration_probe.py"
+  ],
+  "status": "static correlation verified; runtime identity pending"
+}

@@ -1,0 +1,8 @@
+{
+  "schema":"zlato2.native-temple-guard-state.v2",
+  "runtime":{"pid":20020,"scene":"L1 indoor temple","dialogue":"Стражник: Видать, скоро будет дождь...","door_transition":false},
+  "script_fact":{"file":"build/native-stage/scripts/dialogs_special/zlato_vars.scr","line":583,"variable":"L1_Temple_guard_povtor","initial_value":0,"comment":"dialogue state for temple guard; declaration comment mentions marker value 11"},
+"decoded_age_fact":{"file":"build/native-stage/scripts/dialogs/zlato_czen_1/l1_2.p134_svetlograd_guardian.d14.age.cs","assignments":"AGE tag 50 writes values 1.0, 2.0, and 3.0 to L1_Temple_guard_povtor on selected answer/state branches; no assignment of 11 exists in this dialogue","comparisons":"terminal graph compares the variable with 0.0, 1.0, 2.0, and 3.0"},
+  "classification":"Dialogue bytecode ownership and branch mapping are proven; the declaration comment mentions 11 but available evidence does not establish whether 11 is an index, a runtime value, or documentation residue. The observed option *уйти* maps to phrase/answer ID 568 and the AGE branch assigns 1.0, but runtime assignment execution and any map/door consumer remain unproven",
+  "next_pivot":"Locate the native/runtime read path for L1_Temple_guard_povtor or capture LastAnswer/state during dialogue execution; only then test a transition trigger."
+}

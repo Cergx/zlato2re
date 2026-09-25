@@ -1,0 +1,62 @@
+{
+  "date": "20260916",
+  "scope": "Full-file static caller census for helper 0x1404DD6C",
+  "input": {
+    "path": "G:/goldenLand2/game/Server.dll",
+    "disassembly": "evidence/native-server-full-disassembly-20260916.txt",
+    "disassembly_bytes": 9074849,
+    "disassembly_lines": 148661
+  },
+  "helper": "0x1404DD6C",
+  "exact_call_count": 24,
+  "callers": [
+    {"call_address":"0x140271A3","push":"0x1402719B: pushl 0xA4(%edx)","receiver_setup":"0x140271A1: movl %eax,%ecx"},
+    {"call_address":"0x14029C41","push":"0x14029C3E: pushl %edx","receiver_setup":"0x14029C3F: movl %eax,%ecx"},
+    {"call_address":"0x1402E2CD","push":"0x1402E2C5: pushl 0xA4(%ebx)","receiver_setup":"0x1402E2CB: movl %eax,%ecx"},
+    {"call_address":"0x1402E6EF","push":"0x1402E6E7: pushl 0xA4(%edi)","receiver_setup":"0x1402E6ED: movl %eax,%ecx"},
+    {"call_address":"0x1402E8C6","push":"0x1402E8C3: pushl %edx","receiver_setup":"0x1402E8C4: movl %edi,%ecx"},
+    {"call_address":"0x1402E9CB","push":"0x1402E9C6: pushl 0x4(%edx)","receiver_setup":"0x1402E9C9: movl %eax,%ecx"},
+    {"call_address":"0x1402EA9A","push":"0x1402EA95: pushl 0x8(%edx)","receiver_setup":"0x1402EA98: movl %eax,%ecx"},
+    {"call_address":"0x1402ECB4","push":"0x1402ECAF: pushl 0x4(%edx)","receiver_setup":"0x1402ECB2: movl %eax,%ecx"},
+    {"call_address":"0x1402ED83","push":"0x1402ED7E: pushl 0x8(%edx)","receiver_setup":"0x1402ED81: movl %eax,%ecx"},
+    {"call_address":"0x14044EB1","push":"0x14044EB0: pushl %eax","receiver_setup":"not adjacent"},
+    {"call_address":"0x1404A156","push":"0x1404A14D: pushl 0xA4(%eax)","receiver_setup":"not adjacent"},
+    {"call_address":"0x1404A220","push":"0x1404A217: pushl 0xA4(%eax)","receiver_setup":"not adjacent"},
+    {"call_address":"0x1404A6A3","push":"0x1404A6A2: pushl %eax","receiver_setup":"not adjacent"},
+    {"call_address":"0x1404A88A","push":"0x1404A889: pushl %eax","receiver_setup":"not adjacent"},
+    {"call_address":"0x1404AB3A","push":"0x1404AB31: pushl 0xA4(%esi)","receiver_setup":"not adjacent"},
+    {"call_address":"0x1404AC6E","push":"0x1404AC6D: pushl %eax","receiver_setup":"not adjacent"},
+    {"call_address":"0x1404B160","push":"0x1404B15D: pushl %ebx","receiver_setup":"not adjacent"},
+    {"call_address":"0x1404CC5E","push":"0x1404CC59: pushl (%esi,%edx,2)","receiver_setup":"not adjacent"},
+    {"call_address":"0x1404CCEB","push":"0x1404CCE6: pushl (%eax,%ebp,2)","receiver_setup":"not adjacent"},
+    {"call_address":"0x14052F97","push":"0x14052F94: pushl %edx","receiver_setup":"not adjacent"},
+    {"call_address":"0x1405343E","push":"0x1405343B: pushl %edx","receiver_setup":"0x1405343C: movl %eax,%ecx"},
+    {"call_address":"0x14053499","push":"0x14053496: pushl %ebx","receiver_setup":"0x14053497: movl %eax,%ecx"},
+    {"call_address":"0x14053510","push":"0x1405350D: pushl %edx","receiver_setup":"not adjacent"},
+    {"call_address":"0x14053539","push":"0x14053538: pushl %eax","receiver_setup":"0x1405352B: movl %eax,%ecx"}
+  ],
+  "classification": {
+    "PROVEN": [
+      "The complete generated disassembly file was scanned: 148661 lines and 9074849 bytes.",
+      "There are 24 direct call sites to 0x1404DD6C.",
+      "The type-4 caller at 0x1402E8C6 pushes EDX and sets ECX=EDI immediately before the call.",
+      "The caller census shows heterogeneous argument origins; no single semantic index name can be promoted from call-site syntax alone."
+    ],
+    "INFERRED": [
+      "Several callers obtain a receiver-like value from 0x1404BF8C immediately before the helper, but this does not establish that all callers share one object class."
+    ],
+    "OPEN": [
+      "Semantic identity of each caller's pushed DWORD.",
+      "Whether any caller's pushed value is the same domain as the candidate-table first DWORD.",
+      "External readers/writers of [global+0x24+4] after reaching-definition analysis."
+    ],
+    "CONTRADICTED": [
+      "The hypothesis that 0x1404DD6C has one uniform caller argument expression across Server.dll."
+    ]
+  },
+  "provenance": [
+    "evidence/native-server-full-disassembly-20260916.txt",
+    "evidence/native-server-helper-1404dd6c-type4-contract-20260916.json",
+    "evidence/native-server-helper-1404dd6c-indexed-write-consumer-search-20260916.json"
+  ]
+}

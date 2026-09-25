@@ -1,0 +1,17 @@
+{
+  "source":"E:\\Games\\zlato2\\GoldenLand.exe",
+  "sha256":"7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+  "va":"0x443468",
+  "image_base":"0x400000",
+  "rva":"0x43468",
+  "section":".rdata",
+  "window_start_file_offset":"0x43448",
+  "target_file_offset":"0x43468",
+  "target_window_offset":"0x20",
+  "target_bytes_hex":"5f 5f 47 4c 4f 42 41 4c 5f 48 45 41 50 5f 53 45 4c 45 43 54 45 44 00",
+  "target_ascii":"__GLOBAL_HEAP_SELECTED",
+  "window_note":"bytes_hex/ascii are a 96-byte context window beginning 0x20 bytes before target_file_offset; target_bytes_hex and target_ascii identify the exact bytes at VA 0x443468.",
+  "window_prefix_hex":"69 ac 43 00 6d ac 43 00 ff ff ff ff 00 00 00 00 d3 ac 43 00 00 00 00 00 bf ac 43 00 c3 ac 43 00",
+  "window_prefix_ascii":"i.C.m.C...........C.......C...C.",
+  "following_ascii":"__MSVCRT_HEAP_SELECT"
+}

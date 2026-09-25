@@ -1,0 +1,112 @@
+{
+  "binary": "E:\\Games\\zlato22\\GoldenLand.exe",
+  "section": ".text",
+  "target": "0x00412820",
+  "matches": [
+    {
+      "va": "0x412856",
+      "target": "0x412820",
+      "bytes": "c204009090906a02e8c5ffffff8b5424048810c1"
+    },
+    {
+      "va": "0x412873",
+      "target": "0x412820",
+      "bytes": "90538b5c24086a04e8a8ffffff88188bd3c1fa08"
+    },
+    {
+      "va": "0x4128c2",
+      "target": "0x412820",
+      "bytes": "8bd883c301538bcde859ffffff8bf88bcb51c1e9"
+    },
+    {
+      "va": "0x4128e2",
+      "target": "0x412820",
+      "bytes": "5fc204006a018bcde839ffffffbd60f447000fb6"
+    },
+    {
+      "va": "0x4129d9",
+      "target": "0x412820",
+      "bytes": "060fb6d86a018bcde842feffff88188b1ef7c380"
+    },
+    {
+      "va": "0x412b09",
+      "target": "0x412820",
+      "bytes": "ff6a018a5f1c8bcde812fdffff88188b06e9fafe"
+    },
+    {
+      "va": "0x412b1e",
+      "target": "0x412820",
+      "bytes": "ff6a018a5f248bcde8fdfcffff88188b06e9ddfe"
+    },
+    {
+      "va": "0x412b33",
+      "target": "0x412820",
+      "bytes": "ff6a018a5f208bcde8e8fcffff88188b06e9c0fe"
+    },
+    {
+      "va": "0x412b4e",
+      "target": "0x412820",
+      "bytes": "006a01c1eb088bcde8cdfcffff8818e994feffff"
+    },
+    {
+      "va": "0x412b5e",
+      "target": "0x412820",
+      "bytes": "94feffff6a018bcde8bdfcffffc60000ff378bcd"
+    },
+    {
+      "va": "0x412c32",
+      "target": "0x412820",
+      "bytes": "060fb6d86a018bcfe8e9fbffff88188b06890424"
+    },
+    {
+      "va": "0x412ca2",
+      "target": "0x412820",
+      "bytes": "0000753e6a018bcfe879fbffffc60000b8010000"
+    },
+    {
+      "va": "0x412ce6",
+      "target": "0x412820",
+      "bytes": "208804246a018bcfe835fbffff8a142488108b75"
+    },
+    {
+      "va": "0x412d12",
+      "target": "0x412820",
+      "bytes": "24088b5d248a1c1ee809fbffff88188b5524ff74"
+    },
+    {
+      "va": "0x412de1",
+      "target": "0x412820",
+      "bytes": "148804246a018bcfe83afaffff8a142488108b06"
+    },
+    {
+      "va": "0x412e12",
+      "target": "0x412820",
+      "bytes": "088bcf8904246a01e809faffff8b14248810e928"
+    },
+    {
+      "va": "0x412e25",
+      "target": "0x412820",
+      "bytes": "28feffff6a018bcfe8f6f9ffffc60000ff75008b"
+    },
+    {
+      "va": "0x4133e2",
+      "target": "0x412820",
+      "bytes": "feffff9090906a01e839f4ffff8a5424048810c2"
+    },
+    {
+      "va": "0x4133fc",
+      "target": "0x412820",
+      "bytes": "7424108b6c241455e81ff4ffff8bf88bcd51c1e9"
+    }
+  ],
+  "classification": {
+    "PROVEN": [
+      "Exact relative-call target matches only."
+    ],
+    "INFERRED": [],
+    "OPEN": [
+      "Which caller populates primary+0x11C."
+    ],
+    "CONTRADICTED": []
+  }
+}

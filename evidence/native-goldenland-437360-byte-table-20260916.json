@@ -1,0 +1,30 @@
+{
+  "artifact":"native-goldenland-437360-byte-table",
+  "date":"2026-09-16",
+  "binary":"E:/Games/zlato2/GoldenLand.exe",
+  "binary_sha256":"7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+  "image_base":"0x00400000",
+  "virtual_address":"0x004450C8",
+  "section":".data",
+  "section_virtual_address":"0x00445000",
+  "section_raw_offset":"0x45000",
+  "file_offset":"0x450C8",
+  "bytes_hex":"27 22 3b 2c 00",
+  "value":"'\";,",
+  "terminator":"NUL",
+  "validator":"evidence/native-goldenland-437360-byte-table-20260916-validator.py",
+  "validator_sha256":"32e23a511cff7c73f90fd859ac8504785aa3838bdce8598ef36a6c371d9a526f",
+  "PROVEN":[
+    "The immutable GoldenLand.exe bytes at that offset are 27 22 3b 2c 00, representing the NUL-terminated four-byte table '\";,'.",
+    "This table is the arg1 literal consumed by 0x00437360 at the 0x00403DB8 mode-dependent character check."
+  ],
+  "INFERRED":[
+    "The transformed parser mode treats apostrophe, double quote, semicolon and comma as delimiter/class characters."
+  ],
+  "OPEN":[
+    "Whether the same delimiter table is reused by all 0x00437360 callers.",
+    "Exact parser-level meaning of each delimiter in the surrounding command grammar."
+  ],
+  "CONTRADICTED":[],
+  "result":"4450c8_character_table_extracted_and_linked"
+}

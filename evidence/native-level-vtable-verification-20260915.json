@@ -1,0 +1,36 @@
+{
+  "schema": "native-level-vtable-verification-v1",
+  "binary": "E:/Games/zlato22/GoldenLand.exe",
+  "constructor": {
+    "routine": "0x427890",
+    "vptr_store": "0x4278BB",
+    "instruction": "mov dword ptr [ecx], 0x484A00",
+    "object_size": "0x3D5D0"
+  },
+  "table": {
+    "va": "0x484A00",
+    "section": ".data1",
+    "section_vma": "0x47F000",
+    "section_size": "0x7318",
+    "isolated_bytes": "0x484A00-0x484A7F",
+    "entries": {
+      "+0x2C": "0x427ED4",
+      "+0x54": "0x427E30",
+      "+0x7C": "0x426490"
+    },
+    "terminator_context": "At 0x484A80 the bytes become the ASCII path string levels\\pack\\%s\\bitmaps\\triggers\\trigger_%d; therefore +0x7C is the last function-pointer entry in this contiguous table region."
+  },
+  "executable_target_checks": [
+    {"target": "0x427ED4", "body": "loads stack index, computes index*0x630, returns level+0x24154+index*0x630"},
+    {"target": "0x427E30", "body": "add ecx,4; mov eax,ecx; ret"},
+    {"target": "0x426490", "body": "valid function prologue; accepts one path/name argument and enters level/resource parser state"}
+  ],
+  "commands": [
+    "python -c \"import struct; p=r'E:/Games/zlato22/GoldenLand.exe'; b=open(p,'rb').read(); vals=struct.unpack('<32I',b[0x51A00:0x51A80]); print(' '.join(f'{i*4:+#04x}={v:#010x}' for i,v in enumerate(vals)))\"",
+    "llvm-objdump -d --start-address=0x427890 --stop-address=0x4278C0 E:/Games/zlato22/GoldenLand.exe",
+    "llvm-objdump -d --start-address=0x426490 --stop-address=0x4264B0 E:/Games/zlato22/GoldenLand.exe",
+    "llvm-objdump -d --start-address=0x427E30 --stop-address=0x427E36 E:/Games/zlato22/GoldenLand.exe",
+    "llvm-objdump -d --start-address=0x427ED4 --stop-address=0x427EF0 E:/Games/zlato22/GoldenLand.exe"
+  ],
+  "status": {"verified": true, "runtime_run": false}
+}

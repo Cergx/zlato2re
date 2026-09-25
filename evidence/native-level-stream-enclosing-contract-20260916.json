@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded enclosing-routine stream provenance",
+  "provenance":["evidence/native-level-stream-enclosing-routine-40f000-20260916.txt","evidence/native-level-stream-arg-40f41a-trace-20260916.txt"],
+  "classification":{
+    "PROVEN":["The surrounding routine uses EDI as its main object base throughout the 0x40F000 window.","At 0x0040F015 and 0x0040F02A it passes ECX=EBP to stream readers 0x00412EF8 and 0x00412E6C, proving EBP is a stream-like reader receiver in this routine.","At 0x0040F41A it passes ECX=EDI+0x236C as parser context, while 0x00413A04 obtains its input stream from [ESP+0x20]."],
+    "INFERRED":["The stream consumed by 0x00413A04 may be the routine's EBP stream object, because EBP is independently used as a reader receiver earlier in the same surrounding path; direct stack-slot-to-EBP alias is not proven."],
+    "OPEN":["Exact enclosing function prologue and stack layout at 0x0040F41A.","Whether callee [ESP+0x20] equals EBP or another stack-local stream pointer.","Whether EBP stream aliases EDI+0x11C."],
+    "CONTRADICTED":["No claim that [ESP+0x20] is already proven equal to EDI+0x11C."]
+  },
+  "decision":"Promote EBP as the strongest current stream-receiver candidate, but retain alias identity as OPEN until exact function-frame mapping is recovered.",
+  "next_preferred_step":"Recover the true function boundary/prologue before 0x40F000 using control-flow predecessor analysis, then map EBP and the stack slot at 0x0040F41A."
+}

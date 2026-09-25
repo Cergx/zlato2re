@@ -1,0 +1,11 @@
+
+E:/Games/zlato2/Server.dll:	file format coff-i386
+
+Sections:
+Idx Name          Size     VMA      Type
+  0 .text         000739b6 14001000 TEXT
+  1 .text1        0000112c 14075000 TEXT
+  2 .rdata        000010ca 14077000 DATA
+  3 .data         00007000 14079000 DATA
+  4 .data1        0000893c 1408c000 DATA
+  5 .reloc        00006e8c 14095000 DATA

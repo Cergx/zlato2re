@@ -1,0 +1,39 @@
+{
+  "artifact": "native-server-transition-dispatch-1402a2a4",
+  "date": "2026-09-16",
+  "source": "evidence/native-server-full-disassembly-20260916.txt",
+  "source_sha256": "407dcf3bbb495d0df70c22fdfe4303e26f4c6f84b2cbb681166d71f1515e4669",
+  "validator": "evidence/native-server-transition-dispatch-1402a2a4-20260916-validator.py",
+  "validator_sha256": "e8c14186ad4ee0ade3bd1fb01b96aff9ff0ff368dfd9976dd796d4465c5d5d78",
+  "function": {
+    "entry": "0x1402A2A4",
+    "caller": "0x1405CBC4",
+    "calling_convention": "ECX object, ret",
+    "receiver": "global object 0x14088DC4",
+    "guard": "receiver+0x267C nonzero branches to alternate path; zero path initializes dispatch state",
+    "early_writes": ["receiver+0x2110 = 0"],
+    "service_calls": [
+      "global 0x14088DB8 vtable-independent helper 0x14015EB0",
+      "global 0x14088DF8 helper 0x14048FAC",
+      "global 0x14088E14 vtable +0x18"
+    ],
+    "main_loop": "iterates receiver+0x2564 substructure entries using bitmap/bit tests, then invokes entry vtable slots +0x10/+0x0C and helper 0x14024AF0",
+    "completion": "conditionally calls 0x1402542C and clears global 0x14088DB8 object field +0x08 before ret"
+  },
+  "PROVEN": [
+    "0x1405CBC4 calls 0x1402A2A4 after updating global timestamp 0x14088E1C.",
+    "0x1402A2A4 receives the Server object in ECX and does not read 0x14088E1C in the inspected body.",
+    "The zero-guard path clears receiver+0x2110, initializes service state, scans bitmap-selected entries, invokes per-entry vtable methods, and performs final service cleanup.",
+    "The function returns with plain ret and consumes no stack argument."
+  ],
+  "INFERRED": [
+    "0x1402A2A4 is a Server object tick/dispatch routine downstream of timestamp publication, not the timestamp calculator itself.",
+    "The callback sequence is: publish current tick at 0x14088E1C, then process enabled Server entries through 0x1402A2A4."
+  ],
+  "OPEN": [
+    "Semantic names of receiver+0x2564 entries and vtable slots +0x10/+0x0C.",
+    "Exact meaning of receiver+0x267C and final helper 0x1402542C."
+  ],
+  "CONTRADICTED": [],
+  "result": "1405cbc4_timestamp_publish_then_1402a2a4_server_tick_dispatch"
+}

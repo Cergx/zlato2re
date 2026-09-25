@@ -1,0 +1,25 @@
+{
+  "schema":"zlato2.native-client-type7-runtime.v1",
+  "probe":"tools/_native_door_registration_probe.py --type7-only --no-drive",
+  "process":{
+    "pid":19344,
+    "scene":"loaded tutorial room, dialogue closed",
+    "duration_seconds":20
+  },
+  "result":{
+    "target":"0x120451CC",
+    "hits":12065,
+    "context_failures":0,
+    "vtable":"0x12126AE0",
+    "vtable_matches":12065,
+    "mode_counts":{"0x54":12065}
+  },
+  "receivers":[
+    {"address":"0x044AACC0","field_0xA8":"0x54","field_0x1C":"0xD4","field_0x20":"0x112","field_0xB0":"0x2DE","field_0xB4":"0x22","field_0xC4":"0x044ABA00"},
+    {"address":"0x044AF738","field_0xA8":"0x54","field_0x1C":"0x125","field_0x20":"0x1B4","field_0xB0":"0x104","field_0xB4":"0x42","field_0xC4":"0x044AF820"},
+    {"address":"0x044B1590","field_0xA8":"0x54","field_0x1C":"0x125","field_0x20":"0x1B4","field_0xB0":"0x179","field_0xB4":"0x42","field_0xC4":"0x044B1678"}
+  ],
+  "coordinates_seen":[{"x":"0xD4","y":"0x112"},{"x":"0x125","y":"0x1B4"}],
+  "interpretation":"This is positive runtime proof that execution reached 0x120451CC with receivers using vptr 0x12126AE0. All captured receivers have +0xA8 == 0x54. Static disassembly requires +0xA8 == 0x53 for the post-gate action branch, so this capture does not prove that branch or rectangle action executed. The static caller filter is +0xA0 == 0x34, but this probe did not read +0xA0 and did not arm the caller sites.",
+  "next":"Capture a receiver with +0xA8 == 0x53, or instrument the post-gate branch after the 0x53 comparison; separately add explicit +0xA0 reads if caller provenance is required."
+}

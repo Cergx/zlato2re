@@ -1,0 +1,13 @@
+{
+  "entry": "0x0040C1D4",
+  "vtable_reset": "[this]=0x0047FCE0",
+  "owned_objects": {
+    "F8C": "if nonzero: vtable+0x20 then vtable+0x08; clear",
+    "F90": "if nonzero: vtable+0x20 then vtable+0x08; clear",
+    "F88": "if nonzero: vtable+0x08; clear",
+    "F08": "final conditional callback via vtable[0] with arg 1"
+  },
+  "order": "F8C \u2192 F90 \u2192 F88 \u2192 F08",
+  "note": "F88/F8C/F90 are distinct owned objects; this prevents assigning F88 configuration calls to F8C input lifecycle.",
+  "timestamp_utc": "2026-09-13T11:02:51.578118+00:00"
+}

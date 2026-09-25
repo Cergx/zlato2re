@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded 0x004112D8 caller provenance",
+  "provenance":["evidence/native-inline-stream-writer-4112d8-callers-20260916.json","evidence/native-inline-stream-writer-4112d8-caller-42d670-20260916.txt","evidence/native-inline-stream-writer-4112d8-contract-20260916.json"],
+  "classification":{
+    "PROVEN":["Boundary-aware census found one direct call to 0x004112D8 at 0x0042D670.","The caller allocates an object with size/descriptor 0x1965D4 through 0x00402FDC; the returned pointer is saved at local -0x24(%ebp).","At 0x0042D66E it moves that returned pointer into ECX and calls 0x004112D8, so the initializer receiver is the newly allocated 0x1965D4 object.","The caller later stores another allocation result to global 0x00454A48; the initialized object's global identity is not proven by the inspected fragment."],
+    "INFERRED":["0x004112D8 is a constructor used for a large global/service object, not proven to be the per-level ESI object at 0x004103E4.","The identical inline stream layout may be shared by this global object and level-loader objects."],
+    "OPEN":["Whether 0x0042D670's allocated object participates in level loading.","Direct constructor/caller path for the ESI object used at 0x004103E4.","Meaning of global 0x00454A48 and the 0x1965D4 object."],
+    "CONTRADICTED":["The hypothesis that the only 0x004112D8 caller is already proven to initialize the 0x004103E4 level-loader ESI object."]
+  },
+  "decision":"Confirm 0x004112D8 as a real large-object constructor, but keep its relation to the level-loader object OPEN.",
+  "next_preferred_step":"Trace the proven 0x004103E4 ESI object's constructor or allocation site rather than assuming the 0x0042D670 global object is the level-loader instance."
+}

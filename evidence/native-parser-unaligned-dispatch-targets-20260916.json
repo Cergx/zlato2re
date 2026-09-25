@@ -1,0 +1,30 @@
+{
+  "date": "2026-09-16",
+  "step": "unaligned prefix and short-length dispatch target decode",
+  "provenance": [
+    "evidence/native-level-parser-object-init-40f1a8-address-map-dump-20260916.txt:13788-13792 (raw 0x00436D90 region)",
+    "evidence/native-level-parser-object-init-40f1a8-address-map-dump-20260916.txt:13803-13808 (raw 0x00436E78-0x00436EB0 region)",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67039-67048 (forward unaligned and length<4 dispatches)",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67137-67165 (short-length byte-copy bodies)"
+  ],
+  "classification": {
+    "PROVEN": [
+      "Forward unaligned dispatch uses eax=destination&3 and jmpl *0x00436D90(,eax,4); because the branch is entered only for destination&3 in 1..3, the valid raw entries are a=1→0x00436DA0, a=2→0x00436DCC, and a=3→0x00436DF0. The a=0 word is overlapped with the preceding instruction and is not used by this branch.",
+      "The 0x00436DA0, 0x00436DCC, and 0x00436DF0 bodies copy respectively 3, 2, and 1 prefix bytes, then increment source/destination by the same count and continue to the dword/remainder path.",
+      "For forward length<4, ecx becomes length-4 and dispatches through 0x00436E88(,ecx,4); raw backward reads at 0x00436E78, 0x00436E7C, 0x00436E80, and 0x00436E84 decode respectively to 0x00436E88, 0x00436E90, 0x00436E9C, and 0x00436EB0 for lengths 0, 1, 2, and 3.",
+      "The short-length targets copy exactly 0, 1, 2, and 3 bytes respectively, restore registers, and return without entering the dword loop."
+    ],
+    "INFERRED": [
+      "The forward unaligned prefix count is 4-(destination&3), matching the valid 0x00436D90 mappings: a=1 copies 3, a=2 copies 2, a=3 copies 1."
+    ],
+    "OPEN": [
+      "The exact backward-unaligned target mapping associated with the apparent 0x00436F18 dispatch remains unresolved; its valid index bytes overlap the preceding jump instruction and require separate control-flow confirmation.",
+      "Whether the 0x00436D90 a=0 overlapped word is a real table entry in another caller context is not established."
+    ],
+    "CONTRADICTED": [
+      "The claim that 0x00436D90 cannot be decoded because its base word is overlapped; indices 1..3 are valid and fully explain the reachable unaligned branch.",
+      "The claim that length<4 falls through to a dword-copy path; the four 0x00436E88 negative-index targets are direct byte-copy returns."
+    ]
+  },
+  "decision": "Promote the reachable 0x00436D90 prefix mapping and the 0x00436E88 length 0..3 mapping. Keep only the backward-unaligned 0x00436F18 mapping open."
+}

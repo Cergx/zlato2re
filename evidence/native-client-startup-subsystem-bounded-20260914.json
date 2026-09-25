@@ -1,0 +1,39 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "bounded_findings": [
+    {
+      "initializer": "0x1208A1D0",
+      "startup_call": "0x120C9FE6",
+      "asset": "scripts\\ui\\game_menu.scr",
+      "key": "game_menu background",
+      "evidence": "Calls 0x12015C04 with literal engineres\\interface\\game_menu\\background, then 0x1203F95C with scripts\\ui\\game_menu.scr. Parse failure formats Can't init GUI( \"%s\" ).",
+      "classification": "game-menu GUI/resource initializer"
+    },
+    {
+      "initializer": "0x1208D414",
+      "startup_call": "not in the inspected 0x120C9F99-0x120CA012 tail",
+      "assets": [
+        "engineres\\msg_box\\buttons_for_hints\\ok up",
+        "engineres\\msg_box\\buttons_for_hints\\ok up light",
+        "engineres\\msg_box\\buttons_for_hints\\ok down light",
+        "engineres\\msg_box\\buttons_for_hints\\Closed up",
+        "engineres\\msg_box\\buttons_for_hints\\Closed up light",
+        "engineres\\msg_box\\buttons_for_hints\\Closed down light"
+      ],
+      "evidence": "Creates ten resource objects in a loop, stores them at owner+0x14B8[index], registers each through manager+0x4740 and color 0x00FF00FF, then initializes message-box button descriptors.",
+      "classification": "message-box hint-button resource initializer"
+    },
+    {
+      "initializer": "0x1209A02C",
+      "evidence": "Sets object+0x24 to 1 and object+0x140 to 0, then returns.",
+      "classification": "state reset/setter only; no subsystem classification"
+    },
+    {
+      "initializer": "0x1209FD10",
+      "evidence": "Calls 0x1209F888 and 0x1209EE50 on the supplied object and returns; inspected bounded body contains no decoded resource literal.",
+      "classification": "unclassified object initializer"
+    }
+  ],
+  "conclusion": "The previously unclassified 0x120C9FE6 call is concretely a game_menu.scr GUI initializer. Other startup calls remain classified only where bounded evidence supports it."
+}

@@ -1,0 +1,25 @@
+{
+  "target": "hero_generator_fighter",
+  "client": [
+    300,
+    722
+  ],
+  "screen": [
+    309,
+    758
+  ],
+  "before_foreground": {
+    "hwnd": 16125160,
+    "pid": 20468,
+    "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)"
+  },
+  "after_foreground": {
+    "hwnd": 16125160,
+    "pid": 20468,
+    "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)"
+  },
+  "is_window": true,
+  "owner_pid": 20468,
+  "owner_thread": 21044,
+  "captured": true
+}

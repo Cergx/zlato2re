@@ -1,0 +1,26 @@
+{
+  "artifact": "native-all-modules-14089048-writer-census",
+  "date": "2026-09-16",
+  "pattern": "48 90 08 14",
+  "target_va": "0x14089048",
+  "census": "evidence/native-all-modules-14089048-raw-census-20260916.json",
+  "census_sha256": "2cdb3c2e58ae8b4c8b53db24db4d75740634e671fb619c86d90b918c8e994515",
+  "validator": "evidence/native-all-modules-14089048-writer-census-20260916-validator.py",
+  "validator_sha256": "ce61a3bb171c60660e0ebef7b6913a787da1e90c43933fba382ec5d1469e44b5",
+  "PROVEN": [
+    "The little-endian literal for 0x14089048 has zero raw hits in GoldenLand.exe, Client.dll, dare.dll, and the DXWnd version.dll wrapper.",
+    "Server.dll has exactly one raw hit at offset 0x71C0A, matching the known load at 0x14071C09.",
+    "Across the scanned immutable module set there is no external static literal writer/reference for 0x14089048."
+  ],
+  "INFERRED": [
+    "The pointer is installed by runtime initialization, relocation-independent computation, or an unscanned module/process component rather than an embedded literal in these modules."
+  ],
+  "OPEN": [
+    "Runtime writer and value of 0x14089048.",
+    "Indirect target ABI and live-ECX side effects."
+  ],
+  "CONTRADICTED": [
+    "The hypothesis that GoldenLand.exe or the companion modules contain a direct embedded pointer literal for 0x14089048."
+  ],
+  "result": "14089048_no_external_module_literal_writer_found"
+}

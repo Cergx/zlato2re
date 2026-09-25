@@ -1,0 +1,19 @@
+{
+  "method": "SendInput left click",
+  "target": "hero_generator_preset_1",
+  "client": [
+    114,
+    722
+  ],
+  "before": {
+    "hwnd": 16125160,
+    "pid": 20468,
+    "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)"
+  },
+  "after": {
+    "hwnd": null,
+    "pid": 0,
+    "title": ""
+  },
+  "captured": false
+}

@@ -1,0 +1,29 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "source": {
+    "function_range": "0x120C9F99-0x120CA012",
+    "method": "Direct disassembly of the straight-line caller tail; no CFG branch occurs between listed calls."
+  },
+  "execution_order": [
+    {"address":"0x120C9F99","target":"0x1202FE38","classification":"owner lookup for console"},
+    {"address":"0x120C9FA4","target":"0x120980C4","classification":"console initialization"},
+    {"address":"0x120C9FAF","target":"0x1208D414","classification":"subsystem initializer, not classified here"},
+    {"address":"0x120C9FBA","target":"0x1209A02C","classification":"subsystem initializer, not classified here"},
+    {"address":"0x120C9FC5","target":"0x1209FD10","classification":"subsystem initializer, not classified here"},
+    {"address":"0x120C9FD0","target":"vtable+0x08 at 0x12110BE8","classification":"object initialization"},
+    {"address":"0x120C9FDB","target":"vtable+0x08 at 0x12110BD0","classification":"object initialization"},
+    {"address":"0x120C9FE6","target":"0x1208A1D0","classification":"subsystem initializer, not classified here"},
+    {"address":"0x120C9FF1","target":"0x12036E30","classification":"ally UI/resource initialization"},
+    {"address":"0x120C9FFC","target":"0x120345C4","classification":"second interface font load, argument=test"},
+    {"address":"0x120CA00C","target":"0x1209BEF0","classification":"icons_button.scr loader"}
+  ],
+  "ally_literals": [
+    "scripts\\ally_sprite.scr",
+    "ally:",
+    "engineres\\interface\\ally\\frame",
+    "engineres\\interface\\ally\\life",
+    "engineres\\interface\\ally\\mana"
+  ],
+  "conclusion": "The direct caller tail confirms ally initialization precedes the second interface font load, which precedes icons_button.scr loading."
+}

@@ -1,0 +1,19 @@
+{
+  "date": "2026-09-14",
+  "subject": "Native text owner resource state",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "owner_global": "0x121106A4",
+  "consumer_setup": "0x120CC260 pushes key pointer 0x12125560 and calls 0x1202FE38 with ECX=[0x121106A4] before text iteration.",
+  "key": "0x12125560 is the literal ASCII string debug_info.",
+  "routine_0x1202FE38": {
+    "cache_compare": "Compares the supplied key against owner+0x20 as a NUL-terminated byte string; identical keys return EAX=1 without reload.",
+    "reload": "On mismatch, calls 0x1200454C with ECX=owner+0x04 and the supplied key, stores the returned handle/value at owner+0x00, copies the key into owner+0x20, and returns EAX=1 on success or EAX=0 on failure.",
+    "proven_fields": ["owner+0x00 cached handle/value", "owner+0x04 reload context passed to 0x1200454C", "owner+0x20 cached key string"]
+  },
+  "text_helper_fields": {
+    "owner+0x14": "value passed to SetTextColor by 0x120305C9",
+    "owner+0x1C": "selected-object handle saved after SelectObject and restored at helper exit",
+    "owner+0x00": "queried through owner vtable state before SelectObject; exact handle provenance remains unresolved"
+  },
+  "status": "proven statically; runtime handle values and font resource creation path remain unresolved"
+}

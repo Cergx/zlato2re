@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded direct callers of stream-record reader",
+  "provenance":["evidence/native-parser-stream-record-reader-4176f8-callers-20260916.json","evidence/native-parser-stream-record-reader-callers-20260916.txt","evidence/native-parser-stream-record-reader-4176f8-20260916.txt"],
+  "classification":{
+    "PROVEN":["0x004176F8 has exactly two direct E8 callers: 0x004163B8 and 0x0041B519.","At 0x004163B8, ECX is the parser object, the caller pushes LEA(ESP+0x10DC) as the record destination, and 0x004176F8 fills that stack-owned record. Immediately afterward the caller reads parser this+0x2130 and continues provider/table processing.","At 0x0041B519, ECX is the parser object and the destination pointer is returned by provider object [0x0046D830] virtual slot +0x50; that pointer is pushed into 0x004176F8 as the record destination.","The 0x0041B519 caller gates on parser field this+0x91AC->+0x100 == 2, compares the parsed stream index from this+0x11C against this+0x2138, sets state to 3, then computes an index from (this+0x91AC - this+0x2130) and dispatches provider slot +0x50 before parsing the next record."],
+    "INFERRED":["0x004176F8 is a shared record decoder used both for a stack-local temporary record and for provider-allocated record storage.","The pointer difference this+0x91AC - this+0x2130 is a record/entry index into the 0x2130 allocation family."],
+    "OPEN":["Exact record structure field semantics and size.","Whether the provider +0x50 destination aliases the +0x9174 table or another provider-owned record.","How 0x004163B8 consumes the decoded stack record."],
+    "CONTRADICTED":["The hypothesis that 0x004176F8 only parses into caller stack locals and is unrelated to the +0x2130 object family."]
+  },
+  "decision":"Promote 0x004176F8 as the proven shared decoder bridging inline stream data to both temporary records and provider-owned records; retain the +0x2130 index relation as the strongest next linkage.",
+  "next_preferred_step":"Inspect only the immediate post-call consumer at 0x004163BD..0x00416420 to identify which decoded record fields drive the +0x2130 table operation."
+}

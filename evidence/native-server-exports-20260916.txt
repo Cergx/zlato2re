@@ -1,0 +1,10 @@
+
+File: E:/Games/zlato2/Server.dll
+Format: COFF-i386
+Arch: i386
+AddressSize: 32bit
+Export {
+  Ordinal: 1
+  Name: GetServerAPI
+  RVA: 0x5CBF0
+}

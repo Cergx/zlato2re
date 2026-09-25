@@ -1,0 +1,11 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "routine": "0x1202F17C",
+  "facts": {
+    "scan": "The routine scans four candidates (local index 0..3). For each candidate it computes a Client-side cell offset, reads Client+0x8344[outer_index] plus candidate offset, then reads a candidate value at +0x10.",
+    "record_calls": "On a match it calls service vtable +0x20 twice. First argument is the matched candidate value from Client+0x8344-derived data; the result is treated as a native expanded MDSC record, with its first two DWORDs used as origin coordinates. Second argument is the derived index stored in 0x12111300; its result is likewise read for the second coordinate.",
+    "coordinate_math": "The routine computes screen/cell deltas by subtracting the first returned record's +0 and +4 from Client-derived coordinates at 0x12111300/+0x12111304, then stores the matched record payload at 0x12111330."
+  },
+  "conclusion": "The previously unresolved bridge is not merely a table lookup: Client mask lookup resolves two native expanded MDSC records through GoldenLand vtable[8] (0x00427F38), then uses their +0/+4 coordinate fields to derive the mask cell placement."
+}

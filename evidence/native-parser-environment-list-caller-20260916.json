@@ -1,0 +1,31 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded recovery of caller 0x43FCAA and its handoff to 0x43FE31",
+  "provenance":["evidence/native-parser-dispatcher-full-disassembly-20260916.txt:80451-80520","evidence/native-parser-dispatcher-full-disassembly-20260916.txt:80521-80570"],
+  "classification":{
+    "PROVEN":[
+      "Routine 0x43FCAA receives a primary string pointer at [EBP+0x8] and rejects NULL immediately at 0x43FCB4-0x43FCB7.",
+      "It searches the primary string for byte '=' by calling 0x43FEF0 at 0x43FCB9-0x43FCBE; no delimiter or a delimiter at the first byte returns -1 through 0x43FCCC-0x43FD0E.",
+      "For a valid non-empty prefix, it loads global list base 0x46C39C and uses 0x46C3A0 as the allocation/list-capacity companion; list initialization allocates four-byte slots and writes a NULL terminator at 0x43FD1E-0x43FD4A.",
+      "At 0x43FD4C it computes ESI = delimiter_pointer - primary_string_pointer, i.e. the byte offset of '='; it then calls 0x43FE31 with the primary string pointer and this offset at 0x43FD58-0x43FD5C.",
+      "The returned value is tested signed at 0x43FD64-0x43FD67. A negative result enters the no-match/list-update path at 0x43FDAC; a nonnegative result is treated as an existing slot index.",
+      "On an existing slot, EBX controls replacement behavior: EBX==0 stores the primary pointer into list[index] at 0x43FDA4-0x43FDAA; EBX!=0 loads the selected slot and proceeds through the update/copy path at 0x43FD6E-0x43FDA2.",
+      "The caller's [EBP+0xC] flag controls whether the later owned-copy/update path is entered at 0x43FDDE-0x43FDE2; zero skips it."
+    ],
+    "INFERRED":[
+      "The primary string is a NUL-terminated key=value-like record, and the computed delimiter offset is the key length passed to the equality scanner.",
+      "0x43FCAA is a registration/update routine for a global environment-style string table."
+    ],
+    "OPEN":[
+      "Exact semantics of EBX source and [EBP+0xC] flag at higher callers.",
+      "Whether the no-match path stores the original pointer or an owned copy in every allocation case.",
+      "High-level identity of 0x43FCAA."
+    ],
+    "CONTRADICTED":[
+      "0x43FE31 receives an unrelated arbitrary index: its offset is proven as the '=' delimiter distance.",
+      "The candidate string is supplied only after the list scan.",
+      "Negative scanner results are treated as matches."
+    ]
+  },
+  "decision":"Caller contract resolved: 0x43FCAA validates a non-empty key=value-like string, derives key length from '=', scans the global pointer list through 0x43FE31, and uses signed negative/nonnegative result to select insertion/update versus existing-slot handling."
+}

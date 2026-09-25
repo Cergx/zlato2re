@@ -1,0 +1,99 @@
+
+E:/Games/zlato2/Server.dll:	file format coff-i386
+
+Disassembly of section .text:
+
+1405cbf0 <GetServerAPI>:
+1406f650: 8b 4c 24 04                  	movl	0x4(%esp), %ecx
+1406f654: f7 c1 03 00 00 00            	testl	$0x3, %ecx
+1406f65a: 74 14                        	je	0x1406f670 <GetServerAPI+0x12a80>
+1406f65c: 8a 01                        	movb	(%ecx), %al
+1406f65e: 41                           	incl	%ecx
+1406f65f: 84 c0                        	testb	%al, %al
+1406f661: 74 40                        	je	0x1406f6a3 <GetServerAPI+0x12ab3>
+1406f663: f7 c1 03 00 00 00            	testl	$0x3, %ecx
+1406f669: 75 f1                        	jne	0x1406f65c <GetServerAPI+0x12a6c>
+1406f66b: 05 00 00 00 00               	addl	$0x0, %eax
+1406f670: 8b 01                        	movl	(%ecx), %eax
+1406f672: ba ff fe fe 7e               	movl	$0x7efefeff, %edx       # imm = 0x7EFEFEFF
+1406f677: 03 d0                        	addl	%eax, %edx
+1406f679: 83 f0 ff                     	xorl	$-0x1, %eax
+1406f67c: 33 c2                        	xorl	%edx, %eax
+1406f67e: 83 c1 04                     	addl	$0x4, %ecx
+1406f681: a9 00 01 01 81               	testl	$0x81010100, %eax       # imm = 0x81010100
+1406f686: 74 e8                        	je	0x1406f670 <GetServerAPI+0x12a80>
+1406f688: 8b 41 fc                     	movl	-0x4(%ecx), %eax
+1406f68b: 84 c0                        	testb	%al, %al
+1406f68d: 74 32                        	je	0x1406f6c1 <GetServerAPI+0x12ad1>
+1406f68f: 84 e4                        	testb	%ah, %ah
+1406f691: 74 24                        	je	0x1406f6b7 <GetServerAPI+0x12ac7>
+1406f693: a9 00 00 ff 00               	testl	$0xff0000, %eax         # imm = 0xFF0000
+1406f698: 74 13                        	je	0x1406f6ad <GetServerAPI+0x12abd>
+1406f69a: a9 00 00 00 ff               	testl	$0xff000000, %eax       # imm = 0xFF000000
+1406f69f: 74 02                        	je	0x1406f6a3 <GetServerAPI+0x12ab3>
+1406f6a1: eb cd                        	jmp	0x1406f670 <GetServerAPI+0x12a80>
+1406f6a3: 8d 41 ff                     	leal	-0x1(%ecx), %eax
+1406f6a6: 8b 4c 24 04                  	movl	0x4(%esp), %ecx
+1406f6aa: 2b c1                        	subl	%ecx, %eax
+1406f6ac: c3                           	retl
+1406f6ad: 8d 41 fe                     	leal	-0x2(%ecx), %eax
+1406f6b0: 8b 4c 24 04                  	movl	0x4(%esp), %ecx
+1406f6b4: 2b c1                        	subl	%ecx, %eax
+1406f6b6: c3                           	retl
+1406f6b7: 8d 41 fd                     	leal	-0x3(%ecx), %eax
+1406f6ba: 8b 4c 24 04                  	movl	0x4(%esp), %ecx
+1406f6be: 2b c1                        	subl	%ecx, %eax
+1406f6c0: c3                           	retl
+1406f6c1: 8d 41 fc                     	leal	-0x4(%ecx), %eax
+1406f6c4: 8b 4c 24 04                  	movl	0x4(%esp), %ecx
+1406f6c8: 2b c1                        	subl	%ecx, %eax
+1406f6ca: c3                           	retl
+1406f6cb: 55                           	pushl	%ebp
+1406f6cc: 8b ec                        	movl	%esp, %ebp
+1406f6ce: 56                           	pushl	%esi
+1406f6cf: ff 75 08                     	pushl	0x8(%ebp)
+1406f6d2: e8 f8 d3 ff ff               	calll	0x1406cacf <GetServerAPI+0xfedf>
+1406f6d7: ff 75 14                     	pushl	0x14(%ebp)
+1406f6da: ff 75 10                     	pushl	0x10(%ebp)
+1406f6dd: ff 75 0c                     	pushl	0xc(%ebp)
+1406f6e0: ff 75 08                     	pushl	0x8(%ebp)
+1406f6e3: e8 12 00 00 00               	calll	0x1406f6fa <GetServerAPI+0x12b0a>
+1406f6e8: ff 75 08                     	pushl	0x8(%ebp)
+1406f6eb: 8b f0                        	movl	%eax, %esi
+1406f6ed: e8 2f d4 ff ff               	calll	0x1406cb21 <GetServerAPI+0xff31>
+1406f6f2: 83 c4 18                     	addl	$0x18, %esp
+1406f6f5: 8b c6                        	movl	%esi, %eax
+1406f6f7: 5e                           	popl	%esi
+1406f6f8: 5d                           	popl	%ebp
+1406f6f9: c3                           	retl
+1406f6fa: 55                           	pushl	%ebp
+1406f6fb: 8b ec                        	movl	%esp, %ebp
+1406f6fd: 56                           	pushl	%esi
+1406f6fe: 8b 75 08                     	movl	0x8(%ebp), %esi
+1406f701: 57                           	pushl	%edi
+1406f702: 8b 46 0c                     	movl	0xc(%esi), %eax
+1406f705: a8 83                        	testb	$-0x7d, %al
+1406f707: 74 70                        	je	0x1406f779 <GetServerAPI+0x12b89>
+1406f709: 8b 7d 14                     	movl	0x14(%ebp), %edi
+1406f70c: 85 ff                        	testl	%edi, %edi
+1406f70e: 74 0a                        	je	0x1406f71a <GetServerAPI+0x12b2a>
+1406f710: 83 ff 01                     	cmpl	$0x1, %edi
+1406f713: 74 05                        	je	0x1406f71a <GetServerAPI+0x12b2a>
+1406f715: 83 ff 02                     	cmpl	$0x2, %edi
+1406f718: 75 5f                        	jne	0x1406f779 <GetServerAPI+0x12b89>
+1406f71a: 24 ef                        	andb	$-0x11, %al
+1406f71c: 83 ff 01                     	cmpl	$0x1, %edi
+1406f71f: 89 46 0c                     	movl	%eax, 0xc(%esi)
+1406f722: 75 0f                        	jne	0x1406f733 <GetServerAPI+0x12b43>
+1406f724: 56                           	pushl	%esi
+1406f725: e8 89 00 00 00               	calll	0x1406f7b3 <GetServerAPI+0x12bc3>
+1406f72a: 01 45 0c                     	addl	%eax, 0xc(%ebp)
+1406f72d: 59                           	popl	%ecx
+1406f72e: 11 55 10                     	adcl	%edx, 0x10(%ebp)
+1406f731: 33 ff                        	xorl	%edi, %edi
+1406f733: 56                           	pushl	%esi
+1406f734: e8 cc de ff ff               	calll	0x1406d605 <GetServerAPI+0x10a15>
+1406f739: 8b 46 0c                     	movl	0xc(%esi), %eax
+1406f73c: 59                           	popl	%ecx
+1406f73d: a8 80                        	testb	$-0x80, %al
+1406f73f: 74 07                        	je	0x1406f748 <GetServerAPI+0x12b58>

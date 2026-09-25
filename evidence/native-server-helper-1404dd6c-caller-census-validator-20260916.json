@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "checks": {
+    "full_disassembly_bytes": true,
+    "full_disassembly_lines": true,
+    "exact_helper_call_count_24": true,
+    "caller_census_matches_full_scan": true,
+    "pointer_precise_bitmap_notation": true,
+    "pointer_precise_record_table_notation": true,
+    "all_provenance_paths_exist": true
+  },
+  "observed": {
+    "disassembly_bytes": 9074849,
+    "disassembly_lines": 148661,
+    "helper": "0x1404DD6C",
+    "exact_call_count": 24,
+    "external_same_table_access_promoted": 0,
+    "external_same_table_access_status": "open_pending_reaching_definition"
+  },
+  "artifact": "evidence/native-server-helper-1404dd6c-caller-census-20260916.json",
+  "predicate_artifact": "evidence/native-server-helper-1404dd6c-indexed-write-consumer-search-20260916.json",
+  "method": "Python full-file scan; tool inventory confirms Python availability while r2, IDA, and Ghidra are unavailable in this workstation."
+}

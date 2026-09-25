@@ -1,0 +1,14 @@
+{
+  "artifact":"native-server-inline-bitmap-14092038-census",
+  "date":"2026-09-16",
+  "scope":{"source":"evidence/native-server-full-disassembly-20260916.txt","target":"0x14092038"},
+  "derived_from":[
+    {"path":"evidence/native-server-full-disassembly-20260916.txt","sha256":"407dcf3bbb495d0df70c22fdfe4303e26f4c6f84b2cbb681166d71f1515e4669"},
+    {"path":"evidence/native-server-inline-bitmap-14092038-census-validator.py","sha256":"9e57ff1bbc1e6e0d7273afa0d70640fec3d6f429d69065dc7967f3f23759bc4b"}
+  ],
+  "references":[{"address":"0x1404BCFC","role":"owner constructor writes vtable to inline owner+0x24"},{"address":"0x1404BE32","role":"owner cleanup restores vtable at inline owner+0x24"},{"address":"0x1404BFC0","role":"inline subobject cleanup writes vtable at receiver+0x00"}],
+  "negative_result":"No fourth exact immediate reference to 0x14092038 exists in the complete disassembly text; therefore no separate constructor/initializer entry for this vtable is statically exposed by this source.",
+  "field_writer_attribution":"No post-publication writer to owner+0x2C/+0x30 is assigned to this specific global alias from the exact-reference census; generic same-offset writers remain unattributed.",
+  "classification":{"PROVEN":["The complete source text contains exactly three immediate references to 0x14092038 at 0x1404BCFC, 0x1404BE32, and 0x1404BFC0.","The three references are owner construction, owner cleanup, and inline-subobject cleanup paths."],"INFERRED":["The available disassembly does not expose a standalone constructor symbol for vtable 0x14092038."],"OPEN":["Runtime or indirect vtable initialization through data/resource code not represented as an immediate constant reference.","Which generic +0x2C/+0x30 writers receive the global owner alias."],"CONTRADICTED":[]},
+  "provenance":["evidence/native-server-full-disassembly-20260916.txt"]
+}

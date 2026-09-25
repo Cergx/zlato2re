@@ -1,0 +1,22 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "status": "Supersedes the historical console_lines interpretation; this loop uses debug_info.",
+  "correction": "The loop at 0x120CC2D6..0x120CC365 consumes the resource requested with key address 0x12125560, whose raw bytes are debug_info\\0.",
+  "routine": "GetClientAPI +0x1A4A..+0x1B1A (0x120CC2D6..0x120CC365)",
+  "record_layout": {
+    "record_pointer": "array[index]",
+    "entry_count": "+0x339C",
+    "fixed_x": "+0x04",
+    "initial_y": "+0x08",
+    "first_entry": "+0x10",
+    "entry_stride": "0x108 bytes"
+  },
+  "render": {
+    "entry_pointer": "record+0x10+entry_index*0x108",
+    "x_argument": "record+0x04",
+    "y_argument": "record+0x08 + cumulative advance",
+    "helper": "0x12030584(HDC, x_argument, y_argument, entry_pointer)"
+  },
+  "certainty": "The fixed-X/cumulative-Y coordinate flow and 0x108 stride are directly established. Resource identity is debug_info; no console_lines claim remains."
+}

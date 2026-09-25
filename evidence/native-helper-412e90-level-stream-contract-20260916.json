@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded level-loader stream reader inspection",
+  "provenance":["evidence/native-helper-412e90-level-stream-20260916.txt","evidence/native-level-loader-stream-setup-callsite-20260916.txt","evidence/native-helper-412e6c-contract-20260916.json"],
+  "classification":{
+    "PROVEN":["0x00412E90 and 0x00412EC4 receive ECX as the stream base, read cursor [ECX+0x200C], and enforce limit [ECX+0x2008].","Both read two bytes at stream_base+cursor in little-endian order and advance cursor by 2 at 0x00412EB3/0x00412EE7.","0x00412E90 sign-extends the 16-bit result; 0x00412EC4 zero-extends it.","The proven level-loader callsite at 0x004103E4 computes EBX = ESI + 0x11C with LEA, then passes that address as ECX; therefore the stream base is the inline subobject address ESI+0x11C, not a pointer loaded from field [ESI+0x11C].","Bounds failure returns -1 without advancing the cursor."],
+    "INFERRED":["The level-loader object embeds the bounded byte-stream state inline at offset +0x11C; its stream fields are +0x2008/+0x200C relative to that inline subobject."],
+    "OPEN":["Where the inline stream's +0x2004 capacity and +0x2008 limit are populated for this exact ESI object.","Whether the stream bytes begin at the inline subobject base or in an adjacent backing region."],
+    "CONTRADICTED":["The prior pointer/reference interpretation of ESI+0x11C.","The hypothesis that level-loader +0x11C is merely a scalar/string field; it is used as the base of the bounded parser stream."]
+  },
+  "decision":"Correct the model: ESI+0x11C is an inline stream subobject, established by LEA at 0x004103E4; stop searching for a pointer assignment to [ESI+0x11C].",
+  "next_preferred_step":"Trace writes to the inline stream fields +0x2004/+0x2008/+0x200C relative to ESI+0x11C before 0x004103E4."
+}

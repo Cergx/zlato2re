@@ -1,0 +1,14 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "helper": "0x12008E00",
+  "facts": {
+    "payload_rectangle_setup": "The helper reads a four-DWORD payload rectangle at stack +0x08 and passes its address plus the four rectangle fields to indirect routine *0x120F52C8. Existing import mapping identifies 0x120F52C8 as Win32 SetRect, not a decoder; the call initializes a local RECT-like structure. A second local rectangle is initialized from ECX fields +0xB4/+0xB8.",
+    "clip_geometry": "It combines the payload rectangle with the ECX-derived bounds, rejects non-overlapping rectangles, and computes clipped source/destination offsets before entering the pixel loop.",
+    "palette_or_pixel_table": "A byte from ECX+0xC2 selects entries from a 16-bit lookup table referenced through a local pointer; the selected values are expanded into MMX registers for the inner loop.",
+    "pixel_compositing": "The inner loop reads packed source data, applies masks/constants loaded from globals 0x1210FCE0/0x1210FCE8/0x1210FCF0, shifts and combines channels, and writes packed 16-bit output through MMX operations.",
+    "state_gate": "The path branches on ECX+0xC4 == 1 before deriving the source/read base from ECX+0x88 and row stride ECX+0xB4. The payload-derived -0x88 local is the destination/read-modify-write base in the inner loop.",
+    "downstream_boundary": "This is a clipped packed-pixel compositor path, not merely coordinate bookkeeping. The source asset category remains unresolved; no sprite, shadow, mask, or effect name is assigned."
+  },
+  "conclusion": "The mode-specific helper reaches a packed-pixel compositing pipeline: RECT setup through imported SetRect, rectangle clipping, table/palette expansion, channel masking, and 16-bit output. Semantic asset naming remains deferred until upstream payload/source provenance is traced."
+}

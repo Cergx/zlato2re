@@ -1,0 +1,62 @@
+
+E:/Games/zlato22/GoldenLand.exe:	file format coff-i386
+
+Disassembly of section .text:
+
+00401000 <.text>:
+  4103f0: 00 89 86 58 23 00            	addb	%cl, 0x235886(%ecx)
+  4103f6: 00 8b cb e8 fa 2a            	addb	%cl, 0x2afae8cb(%ebx)
+  4103fc: 00 00                        	addb	%al, (%eax)
+  4103fe: 89 86 54 23 00 00            	movl	%eax, 0x2354(%esi)
+  410404: 8b cb                        	movl	%ebx, %ecx
+  410406: e8 85 2a 00 00               	calll	0x412e90 <.text+0x11e90>
+  41040b: 8b 0d 58 d8 46 00            	movl	0x46d858, %ecx
+  410411: 89 86 60 23 00 00            	movl	%eax, 0x2360(%esi)
+  410417: 8b 01                        	movl	(%ecx), %eax
+  410419: ff 90 e4 00 00 00            	calll	*0xe4(%eax)
+  41041f: 8b 0d 58 d8 46 00            	movl	0x46d858, %ecx
+  410425: ff b6 60 23 00 00            	pushl	0x2360(%esi)
+  41042b: 8b 01                        	movl	(%ecx), %eax
+  41042d: ff 50 34                     	calll	*0x34(%eax)
+  410430: 8b cb                        	movl	%ebx, %ecx
+  410432: e8 09 2b 00 00               	calll	0x412f40 <.text+0x11f40>
+  410437: 8a 10                        	movb	(%eax), %dl
+  410439: 84 d2                        	testb	%dl, %dl
+  41043b: 74 5a                        	je	0x410497 <.text+0xf497>
+  41043d: 8b 15 c8 9b 46 00            	movl	0x469bc8, %edx
+  410443: 8b 8a 8c 00 00 00            	movl	0x8c(%edx), %ecx
+  410449: 85 c9                        	testl	%ecx, %ecx
+  41044b: 75 0c                        	jne	0x410459 <.text+0xf459>
+  41044d: 8b 0d 64 9d 46 00            	movl	0x469d64, %ecx
+  410453: 50                           	pushl	%eax
+  410454: 8b 11                        	movl	(%ecx), %edx
+  410456: ff 52 7c                     	calll	*0x7c(%edx)
+  410459: 8b 0d 68 c3 46 00            	movl	0x46c368, %ecx
+  41045f: 68 27 01 00 00               	pushl	$0x127                  # imm = 0x127
+  410464: 8b 01                        	movl	(%ecx), %eax
+  410466: ff 50 30                     	calll	*0x30(%eax)
+  410469: 8b 0d 58 d8 46 00            	movl	0x46d858, %ecx
+  41046f: 50                           	pushl	%eax
+  410470: 8b 11                        	movl	(%ecx), %edx
+  410472: ff 52 10                     	calll	*0x10(%edx)
+  410475: ff 15 8c d8 46 00            	calll	*0x46d88c
+  41047b: 8b 0d 68 c3 46 00            	movl	0x46c368, %ecx
+  410481: 68 29 01 00 00               	pushl	$0x129                  # imm = 0x129
+  410486: 8b 01                        	movl	(%ecx), %eax
+  410488: ff 50 30                     	calll	*0x30(%eax)
+  41048b: 8b 0d 58 d8 46 00            	movl	0x46d858, %ecx
+  410491: 50                           	pushl	%eax
+  410492: 8b 11                        	movl	(%ecx), %edx
+  410494: ff 52 10                     	calll	*0x10(%edx)
+  410497: 5b                           	popl	%ebx
+  410498: 5e                           	popl	%esi
+  410499: c3                           	retl
+  41049a: 90                           	nop
+  41049b: 90                           	nop
+  41049c: 55                           	pushl	%ebp
+  41049d: 8b ec                        	movl	%esp, %ebp
+  41049f: 6a ff                        	pushl	$-0x1
+  4104a1: 68 8c 15 44 00               	pushl	$0x44158c               # imm = 0x44158C
+  4104a6: 64 a1 00 00 00 00            	movl	%fs:0x0, %eax
+  4104ac: 50                           	pushl	%eax
+  4104ad: 64 89 25 00 00 00 00         	movl	%esp, %fs:0x0

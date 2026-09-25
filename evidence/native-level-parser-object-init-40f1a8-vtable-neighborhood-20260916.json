@@ -1,0 +1,221 @@
+{
+  "binary": "E:\\Games\\zlato22\\GoldenLand.exe",
+  "base_va": "0x400000",
+  "reference_file_offset": "0x4e3c8",
+  "range": [
+    "0x4e388",
+    "0x4e428"
+  ],
+  "entries": [
+    {
+      "file_offset": "0x4e388",
+      "va": "0x481388",
+      "dword": "0x0"
+    },
+    {
+      "file_offset": "0x4e38c",
+      "va": "0x48138c",
+      "dword": "0x441538"
+    },
+    {
+      "file_offset": "0x4e390",
+      "va": "0x481390",
+      "dword": "0x19930520"
+    },
+    {
+      "file_offset": "0x4e394",
+      "va": "0x481394",
+      "dword": "0x3"
+    },
+    {
+      "file_offset": "0x4e398",
+      "va": "0x481398",
+      "dword": "0x4813b0"
+    },
+    {
+      "file_offset": "0x4e39c",
+      "va": "0x48139c",
+      "dword": "0x0"
+    },
+    {
+      "file_offset": "0x4e3a0",
+      "va": "0x4813a0",
+      "dword": "0x0"
+    },
+    {
+      "file_offset": "0x4e3a4",
+      "va": "0x4813a4",
+      "dword": "0x0"
+    },
+    {
+      "file_offset": "0x4e3a8",
+      "va": "0x4813a8",
+      "dword": "0x0"
+    },
+    {
+      "file_offset": "0x4e3ac",
+      "va": "0x4813ac",
+      "dword": "0x0"
+    },
+    {
+      "file_offset": "0x4e3b0",
+      "va": "0x4813b0",
+      "dword": "0xffffffff"
+    },
+    {
+      "file_offset": "0x4e3b4",
+      "va": "0x4813b4",
+      "dword": "0x441580"
+    },
+    {
+      "file_offset": "0x4e3b8",
+      "va": "0x4813b8",
+      "dword": "0xffffffff"
+    },
+    {
+      "file_offset": "0x4e3bc",
+      "va": "0x4813bc",
+      "dword": "0x441574"
+    },
+    {
+      "file_offset": "0x4e3c0",
+      "va": "0x4813c0",
+      "dword": "0xffffffff"
+    },
+    {
+      "file_offset": "0x4e3c4",
+      "va": "0x4813c4",
+      "dword": "0x44155c"
+    },
+    {
+      "file_offset": "0x4e3c8",
+      "va": "0x4813c8",
+      "dword": "0x40f1a8"
+    },
+    {
+      "file_offset": "0x4e3cc",
+      "va": "0x4813cc",
+      "dword": "0x40f238"
+    },
+    {
+      "file_offset": "0x4e3d0",
+      "va": "0x4813d0",
+      "dword": "0x40f43c"
+    },
+    {
+      "file_offset": "0x4e3d4",
+      "va": "0x4813d4",
+      "dword": "0x40fb88"
+    },
+    {
+      "file_offset": "0x4e3d8",
+      "va": "0x4813d8",
+      "dword": "0x40fc2c"
+    },
+    {
+      "file_offset": "0x4e3dc",
+      "va": "0x4813dc",
+      "dword": "0x411e84"
+    },
+    {
+      "file_offset": "0x4e3e0",
+      "va": "0x4813e0",
+      "dword": "0x5f435653"
+    },
+    {
+      "file_offset": "0x4e3e4",
+      "va": "0x4813e4",
+      "dword": "0x646142"
+    },
+    {
+      "file_offset": "0x4e3e8",
+      "va": "0x4813e8",
+      "dword": "0x5f435653"
+    },
+    {
+      "file_offset": "0x4e3ec",
+      "va": "0x4813ec",
+      "dword": "0x706f4e"
+    },
+    {
+      "file_offset": "0x4e3f0",
+      "va": "0x4813f0",
+      "dword": "0x5f435653"
+    },
+    {
+      "file_offset": "0x4e3f4",
+      "va": "0x4813f4",
+      "dword": "0x63736944"
+    },
+    {
+      "file_offset": "0x4e3f8",
+      "va": "0x4813f8",
+      "dword": "0x656e6e6f"
+    },
+    {
+      "file_offset": "0x4e3fc",
+      "va": "0x4813fc",
+      "dword": "0x7463"
+    },
+    {
+      "file_offset": "0x4e400",
+      "va": "0x481400",
+      "dword": "0x5f435653"
+    },
+    {
+      "file_offset": "0x4e404",
+      "va": "0x481404",
+      "dword": "0x6f636552"
+    },
+    {
+      "file_offset": "0x4e408",
+      "va": "0x481408",
+      "dword": "0x63656e6e"
+    },
+    {
+      "file_offset": "0x4e40c",
+      "va": "0x48140c",
+      "dword": "0x74"
+    },
+    {
+      "file_offset": "0x4e410",
+      "va": "0x481410",
+      "dword": "0x5f435653"
+    },
+    {
+      "file_offset": "0x4e414",
+      "va": "0x481414",
+      "dword": "0x6e697250"
+    },
+    {
+      "file_offset": "0x4e418",
+      "va": "0x481418",
+      "dword": "0x74"
+    },
+    {
+      "file_offset": "0x4e41c",
+      "va": "0x48141c",
+      "dword": "0x5f435653"
+    },
+    {
+      "file_offset": "0x4e420",
+      "va": "0x481420",
+      "dword": "0x65696c43"
+    },
+    {
+      "file_offset": "0x4e424",
+      "va": "0x481424",
+      "dword": "0x6e49746e"
+    }
+  ],
+  "classification": {
+    "PROVEN": [
+      "File-offset-aware DWORD dump around mapped reference saved."
+    ],
+    "INFERRED": [],
+    "OPEN": [
+      "Which DWORDs are live vtable entries."
+    ],
+    "CONTRADICTED": []
+  }
+}

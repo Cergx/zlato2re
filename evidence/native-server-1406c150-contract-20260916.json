@@ -1,0 +1,28 @@
+{
+  "artifact": "native-server-1406c150-contract",
+  "date": "2026-09-16",
+  "binary": "E:\\Games\\zlato2\\Server.dll",
+  "image_base": "0x14000000",
+  "disassembly": "evidence/native-server-1406c150-contract-20260916.txt",
+  "disassembly_sha256": "92aa6412038c7d526eed04e7d114763acd051592c7cbcfa715e387853698fd1f",
+  "allocator_contract": "evidence/native-server-1406c18e-contract-20260916.json",
+  "allocator_contract_sha256": "527cd98c23326e4a2228c44f853e0ef6523304e4ec0554504bdab230c04fec83",
+  "entry": "0x1406C150",
+  "PROVEN": [
+    "0x1406C150 is a leaf wrapper from the caller perspective: it pushes global dword 0x14088F38 and its single caller-supplied argument, calls 0x1406C162, pops both stack arguments, and returns EAX unchanged.",
+    "0x1406C162 receives the wrapper global at [ESP+4] and the caller-supplied value at [ESP+8].",
+    "0x1406C162 first compares [ESP+4] against unsigned threshold -0x20; the out-of-range branch returns zero.",
+    "The in-range path calls 0x1406C18E with [ESP+4], returns a nonzero EAX immediately, and otherwise may retry through 0x140716A4 before returning zero.",
+    "In the event-09 callers, the caller-supplied value is the size expression (EDI*4)+4 at 0x140717E2/0x140717E9 or the size value at 0x1407181F; the wrapper result is tested for zero."
+  ],
+  "INFERRED": [
+    "The wrapper is a size-checked front end to the proven 0x1406C18E allocator facade; callers pass computed sizes and branch on a NULL-like zero result.",
+    "The exact roles of global 0x14088F38 and retry helper 0x140716A4 remain unresolved."
+  ],
+  "OPEN": [
+    "Backend semantics of 0x140706C2 and 0x14071165 inside 0x1406C18E.",
+    "What object or state global 0x14088F38 represents."
+  ],
+  "CONTRADICTED": [],
+  "result": "1406c150_one_argument_size_checked_wrapper"
+}

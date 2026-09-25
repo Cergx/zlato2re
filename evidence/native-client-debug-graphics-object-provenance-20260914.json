@@ -1,0 +1,26 @@
+{
+  "date": "2026-09-14",
+  "subject": "Debug graphics object provenance and out-parameter consumer",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "manager": {
+    "allocation": "0x120CAAF5 allocates 0x4854 bytes",
+    "constructor": "0x120CAB19 calls 0x12026658",
+    "global": "0x120CAB21 stores manager at 0x1210FD04",
+    "vtable": "0x1202665F initializes manager vtable to 0x121243A0",
+    "selected_fields": "Constructor zeroes manager+0x442C and manager+0x4434; later initialization writers are not resolved in this pass."
+  },
+  "debug_renderer": {
+    "site": "0x1203509C",
+    "selection": "Selects manager+0x442C when [ESI+0x00] is nonzero, otherwise manager+0x4434.",
+    "object_store": "Stores selected object at 0x12110804.",
+    "acquire_call": "Loads selected->vtable and calls slot +0x44 with explicit self and pointer to a zeroed local at 0x1203510F-0x12035124.",
+    "result": "Signed result is tested with jl; only nonnegative results continue.",
+    "out_value_use": "The same local is passed as an argument to text helper 0x120a1b50 from callers 0x1204D688/0x1204D6C8, and 0x120a1b50 passes it as the fourth argument to 0x12030584 at 0x120a1c4c-0x120a1c52.",
+    "release_call": "Selected object slot +0x68 is called after text helper at 0x1203514B-0x12035153 and directly in callers 0x1204D6A9/0x1204D6E9."
+  },
+  "interpretation": {
+    "proven": "Object selection, vtable dispatch, signed-result gate, out-local propagation, text-helper consumption, and paired +0x68 dispatch.",
+    "not_proven": "Concrete vtable targets, COM identity, HDC semantics, and exact type of the out-local."
+  },
+  "status": "static ABI/dataflow trace extended; vtable implementation remains unresolved"
+}

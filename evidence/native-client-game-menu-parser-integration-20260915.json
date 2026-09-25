@@ -1,0 +1,16 @@
+{
+  "date":"2026-09-15",
+  "binary":"E:/Games/zlato22/Client.dll",
+  "caller":"0x1208A1D0",
+  "script_resource":"0x1212CCA0",
+  "object_context":"game_menu_object+0x04",
+  "call":"0x1208A20A -> 0x1203F95C",
+  "arguments":"ECX=game_menu_object+0x04; script resource=0x1212CCA0; two trailing zero arguments",
+  "parser_internal":"0x1203F95C initializes the parser context, invokes 0x120421AC, and then runs 0x1203E6E4 over the resulting GUI object chain",
+  "object_fields_after_parse":[
+    "parent/root object uses +0x04 as GUI parser context",
+    "event processor 0x1203E6E4 consumes resulting child object fields +0x40/+0xC0/+0xC4",
+    "lookup path later uses parent +0x9C through 0x1203FBD4"
+  ],
+  "conclusion":"The game-menu script is parsed directly into the game-menu GUI context, not through a separate opaque adapter. OBJECT_ID parser_frame+0x40 therefore reaches the GUI object construction path, but the exact child-field copy remains unresolved between 0x120421AC and the object-chain insertion."
+}

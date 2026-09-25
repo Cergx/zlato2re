@@ -1,0 +1,31 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded branch-specific static dataflow for EDI between environment acquisition/conversion and cleanup",
+  "provenance":["evidence/native-parser-dispatcher-full-disassembly-20260916.txt:75816-75939","evidence/native-parser-4430c8-free-environment-contract-20260916.json","evidence/native-parser-4374f0-allocation-and-edi-origin-20260916.json"],
+  "classification":{
+    "PROVEN":[
+      "The branch at 0x43CB1C calls IAT 0x004430BC and stores its return in ESI; the branch at 0x43CB30 calls IAT 0x004430C0 and stores its return in EDI at 0x43CB38.",
+      "The 0x43CB30 path writes its environment-acquisition return into EDI at 0x43CB38 and jumps to 0x43CBDE; when nonzero it proceeds directly to the byte scan at 0x43CBEE. Separately, on the mode-2 path, null EDI at 0x43CBDE takes 0x43CBE2→0x43CBE8, which acquires and refreshes EDI before the same scan; cleanup argument push is 0x43CC1F.",
+      "Primary COFF import mapping identifies IAT 0x00443134 as KERNEL32.WideCharToMultiByte, slot 69; 0x43CB7F loads that function pointer into EDI and 0x43CB94 calls it.",
+      "The conversion call overwrites the prior EDI register value before the conditional 0x43CBE8 refresh; the refresh is not unconditional on every control-flow path.",
+      "The 0x43CB9C allocation call receives the conversion return in EBP, and its successful pointer is written into ESI at 0x43CBA5 before the 0x00438750 copy at 0x43CC17.",
+      "The static range contains branch-dependent EDI writes. COFF import mapping identifies 0x004430C4 as KERNEL32.FreeEnvironmentStringsW, slot 41. The wide path calls it at 0x43CBCF with ESI."
+    ],
+    "INFERRED":[
+      "The 0x43CB30→0x43CB38→0x43CBDE→0x43CBEE path, and separately the null-EDI 0x43CBDE→0x43CBE2→0x43CBE8 path, make EDI the acquired ANSI environment block later freed by FreeEnvironmentStringsA.",
+      "The 0x43CB1C wide-environment path uses ESI as the acquired block and converts it through WideCharToMultiByte.",
+      "The 0x0043CC17 copy prepares a separately allocated buffer in ESI from data held in EDI after branch-specific processing."
+    ],
+    "OPEN":[
+      "Exact internal policy represented by 0x46C580 mode values after the now-proven W/ANSI import identities.",
+      "Whether 0x43CBCF is the complete wide-path cleanup and how its return/control flow is consumed.",
+      "Exact conversion ABI and output-buffer semantics at 0x43CB94/0x43CBB6."
+    ],
+    "CONTRADICTED":[
+      "The prior negative claim that no instruction writes EDI between 0x43CB7F and 0x43CC20.",
+      "The prior merged-branch claim that 0x43CB30 can fall through 0x43CBE2; direct nonzero EDI jumps to 0x43CBDE and only null EDI takes 0x43CBE2.",
+      "The claim that 0x004374F0 forms environment data rather than allocating the EBP-sized destination."
+    ]
+  },
+  "decision":"The wide path is now attributed: 0x43CB1C obtains the W environment block in ESI, conversion uses WideCharToMultiByte at 0x43CB94/0x43CBB6, and 0x43CBCF calls FreeEnvironmentStringsW via IAT 0x004430C4. ANSI paths use EDI and cleanup via push 0x43CC1F→0x43CC20. Exact conversion stack semantics remain open."
+}

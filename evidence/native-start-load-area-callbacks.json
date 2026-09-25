@@ -1,0 +1,29 @@
+{
+  "callbacks": {
+    "single_start": {
+      "range": "0x0041D8B0..0x0041D8D7",
+      "abi": "cdecl/no arguments",
+      "flow": [
+        "[0x469C90]+0x8C=1",
+        "call [0x46D830]->vtable+0x04",
+        "ECX=[0x469A08]; push 0; call 0x00418600",
+        "ret"
+      ],
+      "role": "single-player start transition; exact vtable +0x04 semantic OPEN"
+    },
+    "load_area": {
+      "range": "0x0041D828..0x0041D868",
+      "argument": "cdecl arg1 at [ESP+4]; passed in ECX to 0x00402B0C, not on its stack",
+      "flow": [
+        "load_area receives cdecl arg1 at [ESP+4]",
+        "mov ecx,arg1; call 0x00402B0C (object method; no stack forward)",
+        "push EAX returned by 0x00402B0C; call 0x00402354(ECX=state object, stack string pointer)",
+        "[0x469C90]+0x8C=1",
+        "ECX=[0x469A08]; push 0; call 0x00418600"
+      ],
+      "role": "area/load state switch; area identity OPEN",
+      "helper_abi": "0x00402B0C: thiscall-like, ECX=load_area arg1, plain ret; no stack argument"
+    }
+  },
+  "runtime_status": "static only"
+}

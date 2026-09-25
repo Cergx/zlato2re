@@ -1,0 +1,52 @@
+{
+  "schema": "zlato2re.native-wave-asset-validation.v1",
+  "wave_declarations": 8430,
+  "sound_files": 1857,
+  "resolved_exact_or_unique_extensionless": 8429,
+  "missing": [
+    "sounds\\click"
+  ],
+  "ambiguous": [],
+  "unresolved_candidate_basenames": {
+    "click": [
+      "sounds/storage_test/click.wav",
+      "sounds/ui/click.wav",
+      "sounds/ui/inventory/click.wav"
+    ]
+  },
+  "normalization": "slash/case normalization; .wav/.ogg extensionless matching",
+  "status": "all wave paths are covered by extracted files or manifest-listed archive entries; one root click asset is not extracted and runtime package precedence is unproven",
+  "archive_manifest_resolution": {
+    "wave": "sounds\\click",
+    "manifest": "resources/pak-patch-manifest.json",
+    "pak": "sounds.update.3.pak",
+    "entry": "sounds/click.ogg",
+    "size": 6124,
+    "sha256": "ec8ab4b2c87ae6a802f035ac85978b87d975ea9a108eb6a09fd251c452dbec7b",
+    "consumer": "scripts/shaders/save_slot_focus.ssh",
+    "archive_file_present_in_workspace": false,
+    "verification_status": "manifest-listed/hash-backed only; archive payload not present for extraction/hash verification"
+  },
+  "resolved_via_archive_manifest": 1,
+  "effective_unresolved_count": 0,
+  "extracted_resolved": 8429,
+  "manifest_resolved": 1,
+  "resolved_qualifier": "8429 extracted files; 1 archive/hash-backed manifest entry, not extracted",
+  "pak_manifest_crosscheck": {
+    "manifest_sources": [
+      "resources/pak-base-manifest.json",
+      "resources/pak-manifest.json",
+      "resources/pak-patch-manifest.json"
+    ],
+    "manifest_sound_entries": 1858,
+    "unique_wave_paths": 594,
+    "extensionless_normalized_missing": 0,
+    "normalization": "case/slash normalization and wav/ogg extension removal"
+  },
+  "manifest_hash_validation": {
+    "manifest_sound_entries": 1858,
+    "extracted_entries_hash_checked": 1857,
+    "sha256_mismatches": 0,
+    "status": "all 1857 extracted sound files match manifest SHA-256; click remains manifest-listed only"
+  }
+}

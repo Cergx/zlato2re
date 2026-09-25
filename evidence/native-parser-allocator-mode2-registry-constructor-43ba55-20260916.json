@@ -1,0 +1,34 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded mode-2 registry constructor and insertion recovery",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74233-74334",
+    "evidence/native-parser-allocator-mode2-page-lifecycle-20260916.json",
+    "evidence/native-parser-allocator-mode2-node-writer-filtered-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x0043BA55 is the registry-node constructor/initializer path: after root-state check it either selects root 0x00448E30 or allocates a 0x2020-byte node through HeapAlloc IAT 0x0044316C.",
+      "A newly allocated non-root node is linked into the doubly linked registry using node+0x00/node+0x04 and global head storage 0x00448E34; the root node constant is 0x00448E30.",
+      "The constructor reserves a 0x400000-byte region through VirtualAlloc IAT 0x00443084 with push order (flProtect=0x04, flAllocationType=0x2000, dwSize=0x400000, lpAddress=0), then commits 0x10000 bytes at the returned base with push order (flProtect=0x04, flAllocationType=0x1000, dwSize=0x10000, lpAddress=reserved_base). The commit result is tested only for nonzero; after zero-fill, the later 0x0043BB45–0x0043BB4C loop compares cursor EDI against reserved_base+0x10000.",
+      "Node fields are initialized as follows: +0x08 points to node+0x18, +0x0C points to node+0x98, +0x10 stores the reserved base, and +0x14 stores reserved base+0x400000.",
+      "The 0x400 records beginning at node+0x18 are initialized with second field 0xF1; the first 0x10 records receive 0xF0 and the remaining records receive -1.",
+      "If the initial VirtualAlloc/commit sequence fails, the reserved region is released with VirtualFree(MEM_RELEASE); non-root allocated nodes are freed through the private heap."
+    ],
+    "INFERRED":[
+      "The previously unresolved node+0x18 address is the first 8-byte record of the page-state table, not an independent scalar terminal field.",
+      "The 0x400000 reserved region is divided into 0x1000 pages and represented by 0x400 table records; the first 0x10 records correspond to the committed 0x10000-byte region and receive 0xF0, while the remainder receive -1.",
+      "The +0x18 teardown check tests page-state slot 0, while the subsequent +0x20 scan checks slots 1..0x3FF."
+    ],
+    "OPEN":[
+      "Exact meaning of each record's second field 0xF1.",
+      "Whether every page record maps one-to-one to the full 0x400000-byte region under all allocation paths.",
+      "Why the first 0x10 committed records use 0xF0 rather than another active-state value."
+    ],
+    "CONTRADICTED":[
+      "The hypothesis that node+0x18 is a separately written node-level terminal field with an unseen direct -1 writer.",
+      "The hypothesis that no mode-2 node writer was present in the examined 0x0043A000..0x0043C000 range."
+    ]
+  },
+  "decision":"Model node+0x18 as page-state slot 0; reconcile the 0x10000-byte initial commit and first 0x10 records with 0x0043BBEF's page decommit scan and 0x0043BB99's complete sentinel scan."
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "zlato2re.native-run-comparison.v1",
+  "status": "PARTIAL",
+  "runs": [
+    {"label":"startup-capture-1","frame":"evidence/native-startup-window.png","sha256":"7297f419c20e443b9a1d4836023171700d7f03eab01f16fd4796d0c1021efc08"},
+    {"label":"resource-probe-run","frame":"evidence/native-current-window.png","sha256":"c5a555baba8d3142815f13d564af46aa58dff828ffd6feda9f6f5f64af276385","pid":13648,"dxwnd_pid":31012}
+  ],
+  "same_observed_scene": true,
+  "same_visible_controls": ["Играть", "Загрузить", "Сетевая игра", "Настройки", "Об авторах", "Выход"],
+  "frame_bytes_equal": false,
+  "unresolved": [
+    "No native level/gameplay transition was exercised",
+    "No game-owned .pak/resource CreateFile path was captured",
+    "No native recorder trace exists for cross-run semantic comparison",
+    "Frame difference may include animated menu/background state; no pixel-diff classification performed"
+  ],
+  "contradictions": "OPEN: no gameplay or recorder-level contradiction can be tested"
+}

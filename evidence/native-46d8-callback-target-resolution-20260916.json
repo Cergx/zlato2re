@@ -1,0 +1,53 @@
+{
+  "artifact": "native-46d8-callback-target-resolution",
+  "date": "2026-09-16",
+  "supersedes": [
+    "evidence/native-46d8-callback-slots-static-census-20260916.json",
+    "evidence/native-46d8-cross-module-census-20260916.json",
+    "evidence/native-46d8-version-module-census-20260916.json"
+  ],
+  "sources": {
+    "host_disassembly": "evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+    "host_disassembly_sha256": "79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+    "client_api_evidence": "evidence/native-client-api-getclientapi.json",
+    "server_disassembly": "evidence/native-server-primary-disassembly-1405cbf0-20260916.txt",
+    "client_binary_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "server_binary_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+  },
+  "validator": "evidence/native-46d8-callback-target-resolution-20260916-validator.py",
+  "validator_sha256": "ff915bc80ce6c68b04f526be26f25f0fc4a9fb9d9d4a953ae6244538548de185",
+  "targets": {
+    "0x0046D84C": {
+      "owner_block": "0x0046D840",
+      "owner_offset": "0x0C",
+      "loader_call": "0x0042C6AD -> GetClientAPI(0x0046C200, 0x0046D840)",
+      "registration": "Client.dll GetClientAPI writes output +0x0C = 0x120CA210",
+      "target": "0x120CA210",
+      "target_module": "Client.dll"
+    },
+    "0x0046D82C": {
+      "owner_block": "0x0046D820",
+      "owner_offset": "0x0C",
+      "loader_call": "0x0042C6BD -> GetServerAPI(0x0046C200, 0x0046D820)",
+      "registration": "Server.dll GetServerAPI writes output +0x0C = 0x1405CBC4",
+      "target": "0x1405CBC4",
+      "target_module": "Server.dll"
+    }
+  },
+  "PROVEN": [
+    "GoldenLand loader passes 0x0046D840 to GetClientAPI and 0x0046D820 to GetServerAPI.",
+    "Client GetClientAPI statically assigns 0x120CA210 to output offset +0x0C, which is address 0x0046D84C.",
+    "Server GetServerAPI statically assigns 0x1405CBC4 to output offset +0x0C, which is address 0x0046D82C.",
+    "Therefore callback target resolution is static and does not require a runtime writer to embed the host absolute slot address in the DLL."
+  ],
+  "INFERRED": [
+    "The two callbacks are API-table entries with identical one-argument cdecl ABI but different module ownership: Client for 0x0046D84C and Server for 0x0046D82C."
+  ],
+  "OPEN": [
+    "Runtime execution of these resolved targets and their downstream side effects remains uncorrelated to a live gameplay trace."
+  ],
+  "CONTRADICTED": [
+    "The earlier conclusion that no static writer/target could be recovered because the host slots are zero-fill is superseded; the writers operate through caller-provided output-block pointers in DLL exports."
+  ],
+  "result": "46d8_callback_targets_resolved_via_client_server_api_tables"
+}

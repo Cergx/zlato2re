@@ -1,0 +1,17 @@
+{
+  "identity": {
+    "pid": 9336,
+    "hwnd": "0x0807CE"
+  },
+  "input": "verified foreground Escape key-down then key-up",
+  "mapping": "container +0xE08+0x2B = 0x01 = DIK_ESCAPE",
+  "runtime_chain": [
+    "GetDeviceState buffer byte 0x01=0x80",
+    "A08[DIK_ESCAPE] = 0x80",
+    "Client 0x1208409E query +0x0C(0x2B) returned EAX=0x80",
+    "0x120840B1 action call 0x120838B0 reached"
+  ],
+  "visual_result": "exit confirmation dialog rendered: \u0412\u044b\u0445\u043e\u0434 \u0438\u0437 \u0438\u0433\u0440\u044b / \u0412\u044b \u0445\u043e\u0442\u0438\u0442\u0435 \u0432\u044b\u0439\u0442\u0438? with confirm/cancel controls",
+  "frame": "evidence/native-pid9336-after-escape-action.png",
+  "conclusion": "native Escape menu action confirmed; prior zero result was sampled before keyboard poll state update"
+}

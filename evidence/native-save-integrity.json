@@ -1,0 +1,9 @@
+{
+  "status": "UNCHANGED_AGAINST_BASELINE",
+  "target_root": "E:\\Games\\zlato22\\Saves",
+  "baseline": "runtime/inventory.json:dxwnd.saves",
+  "mismatches": [],
+  "observed_native_message": "Игра сохранена",
+  "gameplay_capture": "evidence/native-f8-latest.png",
+  "note": "No further save or input experiments should be run while the user shares focus."
+}

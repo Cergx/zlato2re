@@ -1,0 +1,18 @@
+{
+  "date": "2026-09-14",
+  "subject": "GDI font handle creation path",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "routine": {
+    "entry": "0x1202FFD0",
+    "font_call": "0x1203022A calls GDI32!CreateFontA with parameters derived from config/object fields.",
+    "font_result": "Returned HFONT is stored at local -0x1C.",
+    "wrapper_object": "Allocates 0x114-byte object at 0x12030241 and stores HFONT at object+0x00 at 0x12030299.",
+    "metrics": "Initializes object+0x04 from a graphics/config vtable call and copies a 0x108-byte text/font descriptor into object+0x0C..0x10B.",
+    "registration": "Passes the constructed object through 0x12004384 and 0x1202FDEC for registration/attachment; exact owner-cache assignment remains unresolved."
+  },
+  "connection": {
+    "text_helper": "0x12030584 selects the object/value reached through its owner state for SelectObject(hdc, HFONT).",
+    "certainty": "Font creation and HFONT storage in the 0x114-byte wrapper are proven; direct identity with owner+0x00 cache is not yet proven."
+  },
+  "status": "font provenance narrowed to concrete CreateFontA wrapper; registration consumer remains next static target"
+}

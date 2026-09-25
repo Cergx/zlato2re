@@ -1,0 +1,31 @@
+# Full-game startup
+
+The lab is not a renderer-only project. Start with `FULL_GAME_SCOPE.md`, then use this order.
+
+## Runtime check
+
+1. Verify `runtime/manifest.json` and `runtime/inventory.json`.
+2. Refresh the inventory with `python tools/snapshot_runtime.py` immediately before tracing.
+3. Preserve original saves; work on copied saves.
+4. Launch only through `runtime/launcher/dxwnd_zlato2.lnk` or `runtime/launcher/start-dxwnd.cmd`.
+5. Confirm the process uses `E:\\Games\\zlato22` and its `version.dll`.
+6. Record the selected save and compare hashes against the inventory.
+
+## Resource check
+
+1. Read `resources/manifest.json`.
+2. Treat `resources/unpacked/` as a legacy mixed working tree, not authoritative evidence.
+3. Use `resources/pak-manifest.json` for archive-entry hashes.
+4. Treat `resources/pak-base-manifest.json` and `resources/pak-patch-manifest.json` as separate variants; never merge all updates.
+5. Generate a clean base stage, or a base stage plus exactly one selected patch, before verification.
+6. Use `tools/pak/` sources and `BurutPak.exe` to stage and verify the selected variant.
+
+## Reverse-engineering order
+
+- inventory all game modules and resources;
+- build save/scene fixtures across the whole game;
+- record native registration and execution traces;
+- only then implement portable replay/model code;
+- port confirmed behavior into zlato2 last.
+
+The renderer recorder is one optional workstream inside the full-game scope, not the startup gate.

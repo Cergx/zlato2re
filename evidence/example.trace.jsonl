@@ -1,0 +1,6 @@
+{"schema":"zlato2re.trace.v1","type":"metadata","synthetic":true,"source_kind":"schema_smoke_fixture","run":"example","fixture":"l1_3-door-254-110","binary_sha256":"not-a-runtime-hash","camera":{"x":0,"y":0},"viewport":{"width":640,"height":480,"scale":1},"door_state":"closed","frame":0}
+{"schema":"zlato2re.trace.v1","type":"registration","synthetic":true,"ordinal":1,"resource_id":"door_sklad","kind":4,"raw_pointer":"0x0","object_size":1792,"snapshot":{"14":4,"198":"0x0","6cc":1234}}
+{"schema":"zlato2re.trace.v1","type":"compare","synthetic":true,"left_ordinal":1,"right_ordinal":2,"left_kind":4,"right_kind":2,"left_key":1234,"right_key":987,"result":1,"source":"0x1202bbdc"}
+{"schema":"zlato2re.trace.v1","type":"dispatch","synthetic":true,"phase":7,"ordinal":1,"kind":4,"entry":"0x1202e410","args":["0x0","0x0"],"snapshot":{"198":"0x0","6cc":1234}}
+{"schema":"zlato2re.trace.v1","type":"object_window","synthetic":true,"ordinal":1,"base":"0x0","offset":0,"bytes":"","fields":{"14":4,"1c":0,"198":"0x0","6cc":1234}}
+{"schema":"zlato2re.trace.v1","type":"blit","synthetic":true,"caller":"0x1202e410","entry":"0x1202c6f0","mode":4,"ordinal":1,"resource_id":"door_sklad","source_rect":{"x":0,"y":0,"w":24,"h":18},"dest_rect":{"x":0,"y":0,"w":24,"h":18},"flags":0}

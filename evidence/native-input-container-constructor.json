@@ -1,0 +1,19 @@
+{
+  "constructor": "0x0040B44C",
+  "container_vtable": "0x0047FCE0 written at 0x40B476",
+  "field_init": "0x0040A808",
+  "arrays_initialized": [
+    "this+0x208 (256 dwords)",
+    "this+0x608 (256 dwords)",
+    "this+0xA08 (256 dwords)",
+    "this+0x08 (0x100-byte binding state)"
+  ],
+  "other_init": "this+0xFB0=0xF; repeat/timing fields FB4/FB8/FBC/FC0/FC4/FC8/FCC/FD0 = 0",
+  "com_fields": [
+    "F88=0",
+    "F8C=0",
+    "F90=0"
+  ],
+  "identity": "This proves 0x47FCE0 is container vtable. Owned F88/F8C/F90 are initialized separately after constructor.",
+  "timestamp_utc": "2026-09-13T11:09:30.972144+00:00"
+}

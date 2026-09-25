@@ -1,0 +1,10 @@
+{
+  "schema":"zlato2re.native-input-dispatch-paths.v2",
+  "binary":"E:\\Games\\zlato22\\GoldenLand.exe",
+  "mapping":"GoldenLand ImageBase 0x00400000; .text raw offset = VA - 0x00400000",
+  "iat":{"GetAsyncKeyState":"0x00443184","PeekMessageA":"0x004431A8","TranslateMessage":"0x004431A0","DispatchMessageA":"0x004431A4"},
+  "message_loop":{"range":"0x0042e077..0x0042e0df","confirmed_iat_call_opcodes":{"PeekMessageA":["0x0042e082","0x0042e0b4"],"TranslateMessage":["0x0042e099"],"DispatchMessageA":["0x0042e0a3"]},"observed":["PeekMessageA(&msg, 0, 0, 0, 1)","if message exists, TranslateMessage(&msg), DispatchMessageA(&msg)","message 0x12 is treated as quit/termination and sets global 0x0046c2ec=1","loop repeats until PeekMessageA returns zero"]},
+  "keyboard_helper":{"range":"0x0040ac60..0x0040acff","calls":[{"vk":"0x09","next":"0x12","result":"true if both high bits set"},{"vk":"0x1b","next":"0x11","result":"true if both high bits set"},{"vk":"0x1b","next":"0x12","result":"true if both high bits set"},{"vk":"0x11","next":"0x12","next2":"0x2e","result":"true if all three high bits set"}],"high_bit_mask":"0x8000","writes":"none; helper returns boolean"},
+  "directinput":{"status":"import-only in GoldenLand .text scan","note":"No reference to IAT slot 0x00443018 found; do not classify as active gameplay path."},
+  "runtime_status":"static only"
+}

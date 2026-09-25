@@ -1,0 +1,10 @@
+{
+  "date": "2026-09-14",
+  "process": "E:\\Games\\zlato22\\GoldenLand.exe",
+  "pid": 17328,
+  "probe": "temporary INT3 attachment to Client.dll 0x1202CDEF and 0x1202F17C, plus existing weather/resource targets",
+  "input": "verified physical main-menu Load and Quick-save flow",
+  "hits": [],
+  "conclusion": "The exercised menu/save flow did not enter the Client mask-scene caller or consumer. This is bounded negative evidence for that flow only; it does not disprove the mask path during actual level entry or gameplay.",
+  "pivot": "Do not spend more time on the menu/save path for MDSC bridge recovery; target a real level transition or gameplay fixture next."
+}

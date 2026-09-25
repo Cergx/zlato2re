@@ -1,0 +1,15 @@
+{
+  "schema":"zlato2.native-input-projection-pivot.v1",
+  "module":"G:/goldenLand2/game/GoldenLand.exe",
+  "input_routine":"0x40AD04..0x40B21A",
+  "receiver":"ECX copied to EBX",
+  "facts":[
+    "The virtual call at 0x40AD3F uses the constructor-proven vtable 0x47FCE0 + 0x28 and resolves to 0x40C364; it validates/clamps an input argument into receiver+0xF6C and is not the world projection dispatch.",
+    "The cursor path reads client coordinates into receiver+0xF94/+0xF98 and sets receiver+0xF68 when they change.",
+    "The helper at 0x40A7BC accepts four bounds arguments, stores them at +0xF70/+0xF74/+0xF7C/+0xF80, and computes center coordinates at +0xF94/+0xF98.",
+    "The helper is called from initialization at 0x40B283, not from the cursor update branch; it is viewport/bounds setup rather than TDSC projection.",
+    "The input routine returns at 0x40B170 or error/initialization branches 0x40B218; no direct caller to the TDSC Client type7 dispatcher is present in the inspected range."
+  ],
+  "next_static_pivot":"Trace the unresolved virtual call at 0x40ADD5 (object receiver+0xF8C, vtable slot +0x24) and obtain a gameplay-state Client type7 capture with receiver vptr 0x12126AE0, +0xA8, and +0xC4.",
+  "source":"llvm-objdump -D -Mintel GoldenLand.exe ranges 0x40AD04..0x40B21A and 0x40A7BC"
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "zlato2re.native-equipment-wear.v1",
+  "source": "build/native-stage/scripts/herowear.scr",
+  "categories": [
+    "armor",
+    "elbarms",
+    "helmet",
+    "shield",
+    "weapon"
+  ],
+  "group_count": 88,
+  "item_count": 637,
+  "unique_item_count": 637,
+  "groups_by_wear_mode": {
+    "two_spears_staffs": 12,
+    "xbows_guns": 15,
+    "two_axes_maces": 12,
+    "bows": 6,
+    "noweapon_thrw": 19,
+    "onehand_wpn": 18,
+    "two_swords": 6
+  },
+  "runtime_status": "static contract; dynamic inventory/equipment UI blocked by Windows LockApp"
+}

@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "pid": 9336,
+    "hwnd": "0x0807CE",
+    "foreground_verified_before_input": true
+  },
+  "input": "native mouse click on main-menu Load button",
+  "post_frame": "evidence/native-pid9336-load-menu.png",
+  "state": "load screen with selected Quick save and rendered preview",
+  "preview_text": "\u0425\u0440\u0430\u043c \u0412\u0435\u043b\u0438\u043a\u0438\u0445 \u0413\u0435\u0440\u043e\u0435\u0432; 06:52 11.05.1124",
+  "not_claimed": "preview is not loaded gameplay; confirm attempts did not produce a post-transition gameplay frame",
+  "confirm_attempts": [
+    "screen (625,730)",
+    "screen (630,734)",
+    "select row then (625,730)",
+    "screen (625,766)"
+  ],
+  "result": "load transition remains unproven"
+}

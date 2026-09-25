@@ -1,0 +1,29 @@
+{
+  "date": "2026-09-16",
+  "step": "0x00412EF8 stream reader used by eligibility helper",
+  "provenance": [
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:23079-23102",
+    "evidence/native-parser-entry-helper-413a04-contract-20260916.json"
+  ],
+  "classification": {
+    "PROVEN": [
+      "0x00412EF8 is a __thiscall-style reader using ECX as the stream object.",
+      "It reads cursor from stream+0x200C, computes next_cursor=cursor+4, and rejects when next_cursor > stream+0x2008, returning 0xFFFFFFFF without advancing the cursor.",
+      "On success it reads four bytes at stream+cursor, assembles them little-endian as a 32-bit value, stores next_cursor at stream+0x200C, and returns the value.",
+      "0x00413A04 clears argument+0x200C and calls 0x00412EF8 twice on the same argument, so its ESI and EDI inputs are the first and second 32-bit little-endian words from that argument stream.",
+      "The stream reader itself has no current_entry+0x100 state read and no state classification."
+    ],
+    "INFERRED": [
+      "The argument passed through 0x004180DD is a parser/record stream object whose first two words provide values used by the eligibility threshold gate.",
+      "The helper's initial clear forces both reads to start at offset zero for each eligibility check."
+    ],
+    "OPEN": [
+      "Meaning of stream fields +0x2008 and +0x200C outside this call chain.",
+      "Whether the second word's high bit is a signed/flag encoding or an ordinary data bit in the record format."
+    ],
+    "CONTRADICTED": [
+      "The hypothesis that 0x00412EF8 is a generic provider calculation returning independently computed sequence values."
+    ]
+  },
+  "decision": "Resolve the helper input provenance: 0x00413A04 compares the first two little-endian dwords of a reset record stream after masking their high bits; it does not obtain values from entry state."
+}

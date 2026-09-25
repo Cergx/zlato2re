@@ -1,0 +1,29 @@
+{
+  "artifact":"native-goldenland-403db8-context-reader",
+  "date":"2026-09-16",
+  "source":"evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+  "source_sha256":"79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+  "validator":"evidence/native-goldenland-403db8-context-reader-20260916-validator.py",
+  "validator_sha256":"fdd1d3d52e494839bc790ac80335fa6afe1c5070eab1f3dc11b56d79e33bf7d8",
+  "scope":"0x00403DB8 body and direct callsites",
+  "PROVEN":[
+    "0x00403DB8 uses ECX as context, reads arg1/output buffer at 0x18(%esp) and arg2/mode flag at 0x1c(%esp) after its five-register prologue, and initializes context-relative field +0x104 to zero.",
+    "It repeatedly calls 0x00403A4C with ECX=context, a one-byte local scratch area and flag 1; each returned signed byte is accumulated into global byte buffer 0x00454660 at the current index and the global buffer is NUL-terminated on the empty/terminal path.",
+    "When arg2/mode is nonzero, each byte is additionally checked through 0x00437360 against literal 0x004450C8; whitespace and state conditions can suppress or accept progress. On the transformed-result branch, the accumulated global result is copied into arg1/output buffer; no explicit maximum output bound is proven at the accumulation site.",
+    "The loop observes context-relative +0x118 and context-relative +0x104; +0x104 is set to 1 when the accepted byte exceeds 0x20, and the routine decrements context-relative +0x110 when the loop reaches its terminal branch.",
+    "The EOF-complete scan finds exactly 15 direct callsites: 0x00403D02, 0x00403D8E, 0x00403EF7, 0x00425B9F, 0x0042814D, 0x00428CF6, 0x004293D2, 0x00429434, 0x0042963D, 0x00429ACE, 0x0042AF64, 0x0042B055, 0x0042B630, 0x0042B861 and 0x0042BB0F."
+  ],
+  "INFERRED":[
+    "0x00403DB8 is a context-driven character reader/normalizer with a mode-dependent punctuation/delimiter membership check through 0x00437360; separate whitespace and stream-state conditions remain in the surrounding loop. Arg1 is an output buffer only on the transformed-result branch, while accumulation uses shared global 0x00454660.",
+    "The full body resolves the earlier output ambiguity: arg1 is a caller-provided output buffer, arg2 is a mode flag, and the global buffer is the intermediate accumulation area. No explicit maximum output bound is proven at the accumulation site."
+  ],
+  "OPEN":[
+    "Exact role of 0x00403A4C and whether it mutates the scratch/destination indirectly.",
+    "Exact meaning of context fields +0x104, +0x110 and +0x118.",
+    "Why 0x00403EE4 compares its local buffer while 0x00403DB8 visibly stores into global 0x00454660; possible shared-state or disassembly-boundary explanation remains open."
+  ],
+  "CONTRADICTED":[
+    "The earlier interpretation that arg1 is never a destination buffer is contradicted by the transformed-result copy at 0x00403EB7..0x00403EC7; the copy is mode-dependent, not unconditional."
+  ],
+  "result":"403db8_reader_contract_partial_output_destination_contradiction_open"
+}

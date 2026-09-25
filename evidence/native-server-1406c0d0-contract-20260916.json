@@ -1,0 +1,32 @@
+{
+  "artifact": "native-server-1406c0d0-contract",
+  "date": "2026-09-16",
+  "binary": "E:\\Games\\zlato2\\Server.dll",
+  "entry": "0x1406C0D0",
+  "sources": {
+    "helper": {"path": "evidence/native-server-1406c0d0-helper-20260916.txt", "sha256": "661ce6a5b99909653f9503802036a963551e69f3c7153f693fee99f9a3fcda3a"},
+    "comma_search": {"path": "evidence/native-server-1406bdd0-parser-20260916.txt", "sha256": "334e6126f35628f680e48c9f541452c15eef2fca9ee1997b52ba43c7d03043a3"},
+    "base10_parser": {"path": "evidence/native-server-1406b62d-base10-parser-20260916.txt", "sha256": "193a356734a21f676cce28e303cd50134cd76819bda26993c770ffcc5b4e51a5"},
+    "callsites": {"path": "evidence/native-server-1406c0d0-callsite-census-20260916.txt", "sha256": "6efe93e9f324a76e625af16f025e4efb92282f6f56e37dc713c46512a7c3753b"}
+  },
+  "PROVEN": [
+    "0x1406C0D0 takes two cdecl string pointers, scans the first string for the byte sequence represented by the second string, returns a pointer to the matching occurrence, returns zero on no match, and returns the first-string pointer when the pattern's first byte is zero.",
+    "The helper has three external decoded callsites in Server.dll: 0x140065FF, 0x140066E7, and selector callsite 0x140701C2.",
+    "At 0x140701C2 the first argument is the uppercased __MSVCRT_HEAP_SELECT buffer and the second argument is the uppercased module-path buffer returned by GetModuleFileNameA; therefore the helper tests whether the module path occurs in the environment value.",
+    "The selector passes the helper result to 0x1406BDD0 with delimiter byte 0x2C (comma); 0x1406BDD0 returns a pointer to the delimiter or zero.",
+    "After the comma, the selector replaces semicolons with NUL terminators and calls 0x1406B62D with base argument 10; the inspected parser accepts optional sign/prefix handling and returns a parsed integer or its failure status.",
+    "At 0x140066E7 the helper result is compared with the original source buffer 0x14088C00, proving the caller distinguishes no-prefix/match-at-start from later matches."
+  ],
+  "INFERRED": [
+    "The selector environment format is a module-path-qualified value: an occurrence of the current module path followed by a comma and a semicolon-separated mode list.",
+    "0x1406C0D0 is a generic substring primitive reused outside allocator selection, not an allocator-specific parser."
+  ],
+  "OPEN": [
+    "Exact failure sentinel and accepted range of 0x1406B62D for every malformed mode token.",
+    "Whether multiple semicolon-separated modes are selected by later caller logic or only the first parsed token is semantically used."
+  ],
+  "CONTRADICTED": [
+    "The earlier description of 0x1406C0D0 as a generic module/path parser is narrowed: the helper itself is only substring search; comma search and numeric parsing are separate helpers in the caller."
+  ],
+  "result": "1406c0d0_proven_substring_search_and_selector_format_boundary"
+}

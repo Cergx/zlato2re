@@ -1,0 +1,199 @@
+{
+  "schema": "zlato2re.native-ui-object-inventory.v2",
+  "status": "STATIC_ONLY",
+  "encoding": "Windows-1251 AGE text",
+  "source_root": "build/native-stage/scripts/ui",
+  "scripts": {
+    "scripts/dialogs_special/gui.scr": {
+      "objects": 2,
+      "types": {
+        "GUI_SIMPLE_BUTTON": 2
+      },
+      "sha256": "5637dba44badc2f2fd7c3a24ee742cb2301e5af305c711f4b1c5044866a9773e"
+    },
+    "scripts/ui/about_menu.scr": {
+      "objects": 1,
+      "types": {
+        "GUI_SIMPLE_BUTTON": 1
+      },
+      "sha256": "66c07c8adafcfb1a32e02075545fedb34056aa55d8e894d8355be2914dd15490"
+    },
+    "scripts/ui/aimed_gui.scr": {
+      "objects": 7,
+      "types": {
+        "GUI_SIMPLE_BUTTON": 7
+      },
+      "sha256": "8429260db35f0d4186e97ac90688e19e0d13439cbe99778d321d34c3259d204b"
+    },
+    "scripts/ui/create_game_menu.scr": {
+      "objects": 5,
+      "types": {
+        "GUI_SIMPLE_BUTTON": 2,
+        "GUI_EDIT": 1,
+        "GUI_CHECK_BUTTON": 1,
+        "GUI_LISTBOX": 1
+      },
+      "sha256": "7e8dcbfa5bb9634b3a3f009ed7c3c1a06a45a657dea42f6dedd724d42930fe12"
+    },
+    "scripts/ui/create_player_menu.scr": {
+      "objects": 3,
+      "types": {
+        "GUI_SIMPLE_BUTTON": 2,
+        "GUI_LISTBOX": 1
+      },
+      "sha256": "a03dc8aff696ed6a2efe9db9b9672a91ac52ff882af371af725afd7b5fa2193e"
+    },
+    "scripts/ui/diary.scr": {
+      "objects": 10,
+      "types": {
+        "GUI_CHECK_BUTTON": 5,
+        "GUI_SIMPLE_BUTTON": 5
+      },
+      "sha256": "5b03fb2ca208a7cb957bc20fa7e8bc339b5c17e90d3e48358cbd4e2357b92f08"
+    },
+    "scripts/ui/game_menu.scr": {
+      "objects": 6,
+      "types": {
+        "GUI_SIMPLE_BUTTON": 6
+      },
+      "sha256": "69393915fd3f66813e0b674ef8c5733d57ba0364963fd28b3b58cd3497d5318d"
+    },
+    "scripts/ui/globalmap.scr": {
+      "objects": 2,
+      "types": {
+        "GUI_SIMPLE_BUTTON": 2
+      },
+      "sha256": "e7ab56e60e17148e2f98dcc64e71aa48287f85ac292a53b677c6a9dc2e170d93"
+    },
+    "scripts/ui/gpanel_new.scr": {
+      "objects": 46,
+      "types": {
+        "GUI_SIMPLE_BUTTON": 39,
+        "GUI_CHECK_BUTTON": 2,
+        "GUI_DD_CONTAINER": 3,
+        "GUI_VSLIDER": 2
+      },
+      "sha256": "f10f443a76fb724424808d50e498fd7e479e826a21bd8c97bd689522235a608d"
+    },
+    "scripts/ui/hero_generator.scr": {
+      "objects": 111,
+      "types": {
+        "GUI_CHECK_BUTTON": 4,
+        "GUI_SIMPLE_BUTTON": 106,
+        "GUI_EDIT": 1
+      },
+      "sha256": "d77a7bbeafa4686d1bdf36487e60576cfe0c1f75cb07a6a0147d087f30367f5b"
+    },
+    "scripts/ui/icons_button.scr": {
+      "objects": 3,
+      "types": {
+        "GUI_SIMPLE_BUTTON": 3
+      },
+      "sha256": "4f4f89584912f9fab5a21d7161b04bccdaa6bd787479351a31551f306d00f8aa"
+    },
+    "scripts/ui/inv_gui.scr": {
+      "objects": 167,
+      "types": {
+        "GUI_DD_CONTAINER": 4,
+        "GUI_SIMPLE_BUTTON": 156,
+        "GUI_CHECK_BUTTON": 7
+      },
+      "sha256": "26292b321f93bea2f472d54c76d50c45e2b2ae314c12e88235bda2f010e5af3d"
+    },
+    "scripts/ui/magic_book.scr": {
+      "objects": 30,
+      "types": {
+        "GUI_SIMPLE_BUTTON": 24,
+        "GUI_CHECK_BUTTON": 6
+      },
+      "sha256": "6026d9fc42e606eadab905fde72736363b32b80d8f3d05abeeacfc8e7116f264"
+    },
+    "scripts/ui/main_menu.scr": {
+      "objects": 6,
+      "types": {
+        "GUI_SIMPLE_BUTTON": 6
+      },
+      "sha256": "b9e4d5785325d9e10c08b70e36223ec0791d0edd6152ee722fb69600f8406de1"
+    },
+    "scripts/ui/main_menu_obj.scr": {
+      "objects": 0,
+      "types": {},
+      "sha256": "eeb10ead5bf59496122b8920601b0f08d787b2b1f7f48404bbbe403e890266cf"
+    },
+    "scripts/ui/multiplayer_menu.scr": {
+      "objects": 5,
+      "types": {
+        "GUI_SIMPLE_BUTTON": 4,
+        "GUI_LISTBOX": 1
+      },
+      "sha256": "2ef3394a39abf561fbe309cbb378aac78367ae897688f75140b229a533856f5f"
+    },
+    "scripts/ui/options_menu.scr": {
+      "objects": 17,
+      "types": {
+        "GUI_SIMPLE_BUTTON": 3,
+        "GUI_SLIDER": 7,
+        "GUI_CHECK_BUTTON": 7
+      },
+      "sha256": "0421cdb52604366da0255c9de0ad5f919aed59432636e8bb4f2544d4ce1f11bf"
+    },
+    "scripts/ui/relax.scr": {
+      "objects": 6,
+      "types": {
+        "GUI_SIMPLE_BUTTON": 6
+      },
+      "sha256": "03e4c4c6c75708a399d4f092c02b33e8e2d2400b0906902bcd20c892f1c4c1e0"
+    },
+    "scripts/ui/save_load_menu.scr": {
+      "objects": 6,
+      "types": {
+        "GUI_SIMPLE_BUTTON": 2,
+        "GUI_CHECK_BUTTON": 4
+      },
+      "sha256": "c1dfd978ed3a790542e2312709aa661fbae6acb3837914e3be12880db7022536"
+    },
+    "scripts/ui/select_player_menu.scr": {
+      "objects": 5,
+      "types": {
+        "GUI_SIMPLE_BUTTON": 4,
+        "GUI_LISTBOX": 1
+      },
+      "sha256": "7a25785699fc975d26146fad9fde7416de75e214bcb46591c01121040d3a2655"
+    },
+    "scripts/ui/skills_gui.scr": {
+      "objects": 26,
+      "types": {
+        "GUI_DD_CONTAINER": 4,
+        "GUI_SIMPLE_BUTTON": 15,
+        "GUI_CHECK_BUTTON": 7
+      },
+      "sha256": "ca3f98cd1ece41974072cf89ced76d09fcd253f0e70fad805947cfa0dbfaaf02"
+    },
+    "scripts/ui/stacks_gui.scr": {
+      "objects": 7,
+      "types": {
+        "GUI_SIMPLE_BUTTON": 6,
+        "GUI_SLIDER": 1
+      },
+      "sha256": "bb7a922bf9f5dfdc4c452f87c999a55fa52a2c8bff3ce9d20b18fae063858ed9"
+    },
+    "scripts/ui/status_bar.scr": {
+      "objects": 2,
+      "types": {
+        "GUI_SIMPLE_BUTTON": 2
+      },
+      "sha256": "968e33a6b3eb116328b1984ffdd6f0dfaa089c79ba69cba8e35772bfdfafd0cb"
+    },
+    "scripts/ui/trade.scr": {
+      "objects": 64,
+      "types": {
+        "GUI_DD_CONTAINER": 7,
+        "GUI_SIMPLE_BUTTON": 43,
+        "GUI_CHECK_BUTTON": 14
+      },
+      "sha256": "4c3036f4392f17a2c8147052f75dcf28e50f1a28b7629950fadb25d9b1a5c50a"
+    }
+  },
+  "runtime_exercised": [],
+  "caveat": "Complete staged UI script object counts; no runtime traversal or mechanic execution inferred."
+}

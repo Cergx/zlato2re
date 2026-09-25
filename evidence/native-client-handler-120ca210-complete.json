@@ -1,0 +1,10 @@
+{
+  "schema":"zlato2re.native-client-handler.v2",
+  "binary":"E:\\Games\\zlato22\\Client.dll",
+  "function":{"entry":"0x120ca210","normal_epilogue":"0x120ca4a4..0x120ca4a1 and 0x120ca710..0x120ca714","calling_convention":"ret 4","late_branch":"0x120ca717 -> 0x120ca251"},
+  "anchors":["global 0x12110f28 +0x5b0 result","global 0x12110954 +0x10 == 0x0d","global 0x1210fd04 +0x4434","vtable +0x14 selectors 1, 0x21, 0x22, 0x25, 0x2a, 0x26, 0x27","vtable +0x10 selectors 0x12..0x1a and 0x11"],
+  "observed":"The handler performs guard/state checks, dispatches selector +0x10 values 0x12..0x1a/0x11 into 0x120a2354 payloads 0..9, then conditionally dispatches further +0x14/+0x0c selectors and updates state-backed globals. It has multiple early ret 4 paths and a late branch back to the initial state handling.",
+  "classification":"neutral Client state/event handler; menu/gameplay semantics OPEN",
+  "runtime_status":"static only",
+  "boundary_note":"Decoded from PE raw mapping RVA 0xca210; no runtime UI attribution."
+}

@@ -1,0 +1,16 @@
+{
+  "global": "0x00454804",
+  "exact_refs": [
+    "0x0040ADD8 write return of [F8C]->vtable+0x24 call",
+    "0x0040B20C write return of [F8C]->vtable+0x1C call"
+  ],
+  "reads_found": false,
+  "paired_coordinates": {
+    "0x40ADE5": "load [EBX+0xF94] to previous X [EBX+0xF9C]",
+    "0x40ADEB": "load [EBX+0xF98] to previous Y [EBX+0xFA0]",
+    "0x40C3D4": "copy current F94/F98 to caller struct",
+    "0x40C3EC": "copy current F94/F98 to caller struct"
+  },
+  "hit_test_status": "0x454804 has no exact executable reads in this image scan; it is status/error storage, not yet proven hit-test input",
+  "timestamp_utc": "2026-09-13T11:02:11.399333+00:00"
+}

@@ -1,0 +1,20 @@
+{
+  "pid": 9336,
+  "inner_hwnd": "0x8066E",
+  "verified_message": {
+    "uMsg": "0x0201",
+    "wParam": "0x1",
+    "lParam": "0x020201FD",
+    "client_xy": [
+      509,
+      514
+    ]
+  },
+  "wndproc": "Client.dll 0x120C99D8",
+  "callback_slot": "0x120F5238",
+  "slot_target": "0x77345010",
+  "callback_identity": "ntdll!NtdllDefWindowProc_A",
+  "trace": "inner WM_LBUTTONDOWN reached Client WndProc, then resolved callback target; no native UI callback/hit-test observed",
+  "result": "pause button click is delivered as Windows message but Client WndProc routes it to DefWindowProc, not 0x40A518/F writers",
+  "limits": "this explains this click path; overlay dispatcher remains separate/unresolved"
+}

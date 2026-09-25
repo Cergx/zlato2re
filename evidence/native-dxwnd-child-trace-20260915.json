@@ -1,0 +1,21 @@
+{
+  "schema": "zlato2.native-dxwnd-child-trace.v1",
+  "script": "tools/_native_dxwnd_child_trace.py",
+  "launch": {
+    "executable": "E:/Games/dxwnd/dxwnd.exe",
+    "arguments": ["/R:1"],
+    "debug_flag": "DEBUG_PROCESS"
+  },
+  "runtime": {
+    "launcher_pid": 23504,
+    "event_counts": {"CREATE_PROCESS": 1, "EXCEPTION_DEBUG_EVENT": 2, "CREATE_THREAD": 5, "LOAD_DLL": 47, "UNLOAD_DLL": 3, "EXIT_THREAD": 5, "EXIT_PROCESS": 1},
+    "debugged_processes": [23504],
+    "launcher_image": "E:/Games/dxwnd/dxwnd.exe",
+    "launcher_exit_code": 1,
+    "child_goldenland_observed": false,
+    "client_dll_observed": false,
+    "server_dll_observed": false
+  },
+  "interpretation": "DEBUG_PROCESS attached to DXWnd and captured its module-load stream, but this invocation produced no GoldenLand child before DXWnd exited with code 1. It is not a valid pre-window game trace and does not explain the DXWnd profile/launch failure.",
+  "next_pivot": "Recover the exact DXWnd profile/run invocation that launches GoldenLand under InjectSuspended, then attach to that real child; do not use this failed dxwnd.exe /R:1 run as game evidence."
+}

@@ -1,0 +1,4078 @@
+     4d !This program cannot be run in DOS mode.
+     80 9O['}.5t}.5t}.5t
+     91 29t~.5t
+     99 1>tw.5t
+     a1 2;tk.5t
+     b1 1&tt.5t}.4t
+     bd .5t}.5t1.5t
+     ca 1t|.5tRich}.5t
+    1e0 .text
+    207 `.text1
+    22f `.rdata
+    257 @.data
+    280 .data1
+    2a8 .reloc
+   10c5 t';<$u
+   1114 WVUV
+   1140 <$WV
+   1154 Y]^_
+   1164 Y]^_
+   135c WVUS
+   13a8 []^_
+   1555 t!Uj
+   1580 WVUS
+   162e ,[]^_
+   165e ,[]^_
+   17c9 $PQR
+   1aba PRhT
+   1c87 PRhT
+   1e49 PRhT
+   1fd4 WVSV
+   2028 Y[^_
+   2031 Y[^_
+   2248 WVUV
+   22d6 Y]^_
+   22e2 Y]^_
+   2324 WVUS
+   23b7 L$ j
+   23e7 []^_
+   25cc WVUS
+   272b t`;W
+   274f ,[]^_
+   2777 ,[]^_
+   27a1 ,[]^_
+   27bc ,[]^_
+   27c4 WVUS
+   2910 t|;|
+   2978 ,[]^_
+   29aa ,[]^_
+   29c4 ,[]^_
+   29d3 ,[]^_
+   2af0 WUSV
+   2b8b </u@
+   2c5b Y[]_
+   2c6b Y[]_
+   2c72 Y[]_
+   2c7d Y[]_
+   2c87 Y[]_
+   2c91 Y[]_
+   2c9b Y[]_
+   2ca5 Y[]_
+   2cac WVUS
+   2cc4 []^_
+   2e67 []^_
+   2e77 []^_
+   2e84 []^_
+   2e91 []^_
+   2e9e []^_
+   2eab []^_
+   2eb8 []^_
+   2ec5 []^_
+   2ed2 []^_
+   2edf []^_
+   2f54 WVUS
+   30fa []^_
+   311c WVUS
+   3140 T$$3
+   3183 []^_
+   318c D$(PQU
+   319a []^_
+   31ae []^_
+   31b8 WVUS
+   3236 []^_
+   324a []^_
+   3251 []^_
+   3390 WVUS
+   3414 <0tEW
+   342a []^_
+   3440 []^_
+   3456 []^_
+   347e []^_
+   3542 tVSh
+   3574 RRj 
+   37d0 WVUS
+   3819 []^_
+   3842 []^_
+   38a4 PPhl
+   39c1 PPh@
+   39d6 PPhL
+   39eb PPh\
+   3a00 PPhl
+   3aed PPh(
+   3b02 PPh<
+   3b17 PPhl
+   3d5a hff&?h(
+   3fc9 PPhL
+   3ff3 PPhl
+   4149 h]Z_
+   4179 h000
+   41c1 h   
+   4251 PPh4
+   4266 PPhL
+   43e9 PPhD
+   43fe PPhT
+   4413 PPh`
+   4428 PPhp
+   4527 PPh$
+   453c PPh0
+   4551 PPh8
+   4566 PPh@
+   457b PPhP
+   4590 PPhd
+   45a5 PPhp
+   468c j%h,
+   46a1 j*h<
+   46b6 j+hL
+   46cb j&h\
+   46e0 j'hl
+   46f5 j(h|
+   485d PPh\
+   4887 j,ht
+   496e j7h,
+   4998 j8hX
+   49ad j9hp
+   4b50 WVUSV
+   4ba5 Y[]^_
+   4c35 Y[]^_
+   4c3f Y[]^_
+   4c48 WVUS
+   4cc2 []^_
+   4cf7 []^_
+   4d00 WVUS
+   4d24 T$$R
+   4e7d []^_
+   4e96 []^_
+   4eed []^_
+   4f98 WVUS
+   501b []^_
+   510c WVUS
+   5246 D$(P
+   524f t$(h
+   53f1 []^_
+   5498 VPRQhD
+   5504 WVUS
+   55ca PRUVWQ
+   5636 PRUVWQ
+   567c []^_
+   569c WVUS
+   56fb PRUVWQ
+   5703 D$&Ph@
+   5724 @[]^_
+   5834 WVUS
+   5840 |$43
+   5968  []^_
+   5992  []^_
+   59ac  []^_
+   5a30 WVUV
+   5abd Y]^_
+   5ac4 WVUS
+   5adf L$,3
+   5aed []^_
+   5b45 tntl
+   5bc5 []^_
+   5c1c WVUS
+   5c5b []^_
+   5cc4 t9t7
+   5d0f []^_
+   5d18 WVUS
+   5d3b []^_
+   5d8a []^_
+   5d94 WVUS
+   5e1c []^_
+   5e67 []^_
+   5e78 WVUS
+   5f62 []^_
+   5f6c []^_
+   5f7f []^_
+   60b0 WVUV
+   60cb Y]^_
+   612d Y]^_
+   6146 Y]^_
+   61ed D$4;
+   6440 WVUV
+   6471 Y]^_
+   64de Y]^_
+   6544 WVUS
+   65fa D$ PR
+   663a []^_
+   664c WVUSV
+   673b Y[]^_
+   6764 Y[]^_
+   6830 WVUS
+   6891 []^_
+   68a7 []^_
+   6d24 WVUS
+   6d60 SDB u
+   6e6d $[]^_
+   6e79 $[]^_
+   709c WVUS
+   70dd []^_
+   716b []^_
+   7228 WVUSV
+   72a1 Y[]^_
+   72c1 Y[]^_
+   72cb Y[]^_
+   7351 t6t4
+   74f8 WVUS
+   7577 []^_
+   757f D$ P
+   76d8 []^_
+   76f0 WVUSQ
+   773a SDB u
+   788a []^_
+   78a3 []^_
+   78f4 WVUSV
+   7918 Y[]^_
+   7990 Y[]^_
+   7a6c WVUS
+   7add []^_
+   7ae6 []^_
+   7b0e []^_
+   80f6 ;ZHs
+   8408 ;ZHs
+   8487 ;XHs
+   94d4 t$$V
+   95a1 t$ ;w
+   9689 t$ ;w
+   9768 WVUS
+   9778 t$8S
+   98c1  []^_
+   9918 WVUS
+   9aac  []^_
+   9f11 l$$;o
+   a014 WVUS
+   a01e D$@;E
+   a027 D$@P
+   a035 D$DP
+   a07f T$DR
+   a0b5 T$DR
+   a0d6 T$DR
+   a0f0 T$DR
+   a10a T$DR
+   a124 T$DR
+   a13e T$DR
+   a179 T$DR
+   a18a T$@R
+   a285 ,[]^_
+   a290 T$DR
+   a4f8 WVUS
+   a502 |$8;~
+   a69d $[]^_
+   a6a9 $[]^_
+   a6b4 WVUS
+   a6be |$8;~
+   a859 $[]^_
+   a865 $[]^_
+   a870 WVUS
+   a87a |$8;~
+   aa03 $[]^_
+   aa0f $[]^_
+   aabc WVUS
+   ac70 []^_
+   ac87 []^_
+   ac93 []^_
+   acf8 WVUS
+   aeac []^_
+   aec3 []^_
+   aecf []^_
+   af34 WVUS
+   b0e8 []^_
+   b0ff []^_
+   b10b []^_
+   b170 WVUS
+   b324 []^_
+   b33b []^_
+   b347 []^_
+   b3ac WVUS
+   b560 []^_
+   b577 []^_
+   b583 []^_
+   b5e8 WVUS
+   b79c []^_
+   b7b3 []^_
+   b7bf []^_
+   b824 WVUS
+   b9ce []^_
+   b9e7 []^_
+   b9f3 []^_
+   ba5d t$$;w
+   bb0d l$,;n
+   bbfd |$ ;~
+   bde0 WVUS
+   bdea |$8;~
+   bf65 Fj	W
+   c026 $[]^_
+   c032 $[]^_
+   c0ac WVUS
+   c1dc []^_
+   c1f4 []^_
+   c1fc WVUS
+   c20c t`;w
+   c267 []^_
+   c278 []^_
+   c280 WVUS
+   c290 t`;w
+   c2eb []^_
+   c2fc []^_
+   c304 WVUS
+   c30e |$(;~
+   c398 []^_
+   c3a7 []^_
+   c3b0 WVUS
+   c3ba |$(;~
+   c443 []^_
+   c44f []^_
+   c458 WVUS
+   c462 |$@;~
+   c497 gfff
+   c50c \$$j
+   c55e ,[]^_
+   c56d ,[]^_
+   c57c WVUS
+   c5eb $[]^_
+   c6e3 $[]^_
+   c6fb $[]^_
+   c704 WVUS
+   c773 $[]^_
+   c86b $[]^_
+   c883 $[]^_
+   c88c WVUS
+   c949 ,[]^_
+   ca2a ,[]^_
+   ca42 ,[]^_
+   ca4c WVUS
+   ca56 |$4;~
+   cb4d  []^_
+   cb59  []^_
+   cb73 sA;F
+   ccb8 WVUS
+   ccc2 l$ ;k
+   cd56 []^_
+   cd60 WVUS
+   cd6a l$ ;k
+   cdfe []^_
+   ce08 WVUS
+   ce12 l$ ;k
+   cea6 []^_
+   ceb0 WVUS
+   ceba l$ ;k
+   cf4e []^_
+   cf58 WVUS
+   cf62 l$ ;k
+   cff6 []^_
+   d000 WVUS
+   d00a l$ ;k
+   d09e []^_
+   d0a8 WVUS
+   d0b2 |$ ;}
+   d11c []^_
+   d128 []^_
+   d130 WVUS
+   d13a |$ ;}
+   d1a4 []^_
+   d1b0 []^_
+   d1b8 WVUS
+   d1c2 |$ ;}
+   d22c []^_
+   d238 []^_
+   d240 WVUS
+   d24a |$ ;}
+   d2b4 []^_
+   d2c0 []^_
+   d2c8 WVUS
+   d2d2 |$ ;}
+   d33c []^_
+   d348 []^_
+   d350 WVUS
+   d35a |$ ;}
+   d3c4 []^_
+   d3d0 []^_
+   d3d8 WUSV
+   d450 Y[]_
+   d4c0 WUSV
+   d538 Y[]_
+   d6e0 WVUS
+   d6ea \$L;]
+   d70d D$(S
+   d740 \$0S
+   d766 VUUU
+   d784 \$0j
+   d7db 8[]^_
+   df24 ;{0~
+   df45 ;S0}
+   e83c RUhd
+   e8e5 RUhd
+   e8fa t$ R
+   e985 P4Yh0
+   e9c7 PPh@
+   ea2f ,$VWh
+   f6d4 P4Y[]
+   fb6c WVUS
+   fba5 []^_
+   fc65 ;}T}
+   fc7d ;N u>
+   fc92 []^_
+   fcb9 []^_
+   ffb0 ;N0u
+   ffd4 WVUS
+  10106 }";{T}
+  1011f t	;n 
+  1022f ;|$ r
+  102a0 }!;{T}
+  102b8 t	;N 
+  103b6 ;t$$r
+  103c4 ;|$(r
+  10436 }!;kT}
+  1044e t	;O 
+  1054e ;l$,r
+  1055c ;|$0r
+  105ca }";sT}
+  105e3 t	;o 
+  106c9 D$4P
+  106ea ;|$4r
+  106f8 ;t$8r
+  10768 }!;kT}
+  10780 t	;Q 
+  10868 D$<P
+  10889 ;t$<r
+  10897 ;l$@r
+  10906 }!;{T}
+  1091e t	;Q 
+  10a05 D$DP
+  10a26 ;t$Dr
+  10a34 ;l$Hr
+  10aa3 }!;{T}
+  10abb t	;Q 
+  10ba2 D$LP
+  10bbb ;t$L
+  10bc5 ;l$P
+  10c32 }";{T}
+  10c4b t	;N 
+  10cfc ;l$h
+  10d21 T[]^_
+  10d30 T[]^_
+  10d38 WVUS
+  10e99 }";KT}
+  10eb2 t	;n 
+  10fc2 ;|$ r
+  11033 }!;KT}
+  1104b t	;w 
+  11147 ;t$$r
+  11155 ;|$(r
+  111c6 }";{T}
+  111df t	;i 
+  112dc ;l$,r
+  112ea ;|$0r
+  1135a }";sT}
+  11373 t	;i 
+  1147b ;|$4r
+  11489 ;t$8r
+  114fc }!;KT}
+  11514 t	;U 
+  1161d ;t$<r
+  1162b ;l$@r
+  1169e }!;{T}
+  116b6 t	;U 
+  117bf ;t$Dr
+  117cd ;l$Hr
+  11840 }!;{T}
+  11858 t	;U 
+  11959 ;t$L
+  11963 ;l$P
+  119d1 }!;KT}
+  119e9 t	;o 
+  11a9c S0;x
+  11b2c S0;8u
+  11c98 T[]^_
+  11d00 T[]^_
+  11dc1 D$ h
+  11e56 D$ h
+  11e7f D]^_
+  121c1 D$ h
+  12369 D$ h
+  123c6 D]^_
+  123d4 D]^_
+  123e2 D]^_
+  123f0 D]^_
+  123fe D]^_
+  1240c D]^_
+  1241a D]^_
+  12428 D]^_
+  12480 D$4+
+  12489 D$0+
+  1253e D$ U
+  125cf D$ U
+  125ff <]^_
+  12695 D$ U
+  1272d D$ U
+  127e6 D$ U
+  12883 D$ U
+  129fd D$ U
+  12a7f <]^_
+  12a8d <]^_
+  12a9b <]^_
+  12aa9 <]^_
+  12ab7 <]^_
+  12ac5 <]^_
+  12ad3 <]^_
+  12ae1 <]^_
+  12e3d ;T$ 
+  12eef T$@3
+  12f49 ;MT}
+  12f60 |$@;W u
+  1306a }!;MT}
+  13085 |$@;w u2
+  131a5 }";~T}
+  131c1 l$8;M u.
+  132a2 ;T$ 
+  133a7 ;uT}
+  133be T$@;B u
+  134c8 }!;MT}
+  134e3 |$@;w u2
+  13603 }";~T}
+  1361f l$8;M u=
+  1369c L$<;
+  1375b ;t$ 
+  137c5 D$HP
+  137e2 ;t$H
+  137ec ;D$L
+  13862 ;uT}
+  13879 D$@;P u
+  1390b ;|$P
+  13915 ;t$T
+  1397c }!;MT}
+  13997 |$@;w u/
+  13b32 ;t$ 
+  13b96 t$(W
+  13bb9 ;t$x
+  13bc3 ;D$|
+  13c37 ;MT}
+  13c4e T$,;B u
+  13d5a }!;MT}
+  13d75 t$8;~ u,
+  13eb2 ;t$ 
+  13f1e t$@W
+  13fc5 ;MT}
+  13fdc D$8;P u
+  140e4 }!;MT}
+  140ff t$<;~ u/
+  1422f }!;MT}
+  1424a |$@;w u#
+  14332 ;T$ 
+  14399 D$<R
+  14440 ;uT}
+  14457 T$<;B u
+  1455d }!;MT}
+  14578 |$@;w u,
+  146c9 ;t$ 
+  14733 D$hP
+  14750 ;t$h
+  1475a ;D$l
+  147d0 ;uT}
+  147e7 T$@;B u
+  14879 ;|$p
+  14883 ;t$t
+  148ea }!;MT}
+  14905 t$@;~ u,
+  14a32 ;T$ 
+  14a95 D$XP
+  14aac ;|$X
+  14ab6 ;t$\
+  14adb T$<3
+  14b35 ;MT}
+  14b4c |$<;W u
+  14bc5 D$`P
+  14bdc ;|$`
+  14be6 ;t$d
+  14c4d }!;MT}
+  14c68 |$@;w u,
+  14ed0 }!;}T}
+  14eeb L$P;q u&
+  15032 }!;}T}
+  1504d L$,;q u#
+  15163 D$XP
+  1517c ;|$X
+  15186 ;t$\
+  151ed }!;}T}
+  15208 L$8;q u 
+  15328 D$pP
+  15341 ;|$p
+  1534b ;t$t
+  153b2 }!;}T}
+  153cd L$P;q u 
+  15574 }!;}T}
+  1558f |$8;w u 
+  15688 D$xP
+  1569f ;|$x
+  156a9 ;t$|
+  15710 }!;}T}
+  1572b L$8;q u 
+  1582c D$hP
+  15845 ;|$h
+  1584f ;t$l
+  158b6 }!;}T}
+  158d1 L$8;q u 
+  159df D$`P
+  159f6 ;t$`
+  15a00 ;|$d
+  15a67 }!;}T}
+  15a82 L$8;q u 
+  15b81 D$ ;D$
+  15bef ;wT}
+  15c07 ;K u
+  15d48 P(;P,
+  16150 PPh<
+  1644a uKhp
+  164dc <}tp
+  168e4 WVSV
+  1698e Y[^_
+  16ea4 PRSj
+  1757c WVUS
+  17631 $[]^_
+  1771e $[]^_
+  17798 WVUS
+  178f5 []^_
+  17918 []^_
+  1793d 2}E;
+  17aa4 WVUS
+  17b29 T$<j
+  17b68 []^_
+  17bcc t$,;
+  17bd8 D$@p
+  17c04 D$@h
+  17d34 []^_
+  17dc2 []^_
+  17e3e ;t$ |
+  17f13 []^_
+  17fff D$4PWV
+  180a3 l$0WVj
+  180db []^_
+  18192 []^_
+  18245 []^_
+  18280 []^_
+  1829a []^_
+  18848 WVUSV
+  18906 Y[]^_
+  18e1b r@VS
+  19b84 WVUS
+  19c75 D[]^_
+  19e2d D$<j
+  19fc9 D[]^_
+  19ff0 D[]^_
+  1a004 D[]^_
+  1a093 D[]^_
+  1a113 D[]^_
+  1a153 D[]^_
+  1a15c WVUSV
+  1a1dc Y[]^_
+  1a241 Y[]^_
+  1b841 QVWS
+  1ba99 D$ ;
+  1bb21 D$ ;
+  1bb3f T$0R
+  1c027 PRSV
+  1c1f9 t;Y]
+  1c2fb t$$SW
+  1c30b l$ UV
+  1c3f0 WVUS
+  1c4bd []^_
+  1c4d7 []^_
+  1c509 []^_
+  1c534 []^_
+  1c55a []^_
+  1c56a []^_
+  1c581 []^_
+  1c59b []^_
+  1c5ab []^_
+  1c5bb []^_
+  1c5cb []^_
+  1c5db []^_
+  1c5e8 []^_
+  1c5f8 []^_
+  1c600 WVUS
+  1c6ba []^_
+  1c6cf []^_
+  1c6df []^_
+  1c6f6 []^_
+  1c70d []^_
+  1d3f9 S$[_
+  1d50c WVUS
+  1d590 []^_
+  1d66a RRPj
+  1d8c4 t$(j 
+  1f7af LSh(
+  1f8c7 D$,U
+  1ff3f ;A<t
+  2002b R4[]_
+  20076 sR;s t
+  200d0 WVUS
+  2017e []^_
+  20a18 WVUS
+  20a57 ;yP}
+  20a5c ;QT}
+  20a7c []^_
+  20ac2 []^_
+  20b18 []^_
+  20b4c []^_
+  20d2c ;AP}B;yT}=
+  20d88 WVUS
+  20dce ;yP}
+  20dd3 ;QT}
+  20e03 []^_
+  20e0a []^_
+  211ce ;F w
+  212a9 t$h@
+  21634 v hX
+  2177e \$P3
+  217df l]^_
+  21b05 t$(;
+  21b29 l]^_
+  21b47 l]^_
+  21b51 VWhd
+  21ba3 l]^_
+  22772 l$ +
+  2283a $[^_
+  22eb5 RPh\
+  2308c WVUS
+  230e5 <}tx<{u
+  2315a []^_
+  237b8 WVUV
+  2381d Y]^_
+  241a8 RPh\
+  2428f n$]^
+  24510 WVUV
+  24575 Y]^_
+  24bfa ZLSh|
+  25035 PSVhx
+  25a78 WVUS
+  25b65 []^_
+  25b84 []^_
+  26e94 RSSP
+  26fc7 RSSP
+  270f2 RSSP
+  2728b PRSV
+  272d5 PRSV
+  27399 RSSP
+  27e60 VUUU
+  28bc5 VUUU
+  29c58 PRSW
+  2a0dc PSWR
+  2a249 PRVVSW
+  2a79d R$Ph
+  2a852 R$Ph
+  2add5 RSPj
+  2b6f8 WVUS
+  2b7cb []^_
+  2b7e7 []^_
+  2b7fe []^_
+  2b81f []^_
+  2b836 []^_
+  2be37 u.;D
+  2e204 F0;C0
+  308e8 WVUS
+  30928 []^_
+  309b0 []^_
+  30b38 WVUSV
+  30b82 Y[]^_
+  30c47 Y[]^_
+  30d89 VUUU
+  316f4 VUUU
+  31844 WVUS
+  31989 []^_
+  31996 []^_
+  31c77 RPhp
+  32828 PPh(
+  32a94 VUUU
+  34105 VUUU
+  34ce0 D$`	
+  34d8c WVUSV
+  34dfd Y[]^_
+  34e07 Y[]^_
+  34e11 Y[]^_
+  34e58 ;D$,
+  34fe3 VUUU
+  35368 WVUS
+  35389 []^_
+  35744 []^_
+  36114 VUUU
+  3644d VUUU
+  3678a VUUU
+  36a05 VUUU
+  37a7a VUUU
+  38bdb Y[]^
+  38d69 q</um
+  38dec </t_</u
+  390b5 |]^_
+  392a9 L$T3
+  393a0 T$\R
+  393fc WVUS
+  395e4 []^_
+  39614 WVUS
+  39839 []^_
+  3984f []^_
+  39b71 <	t	<:t
+  39c39 <	t	<:t
+  3a090 ,]^_
+  3a0bf ,]^_
+  3a0d1 ,]^_
+  3a137 ,]^_
+  3a149 ,]^_
+  3a169 ,]^_
+  3a183 ,]^_
+  3a195 ,]^_
+  3a1a4 ,]^_
+  3a1d8 ,]^_
+  3a218 ,]^_
+  3a285 ,]^_
+  3a297 ,]^_
+  3a2ce ,]^_
+  3a2e0 ,]^_
+  3a30a ,]^_
+  3a334 ,]^_
+  3a35e ,]^_
+  3a3ce ,]^_
+  3a43e ,]^_
+  3a480 ,]^_
+  3a4c2 ,]^_
+  3a504 ,]^_
+  3a546 ,]^_
+  3a588 ,]^_
+  3a5ca ,]^_
+  3a628 ,$#T$
+  3a638 ,]^_
+  3a696 ,$3T$
+  3a6a6 ,]^_
+  3a714 ,]^_
+  3a75f ,]^_
+  3a7b5 ,]^_
+  3a7c1 ,]^_
+  3a7f3 ,]^_
+  3a805 ,]^_
+  3a82a ,]^_
+  3a874 ,]^_
+  3a8cc ,]^_
+  3a994 ,]^_
+  3a9c3 ,]^_
+  3a9d5 ,]^_
+  3aa3b ,]^_
+  3aab3 ,]^_
+  3aad3 ,]^_
+  3ab14 ,]^_
+  3ab26 ,]^_
+  3ab35 ,]^_
+  3ab69 ,]^_
+  3aba9 ,]^_
+  3ac1e ,]^_
+  3ac30 ,]^_
+  3ac71 ,]^_
+  3ac9b ,]^_
+  3acc5 ,]^_
+  3acef ,]^_
+  3ad5f ,]^_
+  3adcf ,]^_
+  3ae11 ,]^_
+  3ae53 ,]^_
+  3ae95 ,]^_
+  3aed7 ,]^_
+  3af19 ,]^_
+  3af5b ,]^_
+  3afb9 ,$#T$
+  3afc9 ,]^_
+  3b027 ,$3T$
+  3b037 ,]^_
+  3b0a5 ,]^_
+  3b0fa ,]^_
+  3b150 ,]^_
+  3b15c ,]^_
+  3b1a6 ,]^_
+  3b1b8 ,]^_
+  3b1dd ,]^_
+  3b227 ,]^_
+  3b27f ,]^_
+  3b392 l$03
+  3b3b8 l$ U
+  3b43c <]^_
+  3b511 <]^_
+  3b5e7 <]^_
+  3b5f8 D$,3
+  3b64b D$(;
+  3b692 D$(;
+  3b722 \$$h
+  3b78a <]^_
+  3b7d2 <]^_
+  3b845 <]^_
+  3b8f9 D$03
+  3ba2d <]^_
+  3bb78 WVUS
+  3bba3 D$@;
+  3bbe9 []^_
+  3bd1e L$03
+  3bd31 7<(u
+  3bdc8 D$0< 
+  3be16 l$(3
+  3be26 T$<3
+  3bea2 |DP3
+  3bee6 t$43
+  3bf9d D$DPUV
+  3bfb2 []^_
+  3c08f D$DP
+  3c0c3 []^_
+  3c0fd D$DP
+  3c142 []^_
+  3c192 D$DP
+  3c1ff []^_
+  3c24f D$DP
+  3c26d []^_
+  3c2bd D$DP
+  3c2db []^_
+  3c32b D$DP
+  3c349 []^_
+  3c399 D$DP
+  3c3b7 []^_
+  3c407 D$DP
+  3c471 []^_
+  3c4c1 D$DP
+  3c52b []^_
+  3c57b D$DP
+  3c5b1 []^_
+  3c601 D$DP
+  3c637 []^_
+  3c687 D$DP
+  3c6bd []^_
+  3c70d D$DP
+  3c743 []^_
+  3c793 D$DP
+  3c7c9 []^_
+  3c819 D$DP
+  3c84f []^_
+  3c89f D$DP
+  3c907 []^_
+  3c957 D$DP
+  3c9bf []^_
+  3ca0f D$DP
+  3ca77 []^_
+  3cac7 D$DP
+  3cb10 []^_
+  3cb60 D$DP
+  3cbaa []^_
+  3cbb7 []^_
+  3cc07 D$DP
+  3cc41 []^_
+  3cc72 D$DPUV
+  3cc87 []^_
+  3cd98 < t%<,t!<;t
+  3cdb4 <{t	<}t
+  3cfc2 <}tD
+  3d0e1 <}t^
+  3d340 WVUS
+  3d532 []^_
+  3d671 []^_
+  3d6db []^_
+  3d6f0 []^_
+  3d709 []^_
+  3d728 t"~)
+  3d8a8 WVUS
+  3d93c []^_
+  3d9d8 WVUS
+  3d9f4 t$0WS
+  3da20 T$$;
+  3df43 []^_
+  3df4f []^_
+  3df5b []^_
+  3e8d8 WVUS
+  3eca4 []^_
+  3ecd4 []^_
+  3ee1c WVUSV
+  3ef5e Y[]^_
+  3ef82 Y[]^_
+  3fe38 PPRR
+  3fef9 PRQQQ
+  401dc WVUS
+  40204 []^_
+  403a9 []^_
+  403b8 []^_
+  403c6 []^_
+  403d4 []^_
+  40513 0]^_
+  4093d 0]^_
+  409d4 WVUj
+  40e5d T$ 3
+  41320 WVUVj
+  41341 Y]^_
+  413e2 Y]^_
+  41478 WVUVj
+  41499 Y]^_
+  41538 Y]^_
+  41825 PPPRR
+  41933 RRRRRPPR
+  43620 <	t	<
+  4363e WVUQ
+  4367f |$@3
+  4369f L$43
+  436b0 T$4;
+  436df T$,;
+  436f4 D,@P
+  438ff |$ W
+  43a1b |$ W
+  43f84 RVSQ
+  447c8 WVUS
+  4480c D$ p
+  44838 D$ h
+  448a9 []^_
+  44a77 []^_
+  44ac6 []^_
+  44af1 []^_
+  44f80 WVUSQ
+  453ac []^_
+  453e7 []^_
+  45416 []^_
+  45451 []^_
+  45480 []^_
+  454e4 []^_
+  4551b []^_
+  45574 []^_
+  455a7 []^_
+  455b6 []^_
+  455c0 WVUSQ
+  455e8 L$ ;
+  45626 D$$p
+  45652 D$$h
+  45729 []^_
+  465ef []^_
+  4662c []^_
+  46841 []^_
+  46874 []^_
+  4689d []^_
+  468c6 []^_
+  46925 []^_
+  47120 []^_
+  47183 []^_
+  47192 []^_
+  471a1 []^_
+  47284 WVUS
+  47299 T[]^_
+  47342 T$l;
+  4734f +T$l
+  4736d T$4Rj
+  473a9 T$4;
+  474ab \$L3
+  47700 T[]^_
+  47998 uMh` 	
+  47a0b uMht 	
+  47fd7 ;BHs
+  4805c WVUS
+  480d3 t$(V
+  480ec []^_
+  48115 []^_
+  48158 []^_
+  48790 WVUS
+  487c2 []^_
+  48903 VWPR
+  48953 []^_
+  489b7 []^_
+  489e3 []^_
+  48db4 	s+W
+  48fac WVUSQ
+  48fdb []^_
+  48ff8 []^_
+  48ffe l$43
+  490f8 |$,;
+  49191 |$,;T
+  491de |$8;T
+  49206 T$<;
+  4931b D$<;
+  49370 []^_
+  4939a []^_
+  493bd D$8P
+  493c7 D$<;
+  4941c []^_
+  49446 []^_
+  49468 T$8R
+  49688 T$4Wj
+  496d8 T$\+
+  4971b +D$,
+  4973e D$<;
+  49793 []^_
+  497bd []^_
+  497cb \$<;
+  498ee D$<;
+  4993f []^_
+  49969 []^_
+  499ac WVUS
+  49c76 []^_
+  49d7a []^_
+  49d89 []^_
+  49d90 WVUSQ
+  49fb6 vZ;k,rB
+  4a02a []^_
+  4a26f PRSV
+  4a359 PRSVW
+  4a377 PRSV
+  4a39e PRSVW
+  4b0c0 WVUS
+  4b16b []^_
+  4b1b2 []^_
+  4ba02 uihff
+  4bae6 uZhff
+  4bcfd B$8 	
+  4be33 C$8 	
+  4c048 WVUSV
+  4c092 Y[]^_
+  4c150 Y[]^_
+  4c1a0 WVUS
+  4c218 []^_
+  4c234 []^_
+  4c248 []^_
+  4c2fa <$;]
+  4c373 ;P r	
+  4c3b4 WVUS
+  4c46c []^_
+  4c48d []^_
+  4c690 WVUS
+  4c6cf []^_
+  4c786 []^_
+  4c7a0 []^_
+  4c7e6 <$;]
+  4cae8 WVUS
+  4cc78 []^_
+  4ccf6 []^_
+  4cd1e []^_
+  4cd28 WVUS
+  4cd4a []^_
+  4cd80 []^_
+  4cfe4 []^_
+  4d025 []^_
+  4d037 []^_
+  4d044 []^_
+  4d04c WVUS
+  4d2b4 []^_
+  4d2c8 []^_
+  4d2e0 WVUSQ
+  4d344 D$ p
+  4d370 T$ h
+  4d716 []^_
+  4d724 WVUSQ
+  4dbbc []^_
+  4dbd6 []^_
+  4dbec WVUS
+  4dd34 []^_
+  4dd64 []^_
+  4dd6c WVUSQ
+  4ddd8 D$(p
+  4de04 D$(h
+  4dee4 []^_
+  4df95 D$ #
+  4e0dc T$$ty
+  4e2d5 []^_
+  4f1e4 WVUSV
+  4f22e Y[]^_
+  4f2ef Y[]^_
+  4f8bf h`"	
+  4f980 WVUS
+  4f9bf |$Dt-
+  4fa36 []^_
+  4fa63 []^_
+  4fad9 VPRQ
+  4fbd7 []^_
+  4fbf9 []^_
+  4fc2a []^_
+  4fc36 T$|3
+  4fc42 D$|RS
+  4fc93 []^_
+  4fc9f T$t3
+  4fcab D$tRS
+  4fd24 []^_
+  4fd41 []^_
+  4fe4f []^_
+  4ff1d []^_
+  50039 \$,jdj
+  50066 []^_
+  5006e T$43
+  50177 T$<3
+  5026f D$$PS
+  50323 'uLj
+  50374 &uRj
+  5040b D$dA
+  50415 D$dP
+  50426 D$dP
+  50452 []^_
+  5045a D$dP
+  50479 D$\P
+  504c8 D$PP
+  504e3 T$Lt1
+  5056e D$HP
+  505a3 D$H@
+  505ab D$HP
+  5062f []^_
+  50640 WVUS
+  50723 []^_
+  50734 []^_
+  50740 []^_
+  5074c []^_
+  50758 []^_
+  51060 WVUS
+  510f7 []^_
+  5110d []^_
+  51114 WVUS
+  511ae []^_
+  511c1 []^_
+  5216d GpPRh 
+  53c60 WVUS
+  53d77 ;CHr`
+  53d97 ;CDr@
+  53db7 ;C@r 
+  53dd7 ;CLs
+  53de4 []^_
+  53df6 []^_
+  557d0 WVUS
+  558cb []^_
+  5598f []^_
+  559ab []^_
+  55a7a []^_
+  55a96 []^_
+  55b65 []^_
+  55b81 []^_
+  55c02 []^_
+  55c3f []^_
+  55c4e []^_
+  569b8 @t1=
+  57810 },+M
+  578f7 }++]
+  58598 WVUS
+  58632 []^_
+  5864b []^_
+  58654 WVUSV
+  5869e Y[]^_
+  5875f Y[]^_
+  58768 WVUS
+  588b8 []^_
+  588c8 WVUS
+  58982 T$tjXR
+  58b13 []^_
+  58e08 |$h3
+  58e12 T$lWP
+  58e35 T$lR
+  59030 WVUS
+  5906a `[]^_
+  5908b `[]^_
+  591b0 `[]^_
+  591b8 WVUSQ
+  59206 []^_
+  59bfb []^_
+  59ccd uk;k
+  59fb2 l$hUP
+  59fdd l$lU
+  5a00d D$p3
+  5a243 l$hUR
+  5a46c WVUS
+  5a49d []^_
+  5a4f7 D$$p
+  5a523 D$$h
+  5aa82 []^_
+  5aac3 []^_
+  5abec WVUSV
+  5ac36 Y[]^_
+  5ad0f Y[]^_
+  5ad58 WVUS
+  5ae26 u;u;
+  5afd8 0[]^_
+  5afe8 0[]^_
+  5b140 WVUS
+  5b159  []^_
+  5b21a u;u@
+  5b270  []^_
+  5b278 WVUSV
+  5b380 Y[]^_
+  5b38c WVUSV
+  5b44e <$VW
+  5b483 Y[]^_
+  5b629 T$$W+
+  5b65e T$ WR
+  5b6a5 ,]^_
+  5b6b7 ,]^_
+  5b6c4 WVUS
+  5b701 []^_
+  5b73d []^_
+  5b766 []^_
+  5b805 []^_
+  5b80c WVUS
+  5b83c []^_
+  5b891 W +T
+  5b8a5 W$+T
+  5b8b9 W(+T
+  5b8cd W,+T
+  5b8e6 []^_
+  5b8fd []^_
+  5b916 []^_
+  5b92f []^_
+  5b939 W +T
+  5b948 []^_
+  5b952 W$+T
+  5b961 []^_
+  5b96f W(+T
+  5b97e []^_
+  5b98c W,+T
+  5b99b []^_
+  5b9ad []^_
+  5b9b4 WVUS
+  5bab0 U8[]^_
+  5bc7b U<[]
+  5bc9b \]^_
+  5be7d l$,3
+  5bf65 l$PW
+  5bfa9 \]^_
+  5c117 CX;C0
+  5c2ce G0;G
+  5c4f6 T$ 3
+  5c530 \$`h
+  5c7b4 D$ P
+  5c8cf  uh3
+  5d64b D$(j8h
+  5d656 t$\R
+  5d6f1 D$$j8h
+  5d78c WVUS
+  5d84b []^_
+  5d855 []^_
+  5d8bc l$$j
+  5d921 T$Hj
+  5d998 t$(P
+  5d9aa Y[]^_
+  5d9cf []^_
+  5db18 WVUS
+  5db39 []^_
+  5dba7 []^_
+  5dbe5 tMUS
+  5dc21 []^_
+  5dce7 F2PS
+  5dcf2 F0PS
+  5dd1a []^_
+  5dd24 []^_
+  5dd32 []^_
+  5dd45 []^_
+  5dd51 PPPS
+  5dda2 []^_
+  5ddd2 []^_
+  5de63 F2PS
+  5de6e F0PS
+  5df87 []^_
+  5df9d []^_
+  5e048 WVUS
+  5e093 []^_
+  5e09a []^_
+  5e154 WVUS
+  5e1c2 t$0;
+  5e1e7 |$$;
+  5e33b \$,#T$
+  5e35f D$0;
+  5e368 4[]^_
+  5e372 4[]^_
+  5e3e0 WVUSV
+  5e4ce Y[]^_
+  5e4d9 Y[]^_
+  5e4e0 WVUS
+  5e506 ;Edwq
+  5e586 []^_
+  5e593 ulVP
+  5e5e0 []^_
+  5e5e8 WVUS
+  5e6db []^_
+  5e704 PRQW
+  5e72d []^_
+  5e73c []^_
+  5e746 []^_
+  5e750 []^_
+  5e75b []^_
+  5e762 []^_
+  5e768 WVUS
+  5e8f4 Ulwe
+  5e91f M<#]L
+  5ea72 PRQU
+  5eaa1 []^_
+  5eab4 []^_
+  5eabe []^_
+  5eac8 []^_
+  5ead3 []^_
+  5eada []^_
+  5eae0 WVUS
+  5ef2e PRQW
+  5ef5e []^_
+  5ef74 []^_
+  5ef81 []^_
+  5ef8e []^_
+  5ef9c []^_
+  5efa6 []^_
+  5efb0 []^_
+  5f138 WVUS
+  5f202 []^_
+  5f22f []^_
+  5f234 WVUS
+  5f2d2 <[]^_
+  5f45b D$$;C
+  5f563 s<+D$
+  5f6e2 D$$QV
+  5f809 D$$w
+  5f896 k`;kTr
+  5f8ed RVWj
+  5f980 #\$,
+  5fab5 t&UV
+  5fad7 <[]^_
+  5fb97 <[]^_
+  5fd6f <[]^_
+  5fddd D$;j
+  5fe55 D$9j
+  5feda D$9j
+  5fef1 D$$3
+  600d0 D$$3
+  601b9 D$$=
+  601e0 T$Ej
+  602d4 D$$3
+  602e7 t$P3
+  60456 D$$#D$ 
+  604ab D$$+
+  60562 D$$#D$0
+  606ea t$ ;
+  60716 D$,P
+  6071e SLRV
+  60723 sXWj
+  6076d CPPV
+  60772 s\Rj
+  608a3 T$(;
+  60bd8 D$9j
+  60c68 <[]^_
+  60c75 <[]^_
+  610c4 WVUS
+  6118f []^_
+  611a0 WVUS
+  611d3 D$$3
+  61430 ([]^_
+  61438 WVUS
+  614e9 |$,f
+  614f2 D$<f
+  614fb T$0f
+  61504 D$ f
+  6150d L$\f
+  61516 \$Xf
+  6151f l$@f
+  61528 t$8f
+  61531 D$$f
+  6153a D$(f
+  61543 D$4f
+  61590 D[]^_
+  61598 WVUS
+  61794 \$(S
+  617ca $[]^_
+  617d0 WVUSV
+  618c1 t$ ;
+  618cc Y[]^_
+  618d4 WVUS
+  61903 l$43
+  61a38 l$4;
+  61a46 []^_
+  61c9e \$,f
+  61e07 \$,f
+  61f67 \$,f
+  6217c WVUSV
+  623ed []^_
+  62494 WVUS
+  626ec []^_
+  626f4 WVUS
+  62772 D$ PU
+  628bf PRQU
+  628f0 Y[]^_
+  62900 WVUS
+  62da0 []^_
+  6300c WVUSV
+  6333a Y[]^_
+  63340 WVUS
+  63377 \$D+
+  6340f #D$$
+  634d7 #|$(
+  6358c D$4;
+  635a9 s#+\$D
+  635c8 L[]^_
+  635dc +|$4
+  63650 T$@+\$
+  636ee T$,;
+  636fa T$D;
+  6371c \$@;
+  6376d +|$@
+  63794 L$H+
+  637a2 t$0+
+  637f6 +|$@
+  6382d +|$@
+  639ac WVUS
+  639c3 T$Lf
+  639c8 T$Nf
+  639cd T$Pf
+  639d2 T$Rf
+  639d7 T$Tf
+  639dc T$Vf
+  639e1 T$Xf
+  639e6 T$Zf
+  639eb T$\f
+  639f0 T$^f
+  639f5 T$`f
+  639fa T$bf
+  639ff T$df
+  63a04 T$ff
+  63a09 T$hf
+  63ddc t$p3
+  63e8a \$,3
+  63ec6 \Llf
+  63f64 D$$3
+  64059 t$$+
+  640a6 lLLu&
+  640ac l$4;
+  640d6 L$D;
+  64113 l$$+
+  6412f t$ ;
+  64161 l4L+
+  641e9 D$D+D$
+  64213 []^_
+  6421d L$83
+  642dd []^_
+  642e3 D$H=
+  642fc []^_
+  64332 []^_
+  643aa jyQRP
+  64519 D$d`B	
+  64538 D$`P
+  64555 hhB	
+  6458d D$D@B	
+  645ac \$XQ
+  645c9 hHB	
+  6461e |$0Q
+  6463b h(B	
+  6469d D$`P
+  646aa uKh(
+  646e4 D$`P
+  6473d \$XQ
+  6474a uKh(
+  64784 \$XQ
+  647db |$0Q
+  647e8 uJh(
+  64821 |$0Q
+  6487e D$`P
+  6488b uKh(
+  648c5 D$`P
+  6491e \$XQ
+  6492b uKh(
+  64965 \$XQ
+  649bc |$0Q
+  649c9 uJh(
+  649d0 hpC	
+  64a02 |$0Q
+  64a58 D$`P
+  64a65 uSh(
+  64a6c hL@	
+  64aa7 D$`P
+  64afd D$`P
+  64b0a uSh(
+  64b4c D$`P
+  64ba2 \$XQ
+  64baf uSh(
+  64bb6 h8@	
+  64bf1 \$XQ
+  64c47 \$XQ
+  64c54 uSh(
+  64c96 \$XQ
+  64cea |$0Q
+  64cf7 uRh(
+  64cfe h @	
+  64d38 |$0Q
+  64d9e D$`P
+  64dab uSh(
+  64db2 h,?	
+  64ded D$`P
+  64e43 D$`P
+  64e50 uSh(
+  64e92 D$`P
+  64ee8 \$XQ
+  64ef5 uSh(
+  64f37 \$XQ
+  64f8d \$XQ
+  64f9a uSh(
+  64fdc \$XQ
+  65030 |$0Q
+  6503d uRh(
+  6507e |$0Q
+  650d2 |$0Q
+  650df uRh(
+  65120 |$0Q
+  6516e D$`P
+  6517b uKh(
+  651b5 D$`P
+  651ec D$DxD	
+  6520e \$XQ
+  6521b uKh(
+  65222 h`D	
+  65255 \$XQ
+  652a1 |$0Q
+  652ae uJh(
+  652b5 h`D	
+  652e7 |$0Q
+  65335 D$`P
+  6534d h(E	
+  65383 D$`P
+  653c8 D$`P
+  65416 D$`P
+  6545b \$XQ
+  654a9 \$XQ
+  654ee \$XQ
+  6553c \$XQ
+  6557f |$0Q
+  655cc |$0Q
+  6560f |$0Q
+  6565c |$0Q
+  6567f D$dPD	
+  656f5 D$`P
+  65721 D$DHD	
+  65797 \$XQ
+  65843 |$0Q
+  65891 D$`P
+  6589e uKh(
+  658d8 D$`P
+  65926 \$XQ
+  65933 uKh(
+  6596d \$XQ
+  659b9 |$0Q
+  659c6 uJh(
+  659ff |$0Q
+  65a51 D$`P
+  65a5e uKh(
+  65a98 D$`P
+  65ac4 D$DpH	
+  65aea \$XQ
+  65af7 uKh(
+  65afe hxH	
+  65b31 \$XQ
+  65b81 |$0Q
+  65b8e uJh(
+  65b95 hXH	
+  65bc7 |$0Q
+  65bf3 D$dLE	
+  65c1d D$`P
+  65c2a uSh(
+  65c6c D$`P
+  65c98 D$dLE	
+  65cd0 D$`P
+  65cfc D$DDE	
+  65d26 \$XQ
+  65d33 uSh(
+  65d75 \$XQ
+  65da1 D$DDE	
+  65ddb \$XQ
+  65e2f |$0Q
+  65e3c uRh(
+  65e7d |$0Q
+  65ee1 |$0Q
+  65f0d D$ddE	
+  65f37 D$`P
+  65f44 uSh(
+  65f86 D$`P
+  65fb2 D$ddE	
+  65fea D$`P
+  66016 D$D\E	
+  66040 \$XQ
+  6604d uSh(
+  6608f \$XQ
+  660bb D$D\E	
+  660f5 \$XQ
+  66149 |$0Q
+  66156 uRh(
+  6615d hlE	
+  66197 |$0Q
+  661fb |$0Q
+  66258 D$`P
+  66265 uKh(
+  6629f D$`P
+  662f8 \$XQ
+  66305 uKh(
+  6633f \$XQ
+  66396 |$0Q
+  663a3 uJh(
+  663dc |$0Q
+  6640e D$ddF	
+  66439 D$`P
+  66446 uKh(
+  6644d hhF	
+  66480 D$`P
+  664b5 D$DLF	
+  664d9 \$XQ
+  664e6 uKh(
+  664ed hPF	
+  66520 \$XQ
+  66577 |$0Q
+  66584 uJh(
+  6658b h8F	
+  665bd |$0Q
+  6661a D$`P
+  66627 uKh(
+  6662e h F	
+  66661 D$`P
+  666ba \$XQ
+  666c7 uKh(
+  66701 \$XQ
+  66758 |$0Q
+  66765 uJh(
+  6679e |$0Q
+  667fb D$`P
+  66808 uKh(
+  66842 D$`P
+  66898 D$`P
+  668a5 uSh(
+  668ac h<H	
+  668e7 D$`P
+  6693d D$`P
+  6694a uSh(
+  66951 h<H	
+  6698c D$`P
+  669e5 \$XQ
+  669f2 uKh(
+  66a2c \$XQ
+  66a82 \$XQ
+  66a8f uSh(
+  66a96 h(H	
+  66ad1 \$XQ
+  66b27 \$XQ
+  66b34 uSh(
+  66b3b h(H	
+  66b76 \$XQ
+  66bcd |$0Q
+  66bda uJh(
+  66c13 |$0Q
+  66c67 |$0Q
+  66c74 uRh(
+  66cb5 |$0Q
+  66d09 |$0Q
+  66d16 uRh(
+  66d57 |$0Q
+  66d89 D$dxG	
+  66db4 D$`P
+  66dc1 uKh(
+  66dc8 h|G	
+  66dfb D$`P
+  66e27 D$dxG	
+  66e51 D$`P
+  66e5e uSh(
+  66ea0 D$`P
+  66ecc D$dxG	
+  66ef6 D$`P
+  66f03 uSh(
+  66f45 D$`P
+  66f7a D$D`G	
+  66f9e \$XQ
+  66fab uKh(
+  66fb2 hdG	
+  66fe5 \$XQ
+  67011 D$D`G	
+  6703b \$XQ
+  67048 uSh(
+  6708a \$XQ
+  670b6 D$D`G	
+  670e0 \$XQ
+  670ed uSh(
+  6712f \$XQ
+  67186 |$0Q
+  67193 uJh(
+  6719a hLG	
+  671cc |$0Q
+  67220 |$0Q
+  6722d uRh(
+  6726e |$0Q
+  672c2 |$0Q
+  672cf uRh(
+  67310 |$0Q
+  6736d D$`P
+  6737a uKh(
+  673b4 D$`P
+  6740a D$`P
+  67417 uSh(
+  6741e h4G	
+  67459 D$`P
+  674af D$`P
+  674bc uSh(
+  674c3 h4G	
+  674fe D$`P
+  67557 \$XQ
+  67564 uKh(
+  6759e \$XQ
+  675f4 \$XQ
+  67601 uSh(
+  67608 h G	
+  67643 \$XQ
+  67699 \$XQ
+  676a6 uSh(
+  676ad h G	
+  676e8 \$XQ
+  6773f |$0Q
+  6774c uJh(
+  67785 |$0Q
+  677d9 |$0Q
+  677e6 uRh(
+  67827 |$0Q
+  6787b |$0Q
+  67888 uRh(
+  678c9 |$0Q
+  678f5 D$d8D	
+  6792d D$`P
+  67959 D$D0D	
+  67993 \$XQ
+  679f7 |$0Q
+  67a29 D$dHC	
+  67a54 D$`P
+  67a61 uKh(
+  67a68 hPC	
+  67a9b D$`P
+  67ad0 D$D,C	
+  67af4 \$XQ
+  67b01 uKh(
+  67b08 h4C	
+  67b3b \$XQ
+  67b92 |$0Q
+  67b9f uJh(
+  67bd8 |$0Q
+  67c35 D$`P
+  67c42 uKh(
+  67c7c D$`P
+  67cd5 \$XQ
+  67ce2 uKh(
+  67d1c \$XQ
+  67d73 |$0Q
+  67d80 uJh(
+  67db9 |$0Q
+  67e2d D$`P
+  67ea0 D$`P
+  67f11 \$XQ
+  67f84 \$XQ
+  67ff3 |$0Q
+  6806a |$0Q
+  680c0 D$`P
+  680cd uKh(
+  68107 D$`P
+  6815d \$XQ
+  6816a uKh(
+  681a4 \$XQ
+  681f8 |$0Q
+  68205 uJh(
+  6823e |$0Q
+  682a2 D$`P
+  68308 \$XQ
+  6836c |$0Q
+  683fe D$`P
+  68472 \$XQ
+  684e4 |$0Q
+  68554 D$`P
+  685aa D$`P
+  685b7 uKh(
+  685f1 D$`P
+  68656 D$`P
+  68663 uSh(
+  686a5 D$`P
+  6870b D$`P
+  68776 D$`P
+  68818 D$`P
+  68866 \$XQ
+  688bc \$XQ
+  688c9 uKh(
+  688d0 hhA	
+  68903 \$XQ
+  68959 \$XQ
+  68966 uSh(
+  689a8 \$XQ
+  68a0f \$XQ
+  68a7a \$XQ
+  68b1c \$XQ
+  68b68 |$0Q
+  68bc9 uJh(
+  68bd0 h<A	
+  68c02 |$0Q
+  68c56 |$0Q
+  68c63 uRh(
+  68ca4 |$0Q
+  68d09 |$0Q
+  68d72 |$0Q
+  68e1e |$0Q
+  68e51 D$dp@	
+  68e70 D$`P
+  68e9c D$dp@	
+  68ed4 D$`P
+  68f07 D$Dl@	
+  68f26 \$XQ
+  68f52 D$Dl@	
+  68f8c \$XQ
+  68fdc |$0Q
+  69040 |$0Q
+  6906c D$d|?	
+  69096 D$`P
+  690a3 uSh(
+  690e5 D$`P
+  69111 D$d|?	
+  6913b D$`P
+  69148 uSh(
+  6918a D$`P
+  691b6 D$D`?	
+  691e0 \$XQ
+  691ed uSh(
+  6922f \$XQ
+  6925b D$D`?	
+  69285 \$XQ
+  69292 uSh(
+  69299 hh?	
+  692d4 \$XQ
+  69328 |$0Q
+  69335 uRh(
+  69376 |$0Q
+  693ca |$0Q
+  693d7 uRh(
+  693de hL?	
+  69418 |$0Q
+  69444 D$dP>	
+  6946e D$`P
+  6947b uSh(
+  694bd D$`P
+  694e9 D$dP>	
+  69513 D$`P
+  69520 uSh(
+  69527 hX>	
+  69562 D$`P
+  6958e D$D8>	
+  695b8 \$XQ
+  695c5 uSh(
+  69607 \$XQ
+  69633 D$D8>	
+  6965d \$XQ
+  6966a uSh(
+  69671 h<>	
+  696ac \$XQ
+  69700 |$0Q
+  6970d uRh(
+  69714 hl>	
+  6974e |$0Q
+  697a2 |$0Q
+  697af uRh(
+  697b6 h$>	
+  697f0 |$0Q
+  6aae5 QSVW
+  6ac6f SVWUj
+  6ac84 ]_^[
+  6acd8 t.;t$$t(
+  6adaf QSVW
+  6adf1 QQSVWd
+  6aef1 4SVW
+  6af6c PhYY
+  6b011 X_^[]
+  6b0a8 D$ P
+  6b0ad t$ V
+  6b151 SVWu
+  6b17f ^}%95
+  6b267 tzVS
+  6b289 GIt%
+  6b2ad t/Ku
+  6b35e SUVW
+  6b3e4 _^][
+  6b426 QSVW
+  6b4c2 t7)E
+  6b6dd <Xt	
+  6b7ef u,9u
+  6b95d _9=|
+  6b9c9 YYh@
+  6be42 ^_[3
+  6bf9a u;j	
+  6bfb4 t	VP
+  6bfda uSj	
+  6c104 ^[_3
+  6c21e w.j	
+  6c454 ^[_]
+  6c5c3 QQV3
+  6c634 u=9u
+  6c676 VVVj
+  6c714 SVW3
+  6c813 QQSVW
+  6c85b 8csm
+  6c970 t	WVS
+  6c98a NWVS
+  6c99d u7WPS
+  6c9ae u&WVS
+  6c9d9 _^[]
+  6ca42 Yu!j
+  6cc81 eYt,F
+  6ce4b 80t<
+  6ce8d _^[]
+  6d09a QQSV
+  6d16b btHHt.
+  6d207 SVWj
+  6d234 u!PV
+  6d255 YYF;5
+  6d3b6 _WPS
+  6d40d t%WV
+  6d455 SVW3
+  6d62a ~&WP
+  6d66a SVWj
+  6d693 tYPV
+  6d6ec YYF;5
+  6dd60 HHtpHHtl
+  6e017  Yt	f
+  6e0f8 RPWV
+  6e39f 8csm
+  6e3a4 u,9x
+  6e3f0 X_^]
+  6e436 ub9~
+  6e576 YY_^[
+  6e5ab QQVW
+  6e5fd sO;>|C;~
+  6e629 u Vj
+  6e760 u SW
+  6e7c3 _^[]
+  6e8b2 ?csm
+  6e8ea 8csm
+  6ea3e YYPW
+  6eaee QQSVW
+  6ebc0 t:jtj
+  6ebd0 Yt)V
+  6ec4b u?jtj
+  6ec5b Yt&V
+  6ed55 QQSVW
+  6ed67 9p`t
+  6edb6 QQSVW
+  6ee73 X_[^
+  6ef51 u>Wj
+  6efdf uFWWj
+  6efe5 [Sh,s
+  6f004 "WWSh(s
+  6f06c 9} u
+  6f077 E WW
+  6f0f0 tMWWS
+  6f111 t@9}
+  6f1b4 VSh 
+  6f3b6 t%WV
+  6f5d8 WVVVV
+  6f8c9 u";U
+  6f948 HSVWh
+  6fb79 t%WV
+  6fc4a (SVW
+  6fcb5 wLVSP
+  6fe80 uSVj
+  6fee3 uf9=8
+  6ff85 uFj	
+  6ffd0 uFj	
+  70050 8csm
+  7007c Yt	V
+  700be 8MZu
+  70166 Phxs
+  701cb t>j,P
+  701d8 Yt0@
+  70287 WufS3
+  70644 uiSj
+  7075c uY;]
+  707e5 pD#U
+  70838 j #M
+  70861 j?^;
+  70e67 X_^[
+  70e74 SUVWu
+  70fac _^][
+  71168 QQSV
+  71222 6;58
+  713d9 sN;E
+  71423 u%C@
+  7153c VC20XC00U
+  7154a SVWU
+  71584 tEVU
+  71596 t3x<
+  715f9 ]_^[
+  71638 t&:a
+  7180c t9UW
+  7181a ?=t"U
+  7186c QQS3
+  718ac PSSW
+  7192d 8"uD
+  7196e 8"uF@
+  71a01 8"u,
+  71b24 @@f9
+  71b2b @@f9
+  71b3c SS@SSPVSS
+  71b5e t#SSUP
+  71b65 t$$VSS
+  71be1 _^][YY
+  71dde w|j	
+  71e19 uA;5<
+  71e21 w9j	
+  71e5f u>Vj
+  720e5 SVWj 
+  72178 t!CS
+  7220e SVWj 
+  723f8 1_^[
+  72432 PPPP
+  7245f PPPP
+  724ea @PWV
+  724f6 _^[]
+  7255e SVWf
+  7272f 1t*;
+  729ad QQSUVWj
+  72ac9 _^][YY
+  72c99 VWsr
+  72d75 _^[]
+  72f46 PPPPPPPP
+  72f86 PPPPPPPP
+  72ff1 ^Vh,s
+  7300a PVh(s
+  73108 \SVW
+  7335a +ttHHtd
+  73398 	j	XO
+  735fa t/SWV
+  7360d t$ V
+  736d0 SVWj
+  73783 j@Y3
+  738f4 Wj@Y3
+  7395f t7SW
+  7397b     
+  73a4d @AA;
+  73ac7 VWuBh
+  73b54 HSVHWtgHHtF
+  73c30 NTuI
+  741fb H}Fj
+  743e0 FGQPS
+  743fa u	Iu
+  74687 tAVW
+  7495d h0I	
+  749e4 PRQSWVU
+  74a4c =Genu
+  74a5b =ineIu
+  74a65 =ntelu
+  74b39 P]^_[YZX
+  771fe GAIsProcessorFeaturePresent
+  7721c KERNEL32
+  77230 e+000
+  77259  (8PX
+  77261 700WP
+  77271 `h````
+  77279 ppxxxx
+  772a4 (null)
+  77378 __GLOBAL_HEAP_SELECTED
+  77390 __MSVCRT_HEAP_SELECT
+  773a8 runtime error 
+  773bc TLOSS error
+  773cc SING error
+  773dc DOMAIN error
+  773ec R6028
+  773f3 - unable to initialize heap
+  77414 R6027
+  7741b - not enough space for lowio initialization
+  7744c R6026
+  77453 - not enough space for stdio initialization
+  77484 R6025
+  7748b - pure virtual function call
+  774ac R6024
+  774b3 - not enough space for _onexit/atexit table
+  774e4 R6019
+  774eb - unable to open console device
+  77510 R6018
+  77517 - unexpected heap error
+  77534 R6017
+  7753b - unexpected multithread lock error
+  77564 R6016
+  7756b - not enough space for thread data
+  77592 abnormal program termination
+  775b4 R6009
+  775bb - not enough space for environment
+  775e0 R6008
+  775e7 - not enough space for arguments
+  7760c R6002
+  77613 - floating point not loaded
+  77634 Microsoft Visual C++ Runtime Library
+  77660 Runtime Error!
+  77670 Program: 
+  77680 <program name unknown>
+  776bc GetLastActivePopup
+  776d0 GetActiveWindow
+  776e0 MessageBoxA
+  776ec user32.dll
+  776f8 1#QNAN
+  77700 1#INF
+  77708 1#IND
+  77710 1#SNAN
+  77718 H:mm:ss
+  77720 dddd, MMMM dd, yyyy
+  77734 M/d/yy
+  77744 December
+  77750 November
+  7775c October
+  77764 September
+  77770 August
+  77778 July
+  77780 June
+  77788 April
+  77790 March
+  77798 February
+  777a4 January
+  777dc Saturday
+  777e8 Friday
+  777f0 Thursday
+  777fc Wednesday
+  77808 Tuesday
+  77810 Monday
+  77818 Sunday
+  7783c SunMonTueWedThuFriSat
+  77854 JanFebMarAprMayJunJulAugSepOctNovDec
+  77a8a GlobalUnlock
+  77a9a GlobalHandle
+  77aaa GlobalLock
+  77ab8 GlobalReAlloc
+  77ac8 GlobalAlloc
+  77ad6 GlobalFree
+  77ae4 IsBadReadPtr
+  77af4 CreateFileA
+  77b02 GetModuleFileNameA
+  77b18 CloseHandle
+  77b26 GetVersionExA
+  77b36 GetComputerNameA
+  77b4a GetSystemInfo
+  77b5a GlobalMemoryStatus
+  77b70 GetLocalTime
+  77b80 GetCurrentDirectoryA
+  77b98 GetLastError
+  77ba8 QueryPerformanceCounter
+  77bc2 QueryPerformanceFrequency
+  77bde WriteFile
+  77bea FindNextFileA
+  77bfa FindFirstFileA
+  77c0c FindClose
+  77c18 CreateDirectoryA
+  77c2c ReadFile
+  77c38 GetFileSize
+  77c44 KERNEL32.dll
+  77c54 MessageBoxA
+  77c60 USER32.dll
+  77c6e GetUserNameA
+  77c7c ADVAPI32.dll
+  77c8c timeGetTime
+  77c98 WINMM.dll
+  77ca4 RtlUnwind
+  77cb0 InterlockedDecrement
+  77cc8 InterlockedIncrement
+  77ce0 ExitProcess
+  77cee TerminateProcess
+  77d02 GetCurrentProcess
+  77d16 RaiseException
+  77d28 HeapFree
+  77d34 HeapAlloc
+  77d40 GetCommandLineA
+  77d52 GetVersion
+  77d60 EnterCriticalSection
+  77d78 LeaveCriticalSection
+  77d90 GetProcAddress
+  77da2 GetModuleHandleA
+  77db6 InitializeCriticalSection
+  77dd2 GetCurrentThreadId
+  77de8 TlsSetValue
+  77df6 TlsAlloc
+  77e02 TlsFree
+  77e0c SetLastError
+  77e1c TlsGetValue
+  77e2a DeleteCriticalSection
+  77e42 WideCharToMultiByte
+  77e58 MultiByteToWideChar
+  77e6e LCMapStringA
+  77e7e LCMapStringW
+  77e8e SetHandleCount
+  77ea0 GetStdHandle
+  77eb0 GetFileType
+  77ebe GetStartupInfoA
+  77ed0 SetFilePointer
+  77ee2 HeapReAlloc
+  77ef0 HeapSize
+  77efc SetUnhandledExceptionFilter
+  77f1a GetEnvironmentVariableA
+  77f34 HeapDestroy
+  77f42 HeapCreate
+  77f50 VirtualFree
+  77f5e VirtualAlloc
+  77f6e IsBadWritePtr
+  77f7e FreeEnvironmentStringsA
+  77f98 FreeEnvironmentStringsW
+  77fb2 GetEnvironmentStrings
+  77fca GetEnvironmentStringsW
+  77fe4 SetStdHandle
+  77ff4 FlushFileBuffers
+  78008 IsBadCodePtr
+  78018 GetCPInfo
+  78024 GetStringTypeA
+  78036 GetStringTypeW
+  78048 GetACP
+  78052 GetOEMCP
+  7805e LoadLibraryA
+  7806e SetEndOfFile
+  780b2 Server.dll
+  780bd GetServerAPI
+  79080 .?AVCException@@
+  790c8 '";,
+  790d0 0123456789.-
+  791a0 1.2.1
+  79238  deflate 1.2.1 Copyright 1995-2003 Jean-loup Gailly 
+  7a358 								
+  7a6c1  n;^
+  7a781 Qkkbal
+  7a88f i]Wb
+  7a9cf 9a&g
+  7a9d8 MGiI
+  7a9dd wn>Jj
+  7aa1f #.zf
+  7aa2d +o*7
+  7aaf5 Z* ,	
+  7ac05 H$6t
+  7ad27 52F*
+  7add6 	#jT$
+  7aee2 ^6o}
+  7af0d [-&LMb#{'
+  7af53 w+OQvr
+  7af99 R1h58
+  7afca SKyu
+  7b036 )\ZEo^m/
+  7b29a ru&o
+  7b2d0 i8P/
+  7b2ec ?(3w
+  7b307 H*0"ZOW
+  7b37b {kHw
+  7b3cf )T`D
+  7b433 !AxU
+  7b450 l!;b	F
+  7b46c :1X:
+  7b4b4 y9*O
+  7b4c2 kM`~
+  7b4e5 Vc0a
+  7b54f dQy/
+  7b5b3 lDa>
+  7b5be 7~8A
+  7b623 C-Yn
+  7b6cd gqr<
+  7b72f $/o|
+  7b73d f-=v
+  7b869 mj>zjZ
+  7b899 l6qnk
+  7b9d8 IiGM>nw
+  7ba46 1A26b
+  7baef i91k
+  7bbfd ewh/?y
+  7bc0e *5KS
+  7bc95 6~_'
+  7bcdd F*.f
+  7bd2d 1wsHp
+  7bebf M8MF
+  7bede Pe6^
+  7bf10 #bML"
+  7bf2a `F(>
+  7bf54 vQO+t
+  7bf97 [h1R
+  7bff6 XsBI
+  7c002 hPU3
+  7c038 ^oEZ_
+  7c257 2%k_
+  7c27a w3Xc
+  7c2d0 /P8i
+  7c2ea OZw3(?
+  7c308 Z"0*
+  7c399 fP~V
+  7c447 ^GP~
+  7c450 b;!l
+  7c46a V_:X1:
+  7c48e NJ2"v
+  7c4b4 O*9y]
+  7c522 fu`z
+  7c551 /yQA
+  7c5c6 &]|v
+  7c740  inflate 1.2.1 Copyright 1995-2003 Mark Adler 
+  7c8d0 .?AVtype_info@@
+  7f5fa kU'9
+  7f64a HMXB
+  7f6af ?Zd;
+  7f6f7 ?/L[
+  7f706 S;uD
+  7f726 z?aUY
+  7f73e D?$?
+  7f756 U>c{
+  7f768 zc%C1
+  7f792 .:3q
+  7f7bb -64OS
+  7f7dc NKeb
+  8043c DWORD
+  80444 float
+  8044c string
+  80454 Duplicating declaration of '%s' in file %s
+  80480 Error
+  80488 logfile
+  80494 Variable not defined or not string "%s" 
+  804c0 Variable not defined or string type "%s" 
+  80608 _NOT_FOUND_
+  80614 Memory mapped file, address: %X
+  80634 _NONE_
+  8064a pBff&?
+  8065f ?gv_addon
+  8066c gv_debug_dialog
+  8067c cl_GXFps
+  80688 cl_console_time
+  80698 cl_mini_console_lines
+  806b0 cl_username
+  806bc Noname
+  806c4 cl_traffic
+  806d0 cl_bpf
+  806d8 cl_bpd
+  806e0 cl_bpf_limit_to_show
+  806f8 cl_bpd_limit_to_show
+  80710 cl_skinname
+  8071c Hero
+  80724 cl_spawn
+  80730 r_resolution
+  80740 r_windowed
+  8074c r_masks_show
+  8075c r_masks_mode
+  8076c r_baselines_show
+  80780 r_masked_show
+  80790 r_senses_show
+  807a0 r_senses_limits_show
+  807b8 r_person_rect_show
+  807cc r_shadow_rect_show
+  807e0 r_noway_show
+  807f0 r_noview_show
+  80800 r_triggers_show
+  80810 r_gamma
+  80818 r_antialiasing
+  80828 r_max_texture_width
+  8083c r_fps_show
+  80848 gv_Title
+  80858 gv_double_click_speed
+  80870 gv_mouse_speed
+  80880 gv_MouseAutoRepeatFirstDelay
+  808a0 gv_MouseAutoRepeatNextDelay
+  808bc gv_OnHintDelay
+  808cc gv_OnFastHintDelay
+  808e0 gv_day_night
+  808f0 gv_weather
+  808fc gv_Weather_min_delay
+  80914 gv_Weather_max_delay
+  8092c gv_blood
+  80938 gv_cgc_sync
+  80944 gv_item_transaction_timeout
+  80960 gv_item_using_timeout
+  80978 gv_scroll_speed
+  80988 gv_minimap_scroll_speed
+  809a0 gv_change_location
+  809b4 gv_clip_path_calc
+  809c8 gv_loading_jpg
+  809d8 gv_in_game
+  809e4 gv_is_multiplayer
+  809f8 gv_tcpip_ok
+  80a04 gv_free_camera
+  80a14 gv_dialog_hacker
+  80a28 gv_minimap_alpha
+  80a3c gv_minimap_step_scale
+  80a54 gv_minimap_show
+  80a64 gv_minimap_detail
+  80a78 gv_minimap_smooth_scroll
+  80a94 gv_seconds_per_turn
+  80aa8 gv_relax_time_factor
+  80ac0 gv_SkillPtsPerLevel
+  80ad4 gv_HeroPtsPerLevel
+  80ae8 gv_titles_speed
+  80af8 gv_disable_scroll
+  80b0c gv_gm_step_delay
+  80b20 gv_location_start
+  80b34 volcano_1
+  80b40 gv_items_regenerate_interval
+  80b60 L1_3
+  80b68 gv_gm_scroll_delay
+  80b7c gv_random_location
+  80b90 gv_person_tips
+  80ba0 gv_status_bar_show_time
+  80bb8 gv_status_bar_history_depth
+  80bd4 gv_status_bar_show_history
+  80bf0 gv_sound_effect_vol
+  80c04 gv_sound_speak_vol
+  80c18 gv_sound_music_vol
+  80c2c gv_sound_eax
+  80c3c gv_sound_fading
+  80c4c gv_run_always
+  80c5c gv_hints_show
+  80c6c gv_anim_speed
+  80c7c gv_location_cache
+  80c90 gv_pause
+  80c9c gv_meet_offset
+  80cac gv_monster_min_dist
+  80cc0 gv_monster_max_dist
+  80cd4 gv_exotic_items_transfer
+  80cf0 gv_map_walker
+  80d00 gv_skip_logo
+  80d10 ch_ZorkijGlaz
+  80d20 ch_KrepkajaSpina
+  80d34 ch_max_skill_value
+  80d48 ch_max_primary_value
+  80d60 ch_skip_random_meet
+  80d74 zombie_time
+  80d80 cc_default
+  80d8c cc_unique_or_quest
+  80da0 cc_magical
+  80dac cc_common
+  80db8 cc_cursed
+  80dc4 cc_not_enough
+  80dd4 cc_pars_std
+  80de0 cc_pars_not_enough
+  80df4 cc_special
+  80e00 cc_description
+  80e10 net_hostport
+  80e20 net_ip
+  80e28 localhost
+  80e34 net_stress_delaylocal
+  80e4c net_stress
+  80e58 sv_hostname
+  80e64 sv_cheats
+  80e70 sv_demo
+  80e78 sv_start_rec_demo
+  80e8c sv_game_speed
+  80e9c sv_fps
+  80ea4 sv_localhost
+  80eb4 sv_maxclients
+  80ec4 sv_dedicated
+  80ed4 sv_multiplayer
+  80ee4 ai_see
+  80eec ai_think
+  80ef8 d_console
+  80f04 d_up_window
+  80f10 d_log_person
+  80f20 d_location
+  80f2c d_test_magic
+  80f3c Test
+  80f44 d_info_persons
+  80f54 d_info_role
+  80f60 d_info_items
+  80f70 d_info_world
+  80f80 d_info_tbsynchr
+  80f90 d_info_global_map
+  80fa4 d_info_phrases
+  80fb4 d_go_to_cast
+  80fc4 d_test
+  80fcc d_color
+  80fd4 d_spritex_holder
+  80fe8 d_sound_shaders
+  80ff8 d_user_function
+  81008 d_persons_path
+  81018 d_persons
+  81024 d_triggers
+  81030 d_magic
+  81038 d_net
+  81040 d_history_log
+  81050 d_random_generate
+  81064 d_area_load
+  81070 d_create_dialogs_cache
+  81088 d_minimize_idle
+  81098 d_update_idle
+  810a8 d_hooks
+  810b0 vk_screenshot
+  810c0 vk_player_info
+  810d0 vk_spawn_player
+  810e0 vk_magic_test
+  810f0 vk_location_test
+  81104 vk_minimap_increase
+  81118 vk_minimap_decrease
+  8112c vk_minimap_show
+  8113c vk_free_camera
+  8114c vk_menu_toggle
+  8115c vk_quick_save
+  8116c vk_quick_load
+  8117c vk_speed_up
+  81188 vk_speed_down
+  81198 vk_skip_turn
+  811a8 vk_dlghot_1
+  811b4 vk_dlghot_2
+  811c0 vk_dlghot_3
+  811cc vk_dlghot_4
+  811d8 vk_dlghot_5
+  811e4 vk_dlghot_6
+  811f0 vk_dlghot_7
+  811fc vk_dlghot_8
+  81208 vk_dlghot_9
+  81214 vk_dlghot_0
+  81220 vk_left_arrow
+  81230 vk_right_arrow
+  81240 vk_up_arrow
+  8124c vk_down_arrow
+  8125c vk_lshift
+  81268 vk_rshift
+  81274 vk_relaxation
+  81284 vk_inventory_show
+  81298 vk_globalmap_show
+  812ac vk_magicbook_show
+  812c0 vk_diary_show
+  812d0 vk_stealing
+  812dc vk_smith
+  812e8 vk_alchemy
+  812f4 vk_repairing
+  81304 vk_staff_charging
+  81318 vk_weapon_toggle
+  8132c vk_attacktype_toggle
+  81344 vk_reload_weapon
+  81358 vk_staff_current_spell
+  81370 vk_magicbook_current_spell
+  8138c vk_activale_aimed_hits
+  813a4 vk_panel_toggle
+  813b4 vk_flash_objects
+  813c8 vk_flash_objects_alt
+  813f0 unknown
+  81420 ---------------------------------------------------------------------------------------------------
+  814a0 System information:
+  814b8 Win32s on Windows 3.1
+  814d0 Windows 98 or later
+  814e4 Windows 95 OSR2
+  814f4 Windows 95
+  81500 Windows NT
+  8150c    OS: 				%s
+  8151c    OS version: 			%d.%d.%d
+  81538    Computer name: 		"%s"
+  81554    User name: 			"%s"
+  8156c    Processors count: 		%d
+  81588    Processor(s) type: 		%d
+  815a4    Total physical memory: 	%.02f Mb
+  815cc    Available physical memory: 	%.02f Mb
+  815f8    Total virtual memory: 	%.02f Mb
+  8161c    Available virtual memory: 	%.02f Mb
+  81644 %02d:%02d:%02d.%03d 	%s
+  81664 %s\%s
+  81680 INFORMATION    						LOG START:  %02d.%02d.%02d %02d:%02d:%02d.%03d
+  816e0 HH:MM:SS.MSC M	INFORMATION    				LOG START:  %02d.%02d.%02d %02d:%02d:%02d.%03d
+  81740 LOG END:  %02d.%02d.%02d %02d:%02d:%02d.%03d
+  81774 Base exception
+  817d0 CScript::ErrorAt : %s : %s : in line %d, filed script %s
+  8180c CScript::ErrorAt : %s : %s : in line %d, memory script :
+  8184c Expecting token
+  81947 O.bmp
+  81950 .csx
+  8198c String too big.
+  81ba0 333333
+  81c5f Offf?
+  81d68 Warning!!! Using unused element!!! Use SetObject first!!!
+  81e68 usage: transition <location_name>
+  81e8c result = WD_LoadArea( "%s", "GM" );
+  81eb0 usage: del_person tech_name
+  81ed4  "%s" 
+  81ef0 .scr
+  81ef8 scripts\dialogs
+  81f08    cached (%s) ok.
+  81f1c Dialogs cache...
+  81f30 scripts\dialogs_special\zlato_vars.scr
+  81f58 All dialogs was cached ok. Found: %d
+  81f80 set_context %d
+  81f90 L0.A40_Sheep1
+  81fa0 L0.M2_Buka
+  81fac L0.M7_Umran
+  81fb8 hero
+  81fc0 Data\Test.scr
+  81fd0 money: %d
+  81fe0 wpn_
+  81fe8 vis_
+  81ff0 usage: god 0/1 - set god mode for first hero
+  82020 usage: ch_add_exp <value>
+  8203c usage: ch_give <tech_name> <count(default: 1)>
+  8206c ch_give
+  82074 ch_money
+  82080 ch_add_exp
+  8208c ch_god
+  82094 ch_all_skill
+  820a4 use_all_magic
+  820b4 ap_set_route
+  820c4 attach_to_person
+  820d8 distance_attack
+  820e8 fire_start
+  820f4 fire_stop
+  82100 set_tb_mode
+  8210c game_save
+  82118 set_speed
+  82124 add_ally
+  82130 cache_all_dialogs
+  82144 transition
+  82150 add_person
+  8215c del_person
+  82168 kill_person
+  821e5 : 		%d
+  821ec gv_pause_start_round
+  82204 gv_pause_between_turn
+  82248 CTribes::Init() - 
+  82260  '%s' 
+  82270 scripts\tribes.scr
+  82288 CTribes::Init(): Token '%s' not found
+  822b0 Tribes:
+  822b8 [%s]
+  822cf : %s
+  822d4 CTribes::Init(): Token %s not found
+  824e8  "%s" 
+  82510  "%s" 
+  82560 %Person - '%s' (%03d).log
+  8257c scripts\inventory\%s.inv
+  82598 hero_items
+  826cc  "%s"...
+  82716  AP 
+  82742 (%d), 
+  8277e (%d)
+  82820 %d %d
+  82828 _mirror
+  82830 wpn_dagger
+  8283c wpn_axe
+  82844 calc damage
+  82854 damage sended
+  82864 Stop pause
+  82870 Next moved - 'ERT_MOVED'
+  8288c Next moved - 'ERT_RAND_MOVED'
+  828ac New move route
+  828c0 %d %d %d
+  828d0 Set TB game mode
+  828e4 Start pause
+  829d8 scripts\persons\%s.scr
+  829f0 Can't open script "%s"
+  82a08 res_name:
+  82a14 radius_see:
+  82a20 radius_hear:
+  82a30 level:
+  82a38 strength:
+  82a44 constitution:
+  82a54 dexterity:
+  82a60 perception:
+  82a6c intelligence:
+  82a7c wisdom:
+  82a84 luck:
+  82a8c reputation:
+  82a98 experience_value:
+  82aac reputation_delta:
+  82ac0 regeneration:
+  82ad0 level_offset
+  82ae0 weapon:
+  82ae8 Unknow skill "%s" in %s
+  82b00 skills:
+  82b08 magic:
+  82b10 life_healing:
+  82b20 life_escape:
+  82b30 battle_magic_use:
+  82b48 take_off_curse:
+  82b58 identification:
+  82b68 charging:
+  82b74 repair:
+  82b7c change:
+  82b84 trade_panel:
+  82b94 scr_inv
+  82b9c scr_dialog
+  82ba8 tribe
+  82bb0 delay_max
+  82bbc delay_min
+  82bc8 radius
+  82bd0 route
+  82bd8 route_type
+  82be4 direction
+  82bf0 literary_name
+  82c00 position
+  82c0c Person - '%s' (%03d).log
+  82c33  "%s" 
+  82cc0 PERSON_STATE_IDLE
+  82cd4 PERSON_STATE_RT_STAY
+  82cec PERSON_STATE_TB_STAY
+  82d04 PERSON_STATE_GO
+  82d14 PERSON_STATE_START_ATTACK
+  82d30 PERSON_STATE_ATTACK_0
+  82d48 PERSON_STATE_ATTACK_1
+  82d60 PERSON_STATE_ATTACK_2
+  82d78 PERSON_STATE_ATTACK_3
+  82d90 PERSON_STATE_STOP_ATTACK
+  82dac PERSON_STATE_CAST
+  82dc0 PERSON_STATE_SUFFER
+  82dd4 PERSON_STATE_DIE
+  82de8 PERSON_STATE_RT_FUN
+  82dfc PERSON_STATE_TB_FUN
+  82e10 PERSON_STATE_SET_DIRECTION
+  82e2c Unknown state!
+  82e3c AC_NONE
+  82e44 AC_ANIM_DONE
+  82e54 AC_END_POINT
+  82e64 AC_ROTATE
+  82e70 AC_GOTO_PERSON
+  82e80 Unknown condition!
+  82e94 RANDOM
+  82e9c RANDOM_RADIUS
+  82eac MOVED_FLIP
+  82eb8 MOVED
+  82ec0 STAY_ROTATE
+  82ecc STAY
+  82ed4 UP_RIGHT
+  82ee0 RIGHT
+  82ee8 DOWN_RIGHT
+  82ef4 DOWN
+  82efc DOWN_LEFT
+  82f08 LEFT
+  82f10 UP_LEFT
+  82f1c PERSON_ANIMATION_RT_STAY
+  82f38 PERSON_ANIMATION_RT_FUN
+  82f50 PERSON_ANIMATION_TB_STAY
+  82f6c PERSON_ANIMATION_TB_FUN
+  82f84 PERSON_ANIMATION_TB_GO
+  82f9c PERSON_ANIMATION_RT_GO
+  82fb4 PERSON_ANIMATION_CAST
+  82fcc PERSON_ANIMATION_SUFFER
+  82fe4 PERSON_ANIMATION_DIE
+  82ffc PERSON_ANIMATION_START_ATTACK
+  8301c PERSON_ANIMATION_STOP_ATTACK
+  8303c PERSON_ANIMATION_ATTACK_0
+  83058 PERSON_ANIMATION_ATTACK_1
+  83074 PERSON_ANIMATION_ATTACK_2
+  83090 PERSON_ANIMATION_ATTACK_3
+  830ac PERSON_ANIMATION_SETDIRECTION
+  830cc PERSON_ANIMATION_NONE
+  830e4 Unknown animation!
+  830f8 GOOD
+  83100 EVIL
+  83108 VERY_GOOD
+  83114 VERY_EVIL
+  83120 NEUTRAL
+  83172 \?(~|?
+  83310  "%s" 
+  83324 Seting stay after fun...
+  83340 Stop pause in physics
+  83358 frame: %d
+  83372  (x:%d, y:%d)
+  83380 Set state '%s'
+  83390 Seting start attack...
+  833a8 Start attack is seted
+  8355c %s\scripts\%s
+  8356c OnEnter
+  83574 OnClick
+  8357c OnHover
+  83584 OnLeave
+  8358c Can't find trigger "%s"
+  835a4 is_visible
+  835b0 is_active
+  835bc cells_name
+  835c8 inv_name
+  835d4 script_name
+  835e0 is_transition
+  836f4 bOpenDoor
+  83700 bStateDoor
+  8370c is_inversed
+  83718 is_opened
+  83724 literary_name_close
+  83738 literary_name_open
+  83a60 focused
+  83a68 Items in world: 	%d
+  83a7c TechName: 	%s (UID:%d)
+  83a94 ResName: 	%s
+  83aa4 LitName: 	%s
+  83ab4 InvName: 	%s
+  83ac4 DialogName: 	%s
+  83ad4 Tribe: 		%s
+  83ae0 Delay 		%.2f
+  83af0 Level: 		%d
+  83afc Armor class: 	%d
+  83b10 Chance to hit: 	%d
+  83b24 AP per hit: 	%d
+  83b34 Initiative: 	%d
+  83b44 Exp delta: 	%d
+  83b54 Damage: 	C:%d-%d, P:%d-%d, H:%d-%d
+  83b78 Damage resist: 	C:%d, P:%d, H:%d
+  83b9c HP 		%d/%d
+  83ba8 EP 		%d/%d
+  83bb4 AP 		%d/%d
+  83bc0 gv_pause 1
+  83bcc _state
+  83bd4 bOpenTrigger
+  83be4 map %s
+  83bec ch_finish_game %d
+  83c00 gv_pause 0
+  83c0c load_area %s
+  83c20 GRB_1_0_2
+  83c2c GRB_1_0_1
+  83c38 RGT_1_0_3
+  83c44 sdb\persons\dynamictechnames.sdb
+  83e60 Goldenland II save 
+  83e74 %s\scripts\core.scr
+  83e88 scripts\dialogs_special\core.scr
+  83eac levels\multiplayer\%s\%s.sef
+  83ecc levels\single\%s\%s.sef
+  83ee4 Can't open file '%s'
+  83efc pack:
+  83f04 doors:
+  83f0c triggers:
+  83f18 cell_groups:
+  83f28 points_entrance:
+  83f3c persons:
+  83f48 name:
+  83f54 cell_
+  83f5c Saves
+  83f64 BT_SCRN 
+  83f70 BT_INFO 
+  83f7c BT_VARS 
+  83f88 BT_TRIBE
+  83f94 BT_DIARY
+  83fa0 BT_HSTRY
+  83fac BT_HERO 
+  83fb8 Saves\slot%d.sav
+  83fcc Game was saved to file: "%s"
+  83fec BT_RGINF
+  83ff8 BT_ENTS 
+  84004 BT_PNAME
+  84010 scripts\dialogs_special\every.scr
+  84034 %s\scripts\init.scr
+  84048 torch
+  8413c Sorry. Can't create player.
+  84158 Client "%s" was spawned.
+  84174 %s connected
+  842e8 sdb\persons\randomtechnames.sdb
+  84308 sdb\persons\randominvnames.sdb
+  84328 sdb\persons\randomdialognames.sdb
+  8434c L2_zemfira
+  8435c nazgul
+  84364 L2_Ghost
+  84370 fatima
+  84378 archit
+  84380 mad_miner
+  8438c soni
+  84394 random_evil
+  843a0 random_good
+  843b4  "%s" 
+  843c7  SDB "%s"
+  8440c Internal error - Script wasn't opened.
+  84a9c Label 
+  84aa4  not found !!!
+  84ab4 GOTO without destination !
+  84ad0 More than one label with same name found !
+  84afc Error in function arguments: %s
+  84b1c Expression has not been detected.
+  84b94 {} in IF construction not found !
+  84bb8 else
+  84bc0 Lvalue not found in assign operator !
+  84be8 Lvalue variable not found !
+  84c04 DWORD definition has not been successfully detected.
+  84c3c WORD 
+  84c44 INT definition has not been successfully detected.
+  84c7c FLOAT definition has not been successfully detected.
+  84cb4 loat 
+  84cbc STRING definition has not been successfully detected.
+  84cf4 tring 
+  84cfc Assign operator has not been successfully detected.
+  84d30 Expression not detected: symbol %c not expected.
+  84d64 Expression detecting error.
+  84d80 oto 
+  85618 C_FINISHED
+  85624 C_TitlesAndFINISHED
+  85638 D_Say
+  85640 D_CloseDialog
+  85650 D_Answer
+  8565c D_PlaySound
+  85668 Exit
+  85670 Signal
+  85678 Script - Signal
+  85688 Console
+  85694 LE_CastEffect
+  856a4 LE_DelEffect
+  856b4 LE_CastMagic
+  856c4 WD_LoadArea
+  856d0 WD_TitlesAndLoadArea
+  856e8 RS_SetTribesRelation
+  85700 RS_GetTribesRelation
+  85718 RS_TestPersonHasItem
+  85730 RS_PersonTransferItemI
+  85748 RS_QuestComplete
+  8575c RS_StageEnable
+  8576c RS_QuestEnable
+  8577c RS_StorylineQuestEnable
+  85794 RS_StageComplete
+  857a8 RS_GetPersonParameterI
+  857c0 ENERGY
+  857c8 LIFE
+  857d0 MAXIMUM LIFE
+  857e0 PERCEPTION
+  857ec LUCK
+  857f4 DEXTERITY
+  85800 CONSTITUTION
+  85810 STRENGTH
+  8581c WISDOM
+  85824 INTELLIGENCE
+  85834 REPUTATION
+  85840 EXPERIENCE
+  8584c RS_GetPersonSkillI
+  85860 RS_SetPersonParameterI
+  85878 RS_AddExp
+  85884 RS_GetItemCountI
+  85898 RS_GetDayOrNight
+  858ac RS_GetCurrentTimeOfDayI
+  858c4 RS_GetDaysFromBeginningI
+  858e0 RS_SetEvent
+  858ec RS_GetEvent
+  858f8 RS_ClearEvent
+  85908 RS_AddTime
+  85914 RS_PersonTransferAllItemsI
+  85930 RS_GetDialogEnabled
+  85944 RS_GetMoney
+  85950 RS_SetWeather
+  85960 RS_SetSpecialPerk
+  85974 RS_PersonAddItemToTrade
+  8598c RS_PersonAddItem
+  859a0 RS_PersonRemoveItemToTrade
+  859bc RS_PersonRemoveItem
+  859d0 RS_PassToTradePanel
+  859e4 RS_GlobalMap
+  859f4 RS_SetUndeadState
+  85a08 RS_SetLocationAccess
+  85a20 RS_EnableTrigger
+  85a34 RS_AddPerson_1
+  85a44 RS_AddPerson_2
+  85a54 RS_GetRandMinMaxI
+  85a68 RS_SetInjured
+  85a78 RS_SetDoorState
+  85a88 RS_IsPersonExistsI
+  85a9c RS_DelPerson
+  85aac WD_SetCellsGroupFlag
+  85ac4 RS_AddToHeroPartyName
+  85adc RS_RemoveFromHeroPartyName
+  85af8 RS_TestHeroHasPartyName
+  85b10 RS_StartDialog
+  85b20 CMD_ALLY_NOT_HERO_TARGET
+  85b3c CMD_ALLY_HERO_TARGET
+  85b54 CMD_ALLY_HERO_DANGER
+  85b6c CMD_ALLY_WEAK_TARGET
+  85b84 CMD_ALLY_ALL_TARGET
+  85b98 CMD_ALLY_DO_NOT_FIGHT
+  85bb0 RS_AllyCmd
+  85bbc WD_SetVisible
+  85bcc set_anim_object_visibility %s %d
+  85bf0 RS_ShowMessage
+  85c64 LastPhrase
+  85c74 HeroName
+  85c80 LastAnswer
+  85c8c scripts\dialogs\%s.cs
+  85ca4 scripts\dialogs\%s.scr
+  85cbc !!! 
+  85ccb  "%s" 
+  85cf4 CBDialogServer::OpenDialog() :
+  85e48 333333
+  85e97 ?fff?
+  86040 Index error - Out of boundaries
+  86060 regenerate_chance
+  86074 chance_decrease
+  86084 quantity_decrease
+  86098 special
+  860a0 item
+  860a8 MON_1_0_1
+  860b4 Error - Undefined item-transaction context
+  860e0 Error - Undefined item-using context
+  8624c wpn_gun
+  86260 Erasing item: Item was not found in g_pItemTechName. Resource UID = %i
+  866dd zt?{
+  866f2 L=33
+  86920 SUMMONED_L0.M59_Demishadow
+  8693c SUMMONED_L0.M60_Beast
+  86954 SUMMONED_L0.M32_Winged_Demon02
+  86974 SUMMONED_L0.M10_Violia
+  8698c scripts\useitem\%s.scr
+  869a4 +%d exp
+  869e1  :-)
+  86b2c MbP?
+  86b44 @wKA
+  86b67 A;t2
+  86c0b xV42?
+  86fa0 1.2.1
+  87040 incorrect header check
+  87058 unknown compression method
+  87074 invalid window size
+  87088 unknown header flags set
+  870a4 header crc mismatch
+  870b8 invalid block type
+  870cc invalid stored block lengths
+  870ec too many length or distance symbols
+  87110 invalid code lengths set
+  8712c invalid bit length repeat
+  87148 invalid literal/lengths set
+  87164 invalid distances set
+  8717c invalid literal/length code
+  87198 invalid distance code
+  871b0 invalid distance too far back
+  871d0 incorrect data check
+  871e8 incorrect length check
+  87200 need dictionary
+  87210 stream end
+  8721c file error
+  87228 stream error
+  87238 data error
+  87244 insufficient memory
+  87258 buffer error
+  87268 incompatible version
+  87dc0 sqrtl
+  87dc8 sqrtl: DOMAIN error
+  87de0 sqrt
+  87de8 sqrt: DOMAIN error
+  87dfc sqrtf
+  87e04 sqrtf: DOMAIN error
+  87e1c logl
+  87e24 logl: SING error
+  87e3c log: SING error
+  87e50 logf
+  87e58 logf: SING error
+  87e6c logl: DOMAIN error
+  87e80 log: DOMAIN error
+  87e94 logf: DOMAIN error
+  87ea8 log1pl
+  87eb0 log1pl: SING error
+  87ec4 log1p
+  87ecc log1p: SING error
+  87ee0 log1pf
+  87ee8 log1pf: SING error
+  87efc log1pl: DOMAIN error
+  87f14 log1p: DOMAIN error
+  87f2c log1pf: DOMAIN error
+  87f44 log10l
+  87f4c log10l: SING error
+  87f60 log10
+  87f68 log10: SING error
+  87f7c log10f
+  87f84 log10f: SING error
+  87f98 log10l: DOMAIN error
+  87fb0 log10: DOMAIN error
+  87fc8 log10f: DOMAIN error
+  87fe0 log2
+  87fe8 log2: SING error
+  87ffc log2f
+  88004 log2f: SING error
+  88018 log2l
+  88020 log2l: DOMAIN error
+  88038 log2: DOMAIN error
+  8804c log2f: DOMAIN error
+  88064 expl
+  88070 expf
+  88078 powl
+  88080 powl(0,0): DOMAIN error
+  880a0 pow(0,0): DOMAIN error
+  880b8 powf
+  880c0 powf(0,0): DOMAIN error
+  880dc powl(0,negative): DOMAIN error
+  880fc pow(0,negative): DOMAIN error
+  8811c powf(0,negative): DOMAIN error
+  8813c powl(negative,non-integer): DOMAIN error
+  88168 pow(negative,non-integer): DOMAIN error
+  88194 powf(negative,non-integer): DOMAIN error
+  881c0 atan2l
+  881c8 atan2l: DOMAIN error
+  881e0 atan2
+  881e8 atan2: DOMAIN error
+  88200 atan2f
+  88208 atan2f: DOMAIN error
+  88220 atan2dl
+  88228 atan2dl: DOMAIN error
+  88240 atan2d
+  88248 atan2d: DOMAIN error
+  88260 atan2df
+  88268 atan2df: DOMAIN error
+  88280 scalbl
+  88288 scalb
+  88290 scalbf
+  88298 hypotl
+  882a0 hypot
+  882a8 hypotf
+  882b0 acosl
+  882b8 acosl: DOMAIN error
+  882d0 acos
+  882d8 acos: DOMAIN error
+  882ec acosf
+  882f4 acosf: DOMAIN error
+  8830c asinl
+  88314 asinl: DOMAIN error
+  8832c asin
+  88334 asin: DOMAIN error
+  88348 asinf
+  88350 asinf: DOMAIN error
+  88368 acosdl
+  88370 acosdl: DOMAIN error
+  88388 acosd
+  88390 acosd: DOMAIN error
+  883a8 acosdf
+  883b0 acosdf: DOMAIN error
+  883c8 asindl
+  883d0 asindl: DOMAIN error
+  883e8 asind
+  883f0 asind: DOMAIN error
+  88408 asindf
+  88410 asindf: DOMAIN error
+  88428 coshl
+  88430 cosh
+  88438 coshf
+  88440 sinhl
+  88448 sinh
+  88450 sinhf
+  88458 acoshl
+  88460 acoshl: DOMAIN error
+  88478 acosh
+  88480 acoshf
+  88488 acoshf: DOMAIN error
+  884a0 atanhl
+  884a8 atanhl: DOMAIN error
+  884c0 atanh
+  884c8 atanh: DOMAIN error
+  884e0 atanhf
+  884e8 atanhf: DOMAIN error
+  88500 atanhl: SING error
+  88514 atanh: SING error
+  88528 atanhf: SING error
+  8853c gammal
+  88544 gamma
+  8854c gammaf
+  88554 lgammal
+  8855c lgamma
+  88564 lgammaf
+  8856c lgammal: SING error
+  88584 lgamma: SING error
+  88598 lgammaf: SING error
+  885b0 gammal: SING error
+  885c4 gamma: SING error
+  885d8 gammaf: SING error
+  885f0 j0l: TLOSS error
+  88608 j0: TLOSS error
+  88620 j0f: TLOSS error
+  88638 j1l: TLOSS error
+  88650 j1: TLOSS error
+  88668 j1f: TLOSS error
+  88680 jnl: TLOSS error
+  88698 jn: TLOSS error
+  886b0 jnf: TLOSS error
+  886c8 y0l: TLOSS error
+  886e0 y0: TLOSS error
+  886f8 y0f: TLOSS error
+  8870c y0l: DOMAIN error
+  88720 y0: DOMAIN error
+  88734 y0f: DOMAIN error
+  8874c y1l: TLOSS error
+  88764 y1: TLOSS error
+  8877c y1f: TLOSS error
+  88790 y1l: DOMAIN error
+  887a4 y1: DOMAIN error
+  887b8 y1f: DOMAIN error
+  887d0 ynl: TLOSS error
+  887e8 yn: TLOSS error
+  88800 ynf: TLOSS error
+  88814 ynl: DOMAIN error
+  88828 yn: DOMAIN error
+  8883c ynf: DOMAIN error
+  88850 fmodl
+  88858 fmodl: DOMAIN error
+  88870 fmod
+  88878 fmod: DOMAIN error
+  8888c fmodf
+  88894 fmodf: DOMAIN error
+  888ac remainderl
+  888b8 remainderl: DOMAIN error
+  888d4 remainder
+  888e0 remainder: DOMAIN error
+  888fc remainderf
+  88908 remainderf: DOMAIN error
+  89041 7#7*7
+  89061 <L>b>k>}>
+  8907d 0k0p0}0
+  89097 5.5^5L6
+  890bd 0F5l5
+  890c7 6w6|6
+  890f1 9+939@9H9U9]9j9r9}9
+  89121 : :-:5:B:J:W:_:l:t:
+  89151 ;";-;2;:;J;R;b;j;z;
+  89181 <(<0<@<H<X<`<p<x<
+  891af =&=3=;=H=P=`=h=u=}=
+  891dd > >(>5>=>B>Y>a>l>q>y>
+  8920f ?!?)?6?>?K?S?`?h?u?}?
+  89247 0 0(080@0M0U0b0j0w0
+  89277 1"1*171?1O1W1g1o1
+  892a3 2'2/2:2?2G2T2\2i2q2|2
+  892d7 3)313>3F3S3[3h3p3}3
+  8930b 4+434@4H4U4]4j4r4
+  8933b 5*525?5G5T5\5i5q5~5
+  8936b 6&6.6;6C6P6X6e6m6z6
+  8939b 7"7*777?7L7T7a7i7v7~7
+  893cd 8&838;8H8P8`8h8u8}8
+  893fd 9%929:9G9O9\9d9q9y9
+  89455 0'1W1e1p1
+  89467 252S2
+  89477 2%3+3:3]3c3r3
+  89497 535@5U5x5~5
+  894a5 5F6Z6
+  894b3 7U7\7e7
+  894c7 8M9{9
+  894d7 :T;z;,<
+  89504 	050;0I0T0e0k0
+  8951b 1c1y1
+  89531 3 3E3b3s3
+  89545 4b5o5
+  89563 :D=u=
+  89593 8"9:9
+  895a1 <"<d=
+  895bf 1$1=1
+  895d1 2,2u2z2
+  895dd 263;3H3a3
+  895ed 3$4)464O4
+  89603 5/646=6V6
+  89613 6K7U7_7i7s7}7
+  89627 7?8T8x8
+  89647 =v>{>
+  89667 4#5)545i5
+  89679 6.6K6
+  89697 :,:S:
+  896a5 =4=X=|=
+  896b1 >:>_>
+  896df 485d5
+  896f1 5@6N6T6f6
+  896fb 6 7T7`7h7p7
+  8971d 9&9V9d9j9
+  8974f :T;d;o;
+  89759 ;/<J<
+  89765 =,=N=m=
+  89771 =>>\>b>
+  8977f ?=?\?{?
+  89798 S0y0
+  897a5 1D3L3
+  897b7 6B6m6
+  897f4 g024
+  8980b =2>b>s>}>
+  89824 60>0X0~0
+  89831 1G1Y1d1
+  8983d 102s2
+  89853 4S4e4p4
+  8985d 4Q5t5
+  8986d 686W6
+  89875 6"7(7D7q7
+  89881 7?8l8
+  89893 9:9L9Y9_9u9
+  898ad :4:S:c:n:
+  898c7 ;";H;O;
+  898cf ;><w<
+  898d7 <3=g=
+  898e7 >c?j?
+  898f8 90F0
+  89901 1"1R1x1
+  89909 1U2x2
+  89915 3F4X4c4t4
+  8991f 4A5N5
+  89937 8)868
+  8993d 8&9/949=9F9K9T9]9b9k9t9y9
+  8997f :#:,:1:::C:H:Q:Z:_:h:q:v:
+  899b9 ;2;F;
+  899d5 0-030P0V0
+  899f5 2*3Q3_3e3|3
+  89a03 3D4z4
+  89a11 5(5l5
+  89a19 6U6|6
+  89a2f 8)8/8I8c8
+  89a4f :.;U;c;i;
+  89a5d ;@<v<
+  89a7f >&?M?[?a?{?
+  89a98 A0u0
+  89aa5 1!1e1
+  89aad 2S2z2
+  89ac5 4!4<4H4
+  89ae3 6)7Q7_7e7
+  89afd 9"9.9o9
+  89b07 :W:u:
+  89b17 :"=U=
+  89b21 =$>1>
+  89b49 2V2c2
+  89b4f 273D3r4
+  89b5d 596r6
+  89b69 718^8
+  89b81 =;=o=u=
+  89b89 =^>j>
+  89baf 2A3k3
+  89bd5 :S;[;
+  89c07 2U3[3
+  89c15 5k5=6
+  89c21 7$8*8
+  89c2b 9S:[:
+  89c41 =	>u>
+  89c47 >,?[?k?
+  89c79 5B6R6
+  89c93 :u:];
+  89c9b ;F<T<~<
+  89ca3 =&=f=
+  89cb5 ?#?2?A?Q?o?
+  89cd9 0E0q0
+  89cf1 131A1S1[1m1x1
+  89d13 394M4R4d4
+  89d43 9:;-<G<i<
+  89d97 405>5T5
+  89da9 8V8[8h8
+  89db7 8 9#:E:k:
+  89dd5 <D<X<r<
+  89dfc ~0M2[2
+  89e07 353G3X3
+  89e4f :';Q;i;r;
+  89e67 >_>n>
+  89e79 ?L?h?
+  89e93 6*7Z7
+  89e9f 8,9e:*;
+  89eb5 >;>[>b>i>p>w>~>
+  89eeb ?&?o?
+  89efc %0Y0z0
+  89f29 4Z5R6&7
+  89f3f ;%;E;
+  89f53 =#=*=P=b=j=x=~=
+  89f87 >#>)>>>E>L>S>Y>i>
+  89fbd 6$6B6
+  89fc7 7,7>7
+  89fe9 ; =/=`=
+  89ff7 >%>d>i>v>
+  8a001 >F?z?
+  8a015 0h0s0
+  8a021 1T1Z1f182
+  8a02b 2@3Q3
+  8a035 4'4]4b4o4
+  8a043 656g6l6y6
+  8a05f 9.:U:
+  8a069 :O;k;
+  8a075 <#<2<
+  8a083 >5>O>h>
+  8a09f 0[1j1
+  8a0a7 2A2d2v2
+  8a0b5 3&3?3o3
+  8a0cb 5O6v6
+  8a0db 7;7a7i7w7|7
+  8a0f1 9&:8:[:y:
+  8a105 ; ;9;R;k;
+  8a117 <#<3<u<
+  8a140 	0A0u0
+  8a149 1M1]1
+  8a151 2A2S2v2
+  8a15b 253v3*4\5
+  8a169 53696a6^7
+  8a183 >2?j?
+  8a19b 0"101
+  8a1a5 2n345D5V5
+  8a1c9 9#9)9/959;9A9G9M9S9Y9_9e9k9q9w9
+  8a1f7 9+:_:
+  8a209 ;'<W<
+  8a20f <b=o=u={=
+  8a237 >C>s>
+  8a25b 1]3~3
+  8a263 4p5|5
+  8a26b 6&6>6
+  8a279 8D8J8f8~8
+  8a28f 819<9G9R9
+  8a2ad <(=G=
+  8a2b3 =)>|>K?v?
+  8a2c9 0J0P0t0
+  8a2d1 1!1o1
+  8a2e3 252=2n2
+  8a2f9 363>3]3
+  8a309 4N4e4m4
+  8a31f 6 676'7
+  8a34b =i=n=
+  8a357 >_>d>
+  8a35f >U?~?
+  8a371 010]0b0
+  8a37f 1y1~1
+  8a389 2:3n3
+  8a391 465X5(6_6
+  8a39d 6d7Z8j8
+  8a3a7 9)9>9q9
+  8a3bb <-<M<
+  8a3c3 <B=x=
+  8a3d1 >,?d?
+  8a3eb 1J2e2t2
+  8a40b 7 7/7P7o7
+  8a415 7Z8|8
+  8a423 :*:r:
+  8a433 ;+<_<
+  8a43d >L>[>
+  8a465 0X1n1w1}1
+  8a479 162L2d2z2
+  8a487 5/6g6
+  8a491 7C7d8
+  8a4a9 :=:V:
+  8a4b1 :*;B;N;`;h;w;
+  8a4d1 <-<J<P<[<m<
+  8a4ef =>=P=b=w=
+  8a50b >">.>A>R>^>j>}>
+  8a52d ?"?-???P?\?k?
+  8a553 0+090D0V0m0x0
+  8a571 4#6@6g6
+  8a59f 8)8[8u819N:^:
+  8a5af <'<;<Q<
+  8a5d9 0g1u1
+  8a5df 1<2Q2
+  8a5f3 7,7O7l7`8
+  8a633 2#2.2
+  8a639 6&:R:
+  8a645 <^=l=y=
+  8a64d ?#?9?F?K?
+  8a66f 6!6*6!7
+  8a68b ;M;m;
+  8a69b <*<b=v>-?6?R?
+  8a6b7 1-2|2
+  8a6c7 6#7?7N7X7r7
+  8a6db 7@8E8V8m8
+  8a709 7Y7^7k7
+  8a71b <8=r>
+  8a72c 44j5~5
+  8a73f 768*9R9d9v9
+  8a74f 9+:0:=:V:C;H;U;n;Z=_=l=
+  8a767 =t?y?
+  8a7b4 +0G0
+  8a7cb 1&2[2a2
+  8a7d9 3Q3V3c3|3
+  8a7f7 5v5{5
+  8a81f 8$8-8F8
+  8a82f 8K9P9]9v9
+  8a83d :!:.:G:
+  8a857 ;4<9<F<_<q<
+  8a869 =0=r=
+  8a873 =)>3>
+  8a885 2%2>2S2
+  8a899 4+4D4
+  8a8a7 4A5F5S5l5
+  8a8c5 8$898
+  8a8d9 9-:2:?:X:m:
+  8a8f9 =+=D=
+  8a90b >%?`?
+  8a93f 7$777A7T7^7q7{7
+  8a96f 8]9b9k9
+  8a985 :*:>:N:^:n:
+  8a991 :P;j;
+  8a99b <3<V<
+  8a9b4 80v0:1}1
+  8a9bf 2*2\2n2
+  8a9cd 373B3L3W3q3
+  8a9e1 4B4z4
+  8a9f1 7`7{8
+  8a9f9 8	929
+  8aa0d ;8<H<N<S<z<
+  8aa1f <3=D=U=f=w=
+  8aa41 070V0h0z0
+  8aa4f 1J1t1
+  8aa5b 1"3>3t3g4x4
+  8aa7f 7-787B7M7g7
+  8aa93 8+8U8}8
+  8aa9b 8W9]9
+  8aaad ;#<2<j<~<]>m>
+  8aac5 161l1
+  8aacb 2T2s2
+  8aad1 283T3^3
+  8aae1 33494I4O4_4p4v4
+  8aaf9 5 5(5
+  8ab01 7*7y7*<T<~<
+  8ab0d >(>Y>r>x>
+  8ab24 )1q1
+  8ab3b 8K8Q8j;
+  8ab43 ;U<k<
+  8ab49 <Y=d>
+  8ab5f 2&282D2N2T2^2
+  8ab79 7$7-7Y7^7g7
+  8ab98 h0v0
+  8ab9d 081z1
+  8abbb 8):q:
+  8abdd 2!292
+  8abe7 2p3|3
+  8abef 3%4-4D4
+  8ac03 5<6D6L6c6
+  8ac29 1B2U2
+  8ac37 2-3L3
+  8ac41 4L4A5M5_5
+  8ac6b ;F;`;};
+  8ac95 0(0v0
+  8aca1 1R1r1y1
+  8acaf 292[2m293}3
+  8acbd 5,5R5]5
+  8acd7 <L=2>P>
+  8ad03 2*7?7
+  8ad0f 7$8n8
+  8ad1f : ;K;*<T<
+  8ad43 3(464
+  8ad4f 5&7e7x7
+  8ad5b 738f9
+  8ad78 V0b0t0
+  8ad83 0O1a1
+  8ad93 2V3h3
+  8ad9f 485J5
+  8ada7 5D6V6
+  8adaf 6P7b7
+  8adb7 7\8n8
+  8adcb ;/;t;
+  8add9 =Y>W?
+  8ade8 k0t2n5
+  8adf5 5<6Q8
+  8adfb 8,9x9
+  8ae03 9G:_:
+  8ae2c &0e0
+  8ae3f =3=U=w=
+  8ae6b 3>6p667^7
+  8ae77 789Q9
+  8ae83 ;N;V;
+  8ae9b <!<+<?<Q<X<r<
+  8aebd =1===E=K=R=i=r=
+  8aee3 >">(>3>N>U>[>f>
+  8af21 0%0F0O0U0b0h0u0
+  8af41 1"1(171G1V1g1w1}1
+  8af67 3,3s3
+  8af83 4 4&414J4Q4W4b4
+  8afa7 4$5X5
+  8afb1 5(6\6
+  8afbb 6(7]7
+  8afc5 7	8(8G8f8
+  8afd9 9$9.9?9U9h9
+  8afef 9.:b:
+  8aff9 :2;f;
+  8b00d <$<4<<<L<T<d<l<|<
+  8b035 =,=7=Z=a=}=
+  8b04b >/>5>;>V>q>
+  8b065 >%?=?G?Z?
+  8b088 :0@0R0X0}0
+  8b0af 2*212A2G2S2r2z2
+  8b0cf 3'363X3b3}3
+  8b0eb 4&4I4T4Z4r4
+  8b107 5 525=5C5b5h5t5
+  8b127 6,6L6`6f6l6
+  8b13b 6'7Y7
+  8b14f 8 8%8v8
+  8b187 ;7;J;|;
+  8b19f <!<<<C<I<T<a<
+  8b1c3 =.=<=
+  8b1cf >*>8>
+  8b1f0 80n0
+  8b1f7 1-1@1O1_1
+  8b205 1/2_2
+  8b20f 2i3v3
+  8b245 5(575=5G5R5a5g5q5|5
+  8b275 6$63696C6N6]6c6m6x6
+  8b2a5 7 7/757?7J7Y7_7i7t7
+  8b2d7 8+818;8F8U8[8e8p8
+  8b307 9'9-979B9Q9W9a9l9{9
+  8b337 :#:):3:>:M:S:]:h:w:}:
+  8b369 ;%;/;:;I;O;Y;d;s;y;
+  8b399 <!<+<6<E<K<U<`<o<u<
+  8b3cb ='=2=A=G=Q=\=k=q={=
+  8b3fb >#>.>=>C>M>X>g>m>w>
+  8b42d ?*?9???I?T?}?
+  8b461 2+252B2~2V3
+  8b46f 5(6j6
+  8b48d =;=M=
+  8b4ac 60b0%1N1
+  8b4c7 3M4[4m4
+  8b4d3 5g6l6y6
+  8b4e5 7>8C8P8q8
+  8b4ff 9*:c:
+  8b505 :c;h;u;
+  8b517 <#=-=;=o=&>+>8>S>~>
+  8b54b 0,111>1_1
+  8b571 61767C7d7w8|8
+  8b587 989.:3:@:a:
+  8b5a1 <]<b<o<
+  8b5cc E0J0W0x0j1o1|1
+  8b5e9 3(3v3{3
+  8b5f7 4'4O4Y4d4
+  8b613 5G6Q6n6y6
+  8b623 657R7]7
+  8b633 8 8-8N8
+  8b64b 9[:`:m:
+  8b663 ;S<X<e<
+  8b690 20u0
+  8b697 0!1c1
+  8b69d 162l2
+  8b6a9 324J5
+  8b6cb ;9<|<+=
+  8b6e4 1060C0^0
+  8b6f5 1#1h1
+  8b6fb 1#252X2f2|2
+  8b711 3K3Z3
+  8b717 3<4A4N4i4
+  8b739 7J8;9
+  8b74f ;#<)<z<
+  8b781 21262C2d2
+  8b78d 2O3d3
+  8b7a9 5:6D6N6X6
+  8b7b7 7"7X7]7f7
+  8b7cd 8P9U9b9
+  8b7dd ;j<o<x<
+  8b7e9 <Q=V=c=
+  8b7fb >!>*>K>
+  8b81f 1P2U2b2{2
+  8b831 3.3D3V3g3x3
+  8b84b 4:4F4X4k4
+  8b861 6#606I6
+  8b879 7b8g8t8
+  8b893 :-:v:%;*;7;P;
+  8b8a7 <1<y<~<
+  8b8b5 =-=L=a=k=u=
+  8b8c3 =T>Y>b>{>
+  8b8d5 >^?q?
+  8b8f5 001m1
+  8b8fd 1K2|2
+  8b905 465A5~5
+  8b91f 9f9l9r9
+  8b931 ;5;W;f;
+  8b93b <:<D<d<
+  8b94f >"><>b>j>
+  8b975 0y1~1
+  8b97f 2^2c2l2
+  8b989 2B3G3P3k3
+  8b995 3X4]4f4
+  8b9a1 5o5t5}5
+  8b9ab 5e6j6s6
+  8b9bd 8,8M8
+  8b9c5 869X9
+  8b9d1 9q:v:
+  8b9e1 ;1;V;];
+  8b9e9 ;/<4<A<\<h<
+  8ba01 =U>_>
+  8ba0d ?8?D?
+  8ba25 0(1/1
+  8ba3b 2o3t3
+  8ba4b 3A4K4R4k4p4y4
+  8ba63 5#5D5v5
+  8ba71 6#6~6
+  8ba83 787[7
+  8ba97 8$8X8b8l8s8}8
+  8baa7 9]9b9o9
+  8bab9 :4:;:
+  8bac7 :@;E;N;o;
+  8bad5 ;3<8<E<`<
+  8bae5 =]=b=o=
+  8baf3 >6>a>
+  8bb03 >L?Q?^?
+  8bb18 T0\0
+  8bb25 051j1o1x1
+  8bb4b 3.3B3]3e3
+  8bb59 4+4@4
+  8bb8b :&:f:z:
+  8bb97 ;Y;^;g;
+  8bba9 <7>W>
+  8bbb3 ?"?>?|?
+  8bbcd 0T0n0
+  8bbf7 7*7I7Z7|7
+  8bc01 7r8}8
+  8bc11 879p9
+  8bc17 98:d:
+  8bc30 &0.040R0X0f0t0z0
+  8bc47 1%1+1I1c1
+  8bc5b 3B3~3
+  8bc6b 6+6d6i6v6
+  8bc8b :%:::
+  8bca7 ?.?W?
+  8bcc0 !0O0
+  8bccd 3&3?3T3
+  8bcdb 3?4I4
+  8bcef 5K6P6Y6r6
+  8bd01 7=7d7i7r7
+  8bd15 859:9G9`9r9
+  8bd27 9B:i:n:w:
+  8bd3b ;0;7;{;?<
+  8bd4b >%>>>S>
+  8bd81 1 252W2z2
+  8bd9b 6L6U6
+  8bda5 767!8m8
+  8bdaf 839f9F;
+  8bdcd =\>b>
+  8bdd7 >(?v?
+  8bde9 0]0b0o0
+  8bdf1 0	1A1F1S1l1
+  8be03 2$272
+  8be11 2+3H3z3
+  8be19 3<4d4
+  8be2b 6l6q6~6
+  8be3b 7d7i7v7
+  8be4b 8Q8V8_8x8
+  8be61 9f9k9x9
+  8be79 ;);Y;};
+  8be87 <%<V<
+  8be97 >%>:>
+  8bea3 >'?V?[?h?
+  8bebc ,010:0S0r0y0
+  8bed3 2-2?2
+  8bedf 2e3j3s3
+  8beef 4	4"4K4R4
+  8bf07 6k6p6y6
+  8bf17 747]7
+  8bf2d 8g9|9
+  8bf37 9C<y<
+  8bf3f =+=S=|>
+  8bf49 ?+?D?
+  8bf5c h2m2z2
+  8bf63 2,313>3W3
+  8bf73 4%4*434L4l4v4
+  8bf89 535I5T5
+  8bf9d 6,7T7
+  8bfab 848j8o8|8
+  8bfb9 9U9Z9g9
+  8bfc1 9b:l:v:
+  8bfd7 >K>b>
+  8bff3 2#4b4g4t4
+  8c003 7Y8k8s8
+  8c015 :@;S;_;e;
+  8c07f 2Y3n3
+  8c089 4>4C4L4f4
+  8c0c0 50n0
+  8c0db :F;K;X;y;
+  8c0fd =,=N=U=_=i=s=
+  8c10d =&>`>
+  8c11f 0R3W3d3
+  8c12b 6,989R9
+  8c13d :(:\:v:
+  8c147 ::;S;
+  8c163 3;5t5
+  8c183 ;!;,;I;O;
+  8c197 <9<?<u<{<
+  8c1a1 >>>i>
+  8c1af >/?7?N?T?
+  8c1c9 1D2J2
+  8c1d1 2=3k3q3
+  8c205 :6:;:N:{:
+  8c22d ;$;Z;f;
+  8c23d ;9=v>:???
+  8c255 1b2,3
+  8c25f 4O5	6=6B6_6
+  8c275 =^?i?w?
+  8c297 ;$;0;
+  8c29d >,?1?s?
+  8c2bb 7d7[;
+  8c2d1 122<4
+  8c2d9 577g7Y8
+  8c2e1 9	:u:
+  8c2f5 >.>J>f>
+  8c307 ?*?B?Z?r?
+  8c31c y1q3
+  8c329 4h6m6i8
+  8c34f ?(?7?A?N?]?o?v?
+  8c37f 0'010@0M0
+  8c39f 161E1T1b1
+  8c3af 7s=|=
+  8c3c7 2+3Y3a3t3
+  8c3e1 4"4I4[4|4
+  8c3fb 5B5_5t5
+  8c40d 696C6H6
+  8c421 6#7@7U7|7
+  8c435 8$8)8`8
+  8c449 9.969[9e9j9
+  8c461 :*:O:x:
+  8c475 ;$;H;R;W;r;
+  8c48b <&<K<t<|<
+  8c49f =!=F=P=U=p=
+  8c4b7 >:>b>j>
+  8c4cb ?0?:???Z?~?
+  8c4e9 0G0l0v0{0
+  8c4fb 1E1n1
+  8c509 2&24292t2
+  8c51b 3'3L3Z3_3
+  8c52d 3*4I4m4{4
+  8c545 5+5S5|5
+  8c55b 6%6<6I6V6m6z6
+  8c571 667_7
+  8c581 8!8&8]8
+  8c593 9H9R9W9
+  8c5a3 9%:N:V:{:
+  8c5b9 ;.;W;_;
+  8c5cf <9<a<i<
+  8c5e5 =?=h=p=
+  8c5f9 > >H>q>y>
+  8c60f ?+?S?{?
+  8c62d 0%020Y0u0
+  8c643 1/1V1`1e1
+  8c657 2:2V2i2p2
+  8c66b 373A3F3~3
+  8c67f 474J4Q4x4
+  8c693 5"5'5_5|5
+  8c6a7 6+626Y6c6h6
+  8c6bd 7 7E7n7v7
+  8c6d3 8C8M8R8
+  8c6e7 9/9X9`9
+  8c6fb :+:5:::q:
+  8c711 ;;;C;g;q;v;
+  8c729 <!<Y<
+  8c73b <'=/=T=^=c=~=
+  8c753 >C>l>t>
+  8c767 ?>?H?M?h?
+  8c784 *0R0Z0~0
+  8c797 0 1*1/1J1n1
+  8c7af 2;2C2h2r2w2
+  8c7c7 373\3y3
+  8c7d7 3%4-4R4\4a4|4
+  8c7ef 5!5F5c5w5
+  8c803 676A6F6a6
+  8c819 7'7P7W7c7
+  8c82d 8!8.8U8q8
+  8c843 9+9R9\9a9
+  8c857 96:R:e:l:
+  8c86b ;3;=;B;z;
+  8c87f <><F<T<\<
+  8c895 =+=@=o=
+  8c8a9 >#>Q>n>}>
+  8c8bd ?(?-?e?
+  8c8d9 0*020V0`0e0
+  8c8ed 1)111>1f1
+  8c8fd 1'2:2\2f2o2t2
+  8c917 3!3B3L3U3Z3
+  8c92f 4O4k4~4
+  8c945 5(5G5i5s5x5
+  8c95b 6#626B6N6v6
+  8c96f 7$7)7a7
+  8c983 8"8,8<8m8w8|8
+  8c99b 9'969E9R9z9
+  8c9af :$:):`:
+  8c9c5 ;(;8;g;q;v;
+  8c9db <$<1<H<U<|<
+  8c9f1 =2=O=b=
+  8ca05 >:>b>j>w>
+  8ca1b ?C?l?t?
+  8ca37 0>0H0M0h0
+  8ca4d 121Z1b1
+  8ca61 2(22272R2v2
+  8ca79 3D3L3q3{3
+  8ca8d 4 4%4@4e4
+  8caa3 525:5^5h5m5
+  8cabb 6*6N6
+  8cad1 0)060Q0h0u0
+  8cae3 191S1n1
+  8caf5 2*2E2_2z2
+  8cb0b 3<3L3X3s3
+  8cb21 414>4
+  8cb2b 485S5n5
+  8cb3b 696D6Q6
+  8cb4f 707K7f7
+  8cb63 8O8]8c8g8l8r8v8|8
+  8cb8d =<?W?_?e?k?
+  8cba8 	0E0
+  8cbb1 2 2w3
+  8cbb7 3)464b4
+  8cbdd 7G7U7^7c7i7t7y7
+  8cc01 8 8,818N8T8
+  8cc0d 90979?9D9H9L9u9
+  8cc2f 9":(:,:0:4:
+  8cc4b ;M;T;X;\;`;d;h;l;p;
+  8cc89 0 0z0
+  8cca5 3*4_4f4l4u4
+  8ccb5 5@5Z5_5
+  8ccbf 5\6a6
+  8ccd3 70757?7Y7g7o7u7
+  8cce5 7&8A8P8l8t8
+  8cd03 9"949=9Y9|9
+  8cd1b :r:{:
+  8cd44 M0y0
+  8cd61 1N2a2
+  8cd75 4?5Q5
+  8cd89 6+6E6L6P6T6X6\6`6d6h6
+  8cda7 6*757P7W7\7`7d7
+  8cdcb 8J8P8T8X8\8
+  8cdd9 8>9H9d9
+  8cde3 :!:Q;
+  8cdeb =\=}=
+  8ce0f 5.636s7x779<9
+  8ce1f :6:<:M:f:r:x:
+  8ce4d <#<c<o<z<
+  8ce61 ='=3=8=D=L=T=\=r=z=
+  8ce89 >;>H>U>_>i>q>
+  8ce9f >J?`?
+  8ceb0  0t0
+  8ced5 858<8Q8
+  8cee9 9P9V9c9
+  8cef7 9D:Q:v:
+  8cf15 <(=.=G=
+  8cf63 1*161>1F1V1m1y1
+  8cf87 1'454;4U4Z4i4o4
+  8cfb3 5)5/5s5
+  8cfc1 8,828H8O8U8_8e8j8p8
+  8cfeb =7=A=I=O=W=`=i=
+  8d001 >">(>2>8>R>X>`>o>
+  8d037 6$6V6f6
+  8d04d 6T7[7
+  8d05b 9!9;9G9W9
+  8d069 97:I:X:j:
+  8d07f :A;U;s;
+  8d093 ;,<:<}<
+  8d09f <"=*=S=`=e=r=~=
+  8d0b8 _2u2
+  8d0cf 8)8b8w8
+  8d0dd 879F9_9
+  8d0ed :1:E:
+  8d101 ;7;A;
+  8d113 <%<C=_=w= >%>A>T>[>m>u>
+  8d133 >7?I?
+  8d14f 1,1q1
+  8d155 1^2v2
+  8d16b 4 4$4(4,404;4N4
+  8d17f 5G5c5p5}5
+  8d197 6@6J6U6Z6b6y6
+  8d1bb 7[7e7j7o7t7
+  8d1cd 8&878J8_8}8
+  8d1e9 9#9,929>9C9M9T9\9b9i9n9
+  8d20f 9$:):
+  8d239 1*1y1
+  8d265 0)0G0]0u0
+  8d277 1!1?1U1
+  8d28d 3)3A3}3
+  8d2b9 7'7;7a7y7
+  8d2d3 959S9i9
+  8d2dd :3:_:
+  8d2f7 <A<W<w<
+  8d307 =Q=s=
+  8d315 >)>M>c>
+  8d36d 3 3$34383@3D3P3\3h3t3
+  8d3a5 0 0$000<0d0l0t0x0
+  8d3cd 1 1$1(101
+  8d3e5 2(242@;D;H;L;P;T;X;\;`;d;
+  8d447 =,=<=L=
+  8d45f 1 1$1
+  8d46c 81D1L1T1\1d1l1t1|1
+  8d4db 4 4$4(4,4044484H4L4P4T4X4\4`4d4h4l4x4
+  8d51f 4 4$4(4,40444
+  8d52d 5,5@5D5H5L5P5T5X5\5`5d5h5l5p5t5x5|5
+  8d58f 8X9\9`9d9h9l9p9t9x9|9
+  8d5c9 : :$:(:,:0:4:8:<:@:D:H:L:
+  8d61d = =$=(=,=0=4=8=<=@=D=H=L=P=T=X=`=d=
+  8d64d >4><>H>d>
+  8d663 1(2D2
+  8d669 3,343@3\3d3l3t3|3
+  8d691 4(4D4P4l4p4t4x4|4
+  8d6e1 5(6D6L6T6`6|6
+  8d6f7 9$909L9X9t9|9
+  8d713 9`<d<h<l<p<t<x<|<
+  8d77f 1 2$2(2,2024282<2@2D2H2L2P2T2X2\2
+  8d7df 4(4D4P4l4x4
+  8d801 5$5,5054585<5@5D5H5L5P5T5X5
+  8d81f 6(6D6L6T6`6|6
+  8d84d 6X7t7x7|7
+  8d877 8 8$8(8,8084888<8@8D8H8L8h8
+  8d8a5 9 9<9D9h9
+  8d8c9 :,:8:T:\:x<
+  8d8e5 =$=,=8=T=\=d=l=t=|=
+  8d90d >$>,>8>T>X>\>
+  8d94d 2$2,242@2\2d2l2t2|2
+  8d973 4@4D4H4L4P4T4X4\4`4d4h4l4p4t4x4|4
+  8da31 6 6$6(6,6064686<6@6D6H6
+  8da97 7 7$7(7,7074787<7@7D7H7
+  8daf7 8 8$8(8,808`8d8h8l8p8t8x8|8
+  8db61 9 9$9(9,9094989<9@9D9H9L9P9T9X9\9`9d9h9l9p9t9x9|9
+  8dbe1 : :$:(:,:0:4:H:d:p:
+  8dc39 > >$>(>,>0>4>8><>@>D>H>L>P>T>X>\>`>d>h>
+  8dcaf ? ?$?(?,?0?4?8?<?@?D?H?`?d?h?l?p?t?x?|?
+  8dd2f 0 0$0(0@0D0H0L0P0T0X0\0`0d0h0l0p0t0x0|0
+  8dd9b 1@1D1H1L1P1T1X1\1`1d1h1l1p1t1x1|1
+  8dde1 2,282T2`2|2
+  8de13 <4<@<\<`< =$=(=,=0=4=8=<=@=D=H=L=P=T=X=\=`=d=h=l=p=t=x=|=
+  8dea3 >(?D?P?l?x?
+  8dec7 0$0,0004080<0
+  8ded5 1,181T1`1|1
+  8df21 2(2D2H2
+  8df37 3 3$3(3,3034383<3@3D3H3L3P3T3X3\3`3d3h3l3p3t3x3|3
+  8dfab 4 4$4(4,4044484<4@4D4H4L4P4T4X4\4`4d4h4l4p4t4x4|4
+  8e029 5`5d5h5l5p5t5x5|5
+  8e083 6 6$6(6,6064686<6@6D6H6L6P6`6d6h6l6p6t6x6|6
+  8e0e7 7 7$7(7,7074787<7@7D7H7L7P7T7X7\7`7d7h7l7p7
+  8e145 8,848@8\8h8
+  8e185 9P:l:t:x:|:
+  8e1c3 ;@<P<l<t<|<
+  8e1ef =(=D=L=T=\=d=l=t=|=
+  8e21f >$>,>4><>D>L>T>\>h>
+  8e273 ? ?$?(?,?0?4?8?<?@?D?H?L?P?T?X?\?`?d?h?l?p?t?x?|?
+  8e2eb 0 0$0(0,000
+  8e345 3 3$3(3,3034383<3@3D3H3L3P3T3X3\3`3d3h3l3p3t3x3|3
+  8e3c5 4 4$4(4,4044484<4@4D4H4L4P4T4X4\4`4d4h4l4p4t4x4|4
+  8e445 5 5$5(5,5054585<5@5D5H5L5P5T5X5\5`5d5h5l5p5t5x5|5
+  8e4c5 6 6$6(6,6064686<6@6D6H6L6P6T6X6\6`6d6h6l6p6t6x6
+  8e543 7 7$7(7,7074787<7@7D7H7L7P7T7X7\7`7d7h7l7p7t7x7|7
+  8e5c3 8 8$8(8,8084888<8@8D8H8L8P8T8X8\8`8d8h8l8p8t8x8|8
+  8e643 9 9$9(9,9094989<9@9D9H9L9P9T9X9\9`9d9h9l9p9t9x9|9
+  8e6bb : :$:(:,:0:4:8:<:@:D:H:L:P:T:X:\:`:d:h:l:p:t:x:|:
+  8e73b ; ;$;(;,;0;4;8;<;@;D;H;L;P;T;X;\;`;d;h;l;p;t;x;|;
+  8e7bb < <$<(<,<0<4<8<<<@<D<H<L<P<T<X<\<`<d<h<l<p<t<x<|<
+  8e83b = =$=(=,=0=4=8=<=@=D=H=L=P=T=X=\=`=d=h=l=p=t=x=|=
+  8e88c 4989

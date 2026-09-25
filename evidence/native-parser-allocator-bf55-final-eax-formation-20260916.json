@@ -1,0 +1,33 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded BF55 final-EAX formation recovery",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74661-74688",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74707-74779",
+    "evidence/native-parser-allocator-destination-selector-bd4d-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x0043BF55 reaches its common return computation at 0x0043C068 after either direct append or record-boundary transition handling.",
+      "The final computation is: EAX = ((next_stream_pointer + 8) << 4) - (record_pointer * 0xF), with ECX holding the current record pointer and EAX holding the post-update stream pointer before the shift/subtraction.",
+      "BF55 returns the computed EAX through its epilogue at 0x0043C078; on the success path BD4D receives that EAX at 0x0043BE18, preserves it through its own 0x0043BF50 epilogue, and returns it to the caller for use as the 0x00438750 destination.",
+      "On direct append, BF55 updates the current record first field and bound, then reaches the same final-EAX computation; on transition, it clears the current bound, advances the record pointer, writes the requested byte, and reaches the same computation.",
+      "The final-EAX computation is distinct from the backing-slot pointer returned by 0x0043BCB1; no equality or alias is established by these instructions."
+    ],
+    "INFERRED":[
+      "The arithmetic likely decodes an internal stream/record coordinate into a destination address suitable for payload copying.",
+      "The factor 0xF and shift 4 likely compensate for the packed representation of record metadata and 16-byte extent units.",
+      "The destination is derived from updated stream state, not simply the start address of the candidate page."
+    ],
+    "OPEN":[
+      "Exact coordinate units of BF55's pre-shift EAX and record-pointer ECX.",
+      "Why the final formula uses *0xF and <<4 and how it maps to the reserved region.",
+      "Whether final EAX can ever alias the BCB1 backing-slot pointer for a given allocation."
+    ],
+    "CONTRADICTED":[
+      "The claim that BF55 returns an unmodified backing-stream pointer.",
+      "The claim that BD4D's destination is directly the candidate page base or BCB1 slot pointer."
+    ]
+  },
+  "decision":"Treat BF55/BD4D destination as a computed coordinate from updated stream and record state; defer semantic decoding of the arithmetic and alias equality."
+}

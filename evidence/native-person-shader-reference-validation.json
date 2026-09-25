@@ -1,0 +1,18 @@
+{
+  "schema": "zlato2re.native-person-shader-reference-validation.v1",
+  "source": "build/native-stage/scripts/persons_res/**/*.prs",
+  "descriptor_root": "build/native-stage/scripts/shaders/**/*.ssh",
+  "person_resource_files": 277,
+  "shader_references_total": 3200,
+  "unique_shader_references": 2311,
+  "missing_shader_references": 0,
+  "missing": [],
+  "status": "all quoted .ssh references resolve",
+  "descriptor_file_count": 2502,
+  "descriptor_wave_declarations": 8430,
+  "reference_extraction": "quoted strings ending .ssh, normalized slash/case",
+  "validation_inputs": {
+    "checked_unique_reference_paths": 2311,
+    "missing_paths": 0
+  }
+}

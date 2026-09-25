@@ -1,0 +1,142 @@
+{
+  "pid": 10468,
+  "image": "E:\\Games\\zlato22\\GoldenLand.exe",
+  "image_base": "0x400000",
+  "client_base": "0x12000000",
+  "scan": "Capstone x86 executable sections; exact displacement matches",
+  "fields": [
+    "0xf58",
+    "0xf5c",
+    "0xf60",
+    "0xf64"
+  ],
+  "hits": [
+    {
+      "va": "0x40a52f",
+      "rva": "0xa52f",
+      "op": "mov dword ptr [ecx + 0xf64], eax",
+      "field": "0xf64"
+    },
+    {
+      "va": "0x40a535",
+      "rva": "0xa535",
+      "op": "mov dword ptr [ecx + 0xf60], eax",
+      "field": "0xf60"
+    },
+    {
+      "va": "0x40a549",
+      "rva": "0xa549",
+      "op": "mov dword ptr [ecx + 0xf64], eax",
+      "field": "0xf64"
+    },
+    {
+      "va": "0x40a54f",
+      "rva": "0xa54f",
+      "op": "mov dword ptr [ecx + 0xf5c], eax",
+      "field": "0xf5c"
+    },
+    {
+      "va": "0x40a55c",
+      "rva": "0xa55c",
+      "op": "mov dword ptr [ecx + 0xf64], eax",
+      "field": "0xf64"
+    },
+    {
+      "va": "0x40a562",
+      "rva": "0xa562",
+      "op": "mov dword ptr [ecx + 0xf58], eax",
+      "field": "0xf58"
+    },
+    {
+      "va": "0x40abd9",
+      "rva": "0xabd9",
+      "op": "mov dword ptr [ecx + 0xf64], eax",
+      "field": "0xf64"
+    },
+    {
+      "va": "0x40ac15",
+      "rva": "0xac15",
+      "op": "mov dword ptr [ecx + 0xf58], eax",
+      "field": "0xf58"
+    },
+    {
+      "va": "0x40ac1b",
+      "rva": "0xac1b",
+      "op": "mov dword ptr [ecx + 0xf5c], eax",
+      "field": "0xf5c"
+    },
+    {
+      "va": "0x40ac21",
+      "rva": "0xac21",
+      "op": "mov dword ptr [ecx + 0xf60], eax",
+      "field": "0xf60"
+    },
+    {
+      "va": "0x40ad7c",
+      "rva": "0xad7c",
+      "op": "mov edi, dword ptr [ebx + 0xf64]",
+      "field": "0xf64"
+    },
+    {
+      "va": "0x40adad",
+      "rva": "0xadad",
+      "op": "mov dword ptr [ebx + 0xf58], eax",
+      "field": "0xf58"
+    },
+    {
+      "va": "0x40adb3",
+      "rva": "0xadb3",
+      "op": "mov dword ptr [ebx + 0xf60], eax",
+      "field": "0xf60"
+    },
+    {
+      "va": "0x40adb9",
+      "rva": "0xadb9",
+      "op": "mov dword ptr [ebx + 0xf5c], eax",
+      "field": "0xf5c"
+    },
+    {
+      "va": "0x40adc5",
+      "rva": "0xadc5",
+      "op": "mov dword ptr [ebx + 0xf64], 0",
+      "field": "0xf64"
+    },
+    {
+      "va": "0x40ae6d",
+      "rva": "0xae6d",
+      "op": "mov edi, dword ptr [ebx + 0xf58]",
+      "field": "0xf58"
+    },
+    {
+      "va": "0x40aef1",
+      "rva": "0xaef1",
+      "op": "mov edi, dword ptr [ebx + 0xf60]",
+      "field": "0xf60"
+    },
+    {
+      "va": "0x40af52",
+      "rva": "0xaf52",
+      "op": "mov ebp, dword ptr [ebx + 0xf5c]",
+      "field": "0xf5c"
+    },
+    {
+      "va": "0x40c2a0",
+      "rva": "0xc2a0",
+      "op": "mov eax, dword ptr [ecx + 0xf60]",
+      "field": "0xf60"
+    },
+    {
+      "va": "0x40c2b4",
+      "rva": "0xc2b4",
+      "op": "mov eax, dword ptr [ecx + 0xf5c]",
+      "field": "0xf5c"
+    },
+    {
+      "va": "0x40c2c8",
+      "rva": "0xc2c8",
+      "op": "mov eax, dword ptr [ecx + 0xf58]",
+      "field": "0xf58"
+    }
+  ],
+  "timestamp_utc": "2026-09-13T10:32:57.566280+00:00"
+}

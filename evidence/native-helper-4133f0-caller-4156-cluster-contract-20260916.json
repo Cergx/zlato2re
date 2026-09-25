@@ -1,0 +1,32 @@
+{
+  "date": "20260916",
+  "step": "bounded 0x00415xxx stream-copy caller inspection",
+  "scope": "Inspect exact 0x00415680..0x00415780 around callers 0x004156ED, 0x0041572E, and 0x0041573F.",
+  "provenance": [
+    "evidence/native-helper-4133f0-caller-4156-cluster-20260916.txt",
+    "evidence/native-helper-4133fc-copy-caller-census-20260916.json"
+  ],
+  "classification": {
+    "PROVEN": [
+      "The inspected routine keeps a stream/object receiver in EBX: ECX=EBX immediately before each helper call.",
+      "0x004156ED copies 12 bytes from stack source ESP+0xDC into the EBX receiver through 0x004133F0.",
+      "0x0041572E copies 6 bytes from stack source ESP+0x11C into EBX through 0x004133F0.",
+      "0x0041573F copies 0x24 bytes from stack source ESP+0x122 into EBX through 0x004133F0.",
+      "The same routine appends multiple scalar values through 0x00412854/0x0041286C and repeatedly emits 1-byte values through 0x004133E0, showing a structured serialization/build path."
+    ],
+    "INFERRED": [
+      "EBX is a destination stream/object being assembled from stack-owned serialized fields.",
+      "This is a stronger candidate for a structured record builder than the previously inspected ESP+0x20 temporary-stream cluster."
+    ],
+    "OPEN": [
+      "Whether EBX is primary+0x11C; the inspected range does not show EBX's initialization/provenance.",
+      "Semantic identity of the 12-, 6-, and 0x24-byte stack records.",
+      "Whether this builder is level-loader related or another native serialization path."
+    ],
+    "CONTRADICTED": [
+      "No contradiction established; direct identity with primary+0x11C remains unproven."
+    ]
+  },
+  "decision": "Retain 0x004156ED/0x0041572E/0x0041573F as the highest-priority remaining copy-helper cluster, but do not attribute EBX to primary+0x11C without caller-entry provenance.",
+  "next_preferred_step": "Bound the containing routine entry and EBX setup before 0x00415680 to determine whether EBX derives from the level-loader embedded stream."
+}

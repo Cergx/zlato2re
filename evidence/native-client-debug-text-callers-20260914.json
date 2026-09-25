@@ -1,0 +1,15 @@
+{
+  "date": "2026-09-14",
+  "subject": "Alternate debug text caller and release path",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "caller": {
+    "entry": "0x12035EE8",
+    "surface_selection": "Selects manager+0x442C when input flag is nonzero, otherwise manager+0x4434.",
+    "acquire": "Calls selected IDirectDrawSurface7-compatible object vtable +0x44 with &local at 0x12035F31..0x12035F45.",
+    "owner_state": "Updates debug owner color field +0x14 to 0xA0FF11 before text drawing.",
+    "draw_1": "Calls 0x12030584 at 0x12035FCE with selected HDC, computed x/y, and string pointer 0x12125800.",
+    "draw_2": "Conditionally calls 0x12030584 at 0x1203600E with string pointer 0x12125818 and a second computed position.",
+    "release": "When an HDC was acquired, calls selected surface vtable +0x68 at 0x12036059 with the same local HDC."
+  },
+  "conclusion": "A second concrete debug overlay path independently corroborates GetDC -> TextOut helper -> ReleaseDC and uses owner color/state plus static strings."
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "zlato2re.native-runtime-binary-provenance.v1",
+  "status": "STATIC_HASHES_AND_RUNTIME_INPUT_CAPTURED",
+  "root": "E:\\Games\\zlato22",
+  "files": [
+    {"path":"E:\\Games\\zlato22\\GoldenLand.exe","sha256":"7854019E6C0A6C2BFDE6425C5799AFCA654D174A31CDAA7A624C3E17842109FF"},
+    {"path":"E:\\Games\\zlato22\\Client.dll","sha256":"FBF213B4B820E767A529556D0F7E4D29EE2202E7E39C3E49043F49D55DAB5C16"},
+    {"path":"E:\\Games\\zlato22\\dare.dll","sha256":"5060B2A671619744E09B3B1FEA9354BE023A89D8759F5083DF3BDAA20D2D9A31"},
+    {"path":"E:\\Games\\zlato22\\protect.dll","sha256":"E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"},
+    {"path":"E:\\Games\\zlato22\\Server.dll","sha256":"418E256063748F2E90DB35AE7C6ABE6EAC401FB86908CB5F27EBF565A21CC837"},
+    {"path":"E:\\Games\\zlato22\\version.dll","sha256":"81A67D01F7BA6C4739F399D5FFE59DFD76244EC3CD33C3E0233EBB9376EB3A2A"}
+  ],
+  "runtime_input": {"pid":20468,"window_title":"GoldenLand v1.3 (Apr 19 2004 10:44:02)","attempts":"evidence/native-runtime-input-attempt-current.json","preset_attempt":"evidence/native-preset-attempt.json","runtime_inventory":"runtime/inventory.json","runtime_inventory_sha256":"13b726973bc5f44081a3b47320e0082c0795d06ee4870c802f2da9909e0ab06b"}
+}

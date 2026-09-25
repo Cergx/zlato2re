@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded census of entry +0x100 writers",
+  "provenance":["evidence/native-parser-entry-state-writers-20260916.txt","evidence/native-parser-entry-state-contract-20260916.json"],
+  "classification":{
+    "PROVEN":["Three immediate constant writers to entry displacement +0x100 were found in the inspected executable disassembly: 0x00416E65 writes 0, 0x0041726A writes 2, and 0x0041B4E9 writes 3.","0x00416E65 writes state 0 immediately after provider vtable slot +0x1C returns, then loops back to the parser dispatch loop.","0x0041726A writes state 2 after a record update call 0x0041351C, then initializes entry-side data at +0x418 and related fields.","0x0041B4E9 writes state 3 only after current entry state was 2 and the inline stream value equals parser+0x2138; it then obtains a provider record through vtable slot +0x50 and calls 0x004176F8.","No state-1 constant writer was found in this census."],
+    "INFERRED":["State 2 is an active/loaded entry state produced by the 0x0041726A path.","State 3 is a completion/continuation state gated by stream-index equality and followed by provider record decoding.","State 0 is a post-provider-processing or reset state because it is written after slot +0x1C."],
+    "OPEN":["The state-1 writer may be indirect, non-constant, or outside the inspected direct-constant census.","Exact semantics of provider slots +0x1C and +0x50 and call 0x0041351C.","Whether 0x0041726A is the sole state-2 producer."],
+    "CONTRADICTED":["The hypothesis that state 3 is written by the dispatcher itself; the observed state-3 writer is 0x0041B4E9, before its decoder call.","The hypothesis that 0x00413A04 is the state transition writer; no +0x100 write occurs in its inspected body."]
+  },
+  "decision":"Use the concrete writer chain 2 -> 3 -> decoder/provider -> 0 as the current state-machine skeleton; keep state 1 unresolved rather than inventing semantics.",
+  "next_preferred_step":"Trace the single state-2 producer 0x0041726A backward to identify the record-load trigger and state-1 origin."
+}

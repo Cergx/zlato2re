@@ -1,0 +1,30 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded end-to-end provenance from native environment acquisition to 0x46C3D8",
+  "provenance":["evidence/native-parser-dispatcher-full-disassembly-20260916.txt:68486-68520","evidence/native-parser-dispatcher-full-disassembly-20260916.txt:75816-75947","evidence/native-parser-43cb7f-edi-lifetime-negative-20260916.json","evidence/native-parser-environment-table-abi-20260916.json"],
+  "classification":{
+    "PROVEN":[
+      "Initialization routine at 0x437C12 calls the internal function pointer stored at IAT-like slot 0x44313C and stores its returned pointer in 0x47EE44.",
+      "The same routine calls 0x43CB01 at 0x437C1D and stores its return value directly into 0x46C3D8 at 0x437C22.",
+      "0x43CB01 selects an environment acquisition mode through 0x46C580: mode zero calls slot 0x4430BC and falls back to slot 0x4430C0 on failure; mode one reuses the primary acquisition path; mode two uses the alternate path and refreshes on null.",
+      "The acquired block is scanned as either UTF-16 code units or single-byte strings; the wide branch converts through KERNEL32.WideCharToMultiByte at IAT 0x443134, allocates a destination, and returns the separately allocated converted pointer from 0x43CC26.",
+      "The caller therefore publishes the separately allocated converted environment buffer returned by 0x43CB01 as 0x46C3D8, and 0x43C7FB subsequently parses that buffer into the persistent pointer table at 0x46C39C.",
+      "This establishes 0x46C3D8 provenance as native environment acquisition/conversion output; it is not 0x46C3A4.",
+      "COFF import mapping proves 0x4430BC=GetEnvironmentStringsW, 0x4430C0=GetEnvironmentStrings (ANSI), and 0x44313C=GetCommandLineA.",
+      "The 0x437C12 quote/space scanner consumes the GetCommandLineA result stored in 0x47EE44, proving that 0x47EE44 is a process command-line string."
+    ],
+    "INFERRED":[
+      "The two environment acquisition branches are selected by 0x46C580 mode state; their higher-level initialization policy remains implementation-specific."
+    ],
+    "OPEN":[
+      "Exact higher-level purpose of the command-line token returned through the 0x43C7AC path.",
+      "Exact source identity and origin of 0x46C3A4."
+    ],
+    "CONTRADICTED":[
+      "0x46C3D8 is an unexplained arbitrary configuration buffer.",
+      "0x43C7FB is the producer of the converted environment bytes.",
+      "The environment acquisition/conversion path populates 0x46C3A4."
+    ]
+  },
+  "decision":"The 0x46C3D8 path is now proven end-to-end: native environment block acquisition/conversion at 0x43CB01, publication at 0x437C22, and NAME=value table construction at 0x43C7FB→0x46C39C. The separate 0x46C3A4 origin remains unresolved and must not be conflated with this path."
+}

@@ -1,0 +1,34 @@
+{
+  "date": "20260916",
+  "step": "bounded embedded-stream reader ABI correction",
+  "scope": "Correct entry-point widths for 0x00412EF8, 0x00412EC4, and 0x00412E90.",
+  "provenance": [
+    "evidence/native-helper-412f40-disassembly-20260916.txt",
+    "evidence/native-level-loader-stream-setup-callsite-20260916.txt",
+    "evidence/native-level-loader-source-object-flow-20260916.json",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:23062-23102",
+    "evidence/native-parser-stream-reader-412ef8-contract-20260916.json"
+  ],
+  "classification": {
+    "PROVEN": [
+      "0x00412EF8 reads cursor [ECX+0x200C], requires cursor+4 <= [ECX+0x2008], reads four bytes, combines them little-endian as an unsigned 32-bit value, advances cursor by 4, and returns it; exhaustion returns -1.",
+      "0x00412EC4 is a separate 16-bit reader: it requires cursor+2 <= limit, combines two little-endian bytes, zero-extends the WORD, advances cursor by 2, and returns it.",
+      "0x00412E90 is the signed 16-bit reader variant: it combines two little-endian bytes, sign-extends the WORD, advances cursor by 2, and returns it.",
+      "The level-loader callsites must therefore be interpreted by their actual call target: a call to 0x00412EF8 consumes a DWORD, while a call to 0x00412E90 or 0x00412EC4 consumes a WORD.",
+      "The embedded stream object uses cursor/limit fields +0x200C/+0x2008; this contract does not assign semantic names to the serialized values."
+    ],
+    "INFERRED": [
+      "The embedded object is a serialized little-endian stream, not merely a pre-existing C string.",
+      "Any caller-field mapping must preserve the distinct DWORD and WORD reader entry points."
+    ],
+    "OPEN": [
+      "Exact stream header/layout that initializes +0x2008 and +0x200C.",
+      "Semantic meaning of caller-specific DWORD/WORD values.",
+      "Whether remaining bytes consumed by adjacent routines form a name, resource identifier, or another record field."
+    ],
+    "CONTRADICTED": [
+      "The previous ABI assignment that made 0x00412EF8 a 16-bit reader and 0x00412EC4 a 32-bit reader."
+    ]
+  },
+  "decision": "Use 0x00412EF8 as the authoritative 32-bit reader, 0x00412EC4 as the unsigned 16-bit reader, and 0x00412E90 as the signed 16-bit reader. Treat the prior width assignment as superseded."
+}

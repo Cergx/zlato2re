@@ -1,0 +1,91 @@
+{
+  "date":"2026-09-15",
+  "binary":"E:/Games/zlato22/Client.dll",
+  "builder":"0x12040C28",
+  "contract":{
+    "input":"ECX = GUI parser/event state object; stack packet pointer points to a 4-word temporary packet",
+    "packet_words":{
+      "+0":"copied to new node +0",
+      "+4":"event code, copied to new node +4",
+      "+8":"copied to new node +8",
+      "+C":"copied to new node +C",
+      "+10":"next pointer initialized to null"
+    },
+    "allocation":"allocates 0x14-byte node through 0x12003F58 and appends it to object+0x04 linked list; event code 0x4F is deduplicated",
+    "return":"ret 4; caller packet is stack-owned"
+  },
+  "game_menu_adjacent_producer":"0x120441C4",
+  "observed_events":[
+    {"address":"0x1204420F","code":"0x42","fields":"0,0,0","condition":"object+0x9C is null after object+0x98 check"},
+    {"address":"0x12044272","code":"0x40","fields":"object+0x9C,0,0","condition":"resolved child lookup; child type not 4/5/6/7"},
+    {"address":"0x120442B6","code":"0x44","fields":"object+0x9C,0,0","condition":"resolved child type 6 or 7"},
+    {"address":"0x12044305","code":"0x27","fields":"object+0x9C,0,0","condition":"resource lookup succeeds; child type not 4/5/6/7"},
+    {"address":"0x12044344","code":"0x37","fields":"object+0x9C,0,0","condition":"resource lookup fails and child type not 6/7"},
+    {"address":"0x1204436D","code":"0x46","fields":"object+0x9C,0,0","condition":"resource lookup fails and child type 6/7"},
+    {"address":"0x120443CA","code":"0x41","fields":"0,0,0","condition":"object+0x08 is present"},
+    {"address":"0x1204441B","code":"0x37","fields":"getter(object+0x98),0,0","condition":"object+0x90 is present"},
+    {"address":"0x12044456","code":"0x42","fields":"0,0,0","condition":"object+0x0C is present"}
+  ],
+  "category3_event48_producer":"0x1203FF10..0x12040081",
+  "category3_event48":{
+    "producer_condition":"Iterates holder+0xBC entries and applies three separate predicates: (1) raw child +0xC0 == 7; (2) direct helper 0x12047C74(child) must return 0x34; (3) the subsequent vtable +0x40 call has its own return value, which must be nonzero. The helper-to-field mapping is not asserted here. If the producer's pending flag object+0xAC is set, it clears the flag and emits event 0x48.",
+    "first_packet_word":"getter(record+0x98) via 0x12047CCC",
+    "second_packet_word":"0x48",
+    "third_packet_word":"record+0xCC",
+    "fourth_packet_word":"getter(record+0x98) via 0x12047CCC",
+    "event_node_layout":"0x12040C28 copies these four words to node offsets +0,+4,+8,+C and links a 0x14-byte node into GUI object+0x04",
+    "alternate_path":"When no matching entry remains but object+0xAC is set, emits event 0x48 with getter(parent+0x98), 0x48, 0, parent+0xC8"
+  },
+  "type7_factory":{
+    "dispatcher":"0x12040CF4 jump-table state 7",
+    "allocation":"0xD4 bytes at 0x12040D77..0x12040D8A",
+    "initializer":"0x1204540C",
+    "vtable":"0x12126AE0",
+    "fields":"+0xC0=7; +0xC4=0; +0xC8=0; +0xCC=0; +0xD0=0"
+  },
+  "type7_virtual_slot_0x40":{
+    "vtable_entry":"0x12126AE0 + 0x40 -> 0x120451CC",
+    "receiver_filter":"producer first checks raw contained record +0xC0==7, then direct helper 0x12047C74(record)==0x34; 0x12047C74 is confirmed as mov eax,[ecx+0xA0]; ret. Only then dispatches vtable +0x40, whose virtual return is tested separately",
+    "behavior":"requires receiver +0xC4; branches on receiver +0xA8==0x53; invokes 0x12047A6C with receiver coordinates (+0x1C,+0x20,+0xB0,+0xB4) and caller arguments; on success may invoke 0x12021580 with coordinates relative to the receiver origin; returns 1 on success and 0 otherwise",
+    "acceptance_helper_0x12047A6C":"pure inclusive rectangle predicate: arg1 must be within [arg3,arg5] and arg2 within [arg4,arg6]; returns 1 or 0 and consumes 0x18 bytes of stack arguments",
+    "side_effect_helper_0x12021580":"receives a wrapper object in ECX, reads wrapper +0x828/+0x82C/+0x834 for bounds and coordinate deltas, then loads the actual 0x12015AB0 owner from wrapper +0x08; the owner object supplies +0xB4/+0xB8/+0xBC/+0xC4.",
+    "owner_provenance":"The confirmed type-7 bridge is 0x120451CC: after rectangle acceptance it loads receiver +0xC4 into ECX and calls 0x12021580 at 0x1204527F; 0x12021580 then dereferences wrapper +0x08 before forwarding to 0x12015AB0. No other direct 0x12021580 caller was proven to use type-7 vtable 0x12126AE0. The nearby 0x120459C5 path passes receiver +0xD8 and is a different method/owner path, not evidence for type-7 +0xC4.",
+    "owner_callers_0x12015AB0":[
+      {"caller":"0x120215A9","ecx":"wrapper argument","pushed_xy":"computed y, then x","post_call":"forwards to 0x12015AB0; excluded from independent owner evidence"},
+      {"caller":"0x12037818","ecx":"[ebx+0x410]","pushed_xy":"y=adjusted EDX; x=adjusted EAX","post_call":"result==0 sets [ebx+0x40C] bit 0x1"},
+      {"caller":"0x1203896E","ecx":"incoming ECX; not re-derived locally","pushed_xy":"y=EDX; x=[esp+0x1C]-[esp]","post_call":"result==0 continues [ebx+0x14] flag checks"},
+      {"caller":"0x120392B9","ecx":"incoming ECX; ECX+0xB8 read locally","pushed_xy":"y=[esp+0x14]-EDX; x=[esp+0x10]-ESI","post_call":"result==0 continues [ebp+0x3D4] state check"},
+      {"caller":"0x120397A4","ecx":"incoming ECX; ECX+0xB8 read locally","pushed_xy":"y=[esp+0x0C]-[esi+0x194]; x=EAX-[esi+0x198]","post_call":"result==0 calls global helper selector 0x0E"},
+      {"caller":"0x12044A04","ecx":"[esi+0xCC]","pushed_xy":"y=EBX-[esi+0xB0]; x=EBP-[esi+0x1C]","post_call":"result==0 returns success 1"},
+      {"caller":"0x12049D47","ecx":"[ebp+0xE8]","pushed_xy":"y=EBX-[ebp+0xB0]; x=[esp+0x14]-[ebp+0x1C]","post_call":"result==0 returns status 2"},
+      {"caller":"0x1204C62E","ecx":"[ebp+0x1A4]","pushed_xy":"y=EDX; x=EAX-[edi]","post_call":"result==0 continues bounds/transition logic"},
+      {"caller":"0x1207DEEE","ecx":"incoming ECX; not re-derived locally","pushed_xy":"y=EBP; x=EAX","post_call":"result==0 sets [ebx+0x1CC]=1"},
+      {"caller":"0x120B7FB0","ecx":"[ebp+0x193BC]","pushed_xy":"y=[ebp+0x19464]-[ebp+0x197C8]; x=[ebp+0x197C4]-[ebp+0x19460]","post_call":"result==0 dispatches [ebp+0x19158] or global fallback"},
+      {"caller":"0x120BA1C7","ecx":"EBP","pushed_xy":"y=EDX; x=EAX","post_call":"result!=0 returns 1; otherwise returns 0"}
+    ]
+  },
+  "type7_side_effect":{
+    "acceptance_helper":"0x12047A6C performs inclusive rectangle test on four coordinates and returns boolean.",
+    "forwarding_helper":"0x12015AB0 receives the required owner pointer from type-7 receiver +0xC4, checks x/y against owner +0xB4/+0xB8, reads a byte grid through owner +0xBC, and handles mode values read from the owner object's own +0xC4 field.",
+    "mode_1":"owner object's +0xC4 field == 1: compares the grid byte at [x + owner+0x88 + y*owner+0xB4] against owner+0xC2.",
+    "mode_2":"owner object's +0xC4 field == 2: interprets the selected owner +0xBC entry as an encoded stream and compares its decoded terminal byte with owner+0xC2.",
+    "writer_status":"The store at 0x120456DE is a separate jump-table setter and is not reachable through type-7 vtable 0x12126AE0. The type-7 slot +0x6C implementation 0x12045034 was also checked: selector 0x25 writes +0x20/+0xB4, selector 3 writes +0x1C/+0xB0, selector 0x26/0x4 read those fields, and selector 0x2D reads a parent +0xC4 container; none writes type-7 +0xC4. Confirmed type-7 +0xC4 stores currently remain constructor initialization at 0x1204541E and destructor cleanup at 0x12045484/0x12045499."
+  },
+  "registry_fallback_semantics":"0x1203F6C8 treats logical arg1 as the lookup key and logical arg2 as the selector/config value. It scans holder+0xBC, then holder+0xC4; for each two-word holder entry it compares the contained record's +0x98 field to arg1. A match dispatches that contained record's vtable slot +0x6C. Only selector 0x2C reaches the creation branch, which creates state 6; selector 3 therefore is not a proven category dispatch and, absent an existing match, falls through to return -1.",
+  "container_helper_0x120037C0":"Treats ECX as a two-word dynamic array header: +0 count and +4 entry array. It allocates an 8-byte entry when empty, stores key/value at entry +0/+4, and otherwise searches/replaces by key. The observed calls with ECX=&parent+0xC4 therefore operate on parent container storage; they do not prove a write to type-7 receiver +0xC4.",
+  "resource_key_provenance":"0x1203FBD4 is a generic holder lookup: each caller supplies an explicit key argument, and the resolver returns the contained record whose +0x98 field matched. The 0x1203F8B8 caller uses object+0x9C and clears object+0xAC/+0xA8 when that key no longer resolves; 0x1204190C stores the returned record at object+0x90; 0x1204421D/0x12044232 and 0x12044280 use object+0x9C for state checks and cache updates. Other callers pass level/resource keys from stack or owning objects, so object+0x9C is a caller-specific key, not a universal field contract.",
+  "shared_resource_layout_authority":"The existing globalmap evidence proves the generic image/resource object cluster: +0x88 pixel/stream base, +0x98 16-bit lookup table, +0xBC tagged stream pointer, +0xB4 row stride, +0xB8 height, +0xC2 compare byte, +0xC4 mode selector. It does not identify the type-7 receiver's +0xC4 target.",
+  "resource_image_mode_assignments":"The resource-object routine writes +0xC4=0 at 0x120064E5 while resetting/releasing +0xBC; after constructing the tagged stream it writes +0xC4=2 at 0x12006757; its rebuild path at 0x12006960 consumes mode 2 data and writes +0xC4=1 at 0x12006A08. These assignments are on the proven resource-image object shape, not on the type-7 receiver.",
+  "resource_image_initializer":"Routine 0x120061F4 is called only from 0x12015C20. It copies the resource name, resolves dimensions, stores height/stride at +0xB8/+0xB4, stores the 16-bit resource table at +0x94, and builds the shared image/resource object. 0x12015C04 is the wrapper entry that invokes it with ECX=resource object; after successful setup, 0x12015C6A writes resource-object +0xC4=1 and optionally calls 0x120197E8.",
+  "resource_image_link_status":"The resource initializer path is concrete, but its ECX object has not been shown to equal the object later supplied as type-7 receiver +0xC4. The type-7 receiver's external owner assignment remains unresolved; shared resource layout alone is insufficient identity evidence.",
+  "provenance":"The producer uses object+0x9C as a previously resolved child/resource key and passes it into 0x1203FBD4; this is not a parser_frame+0x40 store. The proven type-7 gate is raw contained record +0xC0==7, then direct helper 0x12047C74(record)==0x34 where 0x12047C74 reads record +0xA0, then the separately tested vtable +0x40 return. The fallback registry call at 0x12040072 pushes raw values (object+0xD4, object+0xD0, 3, selected_ID); under the established reverse-push ABI these map to logical arguments (object+0xD4, 3, object+0xD0, selected_ID). The constant 3 is not independently proven to be category.",
+  "resource_owner_link_status":"The resource-image initializer/mode setters are now proven, but no static ECX/dataflow chain yet links one of those resource objects into type-7 receiver +0xC4. Type-7 constructor still proves only +0xC4=0; the external assignment remains a runtime/object-identity boundary.",
+  "resource_table_insert_writer":"Function 0x1203E89C is a concrete sibling lifecycle path: after 0x12040CF4 creates a contained object using descriptor state at [EBX+0x28], it links the child node through child +0x8C and calls 0x120037C0. For descriptor state 6, ECX is &receiver+0xC4, key is [EBX+0x20], and value is receiver+0x8C; otherwise ECX is &receiver+0xBC. 0x120037C0 manages the pointed-to table/count and does not itself prove a type-7 object identity. This is the closest static writer found, but it remains a state-6/state-other sibling path rather than proof of the raw +0xC0==7 receiver.",
+  "descriptor_state_factory":"0x12040CF4 dispatches descriptor state through jump table 0x121262D0. State 7 allocates 0xD4 bytes and calls constructor 0x1204540C, which sets vtable 0x12126AE0 and contained-record +0xC0=7. State 6 allocates 0x110 bytes and calls 0x1204660C. Thus raw type-7 creation is a distinct factory branch, not the state-6 resource-table branch.",
+  "descriptor_lifecycle_entry":"0x12043D20 is the only direct caller of 0x1203E89C. At 0x12043D11 it forms EBP=ESP+0x20 and pushes that stack descriptor as the call argument; at 0x12043D1C it reloads ECX from [ESP+0x4], the incoming manager object. 0x1203E89C therefore receives manager in ECX and the parsed/source descriptor on the stack, then reads descriptor +0x28 for the factory state.",
+  "serialized_descriptor_state_parser":"At 0x120437DE-0x12043843, the descriptor-field path calls 0x12004520 with output local 0x8FC. 0x12004520 is now decoded: it calls 0x1201A548, and when that lookup returns a record, copies record +0x4 to the supplied output and returns 1; otherwise it returns 0. The caller then invokes 0x12001C98 and 0x12001D18 as its fallback path, and on success copies local 0x8FC to stack +0x48, which becomes descriptor +0x28 at 0x12043D20. The separate token case at 0x1204384C stores its numeric OBJECT_ID result at parser_frame +0x40, as recorded in the dedicated parser evidence. Thus the descriptor state field and OBJECT_ID share lookup/fallback machinery but are distinct parser locals; the descriptor state source is not proven exclusively numeric.",
+  "type7_lifecycle_consumer":"Method 0x12040084 processes both contained states 6 and 7. In the state-7 branch at 0x12040331, it requires child +0xC0==7, parent +0xA0==0, parent +0x98==0, then resolves the child through vtable +0x40 using parent +0x50/+0x54. It emits parent error/status events 0x51 or 0x52 depending on parent +0x60/+0x64. This confirms type 7 is a resource-backed child lifecycle, but still does not identify the external writer of the child +0xC4 pointer/table.",
+  "type7_vtable_method_closure":"The type-7 constructor at 0x1204540C installs vtable 0x12126AE0 and initializes receiver +0xC4=0. Its unique vtable overrides are 0x12044F60 (destructor), 0x12045034 (event/property handling), 0x120451CC (resource/rectangle consumer), 0x120452D4, and 0x1204535C. The inherited methods reachable from this vtable were also checked for direct receiver +0xC4 stores; none was found. 0x12045444 and 0x12044F60 perform cleanup stores to +0xC4=0. The bounded vtable audit therefore finds initialization and cleanup, but no type-7 assignment writer; indirect/base calls remain a separate boundary.",
+  "type7_assignment_boundary":"The only direct factory caller is 0x1203E89C at 0x1203E8EE. After 0x12040CF4 returns the new object, the caller links child +0x8C, stores parent into child +0x4, and inserts the child into either parent +0xC4 (state 6) or parent +0xBC (all other states). The post-call path contains no write through the newly returned type-7 receiver +0xC4. Combined with the vtable closure, static assignment is narrowed to an indirect/base path outside this lifecycle; receiver identity cannot be proven from current static evidence.",
+  "next_step":"Use runtime object identity/watchpoint tracing for type-7 receiver +0xC4; static factory, sole caller, post-call path, and vtable closure are exhausted without an assignment writer."
+}

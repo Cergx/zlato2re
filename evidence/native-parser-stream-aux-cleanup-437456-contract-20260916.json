@@ -1,0 +1,30 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded ABI recovery for 0x00437456",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67726-67770",
+    "evidence/native-parser-stream-finalizer-43615c-contract-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x00437456 takes one pointer argument and returns void; null input returns immediately.",
+      "It dispatches on global mode 0x47DD08: mode 3 calls 0x43AF56(pointer), then conditionally 0x43AF81(pointer, result); mode 2 calls 0x43BCB1(pointer, &local, &arg), then conditionally 0x43BD08(local, arg, result).",
+      "For modes other than 2 or 3 it calls IAT 0x443168 with (global 0x47DD04, 0, pointer).",
+      "The stream finalizer calls 0x00437456 with stream+0x1C and then clears stream+0x1C."
+    ],
+    "INFERRED":[
+      "stream+0x1C is an auxiliary resource whose release protocol depends on a global backend/mode, not a plain heap pointer free.",
+      "0x00437456 is a polymorphic resource cleanup dispatcher; exact resource type cannot be assigned from this body alone."
+    ],
+    "OPEN":[
+      "Identity and ABI of IAT 0x443168.",
+      "Meaning of global mode 0x47DD08 and companion value 0x47DD04.",
+      "Resource contracts of 0x43AF56/0x43AF81 and 0x43BCB1/0x43BD08."
+    ],
+    "CONTRADICTED":[
+      "The hypothesis that stream+0x1C is unconditionally released by a single generic free call."
+    ]
+  },
+  "decision":"Promote stream+0x1C as a mode-dispatched auxiliary resource handle; retain concrete resource identity OPEN.",
+  "next_preferred_step":"Bounded provenance lookup for IAT 0x443168 and one mode-specific helper pair, without reopening fd-close identity."
+}

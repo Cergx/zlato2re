@@ -1,0 +1,44 @@
+{
+  "date": "20260916",
+  "step": "bounded GoldenLand level-loader slot +0x7C census",
+  "scope": "Scan only the executable .text section for encoded indirect calls through [register+0x7C], then inspect the three exact candidates and reconcile them with existing level-interface provenance.",
+  "provenance": {
+    "binary": "E:/Games/zlato22/GoldenLand.exe",
+    "source_artifacts": [
+      "evidence/native-level-loader-door-dispatch-20260915.json",
+      "evidence/native-level-interface-consumer-census-20260915.json",
+      "evidence/native-level-interface-vtable-slots-20260915.json"
+    ],
+    "candidate_disassembly": "evidence/native-level-loader-slot7c-candidate-disassembly-20260916.txt",
+    "scan": "PE-section-aware byte census of .text for FF /r with displacement 0x7C; exact candidates disassembled with llvm-objdump"
+  },
+  "matches": [
+    {"va": "0x00410456", "callsite_sequence_start": "0x0041044D", "instruction": "call dword ptr [edx+0x7C]", "context": "sequence loads ECX=[0x00469D64] before loading its vtable"},
+    {"va": "0x00411BE6", "instruction": "call dword ptr [edx+0x7C]", "context": "receiver is loaded from global [0x0046D858]"},
+    {"va": "0x004150B4", "instruction": "call dword ptr [esi+0x7C]", "context": "receiver is an ESI-held object; no vtable load identity in inspected bytes"}
+  ],
+  "classification": {
+    "PROVEN": [
+      "The executable .text census found exactly three encoded indirect +0x7C call instructions: 0x00410456, 0x00411BE6, and 0x004150B4.",
+      "Existing bounded consumer provenance identifies the 0x0041044D sequence as loading receiver [0x00469D64] and calling its vtable slot +0x7C.",
+      "Existing vtable provenance proves the object at [0x00469D64] uses vtable 0x00484A00 and that vtable slot +0x7C targets 0x00426490.",
+      "Existing level-loader provenance proves 0x00426490 reaches BLK_DOOR parsing at 0x004272CF, initializes records through 0x00428040, and stores parsed 0x630-byte records.",
+      "Therefore 0x0041044D..0x00410456 is a proven direct caller of the BLK_DOOR-capable level-loader method 0x00426490.",
+      "At 0x00411BE6 the receiver is global [0x0046D858]; current provenance does not establish that global's vtable as 0x00484A00.",
+      "At 0x004150B4 the inspected candidate does not load or compare the receiver vtable with 0x00484A00."
+    ],
+    "INFERRED": [
+      "The 0x0041044D caller belongs to a string/resource path that can invoke the full level loader, but the existing caller artifact does not prove that this particular invocation parsed BLK_DOOR before runtime."
+    ],
+    "OPEN": [
+      "Whether 0x00411BE6's [0x0046D858] receiver is another level interface or a different service object.",
+      "Receiver identity at 0x004150B4.",
+      "Whether the proven 0x0041044D call is the runtime path for the target level load."
+    ],
+    "CONTRADICTED": [
+      "The earlier blanket statement that none of the three +0x7C candidates is statically resolved is superseded for 0x0041044D..0x00410456 by existing receiver/vtable provenance."
+    ]
+  },
+  "decision": "Treat 0x0041044D..0x00410456 as the proven level-loader caller. Keep 0x00411BE6 and 0x004150B4 unresolved; do not add GoldenLand addresses to the Client manifest.",
+  "next_preferred_step": "Bound the enclosing 0x0041044D caller's input production and runtime invocation, then connect its loader output to the later descriptor boundary without reclassifying unresolved +0x7C candidates."
+}

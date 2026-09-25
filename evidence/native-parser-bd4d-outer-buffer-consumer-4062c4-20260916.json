@@ -1,0 +1,35 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded outer consumer recovery for BD4D returned pointer",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67828-67860",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:7374-7423",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:7425-7462",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:full-file scan for 0x004374F0 call targets"
+  ],
+  "classification":{
+    "PROVEN":[
+      "One confirmed outer caller at 0x004062C4 calls 0x004374F0 with a computed size and stores the returned EAX in locals -0x18 and -0x38 at 0x004062C9-0x004062CF; this artifact does not claim the raw-file caller set is exhaustive.",
+      "The returned pointer is then used as a base pointer: it is loaded into ESI at 0x0040630A-0x0040630E, advanced by a caller-derived offset twice, and used as the source of repeated 16-bit loads at 0x00406326-0x00406375.",
+      "The same loop writes 16-bit values to a second destination base in EDI, comparing loaded words against a stored word and conditionally copying a replacement word; this proves the returned allocation is consumed as a word-addressable buffer, without proving a higher-level object type.",
+      "0x004374F0 forwards to 0x00437502, which forwards to 0x0043752E and ultimately 0x0043BD4D; on nonzero success the wrapper preserves EAX through 0x004375A0, so the buffer base used at 0x0040630A is the allocator's returned pointer unchanged.",
+      "The wrapper's zero-result branch at 0x00437580 goes to aligned-byte heap cleanup at 0x00437591; the selected outer caller 0x004062C4 does not visibly null-check EAX after 0x004374F0 and continues into its word-processing setup at 0x0040630A-0x00406326 even when the saved local is zero.",
+      "A full raw-file scan found 26 call instructions targeting 0x004374F0 outside its own function body; only 0x004062C4 is decoded in this bounded slice, so the other 25 callers remain unclassified."
+    ],
+    "INFERRED":[
+      "The pointer returned as ESI+0x100 is a word-addressable data buffer used by the 0x004062C4 caller, not an immediately dereferenced scalar or vtable object.",
+      "The caller performs table-like compare/copy processing over 16-bit elements, but the element count and domain-specific meaning are not established by this slice.",
+      "The allocation size passed to the wrapper is derived from caller dimensions before 0x004062C4; mapping that size to the word-loop extents requires the remainder of the function."
+    ],
+    "OPEN":[
+      "Exact element count and geometry of the returned word buffer.",
+      "Which of the other 25 observed 0x004374F0 callers dereference the propagated pointer, and whether they use a different element width or layout.",
+      "Domain identity of the 16-bit table processed at 0x00406326 onward."
+    ],
+    "CONTRADICTED":[
+      "The assumption that the returned pointer is only passed through without consumption.",
+      "The assumption that the immediate consumer treats ESI+0x100 as a generic byte stream; observed accesses are 16-bit loads/stores."
+    ]
+  },
+  "decision":"Treat ESI+0x100 as a word-addressable buffer propagated unchanged on success; the wrapper performs its own zero-result cleanup, while the confirmed 0x004062C4 caller has no visible null guard before continuing. Do not generalize this layout to the other 25 raw-file callsites until they are decoded."
+}

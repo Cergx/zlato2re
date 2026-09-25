@@ -1,0 +1,26 @@
+{
+  "artifact":"native-goldenland-403ee4-string-compare",
+  "date":"2026-09-16",
+  "source":"evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+  "source_sha256":"79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+  "validator":"evidence/native-goldenland-403ee4-string-compare-20260916-validator.py",
+  "validator_sha256":"63b4fbfb34ea644eb52f4fa158c9763c8cc0aac6fafb736c115bc9eaee1cdca1",
+  "scope":"0x00403EE4 body and static callsites",
+  "PROVEN":[
+    "0x00403EE4 uses ECX as its object/context argument, reads one explicit stack argument at 0x114(%esp) after its 0x104-byte local allocation, and returns with RET 0x4.",
+    "It calls 0x00403DB8 with ECX=object/context and a local 0x104-byte buffer plus flag 0, then compares the produced buffer byte-for-byte against the explicit argument until NUL or mismatch.",
+    "The comparison loop advances both pointers by one byte, stops successfully on a shared NUL, and returns zero on equality; mismatch branches to a nonzero result and may call 0x00403AD0 with literal 0x0047F51C before returning.",
+    "The 0x0042B018 path calls 0x00403EE4 with ECX=&local_parser_object and explicit argument literal 0x004842F8; other static callers use the same ECX-plus-one-argument shape, including 0x00425A91, 0x00425B76, 0x00428B15, 0x00429427, 0x00429AB8, 0x0042AF57, 0x0042B84D and 0x0042BAFB."
+  ],
+  "INFERRED":[
+    "0x00403EE4 is a context-backed generated-text equality helper, not a raw string copy routine; 0x00403DB8 materializes the context's current text into the temporary buffer.",
+    "The first parser argument is therefore an object exposing the 0x00403DB8 text-generation contract; its exact field layout remains unnecessary for this helper contract."
+  ],
+  "OPEN":[
+    "Exact semantics of 0x00403DB8 and the context fields at +0x110, +0x118, and +0x104.",
+    "Meaning of literal 0x0047F51C and the mismatch side effect through 0x00403AD0.",
+    "Whether generated text is UTF-8, an OEM/ANSI byte string, or another single-byte encoding."
+  ],
+  "CONTRADICTED":[],
+  "result":"403ee4_context_text_equality_contract_resolved_encoding_open"
+}

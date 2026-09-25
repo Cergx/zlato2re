@@ -1,0 +1,11 @@
+{
+  "date": "2026-09-14",
+  "address": "0x12125560",
+  "section": ".data1",
+  "raw_offset": "0x10A560",
+  "bytes": "debug_info\\0",
+  "use": "0x120350D0 pushes 0x12125560 before calling 0x1202FE38 with ECX=0x121106A4.",
+  "result": "The debug owner cache at 0x121106A4+0x00 is keyed by the literal resource/config name debug_info.",
+  "correction": "A prior broad objdump section dump was visually misread as console_lines; raw RVA-to-file-offset extraction establishes debug_info.",
+  "remaining_uncertainty": "The lookup result returned for debug_info has not been statically equated to the CreateFontA wrapper created at 0x1202FFD0."
+}

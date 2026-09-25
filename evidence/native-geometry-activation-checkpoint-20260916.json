@@ -1,0 +1,33 @@
+{
+  "date": "20260916",
+  "step": "bounded native geometry/activation contract checkpoint",
+  "scope": "Classify the paired live kind-20 vtable trace without launching a new external process or claiming door-specific linkage.",
+  "provenance": {
+    "live_trace": "evidence/native-client-geometry-live-trace-20260916.json",
+    "runtime_frame": "evidence/native-runtime-startup-20260916.json",
+    "static_contract_ranges": "evidence/native-client-geometry-live-trace-20260916.json verification.ranges",
+    "binary": "E:/Games/zlato22/Client.dll",
+    "binary_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+  },
+  "classification": {
+    "PROVEN": [
+      "The captured active native gameplay process repeatedly executed geometry vtable slot +0x0C at 0x120391F0 and activation vtable slot +0x10 at 0x12039244 through vptr 0x12125D08.",
+      "The geometry caller is the indirect call at 0x120C91C2 with return address 0x120C91C5; the activation caller is the indirect call at 0x1202E341 with return address 0x1202E344.",
+      "The geometry argument is a pointer to the four-word tuple beginning at object+0x3F8; the tuple producer and four opposing edge comparisons are recovered in the cited static ranges.",
+      "The paired probe captured 3171 geometry-entry hits and 3014 activation-entry hits with zero context failures, and completed breakpoint cleanup.",
+      "The observed gameplay frame is foreground-validated, but contains no level-name attribution."
+    ],
+    "INFERRED": [
+      "The two methods are likely parts of one map-object interaction/selection subsystem because they execute on the same vptr family and use the same selected-record-derived object state; this is not a proven door contract.",
+      "The activation stack pair may represent two coordinate-like inputs, but their independent types and axis names are not established."
+    ],
+    "OPEN": [
+      "Loaded Client.dll module base and process image identity were not captured before arming, so the runtime address correlation remains address-assumed.",
+      "No user input causality was captured; repeated method hits are not evidence of a door click or activation result.",
+      "The provider-returned selected record has no proven asset/block identity, and no EF_DOOR descriptor pointer was captured in this step.",
+      "The exact semantic names of the four tuple words, the activation wrapper caller, and the downstream resource consumer remain unresolved."
+    ],
+    "CONTRADICTED": []
+  },
+  "decision": "Do not alter game implementation or infer door depth from this trace. The next highest-value step is a fresh approved live probe that captures module enumeration/image identity before arming, then records one bounded interaction with synchronized camera, object fields, and return values."
+}

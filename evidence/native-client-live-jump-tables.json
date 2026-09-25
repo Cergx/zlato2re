@@ -1,0 +1,10 @@
+{
+  "schema":"zlato2re.native-client-live-jump-tables.v1",
+  "process":{"pid":40976,"module":"Client.dll","read_method":"ReadProcessMemory","runtime_status":"live read; process not stopped"},
+  "tables":{
+    "key":{"address":"0x1212555c","index":"wParam-9","default":"0x12035a9a","nondefault":{"0x09":"0x120f23ec","0x12":"0x12035aac","0x16":"0x12035a60","0x24":"0x12035a40","0x2a":"0x12035a37","0x2b":"0x12035a2e","0x2c":"0x12035a1d","0x2d":"0x120359fc","0x2e":"0x120359a8","0x2f":"0x1203592b","0x30":"0x120358d7","0x31":"0x12035865","0x37":"0x1203582a","0x55":"0x1203580f","0x68":"0x120357f4","0x6a":"0x120357d9","0x75":"0x1203580f"}},
+    "char":{"address":"0x1212c700","index":"value-8","default":"0x12089352","nondefault":{"0x10":"0x12089329","0x15":"0x120892f2","0x23":"0x120892d1","0x2b":"0x120892b4","0x2c":"0x1208929a","0x2d":"0x12089273","0x2f":"0x12089247"}}
+  },
+  "note":"Live table values resolve to Client code addresses. Earlier raw-file ambiguity was not used for classification.",
+  "semantic_names":"numeric only; no menu/action renaming"
+}

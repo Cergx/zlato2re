@@ -1,0 +1,12 @@
+{
+  "schema": "zlato2re.native-runtime-input-attempt.v1",
+  "status": "INPUT_OBSERVED_NO_MENU_TRANSITION",
+  "process": {"executable": "GoldenLand.exe", "pid": 15788, "launcher": "runtime/launcher/start-dxwnd.cmd"},
+  "attempts": [
+    {"action":"click", "target":"static main_menu Настройки rect [652,382,227,64]", "point":[765,414], "before":"evidence/native-mainmenu-before-options.png", "after":"evidence/native-mainmenu-after-options.png", "result":"INVALID_TARGET_NOT_VISIBLE_IN_BEFORE_FRAME"},
+    {"action":"key", "vk":27, "name":"Escape", "before":"evidence/native-before-escape-recovery.png", "after":"evidence/native-after-escape-recovery.png", "after_wait":"evidence/native-after-escape-recovery-5s.png", "result":"FRAME_CHANGED; MENU_NOT_VISIBLE"},
+    {"action":"key","vk":27,"name":"Escape","before":"evidence/native-before-escape-recovery-2.png","after":"evidence/native-after-escape-recovery-2.png","result":"FRAME_CHANGED; MENU_STILL_NOT_VISIBLE"}
+  ],
+  "runtime_exercised": [],
+  "caveat": "Static coordinates were not promoted to menu coverage because the target was not visible in the before frame. Escape changed the rendered frame but did not expose a verifiable menu transition."
+}

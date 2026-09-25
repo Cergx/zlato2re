@@ -1,0 +1,31 @@
+{
+  "date": "2026-09-16",
+  "step": "payload producer copy path through 0x00414AFC",
+  "provenance": [
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:24634-24678",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:25311-25372",
+    "evidence/native-parser-stream-producer-414324-to-417fb8-20260916.json"
+  ],
+  "classification": {
+    "PROVEN": [
+      "0x00414324 forwards logical arguments (1, parser+0x11C) to 0x00414AFC while retaining parser+0x110 as its ECX receiver context.",
+      "0x00414AFC reads its first explicit argument from [ESP+0x14], uses it to select the indexed producer tables, and reads its second explicit argument from the caller-relative [ESP+0x20] at the 0x00414B81 callsite after its two local pushes.",
+      "At 0x00414B81, ECX is loaded from [ESP+0x20], which is the second 0x00414324 argument parser+0x11C under the established stack mapping; the routine then calls 0x004127EC at 0x00414B85 with a table-derived source pointer and byte count.",
+      "0x004127EC copies the supplied source bytes into the ECX object base and writes the supplied count to object+0x2008. Therefore the direct copy path writes payload bytes and length into parser+0x11C, not a stack-local temporary.",
+      "The alternate 0x00414AFC path returns zero at 0x00414B44 or 0x00414B5D when its table/range predicates reject the request; successful copy reaches 0x00414B85 and returns one at 0x00414BA2."
+    ],
+    "INFERRED": [
+      "The indexed tables at 0x0046D8C0, 0x004758D0, 0x004758D4, and 0x0046F8C0 provide the source record and its length for producer mode 1.",
+      "0x00414AFC is the payload producer/copy dispatcher, while 0x00414324 is its caller-facing entry wrapper."
+    ],
+    "OPEN": [
+      "Exact byte layout and semantic fields of the table-derived source record.",
+      "Whether every successful 0x00414324 invocation reaches the 0x00414B85 copy path or can complete via another branch."
+    ],
+    "CONTRADICTED": [
+      "The hypothesis that the parser+0x11C producer linkage is only an output-length write without a proven payload copy.",
+      "The hypothesis that 0x00414AFC writes a stack-local temporary instead of the explicit parser+0x11C output object."
+    ]
+  },
+  "decision": "Promote the end-to-end payload linkage: 0x00417FB8 passes parser+0x11C -> 0x00414324 -> 0x00414AFC -> 0x004127EC(ECX=parser+0x11C), which copies source bytes and writes +0x2008."
+}

@@ -1,0 +1,25 @@
+{
+  "scope": "reconcile Server host offsets +0x24 and +0xA4 without conflating provider state",
+  "provenance": {
+    "source": "evidence/native-server-primary-disassembly-1405cbf0-20260916.txt",
+    "lines": "20-48",
+    "module": "Server.dll",
+    "function": "GetServerAPI 0x1405CBF0"
+  },
+  "PROVEN": [
+    "GetServerAPI stores its first argument in global 0x140891BC; subsequent field reads use EDX loaded from [0x140891BC].",
+    "At 0x1405CC8E-0x1405CC91, the value read from EDX+0x24 is copied to global 0x14088DFC.",
+    "At 0x1405CC5C, the value read from EDX+0xA4 is copied to global 0x14088E30.",
+    "Therefore 0x14088DFC and 0x14088E30 have distinct statically proven field offsets (+0x24 versus +0xA4); equality or shared-object identity is not proven.",
+    "The provider vtable/slot contract for 0x14088DFC remains separate from the shared-service contract already established for 0x14088E30."
+  ],
+  "INFERRED": [
+    "Any runtime equality between host[+0x24] and host[+0xA4] would require a runtime snapshot; static code does not establish it."
+  ],
+  "OPEN": [
+    "Semantic type and runtime value of host[+0x24].",
+    "Runtime provider object value and vtable contents for 0x14088DFC."
+  ],
+  "CONTRADICTED": [],
+  "result": "offset_aliasing_not_proven; provider_slot_target_resolved_static"
+}

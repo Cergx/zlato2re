@@ -1,0 +1,41 @@
+{
+  "schema": "zlato2.native-level-postload-door-consumer-classification.v1",
+  "date": "2026-09-15",
+  "binary": "E:/Games/zlato22/GoldenLand.exe",
+  "facts": [
+    "Generic wrapper 0x00428900 calls [ECX+0x04] vtable slot +0x2C and returns the pointer through a stack output slot; null becomes -1.",
+    "Caller 0x00429BD1 passes its input index to 0x00428900, then sends the returned pointer to [object+0x24] vtable slot +0x28 with destination 0x00469EA0 and length 0x104.",
+    "Caller 0x00429C0D uses the same wrapper result with [object+0x44] vtable slot +0x28, destination 0x00469FC0 and length 0x2000.",
+    "Caller 0x00429C55 uses the wrapper result as a field stored at [new_object+0x4CAC] after a separate helper call; this is a generic container/object construction path.",
+    "The three post-load consumers do not inspect the returned 0x630-byte BLK_DOOR record in their bounded caller bodies. They forward the generic lookup result into secondary objects or buffers.",
+    "Because the receiver vtable at [ECX+0x04] is not resolved at these callsites, none of the three consumers can be assigned BLK_DOOR semantics. If the receiver is the 0x00484A00 level object, the returned record is selected by the 0x00427ED4 accessor; that conditional bridge remains the only safe attribution.",
+    "No static path from these generic consumers to Client.dll EF_DOOR registration 0x120C6130 is proven."
+  ],
+  "consumer_sites": [
+    {
+      "address": "0x00429BD1",
+      "wrapper": "0x00428900",
+      "post_lookup": "[object+0x24] vtable +0x28 writes to 0x00469EA0, bounded length 0x104",
+      "classification": "generic indexed resource/container consumer"
+    },
+    {
+      "address": "0x00429C0D",
+      "wrapper": "0x00428900",
+      "post_lookup": "[object+0x44] vtable +0x28 writes to 0x00469FC0, bounded length 0x2000",
+      "classification": "generic indexed resource/container consumer"
+    },
+    {
+      "address": "0x00429C55",
+      "wrapper": "0x00428900",
+      "post_lookup": "stores returned pointer at [new_object+0x4CAC]",
+      "classification": "generic object construction consumer"
+    }
+  ],
+  "verification": [
+    "llvm-objdump -d --start-address=0x004288D0 --stop-address=0x00428980 E:/Games/zlato22/GoldenLand.exe",
+    "llvm-objdump -d --start-address=0x00429B80 --stop-address=0x00429C80 E:/Games/zlato22/GoldenLand.exe",
+    "native-level-accessor-indirect-callsite-census-20260915.json"
+  ],
+  "status": "STATIC_VERIFIED_CONSERVATIVE",
+  "next_pivot": "Record the unresolved Client handoff boundary; runtime descriptor correlation is still required before assigning a concrete BLK_DOOR record to EF_DOOR."
+}

@@ -1,0 +1,48 @@
+
+E:/Games/zlato22/GoldenLand.exe:	file format coff-i386
+
+Disassembly of section .text:
+
+00401000 <.text>:
+  42d5f0: ff ff                        	<unknown>
+  42d5f2: ff ff                        	<unknown>
+  42d5f4: e8 ef 0a 00 00               	calll	0x42e0e8 <.text+0x2d0e8>
+  42d5f9: 8b 0d d4 9c 46 00            	movl	0x469cd4, %ecx
+  42d5ff: 8d 85 98 fe ff ff            	leal	-0x168(%ebp), %eax
+  42d605: 50                           	pushl	%eax
+  42d606: e8 49 4d fd ff               	calll	0x402354 <.text+0x1354>
+  42d60b: e8 f4 64 fe ff               	calll	0x413b04 <.text+0x12b04>
+  42d610: 33 c0                        	xorl	%eax, %eax
+  42d612: 50                           	pushl	%eax
+  42d613: 50                           	pushl	%eax
+  42d614: 6a 01                        	pushl	$0x1
+  42d616: 68 c0 23 01 00               	pushl	$0x123c0                # imm = 0x123C0
+  42d61b: e8 bc 59 fd ff               	calll	0x402fdc <.text+0x1fdc>
+  42d620: 89 45 ec                     	movl	%eax, -0x14(%ebp)
+  42d623: 83 c4 10                     	addl	$0x10, %esp
+  42d626: 89 45 d8                     	movl	%eax, -0x28(%ebp)
+  42d629: 85 c0                        	testl	%eax, %eax
+  42d62b: 74 6f                        	je	0x42d69c <.text+0x2c69c>
+  42d62d: c7 45 fc 27 00 00 00         	movl	$0x27, -0x4(%ebp)
+  42d634: 8b c8                        	movl	%eax, %ecx
+  42d636: e8 25 df fe ff               	calll	0x41b560 <.text+0x1a560>
+  42d63b: 8b 45 ec                     	movl	-0x14(%ebp), %eax
+  42d63e: a3 08 9a 46 00               	movl	%eax, 0x469a08
+  42d643: c7 45 fc ff ff ff ff         	movl	$0xffffffff, -0x4(%ebp) # imm = 0xFFFFFFFF
+  42d64a: 33 c0                        	xorl	%eax, %eax
+  42d64c: 50                           	pushl	%eax
+  42d64d: 50                           	pushl	%eax
+  42d64e: 6a 01                        	pushl	$0x1
+  42d650: 68 d4 65 19 00               	pushl	$0x1965d4               # imm = 0x1965D4
+  42d655: e8 82 59 fd ff               	calll	0x402fdc <.text+0x1fdc>
+  42d65a: 89 45 ec                     	movl	%eax, -0x14(%ebp)
+  42d65d: 83 c4 10                     	addl	$0x10, %esp
+  42d660: 89 45 dc                     	movl	%eax, -0x24(%ebp)
+  42d663: 85 c0                        	testl	%eax, %eax
+  42d665: 74 2e                        	je	0x42d695 <.text+0x2c695>
+  42d667: c7 45 fc 28 00 00 00         	movl	$0x28, -0x4(%ebp)
+  42d66e: 8b c8                        	movl	%eax, %ecx
+  42d670: e8 63 3c fe ff               	calll	0x4112d8 <.text+0x102d8>
+  42d675: 8b 45 ec                     	movl	-0x14(%ebp), %eax
+  42d678: a3 48 4a 45 00               	movl	%eax, 0x454a48
+  42d67d: c7 45 fc ff ff ff ff         	movl	$0xffffffff, -0x4(%ebp) # imm = 0xFFFFFFFF

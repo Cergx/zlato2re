@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded immediate ABI recovery for provider vtable slot +0x48",
+  "provenance":["evidence/native-parser-state2-producer-416eb0-20260916.txt:208-239","evidence/native-parser-state2-producer-contract-20260916.json"],
+  "classification":{
+    "PROVEN":["At 0x004171D2, ESI is set to entry+0x208 from the current entry pointer in EDX.","At 0x004171DF..0x004171F6, the code pushes ESI first and then pushes the computed signed entry index in EDX.","At 0x004171E7..0x004171EC, ECX is loaded from provider object [0x0046D830] and its vtable is loaded into EAX; 0x004171F7 calls vtable slot +0x48.","Under right-to-left stack ABI, provider slot +0x48 receives arg1=computed entry index and arg2=&entry+0x208; ECX is the Server-provider object.","The return value is tested for zero/nonzero at 0x004171FA and controls the success/error branch before entry+0x2614 initialization and state=2."],
+    "INFERRED":["Slot +0x48 operates on the entry+0x208 subobject or its associated buffer, not directly on the entry base pointer at this callsite."],
+    "OPEN":["Concrete target and callee-cleanup size of provider slot +0x48.","Whether the provider method writes entry fields indirectly through the +0x208 subobject.","Semantic meaning of the computed index and return status."],
+    "CONTRADICTED":["The hypothesis that this call passes the entry base directly to provider slot +0x48; the second argument is entry+0x208."]
+  },
+  "decision":"Promote the slot +0x48 callsite ABI and destination boundary; do not assign provider method semantics without its concrete target.",
+  "next_preferred_step":"Resolve the provider vptr/slot +0x48 target or inspect the +0x208 subobject's write contract."
+}

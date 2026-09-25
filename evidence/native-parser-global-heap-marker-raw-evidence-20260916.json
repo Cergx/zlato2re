@@ -1,0 +1,29 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded raw PE .rdata extraction around 0x00443468",
+  "provenance":[
+    "evidence/native-parser-global-heap-marker-address-reconciliation-20260916.json",
+    "evidence/native-parser-global-heap-marker-raw-pe-20260916.json",
+    "evidence/native-parser-allocator-selector-imports-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "In the original GoldenLand.exe identified by SHA-256 7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff, VA 0x00443468 maps to .rdata file offset 0x43468.",
+      "The exact bytes beginning at file offset 0x43468 decode as the NUL-terminated ASCII string __GLOBAL_HEAP_SELECTED.",
+      "The earlier raw window starts 32 bytes before the target offset; its leading pointer-table bytes are pre-context, not bytes at VA 0x00443468.",
+      "The immediately following .rdata string is __MSVCRT_HEAP_SELECT; the global marker itself contains no comma/semicolon mode grammar."
+    ],
+    "INFERRED":[
+      "The selector's comma and decimal token grammar must come from the value returned by GetEnvironmentVariableA for __MSVCRT_HEAP_SELECTED, not from __GLOBAL_HEAP_SELECTED.",
+      "The literal pair names a comparison target and its environment-variable key, respectively."
+    ],
+    "OPEN":[
+      "The actual runtime value of __MSVCRT_HEAP_SELECTED in the native launch environment.",
+      "Whether the environment value is set by a launcher, process environment, or another initialization path before selector execution."
+    ],
+    "CONTRADICTED":[
+      "The prior offset interpretation that treated the 32-byte pre-context pointer table as bytes beginning at VA 0x00443468."
+    ]
+  },
+  "decision":"Reconcile the raw window: retain 0x00443468 as the proven literal address and explicitly separate pre-context bytes from target bytes."
+}

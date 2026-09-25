@@ -1,0 +1,41 @@
+
+E:/Games/zlato22/GoldenLand.exe:	file format coff-i386
+
+Disassembly of section .text:
+
+00401000 <.text>:
+  4139d0: 5b                           	popl	%ebx
+  4139d1: ff ff                        	<unknown>
+  4139d3: ff 8b 15 9c 9b 46            	decl	0x469b9c15(%ebx)
+  4139d9: 00 8d 4c 24 20 ff            	addb	%cl, -0xdfdbb4(%ebp)
+  4139df: b2 8c                        	movb	$-0x74, %dl
+  4139e1: 00 00                        	addb	%al, (%eax)
+  4139e3: 00 e8                        	addb	%ch, %al
+  4139e5: 6b ee ff                     	imull	$-0x1, %esi, %ebp
+  4139e8: ff e9                        	<unknown>
+  4139ea: 41                           	incl	%ecx
+  4139eb: ff ff                        	<unknown>
+  4139ed: ff 8d 4c 24 20 ff            	decl	-0xdfdbb4(%ebp)
+  4139f3: 73 2c                        	jae	0x413a21 <.text+0x12a21>
+  4139f5: e8 72 ee ff ff               	calll	0x41286c <.text+0x1186c>
+  4139fa: 83 43 40 ff                  	addl	$-0x1, 0x40(%ebx)
+  4139fe: e9 bd fd ff ff               	jmp	0x4137c0 <.text+0x127c0>
+  413a03: 90                           	nop
+  413a04: 57                           	pushl	%edi
+  413a05: 56                           	pushl	%esi
+  413a06: 55                           	pushl	%ebp
+  413a07: 53                           	pushl	%ebx
+  413a08: 83 ec 0c                     	subl	$0xc, %esp
+  413a0b: 8b e9                        	movl	%ecx, %ebp
+  413a0d: 8b 4c 24 20                  	movl	0x20(%esp), %ecx
+  413a11: c7 81 0c 20 00 00 00 00 00 00	movl	$0x0, 0x200c(%ecx)
+  413a1b: e8 d8 f4 ff ff               	calll	0x412ef8 <.text+0x11ef8>
+  413a20: 8b f0                        	movl	%eax, %esi
+  413a22: 8b 4c 24 20                  	movl	0x20(%esp), %ecx
+  413a26: e8 cd f4 ff ff               	calll	0x412ef8 <.text+0x11ef8>
+  413a2b: 8b f8                        	movl	%eax, %edi
+  413a2d: 8b df                        	movl	%edi, %ebx
+  413a2f: 81 e3 00 00 00 80            	andl	$0x80000000, %ebx       # imm = 0x80000000
+  413a35: 89 54 24 08                  	movl	%edx, 0x8(%esp)
+  413a39: 0f 85 b2 00 00 00            	jne	0x413af1 <.text+0x12af1>
+  413a3f: 8b 55 04                     	movl	0x4(%ebp), %edx

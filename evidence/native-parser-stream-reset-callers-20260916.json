@@ -1,0 +1,42 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded caller census for 0x004365F1",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:1238-1262",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:1565-1585",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:66354-66366",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:1224-1227, 1495-1501, 66346-66352",
+    "evidence/native-lvl-binary-blocks.json:1387-1395, 653-654"
+  ],
+  "classification":{
+    "PROVEN":[
+      "The inspected disassembly contains two direct callers of 0x004365F1: 0x00401C5E and 0x00401FD1.",
+      "Both callers enter the helper only on the receiver +0x518 == 0 branch.",
+      "Caller 0x00401C5E passes arg1=[receiver+0] and arg2=receiver+0x520, then copies receiver+0x04 to receiver+0x08 and returns zero.",
+      "Caller 0x00401FD1 passes arg1=[receiver+0] and arg2=receiver+0x520, then writes receiver+0x04=1 and returns zero.",
+      "The alternative +0x518 != 0 branches do not call 0x004365F1: they copy the stream subobject cursor-related word at [receiver]+0x08 into [receiver] or [receiver]+0x1C.",
+      "At 0x00401C15, 0x004365D9 forwards the stream, both DWORDs at receiver+0x520/+0x524, and origin=0 to 0x00439A2B.",
+      "A neighboring path at 0x00401EE9 calls logical stream-position query 0x00436644, applies CLTD, and stores EDX:EAX at receiver+0x520/+0x524, proving storage compatible with a 64-bit position snapshot.",
+      "Both 0x004365F1 callers ignore its EAX return; neither branches on or forwards that value.",
+      "The pair participates in a save/restore-style round trip; exact numeric semantics remain open."
+    ],
+    "INFERRED":[
+      "0x004365F1 is a shared initialization/reset path for a receiver state machine, while +0x518 selects an already-initialized versus derive-on-demand path.",
+      "The post-call writes to receiver+0x08 or receiver+0x04 are caller-specific state commits, not outputs of 0x004365F1.",
+      "The pair is likely a logical stream-position snapshot, not an availability or mask descriptor."
+    ],
+    "OPEN":[
+      "Exact semantics of 0x00439ABB's EAX/EDX pair.",
+      "Exact semantics and argument meanings of 0x00439A2B.",
+      "Meaning of receiver+0x04, +0x08, +0x518, and +0x520/+0x524 as a unified state model.",
+      "Whether the pair is byte position, logical position, or another stream coordinate.",
+      "Whether the two callers belong to the same concrete object class or sibling layouts."
+    ],
+    "CONTRADICTED":[
+      "The hypothesis that 0x004365F1 is a single-use constructor path; it has at least two direct callers with distinct post-call state commits.",
+      "The hypothesis that +0x520 alone is the complete reset result; callers additionally commit receiver+0x04 or +0x08."
+    ]
+  },
+  "decision":"Promote the two-caller pattern: +0x518 is a mode gate, and 0x004365F1 is the common derive-on-demand helper rather than a standalone constructor.",
+  "next_preferred_step":"Recover the enclosing function boundaries and entry receivers for 0x00401C38 and 0x00401F8D to determine whether the state machine is one class or sibling layouts; do not assign stream semantics to 0x00439ABB without its body."
+}

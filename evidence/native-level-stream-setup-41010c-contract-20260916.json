@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded level stream consumer context inspection",
+  "provenance":["evidence/native-level-stream-setup-41010c-20260916.txt","evidence/native-inline-stream-fields-2120-census-20260916.json","evidence/native-helper-412e90-level-stream-contract-20260916.json"],
+  "classification":{
+    "PROVEN":["Routine 0x004100EC receives the level object in ECX and copies it to EBX at 0x004100F5.","It reads cursor object+0x2128 at 0x0041010C and compares it with limit object+0x2124 at 0x00410112 before continuing parser work.","The consumer therefore uses the same inline stream fields established by object+0x11C plus +0x200C/+0x2008; no pointer load from [object+0x11C] occurs."],
+    "INFERRED":["0x004100EC is an earlier/lower-level consumer stage for the inline stream and confirms the level object itself is the receiver base."],
+    "OPEN":["Where object+0x2120/+0x2124/+0x2128 are initialized for this specific ECX object before 0x004100EC.","Whether 0x004100EC is the same execution path as 0x004103E4."],
+    "CONTRADICTED":["The hypothesis that stream state is held behind a pointer field at object+0x11C."]
+  },
+  "decision":"Promote object+0x2124/+0x2128 access in 0x004100EC to a second concrete level-stream consumer; prioritize its caller/initializer chain to locate the exact object setup.",
+  "next_preferred_step":"Trace the entry/caller chain of 0x004100EC and identify the constructor/reset that establishes its EBX object's +0x2120/+0x2124/+0x2128 fields."
+}

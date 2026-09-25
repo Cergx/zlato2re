@@ -1,0 +1,19 @@
+{
+  "date": "20260915",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "facts": [
+    "Client factory 0x120C1EF8 dispatches on kind argument: kinds 0x02, 0x04, 0x08, 0x10, and 0x20 each allocate a distinct object size and call a distinct initializer. Kind 0x20 allocates 0x3EC bytes and calls initializer 0x12039410.",
+    "Initializer 0x12039410 installs object vtable 0x12125D08 during base initialization, clears the descriptor-like region at object+0x04 through object+0x3C, initializes the first four dwords there to -1, and initializes secondary state at object+0x148 and object+0x18C.",
+    "EF_DOOR parser/initializer 0x12038D94 first copies 15 descriptor dwords from the incoming descriptor using 0x120C20CC, so descriptor offsets 0x00..0x38 are preserved into the object.",
+    "The same parser passes descriptor field +0x2C to the external/global API object at 0x12110F3C through vtable slot +0x08. A null result falls back to string storage at 0x12122710, then the bounded string is copied into object+0x1AC.",
+    "It then passes descriptor field +0x30 through the same API vtable slot +0x08; the bounded result is copied into object+0x2B4. This proves both fields participate in string/resource resolution, but does not by itself prove their serialized semantic names.",
+    "The parser next passes object/descriptor field +0x08 through API vtable slot +0x2C, then uses the returned object through slot +0x0C and slot +0x1C. This is a separate resource/object lookup path from the +0x2C and +0x30 string resolution.",
+    "The runtime classification rule remains guarded: descriptor[0x10] & 0x3E == 0x20 is required before attributing a 0x120C6130 dispatcher hit to EF_DOOR."
+  ],
+  "verification": {
+    "factory": "llvm-objdump 0x120C1EF8..0x120C20C9",
+    "parser": "llvm-objdump 0x12038D94..0x12038F7A",
+    "status": "static verified"
+  },
+  "next_pivot": "Capture one classified EF_DOOR dispatcher hit at runtime, then correlate its descriptor[0x00..0x38] and door index with the native BLK_DOOR record."
+}

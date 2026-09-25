@@ -1,0 +1,14 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "routine": "0x1202F17C",
+  "disassembly_boundary": "The loop begins at 0x1202F1E0 and terminates at 0x1202F248. EAX is the candidate slot, initialized to zero and incremented until four slots are checked.",
+  "selection": {
+    "unfiltered_mode": "When the fourth argument at stack +0x4C is zero, the routine accepts the first candidate whose MHDR field is not -1. Candidate access is [Client+0x8344][x] + 0x28*y + 0x10 + 4*slot.",
+    "filtered_mode": "When stack +0x4C is nonzero, the routine first requires a nonzero per-slot uint32 value loaded from Client+0x838C + 4*slot (the instruction computes EDX=2*slot and the memory operand applies a second scale of 2), then requires the candidate index to differ from -1, then compares it against a slot/mode-specific expected value in the Client+0x839C table. A mismatch advances to the next slot. The stronger candidate>=0 interpretation comes only from corpus evidence, not from this instruction sequence.",
+    "expected_value_address": "The comparison at 0x1202F21E uses base Client+0x839C plus 0x3C*slot plus 4*the stack +0x48 selector. The instruction sequence computes 0x3C*slot as 64*slot minus 4*slot before adding the selector-scaled offset.",
+    "failure": "After slots 0..3 fail, the routine returns without calling the native MDSC accessor."
+  },
+  "boundary": "The four MHDR fields are not selected by an unconditional fixed slot. Selection is first-valid in unfiltered mode and first-valid-after-enabled-and-expected-index filtering in filtered mode. The exact meanings of Client+0x838C entries, Client+0x839C values, and the +0x48 selector remain unresolved.",
+  "verification": "Disassembled with llvm-objdump over Client.dll VA 0x1202F150..0x1202F460 on 2026-09-14."
+}

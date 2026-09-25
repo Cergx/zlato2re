@@ -1,0 +1,45 @@
+{
+  "date":"2026-09-16",
+  "step":"pre-comma selector grammar census, scoped to allocator selector",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73090-73218",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67874-67934",
+    "evidence/native-parser-global-heap-marker-raw-evidence-20260916.json",
+    "evidence/native-parser-selector-fastpath-contract-20260916.json"
+  ],
+  "census":{
+    "method":"full-file literal/address scan of 83335 disassembly lines",
+    "results":{
+      "0x443468_references":1,
+      "0x443480_references":1,
+      "0x4375D0_references":4,
+      "direct_callsites":["0x00403D6B","0x00403E53","0x0043AE52"],
+      "selector_direct_0x4375D0_callsite":"0x0043AE52"
+    },
+    "scope_note":"0x00403D6B and 0x00403E53 are unrelated pointer/length search callers; their contracts are not used to infer allocator-selector grammar."
+  },
+  "classification":{
+    "PROVEN":[
+      "The only selector use of 0x443480 is GetEnvironmentVariableA(__MSVCRT_HEAP_SELECTED, buffer -0x122C, 0x1090).",
+      "The only selector use of 0x443468 is the bounded comparison target passed to 0x436280; its bytes are the literal __GLOBAL_HEAP_SELECTED.",
+      "The exact-marker branch compares the first 22 environment bytes with __GLOBAL_HEAP_SELECTED and bypasses module-path retrieval/search when equal.",
+      "The non-marker branch obtains and uppercases the executable module path, then searches for that path as a substring of the environment value through 0x4375D0.",
+      "Both branches converge on first-comma search through 0x437360, followed by NUL/semicolon-bounded numeric token parsing."
+    ],
+    "INFERRED":[
+      "The exact-marker branch is likely a distinguished selector record, but the bytes between the 22-byte marker and first comma are not identified by this callsite.",
+      "For the non-marker branch, text before the module-path match is unconstrained by this selector code except for case normalization and substring matching."
+    ],
+    "OPEN":[
+      "Runtime value of __MSVCRT_HEAP_SELECTED and which branch is used.",
+      "Meaning of bytes between the marker and first comma, and optional text after the first semicolon."
+    ],
+    "CONTRADICTED":[
+      "The hypothesis that __GLOBAL_HEAP_SELECTED itself contains comma/semicolon mode grammar.",
+      "The hypothesis that the selector has a separate fixed grammar parser before marker/module-path matching.",
+      "The overgeneralization that pre-comma text is unconstrained even on the exact-marker branch.",
+      "The overgeneralization that all 0x4375D0 callsites share the allocator-selector contract."
+    ]
+  },
+  "decision":"The selector's pre-comma behavior is split into two proven forms: an exact 22-byte marker fast path and a non-marker module-path substring path. The callsite does not establish marker-immediately-followed-by-comma grammar; both paths converge at first-comma search."
+}

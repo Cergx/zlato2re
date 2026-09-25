@@ -1,0 +1,16 @@
+{
+  "identity": {
+    "pid": 9336,
+    "hwnd": "0x0807CE",
+    "foreground_verified": true
+  },
+  "guard": "Client.dll 0x120840A1 if EAX != 0",
+  "procedure": [
+    "Escape key-down",
+    "continue 5s for DirectInput poll/update",
+    "Escape key-up"
+  ],
+  "result": "guarded breakpoint did not hit while game_menu overlay was open",
+  "conclusion": "pause overlay does not route Escape through this gameplay consumer; earlier gameplay\u2192pause Escape path is one-way at this consumer",
+  "limits": "overlay close handler remains unidentified"
+}

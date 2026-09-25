@@ -1,0 +1,22 @@
+{
+  "date":"2026-09-15",
+  "binary":"E:/Games/zlato22/Client.dll",
+  "fresh_runtime_validation":{"pid":25152,"process":"GoldenLand.exe","client_image_base":"0x12000000","mz_header_at_base":true},
+  "addresses":{
+    "0x12110F18":{"raw_file_bytes":"72 6f 75 6e 64 00 00 00","runtime_observations":[{"pid":25876,"role":"goldenland-memory capture service; executable path not independently queried","dword":"0x036B5B80","target_prefix":"38 20 13 12 c0 33 12 12 00 01 00 00 08 00 00 00 58 e1 4d 03"},{"pid":25152,"role":"fresh tasklist-confirmed native GoldenLand.exe","dword":"0x03E85B80","target_prefix":"38 20 13 12 c0 33 12 12 00 01 00 00 08 00 00 00 58 e1 ca 03"}]},
+    "0x12110F1C":{"raw_file_bytes":"64 00 00 00 65 6e 67 69","runtime_observations":[{"pid":25876,"role":"goldenland-memory capture service; executable path not independently queried","dword":"0x036B9BF8","target_prefix":"00 00 00 10 01 00 00 10 02 00 00 10 03 00 00 10 04 00 00 10"},{"pid":25152,"role":"fresh tasklist-confirmed native GoldenLand.exe","dword":"0x03E89BF8","target_prefix":"00 00 00 10 01 00 00 10 02 00 00 10 03 00 00 10 04 00 00 10"}]}
+  },
+  "facts":[
+    "The image is loaded with runtime-initialized data at both addresses; the raw file bytes are adjacent string-pool bytes and are not the live values used by the code.",
+    "The memory-service capture at PID 25876 and the fresh tasklist-confirmed GoldenLand.exe at PID 25152 show the same object/table layout at relocated heap addresses; PID 25876 is not classified as an independently verified native executable.",
+    "Runtime 0x12110F1C points to an indexed table whose first entries are 0x10000000, 0x10000001, 0x10000002, ... .",
+    "Runtime 0x12110F18 points to the live object family initialized by 0x120C06EC.",
+    "The instruction operands in 0x120C141C are runtime global loads, not literal pointers encoded in the raw image."
+  ],
+  "disassembly_contract":{
+    "0x120C141C":"loads [0x12110F1C] as ECX for 0x120C1EEC, then loads [0x12110F18] as ECX for 0x120C1370",
+    "0x120C1EEC":"returns dword at [ECX + supplied_index*4]",
+    "0x120C1370":"passes the resolved value and [0x12106B08+0x8C] into the DARE playback/update call at 0x120BF928"
+  },
+  "remaining_unknown":"The exact semantic names of the indexed entries and the six game-menu producer assignments still require runtime event capture or constructor-level tracing."
+}

@@ -1,0 +1,11 @@
+{
+  "schema":"zlato2.native-client-mode53-class-correction.v2",
+  "vtable":"0x12126D60",
+  "slot":"+0x40",
+  "slot_target":"0x12045970",
+  "constructor_provenance":"Initializer 0x1204660C installs vtable 0x12126D60 and sets object +0xC0 = 6; this is the statically identified type-6 GUI/resource object, not the proven type-7 vtable 0x12126AE0.",
+  "mode53_semantics":"0x12045970 gates its own receiver +0xA8 against 0x53 and can call 0x12021580, but this is a type-6 mode-53 path. It must not be used as evidence for type-7 dispatch or type-7 receiver provenance.",
+  "type7_comparison":"Type-7 vtable 0x12126AE0 slot +0x40 targets 0x120451CC; the earlier live type-7 capture observed +0xA8 = 0x54 there.",
+  "runtime_capture":"Focused run PID 26752 armed both families but hit neither 0x120451CC nor 0x12045970/0x120459C5/0x12021580. No runtime mode-53 claim is made.",
+  "next_probe":"Trace the type-6 producer/consumer separately; keep it out of type-7 provenance evidence."
+}

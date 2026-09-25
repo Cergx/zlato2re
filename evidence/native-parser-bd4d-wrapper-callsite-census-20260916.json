@@ -1,0 +1,28 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded exhaustive raw-file census of 0x004374F0 callers",
+  "method":"Python full-file scan: splitlines(); select lines containing both case-insensitive 'calll' and '4374f0'; count and extract the callsite address token before the first colon. Reproduction command: python -c \"from pathlib import Path; ls=Path('evidence/native-parser-dispatcher-full-disassembly-20260916.txt').read_text(encoding='utf-8').splitlines(); print([x.split(':',1)[0].strip() for x in ls if 'calll' in x.lower() and '4374f0' in x.lower()])\"",
+  "provenance":["evidence/native-parser-dispatcher-full-disassembly-20260916.txt:full-file scan"],
+  "classification":{
+    "PROVEN":[
+      "The full raw disassembly contains exactly 26 call instructions targeting 0x004374F0 outside the wrapper body.",
+      "The 26 callsite addresses are: 0x004062C4, 0x004066C4, 0x00406A55, 0x0040D140, 0x0043002A, 0x00436AC0, 0x0043797B, 0x0043833F, 0x00439C92, 0x00439DD1, 0x00439E61, 0x0043A0E6, 0x0043C835, 0x0043C86A, 0x0043C90A, 0x0043CB9D, 0x0043CC04, 0x0043D7D5, 0x0043D8DD, 0x0043E54B, 0x0043F9C0, 0x0043FD20, 0x0043FD3B, 0x0043FDEF, 0x0043FEB5, and 0x0043FF74.",
+      "Immediate post-call behavior is observable for every callsite in the extracted contexts: direct return/propagation at 0x0040D140 and 0x0043002A; test-only or failure branching at 0x00436AC0, 0x00439E61, 0x0043D8DD, and 0x0043FF74; pointer save/compare/store patterns at the remaining listed sites.",
+      "Only 0x004062C4 is decoded in the companion outer-buffer artifact; its returned value is consumed through repeated 16-bit loads/stores. The other 25 callsites are census-confirmed but not semantically decoded in this slice."
+    ],
+    "INFERRED":[
+      "The wrapper has many allocation-like consumers across initialization and resource paths, so the 0x004062C4 word-buffer layout must not be generalized to all callers.",
+      "Callsites with immediate compare/store operations likely use pointer-or-null semantics, but those local targets require individual decoding before assigning object types."
+    ],
+    "OPEN":[
+      "Which of the 25 remaining callsites dereference the returned pointer.",
+      "Whether any remaining caller expects a non-pointer scalar result despite pointer-like comparisons.",
+      "Whether different callers pass distinct size domains into the same wrapper."
+    ],
+    "CONTRADICTED":[
+      "The assumption that 0x004062C4 is the only raw caller of 0x004374F0.",
+      "The assumption that the word-buffer structure proven at 0x004062C4 applies to every wrapper caller."
+    ]
+  },
+  "decision":"Use the exhaustive 26-call census as the caller boundary. Keep the proven word-buffer contract local to 0x004062C4 and prioritize remaining callsites by immediate pointer dereference/store evidence."
+}

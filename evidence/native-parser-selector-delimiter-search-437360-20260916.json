@@ -1,0 +1,31 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded selector delimiter search recovery",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67616-67701",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73187-73218",
+    "evidence/native-parser-module-path-helper-4375d0-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x00437360 receives a string pointer and a byte delimiter, then enters the optimized search body at 0x00437366.",
+      "The implementation handles unaligned prefixes, aligned four-byte scanning, NUL detection, and returns the address of the first matching delimiter; no match returns zero.",
+      "At selector callsite 0x0043AE5D..0x0043AE60 the delimiter byte is 0x2C (comma), not semicolon.",
+      "The search begins at the pointer returned by 0x004375D0 and returns the matching comma address or zero.",
+      "If no comma is found, selector fallback is taken; if found, selector increments past the comma and scans until NUL or semicolon before decimal parsing.",
+      "Only the first comma is searched by 0x00437360; later commas are not separately located before the decimal parser call."
+    ],
+    "INFERRED":[
+      "The substring match identifies a comma-separated suffix in the environment value; the first token after that comma is the numeric allocator mode candidate.",
+      "The selector format is therefore likely module-path-match, comma, decimal-mode, optionally followed by semicolon-delimited data."
+    ],
+    "OPEN":[
+      "Exact grammar before the module-path match and meaning of text after the first semicolon."
+    ],
+    "CONTRADICTED":[
+      "The previous description of this branch as directly scanning for semicolon without an intermediate comma delimiter.",
+      "The hypothesis that 0x00437360 is a generic substring matcher returning a boolean rather than a pointer."
+    ]
+  },
+  "decision":"0x00437360 is now closed as an optimized first-delimiter pointer search. In the allocator selector it finds the first comma after the 0x4375D0 match; the following NUL/semicolon-bounded substring is then parsed as the decimal mode token."
+}

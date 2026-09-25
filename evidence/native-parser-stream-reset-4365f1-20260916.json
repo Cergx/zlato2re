@@ -1,0 +1,30 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded ABI recovery for stream reset helper 0x004365F1",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:1243-1254",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:66354-66366"
+  ],
+  "classification":{
+    "PROVEN":[
+      "At 0x00401C55-0x00401C5E, the caller passes arg1=[receiver+0] and arg2=receiver+0x520 to 0x004365F1.",
+      "0x004365F1 forwards arg1 to 0x00439ABB, then stores returned EAX/EDX as a two-DWORD result at arg2+0 and arg2+4.",
+      "0x004365F1 tests (arg2+0) & (arg2+4): it returns -1 when the intersection equals all ones and returns zero otherwise; no receiver+0 field is directly rewritten by this helper.",
+      "The helper therefore materializes a two-DWORD stream descriptor at receiver+0x520 from the subobject pointer [receiver]."
+    ],
+    "INFERRED":[
+      "receiver+0x520 is a derived stream-range/availability descriptor used by the parser mode flag at receiver+0x518."
+    ],
+    "OPEN":[
+      "Exact return pair semantics of 0x00439ABB.",
+      "Concrete type and initializer of the subobject at [receiver+0].",
+      "Whether receiver+0x520 represents range, mask, or source availability.",
+      "Producer of entry+0x2634."
+    ],
+    "CONTRADICTED":[
+      "The hypothesis that 0x004365F1 initializes the cursor subobject itself; it writes the separate destination receiver+0x520."
+    ]
+  },
+  "decision":"Promote 0x004365F1 as a derived stream-descriptor materializer from [receiver+0] into receiver+0x520; keep cursor-subobject initialization and return-pair semantics open.",
+  "next_preferred_step":"Resolve 0x00439ABB's returned pair semantics from its bounded body."
+}

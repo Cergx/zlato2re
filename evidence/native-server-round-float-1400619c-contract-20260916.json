@@ -1,0 +1,43 @@
+{
+  "artifact": "native-server-round-float-1400619c-contract",
+  "date": "2026-09-16",
+  "binary": "E:\\Games\\zlato2\\Server.dll",
+  "binary_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+  "source": "evidence/native-server-full-disassembly-20260916.txt",
+  "source_sha256": "407dcf3bbb495d0df70c22fdfe4303e26f4c6f84b2cbb681166d71f1515e4669",
+  "validator": "evidence/native-server-round-float-1400619c-contract-20260916-validator.py",
+  "validator_sha256": "7c335bc3497d9879e908ff4b0cc8c10537561d30de870f25e97b87df6273cef2",
+  "scope": "callee 0x1400619C used by 0x1400C304 at 0x1400C37F",
+  "constants": {
+    "0x1408D7A0": 0.5,
+    "0x1408D7A4": -0.5,
+    "0x1408D7A8": 0.0
+  },
+  "contract": {
+    "entry": "0x1400619C",
+    "argument": "one float stack argument at +0x1C after the prologue stack allocation",
+    "positive_path": "if input > 0.0, adds +0.5",
+    "nonpositive_path": "otherwise, adds -0.5",
+    "conversion": "temporarily sets x87 control-word rounding bits to 0xC00 (truncate toward zero), converts with FISTP, restores original control word",
+    "return": "signed integer result in EAX"
+  },
+  "PROVEN": [
+    "0x1400619C reads its float argument from stack offset +0x1C after subl $0x18,%esp.",
+    "The comparison constant at 0x1408D7A8 is IEEE-754 +0.0.",
+    "The positive branch adds IEEE-754 +0.5 from 0x1408D7A0.",
+    "The other branch adds IEEE-754 -0.5 from 0x1408D7A4.",
+    "The function sets x87 rounding-control bits 0xC00, executes FISTP, restores the saved control word, and returns the integer in EAX.",
+    "0x1400C304 calls 0x1400619C after preparing its computed float payload."
+  ],
+  "INFERRED": [
+    "For ordinary finite inputs, 0x1400619C implements nearest-integer rounding with half values moving away from zero."
+  ],
+  "OPEN": [
+    "Behavior for NaN, infinities, and values outside signed integer conversion range.",
+    "Whether all callers rely on the same rounding semantics or use the result as a bounded metric input."
+  ],
+  "CONTRADICTED": [
+    "The earlier description of 0x1400619C as the source of the [1,999] clamp is contradicted: the [1,999] clamp is in caller 0x1400C304; 0x1400619C only rounds a float to an integer."
+  ],
+  "result": "1400619c_float_rounding_contract_resolved"
+}

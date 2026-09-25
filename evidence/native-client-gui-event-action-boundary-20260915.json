@@ -1,0 +1,17 @@
+{
+  "date":"2026-09-15",
+  "binary":"E:/Games/zlato22/Client.dll",
+  "processor":"0x1203E6E4",
+  "caller":"0x1203F8A1",
+  "helper_0x1203E50C_callers":["0x1204D632","0x1204DBC1","0x1206085B","0x12071338","0x12080E81","0x12084139","0x12084E4A","0x12085D4D","0x12086618","0x120871E3","0x12087986","0x12089629","0x1208A317","0x1208C787","0x12091157","0x12099315","0x1209AB31","0x1209CB5C","0x120BA733"],
+  "facts":[
+    "0x1203F8A1 invokes 0x1203E6E4 after GUI object initialization and child-list setup.",
+    "The processor walks an event/object linked chain. Each packet/object node is read from the current pointer; event code is at packet+0x04 and the lookup key passed to 0x1203FBD4 is packet+0x00.",
+    "For event code 0x47, 0x1203FBD4 resolves a GUI object; the processor requires resolved object+0xC0 == 6, then passes object+0xC4 to 0x120A2390. The returned value is compared with 0x42 and routes to host/service event 0x42 or 0x53 through 0x120C141C.",
+    "For event code 0x3F, resolved object+0xC0 must equal 2; object+0x40 is copied into a result slot and a boolean result is set.",
+    "For event code 0x27, resolved object+0xC0 must not equal 2; object+0x40 is copied, and type 1 additionally calls 0x12049124 before setting a boolean result.",
+    "After the first chain, packet codes 0x48/0x49 are also resolved through 0x1203FBD4; resolved object+0xC0 == 6 causes object+0xC4 to be passed to 0x120A2390, whose nonnegative result is sent to 0x120C141C.",
+    "0x1203FBD4 first searches GUI object list rooted at processor+0xBC, then falls back to processor+0xC4; it returns the resolved object pointer or null."
+  ],
+  "conclusion":"This is the first static boundary connecting GUI event packets to an object identifier field: packet+0x00 -> object lookup, object+0xC0 type, object+0xC4 identifier/action key, then 0x120A2390 host/resource lookup and 0x120C141C event dispatch. The game-menu script OBJECT_ID values are not yet proven equal to object+0xC4, but this is the correct consumer chain to test at runtime."
+}

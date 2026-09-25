@@ -1,0 +1,33 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded mode-2 producer-to-cleanup relation",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:72042-72098",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67747-67763",
+    "evidence/native-parser-allocator-mode2-byte-code-decode-43a3a4-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "Mode-2 allocation branch 0x0043A216-0x0043A274 rounds the requested size to 16 bytes, computes aligned_size >> 4, and passes that block count to 0x0043C079, which writes the backing slot byte.",
+      "If 0x0043C079 fails, the same branch calls 0x0043BD4D; after the subsequent call to 0x00438750 (whose return is not tested here), it calls 0x0043BD08 with the node, original pointer, and saved backing-slot pointer, following the successful 0x0043BD4D check.",
+      "The independent mode-2 cleanup caller 0x00437456 calls 0x0043BCB1, then passes its returned backing-slot pointer to 0x0043BD08 together with the original pointer and node.",
+      "0x0043BD08 reads the returned slot as an unsigned raw byte, adds that value to the page record first field, clears the slot, and restores record+4 to 0xF1.",
+      "The mode-2 allocation consumer 0x0043A376 decodes a successful locator slot as byte_code << 4, establishing the 16-byte-block interpretation for the allocation slot encoding."
+    ],
+    "INFERRED":[
+      "If the slot is not changed between allocation and cleanup, the raw byte consumed by 0x0043BD08 is the previously written compact block-count code.",
+      "The cleanup operation likely returns the compact extent to the page aggregate, but the exact first-field unit remains unresolved because BD08 adds raw code.",
+      "The producer and cleanup paths operate on the same slot-addressing scheme selected by 0x0043BCB1."
+    ],
+    "OPEN":[
+      "Dynamic/lifetime proof that the cleanup slot still contains the producer's byte-code at BD08 entry.",
+      "Exact first-field quantity invariant under raw byte-code accumulation.",
+      "Whether 0x0043BD4D failure path and 0x00437456 cleanup represent identical lifecycle events."
+    ],
+    "CONTRADICTED":[
+      "The claim that static call-argument flow alone proves producer-byte equality at cleanup time.",
+      "The claim that BD08's raw addition proves first-field values are decoded byte sizes."
+    ]
+  },
+  "decision":"Treat producer encoding and cleanup raw-read/address flow as proven; state producer-byte equality only conditionally and keep dynamic lifetime equality plus first-field invariant open."
+}

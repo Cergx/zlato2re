@@ -1,0 +1,27 @@
+{
+  "artifact": "native-412054-context-reset-contract",
+  "date": "2026-09-16",
+  "source": "evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+  "source_sha256": "79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+  "validator": "evidence/native-412054-context-reset-contract-20260916-validator.py",
+  "validator_sha256": "6dc4ba774f9a96de0992afc6217cd695739a6880105ab26eeb9cfe2e85d55ef6",
+  "scope": "0x00412054 reset routine and all direct static callers",
+  "PROVEN": [
+    "0x00412054 is a no-stack-argument routine entered with context in ECX and returns with RETL.",
+    "The routine clears fields +0x108, +0x214, +0x320, and +0x42C for each 0x430-byte group, then advances by 0x430 until the byte offset reaches 0x43000.",
+    "The reset covers 0x43000 / 0x430 = 0x100 groups, with four 0x10C-byte entries per group; therefore it resets exactly 0x400 entries, matching 0x00411EA4's scan capacity.",
+    "The routine then writes context +0x43000 = 0 and context +0x43004 = 0xFFFFFFFF.",
+    "There are exactly five direct static callers: 0x004127CC, 0x004185AB, 0x00418926, 0x0042CA15, and 0x0042EE47.",
+    "Each direct caller invokes the reset with a context object in ECX; the callsites are distributed across initialization/teardown-style paths rather than a single lookup caller."
+  ],
+  "INFERRED": [
+    "The routine is a context-table reset/reinitialization operation, not allocation of the table storage itself.",
+    "The four metadata fields per 0x430 group correspond to the four entries in that group; +0x108 is the allocator occupancy/use field already established for 0x00411EA4."
+  ],
+  "OPEN": [
+    "Where the backing context storage is allocated and its lifetime owner.",
+    "Whether every caller represents teardown, reinitialization, or a mixed lifecycle event."
+  ],
+  "CONTRADICTED": [],
+  "result": "412054_resets_exactly_0x400_context_entries_proven"
+}

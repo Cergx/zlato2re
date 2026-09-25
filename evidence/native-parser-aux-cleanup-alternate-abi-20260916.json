@@ -1,0 +1,27 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded alternate-mode cleanup ABI recovery",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67733-67763",
+    "evidence/native-parser-stream-aux-cleanup-437456-contract-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "Mode 3 calls 0x0043AF56(pointer), then on nonzero result calls 0x0043AF81(pointer, result); caller pops both pushed arguments after the second call.",
+      "Mode 2 calls 0x0043BCB1(pointer, &local, &arg), explicitly adds 0x0C to ESP, then calls 0x0043BD08(local, arg, result) and explicitly adds 0x0C to ESP.",
+      "Thus the mode-2 helper calls are caller-cleaned three-argument calls; mode-3 cleanup calls are also caller-cleaned based on explicit post-call stack restoration."
+    ],
+    "INFERRED":[
+      "Mode 2 and mode 3 are ABI-compatible cdecl-style internal helper families, distinct from the stdcall Kernel32 HeapFree/HeapAlloc imports.",
+      "Mode 2 helper 0x0043BCB1 writes two local outputs consumed by 0x0043BD08; this is a transformation/release protocol rather than a direct one-pointer free."
+    ],
+    "OPEN":[
+      "Exact semantics and resource types of both helper families.",
+      "Initialization and meaning of global mode 0x47DD08."
+    ],
+    "CONTRADICTED":[
+      "The model that every 0x00437456 mode uses the same Kernel32 heap ABI."
+    ]
+  },
+  "decision":"Classify mode 2/3 as distinct caller-cleaned internal cleanup protocols; retain helper semantics OPEN."
+}

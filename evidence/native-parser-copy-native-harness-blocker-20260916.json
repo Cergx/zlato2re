@@ -1,0 +1,28 @@
+{
+  "date": "2026-09-16",
+  "step": "native copy primitive harness availability check",
+  "provenance": [
+    "tools/_native_shared_field_watch.py:113-122 (external executable launch path)",
+    "tools/_native_dxwnd_child_trace.py:34-36 (external DXWnd launch path)",
+    "evidence/native-parser-environment-comparator-native-runtime-blocker-20260916.json"
+  ],
+  "classification": {
+    "PROVEN": [
+      "The repository contains attach/debug probe scripts for an already-running GoldenLand process, but no isolated harness that calls 0x00436D30 with project-owned buffers.",
+      "The available launch-oriented probes default to external executable/cwd paths outside G:/ws/zlato2re, including G:/goldenLand2/game and E:/Games/dxwnd; their output containment is not guaranteed by the repository.",
+      "The recorded runtime availability check found no GoldenLand process, so an attach-only probe cannot be executed now without user-started native runtime.",
+      "The bounded arithmetic harness is not native execution and cannot prove actual memory effects of 0x00436D30."
+    ],
+    "INFERRED": [
+      "A safe native proof requires either a user-started GoldenLand process with verified output containment or a new project-local harness with a callable copy entrypoint and controlled buffers."
+    ],
+    "OPEN": [
+      "Whether the user can start GoldenLand with all mutable paths redirected inside G:/ws/zlato2re.",
+      "Whether a project-local x86 harness can be built without importing or modifying external binaries."
+    ],
+    "CONTRADICTED": [
+      "The claim that an existing zlato2re tool can currently execute 0x00436D30 in isolation with controlled buffers."
+    ]
+  },
+  "decision": "Stop at a verified runtime-harness blocker; do not launch external executables with unverified mutable output paths. Static copy contract remains valid and native memory-effect proof remains open."
+}

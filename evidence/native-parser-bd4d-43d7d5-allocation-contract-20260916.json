@@ -1,0 +1,32 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded 43D7D5 pointer allocation and inline fallback recovery",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:77099-77117"
+  ],
+  "classification":{
+    "PROVEN":[
+      "The caller passes raw size 0x1000 to 0x004374F0 at 0x0043D7D0-0x0043D7D5 and stores the returned EAX at target+0x08 at 0x0043D7DB-0x0043D7E1.",
+      "On nonzero allocation success, it sets target+0x0C bit 0x08 and target+0x18 = 0x1000 at 0x0043D7E4-0x0043D7F1.",
+      "On zero allocation failure, it sets target+0x0C bit 0x04, sets target+0x08 to &target+0x14, and stores value 2 at target+0x18 at 0x0043D7F3-0x0043D7FD; this is an inline fallback buffer descriptor rather than a null pointer state.",
+      "Both branches then load target+0x08, clear target+0x04, store that loaded pointer in target[0], and return it at 0x0043D804-0x0043D80D.",
+      "The zero-result wrapper cleanup occurs before this caller-side fallback decision, while the caller still receives a nonzero inline address on allocation failure."
+    ],
+    "INFERRED":[
+      "target+0x08 is the active storage pointer, and target+0x18 records capacity in branch-specific units: 0x1000 for heap-backed storage or 2 for the inline fallback descriptor.",
+      "Flags 0x08 and 0x04 distinguish heap-backed versus inline fallback storage.",
+      "target[0] mirrors the active storage pointer for downstream consumers, while target+0x04 is reset as part of descriptor initialization."
+    ],
+    "OPEN":[
+      "Exact inline buffer size and layout beginning at target+0x14.",
+      "Units and semantic meaning of target+0x18 value 2 in the fallback branch.",
+      "Downstream consumers that distinguish flags 0x08 versus 0x04."
+    ],
+    "CONTRADICTED":[
+      "The assumption that every zero wrapper result propagates as a null pointer to the outer caller.",
+      "The assumption that the 0x0043D7D5 caller is a simple allocation pass-through with no fallback storage.",
+      "The assumption that target+0x08 always points to heap-backed memory."
+    ]
+  },
+  "decision":"Model 0x0043D7D5 as an allocation with inline fallback: request 0x1000 bytes, use the returned heap pointer and flag 0x08 on success, otherwise point target+0x08 at target+0x14 with flag 0x04 and store value 2 at target+0x18; expose the active pointer through target[0]."
+}

@@ -1,0 +1,24 @@
+{
+  "artifact":"native-goldenland-412190-offset-census",
+  "date":"2026-09-16",
+  "source":"evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+  "source_sha256":"79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+  "validator":"evidence/native-goldenland-412190-offset-census-20260916-validator.py",
+  "validator_sha256":"0c21a3b75780651b8263cf8deeefa895cf771587fb253d97bf08cf5bac074537",
+  "scope":"complete 0x00412190 body 0x00412190..0x00412496",
+  "PROVEN":[
+    "The only positive caller-block read in the body is [EBP+0x110] at 0x004121BD; with the validated RET 0x10C contract this is block offset +0x108, the final dword of the 0x10C-byte block.",
+    "LEA 0x0C(%EBP) occurs at 0x004121D3, 0x0041221D, 0x00412298, 0x004122BD, 0x004123DD, 0x00412435 and 0x00412446; these are block-base pointer constructions and are not positive reads of block slot +0x108.",
+    "All other EBP-relative accesses in the complete body are negative local/saved-register offsets; direct cleanup returns are 0x0041221A, 0x00412341 and 0x0041236B, each RET 0x10C."
+  ],
+  "INFERRED":[
+    "The caller-prepared block has one proven consumed slot at offset +0x108 and a separately passed block base at offset +0x0C relative to callee EBP.",
+    "The remaining block offsets cannot be assigned semantic argument names from this body alone."
+  ],
+  "OPEN":[
+    "Meaning of block offsets other than +0x108.",
+    "Whether block-base consumers interpret the block as a structure, serialized record, or temporary parser state."
+  ],
+  "CONTRADICTED":[],
+  "result":"412190_complete_ebp_offset_census_only_positive_block_slot_110"
+}

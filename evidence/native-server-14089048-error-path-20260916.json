@@ -1,0 +1,41 @@
+{
+  "artifact": "native-server-14089048-error-path",
+  "date": "2026-09-16",
+  "binary": "E:\\Games\\zlato2\\Server.dll",
+  "binary_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+  "disassembly": "evidence/native-server-14071c21-downstream-helpers-20260916.txt",
+  "disassembly_sha256": "aa554972b47a16240ff6174994d6ac90c2e744a840b8f61eec95cc6b4ad2bf32",
+  "strlen_helper": "evidence/native-server-1406f650-20260916.txt",
+  "strlen_helper_sha256": "9b6e6800a953a6014a0ab68a74c5cd02be926b4d3de4e69bd02e739ca85ce357",
+  "strings": "evidence/native-server-strings-20260916.txt",
+  "strings_sha256": "bf224dcb7b645308c024cd8106b93fba231af4b27663ae36eb2938d6527e72ba",
+  "imports": "evidence/native-server-imports-20260916.txt",
+  "imports_sha256": "360105d0d91cdbe5180b98898c7a9f20ddf267921f85f43629f52e5f3763335f",
+  "facts": {
+    "1406f650": "null-terminated byte-string length helper; scans bytes and returns length excluding terminator",
+    "14073abe": "lazy resolver for user32.dll functions LoadLibraryA/GetProcAddress, then invokes the MessageBoxA API through 0x140890BC after obtaining active-window handles through 0x140890C0/0x140890C4",
+    "14071c21": "handles two ordered calls: event/type 0xFC returns at 0x14071C7A before formatting, while event/type 0xFF reaches CRT diagnostic text and 0x14073ABE only on the ordinary formatting branch after the 0x14071C55/0x14071C63/0x14071C6E state guards",
+    "14089048_context": "the 0x14089048 indirect callback runs between the 0xFC handler call and the later 0xFF call; the later dialog remains guard-dependent"
+  },
+  "PROVEN": [
+    "The strings reachable from the ordinary guarded 0xFF branch of 0x14071C21 include Microsoft Visual C++ Runtime Library, Runtime Error!, Program:, and <program name unknown>.",
+    "The strings referenced by 0x14073ABE include user32.dll, MessageBoxA, GetActiveWindow, and GetLastActivePopup.",
+    "Server.dll imports LoadLibraryA/GetProcAddress from KERNEL32.dll and MessageBoxA from USER32.dll at the IAT slots used by 0x14073ABE.",
+    "0x1406F650 is a string-length helper and is not a writer or callback dispatcher for 0x14089048.",
+    "The 0x14071C74/0x14071C7A comparison explicitly bypasses the formatting/MessageBox block when the event/type is 0xFC."
+  ],
+  "INFERRED": [
+    "The ordered sequence on the normal guarded path is: 0xFC handler → optional call *0x14089048 → 0xFF handler → CRT diagnostic dialog; guard exits can bypass the later formatting path.",
+    "0x14071C21/0x14073ABE form the CRT-style fatal runtime-error dialog path only for the later 0xFF call when the state guards select the formatting branch.",
+    "0x14089048 is an engine/runtime hook associated with the 0xFC handler; its exact callback ABI remains runtime-open despite the ECX=0xFC callsite contract."
+  ],
+  "OPEN": [
+    "The runtime value and writer for 0x14089048.",
+    "Whether the 0xFC hook terminates, aborts, records state, or transfers control before the later 0xFF dialog."
+  ],
+  "CONTRADICTED": [
+    "The hypothesis that 0x14089048 itself is the MessageBoxA function pointer is contradicted by the separate lazy-resolved MessageBoxA slot at 0x140890BC.",
+    "The previous ordering claim that 0x14089048 runs after the diagnostic dialog is contradicted by the explicit 0xFC/0xFF control flow."
+  ],
+  "result": "14089048_fc_hook_before_ff_crt_dialog"
+}

@@ -1,0 +1,39 @@
+{
+  "artifact": "native-server-registry-dynamic-entry-blocker",
+  "date": "2026-09-16",
+  "source": "evidence/native-server-full-disassembly-20260916.txt",
+  "source_sha256": "407dcf3bbb495d0df70c22fdfe4303e26f4c6f84b2cbb681166d71f1515e4669",
+  "validator": "evidence/native-server-registry-dynamic-entry-blocker-20260916-validator.py",
+  "validator_sha256": "3d8a32d12384d0f6ae64ffa1eb1e1320f9293ff56a582ff0ddedfaf3e2cfbd66",
+  "scope": "Server registry initialization around 0x1405CFD0..0x1405D076",
+  "initialization": {
+    "entry_array": "0x140057CC(0x400, 1, 0, 0), stored at receiver+0x2564, then zero-filled using count from allocation header",
+    "bitmap_owner": "0x140057CC(0x10, 1, 0, 0), stored at receiver+0x2568",
+    "bitmap_owner_fields": {
+      "+0x00": "bitmap allocation pointer, zero-filled using owner+0x08",
+      "+0x04": "0x100",
+      "+0x08": "0x21",
+      "+0x0C": "0"
+    },
+    "capacity": "receiver+0x256C = 0x100",
+    "initial_state": "entry array is zeroed before later registration"
+  },
+  "PROVEN": [
+    "The entry array backing receiver+0x2564 is allocated dynamically with size argument 0x400 and zero-initialized.",
+    "The bitmap-owner object is allocated separately with size argument 0x10 and stored at receiver+0x2568.",
+    "The bitmap-owner contains a separately allocated bitmap pointer at +0x00 and capacity-like value 0x100 at +0x04.",
+    "The registry capacity field receiver+0x256C is initialized to 0x100.",
+    "No concrete entry pointer or entry vtable is present in this static initializer; resolving vtable +0x10 requires later dynamic registration/runtime state."
+  ],
+  "INFERRED": [
+    "receiver+0x2564 is a 256-slot dynamically populated registry rather than a compile-time table.",
+    "The previous bitmap loop's array/bitmap/count interpretation matches this constructor exactly."
+  ],
+  "OPEN": [
+    "Registration function that writes individual receiver+0x2564[i] slots.",
+    "Concrete entry class/vtable selected for the first populated slot.",
+    "Runtime values of populated slots in a live Server process."
+  ],
+  "CONTRADICTED": [],
+  "result": "static_vtable_resolution_blocked_by_dynamic_registry_population"
+}

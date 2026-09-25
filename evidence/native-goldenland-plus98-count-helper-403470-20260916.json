@@ -1,0 +1,28 @@
+{
+  "artifact":"native-goldenland-plus98-count-helper-403470",
+  "date":"2026-09-16",
+  "source":"evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+  "source_sha256":"79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+  "validator":"evidence/native-goldenland-plus98-count-helper-403470-20260916-validator.py",
+  "validator_sha256":"3bfe0cac230adce4b97f1103975be1ed216f3f56072f310ca5c803c86263f42a",
+  "target":"0x00403470",
+  "range":"0x00403470-0x004034A6",
+  "receiver":"0x0046C1E8+0x08",
+  "PROVEN":[
+    "The helper receives its receiver in ECX, reads upper-level slot count from receiver+0x04, and returns zero when that count is zero.",
+    "For nonzero slot count it reads the slot-pointer array from receiver+0x0C.",
+    "Each non-null slot pointer is traversed through node+0x08; every non-null node increments the returned count by one.",
+    "Null slot pointers and null chain nodes do not increment the count.",
+    "The helper returns the total number of non-null linked nodes in EAX and has plain RET with no stack arguments."
+  ],
+  "INFERRED":[
+    "The result is the exact allocation/fill length used by 0x004033F4 for its single node+0x04 output array.",
+    "receiver+0x04 and receiver+0x0C form a slot-indexed collection of linked provider-entry chains."
+  ],
+  "OPEN":[
+    "Meaning of node+0x00 versus node+0x04 remains unresolved.",
+    "Runtime ownership and mutation of the slot-pointer array remain unresolved."
+  ],
+  "CONTRADICTED":[],
+  "result":"plus98_linked_node_count_contract_resolved"
+}

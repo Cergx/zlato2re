@@ -1,0 +1,14 @@
+{
+  "schema": "zlato2re.native-globalmap-package-provenance.v1",
+  "source": "resources/pak-manifest.json and build/native-stage",
+  "assets": [
+    {"path":"engineres/globalmap/interface/top.bmp","size":10292,"sha256":"566f1c10ac696e59035b28b62b3d75bef7feb2f0323ecf2e3c0c2d7a0b30c919"},
+    {"path":"engineres/globalmap/interface/left.bmp","size":10296,"sha256":"8adaebc6f8c018c9e0ade05fdf69198833144523f5a121246f8c2460f572304c"},
+    {"path":"engineres/globalmap/interface/right.bmp","size":10296,"sha256":"c83467282e47b50a3c907c1fbd7d82380d615f1ef3729d1e92b9d1ff2e19c929"},
+    {"path":"engineres/globalmap/interface/bottom.bmp","size":11316,"sha256":"d0c6553d8166dfec7326602b6e9de0fb5aa5c924ec3bd797684bfc319c42db91"},
+    {"path":"engineres/globalmap/interface/left_bottom.bmp","size":18964,"sha256":"2363953d0b521f81c9a1f559adbc68b6a2ce4e7472ceaee97a725eb6cee018d5"},
+    {"path":"engineres/globalmap/interface/right_bottom.bmp","size":31524,"sha256":"8c7e92f7190e0a616771af38f10422957569938c7fc08a7a691d7eaadb59ac04"}
+  ],
+  "finding": "All six BMP-only globalmap interface files exist in the extracted native-stage tree and each size/SHA-256 exactly matches resources/pak-manifest.json. This removes missing/corrupt payload as the current explanation for activation uncertainty; the remaining boundary is the runtime host service call and caller state handling.",
+  "runtime_status": "static package verification only"
+}

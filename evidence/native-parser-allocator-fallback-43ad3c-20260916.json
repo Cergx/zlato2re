@@ -1,0 +1,36 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded allocator fallback derivation recovery",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73103-73119",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73225-73234",
+    "evidence/native-parser-allocator-token-parser-43681d-20260916.json",
+    "evidence/native-parser-allocator-selector-return-contract-20260916.json",
+    "evidence/native-parser-allocator-fallback-pe-linker-version-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x0043AD3C initializes the caller's two-byte output buffer to zero, calls GetModuleHandleA(NULL), and immediately reads the returned base at 0x43AD4C.",
+      "At the returned base it checks the DOS MZ word 0x5A4D, reads e_lfanew at base +0x3C, requires e_lfanew to be nonzero, adds that offset to the base, and copies bytes +0x1A and +0x1B from the resulting address into the output buffer.",
+      "The helper does not show a NULL-handle guard or an explicit PE signature check at base+e_lfanew before dereferencing; a failed GetModuleHandleA may therefore fault rather than cleanly preserve zero output.",
+      "The selector compares the first returned byte against 6 at 0x43AEA4; cmp/sbb/add normalizes byte <6 to mode 2 and byte >=6 to mode 3.",
+      "For the inventoried GoldenLand PE, the observed MZ/e_lfanew path reaches the optional-header byte +0x1A, whose inventory value is MajorLinkerVersion=6, so this observed fallback derives mode 3."
+    ],
+    "INFERRED":[
+      "Bytes at NT-header offsets +0x1A/+0x1B correspond to PE optional-header linker-version fields for the shipped image.",
+      "For a readable module with MZ and nonzero e_lfanew pointing to the expected PE layout, MajorLinkerVersion >=6 selects mode 3 and a lower value selects mode 2."
+    ],
+    "OPEN":[
+      "Behavior when GetModuleHandleA returns NULL or when the nonzero e_lfanew does not point to a readable/expected PE layout.",
+      "Semantic meaning of the second copied linker-version byte to the allocator selector.",
+      "Runtime environment input may bypass fallback with an explicit accepted mode."
+    ],
+    "CONTRADICTED":[
+      "The claim that 0x43AD3C performs complete PE validation before every dereference.",
+      "The claim that module-handle or malformed-header failure is proven to leave zero output and return mode 2.",
+      "The hypothesis that fallback mode 2/3 is selected from OS version APIs or runtime heap probing.",
+      "The description of fallback as returning an arbitrary raw linker byte rather than normalized mode 2 or 3."
+    ]
+  },
+  "decision":"Fallback is conditionally identified as PE optional-header linker-version gating: on the observed readable MZ image with nonzero e_lfanew, byte +0x1A >=6 yields mode 3 and lower yields mode 2. The helper's NULL/invalid-target failure behavior remains open because it dereferences before a complete validation sequence is shown."
+}

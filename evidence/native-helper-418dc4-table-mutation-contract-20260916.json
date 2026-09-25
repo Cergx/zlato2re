@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded 0x00418DC4 tail mutation inspection",
+  "provenance":["evidence/native-helper-418dc4-submission-20260916.txt","evidence/native-helper-418dc4-submission-contract-20260916.json"],
+  "classification":{
+    "PROVEN":["0x00418DC4 loops over entries from first argument and uses second argument metadata at +0x9168/+0x916C/+0x9174/+0x9178/+0x9180/+0x9184/+0x9188/+0x918C/+0x9190/+0x9194.","For a successful indexed entry it calls 0x00412B7C or 0x004128FC, then writes a 0x28-byte record into the second-argument table base at [second+0x9184] indexed by entry index.","The record fields are copied from the selected provider entry and local state; this is a table/registry mutation path.","Failure/end paths append 0 and -1 to the third argument stream through 0x004133E0 and 0x00412854.","No write to primary+0x11C occurs in the inspected tail."],
+    "INFERRED":["The second argument is a provider registry object whose indexed records are updated by this helper.","The third argument is an output stream carrying status/sentinel values, not the persistent level-loader embedded stream proven earlier."],
+    "OPEN":["Whether the registry mutation is consumed by level loading later.","Identity of all three arguments at the 0x00418D34 caller.","Relationship between provider registry records and EF_DOOR/primary level state."],
+    "CONTRADICTED":["0x00418DC4 as the missing direct producer of primary+0x11C."]
+  },
+  "decision":"Close 0x00418DC4 as provider-table mutation plus status-stream emission; exclude it from direct primary+0x11C producer candidates.",
+  "next_preferred_step":"Return to the actual level-loader path and inspect the caller that initializes primary+0x11C before 0x00412F40 consumption."
+}

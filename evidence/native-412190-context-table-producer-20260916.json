@@ -1,0 +1,27 @@
+{
+  "artifact": "native-412190-context-table-producer",
+  "date": "2026-09-16",
+  "source": "evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+  "source_sha256": "79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+  "validator": "evidence/native-412190-context-table-producer-20260916-validator.py",
+  "scope": "0x00412053 context initialization, sole 0x00411FBC caller, and 0x00412190 insertion/retrieval paths",
+  "PROVEN": [
+    "The complete static census contains one call to 0x00411FBC, at 0x004121E3 inside 0x00412190; no second direct caller appears in the disassembly source.",
+    "The context initializer at 0x00412053 clears per-entry dwords at offsets +0x108, +0x214, +0x320 and +0x42C using a 0x430-byte page step, then sets context +0x43000 to zero and context +0x43004 to 0xFFFFFFFF.",
+    "0x00412190 uses context +0x43004 as the current highest allocated entry index and passes count current+1 to 0x00411FBC.",
+    "On lookup miss, 0x00412190 calls 0x00411EA4 with size 0x400, updates context +0x43004 if the returned index is larger, computes the 0x10C-byte entry address, copies the NUL-terminated materializer block key into entry +0x00, sets entry +0x108 to 1, and stores the resolved value in entry +0x104.",
+    "After insertion, 0x00412190 reads entry +0x104 and returns that value; the hit path of 0x00411FBC also returns entry +0x104 through its output argument while incrementing entry +0x108.",
+    "The lookup table therefore has a proven insertion contract: key at +0x00, resolved value at +0x104, and use count at +0x108, with 0x00412190 as the only proven producer in this source."
+  ],
+  "INFERRED": [
+    "0x00412190 is an intern/cache operation that resolves a textual key to a context-owned value and caches the result in the 0x10C-byte table.",
+    "The value returned by 0x00411EA4 is likely a resource/index identifier because it is stored at +0x104 and returned unchanged, but pointer-versus-index semantics remain unresolved."
+  ],
+  "OPEN": [
+    "Exact semantic identity of the value returned by 0x00411EA4.",
+    "Whether context +0x43000 is an entry count, allocation cursor, or independent statistic; this slice proves only its increment on insertion.",
+    "Runtime examples mapping inserted keys to returned values."
+  ],
+  "CONTRADICTED": [],
+  "result": "412190_context_lookup_intern_cache_producer_contract_proven"
+}

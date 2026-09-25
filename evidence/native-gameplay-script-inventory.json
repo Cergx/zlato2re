@@ -1,0 +1,14 @@
+{
+  "schema": "zlato2re.native-gameplay-script-inventory.v1",
+  "source": "build/native-stage/scripts/**/*.scr",
+  "total_scripts": 826,
+  "families": {
+    "persons_and_monsters": 782,
+    "ui": 40,
+    "dialog": 3,
+    "globalmap_actions": 1,
+    "other_core": 0
+  },
+  "notable_core_scripts": ["hero.scr", "herowear.scr", "magic.scr", "magic_schools.scr", "attack_sounds.scr", "blood.scr", "globalmap/actions/go_to_svetlograd.scr", "item_class_specials/init.scr", "item_class_specials/specials.scr"],
+  "runtime_status": "static inventory only; native runtime input blocked by Windows LockApp foreground ownership"
+}

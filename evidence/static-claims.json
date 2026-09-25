@@ -1,0 +1,26 @@
+{
+  "schema": "zlato2re.static-claims.v1",
+  "status": "STATIC_ONLY",
+  "source": "evidence/client-disassembly-ranges.json",
+  "boundary_adjustments": [
+    {"range":"mask_parity","requested_start":"0x1202f6d0","extracted_start":"0x1202f6ce"},
+    {"range":"mask_selection","requested_start":"0x1202f2f0","extracted_start":"0x1202f2ec"},
+    {"range":"door_toggle","requested_start":"0x1202b460","extracted_start":"0x1202b459"}
+  ],
+  "claims": [
+    {"claim":"queue setup passes comparator 0x1202bbdc","range":"queue_setup","address":"0x1202effc","status":"PROVEN"},
+    {"claim":"comparator dispatches by kind mask","range":"comparator","address":"0x1202bbdc","status":"PROVEN"},
+    {"claim":"phase-7 dispatch calls kind-4 renderer","range":"phase7_dispatch","address":"0x1202e148","status":"PROVEN"},
+    {"claim":"kind-4 EF_MAGIC renderer entrypoint; door identity not established","range":"type4_renderer","address":"0x1202e410","status":"PROVEN"},
+    {"claim":"kind-4 path calls low-level renderer with mode 4","range":"low_level_blitter","address":"0x1202c6f0","status":"PROVEN"},
+    {"claim":"mask scene loop reads and compares scene pixels","range":"mask_scene_loop","address":"0x1202f17c","status":"PROVEN"},
+    {"claim":"mask parity loop uses local counters","range":"mask_parity","address":"0x1202f774","status":"PROVEN"},
+    {"claim":"mask selection tests bit 0x40000000","range":"mask_selection","address":"0x1202f317","status":"PROVEN"},
+    {"claim":"door state toggle path exists","range":"door_toggle","address":"0x1202b4b0","status":"PROVEN"}
+  ],
+  "open": [
+    "runtime registration callbacks are not attached",
+    "native comparator/dispatch arguments are not recorded",
+    "door resource semantic fields and exact compositor branch remain OPEN"
+  ]
+}

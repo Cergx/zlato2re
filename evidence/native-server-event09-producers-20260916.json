@@ -1,0 +1,31 @@
+{
+  "artifact": "native-server-event09-producers",
+  "date": "2026-09-16",
+  "binary": "E:\\Games\\zlato2\\Server.dll",
+  "image_base": "0x14000000",
+  "disassembly": "evidence/native-server-event09-producers-20260916.txt",
+  "disassembly_sha256": "2051c1aa4ff16446d2ac796db316cafe173c4acac9fecea84f7908218a76a33a",
+  "allocator_contract": "evidence/native-server-1406c18e-contract-20260916.json",
+  "allocator_contract_sha256": "527cd98c23326e4a2228c44f853e0ef6523304e4ec0554504bdab230c04fec83",
+  "callsite_target": "0x1406C9E0",
+  "callsites": {
+    "0x140717FE": {"event": "0x09", "guard": "[0x14088E5C] == 0 after call 0x1406C150", "post_path": "continue at 0x14071804"},
+    "0x1407182D": {"event": "0x09", "guard": "result EAX == 0 after call 0x1406C150", "post_path": "continue at 0x14071833 and call 0x140716C0"}
+  },
+  "PROVEN": [
+    "Both event 0x09 callers are conditional branches that invoke the same terminal callback with the same literal argument.",
+    "0x140717FE follows a call to 0x1406C150; the returned value is stored at 0x14088E5C and zero selects the event 0x09 callback.",
+    "0x1407182D follows another call to 0x1406C150; zero selects the event 0x09 callback, while nonzero continues into 0x140716C0.",
+    "Both callers push exactly one argument, 0x09, before calling 0x1406C9E0."
+  ],
+  "INFERRED": [
+    "The duplicate event code represents the same callback/error code, but not necessarily the same higher-level cause.",
+    "The surrounding size calculations call the proven size allocator facade 0x1406C150 and test its zero result; this is consistent with allocation failure, but no runtime failed allocation was observed."
+  ],
+  "OPEN": [
+    "Exact backend semantics and runtime failure conditions of 0x1406C150.",
+    "Meaning of 0x14088E5C and the data referenced through 0x14088E84."
+  ],
+  "CONTRADICTED": [],
+  "result": "event09_two_conditional_same_callback_paths"
+}

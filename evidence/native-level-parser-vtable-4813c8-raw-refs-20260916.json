@@ -1,0 +1,18 @@
+{
+  "binary": "E:\\Games\\zlato22\\GoldenLand.exe",
+  "target": "0x004813C8",
+  "raw_file_offsets": [
+    "0x112e6",
+    "0x11e7a"
+  ],
+  "classification": {
+    "PROVEN": [
+      "Raw little-endian references to parser vtable saved."
+    ],
+    "INFERRED": [],
+    "OPEN": [
+      "Which references are executable writes versus data table entries."
+    ],
+    "CONTRADICTED": []
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "date":"2026-09-16",
+  "status":"corrected",
+  "provenance":["evidence/native-parser-dispatcher-full-disassembly-20260916.txt:80192-80232","evidence/native-parser-dispatcher-full-disassembly-20260916.txt:80232-80421","evidence/native-parser-environment-comparator-edge-20260916.json"],
+  "classification":{
+    "PROVEN":[
+      "IAT 0x00443090 is CompareStringW and IAT 0x00443094 is CompareStringA.",
+      "The comparator initializes mode cache 0x0046C6CC by probing W first and A fallback second.",
+      "Mode 2 calls CompareStringA with locale=0x47DCE4 and flags=1 (NORM_IGNORECASE).",
+      "Mode 1 with both normalized lengths nonzero directly performs MultiByteToWideChar conversion and CompareStringW with forwarded flags=1 (NORM_IGNORECASE).",
+      "The CPINFO lead-byte scan is confined to special empty/short-length branches; its byte operations compare input bytes with range boundaries and are not string-vs-string comparison.",
+      "The outer wrapper maps backend equality result 2 to wrapper result zero, which the environment lookup treats as a match."
+    ],
+    "INFERRED":[
+      "The W/A mode cache selects the available API implementation, while mode 1 has a separate short/empty boundary path."
+    ],
+    "OPEN":[
+      "Business meaning of no-lead-byte return 1/3 decisions in short/empty branches.",
+      "Which shipped environment keys exercise those branches.",
+      "Exact return behavior for conversion-failure branches.",
+      "Complete locale/code-page selection table."
+    ],
+    "CONTRADICTED":[
+      "Mode 1 conversion is gated by lead-byte detection for ordinary both-nonzero inputs.",
+      "Mode 1 is uniformly raw or uniformly case-insensitive across all boundary cases.",
+      "Only mode 2 is case-insensitive."
+    ]
+  },
+  "decision":"Corrected model: mode 2 is CompareStringA/NORM_IGNORECASE; mode 1 ordinary both-nonzero inputs are CompareStringW/NORM_IGNORECASE after conversion, while special empty/short branches use CPINFO scans with explicit 1/2/3 returns."
+}

@@ -1,0 +1,17 @@
+{
+  "sequence": [
+    "VK_DOWN",
+    "VK_RETURN"
+  ],
+  "before": {
+    "hwnd": 16125160,
+    "pid": 20468,
+    "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)"
+  },
+  "after_keys": {
+    "hwnd": 16125160,
+    "pid": 20468,
+    "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)"
+  },
+  "captured": true
+}

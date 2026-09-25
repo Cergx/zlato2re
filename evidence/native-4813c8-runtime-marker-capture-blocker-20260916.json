@@ -1,0 +1,28 @@
+{
+  "artifact": "native-4813c8-runtime-marker-capture-blocker",
+  "validator": "evidence/native-4813c8-runtime-marker-capture-blocker-20260916-validator.py",
+  "validator_sha256": "ca4184aa77c9a76e09acfdfdc5eab32aba85fca977d9d3aebd98557541786197",
+  "date": "2026-09-16",
+  "scope": "runtime memory read of image VA 0x004813C8",
+  "PROVEN": [
+    "No GoldenLand.exe process was present when queried with PowerShell Get-Process GoldenLand.",
+    "The approved launcher changes directory to E:\\Games\\dxwnd and starts E:\\Games\\dxwnd\\dxwnd.exe /R:1.",
+    "The runtime inventory identifies the actual dxwnd game root as E:\\Games\\zlato22, outside the writable zlato2re project.",
+    "The runtime inventory contains saves under E:\\Games\\zlato2\\Saves, also outside zlato2re."
+  ],
+  "INFERRED": [
+    "A live read of the process marker cannot be performed without an already-running native process or launching the external wrapper.",
+    "Launching the approved wrapper cannot be proven safe for the project boundary because its process and possible autosaves/config/logs are external."
+  ],
+  "OPEN": [
+    "Whether runtime startup overwrites image address 0x004813C8.",
+    "The runtime value of object[0] for the large context and child elements."
+  ],
+  "CONTRADICTED": [],
+  "blocker": "no_process_and_external_launcher_side_effect_boundary",
+  "inputs": {
+    "launcher": "runtime/launcher/start-dxwnd.cmd",
+    "inventory": "runtime/inventory.json",
+    "process_query": "PowerShell Get-Process GoldenLand -ErrorAction SilentlyContinue"
+  }
+}

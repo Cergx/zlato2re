@@ -1,0 +1,43 @@
+{
+  "date": "20260916",
+  "step": "bounded helper 0x1404DD6C from type-4 conditional path",
+  "provenance": [
+    "evidence/native-server-helper-1404dd6c-type4-20260916.txt",
+    "evidence/native-server-provider-slot64-contract-20260916.json",
+    "evidence/native-server-slot64-target-1402ded8-reachable-20260916.txt"
+  ],
+  "input": {
+    "path": "G:/goldenLand2/game/Server.dll",
+    "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+    "image_base": "0x14000000"
+  },
+  "scope": "Only the call from slot-target type-4 path at 0x1402E8C6 and helper bytes 0x1404DD6C..0x1404E39D are analyzed. No semantic names are assigned to receiver fields or index domains.",
+  "classification": {
+    "PROVEN": [
+      "The type-4 target path sets ECX from EDI and performs a single push of EDX at 0x1402E8C3..0x1402E8C6 before calling 0x1404DD6C.",
+      "Inside 0x1404DD6C, 0x1404DD82 assigns EBP=ECX; ECX is therefore preserved as the receiver value used by the helper, not an ordinary frame-pointer value.",
+      "The helper reads receiver-relative state at 0x1404DD91, including receiver +0x1C, and consumes the single stack argument from the adjusted stack location at 0x1404DD84..0x1404DD8B; the visible cleanup retl $0x4 at 0x1404DEE8 and 0x1404E2D9 confirms one DWORD stack argument.",
+      "Helper 0x1404DD6C performs an initial range check against receiver/table state and a bitmap test at 0x1404DDAE..0x1404DDC2; rejection reaches 0x1404DEDC.",
+      "The initial rejection path sets EAX to zero at 0x1404DEDC and returns with retl $0x4 at 0x1404DEE8.",
+      "On the non-rejected path, the helper scans an indexed table/bitmap loop beginning at 0x1404DE12; the bounded extraction contains a success terminal at 0x1404E2CA..0x1404E2D9, where EAX is set to one and retl $0x4 executes.",
+      "The helper success path conditionally clears a byte in an indexed bitmap at 0x1404DF44 and, on visible success routes, performs structural mutations before returning: ORs a bitmap byte at 0x1404E1E2, writes record-relative fields at 0x1404E1EF and 0x1404E1F7, and on an alternate path writes a global flag/record pair at 0x1404E223, 0x1404E229, and 0x1404E230.",
+      "On the 0x1404E2E6 -> 0x1404E351 -> 0x1404E35C route, the zero write aliases the main record table's second DWORD: 0x1404E1E5 loads EDI=[global+0x24+4], 0x1404E351 restores EBX=global+0x24, 0x1404E359 loads ECX=[EBX+4]=EDI, and the route's EAX=2*record_index makes [ECX+EAX*4+4] the second DWORD of that selected main record. This remains structural and has no semantic field name.",
+      "At the type-4 caller, the helper return in EAX is not tested or used to branch: after 0x1402E8C6 control tests ESI at 0x1402E8CB and then follows the ESI-dependent path. The +0xB0 updates precede the helper call and are not gated by its return value."
+    ],
+    "INFERRED": [
+      "The helper contract is receiver plus one DWORD index, with visible terminal results EAX=0 on rejection and EAX=1 on success.",
+      "The helper is an eligibility/state-transition operation rather than a pure comparison and is invoked as an auxiliary operation after the type-4 +0xB0 updates."
+    ],
+    "OPEN": [
+      "Semantic identity of receiver +0x1C and the helper's indexed table/bitmap fields.",
+      "Exact logical meaning of the single DWORD index under the adjusted stack layout.",
+      "Whether all paths through 0x1404DD6C return only 0 or 1; the bounded artifact proves those values on the described terminals but does not establish an exhaustive return-value partition."
+    ],
+    "CONTRADICTED": [
+      "The hypothesis that 0x1404DD6C is a side-effect-free predicate.",
+      "The hypothesis that the helper's EAX result decides whether the preceding type-4 +0xB0 updates proceed; the caller invokes it only after those updates and does not test EAX.",
+      "The hypothesis that EBP inside the helper is an ordinary helper frame pointer."
+    ]
+  },
+  "decision": "Promote the helper shape to receiver + one DWORD index and visible EAX 0/1 terminals. Record its state mutations, but treat the call as post-update auxiliary work because caller control flow ignores EAX."
+}

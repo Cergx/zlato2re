@@ -1,0 +1,31 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded recovery of 0x004019EC and correction of input-reader attribution",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:987-994",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:1018-1031"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x004019EC reads its sole stack argument as a pointer to a cursor cell, dereferences that cell, loads the current byte, and returns 1 iff the byte is zero; it cleans one stack argument with ret 0x4.",
+      "0x004019EC does not advance the cursor, copy source bytes, or use a meaningful receiver register.",
+      "In 0x00401A04, the caller supplies the cursor-cell pointer to 0x004019EC, tests its return, then copies the current byte from the cursor target and increments the cursor cell itself.",
+      "Therefore 0x004019EC is an end-of-input/terminator predicate inside the bounded reader loop, not the source-byte reader or source-object resolver."
+    ],
+    "INFERRED":[
+      "The cursor cell points into the parser input stream consumed by 0x004013D8 while materializing receiver+0x114."
+    ],
+    "OPEN":[
+      "Where the cursor cell is initialized and the concrete backing stream object.",
+      "Exact units represented by 0x00401A04 arg2 and arg3.",
+      "Fallback 0x004364A4 behavior.",
+      "Encoding of receiver+0x114 and producer of entry+0x2634."
+    ],
+    "CONTRADICTED":[
+      "The prior claim that 0x004019EC returns source bytes or advances the cursor; the body only tests the current byte for zero.",
+      "The prior claim that 0x004019EC is the source-object resolver for receiver+0x114."
+    ]
+  },
+  "decision":"Replace the earlier 0x004019EC reader/resolver interpretation with a one-argument cursor terminator predicate; keep 0x00401A04 as the bounded loop that performs byte copying and cursor advancement.",
+  "next_preferred_step":"Trace initialization of the cursor cell passed at 0x00401A04, preferably from the 0x004013D8 local-buffer callsite."
+}

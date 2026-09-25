@@ -1,0 +1,39 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded census of stream flag-0x20 writers and clear paths",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:65858-65864",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:66307-66314",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:65866-65900",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:66512-66540",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:69968-69983",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:1551-1585",
+    "evidence/native-parser-stream-flush-438676-contract-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "The full disassembly contains four writes of stream flag bit 0x20: 0x00436148, 0x0043657C, 0x00438472, and 0x004386BC.",
+      "0x00436148 is reached after 0x0043848E returns -1 or a short count in a block-writing loop; it sets stream+0x0C bit 0x20 before returning/accounting.",
+      "0x0043657C is reached when 0x0043971D returns -1 in another block-writing loop; it sets stream+0x0C bit 0x20.",
+      "0x004386BC is the short-write branch inside 0x00438676; it sets stream+0x0C bit 0x20 after a flush count mismatch.",
+      "The function 0x0043679C takes the stream object, calls 0x00438676, then unconditionally executes 0x004367AB: andl $-0x31,0x0C(%esi), clearing stream flag bits 0x10 and 0x20; it then clears descriptor bit 0x02 and, when text flag 0x80 is set, clears stream bit 0x04.",
+      "0x004361AB clears the entire stream flag word during a close/finalization path, while 0x00438B50 clears bits 0x08 and 0x10 through mask 0xFBF7 but does not clear bit 0x20.",
+      "Caller boundary 0x00401F7C-0x00401FE3 proves that when [obj+0x518]==0, 0x00401FC3 calls 0x0043679C with obj+0x00, then 0x00401FD1 calls 0x004365F1 with obj+0x00 and &obj+0x520, and the caller sets [obj+0x04]=1."
+    ],
+    "INFERRED":[
+      "Flag 0x20 is cleared by a proven object reset/init path at 0x00401FC1-0x00401FD9; it should not yet be generalized as a universal recovery operation.",
+      "The 0x004367AB clear path is associated with a reset sequence that flushes first, clears stream/descriptor state, then refreshes the stored pair via 0x004365F1."
+    ],
+    "OPEN":[
+      "Whether 0x004367AB is externally reachable as fclose-like cleanup or another stream lifecycle operation.",
+      "Whether any other indirect flag-word writes can clear bit 0x20 without the visible masks.",
+      "Whether callers distinguish flag 0x20 from the separate flag 0x10 path at 0x00436576."
+    ],
+    "CONTRADICTED":[
+      "The hypothesis that flag 0x20 has no observed clear path.",
+      "The hypothesis that 0x00438B50 clears flag 0x20; its mask 0xFBF7 preserves that bit."
+    ]
+  },
+  "decision":"Promote flag 0x20 as a write/flush error bit with two proven clear mechanisms: full stream-word reset at 0x004361AB and masked cleanup at 0x004367AB.",
+  "next_preferred_step":"Bounded caller identification for 0x0043679C/0x0043615C to name the lifecycle operations that clear flag 0x20."
+}

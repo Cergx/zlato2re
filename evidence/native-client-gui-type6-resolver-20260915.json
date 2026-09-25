@@ -1,0 +1,13 @@
+{
+  "date":"2026-09-15",
+  "binary":"E:/Games/zlato22/Client.dll",
+  "function":"0x120A2390",
+  "facts":[
+    "Input -1 returns -1 immediately.",
+    "The input is passed to object 0x12110EEC through vtable slot +0x28, with a 0x104-byte local buffer; failure returns -1.",
+    "Global 0x121112F0 field +0xA0 is then used as an object whose vtable slot +0 resolves the local buffer and input into an intermediate index; -1 returns -1.",
+    "The same +0xA0 object is queried through vtable slot +0x0C using that index; the returned record field +4 selects a jump-table case bounded by 0x1C.",
+    "Therefore object +0xC4 in type-6 GUI records is an indirect resource/event key consumed by a resolver pipeline, not a final GUI dispatch code."
+  ],
+  "remaining_boundary":"The switch at 0x120A2420..0x120A273E maps the resolved record type to the final integer; exact case meanings are a separate static target."
+}

@@ -1,0 +1,64 @@
+{
+  "date": "20260916",
+  "step": "read-only raw dispatch table mapping at 0x00481D7C",
+  "provenance": [
+    "G:/goldenLand2/game/GoldenLand.exe (read-only input)",
+    "evidence/pe-inventory.json",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:26747-26756"
+  ],
+  "input_integrity": {
+    "sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+    "size": 372736,
+    "inventory_sha256_match": true
+  },
+  "pe_mapping": {
+    "pe_header_offset": "0x00000100",
+    "optional_header_size": "0x00E0",
+    "section_table_offset": "0x000001F8",
+    "image_base": "0x00400000",
+    "sections": [
+      {"name":".text","virtual_address":"0x00001000","virtual_size":"0x0003F866","raw_offset":"0x00001000","raw_size":"0x00040000"},
+      {"name":".text1","virtual_address":"0x00041000","virtual_size":"0x000015A4","raw_offset":"0x00041000","raw_size":"0x00002000"},
+      {"name":".rdata","virtual_address":"0x00043000","virtual_size":"0x000012CF","raw_offset":"0x00043000","raw_size":"0x00002000"},
+      {"name":".data","virtual_address":"0x00045000","virtual_size":"0x00039E58","raw_offset":"0x00045000","raw_size":"0x00007000"},
+      {"name":".data1","virtual_address":"0x0007F000","virtual_size":"0x00007318","raw_offset":"0x0004C000","raw_size":"0x00008000"},
+      {"name":".rsrc","virtual_address":"0x00087000","virtual_size":"0x00001B78","raw_offset":"0x00054000","raw_size":"0x00002000"},
+      {"name":".reloc","virtual_address":"0x00089000","virtual_size":"0x00004280","raw_offset":"0x00056000","raw_size":"0x00005000"}
+    ],
+    "table_va": "0x00481D7C",
+    "rva": "0x00081D7C",
+    "mapped_section": ".data1",
+    "raw_offset": "0x0004ED7C",
+    "read_size": 76,
+    "hex_bytes": "00000000a95e4100036841005b674100476741002e67410086664100e76541006a654100ed644100b96441007964410039644100f9634100f5614100f15f4100a45f4100785f4100095f4100"
+  },
+  "method": "Read e_lfanew, PE32 Optional Header size and ImageBase, then start section headers at e_lfanew + 4 + 20 + SizeOfOptionalHeader = 0x1F8. Map VA to RVA, select the section containing the RVA, compute raw_offset = section_raw_offset + (RVA - section_RVA), and decode 19 little-endian DWORDs. No external file was modified; only derived mapping and bytes are stored here.",
+  "classification": {
+    "PROVEN": [
+      "The verified GoldenLand.exe hash matches evidence/pe-inventory.json.",
+      "The PE section table begins at 0x1F8 and decodes valid section names; VA 0x00481D7C maps to .data1 raw offset 0x4ED7C by section arithmetic, not by treating the VA as a file offset.",
+      "The DWORD at table index 18 is 0x00415F09.",
+      "The dispatcher uses table_base + raw_opcode*4 at 0x00415EF7, so raw opcode value 18 selects 0x00415F09.",
+      "The bounded check computes raw_opcode-1 and accepts the value when it is <=0x12; raw opcode 18 passes the observed gate."
+    ],
+    "INFERRED": [
+      "The table is a direct handler-pointer table for the opcode byte read at 0x00415EDD.",
+      "The table's index-zero null entry is likely a sentinel/default slot; no semantic name is assigned."
+    ],
+    "OPEN": [
+      "Semantic name of opcode 18 and the provider operation behind 0x00415F09.",
+      "Whether table entries outside the 19-read range are used by any reachable opcode value."
+    ],
+    "CONTRADICTED": [
+      "The prior claim that opcode identity was unavailable because the disassembly corpus lacked table data.",
+      "Any mapping based on the incorrect section-header offset or on direct VA-as-file-offset subtraction."
+    ]
+  },
+  "table_entries": [
+    "0x00000000", "0x00415EA9", "0x00416803", "0x0041675B", "0x00416747",
+    "0x0041672E", "0x00416686", "0x004165E7", "0x0041656A", "0x004164ED",
+    "0x004164B9", "0x00416479", "0x00416439", "0x004163F9", "0x004161F5",
+    "0x00415FF1", "0x00415FA4", "0x00415F78", "0x00415F09"
+  ],
+  "decision": "The hash-verified PE32 section mapping and exact raw bytes independently confirm table index 18 -> 0x00415F09. The previous malformed section dump is superseded; this evidence records the correct section-table offset and mapping formula."
+}

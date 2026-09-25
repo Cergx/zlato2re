@@ -1,0 +1,28 @@
+{
+  "schema": "zlato2re.native-menu-navigation.v1",
+  "process": {
+    "image": "GoldenLand.exe",
+    "pid": 17328,
+    "client_base": "0x12000000",
+    "window_hwnd": 18156148,
+    "window_foreground_verified": true
+  },
+  "real_probe": {
+    "method": "dynamic PostMessageW WM_MOUSEMOVE/LBUTTONDOWN/LBUTTONUP",
+    "client": [768, 236],
+    "screen": [777, 272],
+    "before": {"hwnd": 18156148, "pid": 17328, "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)"},
+    "after": {"hwnd": 18156148, "pid": 17328, "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)"},
+    "frames": [
+      {"path": "evidence/native-load-real-before-20260914.png", "state": "main_menu", "md5": "34f56738dbe5a06bcc4a0268262517d3"},
+      {"path": "evidence/native-load-real-after-20260914.png", "state": "main_menu_transition_not_confirmed", "md5": "ab06cd0a1fd02a54ef28cb9c1fe7e751"}
+    ]
+  },
+  "prior_frames": [
+    {"path":"evidence/native-post-start-20260914.png","state":"main_menu","md5":"1fd09b45f778fff6fcb24aafa7c2ad09"},
+    {"path":"evidence/native-load-menu-20260914.png","state":"main_menu_load_transition_not_confirmed","md5":"9b2eb74beef3eac0684c84c7cba01c84"},
+    {"path":"evidence/native-load-after-key-20260914.png","state":"main_menu_transition_not_confirmed","md5":"9a97ffdbb27175da9ec1ea23e38b7dc7"},
+    {"path":"evidence/native-load-list-20260914.png","state":"main_menu_transition_not_confirmed","md5":"4d2674809ec20276bd178f40886e3e65"}
+  ],
+  "conclusion": "A real dynamically targeted client-coordinate click was sent to the visible Load-button boundary. The foreground process remained the same and the after-frame did not confirm a save list or gameplay scene. No registration, comparator, phase-7, or BLK_DOOR runtime correlation is claimed."
+}

@@ -1,0 +1,8 @@
+{
+  "schema":"zlato2.native-input-slot74-callers.v1",
+  "owner":"GoldenLand.exe routine 0x0040AD04 is exposed through a container/object vtable slot +0x74.",
+  "executable_scan":{"patterns":["FF 50 74","FF 51 74","FF 52 74","FF 53 74","FF 55 74","FF 56 74","FF 57 74"],"matches":{"0x0040B22A":"call [EAX+0x74]","0x00411C80":"call [EDX+0x74]","0x00415038":"call [ESI+0x74]"}},
+  "contexts":{"0x0040B22A":"cleanup/wrapper routine 0x0040B21C calling receiver slots +0x70 and +0x74; not proven input update caller.","0x00411C80":"calls vtable +0x74 on global object [0x46D858] after helper calls; receiver not proven input object.","0x00415038":"calls vtable +0x74 on object [0x46D830] while processing a list; receiver not proven input object."},
+  "runtime_probe":{"pid":11324,"target":"Client.dll 0x120451CC","duration_seconds":25,"type7_hits":0,"event_counts":{"CREATE_PROCESS":1,"LOAD_DLL":81,"CREATE_THREAD":16,"EXCEPTION":1,"EXIT_THREAD":1},"result":"No valid type7 receiver was reached during this attached startup/menu capture; no receiver identity or +0xA8/+0xC4 sample was obtained."},
+  "next_boundary":"A valid gameplay/hover capture at Client.dll 0x120451CC remains required. Do not infer TDSC mapping from the three slot+0x74 matches without receiver-vtable identity."
+}

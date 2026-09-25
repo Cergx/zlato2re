@@ -1,0 +1,10 @@
+{
+  "schema":"zlato2.native-runtime-l1-3-type7-recapture.v2",
+  "status":"superseded-accounting",
+  "process":{"pid":18928,"scene":"L1_3"},
+  "targets":["Client.dll:0x120451CC","Client.dll:0x12047A6C","Client.dll:0x12040C28"],
+  "observed_exception_addresses":{"0x120451cc":1749,"0x12047a6c":37731},
+  "invalidated_claim":"The previous interpretation that 0x120451CC kind 0x53 was absent is not valid because rectangle breakpoint flood caused dispatch exceptions to be diverted through single-step handling before reliable hit-list capture.",
+  "replacement":"Use native-runtime-type7-only-accounting-20260915.json from isolated target capture; it reports raw_target_counts=hits=5991, context_failures=0, and sampled +0xA8=0x54.",
+  "source":"artifact://7370; replacement artifact://7376"
+}

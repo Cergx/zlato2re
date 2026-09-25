@@ -1,0 +1,30 @@
+{
+  "vtable": "0x0047FCE0",
+  "owner": "native input container (this), not F88/F8C/F90 DirectInput COM devices",
+  "proof": "0x0040C1DF writes [this]=0x0047FCE0",
+  "slots": {
+    "0x08": "0x0040A518 container message adapter",
+    "0x0C": "0x0040A5AC container indexed lookup",
+    "0x10": "0x0040A5D8 container indexed lookup",
+    "0x14": "0x0040A604 container indexed lookup",
+    "0x18": "0x0040A630 active-binding predicate",
+    "0x1C": "0x0040C3B4 container getter [this+0xF94]",
+    "0x20": "0x0040C3AC container getter [this+0xF98]",
+    "0x24": "0x0040C284 container state getter",
+    "0x2C": "0x0040C38C container transition predicate",
+    "0x44": "0x0040C2C8 container getter F58",
+    "0x48": "0x0040C2B4 container getter F5C",
+    "0x4C": "0x0040C2A0 container getter F60",
+    "0x68": "0x0040B230 container lifecycle helper",
+    "0x6C": "0x0040B21C container wrapper invoking slots +0x70/+0x74",
+    "0x70": "0x0040A67C container state poll/reconciliation",
+    "0x74": "0x0040AD04 container repeat-state update"
+  },
+  "owned_com_objects": {
+    "F88": "DirectInput root object",
+    "F8C": "GUID_SysMouse device",
+    "F90": "GUID_SysKeyboard device"
+  },
+  "critical_boundary": "Calls through F88/F8C/F90 use runtime DirectInput COM vtables and must not be resolved to this container vtable.",
+  "timestamp_utc": "2026-09-13T11:00:00Z"
+}

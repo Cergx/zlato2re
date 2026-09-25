@@ -1,0 +1,5 @@
+{
+  "command": "tasklist /FI IMAGENAME eq GoldenLand.exe /FO CSV /NH",
+  "stdout": "INFO: No tasks are running which match the specified criteria.",
+  "process_present": false
+}

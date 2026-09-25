@@ -1,0 +1,38 @@
+{
+  "scope":"bounded behavioral recovery of Server.dll provider vtable slot +0x2C implementation",
+  "provenance":{
+    "source":"evidence/native-server-full-disassembly-20260916.txt",
+    "source_sha256":"407dcf3bbb495d0df70c22fdfe4303e26f4c6f84b2cbb681166d71f1515e4669",
+    "entry":"0x140334D8",
+    "bounded_body":"0x140334D8-0x14033F07",
+    "normal_return":"0x14033E9B",
+    "vtable":"0x14092EA0",
+    "slot":"+0x2C",
+    "caller_contract":"evidence/native-server-registration-ec2c-argument-contract-20260916.json",
+    "caller_contract_validator":"evidence/native-server-registration-ec2c-argument-contract-20260916-validator.py",
+    "caller_contract_callsite":"0x1404EC2C",
+    "caller_contract_validator_sha256":"cd77aea8ce459cd0e340aadf66194827722e34ca01f9f2097dc455cc0251108b"
+  },
+  "PROVEN":[
+    "The caller contract proves that 0x1404EC2C reads [EBP+0x08] and forwards it as the first payload/key pointer to provider vtable slot +0x2C; this is caller-side ABI evidence, not a direct [EBP+0x08] read inside 0x140334D8.",
+    "The bounded body of 0x140334D8 has no direct read of [EBP+0x08]; whether the forwarded payload affects behavior transitively remains unresolved.",
+    "It calls host object [0x140891BC]+0x98 through vtable slot +0x04 and then host object [0x140891BC] through slot +0xC8 before processing context state.",
+    "It sets global 0x14079108 to 5 and clears globals 0x14088DC0 and 0x14088DBC.",
+    "It scans bitmap-backed indexed arrays rooted at context offsets +0x2568 and +0x1CF8, using context count fields +0x256C and +0x1CFC; matching entries dispatch through record vtable slots +0x20 and +0x14, with conditional cleanup through slot +0x28.",
+    "It resets context fields +0x605C, +0x2110, +0x267C and calls helper 0x14016210.",
+    "It conditionally uses shared service global 0x14088E30 through vtable slot +0x54, compares the returned string with 0x1408C854, and may call helper 0x14032C2C or 0x1404BED0.",
+    "It clears/reinitializes context-owned buffers and records around +0x1CF4, +0x1CF8, +0x1CFC, +0x1D00 and +0x1CDC, then releases saved entries through helpers 0x14005D18, 0x1400579C, 0x14005BCC and 0x140059B4.",
+    "The normal epilogue restores saved registers and returns with plain RETL at 0x14033E9B; no explicit EAX assignment establishes a documented scalar result, and final EAX may be incidental to the callee reached at 0x14033E8C."
+  ],
+  "INFERRED":[
+    "The slot implements a context-wide transition/reset or dispatch pass rather than a simple indexed getter.",
+    "The context object is likely the provider-owned state whose arrays and counters are consumed by this routine."
+  ],
+  "OPEN":[
+    "Exact semantic names for context offsets and bitmap record types.",
+    "Whether the caller-forwarded payload affects behavior through an indirect side path.",
+    "Meaning of the host vtable calls at +0x98/+0xC8 and shared-service slot +0x54."
+  ],
+  "CONTRADICTED":[],
+  "result":"slot_2c_behavior_partially_recovered"
+}

@@ -1,0 +1,32 @@
+{
+  "date": "2026-09-16",
+  "step": "producer linkage for parser+0x11C stream",
+  "provenance": [
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:29125-29136",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:24634-24678",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:24679-24699",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:24871-24883"
+  ],
+  "classification": {
+    "PROVEN": [
+      "Routine 0x00417FB8 sets EBX=parser+0x11C at 0x00417FC6, sets ECX=parser+0x110 at 0x00417FCC, pushes EBX then literal 1, and calls 0x00414324 at 0x00417FD1.",
+      "Because 0x00414324 returns with ret $8, its two explicit logical arguments are (1, parser+0x11C): the caller pushes parser+0x11C first and literal 1 second, so after the callee prologue [ESP+0x2558]=1 and [ESP+0x255C]=parser+0x11C.",
+      "At 0x00414333-0x0041434E, 0x00414324 loads the saved receiver from the ECX slot and loads the two explicit arguments from [ESP+0x2558]/[ESP+0x255C] before forwarding them to 0x00414AFC.",
+      "On the observed copy branch, after 0x004143BC confirms EBP != -1 and 0x004143C9/0x004143CC confirm ESI == -1, 0x004143EE writes produced byte count EBP to [ESP+0x255C]+0x2008. With the stack mapping above, that destination is parser+0x11C.",
+      "On the alternate branch, 0x0041466E reloads EBX from [ESP+0x255C], preserves the high bit of [EBX], and 0x00414681 writes the computed length to [EBX]+0x2008. The same stack mapping proves this destination is also parser+0x11C."
+    ],
+    "INFERRED": [
+      "0x00414324 is the producer that fills parser+0x11C before 0x00417FB8 scans and dispatches entries.",
+      "The literal argument 1 selects the producer mode used for this parser stream."
+    ],
+    "OPEN": [
+      "Whether 0x004143EE is reached on every successful producer invocation or only when the intermediate output marker is -1.",
+      "The exact payload format produced by 0x00414AFC and the indirect call at 0x004143A6."
+    ],
+    "CONTRADICTED": [
+      "The hypothesis that parser+0x11C has no statically connected producer writer.",
+      "The hypothesis that the 0x004143EE writer is only a detached generic object-base write with no caller-specific identity."
+    ]
+  },
+  "decision": "Promote both producer writer branches to parser+0x11C: 0x004143EE writes the observed copy-path length and 0x00414681 writes the alternate-path length after reloading the same [ESP+0x255C] output pointer. Keep branch reachability and payload format open."
+}

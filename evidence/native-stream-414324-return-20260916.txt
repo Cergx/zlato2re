@@ -1,0 +1,44 @@
+
+E:/Games/zlato22/GoldenLand.exe:	file format coff-i386
+
+Disassembly of section .text:
+
+00401000 <.text>:
+  414780: c8 51 c1 e9                  	enter	$-0x3eaf, $-0x17        # imm = 0xC151
+  414784: 02 f3                        	addb	%bl, %dh
+  414786: a5                           	movsl	(%esi), %es:(%edi)
+  414787: 59                           	popl	%ecx
+  414788: 83 e1 03                     	andl	$0x3, %ecx
+  41478b: f3 a4                        	rep		movsb	(%esi), %es:(%edi)
+  41478d: 03 d0                        	addl	%eax, %edx
+  41478f: eb b2                        	jmp	0x414743 <.text+0x13743>
+  414791: 8b f0                        	movl	%eax, %esi
+  414793: 83 e6 07                     	andl	$0x7, %esi
+  414796: e9 76 fd ff ff               	jmp	0x414511 <.text+0x13511>
+  41479b: 8b 0c 24                     	movl	(%esp), %ecx
+  41479e: e9 8a fd ff ff               	jmp	0x41452d <.text+0x1352d>
+  4147a3: 33 c0                        	xorl	%eax, %eax
+  4147a5: 81 c4 44 25 00 00            	addl	$0x2544, %esp           # imm = 0x2544
+  4147ab: 5b                           	popl	%ebx
+  4147ac: 5d                           	popl	%ebp
+  4147ad: 5e                           	popl	%esi
+  4147ae: 5f                           	popl	%edi
+  4147af: c2 08 00                     	retl	$0x8
+  4147b2: 33 c0                        	xorl	%eax, %eax
+  4147b4: 81 c4 44 25 00 00            	addl	$0x2544, %esp           # imm = 0x2544
+  4147ba: 5b                           	popl	%ebx
+  4147bb: 5d                           	popl	%ebp
+  4147bc: 5e                           	popl	%esi
+  4147bd: 5f                           	popl	%edi
+  4147be: c2 08 00                     	retl	$0x8
+  4147c1: 90                           	nop
+  4147c2: 90                           	nop
+  4147c3: 90                           	nop
+  4147c4: 57                           	pushl	%edi
+  4147c5: 56                           	pushl	%esi
+  4147c6: 55                           	pushl	%ebp
+  4147c7: 53                           	pushl	%ebx
+  4147c8: 83 ec 20                     	subl	$0x20, %esp
+  4147cb: 8b f9                        	movl	%ecx, %edi
+  4147cd: 8b 07                        	movl	(%edi), %eax
+  4147cf: 85 c0                        	testl	%eax, %eax

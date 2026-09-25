@@ -1,0 +1,43 @@
+{
+  "artifact": "native-server-owner-plus20-side-effect-census",
+  "status": "historical_superseded_direct_literal_store_census",
+  "superseded_by": [
+    "evidence/native-server-owner-plus20-bitmap-resize-contract-20260916.json",
+    "evidence/native-server-owner-plus20-bitmap-consumer-contract-20260916.json"
+  ],
+  "date": "2026-09-16",
+  "source": "evidence/native-server-full-disassembly-20260916.txt",
+  "source_sha256": "407dcf3bbb495d0df70c22fdfe4303e26f4c6f84b2cbb681166d71f1515e4669",
+  "validator": "evidence/native-server-owner-plus20-side-effect-census-20260916-validator.py",
+  "validator_sha256": "72c6f161c1409de08675cb25c339002df090383244c1a139afec39a2752ed5c9",
+  "scope": "All positive 0x20(%eax|%ebx|%ecx|%edx|%esi|%edi|%ebp) memory references in the disassembly; negative stack offsets and ESP-based locals excluded.",
+  "contract": {
+    "PROVEN": [
+      "The complete scoped census contains 441 positive +0x20 register-based memory references, including 163 movl store forms.",
+      "Only two scoped stores have a preceding absolute owner load within 100 disassembly rows: 0x1404DA38 and 0x1405CB22; neither is proven to alias the owner.",
+      "0x1404DA38 is a +0x20 store, but its base EDX is the function input/local object established at 0x1404D733..0x1404D751; no owner alias reaches that store.",
+      "0x1405CB22 is a generic object-field store; its ECX base is not established as the global owner, and the preceding owner load belongs to an earlier function.",
+      "The direct constructor initialization writer is 0x1404BCEE, where saved constructor ECX is restored into EDX before the +0x20 store.",
+      "No additional direct literal global-owner +0x20 store was proven by this complete scoped side-effect census; the semantic helper writer is recorded separately in native-server-owner-plus20-bitmap-resize-contract-20260916.json."
+    ],
+    "INFERRED": [
+      "0x1404DA38 clears a local object's pointer field and then clears its associated buffer; it is an object reset path."
+    ],
+    "OUT_OF_SCOPE": [
+      "Semantic helper-based population is excluded from this direct literal-store census and is proven in native-server-owner-plus20-bitmap-resize-contract-20260916.json."
+    ],
+    "CONTRADICTED": [
+      "0x1404DA38 writes global owner+0x20.",
+      "An absolute owner load within a fixed window proves alias for every nearby +0x20 reference."
+    ]
+  },
+  "result": {
+    "scoped_positive_plus20_memory_reference_lines": 441,
+    "scoped_plus20_store_lines": 163,
+    "owner_context_candidates_within_80_rows": 63,
+    "owner_context_store_candidates_within_100_rows": ["0x1404DA38", "0x1405CB22 (function-boundary false-positive)"],
+    "proven_new_global_owner_plus20_writers": [],
+    "status": "direct_literal_store_census_resolved_helper_writer_identified_separately"
+  },
+  "provenance": ["evidence/native-server-full-disassembly-20260916.txt"]
+}

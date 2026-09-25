@@ -1,0 +1,31 @@
+{
+  "schema": "zlato2re.native-ui-script-object-map.v3",
+  "authority": "evidence/native-mechanics-source-contracts.json",
+  "scripts": {
+    "main_menu.scr": {"objects":6,"contract":"Play, Load, Network Game, Settings, About, Exit"},
+    "options_menu.scr": {"objects":17,"contract":"sliders/check buttons/simple buttons"},
+    "save_load_menu.scr": {"objects":6,"contract":"Close=1, OK=2, page selectors=3..6"},
+    "game_menu.scr": {"objects":6,"contract":"in-game menu object set"},
+    "about_menu.scr": {"objects":1,"contract":"Close button"},
+    "multiplayer_menu.scr": {"objects":5,"contract":"4 buttons + 1 listbox"},
+    "select_player_menu.scr": {"objects":5,"contract":"4 buttons + 1 listbox"},
+    "create_player_menu.scr": {"objects":3,"contract":"2 buttons + 1 listbox"},
+    "create_game_menu.scr": {"objects":5,"contract":"2 buttons + edit + check button + listbox"},
+    "magic_book.scr": {"objects":30,"contract":"24 buttons + 6 check buttons"},
+    "hero_generator.scr": {"objects":111,"contract":"106 buttons + 4 check buttons + 1 edit"},
+    "skills_gui.scr": {"objects":26,"contract":"15 buttons + 7 check buttons + 4 dropdown containers"},
+    "diary.scr": {"objects":10,"contract":"5 buttons + 5 check buttons"},
+    "globalmap.scr": {"objects":2,"contract":"2 buttons"},
+    "relax.scr": {"objects":6,"contract":"6 buttons"},
+    "aimed_gui.scr": {"objects":7,"contract":"7 buttons"},
+    "icons_button.scr": {"objects":3,"contract":"3 buttons"},
+    "stacks_gui.scr": {"objects":7,"contract":"6 buttons + 1 slider"},
+    "status_bar.scr": {"objects":2,"contract":"2 buttons"}
+  },
+  "runtime_provenance": {
+    "current_pid_40976": {"window_hwnd":3672958,"proven": ["main_menu_rendered"],"not_proven_same_process":["character_creation","all_menu_actions","gameplay_mechanics"]},
+    "legacy_pid_20468": {"window_hwnd":16125160,"artifacts":["native-enter-attempt.json","native-nav-attempt.json","native-dik1-attempt.json","native-tab-enter-attempt.json"],"status":"separate; do not merge"}
+  },
+  "encoding":"CP1251; no UTF-16 heuristic labels stored",
+  "caveat":"Object contracts are source authority only; same-process runtime before/after evidence is required for handlers and mechanics."
+}

@@ -1,0 +1,36 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded backing-byte producer census with control-flow qualification",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:71923-71949",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:72042-72098",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:72169-72201",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74661-74723",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74786-74848"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x0043BF55 writes byte values into the backing stream at its current stream pointer and advances/rewires stream records when the requested extent crosses a boundary.",
+      "0x0043C079 writes the requested value byte directly to the caller-provided backing slot at 0x0043C0D8-0x0043C0DB and updates the corresponding page record first field with the remaining quantity.",
+      "The only 0x0043C079 callsite in the extracted disassembly is 0x0043A270: its push sequence (EDI, EBX, [EBP+0x0C], [EBP-0x4]) maps EBX to C079's third stack argument at [EBP+0x10]; EBX is the nonzero BCB1 return from 0x0043A24E, so C079's backing-slot byte input is specifically the BCB1-derived object.",
+      "The 0x0043A216-0x0043A274 branch is selected when global 0x0047DD08 == 2; it aligns size to 16 bytes, computes aligned_size >> 4, and passes that value to 0x0043C079. This proves the mode-2 allocation producer stores a 16-byte-block count in the backing slot.",
+      "The separate 0x0043A0D6 mode-3 path does not reach 0x0043C079 in this control-flow window; its scaling evidence remains attributed only to its own helpers.",
+      "The mode-2 consumer at 0x0043A3BB-0x0043A3BE decodes a backing slot as byte_code << 4, proving the mode-2 allocation producer/consumer contract treats the slot byte as a 16-byte-block count."
+    ],
+    "INFERRED":[
+      "Backing slots are compact extent descriptors whose normal mode-2 allocation producer value is a 16-byte-block count.",
+      "0x0043BF55 likely rewrites/merges these descriptors during placement adjustment, while 0x0043C079 creates or updates them on the aligned mode-2 allocation path.",
+      "The page first field may intentionally aggregate descriptor codes, with decoded size obtained only by multiplying a slot code by 16."
+    ],
+    "OPEN":[
+      "Exact first-field invariant when cleanup path 0x00437456 -> 0x0043BD08 adds a raw slot byte.",
+      "Whether zero-byte slots mean free space in every stream state or only during merge scanning.",
+      "How the separate 0x0043A0D6 mode-3 path's scaling relates to this mode-2 producer."
+    ],
+    "CONTRADICTED":[
+      "The claim that no backing-byte producer is known: 0x0043BF55 and 0x0043C079 contain direct byte stores.",
+      "The claim that 0x0043A0D6 itself reaches 0x0043C079; its mode-3 path is distinct from the mode-2 branch at 0x0043A216."
+    ]
+  },
+  "decision":"Attribute 16-byte-block backing-slot encoding to the mode-2 0x0043A216-0x0043A274 branch and its 0x0043A376 consumer; keep 0x0043A0D6 as a separate mode-3 path and cleanup first-field semantics open."
+}

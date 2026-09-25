@@ -1,0 +1,82 @@
+{
+  "schema": "zlato2re.inventory.v1",
+  "status": "STATIC_ONLY",
+  "generated_from": [
+    "runtime/inventory.json",
+    "resources/pak-base-manifest.json",
+    "resources/pak-patch-manifest.json",
+    "tools/address-manifest.json",
+    "tools/capture_pe_inventory.py",
+    "tools/extract_address_ranges.py",
+    "CMakeLists.txt",
+    "probe/README.md",
+    "replay/README.md"
+  ],
+  "static_artifacts": {
+    "pe_inventory": "evidence/pe-inventory.json",
+    "client_disassembly_ranges": "evidence/client-disassembly-ranges.json",
+    "pe_inventory_scope": "original and DXWnd runtime modules: GoldenLand.exe, Client.dll, Server.dll, dare.dll, protect.dll, version.dll",
+    "disassembly_scope": "all 10 ranges from tools/address-manifest.json; requested and extracted boundaries are recorded; mask_parity, mask_selection, and door_toggle are boundary-adjusted to containing instructions"
+  },
+  "runtime": {
+    "original_root": "E:\\Games\\zlato2",
+    "dxwnd_root": "E:\\Games\\zlato22",
+    "launcher": "runtime/launcher/start-dxwnd.cmd",
+    "original_and_dxwnd_game_hashes_match": true,
+    "dxwnd_wrapper": {
+      "path": "version.dll",
+      "sha256": "81a67d01f7ba6c4739f399d5ffe59dfd76244ec3cd33c3e0233ebb9376eb3a2a"
+    },
+    "original_modules": {
+      "GoldenLand.exe": {"sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff", "size": 372736},
+      "Client.dll": {"sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16", "size": 1331200},
+      "Server.dll": {"sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837", "size": 589824},
+      "dare.dll": {"sha256": "5060b2a671619744e09b3b1fea9354be023a89d8759f5083df3bdaa20d2d9a31", "size": 208896},
+      "protect.dll": {"sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "size": 0}
+    },
+    "exports": {
+      "GoldenLand.exe": "no named exports reported by llvm-readobj",
+      "Client.dll": ["GetClientAPI"],
+      "Server.dll": ["GetServerAPI"],
+      "dare.dll": "89 stdcall exports reported by llvm-readobj",
+      "protect.dll": "empty file; no PE exports",
+      "version.dll": "DXWnd wrapper captured; exports recorded in evidence/pe-inventory.json"
+    },
+    "headers_imports_sections_strings": "complete raw outputs for every existing original and DXWnd module are in evidence/pe-inventory.json",
+    "saves": {
+      "original": ["slot0.sav", "slot1.sav", "slot2.sav", "slot3.sav", "slot4.sav", "slot5.sav", "slot6.sav"],
+      "dxwnd": ["slot0.sav", "slot1.sav", "slot2.sav", "slot3.sav", "slot4.sav", "slot5.sav", "slot6.sav", "slot7.sav", "slot8.sav", "slot9.sav", "Вертас.hero"],
+      "stage_progression_notes": "OPEN"
+    }
+  },
+  "resources": {
+    "base_archives": 10,
+    "base_entries": 33646,
+    "base_families": ["engineres", "items", "levels", "magic", "music", "persons", "scripts", "sdb", "sounds", "wear"],
+    "patch_archives": 6,
+    "patch_entries": 595,
+    "patch_revisions": ["engineres.update.3.pak", "items.update.3.pak", "levels.update.3.pak", "scripts.update.3.pak", "sdb.update.3.pak", "sounds.update.3.pak"],
+    "overlay_policy": "base plus exactly one selected patch; never merge revisions",
+    "clean_stage": "OPEN; resources/unpacked is legacy-mixed"
+  },
+  "subsystems": {
+    "scripts": "OPEN",
+    "dialogue": "OPEN",
+    "levels": "OPEN",
+    "persons": "OPEN",
+    "items": "OPEN",
+    "combat": "OPEN",
+    "trade": "OPEN",
+    "travel": "OPEN",
+    "audio": "STATIC_ONLY: dare.dll exports and resource family present",
+    "ui": "OPEN",
+    "rendering": "STATIC_ONLY: bounded Client.dll disassembly facts available",
+    "native_abi": "STATIC_ONLY: GetClientAPI/GetServerAPI exports; recorder not attached"
+  },
+  "next_bounded_slice": {
+    "name": "native Client API and phase-7 recorder attachment",
+    "fixture": "fixtures/l1_3-door-254-110.md",
+    "static_addresses": ["0x1202effc", "0x1202bbdc", "0x1202e148", "0x1202e410", "0x1202c6f0", "0x1202f17c", "0x1202f774", "0x1202f317", "0x1202b4b0"],
+    "native_trace": "OPEN; no runtime trace claimed"
+  }
+}

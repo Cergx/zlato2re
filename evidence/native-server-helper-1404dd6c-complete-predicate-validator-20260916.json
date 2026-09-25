@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "checks": {
+    "bound": true,
+    "bitmap_byte_load": true,
+    "bitmap_gate": true,
+    "byte_identity": true,
+    "bit_mask": true,
+    "table_compare": true,
+    "complete_claim": true,
+    "provenance": true
+  },
+  "artifact": "evidence/native-server-helper-1404dd6c-indexed-write-consumer-search-20260916.json"
+}

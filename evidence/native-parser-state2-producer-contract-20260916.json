@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded backward trace of state-2 writer 0x0041726A",
+  "provenance":["evidence/native-parser-state2-producer-416eb0-20260916.txt","evidence/native-parser-entry-state-writers-contract-20260916.json"],
+  "classification":{
+    "PROVEN":["State 2 is written at 0x0041726A only after 0x0041351C returns on the preceding path.","Before that write, the routine selects an entry via the +0x2130 family, computes an entry-relative index using the same 0x9FCB9135/shift-14 transform, and calls provider vtable slot +0x48.","The routine then performs the state-2 write and initializes entry data beginning at +0x418; it also sets +0x2418=1 and copies a provider-derived value into +0x2428 and +0x242C.","The surrounding loader scans entries with stride 0x6688 and uses 0x00414A98 to match stream-derived data against entry fields +0x2628/+0x2634 and parser-local metadata.","No direct constant write of entry+0x100=1 was found in the searched disassembly text."],
+    "INFERRED":["0x0041726A is a record-load/activation path: provider slot +0x48 and 0x0041351C prepare the entry, then state 2 marks it active.","The matching loop likely chooses which entry receives state 2 based on shallow identity and stream metadata comparisons."],
+    "OPEN":["Exact contract of 0x0041351C and provider slot +0x48.","Whether state 1 is written indirectly or represented by a non-constant assignment.","Exact trigger/caller of the containing loader routine."],
+    "CONTRADICTED":["The hypothesis that state 2 is written without a preceding provider/load operation; the observed writer follows 0x0041351C and provider slot +0x48 preparation."]
+  },
+  "decision":"Treat 0x0041726A as confirmed activation of a matched entry after provider preparation; do not assign state-1 semantics from absence of a constant writer.",
+  "next_preferred_step":"Inspect 0x0041351C and provider vtable slot +0x48, starting with their immediate argument/return contracts."
+}

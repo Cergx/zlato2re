@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "checks": {
+    "contract_type3_b0": true,
+    "validator_type3_b0": true,
+    "validator_type4_split": true,
+    "artifact_type3": true,
+    "artifact_type4": true,
+    "early_rejection": true,
+    "scope": true,
+    "validator_status": true
+  },
+  "contract": "evidence/native-server-provider-slot64-contract-20260916.json",
+  "branch_validator": "evidence/native-server-provider-slot64-branch-validator-20260916.json"
+}

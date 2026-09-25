@@ -1,0 +1,74 @@
+{
+  "date": "20260916",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "shared_service": {
+    "global": "0x12110F3C",
+    "source": "GetClientAPI copies host API +0xA4 into this global at 0x120CA981",
+    "native_vtable": "shared service vtable slot +0x0C resolves to GoldenLand.exe 0x00427FAC"
+  },
+  "native_slot_mapping": {
+    "slot_0x0C": "GoldenLand.exe 0x00427FAC -> 0x00403754; TDSC name registry returns associated loop index or -1",
+    "slot_0x1C": "GoldenLand.exe 0x00427F4C; computes object+0x334+(index*0x114), returning the expanded TDSC record pointer",
+    "slot_0x34": "GoldenLand.exe 0x00427FC0; returns object+0x3D564, the first element of the counted trigger descriptor array"
+  },
+  "excluded_nearby_call": {
+    "site": "0x1207DA30",
+    "reason": "bounded disassembly loads Client global 0x12110F38, not shared service global 0x12110F3C; excluded to avoid conflating callback/context objects"
+  },
+  "consumers": [
+    {
+      "caller_identity": "EF_DOOR initializer/resource path 0x12038D94; bounded range begins at its post-copy/resource-resolution tail",
+      "lookup_sites": ["0x12038F15", "0x12038F77"],
+      "predecessor": "the EF_DOOR path first invokes service vtable slot +0x2C with descriptor/object field +0x08; the returned object is held in EBX",
+      "call": "loads Client service global 0x12110F3C and unconditionally invokes vtable slot +0x0C with EBX+0x10C and EBX+0x214 respectively; there is no test/branch before these lookups",
+      "result_use": "The slot +0x1C and slot +0x34 calls execute without a lookup-result branch. The descriptor formula is meaningful only for nonnegative indices: each such index is passed to slot +0x1C, returning expanded TDSC pointers at +0x198/+0x19C; slot +0x34 returns the descriptor-array base, and the code computes descriptor_base + (0xC8 * [resolved_TDSC_record+0x110]) into descriptor-entry pointers at +0x1A4/+0x1A8. Later code reads descriptor-entry +0xB4/+0xB8 together with TDSC record +0x108/+0x10C. Fallback -1 propagation and derived-pointer validity are not proven.",
+      "provenance": "the TDSC lookup strings are fields at offsets +0x10C/+0x214 of the intermediate record returned by the EF_DOOR slot +0x2C accessor; the second lookup is followed by the same +0x1C/+0x34 and descriptor-entry derivation sequence."
+    }
+  ],
+  "trigger_descriptor_entry_derivation": {
+    "shape": "successful TDSC index -> expanded record via slot_0x1C; descriptor entry = descriptor_base + (0xC8 * [resolved TDSC record +0x110]) via slot_0x34",
+    "stride": "0xC8 (200 decimal), matching the native trigger descriptor-array entry stride",
+    "index_field": "resolved expanded TDSC record +0x110",
+    "client_fields": ["+0x1A4", "+0x1A8"],
+    "paired_reads": "related geometry consumer reads descriptor-entry +0xB4/+0xB8 with TDSC record +0x108/+0x10C; receiver-field identity across +0x1A4/+0x1A8 and +0x184/+0x188 remains bounded"
+  },
+  "descriptor_geometry_consumer": {
+    "function": "Client.dll 0x120391F0",
+    "fact": "The consumer reads resolved TDSC record pointer +0x184 and descriptor-entry pointer +0x188, then combines TDSC +0x108/+0x10C with descriptor-entry +0xB4/+0xB8 to form rectangle bounds and tests them against the caller rectangle.",
+    "result": "Returns 1 when the caller rectangle overlaps the derived trigger rectangle; otherwise returns 0.",
+    "verification_range": "0x120391F0..0x12039241"
+  },
+  "guarded_1a8_consumer": {
+    "function": "Client.dll 0x1202BB10",
+    "fact": "The comparator reads current +0x1A8, then branches on (other+0x14)&0x3E. In the kind-8 branch it tests current +0x24 first and, if zero, tests other +0x24; when either state is nonzero it subtracts other +0x1A8, otherwise it uses +0x1AC.",
+    "boundary": "This is a separate guarded consumer of +0x1A8; it does not establish an unconditional trigger-geometry meaning."
+  },
+  "activation_relation": {
+    "method": "Client.dll 0x12039244",
+    "fact": "The same kind-20 object uses +0x184/+0x188 and TDSC +0x108/+0x10C with the descriptor-entry +0xB4/+0xB8 rectangles as an x/y acceptance gate; success sets +0x3BC to 1 and failure leaves it cleared.",
+    "correlation": "This independently supports the rectangle consumer as an activation/trigger-resource gate, while preserving the bounded identity distinction between +0x1A4/+0x1A8 and +0x184/+0x188."
+  },
+  "caller_search": {
+    "method": "textual call-target scan of G:/ws/zlato2/.tmp/Client.full.dis",
+    "result": "No direct decoded call to 0x120391F0 was found in the searched window.",
+    "limit": "The search tool reported a 4-MB window cap; this is not an exhaustive no-caller proof. Indirect/table dispatch remains possible."
+  },
+  "ef_door_finalization": {
+    "helper": "Client.dll 0x12038D38",
+    "fact": "After the TDSC-derived fields are populated, the EF_DOOR path passes a computed mode flag to 0x12038D38; the helper updates resource state through global 0x121103E0, adjusts the handle at current +0x1A0, calls 0x12038CC4, and stores the flag at current +0x3E0.",
+    "boundary": "This finalization path confirms the caller identity and downstream state transition, but it does not copy a native TDSC record into the EF_DOOR descriptor or prove a BLK_DOOR handoff."
+  },
+  "interpretation": "The two Client slot +0x0C lookups and subsequent slot +0x1C/+0x34 calls are unconditional; the descriptor formula is meaningful only for nonnegative indices. Client.dll resolves valid indices to object+0x334+(index*0x114), then computes descriptor_base + (0xC8 * [resolved TDSC record +0x110]) from the slot +0x34 descriptor base. The resulting trigger descriptor-entry pointers are stored at Client +0x1A4/+0x1A8; a related geometry consumer reads descriptor-entry +0xB4/+0xB8 together with TDSC +0x108/+0x10C. Fallback -1 propagation and derived-pointer validity are not proven. This proves a Client-to-expanded-TDSC/trigger-resource bridge, but not an EF_DOOR descriptor handoff.",
+  "limits": [
+    "The complete semantic type of the slot +0x2C predecessor record remains unassigned in this slice.",
+    "The caller-local lookup strings are not yet correlated to a specific BLK_TDSC serialized field name at runtime.",
+    "No new runtime trace was collected; conclusions are bounded static evidence."
+  ],
+  "verification": {
+    "disassembly": ["0x12038D38..0x12038D92", "0x12038D94..0x1203901E", "0x12039161..0x1203918E", "0x120391F0..0x12039241", "0x1202BB10..0x1202BC60", "GoldenLand.exe:0x00426000..0x004260DB"],
+    "excluded_disassembly_check": "0x1207D9EB..0x1207DAD0 uses global 0x12110F38 and is not a shared-root TDSC consumer",
+    "native_accessor": "GoldenLand.exe 0x00427FAC",
+    "json_status": "written"
+  },
+  "status": "Client-to-native TDSC name/index consumer bridge statically verified"
+}

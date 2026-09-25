@@ -1,0 +1,72 @@
+{
+  "binary": "E:\\Games\\zlato22\\GoldenLand.exe",
+  "global": "0x00454A48",
+  "references": [
+    {
+      "file_offset": "0x1d9c4",
+      "va": "0x41d9c4"
+    },
+    {
+      "file_offset": "0x1da0f",
+      "va": "0x41da0f"
+    },
+    {
+      "file_offset": "0x1da5b",
+      "va": "0x41da5b"
+    },
+    {
+      "file_offset": "0x1daa4",
+      "va": "0x41daa4"
+    },
+    {
+      "file_offset": "0x1dab8",
+      "va": "0x41dab8"
+    },
+    {
+      "file_offset": "0x1e15e",
+      "va": "0x41e15e"
+    },
+    {
+      "file_offset": "0x1e16a",
+      "va": "0x41e16a"
+    },
+    {
+      "file_offset": "0x1e212",
+      "va": "0x41e212"
+    },
+    {
+      "file_offset": "0x2d679",
+      "va": "0x42d679"
+    },
+    {
+      "file_offset": "0x2d7e9",
+      "va": "0x42d7e9"
+    },
+    {
+      "file_offset": "0x2d7fc",
+      "va": "0x42d7fc"
+    },
+    {
+      "file_offset": "0x2de68",
+      "va": "0x42de68"
+    },
+    {
+      "file_offset": "0x2debb",
+      "va": "0x42debb"
+    },
+    {
+      "file_offset": "0x2df1a",
+      "va": "0x42df1a"
+    }
+  ],
+  "classification": {
+    "PROVEN": [
+      "Raw little-endian references to parser global enumerated."
+    ],
+    "INFERRED": [],
+    "OPEN": [
+      "Which references are reads, writes, or embedded data."
+    ],
+    "CONTRADICTED": []
+  }
+}

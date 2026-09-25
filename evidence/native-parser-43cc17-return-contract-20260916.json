@@ -1,0 +1,30 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded downstream analysis of 0x0043CC17 bulk-copy caller",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:75860-75939",
+    "evidence/native-parser-438750-bulk-copy-contract-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "Immediately before 0x0043CC17, the caller computes EBP as a byte count at 0x43CC01 and has source pointer EDI and destination pointer ESI from the preceding parse/allocation path.",
+      "At 0x43CC14-0x43CC17 it pushes EBP, EDI, and ESI; under the proven cdecl ABI this passes dst=ESI, src=EDI, count=EBP to 0x00438750.",
+      "After 0x00438750 returns, the caller adjusts the stack at 0x43CC1C without testing or copying EAX, then calls indirect slot 0x4430C8 with EDI and returns its prior ESI state at 0x43CC26.",
+      "Therefore this caller ignores the destination-pointer return because the destination pointer is already held in ESI and the subsequent result path is driven by the separate 0x4430C8 call and the preserved ESI value."
+    ],
+    "INFERRED":[
+      "0x0043CC17 is a preparation/copy stage whose externally relevant result is the separately maintained ESI/output state, not 0x00438750's return register.",
+      "The indirect 0x4430C8 call likely commits or registers the copied data, but its exact contract is not established by this slice."
+    ],
+    "OPEN":[
+      "Exact semantics of indirect slot 0x4430C8 and whether it consumes EDI as source/metadata.",
+      "How the prior allocation path establishes ESI as destination and EDI as source for all inputs.",
+      "Whether other 0x00438750 callers similarly ignore EAX for the same reason."
+    ],
+    "CONTRADICTED":[
+      "The claim that 0x0043CC17 needs the 0x00438750 return value to obtain the destination pointer.",
+      "The claim that ignoring EAX implies the copy failed or returned a byte count."
+    ]
+  },
+  "decision":"For 0x0043CC17, model 0x00438750 as a side-effecting copy with dst=ESI, src=EDI, count=EBP; the caller intentionally ignores the redundant destination-pointer return and continues through indirect 0x4430C8 plus its preserved ESI state."
+}

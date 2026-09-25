@@ -1,0 +1,20 @@
+{
+  "binary": "E:/Games/zlato22/Client.dll",
+  "facts": {
+    "rectangle_api": "0x12015D38 uses indirect import slot 0x120F52C8 for SetRect twice: first for the supplied frame record at argument +0x08, then for a local rectangle initialized as x=0,y=0,width=object+0xB4,height=object+0xB8. The slot is Win32 SetRect, not the pixel renderer.",
+    "blit_entry": "After rectangle setup and clipping through 0x12015C98, 0x12015D38 selects behavior from render object +0xC4 and palette/lookup selector from +0xC2.",
+    "mode_1_path": {
+      "source": "render object +0x88 plus row offset computed with stride +0xB4",
+      "source_format": "8-bit indexed bytes",
+      "lookup": "render object +0x98, indexed as 16-bit entries",
+      "selector": "render object +0xC2 is compared against each source byte; nonmatching bytes are translated through the lookup table and written as 16-bit pixels",
+      "key_behavior": "When a source byte equals the selected key, the destination word is left unchanged in the shown loop."
+    },
+    "mode_2_path": "A separate branch uses the same source/object geometry and lookup-base model but handles a structured/multi-byte source encoding; it is not required for the 8-bit koleso_gm BMP path.",
+    "koleso_implication": "koleso_gm is an 8-bit uncompressed BMP. Its frame records provide source rectangles, while object +0x88 stores the decoded indexed surface and object +0x98 supplies the 16-bit output lookup. The final destination surface and device presentation remain downstream of this helper."
+  },
+  "boundaries": [
+    "The exact allocation/population site for object +0x98 was not re-traced here; this step proves its consumer role and entry width.",
+    "The specific RGB565/ARGB packing of each 16-bit lookup entry is not named without decoding the table initializer."
+  ]
+}

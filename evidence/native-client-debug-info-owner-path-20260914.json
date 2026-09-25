@@ -1,0 +1,17 @@
+{
+  "date": "2026-09-14",
+  "subject": "Direct debug_info owner path",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "literal": "0x12125560 = debug_info",
+  "references": {
+    "0x120350D0": "Pushes debug_info and calls 0x1202FE38 with ECX=0x121106A4.",
+    "0x120CC272": "Pushes debug_info, sets owner+0x14 to 0x00FF00FF, and calls 0x1202FE38 with ECX=0x121106A4."
+  },
+  "consumer_chain": {
+    "0x1202FE38": "Caches/loads the key and places the lookup result value into owner+0x00.",
+    "0x1203510F": "Reads owner/global display context and invokes a vtable slot +0x44 to obtain/use a graphics context.",
+    "0x12035129-0x12035143": "Calls 0x12030584 using owner+0x00-derived context, text coordinates/fields from the current object, and the text pointer."
+  },
+  "separation": "Neither direct debug_info reference calls the generic lazy factory 0x120CBF8C or inserts through 0x12004384. The debug owner path is a separate cached-resource consumer.",
+  "status": "debug_info literal references and direct owner consumer path proven statically; exact producer of owner+0x00 remains the registry/resource accessor chain"
+}

@@ -1,0 +1,29 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded exhaustive caller census for function entry 0x0043D511",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:full-file scan"
+  ],
+  "method":"Python full-file scan: splitlines(); collect every line containing case-insensitive literal '43d511'; separately inspect the local function range only through its 0x0043D7C9 retl. Reproduction command: python -c \"from pathlib import Path; ls=Path('evidence/native-parser-dispatcher-full-disassembly-20260916.txt').read_text(encoding='utf-8').splitlines(); print([x.strip() for x in ls if '43d511' in x.lower()])\"",
+  "classification":{
+    "PROVEN":[
+      "The full raw disassembly contains exactly one direct call to function entry 0x0043D511: 0x004382D0 -> 0x0043D511.",
+      "The only other literal 0x43D511 line is the function's own prologue at 0x0043D511; no second direct reference is present in the raw file.",
+      "The local function begins at 0x0043D511 and returns at 0x0043D7C9; 0x0043D7CA is a separate function entry, so the 0x0043D7D5 allocation path is not part of 0x0043D511.",
+      "No statically recoverable indirect/table call target to 0x0043D511 is present in this disassembly text; this negative result does not exclude runtime-computed calls or missing relocation metadata."
+    ],
+    "INFERRED":[
+      "Within the available static disassembly, 0x004382D0 is the sole known caller of the 0x0043D511 function and therefore the only justified static downstream entry for its output descriptor.",
+      "The previously observed global offset matches cannot be attributed to this descriptor without object/dataflow linkage."
+    ],
+    "OPEN":[
+      "Whether an indirect caller reaches 0x0043D511 through a function pointer, vtable, import thunk, or stripped table entry at runtime.",
+      "Consumers of the output descriptor after 0x004382D0 writes it."
+    ],
+    "CONTRADICTED":[
+      "The assumption that global searches for offsets +0x08/+0x0C/+0x18 identify downstream users of this structure.",
+      "The assumption that the raw file proves multiple direct callers of 0x0043D511."
+    ]
+  },
+  "decision":"Treat 0x004382D0 as the sole statically proven caller of 0x0043D511. Do not classify unrelated offset matches as downstream consumers; require a future consumer census to start from this caller's propagated object/dataflow or from proven indirect call metadata."
+}

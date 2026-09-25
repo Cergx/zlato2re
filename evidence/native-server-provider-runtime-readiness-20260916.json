@@ -1,0 +1,36 @@
+{
+  "artifact":"native-server-provider-runtime-readiness",
+  "date":"2026-09-16",
+  "scope":"runtime resolution of provider global 0x14088DFC (copied from host+0x24) and external host object 0x140891BC field +0x98",
+  "latest_verification":{"token":"ABSENT","command":"quoted PowerShell Get-Process check","classification":"PROVEN"},
+  "launch_prerequisite":{"approved_launcher":"runtime/launcher/start-dxwnd.cmd or runtime/launcher/dxwnd_zlato2.lnk","working_directory":"E:\\Games\\dxwnd","external_target":"E:\\Games\\zlato22","direct_launch":"prohibited_by_project_workflow"},
+  "launch_safety":{"agent_launch":"BLOCKED","reason":"launcher relies on external paths and external writes are unredirected/unverified","launcher_cwd":"E:\\Games\\dxwnd","game_root":"E:\\Games\\zlato22","saves_root":"E:\\Games\\zlato22\\Saves","explicit_redirection_in_script":false},
+  "current_recheck":{"token":"ABSENT","command":"quoted PowerShell Get-Process check","classification":"PROVEN"},
+  "observations":[
+    {
+      "command":"powershell -NoProfile -Command '$p=Get-Process -Name GoldenLand -ErrorAction SilentlyContinue; if ($null -eq $p) { Write-Output \"ABSENT\" } else { $p | ForEach-Object { Write-Output (\"PID:\" + $_.Id + \":NAME:\" + $_.ProcessName) } }'",
+      "result":"ABSENT",
+      "classification":"PROVEN"
+    },
+    {
+      "command":"tasklist /FI IMAGENAME eq GoldenLand.exe /FO CSV",
+      "result":"no matching process was returned; console encoding was localized/garbled",
+      "classification":"PROVEN"
+    }
+  ],
+  "classification":{
+    "PROVEN":[
+      "The static provider artifact proves that 0x14088DFC is copied from host+0x24 and that slot +0x2C resolves statically to Server.dll 0x140334D8."
+    ],
+    "INFERRED":[
+      "A runtime capture requires the user-launched native executable or an equivalent already-running authorized process."
+    ],
+  "OPEN":[
+      "Runtime value of provider global 0x14088DFC and its vtable slot +0x2C context; this is distinct from host object 0x140891BC.",
+      "Runtime value and callback execution context for external host object 0x140891BC field +0x98 and its pointed-object vtable slot +0x04; host +0xC8 static target 0x0042CA04 is already resolved.",
+      "A single runtime capture must distinguish provider +0x2C from the host +0x98 path."
+    ],
+    "CONTRADICTED":[]
+  },
+  "result":{"status":"runtime_capture_blocked_no_process","process":"GoldenLand.exe","static_slot_target":"0x140334D8","required_next_action":"user_launch_native_process_with_outputs_confined_to_zlato2re"}
+}

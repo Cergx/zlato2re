@@ -1,0 +1,13 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "routine": "0x1202BC54",
+  "facts": {
+    "arguments": "The routine receives this in ECX, then reads stack arguments at +0x54, +0x58, and +0x5C after its prologue. The first two are used to form the MHDR cell access: Client+0x8344[x] + 0x28*y. The third argument is copied into the expected-table column selector used at Client+0x839C + 4*selector.",
+    "slot_iteration": "The inner producer loop starts with candidate slot 0 and increments the slot through 3. Candidate values are read from the MHDR chunk at +0x10 + 4*slot.",
+    "flag_reads": "The routine reads MHDR per-candidate flag words and tests bit 0x1 for candidate eligibility, then tests bit 0x2 to choose whether to continue/advance through the relevant coordinate/candidate sequence. It also compares a candidate field against another MHDR field before accepting the candidate.",
+    "table_effect": "For each selector column, the producer resets the expected entry to -1. A successful candidate path writes enable DWORD 1 at Client+0x838C+4*slot and the candidate index at Client+0x839C+0x3C*slot+4*selector.",
+    "boundary": "The selector is a direct producer argument and is not generated inside this routine. The disassembly establishes MHDR flag participation and table writes, but does not assign semantic names to bits 0x1/0x2 or prove whether the candidate comparison represents alternate-mask, animation, or another resource policy."
+  },
+  "conclusion": "The filter producer is an (x, y, selector) MHDR lookup that evaluates four candidate slots. It converts MHDR flags and candidate data into the enable/expected tables consumed by 0x1202F17C. The exact external meaning of selector and flag bits remains open."
+}

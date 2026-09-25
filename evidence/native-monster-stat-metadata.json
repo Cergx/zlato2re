@@ -1,0 +1,43 @@
+{
+  "schema": "zlato2re.native-monster-stat-metadata.v1",
+  "source": "build/native-stage/scripts/**/*.inf",
+  "file_count": 54,
+  "stat_ranges": {
+    "level": [
+      6,
+      51
+    ],
+    "hp": [
+      30,
+      136
+    ],
+    "ep": [
+      27,
+      103
+    ],
+    "chth": [
+      65,
+      90
+    ],
+    "ap": [
+      25,
+      60
+    ],
+    "ac": [
+      3,
+      50
+    ]
+  },
+  "best_attack_counts": {
+    "crush": 30,
+    "prick": 9,
+    "hack": 15
+  },
+  "resistance_fields": [
+    "best_resist",
+    "worst_resist",
+    "best_immun",
+    "worst_immun"
+  ],
+  "runtime_status": "static monster balance metadata; dynamic combat blocked by Windows LockApp"
+}

@@ -1,0 +1,27 @@
+{
+  "date": "20260916",
+  "step": "bounded 0x00412E6C byte-reader contract",
+  "scope": "Inspect exact helper body 0x00412E6C..0x00412E8F, called once per output byte by 0x00412F40.",
+  "provenance": [
+    "evidence/native-helper-412e6c-disassembly-20260916.txt",
+    "evidence/native-helper-412f40-contract-20260916.json"
+  ],
+  "classification": {
+    "PROVEN": [
+      "The helper reads cursor [ECX+0x200C] and computes cursor+1.",
+      "It compares cursor+1 against limit [ECX+0x2008]; when beyond the limit it returns -1 without advancing the cursor.",
+      "Otherwise it reads one unsigned byte from [ECX+cursor], stores cursor+1 back at [ECX+0x200C], and returns the byte value in EAX.",
+      "Together with 0x00412F40, the source object is a bounded byte buffer with cursor +0x200C and limit +0x2008; 0x00412F40 copies bytes from that buffer into static output 0x00454A80."
+    ],
+    "INFERRED": [
+      "The source object is stream/parser-like, with +0x2008 functioning as an exclusive byte limit and +0x200C as the current cursor."
+    ],
+    "OPEN": [
+      "Who initializes the source object's +0x2008/+0x200C fields before EBX reaches 0x00412F40.",
+      "Semantic identity of the bytes assembled into 0x00454A80."
+    ],
+    "CONTRADICTED": []
+  },
+  "decision": "The unresolved helper chain is now reduced to source-object initialization and semantic labeling; no level/path name is assigned without that evidence.",
+  "next_preferred_step": "Bound the caller or initializer that creates EBX and sets +0x2008/+0x200C before 0x00412F40."
+}

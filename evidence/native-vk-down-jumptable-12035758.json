@@ -1,0 +1,13 @@
+{
+  "module": "Client.dll",
+  "function": "0x12035758",
+  "vk_down": "0x28",
+  "handler_abi": "VK read from [ESP+0x120]; ESI is not the handler VK argument",
+  "jump_table_base": "0x1212555C",
+  "slot_index": 31,
+  "slot_address": "0x121255D8",
+  "slot_value": "0x12035A9A",
+  "target_range": "0x12035A9A..0x12035AA9",
+  "target_effect": "EAX=1; function epilogue; no menu-selection mutation in target",
+  "status": "static target resolved; pause overlay selection effect not proven"
+}

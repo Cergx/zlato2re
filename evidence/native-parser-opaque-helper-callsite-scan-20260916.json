@@ -1,0 +1,26 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded full-file opaque-helper callsite scan",
+  "provenance":[
+    "background job bg_6 full-file Python output: opaque helper callsites: 0",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:66351-66355"
+  ],
+  "classification":{
+    "PROVEN":[
+      "The completed full-file scan job reported zero lines matching its requested callsite regex for 0x00439A2B or 0x00439ABB.",
+      "The stored disassembly visibly contains direct calls at 0x004365E8 to 0x00439A2B and at 0x004365F5 to 0x00439ABB."
+    ],
+    "INFERRED":[
+      "The scan regex or its input matching assumptions were invalid; the zero-count result cannot establish absence of opaque-helper callsites."
+    ],
+    "OPEN":[
+      "Correct full-file callsite census for 0x00439A2B and 0x00439ABB.",
+      "Whether additional direct callers exist beyond the two already visible in the bounded disassembly context."
+    ],
+    "CONTRADICTED":[
+      "The interpretation that the completed scan proves zero opaque-helper callsites; explicit disassembly lines contradict that interpretation."
+    ]
+  },
+  "decision":"Reject the zero-count scan as non-evidence for callsite absence; preserve the explicit bounded callsites and do not infer a broader census.",
+  "next_preferred_step":"Run one corrected full-file literal-address scan with output lines and addresses, then reconcile it against the explicit 0x004365E8/0x004365F5 callsites."
+}

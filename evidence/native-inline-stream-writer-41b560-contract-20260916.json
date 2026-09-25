@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded concrete constructor for level inline stream",
+  "provenance":["evidence/native-inline-stream-writer-41b5c8-20260916.txt","evidence/native-level-stream-parser-boundary-contract-20260916.json"],
+  "classification":{
+    "PROVEN":["Routine 0x0041B560 receives object in ECX and writes vtable 0x00482070.","It sets object+0x211C=1 and object+0x211D=0.","It writes object+0x2120=0x2000, object+0x2124=0, object+0x2128=0, and object+0x2130=0.","The writes are in the same object layout consumed by 0x0040F238/0x004100EC."],
+    "INFERRED":["0x0041B560 is a concrete constructor for the object family containing the level inline stream at +0x11C; its vtable differs from 0x004112D8, so it is a stronger type-specific candidate for the parser object."],
+    "OPEN":["Whether the ECX object constructed by 0x0041B560 is exactly the EDI object entering 0x0040F238.","Direct caller/allocation site of 0x0041B560."],
+    "CONTRADICTED":["The hypothesis that only 0x004112D8 initializes the +0x2120/+0x2124/+0x2128 stream fields."]
+  },
+  "decision":"Promote 0x0041B560 as highest-priority type-specific constructor candidate for the level parser object; retain exact EDI identity OPEN.",
+  "next_preferred_step":"Find boundary-aware callers of 0x0041B560 and map their ECX object to the EDI receiver at 0x0040F238."
+}

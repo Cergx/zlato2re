@@ -1,0 +1,16 @@
+
+E:/Games/zlato22/GoldenLand.exe:	file format coff-i386
+
+Disassembly of section .text:
+
+00401000 <.text>:
+  412e6c: 8b 91 0c 20 00 00            	movl	0x200c(%ecx), %edx
+  412e72: 8d 42 01                     	leal	0x1(%edx), %eax
+  412e75: 3b 81 08 20 00 00            	cmpl	0x2008(%ecx), %eax
+  412e7b: 7f 0d                        	jg	0x412e8a <.text+0x11e8a>
+  412e7d: 0f b6 14 11                  	movzbl	(%ecx,%edx), %edx
+  412e81: 89 81 0c 20 00 00            	movl	%eax, 0x200c(%ecx)
+  412e87: 8b c2                        	movl	%edx, %eax
+  412e89: c3                           	retl
+  412e8a: b8 ff ff ff ff               	movl	$0xffffffff, %eax       # imm = 0xFFFFFFFF
+  412e8f: c3                           	retl

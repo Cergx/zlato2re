@@ -1,0 +1,15 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "loader_entry": "0x12005BA8..0x12005E26",
+  "facts": {
+    "file_type_gate": "The loader reads a 0x36-byte header through host service 0x12110F38 vtable +0x20 and requires signature 0x4D42 ('BM').",
+    "dimensions": "For a valid BMP it extracts two dimension values from the header and stores them in object +0xB4 and +0xB8.",
+    "source_buffer": "It multiplies the dimensions, calls host service 0x12110F4C vtable +0x04 with the resulting size, and stores the returned allocation in object +0x88.",
+    "secondary_buffers": "It allocates a second buffer at object +0x94, stores a derived signed value at +0xC0, and on the aligned-width path allocates an additional buffer at +0x98.",
+    "palette_or_source_data": "The loader reads the remaining file data through host service 0x12110F38 and validates the read count against the derived header size before continuing.",
+    "failure_cleanup": "On invalid signature, short read, allocation failure, or size mismatch it releases object +0x88 and +0x94 through host service 0x12110F4C vtable +0x08 and clears the pointers.",
+    "link_to_compositor": "The compositor's source/read pointer formula uses render-object +0x88 and row stride +0xB4. This loader therefore proves that +0x88 is a decoded bitmap/pixel buffer produced by a BMP-loading object, not an abstract render destination."
+  },
+  "conclusion": "The MHDR-adjacent packed-pixel path consumes a BMP-backed decoded source buffer at object +0x88, with dimensions/row geometry held at +0xB4/+0xB8. The payload-derived pointer remains the destination read-modify-write surface."
+}

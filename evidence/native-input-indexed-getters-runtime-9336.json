@@ -1,0 +1,20 @@
+{
+  "runtime": {
+    "pid": 9336,
+    "hwnd": "0x0807CE",
+    "hit": "0x0040A5AC",
+    "registers": {
+      "ECX_container": "0x03C3A8F8",
+      "EDX": "0x00030000"
+    },
+    "observation": "indexed getter executes in native runtime after keyboard press-edge capture"
+  },
+  "static": {
+    "0x40A5AC": "keyboard current-state getter: map byte [arg+this+0xE08] -> this+index*4+0xA08",
+    "0x40A5D8": "release-edge getter: map byte -> this+index*4+0x608",
+    "0x40A604": "press-edge getter: map byte -> this+index*4+0x208",
+    "common": "all call 0x40AC60 guard and ret 4"
+  },
+  "return_index": "DIK_RETURN mapping is index 0x1C when mapping byte resolves to 0x1C",
+  "conclusion": "native consumer-facing getters expose A08/608/208 edge tables; UI command/transition caller remains OPEN"
+}

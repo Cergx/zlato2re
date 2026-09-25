@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded post-serializer consumer inspection",
+  "provenance":["evidence/native-helper-418d34-consumer-20260916.txt","evidence/native-helper-414f04-caller-mapping-20260916.json"],
+  "classification":{
+    "PROVEN":["Routine 0x00418D34 receives ECX in EDI and a caller argument at [ESP+0x14] used as stream receiver for 0x004133E0 and 0x0041286C.","It emits an 8-byte header/value pair, then serializes [EDI+0x9160] and a selected index value, and calls global provider vtable slot +0x14 at 0x00418D9F.","It calls 0x00418DC4 with EDI, selected entry pointers, and the caller-supplied stream receiver; it is a serializer/submitter, not a copy into primary+0x11C in the inspected body."],
+    "INFERRED":["0x00418D34 likely submits a stream-built record to a global provider or registry.","Its caller-supplied stream receiver may be the same staging stream used around 0x00415D7E, but identity is not proven."],
+    "OPEN":["Caller chain of 0x00418D34.","Whether provider vtable +0x14 transfers data into persistent level state.","Relation to primary+0x11C."],
+    "CONTRADICTED":["The hypothesis that 0x00418D34 directly consumes primary+0x11C; no such receiver identity appears in the body."]
+  },
+  "decision":"Classify 0x00418D34 as a stream serializer/submission routine and keep persistent-state transfer as the next question.",
+  "next_preferred_step":"Inspect 0x00418DC4 or the direct caller of 0x00418D34 to identify the provider submission target and stream identity."
+}

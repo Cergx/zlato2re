@@ -1,0 +1,12 @@
+{
+  "schema":"zlato2.native-client-door-runtime-raw.v1",
+  "run":{"pid":20020,"target":"0x120C6130","mode":"single-client, attach-only, existing process","scene":"loaded gameplay/dialogue"},
+  "arm_status":{"0x120C6130":{"original":"55","armed":"cc","verified":true}},
+  "event_counts":{"3":1,"6":81,"2":11,"1":1,"4":2},
+  "exception_counts":{"0x80000003":1},
+  "exception_addresses":{"unmatched":1},
+  "exception_address_samples":[{"addr32":"0x0","addr64_low32":"0x4e9a3ab0","selected":null,"address_source":"none"}],
+  "hits":[],
+  "server_client_matches":[],
+  "note":"server_client_matches is structurally empty because this run armed only the Client target; this field is not evidence against cross-run correlation."
+}

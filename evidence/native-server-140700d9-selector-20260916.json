@@ -1,0 +1,36 @@
+{
+  "artifact": "native-server-140700d9-selector",
+  "date": "2026-09-16",
+  "binary": "E:\\Games\\zlato2\\Server.dll",
+  "image_base": "0x14000000",
+  "entry": "0x140700D9",
+  "disassembly_sources": {
+    "head": {"path": "evidence/native-server-140700d9-selector-20260916.txt", "sha256": "ee24a2d74d5154d9da1a21a7485f03e31a6cb179a17c8f9610f241bb7a3044c5"},
+    "tail": {"path": "evidence/native-server-140700d9-selector-tail-20260916.txt", "sha256": "aac30bd5e65bd73932ef19b04433533698e6e23474ed2f7690f909b2aeda734b"},
+    "tail2": {"path": "evidence/native-server-140700d9-selector-tail2-20260916.txt", "sha256": "90f43ebcc5d4e6ea9ad594dd780e28f6daeb39030d77207b6b34c217b9e121b4"},
+    "compare": {"path": "evidence/native-server-1406b220-string-compare-20260916.txt", "sha256": "520df6534a33f2df8e16e2222aaca9f752310cdc4bb9ca74b4c6974de9a32aa9"}
+  },
+  "helper_contract": "evidence/native-server-1406c0d0-contract-20260916.json",
+  "helper_contract_sha256": "0159bdfdcd579a650e129d524a7defff5e8113832b0dca30631310006e058aef",
+  "imports": "evidence/native-server-imports-20260916.txt",
+  "imports_sha256": "360105d0d91cdbe5180b98898c7a9f20ddf267921f85f43629f52e5f3763335f",
+  "host_linker_evidence": "evidence/native-server-140700ac-host-linker-bytes-20260916.txt",
+  "host_linker_evidence_sha256": "4ac2a996a1453ef6a5af394883075145ba47e1150840038f4662b9b407957a7f",
+  "PROVEN": [
+    "0x140700D9 first constructs a 0x94-byte OSVERSIONINFO-like local and calls KERNEL32 GetVersionExA through IAT 0x14077028.",
+    "If GetVersionExA succeeds with platform field 2 and major-version field at least 5, the selector returns mode 1 immediately at 0x14070114; the environment-variable path is not reached on that branch.",
+    "Only when the version gate fails does the selector query __MSVCRT_HEAP_SELECT through IAT 0x14077110 into a 0x1090-byte local buffer, uppercase the returned text, and process it against module/path data; IAT 0x14077020 is KERNEL32 GetModuleFileNameA.",
+    "The non-marker environment path (including an empty GetEnvironmentVariableA result) uses the substring helper 0x1406C0D0 to find the module path, then searches for a comma and parses a decimal mode; the direct accepted modes are 1, 2, or 3, while failed/invalid paths fall through to the module-byte fallback.",
+    "The fallback calls 0x140700AC, which calls GetModuleHandleA(NULL) and copies bytes at host NT-header offsets +0x1A/+0x1B; for the shipped GoldenLand.exe host these bytes are 06 00, so the fallback returns mode 3.",
+    "The caller at 0x14070241 stores the selector return in global 0x1408A248 and dispatches mode 3 to 0x14070326, mode 2 to 0x14070E6D, while mode 1 skips both mode-specific initializers."
+  ],
+  "INFERRED": [
+    "__MSVCRT_HEAP_SELECT is an explicit deployment/runtime override selector; the exact intended values beyond the compared __GLOBAL_HEAP_SELECTED token are open.",
+    "The selector's fallback byte is the host executable's OptionalHeader MajorLinkerVersion; no Server.dll linker value is implied."
+  ],
+  "OPEN": [
+    "Exact mode returned for each possible environment-variable value and OS version combination outside the proven branches."
+  ],
+  "CONTRADICTED": [],
+  "result": "140700d9_proven_environment_and_version_mode_selector"
+}

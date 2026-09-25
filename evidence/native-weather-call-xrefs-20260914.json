@@ -1,0 +1,7 @@
+{
+  "target": "0x120c5db0",
+  "scan_scope": "All PE .text/.code sections in Client.dll, Server.dll, and GoldenLand.exe under G:/goldenLand2/game; direct E8 rel32 call targets only. No indirect/vtable calls or memory-operand references are covered.",
+  "direct_e8_matches": [],
+  "known_state_manager_callers": ["0x12086FD8", "0x1203D06C", "0x1203D3A8", "0x120CA07B"],
+  "known_state_manager_caveat": "These are evidence-backed callers of 0x120318A4/0x12031FAC, not recovered callers of 0x120C5DB0. No exhaustive static caller set for 0x120C5DB0 is claimed; indirect/data-driven dispatch remains unresolved."
+}

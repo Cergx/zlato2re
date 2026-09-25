@@ -1,0 +1,2485 @@
+{
+  "schema": "zlato2re.native-magic-targeting.v6",
+  "source": "build/native-stage/scripts/magic.scr",
+  "method": "full per-entry uncommented parser; format/header block excluded",
+  "magic_entries": 97,
+  "entries_with_school": 78,
+  "school_counts": {
+    "GOD": 13,
+    "LIGHT": 13,
+    "NATURE": 13,
+    "ELEMENTALS": 13,
+    "SHADOW": 13,
+    "DARK": 13
+  },
+  "entry_flag_counts": {
+    "FMT_IS_WEAPON": 10,
+    "FMT_IS_EFFECT": 9,
+    "FMT_TARGET_ALLY": 35,
+    "FMT_TARGET_ENEMY": 43,
+    "FMT_HEALING": 6
+  },
+  "entries_with_radius_damage": 9,
+  "entries": [
+    {
+      "name": "wpn_arrow",
+      "flags": [
+        "FMT_IS_WEAPON"
+      ],
+      "time_apply": null,
+      "enclosed_space": 1,
+      "aimed_cast": null,
+      "rt_mode": null,
+      "speed_correcting": 100,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": 65,
+      "destination_y": 65,
+      "need_trace": 1,
+      "ai_one_apply": null,
+      "school": null,
+      "base_AP": null,
+      "k_AP": null,
+      "base_EP": null,
+      "k_EP": null,
+      "special": []
+    },
+    {
+      "name": "wpn_axe",
+      "flags": [
+        "FMT_IS_WEAPON"
+      ],
+      "time_apply": null,
+      "enclosed_space": 1,
+      "aimed_cast": null,
+      "rt_mode": null,
+      "speed_correcting": 200,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": 65,
+      "destination_y": 65,
+      "need_trace": 1,
+      "ai_one_apply": null,
+      "school": null,
+      "base_AP": null,
+      "k_AP": null,
+      "base_EP": null,
+      "k_EP": null,
+      "special": []
+    },
+    {
+      "name": "wpn_axe_mirror",
+      "flags": [
+        "FMT_IS_WEAPON"
+      ],
+      "time_apply": null,
+      "enclosed_space": 1,
+      "aimed_cast": null,
+      "rt_mode": null,
+      "speed_correcting": 200,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": 65,
+      "destination_y": 65,
+      "need_trace": 1,
+      "ai_one_apply": null,
+      "school": null,
+      "base_AP": null,
+      "k_AP": null,
+      "base_EP": null,
+      "k_EP": null,
+      "special": []
+    },
+    {
+      "name": "wpn_bolt",
+      "flags": [
+        "FMT_IS_WEAPON"
+      ],
+      "time_apply": null,
+      "enclosed_space": 1,
+      "aimed_cast": null,
+      "rt_mode": null,
+      "speed_correcting": 100,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": 65,
+      "destination_y": 65,
+      "need_trace": 1,
+      "ai_one_apply": null,
+      "school": null,
+      "base_AP": null,
+      "k_AP": null,
+      "base_EP": null,
+      "k_EP": null,
+      "special": []
+    },
+    {
+      "name": "wpn_blaster",
+      "flags": [
+        "FMT_IS_WEAPON"
+      ],
+      "time_apply": null,
+      "enclosed_space": 1,
+      "aimed_cast": null,
+      "rt_mode": null,
+      "speed_correcting": 100,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": 65,
+      "destination_y": 65,
+      "need_trace": 1,
+      "ai_one_apply": null,
+      "school": null,
+      "base_AP": null,
+      "k_AP": null,
+      "base_EP": null,
+      "k_EP": null,
+      "special": []
+    },
+    {
+      "name": "wpn_dagger",
+      "flags": [
+        "FMT_IS_WEAPON"
+      ],
+      "time_apply": null,
+      "enclosed_space": 1,
+      "aimed_cast": null,
+      "rt_mode": null,
+      "speed_correcting": 170,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": 65,
+      "destination_y": 65,
+      "need_trace": 1,
+      "ai_one_apply": null,
+      "school": null,
+      "base_AP": null,
+      "k_AP": null,
+      "base_EP": null,
+      "k_EP": null,
+      "special": []
+    },
+    {
+      "name": "wpn_dagger_mirror",
+      "flags": [
+        "FMT_IS_WEAPON"
+      ],
+      "time_apply": null,
+      "enclosed_space": 1,
+      "aimed_cast": null,
+      "rt_mode": null,
+      "speed_correcting": 170,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": 65,
+      "destination_y": 65,
+      "need_trace": 1,
+      "ai_one_apply": null,
+      "school": null,
+      "base_AP": null,
+      "k_AP": null,
+      "base_EP": null,
+      "k_EP": null,
+      "special": []
+    },
+    {
+      "name": "wpn_spear",
+      "flags": [
+        "FMT_IS_WEAPON"
+      ],
+      "time_apply": null,
+      "enclosed_space": 1,
+      "aimed_cast": null,
+      "rt_mode": null,
+      "speed_correcting": 100,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": 65,
+      "destination_y": 65,
+      "need_trace": 1,
+      "ai_one_apply": null,
+      "school": null,
+      "base_AP": null,
+      "k_AP": null,
+      "base_EP": null,
+      "k_EP": null,
+      "special": []
+    },
+    {
+      "name": "wpn_stone",
+      "flags": [
+        "FMT_IS_WEAPON"
+      ],
+      "time_apply": null,
+      "enclosed_space": 1,
+      "aimed_cast": null,
+      "rt_mode": null,
+      "speed_correcting": 100,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": 65,
+      "destination_y": 65,
+      "need_trace": 1,
+      "ai_one_apply": null,
+      "school": null,
+      "base_AP": null,
+      "k_AP": null,
+      "base_EP": null,
+      "k_EP": null,
+      "special": []
+    },
+    {
+      "name": "wpn_gun",
+      "flags": [
+        "FMT_IS_WEAPON"
+      ],
+      "time_apply": null,
+      "enclosed_space": 1,
+      "aimed_cast": null,
+      "rt_mode": null,
+      "speed_correcting": 50,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": 65,
+      "destination_y": 65,
+      "need_trace": 1,
+      "ai_one_apply": null,
+      "school": null,
+      "base_AP": null,
+      "k_AP": null,
+      "base_EP": null,
+      "k_EP": null,
+      "special": []
+    },
+    {
+      "name": "vis_gods",
+      "flags": [
+        "FMT_IS_EFFECT"
+      ],
+      "time_apply": 700,
+      "enclosed_space": 1,
+      "aimed_cast": null,
+      "rt_mode": null,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": null,
+      "base_AP": null,
+      "k_AP": null,
+      "base_EP": null,
+      "k_EP": null,
+      "special": []
+    },
+    {
+      "name": "vis_light",
+      "flags": [
+        "FMT_IS_EFFECT"
+      ],
+      "time_apply": 800,
+      "enclosed_space": 1,
+      "aimed_cast": null,
+      "rt_mode": null,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": null,
+      "base_AP": null,
+      "k_AP": null,
+      "base_EP": null,
+      "k_EP": null,
+      "special": []
+    },
+    {
+      "name": "vis_nature",
+      "flags": [
+        "FMT_IS_EFFECT"
+      ],
+      "time_apply": 800,
+      "enclosed_space": 1,
+      "aimed_cast": null,
+      "rt_mode": null,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": null,
+      "base_AP": null,
+      "k_AP": null,
+      "base_EP": null,
+      "k_EP": null,
+      "special": []
+    },
+    {
+      "name": "vis_elementals",
+      "flags": [
+        "FMT_IS_EFFECT"
+      ],
+      "time_apply": 800,
+      "enclosed_space": 1,
+      "aimed_cast": null,
+      "rt_mode": null,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": null,
+      "base_AP": null,
+      "k_AP": null,
+      "base_EP": null,
+      "k_EP": null,
+      "special": []
+    },
+    {
+      "name": "vis_shadows",
+      "flags": [
+        "FMT_IS_EFFECT"
+      ],
+      "time_apply": 900,
+      "enclosed_space": 1,
+      "aimed_cast": null,
+      "rt_mode": null,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 100,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": null,
+      "base_AP": null,
+      "k_AP": null,
+      "base_EP": null,
+      "k_EP": null,
+      "special": []
+    },
+    {
+      "name": "vis_dark",
+      "flags": [
+        "FMT_IS_EFFECT"
+      ],
+      "time_apply": 800,
+      "enclosed_space": 1,
+      "aimed_cast": null,
+      "rt_mode": null,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": null,
+      "base_AP": null,
+      "k_AP": null,
+      "base_EP": null,
+      "k_EP": null,
+      "special": []
+    },
+    {
+      "name": "effect_fire_smallest",
+      "flags": [
+        "FMT_IS_EFFECT"
+      ],
+      "time_apply": 1550,
+      "enclosed_space": 1,
+      "aimed_cast": null,
+      "rt_mode": null,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": null,
+      "base_AP": null,
+      "k_AP": null,
+      "base_EP": null,
+      "k_EP": null,
+      "special": []
+    },
+    {
+      "name": "effect_fire_small",
+      "flags": [
+        "FMT_IS_EFFECT"
+      ],
+      "time_apply": 1650,
+      "enclosed_space": 1,
+      "aimed_cast": null,
+      "rt_mode": null,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": null,
+      "base_AP": null,
+      "k_AP": null,
+      "base_EP": null,
+      "k_EP": null,
+      "special": []
+    },
+    {
+      "name": "effect_goto_point",
+      "flags": [
+        "FMT_IS_EFFECT"
+      ],
+      "time_apply": 0,
+      "enclosed_space": 1,
+      "aimed_cast": null,
+      "rt_mode": null,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": null,
+      "base_AP": null,
+      "k_AP": null,
+      "base_EP": null,
+      "k_EP": null,
+      "special": []
+    },
+    {
+      "name": "gods_deadlght",
+      "flags": [
+        "FMT_TARGET_ALLY"
+      ],
+      "time_apply": 1000,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 1,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 100,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "GOD",
+      "base_AP": 10,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 5,
+      "special": [
+        "IDSPEC_CHT_HIT",
+        "IDSPEC_CHT_CRITICAL_HIT"
+      ]
+    },
+    {
+      "name": "gods_earth_shaking",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 900,
+      "enclosed_space": 1,
+      "aimed_cast": 0,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": 8,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "GOD",
+      "base_AP": 25,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 24,
+      "special": [
+        "IDSPEC_GODS_MAGIC_DMG"
+      ]
+    },
+    {
+      "name": "gods_goldarrowrain",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 1000,
+      "enclosed_space": 0,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "GOD",
+      "base_AP": 20,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 21,
+      "special": [
+        "IDSPEC_GODS_MAGIC_DMG"
+      ]
+    },
+    {
+      "name": "gods_ice_blood",
+      "flags": [
+        "FMT_TARGET_ALLY"
+      ],
+      "time_apply": 1000,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 1,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "GOD",
+      "base_AP": 15,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 8,
+      "special": [
+        "IDSPEC_POISON_RES",
+        "IDSPEC_COLD_RES",
+        "IDSPEC_FIRE_RES"
+      ]
+    },
+    {
+      "name": "gods_molot_kronera",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 1100,
+      "enclosed_space": 1,
+      "aimed_cast": 0,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": 8,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "GOD",
+      "base_AP": 25,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 32,
+      "special": [
+        "IDSPEC_GODS_MAGIC_DMG"
+      ]
+    },
+    {
+      "name": "gods_paliza_peruna",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 1000,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 100,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "GOD",
+      "base_AP": 10,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 5,
+      "special": [
+        "IDSPEC_CRUSHING_DMG"
+      ]
+    },
+    {
+      "name": "gods_pop_wind",
+      "flags": [
+        "FMT_TARGET_ALLY"
+      ],
+      "time_apply": 1000,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 60,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "GOD",
+      "base_AP": 20,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 12,
+      "special": [
+        "IDSPEC_ACTION_POINTS"
+      ]
+    },
+    {
+      "name": "gods_roy_insect",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 1000,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 70,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "GOD",
+      "base_AP": 20,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 16,
+      "special": [
+        "IDSPEC_GODS_MAGIC_DMG"
+      ]
+    },
+    {
+      "name": "gods_shitofallelements",
+      "flags": [
+        "FMT_TARGET_ALLY",
+        "FMT_HEALING"
+      ],
+      "time_apply": 1000,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 1,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 50,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "GOD",
+      "base_AP": 15,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 8,
+      "special": [
+        "IDSPEC_MAX_HEALTH",
+        "IDSPEC_HEALTH_CURRENT"
+      ]
+    },
+    {
+      "name": "gods_spear_wind",
+      "flags": [
+        "FMT_TARGET_ALLY"
+      ],
+      "time_apply": 1000,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 1,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 60,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "GOD",
+      "base_AP": 10,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 5,
+      "special": [
+        "IDSPEC_DMG_THROWING"
+      ]
+    },
+    {
+      "name": "gods_svarog_help",
+      "flags": [
+        "FMT_TARGET_ALLY"
+      ],
+      "time_apply": 1000,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 100,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "GOD",
+      "base_AP": 15,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 8,
+      "special": [
+        "IDSPEC_HACKING_RES",
+        "IDSPEC_CRUSHING_RES",
+        "IDSPEC_PRICKING_RES"
+      ]
+    },
+    {
+      "name": "gods_svarogfire",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 1400,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "GOD",
+      "base_AP": 30,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 47,
+      "special": [
+        "IDSPEC_GODS_MAGIC_DMG"
+      ]
+    },
+    {
+      "name": "gods_tucha_moshki",
+      "flags": [
+        "FMT_TARGET_ALLY"
+      ],
+      "time_apply": 800,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 60,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "GOD",
+      "base_AP": 10,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 5,
+      "special": [
+        "IDSPEC_ACTION_POINTS",
+        "IDSPEC_ARMOR_CLASS"
+      ]
+    },
+    {
+      "name": "lght_blindess",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 950,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 100,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "LIGHT",
+      "base_AP": 15,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 8,
+      "special": [
+        "IDSPEC_CHT_HIT"
+      ]
+    },
+    {
+      "name": "lght_boltwall",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 900,
+      "enclosed_space": 0,
+      "aimed_cast": 0,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "LIGHT",
+      "base_AP": 25,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 24,
+      "special": [
+        "IDSPEC_LIGHTNESS_MAGIC_DMG"
+      ]
+    },
+    {
+      "name": "lght_dispellmagic",
+      "flags": [
+        "FMT_TARGET_ALLY"
+      ],
+      "time_apply": 1000,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 1,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 60,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "LIGHT",
+      "base_AP": 10,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 5,
+      "special": [
+        "IDSPEC_GODS_MAGIC_IMMUN",
+        "IDSPEC_ELEMENTS_MAGIC_IMMUN",
+        "IDSPEC_LIGHTNESS_MAGIC_IMMUN",
+        "IDSPEC_DARKNESS_MAGIC_IMMUN",
+        "IDSPEC_SHADOWS_MAGIC_IMMUN",
+        "IDSPEC_NATURE_MAGIC_IMMUN"
+      ]
+    },
+    {
+      "name": "lght_isestorm",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 700,
+      "enclosed_space": 0,
+      "aimed_cast": 0,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "RANDOM",
+      "radius_damage": 6,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "LIGHT",
+      "base_AP": 20,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 16,
+      "special": [
+        "IDSPEC_LIGHTNESS_MAGIC_DMG",
+        "IDSPEC_ENERGY_CURRENT"
+      ]
+    },
+    {
+      "name": "lght_lightspeed",
+      "flags": [
+        "FMT_TARGET_ALLY"
+      ],
+      "time_apply": 1000,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "LIGHT",
+      "base_AP": 20,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 21,
+      "special": [
+        "IDSPEC_ACTION_POINTS"
+      ]
+    },
+    {
+      "name": "lght_sanctity",
+      "flags": [
+        "FMT_TARGET_ALLY"
+      ],
+      "time_apply": 2650,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 100,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "LIGHT",
+      "base_AP": 10,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 7,
+      "special": [
+        "IDSPEC_WISDOM",
+        "IDSPEC_INTELLIGENCE",
+        "IDSPEC_LUCK"
+      ]
+    },
+    {
+      "name": "lght_solarfall",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 800,
+      "enclosed_space": 1,
+      "aimed_cast": 0,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": 11,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "LIGHT",
+      "base_AP": 30,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 47,
+      "special": [
+        "IDSPEC_LIGHTNESS_MAGIC_DMG"
+      ]
+    },
+    {
+      "name": "lght_solarray",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 750,
+      "enclosed_space": 1,
+      "aimed_cast": 0,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "LIGHT",
+      "base_AP": 20,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 21,
+      "special": [
+        "IDSPEC_LIGHTNESS_MAGIC_DMG"
+      ]
+    },
+    {
+      "name": "lght_superlechenie",
+      "flags": [
+        "FMT_TARGET_ALLY",
+        "FMT_HEALING"
+      ],
+      "time_apply": 850,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 70,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "LIGHT",
+      "base_AP": 25,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 70,
+      "special": [
+        "IDSPEC_HEALTH_CURRENT"
+      ]
+    },
+    {
+      "name": "lght_supernova",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 2900,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 100,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "LIGHT",
+      "base_AP": 10,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 5,
+      "special": [
+        "IDSPEC_LIGHTNESS_MAGIC_DMG"
+      ]
+    },
+    {
+      "name": "lght_superprotect",
+      "flags": [
+        "FMT_TARGET_ALLY"
+      ],
+      "time_apply": 1000,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 1,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 50,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "LIGHT",
+      "base_AP": 10,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 10,
+      "special": [
+        "IDSPEC_ARMOR_CLASS",
+        "IDSPEC_GODS_MAGIC_RES",
+        "IDSPEC_ELEMENTS_MAGIC_RES",
+        "IDSPEC_SHADOWS_MAGIC_RES",
+        "IDSPEC_NATURE_MAGIC_RES"
+      ]
+    },
+    {
+      "name": "lght_voskreshenie",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 1300,
+      "enclosed_space": 1,
+      "aimed_cast": 0,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "LIGHT",
+      "base_AP": 15,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 15,
+      "special": [
+        "IDSPEC_GODS_MAGIC_RES",
+        "IDSPEC_ELEMENTS_MAGIC_RES",
+        "IDSPEC_LIGHTNESS_MAGIC_RES",
+        "IDSPEC_DARKNESS_MAGIC_RES",
+        "IDSPEC_SHADOWS_MAGIC_RES",
+        "IDSPEC_NATURE_MAGIC_RES"
+      ]
+    },
+    {
+      "name": "lght_zhivitsila",
+      "flags": [
+        "FMT_TARGET_ALLY"
+      ],
+      "time_apply": 1750,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 100,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "LIGHT",
+      "base_AP": 15,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 8,
+      "special": [
+        "IDSPEC_SUMMON_VIOLIA"
+      ]
+    },
+    {
+      "name": "natr_acid_cloud",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 900,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 0,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "NATURE",
+      "base_AP": 20,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 12,
+      "special": [
+        "IDSPEC_POISON_DMG",
+        "IDSPEC_COLD_DMG",
+        "IDSPEC_FIRE_DMG"
+      ]
+    },
+    {
+      "name": "natr_acid_rain",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 1500,
+      "enclosed_space": 0,
+      "aimed_cast": 0,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "NATURE",
+      "base_AP": 30,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 47,
+      "special": [
+        "IDSPEC_POISON_DMG"
+      ]
+    },
+    {
+      "name": "natr_drewnie_korni",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 1100,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "NATURE",
+      "base_AP": 15,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 8,
+      "special": [
+        "IDSPEC_PRICKING_DMG",
+        "IDSPEC_ARMOR_CLASS"
+      ]
+    },
+    {
+      "name": "natr_heal",
+      "flags": [
+        "FMT_TARGET_ALLY",
+        "FMT_HEALING"
+      ],
+      "time_apply": 900,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 1,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 55,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "NATURE",
+      "base_AP": 10,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 5,
+      "special": [
+        "IDSPEC_HEALTH_CURRENT"
+      ]
+    },
+    {
+      "name": "natr_iceandrain",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 800,
+      "enclosed_space": 0,
+      "aimed_cast": 0,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "NATURE",
+      "base_AP": 20,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 21,
+      "special": [
+        "IDSPEC_COLD_DMG"
+      ]
+    },
+    {
+      "name": "natr_luka_tugaya_teteva",
+      "flags": [
+        "FMT_TARGET_ALLY"
+      ],
+      "time_apply": 1000,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 1,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 80,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "NATURE",
+      "base_AP": 10,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 5,
+      "special": [
+        "IDSPEC_CHT_HIT_THROWING"
+      ]
+    },
+    {
+      "name": "natr_magic_absorb",
+      "flags": [
+        "FMT_TARGET_ALLY"
+      ],
+      "time_apply": 1100,
+      "enclosed_space": 1,
+      "aimed_cast": 0,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "NATURE",
+      "base_AP": 10,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 5,
+      "special": [
+        "IDSPEC_GODS_MAGIC_RES",
+        "IDSPEC_ELEMENTS_MAGIC_RES",
+        "IDSPEC_LIGHTNESS_MAGIC_RES",
+        "IDSPEC_DARKNESS_MAGIC_RES",
+        "IDSPEC_SHADOWS_MAGIC_RES",
+        "IDSPEC_NATURE_MAGIC_RES"
+      ]
+    },
+    {
+      "name": "natr_rainworms",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 1100,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "NATURE",
+      "base_AP": 15,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 32,
+      "special": [
+        "IDSPEC_CHT_CRITICAL_MISS",
+        "IDSPEC_CHT_HIT"
+      ]
+    },
+    {
+      "name": "natr_rasseyamagic",
+      "flags": [
+        "FMT_TARGET_ALLY"
+      ],
+      "time_apply": 1200,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 1,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 60,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "NATURE",
+      "base_AP": 25,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 18,
+      "special": [
+        "IDSPEC_DISPELL"
+      ]
+    },
+    {
+      "name": "natr_silnoelechenie",
+      "flags": [
+        "FMT_TARGET_ALLY",
+        "FMT_HEALING"
+      ],
+      "time_apply": 900,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 1,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 60,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "NATURE",
+      "base_AP": 20,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 12,
+      "special": [
+        "IDSPEC_HEALTH_CURRENT"
+      ]
+    },
+    {
+      "name": "natr_snakes2",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 1000,
+      "enclosed_space": 1,
+      "aimed_cast": 0,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 60,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "NATURE",
+      "base_AP": 25,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 32,
+      "special": [
+        "IDSPEC_FIRE_DMG"
+      ]
+    },
+    {
+      "name": "natr_speedup",
+      "flags": [
+        "FMT_TARGET_ALLY"
+      ],
+      "time_apply": 800,
+      "enclosed_space": 0,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "NATURE",
+      "base_AP": 15,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 8,
+      "special": [
+        "IDSPEC_ACTION_POINTS",
+        "IDSPEC_CHT_HIT"
+      ]
+    },
+    {
+      "name": "natr_zachita",
+      "flags": [
+        "FMT_TARGET_ALLY"
+      ],
+      "time_apply": 1000,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 50,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "NATURE",
+      "base_AP": 10,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 5,
+      "special": [
+        "IDSPEC_GODS_MAGIC_IMMUN",
+        "IDSPEC_ELEMENTS_MAGIC_IMMUN",
+        "IDSPEC_LIGHTNESS_MAGIC_IMMUN",
+        "IDSPEC_DARKNESS_MAGIC_IMMUN",
+        "IDSPEC_SHADOWS_MAGIC_IMMUN",
+        "IDSPEC_NATURE_MAGIC_IMMUN"
+      ]
+    },
+    {
+      "name": "elem_brick_wall",
+      "flags": [
+        "FMT_TARGET_ALLY"
+      ],
+      "time_apply": 1200,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "ELEMENTALS",
+      "base_AP": 10,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 5,
+      "special": [
+        "IDSPEC_HACKING_RES",
+        "IDSPEC_CRUSHING_RES",
+        "IDSPEC_PRICKING_RES"
+      ]
+    },
+    {
+      "name": "elem_fireball",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": null,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": 350,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": 65,
+      "destination_y": 65,
+      "need_trace": 1,
+      "ai_one_apply": null,
+      "school": "ELEMENTALS",
+      "base_AP": 15,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 8,
+      "special": [
+        "IDSPEC_ELEMENTS_MAGIC_DMG"
+      ]
+    },
+    {
+      "name": "elem_firebolt",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 900,
+      "enclosed_space": 1,
+      "aimed_cast": 0,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": 7,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "ELEMENTALS",
+      "base_AP": 30,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 47,
+      "special": [
+        "IDSPEC_ELEMENTS_MAGIC_DMG"
+      ]
+    },
+    {
+      "name": "elem_fireshield",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 1200,
+      "enclosed_space": 1,
+      "aimed_cast": 0,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": 13,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "ELEMENTALS",
+      "base_AP": 20,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 21,
+      "special": [
+        "IDSPEC_FIRE_DMG"
+      ]
+    },
+    {
+      "name": "elem_firestorm",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 700,
+      "enclosed_space": 0,
+      "aimed_cast": 0,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "RANDOM",
+      "radius_damage": 10,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "ELEMENTALS",
+      "base_AP": 25,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 24,
+      "special": [
+        "IDSPEC_ELEMENTS_MAGIC_DMG"
+      ]
+    },
+    {
+      "name": "elem_firewall",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 1000,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "ELEMENTALS",
+      "base_AP": 25,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 24,
+      "special": [
+        "IDSPEC_FIRE_DMG"
+      ]
+    },
+    {
+      "name": "elem_geizer",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 1000,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": 9,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "ELEMENTALS",
+      "base_AP": 10,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 5,
+      "special": [
+        "IDSPEC_COLD_DMG",
+        "IDSPEC_COLD_RES"
+      ]
+    },
+    {
+      "name": "elem_icetouch",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 900,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 80,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "ELEMENTALS",
+      "base_AP": 15,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 11,
+      "special": [
+        "IDSPEC_COLD_DMG",
+        "IDSPEC_ELEMENTS_MAGIC_DMG"
+      ]
+    },
+    {
+      "name": "elem_kipyashayalava",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 1000,
+      "enclosed_space": 0,
+      "aimed_cast": 0,
+      "rt_mode": 0,
+      "speed_correcting": 0,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "ELEMENTALS",
+      "base_AP": 20,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 21,
+      "special": [
+        "IDSPEC_FIRE_DMG"
+      ]
+    },
+    {
+      "name": "elem_makemeanimal",
+      "flags": [
+        "FMT_TARGET_ALLY"
+      ],
+      "time_apply": 1100,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 1,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 110,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "ELEMENTALS",
+      "base_AP": 10,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 7,
+      "special": [
+        "IDSPEC_STRENGTH",
+        "IDSPEC_CONSTITUTION",
+        "IDSPEC_DEXTERITY",
+        "IDSPEC_PERCEPTION",
+        "IDSPEC_INTELLIGENCE",
+        "IDSPEC_WISDOM"
+      ]
+    },
+    {
+      "name": "elem_oledinenie",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 1100,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "ELEMENTALS",
+      "base_AP": 15,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 8,
+      "special": [
+        "IDSPEC_COLD_DMG"
+      ]
+    },
+    {
+      "name": "elem_stepfootrock",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 1000,
+      "enclosed_space": 1,
+      "aimed_cast": 0,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "ELEMENTALS",
+      "base_AP": 20,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 12,
+      "special": [
+        "IDSPEC_CRUSHING_DMG"
+      ]
+    },
+    {
+      "name": "elem_stoneheadshot",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 1000,
+      "enclosed_space": 0,
+      "aimed_cast": 0,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 0,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "ELEMENTALS",
+      "base_AP": 10,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 5,
+      "special": [
+        "IDSPEC_CRUSHING_DMG",
+        "IDSPEC_ELEMENTS_MAGIC_DMG"
+      ]
+    },
+    {
+      "name": "shad_airshit",
+      "flags": [
+        "FMT_TARGET_ALLY"
+      ],
+      "time_apply": 1000,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 50,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "SHADOW",
+      "base_AP": 15,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 8,
+      "special": [
+        "IDSPEC_ARMOR_CLASS"
+      ]
+    },
+    {
+      "name": "shad_black_god",
+      "flags": [
+        "FMT_TARGET_ALLY"
+      ],
+      "time_apply": 3200,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 50,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "SHADOW",
+      "base_AP": 30,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 47,
+      "special": [
+        "IDSPEC_SUMMON_WINGED_DEMON"
+      ]
+    },
+    {
+      "name": "shad_fireguard",
+      "flags": [
+        "FMT_TARGET_ALLY"
+      ],
+      "time_apply": 4000,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 1,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 50,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "SHADOW",
+      "base_AP": 10,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 5,
+      "special": [
+        "IDSPEC_FIRE_RES"
+      ]
+    },
+    {
+      "name": "shad_icebeastrising",
+      "flags": [
+        "FMT_TARGET_ALLY"
+      ],
+      "time_apply": 2100,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 95,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "SHADOW",
+      "base_AP": 10,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 5,
+      "special": [
+        "IDSPEC_INITIATIVE"
+      ]
+    },
+    {
+      "name": "shad_manyashiiogonek",
+      "flags": [
+        "FMT_TARGET_ALLY"
+      ],
+      "time_apply": 2800,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 1,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "SHADOW",
+      "base_AP": 25,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 28,
+      "special": [
+        "IDSPEC_MAP_WALKER"
+      ]
+    },
+    {
+      "name": "shad_sbook",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 3500,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 110,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "SHADOW",
+      "base_AP": 20,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 40,
+      "special": [
+        "IDSPEC_SHADOWS_MAGIC_DMG"
+      ]
+    },
+    {
+      "name": "shad_shadowcower",
+      "flags": [
+        "FMT_TARGET_ALLY"
+      ],
+      "time_apply": 1800,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 55,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "SHADOW",
+      "base_AP": 15,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 11,
+      "special": [
+        "IDSPEC_ARMOR_CLASS",
+        "IDSPEC_GODS_MAGIC_IMMUN",
+        "IDSPEC_ELEMENTS_MAGIC_IMMUN",
+        "IDSPEC_LIGHTNESS_MAGIC_IMMUN",
+        "IDSPEC_DARKNESS_MAGIC_IMMUN",
+        "IDSPEC_SHADOWS_MAGIC_IMMUN",
+        "IDSPEC_NATURE_MAGIC_IMMUN"
+      ]
+    },
+    {
+      "name": "shad_shadowhand",
+      "flags": [
+        "FMT_TARGET_ALLY"
+      ],
+      "time_apply": 1200,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 50,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "SHADOW",
+      "base_AP": 20,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 25,
+      "special": [
+        "IDSPEC_SUMMON_DEMISHADOW"
+      ]
+    },
+    {
+      "name": "shad_shadowwarrior",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 1000,
+      "enclosed_space": 1,
+      "aimed_cast": 0,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": 5,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "SHADOW",
+      "base_AP": 20,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 21,
+      "special": [
+        "IDSPEC_ACTION_POINTS"
+      ]
+    },
+    {
+      "name": "shad_teneviedorozhki",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 1300,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 85,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "SHADOW",
+      "base_AP": 15,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 15,
+      "special": [
+        "IDSPEC_ENERGY_CURRENT"
+      ]
+    },
+    {
+      "name": "shad_tenewoerasseyanie",
+      "flags": [
+        "FMT_TARGET_ALLY",
+        "FMT_HEALING"
+      ],
+      "time_apply": 1300,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 1,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 60,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "SHADOW",
+      "base_AP": 10,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 6,
+      "special": [
+        "IDSPEC_HEALTH_REGENERATE_TIME"
+      ]
+    },
+    {
+      "name": "shad_tenewoerasseyanie2",
+      "flags": [
+        "FMT_TARGET_ALLY"
+      ],
+      "time_apply": 1300,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 1,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 60,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "SHADOW",
+      "base_AP": 10,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 6,
+      "special": [
+        "IDSPEC_ENERGY_REGENERATE_TIME"
+      ]
+    },
+    {
+      "name": "shad_tenewoezashita",
+      "flags": [
+        "FMT_TARGET_ALLY"
+      ],
+      "time_apply": 1400,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 55,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "SHADOW",
+      "base_AP": 25,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 24,
+      "special": [
+        "IDSPEC_SUMMON_ICE_BEAST"
+      ]
+    },
+    {
+      "name": "dark_boiling_blood",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 1000,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 0,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "DARK",
+      "base_AP": 20,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 12,
+      "special": [
+        "IDSPEC_HEALTH_CURRENT"
+      ]
+    },
+    {
+      "name": "dark_control_last",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 850,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 50,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "DARK",
+      "base_AP": 30,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 47,
+      "special": [
+        "IDSPEC_FIRE_DMG"
+      ]
+    },
+    {
+      "name": "dark_death_mirror",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 1100,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 50,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "DARK",
+      "base_AP": 10,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 5,
+      "special": [
+        "IDSPEC_POISON_DMG"
+      ]
+    },
+    {
+      "name": "dark_filowbones",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 1000,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 100,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "DARK",
+      "base_AP": 15,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 8,
+      "special": [
+        "IDSPEC_POISON_DMG",
+        "IDSPEC_POISON_RES"
+      ]
+    },
+    {
+      "name": "dark_fire_blood",
+      "flags": [
+        "FMT_TARGET_ALLY"
+      ],
+      "time_apply": 1000,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "DARK",
+      "base_AP": 10,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 5,
+      "special": [
+        "IDSPEC_ARMOR_CLASS",
+        "IDSPEC_CRUSHING_RES"
+      ]
+    },
+    {
+      "name": "dark_fireeye",
+      "flags": [
+        "FMT_TARGET_ALLY"
+      ],
+      "time_apply": 900,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 60,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "DARK",
+      "base_AP": 15,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 8,
+      "special": [
+        "IDSPEC_CHT_CRITICAL_HIT",
+        "IDSPEC_MOD_CRITICAL_HIT"
+      ]
+    },
+    {
+      "name": "dark_imbecility",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 1300,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 50,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "DARK",
+      "base_AP": 20,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 21,
+      "special": [
+        "IDSPEC_SILENCE"
+      ]
+    },
+    {
+      "name": "dark_nightshit",
+      "flags": [
+        "FMT_TARGET_ALLY"
+      ],
+      "time_apply": 500,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 40,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "DARK",
+      "base_AP": 10,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 6,
+      "special": [
+        "IDSPEC_DARKNESS_MAGIC_RES"
+      ]
+    },
+    {
+      "name": "dark_partial_stone",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 1100,
+      "enclosed_space": 0,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": null,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "DARK",
+      "base_AP": 25,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 32,
+      "special": [
+        "IDSPEC_ACTION_POINTS",
+        "IDSPEC_HACKING_RES",
+        "IDSPEC_CRUSHING_RES",
+        "IDSPEC_PRICKING_RES"
+      ]
+    },
+    {
+      "name": "dark_pilnoeoblako",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 950,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 50,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "DARK",
+      "base_AP": 15,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 11,
+      "special": [
+        "IDSPEC_FIRE_DMG",
+        "IDSPEC_CHT_HIT"
+      ]
+    },
+    {
+      "name": "dark_plotnostup",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 1100,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 50,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "DARK",
+      "base_AP": 10,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 5,
+      "special": [
+        "IDSPEC_CRUSHING_DMG",
+        "IDSPEC_CRUSHING_RES"
+      ]
+    },
+    {
+      "name": "dark_proklyatie",
+      "flags": [
+        "FMT_TARGET_ENEMY"
+      ],
+      "time_apply": 1000,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": null,
+      "destination_y": 110,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "DARK",
+      "base_AP": 25,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 32,
+      "special": [
+        "IDSPEC_CHT_HIT",
+        "IDSPEC_HACKING_RES",
+        "IDSPEC_CRUSHING_RES",
+        "IDSPEC_PRICKING_RES"
+      ]
+    },
+    {
+      "name": "dark_sendlife",
+      "flags": [
+        "FMT_TARGET_ENEMY",
+        "FMT_HEALING"
+      ],
+      "time_apply": 1400,
+      "enclosed_space": 1,
+      "aimed_cast": 1,
+      "rt_mode": 0,
+      "speed_correcting": null,
+      "play_mode": "SIMPLE",
+      "radius_damage": null,
+      "source_y": 100,
+      "destination_y": 100,
+      "need_trace": null,
+      "ai_one_apply": null,
+      "school": "DARK",
+      "base_AP": 20,
+      "k_AP": 0,
+      "base_EP": 0,
+      "k_EP": 21,
+      "special": [
+        "IDSPEC_HEALTH_CURRENT"
+      ]
+    }
+  ],
+  "runtime_status": "static only; dynamic cast testing blocked by Windows LockApp"
+}

@@ -1,0 +1,28 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded real-PE validation of allocator fallback threshold",
+  "provenance":[
+    "evidence/pe-inventory.json:8-443",
+    "evidence/native-parser-allocator-fallback-43ad3c-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "The fallback calls GetModuleHandleA(NULL), so this callsite reads the main executable image base, not an arbitrary loaded DLL.",
+      "Original GoldenLand.exe in the inventory reports MajorLinkerVersion=6 and MinorLinkerVersion=0.",
+      "DXWnd GoldenLand.exe in the inventory has the same SHA-256 and reports MajorLinkerVersion=6 and MinorLinkerVersion=0.",
+      "The main executable therefore satisfies the recovered MajorLinkerVersion >=6 threshold for fallback mode 3."
+    ],
+    "INFERRED":[
+      "The currently used original and DXWnd executables both select fallback mode 3 when this path is reached.",
+      "DLL linker versions in the same inventory are irrelevant to this specific GetModuleHandleA(NULL) callsite."
+    ],
+    "OPEN":[
+      "Whether another main executable or patched launcher with MajorLinkerVersion <6 can select mode 2.",
+      "Why the main executable's linker version is used as an allocator-backend gate."
+    ],
+    "CONTRADICTED":[
+      "The earlier overbroad interpretation that every DLL linker version validates this fallback path."
+    ]
+  },
+  "decision":"Close the shipped-main-executable validation question: both inventoried GoldenLand.exe variants meet the >=6 threshold; exclude DLL metadata from this fallback claim."
+}

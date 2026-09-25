@@ -1,0 +1,1023 @@
+{
+  "schema": "zlato2re.native-inventory-contracts.v1",
+  "source": "build/native-stage/scripts/inventory/**/*.inv",
+  "inventory_file_count": 238,
+  "item_row_count": 11904,
+  "unique_item_ids": 1288,
+  "item_prefix_counts": {
+    "MON": 1277,
+    "SWR": 501,
+    "HLM": 1149,
+    "ARM": 1145,
+    "SHL": 573,
+    "ELB": 1189,
+    "FOD": 333,
+    "SPR": 246,
+    "AXE": 319,
+    "CLU": 384,
+    "ARW": 21,
+    "BOW": 77,
+    "CBW": 67,
+    "BLT": 18,
+    "STG": 51,
+    "AMO": 6,
+    "BRL": 434,
+    "RNG": 200,
+    "AML": 416,
+    "STF": 177,
+    "RCP": 1585,
+    "MAT": 81,
+    "POT": 184,
+    "RGT": 335,
+    "BOK": 468,
+    "SCR": 468,
+    "QST": 110,
+    "STN": 54,
+    "GRB": 36
+  },
+  "header_field_counts": {
+    "chance_decrease+quantity_decrease+regenerate_chance": 192,
+    "chance_decrease+level_offset+quantity_decrease+regenerate_chance": 46
+  },
+  "grammar": {
+    "header_fields": [
+      "regenerate_chance",
+      "chance_decrease",
+      "quantity_decrease",
+      "level_offset"
+    ],
+    "item": "item \"TECH_ID\" followed by five positional numeric columns when present; four-column rows also occur",
+    "numeric_column_presence_by_row_length": {
+      "five_columns": 11542,
+      "four_columns": 362
+    },
+    "numeric_columns_semantics": "not assigned from source alone; -100 sentinels/ranges remain positional",
+    "comments_excluded": true
+  },
+  "per_file": {
+    "hero_items.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "inv001_poor_swordsman.inv": {
+      "item_rows": 165,
+      "unique_items": 151
+    },
+    "inv001_poor_swordsman_2handed.inv": {
+      "item_rows": 126,
+      "unique_items": 112
+    },
+    "inv001_poor_swordsman_throwing.inv": {
+      "item_rows": 140,
+      "unique_items": 126
+    },
+    "inv001_rich_swordsman.inv": {
+      "item_rows": 165,
+      "unique_items": 151
+    },
+    "inv001_rich_swordsman_2handed.inv": {
+      "item_rows": 126,
+      "unique_items": 112
+    },
+    "inv001_rich_swordsman_throwing.inv": {
+      "item_rows": 140,
+      "unique_items": 126
+    },
+    "inv001_swordsman.inv": {
+      "item_rows": 165,
+      "unique_items": 151
+    },
+    "inv001_swordsman_2handed.inv": {
+      "item_rows": 126,
+      "unique_items": 112
+    },
+    "inv001_swordsman_throwing.inv": {
+      "item_rows": 140,
+      "unique_items": 126
+    },
+    "inv002_poor_spearman.inv": {
+      "item_rows": 126,
+      "unique_items": 112
+    },
+    "inv002_poor_spearman_throwing.inv": {
+      "item_rows": 141,
+      "unique_items": 127
+    },
+    "inv002_rich_spearman.inv": {
+      "item_rows": 126,
+      "unique_items": 112
+    },
+    "inv002_rich_spearman_throwing.inv": {
+      "item_rows": 141,
+      "unique_items": 127
+    },
+    "inv002_spearman.inv": {
+      "item_rows": 126,
+      "unique_items": 112
+    },
+    "inv002_spearman_throwing.inv": {
+      "item_rows": 141,
+      "unique_items": 127
+    },
+    "inv003_axeman.inv": {
+      "item_rows": 137,
+      "unique_items": 123
+    },
+    "inv003_axeman_2handed.inv": {
+      "item_rows": 125,
+      "unique_items": 111
+    },
+    "inv003_axeman_throwing.inv": {
+      "item_rows": 141,
+      "unique_items": 127
+    },
+    "inv003_poor_axeman.inv": {
+      "item_rows": 137,
+      "unique_items": 123
+    },
+    "inv003_poor_axeman_2handed.inv": {
+      "item_rows": 125,
+      "unique_items": 111
+    },
+    "inv003_poor_axeman_throwing.inv": {
+      "item_rows": 141,
+      "unique_items": 127
+    },
+    "inv003_rich_axeman.inv": {
+      "item_rows": 137,
+      "unique_items": 123
+    },
+    "inv003_rich_axeman_2handed.inv": {
+      "item_rows": 125,
+      "unique_items": 111
+    },
+    "inv003_rich_axeman_throwing.inv": {
+      "item_rows": 141,
+      "unique_items": 127
+    },
+    "inv004_maceman.inv": {
+      "item_rows": 163,
+      "unique_items": 149
+    },
+    "inv004_maceman_hammer.inv": {
+      "item_rows": 126,
+      "unique_items": 112
+    },
+    "inv004_poor_maceman.inv": {
+      "item_rows": 163,
+      "unique_items": 149
+    },
+    "inv004_poor_maceman_hammer.inv": {
+      "item_rows": 126,
+      "unique_items": 112
+    },
+    "inv004_rich_maceman.inv": {
+      "item_rows": 163,
+      "unique_items": 149
+    },
+    "inv004_rich_maceman_hammer.inv": {
+      "item_rows": 126,
+      "unique_items": 112
+    },
+    "inv005_bowman.inv": {
+      "item_rows": 110,
+      "unique_items": 96
+    },
+    "inv005_poor_bowman.inv": {
+      "item_rows": 110,
+      "unique_items": 96
+    },
+    "inv005_rich_bowman.inv": {
+      "item_rows": 110,
+      "unique_items": 96
+    },
+    "inv006_crossbowman.inv": {
+      "item_rows": 110,
+      "unique_items": 96
+    },
+    "inv006_poor_crossbowman.inv": {
+      "item_rows": 110,
+      "unique_items": 96
+    },
+    "inv006_rich_crossbowman.inv": {
+      "item_rows": 110,
+      "unique_items": 96
+    },
+    "inv007_poor_shotgunman.inv": {
+      "item_rows": 105,
+      "unique_items": 91
+    },
+    "inv007_rich_shotgunman.inv": {
+      "item_rows": 105,
+      "unique_items": 91
+    },
+    "inv007_shotgunman.inv": {
+      "item_rows": 105,
+      "unique_items": 91
+    },
+    "inv008_ghost_smith.inv": {
+      "item_rows": 57,
+      "unique_items": 43
+    },
+    "inv008_weapon_trader.inv": {
+      "item_rows": 582,
+      "unique_items": 568
+    },
+    "inv009_armor_trader.inv": {
+      "item_rows": 417,
+      "unique_items": 403
+    },
+    "inv010_alchemist.inv": {
+      "item_rows": 322,
+      "unique_items": 308
+    },
+    "inv011_caster.inv": {
+      "item_rows": 410,
+      "unique_items": 396
+    },
+    "inv012_civil.inv": {
+      "item_rows": 30,
+      "unique_items": 16
+    },
+    "inv012_poor_civil.inv": {
+      "item_rows": 30,
+      "unique_items": 16
+    },
+    "inv012_rich_civil.inv": {
+      "item_rows": 30,
+      "unique_items": 16
+    },
+    "inv013_barman.inv": {
+      "item_rows": 36,
+      "unique_items": 22
+    },
+    "inv014_money.inv": {
+      "item_rows": 15,
+      "unique_items": 1
+    },
+    "inv015_weapon.inv": {
+      "item_rows": 271,
+      "unique_items": 271
+    },
+    "inv016_armor.inv": {
+      "item_rows": 106,
+      "unique_items": 106
+    },
+    "inv017_bookstore.inv": {
+      "item_rows": 481,
+      "unique_items": 481
+    },
+    "inv018_animal.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "inv018_food_potion.inv": {
+      "item_rows": 59,
+      "unique_items": 59
+    },
+    "inv018_garbage_reagent.inv": {
+      "item_rows": 36,
+      "unique_items": 22
+    },
+    "inv018_kozel.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "inv019_alchemist_trader.inv": {
+      "item_rows": 118,
+      "unique_items": 104
+    },
+    "inv019_jeveler.inv": {
+      "item_rows": 220,
+      "unique_items": 206
+    },
+    "inv020_caster_trader.inv": {
+      "item_rows": 205,
+      "unique_items": 191
+    },
+    "l0.m10_violia.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m11_wolkodlak.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m12_golden bull.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m13_guard.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m14_ghost_guard.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m15_spider.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m16_great_spider.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m17_griffon.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m19_alive_big_tree.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m20_alive_tree.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m21_alive_bush.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m22_rare_alive_bush.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m25_salamandr.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m26_nav_guard.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m27_giant_triton.inv": {
+      "item_rows": 3,
+      "unique_items": 3
+    },
+    "l0.m28_giant_triton_green.inv": {
+      "item_rows": 3,
+      "unique_items": 3
+    },
+    "l0.m29_ruirri.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m2_buka.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m30_rare_ruirri.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m31_xdemon.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m32_winged_demon02.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m33_triceratops.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m34_fire_buka.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m35_stone_elemental.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m36_dragon_fly.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m36_dragon_fly_small.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m37_dragon_small.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m38_heavy_dragon_small.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m39_dragon_small_red.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m3_baga.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m40_ice_giant.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m41_dbl_ice_giant.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m42_maggot.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m43_blood_maggot.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m45_stone_zaur.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m46_cursed_stone_zaur.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m48_triffid.inv": {
+      "item_rows": 3,
+      "unique_items": 3
+    },
+    "l0.m50_bolotnoe_sozdanie.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m51_bolotnoe_creature.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m52_cock_roach.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m53_hydra.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m54_parahydra.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m55_gmurs_machine.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m56_sand_serpent.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m57_krokodil.inv": {
+      "item_rows": 3,
+      "unique_items": 3
+    },
+    "l0.m58_walkiria.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m59_demishadow.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m5_aspid.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m60_beast.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m61_died_rising.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m62_stepfoot_rock.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m63_sectoid.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m6_nawia.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m7_umran.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m8_shishkun.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l0.m9_chud.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "l22.p139_lake_ghost.inv": {
+      "item_rows": 17,
+      "unique_items": 3
+    },
+    "l52_2.p136_navya_queen.inv": {
+      "item_rows": 16,
+      "unique_items": 2
+    },
+    "many_money.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "money2000.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "p385.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "p386.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "p387.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "p388.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "pgmur_miner.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q1.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q10.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "q100.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q102.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q105.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q112.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q116.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q120.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q123.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q126.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q129.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q130.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q131.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q135.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q137.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q141.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q144.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q15.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q16.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q161.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q166.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q168.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q169.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q17.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q18.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q19.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q24.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q27.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q32.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q35.inv": {
+      "item_rows": 345,
+      "unique_items": 297
+    },
+    "q36.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q37.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q44.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "q45.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "q47.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q49.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q50.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q51.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q53.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "q60.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q62.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q63.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "q65.inv": {
+      "item_rows": 3,
+      "unique_items": 3
+    },
+    "q68.inv": {
+      "item_rows": 585,
+      "unique_items": 571
+    },
+    "q7.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "q70.inv": {
+      "item_rows": 3,
+      "unique_items": 3
+    },
+    "q72.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q74.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q78.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q79.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "q81.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q96.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "q98.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "qamba.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "qkukuy.inv": {
+      "item_rows": 3,
+      "unique_items": 3
+    },
+    "qmainguardian.inv": {
+      "item_rows": 4,
+      "unique_items": 4
+    },
+    "qmihail.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "qnavia.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "qst110.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "r13.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "rgt12.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "boxes/iron.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "boxes/l10_2_1.t8_sunduk.inv": {
+      "item_rows": 2,
+      "unique_items": 2
+    },
+    "boxes/l10_2_1_t10_sunduk.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "boxes/l10_2_1_t7_sunduk.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "boxes/l11_2_t2_bochka.inv": {
+      "item_rows": 36,
+      "unique_items": 22
+    },
+    "boxes/l11_2_t4_bochka.inv": {
+      "item_rows": 36,
+      "unique_items": 22
+    },
+    "boxes/l14_1_t3_bochka.inv": {
+      "item_rows": 36,
+      "unique_items": 22
+    },
+    "boxes/l14_2_t1_bochonok.inv": {
+      "item_rows": 36,
+      "unique_items": 22
+    },
+    "boxes/l14_2_t7_bochka.inv": {
+      "item_rows": 36,
+      "unique_items": 22
+    },
+    "boxes/l14_3.t0_bochka.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "boxes/l32_t6_bochka.inv": {
+      "item_rows": 36,
+      "unique_items": 22
+    },
+    "boxes/l6_1_t5_bochka.inv": {
+      "item_rows": 37,
+      "unique_items": 23
+    },
+    "boxes/l6_1_t7_urna.inv": {
+      "item_rows": 37,
+      "unique_items": 23
+    },
+    "boxes/l6_2_2_t0_tumba.inv": {
+      "item_rows": 37,
+      "unique_items": 23
+    },
+    "boxes/l6_2_t0_bochka.inv": {
+      "item_rows": 37,
+      "unique_items": 23
+    },
+    "boxes/l78_t0_sunduk.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "boxes/l7_2_t2_kuvshin.inv": {
+      "item_rows": 36,
+      "unique_items": 22
+    },
+    "boxes/l99_2_t2_skeleton.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "boxes/l9_2_3_t2_tumba.inv": {
+      "item_rows": 36,
+      "unique_items": 22
+    },
+    "boxes/l9_2_t6_bochka.inv": {
+      "item_rows": 36,
+      "unique_items": 22
+    },
+    "boxes/l9_3_t0_bochka.inv": {
+      "item_rows": 37,
+      "unique_items": 23
+    },
+    "boxes/l9_3_t1_bochka.inv": {
+      "item_rows": 37,
+      "unique_items": 23
+    },
+    "boxes/q125.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "boxes/q151.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "boxes/q53.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "boxes/q95.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "boxes/q99.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "boxes/qpiven.inv": {
+      "item_rows": 4,
+      "unique_items": 4
+    },
+    "boxes/rl_23_t0_travka.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "boxes/rl_26_t1_stone_1.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "boxes/rl_26_t2_stone_2.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "boxes/swords.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "boxes/tl20.t1_tumba.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "boxes/troki.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "party/architector.inv": {
+      "item_rows": 36,
+      "unique_items": 22
+    },
+    "party/aub.inv": {
+      "item_rows": 110,
+      "unique_items": 96
+    },
+    "party/fatima.inv": {
+      "item_rows": 30,
+      "unique_items": 16
+    },
+    "party/ghost.inv": {
+      "item_rows": 137,
+      "unique_items": 123
+    },
+    "party/karno.inv": {
+      "item_rows": 410,
+      "unique_items": 396
+    },
+    "party/mad_miner.inv": {
+      "item_rows": 59,
+      "unique_items": 59
+    },
+    "party/oldman.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "party/soni.inv": {
+      "item_rows": 140,
+      "unique_items": 126
+    },
+    "party/zemfira.inv": {
+      "item_rows": 410,
+      "unique_items": 396
+    },
+    "triggers/l14_1.t5_bochka.inv": {
+      "item_rows": 36,
+      "unique_items": 22
+    },
+    "unique/castle.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "unique/emperor.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "unique/kazimir.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "unique/lekar.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "unique/love.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "unique/oldman.inv": {
+      "item_rows": 1,
+      "unique_items": 1
+    },
+    "unique/qsttsvet.inv": {
+      "item_rows": 3,
+      "unique_items": 3
+    },
+    "unique/rtisch.inv": {
+      "item_rows": 218,
+      "unique_items": 193
+    }
+  },
+  "runtime_status": "static inventory/trade contract; dynamic inventory testing blocked by Windows LockApp",
+  "header_field_presence_counts": {
+    "regenerate_chance": 238,
+    "chance_decrease": 238,
+    "quantity_decrease": 238,
+    "level_offset": 46
+  },
+  "comment_markers_observed": [
+    "CanCraft",
+    "Unique"
+  ],
+  "comment_markers_observed_count": 2
+}

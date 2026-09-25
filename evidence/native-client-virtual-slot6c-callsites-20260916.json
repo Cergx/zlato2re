@@ -1,0 +1,24 @@
+{
+  "schema":"zlato2.native-client-virtual-slot6c-callsites.v1",
+  "binary":"G:/goldenLand2/game/Client.dll",
+  "scan":"raw byte scan for indirect call forms ff [50|51|52|53|56|57] 6c",
+  "count":90,
+  "relevant_calls":[
+    {
+      "address":"0x1203F7B6",
+      "receiver":"EBX child selected from parent +0xC4 table",
+      "vtable_load":"ESI=[EBX+0x00]",
+      "call":"[ESI+0x6C]",
+      "context":"resolver 0x1203F6C8 matched child+0x98 against requested key"
+    },
+    {
+      "address":"0x1203F7D4",
+      "receiver":"ECX child selected from parent +0xBC table",
+      "vtable_load":"ESI=[ECX+0x00]",
+      "call":"[ESI+0x6C]",
+      "context":"resolver 0x1203F6C8 matched child+0x98 against requested key"
+    }
+  ],
+  "classification_limit":"The 88 other byte-pattern matches remain unclassified by this bounded pass; only 0x1204CDAC was inspected separately and there the receiver is a service object from global 0x12110F48, not the type-6 resource child.",
+  "conclusion":"The type-6 mode handler has no direct E8 caller because it is reached through virtual slot +0x6C. The creation/resolver pair at 0x1203E89C -> 0x1203F6C8 -> [child vtable+0x6C] is the statically relevant indirect call path. Runtime execution of that path remains unclaimed."
+}

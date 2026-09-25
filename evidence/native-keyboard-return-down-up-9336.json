@@ -1,0 +1,23 @@
+{
+  "identity": {
+    "pid": 9336,
+    "hwnd": "0x0807CE"
+  },
+  "key": "DIK_RETURN",
+  "byte_offset": "0x1C",
+  "down_test": {
+    "input": "verified foreground Enter key-down",
+    "breakpoint": "0x0040A6C4 condition EAX==0x1C",
+    "EAX_index": 28,
+    "ECX_current_state": 128,
+    "A08_cell": "0x03C3B370",
+    "A08_value_before_write": "0x00000000"
+  },
+  "edge_probe": {
+    "breakpoint": "0x0040A72E condition EDX==0x1C",
+    "result": "no hit during subsequent frame window; press edge write not observed",
+    "note": "no edge claim"
+  },
+  "release": "verified foreground Enter key-up sent after capture; process resumed",
+  "conclusion": "keyboard GetDeviceState state reaches poller as DIK_RETURN down (0x80); exact edge-table write remains OPEN"
+}

@@ -1,0 +1,28 @@
+{
+  "date": "20260916",
+  "step": "primary-artifact check for cross-module 0x0046D830 writer",
+  "provenance": [
+    "evidence/native-parser-global-46d830-cross-module-reconciliation-20260916.json",
+    "evidence/native-lvl-binary-blocks.json (native_provider_server_api_provenance_20260914)",
+    "evidence/native-start-transition-provider-identity-20260916.json"
+  ],
+  "method": "Repository evidence search for a dedicated Server.dll disassembly artifact containing 0x1405CD1E, 0x1405CD78, or 0x14092EA0; no external file was modified.",
+  "classification": {
+    "PROVEN": [
+      "No dedicated file matching the repository's Server disassembly-artifact naming pattern was found.",
+      "The available repository provenance contains the Server writer/vtable claim only as entries in aggregate evidence/native-lvl-binary-blocks.json and reconciliation evidence.",
+      "The cross-module reconciliation is therefore a valid correction of scope, but not a newly verified primary disassembly extraction in this slice."
+    ],
+    "INFERRED": [
+      "The aggregate claim likely reflects an earlier bounded Server.dll disassembly/runtime analysis whose raw artifact is not currently present under evidence/."
+    ],
+    "OPEN": [
+      "Recover or regenerate, inside zlato2re, a dedicated raw Server.dll disassembly artifact covering GetServerAPI 0x1405CBF0, constructor 0x1405CD78, store 0x1405CD1E, and vtable 0x14092EA0.",
+      "Decode provider vtable slot +0x64 from that primary artifact."
+    ],
+    "CONTRADICTED": [
+      "The interpretation that this repository currently contains a primary Server.dll disassembly artifact sufficient to independently re-verify the writer claim."
+    ]
+  },
+  "decision": "Keep the cross-module ownership reconciliation, but explicitly mark independent primary-artifact re-verification as blocked. Do not claim the aggregate evidence was freshly re-proven in this slice."
+}

@@ -1,0 +1,26 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded mode-2 0x43C079 outcome analysis",
+  "provenance":["evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74786-74854","evidence/native-parser-dispatcher-full-disassembly-20260916.txt:72042-72123","evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74462-74480"],
+  "classification":{
+    "PROVEN":[
+      "0x43C079 reads an allocation/accounting byte from the record pointer passed as arg4, derives a page record from arg1 and the allocator base, and returns a boolean success flag in its local result.",
+      "On its success branches, 0x43C079 updates the record byte, page counters, and page metadata in-place; it does not allocate or free an environment pointer vector.",
+      "The mode-2 caller 0x43A216-0x43A2B3 calls 0x43C079 with page/accounting arguments; success continues to 0x43A2B3, while failure falls through 0x43BD4D or fallback allocation paths.",
+      "0x43BD08 updates page metadata and clears the passed record byte; its body contains no vector-free operation."
+    ],
+    "INFERRED":[
+      "0x43C079 is a page/block accounting allocator helper, unrelated to ownership of the environment pointer vector at 0x46C39C.",
+      "The 0x43A216 mode-2 path therefore cannot by itself prove in-place reuse or release of the old environment vector."
+    ],
+    "OPEN":[
+      "The exact helper inside the nonzero 0x43A0D6 mode paths that may reclaim the old vector.",
+      "Final destructor traversal for 0x46C39C and its separately allocated strings."
+    ],
+    "CONTRADICTED":[
+      "0x43BD08 is a vector destructor.",
+      "Successful 0x43C079 proves environment-vector in-place reuse."
+    ]
+  },
+  "decision":"The apparent mode-2 release candidate is resolved negatively: 0x43C079 and 0x43BD08 operate on allocator page/block accounting and record bytes, not on the environment pointer vector. They provide no evidence of old-vector reclamation."
+}

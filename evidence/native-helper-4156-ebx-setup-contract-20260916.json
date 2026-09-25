@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded EBX setup provenance",
+  "provenance":["evidence/native-helper-4156-ebx-setup-20260916.txt","evidence/native-helper-4133f0-caller-4156-cluster-contract-20260916.json"],
+  "classification":{
+    "PROVEN":["In the inspected routine branch, EBX is loaded from stack argument [ESP+0x430] at 0x0041543C before the subsequent serialization calls.","The routine also uses a distinct stack argument [ESP+0x434] as ECX for other append operations.","The 0x00415xxx copy-helper cluster therefore operates on a caller-supplied object/stream receiver, not an internally allocated stack-local receiver."],
+    "INFERRED":["The receiver is likely a structured serialization object passed into this routine, with EBX selected for one record-building branch."],
+    "OPEN":["Whether stack argument [ESP+0x430] resolves to primary+0x11C at the level-loader callsite.","Containing routine entry and its caller chain."],
+    "CONTRADICTED":["No direct proof that EBX is primary+0x11C."]
+  },
+  "decision":"The 0x00415xxx cluster remains a high-priority candidate, but current evidence proves only caller-supplied receiver provenance, not level-loader identity.",
+  "next_preferred_step":"Recover the containing routine entry/caller chain and map its stack argument [ESP+0x430] to the level-loader object fields."
+}

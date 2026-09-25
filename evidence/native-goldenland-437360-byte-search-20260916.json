@@ -1,0 +1,25 @@
+{
+  "artifact":"native-goldenland-437360-byte-search",
+  "date":"2026-09-16",
+  "source":"evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+  "source_sha256":"79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+  "validator":"evidence/native-goldenland-437360-byte-search-20260916-validator.py",
+  "validator_sha256":"a4f9078e7b3f49d4308d5d7b1e5e7f8b6905cb8fbb5324a3926048629793faba",
+  "scope":"0x00437360 body and its 0x00403DB8 callsite",
+  "PROVEN":[
+    "0x00437360 is a cdecl two-argument helper: arg1 at entry +0x4 is a byte-table pointer and arg2 at entry +0x8 contributes the searched byte; it returns with plain RET and no callee stack cleanup.",
+    "It scans the byte table for the searched byte, first handling unaligned bytes and then using a word-at-a-time zero-byte detection sequence with constants 0x7EFEFEFF and 0x81010100.",
+    "No match or a NUL terminator returns EAX=0; a match returns a nonzero pointer-derived value corresponding to the matched table position.",
+    "At 0x00403DF1 the caller pushes the current byte and literal 0x004450C8, so 0x004450C8 is the table/string searched for that byte; the caller tests the helper result for zero/nonzero."
+  ],
+  "INFERRED":[
+    "0x00437360 is an optimized NUL-terminated byte-table membership search, equivalent at the contract level to a strchr-like lookup over the table.",
+    "The mode-dependent 0x00403DB8 path uses the extracted 0x004450C8 table (`'\\\";,\\0`) as a punctuation/delimiter membership table, not as a whitespace class or numeric threshold."
+  ],
+  "OPEN":[
+    "The exact bytes/string at 0x004450C8 are recorded in native-goldenland-437360-byte-table-20260916.json.",
+    "Whether all other 0x00437360 callers use the same table-membership interpretation."
+  ],
+  "CONTRADICTED":[],
+  "result":"437360_byte_table_membership_contract_resolved_literal_open"
+}

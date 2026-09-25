@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "checks": {
+    "hash": true,
+    "match_branch": true,
+    "route_convergence": true,
+    "scaled_offset": true,
+    "proven_match": true,
+    "proven_convergence": true,
+    "result": true,
+    "provenance": true
+  },
+  "artifact": "evidence/native-server-helper-1404dd6c-indexed-write-consumer-search-20260916.json"
+}

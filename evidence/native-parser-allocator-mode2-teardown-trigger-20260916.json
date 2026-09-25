@@ -1,0 +1,33 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded mode-2 teardown trigger recovery",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74362-74427",
+    "evidence/native-parser-allocator-mode2-page-lifecycle-20260916.json",
+    "evidence/native-parser-allocator-mode2-registry-constructor-43ba55-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "The only direct callsite of 0x0043BB99 in the recovered dispatcher is 0x0043BC94, inside 0x0043BBEF.",
+      "0x0043BC94 is reached only when the current reclamation pass processed at least one qualifying page record.",
+      "Before the call, the current node's first page-state record at node+0x18 (slot 0) must equal -1.",
+      "It then scans the remaining page-state records beginning at node+0x20 (slot 1); each record's first field must equal -1 before teardown proceeds.",
+      "The call to 0x0043BB99 occurs only when the slot-0 check and the remaining page-state sentinel checks succeed; 0x0043BB99 is therefore gated by reclamation progress and complete page-state emptiness.",
+      "The slot-0 -1 writer is 0x0043BC37: when the current record selected by the pass has state 0xF0, 0x0043BBEF writes -1 to (%edi); the scan walks %edi from node+0x2010 down by 8 bytes to node+0x18."
+    ],
+    "INFERRED":[
+      "The teardown trigger represents an empty/depleted registry node after all 0x400 page-state records become sentinel state.",
+      "The +0x18 address is the first 8-byte page record, not an independent node-level terminal field.",
+      "The page decommit pass and node release are coupled as a post-reclamation cascade rather than separate lifecycle operations."
+    ],
+    "OPEN":[
+      "Other callers may exist outside the recovered dispatcher extraction; no additional direct caller was found in this file.",
+      "Whether the remaining scan is exactly slots 1..0x3FF under all allocation paths or has an off-by-one boundary in the recovered loop."
+    ],
+    "CONTRADICTED":[
+      "The hypothesis that node+0x18 is a separately written node-level terminal field.",
+      "The hypothesis that 0x0043BB99 can be reached immediately on a single page threshold without complete page-state emptiness checks."
+    ]
+  },
+  "decision":"Use the corrected indexing model: node+0x18 is page-state slot 0; node+0x20 begins slot 1; 0x0043BBEF can write slot 0 to -1 when its descending pass selects that record; teardown requires all page-state slots to be sentinel after reclamation."
+}

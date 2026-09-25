@@ -1,0 +1,32 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded cursor-source mapping at 0x004013D8 -> 0x00401A04",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:403-412",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:1003-1021",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:396-404"
+  ],
+  "classification":{
+    "PROVEN":[
+      "At 0x004013F5-0x004013FA, the callsite pushes constants 1 and 1, then pushes local pointer EBX as the first explicit argument; the first pushed value is [receiver+0].",
+      "Under right-to-left stack order, 0x00401A04 receives arg1=local pointer EBX, arg2=1, arg3=1, arg4=[receiver+0].",
+      "0x00401A04 loads arg1 into its destination cursor EBP and arg4 into EBX; before each 0x004019EC call it passes EBX as the cursor-cell pointer, then copies the byte at *EBX and increments *EBX.",
+      "Therefore the cursor cell consumed by 0x004019EC is the receiver's first DWORD at this callsite, while the output bytes are written to the local buffer passed as arg1.",
+      "The bounded 0x004013D8 path then writes the collected bytes into receiver+0x114 and terminates that field."
+    ],
+    "INFERRED":[
+      "The receiver's first DWORD is an input-stream cursor cell for this parser object, not merely an opaque lookup value."
+    ],
+    "OPEN":[
+      "Where receiver+0 is initialized and whether it points directly into mapped file data or an intermediate stream buffer.",
+      "Meaning of the two unit arguments fixed to 1 at this callsite.",
+      "Encoding of receiver+0x114 and key-match semantics for 0x482384.",
+      "Producer of entry+0x2634."
+    ],
+    "CONTRADICTED":[
+      "The hypothesis that cursor provenance is unrelated to the parser receiver; the callsite supplies [receiver+0] as arg4 to the bounded reader."
+    ]
+  },
+  "decision":"Promote receiver+0 as the immediate cursor-cell source for the 0x004013D8 materialization path; keep its initializer and backing storage open.",
+  "next_preferred_step":"Trace writes/initialization of receiver+0 in the same parser object lifecycle."
+}

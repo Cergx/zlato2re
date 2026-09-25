@@ -1,0 +1,28 @@
+{
+  "source_project": "G:\\ws\\zlato2",
+  "copied_at": "2026-09-12",
+  "javascript_wrappers": [
+    "extract-pak-tree.mjs",
+    "generate-pak-manifest.mjs",
+    "verify-pak-tree.mjs",
+    "inspect-pak.mjs"
+  ],
+  "original_decoder_sources": [
+    "csharp/PAK.cs",
+    "csharp/Reader.cs",
+    "csharp/GL2-Decoding-Library.csproj"
+  ],
+  "decoder_artifacts": {
+    "path": "csharp/BurutPak.exe",
+    "size": 52224,
+    "sha256": "1aa5ebb49c364df136f9baa7cbcf398cd0f57323c055314ce648c304affe328b",
+    "metadata": ["csharp/BurutPak.fmt", "csharp/BurutPak.txt"]
+  },
+  "defaults": {
+    "data_dir": "E:\\Games\\zlato22\\Data",
+    "staging_output": "dist/stage",
+    "manifest_output": "resources/pak-manifest.json"
+  },
+  "variant_policy": "base archives and each *.update.3.pak revision are staged separately",
+  "required_before_use": "record SHA-256 of selected input archives and compare the decoder hash above"
+}

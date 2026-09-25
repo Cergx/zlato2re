@@ -1,0 +1,28 @@
+{
+  "artifact":"native-server-owner-plus20-bitmap-clear-contract",
+  "date":"2026-09-16",
+  "source":"evidence/native-server-full-disassembly-20260916.txt",
+  "source_sha256":"407dcf3bbb495d0df70c22fdfe4303e26f4c6f84b2cbb681166d71f1515e4669",
+  "validator":"evidence/native-server-owner-plus20-bitmap-clear-contract-20260916-validator.py",
+  "validator_sha256":"16b31f19e8a12c58dcced043a07a6e4b330f9d1478d51304569518a506f0f56f",
+  "contract":{
+    "PROVEN":[
+      "Unregister path 0x1404D724 iterates subregistry index EBP from zero to subregistry+0x10, tests subregistry bitmap at subregistry+0x14, and loads object_id = subregistry+0x0C[EBP] at 0x1404D7C3..0x1404D7C6.",
+      "The loaded object_id is then used as the global logical id: 0x1404D978 clears global owner+0x18[object_id], not subregistry+0x18[EBP].",
+      "The same path loads global owner+0x14 into the stack base at 0x1404D988..0x1404D98B, then loads base+0x0C at 0x1404D9E3; this is global owner+0x20 bitmap.",
+      "The path inverts the selected mask at 0x1404D9E6 and applies ANDB at 0x1404D9EB, clearing global bitmap[object_id>>3] bit mask."
+    ],
+    "INFERRED":[
+      "0x1404D724 is the owner registry cleanup/unregister loop, removing entries selected by its iteration index."
+    ],
+    "OPEN":[
+      "The higher-level caller that triggers this unregister loop remains open.",
+      "Whether bitmap clear is exposed through a single public API or multiple category-specific paths remains open."
+    ],
+    "CONTRADICTED":[
+      "Owner bitmap bits are never cleared.",
+      "0x1404D9EB modifies a caller-owned bitmap rather than owner+0x20."
+    ]
+  },
+  "result":{"status":"bitmap_clear_unregister_proven","function":"0x1404D724","argument":"subregistry pointer in ECX","id_source":"subregistry+0x0C[EBP]","clear_site":"0x1404D9EB","slot_array":"owner+0x18[object_id]","bitmap":"owner+0x20[object_id>>3]","operation":"bitmap[id>>3] &= ~(1<<(id&7))"}
+}

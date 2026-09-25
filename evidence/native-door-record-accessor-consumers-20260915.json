@@ -1,0 +1,18 @@
+{
+  "date": "20260915",
+  "binary": "G:/goldenLand2/game/GoldenLand.exe",
+  "correction": "0x428900 is not promoted as a door accessor. It is a generic wrapper over [level+0x04] vtable slot +0x2C; its callers are not proven door-specific.",
+  "facts": [
+    "Generic wrapper 0x428900 takes an index, calls [ECX+0x04] through vtable slot +0x2C, writes the returned pointer through a local output slot, and returns -1 when the result is null.",
+    "The door-specific accessor is 0x427ED4: it directly returns object +0x24154 + index*0x630. This matches the BLK_DOOR writer at 0x427667, allocator element size 0x630 at 0x4279D3, and native method table entry 0x484A2C = 0x427ED4.",
+    "The native object initializer 0x427890 assigns method table 0x00484A00 at 0x4278BB. The table contains the door-specific accessor at 0x484A2C and adjacent accessors for other level regions.",
+    "The previous observations at 0x429BD1, 0x429C0D, and 0x429C55 remain generic level-interface consumers of 0x428900. They are not used as evidence for a BLK_DOOR-to-Client bridge without receiver-vtable or field identity proof.",
+    "The direct Client registration edge remains separate: Client-object vtable slot 0x121332A0+0x50 = 0x120C6130 has no in-image caller with a proven descriptor argument."
+  ],
+  "verification": {
+    "door_accessor": "native-lvl-block-reader-401000.json:240-335",
+    "generic_wrapper": "llvm-objdump 0x428900..0x428925",
+    "status": "static corrected"
+  },
+  "next_pivot": "Use runtime tracing at the opaque Client registration boundary, or prove the level-parser-to-Client handoff through a concrete runtime receiver; do not infer it from generic 0x428900 callsites."
+}

@@ -1,0 +1,16 @@
+{
+  "date": "20260915",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "facts": [
+    "EF_DOOR parser 0x12038D94 resolves the copied descriptor fields through one external API object at 0x12110F3C.",
+    "After the common copier, the EF_DOOR object offsets +0x214, +0x31C, and +0x424 correspond to source slot offsets +0x210, +0x318, and +0x420 in the six 0x108-byte BLK_DOOR chunks; they are not proven offsets in the incoming descriptor, which is copied only through +0x38. These object fields are passed to API vtable slot +0x0C or +0x18, with results stored at object offsets +0x190, +0x194, and +0x198-related state.",
+    "After the common copier, EF_DOOR object offset +0x52C corresponds to source slot offset +0x528 in the six 0x108-byte BLK_DOOR chunks; it is not proven as an incoming descriptor offset. The object field is passed through API vtable slot +0x10, then the returned value through slot +0x24; the final value is stored at object +0x1A0.",
+    "The parser uses the resolved objects at object +0x19C and +0x1A8 to calculate two integer fields at object +0x3E4 and +0x3E8. It also sets object +0x3CC=1 and object +0x3BC=0.",
+    "This extends the confirmed six-slot descriptor flow: +0x2C and +0x30 are direct bounded string copies; +0x08, +0x214, +0x31C, +0x424, and +0x52C participate in external resource/object resolution. No serialized field names are inferred from these ABI roles alone."
+  ],
+  "verification": {
+    "range": "llvm-objdump 0x12038F68..0x12039120",
+    "status": "static verified"
+  },
+  "next_pivot": "Stop expanding static EF_DOOR consumers until a runtime descriptor is captured; use the existing probe to classify kind 0x20 and correlate all raw fields with one BLK_DOOR record."
+}

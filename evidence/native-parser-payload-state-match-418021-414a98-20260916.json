@@ -1,0 +1,33 @@
+{
+  "date": "2026-09-16",
+  "step": "bounded payload continuation through 0x00418021 and 0x00414A98",
+  "provenance": [
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:29147-29227",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:25267-25309",
+    "evidence/native-parser-first-payload-consumer-418003-20260916.json"
+  ],
+  "classification": {
+    "PROVEN": [
+      "After consuming the first two parser+0x11C DWORDs, 0x00418021 reads one little-endian 16-bit value through 0x00412E90 and 0x00418032 zero-extends it.",
+      "The 16-bit result is stored in the local stack slot [ESP+0x08] at 0x00418037; it is not written directly into parser+0x11C.",
+      "0x00418026 loads EDI+0x2130 and stores that value into EDI+0x91AC. The subsequent loop treats EDI+0x91AC as the current entry pointer.",
+      "When current-entry+0x100 is nonzero, 0x00418061 passes current-entry+0x2628 as the argument pointer to 0x00414A98 while ECX remains parser+0x110.",
+      "0x00414A98 compares parser+0x110 first dword with argument+0; if equal and the value is 0 or 2 it returns one, otherwise it compares four bytes at parser+0x114 and argument+4. It returns zero on mismatch and one on match.",
+      "Therefore 0x00414A98 is a bounded state/entry matching predicate over parser+0x110 and current-entry+0x2628; it is not a consumer of the payload bytes in parser+0x11C."
+    ],
+    "INFERRED": [
+      "The 16-bit value read at 0x00418021 is a record-local field used by later control flow, but its semantic name is not established in this slice.",
+      "The 0x00414A98 comparison likely selects or validates a current entry before the loop advances current-entry+0x91AC by 0x6688."
+    ],
+    "OPEN": [
+      "Whether the first payload DWORD's masked comparison in 0x00413A04 encodes a count, tag, or framing field; it is not globally discarded.",
+      "Semantic identity of EDI+0x2130 and the 16-bit value saved at [ESP+0x08].",
+      "Consumer of the optional third DWORD when the second DWORD has bit 31 set."
+    ],
+    "CONTRADICTED": [
+      "The hypothesis that 0x00414A98 consumes or compares parser+0x11C payload bytes.",
+      "The hypothesis that the 0x00418021 16-bit value is written into parser+0x11C or directly defines the first payload DWORD."
+    ]
+  },
+  "decision": "Promote the separation: parser+0x11C supplies sequential record bytes; 0x00418021 consumes the next WORD, while 0x00414A98 matches parser+0x110 against current-entry+0x2628. No semantic name is assigned to the first DWORD."
+}

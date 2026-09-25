@@ -1,0 +1,54 @@
+{
+  "artifact": "native-46d8-callback-side-effects",
+  "date": "2026-09-16",
+  "sources": {
+    "client_summary": "evidence/native-client-callback-120ca210.json",
+    "client_summary_sha256": "ac963caea2971d9e08be13867c19a459068785278651bf04381c0b39eff76a81",
+    "client_complete": "evidence/native-client-handler-120ca210-complete.json",
+    "client_complete_sha256": "6fbf7a413c7aa5f46d18dc21aaa5f916c9162c0b9b7498efa7dca6a7e93242fa",
+    "server_disassembly": "evidence/native-server-full-disassembly-20260916.txt",
+    "server_disassembly_sha256": "407dcf3bbb495d0df70c22fdfe4303e26f4c6f84b2cbb681166d71f1515e4669"
+  },
+  "validator": "evidence/native-46d8-callback-side-effects-20260916-validator.py",
+  "validator_sha256": "c8c41d8b668354b412a111053cb88d94ac281639f012192d46506afd61077895",
+  "callbacks": {
+    "0x0046D84C": {
+      "target": "0x120CA210",
+      "module": "Client.dll",
+      "argument_use": "reads callback argument from [esp+0x14], passes it to 0x1201AED8, stores returned object pointer at Client global +0x5B0",
+      "side_effects": [
+        "calls host/global service vtable +0x6C",
+        "calls 0x120C7358 with four zero arguments",
+        "guarded state dispatch through 0x120232D4",
+        "conditional Client vtable +0x14 selector dispatch"
+      ],
+      "return": "ret 4"
+    },
+    "0x0046D82C": {
+      "target": "0x1405CBC4",
+      "module": "Server.dll",
+      "argument_use": "reads callback argument from [esp+0x04], passes it to 0x14007CC4",
+      "side_effects": [
+        "conditionally calls global 0x14088E14 vtable +0x20",
+        "stores 0x14007CC4 return value at 0x14088E1C",
+        "calls 0x1402A2A4"
+      ],
+      "return": "ret 4"
+    }
+  },
+  "PROVEN": [
+    "Client callback 0x120CA210 consumes one stack argument and performs state/event dispatch with persistent Client global side effects.",
+    "Server callback 0x1405CBC4 consumes one stack argument, routes it to 0x14007CC4, stores the returned value at 0x14088E1C, and returns with ret 4.",
+    "Both resolved targets match the previously established one-argument cdecl ABI."
+  ],
+  "INFERRED": [
+    "0x0046D84C is a Client-side state/event transition callback rather than a passive timer sink.",
+    "0x0046D82C is a Server-side update/dispatch callback whose argument participates in a server computation."
+  ],
+  "OPEN": [
+    "Exact game-level meaning of the Client selectors and Server 0x14007CC4 argument remains unresolved.",
+    "Live execution correlation is not added by this static slice."
+  ],
+  "CONTRADICTED": [],
+  "result": "46d8_callback_side_effect_contracts_resolved_static"
+}

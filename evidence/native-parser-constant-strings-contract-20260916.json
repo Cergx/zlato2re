@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded decode of parser-referenced constant strings",
+  "provenance":["evidence/native-parser-constant-strings-20260916.json","evidence/native-parser-method-4111d4-disassembly-20260916.txt","evidence/native-parser-method-4111d4-contract-20260916.json"],
+  "classification":{
+    "PROVEN":["VA 0x00481708 (file offset 0x4E708) contains the NUL-terminated ASCII string \"localhost\".","VA 0x00481814 (file offset 0x4E814) begins with the NUL-terminated ASCII string \"Server quit\"; following bytes contain adjacent strings \"get_info %d\" and \"cl_reconnecttime\".","Therefore 0x004111D4 compares its input against \"localhost\", and its gated path passes \"Server quit\" to 0x0041856C."],
+    "INFERRED":["The parser method is handling server/client connection or level-host selection rather than a generic level identifier.","The 0x00418600 path is likely the special localhost/server-quit transition."],
+    "OPEN":["Whether the input string is a server hostname, profile, or connection target at each caller.","Exact state-machine effect of the \"Server quit\" notification."],
+    "CONTRADICTED":["The hypothesis that 0x00481708 is an opaque or arbitrary level identifier."]
+  },
+  "decision":"Promote the string semantics to proven connection-related behavior and narrow the next investigation to the \"localhost\"/\"Server quit\" transition callees.",
+  "next_preferred_step":"Disassemble 0x00418600 exact body, because it is selected only for input \"localhost\"."
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "zlato2re.native-dialogue-binary-inventory.v1",
+  "source": "build/native-stage/scripts/dialogs/**/*.bin",
+  "file_count": 3,
+  "files": [
+    {
+      "path": "scripts/dialogs/l7_nap/inter_slut1.age.bin",
+      "bytes": 2293,
+      "header": "STRS\u0000\u0000\u0000\u0000"
+    },
+    {
+      "path": "scripts/dialogs/l89/l89_3.p15_zazabornaya_bandit1.d15.age.bin",
+      "bytes": 9230,
+      "header": "STRS\u0000\u0000\u0000\u0000"
+    },
+    {
+      "path": "scripts/dialogs/zlato_scen2/l4_2_1.p77_forpost_trainer.d77.age.bin",
+      "bytes": 7884,
+      "header": "STRS\u0000\u0000\u0000\u0000"
+    }
+  ],
+  "common_header": "STRS\\x00",
+  "status": "binary dialogue data; grammar not decoded"
+}

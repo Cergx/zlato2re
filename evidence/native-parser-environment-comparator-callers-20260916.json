@@ -1,0 +1,28 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded census of static callers for 0x43FA02 and wrapper 0x43F955",
+  "provenance":["evidence/native-parser-dispatcher-full-disassembly-20260916.txt:80058-80070","evidence/native-parser-dispatcher-full-disassembly-20260916.txt:80598-80630"],
+  "classification":{
+    "PROVEN":[
+      "The backend 0x43FA02 has exactly one static caller in the extracted corpus: wrapper 0x43F955 at 0x43F97C.",
+      "Wrapper 0x43F955 has exactly two static callers: environment-table lookup 0x43F8C0 and parser/list routine 0x43FE49.",
+      "Environment-table lookup tests wrapper EAX at 0x43F8C8; zero takes the match return, nonzero advances to the next entry.",
+      "Parser/list routine 0x43FE31 passes the current list entry, candidate pointer, and bounded length to 0x43F955; at 0x43FE51 it also tests only EAX==0. Nonzero advances by four bytes at 0x43FE62-0x43FE68.",
+      "After a zero result at 0x43FE51, the parser/list routine checks the candidate byte for '=' or NUL at 0x43FE57-0x43FE60; this is post-comparison delimiter handling, not ordering-result consumption.",
+      "No static caller in this corpus branches separately on wrapper -1 versus +1. Therefore backend ordering-like values are not externally distinguished by the recovered callers."
+    ],
+    "INFERRED":[
+      "Both callers use the comparator as an equality predicate while scanning NUL-terminated environment/list entries."
+    ],
+    "OPEN":[
+      "Potential indirect/function-pointer callers not represented in the extracted static corpus.",
+      "Exact high-level identity and input table provenance of routine 0x43FE31."
+    ],
+    "CONTRADICTED":[
+      "Environment lookup is the only wrapper caller.",
+      "Recovered callers use CompareString ordering values as ordering decisions.",
+      "Wrapper nonzero values are treated as successful matches."
+    ]
+  },
+  "decision":"Static caller census closes the ordering-consumption question for recovered direct callers: both 0x43F8C0 and 0x43FE31 consume only wrapper equality (EAX==0); all nonzero results follow mismatch/advance paths."
+}

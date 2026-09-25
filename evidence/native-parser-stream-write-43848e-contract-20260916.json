@@ -1,0 +1,33 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded ABI recovery for 0x0043848E",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:69341-69453",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:69454-69479",
+    "evidence/native-parser-stream-flush-438676-contract-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x0043848E receives arg1=descriptor index, arg2=source buffer, and arg3=byte count; its normal caller 0x004386A2 passes fd=stream+0x10, buffer=stream+0x08, count=stream+0x00-stream+0x08.",
+      "It validates descriptor index against 0x47DE20 and requires descriptor flag bit 0x01 before resolving the OS handle through the descriptor table.",
+      "When descriptor flag bit 0x80 is set, it stages output through a 0x400-byte local buffer, converts LF bytes to CRLF, and invokes IAT 0x443040 with the resolved handle and staged buffer.",
+      "Without the CRLF staging flag, it invokes IAT 0x443040 directly with the resolved handle, source buffer, byte count, and an out-count pointer.",
+      "IAT 0x443040 is the WriteFile path in the existing stream evidence. A zero return queries IAT 0x443034 for the error value; successful writes accumulate the out-count.",
+      "The helper returns the accumulated written byte count on success; invalid descriptors, write failure, or selected invalid text/control cases set CRT-style error globals and return -1."
+    ],
+    "INFERRED":[
+      "0x0043848E is the concrete buffered/unbuffered stream write primitive used by 0x00438676.",
+      "The CRLF path is text-mode output normalization, while the direct path is binary/raw output."
+    ],
+    "OPEN":[
+      "Exact IAT 0x443040 WriteFile argument mapping for the out-count pointer in every branch.",
+      "Precise meaning of descriptor flags 0x20, 0x40, and 0x80.",
+      "Whether the returned count can differ from requested count without setting an error in all branches."
+    ],
+    "CONTRADICTED":[
+      "The hypothesis that 0x0043848E is only a descriptor lookup or position helper; it performs actual output writes."
+    ]
+  },
+  "decision":"Promote 0x0043848E as the stream write primitive beneath 0x00438676, with explicit text-mode CRLF staging and short-write accounting.",
+  "next_preferred_step":"Trace one bounded IAT 0x443040 call ABI or its imported API identity to close the exact write-result contract."
+}

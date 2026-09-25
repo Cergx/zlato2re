@@ -1,0 +1,10 @@
+{
+  "schema":"zlato2.native-runtime-client-rectangle-probe.v1",
+  "process":{"pid":14048,"launcher":"runtime/launcher/start-dxwnd.cmd","attach_only":true},
+  "targets":["Client.dll:0x120451CC","Client.dll:0x12047A6C","Client.dll:0x12040C28"],
+  "result":{"0x120451CC_hits":0,"0x12040C28_hits":0,"0x12047A6C_hits":4202,"exceptions":{"0x80000003":1,"0x4000001F":4202,"0x4000001E":4202}},
+  "rectangle_samples":[{"ecx":"0x040C9348","stack_dwords":["0x1BA","0x1EA","0x28C","0x71","0x36F","0xB1","0x03FD3FD4","0x0","0x6"]},{"ecx":"0x040D6570","stack_dwords":["0x1BA","0x1EA","0x28C","0xCB","0x36F","0x10B","0x03FD3FD4","0x0","0x6"]}],
+  "interpretation":"Client rectangle helper executes continuously, but no type-7 virtual dispatch or GUI event-builder hit occurred during this startup/menu-state window. The samples are generic rectangle checks and cannot be attributed to L1_3 TDSC.",
+  "conclusion":"The proposed Client hook is valid and reachable. It is more informative than the prior native cursor hook, but L1_3 hover verification still requires driving the game into L1_3 before interpreting 0x120451CC/0x12040C28 absence.",
+  "next":"Enter L1_3, then rerun the same module-aware Client hook with cursor movement over the projected trigger candidate."
+}

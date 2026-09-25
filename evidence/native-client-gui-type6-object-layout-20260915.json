@@ -1,0 +1,20 @@
+{
+  "date":"2026-09-15",
+  "binary":"E:/Games/zlato22/Client.dll",
+  "facts":[
+    "Factory 0x12040CF4 dispatches state 6 through the allocation branch at 0x12040DB3..0x12040DDF: allocate 0x110 bytes, then call initializer 0x1204660C.",
+    "Initializer 0x1204660C has a valid leaf prologue (push EBX), calls base initializer 0x12047AC4, installs vtable 0x12126D60, and returns at 0x1204667D; the next function begins with an exception prologue at 0x12046680.",
+    "Initializer 0x1204660C sets object field +0xC0 to 6.",
+    "The same initializer sets object field +0xC4 to -1 and clears adjacent state fields +0xC8, +0xCC, +0xD0, +0xD4, +0xD8, +0xDC, +0xE0, +0xE4, +0xE8, +0xEC, +0xF0 and +0x100.",
+    "The factory caller records cleanup state 6 before the initializer call and cleanup state -1 after it, confirming this is the factory's type-6 class construction path.",
+    "Factory consumer 0x1203E89C..0x1203E947 branches on packet field +0x28; for type 6 it passes the packet's +0x20 value and the parent record +0x8C into helper 0x120037C0 through the address of the constructed object's +0xC4 field.",
+    "Helper 0x120037C0 uses the +0xC4 subobject as a sorted key/value container: it searches by the packet-derived argument, updates an existing entry or inserts a new entry, and writes the paired parent-record pointer as the value.",
+    "Parent lookup 0x1203FBD4 searches the holder at parent +0xBC first, then falls back to the holder at parent +0xC4; its result is a contained record pointer, not the holder itself.",
+    "The type-6 consumer 0x1203E84C..0x1203E876 obtains that contained parent record, checks its +0xC0==6, then passes the contained record's +0xC4 value to 0x120A2390 and emits the mapped result when non-negative.",
+    "Parent lookup callers receive a generic contained record and check its +0xC0 type before reading +0xC4; parent holder +0xBC/+0xC4 and contained record +0xC4 are distinct layouts from the constructed type-6 object's holder +0xC4.",
+    "The projection boundary is explicit: constructed type-6 +0xC4 stores records; lookup returns one record; resolver input is that returned record's +0xC4.",
+    "Prioritized stores 0x12041D8A and 0x12041DB7 were excluded from type-6 provenance: their receiver's +0xC0 is checked as type 3 or type 8, not type 6.",
+    "The globalmap/MHDR effect path 0x120061F4 -> 0x12015C04 was excluded as well: its +0xC4 write at 0x12015C6A belongs to the effect object reached through that path, not to vtable 0x12126D60 or the 0x110-byte type-6 factory allocation."
+  ],
+  "remaining_boundary":"Type-6 holder-to-contained-record projection is statically resolved; remaining work can move to the next GUI event/resource producer."
+}

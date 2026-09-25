@@ -1,0 +1,28 @@
+{
+  "artifact": "native-412190-helper-stride-reconciliation",
+  "date": "2026-09-16",
+  "source": "evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+  "source_sha256": "79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+  "validator": "evidence/native-412190-helper-stride-reconciliation-20260916-validator.py",
+  "validator_sha256": "2756b1e52c45aa904856479b4495b27a7dad8bb233ed91c268d693b5423ea6c1",
+  "scope": "0x00411FBC lookup helper and 0x00402C80 record writer stride arithmetic",
+  "PROVEN": [
+    "0x00411FBC is a four-argument stdcall helper with ECX as context and RET 0x10; after its four saved-register pushes, arg1 is at ESP+0x14, arg2 at ESP+0x18, arg3 at ESP+0x1C, and arg4 at ESP+0x20.",
+    "At 0x004121E3, 0x00412190 calls 0x00411FBC with arg1=context ECX, arg2=context-relative count EBX, arg3=materializer block base EBP+0x0C, and arg4=local output buffer EBP-0xD40.",
+    "0x00411FBC iterates index ECX from zero while ECX < arg2, computes 0x10C * index, adds it to arg1, compares the NUL-terminated string at that entry against arg3, and on match copies entry field +0x104 to arg4 and increments entry field +0x108.",
+    "The 0x00411FBC stride is 0x10C: its sequence 2i,4i,8i,16i,+i,2x,2x,-i,2x,2x yields 268 bytes.",
+    "The 0x00402C80 writer uses a different stride: its sequence at 0x00402DB9..0x00402DCD yields 0x22*i, then scale 8, i.e. 0x110 bytes per parser record.",
+    "The apparent 0x10C-versus-0x110 contradiction is therefore resolved: 0x00411FBC indexes a context-owned lookup table with 0x10C-byte entries, while 0x00402C80 writes a separate 0x110-byte parser-record array.",
+    "Both structures place a dword at offset +0x108, but identical offset does not prove identical record type or direct dataflow."
+  ],
+  "INFERRED": [
+    "The context table entry layout includes a NUL-terminated key at +0x00, a value/result at +0x104, and a usage/count field at +0x108.",
+    "0x00411FBC is a key-to-value lookup with hit-count accounting, not the consumer of the 0x00402C80 record-array stride."
+  ],
+  "OPEN": [
+    "Semantic identity of the context table entries and the value stored at +0x104.",
+    "Whether any later bridge copies a 0x00402C80 record into the 0x00411FBC context table; this slice proves no such identity from local arithmetic alone."
+  ],
+  "CONTRADICTED": [],
+  "result": "412190_stride_apparent_contradiction_resolved_as_two_tables"
+}

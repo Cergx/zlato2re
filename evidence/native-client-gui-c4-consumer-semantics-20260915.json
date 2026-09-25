@@ -1,0 +1,15 @@
+{
+  "date":"2026-09-15",
+  "binary":"E:/Games/zlato22/Client.dll",
+  "functions":["0x1203F000","0x1203F0D0","0x1203F13C"],
+  "facts":[
+    "0x1203F000 obtains two holder arrays: parent+0xBC and parent+0xC4 via 0x120035B0.",
+    "Each holder yields a count in [holder] and an array pointer in [holder+4].",
+    "The first array is iterated and each element is type-checked through 0x12047C74; type 0x34 invokes child vtable+0x40.",
+    "The second array is iterated identically; it is not a scalar key field.",
+    "0x1203F0D0 indexes first array when index is below its count, otherwise indexes second array after subtracting the first count.",
+    "0x1203F13C returns the sum of the two holder counts."
+  ],
+  "interpretation":"At the GUI parent layout, +0xC4 is the second child/object collection. This is distinct from 0x120A2390's resolved-object+C4 input to the host lookup service; identical numeric offsets do not imply identical structure roles.",
+  "conclusion":"The parser/object insertion path likely populates the +0xBC/+0xC4 collections, while event lookup later consumes a different resolved object layout. Keep these paths separate until a concrete object type bridge is found."
+}

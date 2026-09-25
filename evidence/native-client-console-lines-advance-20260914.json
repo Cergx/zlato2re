@@ -1,0 +1,16 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "status": "Supersedes the historical console_lines interpretation; this helper is used by the debug_info loop.",
+  "helper": {
+    "address": "0x12031268",
+    "input": "ECX = debug owner 0x121106A4",
+    "walk": "loads owner+0x00, then loads resource_object+0x08",
+    "result": "returns absolute value of resource_object+0x08; null object returns 0"
+  },
+  "caller": {
+    "address": "0x120CC341",
+    "use": "Adds the returned value to the cumulative Y argument after each 0x12030584 draw."
+  },
+  "certainty": "The +0x08 field contributes to Y progression in the debug_info owner path. It does not establish a separate console_lines resource or alter the unresolved runtime gap."
+}

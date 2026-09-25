@@ -1,0 +1,10 @@
+{
+  "schema":"zlato2re.native-state-transition-helper.v3",
+  "binary":"E:\\Games\\zlato22\\GoldenLand.exe",
+  "function":{"entry":"0x00418600","end":"0x00418976","return":"0x00418975","calling_convention":"ret 4"},
+  "observed":"Called by game_load and single_start. Performs state checks, object vtable +0x30(selector 0x12a), forwards through [0x46d858] vtable +0x10/+0x14, initializes context flags and packed state, allocates and initializes indexed buffers, stores buffers at context+0x2130/+0x9174/+0x9190, and completes through the normal epilogue. Failure branches 0x418978 and 0x41897f converge into cleanup/control flow before the same epilogue.",
+  "classification":"native load/start state-transition and data-structure initialization helper",
+  "runtime_status":"static only",
+  "boundary_proof":"Normal epilogue 0x0041896b..0x00418975: restore FS chain, mov esp,ebp, pop ebp, ret 4. Branch targets within inspected body were checked.",
+  "semantic_names":"OPEN"
+}

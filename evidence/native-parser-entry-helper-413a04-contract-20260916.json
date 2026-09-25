@@ -1,0 +1,29 @@
+{
+  "date": "2026-09-16",
+  "step": "0x00413A04 entry eligibility helper",
+  "provenance": [
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:23964-24041",
+    "evidence/native-parser-entry-state-transition-417f60-20260916.txt:104-126"
+  ],
+  "classification": {
+    "PROVEN": [
+      "0x00413A04 receives ECX as its object/owner context, reads its explicit argument from [ESP+0x20], clears argument_object+0x200C, and calls 0x00412EF8 twice on that argument.",
+      "The two 0x00412EF8 results are stored as ESI and EDI; the high bit of the second result is tested, then both values are masked to 0x7FFFFFFF before comparison.",
+      "The helper compares masked first_result against object field +0x24 and returns zero at 0x00413AE5 when first_result<=object+0x24; otherwise it updates object fields +0x08, +0x34, +0x24, +0x28 and may update +0x30/+0x40 based on high-bit flags before returning one at 0x00413AD6.",
+      "The helper's visible predicate contains no read of current_entry+0x100 state; the caller performs the separate state==1 exclusion after helper success."
+    ],
+    "INFERRED": [
+      "0x00413A04 is a value/sequence eligibility gate rather than a direct entry-state classifier.",
+      "State 0 is not excluded by this helper's visible instructions; whether upstream data makes state 0 unreachable remains unresolved."
+    ],
+    "OPEN": [
+      "Exact semantics of the two 0x00412EF8 values and object field +0x24.",
+      "Whether helper callers pass identical argument layouts and whether +0x200C clearing has externally visible effects."
+    ],
+    "CONTRADICTED": [
+      "The claim that 0x00413A04 itself proves states 2/3 are the only dispatch-eligible states.",
+      "The claim that the helper directly reads or filters current_entry+0x100."
+    ]
+  },
+  "decision": "Promote 0x00413A04 as a masked-value threshold gate with return 0/1, not as a state classifier. Keep state-0 reachability dependent on upstream provider behavior."
+}

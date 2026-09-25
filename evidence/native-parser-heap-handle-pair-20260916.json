@@ -1,0 +1,33 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded HeapAlloc/HeapFree pair recovery",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67812-67857",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67731-67770",
+    "evidence/native-level-parser-object-init-40f1a8-address-map-dump-20260916.txt:16637-16639",
+    "evidence/native-level-parser-object-init-40f1a8-address-map-dump-20260916.txt:16863-16865",
+    "evidence/pe-inventory.json:9-29 (original GoldenLand.exe, llvm-readobj --coff-imports provenance)"
+  ],
+  "classification":{
+    "PROVEN":[
+      "The paired allocator helper 0x0043752E uses the same global 0x0047DD04 and calls IAT 0x0044316C after pushing size, zero flags, and the global handle.",
+      "The raw IAT-adjacent dump at 0x00443160 shows entries 0x443F60, 0x443F6C, 0x443F7E, 0x443F8A; dump lines 0x443F80-0x443F90 contain the hint/name records for HeapFree followed by HeapAlloc, matching the KERNEL32 import ordering.",
+      "Therefore 0x0047DD04 is shared by the default-mode HeapAlloc and HeapFree calls; its role is a heap handle, not an arbitrary resource context pointer.",
+      "HeapFree uses the Win32 WINAPI/stdcall three-argument ABI. At 0x004374AD-0x004374B6 the callee receives pointer, zero flags, and global heap handle; the post-call pop restores saved ESI because the callee removes its arguments."
+    ],
+    "INFERRED":[
+      "0x0047DD04 is likely initialized by process heap setup and remains stable across the allocator pair.",
+      "0x0043752E is the default-mode allocation counterpart to cleanup gateway 0x00437456."
+    ],
+    "OPEN":[
+      "Exact write site and initialization API for 0x0047DD04.",
+      "Alternate mode 2/3 allocator and release semantics."
+    ],
+    "CONTRADICTED":[
+      "The hypothesis that 0x0047DD04 is only an opaque cleanup callback context.",
+      "The previous cdecl ABI wording for HeapFree."
+    ]
+  },
+  "decision":"Promote 0x0047DD04 to shared heap-handle role across default HeapAlloc/HeapFree paths; retain initialization site OPEN.",
+  "next_preferred_step":"Locate the bounded initialization write/API for 0x0047DD04, using only GoldenLand.exe provenance."
+}

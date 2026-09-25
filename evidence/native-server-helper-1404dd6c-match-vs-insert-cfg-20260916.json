@@ -1,0 +1,59 @@
+{
+  "artifact": "native-server-helper-1404dd6c-match-vs-insert-cfg",
+  "date": "2026-09-16",
+  "derived_from": [
+    {"path": "evidence/native-server-helper-1404dd6c-type4-20260916.txt", "sha256": "66941437a82b57739df19ab9af081a73fee32b603f5af92c642d7bd37c47b8d1"},
+    {"path": "evidence/native-server-full-disassembly-20260916.txt", "sha256": "407dcf3bbb495d0df70c22fdfe4303e26f4c6f84b2cbb681166d71f1515e4669"}
+  ],
+  "scope": {"module": "Server.dll", "helper": "0x1404DD6C"},
+  "cfg_edges": [
+    {"from": "0x1404E0DF", "to": "0x1404E15A", "kind": "je", "bytes": "74 79"},
+    {"from": "0x1404E0BA", "to": "0x1404E15A", "kind": "jae", "bytes": "0f 83 9a 00 00 00"},
+    {"from": "0x1404E154", "to": "0x1404E2E6", "kind": "je", "bytes": "0f 84 8c 01 00 00"},
+    {"from": "0x1404E2FA", "to": "0x1404E30B", "kind": "jae", "bytes": "73 0f"},
+    {"from": "0x1404E2FA", "to": "0x1404E2FC", "kind": "fallthrough", "bytes": "73 0f"},
+    {"from": "0x1404E0EB", "to": "0x1404E140", "kind": "jne", "bytes": "75 53"},
+    {"from": "0x1404E309", "to": "0x1404E351", "kind": "jne", "bytes": "75 46"},
+    {"from": "0x1404E2E6", "to": "0x1404E2EA", "kind": "fallthrough", "bytes": "89 54 24 10"}
+  ],
+  "byte_spans": [
+    {"start": "0x1404E0DF", "end": "0x1404E0E0", "bytes": "74 79"},
+    {"start": "0x1404E154", "end": "0x1404E159", "bytes": "0f 84 8c 01 00 00"},
+    {"start": "0x1404E2FA", "end": "0x1404E2FB", "bytes": "73 0f"},
+    {"start": "0x1404E35C", "end": "0x1404E363", "bytes": "c7 44 81 04 00 00 00 00"},
+    {"start": "0x1404E099", "end": "0x1404E09B", "bytes": "8b 42 2c"},
+    {"start": "0x1404E0B8", "end": "0x1404E0B9", "bytes": "3b d8"},
+    {"start": "0x1404E0BA", "end": "0x1404E0BF", "bytes": "0f 83 9a 00 00 00"},
+    {"start": "0x1404E0EB", "end": "0x1404E0EC", "bytes": "75 53"},
+    {"start": "0x1404E140", "end": "0x1404E143", "bytes": "8b 7c 24 14"}
+  ],
+  "paths": {
+    "no_match_insertion": {
+      "route": "scan exhaustion -> 0x1404E171 -> 0x1404E1C2 -> 0x1404E1E5 -> 0x1404E1EF -> 0x1404E1F7",
+      "writes": ["0x1404E1EF: [table+EBX*8+4]=0", "0x1404E1F7: [table+EBX*8]=input"]
+    },
+    "matched_clear": {
+      "route": "0x1404E154 -> 0x1404E2E6 -> 0x1404E2EA -> ... -> 0x1404E2FA",
+      "clear": "0x1404E35C: [table+(2*matched_EBX)*4+4]=0"
+    }
+  },
+  "reachability_invariants": {
+    "match_entry": "At 0x1404E154, EBX < bound is established by the loop guard at 0x1404E0B8. EAX retains the bound loaded at 0x1404E099 on the normal 0x1404E0EB -> 0x1404E140 path; the diagnostic detour reloads the object at 0x1404E131 and its bound at 0x1404E13D before reaching the compare.",
+    "e2fa_guard": "The syntactic edge 0x1404E2FA -> 0x1404E30B exists, but on the match route its condition is EBX >= EAX and is false because EBX < EAX; therefore that edge is unreachable from 0x1404E154 under the visible data-flow invariant. Match route continues via fallthrough 0x1404E2FC.",
+    "insertion_exclusion": "The explicit 0x1404E154 target is 0x1404E2E6, so the match route cannot pass through 0x1404E1EF/0x1404E1F7."
+  },
+  "classification": {
+    "PROVEN": [
+      "The listed CFG edges and byte spans match the immutable helper disassembly.",
+      "0x1404E154 reaches 0x1404E2E6 and bypasses insertion writes.",
+      "The 0x1404E2FA -> 0x1404E30B edge is syntactic but unreachable from the match entry under EBX < EAX; the matched flow uses fallthrough to 0x1404E2FC and can reach 0x1404E351 via 0x1404E309."
+    ],
+    "INFERRED": ["The helper implements existing-entry clear versus no-match insertion for the same table family."],
+    "OPEN": ["Semantic role of the second DWORD and later consumers.", "Whether insertion EBX can equal a matched index across separate invocations."],
+    "CONTRADICTED": ["The claim that 0x1404E2FA selects a reachable direct/diagnostic flow on the match route.", "The claim that insertion writes update the matched entry."]
+  },
+  "provenance": [
+    "evidence/native-server-helper-1404dd6c-type4-20260916.txt",
+    "evidence/native-server-full-disassembly-20260916.txt"
+  ]
+}

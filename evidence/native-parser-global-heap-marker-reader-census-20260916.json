@@ -1,0 +1,31 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded complete-disassembly __GLOBAL_HEAP_SELECTED reader census",
+  "provenance":[
+    "evidence/native-parser-global-heap-marker-complete-scan-20260916.json",
+    "evidence/native-parser-allocator-selector-imports-20260916.json",
+    "evidence/native-parser-heap-selector-compare-436280-20260916.json",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73159-73164"
+  ],
+  "classification":{
+    "PROVEN":[
+      "A complete line scan of native-parser-dispatcher-full-disassembly-20260916.txt found exactly one literal reference to 0x00443468: push at 0x0043ADF7, line 73162.",
+      "That reference passes 0x00443468 as the first argument to comparator 0x00436280; the environment buffer is the second argument.",
+      "No writer or second literal reference to 0x00443468 exists in this bounded complete-disassembly corpus.",
+      "The value is treated as fixed selector configuration data named __GLOBAL_HEAP_SELECTED; __MSVCRT_HEAP_SELECTED remains the environment-variable name at 0x00443480."
+    ],
+    "INFERRED":[
+      "Within the complete recovered disassembly corpus, 0x00443468 is read-only selector configuration data rather than a runtime output buffer.",
+      "Constant-writer hunting is not productive for this corpus; grammar recovery needs raw .rdata extraction or runtime environment capture."
+    ],
+    "OPEN":[
+      "Cross-references outside this disassembly corpus, including undisassembled sections or other modules.",
+      "Raw .rdata bytes and exact string contents around 0x00443468.",
+      "The runtime environment value that reaches comma and decimal parsing."
+    ],
+    "CONTRADICTED":[
+      "The unbounded claim that no cross-references exist anywhere in the executable."
+    ]
+  },
+  "decision":"Upgrade the census to complete-file bounded coverage, retain external-image xrefs open, and stop writer hunting inside this corpus."
+}

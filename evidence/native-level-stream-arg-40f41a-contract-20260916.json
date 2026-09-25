@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded parser stream argument provenance",
+  "provenance":["evidence/native-level-stream-arg-40f41a-trace-20260916.txt","evidence/native-level-stream-prepare-413a04-contract-20260916.json"],
+  "classification":{
+    "PROVEN":["At 0x0040F41A the caller sets ECX=EDI+0x236C and calls 0x00413A04 without pushing a visible stream pointer immediately before the call.","Because 0x00413A04 reads [ESP+0x20] after its prologue, its stream argument is an already-present caller-stack value, not ECX/EDI+0x236C.","The same caller then invokes 0x004100EC with ECX=EDI at 0x0040F42D-0x0040F42F."],
+    "INFERRED":["The parser input likely originates from an enclosing routine stack-local or pre-existing argument slot; this is not yet an address identity proof."],
+    "OPEN":["Exact stack-frame mapping of callee [ESP+0x20] to the enclosing routine's local/argument slot.","Whether that slot aliases EDI+0x11C or another stream object."],
+    "CONTRADICTED":["The hypothesis that 0x00413A04 receives its input stream through ECX=EDI+0x236C."]
+  },
+  "decision":"Keep stream source address OPEN; exclude the context receiver from stream identity. The next useful evidence is the enclosing routine prologue/frame mapping, then alias-check the stack slot against EDI+0x11C.",
+  "next_preferred_step":"Recover the enclosing routine entry/prologue containing 0x0040F41A and map the stack slot that becomes callee [ESP+0x20]."
+}

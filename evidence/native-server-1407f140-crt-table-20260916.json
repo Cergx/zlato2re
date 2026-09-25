@@ -1,0 +1,49 @@
+{
+  "artifact": "native-server-1407f140-crt-table",
+  "date": "2026-09-16",
+  "binary": "E:\\Games\\zlato2\\Server.dll",
+  "binary_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+  "table_dump": "evidence/native-server-1407f140-table-data-20260916.txt",
+  "table_dump_sha256": "32776f75029819f1cbeb753ec0f4612e9e0a6792128ad82421dfb755fb3b1ae8",
+  "strings_dump": "evidence/native-server-strings-20260916.txt",
+  "strings_dump_sha256": "bf224dcb7b645308c024cd8106b93fba231af4b27663ae36eb2938d6527e72ba",
+  "table": {
+    "base": "0x1407F140",
+    "entry_size": "8 bytes: uint32 event/code, uint32 char_pointer",
+    "entries": {
+      "0x00000002": "0x1407760C -> R6002 / floating point not loaded",
+      "0x00000008": "0x140775E0 -> R6008 / not enough space for arguments",
+      "0x00000009": "0x140775B4 -> R6009 / not enough space for environment",
+      "0x0000000A": "0x14077590 -> abnormal program termination",
+      "0x00000010": "0x14077564 -> R6016 / not enough space for thread data",
+      "0x00000011": "0x14077534 -> R6017 / unexpected multithread lock error",
+      "0x00000012": "0x140774AC -> R6024 / not enough space for _onexit/atexit table",
+      "0x00000013": "0x14077484 -> R6025 / pure virtual function call",
+      "0x0000001A": "0x1407744C -> R6026 / not enough space for stdio initialization",
+      "0x0000001B": "0x14077414 -> R6027 / not enough space for lowio initialization",
+      "0x0000001C": "0x140773EC -> R6028 / unable to initialize heap",
+      "0x00000078": "0x140773DC -> DOMAIN error",
+      "0x00000079": "0x140773CC -> SING error",
+      "0x0000007A": "0x140773BC -> TLOSS error",
+      "0x000000FC": "0x140773B8 -> CRLF/prefix immediately before TLOSS text; handler branch exits before formatting",
+      "0x000000FF": "0x140773A8 -> runtime error"
+    }
+  },
+  "PROVEN": [
+    "The table is a sequence of event/code and string-pointer pairs from 0x1407F140 through 0x1407F1CF.",
+    "The mapped strings are Microsoft Visual C++ runtime diagnostics, including R6002-R6028, DOMAIN/SING/TLOSS error, abnormal program termination, and runtime error.",
+    "0x14071C21 compares its input against this table and has an unconditional special branch for 0xFC at 0x14071C7A; the 0xFF entry selects runtime error text only on the ordinary formatting branch after the 0x14071C55/0x14071C63/0x14071C6E state guards pass."
+  ],
+  "INFERRED": [
+    "The 0x14071BE8 path is a CRT-compatible runtime error dispatcher, not an engine lifecycle event dispatcher.",
+    "0x14089048 is a hook invoked for the special 0xFC runtime path before the generic 0xFF runtime-error dialog path."
+  ],
+  "OPEN": [
+    "The semantic meaning of the special 0xFC hook and its runtime target.",
+    "Whether 0xFC corresponds to a specific CRT termination/abort policy in this build."
+  ],
+  "CONTRADICTED": [
+    "The hypothesis that 0x1407F140 is an engine event table is contradicted by its complete MSVC CRT diagnostic mapping."
+  ],
+  "result": "1407f140_msvc_crt_error_table_confirmed"
+}

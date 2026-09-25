@@ -1,0 +1,31 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded recovery of routine 0x43F994 wide-entry conversion loop",
+  "provenance":["evidence/native-parser-dispatcher-full-disassembly-20260916.txt:80134-80191","evidence/native-parser-widechar-to-multibyte-abi-20260916.json","evidence/native-parser-environment-registration-caller-20260916.json"],
+  "classification":{
+    "PROVEN":[
+      "0x43F994 loads 0x46C3A4 into ESI and reads one 32-bit source pointer from [ESI] at 0x43F9A1; a NULL pointer terminates the loop at 0x43F9A3-0x43F9A5.",
+      "After each successful entry, ESI advances by four bytes at 0x43F9E9-0x43F9EF and the next pointer is tested, proving 0x46C3A4 is traversed as a NULL-terminated array of 32-bit pointers.",
+      "The first IAT 0x443134 call at 0x43F9B7 passes the cdecl-visible/stdcall tuple (CodePage=1, dwFlags=0, lpWideCharStr=[ESI], cchWideChar=-1, lpMultiByteStr=NULL, cbMultiByte=0, lpDefaultChar=NULL, lpUsedDefaultChar=NULL) to obtain required output bytes.",
+      "The sizing result is saved in EBP and passed to allocator 0x4374F0 at 0x43F9BF-0x43F9C8; allocation failure returns -1.",
+      "The second 0x443134 call at 0x43F9D9 uses the same source and CodePage/flags, with lpMultiByteStr=allocated buffer and cbMultiByte=sizing result; conversion failure returns -1.",
+      "After successful conversion, 0x43F9DF-0x43F9E4 calls 0x43FCAA with the allocated converted entry pointer and flag zero.",
+      "The loop returns zero after all entries are processed; any source NULL, conversion failure, or allocation failure follows the shown failure branches."
+    ],
+    "INFERRED":[
+      "0x46C3A4 is an array of wide-string entry pointers, likely a wide environment/configuration entry vector.",
+      "Each converted entry is independently registered into the ANSI pointer list managed through 0x46C39C."
+    ],
+    "OPEN":[
+      "Origin and writer of the 0x46C3A4 pointer array.",
+      "Whether entries are environment variables, configuration records, or another wide-string table.",
+      "Why CodePage=1 is selected instead of ACP=0 for this conversion path."
+    ],
+    "CONTRADICTED":[
+      "0x46C3A4 is merely a single source string pointer.",
+      "The loop converts one complete multi-string blob in one call.",
+      "Registration occurs before per-entry conversion succeeds."
+    ]
+  },
+  "decision":"0x43F994 is a NULL-terminated wide-pointer-array converter: each wide entry is sized and converted independently with WideCharToMultiByte(CodePage=1), allocated, then registered via 0x43FCAA with flag zero."
+}

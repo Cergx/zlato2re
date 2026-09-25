@@ -1,0 +1,77 @@
+{
+  "binary": "E:\\Games\\zlato22\\GoldenLand.exe",
+  "file_offset": "0x4e3c8",
+  "pe_header": "0x100",
+  "sections": [
+    {
+      "name": ".text",
+      "va": "0x1000",
+      "virtual_size": "0x3f866",
+      "raw_ptr": "0x1000",
+      "raw_size": "0x40000"
+    },
+    {
+      "name": ".text1",
+      "va": "0x41000",
+      "virtual_size": "0x15a4",
+      "raw_ptr": "0x41000",
+      "raw_size": "0x2000"
+    },
+    {
+      "name": ".rdata",
+      "va": "0x43000",
+      "virtual_size": "0x12cf",
+      "raw_ptr": "0x43000",
+      "raw_size": "0x2000"
+    },
+    {
+      "name": ".data",
+      "va": "0x45000",
+      "virtual_size": "0x39e58",
+      "raw_ptr": "0x45000",
+      "raw_size": "0x7000"
+    },
+    {
+      "name": ".data1",
+      "va": "0x7f000",
+      "virtual_size": "0x7318",
+      "raw_ptr": "0x4c000",
+      "raw_size": "0x8000"
+    },
+    {
+      "name": ".rsrc",
+      "va": "0x87000",
+      "virtual_size": "0x1b78",
+      "raw_ptr": "0x54000",
+      "raw_size": "0x2000"
+    },
+    {
+      "name": ".reloc",
+      "va": "0x89000",
+      "virtual_size": "0x4280",
+      "raw_ptr": "0x56000",
+      "raw_size": "0x5000"
+    }
+  ],
+  "containing_section": [
+    {
+      "name": ".data1",
+      "va": "0x7f000",
+      "virtual_size": "0x7318",
+      "raw_ptr": "0x4c000",
+      "raw_size": "0x8000"
+    }
+  ],
+  "mapped_rva": "0x813c8",
+  "mapped_va": "0x10f3c8",
+  "classification": {
+    "PROVEN": [
+      "PE section mapping computed from headers; the file offset maps to a concrete RVA/VA."
+    ],
+    "INFERRED": [],
+    "OPEN": [
+      "Whether mapped location is a live vtable slot."
+    ],
+    "CONTRADICTED": []
+  }
+}

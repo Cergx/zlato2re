@@ -1,0 +1,36 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded mode-3 selected-region transformation recovery",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67726-67746",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73296-73560",
+    "evidence/native-parser-allocator-mode3-record-array-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "Mode-3 caller 0x00437456 pushes original request pointer before calling 0x0043AF56, then pushes AF56's selected-record return value after the AF56 call; under cdecl this invokes 0x0043AF81 with (selected_record, original_request).",
+      "0x0043AF81 reads selected_record+0x0C and computes chunk_index = (request - selected_record[0x0C]) >> 0x0F.",
+      "It reads selected_record+0x10 and derives a metadata address equal to selected_record[0x10] + 0x144 + chunk_index * 0x204.",
+      "The helper reads the request-side dword at request-4 and branches on its low bit before mutating linked-record fields at offsets +0x04 and +0x08.",
+      "For chunk indices below 0x20 it updates bitmaps at metadata_base+0x44 and, conditionally, request-side bit 0; for indices at or above 0x20 it updates bitmap storage at metadata_base+0xC4 and, conditionally, request-side offset +0x04.",
+      "The helper maintains bidirectional links through writes to selected structures' +0x04 and +0x08 fields, then returns through the common epilogue without exposing a separate status value in the shown body."
+    ],
+    "INFERRED":[
+      "The 0x8000 shift identifies 0x8000-byte chunks within the selected record's address span.",
+      "The 0x204 stride is a per-chunk metadata record size and 0x144 is the metadata-table base offset within selected_record[0x10].",
+      "The +0x44/+0xC4 writes are allocation/occupancy bitmaps split at chunk index 0x20; exact bit polarity and ownership remain unproven.",
+      "The +0x04/+0x08 fields form doubly-linked lists or equivalent intrusive chains."
+    ],
+    "OPEN":[
+      "Exact meaning of request-4 low bit and request-side fields.",
+      "Whether 0x0043AF81 allocates, frees, or relinks a region in the caller's higher-level operation.",
+      "Exact object layout behind selected_record+0x10 and initialization of its 0x204-stride table."
+    ],
+    "CONTRADICTED":[
+      "The claim that 0x0043AF81 is only a pointer-return helper with no state mutation.",
+      "The claim that mode-3 chunk metadata uses only the 0x14-byte region records; this helper accesses a separate 0x204-stride table.",
+      "The previous uncertainty that AF81's first argument might be the original request rather than AF56's selected record."
+    ]
+  },
+  "decision":"The caller sequence proves AF81's cdecl argument order: (selected_record returned by AF56, original request). AF81 maps that pair to a 0x8000 chunk index, derives a 0x204-stride metadata entry, and mutates linked-list and split bitmap state. Keep operation direction and field semantics open."
+}

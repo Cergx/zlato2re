@@ -1,0 +1,11 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "scope": "Raw-byte scan of the complete Client.dll image for little-endian pointer value 0x1212255C, the VA of console_lines.",
+  "result": {
+    "pointer_occurrences": 0,
+    "direct_immediate_xrefs": 0,
+    "interpretation": "No static pointer/immediate reference to the console_lines literal was found in the image. This does not rule out runtime parser/table references; it only closes the direct static pointer search."
+  },
+  "contrast": "The debug_info VA 0x12125560 is used directly at 0x120350FE and 0x120CC272."
+}

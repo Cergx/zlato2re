@@ -1,0 +1,11 @@
+{
+  "schema":"zlato2.native-client-type7-c4-watcher.v1",
+  "tool":"tools/_native_type7_c4_watch_attach.py",
+  "mode":"attach-only",
+  "target":"Client.dll 0x1204540C",
+  "state_machine":"constructor INT3 captures ECX; restores and single-steps constructor; patches saved return address; return INT3 restores and single-steps return; then arms DR0 write watch at receiver+0xC4 on enumerated existing threads and future CREATE_THREAD threads",
+  "context":"WOW64 context is fetched before modifying DR0, DR6, DR7, EIP, and TF; target process is not terminated by cleanup",
+  "validation":{"py_compile":"pass","cli_usage":"pass (rejects missing PID without attaching)"},
+  "runtime":"not exercised; no gameplay scene was available",
+  "next":"Run only against a fresh DxWnd PID after visual gameplay confirmation; record launched path and version.dll first."
+}

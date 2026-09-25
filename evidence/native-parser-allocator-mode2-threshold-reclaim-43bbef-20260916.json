@@ -1,0 +1,32 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded mode-2 threshold/reclamation recovery",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74362-74427",
+    "evidence/native-parser-allocator-mode2-block-protocol-43bcb1-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x0043BBEF starts from registry node 0x00448E34, skips work when its field +0x10 equals -1, and scans page records beginning at node+0x2010.",
+      "The scan covers 0x3FF000 bytes in 0x1000-byte steps; each record is 8 bytes and the record count field is tested against 0xF0.",
+      "For each record whose count is 0xF0, the helper calls IAT 0x00443088 with the corresponding page address node+0x10+offset (starting at offset 0x3FF000 and decrementing by 0x1000), size 0x1000, and allocation/protection argument 0x4000; on success it marks that record count -1 and decrements global 0x0046C450.",
+      "The helper tracks the lowest qualifying record pointer in node+0x0C, counts successful transitions in local -0x4(%ebp), and processes at most the caller-supplied number of qualifying records from argument +0x08.",
+      "After processing, when the node satisfies the sentinel/empty conditions and all 0x400 slots pass the sentinel scan, it invokes 0x0043BB99."
+    ],
+    "INFERRED":[
+      "0x0043BBEF is a mode-2 page reclamation/decommit or recycle pass, not a generic allocation helper.",
+      "The 0xF0 threshold identifies pages eligible for transition; successful processing changes the record count to the -1 sentinel, decrements global 0x0046C450, and updates node+0x0C to the lowest released record pointer.",
+      "The registry contains a page-record table beginning at +0x2010, with each record storing at least a count/state field and an adjacent bound/metadata field."
+    ],
+    "OPEN":[
+      "Exact API identity and argument semantics of IAT 0x00443088.",
+      "Meaning of node fields +0x0C, +0x10, +0x14, +0x18 and +0x2010 table metadata.",
+      "Exact purpose of 0x0043BB99 and whether the processed pages are released, decommitted, or recycled.",
+      "Why the address expression uses node+0x10+0x3FF000 rather than the current record address."
+    ],
+    "CONTRADICTED":[
+      "The earlier interpretation of 0x0046C450 as only a passive threshold counter; it is actively decremented when qualifying pages are processed."
+    ]
+  },
+  "decision":"Model mode 2 as a page registry with threshold-triggered page-state transitions; keep API naming and lifecycle semantics provisional until IAT 0x00443088 and 0x0043BB99 are decoded."
+}

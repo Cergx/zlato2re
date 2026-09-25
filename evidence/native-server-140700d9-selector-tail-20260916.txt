@@ -1,0 +1,53 @@
+
+E:/Games/zlato2/Server.dll:	file format coff-i386
+
+Disassembly of section .text:
+
+1405cbf0 <GetServerAPI>:
+1407011c: 8d 85 d4 ed ff ff            	leal	-0x122c(%ebp), %eax
+14070122: 68 90 10 00 00               	pushl	$0x1090                 # imm = 0x1090
+14070127: 50                           	pushl	%eax
+14070128: 68 90 73 07 14               	pushl	$0x14077390             # imm = 0x14077390
+1407012d: ff 15 10 71 07 14            	calll	*0x14077110
+14070133: 85 c0                        	testl	%eax, %eax
+14070135: 0f 84 d0 00 00 00            	je	0x1407020b <GetServerAPI+0x1361b>
+1407013b: 33 db                        	xorl	%ebx, %ebx
+1407013d: 8d 8d d4 ed ff ff            	leal	-0x122c(%ebp), %ecx
+14070143: 38 9d d4 ed ff ff            	cmpb	%bl, -0x122c(%ebp)
+14070149: 74 13                        	je	0x1407015e <GetServerAPI+0x1356e>
+1407014b: 8a 01                        	movb	(%ecx), %al
+1407014d: 3c 61                        	cmpb	$0x61, %al
+1407014f: 7c 08                        	jl	0x14070159 <GetServerAPI+0x13569>
+14070151: 3c 7a                        	cmpb	$0x7a, %al
+14070153: 7f 04                        	jg	0x14070159 <GetServerAPI+0x13569>
+14070155: 2c 20                        	subb	$0x20, %al
+14070157: 88 01                        	movb	%al, (%ecx)
+14070159: 41                           	incl	%ecx
+1407015a: 38 19                        	cmpb	%bl, (%ecx)
+1407015c: 75 ed                        	jne	0x1407014b <GetServerAPI+0x1355b>
+1407015e: 8d 85 d4 ed ff ff            	leal	-0x122c(%ebp), %eax
+14070164: 6a 16                        	pushl	$0x16
+14070166: 50                           	pushl	%eax
+14070167: 68 78 73 07 14               	pushl	$0x14077378             # imm = 0x14077378
+1407016c: e8 af b0 ff ff               	calll	0x1406b220 <GetServerAPI+0xe630>
+14070171: 83 c4 0c                     	addl	$0xc, %esp
+14070174: 85 c0                        	testl	%eax, %eax
+14070176: 75 08                        	jne	0x14070180 <GetServerAPI+0x13590>
+14070178: 8d 85 d4 ed ff ff            	leal	-0x122c(%ebp), %eax
+1407017e: eb 49                        	jmp	0x140701c9 <GetServerAPI+0x135d9>
+14070180: 8d 85 64 fe ff ff            	leal	-0x19c(%ebp), %eax
+14070186: 68 04 01 00 00               	pushl	$0x104                  # imm = 0x104
+1407018b: 50                           	pushl	%eax
+1407018c: 53                           	pushl	%ebx
+1407018d: ff 15 20 70 07 14            	calll	*0x14077020
+14070193: 38 9d 64 fe ff ff            	cmpb	%bl, -0x19c(%ebp)
+14070199: 8d 8d 64 fe ff ff            	leal	-0x19c(%ebp), %ecx
+1407019f: 74 13                        	je	0x140701b4 <GetServerAPI+0x135c4>
+140701a1: 8a 01                        	movb	(%ecx), %al
+140701a3: 3c 61                        	cmpb	$0x61, %al
+140701a5: 7c 08                        	jl	0x140701af <GetServerAPI+0x135bf>
+140701a7: 3c 7a                        	cmpb	$0x7a, %al
+140701a9: 7f 04                        	jg	0x140701af <GetServerAPI+0x135bf>
+140701ab: 2c 20                        	subb	$0x20, %al
+140701ad: 88 01                        	movb	%al, (%ecx)
+140701af: 41                           	incl	%ecx

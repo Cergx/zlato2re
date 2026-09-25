@@ -1,0 +1,39 @@
+
+E:/Games/zlato22/GoldenLand.exe:	file format coff-i386
+
+Disassembly of section .text:
+
+00401000 <.text>:
+  415d30: 21 00                        	andl	%eax, (%eax)
+  415d32: 00 c6                        	addb	%al, %dh
+  415d34: 84 24 00                     	testb	%ah, (%eax,%eax)
+  415d37: 20 00                        	andb	%al, (%eax)
+  415d39: 00 01                        	addb	%al, (%ecx)
+  415d3b: 8d 0c 24                     	leal	(%esp), %ecx
+  415d3e: 33 c0                        	xorl	%eax, %eax
+  415d40: ba 00 20 00 00               	movl	$0x2000, %edx           # imm = 0x2000
+  415d45: 88 84 24 01 20 00 00         	movb	%al, 0x2001(%esp)
+  415d4c: 89 94 24 04 20 00 00         	movl	%edx, 0x2004(%esp)
+  415d53: 89 84 24 08 20 00 00         	movl	%eax, 0x2008(%esp)
+  415d5a: 89 84 24 0c 20 00 00         	movl	%eax, 0x200c(%esp)
+  415d61: 52                           	pushl	%edx
+  415d62: e8 c1 d6 ff ff               	calll	0x413428 <.text+0x12428>
+  415d67: c6 84 24 00 20 00 00 01      	movb	$0x1, 0x2000(%esp)
+  415d6f: 55                           	pushl	%ebp
+  415d70: 8b ce                        	movl	%esi, %ecx
+  415d72: e8 dd 0a 00 00               	calll	0x416854 <.text+0x15854>
+  415d77: 8d 04 24                     	leal	(%esp), %eax
+  415d7a: 50                           	pushl	%eax
+  415d7b: 55                           	pushl	%ebp
+  415d7c: 8b ce                        	movl	%esi, %ecx
+  415d7e: e8 81 f1 ff ff               	calll	0x414f04 <.text+0x13f04>
+  415d83: 8d 04 24                     	leal	(%esp), %eax
+  415d86: 50                           	pushl	%eax
+  415d87: 55                           	pushl	%ebp
+  415d88: 8b ce                        	movl	%esi, %ecx
+  415d8a: e8 a5 2f 00 00               	calll	0x418d34 <.text+0x17d34>
+  415d8f: 8b 0d 30 d8 46 00            	movl	0x46d830, %ecx
+  415d95: 8b 19                        	movl	(%ecx), %ebx
+  415d97: 8b be 30 21 00 00            	movl	0x2130(%esi), %edi
+  415d9d: f7 df                        	negl	%edi
+  415d9f: 03 fd                        	addl	%ebp, %edi

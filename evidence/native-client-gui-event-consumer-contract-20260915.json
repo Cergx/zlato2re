@@ -1,0 +1,14 @@
+{
+  "date":"2026-09-15",
+  "binary":"E:/Games/zlato22/Client.dll",
+  "consumer":"0x1203E6E4",
+  "facts":[
+    "The event list node is traversed through node+0x10; node+0 is the lookup key and node+4 is the event code.",
+    "Event 0x47 passes node+0 to 0x1203FBD4, requires resolved object type +0xC0 == 6, then passes resolved object +0xC4 through 0x120A2390 before dispatching index 0x42 or 0x53 to 0x120C141C.",
+    "Event 0x3F passes node+0 to 0x1203FBD4, requires resolved object type +0xC0 == 2, and reads resolved object +0x40 as a dispatch value.",
+    "Event 0x27 passes node+0 to 0x1203FBD4, accepts resolved types other than 2, and for type 1 may call 0x12049124 before setting a boolean result.",
+    "After the main node traversal, events 0x48 and 0x49 pass their node+0 to 0x1203FBD4, require resolved type +0xC0 == 6, pass resolved object +0xC4 to 0x120A2390, and dispatch the returned value if it is not -1."
+  ],
+  "key_provenance":"For the event-consumer path, the actual registry key is packet node+0, not parser_frame+0x40 by direct assignment. The producer that writes node+0 remains the unresolved boundary.",
+  "correction":"This narrows the earlier generic statement: +0xC4 is consumed as an argument to 0x120A2390 for type-6 events; it is not itself directly passed as the final 0x120C141C dispatch index."
+}

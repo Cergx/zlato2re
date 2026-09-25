@@ -1,0 +1,32 @@
+{
+  "date": "2026-09-14",
+  "subject": "Exact manager selected-field write search correction",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "search": {
+    "method": "Full llvm-objdump text search for operand forms 0x442c(%reg) and 0x4434(%reg), filtered to move writes with opcode 89 or C7.",
+    "nonzero_population_candidates": [],
+    "zero_writes": [
+      "0x12021E24: movl $0,0x4434(%ebx)",
+      "0x12021E3E: movl $0,0x442C(%ebx)",
+      "0x12026590: movl $0,0x4434(%edi)",
+      "0x120265AA: movl $0,0x442C(%edi)"
+    ],
+    "constructor_writes": [
+      "0x12026685: movl %edx,0x442C(%edi)",
+      "0x12026691: movl %edx,0x4434(%edi)"
+    ]
+  },
+  "constructor_boundary": {
+    "0x12026658": "Sets vtable, clears manager fields, then calls 0x120F175C with manager+4, zero, and 0x4400 bytes.",
+    "0x120F175C": "Generic memset-like helper; not a graphics-object population routine."
+  },
+  "interpretation": {
+    "proven": "No direct nonzero writer to manager+0x442C or manager+0x4434 was found in the complete disassembly operand search.",
+    "likely_boundary": "Population occurs through an indirect call/API method or a separately initialized object whose pointer is assigned through non-obvious control flow.",
+    "not_proven": "The selected-object population path and concrete vtable targets remain unresolved."
+  },
+  "related": {
+    "0x12022954": "Destructor-like cleanup loop clearing 0x88-stride fields through 0x4400; not a selected-field population path.",
+    "0x1202651C": "Manager cleanup path releasing +0x4434 and +0x442C through object vtable slot +0x08; not setup."
+  }
+}

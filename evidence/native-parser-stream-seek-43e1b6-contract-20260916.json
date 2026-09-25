@@ -1,0 +1,37 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded ABI recovery for 0x0043E1B6",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:78012-78070",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:71321-71323",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:71324-71339",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:71357-71365",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:71486-71512",
+    "evidence/native-lvl-binary-blocks.json:1369, 1397-1398"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x0043E1B6 receives four stack arguments: arg1 is a descriptor index, arg2/arg3 form a low/high 64-bit displacement, and arg4 is a mode/origin value.",
+      "It bounds-checks arg1 against 0x47DE20, resolves the descriptor through 0x0043DA11, and passes the resulting OS handle plus the 64-bit displacement and origin to IAT 0x443060.",
+      "Existing evidence identifies IAT 0x443060 as KERNEL32.SetFilePointer; the call ordering is handle, low displacement, high-DWORD pointer, origin/move method.",
+      "Failure paths set CRT-style error 9 at 0x0046C374 and return all-ones in EDX:EAX.",
+      "0x00439ABB calls 0x0043E1B6 with stream field +0x10 as descriptor index and computes/returns the resulting logical position pair in EDX:EAX.",
+      "0x00439A2B calls 0x0043E1B6 after combining its input pair with the queried pair, so its operation is an actual file-position seek/adjustment path rather than passive descriptor construction."
+    ],
+    "INFERRED":[
+      "The pair stored at receiver+0x520/+0x524 represents a stream/file position or position delta consumed by SetFilePointer.",
+      "The fourth argument is the Win32 move method/origin selector; exact mapping of observed values 0, 1, and 2 remains to be confirmed from all callsites."
+    ],
+    "OPEN":[
+      "Whether 0x00439ABB returns absolute position or a position relative to stream base/current state.",
+      "Exact semantic mapping of 0x00439A2B's pair arithmetic and origin argument.",
+      "The precise stream fields +0x04/+0x08/+0x0C/+0x10 (descriptor index versus buffering state)."
+    ],
+    "CONTRADICTED":[
+      "The hypothesis that 0x00439A2B/0x00439ABB only manipulate an abstract availability/mask descriptor.",
+      "The hypothesis that 0x0043E1B6 is an unrelated allocator or generic arithmetic helper."
+    ]
+  },
+  "decision":"Promote 0x0043E1B6 as the CRT/Win32 file-position seek wrapper behind the recovered position pair; retain absolute-versus-relative position semantics as OPEN.",
+  "next_preferred_step":"Trace one concrete 0x00439ABB call path through 0x0043E1B6 and resolve the pair's absolute/relative meaning from stream field values and origin handling."
+}

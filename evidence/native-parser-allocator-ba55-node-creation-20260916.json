@@ -1,0 +1,34 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded BA55 allocator-node creation recovery",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74233-74334",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74560-74654",
+    "evidence/native-parser-allocator-secondary-path-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x0043BA55 first tests global 0x00448E40 against -1. If it is -1, the helper uses 0x00448E30 as the insertion anchor; otherwise it allocates a node-sized block (0x2020) from private heap 0x0047DD04 and returns failure if that allocation is null.",
+      "For a newly allocated node, BA55 allocates a 0x10000-aligned/0x1000-granularity backing region through IAT 0x00443084, using 0x400000 as the requested address; failure releases the node and returns zero.",
+      "On successful backing allocation, BA55 links the node into the descriptor/node structure, stores node+0x14 as backing base plus 0x400000, node+0x0C as node+0x98, node+0x10 as the allocated base, and node+0x08 as node+0x18.",
+      "BA55 initializes 0x400 records at 8-byte spacing: each record first field is -1 for the first 16 entries and 0 for the remaining entries, while each record second field is 0xF1. It then calls 0x0043D4B0 for the backing region and returns the node pointer.",
+      "If backing allocation fails, BA55 frees the allocated node with IAT 0x00443168; it preserves the static root case and returns zero."
+    ],
+    "INFERRED":[
+      "The node contains a 0x400-entry page/extent table, with each record corresponding to a 0x1000 address stride and 8-byte metadata.",
+      "The first 16 records being -1 likely mark reserved/unavailable entries while the remaining records begin with zero capacity and bound 0xF1.",
+      "BA55 is the allocator's node provisioning helper used after BD4D exhausts the circular scan."
+    ],
+    "OPEN":[
+      "Exact API identity and semantics of IATs 0x00443084 and 0x00443168.",
+      "Exact meaning of node+0x0C, +0x10, +0x14, and +0x98 relationships.",
+      "Whether 0x0043D4B0 commits/initializes the backing mapping or merely registers it.",
+      "Why the static root case at 0x00448E30 skips node allocation and how its fields are initialized."
+    ],
+    "CONTRADICTED":[
+      "The claim that BA55 only allocates a small metadata node; it also provisions a separate backing region.",
+      "The claim that the backing region is accepted at any returned address; BA55 requests the fixed 0x400000 address and treats null as failure."
+    ]
+  },
+  "decision":"Model BA55 as node-plus-backing provisioning: allocate 0x2020 metadata, request a 0x10000-aligned 0x1000-granularity backing region at 0x400000, initialize 0x400 records, link the node, and return the node."
+}

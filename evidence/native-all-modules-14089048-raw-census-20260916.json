@@ -1,0 +1,42 @@
+{
+  "pattern": "48 90 08 14",
+  "modules": [
+    {
+      "path": "E:\\Games\\zlato2\\GoldenLand.exe",
+      "sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+      "size": 372736,
+      "raw_hits": [],
+      "raw_hit_count": 0
+    },
+    {
+      "path": "E:\\Games\\zlato2\\Client.dll",
+      "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+      "size": 1331200,
+      "raw_hits": [],
+      "raw_hit_count": 0
+    },
+    {
+      "path": "E:\\Games\\zlato2\\Server.dll",
+      "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+      "size": 589824,
+      "raw_hits": [
+        "0x71c0a"
+      ],
+      "raw_hit_count": 1
+    },
+    {
+      "path": "E:\\Games\\zlato2\\dare.dll",
+      "sha256": "5060b2a671619744e09b3b1fea9354be023a89d8759f5083df3bdaa20d2d9a31",
+      "size": 208896,
+      "raw_hits": [],
+      "raw_hit_count": 0
+    },
+    {
+      "path": "E:\\Games\\zlato22\\version.dll",
+      "sha256": "81a67d01f7ba6c4739f399d5ffe59dfd76244ec3cd33c3e0233ebb9376eb3a2a",
+      "size": 783360,
+      "raw_hits": [],
+      "raw_hit_count": 0
+    }
+  ]
+}

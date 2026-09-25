@@ -1,0 +1,36 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded BD4D successful-growth accounting and BF55 ABI recovery",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67828-67844",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74520-74559",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74631-74660"
+  ],
+  "classification":{
+    "PROVEN":[
+      "The caller at 0x00437557-0x0043757A rounds request_bytes up to a 16-byte boundary (ESI = (request_bytes+0xF)&~0xF, or 0x10 for zero), shifts ESI right by 4, and passes that single value as the sole/first stack argument to 0x0043BD4D; therefore BD4D's [EBP+8] is a 16-byte allocation-unit count, not raw bytes.",
+      "At 0x0043BD94-0x0043BD97, BF55 receives arg1 = computed page address in EAX, arg2 = selected record[0] in ECX, and arg3 = allocation-unit count in EBX; at 0x0043BDE1-0x0043BDE6 it receives arg1 = current page base, arg2 = selected record[0], and the same allocation-unit count.",
+      "When the existing-node path returns nonzero from 0x0043BF55, BD4D stores the current node in global 0x44AE50, subtracts the allocation-unit count EBX from the selected record's first field, stores the selected record pointer in node+0x08, and returns through 0x0043BF50 at 0x0043BE18-0x0043BE23.",
+      "After successful secondary page commit and metadata initialization, the continuation loads the allocation-unit count from [EBP+8], stores its low byte at page+0x08, stores the current record cursor EBX at node+0x08, subtracts that count from record[0] and page[4], computes page+0x08+allocation_units at 0x0043BF0E, and stores that computed pointer in page[0] at 0x0043BF18; this is the exact BF00-BF1A accounting update.",
+      "The BF00 success path computes and returns EAX = ESI+0x100 after these updates at 0x0043BF0E-0x0043BF1A; it is separate from the BF1C-BF4C fallback path, which constructs a new node when the node list is exhausted.",
+      "If the secondary VirtualAlloc result differs from the requested page address, control reaches 0x0043BF4E, sets EAX to zero, and returns without reaching the BF00 success accounting sequence. If new-node construction at 0x0043BF1C returns null, the same zero-return path is taken; nonnull fallback initialization occurs at 0x0043BF25-0x0043BF4C."
+    ],
+    "INFERRED":[
+      "node+0x08 is the active record/page cursor used for subsequent allocation accounting, while node+0x0C is the lazy-commit cursor for the next uninitialized record.",
+      "The decrements of record[0] and page[4] are in 16-byte units because the caller converts request_bytes to units before BD4D; their exact higher-level field names remain intentionally unassigned.",
+      "The BF00 return ESI+0x100 is a pointer/result into the page's allocator metadata, while BF1C-BF4C initializes a separate newly constructed node path."
+    ],
+    "OPEN":[
+      "Exact identity of the BF00 returned ESI+0x100 metadata object to its downstream caller.",
+      "Whether the node constructor failure at 0x0043BF23 is the only terminal exhaustion path for this caller.",
+      "Meaning of the new-node fields initialized at 0x0043BF25-0x0043BF4C beyond their raw updates."
+    ],
+    "CONTRADICTED":[
+      "The assumption that [EBP+8] is a raw byte count; caller evidence proves 16-byte units.",
+      "The assumption that node+0x08 and node+0x0C are a single interchangeable cursor.",
+      "The assumption that a VirtualAlloc failure falls through into page/record accounting.",
+      "The assumption that BF00 success accounting and BF1C-BF4C fallback new-node initialization are one path."
+    ]
+  },
+  "decision":"Model BF55/BD4D accounting in 16-byte units. Keep node+0x08 active accounting state separate from node+0x0C lazy-commit state; treat BF00 success return ESI+0x100 and BF1C-BF4C new-node fallback as distinct contracts, with raw field names retained until downstream ABI evidence assigns them."
+}

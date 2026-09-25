@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded dataflow for entry+0x2630/+0x2634 with receiver identity separation",
+  "provenance":["evidence/native-parser-match-fields-dataflow-20260916.txt","evidence/native-parser-entry-state-contract-20260916.json","evidence/native-parser-state2-opaque-arg-origin-20260916.json"],
+  "classification":{
+    "PROVEN":["At 0x004180E0..0x004180F2, the current entry pointer in ECX has its WORD field +0x2630 compared with current source field +0x118; when unequal, +0x2630 is overwritten with that source WORD.","At 0x004180FF..0x00418106, the same entry's +0x2614 subobject is passed to 0x00413A04 after the +0x2630 synchronization check.","At 0x004170DC, the activation candidate compares resolver result [EBP-0x20] against the ESI-based candidate field +0x2634 as a DWORD; mismatch rejects the candidate and continues the 0x6688-stride scan.","At 0x0040DE90..0x0040DF19, EBX is derived from that routine's ECX receiver and a BYTE is read at receiver+0x2634 and tested for zero/nonzero.","The available bounded evidence contains no write to the ESI-based candidate field +0x2634."],
+    "INFERRED":["+0x2630 is a synchronized WORD matching key copied from source +0x118 before subobject processing."],
+    "OPEN":["Writer and producer of the ESI-based candidate +0x2634.","Whether the 0x0040DF19 receiver aliases the ESI-based transition entry; no alias/type identity is proven.","Meaning of the full DWORD at ESI+0x2634 and any relation to the separate receiver's byte gate.","Exact relation between +0x2630/+0x118 matching and resolver result/+0x2634 matching."],
+    "CONTRADICTED":["The hypothesis that this parser range initializes the ESI-based +0x2634; no such write is present in the bounded dataflow.","The hypothesis that the 0x0040DF19 BYTE read proves a low-byte boolean gate on the ESI-based transition entry; receiver identity is unproven.","The hypothesis that +0x2634 can already be named an integer ID."]
+  },
+  "decision":"Promote only the +0x2630 <- source+0x118 synchronization chain. Keep ESI+0x2634 OPEN and treat the 0x0040DF19 byte read as a separate receiver use until alias identity is proven.",
+  "next_preferred_step":"Trace the nearest producer that writes the ESI-based entry+0x2634, using project-local full PE bytes if supplied."
+}

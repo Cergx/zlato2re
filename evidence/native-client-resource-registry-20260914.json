@@ -1,0 +1,28 @@
+{
+  "date": "2026-09-14",
+  "subject": "Native string-keyed resource registry",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "lookup": {
+    "routine": "0x1201A548",
+    "abi": "ECX=registry object; one stack key argument; callee cleanup ret 0x4.",
+    "algorithm": "Calls 0x12003FC0(registry,key) for a bucket index, loads registry+0x0C[index], then follows node+0x08 links while byte-comparing node+0x00 (NUL-terminated key) to the requested key.",
+    "return": "Returns the matching node pointer, or NULL. It does not return node+0x04 itself.",
+    "node_layout": {
+      "+0x00": "NUL-terminated key pointer",
+      "+0x04": "associated resource value/pointer returned by accessor 0x1200454C and wrapper 0x1201AD88",
+      "+0x08": "next node in bucket chain"
+    }
+  },
+  "registry_layout": {
+    "+0x00": "vtable/descriptor pointer initialized to 0x12123C10 by constructor 0x1201ADB4",
+    "+0x04": "bucket count, initialized as 1 << constructor argument",
+    "+0x08": "constructor argument retained",
+    "+0x0C": "bucket array allocated and zeroed",
+    "+0x10": "entry/iteration state initialized to zero",
+    "+0x14": "current node/iteration state initialized to zero",
+    "+0x18": "counter/state initialized to zero",
+    "+0x1C": "counter/state initialized to zero"
+  },
+  "debug_info_path": "0x1202FE38 supplies key 0x12125560 (debug_info) to 0x1200454C; that accessor calls 0x1201A548 and stores the matching node+0x04 into owner+0x00.",
+  "status": "registry node layout and lookup proven statically; meaning and producer of node+0x04 remain unresolved"
+}

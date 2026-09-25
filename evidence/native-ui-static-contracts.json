@@ -1,0 +1,48 @@
+{
+  "schema": "zlato2re.native-ui-static-contracts.v1",
+  "status": "STATIC_ONLY_NOT_RUNTIME_TRAVERSAL",
+  "source": "build/native-stage/scripts/ui and runtime/dxwnd-game/GoldenLand.ini",
+  "contracts": [
+    {"action":"main_menu","script":"scripts/ui/main_menu.scr","resource_family":"engineres/interface/main_menu","native_control":"Escape/menu_toggle","objects":[{"id":1,"label":"Играть","rect":[652,113,227,64]},{"id":2,"label":"Загрузить","rect":[652,203,227,64]},{"id":3,"label":"Сетевая игра","rect":[652,293,227,64]},{"id":4,"label":"Настройки","rect":[652,382,227,64]},{"id":5,"label":"Об авторах","rect":[652,472,227,64]},{"id":6,"label":"Выход","rect":[652,619,227,64]}]},
+    {"action":"options","script":"scripts/ui/options_menu.scr","resource_family":"engineres/interface/options_menu","native_control":"main menu Настройки; runtime OPEN"},
+    {"action":"save_load","script":"scripts/ui/save_load_menu.scr","resource_family":"engineres/interface/save_load_menu","native_control":"F5/F9 quick save/load; runtime OPEN"},
+    {"action":"game_menu","script":"scripts/ui/game_menu.scr","resource_family":"engineres/interface/game_menu","native_control":"Escape/menu_toggle"},
+    {"action":"select_player","script":"scripts/ui/select_player_menu.scr","resource_family":"engineres/interface/select_player_menu","native_control":"main menu Играть; runtime OPEN"},
+    {"action":"multiplayer","script":"scripts/ui/multiplayer_menu.scr","resource_family":"engineres/interface/multiplayer_menu","native_control":"main menu Сетевая игра; runtime OPEN"},
+    {"action":"inventory","script":"scripts/ui/inv_gui.scr","resource_family":"engineres/newinv","native_control":"I/inventory_show"},
+    {"action":"trade","script":"scripts/ui/trade.scr","resource_family":"engineres/trade","native_control":"trade interaction; runtime OPEN"},
+    {"action":"global_map","script":"scripts/ui/globalmap.scr","resource_family":"engineres/globalmap","native_control":"M/globalmap_show"},
+    {"action":"diary","script":"scripts/ui/diary.scr","resource_family":"engineres/diary","native_control":"J/diary_show"},
+    {"action":"magic_book","script":"scripts/ui/magic_book.scr","resource_family":"engineres/magic_book","native_control":"B/magicbook_show"},
+    {"action":"skills","script":"scripts/ui/skills_gui.scr","resource_family":"engineres/skills","native_control":"character skills; runtime OPEN"},
+    {"action":"crafting","script":"scripts/ui/gpanel_new.scr","resource_family":"engineres/gpanel","native_control":"F1 smith, F2 alchemy, F3 repairing, F4 staff_charging"},
+    {"action":"relaxation","script":"scripts/ui/relax.scr","resource_family":"engineres/relax","native_control":"R/relaxation"},
+    {"action":"dialogue_choices","script":"scripts/dialogs_special/gui.scr","resource_family":"scripts/dialogs/*.age.cs","native_control":"1-0 dialogue_hotkeys"}
+  ],
+  "options_controls": [
+    {"id":2,"kind":"GUI_SLIDER","label":"gamma","range":[50,300],"step":2,"default":100},
+    {"id":3,"kind":"GUI_CHECK_BUTTON","label":"video option 1"},
+    {"id":4,"kind":"GUI_CHECK_BUTTON","label":"video option 2"},
+    {"id":5,"kind":"GUI_SLIDER","label":"sound effects","range":[0,100],"step":1,"default":50},
+    {"id":6,"kind":"GUI_SLIDER","label":"music","range":[0,100],"step":1,"default":50},
+    {"id":7,"kind":"GUI_SLIDER","label":"speech","range":[0,100],"step":1,"default":50},
+    {"id":8,"kind":"GUI_CHECK_BUTTON","label":"sound option"},
+    {"id":9,"kind":"GUI_SLIDER","label":"animation","range":[0,100],"step":1,"default":50},
+    {"id":10,"kind":"GUI_SLIDER","label":"screen scroll","range":[0,6],"step":1,"declared_value":50,"default_valid":false,"source_anomaly":"OBJECT_SLIDER_VALUE 50 is outside [0,6]"},
+    {"id":11,"kind":"GUI_SLIDER","label":"mouse scroll","range":[0,100],"step":1,"default":50},
+    {"id":12,"kind":"GUI_CHECK_BUTTON","label":"game option 1"},
+    {"id":13,"kind":"GUI_CHECK_BUTTON","label":"game option 2"},
+    {"id":14,"kind":"GUI_CHECK_BUTTON","label":"MasksMode"},
+    {"id":15,"kind":"GUI_SIMPLE_BUTTON","label":"OK"},
+    {"id":16,"kind":"GUI_SIMPLE_BUTTON","label":"defaults"},
+    {"id":17,"kind":"GUI_CHECK_BUTTON","label":"ExoticTransfer"}
+  ],
+  "encoding_notes": {
+    "cp1251_parsed": {"scripts/ui/main_menu.scr": 6, "scripts/ui/game_menu.scr": 6, "scripts/ui/inv_gui.scr": 167, "scripts/ui/trade.scr": 64},
+    "parsed_text_contracts": ["scripts/ui/main_menu.scr", "scripts/ui/options_menu.scr", "scripts/ui/save_load_menu.scr", "scripts/ui/game_menu.scr", "scripts/ui/inv_gui.scr", "scripts/ui/trade.scr"],
+    "policy": "Decode AGE scripts as Windows-1251; no runtime traversal is inferred from static object declarations."
+  },
+  "inventory_sources": "scripts/inventory/**/*.inv",
+  "level_sources": ["levels/single/**/*.sdb", "levels/single/**/*.sef", "levels/single/**/scripts/*.scr"],
+  "runtime_exercised": []
+}

@@ -1,0 +1,52 @@
+
+E:/Games/zlato22/GoldenLand.exe:	file format coff-i386
+
+Disassembly of section .text:
+
+00401000 <.text>:
+  4180d0: ff ff                        	<unknown>
+  4180d2: 8b 6c 24 04                  	movl	0x4(%esp), %ebp
+  4180d6: 83 c4 0c                     	addl	$0xc, %esp
+  4180d9: 5b                           	popl	%ebx
+  4180da: 5e                           	popl	%esi
+  4180db: 5f                           	popl	%edi
+  4180dc: c3                           	retl
+  4180dd: 8b 1c 24                     	movl	(%esp), %ebx
+  4180e0: 0f b7 81 30 26 00 00         	movzwl	0x2630(%ecx), %eax
+  4180e7: 0f b7 97 18 01 00 00         	movzwl	0x118(%edi), %edx
+  4180ee: 3b c2                        	cmpl	%edx, %eax
+  4180f0: 74 0d                        	je	0x4180ff <.text+0x170ff>
+  4180f2: 66 89 91 30 26 00 00         	movw	%dx, 0x2630(%ecx)
+  4180f9: 8b 8f ac 91 00 00            	movl	0x91ac(%edi), %ecx
+  4180ff: 53                           	pushl	%ebx
+  418100: 81 c1 14 26 00 00            	addl	$0x2614, %ecx           # imm = 0x2614
+  418106: e8 f9 b8 ff ff               	calll	0x413a04 <.text+0x12a04>
+  41810b: 85 c0                        	testl	%eax, %eax
+  41810d: 74 3b                        	je	0x41814a <.text+0x1714a>
+  41810f: 8b 97 ac 91 00 00            	movl	0x91ac(%edi), %edx
+  418115: 8b 82 00 01 00 00            	movl	0x100(%edx), %eax
+  41811b: 83 f8 01                     	cmpl	$0x1, %eax
+  41811e: 74 20                        	je	0x418140 <.text+0x17140>
+  418120: 8b 47 04                     	movl	0x4(%edi), %eax
+  418123: 89 82 28 24 00 00            	movl	%eax, 0x2428(%edx)
+  418129: ff b7 ac 91 00 00            	pushl	0x91ac(%edi)
+  41812f: 8b cf                        	movl	%edi, %ecx
+  418131: e8 52 dd ff ff               	calll	0x415e88 <.text+0x14e88>
+  418136: a1 c0 9b 46 00               	movl	0x469bc0, %eax
+  41813b: e9 67 ff ff ff               	jmp	0x4180a7 <.text+0x170a7>
+  418140: a1 c0 9b 46 00               	movl	0x469bc0, %eax
+  418145: e9 5d ff ff ff               	jmp	0x4180a7 <.text+0x170a7>
+  41814a: a1 c0 9b 46 00               	movl	0x469bc0, %eax
+  41814f: e9 53 ff ff ff               	jmp	0x4180a7 <.text+0x170a7>
+  418154: 57                           	pushl	%edi
+  418155: 56                           	pushl	%esi
+  418156: 55                           	pushl	%ebp
+  418157: 53                           	pushl	%ebx
+  418158: 8b f1                        	movl	%ecx, %esi
+  41815a: 8d 9e 1c 01 00 00            	leal	0x11c(%esi), %ebx
+  418160: 8b cb                        	movl	%ebx, %ecx
+  418162: c7 86 28 21 00 00 00 00 00 00	movl	$0x0, 0x2128(%esi)
+  41816c: e8 87 ad ff ff               	calll	0x412ef8 <.text+0x11ef8>
+  418171: 8b cb                        	movl	%ebx, %ecx
+  418173: e8 0c ae ff ff               	calll	0x412f84 <.text+0x11f84>
+  418178: c7 05 e0 d7 46 00 00 00 00 00	movl	$0x0, 0x46d7e0

@@ -1,0 +1,63 @@
+{
+  "schema": "native-level-interface-vtable-slots-v1",
+  "binary": "E:/Games/zlato22/GoldenLand.exe",
+  "vtable": {
+    "address": "0x484A00",
+    "source": "PE-aware Python read at file offset 0x51A00, reading exactly 0x80 bytes; corroborated by llvm-objdump section row 0x484A00",
+    "entries": {
+      "+0x2C": "0x427ED4",
+      "+0x54": "0x427E30",
+      "+0x7C": "0x426490"
+    }
+  },
+  "slots": [
+    {
+      "slot": "+0x2C",
+      "target": "0x427ED4",
+      "known_behavior": "returns level+0x24154+index*0x630",
+      "claim": "BLK_DOOR record accessor."
+    },
+    {
+      "slot": "+0x54",
+      "target": "0x427E30",
+      "disassembly": "add ecx,4; mov eax,ecx; ret",
+      "claim": "Returns object+0x04. The +0x54 consumer at 0x419AB0 therefore obtains a fixed level-interface subfield/pointer, not a direct Client object."
+    },
+    {
+      "slot": "+0x7C",
+      "target": "0x426490",
+      "disassembly": "one stack argument at [ebp+8]; creates a large local parsing/context frame; copies the supplied string into it; uses receiver+0x20C; calls string/format helpers with constants at 0x484AAC, 0x484ACC, 0x484AE4, 0x484AF8 and 0x484B10",
+      "strings": [
+        "levels\\pack\\%s\\bs",
+        "levels\\singleplayer\\%s",
+        "version:",
+        "pack:"
+      ],
+      "claim": "The +0x7C virtual method is a level/resource loading path driven by a supplied name/path. Its static evidence reaches level-directory format strings and parser state, but does not by itself prove the exact point where BLK_DOOR is dispatched."
+    }
+  ],
+  "consumer_edges": [
+    {
+      "caller": "0x0041044D",
+      "edge": "[0x469D64].vtable[+0x7C]",
+      "claim": "Direct virtual call into 0x426490 with a previously produced string/value."
+    },
+    {
+      "caller": "0x00419AB0",
+      "edge": "[0x469D64].vtable[+0x54]",
+      "claim": "Direct virtual call into 0x427E30; return is forwarded to 0x412894."
+    }
+  ],
+  "negative_finding": "No direct static call from 0x426490 to 0x427ED4 was established in this step; BLK_DOOR remains an indirect +0x2C virtual dispatch.",
+  "commands": [
+    "llvm-objdump -s --section=.data1 E:/Games/zlato22/GoldenLand.exe | findstr /I \"484a\"",
+    "llvm-objdump -d --start-address=0x427df0 --stop-address=0x427e60 E:/Games/zlato22/GoldenLand.exe",
+    "llvm-objdump -d --start-address=0x426490 --stop-address=0x426720 E:/Games/zlato22/GoldenLand.exe",
+    "python -c \"import struct; p=r'E:/Games/zlato22/GoldenLand.exe'; b=open(p,'rb').read(); vals=struct.unpack('<32I',b[0x51A00:0x51A80]); print(' '.join(f'{i*4:+#04x}={v:#010x}' for i,v in enumerate(vals)))\""
+  ],
+  "status": {
+    "verified": true,
+    "runtime_run": false,
+    "next_pivot": "Trace post-load consumers of 0x427ED4 and the unresolved indirect +0x2C call surface toward external Client registration; do not assume 0x426490 contains a direct +0x2C call."
+  }
+}

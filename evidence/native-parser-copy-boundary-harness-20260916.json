@@ -1,0 +1,38 @@
+{
+  "date": "2026-09-16",
+  "step": "bounded copy arithmetic harness",
+  "provenance": [
+    "evidence/native-parser-copy-length-end-to-end-model-20260916.json",
+    "evidence/native-parser-copy-unaligned-prefix-contract-20260916.json",
+    "evidence/native-parser-backward-unaligned-dispatch-20260916.json"
+  ],
+  "harness": {
+    "cases": 36,
+    "lengths": [0,1,2,3,4,5,6,7,8],
+    "destination_residues": [0,1,2,3],
+    "assertions": [
+      "length>>2 equals integer dword count",
+      "length&3 equals remainder 0..3",
+      "forward unaligned prefix 4-(destination&3) is 1..3",
+      "forward prefix leaves nonnegative remaining length for lengths 4..8"
+    ],
+    "result": "passed"
+  },
+  "classification": {
+    "PROVEN": [
+      "The bounded arithmetic harness passed all 36 combinations of lengths 0..8 and destination residues 0..3 for the proven formulas.",
+      "The harness confirms the listed model has no negative remaining length on forward unaligned lengths 4..8."
+    ],
+    "INFERRED": [
+      "The static dispatch model is internally consistent with a byte-preserving copy operation for the exercised boundaries."
+    ],
+    "OPEN": [
+      "This harness does not execute the native 32-bit routine; runtime proof of actual memory effects remains unavailable in this slice.",
+      "Source/destination alignment combinations beyond destination residue and overlap-specific control flow remain open."
+    ],
+    "CONTRADICTED": [
+      "The claim that the proven arithmetic model has an internal boundary inconsistency for lengths 0..8."
+    ]
+  },
+  "decision": "Promote the reproducible static boundary result, but do not mislabel it as native runtime execution. Keep native memory-effect validation open."
+}

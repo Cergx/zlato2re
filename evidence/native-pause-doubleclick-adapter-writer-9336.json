@@ -1,0 +1,32 @@
+{
+  "pid": 9336,
+  "inner_hwnd": "0x8066E",
+  "click": {
+    "client_xy": [
+      509,
+      513
+    ],
+    "message": "WM_LBUTTONDBLCLK 0x0203",
+    "wParam": "1",
+    "lParam": "0x020201FD"
+  },
+  "route": [
+    "Client.dll 0x120C9A62",
+    "native input container 0x03C3A8F8 vtable +0x08",
+    "GoldenLand.exe 0x0040A518"
+  ],
+  "adapter_state": {
+    "ECX": "0x03C3A8F8",
+    "EDI": "0x0203",
+    "ESI": "1"
+  },
+  "writer_hit": "0x0040A562",
+  "fields_before_writer": {
+    "F58": "0",
+    "F5C": "0",
+    "F60": "0",
+    "F64": "1"
+  },
+  "result": "real native double-click message reaches adapter and edge writer path; overlay remained visually open after frame",
+  "limits": "downstream pause action consumer not yet identified"
+}

@@ -1,0 +1,19 @@
+{
+  "pid": 9336,
+  "hwnd": "0x8066e",
+  "foreground_verified": true,
+  "input": {
+    "vk": "0x28",
+    "message": "0x100"
+  },
+  "breakpoint": "0x120C9B05",
+  "registers_at_hit": {
+    "EDI": "0x100",
+    "ESI": "0x28",
+    "EIP": "0x120C9B05"
+  },
+  "result": "conditioned native WM_KEYDOWN VK_DOWN reached Client.dll branch",
+  "visual": "pause overlay unchanged",
+  "evidence": "evidence/native-pid9336-pause-key-down.png",
+  "semantics": "input routing proven; menu selection consumer not yet identified"
+}

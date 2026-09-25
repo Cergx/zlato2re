@@ -1,0 +1,18 @@
+{
+  "schema":"zlato2.native-dxwnd-trace-procedure.v1",
+  "startup":[
+    "Verify runtime/manifest.json and runtime/inventory.json",
+    "Refresh inventory with tools/snapshot_runtime.py",
+    "Launch only runtime/launcher/dxwnd_zlato2.lnk or start-dxwnd.cmd",
+    "Confirm process path E:\\Games\\zlato22 and version.dll",
+    "Inspect a fresh screenshot; do not reuse stale menu/dialog coordinates"
+  ],
+  "capture_order":[
+    "Reach a visually confirmed gameplay scene before attaching",
+    "Attach one probe to the existing PID; never launch a second process under the probe",
+    "Capture type7 receiver ECX at 0x120451CC and arm a dynamic watch at receiver+0xC4",
+    "Classify the write instruction and caller with stack and EIP context",
+    "Separately capture type6 mode53 at 0x12045970; do not classify it as type7"
+  ],
+  "negative_control":"A valid menu frame or a probe run with only the initial breakpoint is not gameplay callback evidence."
+}

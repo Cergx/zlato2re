@@ -1,0 +1,18 @@
+{
+  "date":"2026-09-15",
+  "binary":"E:/Games/zlato22/Client.dll",
+  "parser_entry":"0x1203F95C",
+  "integration_callers":["0x12042C07","0x1204E08F","0x12060020","0x12070C69","0x1208151B","0x1208A20A","0x1208A567","0x1208C86E","0x12090969","0x120994EB","0x1209A70F","0x1209BF4A","0x1209C625","0x120BB38D"],
+  "object_id_path": {
+    "token_registration":"0x12044022",
+    "token_dispatch_target":"0x1204384C",
+    "parsed_value_load":"0x120438B6 loads parsed integer from temporary parser value",
+    "parsed_value_store":"0x120438BD stores that integer into parser_frame+0x40",
+    "constructor_frame_initialization":"0x120429FB initializes parser_frame+0x40 to zero",
+    "caller_context":"0x1208A20A calls 0x1203F95C with ECX=game_menu_object+0x04; 0x1203F95C passes its local parser context to 0x120421AC",
+    "downstream_event_use":"0x1203E6E4 reads GUI object+0x40 for event codes 0x27 and 0x3F"
+  },
+  "caller_store_load_boundary":"In 0x1203F95C, the post-parser path at 0x1203FAC6 finalizes the parser context through 0x12001F2C; no direct load of parser_frame+0x40 into GUI object+0x40 or +0xC4 is present in the inspected caller. The remaining copy, if any, is inside parser/object construction or an indirect method.",
+  "not_proven":"No direct store from parser_frame+0x40 into GUI object+0x40 or GUI object+0xC4 was found in this pass; the parser is reused by 14 callers and requires caller-specific object construction tracing or runtime observation.",
+  "conclusion":"OBJECT_ID is proven only as parser-frame field +0x40. GUI object+0x40 remains a semantic candidate because the event processor consumes it for event 0x27/0x3F, but the field correspondence is not closed. GUI object+0xC4 is a separately constructed subobject/container with unknown semantics."
+}

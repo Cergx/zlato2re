@@ -1,0 +1,14 @@
+{
+  "date":"2026-09-15",
+  "binary":"E:/Games/zlato22/Client.dll",
+  "handler":"0x1204384C",
+  "facts":[
+    "0x12001CD8 synchronizes the token reader's current value into its parser cursor state.",
+    "0x12001478 validates/advances the token reader state before numeric conversion.",
+    "0x12001D18 parses the token text at reader+0x114 as decimal or 0x-prefixed hexadecimal.",
+    "0x12001D18 writes the parsed integer through its output pointer.",
+    "0x120438B6 loads that parsed integer and 0x120438BD stores it at parser_frame+0x40."
+  ],
+  "contract":"OBJECT_ID is a numeric parser field. This helper path does not write GUI child objects and does not establish parser_frame+0x40 correspondence with GUI object+0x40 or +0xC4.",
+  "conclusion":"The six game-menu OBJECT_ID values are parsed as integer/hex literals and retained in the parser frame; object-field mapping remains a later construction-stage question."
+}

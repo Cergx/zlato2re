@@ -1,0 +1,30 @@
+{
+  "date": "20260916",
+  "binary": "E:/Games/zlato22/GoldenLand.exe",
+  "registry_lookup": {
+    "routine": "0x00403754",
+    "abi": "ECX=registry base; stack args=(string pointer, fallback value); callee-cleaned ret 0x8",
+    "behavior": "calls 0x004031C4 with the string and registry; if a node is found, returns node+0x04, otherwise returns the supplied fallback",
+    "node_relation": "0x0040358C stores associated value/index at node+0x04; 0x00403754 returns that associated value"
+  },
+  "accessor_slice": {
+    "range": "0x00427F70..0x00427FBD",
+    "accessors": [
+      {"entry":"0x00427F70","registry_offset":"+0x3D5BC","fallback":-1,"target":"0x00403754"},
+      {"entry":"0x00427F84","registry_offset":"+0x3D58C","fallback":-1,"target":"0x00403754"},
+      {"entry":"0x00427F98","registry_offset":"+0x3D59C","fallback":-1,"target":"0x00403754"},
+      {"entry":"0x00427FAC","registry_offset":"+0x3D57C","fallback":-1,"target":"0x00403754"}
+    ],
+    "argument_provenance": "Each wrapper reads its caller string argument from [ESP+0x8], adds the selected registry offset to ECX, pushes fallback -1 and the same string argument, then calls 0x00403754. The wrapper returns the associated value or -1.",
+    "tdsc_relevance": "0x00427FAC selects the TDSC string-to-record-index registry at object+0x3D57C, so downstream callers can resolve a TDSC name to the loop index inserted at 0x004271B6..0x004271B8."
+  },
+  "limits": [
+    "The inspected accessor slice does not identify the higher-level caller or prove which runtime subsystem consumes the returned TDSC index.",
+    "This is native GoldenLand.exe registry evidence and does not establish a direct Client.dll EF_DOOR handoff."
+  ],
+  "verification": {
+    "disassembly": ["0x00427F70..0x00427FBD", "0x00403754..0x0040376C", "0x0040358C..0x00403697"],
+    "json_status": "written and validated"
+  },
+  "status": "TDSC name-to-record-index accessor contract verified"
+}

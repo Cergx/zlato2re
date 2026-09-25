@@ -1,0 +1,62 @@
+{
+  "experiment_timestamp": "2026-09-23T20:04:08.7029816+05:00",
+  "status": "BLOCKED_BEFORE_CORRECTED_CAPTURE",
+  "process": {
+    "pid": 39744,
+    "path": "E:\\Games\\zlato22\\GoldenLand.exe",
+    "scene": "gameplay scene visible; save identity UNKNOWN"
+  },
+  "client_module": {
+    "path": "E:\\Games\\zlato22\\Client.dll",
+    "base": "0x12000000",
+    "size": 1441792,
+    "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "expected_sha256_match": true
+  },
+  "target": {
+    "rva": "0x2e1fc",
+    "loaded_va": "0x1202e1fc",
+    "caller_return_observed": ["0x1202e074", "0x1202e1c2"],
+    "caller_rva_observed": ["0x2e074", "0x2e1c2"]
+  },
+  "probe": {
+    "command": "python tools/_native_door_registration_probe.py 45 39744 --door-dispatch --no-drive",
+    "breakpoint_type": "software INT3",
+    "original_byte": "57",
+    "armed_byte": "cc",
+    "restoration": "finally restoration attempted; post-run readback unavailable because PID exited",
+    "hit_count_observed": 16057,
+    "context_failures": 0
+  },
+  "representative_runtime_hit": {
+    "tid": 39008,
+    "handler_va": "0x1202e1fc",
+    "handler_rva": "0x2e1fc",
+    "caller_return": "0x1202e1c2",
+    "caller_rva": "0x2e1c2",
+    "esp": "0x1afb30",
+    "ebp_at_entry": "0x1afbe8",
+    "entry_stack_arg_4": "0x13ae9b2c",
+    "entry_stack_arg_8": "0x7",
+    "entry_stack_arg_c": "0x12111360",
+    "entry_stack_arg_10": "0x1202df40"
+  },
+  "candidate_validation": {
+    "status": "NOT_VALIDATED",
+    "reason": "The first run recorded embedded_record from entry EBP instead of the handler argument at entry ESP+4. A corrected probe now uses ESP+4 and validates readable derived pointer plus masked kind, but the process exited before that corrected capture.",
+    "old_wrong_derivation": {
+      "embedded_record": "0x1afbe8",
+      "derived_drawable": "0x1af82c",
+      "raw_kind": "0x120e7621",
+      "masked_kind": "0x20",
+      "usable_as_success": false
+    }
+  },
+  "limitations": [
+    "No corrected kind-0x20 candidate was validated.",
+    "No resource/object identity correlation.",
+    "save identity UNKNOWN.",
+    "PID 39744 was absent after the probe; no further probe was started."
+  ],
+  "source_probe": "tools/_native_door_registration_probe.py"
+}

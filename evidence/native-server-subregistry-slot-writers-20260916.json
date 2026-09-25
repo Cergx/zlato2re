@@ -1,0 +1,32 @@
+{
+  "artifact":"native-server-subregistry-slot-writers",
+  "date":"2026-09-16",
+  "source":"evidence/native-server-full-disassembly-20260916.txt",
+  "source_sha256":"407dcf3bbb495d0df70c22fdfe4303e26f4c6f84b2cbb681166d71f1515e4669",
+  "validator":"evidence/native-server-subregistry-slot-writers-20260916-validator.py",
+  "validator_sha256":"e891969b3ee3a283e84c6b3991cbef9eec124b2909799603ae7159abb19043a6",
+  "contract":{
+    "PROVEN":[
+      "Writer A at 0x1404E8D9 loads subregistry+0x0C into EDX and stores value from stack local -0x14 into subregistry+0x0C[index EBX].",
+      "Writer A sets the corresponding subregistry bitmap bit through subregistry+0x14 at 0x1404E8B7..0x1404E8CB before the slot store.",
+      "Writer B at 0x1404EF0D loads subregistry+0x0C into EDX and stores value from stack local -0x18 into subregistry+0x0C[index EBX].",
+      "Writer B sets the corresponding subregistry bitmap bit through subregistry+0x14 at 0x1404EEEB..0x1404EEFF before the slot store.",
+      "These writes feed unregister reader 0x1404D7C3..0x1404D7C6, where the stored slot value becomes global object_id.",
+      "Writer A receives the selected global ID as EAX from call 0x1404F2F8 at 0x1404E4F7, then stores EAX into -0x14 at 0x1404E4FC before Writer A's slot write.",
+      "Writer B receives the selected global ID as EAX from call 0x1404F2F8 at 0x1404ED73, then stores EAX into -0x18 at 0x1404ED78 before Writer B's slot write.",
+      "Helper 0x1404F2F8 is called with owner+0x14 and selects a free global ID from the owner occupancy bitmap."
+    ],
+    "INFERRED":[
+      "EBX is the allocated subregistry slot index.",
+      "The stack-local values are global object IDs selected by the owner bitmap free-slot helper."
+    ],
+    "OPEN":[
+      "The runtime object category represented by each writer remains unresolved."
+    ],
+    "CONTRADICTED":[
+      "The unregister subregistry slot field has no registration writers.",
+      "The set writes at 0x1404E8D9 and 0x1404EF0D target global owner+0x18 directly."
+    ]
+  },
+  "result":{"status":"subregistry_slot_writers_proven","field":"subregistry+0x0C[index]","writers":["0x1404E8D9","0x1404EF0D"],"bitmap_field":"subregistry+0x14","index_register":"EBX","count":2}
+}

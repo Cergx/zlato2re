@@ -1,0 +1,24 @@
+
+E:/Games/zlato2/Server.dll:	file format coff-i386
+
+Disassembly of section .text:
+
+1405cbf0 <GetServerAPI>:
+14071be8: a1 8c 8e 08 14               	movl	0x14088e8c, %eax
+14071bed: 83 f8 01                     	cmpl	$0x1, %eax
+14071bf0: 74 0d                        	je	0x14071bff <GetServerAPI+0x1500f>
+14071bf2: 85 c0                        	testl	%eax, %eax
+14071bf4: 75 2a                        	jne	0x14071c20 <GetServerAPI+0x15030>
+14071bf6: 83 3d 90 8e 08 14 01         	cmpl	$0x1, 0x14088e90
+14071bfd: 75 21                        	jne	0x14071c20 <GetServerAPI+0x15030>
+14071bff: 68 fc 00 00 00               	pushl	$0xfc
+14071c04: e8 18 00 00 00               	calll	0x14071c21 <GetServerAPI+0x15031>
+14071c09: a1 48 90 08 14               	movl	0x14089048, %eax
+14071c0e: 59                           	popl	%ecx
+14071c0f: 85 c0                        	testl	%eax, %eax
+14071c11: 74 02                        	je	0x14071c15 <GetServerAPI+0x15025>
+14071c13: ff d0                        	calll	*%eax
+14071c15: 68 ff 00 00 00               	pushl	$0xff
+14071c1a: e8 02 00 00 00               	calll	0x14071c21 <GetServerAPI+0x15031>
+14071c1f: 59                           	popl	%ecx
+14071c20: c3                           	retl

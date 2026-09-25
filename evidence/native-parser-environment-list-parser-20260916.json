@@ -1,0 +1,31 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded recovery of routine 0x43FE31 list-entry contract",
+  "provenance":["evidence/native-parser-dispatcher-full-disassembly-20260916.txt:80598-80640","evidence/native-parser-dispatcher-full-disassembly-20260916.txt:80606-80629","evidence/native-parser-dispatcher-full-disassembly-20260916.txt:80451-80520"],
+  "classification":{
+    "PROVEN":[
+      "Routine 0x43FE31 loads global 0x46C39C as a list base at 0x43FE32 and reads the first 32-bit list slot at 0x43FE39.",
+      "The list is traversed as 32-bit slots: after a failed comparison, 0x43FE62 loads the next slot at +4, advances ESI by 4 at 0x43FE65, and loops while the slot is nonzero at 0x43FE6A.",
+      "The routine loads an index/offset argument into EDI from 0x10(%ESP) at 0x43FE3F, then passes EDI, the current slot pointer EAX, and the caller stack argument at 0x14(%ESP) to wrapper 0x43F955 at 0x43FE43-0x43FE49.",
+      "Wrapper result zero is the only success path: 0x43FE51 tests EAX and zero reaches 0x43FE55; nonzero advances the list slot.",
+      "On equality, 0x43FE57 reads byte current_slot[EDI]. The routine returns the slot index when that byte is '=' or NUL at 0x43FE5A-0x43FE60.",
+      "If equality holds but current_slot[EDI] is neither '=' nor NUL, the routine advances and continues scanning.",
+      "If the list is absent or exhausted, 0x43FE6C-0x43FE7B returns the negative slot count relative to global 0x46C39C; this is a failure/no-match result."
+    ],
+    "INFERRED":[
+      "Global 0x46C39C is a NULL-terminated array of candidate string pointers, and EDI is the candidate key length/offset used to inspect the delimiter byte.",
+      "The routine likely parses key=value-like entries because '=' is accepted immediately after the matched prefix."
+    ],
+    "OPEN":[
+      "Exact high-level signature and identity of 0x43FE31.",
+      "Whether caller stack argument at 0x14(%ESP) is an explicit length, mode, or another comparator parameter.",
+      "Meaning of the negative returned slot count to its caller."
+    ],
+    "CONTRADICTED":[
+      "The list is an array of fixed-size structs rather than 32-bit string pointers.",
+      "The routine consumes comparator ordering values as ordering decisions.",
+      "A comparator equality alone accepts an entry without delimiter validation."
+    ]
+  },
+  "decision":"0x43FE31 is proven as a NULL-terminated pointer-list scanner: compare the caller candidate against each slot, require wrapper equality plus '=' or NUL at slot[offset], return slot index on success, otherwise advance and return a negative count on exhaustion."
+}

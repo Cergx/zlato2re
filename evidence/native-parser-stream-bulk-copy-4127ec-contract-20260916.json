@@ -1,0 +1,29 @@
+{
+  "date": "2026-09-16",
+  "step": "0x004127EC bulk-copy writer and return ABI",
+  "provenance": [
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:22458-22479",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:23512-23530"
+  ],
+  "classification": {
+    "PROVEN": [
+      "0x004127EC receives stream base in ECX, source pointer at [ESP+0x0C], and requested count at [ESP+0x10].",
+      "It rejects count > stream+0x2004 capacity and returns with ret $8 without copying on that path.",
+      "On success it copies count bytes to the stream base using dword and byte remainder loops, writes count to stream+0x2008 at 0x00412815, restores saved registers, and returns with ret $8.",
+      "The observed 0x004133F0 path does not call 0x004127EC: it calls 0x00412820 to obtain a destination, then performs its own rep movsl/rep movsb copy.",
+      "The writer at 0x00412815 is therefore proven for the object base held in ECX at 0x004127EC, but is not proven to be the stream object passed to 0x00413A04 without a connecting caller path."
+    ],
+    "INFERRED": [
+      "0x004127EC is a replace-buffer operation because it copies at offset zero and stores count rather than appending to prior length."
+    ],
+    "OPEN": [
+      "Which callers of 0x004127EC feed the parser entry stream used by 0x00413A04.",
+      "Whether a successful 0x004127EC call preserves or resets stream+0x200C; the shown body does not write the cursor."
+    ],
+    "CONTRADICTED": [
+      "The claim that 0x00412815 is part of the 0x004133F0 call chain.",
+      "The claim that every +0x2008 writer identified in the broad census shares the eligibility-helper argument provenance."
+    ]
+  },
+  "decision": "Keep 0x00412815 as a separately proven object-base writer with explicit ret $8 ABI; remove it from the direct 0x004133F0-to-eligibility provenance chain until a caller connects the objects."
+}

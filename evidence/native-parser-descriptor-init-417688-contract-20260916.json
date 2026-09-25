@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded exact body of 0x00417688",
+  "provenance":["evidence/native-parser-descriptor-init-417688-disassembly-20260916.txt","evidence/native-parser-stream-record-reader-4176f8-20260916.txt","evidence/native-parser-descriptor-lifecycle-41b6f4-contract-20260916.json"],
+  "classification":{
+    "PROVEN":["0x00417688 frees and zeros this+0x2130, this+0x9174, this+0x9190, and this+0x9194; it is a cleanup/reset helper, not an initializer for this+0x9168.","0x00417688 does not access this+0x9168, this+0x9164, this+0x916C, or this+0x9170 in the shown body.","The adjacent routine 0x004176F8 is a stream-record reader: it uses inline stream base this+0x11C, calls 0x00412E6C repeatedly for scalar fields, 0x00412EF8 for a signed 16-bit field, and 0x00412E90 for unsigned 16-bit fields, storing results into the caller-provided record at [ESP+0x14].","0x004176F8 returns with ret 4, confirming one stack record-output argument."],
+    "INFERRED":["0x00417688 is the cleanup counterpart for the localhost allocations, while 0x004176F8 parses records from the same level stream object family.","The +0x9168 descriptor producer is not adjacent to 0x00417688 and must be found through another lifecycle path or indirect write."],
+    "OPEN":["Exact initializer for +0x9168 descriptor.","How parsed records from 0x004176F8 populate the +0x9174/+0x9190 allocation family.","Whether 0x004176F8 is called during localhost transition or ordinary level loading."],
+    "CONTRADICTED":["The previous inference that 0x00417688 likely initializes +0x9168.","The hypothesis that 0x00417688 is a descriptor initializer rather than cleanup/reset."]
+  },
+  "decision":"Correct the lifecycle model: demote 0x00417688 from descriptor initializer to allocation cleanup/reset; preserve 0x004176F8 as the relevant stream-record parser adjacent routine.",
+  "next_preferred_step":"Find direct callers of 0x004176F8 and recover the record destination object, without reopening the already closed +0x9168 direct-write search."
+}

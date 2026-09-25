@@ -1,0 +1,12 @@
+{
+  "schema":"zlato2.native-client-type7-dispatch-runtime.v2",
+  "pid":26752,
+  "targets":["0x1203F052","0x1203F096","0x120451CC","0x12045970","0x120459C5","0x12021580"],
+  "arm_verified":true,
+  "drive_completed":true,
+  "event_counts":{"3":1,"6":84,"2":16,"1":1,"4":5,"7":3},
+  "target_hits":{},
+  "result":"bounded_negative",
+  "interpretation":"The corrected focused probe armed all caller, type7 dispatch, mode53 entry/callsite, and action targets successfully. During the 100-second run it received only one unmatched initial breakpoint and no target execution. This does not prove the path is absent: the automated drive did not establish a loaded gameplay state for this run.",
+  "provenance_guard":"No mode53 or action claim is made from this capture."
+}

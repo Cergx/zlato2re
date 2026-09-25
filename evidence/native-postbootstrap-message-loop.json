@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "status": "STATIC_POSTBOOTSTRAP_RECOVERED",
+  "binary": "E:/Games/zlato22/GoldenLand.exe",
+  "post_bootstrap": {
+    "entry": "0x0042e344",
+    "registry_key": "Software\\Burut CT\\GoldenLand",
+    "settings_loaded": [
+      "r_gamma",
+      "gv_weather",
+      "gv_day_night",
+      "gv_sound_effect_vol",
+      "gv_sound_speak_vol",
+      "gv_sound_music_vol",
+      "gv_sound_eax",
+      "gv_anim_speed",
+      "gv_scroll_speed",
+      "gv_mouse_speed",
+      "gv_run_always",
+      "gv_hints_show",
+      "gv_exotic_items_transfer",
+      "r_masks_mode",
+      "gv_OnHintDelay",
+      "gv_OnFastHintDelay"
+    ],
+    "setting_dispatch": "[0x00454800]->vtable+0x10"
+  },
+  "message_loop_setup": {
+    "entry": "0x0042e074",
+    "api": "PeekMessageA",
+    "dispatch": ["TranslateMessage", "DispatchMessageA"],
+    "quit_message": "WM_QUIT (0x12) sets [0x0046c2ec]=1 and returns 1",
+    "normal_return": 0
+  },
+  "interpretation": "The native startup reads registry-backed rendering, audio, animation, input, hint, transfer and mask settings before entering the Win32 message-pump helper. This is infrastructure evidence, not a gameplay checkpoint."
+}

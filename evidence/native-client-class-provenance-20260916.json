@@ -1,0 +1,20 @@
+{
+  "schema":"zlato2.native-client-class-provenance.v1",
+  "type6":{
+    "factory":"0x12040CF4 state 6 -> allocation 0x110 -> initializer 0x1204660C",
+    "initializer":"sets +0xC0=6 and installs vtable 0x12126D60",
+    "mode53":"vtable 0x12126D60 +0x40 -> 0x12045970; entry receiver is ECX, copied to EBX at 0x12045974; +0xA8==0x53 gates the action path"
+  },
+  "type7":{
+    "factory":"0x12040CF4 state 7 -> allocation 0xD4 -> initializer 0x1204540C",
+    "initializer":"sets +0xC0=7 and installs vtable 0x12126AE0",
+    "dispatch":"vtable 0x12126AE0 +0x40 -> 0x120451CC",
+    "caller_filter":"0x12040084 checks raw child +0xC0==7 and helper 0x12047C74(child)==0x34 before the virtual call"
+  },
+  "field_separation":{
+    "selector":"+0xA0 is read by 0x12047C74 and supplies the caller's 0x34 filter",
+    "mode":"+0xA8 is a separate method gate; it must not be called the selector",
+    "owner":"type7 receiver +0xC4 remains an unresolved external assignment boundary"
+  },
+  "runtime":"Corrected focused DxWnd probes armed the relevant targets but did not reach a validated gameplay callback; no runtime generalization is made."
+}

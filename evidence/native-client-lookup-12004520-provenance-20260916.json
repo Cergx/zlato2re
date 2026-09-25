@@ -1,0 +1,35 @@
+{
+  "date": "20260916",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "caller_branch": {
+    "range": "0x12042C11..0x12042C74",
+    "source_buffer": "local [ESP+0xA44] after 0x12001C6C(destination, 0x103)",
+    "lookup_call": "0x12042C47 calls 0x12004520 with buffer and out-pointer local [ESP+0x8FC]",
+    "success_write": "if 0x12004520 returns nonzero, local [ESP+0x8FC] is tested and local [ESP+0x58] is set to 1 at 0x12042C5F; zero sets local [ESP+0x58] to 0 at 0x12042C6C",
+    "descriptor_mapping": "the established descriptor copier maps source local [ESP+0x58] to descriptor+0x38; this branch therefore copies lookup-success state, not the lookup payload"
+  },
+  "lookup_12004520": {
+    "abi": "callee-cleaned ret 0x8; first stack argument is input buffer, second is output DWORD pointer; ECX is not consumed by this wrapper",
+    "delegation": "passes input buffer to 0x1201A548 and receives a node pointer",
+    "success": "when a node is found, copies node+0x04 to caller output and returns EAX=1",
+    "failure": "null input, empty table bucket, or no matching node returns EAX=0 and leaves the output uncommitted",
+    "comparison": "0x1201A548 hashes/indexes through 0x12003FC0, walks a linked bucket from lookup-object+0x0C, and compares the input against node+0x00 as a byte-paired NUL-terminated string",
+    "payload": "the lookup payload is node+0x04 copied into local [ESP+0x8FC]; it is distinct from descriptor+0x38"
+  },
+  "facts": [
+    "The type-6-related parser branch at 0x12042C11 does not store the lookup payload into descriptor+0x38; it stores only the boolean return state from 0x12004520.",
+    "The parser input token is produced dynamically by 0x12001C6C into local [ESP+0xA44]; no nearby static literal is required for this branch.",
+    "The exact producer/semantic name of the token and the identity of lookup node+0x04 remain unresolved."
+  ],
+  "limits": [
+    "0x12004520 does not rewrite ECX; it forwards the caller's ECX unchanged into 0x1201A548, where that value is the lookup object. The concrete parser-context/global identity still requires the complete enclosing frame model.",
+    "No runtime descriptor capture was available."
+  ],
+  "verification": {
+    "caller_disassembly": "0x12042C11..0x12042C74",
+    "wrapper_disassembly": "0x12004520..0x12004547",
+    "implementation_disassembly": "0x1201A548..0x1201A5AA",
+    "json_status": "written and validated"
+  },
+  "status": "descriptor+0x38 lookup-success provenance verified; token identity pending"
+}

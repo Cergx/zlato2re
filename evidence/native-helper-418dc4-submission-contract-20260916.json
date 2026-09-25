@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded 0x00418DC4 submission helper inspection",
+  "provenance":["evidence/native-helper-418dc4-submission-20260916.txt","evidence/native-helper-418d34-consumer-contract-20260916.json"],
+  "classification":{
+    "PROVEN":["Routine entry is 0x00418DC4 and uses two stack arguments: [EBP+0x08] and [EBP+0x0C].","It reads a count/header from first argument, reads table metadata from second argument +0x9174/+0x9178, computes an indexed entry pointer, and returns failure when bounds checks fail.","The inspected body performs lookup/index arithmetic and does not write primary+0x11C or invoke a level-loader parser directly."],
+    "INFERRED":["0x00418DC4 is a bounded registry/table submission or lookup helper used after stream serialization.","The second argument is a provider/registry object containing entry table metadata."],
+    "OPEN":["Full routine tail beyond 0x00418E60.","Whether successful lookup mutates persistent state later in the routine.","Relation of provider table to level-loader stream and primary+0x11C."],
+    "CONTRADICTED":["The hypothesis that 0x00418DC4 is itself the direct transfer into primary+0x11C."]
+  },
+  "decision":"Classify 0x00418DC4 as bounded provider-table lookup/submission machinery; do not treat it as the missing level-loader stream producer.",
+  "next_preferred_step":"Inspect the routine tail only if needed to determine successful-entry mutation; otherwise prioritize the level-loader caller chain." 
+}

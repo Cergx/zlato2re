@@ -1,0 +1,27 @@
+{
+  "date":"2026-09-16",
+  "status":"corrected",
+  "provenance":["evidence/native-parser-dispatcher-full-disassembly-20260916.txt:80232-80421","evidence/native-parser-environment-comparator-edge-20260916.json"],
+  "classification":{
+    "PROVEN":[
+      "0x43FC7F performs bounded byte-length scanning and does not fold characters itself.",
+      "With both normalized lengths nonzero, 0x43FAE2 branches directly to 0x43FB80; this ordinary path performs MultiByteToWideChar sizing/conversion and then CompareStringW at 0x43FC63 with forwarded flags=1.",
+      "The CPINFO lead-byte scan at 0x43FB1E-0x43FB79 is confined to special empty/short-length branches reached through 0x43FB01/0x43FB4A.",
+      "The cmpb operations in the scan compare input bytes with CPINFO lead-byte range boundaries, not the two input strings.",
+      "The specialized branches have explicit terminal results 1, 2, and 3; their business interpretation is separate from the ordinary conversion path."
+    ],
+    "INFERRED":[
+      "Mode 1 uses locale-aware CompareStringW for ordinary non-empty inputs and a specialized short/empty path for boundary cases."
+    ],
+    "OPEN":[
+      "Business meaning of no-lead-byte return 1/3 decisions in short/empty branches.",
+      "Which shipped environment keys exercise those branches."
+    ],
+    "CONTRADICTED":[
+      "Mode 1 conversion is gated by lead-byte detection on the ordinary both-nonzero path.",
+      "Mode 1 is raw ordinal/case-sensitive for ordinary non-empty inputs.",
+      "The visible byte scan compares the two input strings directly."
+    ]
+  },
+  "decision":"Mode 1 ordinary path is ANSI-to-wide CompareStringW/NORM_IGNORECASE whenever both normalized lengths are nonzero; CPINFO scan and unresolved 1/3 returns belong only to empty/short branches."
+}

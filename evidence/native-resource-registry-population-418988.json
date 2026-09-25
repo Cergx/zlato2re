@@ -1,0 +1,10 @@
+{
+  "schema":"zlato2re.native-resource-registry-population.v1",
+  "binary":"E:\\Games\\zlato22\\GoldenLand.exe",
+  "function":{"entry":"0x00418988","end":"0x00418d31","return":"0x00418d30","calling_convention":"ret"},
+  "observed":"Resets a source buffer, enumerates records through Client object vtable +0xfc/+0xdc, grows a table when index exceeds capacity, copies records into an indexed table with stride 0x28 at context+0x9184, marks presence in a bitset at context+0x918c, and writes record fields through offset 0x24. Normal epilogue is 0x00418d2d..0x00418d30. A separate function begins at 0x00418d34.",
+  "classification":"native resource/object registry population",
+  "runtime_status":"static only",
+  "semantic_names":"OPEN",
+  "boundary_note":"Inspection was re-grounded at valid instruction boundaries; no mid-instruction prefix included."
+}

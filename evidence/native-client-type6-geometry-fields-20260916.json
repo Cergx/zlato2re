@@ -1,0 +1,20 @@
+{
+  "schema":"zlato2.native-client-type6-geometry-fields.v1",
+  "binary":"G:/goldenLand2/game/Client.dll",
+  "object_identity":{
+    "initializer":"0x1204660C",
+    "vtable":"0x12126D60",
+    "kind":"child+0xC0 = 6"
+  },
+  "base_init":"0x12047AC4 is the base initializer and clears child+0x1C, +0x20, +0xB0, and +0xB4; it does not provide their serialized source values.",
+  "field_writes":[
+    {"address":"0x120457BB","field":"child+0x20","source":"EDI argument"},
+    {"address":"0x120457C1","field":"child+0xB4","source":"[ESP+0x18] argument"},
+    {"address":"0x12045811","field":"child+0x1C","source":"EDI argument"},
+    {"address":"0x12045814","field":"child+0xB0","source":"[ESP+0x18] argument"}
+  ],
+  "consumer":"0x12045970 reads child+0x1C/+0x20/+0xB0/+0xB4, forms right/bottom values (+0x20 and +0xB4 added to +0x1C and +0xB0), and passes the rectangle to 0x12047A6C. The same fields are used for point containment after subtracting the origin fields.",
+  "setter_context":"0x120456B0 dispatches selector 0x4D to the +0x20/+0xB4 setter pair and selector 0x53 to the +0x1C/+0xB0 setter pair; these are type-6 vtable handler paths, not type-7 consumers.",
+  "descriptor_bridge_status":"The creation path proves descriptor+0x20 -> child+0x98 via 0x12047C4C. No bounded instruction in this pass proves descriptor fields -> child+0x1C/+0x20/+0xB0/+0xB4; their serialized-source mapping remains open.",
+  "conclusion":"The four fields are proven type-6 rectangle origin/extents by receiver-specific stores and consumer arithmetic. Their values are not yet proven to come from the four same-offset descriptor fields."
+}

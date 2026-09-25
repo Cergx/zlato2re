@@ -1,0 +1,23 @@
+{
+  "pid": 9336,
+  "hwnd": "0x8066e",
+  "surface": "native gameplay pause overlay",
+  "actions": [
+    {
+      "label": "Settings",
+      "input": "double-click client(509,280)",
+      "result": "overlay remained visible"
+    },
+    {
+      "label": "Save",
+      "input": "single-click client(509,154)",
+      "result": "overlay disappeared transiently, returned after ~3s"
+    }
+  ],
+  "evidence": [
+    "evidence/native-pid9336-pause-settings-doubleclick.png",
+    "evidence/native-pid9336-pause-save-singleclick.png",
+    "evidence/native-pid9336-save-after-wait.png"
+  ],
+  "semantics": "runtime UI transition observed; underlying command consumer and save-state handler not yet identified"
+}

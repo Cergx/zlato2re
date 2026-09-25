@@ -1,0 +1,57 @@
+{
+  "schema": "zlato2re.native-full-pak-integrity.v1",
+  "manifest_entries": 33662,
+  "workspace_files": 33646,
+  "exact_path_matches": 33646,
+  "sha256_mismatches": 0,
+  "unmatched_manifest_paths": [
+    "engineres/interface/icons/blind.csx",
+    "engineres/interface/icons/cold.csx",
+    "engineres/interface/icons/overload.csx",
+    "engineres/interface/icons/poison.csx",
+    "engineres/interface/loading_jpg/background_0.jpg",
+    "engineres/interface/loading_jpg/background_1.jpg",
+    "engineres/interface/loading_jpg/background_2.jpg",
+    "engineres/interface/loading_jpg/background_3.jpg",
+    "engineres/interface/loading_jpg/background_4.jpg",
+    "engineres/interface/loading_jpg/background_5.jpg",
+    "engineres/interface/loading_jpg/background_6.jpg",
+    "engineres/interface/loading_jpg/background_7.jpg",
+    "engineres/interface/loading_jpg/background_8.jpg",
+    "levels/single/l3_1_4/scripts/core.scr",
+    "scripts/dialogs/old_test.age.cs",
+    "sounds/click.ogg"
+  ],
+  "namespace_counts": {
+    "engineres": 1054,
+    "items": 3786,
+    "levels": 10112,
+    "magic": 258,
+    "music": 21,
+    "persons": 5212,
+    "scripts": 4486,
+    "sdb": 45,
+    "sounds": 1858,
+    "wear": 6830
+  },
+  "status": "all 33646 workspace files with manifest counterparts hash-match; 16 manifest entries absent from workspace",
+  "manifest_only_classification": {
+    "levels_single_l3_1_4_core.scr": {
+      "present_in_manifests": [
+        "pak-manifest.json",
+        "pak-patch-manifest.json"
+      ],
+      "same_sha256": true,
+      "runtime_source_status": "manifest-listed only"
+    },
+    "dialog_old_test.age.cs": {
+      "runtime_source_status": "manifest-listed only"
+    },
+    "sounds_click.ogg": {
+      "runtime_source_status": "manifest-listed only; separately traced to save_slot_focus.ssh"
+    },
+    "loading_backgrounds_and_icons": {
+      "runtime_source_status": "manifest-listed only"
+    }
+  }
+}

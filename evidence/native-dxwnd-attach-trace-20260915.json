@@ -1,0 +1,20 @@
+{
+  "schema": "zlato2.native-dxwnd-attach-trace.v3",
+  "script": "tools/_native_dxwnd_attach_trace.py",
+  "runtime": {
+    "attached_pid": 10476,
+    "debugged_pids": [10476],
+    "processes": {
+      "10476": {"image_base": "0x400000", "file": "\\\\?\\E:\\Games\\dxwnd\\dxwnd.exe"}
+    },
+    "event_counts": {"CREATE_PROCESS": 1, "LOAD_DLL": 51, "CREATE_THREAD": 6, "EXCEPTION_DEBUG_EVENT": 1, "EXIT_THREAD": 1, "UNLOAD_DLL": 3},
+    "exception_counts": {"0x80000003": 1},
+    "modules_confirmed": ["E:/Games/dxwnd/dxwnd.dll", "C:/Windows/SysWOW64/version.dll"],
+    "goldenland_child_observed": false,
+    "client_dll_observed": false,
+    "server_dll_observed": false
+  },
+  "interpretation": "This is an attach-only trace. Windows DebugActiveProcess attaches the debugger to the selected process with DEBUG_ONLY_THIS_PROCESS semantics; descendants are not in the debug chain. Therefore the absence of GoldenLand.exe is not evidence that DXWnd did not create it. The trace proves only that PID 10476 was DXWnd and that the tracer correctly decoded module file handles/bases for that process.",
+  "status": "runtime attempt captured; pre-window level initialization remains unproven",
+  "verification": "python -m py_compile tools/_native_dxwnd_attach_trace.py; python tools/_native_dxwnd_attach_trace.py 10476 5"
+}

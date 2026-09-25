@@ -1,0 +1,8 @@
+{
+  "targets": {
+    "0x120c5db0": "weather_consumer_0x120C5DB0",
+    "0x12106c24": "gv_weather_plus_0x8C",
+    "0x12106b98": "gv_weather_base"
+  },
+  "matches": []
+}

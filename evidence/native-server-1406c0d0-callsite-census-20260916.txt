@@ -1,0 +1,9 @@
+binary=E:/Games/zlato2/Server.dll
+target=0x1406C0D0
+method=complete decoded-disassembly call scan in saved native-server-full-disassembly-20260916.txt
+callsites=
+0x140065FF: two arguments; return tested for null; on match computes offset from source base
+0x140066E7: two arguments; return compared with source buffer 0x14088C00
+0x140701C2: arg1=environment buffer, arg2=module-path buffer; return is passed to comma search 0x1406BDD0
+0x1406C0D0: self
+helper_behavior=two-string substring search; returns pointer to matching occurrence or null; empty pattern returns input pointer

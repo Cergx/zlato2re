@@ -1,0 +1,25 @@
+{
+  "artifact": "native-46d800-timer-context-contract",
+  "date": "2026-09-16",
+  "source": "evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+  "validator": "evidence/native-46d800-timer-context-contract-20260916-validator.py",
+  "validator_sha256": "a68c35c799d48e7457223ee5f8a4af7fb7e8d7595327bb06951350cd751d9531",
+  "source_sha256": "79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+  "object": "0x0046D800",
+  "PROVEN": [
+    "0x00408FD4 returns the first dword of ECX object; 0x00408FD8 clears object+0 and object+0x04, passes object+0x08 to KERNEL32 QueryPerformanceCounter through IAT 0x00443038, and returns.",
+    "0x00408FF0 passes object+0x10 to KERNEL32 QueryPerformanceCounter through IAT 0x00443038, then reads object+0x18 as a 64-bit frequency and object+0x10/+0x14 as the current counter, subtracts object+0x08/+0x0C, divides by frequency, converts to integer after scaling by 0x47F858, and stores a float at object+0x04.",
+    "0x00409050 passes object+0x18 to KERNEL32 QueryPerformanceFrequency through IAT 0x0044303C, then calls 0x00408FD8 to capture the baseline counter; no release semantics are proven."
+  ],
+  "INFERRED": [
+    "Receiver slot +0x10 likely applies or consumes a timer/delta context before the receiver's update/finalization path.",
+    "Object 0x0046D800 is a clock/timing accumulator with raw timestamp endpoints and derived integer/float outputs."
+  ],
+  "OPEN": [
+    "The exact side effects of receiver slot +0x10 beyond accepting the timer context.",
+    "The runtime function address stored in receiver table slot +0x10."
+  ],
+  "superseded_by": "evidence/native-46d800-qpc-contract-20260916.json",
+  "CONTRADICTED": [],
+  "result": "46d800_timer_delta_context_proven_receiver_slot10_argument_linked"
+}

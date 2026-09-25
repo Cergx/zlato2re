@@ -1,0 +1,38 @@
+{
+  "artifact": "native-server-callback-timestamp-contract",
+  "date": "2026-09-16",
+  "source": "evidence/native-server-full-disassembly-20260916.txt",
+  "source_sha256": "407dcf3bbb495d0df70c22fdfe4303e26f4c6f84b2cbb681166d71f1515e4669",
+  "validator": "evidence/native-server-callback-timestamp-contract-20260916-validator.py",
+  "validator_sha256": "516893ef8d633d02b5a73303c3112338279f2abba91ce3e3037506c4928705af",
+  "chain": {
+    "callback": "0x1405CBC4",
+    "helper": "0x14007CC4",
+    "helper_contract": "EAX = [ECX]; ret",
+    "callback_input": "ECX = callback stack argument; 0x14007CC4 returns its first DWORD",
+    "state_write": "0x1405CBC4 stores helper result in global 0x14088E1C",
+    "downstream": [
+      "0x14015C44 copies 0x14088E1C into a caller record",
+      "0x14015F40 subtracts a prior timestamp from 0x14088E1C and compares against 0x1F40",
+      "0x14016014 copies 0x14088E1C into a local/current timestamp field",
+      "0x140160A4 adds object field +0x8C to 0x14088E1C and stores the result",
+      "0x14016EB3 adds object field +0x8C to 0x14088E1C and stores the result"
+    ]
+  },
+  "PROVEN": [
+    "0x14007CC4 is a one-instruction first-DWORD getter and returns with ret, so it does not transform the callback argument.",
+    "0x1405CBC4 passes its callback argument as ECX to 0x14007CC4 and stores the returned DWORD at 0x14088E1C.",
+    "Consumers use 0x14088E1C as a current scalar: they copy it, subtract prior values, compare elapsed values, or add object-relative offsets.",
+    "The GoldenLand caller supplies the same timer object to its receiver dispatch; the previously proven timer contract identifies its first DWORD as the current integer timestamp used by 0x00408FD4."
+  ],
+  "INFERRED": [
+    "Server global 0x14088E1C is a current timestamp/tick value populated by callback 0x1405CBC4.",
+    "The comparison against 0x1F40 is a 8000-unit elapsed-time gate in the same integer time domain."
+  ],
+  "OPEN": [
+    "Exact unit of Server timestamp and whether 0x14088E1C is shared with a separate server clock source.",
+    "Game-level meaning of the gated server actions."
+  ],
+  "CONTRADICTED": [],
+  "result": "1405cbc4_timestamp_getter_and_server_elapsed_state_resolved"
+}

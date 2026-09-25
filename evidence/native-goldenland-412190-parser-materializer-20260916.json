@@ -1,0 +1,29 @@
+{
+  "artifact":"native-goldenland-412190-parser-materializer",
+  "date":"2026-09-16",
+  "source":"evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+  "source_sha256":"79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+  "validator":"evidence/native-goldenland-412190-parser-materializer-20260916-validator.py",
+  "validator_sha256":"9c03ea28a0159ea3ad13e61beaf7197a2e81484e2e323eb55df8adcc52eeaf9c",
+  "scope":"0x00412190 body, all five 0x0042B018 calls, and nested 0x0042AF38 call",
+  "PROVEN":[
+    "0x00412190 uses ECX as a context/resource object, accesses context-relative +0x43004, reads block offset +0x108 at [callee EBP+0x110], and returns with RET 0x10C; it is not a one-argument scalar converter.",
+    "Its body performs a helper lookup through 0x00411FBC, validates the result, invokes context/global services through 0x0040397C and vtable/global roots, and has explicit failure/recovery branches returning or continuing with sentinel values.",
+    "Within 0x0042B018 there are five materializer calls: four ordinary stores at 0x0042B1FE, 0x0042B231, 0x0042B261 and 0x0042B291, plus the fallback call at 0x0042B1BB.",
+    "The four ordinary parser callsites 0x0042B1FE, 0x0042B231, 0x0042B261 and 0x0042B291 set ECX from global 0x00454A60, initialize local +0x108 to zero, call 0x00412190, and store EAX respectively into object-relative +0x54C, +0x550, +0x558 and +0x554.",
+    "The fallback parser callsite 0x0042B1BB uses the same ECX/global-root and +0x108 initialization, calls 0x00412190, then stores EAX into an indexed object-relative +0x55C slot after index resolution through 0x00436499; it does not replace the direct 0x0042B261 to +0x558 path.",
+    "The nested 0x0042AF38 callsite 0x0042AFE5 uses the same ECX/global-root and +0x108 initialization, calls 0x00412190, then stores EAX into an indexed object-relative +0x54C slot after index resolution through 0x0042A420.",
+    "At both parser caller families, [callee EBP+0x110] maps to block offset [caller ESP+0x108] because the call occurs without an intervening argument push and the callee consumes the 0x10C-byte block with RET 0x10C; the caller explicitly zeros that final dword before each materializer call."
+  ],
+  "INFERRED":[
+    "Block offset +0x108 is the final dword of the 0x10C-byte materializer block; its exact semantic type remains unknown. The separate LEA 0x0c(%ebp) bases used by internal helper calls are not this slot."
+  ],
+  "OPEN":[
+    "Exact 0x00412190 argument layout behind RET 0x10C.",
+    "Semantic type of EAX returned to +0x54C/+0x550/+0x554/+0x558.",
+    "Meaning of context +0x43004 and helper 0x00411FBC.",
+    "Whether returned values are resource handles, indices, or resolved pointers."
+  ],
+  "CONTRADICTED":[],
+  "result":"412190_shared_context_materializer_contract_partial_semantics_blocked"
+}

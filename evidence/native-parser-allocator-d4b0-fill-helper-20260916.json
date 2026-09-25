@@ -1,0 +1,30 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded D4B0 backing initializer recovery",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:76825-76864",
+    "evidence/native-parser-allocator-ba55-node-creation-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x0043D4B0 takes destination pointer from [esp+4], fill byte from [esp+8], and byte count from [esp+0x0C].",
+      "If count is zero, D4B0 returns the destination pointer without writing memory.",
+      "For nonzero count, D4B0 fills the destination with the low byte of the fill-byte argument, using a byte prefix, repeated dword pattern, and byte tail.",
+      "The repeated dword pattern is constructed by replicating the fill byte across all four bytes before rep stosd; therefore the operation is a memset-style fill, not a mapping or allocator registration.",
+      "BA55 calls D4B0 with backing base, fill byte zero, and count 0x10000; the call initializes the newly provisioned backing region to zero."
+    ],
+    "INFERRED":[
+      "The D4B0 call is backing storage initialization after successful allocation.",
+      "The zero fill likely establishes deterministic empty page contents before record/stream use."
+    ],
+    "OPEN":[
+      "Whether all callers use D4B0 only for zero initialization or also for nonzero pattern fills.",
+      "Whether the allocation API already guarantees zeroed pages and D4B0 is defensive/reinitializing."
+    ],
+    "CONTRADICTED":[
+      "The claim that D4B0 commits a virtual-memory mapping or links allocator descriptors.",
+      "The claim that D4B0 is a record metadata helper; its count argument is a raw byte count."
+    ]
+  },
+  "decision":"Model D4B0 as the repository's optimized memset helper; in BA55 it zeroes the full 0x10000 backing region after allocation."
+}

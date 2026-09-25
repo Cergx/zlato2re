@@ -1,0 +1,23 @@
+{
+  "schema": "zlato2re.native-client-selector-dispatch.v2",
+  "binary": "E:\\Games\\zlato22\\Client.dll",
+  "binary_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+  "range": {"start":"0x120ca2bd","end":"0x120ca475"},
+  "observed_slots": {
+    "vtable_plus_0x14": [{"callsite":"0x120ca2c7","selector":"0x01"}],
+    "vtable_plus_0x10": [
+      {"callsite":"0x120ca32f","selector":"0x12","followup_payload":"0"},
+      {"callsite":"0x120ca352","selector":"0x13","followup_payload":"1"},
+      {"callsite":"0x120ca375","selector":"0x14","followup_payload":"2"},
+      {"callsite":"0x120ca398","selector":"0x15","followup_payload":"3"},
+      {"callsite":"0x120ca3bb","selector":"0x16","followup_payload":"4"},
+      {"callsite":"0x120ca3de","selector":"0x17","followup_payload":"5"},
+      {"callsite":"0x120ca401","selector":"0x18","followup_payload":"6"},
+      {"callsite":"0x120ca421","selector":"0x19","followup_payload":"7"},
+      {"callsite":"0x120ca441","selector":"0x1a","followup_payload":"8"},
+      {"callsite":"0x120ca461","selector":"0x11","followup_payload":"9"}
+    ]
+  },
+  "note":"The +0x14 selector call and +0x10 selector calls are separate slots/contracts. Numeric selectors have no menu/gameplay names assigned; ABI/runtime semantics remain OPEN.",
+  "raw_disassembly_reference":"Captured from Client.dll 0x120ca2bd..0x120ca475"
+}

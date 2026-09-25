@@ -1,0 +1,19 @@
+{
+  "entry": "0x0040AC60",
+  "api": "GetAsyncKeyState via IAT 0x00443184",
+  "rules": [
+    "VK_TAB (0x09) + VK_MENU (0x12) \u2192 true",
+    "VK_ESCAPE (0x1B) + VK_CONTROL (0x11) \u2192 true",
+    "VK_ESCAPE (0x1B) + VK_MENU (0x12) \u2192 true",
+    "VK_CONTROL (0x11) + VK_MENU (0x12) + VK_DELETE (0x2E) \u2192 true"
+  ],
+  "return": "boolean EAX; ret 0",
+  "used_by": [
+    "0x40A630",
+    "0x40A5AC",
+    "0x40A5D8",
+    "0x40A604"
+  ],
+  "interpretation": "global keyboard abort/shortcut predicate used as guard before input-object table and indexed lookup operations",
+  "timestamp_utc": "2026-09-13T11:00:33.019039+00:00"
+}

@@ -1,0 +1,32 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded recovery of 0x0043BCB1 descriptor lookup",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:74428-74461",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:72056-72073"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x0043BCB1 receives an address as its first argument and walks the circular registry rooted at 0x00448E30, accepting a node when the address is greater than node+0x10 and below node+0x14; otherwise it follows the node link at offset 0.",
+      "The address must be 0x10-aligned (testb $0xf); the helper extracts the page base with &0xf000 and requires the resulting page offset to be at least 0x100, otherwise it returns zero.",
+      "For an accepted address, the helper writes the aligned page base and a second derived value through its output arguments, then returns a pointer inside the page's descriptor/record area computed from the aligned address and the adjusted page offset.",
+      "The mode-2 loop captures the BCB1 return in EBX at 0x0043A24E; its fallback subpaths pass EBX as the third argument to BD08 at 0x0043A2AB and 0x0043A2ED, where the writer consumes and clears the byte at EBX.",
+      "A zero return from 0x0043BCB1 routes the caller to fallback descriptor creation through 0x0043BD4D."
+    ],
+    "INFERRED":[
+      "The returned pointer is a per-subpage usage/accounting object within the selected allocator node.",
+      "The minimum page offset 0x100 likely reserves the first 0x100 bytes for page-level metadata.",
+      "The returned object's first byte is the pending usage delta consumed by 0x0043BD08."
+    ],
+    "OPEN":[
+      "Exact meaning of the two output values written by 0x0043BCB1.",
+      "Exact byte writers for the returned per-subpage object.",
+      "Whether the adjusted offset maps to 16-byte or another subpage quantum."
+    ],
+    "CONTRADICTED":[
+      "The assumption that 0x0043BCB1 returns a raw page pointer.",
+      "The assumption that every address is accepted; alignment and page-offset guards return zero."
+    ]
+  },
+  "decision":"Treat 0x0043BCB1 as an address-to-per-subpage accounting-object lookup; keep object layout and delta production provisional until its writers are decoded."
+}

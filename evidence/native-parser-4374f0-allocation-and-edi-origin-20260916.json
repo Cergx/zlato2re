@@ -1,0 +1,32 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded analysis of preceding 0x004374F0 wrapper and EDI origin chain",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67790-67857",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:75816-75939",
+    "evidence/native-parser-4430c8-free-environment-contract-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x004374F0 is a two-argument wrapper: it pushes global 0x0046C454 and forwards its caller argument, then calls 0x00437502 and returns that callee's EAX unchanged.",
+      "0x00437502 selects allocation behavior from global mode 0x0047DD08: mode 3 enters the 0x43B2AA path; mode 2 aligns the requested size to 16 bytes and uses the 0x43BD4D path; other modes fall through to the default 0x43BD4D/HeapAlloc-style path shown at 0x437591-0x4375A1.",
+      "At 0x43CB94, the value returned by the indirect conversion call is stored in EBP; 0x43CB9C passes EBP to 0x004374F0, so the wrapper's requested allocation size is the conversion return value on this path.",
+      "On the successful path, 0x004374F0's returned allocation pointer is stored in ESI at 0x43CBA5 and then used as destination in 0x0043CC17's call to 0x00438750.",
+      "The disassembly has one direct 0x004430C8 call at 0x43CC20, mapped separately to FreeEnvironmentStringsA; the value passed is EDI, and the call return is ignored."
+    ],
+    "INFERRED":[
+      "The preceding conversion return is a byte-size result used to allocate the destination buffer before bulk copy.",
+      "0x004374F0 is an allocator facade whose exact backend depends on global allocator mode and 0x0046C454 context."
+    ],
+    "OPEN":[
+      "The exact origin and lifetime of EDI at 0x43CC17/0x43CC20: the local chain loads an API target into EDI at 0x43CB7F before the conversion call, so this slice does not safely identify EDI as the environment block after that call.",
+      "Whether the conversion call or surrounding omitted control flow changes/restores EDI before 0x43CC17; this requires runtime or ABI-specific confirmation.",
+      "Exact allocator backend contracts for 0x43B2AA and 0x43BD4D."
+    ],
+    "CONTRADICTED":[
+      "The earlier inference that EDI is proven to remain an ANSI environment-string block through 0x43CC20.",
+      "The earlier inference that 0x4430C8 is a commit/register operation for the copied buffer."
+    ]
+  },
+  "decision":"The new evidence proves 0x004374F0 is an allocator wrapper and EBP is the conversion-derived allocation-size input. Keep EDI origin explicitly open: its visible assignment from IAT 0x443134 before the conversion call prevents a static claim that it remains the environment block passed to FreeEnvironmentStringsA."
+}

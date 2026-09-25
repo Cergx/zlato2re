@@ -1,0 +1,20 @@
+{
+  "date":"2026-09-15",
+  "binary":"E:/Games/zlato22/Client.dll",
+  "object_initializer":"0x1203F7E7",
+  "proven_fields":{
+    "object+0x8C":"selected/active child object pointer; populated by registry enumeration",
+    "object+0x98":"lookup-active flag; set to 0/1 by GUI state transitions",
+    "object+0x9C":"lookup/resource key; passed to 0x1203FBD4",
+    "object+0xA0":"secondary lookup/resource state",
+    "object+0xC4":"two-word holder/container at this parent layout; 0x120035B0 returns [C4] and exposes [C4+4], while 0x120035C8 releases both words"
+  },
+  "lookup_flow":[
+    "0x1203F8B8 pushes parent+0x9C",
+    "0x1203FBD4 resolves a child/resource object",
+    "0x120418FF and 0x12041735 assign returned resource values into parent state",
+    "child type checks use 0x12047C74 and 0x12047C6C before event construction"
+  ],
+  "parser_relation":"OBJECT_ID token writes parser_frame+0x40. This is not proven equal to parent+0x9C or parent+0xC4; parent+0xC4 is a holder/container. Separately, 0x120A2390 consumes a resolved object's +0xC4 as a key/action input, but that resolved object is not proven identical to the parent layout.",
+  "conclusion":"The proven lookup key at the GUI integration boundary is parent+0x9C. Child-field comparisons occur inside the generic registry helper. The resolved child+0xC4 has a proven consumer-key role through 0x120A2390, while parent+0xC4 remains container storage."
+}

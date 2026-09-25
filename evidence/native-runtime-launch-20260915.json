@@ -1,0 +1,11 @@
+{
+  "date":"2026-09-15",
+  "executable":"E:/Games/zlato22/GoldenLand.exe",
+  "launch_method":"direct process launch",
+  "pid":37840,
+  "window":"GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+  "window_rect":[0,0,3440,1358],
+  "observed":"Process remained alive for about 75 seconds, but the captured surface showed desktop/black output and no initialized game UI.",
+  "interpretation":"Direct launch is not a usable native runtime path on this workstation; the installed DxWnd profile is required for proper initialization.",
+  "next_runtime_step":"Launch through the configured DxWnd profile, then capture the game window and instrument menu events."
+}

@@ -1,0 +1,18 @@
+{
+  "date": "2026-09-14",
+  "subject": "Font producer key correlation boundary",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "caller": {
+    "routine": "0x1203111B",
+    "call": "pushes local object at EBP-0xD74 and calls 0x1202FFD0 with ECX=EBP-0x14",
+    "object_origin": "The object at EBP-0xD74 is copied from a parsed/local structure built at EBP-0x43C; it is not a direct embedded debug_info pointer at the callsite."
+  },
+  "producer": {
+    "routine": "0x1202FFD0",
+    "key_source": "The routine uses input_object+0x04 as the key passed to 0x1201A548 and later 0x12004384.",
+    "font_payload": "The routine creates a font object, stores the CreateFontA handle at payload+0x00, then inserts the payload through 0x12004384.",
+    "font_resource": "The same routine calls AddFontResourceA before CreateFontA."
+  },
+  "conclusion": "CreateFontA -> payload -> registry node+0x04 is proven. The current static slice does not prove that this producer invocation's input_object+0x04 equals the debug_info literal at 0x12125560; that identity remains a runtime/parsed-data correlation target, not an established fact.",
+  "status": "negative correlation result recorded; no unsupported debug_info=font claim"
+}

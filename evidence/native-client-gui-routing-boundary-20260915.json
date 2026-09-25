@@ -1,0 +1,13 @@
+{
+  "date":"2026-09-15",
+  "binary":"E:/Games/zlato22/Client.dll",
+  "investigated":"0x120C4DFC and caller path 0x1205625C",
+  "facts":[
+    "0x120C4DFC is a bounds-checked bitset/resource-state query: it reads object+0x434, validates against object+0x3F0, tests a bit in object+0x3EC, then computes a second indexed entry from object+0x3E8 and tests another bitset at object+0x3DC.",
+    "Its return value is boolean availability/state; it does not decode GUI coordinates, OBJECT_ID, or button callbacks.",
+    "The call at 0x120562A9 uses this boolean as a generic state gate before processing event code 0x27; it is not the GUI click consumer.",
+    "0x1203E50C updates a GUI/resource object: stores an input flag at object+0x24, chooses render surface manager+0x442C or +0x4434, enumerates child lists, and compares child metadata fields +0x98/+0x9C and +0xC0. No game-menu OBJECT_ID dispatch table is exposed in this bounded path.",
+    "0x12047C6C returns GUI child field +0x9C; this is used as a type/state classifier against literal 0x32, not a proven game-menu button ID."
+  ],
+  "pivot":"Do not extend the 0x120C4DFC caller chain as if it were GUI event decoding. The next decisive evidence requires runtime capture at the actual GUI event consumer/producer, or a separate static search for button callback/event-table fields."
+}

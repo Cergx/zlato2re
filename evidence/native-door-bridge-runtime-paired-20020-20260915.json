@@ -1,0 +1,12 @@
+{
+  "schema":"zlato2.native-door-bridge-runtime-paired.v1",
+  "run":{"pid":20020,"mode":"attach-only, existing process, no launcher","scene":"loaded gameplay/dialogue","targets":["0x140312C0","0x120C6130"]},
+  "arm_status":{"0x140312C0":{"original":"55","armed":"cc","verified":true},"0x120C6130":{"original":"55","armed":"cc","verified":true}},
+  "event_counts":{"3":1,"6":81,"2":12,"1":1,"4":3},
+  "exception_counts":{"0x80000003":1},
+  "exception_addresses":{"unmatched":1},
+  "hits":[],
+  "server_client_matches":[],
+  "post_input_frame":"evidence/native-runtime-paired-after-dialogue-20260915.png",
+  "conclusion":"Neither paired target executed during this existing gameplay/dialogue interval. This is scoped to the current scene and does not test a level transition. No Server↔Client correlation is asserted."
+}

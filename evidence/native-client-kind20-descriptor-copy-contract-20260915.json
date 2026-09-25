@@ -1,0 +1,18 @@
+{
+  "date": "20260915",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "routine": "0x120C20CC",
+  "facts": [
+    "0x120C20CC receives destination object in ECX and source descriptor at stack arg +0x08; it returns ret 0x4.",
+    "It copies source descriptor offsets +0x00..+0x38, inclusive, as 15 DWORDs into destination object offsets +0x04..+0x3C.",
+    "It then copies the same 15 DWORDs into destination object offsets +0x148..+0x180.",
+    "The EF_DOOR initializer 0x12038D94 calls 0x120C20CC before resolving descriptor+0x2C/+0x30 strings and descriptor+0x08 resource data.",
+    "Therefore the descriptor fields used later as descriptor+0x08, +0x2C, and +0x30 are preserved twice in the EF_DOOR object: first at object+0x0C, +0x30, +0x34 and again at object+0x150, +0x174, +0x178 respectively.",
+    "This routine is a structural copier; it does not itself assign semantic BLK_DOOR names or set embedded object+0x3BC."
+  ],
+  "open": [
+    "Map descriptor source fields to serialized level/door records by tracing the caller that supplies descriptor to registration 0x120C6130.",
+    "Correlate descriptor+0x2C/+0x30 strings with actual BLK_DOOR or resource names."
+  ],
+  "runtime_status": "Static only; no runtime linkage claimed."
+}

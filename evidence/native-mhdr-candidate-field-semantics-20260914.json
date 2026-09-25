@@ -1,0 +1,11 @@
+{
+  "date": "2026-09-14",
+  "binary": "runtime/original-game/GoldenLand.exe",
+  "facts": {
+    "native_chunk_layout": "BLK_MHDR allocation stores one row pointer per MHDR width entry; each row contains height elements of 0x28 bytes. Each chunk has four uint32 values at +0x00/+0x04/+0x08/+0x0C, four sign-extended mask-index values at +0x10/+0x14/+0x18/+0x1C, and zeroed +0x20/+0x24.",
+    "client_consumer_match": "Client+0x8344 aliases the native object+0x330 MHDR table. Client 0x1202F17C computes [base][x] + 40*y and reads +0x10 + slot*4, selecting exactly one of the four native signed mask-index fields in a 0x28-byte chunk.",
+    "index_domain": "Across all 175 level files, every nonnegative serialized MHDR mask index is below that level's BLK_MDSC count: 1,059,292 nonnegative references, zero local violations. Raw 0xFFFF is sign-extended to native -1 and is the no-reference case.",
+    "field_boundary": "The four MHDR candidate fields are therefore proven signed MDSC-index candidates/references. This does not assign which candidate slot is chosen by a particular rendering mode, nor does it name the MDSC record fields or establish coordinate units."
+  },
+  "conclusion": "Native layout, Client alias/stride/access pattern, and complete corpus bounds establish the semantic class of MHDR +0x10/+0x14/+0x18/+0x1C as four signed MDSC-index references per MHDR chunk. Remaining uncertainty is selection policy and downstream MDSC semantics, not pointer provenance or chunk layout."
+}

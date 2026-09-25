@@ -1,0 +1,33 @@
+{
+  "date":"2026-09-16",
+  "step":"allocator selector accepted modes and fallback return arithmetic",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73214-73247",
+    "evidence/native-parser-allocator-fallback-43ad3c-20260916.json",
+    "evidence/native-parser-allocator-fallback-pe-linker-version-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "After decimal parsing at 0x43AE84, values 2, 3, and 1 each branch directly to the common return at 0x43AEAE.",
+      "Any other parsed value reaches fallback call 0x43AD3C at 0x43AE9B.",
+      "Fallback compares the returned byte with 6 at 0x43AEA4; sbb eax,eax at 0x43AEA9 yields -1 when the byte is below 6 and 0 otherwise, then add eax,3 at 0x43AEAB returns mode 2 or mode 3 respectively.",
+      "Thus fallback mode is exactly 2 for returned byte <6 and exactly 3 for returned byte >=6; this is arithmetic on the carry flag, not an unsigned value returned directly by 0x43AD3C.",
+      "The selector returns the chosen mode in EAX, and successful HeapCreate initialization stores that return at global 0x0047DD08 through 0x0043AED1-0x0043AED9.",
+      "The inventoried GoldenLand PE's observed MZ/nonzero-e_lfanew path reaches byte +0x1A, whose inventory value is MajorLinkerVersion=6, so this conditional fallback path reaches the >=6 branch and yields mode 3."
+    ],
+    "INFERRED":[
+      "Mode 1/2/3 are deliberate accepted allocator selector values, while malformed, absent, or unsupported values use executable-header fallback.",
+      "For a readable module with MZ and nonzero e_lfanew pointing to the expected PE layout, a lower linker-major byte yields fallback mode 2."
+    ],
+    "OPEN":[
+      "Runtime environment value and whether it supplies accepted mode 1, 2, or 3 before fallback.",
+      "Behavior when GetModuleHandleA returns NULL or when e_lfanew does not point to a readable/expected layout.",
+      "Semantic purpose of the second byte copied by 0x43AD3C."
+    ],
+    "CONTRADICTED":[
+      "The description of fallback as returning an arbitrary raw linker byte rather than normalized mode 2 or mode 3.",
+      "The claim that parsed mode 0 or any value outside 1/2/3 is accepted."
+    ]
+  },
+  "decision":"The selector's complete static return contract is recovered: accepted parsed modes pass through unchanged; all other values normalize through 0x43AD3C to mode 2 or 3 using cmp/sbb/add. The PE interpretation is conditional on the helper's observed dereference path; the chosen result is later published to 0x0047DD08."
+}

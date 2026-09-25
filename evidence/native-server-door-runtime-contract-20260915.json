@@ -1,0 +1,13 @@
+{
+  "date": "20260915",
+  "binary": "E:/Games/zlato22/Server.dll",
+  "facts": [
+    "Server section dispatcher 0x140312C0 parses the section key into a local buffer at EBP-0x528 and dispatches BLK_DOOR by calling 0x140315F4 with ECX=0x14088E30 service/context, first stack argument [EBP+8]=pointer to the parsed section token buffer, and second stack argument [EBP+0xC]=0x20.",
+    "Handler 0x140315F4 stores ECX at local EBP-0x30, reads [EBP+8] as the incoming section/token stream, and calls factory 0x1405C83C with its type argument [EBP+0xC].",
+    "Factory 0x1405C83C returns a type-0x20 record object. Handler stores the returned object in context+0x2564 indexed by the parser result, then invokes the object's vtable slot +0x18 with the parsed stream/context arguments.",
+    "The method call at 0x14031695 pushes ESI then EBX before vtable slot +0x18: the callee receives the section record stream/context pair, while ECX is the newly allocated type-0x20 object. This is the concrete Server-side door publication edge.",
+    "The runtime probe now instruments 0x140315F4, 0x1405C83C, and 0x140245EB together with Client 0x120C6130; no runtime hit is claimed from the prior menu-state run because no level transition occurred."
+  ],
+  "verification": "llvm-objdump disassembly 0x140312C0..0x14031820; probe source inspection",
+  "status": "static call contract verified; runtime edge pending"
+}

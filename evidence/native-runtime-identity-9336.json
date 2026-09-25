@@ -1,0 +1,14 @@
+{
+  "schema": "zlato2.native-runtime-identity.v1",
+  "pid": 9336,
+  "hwnd": "0x8066E",
+  "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+  "launcher": "runtime/launcher/start-dxwnd.cmd",
+  "status": "existing-authoritative-runtime; relaunch command invoked but no second GoldenLand window observed",
+  "avoid_mixing": [
+    "PID 13648",
+    "PID 10468",
+    "PID 20468",
+    "PID 40976"
+  ]
+}

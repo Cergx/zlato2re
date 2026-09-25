@@ -1,0 +1,15 @@
+{
+  "status": "SUPERSEDED",
+  "superseded_by": "evidence/native-ui-event-handoff-410a5c-correction-20260916.json",
+  "reason": "The prior container/getter interpretation was disproven by the static Client API object identity at [0x0046D858].",
+  "candidate": "0x00410D05/0x00410D1B",
+  "receiver_load": "mov ecx,[0x0046D858]; mov edx,[ecx]",
+  "slots": {
+    "0x48": "called at 0x410D05; argument push [ESP+?]",
+    "0x44": "called at 0x410D1B; argument push ESI"
+  },
+  "downstream": "returns feed 0x00410A5C, which packages a record and calls global receiver +0x4C",
+  "corrected_identity": "[0x0046D858] is the exported Client object with vptr 0x121332A0; calls resolve to Client slots, not input-container slots",
+  "discarded_classification": "input-container state query through 0x40C2A0",
+  "timestamp_utc": "2026-09-13T11:08:54.272774+00:00"
+}

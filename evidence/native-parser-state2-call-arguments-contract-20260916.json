@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded argument recovery at 0x00417262",
+  "provenance":["evidence/native-parser-state2-call-arguments-417262-20260916.txt","evidence/native-parser-state2-producer-416eb0-20260916.txt","evidence/native-parser-entry-load-contract-20260916.json"],
+  "classification":{
+    "PROVEN":["At 0x00417262, ECX is LEA(entry+0x2614), where entry is the object in local [EBP-0x1C]. Thus 0x0041351C initializes the current entry's +0x2614 subobject.","The five stack pushes immediately before the call are, in push order: [EBP-0x20], [EBP-0x370], [EBP-0x374], [EBP-0x378], and literal 1.","Given 0x0041351C ret 0x14 and standard right-to-left stack argument order, the callee receives arg1=1, arg2=[EBP-0x378], arg3=[EBP-0x374], arg4=[EBP-0x370], arg5=[EBP-0x20].","The call is immediately followed by entry+0x100=2 at 0x0041726A.","The locals [EBP-0x378], [EBP-0x374], [EBP-0x370] are populated from source fields +0x110/+0x114/+0x118 in the preceding routine path, while [EBP-0x20] is loaded immediately before the pushes from the containing routine's local state."],
+    "INFERRED":["The +0x2614 subobject is the per-entry resource/stream state initialized before activation.","arg1=1 is likely an initialization/enable mode; the three adjacent source fields are likely dimensions or metadata, but exact types are unproven."],
+    "OPEN":["Exact semantic type of [EBP-0x20] and whether it is a parsed scalar, pointer, or mode value.","Exact source path and types of locals -0x378/-0x370 beyond their copied origin fields.","Whether +0x2614 is per-entry or shared through an embedded object."],
+    "CONTRADICTED":["The hypothesis that 0x0041351C initializes the whole entry object directly; ECX proves it targets entry+0x2614 subobject."]
+  },
+  "decision":"Promote the callsite-level ABI: entry+0x2614 receives (1, field+0x110, field+0x114, field+0x118, local_-0x20) before state=2.",
+  "next_preferred_step":"Trace the origin of local [EBP-0x20] only, because it is the remaining opaque argument in the state-2 preparation call."
+}

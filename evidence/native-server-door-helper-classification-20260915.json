@@ -1,0 +1,15 @@
+{
+  "schema": "zlato2.native-server-door-helper.v2",
+  "routine": "0x14005E78",
+  "facts": [
+    "ECX is a Server-side registry/context object; stack args are a string pointer at entry+0x20 and an associated value at entry+0x24.",
+    "The routine hashes/locates the input string through 0x14005834 and scans a linked registry chain using string equality.",
+    "On an existing match it updates the matched entry value and returns the existing registry node.",
+    "On a miss it allocates a 0x0C-byte registry node through 0x140057CC, stores the associated value at node+0x04, creates/copies the string, links the node into the indexed registry table, and returns it.",
+    "The helper has no direct Client.dll address, no direct EF_DOOR factory call, and no 0x108-byte door-record copy."
+  ],
+  "classification": "host-mediated indirect candidate; direct Server.dll to Client.dll EF_DOOR edge absent/unproven",
+  "host_boundary": "Server registry/context root 0x14088E30 and Client service root 0x12110F3C are host/API-side correlation candidates; shared-root identity and door payload pointer/byte equality remain unproven.",
+  "caller_context": "Server door method 0x14024584 calls it only when record+0x14 bit 0x02 is set, with record+0x4C as the name and the record as associated value.",
+  "verification": "llvm-objdump -d --start-address=0x14005e78 --stop-address=0x14005f83 E:/Games/zlato22/Server.dll"
+}

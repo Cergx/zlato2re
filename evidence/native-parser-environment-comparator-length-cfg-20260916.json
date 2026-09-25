@@ -1,0 +1,40 @@
+{
+  "date":"2026-09-16",
+  "status":"corrected",
+  "date_correction":"2026-09-16",
+  "step":"bounded reconstruction of mode-1 normalized-length control flow",
+  "provenance":["evidence/native-parser-dispatcher-full-disassembly-20260916.txt:80233-80331","evidence/native-parser-environment-comparator-return-abi-20260916.json"],
+  "classification":{
+    "PROVEN":[
+      "EBX is zero at 0x43FA28. Nonzero supplied lengths are replaced by bounded lengths from 0x43FC7F at 0x43FA7C-0x43FA9E.",
+      "Mode 2 branches directly to CompareStringA at 0x43FAAB. Mode 1 is the non-mode-2 path after the 0x43FAC6 mode check.",
+      "For mode 1 with both normalized lengths nonzero, 0x43FADF-0x43FAE2 branches directly to 0x43FB80; CPINFO scanning is bypassed.",
+      "For mode 1 with first length nonzero and second length zero, the short-length comparison separates first length greater than 1 (backend return 3) from the one-byte case, which enters the first-input CPINFO scan.",
+      "For mode 1 with first length zero and second length greater than 1, 0x43FAF5-0x43FAFA returns backend 1 before the second-input scan; only second length equal to 1 reaches the second-input CPINFO scan, whose terminal result is backend 1.",
+      "For both normalized lengths zero, 0x43FAE8-0x43FAF0 returns backend 2.",
+      "The first-input scan no-match exit is backend 3 at 0x43FB46; the second-input one-byte scan exits with backend 1 through 0x43FAFA."
+    ],
+    "INFERRED":[
+      "The short/empty branches likely encode bounded string ordering and special lead-byte handling, but their business purpose is not required by this CFG table."
+    ],
+    "OPEN":[
+      "Why a one-byte empty-vs-input case can return equality only when the byte matches a lead-byte range.",
+      "Whether non-environment callers rely on these specialized length semantics."
+    ],
+    "CONTRADICTED":[
+      "CPINFO scanning gates ordinary both-nonzero mode-1 conversion.",
+      "No-lead scan exits are raw string comparison results.",
+      "The short/empty return-code classes are unknown.",
+      "The second-length greater-than-one branch reaches the second-input scan."
+    ]
+  },
+  "table":[
+    {"first_length":0,"second_length":0,"backend_return":2},
+    {"first_length":0,"second_length":1,"path":"second-input CPINFO scan","backend_return":1},
+    {"first_length":0,"second_length":">1","path":"direct short-length exit","backend_return":1},
+    {"first_length":1,"second_length":0,"path":"first-input CPINFO scan","backend_return_if_no_lead":3,"backend_return_if_lead":2},
+    {"first_length":">1","second_length":0,"path":"direct short-length exit","backend_return":3},
+    {"first_length":">0","second_length":">0","path":"MultiByteToWideChar then CompareStringW","flags":1}
+  ],
+  "decision":"Exact length CFG is resolved with the second-length split: both nonzero lengths use conversion/CompareStringW; first/second empty-short combinations have fixed return paths, and only the one-byte boundary reaches the corresponding CPINFO scan."
+}

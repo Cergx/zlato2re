@@ -1,0 +1,29 @@
+{
+  "artifact":"native-goldenland-entry-548-field-branches",
+  "date":"2026-09-16",
+  "source":"evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+  "source_sha256":"79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+  "validator":"evidence/native-goldenland-entry-548-field-branches-20260916-validator.py",
+  "validator_sha256":"426b84af870124a1ce2dfd5ef8596031daaa204f449a443cbd70f2ecbd9612c8",
+  "scope":"0x0042B018 parser branch chain, destination field stores, and PE literal decoding",
+  "binary":"E:/Games/zlato2/GoldenLand.exe",
+  "binary_sha256":"7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+  "PROVEN":[
+    "The parser initializes object-relative +0x590 to zero before reading the temporary parser/context object.",
+    "The PE literal contents are: 0x004854AC='suffer:', 0x004854A4='die:', 0x0048549C='tb_fun:', 0x00485494='rt_fun:', 0x0048548C='attack_', and 0x00485484='moved:'; each is NUL-terminated and these parser literals are independent of the 0x004450C8 punctuation table used by the 0x00403DB8 mode path.",
+    "The 0x00485494 non-match path invokes 0x00436280 with the current buffer, literal 0x0048548C and length 7; successful parsing then compares against 0x00485484 and may call 0x0042AF38, which appends an indexed result at +0x588 and increments +0x590.",
+    "The ordinary field stores materialize a value through 0x00412190 and write EAX to +0x54C at 0x0042B203, +0x550 at 0x0042B236, +0x558 at 0x0042B266 and +0x554 at 0x0042B296.",
+    "All parser branches re-check context-relative +0x118 and loop back to read the next item when it is zero; the parser returns after +0x118 becomes nonzero."
+  ],
+  "INFERRED":[
+    "The four destination fields form a literal-selected family of parsed values; exact semantic names remain unknown.",
+    "The +0x588/+0x590 pair is a variable-length indexed result list used by the special 0x0048548C selector path."
+  ],
+  "OPEN":[
+    "Exact grammar semantics of the literal keys and the values produced for each key.",
+    "Exact value semantics of 0x00412190 and 0x0042AF38.",
+    "Whether +0x54C/+0x550/+0x554/+0x558 correspond to fixed command slots or resource categories."
+  ],
+  "CONTRADICTED":[],
+  "result":"entry_548_parser_literal_to_field_branch_contract_resolved_semantics_open"
+}

@@ -1,0 +1,10 @@
+2230:   402634: 83 c5 01                     	addl	$0x1, %ebp
+17017:   40df19: 8a 93 34 26 00 00            	movb	0x2634(%ebx), %dl
+22333:   412634: 8d b5 d0 fe ff ff            	leal	-0x130(%ebp), %esi
+27981:   4170dc: 3b 86 34 26 00 00            	cmpl	0x2634(%esi), %eax
+29181:   418080: 3b 99 34 26 00 00            	cmpl	0x2634(%ecx), %ebx
+46466:   426344: 8b 45 0c                     	movl	0xc(%ebp), %eax
+46467:   426347: 8b 5d fc                     	movl	-0x4(%ebp), %ebx
+46468:   42634a: 8d 0c 80                     	leal	(%eax,%eax,4), %ecx
+46469:   42634d: 8b 45 08                     	movl	0x8(%ebp), %eax
+61484:   432634: d3 e3                        	shll	%cl, %ebx

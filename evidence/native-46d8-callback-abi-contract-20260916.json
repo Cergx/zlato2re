@@ -1,0 +1,37 @@
+{
+  "artifact": "native-46d8-callback-abi-contract",
+  "date": "2026-09-16",
+  "source": "evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+  "source_sha256": "79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+  "validator": "evidence/native-46d8-callback-abi-contract-20260916-validator.py",
+  "validator_sha256": "f0dc7ce8ba35af90b505e7696f29316417b60d0abc041b80cb0ce0a3b6a743e2",
+  "callbacks": {
+    "0x0046D84C": {
+      "callsite": "0x0040FC78",
+      "argument_source": "caller argument at 0x10(%esp), loaded to eax then pushed",
+      "caller_cleanup": "0x0040FC2C adds 0x8 before ret 0x4; the 0x8 covers its local 0x8 and callback argument",
+      "signature": "void __cdecl callback(uint32_t timer_argument)"
+    },
+    "0x0046D82C": {
+      "callsite": "0x00418532",
+      "argument_source": "caller argument at 0x18(%esp), loaded to eax then pushed",
+      "caller_cleanup": "0x004184AC adds 0x10 before ret 0x4; the 0x10 covers its local 0x10 and callback argument",
+      "signature": "void __cdecl callback(uint32_t event_argument)"
+    }
+  },
+  "PROVEN": [
+    "Both callback callsites push exactly one 32-bit stack argument.",
+    "Both enclosing functions use ret 0x4 for their own incoming argument and include the callback argument in their preceding stack restoration, proving caller cleanup and cdecl-compatible one-argument ABI.",
+    "0x0046D84C receives the same timer argument passed into 0x0040FC2C.",
+    "0x0046D82C receives the same argument passed into 0x004184AC; its semantic type remains unresolved beyond one 32-bit value."
+  ],
+  "INFERRED": [
+    "The callback target type can be represented as a one-argument __cdecl function returning void; return value is not consumed by either callsite."
+  ],
+  "OPEN": [
+    "Concrete callback target addresses and registration writer remain unresolved.",
+    "The semantic domain of the 0x0046D82C argument remains open."
+  ],
+  "CONTRADICTED": [],
+  "result": "46d8_callbacks_one_arg_cdecl_contract_resolved"
+}

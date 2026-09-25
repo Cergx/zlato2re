@@ -1,0 +1,33 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded AF81 operation-direction boundary recovery",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:67726-67770",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73485-73560",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73591-73656",
+    "evidence/native-parser-allocator-mode3-region-transform-43af81-20260916.json"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x00437456 has the only discovered direct callsite of 0x0043AF81 in the scanned disassembly.",
+      "The caller pushes AF81 arguments, then pops both stack arguments and jumps to its own common epilogue; it does not test or use AF81's EAX return value.",
+      "Within AF81, the no-matching-record path reaches 0x0043B5B3, tests its result, and on success calls 0x0043B664 with the resulting record before storing that record as the active 0x0047DCF0 state pointer.",
+      "If 0x0043B5B3 returns zero, AF81 reaches the zero-return path at 0x0043B398-0x0043B39A; the caller still discards the return value.",
+      "After the selected-record transformation, AF81 returns through 0x0043B2A5-0x0043B2A9; the shown caller provides no observable distinction between success and failure."
+    ],
+    "INFERRED":[
+      "AF81 participates in region acquisition/growth when existing records cannot satisfy the request, because it invokes the known mode-3 growth helper 0x0043B5B3.",
+      "0x0043B664 likely finalizes or initializes the newly obtained record before it becomes active state, but its exact operation remains unresolved."
+    ],
+    "OPEN":[
+      "Whether the normal AF81 path is allocation, freeing, or relinking when an existing record matches.",
+      "Exact semantics and return contract of 0x0043B5B3 and 0x0043B664.",
+      "Whether AF81's discarded EAX is consumed by any ABI side effect not visible in this caller."
+    ],
+    "CONTRADICTED":[
+      "The claim that AF81's return value is used by its direct caller as an allocation/status result.",
+      "The claim that AF81 never enters mode-3 growth from the no-matching-record branch."
+    ]
+  },
+  "decision":"Static caller analysis yields a reproducible negative result for operation direction: the sole direct caller discards AF81's return, so AF81 cannot be classified as allocation/free solely from its caller-visible contract. The body does prove a growth/acquisition branch through 0x0043B5B3 and 0x0043B664 when existing records do not match."
+}

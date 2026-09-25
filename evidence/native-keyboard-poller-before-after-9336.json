@@ -1,0 +1,18 @@
+{
+  "identity": {
+    "pid": 9336,
+    "hwnd": "0x0807CE"
+  },
+  "range": "0x0040A67C..0x0040A6A5",
+  "runtime": {
+    "pre_breakpoint": "0x0040A693",
+    "post_breakpoint": "0x0040A6A5",
+    "this": "0x03C3A8F8",
+    "buffer": "0x03C3AA00",
+    "cbData": "0x100"
+  },
+  "buffer_before_sample_0x00_0x1f": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 00 00 00",
+  "buffer_after_sample_0x00_0x1f": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 00 00 00",
+  "static_call": "push buffer; push 0x100; push keyboard device [this+0xF90]; call vtable+0x24",
+  "interpretation": "keyboard poller executes and copies the 0x100-byte state buffer into previous-state area before polling; the captured 0x00..0x1F sample has DIK_RETURN (0x80 at byte offset 0x1C) already held both before and after; this is not an idle zero baseline; edge-table mapping remains OPEN"
+}

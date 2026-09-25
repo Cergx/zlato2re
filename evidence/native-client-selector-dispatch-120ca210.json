@@ -1,0 +1,8 @@
+{
+  "entry": "0x120CA210",
+  "selector_helper": "0x1201AED8 = mov eax,[ecx]; ret (returns selector/object vtable pointer)",
+  "state_args_writer": "0x120C7358 stores four args into context offsets +0x424/+0x428/+0x42C/+0x430; ret 0x10",
+  "load_gate": "0x120232D4 starts with context+0x4424 nonzero check then clears 0xEC-byte local state block before further state validation",
+  "correction": "0x120CA210 initial call is not a generic selector value conversion; 0x1201AED8 returns the object vtable pointer from the supplied object",
+  "timestamp_utc": "2026-09-13T11:07:40.261847+00:00"
+}

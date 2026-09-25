@@ -1,0 +1,11 @@
+{
+  "schema": "zlato2re.native-hero-archetypes.v1",
+  "source": "build/native-stage/scripts/hero.scr",
+  "archetypes": {
+    "Default": {"attributes": {"strength":5,"constitution":5,"dexterity":5,"perception":5,"intelligence":5,"wisdom":5,"luck":5},"skill_points":10,"person_points":300},
+    "Fighter": {"attributes": {"strength":14,"constitution":12,"dexterity":11,"perception":10,"intelligence":7,"wisdom":7,"luck":9},"skills":{"SKILL_ATHLETIC":2,"SKILL_WPN_SWORD":1,"SKILL_CRITICAL_HIT":2,"SKILL_TACTIC":2}},
+    "Mage": {"attributes": {"strength":6,"constitution":7,"dexterity":9,"perception":10,"intelligence":13,"wisdom":15,"luck":9},"skills":{"SKILL_GODSMAG":1,"SKILL_ELEMMAG":1,"SKILL_LGHTMAG":1,"SKILL_DARKMAG":1,"SKILL_SHADMAG":1,"SKILL_NATRMAG":1,"SKILL_WPN_STAFF":1,"SKILL_MAGICUSE":1,"SKILL_IDENTIFY":1,"SKILL_ALCHEMY":1}},
+    "Thief": {"attributes": {"strength":8,"constitution":7,"dexterity":15,"perception":13,"intelligence":8,"wisdom":7,"luck":11},"skills":{"SKILL_WPN_DIST":1,"SKILL_SCOUT":2,"SKILL_HACK":2,"SKILL_HEALING":2}}
+  },
+  "runtime_status": "static contract; dynamic UI blocked by Windows LockApp"
+}

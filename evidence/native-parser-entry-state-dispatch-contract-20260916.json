@@ -1,0 +1,29 @@
+{
+  "date": "2026-09-16",
+  "step": "entry state gate and dispatcher argument contract",
+  "provenance": [
+    "evidence/native-parser-entry-state-transition-417f60-20260916.txt:104-126",
+    "evidence/native-parser-dispatcher-caller-contract-20260916.json"
+  ],
+  "classification": {
+    "PROVEN": [
+      "At 0x004180DD-0x00418106, the routine compares parser field +0x2630 with current entry field +0x118, conditionally updates +0x2630, loads current_entry from [EDI+0x91AC], adds parser offset +0x2614, and calls helper 0x00413A04.",
+      "If helper 0x00413A04 returns zero, control branches to 0x0041814A and does not reach the shown dispatcher call.",
+      "After a nonzero helper result, the routine reads current_entry->state at +0x100 and skips dispatch only when state==1; the visible conditional is cmp $1; je 0x00418140.",
+      "For every nonzero helper result with state!=1, the routine copies parser field +0x04 into current_entry+0x2428, pushes current_entry from [EDI+0x91AC], sets ECX=EDI, and calls dispatcher 0x00415E88.",
+      "The caller therefore passes ECX=parser object and an explicit current-entry pointer, matching the dispatcher caller contract."
+    ],
+    "INFERRED": [
+      "The helper 0x00413A04 likely performs the provider/entry eligibility check that determines whether the state gate is reached.",
+      "State values 0, 2, and 3 are all syntactically dispatch-eligible at the visible state comparison; their semantic eligibility may be constrained by the helper."
+    ],
+    "OPEN": [
+      "Exact semantics of helper 0x00413A04 and whether it excludes state 0 before the visible state gate.",
+      "Whether state 3 is post-dispatch or independently eligible."
+    ],
+    "CONTRADICTED": [
+      "The claim that the visible caller gate dispatches only states 2 and 3; the shown comparison excludes only state 1, while state 0 is not rejected at this point."
+    ]
+  },
+  "decision": "Promote the directly visible gate as state!=1 after helper success, and downgrade state-2/3-only wording to an inference pending helper 0x00413A04 recovery."
+}

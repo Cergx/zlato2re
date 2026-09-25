@@ -1,0 +1,32 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded VirtualAlloc growth callsite recovery",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:73889-73943",
+    "evidence/native-parser-allocator-mode2-registry-constructor-43ba55-20260916.json:13-16"
+  ],
+  "classification":{
+    "PROVEN":[
+      "Callsite 0x0043B6B5 invokes VirtualAlloc IAT 0x00443084 with push order (flProtect=0x04, flAllocationType=0x1000, dwSize=0x8000, lpAddress=EDI).",
+      "Before the call, EDI is computed as node field +0x0C plus (index << 0x0F), so this call targets a derived address inside a mode-3 allocator region rather than the BA55 0x400000 reservation anchor.",
+      "The result is tested for nonzero; zero returns -1 from the helper, while success initializes the newly committed range's metadata and returns the enclosing structure.",
+      "The same routine derives a metadata block from node field +0x10, allocates it through HeapAlloc IAT 0x0044316C, and uses the successful VirtualAlloc result as the backing-range base for subsequent initialization.",
+      "The call is a separate 0x8000-byte MEM_COMMIT/initialization path, not the 0x0043BA55 initial 0x10000-byte commit; whether it is allocator growth is OPEN because the earlier reservation for node+0x0C is not identified here."
+    ],
+    "INFERRED":[
+      "The shift by 0x0F indicates 0x8000-byte allocation units in this mode-3 state structure.",
+      "The call likely commits additional fixed-size chunks within an already reserved mode-3 region.",
+      "Its metadata initialization is independent of BD4D's 0x400-record mode-2 page table."
+    ],
+    "OPEN":[
+      "Which earlier routine reserved the mode-3 region addressed through node+0x0C.",
+      "Exact layout of the metadata block and the meaning of the initialized 0x1000-byte substructures.",
+      "Whether 0x8000 is always the growth quantum or depends on allocator state."
+    ],
+    "CONTRADICTED":[
+      "The claim that all VirtualAlloc growth uses BA55's 0x400000 reservation and 0x10000 initial commit.",
+      "The claim that 0x0043B6B5 is a mode-2 BD4D page-record operation; its surrounding state is mode-3-specific."
+    ]
+  },
+  "decision":"Treat 0x0043B6B5 as a distinct mode-3 VirtualAlloc MEM_COMMIT/initialization path: it commits 0x8000 at a node-relative derived address and initializes mode-3 metadata; allocator-growth semantics remain inferred/open."
+}

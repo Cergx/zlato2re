@@ -1,0 +1,32 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded 0x00438750 helper identification in mode-2 allocation flow",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:69598-69627",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:72080-72098"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x00438750 is a memory-copy helper: it validates source/destination overlap bounds, then uses rep movsl plus byte-tail dispatch to copy arg10 bytes from arg9 source (ESI = [ebp+0x0C]) to arg8 destination (EDI = [ebp+0x08]).",
+      "In the mode-2 branch, 0x0043A29F calls 0x00438750 with dst=EDI in helper arg8, src=the outer caller's [ebp+0x08] passed as helper arg9/ESI, and len=EAX in helper arg10; the return value is not tested before 0x0043BD08.",
+      "Therefore the call immediately before 0x0043BD08 is a data copy, not an object/resource operation whose success gates cleanup.",
+      "The static address flow remains: successful 0x0043BD4D selects a slot, 0x00438750 copies selected data, then 0x0043BD08 consumes the saved backing-slot byte.",
+      "This helper identification does not establish that the saved slot byte remains unchanged across the copy or that its raw value equals the producer code at cleanup time."
+    ],
+    "INFERRED":[
+      "Mode-2 allocation likely copies a serialized extent/data payload into the selected destination before finalizing the backing slot.",
+      "The source/destination copy length is the decoded selected slot size, bounded by the requested aligned size.",
+      "The cleanup update probably records completion of the copied extent rather than testing copy success."
+    ],
+    "OPEN":[
+      "Exact source and destination object roles at 0x0043A29F.",
+      "Dynamic lifetime equality of the backing slot byte before and after 0x00438750.",
+      "Exact first-field invariant after 0x0043BD08 raw-byte accumulation."
+    ],
+    "CONTRADICTED":[
+      "The prior characterization of 0x00438750 as an opaque later object operation whose success controls BD08.",
+      "The claim that static call order proves slot-value equality at cleanup."
+    ]
+  },
+  "decision":"Classify 0x00438750 as memcpy-like payload copying; retain producer-byte lifetime equality and first-field semantics as OPEN."
+}

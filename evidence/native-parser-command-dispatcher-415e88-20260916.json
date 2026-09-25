@@ -1,0 +1,34 @@
+{
+  "date": "2026-09-16",
+  "step": "bounded command consumer after parser stream state match",
+  "provenance": [
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:29195-29227",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:26722-26791",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:23035-23044",
+    "evidence/native-parser-first-payload-consumer-418003-20260916.json"
+  ],
+  "classification": {
+    "PROVEN": [
+      "After 0x00413A04 succeeds, 0x00418129 pushes current-entry pointer [EDI+0x91AC], sets ECX=EDI, and calls 0x00415E88.",
+      "0x00415E88 stores its ECX receiver in the local object base EBX and computes stream pointer ESI=EBX+0x11C at 0x00415ED5-0x00415EDB.",
+      "0x00415E88 reads one unsigned byte from that stream via 0x00412E6C at 0x00415EDD. It rejects EOF, decrements the opcode by one, bounds-checks it against 0x12, and dispatches through table 0x00481D7C.",
+      "The same routine then reads additional values from the same ESI stream in its opcode cases; case at 0x00415F09 reads one byte, two DWORDs, and two WORDs before passing a five-value local record to an indirect provider call at vtable slot +0x64.",
+      "The current-entry pointer is an explicit argument to 0x00415E88 at [ESP+0x1328]; it is not the stream receiver. The stream receiver is the object whose +0x11C field is used for all reads.",
+      "This proves the first consumer after the state match is a command/opcode parser over parser-object+0x11C; the earlier 0x00418003 DWORD reads are framing/control consumption before opcode dispatch."
+    ],
+    "INFERRED": [
+      "The byte read at 0x00415EDD is a command opcode selecting one of 0x12 table entries.",
+      "The first two payload DWORDs are consumed before opcode dispatch; the first is locally overwritten in the immediate reader segment, but 0x00413A04 later consumes the reset stream and uses that first DWORD in a masked comparison with receiver+0x24. Their global semantic roles remain open."
+    ],
+    "OPEN": [
+      "Which opcode-table case consumes the remaining payload for the current record.",
+      "Semantic meaning of the two pre-opcode DWORDs and optional third DWORD.",
+      "Identity of the indirect provider behind vtable slots +0x64/+0x68."
+    ],
+    "CONTRADICTED": [
+      "The hypothesis that 0x00414A98 itself consumes parser+0x11C payload.",
+      "The hypothesis that the first payload DWORD is the opcode; the opcode is read later as a byte by 0x00415EDD."
+    ]
+  },
+  "decision": "Promote 0x00415E88 as the proven command-stream consumer after state matching. Keep payload header semantics and opcode-case mapping open."
+}

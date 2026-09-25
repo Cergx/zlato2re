@@ -1,0 +1,29 @@
+{
+  "date": "20260916",
+  "step": "bounded kind20 field-identity reconciliation",
+  "scope": "Resolve whether EF_DOOR parser fields +0x1A4/+0x1A8 are the same fields consumed as geometry pointers +0x184/+0x188; no semantic names beyond observed dataflow.",
+  "provenance": {
+    "activation": "evidence/native-client-kind20-registration-activation-20260915.json",
+    "tdsc": "evidence/native-client-tdsc-consumers-20260916.json",
+    "geometry": "evidence/native-client-geometry-live-trace-20260916.json",
+    "field_consumers": "evidence/native-client-ef-door-field-consumers-20260915.json"
+  },
+  "classification": {
+    "PROVEN": [
+      "The EF_DOOR initializer 0x12038D94 writes service-derived state at +0x198/+0x19C and derived coordinate values at +0x1A4/+0x1A8.",
+      "The TDSC consumer evidence identifies +0x1A4/+0x1A8 as descriptor-entry pointers produced from the +0x34 descriptor base and resolved TDSC record +0x110; this is the bounded role in that specific derivation path.",
+      "The geometry and activation methods 0x120391F0 and 0x12039244 consume a different pair, +0x184/+0x188, together with resolved TDSC record fields +0x108/+0x10C and descriptor-entry fields +0xB4/+0xB8.",
+      "The live geometry trace samples +0x184/+0x188 as pointer-like object fields under address-assumed VA mapping; it does not sample or identify +0x1A4/+0x1A8 as those fields."
+    ],
+    "INFERRED": [
+      "The apparent wording conflict is an offset conflation: +0x1A4/+0x1A8 and +0x184/+0x188 are distinct field pairs in the same kind-20 object, so the existing evidence does not require them to have identical roles."
+    ],
+    "OPEN": [
+      "The exact writer sequence and final semantic type of +0x1A4/+0x1A8 within the full EF_DOOR object remain unresolved.",
+      "The live trace lacks module identity/base validation and cannot establish a concrete BLK_DOOR source for either pair.",
+      "The relationship, if any, between parser-derived +0x1A4/+0x1A8 values and geometry-consumed +0x184/+0x188 values is not proven."
+    ],
+    "CONTRADICTED": []
+  },
+  "decision": "Keep +0x1A4/+0x1A8 and +0x184/+0x188 as separate fields in the model. Do not rename either pair as a BLK_DOOR or EF_DOOR semantic field until bounded writer evidence or a module-validated runtime descriptor capture resolves the distinction."
+}

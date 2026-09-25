@@ -1,0 +1,11 @@
+{
+  "pid": 9336,
+  "hwnd": "0x0807CE",
+  "foreground_verified": true,
+  "before": "evidence/native-pid9336-before.png",
+  "attempt": "settings click via guarded SetCursorPos/mouse_event and PostMessage WM_LBUTTONDOWN/UP",
+  "after": "evidence/native-pid9336-settings-postmessage.png",
+  "observed": "same main-menu frame; no transition observed",
+  "runtime_exercised": "launch and foreground/frame capture only; input transition not credited",
+  "timestamp_utc": "2026-09-13T11:15:31.258732+00:00"
+}

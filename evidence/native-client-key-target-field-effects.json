@@ -1,0 +1,19 @@
+{
+  "schema":"zlato2re.native-client-key-target-field-effects.v2",
+  "binary":"E:\\Games\\zlato22\\Client.dll",
+  "frame_contract":"jump-table targets execute inside WM_KEYDOWN handler frame established by 0x12035758; targets without prologue are not standalone ABI functions",
+  "targets":{
+    "0x120f23ec":"jump-table handler/thunk: uses caller frame [ebp-0x128], calls 0x1203e2c8, returns; caller frame contract required",
+    "0x12035aac":"selects source buffer from object+0x52214 or object+0x52178; trims trailing spaces; calls global vtable +0x08 with buffer and object+0x52210; copies returned string; appends string at 0x12125814; sets object+0x52210=1; calls 0x120352d0",
+    "0x120359a8":"decrements object+0x5220c; compacts object+0x520f8; calls 0x1202febc; writes result object+0x52208",
+    "0x120359fc":"clears object+0x5220c and object+0x52208 when nonzero",
+    "0x12035a1d":"conditional call 0x120352d0",
+    "0x12035a2e":"call 0x120352ac",
+    "0x12035a37":"call 0x12035278",
+    "0x12035a40":"call 0x12035240; clears object+0x52210",
+    "0x12035a60":"call 0x1203517c and global vtable +0x10(payload); clears input fields +0x52178/+0x5220c/+0x52208/+0x420e8/+0x52210",
+    "0x12035aac":"buffer/record submit path with whitespace normalization and returned-string append"
+  },
+  "classification":"field-level keyboard/text transitions; UX names unresolved",
+  "runtime_status":"static plus live target addresses"
+}

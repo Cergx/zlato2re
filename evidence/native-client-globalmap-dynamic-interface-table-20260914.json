@@ -1,0 +1,20 @@
+{
+  "binary": "E:/Games/zlato22/Client.dll",
+  "table": "0x120F8FB0",
+  "facts": {
+    "entries": [
+      {"index": 0, "pointer": "0x12131A30", "identifier": "engineres\\globalmap\\interface\\top", "asset": "engineres\\globalmap\\interface\\top.bmp", "width": 1024, "height": 9},
+      {"index": 1, "pointer": "0x12131A54", "identifier": "engineres\\globalmap\\interface\\left", "asset": "engineres\\globalmap\\interface\\left.bmp", "width": 11, "height": 768},
+      {"index": 2, "pointer": "0x12131A78", "identifier": "engineres\\globalmap\\interface\\right", "asset": "engineres\\globalmap\\interface\\right.bmp", "width": 10, "height": 768},
+      {"index": 3, "pointer": "0x12131A9C", "identifier": "engineres\\globalmap\\interface\\bottom", "asset": "engineres\\globalmap\\interface\\bottom.bmp", "width": 1024, "height": 10},
+      {"index": 4, "pointer": "0x12131AC4", "identifier": "engineres\\globalmap\\interface\\left_bottom", "asset": "engineres\\globalmap\\interface\\left_bottom.bmp", "width": 252, "height": 71},
+      {"index": 5, "pointer": "0x12131AF0", "identifier": "engineres\\globalmap\\interface\\right_bottom", "asset": "engineres\\globalmap\\interface\\right_bottom.bmp", "width": 174, "height": 173}
+    ],
+    "loop": "0x120BB0C8 initializes index=0, 0x120BB129 loads table[index], 0x120BB130 calls 0x12015C04, then increments and stops at index=6.",
+    "contract": "All six table entries are concrete global-map interface BMP identifiers in the extracted native-stage tree. This resolves the previously dynamic path family; each is passed through the generic creator and therefore also requests the corresponding .csx companion during initialization."
+  },
+  "boundaries": [
+    "The BMP dimensions are read from the extracted files; successful runtime open status was not observed in this static step.",
+    "No same-stem CSX files were asserted for these six interface identifiers because the inventory check targeted the verified BMP assets."
+  ]
+}

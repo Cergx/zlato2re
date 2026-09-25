@@ -1,0 +1,14 @@
+{
+  "date": "20260915",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "facts": [
+    "0x120C6130 is the sole callsite of factory 0x120C1EF8 in the image; the factory is reached only from the registration method.",
+    "0x120C6130 is Client vtable slot +0x50: constructor 0x120C6870 writes vptr 0x121332A0, and 0x121332A0+0x50 contains 0x120C6130.",
+    "The method consumes one descriptor pointer at [EBP+8], reads descriptor+0x10 as the masked kind selector, invokes factory, then invokes created-object vtable slot +0x04 with the same descriptor.",
+    "The method stores the created drawable into Client object array [Client+0x3D8 + 4*descriptor[0]], growing the array through 0x120C7958 when descriptor[0] is out of range.",
+    "No in-image callsite was found that statically dispatches Client vtable slot +0x50 to 0x120C6130. The descriptor-registration edge is therefore an external/opaque virtual boundary from this DLL's static perspective, not an unresolved direct internal caller.",
+    "The EF_DOOR initializer remains independently resolved as created-object vtable 0x12125D08 slot +0x04 -> 0x12038D94."
+  ],
+  "pivot": "Stop spending cycles on an absent internal caller. Continue with descriptor producers/consumers at the level parser boundary and with runtime observation if the external caller must be identified.",
+  "runtime_status": "Static only; no runtime linkage claimed."
+}

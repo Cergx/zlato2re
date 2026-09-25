@@ -1,0 +1,43 @@
+{
+  "module": "Client.dll",
+  "table_va": "0x121262FC",
+  "lookup": "mov eax,[state*4+0x121262FC]",
+  "range": "state 1..8; raw[0] is preceding data and not indexed",
+  "raw_entries": {
+    "0": "0x4F800000",
+    "1": "0x1204218F",
+    "2": "0x1204218F",
+    "3": "0x1204217C",
+    "4": "0x12042169",
+    "5": "0x12042156",
+    "6": "0x12042143",
+    "7": "0x12042122",
+    "8": "0x1204217C"
+  },
+  "state_to_handler": {
+    "1": "0x12041E30",
+    "2": "0x12041E30",
+    "3": "0x1204199C",
+    "4": "0x120417E0",
+    "5": "0x1204164C",
+    "6": "0x120407D8",
+    "7": "0x12040694",
+    "8": "0x1204199C"
+  },
+  "runtime_handler_hit": {
+    "handler": "0x12041E30",
+    "return_address": "0x120421AA",
+    "receiver": "0x0451BA10",
+    "nested_object": "0x12ADB5A0",
+    "nested_state_c0": 2,
+    "guard_98": 0,
+    "guard_a0": 0,
+    "screen": "hero_generator",
+    "pid": 24156,
+    "nested_type_94": "0x32",
+    "nested_aux_90": 2,
+    "type_note": "nested object type 0x32 matches the dispatcher filter used elsewhere; handler is active for this object on hero_generator",
+    "correction": "previous 0x0460AF10 attribution was invalid; it was read from the wrong address"
+  },
+  "caveat": "state 1/2 share handler target; this hit proves dispatcher state 1 or 2, not unique UI callback"
+}

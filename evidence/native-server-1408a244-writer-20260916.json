@@ -1,0 +1,37 @@
+{
+  "artifact": "native-server-1408a244-writer",
+  "date": "2026-09-16",
+  "binary": "E:\\Games\\zlato2\\Server.dll",
+  "image_base": "0x14000000",
+  "writer_disassembly": "evidence/native-server-1408a244-writer-20260916.txt",
+  "writer_disassembly_sha256": "8b09164a59bd91b593f49aee9fe96f33da9d9a47103caa07cac5a9ddb5629504",
+  "imports": "evidence/native-server-imports-20260916.txt",
+  "imports_sha256": "360105d0d91cdbe5180b98898c7a9f20ddf267921f85f43629f52e5f3763335f",
+  "slot": "0x1408A244",
+  "slot_rva": "0x8A244",
+  "reference_census": "evidence/native-server-1408a244-reference-census-20260916.txt",
+  "reference_census_sha256": "242879173a1256b93c5de236a4f774997c7f14b0d690878cf032357029798306",
+  "reference_count": 22,
+  "classified_writers": ["0x1407023A"],
+  "classified_reads": 21,
+  "writer": "0x1407023A",
+  "heapcreate_iat": "0x14077118",
+  "heapdestroy_iat": "0x14077114",
+  "PROVEN": [
+    "Complete raw reference census finds 22 references to 0x1408A244: exactly one classified writer at 0x1407023A and 21 classified reads.",
+    "The HeapCreate return in EAX is tested and stored to global 0x1408A244 at 0x1407023A..0x1407023F.",
+    "A zero HeapCreate return branches to failure at 0x14070277; a nonzero handle continues to mode selection through 0x140700D9 and stores the mode in 0x1408A248.",
+    "If mode-specific initialization returns zero, 0x1407026B pushes global 0x1408A244 and calls IAT slot 0x14077114, then returns zero.",
+    "Import index arithmetic maps 0x14077118 to KERNEL32 HeapCreate (index 68) and 0x14077114 to HeapDestroy (index 67), adjacent in the KERNEL32 IAT."
+  ],
+  "INFERRED": [
+    "0x1408A244 is the private heap handle shared by fallback HeapAlloc and the corresponding HeapDestroy failure cleanup.",
+    "The original initializer argument controls only HeapCreate flags bit 0 under the observed sete transformation; exact caller-level meaning is open."
+  ],
+  "OPEN": [
+    "Exact caller and semantic meaning of the original argument at 0x14070225.",
+    "Whether all runtime paths reach mode-specific initialization successfully."
+  ],
+  "CONTRADICTED": [],
+  "result": "1408a244_proven_heapcreate_handle_writer_and_cleanup"
+}

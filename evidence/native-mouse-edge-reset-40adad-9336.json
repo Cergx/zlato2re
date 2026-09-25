@@ -1,0 +1,15 @@
+{
+  "pid": 9336,
+  "address": "0x0040ADAD",
+  "ebx": "0x03C3A8F8",
+  "edi": "0",
+  "fields": {
+    "F58": "0",
+    "F5C": "0",
+    "F60": "0",
+    "F64": "0"
+  },
+  "memory_base": "0x03C3B850",
+  "meaning": "poller entered no-device-event reset branch: F58/F5C/F60 are cleared before DirectInput GetDeviceState; no mouse button edge is available to UI",
+  "limits": "does not identify overlay hit-test; proves only no DirectInput mouse button event in this poll"
+}

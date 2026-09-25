@@ -1,0 +1,12 @@
+{
+  "date": "2026-09-14",
+  "binary": "runtime/original-game/GoldenLand.exe",
+  "facts": {
+    "serialized_layout": "BLK_MDSC records are 16 bytes: raw field[2] and field[3] are copied to expanded +0x00/+0x04; raw field[0] to +0x08; raw field[1] to +0x0C. Expanded stride is 0x20.",
+    "native_consumer": "Client mask consumer calls native accessor 0x00427F38 twice and reads returned expanded record +0x00/+0x04. It subtracts those values from Client-derived screen/cell coordinates, proving these two fields are the native placement-coordinate pair for this path.",
+    "corpus_profile": "Across the checked MDSC corpus, raw field[2]/field[3] signed ranges are -310..5419 and -332..4234; comparing them with each level's BLK_MPSZ dimensions produced zero upper-bound violations. Negative values occur and remain possible off-map/anchor coordinates.",
+    "asset_correlation": "Raw field[1] nonnegative values map to existing levels/pack/<pack>/bitmaps/masks/mask_<field[1]>.csx assets for 4,730 checked references; raw field[0] bit 0 correlates with the alternate-mask candidate path for 72 references, all with existing alternate assets.",
+    "native_service_distinction": "A separate native method at 0x00426360 reads the level object's +0x330 MHDR/grid table and calls vtable +0x6C; it is not the MDSC accessor at vtable +0x20/0x00427F38 and provides no MDSC field-semantic evidence."
+  },
+  "conclusion": "Native and corpus evidence together establish expanded MDSC +0x00/+0x04 as placement coordinates, raw field[1] as the mask asset index candidate, and raw field[0] bit 0 as a candidate alternate-mask selector. Exact coordinate units, native proof of the raw field[0] mapping, and the remaining expanded fields are still unresolved; no unsupported semantic names are assigned."
+}

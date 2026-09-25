@@ -1,0 +1,11 @@
+binary=E:/Games/zlato2/Server.dll
+image_base=0x14000000
+slot_va=0x140770A4
+slot_rva=0x770A4
+section=.rdata
+section_virtual_address=0x77000
+section_pointer_to_raw_data=0x77000
+file_offset=0x770A4
+mapping=section_pointer_to_raw_data + (slot_rva - section_virtual_address) = 0x77000 + (0x770A4 - 0x77000) = 0x770A4
+raw_bytes=32 7D 07 00
+little_endian_thunk_value=0x00077D32

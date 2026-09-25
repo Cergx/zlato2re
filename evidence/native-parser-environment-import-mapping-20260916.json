@@ -1,0 +1,39 @@
+{
+  "date":"2026-09-16",
+  "step":"exact original GoldenLand.exe COFF-import mapping for environment/startup slots",
+  "provenance":["original PE E:\\Games\\zlato2\\GoldenLand.exe","evidence/pe-inventory.json:9-30","evidence/native-level-parser-object-init-40f1a8-address-map-dump-20260916.txt:16627-16629","llvm-readobj --coff-imports output captured during this step","evidence/native-parser-dispatcher-full-disassembly-20260916.txt:68486-68520,75816-75947"],
+  "method":"Original PE KERNEL32 import order was mapped from ImportAddressTableRVA 0x43020 with image base 0x400000; VA slot = 0x443020 + 4*IAT_index. The address-map dump supplies the corresponding hint/name targets, and the llvm-readobj --coff-imports output supplies the COFF symbol names. The parenthesized values below are IAT indices/slots, not DLL ordinals.",
+  "mapping":{
+    "0x4430BC":"KERNEL32.dll!GetEnvironmentStringsW (IAT index/slot 39)",
+    "0x4430C0":"KERNEL32.dll!GetEnvironmentStrings (ANSI/A variant; IAT index/slot 40)",
+    "0x4430C4":"KERNEL32.dll!FreeEnvironmentStringsW (IAT index/slot 41)",
+    "0x4430C8":"KERNEL32.dll!FreeEnvironmentStringsA (IAT index/slot 42)",
+    "0x443134":"KERNEL32.dll!WideCharToMultiByte (IAT index/slot 69)",
+    "0x44313C":"KERNEL32.dll!GetCommandLineA (IAT index/slot 71)",
+    "0x443140":"KERNEL32.dll!GetStartupInfoA (IAT index/slot 72)"
+  },
+  "classification":{
+    "PROVEN":[
+      "0x43CB1C calls the proven COFF symbol GetEnvironmentStringsW through IAT 0x4430BC with no explicit stack arguments; its acquired block is held in ESI.",
+      "0x43CB30 and the null-refresh path at 0x43CBE2 call the proven COFF symbol GetEnvironmentStrings (ANSI/A variant) through IAT 0x4430C0 with no explicit stack arguments; the acquired block is held in EDI.",
+      "0x43CBCF passes exactly the acquired ESI block to FreeEnvironmentStringsW through IAT 0x4430C4; 0x43CC1F/0x43CC20 passes exactly the acquired EDI block to FreeEnvironmentStringsA through IAT 0x4430C8.",
+      "0x43CB94/0x43CBB6 call WideCharToMultiByte through IAT 0x443134.",
+      "0x437C12 calls GetCommandLineA through IAT 0x44313C and stores its return in 0x47EE44.",
+      "0x437C12 separately calls 0x43CB01 and stores that return in 0x46C3D8; GetCommandLineA is not the 0x46C3D8 source.",
+      "The quote/space scanner after 0x437C12 operates on the GetCommandLineA result stored at 0x47EE44.",
+      "0x47EE44 is the proven process command-line string returned by GetCommandLineA and used by the quote/space token scanner.",
+      "0x46C3D8 is the converted environment block, later consumed as NAME=value records and freed after table construction."
+    ],
+    "INFERRED":[],
+    "OPEN":[
+      "Exact higher-level purpose of command-line token returned by the 0x43C7AC path.",
+      "Origin of independent global 0x46C3A4."
+    ],
+    "CONTRADICTED":[
+      "0x44313C is an unresolved generic startup slot.",
+      "0x4430BC/0x4430C0 names can only be inferred from call shape.",
+      "GetCommandLineA/0x47EE44 provides the 0x46C3D8 environment buffer."
+    ]
+  },
+  "decision":"Exact COFF mapping closes the import identity gap: 0x47EE44 is GetCommandLineA output, while 0x46C3D8 is independently returned by the GetEnvironmentStringsW/A conversion path. The two acquisition paths are parallel and distinct."
+}

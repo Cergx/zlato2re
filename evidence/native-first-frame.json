@@ -1,0 +1,15 @@
+{
+  "schema": "zlato2re.native-frame.v1",
+  "status": "PROVEN_CAPTURED_NATIVE_FRAME",
+  "launcher": "runtime/launcher/dxwnd_zlato2.lnk",
+  "process": "GoldenLand.exe",
+  "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+  "scene": "startup_main_menu",
+  "visible_controls": ["Играть", "Загрузить", "Сетевая игра", "Настройки", "Об авторах", "Выход"],
+  "capture": "evidence/native-startup-window.png",
+  "sha256": "7297f419c20e443b9a1d4836023171700d7f03eab01f16fd4796d0c1021efc08",
+  "desktop_capture": "evidence/native-startup-screen.png",
+  "resolution": "1042x813 GoldenLand window crop from 3440x1440 desktop capture",
+  "native_runtime": true,
+  "input_exercise": "OPEN: synthetic mouse/keyboard messages did not change the visible menu; no gameplay claim"
+}

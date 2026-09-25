@@ -1,0 +1,33 @@
+{
+  "artifact": "native-46d8-callback-slots-static-census",
+  "date": "2026-09-16",
+  "binary": "E:/Games/zlato2/GoldenLand.exe",
+  "binary_sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+  "source": "evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+  "source_sha256": "79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+  "validator": "evidence/native-46d8-callback-slots-static-census-20260916-validator.py",
+  "validator_sha256": "f68666f1b331a9745bf1f6910b5f398d27c7615df32eaba4172f7fe4e3841f7c",
+  "slots": ["0x0046D82C", "0x0046D84C"],
+  "pe_layout": {
+    "image_base": "0x00400000",
+    "data_va": "0x00445000",
+    "data_virtual_size": "0x39E58",
+    "data_raw_size": "0x7000",
+    "addresses": ["0x0046D82C", "0x0046D84C"]
+  },
+  "PROVEN": [
+    "The disassembly contains exactly one reference to 0x0046D82C, at 0x00418532 as an indirect call receiving the caller's stack argument.",
+    "The disassembly contains exactly one reference to 0x0046D84C, at 0x0040FC78 as an indirect call receiving the timer argument.",
+    "A raw executable scan finds no additional literal occurrence of either callback slot address and no static immediate store pattern for either slot.",
+    "Both addresses lie in the PE .data virtual range beyond its raw-data extent, so their file-image contents are zero-fill rather than stored function pointers; a runtime writer or another loaded module is required to populate them."
+  ],
+  "INFERRED": [
+    "The callbacks are runtime-registered function pointers, potentially populated by startup code outside the recovered executable references or by a loaded DLL/module."
+  ],
+  "OPEN": [
+    "Runtime values and concrete targets of 0x0046D82C and 0x0046D84C.",
+    "The registration owner and ABI contract of both callbacks."
+  ],
+  "CONTRADICTED": [],
+  "result": "46d8_callback_targets_static_resolution_blocked_zero_fill_no_writers"
+}

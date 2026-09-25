@@ -1,0 +1,30 @@
+{
+  "date": "2026-09-14",
+  "subject": "Debug text owner cache assignment",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "owner": "0x121106A4",
+  "callsite": {
+    "address": "0x120350FE",
+    "ecx": "0x121106A4",
+    "key_address": "0x12125560",
+    "key": "debug_info",
+    "helper": "0x1202FE38"
+  },
+  "helper": {
+    "address": "0x1202FE38",
+    "cache_key": "owner+0x20",
+    "lookup": "Compares the requested key with owner+0x20; on mismatch calls 0x1200454C with the owner context and requested key.",
+    "assignment": "The result of 0x1200454C is stored directly into owner+0x00 at 0x1202FE98.",
+    "key_cache": "The requested key is copied into owner+0x20 after a successful lookup."
+  },
+  "lookup": {
+    "address": "0x1200454C",
+    "backend": "Calls 0x1201A548 and, when non-null, returns lookup_record+0x04; otherwise returns the caller-provided fallback value.",
+    "result": "owner+0x00 is therefore a resource-registry lookup result for key debug_info."
+  },
+  "font_link": {
+    "proven": "The font wrapper created at 0x1202FFD0 stores HFONT at wrapper+0x00 and is consumed by 0x1202FDEC.",
+    "not_proven": "No static equality of the debug_info lookup result with the CreateFontA wrapper/payload has been established.",
+    "certainty": "Owner cache assignment is proven; CreateFontA payload identity remains unresolved."
+  }
+}

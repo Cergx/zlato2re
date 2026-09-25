@@ -1,0 +1,29 @@
+{
+  "pid": 9336,
+  "inner_hwnd": "0x8066E",
+  "outer_hwnd": "0x807CE",
+  "owner_verified": true,
+  "tests": [
+    {
+      "watch": "0x40A52F F58",
+      "action": "pause Back click",
+      "hit": false
+    },
+    {
+      "watch": "0x40A549 F5C",
+      "action": "pause Back click",
+      "hit": false
+    },
+    {
+      "watch": "0x40A55C F64",
+      "action": "Escape key-down",
+      "hit": false
+    },
+    {
+      "watch": "0x40AD7C mouse poller",
+      "action": "continue",
+      "hit": true
+    }
+  ],
+  "conclusion": "native mouse poller executes, but tested pause click and Escape did not reach observed input-field writers"
+}

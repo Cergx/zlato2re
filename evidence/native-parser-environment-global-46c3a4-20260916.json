@@ -1,0 +1,30 @@
+{
+  "date":"2026-09-16",
+  "status":"corrected",
+  "step":"bounded static lifecycle census of global 0x46C3A4",
+  "provenance":["evidence/native-parser-dispatcher-full-disassembly-20260916.txt:80024-80039","evidence/native-parser-dispatcher-full-disassembly-20260916.txt:80134-80191","evidence/native-parser-dispatcher-full-disassembly-20260916.txt:80472-80514","evidence/native-parser-environment-wide-entry-conversion-20260916.json","evidence/native-parser-environment-global-origin-blocker-20260916.json"],
+  "classification":{
+    "PROVEN":[
+      "The full dispatcher disassembly contains one direct write to 0x46C3A4, at 0x43FD43, storing the result of allocator 0x4374F0.",
+      "Routine 0x43F994 loads 0x46C3A4 at 0x43F998 and traverses it as a NULL-terminated array of 32-bit pointers, reading each source pointer at [ESI] and advancing ESI by four bytes.",
+      "Each source pointer is converted independently by WideCharToMultiByte(CodePage=1) and the resulting allocated buffer is passed to 0x43FCAA with flag zero.",
+      "The other dispatcher references are reads/comparisons at 0x43F878, 0x43FCFD, 0x43FD31, and 0x43F998; no absolute external/API assignment to 0x46C3A4 appears in the complete extracted file.",
+      "Lookup-side routine 0x43F862 can call 0x43F994 to populate the ANSI list when the current list is absent."
+    ],
+    "INFERRED":[
+      "The pointer array is likely populated by a caller, constructor, external module, or indirect write outside the extracted dispatcher coverage.",
+      "The recovered writer may be replacement/growth logic rather than initial source acquisition."
+    ],
+    "OPEN":[
+      "Actual origin and initial writer of the nonzero 0x46C3A4 value.",
+      "Whether a runtime constructor, imported API, or external module populates the array.",
+      "Exact ownership/lifecycle of the pointer array."
+    ],
+    "CONTRADICTED":[
+      "0x46C3A4 is a standalone wide environment block.",
+      "The dispatcher corpus proves a GetEnvironmentStringsW-style assignment.",
+      "The global is eagerly populated before lookup."
+    ]
+  },
+  "decision":"Static origin blocker: 0x46C3A4 is proven as a lazily consumed NULL-terminated wide-entry pointer array, but its initial nonzero assignment is absent from the complete extracted dispatcher/evidence text corpus."
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "status": "STATIC_DLL_ATTACH_RECOVERED",
+  "binary": "E:/Games/zlato22/GoldenLand.exe",
+  "function": "0x0042c624",
+  "loads": [
+    {"api":"LoadLibraryA","arg":"Server.dll","handle":"0x0046c2d4"},
+    {"api":"LoadLibraryA","arg":"Client.dll","handle":"0x0046c2d8"}
+  ],
+  "exports": [
+    {"api":"GetProcAddress","module":"Server.dll","name":"GetServerAPI","slot":"0x0046c2dc"},
+    {"api":"GetProcAddress","module":"Client.dll","name":"GetClientAPI","slot":"0x0046c2e0"}
+  ],
+  "attach_calls": [
+    {"call_site":"0x0042c6ad","target":"GetClientAPI","args":["0x0046c200","0x0046d840"]},
+    {"call_site":"0x0042c6bd","target":"GetServerAPI","args":["0x0046c200","0x0046d820"]},
+    {"call_site":"0x0042c6c6","target":"[0x0046d824]"},
+    {"call_site":"0x0042c6cc","target":"[0x0046d844]"}
+  ],
+  "failure_paths": [
+    "missing Server.dll -> Can't attached '%s'",
+    "missing Client.dll -> Can't attached '%s'",
+    "missing GetServerAPI/GetClientAPI -> Incorrect or corrupted %s"
+  ],
+  "interpretation":"The executable dynamically attaches Server.dll and Client.dll, resolves both exported API factories, supplies the shared object 0x0046c200 plus API-specific objects, then calls module attach/finalization callbacks. Rendering/gameplay entry points are behind these client/server APIs."
+}

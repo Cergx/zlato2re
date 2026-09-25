@@ -1,0 +1,36 @@
+
+E:/Games/zlato2/Server.dll:	file format coff-i386
+
+Disassembly of section .text:
+
+1405cbf0 <GetServerAPI>:
+1406c9d0: 53                           	pushl	%ebx
+1406c9d1: ff d0                        	calll	*%eax
+1406c9d3: 89 45 0c                     	movl	%eax, 0xc(%ebp)
+1406c9d6: 8b 45 0c                     	movl	0xc(%ebp), %eax
+1406c9d9: 5f                           	popl	%edi
+1406c9da: 5e                           	popl	%esi
+1406c9db: 5b                           	popl	%ebx
+1406c9dc: 5d                           	popl	%ebp
+1406c9dd: c2 0c 00                     	retl	$0xc
+1406c9e0: a1 8c 8e 08 14               	movl	0x14088e8c, %eax
+1406c9e5: 83 f8 01                     	cmpl	$0x1, %eax
+1406c9e8: 74 0d                        	je	0x1406c9f7 <GetServerAPI+0xfe07>
+1406c9ea: 85 c0                        	testl	%eax, %eax
+1406c9ec: 75 0e                        	jne	0x1406c9fc <GetServerAPI+0xfe0c>
+1406c9ee: 83 3d 90 8e 08 14 01         	cmpl	$0x1, 0x14088e90
+1406c9f5: 75 05                        	jne	0x1406c9fc <GetServerAPI+0xfe0c>
+1406c9f7: e8 ec 51 00 00               	calll	0x14071be8 <GetServerAPI+0x14ff8>
+1406c9fc: ff 74 24 04                  	pushl	0x4(%esp)
+1406ca00: e8 1c 52 00 00               	calll	0x14071c21 <GetServerAPI+0x15031>
+1406ca05: 68 ff 00 00 00               	pushl	$0xff
+1406ca0a: ff 15 e0 c8 07 14            	calll	*0x1407c8e0
+1406ca10: 59                           	popl	%ecx
+1406ca11: 59                           	popl	%ecx
+1406ca12: c3                           	retl
+1406ca13: a1 80 b3 08 14               	movl	0x1408b380, %eax
+1406ca18: 56                           	pushl	%esi
+1406ca19: 6a 14                        	pushl	$0x14
+1406ca1b: 85 c0                        	testl	%eax, %eax
+1406ca1d: 5e                           	popl	%esi
+1406ca1e: 75 07                        	jne	0x1406ca27 <GetServerAPI+0xfe37>

@@ -1,0 +1,25 @@
+{
+  "pid": 9336,
+  "hwnd_inner": "0x8066E",
+  "address": "0x0040AD7C",
+  "registers": {
+    "eax": "0x00000000",
+    "ecx": "0x03C3A8E8",
+    "edx": "0x03C3B818",
+    "ebx": "0x03C3A8F8",
+    "esp": "0x001AFC34",
+    "ebp": "0x039A2058",
+    "esi": "0x039A2058",
+    "edi": "0x00000080",
+    "eip": "0x0040AD7C"
+  },
+  "stack_hex": "00 00 00 00 00 00 00 00 8c b3 7b 03 a5 a6 40 00 b4 06 2b 0e 00 01 00 00 98 fb 47 00 e8 fe 1a 00 20 90 7b 03 f8 a8 c3 03 2d b2 40 00 00 d8 46 00",
+  "disassembly_after": [
+    "mov eax,[esp+0x10]",
+    "mov [ebx+0xFA4],eax",
+    "test edi,edi",
+    "jne 0x40ADBF"
+  ],
+  "result": "poller executes; paused overlay click/escape did not reach observed writers",
+  "claim_limit": "does not identify UI hit-test handler or prove all synthetic routing is excluded"
+}

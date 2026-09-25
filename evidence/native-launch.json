@@ -1,0 +1,25 @@
+{
+  "schema": "zlato2re.native-launch.v1",
+  "status": "RUNNING",
+  "launcher": "runtime/launcher/dxwnd_zlato2.lnk",
+  "target": "E:\\Games\\dxwnd\\dxwnd.exe /R:1",
+  "game_root": "E:\\Games\\zlato22",
+  "processes": [
+    {"name":"dxwnd","pid":31012,"path":"E:\\Games\\dxwnd\\dxwnd.exe","responding":true},
+    {"name":"GoldenLand","pid":13648,"path":"E:\\Games\\zlato22\\GoldenLand.exe","window_title":"GoldenLand v1.3 (Apr 19 2004 10:44:02)","responding":true}
+  ],
+  "run_start": "12.09.2026 22:26:15",
+  "entrypoints": {
+    "GoldenLand.exe":"0x37B9E",
+    "Client.dll":"0xE841C",
+    "Server.dll":"0x6C943",
+    "dare.dll":"0x1AD46",
+    "version.dll":"0x11B0",
+    "protect.dll":"OPEN: zero-byte file"
+  },
+  "dynamic_trace": "OPEN: debug-6 attached to current PID 13648; CreateFileW hits observed only in WinMM/GDI system callers; no game archive path captured",
+  "module_list": "OBSERVED: GoldenLand.exe, E:\\Games\\zlato22\\version.dll, Server.dll, Client.dll, dare.dll, E:\\Games\\dxwnd\\dxwnd.dll, plus system graphics/audio modules",
+  "dxwnd_log_snapshot": "evidence/native-dxwnd-resource-probe-log.txt",
+  "dxwnd_log_sha256": "bbc9c4f6af40bee2260a6acb5707807a68ca012fb3e7f025d31dd1b8dc7a4c9c",
+  "init_evidence": "DXWnd InjectSuspended reached GoldenLand entry 0x437b9e; wait cycle observed EIP=437b9e; injection completed"
+}

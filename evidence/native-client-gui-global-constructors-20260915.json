@@ -1,0 +1,13 @@
+{
+  "date":"2026-09-15",
+  "binary":"E:/Games/zlato22/Client.dll",
+  "initialization_function":"0x120CAAC0",
+  "facts":[
+    "At 0x120CAB58, allocator 0x12003F58 is called with allocation size 0x4070; returned object is initialized by 0x120C06EC and stored in runtime global 0x12110F18.",
+    "At 0x120CAB92, the same allocator is called with allocation size 0x5AB8; returned object is initialized by 0x120C1E4C and stored in runtime global 0x12110F1C.",
+    "0x120C06EC sets vtable 0x12132038, initializes a large zeroed object with a secondary 8-byte holder at +4, and clears indexed state fields through +0x406C. This matches the live object at 0x036B5B80 and its SENV/audio/resource-service callers.",
+    "0x120C1E4C initializes four-word indexed entries from object base through +0x150, creates three internal string/state objects at +0x57A8, +0x58AC, +0x59B0, and sets +0x5AB4 to -1. Its first indexed words are consumed by 0x120C1EEC.",
+    "0x120CBB15 and 0x120CBB32 release and clear the two globals during Client.dll teardown; this confirms both are owned runtime objects, not immutable image tables."
+  ],
+  "conclusion":"The address-space contradiction is fully resolved: 0x12110F18 is the SENV/audio/resource-service object family allocated at size 0x4070 and initialized by 0x120C06EC, while 0x12110F1C is the indexed object allocated at size 0x5AB8 and initialized by 0x120C1E4C. No resource-key catalog is inferred from these allocation sizes."
+}

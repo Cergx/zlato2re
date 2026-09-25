@@ -1,0 +1,35 @@
+{
+  "artifact":"native-server-registration-ec2c-argument-contract",
+  "date":"2026-09-16",
+  "source":"evidence/native-server-full-disassembly-20260916.txt",
+  "source_sha256":"407dcf3bbb495d0df70c22fdfe4303e26f4c6f84b2cbb681166d71f1515e4669",
+  "validator":"evidence/native-server-registration-ec2c-argument-contract-20260916-validator.py",
+  "validator_sha256":"cd77aea8ce459cd0e340aadf66194827722e34ca01f9f2097dc455cc0251108b",
+  "contract":{
+    "PROVEN":[
+      "0x1404EC2C is thiscall-like: ECX is an implicit context, it reads explicit stack arguments at [EBP+0x08], [EBP+0x0C], and [EBP+0x10], then returns with ret 0x0C (callee-cleaned 3 dwords).",
+      "Argument [EBP+0x08] is forwarded as the first payload/key pointer to global provider vtable slot +0x2C before allocation; provider failure returns -1.",
+      "Argument [EBP+0x0C] is an optional source/template object: zero skips the copy path; nonzero supplies fields including +0x78, +0x7C, +0xB4, and +0xB8.",
+      "Argument [EBP+0x10] is stored into the newly allocated object's field +0xB0; the caller context's ECX+4 is copied into the new object +0xAC.",
+      "Callers 0x1402EB69 and 0x1402EB7E pass the same local descriptor as arg8, zero as argC, and 0x30(%ESI) or 1 as arg10 respectively.",
+      "Caller 0x1402EDF0 passes a local descriptor as arg8, zero as argC, and 1 as arg10.",
+      "Caller 0x1404A138 passes a local descriptor as arg8, zero as argC, and EBX as arg10.",
+      "Caller 0x1404AFB0 passes a local descriptor as arg8, EAX as argC, and 1 as arg10.",
+      "Caller 0x1404C964 passes a local descriptor as arg8, EBX as argC, and B0(%EBX) as arg10.",
+      "Callers 0x1402EB69, 0x1402EB7E, 0x1402EDF0, and 0x1404A138 ignore the returned EAX; only 0x1404AFB0 and 0x1404C964 consume the API-B return status."
+    ],
+    "INFERRED":[
+      "arg8 is likely a provider-backed descriptor or registration payload because it is consumed by provider slot +0x2C.",
+      "arg10 is likely a category/type or auxiliary value because it is persisted at object +0xB0."
+    ],
+    "OPEN":[
+      "Exact semantic names and runtime values of arg8 and arg10.",
+      "Whether argC is always a clone/template object or a broader optional state source."
+    ],
+    "CONTRADICTED":[
+      "The function is void or takes fewer than three stack arguments: contradicted by direct loads and ret 0x0C.",
+      "All six API-B callers consume returned EAX: contradicted by overwrite/jump sequences at 0x1402EB6E, 0x1402EB83, 0x1402EDF5, and 0x1404A13D."
+    ]
+  },
+  "result":{"status":"ec2c_argument_contract_proven","stack_args":3,"return_cleanup":"ret 0x0C","arg8":"provider slot +0x2C input","argC":"optional source/template","arg10":"stored at object +0xB0"}
+}

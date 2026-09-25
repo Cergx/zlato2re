@@ -1,0 +1,7 @@
+{
+  "date":"2026-09-15",
+  "binary":"E:/Games/zlato22/Client.dll",
+  "search":"No direct CALL immediate targets to 0x1203E204 or 0x1203E220 were found in the scanned Client text.",
+  "established_fact":"Both helpers are reached through virtual dispatch from objects initialized with vtable 0x121261B4; static image contains only constructor stores at 0x1203DDA0 and 0x1203E1DE because the runtime vtable is initialized data.",
+  "consequence":"Callsite enumeration must follow vtable slots or runtime execution rather than direct CALL xrefs. Static packed-key extraction is therefore complete for direct-call evidence; no parser OBJECT_ID relationship can be inferred from absent direct calls."
+}

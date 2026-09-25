@@ -1,0 +1,19 @@
+{
+  "date": "2026-09-14",
+  "binary": "E:/Games/zlato22/Client.dll",
+  "startup_callsite": {
+    "address": "0x120CA00C",
+    "setup": "mov ecx, 0x12110EC4",
+    "call": "call 0x1209BEF0",
+    "meaning": "The icon-button loader is directly invoked by the same startup initializer after the earlier console/interface-font sequence."
+  },
+  "resource_loader": {
+    "address": "0x1209BEF0",
+    "resource_path": "scripts\\ui\\icons_button.scr",
+    "path_address": "0x1212DE04",
+    "load_call": "Calls 0x1203F95C with the script path, then creates/updates 11 entries at object+0xCC with stride 0x858.",
+    "entry_setup": "Each entry uses manager global 0x1210FD04 +0x4740, operation 0x12021750 with constants 0x1E, 0x46, 0x1, then finalizes through 0x12021D10.",
+    "state": "Initializes object fields +0x5CC0=0, +0x5CC4=0x0B, +0x5CC8=-1, +0x5CCC=0, +0x5CD0=1."
+  },
+  "classification": "The first directly identified menu-adjacent startup loader is the icon-button subsystem. It loads scripts\\ui\\icons_button.scr and materializes 11 button entries."
+}

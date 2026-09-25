@@ -1,0 +1,22 @@
+{
+  "schema": "zlato2.native-door-accessor-census.v2",
+  "binary": "E:/Games/zlato22/GoldenLand.exe",
+  "facts": [
+    "The level-interface vtable is at 0x484A00; entry offset +0x2C contains 0x00427ED4 exactly.",
+    "0x427ED4 accepts an index at stack+4 and returns level_object+0x24154+index*0x630, the six-string BLK_DOOR record table entry.",
+    "The vtable is installed by constructors/initializers at 0x4278BB and 0x427B37, both storing 0x484A00 at object offset 0.",
+    "0x428900 is a wrapper: it accepts a wrapper object in ECX, takes the interface at wrapper+4, invokes that interface vtable slot +0x2C, and returns the produced pointer/value or -1.",
+    "The three direct callers of 0x428900 are 0x429BD1, 0x429C0D, and 0x429C55. Their returned values are immediately passed to receiver vtable slot +0x28 for bounded string/field materialization; the receiver fields are wrapper+0x24, wrapper+0x44, and a holder derived from wrapper+0x64.",
+    "These inspected wrapper callers therefore establish a generic level/resource string path, not a proven Client descriptor handoff or a door-specific bridge.",
+    "A full text census finds no direct call instruction targeting 0x427ED4. Its call surface is the level-interface vtable +0x2C indirect dispatch.",
+    "No inspected path contains a Client.dll descriptor pointer or Client vtable +0x50 call at the accessor boundary. The BLK_DOOR-to-Client bridge remains external or further indirect."
+  ],
+  "status": "static verified; generic wrapper path classified; external/indirect BLK_DOOR-to-Client bridge remains unresolved",
+  "verification": [
+    "llvm-objdump -d E:/Games/zlato22/GoldenLand.exe | findstr /I \"*0x2c\"",
+    "llvm-objdump -d --start-address=0x4288f8 --stop-address=0x428928 E:/Games/zlato22/GoldenLand.exe",
+    "llvm-objdump -d --start-address=0x429b98 --stop-address=0x429c65 E:/Games/zlato22/GoldenLand.exe",
+    "llvm-objdump -s E:/Games/zlato22/GoldenLand.exe | findstr /I \"484a00 484a10 484a20 484a30\""
+  ],
+  "next_pivot": "Use runtime only after an actual OnRun event; otherwise trace callers that populate the level-interface object before 0x428900 and map their keys to BLK_DOOR indices."
+}

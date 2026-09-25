@@ -1,0 +1,28 @@
+{
+  "identity": {
+    "pid": 9336,
+    "hwnd": "0x0807CE",
+    "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+    "foreground_verified": true
+  },
+  "action": "one physical mouse click at settings center",
+  "client_point": [
+    765,
+    414
+  ],
+  "screen_point": [
+    774,
+    450
+  ],
+  "condition": "uMsg==0x0201 WM_LBUTTONDOWN && lParam.x==765 && lParam.y==414",
+  "debug_result": "breakpoint hit at Client.dll WndProc 0x120C99D8",
+  "frame": "evidence/native-pid9336-settings-mousedown-wndproc.png",
+  "downstream": [
+    "0x0040A518 not observed as hit",
+    "0x0041D504 not hit",
+    "0x0041D828 not hit",
+    "0x0041D8B0 not hit",
+    "0x00418600 not hit"
+  ],
+  "observation": "native WndProc boundary receives exact settings-button WM_LBUTTONDOWN; downstream menu transition remains OPEN"
+}

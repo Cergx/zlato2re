@@ -1,0 +1,13 @@
+{
+  "date":"20260916",
+  "step":"bounded 0x00403C11/0x00403C6D receiver inspection",
+  "provenance":["evidence/native-primary-11c-writers-403c-20260916.txt","evidence/native-primary-11c-boundary-write-census-20260916.json"],
+  "classification":{
+    "PROVEN":["Routine 0x00403BAB receives object in ECX and copies a source NUL-terminated string into temporary/local storage before allocating through global object 0x00454810.","At 0x00403C11 it stores the allocator result EAX into [EBP+0x11C], then writes a NUL terminator at buffer+[length].","Destructor/reset routine 0x00403C53 reads [ESI+0x11C], releases it through 0x00454810 vtable +0x08, and clears [ESI+0x11C] at 0x00403C6D.","Helper 0x00403C7C stores related string metadata at +0x108/+0x10C/+0x114/+0x118/+0x120, proving this +0x11C is a string-buffer field, not the embedded stream object consumed through +0x2008/+0x200C."],
+    "INFERRED":["The inspected type owns a dynamically allocated string at +0x11C."],
+    "OPEN":["Exact type/name of this string-owning object."],
+    "CONTRADICTED":["0x00403C11/0x00403C6D as level-loader embedded stream initialization or cleanup."]
+  },
+  "decision":"Exclude 0x00403C11 and 0x00403C6D from the primary+0x11C stream path; they are string allocation/free operations.",
+  "next_preferred_step":"Inspect remaining candidate 0x00429170 only if its receiver can be distinguished from this string-owning type."
+}

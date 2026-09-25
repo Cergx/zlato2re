@@ -1,0 +1,15 @@
+Server.dll image base: 0x14000000
+Target: 0x1406C9E0
+Method: scan every E8 rel32 opcode in the complete Server.dll raw image; resolve VA = image_base + file_offset + 5 + signed_rel32.
+Resolved callsites:
+0x1406B0D0 event=0x19
+0x1406B8EF event=0x18
+0x1406CA60 event=0x1A
+0x1406EC86 event=0x10
+0x1406EF64 event=0x11
+0x1406F95F event=0x1B
+0x140717FE event=0x09
+0x1407182D event=0x09
+0x140718CF event=0x08
+0x1407266A event=0x02
+Other scanned PE images: no resolved callsites.

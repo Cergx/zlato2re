@@ -1,0 +1,21 @@
+{
+  "binary": "E:/Games/zlato22/GoldenLand.exe",
+  "target": "0x00414F04",
+  "method": "llvm-objdump instruction-boundary parse",
+  "matches": [
+    {
+      "callsite": "0x415d7e",
+      "instruction": "calll\t0x414f04 <.text+0x13f04>"
+    }
+  ],
+  "classification": {
+    "PROVEN": [
+      "Only decoded call instructions targeting 0x00414F04 are recorded."
+    ],
+    "INFERRED": [],
+    "OPEN": [
+      "Caller argument mapping."
+    ],
+    "CONTRADICTED": []
+  }
+}

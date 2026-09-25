@@ -1,0 +1,28 @@
+{
+  "schema": "zlato2re.native-ui-contracts.v1",
+  "source": "build/native-stage/scripts/ui/skills_gui.scr; trade.scr; game_menu.scr",
+  "runtime_pid": 21792,
+  "skills_gui": {
+    "containers": {"hero_inventory": [340,372,426,64], "slot1": [407,264,62,64], "slot2": [531,264,62,64], "result": [728,264,62,64]},
+    "tabs": 5,
+    "filters": 7,
+    "scroll_buttons": ["up", "down", "left", "right"],
+    "actions": ["create", "close"],
+    "objects": 26
+  },
+  "trade": {
+    "hero_inventory": [138,696,730,66],
+    "puppet": [8,296,270,320],
+    "filters": 7,
+    "primary_minus_buttons": 7,
+    "primary_plus_buttons": 7,
+    "actions": ["drop", "exit", "scroll_left", "scroll_right"],
+    "objects": 64
+  },
+  "game_menu": {
+    "buttons": ["save", "load", "settings", "menu", "exit", "back"],
+    "button_rects": {"save":[412,120,195,61],"load":[412,185,195,61],"settings":[412,250,195,61],"menu":[412,315,195,61],"exit":[412,380,195,61],"back":[412,483,195,61]},
+    "objects": 6
+  },
+  "runtime_status": "static_contract_decoded; gameplay UI activation not yet correlated"
+}

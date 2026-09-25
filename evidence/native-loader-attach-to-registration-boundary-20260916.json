@@ -1,0 +1,31 @@
+{
+  "date": "20260916",
+  "step": "bounded loader attach boundary inspection",
+  "scope": "Inspect existing exact GoldenLand loader range 0x0042C624..0x0042C720 to determine whether module attach callbacks directly expose or invoke Client EF_DOOR registration.",
+  "provenance": [
+    "evidence/native-client-loader-42c624.json",
+    "evidence/native-module-attach-contract.json",
+    "evidence/native-client-kind20-registration-external-boundary-20260915.json"
+  ],
+  "range": "0x0042C624..0x0042C720",
+  "classification": {
+    "PROVEN": [
+      "The loader resolves Client GetClientAPI through [0x0046C2E0] and calls it at 0x0042C6AD with output block 0x0046D840.",
+      "The loader resolves Server GetServerAPI through [0x0046C2DC] and calls it at 0x0042C6BD with output block 0x0046D820.",
+      "The loader then calls the returned callback pointers [0x0046D824] at 0x0042C6C6 and [0x0046D844] at 0x0042C6CC.",
+      "The inspected loader range copies callback-produced values into 0x0046D8A0..0x0046D8B4 and contains no direct call to Client EF_DOOR registration 0x120C6130 or descriptor copier 0x120C20CC.",
+      "Client EF_DOOR registration remains an internal Client-object vtable +0x50 boundary, not one of the exported setup callbacks."
+    ],
+    "INFERRED": [
+      "The loader attach callback sequence establishes Client/Server initialization but is not the concrete descriptor-registration caller."
+    ],
+    "OPEN": [
+      "Which later engine object invokes Client vtable 0x121332A0 +0x50.",
+      "Whether callback [0x0046D844] or a later state transition indirectly constructs and submits descriptors.",
+      "The intermediate-record constructor/copy writer for +0x10C/+0x214."
+    ],
+    "CONTRADICTED": []
+  },
+  "decision": "Do not attribute EF_DOOR registration to the loader attach callbacks or add a manifest range from this executable-only boundary. The registration source remains an external/opaque engine-context edge.",
+  "next_preferred_step": "Use a module-validated runtime trace at the external registration boundary, or obtain a concrete engine-side receiver-vtable range before further static extraction."
+}

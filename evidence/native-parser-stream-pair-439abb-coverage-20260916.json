@@ -1,0 +1,29 @@
+{
+  "date":"2026-09-16",
+  "step":"bounded coverage check for 0x00439ABB",
+  "provenance":[
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:66354-66366",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:1-174"
+  ],
+  "classification":{
+    "PROVEN":[
+      "0x004365F1 performs one direct call to 0x00439ABB with arg1=[receiver+0] and then consumes returned EAX/EDX as a pair.",
+      "The available GoldenLand disassembly artifact contains the callsite and 0x004365F1 body but no decoded 0x00439ABB body or return-path instructions.",
+      "Therefore the return-pair interpretation cannot be advanced from the currently stored disassembly without importing additional target bytes."
+    ],
+    "INFERRED":[
+      "0x00439ABB is likely the provider that derives the two stream-descriptor DWORDs from the subobject pointer, but its operation class is not established."
+    ],
+    "OPEN":[
+      "0x00439ABB implementation and calling convention beyond the observed caller setup.",
+      "Meaning of returned EAX/EDX and receiver+0x520/+0x524.",
+      "Concrete stream subobject type and backing storage.",
+      "Producer of entry+0x2634."
+    ],
+    "CONTRADICTED":[
+      "Any claim that 0x00439ABB's return pair is already proven to be a range, mask, offset, or availability tuple."
+    ]
+  },
+  "decision":"Do not infer 0x00439ABB semantics from the single callsite; mark the target as coverage-blocked.",
+  "next_preferred_step":"Obtain module-validated bytes covering 0x00439ABB, then decode only that bounded routine."
+}
