@@ -175,6 +175,13 @@ def terminate_owned(pid, path):
             return
 
 
+def pml_activity(before, after):
+    size_growth = after.st_size > before.st_size
+    write_activity = after.st_mtime_ns > before.st_mtime_ns
+    return {"size_growth_verified": size_growth, "write_activity_verified": write_activity,
+            "capture_activity_verified": size_growth or write_activity}
+
+
 def active_procmon_capture(run_dir, pml_path):
     runs_root = (ROOT / "runs").resolve()
     run_dir = Path(run_dir).resolve(strict=True)
@@ -198,14 +205,16 @@ def active_procmon_capture(run_dir, pml_path):
     if len(pids) != 1:
         raise RuntimeError(f"expected one project-local Procmon64 process, found {len(pids)}")
     before = pml_path.stat()
-    time.sleep(1)
+    time.sleep(5)
     after = pml_path.stat()
-    if after.st_size <= before.st_size:
-        raise RuntimeError("Procmon PML did not grow during preflight; refusing unmonitored launch")
+    activity = pml_activity(before, after)
+    if after.st_size < before.st_size or not activity["capture_activity_verified"]:
+        raise RuntimeError("Procmon PML size and last-write time showed no capture activity; refusing unmonitored launch")
     if procmon_pids() != pids:
         raise RuntimeError("Procmon process changed during preflight; refusing launch")
     return {"pid": pids[0], "pml": str(pml_path), "size_before": before.st_size,
-            "size_after": after.st_size, "growth_verified": True}
+            "size_after": after.st_size, "mtime_before_ns": before.st_mtime_ns,
+            "mtime_after_ns": after.st_mtime_ns, **activity}
 
 
 

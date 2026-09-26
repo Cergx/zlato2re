@@ -3,8 +3,10 @@ import csv
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 
 from automation import monitored_run
+from automation.lifecycle import pml_activity
 
 
 class MonitoredRunTests(unittest.TestCase):
@@ -29,6 +31,12 @@ class MonitoredRunTests(unittest.TestCase):
         self.assertEqual(monitored_run._category("SetDispositionInformationFile", ""), "DELETE")
         self.assertEqual(monitored_run._category("SetRenameInformationFile", ""), "RENAME")
         self.assertEqual(monitored_run._category("CreateFile", "Disposition: Create"), "CREATE")
+
+    def test_preallocated_pml_activity_uses_last_write_time(self):
+        before = SimpleNamespace(st_size=0x70000000, st_mtime_ns=100)
+        after = SimpleNamespace(st_size=0x70000000, st_mtime_ns=200)
+        self.assertTrue(pml_activity(before, after)["capture_activity_verified"])
+        self.assertFalse(pml_activity(before, before)["capture_activity_verified"])
 
 
 if __name__ == "__main__":

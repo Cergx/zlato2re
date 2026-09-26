@@ -78,8 +78,8 @@ def prepare():
     pml = procmon_dir / "capture.pml"
     start_helper = procmon_dir / "start-procmon-elevated.cmd"
     stop_helper = procmon_dir / "stop-procmon-elevated.cmd"
-    _elevated_helper(start_helper, procmon,
-                     f"-accepteula -backingfile {pml} -quiet -minimized", "Procmon")
+    start_arguments = f"-accepteula -backingfile {pml} -quiet -minimized /Runtime 1800"
+    _elevated_helper(start_helper, procmon, start_arguments, "Procmon")
     _elevated_helper(stop_helper, procmon, "-terminate -quiet", "Procmon stop")
     manifest = {
         "run_id": run_id,
@@ -87,8 +87,7 @@ def prepare():
         "created_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "procmon": {"executable": str(procmon), "sha256": _sha256(procmon),
                     "expected_pml": str(pml), "baseline_processes": [],
-                    "start_helper": str(start_helper), "stop_helper": str(stop_helper),
-                    "start_arguments": f"-accepteula -backingfile {pml} -quiet -minimized"},
+                    "start_arguments": start_arguments},
         "scope": {"launcher": str(WORK / "dxwnd/dxwnd.exe"),
                   "game": str(WORK / "game/GoldenLand.exe"),
                   "protected_roots": list(PROTECTED_ROOTS)},
@@ -307,7 +306,27 @@ def continue_run(run_id, timeout=90):
     status = manifest.get("status")
 
     if status == "awaiting_procmon_uac":
-        proof = _capture_preflight(run_dir, pml)
+        try:
+            proof = _capture_preflight(run_dir, pml)
+        except BaseException as exc:
+            manifest["status"] = "capture_preflight_failed"
+            manifest["capture_preflight_error"] = f"{type(exc).__name__}: {exc}"
+            active = _procmon_processes()
+            expected = os.path.normcase(os.path.abspath(procmon))
+            owned = [(pid, path) for pid, path in active if path and
+                     os.path.normcase(os.path.abspath(path)) == expected]
+            stop = _stop_capture(procmon, owned[0][0]) if len(owned) == 1 and len(active) == 1 else {
+                "status": "not_stopped", "process_inventory": active}
+            manifest["procmon_stop"] = stop
+            if stop["status"] == "stop_failed":
+                manifest["status"] = "capture_preflight_stop_failed"
+            _write_manifest(manifest_path, manifest)
+            if manifest["status"] == "capture_preflight_stop_failed":
+                print(json.dumps({"status": manifest["status"], "run_id": run_id,
+                                  "helper_to_launch": manifest["procmon"]["stop_helper"],
+                                  "next": "Run the stop helper, approve UAC, then prepare a new run."}, indent=2))
+                return
+            raise RuntimeError(f"capture preflight failed; game launch refused: {exc}") from exc
         manifest["procmon_capture"] = proof
         manifest["status"] = "capture_verified"
         manifest["capture_verified_utc"] = dt.datetime.now(dt.timezone.utc).isoformat()
