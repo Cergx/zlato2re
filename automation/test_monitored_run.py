@@ -1,10 +1,13 @@
 """Boundaries for Process Monitor event scope and operation classification."""
 import csv
 import tempfile
+import io
+import json
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
+from contextlib import redirect_stdout
 
 from automation import monitored_run
 from automation.lifecycle import pml_activity
@@ -47,6 +50,31 @@ class MonitoredRunTests(unittest.TestCase):
         self.assertEqual(result["status"], "not_stopped")
         self.assertEqual(result["process_inventory"], inventory)
         stop.assert_not_called()
+
+    def test_unresolved_preflight_handoff_reports_inventory_and_expected_pml(self):
+        run_id = "20260925T135207.811590Z-083096db"
+        inventory = [(11, str(monitored_run.PROCMON)), (22, r"C:\Tools\Procmon64.exe")]
+        manifest = {"run_id": run_id, "status": "awaiting_procmon_uac", "procmon": {}}
+        manifest_path = Path("manifest.json")
+        run_dir = Path("run")
+        pml = Path("expected/capture.pml")
+        output = io.StringIO()
+        with patch.object(monitored_run, "_run_dir", return_value=run_dir), \
+                patch.object(monitored_run, "_read_manifest", return_value=(manifest_path, manifest)), \
+                patch.object(monitored_run, "_verify_expected", return_value=(monitored_run.PROCMON, pml)), \
+                patch.object(monitored_run, "_capture_preflight", side_effect=RuntimeError("ambiguous")), \
+                patch.object(monitored_run, "_stop_preflight_capture", return_value={
+                    "status": "not_stopped", "process_inventory": inventory,
+                    "matching_project_pids": [11]}), \
+                patch.object(monitored_run, "_write_manifest") as write_manifest, \
+                redirect_stdout(output):
+            monitored_run.continue_run(run_id)
+        handoff = json.loads(output.getvalue())
+        self.assertEqual(manifest["status"], "capture_preflight_stop_unresolved")
+        write_manifest.assert_called_once()
+        self.assertEqual(handoff["process_inventory"], [list(item) for item in inventory])
+        self.assertEqual(handoff["expected_pml"], str(pml))
+        self.assertIn("If the mapping is uncertain", handoff["next"])
 
 
 if __name__ == "__main__":

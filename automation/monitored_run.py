@@ -332,15 +332,18 @@ def continue_run(run_id, timeout=90):
             manifest["procmon_stop"] = stop
             if stop["status"] in {"not_stopped", "stop_failed"}:
                 manifest["status"] = "capture_preflight_stop_unresolved"
+                inventory = stop.get("process_inventory")
+                if inventory is None:
+                    inventory = stop.get("process_inventory_after_stop",
+                                          stop.get("process_inventory_before_stop", []))
                 _write_manifest(manifest_path, manifest)
                 print(json.dumps({"status": manifest["status"], "run_id": run_id,
-                                  "process_inventory": stop.get(
-                                      "process_inventory", stop.get("process_inventory_after_stop",
-                                                                    stop.get("process_inventory_before_stop", []))),
+                                  "expected_pml": str(pml), "process_inventory": inventory,
                                   "matching_project_pids": stop.get("matching_project_pids"),
-                                  "next": ("Do not run the all-instance stop helper. Review the inventory; "
-                                           "close only this run's project-local Procmon instance through its UI, "
-                                           "leave unrelated instances untouched, then prepare a new run.")}, indent=2))
+                                  "next": ("Do not run the all-instance stop helper. Inspect each Procmon UI's "
+                                           "backing-file path; close only an instance whose path exactly matches "
+                                           "this expected PML. If the mapping is uncertain, leave all instances "
+                                           "running and report the inventory.")}, indent=2))
                 return
             _write_manifest(manifest_path, manifest)
             raise RuntimeError(f"capture preflight failed; game launch refused: {exc}") from exc
