@@ -205,7 +205,7 @@ def active_procmon_capture(run_dir, pml_path):
     if len(pids) != 1:
         raise RuntimeError(f"expected one project-local Procmon64 process, found {len(pids)}")
     before = pml_path.stat()
-    time.sleep(5)
+    time.sleep(30)
     after = pml_path.stat()
     activity = pml_activity(before, after)
     if after.st_size < before.st_size or not activity["capture_activity_verified"]:

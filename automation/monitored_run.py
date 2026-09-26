@@ -156,7 +156,7 @@ def _stop_capture(procmon, pid):
     if not same:
         if any(p == pid for p, _ in active):
             raise RuntimeError("recorded Procmon PID now names a different image")
-        return {"status": "already_stopped"}
+        return {"status": "already_stopped", "verified_absent": True}
     try:
         result = subprocess.run([str(procmon), "-terminate", "-quiet"], cwd=ROOT,
                                 stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
@@ -171,6 +171,23 @@ def _stop_capture(procmon, pid):
         time.sleep(0.25)
     return {"status": "stop_failed", "returncode": result.returncode,
             "stdout": result.stdout, "stderr": result.stderr}
+
+
+def _stop_preflight_capture(procmon):
+    active = _procmon_processes()
+    if not active:
+        return {"status": "already_stopped", "verified_absent": True, "process_inventory": []}
+    expected = os.path.normcase(os.path.abspath(procmon))
+    owned = [(pid, path) for pid, path in active if path and
+             os.path.normcase(os.path.abspath(path)) == expected]
+    if len(active) != 1 or len(owned) != 1:
+        return {"status": "not_stopped", "process_inventory": active,
+                "matching_project_pids": [pid for pid, _ in owned]}
+    result = _stop_capture(procmon, owned[0][0])
+    result["process_inventory_before_stop"] = active
+    if result["status"] == "stop_failed":
+        result["process_inventory_after_stop"] = _procmon_processes()
+    return result
 
 
 def _stable_pml(pml):
@@ -311,21 +328,21 @@ def continue_run(run_id, timeout=90):
         except BaseException as exc:
             manifest["status"] = "capture_preflight_failed"
             manifest["capture_preflight_error"] = f"{type(exc).__name__}: {exc}"
-            active = _procmon_processes()
-            expected = os.path.normcase(os.path.abspath(procmon))
-            owned = [(pid, path) for pid, path in active if path and
-                     os.path.normcase(os.path.abspath(path)) == expected]
-            stop = _stop_capture(procmon, owned[0][0]) if len(owned) == 1 and len(active) == 1 else {
-                "status": "not_stopped", "process_inventory": active}
+            stop = _stop_preflight_capture(procmon)
             manifest["procmon_stop"] = stop
-            if stop["status"] == "stop_failed":
-                manifest["status"] = "capture_preflight_stop_failed"
-            _write_manifest(manifest_path, manifest)
-            if manifest["status"] == "capture_preflight_stop_failed":
+            if stop["status"] in {"not_stopped", "stop_failed"}:
+                manifest["status"] = "capture_preflight_stop_unresolved"
+                _write_manifest(manifest_path, manifest)
                 print(json.dumps({"status": manifest["status"], "run_id": run_id,
-                                  "helper_to_launch": manifest["procmon"]["stop_helper"],
-                                  "next": "Run the stop helper, approve UAC, then prepare a new run."}, indent=2))
+                                  "process_inventory": stop.get(
+                                      "process_inventory", stop.get("process_inventory_after_stop",
+                                                                    stop.get("process_inventory_before_stop", []))),
+                                  "matching_project_pids": stop.get("matching_project_pids"),
+                                  "next": ("Do not run the all-instance stop helper. Review the inventory; "
+                                           "close only this run's project-local Procmon instance through its UI, "
+                                           "leave unrelated instances untouched, then prepare a new run.")}, indent=2))
                 return
+            _write_manifest(manifest_path, manifest)
             raise RuntimeError(f"capture preflight failed; game launch refused: {exc}") from exc
         manifest["procmon_capture"] = proof
         manifest["status"] = "capture_verified"

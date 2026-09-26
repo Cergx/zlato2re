@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 
 from automation import monitored_run
 from automation.lifecycle import pml_activity
@@ -37,6 +38,15 @@ class MonitoredRunTests(unittest.TestCase):
         after = SimpleNamespace(st_size=0x70000000, st_mtime_ns=200)
         self.assertTrue(pml_activity(before, after)["capture_activity_verified"])
         self.assertFalse(pml_activity(before, before)["capture_activity_verified"])
+
+    def test_ambiguous_procmon_inventory_never_stops_instances(self):
+        inventory = [(11, str(monitored_run.PROCMON)), (22, r"C:\Tools\Procmon64.exe")]
+        with patch.object(monitored_run, "_procmon_processes", return_value=inventory), \
+                patch.object(monitored_run, "_stop_capture") as stop:
+            result = monitored_run._stop_preflight_capture(monitored_run.PROCMON)
+        self.assertEqual(result["status"], "not_stopped")
+        self.assertEqual(result["process_inventory"], inventory)
+        stop.assert_not_called()
 
 
 if __name__ == "__main__":
