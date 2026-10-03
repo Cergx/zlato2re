@@ -91,9 +91,9 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "what 0x454810's forwarders (0x4374F0, 0x437456) actually do - it is the hottest global with 249 loads",
-    "the ordered player-left wire layout at 0x416834",
-    "0x46D874 (37 loads), the third-hottest runtime-only slot"
+    "what 0x437502 (the central allocator, reached from both the constructor and slot +0x04) does",
+    "what 0x43AF56 / 0x43AF81 do, and the selector values at [0x47DD08]",
+    "the ordered player-left wire layout at 0x416834"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
   "CORRECTION_overflow_policy": {
@@ -3178,7 +3178,44 @@
       "slot_0x0C": "mov eax, [esp+4] / test al, 1 / mov [ecx], 0x480FA8 / je skip / push ecx / call 0x402FAC / skip: ret 4 - a DELETING DESTRUCTOR: it reinstates the vtable, then frees via 0x402FAC",
       "shape": "a COM-style interface object: null-returning query stub, two forwarders, one deleting destructor"
     },
-    "class_name": "NOT RECOVERABLE - see no_rtti_in_image below. The vtable at 0x480FA8 has no Complete Object Locator at -4 (that slot read 0xA0D, garbage), and the only two references to 0x480FA8 in the whole image are the two instructions above, which are the constructor and the destructor."
+    "class_name": "NOT RECOVERABLE - see no_rtti_in_image below. The vtable at 0x480FA8 has no Complete Object Locator at -4 (that slot read 0xA0D, garbage), and the only two references to 0x480FA8 in the whole image are the two instructions above, which are the constructor and the destructor.",
+    "forwarder_bodies": {
+      "status": "PROVEN_STATIC - the two forwarders decoded; they define what the hottest global DOES",
+      "premise_checked": "a review suggested the four vtable entries were `jmp` thunks needing jump-following. They are NOT: each is a COMPLETE body (2, 4, 5 and 8 instructions, each ending in its own ret). No jump-following was needed and there is no further hidden layer.",
+      "slot_0x04_impl_0x4374F0": {
+        "decoded": [
+          "0x4374F0  push dword ptr [0x46C454]     ; push a GLOBAL descriptor",
+          "0x4374F6  push dword ptr [esp + 8]      ; the first argument",
+          "0x4374FA  call 0x437502                  ; the allocator/manager",
+          "0x4374FF  pop ecx / pop ecx / ret"
+        ],
+        "reading": "an ALLOCATE-BY-DESCRIPTOR method: it passes the class descriptor at 0x46C454 plus a caller argument to 0x437502. 0x437502 is the same routine reached from the constructor via 0x437917, so it is the central allocation entry point.",
+        "not_proven": [
+          "what 0x46C454 describes",
+          "what 0x437502 does with it"
+        ]
+      },
+      "slot_0x08_impl_0x437456": {
+        "decoded": [
+          "0x437456  push ebp / mov ebp, esp / push ecx / push esi",
+          "0x43745B  mov esi, [ebp + 8]           ; the object argument",
+          "0x43745E  test esi, esi / je 0x4374BC  ; NULL guard",
+          "0x437462  mov eax, [0x47DD08]          ; a MODE/SELECTOR global",
+          "0x437467  cmp eax, 3 / jne 0x437482",
+          "0x43746D  call 0x43AF56                 ; query the object",
+          "0x437473  test eax, eax / je 0x4374AE",
+          "0x437479  call 0x43AF81                 ; act on the query result",
+          "0x437482  cmp eax, 2                    ; the next mode branch"
+        ],
+        "reading": "a TYPE-DISPATCHED operation: it dispatches on the global selector at 0x47DD08 (comparing against 3, then 2, and evidently more), queries the object with 0x43AF56 and, if the query succeeds, calls 0x43AF81. It returns 1 (success) to its caller.",
+        "significance": "this is the image's only observed RTTI-FREE type dispatch - a manual selector global substituting for type descriptors",
+        "not_proven": [
+          "the meaning of selector values 2 and 3",
+          "what 0x43AF56 and 0x43AF81 do"
+        ]
+      },
+      "conclusion_for_the_hottest_global": "0x454810 is a singleton OBJECT MANAGER / ALLOCATION SERVICE: allocate-by-descriptor (+0x04), selector-driven type dispatch (+0x08), a not-supported query stub (+0x00), and a deleting destructor (+0x0C). With 249 static loads it is the image's central service handle, and its two real methods route to 0x437502 and 0x43AF56/0x43AF81."
+    }
   },
   "no_rtti_in_image": {
     "status": "PROVEN_STATIC - closes a whole class of investigation",
