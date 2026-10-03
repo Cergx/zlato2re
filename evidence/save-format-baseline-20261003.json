@@ -477,6 +477,13 @@
                 "what each bit denotes",
                 "why exactly one bit flips between these particular characters"
               ]
+            },
+            "STRUCTURE": {
+              "status": "PROVEN_STATIC - bitfield structure confirmed; per-bit identity UNKNOWN",
+              "key_finding": "d60-d69 are ALL ZERO in the same 7 slots where region C is zero (0, 1, 4, 5, 7, 8, 9) and populated in exactly the same 3 slots (2, 3, 6). Regions C and D co-occur PERFECTLY, so they are ONE conditional sub-record present only for the three advanced Thief-variant characters, not two independent blocks.",
+              "differing_bits": "42 individual bits vary across the 10 slots (of 320 possible), confirming the bitfield reading. But the varying bits separate only TWO groups (populated vs not) plus a handful unique to slot 9, so NO bit discriminates between slots 2, 3 and 6 - which is why the per-bit identity stays undecidable from this corpus.",
+              "slots_3_and_6_near_identical": "slots 3 and 6 share d60, d61, d64, d65, d66, d67 and d69 EXACTLY, differing only in d62, d63 and d68 - despite d43 differing substantially (16395 vs 17450). The block is far more stable than the progression counter, which suggests per-quest or per-scenario state rather than character attributes (an INFERENCE from stability, not an identification).",
+              "still_undecidable": "which bit means what; there is no slot-level variance left to correlate any bit against a known value"
             }
           }
         },
@@ -525,8 +532,8 @@
     "evidence/native-tutorial-dialogue-20261003.json": "its 'pre_existing_saves' note, which described slot0-9 and Вертас.hero without their formats"
   },
   "open": [
-    "region C: d43's count and d44/d45's meaning; d46 UNRESOLVED - only 2 of 10 slots identify a character, so no level comparison is possible",
-    "region D (d60-69) bit meanings - the last hero-region group",
+    "region D bit identity - co-occurs perfectly with region C, looks like per-scenario state, but no bit discriminates slots 2/3/6",
+    "region C: d43's count and d44/d45's meaning; d46 UNRESOLVED",
     "the .cs parser - three routes closed; the fourth needs a runtime capture this mode forbids"
   ],
   "candidate_breakpoints": [
