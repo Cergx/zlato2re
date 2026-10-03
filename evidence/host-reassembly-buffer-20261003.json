@@ -91,7 +91,7 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "the semantics of player-left fields 1, 2 and 6; fields 3/4 are an inferred coordinate pair",
+    "what 0x40A320 constructs - it publishes the object that receives the departed player's name",
     "the .cs field semantics - the offset branch is CLOSED; needs the Server.dll parser",
     "hero record regions B, C, D identity"
   ],
@@ -3164,6 +3164,31 @@
           "the meaning of fields 1, 2 and 6",
           "whether fields 3/4 are coordinates (inferred from adjacency and type, NOT proven)",
           "how the name reaches the notifier's '%s' given the single-argument call"
+        ]
+      },
+      "CORRECTION_destinations_were_imprecise": {
+        "status": "PROVEN_STATIC - two corrections",
+        "the_aliasing_claim_is_FALSE": "it was suggested that fields 1 and 6 both WRITE [esp + 0x1328] and that field 6 therefore overwrites field 1. Decoding the window shows **nothing writes [esp + 0x1328] in this function** - it is READ five times (0x41670E, 0x416735, 0x416747, 0x4167D0, 0x416828). [esp + 0x1328] holds the STREAM BASE (this + 0x11C), so the six fields are independent and there is no aliasing.",
+        "my_own_imprecision": "an earlier note on this node recorded 'f1 u32 -> edx' and 'f6 u32 -> edx, back into the same [esp + 0x1328] window'. Both are wrong: edx is LOADED FROM [esp + 0x1328] by `mov edx, dword ptr [esp + 0x1328]`, not loaded from the reader's return value. The reads return eax and are consumed locally.",
+        "the_adjacent_pair_claim_SURVIVES": "fields 3 and 4 remain an adjacent signed pair at [esp + 0x8] and [esp + 0xC] - that part of the suggestion is correct and is a genuine structural fact, though its meaning as coordinates is still only an inference."
+      },
+      "global_0x454800_identity": {
+        "status": "PROVEN_STATIC - an object pointer with exactly two writes",
+        "store_site_1": {
+          "addr": "0x42CB59",
+          "code": "mov dword ptr [0x454800], eax",
+          "context": "eax comes from [ebp - 0x14], loaded at 0x42CB56 AFTER a call to 0x40A320 - so this is an object returned by a factory or lookup being published to the global."
+        },
+        "store_site_2": {
+          "addr": "0x42D989",
+          "code": "mov dword ptr [0x454800], 0",
+          "context": "immediately after `push 1 / mov eax, [ecx] / call [eax + 0x14]` - a virtual call followed by clearing the global, i.e. a SHUTDOWN/teardown path."
+        },
+        "reading": "0x454800 is a globally published OBJECT POINTER: set once from a factory result and cleared during teardown. It is consistent with the client/player object that receives the departed player's name - but the concrete class is NOT established, and 0x40A320 was not decoded.",
+        "not_proven": [
+          "what 0x40A320 constructs",
+          "whether this is specifically the client or player object",
+          "which 0x454810 method is invoked on it afterwards"
         ]
       }
     }
