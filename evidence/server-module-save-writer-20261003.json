@@ -428,14 +428,8 @@
       "layout": [
         {
           "offset": 0,
-          "bytes": 7,
-          "content": "ASCII 'BT_SCRN ' including the trailing space"
-        },
-        {
-          "offset": 7,
-          "type": "byte",
-          "value": 32,
-          "content": "the trailing space of the tag"
+          "bytes": 8,
+          "content": "ASCII 'BT_SCRN ' - the 7 tag characters plus a trailing space"
         },
         {
           "offset": 8,
@@ -465,7 +459,8 @@
         }
       ],
       "where_variation_begins": "from offset 20 onward the bytes differ per slot - zero in slot0, 4, 7 and 9, non-zero in slot1, 2, 3, 5, 6 and 8 - so offsets 8, 12 and 16 are fixed world constants and per-save state begins at offset 20",
-      "significance": "a parser can skip the fixed 20-byte preamble of the BT_SCRN chunk and treat everything from offset 20 as per-save world state"
+      "significance": "a parser can skip the fixed 20-byte preamble of the BT_SCRN chunk and treat everything from offset 20 as per-save world state",
+      "tag_field_width": "8 bytes: the 7 characters 'BT_SCRN' plus a trailing space (0x20). The code literal is written 'BT_SCRN ' with the same trailing space. This is consistent with the first payload field starting at +8."
     }
   },
   "tooling_correction_2": {
