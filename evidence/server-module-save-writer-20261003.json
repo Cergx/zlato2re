@@ -889,23 +889,18 @@
               "depth": "two derefs",
               "distinct_slots": 9,
               "highest": "+0x34 (the 14th method)",
-              "distribution": {
-                "+0x008 slot 2": "x3",
-                "+0x00C slot 3": "x4",
-                "+0x014 slot 5": "x4",
-                "+0x018 slot 6": "**x13**",
-                "+0x01C slot 7": "x3",
-                "+0x024 slot 9": "x1",
-                "+0x028 slot 10": "x2",
-                "+0x02C slot 11": "x1",
-                "+0x034 slot 13": "x1"
-              },
-              "reading": "a **14-method interface whose slot 6 is dominant (13 call sites)** - the same shape as FACTORY's slot 51: one central method invoked repeatedly, the rest occasional.",
-              "note": "this is the object whose slot +8 consumes the region record; +8 is not in the counted set, so slot +8 is used at a site this scan does not cover",
               "supersedes": [
                 "'>=17 methods' (field reads)",
                 "'0 offsets' (wrong depth)"
-              ]
+              ],
+              "DISTRIBUTION_WITHDRAWN": {
+                "status": "WITHDRAWN - the 9-slot distribution is BOTH contaminated and incomplete; it is not a measurement",
+                "contamination_proved_by_hand": "`0x1402A747 mov edx,[ecx]` then `0x1402A749 call dword ptr [edx+0x1C]` - reported as a G1 slot `+0x01C`. But the FACTORY global is loaded at `0x1402A757`, i.e. AFTER this call, and `edx` is not provably derived from the G1 load. The tracker attributed a **FACTORY dispatch to G1**.",
+                "incompleteness_proved_by_hand": "slot **+8** demonstrably exists on G1 - observed directly at `0x140329A4` - yet it was absent from the counted set. Reason: at `0x14032988 mov ebx,[ecx]` the vtable is loaded, and the call `0x1403298F call [ebx]` follows, but the **G1 load `0x14032991 mov ecx,[0x14088E14]` comes AFTERWARD**. The tracker starting at a global load cannot see a vtable load that precedes it, so it misses sites whose provenance is outside its window.",
+                "what_this_means": "a scan that both mis-attributes slots and misses a slot it was directly shown is not producing data. **The earlier framing of a missing slot as a 'coverage gap' was wrong - it is a scanner defect.**",
+                "survives": "the qualitative shape only: G1 is a vtable holder reached through a double deref, and at least one method (slot +8) consumes the 32-byte region record by pointer with an out-parameter. FACTORY slot `+0xCC` at 94 verified call sites remains sound - it was counted at the correct one-deref depth and verified directly.",
+                "correct_next_step": "backward dataflow instead of forward: seed from the KNOWN dispatch at 0x140329A4 and walk BACKWARD to prove provenance, rather than seeding at a global load and walking forward. Per-site hand verification is required before any slot count is recorded."
+              }
             },
             "G2_0x14088E18": {
               "vtable_slots": 0,
