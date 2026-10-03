@@ -93,8 +93,8 @@
   "open": [
     "the MEANING of each of the 32 message types - the table is recovered, the semantics are not",
     "handler bodies, starting with the stream-reading types (9, 13, 28 use the sequence reader; 29 reads two signed u16)",
-    "0x416C84, which reaction B delegates to",
-    "the shared fields obj + 0x2124 / +0x2128 and the buffer at obj + 0x11C"
+    "which literal the out-of-range path 0x41036A actually uses - 0x4817CC is the likely candidate but was not traced to an instruction",
+    "0x416C84, which reaction B delegates to"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
   "CORRECTION_overflow_policy": {
@@ -833,7 +833,7 @@
         "reading": "shorter than reaction A: it delegates straight to 0x416C84 with this and one argument, then returns. The two peers therefore have genuinely different reaction bodies.",
         "not_decoded": "0x416C84 and the jle target 0x415ED5"
       },
-      "conclusion": "the two peers share a data structure (obj+0x11C buffer, +0x2124 count, +0x2128 cursor) and a gate, but not a reaction: A parses a 32-range type byte and produces a string, B delegates to 0x416C84. The shared fields are now the most useful next target, since three independent sites converge on them.",
+      "conclusion": "the two callers share a data structure (obj+0x11C buffer, +0x2124 count, +0x2128 cursor) and a gate, but not a reaction. Reaction A is the server-message parser and dispatches 32 message types; reaction B delegates to 0x416C84. The literals establish that the peer is a SERVER, so reaction A is the client side of a client-server protocol.",
       "not_proven": [
         "what the 32-range byte selects",
         "the contents of the string at 0x481788 and the meaning of the 0x47F2E8 buffer",
@@ -1047,13 +1047,71 @@
     },
     "parse_function_named": {
       "status": "PROVEN_STATIC",
-      "finding": "the literal at 0x481788 is 'Client : ParseServerMessage : Bad server message'",
-      "implication": "the parser at 0x4100EC is ParseServerMessage, and the architecture is CLIENT-to-SERVER, not two symmetric peers. This corrects the earlier 'two separate peers' framing in this file: the two dispatcher callers are better read as two CLIENTS, or as a client handling messages from two server sessions.",
-      "related_literal": {
-        "va": "0x4817CC",
-        "text": "Client : ParseServerMessage : Illegible server m..."
+      "finding": "the parser at 0x4100EC is ParseServerMessage, and the peer is a SERVER",
+      "literals": [
+        {
+          "va": "0x481788",
+          "text": "Client : ParseServerMessage : Bad server message",
+          "file_offset": "0x4E788"
+        },
+        {
+          "va": "0x4817CC",
+          "text": "Client : ParseServerMessage : Illegible server m[essage]",
+          "file_offset": "0x4E7CC"
+        }
+      ],
+      "where_0x481788_is_used": [
+        {
+          "va": "0x410125",
+          "text": "mov eax, 0x481788"
+        },
+        {
+          "va": "0x410132",
+          "text": "mov edi, 0x481788"
+        },
+        {
+          "context": "the ADVANCE path of reaction A: copies the literal into a stack buffer, then `push 0x4450B8 / push eax / call 0x43741C` - i.e. a log/assert call carrying the 'Bad server message' text"
+        }
+      ],
+      "corrected_framing": "an earlier note in this file called the two dispatcher callers 'separate peers'. The 'Client :' log prefix says the host is a CLIENT and the peer is a SERVER, so the correct reading is two clients, or one client with two server sessions - not two symmetric endpoints. This does not contradict evidence/host-networking-20261003.json: Server.dll is the game's own world-simulation module and imports no sockets, while the network peer is remote.",
+      "scope": "the strings name the function and its log prefix; they do not prove a reachable session in the shipped build"
+    },
+    "diagnostic_paths": {
+      "status": "PROVEN_STATIC for what each path is; the exact log call signature is PARTIALLY decoded",
+      "bad_server_message_path": {
+        "literal": "0x481788 'Client : ParseServerMessage : Bad server message'",
+        "reached_from": "the ADVANCE path of reaction A (0x41011A-0x410158), NOT from the type-dispatch table",
+        "sequence": [
+          "0x410125  mov eax, 0x481788",
+          "0x41012A  test eax, eax / je 0x4103AF",
+          "0x410132  mov edi, 0x481788",
+          "0x41013B-0x410147  byte-copy loop into [esp + 8]",
+          "0x41014D  push 0x4450B8",
+          "0x410152  push eax",
+          "0x410153  call 0x43741C"
+        ],
+        "reading": "when a new record becomes available (the cursor exceeds the count) the parser emits a 'Bad server message' diagnostic through 0x43741C, whose first argument is the string at 0x4450B8 (empty at rest) and second the literal",
+        "note": "this is a DIAGNOSTIC path, not a type handler - it carries no message-type semantics"
       },
-      "scope": "the strings name the function and its log prefix; they do not by themselves prove a reachable network session"
+      "CORRECTION_of_a_review_claim": "an external review proposed that the table entry 0x41010C is the 'bad message' diagnostic and that 0x41036A is the illegible/out-of-range one. Decoding refutes this: 0x41010C is the LOOP HEAD - `mov eax, [ebx + 0x2128] / cmp eax, [ebx + 0x2124] / jle 0x41015D / ... / call 0x412E6C / cmp edx, 0x1F` - i.e. the same code that precedes the dispatch, which is why types 1 and 6 loop rather than act. The 'Bad server message' literal is reached only from the advance path. The claim that 0x41036A is the out-of-range diagnostic is CONSISTENT with the `ja 0x41036A` at 0x410179, but the literal it uses was not isolated (0x4817CC is referenced from this function's vicinity and is the likely 'Illegible server message' text, not confirmed by an instruction trace in this pass).",
+      "types_1_and_6": {
+        "status": "PROVEN_STATIC",
+        "reading": "both map to 0x41010C, the loop head, so they RE-ENTER the dispatch loop without acting on the type - recognised but not yet handled, or deliberate no-ops",
+        "not_claimed": "which of the two it is; no comment string for either was found"
+      },
+      "minus_one_sentinel_path": {
+        "address": "0x4103C0",
+        "decoded": [
+          "0x4103C0 mov ebp, [esp]",
+          "0x4103C3 jmp 0x410360"
+        ],
+        "reading": "the -1 return from read_u8 exits the parse loop cleanly with no diagnostic - consistent with END-OF-STREAM rather than an error",
+        "status": "PROVEN_STATIC for the control flow; the interpretation as end-of-stream is an inference from the absence of any log call"
+      },
+      "0x4450B8": {
+        "status": "PROVEN_STATIC",
+        "detail": "pushed as the first argument to 0x43741C on the diagnostic path; empty at rest, so it is a runtime-populated buffer rather than a format string"
+      }
     }
   }
 }
