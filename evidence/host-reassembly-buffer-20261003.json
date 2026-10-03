@@ -1874,11 +1874,11 @@
           "scalar_read_sites": 20,
           "loop_arrays": 3,
           "wire_fields_total_static_minimum": 60,
-          "note": "the 3 arrays are FIXED-SIZE (27, 9, 4), not variable-length - see CORRECTION_type20_arrays_are_FIXED_SIZE. The wire field count for type 20 IS bounded and computable.",
+          "note": "fully fixed-size; the earlier variable-length and server-sized readings are both withdrawn",
           "total": "20 scalars + 27 u8 + 9 i8 + 4 i16 = 60 fields, all fixed-size",
           "SUPERSEDED": "the 'fixed 60-field record' claim was based on counting primitive-reader call sites in the leaf body. Leaf 0x411554 also calls 0x412FD0, a bulk byte-string reader, so the record has an additional length-supplied byte string whose size is NOT fixed. The three constant-bound arrays (27 u8, 9 i8, 4 i16) and the 20 scalars are still verified.",
-          "corrected": "20 scalars + 27 u8 + 9 i8 + 4 i16 (all constant-bounded, verified) PLUS one length-supplied byte string via 0x412FD0. The wire size is therefore NOT fully constant; only the first four components are.",
-          "group": "MIXED: 3 constant-bounded arrays + 1 server-supplied byte string"
+          "corrected": "20 scalars + 27 u8 + 9 i8 + 4 i16 + byte-strings of 12, 6 and 36 bytes. Every length is a compile-time constant; the record size is computable and nothing is server-sized.",
+          "group": "FIXED: all arrays and byte-strings are constant-bounded"
         },
         "scalar_fields_in_order": [
           {
@@ -2007,7 +2007,7 @@
           "removed_1": "'the exact count source for each of the three arrays (each appears to be fed by a nearby scalar, unconfirmed)' - DISPROVED. The counts are immediate constants (0x1B, 9, 4) compared by `cmp ebx, imm8`; no count field is read from the stream at all.",
           "removed_2": "'whether the three arrays share one length or have independent lengths' - DISPROVED. Each has its own independent compile-time constant."
         },
-        "PROVEN_NOT_FULLY_FIXED": "type 20 is NOT a fixed-size record. 20 scalars + 27 u8 + 9 i8 + 4 i16 are constant and verified, but 0x412FD0 appends a byte string of caller-supplied length, so the wire size is not computable."
+        "PROVEN_NOT_FULLY_FIXED": "WITHDRAWN - this claim was based on 0x412FD0's signature rather than its call sites. All three counts are constants (12, 6, 36), so type 20 IS fully fixed-size."
       },
       "NOT_PROVEN_call_counts_are_not_field_counts": {
         "status": "WARNING - generalises to every leaf in this file",
@@ -2357,11 +2357,37 @@
               "0x413015  ret 8"
             ],
             "reading": "reads exactly `count` bytes into a caller-supplied destination, where count is a stack argument. The bound is the CALLER's value, not a constant and not a wire field.",
-            "consequence_for_type_20": "type 20 has a FOURTH data element: one length-supplied byte string. The earlier decomposition (20 scalars + 27 u8 + 9 i8 + 4 i16) counted only calls to the primitive readers in the leaf body and MISSED this. The three constant-bound arrays are unaffected and remain verified.",
+            "consequence_for_type_20": "type 20's three byte-strings are constant-bounded (12/6/36) and need no clamping. The earlier 'variable-length' classification is withdrawn.",
             "not_proven": [
               "who supplies the count for type 20",
               "whether the destination is a fixed buffer or a heap block"
-            ]
+            ],
+            "count_source": {
+              "status": "PROVEN_STATIC - RESOLVED, and it REVERTS the earlier 'not fixed-size' claim",
+              "all_three_call_sites": [
+                {
+                  "addr": "0x41180A",
+                  "count_push": "push 0xC  (12)",
+                  "dest": "lea eax, [esp + 0xB0]",
+                  "bytes": 12
+                },
+                {
+                  "addr": "0x41184B",
+                  "count_push": "push 6",
+                  "dest": "lea eax, [esp + 0xF0]",
+                  "bytes": 6
+                },
+                {
+                  "addr": "0x41185C",
+                  "count_push": "push 0x24 (36)",
+                  "dest": "lea eax, [esp + 0xF6]",
+                  "bytes": 36
+                }
+              ],
+              "finding": "type 20 calls 0x412FD0 THREE times and every count is an IMMEDIATE CONSTANT (12, 6, 36) - not a stream value and not a caller variable. The lengths are compile-time.",
+              "REVERT": "the previous two revisions stated type 20 was 'NOT fixed-size' because 0x412FD0 takes a 'caller-supplied' length. That was an inference from the helper's SIGNATURE, not from the call sites. The actual arguments are constants, so type 20 IS a fixed-size record after all.",
+              "corrected_decomposition": "20 scalars + 27 u8 + 9 i8 + 4 i16 + 3 byte-strings of 12, 6 and 36 bytes = a constant-size record with no server-supplied lengths anywhere."
+            }
           },
           "0x410B2C_used_by_type_8": {
             "insns": 364,
@@ -2417,7 +2443,28 @@
                 "role": "MASK + STRUCT COPY - contributes NO stream fields"
               },
               "resolved_conclusion": "all four of 0x410B2C's callees are now accounted for: 0x413018 (x2) is the ONLY source of stream reads, while 0x410A5C and 0x410AC8 each apply a 14-bit mask (0x3FFF) and copy a 0x28-byte record, and 0x4131D4 is a struct copy. There is NO hidden read path, so type 8's field count is not an undercount: its record is 3 direct reads plus two bit-7-flagged groups from the 0x413018 calls, and nothing else reads the stream.",
-              "why_the_mask_matters": "0x3FFF masks to 14 bits, implying at least one of the copied fields is a bounded sub-range rather than a full dword - the same packing discipline seen in type 22. NOT decoded: which field the mask applies to."
+              "why_the_mask_matters": {
+                "CORRECTION": "an earlier note equated the 0x3FFF mask with type 22's wire-level bit packing. That was wrong: type 22's fields come from `sar`+`and` on ONE u32 that carries several fields at once, whereas this mask is applied to a value ALREADY LOADED FROM AN OBJECT FIELD, not unpacked from a wire word.",
+                "actual_context_0x410A5C": [
+                  "0x410A65  mov edx, [ebp + 0xF65B0]   ; load an OBJECT FIELD (not the stream)",
+                  "0x410A6B  mov eax, edx",
+                  "0x410A6D  and eax, 0x3FFF            ; clamp to 14 bits",
+                  "0x410A76  add eax, eax               ; x2",
+                  "0x410A7C  add eax, eax               ; x4  -> total x4"
+                ],
+                "actual_context_0x410AC8": [
+                  "0x410AD1  mov edx, [edi + 0x1965B4]  ; a DIFFERENT object field, +0xA0004 further on",
+                  "0x410AD9  and eax, 0x3FFF            ; clamp to 14 bits",
+                  "0x410AE6  lea ebp, [eax + eax*4]     ; x5",
+                  "0x410AE9  lea ebx, [edi + ebp*8 + 0xF65B4]  ; use as a STRIDE into the object"
+                ],
+                "reading": "the masked value is an INDEX or STRIDE into a large object array, not a wire field at all. Neither mask affects the message encoding.",
+                "not_proven": [
+                  "what object the fields at +0xF65B0 / +0x1965B4 belong to",
+                  "what the arrays are indexed for"
+                ],
+                "reimplementation_consequence": "NO wire-format effect. Recording type 8 as carrying bounded sub-range fields would be wrong - its wire fields are full width. This is internal object bookkeeping."
+              }
             }
           },
           "0x413018_used_by_types_15_16": {
