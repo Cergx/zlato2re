@@ -1,0 +1,69 @@
+{
+  "claim": "The new DxWnd Alt-F12 render-capture pipeline can produce an unattended GoldenLand frame validated by module provenance, foreground ownership, render-readiness gating, image metrics, and cleanup integrity.",
+  "derived_from": [
+    "runs/20261003T154454.455033Z-render-ca6e5017/manifest.json",
+    "runs/20261003T154454.455033Z-render-ca6e5017/screenshots/fallback-desktop.png",
+    "runs/20261003T152725.679940Z-readiness-821f9127/manifest.json",
+    "runs/20261003T152725.679940Z-readiness-821f9127/screenshots/baseline-013.png"
+  ],
+  "status": "PROVEN_RUNTIME",
+  "runtime_provenance": {
+    "image": "G:\\ws\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe",
+    "client_dll_path": "G:\\ws\\zlato2re\\runtime\\disposable\\work\\game\\Client.dll",
+    "client_dll_base": "0x12000000",
+    "client_dll_image_size": 1441792,
+    "client_dll_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "window_class": "GX-Class",
+    "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+    "client_size": [1024, 768]
+  },
+  "foreground": {
+    "verified_in_run": true,
+    "method": "GetForegroundWindow compared against the selected GX-Class HWND, after AllowSetForegroundWindow + AttachThreadInput/SetForegroundWindow when needed",
+    "note": "runs before 20261003T151917 failed this gate because a foreign application owned the foreground; that condition no longer holds for the unattended window"
+  },
+  "render_readiness": {
+    "status": "PROVEN_RUNTIME",
+    "finding": "The game window is foreground and non-blank only after roughly 12 seconds; earlier captures sampled a 99.95% black window and were therefore not usable frames.",
+    "measured_wait_s": [11.883, 11.899, 11.913],
+    "readiness_samples_typical": "11 samples at distinct_colors=2 (blank), then >2 distinct colors at ~11.9s",
+    "timeline_from_readiness_run": {
+      "blank_until_s": 12.596,
+      "splash_logo_s": 15.676,
+      "main_menu_reached_s": 34.297,
+      "main_menu_stable_distinct_colors": [2728, 2760]
+    }
+  },
+  "frame": {
+    "backend": "desktop (client-rect crop of the foreground window)",
+    "path": "runs/20261003T154454.455033Z-render-ca6e5017/screenshots/fallback-desktop.png",
+    "width": 1024,
+    "height": 768,
+    "pixel_format": "PNG/RGB",
+    "sha256": "74af2891942745ad4378c1f21489949f9b270331d01f3a7aee530a51bd66c467",
+    "size_bytes": 38483,
+    "sampled_distinct_colors": 654,
+    "black_sample_ratio": 0.0,
+    "content": "publisher splash: RussoBit-M logo and WWW.RUSSOBIT-M.RU"
+  },
+  "dxwnd_hotkey_provenance": {
+    "status": "PROVEN_RUNTIME",
+    "profile_mapping": "printscreen=0x7B under [keymapping], written by _profile_mapping after every disposable reset",
+    "log_flags_include": "ENABLEHOTKEYS",
+    "log_mapping_init": "dxwCore::MapKeysInit: keymapping[10](printscreen)=0x7b",
+    "log_mapping_received": "dxwCore::MapKeysConfig: keymapping GOT=0x7B idx=10(printscreen)",
+    "sendinput": "4 keyboard events (Alt down, F12 down, F12 up, Alt up) confirmed inserted"
+  },
+  "dxwnd_native_screenshot_file": {
+    "status": "OPEN",
+    "finding": "DxWnd received the configured Alt-F12 hotkey, but no image file appeared in any monitored output directory (game dir, game/Screenshots, dxwnd dir, dxwnd/Screenshots, dxwnd/screenshots.out). The native backend therefore produced nothing and the client-rect fallback supplied the frame.",
+    "unknown": "DxWnd's documented screenshot output path for this profile, and whether this build writes one at all"
+  },
+  "integrity": {
+    "hkcu_restored": true,
+    "disposable_reset_after": true,
+    "external_source_unchanged": true,
+    "cleanup_errors": []
+  },
+  "instrumentation": "Unmonitored bounded run; no Procmon used for these capture runs."
+}

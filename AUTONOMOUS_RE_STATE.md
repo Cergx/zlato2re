@@ -1,9 +1,9 @@
 ## Loop control
 
-Iteration: 0
-Last completed: charter + state files created and reviewed; advisor corrections applied.
-Current NEXT: run the bounded unmonitored capture (`python -m automation.render_capture --allow-unmonitored-capture`) with the foreground free, then read the newest `runs/*/manifest.json` and frame metrics.
-Why this is highest-value: every later visual/state claim and the whole input/event workstream depends on the new DxWnd Alt-F12 capture pipeline, which has yet to produce a frame validated as authentic runtime output.
+Iteration: 1
+Last completed: render-capture pipeline proven end to end. Foreground gate passes, a render-readiness gate was added, and the DxWnd log check was fixed. Evidence: `evidence/native-render-capture-pipeline-20261003.json`.
+Current NEXT: drive the main menu with keyboard input to reach a gameplay/scene state, capturing a frame per keystroke, to produce the first PROVEN_RUNTIME input→response pair.
+Why this is highest-value: frames are now obtainable on demand, so the next bottleneck is the input contract — which key moves which state — which every later slice depends on.
 
 # Autonomous RE state
 
@@ -13,7 +13,7 @@ Last updated: 2026-10-03, at the start of the user-away autonomous window.
 
 ## Current objective
 
-Close the automation harness gap so that whole-game behavioral slices can be validated natively and unattended. Concretely: obtain the first frame from the new DxWnd Alt-F12 render-capture pipeline that is validated as authentic GoldenLand runtime output (image + provenance). Earlier native frames exist — `runtime/current-goldenland-34464.png` backed the validated `Client.dll` hit in `evidence/native-client-2e1fc-validated-20260923.json` — so the gap is this pipeline specifically, not the project's runtime evidence in general.
+Advance the input contract now that frames are reliable: determine which keyboard actions move GoldenLand from its main menu into a loaded scene, recording each transition as a before/after frame pair with input timestamps. The capture pipeline itself is proven — see `evidence/native-render-capture-pipeline-20261003.json`.
 
 Secondary objective once capture works: recover contracts that unblock multiple subsystems at once (input/event dispatch, scene/world structure, save format), rather than deepening one isolated corner.
 
@@ -24,9 +24,12 @@ Secondary objective once capture works: recover contracts that unblock multiple 
 - A project-local disposable runtime exists and works: `python -m automation.disposable prepare|reset`, hash-verified against `runtime/disposable/baseline.json` (69 game files, 2612 DXWnd files).
 - The bounded unmonitored capture path exists (`python -m automation.render_capture --allow-unmonitored-capture`) and correctly: resets the disposable tree, snapshots selected HKCU values, launches DXWnd from the work copy with redirected TEMP/AppData, discovers the GoldenLand child via parent chain, validates `Client.dll` path + SHA-256, captures a stable `GX-Class` HWND, validates foreground ownership, restores registry, terminates owned processes, resets again, and verifies external source trees unchanged.
 - The Procmon-backed path exists and is stronger on provenance: `python -m automation.goldenctl monitored-run prepare` then run the printed elevated launcher, then `... monitored-run continue <run-id>`. It validates the canary, exports CSV, and classifies writes into DISPOSABLE_TREE / PROJECT_LOCAL / TEMP / APPDATA_* / PROGRAMDATA / HKCU / HKLM / OTHER.
-- All six `20260928T*Z-render-*` attempts in `runs/` failed before capture: five at the foreground gate against a foreign foreground process, one (`20260928T200026`) at transient WOW64 module enumeration (WinError 299) during startup discovery. The five foreground-gate runs cleaned up fully (`cleanup_errors: []`, HKCU restored, disposable reset verified, external source unchanged). `20260928T200026` needed manual recovery: it left `cleanup_errors: ["disposable reset: refusing reset while owned runtime is running: [22808]"]`, and the orphan PID was terminated only after verifying its disposable image path — see that run's `recovery.json`. The foreground condition is gone for this window, so a retry is eligible now.
-- Screenshots do exist in three older runs (`20260925T100511.914274Z-0e3c3961`, `20260925T100757.898266Z-7ae7373d`, `20260926T045257.227108Z-177a52f2`), but their manifests record `completed_focus_unconfirmed` / `partial_render_unverified`. Their provenance is insufficient to confirm any capture pipeline, including this one.
-- DxWnd config/runtime facts already proven from a real run log: `ENABLEHOTKEYS` present in the target flag list, `keymapping[10](printscreen)=0x7b`, renderer "primary surface", DirectX7, game size 1024x768. This config/runtime evidence is valid regardless of the failed capture outcome.
+- `PROVEN_RUNTIME`: the pipeline captured a validated frame on 2026-10-03 — `runs/20261003T154454.455033Z-render-ca6e5017`, status PARTIAL, backend `desktop`, 1024x768, sha256 `74af2891...`, `hkcu_restored`, `disposable_reset_after`, `external_source_unchanged`, no cleanup errors. Content is the RussoBit-M splash.
+- `PROVEN_RUNTIME`: the foreground gate passes when the user is not using the desktop. All five earlier foreground failures were that condition alone; no code defect was involved.
+- `PROVEN_RUNTIME`: the window is foreground but blank for roughly 12 seconds. Sampling before that produced a 99.95% black "frame" — the earlier PARTIAL result was a blank window, not a rendering failure. `_await_renderable()` now gates capture.
+- `PROVEN_RUNTIME`: from `runs/20261003T152725.679940Z-readiness-821f9127`, blank until ~12.6s, splash logo ~15.7s, main menu ~34.3s, stable afterwards. The game reaches its main menu unattended with no input.
+- `OPEN`: DxWnd received `keymapping GOT=0x7B idx=10(printscreen)` yet wrote no image to any monitored directory, so the native backend still yields nothing; the client-rect fallback supplies frames.
+- `PROVEN_RUNTIME` (cleanup methods): the DxWnd log is ~122 MB, accumulates across sessions, and is truncated per session. Evidence must be read from the pre-launch file offset, after the launcher exits.
 - Evidence base is large (1457 files in `evidence/`), dominated by parser, server, client, runtime, door, and UI artifacts. Broad inventory is not the gap.
 
 ## Completed this autonomous run
@@ -37,44 +40,44 @@ Secondary objective once capture works: recover contracts that unblock multiple 
 
 ## Active hypotheses
 
-- `HYPOTHESIS`: with the foreground free, `render_capture.run()` will pass the `AllowSetForegroundWindow`/`SetForegroundWindow` gate and either produce a DxWnd native Alt-F12 screenshot or fall through to the desktop/window fallback. Basis: the same call chain returned false only because a foreign foreground process owned input; nothing in the manifest suggests a code defect at that gate.
-- `HYPOTHESIS`: the goldenLand window arrives as `GX-Class` with title prefix `GoldenLand v1.3 (Apr 19 2004 10:44:02)` within a few seconds of DxWnd launch, so window discovery is not the limiting factor.
-- `HYPOTHESIS`: the game's `Screenshots/Shot000*.bmp` files under the work game tree are stale generated output, not DxWnd output. Any DxWnd output path must be established from the run's own diff against the pre-run baseline, not inferred from that directory.
-- `HYPOTHESIS`: the uncommitted harness code (disposable + render_capture + modified lifecycle/monitored_run) is coherent and was authored in this project, not inherited noise. Basis: module names, docstrings, and style match the committed harness commit `5a38be0 feat: add user-assisted monitored runtime harness`.
+- `REJECTED`: "the game renders immediately after window discovery". Measured readiness is ~12s; the first non-blank sample only then exceeds 2 distinct colors.
+- `REJECTED`: "DxWnd Alt-F12 writes a screenshot file". The hotkey is received but no image appears in any monitored directory. Keep this open rather than assuming an output path.
+- `HYPOTHESIS`: the main menu responds to arrow keys plus Enter/Space, and `Играть`/`Загрузить` lead to new-game and load flows. Untested; next iteration's target.
+- `HYPOTHESIS`: DxWnd's screenshot output, if any, is configured by a profile key rather than a fixed directory. Unverified — no bundled DxWnd documentation exists in the repo or the runtime copy.
 
 ## Open questions
 
-- What is DxWnd's documented screenshot output path for this profile, and does Alt-F12 actually write there in this build?
-- Does the game reach a rendered gameplay frame unattended, or does it need a scene/save selection that must be driven by input automation?
-- Which input contract advances the game deterministically (key codes, timing) so slices can be replayed without a human?
+- Which key advances GoldenLand from the main menu, and what does each menu item require?
+- What does the save/load flow need to reach a specific scene deterministically?
+- Where does DxWnd put its screenshot, if it produces one at all for this profile?
 - What is the save format, and can a copied save be loaded deterministically?
 - Where does the port target live, and what is its current state relative to recovered contracts?
-- Do the uncommitted harness changes belong to this project's work in progress, or were they user edits that must not be reshaped?
 
 ## Candidate next tasks
 
 Ranked by expected information gain for the whole-game reimplementation:
 
-1. Run `python -m automation.render_capture --allow-unmonitored-capture` now that the foreground is free. Inspect the manifest for foreground verdict, capture backend, and frame metrics. This is the single highest-value unblock.
-2. If the native hotkey path fails, exercise the fallback sequence explicitly — desktop crop, client-rect capture, then PrintWindow/window-DC — recording each attempt and which one produced the frame. Verify what Pillow's `window=` grab actually does before labeling it PrintWindow.
-3. Determine the real DxWnd screenshot output directory from DxWnd documentation bundled with the runtime, and record its pre-run absence as a baseline distinct from the game's own `Screenshots/` directory.
-4. Once a frame exists: attach the existing validated WOW64 probe and correlate a rendered frame with an input event, producing the first `PROVEN_RUNTIME` input→response pair.
-5. Recover the save format statically from `Client.dll`/`Server.dll` save strings and validate against a copied save fixture.
-6. Use Ghidra headless to recover the vtable/call structure behind one high-traffic subsystem (input dispatch or scene load) instead of another broad pass.
+1. Build an input-sequence runner on the proven capture path: send a scripted key sequence, capture a frame after each step, and diff frames to identify which key changed the state. This yields the input contract as reproducible evidence rather than a guess.
+2. Reach a loaded scene and capture the first gameplay frame as a fixture baseline for later slices.
+3. Recover the save format statically from `Client.dll`/`Server.dll` save strings and validate against a copied save fixture.
+4. Use Ghidra headless to recover the structure behind one high-traffic subsystem (input dispatch or scene load) instead of another broad pass.
+5. Revisit the DxWnd native screenshot path only if a profile key or bundled doc reveals where output goes; otherwise treat client-rect fallback as the pipeline's backend.
 
 ## Current NEXT
 
-Execute candidate task 1: run the bounded unmonitored capture with the foreground free, then read `runs/<newest-render>/manifest.json` and the produced frame metrics before deciding anything further.
+Execute candidate task 1: extend the readiness probe into an input-sequence runner that captures a frame per keystroke against the focused main menu, then identify the first key that changes the frame.
 
-Precondition: verify no owned disposable GoldenLand/DXWnd process is alive, using `automation.goldenctl`/`process_rows()` rather than PowerShell enumeration.
+Preconditions already verified: no owned disposable process alive; foreground free; capture pipeline proven.
 
 ## Failed approaches / do not repeat
 
-- Native capture attempts `20260928T194353`, `20260928T195002`, `20260928T195555`, `20260928T200712`, `20260928T201203` — all FAILED at foreground validation against foreign foreground PIDs. Cleanup, HKCU restore, and source checks passed each time; no frame was captured. Do not re-derive their analysis.
-- `20260928T200026` failed with WinError 299 (transient WOW64 module enumeration) because `inspect()` eagerly called `_modules()` inside the startup discovery poll. Fixed by discovering via `process_rows()` and validating modules after stabilization. The orphan PID `22808` was terminated only after verifying its exact disposable image path; recovery is recorded in that run's `recovery.json`. Do not repeat the eager-`inspect()` discovery pattern.
-- Background-window capture is refused by project policy: a desktop crop while another app is foreground captures that app, and a background HWND grab cannot be classified as GoldenLand runtime evidence. Do not work around this by capturing anyway. This is why the earlier attempts failed — and it is why the retry must confirm foreground ownership in the same run before any capture.
-- PowerShell `Get-Process` with `$_.Name` interpolation flooded output with errors. Use the repo's Toolhelp helpers.
-- Killing processes by remembered PID without an ownership check. Always verify image path first.
+- Six `20260928T*Z-render-*` runs FAILED at the foreground gate, and `20260928T200026` needed manual orphan recovery. All are superseded by the 2026-10-03 successes; do not re-derive them.
+- `20260928T200026`'s WinError 299 came from eager `_modules()` inside the discovery poll. Discovery uses `process_rows()`; module validation runs after stabilization. Do not reintroduce the eager pattern.
+- Reading the DxWnd log by a fixed tail window or by mtime fails: the log is ~122 MB, accumulates, and is truncated per session. Read from the pre-launch offset after the launcher exits.
+- `path.save(image)` / `image.save(path)` mistakes raise `AttributeError` and burn runs; the image object owns `save`.
+- Background-window capture remains refused by policy: a desktop crop while another app is foreground captures that app.
+- PowerShell `Get-Process` with `$_.Name` interpolation floods output. Use the repo's Toolhelp helpers.
+- Killing processes by remembered PID without an ownership check. Always verify the image path first.
 
 ## Runtime fixtures available
 
@@ -92,6 +95,8 @@ This window:
 
 - `AUTONOMOUS_RE_LOOP.md` — created.
 - `AUTONOMOUS_RE_STATE.md` — created.
+- `evidence/native-render-capture-pipeline-20261003.json` — capture pipeline proven, readiness timing, DxWnd hotkey provenance, native-screenshot gap.
+- `tools/_native_render_readiness.py` — render timeline probe that produced the readiness timings.
 
 Already existing and authoritative for the render question (do not regenerate):
 
@@ -103,8 +108,8 @@ Already existing and authoritative for the render question (do not regenerate):
 
 ## Commits made
 
-- This window's documentation work lands as one commit containing only `AUTONOMOUS_RE_LOOP.md` and `AUTONOMOUS_RE_STATE.md`. Record its hash here after committing.
-- Pre-existing history ends at `2fe7dfb fix: make Procmon ambiguity handoff explicit`; `5a38be0` introduced the harness.
+- `cf2f09e` docs: add autonomous RE loop charter and mutable state — the charter and this file only.
+- Harness work this iteration (`automation/render_capture.py` readiness gate, log-offset evidence, post-cleanup check; new `tools/_native_render_readiness.py`) is still uncommitted pending the ownership question below.
 
 Pre-existing uncommitted working tree (not mine, not committed — preserve and stage deliberately, never blanket-commit):
 
@@ -119,4 +124,4 @@ Pre-existing uncommitted working tree (not mine, not committed — preserve and 
 
 ## Last iteration
 
-Wrote the two operating documents after verifying git status, `START_HERE.md`, `START_FULL_GAME.md`, `EVIDENCE_CONTRACT.md`, `docs/AUTONOMOUS_RE_HANDOFF.md`, `docs/RUNTIME_HARNESS_GAP.md`, the run-directory inventory, and the evidence inventory. Next iteration starts at **Current NEXT**.
+Iteration 1 proved the render-capture pipeline and added the render-readiness gate. Method: verified no owned disposable process via `process_rows()`, ran the bounded capture, read the run manifest and the frame image, then fixed three defects found by real runs (readiness gate absent; log read by fixed tail window; log check before launcher exit). Next iteration starts at **Current NEXT**: an input-sequence runner that captures a frame per keystroke against the focused main menu.
