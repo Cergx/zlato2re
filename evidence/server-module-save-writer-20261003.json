@@ -149,6 +149,7 @@
     }
   },
   "open": [
+    "BT_RGINF / BT_ENTS chunk writers in Server.dll - absent from all 10 saves",
     "concrete class names behind vtable slots: the world factory at 0x140891BC (+0xCC), the object at 0x14088E30 (+8, +0x54), and [eax+0x28] slot +4 used for BT_HSTRY",
     "the exact function bound of the read-path counterpart near 0x14032300",
     "the meaning of the constants 0x177 and 0x1F4 pushed to [edx+0x50]",
@@ -616,5 +617,32 @@
         "independent_check": "the baseline hero file is named 'Вертас.hero', and the load path near 0x14043960 compares against 'HeroName' while formatting with '%u' - the character-name machinery sits in the same subsystem as this registry."
       }
     }
+  },
+  "CORRECTION_tag_count": {
+    "status": "PROVEN_STATIC - tag_count was 8, the true count is 10",
+    "table_VA": "0x1408FF64 (UNCHANGED - this address was always correct; a prior edit wrongly 'corrected' it and was reverted)",
+    "all_ten_tags_ordered_by_VA": {
+      "0x1408FF64": "BT_SCRN",
+      "0x1408FF70": "BT_INFO",
+      "0x1408FF7C": "BT_VARS",
+      "0x1408FF88": "BT_TRIBE",
+      "0x1408FF94": "BT_DIARY",
+      "0x1408FFA0": "BT_HSTRY",
+      "0x1408FFAC": "BT_HERO",
+      "0x1408FFEC": "BT_RGINF",
+      "0x1408FFF8": "BT_ENTS",
+      "0x14090004": "BT_PNAME"
+    },
+    "stride": "the first 8 entries (BT_SCRN..BT_HERO) sit on a strict **12-byte stride** from 0x1408FF64. BT_RGINF is at 0x1408FFEC - a **64-byte gap** - so it and BT_ENTS (0x1408FFF8) sit PAST the 8-entry table, followed by BT_PNAME at 0x14090004.",
+    "what_was_missing": [
+      "BT_RGINF (region info)",
+      "BT_ENTS (entities)"
+    ],
+    "BT_RGINF_matters": "`BT_RGINF` = region info, the chunk that would serialize the **21-region table** from `globalmap/region_names.scr` (x, y, id per region). It is absent from ALL 10 slot saves, so it is written only by a path those saves never exercised - which is why the region question stayed open across several iterations.",
+    "absent_from_all_saves": [
+      "BT_RGINF",
+      "BT_ENTS"
+    ],
+    "method_note": "VAs must come from pe_map section mapping. An earlier scan added ImageBase to a raw file offset and produced a shifted, wrong address - the same identity-mapping regression already recorded in this file."
   }
 }
