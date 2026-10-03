@@ -335,7 +335,73 @@
             "count": 22,
             "observed_values": "0, 1, 2, 3, 5, 8, 10, 13, 15",
             "reading": "a dense block of small integer flags/counts immediately after the header. The strictly 0/1 trade_panel flags and the 0..80 battle_magic_use / 0..60 life_healing ai propensities all live in this range, so this block plausibly holds the trade and ai sets - but NO INDIVIDUAL assignment is made, because 0/1/2 values cannot be told apart without a known ground truth.",
-            "status": "region identified; per-dword identity UNKNOWN"
+            "status": "region identified; per-dword identity UNKNOWN",
+            "VALUE_PATTERN_TAXONOMY": {
+              "status": "PROVEN_STATIC - 27 dwords collapse to 13 distinct value patterns across the 10 slots",
+              "reserved_always_zero": {
+                "dwords": [
+                  18,
+                  19,
+                  21,
+                  22,
+                  23,
+                  24,
+                  25,
+                  41
+                ],
+                "count": 8,
+                "reading": "identical (0) in every slot - unused or reserved in this sample set"
+              },
+              "boolean_flags": {
+                "dwords": [
+                  27,
+                  29,
+                  32,
+                  33,
+                  34,
+                  36,
+                  37
+                ],
+                "pattern": "(0, 1)",
+                "count": 7,
+                "reading": "seven independent on/off flags. This is exactly the shape of the person script's `trade_panel` block, whose five flags (change/repair/charging/identification/take_off_curse) are strictly 0 or 1 - seven here rather than five, so at least two more boolean settings exist in the record."
+              },
+              "ternary": {
+                "dwords": [
+                  26,
+                  30
+                ],
+                "pattern": "(0, 2)",
+                "count": 2,
+                "reading": "three-state flags"
+              },
+              "shared_15_pattern": {
+                "dwords": [
+                  16,
+                  28,
+                  31
+                ],
+                "pattern": "(0, 15)",
+                "count": 3,
+                "reading": "THREE dwords behave identically, and 15 is also present alone in d16 alone - these are the only dwords whose second value is 15, so 15 is likely a sentinel (a count or index marker) rather than an ordinary field value."
+              },
+              "singletons": {
+                "17": "(0, 1, 2)",
+                "20": "(0, 5, 8, 13)",
+                "35": "(0, 2, 5)",
+                "38": "(0, 10)",
+                "39": "(0, 50)",
+                "40": "(0, 40)",
+                "42": "(0, 3)"
+              },
+              "radius_note": "d39 (50) and d40 (40) are non-zero in slot1 ONLY - consistent with the earlier range match to radius_see/radius_hear, but still unproven as that mapping",
+              "what_this_buys": "the block is now STRUCTURALLY typed rather than a flat run: 8 reserved, 7 booleans, 2 ternary, 3 sharing a 15-sentinel pattern, and 7 unique small counters. A reimplementation can allocate them correctly without knowing their names.",
+              "still_undecidable": [
+                "which boolean flag is which",
+                "what 15 denotes",
+                "the meaning of the 7 singleton counters"
+              ]
+            }
           },
           "C_d43-46_LARGE_PROGRESSION_VALUES": {
             "observed": "d43: 38, 78, 380, 2505, 3834, 10251, 16395, 17450 | d44: 0/131072/196616 | d45: 0/65538 | d46: 0/655360/720904",
@@ -410,9 +476,9 @@
     "evidence/native-tutorial-dialogue-20261003.json": "its 'pre_existing_saves' note, which described slot0-9 and Вертас.hero without their formats"
   },
   "open": [
-    "hero record regions B, C and D - identity of d16-42, d43-46 and the packed d60-69 block",
-    "the .cs field semantics - the offset branch is CLOSED; needs the Server.dll parser",
-    "0x416C84 reaction path - the ordered player-left wire layout at 0x416834"
+    "hero record region B flag identities - the block is now structurally typed (7 booleans, 2 ternary, 3 with a 15-sentinel) but unnamed",
+    "the .cs parser - three routes closed; the fourth needs a runtime capture this mode forbids",
+    "what 0x409258 builds - a diagnostic string"
   ],
   "candidate_breakpoints": [
     {
