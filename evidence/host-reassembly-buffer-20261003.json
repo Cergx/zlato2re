@@ -91,8 +91,8 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "what type 20's 20 scalars and 3 arrays mean - the largest payload in the set",
-    "the meaning of type 12's fields",
+    "the meaning of type 20's 60 fixed fields and type 12's server-sized arrays",
+    "whether anything upstream clamps type 12's array counts",
     "the three zero-read leaves (types 2, 3, 16)",
     "0x416C84, which reaction B delegates to"
   ],
@@ -1855,8 +1855,9 @@
         "decomposition": {
           "scalar_read_sites": 20,
           "loop_arrays": 3,
-          "wire_fields_total_static_minimum": 23,
-          "note": "the 3 arrays are variable-length, so the true field count on any given message is 20 + (len1 + len2 + len3) and is NOT bounded by the call tally"
+          "wire_fields_total_static_minimum": 60,
+          "note": "the 3 arrays are FIXED-SIZE (27, 9, 4), not variable-length - see CORRECTION_type20_arrays_are_FIXED_SIZE. The wire field count for type 20 IS bounded and computable.",
+          "total": "20 scalars + 27 u8 + 9 i8 + 4 i16 = 60 fields, all fixed-size"
         },
         "scalar_fields_in_order": [
           {
@@ -1946,39 +1947,117 @@
           "i16": 7,
           "total": 20
         },
-        "arrays": [
-          {
-            "loop": "0x411797..0x4117A8",
-            "back_edge": "jb",
-            "element": "u8",
-            "element_bytes": 1,
-            "count_source": "the 20 scalar reads just before it"
-          },
-          {
-            "loop": "0x411811..0x411825",
-            "back_edge": "jl",
-            "element": "i8 (signed)",
-            "element_bytes": 1
-          },
-          {
-            "loop": "0x411829..0x41183D",
-            "back_edge": "jl",
-            "element": "i16 (signed)",
-            "element_bytes": 2
-          }
-        ],
         "reading": "type 20 is a 20-scalar header followed by three variable-length arrays of differing element widths (u8, i8, i16). The signed i16 and i8 arrays are unusual - type 12's arrays were unsigned - so type 20 likely carries values that can legitimately be negative (deltas, coordinates, or signed attributes).",
         "not_proven": [
           "the meaning of any scalar or array element",
           "the exact count source for each of the three arrays (each appears to be fed by a nearby scalar, unconfirmed)",
           "whether the three arrays share one length or have independent lengths"
+        ],
+        "arrays_FIXED_SIZE": [
+          {
+            "loop": "0x411797..0x4117A8",
+            "element": "u8",
+            "dest": "[esp + ebx*4 + 0x2C]",
+            "fixed_count": 27,
+            "bound": "cmp ebx, 0x1B",
+            "stride": 4,
+            "note": "stride 4 but 1-byte elements, so each u8 is stored in a dword slot"
+          },
+          {
+            "loop": "0x411811..0x411825",
+            "element": "i8 (signed)",
+            "dest": "[esp + ebx*4 + 0xBC]",
+            "fixed_count": 9,
+            "bound": "cmp ebx, 9",
+            "stride": 4
+          },
+          {
+            "loop": "0x411829..0x41183D",
+            "element": "i16 (signed)",
+            "dest": "[esp + ebx*4 + 0xE0]",
+            "fixed_count": 4,
+            "bound": "cmp ebx, 4",
+            "stride": 4
+          }
         ]
       },
       "NOT_PROVEN_call_counts_are_not_field_counts": {
         "status": "WARNING - generalises to every leaf in this file",
         "statement": "the read_counts table counts READER CALL SITES in each leaf body, which equals the wire field count ONLY for leaves with no loops. Type 12 had 15 calls but 9 header fields plus 3 arrays; type 20 has 23 calls but 20 scalars plus 3 variable-length arrays. For ARRAY and ASSEMBLED leaves the call tally is an upper bound on scalars and says nothing about array length.",
         "consequence": "record sizes for ARRAY/ASSEMBLED messages cannot be derived from read_counts; they are unbounded without knowing the array lengths",
-        "action": "use the per-leaf wire decompositions (heaviest_reader for type 12, largest_message_type20) rather than read_counts when sizing records"
+        "action": "use the per-leaf wire decompositions (heaviest_reader for type 12, largest_message_type20) rather than read_counts when sizing records",
+        "still_applies": "true for type 12 (20 scalars' worth of calls, 3 server-sized arrays) but NOT for type 20, whose three arrays are fixed at 27/9/4 and whose total field count is therefore a computable 60."
+      },
+      "CORRECTION_type20_arrays_are_FIXED_SIZE": {
+        "status": "PROVEN_STATIC - a previous description of these as length-prefixed was WRONG",
+        "error": "type 20's three arrays were recorded as 'length-prefixed' / 'variable-length'. They are FIXED-SIZE. Each loop's bound is an immediate CONSTANT, not a value read from the stream: `cmp ebx, 0x1B` (27), `cmp ebx, 9`, `cmp ebx, 4`. No count field precedes them.",
+        "arrays": [
+          {
+            "loop": "0x411797..0x4117A8",
+            "element": "u8",
+            "dest": "[esp + ebx*4 + 0x2C]",
+            "fixed_count": 27,
+            "bound": "cmp ebx, 0x1B",
+            "stride": 4,
+            "note": "stride 4 but 1-byte elements, so each u8 is stored in a dword slot"
+          },
+          {
+            "loop": "0x411811..0x411825",
+            "element": "i8 (signed)",
+            "dest": "[esp + ebx*4 + 0xBC]",
+            "fixed_count": 9,
+            "bound": "cmp ebx, 9",
+            "stride": 4
+          },
+          {
+            "loop": "0x411829..0x41183D",
+            "element": "i16 (signed)",
+            "dest": "[esp + ebx*4 + 0xE0]",
+            "fixed_count": 4,
+            "bound": "cmp ebx, 4",
+            "stride": 4
+          }
+        ],
+        "consequence": "type 20 is a FIXED-SIZE record: 20 scalars (11+2+7 by width) + 27 u8 + 9 i8 + 4 i16 = a constant total. Its record size on the wire IS computable, which the earlier 'variable-length, unbounded' description wrongly denied.",
+        "frame_check": "frame is `sub esp, 0x11C` (284 bytes). Destinations 0x2C + 27*4 = 0x98, 0xBC + 9*4 = 0xE0, 0xE0 + 4*4 = 0xF0 - all inside 0x11C. The fixed counts are exactly consistent with the frame."
+      },
+      "array_bounds_audit": {
+        "status": "PROVEN_STATIC",
+        "why_it_matters": "a server-supplied loop count that is never compared against a constant lets a hostile or corrupt packet write past the destination. Whether the ORIGINAL enforces a cap determines what a reimplementation must do.",
+        "type_12_leaf_0x411410_frame_0x2BC": {
+          "array_1_u16": {
+            "count_source": "u8 read at 0x411479, stored [esp + 0x08]",
+            "bound": "cmp edi, dword ptr [esp + 8]",
+            "capped": false,
+            "dest": "[esp + edi*4 + 0x14]",
+            "stride": 4
+          },
+          "array_2_byte": {
+            "count_source": "u8 read at 0x4114C2, stored [esp + 0xB4]",
+            "bound": "cmp edi, eax (eax = movzx [esp + 0xB4])",
+            "capped": false,
+            "dest": "[esp + edi + 0xB5]",
+            "stride": 1
+          },
+          "array_3_byte": {
+            "count_source": "u8 read at 0x4114F6, moved into esi",
+            "bound": "cmp edi, esi",
+            "capped": false,
+            "dest": "[esp + edi + 0x1B8]",
+            "stride": 1
+          },
+          "verdict": "NONE of type 12's three arrays is compared against a constant. The bounds are stream-supplied u8 counts (max 255) written into a FIXED 0x2BC stack frame with no clamp. Because the frame is fixed, an oversized count overwrites the adjacent stack regions - the count is bounded to 255 by its u8 width, but nothing ties it to the space actually available.",
+          "reimplementation_consequence": "a reimplementation MUST clamp these three counts against the array capacity (array 1: 0x2BC-0x14 / 4; array 2: 0xB4 region; array 3: 0x2BC-0x1B8) rather than trusting the wire value. This is a robustness requirement the original does not visibly enforce."
+        },
+        "type_20_leaf_0x411554_frame_0x11C": {
+          "verdict": "ALL THREE arrays use immediate constant bounds (27, 9, 4). No server-supplied count involved.",
+          "reimplementation_consequence": "type 20 needs no clamping; its sizes are compile-time constants."
+        },
+        "not_proven": [
+          "whether an upstream validation elsewhere rejects oversized type 12 payloads before this leaf runs",
+          "whether the stream reader itself refuses to read past the message end, which might bound the count indirectly"
+        ],
+        "how_to_test_later": "a runtime experiment sending a type 12 with array count 255 and observing the stack corruption would settle it, but that is out of scope in USER_ACTIVE_BACKGROUND_ONLY"
       }
     }
   }
