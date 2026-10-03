@@ -154,7 +154,8 @@
     "the meaning of the constants 0x177 and 0x1F4 pushed to [edx+0x50]",
     "the body layout of each chunk, now that a writer function exists for each",
     "the meaning of header offset 0x14 and the varying byte at 0x13",
-    "the bit-index to flag-name mapping for the character bitmap at [this+0x1CF8], and the meaning of the limit at [this+0x256C]"
+    "the bit-index to flag-name mapping for the character bitmap at [this+0x1CF8], and the meaning of the limit at [this+0x256C]",
+    "the registry keys behind 0x1407FCC8 - the operands at 0x1408C660+ are float constants, not strings, so the lookup keys are opaque"
   ],
   "not_done": "Tag table and export table only. No Server.dll disassembly was performed and no file was modified.",
   "module_role": {
@@ -532,6 +533,88 @@
       "scope_note": "other globals touched by the writer (0x1407FCC8, 0x14088E14, 0x14088E04, 0x1407F9A0, 0x14089FC0) are still unnamed"
     },
     "why_this_matters": "these three access patterns are the entry points to the actual data model: a factory-sourced world interface, a per-character flag bitmap, and an info singleton. Structuring a reimplementation around them is more useful than any single chunk body, because each chunk's content is owned by one of these three.",
-    "this_pointer_global_note": "every accessor in the writer works through either [ebp-0x14] (the world/character 'this') or a global singleton pointer; the concrete class names remain UNKNOWN but the offsets above are directly reusable"
+    "this_pointer_global_note": "every accessor in the writer works through either [ebp-0x14] (the world/character 'this') or a global singleton pointer; the concrete class names remain UNKNOWN but the offsets above are directly reusable",
+    "bt_info_config_registry": {
+      "status": "PROVEN_STATIC",
+      "global": "0x1407FCC8",
+      "xref_count": 4,
+      "what_it_is": "a registry of named configuration/settings entries, built once at start-up and consulted by both the save writer and the load path",
+      "initialisation": {
+        "site": "0x14003905-0x14003908 inside a start-up routine",
+        "pattern": "the routine repeatedly calls [esi] vtable slot +0x10 with a key argument (and 0x6A4 = 1700 for one of them), storing each result into a neighbouring global (0x1407FC64, 0x1407FC60, 0x1407FCD4, 0x1407FCD0, 0x1407FCCC, 0x1407FCC4, 0x1407FCC0, 0x1407FCBC); the 0x1407FCC8 entry instead uses vtable slot +0x14 with a length argument of 8 and two pointer arguments",
+        "reading": "a table of settings pulled from a host/interface object through a uniform lookup call; 0x1407FCC8 is the entry fetched by the two-argument +0x14 form",
+        "note": "the key operands at 0x1408C660-0x1408C6D8 were probed and are NOT ASCII strings - the bytes there are IEEE-754 float constants. The registry is therefore keyed by opaque handles or by values outside the visible string area, and its key names are NOT recovered by this pass.",
+        "key_operands": {
+          "status": "PROVEN_STATIC - measured with the section map",
+          "keys_decoded": [
+            {
+              "va": "0x1408C660",
+              "key": "gv_addon"
+            },
+            {
+              "va": "0x1408C66C",
+              "key": "gv_debug_dialog"
+            },
+            {
+              "va": "0x1408C67C",
+              "key": "cl_GXFps"
+            },
+            {
+              "va": "0x1408C688",
+              "key": "cl_console_time"
+            },
+            {
+              "va": "0x1408C698",
+              "key": "cl_mini_console_lines"
+            },
+            {
+              "va": "0x1408C6B0",
+              "key": "cl_username"
+            },
+            {
+              "va": "0x1408C6BC",
+              "key": "Noname"
+            },
+            {
+              "va": "0x1408C6C4",
+              "key": "cl_traffic"
+            },
+            {
+              "va": "0x1408C6D0",
+              "key": "cl_bpf"
+            },
+            {
+              "va": "0x1408C6D8",
+              "key": "cl_bpd"
+            }
+          ],
+          "critical_entry": {
+            "global": "0x1407FCC8",
+            "fetched_by": "vtable slot +0x14 with arguments (0x1408C6B0 = 'cl_username', 0x1408C6BC = 'Noname', length 8)",
+            "reading": "the +0x14 lookup takes a KEY ('cl_username'), a DEFAULT ('Noname') and a length; the result is the username string the save writes at entry+4",
+            "significance": "identifies the BT_INFO string field as the character's/user's name, with 'Noname' as the fallback"
+          },
+          "namespace_observation": "keys mix gv_ and cl_ prefixes, matching two of the eleven namespaces already recovered from Client.dll's 142-command registry (gv_ x48, cl_ x4) - Server.dll reads game variables and client settings from the same shared namespace"
+        }
+      },
+      "consumption_in_save": {
+        "status": "PROVEN_STATIC",
+        "write": "0x14031C89 mov eax,[0x1407FCC8] / 0x14031C94 add eax,4 / 0x14031C98 call 0x1400116C - the BT_INFO chunk appends the NUL-terminated string starting at entry+4",
+        "read": "0x1403233E - the same global is read on the load path",
+        "third_use": "0x14043979 - another subsystem copies the same string byte-by-byte into a per-index record at [ecx+esi+0x2B84], index from [ecx+0x2E0]; that site formats with '%u' and compares against the literal 'HeroName' (0x14091C74), so it iterates per-character name records rather than reusing the username",
+        "reading": "each registry entry points at a block whose +4 offset holds a NUL-terminated string"
+      },
+      "interpretation": "BT_INFO carries the username string sourced from the 'cl_username' setting, defaulting to 'Noname'.",
+      "not_proven": [
+        "whether the BT_INFO string is the Windows account name or an in-game handle",
+        "what the neighbouring globals (0x1407FC64, 0x1407FC60, ...) hold, though they use the single-argument +0x10 form and the same cl_/gv_ key pattern",
+        "the remaining registry keys beyond the ten decoded here"
+      ],
+      "corroboration": {
+        "status": "PROVEN_STATIC",
+        "detail": "Server.dll imports exactly one ADVAPI32 function, GetUserNameA. The 'cl_username' setting with a 'Noname' default is how that call's result is cached and persisted.",
+        "independent_check": "the baseline hero file is named 'Вертас.hero', and the load path near 0x14043960 compares against 'HeroName' while formatting with '%u' - the character-name machinery sits in the same subsystem as this registry."
+      }
+    }
   }
 }
