@@ -91,7 +91,7 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "the class's role for 0x47FB98 - now known to hold a 128-byte-stride name table at +8 with a count at +4",
+    "what 0x409258 does - the path the player-left notification actually takes",
     "the .cs field semantics - the offset branch is CLOSED; needs the Server.dll parser",
     "hero record regions B, C, D identity"
   ],
@@ -3267,7 +3267,19 @@
           "the class's overall role (client, entity registry, or named-object list)",
           "the table's true capacity",
           "the meaning of the second argument (the pushed 0)"
-        ]
+        ],
+        "CORRECTION_this_call_site_takes_the_REMOVE_path": {
+          "status": "PROVEN_STATIC - the previous reading of this node was INVERTED",
+          "argument_mapping": "the callee is `push edi / push esi / sub esp, 0x404`, so the stack frame offset is 0x40C. At entry [esp+4] = arg1 and [esp+8] = arg2; therefore after the frame setup [esp+0x410] = arg1 = the pushed NAME (the pushed eax) and [esp+0x414] = arg2 = the pushed 0. The call site is `push 0 / push eax`, so arg2 == 0.",
+          "what_actually_executes": "`0x40A233 mov eax, [esp + 0x414]` loads arg2 = 0; `0x40A23A test eax, eax` sets ZF; `0x40A23C jne 0x40A24F` is NOT taken, so control falls through to `0x40A23E push edi / 0x40A23F call 0x409258` and then returns.",
+          "consequence": "**the 128-byte-stride insert path at 0x40A254 is NOT executed for this call site.** It is only reached when arg2 != 0, and the `cmp eax, 1` at 0x40A24F splits that further: arg2 == 1 takes the stride insert, other non-zero values fall to the error path at 0x40A277. With arg2 == 0 the method calls 0x409258 with the name, which reads as a REMOVE/RELEASE entry point.",
+          "what_remains_valid": "the TABLE STRUCTURE itself is still proven from the code at 0x40A254-0x40A271 - count at this+4, NUL-terminated names at this + 8 + i*128, count incremented after insert. Only the claim that THIS call performs the insert is withdrawn. The notification path therefore removes or releases a name rather than adding one.",
+          "not_proven": [
+            "what 0x409258 does",
+            "why a player-left notification removes a name rather than recording one"
+          ]
+        },
+        "corrected_summary": "slot +0x10 (0x40A224) dispatches on arg2: 0 -> 0x409258 (remove/release, the path this call site takes), 1 -> insert into a 128-byte-stride name table at this+8 with a count at this+4, other -> error path at 0x40A277."
       }
     }
   },
