@@ -415,33 +415,6 @@
               "result": "93 person scripts have radius_see 50 and radius_hear 40 - the range match is common, not diagnostic. **ZERO** person scripts have slot1's attribute vector [13,8,16,12,16,16,9], with or without the radius constraint.",
               "conclusion": "the radius agreement at d39/d40 is COINCIDENCE for identity purposes - slot1 is a player character whose points the player allocated, not an NPC instantiated from a template. d39/d40 remain PLAUSIBLE candidates for radius_see/radius_hear on range grounds alone, but that is weak evidence and is not promoted to a mapping."
             },
-            "FIXED_POINT_RESOLVED": {
-              "status": "PROVEN_STATIC - d44, d45 and d46 are 16.16 fixed-point; d43 is an integer counter",
-              "evidence": {
-                "d44": {
-                  "0x00000": "0.0",
-                  "0x20000": "2.0000 exactly",
-                  "0x30008": "3.000122"
-                },
-                "d45": {
-                  "0x00000": "0.0",
-                  "0x10002": "1.0000305"
-                },
-                "d46": {
-                  "0x00000": "0.0",
-                  "0xA0000": "10.0000 exactly",
-                  "0xB0008": "11.000122"
-                }
-              },
-              "reading": "all three scale by 1/65536, i.e. a 16.16 fixed-point representation. The residuals (8 and 2 in the low word) are small sub-unit values rather than noise, so the low 16 bits may carry an independent small counter alongside a fixed-point value - i.e. a PACKED field rather than a pure float.",
-              "block_coherence": "d43, d44, d45 and d46 are ALL zero together in slots 0, 1, 4, 5, 7, 8, 9 and all non-zero together in slots 2, 3 and 6 - the three Thief-variant characters. So the four form one coherent block that is only populated for some characters, rather than four independent fields.",
-              "d43": "an integer counter spanning 38..17450 (38, 78, 380, 2505, 3834, 10251, 16395, 17450) - monotonic with character advancement. It is the single most discriminating field in the record.",
-              "not_proven": [
-                "what d43 counts",
-                "whether d44/d45/d46 are true fixed-point or a packed integer/fraction pair",
-                "why the block is populated for only 3 of 10 characters"
-              ]
-            },
             "PACKED_NOT_FIXED_POINT_CONFIRMED": {
               "status": "PROVEN_STATIC - the (X<<16)|Y packing is confirmed; it is NOT a fixed-point float",
               "packing": "every value decomposes as (high << 16) | low, with high in {1,2,3,10,11} and low in {0,2,8}",
@@ -474,6 +447,20 @@
                 "why_not_proven": "there is no independent level value in the same save record to confirm against. A range fit plus a co-variation is suggestive, not corroboration - slots 3 and 6 simply sharing a value is not evidence of what the value means.",
                 "how_to_settle_it": "parse the same slot's BT_* level chunk payload (the per-level record stream already decoded) and check whether the character's current level equals d46>>16. That is a direct, background-safe test using data already in hand."
               }
+            },
+            "SUPERSEDED_fixed_point_claim_WITHDRAWN": {
+              "status": "WITHDRAWN - this claim is FALSE and must NOT be read as evidence",
+              "what_it_claimed": "PROVEN_STATIC - d44, d45 and d46 are 16.16 fixed-point; d43 is an integer counter",
+              "why_it_was_wrong": "the low halves are small DISCRETE values (0, 2, 8), not fractional noise, so the fields are PACKED, not fixed-point",
+              "superseded_by": "PACKED_NOT_FIXED_POINT_CONFIRMED (same block)",
+              "note": "kept only so the withdrawn claim is greppable as withdrawn rather than silently deleted"
+            },
+            "level_index_hypothesis_DECISIVE_TEST": {
+              "status": "UNRESOLVED - the level hypothesis CANNOT be tested from this corpus",
+              "the_test_run": "compared d46>>16 against each slot's actual character level from its person script",
+              "why_unresolvable": "782 person scripts carry a `level:` value, but only 2 of the 10 save slots match any person attribute vector (slots 4 and 5, the exact Thief archetype). For the three slots that actually populate d44-d46 - slots 2, 3 and 6 - there is NO identified character and therefore no known level to compare against.",
+              "result": "slots 3 and 6 give d46>>16 = 10; slot 2 gives 11. No corroborating level value exists for any of them.",
+              "consequence": "the reading is NOT filed as plausible. An earlier note that 10 and 11 fall inside l1..l14 and the person level range 1-99 was WITHDRAWN as vacuous: {1,2,3} and {10,11} both pass those range tests, so range containment of a small-integer field carries no information."
             }
           },
           "D_d60-69_PACKED_LARGE_BLOCK": {
@@ -538,7 +525,7 @@
     "evidence/native-tutorial-dialogue-20261003.json": "its 'pre_existing_saves' note, which described slot0-9 and Вертас.hero without their formats"
   },
   "open": [
-    "region C: d43's count, d44/d45's meaning; test d46 against the per-level BT_* chunk payload to settle the level-index hypothesis",
+    "region C: d43's count and d44/d45's meaning; d46 UNRESOLVED - only 2 of 10 slots identify a character, so no level comparison is possible",
     "region D (d60-69) bit meanings - the last hero-region group",
     "the .cs parser - three routes closed; the fourth needs a runtime capture this mode forbids"
   ],
