@@ -91,10 +91,9 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "the role of the 0x46D830 object (64 static reads, the most-referenced global in the image)",
-    "the ordered wire layout of the player-left message at 0x416834",
-    "the divisor shared by both magic-division sites (0x9FCB9135, sar 0xE)",
-    "the remaining 774 code-pushed string literals"
+    "the roles of the two runtime-only globals 0x46D830 (64 reads) and 0x46D858 (61 reads) - neither is nameable statically",
+    "whether the -1 and duplicate-1 comparison sites at 0x4143BC/0x414521/0x414705 are in the same function",
+    "the ordered player-left wire layout at 0x416834"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
   "CORRECTION_overflow_policy": {
@@ -3027,7 +3026,84 @@
           "argument_to_the_notifier": "0x416830-0x416834: mov eax, ebx / mov ecx, eax / call 0x416C84 - the notifier receives ONE argument taken from ebx, matching its `mov ebx, [ebp + 8]`"
         },
         "correct_approach_if_resumed": "harvest call targets and take max(t for t in targets if t <= 0x416834), then verify the forward decode spans past 0x416834"
+      },
+      "WINDOW_CORRECTION_the_nine_values_were_window_bounded": {
+        "status": "PROVEN_STATIC - an earlier count on this node was window-limited and is corrected",
+        "earlier_window": "0x415E00-0x416900 (2720 bytes) -> 'exactly ten sites, nine distinct values'",
+        "widened_window": "0x414000-0x417000 (12288 bytes, 3491 instructions)",
+        "widened_result": {
+          "distinct_values": [
+            -1,
+            1,
+            2,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14,
+            15
+          ],
+          "sites": {
+            "-1": [
+              "0x4143BC",
+              "0x414521"
+            ],
+            "1": [
+              "0x414705",
+              "0x4167AD"
+            ],
+            "2": [
+              "0x4167B2"
+            ],
+            "8": [
+              "0x41677F"
+            ],
+            "9": [
+              "0x416788"
+            ],
+            "10": [
+              "0x416791"
+            ],
+            "11": [
+              "0x41679A"
+            ],
+            "12": [
+              "0x4167A3"
+            ],
+            "14": [
+              "0x4167A8"
+            ],
+            "15": [
+              "0x4167B7"
+            ]
+          }
+        },
+        "what_changed": "the 2.7KB window contained only the contiguous nine-value cluster; widening by 4.5x found THREE more sites - two `cmp ebp, -1` (0x4143BC, 0x414521) and a second `cmp ebp, 1` at 0x414705, all in a DIFFERENT region of the code. So 'exactly nine values' was an artefact of the window, and -1 is additionally tested.",
+        "lesson_applied": "every bounded sweep must record its window; this project has produced several understated counts from narrow windows",
+        "not_proven": [
+          "whether 0x4143BC/0x414521/0x414705 belong to the same function as the 0x4167xx cluster",
+          "whether -1 is a message type or an error sentinel"
+        ]
       }
+    },
+    "global_0x46D830_census": {
+      "status": "PROVEN_STATIC",
+      "method": "the same operand-level census used for the singleton: capstone detail, mem.base==0 / mem.index==0 / disp==0x46D830, destination vs source separated, plus the immediate form; swept .text and .text1",
+      "results": {
+        "LOAD": 64,
+        "STORE": 0,
+        "LEA": 0,
+        "IMMEDIATE": 0
+      },
+      "conclusion": "0x46D830 has the SAME profile as the singleton 0x46D858: read many times, never stored, never address-taken. It too is a runtime-initialised BSS pointer whose concrete class is NOT statically identifiable.",
+      "significance": "the image contains at least TWO hot runtime-only service globals - 0x46D858 (61 reads, 11+ vtable slots) and 0x46D830 (64 reads, vtable +0x3C). Neither can be named statically, so both must be identified at runtime by reading the pointer and walking its vtable.",
+      "note_on_authority": "the review asked whether earlier 'missing' state-file entries were data loss or summary gaps. CHECKED: the type 22 layout (bits 0-10 / 11-21 with 0x7FF sentinel / 22-29 signed / bit 31 flag) and 0x46D830 are both PRESENT in the evidence JSON. Those were SUMMARY gaps in the state file, not data loss.",
+      "not_proven": [
+        "its class",
+        "what vtable slot +0x3C does",
+        "whether it is the same subsystem as 0x46D858"
+      ]
     }
   }
 }
