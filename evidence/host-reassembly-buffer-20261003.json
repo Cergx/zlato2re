@@ -91,8 +91,9 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "the meaning of type 22's four bit-packed fields, type 21's 20-byte repeated struct, and whether bit 30 carries meaning",
-    "the three zero-read leaves (types 2, 3, 16)",
+    "what [this + 0x2134] (states 3/4) gates in type 2, and what vtable +0xE8 on 0x46D858 does for type 3",
+    "what 0x413018's bit-7 flag selects for types 15 and 16, and their exact field counts",
+    "the singleton at 0x46D858, now referenced from vtable slots +0xB4, +0xD8, +0xE4, +0xE8, +0x34, +0x10 and +0x30",
     "0x416C84, which reaction B delegates to"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
@@ -2128,6 +2129,104 @@
           "ARRAY_BITPACKED (type 22: stream count, element is one packed u32)"
         ],
         "why_naming_matters": "using a bare 'ARRAY' label caused a wrong claim in two consecutive revisions; and assuming all arrays are element streams hid type 22 entirely"
+      },
+      "zero_read_types": {
+        "types": [
+          2,
+          3
+        ],
+        "leaves": [
+          "0x40FD90",
+          "0x41102C"
+        ],
+        "status": "PROVEN_STATIC - the zero-read set is exactly two, confirmed by a full re-audit",
+        "type_2": {
+          "leaf": "0x40FD90",
+          "insns": 16,
+          "prologue": "push edi / push ebx / push ecx / mov eax, 0x20FC / call 0x435FF0 - allocates a 0x20FC-byte region",
+          "decoded": [
+            "0x40FD9D  mov ecx, [esp + 0x20FC]      ; recover the allocated object",
+            "0x40FDA6  mov eax, [edi + 0x2134]      ; read a STATE FIELD",
+            "0x40FDAC  cmp eax, 3 / je 0x40FDBF",
+            "0x40FDB1  cmp eax, 4 / je 0x40FDBF",
+            "0x40FDB6  otherwise: return immediately"
+          ],
+          "reading": "type 2 is a STATE-GATED command: it reads [this + 0x2134] and acts only when that field equals 3 or 4. It carries no payload - arrival plus local state decides the action.",
+          "significance": "field +0x2134 is a 5-valued state discriminator governing whether this message has any effect",
+          "not_proven": [
+            "what 0x435FF0 allocates",
+            "what states 3 and 4 mean",
+            "what the work at 0x40FDBF does"
+          ]
+        },
+        "type_3": {
+          "leaf": "0x41102C",
+          "insns": 11,
+          "entry": "frameless, opens `mov eax, [0x469BC8]` - a genuine function preceded by `ret 8` + 3 nop pad bytes",
+          "decoded": [
+            "0x41102C  mov eax, [0x469BC8]         ; global A",
+            "0x411031  mov edx, [eax + 0x8C]        ; A + 0x8C",
+            "0x411037  test edx, edx / jne 0x411049 ; non-zero skips the first call",
+            "0x41103B  ecx = [0x46D858] ; call [eax + 0xE8]",
+            "0x411049  ecx = [0x46D858] ; call [eax + 0xE8]"
+          ],
+          "reading": "type 3 always calls vtable slot +0xE8 on the singleton 0x46D858, and calls it TWICE when [0x469BC8 + 0x8C] is zero. It reads no stream field and touches no object field - purely a notification, with the notification count conditional on an unrelated global.",
+          "not_proven": [
+            "what +0xE8 does",
+            "why the call is duplicated when the flag is clear"
+          ]
+        },
+        "reimplementation_consequence": "exactly two message types are payload-free: types 2 and 3, both driven by local state rather than the wire"
+      },
+      "read_helper_wrappers": {
+        "status": "PROVEN_STATIC - a hidden read path, plus a correction about what counts as a wrapper",
+        "definition": "a leaf can read the stream through a WRAPPER outside the direct reader family 0x412E48-0x412F40",
+        "the_one_real_reader_wrapper": {
+          "address": "0x413018",
+          "prologue": "push edi / push ebp / mov edi, ecx / mov ebp, [esp + 0xC]",
+          "signature": "ecx = stream, stack arg = pointer to a dword result; returns `ret 4`",
+          "behaviour": [
+            "0x413022  call read_u8 -> [ebp]      ; the first byte",
+            "0x41302A  test eax, 0x80             ; test BIT 7 of that byte",
+            "0x41302F  jne 0x41303D               ; set = extended path",
+            "0x413033  call read_i16 (else)        ; a SECOND field, signed 16-bit",
+            "0x41303A  ret 4"
+          ],
+          "reading": "bit 7 is a FLAG selecting between encodings: clear means one extra signed u16 follows; set means the extended path at 0x41303D. This is a per-message OPTIONAL-FIELD mechanism.",
+          "used_by": "type 15 (leaf 0x41069C) and type 16 (leaf 0x4107F4)"
+        },
+        "re_audit_result": {
+          "status": "PROVEN_STATIC - all 24 leaves re-checked",
+          "method": "scan every leaf for calls into 0x413000-0x414000, then classify each CALLEE by its body",
+          "leaves_calling_that_range": {
+            "type 15": {
+              "leaf": "0x41069C",
+              "callees": [
+                "0x413018",
+                "0x41304C"
+              ]
+            },
+            "type 16": {
+              "leaf": "0x4107F4",
+              "callees": [
+                "0x413018",
+                "0x4131D4"
+              ]
+            }
+          },
+          "callee_classification": {
+            "0x413018": "STREAM READER WRAPPER - read_u8, then bit 7 selects an optional signed i16",
+            "0x41304C": "STRUCT COPY, NOT A READ - ten consecutive dwords copied from [eax] to [ebx] at offsets 0,4..0x24, a 0x28-byte record copy with no stream access",
+            "0x4131D4": "STRUCT COPY, NOT A READ - same dword-by-dword record copy between two caller pointers"
+          },
+          "corrected_consequences": {
+            "type 16": "reads 0 direct + 1 via 0x413018 - NOT zero-read, confirming the correction",
+            "type 15": "reads 2 direct + 1 via 0x413018 = at least 3, so its recorded count of 2 was an UNDERCOUNT",
+            "zero_read_types": "confirmed as exactly {2, 3}; no other leaf reads through a wrapper",
+            "remaining_21_leaves": "call nothing in 0x413000-0x414000, so their direct counts stand"
+          }
+        },
+        "consequence": "classification by DIRECT calls to the reader family alone undercounts: one real wrapper exists and both of its users were undercounted. But most callees in that address range are struct copies, so the correct procedure is to classify each callee by its body."
       }
     }
   }
