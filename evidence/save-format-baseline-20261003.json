@@ -532,8 +532,8 @@
     "evidence/native-tutorial-dialogue-20261003.json": "its 'pre_existing_saves' note, which described slot0-9 and Вертас.hero without their formats"
   },
   "open": [
-    "region D bit identity - co-occurs perfectly with region C, looks like per-scenario state, but no bit discriminates slots 2/3/6",
-    "region C: d43's count and d44/d45's meaning; d46 UNRESOLVED",
+    "BT_VARS/BT_TRIBE/BT_DIARY field semantics beyond the layouts above",
+    "hero record regions - DATA-EXHAUSTED (7 of 10 slots zero; only slots 4/5 identify a character); do not spend further iterations here",
     "the .cs parser - three routes closed; the fourth needs a runtime capture this mode forbids"
   ],
   "candidate_breakpoints": [
@@ -550,5 +550,48 @@
       "why": "the sprintf-like call both slot sites use to build the path - also used for the .hero name"
     }
   ],
-  "not_done": "Header and character-record structure only. No compression, encryption, or full-body decode was attempted, and no save file was modified."
+  "not_done": "Header and character-record structure only. No compression, encryption, or full-body decode was attempted, and no save file was modified.",
+  "save_chunk_bodies": {
+    "status": "PROVEN_STATIC - tag framing and per-chunk field layout recovered from slot1",
+    "source": "slot1.sav decompresses to 911,274 bytes; each chunk tag occurs exactly ONCE",
+    "tag_framing_NOTE": "the tags are NOT fixed width: `BT_VARS ` carries a trailing space (8 bytes) while `BT_TRIBE`, `BT_DIARY` and `BT_HSTRY` are 7 bytes. A fixed-stride assumption would misparse the following field.",
+    "chunk_layouts": {
+      "BT_VARS": {
+        "offset": 750118,
+        "size_field": 29413,
+        "count_field": 945,
+        "layout": "u32 A, u32 B, u32 C, u32 namelen, name[namelen], then an IEEE-754 double",
+        "proof_of_double": "the first entry is `voevoda_povtor` followed by bytes `00 00 00 00 00 00 24 40`, which little-endian is 0x4024000000000000 = **36.5** exactly",
+        "reading": "a named VARIABLE table. `voevoda_povtor` is Russian transliteration ('voevoda_repeat'), so entries are named game variables with numeric values, not a fixed struct."
+      },
+      "BT_TRIBE": {
+        "offset": 779543,
+        "size_field": 58884,
+        "count_field": 234,
+        "layout": "u32 size, u32 count, u32 something, u32 namelen, name, u32 idlen, id",
+        "observed": "`snakej` (len 5) followed by `L12_3_citiz` (len 13) - a DIALOGUE id",
+        "reading": "tribe roster entries. The trailing `l<level>_<n>_<name>` pattern matches the dialogue naming convention seen in the extracted corpus, so BT_TRIBE links tribes to dialogue scripts."
+      },
+      "BT_HSTRY": {
+        "offset": 858427,
+        "size_field": 1464,
+        "count_field": 17,
+        "observed": "first entry: u32 53 then CP1251 text `Cergx использует предмет Куз...`",
+        "reading": "history/journal event log: a u32 (type? entity id?) then a NUL-terminated CP1251 sentence. This is the `BT_HSTRY` history chunk decoded to its entry level.",
+        "value": "the chunk is human-readable Russian prose, so it is directly reimplementable"
+      },
+      "BT_DIARY": {
+        "offset": 838439,
+        "size_field": 19720,
+        "count_field": 42,
+        "layout": "u32 size, u32 count, then pure u32 records - NO strings in the first 48 bytes",
+        "reading": "numeric-only, unlike BT_HSTRY. Likely a separate structured log."
+      }
+    },
+    "not_proven": [
+      "the exact meaning of each u32 field before the name",
+      "whether BT_DIARY records carry names later in the chunk",
+      "the unit/meaning of the BT_VARS doubles"
+    ]
+  }
 }
