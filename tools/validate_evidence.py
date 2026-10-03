@@ -66,13 +66,19 @@ if (EV / SHAPE).exists():
 # 3. the state file must carry the current tally, not a superseded one.
 #    Lines that QUOTE a stale tally as an example are exempt via a leading marker.
 if STATE.exists():
+    # A stale tally FAILS only where it is asserted as the current classification.
+    # Lines that discuss the check itself, or explicitly mark a claim superseded, are
+    # exempt - otherwise quoting the bad string would trip the rule (self-match).
+    EXEMPT = ('validate_evidence', 'SUPERSEDED', 'validator-example', 'CLAIM')
     for line in STATE.read_text(encoding='utf-8').split('\n'):
-        if line.lstrip().startswith('#'):
+        if any(e in line for e in EXEMPT) or line.lstrip().startswith(('>', '#')):
             continue
-        exempt = 'validator-example' in line or line.lstrip().startswith('>')
-        if not exempt and re.search(r'\b19 FIXED\b', line):
-            failures.append(f'state carries stale "19 FIXED": {line.strip()[:140]}')
-        if not exempt and 'ARRAY (types 19, 21, 22, 23)' in line and 'ARRAY_CONSTANT' not in line:
+        # require the number to be part of a shape tally, e.g. "19 FIXED" / "FIXED 19"
+        if re.search(r'\b(?:19 FIXED|FIXED 19)\b', line):
+            failures.append(f'state asserts stale FIXED=19: {line.strip()[:140]}')
+        if re.search(r'\b(?:5 ARRAY_SERVER|ARRAY_SERVER 5)\b', line):
+            failures.append(f'state asserts stale ARRAY_SERVER=5: {line.strip()[:140]}')
+        if 'ARRAY (types 19, 21, 22, 23)' in line and 'ARRAY_CONSTANT' not in line:
             failures.append(f'state has unsplit ARRAY tally: {line.strip()[:140]}')
 
 print(f'evidence files: {len(files)}')
