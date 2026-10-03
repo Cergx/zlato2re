@@ -538,7 +538,7 @@
       "summary": "both code paths read dword0 and dword1; the raw queue treats dword0's bits 4-30 as a sequence to match, the dispatcher treats both words' bit 31 as flags",
       "so_the_two_are_compatible": true,
       "the_payload_length_is_not_in_the_header": "it comes from the recvfrom return value (ebp), stored at 0x414438 alongside the slot index",
-      "slot_first_byte_flag": "after queueing, each slot's byte 0 is tested for bit 3. CORRECTED reading: bit 3 is an IN-USE flag and the loop is a free-slot/occupied-slot search, not a message-type dispatch. esi is seeded to -1 and assigned the matching slot's index, so `cmp esi, -1` at 0x414511 is a found/not-found test. Bounded to 8 slots, probed four-at-a-time when 6 or more exist. See evidence/host-packet-framing-20261003.json.",
+      "slot_first_byte_flag": "after queueing, a scan reads byte 0 of each 1024-byte slot, tests bit 3 (jne fires on SET), and at the match target 0x414791 does `mov esi, eax; and esi, 7` - returning that byte masked with 7 as a SLOT NUMBER. So the byte is a SELECTOR: bit 3 is the match condition and bits 0-2 carry the index. NOT an occupancy flag and NOT a message-type byte; both earlier readings are withdrawn. esi is seeded to -1 at 0x414462 and is not written in the loop body. See evidence/host-packet-framing-20261003.json.",
       "parser_entry_offset": "a consumer starting at read cursor 0 begins at the header words; the dispatcher reads them first, then conditionally a signed u16"
     }
   }

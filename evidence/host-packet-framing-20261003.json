@@ -1,5 +1,5 @@
 {
-  "claim": "The UDP datagram framing is a STREAM SEQUENCE protocol over an 8-slot queue. dword0 carries bit 31 as a flag and bits 4-30 as a sequence number that must equal the previously received one or the packet is rejected; the byte count is recvfrom's return, not a header field. Slot occupancy is tracked by bit 3 of byte 0 of each 1024-byte slot.",
+  "claim": "The UDP datagram framing is a STREAM SEQUENCE protocol over an 8-slot queue. dword0 carries bit 31 as a flag and bits 4-30 as a sequence number that must equal the previously received one or the packet is rejected; the byte count is recvfrom's return, not a header field. After queueing, a scan looks for a slot whose byte 0 has bit 3 set and returns that byte masked with 7 as the slot number.",
   "status": "PROVEN_STATIC",
   "derived_from": [
     "runtime/disposable/base/game/GoldenLand.exe (sha256 7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff, ImageBase 0x400000)",
@@ -80,8 +80,8 @@
     },
     "CORRECTION_receipt_sanity_check": {
       "status": "PROVEN_STATIC",
-      "WITHDRAWN_reading": "an earlier revision in this same file described the per-slot `test al, 8` on byte 0 as a 'per-slot type byte', implying each queued packet carries its own message-type header inside the payload. That reading is WITHDRAWN.",
-      "correct_reading": "bit 3 of each slot's byte 0 is an IN-USE / occupancy flag, and the loop is a FREE-SLOT SEARCH",
+      "WITHDRAWN_reading": "TWO earlier readings in this file are WITHDRAWN. (1) 'per-slot type byte' - an inner message-type header. (2) 'IN-USE / occupancy flag and a free-slot search' from the immediately preceding revision. Both mis-stated the branch polarity.",
+      "correct_reading": "bit 3 of each slot's byte 0 is a SELECTOR bit. The scan searches for a slot whose byte 0 has bit 3 SET and returns that slot's index modulo 8 - it is a MATCH/LOOKUP over the queue, not an occupancy test and not a free-slot allocation.",
       "evidence": [
         "0x414462 mov esi, 0xFFFFFFFF    ; esi = NOT-FOUND sentinel, edi/ebx = the slot table",
         "0x414467 xor edx, edx            ; edx = candidate slot index, starting at 0",
@@ -95,11 +95,33 @@
         "0x41450D cmp edx, ebx / 0x41450F jl 0x4144F4     ; the tail loop, one slot at a time",
         "0x414511 cmp esi, -1 / je 0x414521     ; not-found path"
       ],
-      "sentinel_role": "esi holds the INDEX of the slot whose occupancy bit is set; it is seeded to -1 and only assigned when a match is found, which is what makes `cmp esi, -1` at 0x414511 a reliable found/not-found test",
+      "sentinel_role": {
+        "status": "PROVEN_STATIC",
+        "finding": "esi is written exactly ONCE inside the scan - at 0x414462, where it is seeded to 0xFFFFFFFF. It is NOT written in the loop body; edx is the index that advances. esi is assigned the match result only at the branch target 0x414791, which then jumps back to 0x414511.",
+        "implication": "`cmp esi, -1` / `je 0x414521` at 0x414511 is a reliable not-found test: reaching 0x414511 without having branched means the scan exhausted and esi still holds its -1 seed.",
+        "correction": "an earlier revision described esi as 'the index being advanced' - that is edx, not esi"
+      },
       "so_the_direction_of_the_test": "bit 3 SET means occupied. The loop is hunting for an occupied slot, i.e. a queue whose entries are marked in use, not a dispatch table keyed on message type",
-      "bounded": "at most 8 slots (the queue bound from 0x414433), probed four-at-a-time when there are 6 or more and one-at-a-time below that",
-      "why_this_matters": "a reimplementation needs the slot table's occupancy protocol (clear bit 3 to free a slot) which this reading supplies and the 'type byte' reading did not",
-      "not_decoded": "what clears bit 3 to release a slot, and the second, similar scan beginning at 0x414521"
+      "bounded": "at most 8 slots (the queue bound from 0x414433); probed four-at-a-time when 6 or more exist, with a one-at-a-time tail loop at 0x4144F4",
+      "why_this_matters": "a reimplementation must mask the selector byte with 7 to recover the slot number and treat bit 3 as the match condition - copying the 'occupancy' reading would invert which slots are found.",
+      "not_decoded": "the second, similar scan beginning at 0x414521, and what consumes the returned slot number",
+      "polarity_proof": {
+        "status": "PROVEN_STATIC",
+        "rule": "x86 `TEST r/m, imm` sets ZF when the result is ZERO; `JNE` jumps when ZF == 0",
+        "application": "`test al, 8` / `jne 0x414791` therefore jumps when (al & 8) != 0, i.e. when bit 3 is SET. The loop continues while bit 3 is CLEAR.",
+        "prior_error": "the previous revision wrote 'bit 3 clear means free, search continues while occupied' - inverted on both clauses"
+      },
+      "match_target_decodes_the_return": {
+        "status": "PROVEN_STATIC",
+        "address": "0x414791",
+        "decoded": [
+          "0x414791  mov esi, eax          ; eax = the byte just read from slot[edx]",
+          "0x414793  and esi, 7            ; esi = byte & 7  -> SLOT NUMBER",
+          "0x414796  jmp 0x414511          ; rejoin the flow at the not-found test"
+        ],
+        "why_this_settles_it": "the matched value is masked with 7, yielding a value in 0-7 - exactly the 8 slot numbers. The bit-3 test is selecting which slot a byte refers to, and the byte's low 3 bits carry the index. This is a lookup result, not a boolean occupancy state.",
+        "consequence": "the byte at slot offset 0 encodes BOTH a selector flag (bit 3) and a slot number (bits 0-2); those two uses are the same field"
+      }
     }
   },
   "reassembly": {
@@ -142,8 +164,8 @@
     "a confirmed maximum datagram payload of 1024 bytes"
   ],
   "open": [
-    "what clears bit 3 to release a slot, and the second scan at 0x414521",
-    "the meaning of bits 0-3 of dword0",
+    "the second scan at 0x414521 and what consumes the returned slot number",
+    "the meaning of bits 0-3 of dword0, and how the selector byte relates to it",
     "the dispatcher's undecoded branch at 0x413AF1 (dword1 bit 31 set)",
     "the packet body fields"
   ],
