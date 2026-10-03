@@ -1,0 +1,190 @@
+{
+  "claim": "Client.dll and Server.dll share ONE settings registry: 74 of the 76 cl_/gv_ key literals are byte-identical in both images and all live in each module's .data1. This upgrades the earlier 'shared namespace' inference from a naming-convention observation to a verified shared table. The key list independently corroborates several earlier findings, including the travel commands and a multiplayer variable.",
+  "status": "PROVEN_STATIC",
+  "derived_from": [
+    "runtime/disposable/base/game/Server.dll (sha256 418e25606374..., ImageBase 0x14000000)",
+    "runtime/disposable/base/game/Client.dll (sha256 fbf213b4b820..., ImageBase 0x12000000)",
+    "evidence/server-module-save-writer-20261003.json (the ten keys decoded via the 0x1407FCC8 lookup)",
+    "evidence/client-command-registry-20261003.json (the 142-command registry with gv_/cl_ namespaces)",
+    "evidence/client-save-subsystem-20261003.json"
+  ],
+  "method": "regex scan of each whole image for NUL-terminated ASCII cl_*/gv_* strings, then intersection, with each match attributed to its PE section. The section attribution matters: an earlier pass read these same literals through an identity VA mapping and wrongly concluded they were float constants.",
+  "counts": {
+    "server_dll_keys": 76,
+    "client_dll_keys": 74,
+    "shared_identical_literals": 74,
+    "server_only": 2,
+    "client_only": 0,
+    "breakdown": {
+      "server_gv": 65,
+      "server_cl": 11,
+      "client_gv": 63,
+      "client_cl": 11
+    },
+    "server_only_keys": [
+      "gv_pause_between_turn",
+      "gv_pause_start_round"
+    ],
+    "client_only_keys": [],
+    "interpretation": "Client.dll's key set is a strict subset of Server.dll's - all 11 cl_ keys are byte-identical in both, and Server.dll additionally defines the two turn-pacing pause variables"
+  },
+  "section_placement": {
+    "status": "PROVEN_STATIC",
+    "finding": "all shared literals live in .data1 in BOTH modules",
+    "server_data1": "VA 0x1408C000, raw 0x80000",
+    "client_data1": "VA 0x12122000, raw 0x107000",
+    "note": "each module therefore carries its own COPY of the string block; sharing is by literal identity, not by a shared memory address"
+  },
+  "full_key_list": {
+    "status": "PROVEN_STATIC - literal content of both images",
+    "client_settings_cl_prefix": [
+      "cl_GXFps",
+      "cl_bpd",
+      "cl_bpd_limit_to_show",
+      "cl_bpf",
+      "cl_bpf_limit_to_show",
+      "cl_console_time",
+      "cl_mini_console_lines",
+      "cl_skinname",
+      "cl_spawn",
+      "cl_traffic",
+      "cl_username"
+    ],
+    "game_variables_gv_prefix": [
+      "gv_HeroPtsPerLevel",
+      "gv_MouseAutoRepeatFirstDelay",
+      "gv_MouseAutoRepeatNextDelay",
+      "gv_OnFastHintDelay",
+      "gv_OnHintDelay",
+      "gv_SkillPtsPerLevel",
+      "gv_Title",
+      "gv_Weather_max_delay",
+      "gv_Weather_min_delay",
+      "gv_addon",
+      "gv_anim_speed",
+      "gv_blood",
+      "gv_cgc_sync",
+      "gv_change_location",
+      "gv_clip_path_calc",
+      "gv_day_night",
+      "gv_debug_dialog",
+      "gv_dialog_hacker",
+      "gv_disable_scroll",
+      "gv_double_click_speed",
+      "gv_exotic_items_transfer",
+      "gv_free_camera",
+      "gv_gm_scroll_delay",
+      "gv_gm_step_delay",
+      "gv_hints_show",
+      "gv_in_game",
+      "gv_is_multiplayer",
+      "gv_item_transaction_timeout",
+      "gv_item_using_timeout",
+      "gv_items_regenerate_interval",
+      "gv_loading_jpg",
+      "gv_location_cache",
+      "gv_location_start",
+      "gv_map_walker",
+      "gv_meet_offset",
+      "gv_minimap_alpha",
+      "gv_minimap_detail",
+      "gv_minimap_scroll_speed",
+      "gv_minimap_show",
+      "gv_minimap_smooth_scroll",
+      "gv_minimap_step_scale",
+      "gv_monster_max_dist",
+      "gv_monster_min_dist",
+      "gv_mouse_speed",
+      "gv_pause",
+      "gv_pause_between_turn",
+      "gv_pause_start_round",
+      "gv_person_tips",
+      "gv_random_location",
+      "gv_relax_time_factor",
+      "gv_run_always",
+      "gv_scroll_speed",
+      "gv_seconds_per_turn",
+      "gv_skip_logo",
+      "gv_sound_eax",
+      "gv_sound_effect_vol",
+      "gv_sound_fading",
+      "gv_sound_music_vol",
+      "gv_sound_speak_vol",
+      "gv_status_bar_history_depth",
+      "gv_status_bar_show_history",
+      "gv_status_bar_show_time",
+      "gv_tcpip_ok",
+      "gv_titles_speed"
+    ],
+    "non_key_suffixes_ignored": [
+      "'gv_pause 0'",
+      "'gv_pause 1'"
+    ],
+    "note": "gv_pause also appears with ' 0' and ' 1' suffixes (indexed forms of the same variable). All 11 cl_ keys are identical in both modules; the 2 server-only keys are gv_ pause variables.",
+    "server_only_keys": [
+      "gv_pause_between_turn",
+      "gv_pause_start_round"
+    ]
+  },
+  "corroboration_of_earlier_findings": {
+    "status": "PROVEN_STATIC",
+    "note": "several settings names independently confirm conclusions recorded in earlier iterations; these are name-level agreements, not new functional proofs",
+    "items": [
+      {
+        "key": "gv_map_walker",
+        "earlier_finding": "evidence/client-command-registry-20261003.json lists 'gv_map_walker' among the 142 registered commands"
+      },
+      {
+        "key": "gv_change_location",
+        "earlier_finding": "the same registry lists 'gv_change_location'; it was flagged as travel-related"
+      },
+      {
+        "key": "gv_monster_min_dist / gv_monster_max_dist",
+        "earlier_finding": "the registry's ai_ namespace was described as monster-distance AI; the actual variable names are now known"
+      },
+      {
+        "key": "gv_minimap_* (7 keys)",
+        "earlier_finding": "the registry's gv_ namespace was described as covering the minimap"
+      },
+      {
+        "key": "gv_sound_* (5 keys)",
+        "earlier_finding": "the registry's gv_ namespace was described as covering audio"
+      },
+      {
+        "key": "gv_item_transaction_timeout / gv_item_using_timeout / gv_items_regenerate_interval",
+        "earlier_finding": "the registry's gv_ namespace was described as covering inventory transactions"
+      },
+      {
+        "key": "gv_Weather_min_delay / gv_Weather_max_delay",
+        "earlier_finding": "the registry's gv_ namespace was described as covering weather"
+      }
+    ],
+    "significance": "the gv_ namespace description in the command-registry evidence was inferred from names alone; it is now backed by the actual variable names"
+  },
+  "multiplayer_variable": {
+    "status": "PROVEN_STATIC (the variable exists in both images)",
+    "keys": [
+      "gv_is_multiplayer",
+      "gv_tcpip_ok"
+    ],
+    "careful_reading": "the game HAS multiplayer-mode variables. This does NOT contradict the earlier finding that Server.dll imports no networking.",
+    "why_not_a_contradiction": "a setting can exist for a mode the shipped build never exercises, or for gating UI, without the module linking socket APIs. The earlier conclusion - that Server.dll's static import table contains no networking - stands and is unaffected.",
+    "not_proven": "that multiplayer is reachable, functional, or implemented beyond configuration flags. Note also that gv_tcpip_ok is a TCP/IP readiness flag, which is consistent with the 'no networking imports' finding: the variable can exist while the shipped module never opens a socket."
+  },
+  "supersedes": {
+    "evidence/server-module-save-writer-20261003.json": "its namespace_observation, which described the gv_/cl_ overlap as a shared namespace on the strength of prefix matches alone - now verified by literal identity across both images"
+  },
+  "open": [
+    "the default value and type of each of the 76 keys",
+    "whether the two modules read a common backing store or two independent copies of the same defaults",
+    "where gv_is_multiplayer and gv_tcpip_ok are set, and whether any code path can enable them",
+    "the meaning of the indexed gv_pause forms"
+  ],
+  "not_done": "String content and cross-module identity only. No default values, types, or runtime behaviour were recovered.",
+  "username_versus_hero_name": {
+    "status": "PROVEN_STATIC",
+    "finding": "there is NO cl_hero_name key in either image - an earlier note claimed one existed in Server.dll only; that was wrong and is withdrawn",
+    "corrected_reading": "the character-name evidence stands on its own but does not rest on a cl_hero_name key: the 'HeroName' literal at 0x14091C74 is compared at 0x14043960 with '%u' formatting, and cl_username (default 'Noname') is the only name-like setting",
+    "still_open": "how the in-game hero name relates to cl_username - whether they are the same string or separate sources"
+  }
+}
