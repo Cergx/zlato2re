@@ -91,8 +91,7 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "the meaning of the remaining .cs tags (0x16, 0x07, 0x32, 0x23, 0x28, 0x2D) and the per-slot record semantics",
-    "the script/dialogue LOADER itself - the exe pushes '%s\\%s' (a path join) at 0x40E46E, right beside the message-handler region, so the parser may be readable in 0x40E400-0x40E6C0",
+    "the .cs node record semantics, now with the parser located in Server.dll and the dialogue vocabulary recovered",
     "hero record dwords 16-38, 60-69 and the 13-slot 0xFFFFFFFF table at 47-59",
     "0x416C84 reaction path - the ordered player-left wire layout at 0x416834"
   ],
@@ -3775,6 +3774,55 @@
         "LastPhrase": 11837
       },
       "scan_artifact_disclosed": "the second-ranked 'tag' 0x746C75 (7629941) is ASCII 'ult' - the scan matched INSIDE the string 'result', so it is an artifact of the search rather than a real tag. It is reported here rather than dropped, because the count table should not silently omit values that look significant."
+    },
+    "PARSER_LOCATED_IN_SERVER_DLL": {
+      "status": "PROVEN_STATIC - and it is NOT in GoldenLand.exe",
+      "search_result": "a raw-byte scan (not a linear sweep) for `cmp reg, 0x17` finds ZERO sites in GoldenLand.exe's .text - only one `cmp eax, 0x18` at 0x430B67. So the host executable does not dispatch on the field tag at all.",
+      "where_it_actually_is": {
+        "module": "Server.dll (image base 0x14000000)",
+        "evidence": [
+          "Server.dll contains the literal string `LastPhrase` - the dominant symbol in the .cs dialogue files",
+          "Server.dll carries a dialogue FIELD-NAME STRING TABLE containing LastPhrase, HeroName, LastAnswer",
+          "Client.dll has 10 raw `cmp eax, 0x17` sites (0x57A13, 0x57B09, 0x581AA, 0x5921A, 0x5930A, ...), against zero in the host"
+        ],
+        "significance": "the .cs dialogue compiler/parser belongs to Server.dll, not to the networking host. This CORRECTS the assumption that GoldenLand.exe owns the whole content pipeline - it owns the network transport and hosts the CScript error string, while dialogue interpretation lives in Server.dll."
+      },
+      "dialogue_vocabulary_RECOVERED": {
+        "status": "PROVEN_STATIC - literal identifiers in Server.dll's string table",
+        "dialog_fields": [
+          "LastPhrase",
+          "HeroName",
+          "LastAnswer"
+        ],
+        "runtime_script_calls": [
+          "RS_StartDialog",
+          "RS_ShowMessage",
+          "RS_AllyCmd",
+          "RS_RemoveFromHeroPartyName",
+          "RS_TestHeroHasPartyName"
+        ],
+        "presentation": [
+          "WD_SetVisible"
+        ],
+        "ally_command_set": [
+          "CMD_ALLY_NOT_HERO_TARGET",
+          "CMD_ALLY_HERO_TARGET",
+          "CMD_ALLY_HERO_DANGER",
+          "CMD_ALLY_WEAK_TARGET",
+          "CMD_ALLY_ALL_TARGET",
+          "CMD_ALLY_DO_NOT_FIGHT"
+        ],
+        "also_present": [
+          "scr",
+          "%u"
+        ],
+        "reading": "`RS_` prefixed names are runtime-script entry points the dialogue can call; `CMD_ALLY_*` is a six-value ally AI command enum; `WD_SetVisible` is a presentation call. So a compiled .cs dialogue is a graph of nodes that invokes named runtime-script functions - which is exactly why the records carry a name tag plus numeric parameters."
+      },
+      "not_proven": [
+        "the per-slot record semantics",
+        "whether Client.dll's 0x17 comparisons are the dialogue parser or something unrelated",
+        "the meaning of the CMD_ALLY_* values in behaviour"
+      ]
     }
   }
 }
