@@ -150,7 +150,7 @@
   },
   "open": [
     "BT_ENTS bit polarity and per-entry meaning - the writer and its 256-entry bitmap are now decoded",
-    "read-path counterpart's terminating ret - begin is 0x1403210C, next prologue 0x140325FC",
+    "read-path counterpart's terminating ret - begin 0x1403210C confirmed; .pdata unavailable, so use prologue enumeration + ret scan",
     "concrete class names behind vtable slots: the world factory at 0x140891BC (+0xCC), the object at 0x14088E30 (+8, +0x54), and [eax+0x28] slot +4 used for BT_HSTRY",
     "the meaning of the constants 0x177 and 0x1F4 pushed to [edx+0x50]",
     "the body layout of each chunk, now that a writer function exists for each",
@@ -1007,6 +1007,22 @@
     "frame": "0x408 bytes of locals - consistent with the [ebp-0x408] builder and [ebp-0x3EC] buffer seen at the read site",
     "upper_bound_pending": "the next prologue is 0x140325FC; the terminating ret has not been located yet",
     "SUPERSEDED_the_frameless_claim": "an advisory asserted this entry is 'frameless/thunk-style' because the bytes near 0x140322F8 read `53 e8 76 3b fd ff`. **That is refuted**: the function has a full SEH prologue at 0x1403210C and decodes cleanly for 142 instructions. The `53 e8 ...` bytes are simply mid-function code, not an entry point.",
-    "CORRECTION_my_own_null_was_window_error": "I reported 'no 55 8B EC in 0x14032200-0x14032360'. That was TRUE for the window but I generalised it to 'this function has no standard prologue'. **The pattern exists - my search window started 0xEC bytes too late.** A null from a too-narrow window is not evidence of absence, the same lesson 131 error in the opposite direction."
+    "CORRECTION_my_own_null_was_window_error": "I reported 'no 55 8B EC in 0x14032200-0x14032360'. That was TRUE for the window but I generalised it to 'this function has no standard prologue'. **The pattern exists - my search window started 0xEC bytes too late.** A null from a too-narrow window is not evidence of absence, the same lesson 131 error in the opposite direction.",
+    "NEGATIVE_no_pdata_in_Server_dll": {
+      "status": "PROVEN_STATIC - NEGATIVE. The PE exception directory is EMPTY, so the SEH/.pdata route is unavailable.",
+      "measured": "data-directory index 3 (Exception) reads rva=0x00000000, size=0x00000000",
+      "implication": "although the function at 0x1403210C DOES install an SEH frame at runtime (`push -1 ; push 0x14075852 ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp`), the module ships **no .pdata**. So begin/end pairs cannot be read from the PE headers, and that suggested route is CLOSED.",
+      "why_plausible_but_wrong": "MSVC normally emits .pdata, so assuming it is reasonable - but this binary does not have it. **A convention that is normal for the toolchain is not evidence about this artifact**; the header field must be read.",
+      "working_method": "prologue enumeration (`55 8B EC`) plus a terminating `ret` before the next prologue, validated by decoding cleanly across the whole range. This is what produced begin=0x1403210C, and it already showed no desync across 142 instructions.",
+      "section_table_as_read": {
+        ".text": "va=0x1000 vsz=0x739B6 ptr=0x1000 rsz=0x74000",
+        ".text1": "va=0x75000 vsz=0x112C",
+        ".rdata": "va=0x77000 vsz=0x10CA",
+        ".data": "va=0x79000 vsz=0x1239C",
+        ".data1": "va=0x8C000 vsz=0x893C ptr=0x80000",
+        ".reloc": "va=0x95000 vsz=0x6E8C ptr=0x89000"
+      },
+      "note_on_data1": "confirms the earlier mapping lesson: `.data1` has va=0x8C000 but ptr=0x80000, a 0xC000 difference. Reading a VA as a raw offset in that section lands 0xC000 bytes off."
+    }
   }
 }
