@@ -175,7 +175,7 @@
     "evidence/server-module-save-writer-20261003.json": "its namespace_observation, which described the gv_/cl_ overlap as a shared namespace on the strength of prefix matches alone - now verified by literal identity across both images"
   },
   "open": [
-    "settings: the entry+0 header - consumer scan is EXHAUSTED (0 readers). Needs the registry's entry-population code, not another consumer search",
+    "settings entry+0 header: the object is HOST-SUPPLIED via the GetServerAPI interface struct (globals 0x14088DF0-0x14088E0C), so the vtable is not in the file image - trace the interface struct instead of looking for a static constructor",
     "where gv_is_multiplayer and gv_tcpip_ok are set, and whether any code path can enable them",
     "the meaning of the indexed gv_pause forms"
   ],
@@ -296,5 +296,23 @@
       "method_note": "this filter took four attempts: it first matched STORES instead of LOADS, then assumed the skip was an indexed load `[reg+4]` rather than an immediate `add reg,4`, then tested the immediate for a `0x` prefix when capstone prints decimal. **Three wrong-form failures in one classifier** - each reported 'no sites found', which is the most dangerous possible output from a search, because zero results look like a finding."
     },
     "entry_layout": "[4-byte header][NUL-terminated char data]. The payload is proven; **the header's meaning is UNKNOWN** - no site in .text or .text1 reads it."
+  },
+  "SETTINGS_INIT_CALLER_AND_HOST_INTERFACE": {
+    "status": "PROVEN_STATIC - the settings init has exactly one caller, inside GetServerAPI",
+    "init_entry": "0x14003884 - note it does NOT use a standard prologue; it opens `56 8b 74 24` = `push esi ; mov esi,[esp+8]`, so a prologue-based bound finder cannot locate it",
+    "single_caller": "**0x1405CCD0**, which lies inside **`GetServerAPI` (0x1405CBF0)** - the module's sole export",
+    "host_interface_struct_copied_before_the_call": {
+      "shape": "GetServerAPI reads fields from a caller-supplied struct (via edx) into globals, THEN calls the settings init:",
+      "copies": {
+        "[edx+0x40] -> 0x14088E0C": "",
+        "[edx+0x4C] -> 0x14088E08": "",
+        "[edx+0x70] -> 0x14088DF0": "",
+        "[edx+0x74] -> 0x14088DEC": "",
+        "[edx+0x84] -> 0x14088DF4": ""
+      },
+      "reading": "**the host passes a table of interface pointers into Server.dll and Server.dll stashes them in globals.** That is the concrete host<->Server boundary, and it is why globals like 0x14088E14 (the world object) are NULL in the file - they are populated from this struct at load time, which also explains why the earlier search for a static constructor writing them found nothing."
+    },
+    "allocation_right_after": "immediately following the init: `push 0 ; push 0 ; push 1 ; push 0x6060 ; call 0x140057CC` - the same allocator the registry evidence records as `0x140057CC(0x10, 1, 0, 0)`, here called with **0x6060 (24672) bytes**, with the result stored to [ebp-0x14]. So 0x140057CC is a general `(size, 1, 0, 0)` allocator, and the settings/world object is heap-allocated rather than static.",
+    "why_this_matters_for_the_open_question": "the settings object is **heap-allocated and host-supplied**, so its vtable cannot be recovered from a static constructor or from the file image - it comes in through the interface struct at GetServerAPI. To reach the entry-population code behind vtable slot +0x10, the route is the interface struct's layout and whatever implements it, not a .data initialiser."
   }
 }
