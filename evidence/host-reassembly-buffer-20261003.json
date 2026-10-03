@@ -615,7 +615,72 @@
       "+0x34": "a set-once latch",
       "+0x3C": "compared against the header size; on equality clears +0x405C",
       "+0x405C": "cleared under that condition",
-      "+0x40": "literal 8, written when word1 bit 31 is set"
+      "+0x40": "literal 8, written when word1 bit 31 is set",
+      "owner_relative": "the context base is owner + 0x2614 (caller 0x418106) or edi + 0x236C (caller 0x40F420), so +0x08 maps to owner + 0x261C and the gate at +0x04 to owner + 0x2618"
+    },
+    "callers_and_context_geometry": {
+      "status": "PROVEN_STATIC for the call sites; the cross-object relationship is NOT_PROVEN",
+      "correction": "An earlier scan searched for `[ebp + 8]` accesses across .text and found ZERO, which looked like the context fields were unread. That was wrong: the context is only ever reached through a register inside the dispatcher (ebp is its own frame pointer), and the callers pass `this + 0x2614` - so the fields live at absolute offsets relative to the OWNING object, not to a bare ebp base.",
+      "call_sites": [
+        {
+          "site": "0x418106",
+          "setup": [
+            "0x4180F9  mov ecx, dword ptr [edi + 0x91AC]",
+            "0x418100  add ecx, 0x2614",
+            "0x418106  call 0x413A04"
+          ],
+          "context_expression": "[edi + 0x91AC] + 0x2614"
+        },
+        {
+          "site": "0x40F420",
+          "setup": [
+            "0x40F419  push ebx",
+            "0x40F41A  lea ecx, [edi + 0x236C]",
+            "0x40F420  call 0x413A04"
+          ],
+          "context_expression": "edi + 0x236C - a DIFFERENT base, not the 0x91AC one",
+          "significance": "the two callers pass contexts at unrelated offsets of the same owner (edi), so the dispatcher is invoked for two distinct sub-objects; which one owns the network state is UNKNOWN"
+        }
+      ],
+      "search_result": "searching .text for the absolute displacements 0x2614+8, 0x2614+0x24, 0x2614+0x28, 0x2614+4 and 0x2614+0x34 yields ZERO sites. The context fields therefore appear to be written by the dispatcher and read through some other route - either via a pointer loaded from elsewhere, or the callers read them through their own base arithmetic. Not resolved.",
+      "consumer_after_the_call": [
+        {
+          "va": "0x41810B",
+          "text": "test eax, eax"
+        },
+        {
+          "va": "0x41810D",
+          "text": "je 0x41814A",
+          "note": "the return value IS used - a non-zero result selects this path, consistent with 'sequence advanced'"
+        },
+        {
+          "va": "0x41810F",
+          "text": "mov edx, [edi + 0x91AC]",
+          "note": "the owner, WITHOUT the +0x2614 this time"
+        },
+        {
+          "va": "0x418115",
+          "text": "mov eax, [edx + 0x100] / cmp eax, 1 / je 0x418140",
+          "note": "another ==1 test, in the caller's own frame"
+        },
+        {
+          "va": "0x418120",
+          "text": "mov eax, [edi + 4]"
+        },
+        {
+          "va": "0x418123",
+          "text": "mov [edx + 0x2428], eax",
+          "note": "writes the owner's field at +0x2428"
+        }
+      ],
+      "why_0x2428_is_not_the_delta": "the dispatcher's delta sits at [ebp + 8] of the context whose base is owner + 0x2614, i.e. owner + 0x261C. The caller writes owner + 0x2428, which is 0x1F4 LOWER and therefore a different field. So the caller is NOT consuming the delta; it is reacting to the return value and writing its own field.",
+      "what_the_return_value_means": "the dispatcher returns 0 from the epilogue when the sequence does not advance, and returns non-zero (the value left in eax after the conditional-write block) when it does. Caller 0x418106 branches on exactly that, so the return value is a 'something advanced' signal rather than a parsed field.",
+      "not_proven": [
+        "which owner (+0x91AC or +0x236C) is the network peer",
+        "the meaning of the caller's [edx + 0x100] == 1 test",
+        "the meaning of the field written at owner + 0x2428",
+        "why no absolute references to 0x2614+N exist elsewhere - the read route for the unpacked fields is unidentified"
+      ]
     }
   }
 }
