@@ -175,8 +175,7 @@
     "evidence/server-module-save-writer-20261003.json": "its namespace_observation, which described the gv_/cl_ overlap as a shared namespace on the strength of prefix matches alone - now verified by literal identity across both images"
   },
   "open": [
-    "settings: trace how the object at 0x14088E24 is populated - its vtable is loaded at runtime by 0x140057CC's 'mov eax,[ecx]', and it is NOT the 0x1408D770 class",
-    "settings: trace how the object at 0x14088E24 is populated - its vtable is loaded at runtime by 0x140057CC's `mov eax,[ecx]`, and it is NOT the 0x1408D770 class (that one has a single slot, so it cannot be the callee of slot +4)"
+    "settings: fingerprint the vtable SLOTS used at the 262 load sites of 0x14088E24 - the class is unreachable from the image (0 stores), but its call sites still reveal the interface shape"
   ],
   "not_done": "String content and cross-module identity only. No default values, types, or runtime behaviour were recovered.",
   "username_versus_hero_name": {
@@ -349,6 +348,22 @@
       },
       "NOT_the_forwarders_class": "**this class is NOT the one behind the 0x140057CC forwarder.** The forwarder calls slot +4 of the object at 0x14088E24; a one-slot vtable cannot serve slot +4. Any earlier claim that 0x1408D770 was host-reachable or a route to slot +0x10 is WITHDRAWN.",
       "what_it_still_is": "0x140057EC is still a real constructor storing the address 0x1408D770 at [obj+0], and 0x1400580C does the same into [ecx]. **What that address denotes is not a rich vtable** - only slot 0 is a code pointer before CP1251 text begins. Treat it as an object whose first dword is that address, not as an interface to enumerate."
+    },
+    "POPULATION_OF_0x14088E24": {
+      "status": "PROVEN_STATIC - 262 loads, ZERO stores; same host-supplied pattern as 0x14088E14/0x14088E18",
+      "measured": "every instruction in .text and .text1 referencing 0x14088E24: 262 loads, 0 stores",
+      "consequence": "no code writes this global, so its vtable cannot be recovered by finding a writer - the search was run and the answer is a measured negative, not an untried one. It is populated like 0x14088E14/0x14088E18: via a computed address (the GetServerAPI interface-struct copy, or a bulk init loop).",
+      "what_is_still_reachable": "the 262 loads are themselves the asset - 262 call sites dispatching through this object vtable, so fingerprinting their slot offsets reveals the interface shape WITHOUT recovering the vtable. Same technique that produced the FACTORY and G1 tables; it works even where the class is unreachable from the image.",
+      "sample_load_sites": [
+        "0x14001791",
+        "0x14001E7B",
+        "0x14002006",
+        "0x14002281",
+        "0x14003037",
+        "0x1400356A",
+        "0x14004B2A",
+        "0x140057CC"
+      ]
     }
   }
 }
