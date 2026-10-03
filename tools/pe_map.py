@@ -64,23 +64,29 @@ class PeImage:
         return struct.unpack_from('<I', self.data, self.va2off(va))[0]
 
     def prev_insn_end_ok(self, va):
-        """True if bytes immediately before VA look like the end of a previous function.
+        """True if VA plausibly begins a function.
 
-        The reliable function-entry test is what PRECEDES the VA, not the opcode at it:
-        leaf 0x41102C opens `a1` (mov eax, moffs32) with no push at all, so any opcode
-        allowlist rejects a genuine function.
+        Test the ret FORM directly rather than walking backwards byte-by-byte. The
+        backward walk fails on `c2 08 00` (ret imm16): after skipping 0x90/0xCC padding
+        it lands ON the 0x00 of the immediate, so data[k] == 0x08, not 0xC2 - and a
+        genuine entry like 0x413018 gets rejected. Removing 0x00 from PAD was
+        necessary but not sufficient.
+
+        Candidates are harvested from real call targets in current analysis, so this
+        is a secondary sanity check, not the definition of a function.
         """
         o = self.va2off(va)
-        # ret imm16 occupies 3 bytes, so the gap from it to va is 3..6
-        # (3 = no padding, 4 = one nop, ... ). It is NOT always exactly 4.
-        k = o - 1
-        while k >= 0 and self.data[k] in PAD:
-            k -= 1
-        if k < 0:
-            return True
-        if self.data[k] == RET_N:
-            return True
-        return self.data[k] == RET_IMM16 and 3 <= (o - k) <= 6   # ret imm16 is 3 bytes
+        d = self.data
+        # `c3` immediately before, or `c2` at o-3 (ret imm16 = 3 bytes), allowing nop padding
+        for back in (1, 2, 3, 4, 5, 6):
+            k = o - back
+            if k < 0:
+                break
+            if d[k] == RET_N:
+                return True
+            if d[k] == RET_IMM16 and back >= 3:
+                return True
+        return False
 
     def decode_terminated(self, va, cs, max_bytes=0x600, max_insns=200):
         """Disassemble from va; return (body, ended_at_ret).
