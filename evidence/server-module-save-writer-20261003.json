@@ -149,10 +149,11 @@
     }
   },
   "open": [
-    "code references to the Server.dll tag table - which functions read and write each chunk",
-    "the GetServerAPI address and its host-object storage, to pair with GetClientAPI",
-    "the meaning of header offset 0x14, and of the varying byte at 0x13",
-    "the BT_PNAME body layout now that its writer is identified"
+    "exact function boundaries - 0x14031C40 and 0x14032300 are labelled 'approximately' and need a prologue scan",
+    "the owner classes behind the vtables at [edx+0x50], [eax+0x28] and the object at 0x14088E30",
+    "whether the 375 / 500 constants are field counts, buffer sizes, or limits",
+    "the body layout of each chunk, now that a writer function exists for each",
+    "the meaning of header offset 0x14 and the varying byte at 0x13"
   ],
   "not_done": "Tag table and export table only. No Server.dll disassembly was performed and no file was modified.",
   "module_role": {
@@ -169,5 +170,179 @@
     "why_this_matters": "the name alone invites a multiplayer conclusion; the import table refutes it. Recording this prevents the same over-reach pattern already corrected twice (the BT_PNAME 'player roster' reading and the cursor-driven movement claim).",
     "GetUserNameA": "the single ADVAPI32 import is notable - it is how the save records the owning user, consistent with the per-slot header field rather than with networking",
     "not_proven": "that the module performs no network activity at all; it could open sockets via runtime-resolved APIs. What is proven is that no networking appears in the static import table."
+  },
+  "chunk_writer_xrefs": {
+    "status": "PROVEN_STATIC",
+    "method": "raw 4-byte little-endian scan of Server.dll for each tag VA, then capstone disassembly of each reference site. Tooling note: an initial scan used ImageBase+file_offset and returned zero for every tag; the control showed Server.dll .data1 has VA=0x8C000 / RO=0x80000, so the correct VAs are the previously banked 0x1408FF64.. - the zero was a mapping regression, not a result. The read path pairs a matching tag with call 0x14001084 (compare/assign) instead of the write path's 0x14001000, confirming separate read and write functions.",
+    "tag_va_and_references": [
+      {
+        "tag": "BT_SCRN ",
+        "va": "0x1408FF64",
+        "refs": [
+          {
+            "site": "0x14031C52",
+            "role": "write"
+          }
+        ]
+      },
+      {
+        "tag": "BT_INFO ",
+        "va": "0x1408FF70",
+        "refs": [
+          {
+            "site": "0x14031C79",
+            "role": "write"
+          },
+          {
+            "site": "0x14032321",
+            "role": "read"
+          }
+        ]
+      },
+      {
+        "tag": "BT_VARS ",
+        "va": "0x1408FF7C",
+        "refs": [
+          {
+            "site": "0x14031D32",
+            "role": "write"
+          },
+          {
+            "site": "0x14032467",
+            "role": "read"
+          }
+        ]
+      },
+      {
+        "tag": "BT_TRIBE",
+        "va": "0x1408FF88",
+        "refs": [
+          {
+            "site": "0x14031D54",
+            "role": "write"
+          },
+          {
+            "site": "0x14032489",
+            "role": "read"
+          }
+        ]
+      },
+      {
+        "tag": "BT_DIARY",
+        "va": "0x1408FF94",
+        "refs": [
+          {
+            "site": "0x14031D76",
+            "role": "write"
+          },
+          {
+            "site": "0x140324AB",
+            "role": "read"
+          }
+        ]
+      },
+      {
+        "tag": "BT_HSTRY",
+        "va": "0x1408FFA0",
+        "refs": [
+          {
+            "site": "0x14031D98",
+            "role": "write"
+          },
+          {
+            "site": "0x1403254A",
+            "role": "read"
+          }
+        ]
+      },
+      {
+        "tag": "BT_HERO ",
+        "va": "0x1408FFAC",
+        "refs": [
+          {
+            "site": "0x14031DBA",
+            "role": "write"
+          },
+          {
+            "site": "0x140324CD",
+            "role": "read"
+          }
+        ]
+      },
+      {
+        "tag": "BT_PNAME",
+        "va": "0x14090004",
+        "refs": [
+          {
+            "site": "0x14032C7E",
+            "role": "per-level record"
+          },
+          {
+            "site": "0x14036CB6",
+            "role": "per-level record"
+          }
+        ]
+      }
+    ],
+    "world_record_writer": {
+      "status": "PROVEN_STATIC",
+      "function_start": "approximately 0x14031C40 (exact prologue not yet bounded)",
+      "shape": "a single function serialises the whole BT_SCRN world record, emitting each chunk in turn: push the tag VA, lea ecx,[ebp-0x2fc], call 0x14001000 (tag into a builder), then a chunk-specific call that appends the payload",
+      "chunks_in_order": [
+        "BT_SCRN 0x14031C52",
+        "BT_INFO 0x14031C79",
+        "BT_VARS 0x14031D32",
+        "BT_TRIBE 0x14031D54",
+        "BT_DIARY 0x14031D76",
+        "BT_HSTRY 0x14031D98",
+        "BT_HERO 0x14031DBA"
+      ],
+      "key_instructions": [
+        {
+          "va": "0x14031C6B",
+          "text": "push 0x177 (375)"
+        },
+        {
+          "va": "0x14031C70",
+          "text": "push 0x1F4 (500)"
+        },
+        {
+          "va": "0x14031C76",
+          "text": "call dword ptr [edx+0x50]"
+        }
+      ],
+      "count_constants_note": "the first chunk is written through [edx+0x50] with the constants 0x177 = 375 and 0x1F4 = 500. These match the values seen immediately after the BT_SCRN magic in the decompressed payload (375 and 500), which is a strong correlation between the writer's arguments and the on-disk chunk body - still a correlation, not a proven field mapping.",
+      "globals_touched": [
+        "0x1407FCC8",
+        "0x14088E14",
+        "0x14088E30",
+        "0x14088E04",
+        "0x1407F9A0",
+        "0x14089FC0"
+      ],
+      "vtable_dispatch": "BT_HSTRY's payload is written through a vtable at [eax+0x28] slot +4, and two BT_INFO sub-fields go through [ecx] slot +8 and +54 on the object at 0x14088E30 - the world data is reached via vtables, so the concrete owner classes are not yet named"
+    },
+    "read_path": {
+      "status": "PROVEN_STATIC",
+      "observation": "the second reference to each of BT_INFO, BT_VARS, BT_TRIBE, BT_DIARY, BT_HSTRY and BT_HERO sits in a separate function around 0x14032300-0x14032550, pairing the tag with call 0x14001084 instead of 0x14001000",
+      "significance": "save and load are distinct functions, each dispatching on the same tag table - so a reimplementation needs both halves",
+      "example": "0x14032321 push 0x1408FF70 / lea ecx,[ebp-0x3ec] / call 0x14001084 / lea ecx,[ebp-0x3ec] / call 0x14001214, then stores the result to [edx+0x218]"
+    },
+    "getserverapi": {
+      "status": "PROVEN_STATIC",
+      "export_ordinal": 1,
+      "name": "GetServerAPI",
+      "rva": "0x5CBF0",
+      "va": "0x1405CBF0",
+      "correction": "an earlier pass in this same iteration reported 0x140780BD from a misread of the export directory field order (it took AddressOfNames as the function table). Re-parsing with the correct AddressOfFunctions/AddressOfNames/AddressOfNameOrdinals split gives RVA 0x5CBF0, which is inside .text; the earlier value sat in .rdata and was not code.",
+      "pairs_with": "Client.dll GetClientAPI at 0x120CA88C"
+    }
+  },
+  "tooling_correction_2": {
+    "status": "PROVEN_STATIC (the defect), corrected in the same iteration",
+    "defect": "the first xref scan of this iteration computed tag VAs as ImageBase+file_offset instead of via the section table. Server.dll .data1 has VirtualAddress 0x8C000 but PointerToRawData 0x80000, so the two differ by 0xC000 and every tag VA was wrong by that amount.",
+    "why_it_mattered": "the scan returned zero references for all eight tags, which would have read as 'these tags are unreferenced' - a materially different and wrong conclusion",
+    "control_that_caught_it": "GetServerAPI, whose export address is known, also returned zero references and resolved into .rdata rather than .text; a known-used symbol scanning zero is the signature of a broken scan, not of absent references",
+    "correction_applied": "rescan with section-mapped VAs returned 1-2 references per tag, all inside .text"
   }
 }
