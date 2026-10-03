@@ -13,7 +13,16 @@
   },
   "stream_record_layout": {
     "status": "PROVEN_STATIC",
-    "layout": ["u32 count", "then `count` records of:", "u32 name_length", "name (ASCII)", "u32 A", "u32 decompressed_length", "u32 compressed_length", "zlib stream"],
+    "layout": [
+      "u32 count",
+      "then `count` records of:",
+      "u32 name_length",
+      "name (ASCII)",
+      "u32 A",
+      "u32 decompressed_length",
+      "u32 compressed_length",
+      "zlib stream"
+    ],
     "arithmetic_proof_slot0": "8 + 4 (name 'L1_3') + 12 + 4430 (compressed_length) = 4454 = the exact trailer size, leaving no slack",
     "count_field_verified": "slot0's count field is 1 and it holds exactly 1 record; slot1's count field is 114 and a sequential walk parses exactly 114 records with no residue",
     "payload_magic": "every parsed level record decompresses to a payload beginning 'BT_PNAME'"
@@ -21,22 +30,51 @@
   "world_record": {
     "status": "PROVEN_STATIC",
     "offset": "0x68 holds [u32 decompressed_len][u32 compressed_len]; the zlib stream starts at 0x70",
-    "slot0": {"decompressed_len": 839633, "compressed_len": 154956, "magic": "BT_SCRN"},
+    "slot0": {
+      "decompressed_len": 839633,
+      "compressed_len": 154956,
+      "magic": "BT_SCRN"
+    },
     "is_first_record": "the BT_SCRN blob is followed immediately by the record stream, so the file is header + BT_SCRN world state + per-level BT_PNAME records"
   },
   "record_counts_per_slot": {
     "status": "PROVEN_STATIC",
     "method": "count of independently decompressing zlib streams found by sequential walk",
-    "slot0": {"streams": 2, "levels": 1},
-    "slot7": {"streams": 2, "levels": 1},
-    "slot9": {"streams": 2, "levels": 1},
-    "slot8": {"streams": 3, "levels": 2},
-    "slot4": {"streams": 15},
-    "slot5": {"streams": 15},
-    "slot6": {"streams": 59},
-    "slot2": {"streams": 68},
-    "slot3": {"streams": 57},
-    "slot1": {"streams": 115, "levels": 114}
+    "slot0": {
+      "streams": 2,
+      "levels": 1
+    },
+    "slot7": {
+      "streams": 2,
+      "levels": 1
+    },
+    "slot9": {
+      "streams": 2,
+      "levels": 1
+    },
+    "slot8": {
+      "streams": 3,
+      "levels": 2
+    },
+    "slot4": {
+      "streams": 15
+    },
+    "slot5": {
+      "streams": 15
+    },
+    "slot6": {
+      "streams": 59
+    },
+    "slot2": {
+      "streams": 68
+    },
+    "slot3": {
+      "streams": 57
+    },
+    "slot1": {
+      "streams": 115,
+      "levels": 114
+    }
   },
   "why_record_count_varies": {
     "status": "STRONG_INFERENCE",
@@ -47,10 +85,35 @@
   "BT_PNAME_contents": {
     "status": "PROVEN_STATIC",
     "reading": "a per-level roster of names in the form <level>.<player-or-npc-name>",
-    "slot0_examples": ["L1_2.P382_Weaponary_Leader", "L1_3.P1_Kotar", "L1_2.P134_Svetlograd_Guardian", "L1_2.scr"],
-    "slot1_level_records": ["L3_1_4", "L5_2_3", "L3_3_3", "L1_2_4", "L7_2_3", "L1_2_3", "L7_2_2", "L2_2_3", "L3_2_3", "L1_1_4"],
-    "interpretation_status": "BT_PNAME most plausibly means 'player names' and the rosters are the names the game uses to populate an area. That reading is an interpretation, not proven; the level-name-plus-dotted-name structure is proven.",
-    "significance": "this is the per-area object/naming registry the renderer and scripts key off, and it is the most direct path yet to the area-to-content mapping the reimplementation needs"
+    "slot0_examples": [
+      "L1_2.P382_Weaponary_Leader",
+      "L1_3.P1_Kotar",
+      "L1_2.P134_Svetlograd_Guardian",
+      "L1_2.scr"
+    ],
+    "slot1_level_records": [
+      "L3_1_4",
+      "L5_2_3",
+      "L3_3_3",
+      "L1_2_4",
+      "L7_2_3",
+      "L1_2_3",
+      "L7_2_2",
+      "L2_2_3",
+      "L3_2_3",
+      "L1_1_4"
+    ],
+    "interpretation_status": "UNVERIFIED - and an earlier reading of this section as a 'player name roster' is WITHDRAWN. The withdrawn reading was an inference from the tag name plus a 'P<index>_' prefix, with no supporting evidence. Tested and refuted: the hero's own name does not appear in ANY of slot1's 114 records, so these are not account entries for this save's character.",
+    "significance": "this is the per-area object/naming registry the renderer and scripts key off, and it is the most direct path yet to the area-to-content mapping the reimplementation needs",
+    "what_is_proven": [
+      "each per-level record decompresses to a payload beginning 'BT_PNAME'",
+      "slot1's 114 records contain 3369 distinct short token-like entries, of which 643 contain a '.' separator",
+      "observed entry shapes include 'P<number>_<Name>' (e.g. P382_Weaponary_Leader, P74...), 'scr', 'age', 'pos', 'track'",
+      "many entries are plainly script/variable keys rather than names: zlato_scen2, inv014_money, TL33_T1_L33_1"
+    ],
+    "most_likely_reading": "a per-level NAME TABLE for scenario objects and script bindings - i.e. a registry of named entities/variables in that area. BT_PNAME as 'per-level names' fits the evidence better than 'player names'.",
+    "multiplayer_status": "UNVERIFIED - no account, session or network identity data was found. Do not treat this as evidence of a multiplayer player roster.",
+    "hero_name_test": "searched all 114 records of slot1 for the save's hero name 'Вертас' (cp1251): NOT FOUND, while 'Kotar' IS present. So the table is not a list of this character's identities."
   },
   "level_identifier_cross_check": {
     "status": "PROVEN_STATIC",

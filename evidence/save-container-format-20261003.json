@@ -196,6 +196,6 @@
   },
   "lesson_recorded": "the earlier zlib scan DID find 78 DA at offset 112 in slot0 and was dismissed without decompressing from that offset; the follow-up probe then used arbitrary offsets (40..1024) but skipped 112, producing a false negative. A magic that is found should be tested at the offset where it was found before it is ruled out.",
   "not_done": "Container and chunk vocabulary only. Chunk bodies were not decoded, and no save file was modified.",
-  "trailing_bytes_note": "NOT a footer. These bytes are the remainder of the per-level record stream - see evidence/save-record-stream-20261003.json. The trailer is up to 58% of a file (289,213 of 495,544 bytes in slot1) and holds 114 compressed BT_PNAME level rosters in slot1 alone.",
+  "trailing_bytes_note": "NOT a footer. These bytes are the remainder of the per-level record stream - see evidence/save-record-stream-20261003.json. The trailer is up to 58% of a file (289,213 of 495,544 bytes in slot1) and holds 114 compressed BT_PNAME level rosters in slot1 alone. NOTE: the BT_PNAME payloads were briefly described as a player roster; that reading was tested and withdrawn - see evidence/save-record-stream-20261003.json. They are a per-level name table for scenario objects/script bindings; multiplayer is UNVERIFIED.",
   "superseded_by": "evidence/save-record-stream-20261003.json for the file-level grammar; this record's container and chunk-vocabulary findings stand"
 }
