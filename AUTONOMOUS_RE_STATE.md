@@ -173,18 +173,17 @@ Secondary objective once capture works: recover contracts that unblock multiple 
 - Where does the port target live, and what is its current state relative to recovered contracts?
 
 ## Candidate next tasks
-
 Ranked by expected information gain for the whole-game reimplementation:
 
-1. Decode the per-chunk body layout — start with `BT_INFO` (smallest, yields the level ID directly), then `BT_HERO`. This is the game-state schema itself.
-2. Identify which module supplies the object passed to `GetClientAPI` — the click→world mapping lives there, not in Client.dll.
-3. Identify the cursor object's type via its constructor `0x1202935F`, then take typed references to find the cursor-ID selector.
-4. Recover the VK-code→action binding table for the `vk_*` namespace, so the 48 action names gain concrete keys.
-5. `BLOCKED: needs USER_AWAY_RUNTIME_ALLOWED` — held-key sweep, idle-control calibration, Alt-F12 `Shot*.bmp` test, explicit-save trigger.
+1. Decode the read helper bodies at `0x412E6C` / `0x412E90` / `0x412EF8` — width and byte order close the UDP wire format.
+2. The packet body after the 4-byte header — the framing and both cursors are known; contents are not.
+3. The 74 shared `cl_`/`gv_` registry keys' **default values and types**, from the init routine at `0x14003884`-`0x14003980`.
+4. The save chunks `BT_VARS`, `BT_TRIBE`, `BT_DIARY`, `BT_HSTRY` — writers identified in Server.dll, bodies undecoded.
+5. `BLOCKED: needs USER_AWAY_RUNTIME_ALLOWED` — held-key sweep, explicit-save trigger, Alt-F12 `Shot*.bmp` test.
 
 ## Current NEXT
-
-Background-safe: parse `Saves/slot0.sav` and `Saves/Вертас.hero` looking for a 104-byte repeating record, a header, and any magic/version field. The client writes these exact paths.
+Same as candidate #1: decode the read helper bodies to fix width and byte order. Everything structural about the UDP path
+is now measured — transport, framing bit layout, 8 KB bidirectional buffer, both cursors, capacity, reset, runtime port.
 
 ## Failed approaches / do not repeat
 
@@ -230,6 +229,13 @@ This window:
 - `evidence/save-header-timestamp-20261003.json` — `.sav` header including the `SYSTEMTIME` timestamp. Its encoding hypothesis is SUPERSEDED.
 - `evidence/save-container-format-20261003.json` — save container and chunk vocabulary.
 - `evidence/save-record-stream-20261003.json` — **file-level grammar**: header + BT_SCRN + per-level BT_PNAME record stream. Authoritative for save format.
+- `evidence/save-serializer-strings-20261003.json` / `evidence/save-serializer-static-20261003.json` — the save serializer in Client.dll at `0x12088300-0x12088E00`; every cluster string resolved to a push site.
+- `evidence/server-module-save-writer-20261003.json` — Server.dll writes six of the eight BT_* chunks; `GetServerAPI` at `0x1405CBF0`; the `cl_username`/`Noname` BT_INFO field.
+- `evidence/shared-settings-registry-20261003.json` — 74 of 76 `cl_`/`gv_` key literals byte-identical across both modules.
+- `evidence/host-networking-20261003.json` — the host carries the only WS2_32 and DirectInput imports; DirectInput 7 confirmed against `dinput.dll` bytes.
+- `evidence/host-udp-subsystem-20261003.json` — the UDP transport: socket args, bind, recv/send, error table, runtime port.
+- `evidence/host-packet-framing-20261003.json` — datagram framing bit layout and the 8-slot reassembly table.
+- `evidence/host-reassembly-buffer-20261003.json` — **the message buffer**: 8 KB, both cursors, emitters, reader family, rewind and initialiser.
 
 Already existing and authoritative for the render question (do not regenerate):
 
@@ -257,4 +263,4 @@ Pre-existing uncommitted working tree (not mine, not committed — preserve and 
 
 ## Last iteration
 
-Iteration 14 established the file-level grammar. Method: last iteration logged unexplained 'trailing bytes' ranging 4 KB-289 KB; instead of leaving them as a footnote I scanned the trailer, which contains the level name 'L1_3' and a second 78 DA stream. Walking it revealed a record stream - a leading u32 count, then that many records of [u32 namelen][name][u32][u32 declen][u32 clen][zlib], each payload tagged BT_PNAME. Two independent confirmations: slot0's byte arithmetic closes exactly with zero slack, and slot1's count field of 114 parses into exactly 114 records with no residue. The record count scales with travel (slot0/slot7 hold 1, slot8 holds 2, slot1 holds 114), so a level record is appended per level entered. Next iteration starts at **Current NEXT**: grep Client.dll for the BT_ tags.
+Iteration 42 was a reconciliation pass: a stale "5 write sites" claim and an overstated withdrawal were removed from both state and evidence, after an exhaustive scan found 15 occurrences of +0x200C including the reset at 0x413A13. Iteration 41 established the packet buffer's full layout and reset mechanism (0x413A04 rewind-and-read; 0x413462 initialiser with capacity 0x2000). Iteration 40 proved the receive path fills that same buffer via an inlined set_contents. Iteration 39 found the read cursor at +0x200C and the 226-call-site reader family by counting call sites rather than reasoning from proximity - the technique that ended four consecutive misreadings on this path. Iteration 33-38 established the UDP transport, its framing bit layout, the runtime-configurable port, and corrected the emitters to little-endian. Next iteration starts at **Current NEXT**: decode the read helper bodies.
