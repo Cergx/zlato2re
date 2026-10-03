@@ -275,6 +275,7 @@
       "verdict": "does NOT match the well-known IID_IDirectInput8 value BF798031-483A-4DA2-AFAA-C7C533FD6B6A",
       "status": "WITHDRAWN - 0x443280 is not a REFIID. It is pushed at 0x40B2D8, after the DirectInputCreateEx call at 0x40B2BA returns, and belongs to the following vtable call at 0x40B2E3. See evidence/host-networking-20261003.json for the correction."
     },
-    "refiid_search": "no immediate .rdata push precedes 0x40B2BA, and neither the IID_IDirectInput8 nor IID_IDirectInput7 byte pattern occurs anywhere in GoldenLand.exe. The DirectInput version is UNKNOWN and is not claimed."
+    "refiid_search": "SUPERSEDED. The earlier search used memory-derived GUID patterns and a wrong Data4 guess, so its NOT FOUND result was meaningless. Redone against dinput.dll's own bytes: the two GUIDs the game references match DirectInput 7-era interface IDs, so DirectInput 8 is excluded. The REFIID for the creation call itself remains UNKNOWN. See evidence/host-networking-20261003.json.",
+    "directinput_version": "DirectInput 7 (PROVEN_STATIC via dinput.dll byte match); the GUIDs are used as vtable-call arguments, not as the creation REFIID"
   }
 }
