@@ -899,7 +899,19 @@
                 "incompleteness_proved_by_hand": "slot **+8** demonstrably exists on G1 - observed directly at `0x140329A4` - yet it was absent from the counted set. Reason: at `0x14032988 mov ebx,[ecx]` the vtable is loaded, and the call `0x1403298F call [ebx]` follows, but the **G1 load `0x14032991 mov ecx,[0x14088E14]` comes AFTERWARD**. The tracker starting at a global load cannot see a vtable load that precedes it, so it misses sites whose provenance is outside its window.",
                 "what_this_means": "a scan that both mis-attributes slots and misses a slot it was directly shown is not producing data. **The earlier framing of a missing slot as a 'coverage gap' was wrong - it is a scanner defect.**",
                 "survives": "the qualitative shape only: G1 is a vtable holder reached through a double deref, and at least one method (slot +8) consumes the 32-byte region record by pointer with an out-parameter. FACTORY slot `+0xCC` at 94 verified call sites remains sound - it was counted at the correct one-deref depth and verified directly.",
-                "correct_next_step": "backward dataflow instead of forward: seed from the KNOWN dispatch at 0x140329A4 and walk BACKWARD to prove provenance, rather than seeding at a global load and walking forward. Per-site hand verification is required before any slot count is recorded."
+                "correct_next_step": "backward dataflow instead of forward: seed from the KNOWN dispatch at 0x140329A4 and walk BACKWARD to prove provenance, rather than seeding at a global load and walking forward. Per-site hand verification is required before any slot count is recorded.",
+                "DEFECT_MECHANISM_exact": {
+                  "instruction_order_at_the_proving_site": [
+                    "0x14032988  mov  ebx, dword ptr [ecx]      <- vtable register becomes live",
+                    "0x1403298F  call dword ptr [ebx]           <- dispatch through it",
+                    "0x14032991  mov  ecx, dword ptr [0x14088E14] <- the G1 global is read AFTER",
+                    "0x140329A4  call dword ptr [ebx + 8]       <- slot +8, the region-record consumer"
+                  ],
+                  "the_defect": "the vtable register `ebx` is live BEFORE the global that supplies it is read. A FORWARD dataflow seeded at a global load can only look after that load, so it can never reach a dispatch whose provenance lies earlier in the function. **Provenance here runs backwards relative to the seeding point** - hence slot +8 is unreachable by a forward scan no matter how wide the window.",
+                  "why_widening_cannot_help": "this is not a coverage gap. Enlarging the forward window only reaches code that executes AFTER the global load; the 0x14032988 load and the 0x140329A4 dispatch sit before or straddle it. **Re-running the same forward scan would produce a fifth different number** - the fix must change direction, not size.",
+                  "required_fix": "BACKWARD dataflow seeded from a KNOWN dispatch - start at 0x140329A4 (`call [ebx+8]`), walk backwards tracking what defined `ebx`, until `mov ebx,[ecx]` and then the load that defined `ecx` is reached. Count only sites whose provenance chain terminates at `0x14088E14`, and hand-verify each before recording it.",
+                  "contamination_has_the_same_root": "`0x1402A749 call [edx+0x1C]` was counted for G1 because `edx` was live across an unrelated FACTORY load at 0x1402A757. A backward chain that must terminate at the G1 load would exclude it automatically."
+                }
               }
             },
             "G2_0x14088E18": {
