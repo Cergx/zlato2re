@@ -65,8 +65,14 @@ def bounds(img, target):
     if not rets:
         return None
     r = rets[0]
+    # Count only instructions up to the chosen ret, so `size` and `insns` describe the
+    # SAME span. Counting to the decode cap made 188 bytes / 367 instructions, which is
+    # impossible and reads as consistent.
+    upto = [i for i in ins if i.address <= r.address + r.size]
+    bad_upto = sum(1 for i in upto if i.mnemonic in ('(bad)', 'db', '.byte'))
     return {'begin': begin, 'ret': r.address, 'end': r.address + r.size,
-            'size': r.address + r.size - begin, 'insns': len(ins), 'bad': bad, 'rets': len(rets)}
+            'size': r.address + r.size - begin, 'insns': len(upto), 'bad': bad_upto,
+            'rets': len(rets), 'decoded_span': len(ins)}
 
 
 def main(argv):
@@ -91,7 +97,8 @@ def main(argv):
     print(f"ret        {b['ret']:#x}")
     print(f"end (excl) {b['end']:#x}")
     print(f"size       {b['size']:#x} ({b['size']})")
-    print(f"instructions {b['insns']}, bad {b['bad']}, rets {b['rets']}")
+    print(f"instructions {b['insns']} (within the function; decode window held "
+          f"{b['decoded_span']}), bad {b['bad']}, rets {b['rets']}")
     print(f"snap        target {int(argv[2], 0):#x} -> begin {b['begin']:#x} "
           f"(distance {snap} bytes{'; TARGET IS MID-INSTRUCTION' if not aligned else ''})")
     print(f"result      {'VALIDATED' if ok else 'UNVALIDATED'}")

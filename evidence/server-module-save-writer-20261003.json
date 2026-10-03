@@ -1039,13 +1039,20 @@
       "usage": "python tools/fn_bounds.py <image> <target_va>",
       "caveat": "a target INSIDE a function correctly resolves to that function's bounds, so this is not a mid-instruction detector. The validation counters describe the function, not the input address.",
       "validated_with_THREE_controls": {
-        "A_aligned": "0x1403210C -> 0x1403210C..0x140325EF, 315 insns, 0 bad, 1 ret, snap 0 -> VALIDATED, exit 0",
-        "B_mid_instruction": "0x14032300 -> snapped 500 bytes to 0x1403210C, flagged 'TARGET IS MID-INSTRUCTION' -> UNVALIDATED, exit 1",
-        "C_other_function": "0x14031B64 -> 0x14031B64..0x14031C20, 367 insns, 0 bad, **2 rets** -> VALIDATED, exit 0"
+        "A_aligned": "0x1403210C -> 0x1403210C..0x140325EF, 310 insns in-function (315 in window), 0 bad, 1 ret, snap 0 -> VALIDATED, exit 0",
+        "B_mid_instruction": "0x14032300 -> snap 500 bytes, flagged MID-INSTRUCTION -> UNVALIDATED, **exit 1 (confirmed)**",
+        "C_other_function": "0x14031B64 -> 0x14031B64..0x14031C20, **43 insns in-function**, 0 bad, 2 rets, snap 0 -> VALIDATED, exit 0"
       },
       "DEFECT_found_by_control_B": "the first version silently SNAPPED a mid-instruction target back to the preceding prologue and still printed VALIDATED - the same defect class that produced the phantom 0x14032301 boundary. The snap distance is now printed and any snap > 8 bytes fails, so a misalignment is visible instead of erased.",
       "ret_criterion_CORRECTED": "control C showed `rets == 1` was too strict: a legitimate function can have multiple exits (C has 2). **bad opcodes and snap distance are the real desync signals; ret count is reported but no longer gates the result.**",
-      "final_contract": "exit 0 requires bad opcodes == 0 AND snap <= 8 bytes; rets is informational"
+      "final_contract": "exit 0 requires bad opcodes == 0 AND snap <= 8 bytes; rets is informational",
+      "DEFECT_3_span_inconsistency": {
+        "found_by": "control C reported `size 0xbc (188)` alongside `instructions 367`",
+        "why_wrong": "367 instructions cannot occupy 188 bytes. `end` came from the FIRST ret while `insns` was counted to the decode window's next prologue - **two different spans presented as one function**, which a reader would take as self-consistent.",
+        "fix": "instruction count is now bounded by the chosen ret, so `size` and `insns` describe the SAME span; the window total is still printed separately as `decoded_span` for transparency",
+        "after_fix": "0x14031B64 reads 188 bytes / 43 instructions - plausible; 0x1403210C reads 1251 bytes / 310 instructions"
+      },
+      "exit_code_regression_CHECKED_AND_CLEAR": "a review reported the mid-instruction case printing UNVALIDATED with exit 0. Re-checked directly (not through a pipe): `return 0 if ok else 1` with `ok = bad == 0 and snap <= 8`, and B measures **exit 1**. The earlier exit=0 reading came from capturing `tail`'s status, not python's."
     }
   }
 }
