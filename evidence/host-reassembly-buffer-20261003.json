@@ -91,9 +91,8 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "which callee of 0x410B2C performs type 8's reads, and what sub-structure it builds",
-    "who supplies type 20's byte-string length from 0x412FD0",
-    "what the singleton 0x46D858's 11 vtable slots do - used by 10 of 24 message types",
+    "the singleton 0x46D858's concrete class - it is in BSS with no direct static write, so it needs an indirect-write trace or a runtime read",
+    "the 11 vtable slots it exposes (used by 10 of 24 message types)",
     "0x416C84, which reaction B delegates to"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
@@ -2336,7 +2335,31 @@
           ],
           "reading": "these write straight into object fields (e.g. [esi + 0x2354]/[esi + 0x2358]/[esi + 0x2360] in type 7) instead of calling the singleton"
         },
-        "correct_statement": "0x46D858 is a SHARED DISPATCH OBJECT used by 10 of 24 message types through 11 distinct vtable slots. It is not a universal sink, and the remaining 14 types mutate the peer object directly. Slot count alone does not imply coverage - the leaf count must be measured."
+        "correct_statement": "0x46D858 is a SHARED DISPATCH OBJECT used by 10 of 24 message types through 11 distinct vtable slots. It is not a universal sink, and the remaining 14 types mutate the peer object directly. Slot count alone does not imply coverage - the leaf count must be measured.",
+        "initialization": {
+          "status": "PROVEN_STATIC - and it BLOCKS the RTTI route",
+          "location": {
+            "rva": "0x6D858",
+            "section": ".data (VirtualAddress 0x45000, VirtualSize 0x39E58, SizeOfRawData 0x7000, PointerToRawData 0x45000)",
+            "raw_end_rva": "0x4C000",
+            "finding": "0x6D858 is beyond the section's raw data, so the global sits in the ZERO-FILLED (BSS-like) tail of .data. It is zero on disk and populated at runtime.",
+            "consequence": "tools/pe_map.va2off correctly RAISES for this VA; the singleton's value cannot be read from the file at all."
+          },
+          "static_reference_census": {
+            "occurrences_of_the_address_in_the_image": 61,
+            "all_of_form": "mov ecx, [0x46D858]  (an indirect vtable CALL setup: load the object, then `mov eax, [ecx]` and call a slot)",
+            "writes_found": 0,
+            "lea_computing_it_found": 0,
+            "finding": "there is NO direct store to 0x46D858 anywhere in the image, and no lea that computes its address. Every static reference is a READ."
+          },
+          "implication": "the singleton CANNOT be identified via a constructor call site or RTTI, because no code stores into the global directly. It is populated by an indirect path - most likely a pointer computed as an offset from a neighbouring global, or passed to a factory as an out-parameter. Resolving it requires either tracing the indirect writer or a runtime observation of the value.",
+          "what_this_does_NOT_mean": "it does not mean the object is missing or the references are wrong - 61 consistent read sites across 10 message leaves is ample evidence the global is live and holds a valid object at runtime.",
+          "next_step_if_resumed": [
+            "look for writes to the NEIGHBOURING globals in .data (the singleton may be a field of a larger static object)",
+            "scan for any function taking 0x46D858 as a stack/argument value via a computed base",
+            "at runtime, read [0x46D858] and walk its vtable to identify the concrete class"
+          ]
+        }
       },
       "wrapper_decode": {
         "status": "PROVEN_STATIC for the decoded wrappers; the four unused ones are recorded but NOT decoded",
