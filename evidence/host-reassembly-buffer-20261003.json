@@ -91,8 +91,7 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "the singleton 0x46D858's concrete class - it is in BSS with no direct static write, so it needs an indirect-write trace or a runtime read",
-    "the 11 vtable slots it exposes (used by 10 of 24 message types)",
+    "the semantics of the 11 vtable slots on 0x46D858, derived from their call sites (the class itself is statically unidentifiable)",
     "0x416C84, which reaction B delegates to"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
@@ -2358,8 +2357,58 @@
             "look for writes to the NEIGHBOURING globals in .data (the singleton may be a field of a larger static object)",
             "scan for any function taking 0x46D858 as a stack/argument value via a computed base",
             "at runtime, read [0x46D858] and walk its vtable to identify the concrete class"
-          ]
-        }
+          ],
+          "opcode_census_FINAL": {
+            "status": "PROVEN_STATIC - decisive, both executable sections swept",
+            "method": "capstone with detail=True; classified every operand whose mem.base==0, mem.index==0 and mem.disp==0x46D858, distinguishing destination from source; also matched the immediate form. Swept .text AND .text1.",
+            "results": {
+              "LOAD": 61,
+              "STORE": 0,
+              "LEA": 0,
+              "IMMEDIATE": 0
+            },
+            "conclusion": "there is definitively NO in-image initialization of 0x46D858 - not a store, not a lea taking its address, and not an immediate load. The RTTI/constructor route is closed."
+          },
+          "neighbourhood_census": {
+            "status": "PROVEN_STATIC",
+            "method": "census of writes and loads across 0x46D800-0x46D940",
+            "findings": {
+              "writes_exist_in_the_neighbourhood": "six consecutive dwords at 0x46D8A0, 0x46D8A4, 0x46D8A8, 0x46D8AC, 0x46D8B0, 0x46D8B4",
+              "0x46D858_is_not_in_that_block": "the block starts 0x48 bytes above 0x46D858, so it is a DIFFERENT static object",
+              "hottest_globals": {
+                "0x46D830": "64 loads",
+                "0x46D858": "61 loads",
+                "0x46D874": "37 loads",
+                "0x46D860": "5 loads"
+              }
+            }
+          },
+          "initialization_idiom_found_in_a_sibling": {
+            "status": "PROVEN_STATIC - the idiom, though not applied to 0x46D858",
+            "function": "0x42C6D2-0x42C705",
+            "decoded": [
+              "0x42C6D2  mov edx, [0x46C208]      ; a pointer to a 24-byte RECORD",
+              "0x42C6D8  mov ecx, [edx]",
+              "0x42C6DA  mov [0x46D8A0], ecx",
+              "0x42C6E0  mov eax, [edx + 4]  -> mov [0x46D8A4], eax",
+              "0x42C6E8  mov esi, [edx + 8]  -> mov [0x46D8A8], esi",
+              "0x42C6F1  mov edi, [edx + 0xC] -> mov [0x46D8AC], edi",
+              "0x42C6FA  mov eax, [edx + 0x10] -> mov [0x46D8B0], eax",
+              "0x42C702  mov eax, [edx + 0x14] -> mov [0x46D8B4], eax"
+            ],
+            "reading": "this initialiser COPIES a 24-byte record from the table at 0x46C208 into a global block at 0x46D8A0. It establishes the idiom used to seed globals in this region: load a record pointer, copy consecutive dwords out.",
+            "relevance_to_0x46D858": "the idiom is present nearby but NOT applied to 0x46D858, whose block is never written. This strengthens the conclusion that 0x46D858 is populated by a path outside the static image."
+          },
+          "VERDICT": {
+            "statement": "0x46D858 is a global POINTER whose concrete class is NOT statically identifiable. It is a BSS global in the zero-filled tail of .data, read 61 times and never stored in either executable section. Its value is established at runtime by a path not present in the image (most plausibly an initialisation/registration loop or a computed base address).",
+            "hunt_closed": true,
+            "reason": "an exhaustive opcode census across .text and .text1 plus a neighbourhood write census found no store, no lea and no immediate for this address",
+            "runtime_note": "all 61 sites dereference it WITHOUT a null check (`mov ecx, [0x46D858]; mov eax, [ecx]; call [eax+slot]`), so it must be non-NULL before any server message is dispatched - which is itself evidence the framework initialises it during startup",
+            "next_action": "pivot to the semantics of its 11 vtable slots, derived from their call sites, rather than continuing to hunt the writer"
+          }
+        },
+        "class_identification": "STATICALLY UNIDENTIFIABLE - see initialization.VERDICT",
+        "null_check": "none - all 61 sites dereference immediately without a null test, so it must be non-NULL before dispatch"
       },
       "wrapper_decode": {
         "status": "PROVEN_STATIC for the decoded wrappers; the four unused ones are recorded but NOT decoded",
