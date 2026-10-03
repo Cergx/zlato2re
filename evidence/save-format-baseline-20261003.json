@@ -309,6 +309,53 @@
           "the 13-slot 0xFFFFFFFF table at dwords 47-59",
           "dwords 60-69, which vary across slots but whose meaning is unknown"
         ]
+      },
+      "REGIONAL_STRUCTURE_OF_REMAINING_DWORDS": {
+        "status": "PROVEN_STATIC - four regions identified by cross-slot differential",
+        "method": "diff all 71 dwords across the 10 slot records, then compare each region's value distribution against person-script key ranges",
+        "person_key_ranges_measured": {
+          "radius_see": "10-80",
+          "radius_hear": "10-60",
+          "level": "1-99",
+          "reputation": "-51..48",
+          "reputation_delta": "-10..50",
+          "experience_value": "0..100000",
+          "battle_magic_use": "0..80",
+          "life_escape": "0..100",
+          "life_healing": "0..60",
+          "trade_panel flags": "change/repair/charging/identification/take_off_curse are strictly 0 or 1"
+        },
+        "regions": {
+          "A_d11-15_18-19_21-25_41_CONSTANT": {
+            "count": 13,
+            "finding": "identical across all 10 slots (always 0)",
+            "reading": "structural or reserved padding - these carry no per-character state in this sample set"
+          },
+          "B_d16-42_SPARSE_SMALL_FLAGS": {
+            "count": 22,
+            "observed_values": "0, 1, 2, 3, 5, 8, 10, 13, 15",
+            "reading": "a dense block of small integer flags/counts immediately after the header. The strictly 0/1 trade_panel flags and the 0..80 battle_magic_use / 0..60 life_healing ai propensities all live in this range, so this block plausibly holds the trade and ai sets - but NO INDIVIDUAL assignment is made, because 0/1/2 values cannot be told apart without a known ground truth.",
+            "status": "region identified; per-dword identity UNKNOWN"
+          },
+          "C_d43-46_LARGE_PROGRESSION_VALUES": {
+            "observed": "d43: 38, 78, 380, 2505, 3834, 10251, 16395, 17450 | d44: 0/131072/196616 | d45: 0/65538 | d46: 0/655360/720904",
+            "reading": "d43 varies monotonically with character advancement and is the single most-discriminating field in the record. d44-d46 hold large values whose 131072/655360 magnitudes suggest either fixed-point or packed sub-structures rather than plain counters.",
+            "status": "d43 is the strongest remaining candidate for a progression field; identity UNKNOWN"
+          },
+          "D_d60-69_PACKED_LARGE_BLOCK": {
+            "observed": "65600, 2198077601, 138412033, 77595721, 4728836, 1083196420, 1032, 2415960080, 6295680",
+            "reading": "these do not resemble independent small fields - several are in the hundreds of millions and one is 1,083,196,420 (0x4090001C, whose high bits match an IEEE-754 float exponent). This block is most consistent with PACKED data (bitfields or embedded floats) rather than a list of dword fields.",
+            "notable": "dword 67 = 1032 in slots 2, 3 and 6 - invariant across the three Thief characters",
+            "status": "structure suspected but UNDECODED"
+          }
+        },
+        "what_d16_19_etc_CANDIDATE_KEYS_MATCH": "no remaining dword shows a distribution matching radius_see (10-80), radius_hear (10-60) or level (1-99) with the right shape. level in particular is notable: the person scripts give 45 distinct levels, yet no dword 11-46 varies in a way that looks like a level. **The character's current level is therefore NOT proven to be stored in this record**, or it occupies one of the packed regions.",
+        "still_undecidable": [
+          "per-dword identity within region B",
+          "the packing of region D",
+          "dword 43's exact meaning",
+          "where radius_see / radius_hear / level are stored, if in this record at all"
+        ]
       }
     }
   },
@@ -346,10 +393,9 @@
     "evidence/native-tutorial-dialogue-20261003.json": "its 'pre_existing_saves' note, which described slot0-9 and Вертас.hero without their formats"
   },
   "open": [
-    "SUPERSEDED by evidence/save-header-timestamp-20261003.json: the header IS fully decoded - 19-byte magic, u32, then a 16-byte Win32 SYSTEMTIME at offset 0x18 verified against all ten slots' mtimes and day-of-week fields.",
-    "the meaning of the u32 at offset 0x13",
-    "the payload structure after the NUL-padded slot label",
-    "whether a .hero is embedded in a .sav or referenced by name"
+    "hero record regions B, C and D - identity of d16-42, d43-46 and the packed d60-69 block",
+    "the .cs field semantics - the offset branch is CLOSED; needs the Server.dll parser",
+    "0x416C84 reaction path - the ordered player-left wire layout at 0x416834"
   ],
   "candidate_breakpoints": [
     {
