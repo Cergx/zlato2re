@@ -175,7 +175,7 @@
     "evidence/server-module-save-writer-20261003.json": "its namespace_observation, which described the gv_/cl_ overlap as a shared namespace on the strength of prefix matches alone - now verified by literal identity across both images"
   },
   "open": [
-    "settings: identify which pushed operand is the DEFAULT via a read site of a returned handle (0x1407FCD0 / 0x1407FCC8) before tabulating any value",
+    "settings: the u32 at handle+0 - length or type tag? find a consumer that READS the header instead of skipping it",
     "where gv_is_multiplayer and gv_tcpip_ok are set, and whether any code path can enable them",
     "the meaning of the indexed gv_pause forms"
   ],
@@ -264,6 +264,27 @@
       "method_note": "my first pass used a lookback that stopped at the first `mov`, silently dropping interleaved pushes, and then I interpreted whatever survived as a default. **A bounded lookback is only safe if the pattern has no interleaved pushes** - and I assumed it did rather than checking."
     },
     "scope": "11 keys with names + globals; argument semantics UNRESOLVED",
-    "open_question": "which pushed operand is the default - decode a READ site of a handle, e.g. 0x1407FCC8"
+    "open_question": "which pushed operand is the default - decode a READ site of a handle, e.g. 0x1407FCC8",
+    "HANDLE_CONSUMPTION_RESOLVES_THE_IDENTITY": {
+      "status": "PROVEN_STATIC - one read site settles what the returned handle is",
+      "read_site": "0x14031C89, inside the save writer (the same routine that emits BT_INFO)",
+      "code": [
+        "0x14031C89  mov eax, dword ptr [0x1407FCC8]   ; load the Noname HANDLE",
+        "0x14031C8E  lea ecx,[ebp-0x2FC]                 ; the string builder",
+        "0x14031C94  add eax, 4                           ; SKIP a 4-byte header",
+        "0x14031C97  push eax                             ; pointer to the string data",
+        "0x14031C98  call 0x1400116C                      ; emit the string into the builder"
+      ],
+      "findings": [
+        "**the handle is a POINTER to a registry entry, not a value** - so the pushed constants (0xa, 0x6A4, 0) are metadata handed to the registry at registration time, and reading the handle later yields entry DATA",
+        "`add eax, 4` then `call` to append a string implies an entry layout of **[u32 header][string data]** - most likely a u32 length followed by the characters. The header's exact meaning is still UNKNOWN (length vs type tag)",
+        "this is why tabulating the registration constants as 'defaults' was wrong: the constants are inputs to a registration call, while the stored handle points at a variable-length entry"
+      ],
+      "still_unknown": [
+        "whether the u32 at entry+0 is a byte length or a type tag - testable by finding another handle consumer that reads the header instead of skipping it",
+        "the meaning of the registration arguments (0xa, 0x6A4, 0)"
+      ],
+      "cost_note": "one read site was enough to invalidate a 74-row table - exactly the argument for decoding consumption before tabulating values"
+    }
   }
 }
