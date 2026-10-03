@@ -1,5 +1,5 @@
 {
-  "claim": "The object behind reserve/set_contents is an OUTPUT SERIALIZER, not a receive reassembly buffer. reserve(this, n) returns a cursor-positioned write pointer and is wrapped by typed emit helpers - emit_u16 (64 call sites) and emit_u32 (37 call sites) - which write values LITTLE-ENDIAN. An earlier revision claimed big-endian; that was wrong and is corrected here. The receive path's store to +0x2008 is NOT evidence that the same object reassembles inbound packets.",
+  "claim": "The packet buffer is a bidirectional little-endian stream object. One buffer, two cursors: a write cursor at +0x2008 and a read cursor at +0x200C, with an overflow flag at +0x2001 and total capacity at +0x2004. Writers are reserve/emit_u16/emit_u32/emit_string; readers are a family of 6 helpers with 226 call sites between them. The UDP receive path fills this object directly, copying the packet to its base and assigning the write cursor.",
   "status": "PROVEN_STATIC",
   "derived_from": [
     "runtime/disposable/base/game/GoldenLand.exe (sha256 7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff, ImageBase 0x400000)",
@@ -83,17 +83,17 @@
     "connection_made_this_pass": "an earlier pass recorded `mov [edx + 0x2008], ebp` in the receive path without identifying the field; the helper pair at 0x4127EC/0x412820 gives that field its meaning"
   },
   "what_a_reimplementation_gets": [
-    "a bidirectional little-endian stream: reserve(n) + emit_u16/emit_u32 write at +0x2008, the read family reads at +0x200C",
-    "field map: data at base, overflow flag +0x2001, capacity +0x2004, write cursor +0x2008, read cursor +0x200C",
-    "read helpers bounded by `cursor + width <= +0x2008`, so reads are checked against the WRITE cursor - the reader and writer share one length",
-    "reader call-site counts far exceed writer counts (109/54/38 vs 64/37)"
+    "a bidirectional little-endian message buffer: one data area, write cursor +0x2008, read cursor +0x200C",
+    "writers: reserve(n) + emit_u16 (64 sites) / emit_u32 (37) / emit_string (26); a direct width-1 reserve call also exists",
+    "readers: 0x412E6C (109, width 1), 0x412E90 (54, width 2), 0x412EF8 (38, width 4), plus 12/8/5 site families",
+    "overflow: +0x2001 flag, and reserve rewinds the write cursor to 0 while still advancing it",
+    "the receive path's inlined set_contents: copy to base, then write cursor := byte count"
   ],
   "open": [
-    "the exact semantics of each read helper, including the byte order used to reassemble values",
-    "whether the read helpers advance +0x200C before or after the bounds check",
-    "0x4133E0's role in the 'declare then emit' pattern",
-    "how the two cursors are reset between messages",
-    "why the UDP receiver decodes the header with `sar esi, 4` rather than a mask - still unexplained",
+    "the exact semantics and byte order of each read helper - widths so far are inferred from the lea displacement",
+    "where the read cursor is reset between packets; the receive path does not touch it",
+    "the meaning of the 0x2008 value written at 0x41341A and 0x414681",
+    "0x4133E0's role in the declare-then-emit pattern",
     "the packet body after the 4-byte header, still undecoded"
   ],
   "not_done": "Layout, cursor families and call-site counts. Individual helper bodies and the message protocol were not decoded.",
@@ -222,6 +222,52 @@
       "status": "PROVEN_STATIC",
       "detail": "the object's field list is now five entries, not three: +0x2001 overflow flag, +0x2004 total capacity, +0x2008 write cursor, +0x200C read cursor, and the data at the object base",
       "was": "an earlier revision listed only +0x2001, +0x2004 and +0x2008 and described the object purely as an output serializer"
+    },
+    "correction_receive_object": {
+      "status": "PROVEN_STATIC",
+      "finding": "the receive path's object at [esp + 0x255C] IS this buffer type, and the store at 0x4143EE is an inlined set_contents",
+      "decoded_sequence": [
+        "0x4143C5  mov esi, [esp + 0x24]          ; packet header dword",
+        "0x4143C9  cmp esi, -1                    ; guard",
+        "0x4143CE  mov edi, [esp + 0x255C]        ; edi = the object",
+        "0x4143DF  rep movsd [edi], [esi]         ; copy the WHOLE packet into the object BASE",
+        "0x4143E5  rep movsb",
+        "0x4143E7  mov edx, [esp + 0x255C]        ; same object",
+        "0x4143EE  mov [edx + 0x2008], ebp        ; write cursor := received byte count"
+      ],
+      "reading": "this is set_contents() semantics performed inline: the payload is copied to offset 0 of the object and the write cursor is ASSIGNED the received length. It does not call 0x4127EC, but it is the same operation, and that is why the object is bidirectional rather than a receive-only assembler: the game fills it from the network and then reads fields back out through the +0x200C family.",
+      "resolves": "the earlier statement that the object at [esp + 0x255C] was 'uncharacterised' is WITHDRAWN - it is this buffer, filled from the socket",
+      "read_cursor_after_receive": {
+        "status": "PROVEN_STATIC",
+        "observation": "writes to +0x200C occur at exactly 5 sites - 0x412E5D, 0x412E81, 0x412EB3, 0x412EE7, 0x412F2D - all inside the read helper family itself",
+        "consequence": "the receive path never resets +0x200C, so a reader that has advanced it would be reading from a stale position after a new packet overwrites the buffer. Either the caller resets it before reading, or each receive is paired with a fresh read cursor set elsewhere that this pass did not locate.",
+        "open": "where +0x200C is initialised between messages"
+      },
+      "write_cursor_sites": {
+        "sites": [
+          "0x412815 (set_contents)",
+          "0x412845 (reserve)",
+          "0x41341A",
+          "0x4143EE (receive, inlined set_contents)",
+          "0x414681"
+        ],
+        "reading": "five writers total: two in the helpers, one inlined in the receive path, and two elsewhere not decoded this pass"
+      }
+    },
+    "emit_string": {
+      "status": "PROVEN_STATIC",
+      "address": "0x412894",
+      "call_sites": 26,
+      "role": "emit_string(this, const char* s) - computes strlen, reserves strlen+1 (including the NUL) and copies",
+      "decoded": [
+        "0x41289A  mov esi, [esp + 0x14]     ; the source string",
+        "0x4128A6  mov dh, [edi]              ; byte-scan loop (strlen)",
+        "0x4128BC  add ebx, 1                ; ebx = strlen + 1",
+        "0x4128C2  call 0x412820              ; reserve(strlen + 1)",
+        "0x4128CF  rep movsd / 0x4128D5 rep movsb"
+      ],
+      "correction": "an earlier note in this file treated 0x412894 as a possible read-side twin. It is not - it is a WRITER. The correction is from a read-side search that ranked candidates by call count before decoding them.",
+      "lesson": "call-site counts rank candidates; they do not assign roles. The ranking was right to surface 0x412894, and wrong to treat its count as evidence of a read role."
     }
   }
 }
