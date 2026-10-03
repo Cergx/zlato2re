@@ -149,9 +149,9 @@
     }
   },
   "open": [
-    "exact function boundaries - 0x14031C40 and 0x14032300 are labelled 'approximately' and need a prologue scan",
     "the owner classes behind the vtables at [edx+0x50], [eax+0x28] and the object at 0x14088E30",
-    "whether the 375 / 500 constants are field counts, buffer sizes, or limits",
+    "the exact function bound of the read-path counterpart near 0x14032300",
+    "the meaning of the constants 0x177 and 0x1F4 pushed to [edx+0x50]",
     "the body layout of each chunk, now that a writer function exists for each",
     "the meaning of header offset 0x14 and the varying byte at 0x13"
   ],
@@ -286,7 +286,7 @@
     ],
     "world_record_writer": {
       "status": "PROVEN_STATIC",
-      "function_start": "approximately 0x14031C40 (exact prologue not yet bounded)",
+      "function_start": "0x14031B64 (exact prologue found)",
       "shape": "a single function serialises the whole BT_SCRN world record, emitting each chunk in turn: push the tag VA, lea ecx,[ebp-0x2fc], call 0x14001000 (tag into a builder), then a chunk-specific call that appends the payload",
       "chunks_in_order": [
         "BT_SCRN 0x14031C52",
@@ -320,7 +320,28 @@
         "0x1407F9A0",
         "0x14089FC0"
       ],
-      "vtable_dispatch": "BT_HSTRY's payload is written through a vtable at [eax+0x28] slot +4, and two BT_INFO sub-fields go through [ecx] slot +8 and +54 on the object at 0x14088E30 - the world data is reached via vtables, so the concrete owner classes are not yet named"
+      "vtable_dispatch": "BT_HSTRY's payload is written through a vtable at [eax+0x28] slot +4, and two BT_INFO sub-fields go through [ecx] slot +8 and +54 on the object at 0x14088E30 - the world data is reached via vtables, so the concrete owner classes are not yet named",
+      "prologue": {
+        "status": "PROVEN_STATIC",
+        "instructions": [
+          "0x14031B64 push ebp",
+          "0x14031B65 mov ebp, esp",
+          "0x14031B67 push -1",
+          "0x14031B69 push 0x140757F4",
+          "0x14031B6E mov eax, fs:[0]",
+          "0x14031B74 push eax",
+          "0x14031B75 mov fs:[0], esp",
+          "0x14031B7C sub esp, 0x30C",
+          "0x14031B82 mov [ebp-0x10], esp",
+          "0x14031B85 mov [ebp-0x24], edi",
+          "0x14031B88 mov [ebp-0x20], esi",
+          "0x14031B8B mov [ebp-0x1C], ebx",
+          "0x14031B8E mov [ebp-0x14], ecx"
+        ],
+        "reading": "a standard MSVC frame with SEH installed (fs:[0] chained to 0x140757F4) and a 0x30C = 780-byte local frame. [ebp-0x2FC] is the chunk builder; [ebp-0x14] holds the incoming 'this' in ecx",
+        "early_logic": "reads dword [0x1407FC10]+0x8C and tests it; if zero, sets [ebp-4] to -1 and still builds the object at 0x1408FE58 - a failure path that runs before any chunk is emitted"
+      },
+      "key_instructions_note": "0x14031C6B push 0x177 and 0x14031C70 push 0x1F4 are constants pushed to the [edx+0x50] call; their meaning is UNKNOWN - see constants_provenance_correction"
     },
     "read_path": {
       "status": "PROVEN_STATIC",
@@ -336,6 +357,46 @@
       "va": "0x1405CBF0",
       "correction": "an earlier pass in this same iteration reported 0x140780BD from a misread of the export directory field order (it took AddressOfNames as the function table). Re-parsing with the correct AddressOfFunctions/AddressOfNames/AddressOfNameOrdinals split gives RVA 0x5CBF0, which is inside .text; the earlier value sat in .rdata and was not code.",
       "pairs_with": "Client.dll GetClientAPI at 0x120CA88C"
+    },
+    "tag_array_is_not_a_handler_table": {
+      "status": "PROVEN_STATIC",
+      "correction": "an earlier iteration of this file called the 12-byte-stride region a 'tag->handler table'. That is an over-claim and is WITHDRAWN.",
+      "why": "the eight entries occupy exactly 96 contiguous bytes at a 12-byte stride, and 12 bytes is precisely 'BT_XXXX ' (8 chars) plus 4 NULs. There is no room for an interleaved handler pointer, so nothing in the layout implies pairing.",
+      "correct_framing": "an 8-entry fixed-stride array of 12-byte tag STRINGS at 0x1408FF64. Code pushes individual tag VAs rather than indexing a paired table, which is consistent with a plain string array.",
+      "resolution": "the tag->function association comes from code xrefs and disassembly, not from the array's shape"
+    },
+    "constants_provenance_correction": {
+      "status": "PROVEN_STATIC",
+      "issue": "an earlier note described 0x177/0x1F4 as 'candidate counts' in a way that implied prior review had proposed them. No review proposed them; the framing was unsourced.",
+      "correct_record": "two constants 0x177 (375) and 0x1F4 (500) are pushed immediately before `call dword ptr [edx+0x50]` at 0x14031C76, in the BT_SCRN branch of the writer. Their meaning is UNKNOWN. They numerically coincide with values appearing right after the BT_SCRN magic in the decompressed payload, which is an observation about the bytes, not an interpretation of the constants.",
+      "do_not": "do not describe these as counts, sizes, or limits without further evidence"
+    },
+    "write_path_anchored": {
+      "status": "PROVEN_STATIC",
+      "finding": "the first call in the write path is `push 0 / push 0x1408FF5C / call dword ptr [0x1407705C]` at 0x14031C45-0x14031C4C",
+      "iat_resolution": "IAT slot 0x1407705C resolves through Server.dll's import directory to KERNEL32.dll!CreateDirectoryA (hint 45)",
+      "operand": "the string at 0x1408FF5C is the literal ASCII 'Saves', immediately preceding the tag array at 0x1408FF64 in .data1",
+      "correction": "an external review suggested this was CreateFileA/fopen. It is not - it is CreateDirectoryA with a security-attributes argument of 0, which creates the Saves directory rather than opening a file",
+      "significance": "the write path is anchored to the 'Saves' directory, corroborating the Saves\\slot%d.sav template recovered from Client.dll. The directory is created before any chunk is written.",
+      "other_adjacent_strings": {
+        "0x1408FF50": "'}'",
+        "0x1408FF54": "'cell_'",
+        "0x1408FF5C": "'Saves'"
+      }
+    },
+    "tag_string_helper": {
+      "status": "PROVEN_STATIC",
+      "address": "0x14001000",
+      "calling_convention": "thiscall - ecx is the destination builder ([ebp-0x2FC]), the pushed argument is the source tag string",
+      "behaviour": "calls 0x14001050, then runs a byte-at-a-time NUL-terminated scan of the source counting its length, pushes that length and the source, then calls 0x1400135C",
+      "reading": "a string assign/append on the builder object - this is what makes the repeated `push tag; lea ecx,[ebp-0x2FC]; call 0x14001000` idiom a tag write into the chunk stream",
+      "read_path_counterpart": "0x14001084 appears in the read path in the same slot, so the two functions are the assign and compare halves of the same builder abstraction"
+    },
+    "control_note": {
+      "status": "PROVEN_STATIC",
+      "control_used": "the 'Saves' string at 0x1408FF5C - known to be used - resolves to exactly one reference at 0x14031C48, confirming the scan works",
+      "why": "an earlier iteration used GetServerAPI's export address as the control, which is inconclusive because a DLL's own exported function is not normally referenced from inside itself. This control uses a string the code demonstrably pushes.",
+      "supersedes": "the GetServerAPI-as-control claim in tooling_correction_2"
     }
   },
   "tooling_correction_2": {
@@ -343,6 +404,7 @@
     "defect": "the first xref scan of this iteration computed tag VAs as ImageBase+file_offset instead of via the section table. Server.dll .data1 has VirtualAddress 0x8C000 but PointerToRawData 0x80000, so the two differ by 0xC000 and every tag VA was wrong by that amount.",
     "why_it_mattered": "the scan returned zero references for all eight tags, which would have read as 'these tags are unreferenced' - a materially different and wrong conclusion",
     "control_that_caught_it": "GetServerAPI, whose export address is known, also returned zero references and resolved into .rdata rather than .text; a known-used symbol scanning zero is the signature of a broken scan, not of absent references",
-    "correction_applied": "rescan with section-mapped VAs returned 1-2 references per tag, all inside .text"
+    "correction_applied": "rescan with section-mapped VAs returned 1-2 references per tag, all inside .text",
+    "control_note": "The control named in that block (GetServerAPI) is INCONCLUSIVE - an exported function is not normally referenced from within its own DLL, so zero references proves nothing. It was replaced by a known-used internal string ('Saves' at 0x1408FF5C, which resolves to one reference). The mapping regression it describes was real and the rescans are valid; only the control was unsound."
   }
 }
