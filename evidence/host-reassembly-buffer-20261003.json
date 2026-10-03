@@ -91,7 +91,7 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "the meaning of type 22's four bit-packed fields and type 21's 20-byte repeated struct",
+    "the meaning of type 22's four bit-packed fields, type 21's 20-byte repeated struct, and whether bit 30 carries meaning",
     "the three zero-read leaves (types 2, 3, 16)",
     "0x416C84, which reaction B delegates to"
   ],
@@ -1810,50 +1810,27 @@
             4
           ]
         },
+        "summary_note": "TOTAL 24 real leaves, tallying to exactly 24 with NO type in two kinds: FIXED 18 (2,3,5,7,8,10,11,15,16,17,18,24,25,26,27,30,31,32), ARRAY_CONSTANT 1 (type 20), ARRAY_SERVER 3 (types 19,21,23), ARRAY_BITPACKED 1 (type 22), ASSEMBLED 1 (type 12). Type 12 is counted ONCE under ASSEMBLED; its three arrays are server-sized and documented in array_bounds_audit. There are THREE distinct array kinds: constant-count, server-count, and bit-packed-element. Only type 20 uses compile-time constants; the other two kinds are server-controlled with no clamp.",
+        "ARRAY_BITPACKED": {
+          "count": 1,
+          "types": [
+            22
+          ],
+          "leaf": "0x411980",
+          "status": "PROVEN_STATIC - a THIRD array kind",
+          "definition": "an array whose element is one wire word decoded into several bit-packed fields, rather than a stream of scalars",
+          "element_layout_bits": "0-10 value / 11-21 sentinel-coded / 22-29 signed byte / 30 reserved / 31 flag",
+          "bound": "stream-controlled: cmp edi, eax at 0x411A99",
+          "sentinel": "cmp ecx, -1 at 0x411A87 terminates the loop"
+        },
         "ARRAY_SERVER": {
-          "count": 4,
+          "count": 3,
           "types": [
             19,
             21,
-            22,
             23
-          ],
-          "status": "PROVEN_STATIC - bounds resolved, all four are stream-controlled with NO constant cap",
-          "per_leaf_bounds": {
-            "type 19": {
-              "leaf": "0x410A08",
-              "frame": "sub esp, 8",
-              "bound": "cmp ebx, esi at 0x410A49",
-              "element": "i16",
-              "capped": false,
-              "note": "each element is read then immediately passed to vtable slot +0xD8 on the singleton 0x46D858 - the array is consumed, not stored locally"
-            },
-            "type 21": {
-              "leaf": "0x4118A4",
-              "frame": "sub esp, 0xC",
-              "bound": "cmp ebp, eax at 0x41194A",
-              "element": "5 fields per iteration (u8, i16, u16, u32, u16), stride 0x14",
-              "dest": "[ebx + eax] and [edi + 0x14] - two destinations advanced in parallel",
-              "capped": false,
-              "note": "the richest per-element record in the set: a heterogeneous 20-byte struct repeated N times"
-            },
-            "type 22": {
-              "leaf": "0x411980",
-              "frame": "sub esp, 0xC",
-              "bound": "cmp edi, eax at 0x411A99",
-              "element": "one u32, but DECODED THREE WAYS",
-              "capped": false,
-              "sentinel_check": "cmp ecx, -1 at 0x411A87 precedes the loop"
-            },
-            "type 23": {
-              "leaf": "0x411B64",
-              "frame": "sub esp, 0xC",
-              "bound": "cmp ebp, esi at 0x411BC1",
-              "capped": false
-            }
-          }
-        },
-        "summary_note": "TOTAL 24 real leaves, tallying to 24 exactly: FIXED 18 (types 2,3,5,7,8,10,11,15,16,17,18,24,25,26,27,30,31,32), ARRAY_CONSTANT 1 (type 20), ARRAY_SERVER 4 (types 19,21,22,23), ASSEMBLED 1 (type 12). Note type 12 is ASSEMBLED, not ARRAY_SERVER - its header is byte-assembled big-endian AND its three arrays are server-sized; it is counted once, under ASSEMBLED, and its arrays are documented in array_bounds_audit. The four previously-provisional bounds are RESOLVED: all four are stream-controlled with no constant cap. Only type 20's arrays use compile-time constants."
+          ]
+        }
       },
       "reading": "type 12 is the ONLY byte-assembled big-endian record in the set. Four other types carry arrays, of which type 20 is PROVEN constant-count (27/9/4) and types 19/21/22/23 are PROVISIONAL pending a bound check. The 18 FIXED types use the stream helpers directly, so they are little-endian per helper.",
       "read_counts": {
@@ -2104,31 +2081,6 @@
         ],
         "how_to_test_later": "a runtime experiment sending a type 12 with array count 255 and observing the stack corruption would settle it, but that is out of scope in USER_ACTIVE_BACKGROUND_ONLY"
       },
-      "ARRAY_is_two_distinct_kinds": {
-        "status": "PROVEN_STATIC - 'ARRAY' alone is ambiguous and must not be used unqualified",
-        "kind_A_server_controlled": {
-          "example": "type 12 (0x411410)",
-          "counts": "read from the stream as u8, maximum 255 each",
-          "bounds": "cmp edi, [esp+8] / cmp edi, eax / cmp edi, esi - no constant compared",
-          "frame": "sub esp, 0x2BC",
-          "worst_case_span": {
-            "array_1_u16": "count 255 x stride 4 = 1020 bytes from [esp+0x14]; the frame is only 0x2BC (700) bytes, so THIS array can overrun the frame",
-            "array_2_byte": "255 bytes from [esp+0xB5] ends at 0x1B4 - inside the frame",
-            "array_3_byte": "255 bytes from [esp+0x1B8] ends at 0x2B7 - just inside the frame",
-            "verdict": "arrays 2 and 3 happen to fit a maximal count; array 1 does NOT, because its stride is 4"
-          },
-          "reimplementation_requirement": "clamp every count against real capacity; do not trust the wire value"
-        },
-        "kind_B_constant_count": {
-          "example": "type 20 (0x411554)",
-          "counts": "compile-time immediates: 27, 9, 4",
-          "bounds": "cmp ebx, 0x1B / cmp ebx, 9 / cmp ebx, 4",
-          "frame": "sub esp, 0x11C",
-          "fit_check": "0x2C + 27*4 = 0x98, 0xBC + 9*4 = 0xE0, 0xE0 + 4*4 = 0xF0 - all inside 0x11C",
-          "reimplementation_requirement": "none; sizes are constants"
-        },
-        "consequence": "recording both as simply 'ARRAY' caused a wrong claim in two consecutive revisions. Always state which kind: FIXED, ARRAY_CONSTANT, or ARRAY_SERVER."
-      },
       "type_22_packed_u32": {
         "status": "PROVEN_STATIC",
         "leaf": "0x411980",
@@ -2146,12 +2098,36 @@
           "0x411A4D  test eax, 0x80000000     ; tests BIT 31 specifically",
           "0x411A54  mov [ebx+8], 1           ; -> a boolean flag, taken from the top bit"
         ],
-        "reading": "bit 31 becomes a boolean flag, bits 22-31 become a signed byte (extracted by arithmetic shift so sign is preserved), bits 11-21 become an 11-bit value with the all-ones sentinel 0x7FF meaning -1, and bits 0-10 are the plain value. The 'all ones' escape means 0x7FF is reserved as a null code rather than a legitimate 11-bit magnitude.",
+        "reading": "bit 31 becomes a boolean flag, bits 22-29 become a signed byte (extracted by an arithmetic shift so the sign in bit 29 survives), bits 11-21 become an 11-bit value whose all-ones pattern 0x7FF is a reserved null code stored as -1, and bits 0-10 are the plain value. Bit 30 is not consumed by any instruction seen.",
         "significance": "this is a FOURTH record shape alongside FIXED, ARRAY_CONSTANT and ARRAY_SERVER: bit-packed fields inside a single wire word. A reimplementation reading type 22 as a flat u32 would lose the flag, the signed byte and the -1 sentinel.",
         "not_proven": [
           "what the four decoded fields mean",
           "whether other messages use the same 11-bit/flag layout"
-        ]
+        ],
+        "bit_layout_CORRECTED": {
+          "status": "PROVEN_STATIC - an earlier table of this node double-assigned bit 31",
+          "error": "'bits 22-31 signed byte' plus 'bit 31 flag' overlapped. `sar edx, 0x16` followed by `movzx edx, dl` keeps only the low 8 bits of the shifted value, i.e. bits 22-29, and the ARITHMETIC shift places the sign in bit 29.",
+          "correct_layout": {
+            "bits 0-10": "plain value - `and edx, 0x7FF`",
+            "bits 11-21": "11-bit value - `sar ecx, 0xB` + `and ecx, 0x7FF`; `cmp ecx, 0x7FF` escape stores -1",
+            "bits 22-29": "SIGNED 8-bit - `sar edx, 0x16` then `movzx edx, dl`; sign comes from bit 29",
+            "bit 30": "NOT ASSIGNED by any observed instruction - reserved or unused",
+            "bit 31": "boolean flag - `test eax, 0x80000000`"
+          },
+          "reimplementation_consequence": "slice 0-10, 11-21, 22-29, then handle bit 31 as a flag and LEAVE BIT 30 ALONE. Reading bits 22-31 as the signed byte would fold the flag bit into the value's sign and mis-handle bit 30.",
+          "total_bits_accounted": "11 + 11 + 8 + 1 = 31 of 32; bit 30 is the single unassigned bit"
+        },
+        "why_it_is_an_ARRAY_of_bitpacked_words": "this leaf has a back-edge `cmp edi, eax / jb 0x411A07`, so the single u32 read is executed N times - it is an array whose ELEMENT is a bit-packed word, not a scalar record. The bound is stream-controlled (`cmp edi, eax`), with `cmp ecx, -1` at 0x411A87 as a terminate-sentinel read. The `cmp ecx, 0x7FF` is an in-element escape test, NOT the loop bound.",
+        "kind": "ARRAY_BITPACKED"
+      },
+      "ARRAY_kinds_three": {
+        "status": "PROVEN_STATIC",
+        "kinds": [
+          "ARRAY_CONSTANT (type 20: 27/9/4 immediates)",
+          "ARRAY_SERVER (types 19/21/23: stream counts)",
+          "ARRAY_BITPACKED (type 22: stream count, element is one packed u32)"
+        ],
+        "why_naming_matters": "using a bare 'ARRAY' label caused a wrong claim in two consecutive revisions; and assuming all arrays are element streams hid type 22 entirely"
       }
     }
   }
