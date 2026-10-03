@@ -91,7 +91,7 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "the .cs node record semantics, now with the parser located in Server.dll and the dialogue vocabulary recovered",
+    "the .cs node-record semantics - reach the parser via Server.dll's PAK loader or file-open path, not by xrefing the dialogue strings (they have zero address references)",
     "hero record dwords 16-38, 60-69 and the 13-slot 0xFFFFFFFF table at 47-59",
     "0x416C84 reaction path - the ordered player-left wire layout at 0x416834"
   ],
@@ -3822,7 +3822,20 @@
         "the per-slot record semantics",
         "whether Client.dll's 0x17 comparisons are the dialogue parser or something unrelated",
         "the meaning of the CMD_ALLY_* values in behaviour"
-      ]
+      ],
+      "BOUNDED_NEGATIVE_no_address_references": {
+        "status": "PROVEN_STATIC - a real negative, recorded so the search is not repeated",
+        "search": "scan every 4-byte word in Server.dll for a value falling in the dialogue string table's VA range (0x14085A00-0x14086000), and separately for the exact VA of `LastPhrase` (0x14085C64).",
+        "result": "ZERO references in either case. The dialogue identifiers are therefore NOT pushed or loaded by code address - they are consumed some other way (by index into a table, or via a computed base), or they are an embedded data copy rather than a lookup table.",
+        "implication": "locating the .cs parser by xrefing these strings will NOT work. The route must instead be the PAK loader or the file-open path in Server.dll, since that is what must reach the .cs bytes. NOT attempted this iteration.",
+        "vocabulary_confirmed_present": {
+          "LastPhrase": "VA 0x14085C64",
+          "HeroName": "VA 0x14085C74",
+          "RS_StartDialog": "VA 0x14085B10",
+          "CMD_ALLY_DO_NOT_FIGHT": "VA 0x14085B98",
+          "WD_SetVisible": "VA 0x14085BBC"
+        }
+      }
     }
   }
 }
