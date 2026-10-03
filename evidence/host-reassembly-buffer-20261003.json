@@ -91,7 +91,7 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "0x43752E and 0x43C1B4 - the routines 0x437502 dispatches to; they read globals adjacent to the virtuals' own",
+    "0x43752E - decoding it settles whether 0x437502 allocates from a <=224 small-block pool or validates/frees",
     "Data/scripts.pak and engineres.pak - the largest untouched surface, static and background-safe",
     "the ordered player-left wire layout at 0x416834"
   ],
@@ -3257,17 +3257,15 @@
             "B: an allocator front-end - it could be validating a size before delegating to 0x43752E/0x43C1B4."
           ],
           "status": "UNRESOLVED - the body is consistent with a free/validation loop, which contradicts the earlier 'allocate-by-descriptor' claim, but the two callees were not decoded",
-          "RAW_BYTE_CHECK": {
-            "status": "PROVEN_STATIC - the compare operand, read from raw bytes",
-            "bytes": "83 7C 24 04 E0  /  77 22",
-            "decoded": "cmp dword ptr [esp + 4], 0xE0 ; ja +0x22",
-            "REJECTED_reading": "a review proposed `cmp [esp+4], 0x20; ja slow` - a small-block pool with a <=0x20 fast path. The immediate is **0xE0, not 0x20**. That reading is NOT supported by the bytes.",
-            "implication": "ja is UNSIGNED above, so the routine bails (xor eax,eax / ret) only when [esp+4] exceeds 0xE0. That is a large-or-negative guard, fitting a validation/release routine rather than a pool fast path. free-vs-allocate stays UNRESOLVED, but the pool interpretation is now EXCLUDED.",
-            "callee_heads": {
-              "0x43752E": "a1 08 dd 47 00 ... opens with mov eax, [0x47DD08] - the SAME selector global slot +0x08 branches on",
-              "0x43C1B4": "a1 58 c4 46 00 ... opens with mov eax, [0x46C458] - adjacent to the 0x46C454 global slot +0x04 pushes"
-            },
-            "new_observation": "both callees read globals ADJACENT to the ones the virtuals use (0x47DD08; 0x46C458 vs 0x46C454). That is consistent with a shared allocator subsystem whose state sits in that .data neighbourhood - a STRUCTURAL observation, not a semantic one."
+          "CORRECTION_unsigned_semantics_of_ja": {
+            "status": "UNRESOLVED - the pool reading is RESTORED as leading, but nothing here proves it; settling it needs 0x43752E decoded",
+            "error": "last iteration I characterised 0xE0 as 'a large-or-negative guard'. That was wrong: `ja` is UNSIGNED above, so the immediate 0xE0 is the plain value **224**, and the fall-through fast path is taken for sizes <= 224. A 224-byte threshold is a SMALL-BLOCK bound, not a negative check - so my 'free/validation helper' reading was itself an over-correction.",
+            "arithmetic": "ja jumps to `xor eax,eax / ret` when [esp+4] > 0xE0; otherwise the loop calling 0x43752E and 0x43C1B4 runs",
+            "readings_now_evenly_open": [
+              "A: ALLOCATOR / small-block pool - a <=224 fast path with a free-list walk via 0x43752E and a size-equality retry is a classic pool shape, and 0x43752E immediately reads [0x47DD08], the same selector slot +0x08 branches on",
+              "B: FREE / validation - the loop still compares the callee's return against a caller-supplied value at [esp+8], which fits verifying a pointer"
+            ],
+            "lesson": "sign semantics of the jump decide the reading: 0xE0 read as signed is -32 (a negative guard), read as unsigned (as `ja` requires) it is 224 (a small-block bound). The same byte supports opposite stories."
           }
         },
         "HYPOTHESIS_0x47DD08_role": {
