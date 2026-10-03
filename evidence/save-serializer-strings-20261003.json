@@ -13,10 +13,10 @@
       {"va": "0x1212C980", "text": "Saves\\slot%d.sav"},
       {"va": "0x1212C9AC", "text": "BT_SCRN ", "note": "7 chars + space, then 4 NUL padding"},
       {"va": "0x1212C9B8", "text": "BT_INFO ", "note": "7 chars + space, then 4 NUL padding"},
-      {"va": "0x1212C9AC region", "text": "%02d:%02d %02d.%02d.%d", "va": "0x1212C9BC-ish cluster"},
+      {"va": "0x1212C9BC", "text": "%02d:%02d %02d.%02d.%d", "note": "the save-label timestamp format, immediately preceding the log strings"},
       {"va": "0x1212C9DC", "text": "game_load %d"},
       {"va": "0x1212C9EC", "text": "game_save (%s), %d"},
-      {"va": "cluster", "text": "engineres\\in..." (truncated by the cluster boundary)"}
+      {"va": "0x1212CA00", "text": "engineres\\in...", "note": "truncated at the cluster boundary"}
     ]
   },
   "tag_search_results": {
