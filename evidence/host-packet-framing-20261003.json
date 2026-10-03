@@ -303,10 +303,38 @@
           "ebp gating the subtraction implies one mode delivers the raw bytes and another delivers payload-only - the guard's condition was not traced"
         ],
         "not_decoded": [
-          "what sets ebp (the guard deciding whether the header is subtracted)",
           "the 0x414743 loop head",
           "the fallthrough at 0x41479B / 0x4147A3"
-        ]
+        ],
+        "ebp_resolved": {
+          "status": "PROVEN_STATIC",
+          "finding": "ebp is NOT an unknown - it is the dword at SLOT BYTE OFFSET 4, a flags word inside the slot record",
+          "arithmetic": [
+            "slot base = [esp + 0x444]",
+            "slot i    = [esp + 0x444 + i*0x400]   (i*1024 via `shl edi, 0xa`)",
+            "slot i + 4 = [esp + 0x448 + i*0x400]",
+            "0x4146E3 `mov ebp, [esp + 0x448]` therefore reads slot 0's dword at byte offset 4"
+          ],
+          "therefore": "the guard at 0x41475F tests a field of the slot header, not an external flag",
+          "slot_header_layout_so_far": [
+            {
+              "offset": 0,
+              "size": 1,
+              "content": "3-bit key in bits 0-2, bit 3 is the scan match flag"
+            },
+            {
+              "offset": 1,
+              "size": 3,
+              "content": "UNREAD"
+            },
+            {
+              "offset": 4,
+              "size": 4,
+              "content": "flags word; bit 31 selects the 8-vs-12 header size and gates whether the header is stripped"
+            }
+          ],
+          "caveat": "slot i + 4 would be [esp + 0x448 + i*0x400]; the code that reads it uses the i=0 form, so the general indexed form is INFERRED from the stride arithmetic rather than observed at a non-zero i"
+        }
       },
       "header_is_stripped_by_the_receiver": {
         "status": "PROVEN_STATIC",
@@ -355,7 +383,6 @@
     "a confirmed maximum datagram payload of 1024 bytes"
   ],
   "open": [
-    "what sets ebp, the guard deciding whether the header is subtracted at 0x414767",
     "the 0x414743 loop head and the fallthrough paths at 0x41479B / 0x4147A3",
     "the dispatcher's undecoded branch at 0x413AF1, now reading payload fields rather than header words",
     "the payload field definitions"

@@ -94,7 +94,8 @@
     "what [ebp + 4] selects in the dispatcher, and what the branch at 0x413AF1 handles",
     "the read failure paths (what each `jg` target returns)",
     "the packet body fields after the header",
-    "the meaning of bits 0-3 of dword0, and what [ebp + 4] selects in the dispatcher"
+    "the meaning of bits 0-3 of dword0, and what [ebp + 4] selects in the dispatcher",
+    "the meaning of the signed delta stored at [ebp + 8], and of the context latches at +0x34 and +0x3C"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
   "CORRECTION_overflow_policy": {
@@ -528,10 +529,9 @@
       "why_it_matters": "on the wire, byte 0xFF reads as 255 through the unsigned reader and as -1 through the signed one. A reimplementation must select the right helper per field, not just per width"
     },
     "not_decoded": [
-      "what [ebp + 4] selects - it gates whether the signed u16 field is present, so it looks like a schema/version discriminator",
-      "the [ebp + 0x24] field's role",
-      "the branch target 0x413AF1 taken when word 2's bit 31 is set",
-      "the remainder of the function beyond 0x413A5B"
+      "what [ebp + 4] selects beyond the observed `== 1` gate",
+      "the 0x413AF1 loop-back condition - whether it can iterate more than once",
+      "the context fields at +0x24, +0x28, +0x2C, +0x30, +0x34, +0x3C, +0x40, +0x405C"
     ],
     "reconciliation": {
       "status": "PROVEN_STATIC",
@@ -552,6 +552,42 @@
       "status": "PROVEN_STATIC",
       "finding": "the dispatcher at 0x413A04 parses PAYLOAD, not the datagram header. The receiver strips the 8/10/12/14-byte header at 0x414767 (`sub eax, esi`) before copying each matched slot's payload into the message buffer at [esp + 0x255C].",
       "resolves": "the earlier tension between 'two flagged header words' and the flag-derived size computation - they describe different layers. The size belongs to the SLOT header; the dispatcher's two u32 reads are the first two payload fields."
+    },
+    "bit31_branch_decoded": {
+      "status": "PROVEN_STATIC",
+      "finding": "the previously undecoded branch is an EXTENDED HEADER path, and the fallthrough computes a signed offset",
+      "branch_at_0x413AF1": [
+        "0x413AF1  mov ecx, [esp + 0x20]   ; the buffer",
+        "0x413AF5  call 0x412EF8            ; read_u32 - a THIRD payload word",
+        "0x413AFA  mov [esp + 8], eax       ; it REPLACES the header-size slot",
+        "0x413AFE  jmp 0x413A3F            ; loop back to the [ebp + 4] == 1 check"
+      ],
+      "reading": "when payload word 1 has bit 31 set, a further u32 is read and the accumulated header size is REPLACED by it, then the function re-tests its gating field - this is an optional/extended-header path, not a different message class",
+      "fallthrough_offset_computation": [
+        "0x413A5B  and edx, 0x80000000     ; payload word 1, bit 31",
+        "0x413A61  and esi, 0x7FFFFFFF     ; payload word 0, clear bit 31",
+        "0x413A67  cmp esi, eax            ; payload word 0 vs the optional u16 read at 0x413A4B",
+        "0x413A69  jle 0x413AE5            ; if word0 <= that value, take the simple exit",
+        "0x413A6B  neg eax",
+        "0x413A6D  add eax, esi",
+        "0x413A6F  add eax, -1             ; eax = payload_word0 - value - 1  (a signed DELTA)",
+        "0x413A72  mov [ebp + 8], eax       ; stored into the context at +8",
+        "0x413A75  mov eax, [ebp + 0x34] / test / set 1   ; a latch: set once, never cleared here",
+        "0x413A87  cmp eax, [ebp + 0x3C] / jne",
+        "0x413A90  mov [ebp + 0x405C], 0",
+        "0x413A9A  mov [ebp + 0x24], esi    ; masked word0 stored at +0x24",
+        "0x413A9D  mov [ebp + 0x28], edi    ; masked word1 stored at +0x28",
+        "0x413AA4  mov ebx, [esp + 8] / mov [ebp + 0x30], ebx",
+        "0x413AAF  mov [ebp + 0x40], 8      ; when edx (word1 bit31) is nonzero",
+        "0x413AB6  mov [ebp + 0x2C], esi"
+      ],
+      "significance": "payload words 0 and 1 are unpacked into the context at +0x24 and +0x28, and a signed delta is computed from word 0 against the optional u16 field. That delta and those two words are the message's first-level parameters - a reimplementation needs them before the payload body makes sense.",
+      "common_exit": "0x413AE5 xor eax, eax / add esp, 0xC / pops / ret 4 - returns 0",
+      "not_proven": [
+        "the meaning of the delta at [ebp + 8], and whether it is signed in the wire sense (it is computed with neg/add, so it is a signed quantity regardless of the readers' signedness)",
+        "what the latch at [ebp + 0x34] guards",
+        "the fields at [ebp + 0x3C], [ebp + 0x405C] and [ebp + 0x40]"
+      ]
     }
   }
 }
