@@ -1,0 +1,275 @@
+{
+  "claim": "Client.dll registers 142 named commands through a console/command registry. The names are the game's own subsystem and binding vocabulary, recovered statically from .rdata string references.",
+  "status": "PROVEN_STATIC (names and registration sites)",
+  "derived_from": [
+    "runtime/disposable/base/game/Client.dll (sha256 fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16)",
+    "G:\\ws\\zlato2\\.tmp\\Client.full.dis (read-only; NOT regenerated or modified)",
+    "evidence/client-input-architecture-20261003.json",
+    "evidence/client-cursor-table-20261003.json"
+  ],
+  "method": "Found the per-frame callback installed by GetClientAPI at 0x120C9CC0, which calls 0x120365E8. That routine pushes a .rdata string pointer, a callback pointer, then `calll *0x4(%eax)` on the object at 0x12110F44 — a name/callback registration. Swept every instruction of that shape across .text and decoded the strings. Targeted: one registration idiom, not a broad pass.",
+  "registration_idiom": "pushl $<string_va> ; pushl $<callback_va> ; calll *0x4(%eax) on [0x12110F44]",
+  "entrypoint_context": {
+    "GetClientAPI": "0x120CA88C — the ONLY export of Client.dll (export table has exactly 1 name)",
+    "what_it_does": "stores its first argument into the global 0x121112F0, zeroes a 0x58-byte struct passed by the caller, then fills that struct with ~17 Client.dll function pointers (0x120C9CC0 at +4, 0x120CA0D0 at +8, 0x120CA210 at +0xC, 0x120CA75C at +0x10, 0x120CBD3C at +0x14, and more up to +0x54)",
+    "consequence": "Client.dll is a library driven by a host that passes in an interface object; the global 0x121112F0 is that host-supplied object and is the target of the mouse-click sink at 0x120C9A62"
+  },
+  "namespaces": {
+    "gv": {
+      "count": 48,
+      "reading": "game variables - tunables and settings",
+      "examples": [
+        "gv_day_night",
+        "gv_weather",
+        "gv_Weather_min_delay",
+        "gv_Weather_max_delay",
+        "gv_in_game",
+        "gv_is_multiplayer",
+        "gv_tcpip_ok",
+        "gv_pause",
+        "gv_seconds_per_turn",
+        "gv_anim_speed",
+        "gv_change_location",
+        "gv_clip_path_calc",
+        "gv_map_walker",
+        "gv_minimap_show",
+        "gv_minimap_detail",
+        "gv_minimap_smooth_scroll",
+        "gv_minimap_step_scale",
+        "gv_status_bar_show_time",
+        "gv_status_bar_show_history",
+        "gv_monster_min_dist",
+        "gv_monster_max_dist",
+        "gv_items_regenerate_interval",
+        "gv_dialog_hacker",
+        "gv_skip_logo",
+        "gv_blood",
+        "gv_cgc_sync",
+        "gv_run_always",
+        "gv_location_cache",
+        "gv_sound_music_vol",
+        "gv_sound_sfx_vol",
+        "gv_sound_speak_vol",
+        "gv_sound_eax",
+        "gv_exotic_items_transfer",
+        "gv_SkillPtsPerLevel",
+        "gv_HeroPtsPerLevel",
+        "gv_item_transaction_timeout",
+        "gv_item_using_timeout",
+        "gv_loading_jpg",
+        "gv_debug_dialog",
+        "gv_GXFps",
+        "gv_mini_console_lines",
+        "gv_bpd_limit_to_show",
+        "gv_OnHintDelay",
+        "gv_OnFastHintDelay",
+        "gv_MouseAutoRepeatFirstDelay",
+        "gv_MouseAutoRepeatNextDelay",
+        "gv_person_tips",
+        "gv_gm_step_delay",
+        "gv_gm_scroll_delay"
+      ]
+    },
+    "vk": {
+      "count": 48,
+      "reading": "virtual-key actions - the binding namespace",
+      "examples": [
+        "vk_up_arrow",
+        "vk_left_arrow",
+        "vk_right_arrow",
+        "vk_lshift",
+        "vk_rshift",
+        "vk_menu_toggle",
+        "vk_panel_toggle",
+        "vk_quick_save",
+        "vk_quick_load",
+        "vk_speed_up",
+        "vk_speed_down",
+        "vk_skip_turn",
+        "vk_free_camera",
+        "vk_relaxation",
+        "vk_screenshot",
+        "vk_player_info",
+        "vk_spawn_player",
+        "vk_magic_test",
+        "vk_location_test",
+        "vk_inventory_show",
+        "vk_globalmap_show",
+        "vk_magicbook_show",
+        "vk_diary_show",
+        "vk_minimap_show",
+        "vk_minimap_increase",
+        "vk_minimap_decrease",
+        "vk_flash_objects",
+        "vk_stealing",
+        "vk_smith",
+        "vk_alchemy",
+        "vk_repairing",
+        "vk_staff_charging",
+        "vk_weapon_toggle",
+        "vk_attacktype_toggle",
+        "vk_reload_weapon",
+        "vk_staff_current_spell",
+        "vk_magicbook_current_spell",
+        "vk_activale_aimed_hits",
+        "vk_dlghot_0",
+        "vk_dlghot_1",
+        "vk_dlghot_2",
+        "vk_dlghot_3",
+        "vk_dlghot_4",
+        "vk_dlghot_5",
+        "vk_dlghot_6",
+        "vk_dlghot_7",
+        "vk_dlghot_8",
+        "vk_dlghot_9"
+      ]
+    },
+    "sv": {
+      "count": 8,
+      "reading": "server variables",
+      "examples": [
+        "sv_cheats",
+        "sv_demo",
+        "sv_start_rec_demo",
+        "sv_game_speed",
+        "sv_fps",
+        "sv_localhost",
+        "sv_maxclients",
+        "sv_multiplayer"
+      ]
+    },
+    "cc": {
+      "count": 10,
+      "reading": "condition/color classes",
+      "examples": [
+        "cc_default",
+        "cc_unique_or_quest",
+        "cc_magical",
+        "cc_common",
+        "cc_cursed",
+        "cc_not_enough",
+        "cc_pars_std",
+        "cc_pars_not_enough",
+        "cc_special",
+        "cc_description"
+      ]
+    },
+    "ch": {
+      "count": 6,
+      "reading": "character rules",
+      "examples": [
+        "ch_max_skill_value",
+        "ch_max_primary_value",
+        "ch_skip_random_meet",
+        "ch_ZorkijGlaz",
+        "ch_KrepkajaSpina",
+        "ch_finish_game"
+      ]
+    },
+    "cl": {
+      "count": 4,
+      "reading": "client tuning",
+      "examples": [
+        "cl_GXFps",
+        "cl_mini_console_lines",
+        "cl_bpd_limit_to_show",
+        "cl_spawn"
+      ]
+    },
+    "d": {
+      "count": 7,
+      "reading": "debug/developer",
+      "examples": [
+        "d_console",
+        "d_up_window",
+        "d_log_person",
+        "d_info_phrases",
+        "d_go_to_cast",
+        "d_create_dialogs_cache",
+        "d_hooks"
+      ]
+    },
+    "ai": {
+      "count": 2,
+      "reading": "ai hooks",
+      "examples": [
+        "ai_see",
+        "ai_think"
+      ]
+    },
+    "r": {
+      "count": 2,
+      "reading": "renderer debug",
+      "examples": [
+        "r_baselines_show",
+        "r_triggers_show"
+      ]
+    },
+    "net": {
+      "count": 2,
+      "reading": "network",
+      "examples": [
+        "net_hostport",
+        "net_stress"
+      ]
+    },
+    "unprefixed": {
+      "count": 4,
+      "reading": "state/UI commands",
+      "examples": [
+        "change_state",
+        "build_save_list",
+        "show_panel",
+        "show_quick_save"
+      ]
+    },
+    "unnamed": {
+      "count": 1,
+      "reading": "one registration at string 0x12122710 decodes to an empty string; it is counted in the registration total but carries no usable name"
+    }
+  },
+  "why_it_matters": {
+    "subsystem_map": "142 names across 11 namespaces is a subsystem index for free. A reimplementation can be organised against it: weather, minimap, turn timing, inventory transactions, monster distance AI, audio mixers, dialogs, networking, renderer debug.",
+    "keybinding_namespace": "vk_* names a complete action vocabulary — menus, save/load, turn speed, free camera, minimap, inventory, global map, magicbook, diary, smithing, alchemy, repairing, staff charging, weapon/attack-type toggle, reload, spell selection, aimed hits, 10 dialogue hotkeys, and the three arrow keys. This is what a player can do, stated by the game itself.",
+    "direct_response_to_open_questions": [
+      "'which key advances the game' is now answerable from data: the actions exist (vk_up_arrow/vk_left_arrow/vk_right_arrow, vk_menu_toggle, vk_panel_toggle, vk_quick_save, vk_quick_load) and their concrete VK codes are a separate, not-yet-recovered binding table.",
+      "'how does the character move' remains OPEN. vk_up_arrow and friends are actions, not proof that arrows drive the avatar. This file adds NO movement conclusion.",
+      "'what triggers a save' is narrowed: vk_quick_save and show_quick_save and build_save_list are real registered actions, corroborating the earlier runtime finding that the save trigger was never exercised.",
+      "'does the game travel between locations' is corroborated by gv_change_location and gv_map_walker."
+    ]
+  },
+  "explicitly_not_claimed": [
+    "that these commands are all reachable from gameplay - registration proves existence, not availability",
+    "that vk_* names map to specific VK codes - the code->action binding table was not recovered here",
+    "anything about how the avatar moves; movement ownership is still UNKNOWN"
+  ],
+  "boundary_finding": {
+    "status": "PROVEN_STATIC",
+    "detail": "the mouse-click sink at 0x120C9A62 forwards (msg, wParam, lParam) to vtable slot +0x08 on the object at [host+0x90], where host is the pointer the host supplied to GetClientAPI. Client.dll therefore does not itself turn a click into a world coordinate.",
+    "implication": "the click->world mapping is implemented outside Client.dll, in whichever module supplies that interface. Candidate owners are GoldenLand.exe and any other loaded module - none examined yet. This supersedes the plan to keep searching inside Client.dll for a movement handler."
+  },
+  "candidate_breakpoints": [
+    {
+      "rva": "0xCA88C",
+      "why": "GetClientAPI - the single export; reveals the host/client boundary and the 17-entry callback struct"
+    },
+    {
+      "rva": "0xC9A62",
+      "why": "mouse click forwarder into the host interface"
+    },
+    {
+      "rva": "0x365E8",
+      "why": "per-frame command registration; fires once at init, so a breakpoint there catches subsystem setup"
+    },
+    {
+      "rva": "0xC9CC0",
+      "why": "per-frame client callback installed at host_struct+4"
+    }
+  ],
+  "not_done": "Names and registration sites only. Callback bodies, the VK-code binding table, and the host module were not examined.",
+  "counts": {
+    "registrations_found": 142,
+    "named": 141,
+    "unnamed": 1
+  }
+}
