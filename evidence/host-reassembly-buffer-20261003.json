@@ -3005,7 +3005,29 @@
         "what ebp actually is at this point (presumably the message type, inferred from the value set)",
         "what happens at the jump target 0x41681D for the excluded types",
         "the full ordered read list of the player-left message - the six reads seen earlier (u32, u8, i16, i16, SEQ, u32) span a window whose start is not yet located"
-      ]
+      ],
+      "CORRECTION_it_is_not_an_exclusion_filter": {
+        "status": "PROVEN_STATIC - my previous framing on this node was wrong",
+        "was": "the handler opts OUT of nine types; those 'SKIP the code that follows'",
+        "now": "a full sweep of 0x415E00-0x416900 finds exactly TEN `cmp ebp, N` sites and NINE distinct values - all nine `je` to the SAME target 0x41681D. That target is `mov ecx, esi / call 0x412EF8 (read_u32) / mov ecx, eax / jmp 0x4167BC` - which rejoins the SAME code the other types reach by falling through. So the nine types are NOT excluded; they read ONE EXTRA u32 before continuing.",
+        "corrected_significance": "types 1, 2, 8, 9, 10, 11, 12, 14 and 15 carry an ADDITIONAL 32-bit field that the other message types do not. This is a per-type payload difference, not a filter. It also resolves the earlier confusion: the read count for these types is one higher than a plain fall-through would suggest.",
+        "not_a_15_value_enum": "the premise that codes 3-7 and 13 are handled elsewhere with their own targets is NOT supported - there are no other `cmp ebp, N` sites in the window. The nine values simply share one extra-read path."
+      },
+      "enclosing_function_boundary": {
+        "status": "UNRESOLVED - three separate attempts failed, recorded so it is not retried a fourth time",
+        "attempts": [
+          "backward scan for `55 8B EC` within 8KB: no prologue found",
+          "one candidate at 0x414A98 proved to span only 0x1F bytes, ending long before 0x416834",
+          "a VA/offset confusion produced 0x3FE264, below the image base"
+        ],
+        "why_prologue_scanning_cannot_work_here": "entries like 0x41102C open with `a1` (mov eax, moffs32) and are frameless, so there is no prologue signature to match",
+        "partial_boundary_information": {
+          "frame_size": "at least 0x1328 bytes - `mov edx, [esp + 0x1328]` and `add esp, 0x1314` on exit",
+          "epilogue_at": "0x416839-0x416843: add esp, 0x1314 / pop ebx / pop ebp / pop esi / pop edi / ret 4",
+          "argument_to_the_notifier": "0x416830-0x416834: mov eax, ebx / mov ecx, eax / call 0x416C84 - the notifier receives ONE argument taken from ebx, matching its `mov ebx, [ebp + 8]`"
+        },
+        "correct_approach_if_resumed": "harvest call targets and take max(t for t in targets if t <= 0x416834), then verify the forward decode spans past 0x416834"
+      }
     }
   }
 }
