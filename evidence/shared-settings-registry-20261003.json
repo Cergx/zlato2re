@@ -175,8 +175,8 @@
     "evidence/server-module-save-writer-20261003.json": "its namespace_observation, which described the gv_/cl_ overlap as a shared namespace on the strength of prefix matches alone - now verified by literal identity across both images"
   },
   "open": [
-    "settings: trace how the object at 0x14088E24 is populated - its vtable is loaded at runtime by 0x140057CC's `mov eax,[ecx]`, and it is NOT the 0x1408D770 class (that one has a single slot, so it cannot be the callee of slot +4)",
-    "read vtable 0x1408D770's slots - a concrete host-reachable class via global 0x14088E24"
+    "settings: trace how the object at 0x14088E24 is populated - its vtable is loaded at runtime by 0x140057CC's 'mov eax,[ecx]', and it is NOT the 0x1408D770 class",
+    "settings: trace how the object at 0x14088E24 is populated - its vtable is loaded at runtime by 0x140057CC's `mov eax,[ecx]`, and it is NOT the 0x1408D770 class (that one has a single slot, so it cannot be the callee of slot +4)"
   ],
   "not_done": "String content and cross-module identity only. No default values, types, or runtime behaviour were recovered.",
   "username_versus_hero_name": {
