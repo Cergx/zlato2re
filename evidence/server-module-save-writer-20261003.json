@@ -666,6 +666,59 @@
     },
     "preceding_code_at_BT_ENTS": "just before the tag push: `mov ecx,[0x14088E14]; mov dword ptr [eax+0x26C0], 1; mov edx,[ecx]; push esi; call dword ptr [edx+0x18]` - a virtual call on an object from the global at 0x14088E14, setting a flag at [eax+0x26C0] first.",
     "BT_RGINF_writer_STATUS": "NOT YET DECODED. A linear sweep starting 28 bytes before 0x1403287D desynchronized and produced garbage (`jnp`, `xor cl,bh`). **Must use backward-aligned decoding** - the same desync trap already recorded in this project. No claim is made about that site's instructions.",
-    "why_it_matters": "BT_RGINF is the only path to the 21-region table, and its writer is now reachable: decode 0x1403287D backward-aligned, then read the field order it emits."
+    "why_it_matters": "BT_RGINF is the only path to the 21-region table, and its writer is now reachable: decode 0x1403287D backward-aligned, then read the field order it emits.",
+    "decode_correction": {
+      "the_desync": "the BT_RGINF site was reported undecodable because I started a linear sweep 28 bytes before the reference. `push imm32` is opcode 0x68 followed by a 4-byte immediate, and **the recorded reference IS the immediate** - so the instruction begins at ref-1. Verifying the preceding byte is 0x68 before decoding fixes the alignment in one step; no backward rescan is needed."
+    },
+    "BT_RGINF_WRITER": {
+      "status": "PROVEN_STATIC - decoded from 0x1403287C",
+      "code": [
+        "0x1403287C  push 0x1408FFEC        ; \"BT_RGINF\"",
+        "0x14032881  lea  ecx,[ebp-0x6EC]",
+        "0x14032887  call 0x14001084        ; EMIT TAG (write side)",
+        "0x1403288C  lea  ecx,[ebp-0x6EC]",
+        "0x14032892  push -1",
+        "0x14032894  call 0x1400129C        ; write the payload; result -> [esi+0x26C0]",
+        "0x140328A2  mov  dword ptr [esi+0x26C0], eax",
+        "0x140328AA  lea  esi,[esi+0x26A0]",
+        "0x140328A2  push 0x20              ; <-- PAYLOAD SIZE: 32 BYTES",
+        "0x140328B0  push esi",
+        "0x140328B1  call 0x14001324        ; emit the 32-byte record"
+      ]
+    },
+    "BT_RGINF_READER": {
+      "status": "PROVEN_STATIC - decoded from 0x14032E6C",
+      "code": [
+        "0x14032E6C  push 0x1408FFEC        ; \"BT_RGINF\"",
+        "0x14032E71  lea  ecx,[ebp-0x84]",
+        "0x14032E77  call 0x14001000        ; EXPECT TAG (read side - DIFFERENT helper from the writer)",
+        "0x14032E7F  push dword ptr [eax+0x26C0]  ; the length the writer saved",
+        "0x14032E8B  call 0x1400126C        ; read that many payload bytes",
+        "0x14032E99  push 0x20              ; <-- 32 again",
+        "0x14032E9B  lea  edx,[eax+0x26A0]",
+        "0x14032EA2  call 0x1400127C        ; read 32 bytes into [eax+0x26A0]",
+        "0x14032EA7  push 0x1408FFF8        ; \"BT_ENTS\" follows in the SAME routine"
+      ]
+    },
+    "helper_split_PROVEN": {
+      "0x14001084": "EMIT/writer tag helper",
+      "0x14001000": "EXPECT/reader tag helper",
+      "0x1400129C / 0x14001324": "write payload / write 32-byte record",
+      "0x1400126C / 0x1400127C": "read payload / read 32-byte record",
+      "meaning": "writer and reader are separate routines ~0x5F0 apart, exactly matching the already-proven BT_SCRN..BT_HERO write/read pairing"
+    },
+    "BT_RGINF_PAYLOAD_LAYOUT": {
+      "size": "**32 bytes exactly** (`push 0x20` on both sides)",
+      "object_offset": "**[obj+0x26A0]** - the 32-byte record; its written length is kept at **[obj+0x26C0]**",
+      "reading": "32 bytes holds ONE region record, not the whole 21-region table - 8 u32 fields or a packed struct. Since `region_names.scr` gives each region exactly (x, y, id), the record almost certainly embeds those three plus five more u32 (flags, discovered-state, timestamps). This is the character's CURRENT region, which is why only one is saved and why BT_RGINF never appears in saves made before any region was entered.",
+      "symmetry_proof": "writer and reader use the identical offsets 0x26A0 and 0x26C0 and the identical size 0x20",
+      "not_proven": [
+        "the individual field meanings",
+        "which of the 8 dwords are x, y and id"
+      ]
+    },
+    "BT_ENTS_lead": {
+      "note": "BT_ENTS is read in the SAME routine at 0x14032EA7, using a count at [eax+0x256C] and looping while `jle 0x14032F6A` exits - so BT_ENTS is a COUNTED ARRAY, unlike BT_RGINF's single fixed record"
+    }
   }
 }
