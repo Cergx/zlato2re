@@ -1,0 +1,67 @@
+{
+  "claim": "The .sav is a header plus a STREAM OF RECORDS, not a single blob. After the 104-byte header and the BT_SCRN world record, each level visited is stored as its own record: [u32 name_length][name][u32 A][u32 decompressed_len][u32 compressed_len][zlib stream], all BT_PNAME payloads holding a per-level player-name roster. slot1 contains 114 such records.",
+  "status": "PROVEN_STATIC",
+  "derived_from": [
+    "runtime/disposable/base/game/Saves/slot0.sav .. slot9.sav (read-only, unmodified)",
+    "evidence/save-container-format-20261003.json (which correctly identified the trailing bytes but left them unexplained)",
+    "evidence/client-save-subsystem-20261003.json (the 0x68 header size)"
+  ],
+  "correction_of_last_iteration": {
+    "what_was_wrong": "evidence/save-container-format-20261003.json recorded per-slot 'trailing_bytes' as unexplained (4 KB to 289 KB, i.e. 58% of slot1) and framed the file as one header plus one compressed blob",
+    "truth": "the trailer is not a footer - it is the remainder of the record stream, and it holds the per-level player-name rosters",
+    "lesson": "an unexplained remainder in a structured format is a structure question, not a footnote; it was the largest single region in half the files"
+  },
+  "stream_record_layout": {
+    "status": "PROVEN_STATIC",
+    "layout": ["u32 count", "then `count` records of:", "u32 name_length", "name (ASCII)", "u32 A", "u32 decompressed_length", "u32 compressed_length", "zlib stream"],
+    "arithmetic_proof_slot0": "8 + 4 (name 'L1_3') + 12 + 4430 (compressed_length) = 4454 = the exact trailer size, leaving no slack",
+    "count_field_verified": "slot0's count field is 1 and it holds exactly 1 record; slot1's count field is 114 and a sequential walk parses exactly 114 records with no residue",
+    "payload_magic": "every parsed level record decompresses to a payload beginning 'BT_PNAME'"
+  },
+  "world_record": {
+    "status": "PROVEN_STATIC",
+    "offset": "0x68 holds [u32 decompressed_len][u32 compressed_len]; the zlib stream starts at 0x70",
+    "slot0": {"decompressed_len": 839633, "compressed_len": 154956, "magic": "BT_SCRN"},
+    "is_first_record": "the BT_SCRN blob is followed immediately by the record stream, so the file is header + BT_SCRN world state + per-level BT_PNAME records"
+  },
+  "record_counts_per_slot": {
+    "status": "PROVEN_STATIC",
+    "method": "count of independently decompressing zlib streams found by sequential walk",
+    "slot0": {"streams": 2, "levels": 1},
+    "slot7": {"streams": 2, "levels": 1},
+    "slot9": {"streams": 2, "levels": 1},
+    "slot8": {"streams": 3, "levels": 2},
+    "slot4": {"streams": 15},
+    "slot5": {"streams": 15},
+    "slot6": {"streams": 59},
+    "slot2": {"streams": 68},
+    "slot3": {"streams": 57},
+    "slot1": {"streams": 115, "levels": 114}
+  },
+  "why_record_count_varies": {
+    "status": "STRONG_INFERENCE",
+    "statement": "the number of level records tracks how far the character has travelled - a new BT_PNAME record is appended per level entered",
+    "support": "slot0 and slot7 hold a single record and their BT_SCRN payloads are byte-identical in size (839,633), matching an early-game save; slot1 holds 114 records; the tutorial-only fixtures should sit at the low end",
+    "not_proven": "that records are never rewritten or pruned; the 839,633 repetition across slot0, slot7 and slot9 suggests the world payload is fixed-size, but three files is not a general law"
+  },
+  "BT_PNAME_contents": {
+    "status": "PROVEN_STATIC",
+    "reading": "a per-level roster of names in the form <level>.<player-or-npc-name>",
+    "slot0_examples": ["L1_2.P382_Weaponary_Leader", "L1_3.P1_Kotar", "L1_2.P134_Svetlograd_Guardian", "L1_2.scr"],
+    "slot1_level_records": ["L3_1_4", "L5_2_3", "L3_3_3", "L1_2_4", "L7_2_3", "L1_2_3", "L7_2_2", "L2_2_3", "L3_2_3", "L1_1_4"],
+    "interpretation_status": "BT_PNAME most plausibly means 'player names' and the rosters are the names the game uses to populate an area. That reading is an interpretation, not proven; the level-name-plus-dotted-name structure is proven.",
+    "significance": "this is the per-area object/naming registry the renderer and scripts key off, and it is the most direct path yet to the area-to-content mapping the reimplementation needs"
+  },
+  "level_identifier_cross_check": {
+    "status": "PROVEN_STATIC",
+    "detail": "the level names in the record stream (L1_1, L1_2, L1_3, L2_2, L3_1, L5_2, L7_2 ...) use the same L<n>_<place> convention as the 572 identifiers inside BT_VARS, and 'L1_3' is the level the runtime tutorial session was in - it appears both as slot0's only record name and in BT_VARS",
+    "meaning": "the record stream and the world blob share one level namespace"
+  },
+  "open": [
+    "the meaning of the u32 A field preceding the two length fields (4438 in slot0's record; 46405 appears in the BT_PNAME body)",
+    "whether records are ever pruned rather than only appended",
+    "the body layout of BT_PNAME beyond its dotted-name strings",
+    "the remaining chunk bodies BT_TRIBE, BT_DIARY, BT_HSTRY, BT_HERO"
+  ],
+  "not_done": "Container and record grammar only. Chunk bodies were not decoded, and no save file was modified."
+}

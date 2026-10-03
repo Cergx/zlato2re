@@ -2,10 +2,10 @@
 
 Mode: `USER_ACTIVE_BACKGROUND_ONLY` — the user has returned and is using the computer. No GoldenLand/DXWnd launch, no foreground acquisition, no input, no cursor or window changes. See AUTONOMOUS_RE_LOOP.md §3.
 
-Iteration: 13
-Last completed: the save container is fully decoded. Payload begins at offset 104 — the same 0x68 the client pushes as a record size — and is `[u32 uncompressed][u32 compressed][zlib stream]`. **All ten slots decompress**, yielding a chunked format with 7 `BT_*` sections, 572 level IDs and 393 NPC spawn names. Evidence: `evidence/save-container-format-20261003.json`.
-Current NEXT: decode the per-chunk body layout starting with `BT_INFO` (smallest, immediately yields the level ID) and `BT_HERO`.
-Why this is highest-value: the container is solved; the chunk bodies are the actual game state schema — the single largest remaining piece of the save contract.
+Iteration: 14
+Last completed: the save file is a **record stream**, not one blob. After the 104-byte header and the `BT_SCRN` world record, every level visited is stored as its own record — `[u32 count]` then `count` × `[u32 namelen][name][u32 A][u32 declen][u32 clen][zlib]` — all `BT_PNAME` per-level name rosters. slot1 holds **114** of them. Evidence: `evidence/save-record-stream-20261003.json`.
+Current NEXT: the `BT_*` literal tags are almost certainly embedded in Client.dll — grep it for `BT_SCRN`/`BT_INFO`/`BT_PNAME` to locate the exact serializer functions, then decode `BT_INFO` and `BT_HERO` bodies.
+Why this is highest-value: the grammar is now solved, and grepping for the tags converts a black-box container into located code — plus it yields chunk bodies from the authoritative binary rather than guesswork.
 
 # Autonomous RE state
 
@@ -69,6 +69,8 @@ Secondary objective once capture works: recover contracts that unblock multiple 
 - `PROVEN_STATIC`: **the `.sav` header is a 19-byte magic `Goldenland II save `, a u32 (17 in slot0, meaning UNKNOWN), then a 16-byte Win32 `SYSTEMTIME` at offset 0x18**, then a NUL-padded slot label at 0x28. Verified on all ten slots: header timestamp within 2s of each file's mtime, and the embedded day-of-week correct in 10/10 cases. Two independent checks agreeing across files spanning 2025 and 2026.
 - `PROVEN_STATIC`: **the `.sav` payload is zlib-compressed and fully decodable.** Layout: 104-byte header, then `[u32 uncompressed_len][u32 compressed_len][zlib stream]` at 0x68. All ten slots decompress; the u32 always equals the true decompressed length. Entropy drops 7.911 → 3.142 bits/byte, confirming structured plaintext rather than encryption. The 104-byte header boundary is the same 0x68 the client pushes — the client's record size IS the header.
 - `PROVEN_STATIC`: **decompressed payload is a chunked named format** — root magic `BT_SCRN`, seven sections (`BT_SCRN`, `BT_INFO`, `BT_VARS`, `BT_TRIBE`, `BT_DIARY`, `BT_HSTRY`, `BT_HERO`), 1057 readable strings, **572 level identifiers** and **393 `*_povtor` NPC spawn names**. Current level is `L1_3`, matching fixtures and the observed runtime session; `ShurbaHal_guardian_povtor` matches the tutorial NPC Чурба-Хала. Section glosses are interpretation; the tags themselves are read from the file.
+- `PROVEN_STATIC`: **the save file is a record stream.** After the header and the `BT_SCRN` world blob comes `[u32 count]` and that many per-level records, each `[u32 namelen][name][u32 A][u32 declen][u32 clen][zlib]`, every payload starting `BT_PNAME`. slot0's arithmetic closes exactly (8 + 4 + 12 + 4430 = 4454 = the full trailer, no slack) and slot1's count field of 114 yields exactly 114 records with no residue. Records hold per-area name rosters (`L1_2.P382_Weaponary_Leader`). Record count tracks travel: slot0/slot7 hold 1, slot8 holds 2, slot1 holds 114.
+- **Method lesson 2**: an unexplained remainder in a structured format is a structure question, not a footnote. The "trailing bytes" I logged as unexplained were the largest single region in half the files.
 - **Method lesson (recorded)**: a `78 DA` zlib magic WAS detected at offset 112 in slot0 and dismissed without decompressing there; the follow-up probe then used offsets 40–1024 and skipped 112, producing a false negative. Last iteration's retraction of 'compressed' was therefore also wrong, and has been re-superseded — the original instinct was closer to the truth. A magic that is found must be tested where it was found before being ruled out.
 - `PROVEN_STATIC`: the `.sav` body is **not** a fixed 104-byte repeating record. None of the ten slot sizes divides by 104, and they span 52,716–510,851 bytes (10x). The 104 bytes from the client is an in-memory structure size, not an on-disk element.
 - `UNKNOWN` and explicitly not claimed: that the `vk_*` actions bind to specific key codes (the code→action table is not recovered here), that all commands are reachable in gameplay, and **anything about how the avatar moves** — `vk_up_arrow` is an action name, not proof that arrows drive movement.
@@ -138,7 +140,8 @@ This window:
 - `evidence/client-save-subsystem-20261003.json` — save path templates, the 104-byte slot record, and the `build_save_list` / `show_quick_save` dispatchers.
 - `evidence/save-format-baseline-20261003.json` — `.hero` dword layout, runtime cross-validation of the attribute values, and slot sizes. Its compression claim is WITHDRAWN.
 - `evidence/save-header-timestamp-20261003.json` — `.sav` header including the `SYSTEMTIME` timestamp. Its encoding hypothesis is SUPERSEDED.
-- `evidence/save-container-format-20261003.json` — **the save container, solved**: 104-byte header, zlib payload, chunk vocabulary. Authoritative for save format.
+- `evidence/save-container-format-20261003.json` — save container and chunk vocabulary.
+- `evidence/save-record-stream-20261003.json` — **file-level grammar**: header + BT_SCRN + per-level BT_PNAME record stream. Authoritative for save format.
 
 Already existing and authoritative for the render question (do not regenerate):
 
@@ -166,4 +169,4 @@ Pre-existing uncommitted working tree (not mine, not committed — preserve and 
 
 ## Last iteration
 
-Iteration 12 fully decoded the .sav header. Method: read offset 0x18 as eight u16s and tested it as a Win32 SYSTEMTIME against each of the ten baseline slots - the timestamp matches every file's mtime within 2 seconds, and the embedded day-of-week matches the real calendar in 10/10 cases, which a wrong field layout could not do across files spanning 2025 and 2026. Also resolved the magic-length ambiguity: byte 19 is 0x6A, the first byte of the u32 (0x11 = 17) and coincidentally printable, so the magic is 19 bytes. Tested the compression hypothesis and withdrew it - no zlib stream decodes at any offset, entropy is 7.911 (below random 8.0), no stride periodicity exists, and the module links no compressor or cipher. Next iteration starts at **Current NEXT**: the payload structure.
+Iteration 14 established the file-level grammar. Method: last iteration logged unexplained 'trailing bytes' ranging 4 KB-289 KB; instead of leaving them as a footnote I scanned the trailer, which contains the level name 'L1_3' and a second 78 DA stream. Walking it revealed a record stream - a leading u32 count, then that many records of [u32 namelen][name][u32][u32 declen][u32 clen][zlib], each payload tagged BT_PNAME. Two independent confirmations: slot0's byte arithmetic closes exactly with zero slack, and slot1's count field of 114 parses into exactly 114 records with no residue. The record count scales with travel (slot0/slot7 hold 1, slot8 holds 2, slot1 holds 114), so a level record is appended per level entered. Next iteration starts at **Current NEXT**: grep Client.dll for the BT_ tags.
