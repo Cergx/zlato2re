@@ -767,6 +767,37 @@
         "why_NOT_attributed": "this is a DIFFERENT function and a different object: edx comes from [ebp-0x18], whereas the save routines use [ebp-0x14]. Offsets like 0x26C0/0x26C4/0x26C8 recur across many classes, so a disp32 hit does NOT establish that it is the region object.",
         "type_confusion_found": "0x1402AE62 reads `word ptr [edi+0x26C8]` (16-bit) while 0x1402AE69 reads `dword ptr [edi+0x26CC]` - different widths at adjacent offsets, which is itself evidence these offsets are NOT a uniform struct across the binary.",
         "status": "HYPOTHESIS only - the 0x26C8 list/index reading is plausible but unproven"
+      },
+      "still_unresolved": "SUPERSEDED - the consuming call IS identified below",
+      "RECORD_CONSUMING_CALL": {
+        "status": "PROVEN_STATIC - decoded at 0x14032997",
+        "code": [
+          "0x14032997  lea  edx,[ebp-0x7C]        ; the 8-dword region record, BY POINTER",
+          "0x1403299A  lea  eax,[ebp-0x9C]        ; an out-parameter slot",
+          "0x140329A0  push eax",
+          "0x140329A1  mov  ebx,[ecx]             ; vtable of the object at the global 0x14088E14",
+          "0x140329A3  push edx",
+          "0x140329A4  call dword ptr [ebx+8]    ; *** vtable slot +8, called WITH the record ***",
+          "0x140329A7  test eax,eax",
+          "0x140329A9  je   0x140329C4            ; on failure, skip",
+          "0x140329B4  mov  dword ptr [eax+0x26C0], 1   ; on SUCCESS set the flag to 1"
+        ],
+        "findings": [
+          "the record is handed to a **virtual function at vtable slot +8** of the object at global **0x14088E14**, together with an out-parameter at [ebp-0x9C] - so the callee, not this code, interprets the 8 dwords.",
+          "**`[obj+0x26C0]` is a HAS-REGION-INFO FLAG, not a byte length.** The constructor sets it to 0, and a successful region lookup sets it to 1. This finally explains why `BT_RGINF` never appears in any of the 10 saves: with no region resolved the flag stays 0 and the chunk is never written.",
+          "a preceding call at 0x1403298F (`push [ebp-0x5C]; push edx; call dword ptr [ebx]`) invokes **vtable slot 0** with the SECOND 8-dword struct - the same object exposes two record-shaped methods."
+        ],
+        "next_step": "resolve the callee at vtable slot +8 to read the field order it expects"
+      },
+      "0x26C8_separate_field": {
+        "status": "PROVEN_STATIC - 0x26C8 is a DISTINCT field, NOT part of the 32-byte record",
+        "evidence": "the record spans [obj+0x26A0]..[obj+0x26BF] (8 dwords). 0x26C8 lies immediately AFTER it, past the end, and the constructor sets it to 0xFFFFFFFF independently of the record's eight zeroed dwords.",
+        "handling": "recorded separately as an adjacent unknown; NOT folded into the record struct"
+      },
+      "div30_ARITHMETIC_CONFIRMED": {
+        "status": "PROVEN_STATIC - unsigned divide-by-30 idiom",
+        "meaning": "ebx = [0x1407FBCC]+0x8C is decomposed: quotient (v/30) stored at [ebp-0x58], remainder (v%30) at [ebp-0x54]",
+        "NOT_RESOLVED": "30 does NOT match the 21 regions in region_names.scr, so it is NOT established as a region index. What indexes the 30-wide table is unknown - do not link this to the region list until that is shown."
       }
     },
     "BT_ENTS_lead": {
