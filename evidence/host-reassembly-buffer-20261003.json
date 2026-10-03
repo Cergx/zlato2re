@@ -91,10 +91,10 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "reconciling the raw-queue header interpretation (word 1, bits 4-30 = length) with the dispatcher's two-word, bit-31-flagged view - they may be different layers or the same bytes read two ways",
     "what [ebp + 4] selects in the dispatcher, and what the branch at 0x413AF1 handles",
     "the read failure paths (what each `jg` target returns)",
-    "the packet body fields after the header"
+    "the packet body fields after the header",
+    "the meaning of bits 0-3 of dword0, and what [ebp + 4] selects in the dispatcher"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
   "CORRECTION_overflow_policy": {
@@ -520,7 +520,7 @@
     "header_is_two_words": {
       "status": "PROVEN_STATIC",
       "finding": "the packet begins with TWO 32-bit words, each carrying a top-bit flag. Word 1 goes to esi, word 2 to edi, and bit 31 of each is tested separately.",
-      "implication_for_the_framing_record": "evidence/host-packet-framing-20261003.json describes the first word's extraction as `and esi, 0x7FFFFFFF` then `sar esi, 4`, giving bits 4-30 as a length. That remains a correct description of the RAW QUEUE path at 0x4143C5-0x414421. Here the dispatcher reads the same two words through the buffer's read_u32 and tests bit 31 of BOTH, and strips bit 31 from word 2 without shifting it. So the raw-queue interpretation and the dispatch interpretation of the header are not yet reconciled - see open questions."
+      "implication_for_the_framing_record": "RECONCILED. The raw-queue path and the dispatcher read the SAME bytes differently, and neither is a length parser. dword0 = [bit31 flag | sequence in bits 4-30 | bits 0-3 flags]; the byte count is recvfrom's return value, stored independently at 0x414438. The dispatcher reads dword0 and dword1 through read_u32 and tests bit 31 of each - the same two leading words - so the two views are consistent: the dispatcher consumes the header that the raw queue matched on. The earlier parser contract byte_length = (header & 0x7FFFFFFF) >> 4 is WITHDRAWN in evidence/host-packet-framing-20261003.json."
     },
     "sign_extension_detail": {
       "status": "PROVEN_STATIC",
@@ -532,6 +532,14 @@
       "the [ebp + 0x24] field's role",
       "the branch target 0x413AF1 taken when word 2's bit 31 is set",
       "the remainder of the function beyond 0x413A5B"
-    ]
+    ],
+    "reconciliation": {
+      "status": "PROVEN_STATIC",
+      "summary": "both code paths read dword0 and dword1; the raw queue treats dword0's bits 4-30 as a sequence to match, the dispatcher treats both words' bit 31 as flags",
+      "so_the_two_are_compatible": true,
+      "the_payload_length_is_not_in_the_header": "it comes from the recvfrom return value (ebp), stored at 0x414438 alongside the slot index",
+      "slot_first_byte_flag": "after queueing, each slot's byte 0 is tested for bit 3 (test al, 8), so queued packets carry their own per-slot type byte",
+      "parser_entry_offset": "a consumer starting at read cursor 0 begins at the header words; the dispatcher reads them first, then conditionally a signed u16"
+    }
   }
 }

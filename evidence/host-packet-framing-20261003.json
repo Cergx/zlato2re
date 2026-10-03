@@ -1,5 +1,5 @@
 {
-  "claim": "The UDP datagram framing is recovered. The leading u32 of every packet is a header: bit 31 is one flag, bits 4-30 are the payload length in 16-byte units, and bits 0-3 are a further 4-bit flag field. Packets are queued into at most 8 slots of 1024 bytes each, with byte lengths kept in a parallel array.",
+  "claim": "The UDP datagram framing is a STREAM SEQUENCE protocol, not a length-prefixed one. dword0 carries bit 31 as a flag and bits 4-30 as a sequence number that must equal the previously received one for the packet to be queued; the byte count comes from recvfrom's return, not from the header. Packets are held in at most 8 slots of 1024 bytes.",
   "status": "PROVEN_STATIC",
   "derived_from": [
     "runtime/disposable/base/game/GoldenLand.exe (sha256 7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff, ImageBase 0x400000)",
@@ -27,18 +27,30 @@
       "0x414421  sar esi, 4            ; >> 4, yielding bits 4-30"
     ],
     "bit_layout": {
-      "bit_31": "flag - semantics UNKNOWN",
-      "bits_4_to_30": "payload length in 16-byte units (27 bits)",
-      "bits_0_to_3": "a 4-bit flag field - semantics UNKNOWN"
+      "bit_31": "flag",
+      "bits_4_to_30": "SEQUENCE NUMBER (27 bits) - must equal the previously received value for the packet to be accepted",
+      "bits_0_to_3": "flags - semantics UNKNOWN",
+      "status": "PROVEN_STATIC as field positions; interpretation per field above"
     },
     "CORRECTION_bit_width": "An earlier revision of this file described the length as a '15-bit' field. That was wrong: `and esi, 0x7FFFFFFF` clears only bit 31 and leaves 31 bits, and `sar esi, 4` then yields a 27-bit value from bits 4-30. 0x7FFFFFFF is not a 16-bit mask.",
     "CORRECTION_length_semantics": "An earlier revision claimed the field is a 'block count' and that 'N blocks span N*16 bytes'. That inferred the direction of the shift. The code only proves the extraction (x >> 4). The likelier sender-side encoding is that the length is STORED pre-shifted as (byte_length << 4), reserving bits 0-3 and bit 31 as flags, giving byte_length = (word & 0x7FFFFFFF) >> 4. That is an inference about the sender, not something this instruction proves.",
     "parser_contract": {
-      "byte_length": "(header & 0x7FFFFFFF) >> 4",
-      "flag_a": "header & 0x80000000 (bit 31)",
-      "flag_b": "header & 0x0F (bits 0-3)",
-      "payload": "immediately after the 4-byte header, up to 1024 bytes total per datagram",
-      "confidence": "the extraction is PROVEN_STATIC; the pre-shifted sender encoding is STRONG_INFERENCE and should be confirmed against a captured packet"
+      "status": "WITHDRAWN - the value read from dword0 bits 4-30 is NOT the payload byte length",
+      "superseded_by": "evidence/host-reassembly-buffer-20261003.json §message_dispatcher",
+      "reason": "Tracing the shifted value forward shows it is used as a STREAM SEQUENCE NUMBER matched against the last-seen value, never as a byte count. The byte count comes from ebp - the recvfrom return value - stored independently at 0x414438. The 1024-byte slot stride comes from the slot index (`shl edi, 0xa`), not from the shifted value.",
+      "evidence": [
+        "0x414418 mov edx, [esp]            ; the previously-seen sequence value",
+        "0x41441B and esi, 0x7FFFFFFF       ; strip bit 31 of dword0",
+        "0x414421 sar esi, 4                ; esi = bits 4-30 = SEQUENCE NUMBER",
+        "0x414429 mov [esp], esi            ; seed the stored sequence when it was unset",
+        "0x41442F cmp esi, edx              ; new sequence vs stored sequence",
+        "0x414431 jne 0x414462              ; NOT equal -> skip the queue insert entirely",
+        "0x414433 cmp ebx, 8                ; slot count bound is 8",
+        "0x414438 mov [esp + ebx*4 + 0x424], ebp   ; length table stores EBP (recvfrom bytes), not esi",
+        "0x414448 shl edi, 0xa              ; stride = slot index * 1024",
+        "0x414459/0x41445D                   ; rep movsd/movsb copy EBP bytes"
+      ],
+      "what_is_now_proven_about_dword0": "bit 31 is a flag; bits 4-30 form a value that must MATCH the previously received value for the packet to be queued. That is sequence-continuity matching, not length parsing."
     },
     "addressing_record": {
       "status": "PROVEN_STATIC",
@@ -65,6 +77,11 @@
       ],
       "reading": "it builds a {AF_INET, address, port} record from the sockaddr. Writing the constant 2 as a dword also zeroes the 4 bytes at +4 before the copy, so no stale address can survive a short source.",
       "purpose": "a compact parsed-peer address for a received datagram"
+    },
+    "CORRECTION_receipt_sanity_check": {
+      "status": "PROVEN_STATIC",
+      "finding": "after queueing, the code walks slots reading byte 0 of each 1024-byte slot and tests bit 3 (`test al, 8`); a set bit jumps to 0x414791. That is a per-slot flag check on the stored payload, consistent with slot headers carrying their own type bits.",
+      "reading": "slots are inspected by their first byte's bit 3, so each queued packet begins with a type/flags byte"
     }
   },
   "reassembly": {
@@ -108,10 +125,10 @@
   ],
   "open": [
     "the meaning of bit 31 and of bits 0-3",
-    "whether the sender stores byte_length << 4 (so that the parser's >> 4 recovers it) - STRONG_INFERENCE, unconfirmed against a real packet",
     "the packet body format after the 4-byte header - framing is recovered, contents are not",
     "the 0x418-byte frame at 0x414F04, which is unrelated to the receive path and was not analysed",
-    "the origin of the runtime port value at [esp+0x1040] - the port is configurable and -1 selects an ephemeral port, but where it is supplied is unresolved"
+    "the origin of the runtime port value at [esp+0x1040] - the port is configurable and -1 selects an ephemeral port, but where it is supplied is unresolved",
+    "the meaning of bits 0-3 of dword0, and whether the dispatcher's word 2 corresponds to a field inside the payload"
   ],
   "not_done": "Transport framing only. The packet body semantics and the bound port were not recovered, and no file was modified."
 }
