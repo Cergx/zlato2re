@@ -175,7 +175,7 @@
     "evidence/server-module-save-writer-20261003.json": "its namespace_observation, which described the gv_/cl_ overlap as a shared namespace on the strength of prefix matches alone - now verified by literal identity across both images"
   },
   "open": [
-    "settings: fingerprint the vtable SLOTS used at the 262 load sites of 0x14088E24 - the class is unreachable from the image (0 stores), but its call sites still reveal the interface shape"
+    "settings: identify what host-object slots +0x04 (x84) and +0x08 (x171) do - interface shape is now a validated lower bound of 3 slots"
   ],
   "not_done": "String content and cross-module identity only. No default values, types, or runtime behaviour were recovered.",
   "username_versus_hero_name": {
@@ -364,6 +364,23 @@
         "0x14004B2A",
         "0x140057CC"
       ]
+    },
+    "SLOT_FINGERPRINT_VALIDATED": {
+      "status": "PROVEN_STATIC - the host object 0x14088E24 exposes at least 3 vtable slots",
+      "method": "at each of the 262 load sites, follow the DOUBLE DEREF (global -> object reg -> `mov vtreg,[objreg]`) and record every `call [vtreg+imm]`",
+      "slots": {
+        "+0x04 (slot 1)": "84 call sites, e.g. 0x140022BE",
+        "+0x08 (slot 2)": "171 call sites, e.g. 0x1400179A",
+        "+0x00 (slot 0)": "seen at 0x140057E4, the forwarder - the CONTROL"
+      },
+      "control": "POSITIVE CONTROL PASSED: the known dispatch at 0x140057E4 (`call [eax+4]`) is correctly classified as slot +4. Without this the zero would have been meaningless.",
+      "why_it_matters": "the interface of a host-supplied, image-unreachable class is now partially recovered from call sites alone - slot 2 (+0x08) is the dominant entry at 171 sites.",
+      "caveats": [
+        "LOWER BOUND: a slot never used in scanned text cannot appear",
+        "only `call [reg+imm]` counts; a `mov r,[vtreg+imm]` field read is excluded",
+        "three classifier defects were fixed first (single vs double deref; slots/sites scoped inside the section loop; control compared against the load address instead of the dispatch) - each returned a confident ZERO before the control caught it"
+      ],
+      "open": "identify what slots 1 and 2 DO - start from the dominant slot +0x08 and one of its 171 sites"
     }
   }
 }
