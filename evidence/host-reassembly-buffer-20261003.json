@@ -91,8 +91,8 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "what each type 12 field means, and what vtable +0xB4 on the object at 0x46D858 does with the record",
-    "whether the other stream leaves use the same packed/array structure or fixed-width fields",
+    "which of the two record shapes each of the 19 stream leaves uses - type 7 is fixed-width, type 12 is byte-assembled with arrays",
+    "the singleton at 0x46D858, which appears in both shapes via vtable slots +0xB4, +0xE4, +0x34 and +0x10",
     "what the five OBJECT-only leaves do (types 2, 3, 15, 16, 20)",
     "0x416C84, which reaction B delegates to"
   ],
@@ -1596,7 +1596,33 @@
           "the meaning of any field or array",
           "what the object at 0x46D858 is and what slot +0xB4 does",
           "whether the 0x2BC frame is sized for the maximum plausible array lengths"
-        ]
+        ],
+        "byte_order_of_the_arrays": {
+          "status": "PROVEN_STATIC",
+          "finding": "type 12's u16 array elements are BIG-ENDIAN",
+          "evidence": [
+            "0x41148A  call 0x412E6C                       ; FIRST byte -> eax",
+            "0x41148F  mov [esp + edi*4 + 0x14], eax        ; stored as-is, i.e. in the LOW half",
+            "0x411495  call 0x412E6C                       ; SECOND byte",
+            "0x41149A  shl eax, 8",
+            "0x41149D  or  [esp + edi*4 + 0x14], eax        ; OR'd into the HIGH half"
+          ],
+          "reading": "the first byte occupies bits 0-7 and the second bits 8-15, so first byte = most significant = BIG-ENDIAN",
+          "same_pattern_in_the_header": "[esp + 0x00] uses `shl eax, 0x18` before OR, placing the first byte at bits 24-31 - also big-endian"
+        },
+        "byte_order_scope_correction": {
+          "status": "PROVEN_STATIC",
+          "issue": "an earlier revision of this project stated 'the wire format is little-endian' as a blanket property. That is TOO WIDE. It is verified only for the emit/read HELPER family (emit_u16, emit_u32, read_u16, read_u32, all confirmed by store order). Type 12's fields are explicitly assembled from individual byte reads MSB-first, which is a DIFFERENT convention at the record level.",
+          "correct_statement": "the stream HELPERS read and write little-endian; some message records (type 12 confirmed) additionally compose multi-byte values from separate byte reads in big-endian order. Both coexist in the same protocol, at different levels - helper level little-endian, record level big-endian where the leaf assembles fields itself.",
+          "why_it_matters": "a blanket 'little-endian' rule would make a reimplementation mis-parse type 12 at its first three fields; the rule must be scoped per-field, not per-protocol",
+          "evidence_that_both_coexist": "leaf 0x4103C8 (type 7) calls read_u32 twice and read_i16 once with NO byte assembly - it takes the helpers' little-endian results directly and stores them at [esi + 0x2358], [esi + 0x2354], [esi + 0x2360]. So type 7 is little-endian-per-helper while type 12 is big-endian-per-byte."
+        },
+        "record_shape_summary": {
+          "status": "PROVEN_STATIC",
+          "structure": "3 scalar header values (two packed MSB-first, one plain u32) plus 3 length-prefixed arrays: a 16-bit array at [esp + 0x14 + i*4] counted by [esp + 0x08], a byte array at [esp + 0xB5] counted by [esp + 0xB4], and a byte array at [esp + 0x1B8] counted by a u8 read at 0x4114F6",
+          "then": "the whole record is passed by pointer to vtable slot +0xB4 on the singleton at 0x46D858",
+          "not_a_flat_struct": "explicitly recorded because the raw call count (15 reads) initially suggested one, and it is not"
+        }
       },
       "CORRECTION_of_a_prior_reading": "the previous revision called leaf 0x40E950 (type 32) 'UI-shaped' from a 0x437659 call with UI constants. That was a decode-window artifact: with a wider window it also calls 0x412F40 (the sequence reader), so it is STREAM. The 0x437659 call may still be present later in the body, but the leaf is not a UI handler.",
       "object_only_leaves": {
@@ -1645,6 +1671,35 @@
         },
         "method_correction": "classification must exclude the read family 0x412E48-0x412F40 from the leaf set, otherwise a helper that happens to be the call target is mistaken for the handler."
       }
+    },
+    "leaf_shape_probe_type7": {
+      "status": "PROVEN_STATIC",
+      "type": 7,
+      "leaf": "0x4103C8",
+      "prologue": "push esi / push ebx / mov esi, ecx - no SEH frame",
+      "decoded": [
+        "0x4103CC  mov [esi + 0x63D0], 0            ; clear a field",
+        "0x4103D8  mov [esi + 0x2364], 0            ; clear",
+        "0x4103DE  mov [esi + 0x2368], 0            ; clear",
+        "0x4103E4  lea ebx, [esi + 0x11C]            ; the shared stream buffer",
+        "0x4103EC  call 0x412EF8 -> [esi + 0x2358]   ; u32, stored directly",
+        "0x4103F9  call 0x412EF8 -> [esi + 0x2354]   ; u32, stored directly",
+        "0x410406  call 0x412E90 -> [esi + 0x2360]   ; signed i16, stored directly",
+        "0x41040B  mov ecx, [0x46D858]",
+        "0x410419  call [eax + 0xE4]                  ; vtable +0xE4 on the singleton",
+        "0x41042D  call [eax + 0x34] with push [esi + 0x2360]",
+        "0x410432  call 0x412F40                      ; the sequence reader",
+        "0x410437-0x41043B  byte test of the returned string",
+        "0x410466  call [eax + 0x30] on the object at 0x46C368 with push 0x127",
+        "0x410472  call [eax + 0x10] on the singleton"
+      ],
+      "reading": "type 7 is the OTHER leaf shape: three fixed-width helper reads stored straight into object fields at +0x2354, +0x2358 and +0x2360 (little-endian, no byte assembly), then three vtable calls on the singleton at 0x46D858, then a sequence read whose result is tested as a NUL-terminated string.",
+      "significance": "this is the key comparison with type 12: the protocol has BOTH record shapes. Type 7 = fixed-width fields via the little-endian helpers. Type 12 = byte-assembled big-endian values plus length-prefixed arrays. A reimplementation must determine per message which shape applies - there is no single convention.",
+      "not_proven": [
+        "the meaning of the three fields or of the string",
+        "what vtable slots +0xE4, +0x34 and +0x10 on 0x46D858 do",
+        "what the 0x127 argument to the +0x30 call means"
+      ]
     }
   }
 }
