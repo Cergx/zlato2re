@@ -149,7 +149,7 @@
     }
   },
   "open": [
-    "the owner classes behind the vtables at [edx+0x50], [eax+0x28] and the object at 0x14088E30",
+    "concrete class names behind vtable slots: the world factory at 0x140891BC (+0xCC), the object at 0x14088E30 (+8, +0x54), and [eax+0x28] slot +4 used for BT_HSTRY",
     "the exact function bound of the read-path counterpart near 0x14032300",
     "the meaning of the constants 0x177 and 0x1F4 pushed to [edx+0x50]",
     "the body layout of each chunk, now that a writer function exists for each",
@@ -406,5 +406,34 @@
     "control_that_caught_it": "GetServerAPI, whose export address is known, also returned zero references and resolved into .rdata rather than .text; a known-used symbol scanning zero is the signature of a broken scan, not of absent references",
     "correction_applied": "rescan with section-mapped VAs returned 1-2 references per tag, all inside .text",
     "control_note": "The control named in that block (GetServerAPI) is INCONCLUSIVE - an exported function is not normally referenced from within its own DLL, so zero references proves nothing. It was replaced by a known-used internal string ('Saves' at 0x1408FF5C, which resolves to one reference). The mapping regression it describes was real and the rescans are valid; only the control was unsound."
+  },
+  "owner_classes": {
+    "status": "PROVEN_STATIC for the access patterns; class names remain UNKNOWN",
+    "world_interface": {
+      "receiver": "the object whose [edx+0x50] call serialises BT_SCRN",
+      "acquisition": "0x14031C37 `mov eax, dword ptr [0x140891BC]` then 0x14031C3C `call dword ptr [eax+0xCC]`, result stored at [ebp-0x18] and reloaded at 0x14031C62 as edx",
+      "reading": "0x140891BC is a global singleton pointer; vtable slot +0xCC is a factory-style accessor that RETURNS a world interface object, which is then stored and used for the BT_SCRN write",
+      "significance": "the BT_SCRN payload is produced by a world/screen interface fetched through a singleton factory - it is not a member of the save function's own 'this'",
+      "not_proven": "the concrete class name; slot +0xCC's exact signature beyond returning a pointer"
+    },
+    "bitmap_iterator": {
+      "address": "0x14027F7C",
+      "called_from": [
+        "0x14031BCD (early in the writer)",
+        "0x14031DCD (in the BT_HERO branch)"
+      ],
+      "behaviour": "reads a count at [ecx+0x1CFC]; if <= 0 returns early, else walks entries starting at [ecx+0x1CF8]",
+      "bitmap_evidence": "per entry it computes byte index = index>>3 and bit index = index&7, forms the mask 1 << (index&7), reads a byte from the buffer, and ANDs it with the mask",
+      "reading": "a bitfield/flags iterator over a byte bitmap at this+0x1CF8 with this+0x1CFC as the bit count",
+      "significance": "the BT_HERO branch serialises the character's flag set through this iterator, so per-character boolean state is stored as a bitmap rather than as individual values",
+      "not_proven": "how many bits or which flag each bit denotes"
+    },
+    "bt_info_singleton": {
+      "global": "0x14088E30",
+      "access_pattern": "loaded twice inside the BT_INFO branch - 0x14031CD7 for a slot +8 call with argument 0, and 0x14031CF0 for a slot +0x54 call - each result then appended to the builder via 0x1400116C",
+      "reading": "a singleton object supplying two pieces of BT_INFO data, one parameterised by 0",
+      "scope_note": "other globals touched by the writer (0x1407FCC8, 0x14088E14, 0x14088E04, 0x1407F9A0, 0x14089FC0) are still unnamed"
+    },
+    "why_this_matters": "these three access patterns are the entry points to the actual data model: a factory-sourced world interface, a per-character flag bitmap, and an info singleton. Structuring a reimplementation around them is more useful than any single chunk body, because each chunk's content is owned by one of these three."
   }
 }
