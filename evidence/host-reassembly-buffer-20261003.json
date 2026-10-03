@@ -91,7 +91,7 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "what 0x40A320 constructs - it publishes the object that receives the departed player's name",
+    "which 0x47FB98 virtual receives the deposited name, and the class's role",
     "the .cs field semantics - the offset branch is CLOSED; needs the Server.dll parser",
     "hero record regions B, C, D identity"
   ],
@@ -3196,6 +3196,41 @@
           "the_store_instructions_and_their_immediate_surroundings_ARE_valid": "re-decoding forward from each store, byte-anchored, and cross-checking the raw bytes directly confirms the recorded content. At 0x42CB59 the raw bytes are `8b 45 ec | a3 00 48 45 00` = mov eax,[ebp-0x14] ; mov [0x454800], eax, preceded by `8b c8 e8 ca d7 fd ff` = mov ecx,eax ; call 0x40A320. At 0x42D989 the raw bytes are `6a 01 | 8b 01 | ff 50 14 | c7 05 00 48 45 00 00 00 00 00` = push 1 ; mov eax,[ecx] ; call [eax+0x14] ; mov dword [0x454800], 0.",
           "conclusion": "no finding on this node needs retraction - the byte-level descriptions were verified independently. Only the attempted backward function-boundary decode was garbage, and it should be discarded rather than repaired.",
           "method_note": "this is the linear/decode-desync class of fault recurring for a third time. The reliable pattern, used successfully elsewhere: anchor on a known instruction and decode FORWARD from it, or read the raw bytes."
+        },
+        "CONSTRUCTOR_DECODED_0x40A320": {
+          "status": "PROVEN_STATIC - the class identifier is recovered",
+          "kind": "an IN-PLACE constructor (not operator new): `this` arrives in ecx and is returned in eax",
+          "decoded": [
+            "0x40A320  push ebx",
+            "0x40A321  mov ebx, ecx                      ; this",
+            "0x40A323  lea ecx, [ebx + 0x808]            ; construct a MEMBER at +0x808",
+            "0x40A329  mov dword ptr [ebx], 0x47FB98     ; INSTALL VTABLE 0x47FB98",
+            "0x40A32F  push 8 / call 0x40369C            ; the +0x808 member takes an 8",
+            "0x40A331  mov dword ptr [ebx + 4], 0",
+            "0x40A33F  mov dword ptr [ebx + 0xA24], 0",
+            "0x40A345  mov dword ptr [ebx + 0xA28], 0",
+            "0x40A34B  mov eax, ebx / pop ebx / ret"
+          ],
+          "object_size": "at least 0xA2C bytes (0xA28 is written as a field)",
+          "vtable_0x47FB98": {
+            "entries": 6,
+            "slots": {
+              "+0x00": "0x409F1C",
+              "+0x04": "0x409F84",
+              "+0x08": "0x409FE8",
+              "+0x0C": "0x40A2C0",
+              "+0x10": "0x40A224",
+              "+0x14": "0x40A4F8"
+            },
+            "string_immediately_after": "the dwords at +0x18 onward are NOT virtuals - they are an ASCII literal: '%s has zero %d - error: %s, %s disabled'. So the vtable is exactly 6 entries and this class's file carries a validation/assert message.",
+            "slot_0x0C_detail": "0x40A2C0 has a 0x104 frame and pushes the literal 0x47F154"
+          },
+          "reading": "this is the class whose instance is published to 0x454800 - the object that receives the departed player's name. It is an in-place-constructed aggregate with a sub-object at +0x808, a six-method interface, and an assertion string about a 'zero %d' value and something being 'disabled'. The concrete ROLE is still not named - RTTI is absent from this binary - but the class is now structurally identified rather than merely a pointer.",
+          "not_proven": [
+            "the class's role - it could be the client, the player record, or a named-entity holder",
+            "what the +0x808 sub-object is",
+            "which of the six virtuals receives the name"
+          ]
         }
       }
     }
