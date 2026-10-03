@@ -91,9 +91,8 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "what [this + 0x2134] (states 3/4) gates in type 2, and what vtable +0xE8 on 0x46D858 does for type 3",
-    "what 0x413018's bit-7 flag selects for types 15 and 16, and their exact field counts",
-    "the singleton at 0x46D858, now referenced from vtable slots +0xB4, +0xD8, +0xE4, +0xE8, +0x34, +0x10 and +0x30",
+    "what the singleton 0x46D858's 11 vtable slots do - used by 10 of 24 message types",
+    "what 0x413018's bit-7 flag selects, and whether the other wrappers combine fields the same way",
     "0x416C84, which reaction B delegates to"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
@@ -2139,7 +2138,7 @@
           "0x40FD90",
           "0x41102C"
         ],
-        "status": "PROVEN_STATIC - the zero-read set is exactly two, confirmed by a full re-audit",
+        "status": "PROVEN_STATIC - the zero-read set is exactly types 2 and 3, now CONFIRMED by reader-closure rather than by direct-call counting. The earlier three-element set {2, 3, 16} was wrong: type 16 reads through the 0x413018 wrapper.",
         "type_2": {
           "leaf": "0x40FD90",
           "insns": 16,
@@ -2176,7 +2175,7 @@
             "why the call is duplicated when the flag is clear"
           ]
         },
-        "reimplementation_consequence": "exactly two message types are payload-free: types 2 and 3, both driven by local state rather than the wire"
+        "reimplementation_consequence": "exactly two message types are payload-free (2 and 3), both driven by local state rather than the wire"
       },
       "read_helper_wrappers": {
         "status": "PROVEN_STATIC - a hidden read path, plus a correction about what counts as a wrapper",
@@ -2227,6 +2226,110 @@
           }
         },
         "consequence": "classification by DIRECT calls to the reader family alone undercounts: one real wrapper exists and both of its users were undercounted. But most callees in that address range are struct copies, so the correct procedure is to classify each callee by its body."
+      },
+      "reader_closure": {
+        "status": "PROVEN_STATIC - computed by ANCESTOR closure, which is the correct direction",
+        "method_correction": "two earlier attempts were wrong and both silently reverted verified findings. (1) Classifying leaves by DIRECT calls to the reader family missed reads behind wrappers - it wrongly called type 16 zero-read. (2) The first closure attempt walked OUTWARD from the seeds, i.e. asking what a reader calls; wrappers CALL the primitives, so they are the seeds' ANCESTORS and an outward walk finds none. (3) Discovering the primitives by scanning candidates with the prev_insn_end_ok filter silently dropped 0x412E6C/48/C4/F8 and 0x413018. The seeds are now NAMED EXPLICITLY and candidates are collected from real call targets with no heuristic filter.",
+        "seeds": {
+          "0x412E6C": "read_u8",
+          "0x412E48": "read_i8",
+          "0x412E90": "read_i16",
+          "0x412EC4": "read_u16",
+          "0x412EF8": "read_u32",
+          "0x412F40": "read_sequence"
+        },
+        "closure": {
+          "0x412F84": "read_u8",
+          "0x412FD0": "read_u8",
+          "0x413018": "read_u8",
+          "0x413A04": "read_i16",
+          "0x4176F8": "read_u8",
+          "0x417800": "read_u8",
+          "0x41993C": "read_u8"
+        },
+        "leaf_uses_a_wrapper": {
+          "type 8": {
+            "leaf": "0x40EFE0",
+            "wrapper": "0x410B2C -> read_u8"
+          },
+          "type 15": {
+            "leaf": "0x41069C",
+            "wrapper": "0x413018 -> read_u8"
+          },
+          "type 16": {
+            "leaf": "0x4107F4",
+            "wrapper": "0x413018 -> read_u8"
+          },
+          "type 20": {
+            "leaf": "0x411554",
+            "wrapper": "0x412FD0 -> read_u8"
+          }
+        },
+        "confirmed_zero_read": {
+          "types": [
+            2,
+            3
+          ],
+          "how": "types 2 and 3 call no seed and no wrapper in the closure, so the earlier {2,3,16} set is definitively superseded",
+          "type 16_status": "NOT zero-read: it reads only through 0x413018 (bit-7 optional-field wrapper), which is why the direct-call method called it payload-free"
+        },
+        "not_proven": [
+          "whether 0x410B2C, 0x412F84, 0x412FD0, 0x4176F8, 0x417800, 0x41993C combine fields the same way 0x413018 does, or merely forward",
+          "whether any leaf reads through a wrapper deeper than depth 4"
+        ]
+      },
+      "singleton_0x46D858_scope": {
+        "status": "PROVEN_STATIC - a previous claim overstated this",
+        "CORRECTION": "an earlier revision described 0x46D858 as 'the common sink for EVERY decoded message type' on the strength of seven observed vtable slots. That is wrong: counting the leaves that actually reference the global gives 10 of 24, not 24.",
+        "referencing_leaves": {
+          "count": 10,
+          "types": [
+            3,
+            7,
+            8,
+            10,
+            11,
+            12,
+            20,
+            25,
+            26,
+            27
+          ],
+          "vtable_slots_observed": [
+            "+0x28",
+            "+0x34",
+            "+0x5C",
+            "+0x60",
+            "+0x78",
+            "+0x90",
+            "+0xA8",
+            "+0xB0",
+            "+0xB4",
+            "+0xE4",
+            "+0xE8"
+          ]
+        },
+        "not_referencing": {
+          "count": 14,
+          "types": [
+            2,
+            5,
+            15,
+            16,
+            17,
+            18,
+            19,
+            21,
+            22,
+            23,
+            24,
+            30,
+            31,
+            32
+          ],
+          "reading": "these write straight into object fields (e.g. [esi + 0x2354]/[esi + 0x2358]/[esi + 0x2360] in type 7) instead of calling the singleton"
+        },
+        "correct_statement": "0x46D858 is a SHARED DISPATCH OBJECT used by 10 of 24 message types through 11 distinct vtable slots. It is not a universal sink, and the remaining 14 types mutate the peer object directly. Slot count alone does not imply coverage - the leaf count must be measured."
       }
     }
   }
