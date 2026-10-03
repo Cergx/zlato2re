@@ -71,6 +71,8 @@ def main():
     ap.add_argument('archive')
     ap.add_argument('-o', '--out', required=True)
     ap.add_argument('--manifest')
+    ap.add_argument('--no-extract', action='store_true',
+                    help='write the manifest only; do not write payload files')
     ap.add_argument('--check', action='store_true',
                     help='verify payloads against the manifest sha256 instead of writing')
     a = ap.parse_args()
@@ -85,11 +87,9 @@ def main():
         doc = json.loads(pathlib.Path(a.manifest).read_text(encoding='utf-8'))
         rows_prev = doc.get('entries')
         if rows_prev is None:
-            # pak-content-manifest schema nests entries under per-archive keys
-            ars = doc.get('archives', {})
-            rows_prev = ars[pathlib.Path(a.archive).name]['entries'] if pathlib.Path(a.archive).name in ars else None
-        if rows_prev is None:
-            ap.error(f'manifest {a.manifest} has no entry list for {pathlib.Path(a.archive).name}')
+            ap.error(
+                f'manifest {a.manifest} is not in extract_pak schema (no top-level "entries"). '
+                f'Regenerate it:  python tools/extract_pak.py {a.archive} -o OUT --manifest {a.manifest}')
         prev = {e['name']: e for e in rows_prev}
 
     rows, text, binary, mismatched = [], 0, 0, []
@@ -98,15 +98,20 @@ def main():
         digest = hashlib.sha256(blob).hexdigest()
         if a.check:
             ref = prev.get(name)
+            if ref is None:
+                # the exact case --check exists to report; must not raise first
+                mismatched.append(name)
+                continue
             got = ref.get('sha256') or ref.get('sha256_prefix')
-            if ref is None or not got or not (digest == got or digest.startswith(got)):
+            if not got or not (digest == got or digest.startswith(got)):
                 mismatched.append(name)
             continue
         if is_text(blob):
             text += 1
-            dest = out / name.replace('\\', '/').split('/', 1)[-1]
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_bytes(blob)
+            if not a.no_extract:
+                dest = out / name.replace('\\', '/').split('/', 1)[-1]
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(blob)
         else:
             binary += 1
         rows.append({
