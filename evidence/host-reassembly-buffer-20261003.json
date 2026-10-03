@@ -91,8 +91,8 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "what the 19 vtable slots do - targets are runtime-only because the singleton is a BSS pointer with no static initializer",
-    "0x416C84, which reaction B delegates to"
+    "the divisor in 0x416C84's magic-division sequence (magic 0x9FCB9135, sar 0xE)",
+    "what the other reaction functions do - 0x416C84 is now identified as a '%s left the game' notifier"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
   "CORRECTION_overflow_policy": {
@@ -2830,6 +2830,52 @@
           "status": "in the reader closure but not exercised by any of the 24 message leaves"
         }
       }
+    },
+    "reaction_b_0x416C84_DECODED": {
+      "status": "PROVEN_STATIC - the long-open reaction B path",
+      "verdict": "0x416C84 is NOT a stream parser. It makes ZERO primitive reader calls and ZERO reader-wrapper calls.",
+      "signature": {
+        "prologue": "push ebp / mov ebp, esp / push -1 / push 0x441628 / mov eax, fs:[0] / push eax / mov fs:[0], esp - a full SEH frame",
+        "frame": "sub esp, 0x240",
+        "instructions": 107,
+        "terminates_at_ret": true
+      },
+      "decoded": [
+        "0x416CB1  mov ebx, [ebp + 8]           ; the single argument",
+        "0x416CB4  mov eax, [ebx + 0x100]",
+        "0x416CBA  cmp eax, 3 / je 0x416E3B      ; GATE: only proceeds when the field equals 3",
+        "0x416CC8  lea esi, [eax + 0x714C]       ; esi = this + 0x714C",
+        "0x416CD0  call 0x4133E0 with push 5",
+        "0x416CD8  sub ebx, [edi + 0x2130]",
+        "0x416CDE-0x416CF1  constant division: mov eax, 0x9FCB9135 / imul ebx / add edx, ebx / sar edx, 0xE / sar ebx, 0x1F / sub edx, ebx / neg edx",
+        "0x416CF4  call 0x4133E0 with push <the computed value>",
+        "0x416D00  call 0x419338 with push 0x81",
+        "0x416D07  mov eax, [eax + 0x91AC] / test eax, eax / je 0x416E2D",
+        "0x416D1B  push 0x482234 / call 0x40397C  ; the FORMAT STRING"
+      ],
+      "format_string": {
+        "address": "0x482234",
+        "bytes": "25 73 20 ef ee ea e8 ed f3 eb 20 e8 e3 f0 f3 2e",
+        "decoded_cp1251": "'%s покинул игру.'",
+        "translation": "'%s LEFT THE GAME.' - a player-disconnect notification",
+        "significance": "the decisive identification: reaction B formats a leave-message with a player name substituted via %s"
+      },
+      "other_calls": {
+        "0x4133E0": "called twice - once with push 5, once with the computed quotient. An emitter/append helper, NOT a stream reader",
+        "0x419338": "called with push 0x81 (129)",
+        "0x40397C": "sprintf-like helper receiving the format string",
+        "0x4193FC": "further internal call",
+        "0x436310": "further internal call",
+        "0x417B08": "further internal call"
+      },
+      "reading": "reaction B is a PLAYER-DISCONNECT NOTIFIER: gated on a state field ([arg + 0x100] == 3), it builds two pieces via 0x4133E0, performs a constant division to derive a value, then formats the Cyrillic string '%s покинул игру.' with a player's name. It reads nothing from the network buffer, so it is message HANDLING, not message PARSING.",
+      "resolves_the_standing_question": "the open item 'decode 0x416C84, reaction B's delegated work' is answered: it is not a parser at all. The division constant is UNRESOLVED - the magic 0x9FCB9135 with sar 0xE did not match any divisor I could verify, so it is recorded as unresolved rather than guessed.",
+      "not_proven": [
+        "the divisor of the magic-division sequence",
+        "what object the [arg + 0x100] == 3 gate means",
+        "the exact player-name source substituted into %s",
+        "whether this path is reachable in normal single-player sessions"
+      ]
     }
   }
 }
