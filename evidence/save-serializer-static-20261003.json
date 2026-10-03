@@ -400,7 +400,7 @@
         "0x1208853a  call 0x12001000"
       ],
       "second_call_target_correction": "0x1208833A calls 0x120E67BC, not 0x120E6C1C as an earlier manual pass recorded; the capstone listing is authoritative",
-      "cmp_0x11_observation": "at 0x12088348 the code compares a local at [ebp-0x290] against 0x11 (17) - the same constant as the u32 at header offset 0x14. This is a candidate link between that header field and the slot-path function, and is worth following; it is a correlation, not a proven link."
+      "cmp_0x11_observation": "AT 0x12088348: cmp eax, 0x11 / je 0x12088366. The taken branch (0x12088366) formats '%02d:%02d %02d.%02d.%d' via call 0x1201A250 into a buffer at [ebp-0x18]+0x118, then walks a buffer at [ebp-0x27c] byte-by-byte. The fall-through path at 0x1208834D loads locals and returns (ret 8) with an SEH frame at fs:[0]. IMPORTANT: this does NOT prove header offset 0x14 (value 17) is the discriminator - rendering slot0's own SYSTEMTIME through the format gives '14:23 2026.09.9' while the actual label field holds 'Quick save'. See evidence/server-module-save-writer-20261003.json §corrected_this_iteration. 0x14 remains UNKNOWN."
     },
     "contested_claim_resolution": {
       "status": "PROVEN_STATIC",
@@ -411,5 +411,6 @@
       "verification_method": "three independent checks agree: raw byte read, manual decode anchored on the known-good 6a 01 / 6a 68 / 53 pairs, and capstone"
     },
     "tooling_note": "capstone is available in this environment and should be used for all further disassembly in this project; hand-decoding has now produced one wrong call target across two attempts."
-  }
+  },
+  "open": []
 }

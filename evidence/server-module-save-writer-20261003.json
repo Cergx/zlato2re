@@ -1,0 +1,70 @@
+{
+  "claim": "The second save serializer is Server.dll, not GoldenLand.exe or any other module. Server.dll contains all eight BT_* chunk tags contiguously in one .data1 block, whereas Client.dll holds only BT_SCRN and BT_INFO. Server.dll exports exactly one symbol, GetServerAPI, structurally mirroring Client.dll's GetClientAPI.",
+  "status": "PROVEN_STATIC",
+  "derived_from": [
+    "runtime/disposable/base/game/Server.dll (sha256 418e25606374..., size 589824 = 0x90000, ImageBase 0x14000000)",
+    "runtime/disposable/base/game/Client.dll (sha256 fbf213b4b820..., size 1331200, ImageBase 0x12000000)",
+    "evidence/save-container-format-20261003.json (the five-tag absence lead)",
+    "evidence/save-serializer-static-20261003.json"
+  ],
+  "module_survey": {
+    "status": "PROVEN_STATIC",
+    "method": "every file in runtime/disposable/base/game read in full and scanned for all eight BT_ tags as ASCII",
+    "results": [
+      {"file": "Client.dll", "size": 1331200, "sha256_prefix": "fbf213b4b820", "tags_found": ["BT_SCRN", "BT_INFO"]},
+      {"file": "Server.dll", "size": 589824, "sha256_prefix": "418e25606374", "tags_found": ["BT_SCRN", "BT_INFO", "BT_VARS", "BT_TRIBE", "BT_DIARY", "BT_HSTRY", "BT_HERO", "BT_PNAME"], "tag_count": 8},
+      {"file": "GoldenLand.exe", "size": 372736, "sha256_prefix": "7854019e6c0a", "tags_found": []},
+      {"file": "dare.dll", "size": 208896, "sha256_prefix": "5060b2a67161", "tags_found": []},
+      {"file": "version.dll", "size": 783360, "sha256_prefix": "81a67d01f7ba", "tags_found": []},
+      {"file": "protect.dll", "size": 0, "sha256_prefix": "e3b0c44298fc", "tags_found": [], "note": "zero-length placeholder"},
+      {"file": "dxwnd.log", "size": 122221985, "tags_found": [], "note": "a log, not a module"}
+    ],
+    "conclusion": "Server.dll is the ONLY module containing the five tags missing from Client.dll, so the save writer for BT_VARS, BT_TRIBE, BT_DIARY, BT_HSTRY, BT_HERO and BT_PNAME lives in Server.dll",
+    "scope": "this is a claim about the installed file set only. A tag could in principle be constructed at runtime, but no other module contains any BT_ literal at all"
+  },
+  "server_tag_table": {
+    "status": "PROVEN_STATIC - every VA measured",
+    "region": "contiguous in .data1, file offsets 0x83F64 - 0x8400C",
+    "entries": [
+      {"tag": "BT_SCRN ", "file_offset": "0x83F64", "va": "0x1408FF64"},
+      {"tag": "BT_INFO ", "file_offset": "0x83F70", "va": "0x1408FF70"},
+      {"tag": "BT_VARS ", "file_offset": "0x83F7C", "va": "0x1408FF7C"},
+      {"tag": "BT_TRIBE", "file_offset": "0x83F88", "va": "0x1408FF88"},
+      {"tag": "BT_DIARY", "file_offset": "0x83F94", "va": "0x1408FF94"},
+      {"tag": "BT_HSTRY", "file_offset": "0x83FA0", "va": "0x1408FFA0"},
+      {"tag": "BT_HERO ", "file_offset": "0x83FAC", "va": "0x1408FFAC"},
+      {"tag": "BT_PNAME", "file_offset": "0x84004", "va": "0x14090004"}
+    ],
+    "pattern": "each tag occupies exactly 12 bytes, so the eight tags form a fixed-size table at 0x1408FF64 stepping by 0xC. This is a tag->handler table, not eight independent literals."
+  },
+  "server_exports": {
+    "status": "PROVEN_STATIC",
+    "export_count": 1,
+    "export": "GetServerAPI (ordinal 1)",
+    "significance": "Server.dll mirrors Client.dll's architecture exactly: both expose a single Get*API entry point and receive a host object. This strongly supports a host/engine layer above them, and is consistent with the GetClientAPI boundary already established."
+  },
+  "client_server_relationship": {
+    "status": "PROVEN_STATIC (both entry points exist) / HYPOTHESIS (how they interact)",
+    "client": "GetClientAPI at 0x120CA88C, sole export, stores the host object in 0x121112F0 and fills a 0x58-byte callback struct",
+    "server": "GetServerAPI, sole export, address not yet resolved",
+    "hypothesis": "Client.dll and Server.dll are peer plug-in modules loaded by a common host, each registering callbacks and each owning part of the save format",
+    "not_proven": "that they call each other, nor which one is loaded first"
+  },
+  "resolves": {
+    "evidence/save-container-format-20261003.json": "its implication that the five missing tags are produced by another module - that module is Server.dll",
+    "evidence/save-serializer-static-20261003.json": "its tag_absence_still_open lead"
+  },
+  "corrected_this_iteration": {
+    "claim_withdrawn": "that the u32 at header offset 0x14 (value 17) is the discriminator for the label-formatting branch",
+    "why": "capstone confirms 0x12088348 is `cmp eax, 0x11` / `je 0x12088366`, and the taken branch formats '%02d:%02d %02d.%02d.%d' into a buffer at [ebp-0x18]+0x118. But rendering slot0's own SYSTEMTIME through that format yields '14:23 2026.09.9' while the actual label field holds 'Quick save', so the branch does NOT explain the label field's contents.",
+    "status_of_the_0x11_field": "UNKNOWN. The comparison exists and its equal-branch is the timestamp-formatting path, but the observed on-disk label does not match that rendering. 0x14 may be a save type or version code that merely gates whether a timestamp is rendered at all; unproven.",
+    "lesson": "two equal constants in a file field and an instruction are not a link. The branch body had to be decoded, and only then did the correlation fail."
+  },
+  "open": [
+    "code references to the Server.dll tag table - which functions read and write each chunk",
+    "the GetServerAPI address and its host-object storage, to pair with GetClientAPI",
+    "the meaning of header offset 0x14, and of the varying byte at 0x13",
+    "the BT_PNAME body layout now that its writer is identified"
+  ],
+  "not_done": "Tag table and export table only. No Server.dll disassembly was performed and no file was modified."
+}
