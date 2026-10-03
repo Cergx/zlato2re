@@ -1,0 +1,227 @@
+{
+  "claim": "Networking lives in the HOST, not in either plugin DLL. GoldenLand.exe imports WS2_32.dll by ordinal and the resolved set is a UDP peer socket stack: socket, bind, sendto, recvfrom, gethostbyname, inet_addr, WSAStartup, plus setsockopt/ioctlsocket and the error/byte-order helpers. There is no connect, accept, listen, send or recv. This corrects the earlier framing that the game has no networking.",
+  "status": "PROVEN_STATIC",
+  "derived_from": [
+    "runtime/disposable/base/game/GoldenLand.exe (sha256 7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff, size 372736)",
+    "runtime/disposable/base/game/Server.dll (import table: no networking)",
+    "runtime/disposable/base/game/Client.dll (import table: no networking)",
+    "evidence/server-module-save-writer-20261003.json (the 'simulation module, not a network peer' finding)",
+    "evidence/shared-settings-registry-20261003.json (gv_is_multiplayer, gv_tcpip_ok, cl_traffic)"
+  ],
+  "method": "full import-directory walk of GoldenLand.exe. WS2_32 functions are imported BY ORDINAL, so the names were mapped through the documented Winsock ordinal table; all 14 observed ordinals resolved, none left unknown.",
+  "goldenland_exe_imports": {
+    "status": "PROVEN_STATIC",
+    "totals": {
+      "dlls": 5,
+      "functions": 119
+    },
+    "by_module": [
+      {
+        "dll": "KERNEL32.dll",
+        "count": 85,
+        "notable": [
+          "LoadLibraryA",
+          "GetProcAddress",
+          "FreeLibrary",
+          "ReadFile",
+          "WriteFile",
+          "GetLocalTime",
+          "GetSystemTimeAsFileTime",
+          "QueryPerformanceCounter",
+          "GetDriveTypeA",
+          "RegQueryValueExA-adjacent file/registry helpers"
+        ]
+      },
+      {
+        "dll": "USER32.dll",
+        "count": 14,
+        "notable": [
+          "GetAsyncKeyState",
+          "GetCursorPos",
+          "ScreenToClient",
+          "DialogBoxParamA",
+          "wsprintfA"
+        ]
+      },
+      {
+        "dll": "WS2_32.dll",
+        "count": 14,
+        "notable": "see ws2_32_ordinals"
+      },
+      {
+        "dll": "ADVAPI32.dll",
+        "count": 5,
+        "functions": [
+          "RegQueryValueExA",
+          "RegCreateKeyExA",
+          "RegCloseKey",
+          "RegOpenKeyExA",
+          "GetUserNameA"
+        ]
+      },
+      {
+        "dll": "DINPUT.dll",
+        "count": 1,
+        "functions": [
+          "DirectInputCreateEx"
+        ]
+      }
+    ]
+  },
+  "ws2_32_ordinals": {
+    "status": "PROVEN_STATIC",
+    "resolved": [
+      {
+        "ordinal": 111,
+        "name": "WSAGetLastError",
+        "rva_in_ws2_32": "0x27E90"
+      },
+      {
+        "ordinal": 115,
+        "name": "WSAStartup",
+        "rva_in_ws2_32": "0x23850"
+      },
+      {
+        "ordinal": 116,
+        "name": "WSACleanup",
+        "rva_in_ws2_32": "0x257F0"
+      },
+      {
+        "ordinal": 23,
+        "name": "socket",
+        "rva_in_ws2_32": "0x7C10"
+      },
+      {
+        "ordinal": 2,
+        "name": "bind",
+        "rva_in_ws2_32": "0x129E0"
+      },
+      {
+        "ordinal": 20,
+        "name": "sendto",
+        "rva_in_ws2_32": "0x108E0"
+      },
+      {
+        "ordinal": 17,
+        "name": "recvfrom",
+        "rva_in_ws2_32": "0x10030"
+      },
+      {
+        "ordinal": 21,
+        "name": "setsockopt",
+        "rva_in_ws2_32": "0x13140"
+      },
+      {
+        "ordinal": 10,
+        "name": "ioctlsocket",
+        "rva_in_ws2_32": "0xE930"
+      },
+      {
+        "ordinal": 3,
+        "name": "closesocket",
+        "rva_in_ws2_32": "0x10EB0"
+      },
+      {
+        "ordinal": 52,
+        "name": "gethostbyname",
+        "rva_in_ws2_32": "0x21CD0"
+      },
+      {
+        "ordinal": 11,
+        "name": "inet_addr",
+        "rva_in_ws2_32": "0x263D0"
+      },
+      {
+        "ordinal": 9,
+        "name": "htons",
+        "rva_in_ws2_32": "0x25750"
+      },
+      {
+        "ordinal": 15,
+        "name": "ntohs",
+        "rva_in_ws2_32": "0x25750"
+      }
+    ],
+    "unmapped_ordinals": 0,
+    "tcp_functions_absent": [
+      "connect",
+      "accept",
+      "listen",
+      "send",
+      "recv"
+    ],
+    "udp_functions_present": [
+      "sendto",
+      "recvfrom"
+    ],
+    "name_resolution_present": [
+      "gethostbyname",
+      "inet_addr"
+    ],
+    "reading": "a bound UDP socket with host-name resolution. connect, accept, listen, send and recv are all absent, so this is not a TCP client or server role; datagrams are exchanged between bound endpoints. WSAStartup/WSACleanup/WSAGetLastError are the lifecycle and error trio, htons/ntohs are byte-order helpers.",
+    "interpretation_status": "PROVEN_STATIC that these are the imports and that connect/accept/listen are absent. The game's use of them - peer discovery, session join, lobby, or unused legacy code - is UNKNOWN.",
+    "caveat": "imports prove capability, not use. A linked UDP path may be dead code in the shipped build, which is consistent with the game presenting as single-player.",
+    "resolution_method": {
+      "status": "PROVEN_STATIC",
+      "method": "ordinals resolved by parsing the REAL export table of C:\\Windows\\System32\\ws2_32.dll (machine 0x8664, PE32+ magic 0x20B, ImageBase 0x180000000, ordinal base 1, 500 function-table entries, 196 named) and reading the AddressOfNameOrdinals table",
+      "all_14_ordinals_resolved": true,
+      "corrects_an_earlier_error": "an earlier pass used a memorized ordinal table, which placed 115=WSAGetLastError and 111=WSAStartup. The real export table is the reverse: 115=WSAStartup and 111=WSAGetLastError, and 116=WSACleanup (not WSASetLastError). That earlier mapping is WITHDRAWN.",
+      "why_it_mattered": "the correction does not change the overall reading - startup, cleanup, error retrieval and byte-order helpers are present either way - but the names shipped in the previous revision were partly wrong"
+    },
+    "named_set": [
+      "WSACleanup",
+      "WSAGetLastError",
+      "WSAStartup",
+      "bind",
+      "closesocket",
+      "gethostbyname",
+      "htons",
+      "inet_addr",
+      "ioctlsocket",
+      "ntohs",
+      "recvfrom",
+      "sendto",
+      "setsockopt",
+      "socket"
+    ]
+  },
+  "correction_of_earlier_framing": {
+    "status": "PROVEN_STATIC",
+    "prior_claim": "evidence/server-module-save-writer-20261003.json concluded Server.dll 'is the SIMULATION/WORLD module, not a network peer' and recorded Server.dll's import table as clean of networking",
+    "what_stands": "Server.dll and Client.dll genuinely import no networking - that finding is unaffected and remains true",
+    "what_must_change": "the implication that the game has no networking. The earlier wording 'the two DLLs are socket-free' is correct; adding 'and the host carries the stack' is now proven. The scope was Server.dll specifically and should stay scoped to the DLLs.",
+    "consistency_with_settings": "gv_is_multiplayer, gv_tcpip_ok and cl_traffic now have an evident counterpart in the host's UDP imports, which resolves the tension flagged when those keys were recovered - the variables were not orphaned after all"
+  },
+  "dinput_note": {
+    "status": "PROVEN_STATIC",
+    "finding": "GoldenLand.exe imports DINPUT.dll!DirectInputCreateEx - the ONLY DirectInput import in the whole installed file set",
+    "significance": "this is a strong lead for the input subsystem. Earlier evidence scoped DirectInput absence to the Client.dll image alone; the host importing DirectInputCreateEx means the raw device layer may be owned by the host while Client.dll consumes a higher-level interface.",
+    "careful_scope": "PROVEN_STATIC that the import exists. It is NOT proven that any game input flows through it, and it does not contradict the scoped Client.dll finding - that evidence explicitly left other modules and dynamic resolution open.",
+    "cross_reference": "this bears directly on the unresolved movement mechanism and on the bounded DirectInput absence recorded for Client.dll"
+  },
+  "getusernamea_note": {
+    "status": "PROVEN_STATIC",
+    "detail": "GetUserNameA is imported by BOTH GoldenLand.exe and Server.dll, and cl_username (default 'Noname') is the shared registry key. The host likely resolves the Windows account name and publishes it into the shared registry that the save writer then serialises into BT_INFO.",
+    "not_proven": "the exact call chain between the two"
+  },
+  "open": [
+    "which functions in GoldenLand.exe call the WS2_32 imports, and whether any path is reachable in the shipped build",
+    "whether the UDP path is peer discovery, session signalling, or vestigial code",
+    "whether a network DLL is resolved at runtime via the imported LoadLibraryA/GetProcAddress pair",
+    "how DirectInputCreateEx is used and what the host feeds to Client.dll",
+    "the default values and types of the 76 registry keys"
+  ],
+  "not_done": "Import tables only. No disassembly of GoldenLand.exe was performed and no file was modified.",
+  "delay_load_check": {
+    "status": "PROVEN_STATIC",
+    "method": "PE data directory index 13 (Delay Import Descriptor) read for every module",
+    "result": "delay-load directory size is 0 in GoldenLand.exe, Client.dll, Server.dll, dare.dll and version.dll - no delay-loaded imports anywhere",
+    "significance": "rules out delay-loading as an explanation for the missing TCP functions"
+  },
+  "whole_tree_network_check": {
+    "status": "PROVEN_STATIC",
+    "result": "of the installed modules, only GoldenLand.exe imports a network DLL (WS2_32.dll). Client.dll (7 DLLs), Server.dll (4), dare.dll (6) and version.dll (3) import none of WS2_32/wsock32/wininet/winhttp/urlmon/netapi32/mswsock/iphlpapi/dnsapi.",
+    "confidence_raised_because": "with no delay-load directory in any module and no second module carrying sockets, the host-carries-networking reading is solid rather than provisional",
+    "still_not_excluded": "runtime resolution via LoadLibraryA/GetProcAddress - GoldenLand.exe does import both, so a dynamically loaded network DLL cannot be ruled out by static import tables alone"
+  }
+}
