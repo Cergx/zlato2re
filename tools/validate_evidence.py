@@ -28,9 +28,25 @@ def check(cond, msg):
 
 files = sorted(EV.glob('*.json'))
 parsed = {}
+
+
+def _no_dup_pairs(pairs):
+    """Reject duplicate keys in the SAME object.
+
+    json.loads silently keeps the LAST value for a repeated key, so a block appended
+    instead of replaced parses cleanly while a human grep hits two contradicting copies
+    and the winner depends on file order. This class of edit defect has recurred several
+    times, so it fails here rather than resolving by luck.
+    """
+    seen = {}
+    for k, v in pairs:
+        if k in seen:
+            raise ValueError(f'duplicate key {k!r} in the same JSON object')
+        seen[k] = v
+    return seen
 for f in files:
     try:
-        parsed[f.name] = json.loads(f.read_text(encoding='utf-8'))
+        parsed[f.name] = json.loads(f.read_text(encoding='utf-8'), object_pairs_hook=_no_dup_pairs)
     except Exception as e:
         failures.append(f'{f.name}: invalid JSON: {e}')
 
