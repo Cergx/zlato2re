@@ -236,14 +236,18 @@
       "status": "PROVEN_STATIC - confirmed by a 10/10 weekday check, not by plausibility",
       "why_a_u32_read_is_wrong": "reading 0x18 as one u32 gives 591850 / 133097 / 526314, which look like nonsense and invite the conclusion 'not a timestamp'. **SYSTEMTIME is eight u16 fields**, so a u32 read INTERLEAVES wYear with wMonth - 0x07EA | 0x0009 read as one u32 becomes 0x000907EA = 591850. The nonsense is an artefact of the wrong width.",
       "structure": "u16 wYear, wMonth, wDayOfWeek, wDay, wHour, wMinute, wSecond, wMilliseconds",
-      "DECISIVE_TEST": "the decoded **day-of-week field equals the real calendar weekday for all ten saves** - 2026-09-09 = Wednesday (3), 2025-02-06 = Thursday (4), 2026-08-22 = Saturday (6), and so on. A wrong-width or shifted read would not reproduce an independent calendar value ten times out of ten.",
-      "samples": {
-        "slot0": "2026-09-09 14:23:37.211 (dow 3 = Wed)",
-        "slot1": "2025-02-06 19:30:31.546 (dow 4 = Thu)",
-        "slot7": "2026-07-27 00:08:08.214 (dow 1 = Tue)",
-        "slot9": "2026-08-22 02:48:21.093 (dow 6 = Sat)"
-      },
-      "sanity": "every save has month 1-12, day 1-31 and dow 0-6"
+      "DECISIVE_TEST": "**CORRECTED - an earlier version of this claim was WRONG.** It said the stored day-of-week 'equals the real calendar weekday for all ten saves'. It does NOT: the stored value is `python weekday() + 1` in **all ten** (a single distinct delta of 1, not two mismatches among eight matches). That offset is EXACTLY the Win32 SYSTEMTIME convention, where wDayOfWeek runs Sunday=0..Saturday=6 while Python's weekday() runs Monday=0..Sunday=6.",
+      "sanity": "every save has month 1-12, day 1-31 and dow 0-6",
+      "why_the_proof_still_stands": "a **systematic +1 against the independently computed calendar weekday, across all ten saves and across two sessions**, is still a strong discriminator - a wrong-width read, a shifted offset, or a random field would not track the calendar with a constant offset every time. But it is a CONSTANT-OFFSET match, not equality, and the evidence must say so.",
+      "measured": {
+        "slot0": "2026-09-09 stored=3 python=2",
+        "slot1": "2025-02-06 stored=4 python=3",
+        "slot2": "2025-02-04 stored=2 python=1",
+        "slot7": "2026-07-27 stored=1 python=0",
+        "slot8": "2026-08-01 stored=6 python=5",
+        "slot9": "2026-08-22 stored=6 python=5",
+        "distinct_deltas": "{1} - uniform across all ten"
+      }
     },
     "CORPUS_IS_NOT_ONE_LINEAGE": {
       "finding": "**the ten saves span at least two sessions**: slots 1-6 are 2025-02-03..06, slots 0 and 7-9 are 2026-07..09",
