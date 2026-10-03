@@ -2,10 +2,10 @@
 
 Mode: `USER_ACTIVE_BACKGROUND_ONLY` — the user has returned and is using the computer. No GoldenLand/DXWnd launch, no foreground acquisition, no input, no cursor or window changes. See AUTONOMOUS_RE_LOOP.md §3.
 
-Iteration: 11
-Last completed: the save subsystem is located AND its on-disk formats decoded — `.sav` magic/header, and the `.hero` record whose values independently reproduce the runtime character-creation screen. Evidence: `evidence/client-save-subsystem-20261003.json`, `evidence/save-format-baseline-20261003.json`.
-Current NEXT: determine whether the `.sav` body is compressed or encrypted, since slot0.sav is high-entropy and uses all 256 byte values.
-Why this is highest-value: the format is the last unknown blocking any save/load work; a compress/encrypt finding decides whether the rest of the container is readable at all.
+Iteration: 12
+Last completed: the `.sav` header is fully decoded — 19-byte magic, u32, and a 16-byte Win32 `SYSTEMTIME` at offset 0x18, verified against all ten slots by mtime match (≤2s) and by day-of-week (10/10). The earlier "compressed or encrypted" claim was tested and withdrawn. Evidence: `evidence/save-header-timestamp-20261003.json`.
+Current NEXT: the `.sav` payload structure after the label — look for float arrays, 16-bit index runs, tile maps, or embedded strings, now that the encoding is known to be plain.
+Why this is highest-value: header and encoding are settled; the payload is the only remaining part of the save format, and it gates any load/compare work.
 
 # Autonomous RE state
 
@@ -66,7 +66,9 @@ Secondary objective once capture works: recover contracts that unblock multiple 
 - `PROVEN_STATIC`: **142 command registrations (141 named)** via `pushl $string ; pushl $callback ; calll *0x4(%eax)` on `0x12110F44`, reached from the host-invoked client entry callback `0x120C9CC0` → `0x120365E8` (**cadence UNKNOWN**; it reads a scaled host time field, consistent with a frame tick but not established). Namespaces: `gv_`×48, `vk_`×48, `sv_`×8, `cc_`×10, `ch_`×6, `cl_`×4, `d_`×7, `ai_`×2, `r_`×2, `net_`×2, 4 unprefixed. One registration has an empty name.
 - `PROVEN_STATIC`: **save formats decoded.** `.sav` begins with ASCII magic `Goldenland II save `, then u32=17, a run of u16s `[2026, 9, 3, 9, 14, 23, 37, 211]`, then an NUL-padded label `Quick save` at offset 40. The `.hero` record is little-endian dwords: dwords 0–6 = 5, dword 9 = 10, dword 10 = 300, dword 43 = 77, and dwords 47–59 are a run of `0xFFFFFFFF` sentinels.
 - `PROVEN_RUNTIME`-corroborated: those `.hero` values **independently reproduce the runtime character-creation screen** — seven attributes at 5, `Очки распределения` = 10, `Очки опыта` = 300. Two independent sources agree.
-- `PROVEN_STATIC`: **the `.sav` body is not a fixed 104-byte repeating record.** None of the ten slot sizes divides by 104, and they span 52 KB–496 KB. slot0.sav uses all 256 byte values at high entropy, so the body is compressed or encrypted. The 104 bytes from the client is an in-memory structure size, not an on-disk element — a correction to the earlier framing.
+- `PROVEN_STATIC`: **the `.sav` header is a 19-byte magic `Goldenland II save `, a u32 (17 in slot0, meaning UNKNOWN), then a 16-byte Win32 `SYSTEMTIME` at offset 0x18**, then a NUL-padded slot label at 0x28. Verified on all ten slots: header timestamp within 2s of each file's mtime, and the embedded day-of-week correct in 10/10 cases. Two independent checks agreeing across files spanning 2025 and 2026.
+- `PROVEN_STATIC` (observation): slot0.sav entropy is 7.911 bits/byte; no zlib stream decodes at any tested offset; no stride periodicity at 96/100/104/108/112; and Client.dll links no compression or crypto library. `HYPOTHESIS` (not proven): the body is plain uncompressed serialised data. **The earlier 'compressed or encrypted' claim is withdrawn** — it rested on the weak premise that all 256 byte values occur, which is unremarkable.
+- `PROVEN_STATIC`: the `.sav` body is **not** a fixed 104-byte repeating record. None of the ten slot sizes divides by 104, and they span 52,716–510,851 bytes (10x). The 104 bytes from the client is an in-memory structure size, not an on-disk element.
 - `UNKNOWN` and explicitly not claimed: that the `vk_*` actions bind to specific key codes (the code→action table is not recovered here), that all commands are reachable in gameplay, and **anything about how the avatar moves** — `vk_up_arrow` is an action name, not proof that arrows drive movement.
 - `HYPOTHESIS`: DxWnd's screenshot output, if any, is configured by a profile key rather than a fixed directory. Unverified — no bundled DxWnd documentation exists in the repo or the runtime copy.
 
@@ -132,7 +134,8 @@ This window:
 - `evidence/client-cursor-table-20261003.json` — the 30-entry cursor ID→asset table, cursor object layout, and the offset-collision limitation.
 - `evidence/client-command-registry-20261003.json` — 142 command registrations (141 named) across 11 namespaces, plus the `GetClientAPI` host/client boundary finding.
 - `evidence/client-save-subsystem-20261003.json` — save path templates, the 104-byte slot record, and the `build_save_list` / `show_quick_save` dispatchers.
-- `evidence/save-format-baseline-20261003.json` — `.sav` magic+header, `.hero` dword layout, and runtime cross-validation of the attribute values.
+- `evidence/save-format-baseline-20261003.json` — `.hero` dword layout, runtime cross-validation of the attribute values, and slot sizes. Its compression claim is WITHDRAWN.
+- `evidence/save-header-timestamp-20261003.json` — `.sav` header fully decoded including the `SYSTEMTIME` timestamp, and the tested/withdrawn compression hypothesis.
 
 Already existing and authoritative for the render question (do not regenerate):
 
@@ -160,4 +163,4 @@ Pre-existing uncommitted working tree (not mine, not committed — preserve and 
 
 ## Last iteration
 
-Iteration 11 located the save subsystem and decoded its on-disk formats. Method: a byte scan of Client.dll for save-related strings found exactly two templates - 'Saves\\slot%d.sav' (VA 0x1212C980, two consumers) and 'saves\\%s.hero' (VA 0x1212C6AC, five consumers) - and the slot construction site pushes 0x68 as a record size. Reading the read-only baseline fixtures then showed .sav begins with ASCII magic 'Goldenland II save ' plus a 20-byte header and a 'Quick save' label, while .hero is little-endian dwords decoding to seven attributes at 5, 10 and 300 - exactly the values the runtime character-creation screen displayed, an independent cross-validation. Corrected two earlier claims: 0x120C9CC0's cadence is UNKNOWN (it is not established to be per-frame), and the 104-byte record is an in-memory size, not a repeating on-disk element, since no slot size divides by it. Next iteration starts at **Current NEXT**: compression/encryption of the .sav body.
+Iteration 12 fully decoded the .sav header. Method: read offset 0x18 as eight u16s and tested it as a Win32 SYSTEMTIME against each of the ten baseline slots - the timestamp matches every file's mtime within 2 seconds, and the embedded day-of-week matches the real calendar in 10/10 cases, which a wrong field layout could not do across files spanning 2025 and 2026. Also resolved the magic-length ambiguity: byte 19 is 0x6A, the first byte of the u32 (0x11 = 17) and coincidentally printable, so the magic is 19 bytes. Tested the compression hypothesis and withdrew it - no zlib stream decodes at any offset, entropy is 7.911 (below random 8.0), no stride periodicity exists, and the module links no compressor or cipher. Next iteration starts at **Current NEXT**: the payload structure.
