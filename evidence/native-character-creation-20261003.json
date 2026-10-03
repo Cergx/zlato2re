@@ -1,0 +1,59 @@
+{
+  "claim": "Unattended input automation reaches GoldenLand's character creation screen, and mouse input only takes effect when the cursor is moved into place before pressing, not as a bare click.",
+  "derived_from": [
+    "runs/20261003T161038.167980Z-input-d12b1288/manifest.json",
+    "runs/20261003T161038.167980Z-input-d12b1288/screenshots/step-000-baseline.png",
+    "runs/20261003T161038.167980Z-input-d12b1288/screenshots/step-001-DRAG.png",
+    "runs/20261003T161038.167980Z-input-d12b1288/diagnostics/game-dxwnd.log.tail.txt"
+  ],
+  "status": "PROVEN_RUNTIME",
+  "runtime_provenance": {
+    "image": "G:\\ws\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe",
+    "client_dll_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "window_class": "GX-Class",
+    "client_size": [1024, 768],
+    "foreground_verified": true
+  },
+  "input_contract": {
+    "status": "PROVEN_RUNTIME",
+    "finding": "The menu UI responds to mouse input only when the cursor is walked into position and the button is pressed and held (~0.35s). A bare SendInput click at the same coordinates produces no state change.",
+    "working_sequence": "SetCursorPos to client (8,8), 6 relative mouse_move events toward the target, SetCursorPos to the exact target, wait, mouse down, hold 0.35s, mouse up",
+    "failing_sequence": "SetCursorPos to the target then a single down/up pair with no intervening movement",
+    "target_that_worked": {"client_point": [768, 147], "menu_item": "Играть"},
+    "keyboard_enter": "sent 2 events to the running game without a state change; the menu did not advance on Enter"
+  },
+  "dxwnd_input_path": {
+    "status": "PROVEN_RUNTIME",
+    "input_stack": "DirectInput, not Win32 messages. DxWnd logs repeated IDirectInput:GetDeviceState for both Keyboard and Mouse devices; PeekMessageA always returns res=0 and no WM_LBUTTON/WM_MOUSEWHEEL lines appear.",
+    "cursor_mapping": "DxWnd rewrites GetCursorPos as `FIXED pos=(777,183)->(768,147)`, i.e. it maps a screen position to client coordinates for the emulated shared mouse.",
+    "consequence": "A cursor teleport plus click leaves the emulated mouse with no movement delta, and the DirectInput mouse device never reports a press the UI accepts. Moving first produces the delta the game reads."
+  },
+  "reached_state": {
+    "status": "PROVEN_RUNTIME",
+    "screen": "character creation / attributes",
+    "name_field_value": "Вертас",
+    "core_attributes": ["Сила", "Телосложение", "Ловкость", "Внимание", "Мудрость", "Интеллект", "Удача"],
+    "core_attribute_values": 5,
+    "experience_points": 300,
+    "combat_skills_group": "Навыки Воина — Мечи, Топоры, Дробящее, Посохи, Стрелковое, Копья, Метательное, Рукопашный бой, Искусство боя (all 0)",
+    "mage_skills_group": "Навыки Мага — Магия теней, Магия стихий, Волшебство, Магия природы, Магия света, Алхимия, Магия ботов, Магия тьмы, Эрудиция (all 0)",
+    "scout_skills_group": "Навыки Следопыта — Тактика, Следопыт, Знахарство, Краснoreчие, Торговля, Воровство, Естествознание, Кузнечное дело, Атлетицизм (all 0)",
+    "distribution_slider": {"label": "Очки распределения", "value": 10},
+    "class_buttons": ["Новый", "Воин", "Маг", "Следопыт"],
+    "confirm_buttons": ["check", "cross"],
+    "character_preview": "rendered humanoid avatar in an equipment panel"
+  },
+  "unknowns": [
+    "whether ENTER does anything on this screen (sent once; frame delta 0.0046, effectively no change)",
+    "which button commits the character, and what follows it",
+    "the exact ordering/label semantics of the attribute and skill lists",
+    "whether this screen is reachable identically from Загрузить (load) or only from Играть (new game)"
+  ],
+  "integrity": {
+    "hkcu_restored": true,
+    "disposable_reset_after": true,
+    "external_source_unchanged": true,
+    "cleanup_errors": []
+  },
+  "instrumentation": "Unmonitored bounded run; no Procmon used."
+}

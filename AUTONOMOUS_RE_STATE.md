@@ -1,9 +1,9 @@
 ## Loop control
 
-Iteration: 1
-Last completed: render-capture pipeline proven end to end. Foreground gate passes, a render-readiness gate was added, and the DxWnd log check was fixed. Evidence: `evidence/native-render-capture-pipeline-20261003.json`.
-Current NEXT: drive the main menu with keyboard input to reach a gameplay/scene state, capturing a frame per keystroke, to produce the first PROVEN_RUNTIME input→response pair.
-Why this is highest-value: frames are now obtainable on demand, so the next bottleneck is the input contract — which key moves which state — which every later slice depends on.
+Iteration: 2
+Last completed: input contract recovered. Move-then-hold mouse input reaches the character creation screen. Evidence: `evidence/native-character-creation-20261003.json`.
+Current NEXT: commit the character via the confirm button and capture the first post-creation screen, then continue toward a playable scene.
+Why this is highest-value: the input contract is the last blocker before unattended gameplay; every later slice depends on driving the UI reliably.
 
 # Autonomous RE state
 
@@ -13,7 +13,7 @@ Last updated: 2026-10-03, at the start of the user-away autonomous window.
 
 ## Current objective
 
-Advance the input contract now that frames are reliable: determine which keyboard actions move GoldenLand from its main menu into a loaded scene, recording each transition as a before/after frame pair with input timestamps. The capture pipeline itself is proven — see `evidence/native-render-capture-pipeline-20261003.json`.
+Finish the path from character creation into playable state: identify the commit control, confirm it, and capture the first gameplay scene as a reusable fixture baseline. The input contract is now known — see `evidence/native-character-creation-20261003.json`.
 
 Secondary objective once capture works: recover contracts that unblock multiple subsystems at once (input/event dispatch, scene/world structure, save format), rather than deepening one isolated corner.
 
@@ -42,7 +42,9 @@ Secondary objective once capture works: recover contracts that unblock multiple 
 
 - `REJECTED`: "the game renders immediately after window discovery". Measured readiness is ~12s; the first non-blank sample only then exceeds 2 distinct colors.
 - `REJECTED`: "DxWnd Alt-F12 writes a screenshot file". The hotkey is received but no image appears in any monitored directory. Keep this open rather than assuming an output path.
-- `HYPOTHESIS`: the main menu responds to arrow keys plus Enter/Space, and `Играть`/`Загрузить` lead to new-game and load flows. Untested; next iteration's target.
+- `REJECTED`: "the main menu takes keyboard input". Four ENTER presses and one DOWN on a stable foreground menu produced no state change. The menu is DirectInput-driven.
+- `PROVEN_RUNTIME`: input works only as move-then-hold. Walking the cursor in steps and holding the button ~0.35s reaches character creation; a bare click at the identical coordinates does nothing. DxWnd emulates a shared mouse and maps `GetCursorPos` to client coordinates (`FIXED pos=(777,183)->(768,147)`), so a teleport-only click leaves the emulated device with no movement delta.
+- `PROVEN_RUNTIME`: the game's input stack is DirectInput, not Win32 messages — DxWnd logs repeated `IDirectInput:GetDeviceState` for Keyboard and Mouse while `PeekMessageA` always returns `res=0` and no `WM_LBUTTON` appears.
 - `HYPOTHESIS`: DxWnd's screenshot output, if any, is configured by a profile key rather than a fixed directory. Unverified — no bundled DxWnd documentation exists in the repo or the runtime copy.
 
 ## Open questions
@@ -57,24 +59,26 @@ Secondary objective once capture works: recover contracts that unblock multiple 
 
 Ranked by expected information gain for the whole-game reimplementation:
 
-1. Build an input-sequence runner on the proven capture path: send a scripted key sequence, capture a frame after each step, and diff frames to identify which key changed the state. This yields the input contract as reproducible evidence rather than a guess.
+1. Identify the confirm control on the character creation screen and press it with the proven move-then-hold sequence; capture every screen that follows until a playable scene is reached.
 2. Reach a loaded scene and capture the first gameplay frame as a fixture baseline for later slices.
-3. Recover the save format statically from `Client.dll`/`Server.dll` save strings and validate against a copied save fixture.
-4. Use Ghidra headless to recover the structure behind one high-traffic subsystem (input dispatch or scene load) instead of another broad pass.
+3. Recover the save format statically from `Client.dll`/`Server.dll` save strings and validate against a copied save fixture — character creation is a natural place to observe what the game writes.
+4. Use Ghidra headless to recover the structure behind the DirectInput menu handler, now that we know input flows through DirectInput rather than WndProc.
 5. Revisit the DxWnd native screenshot path only if a profile key or bundled doc reveals where output goes; otherwise treat client-rect fallback as the pipeline's backend.
 
 ## Current NEXT
 
-Execute candidate task 1: extend the readiness probe into an input-sequence runner that captures a frame per keystroke against the focused main menu, then identify the first key that changes the frame.
+Execute candidate task 1: run `tools/_native_menu_input.py --steps "DRAG,DRAG"` with the confirm control's client coordinates, capturing each resulting screen. The confirm button on character creation is the check-mark at the bottom right, around client (847, 724).
 
 Preconditions already verified: no owned disposable process alive; foreground free; capture pipeline proven.
 
 ## Failed approaches / do not repeat
 
-- Six `20260928T*Z-render-*` runs FAILED at the foreground gate, and `20260928T200026` needed manual orphan recovery. All are superseded by the 2026-10-03 successes; do not re-derive them.
+- Five of the six `20260928T*Z-render-*` runs failed at the foreground gate; the sixth (`20260928T200026`) failed at WinError 299 during discovery and needed manual orphan recovery. All are superseded by the 2026-10-03 successes; do not re-derive them.
 - `20260928T200026`'s WinError 299 came from eager `_modules()` inside the discovery poll. Discovery uses `process_rows()`; module validation runs after stabilization. Do not reintroduce the eager pattern.
-- Reading the DxWnd log by a fixed tail window or by mtime fails: the log is ~122 MB, accumulates, and is truncated per session. Read from the pre-launch offset after the launcher exits.
+- Keyboard-only input against the menu: four ENTER presses and one DOWN produced no state change. Do not spend more runs on keyboard-only menu navigation.
+- A bare `SetCursorPos` + click at the correct client coordinate does nothing. The working pattern is move-in-steps then press-and-hold; always use `_move_and_click`.
 - `path.save(image)` / `image.save(path)` mistakes raise `AttributeError` and burn runs; the image object owns `save`.
+- Reading the DxWnd log by a fixed tail window or by mtime fails: the log is ~122 MB, accumulates, and is truncated per session. Read from the pre-launch offset after the launcher exits.
 - Background-window capture remains refused by policy: a desktop crop while another app is foreground captures that app.
 - PowerShell `Get-Process` with `$_.Name` interpolation floods output. Use the repo's Toolhelp helpers.
 - Killing processes by remembered PID without an ownership check. Always verify the image path first.
@@ -96,7 +100,9 @@ This window:
 - `AUTONOMOUS_RE_LOOP.md` — created.
 - `AUTONOMOUS_RE_STATE.md` — created.
 - `evidence/native-render-capture-pipeline-20261003.json` — capture pipeline proven, readiness timing, DxWnd hotkey provenance, native-screenshot gap.
+- `evidence/native-character-creation-20261003.json` — input contract, DirectInput stack, character creation screen contents.
 - `tools/_native_render_readiness.py` — render timeline probe that produced the readiness timings.
+- `tools/_native_menu_input.py` — input-sequence runner with the proven move-then-hold pattern.
 
 Already existing and authoritative for the render question (do not regenerate):
 
@@ -124,4 +130,4 @@ Pre-existing uncommitted working tree (not mine, not committed — preserve and 
 
 ## Last iteration
 
-Iteration 1 proved the render-capture pipeline and added the render-readiness gate. Method: verified no owned disposable process via `process_rows()`, ran the bounded capture, read the run manifest and the frame image, then fixed three defects found by real runs (readiness gate absent; log read by fixed tail window; log check before launcher exit). Next iteration starts at **Current NEXT**: an input-sequence runner that captures a frame per keystroke against the focused main menu.
+Iteration 2 recovered the input contract. Method: extended the readiness probe into an input-sequence runner with HKCU snapshot/restore, added a stability wait so splash logos are not mistaken for the menu, and tried keyboard then bare-click then move-then-hold. Only move-then-hold reached character creation; the DxWnd log showed why (DirectInput device polling, shared-mouse cursor remapping, no Win32 button messages). Next iteration starts at **Current NEXT**: press the confirm control and capture the screens that follow.
