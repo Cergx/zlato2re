@@ -540,6 +540,13 @@
       "the_payload_length_is_not_in_the_header": "it comes from the recvfrom return value (ebp), stored at 0x414438 alongside the slot index",
       "slot_first_byte_flag": "after queueing, a scan reads byte 0 of each 1024-byte slot, tests bit 3 (jne fires on SET), and at the match target 0x414791 does `mov esi, eax; and esi, 7` - returning that byte masked with 7 as a SLOT NUMBER. So the byte is a SELECTOR: bit 3 is the match condition and bits 0-2 carry the index. NOT an occupancy flag and NOT a message-type byte; both earlier readings are withdrawn. esi is seeded to -1 at 0x414462 and is not written in the loop body. See evidence/host-packet-framing-20261003.json.",
       "parser_entry_offset": "a consumer starting at read cursor 0 begins at the header words; the dispatcher reads them first, then conditionally a signed u16"
+    },
+    "header_size_is_flag_derived": {
+      "status": "STRONG_INFERENCE",
+      "detail": "a value computed at 0x4146EC takes exactly the values 8, 10, 12 or 14: 8 when bit 31 of the second header word is clear, 12 when it is set (a literal `mov eax, 0xC`, confirmed from raw bytes b8 0c 00 00 00), plus 2 when a second flag equals 1. The dispatcher at 0x413A04 reads two u32s (8 bytes) and conditionally a signed u16 (+2) on a comparable flag. The header length is therefore flag-derived, not fixed.",
+      "flags_line_up": "bit 31 (dispatcher `jne 0x413AF1`) and the optional-u16 gate (dispatcher `[ebp + 4] == 1` vs `[esp + 0x2558] == 1`)",
+      "not_proven": "that the two sites read literally the same variables; and that the computed size is consumed as a header length rather than a type code",
+      "cross_reference": "evidence/host-packet-framing-20261003.json §slot_queue_is_keyed"
     }
   }
 }
