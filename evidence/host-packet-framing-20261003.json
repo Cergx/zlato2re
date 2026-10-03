@@ -1,5 +1,5 @@
 {
-  "claim": "The UDP datagram framing is a STREAM SEQUENCE protocol over an 8-slot queue. dword0 carries bit 31 as a flag and bits 4-30 as a sequence number that must equal the previously received one or the packet is rejected; the byte count is recvfrom's return, not a header field. After queueing, a scan looks for a slot whose byte 0 has bit 3 set and returns that byte masked with 7 as the slot number.",
+  "claim": "The UDP datagram framing is a STREAM SEQUENCE protocol over an 8-entry KEYED table of 1024-byte slots. dword0 carries bit 31 as a flag and bits 4-30 as a sequence number that must equal the previously received one or the packet is rejected; the byte count is recvfrom's return, not a header field. Each slot's byte 0 carries a 3-bit key in bits 0-2, and lookups walk the table recovering those keys with `and 7`.",
   "status": "PROVEN_STATIC",
   "derived_from": [
     "runtime/disposable/base/game/GoldenLand.exe (sha256 7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff, ImageBase 0x400000)",
@@ -81,7 +81,7 @@
     "CORRECTION_receipt_sanity_check": {
       "status": "PROVEN_STATIC",
       "WITHDRAWN_reading": "TWO earlier readings in this file are WITHDRAWN. (1) 'per-slot type byte' - an inner message-type header. (2) 'IN-USE / occupancy flag and a free-slot search' from the immediately preceding revision. Both mis-stated the branch polarity.",
-      "correct_reading": "bit 3 of each slot's byte 0 is a SELECTOR bit. The scan searches for a slot whose byte 0 has bit 3 SET and returns that slot's index modulo 8 - it is a MATCH/LOOKUP over the queue, not an occupancy test and not a free-slot allocation.",
+      "correct_reading": "bit 3 of each slot's byte 0 is the scan's MATCH test; bits 0-2 of that byte are the slot's 3-bit KEY. The queue is a small keyed table of at most 8 entries - the scan finds an entry with bit 3 set, and the consumer at 0x4146E0 walks every entry recovering keys with `and esi, 7` to compare against a wanted value.",
       "evidence": [
         "0x414462 mov esi, 0xFFFFFFFF    ; esi = NOT-FOUND sentinel, edi/ebx = the slot table",
         "0x414467 xor edx, edx            ; edx = candidate slot index, starting at 0",
@@ -103,7 +103,7 @@
       },
       "so_the_direction_of_the_test": "bit 3 SET means occupied. The loop is hunting for an occupied slot, i.e. a queue whose entries are marked in use, not a dispatch table keyed on message type",
       "bounded": "at most 8 slots (the queue bound from 0x414433); probed four-at-a-time when 6 or more exist, with a one-at-a-time tail loop at 0x4144F4",
-      "why_this_matters": "a reimplementation must mask the selector byte with 7 to recover the slot number and treat bit 3 as the match condition - copying the 'occupancy' reading would invert which slots are found.",
+      "why_this_matters": "a reimplementation must preserve the key: lookups are linear scans comparing recovered 3-bit keys, not index arithmetic, so slot placement is decoupled from slot identity.",
       "not_decoded": "the second, similar scan beginning at 0x414521, and what consumes the returned slot number",
       "polarity_proof": {
         "status": "PROVEN_STATIC",
@@ -121,6 +121,87 @@
         ],
         "why_this_settles_it": "the matched value is masked with 7, yielding a value in 0-7 - exactly the 8 slot numbers. The bit-3 test is selecting which slot a byte refers to, and the byte's low 3 bits carry the index. This is a lookup result, not a boolean occupancy state.",
         "consequence": "the byte at slot offset 0 encodes BOTH a selector flag (bit 3) and a slot number (bits 0-2); those two uses are the same field"
+      },
+      "slot_queue_is_keyed": {
+        "status": "PROVEN_STATIC",
+        "finding": "the 1024-byte slots are KEYED. Each slot's byte 0 carries a 3-bit slot number in bits 0-2, and the code rebuilds that number from every entry to find or verify a specific key.",
+        "consumer_at_0x4146E0": [
+          {
+            "va": "0x4146E3",
+            "text": "mov ebp, [esp + 0x448]",
+            "note": "some header word already stored"
+          },
+          {
+            "va": "0x4146EC",
+            "text": "mov eax, 8",
+            "note": "a size/type value initialised to 8"
+          },
+          {
+            "va": "0x4146F1",
+            "text": "test ebp, 0x80000000",
+            "note": "test bit 31 of that word"
+          },
+          {
+            "va": "0x4146F9",
+            "text": "mov eax, 0xC",
+            "note": "when bit 31 is SET the value becomes 0xC"
+          },
+          {
+            "va": "0x414705",
+            "text": "mov ebp, [esp + 0x2558] / cmp ebp, 1"
+          },
+          {
+            "va": "0x41470A",
+            "text": "add eax, 2",
+            "note": "a further +2 adjustment in one case"
+          },
+          {
+            "va": "0x41470F",
+            "text": "test esi, esi / jl 0x41452D",
+            "note": "negative esi sends it back to the first scan"
+          },
+          {
+            "va": "0x41472D",
+            "text": "movzx esi, byte ptr [esp + ecx + 0x444]",
+            "note": "re-read byte 0 of slot[eax]"
+          },
+          {
+            "va": "0x414735",
+            "text": "and esi, 7",
+            "note": "recover the 3-bit KEY"
+          },
+          {
+            "va": "0x414738",
+            "text": "cmp ebp, esi",
+            "note": "compare against the desired key"
+          },
+          {
+            "va": "0x41473A",
+            "text": "je 0x414756",
+            "note": "found"
+          },
+          {
+            "va": "0x41473C",
+            "text": "add eax, 1",
+            "note": "advance to the next slot"
+          },
+          {
+            "va": "0x41473F",
+            "text": "cmp eax, ebx",
+            "note": "bounded by the slot count"
+          }
+        ],
+        "significance": "the byte 0 of each slot is a KEY, not a status flag. Bit 3 was only the scan's match test; the meaningful payload of that byte is bits 0-2. A reimplementation must preserve the key, because lookups walk the whole table comparing recovered keys - it is a small keyed table, not a ring buffer.",
+        "size_value_8_or_0xC": {
+          "status": "PROVEN_STATIC",
+          "detail": "a value is initialised to 8 and becomes 0xC when bit 31 of [esp + 0x448] is set, with a further +2 when [esp + 0x2558] == 1",
+          "interpretation": "UNKNOWN - it looks like a header-length or type code, but it was not traced to its consumer"
+        },
+        "not_decoded": [
+          "0x414756, the found-slot body",
+          "what the size value (8 / 0xC / +2) is used for",
+          "the second scan at 0x414521 in full - it is the same bit-3 search over the same table, differing in that it tests [ebp] against -1 first"
+        ]
       }
     }
   },
@@ -164,8 +245,9 @@
     "a confirmed maximum datagram payload of 1024 bytes"
   ],
   "open": [
-    "the second scan at 0x414521 and what consumes the returned slot number",
-    "the meaning of bits 0-3 of dword0, and how the selector byte relates to it",
+    "0x414756, the found-slot body, which consumes the matched key",
+    "the size value initialised to 8 / 0xC / +2 at 0x4146EC",
+    "the meaning of bits 0-3 of dword0 and how a slot key is chosen",
     "the dispatcher's undecoded branch at 0x413AF1 (dword1 bit 31 set)",
     "the packet body fields"
   ],
