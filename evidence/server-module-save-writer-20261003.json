@@ -871,7 +871,8 @@
             "lesson": "the '0.0596 looks plausible' observation was a COINCIDENCE I could not distinguish from misreading. A decoding of one dword must be checked against how the value is USED before it is recorded as the field's type"
           },
           "corrected_conclusion": "G1/G2 at 0x14088E14 / 0x14088E18 are NULL in the file and have zero direct writes, so the runtime mechanism populating them is UNRESOLVED. `0x140891BC` is likewise rewritten before use, via an unidentified mechanism. For all three, the file image does NOT hold the runtime pointer, so the concrete type cannot be read straight out of the image.",
-          "route_status_SUPERSEDED": "SUPERSEDED - this previously said the route was 'REOPENED, not closed' pending the float correction. It was reopened AND then closed by the backward-proven fingerprint; the authoritative statement is VTABLE_FINGERPRINT_STATIC.FINAL_FINGERPRINT.route_status."
+          "route_status_SUPERSEDED": "SUPERSEDED - this previously said the route was 'REOPENED, not closed' pending the float correction. It was reopened AND then closed by the backward-proven fingerprint; the authoritative statement is VTABLE_FINGERPRINT_STATIC.FINAL_FINGERPRINT.route_status.",
+          "CROSS_LINK_host_supplied_population": "**RESOLVED elsewhere**: these globals are NULL in the file because the HOST supplies them. `GetServerAPI` (0x1405CBF0) copies a caller-supplied interface struct into globals 0x14088DF0-0x14088E0C at 0x1405CCA0-0x1405CCCF. See evidence/shared-settings-registry-20261003.json -> SETTINGS_INIT_CALLER_AND_HOST_INTERFACE. This is why no static constructor writes them."
         },
         "VTABLE_FINGERPRINT_STATIC": {
           "status": "PROVEN_STATIC - the class layout is recoverable WITHOUT a live dump",
@@ -955,7 +956,8 @@
             },
             "route_status": "**static fingerprinting works, with no live dump.** Proven by backward chains that terminate at the global, and validated against a directly observed site (0x140329A4). FACTORY = 10 slots, >=52 methods, slot 51 dominant (101). G1 = 10 slots, >=14 methods, slot 6 dominant (18), and **slot 2 (+0x08) is the region-record consumer**. G2 = a struct pointer with no vtable. Class NAMES remain unavailable - RTTI is absent from this binary."
           },
-          "summary_lives_in": "FINAL_FINGERPRINT.route_status - the single authoritative summary"
+          "summary_lives_in": "FINAL_FINGERPRINT.route_status - the single authoritative summary",
+          "CROSS_LINK_host_supplied_population": "**RESOLVED elsewhere**: these globals are NULL in the file because the HOST supplies them. `GetServerAPI` (0x1405CBF0) copies a caller-supplied interface struct into globals 0x14088DF0-0x14088E0C at 0x1405CCA0-0x1405CCCF. See evidence/shared-settings-registry-20261003.json -> SETTINGS_INIT_CALLER_AND_HOST_INTERFACE. This is why no static constructor writes them."
         }
       }
     },
