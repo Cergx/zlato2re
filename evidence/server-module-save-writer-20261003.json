@@ -871,7 +871,7 @@
             "lesson": "the '0.0596 looks plausible' observation was a COINCIDENCE I could not distinguish from misreading. A decoding of one dword must be checked against how the value is USED before it is recorded as the field's type"
           },
           "corrected_conclusion": "G1/G2 at 0x14088E14 / 0x14088E18 are NULL in the file and have zero direct writes, so the runtime mechanism populating them is UNRESOLVED. `0x140891BC` is likewise rewritten before use, via an unidentified mechanism. For all three, the file image does NOT hold the runtime pointer, so the concrete type cannot be read straight out of the image.",
-          "route_status": "**the route is REOPENED, not closed.** The deref sites still constrain the type: the loaded object is called through vtable slot **+0xCC**, so at least 0xCC/4 = 51 virtual slots exist - a large, distinctive interface that narrows the type considerably. And the object at `[0x140891BC]` exposes a slot at **+0xA8** (deref'd as `mov ecx,[eax+0xA8]`). Recovering the type means finding the **initializer/reloc** that writes these slots, not reading a stored pointer."
+          "route_status_SUPERSEDED": "SUPERSEDED - this previously said the route was 'REOPENED, not closed' pending the float correction. It was reopened AND then closed by the backward-proven fingerprint; the authoritative statement is VTABLE_FINGERPRINT_STATIC.FINAL_FINGERPRINT.route_status."
         },
         "VTABLE_FINGERPRINT_STATIC": {
           "status": "PROVEN_STATIC - the class layout is recoverable WITHOUT a live dump",
