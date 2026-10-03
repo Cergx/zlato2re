@@ -712,7 +712,38 @@
       "not_proven": [
         "the individual field meanings",
         "which of the 8 dwords are x, y and id"
-      ]
+      ],
+      "SIZE_CONFIRMED_BY_SECOND_SITE": {
+        "status": "PROVEN_STATIC - 32 bytes confirmed by an INDEPENDENT code path",
+        "site": "0x140301AD, the record's initializer (not the serializer)",
+        "code": "lea ecx,[eax+0x26A0] ; xor edx,edx ; then EIGHT stores: [ecx], [ecx+4], [ecx+8], [ecx+0xC], [ecx+0x10], [ecx+0x14], [ecx+0x18], [ecx+0x1C] - each set to edx (0)",
+        "conclusion": "the record is exactly **8 dwords = 32 bytes** (offsets 0x00..0x1C), zero-initialised as a whole. This corroborates the serializer's `push 0x20` **from a different function**, so the size is not an artifact of one decoded site.",
+        "companion_fields": {
+          "[obj+0x26C0]": "set to 0 here - the payload length, matching the writer",
+          "[obj+0x26C8]": "set to **0xFFFFFFFF** - a sentinel initialised to -1, adjacent to the record; a separate field whose meaning is UNKNOWN"
+        }
+      },
+      "all_reference_sites": {
+        "0x26A0": [
+          "0x140301AF",
+          "0x140328AC",
+          "0x140328F3",
+          "0x14032E9D",
+          "0x1403326A"
+        ],
+        "0x26C0": [
+          "0x1401EB8B",
+          "0x14023689",
+          "0x140236F5",
+          "0x14023756",
+          "0x140301D5",
+          "0x140328A6",
+          "0x140328BB"
+        ],
+        "total": 12,
+        "reading": "`0x26A0` is touched 5 times (init, reader, writer, plus two more) - a compact, well-contained record. `0x26C0` is touched 7 times and notably at **0x1401EB8B and 0x140236xx**, far from the save routines, so the length/flag field is also used by live game logic, not only by serialization.",
+        "next_step": "the fills at 0x140328AC / 0x140328F3 (reader path) and 0x1403326A are where the individual dwords are assigned; decoding those identifies which of the 8 hold x, y and id."
+      }
     },
     "BT_ENTS_lead": {
       "note": "BT_ENTS is emitted in the SAME **writer** routine at 0x14032EA7 using a count at [eax+0x256C], so it is a COUNTED ARRAY, unlike BT_RGINF's single fixed 32-byte record"
