@@ -2,10 +2,10 @@
 
 Mode: `USER_ACTIVE_BACKGROUND_ONLY` — the user has returned and is using the computer. No GoldenLand/DXWnd launch, no foreground acquisition, no input, no cursor or window changes. See AUTONOMOUS_RE_LOOP.md §3.
 
-Iteration: 8
-Last completed: evidence reconciled — hook key mapping corrected (0x5B/0x5C are VK_LWIN/VK_RWIN, not arrows), Ctrl+X/V/C identified as clipboard bindings, and the DirectInput claim narrowed to what the validated image actually shows.
-Current NEXT: the custom-cursor subsystem around `LoadCursorFromFileA` (`0x12029382`) and the `GetCursor` cluster (`0x12029609`) — the highest-value remaining Client.dll candidate for movement.
-Why this is highest-value: within Client.dll the keyboard surface is exhausted and no DirectInput is present in this image; cursor handling is the only input surface left here. Movement ownership outside this module stays open.
+Iteration: 9
+Last completed: the 30-entry cursor table recovered from Client.dll `.rdata` — IDs 0–29 mapped to `Data/Cursors/*.ani`, naming the game's full interaction vocabulary. Evidence: `evidence/client-cursor-table-20261003.json`.
+Current NEXT: identify the cursor object's class via its constructor `0x1202935F`, then take typed references to find what selects a cursor ID — that is the state→interaction mapping a reimplementation needs.
+Why this is highest-value: the cursor table is the game's own list of actionable states; the selector that picks one is what turns hover position into an action.
 
 # Autonomous RE state
 
@@ -59,7 +59,9 @@ Secondary objective once capture works: recover contracts that unblock multiple 
 - `PROVEN_STATIC` (access pattern) / `UNKNOWN` (role): the arrow fields are recorded neutrally in `evidence/client-arrow-field-semantics-20261003.json`. VK_UP/VK_DOWN move `field_420E8` (bounded by `field_210D8 - field_210D4`); VK_LEFT/VK_RIGHT edit the byte buffer at `this+0x520F8` with `this+0x5220C` as its count. **That buffer is NOT the one the clipboard bindings touch** — Ctrl+X/V/C operate on a different region, `this+0x52178`. The only proven link between them is a *length* flow: `0x120352D0` stores `strlen(this+0x52178)` into `this+0x5220C` at `0x120352F9`, and LEFT/RIGHT then use that count on `0x520F8`. No content copy between the two was found, and their semantics are not merged.
 - `INFERENCE` (labelled): VK_UP's observed camera pan makes `field_420E8` *likely* a view cursor, but no renderer reads it and its 5 accessors sit in this key cluster. The clipboard bindings belong to `+0x52178`, not to the `+0x520F8` buffer LEFT/RIGHT edit, so no evidence links LEFT/RIGHT to text entry either — that earlier reading is withdrawn.
 - `UNKNOWN`: movement ownership. The cursor/click path is the top Client.dll candidate — click sink `0x120C9A62`, `LoadCursorFromFileA` `0x12029382`, `GetCursor` cluster `0x12029609`. Movement by another module or an unreached engine update is not excluded.
-- `PRELIMINARY_NEGATIVE` (runtime, observed while the user was away): instantaneous taps of W, S, DOWN and RIGHT produced 0.019–0.029 changed_ratio, an uncalibrated band with no idle control. The "a tap fell between DirectInput polls" explanation is closed *for Client.dll*, since this image has no DirectInput and no per-frame key polling. WASD being unbound in that module's VK table explains their null result. DOWN and RIGHT remain open: statically they own distinct handlers (`0x12035865`, `0x120358D7`), so their inactivity may be a clamp or a state condition. Held-key and idle-control work needs `USER_AWAY_RUNTIME_ALLOWED`.
+- `PROVEN_STATIC`: **the interaction vocabulary is embedded as a cursor table.** `0x121245C0`, stride 3 dwords, 30 entries, IDs 0–29 → `data\Cursors\*.ani`, copied by the constructor at `0x1202935F` and loaded via `LoadCursorFromFileA` at `0x12029382`. The states are: free movement, melee attack, ranged/distance attack, cast, take, open, talk, NPC turn, travel to another location, save, and a blocked state (`noway`), plus all eight compass directions. 19 distinct assets are referenced.
+- `PROVEN_STATIC` (layout): the cursor object keeps an HCURSOR table at `this+0x04+index*4`, the current index at `this+0x108`, and the last-applied cursor at `this+0x10C`; `0x12029609` reconciles via `GetCursor`/`SetCursor` and only calls `SetCursor` on a mismatch.
+- `LIMITATION`: offset `0x108` is **not unique** to this object — a sweep returns 257 `0x108(%reg)` references across unrelated code. The code selecting a cursor ID from game state was therefore not isolated, and no claim is made about it.
 - `HYPOTHESIS`: DxWnd's screenshot output, if any, is configured by a profile key rather than a fixed directory. Unverified — no bundled DxWnd documentation exists in the repo or the runtime copy.
 
 ## Open questions
@@ -74,7 +76,7 @@ Secondary objective once capture works: recover contracts that unblock multiple 
 
 Ranked by expected information gain for the whole-game reimplementation:
 
-1. Identify the per-frame engine update function and how it consumes cursor state. The custom-cursor cluster around `LoadCursorFromFileA` (`0x12029382`), `SetCursor` and `ShowCursor` is the anchor; it drives `Data/Cursors/*.ani` and is the most likely holder of the world cursor.
+1. Anchor the cursor object's type via its constructor `0x1202935F`, then take typed references to find the cursor-ID selector — the state→interaction mapping. Offset sweeps alone are too noisy here (see the `0x108` collision).
 2. Trace the click sink `0x120C9A62` → global `0x121112F0` vtable `+0x90` slot `+0x08` and identify the receiving object.
 3. Trace `0x1202FEBC`, called by the arrow helper with the string at `[ebp+0x52178]`.
 4. Save-format reconnaissance on the baseline `Saves/*.sav` and `Вертас.hero` fixtures.
@@ -121,6 +123,7 @@ This window:
 - `evidence/client-vk-dispatch-table-20261003.json` — VK jump table at `0x1212555C`, WndProc dispatcher, per-key handler map, breakpoint candidates.
 - `evidence/client-input-architecture-20261003.json` — scoped absence of DirectInput in the validated image; `GetKeyState`/hook/Ctrl-shortcut mapping with exact addresses.
 - `evidence/client-arrow-field-semantics-20261003.json` — neutral xref record for the five arrow-handler fields, replacing inferred "camera index" / "text buffer" labels.
+- `evidence/client-cursor-table-20261003.json` — the 30-entry cursor ID→asset table, cursor object layout, and the offset-collision limitation.
 
 Already existing and authoritative for the render question (do not regenerate):
 
@@ -148,4 +151,4 @@ Pre-existing uncommitted working tree (not mine, not committed — preserve and 
 
 ## Last iteration
 
-Iteration 8 final evidence-quality reconciliation. Re-verified the low-level hook block instruction by instruction: it compares 0x09/0x1B/0x5B/0x5C, so 0x5B/0x5C are VK_LWIN/VK_RWIN and no arrow key is suppressed there — the earlier VK_LEFT/VK_RIGHT label was wrong and is corrected with per-address citations. Confirmed the hook is SetWindowsHookExA(WH_KEYBOARD_LL). Proved the three GetKeyState(VK_LCONTROL) handlers are Ctrl+X/V/C: the V target calls OpenClipboard/GetClipboardData(CF_TEXT)/CloseClipboard, and X and C call a helper that copies the string at this+0x52178, with X clearing it. Narrowed the DirectInput conclusion to the validated image's imports and bytes, listing what remains unexcluded. Restored the dropped tool entry. All 894 evidence files parse. Next iteration starts at **Current NEXT**: the cursor subsystem.
+Iteration 9 recovered the cursor subsystem's data table. Method: read the constructor at 0x1202935F, which copies 0x5A dwords from a .rdata template at 0x121245C0; a 3-dword stride decodes all 30 entries as valid strings (a 2-dword stride produced non-VA garbage), giving cursor IDs 0-29 mapped to Data/Cursors/*.ani. This yields the game's interaction vocabulary directly, and independently corroborates the two triggers the runtime work could not produce: 'another_location' (travel) and 'save'. Also recorded the object layout and an honest limit - the candidate field 0x108 is not unique across the module, so the state-to-cursor selector was NOT isolated. Next iteration starts at **Current NEXT**: anchoring the cursor object's type to get typed references.

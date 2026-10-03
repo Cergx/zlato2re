@@ -1,0 +1,89 @@
+{
+  "claim": "Client.dll embeds a 30-entry cursor table mapping cursor IDs 0-29 to Data/Cursors/*.ani paths. The table gives the game's interaction vocabulary directly, and it is the concrete content behind the custom-cursor subsystem.",
+  "status": "PROVEN_STATIC",
+  "derived_from": [
+    "runtime/disposable/base/game/Client.dll (sha256 fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16)",
+    "G:\\ws\\zlato2\\.tmp\\Client.full.dis (read-only; NOT regenerated or modified)",
+    "evidence/client-input-architecture-20261003.json",
+    "runtime/disposable/base/game/Data/Cursors/ (on-disk asset set that matches the table)"
+  ],
+  "method": "Located the constructor at 0x1202935F, read the template it copies, then decoded that template directly out of the validated image. No broad pass.",
+  "discovery": {
+    "constructor": "0x1202935F",
+    "copy": "movl $0x121245C0,%esi ; leal (%esp),%edi ; movl $0x5a,%ecx ; rep movsl  — copies 0x5A = 90 dwords",
+    "then": "LoadCursorFromFileA at 0x12029382 is called once per entry, and the returned HCURSOR is stored at this+0x04 + index*4 (`movl %eax, 0x4(%ebx,%edx,4)` at 0x1202938B)",
+    "table_va": "0x121245C0",
+    "stride": "3 dwords per entry: {cursor_id, path_pointer, 0}",
+    "entry_count": 30,
+    "why_three": "the copy is 90 dwords and divides exactly into 30 entries of 3; a 2-dword stride decodes path slots as non-VA garbage, a 3-dword stride decodes all 30 as valid .rdata strings"
+  },
+  "cursor_table": [
+    {"id": 0,  "path": "data\\Cursors\\normal.ani",            "tag": 0},
+    {"id": 1,  "path": "data\\Cursors\\normal.ani",            "tag": 0},
+    {"id": 2,  "path": "data\\Cursors\\attack.ani",            "tag": 0},
+    {"id": 3,  "path": "data\\Cursors\\noway.ani",             "tag": 0},
+    {"id": 4,  "path": "data\\Cursors\\right.ani",             "tag": 0},
+    {"id": 5,  "path": "data\\Cursors\\down.ani",              "tag": 0},
+    {"id": 6,  "path": "data\\Cursors\\left.ani",              "tag": 0},
+    {"id": 7,  "path": "data\\Cursors\\up.ani",                "tag": 0},
+    {"id": 8,  "path": "data\\Cursors\\rup.ani",               "tag": 0},
+    {"id": 9,  "path": "data\\Cursors\\rdown.ani",             "tag": 0},
+    {"id": 10, "path": "data\\Cursors\\ldown.ani",             "tag": 0},
+    {"id": 11, "path": "data\\Cursors\\lup.ani",               "tag": 0},
+    {"id": 12, "path": "data\\Cursors\\talk.ani",              "tag": 0},
+    {"id": 13, "path": "data\\Cursors\\normal.ani",            "tag": 0},
+    {"id": 14, "path": "data\\Cursors\\take.ani",              "tag": 0},
+    {"id": 15, "path": "data\\Cursors\\normal.ani",            "tag": 0},
+    {"id": 16, "path": "data\\Cursors\\attack.ani",            "tag": 2},
+    {"id": 17, "path": "data\\Cursors\\cast.ani",              "tag": 0},
+    {"id": 18, "path": "data\\Cursors\\normal.ani",            "tag": 0},
+    {"id": 19, "path": "data\\Cursors\\normal.ani",            "tag": 0},
+    {"id": 20, "path": "data\\Cursors\\distance_attack.ani",   "tag": 0},
+    {"id": 21, "path": "data\\Cursors\\normal.ani",            "tag": 0},
+    {"id": 22, "path": "data\\Cursors\\normal.ani",            "tag": 0},
+    {"id": 23, "path": "data\\Cursors\\normal.ani",            "tag": 0},
+    {"id": 24, "path": "data\\Cursors\\npc_turn.ani",          "tag": 8},
+    {"id": 25, "path": "data\\Cursors\\open.ani",              "tag": 0},
+    {"id": 26, "path": "data\\Cursors\\normal.ani",            "tag": 0},
+    {"id": 27, "path": "data\\Cursors\\another_location.ani",  "tag": 1},
+    {"id": 28, "path": "data\\Cursors\\take.ani",              "tag": 0},
+    {"id": 29, "path": "data\\Cursors\\save.ani",              "tag": 0}
+  ],
+  "tag_field": {
+    "position": "third dword of each entry",
+    "observed_values": [0, 1, 2, 8],
+    "nonzero_at": ["id 16 (attack.ani, tag 2)", "id 24 (npc_turn.ani, tag 8)", "id 27 (another_location.ani, tag 1)"],
+    "status": "UNKNOWN - the meaning of this field was not determined and it is not named here"
+  },
+  "distinct_assets_used": [
+    "normal.ani", "attack.ani", "noway.ani", "right.ani", "down.ani", "left.ani", "up.ani",
+    "rup.ani", "rdown.ani", "ldown.ani", "lup.ani", "talk.ani", "take.ani", "cast.ani",
+    "distance_attack.ani", "npc_turn.ani", "open.ani", "another_location.ani", "save.ani"
+  ],
+  "why_it_matters": {
+    "interaction_vocabulary": "The IDs name the game's actionable states: move freely, attack in melee, attack at distance, cast, take an item, open a container, talk, turn an NPC, travel to another location, save, and a blocked/impossible state (noway). This is a direct, static statement of the interaction model a reimplementation must reproduce.",
+    "directional_movement_hint": "IDs 4-11 are the eight compass directions (up/down/left/right and the four diagonals rup/rdown/ldown/lup). They are CURSOR assets, so they describe cursor appearance over a target rather than a pressed direction - consistent with cursor-driven, not keyboard-driven, movement.",
+    "consistency_with_runtime": "The 'another_location' and 'save' entries corroborate the two things the runtime work identified but could not trigger: scene travel and the save action, whose trigger was recorded UNKNOWN in evidence/native-tutorial-dialogue-20261003.json."
+  },
+  "object_layout": {
+    "status": "PROVEN_STATIC",
+    "note": "for the cursor object, with `this` in %ebx",
+    "handle_table": "this+0x04 + index*4, an array of HCURSOR returned by LoadCursorFromFileA",
+    "current_index": "this+0x108, read at 0x120295D1/0x120295D9/0x120295F1/0x1202960F/0x1202963F",
+    "last_applied_cursor": "this+0x10C, written at 0x12029601",
+    "refresh_path": "0x12029609 calls GetCursor, compares the system cursor against the table entry for this+0x108, and only calls SetCursor when they differ (0x1202961E); 0x1202963C re-applies unconditionally and also sets this+0xF8"
+  },
+  "limitation_found": {
+    "problem": "the candidate field offset 0x108 is NOT unique to this object",
+    "detail": "a sweep for `0x108(%reg)` across .text returns 257 references spanning unrelated code (list links, MMX pixel unpacking at -0x108(%ebp), stack slots). Offsets alone cannot identify which writes select the cursor.",
+    "consequence": "the code that CHOOSES a cursor id from game state was not isolated in this pass, and no claim is made about it.",
+    "next_step": "identify the cursor object's class by its constructor 0x1202935F, then take typed references to the instance rather than a raw offset"
+  },
+  "candidate_breakpoints": [
+    {"rva": "0x29382", "why": "LoadCursorFromFileA loop — confirms the 30 cursor assets load and gives the table slot per id"},
+    {"rva": "0x29609", "why": "per-frame GetCursor/SetCursor reconciliation; a hit means the cursor was being updated that frame"},
+    {"rva": "0x2963C", "why": "unconditional cursor re-apply; likely the explicit 'set cursor N' entry point"},
+    {"rva": "0x2935F", "why": "cursor subsystem constructor; anchors the object type for typed xrefs"}
+  ],
+  "not_done": "One subsystem, read statically. The game-state-to-cursor-id selection logic was not located, and no other module was examined."
+}
