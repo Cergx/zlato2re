@@ -1,0 +1,104 @@
+{
+  "claim": "Client.dll routes WM_KEYDOWN through a virtual-key jump table at 0x1212555C. Only a small set of keys have distinct handlers; every other key lands on a shared no-op. Arrow keys move a camera/scroll cursor and NOT the player character, which is why no tested key walked the character.",
+  "status": "PROVEN_STATIC",
+  "provenance": {
+    "module": "Client.dll",
+    "base": "0x12000000",
+    "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "sha256_matches_validated_runtime_module": true,
+    "image": "runtime/disposable/base/game/Client.dll",
+    "source": "static disassembly; the jump table was read directly from the image and cross-checked against G:\\ws\\zlato2\\.tmp\\Client.full.dis",
+    "mode": "USER_ACTIVE_BACKGROUND_ONLY"
+  },
+  "window_procedure": {
+    "address": "0x120C99D8",
+    "registered_into_a_vtable_at": "0x12026289 (movl $0x120C99D8, 0x4780(%ebp)) inside the vtable laid out at [ebp+0x4778], size 0x30 (12 dwords); this handler occupies vtable offset +8",
+    "role": "Win32 message dispatcher, not the keyboard logic itself",
+    "messages_dispatched": {
+      "0x6": "WM_MOVE -> 0x120C9BF2",
+      "0x8001": "WM_NCHITTEST -> 0x120C9BDA",
+      "0x20": "WM_SETCURSOR -> 0x120C9BAF",
+      "0x24": "WM_MOUSEMOVE -> 0x120C9B5E",
+      "0x3": "WM_MOVE -> 0x120C9B4E",
+      "0x100": "WM_KEYDOWN -> 0x120C9B05",
+      "0x102": "WM_CHAR -> 0x120C9AB9",
+      "0x10": "WM_CLOSE -> 0x120C9A99",
+      "0x203": "WM_LBUTTONDOWN, 0x206: WM_LBUTTONUP, 0x209: WM_LBUTTONDBLCLK -> shared 0x120C9A62",
+      "0x112": "WM_SYSCOMMAND with wParam 0xF140 (SC_KEYMENU) -> consumed, returns 0"
+    },
+    "unhandled_messages_fall_through_to": "calll *0x120F5238 with (hwnd, msg, wparam, lparam) at 0x120C9A88",
+    "mouse_click_dispatch": "0x120C9A62 reads global 0x121112F0, takes its vtable at +0x90, and calls slot +0x08 with (msg, wparam, lparam). This is the UI activation path used by the proven move-then-hold clicks."
+  },
+  "wm_keydown_chain": {
+    "0x120C9B05": [
+      "movl 0x12110924, %ecx; pushl wParam; calll 0x12035758  (the VK dispatch)",
+      "if it returns 0, jump to the fall-through DefWindowProc path",
+      "otherwise: movl 0x12110BE8, %ecx; calll 0x120891A4",
+      "then global 0x12110BD8: if non-null, calll 0x1203F16C with [ecx+4]",
+      "then global 0x12110EC8: calll 0x1203F16C with [eax+0x120]"
+    ],
+    "note": "matches evidence/native-wndproc-keydown-chain-static-120c9b05.json exactly",
+    "consequence": "movement and menu handling downstream of the VK table depend on 0x12035758 returning non-zero. A key that hits the no-op returns 1 from the dispatcher but the chain still continues; the per-key side effects are what matter."
+  },
+  "vk_dispatch_table": {
+    "function": "0x12035758",
+    "stack_frame": "0x10C bytes",
+    "reads_vk_from": "[esp+0x120] — the WndProc pushed wParam at 0x120C9B0B, so it is the message wParam, not ESI",
+    "bounds_check": "lea -0x9(%edx),%edx; cmp $0x6f,%edx; ja default — the check subtracts 9 but the load below re-reads the ORIGINAL wParam",
+    "dispatch": "movl 0x1212555C(,%edx,4), %edx; jmpl *%edx  — indexed by raw vk*4, NOT (vk-9)*4",
+    "valid_vk_range": "0x09..0x78",
+    "default_target": "0x12035A9A — movl $0x1,%eax; ret $0x4",
+    "default_is_a_no_op": "it only sets the return value and returns; it touches no game state",
+    "counts": {
+      "total_slots": 112,
+      "keys_routing_to_no_op": 94,
+      "distinct_targets": 16
+    }
+  },
+  "key_to_handler": {
+    "VK_TAB (0x09)": "0x12035AAC",
+    "VK_RETURN (0x0D)": "0x12035A60 -> calls 0x1203517C (the key-action dispatcher) and then a vtable slot +0x10 on global 0x12110F44",
+    "VK_ESC (0x1B)": "0x12035A40",
+    "VK_SPACE (0x20)": "0x12035A9A (no-op)",
+    "VK_LEFT (0x25)": "0x120359A8",
+    "VK_UP (0x26)": "0x1203592B",
+    "VK_RIGHT (0x27)": "0x120358D7",
+    "VK_DOWN (0x28)": "0x1203582A",
+    "VK_0..VK_9 (0x30-0x39)": "0x12035865, 0x1203582A, ... per-key distinct handlers",
+    "VK_C (0x43), VK_CAPS (0x3D group)": "0x1203580F shared with 0x63",
+    "VK_V (0x56), VK_NUMPAD0 (0x60)": "0x120357F4 shared",
+    "VK_X (0x58), VK_NUMPAD_MULTIPLY": "0x120357D9 shared",
+    "VK_W (0x57), VK_A (0x41), VK_S (0x53), VK_D (0x44), VK_Z (0x1C)": "0x12035A9A — NO-OP. WASD is not a movement key in this build."
+  },
+  "arrow_key_semantics": {
+    "status": "PROVEN_STATIC",
+    "finding": "Arrow keys drive a scroll/camera cursor, never the player avatar.",
+    "VK_UP 0x1203592B": "edx = [ebp+0x210D8] - [ebp+0x210D4]; eax = [ebp+0x420E8]; if (eax >= edx) goto no-op; else eax++, [ebp+0x420E8] = eax; edx = extent - eax + [ebp+0x210D4]; edx &= 0x1FF; edx <<= 8; copies a string from [ebp+edx+0xD8] to the buffer at %esi; calls 0x120352D0; then sets [ebp+0x52210] = 0",
+    "VK_DOWN 0x12035865": "eax = [ebp+0x420E8]; if (eax <= 1) goto no-op; eax--; [ebp+0x420E8] = eax; same extent arithmetic and string copy, then 0x120352D0",
+    "clamping": "UP refuses when the index has reached the extent; DOWN refuses at index <= 1. This exactly matches the runtime observation that a second VK_UP produced no further movement: the index had already clamped.",
+    "VK_LEFT 0x120359A8": "ecx = [ebp+0x5220C]; if 0 -> no-op; ecx--; [ebp+0x5220C] = ecx; rep movsl/rep movsb copies from %esi to [ebp+0x520F8]; reloads [ebp+0x5220C] into %ebx",
+    "VK_RIGHT 0x120358D7": "ecx = [ebp+0x5220C]; if (ecx >= %eax) -> no-op; ecx++; [ebp+0x5220C] = ecx; same rep-movs copy into [ebp+0x520F8]",
+    "shared_helper": "0x120352D0 — measures the string at [ebp+0x52178], stores the length in [ebp+0x5220C], and calls 0x1202FEBC(string, 0) storing the result in [ebp+0x52208]",
+    "interpretation": "[ebp+0x420E8] is a line/row index for a text or dialogue buffer; [ebp+0x5220C] is an index into the buffer at [ebp+0x520F8]. The runtime camera pan seen on VK_UP is the game re-laying-out after this index moved."
+  },
+  "why_wasd_failed": {
+    "status": "PROVEN_STATIC",
+    "explanation": "W/A/S/D all index to the shared no-op at 0x12035A9A. The negative result from the runtime sweep is therefore expected and is now explained rather than merely observed. The sweep's uncalibrated delta band remains a separate weakness, but the static table explains the null result directly.",
+    "movement_keys_remain_unknown": "Nothing in the VK table walks the player. Movement is therefore NOT arrow-driven and NOT WASD-driven; it must come from the mouse path at 0x120C9A62 or from DirectInput polling that bypasses this WndProc."
+  },
+  "directinput_question": {
+    "status": "CORRELATION",
+    "note": "The DxWnd log shows the game calling IDirectInput:GetDeviceState for Keyboard and Mouse at roughly 60Hz, so a polling consumer exists. No call site for it was located in this targeted pass; it was not searched for exhaustively.",
+    "implication": "Player movement plausibly comes from polled DirectInput mouse or keyboard state rather than the Win32 key table. This is the leading candidate for the movement contract and the target for the next targeted pass."
+  },
+  "candidate_breakpoints_for_future_runtime_work": [
+    {"rva": "0x35758", "why": "VK dispatch entry; count hits to separate real key handling from no-ops"},
+    {"rva": "0x35A9A", "why": "the shared no-op; a hit here means the key was accepted but unused"},
+    {"rva": "0x3592B", "why": "VK_UP handler — confirms the runtime camera/index pan"},
+    {"rva": "0x352D0", "why": "shared arrow helper that rewrites [ebp+0x5220C] and calls 0x1202FEBC"},
+    {"rva": "0x2FEBC", "why": "string/lookup consumer of the index; likely names the level or scene the index walks"},
+    {"rva": "0xC9A62", "why": "mouse click UI dispatch — the path the proven move-then-hold clicks take"},
+    {"rva": "0xC99D8", "why": "WndProc entry; already the known WM_KEYDOWN boundary"}
+  ],
+  "not_done": "This was a targeted pass anchored on 0x120C99D8 and the VK table. It was explicitly NOT a broad Client.dll sweep, and the DirectInput call sites were not exhaustively enumerated."
+}

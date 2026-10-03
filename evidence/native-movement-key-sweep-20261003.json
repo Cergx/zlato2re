@@ -1,30 +1,35 @@
 {
-  "claim": "A movement-key sweep did not move the character. Only VK_UP has shown any game response, and it panned the camera.",
+  "claim": "An instantaneous-tap sweep of W, S, DOWN and RIGHT produced no measurable response. This is a PRELIMINARY NEGATIVE observation, not a proven set of no-ops: taps may fall between DirectInput polls, and the delta band was never calibrated against an idle control.",
   "derived_from": [
     "runs/20261003T171653.623502Z-input-8b62dfaa/manifest.json",
     "runs/20261003T171653.623502Z-input-8b62dfaa/screenshots/step-005-DRAG.png",
     "runs/20261003T171653.623502Z-input-8b62dfaa/screenshots/step-006-SCAN_W.png",
-    "runs/20261003T171653.623502Z-input-8b62dfaa/screenshots/step-009-SCAN_S.png",
-    "runs/20261003T171149.896864Z-input-47328779/manifest.json"
+    "runs/20261003T171653.623502Z-input-8b62dfaa/screenshots/step-007-SCAN_DOWN.png",
+    "runs/20261003T171653.623502Z-input-8b62dfaa/screenshots/step-008-SCAN_RIGHT.png",
+    "runs/20261003T171653.623502Z-input-8b62dfaa/screenshots/step-009-SCAN_S.png"
   ],
-  "status": "PROVEN_RUNTIME",
-  "method": "Completed the tutorial unattended, then sent single scan-code key presses with a 3s settle and compared each frame to the previous one.",
+  "status": "PRELIMINARY_NEGATIVE",
+  "method": "Completed the tutorial unattended, then sent single scan-code key presses as instantaneous down/up pairs with a 3s settle, comparing each frame to the previous one.",
   "results": [
-    {"step": 6, "key": "W", "scancode": "0x11", "changed_ratio": 0.0189, "verdict": "no visible effect"},
-    {"step": 7, "key": "DOWN", "scancode": "0x50", "changed_ratio": 0.0273, "verdict": "no visible effect"},
-    {"step": 8, "key": "RIGHT", "scancode": "0x4D", "changed_ratio": 0.0290, "verdict": "no visible effect"},
-    {"step": 9, "key": "S", "scancode": "0x1F", "changed_ratio": 0.0192, "verdict": "no visible effect"}
+    {"step": 6, "key": "W", "scancode": "0x11", "changed_ratio": 0.0189},
+    {"step": 7, "key": "DOWN", "scancode": "0x50", "changed_ratio": 0.0273},
+    {"step": 8, "key": "RIGHT", "scancode": "0x4D", "changed_ratio": 0.0290},
+    {"step": 9, "key": "S", "scancode": "0x1F", "changed_ratio": 0.0192}
   ],
-  "baseline_for_comparison": {
-    "VK_UP": {"changed_ratio": 0.652, "run": "runs/20261003T171149.896864Z-input-47328779",
-              "interpretation": "the whole scene translated and the minimap viewport rectangle moved — camera pan, not movement"},
-    "ambient_noise": "0.019-0.029 is the animated background settling between samples with no state change"
-  },
-  "conclusions": {
-    "status": "PROVEN_RUNTIME",
-    "proven": "W, S, DOWN and RIGHT each produce no observable change. None of them walked the character.",
-    "unknown": "How the character walks. Held relative mouse motion, a pathfinding action bar, and click-on-target remain untested.",
-    "caveat": "DOWN produced no shift although UP panned the camera in a different run. Either only some arrows are bound, or DOWN was clamped because the tutorial camera state differs between runs. Not resolved by this sweep."
+  "why_this_is_not_a_proven_negative": [
+    "No idle control was captured, so the 0.019-0.029 band is uncalibrated. A one-tile walk or a small animation advance could fall inside it.",
+    "The keys were sent as instantaneous down/up pairs. DirectInput polls a 256-byte state buffer at roughly 60Hz, so a sub-millisecond tap can fall between polls, and SendInput may coalesce the pair.",
+    "Only VK_UP has been proven to produce a real response (0.652 camera pan, runs/20261003T171149.896864Z-input-47328779). Arrow keys must not be treated as a class that pans the camera; only VK_UP is proven to."
+  ],
+  "what_remains_open": {
+    "status": "OPEN",
+    "blocked_by": "held-key experiments require USER_AWAY_RUNTIME_ALLOWED mode",
+    "required_experiments": [
+      "idle control: two captures ~3s apart with no input, to calibrate the ambient delta band",
+      "held-key sweep: keydown, sleep ~0.4s, keyup, then capture, for W/A/S/D and the arrows",
+      "minimap-region diff: a camera pan moves the viewport rectangle while the player marker stays put; a walk moves the player marker. This separates the two cases numerically instead of by eyeball."
+    ],
+    "static_lead": "Data/Cursors/up.ani, down.ani, left.ani and right.ani exist in the game data, so directional movement is present in the client. That justifies testing once more with held keys before accepting a negative."
   },
   "integrity": {
     "hkcu_restored": true,

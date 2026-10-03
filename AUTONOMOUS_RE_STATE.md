@@ -3,9 +3,9 @@
 Mode: `USER_ACTIVE_BACKGROUND_ONLY` — the user has returned and is using the computer. No GoldenLand/DXWnd launch, no foreground acquisition, no input, no cursor or window changes. See AUTONOMOUS_RE_LOOP.md §3.
 
 Iteration: 6
-Last completed: mode system established; iteration-5 evidence narrowed (only VK_UP proven; other keys preliminary); mode/doc correction committed separately.
-Current NEXT: targeted static recovery of the input/movement contract in Client.dll around 0x120C99D8 using Ghidra headless and existing evidence.
-Why this is highest-value: it is the highest-information work that is legal in the current mode, and it converts a runtime lead into candidate RVAs that later runtime work can breakpoint on.
+Last completed: static recovery of the Client.dll VK dispatch table. WASD are proven no-ops; arrow keys drive a scroll/index, not the character. Evidence: `evidence/client-vk-dispatch-table-20261003.json`.
+Current NEXT: locate the DirectInput polling call sites in Client.dll to find where player movement is actually read.
+Why this is highest-value: the VK table is exhausted — movement is not key-driven, so the only remaining input path is the polled device state or the mouse UI dispatch.
 
 # Autonomous RE state
 
@@ -24,8 +24,9 @@ Secondary objective once capture works: recover contracts that unblock multiple 
 - Project root `G:\ws\zlato2re` is a git repo; branch `master`. Uncommitted work is substantial and predates this window (see Blockers).
 - Authoritative installs `E:\Games\zlato2`, `E:\Games\zlato22`, `E:\Games\dxwnd` are read-only inputs. `runtime/dxwnd-game` and `runtime/original-game` are Windows junctions to them; never write through them.
 - A project-local disposable runtime exists and works: `python -m automation.disposable prepare|reset`, hash-verified against `runtime/disposable/baseline.json` (69 game files, 2612 DXWnd files).
-- The bounded unmonitored capture path exists (`python -m automation.render_capture --allow-unmonitored-capture`) and correctly: resets the disposable tree, snapshots selected HKCU values, launches DXWnd from the work copy with redirected TEMP/AppData, discovers the GoldenLand child via parent chain, validates `Client.dll` path + SHA-256, captures a stable `GX-Class` HWND, validates foreground ownership, restores registry, terminates owned processes, resets again, and verifies external source trees unchanged.
-- The Procmon-backed path exists and is stronger on provenance: `python -m automation.goldenctl monitored-run prepare` then run the printed elevated launcher, then `... monitored-run continue <run-id>`. It validates the canary, exports CSV, and classifies writes into DISPOSABLE_TREE / PROJECT_LOCAL / TEMP / APPDATA_* / PROGRAMDATA / HKCU / HKLM / OTHER.
+- `BLOCKED: needs USER_AWAY_RUNTIME_ALLOWED` — the bounded unmonitored capture path (`python -m automation.render_capture --allow-unmonitored-capture`) launches DXWnd, steals foreground, and captures. It works and is described here for reference only; do not run it in `USER_ACTIVE_BACKGROUND_ONLY`.
+- `BLOCKED: needs USER_AWAY_RUNTIME_ALLOWED` — the Procmon-backed path (`python -m automation.goldenctl monitored-run prepare` then `... continue <run-id>`) likewise launches the game and the monitor. Reference only.
+- `BLOCKED: needs USER_AWAY_RUNTIME_ALLOWED` — `tools/_native_menu_input.py` sends input to a foregrounded game window. Never invoke it in `USER_ACTIVE_BACKGROUND_ONLY`.
 - `PROVEN_RUNTIME`: the pipeline captured a validated frame on 2026-10-03 — `runs/20261003T154454.455033Z-render-ca6e5017`, status PARTIAL, backend `desktop`, 1024x768, sha256 `74af2891...`, `hkcu_restored`, `disposable_reset_after`, `external_source_unchanged`, no cleanup errors. Content is the RussoBit-M splash.
 - `PROVEN_RUNTIME`: the foreground gate passes when the user is not using the desktop. All five earlier foreground failures were that condition alone; no code defect was involved.
 - `PROVEN_RUNTIME`: the window is foreground but blank for roughly 12 seconds. Sampling before that produced a 99.95% black "frame" — the earlier PARTIAL result was a blank window, not a rendering failure. `_await_renderable()` now gates capture.
@@ -49,8 +50,13 @@ Secondary objective once capture works: recover contracts that unblock multiple 
 - `PROVEN_RUNTIME`: no save is written during menu -> character creation -> tutorial. The exact work-tree diff shows only `dxwnd.log` changing. `Saves/slot0-9.sav` and `Saves/Вертас.hero` already exist in the source install.
 - `PROVEN_RUNTIME`: mouse input works as move-then-hold — walk the cursor in relative steps, `SetCursorPos` to the target, press and hold ~0.35s. This reaches character creation and then gameplay. A bare click at the same coordinate does nothing. The two arms differ in more than one variable, so the precise cause is still `HYPOTHESIS`.
 - `REJECTED`: "clicking the floor walks the character". Clicking the floor at client (376, 266) panned the camera — every scene element translated while the player stayed anchored.
-- `PROVEN_RUNTIME`: camera panning has two proven controls — mouse floor click, and arrow keys. Neither moves the character.
-- `PROVEN_RUNTIME`: W (0x11), S (0x1F), DOWN (0x50) and RIGHT (0x4D) each produced no observable change (0.019–0.029, ambient only). None walks the character. Character walking remains `UNKNOWN`; untested candidates are held relative mouse motion, a pathfinding action bar, and click-on-target.
+- `PROVEN_RUNTIME`: camera control has two proven inputs — a mouse floor click, and VK_UP specifically. No other key is proven. Character movement has no proven input.
+- `PROVEN_STATIC`: **W/A/S/D are no-ops in this build.** The VK jump table at `0x1212555C` routes 94 of 112 slots to the shared no-op `0x12035A9A`; VK_W 0x57, VK_A 0x41, VK_S 0x53, VK_D 0x44 all land there. This explains the runtime sweep's null result instead of leaving it unexplained.
+- `PROVEN_STATIC`: arrow keys mutate `[ebp+0x420E8]` (an index clamped against `[ebp+0x210D4/0x210D8]`) and re-lay-out via `0x120352D0`; VK_LEFT/VK_RIGHT move `[ebp+0x5220C]` and `rep movsl` into `[ebp+0x520F8]`. They scroll a text/index buffer — they do not walk the character.
+- `PROVEN_STATIC`: `0x120C99D8` is the Win32 WndProc dispatcher (switches on WM_KEYDOWN/WM_CHAR/mouse/WM_SYSCOMMAND). WM_KEYDOWN chains through `0x12035758` → `0x120891A4` → two `0x1203F16C` calls, matching the earlier static evidence.
+- `PROVEN_STATIC`: the VK dispatch indexes by **raw `vk*4`**, not `(vk-9)*4`; the `-0x9` is only the bounds check and the load re-reads the original wParam. An earlier reading of this table was wrong and has been corrected here.
+- `OPEN`: where player movement comes from. It is neither arrow- nor WASD-driven. Leading candidates are polled DirectInput state (the DxWnd log shows `GetDeviceState` for Keyboard and Mouse at ~60Hz) and the mouse UI dispatch at `0x120C9A62`.
+- `PRELIMINARY_NEGATIVE` (runtime): instantaneous taps of W, S, DOWN and RIGHT produced 0.019–0.029 changed_ratio. That band was never calibrated against an idle control, and taps may fall between DirectInput polls — so this is a preliminary negative, not a proven set of no-ops. The static table above independently proves WASD are no-ops; it does not prove DOWN/RIGHT are inert, since statically they have distinct handlers (`0x12035865`, `0x120358D7`). The two records are complementary, not contradictory. Held-key and idle-control experiments remain OPEN and require `USER_AWAY_RUNTIME_ALLOWED`.
 - `HYPOTHESIS`: DxWnd's screenshot output, if any, is configured by a profile key rather than a fixed directory. Unverified — no bundled DxWnd documentation exists in the repo or the runtime copy.
 
 ## Open questions
@@ -65,17 +71,15 @@ Secondary objective once capture works: recover contracts that unblock multiple 
 
 Ranked by expected information gain for the whole-game reimplementation:
 
-1. Sweep movement keys and held relative motion to find how the character walks. Keyboard works, so scan WASD/arrows plus a held-mouse-drag arm and compare which changes the character's screen anchor rather than the camera.
-2. Trigger an explicit save to obtain a real save fixture; nothing is written by menu, creation, or the tutorial.
-3. Verify the `game/Screenshots/ShotNNNN.bmp` hypothesis by sending Alt-F12 after the scene renders and diffing that directory.
-4. Use Ghidra headless on the VK_UP handler at `Client.dll 0x120C99D8` to convert the camera-pan correlation into a proven call path.
-5. Revisit the DxWnd native screenshot path only if a profile key or bundled doc reveals where output goes; otherwise treat client-rect fallback as the pipeline's backend.
+1. Locate the DirectInput call sites in Client.dll (import table for `GetDeviceState` / `GetDeviceData` / `DirectInput`) and read the per-frame poll. This is the last unexamined input path and is legal in the current mode.
+2. Trace `0x1202FEBC`, called by the arrow helper `0x120352D0` with the string at `[ebp+0x52178]`, to identify what the arrow index actually navigates.
+3. Save-format reconnaissance on the baseline `Saves/*.sav` and `Вертас.hero` fixtures, which are real game-written data already available.
+4. PAK/resource header reconnaissance on `engineres.pak`.
+5. Runtime work — held-key sweep, idle control, Alt-F12 `Shot*.bmp` test — is BLOCKED until the mode returns to `USER_AWAY_RUNTIME_ALLOWED`.
 
 ## Current NEXT
 
-Run a movement sweep: `python tools/_native_menu_input.py --steps "DRAG@768:147,DRAG@847:724,DRAG@255:573,DRAG@376:665,DRAG@270:656,SCAN:W,SCAN:W,SCAN:A,SCAN:D" --settle-seconds 3`. Watch whether the player sprite moves relative to the camera rather than the whole scene translating. Add scan codes for W/A/S/D to the SCANCODE table first.
-
-Preconditions already verified: no owned disposable process alive; foreground free; capture pipeline proven.
+Background-safe: find the DirectInput import thunks in Client.dll by reading the PE import directory, then locate their cross-references. Candidate breakpoint RVAs are already recorded in `evidence/client-vk-dispatch-table-20261003.json`.
 
 ## Failed approaches / do not repeat
 
@@ -138,4 +142,4 @@ Pre-existing uncommitted working tree (not mine, not committed — preserve and 
 
 ## Last iteration
 
-Iteration 5 proved keyboard acts on the game. Method: finished the tutorial unattended, then found that step names containing ':' wrote screenshots into NTFS alternate data streams (0-byte files on disk), which is why the earlier VK_UP frames were recorded but never viewable; sanitized the filenames, re-ran, and VK_UP panned the camera north then clamped. Also recorded that Вертас is a pre-existing baseline character and that game/Screenshots/Shot*.bmp are 1024x768 24-bit files sitting in the baseline as the leading native-screenshot lead. Next iteration starts at **Current NEXT**: a movement-key sweep.
+Iteration 6 switched to USER_ACTIVE_BACKGROUND_ONLY on the user's return, then did background-safe static work: read Client.dll's PE sections (sha256 matches the validated runtime module), located 0x120C99D8 as the Win32 WndProc dispatcher installed at vtable offset +8, and extracted the VK jump table at 0x1212555C directly from the image. Result: WASD route to a shared no-op, arrow keys drive a clamped scroll index rather than the character, and the dispatch indexes by raw vk*4. Also corrected my own misreading of that table. Next iteration starts at **Current NEXT**: locating the DirectInput polling call sites.

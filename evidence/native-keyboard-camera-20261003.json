@@ -1,5 +1,5 @@
 {
-  "claim": "Injected keyboard DOES act on the game: VK_UP pans the camera upward. ENTER's earlier silence was an unhandled key at the menu, not broken input.",
+  "claim": "Injected keyboard acts on the game in the gameplay scene: VK_UP specifically pans the camera upward and clamps at the map edge. Proven for VK_UP only — arrow keys must not be treated as a class that pans the camera. ENTER's earlier silence was an unhandled key at the menu, not broken input.",
   "derived_from": [
     "runs/20261003T171149.896864Z-input-47328779/manifest.json",
     "runs/20261003T171149.896864Z-input-47328779/screenshots/step-005-DRAG.png",
@@ -14,15 +14,15 @@
   },
   "interpretation": {
     "status": "PROVEN_RUNTIME",
-    "statement": "Arrow keys pan the game camera. VK_UP moved the view one step north and then clamped.",
+    "statement": "VK_UP pan the game camera: the view moved one step north and then clamped. Other arrow keys are NOT proven; an instantaneous-tap sweep of W/S/DOWN/RIGHT showed no measurable response, which is a preliminary negative, not a proven no-op.",
     "why_ENTER_failed": "ENTER is simply not bound to anything at the main menu. Its silence is not evidence about input delivery. Any earlier reasoning that treated keyboard as non-functional was wrong on both counts.",
-    "keyboard_path": "Scan-code delivery (wVk=0, KEYEVENTF_SCANCODE=0x0008, scancode 0x48) works without KEYEVENTF_EXTENDEDKEY for the arrow keys. This is the first key in the project with a proven visible effect."
+    "keyboard_path": "Scan-code delivery (wVk=0, KEYEVENTF_SCANCODE=0x0008, scancode 0x48) without KEYEVENTF_EXTENDEDKEY produced a proven visible effect for VK_UP. This is the first key in the project with a confirmed response."
   },
   "camera_control_split": {
     "status": "PROVEN_RUNTIME",
-    "keyboard": "arrow keys pan the camera",
+    "keyboard": "VK_UP pans the camera. No other key has a proven camera or movement effect.",
     "mouse": "a floor click also pans the camera (runs/20261003T170219 step 6)",
-    "unknown": "how the PLAYER CHARACTER walks. Neither keyboard arrows nor a floor click moved the character; both moved the view."
+    "unknown": "how the PLAYER CHARACTER walks. No tested input moved the character; all confirmed responses were camera movement."
   },
   "static_link": {
     "status": "CORRELATION",
