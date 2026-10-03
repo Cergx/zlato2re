@@ -2464,7 +2464,41 @@
                   "what the arrays are indexed for"
                 ],
                 "reimplementation_consequence": "NO wire-format effect. Recording type 8 as carrying bounded sub-range fields would be wrong - its wire fields are full width. This is internal object bookkeeping."
-              }
+              },
+              "0x410AC8_is_a_slot_allocator": {
+                "status": "PROVEN_STATIC - full body decoded; this is NOT a field mask",
+                "decoded": [
+                  "0x410AC8  push edi / push ebp / push ebx / mov edi, ecx",
+                  "0x410ACD  mov ecx, [esp + 0x10]",
+                  "0x410AD1  mov edx, [edi + 0x1965B4]     ; a COUNTER on the object",
+                  "0x410AD9  and eax, 0x3FFF               ; counter & 16383  -> SLOT INDEX",
+                  "0x410AE6  lea ebp, [eax + eax*4]        ; index * 5",
+                  "0x410AE9  lea ebx, [edi + ebp*8 + 0xF65B4] ; edi + index*40 + 0xF65B4  -> SLOT ADDRESS",
+                  "0x410AF1  add edx, 1                     ; increment the RAW counter (unmasked)",
+                  "0x410AF4  mov [edi + 0x1965B4], edx",
+                  "0x410AFA  add dword ptr [ecx + 8], 1",
+                  "0x410AFE  lea ecx, [edi + 0x11C]",
+                  "0x410B04  call 0x4131D4                  ; write a 0x28-byte record into the slot",
+                  "0x410B0D  mov [edi + ebp*8 + 0xF65B4], eax",
+                  "0x410B14  ecx = [0x46D858] ; push ebx ; call [eax + 0xC8]",
+                  "0x410B26  ret 0x10"
+                ],
+                "table_geometry": {
+                  "base_offset": "0xF65B4",
+                  "stride": "40 bytes (index*5*8)",
+                  "slots": "16384 (0x4000)",
+                  "table_span": "0xF65B4 .. 0xF65B4 + 16384*40 = 0xF65B4 + 0xA0000",
+                  "slot_record_size": "0x28 bytes, written by the 0x4131D4 struct copy (so 12 bytes of each 40-byte slot are padding/unused)"
+                },
+                "CORRECTION_on_the_bounds_check": "an earlier reading called this an 'unchecked table index'. It is CHECKED - `and eax, 0x3FFF` IS the bounds mechanism: it wraps the slot index modulo 16384 while the stored counter keeps incrementing unmasked, i.e. a round-robin ring over 16384 slots. There is no out-of-range access.",
+                "reading": "0x410AC8 allocates the next slot of a 16384-entry, 40-byte-stride ring table at object+0xF65B4, stores a parsed record into it, then hands the slot pointer to the singleton 0x46D858 via vtable slot +0xC8. 0x410A5C is the mirror-image helper using the object field at +0xF65B0.",
+                "wire_format_effect": "NONE. This is object bookkeeping; type 8's wire fields are full width.",
+                "not_proven": [
+                  "what each 0x28-byte slot represents",
+                  "what vtable +0xC8 does with the slot"
+                ]
+              },
+              "0x410A5C_note": "mirror-image of 0x410AC8: it indexes via the counter at [ebp + 0xF65B0] with the same 0x3FFF wrap, scales x4 then x2 (x8) rather than x5, and copies via 0x41304C. Full body not decoded this pass."
             }
           },
           "0x413018_used_by_types_15_16": {
