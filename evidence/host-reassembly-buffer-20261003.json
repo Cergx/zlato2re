@@ -3189,7 +3189,14 @@
           "what 0x40A320 constructs",
           "whether this is specifically the client or player object",
           "which 0x454810 method is invoked on it afterwards"
-        ]
+        ],
+        "DECODE_CAVEAT_the_backward_pass_was_desynced": {
+          "status": "PROVEN_STATIC - the recorded findings stand; the SURROUNDING decode was unreliable",
+          "problem": "I walked backwards from each store looking for a `ret` to find the enclosing function. That pass is desynchronised and produced garbage (`ror byte ptr [edi], 0x84`, `add byte ptr [eax], al`). My VA arithmetic in that helper was also wrong, yielding entry candidates at 0x3FFF64 / 0x3FFEBF - BELOW the image base.",
+          "the_store_instructions_and_their_immediate_surroundings_ARE_valid": "re-decoding forward from each store, byte-anchored, and cross-checking the raw bytes directly confirms the recorded content. At 0x42CB59 the raw bytes are `8b 45 ec | a3 00 48 45 00` = mov eax,[ebp-0x14] ; mov [0x454800], eax, preceded by `8b c8 e8 ca d7 fd ff` = mov ecx,eax ; call 0x40A320. At 0x42D989 the raw bytes are `6a 01 | 8b 01 | ff 50 14 | c7 05 00 48 45 00 00 00 00 00` = push 1 ; mov eax,[ecx] ; call [eax+0x14] ; mov dword [0x454800], 0.",
+          "conclusion": "no finding on this node needs retraction - the byte-level descriptions were verified independently. Only the attempted backward function-boundary decode was garbage, and it should be discarded rather than repaired.",
+          "method_note": "this is the linear/decode-desync class of fault recurring for a third time. The reliable pattern, used successfully elsewhere: anchor on a known instruction and decode FORWARD from it, or read the raw bytes."
+        }
       }
     }
   },
