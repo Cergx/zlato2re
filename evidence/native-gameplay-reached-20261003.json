@@ -53,10 +53,12 @@
   },
   "keyboard_delivery": {
     "status": "PROVEN_RUNTIME",
-    "finding": "Injected keyboard input does not reach the game under this DxWnd profile.",
-    "control": "Alt+F4 (profile maps altf4=0x73) was injected as 4 VK events; the window remained alive, so the keystroke was not delivered.",
-    "also_tested": "scan-code delivery (wVk=0, KEYEVENTF_SCANCODE) of ENTER, DOWN and ENTER: no observable screen change.",
-    "consequence": "The UI must be driven by mouse input. Keyboard-driven automation is not viable until this is resolved.",
+    "finding": "Injected keyboard input DOES reach the game as real window messages; the game still ignores it.",
+    "trace": "DxWnd's log for the Alt+F4 control run, for the game's own HWND 0x920d5c: `MapKeysConfig: keymapping GOT=0x73 idx=9(altf4)`, then `dxwnd.WindowProc[0x920d5c]: WinMsg=[0x104]WM_SYSKEYDOWN(0x73,0x20000001)`, then `user32.DefWindowProcA[0x920d5c]` with the same message. ENTER traced the same way as `WM_KEYDOWN(0xd,0x401c0001)` followed by `WM_CHAR(0xd,0x401c0001)`.",
+    "control": "Alt+F4 (profile maps altf4=0x73) was injected as 4 VK events; the window stayed alive. The key was mapped and dispatched, so the failure is the game's response, not delivery.",
+    "also_tested": "scan-code delivery (wVk=0, KEYEVENTF_SCANCODE) of ENTER and DOWN: no observable screen change.",
+    "open": "Why the game's WndProc consumes WM_KEYDOWN without acting. The main menu may be mouse-only by design, or DxWnd's dispatch may not match the game's expectation. PostMessage to the GX-Class HWND is untested.",
+    "strategic_effect": "Mouse-only automation remains the only working path, but that is a property of the game's response, not of injection. Do not describe keyboard as undelivered.",
     "run": "runs/20261003T162752.977636Z-input-6da9e3b0"
   },
   "mouse_delivery": {

@@ -10,9 +10,11 @@ import argparse
 import ctypes as C
 import ctypes.wintypes as W
 import datetime as dt
+import hashlib
 import json
 import os
 import subprocess
+import shutil
 import sys
 import time
 import uuid
@@ -252,11 +254,14 @@ def main():
     save()
 
     launcher = game_pid = snapshot = None
+    tree_before = {}
     threshold = _content_predicate(args.content_threshold)
     try:
         snapshot = _reg_snapshot()
         manifest["hkcu_snapshot"] = snapshot
         reset()
+        tree_before = {str(path.resolve()).casefold(): (path.stat().st_size, path.stat().st_mtime_ns)
+                       for path in (WORK / "game").rglob("*") if path.is_file()}
         _profile_mapping(WORK / "dxwnd" / "dxwnd.ini")
         env = os.environ.copy()
         for name in ("TEMP", "TMP", "LOCALAPPDATA", "APPDATA"):
@@ -420,6 +425,29 @@ def main():
                 manifest["dxwnd_log_tail"] = {"path": str(target), "bytes": len(data)}
         except OSError as exc:
             errors.append(f"log preservation: {exc}")
+        try:
+            # reset() restores the work tree from base, so anything the run wrote is only visible
+            # if copied out first. Compare against a launch-time snapshot of the work tree itself;
+            # baseline.json keys are external install paths and never match WORK paths.
+            preserved = []
+            for path in sorted((WORK / "game").rglob("*")):
+                if not path.is_file():
+                    continue
+                stat = path.stat()
+                before = tree_before.get(str(path.resolve()).casefold())
+                if before == (stat.st_size, stat.st_mtime_ns):
+                    continue
+                relative = path.relative_to(WORK / "game")
+                target = run_dir / "game-artifacts" / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(path, target)
+                preserved.append({"source": str(path), "path": str(target), "size": stat.st_size,
+                                  "mtime_ns": stat.st_mtime_ns,
+                                  "change": "new" if before is None else "modified",
+                                  "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
+            manifest["game_artifacts"] = preserved
+        except Exception as exc:
+            errors.append(f"artifact preservation: {exc}")
         try:
             reset()
             manifest["disposable_reset_after"] = True

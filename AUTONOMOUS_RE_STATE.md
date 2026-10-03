@@ -1,9 +1,9 @@
 ## Loop control
 
-Iteration: 3
-Last completed: playable gameplay reached unattended — main menu, character creation, and an isometric interior scene with dialogue. Evidence: `evidence/native-gameplay-reached-20261003.json`.
-Current NEXT: advance the tutorial dialogue and capture the following scene, then determine what gameplay input (movement, interaction) requires.
-Why this is highest-value: every later slice needs a known-good way to get into gameplay and a scene-by-scene baseline; both are now within one run of being reusable.
+Iteration: 4
+Last completed: tutorial dialogue advanced two stages under unattended input, and the exact artifact diff proves no save is written during this sequence. Evidence: `evidence/native-tutorial-dialogue-20261003.json`.
+Current NEXT: finish the tutorial (`1. Прощайте.` at client ~(270, 656)), then test gameplay movement — whether relative motion alone moves the character.
+Why this is highest-value: the tutorial is the last scripted gate before free movement, and the movement contract decides how every later scene fixture is driven.
 
 # Autonomous RE state
 
@@ -42,9 +42,10 @@ Secondary objective once capture works: recover contracts that unblock multiple 
 
 - `REJECTED`: "the game renders immediately after window discovery". Measured readiness is ~12s; the first non-blank sample only then exceeds 2 distinct colors.
 - `REJECTED`: "DxWnd Alt-F12 writes a screenshot file". The hotkey is received but no image appears in any monitored directory. Keep this open rather than assuming an output path.
-- `PROVEN_RUNTIME`: injected keyboard input does NOT reach the game. Alt+F4 (profile maps `altf4=0x73`) left the window alive, and proper scan-code delivery (`wVk=0`, `KEYEVENTF_SCANCODE`) of ENTER/DOWN also changed nothing. The UI must be driven by mouse.
+- `PROVEN_RUNTIME`: injected keyboard DOES reach the game as window messages, and the game ignores them. The DxWnd log shows, at the game's own HWND `0x920d5c`: `keymapping GOT=0x73 idx=9(altf4)` -> `dxwnd.WindowProc[0x920d5c]: WinMsg=[0x104]WM_SYSKEYDOWN(0x73,0x20000001)` -> `DefWindowProcA`. ENTER arrives as `WM_KEYDOWN(0xd)` plus `WM_CHAR(0xd)`. Alt+F4 still left the window alive, so the failure is the game's response, not delivery. **Corrected from iteration 3, which wrongly called keyboard undelivered.**
+- `PROVEN_RUNTIME`: no save is written during menu -> character creation -> tutorial. The exact work-tree diff shows only `dxwnd.log` changing. `Saves/slot0-9.sav` and `Saves/Вертас.hero` already exist in the source install.
 - `PROVEN_RUNTIME`: mouse input works as move-then-hold — walk the cursor in relative steps, `SetCursorPos` to the target, press and hold ~0.35s. This reaches character creation and then gameplay. A bare click at the same coordinate does nothing. The two arms differ in more than one variable, so the precise cause is still `HYPOTHESIS`.
-- `PROVEN_RUNTIME`: the game's input stack is DirectInput, not Win32 messages — DxWnd logs repeated `IDirectInput:GetDeviceState` for Keyboard and Mouse while `PeekMessageA` always returns `res=0` and no `WM_LBUTTON` appears.
+- `HYPOTHESIS`: the game reads movement via DirectInput device state rather than window messages, so mouse-move may drive walking directly. Untested.
 - `HYPOTHESIS`: DxWnd's screenshot output, if any, is configured by a profile key rather than a fixed directory. Unverified — no bundled DxWnd documentation exists in the repo or the runtime copy.
 
 ## Open questions
@@ -59,15 +60,15 @@ Secondary objective once capture works: recover contracts that unblock multiple 
 
 Ranked by expected information gain for the whole-game reimplementation:
 
-1. Advance the tutorial dialogue by clicking option `1. Я слушаю.` (dialogue box occupies roughly client x 210-820, y 515-610; the option sits near (255, 573)) and capture every scene that follows.
-2. Determine the gameplay input contract: does walking the character need move-then-hold, or does relative movement alone work? This decides how every later scene fixture is driven.
-3. Inspect the disposable save tree after a confirmed character to see what the game wrote — the save format is a whole subsystem and character creation is the moment it is created.
-4. Use Ghidra headless to recover the DirectInput menu handler now that we know keyboard delivery is absent and the UI is mouse-only.
+1. Finish the tutorial with `1. Прощайте.` at client (270, 656) and capture the scene that follows.
+2. Determine the gameplay movement contract: does relative mouse motion alone walk the character, or is click-to-move in use? This decides how every later scene fixture is driven.
+3. Trigger an explicit save to obtain a real save fixture — character creation and the tutorial write nothing, so save-format recovery needs a deliberate save action.
+4. Use Ghidra headless on the DirectInput handler: keyboard messages now provably arrive and are ignored, so the interesting question is which input path the game actually acts on.
 5. Revisit the DxWnd native screenshot path only if a profile key or bundled doc reveals where output goes; otherwise treat client-rect fallback as the pipeline's backend.
 
 ## Current NEXT
 
-Execute candidate task 1: `python tools/_native_menu_input.py --steps "DRAG@768:147,DRAG@847:724,DRAG@255:573,DRAG@255:573" --settle-seconds 4`, viewing each frame to confirm which dialogue advance actually moved the tutorial.
+Execute candidate task 1 and 2 in one run: `python tools/_native_menu_input.py --steps "DRAG@768:147,DRAG@847:724,DRAG@255:573,DRAG@376:665,DRAG@270:656,DRAG@376:266" --settle-seconds 4`. The last step is a test of click-to-move on the floor near the player's standing position, so its frame shows whether the character relocated.
 
 Preconditions already verified: no owned disposable process alive; foreground free; capture pipeline proven.
 
@@ -101,7 +102,8 @@ This window:
 - `AUTONOMOUS_RE_STATE.md` — created.
 - `evidence/native-render-capture-pipeline-20261003.json` — capture pipeline proven, readiness timing, DxWnd hotkey provenance, native-screenshot gap.
 - `evidence/native-character-creation-20261003.json` — input contract, DirectInput stack, character creation screen contents.
-- `evidence/native-gameplay-reached-20261003.json` — full path to playable gameplay, reproduction command, scene and HUD inventory, keyboard-delivery control.
+- `evidence/native-gameplay-reached-20261003.json` — full path to playable gameplay, reproduction command, scene and HUD inventory, keyboard-delivery trace.
+- `evidence/native-tutorial-dialogue-20261003.json` — tutorial branch progression, option coordinates, and the negative result that no save is written.
 - `tools/_native_render_readiness.py` — render timeline probe that produced the readiness timings.
 - `tools/_native_menu_input.py` — input-sequence runner with the proven move-then-hold pattern.
 
@@ -131,4 +133,4 @@ Pre-existing uncommitted working tree (not mine, not committed — preserve and 
 
 ## Last iteration
 
-Iteration 3 reached playable gameplay. Method: ran the Alt+F4 delivery control (window survived, so keyboard is not delivered), added scan-code input and per-step coordinates, replaced the never-firing stability gate with a `distinct_colors` gate (34s vs 160s per run), then drove menu -> character creation -> confirm. Also corrected the iteration-2 evidence file: split observed behaviour from mechanism, added the two negative-arm runs to `derived_from`, and fixed a mixed-script label. Next iteration starts at **Current NEXT**.
+Iteration 4 advanced the tutorial two stages and fixed two harness defects. Method: checked the advisor's objection against the preserved DxWnd log and found my iteration-3 keyboard claim was wrong (Alt+F4 was mapped and dispatched as WM_SYSKEYDOWN to the game's own HWND), so the evidence file was corrected. Added game-artifact preservation before reset() destroys the work tree; the first version diffed against baseline.json install paths and reported all 69 files as new, so it was changed to a launch-time work-tree snapshot, which correctly reports only dxwnd.log as modified and shows no save is written. Next iteration starts at **Current NEXT**.
