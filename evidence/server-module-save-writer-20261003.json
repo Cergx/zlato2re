@@ -842,9 +842,6 @@
       "faster_route": "recover the concrete type by finding where the globals 0x14088E14 / 0x14088E18 and the factory 0x140891BC are WRITTEN, then decode that constructor to read the vtable contents.",
       "RESULT": {
         "status": "PROVEN_STATIC - the proposed route is HARDER than assumed; recorded as a constraint",
-        "search_done": "every instruction in .text and .text1 was decoded from real boundaries and filtered for the three globals 0x14088E14 (G1), 0x14088E18 (G2) and 0x140891BC (FACTORY).",
-        "reads": "all three are READ frequently - FACTORY 0x140891BC alone has 24+ load sites; G1/G2 are read at the record-consuming site and elsewhere",
-        "writes": "**ZERO direct writes** to any of the three (no `mov [imm], ...` with these as destination)",
         "CORRECTION_section_and_values": {
           "status": "PROVEN_STATIC - both the section error and the pointer premise are corrected",
           "error_1_rawsize_vs_vsize": "I concluded the globals sat in a 'GAP between .data and .data1' by comparing against `.data`'s **rawsize** (28,672). The virtual extent is what governs VA lookup: `.data` has va=495,616 and **vsize=74,652**, so it ends at RVA 0x8B234 and **does** cover 0x88E14. There is no gap. For `.data` va == rawptr, so file offset == RVA.",
@@ -875,6 +872,38 @@
           },
           "corrected_conclusion": "G1/G2 at 0x14088E14 / 0x14088E18 are NULL in the file and have zero direct writes, so the runtime mechanism populating them is UNRESOLVED. `0x140891BC` is likewise rewritten before use, via an unidentified mechanism. For all three, the file image does NOT hold the runtime pointer, so the concrete type cannot be read straight out of the image.",
           "route_status": "**the route is REOPENED, not closed.** The deref sites still constrain the type: the loaded object is called through vtable slot **+0xCC**, so at least 0xCC/4 = 51 virtual slots exist - a large, distinctive interface that narrows the type considerably. And the object at `[0x140891BC]` exposes a slot at **+0xA8** (deref'd as `mov ecx,[eax+0xA8]`). Recovering the type means finding the **initializer/reloc** that writes these slots, not reading a stored pointer."
+        },
+        "VTABLE_FINGERPRINT_STATIC": {
+          "status": "PROVEN_STATIC - the class layout is recoverable WITHOUT a live dump",
+          "method": "every load site of a runtime-filled global was paired with the immediately following instruction; where that instruction indexes through the loaded register, the offset is a vtable slot. Counting distinct offsets across all sites fingerprints the interface.",
+          "FACTORY_0x140891BC": {
+            "distinct_offsets": 10,
+            "highest_slot": "+0xCC (the 52nd method)",
+            "distribution": {
+              "+0x014 slot 5": "x1",
+              "+0x078 slot 30": "x1",
+              "+0x094 slot 37": "x1",
+              "+0x098 slot 38": "x4",
+              "+0x09C slot 39": "x3",
+              "+0x0A4 slot 41": "x3",
+              "+0x0A8 slot 42": "x1 (the site that dereferences the region object, 0x14033277)",
+              "+0x0AC slot 43": "x5",
+              "+0x0C8 slot 50": "x2",
+              "+0x0CC slot 51": "**x94**"
+            },
+            "reading": "a **large interface of at least 52 virtual methods** whose 52nd is overwhelmingly dominant - 94 call sites against 1-5 for every other slot. A single method invoked from ~100 places is almost certainly a central entry point (world update, tick or dispatch), not an accessor.",
+            "consistency_note": "**+0xC8 appears here too**, matching the earlier note that a Server.dll helper reaches `+0xC8` on the same family of interfaces - so slots 50 and 51 belong to a class already partially characterised."
+          },
+          "G1_0x14088E14": {
+            "offsets": 0,
+            "why": "G1 is consumed by a DOUBLE deref - `mov ecx,[0x14088E14]` then `mov ebx,[ecx]` - so the vtable slot is two instructions later, beyond the single-instruction window used here. **Not evidence of a small interface**; the scan simply cannot see it.",
+            "next_step": "extend the fingerprint to a 2-3 instruction window for G1, which is the object whose slot +8 consumes the region record"
+          },
+          "G2_0x14088E18": {
+            "offsets": 1,
+            "only": "+0x00C (slot 3), x1 at 0x14030A72"
+          },
+          "route_status": "**the route is OPEN and partially answered.** Slot usage fingerprints the class without any live process. G1 - the object that consumes the region record via `call [ebx+8]` - still needs a wider window before its interface size is known."
         }
       }
     }
