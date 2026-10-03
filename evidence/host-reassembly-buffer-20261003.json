@@ -91,8 +91,8 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "0x43752E - decoding it settles whether 0x437502 allocates from a <=224 small-block pool or validates/frees",
-    "Data/scripts.pak and engineres.pak - the largest untouched surface, static and background-safe",
+    "the CScript grammar - now readable in runtime/disposable/pak/extracted, 3200 files, 9.2 MB",
+    "the .cs bytecode format (555 compiled scripts)",
     "the ordered player-left wire layout at 0x416834"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
@@ -3303,5 +3303,84 @@
     "finding": "a direct call-target counter over a linear disassembly of .text reported ZERO calls to 0x437502, even though 0x4374F0's decoded body demonstrably calls it. A linear sweep desynchronises at data embedded in the code stream, so instructions after such a point are missed.",
     "consequence": "every count derived from a LINEAR sweep is a lower bound. This includes the reader-closure candidates, the slot table, and the BSS census. Those counts were independently cross-checked against per-leaf decodes, which is why they remain usable, but any NEW linear-sweep count must be treated as a minimum until verified.",
     "correct_method": "decode from known function entries (per-leaf / per-callee) rather than linearly; the BSS census operand scan is unaffected because it only needs operands capstone still reaches"
+  },
+  "pak_format": {
+    "status": "PROVEN_STATIC - format fully decoded, verified on two archives",
+    "archives": {
+      "scripts.pak": {
+        "bytes": 3000694,
+        "sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+        "entries": 4485,
+        "sha_source": "E:/Games/zlato2/Data/scripts.pak (read-only; copied to runtime/disposable/pak/)"
+      },
+      "engineres.pak": {
+        "bytes": 49247901,
+        "entries": 1041,
+        "extensions": {
+          "bmp": 1008,
+          "csx": 26,
+          "ttf": 6,
+          "f2d": 1
+        }
+      }
+    },
+    "layout": [
+      "offset 0:  magic 'PAK ' (50 41 4B 20)",
+      "offset 4:  u32 header word, observed 0 in both archives",
+      "offset 8:  u32 entry_count",
+      "offset 12: the INDEX - entry_count repetitions of { u32 namelen, name bytes (CP1251), u32 a, u32 b }",
+      "then:      the DATA region"
+    ],
+    "field_semantics": {
+      "a": "UNCOMPRESSED size in bytes - CONFIRMED by decompression (demon.d1.age.cs: a=3710, payload=3710 bytes; blood.scr: a=178, payload=178 bytes)",
+      "b": "file offset of the entry's DATA - the first entry's b equals the index end exactly (0x4607A), and b is monotonically ascending across all entries",
+      "namelen": "byte length of the name INCLUDING its trailing NUL in some entries; parsing worked with the raw count",
+      "correction": "an earlier reading treated (a, b) as (offset, size) - that produced nonsensical spans and is WRONG"
+    },
+    "data_region_entry_layout": [
+      "b + 0: u32 codec  - 1 = zlib, 0 = stored/uncompressed",
+      "b + 4: u32 compressed_size",
+      "b + 8: the payload; for codec 1 a zlib stream beginning 78 DA"
+    ],
+    "codec_census_scripts_pak": {
+      "zlib_codec_1": 3873,
+      "stored_codec_0": 612
+    },
+    "names_use_cp1251": "path separators are backslash, e.g. 'scripts\\dialogs\\demon.d1.age.cs'"
+  },
+  "scripts_pak_contents": {
+    "status": "PROVEN_STATIC - the game's logic layer is RECOVERABLE AS PLAINTEXT",
+    "headline": "'.scr' entries are PLAIN-TEXT CScript source, not compiled bytecode. decompressed and extracted verbatim. Example scripts\\ally_sprite.scr begins: 'ally:  \"L0.P1044_Zemfira\" \"engineres\\\\interface\\\\ally\\\\scr\\\\marianna_(Zemfira)\" //L2_1.P143_Zemfira.D143'. And scripts\\blood.scr is a readable sprite definition block ('name: \"blood1\" { frames: 31 width: 55 delay: 100 }').",
+    "why_it_matters": "this changes the shape of the whole reimplementation. The CScript engine strings recovered earlier from GoldenLand.exe ('CScript::ErrorAt', 'Error: cheats disabled', 'Error: Command is deferred') are the interpreter for THIS content. Game behaviour, dialogue, item and quest logic therefore lives in readable data, and the engine functions are the interpreter - not the logic itself.",
+    "extension_census_by_entry": {
+      "ssh": 2502,
+      "scr": 826,
+      "cs": 555,
+      "prs": 277,
+      "inv": 238,
+      "inf": 54,
+      "dsc": 26,
+      "bin": 3
+    },
+    "decompressed_bytes_by_extension": {
+      "cs": 5444442,
+      "scr": 2418306,
+      "ssh": 618872,
+      "inv": 433083,
+      "prs": 278358,
+      "bin": 19407
+    },
+    "totals": {
+      "entries_decompressed": 3873,
+      "total_bytes": 9241631,
+      "text_files_extracted": 3200
+    },
+    "extracted_to": "runtime/disposable/pak/extracted/ (project-local disposable copy; the authoritative install was only READ)",
+    "scr_vs_cs": "'.scr' (826 entries) is plaintext source. '.cs' (555 entries) is COMPILED bytecode: the decompressed payload starts with a binary header and an embedded string table - a probe of scripts\\dialogs\\demon.d1.age.cs shows tag/name/id records and the literal 'LastPhrase'. So the archive carries BOTH source and compiled forms.",
+    "not_proven": [
+      "the .scr/.ssh/.prs/.inv grammar in full",
+      "whether .cs bytecode is loadable back to source or must be read structurally",
+      "which of the two forms the engine actually executes at runtime"
+    ]
   }
 }
