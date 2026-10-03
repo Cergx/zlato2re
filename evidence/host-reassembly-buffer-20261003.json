@@ -91,7 +91,8 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "the per-slot semantics of the .cs dialogue node records (name + 36-byte numeric body)",
+    "the meaning of the remaining .cs tags (0x16, 0x07, 0x32, 0x23, 0x28, 0x2D) and the per-slot record semantics",
+    "the script/dialogue LOADER itself - the exe pushes '%s\\%s' (a path join) at 0x40E46E, right beside the message-handler region, so the parser may be readable in 0x40E400-0x40E6C0",
     "hero record dwords 16-38, 60-69 and the 13-slot 0xFFFFFFFF table at 47-59",
     "0x416C84 reaction path - the ordered player-left wire layout at 0x416834"
   ],
@@ -3744,9 +3745,36 @@
     },
     "verified_structure_refined": {
       "size_header": "u32 = own total size; verified on 554/555 .cs files",
-      "record_shape": "a flat table of records. Each begins with a u32 length (0x17 observed) followed by a NUL-terminated name (`LastPhrase`, `result`), then ~36 bytes (0x24) of little-endian u32 fields including runs of 0xFFFFFFFF sentinels and an IEEE single-precision float.",
+      "record_shape": "a flat table of records. Each name-bearing record is introduced by a u32 TYPE TAG - 0x17 (23) is the dominant one, present in 549 of 555 files - followed by a NUL-terminated name, then ~36 bytes (0x24) of little-endian u32 fields including 0xFFFFFFFF sentinels and an IEEE single-precision float. 0x17 is NOT a length: 'LastPhrase\\0' is 11 bytes.",
       "tail_decoded": "`17 'result\\0' | 30 00 00 00 | ff ff ff ff ff ff ff ff | 00 00 00 60 00 00 70 41 | eb 00 00 00 | ff ff ff ff | 18 00 00 00 | 00 00 00 00 00 fc a4 40 | ...` - then the same record repeats with float 0x40A510. So the record stride after the name is a fixed 36 bytes.",
       "reading": ".cs is the COMPILED DIALOGUE NODE TABLE: named nodes with numeric parameters and sentinel-valued optional fields. It is NOT a key/value serialisation of the plaintext config schema, and it is not a VM."
+    },
+    "CORRECTION_0x17_is_a_type_tag_not_a_length": {
+      "status": "PROVEN_STATIC - my previous '0x17 is a name length' reading was WRONG",
+      "the_error": "I recorded 0x17 (23) as the length of the name that follows it.",
+      "the_disproof": "'LastPhrase\\0' is 11 bytes, not 23. A length of 23 would consume the following `18 00 00 00` and eight zero bytes as string content, which is plainly wrong. Likewise 'result\\0' is 7 bytes, not 23. So 0x17 is a TYPE TAG, and the name is simply NUL-terminated.",
+      "differential_confirmation": "scanning all 555 .cs files for the u32 immediately preceding a NUL-terminated name, 0x17 occurs **69,358 times across 549 of the 555 files** - it is the dominant and near-universal name-bearing tag, exactly the behaviour expected of a type code and not of a varying length.",
+      "other_frequent_preceding_values": {
+        "0xFF": 30197,
+        "0x31": 21042,
+        "0x00": 11559,
+        "0x16": 10157,
+        "0x07": 7081,
+        "0x32": 4413,
+        "0x23": 1835,
+        "0x28": 1815,
+        "0x2D": 1731
+      },
+      "distinct_names": 3235,
+      "most_common_names": {
+        "1": 49349,
+        "0": 35621,
+        "result": 32616,
+        "@1": 31762,
+        "2": 22997,
+        "LastPhrase": 11837
+      },
+      "scan_artifact_disclosed": "the second-ranked 'tag' 0x746C75 (7629941) is ASCII 'ult' - the scan matched INSIDE the string 'result', so it is an artifact of the search rather than a real tag. It is reported here rather than dropped, because the count table should not silently omit values that look significant."
     }
   }
 }
