@@ -10,7 +10,8 @@ from pathlib import Path
 PE32PLUS = 0x20B
 RET_N = 0xC3
 RET_IMM16 = 0xC2
-PAD = (0x90, 0xCC, 0x00)
+PAD = (0x90, 0xCC)   # 0x00 must NOT count as padding: it eats the immediate of `ret imm16`
+                      # (c2 08 00), making prev_insn_end_ok reject genuine entries like 0x413018
 
 
 def load(path):

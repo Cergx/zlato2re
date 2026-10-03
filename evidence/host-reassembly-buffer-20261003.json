@@ -91,8 +91,9 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
+    "which callee of 0x410B2C performs type 8's reads, and what sub-structure it builds",
+    "who supplies type 20's byte-string length from 0x412FD0",
     "what the singleton 0x46D858's 11 vtable slots do - used by 10 of 24 message types",
-    "what 0x413018's bit-7 flag selects, and whether the other wrappers combine fields the same way",
     "0x416C84, which reaction B delegates to"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
@@ -1873,7 +1874,9 @@
           "loop_arrays": 3,
           "wire_fields_total_static_minimum": 60,
           "note": "the 3 arrays are FIXED-SIZE (27, 9, 4), not variable-length - see CORRECTION_type20_arrays_are_FIXED_SIZE. The wire field count for type 20 IS bounded and computable.",
-          "total": "20 scalars + 27 u8 + 9 i8 + 4 i16 = 60 fields, all fixed-size"
+          "total": "20 scalars + 27 u8 + 9 i8 + 4 i16 = 60 fields, all fixed-size",
+          "SUPERSEDED": "the 'fixed 60-field record' claim was based on counting primitive-reader call sites in the leaf body. Leaf 0x411554 also calls 0x412FD0, a bulk byte-string reader, so the record has an additional length-supplied byte string whose size is NOT fixed. The three constant-bound arrays (27 u8, 9 i8, 4 i16) and the 20 scalars are still verified.",
+          "corrected": "20 scalars + 27 u8 + 9 i8 + 4 i16 (all constant-bounded, verified) PLUS one length-supplied byte string via 0x412FD0. The wire size is therefore NOT fully constant; only the first four components are."
         },
         "scalar_fields_in_order": [
           {
@@ -2001,7 +2004,8 @@
           "note": "two earlier 'not_proven' entries listed here were themselves wrong and have been removed rather than left as open questions",
           "removed_1": "'the exact count source for each of the three arrays (each appears to be fed by a nearby scalar, unconfirmed)' - DISPROVED. The counts are immediate constants (0x1B, 9, 4) compared by `cmp ebx, imm8`; no count field is read from the stream at all.",
           "removed_2": "'whether the three arrays share one length or have independent lengths' - DISPROVED. Each has its own independent compile-time constant."
-        }
+        },
+        "PROVEN_NOT_FULLY_FIXED": "superseded: type 20 is NOT a fully fixed-size record. It has a variable-length byte string appended by 0x412FD0."
       },
       "NOT_PROVEN_call_counts_are_not_field_counts": {
         "status": "WARNING - generalises to every leaf in this file",
@@ -2330,6 +2334,61 @@
           "reading": "these write straight into object fields (e.g. [esi + 0x2354]/[esi + 0x2358]/[esi + 0x2360] in type 7) instead of calling the singleton"
         },
         "correct_statement": "0x46D858 is a SHARED DISPATCH OBJECT used by 10 of 24 message types through 11 distinct vtable slots. It is not a universal sink, and the remaining 14 types mutate the peer object directly. Slot count alone does not imply coverage - the leaf count must be measured."
+      },
+      "wrapper_decode": {
+        "status": "PROVEN_STATIC for the decoded wrappers; the four unused ones are recorded but NOT decoded",
+        "scope": "only wrappers that can change a message record's field count were decoded - those that are ancestors of some leaf",
+        "decoded": {
+          "0x412FD0_used_by_type_20": {
+            "insns": 23,
+            "prologue": "sub esp, 0x10 - frameless, no push",
+            "role": "BULK BYTE-STRING READER",
+            "decoded": [
+              "0x412FD0  sub esp, 0x10",
+              "0x412FD3  mov edx, [esp + 0x18]     ; count from the first stack argument",
+              "0x412FD9  test edx, edx / jle 0x413012  ; zero or negative count reads NOTHING",
+              "0x412FD9  loop body 0x412FF4..0x413005:",
+              "   0x412FF8  call read_u8",
+              "   0x412FFD  mov [ebx + edi], al     ; store the byte",
+              "   0x413000  add ebx, 1 / cmp ebx, esi / jl   ; esi = the count",
+              "0x413015  ret 8"
+            ],
+            "reading": "reads exactly `count` bytes into a caller-supplied destination, where count is a stack argument. The bound is the CALLER's value, not a constant and not a wire field.",
+            "consequence_for_type_20": "type 20 has a FOURTH data element: one length-supplied byte string. The earlier decomposition (20 scalars + 27 u8 + 9 i8 + 4 i16) counted only calls to the primitive readers in the leaf body and MISSED this. The three constant-bound arrays are unaffected and remain verified.",
+            "not_proven": [
+              "who supplies the count for type 20",
+              "whether the destination is a fixed buffer or a heap block"
+            ]
+          },
+          "0x410B2C_used_by_type_8": {
+            "insns": 364,
+            "terminates": true,
+            "frame": "push edi/esi/ebp/ebx, sub esp, 0xE4",
+            "primitive_reads": 0,
+            "backjumps": 10,
+            "finding": "NO direct primitive reads despite 364 instructions and 10 loops. It reaches a reader only transitively, through a further callee, so it is NOT a simple field-extraction wrapper.",
+            "consequence_for_type_8": "type 8's record shape CANNOT be summarised as 'leaf reads +1'. The wrapper's contribution is a sub-structure, not a single field, and is not yet decomposed.",
+            "not_proven": [
+              "which callee performs the actual reads",
+              "what sub-structure this builds"
+            ]
+          },
+          "0x413018_used_by_types_15_16": {
+            "status": "already decoded - reads u8 then tests bit 7 (0x80) to select an optional signed i16",
+            "confirmed": true
+          }
+        },
+        "identified_but_unused": {
+          "addresses": [
+            "0x412F84",
+            "0x413A04",
+            "0x4176F8",
+            "0x417800",
+            "0x41993C"
+          ],
+          "reason_not_decoded": "they are ancestors of NO leaf in the dispatch table, so they cannot change any message record's field count",
+          "status": "in the reader closure but not exercised by any of the 24 message leaves"
+        }
       }
     }
   }
