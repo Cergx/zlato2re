@@ -1,0 +1,126 @@
+# AUTONOMOUS_RE_LOOP — GoldenLand 2 behavioral reimplementation charter
+
+Stable project-level charter for long autonomous reverse-engineering sessions. It describes *how* to work, not *what* to work on next. Mutable plan and findings live in `AUTONOMOUS_RE_STATE.md`.
+
+Edit this file only when project-level information is objectively stale, and keep such edits minimal and clearly attributable. Never rewrite it for ordinary plan changes.
+
+## 1. Ultimate goal
+
+A complete behavioral reimplementation of GoldenLand 2, playable and comparable to the native game — not the study of one door, one renderer call, or one subsystem. Every subsystem (renderer, input, UI, world, entity, combat, trade, travel, scripting, audio, saves, assets) must eventually be recovered and ported. A slice is finished only when its native contract is proven and the port exists; a slice that stops at "we observed it" is not done.
+
+## 2. Current known state
+
+Read the authoritative docs; do not trust this summary over them.
+
+- Goal and startup order: `START_HERE.md` → `FULL_GAME_SCOPE.md` → `START_FULL_GAME.md` → `RESEARCH_BRIEF.md` → `EVIDENCE_CONTRACT.md` → `TRACE_SCHEMA.md` → `probe/README.md` → `replay/README.md`.
+- Runtime environment and tool inventory: `docs/AUTONOMOUS_RE_HANDOFF.md` — treat as historical. Its "no .git repository" claim, "no disposable runtime", and "user must launch" statements are all superseded by the live repo; its runtime-provenance results and do-not-redo list remain valid.
+- Harness capability matrix: `docs/RUNTIME_HARNESS_GAP.md`.
+- Evidence: ~1450 curated artifacts in `evidence/`; `evidence/static-claims.json` and `evidence/pe-inventory.json` are broad indexes. Raw captures are immutable; derived files declare `derived_from`.
+- Binary identity: `Client.dll` base `0x12000000`, image size `1441792`, SHA-256 `fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16`. `GoldenLand.exe` SHA-256 `7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff` (byte-identical in both installs).
+- Runtime harness state: project-local disposable tree (`runtime/disposable`, prepared and hash-verified), owned-process discovery/validation in `automation/goldenctl.py` and `automation/lifecycle.py`, Procmon-backed monitored run in `automation/monitored_run.py`, and an unvalidated screenshot path in `automation/render_capture.py`. The new DxWnd Alt-F12 render-capture pipeline has produced no frame yet validated as authentic runtime output. Earlier native runtime frames do exist and are recorded elsewhere — for example `runtime/current-goldenland-34464.png`, used by the validated `Client.dll` hit in `evidence/native-client-2e1fc-validated-20260923.json`; the gap is this specific pipeline, not the project's runtime evidence as a whole. Screenshots from earlier partial/focus-unconfirmed runs also exist, but their provenance is insufficient to confirm any capture pipeline, this one included.
+- Ghidra 12.1.2 is installed headless (`C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\support\analyzeHeadless.bat`, Java 21 in PATH). Procmon lives in `.vendor/sysinternals-procmon/`.
+
+## 3. Permissions while the user is away
+
+The user is away and authorizes autonomous runtime work. Both static and dynamic reverse engineering are permitted, including:
+
+- launching GoldenLand, DXWnd, Procmon, Ghidra, debuggers and probes;
+- attaching debuggers, arming breakpoints, reading and temporarily writing process memory;
+- bringing GoldenLand to the foreground and sending it keyboard/mouse input;
+- taking screenshots;
+- terminating only processes whose ownership by the current experiment is reliably established;
+- running project-local or elevated helpers when elevation completes without interactive input.
+
+Normal transient Windows/tool side effects attributable to the experiment process tree (TEMP, AppData caches, HKCU, debugger state) are allowed when they are part of a named experiment. The user is not using the foreground during this window, so foreground ownership is not a blocker.
+
+## 4. Safety boundaries
+
+- Authoritative installs are read-only and immutable: `E:\Games\zlato2`, `E:\Games\zlato22`, `E:\Games\dxwnd`, `G:\ws\zlato2`. Never patch, overwrite, move, or persistently reconfigure them, including their saves, `dxwnd.ini`, and `version.dll`.
+- Perform mutations only inside `G:\ws\zlato2re`. Every intentional write must be verified to land there before it happens.
+- Prefer the disposable runtime (`automation.disposable prepare|reset`) over touching any external copy. `reset` refuses to run while owned processes are alive.
+- Never terminate a process whose image path and ownership are not verified. A stale PID, a re-used PID, or an ambiguous inventory is a hard stop for termination, not a reason to guess.
+- Runtime patching (breakpoints, hooks, memory writes) must be reversible: restore the original bytes and verify the restoration, and record cleanup verification explicitly in the run manifest.
+- Do not bypass UAC, never disable or alter security policy, never create persistence, scheduled tasks, autostart entries, or privilege-bypass services. Ordinary UAC for a trusted tool is fine when it completes unattended.
+- Identify and restore persistent state that affects reproducibility. Where restoration is unsafe or unavailable, record the exact limitation rather than performing speculative cleanup.
+- Keep run artifacts (PML, CSV, manifests, screenshots, logs, dumps) under `runs/<id>/`. Raw runs are usually not committed.
+- Do not modify global security policy or the host beyond what a named experiment requires.
+
+## 5. Things not to redo
+
+- Server.dll allocator research — closed dead end.
+- Broad, untargeted Client.dll static passes; target a specific question with a specific address or structure instead.
+- Re-proving module validation already recorded in `evidence/native-client-2e1fc-validated-20260923.json`, or the function boundaries around `Client.dll+0x2E1FC`, its embedded argument, and the `0x2E1C2` caller return.
+- Old address-assumed capture experiments whose target was never module-validated.
+- Door polarity/identity claims from the temporal candidate sequence — it is correlation only and stays that way until controlled input plus visual/state proof exists.
+- Whole-game inventory restarts: `evidence/` and `runtime/inventory.json` already cover the broad sweep.
+- PowerShell process enumeration via `Get-Process` with interpolated `$_` — it corrupts and floods output. Use `automation.goldenctl` / Toolhelp helpers.
+- Eagerly module-enumerating `inspect()` inside a startup discovery poll (it raises WinError 299 on transient WOW64 enumeration). Use `process_rows()` for discovery and validate modules after the process stabilizes.
+- Repeating a failed approach without a new reason. A repeat needs a stated new hypothesis.
+
+## 6. Work-selection policy
+
+Do not follow a fixed long checklist mechanically. Each iteration, pick the work with the highest expected information gain for the *whole-game reimplementation*, and prefer a slice that closes or unblocks another slice over one that only deepens an isolated corner.
+
+Acceptable directions:
+
+- targeted static analysis (Ghidra headless, address manifests, xrefs, structure recovery);
+- runtime hypothesis validation (breakpoints, memory watches, EIP sampling, input/response experiments);
+- Client/Server call-graph and structure recovery;
+- save format and progression state;
+- PAK/archive resources and asset pipelines;
+- renderer, input, and UI contracts;
+- scripting and event system;
+- world/entity/combat/trade/travel structures;
+- automation harness work that unblocks the above;
+- trace/replay contracts and validators;
+- function/type/vtable/global recovery feeding the port.
+
+Prefer a bounded slice that ends in a reproducible fixture, a written native contract, and a ported behavior over an open-ended exploration.
+
+## 7. Evidence policy
+
+Label every claim explicitly and keep the project's status vocabulary consistent:
+
+- `PROVEN_STATIC` — direct disassembly or disassembly-derived structure with provenance.
+- `PROVEN_RUNTIME` — reproducible native trace or validated runtime observation.
+- `STRONG_INFERENCE` — multiple consistent observations, no direct read/write proof.
+- `CORRELATION` — temporal or numeric coincidence only.
+- `HYPOTHESIS` — a testable guess, stated as such.
+- `UNKNOWN` — open, with what would resolve it.
+
+Never raise confidence without new evidence. A plausible-looking port screenshot does not upgrade an inference to proof. Addresses may be recorded but must never identify an object across runs; use stable identity (scene, kind, resource id, registration ordinal, normalized snapshot). Derived evidence must declare `derived_from`. If a run produced no usable observation, say so — a negative result is still evidence.
+
+## 8. Iteration protocol
+
+Each autonomous iteration:
+
+1. read `AUTONOMOUS_RE_LOOP.md`;
+2. read `AUTONOMOUS_RE_STATE.md`;
+3. inspect the actual repo and evidence, not memory of it;
+4. choose the highest-value next action;
+5. perform it;
+6. verify with a real runnable check, not a checklist marker;
+7. preserve evidence and code with provenance;
+8. update `AUTONOMOUS_RE_STATE.md`;
+9. yield.
+
+If verification cannot be performed for the changed surface, say so explicitly and mark the claim unverified rather than letting a checklist entry stand in for proof.
+
+## 9. Git discipline
+
+- Commit coherent, useful changes atomically with focused messages.
+- Do not mix unrelated or unfinished work into one commit, and do not revert or reformat pre-existing user modifications.
+- Raw/generated run directories are usually not committed; commit harness code, docs, and curated evidence.
+- Before committing, check `git status --short` and confirm staged files are exactly the milestone's files.
+
+## 10. Hard stops
+
+Abandon the risky path and choose a different task when an action would require:
+
+- a credential that is not available;
+- an irreversible change to host or user data;
+- a security-boundary bypass or security-policy change;
+- an unauthorized modification of an authoritative runtime or install;
+- terminating a process whose ownership cannot be established.
+
+A single blocked experiment is not a reason to stop the whole session: move to another useful direction and record what blocked the first one.
