@@ -91,8 +91,8 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "what type 12's 15 fields mean - the widest payload in the set, at 0x411410",
-    "the meaning of the remaining 19 stream leaves' fields",
+    "what each type 12 field means, and what vtable +0xB4 on the object at 0x46D858 does with the record",
+    "whether the other stream leaves use the same packed/array structure or fixed-width fields",
     "what the five OBJECT-only leaves do (types 2, 3, 15, 16, 20)",
     "0x416C84, which reaction B delegates to"
   ],
@@ -1529,21 +1529,74 @@
       ],
       "reading": "four fifths of the message set reads the stream and only six act on the object without consuming a field - which matches a protocol where most messages carry data and a few are pure commands/acks.",
       "heaviest_reader": {
+        "status": "PROVEN_STATIC - fully decoded",
         "type": 12,
         "leaf": "0x411410",
-        "field_count": 15,
-        "fields": "14 x u8 then 1 x u32, at 0x41142F, 0x411439, 0x411446, 0x411453, 0x411460, 0x41146B, 0x411479, 0x41148A, 0x411495, 0x4114AC (u32), 0x4114B7, 0x4114C2, 0x4114D9, 0x4114F6, 0x411505",
-        "reading": "the widest payload in the set by a wide margin - nine u8 fields, then a u32, then five more u8. The nine leading bytes are consistent with a fixed-size name or identifier, and the u32 with a count or coordinate, but that is interpretation, not established.",
-        "status": "PROVEN_STATIC for the field widths and order; semantics UNKNOWN",
-        "decode_note": "this leaf's prologue is `57 56 53 81 ec bc 02 00 00` (push edi/esi/ebx, sub esp, 0x2BC) - NOT the `55 8B EC` form. A decoder that assumes the standard MSVC prologue stops immediately and reports zero reads, which is what happened twice before the body was decoded with data-skipping enabled.",
-        "decode_note_CORRECTED": {
-          "status": "PROVEN_STATIC - the previous note's diagnosis was WRONG",
-          "withdrawn_diagnosis": "An earlier revision of this file blamed the empty decode on the leaf's non-standard prologue (`57 56 53 81 ec` rather than `55 8B EC`). That was wrong, and the associated 'method lesson 37' in the state file is retracted. The leaf's prologue is unusual but perfectly decodable.",
-          "actual_cause": "an OFFSET ARITHMETIC bug: the helper computed the slice as G[0x11410 - ImageBase: ...], i.e. 0x11410 - 0x400000 = -4123632, a NEGATIVE index, which Python silently yields as an empty slice. The correct file offset for VA 0x411410 is 0x11410 (in .text, where VirtualAddress == PointerToRawData), i.e. no ImageBase subtraction at all.",
-          "how_it_was_caught": "the review pointed out that 0x411410 exceeds the 0x5B000 file size as an index, which is the signature of a VA used as a file offset",
-          "the_15_field_reading_is_unaffected": "it was produced by the corrected call G[0x11410:0x11410 + 0x400], so the field list stands",
-          "fourth_occurrence": "this is the fourth instance in this project of a VA used directly as a file offset (0x4450B8, 0x481788, 0x48113C, 0x411410). All four produced a plausible-looking EMPTY or WRONG read rather than an error."
-        }
+        "prologue": "push edi / push esi / push ebx / sub esp, 0x2BC / mov ebx, ecx / lea edi, [esp] / xor eax, eax - a 700-byte frame, ebx = the peer object",
+        "CORRECTION_of_the_flat_field_count": "the earlier '15 fields' description was a raw call count and understated the structure. The reads are NOT fifteen independent fields: they assemble a bit-packed header plus FOUR variable-length arrays. Re-decoded with the prologue verified and the body bounded by its `ret`.",
+        "record_layout_on_the_stack": [
+          {
+            "offset": "[esp + 0x00]",
+            "build": "u8 read, `shl eax, 0x18` then OR - the FIRST read is placed in the TOP byte of a 32-bit word",
+            "reading": "a big-endian packed value assembled from separate byte reads"
+          },
+          {
+            "offset": "[esp + 0x04]",
+            "build": "u8 read stored, then a second u8 `shl eax, 8` OR'd in",
+            "reading": "a second packed 16-bit value"
+          },
+          {
+            "offset": "[esp + 0x08]",
+            "build": "u8 read, stored",
+            "reading": "AN ELEMENT COUNT - it bounds the loop that follows"
+          },
+          {
+            "offset": "[esp + 0x0C]",
+            "build": "u32 read",
+            "reading": "a 32-bit field"
+          },
+          {
+            "offset": "[esp + 0x10]",
+            "build": "u8 read",
+            "reading": "a byte field"
+          },
+          {
+            "offset": "[esp + 0x14 + i*4]",
+            "build": "loop at 0x411488: pairs of u8 reads, second `shl eax, 8` OR'd into the first",
+            "count_from": "[esp + 0x08]",
+            "element_size": 2,
+            "reading": "AN ARRAY OF 16-BIT ELEMENTS"
+          },
+          {
+            "offset": "[esp + 0xB4]",
+            "build": "u8 read, `movzx` then stored as a byte",
+            "reading": "a LENGTH for the next array"
+          },
+          {
+            "offset": "[esp + 0xB5 + i]",
+            "build": "loop at 0x4114D7, `cmp edi, eax` against [esp + 0xB4]",
+            "element_size": 1,
+            "reading": "A BYTE ARRAY whose length is the preceding field"
+          },
+          {
+            "offset": "[esp + 0x1B8 + i]",
+            "build": "loop at 0x411503; the count comes from a u8 read at 0x4114F6 stored in esi",
+            "element_size": 1,
+            "reading": "A SECOND BYTE ARRAY"
+          }
+        ],
+        "dispatch": [
+          "0x411518  mov ecx, dword ptr [0x46D858]",
+          "0x41151E  lea edx, [esp]                ; the assembled record",
+          "0x411524  call dword ptr [eax + 0xB4]  ; vtable slot +0xB4 on the object at global 0x46D858"
+        ],
+        "reading": "type 12 is a compound record: two packed header values built MSB-first from byte reads, an element count, a u32, a byte, then a 16-bit array, a length-prefixed byte array and a second length-prefixed byte array. The whole record is then handed to vtable slot +0xB4 of the object at 0x46D858.",
+        "why_it_matters": "this is the shape most message types will have: packed multi-byte values read as separate bytes, then count-prefixed arrays. A reimplementation that assumes fixed-width little-endian fields will parse type 12 incorrectly at the first three reads.",
+        "not_proven": [
+          "the meaning of any field or array",
+          "what the object at 0x46D858 is and what slot +0xB4 does",
+          "whether the 0x2BC frame is sized for the maximum plausible array lengths"
+        ]
       },
       "CORRECTION_of_a_prior_reading": "the previous revision called leaf 0x40E950 (type 32) 'UI-shaped' from a 0x437659 call with UI constants. That was a decode-window artifact: with a wider window it also calls 0x412F40 (the sequence reader), so it is STREAM. The 0x437659 call may still be present later in the body, but the leaf is not a UI handler.",
       "object_only_leaves": {
