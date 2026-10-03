@@ -96,11 +96,13 @@
     "the packet body fields after the header",
     "the meaning of bits 0-3 of dword0, and what [ebp + 4] selects in the dispatcher",
     "the meaning of the signed delta stored at [ebp + 8], and of the context latches at +0x34 and +0x3C",
-    "the two per-peer reaction functions 0x415E88 and 0x4100EC, which are what the dispatcher's return value triggers",
     "the parent fields at owner + 0x100 (tested == 1) and owner + 0x2428 (written on advance)",
     "the FPU value stored at context + 0x0C and where it comes from",
     "the second parse site at 0x418154 on the buffer at esi + 0x11C - what that format is",
-    "the float stored at context + 0x0C and where it is produced"
+    "the float stored at context + 0x0C and where it is produced",
+    "the shared fields obj + 0x2124 (count) and obj + 0x2128 (cursor), and the buffer at obj + 0x11C - three sites converge on them",
+    "the 32-range type byte read at 0x410165, and the string at 0x481788 that reaction A produces",
+    "0x416C84, which reaction B delegates the advance to"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
   "CORRECTION_overflow_policy": {
@@ -712,7 +714,7 @@
           "0x40F42F  call 0x4100EC            ; a DIFFERENT reaction function",
           "0x40F434  jmp 0x40F357"
         ],
-        "significance": "each caller reacts to a non-zero return by invoking its OWN handler - 0x415E88 in one case, 0x4100EC in the other - with its own parent object. That is the clearest statement yet that the two contexts are separate peers rather than two entry points into one code path.",
+        "significance": "each caller reacts to a non-zero return by invoking its own handler - 0x415E88 (caller 0x418106) and 0x4100EC (caller 0x40F420). Both gate on the SAME pair [obj + 0x2128] > [obj + 0x2124] and both read from the buffer at obj + 0x11C, which is also the buffer the second parse site at 0x418154 uses - so the two 'separate peers' share one data structure, and differ only in reaction.",
         "not_decoded": [
           "0x415E88 and 0x4100EC, the per-peer reaction functions - the next concrete target",
           "the parent field at +0x100 and the one written at +0x2428",
@@ -794,6 +796,58 @@
       "delta_location": "[ebp + 8] = current masked word0 - previous masked word0 - 1, the signed sequence delta",
       "float_field": "[ebp + 0x0C] is written by `fstp` at 0x413AD3 immediately before `mov eax, 1` on the success path, so it is a floating-point value produced during processing - its source was not traced",
       "why_two_passes_agreed_and_were_both_wrong": "both the raw-byte scan and the decode-and-filter used an operand-text filter containing 'ebp'; the correct instruction is `mov dword ptr [ebp + 8], eax` and should have matched either. The most likely cause is that the filter was applied to a decode window that desynchronised before 0x413A72, silently truncating the instruction stream. Resolved by reading raw bytes and decoding forward from the unambiguous `f7 d8` anchor."
+    },
+    "reaction_functions": {
+      "status": "PROVEN_STATIC for both entry paths; bodies partially decoded",
+      "shared_gate": {
+        "status": "PROVEN_STATIC",
+        "instruction": "mov eax/edx, [obj + 0x2128] / cmp ..., [obj + 0x2124] / jle <skip>",
+        "in_reaction_A": "0x41010C mov eax, [ebx + 0x2128] / 0x410112 cmp eax, [ebx + 0x2124] / 0x410118 jle 0x41015D",
+        "in_reaction_B": "0x415EA9 mov edx, [ebx + 0x2128] / 0x415EAF cmp edx, [ebx + 0x2124] / 0x415EB5 jle 0x415ED5",
+        "significance": "BOTH peers gate on the same pair of fields: a count at obj+0x2124 and a consumed/cursor at obj+0x2128. When the cursor exceeds the count the function takes the advance path; otherwise it falls through to the parse branch. These are the SAME fields the second parse site at 0x418162 clears (`mov dword ptr [esi + 0x2128], 0`), so 0x2128 is a read cursor and 0x2124 the end of the available data.",
+        "buffer": "both reactions then work on `obj + 0x11C` - the same buffer the second parse site used (`lea ebx, [esi + 0x11C]` at 0x41815A), which makes the three sites one system"
+      },
+      "reaction_A_0x4100EC": {
+        "status": "PROVEN_STATIC (entry)",
+        "prologue": "push edi / esi / ebx / sub esp, 0x80C - a 2060-byte frame, no SEH",
+        "advance_path": [
+          "0x41011D  mov [esp + 4], 0x47F2E8      ; a pointer",
+          "0x410125  mov eax, 0x481788              ; a string constant",
+          "0x410132  mov edi, 0x481788",
+          "0x41013B-0x410147  byte-by-byte copy loop (strlen + copy)",
+          "0x41014D  push 0x4450B8",
+          "0x410153  call 0x43741C                  ; takes the copied string"
+        ],
+        "reading": "the parse path reads a leading byte and compares (byte - 1) against 31, i.e. it accepts a RANGE of about 32 values - consistent with a type or id byte, not a length",
+        "parse_path": [
+          "0x41015D  lea esi, [ebx + 0x11C]",
+          "0x410165  call 0x412E6C                  ; read_u8 UNSIGNED (the 109-site helper)",
+          "0x41016A  cmp eax, -1 / je 0x4103C0        ; -1 sentinel ends the parse",
+          "0x410173  lea edx, [eax - 1]",
+          "0x410176  cmp edx, 0x1F                   ; value-1 compared against 31"
+        ],
+        "not_decoded": "0x410179 onward, the 0x4103AF / 0x4103C0 branches, and the string at 0x481788"
+      },
+      "reaction_B_0x415E88": {
+        "status": "PROVEN_STATIC (entry)",
+        "prologue": "push edi / esi / ebp / ebx / ecx / mov eax, 0x1310 / call 0x435FF0 - a 4880-byte allocation",
+        "advance_path": [
+          "0x415EBE  push edx",
+          "0x415EBF  mov eax, ebx / mov ecx, eax",
+          "0x415EC3  call 0x416C84                  ; the actual work",
+          "0x415EC8  add esp, 0x1314",
+          "0x415ED2  ret 4"
+        ],
+        "reading": "shorter than reaction A: it delegates straight to 0x416C84 with this and one argument, then returns. The two peers therefore have genuinely different reaction bodies.",
+        "not_decoded": "0x416C84 and the jle target 0x415ED5"
+      },
+      "conclusion": "the two peers share a data structure (obj+0x11C buffer, +0x2124 count, +0x2128 cursor) and a gate, but not a reaction: A parses a 32-range type byte and produces a string, B delegates to 0x416C84. The shared fields are now the most useful next target, since three independent sites converge on them.",
+      "not_proven": [
+        "what the 32-range byte selects",
+        "the contents of the string at 0x481788 and the meaning of the 0x47F2E8 buffer",
+        "what 0x416C84 does",
+        "whether obj+0x2124 is a byte count or an index"
+      ]
     }
   }
 }
