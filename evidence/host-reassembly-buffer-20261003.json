@@ -83,20 +83,20 @@
     "connection_made_this_pass": "an earlier pass recorded `mov [edx + 0x2008], ebp` in the receive path without identifying the field; the helper pair at 0x4127EC/0x412820 gives that field its meaning"
   },
   "what_a_reimplementation_gets": [
-    "a bidirectional little-endian message buffer: 8 KB data area with a header at +0x2001 (overflow flag), +0x2004 (capacity), +0x2008 (write cursor), +0x200C (read cursor)",
-    "a full initialiser at 0x413462 that zeroes both cursors and the flag and sets capacity to 0x2000",
-    "a rewinder at 0x413A04 that zeroes the read cursor and reads a u32 - readers re-seek on demand rather than being reset by the receive path",
-    "writers: reserve(n) + emit_u16 (64 sites) / emit_u32 (37) / emit_string (26)",
-    "readers: 0x412E6C (109, width 1), 0x412E90 (54, width 2), 0x412EF8 (38, width 4), plus 12/8/5 site families",
-    "the receive path's inlined set_contents: copy the packet to the base, then write cursor := byte count"
+    "a bidirectional LITTLE-ENDIAN message buffer: 8 KB data area, overflow flag +0x2001, capacity +0x2004, write cursor +0x2008, read cursor +0x200C",
+    "writers: reserve(n), emit_u16 (64 sites), emit_u32 (37), emit_string (26) - all little-endian",
+    "readers: read_u8 unsigned (109 sites) / signed (5), read_u16 signed (54) / unsigned (8), read_u32 unsigned (38), plus a byte-driven sequence reader at 0x412F40 (12)",
+    "reads are bounds-checked against the write cursor, so a truncated packet cannot over-read",
+    "consumers re-seek by zeroing +0x200C (rewind-and-read at 0x413A04); full init at 0x413462",
+    "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "the byte order each read helper uses to reassemble its value - bodies still not decoded",
-    "0x413428's role, called with the capacity from the initialiser",
+    "what the read failure paths return (each `jg` target was not followed)",
+    "the semantics of the byte-driven reader at 0x412F40 beyond its entry",
     "the packet body after the 4-byte header, still undecoded",
-    "the meaning of the 0x2008 writes at 0x41341A and 0x414681"
+    "the meaning of the +0x2008 writes at 0x41341A and 0x414681"
   ],
-  "not_done": "Layout, cursor families and call-site counts. Individual helper bodies and the message protocol were not decoded.",
+  "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
   "CORRECTION_overflow_policy": {
     "status": "PROVEN_STATIC",
     "withdrawn_claim": "An earlier revision stated the two helpers have 'contradictory overflow policies - append silently drops, reserve flags and rewinds' and presented this as an asymmetry a reimplementation must preserve.",
@@ -348,6 +348,81 @@
         "corrects": "an earlier note speculated that the field area was 8 KB based on the offsets; it is now measured from an explicit capacity store"
       },
       "resolved": "the question of where the read cursor is reset between messages is ANSWERED: consumers rewind on demand via 0x413A04, and a full initialiser at 0x413462 establishes a clean state. The absence of a reset in the receive path is by design, not a missing mechanism."
+    }
+  },
+  "read_helper_bodies": {
+    "status": "PROVEN_STATIC",
+    "finding": "the reader family is symmetric with the writers - LITTLE-ENDIAN - and provides both signed and unsigned variants at each width. Widths are confirmed: 1, 2 and 4 bytes.",
+    "common_shape": [
+      "load the read cursor: mov edx, [ecx + 0x200C]",
+      "compute the new cursor: lea eax, [edx + width]",
+      "bounds-check against the WRITE cursor: cmp eax, [ecx + 0x2008] / jg <fail>",
+      "assemble the value from bytes at [ecx + edx + 0], [+1], [+2], [+3]",
+      "commit the cursor: mov [ecx + 0x200C], eax",
+      "return in eax"
+    ],
+    "byte_order": {
+      "verdict": "LITTLE-ENDIAN, matching emit_u16 and emit_u32",
+      "proof_u16": "0x412EA2 movzx edx, [ecx+ebx]   ; byte 0 -> low bits ; 0x412EA6 movzx ebx, [ecx+ebx+1] ; 0x412EAB shl ebx, 8 ; 0x412EAE add edx, ebx  => byte0 | byte1<<8",
+      "proof_u32": "0x412F0B byte0 -> eax ; byte1 -> edi, shl 8, add ; byte2 -> edi, shl 16, add ; byte3 -> edx, shl 24  => byte0 | byte1<<8 | byte2<<16 | byte3<<24",
+      "consequence": "the wire format is uniform little-endian for both directions - no byte-order asymmetry to reconcile"
+    },
+    "variants": [
+      {
+        "address": "0x412E6C",
+        "sites": 109,
+        "width": 1,
+        "sign": "unsigned",
+        "instruction": "movzx edx, byte ptr [ecx + edx]"
+      },
+      {
+        "address": "0x412E48",
+        "sites": 5,
+        "width": 1,
+        "sign": "SIGNED",
+        "instruction": "movsx edx, byte ptr [ecx + edx]"
+      },
+      {
+        "address": "0x412E90",
+        "sites": 54,
+        "width": 2,
+        "sign": "SIGNED",
+        "instruction": "movsx edx, dx after combining"
+      },
+      {
+        "address": "0x412EC4",
+        "sites": 8,
+        "width": 2,
+        "sign": "unsigned",
+        "instruction": "movzx edx, dx after combining"
+      },
+      {
+        "address": "0x412EF8",
+        "sites": 38,
+        "width": 4,
+        "sign": "unsigned",
+        "instruction": "byte3 -> shl edx, 0x18 then combined"
+      }
+    ],
+    "signedness_note": "the signed and unsigned width-2 helpers are byte-for-byte identical except for `movsx edx, dx` (0x412EB0) versus `movzx edx, dx` (0x412EE4). Both read the same two bytes LSB-first; they differ only in sign extension. The width-1 pair differs the same way (`movzx` at 0x412E7D, `movsx` at 0x412E59).",
+    "bounds_behaviour": {
+      "check": "the new cursor is compared against the WRITE cursor at +0x2008 and the read is skipped when it would exceed it",
+      "consequence": "reads can never run past what has been written, so a short packet yields whatever the failure path returns rather than garbage",
+      "not_decoded": "what the failure paths return; each is a `jg` to a short branch that was not followed in this pass"
+    },
+    "variable_length_reader": {
+      "address": "0x412F40",
+      "sites": 12,
+      "decoded": [
+        "0x412F46  mov esi, ecx",
+        "0x412F48  mov ecx, esi",
+        "0x412F4A  call 0x412E6C       ; read one unsigned byte",
+        "0x412F4F  cmp eax, -1",
+        "0x412F52  je 0x412F7E",
+        "0x412F54  test eax, eax"
+      ],
+      "reading": "reads a byte and branches on it being -1 or zero, so it walks a length-prefixed or terminator-delimited sequence using the width-1 reader",
+      "not_proven": "the exact loop semantics; only the entry is decoded"
     }
   }
 }
