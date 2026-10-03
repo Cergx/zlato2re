@@ -741,6 +741,32 @@
         "consequence": "**the population site is still unidentified.** The only confirmed writes to the record remain the zero-fill at 0x140301AD. So which dword holds x, y or id is still UNKNOWN - the zero-fill proves the SIZE, never the identity, exactly as cautioned.",
         "0x1403326A": "also a false positive: the reference is at 0x14033268 with ModRM 0x8B, a LOAD, and decoding from 0x1403326A produced `mov al, byte ptr [0x56000026]` - mid-instruction garbage. The site is a consumer of the record, not a writer.",
         "still_open": "what populates [obj+0x26A0] with script-sourced values. It is likely outside the save routines entirely - the region state probably arrives via a pointer or a block copy from the global-map loader, so the population must be traced from a caller rather than by scanning disp32 stores."
+      },
+      "marshal_continuation": {
+        "status": "PROVEN_STATIC - what happens after the record is copied",
+        "address": "0x14032933 - 0x14032983",
+        "code": [
+          "0x14032933  mov [ebp-0x64],edx ; mov [ebp-0x60],eax     ; finish the 8-dword copy",
+          "0x14032939  lea edx,[ebp-0x5C] ; xor eax,eax",
+          "0x1403293E  zero EIGHT dwords [edx]..[edx+0x1C]          ; a SECOND 32-byte struct, also 8 dwords",
+          "0x14032955  mov edi,[0x1407FBCC]",
+          "0x14032961  mov ebx,[edi+0x8C]",
+          "0x14032967  mov eax,0x88888889 ; imul ebx ; sar ; add edx,ebx ; sar edx,4 ; sub edx,eax",
+          "0x1403297A  imul eax,edx,0x1E                            ; *** DIVISION BY 30 (0x1E) ***",
+          "0x1403297D  mov [ebp-0x58],edx",
+          "0x14032980  lea edx,[ebp-0x7C]                           ; the marshalled record becomes an argument"
+        ],
+        "findings": [
+          "a SECOND 8-dword struct at [ebp-0x5C] is zeroed here, matching the record's shape exactly - so 8 dwords is the routine's natural unit, further corroborating the record size",
+          "the magic-number sequence is an unsigned **division by 30**: ebx/30 is computed as edx, the remainder kept in ebx, and both are then used. **The 30 is unexplained** - the region table has 21 entries, so this is probably a grid or row-width constant, NOT a region count. Do not assume it indexes regions."
+        ],
+        "still_unresolved": "the callee that ultimately receives the record; the decode window ended before the call"
+      },
+      "0x26C8_LEAD_UNCONFIRMED": {
+        "observation": "0x1402A767 does `lea ebx,[edx+0x26C8] ; push ebx ; call dword ptr [esi+8]` - the ADDRESS of the 0x26C8 field is passed to a virtual function, which is the shape of an out-parameter or a container handle, consistent with the -1 sentinel suggesting a list head or index.",
+        "why_NOT_attributed": "this is a DIFFERENT function and a different object: edx comes from [ebp-0x18], whereas the save routines use [ebp-0x14]. Offsets like 0x26C0/0x26C4/0x26C8 recur across many classes, so a disp32 hit does NOT establish that it is the region object.",
+        "type_confusion_found": "0x1402AE62 reads `word ptr [edi+0x26C8]` (16-bit) while 0x1402AE69 reads `dword ptr [edi+0x26CC]` - different widths at adjacent offsets, which is itself evidence these offsets are NOT a uniform struct across the binary.",
+        "status": "HYPOTHESIS only - the 0x26C8 list/index reading is plausible but unproven"
       }
     },
     "BT_ENTS_lead": {
