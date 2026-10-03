@@ -91,9 +91,9 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "the .cs field semantics - the string-offset reading is DISPROVEN; a tag-walking assignment of 0x18 / 0x31 / 0xAB and the equal-paired values is still needed",
-    "hero record dwords 16-38, 60-69 and the 13-slot 0xFFFFFFFF table at 47-59",
-    "0x416C84 reaction path - the ordered player-left wire layout at 0x416834"
+    "the semantics of player-left fields 1-4 and 6 (widths and order are proven)",
+    "the .cs field semantics - the offset branch is CLOSED; needs the Server.dll parser",
+    "hero record regions B, C, D identity"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
   "CORRECTION_overflow_policy": {
@@ -3104,6 +3104,46 @@
         "what vtable slot +0x3C does",
         "whether it is the same subsystem as 0x46D858"
       ]
+    },
+    "player_left_message_WIRE_LAYOUT": {
+      "status": "PROVEN_STATIC - ordered layout recovered; closes an item open since the reaction-B decode",
+      "where": "the reads immediately preceding the notifier call at 0x416834",
+      "ordered_fields": [
+        {
+          "n": 1,
+          "addr": "0x416730",
+          "type": "u32"
+        },
+        {
+          "n": 2,
+          "addr": "0x41675D",
+          "type": "u8"
+        },
+        {
+          "n": 3,
+          "addr": "0x416766",
+          "type": "i16 (signed)"
+        },
+        {
+          "n": 4,
+          "addr": "0x416771",
+          "type": "i16 (signed)"
+        },
+        {
+          "n": 5,
+          "addr": "0x416805",
+          "type": "sequence/string read (0x412F40)"
+        },
+        {
+          "n": 6,
+          "addr": "0x41681F",
+          "type": "u32"
+        }
+      ],
+      "then": "0x416834 calls the notifier 0x416C84, which formats '%s покинул игру.'",
+      "strongest_inference": "field 5, the only string-typed field, is almost certainly the PLAYER NAME substituted into the '%s'. The read immediately after it is the same u32 that 0x416C84 tests against 3 at [arg + 0x100], suggesting a state or flags field rather than a second name.",
+      "confidence_note": "the ORDER and WIDTHS are PROVEN by decoding the window; the SEMANTICS of fields 1-4 and 6 are UNKNOWN. Field 5's role as the name is an inference from its position and type, not a proven binding.",
+      "resolves": "an earlier revision recorded this as 'the six reads (u32, u8, i16, i16, SEQ, u32) with the start not located'. The order is now established from a decoded window, and the enclosing-function boundary is still not required."
     }
   },
   "bss_tail_census": {
