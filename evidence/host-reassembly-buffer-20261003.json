@@ -1,5 +1,5 @@
 {
-  "claim": "The packet reassembly object is identified. Two helpers at 0x4127EC (append) and 0x412820 (reserve) operate on an object with a capacity at +0x2004, a write cursor at +0x2008, and a one-byte overflow flag at +0x2001. The UDP receive path writes that exact +0x2008 cursor directly, which ties the framing code to this buffer object.",
+  "claim": "The packet buffer object is identified. Two helpers operate on it: 0x4127EC SETS its contents (copies to the object base and assigns the cursor), and 0x412820 RESERVES space at the cursor. The UDP receive path writes that same cursor field, tying the framing code to this object. An earlier revision mislabelled 0x4127EC an 'append' and reported a contradictory overflow policy; that was wrong and is corrected here.",
   "status": "PROVEN_STATIC",
   "derived_from": [
     "runtime/disposable/base/game/GoldenLand.exe (sha256 7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff, ImageBase 0x400000)",
@@ -9,9 +9,25 @@
   "object_layout": {
     "status": "PROVEN_STATIC",
     "fields": [
-      {"offset": "+0x2001", "type": "byte", "name": "overflow flag", "evidence": "0x412836 `mov byte ptr [ecx + 0x2001], 1` when a reserve would exceed capacity"},
-      {"offset": "+0x2004", "type": "u32", "name": "capacity", "evidence": "compared at 0x4127F8 and 0x41282E"},
-      {"offset": "+0x2008", "type": "u32", "name": "write cursor / current length", "evidence": "written at 0x412815, 0x412845 and read at 0x412821"}
+      {
+        "offset": "+0x2001",
+        "type": "byte",
+        "name": "overflow flag",
+        "evidence": "0x412836 `mov byte ptr [ecx + 0x2001], 1` when a reserve would exceed capacity"
+      },
+      {
+        "offset": "+0x2004",
+        "type": "u32",
+        "name": "capacity",
+        "evidence": "compared at 0x4127F8 and 0x41282E"
+      },
+      {
+        "offset": "+0x2004",
+        "type": "u32",
+        "name": "capacity (total buffer size)",
+        "evidence": "compared at 0x4127F8 and 0x41282E",
+        "clarification": "both helpers compare against this same TOTAL size, and both checks are correct given their own semantics: 0x4127EC compares len alone because it writes from offset 0, while 0x412820 compares cursor + n because it writes at the cursor. An earlier revision claimed the two treated it inconsistently; that is WITHDRAWN."
+      }
     ],
     "buffer_body": "the object's own base address (this) is the destination of rep movsd in the append helper, i.e. the data begins at the object pointer, so the capacity/cursor fields sit 8 KB above the buffer base",
     "interpretation_status": "the field ROLES are proven by their use; the object's class name and what protocol layer owns it remain UNKNOWN"
@@ -19,16 +35,22 @@
   "append_helper": {
     "status": "PROVEN_STATIC",
     "address": "0x4127EC",
-    "signature": "thiscall, ret 8: append(this, const void* src, u32 len)",
-    "behaviour": [
-      "0x4127F8  cmp edx, [eax + 0x2004]   ; len vs capacity",
-      "0x4127FE  jle 0x412805              ; only proceed if it fits",
-      "0x412800  pop esi / pop edi / ret 8 ; otherwise return WITHOUT copying - a silent no-op on overflow",
-      "0x41280D  rep movsd                 ; bulk copy dwords",
-      "0x412813  rep movsb                 ; tail bytes",
-      "0x412815  mov [eax + 0x2008], edx   ; advance the cursor by len"
+    "actual_role": "set_contents(this, const void* src, u32 len) - REPLACES the buffer rather than appending to it",
+    "call_convention": "thiscall, ret 8 (ecx = this, two stack args)",
+    "register_trace": [
+      "0x4127EE  mov eax, ecx                    ; eax = this",
+      "0x4127F0  mov esi, [esp + 0xC]             ; esi = src",
+      "0x4127F4  mov edx, [esp + 0x10]            ; edx = len",
+      "0x4127F8  cmp edx, [eax + 0x2004]          ; len <= capacity",
+      "0x4127FE  jle 0x412805                     ; only proceed if it fits",
+      "0x412800  pop esi / pop edi / ret 8        ; otherwise return without copying - silent no-op",
+      "0x412805  mov edi, eax                    ; edi = THIS + 0  (not this + cursor)",
+      "0x41280D  rep movsd                       ; copy to the base",
+      "0x412813  rep movsb",
+      "0x412815  mov [eax + 0x2008], edx         ; cursor := len  (ASSIGN, not += )"
     ],
-    "notable": "the overflow case is a silent drop: no error flag is set and no return value distinguishes success from failure"
+    "why_the_name_was_wrong": "the destination is the object BASE, and the cursor is assigned rather than advanced, so this function overwrites existing contents. Calling it 'append' was an inference from the surrounding buffer code rather than from the copy destination.",
+    "overflow_behaviour": "silent drop - no flag written, no return value distinguishes success from failure"
   },
   "reserve_helper": {
     "status": "PROVEN_STATIC",
@@ -45,7 +67,10 @@
       "0x412845  mov [ecx + 0x2008], eax   ; advance the cursor"
     ],
     "reading": "reserve hands back a writable region and advances the cursor; on overflow it flags +0x2001, rewinds the cursor to zero and still advances it, which means an overflowing reserve corrupts the cursor rather than being rejected",
-    "distinct_behaviour_from_append": "append silently drops on overflow; reserve flags, rewinds and over-claims the cursor. The two overflow policies disagree, which is worth knowing before reimplementing."
+    "distinct_behaviour_from_append": "append silently drops on overflow; reserve flags, rewinds and over-claims the cursor. The two overflow policies disagree, which is worth knowing before reimplementing.",
+    "actual_role": "reserve(this, u32 n) -> void* - genuinely appends, returning a pointer at the cursor",
+    "overflow_behaviour": "sets the flag at +0x2001, rewinds the cursor to 0, then still advances it to n - so an overflow leaves the cursor pointing at n over data that was never written",
+    "call_count": "19 call sites"
   },
   "link_to_the_receive_path": {
     "status": "PROVEN_STATIC",
@@ -58,16 +83,24 @@
     "connection_made_this_pass": "an earlier pass recorded `mov [edx + 0x2008], ebp` in the receive path without identifying the field; the helper pair at 0x4127EC/0x412820 gives that field its meaning"
   },
   "what_a_reimplementation_gets": [
-    "the reassembly buffer's layout: data at the object base, overflow flag at +0x2001, capacity at +0x2004, cursor at +0x2008",
-    "the reserve semantics, including the rewind-on-overflow behaviour",
-    "the append semantics, including the silent drop",
-    "a named object that the UDP receive path fills directly"
+    "layout: data at the object base, overflow flag at +0x2001, total capacity at +0x2004, cursor at +0x2008",
+    "0x412820 reserve(n): returns a pointer at the cursor and advances it; on overflow sets +0x2001, rewinds to 0 and still advances to n",
+    "0x4127EC set_contents(src, len): replaces the buffer contents; silently does nothing if len exceeds capacity",
+    "the two differ in overflow REPORTING (flag vs silence) but agree on what +0x2004 means"
   ],
   "open": [
-    "the protocol message type - nothing in these helpers interprets bytes, they only move them",
-    "the object that owns this buffer and whether it holds one message or a stream",
-    "the capacity value: whether +0x2004 is set from the 1024-byte recvfrom buffer or allocated separately",
-    "the packet body format after the 4-byte header, still undecoded"
+    "the protocol message type - neither helper interprets bytes",
+    "the owner of this object and whether it holds one message or a stream",
+    "where +0x2004 is initialised, and whether it relates to the 1024-byte recvfrom buffer",
+    "the packet body after the 4-byte header"
   ],
-  "not_done": "Buffer object layout and helper semantics only. The message protocol above the buffer was not decoded."
+  "not_done": "Buffer object layout and helper semantics only. The message protocol above the buffer was not decoded.",
+  "CORRECTION_overflow_policy": {
+    "status": "PROVEN_STATIC",
+    "withdrawn_claim": "An earlier revision stated the two helpers have 'contradictory overflow policies - append silently drops, reserve flags and rewinds' and presented this as an asymmetry a reimplementation must preserve.",
+    "why_wrong": "That was a consequence of mislabelling 0x4127EC as an append. Once its copy destination is read (this + 0) and its cursor update is read (:= len rather than += len), it is a contents-setter and its len-only capacity check is exactly right. There is no contradiction, and no latent bug in the checks.",
+    "what_remains_true": "the two overflow behaviours do differ in observability - one is a silent drop, the other sets a flag - but that is a difference in reporting, not in what the capacity field means.",
+    "call_site_evidence": "0x4127EC has exactly ONE call site (0x414B85) while 0x412820 has 19, so the object is overwhelmingly used as a growable reserve buffer with a single set-contents entry point",
+    "lesson": "name a helper from its copy destination and its cursor update, not from the role its callers suggest"
+  }
 }
