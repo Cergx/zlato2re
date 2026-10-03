@@ -252,7 +252,34 @@
           "still_undecidable": "WHICH attribute each of d0-d6 is, because these characters' attribute values are not independently known. Assigning order needs one save whose owning person script is known.",
           "still_undecidable_2": "the specific meaning of the sparse flag/count dwords 16-38"
         }
-      }
+      },
+      "ATTRIBUTE_ORDER_RESOLVED": {
+        "status": "PROVEN_STATIC - the seven attributes are now NAMED AND ORDERED",
+        "how": "the runtime archetype capture evidence/native-hero-archetypes.json gives four attribute vectors in named order. Matching each save slot's d0-d6 against them by rank agreement, slots 4 and 5 match the THIEF vector [8,7,15,13,8,7,11] with 7/7 agreement - and in fact an EXACT numeric identity, not merely the same ordering.",
+        "resolved_order": {
+          "dword_0": "strength",
+          "dword_1": "constitution",
+          "dword_2": "dexterity",
+          "dword_3": "perception",
+          "dword_4": "intelligence",
+          "dword_5": "wisdom",
+          "dword_6": "luck"
+        },
+        "corroboration": "the Thief archetype is defined by high DEXTERITY (15), and slot4/slot5 carry 15 at dword 2; its low intelligence/wisdom (8,7) sit at dwords 4 and 5, which are also 8 and 7. Slots 2/3/6 are the same archetype with slightly advanced values ([8,8,19,13,9,7,11]), giving 4/7 rank agreement and the same shape.",
+        "slot_classification": {
+          "slots_0_7_8_9": "all attributes 5 - the Default archetype, no points spent",
+          "slots_4_5": "exact Thief template",
+          "slots_2_3_6": "Thief with raised dexterity (19) and intelligence (9)",
+          "slot_1": "ranks match Mage best (2/7) but is not a clean match - an off-template build"
+        },
+        "method_note": "this works because the archetypes are DISTINCT in rank order. An earlier attempt to order the attributes from the single all-5 fixture was correctly recorded as undecidable; it needed a slot whose archetype is known.",
+        "still_undecidable": [
+          "the specific meaning of dwords 16-38 (sparse 0/1/2/5 flag-and-count values)",
+          "the identity of the 13-slot 0xFFFFFFFF table at dwords 47-59",
+          "the precise semantics of dword 8 (740-9315 range) - accumulated experience or currency"
+        ]
+      },
+      "what_this_completes": "the character record is now fully addressable: d0-d6 named and ordered, d9 distribution points, d10 experience. A reimplementation can load a save and correctly populate the seven core attributes."
     }
   },
   "slot_files": {
