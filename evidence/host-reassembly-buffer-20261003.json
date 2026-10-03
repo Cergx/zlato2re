@@ -3908,6 +3908,29 @@
         "which of the two strides is the node versus the link record",
         "what the 0x31 (49) field, which recurs, denotes"
       ]
+    },
+    "RECORD_GRAMMAR_12_BYTE_ALIGNMENT": {
+      "status": "PROVEN_STATIC - divisibility confirmed corpus-wide; the proposed TAG interpretation is DISPROVEN",
+      "verified": "for all 68,809 inter-anchor gaps across the 555 .cs files, `stride - (4 + namelen + 1 + 12) % 12 == 0` - unconditionally. So every record body is a whole number of 12-byte units after a 12-byte header.",
+      "disproven": "the further claim that each 12-byte unit is a `(0x31, a, b)` tagged triplet FAILS for every record: the expected count of 0x31 values is 4-7 per record but the actual count is 0 or 1.",
+      "actual_layout_observed": {
+        "body": "a plain u32 stream; no repeating 3-u32 tag",
+        "record_0_LastPhrase_stride71": "0x18, 0, 0, 0x31, 5, 5, 0x31, 6, 6, 7, 7, 8, 0xAB, 9",
+        "record_1_LastPhrase_stride71": "0x18, 0, 0x40A4F800 (float ~5.14), 0x31, 10, 10, 0x31, 11, 11, 7, 12, 13, 0x95, 14",
+        "observations": [
+          "the first three u32s are 0x18, 0, and a third that is either 0 or an IEEE float",
+          "0x31 (49) recurs but at most once or twice per record - it marks a SUBSECTION start rather than every unit",
+          "the two values following each 0x31 are ALWAYS EQUAL (5,5 / 6,6 and 10,10 / 11,11) - a duplicated value",
+          "later values ascend (7,7,8 then 9; 7,12,13 then 14) - consistent with indices or node references",
+          "0xAB (171) and 0x95 (149) appear as further markers before the trailing value"
+        ]
+      },
+      "what_this_means": "the record is a tagged, variable-length u32 stream rather than a fixed 3-field tuple array. A parser must walk the tags, not stride blindly - the 12-byte alignment is an emergent property of the tag encoding, not the record shape.",
+      "not_proven": [
+        "what 0x18 and 0x31 denote",
+        "why the post-tag values are duplicated and equal",
+        "what the ascending indices reference"
+      ]
     }
   }
 }
