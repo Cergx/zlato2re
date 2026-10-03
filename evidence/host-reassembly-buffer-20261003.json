@@ -3939,7 +3939,14 @@
       "why_it_was_wrong": "the test never required the offset to be a STRING START. Every file begins with a name record, so ANY small offset lands inside that leading string: raw[255] is 'stPhrase' - the TAIL of 'LastPhrase' - and raw[49] is its final 'e'.",
       "strict_retest": "requiring the target to be a genuine string start (preceded by a NUL) collapses all of them: 49 -> 0.0%, 48 -> 0.0%, 255 -> 0.0% across 150 files. The only values scoring above chance (5888, 6144, 1792 at 3-10%) are large indices hitting real strings by coincidence.",
       "conclusion": "the small values are FIELD VALUES, not offsets. The (string-ref, a, a) record reading is NOT supported. The 0x18 / 0x31 / 0xAB tags and the equal-valued pairs remain UNASSIGNED - the .cs field semantics stay open.",
-      "method_note": "this is the third time a scan produced a confident result from a test that lacked the discriminating condition (cf. lesson 73's bogus string scan, and lesson 65's sample-as-population). A 100% hit rate was the warning sign: real structure is rarely so perfectly uniform, and a perfect score usually means the test is too weak to fail."
+      "method_note": "this is the third time a scan produced a confident result from a test that lacked the discriminating condition (cf. lesson 73's bogus string scan, and lesson 65's sample-as-population). A 100% hit rate was the warning sign: real structure is rarely so perfectly uniform, and a perfect score usually means the test is too weak to fail.",
+      "distinctness_retest": {
+        "status": "PROVEN_STATIC - the sharper criterion also fails",
+        "the_sharper_test": "a real string-table index must point to text that VARIES across files. Keying on per-file distinctness: for each value, collect the distinct strings raw[v] yields across 150 files.",
+        "result": "no value produces more than 9 distinct strings, and the apparent leaders (1792 -> 9 distinct from 151 hits, 6144 -> 5 from 189, 5887 -> 5 from 40) are consistent with coincidence at large indices rather than a table. **49, 48 and 255 do not appear in the string-start list at all**, confirming the 0.0% strict result.",
+        "final_conclusion": "there is NO string-table indexing in these records. The (string-ref, a, a) reading is not supported by either test. The 0x18 / 0x31 / 0xAB markers and the equal-valued pairs remain UNASSIGNED, and the .cs field semantics stay OPEN. Two independent tests (string-start, per-file distinctness) agree.",
+        "method_note": "the original 100% 'hit rate' came from every file beginning with the same header bytes - raw[48]='se', raw[49]='e' are the tail of the leading 'LastPhrase' at offset 40, and raw[255]='stPhrase' is another 'LastPhrase' at 248. Uniformity across files was the warning sign, not the confirmation."
+      }
     }
   }
 }
