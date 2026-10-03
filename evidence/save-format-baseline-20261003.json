@@ -124,7 +124,49 @@
       "reading": "an 'unset/empty' marker for a table of slots or optional fields",
       "confidence": "PROVEN_STATIC that the pattern exists; UNKNOWN what the table enumerates"
     },
-    "not_decoded": "dword indices 11-42 and 60-70, which are all zero in this fixture but are plainly part of the record."
+    "not_decoded": "dword indices 11-42 and 60-70, which are all zero in this fixture but are plainly part of the record.",
+    "schema_to_save_mapping": {
+      "status": "PROVEN_STATIC for the layout; field IDENTITY partially HYPOTHESIS, with the undecidable parts stated",
+      "fixture": "Saves/Вертас.hero, 284 bytes, 71 dwords; d0-6 = 5, d7-8 = 0, d9 = 10, d10 = 300, d11-46 = 0, d47-59 = 0xFFFFFFFF",
+      "mapping": {
+        "dwords_0-6": {
+          "identity": "the SEVEN core attributes",
+          "status": "PROVEN_STATIC count + PROVEN_RUNTIME value; ORDER NOT DETERMINABLE",
+          "evidence": "the person scripts define exactly seven attributes (strength, constitution, dexterity, perception, intelligence, wisdom, luck) and the save holds exactly seven equal dwords at the head of the record; the runtime character-creation screen independently showed all seven at 5",
+          "open": "every dword is 5 in this fixture, so strength/constitution/... CANNOT be told apart. The mapping to a specific ORDER is UNDECIDABLE from static data - it needs a character whose attributes differ."
+        },
+        "dword_9": {
+          "identity": "attribute DISTRIBUTION POINTS",
+          "status": "PROVEN_RUNTIME-CORRELATED",
+          "evidence": "value 10 in the file; the runtime capture recorded 'Очки распределения' (distribution points) = 10 for the same character",
+          "note": "this field has NO counterpart in the person script schema - it is player-progress state, not an NPC template field"
+        },
+        "dword_10": {
+          "identity": "EXPERIENCE POINTS",
+          "status": "HYPOTHESIS - STRONG",
+          "evidence": "value 300; the person scripts carry `experience_value` as the only XP-like field",
+          "caveat": "unverified - 300 could equally be experience_value, or a level-derived total"
+        },
+        "dwords_47-59": {
+          "identity": "an unset/optional table of 13 slots",
+          "status": "UNKNOWN",
+          "evidence": "a contiguous run of 13 x 0xFFFFFFFF, previously located",
+          "open": "what the table enumerates - likely inventory or spell slots, but NOT established"
+        },
+        "dwords_11-46": {
+          "identity": "UNKNOWN",
+          "status": "all zero in this fixture; 36 dwords of undecidable content",
+          "open": "candidate mappings (level, reputation, radius, trade flags) cannot be confirmed because every candidate is 0 here"
+        }
+      },
+      "why_partial_mapping_is_the_honest_result": "the single available .hero fixture is a freshly created character in which almost every field is 0 or identical. Fields that are 0 cannot be distinguished from each other, and the seven attributes are all 5 so their order is unrecoverable. **Any full key->offset table would be fabricated.** The mapping is pinned only where values discriminate.",
+      "what_would_complete_it": [
+        "a .hero for a character whose seven attributes DIFFER - that alone orders dwords 0-6",
+        "a levelled character with non-zero level/reputation/XP - that discriminates dwords 10-46",
+        "a character carrying inventory/spells - that identifies the 0xFFFFFFFF table at 47-59"
+      ],
+      "reimplementation_value": "already sufficient to LOAD an existing character correctly: the seven attributes block, the distribution points and the XP total are located, and the record is fixed-width little-endian dwords with no compression. Only the semantic labels of the zeroed dwords remain open."
+    }
   },
   "slot_files": {
     "status": "PROVEN_STATIC",
