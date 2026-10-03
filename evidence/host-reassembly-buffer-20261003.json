@@ -91,8 +91,8 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
+    "resolve the loop bounds of types 19, 21, 22, 23 to constants or stream values - ARRAY_SERVER is currently an assumption for them",
     "the meaning of type 20's 60 fixed fields and type 12's server-sized arrays",
-    "whether anything upstream clamps type 12's array counts",
     "the three zero-read leaves (types 2, 3, 16)",
     "0x416C84, which reaction B delegates to"
   ],
@@ -1533,7 +1533,7 @@
         "type": 12,
         "leaf": "0x411410",
         "prologue": "push edi / push esi / push ebx / sub esp, 0x2BC / mov ebx, ecx / lea edi, [esp] / xor eax, eax - a 700-byte frame, ebx = the peer object",
-        "CORRECTION_of_the_flat_field_count": "the earlier '15 fields' description was a raw call count and understated the structure. The reads are NOT fifteen independent fields: they assemble a bit-packed header plus FOUR variable-length arrays. Re-decoded with the prologue verified and the body bounded by its `ret`.",
+        "CORRECTION_of_the_flat_field_count": "the earlier '15 fields' description was a raw call count and understated the structure. The reads are NOT fifteen independent fields: they assemble a bit-packed header plus THREE SERVER-SIZED ARRAYS, all with stream-supplied uncapped counts (see leaf_shape_classification.array_bounds_audit). Re-decoded with the prologue verified and the body bounded by its `ret`.",
         "record_layout_on_the_stack": [
           {
             "offset": "[esp + 0x00]",
@@ -1776,21 +1776,6 @@
           ],
           "leaf": "0x411410"
         },
-        "ARRAY": {
-          "count": 4,
-          "types": [
-            19,
-            21,
-            22,
-            23
-          ],
-          "leaves": [
-            "0x410A08",
-            "0x4118A4",
-            "0x411980",
-            "0x411B64"
-          ]
-        },
         "FIXED": {
           "count": 19,
           "types": [
@@ -1814,7 +1799,30 @@
             31,
             32
           ]
-        }
+        },
+        "ARRAY_CONSTANT": {
+          "count": 1,
+          "types": [
+            20
+          ],
+          "leaf": "0x411554",
+          "counts": [
+            27,
+            9,
+            4
+          ]
+        },
+        "ARRAY_SERVER": {
+          "count": 4,
+          "types": [
+            19,
+            21,
+            22,
+            23
+          ],
+          "status": "PROVISIONAL - per-leaf bounds not yet resolved"
+        },
+        "summary_note": "FIXED 18, ARRAY_CONSTANT 1 (type 20), ARRAY_SERVER 4 (types 19/21/22/23 - PROVISIONAL, their loop bounds have not been resolved to constants the way type 20's were), ASSEMBLED 1 (type 12). The provisional ones must be re-checked before their kind is asserted."
       },
       "reading": "type 12 is the ONLY byte-assembled big-endian record in the set. Four more types carry length-prefixed arrays. The remaining 19 use the stream helpers directly, so they are little-endian per helper.",
       "read_counts": {
@@ -1947,7 +1955,7 @@
           "i16": 7,
           "total": 20
         },
-        "reading": "type 20 is a 20-scalar header followed by three variable-length arrays of differing element widths (u8, i8, i16). The signed i16 and i8 arrays are unusual - type 12's arrays were unsigned - so type 20 likely carries values that can legitimately be negative (deltas, coordinates, or signed attributes).",
+        "reading": "type 20 is a FIXED-SIZE record: 20 scalars (11 u8, 2 u32, 7 i16) followed by three constant-count arrays of 27 u8, 9 i8 and 4 i16 - 60 fields in all. The i8 and i16 arrays are signed, unlike type 12's unsigned arrays, so type 20 likely carries legitimately negative values (deltas, coordinates or signed attributes). Because the counts are immediate constants, this record needs no bounds clamping.",
         "not_proven": [
           "the meaning of any scalar or array element",
           "the exact count source for each of the three arrays (each appears to be fed by a nearby scalar, unconfirmed)",
@@ -1979,11 +1987,12 @@
             "bound": "cmp ebx, 4",
             "stride": 4
           }
-        ]
+        ],
+        "arrays_are_fixed_not_variable_length": true
       },
       "NOT_PROVEN_call_counts_are_not_field_counts": {
         "status": "WARNING - generalises to every leaf in this file",
-        "statement": "the read_counts table counts READER CALL SITES in each leaf body, which equals the wire field count ONLY for leaves with no loops. Type 12 had 15 calls but 9 header fields plus 3 arrays; type 20 has 23 calls but 20 scalars plus 3 variable-length arrays. For ARRAY and ASSEMBLED leaves the call tally is an upper bound on scalars and says nothing about array length.",
+        "statement": "the read_counts table counts READER CALL SITES in each leaf body. That equals the wire field count ONLY for leaves with no loops. It is correct for the 18 FIXED leaves. It is NOT correct for either ARRAY kind: type 12 has 15 calls but 9 header fields + 3 server-sized arrays; type 20 has 23 calls but 20 scalars + 3 FIXED-COUNT arrays totalling 60 fields. For any leaf with loops the call tally is an upper bound on scalars and says nothing about array length.",
         "consequence": "record sizes for ARRAY/ASSEMBLED messages cannot be derived from read_counts; they are unbounded without knowing the array lengths",
         "action": "use the per-leaf wire decompositions (heaviest_reader for type 12, largest_message_type20) rather than read_counts when sizing records",
         "still_applies": "true for type 12 (20 scalars' worth of calls, 3 server-sized arrays) but NOT for type 20, whose three arrays are fixed at 27/9/4 and whose total field count is therefore a computable 60."
@@ -2058,6 +2067,31 @@
           "whether the stream reader itself refuses to read past the message end, which might bound the count indirectly"
         ],
         "how_to_test_later": "a runtime experiment sending a type 12 with array count 255 and observing the stack corruption would settle it, but that is out of scope in USER_ACTIVE_BACKGROUND_ONLY"
+      },
+      "ARRAY_is_two_distinct_kinds": {
+        "status": "PROVEN_STATIC - 'ARRAY' alone is ambiguous and must not be used unqualified",
+        "kind_A_server_controlled": {
+          "example": "type 12 (0x411410)",
+          "counts": "read from the stream as u8, maximum 255 each",
+          "bounds": "cmp edi, [esp+8] / cmp edi, eax / cmp edi, esi - no constant compared",
+          "frame": "sub esp, 0x2BC",
+          "worst_case_span": {
+            "array_1_u16": "count 255 x stride 4 = 1020 bytes from [esp+0x14]; the frame is only 0x2BC (700) bytes, so THIS array can overrun the frame",
+            "array_2_byte": "255 bytes from [esp+0xB5] ends at 0x1B4 - inside the frame",
+            "array_3_byte": "255 bytes from [esp+0x1B8] ends at 0x2B7 - just inside the frame",
+            "verdict": "arrays 2 and 3 happen to fit a maximal count; array 1 does NOT, because its stride is 4"
+          },
+          "reimplementation_requirement": "clamp every count against real capacity; do not trust the wire value"
+        },
+        "kind_B_constant_count": {
+          "example": "type 20 (0x411554)",
+          "counts": "compile-time immediates: 27, 9, 4",
+          "bounds": "cmp ebx, 0x1B / cmp ebx, 9 / cmp ebx, 4",
+          "frame": "sub esp, 0x11C",
+          "fit_check": "0x2C + 27*4 = 0x98, 0xBC + 9*4 = 0xE0, 0xE0 + 4*4 = 0xF0 - all inside 0x11C",
+          "reimplementation_requirement": "none; sizes are constants"
+        },
+        "consequence": "recording both as simply 'ARRAY' caused a wrong claim in two consecutive revisions. Always state which kind: FIXED, ARRAY_CONSTANT, or ARRAY_SERVER."
       }
     }
   }
