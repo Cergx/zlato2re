@@ -175,7 +175,7 @@
     "evidence/server-module-save-writer-20261003.json": "its namespace_observation, which described the gv_/cl_ overlap as a shared namespace on the strength of prefix matches alone - now verified by literal identity across both images"
   },
   "open": [
-    "settings: remaining ~63 shared keys' defaults/globals, and each key's value TYPE",
+    "settings: identify which pushed operand is the DEFAULT via a read site of a returned handle (0x1407FCD0 / 0x1407FCC8) before tabulating any value",
     "where gv_is_multiplayer and gv_tcpip_ok are set, and whether any code path can enable them",
     "the meaning of the indexed gv_pause forms"
   ],
@@ -193,69 +193,77 @@
     "decoded_registrations": [
       {
         "key": "gv_addon",
-        "default": "0",
-        "global": "0x1407FC64"
+        "global": "0x1407FC64",
+        "arg1_arg2_UNRESOLVED": "see WITHDRAWN_defaults_column"
       },
       {
         "key": "gv_debug_dialog",
-        "default": "0",
-        "global": "0x1407FC60"
+        "global": "0x1407FC60",
+        "arg1_arg2_UNRESOLVED": "see WITHDRAWN_defaults_column"
       },
       {
         "key": "cl_GXFps",
-        "default": "0",
-        "global": "0x1407FCD4"
+        "global": "0x1407FCD4",
+        "arg1_arg2_UNRESOLVED": "see WITHDRAWN_defaults_column"
       },
       {
         "key": "cl_console_time",
-        "default": "**1700** (0x6A4)",
-        "global": "0x1407FCD0"
+        "global": "0x1407FCD0",
+        "arg1_arg2_UNRESOLVED": "see WITHDRAWN_defaults_column"
       },
       {
         "key": "cl_mini_console_lines",
-        "default": "0",
-        "global": "0x1407FCCC"
+        "global": "0x1407FCCC",
+        "arg1_arg2_UNRESOLVED": "see WITHDRAWN_defaults_column"
       },
       {
         "key": "Noname",
-        "default": "0",
-        "global": "0x1407FCC8"
+        "global": "0x1407FCC8",
+        "arg1_arg2_UNRESOLVED": "see WITHDRAWN_defaults_column"
       },
       {
         "key": "cl_traffic",
-        "default": "0",
-        "global": "0x1407FCC4"
+        "global": "0x1407FCC4",
+        "arg1_arg2_UNRESOLVED": "see WITHDRAWN_defaults_column"
       },
       {
         "key": "cl_bpf",
-        "default": "0",
-        "global": "0x1407FCBC"
+        "global": "0x1407FCBC",
+        "arg1_arg2_UNRESOLVED": "see WITHDRAWN_defaults_column"
       },
       {
         "key": "cl_bpd",
-        "default": "0",
-        "global": "0x1407FCC0"
+        "global": "0x1407FCC0",
+        "arg1_arg2_UNRESOLVED": "see WITHDRAWN_defaults_column"
       },
       {
         "key": "cl_bpf_limit_to_show",
-        "default": "0",
-        "global": "0x1407FCB8"
+        "global": "0x1407FCB8",
+        "arg1_arg2_UNRESOLVED": "see WITHDRAWN_defaults_column"
       },
       {
         "key": "cl_bpd_limit_to_show",
-        "default": "0",
-        "global": "0x1407FCB4"
+        "global": "0x1407FCB4",
+        "arg1_arg2_UNRESOLVED": "see WITHDRAWN_defaults_column"
       }
     ],
-    "key_findings": [
-      "**`cl_console_time` defaults to 1700 ms** - a concrete, directly reimplementable value",
-      "the username default **`Noname` is registered through the same path** as every other key and lands at 0x1407FCC8, so it is an ordinary registry entry rather than a special case",
-      "globals are allocated DOWNWARD from 0x1407FCD4 to 0x1407FCB4 in registration order - a contiguous block, so the remaining keys' handles are adjacent"
-    ],
-    "scope": "11 keys decoded from this window; the other ~63 shared keys are registered elsewhere in the same routine",
-    "not_proven": [
-      "the value TYPE of each setting (int vs float vs string) - only cl_console_time's magnitude hints at ms",
-      "whether the default is stored or merely a fallback argument"
-    ]
+    "WITHDRAWN_defaults_column": {
+      "status": "WITHDRAWN - the `default` column was built on an unproven operand identity and is WRONG in detail",
+      "errors_found_by_raw_text_audit": {
+        "cl_console_time": "I recorded default = 1700 (0x6A4). The raw sequence is `push 0` @0x140038C8, then `push 0x6A4` @0x140038CE, then `push 0x1408C688` (the key) - so **0x6A4 is the SECOND argument, not the first, and I never established which argument is the default at all.** **1700 ms is NOT a measured setting.**",
+        "cl_GXFps": "recorded default = 0, but the real argument list is **three** pushes: `push 0xa` @0x140038B3, `push 0` @0x140038B9, `push key` - and `push 0xa` is separated from the call by two `mov`s, so my bounded 3-instruction lookback missed it entirely.",
+        "call_shape": "the sequence is consistently **three pushes** (arg1, arg2, key) with `mov`s interleaved, which break naive consecutive-push collection."
+      },
+      "what_survives": [
+        "the call is a virtual method at **vtable slot +0x10** of the settings object (esi) - confirmed in every row",
+        "it RETURNS a handle stored to a dedicated global - confirmed in every row",
+        "the key string is always the LAST push before the call - confirmed in every audited row",
+        "the 11 key names and their destination globals"
+      ],
+      "what_is_still_unknown": "**which of arg1/arg2 is the default value, and what either one means.** 0xa and 0x6A4 could be a default, a type tag, or an index. Settling it needs a READ site of a returned handle - cheaper than tabulating 74 constants that would all be wrong in the same direction if the identity is wrong.",
+      "method_note": "my first pass used a lookback that stopped at the first `mov`, silently dropping interleaved pushes, and then I interpreted whatever survived as a default. **A bounded lookback is only safe if the pattern has no interleaved pushes** - and I assumed it did rather than checking."
+    },
+    "scope": "11 keys with names + globals; argument semantics UNRESOLVED",
+    "open_question": "which pushed operand is the default - decode a READ site of a handle, e.g. 0x1407FCC8"
   }
 }
