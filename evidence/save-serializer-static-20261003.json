@@ -371,6 +371,45 @@
       "finding": "'engineres\\' and 'scripts\\ui\\' do not exist on disk in either runtime/disposable/base/game or E:/Games/zlato2 - the resource tree is packed and not unpacked",
       "corollary": "scripts\\ui\\save_load_menu.scr cannot be read directly from disk; it must come from the archive extraction path",
       "corroboration": "this independently supports the non-multiplayer reading of BT_PNAME, whose .scr / age / pos tokens are script binding names matching the scripts\\ui\\*.scr convention"
-    }
+    },
+    "authoritative_disassembly": {
+      "status": "PROVEN_STATIC",
+      "tool": "capstone 4/5, CS_ARCH_X86 / CS_MODE_32, disassembled from the aligned instruction start",
+      "at_0x1208832E": [
+        "0x1208832e  push ebx",
+        "0x1208832f  push 1",
+        "0x12088331  push 0x68",
+        "0x12088333  push edx",
+        "0x12088334  call 0x120e6f84",
+        "0x12088339  push ebx",
+        "0x1208833a  call 0x120e67bc",
+        "0x1208833f  add esp, 0x14",
+        "0x12088342  mov eax, dword ptr [ebp - 0x290]",
+        "0x12088348  cmp eax, 0x11",
+        "0x1208834b  je 0x12088366"
+      ],
+      "at_0x1208851F": [
+        "0x1208851f  push 0x68",
+        "0x12088521  call 0x120012a4",
+        "0x12088526  lea ecx, [ebp - 0x24]",
+        "0x12088529  lea eax, [ebp - 0x40]",
+        "0x1208852c  push eax",
+        "0x1208852d  call 0x12001390",
+        "0x12088532  push 0x1212c9ac   (BT_SCRN)",
+        "0x12088537  lea ecx, [ebp - 0x40]",
+        "0x1208853a  call 0x12001000"
+      ],
+      "second_call_target_correction": "0x1208833A calls 0x120E67BC, not 0x120E6C1C as an earlier manual pass recorded; the capstone listing is authoritative",
+      "cmp_0x11_observation": "at 0x12088348 the code compares a local at [ebp-0x290] against 0x11 (17) - the same constant as the u32 at header offset 0x14. This is a candidate link between that header field and the slot-path function, and is worth following; it is a correlation, not a proven link."
+    },
+    "contested_claim_resolution": {
+      "status": "PROVEN_STATIC",
+      "claim": "an external review stated that raw bytes at 0x12088333 are 'e8 4b ec 05 00', that there is no push edx, and that the call target is 0x12136F83",
+      "verdict": "REJECTED - the review is wrong on the byte value",
+      "evidence": "direct read of file offset 0x88333 (which equals VA 0x12088333 because .text has VirtualAddress == PointerToRawData == 0x1000) returns 0x52. The 0xe8 opcode is at 0x88334. Independent capstone disassembly from the aligned anchor '6a 01 6a 68' also yields push edx at 0x12088333 and call 0x120E6F84 at 0x12088334.",
+      "arithmetic_note": "0x12136F83 is not reachable from these bytes: the rel32 at file 0x88335..0x88338 is 4B EC 05 00 little-endian = 0x0005EC4B, and 0x12088339 + 0x0005EC4B = 0x120E6F84. The review's target appears to come from the same alignment desync that produced the earlier bogus 0xec4be852.",
+      "verification_method": "three independent checks agree: raw byte read, manual decode anchored on the known-good 6a 01 / 6a 68 / 53 pairs, and capstone"
+    },
+    "tooling_note": "capstone is available in this environment and should be used for all further disassembly in this project; hand-decoding has now produced one wrong call target across two attempts."
   }
 }

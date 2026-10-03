@@ -3,11 +3,11 @@
 Mode: `USER_ACTIVE_BACKGROUND_ONLY` — the user has returned and is using the computer. No GoldenLand/DXWnd launch, no foreground acquisition, no input, no cursor or window changes. See AUTONOMOUS_RE_LOOP.md §3.
 
 Iteration: 17
-Last completed: **instruction-aligned decode of the two `push $0x68` sites**, resolving the call targets — `0x12088331` in the slot-path function (call `0x120E6F84`, a `(ptr, 104, 1)` memset-shaped fill) and `0x1208851F` in the BT_SCRN/BT_INFO function (call `0x120012A4`, a 104 allocation). Evidence: `evidence/save-serializer-static-20261003.json` section `disassembly_correction`.
-Current NEXT: grep the other game DLLs for `BT_HERO`/`BT_VARS`/`BT_DIARY` — those five chunks are absent from Client.dll, so their writer is another module, and locating it also identifies the host binary behind `GetClientAPI`. Immediate static probe: the prologues of `0x120E6F84` and `0x120012A4` to name what consumes the 104.
-Why this is highest-value: a known-bad VA mapping is invalidating previously banked addresses; fixing it first stops compounding errors. Superseded note: the save file is a **record stream**, not one blob. After the 104-byte header and the `BT_SCRN` world record, every level visited is stored as its own record — `[u32 count]` then `count` × `[u32 namelen][name][u32 A][u32 declen][u32 clen][zlib]` — all `BT_PNAME` per-level name rosters. slot1 holds **114** of them. Evidence: `evidence/save-record-stream-20261003.json`.
-Current NEXT: the `BT_*` literal tags are almost certainly embedded in Client.dll — grep it for `BT_SCRN`/`BT_INFO`/`BT_PNAME` to locate the exact serializer functions, then decode `BT_INFO` and `BT_HERO` bodies.
-Why this is highest-value: the grammar is now solved, and grepping for the tags converts a black-box container into located code — plus it yields chunk bodies from the authoritative binary rather than guesswork.
+Last completed: **the save serializer's two 104-sites are capstone-confirmed.** `0x1208832E`: `push ebx / push $1 / push $0x68 / push edx / call 0x120E6F84` (cdecl → `(edx, 104, 1)`, a memset-shaped 104-byte fill). `0x1208851F`: `push $0x68 / call 0x120012A4` then `lea ecx,[ebp-0x24]`, then `push 0x1212C9AC` (BT_SCRN) at `0x12088532`. Evidence: `evidence/save-serializer-static-20261003.json` §`disassembly_correction`.
+Current NEXT: grep the other game DLLs for `BT_HERO`/`BT_VARS`/`BT_DIARY` — those five chunks are absent from Client.dll, so their writer is another module, and locating it also identifies the host binary behind `GetClientAPI`.
+Why this is highest-value: five of the seven save chunks have no writer in the module already analysed, so the format work is blocked on identifying the second serializer. The Client.dll `BT_*` grep is done and must not be repeated.
+
+Decided-so-far save grammar (do not re-derive): 104-byte header + `BT_SCRN` world record + a stream of per-level `[u32 namelen][name][u32 A][u32 declen][u32 clen][zlib]` records, all `BT_PNAME`. slot1 holds 114. Evidence: `evidence/save-record-stream-20261003.json`.
 
 # Autonomous RE state
 
