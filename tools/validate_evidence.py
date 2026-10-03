@@ -102,6 +102,27 @@ if SHAPE in parsed:
             if re.search(r'\b10 of 24\b|\b11 (?:distinct )?vtable slots\b', line):
                 failures.append(f'state carries a superseded singleton count: {line.strip()[:140]}')
 
+# 4. STATE FILE LOSS GUARD. A state-edit script once consumed every following bullet
+#    while scanning forward over lines starting with '- ', deleting 64 lessons in one
+#    pass. Assert against git that no lesson recorded in the committed version is
+#    missing now. This is the same discipline as check 1b: verify a count, don't sample.
+if STATE.exists():
+    import subprocess
+    try:
+        committed = subprocess.run(
+            ['git', 'show', 'HEAD:AUTONOMOUS_RE_STATE.md'],
+            capture_output=True, text=True, cwd=str(ROOT), timeout=20).stdout
+    except Exception:
+        committed = ''
+    if committed:
+        pat = r'Method lesson (\d+)'
+        was = {int(x) for x in re.findall(pat, committed)}
+        now = {int(x) for x in re.findall(pat, STATE.read_text(encoding='utf-8'))}
+        lost = sorted(was - now)
+        check(not lost,
+              f'state file LOST lessons present in the committed version: {lost} '
+              f'- restore with: git checkout -- AUTONOMOUS_RE_STATE.md')
+
 print(f'evidence files: {len(files)}')
 print(f'failures: {len(failures)}')
 for f in failures:
