@@ -616,5 +616,41 @@
         "independent_check": "the baseline hero file is named 'Вертас.hero', and the load path near 0x14043960 compares against 'HeroName' while formatting with '%u' - the character-name machinery sits in the same subsystem as this registry."
       }
     }
+  },
+  "CORRECTION_tag_inventory": {
+    "status": "PROVEN_STATIC - the recorded tag_count was WRONG; corrected from 8 to 10",
+    "was": "tag_count 8, table at VA 0x1408FF64",
+    "wrong_because": "0x1408FF64 is entirely ZERO bytes - no table is there. The real table is at **0x14083F64**, and it holds **10** tags, not 8. The two extra tags were never recorded in any evidence file.",
+    "correct_table_VA": "0x14083F64",
+    "all_ten_tags": {
+      "0x14083F64": "BT_SCRN",
+      "0x14083F70": "BT_INFO",
+      "0x14083F7C": "BT_VARS",
+      "0x14083F88": "BT_TRIBE",
+      "0x14083F94": "BT_DIARY",
+      "0x14083FA0": "BT_HSTRY",
+      "0x14083FAC": "BT_HERO",
+      "0x14083FEC": "BT_RGINF",
+      "0x14083FF8": "BT_ENTS",
+      "0x14084004": "BT_PNAME"
+    },
+    "stride_observation": "the first seven entries sit on a strict **12-byte stride** (0x3F64..0x3FAC), but BT_RGINF is at 0x3FEC - a **64-byte gap**, so entries 8-10 are NOT contiguous with the first block. Either a pointer/size precedes them or the table is two arrays.",
+    "BT_RGINF_matters": "`BT_RGINF` = region info. This is the chunk that would serialize the **21-region table** from `globalmap/region_names.scr` (x, y, id per region). None of the 10 slot saves contain a `BT_RGINF` tag, so it is written by a code path not exercised by these saves - which also explains why the region question stayed open.",
+    "BT_ENTS_matters": "`BT_ENTS` = entities. Also absent from all 10 slot saves.",
+    "absent_from_saves": [
+      "BT_RGINF",
+      "BT_ENTS"
+    ],
+    "present_in_saves": [
+      "BT_SCRN",
+      "BT_INFO",
+      "BT_VARS",
+      "BT_TRIBE",
+      "BT_DIARY",
+      "BT_HSTRY",
+      "BT_HERO",
+      "BT_PNAME"
+    ],
+    "still_open": "whether BT_RGINF holds the region coordinate/id triples - needs a save written after the player enters a region"
   }
 }
