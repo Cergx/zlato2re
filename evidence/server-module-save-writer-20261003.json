@@ -644,7 +644,8 @@
       "BT_ENTS"
     ],
     "method_note": "VAs must come from pe_map section mapping. An earlier scan added ImageBase to a raw file offset and produced a shifted, wrong address - the same identity-mapping regression already recorded in this file.",
-    "absence_now_MEASURED": "verified by scanning all 10 slot payloads for all 10 tags: BT_RGINF and BT_ENTS occur ZERO times in every slot. BT_PNAME is also 0 at top level (it lives inside the separately-compressed per-level sub-streams)."
+    "absence_now_MEASURED": "verified by scanning all 10 slot payloads for all 10 tags: BT_RGINF and BT_ENTS occur ZERO times in every slot. BT_PNAME is also 0 at top level (it lives inside the separately-compressed per-level sub-streams).",
+    "absence_caveat": "BT_RGINF and BT_ENTS occur zero times in all 10 saves, but those saves span at least TWO sessions - so this is not 10 independent confirmations, and it does NOT establish the chunk is unreachable in general."
   },
   "BT_RGINF_BT_ENTS_WRITERS": {
     "status": "PROVEN_STATIC - writer and reader sites located for both missing tags",
