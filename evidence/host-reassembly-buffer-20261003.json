@@ -91,9 +91,9 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "the meaning of the fields each stream-reading leaf parses - the read lists are known, the semantics are not",
-    "what the six OBJECT-only leaves do (types 2, 3, 15, 16, 20, 29)",
-    "type 12's large field list (9 x u8, u32, 5 x u8) - the largest structure in the set",
+    "what type 12's 15 fields mean - the widest payload in the set, at 0x411410",
+    "the meaning of the remaining 19 stream leaves' fields",
+    "what the five OBJECT-only leaves do (types 2, 3, 15, 16, 20)",
     "0x416C84, which reaction B delegates to"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
@@ -1274,11 +1274,11 @@
     "leaf_classification": {
       "status": "PROVEN_STATIC",
       "method": "for each table entry, decode the trampoline to its leaf; then decode the leaf and classify by whether it calls a stream reader (0x412E48/6C/90/C4/F8/F40). Types 1 and 6 (loop head) and 9/14 (diagnostic) are excluded, and types 4, 13 and 28 share the leaf 0x412F40.",
-      "distinct_leaves": 26,
+      "distinct_leaves": 24,
       "types_covered": 28,
       "split": {
-        "STREAM": 20,
-        "OBJECT": 6
+        "STREAM": 19,
+        "OBJECT": 5
       },
       "table": [
         {
@@ -1531,7 +1531,11 @@
       "heaviest_reader": {
         "type": 12,
         "leaf": "0x411410",
-        "reads": "9 consecutive u8 reads, then a u32, then 5 more u8 - by far the largest field list, so type 12 is the message with the largest fixed structure"
+        "field_count": 15,
+        "fields": "14 x u8 then 1 x u32, at 0x41142F, 0x411439, 0x411446, 0x411453, 0x411460, 0x41146B, 0x411479, 0x41148A, 0x411495, 0x4114AC (u32), 0x4114B7, 0x4114C2, 0x4114D9, 0x4114F6, 0x411505",
+        "reading": "the widest payload in the set by a wide margin - nine u8 fields, then a u32, then five more u8. The nine leading bytes are consistent with a fixed-size name or identifier, and the u32 with a count or coordinate, but that is interpretation, not established.",
+        "status": "PROVEN_STATIC for the field widths and order; semantics UNKNOWN",
+        "decode_note": "this leaf's prologue is `57 56 53 81 ec bc 02 00 00` (push edi/esi/ebx, sub esp, 0x2BC) - NOT the `55 8B EC` form. A decoder that assumes the standard MSVC prologue stops immediately and reports zero reads, which is what happened twice before the body was decoded with data-skipping enabled."
       },
       "CORRECTION_of_a_prior_reading": "the previous revision called leaf 0x40E950 (type 32) 'UI-shaped' from a 0x437659 call with UI constants. That was a decode-window artifact: with a wider window it also calls 0x412F40 (the sequence reader), so it is STREAM. The 0x437659 call may still be present later in the body, but the leaf is not a UI handler.",
       "object_only_leaves": {
@@ -1540,25 +1544,46 @@
           3,
           15,
           16,
-          20,
-          29
+          20
         ],
         "leaves": [
           "0x40FD90",
           "0x41102C",
           "0x41069C",
           "0x4107F4",
-          "0x411554",
-          "0x412E90"
+          "0x411554"
         ],
         "reading": "these consume no stream field, so they are commands, acknowledgements, or state transitions driven by arrival alone",
-        "note": "type 29's leaf 0x412E90 is the signed-u16 READER itself used as a handler entry - i.e. that trampoline tail-calls the reader, which is why the earlier note saw two i16 reads and a vtable call in it"
+        "note": "type 29 is no longer in this set - its trampoline tail-calls the signed-u16 reader 0x412E90 directly, which is why the earlier note saw i16 reads there. Type 29 therefore IS stream-reading, just via a helper rather than a real leaf."
       },
       "not_proven": [
         "the meaning of any field or type",
         "what any individual leaf does after its reads",
         "whether the six OBJECT leaves can be reached at all in a normal session"
-      ]
+      ],
+      "CORRECTION_helper_entries_are_not_leaves": {
+        "status": "PROVEN_STATIC",
+        "error": "the previous revision counted 26 'leaf handlers'. Two of those targets are STREAM HELPERS that trampolines call directly, not per-type handlers: 0x412F40 (the sequence reader) serves types 4, 13 and 28, and 0x412E90 (the signed-u16 reader) serves type 29. Counting them made four types look as though they shared one handler, which they do not.",
+        "corrected_counts": {
+          "real_leaf_handlers": 24,
+          "types_covered_by_real_leaves": 24,
+          "types_served_by_a_helper_directly": {
+            "0x412F40 (sequence reader)": [
+              4,
+              13,
+              28
+            ],
+            "0x412E90 (signed u16 reader)": [
+              29
+            ]
+          },
+          "corrected_split": {
+            "STREAM": 19,
+            "OBJECT": 5
+          }
+        },
+        "method_correction": "classification must exclude the read family 0x412E48-0x412F40 from the leaf set, otherwise a helper that happens to be the call target is mistaken for the handler."
+      }
     }
   }
 }
