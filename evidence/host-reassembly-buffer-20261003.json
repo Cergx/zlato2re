@@ -91,7 +91,7 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "the per-field semantics of the two .cs record types (83- and 71-byte strides), now mechanically parseable",
+    "the .cs field semantics - the string-offset reading is DISPROVEN; a tag-walking assignment of 0x18 / 0x31 / 0xAB and the equal-paired values is still needed",
     "hero record dwords 16-38, 60-69 and the 13-slot 0xFFFFFFFF table at 47-59",
     "0x416C84 reaction path - the ordered player-left wire layout at 0x416834"
   ],
@@ -3931,6 +3931,15 @@
         "why the post-tag values are duplicated and equal",
         "what the ascending indices reference"
       ]
+    },
+    "DISPROVED_string_offset_hypothesis": {
+      "status": "PROVEN_STATIC - a 100% 'hit rate' was an ARTIFACT",
+      "the_proposal": "test whether the small u32 values (49, 48, 255, 171, 149) index into text in the same file - if so they are string-table offsets and the record is a list of (string-ref, a, a).",
+      "first_result_misleading": "49 landed on printable text in 5,222 of 5,222 cases (100%), 48 in 2,151/2,151, and 255 in 2,166/2,169 (99.9%). This LOOKED conclusive.",
+      "why_it_was_wrong": "the test never required the offset to be a STRING START. Every file begins with a name record, so ANY small offset lands inside that leading string: raw[255] is 'stPhrase' - the TAIL of 'LastPhrase' - and raw[49] is its final 'e'.",
+      "strict_retest": "requiring the target to be a genuine string start (preceded by a NUL) collapses all of them: 49 -> 0.0%, 48 -> 0.0%, 255 -> 0.0% across 150 files. The only values scoring above chance (5888, 6144, 1792 at 3-10%) are large indices hitting real strings by coincidence.",
+      "conclusion": "the small values are FIELD VALUES, not offsets. The (string-ref, a, a) record reading is NOT supported. The 0x18 / 0x31 / 0xAB tags and the equal-valued pairs remain UNASSIGNED - the .cs field semantics stay open.",
+      "method_note": "this is the third time a scan produced a confident result from a test that lacked the discriminating condition (cf. lesson 73's bogus string scan, and lesson 65's sample-as-population). A 100% hit rate was the warning sign: real structure is rarely so perfectly uniform, and a perfect score usually means the test is too weak to fail."
     }
   }
 }
