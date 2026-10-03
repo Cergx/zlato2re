@@ -554,7 +554,6 @@
   "save_chunk_bodies": {
     "status": "PROVEN_STATIC - tag framing and per-chunk field layout recovered from slot1",
     "source": "slot1.sav decompresses to 911,274 bytes; each chunk tag occurs exactly ONCE",
-    "tag_framing_NOTE": "the tags are NOT fixed width: `BT_VARS ` carries a trailing space (8 bytes) while `BT_TRIBE`, `BT_DIARY` and `BT_HSTRY` are 7 bytes. A fixed-stride assumption would misparse the following field.",
     "chunk_layouts": {
       "BT_VARS": {
         "offset": 750118,
@@ -592,6 +591,77 @@
       "the exact meaning of each u32 field before the name",
       "whether BT_DIARY records carry names later in the chunk",
       "the unit/meaning of the BT_VARS doubles"
-    ]
+    ],
+    "framing_UNIFORM_VERIFIED": {
+      "status": "PROVEN_STATIC - verified by arithmetic on real next-tag offsets, not inferred",
+      "framing": "every chunk is `[8-byte tag][u32 payload_len][payload]`",
+      "verification_table_slot1": {
+        "BT_INFO": {
+          "offset": 750020,
+          "declared": 86,
+          "8+4+len": 98,
+          "gap": 98,
+          "result": "MATCH"
+        },
+        "BT_VARS": {
+          "offset": 750118,
+          "declared": 29413,
+          "8+4+len": 29425,
+          "gap": 29425,
+          "result": "MATCH"
+        },
+        "BT_TRIBE": {
+          "offset": 779543,
+          "declared": 58884,
+          "8+4+len": 58896,
+          "gap": 58896,
+          "result": "MATCH"
+        },
+        "BT_DIARY": {
+          "offset": 838439,
+          "declared": 19976,
+          "8+4+len": 19988,
+          "gap": 19988,
+          "result": "MATCH"
+        },
+        "BT_HSTRY": {
+          "offset": 858427,
+          "declared": 1464,
+          "8+4+len": 1476,
+          "gap": 1476,
+          "result": "MATCH"
+        },
+        "BT_HERO": {
+          "offset": 859903,
+          "declared": 51359,
+          "result": "last chunk, no successor to check"
+        }
+      },
+      "BT_TRIBE_ANOMALY_CLOSED": "an earlier note claimed BT_TRIBE overshoots by 96 bytes and that it 'embeds a sub-block'. **That was an arithmetic error and is CLOSED**: 8 + 4 + 58884 = 58896 = the exact gap to BT_DIARY. There is NO overshoot anywhere; the framing is uniform across all five testable chunks.",
+      "tag_width_correction": "the tag field is a fixed **8-byte** field for ALL chunks. `BT_TRIBE` is 7 visible characters plus a NUL, which is why a 7-byte assumption appeared to leave a 1-byte discrepancy.",
+      "record_shape": "inside payloads a repeated `[u32 len][bytes]` shape is confirmed: BT_VARS stores `0e` = 14 = len('voevoda_povtor'); BT_HSTRY stores `35` = 53 = the byte length of the Cyrillic sentence that follows it.",
+      "BT_DIARY_correction": "its declared length is **19976**, not the 19720 previously recorded."
+    }
+  },
+  "save_chunk_tag_census_ALL_10_SLOTS": {
+    "status": "PROVEN_STATIC - measured, replacing an unsupported claim",
+    "method": "each slot's decompressed payload searched for all 10 tags; counts below are real occurrence counts",
+    "present_in_all_10_slots_once_each": [
+      "BT_SCRN",
+      "BT_INFO",
+      "BT_VARS",
+      "BT_TRIBE",
+      "BT_DIARY",
+      "BT_HSTRY",
+      "BT_HERO"
+    ],
+    "ABSENT_from_every_slot": [
+      "BT_RGINF",
+      "BT_ENTS",
+      "BT_PNAME"
+    ],
+    "supersedes": "the previous 'absent from ALL 10 slot saves' wording was written from a slot1-only scan whose tag list did not contain BT_RGINF or BT_ENTS, so neither had ever been searched for. The claim happened to be TRUE, but it was not evidenced when made; it is now measured.",
+    "BT_PNAME_note": "BT_PNAME is 0 in the top-level buffer yet earlier evidence records per-level record payloads beginning with it. Consistent: BT_PNAME lives inside the per-level sub-streams, each of which is separately zlib-compressed, so it is not visible in the outer payload.",
+    "consequence": "BT_RGINF and BT_ENTS are written only by code paths none of these 10 saves exercised. Recovering them needs either a save made after entering a region, or static analysis of their Server.dll writers - the latter is background-safe."
   }
 }
