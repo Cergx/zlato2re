@@ -1,0 +1,74 @@
+{
+  "claim": "Unattended automation reaches playable GoldenLand gameplay: main menu -> character creation -> an isometric interior scene with dialogue, HUD, minimap and clock.",
+  "derived_from": [
+    "runs/20261003T163603.715022Z-input-94f70a9a/manifest.json",
+    "runs/20261003T163603.715022Z-input-94f70a9a/screenshots/step-000-baseline.png",
+    "runs/20261003T163603.715022Z-input-94f70a9a/screenshots/step-001-DRAG.png",
+    "runs/20261003T163603.715022Z-input-94f70a9a/screenshots/step-002-DRAG.png",
+    "runs/20261003T162752.977636Z-input-6da9e3b0/manifest.json"
+  ],
+  "status": "PROVEN_RUNTIME",
+  "runtime_provenance": {
+    "image": "G:\\ws\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe",
+    "client_dll_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "window_class": "GX-Class",
+    "client_size": [1024, 768],
+    "foreground_verified": true,
+    "integrity": {"hkcu_restored": true, "disposable_reset_after": true,
+                  "external_source_unchanged": true, "cleanup_errors": []}
+  },
+  "reproduction_sequence": {
+    "status": "PROVEN_RUNTIME",
+    "command": "python tools/_native_menu_input.py --steps \"DRAG@768:147,DRAG@847:724,DRAG@847:724\" --settle-seconds 4",
+    "steps": [
+      {"client_point": [768, 147], "target": "Играть (main menu)", "result": "character creation screen"},
+      {"client_point": [847, 724], "target": "confirm check-mark", "result": "playable interior scene"},
+      {"client_point": [847, 724], "target": "confirm check-mark (repeat)", "result": "unchanged; dialogue still open"}
+    ],
+    "menu_gate": {"criterion": "distinct_colors>=1800", "waited_s": 34.324,
+                  "observed": "splash ~500 distinct colors, main menu ~2700, gameplay scene ~1554"},
+    "note": "Coordinates use `x:y` because the step list itself is comma-separated."
+  },
+  "reached_gameplay_scene": {
+    "status": "PROVEN_RUNTIME",
+    "camera": "isometric / 3/4 top-down",
+    "setting": "stone-walled interior, upper-floor library with bookshelves, benches, a rug, and a hanging lamp",
+    "adjacent_rooms": "a lower-left room with tables is visible across a wall",
+    "actors": ["player character (named Вертас)", "NPC in blue/red clothing", "a second figure in a dark top in the left room"],
+    "dialogue": {
+      "speaker": "Верховий Хрен Когар",
+      "text": "Доброе утро, Вертас. Слушай меня внимательно.",
+      "continuation": "То, что я тебе сейчас сообщу, полностью изменит твою жизнь.",
+      "options": ["1. Я слушаю."]
+    },
+    "hud": {
+      "minimap": "top-right, room-and-corridor layout with a viewport rectangle",
+      "status_bars": "red health bar (left) and blue mana bar (right)",
+      "condition_label": "Пов-1.5",
+      "clock": "21:21 on the left and right edges",
+      "action_bar": "icon slots along the bottom including a sword and a running figure",
+      "item_slots": "two empty slots bottom-right, one showing a bottle",
+      "scroll_control": "vertical scrollbar-like control on the right of the dialogue box"
+    }
+  },
+  "keyboard_delivery": {
+    "status": "PROVEN_RUNTIME",
+    "finding": "Injected keyboard input does not reach the game under this DxWnd profile.",
+    "control": "Alt+F4 (profile maps altf4=0x73) was injected as 4 VK events; the window remained alive, so the keystroke was not delivered.",
+    "also_tested": "scan-code delivery (wVk=0, KEYEVENTF_SCANCODE) of ENTER, DOWN and ENTER: no observable screen change.",
+    "consequence": "The UI must be driven by mouse input. Keyboard-driven automation is not viable until this is resolved.",
+    "run": "runs/20261003T162752.977636Z-input-6da9e3b0"
+  },
+  "mouse_delivery": {
+    "status": "PROVEN_RUNTIME",
+    "working_pattern": "SetCursorPos near origin, N relative MOUSEEVENTF_MOVE steps toward the target, SetCursorPos to the exact target, brief pause, mouse down, hold ~0.35s, mouse up",
+    "non_working_pattern": "SetCursorPos to the target then a bare down/up pair"
+  },
+  "unknowns": [
+    "why the confirm control works while the cross control's effect is unknown (it was never pressed with an isolated arm)",
+    "the save written on character creation, and whether the run is reloadable via Загрузить",
+    "which dialogue option advances the tutorial, and what the following scene is",
+    "whether gameplay input (movement, combat) also requires the move-then-hold pattern or accepts relative movement only"
+  ],
+  "instrumentation": "Unmonitored bounded run; no Procmon used."
+}

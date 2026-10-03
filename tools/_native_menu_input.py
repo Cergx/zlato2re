@@ -81,6 +81,42 @@ def _delta(previous, current):
     return {"changed_ratio": round(changed / 3072.0, 6)}
 
 
+SCANCODE = {"ESC": 0x01, "BACK": 0x0E, "TAB": 0x0F, "ENTER": 0x1C, "SPACE": 0x39,
+            "UP": 0x48, "LEFT": 0x4B, "RIGHT": 0x4D, "DOWN": 0x50, "F1": 0x3B}
+EXTENDED = {"UP", "LEFT", "RIGHT", "DOWN"}
+
+
+def _scan_event(code, up):
+    """DirectInput reads a 256-byte scan-code buffer, so wVk must be 0 with KEYEVENTF_SCANCODE."""
+    from automation.render_capture import _KEYBDINPUT
+
+    item = _INPUT()
+    item.type = 1
+    item.ki = _KEYBDINPUT(0, code, 0x0008 | (0x0001 if up else 0x0000), 0, 0)
+    return item
+
+
+def _send_scan(name, count=1):
+    user32 = C.WinDLL("user32", use_last_error=True)
+    user32.SendInput.argtypes = [W.UINT, C.c_void_p, C.c_int]
+    user32.SendInput.restype = W.UINT
+    code = SCANCODE[name]
+    sent = 0
+    for _ in range(count):
+        events = (_INPUT * 2)(_scan_event(code, False), _scan_event(code, True))
+        sent += user32.SendInput(len(events), events, C.sizeof(_INPUT))
+    if sent != count * 2:
+        raise RuntimeError(f"SendInput inserted {sent}/{count * 2} scan events for {name}")
+    return {"key": name, "scancode": f"0x{code:02X}", "events": sent, "count": count}
+
+
+def _window_alive(hwnd):
+    user32 = C.WinDLL("user32", use_last_error=True)
+    user32.IsWindow.argtypes = [W.HWND]
+    user32.IsWindow.restype = W.BOOL
+    return bool(user32.IsWindow(hwnd))
+
+
 def _send(name, count=1):
     """Send a virtual key only; scan-code flags were mis-encoded and produced no game response."""
     user32 = C.WinDLL("user32", use_last_error=True)
@@ -175,33 +211,40 @@ def _move_and_click(hwnd, x, y, hold=0.35, steps=6):
             "down_events": pressed, "up_events": released, "hold_s": hold, "count": 1}
 
 
+
+
+def _parse_step(token):
+    """`NAME`, `NAME*count`, or `DRAG@x,y` for a per-step click target."""
+    name, _, count = token.partition("*")
+    target = None
+    if "@" in name:
+        name, _, coords = name.partition("@")
+        target = tuple(int(part) for part in coords.split(":"))
+    return name.strip().upper(), (int(count) if count else 1), target
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--steps", default="DOWN,ENTER",
+                        help="comma-separated steps: NAME, NAME*count, or DRAG@x,y")
     parser.add_argument("--click-x", type=int, default=768)
     parser.add_argument("--click-y", type=int, default=147)
     parser.add_argument("--wait-seconds", type=float, default=150.0)
     parser.add_argument("--settle-seconds", type=float, default=2.5)
-    parser.add_argument("--stable-seconds", type=float, default=6.0,
-                        help="seconds of near-identical frames required before sending any key")
+    parser.add_argument("--menu-colors", type=int, default=1800,
+                        help="distinct-color gate that identifies the main menu")
     parser.add_argument("--content-threshold", type=float, default=0.05)
-    parser.add_argument("--steps", default="DOWN,ENTER", help="comma-separated key steps; prefix N* to repeat")
+    parser.add_argument("--alt-f4-control", action="store_true",
+                        help="press Alt+F4 at the end; profile maps it to altf4=0x73, so a closed window proves input delivery")
     args = parser.parse_args()
 
-    steps = []
-    for token in args.steps.split(","):
-        token = token.strip()
-        if not token:
-            continue
-        count, _, name = token.partition("*")
-        if not name:
-            name, count = count, ""
-        steps.append((name.strip().upper(), int(count) if count else 1))
+    steps = [_parse_step(token.strip()) for token in args.steps.split(",") if token.strip()]
 
     run_dir = ROOT / "runs" / (dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
                                + "-input-" + uuid.uuid4().hex[:8])
     (run_dir / "screenshots").mkdir(parents=True)
     manifest = {"kind": "menu-input-sequence", "started_utc": _utc(), "run_dir": str(run_dir),
-                "planned_steps": [f"{n}*{c}" if c > 1 else n for n, c in steps],
+                "planned_steps": [f"{name}@{target[0]},{target[1]}" if target else name
+                                 for name, _, target in steps],
                 "content_threshold": args.content_threshold,
                 "steps": [], "note": "records frame stats and deltas; does not classify game state"}
     save = lambda: (manifest.update(updated_utc=_utc()),
@@ -269,24 +312,21 @@ def main():
             time.sleep(1.0)
         if content is None:
             raise RuntimeError(f"client rect never exceeded content threshold {threshold}")
-        # Splash logos render with content too; wait until the frame stops changing before typing.
-        stable_since, track = None, []
+        # The menu animates (falling rain), so frame-stability never fires. Gate on visual
+        # complexity instead: the 20261003T152725 timeline measured splash ~500 distinct colors,
+        # the main menu ~2700.
+        manifest["menu_gate"] = {"criterion": f"distinct_colors>={args.menu_colors}"}
         while time.monotonic() < end:
             image = _grab(hwnd)
-            if _delta(content, image)["changed_ratio"] < 0.002:
-                stable_since = stable_since or time.monotonic()
-                if time.monotonic() - stable_since >= args.stable_seconds:
-                    content = image
-                    break
-            else:
-                stable_since = None
-                track.append({"monotonic_s": round(time.perf_counter() - started, 3),
-                              **_stats(image)})
+            stats = _stats(image)
+            if stats["distinct_colors"] >= args.menu_colors:
+                content = image
+                manifest["menu_gate"].update(waited_s=round(time.perf_counter() - started, 3), **stats)
+                break
             content = image
             time.sleep(1.0)
-        manifest["stability"] = {"stable_required_s": args.stable_seconds,
-                                  "changed_samples": len(track),
-                                  "reached_menu": stable_since is not None}
+        if stats["distinct_colors"] < args.menu_colors:
+            raise RuntimeError(f"main menu never reached {args.menu_colors} distinct colors")
         baseline_path = run_dir / "screenshots" / "step-000-baseline.png"
         content.save(baseline_path)
         previous = content
@@ -295,13 +335,16 @@ def main():
                                   **_stats(content)})
         save()
 
-        for index, (name, count) in enumerate(steps, start=1):
+        for index, (name, count, target) in enumerate(steps, start=1):
             time.sleep(args.settle_seconds)
             before = _grab(hwnd)
+            x, y = target if target else (args.click_x, args.click_y)
             if name == "DRAG":
-                sent = _move_and_click(hwnd, args.click_x, args.click_y)
+                sent = _move_and_click(hwnd, x, y)
             elif name == "CLICK":
-                sent = _click(hwnd, args.click_x, args.click_y)
+                sent = _click(hwnd, x, y)
+            elif name.startswith("SCAN:"):
+                sent = _send_scan(name[5:], count)
             else:
                 sent = _send(name, count)
             time.sleep(args.settle_seconds)
@@ -312,6 +355,7 @@ def main():
                       "monotonic_s": round(time.perf_counter() - started, 3),
                       "delta_from_before_input": _delta(before, after),
                       "delta_from_previous_step": _delta(previous, after),
+                      "window_alive": _window_alive(hwnd),
                       **_stats(after)}
             manifest["steps"].append(record)
             previous = after
@@ -319,9 +363,27 @@ def main():
             print(json.dumps({k: record[k] for k in
                               ("index", "monotonic_s", "content_ratio", "distinct_colors",
                                "delta_from_previous_step")}), flush=True)
+        if args.alt_f4_control:
+            time.sleep(2.0)
+            from automation.render_capture import _key_event as vk_event
+            control = (_INPUT * 4)(vk_event(0x12, 0), vk_event(0x73, 0),
+                                  vk_event(0x73, 2), vk_event(0x12, 2))
+            user32 = C.WinDLL("user32", use_last_error=True)
+            user32.SendInput.argtypes = [W.UINT, C.c_void_p, C.c_int]
+            user32.SendInput.restype = W.UINT
+            sent_count = user32.SendInput(len(control), control, C.sizeof(_INPUT))
+            time.sleep(3.0)
+            alive = _window_alive(hwnd)
+            manifest["alt_f4_control"] = {"events": sent_count, "window_alive_after": alive,
+                                          "proof": "injected keyboard reaches the game" if not alive
+                                          else "injected keyboard did NOT close the window"}
+            manifest["steps"].append({"index": len(manifest["steps"]), "input": {"key": "ALT_F4"},
+                                      "monotonic_s": round(time.perf_counter() - started, 3),
+                                      "window_alive": alive, **_stats(_grab(hwnd))})
+            save()
         manifest["result"] = {"steps": len(manifest["steps"]) - 1,
                               "changed_steps": [s["index"] for s in manifest["steps"][1:]
-                                                if s["delta_from_previous_step"]["changed_ratio"] > 0.01]}
+                                                if s.get("delta_from_previous_step", {"changed_ratio": 0})["changed_ratio"] > 0.01]}
         manifest["status"] = "COMPLETED"
     except Exception as exc:
         manifest["status"] = "FAILED"

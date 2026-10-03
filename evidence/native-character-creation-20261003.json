@@ -2,8 +2,8 @@
   "claim": "Unattended input automation reaches GoldenLand's character creation screen, and mouse input only takes effect when the cursor is moved into place before pressing, not as a bare click.",
   "derived_from": [
     "runs/20261003T161038.167980Z-input-d12b1288/manifest.json",
-    "runs/20261003T161038.167980Z-input-d12b1288/screenshots/step-000-baseline.png",
-    "runs/20261003T161038.167980Z-input-d12b1288/screenshots/step-001-DRAG.png",
+    "runs/20261003T155653.746081Z-input-95bc1613/manifest.json",
+    "runs/20261003T160127.661101Z-input-00fb1a9a/manifest.json",
     "runs/20261003T161038.167980Z-input-d12b1288/diagnostics/game-dxwnd.log.tail.txt"
   ],
   "status": "PROVEN_RUNTIME",
@@ -16,17 +16,22 @@
   },
   "input_contract": {
     "status": "PROVEN_RUNTIME",
-    "finding": "The menu UI responds to mouse input only when the cursor is walked into position and the button is pressed and held (~0.35s). A bare SendInput click at the same coordinates produces no state change.",
+    "finding": "Move-in-6-steps then press-and-hold ~0.35s activates a main-menu item and changes the game screen. A bare click at the same client coordinate does not.",
     "working_sequence": "SetCursorPos to client (8,8), 6 relative mouse_move events toward the target, SetCursorPos to the exact target, wait, mouse down, hold 0.35s, mouse up",
     "failing_sequence": "SetCursorPos to the target then a single down/up pair with no intervening movement",
     "target_that_worked": {"client_point": [768, 147], "menu_item": "Играть"},
-    "keyboard_enter": "sent 2 events to the running game without a state change; the menu did not advance on Enter"
+    "arms_are_not_isolated": "The two arms differ in start point, number of move events, and hold duration, so movement-versus-hold is not yet separated. See dxwnd_input_path.mechanism.",
+    "keyboard_enter": "VK-only SendInput of ENTER produced no observable change on the main menu (4 presses) or on character creation (1 press). The scancode input path was never validly exercised, so keyboard delivery is UNKNOWN rather than rejected."
   },
   "dxwnd_input_path": {
     "status": "PROVEN_RUNTIME",
-    "input_stack": "DirectInput, not Win32 messages. DxWnd logs repeated IDirectInput:GetDeviceState for both Keyboard and Mouse devices; PeekMessageA always returns res=0 and no WM_LBUTTON/WM_MOUSEWHEEL lines appear.",
-    "cursor_mapping": "DxWnd rewrites GetCursorPos as `FIXED pos=(777,183)->(768,147)`, i.e. it maps a screen position to client coordinates for the emulated shared mouse.",
-    "consequence": "A cursor teleport plus click leaves the emulated mouse with no movement delta, and the DirectInput mouse device never reports a press the UI accepts. Moving first produces the delta the game reads."
+    "input_stack": "DirectInput, not Win32 messages. DxWnd logs repeated IDirectInput:GetDeviceState for both Keyboard and Mouse devices at roughly 60Hz; PeekMessageA always returns res=0. No WM_LBUTTON line appears, though DxWnd may simply not log message buttons, so that absence is not evidence of absence.",
+    "cursor_mapping": "DxWnd rewrites GetCursorPos as `FIXED pos=(777,183)->(768,147)`, translating the cursor into client space for the emulated mouse.",
+    "mechanism": {
+      "status": "HYPOTHESIS",
+      "statement": "DXWnd's SHAREDMOUSE emulation may starve relative-motion input, so a cursor teleport plus click reaches the game without a usable button/motion event, while move-then-hold supplies one.",
+      "discriminating_test": "Alt+F4 is mapped in this profile as altf4=0x73. If the window closes, injected keyboard input does reach the game and the fault is confined to the mouse-motion path."
+    }
   },
   "reached_state": {
     "status": "PROVEN_RUNTIME",
@@ -37,7 +42,7 @@
     "experience_points": 300,
     "combat_skills_group": "Навыки Воина — Мечи, Топоры, Дробящее, Посохи, Стрелковое, Копья, Метательное, Рукопашный бой, Искусство боя (all 0)",
     "mage_skills_group": "Навыки Мага — Магия теней, Магия стихий, Волшебство, Магия природы, Магия света, Алхимия, Магия ботов, Магия тьмы, Эрудиция (all 0)",
-    "scout_skills_group": "Навыки Следопыта — Тактика, Следопыт, Знахарство, Краснoreчие, Торговля, Воровство, Естествознание, Кузнечное дело, Атлетицизм (all 0)",
+    "scout_skills_group": "Навыки Следопыта — Тактика, Следопыт, Знахарство, Красноречие, Торговля, Воровство, Естествознание, Кузнечное дело, Атлетицизм (all 0)",
     "distribution_slider": {"label": "Очки распределения", "value": 10},
     "class_buttons": ["Новый", "Воин", "Маг", "Следопыт"],
     "confirm_buttons": ["check", "cross"],

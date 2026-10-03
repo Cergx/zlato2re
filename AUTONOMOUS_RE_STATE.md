@@ -1,9 +1,9 @@
 ## Loop control
 
-Iteration: 2
-Last completed: input contract recovered. Move-then-hold mouse input reaches the character creation screen. Evidence: `evidence/native-character-creation-20261003.json`.
-Current NEXT: commit the character via the confirm button and capture the first post-creation screen, then continue toward a playable scene.
-Why this is highest-value: the input contract is the last blocker before unattended gameplay; every later slice depends on driving the UI reliably.
+Iteration: 3
+Last completed: playable gameplay reached unattended — main menu, character creation, and an isometric interior scene with dialogue. Evidence: `evidence/native-gameplay-reached-20261003.json`.
+Current NEXT: advance the tutorial dialogue and capture the following scene, then determine what gameplay input (movement, interaction) requires.
+Why this is highest-value: every later slice needs a known-good way to get into gameplay and a scene-by-scene baseline; both are now within one run of being reusable.
 
 # Autonomous RE state
 
@@ -13,7 +13,7 @@ Last updated: 2026-10-03, at the start of the user-away autonomous window.
 
 ## Current objective
 
-Finish the path from character creation into playable state: identify the commit control, confirm it, and capture the first gameplay scene as a reusable fixture baseline. The input contract is now known — see `evidence/native-character-creation-20261003.json`.
+Build on playable access: capture a scene sequence that advances through the tutorial, and determine the gameplay input contract (movement, NPC interaction, combat) using the same move-then-hold harness. Then look at what the game wrote to the save tree.
 
 Secondary objective once capture works: recover contracts that unblock multiple subsystems at once (input/event dispatch, scene/world structure, save format), rather than deepening one isolated corner.
 
@@ -42,8 +42,8 @@ Secondary objective once capture works: recover contracts that unblock multiple 
 
 - `REJECTED`: "the game renders immediately after window discovery". Measured readiness is ~12s; the first non-blank sample only then exceeds 2 distinct colors.
 - `REJECTED`: "DxWnd Alt-F12 writes a screenshot file". The hotkey is received but no image appears in any monitored directory. Keep this open rather than assuming an output path.
-- `REJECTED`: "the main menu takes keyboard input". Four ENTER presses and one DOWN on a stable foreground menu produced no state change. The menu is DirectInput-driven.
-- `PROVEN_RUNTIME`: input works only as move-then-hold. Walking the cursor in steps and holding the button ~0.35s reaches character creation; a bare click at the identical coordinates does nothing. DxWnd emulates a shared mouse and maps `GetCursorPos` to client coordinates (`FIXED pos=(777,183)->(768,147)`), so a teleport-only click leaves the emulated device with no movement delta.
+- `PROVEN_RUNTIME`: injected keyboard input does NOT reach the game. Alt+F4 (profile maps `altf4=0x73`) left the window alive, and proper scan-code delivery (`wVk=0`, `KEYEVENTF_SCANCODE`) of ENTER/DOWN also changed nothing. The UI must be driven by mouse.
+- `PROVEN_RUNTIME`: mouse input works as move-then-hold — walk the cursor in relative steps, `SetCursorPos` to the target, press and hold ~0.35s. This reaches character creation and then gameplay. A bare click at the same coordinate does nothing. The two arms differ in more than one variable, so the precise cause is still `HYPOTHESIS`.
 - `PROVEN_RUNTIME`: the game's input stack is DirectInput, not Win32 messages — DxWnd logs repeated `IDirectInput:GetDeviceState` for Keyboard and Mouse while `PeekMessageA` always returns `res=0` and no `WM_LBUTTON` appears.
 - `HYPOTHESIS`: DxWnd's screenshot output, if any, is configured by a profile key rather than a fixed directory. Unverified — no bundled DxWnd documentation exists in the repo or the runtime copy.
 
@@ -59,15 +59,15 @@ Secondary objective once capture works: recover contracts that unblock multiple 
 
 Ranked by expected information gain for the whole-game reimplementation:
 
-1. Identify the confirm control on the character creation screen and press it with the proven move-then-hold sequence; capture every screen that follows until a playable scene is reached.
-2. Reach a loaded scene and capture the first gameplay frame as a fixture baseline for later slices.
-3. Recover the save format statically from `Client.dll`/`Server.dll` save strings and validate against a copied save fixture — character creation is a natural place to observe what the game writes.
-4. Use Ghidra headless to recover the structure behind the DirectInput menu handler, now that we know input flows through DirectInput rather than WndProc.
+1. Advance the tutorial dialogue by clicking option `1. Я слушаю.` (dialogue box occupies roughly client x 210-820, y 515-610; the option sits near (255, 573)) and capture every scene that follows.
+2. Determine the gameplay input contract: does walking the character need move-then-hold, or does relative movement alone work? This decides how every later scene fixture is driven.
+3. Inspect the disposable save tree after a confirmed character to see what the game wrote — the save format is a whole subsystem and character creation is the moment it is created.
+4. Use Ghidra headless to recover the DirectInput menu handler now that we know keyboard delivery is absent and the UI is mouse-only.
 5. Revisit the DxWnd native screenshot path only if a profile key or bundled doc reveals where output goes; otherwise treat client-rect fallback as the pipeline's backend.
 
 ## Current NEXT
 
-Execute candidate task 1: run `tools/_native_menu_input.py --steps "DRAG,DRAG"` with the confirm control's client coordinates, capturing each resulting screen. The confirm button on character creation is the check-mark at the bottom right, around client (847, 724).
+Execute candidate task 1: `python tools/_native_menu_input.py --steps "DRAG@768:147,DRAG@847:724,DRAG@255:573,DRAG@255:573" --settle-seconds 4`, viewing each frame to confirm which dialogue advance actually moved the tutorial.
 
 Preconditions already verified: no owned disposable process alive; foreground free; capture pipeline proven.
 
@@ -101,6 +101,7 @@ This window:
 - `AUTONOMOUS_RE_STATE.md` — created.
 - `evidence/native-render-capture-pipeline-20261003.json` — capture pipeline proven, readiness timing, DxWnd hotkey provenance, native-screenshot gap.
 - `evidence/native-character-creation-20261003.json` — input contract, DirectInput stack, character creation screen contents.
+- `evidence/native-gameplay-reached-20261003.json` — full path to playable gameplay, reproduction command, scene and HUD inventory, keyboard-delivery control.
 - `tools/_native_render_readiness.py` — render timeline probe that produced the readiness timings.
 - `tools/_native_menu_input.py` — input-sequence runner with the proven move-then-hold pattern.
 
@@ -130,4 +131,4 @@ Pre-existing uncommitted working tree (not mine, not committed — preserve and 
 
 ## Last iteration
 
-Iteration 2 recovered the input contract. Method: extended the readiness probe into an input-sequence runner with HKCU snapshot/restore, added a stability wait so splash logos are not mistaken for the menu, and tried keyboard then bare-click then move-then-hold. Only move-then-hold reached character creation; the DxWnd log showed why (DirectInput device polling, shared-mouse cursor remapping, no Win32 button messages). Next iteration starts at **Current NEXT**: press the confirm control and capture the screens that follow.
+Iteration 3 reached playable gameplay. Method: ran the Alt+F4 delivery control (window survived, so keyboard is not delivered), added scan-code input and per-step coordinates, replaced the never-firing stability gate with a `distinct_colors` gate (34s vs 160s per run), then drove menu -> character creation -> confirm. Also corrected the iteration-2 evidence file: split observed behaviour from mechanism, added the two negative-arm runs to `derived_from`, and fixed a mixed-script label. Next iteration starts at **Current NEXT**.
