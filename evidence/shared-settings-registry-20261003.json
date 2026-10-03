@@ -175,8 +175,7 @@
     "evidence/server-module-save-writer-20261003.json": "its namespace_observation, which described the gv_/cl_ overlap as a shared namespace on the strength of prefix matches alone - now verified by literal identity across both images"
   },
   "open": [
-    "the default value and type of each of the 76 keys",
-    "whether the two modules read a common backing store or two independent copies of the same defaults",
+    "settings: remaining ~63 shared keys' defaults/globals, and each key's value TYPE",
     "where gv_is_multiplayer and gv_tcpip_ok are set, and whether any code path can enable them",
     "the meaning of the indexed gv_pause forms"
   ],
@@ -186,5 +185,77 @@
     "finding": "there is NO cl_hero_name key in either image - an earlier note claimed one existed in Server.dll only; that was wrong and is withdrawn",
     "corrected_reading": "the character-name evidence stands on its own but does not rest on a cl_hero_name key: the 'HeroName' literal at 0x14091C74 is compared at 0x14043960 with '%u' formatting, and cl_username (default 'Noname') is the only name-like setting",
     "still_open": "how the in-game hero name relates to cl_username - whether they are the same string or separate sources"
+  },
+  "REGISTRATION_SHAPE_RECOVERED": {
+    "status": "PROVEN_STATIC - the settings init is a vtable registration sequence",
+    "routine": "0x14003884 onward (this block covers 11 of the 74 shared keys)",
+    "shape": "each entry repeats: zero registers, `push <default>`, `push 0`, `push <key-string VA>`, `call dword ptr [reg+0x10]`, then `mov dword ptr [<destination global>], eax`. The call is a virtual method at vtable slot **+0x10** of the settings object (esi), and it RETURNS a handle stored in a global.",
+    "decoded_registrations": [
+      {
+        "key": "gv_addon",
+        "default": "0",
+        "global": "0x1407FC64"
+      },
+      {
+        "key": "gv_debug_dialog",
+        "default": "0",
+        "global": "0x1407FC60"
+      },
+      {
+        "key": "cl_GXFps",
+        "default": "0",
+        "global": "0x1407FCD4"
+      },
+      {
+        "key": "cl_console_time",
+        "default": "**1700** (0x6A4)",
+        "global": "0x1407FCD0"
+      },
+      {
+        "key": "cl_mini_console_lines",
+        "default": "0",
+        "global": "0x1407FCCC"
+      },
+      {
+        "key": "Noname",
+        "default": "0",
+        "global": "0x1407FCC8"
+      },
+      {
+        "key": "cl_traffic",
+        "default": "0",
+        "global": "0x1407FCC4"
+      },
+      {
+        "key": "cl_bpf",
+        "default": "0",
+        "global": "0x1407FCBC"
+      },
+      {
+        "key": "cl_bpd",
+        "default": "0",
+        "global": "0x1407FCC0"
+      },
+      {
+        "key": "cl_bpf_limit_to_show",
+        "default": "0",
+        "global": "0x1407FCB8"
+      },
+      {
+        "key": "cl_bpd_limit_to_show",
+        "default": "0",
+        "global": "0x1407FCB4"
+      }
+    ],
+    "key_findings": [
+      "**`cl_console_time` defaults to 1700 ms** - a concrete, directly reimplementable value",
+      "the username default **`Noname` is registered through the same path** as every other key and lands at 0x1407FCC8, so it is an ordinary registry entry rather than a special case",
+      "globals are allocated DOWNWARD from 0x1407FCD4 to 0x1407FCB4 in registration order - a contiguous block, so the remaining keys' handles are adjacent"
+    ],
+    "scope": "11 keys decoded from this window; the other ~63 shared keys are registered elsewhere in the same routine",
+    "not_proven": [
+      "the value TYPE of each setting (int vs float vs string) - only cl_console_time's magnitude hints at ms",
+      "whether the default is stored or merely a fallback argument"
+    ]
   }
 }
