@@ -95,7 +95,10 @@
     "the read failure paths (what each `jg` target returns)",
     "the packet body fields after the header",
     "the meaning of bits 0-3 of dword0, and what [ebp + 4] selects in the dispatcher",
-    "the meaning of the signed delta stored at [ebp + 8], and of the context latches at +0x34 and +0x3C"
+    "the meaning of the signed delta stored at [ebp + 8], and of the context latches at +0x34 and +0x3C",
+    "the two per-peer reaction functions 0x415E88 and 0x4100EC, which are what the dispatcher's return value triggers",
+    "the parent fields at owner + 0x100 (tested == 1) and owner + 0x2428 (written on advance)",
+    "the FPU value stored at context + 0x0C and where it comes from"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
   "CORRECTION_overflow_policy": {
@@ -607,7 +610,7 @@
     },
     "context_fields": {
       "+0x04": "gates the optional signed u16 read (`== 1`)",
-      "+0x08": "signed sequence delta = current word0 - previous word0 - 1 (written only when the sequence advances)",
+      "+0x08": "NO ACCESS in the dispatcher - the offset is unused. The earlier 'signed sequence delta at +8' entry is WITHDRAWN.",
       "+0x24": "previous masked payload word0 - read at 0x413A56, written at 0x413A9A; the sequence baseline",
       "+0x28": "current masked payload word1",
       "+0x2C": "current masked word0, written when word1 bit 31 is set",
@@ -616,7 +619,8 @@
       "+0x3C": "compared against the header size; on equality clears +0x405C",
       "+0x405C": "cleared under that condition",
       "+0x40": "literal 8, written when word1 bit 31 is set",
-      "owner_relative": "the context base is owner + 0x2614 (caller 0x418106) or edi + 0x236C (caller 0x40F420), so +0x08 maps to owner + 0x261C and the gate at +0x04 to owner + 0x2618"
+      "owner_relative": "the context base is owner + 0x2614 (caller 0x418106) or edi + 0x236C (caller 0x40F420), so +0x08 maps to owner + 0x261C and the gate at +0x04 to owner + 0x2618",
+      "+0x0C": "written once by `fstp dword ptr [ebp + 0xC]` at 0x413AD3 - an FPU store, so this field is a FLOAT"
     },
     "callers_and_context_geometry": {
       "status": "PROVEN_STATIC for the call sites; the cross-object relationship is NOT_PROVEN",
@@ -642,7 +646,7 @@
           "significance": "the two callers pass contexts at unrelated offsets of the same owner (edi), so the dispatcher is invoked for two distinct sub-objects; which one owns the network state is UNKNOWN"
         }
       ],
-      "search_result": "searching .text for the absolute displacements 0x2614+8, 0x2614+0x24, 0x2614+0x28, 0x2614+4 and 0x2614+0x34 yields ZERO sites. The context fields therefore appear to be written by the dispatcher and read through some other route - either via a pointer loaded from elsewhere, or the callers read them through their own base arithmetic. Not resolved.",
+      "search_result": "RETRACTED as method, not as conclusion. Searching for the absolute displacements 0x2614+N is structurally incapable of matching: a parent field below the context (like 0x2428) does not use that arithmetic at all. The read route for the context fields remains unidentified, but the search that suggested it does not exist was invalid.",
       "consumer_after_the_call": [
         {
           "va": "0x41810B",
@@ -680,7 +684,98 @@
         "the meaning of the caller's [edx + 0x100] == 1 test",
         "the meaning of the field written at owner + 0x2428",
         "why no absolute references to 0x2614+N exist elsewhere - the read route for the unpacked fields is unidentified"
-      ]
+      ],
+      "correction_0x2428": {
+        "status": "PROVEN_STATIC",
+        "withdrawn_speculation": "An earlier note speculated that the caller writing `[edx + 0x2428]` might 'overwrite the delta'. That is wrong and is withdrawn: 0x2428 is 0x1F4 BELOW the context base (0x2614), so it is a field of the PARENT object that happens to be below the context, not a context-relative address reached through the context pointer.",
+        "not_the_delta": "the delta was never at owner + 0x2428 in the first place, so nothing is overwritten"
+      },
+      "post_call_blocks": {
+        "status": "PROVEN_STATIC",
+        "caller_0x418106": [
+          "0x41810B  test eax, eax",
+          "0x41810D  je 0x41814A          ; both exits converge on `mov eax, [0x469BC0]` and `jmp 0x4180A7`",
+          "0x41810F  mov edx, [edi + 0x91AC]   ; the PARENT, without +0x2614",
+          "0x418115  mov eax, [edx + 0x100] / cmp eax, 1 / je 0x418140",
+          "0x418120  mov eax, [edi + 4]",
+          "0x418123  mov [edx + 0x2428], eax    ; a PARENT field, 0x1F4 below the context",
+          "0x418129  push dword ptr [edi + 0x91AC]",
+          "0x41812F  mov ecx, edi",
+          "0x418131  call 0x415E88            ; the main reaction to an advanced sequence"
+        ],
+        "caller_0x40F420": [
+          "0x40F425  test eax, eax",
+          "0x40F427  je 0x40F357",
+          "0x40F42D  mov ecx, edi",
+          "0x40F42F  call 0x4100EC            ; a DIFFERENT reaction function",
+          "0x40F434  jmp 0x40F357"
+        ],
+        "significance": "each caller reacts to a non-zero return by invoking its OWN handler - 0x415E88 in one case, 0x4100EC in the other - with its own parent object. That is the clearest statement yet that the two contexts are separate peers rather than two entry points into one code path.",
+        "not_decoded": [
+          "0x415E88 and 0x4100EC, the per-peer reaction functions - the next concrete target",
+          "the parent field at +0x100 and the one written at +0x2428",
+          "0x469BC0, the value both exits return"
+        ]
+      }
+    },
+    "field_layout_by_decode": {
+      "status": "PROVEN_STATIC",
+      "method": "linear decode of 0x413A04-0x413AEF with capstone, then filter operands containing 'ebp'. This REPLACES an earlier raw-byte pattern scan for '[ebp + 8]' which returned zero and was wrongly treated as either a broken scan or evidence of an unread field.",
+      "fields": [
+        {
+          "offset": "+0x0C",
+          "accesses": 1,
+          "instruction": "0x413AD3 fstp dword ptr [ebp + 0xC]",
+          "note": "an FPU STORE, not a memory write of eax - this is where a floating-point value lands"
+        },
+        {
+          "offset": "+0x24",
+          "accesses": 2,
+          "instruction": "0x413A56 mov eax, [ebp + 0x24] / 0x413A9A mov [ebp + 0x24], esi",
+          "note": "the sequence baseline: previous word0"
+        },
+        {
+          "offset": "+0x28",
+          "accesses": 1,
+          "instruction": "0x413A9D mov [ebp + 0x28], edi",
+          "note": "current masked word1"
+        },
+        {
+          "offset": "+0x2C",
+          "accesses": 1,
+          "instruction": "0x413AB6 mov [ebp + 0x2C], esi",
+          "note": "current masked word0 when word1 bit 31 is set"
+        },
+        {
+          "offset": "+0x30",
+          "accesses": 1,
+          "instruction": "0x413AA8 mov [ebp + 0x30], ebx",
+          "note": "the accumulated header size"
+        },
+        {
+          "offset": "+0x34",
+          "accesses": 2,
+          "instruction": "0x413A75 mov eax, [ebp + 0x34] / 0x413A7C mov [ebp + 0x34], 1",
+          "note": "set-once latch"
+        },
+        {
+          "offset": "+0x3C",
+          "accesses": 1,
+          "instruction": "0x413A8B cmp eax, [ebp + 0x3C]"
+        },
+        {
+          "offset": "+0x40",
+          "accesses": 1,
+          "instruction": "0x413AAF mov [ebp + 0x40], 8"
+        },
+        {
+          "offset": "+0x405C",
+          "accesses": 1,
+          "instruction": "0x413A90 mov [ebp + 0x405C], 0"
+        }
+      ],
+      "CORRECTION": "There is NO [ebp + 8] access in the dispatcher. The field I had been calling 'the signed sequence delta at [ebp + 8]' does not exist at that offset. An earlier note in this file recorded a zero-site scan for [ebp + 8] and treated it as inconclusive; the decode-and-filter pass settles it - the offset is simply unused.",
+      "delta_location_unresolved": "the comparison `cmp esi, eax` and the arithmetic `neg eax; add eax, esi; add eax, -1` at 0x413A6B-0x413A6F still compute a delta, but this decode shows the result is NOT stored to [ebp + 8]. Whether it reaches [ebp + 0xC] or is consumed in a register was not established in this pass."
     }
   }
 }
