@@ -1,0 +1,73 @@
+{
+  "claim": "The packet reassembly object is identified. Two helpers at 0x4127EC (append) and 0x412820 (reserve) operate on an object with a capacity at +0x2004, a write cursor at +0x2008, and a one-byte overflow flag at +0x2001. The UDP receive path writes that exact +0x2008 cursor directly, which ties the framing code to this buffer object.",
+  "status": "PROVEN_STATIC",
+  "derived_from": [
+    "runtime/disposable/base/game/GoldenLand.exe (sha256 7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff, ImageBase 0x400000)",
+    "evidence/host-packet-framing-20261003.json (the framing and the receive path)",
+    "evidence/host-udp-subsystem-20261003.json (the transport)"
+  ],
+  "object_layout": {
+    "status": "PROVEN_STATIC",
+    "fields": [
+      {"offset": "+0x2001", "type": "byte", "name": "overflow flag", "evidence": "0x412836 `mov byte ptr [ecx + 0x2001], 1` when a reserve would exceed capacity"},
+      {"offset": "+0x2004", "type": "u32", "name": "capacity", "evidence": "compared at 0x4127F8 and 0x41282E"},
+      {"offset": "+0x2008", "type": "u32", "name": "write cursor / current length", "evidence": "written at 0x412815, 0x412845 and read at 0x412821"}
+    ],
+    "buffer_body": "the object's own base address (this) is the destination of rep movsd in the append helper, i.e. the data begins at the object pointer, so the capacity/cursor fields sit 8 KB above the buffer base",
+    "interpretation_status": "the field ROLES are proven by their use; the object's class name and what protocol layer owns it remain UNKNOWN"
+  },
+  "append_helper": {
+    "status": "PROVEN_STATIC",
+    "address": "0x4127EC",
+    "signature": "thiscall, ret 8: append(this, const void* src, u32 len)",
+    "behaviour": [
+      "0x4127F8  cmp edx, [eax + 0x2004]   ; len vs capacity",
+      "0x4127FE  jle 0x412805              ; only proceed if it fits",
+      "0x412800  pop esi / pop edi / ret 8 ; otherwise return WITHOUT copying - a silent no-op on overflow",
+      "0x41280D  rep movsd                 ; bulk copy dwords",
+      "0x412813  rep movsb                 ; tail bytes",
+      "0x412815  mov [eax + 0x2008], edx   ; advance the cursor by len"
+    ],
+    "notable": "the overflow case is a silent drop: no error flag is set and no return value distinguishes success from failure"
+  },
+  "reserve_helper": {
+    "status": "PROVEN_STATIC",
+    "address": "0x412820",
+    "signature": "thiscall, ret 4: reserve(this, u32 n) -> void* space",
+    "behaviour": [
+      "0x412821  mov ebp, [ecx + 0x2008]   ; current cursor",
+      "0x41282B  lea eax, [edx + ebp]      ; cursor + n",
+      "0x41282E  cmp eax, [ecx + 0x2004]   ; exceeds capacity?",
+      "0x412836  mov byte ptr [ecx + 0x2001], 1   ; SET the overflow flag",
+      "0x41283D  xor ebp, ebp              ; rewind the cursor to 0",
+      "0x41283F  mov eax, edx              ; report the full request as the new cursor",
+      "0x412841  lea edx, [ebp + ecx]      ; otherwise return a pointer into the buffer",
+      "0x412845  mov [ecx + 0x2008], eax   ; advance the cursor"
+    ],
+    "reading": "reserve hands back a writable region and advances the cursor; on overflow it flags +0x2001, rewinds the cursor to zero and still advances it, which means an overflowing reserve corrupts the cursor rather than being rejected",
+    "distinct_behaviour_from_append": "append silently drops on overflow; reserve flags, rewinds and over-claims the cursor. The two overflow policies disagree, which is worth knowing before reimplementing."
+  },
+  "link_to_the_receive_path": {
+    "status": "PROVEN_STATIC",
+    "site": "0x4143E7 - 0x4143EE",
+    "instructions": [
+      "0x4143E7  mov edx, dword ptr [esp + 0x255C]   ; the reassembly object",
+      "0x4143EE  mov dword ptr [edx + 0x2008], ebp   ; set the write cursor to the received byte count"
+    ],
+    "significance": "the receive path sets +0x2008 to the datagram's byte length directly, exactly the field the append and reserve helpers maintain - so the object reached through [esp+0x255C] is the same append-buffer type, and the framing code at 0x4143C5-0x414459 is feeding it",
+    "connection_made_this_pass": "an earlier pass recorded `mov [edx + 0x2008], ebp` in the receive path without identifying the field; the helper pair at 0x4127EC/0x412820 gives that field its meaning"
+  },
+  "what_a_reimplementation_gets": [
+    "the reassembly buffer's layout: data at the object base, overflow flag at +0x2001, capacity at +0x2004, cursor at +0x2008",
+    "the reserve semantics, including the rewind-on-overflow behaviour",
+    "the append semantics, including the silent drop",
+    "a named object that the UDP receive path fills directly"
+  ],
+  "open": [
+    "the protocol message type - nothing in these helpers interprets bytes, they only move them",
+    "the object that owns this buffer and whether it holds one message or a stream",
+    "the capacity value: whether +0x2004 is set from the 1024-byte recvfrom buffer or allocated separately",
+    "the packet body format after the 4-byte header, still undecoded"
+  ],
+  "not_done": "Buffer object layout and helper semantics only. The message protocol above the buffer was not decoded."
+}
