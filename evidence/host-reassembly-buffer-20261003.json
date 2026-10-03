@@ -91,8 +91,9 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "the divisor in 0x416C84's magic-division sequence (magic 0x9FCB9135, sar 0xE)",
-    "what the other reaction functions do - 0x416C84 is now identified as a '%s left the game' notifier"
+    "the remaining 774 code-pushed string literals, unreviewed - the sweep surfaced a script engine, a command-registry dump and level-file diagnostics",
+    "the divisor in 0x416C84's magic-division sequence",
+    "whether any string literal labels a specific server message type"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
   "CORRECTION_overflow_policy": {
@@ -2856,9 +2857,11 @@
       "format_string": {
         "address": "0x482234",
         "bytes": "25 73 20 ef ee ea e8 ed f3 eb 20 e8 e3 f0 f3 2e",
-        "decoded_cp1251": "'%s покинул игру.'",
+        "decoded_cp1251": "%s покинул игру.",
         "translation": "'%s LEFT THE GAME.' - a player-disconnect notification",
-        "significance": "the decisive identification: reaction B formats a leave-message with a player name substituted via %s"
+        "significance": "the decisive identification: reaction B formats a leave-message with a player name substituted via %s",
+        "raw_bytes_hex": "25 73 20 ef ee ea e8 ed f3 eb 20 e8 e3 f0 f3 2e",
+        "case_note": "store and grep the literal in LOWERCASE exactly as dumped. An earlier transcription used uppercase Cyrillic, which would make a future grep miss."
       },
       "other_calls": {
         "0x4133E0": "called twice - once with push 5, once with the computed quotient. An emitter/append helper, NOT a stream reader",
@@ -2868,13 +2871,102 @@
         "0x436310": "further internal call",
         "0x417B08": "further internal call"
       },
-      "reading": "reaction B is a PLAYER-DISCONNECT NOTIFIER: gated on a state field ([arg + 0x100] == 3), it builds two pieces via 0x4133E0, performs a constant division to derive a value, then formats the Cyrillic string '%s покинул игру.' with a player's name. It reads nothing from the network buffer, so it is message HANDLING, not message PARSING.",
+      "reading": "0x416C84 is the NOTIFICATION stage of a player-disconnect reaction: it is gated on [arg + 0x100] == 3, builds two pieces via 0x4133E0, and formats '%s покинул игру.' with a player name. It reads nothing itself - the parse happens in its caller at 0x416834.",
       "resolves_the_standing_question": "the open item 'decode 0x416C84, reaction B's delegated work' is answered: it is not a parser at all. The division constant is UNRESOLVED - the magic 0x9FCB9135 with sar 0xE did not match any divisor I could verify, so it is recorded as unresolved rather than guessed.",
       "not_proven": [
         "the divisor of the magic-division sequence",
         "what object the [arg + 0x100] == 3 gate means",
         "the exact player-name source substituted into %s",
         "whether this path is reachable in normal single-player sessions"
+      ],
+      "SCOPE_CORRECTION_parsing_lives_upstream": {
+        "status": "PROVEN_STATIC - an earlier claim on this node was too strong and is narrowed here",
+        "was": "'reaction B is NOT a parser' - stated too broadly",
+        "now": "0x416C84 ITSELF consumes no stream, but the REACTION that reaches it DOES parse.",
+        "callers_of_0x416C84": [
+          "0x415EC3",
+          "0x416834",
+          "0x418479",
+          "0x41B897"
+        ],
+        "decisive_caller": {
+          "site": "0x416834",
+          "reader_calls_in_that_function": [
+            "0x412EF8",
+            "0x412E6C",
+            "0x412E90",
+            "0x412E90",
+            "0x412F40",
+            "0x412EF8"
+          ],
+          "reading": "this caller reads six stream fields (two u32, one u8, two signed i16, one sequence) BEFORE calling 0x416C84, so the parse work sits upstream in the reaction, and 0x416C84 is the notification stage."
+        },
+        "other_callers": "0x415EC3, 0x418479 and 0x41B897 contain no primitive reader calls",
+        "correct_statement": "the read, if any, is upstream - 0x416C84 is a post-parse notification stage"
+      },
+      "magic_division_divisor": {
+        "status": "UNRESOLVED - and the simple guess is NOT supported",
+        "sequence": "mov eax, 0x9FCB9135 / imul ebx / add edx, ebx / sar edx, 0xE / sar ebx, 0x1F / sub edx, ebx / neg edx",
+        "analysis": "one-operand `imul ebx` gives EDX:EAX = EAX*EBX, so EDX = high32(M*x). Then (high32(M*x) + x) >> 14 approximates x*(M + 2^32)/2^46. Solving for the divisor gives 2^46 / (0x9FCB9135 + 2^32) = 2^46 / 0x13FCB9135 ~= 10088.8, which is NOT an integer - so this is not a clean power-of-two divisor.",
+        "rejected_guess": "'signed division by 10' was suggested but is arithmetically unsupported: for /10 the magic would have to satisfy (M + 2^32)/2^46 = 1/10, i.e. M ~= 1637*2^32, far outside 32 bits",
+        "also_note": "the dividend is not the raw argument - ebx is first decremented by [edi + 0x2130], so even a correct sequence simulator must model that subtraction",
+        "not_proven": [
+          "the divisor",
+          "the semantic meaning of the quotient"
+        ]
+      },
+      "second_message_in_the_same_function": {
+        "status": "PROVEN_STATIC - found by a string sweep, and it lands on the gate target",
+        "string_address": "0x482248",
+        "raw_bytes_hex": "6d 5f 70 43 6c 20 3d 20 4e 55 4c 4c 20 ea eb e8 e5 ed f2 20 e4 f0 ee ef ed f3 eb e8",
+        "decoded_cp1251": "m_pCl = NULL клиент дропнули...",
+        "translation": "'m_pCl = NULL - the client dropped us...'",
+        "pushed_at": "0x416E2D",
+        "significance": "0x416E2D is precisely the branch target of the `cmp eax, 3 / je 0x416E3B` gate and of the `test eax, eax / je 0x416E2D` check at 0x416D0F. So 0x416C84 emits TWO distinct messages: the normal '%s покинул игру.' when the state is 3, and the alarming 'm_pCl = NULL клиент дропнули...' when the client object at +0x91AC is null.",
+        "reading": "the field at [this + 0x91AC] holds the client pointer (m_pCl by name). A null there is a protocol anomaly - the server announced a player leaving but no client connection exists - so the code logs a distinct diagnostic."
+      }
+    },
+    "string_literal_sweep": {
+      "status": "PROVEN_STATIC",
+      "method": "enumerate every `push <imm32>` in .text whose immediate falls in .data/.data1/.rdata, decode the NUL-terminated bytes as cp1251, and keep literals that are >=85% printable. Filtering by push-site is essential: a raw scan of the data sections returned 271 'Cyrillic' hits that were almost all binary noise.",
+      "code_pushed_string_literals": 781,
+      "genuine_cyrillic_literals_pushed_by_code": [
+        {
+          "va": "0x482234",
+          "pushed_at": "0x416D1B",
+          "text": "%s покинул игру.",
+          "meaning": "player-left notification"
+        },
+        {
+          "va": "0x482248",
+          "pushed_at": "0x416E2D",
+          "text": "m_pCl = NULL клиент дропнули...",
+          "meaning": "null-client diagnostic, same function"
+        },
+        {
+          "va": "0x4837C4",
+          "pushed_at": "0x41E2FD",
+          "text": "Не могу загрузить спрайт: '%s'",
+          "meaning": "cannot load sprite '%s'"
+        },
+        {
+          "va": "0x484BC0",
+          "pushed_at": "0x42683A",
+          "text": "%s.lvl: Не найдена секция %s. Версия файла. Слишком старый %s.lvl?",
+          "meaning": "level file section missing / version too old"
+        }
+      ],
+      "notable_ascii_literals": {
+        "0x47F4A0": "CScript::ErrorAt : %s : %s : in line %d, filed script %s - the host embeds a SCRIPT ENGINE",
+        "0x47FBC0": "Error: cheats disabled",
+        "0x47FC04": "Error: Command is deferred",
+        "0x47FC30-0x47FC54": "'Name:' / 'Type' / 'Flags:' / 'Total: %d' with format '%-43s %-8s %-6s' - a COMMAND REGISTRY DUMP",
+        "0x47FD60+": "DIK_* direct-input key names, pushed in sequence - an input-name table"
+      },
+      "significance": "the sweep labels subsystems cheaply: a scripting engine with 'cheats disabled', a command registry with a dump format, and level-file versioning errors. None of this came from control-flow analysis.",
+      "not_proven": [
+        "whether any literal maps 1:1 to a server message type - the two 0x4822xx literals are reaction strings, not protocol tags",
+        "the remaining 774 literals, unreviewed"
       ]
     }
   }
