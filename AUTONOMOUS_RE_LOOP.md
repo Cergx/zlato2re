@@ -20,9 +20,13 @@ Read the authoritative docs; do not trust this summary over them.
 - Runtime harness state: project-local disposable tree (`runtime/disposable`, prepared and hash-verified), owned-process discovery/validation in `automation/goldenctl.py` and `automation/lifecycle.py`, Procmon-backed monitored run in `automation/monitored_run.py`, and an unvalidated screenshot path in `automation/render_capture.py`. The new DxWnd Alt-F12 render-capture pipeline has produced no frame yet validated as authentic runtime output. Earlier native runtime frames do exist and are recorded elsewhere — for example `runtime/current-goldenland-34464.png`, used by the validated `Client.dll` hit in `evidence/native-client-2e1fc-validated-20260923.json`; the gap is this specific pipeline, not the project's runtime evidence as a whole. Screenshots from earlier partial/focus-unconfirmed runs also exist, but their provenance is insufficient to confirm any capture pipeline, this one included.
 - Ghidra 12.1.2 is installed headless (`C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\support\analyzeHeadless.bat`, Java 21 in PATH). Procmon lives in `.vendor/sysinternals-procmon/`.
 
-## 3. Permissions while the user is away
+## 3. Operating modes
 
-The user is away and authorizes autonomous runtime work. Both static and dynamic reverse engineering are permitted, including:
+The **current mode lives in `AUTONOMOUS_RE_STATE.md`** and governs what may be done. It is mutable and changes when the user's availability changes; read it before acting. Two modes exist.
+
+### `USER_AWAY_RUNTIME_ALLOWED`
+
+The user is away. Both static and dynamic reverse engineering are permitted, including:
 
 - launching GoldenLand, DXWnd, Procmon, Ghidra, debuggers and probes;
 - attaching debuggers, arming breakpoints, reading and temporarily writing process memory;
@@ -31,7 +35,25 @@ The user is away and authorizes autonomous runtime work. Both static and dynamic
 - terminating only processes whose ownership by the current experiment is reliably established;
 - running project-local or elevated helpers when elevation completes without interactive input.
 
-Normal transient Windows/tool side effects attributable to the experiment process tree (TEMP, AppData caches, HKCU, debugger state) are allowed when they are part of a named experiment. The user is not using the foreground during this window, so foreground ownership is not a blocker.
+Normal transient Windows/tool side effects attributable to the experiment process tree (TEMP, AppData caches, HKCU, debugger state) are allowed when they are part of a named experiment. Foreground ownership is not a blocker in this mode.
+
+### `USER_ACTIVE_BACKGROUND_ONLY`
+
+The user is at the computer. The desktop belongs to them. Permitted:
+
+- static analysis, Ghidra/headless work, parsing, tests, code and docs work;
+- evidence analysis, normalization and reconciliation;
+- any experiment that neither launches the game nor touches the user's foreground or input.
+
+Forbidden in this mode:
+
+- launching GoldenLand or DXWnd;
+- calling `SetForegroundWindow` / `AttachThreadInput` / `focus()` for the game;
+- sending keyboard or mouse input to the game or the desktop;
+- any experiment that can steal foreground, cover windows, move the cursor, or otherwise alter what the user sees;
+- terminating unrelated interactive processes.
+
+Switch to background work rather than waiting. If a runtime experiment is the only way forward, record it as pending and pick a background-safe task with real information gain.
 
 ## 4. Safety boundaries
 

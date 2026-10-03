@@ -1,15 +1,17 @@
 ## Loop control
 
-Iteration: 5
-Last completed: keyboard input proven to act on the game — VK_UP pans the camera upward and clamps at the map edge. Evidence: `evidence/native-keyboard-camera-20261003.json`.
-Current NEXT: determine how the player character walks, now that camera panning (mouse and keyboard) is fully separated from movement.
-Why this is highest-value: walking is the core interaction every later scene fixture needs; arrow keys and floor clicks both proved to be camera-only.
+Mode: `USER_ACTIVE_BACKGROUND_ONLY` — the user has returned and is using the computer. No GoldenLand/DXWnd launch, no foreground acquisition, no input, no cursor or window changes. See AUTONOMOUS_RE_LOOP.md §3.
+
+Iteration: 6
+Last completed: mode system established; iteration-5 evidence narrowed (only VK_UP proven; other keys preliminary); mode/doc correction committed separately.
+Current NEXT: targeted static recovery of the input/movement contract in Client.dll around 0x120C99D8 using Ghidra headless and existing evidence.
+Why this is highest-value: it is the highest-information work that is legal in the current mode, and it converts a runtime lead into candidate RVAs that later runtime work can breakpoint on.
 
 # Autonomous RE state
 
 Mutable working state. Rewritten freely as research advances. Companion to `AUTONOMOUS_RE_LOOP.md` (stable charter — do not put plan detail there).
 
-Last updated: 2026-10-03, at the start of the user-away autonomous window.
+Last updated: 2026-10-03, on the user's return.
 
 ## Current objective
 
