@@ -139,7 +139,7 @@
       "reading": "the single set_contents call site is inside a loop over indexed table entries, writing a computed-length blob into the object - consistent with emitting a structured record, not with overwriting a received packet",
       "note": "the caller has NOT been fully decoded; this reading is STRONG_INFERENCE from the surrounding arithmetic"
     },
-    "what_remains_true_about_the_receive_path": "that 0x4143E7/0x4143EE writes a received byte count into +0x2008 of an object reached via [esp + 0x255C]. That store is real. What is no longer claimed is that the object is the serializer described here, or that the two are the same type. The object at [esp+0x255C] remains uncharacterised.",
+    "what_remains_true_about_the_receive_path": "WITHDRAWN as of a later pass. An earlier note here said the object at [esp + 0x255C] was 'uncharacterised' and that no link to this serializer was proven. Both are now resolved: 0x4143CE loads that object, 0x4143DF copies the packet into its base and 0x4143EE assigns +0x2008, which is set_contents inlined - so it IS this buffer type, filled from the socket and read back through the +0x200C family. See read_side_family.correction_receive_object.",
     "byte_order_finding": {
       "status": "PROVEN_STATIC",
       "CORRECTION": "An earlier revision of this file called the emitters BIG-ENDIAN. That was wrong. Both emit their LOW byte at offset 0 FIRST and shift afterwards, which is little-endian.",
@@ -239,9 +239,18 @@
       "resolves": "the earlier statement that the object at [esp + 0x255C] was 'uncharacterised' is WITHDRAWN - it is this buffer, filled from the socket",
       "read_cursor_after_receive": {
         "status": "PROVEN_STATIC",
-        "observation": "writes to +0x200C occur at exactly 5 sites - 0x412E5D, 0x412E81, 0x412EB3, 0x412EE7, 0x412F2D - all inside the read helper family itself",
-        "consequence": "the receive path never resets +0x200C, so a reader that has advanced it would be reading from a stale position after a new packet overwrites the buffer. Either the caller resets it before reading, or each receive is paired with a fresh read cursor set elsewhere that this pass did not locate.",
-        "open": "where +0x200C is initialised between messages"
+        "observation": "SUPERSEDED - an earlier revision claimed writes to +0x200C occur at exactly 5 sites. An exhaustive whole-file scan finds 15 occurrences of the displacement bytes: 11 object-relative and 4 stack-local. The object-relative set includes 0x413A13 (`c7 81 0c 20 00 00 00 00 00 00` = mov dword ptr [ecx + 0x200C], 0), an explicit reset, and 0x412E5F/0x412E83/0x412EB5/0x412EE9/0x412F2F are the read helpers' own cursor advances. The old 5-site list was a false negative produced by matching a single ModRM form.",
+        "consequence": "RESOLVED - the read cursor IS reset, at 0x413A13 inside the rewind-and-read helper at 0x413A04, and a full initialiser at 0x413462 zeroes both cursors and sets capacity to 0x2000. Consumers re-seek on demand; the receive path does not need to reset it. The 'stale cursor bug' hypothesis is WITHDRAWN.",
+        "open": "where +0x200C is initialised between messages",
+        "stack_local_sites": {
+          "sites": [
+            "0x40FBC3",
+            "0x40FE0D",
+            "0x413477",
+            "0x415D5D"
+          ],
+          "note": "ModRM base is esp, so these write a stack-allocated instance of the same layout; 0x413474/0x41347B/0x413482/0x413489 initialise it (read cursor 0, write cursor 0, capacity 0x2000, flag 0)"
+        }
       },
       "write_cursor_sites": {
         "sites": [
@@ -252,7 +261,8 @@
           "0x414681"
         ],
         "reading": "five writers total: two in the helpers, one inlined in the receive path, and two elsewhere not decoded this pass"
-      }
+      },
+      "what_remains_true_about_the_receive_path": "the object at [esp + 0x255C] IS this buffer type: 0x4143CE loads it, 0x4143DF copies the packet into its base, and 0x4143EE assigns +0x2008. The earlier 'uncharacterised' wording is withdrawn, and the implication that it is a different object from the serializer is also withdrawn."
     },
     "emit_string": {
       "status": "PROVEN_STATIC",
