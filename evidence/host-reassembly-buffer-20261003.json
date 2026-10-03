@@ -1082,15 +1082,15 @@
         "literal": "0x481788 'Client : ParseServerMessage : Bad server message'",
         "reached_from": "the ADVANCE path of reaction A (0x41011A-0x410158), NOT from the type-dispatch table",
         "sequence": [
-          "0x410125  mov eax, 0x481788",
+          "0x410125  mov eax, 0x481788              ; the literal 'Client : ParseServerMessage : Bad server message'",
           "0x41012A  test eax, eax / je 0x4103AF",
           "0x410132  mov edi, 0x481788",
           "0x41013B-0x410147  byte-copy loop into [esp + 8]",
-          "0x41014D  push 0x4450B8",
-          "0x410152  push eax",
-          "0x410153  call 0x43741C"
+          "0x41014D  push 0x4450B8                   ; the SHARED LOG SINK, by address",
+          "0x410152  push eax                        ; the message literal",
+          "0x410153  call 0x43741C                    ; log(sink, message)"
         ],
-        "reading": "when a new record becomes available (the cursor exceeds the count) the parser emits a 'Bad server message' diagnostic through 0x43741C, whose first argument is the string at 0x4450B8 (empty at rest) and second the literal",
+        "reading": "when a new record becomes available (the cursor exceeds the count) the parser logs 'Bad server message' through 0x43741C, passing the shared sink 0x4450B8 and the literal. So the log call takes (sink, message) - and the sink is the same object at 40+ other call sites, which makes 0x43741C the module's single logging entry point.",
         "note": "this is a DIAGNOSTIC path, not a type handler - it carries no message-type semantics"
       },
       "CORRECTION_of_a_review_claim": "an external review proposed that the table entry 0x41010C is the 'bad message' diagnostic and that 0x41036A is the illegible/out-of-range one. Decoding refutes this: 0x41010C is the LOOP HEAD - `mov eax, [ebx + 0x2128] / cmp eax, [ebx + 0x2124] / jle 0x41015D / ... / call 0x412E6C / cmp edx, 0x1F` - i.e. the same code that precedes the dispatch, which is why types 1 and 6 loop rather than act. The 'Bad server message' literal is reached only from the advance path. The claim that 0x41036A is the out-of-range diagnostic is CONSISTENT with the `ja 0x41036A` at 0x410179, but the literal it uses was not isolated (0x4817CC is referenced from this function's vicinity and is the likely 'Illegible server message' text, not confirmed by an instruction trace in this pass).",
@@ -1110,7 +1110,11 @@
       },
       "0x4450B8": {
         "status": "PROVEN_STATIC",
-        "detail": "pushed as the first argument to 0x43741C on the diagnostic path; empty at rest, so it is a runtime-populated buffer rather than a format string"
+        "CORRECTION": "Two earlier passes recorded this as 'an empty string' / 'a runtime-populated buffer'. Both are wrong. The bytes at file 0x450B8 (.data, VA 0x4450B8) are 00 00 00 00 1c 30 40 00 00 00 00 00 70 50 44 00 - a NULL first dword followed by what look like POINTERS (0x0040301C and 0x00445070), not character data. It is a DATA OBJECT, and it is passed by address.",
+        "what_it_is": "an ADDRESS argument to the logging call 0x43741C, not a format string",
+        "why_it_matters": "the address is pushed at 40+ distinct sites across the module (0x402F8E, 0x403B33, 0x41014D, 0x41B0.., 0x41F052 and many more), so 0x4450B8 is a SHARED SINK used by every log/assert call in the game - the counterpart to the per-call message literal. Any 'empty string' reading of it will mislead the next iteration.",
+        "raw_bytes": "00 00 00 00 1c 30 40 00 00 00 00 00 70 50 44 00",
+        "not_proven": "what the pointed-to structure holds; the two embedded values look like code/data pointers but were not dereferenced"
       }
     }
   }
