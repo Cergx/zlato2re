@@ -91,7 +91,7 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "the semantics of player-left fields 1-4 and 6 (widths and order are proven)",
+    "the semantics of player-left fields 1, 2 and 6; fields 3/4 are an inferred coordinate pair",
     "the .cs field semantics - the offset branch is CLOSED; needs the Server.dll parser",
     "hero record regions B, C, D identity"
   ],
@@ -3143,7 +3143,29 @@
       "then": "0x416834 calls the notifier 0x416C84, which formats '%s покинул игру.'",
       "strongest_inference": "field 5, the only string-typed field, is almost certainly the PLAYER NAME substituted into the '%s'. The read immediately after it is the same u32 that 0x416C84 tests against 3 at [arg + 0x100], suggesting a state or flags field rather than a second name.",
       "confidence_note": "the ORDER and WIDTHS are PROVEN by decoding the window; the SEMANTICS of fields 1-4 and 6 are UNKNOWN. Field 5's role as the name is an inference from its position and type, not a proven binding.",
-      "resolves": "an earlier revision recorded this as 'the six reads (u32, u8, i16, i16, SEQ, u32) with the start not located'. The order is now established from a decoded window, and the enclosing-function boundary is still not required."
+      "resolves": "an earlier revision recorded this as 'the six reads (u32, u8, i16, i16, SEQ, u32) with the start not located'. The order is now established from a decoded window, and the enclosing-function boundary is still not required.",
+      "field_destinations": {
+        "status": "PROVEN_STATIC - widths, order AND destinations; semantics still open",
+        "destinations": {
+          "f1_u32_0x416730": "-> edx, then consumed by the magic-division sequence (0x9FCB9135 / sar 0xE)",
+          "f2_u8_0x41675D": "-> register-local; not stored to a named frame slot in this window",
+          "f3_i16_0x416766": "-> dword ptr [esp + 0x8]",
+          "f4_i16_0x416771": "-> dword ptr [esp + 0xC]",
+          "f5_STRING_0x416805": "-> ecx = [0x454800] - a GLOBAL string sink, not a stack slot",
+          "f6_u32_0x41681F": "-> edx, i.e. back into the same [esp + 0x1328] stream window"
+        },
+        "notifier_call": "0x416830-0x416834: mov eax, ebx / mov ecx, eax / call 0x416C84 - the notifier takes ONE argument taken from ebx, not from the stack slots above. The function then returns immediately (add esp, 0x1314 / pops / ret 4).",
+        "implications": [
+          "the string field goes to the global at 0x454800 - which is the SAME global identified earlier as the object-manager singleton with 249 static loads. So the player name is deposited into that service before the notification formats it.",
+          "fields 3 and 4 are stored adjacently at [esp+8] and [esp+0xC], consistent with a coordinate or position PAIR (both signed i16).",
+          "fields 1 and 6 bracket the string: both are u32 and both read the stream at [esp + 0x1328], suggesting a record-id before and an item/class-id after a name."
+        ],
+        "still_unknown": [
+          "the meaning of fields 1, 2 and 6",
+          "whether fields 3/4 are coordinates (inferred from adjacency and type, NOT proven)",
+          "how the name reaches the notifier's '%s' given the single-argument call"
+        ]
+      }
     }
   },
   "bss_tail_census": {
