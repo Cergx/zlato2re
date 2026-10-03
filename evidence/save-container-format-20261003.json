@@ -186,6 +186,7 @@
     "naming_convention_read": "L<nn>_<place>_<quest>_<step> for quest/level entries and <Name>_povtor for repeatable NPC spawns ('povtor' = 'повтор' = repeat)"
   },
   "open": [
+    "header byte 0x13 - a discrete 1-byte field with 4 observed values and no confirmed correlate",
     "the per-chunk body layout after each tag",
     "the meaning of the varying byte at 0x13 and the constant 17 at 0x14",
     "what BT_TRIBE and BT_HSTRY hold beyond their names",
@@ -199,5 +200,42 @@
   "not_done": "Container and chunk vocabulary only. Chunk bodies were not decoded, and no save file was modified.",
   "trailing_bytes_note": "NOT a footer. These bytes are the remainder of the per-level record stream - see evidence/save-record-stream-20261003.json. The trailer is up to 58% of a file (289,213 of 495,544 bytes in slot1) and holds 114 compressed BT_PNAME level rosters in slot1 alone. NOTE: the BT_PNAME payloads were briefly described as a player roster; that reading was tested and withdrawn - see evidence/save-record-stream-20261003.json. They are a per-level name table for scenario objects/script bindings; multiplayer is UNVERIFIED.",
   "superseded_by": "evidence/save-record-stream-20261003.json for the file-level grammar; this record's container and chunk-vocabulary findings stand",
-  "tag_absence_resolved": "Server.dll contains ALL EIGHT BT_* tags; Client.dll has only BT_SCRN and BT_INFO. The five missing chunks are written by Server.dll. See evidence/server-module-save-writer-20261003.json."
+  "tag_absence_resolved": "Server.dll contains ALL EIGHT BT_* tags; Client.dll has only BT_SCRN and BT_INFO. The five missing chunks are written by Server.dll. See evidence/server-module-save-writer-20261003.json.",
+  "HEADER_LAYOUT_PRECISE": {
+    "status": "PROVEN_STATIC - byte-exact header field boundaries",
+    "magic": {
+      "offset": "0x00..0x12",
+      "length": 19,
+      "bytes": "b'Goldenland II save ' (with a TRAILING SPACE)",
+      "note": "the trailing space is why the string is 19 bytes, not 18 - a naive 18-byte magic read would put the following field one byte early"
+    },
+    "byte_0x13": {
+      "offset": "0x13",
+      "width": "**1 byte, standalone**",
+      "observed_values": {
+        "0x00": "slots 1-6 (6 saves)",
+        "0x5C": "slots 8, 9",
+        "0x6A": "slot 0",
+        "0x6D": "slot 7"
+      },
+      "CORRECTION": "earlier evidence described this as a 'varying byte at 0x13' without fixing its extent. It is the **first byte AFTER the 19-byte magic**, a discrete field in its own right - not part of the magic and not part of the u32 that follows.",
+      "correlations_checked_and_REJECTED": [
+        "the 64-byte label at 0x28 (slot 0 and slot 8 have 'Quick sa...', but slot 7 = 0x6D and slot 9 = 0x5C have empty labels, so label presence does not explain the value)",
+        "file size, and the SYSTEMTIME year (both slots with 0x5C share a year, but 0x6A and 0x6D do not)"
+      ],
+      "meaning": "UNKNOWN - four distinct values over ten saves with no confirmed correlate"
+    },
+    "u32_0x14": {
+      "offset": "0x14",
+      "value": 17,
+      "constant": true,
+      "note": "byte-exact constant 0x11 in all ten saves; already recorded, now with confirmed width"
+    },
+    "systemtime": {
+      "offset": "0x18",
+      "fields": "SYSTEMTIME; year observed as 0x07E9 (2025) and 0x07EA (2026)",
+      "correlation": "slots 1-6 share year 2025; slots 0, 7, 8, 9 are 2026 - the ten saves span two sessions"
+    },
+    "layout": "0x00 magic[19] | 0x13 u8 varying | 0x14 u32 = 17 | 0x18 SYSTEMTIME[16] | 0x28 label[64] | 0x68 payload"
+  }
 }
