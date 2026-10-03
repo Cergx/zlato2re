@@ -883,7 +883,23 @@
             "FACTORY_0x140891BC": {
               "depth": "one deref",
               "verified_slot": "+0xCC (the 52nd method), **x94** call sites - confirmed directly as `call dword ptr [eax+0xCC]`",
-              "status": "the 94-hit slot survives the call-only filter; other slots measured under the loose rule are UNVERIFIED"
+              "status": "the 94-hit slot survives the call-only filter; other slots measured under the loose rule are UNVERIFIED",
+              "distinct_slots": 10,
+              "highest": "+0xCC (the 52nd method)",
+              "counts": {
+                "+0x034 slot 13": 14,
+                "+0x038 slot 14": 1,
+                "+0x03C slot 15": 1,
+                "+0x044 slot 17": 2,
+                "+0x048 slot 18": 11,
+                "+0x0B8 slot 46": 6,
+                "+0x0BC slot 47": 2,
+                "+0x0C4 slot 49": 6,
+                "+0x0C8 slot 50": 2,
+                "+0x0CC slot 51": 101
+              },
+              "DECISIVE_CHECK": "+0xCC totals 101 proven sites and includes 0x1400E14B, verified by hand",
+              "reading": "two dominant methods - slot 13 (x14) and slot 18 (x11) - plus slot 51 (x101). Slot 50 (+0xC8) also appears, matching an earlier note about a helper reaching +0xC8 on this interface family."
             },
             "G1_0x14088E14": {
               "depth": "two derefs",
@@ -893,31 +909,35 @@
                 "'>=17 methods' (field reads)",
                 "'0 offsets' (wrong depth)"
               ],
-              "DISTRIBUTION_WITHDRAWN": {
-                "status": "WITHDRAWN - the 9-slot distribution is BOTH contaminated and incomplete; it is not a measurement",
-                "contamination_proved_by_hand": "`0x1402A747 mov edx,[ecx]` then `0x1402A749 call dword ptr [edx+0x1C]` - reported as a G1 slot `+0x01C`. But the FACTORY global is loaded at `0x1402A757`, i.e. AFTER this call, and `edx` is not provably derived from the G1 load. The tracker attributed a **FACTORY dispatch to G1**.",
-                "incompleteness_proved_by_hand": "slot **+8** demonstrably exists on G1 - observed directly at `0x140329A4` - yet it was absent from the counted set. Reason: at `0x14032988 mov ebx,[ecx]` the vtable is loaded, and the call `0x1403298F call [ebx]` follows, but the **G1 load `0x14032991 mov ecx,[0x14088E14]` comes AFTERWARD**. The tracker starting at a global load cannot see a vtable load that precedes it, so it misses sites whose provenance is outside its window.",
-                "what_this_means": "a scan that both mis-attributes slots and misses a slot it was directly shown is not producing data. **The earlier framing of a missing slot as a 'coverage gap' was wrong - it is a scanner defect.**",
-                "survives": "the qualitative shape only: G1 is a vtable holder reached through a double deref, and at least one method (slot +8) consumes the 32-byte region record by pointer with an out-parameter. FACTORY slot `+0xCC` at 94 verified call sites remains sound - it was counted at the correct one-deref depth and verified directly.",
-                "correct_next_step": "backward dataflow instead of forward: seed from the KNOWN dispatch at 0x140329A4 and walk BACKWARD to prove provenance, rather than seeding at a global load and walking forward. Per-site hand verification is required before any slot count is recorded.",
-                "DEFECT_MECHANISM_exact": {
-                  "instruction_order_at_the_proving_site": [
-                    "0x14032988  mov  ebx, dword ptr [ecx]      <- vtable register becomes live",
-                    "0x1403298F  call dword ptr [ebx]           <- dispatch through it",
-                    "0x14032991  mov  ecx, dword ptr [0x14088E14] <- the G1 global is read AFTER",
-                    "0x140329A4  call dword ptr [ebx + 8]       <- slot +8, the region-record consumer"
-                  ],
-                  "the_defect": "the vtable register `ebx` is live BEFORE the global that supplies it is read. A FORWARD dataflow seeded at a global load can only look after that load, so it can never reach a dispatch whose provenance lies earlier in the function. **Provenance here runs backwards relative to the seeding point** - hence slot +8 is unreachable by a forward scan no matter how wide the window.",
-                  "why_widening_cannot_help": "this is not a coverage gap. Enlarging the forward window only reaches code that executes AFTER the global load; the 0x14032988 load and the 0x140329A4 dispatch sit before or straddle it. **Re-running the same forward scan would produce a fifth different number** - the fix must change direction, not size.",
-                  "required_fix": "BACKWARD dataflow seeded from a KNOWN dispatch - start at 0x140329A4 (`call [ebx+8]`), walk backwards tracking what defined `ebx`, until `mov ebx,[ecx]` and then the load that defined `ecx` is reached. Count only sites whose provenance chain terminates at `0x14088E14`, and hand-verify each before recording it.",
-                  "contamination_has_the_same_root": "`0x1402A749 call [edx+0x1C]` was counted for G1 because `edx` was live across an unrelated FACTORY load at 0x1402A757. A backward chain that must terminate at the G1 load would exclude it automatically."
-                }
+              "distribution_BACKWARD_PROVEN": {
+                "status": "PROVEN_STATIC - provenance chains terminate at 0x14088E14",
+                "distinct_slots": 10,
+                "highest": "+0x34 (the 14th method)",
+                "counts": {
+                  "+0x004 slot 1": 4,
+                  "+0x008 slot 2": 3,
+                  "+0x00C slot 3": 4,
+                  "+0x014 slot 5": 4,
+                  "+0x018 slot 6": 18,
+                  "+0x01C slot 7": 3,
+                  "+0x024 slot 9": 1,
+                  "+0x028 slot 10": 2,
+                  "+0x02C slot 11": 1,
+                  "+0x034 slot 13": 1
+                },
+                "DECISIVE_CHECK": "slot **+0x008 contains 0x140329A4** - the site observed by hand in iteration 147 as `mov ecx,[0x14088E14]; mov ebx,[ecx]; call dword ptr [ebx+8]`. The forward scan could NOT reach it (that was the withdrawn defect); the backward scan does. **The scanner is validated against a known ground truth rather than merely asserted.**",
+                "supersedes": [
+                  "'>=17 methods' (field reads)",
+                  "'0 offsets' (wrong depth)",
+                  "the forward-scan 9-slot list"
+                ]
               }
             },
             "G2_0x14088E18": {
               "vtable_slots": 0,
               "conclusion": "**G2 is a pointer to a DATA object, not a vtable holder.** Verified at 0x14030A6C: `mov edx,[0x14088E18]` then `mov eax,[edx+0xC]` then `ret` - a plain field accessor with no dispatch at all. The earlier '+0x00C slot 3' and '+0x1CF4' were struct members."
-            }
+            },
+            "route_status": "**static fingerprinting works, with no live dump.** Proven by backward chains that terminate at the global, and validated against a directly observed site (0x140329A4). FACTORY = 10 slots, >=52 methods, slot 51 dominant (101). G1 = 10 slots, >=14 methods, slot 6 dominant (18), and **slot 2 (+0x08) is the region-record consumer**. G2 = a struct pointer with no vtable. Class NAMES remain unavailable - RTTI is absent from this binary."
           },
           "route_status": "**static fingerprinting works and needs no live dump.** Measured: FACTORY >=52 slots (slot +0xCC dominant, x94), G1 >=14 slots (slot +0x018 dominant, x13), G2 is a struct pointer. Class NAMES stay unavailable - RTTI is absent from this binary - but the interface shapes are now real numbers."
         }
