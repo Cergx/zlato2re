@@ -91,8 +91,9 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "the CScript value grammar and nesting rules, surveyable across the 3,133 plaintext entries now extracted",
-    "the 792 binary .scr and 555 .cs files - a shared binary VM format, both likely the same container",
+    "the CScript value grammar - comments, strings, quoting, and the nested block rules, now across 3,927 plaintext entries",
+    "the 555 .cs binary files - compiled bytecode with a string table (opcode + u32 operands already visible)",
+    "the underscore-delimited weapon-stat token grammar in the person weapon block",
     "the ordered player-left wire layout at 0x416834"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
@@ -3507,5 +3508,104 @@
         "what 'step', 'tb_fun', 'rt_fun', 'er' denote"
       ]
     }
+  },
+  "person_schema": {
+    "status": "PROVEN_STATIC - derived from all 782 scripts\\persons entries, which are plaintext",
+    "CORRECTION_my_text_classifier_was_wrong": {
+      "error": "the previous iteration reported only 34 of 826 .scr entries as text and the other 792 as binary. The classifier counted only printable ASCII and tab/CR/LF as text, so it scored the CP1251 CYRILLIC bytes in comments as binary. With a CP1251-aware test ALL 826 .scr entries are text.",
+      "revised_census": {
+        "TEXT": {
+          "ssh": 2502,
+          "scr": 826,
+          "prs": 277,
+          "inv": 238,
+          "inf": 54,
+          "dsc": 26,
+          "ini": 2,
+          "h": 1,
+          "pssh": 1
+        },
+        "BINARY": {
+          "cs": 555,
+          "bin": 3
+        },
+        "total_text": 3927
+      },
+      "lesson": "a classifier must know the encoding of the corpus it judges; scoring Cyrillic comments as binary inverted the result for 95% of the .scr files"
+    },
+    "file_header": "every person script opens with a banner 'AGE Engine by Sero, L.E.A., Belaz / Copyright (C) 2002 Burut CT' and the comment 'Person initial script'. Comments are Russian CP1251 - this is the AGE Engine.",
+    "universal_keys_all_782": {
+      "res_name": "quoted resource id, e.g. \"L0.A11_Cock1\", \"L0.A1_Bear1\"",
+      "radius_see": "integer, e.g. 50, 60",
+      "radius_hear": "integer, e.g. 10, 40",
+      "level": "integer 1..18+",
+      "strength": "int",
+      "constitution": "int",
+      "dexterity": "int",
+      "perception": "int",
+      "intelligence": "int",
+      "wisdom": "int",
+      "luck": "int",
+      "reputation": "int",
+      "experience_value": "int",
+      "reputation_delta": "int, may be negative"
+    },
+    "CROSS_CONFIRMATION_with_the_save_format": "the SEVEN attributes strength/constitution/dexterity/perception/intelligence/wisdom/luck are EXACTLY the seven core attributes recovered independently from the .hero save record (dwords 0-6 of the 284-byte record). Two unrelated artifacts - the save writer and the content layer - agree on the same seven, which strongly establishes them as THE core attributes.",
+    "universal_blocks": {
+      "weapon": {
+        "files": 782,
+        "content": "one or more weapon-stat lines, e.g. 'NPC_HANDS_HPSteal_EPMax_MIMUN_1 1 100', plus 'level_offset' in 338 files. The token encodes damage/armour classes as an underscore-delimited enum, e.g. NPC_HANDS_AC_HPMax_CDRES_HDRES_PDRES_1"
+      },
+      "skills": {
+        "files": 782,
+        "keys": [
+          "SKILL_GODSMAG",
+          "SKILL_ELEMMAG",
+          "SKILL_LGHTMAG",
+          "SKILL_DARKMAG",
+          "SKILL_SHADMAG",
+          "SKILL_NATRMAG",
+          "SKILL_WPN_CRUSH",
+          "SKILL_WPN_STAFF",
+          "SKILL_WPN_DIST",
+          "SKILL_WPN_SPEAR",
+          "SKILL_WPN_THROW",
+          "SKILL_WPN_SWORD",
+          "SKILL_WPN_AXE",
+          "SKILL_WPN_HAND"
+        ],
+        "reading": "the skill tree is FIXED for every person: six magic schools (gods/elem/light/dark/shadow/nature) plus eight weapon skills (crush/staff/distance/spear/throw/sword/axe/hand). Only the levels vary."
+      },
+      "magic": {
+        "files": 782,
+        "content": "spell lists, e.g. elem_firestorm, gods_earth_shaking, natr_snares2, natr_acid_rain, lght_boltwall, elem_firebolt, gods_svarogfire, natr_iceandrain - each school prefixed gods_/elem_/lght_/dark_/natr_"
+      },
+      "ai": {
+        "files": 754,
+        "keys": [
+          "battle_magic_use",
+          "life_escape",
+          "life_healing"
+        ],
+        "reading": "the AI block is a 0-100 propensity triple: how often to cast in battle, how readily to flee at low life, how readily to heal"
+      },
+      "trade_panel": {
+        "files": 755,
+        "keys": [
+          "change",
+          "repair",
+          "charging",
+          "identification",
+          "take_off_curse"
+        ],
+        "reading": "which trade services an NPC offers"
+      }
+    },
+    "not_proven": [
+      "the full value grammar - comment and string syntax, quoting and escapes",
+      "whether the ai 0-100 values are on a fixed scale",
+      "how the underscore-delimited weapon stat tokens map to the damage/armour model"
+    ],
+    "why_it_matters": "782 characters, their attributes, skills, spells, AI propensities and trade services are now readable in full. Combined with the earlier save-format finding, the character model is pinned from both the persistence and the content side."
   }
 }
