@@ -1535,7 +1535,15 @@
         "fields": "14 x u8 then 1 x u32, at 0x41142F, 0x411439, 0x411446, 0x411453, 0x411460, 0x41146B, 0x411479, 0x41148A, 0x411495, 0x4114AC (u32), 0x4114B7, 0x4114C2, 0x4114D9, 0x4114F6, 0x411505",
         "reading": "the widest payload in the set by a wide margin - nine u8 fields, then a u32, then five more u8. The nine leading bytes are consistent with a fixed-size name or identifier, and the u32 with a count or coordinate, but that is interpretation, not established.",
         "status": "PROVEN_STATIC for the field widths and order; semantics UNKNOWN",
-        "decode_note": "this leaf's prologue is `57 56 53 81 ec bc 02 00 00` (push edi/esi/ebx, sub esp, 0x2BC) - NOT the `55 8B EC` form. A decoder that assumes the standard MSVC prologue stops immediately and reports zero reads, which is what happened twice before the body was decoded with data-skipping enabled."
+        "decode_note": "this leaf's prologue is `57 56 53 81 ec bc 02 00 00` (push edi/esi/ebx, sub esp, 0x2BC) - NOT the `55 8B EC` form. A decoder that assumes the standard MSVC prologue stops immediately and reports zero reads, which is what happened twice before the body was decoded with data-skipping enabled.",
+        "decode_note_CORRECTED": {
+          "status": "PROVEN_STATIC - the previous note's diagnosis was WRONG",
+          "withdrawn_diagnosis": "An earlier revision of this file blamed the empty decode on the leaf's non-standard prologue (`57 56 53 81 ec` rather than `55 8B EC`). That was wrong, and the associated 'method lesson 37' in the state file is retracted. The leaf's prologue is unusual but perfectly decodable.",
+          "actual_cause": "an OFFSET ARITHMETIC bug: the helper computed the slice as G[0x11410 - ImageBase: ...], i.e. 0x11410 - 0x400000 = -4123632, a NEGATIVE index, which Python silently yields as an empty slice. The correct file offset for VA 0x411410 is 0x11410 (in .text, where VirtualAddress == PointerToRawData), i.e. no ImageBase subtraction at all.",
+          "how_it_was_caught": "the review pointed out that 0x411410 exceeds the 0x5B000 file size as an index, which is the signature of a VA used as a file offset",
+          "the_15_field_reading_is_unaffected": "it was produced by the corrected call G[0x11410:0x11410 + 0x400], so the field list stands",
+          "fourth_occurrence": "this is the fourth instance in this project of a VA used directly as a file offset (0x4450B8, 0x481788, 0x48113C, 0x411410). All four produced a plausible-looking EMPTY or WRONG read rather than an error."
+        }
       },
       "CORRECTION_of_a_prior_reading": "the previous revision called leaf 0x40E950 (type 32) 'UI-shaped' from a 0x437659 call with UI constants. That was a decode-window artifact: with a wider window it also calls 0x412F40 (the sequence reader), so it is STREAM. The 0x437659 call may still be present later in the body, but the leaf is not a UI handler.",
       "object_only_leaves": {
