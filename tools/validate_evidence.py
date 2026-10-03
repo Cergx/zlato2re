@@ -139,6 +139,22 @@ if STATE.exists():
             check(len(now) >= hwc,
                   f'state has {len(now)} lessons, below the recorded high-water count {hwc} - lessons were lost')
 
+    # The loop's ITERATION counter must never move backwards. Per-iteration update
+    # scripts each bump it by one, so folding a bump into a later script silently
+    # under-reports. Nothing else catches this, which is why it is checked here.
+    m_iter = re.search(r'^Iteration:\s*(\d+)', STATE.read_text(encoding='utf-8'), re.M)
+    check(m_iter is not None, "state file has no 'Iteration: N' header")
+    if m_iter:
+        cur_iter = int(m_iter.group(1))
+        marks = [p['state_integrity']['recorded_at_iteration']
+                 for p in parsed.values()
+                 if isinstance(p.get('state_integrity'), dict)
+                 and isinstance(p['state_integrity'].get('recorded_at_iteration'), int)]
+        if marks:
+            check(cur_iter >= max(marks),
+                  f'state iteration {cur_iter} is below the recorded iteration high-water '
+                  f'{max(marks)} - the counter moved backwards; never lower it')
+
 print(f'evidence files: {len(files)}')
 print(f'failures: {len(failures)}')
 for f in failures:
