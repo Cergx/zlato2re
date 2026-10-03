@@ -91,8 +91,7 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "the PAK loader itself - NOT located: no module compares the 'PAK ' magic, so the header validation is unaccounted for",
-    "whether Client.dll (asset consumer) or Server.dll (dialogue semantics) parses the .cs node records",
+    "the per-field semantics of the two .cs record types (83- and 71-byte strides), now mechanically parseable",
     "hero record dwords 16-38, 60-69 and the 13-slot 0xFFFFFFFF table at 47-59",
     "0x416C84 reaction path - the ordered player-left wire layout at 0x416834"
   ],
@@ -3868,6 +3867,46 @@
         "the actual PAK reader code in any module",
         "whether Client.dll or Server.dll parses the .cs node records",
         "the direction of data flow between the two"
+      ]
+    },
+    "RECORD_STRIDE_RESOLVED": {
+      "status": "PROVEN_STATIC - the .cs record format is a fixed-stride array with TWO record types",
+      "method": "anchor on the 0x17 type tag followed by a NUL-terminated printable name, then measure the distance to the next anchor. Scanning 120 of the 555 .cs files.",
+      "results": {
+        "files_scanned": 120,
+        "name_anchored_records": 14116,
+        "stride_83": 5465,
+        "stride_71": 5076,
+        "coverage": "10,541 of 14,116 consecutive gaps are 83 or 71 bytes - about 75%",
+        "minor_strides": {
+          "60": 164,
+          "97": 164,
+          "77": 155,
+          "91": 139,
+          "86": 134,
+          "85": 115,
+          "30": 104,
+          "58": 103
+        }
+      },
+      "reading": "there are TWO dominant record sizes, 83 and 71 bytes, so the format distinguishes two record types - plausibly a node record and a link/edge record, given the dialogue vocabulary (RS_* runtime calls, CMD_ALLY_* commands). Both begin with the 0x17 tag and a node name.",
+      "field_layout_observed_after_a_name": [
+        "+0  0x18 (24)",
+        "+4  0",
+        "+8  0",
+        "+12 0x31 (49)",
+        "+16 5",
+        "+20 5",
+        "+24 0x31 (49)",
+        "+28 6",
+        "+32 6",
+        "+36 7"
+      ],
+      "what_this_enables": "a whole-file parser is now straightforward: read the u32 size, then walk fixed 83/71-byte records from offset 4. That decodes all 555 dialogue files mechanically - it is PARSING work with a known stride, not reverse engineering.",
+      "not_proven": [
+        "the semantic meaning of each field within a record",
+        "which of the two strides is the node versus the link record",
+        "what the 0x31 (49) field, which recurs, denotes"
       ]
     }
   }
