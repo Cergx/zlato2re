@@ -150,8 +150,8 @@
   },
   "open": [
     "BT_ENTS bit polarity and per-entry meaning - the writer and its 256-entry bitmap are now decoded",
+    "read-path counterpart function bound near 0x14032321 - needs SEH-directory or call-target analysis, not prologue matching (this function has no 55 8B EC prologue)",
     "concrete class names behind vtable slots: the world factory at 0x140891BC (+0xCC), the object at 0x14088E30 (+8, +0x54), and [eax+0x28] slot +4 used for BT_HSTRY",
-    "the exact function bound of the read-path counterpart near 0x14032300",
     "the meaning of the constants 0x177 and 0x1F4 pushed to [edx+0x50]",
     "the body layout of each chunk, now that a writer function exists for each",
     "the meaning of header offset 0x14 and the varying byte at 0x13",
@@ -997,5 +997,20 @@
         "what each entity bit encodes (alive/visited/enabled) - requires a live consumer, forbidden in this mode"
       ]
     }
+  },
+  "READ_PATH_FUNCTION_BOUND": {
+    "status": "UNRESOLVED - the bound is NOT where it was recorded, and the usual method does not apply",
+    "what_is_known": {
+      "location": "the BT_INFO read site is 0x14032321: `push 0x1408FF70 ; lea ecx,[ebp-0x3EC] ; call 0x14001084`",
+      "builder": "[ebp-0x3EC] - the read-path builder, distinct from the write path's [ebp-0x2FC]",
+      "helper": "0x14001084 = the READ/compare tag helper (polarity proven empirically elsewhere in this file)"
+    },
+    "bound_NOT_determined_and_why": [
+      "the earlier note 'a separate function around 0x14032300-0x14032550' is an UNVERIFIED range, not a measured bound",
+      "scanning 0x14032200-0x14032360 for the standard prologue `55 8B EC` (push ebp; mov ebp,esp) returns **nothing** - this function uses a different prologue convention, so a byte-pattern search is the wrong tool",
+      "bytes at 0x140322F8 are `d8 26 00 00 53 e8 76 3b fd ff 8b 45 ec ...` - `53` (push ebx) then a call, i.e. the region is mid-function, and ebp is already live (`8b 45 ec` = mov eax,[ebp-0x14])"
+    ],
+    "method_note": "searching for a prologue pattern that this function does not use is the same wrong-search-string error as lesson 131 - the check reports 'nothing found' for a reason that has nothing to do with the answer",
+    "correct_next_step": "determine the bound by **exception-directory (SEH) entries** or by walking call targets that reach 0x14032321, not by pattern-matching a prologue the function may not have"
   }
 }
