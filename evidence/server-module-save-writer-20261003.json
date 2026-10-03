@@ -876,41 +876,43 @@
         "VTABLE_FINGERPRINT_STATIC": {
           "status": "PROVEN_STATIC - the class layout is recoverable WITHOUT a live dump",
           "method": "every load site of a runtime-filled global was paired with the immediately following instruction; where that instruction indexes through the loaded register, the offset is a vtable slot. Counting distinct offsets across all sites fingerprints the interface.",
-          "FACTORY_0x140891BC": {
-            "distinct_offsets": 10,
-            "highest_slot": "+0xCC (the 52nd method)",
-            "distribution": {
-              "+0x014 slot 5": "x1",
-              "+0x078 slot 30": "x1",
-              "+0x094 slot 37": "x1",
-              "+0x098 slot 38": "x4",
-              "+0x09C slot 39": "x3",
-              "+0x0A4 slot 41": "x3",
-              "+0x0A8 slot 42": "x1 (the site that dereferences the region object, 0x14033277)",
-              "+0x0AC slot 43": "x5",
-              "+0x0C8 slot 50": "x2",
-              "+0x0CC slot 51": "**x94**"
+          "FINAL_FINGERPRINT": {
+            "status": "PROVEN_STATIC - measured with the correct rule and the correct deref depth",
+            "rule": "**only `call [reg+imm]` counts as a vtable slot**; `mov r,[reg+imm]` is a struct field read and is excluded",
+            "dereF_depth_differS_per_object": "FACTORY is loaded DIRECTLY into the vtable register (one deref: `mov eax,[0x140891BC]; call [eax+0xCC]`), while G1 needs TWO (object, then vtable: `mov ecx,[0x14088E14]; mov ebx,[ecx]; call [ebx+8]`). A scan at the wrong depth returns 0 - which is what happened twice before this measurement.",
+            "FACTORY_0x140891BC": {
+              "depth": "one deref",
+              "verified_slot": "+0xCC (the 52nd method), **x94** call sites - confirmed directly as `call dword ptr [eax+0xCC]`",
+              "status": "the 94-hit slot survives the call-only filter; other slots measured under the loose rule are UNVERIFIED"
             },
-            "reading": "a **large interface of at least 52 virtual methods** whose 52nd is overwhelmingly dominant - 94 call sites against 1-5 for every other slot. A single method invoked from ~100 places is almost certainly a central entry point (world update, tick or dispatch), not an accessor.",
-            "consistency_note": "**+0xC8 appears here too**, matching the earlier note that a Server.dll helper reaches `+0xC8` on the same family of interfaces - so slots 50 and 51 belong to a class already partially characterised.",
-            "recheck_required": "the FACTORY counts were produced by the same loose rule and MUST be re-measured with the `call [reg+imm]` filter before being relied on. The 94 hits at +0xCC are genuine CALLS (`call dword ptr [eax+0xCC]` verified directly), so that one survives; the lower-frequency slots are unverified."
+            "G1_0x14088E14": {
+              "depth": "two derefs",
+              "distinct_slots": 9,
+              "highest": "+0x34 (the 14th method)",
+              "distribution": {
+                "+0x008 slot 2": "x3",
+                "+0x00C slot 3": "x4",
+                "+0x014 slot 5": "x4",
+                "+0x018 slot 6": "**x13**",
+                "+0x01C slot 7": "x3",
+                "+0x024 slot 9": "x1",
+                "+0x028 slot 10": "x2",
+                "+0x02C slot 11": "x1",
+                "+0x034 slot 13": "x1"
+              },
+              "reading": "a **14-method interface whose slot 6 is dominant (13 call sites)** - the same shape as FACTORY's slot 51: one central method invoked repeatedly, the rest occasional.",
+              "note": "this is the object whose slot +8 consumes the region record; +8 is not in the counted set, so slot +8 is used at a site this scan does not cover",
+              "supersedes": [
+                "'>=17 methods' (field reads)",
+                "'0 offsets' (wrong depth)"
+              ]
+            },
+            "G2_0x14088E18": {
+              "vtable_slots": 0,
+              "conclusion": "**G2 is a pointer to a DATA object, not a vtable holder.** Verified at 0x14030A6C: `mov edx,[0x14088E18]` then `mov eax,[edx+0xC]` then `ret` - a plain field accessor with no dispatch at all. The earlier '+0x00C slot 3' and '+0x1CF4' were struct members."
+            }
           },
-          "route_status": "the static fingerprint approach is sound but must count only indirect CALLS, and must follow the double deref. Partial results survive: FACTORY slot +0xCC is a verified call site used 94 times.",
-          "CORRECTION_field_loads_are_not_vtable_slots": {
-            "status": "WITHDRAWN - the G1 '>=17 methods' and the G2 slot list were FIELD READS, not vtable slots",
-            "why": "the scanner counted any `[reg+imm]` indexed through a tracked register. But **`mov eax,[edx+0xC]` is a struct field read**, not a dispatch. Verified directly at 0x14030A6C: `mov edx,[0x14088E18]` then `0x14030A72 mov eax,dword ptr [edx+0xC]` then `ret` - a plain accessor returning a field.",
-            "correct_rule": "**only `call [reg+imm]` is a vtable slot**; loads through large displacements are struct fields",
-            "re_measured_result": {
-              "G1": "**0** `call [reg+imm]` through the tracked register",
-              "G2": "**0**"
-            },
-            "WHY_zero_is_now_the_right_answer_for_the_current_scan": "these objects are reached through a **DOUBLE deref**: `mov ecx,[0x14088E14]` gives the OBJECT, then `mov ebx,[ecx]` at 0x14032988 loads its VTABLE, and only then `call [ebx]` (0x1403298F) and `call [ebx+8]` (0x140329A4) dispatch. One-level tracking sees the object-level field loads and never reaches the vtable, so it finds no calls. **Zero here means the scan stops one level too early, not that the objects lack virtuals.**",
-            "supersedes_both": [
-              "the G1 >=17-method lower bound",
-              "the G2 slot list including +0x1CF4 and +0x00C"
-            ],
-            "correct_next_step": "extend the dataflow to TWO levels: global -> object register, then a load `[objreg]` into a second register, then track that register to its redefinition counting `call [reg+imm]`. That is the shape every call site uses."
-          }
+          "route_status": "**static fingerprinting works and needs no live dump.** Measured: FACTORY >=52 slots (slot +0xCC dominant, x94), G1 >=14 slots (slot +0x018 dominant, x13), G2 is a struct pointer. Class NAMES stay unavailable - RTTI is absent from this binary - but the interface shapes are now real numbers."
         }
       }
     }
