@@ -175,9 +175,8 @@
     "evidence/server-module-save-writer-20261003.json": "its namespace_observation, which described the gv_/cl_ overlap as a shared namespace on the strength of prefix matches alone - now verified by literal identity across both images"
   },
   "open": [
-    "read vtable 0x1408D770's slots - a concrete host-reachable class via global 0x14088E24",
-    "where gv_is_multiplayer and gv_tcpip_ok are set, and whether any code path can enable them",
-    "the meaning of the indexed gv_pause forms"
+    "settings: trace how the object at 0x14088E24 is populated - its vtable is loaded at runtime by 0x140057CC's `mov eax,[ecx]`, and it is NOT the 0x1408D770 class (that one has a single slot, so it cannot be the callee of slot +4)",
+    "read vtable 0x1408D770's slots - a concrete host-reachable class via global 0x14088E24"
   ],
   "not_done": "String content and cross-module identity only. No default values, types, or runtime behaviour were recovered.",
   "username_versus_hero_name": {
@@ -312,7 +311,7 @@
       },
       "reading": "**the host passes a table of interface pointers into Server.dll and Server.dll stashes them in globals.** That is the concrete host<->Server boundary, and it is why globals like 0x14088E14 (the world object) are NULL in the file - they are populated from this struct at load time, which also explains why the earlier search for a static constructor writing them found nothing."
     },
-    "why_this_matters_for_the_open_question": "the settings object is **host-supplied**, so its vtable is not in the file image and cannot come from a static constructor - it arrives through the interface struct GetServerAPI copies in. But **a concrete host-reachable class now exists: vtable 0x1408D770**, installed by the constructor at 0x140057EC, reached via the forwarder at 0x140057CC through global 0x14088E24. Reading that class is the concrete route forward; hunting a .data initialiser is not, and no such initialiser exists.",
+    "why_this_matters_for_the_open_question": "the settings object is **host-supplied**, so its vtable is not in the file image and cannot come from a static constructor - it arrives through the interface struct GetServerAPI copies in. The class behind the 0x140057CC forwarder is therefore still unidentified, and the concrete next step is **tracing how 0x14088E24 is populated**, not enumerating the 0x1408D770 slots.",
     "FACTORY_FORWARDER_NOT_ALLOCATOR": {
       "status": "PROVEN_STATIC - CORRECTION. 0x140057CC allocates nothing.",
       "code": [
@@ -337,7 +336,6 @@
       ],
       "second_construction_site": "0x1400580C also writes 0x1408D770 into [ecx]",
       "layout": "vtable at +0; payload from +4, at least 0x404 bytes total",
-      "why_it_matters": "**the first CONCRETE vtable address recovered this session for a Server.dll class**, and unlike the FACTORY/G1 vtables it is HOST-REACHABLE: 0x140057CC dispatches to slot +4 of the object at 0x14088E24, which belongs to this class. Reading its slots may be the route to the entry-population code behind slot +0x10.",
       "SLOT_COUNT_CORRECTION": {
         "status": "PROVEN_STATIC - the vtable has exactly ONE slot, not a rich interface",
         "read": [
@@ -348,7 +346,9 @@
         "what_this_weakens": "last iteration called this 'a concrete host-reachable class' and suggested its slots might be the route to entry-population code behind slot +0x10. **With a single slot that is not a route** - a class with one virtual cannot expose slot +0x10. The earlier framing overstated its value.",
         "what_survives": "0x140057EC is still a real constructor installing a vtable, and 0x140057CC still forwards to **slot +4** of the object at 0x14088E24 - which is inconsistent with this being a one-slot class, so **0x14088E24's class is a DIFFERENT object whose vtable is elsewhere**. That inconsistency is itself the finding: the class at 0x1408D770 is NOT the one behind the forwarder.",
         "next_route": "find the vtable actually installed on the object at 0x14088E24 - the forwarder's `mov eax,[ecx]` loads it at runtime, so it must be written by the host struct copy or an init path. Trace 0x14088E24's population."
-      }
+      },
+      "NOT_the_forwarders_class": "**this class is NOT the one behind the 0x140057CC forwarder.** The forwarder calls slot +4 of the object at 0x14088E24; a one-slot vtable cannot serve slot +4. Any earlier claim that 0x1408D770 was host-reachable or a route to slot +0x10 is WITHDRAWN.",
+      "what_it_still_is": "0x140057EC is still a real constructor storing the address 0x1408D770 at [obj+0], and 0x1400580C does the same into [ecx]. **What that address denotes is not a rich vtable** - only slot 0 is a code pointer before CP1251 text begins. Treat it as an object whose first dword is that address, not as an interface to enumerate."
     }
   }
 }
