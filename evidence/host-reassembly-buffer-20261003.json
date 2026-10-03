@@ -91,7 +91,7 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "what 0x409258 does - the path the player-left notification actually takes",
+    "what 0x409258 does - the remove/release path the player-left notification actually takes",
     "the .cs field semantics - the offset branch is CLOSED; needs the Server.dll parser",
     "hero record regions B, C, D identity"
   ],
@@ -3280,6 +3280,25 @@
           ]
         },
         "corrected_summary": "slot +0x10 (0x40A224) dispatches on arg2: 0 -> 0x409258 (remove/release, the path this call site takes), 1 -> insert into a 128-byte-stride name table at this+8 with a count at this+4, other -> error path at 0x40A277."
+      },
+      "CONFLICTING_REPORTS_RESOLVED": {
+        "status": "PROVEN_STATIC - settled from the instruction sequence alone",
+        "the_bytes": [
+          "0x416803  mov  ecx, esi                 ; receiver = esi",
+          "0x416805  call 0x412F40                 ; the STRING READ, on esi",
+          "0x41680A  mov  ecx, dword ptr [0x454800] ; the global is loaded AFTER the read",
+          "0x416810  push 0                        ; arg2 = 0",
+          "0x416812  push eax                      ; arg1 = the name just read",
+          "0x416813  mov  edx, dword ptr [ecx]      ; vtable of the 0x454800 object",
+          "0x416815  call dword ptr [edx + 0x10]    ; the 0x454800 object RECEIVES the name"
+        ],
+        "settled_points": [
+          "the read at 0x416805 is on `esi`, NOT on 0x454800 - `mov ecx, [0x454800]` appears at 0x41680A, after the call. A claim that the reader is 'called directly with ecx = [0x454800]' does not match the instruction order.",
+          "the name is therefore READ from the local stream and HANDED to the 0x454800 object as a virtual-call argument. The object is the receiver, not a sink.",
+          "arg2 = 0, so `test eax, eax / jne 0x40A24F` is not taken and the 0x409258 cleanup/remove path executes. The insert at 0x40A254 requires arg2 == 1 (`cmp eax, 1 / jne 0x40A277`)."
+        ],
+        "stride_arithmetic_correction": "one review read the container as '16-byte entries'. The sequence is `mov eax,[ecx+4]` ; `add eax,eax` FOUR TIMES (eax *= 16) ; `lea esi,[ecx + eax*8 + 8]` = `ecx + count*128 + 8`. The two factors multiply: the STRIDE is **128 bytes**, not 16. The count lives at this+4 and is incremented after the NUL-terminated copy at 0x40A271.",
+        "net_position": "slot +0x10 (0x40A224) dispatches on arg2 - 0: remove/release via 0x409258 (the path this call takes); 1: append to the 128-byte-stride string registry; other: an assert/error path using 0x47FC60 and 0x47F2E8. The registry structure is proven from the insert code; which path the player-left notification takes is now settled as REMOVE."
       }
     }
   },
