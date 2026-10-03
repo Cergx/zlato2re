@@ -723,26 +723,24 @@
           "[obj+0x26C8]": "set to **0xFFFFFFFF** - a sentinel initialised to -1, adjacent to the record; a separate field whose meaning is UNKNOWN"
         }
       },
-      "all_reference_sites": {
-        "0x26A0": [
-          "0x140301AF",
-          "0x140328AC",
-          "0x140328F3",
-          "0x14032E9D",
-          "0x1403326A"
+      "MARSHALLING_SITE": {
+        "status": "PROVEN_STATIC - all 8 dwords are copied into a local buffer in ascending order",
+        "address": "0x140328F1 - 0x14032933",
+        "code": [
+          "mov edx,[eax+0x26A0] ; mov ecx,[eax+0x26A4] ; mov ebx,[eax+0x26A8] ; mov edi,[eax+0x26AC]",
+          "mov [ebp-0x7C],edx ; mov [ebp-0x78],ecx ; mov [ebp-0x74],ebx ; mov [ebp-0x70],edi ; mov [ebp-0x6C],edx",
+          "mov edx,[eax+0x26B0] -> [ebp-0x68]",
+          "mov edx,[eax+0x26B8] -> [ebp-0x64]",
+          "mov eax,[eax+0x26BC] -> [ebp-0x60]"
         ],
-        "0x26C0": [
-          "0x1401EB8B",
-          "0x14023689",
-          "0x140236F5",
-          "0x14023756",
-          "0x140301D5",
-          "0x140328A6",
-          "0x140328BB"
-        ],
-        "total": 12,
-        "reading": "`0x26A0` is touched 5 times (init, reader, writer, plus two more) - a compact, well-contained record. `0x26C0` is touched 7 times and notably at **0x1401EB8B and 0x140236xx**, far from the save routines, so the length/flag field is also used by live game logic, not only by serialization.",
-        "next_step": "the fills at 0x140328AC / 0x140328F3 (reader path) and 0x1403326A are where the individual dwords are assigned; decoding those identifies which of the 8 hold x, y and id."
+        "reading": "the record is marshalled field-by-field into 8 consecutive local slots at [ebp-0x7C]..[ebp-0x60], in ascending offset order. This establishes the **field ORDER** of the record: record dword 0 (= +0x26A0) is the first serialized field.",
+        "note": "these are LOADS from the record, not writes to it - see the scan correction below"
+      },
+      "SCAN_CORRECTION_loads_vs_stores": {
+        "error": "my ModRM sweep reported 0x140328F1..0x1403292D as 8 individual STORES, and I nearly recorded them as the population site. Decoding shows every one is `mov reg, [eax+0x26Ax]` - a **load**. A ModRM byte of 0x8B means MOV r32,[mem]; I never checked the opcode.",
+        "consequence": "**the population site is still unidentified.** The only confirmed writes to the record remain the zero-fill at 0x140301AD. So which dword holds x, y or id is still UNKNOWN - the zero-fill proves the SIZE, never the identity, exactly as cautioned.",
+        "0x1403326A": "also a false positive: the reference is at 0x14033268 with ModRM 0x8B, a LOAD, and decoding from 0x1403326A produced `mov al, byte ptr [0x56000026]` - mid-instruction garbage. The site is a consumer of the record, not a writer.",
+        "still_open": "what populates [obj+0x26A0] with script-sourced values. It is likely outside the save routines entirely - the region state probably arrives via a pointer or a block copy from the global-map loader, so the population must be traced from a caller rather than by scanning disp32 stores."
       }
     },
     "BT_ENTS_lead": {
