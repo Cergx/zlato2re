@@ -91,8 +91,8 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "what 0x437502 (the central allocator, reached from both the constructor and slot +0x04) does",
-    "what 0x43AF56 / 0x43AF81 do, and the selector values at [0x47DD08]",
+    "what 0x437502, 0x43AF56 and 0x43AF81 do - needed to settle the 0x454810 role hypothesis",
+    "Data/scripts.pak and engineres.pak - the CScript engine implies much behaviour lives in script assets, the largest untouched surface",
     "the ordered player-left wire layout at 0x416834"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
@@ -3214,7 +3214,40 @@
           "what 0x43AF56 and 0x43AF81 do"
         ]
       },
-      "conclusion_for_the_hottest_global": "0x454810 is a singleton OBJECT MANAGER / ALLOCATION SERVICE: allocate-by-descriptor (+0x04), selector-driven type dispatch (+0x08), a not-supported query stub (+0x00), and a deleting destructor (+0x0C). With 249 static loads it is the image's central service handle, and its two real methods route to 0x437502 and 0x43AF56/0x43AF81."
+      "conclusion_for_the_hottest_global": "PROVEN: 0x454810 is a singleton allocated once via operator new(4), exposing four virtuals whose bodies are fully decoded and which reach 0x437502, 0x43AF56 and 0x43AF81. HYPOTHESIS (unresolved): that this constitutes a memory or object-management service. The 249 call sites are the evidence needed to settle it.",
+      "LABEL_CORRECTION_semantic_labels_were_inferences": {
+        "status": "PROVEN_STATIC observations retained; semantic labels DOWNGRADED to HYPOTHESIS",
+        "was": "'allocate-by-descriptor', 'object manager / allocation service', 'RTTI-free type dispatch' - all stated as findings",
+        "now": "only the structural facts are proven; the labels are hypotheses with competing readings",
+        "PROVEN_facts": [
+          "slot +0x04 calls 0x4374F0, which pushes [0x46C454] and one caller argument, then calls 0x437502",
+          "slot +0x08 calls 0x437456, which null-checks its argument, reads the global [0x47DD08], compares it against 3 and then 2, calls 0x43AF56 and conditionally 0x43AF81, and returns 1",
+          "slot +0x00 returns 0; slot +0x0C reinstates the vtable and frees via 0x402FAC",
+          "the object is operator-new(4) allocated once at 0x40D0F8 and stored in the global"
+        ],
+        "HYPOTHESIS_0x437502_role": {
+          "readings": [
+            "A: a FREE/RELEASE helper - it checks `cmp [esp+4], -0x20 / ja` then loops calling 0x43752E and 0x43C1B4, returning 0 on success. This matches a validation-then-release loop, and matches 0x402FAC (operator delete) being called 59 times elsewhere.",
+            "B: an allocator front-end - it could be validating a size before delegating to 0x43752E/0x43C1B4."
+          ],
+          "status": "UNRESOLVED - the body is consistent with a free/validation loop, which contradicts the earlier 'allocate-by-descriptor' claim, but the two callees were not decoded"
+        },
+        "HYPOTHESIS_0x47DD08_role": {
+          "readings": [
+            "A: a type/backend selector - `cmp 3 / cmp 2` then dispatch, the idiom RTTI would otherwise serve",
+            "B: a backend or version selector - equally consistent with a small-integer mode switch"
+          ],
+          "status": "UNRESOLVED - both readings fit the observed comparisons; no evidence yet discriminates"
+        },
+        "HYPOTHESIS_0x454810_role": {
+          "readings": [
+            "A: a memory/object manager",
+            "B: an unrelated service with a comparable interface shape (query stub, one forwarding method, one mode-dispatch method, destructor) - the shape alone does not identify it"
+          ],
+          "status": "HYPOTHESIS - 'object manager / allocation service' is NOT established"
+        },
+        "method_note": "a class shape (query stub + forwarder + mode dispatch + deleting destructor) is consistent with many unrelated interfaces. Naming the object requires behaviour at the call sites, not the vtable layout alone."
+      }
     }
   },
   "no_rtti_in_image": {
@@ -3228,5 +3261,11 @@
       "at runtime: read the pointer and walk the vtable, then recognise the object from its behaviour"
     ],
     "supersedes_the_advice": "earlier review suggested the single store site would 'name its owning class outright'. It identified the object completely EXCEPT for the name, because no name exists in the binary."
+  },
+  "linear_sweep_caveat": {
+    "status": "PROVEN_STATIC - a methodology limitation affecting earlier counts",
+    "finding": "a direct call-target counter over a linear disassembly of .text reported ZERO calls to 0x437502, even though 0x4374F0's decoded body demonstrably calls it. A linear sweep desynchronises at data embedded in the code stream, so instructions after such a point are missed.",
+    "consequence": "every count derived from a LINEAR sweep is a lower bound. This includes the reader-closure candidates, the slot table, and the BSS census. Those counts were independently cross-checked against per-leaf decodes, which is why they remain usable, but any NEW linear-sweep count must be treated as a minimum until verified.",
+    "correct_method": "decode from known function entries (per-leaf / per-callee) rather than linearly; the BSS census operand scan is unaffected because it only needs operands capstone still reaches"
   }
 }
