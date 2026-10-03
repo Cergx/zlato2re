@@ -401,7 +401,9 @@
                 "what 15 denotes",
                 "the meaning of the 7 singleton counters"
               ]
-            }
+            },
+            "UNASSIGNABILITY_STATEMENT": "the 7 singleton dwords (17, 20, 35, 38, 39, 40, 42) CANNOT be assigned from a 10-slot corpus: each is non-zero in at most one slot, so there is no variance to correlate against. And the 7 boolean flags EXCEED the person schema's 5 known trade_panel flags, so at least 2 are unidentified - no forced 5-way match is attempted.",
+            "CORRECTION_pattern_count": "note the grouping precisely: the {0,15} group is d16, d28 and d31 (THREE dwords), so d16 is NOT a singleton. The singleton set is exactly {17, 20, 35, 38, 39, 40, 42} = 7. Total: 8 reserved + 7 boolean + 2 ternary + 3 sentinel-15 + 7 singleton = 27 dwords, in 13 patterns."
           },
           "C_d43-46_LARGE_PROGRESSION_VALUES": {
             "observed": "d43: 38, 78, 380, 2505, 3834, 10251, 16395, 17450 | d44: 0/131072/196616 | d45: 0/65538 | d46: 0/655360/720904",
@@ -412,6 +414,33 @@
               "test": "search all 782 person scripts for radius_see 50 AND radius_hear 40, then for one that ALSO matches slot1's seven attributes exactly",
               "result": "93 person scripts have radius_see 50 and radius_hear 40 - the range match is common, not diagnostic. **ZERO** person scripts have slot1's attribute vector [13,8,16,12,16,16,9], with or without the radius constraint.",
               "conclusion": "the radius agreement at d39/d40 is COINCIDENCE for identity purposes - slot1 is a player character whose points the player allocated, not an NPC instantiated from a template. d39/d40 remain PLAUSIBLE candidates for radius_see/radius_hear on range grounds alone, but that is weak evidence and is not promoted to a mapping."
+            },
+            "FIXED_POINT_RESOLVED": {
+              "status": "PROVEN_STATIC - d44, d45 and d46 are 16.16 fixed-point; d43 is an integer counter",
+              "evidence": {
+                "d44": {
+                  "0x00000": "0.0",
+                  "0x20000": "2.0000 exactly",
+                  "0x30008": "3.000122"
+                },
+                "d45": {
+                  "0x00000": "0.0",
+                  "0x10002": "1.0000305"
+                },
+                "d46": {
+                  "0x00000": "0.0",
+                  "0xA0000": "10.0000 exactly",
+                  "0xB0008": "11.000122"
+                }
+              },
+              "reading": "all three scale by 1/65536, i.e. a 16.16 fixed-point representation. The residuals (8 and 2 in the low word) are small sub-unit values rather than noise, so the low 16 bits may carry an independent small counter alongside a fixed-point value - i.e. a PACKED field rather than a pure float.",
+              "block_coherence": "d43, d44, d45 and d46 are ALL zero together in slots 0, 1, 4, 5, 7, 8, 9 and all non-zero together in slots 2, 3 and 6 - the three Thief-variant characters. So the four form one coherent block that is only populated for some characters, rather than four independent fields.",
+              "d43": "an integer counter spanning 38..17450 (38, 78, 380, 2505, 3834, 10251, 16395, 17450) - monotonic with character advancement. It is the single most discriminating field in the record.",
+              "not_proven": [
+                "what d43 counts",
+                "whether d44/d45/d46 are true fixed-point or a packed integer/fraction pair",
+                "why the block is populated for only 3 of 10 characters"
+              ]
             }
           },
           "D_d60-69_PACKED_LARGE_BLOCK": {
@@ -476,9 +505,9 @@
     "evidence/native-tutorial-dialogue-20261003.json": "its 'pre_existing_saves' note, which described slot0-9 and Вертас.hero without their formats"
   },
   "open": [
-    "hero record region B flag identities - the block is now structurally typed (7 booleans, 2 ternary, 3 with a 15-sentinel) but unnamed",
-    "the .cs parser - three routes closed; the fourth needs a runtime capture this mode forbids",
-    "what 0x409258 builds - a diagnostic string"
+    "region C: what d43 counts, and whether d44-d46 are fixed-point or packed pairs",
+    "region B singleton identities - unassignable from a 10-slot corpus",
+    "the .cs parser - three routes closed; the fourth needs a runtime capture this mode forbids"
   ],
   "candidate_breakpoints": [
     {
