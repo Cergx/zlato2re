@@ -16,13 +16,55 @@
     "image_base": "0x12000000",
     "size_of_image": "0x160000",
     "section_headers_verbatim": [
-      {"name": ".text",  "virtual_size": "0xF0A26", "virtual_address": "0x1000",   "raw_size": "0xF1000", "raw_offset": "0x1000"},
-      {"name": ".text1", "virtual_size": "0x25B4",  "virtual_address": "0xF2000", "raw_size": "0x3000",  "raw_offset": "0xF2000"},
-      {"name": ".rdata",  "virtual_size": "0x22DA",  "virtual_address": "0xF5000", "raw_size": "0x3000",  "raw_offset": "0xF5000"},
-      {"name": ".data",   "virtual_size": "0x29EFC", "virtual_address": "0xF8000", "raw_size": "0xF000",  "raw_offset": "0xF8000"},
-      {"name": ".data1",  "virtual_size": "0x1331C", "virtual_address": "0x122000","raw_size": "0x14000", "raw_offset": "0x107000"},
-      {"name": ".rsrc",   "virtual_size": "0x1C318", "virtual_address": "0x136000","raw_size": "0x1D000", "raw_offset": "0x11B000"},
-      {"name": ".reloc",  "virtual_size": "0xC606",  "virtual_address": "0x153000","raw_size": "0xD000",  "raw_offset": "0x138000"}
+      {
+        "name": ".text",
+        "virtual_size": "0xF0A26",
+        "virtual_address": "0x1000",
+        "raw_size": "0xF1000",
+        "raw_offset": "0x1000"
+      },
+      {
+        "name": ".text1",
+        "virtual_size": "0x25B4",
+        "virtual_address": "0xF2000",
+        "raw_size": "0x3000",
+        "raw_offset": "0xF2000"
+      },
+      {
+        "name": ".rdata",
+        "virtual_size": "0x22DA",
+        "virtual_address": "0xF5000",
+        "raw_size": "0x3000",
+        "raw_offset": "0xF5000"
+      },
+      {
+        "name": ".data",
+        "virtual_size": "0x29EFC",
+        "virtual_address": "0xF8000",
+        "raw_size": "0xF000",
+        "raw_offset": "0xF8000"
+      },
+      {
+        "name": ".data1",
+        "virtual_size": "0x1331C",
+        "virtual_address": "0x122000",
+        "raw_size": "0x14000",
+        "raw_offset": "0x107000"
+      },
+      {
+        "name": ".rsrc",
+        "virtual_size": "0x1C318",
+        "virtual_address": "0x136000",
+        "raw_size": "0x1D000",
+        "raw_offset": "0x11B000"
+      },
+      {
+        "name": ".reloc",
+        "virtual_size": "0xC606",
+        "virtual_address": "0x153000",
+        "raw_size": "0xD000",
+        "raw_offset": "0x138000"
+      }
     ],
     "note": "the save strings live in .data1, not .rdata - an earlier advisory assumed .rdata and was wrong"
   },
@@ -30,19 +72,71 @@
     "status": "PROVEN_STATIC - every VA below is measured, none interpolated",
     "file_offset": "0x111980",
     "members": [
-      {"va": "0x1212C980", "file_offset": "0x111980", "bytes": "Saves\\slot%d.sav"},
-      {"va": "0x1212C994", "file_offset": "0x111994", "bytes": "%02d:%02d %02d.%02d.%d"},
-      {"va": "0x1212C9AC", "file_offset": "0x1119AC", "bytes": "BT_SCRN "},
-      {"va": "0x1212C9B8", "file_offset": "0x1119B8", "bytes": "BT_INFO "},
-      {"va": "0x1212C9C4", "file_offset": "0x1119C4", "bytes": "\\n%02d:%02d %02d.%02d.%d"},
-      {"va": "0x1212C9DC", "file_offset": "0x1119DC", "bytes": "game_load %d"},
-      {"va": "0x1212C9EC", "file_offset": "0x1119EC", "bytes": "game_save (%s), %d"},
-      {"va": "0x1212CA00", "file_offset": "0x111A00", "bytes": "engineres\\interface\\save_load_menu\\focus_slot"},
-      {"va": "0x1212CA30", "file_offset": "0x111A30", "bytes": "engineres\\interface\\save_load_menu\\slots"},
-      {"va": "0x1212CA5C", "file_offset": "0x111A5C", "bytes": "engineres\\interface\\save_load_menu\\background"},
-      {"va": "0x1212CA8C", "file_offset": "0x111A8C", "bytes": "engineres\\interface\\save_load_menu\\back"},
-      {"va": "0x1212CAB4", "file_offset": "0x111AB4", "bytes": "save_slot_focus.ssh"},
-      {"va": "0x1212CAC8", "file_offset": "0x111AC8", "bytes": "scripts\\ui\\save_load_menu.scr"}
+      {
+        "va": "0x1212C980",
+        "file_offset": "0x111980",
+        "bytes": "Saves\\slot%d.sav"
+      },
+      {
+        "va": "0x1212C994",
+        "file_offset": "0x111994",
+        "bytes": "%02d:%02d %02d.%02d.%d"
+      },
+      {
+        "va": "0x1212C9AC",
+        "file_offset": "0x1119AC",
+        "bytes": "BT_SCRN "
+      },
+      {
+        "va": "0x1212C9B8",
+        "file_offset": "0x1119B8",
+        "bytes": "BT_INFO "
+      },
+      {
+        "va": "0x1212C9C4",
+        "file_offset": "0x1119C4",
+        "bytes": "\\n%02d:%02d %02d.%02d.%d"
+      },
+      {
+        "va": "0x1212C9DC",
+        "file_offset": "0x1119DC",
+        "bytes": "game_load %d"
+      },
+      {
+        "va": "0x1212C9EC",
+        "file_offset": "0x1119EC",
+        "bytes": "game_save (%s), %d"
+      },
+      {
+        "va": "0x1212CA00",
+        "file_offset": "0x111A00",
+        "bytes": "engineres\\interface\\save_load_menu\\focus_slot"
+      },
+      {
+        "va": "0x1212CA30",
+        "file_offset": "0x111A30",
+        "bytes": "engineres\\interface\\save_load_menu\\slots"
+      },
+      {
+        "va": "0x1212CA5C",
+        "file_offset": "0x111A5C",
+        "bytes": "engineres\\interface\\save_load_menu\\background"
+      },
+      {
+        "va": "0x1212CA8C",
+        "file_offset": "0x111A8C",
+        "bytes": "engineres\\interface\\save_load_menu\\back"
+      },
+      {
+        "va": "0x1212CAB4",
+        "file_offset": "0x111AB4",
+        "bytes": "save_slot_focus.ssh"
+      },
+      {
+        "va": "0x1212CAC8",
+        "file_offset": "0x111AC8",
+        "bytes": "scripts\\ui\\save_load_menu.scr"
+      }
     ],
     "correction": "an earlier iteration of this file listed the timestamp format at an interpolated VA placed between BT_INFO and game_load, and a third string at 0x1212CA00. Measured facts: the format string appears TWICE, at 0x1212C994 (before BT_SCRN) and at 0x1212C9C4 (newline-prefixed, after BT_INFO); BT_SCRN and BT_INFO are 8-byte records; the save_load_menu asset paths follow game_save."
   },
@@ -50,16 +144,77 @@
     "status": "PROVEN_STATIC",
     "method": "raw 4-byte little-endian scan of the whole image for each string VA, then confirmation that the preceding byte is opcode 0x68 (push imm32)",
     "references": [
-      {"string": "Saves\\slot%d.sav", "va": "0x1212C980", "pushed_at": ["0x1208830A", "0x120884B4"]},
-      {"string": "%02d:%02d %02d.%02d.%d", "va": "0x1212C994", "pushed_at": ["0x12088397"]},
-      {"string": "BT_SCRN ", "va": "0x1212C9AC", "pushed_at": ["0x12088532"]},
-      {"string": "BT_INFO ", "va": "0x1212C9B8", "pushed_at": ["0x12088576"]},
-      {"string": "\\n%02d:%02d %02d.%02d.%d", "va": "0x1212C9C4", "pushed_at": ["0x120885E1"]},
-      {"string": "game_load %d", "va": "0x1212C9DC", "pushed_at": ["0x12088CC9"]},
-      {"string": "game_save (%s), %d", "va": "0x1212C9EC", "pushed_at": ["0x12088D3E"]},
-      {"string": "scripts\\ui\\save_load_menu.scr", "va": "0x1212CAC8", "pushed_at": ["0x1208941C"]},
-      {"string": "save_slot_focus.ssh", "va": "0x1212CAB4", "pushed_at": ["0x1208940C"]},
-      {"string": "engineres\\interface\\save_load_menu\\slots", "va": "0x1212CA30", "pushed_at": ["0x120893BE"]}
+      {
+        "string": "Saves\\slot%d.sav",
+        "va": "0x1212C980",
+        "pushed_at": [
+          "0x1208830A",
+          "0x120884B4"
+        ]
+      },
+      {
+        "string": "%02d:%02d %02d.%02d.%d",
+        "va": "0x1212C994",
+        "pushed_at": [
+          "0x12088397"
+        ]
+      },
+      {
+        "string": "BT_SCRN ",
+        "va": "0x1212C9AC",
+        "pushed_at": [
+          "0x12088532"
+        ]
+      },
+      {
+        "string": "BT_INFO ",
+        "va": "0x1212C9B8",
+        "pushed_at": [
+          "0x12088576"
+        ]
+      },
+      {
+        "string": "\\n%02d:%02d %02d.%02d.%d",
+        "va": "0x1212C9C4",
+        "pushed_at": [
+          "0x120885E1"
+        ]
+      },
+      {
+        "string": "game_load %d",
+        "va": "0x1212C9DC",
+        "pushed_at": [
+          "0x12088CC9"
+        ]
+      },
+      {
+        "string": "game_save (%s), %d",
+        "va": "0x1212C9EC",
+        "pushed_at": [
+          "0x12088D3E"
+        ]
+      },
+      {
+        "string": "scripts\\ui\\save_load_menu.scr",
+        "va": "0x1212CAC8",
+        "pushed_at": [
+          "0x1208941C"
+        ]
+      },
+      {
+        "string": "save_slot_focus.ssh",
+        "va": "0x1212CAB4",
+        "pushed_at": [
+          "0x1208940C"
+        ]
+      },
+      {
+        "string": "engineres\\interface\\save_load_menu\\slots",
+        "va": "0x1212CA30",
+        "pushed_at": [
+          "0x120893BE"
+        ]
+      }
     ],
     "control": "every string resolved to at least one push site; there are no unresolved strings in the cluster",
     "independently_confirms": "0x1208830A and 0x120884B4, recorded in evidence/client-save-subsystem-20261003.json before the suspected mapping defect was raised"
@@ -75,12 +230,35 @@
     "status": "PROVEN_STATIC (addresses) / HYPOTHESIS (function boundaries)",
     "range": "0x12088300 - 0x12088E00",
     "role_map": [
-      {"range": "0x12088300-0x12088400", "role": "builds the slot path and formats the save label timestamp", "evidence": "pushes Saves\\slot%d.sav and %02d:%02d %02d.%02d.%d"},
-      {"range": "0x120884B4", "role": "second slot-path consumer (load side)", "evidence": "second push of Saves\\slot%d.sav"},
-      {"range": "0x12088500-0x12088600", "role": "writes the BT_SCRN and BT_INFO chunks", "evidence": "pushes BT_SCRN, BT_INFO and the newline-prefixed timestamp format"},
-      {"range": "0x12088CC9 / 0x12088D3E", "role": "load and save log lines", "evidence": "pushes game_load %d and game_save (%s), %d"}
+      {
+        "range": "0x12088300-0x12088400",
+        "role": "builds the slot path and formats the save label timestamp",
+        "evidence": "pushes Saves\\slot%d.sav and %02d:%02d %02d.%02d.%d"
+      },
+      {
+        "range": "0x120884B4",
+        "role": "second slot-path consumer (load side)",
+        "evidence": "second push of Saves\\slot%d.sav"
+      },
+      {
+        "range": "0x12088500-0x12088600",
+        "role": "writes the BT_SCRN and BT_INFO chunks",
+        "evidence": "pushes BT_SCRN, BT_INFO and the newline-prefixed timestamp format"
+      },
+      {
+        "range": "0x12088CC9 / 0x12088D3E",
+        "role": "load and save log lines",
+        "evidence": "pushes game_load %d and game_save (%s), %d"
+      }
     ],
-    "save_load_menu_ui": {"script": "scripts\\ui\\save_load_menu.scr (pushed 0x1208941C)", "script_shell": "save_slot_focus.ssh (pushed 0x1208940C)", "asset_paths_pushed_at": ["0x120893BE slots", "0x120893BE region also loads background and back"]}
+    "save_load_menu_ui": {
+      "script": "scripts\\ui\\save_load_menu.scr (pushed 0x1208941C)",
+      "script_shell": "save_slot_focus.ssh (pushed 0x1208940C)",
+      "asset_paths_pushed_at": [
+        "0x120893BE slots",
+        "0x120893BE region also loads background and back"
+      ]
+    }
   },
   "tag_absence_still_open": {
     "status": "PROVEN_STATIC",
@@ -88,7 +266,6 @@
     "lead": "the other chunks must be written by another module; locating that module's writer is the natural next probe"
   },
   "supersedes": {
-    "evidence/save-serializer-strings-20261003.json": "its 'tooling_correction' block, which claimed a PE section-mapping defect and withdrew the 0x1208830A / 0x120884B4 consumers. RETRACTED - the mapping was correct and the earlier xref report was right; the zero-result came from an off-by-one slice in the scanner itself.",
     "evidence/save-serializer-strings-20261003.json": "its interpolated string-cluster VAs, replaced by measured values above"
   },
   "method_lessons": [
@@ -96,5 +273,104 @@
     "Two independent defects existed in sequence - first a suspected mapping error that was actually fine, then a real off-by-one slice error. Diagnosing from the failure mode rather than from the first plausible cause would have been faster.",
     "Section names in the PE header are not evidence about where data lives; these strings are in .data1."
   ],
-  "not_done": "String references and immediate values only. No full disassembly or control-flow reconstruction of the save functions was performed."
+  "not_done": "String references, aligned instruction decoding at the two 104-sites, and one call target resolved per site. No full control-flow reconstruction of the save functions.",
+  "disassembly_correction": {
+    "status": "PROVEN_STATIC - verified instruction-by-instruction from raw bytes",
+    "why": "an earlier linear byte sweep was not instruction-aligned and decoded unaligned bytes as opcodes, producing a bogus 'push imm32 = 0xec4be852' at 0x12088332. That bogus value is WITHDRAWN and was never published as an address.",
+    "aligned_sequence_at_slot_path": {
+      "va": "0x1208832E",
+      "raw_bytes": "53 6a 01 6a 68 52 e8 4b ec 05 00 53 e8 7d e4 05 00 83 c4 14 8b 85 70 fd",
+      "instructions": [
+        {
+          "va": "0x1208832E",
+          "bytes": "53",
+          "text": "push ebx"
+        },
+        {
+          "va": "0x1208832F",
+          "bytes": "6a 01",
+          "text": "push $1"
+        },
+        {
+          "va": "0x12088331",
+          "bytes": "6a 68",
+          "text": "push $104"
+        },
+        {
+          "va": "0x12088333",
+          "bytes": "52",
+          "text": "push edx"
+        },
+        {
+          "va": "0x12088334",
+          "bytes": "e8 4b ec 05 00",
+          "text": "call 0x120E6F84",
+          "rel32": 388171
+        },
+        {
+          "va": "0x12088339",
+          "bytes": "53",
+          "text": "push ebx"
+        },
+        {
+          "va": "0x1208833A",
+          "bytes": "e8 7d e4 05 00",
+          "text": "call 0x120E6C1C",
+          "rel32": 386173
+        },
+        {
+          "va": "0x1208833F",
+          "bytes": "83 c4 14",
+          "text": "add esp, 0x14"
+        }
+      ],
+      "argument_ordering": "cdecl pushes right-to-left, so the call at 0x12088334 receives (edx, 104, 1) - pointer, size, value, which is a memset-shaped 104-byte fill",
+      "correction_of_a_review_claim": "a review asserted the call sits at 0x12088333 with bytes 'e8 4b ec 05 00' and target 0x12136F83. Measured: byte 0x12088333 is 0x52 (push edx); the e8 opcode is at 0x12088334; the correct target is 0x120E6F84. 0x12136F83 is not reachable from these bytes."
+    },
+    "second_104_site": {
+      "va": "0x1208851F",
+      "raw_bytes": "6a 68 e8 7e 8d f7 ff 8d 4d dc 8d 45",
+      "instructions": [
+        {
+          "va": "0x1208851F",
+          "bytes": "6a 68",
+          "text": "push $104"
+        },
+        {
+          "va": "0x12088521",
+          "bytes": "e8 7e 8d f7 ff",
+          "text": "call 0x120012A4",
+          "rel32": -553090
+        },
+        {
+          "va": "0x12088526",
+          "bytes": "8d 4d dc",
+          "text": "lea ecx, [ebp-0x24]"
+        },
+        {
+          "va": "0x12088529",
+          "bytes": "8d 45",
+          "text": "lea eax, [ebp-...]"
+        }
+      ],
+      "reading": "a single-argument call taking 104, inside the BT_SCRN/BT_INFO function - consistent with an allocation of the 104-byte header record"
+    },
+    "104_constant_scope": {
+      "status": "PROVEN_STATIC",
+      "finding": "'6a 68' (push $104) occurs at exactly two sites in 0x12088000-0x12089000: 0x12088331 and 0x1208851F - both inside the save module",
+      "significance": "104 appears in exactly the two places that need it: slot-path construction and the BT_SCRN/BT_INFO record writer, matching the 104-byte on-disk header verified in all ten save files",
+      "interpretation_status": "that these 104s are the header size specifically is a STRONG_INFERENCE from convergence, not a proof that the callee is the header writer"
+    },
+    "control_test_recorded": {
+      "status": "PROVEN_STATIC",
+      "finding": "an external review independently confirmed VA 0x1208830A and 0x12088331 are valid under the corrected mapping: .text has VirtualAddress == PointerToRawData == 0x1000 with SizeOfRawData 0xF1000, so VA 0x1208830A maps to file offset 0x8830A inside .text",
+      "effect": "the header convergence needs no withdrawal; the strings are in .data1 (VA 0x122000, raw 0x107000) and were rescanned successfully"
+    },
+    "resource_tree_status": {
+      "status": "PROVEN_STATIC",
+      "finding": "'engineres\\' and 'scripts\\ui\\' do not exist on disk in either runtime/disposable/base/game or E:/Games/zlato2 - the resource tree is packed and not unpacked",
+      "corollary": "scripts\\ui\\save_load_menu.scr cannot be read directly from disk; it must come from the archive extraction path",
+      "corroboration": "this independently supports the non-multiplayer reading of BT_PNAME, whose .scr / age / pos tokens are script binding names matching the scripts\\ui\\*.scr convention"
+    }
+  }
 }
