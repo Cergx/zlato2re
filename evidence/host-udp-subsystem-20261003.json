@@ -267,13 +267,14 @@
     },
     "iid_probe": {
       "pushed_argument": "0x443280",
-      "bytes": "BC C6 D7 57 56 23 D3 11 8E 9D 00 C0 4F 68 44 AE",
+      "bytes": "BC C6 D7 57 56 23 D3 11 8E 9D 00 C0 4F 68 44 AE (correct GUID split: Data1=0x57D7C6BC, Data2=0x2356, Data3=0x11D3, Data4={8E,9D,00,C0,4F,68,44,AE})",
       "data1": "0x57D7C6BC",
       "data2": "0x11D32356",
       "data3": "0xC0009D8E",
       "data4": "0x684F/0xAE44",
       "verdict": "does NOT match the well-known IID_IDirectInput8 value BF798031-483A-4DA2-AFAA-C7C533FD6B6A",
-      "status": "UNKNOWN - the GUID is recorded verbatim but is not identified. The DirectInput major version (7 vs 8) is therefore NOT claimed."
-    }
+      "status": "WITHDRAWN - 0x443280 is not a REFIID. It is pushed at 0x40B2D8, after the DirectInputCreateEx call at 0x40B2BA returns, and belongs to the following vtable call at 0x40B2E3. See evidence/host-networking-20261003.json for the correction."
+    },
+    "refiid_search": "no immediate .rdata push precedes 0x40B2BA, and neither the IID_IDirectInput8 nor IID_IDirectInput7 byte pattern occurs anywhere in GoldenLand.exe. The DirectInput version is UNKNOWN and is not claimed."
   }
 }
