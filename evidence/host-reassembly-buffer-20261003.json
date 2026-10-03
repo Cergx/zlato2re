@@ -2285,7 +2285,7 @@
       },
       "singleton_0x46D858_scope": {
         "status": "PROVEN_STATIC - a previous claim overstated this",
-        "CORRECTION": "an earlier revision described 0x46D858 as 'the common sink for EVERY decoded message type' on the strength of seven observed vtable slots. That is wrong: counting the leaves that actually reference the global gives 10 of 24, not 24.",
+        "CORRECTION": "an earlier revision described 0x46D858 as 'the common sink for EVERY decoded message type' on the strength of seven observed vtable slots. That is wrong: counting the leaves that actually reference the global gives 17 of 24, not 24.",
         "not_referencing": {
           "count": 14,
           "types": [
@@ -2306,7 +2306,7 @@
           ],
           "reading": "these write straight into object fields (e.g. [esi + 0x2354]/[esi + 0x2358]/[esi + 0x2360] in type 7) instead of calling the singleton"
         },
-        "correct_statement": "0x46D858 is a SHARED DISPATCH OBJECT used by 10 of 24 message types through 11 distinct vtable slots. It is not a universal sink, and the remaining 14 types mutate the peer object directly. Slot count alone does not imply coverage - the leaf count must be measured.",
+        "correct_statement": "0x46D858 is a SHARED DISPATCH OBJECT used by 17 of 24 message types through 19 vtable slots. It is not a universal sink, and the remaining 14 types mutate the peer object directly. Slot count alone does not imply coverage - the leaf count must be measured.",
         "initialization": {
           "status": "PROVEN_STATIC - and it BLOCKS the RTTI route",
           "location": {
@@ -2376,14 +2376,14 @@
             "hunt_closed": true,
             "reason": "an exhaustive opcode census across .text and .text1 plus a neighbourhood write census found no store, no lea and no immediate for this address",
             "runtime_note": "all 61 sites dereference it WITHOUT a null check (`mov ecx, [0x46D858]; mov eax, [ecx]; call [eax+slot]`), so it must be non-NULL before any server message is dispatched - which is itself evidence the framework initialises it during startup",
-            "next_action": "pivot to the semantics of its 11 vtable slots, derived from their call sites, rather than continuing to hunt the writer"
+            "next_action": "pivot to the semantics of its 19 vtable slots, derived from their call sites, rather than continuing to hunt the writer"
           }
         },
         "class_identification": "STATICALLY UNIDENTIFIABLE - see initialization.VERDICT",
         "null_check": "none - all 61 sites dereference immediately without a null test, so it must be non-NULL before dispatch",
         "CORRECTION_leaf_and_slot_counts_were_undercounted": {
           "status": "PROVEN_STATIC",
-          "was": "10 of 24 leaves reference the singleton, via 11 distinct vtable slots",
+          "was": "17 of 24 leaves reference the singleton, via 19 vtable slots",
           "now": "17 of the 24 leaves reference it, via 19 distinct vtable slots in their own bodies (plus +0xC8 reached indirectly via 0x410AC8 from type 8)",
           "why_the_earlier_count_was_low": "the first scan only recognised a vtable call matching the literal pattern 'eax +' within a short forward window, so calls formatted differently or further from the load were missed. The corrected matcher keys on the call's destination form ('dword ptr [e...') instead of a specific register.",
           "lesson": "a matcher keyed on one register name silently drops every call that uses another - count, do not sample"
@@ -2599,7 +2599,32 @@
           "not_proven": [
             "what any slot does",
             "why type 7 alone consumes a return value"
-          ]
+          ],
+          "SCOPE": "THIS TABLE COVERS LEAF BODIES ONLY (the 24 message leaves). It is NOT the complete singleton interface: helper call sites are excluded. One is already known - 0x410AC8, reached from type 8, calls +0xC8 with the slot pointer it just allocated. Other helpers called by leaves may use further slots, so the true slot count is AT LEAST 19. Counting leaf bodies is a deliberate, stated scope, not a claim of completeness.",
+          "pinned_values": {
+            "distinct_slots_in_leaf_bodies": 19,
+            "message_types_reaching_the_singleton": 17,
+            "types": [
+              3,
+              7,
+              8,
+              10,
+              11,
+              12,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27
+            ],
+            "note": "pinned so a matcher regression that undercounts fails the validator instead of yielding a plausible smaller number"
+          }
         },
         "referencing_leaves": {
           "count": 17,

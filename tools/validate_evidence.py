@@ -2,9 +2,10 @@
 
 Beyond JSON well-formedness, this asserts the CONSISTENCY INVARIANTS that have been
 violated repeatedly across iterations: supersession claims must not survive beside the
-text they contradict, and the shape tally must sum to 24 with no type in two kinds.
-Failures are loud, so a future supersession cannot silently leave contradictory prose
-behind - this replaces a multi-turn manual grep-and-patch loop.
+text they contradict, and tallies must be pinned so a matcher that silently drops
+records fails here instead of producing a plausible smaller number.
+
+Run before every commit:  python tools/validate_evidence.py
 """
 import json
 import pathlib
@@ -33,10 +34,12 @@ for f in files:
     except Exception as e:
         failures.append(f'{f.name}: invalid JSON: {e}')
 
-# 1. shape tally: every leaf in exactly one kind
 if SHAPE in parsed:
-    res = parsed[SHAPE].get('message_dispatcher', {}).get(
-        'leaf_shape_classification', {}).get('results', {})
+    root = parsed[SHAPE].get('message_dispatcher', {})
+    shape = root.get('leaf_shape_classification', {})
+
+    # 1. shape tally: every leaf in exactly one kind
+    res = shape.get('results', {})
     if res:
         listed = {}
         for kind, v in res.items():
@@ -52,34 +55,52 @@ if SHAPE in parsed:
                 check(v.get('count') == len(v['types']),
                       f'{kind}: count {v.get("count")} != len(types) {len(v["types"])}')
 
-# 2. no surviving "length-prefixed" claim ABOUT type 20, unless it negates/supersedes
-if (EV / SHAPE).exists():
-    blob = (EV / SHAPE).read_text(encoding='utf-8')
-    for m in re.finditer(r'[^"]*length-prefixed[^"]*', blob, re.I):
-        frag = m.group(0)
-        low = frag.lower()
-        if 'type 20' in low or '0x411554' in low:
-            ok = any(k in low for k in ('not length-prefixed', 'recorded as', 'was wrong',
-                                        'superseded', 'fixed-size'))
-            check(ok, f'type 20 still described as length-prefixed: ...{frag[-110:]}')
+    # 1b. singleton slot table pinned - it regressed 11 -> 19 once because the
+    #     matcher keyed on one register name and silently dropped other vtable calls.
+    sc = shape.get('singleton_0x46D858_scope', {})
+    tbl = sc.get('slot_interface_table', {})
+    pv = tbl.get('pinned_values', {})
+    if tbl and pv:
+        slots = tbl.get('slots', [])
+        got_types = sorted({t for e in slots for t in e.get('types', [])})
+        check(len(slots) == pv.get('distinct_slots_in_leaf_bodies'),
+              f'slot table has {len(slots)} rows, pinned at '
+              f'{pv.get("distinct_slots_in_leaf_bodies")}')
+        check(len(got_types) == pv.get('message_types_reaching_the_singleton'),
+              f'slot table covers {len(got_types)} types, pinned at '
+              f'{pv.get("message_types_reaching_the_singleton")}')
+        check(got_types == pv.get('types'), 'pinned type list does not match the table rows')
+        check(all('return_used' in e and 'args' in e for e in slots),
+              'every slot row must record args and return_used (the interface, not just a count)')
+        check('SCOPE' in tbl, 'the slot table must state its scope (leaf bodies only, not the full interface)')
+        ref = sc.get('referencing_leaves', {})
+        if ref:
+            check(ref.get('count') == pv.get('message_types_reaching_the_singleton'),
+                  f"referencing_leaves.count={ref.get('count')} disagrees with the pinned figure")
 
-# 3. the state file must carry the current tally, not a superseded one.
-#    Lines that QUOTE a stale tally as an example are exempt via a leading marker.
-if STATE.exists():
-    # A stale tally FAILS only where it is asserted as the current classification.
-    # Lines that discuss the check itself, or explicitly mark a claim superseded, are
-    # exempt - otherwise quoting the bad string would trip the rule (self-match).
-    EXEMPT = ('validate_evidence', 'SUPERSEDED', 'validator-example', 'CLAIM')
-    for line in STATE.read_text(encoding='utf-8').split('\n'):
-        if any(e in line for e in EXEMPT) or line.lstrip().startswith(('>', '#')):
-            continue
-        # require the number to be part of a shape tally, e.g. "19 FIXED" / "FIXED 19"
-        if re.search(r'\b(?:19 FIXED|FIXED 19)\b', line):
-            failures.append(f'state asserts stale FIXED=19: {line.strip()[:140]}')
-        if re.search(r'\b(?:5 ARRAY_SERVER|ARRAY_SERVER 5)\b', line):
-            failures.append(f'state asserts stale ARRAY_SERVER=5: {line.strip()[:140]}')
-        if 'ARRAY (types 19, 21, 22, 23)' in line and 'ARRAY_CONSTANT' not in line:
-            failures.append(f'state has unsplit ARRAY tally: {line.strip()[:140]}')
+    # 2. no surviving "length-prefixed" claim ABOUT type 20 unless it negates/supersedes
+    if (EV / SHAPE).exists():
+        blob = (EV / SHAPE).read_text(encoding='utf-8')
+        for m in re.finditer(r'[^"]*length-prefixed[^"]*', blob, re.I):
+            frag = m.group(0)
+            low = frag.lower()
+            if 'type 20' in low or '0x411554' in low:
+                ok = any(k in low for k in ('not length-prefixed', 'recorded as', 'was wrong',
+                                            'superseded', 'fixed-size'))
+                check(ok, f'type 20 still described as length-prefixed: ...{frag[-110:]}')
+
+    # 3. superseded tallies must not survive anywhere in the state file
+    if STATE.exists():
+        EXEMPT = ('validate_evidence', 'SUPERSEDED', 'validator-example', 'CLAIM')
+        for line in STATE.read_text(encoding='utf-8').split('\n'):
+            if any(e in line for e in EXEMPT) or line.lstrip().startswith(('>', '#')):
+                continue
+            if re.search(r'\b(?:19 FIXED|FIXED 19)\b', line):
+                failures.append(f'state asserts stale FIXED=19: {line.strip()[:140]}')
+            if re.search(r'\b(?:5 ARRAY_SERVER|ARRAY_SERVER 5)\b', line):
+                failures.append(f'state asserts stale ARRAY_SERVER=5: {line.strip()[:140]}')
+            if re.search(r'\b10 of 24\b|\b11 (?:distinct )?vtable slots\b', line):
+                failures.append(f'state carries a superseded singleton count: {line.strip()[:140]}')
 
 print(f'evidence files: {len(files)}')
 print(f'failures: {len(failures)}')
