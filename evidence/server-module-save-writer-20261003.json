@@ -845,10 +845,31 @@
         "search_done": "every instruction in .text and .text1 was decoded from real boundaries and filtered for the three globals 0x14088E14 (G1), 0x14088E18 (G2) and 0x140891BC (FACTORY).",
         "reads": "all three are READ frequently - FACTORY 0x140891BC alone has 24+ load sites; G1/G2 are read at the record-consuming site and elsewhere",
         "writes": "**ZERO direct writes** to any of the three (no `mov [imm], ...` with these as destination)",
-        "location_constraint": "their RVAs are 0x88E14 / 0x88E18 / 0x891BC, which fall in the **GAP between .data (ends RVA 0x7FF00) and .data1 (starts RVA 0x8C000)** - a zero-filled, BSS-like region with no section backing it. So the globals hold no initialised pointer in the file; they are populated at runtime.",
-        "implication": "because there are no direct writes and no initial value, they cannot be populated by a normal constructor I could read from .data. They are most likely written through a **computed address** - e.g. an array base plus an index, or a bulk initialisation loop - so reading 'the vtable from the constructor' is not available.",
-        "next_route_revised": "recover the concrete type from the CALL SIDE instead: the vtable is at `[ecx]` immediately before `call [ebx+8]` at 0x140329A4, and the SAME object is used by many call sites. Enumerate `[ecx+8]` targets is not possible statically, but a **vtable-based type fingerprint** - which slots are non-null across all call sites - may identify the class. Alternatively dump the globals from a live process, which this mode forbids.",
-        "not_proven": "the concrete type of the 0x14088E14 object remains UNKNOWN"
+        "CORRECTION_section_and_values": {
+          "status": "PROVEN_STATIC - both the section error and the pointer premise are corrected",
+          "error_1_rawsize_vs_vsize": "I concluded the globals sat in a 'GAP between .data and .data1' by comparing against `.data`'s **rawsize** (28,672). The virtual extent is what governs VA lookup: `.data` has va=495,616 and **vsize=74,652**, so it ends at RVA 0x8B234 and **does** cover 0x88E14. There is no gap. For `.data` va == rawptr, so file offset == RVA.",
+          "actual_values_read_from_the_image": {
+            "0x14088E14 (G1)": {
+              "file_offset": "0x88E14",
+              "value": "**0x00000000 (NULL)**"
+            },
+            "0x14088E18 (G2)": {
+              "file_offset": "0x88E18",
+              "value": "**0x00000000 (NULL)**"
+            },
+            "0x140891BC": {
+              "file_offset": "0x891BC",
+              "value": "**0x3D753D68**"
+            }
+          },
+          "error_2_0x140891BC_is_NOT_a_pointer": "0x3D753D68 is far outside the module's address space, and as an IEEE-754 single it is approximately **0.0596**. So `0x140891BC` is **floating-point data, not a factory pointer** - the earlier 'FACTORY' label was wrong, and `mov eax,[0x140891BC]` reads a float field, not an object.",
+          "corrected_conclusion": "G1 and G2 are genuinely **NULL in the file**, so they really are populated at runtime - but by a mechanism other than a readable constructor, and the location argument I gave for it was wrong. The concrete type of the 0x14088E14 object therefore **cannot** be recovered by reading a stored pointer out of the image, because no pointer is stored.",
+          "still_open": [
+            "the concrete type behind `call [ebx+8]` at 0x140329A4",
+            "what populates G1/G2 at runtime - a computed address or a bulk init loop, not a direct `mov [imm], ...`"
+          ],
+          "route_status": "the original 'read the vtable from the constructor' route is closed, but now for a CORRECT reason (the globals are NULL, not because they sit in a gap). A live dump would settle it and is forbidden in this mode."
+        }
       }
     }
   }
