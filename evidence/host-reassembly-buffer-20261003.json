@@ -83,21 +83,20 @@
     "connection_made_this_pass": "an earlier pass recorded `mov [edx + 0x2008], ebp` in the receive path without identifying the field; the helper pair at 0x4127EC/0x412820 gives that field its meaning"
   },
   "what_a_reimplementation_gets": [
-    "a little-endian byte-stream writer: reserve(n) returns a cursor pointer, emit_u16 writes 2 bytes LSB-first, emit_u32 writes 4",
-    "reserve is also called directly with width 1, implying a plain byte writer",
-    "layout: data at the object base, overflow flag at +0x2001, total capacity at +0x2004, cursor at +0x2008",
-    "reserve's overflow behaviour: sets +0x2001, rewinds the cursor to 0, then still advances it to n",
-    "set_contents(src, len): replaces the contents, silently doing nothing if len exceeds capacity",
-    "NOT established: any relationship between this object and inbound packet reassembly, and no explanation for the receiver's shift-based header decode"
+    "a bidirectional little-endian stream: reserve(n) + emit_u16/emit_u32 write at +0x2008, the read family reads at +0x200C",
+    "field map: data at base, overflow flag +0x2001, capacity +0x2004, write cursor +0x2008, read cursor +0x200C",
+    "read helpers bounded by `cursor + width <= +0x2008`, so reads are checked against the WRITE cursor - the reader and writer share one length",
+    "reader call-site counts far exceed writer counts (109/54/38 vs 64/37)"
   ],
   "open": [
-    "whether the object at [esp + 0x255C] in the receive path is this serializer, a separate receive buffer, or something else",
-    "what protocol the 101 emit sites serialise",
-    "the receive-side counterpart: the inbound parser has not been located",
-    "why the receiver extracts the header length with `sar esi, 4` rather than a mask - no sender-side explanation is established",
+    "the exact semantics of each read helper, including the byte order used to reassemble values",
+    "whether the read helpers advance +0x200C before or after the bounds check",
+    "0x4133E0's role in the 'declare then emit' pattern",
+    "how the two cursors are reset between messages",
+    "why the UDP receiver decodes the header with `sar esi, 4` rather than a mask - still unexplained",
     "the packet body after the 4-byte header, still undecoded"
   ],
-  "not_done": "Object layout, helper semantics and byte order only. The message protocol and the receive object's identity were not resolved.",
+  "not_done": "Layout, cursor families and call-site counts. Individual helper bodies and the message protocol were not decoded.",
   "CORRECTION_overflow_policy": {
     "status": "PROVEN_STATIC",
     "withdrawn_claim": "An earlier revision stated the two helpers have 'contradictory overflow policies - append silently drops, reserve flags and rewinds' and presented this as an asymmetry a reimplementation must preserve.",
@@ -160,6 +159,69 @@
       ],
       "decisive_test": "if the format were MSB-first the shift would have to precede the first store; in both emitters the first store happens before any shift",
       "WITHDRAWN_framing_story": "The earlier claim that 'a big-endian writer packs length<<4, which is why the receiver shifts rather than masks' is WITHDRAWN. It was built on the inverted fact and has no support. The receiver's `sar esi, 4` remains a PROVEN_STATIC observation about the receiver; no sender-side explanation for it is established."
+    }
+  },
+  "read_side_family": {
+    "status": "PROVEN_STATIC",
+    "finding": "the object carries a SECOND, independent read cursor at +0x200C, distinct from the write cursor at +0x2008. A family of read helpers bounded against +0x2008 serves 109, 54, 38, 12, 8 and 5 call sites - the structural mirror of the emit_u16 (64) and emit_u32 (37) writers.",
+    "method": "call-site counting over the whole code section, not proximity to recvfrom. Every helper whose first instructions reference +0x200C was enumerated and ranked by how many sites call it. This is the technique that settled the emitter roles earlier; it identifies the readers without needing an ambiguous role judgement.",
+    "new_field": {
+      "offset": "+0x200C",
+      "type": "u32",
+      "name": "read cursor",
+      "evidence": "read at 0x412E48, 0x412E6C, 0x412E90, 0x412EC4, 0x412EF8; always followed by `lea eax, [edx + N]` then a bounds check against +0x2008",
+      "significance": "the serializer is genuinely bidirectional - a write cursor and a read cursor over the same buffer",
+      "corrects": "the earlier layout listed only +0x2001, +0x2004 and +0x2008"
+    },
+    "read_helper_family": [
+      {
+        "address": "0x412E6C",
+        "sites": 109,
+        "shape": "mov edx, [ecx+0x200C] / lea eax, [edx+1] / cmp eax, [ecx+0x2008] / jg",
+        "inferred_width": 1
+      },
+      {
+        "address": "0x412E90",
+        "sites": 54,
+        "shape": "mov ebx, [ecx+0x200C] / lea eax, [ebx+2] / cmp eax, [ecx+0x2008]",
+        "inferred_width": 2
+      },
+      {
+        "address": "0x412EF8",
+        "sites": 38,
+        "shape": "mov edx, [ecx+0x200C] / lea ebp, [edx+4] / cmp ebp, [ecx+0x2008]",
+        "inferred_width": 4
+      },
+      {
+        "address": "0x412F40",
+        "sites": 12,
+        "shape": "push esi / push ebx / xor eax, eax",
+        "inferred_width": "unknown - larger or variable"
+      },
+      {
+        "address": "0x412EC4",
+        "sites": 8,
+        "shape": "mov ebx, [ecx+0x200C] / lea eax, [ebx+2] / cmp eax, [ecx+0x2008]",
+        "inferred_width": 2
+      },
+      {
+        "address": "0x412E48",
+        "sites": 5,
+        "shape": "mov edx, [ecx+0x200C] / lea eax, [edx+1] / cmp eax, [ecx+0x2008]",
+        "inferred_width": 1
+      }
+    ],
+    "width_inference_status": "the `lea` displacement (+1, +2, +4) indicates the byte width each helper consumes, but this is an inference from the displacement alone. Each helper's body was NOT fully decoded in this pass, so the exact read semantics (byte order of the reassembled value, failure behaviour on underflow) remain UNKNOWN.",
+    "symmetry_with_emitters": "writers: emit_u16 64 sites, emit_u32 37 sites, reserve 19 sites. readers: 109 sites at width 1, 54 at width 2, 38 at width 4, plus smaller families. The reader side is more heavily used than the writer side, which is consistent with an object that is both filled by the game and read back frequently - e.g. a message that is serialised once and parsed many times.",
+    "emit_caller_pattern": {
+      "observation": "emit_u16 callers typically `push N` then `call 0x4133E0` then `push value; mov ecx, ebp; call 0x412854`",
+      "reading": "0x4133E0 is invoked with the same width constants that reserve receives, suggesting it sizes or checks a field before the typed emit writes it - a 'declare field then write it' pattern",
+      "not_proven": "0x4133E0's role; it was not decoded in this pass"
+    },
+    "correction_to_the_object_layout": {
+      "status": "PROVEN_STATIC",
+      "detail": "the object's field list is now five entries, not three: +0x2001 overflow flag, +0x2004 total capacity, +0x2008 write cursor, +0x200C read cursor, and the data at the object base",
+      "was": "an earlier revision listed only +0x2001, +0x2004 and +0x2008 and described the object purely as an output serializer"
     }
   }
 }
