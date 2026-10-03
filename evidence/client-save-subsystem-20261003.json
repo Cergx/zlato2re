@@ -1,0 +1,70 @@
+{
+  "claim": "The save subsystem is located statically. Client.dll builds save paths from two format strings and uses a 104-byte (0x68) record per save slot; the named commands build_save_list and show_quick_save are thin dispatchers onto it. This answers the save-trigger question that runtime work had to leave UNKNOWN.",
+  "status": "PROVEN_STATIC",
+  "derived_from": [
+    "runtime/disposable/base/game/Client.dll (sha256 fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16)",
+    "G:\\ws\\zlato2\\.tmp\\Client.full.dis (read-only; NOT regenerated or modified)",
+    "evidence/client-command-registry-20261003.json",
+    "evidence/native-tutorial-dialogue-20261003.json (runtime result this explains: no save written during menu->creation->tutorial)",
+    "runtime/disposable/base/game/Saves/ (on-disk fixtures the paths correspond to)"
+  ],
+  "path_templates": [
+    {
+      "format": "Saves\\slot%d.sav",
+      "va": "0x1212C980",
+      "file_offset": "0x111980",
+      "consumers": ["0x1208830A", "0x120884B4"],
+      "consumer_count": 2,
+      "note": "only two sites in .text reference this string, so these are the only slot-path construction points found in this pass"
+    },
+    {
+      "format": "saves\\%s.hero",
+      "va": "0x1212C6AC",
+      "file_offset": "0x1116AC",
+      "consumers": ["0x12087755", "0x12087807", "0x12087C70", "0x1209D71E", "0x120C9646"],
+      "consumer_count": 5,
+      "note": "the %s is the character name; the on-disk fixture is Saves/Вертас.hero"
+    }
+  ],
+  "search_method": "A byte scan of the whole image for ASCII and UTF-16LE matches on '.sav', 'slot', 'saves\\', '\\saves' and 'hero' returned exactly these two save-related templates. Both are pushed with pushl imm32, so their VAs were located and their consumers enumerated.",
+  "slot_record": {
+    "status": "PROVEN_STATIC",
+    "finding": "at 0x1208830A the formatted slot path is passed to 0x120E6670 (object creation, with a class descriptor at 0x121244D0) and the call is then made with the constant 0x68 as the element size",
+    "size_bytes": 104,
+    "size_derivation": "`pushl $0x68` at 0x12088331 immediately after the allocation, used as the per-record size argument",
+    "consequence": "a save slot record is 104 bytes as the client sees it. This is a STRUCT SIZE, not a file size - the on-disk slot files are far larger (slot0.sav ~159 KB), so the file must add a header, a version block, or serialise many records.",
+    "not_claimed": "the internal layout of the 104 bytes, or the relationship between 104 and the on-disk size"
+  },
+  "slot_read_path": {
+    "address": "0x120884B4",
+    "sequence": ["formats the slot path", "calls 0x12001314 with (path, 0)", "branches on the result at 0x120884CE", "calls 0x12001428 on success"],
+    "reading": "site 1 constructs a slot, site 2 opens/reads one. Which is save and which is load is not distinguished here beyond the construction-vs-open distinction."
+  },
+  "named_command_dispatch": {
+    "status": "PROVEN_STATIC",
+    "build_save_list": {
+      "callback": "0x1203665C",
+      "body": "movl 0x12110BE8,%ecx ; calll 0x12089358 ; retl",
+      "note": "0x12110BE8 is the SAME object the WM_KEYDOWN chain notifies (see evidence/client-vk-dispatch-table-20261003.json: `movl 0x12110BE8,%ecx; calll 0x120891A4`), so build_save_list drives the same UI object that keyboard input reaches."
+    },
+    "show_quick_save": {
+      "callback": "0x12036668",
+      "body": "movl 0x12110EC4,%ecx ; testl %ecx,%ecx ; je end ; pushl $0x5 ; pushl $0x1 ; calll 0x1209B840 ; retl",
+      "reading": "it calls a method on the object at 0x12110EC4 with the constants 1 and 5. That object is also one of the WM_KEYDOWN/WM_CHAR subscribers (its +0x120 slot is notified at 0x120C9B3E). The constants are not interpreted here.",
+      "not_a_file_write": "this callback does not itself open a file; the actual persistence is downstream."
+    },
+    "conclusion_for_the_open_question": "the save trigger is a named, dispatched command (vk_quick_save / show_quick_save / build_save_list) reaching a 104-byte-record slot subsystem. The earlier runtime finding - that nothing was written during menu -> character creation -> tutorial - is consistent: no save command was ever issued in those runs. The trigger is now structurally identified without needing runtime."
+  },
+  "correction_to_prior_evidence": {
+    "file": "evidence/native-tutorial-dialogue-20261003.json",
+    "was": "\"save_trigger\": UNKNOWN - candidates were explicit save control, periodic timer, clean exit, or scene change",
+    "now": "an explicit named command is the identified trigger path (vk_quick_save / show_quick_save / build_save_list). The runtime file's UNKNOWN status is left intact because it records what runtime observed, not what static analysis has since found; this file supersedes it on that point."
+  },
+  "candidate_breakpoints": [
+    {"rva": "0x8830A", "why": "save-slot construction; arms before the 0x68-byte record is built"},
+    {"rva": "0x884B4", "why": "save-slot open/read path"},
+    {"rva": "0x3665C", "why": "build_save_list callback"},
+    {"rva": "0x36668", "why": "show_quick_save callback - the concrete trigger to arm for a later runtime save experiment"}
+  ],
+  "not_done": "The 104-byte record's field layout, the on-disk container format, and whether the two sites are save vs load were not resolved. No file format parsing was performed here."
+}

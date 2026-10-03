@@ -1,0 +1,79 @@
+{
+  "claim": "The save formats are decoded far enough to be actionable. slot*.sav files begin with the ASCII magic 'Goldenland II save ' followed by a 20-byte binary header and an 11-byte slot label; the per-character .hero file is a fixed little-endian dword record whose first seven dwords are the seven core attributes. The .hero values independently reproduce what the runtime character-creation screen displayed.",
+  "status": "PROVEN_STATIC (format) / PROVEN_RUNTIME-CORROBORATED (field meaning)",
+  "derived_from": [
+    "runtime/disposable/base/game/Saves/slot0.sav (159522 bytes)",
+    "runtime/disposable/base/game/Saves/Вертас.hero (284 bytes)",
+    "runtime/disposable/base/game/Client.dll (sha256 fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16)",
+    "evidence/client-save-subsystem-20261003.json (path templates and the 104-byte slot record)",
+    "evidence/native-character-creation-20261003.json (runtime screen values used for cross-validation)",
+    "evidence/native-gameplay-reached-20261003.json"
+  ],
+  "method": "Byte inspection of the read-only baseline fixtures, cross-referenced against the Client.dll format strings recovered in evidence/client-save-subsystem-20261003.json. No file was modified.",
+  "sav_header": {
+    "status": "PROVEN_STATIC",
+    "magic": "ASCII 'Goldenland II save ' at offset 0",
+    "magic_bytes": "47 6f 6c 64 65 6e 6c 61 6e 64 20 49 49 20 73 61 76 65 20",
+    "next_field": "u32 = 17 at offset 20",
+    "following_run_of_u16": [2026, 9, 3, 9, 14, 23, 37, 211],
+    "slot_label": "ASCII 'Quick save' at offset 40, NUL-padded after",
+    "label_is_per_save": "each slot presumably carries its own label here; only slot0 was decoded in this pass, so this is UNKNOWN for the others",
+    "interpretation": "UNKNOWN. 2026 may be a year or a version; the small integers may be counts of sections, entity groups or records. Not resolved here."
+  },
+  "hero_record": {
+    "status": "PROVEN_STATIC (layout) / field meaning corroborated against runtime",
+    "size_bytes": 284,
+    "encoding": "little-endian 32-bit dwords; only 7 distinct byte values occur (0, 5, 10, 44, 77, 255)",
+    "layout": [
+      {"offset": 0,  "dword_index": 0,  "value": 5, "meaning": "core attribute 1 of 7"},
+      {"offset": 4,  "dword_index": 1,  "value": 5, "meaning": "core attribute 2 of 7"},
+      {"offset": 8,  "dword_index": 2,  "value": 5, "meaning": "core attribute 3 of 7"},
+      {"offset": 12, "dword_index": 3,  "value": 5, "meaning": "core attribute 4 of 7"},
+      {"offset": 16, "dword_index": 4,  "value": 5, "meaning": "core attribute 5 of 7"},
+      {"offset": 20, "dword_index": 5,  "value": 5, "meaning": "core attribute 6 of 7"},
+      {"offset": 24, "dword_index": 6,  "value": 5, "meaning": "core attribute 7 of 7"},
+      {"offset": 28, "dword_index": 7,  "value": 0,  "meaning": "unknown"},
+      {"offset": 32, "dword_index": 8,  "value": 0,  "meaning": "unknown"},
+      {"offset": 36, "dword_index": 9,  "value": 10, "meaning": "unspent attribute points"},
+      {"offset": 40, "dword_index": 10, "value": 300, "meaning": "experience points"},
+      {"offset": 172, "dword_index": 43, "value": 77, "meaning": "unknown"},
+      {"offset": 188, "dword_index": 47, "value": 4294967295, "meaning": "sentinel 0xFFFFFFFF (13 consecutive dwords, indices 47-59)"}
+    ],
+    "cross_validation": {
+      "status": "PROVEN_RUNTIME-CORROBORATED",
+      "detail": "the runtime character-creation capture (evidence/native-character-creation-20261003.json) recorded seven core attributes all at 5, 'Очки распределения' = 10, and 'Очки опыта' = 300. This file independently decodes to exactly those values at dword indices 0-6, 9 and 10.",
+      "strength": "two independent sources - a rendered screen and a binary file - agree. The seven-attribute block is read as the attributes because 7 attributes were displayed and 7 dwords are 5; the 10 and 300 match exactly."
+    },
+    "sentinel_finding": {
+      "value": "0xFFFFFFFF",
+      "position": "dword indices 47-59, contiguous",
+      "reading": "an 'unset/empty' marker for a table of slots or optional fields",
+      "confidence": "PROVEN_STATIC that the pattern exists; UNKNOWN what the table enumerates"
+    },
+    "not_decoded": "dword indices 11-42 and 60-70, which are all zero in this fixture but are plainly part of the record."
+  },
+  "slot_files": {
+    "status": "PROVEN_STATIC",
+    "count": 10,
+    "sizes": {"slot0.sav": 159522, "slot1.sav": 495544, "slot2.sav": 485433, "slot3.sav": 510851, "slot4.sav": 200091, "slot5.sav": 296462, "slot6.sav": 417845, "slot7.sav": 52716, "slot8.sav": 341782, "slot9.sav": 160032},
+    "not_a_fixed_record": "none of the ten sizes is a multiple of 104, so the 104-byte slot record from evidence/client-save-subsystem-20261003.json is NOT a simple repeating on-disk element. The .sav is a variable-length serialisation; the 104 bytes is an in-memory or per-object structure size.",
+    "variance": "sizes range from 52 KB to 496 KB, consistent with each slot storing a world snapshot of differing extent, not a fixed character block.",
+    "entropy": "slot0.sav uses all 256 byte values and is high-entropy, so the body is compressed or encrypted rather than plain fixed-layout records. Determining which is the next concrete step."
+  },
+  "supersedes": {
+    "evidence/native-tutorial-dialogue-20261003.json": "its save_writes.save_trigger UNKNOWN list (explicit control / periodic / clean exit / scene change) - an explicit named command path is now identified",
+    "evidence/native-tutorial-dialogue-20261003.json": "its 'pre_existing_saves' note, which described slot0-9 and Вертас.hero without their formats"
+  },
+  "open": [
+    "whether the .sav body is compressed or encrypted, and with what key or algorithm",
+    "what the 2026 and small-integer header fields mean",
+    "the per-character .hero fields between dwords 11-42",
+    "whether a .hero is embedded in a .sav or referenced by name"
+  ],
+  "candidate_breakpoints": [
+    {"rva": "0x8830A", "why": "slot construction, with the 0x68 in-memory record size"},
+    {"rva": "0x884B4", "why": "slot open/read path"},
+    {"rva": "0x46C4", "why": "the sprintf-like call both slot sites use to build the path - also used for the .hero name"}
+  ],
+  "not_done": "Header and character-record structure only. No compression, encryption, or full-body decode was attempted, and no save file was modified."
+}

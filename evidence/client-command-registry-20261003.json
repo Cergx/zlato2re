@@ -12,7 +12,14 @@
   "entrypoint_context": {
     "GetClientAPI": "0x120CA88C — the ONLY export of Client.dll (export table has exactly 1 name)",
     "what_it_does": "stores its first argument into the global 0x121112F0, zeroes a 0x58-byte struct passed by the caller, then fills that struct with ~17 Client.dll function pointers (0x120C9CC0 at +4, 0x120CA0D0 at +8, 0x120CA210 at +0xC, 0x120CA75C at +0x10, 0x120CBD3C at +0x14, and more up to +0x54)",
-    "consequence": "Client.dll is a library driven by a host that passes in an interface object; the global 0x121112F0 is that host-supplied object and is the target of the mouse-click sink at 0x120C9A62"
+    "consequence": "Client.dll is a library driven by a host that passes in an interface object; the global 0x121112F0 is that host-supplied object and is the target of the mouse-click sink at 0x120C9A62",
+    "cadence": {
+      "status": "UNKNOWN",
+      "what_is_proven": "0x120C9CC0 is installed at host_struct+0x04 by GetClientAPI and calls 0x120365E8 once, which performs the name/callback registrations.",
+      "frame_reading_is_a_hint_only": "0x120C9CC0 reads fildl 0x8C(%eax) from the host object, multiplies by the float constant at 0x12133658, and later calls 0x120C2460. A host-supplied scaled time field is consistent with a frame-delta step, which makes a per-frame tick plausible — but the cadence was NOT established and no caller/call-count was checked.",
+      "label_used": "'host-invoked client entry callback, cadence UNKNOWN'",
+      "correction": "an earlier draft of this file and the state file called it a 'per-frame callback'; that was an unearned claim and is withdrawn"
+    }
   },
   "namespaces": {
     "gv": {
@@ -271,5 +278,11 @@
     "registrations_found": 142,
     "named": 141,
     "unnamed": 1
-  }
+  },
+  "corrections": [
+    {
+      "issue": "described 0x120C9CC0 as a per-frame callback",
+      "correction": "cadence is UNKNOWN; the scaled time-field read is recorded as a hint, not as the basis of the claim"
+    }
+  ]
 }

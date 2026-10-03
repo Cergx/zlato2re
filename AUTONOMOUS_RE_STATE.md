@@ -2,10 +2,10 @@
 
 Mode: `USER_ACTIVE_BACKGROUND_ONLY` — the user has returned and is using the computer. No GoldenLand/DXWnd launch, no foreground acquisition, no input, no cursor or window changes. See AUTONOMOUS_RE_LOOP.md §3.
 
-Iteration: 10
-Last completed: recovered the client's command registry — 142 registrations (141 named) exposing the game's subsystem and key-action vocabulary — and found that the mouse-click sink forwards into a HOST-supplied interface object, not into Client.dll code. Evidence: `evidence/client-command-registry-20261003.json`.
-Current NEXT: recover the VK-code→action binding table for the `vk_*` namespace, and identify which module supplies the object passed to `GetClientAPI`.
-Why this is highest-value: the binding table is the last piece connecting physical keys to game actions, and the host boundary decides where to search for movement at all.
+Iteration: 11
+Last completed: the save subsystem is located AND its on-disk formats decoded — `.sav` magic/header, and the `.hero` record whose values independently reproduce the runtime character-creation screen. Evidence: `evidence/client-save-subsystem-20261003.json`, `evidence/save-format-baseline-20261003.json`.
+Current NEXT: determine whether the `.sav` body is compressed or encrypted, since slot0.sav is high-entropy and uses all 256 byte values.
+Why this is highest-value: the format is the last unknown blocking any save/load work; a compress/encrypt finding decides whether the rest of the container is readable at all.
 
 # Autonomous RE state
 
@@ -62,8 +62,11 @@ Secondary objective once capture works: recover contracts that unblock multiple 
 - `PROVEN_STATIC`: **the interaction vocabulary is embedded as a cursor table.** `0x121245C0`, stride 3 dwords, 30 entries, IDs 0–29 → `data\Cursors\*.ani`, copied by the constructor at `0x1202935F` and loaded via `LoadCursorFromFileA` at `0x12029382`. The states are: free movement, melee attack, ranged/distance attack, cast, take, open, talk, NPC turn, travel to another location, save, and a blocked state (`noway`), plus all eight compass directions. 19 distinct assets are referenced.
 - `PROVEN_STATIC` (layout): the cursor object keeps an HCURSOR table at `this+0x04+index*4`, the current index at `this+0x108`, and the last-applied cursor at `this+0x10C`; `0x12029609` reconciles via `GetCursor`/`SetCursor` and only calls `SetCursor` on a mismatch.
 - `LIMITATION`: offset `0x108` is **not unique** to the cursor object — a sweep returns 257 `0x108(%reg)` references across unrelated code. The cursor-ID selector was therefore not isolated. Note: the raw `0x108(%reg)` grep also matches stack slots and unrelated bases, so 257 is an upper bound, not a signal.
-- `PROVEN_RUNTIME`-adjacent but keep separate: `PROVEN_STATIC` — **Client.dll is a library, not the host.** Its export table contains exactly one name, `GetClientAPI` (`0x120CA88C`), which stores its first argument in the global `0x121112F0` and fills a caller-provided 0x58-byte struct with ~17 Client.dll callbacks. The mouse-click sink `0x120C9A62` forwards `(msg, wParam, lParam)` to vtable slot `+0x08` on `[host+0x90]`. So Client.dll does **not** convert a click into a world coordinate.
-- `PROVEN_STATIC`: **142 command registrations (141 named)** via `pushl $string ; pushl $callback ; calll *0x4(%eax)` on `0x12110F44`, reached from the per-frame callback `0x120C9CC0` → `0x120365E8`. Namespaces: `gv_`×48 (weather, minimap, turns, inventory timeouts, audio, monster distance), `vk_`×48 (menu toggle, quick save/load, speed up/down, skip turn, free camera, inventory/globalmap/magicbook/diary, smithing/alchemy/repairing, spell selection, 10 dialogue hotkeys, and up/left/right arrow actions), plus `sv_`, `cc_`, `ch_`, `cl_`, `d_`, `ai_`, `r_`, `net_` and 4 unprefixed. One registration has an empty name.
+- `PROVEN_STATIC`: **Client.dll is a library, not the host.** Its export table contains exactly one name, `GetClientAPI` (`0x120CA88C`), which stores its first argument in the global `0x121112F0` and fills a caller-provided 0x58-byte struct with ~17 Client.dll callbacks. The mouse-click sink `0x120C9A62` forwards `(msg, wParam, lParam)` to vtable slot `+0x08` on `[host+0x90]`. So Client.dll does **not** convert a click into a world coordinate.
+- `PROVEN_STATIC`: **142 command registrations (141 named)** via `pushl $string ; pushl $callback ; calll *0x4(%eax)` on `0x12110F44`, reached from the host-invoked client entry callback `0x120C9CC0` → `0x120365E8` (**cadence UNKNOWN**; it reads a scaled host time field, consistent with a frame tick but not established). Namespaces: `gv_`×48, `vk_`×48, `sv_`×8, `cc_`×10, `ch_`×6, `cl_`×4, `d_`×7, `ai_`×2, `r_`×2, `net_`×2, 4 unprefixed. One registration has an empty name.
+- `PROVEN_STATIC`: **save formats decoded.** `.sav` begins with ASCII magic `Goldenland II save `, then u32=17, a run of u16s `[2026, 9, 3, 9, 14, 23, 37, 211]`, then an NUL-padded label `Quick save` at offset 40. The `.hero` record is little-endian dwords: dwords 0–6 = 5, dword 9 = 10, dword 10 = 300, dword 43 = 77, and dwords 47–59 are a run of `0xFFFFFFFF` sentinels.
+- `PROVEN_RUNTIME`-corroborated: those `.hero` values **independently reproduce the runtime character-creation screen** — seven attributes at 5, `Очки распределения` = 10, `Очки опыта` = 300. Two independent sources agree.
+- `PROVEN_STATIC`: **the `.sav` body is not a fixed 104-byte repeating record.** None of the ten slot sizes divides by 104, and they span 52 KB–496 KB. slot0.sav uses all 256 byte values at high entropy, so the body is compressed or encrypted. The 104 bytes from the client is an in-memory structure size, not an on-disk element — a correction to the earlier framing.
 - `UNKNOWN` and explicitly not claimed: that the `vk_*` actions bind to specific key codes (the code→action table is not recovered here), that all commands are reachable in gameplay, and **anything about how the avatar moves** — `vk_up_arrow` is an action name, not proof that arrows drive movement.
 - `HYPOTHESIS`: DxWnd's screenshot output, if any, is configured by a profile key rather than a fixed directory. Unverified — no bundled DxWnd documentation exists in the repo or the runtime copy.
 
@@ -79,15 +82,15 @@ Secondary objective once capture works: recover contracts that unblock multiple 
 
 Ranked by expected information gain for the whole-game reimplementation:
 
-1. Recover the VK-code→action binding table for the `vk_*` namespace, so the 48 action names gain concrete keys. This is the last piece linking physical input to game actions.
+1. Determine whether the `.sav` body is compressed or encrypted (slot0.sav is high-entropy, all 256 byte values used). This decides whether the container is readable at all.
 2. Identify which module supplies the object passed to `GetClientAPI` — the click→world mapping lives there, not in Client.dll.
 3. Identify the cursor object's type via its constructor `0x1202935F`, then take typed references to find the cursor-ID selector.
-4. Save-format reconnaissance on the baseline `Saves/*.sav` and `Вертас.hero` fixtures.
+4. Recover the VK-code→action binding table for the `vk_*` namespace, so the 48 action names gain concrete keys.
 5. `BLOCKED: needs USER_AWAY_RUNTIME_ALLOWED` — held-key sweep, idle-control calibration, Alt-F12 `Shot*.bmp` test, explicit-save trigger.
 
 ## Current NEXT
 
-Background-safe: sweep the cursor subsystem around `0x12029382` for xrefs, then locate the function that reads cursor position per frame.
+Background-safe: parse `Saves/slot0.sav` and `Saves/Вертас.hero` looking for a 104-byte repeating record, a header, and any magic/version field. The client writes these exact paths.
 
 ## Failed approaches / do not repeat
 
@@ -128,6 +131,8 @@ This window:
 - `evidence/client-arrow-field-semantics-20261003.json` — neutral xref record for the five arrow-handler fields, replacing inferred "camera index" / "text buffer" labels.
 - `evidence/client-cursor-table-20261003.json` — the 30-entry cursor ID→asset table, cursor object layout, and the offset-collision limitation.
 - `evidence/client-command-registry-20261003.json` — 142 command registrations (141 named) across 11 namespaces, plus the `GetClientAPI` host/client boundary finding.
+- `evidence/client-save-subsystem-20261003.json` — save path templates, the 104-byte slot record, and the `build_save_list` / `show_quick_save` dispatchers.
+- `evidence/save-format-baseline-20261003.json` — `.sav` magic+header, `.hero` dword layout, and runtime cross-validation of the attribute values.
 
 Already existing and authoritative for the render question (do not regenerate):
 
@@ -155,4 +160,4 @@ Pre-existing uncommitted working tree (not mine, not committed — preserve and 
 
 ## Last iteration
 
-Iteration 10 recovered the client's command registry and the host/client boundary. Method: the per-frame callback installed by GetClientAPI (0x120C9CC0) calls 0x120365E8, which pushes a .rdata string plus a callback and calls a vtable slot — a name/callback registration. Sweeping that single idiom yielded 142 registrations, 141 named, in 11 namespaces: gv_ game variables (weather, minimap, turns, audio, monster distance), vk_ actions (menus, quick save/load, free camera, inventory/maps/diary, smithing/alchemy, spell selection, dialogue hotkeys), plus sv_/cc_/ch_/cl_/d_/ai_/r_/net_. Separately found that Client.dll exports exactly ONE function, GetClientAPI, which stores a host-supplied object in 0x121112F0 — and the mouse-click sink forwards into that object's vtable, so the click->world mapping is NOT in Client.dll. Next iteration starts at **Current NEXT**: the VK-code->action binding table.
+Iteration 11 located the save subsystem and decoded its on-disk formats. Method: a byte scan of Client.dll for save-related strings found exactly two templates - 'Saves\\slot%d.sav' (VA 0x1212C980, two consumers) and 'saves\\%s.hero' (VA 0x1212C6AC, five consumers) - and the slot construction site pushes 0x68 as a record size. Reading the read-only baseline fixtures then showed .sav begins with ASCII magic 'Goldenland II save ' plus a 20-byte header and a 'Quick save' label, while .hero is little-endian dwords decoding to seven attributes at 5, 10 and 300 - exactly the values the runtime character-creation screen displayed, an independent cross-validation. Corrected two earlier claims: 0x120C9CC0's cadence is UNKNOWN (it is not established to be per-frame), and the 104-byte record is an in-memory size, not a repeating on-disk element, since no slot size divides by it. Next iteration starts at **Current NEXT**: compression/encryption of the .sav body.
