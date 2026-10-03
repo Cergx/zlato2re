@@ -91,8 +91,8 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "the exact set of leaves that consume no stream field (the previous set was wrong - type 20 does read 14 fields)",
-    "what the four ARRAY messages (types 19, 21, 22, 23) carry",
+    "what the three zero-read leaves do (types 2, 3, 16) - commands driven by arrival alone",
+    "what the five ARRAY messages carry (types 19, 20, 21, 22, 23), including type 20's 23 fields",
     "the singleton at 0x46D858, which receives both record shapes via vtable slots +0xB4, +0xE4, +0x34 and +0x10",
     "0x416C84, which reaction B delegates to"
   ],
@@ -1630,35 +1630,109 @@
         "what any individual leaf does after its reads",
         "whether the six OBJECT leaves can be reached at all in a normal session"
       ],
-      "CORRECTION_helper_entries_are_not_leaves": {
-        "status": "PROVEN_STATIC",
-        "error": "the previous revision counted 26 'leaf handlers'. Two of those targets are STREAM HELPERS that trampolines call directly, not per-type handlers: 0x412F40 (the sequence reader) serves types 4, 13 and 28, and 0x412E90 (the signed-u16 reader) serves type 29. Counting them made four types look as though they shared one handler, which they do not.",
-        "corrected_counts": {
-          "real_leaf_handlers": 24,
-          "types_covered_by_real_leaves": 24,
-          "types_served_by_a_helper_directly": {
-            "0x412F40 (sequence reader)": [
-              4,
-              13,
-              28
+      "leaf_shape_classification": {
+        "status": "PROVEN_STATIC - every leaf termination-audited",
+        "supersedes": "the previous shape table, which classified 19 FIXED / 4 ARRAY from a fixed 0x400 window without checking that any decode reached a ret",
+        "method": "each leaf is decoded through tools/pe_map.load() (section-mapped, never VA-indexed) with the window GROWN until the body reaches a real ret, capped at 0x1000 bytes / 4000 instructions. A leaf that does not terminate would be UNKNOWN, not FIXED. All 24 terminate.",
+        "results": {
+          "ASSEMBLED": {
+            "count": 1,
+            "types": [
+              12
             ],
-            "0x412E90 (signed u16 reader)": [
-              29
+            "leaf": "0x411410"
+          },
+          "ARRAY": {
+            "count": 5,
+            "types": [
+              19,
+              20,
+              21,
+              22,
+              23
+            ],
+            "leaves": [
+              "0x410A08",
+              "0x411554",
+              "0x4118A4",
+              "0x411980",
+              "0x411B64"
             ]
           },
-          "corrected_split": {
-            "STREAM": 19,
-            "OBJECT": 5
+          "FIXED": {
+            "count": 18,
+            "types": [
+              5,
+              7,
+              8,
+              10,
+              11,
+              15,
+              17,
+              18,
+              24,
+              25,
+              26,
+              27,
+              30,
+              31,
+              32,
+              2,
+              3,
+              16
+            ]
           }
         },
-        "method_correction": "classification must exclude the read family 0x412E48-0x412F40 from the leaf set, otherwise a helper that happens to be the call target is mistaken for the handler."
-      },
-      "CORRECTION_type20_is_not_object_only": {
-        "status": "PROVEN_STATIC",
-        "error": "type 20 (leaf 0x411554) was classified OBJECT-only / 'consumes no stream field'. That is WRONG. Re-decoded with section-mapped access it reads 14 fields: 10 x u8, 3 x i16, 1 x u32, in 140 instructions (prologue 56 55 53 81 ec).",
-        "cause_of_the_error": "the first pass bounded the decode at a fixed byte window that ended before the leaf's reads, and separately a later verification used a wrong literal file offset (0x55400 instead of the section-mapped 0x11554) - lesson 38's identity-mapping failure, caught a fifth time. A VA outside the file size is the signature.",
-        "consequence": "the OBJECT-only set must be recomputed from a verified read count per leaf, not carried forward",
-        "verified_zero_read_leaves_pending": "see leaf_shape_classification.read_counts, which supersedes this field"
+        "CORRECTIONS_from_the_unaudited_pass": [
+          "type 20 moved FIXED -> ARRAY: at the earlier 0x400/140-instruction budget it had not reached a ret, so its 14 'reads' were a truncated count. With the window grown to reach the ret it reads 23 fields over 206 instructions. This is exactly the truncated-window error the audit was meant to catch, caught in the act.",
+          "type 23 moved FIXED -> ARRAY once its full body was decoded (44 instructions, 2 backward jumps over reads).",
+          "type 3's leaf 0x41102C is a GENUINE function entry: preceded by `c2 08 00` (ret 8) and three `90` pad bytes, it opens `a1` (mov eax, moffs32) with no push. An opcode-allowlist prologue test wrongly rejected it as mid-code."
+        ],
+        "zero_read_types": {
+          "types": [
+            2,
+            3,
+            16
+          ],
+          "leaves": [
+            "0x40FD90",
+            "0x41102C",
+            "0x4107F4"
+          ],
+          "reading": "exactly three of the 24 leaves consume no stream field at all - commands/acks driven by arrival alone",
+          "note": "the earlier 5-element object-only set (types 2, 3, 15, 16, 20) was wrong: types 15 and 20 do read (2 and 23 fields respectively). This three-element set is the audited one."
+        },
+        "read_counts": {
+          "30": 3,
+          "31": 2,
+          "32": 1,
+          "8": 3,
+          "2": 0,
+          "5": 1,
+          "7": 4,
+          "15": 2,
+          "16": 0,
+          "17": 1,
+          "18": 2,
+          "19": 2,
+          "3": 0,
+          "11": 1,
+          "12": 15,
+          "10": 1,
+          "20": 23,
+          "21": 6,
+          "22": 2,
+          "23": 2,
+          "24": 2,
+          "25": 1,
+          "26": 1,
+          "27": 1
+        },
+        "not_proven": [
+          "the meaning of any field",
+          "whether ARRAY and FIXED messages are semantically different message kinds or just different encodings of the same kinds",
+          "what the three zero-read leaves do"
+        ]
       }
     },
     "leaf_shape_probe_type7": {

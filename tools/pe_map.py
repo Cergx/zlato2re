@@ -1,0 +1,106 @@
+"""Section-mapped PE loader for GoldenLand static analysis.
+
+Lesson 38: a VA used as a file index returns EMPTY, not an error. This happened five
+times (0x4450B8, 0x481788, 0x48113C, 0x411410, 0x411554) because every throwaway
+script re-implemented va2off inline. Import this instead of hand-typing offsets.
+"""
+import struct
+from pathlib import Path
+
+PE32PLUS = 0x20B
+RET_N = 0xC3
+RET_IMM16 = 0xC2
+PAD = (0x90, 0xCC, 0x00)
+
+
+def load(path):
+    """Return PeImage. Always use .va2off(); never index data with a VA."""
+    return PeImage(Path(path).read_bytes())
+
+
+class PeImage:
+    def __init__(self, data):
+        self.data = data
+        self.image_base = 0
+        self.sections = []   # (name, vsize, sva, rsize, raw)
+        self._parse()
+
+    def _parse(self):
+        d = self.data
+        if d[:2] != b'MZ':
+            raise ValueError('not an MZ image')
+        e_lfanew = struct.unpack_from('<I', d, 0x3C)[0]
+        if d[e_lfanew:e_lfanew + 4] != b'PE\0\0':
+            raise ValueError('no PE signature')
+        coff = e_lfanew + 4
+        nsec = struct.unpack_from('<H', d, coff + 2)[0]
+        optsz = struct.unpack_from('<H', d, coff + 16)[0]
+        opt = coff + 20
+        magic = struct.unpack_from('<H', d, opt)[0]
+        self.image_base = struct.unpack_from('<I' if magic != PE32PLUS else '<Q', d, opt + 28)[0]
+        sh = opt + optsz
+        for i in range(nsec):
+            o = sh + 40 * i
+            name = d[o:o + 8].rstrip(b'\0').decode('ascii', 'replace')
+            vsize, sva = struct.unpack_from('<II', d, o + 8)
+            rsize, raw = struct.unpack_from('<II', d, o + 16)
+            self.sections.append((name, vsize, sva, rsize, raw))
+
+    def va2off(self, va):
+        """Map VA -> file offset. Raises on unmapped VA or out-of-range result."""
+        r = va - self.image_base
+        for name, vsize, sva, rsize, raw in self.sections:
+            if sva <= r < sva + max(vsize, rsize):
+                off = raw + (r - sva)
+                if not (0 <= off < len(self.data)):
+                    raise ValueError(
+                        f'VA {va:#x} -> offset {off:#x} outside file '
+                        f'(len {len(self.data):#x}) in section {name}')
+                return off
+        raise ValueError(f'VA {va:#x} (rva {r:#x}) maps to no section; base {self.image_base:#x}')
+
+    def u32(self, va):
+        return struct.unpack_from('<I', self.data, self.va2off(va))[0]
+
+    def prev_insn_end_ok(self, va):
+        """True if bytes immediately before VA look like the end of a previous function.
+
+        The reliable function-entry test is what PRECEDES the VA, not the opcode at it:
+        leaf 0x41102C opens `a1` (mov eax, moffs32) with no push at all, so any opcode
+        allowlist rejects a genuine function.
+        """
+        o = self.va2off(va)
+        # ret imm16 occupies 3 bytes, so the gap from it to va is 3..6
+        # (3 = no padding, 4 = one nop, ... ). It is NOT always exactly 4.
+        k = o - 1
+        while k >= 0 and self.data[k] in PAD:
+            k -= 1
+        if k < 0:
+            return True
+        if self.data[k] == RET_N:
+            return True
+        return self.data[k] == RET_IMM16 and 3 <= (o - k) <= 6   # ret imm16 is 3 bytes
+
+    def decode_terminated(self, va, cs, max_bytes=0x600, max_insns=200):
+        """Disassemble from va; return (body, ended_at_ret).
+
+        A leaf whose decode does NOT reach a ret is unclassified, not FIXED: the
+        earlier 0x411554 miscount came from reading a truncated window as complete.
+        """
+        o = self.va2off(va)
+        body = list(cs.disasm(self.data[o:o + max_bytes], va))
+        for n, ins in enumerate(body[:max_insns], 1):
+            if ins.mnemonic in ('ret', 'retn', 'retf'):
+                return body[:n], True
+        return body[:max_insns], False
+
+    def describe(self):
+        out = [f'base={self.image_base:#x} len={len(self.data):#x}']
+        for s in self.sections:
+            out.append('  ' + ' '.join(f'{x:#x}' if isinstance(x, int) else x for x in s))
+        return '\n'.join(out)
+
+
+if __name__ == '__main__':
+    import sys
+    print(load(sys.argv[1]).describe())
