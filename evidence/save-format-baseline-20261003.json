@@ -407,7 +407,7 @@
           },
           "C_d43-46_LARGE_PROGRESSION_VALUES": {
             "observed": "d43: 38, 78, 380, 2505, 3834, 10251, 16395, 17450 | d44: 0/131072/196616 | d45: 0/65538 | d46: 0/655360/720904",
-            "reading": "d43 varies monotonically with character advancement and is the single most-discriminating field in the record. d44-d46 hold large values whose 131072/655360 magnitudes suggest either fixed-point or packed sub-structures rather than plain counters.",
+            "reading": "d43 varies monotonically with character advancement and is the single most-discriminating field in the record. d44-d46 are PACKED (high<<16 | low) with high in {1,2,3,10,11} and low in {0,2,8} - the fixed-point reading was tested and WITHDRAWN (see SUPERSEDED_fixed_point_claim_WITHDRAWN). Their meaning is UNKNOWN.",
             "status": "d43 is the strongest remaining candidate for a progression field; identity UNKNOWN",
             "radius_candidate_tested": {
               "hypothesis": "slot1's d39=50 and d40=40 fall exactly in the person schema's radius_see (10-80) and radius_hear (10-60) ranges, so the hero record may be a full person struct",
