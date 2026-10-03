@@ -531,7 +531,8 @@
     "not_decoded": [
       "what [ebp + 4] selects beyond the observed `== 1` gate",
       "the 0x413AF1 loop-back condition - whether it can iterate more than once",
-      "the context fields at +0x24, +0x28, +0x2C, +0x30, +0x34, +0x3C, +0x40, +0x405C"
+      "the semantics of the +0x34 / +0x3C / +0x405C latches",
+      "where the context is constructed and [ebp + 0x24] first set"
     ],
     "reconciliation": {
       "status": "PROVEN_STATIC",
@@ -563,31 +564,58 @@
         "0x413AFE  jmp 0x413A3F            ; loop back to the [ebp + 4] == 1 check"
       ],
       "reading": "when payload word 1 has bit 31 set, a further u32 is read and the accumulated header size is REPLACED by it, then the function re-tests its gating field - this is an optional/extended-header path, not a different message class",
-      "fallthrough_offset_computation": [
-        "0x413A5B  and edx, 0x80000000     ; payload word 1, bit 31",
-        "0x413A61  and esi, 0x7FFFFFFF     ; payload word 0, clear bit 31",
-        "0x413A67  cmp esi, eax            ; payload word 0 vs the optional u16 read at 0x413A4B",
-        "0x413A69  jle 0x413AE5            ; if word0 <= that value, take the simple exit",
-        "0x413A6B  neg eax",
-        "0x413A6D  add eax, esi",
-        "0x413A6F  add eax, -1             ; eax = payload_word0 - value - 1  (a signed DELTA)",
-        "0x413A72  mov [ebp + 8], eax       ; stored into the context at +8",
-        "0x413A75  mov eax, [ebp + 0x34] / test / set 1   ; a latch: set once, never cleared here",
-        "0x413A87  cmp eax, [ebp + 0x3C] / jne",
-        "0x413A90  mov [ebp + 0x405C], 0",
-        "0x413A9A  mov [ebp + 0x24], esi    ; masked word0 stored at +0x24",
-        "0x413A9D  mov [ebp + 0x28], edi    ; masked word1 stored at +0x28",
-        "0x413AA4  mov ebx, [esp + 8] / mov [ebp + 0x30], ebx",
-        "0x413AAF  mov [ebp + 0x40], 8      ; when edx (word1 bit31) is nonzero",
-        "0x413AB6  mov [ebp + 0x2C], esi"
-      ],
-      "significance": "payload words 0 and 1 are unpacked into the context at +0x24 and +0x28, and a signed delta is computed from word 0 against the optional u16 field. That delta and those two words are the message's first-level parameters - a reimplementation needs them before the payload body makes sense.",
+      "fallthrough_offset_computation": {
+        "status": "PROVEN_STATIC",
+        "CORRECTION": "An earlier note annotated `cmp esi, eax` at 0x413A67 as comparing word0 against 'the optional u16 read'. That is wrong. `mov eax, [ebp + 0x24]` at 0x413A56 RELOADS eax from the context AFTER the conditional read_u16 at 0x413A4B, and [ebp + 0x24] is the very field this function writes at 0x413A9A. So the comparison is against the PREVIOUS invocation's masked word0.",
+        "decoded": [
+          "0x413A4B  call 0x412E90              ; conditional read_u16 (signed) - result used, then overwritten",
+          "0x413A50  and edi, 0x7FFFFFFF",
+          "0x413A56  mov eax, [ebp + 0x24]      ; <<< PREVIOUS invocation's masked word0",
+          "0x413A61  and esi, 0x7FFFFFFF         ; esi = CURRENT masked word0",
+          "0x413A67  cmp esi, eax               ; current vs previous",
+          "0x413A69  jle 0x413AE5               ; not greater -> epilogue, NOTHING else happens",
+          "0x413A6B  neg eax",
+          "0x413A6D  add eax, esi",
+          "0x413A6F  add eax, -1                ; delta = current - previous - 1",
+          "0x413A72  mov [ebp + 8], eax         ; store the SEQUENCE DELTA",
+          "0x413A75  mov eax, [ebp + 0x34] / test / mov [ebp + 0x34], 1   ; set-once latch",
+          "0x413A87  cmp eax, [ebp + 0x3C] / jne",
+          "0x413A90  mov [ebp + 0x405C], 0",
+          "0x413A9A  mov [ebp + 0x24], esi       ; update the stored previous-word0",
+          "0x413A9D  mov [ebp + 0x28], edi",
+          "0x413AA4  mov ebx, [esp + 8] / mov [ebp + 0x30], ebx",
+          "0x413AAF  mov [ebp + 0x40], 8         ; when word1 bit 31 is set",
+          "0x413AB6  mov [ebp + 0x2C], esi"
+        ],
+        "what_it_is": "a CROSS-INVOCATION SEQUENCE DELTA: (current masked word0) - (previous masked word0) - 1, stored at [ebp + 8]. It is a stream-gap measure, not a length and not a buffer offset.",
+        "mirrors_the_receive_path": "the raw queue at 0x4143C5-0x414431 does the same thing one layer earlier: `and esi, 0x7FFFFFFF; sar esi, 4` then `cmp esi, edx` against a stored value, skipping the packet on mismatch. Both paths key on word0's bits as a sequence - one enforces continuity per datagram, the other measures the gap between accepted datagrams.",
+        "conditional_write_finding": "jle 0x413AE5 targets the epilogue (`xor eax, eax; add esp, 0xC; pops; ret 4`). ALL of the context writes - [ebp+8], [ebp+0x24], [ebp+0x28], [ebp+0x2C], [ebp+0x30], [ebp+0x40], [ebp+0x405C] and the +0x34 latch - happen ONLY when the current sequence is strictly greater than the previous. Otherwise the dispatcher returns 0 having written nothing. A stale or replayed packet is therefore a cheap no-op.",
+        "initial_state_note": "no other site in .text writes [ebp + 0x24] with an ebp base, so the field is only ever updated here; its initial value comes from wherever the context is constructed, which was not traced. That affects the FIRST delta: if the field starts at 0, the first advancing packet yields delta = word0 - 1.",
+        "not_proven": [
+          "the meaning of the -1: it suggests the sequence counts blocks or records rather than raw packets, so a delta of 0 means 'contiguous'",
+          "what the +0x34 and +0x3C latches guard, and why +0x405C is cleared",
+          "where [ebp + 0x24] is initially set"
+        ]
+      },
+      "significance": "the dispatcher measures the gap between successive payloads and records it as a signed delta. Payload words 0 and 1 unpack into the context at +0x24 and +0x28, and the whole unpack is skipped unless the sequence advances - so a reimplementation must treat word0 as a sequence number, not as a size or an index.",
       "common_exit": "0x413AE5 xor eax, eax / add esp, 0xC / pops / ret 4 - returns 0",
       "not_proven": [
         "the meaning of the delta at [ebp + 8], and whether it is signed in the wire sense (it is computed with neg/add, so it is a signed quantity regardless of the readers' signedness)",
         "what the latch at [ebp + 0x34] guards",
         "the fields at [ebp + 0x3C], [ebp + 0x405C] and [ebp + 0x40]"
       ]
+    },
+    "context_fields": {
+      "+0x04": "gates the optional signed u16 read (`== 1`)",
+      "+0x08": "signed sequence delta = current word0 - previous word0 - 1 (written only when the sequence advances)",
+      "+0x24": "previous masked payload word0 - read at 0x413A56, written at 0x413A9A; the sequence baseline",
+      "+0x28": "current masked payload word1",
+      "+0x2C": "current masked word0, written when word1 bit 31 is set",
+      "+0x30": "the extended header size when the bit-31 path ran",
+      "+0x34": "a set-once latch",
+      "+0x3C": "compared against the header size; on equality clears +0x405C",
+      "+0x405C": "cleared under that condition",
+      "+0x40": "literal 8, written when word1 bit 31 is set"
     }
   }
 }
