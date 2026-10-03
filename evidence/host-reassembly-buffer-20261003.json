@@ -91,9 +91,9 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "the MEANING of the ~28 real message types - the table and two diagnostics are resolved",
-    "the leaf handlers at 0x40E6C0-0x411CC0, each of which is one message type's body",
-    "the vtable slot +0x10 on the object at 0x454800 and the function-pointer table at 0x46D874",
+    "the ~28 remaining leaf handlers at 0x40E6C0-0x411CC0 - the actual message semantics",
+    "0x40A4D0, the class pointer passed to the 0x437659 call in leaf 0x40E950, and whether that leaf is UI",
+    "the vtable slot +0x10 on 0x454800 and the callback table at 0x46D874",
     "0x416C84, which reaction B delegates to"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
@@ -1209,7 +1209,67 @@
         "the meaning of any individual message type",
         "the leaf handlers at 0x40E6C0-0x411CC0 - none was decoded",
         "the vtable slot +0x10 on the object at 0x454800 and the callback table at 0x46D874"
+      ],
+      "leaf_spot_checks": [
+        {
+          "types": [
+            32
+          ],
+          "leaf": "0x40E950",
+          "prologue": "push ebp / mov ebp,esp / push -1 / push 0x4413AC / mov eax, fs:[0] / mov fs:[0], esp - SEH frame",
+          "frame": "allocates 0x1230 bytes via call 0x435FF0",
+          "call_of_interest": "0x40E9A1 call 0x437659 with pushes 0x10, 0x110, 0x40A4D0, <dst>",
+          "reading": "the argument shape (0x110 = 272, 0x10 = 16, a class pointer at 0x40A4D0, a destination buffer) matches a UI control or dialog creation rather than a stream parse",
+          "confidence": "PROVEN_STATIC for the instruction sequence; 'UI' is an inference from the constants",
+          "stream_reads": []
+        },
+        {
+          "types": [
+            31
+          ],
+          "leaf": "0x40E87C",
+          "prologue": "SEH frame, sub esp, 0x11C",
+          "stream_access": "0x40E8A6 add ecx, 0x11C then 0x40E8AF call 0x412F40 (the SEQUENCE reader), followed by a byte-scan loop from 0x40E8B8",
+          "reading": "this leaf DOES read the shared buffer at obj + 0x11C via the sequence reader, then scans a returned string",
+          "stream_reads": [
+            "SEQ",
+            "strlen-style scan"
+          ]
+        }
       ]
+    },
+    "dispatch_layer_split": {
+      "status": "PROVEN_STATIC",
+      "finding": "the table entries are TRAMPOLINES, not semantics. Most are `mov ecx, ebx / call <leaf> / jmp 0x41010C`, so the message semantics live in the ~30 leaf callees at 0x40E6C0-0x411CC0, not in the table.",
+      "why_it_matters": "\"decode the handlers\" means decoding the leaves; the table only names them. This is the last unexplored block on the network path and it is contiguous and small.",
+      "table_entry_roles": {
+        "diagnostic": {
+          "types": [
+            9,
+            14
+          ],
+          "target": "0x41036A",
+          "meaning": "illegible / uninterpretable message - NOT a state-changing handler"
+        },
+        "loop_head": {
+          "types": [
+            1,
+            6
+          ],
+          "target": "0x41010C",
+          "meaning": "re-enter the dispatch loop without acting"
+        },
+        "out_of_range": {
+          "trigger": "ja 0x41036A at 0x410179",
+          "meaning": "type byte > 32 takes the same illegible path"
+        },
+        "trampolines": {
+          "count": "the remaining ~28 entries",
+          "meaning": "single delegation to a leaf"
+        }
+      },
+      "CORRECTION_of_a_review_claim": "an external review stated types 9 and 15 both land on 0x41036A. The raw entries at file 0x4E13C give type 9 -> 0x0041036A and type 14 -> 0x0041036A, while type 15 -> 0x00410288. The review's index is off by one, consistent with the same off-by-one it propagated earlier; the correct pair is 9 and 14.",
+      "leaf_prologue_note": "the leaves are MSVC frames with SEH (`push -1 / push <handler> / mov eax, fs:[0]`). 0x40E950 allocates a 0x1230-byte frame and calls 0x437659 with `push 0x110 / push 0x10 / push 0x40A4D0 / push <dst>` - the shape of a window or dialog creation (0x110 = 272, 0x10 = 16). 0x40E87C instead does `add ecx, 0x11C` then `call 0x412F40`, i.e. it reads from the shared buffer at obj + 0x11C. So leaf behaviour varies: some are UI, some parse the stream."
     }
   }
 }
