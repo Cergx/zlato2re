@@ -337,7 +337,18 @@
       ],
       "second_construction_site": "0x1400580C also writes 0x1408D770 into [ecx]",
       "layout": "vtable at +0; payload from +4, at least 0x404 bytes total",
-      "why_it_matters": "**the first CONCRETE vtable address recovered this session for a Server.dll class**, and unlike the FACTORY/G1 vtables it is HOST-REACHABLE: 0x140057CC dispatches to slot +4 of the object at 0x14088E24, which belongs to this class. Reading its slots may be the route to the entry-population code behind slot +0x10."
+      "why_it_matters": "**the first CONCRETE vtable address recovered this session for a Server.dll class**, and unlike the FACTORY/G1 vtables it is HOST-REACHABLE: 0x140057CC dispatches to slot +4 of the object at 0x14088E24, which belongs to this class. Reading its slots may be the route to the entry-population code behind slot +0x10.",
+      "SLOT_COUNT_CORRECTION": {
+        "status": "PROVEN_STATIC - the vtable has exactly ONE slot, not a rich interface",
+        "read": [
+          "slot 0 = 0x14005814  (in .text)",
+          "slot 1 onward = 0x65736142 'Base', 0x63786520 ' exec', 0x69747065 'epti', 0x6E6F 'on' ..."
+        ],
+        "finding": "**0x1408D770 holds a single function pointer followed immediately by CP1251 text \"Base exception\"** (the Russian 'Базовое исключение'). The class therefore has **ONE virtual method**; the bytes after it are a separate adjacent object, not further vtable entries.",
+        "what_this_weakens": "last iteration called this 'a concrete host-reachable class' and suggested its slots might be the route to entry-population code behind slot +0x10. **With a single slot that is not a route** - a class with one virtual cannot expose slot +0x10. The earlier framing overstated its value.",
+        "what_survives": "0x140057EC is still a real constructor installing a vtable, and 0x140057CC still forwards to **slot +4** of the object at 0x14088E24 - which is inconsistent with this being a one-slot class, so **0x14088E24's class is a DIFFERENT object whose vtable is elsewhere**. That inconsistency is itself the finding: the class at 0x1408D770 is NOT the one behind the forwarder.",
+        "next_route": "find the vtable actually installed on the object at 0x14088E24 - the forwarder's `mov eax,[ecx]` loads it at runtime, so it must be written by the host struct copy or an init path. Trace 0x14088E24's population."
+      }
     }
   }
 }
