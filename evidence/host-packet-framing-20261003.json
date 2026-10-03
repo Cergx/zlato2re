@@ -110,8 +110,8 @@
     "the meaning of bit 31 and of bits 0-3",
     "whether the sender stores byte_length << 4 (so that the parser's >> 4 recovers it) - STRONG_INFERENCE, unconfirmed against a real packet",
     "the packet body format after the 4-byte header - framing is recovered, contents are not",
-    "the bound UDP port, still unresolved",
-    "the 0x418-byte frame at 0x414F04, which is unrelated to the receive path and was not analysed"
+    "the 0x418-byte frame at 0x414F04, which is unrelated to the receive path and was not analysed",
+    "the origin of the runtime port value at [esp+0x1040] - the port is configurable and -1 selects an ephemeral port, but where it is supplied is unresolved"
   ],
   "not_done": "Transport framing only. The packet body semantics and the bound port were not recovered, and no file was modified."
 }

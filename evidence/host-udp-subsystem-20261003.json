@@ -84,7 +84,92 @@
       "0x413E18  call dword ptr [0x4431D0]         ; bind"
     ],
     "port_field": "the port word at [esp+0xC16] is written just above the family field; its value is loaded through a path this pass did not fully resolve, so NO port number is claimed",
-    "error_path": "on failure (eax == -1) the socket is closed and the error is fetched via WSAGetLastError"
+    "error_path": "on failure (eax == -1) the socket is closed and the error is fetched via WSAGetLastError",
+    "port_resolution": {
+      "status": "PROVEN_STATIC",
+      "finding": "the bound port is NOT a hardcoded constant - it is a runtime value, and -1 means an ephemeral port",
+      "alignment_note": "the region around bind does not begin with a standard 55 8B EC prologue within 0x600 bytes back, so it was read from a raw byte dump and decoded from the known socket() call site rather than from a frame base. Two earlier prologue searches returned a function at 0x41274C that is unrelated - a fixed boundary like that can mislead.",
+      "decoded_sequence": [
+        {
+          "va": "0x413DD0",
+          "bytes": "8b 94 24 40 10 00 00",
+          "text": "mov edx, dword ptr [esp + 0x1040]",
+          "note": "the requested port arrives from a local slot holding a runtime value"
+        },
+        {
+          "va": "0x413DD7",
+          "bytes": "83 fa ff",
+          "text": "cmp edx, -1"
+        },
+        {
+          "va": "0x413DDA",
+          "bytes": "75 0c",
+          "text": "jne 0x413DE8"
+        },
+        {
+          "va": "0x413DDC",
+          "bytes": "33 d2",
+          "text": "xor edx, edx"
+        },
+        {
+          "va": "0x413DDE",
+          "bytes": "66 89 94 24 16 0c 00 00",
+          "text": "mov word ptr [esp + 0xC16], dx",
+          "note": "sin_port = 0 - let the OS assign an ephemeral port"
+        },
+        {
+          "va": "0x413DE5",
+          "bytes": "eb 19",
+          "text": "jmp 0x413E00"
+        },
+        {
+          "va": "0x413DE8",
+          "bytes": "8b 94 24 40 10 00 00",
+          "text": "mov edx, dword ptr [esp + 0x1040]"
+        },
+        {
+          "va": "0x413DEE",
+          "bytes": "0f b7 ca",
+          "text": "movzx ecx, dx",
+          "note": "truncated to 16 bits - the port is a u16"
+        },
+        {
+          "va": "0x413DF1",
+          "bytes": "51",
+          "text": "push ecx"
+        },
+        {
+          "va": "0x413DF2",
+          "bytes": "ff 15 b4 31 44 00",
+          "text": "call dword ptr [0x4431B4]",
+          "note": "htons - the WS2_32 ordinal-9 import"
+        },
+        {
+          "va": "0x413DF8",
+          "bytes": "66 89 84 24 16 0c 00 00",
+          "text": "mov word ptr [esp + 0xC16], ax",
+          "note": "sin_port = htons(port)"
+        }
+      ],
+      "sockaddr_layout_confirmed": [
+        {
+          "offset": "+0xC14",
+          "text": "sin_family, set to 2 (AF_INET) at 0x413E0A"
+        },
+        {
+          "offset": "+0xC16",
+          "text": "sin_port, set at 0x413DDE or 0x413DF8"
+        },
+        {
+          "offset": "+0xC18",
+          "text": "sin_addr, 4 bytes, not written in this window"
+        }
+      ],
+      "reading": "sin_port is either 0 (ephemeral, OS-assigned) or htons() of a caller-supplied 16-bit port. The port is therefore configurable at runtime, not compiled in.",
+      "still_unknown": "the origin of [esp+0x1040] - it is a local slot in a large frame, and the write that populates it was not located in this pass; it is very likely a function parameter or a value propagated from the caller",
+      "not_claimed": "any specific port number",
+      "why_this_matters": "a hardcoded default port would imply a fixed known service; a runtime-supplied port with an explicit ephemeral option implies the port is chosen by whoever sets up the session, which is consistent with peer-to-peer rather than a published service"
+    }
   },
   "receive": {
     "status": "PROVEN_STATIC",
