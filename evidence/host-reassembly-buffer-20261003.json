@@ -1,5 +1,5 @@
 {
-  "claim": "The packet buffer object is identified. Two helpers operate on it: 0x4127EC SETS its contents (copies to the object base and assigns the cursor), and 0x412820 RESERVES space at the cursor. The UDP receive path writes that same cursor field, tying the framing code to this object. An earlier revision mislabelled 0x4127EC an 'append' and reported a contradictory overflow policy; that was wrong and is corrected here.",
+  "claim": "The object behind reserve/set_contents is an OUTPUT SERIALIZER, not a receive reassembly buffer. reserve(this, n) returns a cursor-positioned write pointer and is wrapped by typed emit helpers - emit_u8 with 64 call sites and emit_u32 with 37 - so the object builds outbound byte streams. The receive path's store to +0x2008 is therefore NOT evidence that the same object reassembles inbound packets.",
   "status": "PROVEN_STATIC",
   "derived_from": [
     "runtime/disposable/base/game/GoldenLand.exe (sha256 7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff, ImageBase 0x400000)",
@@ -24,7 +24,7 @@
       {
         "offset": "+0x2004",
         "type": "u32",
-        "name": "capacity (total buffer size)",
+        "name": "capacity (total buffer size) - semantics agree between both writers",
         "evidence": "compared at 0x4127F8 and 0x41282E",
         "clarification": "both helpers compare against this same TOTAL size, and both checks are correct given their own semantics: 0x4127EC compares len alone because it writes from offset 0, while 0x412820 compares cursor + n because it writes at the cursor. An earlier revision claimed the two treated it inconsistently; that is WITHDRAWN."
       }
@@ -83,18 +83,19 @@
     "connection_made_this_pass": "an earlier pass recorded `mov [edx + 0x2008], ebp` in the receive path without identifying the field; the helper pair at 0x4127EC/0x412820 gives that field its meaning"
   },
   "what_a_reimplementation_gets": [
+    "a big-endian byte-stream writer: reserve(n) returns a cursor pointer, emit_u8 writes 2 bytes, emit_u32 writes 4",
     "layout: data at the object base, overflow flag at +0x2001, total capacity at +0x2004, cursor at +0x2008",
-    "0x412820 reserve(n): returns a pointer at the cursor and advances it; on overflow sets +0x2001, rewinds to 0 and still advances to n",
-    "0x4127EC set_contents(src, len): replaces the buffer contents; silently does nothing if len exceeds capacity",
-    "the two differ in overflow REPORTING (flag vs silence) but agree on what +0x2004 means"
+    "reserve's overflow behaviour: sets +0x2001, rewinds the cursor to 0, then still advances it to n",
+    "set_contents(src, len): replaces the contents, silently doing nothing if len exceeds capacity",
+    "NOT established: any relationship between this object and inbound packet reassembly"
   ],
   "open": [
-    "the protocol message type - neither helper interprets bytes",
-    "the owner of this object and whether it holds one message or a stream",
-    "where +0x2004 is initialised, and whether it relates to the 1024-byte recvfrom buffer",
-    "the packet body after the 4-byte header"
+    "whether the object at [esp + 0x255C] in the receive path is this serializer, a separate receive buffer, or something else",
+    "what protocol the emit helpers serialise - 101 call sites means a substantial message set",
+    "the receive-side counterpart: if messages are emitted big-endian, where is the inbound parser",
+    "the packet body after the 4-byte header, still undecoded"
   ],
-  "not_done": "Buffer object layout and helper semantics only. The message protocol above the buffer was not decoded.",
+  "not_done": "Object layout and helper semantics only. The message protocol and the receive path's object identity were not resolved.",
   "CORRECTION_overflow_policy": {
     "status": "PROVEN_STATIC",
     "withdrawn_claim": "An earlier revision stated the two helpers have 'contradictory overflow policies - append silently drops, reserve flags and rewinds' and presented this as an asymmetry a reimplementation must preserve.",
@@ -102,5 +103,40 @@
     "what_remains_true": "the two overflow behaviours do differ in observability - one is a silent drop, the other sets a flag - but that is a difference in reporting, not in what the capacity field means.",
     "call_site_evidence": "0x4127EC has exactly ONE call site (0x414B85) while 0x412820 has 19, so the object is overwhelmingly used as a growable reserve buffer with a single set-contents entry point",
     "lesson": "name a helper from its copy destination and its cursor update, not from the role its callers suggest"
+  },
+  "CORRECTION_role": {
+    "status": "PROVEN_STATIC",
+    "withdrawn": "An earlier revision called this the 'packet reassembly buffer' and claimed the UDP receive path's `mov [edx + 0x2008], ebp` at 0x4143EE showed the framing code was 'feeding it'. That link is WITHDRAWN.",
+    "why_wrong": "the helper set is overwhelmingly an output serializer, and no prologue was found that decodes cleanly from a frame base through the sendto call, so the send-side buffer was never actually tied to these helpers either",
+    "evidence_the_object_is_a_serializer": {
+      "reserve_call_sites": 19,
+      "emit_u8_call_sites": {
+        "address": "0x412854",
+        "count": 64
+      },
+      "emit_u32_call_sites": {
+        "address": "0x41286C",
+        "count": 37
+      },
+      "emit_u8_body": [
+        "0x412854  push 2",
+        "0x412856  call 0x412820        ; reserve(2)",
+        "0x41285B  mov edx, [esp+4]      ; the value",
+        "0x41285F  mov byte ptr [eax], dl        ; low byte",
+        "0x412861  sar edx, 8",
+        "0x412864  mov byte ptr [eax+1], dl      ; high byte"
+      ],
+      "reading": "emit_u8 writes a 2-byte big-endian value and emit_u32 writes a 4-byte big-endian value, both via reserve. 101 typed emit sites over one reserve is the signature of a message writer, not of an inbound parser.",
+      "byte_order_finding": "the shift-then-store pattern makes both emitters BIG-ENDIAN, which also explains why the packet header's length field is shifted rather than masked in the receiver: a big-endian writer packs length<<4 so byte order does not disturb the flag bits"
+    },
+    "set_contents_role": {
+      "address": "0x4127EC",
+      "call_sites": 1,
+      "site": "0x414B85",
+      "context": "0x414B71 computes an index (shl edx, 0xb) into a table at 0x46F8C0, pushes a source pointer computed as [ebx + edx], loads ecx from [esp+0x20], then calls set_contents; immediately after, counters at [ebp + edi*4 + 0x4758D0] are incremented",
+      "reading": "the single set_contents call site is inside a loop over indexed table entries, writing a computed-length blob into the object - consistent with emitting a structured record, not with overwriting a received packet",
+      "note": "the caller has NOT been fully decoded; this reading is STRONG_INFERENCE from the surrounding arithmetic"
+    },
+    "what_remains_true_about_the_receive_path": "that 0x4143E7/0x4143EE writes a received byte count into +0x2008 of an object reached via [esp + 0x255C]. That store is real. What is no longer claimed is that the object is the serializer described here, or that the two are the same type. The object at [esp+0x255C] remains uncharacterised."
   }
 }
