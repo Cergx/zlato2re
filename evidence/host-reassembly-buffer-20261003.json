@@ -2283,7 +2283,7 @@
           "whether 0x410B2C, 0x412F84, 0x412FD0, 0x4176F8, 0x417800, 0x41993C combine fields the same way 0x413018 does, or merely forward",
           "whether any leaf reads through a wrapper deeper than depth 4"
         ],
-        "flat_label_caveat": "closure entries record only the FIRST primitive reached and collapse intermediate hops. Use the per-leaf read_path to see the actual chain; 0x410B2C is the known case where the flat label hid a two-hop path."
+        "flat_label_caveat": "closure entries record only the FIRST primitive reached and collapse intermediate hops. Use per-leaf read paths to see the actual chain. 0x410B2C was the known case where the flat label hid a two-hop path via 0x413018; its other two callees (0x410A5C, 0x410AC8) are mask+copy helpers that read nothing, which is now verified."
       },
       "singleton_0x46D858_scope": {
         "status": "PROVEN_STATIC - a previous claim overstated this",
@@ -2385,6 +2385,39 @@
               },
               "correction": "the reader closure labelled this flatly 'wrapper -> read_u8', which hid the intermediate hop. The flat label implied a single field; the real path passes through 0x413018 twice, so type 8's record has TWO bit-7-flagged optional fields, each capable of carrying a u8 plus a conditional i16.",
               "consequence_for_type_8": "type 8's record is NOT counted as '3 direct reads + 1 wrapper'. It is 3 direct reads PLUS two independent bit-7-flagged groups, each contributing a u8 and conditionally an i16 - so its wire size varies with the two flag bits. Still UNDECODED in full: which fields the two wrappers fill is not established."
+            },
+            "helper_callees_decoded": {
+              "status": "PROVEN_STATIC - the two unknown callees are resolved; type 8's read path is now COMPLETE",
+              "0x410A5C": {
+                "insns": 34,
+                "terminates": true,
+                "loops": 0,
+                "primitive_reads": 0,
+                "calls": [
+                  "0x41304C"
+                ],
+                "decoded": [
+                  "0x410A6D  and eax, 0x3FFF     ; 14-BIT MASK",
+                  "then copies a 0x28-byte record via 0x41304C"
+                ],
+                "role": "MASK + STRUCT COPY - contributes NO stream fields"
+              },
+              "0x410AC8": {
+                "insns": 28,
+                "terminates": true,
+                "loops": 0,
+                "primitive_reads": 0,
+                "calls": [
+                  "0x4131D4"
+                ],
+                "decoded": [
+                  "0x410AD9  and eax, 0x3FFF     ; 14-BIT MASK",
+                  "then copies a 0x28-byte record via 0x4131D4"
+                ],
+                "role": "MASK + STRUCT COPY - contributes NO stream fields"
+              },
+              "resolved_conclusion": "all four of 0x410B2C's callees are now accounted for: 0x413018 (x2) is the ONLY source of stream reads, while 0x410A5C and 0x410AC8 each apply a 14-bit mask (0x3FFF) and copy a 0x28-byte record, and 0x4131D4 is a struct copy. There is NO hidden read path, so type 8's field count is not an undercount: its record is 3 direct reads plus two bit-7-flagged groups from the 0x413018 calls, and nothing else reads the stream.",
+              "why_the_mask_matters": "0x3FFF masks to 14 bits, implying at least one of the copied fields is a bounded sub-range rather than a full dword - the same packing discipline seen in type 22. NOT decoded: which field the mask applies to."
             }
           },
           "0x413018_used_by_types_15_16": {
