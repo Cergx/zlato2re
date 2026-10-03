@@ -91,9 +91,10 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "the remaining 774 code-pushed string literals, unreviewed - the sweep surfaced a script engine, a command-registry dump and level-file diagnostics",
-    "the divisor in 0x416C84's magic-division sequence",
-    "whether any string literal labels a specific server message type"
+    "the role of the 0x46D830 object (64 static reads, the most-referenced global in the image)",
+    "the ordered wire layout of the player-left message at 0x416834",
+    "the divisor shared by both magic-division sites (0x9FCB9135, sar 0xE)",
+    "the remaining 774 code-pushed string literals"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
   "CORRECTION_overflow_policy": {
@@ -2967,6 +2968,43 @@
       "not_proven": [
         "whether any literal maps 1:1 to a server message type - the two 0x4822xx literals are reaction strings, not protocol tags",
         "the remaining 774 literals, unreviewed"
+      ]
+    },
+    "reaction_path_message_type_switch": {
+      "status": "PROVEN_STATIC",
+      "where": "immediately upstream of the notifier call at 0x416834, in the reaction handler",
+      "finding": "ebp is compared against a SET OF MESSAGE TYPE NUMBERS, each `cmp ebp, N / je 0x41681D`: 0x1, 0x2, 0x8, 0x9, 0xA, 0xB, 0xC, 0xE, 0xF. Any of those types SKIPS the code that follows; everything else falls through into the handling path.",
+      "excluded_types": [
+        1,
+        2,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15
+      ],
+      "significance": "this is the FIRST code in the project that treats a numeric message type as a semantic discriminator outside the raw dispatch table. It means the reaction layer explicitly opts OUT of nine specific types, which constrains what those types are for - they are handled elsewhere, or are not reaction-worthy at all. Note 9 and 14 are exactly the two types the raw table routes to the illegable-message diagnostic, so their exclusion here is consistent.",
+      "the_46D830_object": {
+        "finding": "0x4167BC  mov edi, dword ptr [0x46D830] - the HOTTEST global in the image (64 static reads)",
+        "use": "0x4167C2  mov esi, [edi] ; then vtable calls, including `call [esi + 0x3C]`",
+        "note": "0x46D830 is read 64 times versus 61 for the singleton 0x46D858, so it is at least as central - and unlike 0x46D858 it is a DIFFERENT object",
+        "not_proven": [
+          "its concrete class",
+          "what vtable slot +0x3C does"
+        ]
+      },
+      "magic_division_reappears": {
+        "at": "0x4167D8-0x4167E9",
+        "sequence": "mov eax, 0x9FCB9135 / imul ebx / add edx, ebx / sar edx, 0xE / sar ebx, 0x1F / sub edx, ebx",
+        "reading": "the SAME magic constant used in 0x416C84, here computing an index/quotient that is then pushed as an argument to `call [esi + 0x3C]` on the 0x46D830 object",
+        "note": "the constant recurs across functions, so resolving the divisor would help both; still UNRESOLVED"
+      },
+      "not_proven": [
+        "what ebp actually is at this point (presumably the message type, inferred from the value set)",
+        "what happens at the jump target 0x41681D for the excluded types",
+        "the full ordered read list of the player-left message - the six reads seen earlier (u32, u8, i16, i16, SEQ, u32) span a window whose start is not yet located"
       ]
     }
   }
