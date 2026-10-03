@@ -862,13 +862,19 @@
               "value": "**0x3D753D68**"
             }
           },
-          "error_2_0x140891BC_is_NOT_a_pointer": "0x3D753D68 is far outside the module's address space, and as an IEEE-754 single it is approximately **0.0596**. So `0x140891BC` is **floating-point data, not a factory pointer** - the earlier 'FACTORY' label was wrong, and `mov eax,[0x140891BC]` reads a float field, not an object.",
-          "corrected_conclusion": "G1 and G2 are genuinely **NULL in the file**, so they really are populated at runtime - but by a mechanism other than a readable constructor, and the location argument I gave for it was wrong. The concrete type of the 0x14088E14 object therefore **cannot** be recovered by reading a stored pointer out of the image, because no pointer is stored.",
           "still_open": [
             "the concrete type behind `call [ebx+8]` at 0x140329A4",
             "what populates G1/G2 at runtime - a computed address or a bulk init loop, not a direct `mov [imm], ...`"
           ],
-          "route_status": "the original 'read the vtable from the constructor' route is closed, but now for a CORRECT reason (the globals are NULL, not because they sit in a gap). A live dump would settle it and is forbidden in this mode."
+          "WITHDRAWN_float_claim": {
+            "status": "WITHDRAWN - the claim that 0x140891BC holds a float rather than a pointer is FALSE",
+            "what_i_claimed": "0x3D753D68 is outside the module's address space and decodes as the float ~0.0596, so the dword is not a pointer",
+            "why_wrong": "every load site is immediately followed by an INDIRECT CALL THROUGH the loaded value. Verified at three sites: `0x1400E146 mov eax,[0x140891BC]` then `0x1400E14B call dword ptr [eax+0xCC]`; likewise at 0x1400E158 and 0x1400E2BA. **A float cannot be called through**, so the runtime value is PROVABLY a pointer.",
+            "the_actual_situation": "file value 0x3D753D68, runtime value is a pointer. Both are true: the stored dword is **rewritten before use**, most plausibly by `.reloc` base relocation or by a static/CRT initializer. **The mechanism is UNRESOLVED** - but that does not make the file value evidence of a float.",
+            "lesson": "the '0.0596 looks plausible' observation was a COINCIDENCE I could not distinguish from misreading. A decoding of one dword must be checked against how the value is USED before it is recorded as the field's type"
+          },
+          "corrected_conclusion": "G1/G2 at 0x14088E14 / 0x14088E18 are NULL in the file and have zero direct writes, so the runtime mechanism populating them is UNRESOLVED. `0x140891BC` is likewise rewritten before use, via an unidentified mechanism. For all three, the file image does NOT hold the runtime pointer, so the concrete type cannot be read straight out of the image.",
+          "route_status": "**the route is REOPENED, not closed.** The deref sites still constrain the type: the loaded object is called through vtable slot **+0xCC**, so at least 0xCC/4 = 51 virtual slots exist - a large, distinctive interface that narrows the type considerably. And the object at `[0x140891BC]` exposes a slot at **+0xA8** (deref'd as `mov ecx,[eax+0xA8]`). Recovering the type means finding the **initializer/reloc** that writes these slots, not reading a stored pointer."
         }
       }
     }
