@@ -149,7 +149,7 @@
     }
   },
   "open": [
-    "BT_RGINF / BT_ENTS chunk writers in Server.dll - absent from all 10 saves",
+    "BT_ENTS bit polarity and per-entry meaning - the writer and its 256-entry bitmap are now decoded",
     "concrete class names behind vtable slots: the world factory at 0x140891BC (+0xCC), the object at 0x14088E30 (+8, +0x54), and [eax+0x28] slot +4 used for BT_HSTRY",
     "the exact function bound of the read-path counterpart near 0x14032300",
     "the meaning of the constants 0x177 and 0x1F4 pushed to [edx+0x50]",
@@ -977,12 +977,22 @@
       "layout": {
         "[obj+0x256C]": "**count** of entities (u32)",
         "[obj+0x2568]": "**base pointer** to the packed bit array",
-        "serialised_size": "ceil(count / 8) bytes"
+        "serialised_size": "ceil(count / 8) bytes",
+        "capacity": "**256 entries (0x100)** - the bitmap is 32 bytes when full"
       },
-      "not_proven": [
-        "what one bit means - set vs clear may be alive/dead, visited, or enabled",
-        "whether the bit is set or cleared to mean 'present'",
-        "how the count and array are validated on load"
+      "LINKED_TO_EXISTING_BITMAP_EVIDENCE": {
+        "status": "PROVEN_STATIC - BT_ENTS is the SERIALISED FORM of an already-characterised 256-entry registry bitmap",
+        "cross_reference": "evidence/native-server-registry-dynamic-entry-blocker-20260916.json",
+        "matching_facts": {
+          "[obj+0x256C]": "already recorded there as `capacity = 0x100` (256 entries); here it is read as the loop count",
+          "[obj+0x2568]": "already recorded as the BITMAP OWNER OBJECT; here `mov edx,[eax+0x2568]` then `mov ecx,[edx]` dereferences it, matching that file's 'bitmask pointer at +0x00'"
+        },
+        "conclusion": "**BT_ENTS serialises a fixed 256-entry bitmap** - exactly 32 bytes when fully populated. That also explains why the writer's index arithmetic is `>>3` and `&7`: eight bits per dword, 32 dwords.",
+        "distinction_kept": "this is the SAVE-side view (serialising the bitmap). The registry file describes the LIVE-side owner and its entry-blocker behaviour. Same fields, different use - not a contradiction."
+      },
+      "still_undecided": [
+        "whether a SET bit means present or absent (polarity unconfirmed)",
+        "what each entity bit encodes (alive/visited/enabled) - requires a live consumer, forbidden in this mode"
       ]
     }
   }
