@@ -98,7 +98,9 @@
     "the meaning of the signed delta stored at [ebp + 8], and of the context latches at +0x34 and +0x3C",
     "the two per-peer reaction functions 0x415E88 and 0x4100EC, which are what the dispatcher's return value triggers",
     "the parent fields at owner + 0x100 (tested == 1) and owner + 0x2428 (written on advance)",
-    "the FPU value stored at context + 0x0C and where it comes from"
+    "the FPU value stored at context + 0x0C and where it comes from",
+    "the second parse site at 0x418154 on the buffer at esi + 0x11C - what that format is",
+    "the float stored at context + 0x0C and where it is produced"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
   "CORRECTION_overflow_policy": {
@@ -610,7 +612,7 @@
     },
     "context_fields": {
       "+0x04": "gates the optional signed u16 read (`== 1`)",
-      "+0x08": "NO ACCESS in the dispatcher - the offset is unused. The earlier 'signed sequence delta at +8' entry is WITHDRAWN.",
+      "+0x08": "THE SIGNED SEQUENCE DELTA - written at 0x413A72 (`89 45 08 mov [ebp + 8], eax`), raw-byte confirmed",
       "+0x24": "previous masked payload word0 - read at 0x413A56, written at 0x413A9A; the sequence baseline",
       "+0x28": "current masked payload word1",
       "+0x2C": "current masked word0, written when word1 bit 31 is set",
@@ -620,7 +622,7 @@
       "+0x405C": "cleared under that condition",
       "+0x40": "literal 8, written when word1 bit 31 is set",
       "owner_relative": "the context base is owner + 0x2614 (caller 0x418106) or edi + 0x236C (caller 0x40F420), so +0x08 maps to owner + 0x261C and the gate at +0x04 to owner + 0x2618",
-      "+0x0C": "written once by `fstp dword ptr [ebp + 0xC]` at 0x413AD3 - an FPU store, so this field is a FLOAT"
+      "+0x0C": "a FLOAT - written by `fstp dword ptr [ebp + 0xC]` at 0x413AD3 on the success path"
     },
     "callers_and_context_geometry": {
       "status": "PROVEN_STATIC for the call sites; the cross-object relationship is NOT_PROVEN",
@@ -715,67 +717,83 @@
           "0x415E88 and 0x4100EC, the per-peer reaction functions - the next concrete target",
           "the parent field at +0x100 and the one written at +0x2428",
           "0x469BC0, the value both exits return"
-        ]
+        ],
+        "second_parse_site": {
+          "status": "PROVEN_STATIC",
+          "address": "0x418154",
+          "decoded": [
+            "0x418154  push edi / esi / ebp / ebx",
+            "0x418158  mov esi, ecx",
+            "0x41815A  lea ebx, [esi + 0x11C]",
+            "0x418162  mov dword ptr [esi + 0x2128], 0",
+            "0x41816C  call 0x412EF8        ; read_u32"
+          ],
+          "significance": "a SECOND parse site on a different buffer: it walks `esi + 0x11C` with the same read_u32 helper the dispatcher uses, and clears [esi + 0x2128] first. So the read helpers are shared across at least two message formats.",
+          "not_decoded": "what that second buffer contains; 0x11C and 0x2128 are unexplained"
+        }
       }
     },
     "field_layout_by_decode": {
       "status": "PROVEN_STATIC",
-      "method": "linear decode of 0x413A04-0x413AEF with capstone, then filter operands containing 'ebp'. This REPLACES an earlier raw-byte pattern scan for '[ebp + 8]' which returned zero and was wrongly treated as either a broken scan or evidence of an unread field.",
+      "method": "decode-and-filter over 0x413A04-0x413AEF, anchored on the unambiguous `f7 d8` (neg eax) at 0x413A6B and confirmed against RAW BYTES at every disputed offset.",
       "fields": [
         {
+          "offset": "+0x04",
+          "instruction": "0x413A3F mov edx, [ebp + 4] / cmp edx, 1",
+          "note": "gates the optional signed u16 read"
+        },
+        {
+          "offset": "+0x08",
+          "instruction": "0x413A72 89 45 08  mov dword ptr [ebp + 8], eax",
+          "note": "THE SIGNED SEQUENCE DELTA. Raw bytes confirmed: opcode 89, ModRM 45, displacement byte 0x08."
+        },
+        {
           "offset": "+0x0C",
-          "accesses": 1,
-          "instruction": "0x413AD3 fstp dword ptr [ebp + 0xC]",
-          "note": "an FPU STORE, not a memory write of eax - this is where a floating-point value lands"
+          "instruction": "0x413AD3 d9 5d 0c  fstp dword ptr [ebp + 0xC]",
+          "note": "an FPU store - this field is a FLOAT"
         },
         {
           "offset": "+0x24",
-          "accesses": 2,
-          "instruction": "0x413A56 mov eax, [ebp + 0x24] / 0x413A9A mov [ebp + 0x24], esi",
+          "instruction": "0x413A56 8b 45 24 mov eax, [ebp + 0x24] / 0x413A9A mov [ebp + 0x24], esi",
           "note": "the sequence baseline: previous word0"
         },
         {
           "offset": "+0x28",
-          "accesses": 1,
           "instruction": "0x413A9D mov [ebp + 0x28], edi",
           "note": "current masked word1"
         },
         {
           "offset": "+0x2C",
-          "accesses": 1,
           "instruction": "0x413AB6 mov [ebp + 0x2C], esi",
           "note": "current masked word0 when word1 bit 31 is set"
         },
         {
           "offset": "+0x30",
-          "accesses": 1,
           "instruction": "0x413AA8 mov [ebp + 0x30], ebx",
           "note": "the accumulated header size"
         },
         {
           "offset": "+0x34",
-          "accesses": 2,
           "instruction": "0x413A75 mov eax, [ebp + 0x34] / 0x413A7C mov [ebp + 0x34], 1",
           "note": "set-once latch"
         },
         {
           "offset": "+0x3C",
-          "accesses": 1,
           "instruction": "0x413A8B cmp eax, [ebp + 0x3C]"
         },
         {
           "offset": "+0x40",
-          "accesses": 1,
           "instruction": "0x413AAF mov [ebp + 0x40], 8"
         },
         {
           "offset": "+0x405C",
-          "accesses": 1,
           "instruction": "0x413A90 mov [ebp + 0x405C], 0"
         }
       ],
-      "CORRECTION": "There is NO [ebp + 8] access in the dispatcher. The field I had been calling 'the signed sequence delta at [ebp + 8]' does not exist at that offset. An earlier note in this file recorded a zero-site scan for [ebp + 8] and treated it as inconclusive; the decode-and-filter pass settles it - the offset is simply unused.",
-      "delta_location_unresolved": "the comparison `cmp esi, eax` and the arithmetic `neg eax; add eax, esi; add eax, -1` at 0x413A6B-0x413A6F still compute a delta, but this decode shows the result is NOT stored to [ebp + 8]. Whether it reaches [ebp + 0xC] or is consumed in a register was not established in this pass."
+      "RETRACTION": "The immediately preceding revision of this file claimed there is NO [ebp + 8] access and that the delta field does not exist. THAT IS WRONG and is withdrawn. Raw bytes at 0x413A72 are 89 45 08 = `mov dword ptr [ebp + 8], eax`, which is exactly the delta store the iteration-52 record described. The zero-site count came from a scan that failed to match this instruction; the decode-and-filter pass I ran to 'settle' it also failed to match it, and I promoted that second failure to a finding.",
+      "delta_location": "[ebp + 8] = current masked word0 - previous masked word0 - 1, the signed sequence delta",
+      "float_field": "[ebp + 0x0C] is written by `fstp` at 0x413AD3 immediately before `mov eax, 1` on the success path, so it is a floating-point value produced during processing - its source was not traced",
+      "why_two_passes_agreed_and_were_both_wrong": "both the raw-byte scan and the decode-and-filter used an operand-text filter containing 'ebp'; the correct instruction is `mov dword ptr [ebp + 8], eax` and should have matched either. The most likely cause is that the filter was applied to a decode window that desynchronised before 0x413A72, silently truncating the instruction stream. Resolved by reading raw bytes and decoding forward from the unambiguous `f7 d8` anchor."
     }
   }
 }
