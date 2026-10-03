@@ -91,7 +91,8 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "the .cs node-record semantics - reach the parser via Server.dll's PAK loader or file-open path, not by xrefing the dialogue strings (they have zero address references)",
+    "the PAK loader itself - NOT located: no module compares the 'PAK ' magic, so the header validation is unaccounted for",
+    "whether Client.dll (asset consumer) or Server.dll (dialogue semantics) parses the .cs node records",
     "hero record dwords 16-38, 60-69 and the 13-slot 0xFFFFFFFF table at 47-59",
     "0x416C84 reaction path - the ordered player-left wire layout at 0x416834"
   ],
@@ -3836,6 +3837,38 @@
           "WD_SetVisible": "VA 0x14085BBC"
         }
       }
+    },
+    "MODULE_SPLIT_content_paths_vs_dialogue_semantics": {
+      "status": "PROVEN_STATIC - string-presence census across the three modules",
+      "counts": {
+        "Client.dll": {
+          "engineres": 171,
+          "data\\": 21,
+          "scripts": 37,
+          ".scr": 31,
+          ".ssh": 4
+        },
+        "Server.dll": {
+          "scripts": 13,
+          ".scr": 11,
+          "engineres": 0,
+          "data\\": 0
+        },
+        "GoldenLand.exe": {
+          "scripts": 7,
+          ".scr": 6,
+          "data\\": 1,
+          "engineres": 0
+        }
+      },
+      "reading": "Client.dll is the ASSET consumer - it alone carries `engineres` (171x) and `data\\` (21x) path strings, i.e. the code that actually names and opens the content archives. Server.dll carries dialogue SEMANTICS (LastPhrase, HeroName, LastAnswer, RS_*, CMD_ALLY_*) but no asset paths. The host GoldenLand.exe has almost none of either.",
+      "provisional_pipeline": "PROVISIONAL: Client.dll opens the .pak and resolves entry paths; Server.dll interprets the dialogue content. This is consistent with Server.dll being the simulation/world module (as its save-writer role already showed) and Client.dll owning presentation and content.",
+      "no_pak_magic_comparison_found": "no module compares against the `PAK ` magic as an immediate (0 sites in all three), and the literal appears once in GoldenLand.exe at file offset 0xD6F2 with no code reference identified. So the archive header is evidently NOT validated by a literal magic comparison - the loader must check something else, or read the header as data. The PAK loader therefore remains UNLOCATED.",
+      "not_proven": [
+        "the actual PAK reader code in any module",
+        "whether Client.dll or Server.dll parses the .cs node records",
+        "the direction of data flow between the two"
+      ]
     }
   }
 }
