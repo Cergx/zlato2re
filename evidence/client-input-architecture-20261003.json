@@ -1,5 +1,5 @@
 {
-  "claim": "Client.dll links NO DirectInput. All input is Win32: window messages for keys and clicks, plus GetKeyState used only as a Ctrl-modifier test. There is no per-frame keyboard state polling in this module.",
+  "claim": "Scope note: this file establishes what the VALIDATED Client.dll IMAGE imports and contains. It does not rule out indirect/dynamic interface use, input owned by GoldenLand.exe or another DLL, or events delivered into Client.dll from another subsystem.",
   "status": "PROVEN_STATIC",
   "derived_from": [
     "runtime/disposable/base/game/Client.dll (sha256 fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16)",
@@ -11,13 +11,32 @@
   ],
   "method": "Parsed the PE import directory of the validated Client.dll image directly, enumerated all 180 imports, then searched the whole file for any DirectInput string or ordinal. No Ghidra run and no broad disassembly pass were used.",
   "directinput_absence": {
+    "status": "PROVEN_STATIC, scoped to this image",
+    "scope": "runtime/disposable/base/game/Client.dll, sha256 fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
     "imports_checked": 180,
+    "dimports_found": 0,
     "dinput_imports_found": 0,
     "directinput_strings_found": 0,
-    "search_terms": ["dinput", "directinput", "dinput32", "DirectInput8Create", "GetDeviceState", "GetDeviceData", "DIK_"],
-    "searched_encodings": ["ASCII", "UTF-16LE"],
-    "conclusion": "Client.dll cannot be calling DirectInput, statically or via GetProcAddress on a dinput32 handle, because no such name appears anywhere in the image.",
-    "important": "The DxWnd log lines `IDirectInput:GetDeviceState: did=...(Keyboard/Mouse)` are therefore NOT evidence that this client polls DirectInput. They are DxWnd's own hook-layer logging of the emulated shared mouse/keyboard. Treating them as a game-side poll was a misreading and is corrected here."
+    "search_terms": [
+      "dinput",
+      "directinput",
+      "dinput32",
+      "DirectInput8Create",
+      "GetDeviceState",
+      "GetDeviceData",
+      "DIK_"
+    ],
+    "searched_encodings": [
+      "ASCII",
+      "UTF-16LE"
+    ],
+    "proven": "This image has no normal PE import from any DirectInput export, and no DirectInput-related name anywhere in its bytes.",
+    "not_proven": [
+      "that no code reaches DirectInput indirectly at runtime through a vtable delivered by another module",
+      "that GoldenLand.exe or Server.dll or a loaded plugin does not own part of the input stack",
+      "that no per-frame keyboard state path exists anywhere in the game outside this module"
+    ],
+    "log_reinterpretation": "The DxWnd log lines 'IDirectInput:GetDeviceState: did=...(Keyboard/Mouse)' are NOT evidence of a Client.dll import or poll path. Since this image cannot name DirectInput at all, those lines are DxWnd hook-layer output. That earlier reading is withdrawn."
   },
   "actual_input_surface": {
     "status": "PROVEN_STATIC",
@@ -25,7 +44,7 @@
       "path": "WM_KEYDOWN (0x100) -> 0x120C9D8 dispatcher -> 0x12035758 VK jump table (table 0x1212555C) -> per-key handlers -> 0x120891A4 -> two 0x1203F16C subscriber calls",
       "char_path": "WM_CHAR (0x102) -> 0x120C9AB9 -> 0x12035504 -> 0x12088F7C -> 0x1203F374 (a parallel chain using the other subscriber pair)",
       "wparam_semantics": "wParam is a Windows virtual key (VK_UP = 0x26), not a DirectInput scan code. The whole keyboard surface is VK-based.",
-      "polling": "absent — there is no per-frame key-state read"
+      "polling": "No per-frame key-state read was found inside this module. GetKeyState appears 6 times, all as a modifier/mouse-button test (see below); the low-level hook reads a KBDLLHOOKSTRUCT, which is event-driven, not a poll."
     },
     "mouse": {
       "click": "WM_LBUTTONDOWN/UP/DBLCLK (0x203/0x206/0x209) -> shared handler 0x120C9A62 -> global 0x121112F0 -> vtable at +0x90 -> virtual call slot +0x08 with (msg, wparam, lparam)",
@@ -35,21 +54,47 @@
     },
     "low_level_hook": {
       "address": "0x120C22D8",
-      "registered_by": "SetWindowsHookExA at 0x120C2401, CallNextHookEx at 0x120C2398",
-      "behaviour": "reads a KBDLLHOOKSTRUCT, accepts only messages 0x100..0x105, and suppresses the event for VK_TAB(0x09), VK_ESC(0x1B), VK_LEFT(0x25), VK_RIGHT(0x27), VK_ESC+Ctrl, and GetKeyState(0x11)=VK_LBUTTON down",
-      "purpose": "an Alt-Tab / Escape / cursor-keys suppression hook for the game's own fullscreen behaviour, not a movement consumer"
+      "registered_by": "SetWindowsHookExA at 0x120C2401, called as SetWindowsHookExA(0x0D, 0x120C22D8, 0x12110F34) — nCode 0x0D is WH_KEYBOARD_LL, and the module handle comes from global 0x12110F34; the returned hook handle is stored at 0x12110F24",
+      "dispatch": "CallNextHookEx at 0x120C2398, reached only when the event is NOT suppressed",
+      "parameter_reads": "edx = nCode at [esp+0x0c] (must be 0), ebx = wParam at [esp+0x10] (restricted to 0x100..0x105), eax = lParam at [esp+0x14] (KBDLLHOOKSTRUCT); vkCode at [eax+0], flags at [eax+8]",
+      "suppression_set_exact": {
+        "VK_TAB 0x09": "compared at 0x120C2316; suppressed at 0x120C2322 if flags bit 0x20 is set",
+        "VK_ESC 0x1B": "compared at 0x120C2327 and 0x120C2338; suppressed at 0x120C2333 / 0x120C2336 if flags bit 0x20 is set, or at 0x120C234A if GetKeyState(0x11) has its high bit set",
+        "VK_LWIN 0x5B": "compared at 0x120C236D; suppressed at 0x120C2372",
+        "VK_RWIN 0x5C": "compared at 0x120C2376; suppressed at 0x120C237B"
+      },
+      "correction": "An earlier draft of this file listed VK_LEFT (0x25) and VK_RIGHT (0x27) as suppressed here. That was wrong: the immediates actually compared in this function are 0x09, 0x1B, 0x5B and 0x5C, and 0x5B/0x5C are VK_LWIN/VK_RWIN. No arrow-key immediate appears in this function.",
+      "additional_site": "GetKeyState(0x2E) at 0x120C23A5 tests VK_INSERT and suppresses at 0x120C2372 when down",
+      "flag_note": "The test is `testb $0x20, [eax+8]` where [eax+8] is KBDLLHOOKSTRUCT.flags. Bit 0x20 is not a documented KBDLLHOOKSTRUCT flag (0x01 INJECTED, 0x02 LOWER_IL_INJECTED, 0x10 UPPERCASE_INJECTED, 0x20 is undefined in the documented set), so the exact predicate is left open rather than named.",
+      "purpose": "suppresses Tab/Alt-Tab, Escape, and the Windows keys so the game's own handling is not interrupted. Not a movement consumer."
     },
     "getkeystate_sites": {
       "count": 6,
-      "0x120C233F / 0x120C235A": "inside the low-level hook; argument 0x11 = VK_LBUTTON",
-      "0x120357DE / 0x120357F4 / 0x12035814": "inside the VK table handlers for VK_X, VK_V, VK_C; argument 0xA2 = VK_LCONTROL, then `testl $0x8000` — a Ctrl-modifier test that jumps to a distinct handler",
-      "conclusion": "GetKeyState is used only for modifiers and the mouse button in a hook. No key is sampled per frame."
+      "hook_sites": {
+        "0x120C233F": "argument 0x11 = VK_LBUTTON, suppresses Escape while the left button is down",
+        "0x120C235A": "argument 0x11 = VK_LBUTTON, same predicate in the modifier-down path",
+        "0x120C23A5": "argument 0x2E = VK_INSERT, suppresses when down"
+      },
+      "vk_table_sites": {
+        "0x120357D9": "table target for VK 0x58 (VK_X); argument 0xA2 = VK_LCONTROL; if Ctrl is down (result & 0x8000) it jumps to 0x12035B96",
+        "0x120357F4": "table target for VK 0x56 (VK_V); argument 0xA2 = VK_LCONTROL; jumps to 0x12035BB0",
+        "0x1203580F": "table target for VK 0x43 (VK_C); argument 0xA2 = VK_LCONTROL; jumps to 0x12035C94"
+      },
+      "ctrl_shortcut_identification": {
+        "status": "PROVEN_STATIC",
+        "table_mapping": "VK_X 0x58 -> 0x12035B96, VK_V 0x56 -> 0x12035BB0, VK_C 0x43 -> 0x12035C94",
+        "paste_proof": "0x12035BB0 calls 0x120F52D0 (OpenClipboard) with 0, then 0x120F5250 (GetClipboardData) with CF_TEXT (1), then 0x120F52D4 (CloseClipboard) — an unambiguous paste binding for Ctrl+V",
+        "cut_and_copy_proof": "0x12035B96 and 0x12035C94 both call 0x12035310, which measures the NUL-terminated string at this+0x52178 and copies it out; 0x12035B96 additionally clears that string (movb $0x0 at 0x12035B9D) before re-running 0x120352D0, which is the cut pattern (copy then clear); 0x12035C94 copies without clearing",
+        "conclusion": "the three GetKeyState(VK_LCONTROL) handlers are Ctrl+X / Ctrl+V / Ctrl+C text-edit bindings, NOT movement candidates"
+      },
+      "conclusion": "GetKeyState is used only for modifier and mouse-button predicates and for three clipboard shortcuts. No key is sampled per frame."
     }
   },
   "scoped_conclusions": {
-    "win32_vk_dispatch_wasd_path": "PROVEN_STATIC no-op. W/A/S/D route to the shared no-op at 0x12035A9A via the table at 0x1212555C.",
-    "directinput_polled_keyboard_path": "does not exist — Client.dll does not link DirectInput at all",
-    "movement_path": "UNKNOWN. With the VK table exhausted and no device polling present, movement must come from the mouse path: the click sink at 0x120C9A62, cursor reads, or a per-frame function elsewhere in the engine that this targeted pass did not reach."
+    "win32_vk_dispatch_wasd_path": "PROVEN_STATIC no-op within this module's WM_KEYDOWN / VK dispatch table at 0x1212555C.",
+    "client_image_directinput": "PROVEN_STATIC absent from this image's imports and bytes.",
+    "indirect_or_other_module_input": "UNKNOWN — not excluded. Another module may own input or hand events into Client.dll.",
+    "movement_path": "UNKNOWN. Within Client.dll the cursor/click path is the highest-value remaining candidate (click sink 0x120C9A62, custom-cursor subsystem around LoadCursorFromFileA 0x12029382, GetCursor cluster 0x12029609). Movement ownership by GoldenLand.exe, Server.dll, or a per-frame engine update outside this module is not excluded."
   },
   "corrections_to_prior_evidence": [
     {
@@ -66,15 +111,43 @@
       "file": "evidence/client-vk-dispatch-table-20261003.json",
       "issue": "stated as PROVEN_STATIC that movement is not key-driven",
       "correction": "narrowed: the Win32 VK path is proven a no-op for WASD; the movement mechanism itself is still OPEN because it has not been located"
+    },
+    {
+      "file": "this file",
+      "issue": "an earlier draft labelled immediates 0x5B/0x5C in the low-level hook as VK_LEFT/VK_RIGHT",
+      "correction": "0x5B/0x5C are VK_LWIN/VK_RWIN; the hook's suppression set is TAB, ESC, LWIN, RWIN, plus INSERT"
+    },
+    {
+      "file": "this file",
+      "issue": "stated flatly that 'all input is Win32' and that no per-frame keyboard path exists",
+      "correction": "narrowed to what this image's imports and bytes show; other modules and indirect paths remain open"
     }
   ],
   "candidate_breakpoints_for_future_runtime_work": [
-    {"rva": "0xC9A62", "why": "the mouse click UI sink — the primary remaining candidate for gameplay actions"},
-    {"rva": "0x35758", "why": "VK dispatch entry; a hit here without a handler effect means the key was unbound"},
-    {"rva": "0x35A9A", "why": "shared no-op; confirm WASD land here"},
-    {"rva": "0x3592B", "why": "VK_UP handler — the runtime-observed pan"},
-    {"rva": "0xC22D8", "why": "the low-level keyboard hook; useful to confirm it is not swallowing gameplay keys"},
-    {"rva": "0x29382", "why": "LoadCursorFromFileA — anchors the custom cursor subsystem that likely carries the in-world cursor"}
+    {
+      "rva": "0xC9A62",
+      "why": "the mouse click UI sink — the primary remaining candidate for gameplay actions"
+    },
+    {
+      "rva": "0x35758",
+      "why": "VK dispatch entry; a hit here without a handler effect means the key was unbound"
+    },
+    {
+      "rva": "0x35A9A",
+      "why": "shared no-op; confirm WASD land here"
+    },
+    {
+      "rva": "0x3592B",
+      "why": "VK_UP handler — the runtime-observed pan"
+    },
+    {
+      "rva": "0xC22D8",
+      "why": "the low-level keyboard hook; useful to confirm it is not swallowing gameplay keys"
+    },
+    {
+      "rva": "0x29382",
+      "why": "LoadCursorFromFileA — anchors the custom cursor subsystem that likely carries the in-world cursor"
+    }
   ],
   "not_done": "Targeted import-table and call-site analysis only. No broad Client.dll pass was performed, and the per-frame engine update function that consumes the cursor was not identified."
 }

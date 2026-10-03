@@ -6,7 +6,9 @@
     "G:\\ws\\zlato2\\.tmp\\Client.full.dis (read-only; NOT regenerated or modified)",
     "evidence/client-vk-dispatch-table-20261003.json",
     "evidence/client-input-architecture-20261003.json",
-    "evidence/native-keyboard-camera-20261003.json (runtime correlation only)"
+    "evidence/native-keyboard-camera-20261003.json (runtime correlation only)",
+    "evidence/client-input-architecture-20261003.json",
+    "runs/20261003T171149.896864Z-input-47328779 (runtime VK_UP pan and clamp)"
   ],
   "method": "Enumerated every ebp-relative reference to each field offset across the full .text disassembly, then read each access site. This is a targeted xref sweep over five known offsets, not a broad pass.",
   "object": {
@@ -17,8 +19,15 @@
     "field_420E8": {
       "offset": "this+0x420E8",
       "width": "32-bit",
-      "read_sites": ["0x12035865", "0x12035937"],
-      "write_sites": ["0x1203588D", "0x1203595E", "0x12035A8E"],
+      "read_sites": [
+        "0x12035865",
+        "0x12035937"
+      ],
+      "write_sites": [
+        "0x1203588D",
+        "0x1203595E",
+        "0x12035A8E"
+      ],
       "accessors": 5,
       "constants_and_bounds": "compared against `this+0x210D8 - this+0x210D4`; VK_DOWN refuses when <= 1; VK_UP refuses when >= that extent; the computed offset is masked with 0x1FF then scaled by 256 before indexing `this+0xD8`",
       "behaviour": "incremented by VK_UP, decremented by VK_DOWN, and zeroed together with field_5220C/field_52208/field_52210 in a reset sequence at 0x12035A8E",
@@ -27,34 +36,76 @@
     "field_210D4": {
       "offset": "this+0x210D4",
       "width": "32-bit",
-      "read_sites": ["0x1203520C", "0x1203587A", "0x12035885", "0x12035931", "0x1203594B", "0x12035956"],
-      "write_sites": ["0x1203522D"],
+      "read_sites": [
+        "0x1203520C",
+        "0x1203587A",
+        "0x12035885",
+        "0x12035931",
+        "0x1203594B",
+        "0x12035956"
+      ],
+      "write_sites": [
+        "0x1203522D"
+      ],
       "accessors": 7,
       "role": "UNKNOWN. Used only as an addend/base in the extent arithmetic; written in one place near 0x1203520C"
     },
     "field_210D8": {
       "offset": "this+0x210D8",
       "width": "32-bit",
-      "read_sites": ["0x120351D7", "0x12035206", "0x12035874", "0x1203592B", "0x12035945"],
-      "write_sites": ["0x12035215"],
+      "read_sites": [
+        "0x120351D7",
+        "0x12035206",
+        "0x12035874",
+        "0x1203592B",
+        "0x12035945"
+      ],
+      "write_sites": [
+        "0x12035215"
+      ],
       "accessors": 6,
       "role": "UNKNOWN. Together with field_210D4 it defines the extent that bounds field_420E8"
     },
     "field_520F8": {
       "offset": "this+0x520F8",
       "width": "NUL-terminated byte string buffer",
-      "read_sites": ["0x120355B7", "0x1203561D"],
-      "write_sites": ["0x120355DC (writes a NUL terminator at [base + field_5220C])", "0x120358E5", "0x120359B6 as rep-movs destinations", "0x120355A5/0x120355AB as a rep-movs destination"],
+      "read_sites": [
+        "0x120355B7",
+        "0x1203561D"
+      ],
+      "write_sites": [
+        "0x120355DC (writes a NUL terminator at [base + field_5220C])",
+        "0x120358E5",
+        "0x120359B6 as rep-movs destinations",
+        "0x120355A5/0x120355AB as a rep-movs destination"
+      ],
       "accessors": 4,
       "constants_and_bounds": "sized implicitly by field_5220C; terminated by a zero byte written at index field_5220C",
       "behaviour": "a string that VK_LEFT and VK_RIGHT shorten and extend by rep-movs, copying from a source at %esi and writing a terminating NUL at [this+0x520F8+field_5220C]",
-      "role": "PROVEN_STATIC as a mutable NUL-terminated string buffer. Its semantic content is UNKNOWN."
+      "role": "PROVEN_STATIC as a mutable NUL-terminated byte string. Content further constrained: 0x12035310, the helper behind the Ctrl+X and Ctrl+C bindings, measures the NUL-terminated string at this+0x52178 and copies it out, while Ctrl+V pastes into this buffer. This object therefore owns editable text. Whether it is a chat/console line, a name entry, or a dialogue field is still UNKNOWN."
     },
     "field_5220C": {
       "offset": "this+0x5220C",
       "width": "32-bit",
-      "read_sites": ["0x12035580", "0x120355AD", "0x120355D4", "0x12035657", "0x120356BF", "0x120356CF", "0x1203582A", "0x120358D7", "0x12035904", "0x120359A8"],
-      "write_sites": ["0x120355C0", "0x1203568B", "0x120356D8", "0x120358EE", "0x12035A82"],
+      "read_sites": [
+        "0x12035580",
+        "0x120355AD",
+        "0x120355D4",
+        "0x12035657",
+        "0x120356BF",
+        "0x120356CF",
+        "0x1203582A",
+        "0x120358D7",
+        "0x12035904",
+        "0x120359A8"
+      ],
+      "write_sites": [
+        "0x120355C0",
+        "0x1203568B",
+        "0x120356D8",
+        "0x120358EE",
+        "0x12035A82"
+      ],
       "accessors": 22,
       "constants_and_bounds": "VK_LEFT refuses when 0; VK_RIGHT refuses when >= %eax (a bound held in a register, likely the length); incremented by 0x1203568B in a separate path; zeroed by the reset at 0x12035A82",
       "behaviour": "acts as the length/cursor of the field_520F8 string; set from a strlen at 0x120352F9 in the shared helper 0x120352D0",
@@ -64,8 +115,8 @@
   "two_subsystems_not_one": {
     "finding": "The four arrows split into two independent groups operating on different fields, so 'the arrow keys control the camera' was an over-generalisation even of the runtime result.",
     "group_1": "VK_UP (0x1203592B) and VK_DOWN (0x12035865) move field_420E8, bounded by field_210D8 - field_210D4, then index a table of NUL-terminated strings at this+0xD8 and call 0x120352D0.",
-    "group_2": "VK_LEFT (0x120359A8) and VK_RIGHT (0x120358D7) edit the string at field_520F8 using field_5220C as its length.",
-    "note": "These need not be related. Only the VK_UP behaviour has a runtime observation, and that observation was a visible camera pan — an inference linking the runtime effect to this field, not a proven identification of the field."
+    "group_2": "VK_LEFT (0x120359A8) and VK_RIGHT (0x120358D7) edit the string at field_520F8 using field_5220C as its length. VK_LEFT/VK_RIGHT move the caret of that same editable string, and Ctrl+C/V/X operate on it, which points at a text-entry control rather than a view.",
+    "note": "These need not be related. Only the VK_UP behaviour has a runtime observation, and that observation was a visible camera pan — an inference linking the runtime effect to this field, not a proven identification of the field. Co-located clipboard bindings make 'text entry' the better-supported reading for group 2, but that is an inference from adjacent bindings, not a proven identification."
   },
   "explicitly_labelled_inference": {
     "statement": "Because a VK_UP keypress produced a visible pan of the game view, field_420E8 is likely a view/scroll cursor.",
@@ -78,12 +129,30 @@
     "source": "runs/20261003T171149.896864Z-input-47328779"
   },
   "candidate_breakpoints": [
-    {"rva": "0x35865", "why": "VK_DOWN handler — reads/clamps field_420E8"},
-    {"rva": "0x3592B", "why": "VK_UP handler — the runtime-observed pan"},
-    {"rva": "0x352D0", "why": "shared helper; writes field_5220C from a strlen and calls 0x1202FEBC"},
-    {"rva": "0x35A8E", "why": "reset block that zeroes field_420E8/field_5220C/field_52208/field_52210 together — names the subsystem if broken"},
-    {"rva": "0x3520C", "why": "only writer of field_210D4"},
-    {"rva": "0x2FEBC", "why": "string lookup called with field_520F8's contents and the pointer at this+0x52178; likely names the entity the strings describe"}
+    {
+      "rva": "0x35865",
+      "why": "VK_DOWN handler — reads/clamps field_420E8"
+    },
+    {
+      "rva": "0x3592B",
+      "why": "VK_UP handler — the runtime-observed pan"
+    },
+    {
+      "rva": "0x352D0",
+      "why": "shared helper; writes field_5220C from a strlen and calls 0x1202FEBC"
+    },
+    {
+      "rva": "0x35A8E",
+      "why": "reset block that zeroes field_420E8/field_5220C/field_52208/field_52210 together — names the subsystem if broken"
+    },
+    {
+      "rva": "0x3520C",
+      "why": "only writer of field_210D4"
+    },
+    {
+      "rva": "0x2FEBC",
+      "why": "string lookup called with field_520F8's contents and the pointer at this+0x52178; likely names the entity the strings describe"
+    }
   ],
   "not_done": "Five offsets were swept for xrefs only. No renderer, scene or entity code was entered."
 }
