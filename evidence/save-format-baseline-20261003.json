@@ -452,17 +452,28 @@
               },
               "correction": "the earlier '16.16 fixed-point' reading is WITHDRAWN - the low halves are small discrete values (0, 2, 8), not fractional noise",
               "co_variance": "slots 3 and 6 share the identical triple (2,0,10); slot 2 is (3,1,11), i.e. every component one higher. The three fields advance TOGETHER - the signature of one logical quantity split across three dwords rather than three independent values.",
-              "region_index_hypothesis_TESTED": {
-                "reference": "runtime/disposable/pak/extracted/globalmap/region_names.scr defines **21 regions** as `region_name: <x> <y> <id> // <Cyrillic name>`, ids 253-273, x 54-1282, y 104-1018.",
-                "result": "d46>>16 gives 10 and 11, which are valid **0-based positions** in that 21-entry list (position 10 = x1253 y214 id263; position 11 = x1168 y507 id264). A region-index reading for d46 is therefore PLAUSIBLE.",
-                "why_NOT_confirmed": "d44>>16 (2, 3) and d45>>16 (0, 1) do NOT match those regions' x (1253/1168) or y (214/507), so the triple is not (x, y, index). Without level data saying which region each character occupies, the mapping cannot be settled from this corpus.",
-                "status": "PLAUSIBLE for d46, NOT PROVEN; d44/d45 remain unidentified small counters"
-              },
               "not_proven": [
                 "what d43 counts",
                 "the meaning of d44 and d45",
                 "whether d46 indexes the region table"
-              ]
+              ],
+              "NEGATIVE_region_table_match_WITHDRAWN": {
+                "status": "PROVEN_STATIC - NEGATIVE. The region-table reading is WITHDRAWN; no match exists.",
+                "reference": "globalmap/region_names.scr holds 21 regions as `region_name: <x> <y> <id> // <name>`, ids **253-273**, map coordinates x 54-1282, y 104-1018.",
+                "why_no_match": "the packed high halves are {1, 2, 3, 10, 11}. None is a region id (253-273), and neither (2,0,10) nor (3,1,11) is a coordinate pair from that table. The only near-fit - 10 and 11 as 0-based LIST POSITIONS - is not a match to anything the table encodes.",
+                "lesson_applied": "an in-range number is not an identification; recording it as a match would have been the 'value has a plausible range' error",
+                "what_SURVIVES": "the co-variation is real and is the actual supporting evidence: slots 3/6 share (2,0,10) and slot 2 is (3,1,11), every component one higher"
+              },
+              "BETTER_HYPOTHESIS_level_index": {
+                "status": "HYPOTHESIS - better supported than the region reading, still unconfirmed",
+                "support": [
+                  "dialogue scripts are organised into level subdirs **l1 through l14**, and d46>>16 = 10 and 11 fall inside that span",
+                  "person scripts declare `level:` values spanning **1-99** (a 400-script sample shows 1:47, 10:70, 20:94, 30:74, 50:52, 99:1)"
+                ],
+                "reading": "d46 is plausibly a LEVEL INDEX (10 and 11), which fits how the engine already numbers content",
+                "why_not_proven": "there is no independent level value in the same save record to confirm against. A range fit plus a co-variation is suggestive, not corroboration - slots 3 and 6 simply sharing a value is not evidence of what the value means.",
+                "how_to_settle_it": "parse the same slot's BT_* level chunk payload (the per-level record stream already decoded) and check whether the character's current level equals d46>>16. That is a direct, background-safe test using data already in hand."
+              }
             }
           },
           "D_d60-69_PACKED_LARGE_BLOCK": {
@@ -527,7 +538,7 @@
     "evidence/native-tutorial-dialogue-20261003.json": "its 'pre_existing_saves' note, which described slot0-9 and Вертас.hero without their formats"
   },
   "open": [
-    "region C: d43's count, d44/d45's meaning, and whether d46 indexes the 21-entry region table",
+    "region C: d43's count, d44/d45's meaning; test d46 against the per-level BT_* chunk payload to settle the level-index hypothesis",
     "region D (d60-69) bit meanings - the last hero-region group",
     "the .cs parser - three routes closed; the fourth needs a runtime capture this mode forbids"
   ],
