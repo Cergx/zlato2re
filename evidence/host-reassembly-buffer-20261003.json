@@ -91,9 +91,9 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "the four runtime-only globals 0x46D830/0x46D858/0x46D860/0x46D874 - the set is now closed, but 0x46D874 (37 loads) is undecoded",
-    "whether the four are adjacent fields of one runtime-constructed object",
-    "the ordered player-left wire layout at 0x416834"
+    "what 0x454810's forwarders (0x4374F0, 0x437456) actually do - it is the hottest global with 249 loads",
+    "the ordered player-left wire layout at 0x416834",
+    "0x46D874 (37 loads), the third-hottest runtime-only slot"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
   "CORRECTION_overflow_policy": {
@@ -3144,5 +3144,52 @@
       "what 0x46D874 (37 loads) is used for - the third-hottest runtime-only slot and still undecoded"
     ],
     "how_to_test_later": "runtime: read [0x46D830], [0x46D858], [0x46D874], dump each vtable, and resolve the classes"
+  },
+  "global_0x454810_constructor": {
+    "status": "PROVEN_STATIC - the most-referenced global in the image, fully identified structurally",
+    "why_it_matters": "249 static loads, the hottest global anywhere in GoldenLand.exe, and it has exactly ONE store site in the whole binary, so that single instruction identifies it",
+    "the_single_store_site": {
+      "address": "0x40D10A",
+      "function": {
+        "start": "0x40D0F8",
+        "decoded": [
+          "0x40D0F8  push 4",
+          "0x40D0FA  call 0x437917        ; allocation of 4 bytes",
+          "0x40D0FF  pop  ecx",
+          "0x40D100  test eax, eax",
+          "0x40D102  je   0x40D110        ; NULL check on the allocation",
+          "0x40D104  mov dword ptr [eax], 0x480FA8   ; install the VTABLE",
+          "0x40D10A  mov dword ptr [0x454810], eax    ; THE store - into the global",
+          "0x40D10F  ret"
+        ]
+      },
+      "allocator_0x437917": "push 1 / push [esp+8] / call 0x437502 / pop ecx / pop ecx / ret - an operator-new wrapper taking (size, flag)"
+    },
+    "vtable_at_0x480FA8": {
+      "slots": {
+        "+0x00": "0x40D14C",
+        "+0x04": "0x40D13C",
+        "+0x08": "0x40D128",
+        "+0x0C": "0x40D150"
+      },
+      "slot_0x00": "xor eax, eax / ret - returns 0, i.e. a QueryInterface-style stub reporting 'not supported'",
+      "slot_0x04": "push [esp+4] / call 0x4374F0 / pop ecx / ret 0xC - a 3-argument forwarder",
+      "slot_0x08": "push [esp+4] / call 0x437456 / mov eax, 1 / pop ecx / ret 4 - a 1-argument forwarder returning 1 (success)",
+      "slot_0x0C": "mov eax, [esp+4] / test al, 1 / mov [ecx], 0x480FA8 / je skip / push ecx / call 0x402FAC / skip: ret 4 - a DELETING DESTRUCTOR: it reinstates the vtable, then frees via 0x402FAC",
+      "shape": "a COM-style interface object: null-returning query stub, two forwarders, one deleting destructor"
+    },
+    "class_name": "NOT RECOVERABLE - see no_rtti_in_image below. The vtable at 0x480FA8 has no Complete Object Locator at -4 (that slot read 0xA0D, garbage), and the only two references to 0x480FA8 in the whole image are the two instructions above, which are the constructor and the destructor."
+  },
+  "no_rtti_in_image": {
+    "status": "PROVEN_STATIC - closes a whole class of investigation",
+    "finding": "a scan of every section for RTTI type-descriptor names (`.?AV` / `.?AU`) returns exactly TWO: `.?AVCException@@` at 0x445080 and `.?AVtype_info@@` at 0x448920. Both are CRT standard-library types. The application was compiled with RTTI DISABLED (MSVC /GR-).",
+    "consequence": "no application class name is recoverable from a type descriptor, for ANY class - not 0x454810, not the singleton 0x46D858, not 0x46D830. Any plan that expects RTTI to 'identify the owning class' cannot work on this binary. This also explains why the vtable at 0x480FA8 has garbage where a Complete Object Locator should be.",
+    "the_0x19930520_constant": "seen inside the vtable area, but it belongs to the CRT's type_info support, not to application RTTI",
+    "how_classes_must_be_identified_instead": [
+      "structurally: constructor pattern, vtable shape and virtual-function bodies (what was done for 0x454810)",
+      "behaviourally: what the virtuals do and what call sites pass them",
+      "at runtime: read the pointer and walk the vtable, then recognise the object from its behaviour"
+    ],
+    "supersedes_the_advice": "earlier review suggested the single store site would 'name its owning class outright'. It identified the object completely EXCEPT for the name, because no name exists in the binary."
   }
 }
