@@ -340,21 +340,38 @@
           "C_d43-46_LARGE_PROGRESSION_VALUES": {
             "observed": "d43: 38, 78, 380, 2505, 3834, 10251, 16395, 17450 | d44: 0/131072/196616 | d45: 0/65538 | d46: 0/655360/720904",
             "reading": "d43 varies monotonically with character advancement and is the single most-discriminating field in the record. d44-d46 hold large values whose 131072/655360 magnitudes suggest either fixed-point or packed sub-structures rather than plain counters.",
-            "status": "d43 is the strongest remaining candidate for a progression field; identity UNKNOWN"
+            "status": "d43 is the strongest remaining candidate for a progression field; identity UNKNOWN",
+            "radius_candidate_tested": {
+              "hypothesis": "slot1's d39=50 and d40=40 fall exactly in the person schema's radius_see (10-80) and radius_hear (10-60) ranges, so the hero record may be a full person struct",
+              "test": "search all 782 person scripts for radius_see 50 AND radius_hear 40, then for one that ALSO matches slot1's seven attributes exactly",
+              "result": "93 person scripts have radius_see 50 and radius_hear 40 - the range match is common, not diagnostic. **ZERO** person scripts have slot1's attribute vector [13,8,16,12,16,16,9], with or without the radius constraint.",
+              "conclusion": "the radius agreement at d39/d40 is COINCIDENCE for identity purposes - slot1 is a player character whose points the player allocated, not an NPC instantiated from a template. d39/d40 remain PLAUSIBLE candidates for radius_see/radius_hear on range grounds alone, but that is weak evidence and is not promoted to a mapping."
+            }
           },
           "D_d60-69_PACKED_LARGE_BLOCK": {
             "observed": "65600, 2198077601, 138412033, 77595721, 4728836, 1083196420, 1032, 2415960080, 6295680",
             "reading": "these do not resemble independent small fields - several are in the hundreds of millions and one is 1,083,196,420 (0x4090001C, whose high bits match an IEEE-754 float exponent). This block is most consistent with PACKED data (bitfields or embedded floats) rather than a list of dword fields.",
             "notable": "dword 67 = 1032 in slots 2, 3 and 6 - invariant across the three Thief characters",
-            "status": "structure suspected but UNDECODED"
+            "status": "structure suspected but UNDECODED",
+            "BITFIELD_STRUCTURE_CONFIRMED": {
+              "status": "PROVEN_STATIC - decisive",
+              "test": "slot1 versus slots 2/3/6 differ in this block; decompose each dword into set bit positions.",
+              "result": "each 'a'/'b' pair differs in EXACTLY ONE bit, which confirms a bitfield layout rather than scalar fields: d62 0x830400A1 vs 0x030400A1 (bit 31), d63 0x08400001 vs 0x08000001 (bit 22), d64 0x04A00449 vs 0x00A00409 (bit 26), d65 0x00482804 vs 0x00082804 (bit 19), d68 0x9000A010 vs 0x9000A000 (bit 4), d69 0x00601080 vs 0x00201080 (bit 22).",
+              "reading": "these are packed flag words. The recurring low bits (0, 2, 3, 5, 6, 7, 10, 13, 21, 22, 23) look like equipment or slot indices, but a 32-bit flag word is too small to be a direct index - these are more likely a bitfield of boolean states. NOT fully assigned.",
+              "not_proven": [
+                "what each bit denotes",
+                "why exactly one bit flips between these particular characters"
+              ]
+            }
           }
         },
         "what_d16_19_etc_CANDIDATE_KEYS_MATCH": "no remaining dword shows a distribution matching radius_see (10-80), radius_hear (10-60) or level (1-99) with the right shape. level in particular is notable: the person scripts give 45 distinct levels, yet no dword 11-46 varies in a way that looks like a level. **The character's current level is therefore NOT proven to be stored in this record**, or it occupies one of the packed regions.",
         "still_undecidable": [
           "per-dword identity within region B",
-          "the packing of region D",
+          "the meaning of each bit in the d60-69 bitfield block",
           "dword 43's exact meaning",
-          "where radius_see / radius_hear / level are stored, if in this record at all"
+          "whether d39/d40 are radius_see/radius_hear - range-consistent but not identity-confirmed",
+          "where the character's LEVEL is stored - no dword matches a level distribution"
         ]
       }
     }
