@@ -91,8 +91,8 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "the roles of the two runtime-only globals 0x46D830 (64 reads) and 0x46D858 (61 reads) - neither is nameable statically",
-    "whether the -1 and duplicate-1 comparison sites at 0x4143BC/0x414521/0x414705 are in the same function",
+    "the four runtime-only globals 0x46D830/0x46D858/0x46D860/0x46D874 - the set is now closed, but 0x46D874 (37 loads) is undecoded",
+    "whether the four are adjacent fields of one runtime-constructed object",
     "the ordered player-left wire layout at 0x416834"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
@@ -3105,5 +3105,44 @@
         "whether it is the same subsystem as 0x46D858"
       ]
     }
+  },
+  "bss_tail_census": {
+    "status": "PROVEN_STATIC - one census closes the whole per-global hunt",
+    "why_this_run": "0x46D830 and 0x46D858 shared an identical runtime-only profile, so hunting them one per iteration does not converge. This censuses the ENTIRE zero-initialised tail of .data at once.",
+    "region": {
+      "section": ".data",
+      "virtual_address": "0x45000",
+      "virtual_size": "0x39E58",
+      "size_of_raw_data": "0x7000",
+      "raw_ends_at_rva": "0x4C000",
+      "virtual_ends_at_rva": "0x7EE58",
+      "bss_tail_bytes": 208472,
+      "slots": 52118,
+      "note": "everything past 0x4C000 is zero on disk and filled by the loader's BSS semantics"
+    },
+    "method": "capstone detail sweep of .text and .text1; every operand with mem.base==0, mem.index==0 and a disp inside the BSS tail, separating destination from source; plus the immediate form",
+    "totals": {
+      "slots_referenced": 377,
+      "LOAD": 1069,
+      "STORE": 398
+    },
+    "hot_slots_at_least_4_loads": 31,
+    "runtime_only_hot_slots": {
+      "count": 4,
+      "addresses": {
+        "0x46D830": "64 loads - owns vtable +0x3C, used by the reaction path",
+        "0x46D858": "61 loads - the singleton, 19 vtable slots in leaf bodies",
+        "0x46D874": "37 loads - never decoded",
+        "0x46D860": "5 loads"
+      },
+      "key_observation": "all four lie inside the CONTIGUOUS block 0x46D830-0x46D874, i.e. within 0x44 bytes of each other. They are almost certainly adjacent fields of ONE runtime-constructed service object or a small array of them, not four independent globals."
+    },
+    "DECISIVE_CONCLUSION": "the runtime-only-global class is CLOSED and small. Of 52,118 BSS slots only 377 are referenced at all, only 31 are read 4+ times, and exactly FOUR are read but never stored. Every other hot global has a static initialiser. So there is no undiscovered third or fourth mystery global - the set is these four, and identifying them means one runtime read of the block plus a vtable walk, not further static hunting.",
+    "not_proven": [
+      "that the four are fields of one object rather than four globals",
+      "what each holds at runtime",
+      "what 0x46D874 (37 loads) is used for - the third-hottest runtime-only slot and still undecoded"
+    ],
+    "how_to_test_later": "runtime: read [0x46D830], [0x46D858], [0x46D874], dump each vtable, and resolve the classes"
   }
 }
