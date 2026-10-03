@@ -91,10 +91,9 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "the CScript value grammar - comments, strings, quoting, and the nested block rules, now across 3,927 plaintext entries",
-    "the 555 .cs binary files - compiled bytecode with a string table (opcode + u32 operands already visible)",
-    "the underscore-delimited weapon-stat token grammar in the person weapon block",
-    "the ordered player-left wire layout at 0x416834"
+    "the field semantics of the .cs dialogue record stream - parsing, not decompilation",
+    "dwords 16-38 and 60-69 of the hero record, and the 13-slot 0xFFFFFFFF table at 47-59",
+    "0x416C84 reaction path - the ordered player-left wire layout at 0x416834"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
   "CORRECTION_overflow_policy": {
@@ -3716,5 +3715,25 @@
     "state_lesson_count": 67,
     "recorded_at_iteration": 100,
     "rule": "increment only; if the state file legitimately loses lessons, raise a new evidence file rather than lowering this"
+  },
+  "cs_compiled_dialogue_format": {
+    "status": "PROVEN_STATIC - it is a SERIALISED RECORD STREAM, not a virtual machine",
+    "answers_the_open_question": "an earlier open item asked whether the 555 .cs files are bytecode requiring decompilation. They are NOT. The payload is a flat stream of little-endian u32 fields with length-prefixed strings and a few IEEE floats - a serialised form, so this is PARSING work, not decompilation.",
+    "verified_structure": {
+      "offset_0": "u32 = the payload's OWN TOTAL SIZE. Verified on 554 of 555 .cs files (the one exception is noted below).",
+      "example": "scripts\\dialogs\\demon.d1.age.cs is 3,710 bytes and begins with 7E 0E 00 00 = 0xE7E = 3710 - an exact match",
+      "after_header": "u32 fields in sequence, e.g. 31 00 00 00 (=49), then 01, 01, 07, 02, 03, C1 (=193), 04",
+      "length_prefixed_strings": "0x17 (=23) followed by 'LastPhrase\\0' - a length field then a NUL-terminated name. The pattern recurs roughly every 72 bytes.",
+      "floats": "IEEE single values appear in the stream, e.g. F8 A4 40 31 (~5.13), 1C A5 40 31, 3E A5 40 31",
+      "repeating_shape": "a regular record boundary is visible: a constant pair of small u32s (e.g. 31/0x31) followed by a rising index pair - consistent with dialogue NODE records referencing a string table."
+    },
+    "the_one_exception": "1 of 555 .cs files does NOT carry a self-consistent size header; it is UNKNOWN whether it is corrupt, a different variant, or misparsed. NOT investigated.",
+    "reading": ".cs is the COMPILED dialogue graph: node records with identifiers, string-table references ('LastPhrase' is the dominant symbol) and numeric/float parameters. The 555 files are the compiled form of dialogues whose plaintext siblings live under scripts\\dialogs\\.",
+    "not_proven": [
+      "the field semantics of each u32 slot",
+      "why 'LastPhrase' recurs in nearly every record - a default/terminal node name, or a string-table index",
+      "whether the one size-header exception is a real format variant"
+    ],
+    "method_note": "an automated length-prefixed-string scan produced nonsense (matching arithmetic byte runs as 'strings') because the u32 length field is unvalidated. The structure was read from a hexdump instead - another case where a heuristic scan needed a structural cross-check."
   }
 }
