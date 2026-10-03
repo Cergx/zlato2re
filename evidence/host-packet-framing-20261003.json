@@ -1,5 +1,5 @@
 {
-  "claim": "The UDP datagram framing is recovered. Each packet's first 32-bit word carries a top-bit flag plus a 15-bit length counted in 16-byte units. Received packets are reassembled into a slot table of up to 8 fragments, each stored at a fixed 1024-byte stride, and lengths are stored alongside.",
+  "claim": "The UDP datagram framing is recovered. The leading u32 of every packet is a header: bit 31 is one flag, bits 4-30 are the payload length in 16-byte units, and bits 0-3 are a further 4-bit flag field. Packets are queued into at most 8 slots of 1024 bytes each, with byte lengths kept in a parallel array.",
   "status": "PROVEN_STATIC",
   "derived_from": [
     "runtime/disposable/base/game/GoldenLand.exe (sha256 7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff, ImageBase 0x400000)",
@@ -15,15 +15,57 @@
   },
   "packet_framing": {
     "status": "PROVEN_STATIC",
-    "site": "0x414418 - 0x414459, immediately after the recvfrom result is validated",
+    "site": "0x4143C5 reads the header; 0x414418 - 0x414421 extracts it",
+    "source_word": {
+      "instruction": "0x4143C5  mov esi, dword ptr [esp+0x24]",
+      "provenance_of_esp_24": "[esp+0x24] is the received buffer base: the same slot is used at 0x41444B `lea esi, [esp+0x24]` as the source of the rep movsd that copies the payload, so this is the FIRST dword of the datagram",
+      "reading": "the header is the leading 32-bit word of the packet"
+    },
     "instructions": [
-      "0x414418  mov edx, [esp]        ; expected/previous length",
-      "0x41441B  and esi, 0x7FFFFFFF   ; mask off the top bit",
-      "0x414421  sar esi, 4            ; length in 16-byte units"
+      "0x414418  mov edx, [esp]        ; previously recorded length for this stream",
+      "0x41441B  and esi, 0x7FFFFFFF   ; clear bit 31 only - 31 bits survive, NOT 15",
+      "0x414421  sar esi, 4            ; >> 4, yielding bits 4-30"
     ],
-    "reading": "the received word is split into a flag bit (bit 31) and a 15-bit length field, with the length expressed in 16-byte units rather than bytes",
-    "not_proven": "what bit 31 means - a flag, a type, or a final-fragment marker",
-    "why_16_byte_units": "shifting by 4 rather than masking against a byte count means the field is a block count; a datagram of N blocks spans N*16 bytes"
+    "bit_layout": {
+      "bit_31": "flag - semantics UNKNOWN",
+      "bits_4_to_30": "payload length in 16-byte units (27 bits)",
+      "bits_0_to_3": "a 4-bit flag field - semantics UNKNOWN"
+    },
+    "CORRECTION_bit_width": "An earlier revision of this file described the length as a '15-bit' field. That was wrong: `and esi, 0x7FFFFFFF` clears only bit 31 and leaves 31 bits, and `sar esi, 4` then yields a 27-bit value from bits 4-30. 0x7FFFFFFF is not a 16-bit mask.",
+    "CORRECTION_length_semantics": "An earlier revision claimed the field is a 'block count' and that 'N blocks span N*16 bytes'. That inferred the direction of the shift. The code only proves the extraction (x >> 4). The likelier sender-side encoding is that the length is STORED pre-shifted as (byte_length << 4), reserving bits 0-3 and bit 31 as flags, giving byte_length = (word & 0x7FFFFFFF) >> 4. That is an inference about the sender, not something this instruction proves.",
+    "parser_contract": {
+      "byte_length": "(header & 0x7FFFFFFF) >> 4",
+      "flag_a": "header & 0x80000000 (bit 31)",
+      "flag_b": "header & 0x0F (bits 0-3)",
+      "payload": "immediately after the 4-byte header, up to 1024 bytes total per datagram",
+      "confidence": "the extraction is PROVEN_STATIC; the pre-shifted sender encoding is STRONG_INFERENCE and should be confirmed against a captured packet"
+    },
+    "addressing_record": {
+      "status": "PROVEN_STATIC",
+      "function": "0x414E88 - the peer-address copier called right after recvfrom",
+      "layout": [
+        {
+          "offset": 0,
+          "type": "u32",
+          "value": "constant 2",
+          "meaning": "AF_INET"
+        },
+        {
+          "offset": 4,
+          "type": "u32",
+          "source": "[edx+4]",
+          "meaning": "sin_addr"
+        },
+        {
+          "offset": 8,
+          "type": "u16",
+          "source": "[edx+2]",
+          "meaning": "sin_port"
+        }
+      ],
+      "reading": "it builds a {AF_INET, address, port} record from the sockaddr. Writing the constant 2 as a dword also zeroes the 4 bytes at +4 before the copy, so no stale address can survive a short source.",
+      "purpose": "a compact parsed-peer address for a received datagram"
+    }
   },
   "reassembly": {
     "status": "PROVEN_STATIC",
@@ -51,7 +93,7 @@
       "reading": "payloads are copied into a fixed array with a 1024-byte stride per slot, so 8 slots occupy 8192 bytes of stack in the receive function",
       "correlation": "the 1024-byte stride matches the 1024-byte recvfrom buffer exactly, so one datagram fills one slot with no fragmentation on receive"
     },
-    "immediacy": "0x414418 - 0x41442F compare the block length against a previously stored value and divert when they differ, which suggests the receiver validates or sequences packets rather than blindly appending"
+    "immediacy": "0x414418 - 0x41442F compare the extracted length against a previously stored value and divert when they differ, which suggests the receiver validates or sequences packets rather than blindly appending"
   },
   "send_path_shape": {
     "status": "PROVEN_STATIC",
@@ -65,11 +107,11 @@
     "a confirmed maximum datagram payload of 1024 bytes"
   ],
   "open": [
-    "the meaning of bit 31 (and the other 14 high bits are unused by this extraction - whether they carry a type is untested)",
-    "the semantics of the destination structure copied by 0x414E88 (it writes a constant 2, which resembles AF_INET)",
+    "the meaning of bit 31 and of bits 0-3",
+    "whether the sender stores byte_length << 4 (so that the parser's >> 4 recovers it) - STRONG_INFERENCE, unconfirmed against a real packet",
+    "the packet body format after the 4-byte header - framing is recovered, contents are not",
     "the bound UDP port, still unresolved",
-    "the payload body format inside a 1024-byte packet - the framing is recovered, the contents are not",
-    "whether the 1024-byte slot is one datagram or a reassembled multi-datagram message"
+    "the 0x418-byte frame at 0x414F04, which is unrelated to the receive path and was not analysed"
   ],
   "not_done": "Transport framing only. The packet body semantics and the bound port were not recovered, and no file was modified."
 }
