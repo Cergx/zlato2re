@@ -370,7 +370,29 @@
       "status": "PROVEN_STATIC",
       "issue": "an earlier note described 0x177/0x1F4 as 'candidate counts' in a way that implied prior review had proposed them. No review proposed them; the framing was unsourced.",
       "correct_record": "two constants 0x177 (375) and 0x1F4 (500) are pushed immediately before `call dword ptr [edx+0x50]` at 0x14031C76, in the BT_SCRN branch of the writer. Their meaning is UNKNOWN. They numerically coincide with values appearing right after the BT_SCRN magic in the decompressed payload, which is an observation about the bytes, not an interpretation of the constants.",
-      "do_not": "do not describe these as counts, sizes, or limits without further evidence"
+      "do_not": "do not describe these as counts, sizes, or limits without further evidence",
+      "verified_status": {
+        "status": "PROVEN_STATIC - now a verified field mapping, no longer a correlation",
+        "test": "read the BT_SCRN preamble of all ten decompressed slots and located the byte patterns of the two pushed constants",
+        "exact_offsets": {
+          "u32_at_plus_12": {
+            "value": 500,
+            "hex": "0x1F4",
+            "code_push_site": "0x14031C70"
+          },
+          "u32_at_plus_16": {
+            "value": 375,
+            "hex": "0x177",
+            "code_push_site": "0x14031C6B"
+          },
+          "note": "offsets are byte-aligned; earlier readings at +7/+11/+15 were off by one and produced values 256x too large"
+        },
+        "corroboration": "byte search confirms 'f4 01 00 00' first occurs at offset 12 and '77 01 00 00' at offset 16 in the BT_SCRN preamble of slot0",
+        "across_all_ten_slots": "both values are byte-identical in all ten decompressed saves - a single distinct pair, (500, 375)",
+        "interpretation": "these are fixed map/screen dimensions rather than per-save state, since they never vary while every later field in the preamble does",
+        "still_unknown": "what the dimensions are measured in - pixels, tiles or cells - and the unit of the u32 at +8",
+        "correction_of_a_review_claim": "An external review placed these constants at offsets +7 and +11 and read the u32 at +7 as 750392. Two corrections: the offsets were wrong by one (the values sit at +12 and +16), and the review's own arithmetic was wrong - the bytes b8 71 0b 00 read little-endian are 0x000B71B8 = 750008, not 750392, which would require byte 0x72 at index 9 where the actual byte is 0x71. The review's conclusion that both constants are fixed across all saves is correct and is now verified. Its further suggestion that 750008 is the BT_SCRN chunk byte length is UNTESTED and not recorded as fact; note that the decompressed BT_SCRN payload is 839,633 bytes in slot0, so 750008 does not equal the chunk length there."
+      }
     },
     "write_path_anchored": {
       "status": "PROVEN_STATIC",
@@ -398,6 +420,52 @@
       "control_used": "the 'Saves' string at 0x1408FF5C - known to be used - resolves to exactly one reference at 0x14031C48, confirming the scan works",
       "why": "an earlier iteration used GetServerAPI's export address as the control, which is inconclusive because a DLL's own exported function is not normally referenced from inside itself. This control uses a string the code demonstrably pushes.",
       "supersedes": "the GetServerAPI-as-control claim in tooling_correction_2"
+    },
+    "bt_scrn_preamble_layout": {
+      "status": "PROVEN_STATIC (offsets and values); meaning UNKNOWN beyond the two verified constants",
+      "measured_from": "explicit byte indexing of the decompressed BT_SCRN preamble, little-endian u32s",
+      "raw_first_24_bytes_slot0": "42 54 5f 53 43 52 4e 20 b8 71 0b 00 f4 01 00 00 77 01 00 00 00 00 00 00",
+      "layout": [
+        {
+          "offset": 0,
+          "bytes": 7,
+          "content": "ASCII 'BT_SCRN ' including the trailing space"
+        },
+        {
+          "offset": 7,
+          "type": "byte",
+          "value": 32,
+          "content": "the trailing space of the tag"
+        },
+        {
+          "offset": 8,
+          "type": "u32",
+          "value": 750008,
+          "constant_across_all_ten_slots": true,
+          "meaning": "UNKNOWN"
+        },
+        {
+          "offset": 12,
+          "type": "u32",
+          "value": 500,
+          "constant_across_all_ten_slots": true,
+          "verified_by": "code push 0x1F4 at 0x14031C70"
+        },
+        {
+          "offset": 16,
+          "type": "u32",
+          "value": 375,
+          "constant_across_all_ten_slots": true,
+          "verified_by": "code push 0x177 at 0x14031C6B"
+        },
+        {
+          "offset": 20,
+          "type": "bytes",
+          "content": "zero through at least offset 48 in every slot"
+        }
+      ],
+      "where_variation_begins": "from offset 20 onward the bytes differ per slot - zero in slot0, 4, 7 and 9, non-zero in slot1, 2, 3, 5, 6 and 8 - so offsets 8, 12 and 16 are fixed world constants and per-save state begins at offset 20",
+      "significance": "a parser can skip the fixed 20-byte preamble of the BT_SCRN chunk and treat everything from offset 20 as per-save world state"
     }
   },
   "tooling_correction_2": {
