@@ -91,8 +91,8 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "what 0x409258 builds - a diagnostic string, not a table removal as first recorded",
-    "the .cs field semantics - the offset branch is CLOSED; needs the Server.dll parser",
+    "the .cs parser - two routes now CLOSED (string xrefs in Server.dll, and PAK magic comparison absent in all modules); a data-table consumer or runtime capture is needed",
+    "what 0x409258 builds - a diagnostic string",
     "hero record regions B, C, D identity"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
@@ -4162,5 +4162,27 @@
         "final": "BOTH candidate readings - file-absolute and record-relative - are disproven. The .cs records contain no string-table indexing. The 0x18 / 0x31 / 0xAB markers and the equal-valued pairs remain UNASSIGNED and the .cs field semantics stay OPEN. Three independent tests now agree, so this branch should not be reopened without new information."
       }
     }
+  },
+  "dialogue_loader_located": {
+    "status": "PROVEN_STATIC - the dialogue LOAD PATHS are recovered; the loader itself is data-driven",
+    "the_key_finding": "Server.dll contains the path templates **`scripts\\dialogs\\%s.cs`** and **`scripts\\dialogs\\%s.scr`**, in the SAME contiguous string block as the dialogue field names `LastPhrase`, `HeroName`, `LastAnswer` and `scr`. So dialogue scripts are loaded per-name from `scripts\\dialogs\\`, preferring the compiled `.cs` and falling back to the plaintext `.scr`.",
+    "this_matters": "it links the two corpora directly: the 555 compiled `.cs` files are the loaded form of the plaintext `.scr` dialogues in the SAME directory, and the `%s` is the dialogue id seen in archive names such as `scripts\\dialogs\\inter_kid1.age.cs` -> the `%s` would be `inter_kid1.age`.",
+    "imports_present": {
+      "CreateFileA": 1,
+      "ReadFile": 1,
+      "fopen": 0,
+      "_lopen": 0
+    },
+    "BUT_no_code_references": {
+      "finding": "a scan for the VA of the path template (`0x14085C8C`) returns ZERO code references, exactly as the earlier scan of `LastPhrase` did.",
+      "location": "the block sits at file offset 0x85C8C, inside `.data1` (raw 0x80000) - a DATA section",
+      "consequence": "the dialogue system is driven by an EMBEDDED DATA TABLE rather than by code-referenced string literals. Consequently the `.cs` parser cannot be located by xrefing these strings, and the whole 'find it via a nearby literal' approach is CLOSED for Server.dll."
+    },
+    "not_proven": [
+      "which code consumes the data table",
+      "whether the `.cs`/`.scr` fallback is a compile-time or runtime choice",
+      "the .cs node-record field semantics"
+    ],
+    "net_status": "the dialogue FORMAT context is now good (paths, fields, vocabulary); the PARSER remains unlocated and two independent approaches to reach it are closed."
   }
 }
