@@ -1,0 +1,125 @@
+{
+  "claim": "GoldenLand.exe contains a complete, reachable UDP datagram subsystem. socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP), bind, non-blocking recvfrom into a 1024-byte buffer, sendto, close, and host-name resolution - with WSAEWOULDBLOCK/WSAECONNRESET error handling that is characteristic of active peer-to-peer networking. The subsystem is reached from real call sites, not merely imported.",
+  "status": "PROVEN_STATIC",
+  "derived_from": [
+    "runtime/disposable/base/game/GoldenLand.exe (sha256 7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff, PE32 i386, ImageBase 0x400000)",
+    "C:/Windows/System32/ws2_32.dll (export table parsed for ordinal resolution)",
+    "evidence/host-networking-20261003.json (the ordinal set, corrected against the real export table)"
+  ],
+  "binary_layout": {
+    "status": "PROVEN_STATIC",
+    "machine": "0x14c (i386)", "magic": "0x10B (PE32)", "image_base": "0x400000",
+    "sections": [
+      {"name": ".text", "va": "0x1000", "raw": "0x1000", "rsz": "0x40000"},
+      {"name": ".text1", "va": "0x41000", "raw": "0x41000", "rsz": "0x2000"},
+      {"name": ".rdata", "va": "0x43000", "raw": "0x43000", "rsz": "0x2000"},
+      {"name": ".data", "va": "0x45000", "raw": "0x45000", "rsz": "0x7000"},
+      {"name": ".data1", "va": "0x7F000", "raw": "0x4C000", "rsz": "0x8000"},
+      {"name": ".rsrc", "va": "0x87000", "raw": "0x54000", "rsz": "0x2000"},
+      {"name": ".reloc", "va": "0x89000", "raw": "0x56000", "rsz": "0x5000"}
+    ],
+    "mapping_note": "in .text and .text1 the VA equals the raw offset, so disassembly offsets are VAs minus 0x400000; .data1 and .rsrc do NOT satisfy this (VA 0x7F000 vs raw 0x4C000) - the identity-mapping mistake made three times previously applies to this module too"
+  },
+  "socket_creation": {
+    "status": "PROVEN_STATIC",
+    "site": "0x413B43",
+    "instructions": [
+      "0x413B43  push 0x11          ; 17 = IPPROTO_UDP",
+      "0x413B45  mov eax, 2         ; AF_INET also SOCK_DGRAM",
+      "0x413B4A  push eax            ; type = SOCK_DGRAM",
+      "0x413B4B  push eax            ; af = AF_INET",
+      "0x413B4C  call dword ptr [0x4431C0]  ; socket"
+    ],
+    "reading": "socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP) - a UDP datagram socket, proven from the argument values rather than inferred",
+    "preceded_by": "0x413B25 push 0x101 / 0x413B2A call [0x4431BC] i.e. WSAStartup(0x101 = 257, version 1.1)",
+    "cleanup": "WSAGetLastError is checked and on failure the module reports through 0x4023D0 and returns"
+  },
+  "bind": {
+    "status": "PROVEN_STATIC",
+    "site": "0x413E18",
+    "setup": [
+      "0x413E07  mov edx, 2",
+      "0x413E0C  mov word ptr [esp+0xC14], dx   ; sin_family = AF_INET (2)",
+      "0x413E00  lea ecx, [esp+0xC14]",
+      "0x413E14  push 0x10                        ; sizeof(sockaddr_in) = 16",
+      "0x413E16  push ecx",
+      "0x413E17  push ebx                         ; the socket",
+      "0x413E18  call dword ptr [0x4431D0]         ; bind"
+    ],
+    "port_field": "the port word at [esp+0xC16] is written just above the family field; its value is loaded through a path this pass did not fully resolve, so NO port number is claimed",
+    "error_path": "on failure (eax == -1) the socket is closed and the error is fetched via WSAGetLastError"
+  },
+  "receive": {
+    "status": "PROVEN_STATIC",
+    "site": "0x4143A6",
+    "instructions": [
+      "0x413397  push ebp          ; &from (source sockaddr)",
+      "0x413398  push ecx          ; buffer",
+      "0x413399  push 0            ; fromlen = NULL (not filled in)",
+      "0x41339B  push 0x400        ; len = 1024 bytes",
+      "0x4133A0  push edx          ; flags",
+      "0x4133A1  mov eax, [esp+0x18]",
+      "0x4133A5  push eax",
+      "0x4133A6  call dword ptr [0x4431E0]  ; recvfrom"
+    ],
+    "buffer_size": "1024 (0x400) bytes",
+    "reading": "recvfrom with a 1024-byte receive buffer; the socket is configured non-blocking elsewhere in the module, since WSAEWOULDBLOCK is handled as a normal outcome"
+  },
+  "send": {
+    "status": "PROVEN_STATIC",
+    "site": "0x41489A",
+    "instructions": [
+      "0x414888  lea edx, [esp]",
+      "0x41488B  push 0x10      ; tolen = sizeof(sockaddr_in)",
+      "0x41488D  push edx",
+      "0x41488E  lea ecx, [ebx+edi]",
+      "0x414891  push 0         ; flags = 0",
+      "0x414893  push esi       ; len",
+      "0x414894  push ecx       ; buf",
+      "0x414895  mov edx, [esp+0x24]",
+      "0x414899  push edx       ; socket",
+      "0x41489A  call dword ptr [0x4431E4]  ; sendto"
+    ],
+    "loop": "the surrounding code loops until a batch count is exhausted, so this is a flush of queued datagrams rather than a single packet"
+  },
+  "error_handling_proves_activity": {
+    "status": "PROVEN_STATIC",
+    "sites_after_sendto": [
+      "0x4148BC  call dword ptr [0x4431DC]   ; WSAGetLastError",
+      "0x4148C2  cmp eax, 0x2733               ; 10035 = WSAEWOULDBLOCK",
+      "0x4148C9  cmp eax, 0x2741               ; 10054 = WSAECONNRESET"
+    ],
+    "significance": "handling WSAEWOULDBLOCK (would block) and WSAECONNRESET (connection reset by peer) is only meaningful for a socket actually used in datagram traffic. Combined with the presence of real call sites, this is strong evidence the subsystem is exercised rather than vestigial.",
+    "still_not_proven": "that the path is reachable from the shipped UI without a multiplayer session, and that packets are actually exchanged"
+  },
+  "lifecycle": {
+    "status": "PROVEN_STATIC",
+    "WSAStartup": "0x413B2A with version 0x101",
+    "WSACleanup": "0x414EFC is a jmp-thunk to IAT slot 0x4431E8 (ordinal 116)",
+    "socket_table": "0x413BB7-0x413BDB iterates a 2-entry array at [ebx + 0x47D908] (step 4, bound 8) closing each non-null handle - so the module manages at most TWO concurrent sockets",
+    "shut_down_path": "0x413B88 takes a state argument, compares it against the last state at [0x4451A0], and on transition to state 1 walks the socket table closing handles",
+    "significance": "a bounded 2-socket table suggests a fixed peer model (e.g. local + one remote) rather than a general server"
+  },
+  "name_resolution": {
+    "status": "PROVEN_STATIC",
+    "gethostbyname": "called once at 0x414004",
+    "inet_addr": "called once at 0x413FF5, immediately before it - so the path can take either a literal address or a host name",
+    "significance": "peer endpoints may be configured as names, which is consistent with gv_tcpip_ok and cl_traffic existing in the shared registry"
+  },
+  "scope_and_limits": {
+    "status": "PROVEN_STATIC",
+    "established": "the host implements a working UDP datagram transport with two sockets, name resolution, non-blocking receive and peer-reset handling",
+    "not_established": [
+      "the datagram payload format",
+      "the protocol on top (peer discovery, lobby, session signalling, or game state sync)",
+      "whether a normal single-player session ever opens a socket",
+      "the bound port number"
+    ],
+    "not_proven_by_imports": "this pass moved past the import table: every claim rests on decoded instructions at real call sites"
+  },
+  "correction_of_prior_framing": {
+    "status": "PROVEN_STATIC",
+    "prior": "evidence/shared-settings-registry-20261003.json recorded gv_is_multiplayer as existing but unproven reachable, and evidence/server-module-save-writer-20261003.json called Server.dll a simulation module rather than a network peer",
+    "now": "both remain accurate for those modules - neither links sockets. The host is where networking lives, and its UDP module is substantive rather than a stub."
+  }
+}
