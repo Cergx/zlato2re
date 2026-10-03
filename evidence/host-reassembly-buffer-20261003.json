@@ -91,10 +91,10 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "what the read failure paths return (each `jg` target was not followed)",
-    "the semantics of the byte-driven reader at 0x412F40 beyond its entry",
-    "the packet body after the 4-byte header, still undecoded",
-    "the meaning of the +0x2008 writes at 0x41341A and 0x414681"
+    "reconciling the raw-queue header interpretation (word 1, bits 4-30 = length) with the dispatcher's two-word, bit-31-flagged view - they may be different layers or the same bytes read two ways",
+    "what [ebp + 4] selects in the dispatcher, and what the branch at 0x413AF1 handles",
+    "the read failure paths (what each `jg` target returns)",
+    "the packet body fields after the header"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
   "CORRECTION_overflow_policy": {
@@ -365,7 +365,8 @@
       "verdict": "LITTLE-ENDIAN, matching emit_u16 and emit_u32",
       "proof_u16": "0x412EA2 movzx edx, [ecx+ebx]   ; byte 0 -> low bits ; 0x412EA6 movzx ebx, [ecx+ebx+1] ; 0x412EAB shl ebx, 8 ; 0x412EAE add edx, ebx  => byte0 | byte1<<8",
       "proof_u32": "0x412F0B byte0 -> eax ; byte1 -> edi, shl 8, add ; byte2 -> edi, shl 16, add ; byte3 -> edx, shl 24  => byte0 | byte1<<8 | byte2<<16 | byte3<<24",
-      "consequence": "the wire format is uniform little-endian for both directions - no byte-order asymmetry to reconcile"
+      "consequence": "the wire format is uniform little-endian for both directions - no byte-order asymmetry to reconcile",
+      "stated_positively": "DEFINITIVE: the byte at offset 0 is loaded into the LOW bits and the byte at offset N is shifted left by 8*N, so reads are LITTLE-ENDIAN. Width-2 proof: `movzx edx,[ecx+ebx]` then `movzx ebx,[ecx+ebx+1]`, `shl ebx,8`, `add edx,ebx`. Width-4 proof: byte0 -> eax, byte1 -> shl 8, byte2 -> shl 16, byte3 -> shl 24. This agrees exactly with emit_u16 and emit_u32, so the wire format is little-endian in both directions with no asymmetry."
     },
     "variants": [
       {
@@ -404,7 +405,7 @@
         "instruction": "byte3 -> shl edx, 0x18 then combined"
       }
     ],
-    "signedness_note": "the signed and unsigned width-2 helpers are byte-for-byte identical except for `movsx edx, dx` (0x412EB0) versus `movzx edx, dx` (0x412EE4). Both read the same two bytes LSB-first; they differ only in sign extension. The width-1 pair differs the same way (`movzx` at 0x412E7D, `movsx` at 0x412E59).",
+    "signedness_note": "the signed and unsigned width-2 helpers are byte-for-byte identical except for `movsx edx, dx` (0x412EB0) versus `movzx edx, dx` (0x412EE4). Both read the same two bytes LSB-first; they differ only in sign extension. The width-1 pair differs the same way (`movzx` at 0x412E7D, `movsx` at 0x412E59). CONCRETE CONSEQUENCE: the wire byte 0xFF yields 255 through the unsigned reader and -1 through the signed one, so a reimplementation must choose per field, not per width.",
     "bounds_behaviour": {
       "check": "the new cursor is compared against the WRITE cursor at +0x2008 and the read is skipped when it would exceed it",
       "consequence": "reads can never run past what has been written, so a short packet yields whatever the failure path returns rather than garbage",
@@ -424,5 +425,113 @@
       "reading": "reads a byte and branches on it being -1 or zero, so it walks a length-prefixed or terminator-delimited sequence using the width-1 reader",
       "not_proven": "the exact loop semantics; only the entry is decoded"
     }
+  },
+  "message_dispatcher": {
+    "status": "PROVEN_STATIC (decoded entry); partially decoded",
+    "address": "0x413A04",
+    "callers": {
+      "count": 2,
+      "sites": [
+        "0x40F420",
+        "0x418106"
+      ]
+    },
+    "significance": "this is not merely a rewind helper - it is a MESSAGE DISPATCHER. It rewinds the read cursor and then reads TWO 32-bit header words before dispatching, testing the top bit of each.",
+    "decoded_entry": [
+      {
+        "va": "0x413A0B",
+        "text": "mov ebp, ecx",
+        "note": "ecx is a context/object with fields at +0x04 and +0x24"
+      },
+      {
+        "va": "0x413A0D",
+        "text": "mov ecx, [esp + 0x20]",
+        "note": "the buffer, passed as a stack argument"
+      },
+      {
+        "va": "0x413A11",
+        "text": "mov dword ptr [ecx + 0x200C], 0",
+        "note": "REWIND - the only write of a constant to +0x200C in the image"
+      },
+      {
+        "va": "0x413A1B",
+        "text": "call 0x412EF8",
+        "note": "read_u32 #1 -> esi"
+      },
+      {
+        "va": "0x413A20",
+        "text": "mov esi, eax"
+      },
+      {
+        "va": "0x413A26",
+        "text": "call 0x412EF8",
+        "note": "read_u32 #2 -> edi"
+      },
+      {
+        "va": "0x413A2D",
+        "text": "mov ebx, edi"
+      },
+      {
+        "va": "0x413A2F",
+        "text": "and ebx, 0x80000000",
+        "note": "test bit 31 of header word 2"
+      },
+      {
+        "va": "0x413A35",
+        "text": "mov [esp + 8], edx"
+      },
+      {
+        "va": "0x413A39",
+        "text": "jne 0x413AF1",
+        "note": "branch when header word 2 has bit 31 set"
+      },
+      {
+        "va": "0x413A3F",
+        "text": "mov edx, [ebp + 4]"
+      },
+      {
+        "va": "0x413A42",
+        "text": "cmp edx, 1"
+      },
+      {
+        "va": "0x413A4B",
+        "text": "call 0x412E90",
+        "note": "conditional read of a SIGNED u16"
+      },
+      {
+        "va": "0x413A50",
+        "text": "and edi, 0x7FFFFFFF",
+        "note": "strip bit 31 from header word 2"
+      },
+      {
+        "va": "0x413A56",
+        "text": "mov eax, [ebp + 0x24]"
+      },
+      {
+        "va": "0x413A59",
+        "text": "mov edx, esi"
+      },
+      {
+        "va": "0x413A5B",
+        "text": "and edx, 0x80000000",
+        "note": "test bit 31 of header word 1"
+      }
+    ],
+    "header_is_two_words": {
+      "status": "PROVEN_STATIC",
+      "finding": "the packet begins with TWO 32-bit words, each carrying a top-bit flag. Word 1 goes to esi, word 2 to edi, and bit 31 of each is tested separately.",
+      "implication_for_the_framing_record": "evidence/host-packet-framing-20261003.json describes the first word's extraction as `and esi, 0x7FFFFFFF` then `sar esi, 4`, giving bits 4-30 as a length. That remains a correct description of the RAW QUEUE path at 0x4143C5-0x414421. Here the dispatcher reads the same two words through the buffer's read_u32 and tests bit 31 of BOTH, and strips bit 31 from word 2 without shifting it. So the raw-queue interpretation and the dispatch interpretation of the header are not yet reconciled - see open questions."
+    },
+    "sign_extension_detail": {
+      "status": "PROVEN_STATIC",
+      "detail": "the conditional field read at 0x413A4B uses 0x412E90, the SIGNED u16 reader (54 sites), not the unsigned 0x412EC4 (8 sites)",
+      "why_it_matters": "on the wire, byte 0xFF reads as 255 through the unsigned reader and as -1 through the signed one. A reimplementation must select the right helper per field, not just per width"
+    },
+    "not_decoded": [
+      "what [ebp + 4] selects - it gates whether the signed u16 field is present, so it looks like a schema/version discriminator",
+      "the [ebp + 0x24] field's role",
+      "the branch target 0x413AF1 taken when word 2's bit 31 is set",
+      "the remainder of the function beyond 0x413A5B"
+    ]
   }
 }
