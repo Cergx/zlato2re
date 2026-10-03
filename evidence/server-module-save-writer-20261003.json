@@ -894,16 +894,28 @@
             "reading": "a **large interface of at least 52 virtual methods** whose 52nd is overwhelmingly dominant - 94 call sites against 1-5 for every other slot. A single method invoked from ~100 places is almost certainly a central entry point (world update, tick or dispatch), not an accessor.",
             "consistency_note": "**+0xC8 appears here too**, matching the earlier note that a Server.dll helper reaches `+0xC8` on the same family of interfaces - so slots 50 and 51 belong to a class already partially characterised."
           },
-          "G1_0x14088E14": {
-            "offsets": 0,
-            "why": "G1 is consumed by a DOUBLE deref - `mov ecx,[0x14088E14]` then `mov ebx,[ecx]` - so the vtable slot is two instructions later, beyond the single-instruction window used here. **Not evidence of a small interface**; the scan simply cannot see it.",
-            "next_step": "extend the fingerprint to a 2-3 instruction window for G1, which is the object whose slot +8 consumes the region record"
+          "route_status": "**the static fingerprint works and no live dump is needed.** FACTORY = at least 52 slots with slot 51 dominant (94 call sites); G1 = at least 17 slots. Both are LOWER BOUNDS from call-site coverage. The concrete class NAME remains unavailable - RTTI is absent from this binary - but the interface SHAPE is now measured.",
+          "G1_0x14088E14_WIDE_WINDOW": {
+            "status": "PROVEN_STATIC - interface size bounded below by 17 slots",
+            "method": "forward DATAFLOW rather than a fixed window: on `mov <reg>,[0x14088E14]`, track <reg> forward until an instruction definitely redefines it, recording every `[reg+imm]` indexed through it. This survives intervening work that a 1-instruction window misses.",
+            "distinct_offsets": 4,
+            "highest_slot": "+0x40 (the 17th method)",
+            "distribution": {
+              "+0x014 slot 5": "x1",
+              "+0x020 slot 8": "x2",
+              "+0x024 slot 9": "x1",
+              "+0x040 slot 16": "x3"
+            },
+            "caveat": "these are the slots reached from load sites this scan covers. **17 is a LOWER BOUND on the interface size**, not a measurement of it - a slot used nowhere in the scanned text cannot be counted.",
+            "correction_to_the_earlier_zero": "the previous G1 result of 0 offsets was a WINDOW artefact, exactly as suspected. It is superseded; G1 does have virtuals."
           },
-          "G2_0x14088E18": {
-            "offsets": 1,
-            "only": "+0x00C (slot 3), x1 at 0x14030A72"
-          },
-          "route_status": "**the route is OPEN and partially answered.** Slot usage fingerprints the class without any live process. G1 - the object that consumes the region record via `call [ebx+8]` - still needs a wider window before its interface size is known."
+          "G2_0x14088E18_FLAGGED": {
+            "status": "MIXED - one plausible slot, one spurious",
+            "plausible": "+0x00C (slot 3), x1 at 0x14030A72",
+            "spurious": "+0x1CF4, reported as 'slot 1853' - an interface of 1854 methods is implausible for this codebase",
+            "why_it_happened": "register tracking escaped: the register was live across a boundary where the base object changed",
+            "handling": "recorded rather than dropped, so the number is not silently lost; do NOT treat +0x1CF4 as evidence"
+          }
         }
       }
     }
