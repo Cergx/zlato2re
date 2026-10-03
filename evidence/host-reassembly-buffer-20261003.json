@@ -91,7 +91,7 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "which 0x47FB98 virtual receives the deposited name, and the class's role",
+    "the class's role for 0x47FB98 - now known to hold a 128-byte-stride name table at +8 with a count at +4",
     "the .cs field semantics - the offset branch is CLOSED; needs the Server.dll parser",
     "hero record regions B, C, D identity"
   ],
@@ -3232,6 +3232,42 @@
             "which of the six virtuals receives the name"
           ]
         }
+      },
+      "CORRECTION_the_name_is_PASSED_not_deposited": {
+        "status": "PROVEN_STATIC - corrects an earlier statement on this node",
+        "was": "'the player name is deposited into the global 0x454800'",
+        "now": "the exact instruction order is: `0x416803 mov ecx, esi` / `0x416805 call 0x412F40` (the STRING READ, on esi) / `0x41680A mov ecx, [0x454800]` / `0x416810 push 0` / `0x416812 push eax` / `0x416813 mov edx, [ecx]` / `0x416815 call [edx + 0x10]`. So the global is loaded AFTER the read and becomes the RECEIVER of a call that TAKES the string as an argument. The global holds an object; the name is not written into the global."
+      },
+      "name_deposit_entry_point": {
+        "status": "PROVEN_STATIC - the full chain is now closed",
+        "call_site": "0x41680A-0x416815: ecx = [0x454800]; push 0; push <string>; call [vtable + 0x10]",
+        "slot": "+0x10",
+        "implementation": "0x40A224",
+        "prologue": "push edi / push esi / sub esp, 0x404 ; edi = this, eax = the string argument",
+        "null_path": "if the argument is NULL it calls 0x409258 and returns (ret 8)",
+        "THE_STRING_TABLE_STRUCTURE": {
+          "finding": "the non-NULL path is an INSERT into a fixed-stride string table on the object.",
+          "decoded": [
+            "0x40A254  mov eax, dword ptr [ecx + 4]        ; the COUNT",
+            "0x40A257-25D  add eax, eax (x4)                 ; eax *= 16",
+            "0x40A25F  lea esi, [ecx + eax*8 + 8]            ; slot = this + count*128 + 8",
+            "0x40A263-0x40A26F  byte-by-byte copy loop until NUL   ; strcpy into the slot",
+            "0x40A271  add dword ptr [ecx + 4], 1            ; increment the COUNT"
+          ],
+          "layout": {
+            "offset_+4": "u32 count",
+            "offset_+8": "slot 0, a NUL-terminated string",
+            "stride": "128 bytes per slot",
+            "formula": "name[i] lives at this + 8 + i*128"
+          },
+          "reading": "this is a fixed-capacity NAME TABLE. The object accumulates named entries - which is exactly what a player-left notification needs, since a departing player's name must be recorded on the surviving entity. It also explains the 'plus 0x808' member seen in the constructor: the 0xA2C-byte object is largely this table.",
+          "capacity_implication": "with a 128-byte stride and the object at least 0xA2C bytes, the table holds roughly (0xA2C - 8)/128 ~= 20 entries at most. NOT verified - the true capacity depends on the object's real size."
+        },
+        "not_proven": [
+          "the class's overall role (client, entity registry, or named-object list)",
+          "the table's true capacity",
+          "the meaning of the second argument (the pushed 0)"
+        ]
       }
     }
   },
