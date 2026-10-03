@@ -91,8 +91,8 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "the CScript grammar - now readable in runtime/disposable/pak/extracted, 3200 files, 9.2 MB",
-    "the .cs bytecode format (555 compiled scripts)",
+    "the CScript value grammar and nesting rules, surveyable across the 3,133 plaintext entries now extracted",
+    "the 792 binary .scr and 555 .cs files - a shared binary VM format, both likely the same container",
     "the ordered player-left wire layout at 0x416834"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
@@ -3373,7 +3373,9 @@
     "totals": {
       "entries_decompressed": 3873,
       "total_bytes": 9241631,
-      "text_files_extracted": 3200
+      "text_files_extracted": 3200,
+      "entries_recovered": 4485,
+      "plaintext_files": 3133
     },
     "extracted_to": "runtime/disposable/pak/extracted/ (project-local disposable copy; the authoritative install was only READ)",
     "scr_vs_cs": "'.scr' (826 entries) is plaintext source. '.cs' (555 entries) is COMPILED bytecode: the decompressed payload starts with a binary header and an embedded string table - a probe of scripts\\dialogs\\demon.d1.age.cs shows tag/name/id records and the literal 'LastPhrase'. So the archive carries BOTH source and compiled forms.",
@@ -3381,6 +3383,129 @@
       "the .scr/.ssh/.prs/.inv grammar in full",
       "whether .cs bytecode is loadable back to source or must be read structurally",
       "which of the two forms the engine actually executes at runtime"
-    ]
+    ],
+    "CORPUS_COMPLETE": {
+      "status": "PROVEN_STATIC - 4485/4485 entries recovered, zero failures",
+      "codec_split": {
+        "codec_1_zlib": 3873,
+        "codec_0_stored": 612
+      },
+      "zlib_failures": 0,
+      "codec_0_handling": "read raw - a bytes at b+8, no decompression",
+      "codec0_by_extension": {
+        ".ssh": 540,
+        ".inv": 68,
+        ".scr": 3,
+        ".cs": 1
+      },
+      "codec1_by_extension": {
+        ".ssh": 1962,
+        ".scr": 823,
+        ".cs": 554,
+        ".prs": 277,
+        ".inv": 170,
+        ".inf": 54,
+        ".dsc": 26,
+        ".bin": 3,
+        ".ini": 2,
+        ".h": 1,
+        ".pssh": 1
+      }
+    },
+    "CORRECTION_most_scr_are_binary": {
+      "status": "PROVEN_STATIC - supersedes the previous '.scr entries are plaintext' generalisation",
+      "was": "'.scr entries are PLAIN-TEXT CScript source' - stated for the extension as a whole, on the evidence of a handful of samples",
+      "now": "text-vs-binary is per ENTRY, not per extension. A printability test over the whole corpus gives:",
+      "text_entries": {
+        "ssh": 2502,
+        "prs": 277,
+        "inv": 238,
+        "inf": 54,
+        "scr": 34,
+        "dsc": 25,
+        "ini": 1,
+        "h": 1,
+        "pssh": 1
+      },
+      "binary_entries": {
+        "scr": 792,
+        "cs": 555,
+        "bin": 3,
+        "ini": 1,
+        "dsc": 1
+      },
+      "key_correction": "only **34 of 826** `.scr` entries are plaintext; the other **792 are binary**. `.scr` is therefore NOT a 'source' extension - the two sampled plaintext files were the exception. The genuinely readable corpus is the **2,502 `.ssh`** entries plus `.prs`, `.inv` and `.inf`.",
+      "lesson": "a generalisation drawn from a handful of samples inside one extension is unsafe; classify the WHOLE corpus before naming an extension's content"
+    },
+    "directory_inventory": {
+      "status": "PROVEN_STATIC - the archive's organisation names the game's systems",
+      "top_directories": {
+        "scripts\\persons": 782,
+        "scripts\\persons_res": 277,
+        "scripts\\inventory": 186,
+        "scripts\\shaders\\attack": 90,
+        "scripts\\dialogs": 61,
+        "scripts\\monsters": 54,
+        "scripts\\dialogs\\l1_1": 37,
+        "scripts\\dialogs\\l9_1": 36,
+        "scripts\\inventory\\boxes": 34,
+        "scripts\\dialogs\\l2_1": 30,
+        "scripts\\dialogs\\l7_1": 28,
+        "scripts\\dialogs\\l3_1": 26,
+        "scripts\\ui": 23,
+        "scripts\\dialogs\\l10_1": 22,
+        "scripts\\dialogs\\scen": 22,
+        "scripts\\globalmap\\czdescriptions": 22,
+        "scripts\\dialogs\\l6_1": 21,
+        "scripts\\dialogs\\random": 20
+      },
+      "reading": "dialogue is organised PER LEVEL (l1_1 ... l10_1) plus scen and random subtrees, which matches the level paks. persons (782) and persons_res (277) are the largest groups - character/NPC definitions. shaders\\attack holds visual-effect scripts and inventory (186) plus boxes (34) holds item containers.",
+      "not_proven": [
+        "the exact meaning of each directory",
+        "which scripts the engine loads at startup"
+      ]
+    },
+    "schema_survey": {
+      "status": "PROVEN_STATIC - key frequency over 3,133 plaintext files",
+      "top_keys": {
+        "shader": 2237,
+        "step": 549,
+        "er": 540,
+        "attack_0": 335,
+        "tb_fun": 279,
+        "moved": 277,
+        "grass": 277,
+        "ground": 277,
+        "sand": 277,
+        "snow": 277,
+        "stone": 277,
+        "water": 277,
+        "wood": 277,
+        "snd_shader": 276,
+        "height": 276,
+        "container_after_die": 276,
+        "play_to_the_end": 276,
+        "distance_attack": 276,
+        "frame_apply": 276,
+        "material_armor": 275,
+        "material_weapon": 275,
+        "die": 274,
+        "suffer": 269,
+        "person": 177,
+        "rt_fun": 161,
+        "body_part": 120,
+        "attack_1": 112,
+        "cast": 86,
+        "attack_3": 78,
+        "level": 54,
+        "hp": 54
+      },
+      "reading": "the schema is a nested `key: value { ... }` configuration. The keys name GAME SYSTEMS directly: `shader`/`snd_shader` are visual and audio effect bindings, `attack_0..3`, `distance_attack`, `die`, `suffer`, `cast` are COMBAT behaviours, `material_armor`/`material_weapon` are damage typing, and the seven terrain names grass/ground/sand/snow/stone/water/wood (277 each) are a MATERIAL class. `person`, `body_part` and `hp` tie to the persons hierarchy.",
+      "why_it_matters": "this is a substantial step toward the behavioural spec: the content layer is now both located and keyed, so combat, materials, damage types and dialogue can be enumerated without running the game.",
+      "not_proven": [
+        "the value grammar and nesting rules",
+        "what 'step', 'tb_fun', 'rt_fun', 'er' denote"
+      ]
+    }
   }
 }
