@@ -11,13 +11,62 @@
     "status": "PROVEN_STATIC",
     "method": "every file in runtime/disposable/base/game read in full and scanned for all eight BT_ tags as ASCII",
     "results": [
-      {"file": "Client.dll", "size": 1331200, "sha256_prefix": "fbf213b4b820", "tags_found": ["BT_SCRN", "BT_INFO"]},
-      {"file": "Server.dll", "size": 589824, "sha256_prefix": "418e25606374", "tags_found": ["BT_SCRN", "BT_INFO", "BT_VARS", "BT_TRIBE", "BT_DIARY", "BT_HSTRY", "BT_HERO", "BT_PNAME"], "tag_count": 8},
-      {"file": "GoldenLand.exe", "size": 372736, "sha256_prefix": "7854019e6c0a", "tags_found": []},
-      {"file": "dare.dll", "size": 208896, "sha256_prefix": "5060b2a67161", "tags_found": []},
-      {"file": "version.dll", "size": 783360, "sha256_prefix": "81a67d01f7ba", "tags_found": []},
-      {"file": "protect.dll", "size": 0, "sha256_prefix": "e3b0c44298fc", "tags_found": [], "note": "zero-length placeholder"},
-      {"file": "dxwnd.log", "size": 122221985, "tags_found": [], "note": "a log, not a module"}
+      {
+        "file": "Client.dll",
+        "size": 1331200,
+        "sha256_prefix": "fbf213b4b820",
+        "tags_found": [
+          "BT_SCRN",
+          "BT_INFO"
+        ]
+      },
+      {
+        "file": "Server.dll",
+        "size": 589824,
+        "sha256_prefix": "418e25606374",
+        "tags_found": [
+          "BT_SCRN",
+          "BT_INFO",
+          "BT_VARS",
+          "BT_TRIBE",
+          "BT_DIARY",
+          "BT_HSTRY",
+          "BT_HERO",
+          "BT_PNAME"
+        ],
+        "tag_count": 8
+      },
+      {
+        "file": "GoldenLand.exe",
+        "size": 372736,
+        "sha256_prefix": "7854019e6c0a",
+        "tags_found": []
+      },
+      {
+        "file": "dare.dll",
+        "size": 208896,
+        "sha256_prefix": "5060b2a67161",
+        "tags_found": []
+      },
+      {
+        "file": "version.dll",
+        "size": 783360,
+        "sha256_prefix": "81a67d01f7ba",
+        "tags_found": []
+      },
+      {
+        "file": "protect.dll",
+        "size": 0,
+        "sha256_prefix": "e3b0c44298fc",
+        "tags_found": [],
+        "note": "zero-length placeholder"
+      },
+      {
+        "file": "dxwnd.log",
+        "size": 122221985,
+        "tags_found": [],
+        "note": "a log, not a module"
+      }
     ],
     "conclusion": "Server.dll is the ONLY module containing the five tags missing from Client.dll, so the save writer for BT_VARS, BT_TRIBE, BT_DIARY, BT_HSTRY, BT_HERO and BT_PNAME lives in Server.dll",
     "scope": "this is a claim about the installed file set only. A tag could in principle be constructed at runtime, but no other module contains any BT_ literal at all"
@@ -26,14 +75,46 @@
     "status": "PROVEN_STATIC - every VA measured",
     "region": "contiguous in .data1, file offsets 0x83F64 - 0x8400C",
     "entries": [
-      {"tag": "BT_SCRN ", "file_offset": "0x83F64", "va": "0x1408FF64"},
-      {"tag": "BT_INFO ", "file_offset": "0x83F70", "va": "0x1408FF70"},
-      {"tag": "BT_VARS ", "file_offset": "0x83F7C", "va": "0x1408FF7C"},
-      {"tag": "BT_TRIBE", "file_offset": "0x83F88", "va": "0x1408FF88"},
-      {"tag": "BT_DIARY", "file_offset": "0x83F94", "va": "0x1408FF94"},
-      {"tag": "BT_HSTRY", "file_offset": "0x83FA0", "va": "0x1408FFA0"},
-      {"tag": "BT_HERO ", "file_offset": "0x83FAC", "va": "0x1408FFAC"},
-      {"tag": "BT_PNAME", "file_offset": "0x84004", "va": "0x14090004"}
+      {
+        "tag": "BT_SCRN ",
+        "file_offset": "0x83F64",
+        "va": "0x1408FF64"
+      },
+      {
+        "tag": "BT_INFO ",
+        "file_offset": "0x83F70",
+        "va": "0x1408FF70"
+      },
+      {
+        "tag": "BT_VARS ",
+        "file_offset": "0x83F7C",
+        "va": "0x1408FF7C"
+      },
+      {
+        "tag": "BT_TRIBE",
+        "file_offset": "0x83F88",
+        "va": "0x1408FF88"
+      },
+      {
+        "tag": "BT_DIARY",
+        "file_offset": "0x83F94",
+        "va": "0x1408FF94"
+      },
+      {
+        "tag": "BT_HSTRY",
+        "file_offset": "0x83FA0",
+        "va": "0x1408FFA0"
+      },
+      {
+        "tag": "BT_HERO ",
+        "file_offset": "0x83FAC",
+        "va": "0x1408FFAC"
+      },
+      {
+        "tag": "BT_PNAME",
+        "file_offset": "0x84004",
+        "va": "0x14090004"
+      }
     ],
     "pattern": "each tag occupies exactly 12 bytes, so the eight tags form a fixed-size table at 0x1408FF64 stepping by 0xC. This is a tag->handler table, not eight independent literals."
   },
@@ -47,8 +128,8 @@
     "status": "PROVEN_STATIC (both entry points exist) / HYPOTHESIS (how they interact)",
     "client": "GetClientAPI at 0x120CA88C, sole export, stores the host object in 0x121112F0 and fills a 0x58-byte callback struct",
     "server": "GetServerAPI, sole export, address not yet resolved",
-    "hypothesis": "Client.dll and Server.dll are peer plug-in modules loaded by a common host, each registering callbacks and each owning part of the save format",
-    "not_proven": "that they call each other, nor which one is loaded first"
+    "hypothesis": "Client.dll and Server.dll are peer plug-in modules loaded by a common host, each exposing a single Get*API entry point. 'Server' here means the internal simulation/world half, NOT a network peer - Server.dll has no networking imports (see module_role).",
+    "not_proven": "that they call each other; which loads first; and that the host provides networking. The 'host' is inferred only from the Get*API entry-point shape."
   },
   "resolves": {
     "evidence/save-container-format-20261003.json": "its implication that the five missing tags are produced by another module - that module is Server.dll",
@@ -58,7 +139,14 @@
     "claim_withdrawn": "that the u32 at header offset 0x14 (value 17) is the discriminator for the label-formatting branch",
     "why": "capstone confirms 0x12088348 is `cmp eax, 0x11` / `je 0x12088366`, and the taken branch formats '%02d:%02d %02d.%02d.%d' into a buffer at [ebp-0x18]+0x118. But rendering slot0's own SYSTEMTIME through that format yields '14:23 2026.09.9' while the actual label field holds 'Quick save', so the branch does NOT explain the label field's contents.",
     "status_of_the_0x11_field": "UNKNOWN. The comparison exists and its equal-branch is the timestamp-formatting path, but the observed on-disk label does not match that rendering. 0x14 may be a save type or version code that merely gates whether a timestamp is rendered at all; unproven.",
-    "lesson": "two equal constants in a file field and an instruction are not a link. The branch body had to be decoded, and only then did the correlation fail."
+    "lesson": "closing a field requires matching producer to the exact on-disk bytes, not to a coincidental constant. Here the constant matched but the bytes did not.",
+    "field_0x14_status": "UNKNOWN. Precisely: [ebp-0x290] == 0x11 selects a branch that renders a timestamp label into an OBJECT field at [ebp-0x18]+0x118. That is an in-memory object offset, NOT the 64-byte on-disk label at 0x28.",
+    "label_0x28_status": "SEPARATE AND STILL UNIDENTIFIED. The on-disk 64-byte field at 0x28 holds 'Quick save' in slot0 and slot8 and is empty in the other eight. It is NOT the timestamp rendering - slot0's own SYSTEMTIME renders as '14:23 2026.09.9', which does not appear in the field.",
+    "two_distinct_fields": {
+      "status": "PROVEN_STATIC",
+      "summary": "there are two separate things that earlier iterations risked conflating: an in-memory object field rendered by the 0x11 branch, and the on-disk 64-byte label at 0x28. Only the former has a decoded producer.",
+      "evidence": "the branch writes to [ebp-0x18]+0x118 via call 0x1201A250 (a sprintf-family formatter); the file field at 0x28 is compared against a rendering that does not match its contents"
+    }
   },
   "open": [
     "code references to the Server.dll tag table - which functions read and write each chunk",
@@ -66,5 +154,20 @@
     "the meaning of header offset 0x14, and of the varying byte at 0x13",
     "the BT_PNAME body layout now that its writer is identified"
   ],
-  "not_done": "Tag table and export table only. No Server.dll disassembly was performed and no file was modified."
+  "not_done": "Tag table and export table only. No Server.dll disassembly was performed and no file was modified.",
+  "module_role": {
+    "status": "PROVEN_STATIC",
+    "finding": "Server.dll imports NO networking of any kind. Its complete import table is 4 DLLs and 84 functions: KERNEL32 (81), USER32 (MessageBoxA), ADVAPI32 (GetUserNameA), WINMM (timeGetTime).",
+    "negative_checks": {
+      "network_dlls_present": "none - no ws2_32, wsock32, wininet, winhttp, urlmon, netapi32, mswsock, iphlpapi, dnsapi",
+      "socket_api": "no socket, connect, send, recv, bind, listen, accept, WSAStartup",
+      "http_api": "no Internet*, WinHttp*, URLDownload*",
+      "dns_api": "no gethostbyname, getaddrinfo, gethostbyaddr",
+      "note": "WINMM.dll matched a naive 'win*.dll' filter but contributes only timeGetTime, a timer - it is not a network library"
+    },
+    "conclusion": "Server.dll is the SIMULATION/WORLD module, not a network peer. A client/server split inside one single-player executable is the common case, and the GetServerAPI name describes an internal server/world half, not multiplayer networking.",
+    "why_this_matters": "the name alone invites a multiplayer conclusion; the import table refutes it. Recording this prevents the same over-reach pattern already corrected twice (the BT_PNAME 'player roster' reading and the cursor-driven movement claim).",
+    "GetUserNameA": "the single ADVAPI32 import is notable - it is how the save records the owning user, consistent with the per-slot header field rather than with networking",
+    "not_proven": "that the module performs no network activity at all; it could open sockets via runtime-resolved APIs. What is proven is that no networking appears in the static import table."
+  }
 }
