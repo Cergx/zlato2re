@@ -366,7 +366,7 @@
       ]
     },
     "SLOT_FINGERPRINT_VALIDATED": {
-      "status": "PROVEN_STATIC - the host object 0x14088E24 exposes at least 3 vtable slots",
+      "status": "PROVEN_STATIC - the host object 0x14088E24 dispatches through **at least 2** vtable slots (lower bound; a phantom +0x00 was withdrawn - see PHANTOM_+0x00_WITHDRAWN)",
       "method": "at each of the 262 load sites, follow the DOUBLE DEREF (global -> object reg -> `mov vtreg,[objreg]`) and record every `call [vtreg+imm]`",
       "why_it_matters": "the interface of a host-supplied, image-unreachable class is now partially recovered from call sites alone - slot 2 (+0x08) is the dominant entry at 171 sites.",
       "caveats": [
