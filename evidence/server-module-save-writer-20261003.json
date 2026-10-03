@@ -1027,7 +1027,17 @@
       "size": "0x4E3 bytes (1267) from 0x1403210C",
       "method": "forward capstone decode from 0x1403210C to the next prologue at 0x140325FC",
       "quality_evidence": "**315 instructions decoded with ZERO bad opcodes** across the whole span, and **exactly ONE `ret`** in the function - `ret 4` at 0x140325EC, followed by 0x140325EF `xor eax,eax` which belongs to the next function. A clean decode plus a single exit point is a positive control on the bound; an inference from adjacency would have been neither.",
-      "single_exit_implication": "one `ret` means **no mid-function early exits**, so every path through this function passes the common epilogue - useful when reasoning about which chunks are emitted unconditionally"
+      "single_exit_implication": "one `ret` means **no mid-function early exits**, so every path through this function passes the common epilogue - useful when reasoning about which chunks are emitted unconditionally",
+      "size_arithmetic_note": "0x140325EC - 0x1403210C = **0x4E0** to the ret opcode; **0x4E3** end-exclusive including the 3-byte `ret 4`. (A review suggested 0x14E0 - that is out by a factor of 4.)"
+    },
+    "TOOL": {
+      "path": "tools/fn_bounds.py",
+      "why": "this bound logic was written twice in throwaway scripts, and it is the general answer for every remaining bound question in a stripped image with no .pdata - so it is committed as a tool",
+      "method": "nearest preceding `55 8B EC` -> forward decode capped at the NEXT prologue -> first `ret`",
+      "validation": "the exit code is non-zero unless bad opcodes == 0 AND rets == 1",
+      "reproduces_known_answer": "0x1403210C: begin 0x1403210C, ret 0x140325EC, end 0x140325EF, size 0x4E3, 315 instructions, 0 bad, 1 ret, VALIDATED (exit 0)",
+      "usage": "python tools/fn_bounds.py <image> <target_va>",
+      "caveat": "a target INSIDE a function correctly resolves to that function's bounds, so this is not a mid-instruction detector. The validation counters describe the function, not the input address."
     }
   }
 }
