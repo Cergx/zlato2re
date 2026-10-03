@@ -1,5 +1,5 @@
 {
-  "claim": "Scope note: this file establishes what the VALIDATED Client.dll IMAGE imports and contains. It does not rule out indirect/dynamic interface use, input owned by GoldenLand.exe or another DLL, or events delivered into Client.dll from another subsystem.",
+  "claim": "Within the inspected Client.dll image, the statically named input surfaces are Win32-based: no normal PE import from DirectInput and no DirectInput-identifying string was found. This is scoped to that module and does not cover the game as a whole.",
   "status": "PROVEN_STATIC",
   "derived_from": [
     "runtime/disposable/base/game/Client.dll (sha256 fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16)",
@@ -33,7 +33,7 @@
     "proven": "This image has no normal PE import from any DirectInput export, and no DirectInput-related name anywhere in its bytes.",
     "not_proven": [
       "that no code reaches DirectInput indirectly at runtime through a vtable delivered by another module",
-      "that GoldenLand.exe or Server.dll or a loaded plugin does not own part of the input stack",
+      "that GoldenLand.exe, Server.dll, dare.dll or a loaded plugin does not own part of the input stack",
       "that no per-frame keyboard state path exists anywhere in the game outside this module"
     ],
     "log_reinterpretation": "The DxWnd log lines 'IDirectInput:GetDeviceState: did=...(Keyboard/Mouse)' are NOT evidence of a Client.dll import or poll path. Since this image cannot name DirectInput at all, those lines are DxWnd hook-layer output. That earlier reading is withdrawn."
@@ -65,7 +65,7 @@
       },
       "correction": "An earlier draft of this file listed VK_LEFT (0x25) and VK_RIGHT (0x27) as suppressed here. That was wrong: the immediates actually compared in this function are 0x09, 0x1B, 0x5B and 0x5C, and 0x5B/0x5C are VK_LWIN/VK_RWIN. No arrow-key immediate appears in this function.",
       "additional_site": "GetKeyState(0x2E) at 0x120C23A5 tests VK_INSERT and suppresses at 0x120C2372 when down",
-      "flag_note": "The test is `testb $0x20, [eax+8]` where [eax+8] is KBDLLHOOKSTRUCT.flags. Bit 0x20 is not a documented KBDLLHOOKSTRUCT flag (0x01 INJECTED, 0x02 LOWER_IL_INJECTED, 0x10 UPPERCASE_INJECTED, 0x20 is undefined in the documented set), so the exact predicate is left open rather than named.",
+      "flag_note": "The predicate is literally `testb $0x20, [eax+8]` where [eax+8] is KBDLLHOOKSTRUCT.flags. Semantics UNKNOWN - bit 0x20 is not among the documented KBDLLHOOKSTRUCT flags (0x01 LLKHF_INJECTED, 0x02 LLKHF_LOWER_IL_INJECTED, 0x10 LLKHF_UPPERCASE_INJECTED, 0x80 LLKHF_UP). Recorded verbatim; not named.",
       "purpose": "suppresses Tab/Alt-Tab, Escape, and the Windows keys so the game's own handling is not interrupted. Not a movement consumer."
     },
     "getkeystate_sites": {
@@ -93,7 +93,7 @@
   "scoped_conclusions": {
     "win32_vk_dispatch_wasd_path": "PROVEN_STATIC no-op within this module's WM_KEYDOWN / VK dispatch table at 0x1212555C.",
     "client_image_directinput": "PROVEN_STATIC absent from this image's imports and bytes.",
-    "indirect_or_other_module_input": "UNKNOWN — not excluded. Another module may own input or hand events into Client.dll.",
+    "indirect_or_other_module_input": "UNKNOWN - not excluded. This module's imports and bytes carry no DirectInput name, but another module may own input or hand interface pointers in.",
     "movement_path": "UNKNOWN. Within Client.dll the cursor/click path is the highest-value remaining candidate (click sink 0x120C9A62, custom-cursor subsystem around LoadCursorFromFileA 0x12029382, GetCursor cluster 0x12029609). Movement ownership by GoldenLand.exe, Server.dll, or a per-frame engine update outside this module is not excluded."
   },
   "corrections_to_prior_evidence": [
@@ -149,5 +149,23 @@
       "why": "LoadCursorFromFileA — anchors the custom cursor subsystem that likely carries the in-world cursor"
     }
   ],
-  "not_done": "Targeted import-table and call-site analysis only. No broad Client.dll pass was performed, and the per-frame engine update function that consumes the cursor was not identified."
+  "not_done": "Targeted import-table and call-site analysis only. No broad Client.dll pass was performed, and the per-frame engine update function that consumes the cursor was not identified.",
+  "scope_four_way": {
+    "a_client_dll_static_imports": {
+      "status": "PROVEN_STATIC",
+      "detail": "180 PE imports enumerated; zero from any DirectInput export. No 'dinput', 'DirectInput8Create', 'GetDeviceState', 'GetDeviceData' or 'DIK_' name anywhere in the image (ASCII and UTF-16LE)."
+    },
+    "b_indirect_or_dynamic_interface_use": {
+      "status": "UNKNOWN - not excluded",
+      "detail": "A COM interface handed to Client.dll by another module, or a vtable obtained indirectly, would not appear as an import or a name. No such path was found, but absence of a name is not proof of absence of a call."
+    },
+    "c_input_owned_by_other_modules": {
+      "status": "UNKNOWN - not examined",
+      "detail": "GoldenLand.exe, Server.dll, dare.dll and any other loaded module were not analysed for input ownership."
+    },
+    "d_state_delivered_into_clientdll": {
+      "status": "UNKNOWN - not excluded",
+      "detail": "Events, key state or cursor state pushed into Client.dll by another subsystem would not be visible in this module's imports or strings."
+    }
+  }
 }

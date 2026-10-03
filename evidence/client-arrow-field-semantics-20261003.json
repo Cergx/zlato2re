@@ -82,7 +82,7 @@
       "accessors": 4,
       "constants_and_bounds": "sized implicitly by field_5220C; terminated by a zero byte written at index field_5220C",
       "behaviour": "a string that VK_LEFT and VK_RIGHT shorten and extend by rep-movs, copying from a source at %esi and writing a terminating NUL at [this+0x520F8+field_5220C]",
-      "role": "PROVEN_STATIC as a mutable NUL-terminated byte string. Content further constrained: 0x12035310, the helper behind the Ctrl+X and Ctrl+C bindings, measures the NUL-terminated string at this+0x52178 and copies it out, while Ctrl+V pastes into this buffer. This object therefore owns editable text. Whether it is a chat/console line, a name entry, or a dialogue field is still UNKNOWN."
+      "role": "PROVEN_STATIC as a mutable NUL-terminated byte buffer at this+0x520F8, edited by VK_LEFT and VK_RIGHT via rep-movs and terminated by a zero byte at index this+0x5220C. Its content and semantic role are UNKNOWN. It is NOT the buffer the clipboard bindings act on - see field_52178."
     },
     "field_5220C": {
       "offset": "this+0x5220C",
@@ -110,13 +110,35 @@
       "constants_and_bounds": "VK_LEFT refuses when 0; VK_RIGHT refuses when >= %eax (a bound held in a register, likely the length); incremented by 0x1203568B in a separate path; zeroed by the reset at 0x12035A82",
       "behaviour": "acts as the length/cursor of the field_520F8 string; set from a strlen at 0x120352F9 in the shared helper 0x120352D0",
       "role": "PROVEN_STATIC as the length/index of the field_520F8 string. Its semantic content is UNKNOWN."
+    },
+    "field_52178": {
+      "offset": "this+0x52178",
+      "note": "distinct from field_520F8 and added here after an earlier draft conflated the two",
+      "width": "NUL-terminated byte string",
+      "read_sites": [
+        "0x120352D4 (lea) / 0x120352DC-0x120352EE (strlen loop)",
+        "0x12035315 (add) / 0x1203531D-0x1203532F (strlen loop)",
+        "0x12035553",
+        "0x12035595",
+        "0x120356A7",
+        "0x12035798",
+        "0x12035838",
+        "0x12035C5A"
+      ],
+      "write_sites": [
+        "0x12035A7C (movb %al)",
+        "0x12035B9D (movb $0x0 - the Ctrl+X clear)"
+      ],
+      "accessors": 8,
+      "role": "PROVEN_STATIC as the string the clipboard shortcuts operate on. 0x12035310 measures it and is called by the Ctrl+X (0x12035B96) and Ctrl+C (0x12035C94) targets, with Ctrl+X additionally zeroing it at 0x12035B9D; Ctrl+V (0x12035BB0) pastes via the clipboard API and writes into this object. Its semantic role (chat line, name entry, dialogue field) is UNKNOWN."
     }
   },
   "two_subsystems_not_one": {
     "finding": "The four arrows split into two independent groups operating on different fields, so 'the arrow keys control the camera' was an over-generalisation even of the runtime result.",
     "group_1": "VK_UP (0x1203592B) and VK_DOWN (0x12035865) move field_420E8, bounded by field_210D8 - field_210D4, then index a table of NUL-terminated strings at this+0xD8 and call 0x120352D0.",
-    "group_2": "VK_LEFT (0x120359A8) and VK_RIGHT (0x120358D7) edit the string at field_520F8 using field_5220C as its length. VK_LEFT/VK_RIGHT move the caret of that same editable string, and Ctrl+C/V/X operate on it, which points at a text-entry control rather than a view.",
-    "note": "These need not be related. Only the VK_UP behaviour has a runtime observation, and that observation was a visible camera pan — an inference linking the runtime effect to this field, not a proven identification of the field. Co-located clipboard bindings make 'text entry' the better-supported reading for group 2, but that is an inference from adjacent bindings, not a proven identification."
+    "group_2": "VK_LEFT 0x120359A8 and VK_RIGHT 0x120358D7 edit the byte buffer at field_520F8, using field_5220C as its count. That is separate from the clipboard-edited string at +0x52178.",
+    "note": "The four arrows therefore split across two different buffers (+0x420E8 index and +0x520F8 buffer), while the clipboard bindings use a third (+0x52178). The only proven link between +0x52178 and +0x520F8 is the length flow in proven_relationship_between_regions. Earlier wording that described +0x520F8 as 'the editable text the clipboard edits' was wrong and is withdrawn.",
+    "group_3": "A third distinct region: the NUL-terminated string at +0x52178, which is what the Ctrl+X/V/C clipboard bindings act on. VK_LEFT/RIGHT do not touch it directly."
   },
   "explicitly_labelled_inference": {
     "statement": "Because a VK_UP keypress produced a visible pan of the game view, field_420E8 is likely a view/scroll cursor.",
@@ -130,29 +152,43 @@
   },
   "candidate_breakpoints": [
     {
-      "rva": "0x35865",
-      "why": "VK_DOWN handler — reads/clamps field_420E8"
-    },
-    {
-      "rva": "0x3592B",
-      "why": "VK_UP handler — the runtime-observed pan"
+      "rva": "0x35310",
+      "why": "strlen+copy helper over this+0x52178; used by Ctrl+X/Ctrl+C"
     },
     {
       "rva": "0x352D0",
-      "why": "shared helper; writes field_5220C from a strlen and calls 0x1202FEBC"
+      "why": "writes strlen(this+0x52178) into this+0x5220C - the producer side of the proven length flow"
     },
     {
-      "rva": "0x35A8E",
-      "why": "reset block that zeroes field_420E8/field_5220C/field_52208/field_52210 together — names the subsystem if broken"
+      "rva": "0x359A8",
+      "why": "VK_LEFT handler editing this+0x520F8"
     },
     {
-      "rva": "0x3520C",
-      "why": "only writer of field_210D4"
+      "rva": "0x358D7",
+      "why": "VK_RIGHT handler editing this+0x520F8"
     },
     {
-      "rva": "0x2FEBC",
-      "why": "string lookup called with field_520F8's contents and the pointer at this+0x52178; likely names the entity the strings describe"
+      "rva": "0x3592B",
+      "why": "VK_UP handler - the runtime-observed pan; calls 0x120352D0 at 0x12035994"
+    },
+    {
+      "rva": "0x35865",
+      "why": "VK_DOWN handler - same clamp shape"
     }
   ],
-  "not_done": "Five offsets were swept for xrefs only. No renderer, scene or entity code was entered."
+  "not_done": "Five arrow fields plus this+0x52178 were swept for xrefs. No copy between +0x52178 and +0x520F8 was found or excluded. No renderer, scene or entity code was entered.",
+  "proven_relationship_between_regions": {
+    "status": "PROVEN_STATIC (data flow), scope limited to the length field",
+    "producer": "0x120352D0 measures strlen(this+0x52178) in its loop at 0x120352DC-0x120352EE and stores the result into this+0x5220C at 0x120352F9 (`movl %eax, 0x5220c(%ebx)`)",
+    "consumer": "VK_LEFT (0x120359A8) and VK_RIGHT (0x120358D7) read this+0x5220C as the count governing rep-movs into this+0x520F8",
+    "what_this_proves": "the LENGTH of the string at +0x52178 flows into the count used to edit the buffer at +0x520F8",
+    "what_this_does_not_prove": "that the CONTENTS of +0x52178 and +0x520F8 are related, that they alias, or that both are the same text field. No copy between the two regions was found in this pass.",
+    "handshake_note": "0x120352D0 is called from the VK_UP/VK_DOWN path (via 0x12035994/0x12035886), so arrow UP/DOWN refresh the length that LEFT/RIGHT then use"
+  },
+  "corrections": [
+    {
+      "issue": "an earlier draft stated that field_520F8 is proven editable text because Ctrl+C/V/X operate on it",
+      "correction": "the clipboard helpers operate on this+0x52178, a different region from this+0x520F8; the two are kept separate and only the length flow between them is proven"
+    }
+  ]
 }
