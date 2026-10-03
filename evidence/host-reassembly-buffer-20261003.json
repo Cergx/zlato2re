@@ -91,9 +91,9 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "the .cs parser - two routes now CLOSED (string xrefs in Server.dll, and PAK magic comparison absent in all modules); a data-table consumer or runtime capture is needed",
-    "what 0x409258 builds - a diagnostic string",
-    "hero record regions B, C, D identity"
+    "the Server.dll .data1 table consumer - the only remaining static route to the .cs parser",
+    "hero record regions B, C, D identity",
+    "what 0x409258 builds - a diagnostic string"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
   "CORRECTION_overflow_policy": {
@@ -4183,6 +4183,24 @@
       "whether the `.cs`/`.scr` fallback is a compile-time or runtime choice",
       "the .cs node-record field semantics"
     ],
-    "net_status": "the dialogue FORMAT context is now good (paths, fields, vocabulary); the PARSER remains unlocated and two independent approaches to reach it are closed."
+    "net_status": "dialogue FORMAT context is good (load paths, field names, RS_*/CMD_ALLY_* vocabulary); the PARSER is unlocated and three routes are closed.",
+    "CORRECTION_no_plaintext_twin_exists": {
+      "status": "PROVEN_STATIC - the previous claim on this node was WRONG",
+      "was": "'the 555 compiled .cs files are the loaded form of the plaintext .scr dialogues in the SAME directory'",
+      "test": "intersect the .cs and .scr basenames across the whole extracted corpus",
+      "result": "**ZERO dialogues exist in both forms.** 555 `.cs` and 826 `.scr` entries, with NO shared basename. The only-.cs set is all 555; the only-.scr set is all 826.",
+      "what_is_true": "the loader HAS both templates (`%s.cs` and `%s.scr`), so it supports either form at runtime - but **no dialogue in the shipped corpus has a plaintext twin**. The compiled `.cs` files have no readable counterpart in scripts.pak.",
+      "consequence": "the 'align binary records against plaintext' route is EMPTY and is now the THIRD closed route to the .cs parser, after (1) xrefing the dialogue strings in Server.dll and (2) searching for `PAK ` magic comparison."
+    },
+    "closed_routes_to_the_cs_parser": {
+      "status": "PROVEN_STATIC - three approaches exhausted",
+      "routes": {
+        "1_string_xrefs": "CLOSED - LastPhrase and the %s.cs path template have ZERO code references; the block is in .data1 as an embedded data table",
+        "2_pak_magic": "CLOSED - no module compares the 'PAK ' magic as an immediate (0 sites in all three binaries)",
+        "3_plaintext_twin": "CLOSED - 0 of 555 .cs entries have a matching .scr basename; the shipped corpus has no plaintext dialogues"
+      },
+      "remaining": "the Server.dll .data1 table consumer, or a runtime capture (forbidden in USER_ACTIVE_BACKGROUND_ONLY)",
+      "lesson": "record the closed routes so the next iteration does not re-derive them - see method lesson 97"
+    }
   }
 }
