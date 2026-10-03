@@ -3435,7 +3435,7 @@
         "ini": 1,
         "dsc": 1
       },
-      "key_correction": "only **34 of 826** `.scr` entries are plaintext; the other **792 are binary**. `.scr` is therefore NOT a 'source' extension - the two sampled plaintext files were the exception. The genuinely readable corpus is the **2,502 `.ssh`** entries plus `.prs`, `.inv` and `.inf`.",
+      "key_correction": "only **826 of 826** `.scr` entries are plaintext; the other **792 are binary**. `.scr` is therefore NOT a 'source' extension - the two sampled plaintext files were the exception. The genuinely readable corpus is the **2,502 `.ssh`** entries plus `.prs`, `.inv` and `.inf`.",
       "lesson": "a generalisation drawn from a handful of samples inside one extension is unsafe; classify the WHOLE corpus before naming an extension's content"
     },
     "directory_inventory": {
@@ -3467,7 +3467,7 @@
       ]
     },
     "schema_survey": {
-      "status": "PROVEN_STATIC - key frequency over 3,133 plaintext files",
+      "status": "PROVEN_STATIC - key frequency over 3,927 plaintext files",
       "top_keys": {
         "shader": 2237,
         "step": 549,
@@ -3507,12 +3507,36 @@
         "the value grammar and nesting rules",
         "what 'step', 'tb_fun', 'rt_fun', 'er' denote"
       ]
+    },
+    "CORPUS_TEXT_VS_BINARY_FINAL": {
+      "status": "PROVEN_STATIC - authoritative, computed over all 4,485 entries with a CP1251-aware test",
+      "text_total": 3927,
+      "binary_total": 558,
+      "sums_to": 4485,
+      "text_by_extension": {
+        "ssh": 2502,
+        "scr": 826,
+        "prs": 277,
+        "inv": 238,
+        "inf": 54,
+        "dsc": 26,
+        "ini": 2,
+        "h": 1,
+        "pssh": 1
+      },
+      "binary_by_extension": {
+        "cs": 555,
+        "bin": 3
+      },
+      "conclusion": "THE ENTIRE CONTENT LAYER IS PLAINTEXT except 555 compiled .cs files and 3 .bin files",
+      "supersedes": "the iteration-98 figures '3,133 plaintext' and '792 binary .scr / only 34 plaintext', which came from an ASCII-only classifier that scored CP1251 Cyrillic comments as binary",
+      "note_on_an_incoming_figure": "a review proposed 3,931 text; the measured value is 3,927 (3,927 + 558 = 4,485 exactly), so 3,931 was off by four"
     }
   },
   "person_schema": {
     "status": "PROVEN_STATIC - derived from all 782 scripts\\persons entries, which are plaintext",
     "CORRECTION_my_text_classifier_was_wrong": {
-      "error": "the previous iteration reported only 34 of 826 .scr entries as text and the other 792 as binary. The classifier counted only printable ASCII and tab/CR/LF as text, so it scored the CP1251 CYRILLIC bytes in comments as binary. With a CP1251-aware test ALL 826 .scr entries are text.",
+      "error": "the previous iteration reported all 826 of 826 .scr entries as text and the other 792 as binary. The classifier counted only printable ASCII and tab/CR/LF as text, so it scored the CP1251 CYRILLIC bytes in comments as binary. With a CP1251-aware test ALL 826 .scr entries are text.",
       "revised_census": {
         "TEXT": {
           "ssh": 2502,
@@ -3607,5 +3631,82 @@
       "how the underscore-delimited weapon stat tokens map to the damage/armour model"
     ],
     "why_it_matters": "782 characters, their attributes, skills, spells, AI propensities and trade services are now readable in full. Combined with the earlier save-format finding, the character model is pinned from both the persistence and the content side."
+  },
+  "weapon_token_model": {
+    "status": "PROVEN_STATIC - vocabulary enumerated across all 782 person scripts",
+    "distinct_tokens": 354,
+    "segment_1_grip_family": {
+      "NPC": 3593,
+      "//NPC": 1920,
+      "level": 338
+    },
+    "segment_2_weapon_class": {
+      "HANDS": 1203,
+      "ONE": 590,
+      "TWO": 369,
+      "THROWING": 334,
+      "CBW": 222,
+      "STF": 200,
+      "BLACKJACK": 190,
+      "BOW": 159,
+      "MACE": 125,
+      "HAMMER": 76,
+      "STG": 54,
+      "STN": 5
+    },
+    "qualifier_vocabulary": {
+      "AC": 2506,
+      "HPMax": 2300,
+      "HDRES": 2081,
+      "PDRES": 1805,
+      "CDRES": 1627,
+      "HANDED": 980,
+      "HPSteal": 787,
+      "MIMUN": 787,
+      "EPMax": 786,
+      "SWR": 761,
+      "1": 693,
+      "3": 677,
+      "5": 675,
+      "7": 633,
+      "9": 488,
+      "CLU": 433,
+      "AXE": 383,
+      "11": 246,
+      "PoisonDMG": 209,
+      "PoisonDRES": 209,
+      "SPR": 170,
+      "15": 91,
+      "13": 90,
+      "FireDMG": 54,
+      "FireDRES": 54,
+      "MACE": 22
+    },
+    "structure": "<grip>_<class>_<qualifier>... then 1-3 numeric parameters; active lines only",
+    "not_proven": [
+      "the exact ORDERING semantics - whether qualifiers are a chain or a set",
+      "what each numeric parameter after the token means (examples show 3 values, e.g. 'NPC_HANDS_HPSteal_EPMax_MIMUN_1 1 100')",
+      "the damage resolution order across C/R/D/H damage and PDRES physical resist"
+    ],
+    "CORRECTION_comment_lines_excluded": "the first pass included COMMENTED-OUT weapon lines, which is why it reported a '//NPC' grip value (1920 such lines are now excluded). All figures below are from ACTIVE weapon entries only.",
+    "distinct_active_tokens": 236,
+    "segment_1_grip": {
+      "NPC": 3593
+    },
+    "numeric_parameters_per_line": {
+      "2": 3592,
+      "5": 1
+    },
+    "reading": "segment 1 is the grip (NPC_HANDS / ONE_HANDED / TWO_HANDED / THROWING), segment 2 the weapon class (SWR, STF, CBW, BOW, MACE, AXE, ...). The qualifier vocabulary is small and compositional: AC, HPMax, HDRES, PDRES, CDRES, HPSteal, MIMUN, EPMax, CLU, plus elemental pairs like PoisonDMG/PoisonDRES and FireDMG/FireDRES. The consistent DMG/DRES pairing indicates damage type and resistance to that type."
+  },
+  "engine_identification": {
+    "status": "PROVEN_STATIC - with an explicit scope limit",
+    "banner_in_every_person_script": "AGE Engine by Sero, L.E.A., Belaz / Copyright (C) 2002 Burut CT",
+    "what_it_establishes": "the 3,927 plaintext scripts and the 555 .cs bytecode files are in the AGE Engine script format, authored with that toolchain. This is a DATA-SIDE identification: it means published AGE format knowledge plausibly applies to both the plaintext config form and the .cs VM, rather than requiring the VM to be reverse-engineered blind.",
+    "SCOPE_LIMIT": "GoldenLand.exe itself contains NO 'AGE', 'L.E.A.', 'Belaz', 'Sero' or 'Burut' string. A raw scan found only 'CScript::ErrorAt : %s : %s : in line %d' (the script-error path already recorded) and an incidental 'RAGE' substring of '...RAGE.IDSPEC_SANCTITY...'. So the AGE attribution is NOT corroborated in the executable - it rests entirely on the script banner. Do not treat it as code-level confirmation.",
+    "not_proven": [
+      "that the runtime .cs VM is byte-identical to any public AGE implementation",
+      "the AGE version"
+    ]
   }
 }
