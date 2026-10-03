@@ -123,6 +123,22 @@ if STATE.exists():
               f'state file LOST lessons present in the committed version: {lost} '
               f'- restore with: git checkout -- AUTONOMOUS_RE_STATE.md')
 
+    # 4b. monotonic high-water mark. The git comparison above only protects the
+    #     pre-commit window; once a lossy edit is committed, HEAD contains the loss
+    #     and the comparison passes forever. These counters live in the evidence
+    #     file, only ever increase, and anchor the check independently of git.
+    integ = parsed[SHAPE].get('state_integrity', {})
+    if integ:
+        hwm = integ.get('state_max_lesson')
+        hwc = integ.get('state_lesson_count')
+        if hwm is not None:
+            check(max(now) >= hwm,
+                  f'state max lesson {max(now)} is below the recorded high-water mark {hwm} '
+                  f'- lessons were lost; restore from git or raise a NEW evidence file (never lower the mark)')
+        if hwc is not None:
+            check(len(now) >= hwc,
+                  f'state has {len(now)} lessons, below the recorded high-water count {hwc} - lessons were lost')
+
 print(f'evidence files: {len(files)}')
 print(f'failures: {len(failures)}')
 for f in failures:

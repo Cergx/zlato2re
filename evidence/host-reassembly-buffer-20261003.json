@@ -3708,5 +3708,13 @@
       "that the runtime .cs VM is byte-identical to any public AGE implementation",
       "the AGE version"
     ]
+  },
+  "state_integrity": {
+    "status": "MONOTONIC HIGH-WATER MARK - this value must never decrease",
+    "why": "the validator's lesson-loss guard compares the working state file against git HEAD. Once a lossy edit is COMMITTED, HEAD itself contains the loss and the comparison passes forever. These counters are the independent anchor: they live in the evidence file, only ever increase, and the validator requires the state file to meet or exceed them.",
+    "state_max_lesson": 68,
+    "state_lesson_count": 67,
+    "recorded_at_iteration": 100,
+    "rule": "increment only; if the state file legitimately loses lessons, raise a new evidence file rather than lowering this"
   }
 }
