@@ -882,8 +882,6 @@
             "dereF_depth_differS_per_object": "FACTORY is loaded DIRECTLY into the vtable register (one deref: `mov eax,[0x140891BC]; call [eax+0xCC]`), while G1 needs TWO (object, then vtable: `mov ecx,[0x14088E14]; mov ebx,[ecx]; call [ebx+8]`). A scan at the wrong depth returns 0 - which is what happened twice before this measurement.",
             "FACTORY_0x140891BC": {
               "depth": "one deref",
-              "verified_slot": "+0xCC (the 52nd method), **x94** call sites - confirmed directly as `call dword ptr [eax+0xCC]`",
-              "status": "the 94-hit slot survives the call-only filter; other slots measured under the loose rule are UNVERIFIED",
               "distinct_slots": 10,
               "highest": "+0xCC (the 52nd method)",
               "counts": {
@@ -899,7 +897,8 @@
                 "+0x0CC slot 51": 101
               },
               "DECISIVE_CHECK": "+0xCC totals 101 proven sites and includes 0x1400E14B, verified by hand",
-              "reading": "two dominant methods - slot 13 (x14) and slot 18 (x11) - plus slot 51 (x101). Slot 50 (+0xC8) also appears, matching an earlier note about a helper reaching +0xC8 on this interface family."
+              "reading": "two dominant methods - slot 13 (x14) and slot 18 (x11) - plus slot 51 (x101). Slot 50 (+0xC8) also appears, matching an earlier note about a helper reaching +0xC8 on this interface family.",
+              "note": "an earlier forward-scan count of 94 is SUPERSEDED by the backward-proven 101, which also recovers slots 13/14/15/17/18 that the forward pass missed. Use 101."
             },
             "G1_0x14088E14": {
               "depth": "two derefs",
