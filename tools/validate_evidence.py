@@ -170,6 +170,11 @@ if STATE.exists():
             check(cur_iter >= max(marks),
                   f'state iteration {cur_iter} is below the recorded iteration high-water '
                   f'{max(marks)} - the counter moved backwards; never lower it')
+            # Monotonicity alone cannot catch a counter that is merely too low, which
+            # happened five times. The header should EQUAL the mark this iteration wrote.
+            check(cur_iter == max(marks),
+                  f'state header counter {cur_iter} does not match the recorded header '
+                  f'high-water {max(marks)} - stale, or written by hand')
 
 print(f'evidence files: {len(files)}')
 print(f'failures: {len(failures)}')
