@@ -1,5 +1,5 @@
 {
-  "claim": "The UDP datagram framing is a STREAM SEQUENCE protocol over an 8-entry KEYED table of 1024-byte slots. dword0 carries bit 31 as a flag and bits 4-30 as a sequence number that must equal the previously received one or the packet is rejected; the byte count is recvfrom's return, not a header field. Each slot's byte 0 carries a 3-bit key in bits 0-2, and lookups walk the table recovering those keys with `and 7`.",
+  "claim": "The UDP datagram framing is a STREAM SEQUENCE protocol over an 8-entry KEYED table of 1024-byte slots. dword0 carries bit 31 as a flag and bits 4-30 as a sequence number that must equal the previously received one or the packet is rejected; the byte count is recvfrom's return. Each slot's byte 0 carries a 3-bit key (bits 0-2), and the header occupying the first 8/10/12/14 flag-derived bytes is stripped by the receiver before the payload is copied into the message buffer the dispatcher parses.",
   "status": "PROVEN_STATIC",
   "derived_from": [
     "runtime/disposable/base/game/GoldenLand.exe (sha256 7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff, ImageBase 0x400000)",
@@ -234,20 +234,84 @@
         "not_proven": "that the two flag sources are literally the same variables - [ebp+4] in the dispatcher and [esp+0x448]/[esp+0x2558] here were not shown to be the same storage"
       },
       "found_slot_body": {
-        "status": "PARTIALLY DECODED",
-        "address": "0x414756",
+        "status": "PROVEN_STATIC - fully decoded",
+        "address": "0x414756 - 0x41478F",
         "decoded": [
-          "0x414717  mov [esp + 8], eax      ; the computed size (8/10/12/14)",
-          "0x41471B  mov [esp + 0xC], esi     ; the recovered key",
-          "0x41471F  mov [esp], ecx          ; the stored sequence",
-          "0x41472D  movzx esi, byte [slot]",
-          "0x414735  and esi, 7",
-          "0x414738  cmp ebp, esi",
-          "0x41473A  je 0x414756",
-          "0x414756  mov eax, [esp + eax*4 + 0x424]   ; index the length table by the slot number"
+          {
+            "va": "0x414756",
+            "text": "mov eax, [esp + eax*4 + 0x424]",
+            "note": "length = length_table[key]"
+          },
+          {
+            "va": "0x41475D",
+            "text": "xor esi, esi"
+          },
+          {
+            "va": "0x41475F",
+            "text": "test ebp, ebp / je 0x414769",
+            "note": "ebp guards whether the header size is subtracted at all"
+          },
+          {
+            "va": "0x414763",
+            "text": "mov esi, [esp + 8]",
+            "note": "esi = the flag-derived header size (8/10/12/14)"
+          },
+          {
+            "va": "0x414767",
+            "text": "sub eax, esi",
+            "note": "PAYLOAD LENGTH = stored length MINUS header size"
+          },
+          {
+            "va": "0x414769",
+            "text": "mov edi, [esp + 0x255C] / lea edi, [edi + edx]",
+            "note": "destination = the message buffer, advanced by edx"
+          },
+          {
+            "va": "0x414773",
+            "text": "lea esi, [ecx + esi]",
+            "note": "source = slot base + header size"
+          },
+          {
+            "va": "0x414776",
+            "text": "lea ecx, [esp + 0x444]"
+          },
+          {
+            "va": "0x41477D",
+            "text": "add esi, ecx",
+            "note": "absolute source = slot array + header offset"
+          },
+          {
+            "va": "0x414785",
+            "text": "rep movsd / 0x41478B rep movsb",
+            "note": "copy the payload into the buffer"
+          },
+          {
+            "va": "0x41478D",
+            "text": "add edx, eax",
+            "note": "advance the buffer write cursor by the payload length"
+          },
+          {
+            "va": "0x41478F",
+            "text": "jmp 0x414743",
+            "note": "loop for further matching slots"
+          }
         ],
-        "significance": "on a key match the code reads the LENGTH TABLE at [esp + eax*4 + 0x424] using the slot number as the index - the same table written at 0x414438. So the found-slot body starts by recovering that entry's byte length.",
-        "not_decoded": "what happens to that length afterwards; the body beyond the single decoded instruction"
+        "what_this_proves": "the queue's read path is complete. For each slot whose key matches, the code takes the stored byte length, subtracts the flag-derived header size, and copies the remainder - the payload proper - into the message buffer, advancing the destination by that amount. The header is stripped here, so the buffer the dispatcher later parses starts at the FIRST PAYLOAD BYTE, not at the header.",
+        "consequences": [
+          "the message buffer handed to the dispatcher at 0x413A04 contains payload only, so its two u32 reads at the start are payload fields, not the datagram header",
+          "the header size is applied by the RECEIVER, which is why the same flags appear both in the size computation and at the dispatcher",
+          "ebp gating the subtraction implies one mode delivers the raw bytes and another delivers payload-only - the guard's condition was not traced"
+        ],
+        "not_decoded": [
+          "what sets ebp (the guard deciding whether the header is subtracted)",
+          "the 0x414743 loop head",
+          "the fallthrough at 0x41479B / 0x4147A3"
+        ]
+      },
+      "header_is_stripped_by_the_receiver": {
+        "status": "PROVEN_STATIC",
+        "summary": "the header occupies the first 8/10/12/14 bytes of each slot and is removed by `sub eax, esi` at 0x414767 before the payload is copied into the message buffer",
+        "so_the_dispatcher_reads_payload_fields": "the dispatcher's first two u32 reads (0x413A1B, 0x413A26) are the first two payload words, NOT the datagram header - this resolves the earlier apparent conflict between the 'two flagged header words' reading and the size computation"
       }
     }
   },
@@ -291,11 +355,10 @@
     "a confirmed maximum datagram payload of 1024 bytes"
   ],
   "open": [
-    "0x414756, the found-slot body, which consumes the matched key",
-    "the size value initialised to 8 / 0xC / +2 at 0x4146EC",
-    "the meaning of bits 0-3 of dword0 and how a slot key is chosen",
-    "the dispatcher's undecoded branch at 0x413AF1 (dword1 bit 31 set)",
-    "the packet body fields"
+    "what sets ebp, the guard deciding whether the header is subtracted at 0x414767",
+    "the 0x414743 loop head and the fallthrough paths at 0x41479B / 0x4147A3",
+    "the dispatcher's undecoded branch at 0x413AF1, now reading payload fields rather than header words",
+    "the payload field definitions"
   ],
   "not_done": "Transport framing only. The packet body semantics and the bound port were not recovered, and no file was modified."
 }

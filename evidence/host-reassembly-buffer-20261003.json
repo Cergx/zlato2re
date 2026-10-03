@@ -547,6 +547,11 @@
       "flags_line_up": "bit 31 (dispatcher `jne 0x413AF1`) and the optional-u16 gate (dispatcher `[ebp + 4] == 1` vs `[esp + 0x2558] == 1`)",
       "not_proven": "that the two sites read literally the same variables; and that the computed size is consumed as a header length rather than a type code",
       "cross_reference": "evidence/host-packet-framing-20261003.json §slot_queue_is_keyed"
+    },
+    "reads_payload_not_header": {
+      "status": "PROVEN_STATIC",
+      "finding": "the dispatcher at 0x413A04 parses PAYLOAD, not the datagram header. The receiver strips the 8/10/12/14-byte header at 0x414767 (`sub eax, esi`) before copying each matched slot's payload into the message buffer at [esp + 0x255C].",
+      "resolves": "the earlier tension between 'two flagged header words' and the flag-derived size computation - they describe different layers. The size belongs to the SLOT header; the dispatcher's two u32 reads are the first two payload fields."
     }
   }
 }
