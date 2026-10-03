@@ -1,0 +1,75 @@
+{
+  "claim": "The UDP datagram framing is recovered. Each packet's first 32-bit word carries a top-bit flag plus a 15-bit length counted in 16-byte units. Received packets are reassembled into a slot table of up to 8 fragments, each stored at a fixed 1024-byte stride, and lengths are stored alongside.",
+  "status": "PROVEN_STATIC",
+  "derived_from": [
+    "runtime/disposable/base/game/GoldenLand.exe (sha256 7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff, ImageBase 0x400000)",
+    "evidence/host-udp-subsystem-20261003.json (recvfrom with a 1024-byte buffer)",
+    "evidence/host-udp-subsystem-20261003.json (the UDP socket, bind, sendto and error handling)"
+  ],
+  "correction_of_prior_framing": {
+    "status": "PROVEN_STATIC",
+    "prior_claim": "the previous iteration described 0x414E88 as 'the parse' of the datagram payload, to be decoded as the wire format",
+    "finding": "0x414E88 is NOT the packet parser. It is a 3-field struct copier that begins mid-function with no prologue (mov edx,[esp+4] / mov [ecx],2 / mov [ecx+4],[edx+4] / mov [ecx+8],word[edx+2] / ret 4). It writes a constant 2 into the first field and copies the source's +4 dword and +2 word.",
+    "why_it_misled": "it is called immediately after recvfrom returns, so its position made it look like the parse step; it is actually an outbound-address or descriptor copier, and its `ret 4` with no frame marks it as a leaf helper",
+    "lesson": "a function's position after a call does not make it that call's parser - the same attribution error made with 0x443280 and the REFIID"
+  },
+  "packet_framing": {
+    "status": "PROVEN_STATIC",
+    "site": "0x414418 - 0x414459, immediately after the recvfrom result is validated",
+    "instructions": [
+      "0x414418  mov edx, [esp]        ; expected/previous length",
+      "0x41441B  and esi, 0x7FFFFFFF   ; mask off the top bit",
+      "0x414421  sar esi, 4            ; length in 16-byte units"
+    ],
+    "reading": "the received word is split into a flag bit (bit 31) and a 15-bit length field, with the length expressed in 16-byte units rather than bytes",
+    "not_proven": "what bit 31 means - a flag, a type, or a final-fragment marker",
+    "why_16_byte_units": "shifting by 4 rather than masking against a byte count means the field is a block count; a datagram of N blocks spans N*16 bytes"
+  },
+  "reassembly": {
+    "status": "PROVEN_STATIC",
+    "slot_limit": {
+      "check": "0x414433  cmp ebx, 8 / 0x414436  jge 0x414462",
+      "reading": "at most 8 packets may be pending; a 9th takes an alternate branch",
+      "significance": "matches the 2-socket transport limit already found - a small fixed resource budget, consistent with a lightweight session mechanism"
+    },
+    "length_table": {
+      "site": "0x414438  mov dword ptr [esp + ebx*4 + 0x424], ebp",
+      "reading": "each accepted packet's byte length is stored in a parallel array indexed by the same slot number"
+    },
+    "payload_slots": {
+      "site": "0x41443F - 0x414459",
+      "instructions": [
+        "0x41443F  lea edx, [esp+0x444]      ; slot array base",
+        "0x414446  mov edi, ebx",
+        "0x414448  shl edi, 0xa              ; index * 1024",
+        "0x41444B  lea esi, [esp+0x24]       ; received buffer",
+        "0x41444F  add edi, edx",
+        "0x414451  mov ecx, ebp              ; byte count",
+        "0x414454  shr ecx, 2",
+        "0x414457  rep movsd                 ; bulk copy"
+      ],
+      "reading": "payloads are copied into a fixed array with a 1024-byte stride per slot, so 8 slots occupy 8192 bytes of stack in the receive function",
+      "correlation": "the 1024-byte stride matches the 1024-byte recvfrom buffer exactly, so one datagram fills one slot with no fragmentation on receive"
+    },
+    "immediacy": "0x414418 - 0x41442F compare the block length against a previously stored value and divert when they differ, which suggests the receiver validates or sequences packets rather than blindly appending"
+  },
+  "send_path_shape": {
+    "status": "PROVEN_STATIC",
+    "site": "0x414888 - 0x41489A",
+    "reading": "sendto is called with len in a register, a 16-byte destination sockaddr (to = [esp]) and a payload pointer at [ebx+edi], inside a loop that walks a queue - the mirror image of the receive slot table"
+  },
+  "what_this_buys_a_reimplementation": [
+    "a fixed 8-slot pending-packet table with 1024-byte slots",
+    "a packet header whose length is a 15-bit block count in 16-byte units plus one flag bit",
+    "a length-parallel array for validating or sequencing",
+    "a confirmed maximum datagram payload of 1024 bytes"
+  ],
+  "open": [
+    "the meaning of bit 31 (and the other 14 high bits are unused by this extraction - whether they carry a type is untested)",
+    "the semantics of the destination structure copied by 0x414E88 (it writes a constant 2, which resembles AF_INET)",
+    "the bound UDP port, still unresolved",
+    "the payload body format inside a 1024-byte packet - the framing is recovered, the contents are not",
+    "whether the 1024-byte slot is one datagram or a reassembled multi-datagram message"
+  ],
+  "not_done": "Transport framing only. The packet body semantics and the bound port were not recovered, and no file was modified."
+}
