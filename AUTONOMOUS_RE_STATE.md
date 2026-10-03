@@ -458,7 +458,7 @@ This window:
 - `evidence/save-container-format-20261003.json` — save container and chunk vocabulary.
 - `evidence/save-record-stream-20261003.json` — **file-level grammar**: header + BT_SCRN + per-level BT_PNAME record stream. Authoritative for save format.
 - `evidence/save-serializer-strings-20261003.json` / `evidence/save-serializer-static-20261003.json` — the save serializer in Client.dll at `0x12088300-0x12088E00`; every cluster string resolved to a push site.
-- `evidence/server-module-save-writer-20261003.json` — Server.dll writes six of the eight BT_* chunks; `GetServerAPI` at `0x1405CBF0`; the `cl_username`/`Noname` BT_INFO field.
+- `evidence/server-module-save-writer-20261003.json` — Server.dll writes six of the eight BT_* chunks; `GetServerAPI` at `0x1405CBF0`; the `Noname` BT_INFO field — registered at `0x1407FCC8` via vtable **+0x10**, payload at `entry+4` (CORRECTED: slot is +0x10, not +0x14; `cl_username` was never recovered).
 - `evidence/shared-settings-registry-20261003.json` — 74 of 76 `cl_`/`gv_` key literals byte-identical across both modules.
 - `evidence/host-networking-20261003.json` — the host carries the only WS2_32 and DirectInput imports; DirectInput 7 confirmed against `dinput.dll` bytes.
 - `evidence/host-udp-subsystem-20261003.json` — the UDP transport: socket args, bind, recv/send, error table, runtime port.
