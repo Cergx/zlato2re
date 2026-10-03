@@ -1,5 +1,5 @@
 {
-  "claim": "GoldenLand.exe contains a complete, reachable UDP datagram subsystem. socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP), bind, non-blocking recvfrom into a 1024-byte buffer, sendto, close, and host-name resolution - with WSAEWOULDBLOCK/WSAECONNRESET error handling that is characteristic of active peer-to-peer networking. The subsystem is reached from real call sites, not merely imported.",
+  "claim": "GoldenLand.exe contains a complete, reachable UDP datagram subsystem. socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP), bind, non-blocking recvfrom into a 1024-byte buffer, sendto, close, and host-name resolution - with WSAEWOULDBLOCK and WSAENETDOWN handled on the send path, errors that are only meaningful under real datagram traffic. The subsystem is reached from real call sites, not merely imported.",
   "status": "PROVEN_STATIC",
   "derived_from": [
     "runtime/disposable/base/game/GoldenLand.exe (sha256 7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff, PE32 i386, ImageBase 0x400000)",
@@ -8,15 +8,52 @@
   ],
   "binary_layout": {
     "status": "PROVEN_STATIC",
-    "machine": "0x14c (i386)", "magic": "0x10B (PE32)", "image_base": "0x400000",
+    "machine": "0x14c (i386)",
+    "magic": "0x10B (PE32)",
+    "image_base": "0x400000",
     "sections": [
-      {"name": ".text", "va": "0x1000", "raw": "0x1000", "rsz": "0x40000"},
-      {"name": ".text1", "va": "0x41000", "raw": "0x41000", "rsz": "0x2000"},
-      {"name": ".rdata", "va": "0x43000", "raw": "0x43000", "rsz": "0x2000"},
-      {"name": ".data", "va": "0x45000", "raw": "0x45000", "rsz": "0x7000"},
-      {"name": ".data1", "va": "0x7F000", "raw": "0x4C000", "rsz": "0x8000"},
-      {"name": ".rsrc", "va": "0x87000", "raw": "0x54000", "rsz": "0x2000"},
-      {"name": ".reloc", "va": "0x89000", "raw": "0x56000", "rsz": "0x5000"}
+      {
+        "name": ".text",
+        "va": "0x1000",
+        "raw": "0x1000",
+        "rsz": "0x40000"
+      },
+      {
+        "name": ".text1",
+        "va": "0x41000",
+        "raw": "0x41000",
+        "rsz": "0x2000"
+      },
+      {
+        "name": ".rdata",
+        "va": "0x43000",
+        "raw": "0x43000",
+        "rsz": "0x2000"
+      },
+      {
+        "name": ".data",
+        "va": "0x45000",
+        "raw": "0x45000",
+        "rsz": "0x7000"
+      },
+      {
+        "name": ".data1",
+        "va": "0x7F000",
+        "raw": "0x4C000",
+        "rsz": "0x8000"
+      },
+      {
+        "name": ".rsrc",
+        "va": "0x87000",
+        "raw": "0x54000",
+        "rsz": "0x2000"
+      },
+      {
+        "name": ".reloc",
+        "va": "0x89000",
+        "raw": "0x56000",
+        "rsz": "0x5000"
+      }
     ],
     "mapping_note": "in .text and .text1 the VA equals the raw offset, so disassembly offsets are VAs minus 0x400000; .data1 and .rsrc do NOT satisfy this (VA 0x7F000 vs raw 0x4C000) - the identity-mapping mistake made three times previously applies to this module too"
   },
@@ -84,12 +121,26 @@
   },
   "error_handling_proves_activity": {
     "status": "PROVEN_STATIC",
-    "sites_after_sendto": [
-      "0x4148BC  call dword ptr [0x4431DC]   ; WSAGetLastError",
-      "0x4148C2  cmp eax, 0x2733               ; 10035 = WSAEWOULDBLOCK",
-      "0x4148C9  cmp eax, 0x2741               ; 10054 = WSAECONNRESET"
+    "CORRECTION": "An earlier revision of this file stated that 0x2741 is 10054 WSAECONNRESET. That is WRONG: 0x2741 = 10049 = WSAENETDOWN. WSAECONNRESET is 10054 = 0x2746 and IS present in the module, but at 0x414174 inside a different function (the error-to-string translator), not on the sendto path. The earlier pairing has been withdrawn.",
+    "sendto_path_errors": [
+      {
+        "va": "0x4148BC",
+        "text": "call WSAGetLastError"
+      },
+      {
+        "va": "0x4148C2",
+        "imm": "0x2733",
+        "decimal": 10035,
+        "name": "WSAEWOULDBLOCK"
+      },
+      {
+        "va": "0x4148C9",
+        "imm": "0x2741",
+        "decimal": 10049,
+        "name": "WSAENETDOWN"
+      }
     ],
-    "significance": "handling WSAEWOULDBLOCK (would block) and WSAECONNRESET (connection reset by peer) is only meaningful for a socket actually used in datagram traffic. Combined with the presence of real call sites, this is strong evidence the subsystem is exercised rather than vestigial.",
+    "significance": "handling WSAEWOULDBLOCK after sendto is meaningful for a socket actually carrying datagrams. WSAENETDOWN is a network-failure condition, also only reachable on a live socket.",
     "still_not_proven": "that the path is reachable from the shipped UI without a multiplayer session, and that packets are actually exchanged"
   },
   "lifecycle": {
@@ -121,5 +172,108 @@
     "status": "PROVEN_STATIC",
     "prior": "evidence/shared-settings-registry-20261003.json recorded gv_is_multiplayer as existing but unproven reachable, and evidence/server-module-save-writer-20261003.json called Server.dll a simulation module rather than a network peer",
     "now": "both remain accurate for those modules - neither links sockets. The host is where networking lives, and its UDP module is substantive rather than a stub."
+  },
+  "wsa_error_translator": {
+    "status": "PROVEN_STATIC",
+    "site": "0x414050 - 0x4141EF",
+    "finding": "a function that maps a WSA error code to a human-readable string, using a dense cmp/jump table. Every 32-bit constant in 0x413B00-0x414F00 that falls in the 9000-10100 error range was enumerated; 38 compares belong to this translator.",
+    "named_codes_present": [
+      {
+        "decimal": 10013,
+        "hex": "0x271D",
+        "va": "0x41406C",
+        "name": "WSAEACCES"
+      },
+      {
+        "decimal": 10022,
+        "hex": "0x2726",
+        "va": "0x41408D",
+        "name": "WSAEINVAL"
+      },
+      {
+        "decimal": 10035,
+        "hex": "0x2733",
+        "va": "0x4140A3",
+        "name": "WSAEWOULDBLOCK"
+      },
+      {
+        "decimal": 10038,
+        "hex": "0x2736",
+        "va": "0x4140C4",
+        "name": "WSAENOTCONN"
+      },
+      {
+        "decimal": 10047,
+        "hex": "0x273F",
+        "va": "0x414127",
+        "name": "WSAEADDRINUSE"
+      },
+      {
+        "decimal": 10048,
+        "hex": "0x2740",
+        "va": "0x414132",
+        "name": "WSAEADDRNOTAVAIL"
+      },
+      {
+        "decimal": 10049,
+        "hex": "0x2741",
+        "va": "0x41413D",
+        "name": "WSAENETDOWN"
+      },
+      {
+        "decimal": 10051,
+        "hex": "0x2743",
+        "va": "0x414153",
+        "name": "WSAENETUNREACH"
+      },
+      {
+        "decimal": 10054,
+        "hex": "0x2746",
+        "va": "0x414174",
+        "name": "WSAECONNRESET"
+      },
+      {
+        "decimal": 10060,
+        "hex": "0x274C",
+        "va": "0x4141B6",
+        "name": "WSAETIMEDOUT"
+      },
+      {
+        "decimal": 10061,
+        "hex": "0x274D",
+        "va": "0x4141C1",
+        "name": "WSAECONNREFUSED"
+      },
+      {
+        "decimal": 10093,
+        "hex": "0x276D",
+        "va": "0x4141EF",
+        "name": "WSAEHOSTUNREACH"
+      }
+    ],
+    "significance": "a diagnostic that renders socket errors to the player implies the developers expected socket failures to be visible during play - further support for the transport being live rather than vestigial.",
+    "caveat": "codes 10091 and 10092 are compared but are not WSA errors on Windows (they are WSASetLastError-adjacent values); they are left unnamed rather than guessed"
+  },
+  "directinput_check": {
+    "status": "PROVEN_STATIC (call structure), UNKNOWN (version)",
+    "thunk": "0x430010 is `jmp dword ptr [0x443018]`, the IAT stub for DirectInputCreateEx",
+    "real_callers": {
+      "method": "scan of .text for call-relative targets of 0x430010, since the IAT slot itself has only the single jmp",
+      "sites": [
+        "0x40B2BA"
+      ],
+      "count": 1,
+      "significance": "the IAT slot shows one reference only because it is a thunk; the actual usage is the single call at 0x40B2BA, followed by `test eax, eax` and a failure branch"
+    },
+    "iid_probe": {
+      "pushed_argument": "0x443280",
+      "bytes": "BC C6 D7 57 56 23 D3 11 8E 9D 00 C0 4F 68 44 AE",
+      "data1": "0x57D7C6BC",
+      "data2": "0x11D32356",
+      "data3": "0xC0009D8E",
+      "data4": "0x684F/0xAE44",
+      "verdict": "does NOT match the well-known IID_IDirectInput8 value BF798031-483A-4DA2-AFAA-C7C533FD6B6A",
+      "status": "UNKNOWN - the GUID is recorded verbatim but is not identified. The DirectInput major version (7 vs 8) is therefore NOT claimed."
+    }
   }
 }
