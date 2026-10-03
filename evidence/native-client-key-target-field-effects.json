@@ -5,9 +5,9 @@
   "targets": {
     "0x120f23ec": "jump-table handler/thunk: uses caller frame [ebp-0x128], calls 0x1203e2c8, returns; caller frame contract required",
     "0x12035aac": {
-      "MERGED_from_duplicate_keys": true,
-      "description_a": "selects source buffer from object+0x52214 or object+0x52178; trims trailing spaces; calls global vtable +0x08 with buffer and object+0x52210; copies returned string; appends string at 0x12125814; sets object+0x52210=1; calls 0x120352d0",
-      "description_b": "buffer/record submit path with whitespace normalization and returned-string append"
+      "note": "written up twice under one key, so the second silently shadowed the first. The two are COMPLEMENTARY halves of the same routine - one is the mechanism, the other a summary label - so both are kept in an ordered list rather than merged into one sentence, which would have lost the detail.",
+      "summary": "buffer/record submit path with whitespace normalization and returned-string append",
+      "mechanism": "selects source buffer from object+0x52214 or object+0x52178; trims trailing spaces; calls global vtable +0x08 with buffer and object+0x52210; copies returned string; appends string at 0x12125814; sets object+0x52210=1; calls 0x120352d0"
     },
     "0x120359a8": "decrements object+0x5220c; compacts object+0x520f8; calls 0x1202febc; writes result object+0x52208",
     "0x120359fc": "clears object+0x5220c and object+0x52208 when nonzero",
