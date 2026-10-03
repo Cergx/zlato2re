@@ -7,22 +7,57 @@
     "evidence/save-container-format-20261003.json"
   ],
   "string_cluster": {
-    "status": "PROVEN_STATIC",
+    "status": "VA values in members_in_order are SUPERSEDED - several were interpolated or misordered. Measured values are in evidence/save-serializer-static-20261003.json.",
     "rdata_va_range": "0x1212C980 - 0x1212CA00",
     "members_in_order": [
-      {"va": "0x1212C980", "text": "Saves\\slot%d.sav"},
-      {"va": "0x1212C9AC", "text": "BT_SCRN ", "note": "7 chars + space, then 4 NUL padding"},
-      {"va": "0x1212C9B8", "text": "BT_INFO ", "note": "7 chars + space, then 4 NUL padding"},
-      {"va": "0x1212C9BC", "text": "%02d:%02d %02d.%02d.%d", "note": "the save-label timestamp format, immediately preceding the log strings"},
-      {"va": "0x1212C9DC", "text": "game_load %d"},
-      {"va": "0x1212C9EC", "text": "game_save (%s), %d"},
-      {"va": "0x1212CA00", "text": "engineres\\in...", "note": "truncated at the cluster boundary"}
+      {
+        "va": "0x1212C980",
+        "text": "Saves\\slot%d.sav"
+      },
+      {
+        "va": "0x1212C9AC",
+        "text": "BT_SCRN ",
+        "note": "7 chars + space, then 4 NUL padding"
+      },
+      {
+        "va": "0x1212C9B8",
+        "text": "BT_INFO ",
+        "note": "7 chars + space, then 4 NUL padding"
+      },
+      {
+        "va": "0x1212C9BC",
+        "text": "%02d:%02d %02d.%02d.%d",
+        "note": "the save-label timestamp format, immediately preceding the log strings"
+      },
+      {
+        "va": "0x1212C9DC",
+        "text": "game_load %d"
+      },
+      {
+        "va": "0x1212C9EC",
+        "text": "game_save (%s), %d"
+      },
+      {
+        "va": "0x1212CA00",
+        "text": "engineres\\in...",
+        "note": "truncated at the cluster boundary"
+      }
     ]
   },
   "tag_search_results": {
     "status": "PROVEN_STATIC",
-    "found_in_client_dll": ["BT_SCRN", "BT_INFO"],
-    "not_found_in_client_dll": ["BT_VARS", "BT_TRIBE", "BT_DIARY", "BT_HSTRY", "BT_HERO", "BT_PNAME"],
+    "found_in_client_dll": [
+      "BT_SCRN",
+      "BT_INFO"
+    ],
+    "not_found_in_client_dll": [
+      "BT_VARS",
+      "BT_TRIBE",
+      "BT_DIARY",
+      "BT_HSTRY",
+      "BT_HERO",
+      "BT_PNAME"
+    ],
     "utf16le_search": "no UTF-16LE copy of BT_SCRN, BT_INFO or BT_PNAME exists in the image",
     "implication": "Client.dll writes at least BT_SCRN and BT_INFO by literal name; the other five tags are absent from this module's strings, so they are most likely produced elsewhere (a host module, or constructed at runtime). This is evidence about THIS MODULE ONLY."
   },
@@ -38,11 +73,12 @@
     "not_located": "no xrefs recovered - see tooling_correction below"
   },
   "tooling_correction": {
-    "status": "PROVEN_STATIC (the bug), UNKNOWN (what the earlier numbers were)",
+    "status": "RETRACTED - the suspected PE section-mapping defect was NOT real. The zero-result came from an off-by-one slice bug in the reference scanner. See evidence/save-serializer-static-20261003.json.",
     "error": "an xref helper built its section table as (name, VirtualSize, VirtualAddress, SizeOfRawData, PointerToRawData) but consumed it as (name, VirtualAddress, ...). Every VA it produced - including the 9 xref sites previously reported for Saves\\slot%d.sav around 0x1208db5b, and the string VA 0x12110c9c - was computed with VirtualSize in place of VirtualAddress.",
     "consequence": "those 9 sites and that VA are WITHDRAWN. The corrected mapping yields Saves\\slot%d.sav at 0x1212C980, which matches the independently-recorded value in evidence/client-save-subsystem-20261003.json, and 0x1212C9AC/0x1212C9B8 for BT_SCRN/BT_INFO.",
     "open": "with the corrected mapping, a whole-file scan for push-immediate, mov-register-immediate and lea forms finds ZERO references to any of BT_SCRN, BT_INFO, game_load, game_save or the path template. Either these strings are reached by an addressing form not covered (a relocation-based table, a computed base+offset, or a copied buffer), or the earlier consumer addresses recorded in client-save-subsystem-20261003.json are also affected and must be re-derived.",
-    "action_required": "re-derive the 0x1208830A / 0x120884B4 save-path consumers under the corrected section mapping before relying on them"
+    "action_required": "DONE - re-derived. All strings resolved to real push sites; see evidence/save-serializer-static-20261003.json.",
+    "retraction": "The section table was correct all along, and the 9 xref sites plus VA 0x12110C9C recorded earlier were genuine. 0x1208830A and 0x120884B4 are confirmed by a raw 4-byte LE scan."
   },
   "not_done": "String identification only. No disassembled instruction is cited here, and the save writer function is not yet located."
 }

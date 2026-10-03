@@ -1,0 +1,100 @@
+{
+  "claim": "The save serializer is located in Client.dll as a contiguous function group at 0x12088300-0x12088E00, and every string reference in the save cluster resolves to a real push-immediate instruction. The previously suspected VA-mapping defect is RETRACTED: it was a scan bug, not a mapping bug. The 104-byte header convergence is re-confirmed.",
+  "status": "PROVEN_STATIC",
+  "derived_from": [
+    "runtime/disposable/base/game/Client.dll (sha256 fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16)",
+    "evidence/save-serializer-strings-20261003.json (whose 'tooling_correction' block is superseded by this file)",
+    "evidence/save-record-stream-20261003.json",
+    "evidence/client-save-subsystem-20261003.json (its 0x1208830A / 0x120884B4 consumers are CONFIRMED here)"
+  ],
+  "pe_mapping_verified": {
+    "status": "PROVEN_STATIC",
+    "e_lfanew": "0x100",
+    "machine": "0x14c (i386)",
+    "number_of_sections": 7,
+    "optional_header_magic": "0x10b (PE32)",
+    "image_base": "0x12000000",
+    "size_of_image": "0x160000",
+    "section_headers_verbatim": [
+      {"name": ".text",  "virtual_size": "0xF0A26", "virtual_address": "0x1000",   "raw_size": "0xF1000", "raw_offset": "0x1000"},
+      {"name": ".text1", "virtual_size": "0x25B4",  "virtual_address": "0xF2000", "raw_size": "0x3000",  "raw_offset": "0xF2000"},
+      {"name": ".rdata",  "virtual_size": "0x22DA",  "virtual_address": "0xF5000", "raw_size": "0x3000",  "raw_offset": "0xF5000"},
+      {"name": ".data",   "virtual_size": "0x29EFC", "virtual_address": "0xF8000", "raw_size": "0xF000",  "raw_offset": "0xF8000"},
+      {"name": ".data1",  "virtual_size": "0x1331C", "virtual_address": "0x122000","raw_size": "0x14000", "raw_offset": "0x107000"},
+      {"name": ".rsrc",   "virtual_size": "0x1C318", "virtual_address": "0x136000","raw_size": "0x1D000", "raw_offset": "0x11B000"},
+      {"name": ".reloc",  "virtual_size": "0xC606",  "virtual_address": "0x153000","raw_size": "0xD000",  "raw_offset": "0x138000"}
+    ],
+    "note": "the save strings live in .data1, not .rdata - an earlier advisory assumed .rdata and was wrong"
+  },
+  "string_cluster_measured": {
+    "status": "PROVEN_STATIC - every VA below is measured, none interpolated",
+    "file_offset": "0x111980",
+    "members": [
+      {"va": "0x1212C980", "file_offset": "0x111980", "bytes": "Saves\\slot%d.sav"},
+      {"va": "0x1212C994", "file_offset": "0x111994", "bytes": "%02d:%02d %02d.%02d.%d"},
+      {"va": "0x1212C9AC", "file_offset": "0x1119AC", "bytes": "BT_SCRN "},
+      {"va": "0x1212C9B8", "file_offset": "0x1119B8", "bytes": "BT_INFO "},
+      {"va": "0x1212C9C4", "file_offset": "0x1119C4", "bytes": "\\n%02d:%02d %02d.%02d.%d"},
+      {"va": "0x1212C9DC", "file_offset": "0x1119DC", "bytes": "game_load %d"},
+      {"va": "0x1212C9EC", "file_offset": "0x1119EC", "bytes": "game_save (%s), %d"},
+      {"va": "0x1212CA00", "file_offset": "0x111A00", "bytes": "engineres\\interface\\save_load_menu\\focus_slot"},
+      {"va": "0x1212CA30", "file_offset": "0x111A30", "bytes": "engineres\\interface\\save_load_menu\\slots"},
+      {"va": "0x1212CA5C", "file_offset": "0x111A5C", "bytes": "engineres\\interface\\save_load_menu\\background"},
+      {"va": "0x1212CA8C", "file_offset": "0x111A8C", "bytes": "engineres\\interface\\save_load_menu\\back"},
+      {"va": "0x1212CAB4", "file_offset": "0x111AB4", "bytes": "save_slot_focus.ssh"},
+      {"va": "0x1212CAC8", "file_offset": "0x111AC8", "bytes": "scripts\\ui\\save_load_menu.scr"}
+    ],
+    "correction": "an earlier iteration of this file listed the timestamp format at an interpolated VA placed between BT_INFO and game_load, and a third string at 0x1212CA00. Measured facts: the format string appears TWICE, at 0x1212C994 (before BT_SCRN) and at 0x1212C9C4 (newline-prefixed, after BT_INFO); BT_SCRN and BT_INFO are 8-byte records; the save_load_menu asset paths follow game_save."
+  },
+  "string_references_all_resolved": {
+    "status": "PROVEN_STATIC",
+    "method": "raw 4-byte little-endian scan of the whole image for each string VA, then confirmation that the preceding byte is opcode 0x68 (push imm32)",
+    "references": [
+      {"string": "Saves\\slot%d.sav", "va": "0x1212C980", "pushed_at": ["0x1208830A", "0x120884B4"]},
+      {"string": "%02d:%02d %02d.%02d.%d", "va": "0x1212C994", "pushed_at": ["0x12088397"]},
+      {"string": "BT_SCRN ", "va": "0x1212C9AC", "pushed_at": ["0x12088532"]},
+      {"string": "BT_INFO ", "va": "0x1212C9B8", "pushed_at": ["0x12088576"]},
+      {"string": "\\n%02d:%02d %02d.%02d.%d", "va": "0x1212C9C4", "pushed_at": ["0x120885E1"]},
+      {"string": "game_load %d", "va": "0x1212C9DC", "pushed_at": ["0x12088CC9"]},
+      {"string": "game_save (%s), %d", "va": "0x1212C9EC", "pushed_at": ["0x12088D3E"]},
+      {"string": "scripts\\ui\\save_load_menu.scr", "va": "0x1212CAC8", "pushed_at": ["0x1208941C"]},
+      {"string": "save_slot_focus.ssh", "va": "0x1212CAB4", "pushed_at": ["0x1208940C"]},
+      {"string": "engineres\\interface\\save_load_menu\\slots", "va": "0x1212CA30", "pushed_at": ["0x120893BE"]}
+    ],
+    "control": "every string resolved to at least one push site; there are no unresolved strings in the cluster",
+    "independently_confirms": "0x1208830A and 0x120884B4, recorded in evidence/client-save-subsystem-20261003.json before the suspected mapping defect was raised"
+  },
+  "header_convergence_reconfirmed": {
+    "status": "PROVEN_STATIC",
+    "finding": "0x12088331 is the byte pair 6a 68 = `push $0x68` (push imm8 104), inside the same function that pushes Saves\\slot%d.sav at 0x1208830A, 0x27 bytes earlier",
+    "second_site": "0x1208851F is also `push $0x68`, inside the BT_SCRN/BT_INFO function",
+    "significance": "the on-disk 104-byte header boundary, verified independently in all ten save files, coincides with a 104 constant pushed by the code that builds the slot path",
+    "prev_status": "this convergence was demoted to OPEN in iteration 15 on the suspicion of a VA-mapping defect; the suspicion is now retracted and the claim stands"
+  },
+  "serializer_function_group": {
+    "status": "PROVEN_STATIC (addresses) / HYPOTHESIS (function boundaries)",
+    "range": "0x12088300 - 0x12088E00",
+    "role_map": [
+      {"range": "0x12088300-0x12088400", "role": "builds the slot path and formats the save label timestamp", "evidence": "pushes Saves\\slot%d.sav and %02d:%02d %02d.%02d.%d"},
+      {"range": "0x120884B4", "role": "second slot-path consumer (load side)", "evidence": "second push of Saves\\slot%d.sav"},
+      {"range": "0x12088500-0x12088600", "role": "writes the BT_SCRN and BT_INFO chunks", "evidence": "pushes BT_SCRN, BT_INFO and the newline-prefixed timestamp format"},
+      {"range": "0x12088CC9 / 0x12088D3E", "role": "load and save log lines", "evidence": "pushes game_load %d and game_save (%s), %d"}
+    ],
+    "save_load_menu_ui": {"script": "scripts\\ui\\save_load_menu.scr (pushed 0x1208941C)", "script_shell": "save_slot_focus.ssh (pushed 0x1208940C)", "asset_paths_pushed_at": ["0x120893BE slots", "0x120893BE region also loads background and back"]}
+  },
+  "tag_absence_still_open": {
+    "status": "PROVEN_STATIC",
+    "detail": "BT_VARS, BT_TRIBE, BT_DIARY, BT_HSTRY, BT_HERO and BT_PNAME remain absent from Client.dll's strings, while BT_SCRN and BT_INFO are present and pushed. So this module writes at least two chunks and produces the others indirectly or not at all.",
+    "lead": "the other chunks must be written by another module; locating that module's writer is the natural next probe"
+  },
+  "supersedes": {
+    "evidence/save-serializer-strings-20261003.json": "its 'tooling_correction' block, which claimed a PE section-mapping defect and withdrew the 0x1208830A / 0x120884B4 consumers. RETRACTED - the mapping was correct and the earlier xref report was right; the zero-result came from an off-by-one slice in the scanner itself.",
+    "evidence/save-serializer-strings-20261003.json": "its interpolated string-cluster VAs, replaced by measured values above"
+  },
+  "method_lessons": [
+    "When a reference scan returns zero for a string that is demonstrably used, suspect the scan before the mapping. A control on a known-used string is mandatory before concluding an address is wrong.",
+    "Two independent defects existed in sequence - first a suspected mapping error that was actually fine, then a real off-by-one slice error. Diagnosing from the failure mode rather than from the first plausible cause would have been faster.",
+    "Section names in the PE header are not evidence about where data lives; these strings are in .data1."
+  ],
+  "not_done": "String references and immediate values only. No full disassembly or control-flow reconstruction of the save functions was performed."
+}

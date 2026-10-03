@@ -54,7 +54,8 @@
   "header_boundary_proof": {
     "finding": "the payload begins at offset 104 (0x68), which is exactly the constant the client pushes as a record size (`pushl $0x68` at 0x12088331 in evidence/client-save-subsystem-20261003.json)",
     "method": "in every one of the ten slots the first non-zero byte after the label field falls at offset 104, and a zlib stream begins 8 bytes later",
-    "convergence": "the in-memory record size the client allocates and the on-disk header length agree - the client's 104-byte structure IS the header"
+    "convergence": "the in-memory record size the client allocates and the on-disk header length agree - the client's 104-byte structure IS the header. Instruction bytes verified: 0x12088331 = 6a 68.",
+    "status": "PROVEN_STATIC - re-confirmed 0x12088331 = `push $0x68` in the same function that pushes the slot path; the demotion to OPEN in iteration 15 was based on a suspected mapping defect that has been retracted"
   },
   "compression_verification": {
     "status": "PROVEN_STATIC",

@@ -141,7 +141,7 @@
       "slot8.sav": 341782,
       "slot9.sav": 160032
     },
-    "not_a_fixed_record": "correct as stated but the reason is now known: 0x68 = 104 is the HEADER LENGTH, not a repeating element. The client's pushl $0x68 record size and the on-disk header boundary are the same 104 bytes.",
+    "not_a_fixed_record": "0x68 = 104 is the HEADER LENGTH, not a repeating element. Verified in all ten files AND confirmed in code: 0x12088331 is `push $0x68` inside the function that pushes Saves\\slot%d.sav at 0x1208830A.",
     "variance": "sizes range from 52,716 (slot7) to 510,851 (slot3), a 10x spread with identical headers, consistent with a variable-length payload holding a world snapshot of differing extent",
     "entropy": "slot0.sav uses all 256 byte values and is high-entropy, so the body is compressed or encrypted rather than plain fixed-layout records. Determining which is the next concrete step.",
     "entropy_observation": {
