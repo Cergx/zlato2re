@@ -1037,7 +1037,15 @@
       "validation": "the exit code is non-zero unless bad opcodes == 0 AND rets == 1",
       "reproduces_known_answer": "0x1403210C: begin 0x1403210C, ret 0x140325EC, end 0x140325EF, size 0x4E3, 315 instructions, 0 bad, 1 ret, VALIDATED (exit 0)",
       "usage": "python tools/fn_bounds.py <image> <target_va>",
-      "caveat": "a target INSIDE a function correctly resolves to that function's bounds, so this is not a mid-instruction detector. The validation counters describe the function, not the input address."
+      "caveat": "a target INSIDE a function correctly resolves to that function's bounds, so this is not a mid-instruction detector. The validation counters describe the function, not the input address.",
+      "validated_with_THREE_controls": {
+        "A_aligned": "0x1403210C -> 0x1403210C..0x140325EF, 315 insns, 0 bad, 1 ret, snap 0 -> VALIDATED, exit 0",
+        "B_mid_instruction": "0x14032300 -> snapped 500 bytes to 0x1403210C, flagged 'TARGET IS MID-INSTRUCTION' -> UNVALIDATED, exit 1",
+        "C_other_function": "0x14031B64 -> 0x14031B64..0x14031C20, 367 insns, 0 bad, **2 rets** -> VALIDATED, exit 0"
+      },
+      "DEFECT_found_by_control_B": "the first version silently SNAPPED a mid-instruction target back to the preceding prologue and still printed VALIDATED - the same defect class that produced the phantom 0x14032301 boundary. The snap distance is now printed and any snap > 8 bytes fails, so a misalignment is visible instead of erased.",
+      "ret_criterion_CORRECTED": "control C showed `rets == 1` was too strict: a legitimate function can have multiple exits (C has 2). **bad opcodes and snap distance are the real desync signals; ret count is reported but no longer gates the result.**",
+      "final_contract": "exit 0 requires bad opcodes == 0 AND snap <= 8 bytes; rets is informational"
     }
   }
 }

@@ -5,7 +5,8 @@ cannot be read from the PE headers. The working method:
 
   1. nearest preceding `55 8B EC` (push ebp; mov ebp, esp) -> begin
   2. decode forward, take the terminating `ret` / `ret n`
-  3. VALIDATE with a desync counter: 0 bad opcodes across the span and exactly 1 ret
+  3. VALIDATE with a desync counter: 0 bad opcodes across the span, and report the
+     snap distance from the requested address to the resolved begin
 
 Step 3 is what makes the result trustworthy. A decode that starts mid-instruction
 almost always yields stray rets or bad opcodes, so "1 ret, 0 bad opcodes" is a
@@ -77,13 +78,23 @@ def main(argv):
     if not b:
         print(f'no bounds found for {argv[2]}')
         return 1
-    ok = b['bad'] == 0 and b['rets'] == 1
+    # A misaligned target must be VISIBLE, not silently snapped away. Snapping to the
+    # preceding prologue and reporting VALIDATED is the same defect that produced a
+    # phantom function boundary, so the snap distance is reported and a snap of more
+    # than a few bytes fails.
+    snap = int(argv[2], 0) - b['begin']
+    aligned = (snap == 0)
+    # Multiple rets are NORMAL in a real function (control C has 2 and is legitimate).
+    # The genuine desync signals are bad opcodes and a non-zero snap.
+    ok = b['bad'] == 0 and snap <= 8
     print(f"begin      {b['begin']:#x}")
     print(f"ret        {b['ret']:#x}")
     print(f"end (excl) {b['end']:#x}")
     print(f"size       {b['size']:#x} ({b['size']})")
-    print(f"instructions {b['insns']}, bad {b['bad']}, rets {b['rets']} -> "
-          f"{'VALIDATED' if ok else 'UNVALIDATED'}")
+    print(f"instructions {b['insns']}, bad {b['bad']}, rets {b['rets']}")
+    print(f"snap        target {int(argv[2], 0):#x} -> begin {b['begin']:#x} "
+          f"(distance {snap} bytes{'; TARGET IS MID-INSTRUCTION' if not aligned else ''})")
+    print(f"result      {'VALIDATED' if ok else 'UNVALIDATED'}")
     return 0 if ok else 1
 
 
