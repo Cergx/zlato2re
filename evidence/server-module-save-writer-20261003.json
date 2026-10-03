@@ -658,54 +658,51 @@
         "0x14032EA8"
       ]
     },
-    "structure": "each tag has exactly TWO references. The ordering (RGINF 0x1403287D, ENTS 0x140329C5, then RGINF 0x14032E6D, ENTS 0x14032EA8) indicates two regions each handling RGINF then ENTS - a **writer group** and a **reader group**.",
     "BT_ENTS_writer_decoded": {
       "address": "0x140329C4",
       "instructions": "push 0x1408FFF8 ; lea ecx, [ebp-0x6EC] ; call 0x14001084",
-      "reading": "a TAG EMITTER: the tag pointer is pushed, a destination buffer at [ebp-0x6EC] is loaded into ecx, and 0x14001084 performs the write. So chunk writers emit a tag through this helper."
+      "reading": "a tag COMPARISON on the read path (0x14001084), not a write. Corrected from the earlier inverted label."
     },
-    "preceding_code_at_BT_ENTS": "just before the tag push: `mov ecx,[0x14088E14]; mov dword ptr [eax+0x26C0], 1; mov edx,[ecx]; push esi; call dword ptr [edx+0x18]` - a virtual call on an object from the global at 0x14088E14, setting a flag at [eax+0x26C0] first.",
-    "BT_RGINF_writer_STATUS": "NOT YET DECODED. A linear sweep starting 28 bytes before 0x1403287D desynchronized and produced garbage (`jnp`, `xor cl,bh`). **Must use backward-aligned decoding** - the same desync trap already recorded in this project. No claim is made about that site's instructions.",
+    "BT_RGINF_writer_STATUS": "SUPERSEDED - the site WAS decodable (instruction starts at ref-1); see decode_correction. Labels were then inverted and have been fixed above.",
     "why_it_matters": "BT_RGINF is the only path to the 21-region table, and its writer is now reachable: decode 0x1403287D backward-aligned, then read the field order it emits.",
     "decode_correction": {
       "the_desync": "the BT_RGINF site was reported undecodable because I started a linear sweep 28 bytes before the reference. `push imm32` is opcode 0x68 followed by a 4-byte immediate, and **the recorded reference IS the immediate** - so the instruction begins at ref-1. Verifying the preceding byte is 0x68 before decoding fixes the alignment in one step; no backward rescan is needed."
     },
     "BT_RGINF_WRITER": {
-      "status": "PROVEN_STATIC - decoded from 0x1403287C",
-      "code": [
-        "0x1403287C  push 0x1408FFEC        ; \"BT_RGINF\"",
-        "0x14032881  lea  ecx,[ebp-0x6EC]",
-        "0x14032887  call 0x14001084        ; EMIT TAG (write side)",
-        "0x1403288C  lea  ecx,[ebp-0x6EC]",
-        "0x14032892  push -1",
-        "0x14032894  call 0x1400129C        ; write the payload; result -> [esi+0x26C0]",
-        "0x140328A2  mov  dword ptr [esi+0x26C0], eax",
-        "0x140328AA  lea  esi,[esi+0x26A0]",
-        "0x140328A2  push 0x20              ; <-- PAYLOAD SIZE: 32 BYTES",
-        "0x140328B0  push esi",
-        "0x140328B1  call 0x14001324        ; emit the 32-byte record"
-      ]
-    },
-    "BT_RGINF_READER": {
-      "status": "PROVEN_STATIC - decoded from 0x14032E6C",
+      "status": "PROVEN_STATIC - WRITER, decoded from 0x14032E6C (calls 0x14001000)",
       "code": [
         "0x14032E6C  push 0x1408FFEC        ; \"BT_RGINF\"",
         "0x14032E71  lea  ecx,[ebp-0x84]",
-        "0x14032E77  call 0x14001000        ; EXPECT TAG (read side - DIFFERENT helper from the writer)",
-        "0x14032E7F  push dword ptr [eax+0x26C0]  ; the length the writer saved",
-        "0x14032E8B  call 0x1400126C        ; read that many payload bytes",
-        "0x14032E99  push 0x20              ; <-- 32 again",
+        "0x14032E77  call 0x14001000        ; WRITE TAG (assign into the builder)",
+        "0x14032E7F  push dword ptr [eax+0x26C0]",
+        "0x14032E85  lea  ecx,[ebp-0x84]",
+        "0x14032E8B  call 0x1400126C        ; write the payload",
+        "0x14032E99  push 0x20              ; <-- 32 BYTES",
         "0x14032E9B  lea  edx,[eax+0x26A0]",
-        "0x14032EA2  call 0x1400127C        ; read 32 bytes into [eax+0x26A0]",
-        "0x14032EA7  push 0x1408FFF8        ; \"BT_ENTS\" follows in the SAME routine"
+        "0x14032EA2  call 0x1400127C        ; write the 32-byte record from [obj+0x26A0]",
+        "0x14032EA7  push 0x1408FFF8        ; \"BT_ENTS\" follows in the SAME writer routine"
+      ]
+    },
+    "BT_RGINF_READER": {
+      "status": "PROVEN_STATIC - READER, decoded from 0x1403287C (calls 0x14001084)",
+      "code": [
+        "0x1403287C  push 0x1408FFEC        ; \"BT_RGINF\"",
+        "0x14032881  lea  ecx,[ebp-0x6EC]",
+        "0x14032887  call 0x14001084        ; EXPECT/COMPARE TAG (read side)",
+        "0x1403288C  lea  ecx,[ebp-0x6EC]",
+        "0x14032892  push -1",
+        "0x14032894  call 0x1400129C        ; read payload; result -> [esi+0x26C0]",
+        "0x140328A4  mov  dword ptr [esi+0x26C0], eax",
+        "0x140328A2  push 0x20              ; <-- 32 bytes",
+        "0x140328B1  call 0x14001324        ; read the 32-byte record into [obj+0x26A0]"
       ]
     },
     "helper_split_PROVEN": {
-      "0x14001084": "EMIT/writer tag helper",
-      "0x14001000": "EXPECT/reader tag helper",
-      "0x1400129C / 0x14001324": "write payload / write 32-byte record",
-      "0x1400126C / 0x1400127C": "read payload / read 32-byte record",
-      "meaning": "writer and reader are separate routines ~0x5F0 apart, exactly matching the already-proven BT_SCRN..BT_HERO write/read pairing"
+      "0x14001000": "WRITE - string assign/append; makes the `push tag; lea ecx,[ebp-X]; call 0x14001000` idiom a tag write",
+      "0x14001084": "READ - compare/expect counterpart",
+      "0x1400126C / 0x1400127C": "write payload / write the 32-byte record",
+      "0x1400129C / 0x14001324": "read payload / read the 32-byte record",
+      "meaning": "BT_RGINF's writer (0x14032E6C) and reader (0x1403287C) are ~0x5F0 apart and use opposite tag helpers - the same write/read pairing already proven for BT_SCRN..BT_HERO, whose reader sits near 0x14032300."
     },
     "BT_RGINF_PAYLOAD_LAYOUT": {
       "size": "**32 bytes exactly** (`push 0x20` on both sides)",
@@ -718,7 +715,21 @@
       ]
     },
     "BT_ENTS_lead": {
-      "note": "BT_ENTS is read in the SAME routine at 0x14032EA7, using a count at [eax+0x256C] and looping while `jle 0x14032F6A` exits - so BT_ENTS is a COUNTED ARRAY, unlike BT_RGINF's single fixed record"
+      "note": "BT_ENTS is emitted in the SAME **writer** routine at 0x14032EA7 using a count at [eax+0x256C], so it is a COUNTED ARRAY, unlike BT_RGINF's single fixed 32-byte record"
+    },
+    "SUPERSEDED_inverted_writer_reader_labels": {
+      "status": "WITHDRAWN - the write/read halves were INVERTED; corrected below",
+      "was_wrong": "0x14001084 was labelled the WRITER and 0x14001000 the READER",
+      "truth": "this same file already established the correct assignment: line ~179 'The read path pairs a matching tag with call 0x14001084 (compare/assign) instead of the write path's 0x14001000'; line ~417 calls 0x14001000 'a tag write into the chunk stream'. So **0x14001000 = WRITE (assign/append)** and **0x14001084 = READ (compare/expect)**.",
+      "consequence": "0x1403287C, which calls 0x14001084, is the READER; 0x14032E6C, which calls 0x14001000, is the WRITER",
+      "lesson": "the fix came from re-reading the file's own earlier findings, not from new decoding"
+    },
+    "structure_corrected": "each tag has exactly two references. Ordering RGINF 0x1403287D, ENTS 0x140329C5 (both READ, helper 0x14001084), then RGINF 0x14032E6D, ENTS 0x14032EA8 (both WRITE, helper 0x14001000).",
+    "helper_split_EMPIRICAL_PROOF": {
+      "test": "disassembled the KNOWN write function's BT_INFO tag site at 0x14031C79",
+      "code": "push eax ; push 0x1408FF70 ; lea ecx,[ebp-0x2FC] ; call 0x14001000",
+      "conclusion": "the function already established as the WRITER calls **0x14001000**, settling it empirically rather than by argument. Therefore 0x14001000 = WRITE and 0x14001084 = READ, and BT_RGINF's writer is **0x14032E6C** while its reader is **0x1403287C**.",
+      "caveat_on_the_ref_minus_1_heuristic": "this site is `push eax; push 0x1408FF70` - the preceding byte is 0x50, NOT 0x68, so the reference IS an instruction start here. The 'instruction begins at ref-1' rule applies **only when the preceding byte is 0x68**; always check the byte rather than assuming."
     }
   }
 }
