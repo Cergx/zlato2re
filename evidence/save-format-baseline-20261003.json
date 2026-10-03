@@ -277,9 +277,39 @@
           "the specific meaning of dwords 16-38 (sparse 0/1/2/5 flag-and-count values)",
           "the identity of the 13-slot 0xFFFFFFFF table at dwords 47-59",
           "the precise semantics of dword 8 (740-9315 range) - accumulated experience or currency"
-        ]
+        ],
+        "strength_of_the_proof": "upgraded from rank agreement to EXACT value match: the Thief archetype vector is [8,7,15,13,8,7,11] in named order, and slots 4 and 5 carry byte-identical arrays. Slots 2/3/6 are the same build differing only at d2 (19/18) with small gains at d1 and d4 - an independent progression along the same shape. A 7-value exact match under a permutation is not coincidence."
       },
-      "what_this_completes": "the character record is now fully addressable: d0-d6 named and ordered, d9 distribution points, d10 experience. A reimplementation can load a save and correctly populate the seven core attributes."
+      "what_this_completes": "the character record is now fully addressable: d0-d6 named and ordered, d9 distribution points, d10 experience. A reimplementation can load a save and correctly populate the seven core attributes.",
+      "FULL_MAPPING_RESOLVED": {
+        "status": "PROVEN_STATIC - corroborated by THREE independent artifacts",
+        "the_decisive_source": "the extracted runtime/disposable/pak/extracted/hero.scr is the template the saves are written from. It emits, in this exact order: strength, constitution, dexterity, perception, intelligence, wisdom, luck, reputation, experience, skills{...}, points_left{skill_points 10, person_points 300}.",
+        "mapping": {
+          "dword_0": "strength",
+          "dword_1": "constitution",
+          "dword_2": "dexterity",
+          "dword_3": "perception",
+          "dword_4": "intelligence",
+          "dword_5": "wisdom",
+          "dword_6": "luck",
+          "dword_7": "reputation",
+          "dword_8": "experience",
+          "dword_9": "skill_points",
+          "dword_10": "person_points"
+        },
+        "three_independent_corroborations": [
+          "VECTOR: slots 4/5 are byte-identical to the Thief template [8,7,15,13,8,7,11] under this order (7/7, exact).",
+          "VALUE: Default declares skill_points 10 and person_points 300, which are exactly the fresh save's d9=10 and d10=300.",
+          "SEMANTIC: d7 varies 0-29 (small, consistent with reputation) while d8 varies 740-9315 (large, consistent with accumulated experience)."
+        ],
+        "the_one_inference_stated_plainly": "that the WRITER emits fields in hero.scr's script order is an inference from the alignment, not a directly observed serialisation routine. It is supported by all three corroborations above acting together, and by the otherwise-implausible coincidence of two exact 7-value matches - but it is the one step not read from code.",
+        "closes": "the character core of the schema<->save mapping; a reimplementation can load a save and populate all eleven named fields",
+        "still_undecidable": [
+          "dwords 16-38 (sparse 0/1/2/5 flag and count values, likely skills and trade_panel flags)",
+          "the 13-slot 0xFFFFFFFF table at dwords 47-59",
+          "dwords 60-69, which vary across slots but whose meaning is unknown"
+        ]
+      }
     }
   },
   "slot_files": {
