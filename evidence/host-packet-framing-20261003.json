@@ -1,5 +1,5 @@
 {
-  "claim": "The UDP datagram framing is a STREAM SEQUENCE protocol, not a length-prefixed one. dword0 carries bit 31 as a flag and bits 4-30 as a sequence number that must equal the previously received one for the packet to be queued; the byte count comes from recvfrom's return, not from the header. Packets are held in at most 8 slots of 1024 bytes.",
+  "claim": "The UDP datagram framing is a STREAM SEQUENCE protocol over an 8-slot queue. dword0 carries bit 31 as a flag and bits 4-30 as a sequence number that must equal the previously received one or the packet is rejected; the byte count is recvfrom's return, not a header field. Slot occupancy is tracked by bit 3 of byte 0 of each 1024-byte slot.",
   "status": "PROVEN_STATIC",
   "derived_from": [
     "runtime/disposable/base/game/GoldenLand.exe (sha256 7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff, ImageBase 0x400000)",
@@ -80,8 +80,26 @@
     },
     "CORRECTION_receipt_sanity_check": {
       "status": "PROVEN_STATIC",
-      "finding": "after queueing, the code walks slots reading byte 0 of each 1024-byte slot and tests bit 3 (`test al, 8`); a set bit jumps to 0x414791. That is a per-slot flag check on the stored payload, consistent with slot headers carrying their own type bits.",
-      "reading": "slots are inspected by their first byte's bit 3, so each queued packet begins with a type/flags byte"
+      "WITHDRAWN_reading": "an earlier revision in this same file described the per-slot `test al, 8` on byte 0 as a 'per-slot type byte', implying each queued packet carries its own message-type header inside the payload. That reading is WITHDRAWN.",
+      "correct_reading": "bit 3 of each slot's byte 0 is an IN-USE / occupancy flag, and the loop is a FREE-SLOT SEARCH",
+      "evidence": [
+        "0x414462 mov esi, 0xFFFFFFFF    ; esi = NOT-FOUND sentinel, edi/ebx = the slot table",
+        "0x414467 xor edx, edx            ; edx = candidate slot index, starting at 0",
+        "0x414469 test ebx, ebx / jle 0x414511   ; if the table is empty, jump past the scan",
+        "0x414471 cmp ebx, 6              ; a small-count fast path",
+        "0x414476 mov edi, edx / shl edi, 0xA     ; edi = slot index * 1024",
+        "0x41447B movzx eax, byte ptr [esp + edi + 0x444]   ; read byte 0 of that slot",
+        "0x414483 test al, 8              ; occupancy bit",
+        "0x414485 jne 0x414791             ; bit SET -> this slot is TAKEN, go use it",
+        "0x4144E8 lea edi, [ebx - 6] / 0x4144ED jle  ; bounded, unrolled by 4, over at most 8 slots",
+        "0x41450D cmp edx, ebx / 0x41450F jl 0x4144F4     ; the tail loop, one slot at a time",
+        "0x414511 cmp esi, -1 / je 0x414521     ; not-found path"
+      ],
+      "sentinel_role": "esi holds the INDEX of the slot whose occupancy bit is set; it is seeded to -1 and only assigned when a match is found, which is what makes `cmp esi, -1` at 0x414511 a reliable found/not-found test",
+      "so_the_direction_of_the_test": "bit 3 SET means occupied. The loop is hunting for an occupied slot, i.e. a queue whose entries are marked in use, not a dispatch table keyed on message type",
+      "bounded": "at most 8 slots (the queue bound from 0x414433), probed four-at-a-time when there are 6 or more and one-at-a-time below that",
+      "why_this_matters": "a reimplementation needs the slot table's occupancy protocol (clear bit 3 to free a slot) which this reading supplies and the 'type byte' reading did not",
+      "not_decoded": "what clears bit 3 to release a slot, and the second, similar scan beginning at 0x414521"
     }
   },
   "reassembly": {
@@ -124,11 +142,10 @@
     "a confirmed maximum datagram payload of 1024 bytes"
   ],
   "open": [
-    "the meaning of bit 31 and of bits 0-3",
-    "the packet body format after the 4-byte header - framing is recovered, contents are not",
-    "the 0x418-byte frame at 0x414F04, which is unrelated to the receive path and was not analysed",
-    "the origin of the runtime port value at [esp+0x1040] - the port is configurable and -1 selects an ephemeral port, but where it is supplied is unresolved",
-    "the meaning of bits 0-3 of dword0, and whether the dispatcher's word 2 corresponds to a field inside the payload"
+    "what clears bit 3 to release a slot, and the second scan at 0x414521",
+    "the meaning of bits 0-3 of dword0",
+    "the dispatcher's undecoded branch at 0x413AF1 (dword1 bit 31 set)",
+    "the packet body fields"
   ],
   "not_done": "Transport framing only. The packet body semantics and the bound port were not recovered, and no file was modified."
 }
