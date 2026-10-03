@@ -35,7 +35,7 @@
       "size": 16,
       "type": "Win32 SYSTEMTIME (8 x u16)",
       "meaning": "save timestamp",
-      "verified": "matches each file's mtime within 2s and the day-of-week is correct in 10/10"
+      "verified": "matches each file's mtime within 2s. **Day-of-week: stored value is python weekday()+1 in all ten saves, a single distinct delta of 1 - exactly the Win32 Sunday=0 convention.** Canonical analysis and per-slot arithmetic: HEADER_LAYOUT_PRECISE.systemtime_0x18_PROVEN"
     },
     "0x28": {
       "size": 64,
