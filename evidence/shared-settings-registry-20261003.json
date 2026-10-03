@@ -175,7 +175,7 @@
     "evidence/server-module-save-writer-20261003.json": "its namespace_observation, which described the gv_/cl_ overlap as a shared namespace on the strength of prefix matches alone - now verified by literal identity across both images"
   },
   "open": [
-    "settings: the u32 at handle+0 - length or type tag? find a consumer that READS the header instead of skipping it",
+    "settings: the entry+0 header - consumer scan is EXHAUSTED (0 readers). Needs the registry's entry-population code, not another consumer search",
     "where gv_is_multiplayer and gv_tcpip_ok are set, and whether any code path can enable them",
     "the meaning of the indexed gv_pause forms"
   ],
@@ -282,6 +282,19 @@
       ],
       "cost_note": "one read site was enough to invalidate a 74-row table - exactly the argument for decoding consumption before tabulating values",
       "open_question_narrowed": "only this remains: whether the 4-byte dword at entry+0 is itself a STORED LENGTH or a separate field. The emitter computes length from the string rather than reading it, so a stored length would be redundant unless some other site consumes it. Settle by finding a consumer that READS entry+0 rather than skipping it."
-    }
+    },
+    "HEADER_MEANING_SEARCH_RESULT": {
+      "status": "PROVEN_STATIC - searched exhaustively; the header is NEVER read by any consumer",
+      "method": "every `mov <reg>, dword ptr [<handle>]` LOAD across .text and .text1 was located, then the next 4 instructions classified as SKIP (`add reg, imm` then use) or READ (`mov x, dword ptr [reg]`).",
+      "result": {
+        "consumers_that_SKIP_+4": "**exactly 1** - `Noname` at 0x14031C89 (`add eax,4` @0x14031C94)",
+        "consumers_that_READ_+0": "**0**",
+        "handles_covered": "all 11 settings handles from the registration block"
+      },
+      "conclusion": "the 4-byte dword at entry+0 is **not read anywhere in the static code**, so its meaning cannot be established from consumers. Only ONE consumer of the eleven handles exists in .text at all, and it skips the header.",
+      "implication": "either the header is written by the registry when populating an entry and never consulted afterwards (making it a stored length that only the registry's own writer uses), or it is a type tag consumed inside the registry implementation rather than at call sites. **Distinguishing those needs the registry's entry-population code, not another consumer scan** - the scan is exhausted.",
+      "method_note": "this filter took four attempts: it first matched STORES instead of LOADS, then assumed the skip was an indexed load `[reg+4]` rather than an immediate `add reg,4`, then tested the immediate for a `0x` prefix when capstone prints decimal. **Three wrong-form failures in one classifier** - each reported 'no sites found', which is the most dangerous possible output from a search, because zero results look like a finding."
+    },
+    "entry_layout": "[4-byte header][NUL-terminated char data]. The payload is proven; **the header's meaning is UNKNOWN** - no site in .text or .text1 reads it."
   }
 }
