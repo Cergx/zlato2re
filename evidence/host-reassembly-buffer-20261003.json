@@ -1776,7 +1776,7 @@
           "leaf": "0x411410"
         },
         "FIXED": {
-          "count": 19,
+          "count": 18,
           "types": [
             2,
             3,
@@ -1789,7 +1789,6 @@
             16,
             17,
             18,
-            20,
             24,
             25,
             26,
@@ -1854,7 +1853,7 @@
             }
           }
         },
-        "summary_note": "FIXED 18, ARRAY_CONSTANT 1 (type 20), ARRAY_SERVER 5 (types 12, 19, 21, 22, 23), ASSEMBLED 1 (type 12). The four previously-provisional bounds are now RESOLVED: all four are stream-controlled with no constant cap. Only type 20's arrays use compile-time constants."
+        "summary_note": "TOTAL 24 real leaves, tallying to 24 exactly: FIXED 18 (types 2,3,5,7,8,10,11,15,16,17,18,24,25,26,27,30,31,32), ARRAY_CONSTANT 1 (type 20), ARRAY_SERVER 4 (types 19,21,22,23), ASSEMBLED 1 (type 12). Note type 12 is ASSEMBLED, not ARRAY_SERVER - its header is byte-assembled big-endian AND its three arrays are server-sized; it is counted once, under ASSEMBLED, and its arrays are documented in array_bounds_audit. The four previously-provisional bounds are RESOLVED: all four are stream-controlled with no constant cap. Only type 20's arrays use compile-time constants."
       },
       "reading": "type 12 is the ONLY byte-assembled big-endian record in the set. Four other types carry arrays, of which type 20 is PROVEN constant-count (27/9/4) and types 19/21/22/23 are PROVISIONAL pending a bound check. The 18 FIXED types use the stream helpers directly, so they are little-endian per helper.",
       "read_counts": {
