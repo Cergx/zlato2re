@@ -20,13 +20,13 @@
   },
   "camera_control_split": {
     "status": "PROVEN_RUNTIME",
-    "keyboard": "VK_UP pans the camera. No other key has a proven camera or movement effect.",
+    "keyboard": "VK_UP pans the camera. VK_DOWN, VK_LEFT and VK_RIGHT each own a distinct handler statically but have no proven runtime effect. No other key is proven.",
     "mouse": "a floor click also pans the camera (runs/20261003T170219 step 6)",
     "unknown": "how the PLAYER CHARACTER walks. No tested input moved the character; all confirmed responses were camera movement."
   },
   "static_link": {
     "status": "CORRELATION",
-    "note": "evidence/native-vk-down-jumptable-12035758.json pins VK 0x28 (VK_UP) to a handler at Client.dll 0x120C99D8 via jump-table slot 0x121255D8, and marks the target effect as 'no menu-selection mutation'. That is consistent with an arrow key driving a view/camera action rather than menu selection, but the hit was not instrumented live, so this remains correlation rather than a proven call path."
+    "note": "SUPERSEDED LINK: evidence/native-vk-down-jumptable-12035758.json originally pinned VK 0x28 to a no-op via jump-table slot 0x121255D8, using a wrong (vk-9)*4 index. evidence/client-vk-dispatch-table-20261003.json corrects this: the correct slot is 0x121255FC = 0x12035865, a real VK_DOWN handler. The runtime pan seen on VK_UP is explained statically by the index+clamp in that handler family; the click-path dispatcher 0x120C99D8 remains the WM_KEYDOWN boundary."
   },
   "harness_defect_fixed": {
     "defect": "step names containing ':' produced filenames with a colon, which Windows stores as an NTFS alternate data stream. PIL wrote each VK_UP screenshot into the stream, leaving a 0-byte file, so those frames were recorded in the manifest but never viewable.",

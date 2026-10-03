@@ -37,5 +37,9 @@
     "external_source_unchanged": true,
     "cleanup_errors": []
   },
+  "later_static_resolution": {
+    "status": "PROVEN_STATIC",
+    "note": "evidence/client-input-architecture-20261003.json subsequently established that Client.dll imports no DirectInput and has no per-frame key polling, so the 'a held tap was missed' hypothesis is closed: there is no second keyboard path for a tap to have missed. WASD being unbound in the Win32 VK table therefore fully explains this null result. The uncalibrated delta band and the DOWN/RIGHT null results remain preliminary — those keys DO own distinct handlers (0x12035865, 0x120358D7), so their inactivity may be a clamp or a state condition rather than a missing binding."
+  },
   "instrumentation": "Unmonitored bounded run; no Procmon used."
 }

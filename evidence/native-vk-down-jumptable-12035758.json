@@ -2,12 +2,23 @@
   "module": "Client.dll",
   "function": "0x12035758",
   "vk_down": "0x28",
-  "handler_abi": "VK read from [ESP+0x120]; ESI is not the handler VK argument",
+  "SUPERSEDED_WARNING": "The slot_index/slot_address/slot_value fields below were derived assuming the table is indexed by (vk - 9). That model is WRONG. The dispatch at 0x120357D0 re-loads the ORIGINAL wParam and indexes `movl 0x1212555C(,%edx,4), %edx` by raw vk*4; the `leal -0x9(%edx); cmp $0x6f` immediately above is only a range check. The correct slot for VK 0x28 is 0x1212555C + 0x28*4 = 0x121255FC, which holds 0x12035865 — a real VK_DOWN handler, NOT the no-op. Corrected by evidence/client-vk-dispatch-table-20261003.json. This file is retained for provenance and its target_effect must not be read as a current fact.",
+  "derived_from": [
+    "runtime/disposable/base/game/Client.dll (sha256 fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16)",
+    "G:\\ws\\zlato2\\.tmp\\Client.full.dis (read-only)"
+  ],
+  "superseded_fields": {
+    "slot_index": 31,
+    "slot_address": "0x121255D8",
+    "slot_value": "0x12035A9A",
+    "why_wrong": "index 31 = 0x28 - 9 assumes (vk-9)*4 indexing; the real index is raw vk*4"
+  },
+  "handler_abi": "VK read from [ESP+0x120]; ESI is not the handler VK argument (this part remains correct)",
   "jump_table_base": "0x1212555C",
-  "slot_index": 31,
-  "slot_address": "0x121255D8",
-  "slot_value": "0x12035A9A",
-  "target_range": "0x12035A9A..0x12035AA9",
-  "target_effect": "EAX=1; function epilogue; no menu-selection mutation in target",
-  "status": "static target resolved; pause overlay selection effect not proven"
+  "corrected": {
+    "slot_address": "0x121255FC",
+    "slot_value": "0x12035865",
+    "target_effect": "VK_DOWN handler: reads this+0x420E8, refuses when <= 1 (cmpl $0x1; jle -> no-op), otherwise decrements it, recomputes an extent, rep-movs a string, and calls 0x120352D0. This is the structural cause of the runtime observation that a repeated arrow press stops changing the view."
+  },
+  "status": "SUPERSEDED in part — corrected by evidence/client-vk-dispatch-table-20261003.json; see also evidence/client-input-architecture-20261003.json"
 }

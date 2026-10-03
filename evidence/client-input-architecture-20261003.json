@@ -1,0 +1,80 @@
+{
+  "claim": "Client.dll links NO DirectInput. All input is Win32: window messages for keys and clicks, plus GetKeyState used only as a Ctrl-modifier test. There is no per-frame keyboard state polling in this module.",
+  "status": "PROVEN_STATIC",
+  "derived_from": [
+    "runtime/disposable/base/game/Client.dll (sha256 fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16)",
+    "G:\\ws\\zlato2\\.tmp\\Client.full.dis (read-only; NOT regenerated or modified)",
+    "evidence/client-vk-dispatch-table-20261003.json",
+    "evidence/native-wndproc-keydown-chain-static-120c9b05.json",
+    "evidence/native-vk-down-jumptable-12035758.json (superseded interpretation; see corrections)",
+    "evidence/native-keyboard-camera-20261003.json (runtime correlation for the VK_UP clamp)"
+  ],
+  "method": "Parsed the PE import directory of the validated Client.dll image directly, enumerated all 180 imports, then searched the whole file for any DirectInput string or ordinal. No Ghidra run and no broad disassembly pass were used.",
+  "directinput_absence": {
+    "imports_checked": 180,
+    "dinput_imports_found": 0,
+    "directinput_strings_found": 0,
+    "search_terms": ["dinput", "directinput", "dinput32", "DirectInput8Create", "GetDeviceState", "GetDeviceData", "DIK_"],
+    "searched_encodings": ["ASCII", "UTF-16LE"],
+    "conclusion": "Client.dll cannot be calling DirectInput, statically or via GetProcAddress on a dinput32 handle, because no such name appears anywhere in the image.",
+    "important": "The DxWnd log lines `IDirectInput:GetDeviceState: did=...(Keyboard/Mouse)` are therefore NOT evidence that this client polls DirectInput. They are DxWnd's own hook-layer logging of the emulated shared mouse/keyboard. Treating them as a game-side poll was a misreading and is corrected here."
+  },
+  "actual_input_surface": {
+    "status": "PROVEN_STATIC",
+    "keyboard": {
+      "path": "WM_KEYDOWN (0x100) -> 0x120C9D8 dispatcher -> 0x12035758 VK jump table (table 0x1212555C) -> per-key handlers -> 0x120891A4 -> two 0x1203F16C subscriber calls",
+      "char_path": "WM_CHAR (0x102) -> 0x120C9AB9 -> 0x12035504 -> 0x12088F7C -> 0x1203F374 (a parallel chain using the other subscriber pair)",
+      "wparam_semantics": "wParam is a Windows virtual key (VK_UP = 0x26), not a DirectInput scan code. The whole keyboard surface is VK-based.",
+      "polling": "absent — there is no per-frame key-state read"
+    },
+    "mouse": {
+      "click": "WM_LBUTTONDOWN/UP/DBLCLK (0x203/0x206/0x209) -> shared handler 0x120C9A62 -> global 0x121112F0 -> vtable at +0x90 -> virtual call slot +0x08 with (msg, wparam, lparam)",
+      "position": "no WM_MOUSEMOVE (0x200) and no WM_RBUTTONDOWN (0x204) appear in the dispatcher, so the game does not learn cursor movement from window messages",
+      "cursor_apis": "GetCursor (0x12029609), SetCursor x5, ShowCursor x5, LoadCursorFromFileA (0x12029382) — a custom cursor system driven by the Data/Cursors/*.ani files",
+      "position_source": "UNKNOWN from static analysis alone; consistent with polling the cursor outside the WndProc, which is the leading remaining candidate for movement"
+    },
+    "low_level_hook": {
+      "address": "0x120C22D8",
+      "registered_by": "SetWindowsHookExA at 0x120C2401, CallNextHookEx at 0x120C2398",
+      "behaviour": "reads a KBDLLHOOKSTRUCT, accepts only messages 0x100..0x105, and suppresses the event for VK_TAB(0x09), VK_ESC(0x1B), VK_LEFT(0x25), VK_RIGHT(0x27), VK_ESC+Ctrl, and GetKeyState(0x11)=VK_LBUTTON down",
+      "purpose": "an Alt-Tab / Escape / cursor-keys suppression hook for the game's own fullscreen behaviour, not a movement consumer"
+    },
+    "getkeystate_sites": {
+      "count": 6,
+      "0x120C233F / 0x120C235A": "inside the low-level hook; argument 0x11 = VK_LBUTTON",
+      "0x120357DE / 0x120357F4 / 0x12035814": "inside the VK table handlers for VK_X, VK_V, VK_C; argument 0xA2 = VK_LCONTROL, then `testl $0x8000` — a Ctrl-modifier test that jumps to a distinct handler",
+      "conclusion": "GetKeyState is used only for modifiers and the mouse button in a hook. No key is sampled per frame."
+    }
+  },
+  "scoped_conclusions": {
+    "win32_vk_dispatch_wasd_path": "PROVEN_STATIC no-op. W/A/S/D route to the shared no-op at 0x12035A9A via the table at 0x1212555C.",
+    "directinput_polled_keyboard_path": "does not exist — Client.dll does not link DirectInput at all",
+    "movement_path": "UNKNOWN. With the VK table exhausted and no device polling present, movement must come from the mouse path: the click sink at 0x120C9A62, cursor reads, or a per-frame function elsewhere in the engine that this targeted pass did not reach."
+  },
+  "corrections_to_prior_evidence": [
+    {
+      "file": "evidence/native-keyboard-camera-20261003.json",
+      "issue": "treated the DxWnd IDirectInput:GetDeviceState log lines as evidence about the game's input stack",
+      "correction": "Client.dll imports no DirectInput; those lines are DxWnd hook-layer output, not a game-side poll"
+    },
+    {
+      "file": "evidence/native-movement-key-sweep-20261003.json",
+      "issue": "left open the possibility that WASD movement is key-driven and simply missed by instantaneous taps",
+      "correction": "closed: no DirectInput exists in the client, so there is no second keyboard path for taps to have missed"
+    },
+    {
+      "file": "evidence/client-vk-dispatch-table-20261003.json",
+      "issue": "stated as PROVEN_STATIC that movement is not key-driven",
+      "correction": "narrowed: the Win32 VK path is proven a no-op for WASD; the movement mechanism itself is still OPEN because it has not been located"
+    }
+  ],
+  "candidate_breakpoints_for_future_runtime_work": [
+    {"rva": "0xC9A62", "why": "the mouse click UI sink — the primary remaining candidate for gameplay actions"},
+    {"rva": "0x35758", "why": "VK dispatch entry; a hit here without a handler effect means the key was unbound"},
+    {"rva": "0x35A9A", "why": "shared no-op; confirm WASD land here"},
+    {"rva": "0x3592B", "why": "VK_UP handler — the runtime-observed pan"},
+    {"rva": "0xC22D8", "why": "the low-level keyboard hook; useful to confirm it is not swallowing gameplay keys"},
+    {"rva": "0x29382", "why": "LoadCursorFromFileA — anchors the custom cursor subsystem that likely carries the in-world cursor"}
+  ],
+  "not_done": "Targeted import-table and call-site analysis only. No broad Client.dll pass was performed, and the per-frame engine update function that consumes the cursor was not identified."
+}

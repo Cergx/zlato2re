@@ -3,9 +3,9 @@
 Mode: `USER_ACTIVE_BACKGROUND_ONLY` — the user has returned and is using the computer. No GoldenLand/DXWnd launch, no foreground acquisition, no input, no cursor or window changes. See AUTONOMOUS_RE_LOOP.md §3.
 
 Iteration: 6
-Last completed: static recovery of the Client.dll VK dispatch table. WASD are proven no-ops; arrow keys drive a scroll/index, not the character. Evidence: `evidence/client-vk-dispatch-table-20261003.json`.
-Current NEXT: locate the DirectInput polling call sites in Client.dll to find where player movement is actually read.
-Why this is highest-value: the VK table is exhausted — movement is not key-driven, so the only remaining input path is the polled device state or the mouse UI dispatch.
+Last completed: Client.dll input architecture recovered — it imports NO DirectInput; all input is Win32. WASD are proven unbound only in the Win32 VK path. Evidence: `evidence/client-input-architecture-20261003.json`, `evidence/client-arrow-field-semantics-20261003.json`.
+Current NEXT: find the per-frame engine function that consumes cursor state, since keyboard is exhausted and no DirectInput path exists.
+Why this is highest-value: the VK table and the device-polling hypothesis are both now closed; the mouse cursor path is the only remaining candidate for movement.
 
 # Autonomous RE state
 
@@ -51,12 +51,13 @@ Secondary objective once capture works: recover contracts that unblock multiple 
 - `PROVEN_RUNTIME`: mouse input works as move-then-hold — walk the cursor in relative steps, `SetCursorPos` to the target, press and hold ~0.35s. This reaches character creation and then gameplay. A bare click at the same coordinate does nothing. The two arms differ in more than one variable, so the precise cause is still `HYPOTHESIS`.
 - `REJECTED`: "clicking the floor walks the character". Clicking the floor at client (376, 266) panned the camera — every scene element translated while the player stayed anchored.
 - `PROVEN_RUNTIME`: camera control has two proven inputs — a mouse floor click, and VK_UP specifically. No other key is proven. Character movement has no proven input.
-- `PROVEN_STATIC`: **W/A/S/D are no-ops in this build.** The VK jump table at `0x1212555C` routes 94 of 112 slots to the shared no-op `0x12035A9A`; VK_W 0x57, VK_A 0x41, VK_S 0x53, VK_D 0x44 all land there. This explains the runtime sweep's null result instead of leaving it unexplained.
-- `PROVEN_STATIC`: arrow keys mutate `[ebp+0x420E8]` (an index clamped against `[ebp+0x210D4/0x210D8]`) and re-lay-out via `0x120352D0`; VK_LEFT/VK_RIGHT move `[ebp+0x5220C]` and `rep movsl` into `[ebp+0x520F8]`. They scroll a text/index buffer — they do not walk the character.
-- `PROVEN_STATIC`: `0x120C99D8` is the Win32 WndProc dispatcher (switches on WM_KEYDOWN/WM_CHAR/mouse/WM_SYSCOMMAND). WM_KEYDOWN chains through `0x12035758` → `0x120891A4` → two `0x1203F16C` calls, matching the earlier static evidence.
-- `PROVEN_STATIC`: the VK dispatch indexes by **raw `vk*4`**, not `(vk-9)*4`; the `-0x9` is only the bounds check and the load re-reads the original wParam. An earlier reading of this table was wrong and has been corrected here.
-- `OPEN`: where player movement comes from. It is neither arrow- nor WASD-driven. Leading candidates are polled DirectInput state (the DxWnd log shows `GetDeviceState` for Keyboard and Mouse at ~60Hz) and the mouse UI dispatch at `0x120C9A62`.
-- `PRELIMINARY_NEGATIVE` (runtime): instantaneous taps of W, S, DOWN and RIGHT produced 0.019–0.029 changed_ratio. That band was never calibrated against an idle control, and taps may fall between DirectInput polls — so this is a preliminary negative, not a proven set of no-ops. The static table above independently proves WASD are no-ops; it does not prove DOWN/RIGHT are inert, since statically they have distinct handlers (`0x12035865`, `0x120358D7`). The two records are complementary, not contradictory. Held-key and idle-control experiments remain OPEN and require `USER_AWAY_RUNTIME_ALLOWED`.
+- `PROVEN_STATIC` (scoped): **W/A/S/D route to the shared no-op in the Win32 WM_KEYDOWN / VK dispatch table** rooted at `0x120C99D8` with table `0x1212555C`. This says nothing about any other path.
+- `PROVEN_STATIC`: **Client.dll imports no DirectInput at all** — 180 imports checked, zero dinput, and no `dinput`/`DirectInput8Create`/`GetDeviceState`/`DIK_` string anywhere in the image (ASCII and UTF-16LE). There is therefore no DirectInput-polled keyboard path, and no per-frame key-state read of any kind.
+- `CORRECTION`: the DxWnd log lines `IDirectInput:GetDeviceState` are DxWnd's own hook-layer logging, not a game-side poll. Reading them as evidence about the client's input stack was wrong.
+- `PROVEN_STATIC`: the arrow-key fields are described neutrally in `evidence/client-arrow-field-semantics-20261003.json` by access pattern only. Earlier "camera index" / "text buffer" role labels were inference and have been withdrawn. VK_UP/VK_DOWN move `field_420E8` (clamped by `field_210D8 - field_210D4`); VK_LEFT/VK_RIGHT edit a NUL-terminated string at `field_520F8` with `field_5220C` as its length. These are two separate groups on one `this` object, not one camera control.
+- `INFERENCE` (labelled): since an injected VK_UP produced a visible camera pan, `field_420E8` is *likely* a view/scroll cursor. No renderer or mouse handler that reads it was found, and its only 5 accessors are all in this key cluster plus one reset block — equally consistent with a list cursor. Linking the runtime pan to this field is not proven.
+- `UNKNOWN`: mouse/pathfinding movement path. With keyboard and device polling both closed, movement must come from the cursor path — the click sink at `0x120C9A62`, the custom-cursor subsystem around `LoadCursorFromFileA` (`0x12029382`), or a per-frame engine function not yet located.
+- `PRELIMINARY_NEGATIVE` (runtime): instantaneous taps of W, S, DOWN and RIGHT produced 0.019–0.029 changed_ratio, an uncalibrated band with no idle control. It was previously possible that a tap fell between DirectInput polls — **that explanation is now closed**: Client.dll has no DirectInput and no per-frame key polling, so there was no second path for a tap to have missed. WASD being unbound in the Win32 VK table fully explains their null result. DOWN and RIGHT remain genuinely open: statically they own distinct handlers (`0x12035865`, `0x120358D7`), so their inactivity may be a clamp or a state condition rather than a missing binding. Held-key and idle-control experiments remain OPEN and require `USER_AWAY_RUNTIME_ALLOWED`.
 - `HYPOTHESIS`: DxWnd's screenshot output, if any, is configured by a profile key rather than a fixed directory. Unverified — no bundled DxWnd documentation exists in the repo or the runtime copy.
 
 ## Open questions
@@ -71,15 +72,15 @@ Secondary objective once capture works: recover contracts that unblock multiple 
 
 Ranked by expected information gain for the whole-game reimplementation:
 
-1. Locate the DirectInput call sites in Client.dll (import table for `GetDeviceState` / `GetDeviceData` / `DirectInput`) and read the per-frame poll. This is the last unexamined input path and is legal in the current mode.
-2. Trace `0x1202FEBC`, called by the arrow helper `0x120352D0` with the string at `[ebp+0x52178]`, to identify what the arrow index actually navigates.
-3. Save-format reconnaissance on the baseline `Saves/*.sav` and `Вертас.hero` fixtures, which are real game-written data already available.
-4. PAK/resource header reconnaissance on `engineres.pak`.
-5. Runtime work — held-key sweep, idle control, Alt-F12 `Shot*.bmp` test — is BLOCKED until the mode returns to `USER_AWAY_RUNTIME_ALLOWED`.
+1. Identify the per-frame engine update function and how it consumes cursor state. The custom-cursor cluster around `LoadCursorFromFileA` (`0x12029382`), `SetCursor` and `ShowCursor` is the anchor; it drives `Data/Cursors/*.ani` and is the most likely holder of the world cursor.
+2. Trace the click sink `0x120C9A62` → global `0x121112F0` vtable `+0x90` slot `+0x08` and identify the receiving object.
+3. Trace `0x1202FEBC`, called by the arrow helper with the string at `[ebp+0x52178]`.
+4. Save-format reconnaissance on the baseline `Saves/*.sav` and `Вертас.hero` fixtures.
+5. `BLOCKED: needs USER_AWAY_RUNTIME_ALLOWED` — held-key sweep, idle-control calibration, Alt-F12 `Shot*.bmp` test, explicit-save trigger.
 
 ## Current NEXT
 
-Background-safe: find the DirectInput import thunks in Client.dll by reading the PE import directory, then locate their cross-references. Candidate breakpoint RVAs are already recorded in `evidence/client-vk-dispatch-table-20261003.json`.
+Background-safe: sweep the cursor subsystem around `0x12029382` for xrefs, then locate the function that reads cursor position per frame.
 
 ## Failed approaches / do not repeat
 
@@ -110,11 +111,13 @@ This window:
 - `AUTONOMOUS_RE_LOOP.md` — created.
 - `AUTONOMOUS_RE_STATE.md` — created.
 - `evidence/native-render-capture-pipeline-20261003.json` — capture pipeline proven, readiness timing, DxWnd hotkey provenance, native-screenshot gap.
-- `evidence/native-character-creation-20261003.json` — input contract, DirectInput stack, character creation screen contents.
+- `evidence/native-character-creation-20261003.json` — input contract (mouse-driven UI), character creation screen contents. Its "DirectInput stack" wording was later CORRECTED: the client imports no DirectInput.
 - `evidence/native-gameplay-reached-20261003.json` — full path to playable gameplay, reproduction command, scene and HUD inventory, keyboard-delivery trace.
 - `evidence/native-tutorial-dialogue-20261003.json` — tutorial branch progression, option coordinates, and the negative result that no save is written.
 - `tools/_native_render_readiness.py` — render timeline probe that produced the readiness timings.
-- `tools/_native_menu_input.py` — input-sequence runner with the proven move-then-hold pattern.
+- `evidence/client-vk-dispatch-table-20261003.json` — VK jump table at `0x1212555C`, WndProc dispatcher, per-key handler map, breakpoint candidates.
+- `evidence/client-input-architecture-20261003.json` — Client.dll imports no DirectInput; all input is Win32; GetKeyState used only as a Ctrl/LButton modifier test.
+- `evidence/client-arrow-field-semantics-20261003.json` — neutral xref record for the five arrow-handler fields, replacing inferred "camera index" / "text buffer" labels.
 
 Already existing and authoritative for the render question (do not regenerate):
 
@@ -136,10 +139,10 @@ Pre-existing uncommitted working tree (not mine, not committed — preserve and 
 
 ## Blockers
 
-- **None blocking this window.** The previous blocker (foreign foreground ownership) is removed by the user's absence.
+- **Runtime experiments are MODE-BLOCKED, not globally unblocked.** The user is present and active, so mode is `USER_ACTIVE_BACKGROUND_ONLY`: no GoldenLand/DXWnd launch, no foreground acquisition, no input. Runtime work resumes only when the mode flips back to `USER_AWAY_RUNTIME_ALLOWED`.
 - **Unresolved ownership question:** the four modified files and two untracked files predate this window. Inspect diffs before reshaping them; if they are the project's in-progress harness, they may be committed as one coherent milestone after the capture path proves out. If any were user edits, leave them unstaged.
 - `docs/AUTONOMOUS_RE_HANDOFF.md` is historical, not current authority. It states there is no git repository at the project root (git works here), that no disposable runtime exists (`automation/disposable.py` implements one), and that game launch and scene loading require the user (`automation/render_capture.py` and `automation/monitored_run.py` launch autonomously). Its §2 runtime-provenance results and §11 do-not-redo list remain useful. Prefer live `git` output and the harness code over its environment claims.
 
 ## Last iteration
 
-Iteration 6 switched to USER_ACTIVE_BACKGROUND_ONLY on the user's return, then did background-safe static work: read Client.dll's PE sections (sha256 matches the validated runtime module), located 0x120C99D8 as the Win32 WndProc dispatcher installed at vtable offset +8, and extracted the VK jump table at 0x1212555C directly from the image. Result: WASD route to a shared no-op, arrow keys drive a clamped scroll index rather than the character, and the dispatch indexes by raw vk*4. Also corrected my own misreading of that table. Next iteration starts at **Current NEXT**: locating the DirectInput polling call sites.
+Iteration 7 reconciled the iteration-6 evidence and answered the DirectInput question. Parsed all 180 PE imports of the validated Client.dll: zero DirectInput, and no dinput/GetDeviceState/DIK_ string anywhere in the image. So the DxWnd IDirectInput log lines are hook-layer output, not a game poll, and the 'held tap was missed' explanation for the key sweep is closed. Replaced the inferred camera/text-buffer labels with a neutral xref record over the five arrow fields, and marked the old (vk-9)*4 jump-table slot superseded with its correction. Next iteration starts at **Current NEXT**: the cursor subsystem.

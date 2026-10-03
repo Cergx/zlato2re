@@ -1,6 +1,16 @@
 {
   "claim": "Client.dll routes WM_KEYDOWN through a virtual-key jump table at 0x1212555C. Only a small set of keys have distinct handlers; every other key lands on a shared no-op. Arrow keys move a camera/scroll cursor and NOT the player character, which is why no tested key walked the character.",
   "status": "PROVEN_STATIC",
+  "derived_from": [
+    "runtime/disposable/base/game/Client.dll (sha256 fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16)",
+    "G:\\ws\\zlato2\\.tmp\\Client.full.dis (read-only; NOT regenerated or modified)",
+    "evidence/native-wndproc-keydown-chain-static-120c9b05.json",
+    "evidence/native-vk-down-jumptable-12035758.json (its (vk-9)*4 slot interpretation is SUPERSEDED; see that file's SUPERSEDED_WARNING)",
+    "evidence/native-keyboard-camera-20261003.json (runtime correlation for the VK_UP clamp)",
+    "evidence/client-input-architecture-20261003.json (establishes there is no DirectInput second input path)",
+    "evidence/client-arrow-field-semantics-20261003.json",
+    "evidence/client-input-architecture-20261003.json"
+  ],
   "provenance": {
     "module": "Client.dll",
     "base": "0x12000000",
@@ -71,15 +81,13 @@
     "VK_W (0x57), VK_A (0x41), VK_S (0x53), VK_D (0x44), VK_Z (0x1C)": "0x12035A9A — NO-OP. WASD is not a movement key in this build."
   },
   "arrow_key_semantics": {
-    "status": "PROVEN_STATIC",
-    "finding": "Arrow keys drive a scroll/camera cursor, never the player avatar.",
-    "VK_UP 0x1203592B": "edx = [ebp+0x210D8] - [ebp+0x210D4]; eax = [ebp+0x420E8]; if (eax >= edx) goto no-op; else eax++, [ebp+0x420E8] = eax; edx = extent - eax + [ebp+0x210D4]; edx &= 0x1FF; edx <<= 8; copies a string from [ebp+edx+0xD8] to the buffer at %esi; calls 0x120352D0; then sets [ebp+0x52210] = 0",
-    "VK_DOWN 0x12035865": "eax = [ebp+0x420E8]; if (eax <= 1) goto no-op; eax--; [ebp+0x420E8] = eax; same extent arithmetic and string copy, then 0x120352D0",
-    "clamping": "UP refuses when the index has reached the extent; DOWN refuses at index <= 1. This exactly matches the runtime observation that a second VK_UP produced no further movement: the index had already clamped.",
-    "VK_LEFT 0x120359A8": "ecx = [ebp+0x5220C]; if 0 -> no-op; ecx--; [ebp+0x5220C] = ecx; rep movsl/rep movsb copies from %esi to [ebp+0x520F8]; reloads [ebp+0x5220C] into %ebx",
-    "VK_RIGHT 0x120358D7": "ecx = [ebp+0x5220C]; if (ecx >= %eax) -> no-op; ecx++; [ebp+0x5220C] = ecx; same rep-movs copy into [ebp+0x520F8]",
-    "shared_helper": "0x120352D0 — measures the string at [ebp+0x52178], stores the length in [ebp+0x5220C], and calls 0x1202FEBC(string, 0) storing the result in [ebp+0x52208]",
-    "interpretation": "[ebp+0x420E8] is a line/row index for a text or dialogue buffer; [ebp+0x5220C] is an index into the buffer at [ebp+0x520F8]. The runtime camera pan seen on VK_UP is the game re-laying-out after this index moved."
+    "status": "PROVEN_STATIC (access pattern) / UNKNOWN (role)",
+    "summary": "The four arrows split into two independent groups on different fields of the same `this` object (%ebp). Earlier wording in this file called field_420E8 a 'camera index' and field_520F8 a 'text buffer'; those role labels were inference.",
+    "group_1": "VK_UP 0x1203592B and VK_DOWN 0x12035865 move field_420E8, bounded by field_210D8 - field_210D4, index a string table at this+0xD8, then call 0x120352D0",
+    "group_2": "VK_LEFT 0x120359A8 and VK_RIGHT 0x120358D7 edit a NUL-terminated byte string at field_520F8, with field_5220C as its length",
+    "runtime_fact": "PROVEN_RUNTIME: an injected VK_UP produced a visible camera pan and a second press clamped. Linking that observation to field_420E8 is an INFERENCE, not a proven field identification.",
+    "full_xref_record": "evidence/client-arrow-field-semantics-20261003.json",
+    "vk_down_handler_corrected": "0x1203582A is the table entry; it tail-jumps into the clamp/write sequence at 0x12035865"
   },
   "why_wasd_failed": {
     "status": "PROVEN_STATIC",
@@ -92,13 +100,38 @@
     "implication": "Player movement plausibly comes from polled DirectInput mouse or keyboard state rather than the Win32 key table. This is the leading candidate for the movement contract and the target for the next targeted pass."
   },
   "candidate_breakpoints_for_future_runtime_work": [
-    {"rva": "0x35758", "why": "VK dispatch entry; count hits to separate real key handling from no-ops"},
-    {"rva": "0x35A9A", "why": "the shared no-op; a hit here means the key was accepted but unused"},
-    {"rva": "0x3592B", "why": "VK_UP handler — confirms the runtime camera/index pan"},
-    {"rva": "0x352D0", "why": "shared arrow helper that rewrites [ebp+0x5220C] and calls 0x1202FEBC"},
-    {"rva": "0x2FEBC", "why": "string/lookup consumer of the index; likely names the level or scene the index walks"},
-    {"rva": "0xC9A62", "why": "mouse click UI dispatch — the path the proven move-then-hold clicks take"},
-    {"rva": "0xC99D8", "why": "WndProc entry; already the known WM_KEYDOWN boundary"}
+    {
+      "rva": "0x35758",
+      "why": "VK dispatch entry; count hits to separate real key handling from no-ops"
+    },
+    {
+      "rva": "0x35A9A",
+      "why": "the shared no-op; a hit here means the key was accepted but unused"
+    },
+    {
+      "rva": "0x3592B",
+      "why": "VK_UP handler — confirms the runtime camera/index pan"
+    },
+    {
+      "rva": "0x352D0",
+      "why": "shared arrow helper that rewrites [ebp+0x5220C] and calls 0x1202FEBC"
+    },
+    {
+      "rva": "0x2FEBC",
+      "why": "string/lookup consumer of the index; likely names the level or scene the index walks"
+    },
+    {
+      "rva": "0xC9A62",
+      "why": "mouse click UI dispatch — the path the proven move-then-hold clicks take"
+    },
+    {
+      "rva": "0xC99D8",
+      "why": "WndProc entry; already the known WM_KEYDOWN boundary"
+    }
   ],
-  "not_done": "This was a targeted pass anchored on 0x120C99D8 and the VK table. It was explicitly NOT a broad Client.dll sweep, and the DirectInput call sites were not exhaustively enumerated."
+  "not_done": "This was a targeted pass anchored on 0x120C99D8 and the VK table. It was explicitly NOT a broad Client.dll sweep, and the DirectInput call sites were not exhaustively enumerated.",
+  "scope_limit": "PROVEN_STATIC is limited to the Win32 WM_KEYDOWN / VK dispatch table rooted at 0x120C99D8 with table 0x1212555C. It does not by itself exclude every other input path; evidence/client-input-architecture-20261003.json independently closes the DirectInput alternative by showing Client.dll imports none.",
+  "supersedes": {
+    "evidence/native-vk-down-jumptable-12035758.json": "its slot_index 31 / slot_address 0x121255D8 / slot_value 0x12035A9A derived from (vk-9)*4 indexing are wrong; the correct VK 0x28 slot is 0x121255FC = 0x12035865"
+  }
 }
