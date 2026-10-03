@@ -91,8 +91,8 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "the field semantics of the .cs dialogue record stream - parsing, not decompilation",
-    "dwords 16-38 and 60-69 of the hero record, and the 13-slot 0xFFFFFFFF table at 47-59",
+    "the per-slot semantics of the .cs dialogue node records (name + 36-byte numeric body)",
+    "hero record dwords 16-38, 60-69 and the 13-slot 0xFFFFFFFF table at 47-59",
     "0x416C84 reaction path - the ordered player-left wire layout at 0x416834"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
@@ -3730,10 +3730,23 @@
     "the_one_exception": "1 of 555 .cs files does NOT carry a self-consistent size header; it is UNKNOWN whether it is corrupt, a different variant, or misparsed. NOT investigated.",
     "reading": ".cs is the COMPILED dialogue graph: node records with identifiers, string-table references ('LastPhrase' is the dominant symbol) and numeric/float parameters. The 555 files are the compiled form of dialogues whose plaintext siblings live under scripts\\dialogs\\.",
     "not_proven": [
-      "the field semantics of each u32 slot",
-      "why 'LastPhrase' recurs in nearly every record - a default/terminal node name, or a string-table index",
-      "whether the one size-header exception is a real format variant"
+      "the meaning of each u32 slot inside a node record",
+      "why 0xFFFFFFFF sentinels appear inside dialogue nodes",
+      "what the floats represent (timing, priority or position)",
+      "the one .cs file lacking a self-consistent size header"
     ],
-    "method_note": "an automated length-prefixed-string scan produced nonsense (matching arithmetic byte runs as 'strings') because the u32 length field is unvalidated. The structure was read from a hexdump instead - another case where a heuristic scan needed a structural cross-check."
+    "method_note": "an automated length-prefixed-string scan produced nonsense (matching arithmetic byte runs as 'strings') because the u32 length field is unvalidated. The structure was read from a hexdump instead - another case where a heuristic scan needed a structural cross-check.",
+    "DISPROVED_key_value_reading": {
+      "status": "PROVEN_STATIC - a proposed `{u32 field_id, NUL-terminated string}` ascending-key reading is WRONG",
+      "the_proposal": "read the file as repeating {u32 field_id, NUL-string}, with 0x17->\"LastPhrase\", then 0x18, 0x31, 0x32... ascending - i.e. the binary form of the plaintext `key: \"value\"` schema",
+      "why_it_fails": "walking the file that way immediately desynchronises: after `0x17 -> \"LastPhrase\"` and `0x18`, the next u32s are 0x00, 0x31, 0x05, 0x05 - not an ascending key sequence - and the walk begins producing nonsense such as field id 0x614C0000 next to the text 'stPhrase'.",
+      "what_is_actually_there": "0x17 (23) is a LENGTH field introducing a node NAME, not a key id. The names in this file are `LastPhrase`, `result` and small integers - i.e. dialogue NODE names, not schema keys."
+    },
+    "verified_structure_refined": {
+      "size_header": "u32 = own total size; verified on 554/555 .cs files",
+      "record_shape": "a flat table of records. Each begins with a u32 length (0x17 observed) followed by a NUL-terminated name (`LastPhrase`, `result`), then ~36 bytes (0x24) of little-endian u32 fields including runs of 0xFFFFFFFF sentinels and an IEEE single-precision float.",
+      "tail_decoded": "`17 'result\\0' | 30 00 00 00 | ff ff ff ff ff ff ff ff | 00 00 00 60 00 00 70 41 | eb 00 00 00 | ff ff ff ff | 18 00 00 00 | 00 00 00 00 00 fc a4 40 | ...` - then the same record repeats with float 0x40A510. So the record stride after the name is a fixed 36 bytes.",
+      "reading": ".cs is the COMPILED DIALOGUE NODE TABLE: named nodes with numeric parameters and sentinel-valued optional fields. It is NOT a key/value serialisation of the plaintext config schema, and it is not a VM."
+    }
   }
 }
