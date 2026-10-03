@@ -91,9 +91,9 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "the MEANING of each of the 32 message types - the table is recovered, the semantics are not",
-    "handler bodies, starting with the stream-reading types (9, 13, 28 use the sequence reader; 29 reads two signed u16)",
-    "which literal the out-of-range path 0x41036A actually uses - 0x4817CC is the likely candidate but was not traced to an instruction",
+    "the MEANING of the ~28 real message types - the table and two diagnostics are resolved",
+    "the leaf handlers at 0x40E6C0-0x411CC0, each of which is one message type's body",
+    "the vtable slot +0x10 on the object at 0x454800 and the function-pointer table at 0x46D874",
     "0x416C84, which reaction B delegates to"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
@@ -1115,7 +1115,101 @@
         "why_it_matters": "the address is pushed at 40+ distinct sites across the module (0x402F8E, 0x403B33, 0x41014D, 0x41B0.., 0x41F052 and many more), so 0x4450B8 is a SHARED SINK used by every log/assert call in the game - the counterpart to the per-call message literal. Any 'empty string' reading of it will mislead the next iteration.",
         "raw_bytes": "00 00 00 00 1c 30 40 00 00 00 00 00 70 50 44 00",
         "not_proven": "what the pointed-to structure holds; the two embedded values look like code/data pointers but were not dereferenced"
+      },
+      "out_of_range_literal_resolved": {
+        "status": "PROVEN_STATIC",
+        "finding": "the out-of-range path 0x41036A uses 0x4817CC = 'Client : ParseServerMessage : Illegible server message'",
+        "how": "traced to the instruction: `mov eax, 0x4817CC` at 0x410375, copied at 0x41037E, and passed to the log call at 0x4103A5",
+        "closes": "the open question left in the previous revision"
       }
+    },
+    "handler_semantics": {
+      "status": "PROVEN_STATIC for the entries below; the other ~25 handlers remain entry-only",
+      "method": "each handler decoded to its ret, classifying calls by target (the stream readers 0x412E48/6C/90/C4/F8/F40 versus ordinary calls)",
+      "decoded": [
+        {
+          "types": [
+            9,
+            14
+          ],
+          "handler": "0x41036A",
+          "is_diagnostic": true,
+          "decoded": [
+            "0x41036A  mov [esp + 0x408], 0x47F2E8",
+            "0x410375  mov eax, 0x4817CC              ; the LITERAL",
+            "0x41037E  mov edi, 0x4817CC",
+            "0x41038A-0x410396  byte-copy loop into [esp + 0x40C]",
+            "0x41039F  push 0x4450B8                   ; the shared log sink",
+            "0x4103A5  call 0x43741C                    ; log(sink, message)",
+            "0x4103AA  jmp 0x41010C                     ; back to the loop head"
+          ],
+          "literal": "0x4817CC = 'Client : ParseServerMessage : Illegible server message'",
+          "finding": "types 9 and 14 are NOT handlers at all - they are the ILLEGIBLE-MESSAGE diagnostic. Type 9 is also the destination of the `ja 0x41036A` out-of-range branch at 0x410179, so every type byte above 32 and types 9 and 14 all report the same condition: a message this client cannot interpret.",
+          "resolves": "the open question of which literal the out-of-range path uses - it is 0x4817CC, confirmed by instruction trace, not inference"
+        },
+        {
+          "types": [
+            13
+          ],
+          "handler": "0x410294",
+          "decoded": [
+            "0x410294  mov ecx, esi",
+            "0x410296  call 0x412F40                    ; the SEQUENCE reader",
+            "0x41029B  mov ecx, dword ptr [0x454800]    ; a global object",
+            "0x4102A1  push 0",
+            "0x4102A3  push eax                          ; the value just read",
+            "0x4102A4  mov edx, [ecx] / call [edx + 0x10] ; vtable slot +0x10 on the global",
+            "0x4102A9  jmp 0x41010C"
+          ],
+          "reading": "reads a value with the sequence reader and passes it, with a 0 argument, to vtable slot +0x10 of the object at global 0x454800",
+          "interpretation": "UNKNOWN - a setter-like vtable call, but the callee was not identified"
+        },
+        {
+          "types": [
+            4
+          ],
+          "handler": "0x4102F6",
+          "decoded": [
+            "0x4102F6  mov ecx, esi",
+            "0x4102F8  call 0x412F40                    ; SEQUENCE reader",
+            "0x4102FD  mov edx, [0x46D874] / test edx, edx / je 0x41010C",
+            "0x41030B  push eax / call edx              ; calls the GLOBAL AS A FUNCTION"
+          ],
+          "reading": "reads a value and calls through the function pointer stored at global 0x46D874 - a callback/hook table, skipped when null"
+        },
+        {
+          "types": [
+            28
+          ],
+          "handler": "0x4101DD",
+          "decoded": [
+            "0x4101DD  mov ebp, dword ptr [0x46D858]",
+            "0x4101E3  mov ecx, esi",
+            "call 0x412F40                              ; SEQUENCE reader",
+            "then reads a value and a vtable call"
+          ],
+          "reading": "same shape as type 13 but targeting the object at 0x46D858 rather than 0x454800",
+          "not_decoded": "the instructions after the sequence read were not fully traced in this pass"
+        },
+        {
+          "types": [
+            27
+          ],
+          "handler": "0x4101F8",
+          "decoded": [
+            "0x4101F8 mov ecx, ebx",
+            "0x4101FA call 0x411CC0",
+            "0x4101FF jmp 0x41010C"
+          ],
+          "reading": "the common single-delegation shape: `mov ecx, ebx / call <handler> / jmp loop`, where the handler receives the peer object (`ebx`) rather than the stream (`esi`)"
+        }
+      ],
+      "shape_summary": "handlers fall into two clear shapes. (A) `mov ecx, ebx / call <fn> / jmp 0x41010C` - the majority, delegating to a leaf that receives the PEER OBJECT. (B) `mov ecx, esi / call 0x412F40` - reading directly from the STREAM, then dispatching the value to a global object. Types 9 and 14 are neither: they are the illegible-message diagnostic.",
+      "not_proven": [
+        "the meaning of any individual message type",
+        "the leaf handlers at 0x40E6C0-0x411CC0 - none was decoded",
+        "the vtable slot +0x10 on the object at 0x454800 and the callback table at 0x46D874"
+      ]
     }
   }
 }
