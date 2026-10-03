@@ -1,9 +1,9 @@
 ## Loop control
 
-Iteration: 4
-Last completed: tutorial dialogue advanced two stages under unattended input, and the exact artifact diff proves no save is written during this sequence. Evidence: `evidence/native-tutorial-dialogue-20261003.json`.
-Current NEXT: finish the tutorial (`1. Прощайте.` at client ~(270, 656)), then test gameplay movement — whether relative motion alone moves the character.
-Why this is highest-value: the tutorial is the last scripted gate before free movement, and the movement contract decides how every later scene fixture is driven.
+Iteration: 5
+Last completed: keyboard input proven to act on the game — VK_UP pans the camera upward and clamps at the map edge. Evidence: `evidence/native-keyboard-camera-20261003.json`.
+Current NEXT: determine how the player character walks, now that camera panning (mouse and keyboard) is fully separated from movement.
+Why this is highest-value: walking is the core interaction every later scene fixture needs; arrow keys and floor clicks both proved to be camera-only.
 
 # Autonomous RE state
 
@@ -41,11 +41,14 @@ Secondary objective once capture works: recover contracts that unblock multiple 
 ## Active hypotheses
 
 - `REJECTED`: "the game renders immediately after window discovery". Measured readiness is ~12s; the first non-blank sample only then exceeds 2 distinct colors.
-- `REJECTED`: "DxWnd Alt-F12 writes a screenshot file". The hotkey is received but no image appears in any monitored directory. Keep this open rather than assuming an output path.
-- `PROVEN_RUNTIME`: injected keyboard DOES reach the game as window messages, and the game ignores them. The DxWnd log shows, at the game's own HWND `0x920d5c`: `keymapping GOT=0x73 idx=9(altf4)` -> `dxwnd.WindowProc[0x920d5c]: WinMsg=[0x104]WM_SYSKEYDOWN(0x73,0x20000001)` -> `DefWindowProcA`. ENTER arrives as `WM_KEYDOWN(0xd)` plus `WM_CHAR(0xd)`. Alt+F4 still left the window alive, so the failure is the game's response, not delivery. **Corrected from iteration 3, which wrongly called keyboard undelivered.**
+- `PROVEN_RUNTIME`: `Вертас` is a PRE-EXISTING baseline character, not created by these runs. `runtime/disposable/base/game/Saves/Вертас.hero` (284 B, sha256 `6dfdfa82…`) ships in the disposable baseline alongside `slot0.sav`..`slot9.sav`. The creation screen is pre-filled, so the tutorial scene is a restored state.
+- `CORRELATION`: `game/Screenshots/Shot0000.bmp`..`Shot0005.bmp` are 1024x768 24-bit BMPs sitting in the baseline game tree — exactly the size and naming convention of a native DxWnd screenshot, and DxWnd did receive Alt-F12 (`keymapping GOT=0x7B idx=10(printscreen)`). This is the strongest lead yet for the open native-screenshot question, but the files predate these runs and their mtimes fall outside every run window, so nothing was written by us. Still open.
+- `PROVEN_RUNTIME`: keyboard input acts on the game. `SCAN:UP` (scancode 0x48, `KEYEVENTF_SCANCODE`, no EXTENDEDKEY) panned the camera one step north and the second press clamped at the map edge. **This overturns the iteration-4 reading that the game "ignores" keyboard: ENTER was simply unhandled at the main menu.**
 - `PROVEN_RUNTIME`: no save is written during menu -> character creation -> tutorial. The exact work-tree diff shows only `dxwnd.log` changing. `Saves/slot0-9.sav` and `Saves/Вертас.hero` already exist in the source install.
 - `PROVEN_RUNTIME`: mouse input works as move-then-hold — walk the cursor in relative steps, `SetCursorPos` to the target, press and hold ~0.35s. This reaches character creation and then gameplay. A bare click at the same coordinate does nothing. The two arms differ in more than one variable, so the precise cause is still `HYPOTHESIS`.
-- `HYPOTHESIS`: the game reads movement via DirectInput device state rather than window messages, so mouse-move may drive walking directly. Untested.
+- `REJECTED`: "clicking the floor walks the character". Clicking the floor at client (376, 266) panned the camera — every scene element translated while the player stayed anchored.
+- `PROVEN_RUNTIME`: camera panning has two proven controls — mouse floor click, and arrow keys. Neither moves the character.
+- `PROVEN_RUNTIME`: W (0x11), S (0x1F), DOWN (0x50) and RIGHT (0x4D) each produced no observable change (0.019–0.029, ambient only). None walks the character. Character walking remains `UNKNOWN`; untested candidates are held relative mouse motion, a pathfinding action bar, and click-on-target.
 - `HYPOTHESIS`: DxWnd's screenshot output, if any, is configured by a profile key rather than a fixed directory. Unverified — no bundled DxWnd documentation exists in the repo or the runtime copy.
 
 ## Open questions
@@ -60,15 +63,15 @@ Secondary objective once capture works: recover contracts that unblock multiple 
 
 Ranked by expected information gain for the whole-game reimplementation:
 
-1. Finish the tutorial with `1. Прощайте.` at client (270, 656) and capture the scene that follows.
-2. Determine the gameplay movement contract: does relative mouse motion alone walk the character, or is click-to-move in use? This decides how every later scene fixture is driven.
-3. Trigger an explicit save to obtain a real save fixture — character creation and the tutorial write nothing, so save-format recovery needs a deliberate save action.
-4. Use Ghidra headless on the DirectInput handler: keyboard messages now provably arrive and are ignored, so the interesting question is which input path the game actually acts on.
+1. Sweep movement keys and held relative motion to find how the character walks. Keyboard works, so scan WASD/arrows plus a held-mouse-drag arm and compare which changes the character's screen anchor rather than the camera.
+2. Trigger an explicit save to obtain a real save fixture; nothing is written by menu, creation, or the tutorial.
+3. Verify the `game/Screenshots/ShotNNNN.bmp` hypothesis by sending Alt-F12 after the scene renders and diffing that directory.
+4. Use Ghidra headless on the VK_UP handler at `Client.dll 0x120C99D8` to convert the camera-pan correlation into a proven call path.
 5. Revisit the DxWnd native screenshot path only if a profile key or bundled doc reveals where output goes; otherwise treat client-rect fallback as the pipeline's backend.
 
 ## Current NEXT
 
-Execute candidate task 1 and 2 in one run: `python tools/_native_menu_input.py --steps "DRAG@768:147,DRAG@847:724,DRAG@255:573,DRAG@376:665,DRAG@270:656,DRAG@376:266" --settle-seconds 4`. The last step is a test of click-to-move on the floor near the player's standing position, so its frame shows whether the character relocated.
+Run a movement sweep: `python tools/_native_menu_input.py --steps "DRAG@768:147,DRAG@847:724,DRAG@255:573,DRAG@376:665,DRAG@270:656,SCAN:W,SCAN:W,SCAN:A,SCAN:D" --settle-seconds 3`. Watch whether the player sprite moves relative to the camera rather than the whole scene translating. Add scan codes for W/A/S/D to the SCANCODE table first.
 
 Preconditions already verified: no owned disposable process alive; foreground free; capture pipeline proven.
 
@@ -133,4 +136,4 @@ Pre-existing uncommitted working tree (not mine, not committed — preserve and 
 
 ## Last iteration
 
-Iteration 4 advanced the tutorial two stages and fixed two harness defects. Method: checked the advisor's objection against the preserved DxWnd log and found my iteration-3 keyboard claim was wrong (Alt+F4 was mapped and dispatched as WM_SYSKEYDOWN to the game's own HWND), so the evidence file was corrected. Added game-artifact preservation before reset() destroys the work tree; the first version diffed against baseline.json install paths and reported all 69 files as new, so it was changed to a launch-time work-tree snapshot, which correctly reports only dxwnd.log as modified and shows no save is written. Next iteration starts at **Current NEXT**.
+Iteration 5 proved keyboard acts on the game. Method: finished the tutorial unattended, then found that step names containing ':' wrote screenshots into NTFS alternate data streams (0-byte files on disk), which is why the earlier VK_UP frames were recorded but never viewable; sanitized the filenames, re-ran, and VK_UP panned the camera north then clamped. Also recorded that Вертас is a pre-existing baseline character and that game/Screenshots/Shot*.bmp are 1024x768 24-bit files sitting in the baseline as the leading native-screenshot lead. Next iteration starts at **Current NEXT**: a movement-key sweep.

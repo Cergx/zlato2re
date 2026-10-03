@@ -20,8 +20,13 @@
       "speaker": "Верховий Хрен Когар",
       "line": "Доброе утро, Вертас. Слушай меня внимательно.",
       "continuation": "То, что я тебе сейчас сообщу, полностью изменит твою жизнь.",
-      "options": ["1. Я слушаю."],
-      "option_client_point": [255, 573]
+      "options": [
+        "1. Я слушаю."
+      ],
+      "option_client_point": [
+        255,
+        573
+      ]
     },
     {
       "stage": 1,
@@ -31,15 +36,23 @@
         "1. Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали.",
         "2. Да, конечно. Продолжайте, учитель."
       ],
-      "option_client_point": [376, 665],
+      "option_client_point": [
+        376,
+        665
+      ],
       "semantic_significance": "the dialogue is a branch, so response choice is a real behavioural input"
     },
     {
       "stage": 2,
       "reached_by": "DRAG@376:665 (chose to continue)",
       "line": "Хм... Какой ты нетерпеливый. Короче говоря, тебе надо будет найти проход в Магринию, а в Магрии - народцев Чурба-Хала.",
-      "options": ["1. Прощайте."],
-      "option_client_point": [270, 656],
+      "options": [
+        "1. Прощайте."
+      ],
+      "option_client_point": [
+        270,
+        656
+      ],
       "quest_text": "Найти проход в Магринию; the named entities are Магриния, Магрия, Чурба-Хала, Сигтера, Гертранера, Молична"
     }
   ],
@@ -48,12 +61,20 @@
     "finding": "The tutorial keeps the player in the same isometric library scene throughout; only the dialogue box changes.",
     "background_hud": "unchanged across stages: minimap, health/mana bars, clock 21:21, action bar"
   },
+  "character_provenance": {
+    "status": "PROVEN_RUNTIME",
+    "finding": "Вертас is NOT created by these runs. runtime/disposable/base/game/Saves/Вертас.hero (284 bytes, sha256 6dfdfa82e66539dac28fa3c5870a046bb628b7632b379abb8e6fb88f90ec9a38) already exists in the disposable baseline, alongside slot0.sav..slot9.sav.",
+    "implication": "The creation screen is pre-filled with an existing character, so the tutorial scene is a restored character state rather than a fresh creation."
+  },
   "save_writes": {
     "status": "PROVEN_RUNTIME",
     "finding": "No save file is written during menu -> character creation -> tutorial. The only file the run modifies under the game tree is dxwnd.log.",
-    "artifact_diff": {"changed_files": 1, "only_change": "game/dxwnd.log"},
+    "artifact_diff": {
+      "changed_files": 1,
+      "only_change": "game/dxwnd.log"
+    },
     "pre_existing_saves": "Saves/slot0.sav..slot9.sav and Saves/Вертас.hero already exist in the source install; they are NOT produced by this run. An earlier artifact pass wrongly reported them as new because it diffed against baseline.json source-install paths instead of the work tree.",
-    "implication": "A save is written only on an explicit save action, so save-format recovery needs a fixture that deliberately triggers saving."
+    "save_trigger": "UNKNOWN. This run shows only that nothing was written during a ~2 minute menu->creation->tutorial sequence. Candidates: an explicit save control, a periodic timer, a clean exit, or a scene change. The harness terminates the process, which would suppress an exit-time save."
   },
   "integrity": {
     "hkcu_restored": true,

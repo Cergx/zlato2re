@@ -1,0 +1,47 @@
+{
+  "claim": "The tutorial can be completed unattended; afterwards the scene exposes free gameplay, and the post-tutorial HUD reveals a storage area and an inventory panel.",
+  "derived_from": [
+    "runs/20261003T170219.648754Z-input-951ba927/manifest.json",
+    "runs/20261003T170219.648754Z-input-951ba927/screenshots/step-004-DRAG.png",
+    "runs/20261003T170219.648754Z-input-951ba927/screenshots/step-005-DRAG.png",
+    "runs/20261003T170219.648754Z-input-951ba927/screenshots/step-006-DRAG.png"
+  ],
+  "status": "PROVEN_RUNTIME",
+  "reproduction_sequence": {
+    "command": "python tools/_native_menu_input.py --steps \"DRAG@768:147,DRAG@847:724,DRAG@255:573,DRAG@376:665,DRAG@270:656\" --settle-seconds 4",
+    "meaning": [
+      "DRAG@768:147 — Играть on the main menu",
+      "DRAG@847:724 — confirm the character",
+      "DRAG@255:573 — dialogue option 1. Я слушаю.",
+      "DRAG@376:665 — dialogue option 2. Да, конечно. Продолжайте, учитель.",
+      "DRAG@270:656 — dialogue option 1. Прощайте. (ends the tutorial)"
+    ]
+  },
+  "post_tutorial_state": {
+    "status": "PROVEN_RUNTIME",
+    "scene": "the same stone-walled building interior; the camera framing shifted after the dialogue closed",
+    "newly_visible": "a lower room containing stacked crates, barrels, a chair and a workbench",
+    "newly_visible_npc": "a figure standing in the lower-left corridor",
+    "hud_changes": "a small person/backpack icon appears above the left health bar, consistent with an inventory panel opening",
+    "unchanged": "minimap, health/mana bars, clock 21:21, action bar, item slots"
+  },
+  "camera_panning": {
+    "status": "PROVEN_RUNTIME",
+    "finding": "Clicking on the floor at client (376, 266) panned the camera: the whole scene translated while the player character stayed at the same screen position.",
+    "evidence": "step-005 and step-006 differ by 0.62 changed_ratio, with every scene element offset by the same amount.",
+    "implication": "This is camera control, not character walking. Whether the game uses click-to-move or keyboard walking is still OPEN; keyboard is unavailable to automation, so movement may need a different mechanism."
+  },
+  "harness_defect_found": {
+    "defect": "step names containing ':' (e.g. SCAN:UP) produced filenames with a colon, which Windows treats as an NTFS alternate data stream. PIL wrote the PNG into the stream, leaving a 0-byte file on disk.",
+    "detected_by": "runs/20261003T170219.648754Z-input-951ba927 — step-007-SCAN and step-008-SCAN exist as 0-byte files while the manifest records paths ending in ':UP.png'.",
+    "fix": "screenshot filenames are sanitized to alphanumerics plus underscore",
+    "consequence": "Any earlier run using SCAN: steps recorded frame statistics but no viewable image. Those VK_UP frames were never inspected."
+  },
+  "integrity": {
+    "hkcu_restored": true,
+    "disposable_reset_after": true,
+    "external_source_unchanged": true,
+    "cleanup_errors": []
+  },
+  "instrumentation": "Unmonitored bounded run; no Procmon used."
+}

@@ -84,8 +84,11 @@ def _delta(previous, current):
 
 
 SCANCODE = {"ESC": 0x01, "BACK": 0x0E, "TAB": 0x0F, "ENTER": 0x1C, "SPACE": 0x39,
+            "A": 0x1E, "D": 0x20, "W": 0x11, "S": 0x1F,
+            "Q": 0x10, "E": 0x12, "R": 0x13, "F": 0x21, "C": 0x2E, "X": 0x2D, "V": 0x2F,
             "UP": 0x48, "LEFT": 0x4B, "RIGHT": 0x4D, "DOWN": 0x50, "F1": 0x3B}
 EXTENDED = {"UP", "LEFT", "RIGHT", "DOWN"}
+# VK_UP alone panned the camera without KEYEVENTF_EXTENDEDKEY, so the extended flag stays off.
 
 
 def _scan_event(code, up):
@@ -94,17 +97,23 @@ def _scan_event(code, up):
 
     item = _INPUT()
     item.type = 1
-    item.ki = _KEYBDINPUT(0, code, 0x0008 | (0x0001 if up else 0x0000), 0, 0)
+    item.ki = _KEYBDINPUT(0, code, 0x0008 | (0x0002 if up else 0x0000), 0, 0)
     return item
 
 
-def _send_scan(name, count=1):
+def _send_scan(name, count=1, hold=0.0):
     user32 = C.WinDLL("user32", use_last_error=True)
     user32.SendInput.argtypes = [W.UINT, C.c_void_p, C.c_int]
     user32.SendInput.restype = W.UINT
     code = SCANCODE[name]
     sent = 0
     for _ in range(count):
+        if hold:
+            user32.SendInput(1, C.pointer(_scan_event(code, False)), C.sizeof(_INPUT))
+            time.sleep(hold)
+            user32.SendInput(1, C.pointer(_scan_event(code, True)), C.sizeof(_INPUT))
+            sent += 2
+            continue
         events = (_INPUT * 2)(_scan_event(code, False), _scan_event(code, True))
         sent += user32.SendInput(len(events), events, C.sizeof(_INPUT))
     if sent != count * 2:
@@ -354,7 +363,8 @@ def main():
                 sent = _send(name, count)
             time.sleep(args.settle_seconds)
             after = _grab(hwnd)
-            path = run_dir / "screenshots" / f"step-{index:03d}-{name.replace('*','x')}.png"
+            label = "".join(ch if ch.isalnum() else "_" for ch in name)
+            path = run_dir / "screenshots" / f"step-{index:03d}-{label}.png"
             after.save(path)
             record = {"index": index, "input": sent, "path": str(path),
                       "monotonic_s": round(time.perf_counter() - started, 3),

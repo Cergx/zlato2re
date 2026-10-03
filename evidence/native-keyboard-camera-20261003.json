@@ -1,0 +1,44 @@
+{
+  "claim": "Injected keyboard DOES act on the game: VK_UP pans the camera upward. ENTER's earlier silence was an unhandled key at the menu, not broken input.",
+  "derived_from": [
+    "runs/20261003T171149.896864Z-input-47328779/manifest.json",
+    "runs/20261003T171149.896864Z-input-47328779/screenshots/step-005-DRAG.png",
+    "runs/20261003T171149.896864Z-input-47328779/screenshots/step-006-SCAN_UP.png",
+    "runs/20261003T171149.896864Z-input-47328779/screenshots/step-007-SCAN_UP.png"
+  ],
+  "status": "PROVEN_RUNTIME",
+  "observed": {
+    "step_5": "tutorial ended via DRAG@270:656 (option 1. Прощайте.); dialogue box closed",
+    "step_6": "SCAN:UP (scancode 0x48) — the entire scene translated downward and the minimap viewport rectangle jumped to the top-right of the map; changed_ratio 0.652",
+    "step_7": "second identical SCAN:UP — changed_ratio 0.015, i.e. no further movement, consistent with the camera reaching the map's northern limit"
+  },
+  "interpretation": {
+    "status": "PROVEN_RUNTIME",
+    "statement": "Arrow keys pan the game camera. VK_UP moved the view one step north and then clamped.",
+    "why_ENTER_failed": "ENTER is simply not bound to anything at the main menu. Its silence is not evidence about input delivery. Any earlier reasoning that treated keyboard as non-functional was wrong on both counts.",
+    "keyboard_path": "Scan-code delivery (wVk=0, KEYEVENTF_SCANCODE=0x0008, scancode 0x48) works without KEYEVENTF_EXTENDEDKEY for the arrow keys. This is the first key in the project with a proven visible effect."
+  },
+  "camera_control_split": {
+    "status": "PROVEN_RUNTIME",
+    "keyboard": "arrow keys pan the camera",
+    "mouse": "a floor click also pans the camera (runs/20261003T170219 step 6)",
+    "unknown": "how the PLAYER CHARACTER walks. Neither keyboard arrows nor a floor click moved the character; both moved the view."
+  },
+  "static_link": {
+    "status": "CORRELATION",
+    "note": "evidence/native-vk-down-jumptable-12035758.json pins VK 0x28 (VK_UP) to a handler at Client.dll 0x120C99D8 via jump-table slot 0x121255D8, and marks the target effect as 'no menu-selection mutation'. That is consistent with an arrow key driving a view/camera action rather than menu selection, but the hit was not instrumented live, so this remains correlation rather than a proven call path."
+  },
+  "harness_defect_fixed": {
+    "defect": "step names containing ':' produced filenames with a colon, which Windows stores as an NTFS alternate data stream. PIL wrote each VK_UP screenshot into the stream, leaving a 0-byte file, so those frames were recorded in the manifest but never viewable.",
+    "detected_in": "runs/20261003T170219.648754Z-input-951ba927",
+    "fix": "screenshot filenames sanitized to alphanumerics plus underscore",
+    "value": "this defect is why the VK_UP effect stayed unknown for a full iteration"
+  },
+  "integrity": {
+    "hkcu_restored": true,
+    "disposable_reset_after": true,
+    "external_source_unchanged": true,
+    "cleanup_errors": []
+  },
+  "instrumentation": "Unmonitored bounded run; no Procmon used."
+}

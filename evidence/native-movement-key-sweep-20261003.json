@@ -1,0 +1,36 @@
+{
+  "claim": "A movement-key sweep did not move the character. Only VK_UP has shown any game response, and it panned the camera.",
+  "derived_from": [
+    "runs/20261003T171653.623502Z-input-8b62dfaa/manifest.json",
+    "runs/20261003T171653.623502Z-input-8b62dfaa/screenshots/step-005-DRAG.png",
+    "runs/20261003T171653.623502Z-input-8b62dfaa/screenshots/step-006-SCAN_W.png",
+    "runs/20261003T171653.623502Z-input-8b62dfaa/screenshots/step-009-SCAN_S.png",
+    "runs/20261003T171149.896864Z-input-47328779/manifest.json"
+  ],
+  "status": "PROVEN_RUNTIME",
+  "method": "Completed the tutorial unattended, then sent single scan-code key presses with a 3s settle and compared each frame to the previous one.",
+  "results": [
+    {"step": 6, "key": "W", "scancode": "0x11", "changed_ratio": 0.0189, "verdict": "no visible effect"},
+    {"step": 7, "key": "DOWN", "scancode": "0x50", "changed_ratio": 0.0273, "verdict": "no visible effect"},
+    {"step": 8, "key": "RIGHT", "scancode": "0x4D", "changed_ratio": 0.0290, "verdict": "no visible effect"},
+    {"step": 9, "key": "S", "scancode": "0x1F", "changed_ratio": 0.0192, "verdict": "no visible effect"}
+  ],
+  "baseline_for_comparison": {
+    "VK_UP": {"changed_ratio": 0.652, "run": "runs/20261003T171149.896864Z-input-47328779",
+              "interpretation": "the whole scene translated and the minimap viewport rectangle moved — camera pan, not movement"},
+    "ambient_noise": "0.019-0.029 is the animated background settling between samples with no state change"
+  },
+  "conclusions": {
+    "status": "PROVEN_RUNTIME",
+    "proven": "W, S, DOWN and RIGHT each produce no observable change. None of them walked the character.",
+    "unknown": "How the character walks. Held relative mouse motion, a pathfinding action bar, and click-on-target remain untested.",
+    "caveat": "DOWN produced no shift although UP panned the camera in a different run. Either only some arrows are bound, or DOWN was clamped because the tutorial camera state differs between runs. Not resolved by this sweep."
+  },
+  "integrity": {
+    "hkcu_restored": true,
+    "disposable_reset_after": true,
+    "external_source_unchanged": true,
+    "cleanup_errors": []
+  },
+  "instrumentation": "Unmonitored bounded run; no Procmon used."
+}
