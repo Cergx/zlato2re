@@ -441,6 +441,28 @@
                 "whether d44/d45/d46 are true fixed-point or a packed integer/fraction pair",
                 "why the block is populated for only 3 of 10 characters"
               ]
+            },
+            "PACKED_NOT_FIXED_POINT_CONFIRMED": {
+              "status": "PROVEN_STATIC - the (X<<16)|Y packing is confirmed; it is NOT a fixed-point float",
+              "packing": "every value decomposes as (high << 16) | low, with high in {1,2,3,10,11} and low in {0,2,8}",
+              "per_slot": {
+                "slot2": "(3, 1, 11) with lows (8, 2, 8)",
+                "slot3": "(2, 0, 10) with lows (0, 0, 0)",
+                "slot6": "(2, 0, 10) with lows (0, 0, 0)"
+              },
+              "correction": "the earlier '16.16 fixed-point' reading is WITHDRAWN - the low halves are small discrete values (0, 2, 8), not fractional noise",
+              "co_variance": "slots 3 and 6 share the identical triple (2,0,10); slot 2 is (3,1,11), i.e. every component one higher. The three fields advance TOGETHER - the signature of one logical quantity split across three dwords rather than three independent values.",
+              "region_index_hypothesis_TESTED": {
+                "reference": "runtime/disposable/pak/extracted/globalmap/region_names.scr defines **21 regions** as `region_name: <x> <y> <id> // <Cyrillic name>`, ids 253-273, x 54-1282, y 104-1018.",
+                "result": "d46>>16 gives 10 and 11, which are valid **0-based positions** in that 21-entry list (position 10 = x1253 y214 id263; position 11 = x1168 y507 id264). A region-index reading for d46 is therefore PLAUSIBLE.",
+                "why_NOT_confirmed": "d44>>16 (2, 3) and d45>>16 (0, 1) do NOT match those regions' x (1253/1168) or y (214/507), so the triple is not (x, y, index). Without level data saying which region each character occupies, the mapping cannot be settled from this corpus.",
+                "status": "PLAUSIBLE for d46, NOT PROVEN; d44/d45 remain unidentified small counters"
+              },
+              "not_proven": [
+                "what d43 counts",
+                "the meaning of d44 and d45",
+                "whether d46 indexes the region table"
+              ]
             }
           },
           "D_d60-69_PACKED_LARGE_BLOCK": {
@@ -505,8 +527,8 @@
     "evidence/native-tutorial-dialogue-20261003.json": "its 'pre_existing_saves' note, which described slot0-9 and Вертас.hero without their formats"
   },
   "open": [
-    "region C: what d43 counts, and whether d44-d46 are fixed-point or packed pairs",
-    "region B singleton identities - unassignable from a 10-slot corpus",
+    "region C: d43's count, d44/d45's meaning, and whether d46 indexes the 21-entry region table",
+    "region D (d60-69) bit meanings - the last hero-region group",
     "the .cs parser - three routes closed; the fourth needs a runtime capture this mode forbids"
   ],
   "candidate_breakpoints": [
