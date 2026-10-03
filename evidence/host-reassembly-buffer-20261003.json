@@ -83,18 +83,18 @@
     "connection_made_this_pass": "an earlier pass recorded `mov [edx + 0x2008], ebp` in the receive path without identifying the field; the helper pair at 0x4127EC/0x412820 gives that field its meaning"
   },
   "what_a_reimplementation_gets": [
-    "a bidirectional little-endian message buffer: one data area, write cursor +0x2008, read cursor +0x200C",
-    "writers: reserve(n) + emit_u16 (64 sites) / emit_u32 (37) / emit_string (26); a direct width-1 reserve call also exists",
+    "a bidirectional little-endian message buffer: 8 KB data area with a header at +0x2001 (overflow flag), +0x2004 (capacity), +0x2008 (write cursor), +0x200C (read cursor)",
+    "a full initialiser at 0x413462 that zeroes both cursors and the flag and sets capacity to 0x2000",
+    "a rewinder at 0x413A04 that zeroes the read cursor and reads a u32 - readers re-seek on demand rather than being reset by the receive path",
+    "writers: reserve(n) + emit_u16 (64 sites) / emit_u32 (37) / emit_string (26)",
     "readers: 0x412E6C (109, width 1), 0x412E90 (54, width 2), 0x412EF8 (38, width 4), plus 12/8/5 site families",
-    "overflow: +0x2001 flag, and reserve rewinds the write cursor to 0 while still advancing it",
-    "the receive path's inlined set_contents: copy to base, then write cursor := byte count"
+    "the receive path's inlined set_contents: copy the packet to the base, then write cursor := byte count"
   ],
   "open": [
-    "the exact semantics and byte order of each read helper - widths so far are inferred from the lea displacement",
-    "where the read cursor is reset between packets; the receive path does not touch it",
-    "the meaning of the 0x2008 value written at 0x41341A and 0x414681",
-    "0x4133E0's role in the declare-then-emit pattern",
-    "the packet body after the 4-byte header, still undecoded"
+    "the byte order each read helper uses to reassemble its value - bodies still not decoded",
+    "0x413428's role, called with the capacity from the initialiser",
+    "the packet body after the 4-byte header, still undecoded",
+    "the meaning of the 0x2008 writes at 0x41341A and 0x414681"
   ],
   "not_done": "Layout, cursor families and call-site counts. Individual helper bodies and the message protocol were not decoded.",
   "CORRECTION_overflow_policy": {
@@ -268,6 +268,76 @@
       ],
       "correction": "an earlier note in this file treated 0x412894 as a possible read-side twin. It is not - it is a WRITER. The correction is from a read-side search that ranked candidates by call count before decoding them.",
       "lesson": "call-site counts rank candidates; they do not assign roles. The ranking was right to surface 0x412894, and wrong to treat its count as evidence of a read role."
+    },
+    "read_cursor_reset": {
+      "status": "PROVEN_STATIC",
+      "CORRECTION_of_prior_scan": "An earlier revision reported exactly 5 writes to +0x200C, all inside the read helpers, and concluded the cursor was never reset. That scan UNDER-MATCHED: it matched only `89 ModRM disp32` with specific ModRM values and missed `C7 81 disp32 imm32`, which is the zeroing form. This pass scans the raw displacement bytes across the whole file and classifies each hit by base register.",
+      "exhaustive_classification": {
+        "method": "locate every occurrence of the displacement bytes 0C 20 00 00, then identify the preceding opcode and ModRM base register",
+        "total_occurrences": 15,
+        "object_relative": {
+          "count": 11,
+          "sites": [
+            "0x412E4A",
+            "0x412E5F",
+            "0x412E6E",
+            "0x412E83",
+            "0x412E93",
+            "0x412EB5",
+            "0x412EC7",
+            "0x412EE9",
+            "0x412EFC",
+            "0x412F2F",
+            "0x413A13"
+          ],
+          "note": "10 are inside the read helper family (reads and cursor advances); the 11th is the reset below"
+        },
+        "stack_relative_locals": {
+          "count": 4,
+          "sites": [
+            "0x40FBC3",
+            "0x40FE0D",
+            "0x413477",
+            "0x415D5D"
+          ],
+          "note": "ModRM base = esp, so these touch a STACK-LOCAL copy of the same layout, not an object on the heap. 0x41346A builds one explicitly."
+        }
+      },
+      "the_reset_helper": {
+        "address": "0x413A04",
+        "decoded": [
+          "0x413A04  push edi / esi / ebp / ebx",
+          "0x413A08  sub esp, 0xC",
+          "0x413A0B  mov ebp, ecx",
+          "0x413A0D  mov ecx, dword ptr [esp + 0x20]   ; the buffer object, passed as a stack argument",
+          "0x413A11  mov dword ptr [ecx + 0x200C], 0     ; RESET the read cursor",
+          "0x413A1B  call 0x412EF8                       ; then read a 4-byte value",
+          "0x413A20  mov esi, eax",
+          "0x413A22  mov ecx, dword ptr [esp + 0x20]"
+        ],
+        "role": "rewind-and-read: zero the read cursor, then immediately consume the first 4 bytes",
+        "significance": "this is how the reader re-seeks. Rather than resetting per message in the receive path, each consumer rewinds on demand - which explains why the receive path does not touch +0x200C",
+        "not_proven": "how many call sites this has; it was located by scanning for the zeroing form, not by call count"
+      },
+      "stack_local_construction": {
+        "address": "0x413462",
+        "decoded": [
+          "0x413462  mov byte ptr [esp + 0x2000], 1",
+          "0x41346A  lea ecx, [esp]",
+          "0x41346D  xor eax, eax",
+          "0x41346F  mov edx, 0x2000",
+          "0x413474  mov dword ptr [esp + 0x200C], eax   ; read cursor = 0",
+          "0x41347B  mov dword ptr [esp + 0x2008], eax   ; write cursor = 0",
+          "0x413482  mov dword ptr [esp + 0x2004], edx   ; capacity = 0x2000 = 8192",
+          "0x413489  mov byte ptr [esp + 0x2001], al     ; overflow flag = 0",
+          "0x413490  push edx",
+          "0x413491  call 0x413428"
+        ],
+        "finding": "a full initialiser: both cursors zeroed, capacity set to 0x2000, overflow flag cleared",
+        "significance": "it also fixes the field semantics independently - +0x2004 IS the capacity (8192 here) and +0x2001 IS a boolean flag, both written in the same init sequence. The 8 KB data area matches the field offsets, and it explains the advisory's earlier observation that the fields sit at 0x2001/0x2004/0x2008: the layout is a fixed 8 KB buffer with a small header.",
+        "corrects": "an earlier note speculated that the field area was 8 KB based on the offsets; it is now measured from an explicit capacity store"
+      },
+      "resolved": "the question of where the read cursor is reset between messages is ANSWERED: consumers rewind on demand via 0x413A04, and a full initialiser at 0x413462 establishes a clean state. The absence of a reset in the receive path is by design, not a missing mechanism."
     }
   }
 }
