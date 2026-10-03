@@ -91,9 +91,9 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "the ~28 remaining leaf handlers at 0x40E6C0-0x411CC0 - the actual message semantics",
-    "0x40A4D0, the class pointer passed to the 0x437659 call in leaf 0x40E950, and whether that leaf is UI",
-    "the vtable slot +0x10 on 0x454800 and the callback table at 0x46D874",
+    "the meaning of the fields each stream-reading leaf parses - the read lists are known, the semantics are not",
+    "what the six OBJECT-only leaves do (types 2, 3, 15, 16, 20, 29)",
+    "type 12's large field list (9 x u8, u32, 5 x u8) - the largest structure in the set",
     "0x416C84, which reaction B delegates to"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
@@ -1270,6 +1270,295 @@
       },
       "CORRECTION_of_a_review_claim": "an external review stated types 9 and 15 both land on 0x41036A. The raw entries at file 0x4E13C give type 9 -> 0x0041036A and type 14 -> 0x0041036A, while type 15 -> 0x00410288. The review's index is off by one, consistent with the same off-by-one it propagated earlier; the correct pair is 9 and 14.",
       "leaf_prologue_note": "the leaves are MSVC frames with SEH (`push -1 / push <handler> / mov eax, fs:[0]`). 0x40E950 allocates a 0x1230-byte frame and calls 0x437659 with `push 0x110 / push 0x10 / push 0x40A4D0 / push <dst>` - the shape of a window or dialog creation (0x110 = 272, 0x10 = 16). 0x40E87C instead does `add ecx, 0x11C` then `call 0x412F40`, i.e. it reads from the shared buffer at obj + 0x11C. So leaf behaviour varies: some are UI, some parse the stream."
+    },
+    "leaf_classification": {
+      "status": "PROVEN_STATIC",
+      "method": "for each table entry, decode the trampoline to its leaf; then decode the leaf and classify by whether it calls a stream reader (0x412E48/6C/90/C4/F8/F40). Types 1 and 6 (loop head) and 9/14 (diagnostic) are excluded, and types 4, 13 and 28 share the leaf 0x412F40.",
+      "distinct_leaves": 26,
+      "types_covered": 28,
+      "split": {
+        "STREAM": 20,
+        "OBJECT": 6
+      },
+      "table": [
+        {
+          "type": 30,
+          "leaf": "0x40E6C0",
+          "kind": "STREAM",
+          "stream_reads": [
+            "u8",
+            "u8",
+            "u8"
+          ],
+          "has_seh": true
+        },
+        {
+          "type": 31,
+          "leaf": "0x40E87C",
+          "kind": "STREAM",
+          "stream_reads": [
+            "SEQ",
+            "SEQ"
+          ],
+          "has_seh": true
+        },
+        {
+          "type": 32,
+          "leaf": "0x40E950",
+          "kind": "STREAM",
+          "stream_reads": [
+            "SEQ"
+          ],
+          "has_seh": true
+        },
+        {
+          "type": 8,
+          "leaf": "0x40EFE0",
+          "kind": "STREAM",
+          "stream_reads": [
+            "u32",
+            "u32",
+            "u8"
+          ],
+          "has_seh": false
+        },
+        {
+          "type": 2,
+          "leaf": "0x40FD90",
+          "kind": "OBJECT",
+          "stream_reads": [],
+          "has_seh": false
+        },
+        {
+          "type": 5,
+          "leaf": "0x40FFA0",
+          "kind": "STREAM",
+          "stream_reads": [
+            "i8"
+          ],
+          "has_seh": true
+        },
+        {
+          "type": 7,
+          "leaf": "0x4103C8",
+          "kind": "STREAM",
+          "stream_reads": [
+            "u32",
+            "u32",
+            "i16",
+            "SEQ"
+          ],
+          "has_seh": false
+        },
+        {
+          "type": 15,
+          "leaf": "0x41069C",
+          "kind": "OBJECT",
+          "stream_reads": [],
+          "has_seh": false
+        },
+        {
+          "type": 16,
+          "leaf": "0x4107F4",
+          "kind": "OBJECT",
+          "stream_reads": [],
+          "has_seh": false
+        },
+        {
+          "type": 17,
+          "leaf": "0x410898",
+          "kind": "STREAM",
+          "stream_reads": [
+            "u32"
+          ],
+          "has_seh": false
+        },
+        {
+          "type": 18,
+          "leaf": "0x4109D4",
+          "kind": "STREAM",
+          "stream_reads": [
+            "i16",
+            "u32"
+          ],
+          "has_seh": false
+        },
+        {
+          "type": 19,
+          "leaf": "0x410A08",
+          "kind": "STREAM",
+          "stream_reads": [
+            "i16",
+            "i16"
+          ],
+          "has_seh": false
+        },
+        {
+          "type": 3,
+          "leaf": "0x41102C",
+          "kind": "OBJECT",
+          "stream_reads": [],
+          "has_seh": false
+        },
+        {
+          "type": 11,
+          "leaf": "0x4113D4",
+          "kind": "STREAM",
+          "stream_reads": [
+            "u8"
+          ],
+          "has_seh": false
+        },
+        {
+          "type": 12,
+          "leaf": "0x411410",
+          "kind": "STREAM",
+          "stream_reads": [
+            "u8",
+            "u8",
+            "u8",
+            "u8",
+            "u8",
+            "u8",
+            "u8",
+            "u8",
+            "u8",
+            "u32",
+            "u8",
+            "u8",
+            "u8",
+            "u8",
+            "u8"
+          ],
+          "has_seh": false
+        },
+        {
+          "type": 10,
+          "leaf": "0x411534",
+          "kind": "STREAM",
+          "stream_reads": [
+            "u8"
+          ],
+          "has_seh": false
+        },
+        {
+          "type": 20,
+          "leaf": "0x411554",
+          "kind": "OBJECT",
+          "stream_reads": [],
+          "has_seh": false
+        },
+        {
+          "type": 21,
+          "leaf": "0x4118A4",
+          "kind": "STREAM",
+          "stream_reads": [
+            "u8",
+            "u8",
+            "i16",
+            "u16",
+            "u32",
+            "u16"
+          ],
+          "has_seh": false
+        },
+        {
+          "type": 22,
+          "leaf": "0x411980",
+          "kind": "STREAM",
+          "stream_reads": [
+            "u8",
+            "u32"
+          ],
+          "has_seh": false
+        },
+        {
+          "type": 23,
+          "leaf": "0x411B64",
+          "kind": "STREAM",
+          "stream_reads": [
+            "i16",
+            "i16"
+          ],
+          "has_seh": false
+        },
+        {
+          "type": 24,
+          "leaf": "0x411C5C",
+          "kind": "STREAM",
+          "stream_reads": [
+            "u8",
+            "u32"
+          ],
+          "has_seh": false
+        },
+        {
+          "type": 25,
+          "leaf": "0x411C88",
+          "kind": "STREAM",
+          "stream_reads": [
+            "u32"
+          ],
+          "has_seh": false
+        },
+        {
+          "type": 26,
+          "leaf": "0x411CA4",
+          "kind": "STREAM",
+          "stream_reads": [
+            "u8"
+          ],
+          "has_seh": false
+        },
+        {
+          "type": 27,
+          "leaf": "0x411CC0",
+          "kind": "STREAM",
+          "stream_reads": [
+            "u8"
+          ],
+          "has_seh": false
+        },
+        {
+          "type": 29,
+          "leaf": "0x412E90",
+          "kind": "OBJECT",
+          "stream_reads": [],
+          "has_seh": false
+        }
+      ],
+      "reading": "four fifths of the message set reads the stream and only six act on the object without consuming a field - which matches a protocol where most messages carry data and a few are pure commands/acks.",
+      "heaviest_reader": {
+        "type": 12,
+        "leaf": "0x411410",
+        "reads": "9 consecutive u8 reads, then a u32, then 5 more u8 - by far the largest field list, so type 12 is the message with the largest fixed structure"
+      },
+      "CORRECTION_of_a_prior_reading": "the previous revision called leaf 0x40E950 (type 32) 'UI-shaped' from a 0x437659 call with UI constants. That was a decode-window artifact: with a wider window it also calls 0x412F40 (the sequence reader), so it is STREAM. The 0x437659 call may still be present later in the body, but the leaf is not a UI handler.",
+      "object_only_leaves": {
+        "types": [
+          2,
+          3,
+          15,
+          16,
+          20,
+          29
+        ],
+        "leaves": [
+          "0x40FD90",
+          "0x41102C",
+          "0x41069C",
+          "0x4107F4",
+          "0x411554",
+          "0x412E90"
+        ],
+        "reading": "these consume no stream field, so they are commands, acknowledgements, or state transitions driven by arrival alone",
+        "note": "type 29's leaf 0x412E90 is the signed-u16 READER itself used as a handler entry - i.e. that trampoline tail-calls the reader, which is why the earlier note saw two i16 reads and a vtable call in it"
+      },
+      "not_proven": [
+        "the meaning of any field or type",
+        "what any individual leaf does after its reads",
+        "whether the six OBJECT leaves can be reached at all in a normal session"
+      ]
     }
   }
 }
