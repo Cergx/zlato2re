@@ -1,0 +1,87 @@
+{
+  "claim": "The .sav payload is zlib-compressed and fully decodable. All ten baseline slots share one layout: a 104-byte header, then [u32 uncompressed_length][u32 compressed_length][zlib stream]. Decompressed, the payload is a chunked named format with seven BT_ sections, 572 level identifiers and 393 NPC spawn names.",
+  "status": "PROVEN_STATIC",
+  "derived_from": [
+    "runtime/disposable/base/game/Saves/slot0.sav .. slot9.sav (10 read-only fixtures, unmodified)",
+    "runtime/disposable/base/game/Client.dll (sha256 fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16)",
+    "evidence/save-header-timestamp-20261003.json",
+    "evidence/client-save-subsystem-20261003.json (the 0x68 constant)",
+    "evidence/save-format-baseline-20261003.json (whose compression claim is now doubly superseded)"
+  ],
+  "container_layout": {
+    "0x00": {"size": 19, "content": "ASCII magic 'Goldenland II save '", "varies": false},
+    "0x13": {"size": 1, "observed_values": [0, 92, 106, 109], "meaning": "UNKNOWN - it VARIES across slots, so it is a field, not part of the magic. This is the byte that a naive printable-ASCII scan wrongly folded into the magic string as the letter 'j'."},
+    "0x14": {"size": 4, "type": "u32", "value": 17, "constant_across_all_ten_slots": true, "meaning": "UNKNOWN - a plausible version or section-count constant"},
+    "0x18": {"size": 16, "type": "Win32 SYSTEMTIME (8 x u16)", "meaning": "save timestamp", "verified": "matches each file's mtime within 2s and the day-of-week is correct in 10/10"},
+    "0x28": {"size": 64, "type": "NUL-padded label field", "content_observed": "only slot0 and slot8 carry the label 'Quick save'; the other eight are empty at this offset", "note": "the field is not populated in every slot"},
+    "0x68": {"size": 8, "type": "[u32 uncompressed_length][u32 compressed_length]"},
+    "0x70": {"content": "zlib stream beginning 78 DA"}
+  },
+  "header_boundary_proof": {
+    "finding": "the payload begins at offset 104 (0x68), which is exactly the constant the client pushes as a record size (`pushl $0x68` at 0x12088331 in evidence/client-save-subsystem-20261003.json)",
+    "method": "in every one of the ten slots the first non-zero byte after the label field falls at offset 104, and a zlib stream begins 8 bytes later",
+    "convergence": "the in-memory record size the client allocates and the on-disk header length agree - the client's 104-byte structure IS the header"
+  },
+  "compression_verification": {
+    "status": "PROVEN_STATIC",
+    "all_ten_slots_decompress": true,
+    "table": [
+      {"slot": "slot0", "uncompressed": 839633, "compressed": 154956, "trailing_bytes": 4454},
+      {"slot": "slot1", "uncompressed": 911274, "compressed": 206219, "trailing_bytes": 289213},
+      {"slot": "slot2", "uncompressed": 869097, "compressed": 265277, "trailing_bytes": 220044},
+      {"slot": "slot3", "uncompressed": 865549, "compressed": 300691, "trailing_bytes": 210048},
+      {"slot": "slot4", "uncompressed": 848937, "compressed": 164008, "trailing_bytes": 35971},
+      {"slot": "slot5", "uncompressed": 848845, "compressed": 260229, "trailing_bytes": 36121},
+      {"slot": "slot6", "uncompressed": 866307, "compressed": 205951, "trailing_bytes": 211782},
+      {"slot": "slot7", "uncompressed": 839633, "compressed": 48587, "trailing_bytes": 4017},
+      {"slot": "slot8", "uncompressed": 839692, "compressed": 319460, "trailing_bytes": 22210},
+      {"slot": "slot9", "uncompressed": 839633, "compressed": 155476, "trailing_bytes": 4444}
+    ],
+    "decompressed_length_always_equals_u32_at_0x68": true,
+    "entropy_before_after": "7.911 bits/byte compressed, 3.142 bits/byte decompressed - the low post-decompression figure confirms structured data rather than encryption",
+    "compression_ratio_slot0": 5.42
+  },
+  "decompressed_format": {
+    "status": "PROVEN_STATIC",
+    "root_magic": "BT_SCRN",
+    "shape": "a sequence of length-prefixed sections, each introduced by a 7-character tag (BT_XXXX followed by a space)",
+    "chunk_tags_in_slot0": ["BT_SCRN", "BT_INFO", "BT_VARS", "BT_TRIBE", "BT_DIARY", "BT_HSTRY", "BT_HERO"],
+    "likely_meanings": {
+      "BT_SCRN": "screen / scene root",
+      "BT_INFO": "level and run information - immediately followed by 'L1_3', which is the tutorial level the runtime session was in",
+      "BT_VARS": "script variables and flags - the largest section, holding level progress and NPC state names",
+      "BT_TRIBE": "tribe/faction data",
+      "BT_DIARY": "quest log",
+      "BT_HSTRY": "story/history",
+      "BT_HERO": "character block"
+    },
+    "tag_meaning_status": "the tag NAMES are read off the file and are solid; the glosses above are interpretation and are not proven"
+  },
+  "content_vocabulary": {
+    "status": "PROVEN_STATIC",
+    "level_identifiers_L<n>": 572,
+    "npc_spawn_names_ending_povtor": 393,
+    "printable_string_runs_of_length_4_or_more": 1057,
+    "examples": {
+      "current_level": "L1_3",
+      "locations": ["L28_temple", "L56_Wizard_curse", "L1_Svetlograd_n1_GetWeapon", "L03_Ra_n1_BugsTraider"],
+      "npcs": ["voevoda_povtor", "ShurbaHal_guardian_povtor", "gmurknowstont_povtor", "soul_povtor", "L11_MarketKeeper_povtor"],
+      "progress_flags": ["L03_HeroHasPowderBoxFalse", "L09_HeroHasKozel", "L2_hero_has_key", "L11_rasporyaditel_povtor"],
+      "quest_names": ["L02_2_Korchma_n1_KillTraider", "L03_Ra_n3_OldLegend", "L03_Ra_n6_KillHooligan"]
+    },
+    "cross_validation": "ShurbaHal_guardian_povtor matches the tutorial NPC named Чурба-Хала (written ShurbaHal in the Latin IDs) that the runtime dialogue introduced; L1_3 matches the level recorded in fixtures/l1_3-door-254-110.md. The save and the observed runtime session describe the same game state.",
+    "naming_convention_read": "L<nn>_<place>_<quest>_<step> for quest/level entries and <Name>_povtor for repeatable NPC spawns ('povtor' = 'повтор' = repeat)"
+  },
+  "open": [
+    "the per-chunk body layout after each tag",
+    "the meaning of the varying byte at 0x13 and the constant 17 at 0x14",
+    "the trailing bytes after the zlib stream, which vary from 4 KB to 289 KB and are larger than a simple footer",
+    "what BT_TRIBE and BT_HSTRY hold beyond their names"
+  ],
+  "supersedes": {
+    "evidence/save-header-timestamp-20261003.json": "its body_encoding.hypothesis that the body is plain uncompressed serialised data - it is compressed, at offset 0x70",
+    "evidence/save-format-baseline-20261003.json": "its entropy_inference_WITHDRAWN block, which correctly retracted 'compressed or encrypted' but replaced it with the wrong alternative. The retraction was itself wrong: the original claim was closer to the truth."
+  },
+  "lesson_recorded": "the earlier zlib scan DID find 78 DA at offset 112 in slot0 and was dismissed without decompressing from that offset; the follow-up probe then used arbitrary offsets (40..1024) but skipped 112, producing a false negative. A magic that is found should be tested at the offset where it was found before it is ruled out.",
+  "not_done": "Container and chunk vocabulary only. Chunk bodies were not decoded, and no save file was modified."
+}

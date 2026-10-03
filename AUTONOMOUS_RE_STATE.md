@@ -2,10 +2,10 @@
 
 Mode: `USER_ACTIVE_BACKGROUND_ONLY` — the user has returned and is using the computer. No GoldenLand/DXWnd launch, no foreground acquisition, no input, no cursor or window changes. See AUTONOMOUS_RE_LOOP.md §3.
 
-Iteration: 12
-Last completed: the `.sav` header is fully decoded — 19-byte magic, u32, and a 16-byte Win32 `SYSTEMTIME` at offset 0x18, verified against all ten slots by mtime match (≤2s) and by day-of-week (10/10). The earlier "compressed or encrypted" claim was tested and withdrawn. Evidence: `evidence/save-header-timestamp-20261003.json`.
-Current NEXT: the `.sav` payload structure after the label — look for float arrays, 16-bit index runs, tile maps, or embedded strings, now that the encoding is known to be plain.
-Why this is highest-value: header and encoding are settled; the payload is the only remaining part of the save format, and it gates any load/compare work.
+Iteration: 13
+Last completed: the save container is fully decoded. Payload begins at offset 104 — the same 0x68 the client pushes as a record size — and is `[u32 uncompressed][u32 compressed][zlib stream]`. **All ten slots decompress**, yielding a chunked format with 7 `BT_*` sections, 572 level IDs and 393 NPC spawn names. Evidence: `evidence/save-container-format-20261003.json`.
+Current NEXT: decode the per-chunk body layout starting with `BT_INFO` (smallest, immediately yields the level ID) and `BT_HERO`.
+Why this is highest-value: the container is solved; the chunk bodies are the actual game state schema — the single largest remaining piece of the save contract.
 
 # Autonomous RE state
 
@@ -67,7 +67,9 @@ Secondary objective once capture works: recover contracts that unblock multiple 
 - `PROVEN_STATIC`: **save formats decoded.** `.sav` begins with ASCII magic `Goldenland II save `, then u32=17, a run of u16s `[2026, 9, 3, 9, 14, 23, 37, 211]`, then an NUL-padded label `Quick save` at offset 40. The `.hero` record is little-endian dwords: dwords 0–6 = 5, dword 9 = 10, dword 10 = 300, dword 43 = 77, and dwords 47–59 are a run of `0xFFFFFFFF` sentinels.
 - `PROVEN_RUNTIME`-corroborated: those `.hero` values **independently reproduce the runtime character-creation screen** — seven attributes at 5, `Очки распределения` = 10, `Очки опыта` = 300. Two independent sources agree.
 - `PROVEN_STATIC`: **the `.sav` header is a 19-byte magic `Goldenland II save `, a u32 (17 in slot0, meaning UNKNOWN), then a 16-byte Win32 `SYSTEMTIME` at offset 0x18**, then a NUL-padded slot label at 0x28. Verified on all ten slots: header timestamp within 2s of each file's mtime, and the embedded day-of-week correct in 10/10 cases. Two independent checks agreeing across files spanning 2025 and 2026.
-- `PROVEN_STATIC` (observation): slot0.sav entropy is 7.911 bits/byte; no zlib stream decodes at any tested offset; no stride periodicity at 96/100/104/108/112; and Client.dll links no compression or crypto library. `HYPOTHESIS` (not proven): the body is plain uncompressed serialised data. **The earlier 'compressed or encrypted' claim is withdrawn** — it rested on the weak premise that all 256 byte values occur, which is unremarkable.
+- `PROVEN_STATIC`: **the `.sav` payload is zlib-compressed and fully decodable.** Layout: 104-byte header, then `[u32 uncompressed_len][u32 compressed_len][zlib stream]` at 0x68. All ten slots decompress; the u32 always equals the true decompressed length. Entropy drops 7.911 → 3.142 bits/byte, confirming structured plaintext rather than encryption. The 104-byte header boundary is the same 0x68 the client pushes — the client's record size IS the header.
+- `PROVEN_STATIC`: **decompressed payload is a chunked named format** — root magic `BT_SCRN`, seven sections (`BT_SCRN`, `BT_INFO`, `BT_VARS`, `BT_TRIBE`, `BT_DIARY`, `BT_HSTRY`, `BT_HERO`), 1057 readable strings, **572 level identifiers** and **393 `*_povtor` NPC spawn names**. Current level is `L1_3`, matching fixtures and the observed runtime session; `ShurbaHal_guardian_povtor` matches the tutorial NPC Чурба-Хала. Section glosses are interpretation; the tags themselves are read from the file.
+- **Method lesson (recorded)**: a `78 DA` zlib magic WAS detected at offset 112 in slot0 and dismissed without decompressing there; the follow-up probe then used offsets 40–1024 and skipped 112, producing a false negative. Last iteration's retraction of 'compressed' was therefore also wrong, and has been re-superseded — the original instinct was closer to the truth. A magic that is found must be tested where it was found before being ruled out.
 - `PROVEN_STATIC`: the `.sav` body is **not** a fixed 104-byte repeating record. None of the ten slot sizes divides by 104, and they span 52,716–510,851 bytes (10x). The 104 bytes from the client is an in-memory structure size, not an on-disk element.
 - `UNKNOWN` and explicitly not claimed: that the `vk_*` actions bind to specific key codes (the code→action table is not recovered here), that all commands are reachable in gameplay, and **anything about how the avatar moves** — `vk_up_arrow` is an action name, not proof that arrows drive movement.
 - `HYPOTHESIS`: DxWnd's screenshot output, if any, is configured by a profile key rather than a fixed directory. Unverified — no bundled DxWnd documentation exists in the repo or the runtime copy.
@@ -84,7 +86,7 @@ Secondary objective once capture works: recover contracts that unblock multiple 
 
 Ranked by expected information gain for the whole-game reimplementation:
 
-1. Determine whether the `.sav` body is compressed or encrypted (slot0.sav is high-entropy, all 256 byte values used). This decides whether the container is readable at all.
+1. Decode the per-chunk body layout — start with `BT_INFO` (smallest, yields the level ID directly), then `BT_HERO`. This is the game-state schema itself.
 2. Identify which module supplies the object passed to `GetClientAPI` — the click→world mapping lives there, not in Client.dll.
 3. Identify the cursor object's type via its constructor `0x1202935F`, then take typed references to find the cursor-ID selector.
 4. Recover the VK-code→action binding table for the `vk_*` namespace, so the 48 action names gain concrete keys.
@@ -135,7 +137,8 @@ This window:
 - `evidence/client-command-registry-20261003.json` — 142 command registrations (141 named) across 11 namespaces, plus the `GetClientAPI` host/client boundary finding.
 - `evidence/client-save-subsystem-20261003.json` — save path templates, the 104-byte slot record, and the `build_save_list` / `show_quick_save` dispatchers.
 - `evidence/save-format-baseline-20261003.json` — `.hero` dword layout, runtime cross-validation of the attribute values, and slot sizes. Its compression claim is WITHDRAWN.
-- `evidence/save-header-timestamp-20261003.json` — `.sav` header fully decoded including the `SYSTEMTIME` timestamp, and the tested/withdrawn compression hypothesis.
+- `evidence/save-header-timestamp-20261003.json` — `.sav` header including the `SYSTEMTIME` timestamp. Its encoding hypothesis is SUPERSEDED.
+- `evidence/save-container-format-20261003.json` — **the save container, solved**: 104-byte header, zlib payload, chunk vocabulary. Authoritative for save format.
 
 Already existing and authoritative for the render question (do not regenerate):
 
