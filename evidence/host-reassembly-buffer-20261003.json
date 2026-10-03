@@ -91,8 +91,8 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "what 0x437502, 0x43AF56 and 0x43AF81 do - needed to settle the 0x454810 role hypothesis",
-    "Data/scripts.pak and engineres.pak - the CScript engine implies much behaviour lives in script assets, the largest untouched surface",
+    "0x43752E and 0x43C1B4 - the routines 0x437502 dispatches to; they read globals adjacent to the virtuals' own",
+    "Data/scripts.pak and engineres.pak - the largest untouched surface, static and background-safe",
     "the ordered player-left wire layout at 0x416834"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
@@ -3143,7 +3143,33 @@
       "what each holds at runtime",
       "what 0x46D874 (37 loads) is used for - the third-hottest runtime-only slot and still undecoded"
     ],
-    "how_to_test_later": "runtime: read [0x46D830], [0x46D858], [0x46D874], dump each vtable, and resolve the classes"
+    "how_to_test_later": "runtime: read [0x46D830], [0x46D858], [0x46D874], dump each vtable, and resolve the classes",
+    "RAW_BYTE_VERIFICATION": {
+      "status": "PROVEN_STATIC - the 'zero stores' conclusion confirmed decode-independently",
+      "why_needed": "the census used a linear disassembly, and a linear sweep desynchronises (see linear_sweep_caveat), so a store could in principle have been missed",
+      "method": "NO disassembly at all: search the raw image for each global's little-endian 4-byte address and classify by the opcode bytes immediately before it - 89 / C7 05 = store, 8B / A1 = load, 8D = lea",
+      "results": {
+        "0x46D830": {
+          "STORE": 0,
+          "LOAD": 64
+        },
+        "0x46D858": {
+          "STORE": 0,
+          "LOAD": 61
+        },
+        "0x46D874": {
+          "STORE": 0,
+          "LOAD": 37,
+          "note": "11 via 8B-modrm plus 26 via the one-byte A1 form `mov eax, [imm32]`; the sum matches the capstone census of 37, cross-validating it by a different method"
+        },
+        "0x46D860": {
+          "STORE": 0,
+          "LOAD": 5
+        }
+      },
+      "conclusion": "ZERO stores in the raw bytes for all four. The 'class closed' finding SURVIVES the desync concern: these four are genuinely read-but-never-written anywhere in the image, and no store was hidden behind a decode desync.",
+      "cross_validation_note": "this independently reproduces the linear census LOAD count for 0x46D874 (37) by a different method, which raises confidence in the other three LOAD figures"
+    }
   },
   "global_0x454810_constructor": {
     "status": "PROVEN_STATIC - the most-referenced global in the image, fully identified structurally",
@@ -3230,7 +3256,19 @@
             "A: a FREE/RELEASE helper - it checks `cmp [esp+4], -0x20 / ja` then loops calling 0x43752E and 0x43C1B4, returning 0 on success. This matches a validation-then-release loop, and matches 0x402FAC (operator delete) being called 59 times elsewhere.",
             "B: an allocator front-end - it could be validating a size before delegating to 0x43752E/0x43C1B4."
           ],
-          "status": "UNRESOLVED - the body is consistent with a free/validation loop, which contradicts the earlier 'allocate-by-descriptor' claim, but the two callees were not decoded"
+          "status": "UNRESOLVED - the body is consistent with a free/validation loop, which contradicts the earlier 'allocate-by-descriptor' claim, but the two callees were not decoded",
+          "RAW_BYTE_CHECK": {
+            "status": "PROVEN_STATIC - the compare operand, read from raw bytes",
+            "bytes": "83 7C 24 04 E0  /  77 22",
+            "decoded": "cmp dword ptr [esp + 4], 0xE0 ; ja +0x22",
+            "REJECTED_reading": "a review proposed `cmp [esp+4], 0x20; ja slow` - a small-block pool with a <=0x20 fast path. The immediate is **0xE0, not 0x20**. That reading is NOT supported by the bytes.",
+            "implication": "ja is UNSIGNED above, so the routine bails (xor eax,eax / ret) only when [esp+4] exceeds 0xE0. That is a large-or-negative guard, fitting a validation/release routine rather than a pool fast path. free-vs-allocate stays UNRESOLVED, but the pool interpretation is now EXCLUDED.",
+            "callee_heads": {
+              "0x43752E": "a1 08 dd 47 00 ... opens with mov eax, [0x47DD08] - the SAME selector global slot +0x08 branches on",
+              "0x43C1B4": "a1 58 c4 46 00 ... opens with mov eax, [0x46C458] - adjacent to the 0x46C454 global slot +0x04 pushes"
+            },
+            "new_observation": "both callees read globals ADJACENT to the ones the virtuals use (0x47DD08; 0x46C458 vs 0x46C454). That is consistent with a shared allocator subsystem whose state sits in that .data neighbourhood - a STRUCTURAL observation, not a semantic one."
+          }
         },
         "HYPOTHESIS_0x47DD08_role": {
           "readings": [
