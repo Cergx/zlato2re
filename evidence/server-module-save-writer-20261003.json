@@ -645,5 +645,27 @@
     ],
     "method_note": "VAs must come from pe_map section mapping. An earlier scan added ImageBase to a raw file offset and produced a shifted, wrong address - the same identity-mapping regression already recorded in this file.",
     "absence_now_MEASURED": "verified by scanning all 10 slot payloads for all 10 tags: BT_RGINF and BT_ENTS occur ZERO times in every slot. BT_PNAME is also 0 at top level (it lives inside the separately-compressed per-level sub-streams)."
+  },
+  "BT_RGINF_BT_ENTS_WRITERS": {
+    "status": "PROVEN_STATIC - writer and reader sites located for both missing tags",
+    "xrefs": {
+      "BT_RGINF (0x1408FFEC)": [
+        "0x1403287D",
+        "0x14032E6D"
+      ],
+      "BT_ENTS (0x1408FFF8)": [
+        "0x140329C5",
+        "0x14032EA8"
+      ]
+    },
+    "structure": "each tag has exactly TWO references. The ordering (RGINF 0x1403287D, ENTS 0x140329C5, then RGINF 0x14032E6D, ENTS 0x14032EA8) indicates two regions each handling RGINF then ENTS - a **writer group** and a **reader group**.",
+    "BT_ENTS_writer_decoded": {
+      "address": "0x140329C4",
+      "instructions": "push 0x1408FFF8 ; lea ecx, [ebp-0x6EC] ; call 0x14001084",
+      "reading": "a TAG EMITTER: the tag pointer is pushed, a destination buffer at [ebp-0x6EC] is loaded into ecx, and 0x14001084 performs the write. So chunk writers emit a tag through this helper."
+    },
+    "preceding_code_at_BT_ENTS": "just before the tag push: `mov ecx,[0x14088E14]; mov dword ptr [eax+0x26C0], 1; mov edx,[ecx]; push esi; call dword ptr [edx+0x18]` - a virtual call on an object from the global at 0x14088E14, setting a flag at [eax+0x26C0] first.",
+    "BT_RGINF_writer_STATUS": "NOT YET DECODED. A linear sweep starting 28 bytes before 0x1403287D desynchronized and produced garbage (`jnp`, `xor cl,bh`). **Must use backward-aligned decoding** - the same desync trap already recorded in this project. No claim is made about that site's instructions.",
+    "why_it_matters": "BT_RGINF is the only path to the 21-region table, and its writer is now reachable: decode 0x1403287D backward-aligned, then read the field order it emits."
   }
 }
