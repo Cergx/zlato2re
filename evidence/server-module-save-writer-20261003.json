@@ -988,7 +988,8 @@
           "[obj+0x2568]": "already recorded as the BITMAP OWNER OBJECT; here `mov edx,[eax+0x2568]` then `mov ecx,[edx]` dereferences it, matching that file's 'bitmask pointer at +0x00'"
         },
         "conclusion": "**BT_ENTS serialises a fixed 256-entry bitmap** - exactly 32 bytes when fully populated. That also explains why the writer's index arithmetic is `>>3` and `&7`: eight bits per dword, 32 dwords.",
-        "distinction_kept": "this is the SAVE-side view (serialising the bitmap). The registry file describes the LIVE-side owner and its entry-blocker behaviour. Same fields, different use - not a contradiction."
+        "distinction_kept": "this is the SAVE-side view (serialising the bitmap). The registry file describes the LIVE-side owner and its entry-blocker behaviour. Same fields, different use - not a contradiction.",
+        "CAUTION_same_offset_not_same_object": "**+0x256C and +0x2568 are OFFSETS, not identities.** The registry file places capacity at `receiver+0x256C` on a REGISTRY receiver; BT_ENTS reads the same offsets on a WORLD object. Offsets like 0x256C/0x2568 recur across many classes in this binary, at inconsistent widths. **Treat this as SAME-OFFSET-DIFFERENT-OBJECT until the objects are proven identical** - the structural agreement (a 256-entry bitmap behind a count+pointer pair) is evidence of a shared PATTERN, not proof they are the same field. Do not merge the two registries on the strength of a matching number."
       },
       "still_undecided": [
         "whether a SET bit means present or absent (polarity unconfirmed)",
