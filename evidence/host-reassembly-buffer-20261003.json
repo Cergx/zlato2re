@@ -91,7 +91,7 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "the semantics of the 11 vtable slots on 0x46D858, derived from their call sites (the class itself is statically unidentifiable)",
+    "what the 19 vtable slots do - targets are runtime-only because the singleton is a BSS pointer with no static initializer",
     "0x416C84, which reaction B delegates to"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
@@ -2286,34 +2286,6 @@
       "singleton_0x46D858_scope": {
         "status": "PROVEN_STATIC - a previous claim overstated this",
         "CORRECTION": "an earlier revision described 0x46D858 as 'the common sink for EVERY decoded message type' on the strength of seven observed vtable slots. That is wrong: counting the leaves that actually reference the global gives 10 of 24, not 24.",
-        "referencing_leaves": {
-          "count": 10,
-          "types": [
-            3,
-            7,
-            8,
-            10,
-            11,
-            12,
-            20,
-            25,
-            26,
-            27
-          ],
-          "vtable_slots_observed": [
-            "+0x28",
-            "+0x34",
-            "+0x5C",
-            "+0x60",
-            "+0x78",
-            "+0x90",
-            "+0xA8",
-            "+0xB0",
-            "+0xB4",
-            "+0xE4",
-            "+0xE8"
-          ]
-        },
         "not_referencing": {
           "count": 14,
           "types": [
@@ -2408,7 +2380,250 @@
           }
         },
         "class_identification": "STATICALLY UNIDENTIFIABLE - see initialization.VERDICT",
-        "null_check": "none - all 61 sites dereference immediately without a null test, so it must be non-NULL before dispatch"
+        "null_check": "none - all 61 sites dereference immediately without a null test, so it must be non-NULL before dispatch",
+        "CORRECTION_leaf_and_slot_counts_were_undercounted": {
+          "status": "PROVEN_STATIC",
+          "was": "10 of 24 leaves reference the singleton, via 11 distinct vtable slots",
+          "now": "17 of the 24 leaves reference it, via 19 distinct vtable slots in their own bodies (plus +0xC8 reached indirectly via 0x410AC8 from type 8)",
+          "why_the_earlier_count_was_low": "the first scan only recognised a vtable call matching the literal pattern 'eax +' within a short forward window, so calls formatted differently or further from the load were missed. The corrected matcher keys on the call's destination form ('dword ptr [e...') instead of a specific register.",
+          "lesson": "a matcher keyed on one register name silently drops every call that uses another - count, do not sample"
+        },
+        "slot_interface_table": {
+          "status": "PROVEN_STATIC - call-site interface; slot TARGETS remain runtime-only",
+          "why_this_not_targets": "the object is a BSS pointer with no static initializer, so which function sits at any slot cannot be resolved statically. What IS available is the interface each message type uses.",
+          "slots": [
+            {
+              "slot": "+0x10",
+              "types": [
+                7
+              ],
+              "args": [
+                "eax"
+              ],
+              "return_used": false
+            },
+            {
+              "slot": "+0x28",
+              "types": [
+                8
+              ],
+              "args": [],
+              "return_used": false
+            },
+            {
+              "slot": "+0x34",
+              "types": [
+                7
+              ],
+              "args": [
+                "[esi + 0x2360]"
+              ],
+              "return_used": false
+            },
+            {
+              "slot": "+0x58",
+              "types": [
+                18
+              ],
+              "args": [
+                "eax",
+                "esi"
+              ],
+              "return_used": false
+            },
+            {
+              "slot": "+0x5C",
+              "types": [
+                27
+              ],
+              "args": [
+                "edx"
+              ],
+              "return_used": false
+            },
+            {
+              "slot": "+0x60",
+              "types": [
+                26
+              ],
+              "args": [
+                "edx"
+              ],
+              "return_used": false
+            },
+            {
+              "slot": "+0x74",
+              "types": [
+                24
+              ],
+              "args": [
+                "eax",
+                "ebx"
+              ],
+              "return_used": false
+            },
+            {
+              "slot": "+0x78",
+              "types": [
+                25
+              ],
+              "args": [
+                "edx"
+              ],
+              "return_used": false
+            },
+            {
+              "slot": "+0x7C",
+              "types": [
+                23
+              ],
+              "args": [
+                "eax"
+              ],
+              "return_used": false
+            },
+            {
+              "slot": "+0x80",
+              "types": [
+                17
+              ],
+              "args": [
+                "&[esp]",
+                "eax"
+              ],
+              "return_used": false
+            },
+            {
+              "slot": "+0x84",
+              "types": [
+                22
+              ],
+              "args": [
+                "edi",
+                "esi"
+              ],
+              "return_used": false
+            },
+            {
+              "slot": "+0x88",
+              "types": [
+                21
+              ],
+              "args": [
+                "edi",
+                "esi"
+              ],
+              "return_used": false
+            },
+            {
+              "slot": "+0x90",
+              "types": [
+                20
+              ],
+              "args": [
+                "&[esp]",
+                "edx"
+              ],
+              "return_used": false
+            },
+            {
+              "slot": "+0xA8",
+              "types": [
+                10
+              ],
+              "args": [
+                "edx"
+              ],
+              "return_used": false
+            },
+            {
+              "slot": "+0xB0",
+              "types": [
+                11
+              ],
+              "args": [
+                "&[esp]",
+                "edx"
+              ],
+              "return_used": false
+            },
+            {
+              "slot": "+0xB4",
+              "types": [
+                12
+              ],
+              "args": [
+                "&[esp]",
+                "edx"
+              ],
+              "return_used": false
+            },
+            {
+              "slot": "+0xD8",
+              "types": [
+                19
+              ],
+              "args": [
+                "eax"
+              ],
+              "return_used": false
+            },
+            {
+              "slot": "+0xE4",
+              "types": [
+                7
+              ],
+              "args": [],
+              "return_used": true
+            },
+            {
+              "slot": "+0xE8",
+              "types": [
+                3
+              ],
+              "args": [],
+              "return_used": false
+            }
+          ],
+          "also_reached_indirectly": {
+            "slot": "+0xC8",
+            "via": "0x410AC8 (type 8's ring allocator) passes the allocated slot pointer"
+          },
+          "observations": [
+            "19 slots are used by 17 message types; types 7 is the only one calling THREE slots (+0x10, +0x34, +0xE4).",
+            "ONLY +0xE4 (type 7) uses its return value - every other slot is called for effect.",
+            "Two slots are called with NO arguments: +0x28 (type 8), +0xE4 and +0xE8 (types 7, 3) - these are pure notifications.",
+            "Four slots take a POINTER to the leaf's own stack frame (&[esp]): +0x80, +0x90, +0xB0, +0xB4 - i.e. the whole assembled record is handed over (types 17, 20, 11, 12).",
+            "The 7 types NOT reaching the singleton are 2, 5, 15, 16, 24, 30, 31, 32 minus those listed - they mutate the peer object directly."
+          ],
+          "not_proven": [
+            "what any slot does",
+            "why type 7 alone consumes a return value"
+          ]
+        },
+        "referencing_leaves": {
+          "count": 17,
+          "types": [
+            3,
+            7,
+            8,
+            10,
+            11,
+            12,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ],
+          "note": "SUPERSEDES the earlier 10-leaf figure; see CORRECTION_leaf_and_slot_counts_were_undercounted"
+        }
       },
       "wrapper_decode": {
         "status": "PROVEN_STATIC for the decoded wrappers; the four unused ones are recorded but NOT decoded",
