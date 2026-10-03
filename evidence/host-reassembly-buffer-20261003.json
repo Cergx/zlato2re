@@ -3946,6 +3946,12 @@
         "result": "no value produces more than 9 distinct strings, and the apparent leaders (1792 -> 9 distinct from 151 hits, 6144 -> 5 from 189, 5887 -> 5 from 40) are consistent with coincidence at large indices rather than a table. **49, 48 and 255 do not appear in the string-start list at all**, confirming the 0.0% strict result.",
         "final_conclusion": "there is NO string-table indexing in these records. The (string-ref, a, a) reading is not supported by either test. The 0x18 / 0x31 / 0xAB markers and the equal-valued pairs remain UNASSIGNED, and the .cs field semantics stay OPEN. Two independent tests (string-start, per-file distinctness) agree.",
         "method_note": "the original 100% 'hit rate' came from every file beginning with the same header bytes - raw[48]='se', raw[49]='e' are the tail of the leading 'LastPhrase' at offset 40, and raw[255]='stPhrase' is another 'LastPhrase' at 248. Uniformity across files was the warning sign, not the confirmation."
+      },
+      "record_relative_retest": {
+        "status": "PROVEN_STATIC - the last open reading also fails",
+        "why_tested": "a remaining alternative was that the values are RECORD-RELATIVE offsets (relative to the record's own start) rather than file-absolute, which would put the phrase strings directly in reach.",
+        "result": "value 49 -> 0 hits of 544; value 48 -> 2 of 148; value 255 -> 56 of 433 (12.9%) producing 37 distinct strings. A real table index would score near 100% and its distinct-string count would be bounded by the table size. Neither holds.",
+        "final": "BOTH candidate readings - file-absolute and record-relative - are disproven. The .cs records contain no string-table indexing. The 0x18 / 0x31 / 0xAB markers and the equal-valued pairs remain UNASSIGNED and the .cs field semantics stay OPEN. Three independent tests now agree, so this branch should not be reopened without new information."
       }
     }
   }
