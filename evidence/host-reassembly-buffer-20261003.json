@@ -91,7 +91,7 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "what 0x409258 does - the remove/release path the player-left notification actually takes",
+    "what 0x409258 builds - a diagnostic string, not a table removal as first recorded",
     "the .cs field semantics - the offset branch is CLOSED; needs the Server.dll parser",
     "hero record regions B, C, D identity"
   ],
@@ -3299,6 +3299,18 @@
         ],
         "stride_arithmetic_correction": "one review read the container as '16-byte entries'. The sequence is `mov eax,[ecx+4]` ; `add eax,eax` FOUR TIMES (eax *= 16) ; `lea esi,[ecx + eax*8 + 8]` = `ecx + count*128 + 8`. The two factors multiply: the STRIDE is **128 bytes**, not 16. The count lives at this+4 and is incremented after the NUL-terminated copy at 0x40A271.",
         "net_position": "slot +0x10 (0x40A224) dispatches on arg2 - 0: remove/release via 0x409258 (the path this call takes); 1: append to the 128-byte-stride string registry; other: an assert/error path using 0x47FC60 and 0x47F2E8. The registry structure is proven from the insert code; which path the player-left notification takes is now settled as REMOVE."
+      },
+      "CORRECTION_0x409258_is_not_a_remove_helper": {
+        "status": "PROVEN_STATIC - the 'remove/release' label is WITHDRAWN",
+        "evidence": "0x409258 opens `push ebp / mov ebp, esp / push -1 / push 0x441210 / mov eax, fs:[0]` - a full SEH frame - then `push ecx / mov eax, 0x12F4 / call 0x435FF0`, allocating a 0x12F4-byte block. It is 55+ instructions, not a small table helper. It then calls 0x437659 with (buffer, 0x110, 0x10, 0x40A4D0, 0x411E80) - a formatting/serialisation setup taking a function pointer and a string.",
+        "reading": "0x409258 CONSTRUCTS A MESSAGE. That is consistent with the assertion string found immediately after this class's vtable ('%s has zero %d - error: %s, %s disabled') and with 0x47F2E0 / 0x47FC60 being referenced on the sibling path. So the player-left notification appears to BUILD A DIAGNOSTIC STRING rather than remove a table entry.",
+        "what_is_withdrawn": "'remove/release' described 0x409258. Nothing in its decoded body touches the this+4 count or the 128-byte stride, which is what a removal would have to do. The label was inferred from which branch was taken, not from what the branch does.",
+        "what_survives": "the branch selection is still correct - arg2 == 0 selects 0x40A23E's `push edi / call 0x409258` over the insert at 0x40A254. Only my characterisation of the target was wrong.",
+        "not_proven": [
+          "the exact diagnostic 0x409258 builds and where its output goes",
+          "whether it is an assert, a log line, or a protocol error reply",
+          "the role of the 0x12F4-byte allocation"
+        ]
       }
     }
   },
