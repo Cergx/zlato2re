@@ -92,9 +92,9 @@
   ],
   "open": [
     "the MEANING of each of the 32 message types - the table is recovered, the semantics are not",
-    "the handler bodies, starting with the most-used and the ones that read from the stream (types 5, 14, 29, 30)",
-    "the shared fields obj + 0x2124 / +0x2128 and the buffer at obj + 0x11C",
-    "0x416C84, which reaction B delegates to"
+    "handler bodies, starting with the stream-reading types (9, 13, 28 use the sequence reader; 29 reads two signed u16)",
+    "0x416C84, which reaction B delegates to",
+    "the shared fields obj + 0x2124 / +0x2128 and the buffer at obj + 0x11C"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
   "CORRECTION_overflow_policy": {
@@ -859,180 +859,201 @@
       "map": [
         {
           "type": 1,
-          "handler": "0x0",
-          "leading_instructions": "UNMAPPED - entry is a null pointer, so type 1 has no handler (or is a no-op)"
+          "handler_va": "0x41010C",
+          "leading_instructions": "the loop head / gate itself - `mov eax,[ebx+0x2128] / cmp eax,[ebx+0x2124] / jle` - so this is a continue or no-op case"
         },
         {
           "type": 2,
-          "handler": "0x41010C",
-          "leading_instructions": "re-enters the gate itself: `mov eax,[ebx+0x2128] / cmp eax,[ebx+0x2124] / jle` - a no-op/continue case"
+          "handler_va": "0x410334",
+          "leading_instructions": "call 0x40FD90"
         },
         {
           "type": 3,
-          "handler": "0x410334",
-          "leading_instructions": "saves ebp, `mov ecx, ebx / call 0x40FD90`"
+          "handler_va": "0x410314",
+          "leading_instructions": "call 0x41102C, then `mov [ebx + 0x2134], 2`"
         },
         {
           "type": 4,
-          "handler": "0x410314",
-          "leading_instructions": "`mov ecx, ebx / call 0x41102C`, then `mov [ebx + 0x2134], 2` - sets an object field to 2"
+          "handler_va": "0x4102F6",
+          "leading_instructions": "call 0x412F40 (SEQUENCE reader), then reads global 0x46D874"
         },
         {
           "type": 5,
-          "handler": "0x4102F6",
-          "leading_instructions": "`mov ecx, esi / call 0x412F40` (the byte-driven SEQUENCE reader), then reads global 0x46D874"
+          "handler_va": "0x4102EA",
+          "leading_instructions": "call 0x40FFA0"
         },
         {
           "type": 6,
-          "handler": "0x4102EA",
-          "leading_instructions": "`mov ecx, ebx / call 0x40FFA0`"
+          "handler_va": "0x41010C",
+          "leading_instructions": "the loop head / gate itself - `mov eax,[ebx+0x2128] / cmp eax,[ebx+0x2124] / jle` - so this is a continue or no-op case"
         },
         {
           "type": 7,
-          "handler": "0x41010C",
-          "leading_instructions": "same as type 2 - the gate itself"
+          "handler_va": "0x4102DE",
+          "leading_instructions": "call 0x4103C8"
         },
         {
           "type": 8,
-          "handler": "0x4102DE",
-          "leading_instructions": "`mov ecx, ebx / call 0x4103C8`"
+          "handler_va": "0x4102D2",
+          "leading_instructions": "call 0x40EFE0"
         },
         {
           "type": 9,
-          "handler": "0x4102D2",
-          "leading_instructions": "`mov ecx, ebx / call 0x40EFE0`"
+          "handler_va": "0x41036A",
+          "leading_instructions": "string-producing path: `mov [esp+0x408], 0x47F2E8 / mov eax, 0x4817CC`"
         },
         {
           "type": 10,
-          "handler": "0x41036A",
-          "leading_instructions": "sets [esp+0x408] = 0x47F2E8 and reads the string at 0x4817CC - a string-producing case"
+          "handler_va": "0x4102C6",
+          "leading_instructions": "call 0x411534"
         },
         {
           "type": 11,
-          "handler": "0x4102C6",
-          "leading_instructions": "`mov ecx, ebx / call 0x411534`"
+          "handler_va": "0x4102BA",
+          "leading_instructions": "call 0x4113D4"
         },
         {
           "type": 12,
-          "handler": "0x4102BA",
-          "leading_instructions": "`mov ecx, ebx / call 0x4113D4`"
+          "handler_va": "0x4102AE",
+          "leading_instructions": "call 0x411410"
         },
         {
           "type": 13,
-          "handler": "0x4102AE",
-          "leading_instructions": "`mov ecx, ebx / call 0x411410`"
+          "handler_va": "0x410294",
+          "leading_instructions": "call 0x412F40 (SEQUENCE reader), then reads global 0x454800"
         },
         {
           "type": 14,
-          "handler": "0x410294",
-          "leading_instructions": "`mov ecx, esi / call 0x412F40` (sequence reader), then reads global 0x454800"
+          "handler_va": "0x41036A",
+          "leading_instructions": "string-producing path: `mov [esp+0x408], 0x47F2E8 / mov eax, 0x4817CC`"
         },
         {
           "type": 15,
-          "handler": "0x41036A",
-          "leading_instructions": "same as type 10"
+          "handler_va": "0x410288",
+          "leading_instructions": "call 0x41069C"
         },
         {
           "type": 16,
-          "handler": "0x410288",
-          "leading_instructions": "`mov ecx, ebx / call 0x41069C`"
+          "handler_va": "0x41027C",
+          "leading_instructions": "call 0x4107F4"
         },
         {
           "type": 17,
-          "handler": "0x41027C",
-          "leading_instructions": "`mov ecx, ebx / call 0x4107F4`"
+          "handler_va": "0x410270",
+          "leading_instructions": "call 0x410898"
         },
         {
           "type": 18,
-          "handler": "0x410270",
-          "leading_instructions": "`mov ecx, ebx / call 0x410898`"
+          "handler_va": "0x410264",
+          "leading_instructions": "call 0x4109D4"
         },
         {
           "type": 19,
-          "handler": "0x410264",
-          "leading_instructions": "`mov ecx, ebx / call 0x4109D4`"
+          "handler_va": "0x410258",
+          "leading_instructions": "call 0x410A08"
         },
         {
           "type": 20,
-          "handler": "0x410258",
-          "leading_instructions": "`mov ecx, ebx / call 0x410A08`"
+          "handler_va": "0x41024C",
+          "leading_instructions": "call 0x411554"
         },
         {
           "type": 21,
-          "handler": "0x41024C",
-          "leading_instructions": "`mov ecx, ebx / call 0x411554`"
+          "handler_va": "0x410240",
+          "leading_instructions": "call 0x4118A4"
         },
         {
           "type": 22,
-          "handler": "0x410240",
-          "leading_instructions": "`mov ecx, ebx / call 0x4118A4`"
+          "handler_va": "0x410234",
+          "leading_instructions": "call 0x411980"
         },
         {
           "type": 23,
-          "handler": "0x410234",
-          "leading_instructions": "`mov ecx, ebx / call 0x411980`"
+          "handler_va": "0x410228",
+          "leading_instructions": "call 0x411B64"
         },
         {
           "type": 24,
-          "handler": "0x410228",
-          "leading_instructions": "`mov ecx, ebx / call 0x411B64`"
+          "handler_va": "0x41021C",
+          "leading_instructions": "call 0x411C5C"
         },
         {
           "type": 25,
-          "handler": "0x41021C",
-          "leading_instructions": "`mov ecx, ebx / call 0x411C5C`"
+          "handler_va": "0x410210",
+          "leading_instructions": "call 0x411C88"
         },
         {
           "type": 26,
-          "handler": "0x410210",
-          "leading_instructions": "`mov ecx, ebx / call 0x411C88`"
+          "handler_va": "0x410204",
+          "leading_instructions": "call 0x411CA4"
         },
         {
           "type": 27,
-          "handler": "0x410204",
-          "leading_instructions": "`mov ecx, ebx / call 0x411CA4`"
+          "handler_va": "0x4101F8",
+          "leading_instructions": "call 0x411CC0"
         },
         {
           "type": 28,
-          "handler": "0x4101F8",
-          "leading_instructions": "`mov ecx, ebx / call 0x411CC0`"
+          "handler_va": "0x4101DD",
+          "leading_instructions": "`mov ebp, [0x46D858] / mov ecx, esi / call 0x412F40` (sequence reader)"
         },
         {
           "type": 29,
-          "handler": "0x4101DD",
-          "leading_instructions": "`mov ebp, [0x46D858] / mov ecx, esi / call 0x412F40`"
+          "handler_va": "0x4101AC",
+          "leading_instructions": "two SIGNED u16 reads into globals 0x454824 / 0x454828, then a vtable call at slot +0x24 on [0x46D858]"
         },
         {
           "type": 30,
-          "handler": "0x4101AC",
-          "leading_instructions": "`mov ecx, esi / call 0x412E90` (SIGNED u16 read) twice, storing to globals 0x454824 and 0x454828, then a vtable call at +0x24"
+          "handler_va": "0x4101A0",
+          "leading_instructions": "call 0x40E6C0"
         },
         {
           "type": 31,
-          "handler": "0x4101A0",
-          "leading_instructions": "`mov ecx, ebx / call 0x40E6C0`"
+          "handler_va": "0x410194",
+          "leading_instructions": "call 0x40E87C"
         },
         {
           "type": 32,
-          "handler": "0x410194",
-          "leading_instructions": "`mov ecx, ebx / call 0x40E87C`"
+          "handler_va": "0x410188",
+          "leading_instructions": "call 0x40E950"
         }
       ],
       "structural_notes": [
-        "type 1's entry is a NULL pointer - the handler slot is unused, so either type 1 never arrives or it falls through",
-        "types 2 and 7 share a target that re-enters the gate at 0x41010C, i.e. they are continue/no-op cases",
-        "types 10 and 15 share 0x41036A, the string-producing path",
-        "almost every other handler is `mov ecx, ebx / call <handler> / jmp 0x41010C` - one tail call back into the loop",
-        "types 5, 14 and 29 use the SEQUENCE reader 0x412F40 rather than a fixed-width read",
-        "type 30 reads two SIGNED u16 values into globals 0x454824 / 0x454828 and then makes a vtable call at slot +0x24 on the object at 0x46D858"
+        "entry 0 is null but never used; the populated run is entries 1..32",
+        "types 1 and 6 both map to 0x41010C, the loop head - continue/no-op cases",
+        "types 9 and 14 both map to 0x41036A, the string-producing path",
+        "types 9, 13 and 28 use the SEQUENCE reader 0x412F40 rather than a fixed-width read",
+        "type 29 reads two SIGNED u16 into globals 0x454824 / 0x454828 then makes a vtable call at slot +0x24 on the object at 0x46D858",
+        "handlers span 0x410188 to 0x41036A and call leaf handlers in 0x40E6C0-0x411CC0"
       ],
       "why_it_is_the_most_actionable_finding_here": "this is the protocol itself: an enumerator of 32 message classes with their handlers. A reimplementation cannot interoperate without it, and each handler is a small, independently decodable unit.",
       "not_proven": [
-        "what each type MEANS - no handler body was decoded beyond its first instruction",
+        "what each type MEANS - only the first instructions of each handler were decoded",
         "the field layout each type reads from the stream",
-        "whether the -1 sentinel is an end-of-stream marker or an error",
-        "whether types 2 and 7 are genuinely no-ops or share a handler that was mis-entered"
-      ]
+        "whether the -1 sentinel is an end-of-stream marker or an error"
+      ],
+      "CORRECTION_index_base": {
+        "status": "PROVEN_STATIC - the previous revision of this table was off by one",
+        "the_error": "the immediately preceding revision mapped type N to entry N-1, because `lea edx, [eax - 1]` appears immediately before the table load and looks like the index. It is NOT: edx carries only the BOUNDS CHECK (`cmp edx, 0x1F` / `ja`), while the load at 0x41017F is `mov eax, dword ptr [eax*4 + 0x48113C]` - it indexes by EAX, the RAW type byte. Every handler in the previous map was therefore shifted by one.",
+        "correct_index": "index = the raw type byte; types 1..32 map to entries 1..32",
+        "verification": "reading the raw dwords at file 0x4E13C shows entry 0 = 0x0, entries 1..32 all inside .text, and entry 33 = 0x0 followed by unrelated data. So the populated run is exactly entries 1..32 - a 32-entry table with a reserved leading slot, matching a bounds check of type-1 in [0, 31]."
+      },
+      "entry_zero": {
+        "status": "PROVEN_STATIC",
+        "finding": "entry 0 is a NULL dword and is never indexed, because the index is the raw type byte and the bounds check admits only types 1..32",
+        "not_an_index_base_error": "tested both bases - mapping type N to entry N and to entry N-1 both yield 31/32 entries in code, so the count alone does not discriminate; the raw-byte run (entries 1..32 populated, 0 and 33 zero) does",
+        "so_type_1": "type 1 maps to 0x41010C, the loop head - a continue/no-op case, NOT a null handler"
+      }
+    },
+    "parse_function_named": {
+      "status": "PROVEN_STATIC",
+      "finding": "the literal at 0x481788 is 'Client : ParseServerMessage : Bad server message'",
+      "implication": "the parser at 0x4100EC is ParseServerMessage, and the architecture is CLIENT-to-SERVER, not two symmetric peers. This corrects the earlier 'two separate peers' framing in this file: the two dispatcher callers are better read as two CLIENTS, or as a client handling messages from two server sessions.",
+      "related_literal": {
+        "va": "0x4817CC",
+        "text": "Client : ParseServerMessage : Illegible server m..."
+      },
+      "scope": "the strings name the function and its log prefix; they do not by themselves prove a reachable network session"
     }
   }
 }
