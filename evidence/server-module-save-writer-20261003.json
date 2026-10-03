@@ -958,6 +958,32 @@
           "summary_lives_in": "FINAL_FINGERPRINT.route_status - the single authoritative summary"
         }
       }
+    },
+    "BT_ENTS_BITPACKED": {
+      "status": "PROVEN_STATIC - BT_ENTS is a BIT-PACKED entity array, not a record array",
+      "writer": {
+        "tag": "0x14032EA7 push 0x1408FFF8 ; lea ecx,[ebp-0x84] ; call 0x14001000  (WRITE - same routine as BT_RGINF)",
+        "count": "0x14032EBA `mov eax,[eax+0x256C]` ; `test eax,eax ; jle 0x14032F6A` - loop while count > 0",
+        "data": "0x14032ECD `mov edx,[eax+0x2568]` - the base pointer of the packed array"
+      },
+      "bit_packing_proof": [
+        "0x14032EEE  mov ebx,ecx          ; ecx = element index",
+        "0x14032EF0  shr ebx,3           ; word index = index >> 3",
+        "0x14032EF3  and ecx,7           ; bit  = index & 7",
+        "0x14032EF6  mov eax,1",
+        "0x14032EFB  shl al,cl           ; build the single-bit mask 1 << (index & 7)"
+      ],
+      "reading": "entities are stored as **1 bit each**, eight per 32-bit word - `word = index/8`, `bit = index%8`. This is a different storage model from `BT_RGINF` (one fixed 32-byte record) and explains why `BT_ENTS` is a COUNTED array while `BT_RGINF` is not.",
+      "layout": {
+        "[obj+0x256C]": "**count** of entities (u32)",
+        "[obj+0x2568]": "**base pointer** to the packed bit array",
+        "serialised_size": "ceil(count / 8) bytes"
+      },
+      "not_proven": [
+        "what one bit means - set vs clear may be alive/dead, visited, or enabled",
+        "whether the bit is set or cleared to mean 'present'",
+        "how the count and array are validated on load"
+      ]
     }
   }
 }
