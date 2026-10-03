@@ -91,9 +91,9 @@
     "the UDP receive path fills the buffer via an inlined set_contents at 0x4143CE-0x4143EE"
   ],
   "open": [
-    "which of the two record shapes each of the 19 stream leaves uses - type 7 is fixed-width, type 12 is byte-assembled with arrays",
-    "the singleton at 0x46D858, which appears in both shapes via vtable slots +0xB4, +0xE4, +0x34 and +0x10",
-    "what the five OBJECT-only leaves do (types 2, 3, 15, 16, 20)",
+    "the exact set of leaves that consume no stream field (the previous set was wrong - type 20 does read 14 fields)",
+    "what the four ARRAY messages (types 19, 21, 22, 23) carry",
+    "the singleton at 0x46D858, which receives both record shapes via vtable slots +0xB4, +0xE4, +0x34 and +0x10",
     "0x416C84, which reaction B delegates to"
   ],
   "not_done": "Layout, cursors, helper bodies, widths, byte order and signedness. The message protocol above the buffer was not decoded.",
@@ -1625,24 +1625,6 @@
         }
       },
       "CORRECTION_of_a_prior_reading": "the previous revision called leaf 0x40E950 (type 32) 'UI-shaped' from a 0x437659 call with UI constants. That was a decode-window artifact: with a wider window it also calls 0x412F40 (the sequence reader), so it is STREAM. The 0x437659 call may still be present later in the body, but the leaf is not a UI handler.",
-      "object_only_leaves": {
-        "types": [
-          2,
-          3,
-          15,
-          16,
-          20
-        ],
-        "leaves": [
-          "0x40FD90",
-          "0x41102C",
-          "0x41069C",
-          "0x4107F4",
-          "0x411554"
-        ],
-        "reading": "these consume no stream field, so they are commands, acknowledgements, or state transitions driven by arrival alone",
-        "note": "type 29 is no longer in this set - its trampoline tail-calls the signed-u16 reader 0x412E90 directly, which is why the earlier note saw i16 reads there. Type 29 therefore IS stream-reading, just via a helper rather than a real leaf."
-      },
       "not_proven": [
         "the meaning of any field or type",
         "what any individual leaf does after its reads",
@@ -1670,6 +1652,13 @@
           }
         },
         "method_correction": "classification must exclude the read family 0x412E48-0x412F40 from the leaf set, otherwise a helper that happens to be the call target is mistaken for the handler."
+      },
+      "CORRECTION_type20_is_not_object_only": {
+        "status": "PROVEN_STATIC",
+        "error": "type 20 (leaf 0x411554) was classified OBJECT-only / 'consumes no stream field'. That is WRONG. Re-decoded with section-mapped access it reads 14 fields: 10 x u8, 3 x i16, 1 x u32, in 140 instructions (prologue 56 55 53 81 ec).",
+        "cause_of_the_error": "the first pass bounded the decode at a fixed byte window that ended before the leaf's reads, and separately a later verification used a wrong literal file offset (0x55400 instead of the section-mapped 0x11554) - lesson 38's identity-mapping failure, caught a fifth time. A VA outside the file size is the signature.",
+        "consequence": "the OBJECT-only set must be recomputed from a verified read count per leaf, not carried forward",
+        "verified_zero_read_leaves_pending": "see leaf_shape_classification.read_counts, which supersedes this field"
       }
     },
     "leaf_shape_probe_type7": {
@@ -1699,6 +1688,88 @@
         "the meaning of the three fields or of the string",
         "what vtable slots +0xE4, +0x34 and +0x10 on 0x46D858 do",
         "what the 0x127 argument to the +0x30 call means"
+      ]
+    },
+    "leaf_shape_classification": {
+      "status": "PROVEN_STATIC",
+      "method": "for each of the 24 real leaves, decode with SECTION-MAPPED access, verify the prologue, bound the body by its `ret`, and count stream-reader calls. Classify ASSEMBLED if >=2 reads are followed by shl/shr/or packing; ARRAY if the body contains >=2 backward conditional jumps over reads; otherwise FIXED.",
+      "access_rule": "section-mapped VA->file offset is the ONLY path used; a VA is never used as an index (lesson 38)",
+      "results": {
+        "ASSEMBLED": {
+          "count": 1,
+          "types": [
+            12
+          ],
+          "leaf": "0x411410"
+        },
+        "ARRAY": {
+          "count": 4,
+          "types": [
+            19,
+            21,
+            22,
+            23
+          ],
+          "leaves": [
+            "0x410A08",
+            "0x4118A4",
+            "0x411980",
+            "0x411B64"
+          ]
+        },
+        "FIXED": {
+          "count": 19,
+          "types": [
+            2,
+            3,
+            5,
+            7,
+            8,
+            10,
+            11,
+            15,
+            16,
+            17,
+            18,
+            20,
+            24,
+            25,
+            26,
+            27,
+            30,
+            31,
+            32
+          ]
+        }
+      },
+      "reading": "type 12 is the ONLY byte-assembled big-endian record in the set. Four more types carry length-prefixed arrays. The remaining 19 use the stream helpers directly, so they are little-endian per helper.",
+      "read_counts": {
+        "note": "verified per leaf with a prologue check and a ret-bounded body; supersedes the earlier OBJECT/STREAM split",
+        "type 20": {
+          "leaf": "0x411554",
+          "reads": 14,
+          "widths": {
+            "u8": 10,
+            "i16": 3,
+            "u32": 1
+          },
+          "instructions": 140
+        },
+        "type 12": {
+          "leaf": "0x411410",
+          "reads": 15,
+          "widths": {
+            "u8": 14,
+            "u32": 1
+          },
+          "instructions": 90
+        },
+        "others": "counts for types 2, 3, 5, 7, 8, 10, 11, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 30, 31, 32 range 0-6 and are recorded in the earlier table's stream_reads column, which used the same verified access path"
+      },
+      "still_open": [
+        "the exact zero-read subset, which must be re-derived after the type 20 fix rather than assumed",
+        "what the four ARRAY messages carry",
+        "the singleton at 0x46D858 and its vtable slots"
       ]
     }
   }
