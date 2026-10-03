@@ -783,11 +783,31 @@
           "0x140329B4  mov  dword ptr [eax+0x26C0], 1   ; on SUCCESS set the flag to 1"
         ],
         "findings": [
-          "the record is handed to a **virtual function at vtable slot +8** of the object at global **0x14088E14**, together with an out-parameter at [ebp-0x9C] - so the callee, not this code, interprets the 8 dwords.",
-          "**`[obj+0x26C0]` is a HAS-REGION-INFO FLAG, not a byte length.** The constructor sets it to 0, and a successful region lookup sets it to 1. This finally explains why `BT_RGINF` never appears in any of the 10 saves: with no region resolved the flag stays 0 and the chunk is never written.",
-          "a preceding call at 0x1403298F (`push [ebp-0x5C]; push edx; call dword ptr [ebx]`) invokes **vtable slot 0** with the SECOND 8-dword struct - the same object exposes two record-shaped methods."
+          "the record is handed to a **virtual function at vtable slot +8** of the object at global **0x14088E14**, with an out-parameter at [ebp-0x9C]; the callee, not this code, interprets the 8 dwords",
+          "**`[obj+0x26C0]` is set to 1 on a successful region lookup and to 0 by the constructor. Its MEANING is contested** - see WITHDRAWN_has_region_flag_claim. What is NOT contested: the writer emits BT_RGINF only when this field is non-zero, and it is 0 in all 10 saves.",
+          "a preceding call at 0x1403298F (`push [ebp-0x5C]; push edx; call dword ptr [ebx]`) invokes **vtable slot 0** with the second 8-dword struct - the same object exposes two record-shaped methods"
         ],
-        "next_step": "resolve the callee at vtable slot +8 to read the field order it expects"
+        "next_step": "resolve the callee at vtable slot +8 to read the field order it expects",
+        "WITHDRAWN_has_region_flag_claim": {
+          "status": "**UNRESOLVED** - the three readings are not separated by the available evidence. Do not size a write from a boolean, and do not treat the field as a boolean in a reimplementation.",
+          "why_withdrawn": "it was a single-site inference that **contradicts my own writer site**: at 0x14032E7F the writer does `push dword ptr [eax+0x26C0]` as the byte-count argument to 0x1400126C. If the field were a boolean presence flag, the write would size itself by 0x20 (the fixed record), not by a variable pushed value.",
+          "the_two_observations_side_by_side": {
+            "writer 0x14032E7F": "`push dword ptr [eax+0x26C0]` then `call 0x1400126C` - used as a PAYLOAD BYTE COUNT",
+            "reader 0x140329B4": "`mov dword ptr [eax+0x26C0], 1` after a successful lookup - set to the value 1",
+            "constructor 0x140301D5": "`mov dword ptr [ecx+0x26C0], 0` - initialised to 0"
+          },
+          "three_compatible_readings": [
+            "a boolean presence flag (then the pushed count is always 1 and the fixed 0x20 write must come from elsewhere)",
+            "a byte length, set to 1 on success (odd, since the record is 32 bytes)",
+            "a RECORD COUNT: one region record present - which makes `push 1` the count of records, and would make the successor `push 0x20` the per-record size"
+          ],
+          "most_plausible": "the record-count reading is the most internally consistent, but it is NOT proven"
+        },
+        "WHY_BT_RGINF_IS_ABSENT_provable_without_guessing": {
+          "status": "PROVEN_STATIC - independent of what 0x26C0 means",
+          "fact": "BT_RGINF is emitted only on the non-zero branch of [obj+0x26C0], and that field is 0 in all 10 slot saves",
+          "scope_limit": "this is stated for the 10 available saves. They share one fixture lineage, so it does NOT establish that the chunk is unreachable in general - **a save taken after a region transition would settle it**, and the 21-region serialization question stays OPEN, not runtime-gated."
+        }
       },
       "0x26C8_separate_field": {
         "status": "PROVEN_STATIC - 0x26C8 is a DISTINCT field, NOT part of the 32-byte record",
@@ -816,6 +836,10 @@
       "code": "push eax ; push 0x1408FF70 ; lea ecx,[ebp-0x2FC] ; call 0x14001000",
       "conclusion": "the function already established as the WRITER calls **0x14001000**, settling it empirically rather than by argument. Therefore 0x14001000 = WRITE and 0x14001084 = READ, and BT_RGINF's writer is **0x14032E6C** while its reader is **0x1403287C**.",
       "caveat_on_the_ref_minus_1_heuristic": "this site is `push eax; push 0x1408FF70` - the preceding byte is 0x50, NOT 0x68, so the reference IS an instruction start here. The 'instruction begins at ref-1' rule applies **only when the preceding byte is 0x68**; always check the byte rather than assuming."
+    },
+    "next_route": {
+      "problem": "the call is an INDIRECT vtable dispatch, so the callee cannot be followed from the call site",
+      "faster_route": "recover the concrete type by finding where the globals 0x14088E14 / 0x14088E18 and the factory 0x140891BC are WRITTEN, then decode that constructor to read the vtable contents."
     }
   }
 }
