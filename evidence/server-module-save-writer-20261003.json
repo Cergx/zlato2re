@@ -153,7 +153,8 @@
     "the exact function bound of the read-path counterpart near 0x14032300",
     "the meaning of the constants 0x177 and 0x1F4 pushed to [edx+0x50]",
     "the body layout of each chunk, now that a writer function exists for each",
-    "the meaning of header offset 0x14 and the varying byte at 0x13"
+    "the meaning of header offset 0x14 and the varying byte at 0x13",
+    "the bit-index to flag-name mapping for the character bitmap at [this+0x1CF8], and the meaning of the limit at [this+0x256C]"
   ],
   "not_done": "Tag table and export table only. No Server.dll disassembly was performed and no file was modified.",
   "module_role": {
@@ -417,16 +418,49 @@
       "not_proven": "the concrete class name; slot +0xCC's exact signature beyond returning a pointer"
     },
     "bitmap_iterator": {
+      "status": "PROVEN_STATIC",
       "address": "0x14027F7C",
-      "called_from": [
-        "0x14031BCD (early in the writer)",
-        "0x14031DCD (in the BT_HERO branch)"
+      "signature": "int32 __thiscall find_first_set_bit(this);  // returns index of the first set bit in the flag bitmap, or -1 if none",
+      "struct_offsets_pinned": {
+        "byte_array": "[this + 0x1CF8]",
+        "bit_count_or_upper_bound": "[this + 0x1CFC]",
+        "confidence": "PROVEN_STATIC for both offsets - they are read directly at 0x14027F8B, 0x14027FA1, 0x14027FE1 and again at 0x14027FF1",
+        "reusable": "these two offsets are directly usable by a reimplementation and are more concrete than the name of the owning vtable"
+      },
+      "this_pointer": {
+        "status": "PROVEN_STATIC",
+        "value": "the object held at [ebp-0x14] in the writer, which was itself the incoming ecx saved at 0x14031B8E",
+        "call_sites": [
+          "0x14031BCD (early in the writer)",
+          "0x14031DCD (the BT_HERO branch)"
+        ],
+        "verified": "both sites execute `mov ecx, dword ptr [ebp-0x14]` immediately before the call"
+      },
+      "algorithm_from_disassembly": [
+        "0x14027F8B  mov eax, [ecx+0x1CFC]          ; load bound",
+        "0x14027F96  test eax, eax / jle -> return -1",
+        "0x14027FB1  mov eax, [edx]                 ; load first byte of [this+0x1CF8]",
+        "0x14027FBB  shr ebx, 3                     ; byte index = bit index >> 3",
+        "0x14027FBE  and ecx, 7                     ; bit  = index & 7",
+        "0x14027FC1  mov eax, 1 / shl al, cl        ; mask = 1 << bit",
+        "0x14027FCB  mov dl, [esi+ebx] / and al, dl  ; test bit",
+        "0x14027FD8  jne 0x1402811A                 ; SET -> return this index",
+        "0x14027FDE..0x14028024                     ; not set -> advance index and re-test the same way",
+        "0x14028031  jl 0x14028038                  ; loop while index < bound"
       ],
-      "behaviour": "reads a count at [ecx+0x1CFC]; if <= 0 returns early, else walks entries starting at [ecx+0x1CF8]",
-      "bitmap_evidence": "per entry it computes byte index = index>>3 and bit index = index&7, forms the mask 1 << (index&7), reads a byte from the buffer, and ANDs it with the mask",
-      "reading": "a bitfield/flags iterator over a byte bitmap at this+0x1CF8 with this+0x1CFC as the bit count",
-      "significance": "the BT_HERO branch serialises the character's flag set through this iterator, so per-character boolean state is stored as a bitmap rather than as individual values",
-      "not_proven": "how many bits or which flag each bit denotes"
+      "set_path_0x1402811A": "0x1402811A loads [this+0x1CFC] and jumps to 0x1402802F, so the function returns the index of the first set bit; when the scan exhausts the bound the value left in eax/edx is -1",
+      "consumer_behaviour": {
+        "site": "0x14031DCA in the BT_HERO branch",
+        "sequence": "0x14031DCA mov ecx,[ebp-0x14] / 0x14031DCD call 0x14027F7C / 0x14031DD2 mov edi,eax / 0x14031DD4 test edi,edi / 0x14031DD6 jl 0x14031DE3 / 0x14031DDB cmp edi, [edx+0x256C]",
+        "reading": "the writer loops over the character's set flags: it takes the next set bit index, bails if negative, and compares the index against [this+0x256C]. dl is zeroed when the index is negative or not less than that field.",
+        "additional_offset_pinned": {
+          "field": "[this + 0x256C]",
+          "role": "compared against the set-bit index in the BT_HERO branch; a limit or count of character flags",
+          "confidence": "PROVEN_STATIC that the comparison occurs; UNKNOWN what the field means exactly"
+        },
+        "signature": "0x14031E3C is the loop-continue point, so this is a repeating enumeration rather than a single test"
+      },
+      "not_proven": "which bit index corresponds to which named flag, and the total number of flags"
     },
     "bt_info_singleton": {
       "global": "0x14088E30",
@@ -434,6 +468,7 @@
       "reading": "a singleton object supplying two pieces of BT_INFO data, one parameterised by 0",
       "scope_note": "other globals touched by the writer (0x1407FCC8, 0x14088E14, 0x14088E04, 0x1407F9A0, 0x14089FC0) are still unnamed"
     },
-    "why_this_matters": "these three access patterns are the entry points to the actual data model: a factory-sourced world interface, a per-character flag bitmap, and an info singleton. Structuring a reimplementation around them is more useful than any single chunk body, because each chunk's content is owned by one of these three."
+    "why_this_matters": "these three access patterns are the entry points to the actual data model: a factory-sourced world interface, a per-character flag bitmap, and an info singleton. Structuring a reimplementation around them is more useful than any single chunk body, because each chunk's content is owned by one of these three.",
+    "this_pointer_global_note": "every accessor in the writer works through either [ebp-0x14] (the world/character 'this') or a global singleton pointer; the concrete class names remain UNKNOWN but the offsets above are directly reusable"
   }
 }
