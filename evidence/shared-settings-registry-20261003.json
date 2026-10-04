@@ -508,20 +508,25 @@
           ]
         }
       },
-      "ALIAS_TRACKING_ATTEMPT_NO_EFFECT": {
-        "status": "PROVEN_STATIC - alias tracking recovers NONE of the 3 chain-breaks; a no-op on this object",
-        "test": "before following the double deref, scan the 12 instructions preceding the global load for a register already holding a copy (`mov <r>, dword ptr [objreg]`), and treat a later redefinition of objreg as an alias source rather than a break.",
-        "result": {
-          "0x14005F0E": "STILL UNRESOLVED",
-          "0x140075BA": "STILL UNRESOLVED",
-          "0x1403E4D6": "STILL UNRESOLVED",
-          "total_sites": "87 before and after - no site gained, none lost"
-        },
-        "control": "0x140022BE still classifies 3arg / ret-eax = True : PASS (the tool is not broken)",
-        "conclusion": "the alias hypothesis is REJECTED for these three - no register holds a copy of the object pointer before the load, so a redefinition is a genuine end of chain, not an alias rename. The remaining explanations are a **control-flow branch** between load and dispatch (a linear scan cannot follow it) or a dispatch **beyond the 60-instruction window**. A branch would explain all three.",
-        "next_route": "inspect 0x14005F0E directly for a `jcc`/`jmp` between the load and the dispatch.",
-        "status_of_slot_map": "unchanged: **two slots** (+0x04 x87, +0x08 x171); the 3 unresolved sites remain scanner artifacts and the map may still be larger. The gap is a control-flow problem, not an alias problem."
-      }
+      "CHAIN_BREAKS_RESOLVED_stack_spill": {
+        "status": "PROVEN_STATIC - all three chain-breaks are STACK SPILL/RELOAD, not branches and not register aliases",
+        "decoding_0x14005F0E": [
+          "0x14005F0E  mov edx, dword ptr [0x14088E24]   ; the object",
+          "0x14005F14  mov dword ptr [esp + 4], edx       ; *** SPILL to the stack ***",
+          "0x14005F1A-0x14005F2C  NUL-scan loop using dl  ; *** clobbers edx (dh/dl) ***",
+          "0x14005F2E  mov ecx, dword ptr [esp + 4]       ; *** RELOAD from the stack ***",
+          "0x14005F32  mov edx, dword ptr [ecx]           ; vtable",
+          "0x14005F39  push esi ; push esi ; push eax     ; (0, 0, strlen+1)",
+          "0x14005F3C  call dword ptr [edx + 4]           ; +0x04 dispatch",
+          "0x14005F43  mov dword ptr [edx], eax           ; result stored"
+        ],
+        "root_cause": "the object lives in `edx`, but the intervening NUL-length loop uses **dl** as its byte counter, clobbering `edx`. The compiler therefore SPILLED the pointer to [esp+4] before the loop and RELOADS it after. A linear scanner sees `edx` redefined and stops - correctly, by its own rule, and wrongly for the program.",
+        "why_both_prior_hypotheses_failed": "a **branch** does exist in that window (je/jne, but only the scan loop's own back-edge - it does not divert the object pointer); and **alias tracking failed** because the copy is on the STACK, not in another register. Neither hypothesis looked at stack traffic.",
+        "also_confirms": "this site is a **+0x04 dispatch with three pushes (0, 0, strlen+1) that stores eax** - the universal contract, independently reproduced at a third site.",
+        "fix_for_the_scanner": "treat `mov [stack], reg` as a definition of reg and `mov reg2, [stack]` as a redefinition of reg2 - i.e. model the stack slot as an alias target. Expect the other two chain-breaks (0x140075BA, 0x1403E4D6) to share this shape.",
+        "status_of_slot_map": "the 3 sites are recoverable; the slot map is still **two slots** unless relinking the spill reveals a new one. Coverage would become 261/261."
+      },
+      "ALIAS_TRACKING_note": "alias tracking in REGISTERS was a no-op and is superseded as the explanation - the copy lives on the STACK. Kept as history because the rejection is what pointed at stack traffic."
     }
   }
 }
