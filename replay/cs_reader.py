@@ -78,7 +78,7 @@ def pass1_scan(buf):
     """
     size = _u32(buf, 0)
     cur, recs = 4, []
-    while cur < size:
+    while cur + 4 <= size:
         tag = _u32(buf, cur)
         cur += 4
         if tag > TAG_MAX:
@@ -151,7 +151,7 @@ def pass2_populate(buf, ret_end=False):
     """
     size = _u32(buf, 0)
     cur, nodes = 4, []
-    while cur < size:
+    while cur + 4 <= size:
         tag = _u32(buf, cur)
         cur += 4
         n = Node(tag)
