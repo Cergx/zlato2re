@@ -2067,6 +2067,14 @@
       }
     },
     "THE_RESOLVER": "**0x1406BE8C is the common dialogue-key resolution entry point, NOT a writer.** It fans one string out to five sub-functions and compares two results for consistency (see REGISTRAR_DECODED_0x1406BE8C). An earlier note here called it \"the dialogue string registrar\" and \"almost exclusively a string-table writer\" - **both are wrong**; the decode shows it does not insert anything. The table layout lives in its callees.",
-    "NAME_CORRECTION": "the key is still usable for grepping (`0x1406BE8C`, 110 of 421 string-block references), but call it the **resolver**, not the registrar."
+    "NAME_CORRECTION": "the key is still usable for grepping (`0x1406BE8C`, 110 of 421 string-block references), but call it the **resolver**, not the registrar.",
+    "SHAPE_TEST_FILENAMES_DISPROVED": {
+      "status": "PROVEN_STATIC - the \"286 dialogue strings are mostly filenames\" hypothesis is DISPROVED",
+      "TEST": "re-partitioned the 421 string-block references (`>= 0x14091B00`) by **shape**: does a mode literal (`wb`, int`) appear within 3 following instructions?",
+      "RESULT": "**string alone: 421, string + MODE literal: 0.** Not one string-block reference is paired with an fopen mode, so **none of them is a file-path open**. The dialogue-vocabulary reading survives.",
+      "WHY_THE_WB_SAMPLE_WAS_MISLEADING": "`\"wb\"` sits at `0x1408C01C` in the **key block** (`0x1408C000..0x1408CFFF`), a different population from the string block (`>= 0x14091B00`). The `push \"wb\"` idiom I saw at `0x1400153C` belongs to the former and says nothing about the latter - the partition already recorded, which is what should have stopped me from drawing a conclusion from one adjacent push in the first place.",
+      "0x1406AAA0_DECODED": "it is a **3-argument wrapper**: `pushl $0x40` / `pushl 0xc(%esp)` / `pushl 0xc(%esp)` / `calll 0x1406AA6F` / `addl $0xc,%esp` / `retl`. `$0x40` = 64 is its own constant, and it is **not self-evidently fopen** - a filename claim needs the callee `0x1406AA6F` decoded, not inferred from the caller.",
+      "NET": "solid: `.data1 >= 0x14091B00` holds 286 distinct strings with 421 immediate references, none of them a file open. Still unknown: what consumes them, now that the `0x1406BE8C` resolver theory is retracted."
+    }
   }
 }
