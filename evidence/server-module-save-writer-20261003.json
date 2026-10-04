@@ -1236,6 +1236,18 @@
         "IT_IS_AN_fread_NOT_A_CHAR_READER": "**`0x140062E0` is a bulk `read(dest, count)` — `fread`-like — not a single-character reader.** `ebx = 0x14(%esp)` is the **byte count** and `rep movsl` / `rep movsb` copy that many bytes. The caller at `0x1400666F` happens to pass `1`, which is why it looked character-at-a-time.",
         "EOF_SEMANTICS_REFINED": "when `base + cursor > end` it sets `+0x118 = 1` and **clamps the count to what remains**. So **a short read at EOF delivers a PARTIAL token rather than zero-filling** — a trailing token with no newline survives, **provided the caller checks the count / EOF flag.** A reimplementation must therefore not assume a read past EOF yields zero.",
         "PLUS_0x108_CONFIRMED": "`+0x108` is a **line counter**: `cmpb $0x0a,%al / addl $1,0x108(%edx)` — increments per newline."
+      },
+      "PARSER_HANDLERS": {
+        "status": "PROVEN_STATIC (structure) - both handlers decoded at the head; the block grammar is now visible",
+        "RECORD_GRAMMAR": "**a block loop: read a token; if it is `}` (0x7D) the block ends, else compare it against a record keyword and dispatch.** `0x14031844` does exactly this: `calll 0x1400664C` (the tokeniser) -> `movb 0x4(%esp),%al / cmpb $0x7d,%al / je` to the block end, then `movl $0x1408ff48,%esi` and an **inlined strcmp** against the keyword.",
+        "KEYWORD_for_0x14031844": "**`name:`** at `0x1408FF48` - the first record keyword in the `cell_groups:` block. This matches the string block found earlier (`0x1408FF48 = \"name:\"`), so the handler consumes exactly the literals that sit beside the tag table.",
+        "0x14031844_shape": "register frame, `subl $0x110` = **272 bytes of locals**, one stack arg at `0x124(%esp)`",
+        "0x140319A0_shape": "**SEH-framed** (`pushl $-0x1 / pushl $0x140757ae / movl %fs:0x0`), `subl $0x128` = **296 bytes of locals** - noticeably heavier than the `cell_groups:` handler, consistent with a block carrying more fields.",
+        "STILL_OPEN": [
+          "the full keyword list per block and each field's target offset - only the first keyword of `0x14031844` is identified so far",
+          "whether `0x140790D0` (`0123456789.-`) is consumed by `0x140319A0` - still HYPOTHESIS"
+        ],
+        "lexical_plus_grammar_status": "**the lexical layer is DONE** and the block/record structure is now recovered; the per-field layout is the remaining work and needs a longer decode of both handlers."
       }
     }
   },
