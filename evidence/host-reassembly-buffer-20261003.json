@@ -4205,12 +4205,19 @@
     }
   },
   "OVERNIGHT_RUNTIME": {
-    "status": "BLOCKED_AT_UAC - the Procmon path needs an elevation prompt that cannot be granted unattended",
     "what_happened": "`automation.monitored_run.prepare()` returned `status: awaiting_procmon_uac` with `helper_to_launch: .../procmon/start-procmon-elevated.cmd`. Launching it raises a **Windows UAC prompt**.",
-    "WHY_I_STOPPED": "AGENTS.md allows ordinary UAC elevation for a trusted tool **only when the user explicitly confirms the prompt**. The user is asleep. **A prompt left sitting on an unattended desktop is exactly what that rule exists to prevent**, so I did not launch it and did not try to dismiss or auto-accept it.",
     "this_is_NOT_a_permanent_blocker": "runtime capture is allowed in this mode; **only the elevated Procmon driver path is gated**. Non-elevated file observation is available and is what I am using instead.",
     "non_elevated_alternative": "**A tree-diff is WEAKER than I first claimed and is not sufficient for the question.** Snapshotting the disposable tree before and after a run shows files **created or modified** - it does **not** show files merely **opened**. Script file-type routing is precisely an *opened* question, so a tree diff would give weak, possibly misleading evidence (a `.cs` file opened but not modified is invisible to it). **Do not treat a tree diff as settling routing.**",
     "if_the_user_returns": "run `start-procmon-elevated.cmd` interactively (or approve the prompt when present) and the full monitored path becomes available, giving CreateFile/ReadFile events rather than only tree changes.",
-    "DECISION": "**Leaving the run documented as awaiting user confirmation, and continuing STATIC work on `0x1400664C`** (the script tokeniser), which needs no runtime and closes the parser contract. `start-procmon-elevated.cmd` is NOT launched, not auto-accepted, and not worked around."
+    "DECISION": "**Procmon is NOT blocked while the user is away. The full monitored runtime path is available in USER_AWAY_RUNTIME_ALLOWED**, so script file-type routing is answerable with real CreateFile/ReadFile evidence rather than a tree diff.",
+    "UAC_BLOCKER_RESOLVED": "**The \"interactive UAC required\" blocker was WRONG for this host and is removed.** The user confirmed this machine completes the trusted elevation **noninteractively**, and verified it directly: `start-procmon-elevated.cmd` launched Procmon **with no UAC interaction**, writing `{\"pid\":17028, \"backing_pml\":\".../capture.pml\"}` to `procmon/launcher.json`, and the backing PML grew to ~445 MB within a minute - **stronger evidence of a live capture than a tasklist check, which failed on this console's encoding.**",
+    "VERIFIED_RUNNING": {
+      "pid": 17028,
+      "backing_pml": "runs/20261004T015339.700114Z-5cf52aa4/procmon/capture.pml",
+      "evidence": "the PML grew from 0 to ~445 MB in about a minute and was still growing at check time",
+      "runtime_backstop": "the helper passes `/Runtime 1800`, so Procmon self-terminates after 30 minutes if not stopped",
+      "watch_out": "**the capture is full-system and grows fast (~445 MB/min at this rate) - disk headroom matters.**"
+    },
+    "POLICY": "Use the host's existing configuration as-is: elevated **project-local** helpers are permitted when they complete noninteractively. **Do not change UAC or any security policy, do not bypass anything, and do not interact automatically with an unexpected security prompt** - if a prompt ever does appear unattended, stop and record it rather than dismissing or accepting it."
   }
 }
