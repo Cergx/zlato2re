@@ -1928,6 +1928,35 @@
       "CONFIRMS": "the earlier byte-snap finding - **both writers are real**, and E14 is populated by ordinary module code, not by the GetServerAPI struct copy.",
       "CORRECTION_to_my_own_classifier": "splitting store/load by a regex requiring `%reg` on the left counted only 1 store, because `movl $0x0, 0x14088e14` carries an **immediate** not a register. The honest totals are **2 stores, 64 loads**. In AT&T the destination is LAST, so `movl 0x14088e14, %ecx` is a LOAD - I had this inverted once.",
       "the_prologue_scan_failed_its_control": "a 363-prologue forward scan reported **0 writes** but FAILED its control (it never reached the known load at 0x1405CBC4), so that zero carried no information and was discarded. **Use the full-disassembly artifact for census work - it has real instruction boundaries and needs no snapping.**"
+    },
+    "HOST_MEMBER_WRITE_CENSUS_ALL_13": {
+      "status": "PROVEN_STATIC - full census of all 13 host members, control-validated",
+      "SOURCE": "`evidence/native-server-full-disassembly-20260916.txt`; AT&T source-first so `movl %reg, ADDR` is a store and `movl $imm, ADDR` too; address column has no `0x` prefix.",
+      "CONTROL": "0x14088E14 independently gave 2 stores / 64 loads as expected - **PASS**, so the classifier is sound.",
+      "census": {
+        "0x14088DFC +0x24": "1 store / 24 loads",
+        "0x14088E24 +0x8C": "1 / 261",
+        "0x14088E30 +0xA4": "1 / 137",
+        "0x14088E2C +0x94": "1 / 36",
+        "0x14088E0C +0x40": "1 / 7",
+        "0x14088DF4 +0x84": "1 / 4",
+        "0x14088DE4 +0x1C": "1 / 2",
+        "0x14088E28 +0x04": "1 / 12",
+        "0x14088E10 +0x34": "1 / 1",
+        "0x14088E08 +0x4C": "1 / 1",
+        "0x14088DF0 +0x70": "1 / 1",
+        "0x14088DEC +0x74": "1 / 1",
+        "0x14088E20 +0x10": "**1 store / 0 loads - WRITE-ONLY**"
+      },
+      "KEY_FINDING": "**Every member has exactly one store** (its GetServerAPI copy), so the census is internally consistent. **`0x14088E20` (field +0x10) is never read anywhere in Server.dll** - the module copies a host field it then never uses. It is kept in the table because the copy is verified, but it carries no behaviour: either the host consumes it directly or it is reserved.",
+      "USAGE_TIERS": {
+        "very hot": "E24 (261), E30 (137) - the factory/create-drain pair and its +0xA4 companion",
+        "moderate": "DFC (24, the name formatter), E2C (36), E28 (12)",
+        "light": "E0C (7), DF4 (4), DE4 (2)",
+        "minimal": "E10, E08, DF0, DEC - 1 load each",
+        "zero": "E20 (+0x10) - 0 loads"
+      },
+      "WHAT_THIS_DOES_NOT_ANSWER": "a write census says **who populates** each member, **not what a caller does with a slot-11 return value**. The open question - is slot 11's bit SET or merely TESTED - needs the instruction **after** each `calll *0x2c(%eax)` (a `sete`/`setne`/`setl` means set; a bare `test`+branch means only tested). Not answered here."
     }
   }
 }
