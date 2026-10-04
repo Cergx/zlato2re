@@ -843,7 +843,29 @@
               "why": "the extractor tracks ecx/edx pendings only, so a store whose value came from ebx/esi/eax cannot be paired with a field load. **Any earlier pairing for these three was cross-wired and is removed.** They are recorded as unpaired rather than assigned a field.",
               "to_resolve": "add ebx/esi/eax to the tracked set, or trace each register back to its source manually"
             },
-            "SOUND_PAIRS_ecx_and_edx_only": "0x1C->0x14088DE4, 0x24->0x14088DFC, 0x34->0x14088E10, 0x40->0x14088E0C, 0x4C->0x14088E08, 0x70->0x14088DF0, 0x74->0x14088DEC, 0x84->0x14088DF4 - these are directly verified by the decode."
+            "SOUND_PAIRS_ecx_and_edx_only": "0x1C->0x14088DE4, 0x24->0x14088DFC, 0x34->0x14088E10, 0x40->0x14088E0C, 0x4C->0x14088E08, 0x70->0x14088DF0, 0x74->0x14088DEC, 0x84->0x14088DF4 - these are directly verified by the decode.",
+            "EBX_TRACE_RESOLVES_it": {
+              "status": "PROVEN_STATIC - 0x14088E24 IS a struct member, at field +0x8C",
+              "evidence": "scan of all 31 instructions 0x1405CBF0..0x1405CC69 found **exactly ONE write to ebx**: `0x1405CC50 mov ebx, dword ptr [edx + 0x8C]`, and `edx` is the host object. `0x1405CC68 mov [0x14088E24], ebx` therefore stores field +0x8C.",
+              "SECOND_WITHDRAWAL": "I withdrew \"0x14088E24 is a struct member\" last turn, on the grounds that it was stored from a register rather than a field. **That withdrawal was itself wrong.** The register *is* loaded from a field six instructions earlier. **A register is not an absence of provenance - trace to its definition before concluding the source is elsewhere.**",
+              "why_the_extractor_missed_it": "the matcher tracked pendings for ecx/edx/eax/esi but NOT ebx, so a valid ebx-sourced pair was invisible. Silence meant \"untracked\", not \"unpaired\".",
+              "complete_member_table_9": {
+                "+0x1C -> 0x14088DE4": "",
+                "+0x24 -> 0x14088DFC": "name formatter, slot 10",
+                "+0x34 -> 0x14088E10": "uncharacterised",
+                "+0x40 -> 0x14088E0C": "slot 11, 7 sites",
+                "+0x4C -> 0x14088E08": "slot 11, 1 site",
+                "+0x70 -> 0x14088DF0": "slot 11 primary",
+                "+0x74 -> 0x14088DEC": "slot 11 fallback",
+                "+0x84 -> 0x14088DF4": "slots 1/2/5/7 outlier",
+                "+0x8C -> 0x14088E24": "**two slots: +0x04 universal create/register, +0x08 x171 clear/drain - 261 load sites**"
+              },
+              "still_unpaired": {
+                "0x14088E2C  (0x1405CC6E, esi)": "no esi write from an [edx+imm] field found in the span",
+                "0x14088E20  (0x1405CC82, eax)": "no eax write from an [edx+imm] field found in the span"
+              },
+              "correction_to_the_fix": "'add ebx/esi/eax to the tracked set' was the right advice - adding ebx recovers a real member, adding esi/eax recovers nothing, so those two stay unpaired."
+            }
           }
         },
         "RESOLVES_an_earlier_anomaly": "**0x14088E24 is a struct member**, at field +0x1C - which is why the store at 0x1405CC68 exists. That reconciles the earlier \"262 loads / 0 stores\" anomaly, where the store was initially missed by the same broken store-detection."
