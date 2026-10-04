@@ -1095,8 +1095,38 @@
       "local_object_constructed": "`0x1403262F calll 0x140016E8` on `-0x6ec(%ebp)` (a 264-byte local) then `movl $0x1408FE58, -0x6ec(%ebp)` - **a vtable store**. So a C++ object is constructed on the stack here; its class vtable is `0x1408FE58`.",
       "THE_FIRST_ACTION": "`leal 0x26d8(%eax), %ecx` with `eax = this`, `pushl $0x0`, `pushl %edx` then `calll 0x14006040`; the result is tested and a NULL skips a block. **The load operates on `this+0x26D8`.**",
       "WHY_THAT_OFFSET_MATTERS": "`0x14026C8`-`0x14026D8` is the same neighbourhood as the already-recovered **BT_RGINF** record (`obj+0x26A0` record, `obj+0x26C0` count, `obj+0x26C8` sentinel `0xFFFFFFFF`). **`this+0x26D8` is immediately past that structure**, so the save loader and the region-info record live in one object - a concrete layout lead.",
-      "CONTROL_FAILED_HERE": "the tag census over this window returned **nothing** and its control (BT_RGINF at 0x1403287C) **FAILED**, so that particular scan measured nothing and is discarded. An earlier capstone-based scan of the same address range *did* find BT_TRIBE/BT_DIARY/BT_HSTRY and both BT_RGINF sites with a passing control - the artifact-text scan here is the unreliable one, probably a window-lookup bug. **No tag claim is made from this run.**",
-      "not_yet_done": "the function is far larger than the 34 instructions shown; the header parse, the chunk loop and the state restore are all still undecoded. This is a first look, not a decode."
+      "not_yet_done": "the function is far larger than the 34 instructions shown; the header parse, the chunk loop and the state restore are all still undecoded. This is a first look, not a decode.",
+      "MAIN_BODY_AND_HOST_SLOTS": {
+        "status": "PROVEN_STATIC - the save load body, and 0x14088E30 dispatches FOUR vtable slots",
+        "VOID_RESULT_REMOVED": "an earlier note in this object recorded a tag scan that \"returned nothing\". **Deleted**: its control (BT_RGINF at 0x1403287C) failed, so the zero was void. **A void measurement must not sit in evidence even labelled as void.** For tag sites use the earlier capstone scan, which passed.",
+        "EARLY_EXIT_PATH": "`0x14032682 movl %eax,%ebx / testl %ebx,%ebx / jne 0x140326E5`. If `0x14006040` returns NULL the function tears down the local object (`calll 0x14001700`), restores SEH and **`retl $0x8` returning 0**. The main body therefore starts at **`0x140326E5`**, past an early-exit epilogue.",
+        "main_body": [
+          "0x140326EE  calll 0x14001668       ; construct/copy the 264-byte local from the opened stream",
+          "0x140326F9  calll 0x140013B0       ; with two zero args",
+          "0x140326FE  movl 0x14088E30, %ecx ; HOST member, field +0xA4",
+          "0x14032704  movl 0x8(%ebp), %eax  ; the save argument",
+          "0x1403270A  calll *0x7c(%edx)     ; HOST SLOT +0x7C, takes the save argument",
+          "0x1403271C  calll *0x48(%edx)     ; HOST SLOT +0x48, fills a local buffer",
+          "0x14032731  calll 0x14012B18      ; combines them, with 0x14088DA8",
+          "0x1403273E  calll *(%eax)         ; HOST SLOT +0x00, no arguments",
+          "0x14032747  calll 0x1405C320      ; receives the slot-0 result, with 0x14088E18",
+          "0x14032751  movl 0x1407FC0C / 0x8c(%eax) ; the SAME once-only flag pattern as the script loader",
+          "0x14032766  pushl $0x1408FEAC     ; path literal A",
+          "0x14032781  pushl $0x1408FECC     ; path literal B",
+          "0x1403276C / 0x14032787  calll 0x1406AD5A   ; the SAME path formatter the script loader used",
+          "0x1403279C  calll 0x14006440      ; tested; non-zero branches away"
+        ],
+        "CORRECTION_single_slot_framing": "an earlier note recorded `0x14088E30` as dispatching **slot `+0x58`**. **It has at least four: `+0x00`, `+0x48`, `+0x58` and `+0x7C`.** One sample per object understates an interface exactly as a missing reference understates a census.",
+        "save_and_script_share_a_loader_shape": "the load body selects one of two path literals by a once-only flag and formats it with **`0x1406AD5A`** - the identical helper, flag test and branch shape as the script loader at `0x140333xx`. **Save loading and script loading use the same path-resolution machinery.**",
+        "new_globals_seen": [
+          "0x14088DA8",
+          "0x14088E18",
+          "0x1407FC0C",
+          "0x1408FEAC",
+          "0x1408FECC"
+        ],
+        "not_yet_done": "the body continues past 0x140327A3; the chunk loop and state restore are still unread."
+      }
     }
   },
   "SAVE_TAG_SLOT_TABLE_8BYTE": {
