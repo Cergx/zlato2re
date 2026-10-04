@@ -386,6 +386,11 @@
           }
         }
       }
+    },
+    "CS_ENTRY_POINTS__SEVEN_CONSUMERS": {
+      "COUNT": "**`FUN_14038958` (the `.cs` header validator / parse entry) has SEVEN direct callers in Server.dll:**\n`0x1400E1E0`, `0x14023318`, `0x14031264`, `0x14031297`, `0x14038C1D`, `0x14043FA9`, `0x14044419`.\nOnly the last two were traced: `0x14043FA9` is inside `FUN_14043EAC` (formats `.cs` and `.scr`) and `0x14044419` is inside `FUN_140441D8` (formats `.cs`). **The other FIVE are untraced consumers of the same `.cs` parse path.**",
+      "NOTE": "`0x14038AF0` IS a real function (prologue `push esi`) and `0x14038C1D` calls the validator from inside it, so the `0x14038xxx` region contains at least one more `.cs` consumer. **Whether it is a `.cs` consumer specifically or reuses the validator for another container is NOT established** - it has not been dumped.",
+      "implication": "**the `.cs` parse path is reached from more places than the two already traced.** Any claim that FUN_14043EAC / FUN_140441D8 are *the* `.cs` consumers is too strong. This does not change the container contract - all seven funnel through `FUN_14038958` -> `FUN_1403E020`, which is fully decoded - but it does mean the LOAD side has at least five unexplored entry points."
     }
   }
 }
