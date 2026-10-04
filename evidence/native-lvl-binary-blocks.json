@@ -1915,20 +1915,19 @@
     },
     "SUPERSEDED_STATEMENTS_REMOVED": "These FALSE statements were removed outright (not annotated): \"no esi/eax write from an [edx+imm] field exists\", \"adding eax/esi recovers nothing\", \"merging would produce a 13-member table that no single decode supports\". Each is contradicted by the decode at 0x1405CC50..0x1405CC87.",
     "NOTE_earlier_scrub_mangled_this": "An earlier text-substitution pass corrupted this key into listing **true** findings as deleted false ones (\"+0x94 is REAL...\"). It was rewritten by hand. **A blanket string scrub over evidence is unsafe - it cannot tell a false claim from a true one that quotes it.**",
-    "0x14088E14_WRITER_FOUND": {
-      "status": "PROVEN_STATIC - 0x14088E14 has exactly two in-module writes; it is NOT a host-struct member",
-      "writes": {
-        "0x14030016": "`mov dword ptr [0x14088E14], eax` - **the populating store**",
-        "0x140307C6": "`mov dword ptr [0x14088E14], 0` - clears it"
+    "0x14088E14_WRITER_CENSUS": {
+      "status": "PROVEN_STATIC - control-validated, from the full Server.dll disassembly (real instruction boundaries)",
+      "SOURCE": "`evidence/native-server-full-disassembly-20260916.txt`, 148,661 lines, AT&T syntax with **no `0x` prefix on the address column** (`14030016:`). 66 occurrences of `0x14088e14`.",
+      "TWO_WRITES": {
+        "0x14030016": "`a3 14 8e 08 14  movl %eax, 0x14088e14` - the populating store (opcode a3 = mov moffs,eax)",
+        "0x140307C6": "`c7 05 14 8e 08 14 00 00 00 00  movl $0x0, 0x14088e14` - clears it"
       },
-      "reads": "dispatched at 0x1405CBD0 as `call [eax+0x20]`, guarded by `test ecx,ecx / je` at 0x1405CBCA",
-      "so": "it is populated by ordinary in-module code at 0x14030016, not by the GetServerAPI struct copy. That is why it never appeared among the 13 members.",
-      "METHOD_CAVEAT": "found by byte-scan + instruction-ownership snap. That snap printed many misaligned neighbours (`or eax, 0x14088e14` etc.) because it takes the first candidate start rather than the unique one; **only the two `mov [0x14088e14], ...` stores are trusted, and they were read as full instructions**. Do not trust the surrounding garbage lines.",
-      "THREE_GLOBALS_THREE_PROVENANCES_in_0x14088Dxx-Exx": {
-        "0x14088DC4": "created inside GetServerAPI (24,672 bytes via 0x140057CC), stored at 0x1405CD01",
-        "0x14088E14": "populated by ordinary module code at 0x14030016",
-        "0x14088E1C": "receives the return of `call 0x14007CC4` at 0x1405CBE2"
-      }
+      "64_LOADS_including_the_dispatch": {
+        "0x1405CBC4": "`movl 0x14088e14, %ecx` (CONTROL) then 0x1405CBD0 `ff 50 20  calll *0x20(%eax)` = vtable slot **+0x20**, guarded by `test ecx,ecx / je`"
+      },
+      "CONFIRMS": "the earlier byte-snap finding - **both writers are real**, and E14 is populated by ordinary module code, not by the GetServerAPI struct copy.",
+      "CORRECTION_to_my_own_classifier": "splitting store/load by a regex requiring `%reg` on the left counted only 1 store, because `movl $0x0, 0x14088e14` carries an **immediate** not a register. The honest totals are **2 stores, 64 loads**. In AT&T the destination is LAST, so `movl 0x14088e14, %ecx` is a LOAD - I had this inverted once.",
+      "the_prologue_scan_failed_its_control": "a 363-prologue forward scan reported **0 writes** but FAILED its control (it never reached the known load at 0x1405CBC4), so that zero carried no information and was discarded. **Use the full-disassembly artifact for census work - it has real instruction boundaries and needs no snapping.**"
     }
   }
 }
