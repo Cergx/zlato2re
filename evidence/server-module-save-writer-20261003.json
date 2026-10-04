@@ -1127,24 +1127,32 @@
         ],
         "not_yet_done": "the body continues past 0x140327A3; the chunk loop and state restore are still unread."
       },
-      "CHUNK_DISPATCH_LOOP": {
-        "status": "PROVEN_STATIC - the save chunk dispatch loop",
-        "THE_PATTERN": "the body repeats a fixed idiom: **push a tag literal, `calll 0x14006544` to read that chunk, and on a non-NULL result call a per-chunk consumer** with the buffer and `this`.",
-        "instances_seen": [
-          "0x140327FF pushl $0x1408FEFC / 0x14032804 calll 0x14006544  (then 0x14032815 pushl $0x22 / calll 0x14006830)",
-          "0x1403282A pushl $0x1408FF28 / 0x1403282F calll 0x14006544  -> success -> 0x14032842 calll 0x14031844",
-          "0x14032854 pushl $0x1408FF18 / 0x14032859 calll 0x14006544  -> success -> 0x1403286C calll 0x140319A0"
-        ],
-        "READER_AND_CONSUMERS": {
-          "0x14006544": "**the chunk reader** - takes the local buffer (`-0x6d0(%ebp)`), a tag literal, and `1`; result tested",
-          "0x14006830": "called with `0x22` (34) right after the first chunk read",
-          "0x14031844": "per-chunk consumer for the chunk at tag `0x1408FF28`",
-          "0x140319A0": "per-chunk consumer for the chunk at tag `0x1408FF18`"
+      "SEF_RECORD_LOOP_CORRECTION": {
+        "status": "PROVEN_STATIC - my previous claim was WRONG: this is a .sef LEVEL-RECORD loop, not a save-chunk loop",
+        "WHAT_I_SAID": "I recorded a \"save chunk dispatch loop\" whose literals were `0x1408FEFC`, `0x1408FF28`, `0x1408FF18`, `0x1408FEE4`, and inferred a \"second tag block\" below the one I had mapped. **Both inferences are false.**",
+        "WHAT_THE_BYTES_ARE": {
+          "0x1408FEA0": "`core.scr`",
+          "0x1408FEAC": "`levels\\multiplayer\\%s\\%s.sef`",
+          "0x1408FECC": "`levels\\single\\%s\\%s.sef`",
+          "0x1408FEE4": "`Can't open file '%s'`",
+          "0x1408FEFC": "`pack:`",
+          "0x1408FF00": "`doors:`",
+          "0x1408FF08": "`triggers:`",
+          "0x1408FF18": "`cell_groups:`   <- the literal at the 0x14031844 consumer",
+          "0x1408FF28": "`points_entrance:`  <- the literal at the 0x140319A0 consumer",
+          "0x1408FF38": "`persons:`",
+          "0x1408FF48": "`name:`",
+          "0x1408FF58": "`Saves`"
         },
-        "HEADER_FIELD_BEFORE_THE_LOOP": "`0x140327AC pushl $0x1408FEE4 / calll 0x1400607C` returns a **char pointer**, which is then copied by a **byte-at-a-time loop** (`0x140327D3 movb (%edi),%dl / addl $1,%edi / movb %dl,(%esi) / addl $1,%esi / testb %dl,%dl / jne`) into a stack buffer - i.e. **a C string is copied out of the parsed header**.",
-        "VTABLE_SURFACE": "`0x140327B9 movl $0x1408D770, -0x4a0(%ebp)` - the local object at `-0x4a0` takes vtable **`0x1408D770`**, and `0x140790B8` is pushed before `calll 0x1406BF2A`.",
-        "WHY_IT_MATTERS": "**this is the container reader a reimplementation must match.** The loop is tag-driven and uniform, so a reimplementation can iterate tags and dispatch, rather than hard-coding a chunk order. Two distinct consumers already identified (`0x14031844`, `0x140319A0`).",
-        "OPEN": "the tag literals `0x1408FEFC`, `0x1408FF28`, `0x1408FF18`, `0x1408FEE4` are **not** in the tag table I mapped at `0x1408FF64..0x14090004` - they sit just below it, so **there is at least a second tag block**. Read them before assuming the earlier table is complete."
+        "CORRECTED_READING": "`0x14006544` is **a record-keyword matcher, not a chunk reader**. The loop is a **probe-then-dispatch over `.sef` level-file records**: match a keyword (`pack:`, `doors:`, `triggers:`, `cell_groups:`, `points_entrance:`, `persons:`), and on a match call that record's handler. `0x14031844` handles `cell_groups:` and `0x140319A0` handles `points_entrance:`.",
+        "THE_FILE_FORMAT_IS_NOW_IDENTIFIED": "**`.sef` is the level-file format**, loaded as `levels\\multiplayer\\%s\\%s.sef` or `levels\\single\\%s\\%s.sef`, with `core.scr` as a companion script. That is a **newly named format** the project did not have.",
+        "WHAT_STILL_STANDS_FROM_LAST_TURN": "the **loop shape** is real and was described correctly: load the buffer object, `push 1; push 1; push <keyword literal>; calll 0x14006544; test %eax,%eax; je skip; call <per-record handler>`. Only the interpretation - save chunks vs `.sef` records - was wrong.",
+        "the_tag_table_is_UNRELATED": "the `BT_*` table at `0x1408FF64..0x14090004` is a **different thing** and still stands. What I called a \"second tag block\" is simply the string block immediately **preceding** it. **The tag table was not incomplete after all** - my inference came from bad addresses.",
+        "LESSON": "**reading the bytes at an address settles what it is; inferring its role from neighbours produced a whole-turn wrong conclusion.** I had the correct pattern and mislabelled the alphabet. One raw dump of 0x1408FEA0..0x1408FF64 - the same trick that settled the tag table - would have caught it, and I ran the consumer decode instead of the string decode.",
+        "WHAT_THE_KEYWORDS_ARE": "**they are GRAMMAR KEYWORDS, not save-chunk tags**: `pack:`, `doors:`, `triggers:`, `cell_groups:`, `points_entrance:`, `persons:`, `name:`, plus the terminator `}` and the prefix `cell_`. **This vocabulary IS the script grammar** - the token set a script parser matches against.",
+        "SO_this_may_be_the_scr_parser": "`0x14006544` is a **script key/token matcher** and this loop is the script parser's main dispatch. **If so, the `.scr` parser the project has chased for many iterations is here**, and its grammar is the keyword set above.",
+        "OPEN_scr_vs_sef": "The literal paths are **`.sef`** (`levels\\single\\%s\\%s.sef`, `levels\\multiplayer\\%s\\%s.sef`) while the grammar looks script-like and `core.scr` is its companion. **Whether `.sef` and `.scr` share one parser is not settled by these bytes.** Two readings remain open: one parser serving both, or `.sef` being a level-data dialect of the same grammar. **Do not assert they are the same file.**",
+        "the_sef_format_is_named": "**`.sef` is now a named level-file format**, alongside `core.scr`. The project had no name for it before this."
       }
     }
   },
