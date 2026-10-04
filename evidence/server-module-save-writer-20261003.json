@@ -1327,6 +1327,31 @@
             "0x140319A0_starts_after": "`0x140319A0` is a **separate function**: the `}` path returns at `0x1403199A`, then `nop` padding at `0x1403199D..0x1403199F`, then `0x140319A0` opens with an SEH prologue (`pushl %ebp / movl %esp,%ebp / pushl $-0x1 / pushl $0x140757ae / movl %fs:0x0,%eax`). **Not a continuation of `0x14031844`.**"
           },
           "capacity_note": "`0x1CE0` is only ever compared against the count (`cmpl 0x1ce0(%edx),%eax / jge`), never loaded otherwise, and **no grow/realloc helper is called in the decoded range** before the compare. So: **PROVEN** - the append is skipped when count >= `0x1CE0`, with no error path. *STRONG_INFERENCE* - `0x1CE0` is a capacity. Whether a grow helper exists elsewhere (outside this function) is unchecked."
+        },
+        "points_entrance_0x140319A0__GRAMMAR_FULL": {
+          "status": "PROVEN_STATIC - full grammar recovered; both block parsers are now implementable",
+          "BOUND": "**true extent is `0x140319A0..` past `0x14031AA2`**, not the 78 instructions I first stopped at. The `retl $0x4` at `0x14031A9F` is an **early-exit** path (`testl %eax,%eax / je 0x14031B5A` on the alloc result, and the skip path at `0x14031A78`); the main path does `jmp 0x14031AA2` **past** it.",
+          "GRAMMAR": [
+            "tokenise (`0x1400664C`); `}` (`0x7D`) -> `je 0x14031B4C` = **end of block**",
+            "inlined strcmp on `name:` (`0x140319F8`); mismatch -> `jne 0x14031A78` = **skip, continue looping**",
+            "parse the name as a quoted string (`pushl $0x22`, `0x14006830`)",
+            "expect `{` (`0x14006778`)",
+            "`xorl %eax,%eax; push %eax; push %eax; pushl $0x1; pushl $0x198; calll 0x140057CC` -> **allocate a 408-byte child object**; NULL -> bail at `0x14031B5A`",
+            "`movl $0x0, 0x190(%eax)` = **count = 0**; `movl $0x32, 0x194(%eax)` = **capacity = 50**",
+            "per-record loop: append the name (`0x14005E78`), tokenise, then `pushl $0x5 / pushl $0x1408FF54 / calll 0x14074330` -> **`0x1408FF54` = `cell_`**, so each record carries a **`cell_` reference** matched by helper `0x14074330` with length 5",
+            "if that helper returns nonzero the record is **skipped** (`jne` past the store)",
+            "`calll 0x14006BF4` -> **reads a TRIPLE**: `%eax`, `-0x2c(%ebp)`, `-0x28(%ebp)`",
+            "append at stride **12**: `movl %edx,(%ebx,%esi,1)`, `movl %ecx,0x4(%ebx,%esi,1)` with `esi` pre-scaled to `12*index`; count incremented via `movl %eax,0x190(%ebx)`",
+            "capacity guard `cmpl 0x194(%ebx),%esi / jge` -> **skip the append when full** (50 points max, no error)",
+            "`}` ends the block; EOF (`[parser+0x118] == 0`) also exits"
+          ],
+          "KEY_DIFFERENCE_FROM_cell_groups": "**`0x14006BF4` is a TRIPLE reader, not a pair.** In `cell_groups:` only two of its results are consumed (x, y); here **three** are (x, y, z). Capacity is **50**, not a load from `0x1CE0`. Records are stored **contiguously at stride 12**, and each carries a **`cell_` reference** rather than a direction id.",
+          "OPEN": [
+            "the exact base offsets of the three parallel arrays relative to the object (the SIB displacements are 0 and 4 off `ebx+esi`, so the three values are contiguous 12-byte records, but the absolute base was not captured)",
+            "the return convention of `0x14074330` beyond the nonzero=skip branch",
+            "the remainder of the function past `0x14031B4C`"
+          ],
+          "IMPLEMENTABLE": "**Both block parsers are now implementable without the disassembly.** `cell_groups:` -> `name:` `{` `position` `direction` `}`, 12-byte (x,y,direction) records, silent skip on unknown keyword, `}` returns. `points_entrance:` -> `name:` `{` `cell_` triple (x,y,z), stride 12, capacity 50, `}` returns."
         }
       }
     }
