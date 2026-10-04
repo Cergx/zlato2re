@@ -618,13 +618,20 @@
             "unparsed": 0
           },
           "control": "0x14058E19 -> slot +0x2C : **PASS**",
-          "conclusion": "the vtable has **>=12 methods**, but **Server.dll only ever calls slot 11**. So this host object is effectively a SINGLE-METHOD interface from this module's side: 7 of its 7 call sites are the same query. **A reimplementation needs to implement exactly one method of it** — the others exist for the host's other consumers, not for Server.dll.",
+          "conclusion": "**7 of 7 call sites use slot 11 - the only method used through this global.** The vtable must hold >=12 entries (0x2C/4 + 1) by construction, but that is an upper bound from the index, not an observation of 12 methods. For reimplementation only the slot-11 shape matters.",
           "contrast": "this is the OPPOSITE shape to 0x14088E24, whose 261 load sites spread across TWO slots with distinct contracts (create vs drain). The host interface set is mixed: some objects are broad and barely used, some are narrow and heavily used.",
           "what_remains_for_this_object": "the CONTENT of the 8-byte result pair at slot 11 - the shape is settled, the meaning is not",
           "not_proven": [
             "what the result pair contains",
             "whether the other 11 slots are ever used by other Server.dll code paths not in .text/.text1"
           ]
+        },
+        "CORRECTION_bound_vs_observation": {
+          "status": "PROVEN_STATIC - what was OBSERVED vs what was INFERRED",
+          "observed": "**exactly one distinct slot offset, +0x2C, across 7 of 7 load sites.** That is the whole of the evidence about this object's use.",
+          "inferred_not_observed": "the \"**>=12 methods**\" figure is an **UPPER BOUND implied by the slot INDEX** (0x2C/4 + 1), not an observation of 12 distinct methods. Nothing here proves the other 11 entries are virtual methods at all - they could be data, padding, or methods only the host calls. An earlier phrasing (\"query interface with >=12 methods\") overstated this and is withdrawn.",
+          "correct_statement": "**7 of 7 load sites dispatch slot 11, so slot 11 is the ONLY method used through this global.** The vtable is at least 12 entries long by construction; its contents are UNOBSERVED.",
+          "implication_for_reimplementation": "only the slot-11 call shape needs reproducing: `(handle, &result8)` with the caller zeroing the result and both guard pointers checked. Whether the vtable has 12 entries or 12 real methods does not change that work."
         }
       }
     }
