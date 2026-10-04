@@ -1880,6 +1880,18 @@
       "plus_the_second_block_0x1405CC88..0x1405CCCA": "+0x1C->DE4, +0x24->DFC, +0x34->E10, +0x40->E0C, +0x4C->E08, +0x70->DF0, +0x74->DEC, +0x84->DF4 (ecx/edx-sourced)",
       "only_genuinely_absent": "**+0x08** - the old record's one error. +0x10, which it missed, is a member.",
       "status": "CLOSED - 13 members verified; both records reconciled into one list"
+    },
+    "plus_0x08_IS_UNRESOLVED_NOT_ABSENT": "SUPERSEDED - see HANDLERS_DECODED: +0x08 is genuinely ABSENT",
+    "HANDLERS_DECODED": {
+      "status": "PROVEN_STATIC - all three state handlers decoded end to end; +0x08 is now genuinely absent",
+      "search_scope": "GetServerAPI's own body 0x1405CBF0..ret 0x1405CD2E, plus all three installed handlers decoded from their prologues to their `ret`. **Zero `[edx + imm]` reads in any handler.**",
+      "plus_0x08_VERDICT": "**ABSENT** - and now the claim is earned: previously I had only searched the export body and recorded it UNRESOLVED. The three handlers are the remaining place such a read would live, and they are tiny stubs with none.",
+      "0x1405CB94_state_+0x08": "`mov ecx,[0x14088DC4]` -> `mov eax,[ecx]` -> **`call [eax+0x24]`**; then if the global is non-null `push 1 / call 0x1405D3AC` (conditional release), `mov [0x14088DC4], 0` (clears it), `jmp 0x14038CCC`. 25 instructions.",
+      "0x1405CBC4_state_+0x0C": "if `[0x14088E14]` non-null -> **`call [eax+0x20]`**; then `mov ecx,[esp+4] / call 0x14007CC4` and the result is stored to **`0x14088E1C`**; then `call 0x1402A2A4`; `ret 4`. 11 instructions.",
+      "0x1405CD60_state_+0x04": "`call 0x14042464`, `call 0x1400F924`, then `mov ecx,[0x14088DC4] / mov eax,[ecx] / **`call [eax+0x20]`**; `ret`. 6 instructions.",
+      "THE_SIBLING_KEY_WAS_RIGHT": "`native_server_api_handlers_20260914` in native-lvl-binary-blocks.json described 0x1405CB94 calling 0x14088DC4 slot +0x24 with release via 0x1405D3AC, and 0x1405CBC4 calling 0x14088E14 slot +0x20 storing a result at 0x14088E1C. **Every detail checks out.** That record was correct and I nearly overwrote it with an unverified claim - the review that blocked that was right.",
+      "NEW_GLOBALS_NOT_IN_THE_HOST_13": "**0x14088E14** (dispatches slot +0x20) and **0x14088E1C** (receives the result of `0x14007CC4`) are touched here but are **not** host-struct members, so they come from somewhere else - open question.",
+      "slot_11_chain_is_separate": "the slot-11 chain (DF0->DEC plus E08/E0C/E10) belongs to the HOST object and is unrelated to these +0x20/+0x24 calls on 0x14088DC4 / 0x14088E14."
     }
   }
 }
