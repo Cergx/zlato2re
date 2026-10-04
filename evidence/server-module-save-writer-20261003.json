@@ -1214,7 +1214,10 @@
           "+0x118": "EOF flag (set on exhaustion; ALSO zeroed by the token matcher on a match attempt)"
         },
         "NOTEWORTHY": "`+0x118` does double duty: it is the **EOF flag** here and the **string cursor B** that the token matcher zeroes on a match attempt. **One field, two roles** - do not assume one offset means one concept when reading this object.",
-        "REIMPLEMENTATION_NOTE": "a reimplementation needs: load the file into a buffer, keep cursor/end/eof, advance on read, and count lines on 0x0A. **EOF is end-of-buffer, not end-of-file-at-read-time.**"
+        "REIMPLEMENTATION_NOTE": "a reimplementation needs: load the file into a buffer, keep cursor/end/eof, advance on read, and count lines on 0x0A. **EOF is end-of-buffer, not end-of-file-at-read-time.**",
+        "IT_IS_AN_fread_NOT_A_CHAR_READER": "**`0x140062E0` is a bulk `read(dest, count)` — `fread`-like — not a single-character reader.** `ebx = 0x14(%esp)` is the **byte count** and `rep movsl` / `rep movsb` copy that many bytes. The caller at `0x1400666F` happens to pass `1`, which is why it looked character-at-a-time.",
+        "EOF_SEMANTICS_REFINED": "when `base + cursor > end` it sets `+0x118 = 1` and **clamps the count to what remains**. So **a short read at EOF delivers a PARTIAL token rather than zero-filling** — a trailing token with no newline survives, **provided the caller checks the count / EOF flag.** A reimplementation must therefore not assume a read past EOF yields zero.",
+        "PLUS_0x108_CONFIRMED": "`+0x108` is a **line counter**: `cmpb $0x0a,%al / addl $1,0x108(%edx)` — increments per newline."
       }
     }
   },
@@ -1421,7 +1424,9 @@
         "note": "**Capture 1's `dxwnd.log` no longer exists on disk.** The disposable tree is reset between runs, so the file now present at `runtime/disposable/work/game/dxwnd.log` belongs to **capture 2** (`...025917.626737Z-2033c8c8`) and contains **only** `GetTempFileNameA` with `PrefixString=gl_fnt` - **no `IDirectDrawSurface7::Lock`**. The DirectDraw locks at 1024x768x16 for **capture 1** were observed directly in an earlier turn, before the reset overwrote them; that observation is now the ONLY record and is not independently re-checkable from the file.",
         "so_the_stage_comparison_rests_on": "capture 1 = direct observation of an active render loop (surface locked, ESC/Ctrl/TAB polling); capture 2 = the surviving file, font temp files only, no surface lock. **Capture 1 reached further than capture 2.**",
         "consequence_for_the_routing_negative": "**capture 1 is the stronger evidence** - its zero for loose script files is bounded by \"reached rendering\", which is still short of the menu but materially further than capture 2's font-loading stage. The two do **not** corroborate each other; capture 1 stands alone and capture 2 only adds a weaker, earlier-stage instance of the same zero.",
-        "recorded_as_a_limitation": "the original evidence for capture 1 was overwritten by the harness's own reset, so it cannot be re-verified without another capture - which this branch has closed. Recorded as a known evidence-provenance limitation, not glossed."
+        "recorded_as_a_limitation": "the original evidence for capture 1 was overwritten by the harness's own reset, so it cannot be re-verified without another capture - which this branch has closed. Recorded as a known evidence-provenance limitation, not glossed.",
+        "SOFTENED_STAGE_CLAIM": "**Capture 1's stage is claimed from observation only and is no longer independently checkable.** Its `dxwnd.log` was overwritten by the disposable reset. The routing bound should therefore be read as: *capture 1 was observed to reach a render loop (DirectDraw surface locked, ESC/Ctrl/TAB polling) before the reset destroyed the log; that observation cannot be re-verified from disk.* **Capture 2's stage IS checkable** from the surviving file. Do not treat the two as equally evidenced.",
+        "log_recoverable": "**No - capture 1's log is unrecoverable.** Only the PML/CSV survive; `dxwnd.log` lived in the disposable work tree and was reset. Recovering it would require another capture, which this branch has closed."
       }
     }
   }
