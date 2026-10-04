@@ -24,27 +24,37 @@ PROCMON = ROOT / ".vendor/sysinternals-procmon/Procmon64.exe"
 # down mid-experiment. Refuse to start below the floor, and always stop the
 # capture on failure paths.
 MIN_FREE_BYTES = 15 * 1024 ** 3          # 15 GB, per the overnight instruction
-PROCmon = None                            # set below; kept for clarity
 
 
 def _free_bytes(path):
-    """Free space on the volume holding `path`, or None if unavailable."""
+    """Free space on the volume holding `path`, or None if unavailable.
+
+    Uses an ABSOLUTE path: `shutil.disk_usage` raises on a relative path on
+    Windows, which previously made this return None and turned the guardrail
+    into a silent no-op.
+    """
     try:
         import shutil
-        probe = pathlib.Path(path)
-        while not probe.exists() and probe.parent != probe:
+        probe = Path(path).resolve()
+        if not probe.exists():
             probe = probe.parent
-        usage = shutil.disk_usage(str(probe))
-        return usage.free
-    except Exception:
-        return None
+        return int(shutil.disk_usage(str(probe)).free)
+    except Exception as exc:
+        return {"error": f"{type(exc).__name__}: {exc}"}
 
 
 def assert_capture_headroom(path, min_free=MIN_FREE_BYTES):
-    """Refuse a capture that could fill the disk. Returns the free bytes."""
+    """Refuse a capture that could fill the disk. Returns the free bytes.
+
+    FAILS CLOSED: if the free space cannot be determined the capture is
+    refused. A guardrail that silently allows when it cannot measure is worse
+    than no guardrail at all.
+    """
     free = _free_bytes(path)
-    if free is None:
-        return None
+    if isinstance(free, dict):
+        raise SystemExit(
+            'REFUSING CAPTURE: free space could not be determined (%s). A guardrail '
+            'that cannot measure must not allow a capture.' % free["error"])
     if free < min_free:
         raise SystemExit(
             'REFUSING CAPTURE: free space %.1f GB is below the %d GB floor at %s. '
@@ -68,6 +78,23 @@ def _sha256(path):
 
 def _write_manifest(path, manifest):
     path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+
+
+
+def _stage(manifest, stage, detail=None):
+    """Record which stage the runner reached, so a failure names it.
+
+    Previously a failure surfaced only as a bare `lifecycle_failed`, which cost a
+    full investigation to attribute (it was actually an ImportError upstream).
+    This stamps an explicit stage trail on every terminal transition.
+    """
+    trail = manifest.setdefault("stage_trail", [])
+    entry = {"stage": stage, "utc": dt.datetime.now(dt.timezone.utc).isoformat()}
+    if detail:
+        entry["detail"] = str(detail)[:400]
+    trail.append(entry)
+    manifest["last_stage"] = stage
+    return manifest
 
 
 def _read_manifest(run_dir):
@@ -276,23 +303,53 @@ def _stop_capture(procmon, pid):
             os.path.normcase(os.path.abspath(matching_pid[0][1])) != expected):
         return {"status": "stop_failed", "reason": "refusing all-instance termination with ambiguous Procmon inventory",
                 "process_inventory": active}
+    # Procmon runs ELEVATED (the harness launches it via -Verb RunAs), so an
+    # unelevated `-terminate` silently fails to stop it and the PML keeps
+    # growing. Verified on this host: elevated `taskkill /PID <pid> /F` works,
+    # the unelevated `-terminate` does not. Escalate rather than leaving a
+    # capture running between experiments.
+    result = None
+    escalate = None
     try:
         result = subprocess.run([str(procmon), "-terminate", "-quiet"], cwd=ROOT,
                                 stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                                 stderr=subprocess.PIPE, text=True, timeout=30, check=False)
     except (OSError, subprocess.SubprocessError) as exc:
-        return {"status": "stop_failed", "error": f"{type(exc).__name__}: {exc}",
-                "process_inventory": _procmon_processes()}
+        result = None
+        escalate = f"unelevated terminate raised {type(exc).__name__}: {exc}"
+
+    if result is not None:
+        deadline = time.monotonic() + 5
+        while time.monotonic() < deadline:
+            if all(p != pid for p, _ in _procmon_processes()):
+                return {"status": "stopped", "returncode": result.returncode,
+                        "stdout": result.stdout, "stderr": result.stderr,
+                        "method": "unelevated_terminate",
+                        "other_procmon_instances": _procmon_processes()}
+            time.sleep(0.25)
+
+    # escalate: elevated taskkill, verified to work on this host
+    try:
+        tk = subprocess.run(
+            ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
+             f"Start-Process taskkill.exe -ArgumentList '/PID {pid} /F' -Verb RunAs "
+             f"-Wait -ErrorAction SilentlyContinue"],
+            cwd=ROOT, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE, text=True, timeout=60, check=False)
+        escalate += f" | elevated taskkill rc={tk.returncode}"
+    except (OSError, subprocess.SubprocessError) as exc:
+        escalate += f" | elevated taskkill raised {type(exc).__name__}: {exc}"
     deadline = time.monotonic() + 15
     while time.monotonic() < deadline:
         remaining = _procmon_processes()
         if all(p != pid for p, _ in remaining):
-            return {"status": "stopped", "returncode": result.returncode,
-                    "stdout": result.stdout, "stderr": result.stderr,
-                    "other_procmon_instances": remaining}
+            return {"status": "stopped", "method": "elevated_taskkill",
+                    "escalation": escalate, "other_procmon_instances": remaining}
         time.sleep(0.25)
-    return {"status": "stop_failed", "returncode": result.returncode,
-            "stdout": result.stdout, "stderr": result.stderr,
+    return {"status": "stop_failed", "escalation": escalate,
+            "returncode": result.returncode if result else None,
+            "stdout": result.stdout if result else None,
+            "stderr": result.stderr if result else None,
             "process_inventory": _procmon_processes()}
 
 
@@ -725,6 +782,7 @@ def _finish_capture(run_dir, procmon, pml):
             "census_performed": False, "reason": "capture could not be safely stopped"}
     else:
         manifest["status"] = "procmon_stopped"
+        _stage(manifest, "procmon_stopped")
         _write_manifest(manifest_path, manifest)
         try:
             exported = _export_csv(run_dir, procmon, pml)
@@ -770,12 +828,16 @@ def _finish_capture(run_dir, procmon, pml):
         manifest["status"] = "write_monitor_invalid"
     elif lifecycle.get("status") == "failed":
         manifest["status"] = "lifecycle_failed"
+        _stage(manifest, "lifecycle_failed")
     elif lifecycle.get("status") == "partial_render_unverified":
         manifest["status"] = "partial_render_unverified"
+        _stage(manifest, "partial_render_unverified")
     elif lifecycle.get("status") == "not_started":
         manifest["status"] = "lifecycle_not_started"
+        _stage(manifest, "lifecycle_not_started")
     elif lifecycle.get("status") == "complete":
         manifest["status"] = "complete"
+        _stage(manifest, "complete")
     else:
         manifest["status"] = "lifecycle_failed"
     manifest["completed_utc"] = dt.datetime.now(dt.timezone.utc).isoformat()
@@ -845,6 +907,7 @@ def continue_run(run_id, timeout=90):
             proof = _capture_preflight(run_dir, pml, manifest)
         except Exception as exc:
             manifest["status"] = "capture_preflight_failed"
+            _stage(manifest, "capture_preflight_failed")
             manifest["capture_preflight_error"] = f"{type(exc).__name__}: {exc}"
             stop = _stop_preflight_capture(procmon)
             manifest["procmon_stop"] = stop
@@ -865,6 +928,7 @@ def continue_run(run_id, timeout=90):
             raise RuntimeError(f"capture preflight failed; game launch refused: {exc}") from exc
         manifest["procmon_capture"] = proof
         manifest["status"] = "capture_verified"
+        _stage(manifest, "capture_verified")
         manifest["capture_verified_utc"] = dt.datetime.now(dt.timezone.utc).isoformat()
         manifest["canary"] = _emit_canary(run_dir)
         _write_manifest(manifest_path, manifest)
