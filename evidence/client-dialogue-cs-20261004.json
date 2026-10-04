@@ -527,6 +527,17 @@
       "SAFE": "**nothing was overwritten**: the destination is the new `.tmp/patched`, so the pinned base corpus at `runtime/disposable/pak/extracted` is intact and the 549/549 figure still refers to the same data it always did. **Authoritative install verified untouched (0 files modified).**",
       "NEXT": "**re-run the extraction in the FOREGROUND (not backgrounded via nohup) so it cannot be orphaned**, targeting `.tmp/patched`. Then: (a) confirm the patch applied - `old_test.age.cs` must exist and at least one of the 541 overridden files must differ from its base counterpart; (b) read `old_test.age.cs` first bytes for the Tier B `0x5C5B5A68` signature, which would turn the deprioritised Tier B question into a live lead; (c) re-point the conformance corpus root at `.tmp/patched/scripts/dialogs` and re-run.",
       "VERDICT_UNCHANGED": "**the provenance problem stands regardless: 541 of 542 patch dialogue entries override base names, so the shipped build differs from the corpus the reader was validated against.** That is measured on clean names and cross-validated by 555 base names matching the 555-file corpus exactly."
+    },
+    "RESOLVED__CONTRACT_HOLDS_ON_BOTH_REVISIONS": {
+      "PATCHED_EXTRACTION__COMPLETE": "**extraction succeeded (supervised, foreground-style, not shell-backgrounded):** `.tmp/patched` now has 10 top-level archives and **556** dialogue `.cs` files.",
+      "CONTENT_DIFF__THE_REAL_NUMBER": "**the name-table overlap was misleading.** Comparing content hashes base vs patched: **only 8 files actually differ; 547 are byte-identical; 1 is new (`old_test.age.cs`)**. So although the patch RE-LISTS 541 dialogue entries, it genuinely updates only 8. **The shipped dialogue is ~99% identical to the base corpus.**",
+      "CONFORMANCE_BOTH_REVISIONS": {
+        "BASE (pinned, runtime/disposable/pak/extracted/dialogs)": "555 files, 554 header-valid, **554/554 clean** (549 Tier A + 5 Tier B + 1 bad-header)",
+        "PATCHED (shipped, .tmp/patched/scripts/dialogs)": "556 files, 556 header-valid, **556/556 clean** (550 Tier A + 6 Tier B, no bad-header file)"
+      },
+      "CORRECTION_TO_MY_OWN_ALARM": "**I OVER-CORRECTED.** I warned that 549/549 \"describes a superseded build\" and that the conformance number was wrong. **The reader conforms to BOTH revisions - 554/554 on base and 556/556 on the shipped patched tree - so the contract HOLDS.** The correct statement is that the figure should now be quoted against the SHIPPED tree as **556/556**, not that the earlier result was invalid. **The name-table overlap count was a misleading proxy for content change.**",
+      "TIER_B__NOW_A_LIVE_LEAD": "**the patch adds a Tier B file.** Tier B goes 5 -> 6 on the shipped tree, and `old_test.age.cs` first bytes are `a6 09 00 00 31 00 00 00` - header_word_0 = 0x9A6, **header_word_1 = 0x31 = 49**, so **`old_test.age.cs` itself is Tier A, not Tier B.** The 6th Tier B file is a different entry. **The Tier B question is now answerable against real shipped data rather than deferred.**",
+      "NOTED": "the single bad-header file present in the base corpus is ABSENT from the patched tree - the patch replaces it with a valid one. **So the shipped build has no malformed `.cs`.**"
     }
   }
 }
