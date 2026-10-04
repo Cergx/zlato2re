@@ -4221,8 +4221,10 @@
       "what_is_actually_true": {
         "launch_succeeded": "yes - launcher.json recorded pid 17028 and the PML reached 445,883,166 bytes",
         "still_running": "NO - PowerShell Get-Process reports not running",
-        "so": "the capture produced **real data** for roughly a minute but the process has since exited, so the PML is **finalised/incomplete** and this run cannot answer the routing question without a fresh, completed capture."
-      }
+        "so": "**The PML contains ZERO game activity and must NOT be analysed as the experiment.** It was written 06:58-06:59, **before any game launch**, so its ~445 MB is **background OS noise only**. There are no GoldenLand file opens in it. Treat it as a launch-mechanism smoke test only - it proved the helper and the backing file work."
+      },
+      "launch_succeeded": "yes as a **launch mechanism** - launcher.json recorded pid 17028 and the PML grew to 445,883,166 bytes. It proved nothing about the game.",
+      "handoff_expectation": "the harness canary/preflight should **reject** a capture with no game activity; if it accepts one, that is itself a validation gap worth recording, since a capture without game opens would otherwise pass as an experiment."
     },
     "POLICY": "Use the host's existing configuration as-is: elevated **project-local** helpers are permitted when they complete noninteractively. **Do not change UAC or any security policy, do not bypass anything, and do not interact automatically with an unexpected security prompt** - if a prompt ever does appear unattended, stop and record it rather than dismissing or accepting it."
   }
