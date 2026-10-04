@@ -1007,10 +1007,25 @@
             "QUOTED_FALSE_TEXT_NOTE": "`WHAT_I_CLAIMED_FALSE` quotes my own false sentences verbatim, and `NOTE_earlier_scrub_mangled_this` quotes the corrupted text. Those strings are **deliberate quotations inside sentences that label them false** - they are not live claims. Do not \"clean\" them by substitution."
           },
           "status": "PROVEN_STATIC (scoped) - all three handlers decoded; +0x08 not read. NOTE 0x1405CB94 has **no `ret`** - it ends `jmp 0x14038CCC` at 0x1405CBBC, so its body was followed one level. 0x1405CBC4 follows that jmp plus three `nop`s, so it is contiguous with it, not an independent function.",
-          "VALIDATED_SCOPE": "GetServerAPI body 0x1405CBF0..ret 0x1405CD2E; the three handler stubs; and the tail target 0x14038CCC (160 insns). **All registers** (eax,ecx,edx,ebx,esi,edi,ebp,eip), not just edx. Zero `[reg + 0x08]` matches."
+          "VALIDATED_SCOPE": "GetServerAPI body 0x1405CBF0..ret 0x1405CD2E; the three handler stubs; and the tail target 0x14038CCC (scanned length is window-dependent: 99 insns in one run, 160 in another; neither ended at a `ret`, so do not read either as a function size). **All registers** (eax,ecx,edx,ebx,esi,edi,ebp,eip), not just edx. Zero `[reg + 0x08]` matches."
         },
         "SUPERSEDED_STATEMENTS_REMOVED": "These FALSE statements were removed outright (not annotated): \"no esi/eax write from an [edx+imm] field exists\", \"adding eax/esi recovers nothing\", \"merging would produce a 13-member table that no single decode supports\". Each is contradicted by the decode at 0x1405CC50..0x1405CC87.",
-        "NOTE_earlier_scrub_mangled_this": "An earlier text-substitution pass corrupted this key into listing **true** findings as deleted false ones (\"+0x94 is REAL...\"). It was rewritten by hand. **A blanket string scrub over evidence is unsafe - it cannot tell a false claim from a true one that quotes it.**"
+        "NOTE_earlier_scrub_mangled_this": "An earlier text-substitution pass corrupted this key into listing **true** findings as deleted false ones (\"+0x94 is REAL...\"). It was rewritten by hand. **A blanket string scrub over evidence is unsafe - it cannot tell a false claim from a true one that quotes it.**",
+        "0x14088E14_WRITER_FOUND": {
+          "status": "PROVEN_STATIC - 0x14088E14 has exactly two in-module writes; it is NOT a host-struct member",
+          "writes": {
+            "0x14030016": "`mov dword ptr [0x14088E14], eax` - **the populating store**",
+            "0x140307C6": "`mov dword ptr [0x14088E14], 0` - clears it"
+          },
+          "reads": "dispatched at 0x1405CBD0 as `call [eax+0x20]`, guarded by `test ecx,ecx / je` at 0x1405CBCA",
+          "so": "it is populated by ordinary in-module code at 0x14030016, not by the GetServerAPI struct copy. That is why it never appeared among the 13 members.",
+          "METHOD_CAVEAT": "found by byte-scan + instruction-ownership snap. That snap printed many misaligned neighbours (`or eax, 0x14088e14` etc.) because it takes the first candidate start rather than the unique one; **only the two `mov [0x14088e14], ...` stores are trusted, and they were read as full instructions**. Do not trust the surrounding garbage lines.",
+          "THREE_GLOBALS_THREE_PROVENANCES_in_0x14088Dxx-Exx": {
+            "0x14088DC4": "created inside GetServerAPI (24,672 bytes via 0x140057CC), stored at 0x1405CD01",
+            "0x14088E14": "populated by ordinary module code at 0x14030016",
+            "0x14088E1C": "receives the return of `call 0x14007CC4` at 0x1405CBE2"
+          }
+        }
       }
     }
   }
