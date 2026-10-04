@@ -454,14 +454,23 @@
           "upgrade": "slot +0x08 consume-and-clear: 1-site INFERENCE -> 2-site PROVEN pattern. Release vs dequeue vs destroy remains UNDISTINGUISHED.",
           "remaining": "confirm across a sample of the remaining 169 sites of +0x08 and 86 of +0x04"
         },
-        "SAMPLE_ATTEMPT_ABORTED": {
-          "status": "ABORTED - the sampler failed its own control; NO cross-site claim is made",
-          "what_happened": "sampling 24 of the 171 `+0x08` sites classified 23 as \"no-clear\" and 1 as \"no-clear/no-guard\" - which would have REFUTED the consume-and-clear shape.",
-          "but_the_control_failed": "the known site **0x1400179A was classified \"no-clear\"**, yet it demonstrably clears: `0x1400179D mov dword ptr [edi + 0xC], 0`. The classifier is wrong, so the 23/24 result is an artefact and carries no information.",
-          "the_bug": "the sampling window was built from the **global load** index `k` rather than the **dispatch** index, so the slice `insns[win:k+3]` ended BEFORE the call and never reached the post-call clear. Same family as the earlier \"slots/sites scoped inside the section loop\" defect: a window computed from the wrong anchor.",
-          "lesson": "**a cross-check that contradicts an established fact is a reason to test the checker first.** The result looked like a clean, reportable refutation; only because 0x1400179A and 0x14002281 were known good could the error be caught at all.",
-          "what_stands": "nothing changed - slot +0x08 remains **confirmed at exactly two sites** (0x1400179A, 0x14002281). The cross-check across the other 169 sites is **still open**, and this attempt provides no evidence either way.",
-          "fix_for_next_attempt": "anchor the sample window on the DISPATCH instruction index (idx[n.address]), not the load index"
+        "CROSS_SITE_CHECK_COMPLETED": {
+          "status": "PROVEN_STATIC - sampled 24 of the 171 +0x08 sites; the consume-and-clear shape is COMMON, not universal",
+          "method": "deterministic sample (every 7th site, no RNG); window anchored on the **dispatch** index and clamped to the instruction list",
+          "controls": "both hand-verified dispatches classify correctly: 0x1400179A and **0x1400228A** (note 0x14002281 is the GLOBAL LOAD, not the dispatch - an earlier control constant used the load address and so could never match) -> **PASS**",
+          "distribution": {
+            "clear/guard": "18 of 24",
+            "no-clear/guard": "5 of 24",
+            "no-clear/no-guard": "1 of 24"
+          },
+          "finding": "**18 of 24 sampled sites (75%) show consume-and-clear.** The NULL guard is near-universal (23 of 24), but the clear-after-call is NOT - 6 sampled sites dispatch without zeroing the field. So slot +0x08 is **usually** a consume-and-clear, and the earlier \"consume-and-clear\" wording needs the qualifier.",
+          "revised_semantics": "slot +0x08 takes one pointer argument behind a NULL guard. In the majority of sampled sites the source field is then zeroed - a drain/release shape. In the minority it is not cleared, so the same slot is either called on a field the caller owns, or cleared by a path outside the sampled window.",
+          "not_proven": [
+            "which of the 6 non-clearing sites differ structurally, or why",
+            "release vs dequeue vs destroy",
+            "the 86 +0x04 sites (not sampled)"
+          ],
+          "caveat": "a 24-site sample of 171 (14%); the ratio should not be treated as exact."
         }
       }
     }
