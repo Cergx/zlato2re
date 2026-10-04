@@ -4331,6 +4331,26 @@
         },
         "CORRECTION_on_the_escalation": "the live test returned `method: unelevated_terminate` and never reached escalation, so **the escalation path remains UNTESTED** - it is now fixed but not verified. Do not claim it works.",
         "pml_size_note": "in the live test the PML went 402,653,184 -> 352,649,093, i.e. it **shrank** on finalisation. **A size decrease after a clean stop is expected**, not a contradiction - I had previously treated a shrink as suspicious, which was wrong for a finalised backing file."
+      },
+      "CHECK_3_export_csv_RESOLVED": {
+        "status": "FIXED AND VERIFIED - the export blocker is cleared",
+        "ROOT_CAUSE": "the command was missing **`-accepteula`**. A bare `-openlog` made Procmon wait on a licence prompt, which is what looked like a hang. **Export was never slow - it was blocked on UI.**",
+        "changes": [
+          "added `-accepteula` to the `-openlog/-saveas` invocation",
+          "wrapped the call in try/finally that stops any Procmon it spawned via the verified `_stop_capture`, and records the cleanup in `manifest[\"procmon_export_cleanup\"]`",
+          "timeout made an explicit `EXPORT_TIMEOUT_SECONDS = 900` constant and reported in the result"
+        ],
+        "TIMED_VERIFICATION": {
+          "pml": "runs/stoptest/capture.pml, 0.33 GB",
+          "result": "EXPORT OK in **4.9 seconds**",
+          "csv": "143,388,720 bytes",
+          "procmon after": "**none - not stranded**",
+          "clean_stop": "the finally-block cleanup path ran without raising"
+        },
+        "CORRECTION_to_my_own_diagnosis": "I recorded `_export_csv` as **\"HANGS and leaves Procmon running\"**. The hang diagnosis was **wrong** - it was not hanging, it was blocked on a licence prompt, and a bare PML export completes in seconds. **The stranding observation was real** and the finally-block is what now guarantees it cannot recur. 813,605 rows exported cleanly, so the conversion itself is fine at this size.",
+        "routing_still_open": "this PML is **background noise only** - of 813,605 rows, 509,380 are Procmon64 itself and **GoldenLand.exe has 0 events**. So file routing is **NOT answered**; it needs a real menu-stage capture, which this fix now unblocks.",
+        "export_cost_for_budgeting": "0.33 GB PML -> 4.9s and 143 MB CSV. Budget export time when sizing a capture.",
+        "tests": "17/17 harness tests pass; syntax OK"
       }
     }
   }

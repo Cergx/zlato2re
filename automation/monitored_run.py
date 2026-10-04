@@ -23,6 +23,7 @@ PROCMON = ROOT / ".vendor/sysinternals-procmon/Procmon64.exe"
 # real disk-exhaustion risk, and a capture that fills the disk can take the host
 # down mid-experiment. Refuse to start below the floor, and always stop the
 # capture on failure paths.
+EXPORT_TIMEOUT_SECONDS = 900   # a full-system PML can take many minutes to convert
 MIN_FREE_BYTES = 15 * 1024 ** 3          # 15 GB, per the overnight instruction
 
 
@@ -764,12 +765,35 @@ def _export_csv(run_dir, procmon, pml):
     csv_path = run_dir / "procmon/events.csv"
     if csv_path.exists():
         raise RuntimeError(f"refusing to overwrite existing Procmon export: {csv_path}")
-    result = subprocess.run([str(procmon), "-openlog", str(pml), "-saveas", str(csv_path), "-quiet"],
-                            cwd=run_dir, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                            stderr=subprocess.PIPE, text=True, timeout=1800, check=False)
+    # `-openlog` starts a Procmon GUI process that does NOT reliably exit when the
+    # export finishes. Observed twice: a completed-but-slow export left an
+    # elevated Procmon still capturing. So the spawned process is tracked and
+    # stopped in a finally block, whatever happens.
+    spawned_before = {pid for pid, _ in _procmon_processes()}
+    result = None
+    try:
+        result = subprocess.run([str(procmon), "-openlog", str(pml), "-saveas", str(csv_path),
+                                 "-accepteula", "-quiet"],
+                                cwd=run_dir, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                                stderr=subprocess.PIPE, text=True, timeout=EXPORT_TIMEOUT_SECONDS,
+                                check=False)
+    finally:
+        spawned_after = [(pid, path) for pid, path in _procmon_processes()
+                         if pid not in spawned_before]
+        cleanup = []
+        for pid, _ in spawned_after:
+            cleanup.append({"pid": pid, **_stop_capture(procmon, pid)})
+        manifest = run_dir / "manifest.json"
+        if cleanup and manifest.is_file():
+            data = json.loads(manifest.read_text(encoding="utf-8"))
+            data["procmon_export_cleanup"] = cleanup
+            manifest.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+    if result is None:
+        raise RuntimeError("Procmon CSV export timed out or was interrupted")
     if result.returncode != 0 or not csv_path.is_file() or csv_path.stat().st_size == 0:
         raise RuntimeError(f"Procmon CSV export failed (exit={result.returncode}): {result.stderr or result.stdout}")
     return {"csv": str(csv_path), "returncode": result.returncode,
+            "timeout_seconds": EXPORT_TIMEOUT_SECONDS,
             "pml_bytes": pml.stat().st_size, "csv_bytes": csv_path.stat().st_size}
 
 
