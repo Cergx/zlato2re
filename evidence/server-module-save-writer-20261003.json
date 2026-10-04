@@ -1340,7 +1340,7 @@
             "`movl $0x0, 0x190(%eax)` = **count = 0**; `movl $0x32, 0x194(%eax)` = **capacity = 50**",
             "per-record loop: append the name (`0x14005E78`), tokenise, then `pushl $0x5 / pushl $0x1408FF54 / calll 0x14074330` -> **`0x1408FF54` = `cell_`**, so each record carries a **`cell_` reference** matched by helper `0x14074330` with length 5",
             "if that helper returns nonzero the record is **skipped** (`jne` past the store)",
-            "`calll 0x14006BF4` -> **reads a TRIPLE**: `%eax`, `-0x2c(%ebp)`, `-0x28(%ebp)`",
+            "`calll 0x14006BF4` -> **reads a value pair**: `%eax`, `-0x2c(%ebp)`, `-0x28(%ebp)`, of which **only two are stored** - `%eax` is overwritten at `0x14031B07` by the object reload",
             "append with **stride 8**: `movl %edx,(%ebx,%esi,8)` and `movl %ecx,0x4(%ebx,%esi,8)` where `%esi` = the count; count incremented via `leal 0x1(%esi),%eax / movl %eax,0x190(%ebx)`. Capacity guard `cmpl 0x194(%ebx),%esi / jge` -> skip the append when full (50 max, no error).",
             "capacity guard `cmpl 0x194(%ebx),%esi / jge` -> **skip the append when full** (50 points max, no error)",
             "`}` ends the block; EOF (`[parser+0x118] == 0`) also exits"
