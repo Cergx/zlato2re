@@ -1373,10 +1373,21 @@
         },
         "script_level_save_paths": "**ZERO** - no .cs, .scr, .sef, .sav or .sdb"
       },
-      "TWO_CAPTURES_AGREE": "capture 1 (293,311 game events, 276,250 .pak) and capture 2 (293,460 game events, 276,341 .pak) are **near-identical profiles, both with zero loose script files**. `.ani` 300 corroborates the Client.dll cursor table in both.",
       "WHY_STILL_INCONCLUSIVE": "**menu reach was never validated in either run.** No render frame was verified, so I cannot claim the game would never open loose script files - only that **in two startup-stage captures it did not**.",
       "WHAT_IS_JUSTIFIED": "**GoldenLand.exe, during startup, opens 276k archive events and zero loose script, level or save files.** Twice reproduced. **It is not** evidence the runtime never uses them.",
-      "next": "Do **NOT** run a fourth capture for this question. Switch to runtime-free work: **tokeniser EOF at `0x140062E0`**, **CP1251-class precedence at `0x140790C8`**, and **parser handlers `0x14031844` / `0x140319A0`**."
+      "next": "Do **NOT** run a fourth capture for this question. Switch to runtime-free work: **tokeniser EOF at `0x140062E0`**, **CP1251-class precedence at `0x140790C8`**, and **parser handlers `0x14031844` / `0x140319A0`**.",
+      "RUN_IDS_VERIFIED_DISTINCT": {
+        "capture_1": "runs/20261004T015339.700114Z-5cf52aa4",
+        "capture_2": "runs/20261004T025917.626737Z-2033c8c8",
+        "separation": "about 68 minutes - genuinely different runs, not the same window double-counted"
+      },
+      "BUT_STAGE_DIFFERS": {
+        "capture_1_dxwnd_log": "**contains `IDirectDrawSurface7::Lock` at 1024x768x16** plus ESC/Ctrl/TAB polling - the game was in an active render loop",
+        "capture_2_dxwnd_log": "**contains only `GetTempFileNameA` with `PrefixString=gl_fnt`** - **no DirectDraw surface lock at all**",
+        "implication": "**capture 2 got LESS far than capture 1.** My \"two captures agree, near-identical profiles\" framing glossed over this. They agree on the routing answer but they do NOT agree on how much of the game ran, so the second capture is **weaker** evidence, not corroboration."
+      },
+      "RESTATED_ROUTING_CLAIM": "**In one startup-stage capture the game reached a render loop and opened 276,250 archive events with zero loose script files; in a second, earlier-stopping capture it opened 276,341 archive events with zero loose script files.** Neither run validated a render frame, so the defensible claim is only a **startup-stage** observation. **This is not evidence that the runtime never opens `.cs`/`.scr`/`.sef`/`.sav`.**",
+      "branch_status": "the runtime branch is closed with this bounded claim; no fourth capture"
     }
   }
 }
