@@ -2027,13 +2027,44 @@
       ],
       "RETURN_CONVENTION": "**0 on match, -1 (0xFFFFFFFF) on mismatch.** `sete %al; dec %eax` turns 1->0 and 0->-1. The same convention as the `movl $0xffffffff` failure returns seen at slot-11 call sites, so this is the module's standard not-found sentinel.",
       "WHAT_IT_IS": "It does **not** insert into the string table. It pushes the same string through **five different sub-functions** (0x1406F650, 0x1406CACF, 0x1406EDEF, 0x1406AAE2, 0x1406EE7C, 0x1406CB21) and then **compares two of the results for consistency**. So it is a **multi-table lookup or self-check**, noting that the same name must resolve consistently across several tables.",
-      "WHY_THAT_MATTERS": "this is why one global had ~110 call sites: `0x1406BE8C` is the **common entry point for resolving a dialogue key**, fanning out to five tables. That is the hook the `.cs` parser route needed - the string block is consumed through this, not by a single inserter.",
       "NOT_YET_KNOWN": [
         "what each of the five sub-functions returns (indices? handles? pointers?)",
         "which of them is the table the `.cs` parser reads",
         "the layout of those tables"
       ],
-      "CAVEAT": "the disassembly labels call targets `GetServerAPI+0x...`, which is just the nearest exported symbol annotating an address - these are internal functions, **not** GetServerAPI code. Do not attribute them to the host boundary."
+      "CAVEAT": "the disassembly labels call targets `GetServerAPI+0x...`, which is just the nearest exported symbol annotating an address - these are internal functions, **not** GetServerAPI code. Do not attribute them to the host boundary.",
+      "ROLE_NOT_ESTABLISHED": {
+        "status": "PROVEN_STATIC - the callees are CRT STREAM-BUFFER helpers; my \"dialogue table resolver\" story is too thin",
+        "0x1406EDEF": {
+          "decoded": [
+            "pushl 0x10(%esi)          ; requested size",
+            "calll 0x14072984          ; validate the stream",
+            "cmpl $0x1407c908, %esi   ; compare against a KNOWN stream global",
+            "cmpl $0x1407c928, %esi   ; ...and a second one",
+            "incl 0x14088E94           ; a counter global",
+            "testw $0x10c, 0xc(%esi)   ; FLAGS on the stream object",
+            "cmpl $0x0, 0x14088e98(,%eax,4)   ; a TABLE of pointers, indexed",
+            "leal 0x14088e98(,%eax,4), %edi",
+            "movl $0x1000, %ebx        ; DEFAULT BUFFER SIZE = 4096",
+            "pushl %ebx / calll 0x1406c150   ; allocate",
+            "movl %eax, (%edi)         ; store the buffer pointer"
+          ],
+          "reading": "**This is a stdio `_flsbuf`-style buffer allocator.** `0x1000` is the default buffer size, `0x14088E98` is an array of per-stream buffer pointers indexed by a stream id, and the two compared globals are the CRT stream objects (stdin/stdout), with index 0 / 1."
+        },
+        "0x1406AAE2": {
+          "decoded": [
+            "movl 0xc(%ebp), %edi / imull 0x10(%ebp), %edi   ; size * count",
+            "testl %edi,%edi / jne -> else xorl %eax,%eax and return 0",
+            "movl 0x14(%ebp), %esi",
+            "testw $0x10c, 0xc(%esi)   ; same 0x10C flag word",
+            "movl $0x1000, 0x14(%ebp)  ; same 4096 default"
+          ],
+          "reading": "**Also a stream-buffer sizing routine** - it reuses the identical `0x10C` flag test and the identical `0x1000` default. Two independent callees sharing a constant and a flag word is much stronger evidence than one odd-looking function."
+        },
+        "CONSEQUENCE": "**`0x1406BE8C` is very likely NOT a dialogue-key resolver.** Its five callees include at least two CRT buffer routines, so \"the string block is consumed through a five-table key resolver\" is an **over-fitted story** built from a call-site count. What remains SOLID: `.data1` >= 0x14091B00 holds 286 distinct dialogue strings with 421 immediate references, and `0x1406BE8C` is the common callee for 110 of them. What is NOT established: that it resolves keys, or that it inserts.",
+        "METHOD_LESSON": "**a callee count is not a semantics.** I read \"110 call sites + five fan-out calls\" as a resolver architecture before decoding one callee. Decoding the first two showed CRT. **Decode before you name a role.**",
+        "next": "find what actually reads the dialogue strings - a consumer that takes a `.data1` string and produces dialogue behaviour, rather than a buffer helper. `0x14072984` (called with the stream) is the next thing worth identifying."
+      }
     },
     "THE_RESOLVER": "**0x1406BE8C is the common dialogue-key resolution entry point, NOT a writer.** It fans one string out to five sub-functions and compares two results for consistency (see REGISTRAR_DECODED_0x1406BE8C). An earlier note here called it \"the dialogue string registrar\" and \"almost exclusively a string-table writer\" - **both are wrong**; the decode shows it does not insert anything. The table layout lives in its callees.",
     "NAME_CORRECTION": "the key is still usable for grepping (`0x1406BE8C`, 110 of 421 string-block references), but call it the **resolver**, not the registrar."
