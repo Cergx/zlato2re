@@ -1781,5 +1781,32 @@
         "log_recoverable": "**No - capture 1's log is unrecoverable.** Only the PML/CSV survive; `dxwnd.log` lived in the disposable work tree and was reset. Recovering it would require another capture, which this branch has closed."
       }
     }
+  },
+  "EXPERIMENTS": {
+    "SSH_CORPUS_CENSUS_20261004": {
+      "CANONICAL_COUNT": "**`.ssh` = 2502 files exactly.** `.pssh` = **1** (`shaders/persons/l0.m7_umran.pssh`) and is **NOT merged into the `.ssh` count**. Zero other `*ssh*` paths. My earlier report of \"2503\" had silently merged the `.pssh`; **2502 is the one canonical number used everywhere.**",
+      "CORPUS_SHAPE__NOT_UNIFORM": "**my \"small uniform grammar\" sampling claim was WRONG.** A full census of all 2502 files finds **7 distinct field-set variants**, so the grammar is NOT uniform: `shader`-block files (1962) and `er`-block files (540) differ, and optional fields vary. **Sampling generalised from a handful of files; only the census is evidence.**",
+      "BLOCKS": "**exactly 2502 blocks in 2502 files - ONE block per file, no exceptions** (`multi_top_level_block = 0`). Block names: **`shader` 1962**, **`er` 540** (= 2502). Format is `name:` then `{` on the next line.",
+      "FIELDS__COUNTS": {
+        "wave": "8388 occurrences across 2502 files; **repeated within a file in 1950 of them** - a REPEATED field, not a single one",
+        "vol": "2502 (universal)",
+        "min_dist": "2501 (one file lacks it)",
+        "max_dist": "2501 (one file lacks it)",
+        "eax_factor": "2501 (one file lacks it)",
+        "loop": "2408 (optional)",
+        "shader": "1962",
+        "er": "540",
+        "type": "11"
+      },
+      "VALUE_KINDS": "`int`-looking 7410, **quoted 8388 - exactly the `wave` count**, so `wave` is a QUOTED path (`wave \"sounds\\closedoor\"`). **FLOAT-looking: `vol` (2502) and `eax_factor` (2501).** **Comments appear in only 90 of 2502 files**, so comment handling is a real but rare path.",
+      "COMMENTS_ARE_NOT_NATIVE_DEFAULTS": "**a comment such as `max_dist 80 // 50 - default` is CONTENT-AUTHORSHIP evidence that 50 was regarded as a reference value - and NOTHING MORE.** **It is NOT proof that the native loader supplies 50 when the field is absent.** Recorded separately: *commented default / corpus annotation* vs *native fallback semantics = UNKNOWN* until loader behaviour proves them.",
+      "LOADER_IS_IN_CLIENT_DLL": "**the `.ssh` loader is NOT in Server.dll.** `eax_factor`/`wave`/`.ssh` are absent from Server.dll entirely, and `vol` has zero xrefs there. In **Client.dll** (base 0x12000000): `eax_factor` `0x12132064` -> **1 xref `0x120BEA81`**, `wave` `0x12132098` -> **1 xref `0x120BE931`**. **Adjacent single xrefs = one handler around `0x120BE900`.** GoldenLand.exe has neither string.",
+      "STILL_UNKNOWN": [
+        "the float reader: syntax, decimal point, sign, exponent support, return type and whether the destination is float32/float64/fixed-point - **must come from machine code, never from Ghidra printing `float`**",
+        "whether `wave` repeats in a fixed order or is free-form",
+        "the `shader` vs `er` block distinction in native terms",
+        "native fallback for absent fields (see COMMENTS_ARE_NOT_NATIVE_DEFAULTS)"
+      ]
+    }
   }
 }
