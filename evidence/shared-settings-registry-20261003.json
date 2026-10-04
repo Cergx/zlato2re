@@ -393,10 +393,6 @@
         "three classifier defects were fixed first (single vs double deref; slots/sites scoped inside the section loop; control compared against the load address instead of the dispatch) - each returned a confident ZERO before the control caught it"
       ],
       "open": "identify what slots 1 and 2 DO - start from the dominant slot +0x08 and one of its 171 sites",
-      "slots_measured": {
-        "+0x04 (slot 1)": "84 dispatches, e.g. 0x140022BE",
-        "+0x08 (slot 2)": "171 dispatches, e.g. 0x1400179A"
-      },
       "PHANTOM_+0x00_WITHDRAWN": "an earlier version of this record listed a +0x00 slot \"seen at 0x140057E4 - the CONTROL\". **That is wrong and withdrawn**: the control dispatch is `call dword ptr [eax+4]`, i.e. **+0x04**, not +0x00. There is **no evidence for a +0x00 slot** anywhere. The lower bound is therefore **2 slots, not 3**.",
       "control": "POSITIVE CONTROL PASSED: the known dispatch at 0x140057E4 (`call [eax+4]`) is correctly classified as slot **+0x04**. Without this, the zero would have been meaningless.",
       "strength": "**2 slots, a lower bound**, from 261 load sites with 258 covered. Not a class layout; it establishes that the object has at least two virtual methods, slot 2 dominant.",
@@ -431,16 +427,25 @@
         "+0x04 (slot 1, 87 sites)": {
           "site": "0x140022BE",
           "observed": "the surrounding code runs the **same NUL-scan length loop** seen at the string emitter 0x1400116C, then pushes `ecx = strlen+1` preceded by two zeros, then loads the vtable `mov edx,[esi]` before the dispatch.",
-          "argument_shape": "**three pushes: (0, 0, strlen+1)** - the same shape as the settings registration calls (arg1, arg2, key)",
           "semantics": "string-shaped rather than pointer-shaped: this slot appears to REGISTER or CREATE something from a C string, passing two flags plus a length. The length+1 suggests an explicit NUL terminator being included.",
-          "caveat": "INFERENCE - the argument shape is measured, the role is not"
+          "caveat": "INFERENCE - the argument shape is measured, the role is not",
+          "provenance_CONFIRMED": "**checked, not assumed**: the site dispatches through `esi`, and `esi` is loaded directly from the global at `0x14002294 mov esi, dword ptr [0x14088E24]`. The attribution to the 0x14088E24 object is therefore sound, not inferred from proximity.",
+          "argument_shape": "**three pushes: (0, 0, strlen+1)** measured at 0x140022B9-0x140022BB. **WITHDRAWN comparison**: an earlier note called this \"the same shape as the settings registration calls (arg1, arg2, key-string-VA)\" - that was a coincidence of arity, not of shape. Both are three-argument pushes, but the third operand here is a LENGTH while the registration pushes a string ADDRESS. Two shapes of equal arity with different operands are not the same shape, and the comparison was doing no work."
         },
         "asymmetry": "the two slots have clearly different contracts - +0x08 consumes a pointer and clears the field, +0x04 registers a string with flags and a length. That is consistent with a general-purpose service/registry interface rather than a single-purpose class.",
         "not_proven": [
           "which of release / dequeue / destroy slot +0x08 performs",
           "what slot +0x04 creates or registers",
           "whether all 171 and 87 sites share these shapes (only 2 were decoded)"
-        ]
+        ],
+        "BOTH_SLOTS_IN_ONE_FUNCTION": {
+          "function": "around 0x14002270-0x140022C6",
+          "sequence": [
+            "0x14002281 mov ecx,[0x14088E24] ; push eax ; mov edx,[ecx] ; call [edx+8] ; mov [ebp+0xC],0   <- slot +0x08",
+            "0x14002294 mov esi,[0x14088E24] ; NUL-scan ; push 0,0,strlen+1 ; mov edx,[esi] ; call [edx+4]    <- slot +0x04"
+          ],
+          "why_it_matters": "**both slots belong to the SAME object and are used back to back in one function** - strong evidence they are one interface rather than two unrelated call sites. The function also gates on `[ebp+8] == 3` at 0x14002275."
+        }
       }
     }
   }
