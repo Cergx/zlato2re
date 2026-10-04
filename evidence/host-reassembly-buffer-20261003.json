@@ -4258,6 +4258,26 @@
         "add stage diagnostics so a failure names the stage, as the user asked",
         "allow a longer timeout - 39.6s is below the ~35s blank + menu budget"
       ]
+    },
+    "HARNESS_FIXES_20261004": {
+      "status": "FIXED - three durable harness bugs, each of which had already cost real data",
+      "1_stop_path_could_not_stop_elevated_procmon": {
+        "bug": "`_stop_capture` ran `Procmon64.exe -terminate -quiet` **unelevated** via subprocess. Procmon is launched with `-Verb RunAs`, so an unelevated terminate cannot stop it and the PML keeps growing. This is exactly why the last run lost its data.",
+        "fix": "try the unelevated terminate first (it is the graceful path), give it 5s, then **escalate to elevated `taskkill /PID <pid> /F`** - verified to work on this host. The returned stop record now carries `method: unelevated_terminate` or `method: elevated_taskkill` plus an `escalation` string, so a future run shows which path was used.",
+        "note": "the generated `procmon/stop-procmon-elevated.cmd` helper **existed all along** and did **not** stop the process when tried - so the code path, not the improvisation, was the durable fix."
+      },
+      "2_no_stage_diagnostics": {
+        "bug": "a failure surfaced only as a bare `lifecycle_failed`, which cost a full investigation (it was really an ImportError upstream).",
+        "fix": "added `_stage(manifest, stage, detail=None)` which appends to `manifest[\"stage_trail\"]` and sets `manifest[\"last_stage\"]` at each terminal transition (capture_verified, procmon_stopped, lifecycle_failed, partial_render_unverified, lifecycle_not_started, complete, capture_preflight_failed). **A future failure names the stage it reached.**",
+        "verified": "driving _stage directly produced a two-entry trail and last_stage=partial_render_unverified"
+      },
+      "3_disk_guardrail_was_a_SILENT_NO_OP": {
+        "bug": "the guardrail I added earlier called `pathlib.Path(...)` but `monitored_run.py` **does not import `pathlib`** - it imports `Path`. So `_free_bytes` raised NameError, returned None, and `assert_capture_headroom` **allowed every capture**. **A guardrail that cannot measure was permitting the exact failure it existed to prevent.**",
+        "fix": "use the module's own `Path`, resolve to an absolute path (`shutil.disk_usage` raises on relative paths), and **fail closed**: if free space cannot be determined the capture is REFUSED rather than allowed.",
+        "verified": "now reports 40.8 GB free, refuses below the 15 GB floor, and refuses when the path is undeterminable"
+      },
+      "tests": "17/17 harness tests pass after all three changes",
+      "process_state": "no Procmon running; 40.8 GB free, above the 15 GB floor"
     }
   }
 }
