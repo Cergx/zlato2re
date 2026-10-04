@@ -103,9 +103,11 @@
     "TIER_B__NOW_FRAMED_CORRECTLY": "Tier B's `header_word_1` is `0x5C5B5A68` = **1549490792 - an unknown opcode**, so it takes a different `switch` arm or falls through the default. **Tier B is now a precise question: what does the switch do with a tag it does not recognise?** Both tiers enter this same function; the divergence is in the dispatch.",
     "object_fields": "**`this+0xA8` = owned buffer pointer (freed and replaced on each call); `this+0xAC` = element count.** Both are now identified.",
     "still_open": [
-      "the full `switch` arm table (each opcode and its operands) - the decompile window closed at case 0",
-      "default/fallthrough behaviour for unknown tags (the Tier B question)",
-      "whether operands follow tags, or are fixed-width"
-    ]
+      "**the per-arm cursor behaviour - which arms reassign the offset, and which consume NUL-terminated strings (VARIABLE stride). THE STRIDE IS UNKNOWN.**",
+      "the full switch arm table",
+      "default/fallthrough for unknown tags (the Tier B question)"
+    ],
+    "STRIDE__MY_+4_IS_A_SIMPLIFICATION_NOT_THE_CONTRACT": "**CORRECTION - do NOT implement a fixed-stride reader from this.** The `uVar11 = uVar12 + 4` I quoted is the **loop's default advance**, not the stride of the format. **My own corpus measurement contradicts a uniform 4-byte walk: Tier A files contain ~2230 NUL bytes in 3710 (60%), and the sample dump shows `\"LastPhrase\\0\"` - 11 ASCII bytes - inside the region.** Neither is producible by fixed 4-byte tags and immediates. **So individual `switch` arms must REASSIGN the offset cursor and consume NUL-terminated strings, advancing by a VARIABLE amount.** The decompiled line is the loop's fallback path, and Ghidra's flattening of the arms hides the per-arm cursor updates. **THE OPCODE FRAMING IS THE VALUABLE FINDING AND STANDS; the stride is UNKNOWN and a fixed-stride reader would silently mis-parse every file.**",
+    "TIER_B__RECONSIDERED": "**a huge unrecognised opcode may shift the interpretation of the ENTIRE remainder**, not hit one arm - because if an arm consumes a NUL-terminated string whose length is derived from the tag, a bogus tag desynchronises every later read. **Tier B is therefore potentially a single-bad-first-tag desynchronisation, and one bad tag explains all five files.** That is a HYPOTHESIS consistent with the NUL density; it is **not** established."
   }
 }
