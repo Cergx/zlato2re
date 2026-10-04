@@ -1167,6 +1167,25 @@
           "the handlers 0x14031844 (cell_groups:) and 0x140319A0 (points_entrance:)"
         ],
         "STILL_OPEN_from_last_turn": "whether `.sef` and `.scr` share this parser. **This decode does not settle it** - it shows the matcher, not which files reach it."
+      },
+      "TOKENISER_0x1400664C": {
+        "status": "PROVEN_STATIC - the tokeniser rule, closing the parser contract",
+        "SIGNATURE": "`this` in `ecx` -> `esi`; two stack args, a char-count pointer (`edi`) and a local buffer. `0x1400665B movl $0x0, 0x104(%esi)` - a third cursor, the **token-end flag**, is cleared on entry.",
+        "CHAR_SOURCE": "`0x1400666A pushl $0x1 / pushl %eax / calll 0x140062E0` reads **one character** into a stack slot; `0x14006674 movsbl (%esp), %ebx` sign-extends it.",
+        "ACCUMULATOR": "each byte is stored at **`0x14088C00` indexed by the counter `ebp`** (`0x14006678 movb %bl, 0x14088c00(%ebp)`). **Note this is a DIFFERENT global from `0x14088AE0`**, which the token matcher compares against - one is the raw character accumulator, the other the assembled token.",
+        "CP1251_AWARENESS": "`0x14006686 pushl $0x140790C8 / calll 0x1406BDD0` runs a **character-class test against a global table at `0x140790C8`** - the CP1251-aware whitespace/symbol classifier, consistent with the corpus being CP1251.",
+        "THE_RULE": "**accumulate while `c > 0x20`; a byte `<= 0x20` ends the token.** `0x14006697 cmpl $0x20, %ebx / jg 0x140066AA` sends any byte above 0x20 to `movl $0x1, 0x104(%esi)` - the **token-end flag** - while `0x140066C8 cmpl $0x20, %ebx / jne 0x14006667` loops back while the byte is not a space.",
+        "PARSER_CONTRACT_NOW_COMPLETE": "a reimplementation needs exactly: `token = accumulate bytes while c > 0x20; match token against keyword with strcmp; dispatch`. Combined with TOKEN_MATCHER_0x14006544 (exact, case-sensitive) this is a **complete mechanical spec for the script grammar dispatch**.",
+        "SCRIPT_OBJECT_LAYOUT": {
+          "+0x104": "token-end flag",
+          "+0x110": "string cursor A (zeroed on a match attempt)",
+          "+0x118": "string cursor B (zeroed on a match attempt)"
+        },
+        "answer_to_the_open_question": "**keywords cannot contain characters <= 0x20** - so the colon-bearing literals (`cell_groups:`, `points_entrance:`, `persons:`) are matched **with** their colon, which means the terminator test allows `:` but the keyword string includes it.",
+        "still_open": [
+          "what 0x140062E0 (the char reader) treats as end-of-file / line breaks",
+          "whether the CP1251 class at 0x140790C8 overrides the plain <= 0x20 test for high bytes - the two tests appear in the same loop, and their precedence is not yet established"
+        ]
       }
     }
   },
