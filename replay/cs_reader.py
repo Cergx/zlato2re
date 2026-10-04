@@ -196,11 +196,14 @@ def pass2_populate(buf, ret_end=False):
 #   0x1403E628 tag 50     -> resolves node+0x10, +0x14, +0x0C, +0x08
 #   0x1403E6A2 tag 49     -> resolves node+0x0C, +0x08
 #   0x1403E6E0 tag 48     -> resolves node+0x0C, +0x08, then a nested walk
-#   0x1403E750 tags 0-20  -> (not yet decoded)
+#   0x1403E750 tags 0-20  -> resolves node+0x10, +0x14, +0x0C, +0x08
 #   0x1403E7C5 tags 21-47 -> terminal, does nothing
 PHASE_C_LINKS = {50: (0x10, 0x14, 0x0C, 0x08),
                  49: (0x0C, 0x08),
                  48: (0x0C, 0x08)}
+# arm 0x1403E750 (tags 0-20) resolves the same four fields as tag 50
+for _t in range(21):
+    PHASE_C_LINKS.setdefault(_t, (0x10, 0x14, 0x0C, 0x08))
 
 
 def phaseC_resolve(nodes, count):
