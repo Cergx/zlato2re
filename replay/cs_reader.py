@@ -1,0 +1,185 @@
+"""Portable .cs container reader - pass1_scan + pass2_populate.
+
+Implements only what is PROVEN_STATIC from Server.dll FUN_1403E020:
+
+  header : [u32 total_size][u32 first_tag]
+  pass 1 : TABLE_A @0x14090F60  - walk the buffer from offset 4, advance cursor
+  setup  : one node per pass-2 record
+  pass 2 : TABLE_B @0x14090E80  - walk again from offset 4, populate nodes
+
+Phase C (TABLE_C @0x14090DA0, link resolution at node+0x10) is NOT implemented;
+the pass-2 node index is exposed so it can be driven by conformance.
+
+Payload field offsets are proven; field SEMANTICS are not named.
+"""
+
+TAG_MAX = 0x32  # tags are 0..50; `cmp edx,0x32 / ja` skips anything higher
+SENTINEL = 0xFFFFFFFF  # `cmp esi,-1`
+
+# node field offsets, proven from raw stores
+F_08, F_0C, F_10, F_14 = 0x08, 0x0C, 0x10, 0x14
+F_24_38 = (0x24, 0x28, 0x2C, 0x30, 0x34, 0x38)  # tag-48 list
+F_40, F_48, F_3C = 0x40, 0x48, 0x3C
+
+
+class CsError(Exception):
+    pass
+
+
+class Node:
+    __slots__ = ('tag', 'dword', 'dwords', 'f64', 's', 'raw')
+
+    def __init__(self, tag):
+        self.tag = tag
+        self.dword = {}
+        self.dwords = []
+        self.f64 = None
+        self.s = None
+        self.raw = b''
+
+    def __repr__(self):
+        return 'Node(tag=%d, dword=%s, dwords=%s, f64=%r, s=%r)' % (
+            self.tag, self.dword, self.dwords, self.f64, self.s)
+
+
+def _u32(b, o):
+    return int.from_bytes(b[o:o + 4], 'little')
+
+
+def _f64(b, o):
+    return int.from_bytes(b[o:o + 8], 'little')
+
+
+def check_header(buf):
+    """FUN_14038958: buffer[0] must equal the supplied size."""
+    if len(buf) < 8:
+        raise CsError('too short: %d' % len(buf))
+    size, first = _u32(buf, 0), _u32(buf, 4)
+    if size != len(buf):
+        raise CsError('header_word_0 %d != size %d' % (size, len(buf)))
+    return size, first
+
+
+def pass1_scan(buf):
+    """Walk the buffer with TABLE_A semantics. Returns (records, end_cursor).
+
+    TABLE_A @0x14090F60, 7 arms:
+      0-20  -> +16                          0x1403E182
+      21,24 -> +8                           0x1403E17A
+      22,23 -> strlen, cursor += len+1      0x1403E155  (SKIP, nothing stored)
+      25-47 -> nothing (tag dword only)     0x1403E098
+      48    -> +20                          0x1403E0D0
+      49    -> +8                           0x1403E0CB
+      50    -> +16                          0x1403E0C6
+    tag > 50 is skipped: the cursor has still advanced by 4.
+    """
+    size = _u32(buf, 0)
+    cur, recs = 4, []
+    while cur < size:
+        tag = _u32(buf, cur)
+        cur += 4
+        if tag > TAG_MAX:
+            recs.append((tag, 'skip'))
+        elif tag <= 20:
+            cur += 16
+            recs.append((tag, 'f16'))
+        elif tag in (21, 24):
+            cur += 8
+            recs.append((tag, 'f8'))
+        elif tag in (22, 23):
+            n = buf.find(b'\x00', cur)
+            if n < 0:
+                raise CsError('unterminated string at %d' % cur)
+            cur = n + 1
+            recs.append((tag, 'str'))
+        elif tag <= 47:
+            recs.append((tag, 'empty'))
+        elif tag == 48:
+            cur += 20
+            recs.append((tag, 'f20'))
+        elif tag == 49:
+            cur += 8
+            recs.append((tag, 'f8'))
+        else:  # 50
+            cur += 16
+            recs.append((tag, 'f16'))
+    return recs, cur
+
+
+def _read_tag48(buf, cur, n):
+    """Unrolled -1 chain at 0x1403E402..0x1403E4CE into node+0x24..+0x38.
+
+    Native stores the CURRENT value first, then reads the next dword and tests
+    it against -1. So field 0 is stored unconditionally and the terminator is
+    consumed but never stored.
+    """
+    n.dword[F_0C] = _u32(buf, cur)          # one dword to node+0x0C
+    cur += 4
+    first = _u32(buf, cur)
+    n.dword[F_24_38[0]] = first             # stored before any test
+    cur += 4
+    for off in F_24_38[1:]:
+        v = _u32(buf, cur)
+        cur += 4                           # the -1 terminator IS consumed
+        if v == SENTINEL:
+            break
+        n.dword[off] = v
+    n.dwords = [n.dword.get(o) for o in F_24_38]
+    return cur
+
+
+def pass2_populate(buf):
+    """Walk the buffer again with TABLE_B semantics. Returns a list of Node.
+
+    TABLE_B @0x14090E80, 7 arms; EVERY arm reaches the commit at 0x1403E5E3
+    which does [obj+0xAC] += 1 - including tags 25-47, which are EMPTY records.
+    Arm 0x1403E584 (tags 0-20) reaches it by literal fall-through.
+    """
+    size = _u32(buf, 0)
+    cur, nodes = 4, []
+    while cur < size:
+        tag = _u32(buf, cur)
+        cur += 4
+        n = Node(tag)
+        if tag > TAG_MAX:
+            nodes.append(n)                # `ja 0x1403E5E3` - still commits
+            continue
+        if tag <= 20:                      # 0x1403E584, 16 bytes
+            n.dword[F_10] = _u32(buf, cur)
+            n.dword[F_14] = _u32(buf, cur + 4)
+            n.dword[F_0C] = _u32(buf, cur + 8)
+            n.dword[F_08] = _u32(buf, cur + 12)
+            cur += 16
+        elif tag in (21, 24):              # 0x1403E565, fld/fstp float64
+            n.f64 = _f64(buf, cur)
+            cur += 8
+        elif tag in (22, 23):              # 0x1403E4D3, strlen + alloc + copy
+            e = buf.find(b'\x00', cur)
+            if e < 0:
+                raise CsError('unterminated string at %d' % cur)
+            n.s = bytes(buf[cur:e])
+            n.dword[F_48] = e - cur + 1    # length incl. terminator
+            cur = e + 1
+        elif tag <= 47:                    # 0x1403E5E3, empty record
+            pass
+        elif tag == 48:                    # 0x1403E343 + unrolled -1 chain
+            cur = _read_tag48(buf, cur, n)
+        elif tag == 49:                    # 0x1403E30B
+            n.dword[F_0C] = _u32(buf, cur)
+            cur += 8
+        else:                              # 50, 0x1403E2A7
+            n.dword[F_10] = _u32(buf, cur)
+            n.dword[F_14] = _u32(buf, cur + 4)
+            n.dword[F_0C] = _u32(buf, cur + 8)
+            n.dword[F_08] = _u32(buf, cur + 12)
+            cur += 16
+        nodes.append(n)                     # commit: count += 1
+    return nodes
+
+
+def read_cs(buf):
+    size, first = check_header(buf)
+    recs, end = pass1_scan(buf)
+    nodes = pass2_populate(buf)
+    return {'size': size, 'first_tag': first, 'pass1': recs, 'end': end,
+            'nodes': nodes}

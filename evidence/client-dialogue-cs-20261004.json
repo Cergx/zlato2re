@@ -222,6 +222,25 @@
       "NODE_FIELD_TYPES__PARTIAL": "**payload types are now heterogeneous and must not be assumed uniform:** dwords at `+0x08/+0x0C/+0x10/+0x14`, dword list at `+0x24..+0x38`, **float64 at `+0x40`**, string length at `+0x48`, tag at `+0x3C`, and `+0x10` later resolved index->pointer in phase C.",
       "TAGS_25_47__EMPTY_RECORDS__CONFIRMED": "**`0x1403E5E3` decoded again as a positive control: span `0x1403E5E3..0x1403E5FA` (23 B), sole write `[obj+0xAC]`, tail `jmp 0x1403E272` - an exact match to the direct dump taken earlier.** tags 25-47 therefore commit an EMPTY record: count++ , no payload field, loop back.",
       "TAGS_0_20__TAIL__STILL_UNPROVEN": "**arm `0x1403E584` (tags 0-20) has NO verified tail.** A linear sweep from the arm start reached `0x1403E5E3` with no branch, implying fall-through, **but a window opened at `0x1403E5B0` produced DESYNCED code** (`add al,0x89` / `dec esi` / `adc al,0x8b`), proving the linear sweep lost instruction alignment somewhere in that arm. **So the fall-through claim is NOT proven and the tail of tags 0-20 remains OPEN.** It must be settled by following control flow from `0x1403E584` to the first unconditional `jmp`/`ret` and confirming the target is instruction-aligned. **Do not assume tags 0-20 reach the commit point.**"
+    },
+    "PORTABLE_READER__FIRST_CONFORMANCE__BASELINE": {
+      "IMPL": "**`replay/cs_reader.py` implements `pass1_scan` + `pass2_populate`; `replay/test_cs_corpus.py` runs conformance over the real PAK-extracted corpus.** Phase C (TABLE_C link resolution) is deliberately NOT implemented yet - conformance should drive it.",
+      "CORPUS": "**555 `.cs` files** under `runtime/disposable/pak/extracted/dialogs` (recursive; nested `l*/` dirs).",
+      "RESULTS": {
+        "files parsed": "554/555",
+        "header invariant holds": "554",
+        "pass1 consumes buffer exactly": "551/554 (3 files overshoot by 2-3 bytes)",
+        "pass2 yields nodes": "554",
+        "pass2 CLEAN (no stray -1 tag)": "276/554",
+        "pass2 with stray -1 tags": "278/554  <-- pass-2 stride still wrong for half the corpus",
+        "out-of-range +0x10 index": "0",
+        "tier B (first tag 0x5C5B5A68)": "5",
+        "tier C (header_word_0 != size)": "1"
+      },
+      "BUG_THE_CORPUS_FOUND": "**conformance immediately caught a real static-analysis error**: I had implemented tag 48 in pass 2 as a FIXED `+20`, because arm `0x1403E343` was summarised as \"cursor delta 0x14\". **It is actually the unrolled `-1`-terminated chain into `node+0x24..+0x38` inside that arm's own 400-byte span.** Fixing it dropped stray `0xFFFFFFFF` \"tags\" from **33,948 to 1,313** and eliminated four distinct garbage tag values entirely. **This is exactly the class of error that more hand-rolled static windows would NOT have found.**",
+      "INVALID_CHECK__REMOVED": "**\"pass1/pass2 record counts must agree\" was a WRONG check and has been removed.** The two passes walk the same buffer with DIFFERENT strides by design (TABLE_A vs TABLE_B). The check only \"passed\" 554/554 while both passes were desyncing identically - **it was validating a coincidence, not the contract.** Replaced with a stray-sentinel audit, which measures real pass-2 health.",
+      "tag_histogram": "dominant tags: **49 (84,198)**, **23 (69,236)**, **24 (64,884)**, **50 (38,626)**, **48 (34,970)**, **7 (27,670)**, **22 (10,427)** - so the dialogue stream is dominated by tags 49/23/24/50/48.",
+      "NEXT": "**the remaining defect is pass-2 stride for 278 of 554 files** - drive it from the stray-sentinel positions (the offset of the first `0xFFFFFFFF` read as a tag identifies exactly which arm mis-strided). That is a much cheaper search than more blind static windows."
     }
   }
 }
