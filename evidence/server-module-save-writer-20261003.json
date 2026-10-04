@@ -1523,6 +1523,17 @@
             "OFFSET_CAVEAT__NOT_A_SECOND_CONFIRMATION": "**CORRECTION: `experience_value`/`radius_see`/`radius_hear` at `0x1088..0x1090` are NOT a second corroboration.** That trio runs **opposite** to script order - `radius_see` and `radius_hear` precede `experience_value` in the source, but `experience_value` sits at the LOWEST address. **Only the eight-slot attribute run is ascending in script order, and only it is evidence of ordering.** The other three are simply adjacent slots that happen to be laid out the other way round. `level` at `0x1508` is a separate region again.",
             "COVERAGE_ASSERTION__NOW_ENFORCED": "**Success now requires COVERAGE, not just parse completion.** `replay/test_person_corpus.py` asserts that `len(OFFSETS) == 13` **and** that every one of the 13 keys plus `res_name` is populated in **all 782 files**, raising SystemExit otherwise. Current result: **782/782 files, all 13 keys + `res_name` complete.** **The guard is proven to fail, not assumed to:** with `level` removed the run aborts on `expected 13 recovered keys, got 12` - a negative control, because a check that has never been seen failing is not yet a check."
           }
+        },
+        "REPLAN_BASIS": {
+          "WHY_SAMPLE_BEFORE_COMMITTING_ON_COUNT": "**The earlier directory-index counts were DIRECTORIES, not files, and they understated the top candidates badly.** Sampled file counts: **shaders 2503** (not 90), **inventory 238** (not 186), `persons_res` 277, `monsters` 54, `dialogs` 558 (**555 `.cs` + 3 `.bin`**). **Counting without sampling is the `cell_groups` mistake in a new costume.**",
+          "RANKED_BY_REAL_EVIDENCE": {
+            "1. shaders/*.ssh (2503)": "**the largest corpus by far** and a small, uniform nested-block grammar: `shader: { min_dist 40 // comment, max_dist 80, vol 0.8 }`. It is structurally the SAME shape as the person blocks just implemented (`tag: { ... }` with comments), and `vol` is a FLOAT - so it would exercise the float path the person slice could not.",
+            "2. dialogs/*.cs (555)": "**the long-standing open question - now with a lead.** These are **BINARY**, not plaintext: a sample head renders as mojibake (`~1\\u0411LastPhrase11\\u00ab`), i.e. a compiled dialogue format with **length-prefixed string records** (`\\u00ab` suggests a length marker). **Resolves \"what are the 555 `.cs` files\" from UNKNOWN to a concrete lead.**",
+            "3. persons_res/*.prs (277)": "mixed content - nested `snd_shader: { die: \"persons\\hero\\die.ssh\", ... }` blocks plus flat `key: value`.",
+            "4. inventory/*.inv (238)": "whitespace-separated `item \"MON_1_0_1\"  1` records with `//` comment lines.",
+            "5. monsters/*.inf (54)": "flat keys reusing the same attribute vocabulary as persons (`level`, `hp`, `ep`, `chth`, `ap`, `ac`)."
+          },
+          "RECOMMENDATION": "**shaders/*.ssh next** - highest real count, uniform and small, reuses the block/`{}` machinery just built, and uniquely carries FLOATS so it would close the float gap. **`dialogs/*.cs` is the higher-information target** if the goal is closing a long-standing unknown rather than raw throughput."
         }
       },
       "VALUE_READER_AND_CHARSET": {
