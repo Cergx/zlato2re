@@ -584,7 +584,32 @@
           "what the method computes",
           "whether the other 11 slots share this shape"
         ],
-        "value": "this is the first NAMED-by-behaviour unit on the host boundary: a query interface with a result struct"
+        "value": "this is the first NAMED-by-behaviour unit on the host boundary: a query interface with a result struct",
+        "PRECISE_SLOT_SIGNATURE": {
+          "status": "PROVEN_STATIC - the slot offset, argument count and guards are all measured",
+          "slot_offset": "**+0x2C (slot 11)** - the highest offset observed on this interface",
+          "interface_min_methods": "**>=12** (0x2C/4 + 1)",
+          "this": "`ecx = dword ptr [0x14088E0C]`",
+          "arguments": {
+            "arg1": "`eax` - a handle/pointer, NULL-checked before the call",
+            "arg2": "`edi` = `lea edi,[esp+0x68]` - a pointer to an **8-byte buffer the caller zeroes itself** (`mov [esp+0x68],edx` and `mov [esp+0x6C],edx` before the pushes)"
+          },
+          "guards": [
+            "0x14058DF9 `test eax,eax / je 0x14058E43` - arg1 non-NULL required",
+            "0x14058DFD `test ebp,ebp / je 0x14058E43` - a SECOND pointer also required; both failures share the same skip target, so neither call is made unless both are present"
+          ],
+          "why_the_zeroing_matters": "a caller-initialised 8-byte out-parameter is the signature of a **result pair** - two u32 fields, or one 64-bit value, that the callee overwrites. Because the caller zeroes it, an all-zero result is a well-defined \"not found\" rather than indeterminate memory.",
+          "what_a_reimplementation_needs": [
+            "slot index 11 (offset 0x2C)",
+            "a two-argument call: (handle, &result8)",
+            "result8 zeroed by the CALLER before the call",
+            "both guard pointers must be non-NULL"
+          ],
+          "still_unknown": [
+            "what the result pair contains",
+            "whether the other 11 slots share this shape"
+          ]
+        }
       }
     }
   }
