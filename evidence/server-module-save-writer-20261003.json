@@ -1446,6 +1446,32 @@
           "BRANCH_NOT_CURRENTLY_HIGH_VALUE": "**This person-dispatch branch is NOT currently higher value than the completed parser slice.** It only stays open if establishing the boundary directly unlocks a concrete reimplementation contract; otherwise it should be deferred in favour of whole-game information gain. **The person grammar stays UNKNOWN - no field order, no offsets, no claims - until the enclosing function boundary is mechanically established.**",
           "BOUNDARY_ESTABLISHED__VALIDATED": "**PROVEN: the enclosing function is `FUN_1401d99c`, entry `0x1401D99C`, body `0x1401D99C..0x1401E33D`, 2466 bytes, `__stdcall (undefined4, char*)`.** Established by the prescribed method - Ghidra for the candidate, then independent forward-decode validation, all four checks passing:\n**(1) coherent stream:** `0x1401D99C push ebp / mov ebp,esp / push -1 / push 0x14075328 / mov eax,fs:[0] / push eax / mov fs:[0],esp` - a canonical **MSVC SEH prologue**;\n**(2) frame allocation matches the locals:** `mov eax,0x2b54 / call 0x1406aa40` allocates 0x2B54 bytes, consistent with the `[ebp-0x2B64]` local seen at the tag site;\n**(3) EBP ordering:** first write `mov ebp,esp` at `0x1401D99D` precedes first `[ebp-]` use `mov [ebp-0x10],esp` at `0x1401D9C6`;\n**(4) independent corroboration:** the body end `0x1401E33D` sits immediately before `0x1401E340`, the next standard prologue found earlier by an unrelated forward scan.\n**`0x1401D84C` is NOT the entry** - it lies inside this function's body.\n**Every earlier backward-scan \"not found\" was a method artifact and is superseded by this.** **Ghidra listed no CALLERS. That is NOT disproof** - a dispatcher of this kind is normally reached through a function-pointer table, which Ghidra cannot attribute in a stripped binary. It is recorded as a missing confirmation to check later (indirect-entry xrefs), never as a precondition.",
           "BRANCH_NOW_UNLOCKS_A_CONTRACT": "**The boundary is now mechanically established, so the branch meets the bar for staying open:** a 2466-byte dispatcher with a known entry, backed by **782 real corpus samples** whose schema is already `PROVEN_STATIC`. The remaining work is the ordinary kind - map the per-block dispatch and field offsets - and any disagreement between decode and corpus is a finding."
+        },
+        "PERSON_DISPATCHER_0x1401D99C": {
+          "status": "**PROVEN_STATIC via Ghidra decompilation of `FUN_1401d99c`** (2466 bytes). Decompiled C, not guessed.",
+          "entry_and_shape": "`FUN_1401d99c(undefined4 param_1, char *param_2)` - SEH-framed, `__chkstk` probe, locals to `[ebp-0x2B64]`. It **opens `scripts\\persons\\*.scr` (a WILDCARD path)**, builds the filename with `FUN_1406AD5A`, opens via `FUN_14006440`, and on failure raises a C++ exception carrying `\"Can't open script: %s\"` / `\"Base exception\"`. **`param_2` receives the person's `res_name` string - it is an OUT parameter.**",
+          "CRITICAL_helper_identification": "**`FUN_14006900(parser, \"tag\")` is the ATTRIBUTE READER** - it takes the tag itself and returns the value. **It is NOT `0x14006BF4`** (the pair reader used by `cell_groups:`). Two distinct numeric readers exist. **`FUN_14006544(parser, tag, required, mode)` is the general KEYWORD MATCHER**, returning nonzero on match; `required` is `1` for mandatory keys (`res_name`) and `0` for optional ones (`reputation_delta`, `regeneration`, `weapon`).",
+          "GRAMMAR_in_order": [
+            "`FUN_14006544(p,\"res_name:\",1,1)` - mandatory; `FUN_14006830(p, param_2, '\"')` reads the name into `param_2`",
+            "`radius_see`, `radius_hear`, `level` - each `FUN_14006900(p, tag)`",
+            "`strength`, `constitution`, `dexterity`, `perception`, `intelligence`, `wisdom`, `luck`, `reputation` - the seven attributes plus reputation, each `FUN_14006900`",
+            "`experience_value` -> `FUN_14006900`, stored at `<obj>+0x1088`",
+            "`reputation_delta` - OPTIONAL (`required=0`): if matched, `FUN_140069D4(p)` and store at `<obj>+0xF50`",
+            "`regeneration` - OPTIONAL block: if matched, `FUN_14006778(p, \"}\")` then loop `FUN_1400664C(p, buf, 0)` until `buf[0] == 0x7D` (`}`) or `local_2a50 != 0`",
+            "`weapon` - OPTIONAL block, followed by further keys (skills / magic / trade_panel) beyond the decompiled window"
+          ],
+          "IMPLICATIONS": [
+            "**the field order is FIXED and positional, not a dispatch table** - each attribute is read by an explicit tag argument in source order, so the corpus order and the binary order must agree or the parse desynchronises.",
+            "**optional keys are gated by the matcher's return**, which is why the corpus shows them uniformly but the binary treats them as optional.",
+            "**`regeneration` demonstrates the block loop shape** already proven for `cell_groups:`/`points_entrance:`: tokenise, test the first byte against `0x7D`, break on `}`. **The same idiom, now confirmed a third time in this binary.**",
+            "**the `persons` handler takes a name OUT parameter and a wildcard path** - it is a per-file loader, which is why all 782 corpus files share one grammar."
+          ],
+          "STILL_TO_RECOVER": [
+            "the keys after `weapon` (`skills`, `magic`, `trade_panel`) and their offsets",
+            "`FUN_14006900`'s internals - whether it is the same signed base-10 int32 path as `FUN_140069D4`, or a float or a lookup",
+            "the destination object and the offsets for the seven attributes (Ghidra's global-symbol names are overlapping aliases, so those addresses are unreliable as written)"
+          ],
+          "METHOD_NOTE": "**one Ghidra decompile pass answered what a dozen capstone instruction-by-instruction turns had not** - including the helper identities, the field order, the optional-key gating and the wildcard path. `runtime/ghidra_proj/srv_p3` holds the analysed project; re-running `DispatchDump.java` on it is seconds, not minutes."
         }
       },
       "VALUE_READER_AND_CHARSET": {
