@@ -22,8 +22,21 @@ unknown    an unrecognised keyword is SKIPPED silently and parsing continues
 
 UNKNOWN
 -------
-0x1401FB1C resolves a direction string to an id. It has NOT been decoded, so
-this module does not invent a mapping -- see UnresolvedDirection below.
+(1) 0x1401FB1C resolves a direction string to an id. It has NOT been decoded,
+    so this module does not invent a mapping -- see UnresolvedDirection below.
+    This is the one fidelity gap that keeps cell_groups: records from being
+    fully populated.
+
+(2) BLOCK SHAPE IS INFERRED, NOT PROVEN. The two `}` call sites are read
+    correctly from control flow -- the record-internal one is consumed by the
+    expect-literal helper 0x14006778 and falls through to the loop tail, while
+    a `}` seen at the top of an iteration targets the second epilogue and
+    returns. What is NOT settled is how many records a single brace-delimited
+    block holds, i.e. whether the block needs its own trailing `}` after the
+    record's. Neither `cell_groups` nor `points_entrance` appears in the
+    3,927-file extracted corpus, so no real sample can decide it. Treat the
+    per-block record count as a control-flow inference, not an observed fact.
+
 """
 from __future__ import annotations
 
