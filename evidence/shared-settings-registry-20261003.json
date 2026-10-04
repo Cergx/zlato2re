@@ -911,7 +911,16 @@
           "0x14088DF0/DEC slot +0x2C": "PASS",
           "0x14088E0C = 7 sites": "PASS (exact match to independent verification)"
         },
-        "LESSON": "**section tuple index 3 = raw size, index 4 = raw pointer; a uniform address shift across results is a MAPPING bug, never a finding.** Both dispatcher builds failed their controls for exactly this reason, and the control is what caught it - two builds plus a byte-pattern hint were needed before the real cause was visible. Fix the mapper before believing any count it produces."
+        "LESSON": "**section tuple index 3 = raw size, index 4 = raw pointer; a uniform address shift across results is a MAPPING bug, never a finding.** Both dispatcher builds failed their controls for exactly this reason, and the control is what caught it - two builds plus a byte-pattern hint were needed before the real cause was visible. Fix the mapper before believing any count it produces.",
+        "E10_VERIFIED_ADDRESSES": {
+          "real_refs": [
+            "0x1402C434",
+            "0x1405CC9C"
+          ],
+          "shift_check": "the original scan reported 0x1402B434; +0x1000 gives 0x1402C434, which is what the corrected mapper finds. **The uniform shift is +0x1000 throughout**, confirming the mapper diagnosis.",
+          "one_ref_IS_the_copy_store": "**0x1405CC9C is E10's own copy store.** So the earlier statement that one reference is \"far from the copy at 0x1405CC9A\" was unfounded - the two sites are the copy store and one genuine additional use at 0x1402C434.",
+          "conclusion": "E10 therefore has exactly **one** real use beyond being copied in, and it dispatches **slot 11 (+0x2C)**. It stays in the model as a slot-11 provider."
+        }
       }
     }
   }
