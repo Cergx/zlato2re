@@ -4278,6 +4278,13 @@
       },
       "tests": "17/17 harness tests pass after all three changes",
       "process_state": "no Procmon running; 40.8 GB free, above the 15 GB floor"
+    },
+    "EXPORT_GAP_WAS_A_SYMPTOM": {
+      "status": "RESOLVED BY CAUSE - the missing CSV was a symptom, not a separate bug",
+      "finding": "reading `_finish_capture`: `_export_csv(...)` is called **inside the `else` branch that only runs when the capture stopped cleanly** (`manifest[\"status\"] = \"procmon_stopped\"`). The `if` branch is the \"capture could not be safely stopped\" path, which records `external_writes_observed` and skips the export entirely.",
+      "implication": "**the missing CSV was caused by the broken elevated stop path, not by the `partial_render_unverified` terminal status** - I had assumed the status was the reason and queued a separate fix for it. With `_stop_capture` now escalating to elevated taskkill and writing proper stop evidence, the clean-stop branch is taken and the export runs. **No separate `_export_csv` fix is needed**; that todo item is closed as misdiagnosed.",
+      "status_independent": "note this means the export gap was NOT specific to `partial_render_unverified` - any run whose stop failed would lose its CSV the same way. The status-based theory was wrong.",
+      "still_outstanding": "the 1.2 GB PML at `runs/20261004T022308.758599Z-5d6a14f9/procmon/capture.pml` is still on disk and was never exported (the manual `/OpenLog /SaveAs` produced no CSV within its timeout). A future session can retry with a Procmon `/LoadConfig` filter for GoldenLand.exe, which is cheaper than a fresh 445 MB capture."
     }
   }
 }
