@@ -1186,6 +1186,35 @@
           "what 0x140062E0 (the char reader) treats as end-of-file / line breaks",
           "whether the CP1251 class at 0x140790C8 overrides the plain <= 0x20 test for high bytes - the two tests appear in the same loop, and their precedence is not yet established"
         ]
+      },
+      "CHAR_READER_0x140062E0": {
+        "status": "PROVEN_STATIC - 0x140062E0 is a BUFFERED reader, and it completes the parse-object layout",
+        "CORRECTION_to_my_earlier_reading": "I recorded this as \"reads **one character** into a stack slot\". **Wrong** - it does a **bulk `rep movsl` / `rep movsb` copy** of `ebx` bytes. The tokeniser therefore consumes whole blocks, not single chars.",
+        "decode": [
+          "0x140062E9  movl 0x110(%edx), %eax   ; READ CURSOR",
+          "0x140062EF  movl 0x114(%edx), %esi   ; BUFFER END / limit",
+          "0x140062F5  leal (%ebx,%eax), %edi   ; cursor + requested count",
+          "0x140062F8  cmpl %esi, %edi",
+          "0x140062FA  jle  0x1400630A          ; fits in buffer?",
+          "0x140062FC  movl $0x1, 0x118(%edx)   ; **EOF FLAG SET HERE**",
+          "0x1400630A  testl %ebx,%ebx / jle   ; count <= 0 -> nothing to do",
+          "0x14006312  movl 0x10c(%edx), %esi   ; BUFFER BASE",
+          "0x14006320  rep  movsl / 0x14006326 rep movsb   ; bulk copy",
+          "0x14006328  addl %ebx, 0x110(%edx)   ; advance read cursor",
+          "0x1400633B  cmpb $0xa, %al           ; newline?",
+          "0x1400633F  addl $0x1, 0x108(%edx)    ; **LINE COUNTER**"
+        ],
+        "EOF_RULE": "**EOF is buffer exhaustion, detected BEFORE the copy**: if `read_cursor + requested > buffer_end` the function sets the EOF flag at `+0x118` and clamps to the remaining bytes. **There is no filesystem read here** - the whole file was already loaded into the buffer at `+0x10C`. So the tokeniser terminates on buffer end, and the caller must have loaded the file first.",
+        "PARSE_OBJECT_LAYOUT_COMPLETE": {
+          "+0x104": "token-end flag (from the tokeniser)",
+          "+0x108": "line counter - incremented on each 0x0A",
+          "+0x10C": "buffer base pointer",
+          "+0x110": "read cursor",
+          "+0x114": "buffer end / limit",
+          "+0x118": "EOF flag (set on exhaustion; ALSO zeroed by the token matcher on a match attempt)"
+        },
+        "NOTEWORTHY": "`+0x118` does double duty: it is the **EOF flag** here and the **string cursor B** that the token matcher zeroes on a match attempt. **One field, two roles** - do not assume one offset means one concept when reading this object.",
+        "REIMPLEMENTATION_NOTE": "a reimplementation needs: load the file into a buffer, keep cursor/end/eof, advance on read, and count lines on 0x0A. **EOF is end-of-buffer, not end-of-file-at-read-time.**"
       }
     }
   },
