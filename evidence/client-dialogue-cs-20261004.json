@@ -6,12 +6,6 @@
     "sizes": "highly variable (290..10083+); no shared magic - the first-4-byte prefixes are all different because **the first u32 is per-file data, not a magic**",
     "example": "dialogs/demon.d1.age.cs, 3710 bytes"
   },
-  "STRUCTURE__FIRST_PROBE": {
-    "u32_0": "**0x00000E7E = 3710 = EXACTLY the file length.** So u32[0] is a self-describing total size.",
-    "u32_1": "**0x31 = 49** - most plausibly a STRING-TABLE entry count.",
-    "then": "a run of small u32s (1,1,7,2,3,0xC1=193,4,17) - consistent with an **index/id table**, then inline NUL-terminated strings: `17 00 00 00` then `\"LastPhrase\\0\"`, then `18 00 00 00` ...",
-    "confidence": "**the size and count readings are near-certain** (size is exact); **the exact field layout is NOT yet determined** - `17`/`18` may be indices rather than lengths, since \"LastPhrase\" is 10 bytes and neither matches. **No field is named yet and nothing is written to a parser.**"
-  },
   "method_note": "opened by dumping raw bytes and reading the leading u32s against the known file length - the cheapest possible first probe, and it immediately resolved the format from \"UNKNOWN binary\" to \"self-describing table\". **The long-standing open question - what the 555 `.cs` files are - now has a concrete answer: a compiled dialogue format with a string table.**",
   "unknown": [
     "which binary loads it",
@@ -26,10 +20,20 @@
     "THE_ONE_MISMATCH__NOT_DIALOGUE": "**`dialogs/l9_1/l9.p610_5alivecitizen.d610.age.cs` (2130 bytes) is NOT in this format at all.** Its head is `68 5a 5b 5c 5c 5e 5f 60 60 62 63 64 62 66 67 68 6b 6a 6b 6c 6e 6e 6f 70 ...` - a **strictly ascending byte sequence**, i.e. ASCII symbols, not a binary table. **It is a mislabelled/foreign asset that carries the `.cs` extension.** Its `dword[0]` is just `hj[\\` read as an integer. **So the real format population is 554 files, and this one must be excluded explicitly rather than counted as a parse failure.**",
     "consequence": "the size-header check is now a **positive discriminator**: it identifies the format population (554) and isolates the single outlier, which is exactly what a conformance harness should do instead of tolerating one bad file as \"a failure\"."
   },
-  "THE_ONE_MISMATCH__DECODE_ATTEMPT": {
-    "bounded_experiment": "**One bounded experiment, run against the known target and it came back NEGATIVE.** Target: `dword[0]` must decode to 2130 = `52 08 00 00`. Actual head: `68 5a 5b 5c 5c 5e 5f 60`. Exhaustive over all 256 constants for each family: **XOR-by-constant, XOR-with-rolling-counter, XOR-with-byte-index, subtract-index, add-index, subtract-constant, add-constant - ZERO hits.**",
-    "VERDICT": "**Not a simple additive or XOR obfuscation.** The ascending byte run is real but none of the trivial inverses invert it, so the transform is something else (RLE, a table, or a wider transform). **Recorded as an UNRESOLVED OBFUSCATED OUTLIER and moved on - one file does not get to consume the slice.** The binary may still contain the decode path; finding it is a later, separately-scoped task.",
-    "why_the_experiment_was_worth_it": "the hypothesis was good and the test was cheap and mechanical: a decode path must exist if 554 files share one format. **The negative is now a recorded fact rather than a vague \"odd file\" note**, and it costs nothing to have tried.",
-    "do_not": "**do NOT keep guessing transforms on this file.** If revisited, the right instrument is the loader in the binary (the same way the `.wav`/`.ogg` question needs the vtable callee), not more trial transforms."
+  "HEADER__REPROVEN_MECHANICALLY": {
+    "header_word_0": "**PROVEN over all 554 in-format files: `header_word_0 == file size`.** The one failure is excluded and classified below. This is a free per-file integrity check.",
+    "header_word_1__MY_CLAIM_WAS_WRONG": "**I called `header_word_1` a string-table count of 49. That was inferred from ONE sample file and it is NOT a corpus-wide property.** Measured over the 554: **49 in 549 files, but `0x5C5B5A68` = the ASCII `hj[\\` in 5 files.** **So `header_word_1` has 2 distinct values and its meaning is UNKNOWN - it is NOT established as a count.** No parser is driven by it.",
+    "NEUTRAL_NAMES": "`header_word_0`, `header_word_1`, `table_region`, `string_region`. **The region after `header_word_1` is NOT called an \"index table\"** - its entries have not been shown to index or offset anything. **The `17`/`18` values stay UNKNOWN**: they are neither proven lengths (neither matches `\"LastPhrase\"`'s 10 bytes) nor proven indices.",
+    "five_odd_files": "**5 conforming files carry the ASCII artifact `hj[\\` at `header_word_1` while still having a valid size word at offset 0** - the same byte signature as the excluded outlier. **So the ascending-byte region is not unique to the nonconforming file**, which further weakens any \"obfuscated asset\" reading until the loader is read."
+  },
+  "NONCONFORMING_OUTLIER__MECHANISM_UNKNOWN": {
+    "classification": "**NONCONFORMING / TRANSFORMED OUTLIER - mechanism UNKNOWN.** `l9.p610_5alivecitizen.d610.age.cs` (2130 bytes) does not satisfy the common header. **It is NOT proven obfuscated.**",
+    "what_is_proven": [
+      "it fails the 554-file header check",
+      "its head is a near-ascending byte run",
+      "exhaustive 8-bit XOR/add/sub families tested against the known first dword produced NO solution"
+    ],
+    "what_is_HYPOTHESIS_ONLY": "compression, RLE, lookup substitution, a wider-word transform, a version difference, or encryption are **all hypotheses**. **Mechanism remains UNKNOWN.**",
+    "do_not": "**do NOT perform more blind transform searches.** Revisit only from the NATIVE CONSUMER/LOADER. The 5 files sharing the byte signature make further file-side guessing even less likely to pay."
   }
 }
