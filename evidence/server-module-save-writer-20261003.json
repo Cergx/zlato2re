@@ -1109,7 +1109,7 @@
       "scripts\\dialogs_...  @ 0x14090010"
     ],
     "FORMAT_SIGNIFICANCE": "**tags are 8-byte space-padded slots, not NUL-terminated C strings** - only the last slot in the run happens to carry a NUL in the gap. This independently corroborates the save-format finding that every chunk is `[8-byte tag][u32 payload_len][payload]` with the tag field exactly 8 bytes, and it explains the earlier \"BT_TRIBE is seven visible characters plus NUL\" observation as simply the one slot whose 8th byte is NUL.",
-    "REIMPLEMENTATION_NOTE": "a reader must **memcmp 8 bytes**, not strcmp; `BT_INFO` and `BT_INFO ` are distinct 8-byte patterns and padding matters.",
+    "REIMPLEMENTATION_NOTE": "a reader must **memcmp 8 bytes** for the tag field, and read a **u32 length at +8** - but note every length in this image is **0**, so this array is a template, not a parsed container. **Test a reader against a real `.sav`, not against these bytes.**",
     "METHOD_NOTE": "the failure was a search-form bug, not an absence: NUL-terminated search over a space-padded table. **Search for the bare bytes too, and print the surrounding block - the ASCII dump showed the whole table in one line.**",
     "CONTIGUOUS_REGION_VERIFIED": {
       "status": "PROVEN_STATIC - one contiguous 8-byte-stride tag region, verified by full slot dump",
@@ -1123,11 +1123,12 @@
         "status": "PROVEN_STATIC - the stride is 12, not 8: the region is a literal instance of the save-chunk format",
         "MEASURED": "deltas between consecutive tag VAs: BT_INFO->BT_VARS 0x0C, BT_VARS->BT_TRIBE 0x0C, BT_TRIBE->BT_DIARY 0x0C, BT_DIARY->BT_HSTRY 0x0C, BT_HSTRY->BT_HERO 0x0C, BT_RGINF->BT_ENTS 0x0C, BT_ENTS->BT_PNAME 0x0C. **Uniform +12 across 7 of 8 gaps.**",
         "STRUCTURE": "**`[8-byte tag][u32 length][payload]`** - exactly the chunk framing already recovered from the save files.",
-        "SIGNIFICANCE": "the `.rdata` region is not a tag list at all: **it is a literal, in-image instance of the save chunk container format**. A reimplementation can validate its reader directly against these bytes.",
+        "SIGNIFICANCE": "**SOFTENED.** An earlier note called this \"a literal, in-image instance of the save chunk container format\" and suggested validating a reader against it. **Both are too strong.** All ten length fields are **0**, so there is no payload here at all: it is an **uninitialised tag-descriptor array**. What it demonstrates is the **12-byte header layout only**. A reader run over these bytes would parse **ten zero-length chunks**, so it is **not a reader test fixture** - use a real `.sav` for that.",
         "the_one_gap": "BT_HERO -> BT_RGINF is **0x40**, not 0x0C - the save-path strings `Saves\\slot%d.sav` and `Game was saved to file: \"%s\"` occupy the intervening 52 bytes. So the array is not perfectly contiguous; it is a run of tag records with unrelated strings placed in the gap.",
         "tag_padding_still_holds": "within its 8-byte field a tag is space- or NUL-padded to 8 (`BT_INFO `, `BT_VARS `, `BT_HERO `, `BT_ENTS ` end in a space; `BT_TRIBE`, `BT_DIARY`, `BT_HSTRY`, `BT_RGINF`, `BT_PNAME` end in NUL). **The tag field is 8 bytes; the RECORD is 12.**",
         "SUPERSEDES": "my \"fixed 8-byte stride\" note. A reader stepping 8 bytes per tag will desync at the first entry.",
-        "still_open": "the u32 at +8 for each record - whether it is the same payload-length field as in the save files. The literal here has no payloads, so the value is unverified. Read one at 0x1408FF78 and compare."
+        "still_open": "the u32 at +8 for each record - whether it is the same payload-length field as in the save files. The literal here has no payloads, so the value is unverified. Read one at 0x1408FF78 and compare.",
+        "REIMPLEMENTATION_WARNING": "**a reader walking one contiguous 12-stride array from `0x1408FF64` runs straight into `Saves\\slot%d.sav` at `0x1408FFB8`.** The two runs must be handled separately, or the gap identified by the string."
       },
       "TWO_RUNS_NOT_ONE_ARRAY": {
         "status": "PROVEN_STATIC - TWO runs of 12-byte tag records, not one contiguous array",
