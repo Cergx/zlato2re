@@ -4352,6 +4352,24 @@
         "export_cost_for_budgeting": "0.33 GB PML -> 4.9s and 143 MB CSV. Budget export time when sizing a capture.",
         "tests": "17/17 harness tests pass; syntax OK"
       }
+    },
+    "MENU_CAPTURE_ATTEMPT_20261004": {
+      "status": "CAPTURE DID NOT MEET ACCEPTANCE - recorded honestly, not written up as progress",
+      "run": "runs/20261004T025917.626737Z-2033c8c8",
+      "what_happened": "`continue_run(rid, timeout=180)` raised `RuntimeError: run cannot continue from status 'awaiting_procmon_uac'`** - the run aborts because the manifest still reads `awaiting_procmon_uac` after the helper launches Procmon. **There is no acknowledgement step between the helper launch and `continue_run`**, so the status is never advanced and the run is refused. That is the blocker now.",
+      "acceptance_RESULT": {
+        "guardrail": "PASS - 40 GB free, above the 15 GB floor",
+        "procmon live before launch": "PASS - pid recorded",
+        "procmon live after launch": "PASS (still running, as expected mid-run)",
+        "lifecycle reaches menu/render": "NOT ESTABLISHED",
+        "clean stop with evidence": "**FAIL** - procmon_stop is None; `_finish_capture` never reached the clean-stop branch",
+        "readable CSV": "**FAIL** - no events.csv",
+        "external writes": "recorded as \"raw PML active; classification pending\" - not the verified clean value",
+        "procmon stopped afterwards": "done manually - pid 10180 stopped via `_stop_capture`, method `unelevated_terminate`"
+      },
+      "GUARDRAIL_HELD": "the newly added finally-block in `_export_csv` was not involved, but the run still stranded Procmon because `continue_run` aborted before `_finish_capture`. **Stopped it manually; disk is back to 40 GB.** An aborted `continue_run` is a THIRD way to strand a capture - the guardrail needs an abort path too, not just an export path.",
+      "NEXT_FIX": "either `continue_run` must accept and advance an `awaiting_procmon_uac` manifest once `launcher.json` and a live PID are verified, or the launch must be done through the harness rather than by hand. **Right now the harness has no path that launches Procmon and continues in one step.**",
+      "NOT_REGRESSED": "the stdlib fix, the guardrail both arms, the stop path and the export fix all remain verified; this is a new gap between \"helper launched externally\" and \"continue_run\" accepting the state."
     }
   }
 }
