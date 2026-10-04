@@ -719,7 +719,28 @@
             "whether the bit is then SET or merely TESTED",
             "the meaning of the 21 / 26 event IDs"
           ],
-          "corroborates": "this links the host interface to the **BT_ENTS bitmap** work: a name is resolved to an index and that index addresses a flag word, the same name->flag-index idea a chunk serialiser encodes."
+          "corroborates": "this links the host interface to the **BT_ENTS bitmap** work: a name is resolved to an index and that index addresses a flag word, the same name->flag-index idea a chunk serialiser encodes.",
+          "CORRECTION_the_buffer_IS_filled": {
+            "status": "PROVEN_STATIC - a check I had not made: the buffer is filled by a DIFFERENT host object first",
+            "evidence": [
+              "0x14057E2B `mov ecx, dword ptr [0x14088DFC]`  ← a SIXTH host global, not one of the five",
+              "0x14057E3C `mov edx, dword ptr [esi + 0xA8]`   ; source pointer",
+              "0x14057E42 `mov byte ptr [ebp - 0x130], 0`      ; EMPTY the 260-byte buffer",
+              "0x14057E49 `push ebx`                            ; ebx = &buf",
+              "0x14057E4C `push edx`                            ; source",
+              "0x14057E4D `call dword ptr [eax + 0x28]`          ; *** FILLS the buffer via slot 10 of 0x14088DFC ***",
+              "0x14057E50 `test eax,eax / je 0x14057F17`        ; on failure, slot 11 is NEVER reached"
+            ],
+            "correction": "an intermediate reading said \"nothing in this function writes a key\" - **wrong**: the fill is a CALL, not a store, so a scan for writes to `[ebp-0x130]` alone would miss it. That is the same \"check the wrong operation\" class as the store-vs-load error.",
+            "actual_flow": "**0x14088DFC slot 10 formats/copies a name into the 260-byte buffer -> if that FAILS the whole slot-11 path is skipped -> otherwise 0x14088DF0 slot 11 resolves that name to a flag index -> the caller sets/tests the bit.** So slot 11 is not given a name that already exists; it is given one a previous host call produced.",
+            "sixth_global": "**0x14088DFC** is a sixth host-supplied object, separate from the five already mapped, and it has a slot-10 method that produces strings. It should join the host boundary inventory.",
+            "the_name_reading_holds_but_for_the_wrong_reason": "the key IS a name string in a 260-byte buffer, but it is produced by **0x14088DFC**, not by the caller directly - so \"the caller formats a name\" is imprecise. The buffer is seeded empty and filled through a host call whose failure short-circuits the lookup.",
+            "still_unknown": [
+              "what 0x14088DFC slot 10 does exactly (format vs copy vs path-build)",
+              "whether [esi+0xA8] is a name, a path, or a key",
+              "whether the bit is then set or tested"
+            ]
+          }
         }
       }
     }
