@@ -1066,5 +1066,27 @@
       "also_resolves_the_float_puzzle": "the file value 0x3D753D68 decodes as a float ~0.0596 and lies outside the module. It is a **dead image-time constant, always overwritten before any use** - never a pointer and never a float at runtime.",
       "member_table_9_fields": "+0x1C->0x14088DE4, +0x24->0x14088DFC, +0x34->0x14088E10, +0x40->0x14088E0C, +0x4C->0x14088E08, +0x70->0x14088DF0, +0x74->0x14088DEC, +0x84->0x14088DF4, +0x8C->0x14088E24"
     }
+  },
+  "SAVE_CHUNK_TAG_DISPATCH_SITES": {
+    "status": "PROVEN_STATIC - the save-chunk TAG dispatch sites in the read path, control-validated",
+    "tag_VAs_in_the_image": {
+      "BT_TRIBE": "0x1408FF88",
+      "BT_DIARY": "0x1408FF94",
+      "BT_HSTRY": "0x1408FFA0",
+      "BT_RGINF": "0x1408FFEC",
+      "BT_PNAME": "0x14090004"
+    },
+    "CONTROL": "the matcher reports BT_RGINF at **exactly 0x1403287C and 0x14032E6C** - the reader and writer addresses already proved independently - so it is measuring what it claims to.",
+    "NEW_dispatch_sites_in_0x14032000..0x14034000": {
+      "BT_TRIBE": "0x14032488 - **inside the read path already bounded at 0x1403210C..0x140325EF**",
+      "BT_DIARY": "0x140324AA - same function",
+      "BT_HSTRY": "0x14032549 - same function, near its end",
+      "BT_RGINF": "0x1403287C (reader) and 0x14032E6C (writer) - both previously known",
+      "BT_PNAME": "0x14032C7D - the per-level record-name tag, in a different function"
+    },
+    "so": "the read-path function 0x1403210C..0x140325EF **dispatches on BT_TRIBE, BT_DIARY and BT_HSTRY itself**, in that address order, interleaved with the BT_RGINF reader at 0x1403287C. That converts \"the container framing is `[8-byte tag][u32 len][payload]`\" into \"these three chunks are read by a single dispatching routine at known addresses\", which is what a reimplementation needs.",
+    "tags_NOT_found_as_strings": "**only 5 of the 10 known tags exist as literals** in `.rdata`/`.data`/`.data1`: BT_VARS, BT_INFO, BT_HERO, BT_SCRN and BT_ENTS are **absent**. Either they are written as inline immediates, constructed at runtime, or spelled differently in the image. **Do not conclude the image lacks them** - the search covered only NUL-terminated literals in those three sections.",
+    "next": "decode 0x14032488 and its two siblings to get each chunk's field layout, and find how BT_VARS is identified given it has no string literal.",
+    "method_note": "written as `.tmp/btvars.py` and run directly - a third heredoc escaping bug today (`\\t`, `\\[`, then `ensure_ascii`) cost a turn each. **Put analysis scripts in files; there is no shell layer to mangle them.**"
   }
 }
