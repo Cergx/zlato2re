@@ -16,6 +16,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from replay.cs_reader import CsError, TAG_MAX, pass1_scan, pass2_populate, check_header
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+# PINNED CORPUS ROOT - every conformance figure in evidence refers to this exact path.
 CORPUS = ROOT / 'runtime' / 'disposable' / 'pak' / 'extracted' / 'dialogs'
 
 
@@ -25,7 +26,8 @@ def main():
         print('corpus empty/absent: %s' % CORPUS)
         print('NO FILES - matcher is broken, not the reader')
         return 1
-    print('corpus: %s  files: %d' % (CORPUS, len(files)))
+    print('CORPUS ROOT: %s' % CORPUS.resolve())
+    print('files: %d' % len(files))
 
     tiers = collections.Counter()
     n_ok = n_hdr = n_pass1 = n_pass2 = n_clean = n_stray = 0
