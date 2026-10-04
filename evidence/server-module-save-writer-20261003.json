@@ -1174,12 +1174,13 @@
       "0x14090034": "`%s\\scripts\\init.scr`  - **a printf format**, so the module root is a runtime prefix"
     },
     "IMPLICATIONS": [
-      "**Server.dll owns script loading paths**, which matches the earlier finding that Client.dll owns asset paths and Server.dll owns dialogue-semantic data.",
-      "**the dialogue corpus is `.scr`, not `.cs`** - `dialogs_special\\every.scr` and `init.scr`. The 555 `.cs` files are a different, later layer; these are the engine script files the module opens at startup.",
-      "**the corpus root is a runtime prefix** (`%s`), so saves and scripts live under a caller-supplied root - this is why `Saves\\slot%d.sav` has no directory.",
-      "the `яяяяя` runs that follow are CP1251 decodes of repeated high bytes - filler/padding, not text."
+      "**Server.dll opens `.scr` scripts** - two literals prove this and nothing more.",
+      "**the corpus root is caller-supplied**: `%s\\scripts\\init.scr` is a printf format, so the root directory is composed in at runtime. This is consistent with `Saves\\slot%d.sav` carrying no directory.",
+      "**these two paths are the ones this module names.** What else it opens is unknown."
     ],
     "OPEN": "whether `init.scr` is the same format as the `.cs` corpus or a distinct init script; and the caller that supplies the `%s` root.",
-    "CAVEAT": "this is a **string literal region**, so it shows the paths the module *uses*, not the code that uses them. The consumers are still unidentified - grep the disassembly for `$0x14090010` and `$0x14090034`."
+    "CAVEAT": "this is a **string literal region**, so it shows the paths the module *uses*, not the code that uses them. The consumers are still unidentified - grep the disassembly for `$0x14090010` and `$0x14090034`.",
+    "WITHDRAWN_over_reach": "**WITHDRAWN as over-reach.** An earlier note here said \"the dialogue corpus is `.scr`, not `.cs` - these are the engine script files opened at startup, and the 555 `.cs` files are a later layer\". **Two `.scr` literals cannot establish what the `.cs` files are, and calling them \"a later layer\" is a whole-game claim from a module-local find.** The role of the 555 `.cs` files is **UNKNOWN**. Possible readings that remain open: a different layer, a different module (Client.dll owns asset paths), or a tool-side format. **Do not settle it from these two strings.**",
+    "SCOPE": "module-local: this establishes what **Server.dll** names. It says **nothing** about the 555 `.cs` files, which may belong to another module or layer."
   }
 }
