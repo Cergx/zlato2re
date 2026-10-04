@@ -79,5 +79,16 @@
       "DAT_14091CBC_is_an_ALIAS": "**the `0x14091CBC` address came from Ghidra's `DAT_14091CBC` label - the same overlapping-alias failure already proved out on the shader globals.** The label points into the string region; the bytes there are Cyrillic. **This is the second time an aliased global has misled me, and it is now a standing rule: never trust a Ghidra global name as an address - re-derive the string start from bytes.**",
       "exact_layout__PRESERVE": "**EXACT VERIFIED LAYOUT:** `0x14091C8C` `\"scripts\\dialogs\\%s.cs\"` NUL `0x14091CA1`; `0x14091CA2-0x14091CA3` padding NULs; `0x14091CA4` `\"scripts\\dialogs\\%s.scr\"` NUL `0x14091CBA`; `0x14091CBB` padding NUL; `0x14091CBC` CP1251 message begins. **Interior pointers, NOT independent strings: `0x14091C9C` -> `%s.cs`; `0x14091CAC` -> `dialogs\\%s.scr`.** **VERIFIED: the bytes at `0x14091CAC-8` are `scripts\\`, so `0x14091CAC` is offset +8 inside the `0x14091CA4` string.**"
     }
+  },
+  "HEADER_WORD_0__NOW_PROVEN_VALIDATED": {
+    "READER": "**`FUN_14038958(this, uint* buffer, uint exactSize, int p3, p4, p5)` - 405 bytes, `__thiscall`, SEH-framed. This is the container reader reached from the loader handoff.",
+    "THE_VALIDATION__DECISIVE": "```\nif ((param_2 < 4) || (param_2 != *param_1)) { ... }\n```\n**`param_2` is the supplied exact byte size and `*param_1` is the first dword of the buffer. The reader REJECTS unless the size is at least 4 AND equals `buffer[0]`.**\n**So `header_word_0 == file size` is a PROVEN, VALIDATED CONTRACT enforced by the native reader - not merely a property observed in the corpus.** The 554-file measurement is now explained rather than merely consistent.",
+    "WHY_THE_OUTLIER_MATTERS": "**this also explains the Tier C outlier**: a file failing `word_0 == size` is precisely a file the native reader would REJECT. It is not an exotic format - it is an input the loader refuses. **Its mechanism remains UNKNOWN, but it no longer threatens the header contract.**",
+    "SUB_OBJECT_ALLOCATIONS": "on success the reader allocates two sub-objects via `FUN_140057CC` - the same allocator used for the `0x198` person object - sized **`0x428`** (1064, initialised by `FUN_1403DF6C`, stored at `this+8`) and **`0x4B8`** (1208, initialised by `FUN_1403F730`, stored at `this+4`). **Two allocation sizes, two constructors, two `this` slots - the likely shape of the dialogue tree.**",
+    "still_open": [
+      "what the reader does AFTER the size check (field layout, the `17`/`18` fields, the 49 entries)",
+      "what `param_3` (`DAT_1407F9A0`) and `p4`/`p5` are",
+      "the meaning of the 0x428 / 0x4B8 objects"
+    ]
   }
 }
