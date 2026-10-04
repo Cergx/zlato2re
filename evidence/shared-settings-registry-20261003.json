@@ -923,7 +923,7 @@
         }
       },
       "UNRECONCILED_DISCREPANCY_WITH_20260914_RECORD": {
-        "status": "RESOLVED - the 20261004 table is COMPLETE; the 20260914 field list is wrong",
+        "status": "partially resolved: state-table installs CONFIRMED (old record right); four field offsets UNRESOLVED",
         "the_conflict": {
           "20260914_record_native_server_export_getserverapi_20260914": "copies host fields +0x04, +0x08, +0x1C, +0x8C, +0x94, +0xA4",
           "this_iteration_verified_20261004": "+0x1C, +0x24, +0x34, +0x40, +0x4C, +0x70, +0x74, +0x84, +0x8C (9 members)",
@@ -939,12 +939,31 @@
         "VERDICT": "**My window was not truncated - the function simply ends there.** The 9-member table is complete for GetServerAPI. The 20260914 list (+0x04, +0x08, +0x1C, +0x8C, +0x94, +0xA4) is **superseded for the field list**: four of its six fields do not exist in this function. **+0x94 stays deleted** - resurrecting it on the strength of the older, unverifiable note is exactly how contradictions return.",
         "why_the_old_note_looked_plausible": "0x1405CB94 and 0x1405CBC4 are real code addresses **near** GetServerAPI, and the old note listed them as values written into the state table. Reading nearby *code addresses* as *stored values* is the mirror image of the false positives that made the byte-scan counts look real.",
         "STATE_TABLE_INSTALLS_ARE_REAL_I_WAS_WRONG": {
-          "status": "RETRACTED - my claim that the state-table installs were a store/load error is WRONG",
-          "what_happened": "I called the old note's \"installs function pointers\" claim a store-vs-load inversion because I saw `mov [ecx+4], edx` with edx=0. But those are the **clear** instructions; the installs are separate instructions a few bytes later, which I never printed.",
-          "proof_the_installs_are_real": "at 0x1405CC3E the bytes are `c7 41 04 60 cd 05 14`, i.e. **`mov dword ptr [ecx+4], 0x1405CD60`**; equivalently at 0x1405CC45 `mov [ecx+8], 0x1405CB94` and 0x1405CC4C `mov [ecx+0xC], 0x1405CBC4`. The byte scan finds each of those three addresses exactly once in the image, and all three land on the offsets the 20260914 record named.",
-          "the_mistake": "I decoded a window and read what was in front of me, then generalised to \"the installs do not happen\". **A clear does not disprove a later install** - the two are different instructions at different addresses, and I had printed only part of the function.",
-          "verdict": "the 20260914 record is **correct on both counts**: it copies 9 host fields (its extra four are wrong) AND it installs state +0x04/+0x08/+0x0C with 0x1405CD60/0x1405CB94/0x1405CBC4.",
-          "LESSON": "**before calling a claim an error, locate the instructions that would implement it.** Absence of evidence in a window you only partly printed is not evidence of absence. I made this mistake three times this session: \"E24 is not a struct field\", \"no second copy block\", and now this."
+          "status": "RETRACTED - the record is CORRECT that state +0x04/+0x08/+0x0C are installed",
+          "proof_ALIGNED_DECODE": "decoding from the last known-good boundary 0x1405CC35 gives three clean instructions:\n0x1405CC3B  mov dword ptr [ecx + 4], 0x1405cd60\n0x1405CC42  mov dword ptr [ecx + 8], 0x1405cb94\n0x1405CC49  mov dword ptr [ecx + 0xc], 0x1405cbc4\n(raw bytes 0x1405CC35.. = 8b 15 bc 91 08 14 | c7 41 04 60 cd 05 14 | c7 41 08 94 cb 05 14 | c7 41 0c c4 cb 05 14)",
+          "my_error": "I saw `mov [ecx+4], edx` with edx=0 - the **zero-clears** at 0x1405CC29 - and concluded the installs were a store/load inversion. The installs are 3 instructions later at 0x1405CC3B. **A clear does not disprove a later install.** My two earlier attempts to decode this range (0x1405CC34, 0x1405CC38) were both misaligned and produced `int 5`/`retf` garbage; only decoding from the real prior boundary is clean.",
+          "LESSON": "**before calling a claim an error, locate the instructions that would implement it, and decode from a known-good boundary.** Third instance today: \"E24 is not a struct field\", \"no second copy block\", this."
+        },
+        "THE_FOUR_OFFSETS_ARE_UNRESOLVED_NOT_FALSIFIED": {
+          "status": "DOWNGRADED from \"FALSIFIED\" to \"UNRESOLVED\" - my falsification was too strong",
+          "what_I_actually_proved": "only that GetServerAPI's OWN BODY (0x1405CBF0..ret 0x1405CD2E, fully decoded) contains no read of +0x04, +0x08, +0x94 or +0xA4.",
+          "what_I_did_NOT_search": "the callee `0x1405CD78` (only ~13 instructions decoded) and the three handlers `0x1405CD60` / `0x1405CB94` / `0x1405CBC4` are **unexamined**. An `[edx + 0x94]` read in any of them would satisfy the old record. \"Locate the instructions that would implement it\" applies to falsification as much as to refutation.",
+          "CONTRARY_EVIDENCE_I_DELETED_RATHER_THAN_DISPROVED": "the widened extractor run reported `[edx + 0x94] -> 0x14088E2C` and `[edx + 0x10] -> 0x14088E20`. I removed both as \"cross-wired\". They were never disproved - only unexplained. **+0x10 is not even in the old record's list**, so there are two independent signals of host-field reads past the point I trust.",
+          "correct_state": "these four offsets are **UNRESOLVED**, not falsified. Record that. Decode the callee and the three handlers for `[edx + 0x04/+0x08/+0x94/+0xA4]` before asserting anything."
+        },
+        "SERVER_CONTEXT_OBJECT_0x14088DC4": {
+          "status": "PROVEN_STATIC - the server context object layout",
+          "size": "0x6060 = 24,672 bytes, allocated at 0x1405CCE0 via `push 0x6060` / `call 0x140057CC`",
+          "vtable": "`0x1405CDA4 mov dword ptr [ecx], 0x14092EA0` - so 0x14088DC4 is a C++ object, not a bare pointer",
+          "layout_seen": {
+            "[ecx + 0xA1C] = 0": "set at 0x1405CDB2",
+            "[ecx + 0xA20] = 0x100": "set at 0x1405CDC1",
+            "note": "both offsets sit inside the 0x6060 allocation, consistent with the size"
+          },
+          "init": "0x1405CD78 (SEH-framed, sets vtable and members); called from 0x1405CCF9",
+          "stored": "global 0x14088DC4 at 0x1405CD01, and state +0x10 at 0x1405CD1E (edx = [ebp-0x18] = the SECOND export arg)",
+          "state_table_now_complete": "+0x04 = 0x1405CD60, +0x08 = 0x1405CB94, +0x0C = 0x1405CBC4, +0x10 = 0x14088DC4",
+          "DISTINCT_FROM": "the slot-11 chain (0x14088DF0/0x14088DEC/E08/E0C/E10) which belongs to the HOST object, not this one"
         }
       }
     }

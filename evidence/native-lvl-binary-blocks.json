@@ -1824,19 +1824,38 @@
   "native_client_renderer_format_forwarded_context_boundary_20260916": "The 0x12028584 and 0x120285EA paths read source contexts from object fields +0x48 and +0x4C, then pass each source context's +0x94 list into 0x12006CFC. Static assignments in the scanned Client.full.dis show these fields are commonly initialized/copied as part of a repeated context-family object layout (for example, paired +0x44/+0x48/+0x4C/+0x50/+0x54 writes and field-to-field copies), but the reviewed chain does not reach 0x120061F4 or identify a CSX filename/resource family. The 0x00FF00FF value is therefore non-discriminating. Forwarded-context identity remains an explicit unresolved boundary; exact table comparison is not claimed.",
   "native_client_renderer_related_csx_producer_20260916": "A separate producer at 0x12028B0E calls 0x12015C04 with ECX=-0x18, where -0x18 is a freshly allocated/constructed context from 0x12003F58 followed by constructor 0x12019E44. The loader returns status in EAX; the context is not returned. After successful loading, 0x12028C98..0x12028CA4 stores locals derived from -0x18 into an outer dynamic record at base [object pointer loaded at instruction 0x12028C70]+index*0x10, specifically record fields +0x04/+0x08/+0x0C/+0x10. This proves a real CSX producer and context propagation into that record family, but the stored record base is not proven to alias the 0x12028584 outer object's +0x48 field. It is related producer evidence only; no exact table identity claim follows.",
   "SUPERSEDED_20261004_getserverapi_host_field_list": {
-    "status": "THIS FILE'S CLAIM IS WRONG for the host-field list; verified by full decode of the function",
-    "supersedes": "\"It copies host fields +0x04, +0x08, +0x1C, +0x8C, +0x94, +0xA4 into Server.dll globals.\" **FALSIFIED.** GetServerAPI was decoded from its prologue at 0x1405CBF0 to its `ret` at **0x1405CD2E** with 0 bad opcodes. No read of +0x04, +0x08, +0x94 or +0xA4 occurs anywhere in it.",
+    "status": "partially resolved: state-table installs CONFIRMED (old record right); four field offsets UNRESOLVED",
     "the_verified_list": "+0x1C, +0x24, +0x34, +0x40, +0x4C, +0x70, +0x74, +0x84, +0x8C  (9 members)",
     "evidence": "evidence/shared-settings-registry-20261003.json -> DISPATCH_TABLE_RECOVERED_CORRECTLY",
     "NOT_supERSEDED_THESE": "the rest of this record STANDS and is independently corroborated elsewhere in this same file: the created object 0x14088DC4 (24,672 bytes via `push 0x6060` / `call 0x140057CC`, initialised by 0x1405CD78), stored to the global at 0x1405CD01 and to **state +0x10** at 0x1405CD1E where `edx = [ebp-0x18] = [ebp+0xC]` - the **second** export argument, the server API table, a DIFFERENT object from the host. `native_server_api_handlers_20260914` describes 0x1405CB94 calling 0x14088DC4 slot +0x24 with release via 0x1405D3AC; that is consistent with this decode.",
     "why_the_clear_does_not_refute_the_installs": "`mov [ecx+4], edx` with edx=0 is a **clear** of state slots +0x00..+0x10. A clear does not prove the slots are never filled - the installs may occur elsewhere. So this record's state-table claims are **left standing, not overturned**; only the host-field clause is falsified.",
     "IMPORTANT_distinction": "the **slot-11 fallback chain (0x14088DF0 -> 0x14088DEC) is a DIFFERENT interface** from the 0x14088DC4 object reached through the server API state table. Do not merge them.",
     "STATE_TABLE_INSTALLS_ARE_REAL_I_WAS_WRONG": {
-      "status": "RETRACTED - this record is CORRECT that state +0x04/+0x08/+0x0C are installed",
-      "proof": "bytes at 0x1405CC3E are `c7 41 04 60 cd 05 14` = **`mov dword ptr [ecx+4], 0x1405CD60`**, with `mov [ecx+8], 0x1405CB94` at 0x1405CC45 and `mov [ecx+0xC], 0x1405CBC4` at 0x1405CC4C. Each of the three values appears exactly once in the image. The 21 bytes fit exactly between the five zero-clears (0x1405CC27..0x1405CC32) and the next instruction I had printed (0x1405CC50).",
-      "my_error": "I saw `mov [ecx+4], edx` with edx=0 and concluded the installs were a store-vs-load inversion. Those are the **clear** instructions at 0x1405CC29; the installs are 7 instructions later in bytes I never printed. **A clear does not disprove a later install.**",
-      "net_verdict": "this record is correct on BOTH counts - the 9-field host copy and the state-table installs. Only its extra four field offsets (+0x04, +0x08, +0x94, +0xA4) remain falsified.",
-      "LESSON": "before calling a claim an error, locate the instructions that would implement it. This is the third time this session I generalised from a partly-printed window: \"E24 is not a struct field\", \"no second copy block\", and now this."
+      "status": "RETRACTED - the record is CORRECT that state +0x04/+0x08/+0x0C are installed",
+      "proof_ALIGNED_DECODE": "decoding from the last known-good boundary 0x1405CC35 gives three clean instructions:\n0x1405CC3B  mov dword ptr [ecx + 4], 0x1405cd60\n0x1405CC42  mov dword ptr [ecx + 8], 0x1405cb94\n0x1405CC49  mov dword ptr [ecx + 0xc], 0x1405cbc4\n(raw bytes 0x1405CC35.. = 8b 15 bc 91 08 14 | c7 41 04 60 cd 05 14 | c7 41 08 94 cb 05 14 | c7 41 0c c4 cb 05 14)",
+      "my_error": "I saw `mov [ecx+4], edx` with edx=0 - the **zero-clears** at 0x1405CC29 - and concluded the installs were a store/load inversion. The installs are 3 instructions later at 0x1405CC3B. **A clear does not disprove a later install.** My two earlier attempts to decode this range (0x1405CC34, 0x1405CC38) were both misaligned and produced `int 5`/`retf` garbage; only decoding from the real prior boundary is clean.",
+      "LESSON": "**before calling a claim an error, locate the instructions that would implement it, and decode from a known-good boundary.** Third instance today: \"E24 is not a struct field\", \"no second copy block\", this."
+    },
+    "THE_FOUR_OFFSETS_ARE_UNRESOLVED_NOT_FALSIFIED": {
+      "status": "DOWNGRADED from \"FALSIFIED\" to \"UNRESOLVED\" - my falsification was too strong",
+      "what_I_actually_proved": "only that GetServerAPI's OWN BODY (0x1405CBF0..ret 0x1405CD2E, fully decoded) contains no read of +0x04, +0x08, +0x94 or +0xA4.",
+      "what_I_did_NOT_search": "the callee `0x1405CD78` (only ~13 instructions decoded) and the three handlers `0x1405CD60` / `0x1405CB94` / `0x1405CBC4` are **unexamined**. An `[edx + 0x94]` read in any of them would satisfy the old record. \"Locate the instructions that would implement it\" applies to falsification as much as to refutation.",
+      "CONTRARY_EVIDENCE_I_DELETED_RATHER_THAN_DISPROVED": "the widened extractor run reported `[edx + 0x94] -> 0x14088E2C` and `[edx + 0x10] -> 0x14088E20`. I removed both as \"cross-wired\". They were never disproved - only unexplained. **+0x10 is not even in the old record's list**, so there are two independent signals of host-field reads past the point I trust.",
+      "correct_state": "these four offsets are **UNRESOLVED**, not falsified. Record that. Decode the callee and the three handlers for `[edx + 0x04/+0x08/+0x94/+0xA4]` before asserting anything."
+    },
+    "SERVER_CONTEXT_OBJECT_0x14088DC4": {
+      "status": "PROVEN_STATIC - the server context object layout",
+      "size": "0x6060 = 24,672 bytes, allocated at 0x1405CCE0 via `push 0x6060` / `call 0x140057CC`",
+      "vtable": "`0x1405CDA4 mov dword ptr [ecx], 0x14092EA0` - so 0x14088DC4 is a C++ object, not a bare pointer",
+      "layout_seen": {
+        "[ecx + 0xA1C] = 0": "set at 0x1405CDB2",
+        "[ecx + 0xA20] = 0x100": "set at 0x1405CDC1",
+        "note": "both offsets sit inside the 0x6060 allocation, consistent with the size"
+      },
+      "init": "0x1405CD78 (SEH-framed, sets vtable and members); called from 0x1405CCF9",
+      "stored": "global 0x14088DC4 at 0x1405CD01, and state +0x10 at 0x1405CD1E (edx = [ebp-0x18] = the SECOND export arg)",
+      "state_table_now_complete": "+0x04 = 0x1405CD60, +0x08 = 0x1405CB94, +0x0C = 0x1405CBC4, +0x10 = 0x14088DC4",
+      "DISTINCT_FROM": "the slot-11 chain (0x14088DF0/0x14088DEC/E08/E0C/E10) which belongs to the HOST object, not this one"
     }
   }
 }
