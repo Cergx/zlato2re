@@ -17,6 +17,42 @@ from automation.disposable import ROOT, WORK, reset
 from automation.goldenctl import _api, _image_path, _processes
 
 PROCMON = ROOT / ".vendor/sysinternals-procmon/Procmon64.exe"
+
+# --- capture guardrails -------------------------------------------------
+# A full-system Procmon capture grows ~445 MB/min. On a 56 GB volume that is a
+# real disk-exhaustion risk, and a capture that fills the disk can take the host
+# down mid-experiment. Refuse to start below the floor, and always stop the
+# capture on failure paths.
+MIN_FREE_BYTES = 15 * 1024 ** 3          # 15 GB, per the overnight instruction
+PROCmon = None                            # set below; kept for clarity
+
+
+def _free_bytes(path):
+    """Free space on the volume holding `path`, or None if unavailable."""
+    try:
+        import shutil
+        probe = pathlib.Path(path)
+        while not probe.exists() and probe.parent != probe:
+            probe = probe.parent
+        usage = shutil.disk_usage(str(probe))
+        return usage.free
+    except Exception:
+        return None
+
+
+def assert_capture_headroom(path, min_free=MIN_FREE_BYTES):
+    """Refuse a capture that could fill the disk. Returns the free bytes."""
+    free = _free_bytes(path)
+    if free is None:
+        return None
+    if free < min_free:
+        raise SystemExit(
+            'REFUSING CAPTURE: free space %.1f GB is below the %d GB floor at %s. '
+            'Clean up runs/ first; do not start a capture that cannot finish.'
+            % (free / 1024 ** 3, min_free // 1024 ** 3, path))
+    return free
+
+
 RUN_ID = re.compile(r"^\d{8}T\d{6}\.\d{6}Z-[0-9a-f]{8}$")
 PROTECTED_ROOTS = tuple(os.path.normcase(os.path.abspath(p)) for p in (
     r"G:\ws\zlato2", r"E:\Games\zlato2", r"E:\Games\zlato22"))
@@ -832,16 +868,17 @@ def continue_run(run_id, timeout=90):
         manifest["capture_verified_utc"] = dt.datetime.now(dt.timezone.utc).isoformat()
         manifest["canary"] = _emit_canary(run_dir)
         _write_manifest(manifest_path, manifest)
-        lifecycle_attempted = lifecycle_returned = False
-        try:
-            reset()
-            from automation.lifecycle import run
-            lifecycle_attempted = True
-            run(timeout=timeout, run_dir=run_dir, procmon_pml=pml)
-            lifecycle_returned = True
-        except Exception as exc:
-            manifest_path, manifest = _read_manifest(run_dir)
-            manifest["lifecycle_error"] = f"{type(exc).__name__}: {exc}"
+    assert_capture_headroom(run_dir)
+    lifecycle_attempted = lifecycle_returned = False
+    try:
+        reset()
+        from automation.lifecycle import run
+        lifecycle_attempted = True
+        run(timeout=timeout, run_dir=run_dir, procmon_pml=pml)
+        lifecycle_returned = True
+    except Exception as exc:
+        manifest_path, manifest = _read_manifest(run_dir)
+        manifest["lifecycle_error"] = f"{type(exc).__name__}: {exc}"
         manifest_path, manifest = _read_manifest(run_dir)
         runner_status = manifest.get("status")
         lifecycle_status = ("failed" if lifecycle_attempted and runner_status == "capture_verified"

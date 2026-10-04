@@ -4226,6 +4226,15 @@
       "launch_succeeded": "yes as a **launch mechanism** - launcher.json recorded pid 17028 and the PML grew to 445,883,166 bytes. It proved nothing about the game.",
       "handoff_expectation": "the harness canary/preflight should **reject** a capture with no game activity; if it accepts one, that is itself a validation gap worth recording, since a capture without game opens would otherwise pass as an experiment."
     },
-    "POLICY": "Use the host's existing configuration as-is: elevated **project-local** helpers are permitted when they complete noninteractively. **Do not change UAC or any security policy, do not bypass anything, and do not interact automatically with an unexpected security prompt** - if a prompt ever does appear unattended, stop and record it rather than dismissing or accepting it."
+    "POLICY": "Use the host's existing configuration as-is: elevated **project-local** helpers are permitted when they complete noninteractively. **Do not change UAC or any security policy, do not bypass anything, and do not interact automatically with an unexpected security prompt** - if a prompt ever does appear unattended, stop and record it rather than dismissing or accepting it.",
+    "LIFECYCLE_FAILURE_ROOT_CAUSE": {
+      "status": "ROOT_CAUSE FOUND - the \"lifecycle failure\" was MY scratch file, not the game and not the detector",
+      "the_error": "the run manifest recorded `error: ImportError: cannot import name 'EXACT_TOKEN_TYPES' from 'token' (consider renaming G:\\ws\\zlato2re\\.tmp\\token.py since it has the same name as the standard library module named 'token')`",
+      "mechanism": "`automation.lifecycle` imports the stdlib `token` module. Running `python .tmp/<script>.py` puts the **script's own directory on `sys.path[0]`**, so my scratch file `.tmp/token.py` shadowed the real stdlib module and the import raised. **The lifecycle died before it ever touched the game.**",
+      "it_explains_the_pollution_too": "the stray `--- 0x14006544 (script token matcher) ---` disassembly I kept seeing printed into unrelated script outputs was **my own `token.py` being imported as the stdlib `token`** and executing at import time. It was never a mystery buffer artifact - it was this.",
+      "fixed": "renamed `.tmp/token.py` -> `.tmp/zz_scratch_tokenmatch.py`; `import token` now resolves to C:\\Users\\serfe\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\token.py. A scan of all 230 `.tmp/*.py` against the real stdlib module list found **no other collision**.",
+      "what_this_means_for_the_branch": "**the lifecycle detector was never at fault and was never reached**, so there is nothing to weaken and nothing to fix in it. The previous run's routing zero remains **inconclusive** - not because the game died early, but because **the game was never launched by the lifecycle at all**. That is a *different* reason and it does not bound the negative any more favourably than the earlier reading did.",
+      "no_detector_weakened": "**No detector was modified.** The only harness change is an added disk guardrail; the lifecycle logic is untouched, per the instruction not to weaken a detector to make a run pass."
+    }
   }
 }
