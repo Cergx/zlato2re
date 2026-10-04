@@ -657,12 +657,6 @@
       },
       "REMAINING_THREE_GLOBALS": {
         "status": "PROVEN_STATIC - all three use the SAME slot with the SAME arity",
-        "sites": {
-          "0x14088DF0": "load 0x14057E58 -> dispatch 0x14057E78, slot **+0x44** (slot 11), 2 args (ebx, edx)",
-          "0x14088DEC": "load 0x14057EC0 -> dispatch 0x14057ED6, slot **+0x44** (slot 11), 2 args (ebx, edx)",
-          "0x14088E08": "load 0x14059FCC -> dispatch 0x14059FE9, slot **+0x44** (slot 11), 2 args (ebp, edx)"
-        },
-        "bound": "**>=18 vtable entries** by construction (0x44/4 = slot 17, so slots 0..17) - an upper bound from the highest index, NOT 18 observed methods",
         "finding": "**three distinct host globals all dispatch slot 11 with exactly two arguments.** That is the signature of one interface TYPE provided three times - i.e. the host hands over several objects of the same class (plausibly three worlds/maps/layers), and Server.dll uses the same method on each. Two of the three even pass the identical register pair (ebx, edx).",
         "why_it_matters": "this is the strongest structural hint yet about the host contract: a repeated (global, slot, arity) triple across three globals implies a homogeneous interface family rather than five unrelated services.",
         "not_proven": [
@@ -681,7 +675,20 @@
           "bound_corrected": "**>=12 vtable entries** by construction (0x2C/4 = slot 11, slots 0..11) - matching 0x14088E0C, not the >=18 previously recorded",
           "finding_STRENGTHENED": "**four of the five host globals (0x14088DF0, 0x14088DEC, 0x14088E08, 0x14088E0C) all dispatch the SAME slot, **+0x2C (11)**.** 0x14088DF4 is the only outlier (slots 1,2,5,7). So the host contract is far more homogeneous than previously recorded - this strengthens rather than weakens the same-interface-family reading, but on corrected constants.",
           "lesson": "**a correct parse can still be rendered as a wrong constant.** Every other slot in this session was printed as `+0xNN`; this one was printed as `+44`. A single inconsistent format in a debug print is enough to seed a wrong claim that survives because it looks like the others."
-        }
+        },
+        "sites_CORRECTED": {
+          "0x14088DF0": "load 0x14057E58 -> dispatch 0x14057E78, slot **+0x2C (11)**, 2 args (ebx, edx)",
+          "0x14088DEC": "load 0x14057EC0 -> dispatch 0x14057ED6, slot **+0x2C (11)**, 2 args, decoded as `lea edx,[ebp-0x130] ; lea ebx,[ebp-0x144] ; push ebx ; push edx` - two POINTERS to locals",
+          "0x14088E08": "load 0x14059FCC -> dispatch 0x14059FE9, slot **+0x2C (11)**, 2 args (ebp, edx)"
+        },
+        "bound_CORRECTED": "**>=12 vtable entries** by construction (0x2C/4 = slot 11, so slots 0..11) - an upper bound from the highest index, NOT 12 observed methods. The previously recorded >=18 came from the withdrawn 0x44 and is gone.",
+        "NEW_EVIDENCE_return_value_is_tested": {
+          "observation": "**every one of the three sites does `test eax,eax` immediately after the call** (0x14057ED9 `test eax,eax / je 0x14057F17`, 0x14059FEC `test eax,eax / jne 0x14059FFE`)",
+          "what_it_adds": "slot 11 **RETURNS a status that the caller branches on**, which independently corroborates the query shape already recorded for 0x14088E0C. So the four globals sharing slot 11 are not just the same index - they are invoked as a fallible operation whose result is checked.",
+          "note": "the branch polarity differs between sites (je vs jne), so the two outcomes mean opposite things at the two callers"
+        },
+        "grouping_CORRECTED": "**four of the five host globals dispatch the SAME slot +0x2C (11)**: 0x14088DF0, 0x14088DEC, 0x14088E08 and 0x14088E0C. 0x14088DF4 is the only outlier (slots 1, 2, 5, 7). This is a SIMPLER and stronger claim than the earlier \"one interface type provided three times\" - one method, reached through four globals, with the return value tested by every caller.",
+        "format_contract_lesson": "**print every offset in ONE format.** This was a decimal-rendered-as-hex bug, not a parse bug: `int(\"0x2c\",16)=44` was correct, then printed as \"+44\". Any slot report must render as `+0xNN` consistently, so a stray format cannot read as a different constant."
       }
     }
   }
