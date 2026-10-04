@@ -19,5 +19,11 @@
     "what `0xC1` (193) denotes",
     "the string-table encoding (CP1251 vs UTF-8)",
     "whether the 49 count is entries or bytes"
-  ]
+  ],
+  "CORPUS_FACTS": {
+    "dedup": "**555 files, 521 unique by SHA-256 - so the corpus is genuinely ~521 distinct scripts, NOT a few dozen shared ones.** Only 34 duplicates; largest cluster is 5 copies. **The hypothesis that these are per-NPC copies of one dialogue set is REFUTED by the hash.** Conformance should run against all 521 unique.",
+    "size_header__CONFIRMED_554_OF_555": "**`dword[0] == file size` holds for 554 of 555 files**, giving a free per-file integrity check and a cheap way to validate the header before trusting any later field. 476 distinct sizes.",
+    "THE_ONE_MISMATCH__NOT_DIALOGUE": "**`dialogs/l9_1/l9.p610_5alivecitizen.d610.age.cs` (2130 bytes) is NOT in this format at all.** Its head is `68 5a 5b 5c 5c 5e 5f 60 60 62 63 64 62 66 67 68 6b 6a 6b 6c 6e 6e 6f 70 ...` - a **strictly ascending byte sequence**, i.e. ASCII symbols, not a binary table. **It is a mislabelled/foreign asset that carries the `.cs` extension.** Its `dword[0]` is just `hj[\\` read as an integer. **So the real format population is 554 files, and this one must be excluded explicitly rather than counted as a parse failure.**",
+    "consequence": "the size-header check is now a **positive discriminator**: it identifies the format population (554) and isolates the single outlier, which is exactly what a conformance harness should do instead of tolerating one bad file as \"a failure\"."
+  }
 }
