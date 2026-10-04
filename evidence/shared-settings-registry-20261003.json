@@ -654,6 +654,21 @@
           "why every site uses a different slot - a per-subsystem interface, or the module simply only needs these four"
         ],
         "reimplementation": "four distinct calls to reproduce, not one: slot 1 (2 args), slot 2 (1 arg), slot 5 (2 args), slot 7 (1 arg). Unlike 0x14088E0C, no slot is reused, so each needs its own stub."
+      },
+      "REMAINING_THREE_GLOBALS": {
+        "status": "PROVEN_STATIC - all three use the SAME slot with the SAME arity",
+        "sites": {
+          "0x14088DF0": "load 0x14057E58 -> dispatch 0x14057E78, slot **+0x44** (slot 11), 2 args (ebx, edx)",
+          "0x14088DEC": "load 0x14057EC0 -> dispatch 0x14057ED6, slot **+0x44** (slot 11), 2 args (ebx, edx)",
+          "0x14088E08": "load 0x14059FCC -> dispatch 0x14059FE9, slot **+0x44** (slot 11), 2 args (ebp, edx)"
+        },
+        "bound": "**>=18 vtable entries** by construction (0x44/4 = slot 17, so slots 0..17) - an upper bound from the highest index, NOT 18 observed methods",
+        "finding": "**three distinct host globals all dispatch slot 11 with exactly two arguments.** That is the signature of one interface TYPE provided three times - i.e. the host hands over several objects of the same class (plausibly three worlds/maps/layers), and Server.dll uses the same method on each. Two of the three even pass the identical register pair (ebx, edx).",
+        "why_it_matters": "this is the strongest structural hint yet about the host contract: a repeated (global, slot, arity) triple across three globals implies a homogeneous interface family rather than five unrelated services.",
+        "not_proven": [
+          "that the three objects are the same class - the shared slot/arity is suggestive, not proof",
+          "what the method at slot 11 does"
+        ]
       }
     }
   }
