@@ -53,10 +53,16 @@
     }
   },
   "CORPUS_CONFORMANCE_STATUS": {
-    "result": "**CORPUS CONFORMANCE CLEAN: 2502/2502 files parse, 0 failures, NO unknown tags.** Block headers resolve to `shader` 1962 / `er` 540, independently reproducing the offline census. All fields modelled.",
-    "the_bug_was_the_CENSUS_not_the_PARSER": "**`3d` is a REAL field (integer, 2409/2502 files) with a DIGIT-LEADING name.** My first census regex required `^[A-Za-z_]`, so it silently excluded `3d` from the field inventory and the grammar looked like 7 fields when it has 8. **A side-by-side print of raw bytes against the token list showed the tokenizer was correct all along** and the INVENTORY was wrong. Re-run with a digit-tolerant pattern `^\\s*([A-Za-z_0-9][A-Za-z0-9_]*)` recovers it.",
+    "result": "**CORPUS CONFORMANCE CLEAN: 2502/2502 parse, 0 failures, no unknown tags**, and every modelled tag is **independently confirmed as a native keyword in the string table at `0x1213204C`** - including `3d`.",
     "FULL_FIELD_SET_8_FIELDS": "`vol` 2502, `min_dist` 2501, `max_dist` 2501, `eax_factor` 2501, **`3d` 2409**, `loop` 2408, `wave` 8388 (repeated, quoted), `type` 11. Plus block headers `shader` 1962 / `er` 540.",
     "seeded_defaults_confirmed_by_corpus": "`loop` kept its seeded 0 in the **16** files that omit it; `min_dist` in **1** - consistent with the write-on-match mechanism.",
-    "LIMITATIONS": "CORPUS CONFORMANCE, not a differential - no native implementation ran alongside, so malformed input and error semantics are unexercised. Nested-block internals are N/A here (one block per file). `FUN_120E709B` (string->float) remains undecoded, so exponent handling is UNPROVEN."
+    "LIMITATIONS": "CORPUS CONFORMANCE, not a differential - no native implementation ran alongside, so malformed input and error semantics are unexercised. Nested-block internals are N/A here (one block per file). `FUN_120E709B` (string->float) remains undecoded, so exponent handling is UNPROVEN.",
+    "corpus_census_bug": "`3d` was missed from the field INVENTORY by a letter-only regex `^[A-Za-z_]`, because its name is digit-leading. The tokenizer was correct throughout."
+  },
+  "KEYWORD_TABLE__COMPLETE": {
+    "table": "**one contiguous string table at `0x1213204C`, dumped verbatim:** `shader:` `random` `type` `eax_factor` `vol` `max_dist` **`3d`** `loop` `min_dist` `wave` `.wav` `.ogg` `sounds\\ui\\click` `sounds\\ui\\click2`",
+    "RESOLVES_THE_3d_QUESTION": "**`3d` IS a first-class native keyword, consumed by the loader.** The worry was that the native might silently ignore a corpus-only key - **the opposite is true**: my keyword set from the decompile was INCOMPLETE because the C window I read stopped before that branch, and the string table settles it independently. `3d` sits between `max_dist` and `loop` in the same table every other shader keyword uses. **Modelling it was correct.**",
+    "also_recovered": "**`random` is a keyword I had not seen** (in the same table, right after `shader:`), and `.wav` / `.ogg` are the audio extensions associated with `wave` names.",
+    "lesson": "**a decompile WINDOW can truncate a keyword set just as a regex can truncate a census.** Both happened: the letter-only regex dropped `3d` from the inventory, and the short decompile window would have dropped it from the contract. **Verify keyword sets against the contiguous string table, not against one rendering of the decompiler output.**"
   }
 }
