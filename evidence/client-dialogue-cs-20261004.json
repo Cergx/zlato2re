@@ -103,9 +103,9 @@
     "TIER_B__NOW_FRAMED_CORRECTLY": "Tier B's `header_word_1` is `0x5C5B5A68` = **1549490792 - an unknown opcode**, so it takes a different `switch` arm or falls through the default. **Tier B is now a precise question: what does the switch do with a tag it does not recognise?** Both tiers enter this same function; the divergence is in the dispatch.",
     "object_fields": "**`this+0xA8` = owned buffer pointer (freed and replaced on each call); `this+0xAC` = element count.** Both are now identified.",
     "still_open": [
-      "read the 4 `test dl,dl` sites (0x1403E16D / 0x1403E4F7 / 0x1403E53F / 0x1403E558) - these are the likely NUL-string consumers",
-      "payload semantics of arms 0x1403E182 (tags 0-20), 0x1403E17A, 0x1403E155",
-      "why tags 25..47 are no-ops - reserved, or a flattened tail (UNKNOWN; do not assume \"reserved\")"
+      "WHICH TAGS route to the string-STORE block at 0x1403E4DF (its entry point is not one of the 51 table arms)",
+      "payload semantics / node fields written by arm 0x1403E182 (tags 0-20) and 0x1403E17A (tags 21, 24)",
+      "**why tags 25..47 are no-ops - do they consume only the 4-byte opcode, skip creation, preserve the cursor, or fall through? \"No-op\" is NOT a sufficient parser contract.**"
     ],
     "TIER_B__RECONSIDERED": "**a huge unrecognised opcode may shift the interpretation of the ENTIRE remainder**, not hit one arm - because if an arm consumes a NUL-terminated string whose length is derived from the tag, a bogus tag desynchronises every later read. **Tier B is therefore potentially a single-bad-first-tag desynchronisation, and one bad tag explains all five files.** That is a HYPOTHESIS consistent with the NUL density; it is **not** established.",
     "DISPATCH__RANGE_COMPARE_NOT_A_SWITCH": "**The dispatch is a RANGE COMPARE, not a `switch`/jump table.** Raw bytes at `0x1403E0A9`:\n```\n0x1403E0A9  mov eax, [ebx + eax]    ; eax = the tag dword at the cursor\n0x1403E0AC  add ebx, 4                ; CURSOR ADVANCES BY 4 HERE, UNCONDITIONALLY, BEFORE DISPATCH\n0x1403E0AF  add esi, 1                ; element counter\n0x1403E0B2  mov [edx+0xAC], esi\n0x1403E0B8  cmp eax, 0x32             ; 0x32 = 50\n0x1403E0BB  ja  0x1403E098           ; tag > 50 -> back to the loop, tag SKIPPED\n```\n**So: `0x32` = 50 is the MAXIMUM TAG VALUE, and the tag field itself is always exactly 4 bytes.** `header_word_1` = 49 is simply the first tag of the stream, near the top of the valid range.",
@@ -160,6 +160,12 @@
         "the remaining payload semantics of arms 0x1403E182 (tags 0-20), 0x1403E17A, 0x1403E155",
         "why tags 25..47 are no-ops - reserved or a flattened tail (UNKNOWN)"
       ]
+    },
+    "ARM_0x1403E155__TAGS_22_23__VARIABLE_STRING_SKIP": {
+      "PROVEN": "```\n0x1403E158  lea edi, [eax + ebx]        ; cursor into buffer\n0x1403E15B  xor eax, eax                ; length = 0\n0x1403E15D  mov dh, byte ptr [edi]\n0x1403E161  test dh, dh / je 0x1403E171\n0x1403E165  add ecx,1 / add eax,1 / mov dl,[ecx] / test dl,dl / jne  <- inline strlen\n0x1403E171  lea ebx, [ebx + eax + 1]    ; CURSOR += length + 1 (past the NUL)\n0x1403E175  jmp 0x1403E098              ; back to the loop head\n```\n**Tags 22 and 23 are VARIABLE-LENGTH STRING RECORDS, but this arm SKIPS them** - it measures the NUL-terminated run and advances the cursor past it **without allocating, copying or storing anything**. **It does NOT reach the store block at `0x1403E4DF`** - confirmed by control flow, not inference.",
+      "TWO_KINDS_OF_STRING_ARM": "**the container has TWO variable-length string mechanisms:**\n- **`0x1403E155` (tags 22, 23) - SKIP**: strlen then `cursor += len+1`, nothing stored.\n- **`0x1403E4DF` region - STORE**: strlen, then **indirect vtable alloc** `call dword ptr [esi+4]`, then a byte-copy loop, length to `[node+0x48]`.\n**Which tags route to the STORE arm is still UNKNOWN** - it is not one of the 51 table arms by address, so its entry point has not been established.",
+      "CORRECTION__NO_INDIRECT_CALL_CLAIM": "**my earlier \"no indirect `call [reg]` exists in this body\" scan result is REJECTED and was wrong** - `0x1403E508` is exactly that (`ff 56 04`). That bad scan was the basis on which I withdrew the string-reader hypothesis, so the withdrawal was itself unfounded and is now reversed.",
+      "do_not_overclaim": "**do NOT record \"tags 0-24 are fixed records\"** - tags 22/23 are variable-length. The per-tag contract is only complete for 22, 23, 48, 49, 50 and the 25-47 no-op set."
     }
   }
 }
