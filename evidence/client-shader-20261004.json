@@ -4,7 +4,7 @@
   "CORPUS_CENSUS": {
     "_why_this_file": "**The entire `.ssh` shader slice is CLIENT-side.** The loader is in Client.dll (base 0x12000000), not Server.dll - `eax_factor`, `wave` and `.ssh` are absent from Server.dll and `vol` has zero xrefs there. **Kept out of the server evidence so nobody greps a server file for a client loader.**",
     "CANONICAL_COUNT": "**`.ssh` = 2502 files exactly.** `.pssh` = **1** (`shaders/persons/l0.m7_umran.pssh`), **NOT merged**. Zero other `*ssh*` paths. **2502 is the one canonical number.**",
-    "CORPUS_SHAPE__NOT_UNIFORM": "**my \"small uniform grammar\" sampling claim was WRONG** - a full census of all 2502 files finds **7 distinct field-set variants**. Sampling generalised from a handful of files; only the census is evidence.",
+    "CORPUS_SHAPE__NOT_UNIFORM": "**my \"small uniform grammar\" sampling claim was WRONG** - a full census of all 2502 files finds **7 distinct field-set variants**. Sampling generalised from a handful of files; only the census is evidence. **CORRECTED: there are 8 fields, not 7 - `3d` was missed by a letter-only key regex.**",
     "BLOCKS": "**exactly 2502 blocks in 2502 files - ONE block per file, no exceptions.** Block headers: **`shader` 1962**, **`er` 540** (= 2502).",
     "FIELDS__COUNTS": {
       "wave": "8388 occurrences across 2502 files; **repeated within a file in 1950** - a REPEATED field",
@@ -53,9 +53,10 @@
     }
   },
   "CORPUS_CONFORMANCE_STATUS": {
-    "result": "**CORPUS CONFORMANCE: 2502/2502 files parse, 0 failures.** Block headers resolve to **`shader` 1962 / `er` 540** - which independently reproduces the offline census figures exactly.",
-    "NOT_YET_CLEAN__HONEST": "**This slice is NOT closed.** 2409 of 2502 files yield **one unexplained unknown tag**, and I have **NOT diagnosed it**: no token in any file equals `=`, and a regex for a standalone `=` matches **0 of 2502** files, so the token is not literally `=`. Until it is explained the parser may be discarding or mis-pairing a real field, so **no pass claim is made beyond the parse count and the block-header totals.**",
-    "implementation": "`replay/shader_script.py` + `replay/test_shader_corpus.py` (asserts the canonical 2502 count).",
-    "fixed_during_implementation": "first implementation failed because 0x22 is a DELIMITER, so `wave \"x\"` already tokenises as `wave`, `x` - a separate quote-scan double-counted it. Removed."
+    "result": "**CORPUS CONFORMANCE CLEAN: 2502/2502 files parse, 0 failures, NO unknown tags.** Block headers resolve to `shader` 1962 / `er` 540, independently reproducing the offline census. All fields modelled.",
+    "the_bug_was_the_CENSUS_not_the_PARSER": "**`3d` is a REAL field (integer, 2409/2502 files) with a DIGIT-LEADING name.** My first census regex required `^[A-Za-z_]`, so it silently excluded `3d` from the field inventory and the grammar looked like 7 fields when it has 8. **A side-by-side print of raw bytes against the token list showed the tokenizer was correct all along** and the INVENTORY was wrong. Re-run with a digit-tolerant pattern `^\\s*([A-Za-z_0-9][A-Za-z0-9_]*)` recovers it.",
+    "FULL_FIELD_SET_8_FIELDS": "`vol` 2502, `min_dist` 2501, `max_dist` 2501, `eax_factor` 2501, **`3d` 2409**, `loop` 2408, `wave` 8388 (repeated, quoted), `type` 11. Plus block headers `shader` 1962 / `er` 540.",
+    "seeded_defaults_confirmed_by_corpus": "`loop` kept its seeded 0 in the **16** files that omit it; `min_dist` in **1** - consistent with the write-on-match mechanism.",
+    "LIMITATIONS": "CORPUS CONFORMANCE, not a differential - no native implementation ran alongside, so malformed input and error semantics are unexercised. Nested-block internals are N/A here (one block per file). `FUN_120E709B` (string->float) remains undecoded, so exponent handling is UNPROVEN."
   }
 }

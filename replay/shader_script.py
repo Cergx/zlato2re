@@ -13,6 +13,8 @@ defaults   seeded in the prologue and written ONLY on tag match, so an absent ke
              +0x28 min_dist  = 20      +0x2C max_dist   = 50
              +0x30 vol       = 1.0f    +0x34 eax_factor = 1.0f
              +0x20 loop      = 0
+           `3d` is a real field in 2409/2502 files - a DIGIT-LEADING name that a
+           letter-only key regex silently drops (this bit the census, not the parser).
 float32    0x3F800000 stored as a 4-byte dword = IEEE754 binary32 1.0; the reader
            returns an x87 80-bit value explicitly narrowed on store. **Round via
            float32, not float64.**
@@ -85,6 +87,7 @@ class Shader:
     vol: float = DEFAULT_VOL
     eax_factor: float = DEFAULT_EAX_FACTOR
     loop: int = DEFAULT_LOOP
+    three_d: int = 0            # real field: digit-leading name, 2409 of 2502 files
     waves: list = field(default_factory=list)
     types: list = field(default_factory=list)
     unknown_tags: list = field(default_factory=list)
@@ -92,11 +95,11 @@ class Shader:
 
     def as_dict(self) -> dict:
         return {'block': self.block, 'min_dist': self.min_dist, 'max_dist': self.max_dist,
-                'vol': self.vol, 'eax_factor': self.eax_factor, 'loop': self.loop,
+                'vol': self.vol, 'eax_factor': self.eax_factor, 'loop': self.loop, '3d': self.three_d,
                 'waves': list(self.waves), 'type': list(self.types)}
 
 
-_INT_FIELDS = {'min_dist': 'min_dist', 'max_dist': 'max_dist', 'loop': 'loop'}
+_INT_FIELDS = {'min_dist': 'min_dist', 'max_dist': 'max_dist', 'loop': 'loop', '3d': 'three_d'}
 _FLOAT_FIELDS = {'vol': 'vol', 'eax_factor': 'eax_factor'}
 
 
