@@ -1165,5 +1165,21 @@
       "SUPERSEDED_IN_THIS_SUBTREE": "three claims in this object were later falsified by measurement: \"one contiguous region\", \"fixed 8-byte stride\", and the `CRN` entry. Each now reads SUPERSEDED in place, with the resolution in TWO_RUNS_NOT_ONE_ARRAY and RECORD_STRIDE_IS_12. **The resolution is in the object; the stale sentence is not left next to it.**"
     },
     "STATUS_CORRECTION": "**This is a 12-byte-stride table of `[8-byte tag][u32 length]` records, not an 8-byte-stride tag array.** The TAG FIELD is 8 bytes; the RECORD is 12. Anything that steps 8 bytes per tag will desync."
+  },
+  "SCRIPT_CORPUS_PATH_LITERALS": {
+    "status": "PROVEN_STATIC - the script corpus paths, resolved verbatim",
+    "CONTROL": "the bytes at 0x14090010 begin with `scripts` - PASS",
+    "paths": {
+      "0x14090010": "`scripts\\dialogs_special\\every.scr`",
+      "0x14090034": "`%s\\scripts\\init.scr`  - **a printf format**, so the module root is a runtime prefix"
+    },
+    "IMPLICATIONS": [
+      "**Server.dll owns script loading paths**, which matches the earlier finding that Client.dll owns asset paths and Server.dll owns dialogue-semantic data.",
+      "**the dialogue corpus is `.scr`, not `.cs`** - `dialogs_special\\every.scr` and `init.scr`. The 555 `.cs` files are a different, later layer; these are the engine script files the module opens at startup.",
+      "**the corpus root is a runtime prefix** (`%s`), so saves and scripts live under a caller-supplied root - this is why `Saves\\slot%d.sav` has no directory.",
+      "the `яяяяя` runs that follow are CP1251 decodes of repeated high bytes - filler/padding, not text."
+    ],
+    "OPEN": "whether `init.scr` is the same format as the `.cs` corpus or a distinct init script; and the caller that supplies the `%s` root.",
+    "CAVEAT": "this is a **string literal region**, so it shows the paths the module *uses*, not the code that uses them. The consumers are still unidentified - grep the disassembly for `$0x14090010` and `$0x14090034`."
   }
 }
