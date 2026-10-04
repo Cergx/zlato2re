@@ -1,0 +1,5561 @@
+{
+ "dialogs-base": [
+  {
+   "path": "demon.d1.age.cs",
+   "size": 3710,
+   "sha256": "1490f0142eb1feafa192dab9be08ce11d7b2cc7b2b49ac52ab03616b47f53109"
+  },
+  {
+   "path": "ghost.age.cs",
+   "size": 5526,
+   "sha256": "6d47f5bd9fad5e2eb255a73a1d5f97644051da768bfb389a363c81d369695176"
+  },
+  {
+   "path": "inter_clerk2.age.cs",
+   "size": 5166,
+   "sha256": "9fcc23dff0a6331bab35f735fa30f908241bbafebb8cbf285136d736edb790eb"
+  },
+  {
+   "path": "inter_good_guard2.age.cs",
+   "size": 2904,
+   "sha256": "6daa0a99b5a1550527c7b07c1f2ab74c0c8885f8d31d3bc8bc471a50ec05925a"
+  },
+  {
+   "path": "inter_kid1.age.cs",
+   "size": 6938,
+   "sha256": "fef6b99f00c1ddf035bbc55b130514cc4cc48095bed3c234d5a665cc2411fa74"
+  },
+  {
+   "path": "inter_kid2.age.cs",
+   "size": 5153,
+   "sha256": "a16770311f0d4dd17f005575f446f824386462cd961c925f5a96d854fbc7225a"
+  },
+  {
+   "path": "inter_kid3.age.cs",
+   "size": 6256,
+   "sha256": "172a97543da6f6a810412bc240f7638ee397937b043f3e4b2aac2c65ef1b5bc7"
+  },
+  {
+   "path": "inter_rouge2.age.cs",
+   "size": 6199,
+   "sha256": "01cf381c4f51579b9daeb08073d4ded69fdb613d75f0338de8203bf582ee5632"
+  },
+  {
+   "path": "l0.p0.barman.age.cs",
+   "size": 1871,
+   "sha256": "02aba32d62a340a8b679c880af3bff391fb5306cda8414a7d583d89377730c25"
+  },
+  {
+   "path": "l0.p100_guard1.age.cs",
+   "size": 6980,
+   "sha256": "3e648093bee76ec102aa2ba4ce7cef2925df2fb80e92d54f6b60f3ebd6c2a7e8"
+  },
+  {
+   "path": "l0.p101_guard2.age.cs",
+   "size": 2904,
+   "sha256": "6daa0a99b5a1550527c7b07c1f2ab74c0c8885f8d31d3bc8bc471a50ec05925a"
+  },
+  {
+   "path": "l0.p102_guard3.age.cs",
+   "size": 3755,
+   "sha256": "525e420328117da79cdaff299ec778772c2ae51544f57d27f6bde1a95509db33"
+  },
+  {
+   "path": "l0.p103_guard4.age.cs",
+   "size": 5395,
+   "sha256": "99179b10f97462292a1eba3b6ad48334eacc2b3a148b5830bba5c1a53fc8d7ce"
+  },
+  {
+   "path": "l0.p104_guard5.age.cs",
+   "size": 6980,
+   "sha256": "d8e8e36bfd9ead9c46ea78a0786cfeefea78c894f29aa0afe4f0962e360ccf25"
+  },
+  {
+   "path": "l0.p228_nazgul.d228.age.cs",
+   "size": 8680,
+   "sha256": "bcfd0d42de867dc766ad9bda8afef6746a4bae8ba219f2421c3cedc399703de4"
+  },
+  {
+   "path": "l0.p358_good_ghost.d358.age.cs",
+   "size": 4408,
+   "sha256": "b324cb608ded32a74008492c8bf4b39de45bae5695a97a49c47caf73c7ce9a21"
+  },
+  {
+   "path": "l0_alchemimist.age.cs",
+   "size": 4777,
+   "sha256": "c3cd6664f4da857d38790cfcd1a9fd79fe6636bc110dee6e9465ae4e11fbc07c"
+  },
+  {
+   "path": "l0_universal_traider.age.cs",
+   "size": 12414,
+   "sha256": "a02d59e2e207a48c55424a23c437996acbeb1ff680cc4973035ad3305b255cf2"
+  },
+  {
+   "path": "l10.p541_mangaurs_oficial.d541.age.cs",
+   "size": 567,
+   "sha256": "651fd8cacf5382c6059ec8ae52744812f9d0c67531ae0ae6457c7f4276261ae4"
+  },
+  {
+   "path": "l10_1/l10.p540_turbernian_commander.d540.age.cs",
+   "size": 20784,
+   "sha256": "84abe1c3af09de0fbbe529d3976a6dd5ebd156a382f6e23b877353c01ca402c8"
+  },
+  {
+   "path": "l10_1/l10.p541_mangaurs_oficial.d541.age.cs",
+   "size": 567,
+   "sha256": "651fd8cacf5382c6059ec8ae52744812f9d0c67531ae0ae6457c7f4276261ae4"
+  },
+  {
+   "path": "l10_1/l10.p543_anarchists_agent.d543.age.cs",
+   "size": 12560,
+   "sha256": "175d5dea34239b836a307fd2243fd03ca0c7345ea02e7dbd28c7c629a66436c4"
+  },
+  {
+   "path": "l10_1/l10.p544_anarchists_peredast.d544.age.cs",
+   "size": 5995,
+   "sha256": "86bcbd83f04ddd481798b88816ffbca090241b60fa96e156ec25e4af4a658054"
+  },
+  {
+   "path": "l10_1/l10.p545_capitol_anarchist.d545.age.cs",
+   "size": 581,
+   "sha256": "16e7bc590c321bafe41eaeae5beeff98bc0a6dded2af135a52ef2daaa0c503e5"
+  },
+  {
+   "path": "l10_1/l10.p548_suburb_starosta.d548.age.cs",
+   "size": 17346,
+   "sha256": "4949622fa809b5b8f99b552919f67bbe23274b2674de7824e2082702caa987b7"
+  },
+  {
+   "path": "l10_1/l10.p550_poacher.d550.age.cs",
+   "size": 7850,
+   "sha256": "a7eb1ae7344353e60cd0f38ceff7f1b032224a58a6294f1a840c1628a857ce9c"
+  },
+  {
+   "path": "l10_1/l10.p551_debted_woman.d551.age.cs",
+   "size": 10547,
+   "sha256": "9b0611650770e39c51b7ffc3cab514f0a0e5f804c62955544bef36883d7c2de5"
+  },
+  {
+   "path": "l10_1/l10.p552_debtor.d552.age.cs",
+   "size": 8164,
+   "sha256": "796d2d685be5ad8fb3ed4a70f387eb0efc5d436f9dab5199abbee448088741d9"
+  },
+  {
+   "path": "l10_1/l10.p553_suburb_healer.d553.age.cs",
+   "size": 9548,
+   "sha256": "a00f9ef825be6e7dad14074ce8a61ada20742a8ebd73cab0dc939931431fe3e2"
+  },
+  {
+   "path": "l10_1/l10.p554_genious_healer.d554.age.cs",
+   "size": 9246,
+   "sha256": "19058f7dfb576da5f0549c27bb3da10a071cde634ed3469e2db02d529d77beaa"
+  },
+  {
+   "path": "l10_1/l10.p555_healers_wife.d555.age.cs",
+   "size": 19733,
+   "sha256": "404637651531da1bd26a61acdf71cb46087d644fe586e8f88a936ca6f1357936"
+  },
+  {
+   "path": "l10_1/l10.p556_healers_colleague.d556.age.cs",
+   "size": 7655,
+   "sha256": "12c72dc2d8e71c3352916fee0e9a81900e4c85e0d8447913a78c8075cf55883a"
+  },
+  {
+   "path": "l10_1/l10.p557_tormentor.d557.age.cs",
+   "size": 7504,
+   "sha256": "c392bd660821156447fe876aeae6573566be58dc2d41807503b88e67e6c26a55"
+  },
+  {
+   "path": "l10_1/l10.p558_swordsmen_leader.d558.age.cs",
+   "size": 5510,
+   "sha256": "54ee292eded22e9c896c0cd8c2974e94b34f308362d9b6376726c79c25d920a0"
+  },
+  {
+   "path": "l10_1/l10.p627_rasporyaditel.d627.age.cs",
+   "size": 5979,
+   "sha256": "15f5a422a247f68828a724308f9ebec18cdc371b2737a0961223b025a96f4292"
+  },
+  {
+   "path": "l10_1/l10.p628_soldier.d628.age.cs",
+   "size": 2267,
+   "sha256": "e6d98f82cd0e06e5fa4f2048bc0fe6ac7299d7602a70ab06823bae89bccc4203"
+  },
+  {
+   "path": "l10_1/l10.p629_mage.d629.age.cs",
+   "size": 478,
+   "sha256": "d3c8497b9d7cda4d7528d04f9f3160fe06484c369a6bdb6967d8625f865cb068"
+  },
+  {
+   "path": "l10_1/l10.p630_brakoner_knower.d630.age.cs",
+   "size": 14562,
+   "sha256": "9629c3890a98000e3d7f0f8bed524053052459107c4fd9d40e6631457c2ad4e6"
+  },
+  {
+   "path": "l10_1/l10_ruler.age.cs",
+   "size": 2118,
+   "sha256": "27e9ddb5791052de7d2df1ac2dabc8f8ee400c76aef5f5c06d071cc87e95d7b4"
+  },
+  {
+   "path": "l10_1/l41.p549_grifon_leader.d549.age.cs",
+   "size": 19986,
+   "sha256": "39f6a964d4973d2c723fa36dee95de4f9af972595ac2eb7810fb8075d070458b"
+  },
+  {
+   "path": "l10_1/l81.posilatel.d244.age.cs",
+   "size": 10083,
+   "sha256": "fc01cbb6b8d260af5e49477816b12ac1ba413a2b6ce6bfc462f2547c26adb6b8"
+  },
+  {
+   "path": "l10_nap/l10_1_smith.age.cs",
+   "size": 1849,
+   "sha256": "915ddbac45a72af6ddc16a153e4bdb4bceb6724b2b79fec4e5cb564e353b8963"
+  },
+  {
+   "path": "l10_nap/l10_female1.age.cs",
+   "size": 5658,
+   "sha256": "5b0e9bf396924683001215fce2dbf3ea2715619f59349a4df19955b7e6c1b8e5"
+  },
+  {
+   "path": "l10_nap/l10_male1.age.cs",
+   "size": 6455,
+   "sha256": "4c9359b3c2169c3b9bcd311999d80b5e4fa194b3a624aa53a30f20711d98fa24"
+  },
+  {
+   "path": "l10_nap/l10_male2.age.cs",
+   "size": 3489,
+   "sha256": "51fab3b8aded3d12b157d90204392bc4c5fcd382d45f96fd85f7c50264450de4"
+  },
+  {
+   "path": "l10_nap/l10_ruler.age.cs",
+   "size": 2118,
+   "sha256": "fd629ba305e02e0c8b8153b9aa66a126d90715a8aea9523a3dcf7cc5856ef8cf"
+  },
+  {
+   "path": "l10_nap/l1_svet_femalepeasant2.age.cs",
+   "size": 3024,
+   "sha256": "d9523c7a52c97b8bd3da074654d05373d3c5d7ad89e8167d5a7e886cadfc20cd"
+  },
+  {
+   "path": "l10_ruler.age.cs",
+   "size": 2118,
+   "sha256": "27e9ddb5791052de7d2df1ac2dabc8f8ee400c76aef5f5c06d071cc87e95d7b4"
+  },
+  {
+   "path": "l11_1.p1_liot_fighter.d1.age.cs",
+   "size": 4343,
+   "sha256": "43ded2fadc8d369bc97a2e9e9924d40085f4193a8438db999be73af53b05309a"
+  },
+  {
+   "path": "l11_1/l11.p522_desperados.d522.age.cs",
+   "size": 17084,
+   "sha256": "05fa8518f24ca3f5594bf9ff23a5467e41d30808f27c48ac7e894f17c8467b9e"
+  },
+  {
+   "path": "l11_1/l11.p523_bluffing_bitch.d523.age.cs",
+   "size": 15421,
+   "sha256": "3d2aae5460234ff13cd66b56476b1a64f7d950f5960e4e10cfa3366960268051"
+  },
+  {
+   "path": "l11_1/l11.p524_bitches_victim.d524.age.cs",
+   "size": 13777,
+   "sha256": "a9907dd8be9830760269712a790d512a147e28a7f5cd85a7f50c7f38721c54d0"
+  },
+  {
+   "path": "l11_1/l11.p525_sutener_destroyer.d525.age.cs",
+   "size": 6099,
+   "sha256": "c576f275074a3b4e8c60c3d9ea4b6b7f75657a3f28ff8ac934090f49fad95005"
+  },
+  {
+   "path": "l11_1/l11.p526_literate_smith.d526.age.cs",
+   "size": 24296,
+   "sha256": "6355554b1e87397a84be1fd175713dccaa3a0da73dc06a29204eedbeb42a1e1e"
+  },
+  {
+   "path": "l11_1/l11.p527_witch_doctor.d527.age.cs",
+   "size": 17390,
+   "sha256": "7cc72aa47b57ff6f8cb717909f6a408f4e0caa4f6ff7771d91f94c45520ecbb1"
+  },
+  {
+   "path": "l11_1/l11.p528_hustler.d528.age.cs",
+   "size": 26755,
+   "sha256": "75f109c6d086d5eeb2b04933846c9c7650745172ccce5ba51ed25b719318f572"
+  },
+  {
+   "path": "l11_1/l11_ruler.age.cs",
+   "size": 2956,
+   "sha256": "d6797d81abe1f837be7413a86aabfd3b59ab6c15d5294d02bddff90eb058a494"
+  },
+  {
+   "path": "l11_2.p232_turbern_caravan_leader.d232.age.cs",
+   "size": 2938,
+   "sha256": "8d5b1618a488005a88ae2374a9607cc8dc5243c47ab0b1a999b538f2300d99af"
+  },
+  {
+   "path": "l11_2.p242_serugen_marksman_leader.d242.age.cs",
+   "size": 29743,
+   "sha256": "220efc509a48a41688229d0adf3e203a6bbbcd2f19f0e8810dccb898a62afa68"
+  },
+  {
+   "path": "l11_nap/l11_1.p1_liot_fighter.d1.age.cs",
+   "size": 4343,
+   "sha256": "43ded2fadc8d369bc97a2e9e9924d40085f4193a8438db999be73af53b05309a"
+  },
+  {
+   "path": "l11_nap/l11_1.p2_audun_fighter.d2.age.cs",
+   "size": 4966,
+   "sha256": "950d2d4b642b143bf8c50f3fc072109a60d282c6772cdc18619aefe57ee77e60"
+  },
+  {
+   "path": "l11_nap/l11_female1.age.cs",
+   "size": 6989,
+   "sha256": "c49dd860525eea22b67351ad9a3f5766159522de6b4fe62b25a35fb296de357b"
+  },
+  {
+   "path": "l11_nap/l11_male1.age.cs",
+   "size": 8566,
+   "sha256": "836ac19b78169ae65b0e463089309bc42e1239b94bd4df6832f76acf54705783"
+  },
+  {
+   "path": "l11_nap/l11_male2.age.cs",
+   "size": 4202,
+   "sha256": "ced2491b9d57e354de70e11fb299a6248c46e7d1fe4a9a75b6fd1ca13fb8dee2"
+  },
+  {
+   "path": "l11_nap/l11_male3.age.cs",
+   "size": 2359,
+   "sha256": "d766aac2beb52974363115bdda2197efe1acda4b01a238e6ce488077c46f8bf7"
+  },
+  {
+   "path": "l11_nap/l81.posilatel.d244.age.cs",
+   "size": 10083,
+   "sha256": "fc01cbb6b8d260af5e49477816b12ac1ba413a2b6ce6bfc462f2547c26adb6b8"
+  },
+  {
+   "path": "l12_1/l12.p529_well_wisher.d529.age.cs",
+   "size": 29356,
+   "sha256": "c911bc344376bf4e8655e3b0d6ebae028c12bc56275e655272e00875891b4ba1"
+  },
+  {
+   "path": "l12_1/l12.p530_mangaurs_agent1.d530.age.cs",
+   "size": 17521,
+   "sha256": "9cad225c5f41a15046c2a242bd9d5d2af40ff50341f078a7e6b29e6f140a2518"
+  },
+  {
+   "path": "l12_1/l12.p531_mangaurs_agent2.d531.age.cs",
+   "size": 12753,
+   "sha256": "31f46afbc29e77e378444d196c9f0576e3d6d300baf54f467d0fd1108d7cc8f5"
+  },
+  {
+   "path": "l12_1/l12.p532_strikers_son.d532.age.cs",
+   "size": 15639,
+   "sha256": "9b4c9f1de04cf34c0b769a246679b9d6b2c2a1be2f802d84f526e8eaeac1ae0c"
+  },
+  {
+   "path": "l12_1/l12.p533_strikers_leader.d533.age.cs",
+   "size": 14552,
+   "sha256": "3215a75cbf47d7fa6802380b3bf8034c32330e011c24c6ca8777bf82db9f3d97"
+  },
+  {
+   "path": "l12_1/l12.p534_mangaurs_agent3.d534.age.cs",
+   "size": 10506,
+   "sha256": "e2194fec0ec32cbeaee9a1ad96382ef560b31242aebc1bf03a8d952f3c6be9d3"
+  },
+  {
+   "path": "l12_1/l12.p536_mother.d536.age.cs",
+   "size": 7458,
+   "sha256": "2cf7435f581ee03b72f9c535b2aa3c76c1834424c5ffbb434ee2534e0d09f4d1"
+  },
+  {
+   "path": "l12_1/l12.p631_boy_friend.d631.age.cs",
+   "size": 14164,
+   "sha256": "7caf865a1ea89450f8a68aa4a5e501ce26403bcc88c73c12b965260b59f430fc"
+  },
+  {
+   "path": "l12_1/l12_3_vishibala.age.cs",
+   "size": 14817,
+   "sha256": "01c0b0f20f40020eb7f4546a236b38883ab3594ff51b23caea6b33d79982b87a"
+  },
+  {
+   "path": "l12_1/l32.p214_feather_girl.d214.age.cs",
+   "size": 33561,
+   "sha256": "a1f7d73b139b61b3ef5f90b9d49ffed635b47da1e8ebba8aa4f964d57a639ad2"
+  },
+  {
+   "path": "l12_1/l6.p575_hunter1.d575.age.cs",
+   "size": 14258,
+   "sha256": "18bb926067babc037d1acbd8dcf6ead34ead27e0a78ceb9d4e12aba52ac24d40"
+  },
+  {
+   "path": "l12_1/l7_2.p217_weak_hunter.d217.age.cs",
+   "size": 14913,
+   "sha256": "b9dbb16c740684587d2208c10665d6403bc4045ccef0c03cc5ae4be9dc2579a8"
+  },
+  {
+   "path": "l12_1/l7_2.p219_strong_hunter.d219.age.cs",
+   "size": 13454,
+   "sha256": "709f5ff591a6aee63d4454e394251120449cbaf0441e8a9758cf4fb50d311ed2"
+  },
+  {
+   "path": "l12_1/l82.p537_son.d537.age.cs",
+   "size": 6531,
+   "sha256": "0e1bb1da1cbe827ba1fe4f0cd704509ce5623beb6146f833ffaf1e77f25d5253"
+  },
+  {
+   "path": "l12_1/l8_3.p499_gmur_psychologist.d499.age.cs",
+   "size": 12553,
+   "sha256": "a30ef10dc676afc6b02b6283b3bb635dec14439130a1693cebb7c1b7706470f0"
+  },
+  {
+   "path": "l12_1/l92.p406_gnily_derevnya_civil1.d406.age.cs",
+   "size": 3661,
+   "sha256": "c8f47c46395f404eba1ab6c980d3a3f25ef436ee61326cdd073b5b84cbac4e1c"
+  },
+  {
+   "path": "l12_1/l92.p408_gnily_derevnya_civil3.d408.age.cs",
+   "size": 1929,
+   "sha256": "972b90886553776da89158527a00d5d9735714c88eee46f47b5a5e503406ca2b"
+  },
+  {
+   "path": "l12_2.p234_nature_wizard.d234.age.cs",
+   "size": 22246,
+   "sha256": "a1ec28ddc99a8f39d63e251af577b12eb41c8bc20821dbd74ca12c9848c9e7d0"
+  },
+  {
+   "path": "l12_nap/l12_female1.age.cs",
+   "size": 4275,
+   "sha256": "98d22fe3c8f6e4260ba4ee3c6dbcfaff7a36565e2c2b9006e3c7acacee8c85a9"
+  },
+  {
+   "path": "l12_nap/l12_male1.age.cs",
+   "size": 3637,
+   "sha256": "1440737b499848038d594981816719e96298eac40a724196ce7eb73e4bb026d8"
+  },
+  {
+   "path": "l12_nap/l12_male2.age.cs",
+   "size": 4510,
+   "sha256": "4e0485c0116df008b5be9c31a0fefb44ed7efc0d1e7ac86f3853e8311f6bb90a"
+  },
+  {
+   "path": "l12_nap/l7_2.p217_weak_hunter.d217.age.cs",
+   "size": 12837,
+   "sha256": "cac5e3a1a8f95ce107e13f54dbe87fd14eba236d4f110da0b11c111fd29a949c"
+  },
+  {
+   "path": "l12_ruler.age.cs",
+   "size": 4615,
+   "sha256": "870cb87f5853142a20a2ca427b43861dcf180b369ecf1e1cc5a7e30b4242f36a"
+  },
+  {
+   "path": "l13_1.p512_mangaur_fisher.d512.age.cs",
+   "size": 11382,
+   "sha256": "cc15c076932a8b372c0bb31c7f9fccf75aa65aae8700b64eda5f3c979b8e7d76"
+  },
+  {
+   "path": "l13_1/l13_1.p512_mangaur_fisher.d512.age.cs",
+   "size": 11382,
+   "sha256": "1d25e42a4a6960c693e93344ce97d6a43d96dd2a228f69032215a2a6317a10a6"
+  },
+  {
+   "path": "l13_1/l13_1.p513_serugens_son.d513.age.cs",
+   "size": 2148,
+   "sha256": "eb09dc385487d9735acfeb8bb6ab5c6eb97d8fb212dcc25d90fc65b82d48a64f"
+  },
+  {
+   "path": "l13_1/l13_1.p516_boat_fisher.d516.age.cs",
+   "size": 10452,
+   "sha256": "07b66a56cdc55eff51350a7830589ef51a3b2d98f97970ffed08a97a176742c5"
+  },
+  {
+   "path": "l13_1/l13_1.p517_boat_trader.d517.age.cs",
+   "size": 2484,
+   "sha256": "7f6cbd30e5d4f17a50179f89a26269ab30abbd24e9836267eab76c2db54bb52b"
+  },
+  {
+   "path": "l13_1/l13_1.p518_criminal_fisher.d518.age.cs",
+   "size": 8191,
+   "sha256": "925249a6e8f00947c366008e3ee65767cd3ea86a62fabb589e946ccc6df97849"
+  },
+  {
+   "path": "l13_1/l13_1.p519_criminals_victim.d519.age.cs",
+   "size": 12153,
+   "sha256": "a47dc8f499c1b6b23dc56a553c0a4d64a59800b29bc1ae4ccad18dc0577f5f7a"
+  },
+  {
+   "path": "l13_1/l13_1.p520_criminals_neighbour.d520.age.cs",
+   "size": 5620,
+   "sha256": "aa2576b84c6c9eb34ac621ed6d7ea34cd6facb2a00a23912f667eaae82efac24"
+  },
+  {
+   "path": "l13_1_nap/l13_female1.age.cs",
+   "size": 2944,
+   "sha256": "1da7002b69fbff4f4ce53ec8f199f166c19768d82615a23f2476369386e82f30"
+  },
+  {
+   "path": "l13_1_nap/l13_male1.age.cs",
+   "size": 3945,
+   "sha256": "2a6d24419641488805fa8b5530e30ca6c4142a6ae16fd29c5873c32baadb5a19"
+  },
+  {
+   "path": "l13_1_nap/l13_male2.age.cs",
+   "size": 2924,
+   "sha256": "7719e3ed557ff4fab514e199f17151418b509f979f7b83a8689f53711c439873"
+  },
+  {
+   "path": "l13_2.p240_krokodil.d240.age.cs",
+   "size": 13243,
+   "sha256": "94746c9dcf738248e3424aedc4e3f8369943bd90c0c8ea34321cbcdd441015d4"
+  },
+  {
+   "path": "l14_1/l14_1.p501_fairy_taler.d501.age.cs",
+   "size": 20334,
+   "sha256": "62aeac505951f60de67b34cf00ff36cf7327ddc598f8b36a7312e81c2a91be77"
+  },
+  {
+   "path": "l14_1/l14_1.p502_florofil.d502.age.cs",
+   "size": 12420,
+   "sha256": "9a654a845a1b8b023cb4716f710502e169b461dd7fbecc9d7ae10ac60f570865"
+  },
+  {
+   "path": "l14_1/l14_2.p507_astrologist_leader.d507.age.cs",
+   "size": 16361,
+   "sha256": "861bc09214a46e9c52671bc26b54b1367a3c07ef88ed4c71a532280758fdc426"
+  },
+  {
+   "path": "l14_1/l14_2.p508_mechanic_leader.d508.age.cs",
+   "size": 11839,
+   "sha256": "3b23ad16b9d50fff89955bbe4ba727d7dd3206ed6f23f7bb2cd1eff720cab88f"
+  },
+  {
+   "path": "l14_1/l14_2.p510_wisard.d510.age.cs",
+   "size": 11955,
+   "sha256": "d3dda0f83a53f828947474dbed4adb9eb0b76946c2b5939694439ca9f666c29b"
+  },
+  {
+   "path": "l14_1_nap/l14_male1.age.cs",
+   "size": 3489,
+   "sha256": "3177710c38a199fbafecdf6166660fcd7568e5dbd86950480de1f3808a50f57b"
+  },
+  {
+   "path": "l14_1_nap/l14_male2.age.cs",
+   "size": 4658,
+   "sha256": "459abe22d7aaedbf9b9c0027bd81050f83ac8f0197c29c77cc0caf9edf72ba45"
+  },
+  {
+   "path": "l14_1_nap/l14_male3.age.cs",
+   "size": 3232,
+   "sha256": "039d879d8f6c98f0f47830ddae360a53c779d9d4da3375f763ecf2b6ee2d2849"
+  },
+  {
+   "path": "l15.p10_plenenny_plotnic.d10.age.cs",
+   "size": 11057,
+   "sha256": "a71d62a191a143bde87160ec55deb4fc984ffcf986f304d818013360048407d0"
+  },
+  {
+   "path": "l19/l0.a11_cock1.age.cs",
+   "size": 13028,
+   "sha256": "2607a1052040ad7071395ce7c090bacc8c8c2d286fcec4300357c0d64c4e4762"
+  },
+  {
+   "path": "l19/l19.p138_svetlana.d138.age.cs",
+   "size": 11794,
+   "sha256": "88893e5ec163bc1f57e4902fbc5615d8a5b0ee59bb9600fa7ce8d366f68a2377"
+  },
+  {
+   "path": "l19/l19.p373_jena_raba.d373.age.cs",
+   "size": 7991,
+   "sha256": "84cfd21a9fe5c269a7160f874cbda7f17adea5a7de6704343a8174ef5e1e91a0"
+  },
+  {
+   "path": "l19/l19.p374_boromiritsa_rich_peasant.d374.age.cs",
+   "size": 11906,
+   "sha256": "ae978a2f4bf5b54a32f0b2c52d0e2abd56c89f8f12474d1409465ad0e386fe08"
+  },
+  {
+   "path": "l19/l19.p375_rab.d375.age.cs",
+   "size": 7497,
+   "sha256": "ba3463084bb1643ee61c60f187bf2004cea7044f626c57b991979bd36a5d8e1a"
+  },
+  {
+   "path": "l19/l19_female1.age.cs",
+   "size": 4520,
+   "sha256": "4d6bc587f6ce6f476a028fbde7b6cbb44336fb63189201afe0af5637450158db"
+  },
+  {
+   "path": "l19/l19_male1.age.cs",
+   "size": 7160,
+   "sha256": "fb080ec8668b37a2bc39715700de4ee35f3c3e41536f25b3939a0b11335bf02a"
+  },
+  {
+   "path": "l19/l19_male2.age.cs",
+   "size": 4350,
+   "sha256": "119ecdd1b320418e487e27e8a473fd27a03820bb4ec7d0ba99cfeef8cfad696f"
+  },
+  {
+   "path": "l19/l89_1_diimer.age.cs",
+   "size": 24936,
+   "sha256": "117529b8dda9b78e57265c0565ed919aa1b87c4d416677b81277ef492fd9f806"
+  },
+  {
+   "path": "l19/l92.p381_hungry_womans_sponsor.d381.age.cs",
+   "size": 4576,
+   "sha256": "71591be204047b7ab6b84413a18c2aeb50146913ed9c77d30b3aa5f9561a54f5"
+  },
+  {
+   "path": "l1_1/l0_inter_traider2.age.cs",
+   "size": 4494,
+   "sha256": "a4ab425bbb4d0047c6545bfaff400054d8fd2ed10131385af2544444f3b7172f"
+  },
+  {
+   "path": "l1_1/l1.p618_svet_1zav.d618.age.cs",
+   "size": 8399,
+   "sha256": "fb07b00fe4d6612213a4385815ca624901654764887d6db9b446cad05da9f598"
+  },
+  {
+   "path": "l1_1/l1.p619_svet_3circusworker1.d619.age.cs",
+   "size": 5189,
+   "sha256": "ef549832fdcc137577523dc23fba70f7f513997cd8b0b88d61093890a74d56bf"
+  },
+  {
+   "path": "l1_1/l1.p620_svet_3circusworker2.d620.age.cs",
+   "size": 2090,
+   "sha256": "1833c48c8184ccc185cc04fbe917f48ce8f393a482ac5f6ba06001768e61a08f"
+  },
+  {
+   "path": "l1_1/l1.p621_svet_3circusworkerv.d621.age.cs",
+   "size": 6295,
+   "sha256": "e2c2667381409ad8f93200add116fefe50005194dec133096070ebe9c5ad9867"
+  },
+  {
+   "path": "l1_1/l1.p622_svet_6getletterknower.d622.age.cs",
+   "size": 3694,
+   "sha256": "8f6bc1fd01c8bf2819c8d13b8e7e5d8b786661d28aa098a5f4744032bb687ea0"
+  },
+  {
+   "path": "l1_1/l1.p623_svet_6incasser2.d623.age.cs",
+   "size": 1094,
+   "sha256": "01396615e6dd04a218d0cca0f1b19e6f55cef5ecedb64caa2205e953053800a4"
+  },
+  {
+   "path": "l1_1/l1.p624_svet_6postman1.d624.age.cs",
+   "size": 1094,
+   "sha256": "77275e8d6ab7ab427df682c7397da73755d3ab516a3e5b03308ced5c787f07d3"
+  },
+  {
+   "path": "l1_1/l1.p625_svet_6postman2.d625.age.cs",
+   "size": 2634,
+   "sha256": "8196284895cade85e8a84b8eb80157974ab8f1f203f511b88967801674907a23"
+  },
+  {
+   "path": "l1_1/l1.p626_svet_7monkgirl3.d626.age.cs",
+   "size": 1665,
+   "sha256": "5949de922e9f711d8b41baba015de072d8273aa47f9521286c3fb9bd5cc96d15"
+  },
+  {
+   "path": "l1_1/l15.p10_plenenny_plotnic.d10.age.cs",
+   "size": 11057,
+   "sha256": "0846da70c2a5fc1ac3bb6e03d0ec1820ac13458a8a2276fa0f27b06618038b85"
+  },
+  {
+   "path": "l1_1/l15.p11_svetlograd_bandit1.d11.age.cs",
+   "size": 7568,
+   "sha256": "aeefc727189be3d195c8693935b65e3ec3985fdc098e32398aca2d53ca99b036"
+  },
+  {
+   "path": "l1_1/l15.p12_svetlograd_bandit2.d12.age.cs",
+   "size": 1094,
+   "sha256": "fda69de30e3d3fb712768c023de3d029025c239c20a034f570f4f82f82c14155"
+  },
+  {
+   "path": "l1_1/l1_1.p385_snake_summoner.d385.age.cs",
+   "size": 16965,
+   "sha256": "6d369c8a2f2e8790115d872a331c42e472db2893b15d3b62d98c920c36b6e685"
+  },
+  {
+   "path": "l1_1/l1_1.p387_poison_plotnik.d387.age.cs",
+   "size": 7462,
+   "sha256": "39e23094eb6facf472eb54ac5b443d130fdef80a221c593b7fc9a68b73f34809"
+  },
+  {
+   "path": "l1_1/l1_1.p389_crying_guardian.d389.age.cs",
+   "size": 8904,
+   "sha256": "fefa3728678e7407a7d89b94abdddfbf178b4282b0335d3c04c61e67dfbbbebc"
+  },
+  {
+   "path": "l1_1/l1_1.p398_post_leader.d398.age.cs",
+   "size": 11478,
+   "sha256": "54d062c85a7dc91ad95c556082410f4e850ae8f8637d83e6e71a8d61fba8b56f"
+  },
+  {
+   "path": "l1_1/l1_1.p401_inkassator.d401.age.cs",
+   "size": 478,
+   "sha256": "4ed0d05fb0b413148b9e09d5b3f9eb5523ea329747c8f8bcd0cd0184f6c93003"
+  },
+  {
+   "path": "l1_1/l1_2.p382_weaponary_leader.d382.age.cs",
+   "size": 7703,
+   "sha256": "21521f69cedec1a7611e5acc0d92a58c1212852bb886d57ab6a65c4b815b7353"
+  },
+  {
+   "path": "l1_1/l1_2.p386_snake_thief.d386.age.cs",
+   "size": 16306,
+   "sha256": "150c92581867fdc77f5de293bd4f3b16398b4810c11730325f49b173bcc043fd"
+  },
+  {
+   "path": "l1_1/l1_2.p388_kojemyaka.d388.age.cs",
+   "size": 12189,
+   "sha256": "e168c363f59167f132dd5bef479a4b97bcaa919de77c4d6dec8f393ae3fab019"
+  },
+  {
+   "path": "l1_1/l1_2.p390_city_guard_leader.d390.age.cs",
+   "size": 7208,
+   "sha256": "2918403c39dabd9f65eec67c1d3a15137ee9fd1a0262d9c162fd2cf10c1c44f5"
+  },
+  {
+   "path": "l1_1/l1_2.p392_ranger_leader.d392.age.cs",
+   "size": 9693,
+   "sha256": "71868cdcd52cd883daeb86582c458cff8981966f064d03f916045fd16a1e21ea"
+  },
+  {
+   "path": "l1_1/l1_2.p396_tipograf_leader.d396.age.cs",
+   "size": 15050,
+   "sha256": "c5b21a37cb448501eb2a758ba7ac364c1ec68f4c292cbcae5b6843606ce0a352"
+  },
+  {
+   "path": "l1_1/l1_2.p397_healer_experimentator.d397.age.cs",
+   "size": 33606,
+   "sha256": "6c0766cff201c1848b7401470084c283c99ab2edde29eca954e06b8a44ec37af"
+  },
+  {
+   "path": "l1_1/l1_2.p399_mail_adressat.d399.age.cs",
+   "size": 4084,
+   "sha256": "1889db27ef5dc85f41e74a69b26ce9d48d72733892e15266e2f030a71fccdd11"
+  },
+  {
+   "path": "l1_1/l1_2.p3_myasen.d3.age.cs",
+   "size": 21878,
+   "sha256": "f0140104dcbbe95d5b3dc23790fd9c82f07ebfdd206c2094c11a14ed39edc2b7"
+  },
+  {
+   "path": "l1_1/l1_2.p402_sister_of_mercy_leader.d402.age.cs",
+   "size": 9334,
+   "sha256": "63d17c04b7b7fa752c23690ad78028afad3eb3209bf8c0a59a02fffba9c1bf28"
+  },
+  {
+   "path": "l1_1/l1_2.p403_sister_of_mercy1.d403.age.cs",
+   "size": 4246,
+   "sha256": "460fecf0665e276dbcce197cab51781617eff513af50a435d12a6eb3405ead2b"
+  },
+  {
+   "path": "l1_1/l1_2.p404_sister_of_mercy2.d404.age.cs",
+   "size": 1665,
+   "sha256": "1331bb26430c4d24565d2d210d0afa32a3190e218c78d5e76c0ea3c3c94fd8de"
+  },
+  {
+   "path": "l1_1/l1_2.p5_kolbasen.d5.age.cs",
+   "size": 8481,
+   "sha256": "855c663c2deedd3a6db4c7a5a2da0eb9f9c7590307bd064e5b20cf6aa60eb41c"
+  },
+  {
+   "path": "l1_1/l1_2.p9_plotniks_son.d9.age.cs",
+   "size": 19192,
+   "sha256": "08d9da0392317390effe04797568c87e3556960b6b737999432f608aef818dbf"
+  },
+  {
+   "path": "l1_1/l1_3.p1_kotar.d1.age.cs",
+   "size": 19123,
+   "sha256": "41537755168509997edd337e55e6b5dbb8c55559f1cf88e883e6c4d5711ce2d0"
+  },
+  {
+   "path": "l1_1/l61.p395_logovo_bandit_leader.d395.age.cs",
+   "size": 887,
+   "sha256": "f49d86eda5f7b21aa18eb7eeb6c04ce4fcdedc40b63be22c0747d8912ca0f555"
+  },
+  {
+   "path": "l1_1/l89_2.p400_adresat.d400.age.cs",
+   "size": 7275,
+   "sha256": "5542fb2882333bee5fca3a627b5658cd447ac8b870be5c39d74a691451a415f9"
+  },
+  {
+   "path": "l1_1/l89_3.p15_zazabornaya_bandit1.d15.age.cs",
+   "size": 29594,
+   "sha256": "848c7596e1d2c460e58f4f6aebe015a92a6d9dfd7f72df1fb4d82b86a3cc24d4"
+  },
+  {
+   "path": "l1_1/zhrez_1.age.cs",
+   "size": 2057,
+   "sha256": "41ce723925816951ca4c4f9c4b263f956b504261710022b651b97e317f21dbb3"
+  },
+  {
+   "path": "l1_1_nap/l1_svet_femalepeasant1.age.cs",
+   "size": 7118,
+   "sha256": "566b90618429e68fa21640bad10dc34f5c0bd243b6866f64a7e3740425c240ed"
+  },
+  {
+   "path": "l1_1_nap/l1_svet_femalepeasant2.age.cs",
+   "size": 3024,
+   "sha256": "d9523c7a52c97b8bd3da074654d05373d3c5d7ad89e8167d5a7e886cadfc20cd"
+  },
+  {
+   "path": "l1_1_nap/l1_svet_malepeasant1.age.cs",
+   "size": 6929,
+   "sha256": "3ebad6b139be68b3139996adf6c0682b7a0cbeba4b75dffb669d96934404ecab"
+  },
+  {
+   "path": "l1_1_nap/l1_svet_malepeasant2.age.cs",
+   "size": 5353,
+   "sha256": "8d20e1ad055a53ae3e920445d27650afb3737b580ef1c161a685adb8b8189d58"
+  },
+  {
+   "path": "l1_1_nap/l1_svet_malepeasant3.age.cs",
+   "size": 4772,
+   "sha256": "7c270dae526ea4b6f9e6c5f759a29904415db59959669edefec301841cdac034"
+  },
+  {
+   "path": "l1_2.p397_healer_experimentator.d397.age.cs",
+   "size": 30646,
+   "sha256": "6e8b513f1d841163db6793b4443df74b85072849d1e3471e87d67a84030c8e57"
+  },
+  {
+   "path": "l1_2.p3_myasen.d3.age.cs",
+   "size": 21186,
+   "sha256": "a18b6403455f058cafbf93a38580faa16f62d0919685dbc9de78eaf1274f8115"
+  },
+  {
+   "path": "l1_2.p404_sister_of_mercy2.d404.age.cs",
+   "size": 1665,
+   "sha256": "b5415e725911c9a47ca8adbc8c933f6ed33960bdf841c83fdf0d0ed57db6ef4a"
+  },
+  {
+   "path": "l1_3.p2_kotar_ghost.d2.age.cs",
+   "size": 19742,
+   "sha256": "73ddc55cdcdc7b3762b388b1ed8fee458df70eea381860255d747a733d88bec6"
+  },
+  {
+   "path": "l2.p588_kor_aferist.d588.age.cs",
+   "size": 17922,
+   "sha256": "e6d738594d8f77c76471adab1fa2c224f1fe4044a589aec67cd50f8ea1e21782"
+  },
+  {
+   "path": "l29_1.p478_escort_leader.d478.age.cs",
+   "size": 5510,
+   "sha256": "baaaee5d7328e4ffd30cf634f51cb18d38100bfd775a60658d9e73a13cfe2bbd"
+  },
+  {
+   "path": "l2_1/l0.p358_good_ghost.d358.age.cs",
+   "size": 6040,
+   "sha256": "f3c45403f2a2f99f114dee917fdcf35cd82a47812b0b800a62c88c3adeba58cb"
+  },
+  {
+   "path": "l2_1/l2.p588_kor_aferist.d588.age.cs",
+   "size": 17576,
+   "sha256": "a7ed3a4d0fe8ac3b0669d6f9d4380059725bff26d593618cf4f7adf0fe6fa2eb"
+  },
+  {
+   "path": "l2_1/l2.p589_kor_aferistfriend.d589.age.cs",
+   "size": 8227,
+   "sha256": "ebabd0fe4729cc760c9cccc937530951f02a57ed3fc5c8244bad7b397160ec13"
+  },
+  {
+   "path": "l2_1/l2.p594_kor_mage2.d594.age.cs",
+   "size": 12091,
+   "sha256": "b33be90363dadad2ef1a38a876c4528f040d25bf565d83ac03be054dc8e7b872"
+  },
+  {
+   "path": "l2_1/l2.p595_kor_posetitel1.d595.age.cs",
+   "size": 2844,
+   "sha256": "fbb9dfbc5129e022b44ce6f82a23f85f069f0cbf0f771bcfa903dcb7d83e2a9a"
+  },
+  {
+   "path": "l2_1/l2.p596_kor_posetitel2.d596.age.cs",
+   "size": 3658,
+   "sha256": "0b012508f90c48f1a9116fb1d7e7d65bbfcf67ee077830ba66e7a734dd006c6a"
+  },
+  {
+   "path": "l2_1/l2_1.p352_vinovny_trader.d352.age.cs",
+   "size": 9391,
+   "sha256": "475149bd2cc2faa5c96cb8fae54a4f2897c1fe38d87aad996d212a6de9394b03"
+  },
+  {
+   "path": "l2_1/l2_1.p353_krutaya_mafia_trader.d353.age.cs",
+   "size": 7971,
+   "sha256": "eced5f002d02e94b2aa889899d6894ba7e8b8e5f709d73a6d8759a9f67c10bbc"
+  },
+  {
+   "path": "l2_1/l2_1.p354_vinovny_traders_guard1.d354.age.cs",
+   "size": 478,
+   "sha256": "dca3dd00cf174572afd8e7c2784e491cc2bc3cdccd3b2ac04a7f55dc7061bdbf"
+  },
+  {
+   "path": "l2_1/l2_1.p355_vinovny_traders_guard2.d355.age.cs",
+   "size": 478,
+   "sha256": "20d0875d9eea2838ddf33903080ba6f28149344d49c703dd3a3428dc70c8a70f"
+  },
+  {
+   "path": "l2_1/l2_1.p356_scroll_man.d356.age.cs",
+   "size": 11129,
+   "sha256": "7e1c36d049021777ac120ee2e5711f0ed005a883b6fba44bafce758c59c3a033"
+  },
+  {
+   "path": "l2_1/l2_1.p359_scroll_wizard.d359.age.cs",
+   "size": 23419,
+   "sha256": "062e3ca3bbe6bba8148238fe186002251c185ca7568fbaddbf1f90b391ecc019"
+  },
+  {
+   "path": "l2_1/l2_1.p361_otmorozok_leader.d361.age.cs",
+   "size": 28197,
+   "sha256": "2f9beb9505920d450278b5f0cf9a7819786a48d63047ccc9a56da218cca05be3"
+  },
+  {
+   "path": "l2_1/l2_1.p362_zaletny_leader.d362.age.cs",
+   "size": 16509,
+   "sha256": "1b3157142f5a0cf29f131853aaf83019f01a9c9b29847f9b1fe13a31cb98ace0"
+  },
+  {
+   "path": "l2_1/l2_1.p363_otmorozok_bandit1.d363.age.cs",
+   "size": 1053,
+   "sha256": "7dea682af7874f5e5d2218c33d7f1cce385a527dd704b7acbe0d0bc34303e304"
+  },
+  {
+   "path": "l2_1/l2_1.p50_burtun.d50.age.cs",
+   "size": 7700,
+   "sha256": "2bbbf8c45af9f979a9ee0527dfd7e7da878cf4fdbabbeb3bee3036ec1c6119b3"
+  },
+  {
+   "path": "l2_1/l2_1.p55_korchma_trader1.d55.age.cs",
+   "size": 1938,
+   "sha256": "375bd26c7fbaaa452c021417786bc2597dfcb79950d551514ec252d3458128b3"
+  },
+  {
+   "path": "l2_1/l2_1.p56_korchma_trader2.d56.age.cs",
+   "size": 7902,
+   "sha256": "b289bbf7c23c18ef4eea88d8cb76898e5888689165aee3f9c02da52ec589c3bb"
+  },
+  {
+   "path": "l2_1/l2_1.p57_korchma_trader3.d57.age.cs",
+   "size": 1737,
+   "sha256": "ba07e82177089796cda976e71eecdcf3202ce493dfd575135828c20c734f4c9f"
+  },
+  {
+   "path": "l2_1/l2_1.p65_kukuy.d65.age.cs",
+   "size": 26940,
+   "sha256": "7a920c1f044aa8e7a14a7c9cc44fb8dbf95d5f9adfbb6a41e40f0ee72a302e45"
+  },
+  {
+   "path": "l2_1/l2_2.p351_krutaya_mafia_leader.d351.age.cs",
+   "size": 33494,
+   "sha256": "b5c3443c0be067adc3c6853b5365eb095809c50973540d72f6abadfdf9b31fb7"
+  },
+  {
+   "path": "l2_1/l2_2.p367_gans.d367.age.cs",
+   "size": 9056,
+   "sha256": "ff9a66d0485e3703f8eb081c180c8549fe1ef8b7864c022e0d77ca002bcd43c7"
+  },
+  {
+   "path": "l2_1/l2_2.p51_korchma_bandit_leader.d51.age.cs",
+   "size": 51141,
+   "sha256": "b879b20ca7e9a9f91b7ca7d1b1747970e9e301815eafe1c5647f3197f12e9421"
+  },
+  {
+   "path": "l2_1/l2_2.p54_korchma_bandit_zam.d54.age.cs",
+   "size": 11477,
+   "sha256": "84618464e6cbaf9b199289409d5f46219c6b8bc795e418e25465b61b0da334cf"
+  },
+  {
+   "path": "l2_1/l2_2.p72_alfey.d72.age.cs",
+   "size": 26920,
+   "sha256": "628627645e0da34f68ff78e369ae57fc74e64c432b93ae503cc1dbfb8a55db25"
+  },
+  {
+   "path": "l2_1/l2_2.p73_bormotan.d73.age.cs",
+   "size": 12546,
+   "sha256": "4e0fd8e10d9298bea68cd511dc91c33da37d36846f7dedb40ce85770dde8afbe"
+  },
+  {
+   "path": "l2_1/l2_2.p74_piven.d74.age.cs",
+   "size": 16701,
+   "sha256": "a7adf5bf1932b1373420f7fb23a6f318e77bb10e650340e8ac7d93da687129c8"
+  },
+  {
+   "path": "l2_1/l2_2.p78_tankar.d78.age.cs",
+   "size": 8486,
+   "sha256": "7fe7726fb7f06bbc9df6edd0ff8810894760b64de0f56f4cc8b6cb990fff86e4"
+  },
+  {
+   "path": "l2_1/l56.p360_monstr_wizard.d360.age.cs",
+   "size": 1766,
+   "sha256": "e958ea3b39383cf6f1c2764a75266293d63f702fd2e56174e99309b0722eee71"
+  },
+  {
+   "path": "l2_1/piven_slave.age.cs",
+   "size": 7453,
+   "sha256": "913f73a220751d0572af38d4b81da1567ea4eb1aa6940f92e2c0e03a97ee2181"
+  },
+  {
+   "path": "l2_nap/l2_korchma_female1.age.cs",
+   "size": 3688,
+   "sha256": "4095a0f8662487c918a49e24ef3441cae54b67cff1841b0ec4722053e8278f04"
+  },
+  {
+   "path": "l2_nap/l2_korchma_male1.age.cs",
+   "size": 3775,
+   "sha256": "0772d3ee6d2de1b506af084adb3680969cc065eefb3ba4532d5bf2cec240bbf1"
+  },
+  {
+   "path": "l2_nap/l2_korchma_male2.age.cs",
+   "size": 7305,
+   "sha256": "dbcc615720dd1cb316b2edb9fc17b713daf33c0b699f7405bd5c21bc06547421"
+  },
+  {
+   "path": "l2_nap/l2_korchma_male3.age.cs",
+   "size": 5623,
+   "sha256": "c544d4d3767452769336b7298dfa5a9030527c63c983974107d2492cb8e68ca2"
+  },
+  {
+   "path": "l37_1.p572_grodval.d572.age.cs",
+   "size": 3779,
+   "sha256": "2f0d40567a5daecf53743bad5315b5c6f4c99dda924a72d6c06bec57467e941c"
+  },
+  {
+   "path": "l3_1/l0.p700_sailor4.age.cs",
+   "size": 6515,
+   "sha256": "9ab5a31570041b063c886c4101a683014f7fcd755637c86395a05d5bd904cf08"
+  },
+  {
+   "path": "l3_1/l3.p613_ra_guardhouseguard3.d613.age.cs",
+   "size": 1094,
+   "sha256": "da88a351074c499fadb009fff80c56dfd54295cf51d82af548bc165db9a6a7da"
+  },
+  {
+   "path": "l3_1/l3.p614_ra_nextguard2.d614.age.cs",
+   "size": 478,
+   "sha256": "a84c454f2fa1a759c9d106984232ab3f7d4d78cf9a23bf83b75d95a99b534940"
+  },
+  {
+   "path": "l3_1/l3.p615_ra_podsguard2.d615.age.cs",
+   "size": 1094,
+   "sha256": "27a72e22b4f0a12068629b601b8568bca67161ecc8c5537432bddbf64701ef00"
+  },
+  {
+   "path": "l3_1/l3.p616_ra_podsguard3.d616.age.cs",
+   "size": 1094,
+   "sha256": "3732e8002a0a7d023d77cedc22577597364985e5e909de2b0235c19f37012177"
+  },
+  {
+   "path": "l3_1/l3.p617_silkmanufacturer.d617.age.cs",
+   "size": 3933,
+   "sha256": "29e53c6f7a6088c9077b69d2637666c01e7ba3ed4b021f4f769d4578bb66631b"
+  },
+  {
+   "path": "l3_1/l3_1.p320_bugs_traders_friend.d320.age.cs",
+   "size": 20565,
+   "sha256": "99fe59dea967841d016d378fc8e2cf90f5b8ce567045c9e010d4fdbc3464aec5"
+  },
+  {
+   "path": "l3_1/l3_1.p321_bugs_traders_friend.d321.age.cs",
+   "size": 5873,
+   "sha256": "b4391052c11d95ec777ea87c9941482f3fae2652dbe0acc3588eaf822f24b166"
+  },
+  {
+   "path": "l3_1/l3_1.p326_crying_woman.d326.age.cs",
+   "size": 14580,
+   "sha256": "a843c5f7ed15a156ab1a9fc13c0ee615d3b58c050f3ca643432bc357ae43317b"
+  },
+  {
+   "path": "l3_1/l3_1.p333_shantagist1.d333.age.cs",
+   "size": 16557,
+   "sha256": "350f058c7d734e5204ff32539184d53084c3b01bb3803b7b587daa20bd1354b7"
+  },
+  {
+   "path": "l3_1/l3_1.p336_shantagists_smena.d336.age.cs",
+   "size": 3330,
+   "sha256": "9a22e8bdd80e9879b79d9038c59d4d601e23835b7c9db64287671d37aee00aa0"
+  },
+  {
+   "path": "l3_1/l3_1.p341_antimarvian1.d341.age.cs",
+   "size": 18916,
+   "sha256": "cf6ffb7468e9e74ef1ed2adfa7ae129dff1ec74eb4bac8862031cc610051aca9"
+  },
+  {
+   "path": "l3_1/l3_1.p342_antimarvian2.d342.age.cs",
+   "size": 1094,
+   "sha256": "dfc2f94c916d04e3df4fbc631aef0de6139a8f62fe998bc5642f2cc79a768225"
+  },
+  {
+   "path": "l3_1/l3_1.p343_antimarvian3.d343.age.cs",
+   "size": 1710,
+   "sha256": "db2023c932f6069811184ead1459a9ac574f00b3ca97b5a66e2b843a1d42affb"
+  },
+  {
+   "path": "l3_1/l3_2.p331_klad_home_keeper.d331.age.cs",
+   "size": 4944,
+   "sha256": "bde0f0de0fa0d08f15e4bd782996d58f126457088f6a6e16859e724663457fcc"
+  },
+  {
+   "path": "l3_1/l3_2.p337_rest_guard1.d337.age.cs",
+   "size": 4018,
+   "sha256": "ec86d8c9f7bfe211cb82a3dfbbc58f274fc7854857c448b36bcc8df1826481dc"
+  },
+  {
+   "path": "l3_1/l3_2.p338_rest_guard2.d338.age.cs",
+   "size": 786,
+   "sha256": "817ffe9e4ff5f05c5eb718053f43ea0c8d691d20d83e54c01dc130991ffbe4fa"
+  },
+  {
+   "path": "l3_1/l3_2.p344_marvian_podstrekatel.d344.age.cs",
+   "size": 9614,
+   "sha256": "eae7ae7621b2ebb15f3e8abf301c4b121004e8981e76fc47bca8c980e69dbc13"
+  },
+  {
+   "path": "l3_1/l3_3.p318_bugs_trader.d318.age.cs",
+   "size": 25945,
+   "sha256": "6e2e3bd14e63aeebca876116a319d7521d14d519dae9119de16b2f43bb2a75a7"
+  },
+  {
+   "path": "l3_1/l3_3.p319_tamojna_leader.d319.age.cs",
+   "size": 20886,
+   "sha256": "14ccc1c7a996cc6bc0ef90f688345d1e4ebc4a34e20b8741613d1ecab0ce68aa"
+  },
+  {
+   "path": "l3_1/l3_3.p327_marvian1.d327.age.cs",
+   "size": 3827,
+   "sha256": "4d0209c62dcc2a39778ebe798859f7ee381e436b1adc3f9e3c6ad7addf44b5b9"
+  },
+  {
+   "path": "l3_1/l3_3.p328_marvian2.d328.age.cs",
+   "size": 1094,
+   "sha256": "b92dafb224a31c4e72ba8d42b4c20aad5359ed1d37cde028f58616da38cbdff1"
+  },
+  {
+   "path": "l3_1/l3_3.p329_rich_peasant.d329.age.cs",
+   "size": 2600,
+   "sha256": "36e4493f4d35d90a91b86a07b925089c51b9c1404c36dfa9fa032fdd253aaf3f"
+  },
+  {
+   "path": "l3_1/l3_3.p330_monk.d330.age.cs",
+   "size": 16907,
+   "sha256": "98230816f5e385b6b665f61106c188606718d43ec26dfedad1521a53d6ffa7e8"
+  },
+  {
+   "path": "l3_1/l3_3.p335_marvian_capitan.d335.age.cs",
+   "size": 24536,
+   "sha256": "32a90792a0d24607813c91828ae000a739e660595a536c2ff8d2b73aa2d2c6a9"
+  },
+  {
+   "path": "l3_1/marv_capitan.age.cs",
+   "size": 9406,
+   "sha256": "b752da15546a7815c882233687d9c231b2a31deae840e05399cc317d1fbae6c5"
+  },
+  {
+   "path": "l3_1_nap/l3_female1.age.cs",
+   "size": 5237,
+   "sha256": "ffc10b3ce4ce300a46bba1ad2e6023c8e77bf07e19b8f10f72f3bf92de5fc311"
+  },
+  {
+   "path": "l3_1_nap/l3_male1.age.cs",
+   "size": 5613,
+   "sha256": "22bbb1a23af7476f268c88b61a06faefdf9326f03e0f9b8a47c4e03e12465fd6"
+  },
+  {
+   "path": "l3_1_nap/l3_male2.age.cs",
+   "size": 8877,
+   "sha256": "e40175ba8a4ec5d6d44383c7b544529d9412a02d20df9035dd0282fc0a65234a"
+  },
+  {
+   "path": "l3_1_nap/l3_marvmale4.age.cs",
+   "size": 4857,
+   "sha256": "b204aaddb6f07f60cbaa85f09b71e78ea1695d065ebcb850224f195350eb64c5"
+  },
+  {
+   "path": "l3_1_nap/l3_zlatomale3.age.cs",
+   "size": 5115,
+   "sha256": "4832160720b9a48f2b96f6e54a9867909394741deb081c63608e8832e276254e"
+  },
+  {
+   "path": "l3_3.p318_bugs_trader.d318.age.cs",
+   "size": 25945,
+   "sha256": "6e2e3bd14e63aeebca876116a319d7521d14d519dae9119de16b2f43bb2a75a7"
+  },
+  {
+   "path": "l3_3.p327_marvian1.d327.age.cs",
+   "size": 3827,
+   "sha256": "4d0209c62dcc2a39778ebe798859f7ee381e436b1adc3f9e3c6ad7addf44b5b9"
+  },
+  {
+   "path": "l3_3.p328_marvian2.d328.age.cs",
+   "size": 1094,
+   "sha256": "b92dafb224a31c4e72ba8d42b4c20aad5359ed1d37cde028f58616da38cbdff1"
+  },
+  {
+   "path": "l3_3.p329_rich_peasant.d329.age.cs",
+   "size": 2908,
+   "sha256": "6e4b1e90b5f0ac51220cb6f544e635401de2307b119df9b6a2e1b7ca7f61cc02"
+  },
+  {
+   "path": "l3_3.p335_marvian_capitan.d335.age.cs",
+   "size": 25090,
+   "sha256": "b824f49fd988db1a3a760523c0371a10fa9010ab1ff7e8c82b5be547dcfedeb4"
+  },
+  {
+   "path": "l4_1/inter_oficer3.age.cs",
+   "size": 4646,
+   "sha256": "b49ca20b0af43168b583123619379cf37b7b8e714e31b12100c441c80e865ada"
+  },
+  {
+   "path": "l4_1/l4.p586_5guardkarzer.d586.age.cs",
+   "size": 1710,
+   "sha256": "c1466adae4062549097346f3ca20bb9a148a13ce6051e1486194b0467636796e"
+  },
+  {
+   "path": "l4_1/l4.p587_doctor2.d587.age.cs",
+   "size": 1821,
+   "sha256": "0e499b32cdd737df0fdcb9ad5a0d8d1014543f99ad8fc507f49c61dc3a5e015e"
+  },
+  {
+   "path": "l4_1/l4_1.p297_hunters_wife.d297.age.cs",
+   "size": 11947,
+   "sha256": "02ffd1e5b14e974cad0345ffcf4c034c47a54e5fac3b2e3a95409439879740bc"
+  },
+  {
+   "path": "l4_1/l4_1.p298_artel_leader.d298.age.cs",
+   "size": 12330,
+   "sha256": "1a3e2e38d5a4f3652b085c2135b8cf6bcc80537cf41c6899c9e0d0c00770d221"
+  },
+  {
+   "path": "l4_1/l4_1.p299_crazy_hunter.d299.age.cs",
+   "size": 4463,
+   "sha256": "62230d84185f018f6acb173d9c0f166a440bdba32f2161db618a9a9df02f319f"
+  },
+  {
+   "path": "l4_1/l4_1.p300_marvian_trader.d300.age.cs",
+   "size": 19633,
+   "sha256": "1ec7eb70550b535e985bd46048cfc593d8e11f0dd8f45c9cd80b54e8b6bd0d52"
+  },
+  {
+   "path": "l4_1/l4_1.p303_healer.d303.age.cs",
+   "size": 8879,
+   "sha256": "c49cda35556f3b63b00accfbd70652281e6577255b8324b15b65bec111041c6c"
+  },
+  {
+   "path": "l4_1/l4_1.p304_allergy_healer.d304.age.cs",
+   "size": 23837,
+   "sha256": "6d9c1b2cad2d8814dbbf4c49177735b8a12d8f1ac45825723f746c948e1a36b9"
+  },
+  {
+   "path": "l4_1/l4_1.p308_provider.d308.age.cs",
+   "size": 10486,
+   "sha256": "560190344c0cc5fe5048f10cccd463b24331ff0db49c310a3565ff4b5334c853"
+  },
+  {
+   "path": "l4_1/l4_1.p311_vine_guardian_helper.d311.age.cs",
+   "size": 14204,
+   "sha256": "6b3777dbd23baf7251d3468560490f2c80562baef3da294993d708ef5b7e963c"
+  },
+  {
+   "path": "l4_1/l4_1.p313_karcer_leader.d313.age.cs",
+   "size": 31076,
+   "sha256": "e2b370f6eb4ca98c2c146600bbf25bb3712bbaf0d817db342b7ea402858298ee"
+  },
+  {
+   "path": "l4_1/l4_1.p314_forpost_leader_officer.d314.age.cs",
+   "size": 7129,
+   "sha256": "443568bc6a49208d92ae12740446c180be314ed763ad5aafe77a648819f062ce"
+  },
+  {
+   "path": "l4_1/l4_2.p301_paper_guardian.d301.age.cs",
+   "size": 9167,
+   "sha256": "c87bffbf8d5ffb41c0526ac1cc5b89c90cb6f9c294cdf21661c0577e5e81ca17"
+  },
+  {
+   "path": "l4_1/l4_2.p302_allergy_guardian.d302.age.cs",
+   "size": 11108,
+   "sha256": "008c53a0abd3030aaca99d22d7c43e61cecbe0c6b0014d8a00cfeb31189214ac"
+  },
+  {
+   "path": "l4_1/l4_2.p310_vine_guardian.d310.age.cs",
+   "size": 21701,
+   "sha256": "1452dd23e45bf1c60c1096d258b36f41b22957c4cac78f82b6e796f994c331e6"
+  },
+  {
+   "path": "l4_1/l4_2.p312_near_vine_guardian.d312.age.cs",
+   "size": 5001,
+   "sha256": "aeeb8227da24992d2789e76f4435e4e7ea82ad8f0bfe7b38193679b3ab1dd66c"
+  },
+  {
+   "path": "l4_1/l94.p306_healers_friend.d306.age.cs",
+   "size": 8917,
+   "sha256": "53dbac85dc942cd365f986f7b64a86ad87f701ad2ec6cd7e34ad65e6ee1152fb"
+  },
+  {
+   "path": "l4_1/sisterofmercy.age.cs",
+   "size": 2791,
+   "sha256": "c0f25c78a0461fe4df5ad6a5510f793e8a013b29f0b91433dcd27a753073c0f1"
+  },
+  {
+   "path": "l4_1_nap/l4_female1.age.cs",
+   "size": 3648,
+   "sha256": "79ed62763cd98e0235fafb71bcbd4e65c07bc169c8ac92fc2634e9554f978d84"
+  },
+  {
+   "path": "l4_1_nap/l4_male1.age.cs",
+   "size": 3626,
+   "sha256": "8c5ff57bb8d5b04076891a5fd0ceecf352661294e476bdd0816c4af772c37883"
+  },
+  {
+   "path": "l4_1_nap/l4_male2.age.cs",
+   "size": 6160,
+   "sha256": "2ee0644a615c17cf850e9f5c1923b5fcf379db927de4a5a9dd8c9dc593fd3ab0"
+  },
+  {
+   "path": "l4_2.p168_good_enchanter.d168.age.cs",
+   "size": 8900,
+   "sha256": "1f115ecbd49471f995e4ba40fd351332b5dfc0afe95bcd598d05b7105da85a0f"
+  },
+  {
+   "path": "l50.p166_varuh.d166.age.cs",
+   "size": 13088,
+   "sha256": "40e41dcae88d38b856850b7d5dc2d28d85abfec28d93307587f94fc750b4b709"
+  },
+  {
+   "path": "l5_1.p372_podstrekatel_leader.d372.age.cs",
+   "size": 10200,
+   "sha256": "1ce7210398d799a659f799d4199ba553612c55e5e49ddef53a06c61693d3b6d3"
+  },
+  {
+   "path": "l5_1/l5_1.p371_skotik.d371.age.cs",
+   "size": 20460,
+   "sha256": "7d56e116496ddd9980bb798b41f683ca2daf248a3464f33a28d673a6c2d46468"
+  },
+  {
+   "path": "l5_1/l5_2.p309_starosta_deviche_pole.d309.age.cs",
+   "size": 17896,
+   "sha256": "e881585a0e63f32af220d141fd04ea081f6987b4075cdc61e4a74f54e7ea2684"
+  },
+  {
+   "path": "l5_1/l5_2.p369_deviche_pole_voevoda.d369.age.cs",
+   "size": 32153,
+   "sha256": "ff9c0a6db3851626c1d691f6e4ab6e745cdcd52da048ac34ca0d03b53e027100"
+  },
+  {
+   "path": "l5_1/l5_2.p370_deviche_pole_koldun.d370.age.cs",
+   "size": 24261,
+   "sha256": "1bf6aa7c85abcba7cc9f7b23c0ee49bae4eb3bbdfb68a690911aef1b95704dc2"
+  },
+  {
+   "path": "l5_1_nap/l5_female1.age.cs",
+   "size": 5951,
+   "sha256": "8f7b3c6eaefd76f296c0e087221056cb6c7b5fefee522b5b277c926f822ca95f"
+  },
+  {
+   "path": "l5_1_nap/l5_male1.age.cs",
+   "size": 3934,
+   "sha256": "1bd558f47e96df5766b2441245f2d889d58c11c02accca818dd79023d1fa71b5"
+  },
+  {
+   "path": "l5_1_nap/l5_male2.age.cs",
+   "size": 5236,
+   "sha256": "5fc87b3ade5a4044ba395f668fcf44607d3a6e915c3384bd66272f2e79bfc295"
+  },
+  {
+   "path": "l6_1.p461_sfinks.d461.age.cs",
+   "size": 12448,
+   "sha256": "79b72cc69652035834cf852ce90996b242ac863b2fa3c58b17b1b699087e031a"
+  },
+  {
+   "path": "l6_1/inter_clerk2.age.cs",
+   "size": 5166,
+   "sha256": "265b4d49e97e409671b1f238dc569e18e6e69e72746d5fccf205096b86f50a37"
+  },
+  {
+   "path": "l6_1/l0.p473_izergil.d473.age.cs",
+   "size": 9312,
+   "sha256": "ff258894e2f6a3ca48db5b026f80a852c0ea6f50bd4d2a5ab1d72395e5c468c9"
+  },
+  {
+   "path": "l6_1/l29_1.p478_escort_leader.d478.age.cs",
+   "size": 5510,
+   "sha256": "cd105c92391829857a190b95917a5c65cfd423a4222fd772c1fe2bc7396f4ce6"
+  },
+  {
+   "path": "l6_1/l32.p462_creature_hunter.d462.age.cs",
+   "size": 19098,
+   "sha256": "8bfcb1f410120ca25a213ae80602d87d7b71e39e381ab40648bbe6859142adba"
+  },
+  {
+   "path": "l6_1/l6.p573_med_worker2.d573.age.cs",
+   "size": 5288,
+   "sha256": "8cf610d4b3f0a640e7d8b6129c3a35ee87425630af14a3d304c25d412ab13fdd"
+  },
+  {
+   "path": "l6_1/l6.p574_veget_traider2.d574.age.cs",
+   "size": 1813,
+   "sha256": "fcb896a98666ca98d39ffa4f0e69ec4b201ac93c8ed98c039087b8f165059444"
+  },
+  {
+   "path": "l6_1/l6.p577_fight_student2.d577.age.cs",
+   "size": 2907,
+   "sha256": "5724498ca52515bed95f8dd609b2d68dba0b51e80faf3beb95f8c2a2123985f4"
+  },
+  {
+   "path": "l6_1/l6_1.p460_mad_scientist.d460.age.cs",
+   "size": 20042,
+   "sha256": "facc96661ca73455d0cce72f0e6224a5c59a6894920315478aff3de70e7cc468"
+  },
+  {
+   "path": "l6_1/l6_1.p461_sfinks.d461.age.cs",
+   "size": 12448,
+   "sha256": "34f3f8a906a618fa7ba6b0ab00e22990300b7128ec4260c8daba337b6505bdc6"
+  },
+  {
+   "path": "l6_1/l6_1.p466_fist_fighter_leaders_relative.d466.age.cs",
+   "size": 3022,
+   "sha256": "75e92fa09668864c29bef89052ab921638013dc6079b947094c9cdefb0f1c57a"
+  },
+  {
+   "path": "l6_1/l6_1.p469_hospital_worker.d469.age.cs",
+   "size": 10311,
+   "sha256": "78121b491dce1119abe1cb5150957a7c6561a75d5c126bbe5a941eef4d89cc73"
+  },
+  {
+   "path": "l6_1/l6_1.p470_ill_rich_peasant.d470.age.cs",
+   "size": 4129,
+   "sha256": "2079e0285aaf1c54c9d658066dbb55181181cf00a8ffe5bf0d1121a596c9c08e"
+  },
+  {
+   "path": "l6_1/l6_1.p471_hospital_leader.d471.age.cs",
+   "size": 20196,
+   "sha256": "793c8c4186fbe7b7fc3b5eb1e5d33872258aad2346ea198c1e76eb005d2c4371"
+  },
+  {
+   "path": "l6_1/l6_2.p458_architechtor.d458.age.cs",
+   "size": 16147,
+   "sha256": "14cf77f7885dc5c023eb9b05a502292285a9dfdfdc53dbfa635259823b5be87d"
+  },
+  {
+   "path": "l6_1/l6_2.p463_fist_fighter.d463.age.cs",
+   "size": 1675,
+   "sha256": "5441745a157c4cc0f08736bfa581d99665ad5e6e38824277204ec7a8bbfe57f0"
+  },
+  {
+   "path": "l6_1/l6_2.p464_fist_fighter_leader.d464.age.cs",
+   "size": 25881,
+   "sha256": "11a7b347582a026cc36dfbaae1e3b0b94fcbbfafb06ed997849f9ff9ed295d93"
+  },
+  {
+   "path": "l6_1/l6_2.p465_new_fist_fighter_leader.d465.age.cs",
+   "size": 7680,
+   "sha256": "73c1461919648ba92e54f0abfa0275335a4451257ba1fafdea320f6f361cc810"
+  },
+  {
+   "path": "l6_1/l6_2.p472_marvian_potion_trader.d472.age.cs",
+   "size": 533,
+   "sha256": "7b453200e93e09c37227daff0db9314856682870dcd3d3d83cb13d80e9495630"
+  },
+  {
+   "path": "l6_1/l6_2.p474_trading_minister.d474.age.cs",
+   "size": 16050,
+   "sha256": "702d5ce2b56481539d70539068da9311e01b85e6e1d6cdb853cf7f5e606dda9a"
+  },
+  {
+   "path": "l6_1/l6_2.p479_maria_capital_major.d479.age.cs",
+   "size": 3413,
+   "sha256": "1bca2e2cd80c938146cc833cdc399311334092de49e47757957a41f51f77cb62"
+  },
+  {
+   "path": "l6_1/l7_2.p217_weak_hunter.d217.age.cs",
+   "size": 9834,
+   "sha256": "bff4e158b2f0286be4098b885b5859f11a1f38167845e7f5877488f174e0c8cb"
+  },
+  {
+   "path": "l6_napol/inter_clerk1.age.cs",
+   "size": 4163,
+   "sha256": "4eb57313646b94c617f2b50e4dde2e90dc685a42dc478aab00115d2e5d70b20f"
+  },
+  {
+   "path": "l6_napol/inter_clerk2.age.cs",
+   "size": 5166,
+   "sha256": "ba99f435da6700a59e0856091f227a9a3134606a0072786fcfe6b59bb1196b65"
+  },
+  {
+   "path": "l6_napol/inter_good_guard2.age.cs",
+   "size": 2904,
+   "sha256": "6daa0a99b5a1550527c7b07c1f2ab74c0c8885f8d31d3bc8bc471a50ec05925a"
+  },
+  {
+   "path": "l6_napol/inter_guard1.age.cs",
+   "size": 4930,
+   "sha256": "606ca4a68ea21885fbc9ba38904a6451b75ca55b1b44e1a7d3017c0cb369e243"
+  },
+  {
+   "path": "l6_napol/inter_oficer1.age.cs",
+   "size": 3670,
+   "sha256": "fee96de29586d5f8980669648aecf8cb40d8fde29e118dc1d8e817da639c5747"
+  },
+  {
+   "path": "l6_napol/inter_oficer3.age.cs",
+   "size": 4646,
+   "sha256": "b49ca20b0af43168b583123619379cf37b7b8e714e31b12100c441c80e865ada"
+  },
+  {
+   "path": "l6_napol/l6_female1.age.cs",
+   "size": 5237,
+   "sha256": "c506dfd4e568316410b2736de2570e1fe00c4dfb660b42c2a77f0a5bf53392ba"
+  },
+  {
+   "path": "l6_napol/l6_male1.age.cs",
+   "size": 6866,
+   "sha256": "91805cfa228ff77f0337042b4cd150e063c8d55ced439478c99e3110b56b5749"
+  },
+  {
+   "path": "l6_napol/l6_male2.age.cs",
+   "size": 12280,
+   "sha256": "8990b7f7d38fe447961696c0bfb493a1a78d02aa8da55645c1f1d605ed53c94a"
+  },
+  {
+   "path": "l6_napol/l6_ruler.age.cs",
+   "size": 3009,
+   "sha256": "3f0504495addfbb64915585b72042272dd5bc1db11cc6feeb7e96b81841c9e3c"
+  },
+  {
+   "path": "l7.p568_barman.d568.age.cs",
+   "size": 6472,
+   "sha256": "f4c637693d900b9bcdf8c13a8877008492b11ec8c8a518796f002499826ed10f"
+  },
+  {
+   "path": "l7_1.p230_turbern_caravan_guardian.d230.age.cs",
+   "size": 3279,
+   "sha256": "bc8b54a1a79c420da48a2311ec9d453f7aa7a2a38923e74e4a1a6c2185ab21dc"
+  },
+  {
+   "path": "l7_1/l17.p410_desert_bandit_leader.d410.age.cs",
+   "size": 14271,
+   "sha256": "9ea069ba1d750e01fb9c1acf9200a7a382fd434de3f2f6c37e2e86b36084f9b7"
+  },
+  {
+   "path": "l7_1/l7.p578_karav_1generalguard.d578.age.cs",
+   "size": 23375,
+   "sha256": "c1d01b22d9e87901542e07c6c52de08cf510c8eae08504a76e7b979b3f36ce2b"
+  },
+  {
+   "path": "l7_1/l7.p579_karav_1shipowner.d579.age.cs",
+   "size": 10940,
+   "sha256": "218e527537d45762a61c8c8c2a14dbb950e1c5b4c4c5303c8ad1122e47b55bb1"
+  },
+  {
+   "path": "l7_1/l7.p580_karav_2caravaner1.d580.age.cs",
+   "size": 3341,
+   "sha256": "3b0747d6b3871a6bc1b1b7c87c904cc0a0e86dd9a2e229f05f4ef97815519af7"
+  },
+  {
+   "path": "l7_1/l7.p581_karav_2caravaner2.d581.age.cs",
+   "size": 4628,
+   "sha256": "a85e8c299317eb374db4ef79746af9b9d55a2cdf2ec1f2849d67f01b3400913c"
+  },
+  {
+   "path": "l7_1/l7.p582_karav_2caravanerthief2.d582.age.cs",
+   "size": 2983,
+   "sha256": "a31b855ee01eb9794cc013cf082bb169bdf890c80cc0444bcab62b5d88b151fb"
+  },
+  {
+   "path": "l7_1/l7.p585_karav_4tavernacustomer1.d585.age.cs",
+   "size": 4520,
+   "sha256": "f76a98c72dbf84ba5e5d92da2c17d5a46bc84b48bb75eca80bb9885a3e1af982"
+  },
+  {
+   "path": "l7_1/l7_1.p416_fok_leader.d416.age.cs",
+   "size": 21809,
+   "sha256": "59c5ef04d6043c7f1db93a702051eb15296ccea81ca2d1b4c40fc4735b3b4ad6"
+  },
+  {
+   "path": "l7_1/l7_1.p417_karavan_mochennik1.d417.age.cs",
+   "size": 3991,
+   "sha256": "958c1ccd7940f131a2e706ab752aacf5e288cce7e9c920215261d8e7f18ed65e"
+  },
+  {
+   "path": "l7_1/l7_1.p419_radar_seller.d419.age.cs",
+   "size": 33944,
+   "sha256": "80005354c45e0a02f0b41f180df643e6e3edf8a373dd99cc5d0c474ede863e01"
+  },
+  {
+   "path": "l7_1/l7_1.p427_aferist.d427.age.cs",
+   "size": 3899,
+   "sha256": "91423548b1e6027e4a70e2427e548128b8ed12a77716e8fff125b45229e46d55"
+  },
+  {
+   "path": "l7_1/l7_1.p428_aferists_lover.d428.age.cs",
+   "size": 2366,
+   "sha256": "de7779d2f52b0a21e4d58e03b5fc240f9bd2733fa682bcbdbfff02f0634b4ab8"
+  },
+  {
+   "path": "l7_1/l7_2.p418_prolem_ustranitel.d418.age.cs",
+   "size": 27600,
+   "sha256": "e7763b4fec3a415a5297a84140827ef19452beaa33e481c36d0af8e8bb585064"
+  },
+  {
+   "path": "l7_1/l7_2.p424_vishibatel_leader.d424.age.cs",
+   "size": 12868,
+   "sha256": "d94a3960d4efd1da6b5d4fc4a2c224e4b9ffef9e0eb6aed9a10a4d13d042e497"
+  },
+  {
+   "path": "l7_1/l7_2.p425_dolgnitsa.d425.age.cs",
+   "size": 4073,
+   "sha256": "e0eab04dc1a79ca7ce751e87ad9e95ddfbfe3573d6f86764499d3a6d710e865f"
+  },
+  {
+   "path": "l7_1/l7_2_1.p405_drunk_sotnik.d405.age.cs",
+   "size": 18923,
+   "sha256": "f66d8dc283f006af711177cb01270c2dfa7d083b00f878968a8927f10e98496c"
+  },
+  {
+   "path": "l7_1/l7_female1.age.cs",
+   "size": 3648,
+   "sha256": "3800529a7228c40c254371c195682498fabef69381119d0f498203a3f2aed19e"
+  },
+  {
+   "path": "l7_1/l7_female_2.age.cs",
+   "size": 6875,
+   "sha256": "70efad6148d61b30f657dc7827a72ed162d7f8a7eb09b612a908822e620833e5"
+  },
+  {
+   "path": "l7_1/l7_male1.age.cs",
+   "size": 3477,
+   "sha256": "6d427dbf4e10d6b1dc347011212c0cc44098622be3aa4d9f617bba4df8ae92aa"
+  },
+  {
+   "path": "l7_1/l7_male2.age.cs",
+   "size": 4901,
+   "sha256": "438295af8377bda51c0e9b2010c453712af43094f8edff1b4ad8d3f4f588c593"
+  },
+  {
+   "path": "l7_1/l7_malekaravaner.age.cs",
+   "size": 4887,
+   "sha256": "5d275efda74b9e413a34281e8a7785bc7945d2ca788841526e335e429bbde7f1"
+  },
+  {
+   "path": "l7_1/l81.posilatel.d244.age.cs",
+   "size": 10083,
+   "sha256": "fc01cbb6b8d260af5e49477816b12ac1ba413a2b6ce6bfc462f2547c26adb6b8"
+  },
+  {
+   "path": "l7_1/l92.p406_gnily_derevnya_civil1.d406.age.cs",
+   "size": 3661,
+   "sha256": "c8f47c46395f404eba1ab6c980d3a3f25ef436ee61326cdd073b5b84cbac4e1c"
+  },
+  {
+   "path": "l7_1/l92.p408_gnily_derevnya_civil3.d408.age.cs",
+   "size": 2779,
+   "sha256": "b6db012ea0d6aee311559c198e40b1871d070b0cab9f28465188371b916afac8"
+  },
+  {
+   "path": "l7_1/l9_3.p415_sotniks_friend.d415.age.cs",
+   "size": 3877,
+   "sha256": "80e2e7284ca0586ae77b0d5249a7ac96972ba10dff03948d3e09a19dce373977"
+  },
+  {
+   "path": "l7_1/l9_3_slave.age.cs",
+   "size": 2251,
+   "sha256": "4e1302fb60c74178d58d2be23a37a93ad647f17015de945a2e902f807dd5aacd"
+  },
+  {
+   "path": "l7_1/l9_3_slave2.age.cs",
+   "size": 2251,
+   "sha256": "1eee69851cc090e2d8913f424bccd1efac2ece71788fcfd867f95a15a591db22"
+  },
+  {
+   "path": "l7_1/l9_3_slave3.age.cs",
+   "size": 2251,
+   "sha256": "74dab9f7883f6baa970015a369060e450f8b54c910bf5b28766b0256f4197d89"
+  },
+  {
+   "path": "l7_2_1.p229_hidden_nazgul.d229.age.cs",
+   "size": 14241,
+   "sha256": "70f67890bc3b42ea660b56966261681dcaf87d1cf47143fdcab51dc9b4f75588"
+  },
+  {
+   "path": "l7_nap/inter_good_guard2.age.cs",
+   "size": 2904,
+   "sha256": "6daa0a99b5a1550527c7b07c1f2ab74c0c8885f8d31d3bc8bc471a50ec05925a"
+  },
+  {
+   "path": "l7_nap/inter_slut1.age.cs",
+   "size": 11540,
+   "sha256": "c873a892576c31d64a667b96e5ef3641626e92e63aae2a67de2cff70885d95a8"
+  },
+  {
+   "path": "l7_nap/inter_slut2.age.cs",
+   "size": 8491,
+   "sha256": "52cae61bff038c5b9ad681601ea78b7bf8736f911c31283973c34be573155622"
+  },
+  {
+   "path": "l7_nap/l7_female1.age.cs",
+   "size": 3648,
+   "sha256": "3800529a7228c40c254371c195682498fabef69381119d0f498203a3f2aed19e"
+  },
+  {
+   "path": "l7_nap/l7_female_2.age.cs",
+   "size": 6875,
+   "sha256": "70efad6148d61b30f657dc7827a72ed162d7f8a7eb09b612a908822e620833e5"
+  },
+  {
+   "path": "l7_nap/l7_male1.age.cs",
+   "size": 3477,
+   "sha256": "6d427dbf4e10d6b1dc347011212c0cc44098622be3aa4d9f617bba4df8ae92aa"
+  },
+  {
+   "path": "l7_nap/l7_male2.age.cs",
+   "size": 4901,
+   "sha256": "438295af8377bda51c0e9b2010c453712af43094f8edff1b4ad8d3f4f588c593"
+  },
+  {
+   "path": "l7_nap/l7_malekaravaner.age.cs",
+   "size": 4887,
+   "sha256": "5d275efda74b9e413a34281e8a7785bc7945d2ca788841526e335e429bbde7f1"
+  },
+  {
+   "path": "l7_nap/l7_ruler.age.cs",
+   "size": 2132,
+   "sha256": "5f91d6b2f8e3d967c11c2f65debafca184311671327ddaaea594825b3548608b"
+  },
+  {
+   "path": "l81.p244_meet_traders_killer.d244.age.cs",
+   "size": 2183,
+   "sha256": "c4ebbda8c7d89d0b76e163a4733f0a17f7963bc030fe7ce2d31d3fb6b2e83d71"
+  },
+  {
+   "path": "l81.posilatel.d244.age.cs",
+   "size": 10083,
+   "sha256": "c847c671caad4ec67eca59235abe5321ea48e0842ebd03117154e63b485412e5"
+  },
+  {
+   "path": "l82.p537_son.d537.age.cs",
+   "size": 6531,
+   "sha256": "0e1bb1da1cbe827ba1fe4f0cd704509ce5623beb6146f833ffaf1e77f25d5253"
+  },
+  {
+   "path": "l89/l89_1.p376_circle_guard.d376.age.cs",
+   "size": 7671,
+   "sha256": "42e3955f2cb9a9b444e7f234be03739f0189b997253ae957a181272fef706feb"
+  },
+  {
+   "path": "l89/l89_1.p380_hungry_woman.d380.age.cs",
+   "size": 12818,
+   "sha256": "f667e4bfa080f3bad50f197d7c4a053a1e084e349e8c08b5630ef27d9e0c99ee"
+  },
+  {
+   "path": "l89/l89_2.p13_zazabornaya_starosta1.d13.age.cs",
+   "size": 57270,
+   "sha256": "940f4111d1d27b5f19f6170b1c65b5f8ee3c5625b5fc46f37dd07a62fa066c8f"
+  },
+  {
+   "path": "l89/l89_3.p15_zazabornaya_bandit1.d15.age.cs",
+   "size": 31241,
+   "sha256": "49077b51e5f41f898456e2ef8a54e6d6048fd9ac949e80c513f1863ad1227228"
+  },
+  {
+   "path": "l89/l89_3.p16_zazabornaya_bandit2.d16.age.cs",
+   "size": 1094,
+   "sha256": "f41cc3ce3a40aba31503d10998729b455903695995a98f3a644d8a2347058f42"
+  },
+  {
+   "path": "l89/sheep.age.cs",
+   "size": 4168,
+   "sha256": "2c2625892ff9ec04197646a7a686ce77c92ade59c84e869c7ce9a3b72a2fd7fb"
+  },
+  {
+   "path": "l89_nap/l89_som_female1.age.cs",
+   "size": 2375,
+   "sha256": "d041844e501d7368ecb5e3472c71f2de76a85dc1433f8fdfc99b27330a993cc5"
+  },
+  {
+   "path": "l89_nap/l89_som_male1.age.cs",
+   "size": 6144,
+   "sha256": "89c4ee669deacbe931c4892e8d55bf367bef06b75e40265622e156fec7cec74a"
+  },
+  {
+   "path": "l89_nap/l89_som_male2.age.cs",
+   "size": 2359,
+   "sha256": "d84c1aeba4b904b2b7ba2392aa8994c03b738eaedd5499cf62209d87b5bebf76"
+  },
+  {
+   "path": "l8_1/l6_2.p485_capital_mine_leader.d485.age.cs",
+   "size": 9543,
+   "sha256": "8cd475180e52d535aa365717388c89ac2c7302841899f692f7f79be6c5b70407"
+  },
+  {
+   "path": "l8_1/l8.p632_gmurmage2.d632.age.cs",
+   "size": 478,
+   "sha256": "bdd3cdf8fa923301de0314772649bfd2223bdb8ae343de4fce2a1081beefb112"
+  },
+  {
+   "path": "l8_1/l8.p633_totalizgmur.d633.age.cs",
+   "size": 27231,
+   "sha256": "408a687c91a37f2d2e3dbdca37dcb44f147537ad0fa227dac66e6af1bb14016d"
+  },
+  {
+   "path": "l8_1/l8.p634_miner.d634.age.cs",
+   "size": 9273,
+   "sha256": "372c98b96c4bb773a1bec1bae052b2aa64cecd11ad4f29b150276fa066446b23"
+  },
+  {
+   "path": "l8_1/l8_1.p480_steel_master.d480.age.cs",
+   "size": 7735,
+   "sha256": "f6d11308bb6f593d506392f3df235c077051474c146deb4b4a640753b7a445d3"
+  },
+  {
+   "path": "l8_1/l8_1.p481_leader_miner.d481.age.cs",
+   "size": 13649,
+   "sha256": "ae8228b6e27e068fa086b1d6ace5dacce749a336295d972ee2954abfa05bb9a0"
+  },
+  {
+   "path": "l8_1/l8_1.p482_striker_miner1.d482.age.cs",
+   "size": 11205,
+   "sha256": "d9c47d55ee66468129eeec98fd1c53834c31e5551484603d13ff492f3341751f"
+  },
+  {
+   "path": "l8_1/l8_1.p483_striker_miner2.d483.age.cs",
+   "size": 1653,
+   "sha256": "9c0d2aa215e8763a832057cfdc600a9b95820e218c520dcaa104ebfa51a79ab3"
+  },
+  {
+   "path": "l8_1/l8_1.p487_mines_boss.d487.age.cs",
+   "size": 28959,
+   "sha256": "ae096677f93afdb1a3d12cf99a02662d5bdf08029ccd93f0d591a63355770b52"
+  },
+  {
+   "path": "l8_1/l8_1.p488_working_miner.d488.age.cs",
+   "size": 11785,
+   "sha256": "32cbe1d88ea35b6994804423314cf00b3e689a09033485caa191fb7f33b10769"
+  },
+  {
+   "path": "l8_1/l8_1.p498_mad_miner.d498.age.cs",
+   "size": 10545,
+   "sha256": "10bd45483d0d7d255d34dbc3e47341c7ec570480da68ef5d533fe7e1ff1f2c8e"
+  },
+  {
+   "path": "l8_1/l8_3.p490_gmur_golem_scientist.d490.age.cs",
+   "size": 6107,
+   "sha256": "21ebfa081e46176b31d2c0bf913292a458567e66e6f04d3e8337fdded5b18369"
+  },
+  {
+   "path": "l8_1/l8_3.p491_gmur_wizard.d491.age.cs",
+   "size": 6841,
+   "sha256": "0fc2d02cc4b9f9ec85f03f74b125feb92ccf8e3365d9c66f6b640366ebb78d55"
+  },
+  {
+   "path": "l8_1/l8_3.p492_gmur_talker.d492.age.cs",
+   "size": 7417,
+   "sha256": "cd007263348c259c5ce09ff975a1002002c316f046ce0cbd1e6158e811018e88"
+  },
+  {
+   "path": "l8_1/l8_3.p496_gmur_mage_team_leader.d496.age.cs",
+   "size": 12138,
+   "sha256": "4ed01ce281398491c1dda9b49c3a6c91bf45464e7be93c0aa20373b4917401fa"
+  },
+  {
+   "path": "l8_1/l8_3.p497_gmur_mechanic_team_leader.d497.age.cs",
+   "size": 15753,
+   "sha256": "33fc6fa478f1063ff812e3986bc21384f6b440f077767f4f9aa651dd90ec7f36"
+  },
+  {
+   "path": "l8_1/l8_3.p499_gmur_psychologist.d499.age.cs",
+   "size": 12553,
+   "sha256": "a30ef10dc676afc6b02b6283b3bb635dec14439130a1693cebb7c1b7706470f0"
+  },
+  {
+   "path": "l8_nap/l8_female1.age.cs",
+   "size": 3809,
+   "sha256": "9dae49075a9ee1b3a5abd43bf966d168d84159c7fe73e947bc45c6d892671756"
+  },
+  {
+   "path": "l8_nap/l8_gmur1.age.cs",
+   "size": 2914,
+   "sha256": "3299c19356e952f432718d035d0a4945e1a605680eb9448586c2b0c64a5525d4"
+  },
+  {
+   "path": "l8_nap/l8_gmur2.age.cs",
+   "size": 2914,
+   "sha256": "920130a828d8fa9cb52d89d2f853a407160240f1611c2b53925dda9b451ec958"
+  },
+  {
+   "path": "l8_nap/l8_male1.age.cs",
+   "size": 2914,
+   "sha256": "816dee8ac70908b989ea7d3150cbdcd591084dc8107ad6f0df8af6634a90102a"
+  },
+  {
+   "path": "l9.p610_5alivecitizen.d610.age.cs",
+   "size": 2138,
+   "sha256": "152140206dd2d2157c57fc7394bba970243d438bf14999286665fc2ff0cf6d63"
+  },
+  {
+   "path": "l9_1.p443_father_mage.d443.age.cs",
+   "size": 3125,
+   "sha256": "c78a54f4aed0ad40f5b94e73f2525157d8002823bc1dcef1acd1db655f87b185"
+  },
+  {
+   "path": "l9_1/inter_rouge1.age.cs",
+   "size": 5024,
+   "sha256": "5f30152d88caedeed0468b6a1858004ee81c1b475c26fd22f26844ac27064520"
+  },
+  {
+   "path": "l9_1/inter_rouge2.age.cs",
+   "size": 6199,
+   "sha256": "01cf381c4f51579b9daeb08073d4ded69fdb613d75f0338de8203bf582ee5632"
+  },
+  {
+   "path": "l9_1/l0.p448_life_potion_trader.d448.age.cs",
+   "size": 2905,
+   "sha256": "008d84884d9d61fca29282c3ae22375cec0dcbef17b781d67f599680f6c407a5"
+  },
+  {
+   "path": "l9_1/l81.posilatel.d244.age.cs",
+   "size": 10083,
+   "sha256": "fc01cbb6b8d260af5e49477816b12ac1ba413a2b6ce6bfc462f2547c26adb6b8"
+  },
+  {
+   "path": "l9_1/l9.p559_magicschool_librarian.d559.age.cs",
+   "size": 7029,
+   "sha256": "4aa0d46acfe92df0dc4d964362c9a31ff07a5515fedd384e995cf875c0bdde3b"
+  },
+  {
+   "path": "l9_1/l9.p560_mageschool_leader.d560.age.cs",
+   "size": 7264,
+   "sha256": "becb816b1fb43b5ec2d9973a1b3061f7923a626ef9ee6659376a19bc5ca7ed00"
+  },
+  {
+   "path": "l9_1/l9.p600_choolservant.d600.age.cs",
+   "size": 7740,
+   "sha256": "d173df5a5743b5365e4d75d68f9453301c4443e51d55f65e95fd3d19a895d80c"
+  },
+  {
+   "path": "l9_1/l9.p604_1capitan1.d604.age.cs",
+   "size": 2965,
+   "sha256": "eb395cb2f7d23f21415c17bfd406186d5a6adbfea2d5176268d19c74b721833b"
+  },
+  {
+   "path": "l9_1/l9.p605_1capitan2.d605.age.cs",
+   "size": 1733,
+   "sha256": "19fc0bd868b2057b059dc784dec250dc2dc4dd8446bdb3ba19a7003cf499d48e"
+  },
+  {
+   "path": "l9_1/l9.p606_1capitanknower.d606.age.cs",
+   "size": 2618,
+   "sha256": "684ab5fcb2670fd39bd476cf8e27e33544b85c88064dc2435446cedbf0c30f52"
+  },
+  {
+   "path": "l9_1/l9.p607_2tavernacustomer1.d607.age.cs",
+   "size": 6486,
+   "sha256": "89ddb64e064ba44534da0e1008b0bf1a77dc54cbc64870cf418c8d5ac1aff9de"
+  },
+  {
+   "path": "l9_1/l9.p609_3alivetraider.d609.age.cs",
+   "size": 2254,
+   "sha256": "5df2e0f0341c1362b5ff1b0506d01e1d5688217d22b13d10a3f6e89bf98830c6"
+  },
+  {
+   "path": "l9_1/l9.p610_5alivecitizen.d610.age.cs",
+   "size": 2138,
+   "sha256": "20e1132657d596e1b403f46350a8ec739899924210791890ae17485d7e0590a3"
+  },
+  {
+   "path": "l9_1/l9_1.p442_father_mages_worker.d442.age.cs",
+   "size": 14390,
+   "sha256": "a232e5035d782b468112ba55412cb816364279884abf0e6c0ef605fe1f4c707f"
+  },
+  {
+   "path": "l9_1/l9_1.p453_sea_admin.d453.age.cs",
+   "size": 7708,
+   "sha256": "d23f6013ae74f920313f034fade222e6b21b0b3e4acfda01df182ebfb2c5809b"
+  },
+  {
+   "path": "l9_1/l9_2.p438_thief_girl.d438.age.cs",
+   "size": 24389,
+   "sha256": "4b667bf32f9a9d504857eb670907535fda092419811c647124325e841069dc40"
+  },
+  {
+   "path": "l9_1/l9_2.p439_thief_girl_party1.d439.age.cs",
+   "size": 3440,
+   "sha256": "3f851e85451fe8d63cd999e3d3fbbbf8188c029dfa598479478267acc1e7382c"
+  },
+  {
+   "path": "l9_1/l9_2.p440_thief_girl_party2.d440.age.cs",
+   "size": 3875,
+   "sha256": "7262f9b88a3aa15d607acd3c614a6bfe9a3b899ecb9a701218208834d5eaeb4c"
+  },
+  {
+   "path": "l9_1/l9_2.p444_mege_loser.d444.age.cs",
+   "size": 14935,
+   "sha256": "48cc4c3274d8958034da9825d8059d8d3ad66e680cae2e854f0785643fd04581"
+  },
+  {
+   "path": "l9_1/l9_2.p445_clerics_leader.d445.age.cs",
+   "size": 23354,
+   "sha256": "0b4d894d74da645270ac181e2134db03f5d0cd57a1a686893e64a983d444cf94"
+  },
+  {
+   "path": "l9_1/l9_2.p446_cleric.d446.age.cs",
+   "size": 2775,
+   "sha256": "0234552a7af25dd0cdc45cf78425024ca4451cd0b7df234cb2d3666a01646b06"
+  },
+  {
+   "path": "l9_1/l9_2.p447_trash_trader.d447.age.cs",
+   "size": 11286,
+   "sha256": "5e6906f1291015647354a9713148203d2ea4bdc3316b379c56b77b24e10017fd"
+  },
+  {
+   "path": "l9_1/l9_2.p449_ship_trader.d449.age.cs",
+   "size": 10014,
+   "sha256": "254b524ff6e27133178ad44f184cef8b5b53aad569b36fc8c3208fa297bedb4b"
+  },
+  {
+   "path": "l9_1/l9_2.p454_prety_witch.d454.age.cs",
+   "size": 19256,
+   "sha256": "4c6224f09664262ef64f54e5d1bcc596ae0610a788842480fe8833f9501a5470"
+  },
+  {
+   "path": "l9_1/l9_2.p457_port_sutener.d457.age.cs",
+   "size": 10768,
+   "sha256": "a4d760e2b61a9430a4c22ac7a4a8879ba48794e85c010e0f09622d1ff17c97eb"
+  },
+  {
+   "path": "l9_1/l9_2.p601_spell_trader.d601.age.cs",
+   "size": 2441,
+   "sha256": "6e72827eb252dff0e37f9b08f7a94db9da0c2c63290683767394b967a7eea84c"
+  },
+  {
+   "path": "l9_1/l9_2.p602_weapon_trader.d602.age.cs",
+   "size": 1517,
+   "sha256": "4628776dd4b2516d9bcd085c7b8cd0fd05d0cd2b6d25594fde1a06262eb8f1fb"
+  },
+  {
+   "path": "l9_1/l9_2_1.p450_sailor_leader.d450.age.cs",
+   "size": 44240,
+   "sha256": "20441780803bcd2c1727f34b8d81a187746c26d5df6696e0ee0aab62d3ae3d9e"
+  },
+  {
+   "path": "l9_1/l9_3.p432_docks_worker.d432.age.cs",
+   "size": 7791,
+   "sha256": "dde56a1da081a94b4e167d107aebc5a478fde4b52ddf90a0e09fb0e5fc38d1c8"
+  },
+  {
+   "path": "l9_1/l9_3.p433_docks_ghost.d433.age.cs",
+   "size": 9305,
+   "sha256": "c23b80d04be6fadcdbd93901cc0a5aaa7f51dfd29d759637454a1261e6f79c74"
+  },
+  {
+   "path": "l9_1/l9_3.p434_redeye_joe.d434.age.cs",
+   "size": 6956,
+   "sha256": "c759f30855c4dbcefe24664aa0dc2a86ba3841d25269bc62c8a39d495fa58008"
+  },
+  {
+   "path": "l9_1/l9_3.p435_primorskay_bandit1.d435.age.cs",
+   "size": 1544,
+   "sha256": "dc8abdf2344e95c5987b64659d75af21bc607304c294778027989be35bc9a38f"
+  },
+  {
+   "path": "l9_1/l9_3.p436_primorskay_bandit2.d436.age.cs",
+   "size": 2673,
+   "sha256": "de642666ab42ccf8cd688267cbbdf9821103d4d9c8110cb8d2c190cfc696b783"
+  },
+  {
+   "path": "l9_1/l9_3.p437_primorskay_bandit3.d437.age.cs",
+   "size": 2351,
+   "sha256": "7c5fdb2287eae83cbc36ffb1fd127af39d922b37330e943591f317768aa6558d"
+  },
+  {
+   "path": "l9_1/l9_3.p456_port_slut.d456.age.cs",
+   "size": 31486,
+   "sha256": "0297f0704afea195cbc3cd270b368b6a4871ca1530a1bbba07141584640530d5"
+  },
+  {
+   "path": "l9_1/l9_female1.age.cs",
+   "size": 5237,
+   "sha256": "bc8c33757d290d32f66b80b15a9b7cf82d149c0918fa820e23734dd138237fcc"
+  },
+  {
+   "path": "l9_2.p265_sea_koldunsha.d265.age.cs",
+   "size": 23272,
+   "sha256": "b0ffff86d1e509184ad4e327c23b5fc2b88b3390d4c7c1528089a23e5dd30ead"
+  },
+  {
+   "path": "l9_2.p438_thief_girl.d438.age.cs",
+   "size": 24927,
+   "sha256": "ae9abe2ce07095dcc2f512949fb5e74791b5bac50121e5983ff5398b94d2a628"
+  },
+  {
+   "path": "l9_3.p415_sotniks_friend.d415.age.cs",
+   "size": 3877,
+   "sha256": "80e2e7284ca0586ae77b0d5249a7ac96972ba10dff03948d3e09a19dce373977"
+  },
+  {
+   "path": "l9_3.p433_docks_ghost.d433.age.cs",
+   "size": 9376,
+   "sha256": "d33162286f8f82bdac22dec3fd41b225ab1db5a0ffbc1baedb90e2e4ed379bdd"
+  },
+  {
+   "path": "l9_nap/inter_clerk1.age.cs",
+   "size": 4163,
+   "sha256": "4eb57313646b94c617f2b50e4dde2e90dc685a42dc478aab00115d2e5d70b20f"
+  },
+  {
+   "path": "l9_nap/inter_clerk2.age.cs",
+   "size": 5166,
+   "sha256": "265b4d49e97e409671b1f238dc569e18e6e69e72746d5fccf205096b86f50a37"
+  },
+  {
+   "path": "l9_nap/inter_good_guard2.age.cs",
+   "size": 2904,
+   "sha256": "6daa0a99b5a1550527c7b07c1f2ab74c0c8885f8d31d3bc8bc471a50ec05925a"
+  },
+  {
+   "path": "l9_nap/inter_slut1.age.cs",
+   "size": 11540,
+   "sha256": "c873a892576c31d64a667b96e5ef3641626e92e63aae2a67de2cff70885d95a8"
+  },
+  {
+   "path": "l9_nap/inter_slut2.age.cs",
+   "size": 8491,
+   "sha256": "52cae61bff038c5b9ad681601ea78b7bf8736f911c31283973c34be573155622"
+  },
+  {
+   "path": "l9_nap/l9_female1.age.cs",
+   "size": 5237,
+   "sha256": "bc8c33757d290d32f66b80b15a9b7cf82d149c0918fa820e23734dd138237fcc"
+  },
+  {
+   "path": "l9_nap/l9_male1.age.cs",
+   "size": 9466,
+   "sha256": "8cc2fe9b59db69f13fc356126719eb47dbee600f9ff6d01068e6754c1580ccf6"
+  },
+  {
+   "path": "l9_nap/l9_male2.age.cs",
+   "size": 4497,
+   "sha256": "eca0983264458a816f00463a411688183981a9a49466158f58478ccaa8ed86a4"
+  },
+  {
+   "path": "l9_nap/l9_ruler.age.cs",
+   "size": 2132,
+   "sha256": "7af8f8b6cf8b0ab7d7121615839382920ef0c698a7c73d8cc5423b08b9ee2312"
+  },
+  {
+   "path": "multic/l10.p540_turbernian_commander.d540.age.cs",
+   "size": 20790,
+   "sha256": "893072dc5ff86b885baf5a997d4b5f11cf62697ebb532708f007f7d3ebc97bf0"
+  },
+  {
+   "path": "multic/l10.p544_anarchists_peredast.d544.age.cs",
+   "size": 5975,
+   "sha256": "367497d73b77004c0962edfc7530883684a21766a4a9ab1c84ccb8c487f5cc8f"
+  },
+  {
+   "path": "multic/l10.p545_capitol_anarchist.d545.age.cs",
+   "size": 581,
+   "sha256": "efd4073857e6f35442da96bd87b2477adc90957166ffda0a22cd535193cece65"
+  },
+  {
+   "path": "multic/l10.p548_suburb_starosta.d548.age.cs",
+   "size": 17268,
+   "sha256": "8a1289dfc13dcc16fe1e7eaae5207f9c8dee18994c590803c6e165a24d5415ab"
+  },
+  {
+   "path": "multic/l10_2_1.p253_kings_guard1.d253.age.cs",
+   "size": 6146,
+   "sha256": "fe2048241d901295524e91084764b6bb97649eca6d66b695892171db02ef312a"
+  },
+  {
+   "path": "multic/l11.p527_witch_doctor.d527.age.cs",
+   "size": 9270,
+   "sha256": "b6249f917a6dfabf7aaf739ec3f90f589b03c30d060424ad6d2014828c35e36e"
+  },
+  {
+   "path": "multic/l41.p549_grifon_leader.d549.age.cs",
+   "size": 19986,
+   "sha256": "5a9c998cf2379870ac9e5182c5561dc3436f347db232444fe49ff1149d4eef7a"
+  },
+  {
+   "path": "multic/l7.p585_karav_4tavernacustomer1.d585.age.cs",
+   "size": 5233,
+   "sha256": "b554ee0fdf7bbabff18153d1fbf8143ee7077835f372a34a186fb9aa0de3852c"
+  },
+  {
+   "path": "multic/l7_2.p424_vishibatel_leader.d424.age.cs",
+   "size": 12676,
+   "sha256": "084cab06d27c782d46dad5f2c8ffe0a624f62566bf51bd790650bae0fbf2d385"
+  },
+  {
+   "path": "new_top_rebel.age.cs",
+   "size": 4859,
+   "sha256": "f032c5c2a40855371f19c03faf8fa90be47934a528291c44719da8886d0c6849"
+  },
+  {
+   "path": "random/bomzh.age.cs",
+   "size": 3998,
+   "sha256": "3b78cc909bbc42cd1b0a5e8978b6a64f6a230ca3fba6a32b7f63138b6bb47084"
+  },
+  {
+   "path": "random/golden_civil.age.cs",
+   "size": 5273,
+   "sha256": "90d65f5a2695f811dc9940fc038ea80e70e561563a8ba4bb6ab25f1db0fb1b06"
+  },
+  {
+   "path": "random/inter_rouge1.age.cs",
+   "size": 5024,
+   "sha256": "5f30152d88caedeed0468b6a1858004ee81c1b475c26fd22f26844ac27064520"
+  },
+  {
+   "path": "random/inter_rouge2.age.cs",
+   "size": 6199,
+   "sha256": "01cf381c4f51579b9daeb08073d4ded69fdb613d75f0338de8203bf582ee5632"
+  },
+  {
+   "path": "random/inter_rouge3.age.cs",
+   "size": 3202,
+   "sha256": "f70b6c9f5981f629edc0ff25ab779b8ae7fbad86d20ed6ea9b5c035c60581630"
+  },
+  {
+   "path": "random/inter_rouge4.age.cs",
+   "size": 4314,
+   "sha256": "bad39567dd3be820e85e176ddd0109b1fcc1eb9dbf1d3123d3d7a353bfc78dd4"
+  },
+  {
+   "path": "random/l0.p637_sailor1.d637.age.cs",
+   "size": 3978,
+   "sha256": "0c79ad5889412e3a4ca1089446009ab00dfee3f7fb55c8a1cf3ad6a5608aa0a1"
+  },
+  {
+   "path": "random/l0.p645_hunter1.d645.age.cs",
+   "size": 3499,
+   "sha256": "7d22a69626100e9e7ef933c1173c279a074c003f8446b4b1aa8a3a2c5fe6d7f1"
+  },
+  {
+   "path": "random/l0.p648_monk1.d648.age.cs",
+   "size": 7987,
+   "sha256": "25574fceda20c5217fad8657de3abacba0f798018d71c92b9d679d3f4e2ceeaf"
+  },
+  {
+   "path": "random/l0.p656_travelwoman1.d656.age.cs",
+   "size": 4734,
+   "sha256": "ae6f8eb1f2f2c95defe2dff905535109c7ab1834403d2ea7037e6adc753098fe"
+  },
+  {
+   "path": "random/l0.p657_travelman1.d657.age.cs",
+   "size": 1925,
+   "sha256": "ef19f9bbfd9930f1c8b3ca8c345c4fb7c7e6f01f86a2de6262e730072d912ac9"
+  },
+  {
+   "path": "random/l0.p683_guard4.d683.age.cs",
+   "size": 2289,
+   "sha256": "e0c66fdc7047e1bc07dad1ebe418fe3264d854b2cd68df4b2fe191652de62689"
+  },
+  {
+   "path": "random/l0.p702_blackslave1.d.age.cs",
+   "size": 1674,
+   "sha256": "28a7db471e0fb84741dce4d679c5175dbabc38eea340b3fdf6082aafe3678973"
+  },
+  {
+   "path": "random/l0.p733_artist1.d733.age.cs",
+   "size": 3943,
+   "sha256": "7dd9367da6ac8d358eb7575ab9744dcebf51207f7850d5d3d0f9c3fe4cff97c7"
+  },
+  {
+   "path": "random/l0.p742_soldier4.d742.age.cs",
+   "size": 1453,
+   "sha256": "ba7d3b91adf12fc9239ea0c9f3d6615ab50cfb1d6a406de336314055d335c7f9"
+  },
+  {
+   "path": "random/l0.p777_sister1.d777.age.cs",
+   "size": 6381,
+   "sha256": "7efb20e8067107fcfcc05aa3863353b1e6e97ff6d7223c2eb13e640f60b1e3c0"
+  },
+  {
+   "path": "random/l0.p785_witch3.d785.age.cs",
+   "size": 1967,
+   "sha256": "89274518ca16c5c3028d17d82d89822169b4bdd6ae067ae50f85f44c253a0025"
+  },
+  {
+   "path": "random/l0.p786_lekar4.d786.age.cs",
+   "size": 1967,
+   "sha256": "c286a3fe2dbf4f8a0b2abf68b32a07ade141b7fb8819b8cb8549555311ca3f01"
+  },
+  {
+   "path": "random/marvia_civil.age.cs",
+   "size": 4068,
+   "sha256": "943fa545fa55bdbbc01e7995a9409283c63246893fa8af25c7429216959a925a"
+  },
+  {
+   "path": "random/turbern_civil.age.cs",
+   "size": 4068,
+   "sha256": "0d8594eed998078b2f3333de44dc1164c2b43c0b9983d8e27bc7034c5b36456c"
+  },
+  {
+   "path": "rebel.age.cs",
+   "size": 4110,
+   "sha256": "32ae49110e4d9c423eb9dd9d48c609c58d8314d43f9c411048317fff89ab19ac"
+  },
+  {
+   "path": "rouge_action.age.cs",
+   "size": 872,
+   "sha256": "b24660c57181c4ee246dcdb03997419dd480499bedeb1915f7e2ff5170e2fab5"
+  },
+  {
+   "path": "scen/l30.p192_assasin_leader.d192.age.cs",
+   "size": 35894,
+   "sha256": "5e71472526a719d76bc2e13c7c46a8c07ed6ab96c5b5c73cae5f0d40bb9ab3ca"
+  },
+  {
+   "path": "scen/l31_2.p183_low_rebel_leader.d183.age.cs",
+   "size": 21719,
+   "sha256": "ef2ab6d37c6b3098379d178b590c5aaa0d2dbaaecd18a2d34029ad204a83c9bf"
+  },
+  {
+   "path": "scen/l33.p179_turbern_ambassador.d179.age.cs",
+   "size": 5328,
+   "sha256": "c8821cd298acc0996b47f6413d9435658bc3b8d0fc39fcfcac9c3fcea60919ec"
+  },
+  {
+   "path": "scen/l33.p180_turbern_ambassador_guard1.d180.age.cs",
+   "size": 7744,
+   "sha256": "7c71e7671122d897a7925fdb80b8525643b45a8fd342bb00f31eef2f7af62f5a"
+  },
+  {
+   "path": "scen/l36.p226_highlander_amulet_keeper.d226.age.cs",
+   "size": 17258,
+   "sha256": "416028d5dade6eb9705c481e768479e168ba96200205964165df7423c8f29116"
+  },
+  {
+   "path": "scen/l42.p231_old_man.d231.age.cs",
+   "size": 2456,
+   "sha256": "539633344be5cffd31069c4f33dd1f0228f7c15688b7764a8fcb256dc7ce23c9"
+  },
+  {
+   "path": "scen/l6_2.p195_capital_trader.d195.age.cs",
+   "size": 14494,
+   "sha256": "5e2a01f3682498ef7a8a139b1e1d420b017a3290ef2fc2f538ac0b1cef98b1a6"
+  },
+  {
+   "path": "scen/l6_2.p200_shurba_hals_guardian.d200.age.cs",
+   "size": 5249,
+   "sha256": "a26093188523a95e55b6053d3ede69d14069e03ab7f0e459e8eb5cf9ba515ce6"
+  },
+  {
+   "path": "scen/l6_4.p199_shurba_hal.d199.age.cs",
+   "size": 17835,
+   "sha256": "6c82a4b48cc195515f7eaab806540f80c60ed44143aad3ed9cb32287ba4ab272"
+  },
+  {
+   "path": "scen/l7.p568_barman.d568.age.cs",
+   "size": 8034,
+   "sha256": "35a3aa20c0c70ae4a03a62efbdf4c380db73ba44fa86aa7148a31d9931335563"
+  },
+  {
+   "path": "scen/l73.p189_assasin_helper.d189.age.cs",
+   "size": 12301,
+   "sha256": "6e9d752b9705ec4d1f16e24befc92c8a495a7208c5385787f6342efa3c44c40a"
+  },
+  {
+   "path": "scen/l7_1.p170_strikers_agent.d170.age.cs",
+   "size": 20059,
+   "sha256": "edc61c00e4c29a34cafc4e35bf1f04be06a1355b7ded571f3c51806510a6f959"
+  },
+  {
+   "path": "scen/l7_1.p184_garun.d184.age.cs",
+   "size": 22328,
+   "sha256": "7433a0f2c007d7b2d6396a3183b87cbc6f5a4bed5f82179cd3071bb3a4642551"
+  },
+  {
+   "path": "scen/l7_1.p230_turbern_caravan_guardian.d230.age.cs",
+   "size": 3214,
+   "sha256": "84983abf0e037e76f155b133d288615298026ef98f38f42b3ed9136c3795dab0"
+  },
+  {
+   "path": "scen/l7_2.p174_documents_maker.d174.age.cs",
+   "size": 31372,
+   "sha256": "fb5e65a31e4a797ba42a66d9a3fdf70e2dfa510d09ccb4fc1f1a234ea46f42a4"
+  },
+  {
+   "path": "scen/l7_2.p175_caravans_city_main_guardian.d175.age.cs",
+   "size": 34683,
+   "sha256": "3c8f32a173f5adc6c1e7d667021c5794001692d4cd513a0b71d7b820ffd477fc"
+  },
+  {
+   "path": "scen/l7_2.p178_top_rebel_leader.d178.age.cs",
+   "size": 24028,
+   "sha256": "30d97ce85134810506facc5e4258ad234c52cbf1f9228e131b7c7965cefc4c57"
+  },
+  {
+   "path": "scen/l7_2.p227_shurba_hals_girlfriend.d227.age.cs",
+   "size": 21851,
+   "sha256": "ca02f776abdfb9971ee311795f2c6c7ca9da28322f503b9f7bab05ef238c475f"
+  },
+  {
+   "path": "scen/l8_3.p213_gmur_mechanic_leader.d213.age.cs",
+   "size": 16168,
+   "sha256": "93944d043dcee32b89be5810b9dd84a4d4688b564d016642474283f3b0bcb286"
+  },
+  {
+   "path": "scen/l91.p216_fisherman_hermit.d216.age.cs",
+   "size": 8153,
+   "sha256": "9c40e49796e344b89e0b942b8e6ce110970780110051985f0c9e52b4772cecad"
+  },
+  {
+   "path": "scen/l9_2.p447_trash_trader.d447.age.cs",
+   "size": 9510,
+   "sha256": "24e57e8631ed979d75d3aa8dfba66f3d111b5620ab4b8ac17a83944e91873418"
+  },
+  {
+   "path": "scen/skin_traider.age.cs",
+   "size": 9457,
+   "sha256": "c71947e46dac51b6d8015f6e7b857051aed0df2f7ded3b5e767111c4167b2b58"
+  },
+  {
+   "path": "scen1/l10_2_1.p251_king.d251.age.cs",
+   "size": 21671,
+   "sha256": "5bda4574c61fc7f2bb12da25588951b62c69fc3655db574bff9327383885eeba"
+  },
+  {
+   "path": "scen1/l10_2_1.p252_canceler.d252.age.cs",
+   "size": 20335,
+   "sha256": "bfad9ce061d32537a9f2728acfaed96e5c685a4f1e131abf1c8d31c1d0afe934"
+  },
+  {
+   "path": "scen1/l10_2_1.p253_kings_guard1.d253.age.cs",
+   "size": 6292,
+   "sha256": "fdcac08198b67a117dacc04fe5c26c1bc3566909b0b34f2e376e8f587b2668ea"
+  },
+  {
+   "path": "scen1/l11_1.p233_orogs_peasant.d233.age.cs",
+   "size": 4020,
+   "sha256": "411c782673f082d3bdd7e10312a9ea9b9d64a6233308e0c7ba94cbf37e4ef28e"
+  },
+  {
+   "path": "scen1/l11_1_1.p247_mangaur_leader.d247.age.cs",
+   "size": 66323,
+   "sha256": "250ce0c87fae443ae3091e0a3d9da44d104b4d23079981e2ce54321612db0e45"
+  },
+  {
+   "path": "scen1/l11_2.p232_turbern_caravan_leader.d232.age.cs",
+   "size": 2938,
+   "sha256": "8d5b1618a488005a88ae2374a9607cc8dc5243c47ab0b1a999b538f2300d99af"
+  },
+  {
+   "path": "scen1/l11_2.p242_serugen_marksman_leader.d242.age.cs",
+   "size": 35993,
+   "sha256": "c9894aa4c25ae80d7113970c0010d9e656129b81e19fd40c16188473ee7d9a14"
+  },
+  {
+   "path": "scen1/l11_2.p243_kubatai.d243.age.cs",
+   "size": 3711,
+   "sha256": "7c85c6c139a7fc0bdf9f5efbf41e9c57243d67014ca32da90ccbecd3e2800904"
+  },
+  {
+   "path": "scen1/l12_2.p234_nature_wizard.d234.age.cs",
+   "size": 19267,
+   "sha256": "1aad08bee44cee8314a7c161c29778954b07cb4269323982782ad4978231c4fc"
+  },
+  {
+   "path": "scen1/l12_2.p237_serugen_leader.d237.age.cs",
+   "size": 18013,
+   "sha256": "07412951b0c638de4a14260f07843ff0f4a02caf47e729d04d9b97f94ff7c980"
+  },
+  {
+   "path": "scen1/l13_1.p239_fishermans_leader.d239.age.cs",
+   "size": 36565,
+   "sha256": "ce280621e940ecab768cd8c811a83c40cee7d17f999514bdda0933edf2069ff6"
+  },
+  {
+   "path": "scen1/l14.p238_volxv.d238.age.cs",
+   "size": 35494,
+   "sha256": "3adade148cb3ac9133633f7b176bac1d97403e2b60c36b45183c5cc55eb8addc"
+  },
+  {
+   "path": "scen1/l14.p569_invisible_mage.d569.age.cs",
+   "size": 9020,
+   "sha256": "dba821446ce966c0c9b07d3d1ffbd1921f479944df44bafc71754e94388afd97"
+  },
+  {
+   "path": "scen1/l41.p262_gertranger.d262.age.cs",
+   "size": 12312,
+   "sha256": "edcb8a8d3767a64065e635060a744be73671b3692cdda8908c13cdffbfacab76"
+  },
+  {
+   "path": "scen1/l43_1.p0_trup.d0.age.cs",
+   "size": 1499,
+   "sha256": "338bd700302a1dd52943e4a0ee2ae508a854830688e8207ce656907079b1ead7"
+  },
+  {
+   "path": "scen1/l43_1.p1_wall.d1.age.cs",
+   "size": 3610,
+   "sha256": "ee2dd83d2f2d04584102153a76c969970ec572d9502269c5e5fff93eb2e05725"
+  },
+  {
+   "path": "scen2/37_1_soul.age.cs",
+   "size": 6181,
+   "sha256": "db8e3b63349d71d21724c4d817bcdf50856148231d540fb629bfb40521d8c26e"
+  },
+  {
+   "path": "scen2/l0.p228_nazgul.d228.age.cs",
+   "size": 4149,
+   "sha256": "57b3c6f25d83aabdd4ebc02e3c782d7307801ae366f856514450697c707e4206"
+  },
+  {
+   "path": "scen2/l35_altar.age.cs",
+   "size": 1776,
+   "sha256": "67e793d22098736222fb41e682f7a734a51a53d0c3e3a19f1629031618bcc3a8"
+  },
+  {
+   "path": "scen2/l37_1_soul_1.age.cs",
+   "size": 4167,
+   "sha256": "bc3da10d24513dbd8abd89180e488a985f342fe8012ffdc0fded8c80fae4b4ef"
+  },
+  {
+   "path": "scen2/l37_3.p283_veles.d283.age.cs",
+   "size": 8402,
+   "sha256": "456f9d91668fd51b582e1b9518ff5ff37ab0b290a6c565bc2826f6d5aacc9dcd"
+  },
+  {
+   "path": "scen2/l93_4.p284_chernobog.d284.age.cs",
+   "size": 4397,
+   "sha256": "f8fe1000c1340c25532b4d4e625875dfe3806e6f28c165c05f9c2a556da3e625"
+  },
+  {
+   "path": "scen2/l93_4.p286_belobog.d286.age.cs",
+   "size": 6014,
+   "sha256": "f38679b5656923bdbc6fe3aa062dc62bab2def34b02d21549802f1d3d5c615f8"
+  },
+  {
+   "path": "scen2/l9_2.p10_zhertva_trader.age.cs",
+   "size": 3370,
+   "sha256": "ca0893b0eee59daee314d0ca96e6bcd5b7ef616f7e06e3a5660421fb2a1d371e"
+  },
+  {
+   "path": "scen2/l9_2.p265_sea_koldunsha.d265.age.cs",
+   "size": 26353,
+   "sha256": "ca2ae41d4842839b99b1f41a7a6d53bf84245b9701b7fb233aa3a86cfbb31a80"
+  },
+  {
+   "path": "scen2/l9_2.p277_chernobogs_follower.d277.age.cs",
+   "size": 10995,
+   "sha256": "76a3a4fdabb5b113c63e587fe214e3564c7420691bf0c4e2d1ed8243b91f6997"
+  },
+  {
+   "path": "scen2/l9_3.p267_pirat_kapitan.d267.age.cs",
+   "size": 17900,
+   "sha256": "5f1906a0a003a14fc375d9b3a72219f963a7ca6b2487e4b13a8a96cead36c23e"
+  },
+  {
+   "path": "scen2/molchun.age.cs",
+   "size": 2224,
+   "sha256": "638b2651b741373b3714a0faa1f10d94c37a4c6d25909a2526996765a537e690"
+  },
+  {
+   "path": "scen2/uznik.age.cs",
+   "size": 3496,
+   "sha256": "aa9672837ad7c1fee0fc30524f5a86fa985d6c8f4a7405a39d92c0cdce443494"
+  },
+  {
+   "path": "scen2/uznik2.age.cs",
+   "size": 478,
+   "sha256": "1ceee9dc45994d618d9ff873f1955d68a6cc605260a42bad9be473a8a09677d8"
+  },
+  {
+   "path": "sheep.age.cs",
+   "size": 4168,
+   "sha256": "2c2625892ff9ec04197646a7a686ce77c92ade59c84e869c7ce9a3b72a2fd7fb"
+  },
+  {
+   "path": "test.age.cs",
+   "size": 2470,
+   "sha256": "b46b565a4816906e2a111586d7c725c8ab250c3f5137bfe21d8ba5463390ae72"
+  },
+  {
+   "path": "unique/alana.age.cs",
+   "size": 1893,
+   "sha256": "cc34d66bff264d5e9bee4a9f78bfd4ba380755615bdfa1d55a318ae1246f93db"
+  },
+  {
+   "path": "unique/circus_leader.age.cs",
+   "size": 7554,
+   "sha256": "f553f05ea039e710179aaa4b5eeeb09a43e573945a5bc12c587459aa42bb1f94"
+  },
+  {
+   "path": "unique/circus_unic.age.cs",
+   "size": 478,
+   "sha256": "21521d9d3455a5e2841d28e9af8c7b99658ec7bb81c8d756a3949f14c9b38255"
+  },
+  {
+   "path": "unique/cool_smith.age.cs",
+   "size": 5349,
+   "sha256": "2bf4e25c8ea581e88d79ccf06d6bdd2e333f352c10a8d8f43b3ea62523c278df"
+  },
+  {
+   "path": "unique/gypsy.age.cs",
+   "size": 1346,
+   "sha256": "af70c7d09ffb5758e13817d6f557844dcba552a6de00ddfcbce3f5963d8c7922"
+  },
+  {
+   "path": "unique/ivor.age.cs",
+   "size": 870,
+   "sha256": "e541d773cdb7cbed0ca52116776e786b2a117d47e1fd79225ceb1b5e9b6c53ba"
+  },
+  {
+   "path": "unique/santa_claus.age.cs",
+   "size": 1283,
+   "sha256": "ad6657c5339b77dc7615fdefe4025f7470991b521079d0d4457fb084d717ef8e"
+  },
+  {
+   "path": "zlato_czen_1/l16.p69_kukuy_prison_keeper.d69.age.cs",
+   "size": 19557,
+   "sha256": "85963a3d91ee4c8ba611d4f34f8d9c680200095d73a70a6026d7b6d523ad5458"
+  },
+  {
+   "path": "zlato_czen_1/l1_2.p134_svetlograd_guardian.d14.age.cs",
+   "size": 7505,
+   "sha256": "71553ac66169d187d6ab473e9110192a927488fd2236b42bfd13a5c3c0f30119"
+  },
+  {
+   "path": "zlato_czen_1/l1_2.p135_svetlograd_guardians_girlfriend.d135.age.cs",
+   "size": 2096,
+   "sha256": "32e6225f28b592778ee0d75fea8ba2e8f2233b2ac4c9bf55978b54041395f5fa"
+  },
+  {
+   "path": "zlato_czen_1/l28.p146_high_priest_real_temple.d146.age.cs",
+   "size": 10973,
+   "sha256": "861dbc5e9edc46cbaad5a676a720b13f92bd0af43b8e3adc01fad167d534ec7b"
+  },
+  {
+   "path": "zlato_czen_1/l28.p147_gmansut.d147.age.cs",
+   "size": 13890,
+   "sha256": "5b6763c4aec16917e842b82a96d9a7e0ef1f946cbd6ea7450b9265e85cd5335e"
+  },
+  {
+   "path": "zlato_czen_1/l2_1.p143_zemfira.d143.age.cs",
+   "size": 21543,
+   "sha256": "2e624fc8e4b337e8325c7db4d5a3423e46eb4d970f0c86d881c65ba07fdbbccd"
+  },
+  {
+   "path": "zlato_czen_1/l2_1.p50_burtun.d50.age.cs",
+   "size": 7700,
+   "sha256": "c87784ee17c8aa88d15aa0094909e1f5c9fd2654ed62c4e10d2219a26f831468"
+  },
+  {
+   "path": "zlato_czen_1/l2_2.p71_ivlis.d71.age.cs",
+   "size": 25476,
+   "sha256": "d40db297ba4de8a1b8de4f49b95abd55ada83e8a4db88ef762d6044d1af82247"
+  },
+  {
+   "path": "zlato_czen_1/l48.p66_guard's_agent.d66.age.cs",
+   "size": 7384,
+   "sha256": "da9a6002e46bd657ec91a6c8dd447c43e40ccdaef84f31ba0a32b94cae9dd089"
+  },
+  {
+   "path": "zlato_czen_1/l50.p166_varuh.d166.age.cs",
+   "size": 13166,
+   "sha256": "63c61ae614a805bac80135672c9762ebbff04b0378685790035ef1fb19767280"
+  },
+  {
+   "path": "zlato_czen_1/l52_2.p136_navya_queen.d136.age.cs",
+   "size": 9916,
+   "sha256": "384e7a00d24c14ed5c27b73a88fa49da9ed5df712ed96db478b6e0403697213e"
+  },
+  {
+   "path": "zlato_czen_1/l53_2.p167_smith_hermit.d167.age.cs",
+   "size": 15703,
+   "sha256": "9eebe024aefc222b6208a45123f2110f903706e9281ef1768e1ba27d6d0c7feb"
+  },
+  {
+   "path": "zlato_czen_1/l5_2.p116_talec.d116.age.cs",
+   "size": 37681,
+   "sha256": "b7d21d4c9616dcd90d498b5b79e3fb134de90e45401001625a07b24db0df2e18"
+  },
+  {
+   "path": "zlato_czen_1/l62.p114_volkodlak_human.d114.age.cs",
+   "size": 7083,
+   "sha256": "03a760eb3af30c1b24cb537a9fc67870ed1490b6c4519e5cf1a2b56c0e39b1bd"
+  },
+  {
+   "path": "zlato_czen_1/marvia_enter.age.cs",
+   "size": 1553,
+   "sha256": "d9b6cb61aaf05ba0a74766d26ff50bb3a371e477dfa2bc29ce66418087d7800a"
+  },
+  {
+   "path": "zlato_czen_1/navia.age.cs",
+   "size": 1094,
+   "sha256": "82bc20706a2fd4e488ad05b9f4f5928adab95b9e74877c783c2ca5e6378befbc"
+  },
+  {
+   "path": "zlato_czen_1/piven_slave_01.age.cs",
+   "size": 10055,
+   "sha256": "e18457cd24ac6ad4b1afc2cab1106e91ca0f5ac2402d10a58b10809bea48950e"
+  },
+  {
+   "path": "zlato_czen_1/priest.age.cs",
+   "size": 5991,
+   "sha256": "a350febb0ec30b880f6eb28d2afeb30d8c5c760c901eaa8c047fbdb4d344f6c1"
+  },
+  {
+   "path": "zlato_scen2/bear_1.age.cs",
+   "size": 2335,
+   "sha256": "11ff3d9ead598c9c2f6e4a4e0592d312f34a0b8556384a168d38676c7de3a24c"
+  },
+  {
+   "path": "zlato_scen2/l18.p152_bone_chamber_wizard.d152.age.cs",
+   "size": 21757,
+   "sha256": "f74f17bef7feb098a4cda9209483f62c40aef80666a3ad4ddc8efac78c62a5e3"
+  },
+  {
+   "path": "zlato_scen2/l24.p157_grand_bear_leader.d157.age.cs",
+   "size": 11480,
+   "sha256": "7edfafb1ad86f24d5fb8756a90a915e94bcc0375f42de41ee51383eed7eea14d"
+  },
+  {
+   "path": "zlato_scen2/l25_1.p101_mine_keeper.d101.age.cs",
+   "size": 7812,
+   "sha256": "e9990cd4be219ac5ae5df44af0861724cd303a701ee67172adee6fa59ab51eb1"
+  },
+  {
+   "path": "zlato_scen2/l25_3.p106_mine_gmur1.d106.age.cs",
+   "size": 16157,
+   "sha256": "b3532e8482e269ed187f137c4bb126163afab78db06b33da181b49e0b8226263"
+  },
+  {
+   "path": "zlato_scen2/l27.p154_alive_big_tree.d154.age.cs",
+   "size": 8414,
+   "sha256": "2987792503e80a9c6bc6ac1eeb46a4f6ef8d9d42a4b3ae56276fe4217a70163d"
+  },
+  {
+   "path": "zlato_scen2/l2_1.p169_kukuys_slave.d169.age.cs",
+   "size": 17226,
+   "sha256": "a93b767bad2b97383a14196abf83f9c105664566ce56b49ef1f4b1dacfba79e5"
+  },
+  {
+   "path": "zlato_scen2/l3.p80_ra_town_smith.d80.age.cs",
+   "size": 13135,
+   "sha256": "7e4152c53727cf4a53f0d32fa3f12f2772861f1b8dcac9c8a353e0d1343a934b"
+  },
+  {
+   "path": "zlato_scen2/l3.p88_ra_town_jeveler.d88.age.cs",
+   "size": 35106,
+   "sha256": "06c7fff8ce811ebcf0069e0f1fbe66c0519f39d61aeea8eb8231f4c19b54ab37"
+  },
+  {
+   "path": "zlato_scen2/l3.p89_jeveler's_friend.d89.age.cs",
+   "size": 5970,
+   "sha256": "3713eb8f95f7a7868d4410e58902a1ac34d3b26ada0208602ef211eae7723dce"
+  },
+  {
+   "path": "zlato_scen2/l3_3.p158_ra_town_thief.d158.age.cs",
+   "size": 15904,
+   "sha256": "6ded09bb83c659723276f515b265bb73e2b8fac445c3c59101ffbe72e7baba9b"
+  },
+  {
+   "path": "zlato_scen2/l3_3_1.p148_ra_town_governor.d148.age.cs",
+   "size": 12648,
+   "sha256": "5fb4829eaaeba3113f16c8c568a289e0b53eb645f7ea20fdbd8c6b1f11517654"
+  },
+  {
+   "path": "zlato_scen2/l3_3_1.p151_ra_town_governors_advisor.d151.age.cs",
+   "size": 17547,
+   "sha256": "5551aac1db786fced902978e947e18beccc3c7ef93e5f597959b5164a1b48219"
+  },
+  {
+   "path": "zlato_scen2/l4_2.p117_forpost_game_master.d117.age.cs",
+   "size": 8808,
+   "sha256": "81ed2df62279c06f2a687b0f484cb8a720727438f1f89b63a2de8f633a1cf79e"
+  },
+  {
+   "path": "zlato_scen2/l4_2.p159_buyer_of_stolen.d159.age.cs",
+   "size": 31769,
+   "sha256": "c8dc6addb988feb047981c1d25c603a01796aaf5f1f3af775d17a89c535ee1c4"
+  },
+  {
+   "path": "zlato_scen2/l4_2.p168_good_enchanter.d168.age.cs",
+   "size": 16661,
+   "sha256": "5eff24f363826eb4c377051890f09bdb133109d1c4e62f10b52ad17a61659910"
+  },
+  {
+   "path": "zlato_scen2/l4_2_1.p77_forpost_trainer.d77.age.cs",
+   "size": 23057,
+   "sha256": "7662493e94c03f8b56cdbf4270dd042accc36e58927ead0075b57a001f0e8827"
+  }
+ ],
+ "dialogs-patched": [
+  {
+   "path": "demon.d1.age.cs",
+   "size": 3710,
+   "sha256": "1490f0142eb1feafa192dab9be08ce11d7b2cc7b2b49ac52ab03616b47f53109"
+  },
+  {
+   "path": "ghost.age.cs",
+   "size": 5526,
+   "sha256": "6d47f5bd9fad5e2eb255a73a1d5f97644051da768bfb389a363c81d369695176"
+  },
+  {
+   "path": "inter_clerk2.age.cs",
+   "size": 5166,
+   "sha256": "9fcc23dff0a6331bab35f735fa30f908241bbafebb8cbf285136d736edb790eb"
+  },
+  {
+   "path": "inter_good_guard2.age.cs",
+   "size": 2904,
+   "sha256": "6daa0a99b5a1550527c7b07c1f2ab74c0c8885f8d31d3bc8bc471a50ec05925a"
+  },
+  {
+   "path": "inter_kid1.age.cs",
+   "size": 6938,
+   "sha256": "fef6b99f00c1ddf035bbc55b130514cc4cc48095bed3c234d5a665cc2411fa74"
+  },
+  {
+   "path": "inter_kid2.age.cs",
+   "size": 5153,
+   "sha256": "a16770311f0d4dd17f005575f446f824386462cd961c925f5a96d854fbc7225a"
+  },
+  {
+   "path": "inter_kid3.age.cs",
+   "size": 6256,
+   "sha256": "172a97543da6f6a810412bc240f7638ee397937b043f3e4b2aac2c65ef1b5bc7"
+  },
+  {
+   "path": "inter_rouge2.age.cs",
+   "size": 6199,
+   "sha256": "01cf381c4f51579b9daeb08073d4ded69fdb613d75f0338de8203bf582ee5632"
+  },
+  {
+   "path": "l0.p0.barman.age.cs",
+   "size": 1871,
+   "sha256": "02aba32d62a340a8b679c880af3bff391fb5306cda8414a7d583d89377730c25"
+  },
+  {
+   "path": "l0.p100_guard1.age.cs",
+   "size": 6980,
+   "sha256": "3e648093bee76ec102aa2ba4ce7cef2925df2fb80e92d54f6b60f3ebd6c2a7e8"
+  },
+  {
+   "path": "l0.p101_guard2.age.cs",
+   "size": 2904,
+   "sha256": "6daa0a99b5a1550527c7b07c1f2ab74c0c8885f8d31d3bc8bc471a50ec05925a"
+  },
+  {
+   "path": "l0.p102_guard3.age.cs",
+   "size": 3755,
+   "sha256": "525e420328117da79cdaff299ec778772c2ae51544f57d27f6bde1a95509db33"
+  },
+  {
+   "path": "l0.p103_guard4.age.cs",
+   "size": 5395,
+   "sha256": "99179b10f97462292a1eba3b6ad48334eacc2b3a148b5830bba5c1a53fc8d7ce"
+  },
+  {
+   "path": "l0.p104_guard5.age.cs",
+   "size": 6980,
+   "sha256": "d8e8e36bfd9ead9c46ea78a0786cfeefea78c894f29aa0afe4f0962e360ccf25"
+  },
+  {
+   "path": "l0.p228_nazgul.d228.age.cs",
+   "size": 8680,
+   "sha256": "bcfd0d42de867dc766ad9bda8afef6746a4bae8ba219f2421c3cedc399703de4"
+  },
+  {
+   "path": "l0.p358_good_ghost.d358.age.cs",
+   "size": 4408,
+   "sha256": "b324cb608ded32a74008492c8bf4b39de45bae5695a97a49c47caf73c7ce9a21"
+  },
+  {
+   "path": "l0_alchemimist.age.cs",
+   "size": 4777,
+   "sha256": "c3cd6664f4da857d38790cfcd1a9fd79fe6636bc110dee6e9465ae4e11fbc07c"
+  },
+  {
+   "path": "l0_universal_traider.age.cs",
+   "size": 12414,
+   "sha256": "a02d59e2e207a48c55424a23c437996acbeb1ff680cc4973035ad3305b255cf2"
+  },
+  {
+   "path": "l10.p541_mangaurs_oficial.d541.age.cs",
+   "size": 567,
+   "sha256": "651fd8cacf5382c6059ec8ae52744812f9d0c67531ae0ae6457c7f4276261ae4"
+  },
+  {
+   "path": "l10_1/l10.p540_turbernian_commander.d540.age.cs",
+   "size": 20784,
+   "sha256": "84abe1c3af09de0fbbe529d3976a6dd5ebd156a382f6e23b877353c01ca402c8"
+  },
+  {
+   "path": "l10_1/l10.p541_mangaurs_oficial.d541.age.cs",
+   "size": 567,
+   "sha256": "651fd8cacf5382c6059ec8ae52744812f9d0c67531ae0ae6457c7f4276261ae4"
+  },
+  {
+   "path": "l10_1/l10.p543_anarchists_agent.d543.age.cs",
+   "size": 12560,
+   "sha256": "175d5dea34239b836a307fd2243fd03ca0c7345ea02e7dbd28c7c629a66436c4"
+  },
+  {
+   "path": "l10_1/l10.p544_anarchists_peredast.d544.age.cs",
+   "size": 5995,
+   "sha256": "86bcbd83f04ddd481798b88816ffbca090241b60fa96e156ec25e4af4a658054"
+  },
+  {
+   "path": "l10_1/l10.p545_capitol_anarchist.d545.age.cs",
+   "size": 581,
+   "sha256": "16e7bc590c321bafe41eaeae5beeff98bc0a6dded2af135a52ef2daaa0c503e5"
+  },
+  {
+   "path": "l10_1/l10.p548_suburb_starosta.d548.age.cs",
+   "size": 17346,
+   "sha256": "4949622fa809b5b8f99b552919f67bbe23274b2674de7824e2082702caa987b7"
+  },
+  {
+   "path": "l10_1/l10.p550_poacher.d550.age.cs",
+   "size": 7850,
+   "sha256": "a7eb1ae7344353e60cd0f38ceff7f1b032224a58a6294f1a840c1628a857ce9c"
+  },
+  {
+   "path": "l10_1/l10.p551_debted_woman.d551.age.cs",
+   "size": 10547,
+   "sha256": "9b0611650770e39c51b7ffc3cab514f0a0e5f804c62955544bef36883d7c2de5"
+  },
+  {
+   "path": "l10_1/l10.p552_debtor.d552.age.cs",
+   "size": 8164,
+   "sha256": "796d2d685be5ad8fb3ed4a70f387eb0efc5d436f9dab5199abbee448088741d9"
+  },
+  {
+   "path": "l10_1/l10.p553_suburb_healer.d553.age.cs",
+   "size": 9548,
+   "sha256": "a00f9ef825be6e7dad14074ce8a61ada20742a8ebd73cab0dc939931431fe3e2"
+  },
+  {
+   "path": "l10_1/l10.p554_genious_healer.d554.age.cs",
+   "size": 9246,
+   "sha256": "19058f7dfb576da5f0549c27bb3da10a071cde634ed3469e2db02d529d77beaa"
+  },
+  {
+   "path": "l10_1/l10.p555_healers_wife.d555.age.cs",
+   "size": 19733,
+   "sha256": "404637651531da1bd26a61acdf71cb46087d644fe586e8f88a936ca6f1357936"
+  },
+  {
+   "path": "l10_1/l10.p556_healers_colleague.d556.age.cs",
+   "size": 7655,
+   "sha256": "12c72dc2d8e71c3352916fee0e9a81900e4c85e0d8447913a78c8075cf55883a"
+  },
+  {
+   "path": "l10_1/l10.p557_tormentor.d557.age.cs",
+   "size": 7504,
+   "sha256": "c392bd660821156447fe876aeae6573566be58dc2d41807503b88e67e6c26a55"
+  },
+  {
+   "path": "l10_1/l10.p558_swordsmen_leader.d558.age.cs",
+   "size": 5510,
+   "sha256": "54ee292eded22e9c896c0cd8c2974e94b34f308362d9b6376726c79c25d920a0"
+  },
+  {
+   "path": "l10_1/l10.p627_rasporyaditel.d627.age.cs",
+   "size": 5979,
+   "sha256": "15f5a422a247f68828a724308f9ebec18cdc371b2737a0961223b025a96f4292"
+  },
+  {
+   "path": "l10_1/l10.p628_soldier.d628.age.cs",
+   "size": 2267,
+   "sha256": "e6d98f82cd0e06e5fa4f2048bc0fe6ac7299d7602a70ab06823bae89bccc4203"
+  },
+  {
+   "path": "l10_1/l10.p629_mage.d629.age.cs",
+   "size": 478,
+   "sha256": "d3c8497b9d7cda4d7528d04f9f3160fe06484c369a6bdb6967d8625f865cb068"
+  },
+  {
+   "path": "l10_1/l10.p630_brakoner_knower.d630.age.cs",
+   "size": 14562,
+   "sha256": "9629c3890a98000e3d7f0f8bed524053052459107c4fd9d40e6631457c2ad4e6"
+  },
+  {
+   "path": "l10_1/l10_ruler.age.cs",
+   "size": 2118,
+   "sha256": "27e9ddb5791052de7d2df1ac2dabc8f8ee400c76aef5f5c06d071cc87e95d7b4"
+  },
+  {
+   "path": "l10_1/l41.p549_grifon_leader.d549.age.cs",
+   "size": 19986,
+   "sha256": "39f6a964d4973d2c723fa36dee95de4f9af972595ac2eb7810fb8075d070458b"
+  },
+  {
+   "path": "l10_1/l81.posilatel.d244.age.cs",
+   "size": 10083,
+   "sha256": "fc01cbb6b8d260af5e49477816b12ac1ba413a2b6ce6bfc462f2547c26adb6b8"
+  },
+  {
+   "path": "l10_nap/l10_1_smith.age.cs",
+   "size": 1849,
+   "sha256": "915ddbac45a72af6ddc16a153e4bdb4bceb6724b2b79fec4e5cb564e353b8963"
+  },
+  {
+   "path": "l10_nap/l10_female1.age.cs",
+   "size": 5658,
+   "sha256": "5b0e9bf396924683001215fce2dbf3ea2715619f59349a4df19955b7e6c1b8e5"
+  },
+  {
+   "path": "l10_nap/l10_male1.age.cs",
+   "size": 6455,
+   "sha256": "4c9359b3c2169c3b9bcd311999d80b5e4fa194b3a624aa53a30f20711d98fa24"
+  },
+  {
+   "path": "l10_nap/l10_male2.age.cs",
+   "size": 3489,
+   "sha256": "51fab3b8aded3d12b157d90204392bc4c5fcd382d45f96fd85f7c50264450de4"
+  },
+  {
+   "path": "l10_nap/l10_ruler.age.cs",
+   "size": 2118,
+   "sha256": "fd629ba305e02e0c8b8153b9aa66a126d90715a8aea9523a3dcf7cc5856ef8cf"
+  },
+  {
+   "path": "l10_nap/l1_svet_femalepeasant2.age.cs",
+   "size": 3024,
+   "sha256": "d9523c7a52c97b8bd3da074654d05373d3c5d7ad89e8167d5a7e886cadfc20cd"
+  },
+  {
+   "path": "l10_ruler.age.cs",
+   "size": 2118,
+   "sha256": "27e9ddb5791052de7d2df1ac2dabc8f8ee400c76aef5f5c06d071cc87e95d7b4"
+  },
+  {
+   "path": "l11_1.p1_liot_fighter.d1.age.cs",
+   "size": 4343,
+   "sha256": "43ded2fadc8d369bc97a2e9e9924d40085f4193a8438db999be73af53b05309a"
+  },
+  {
+   "path": "l11_1/l11.p522_desperados.d522.age.cs",
+   "size": 17084,
+   "sha256": "05fa8518f24ca3f5594bf9ff23a5467e41d30808f27c48ac7e894f17c8467b9e"
+  },
+  {
+   "path": "l11_1/l11.p523_bluffing_bitch.d523.age.cs",
+   "size": 15421,
+   "sha256": "3d2aae5460234ff13cd66b56476b1a64f7d950f5960e4e10cfa3366960268051"
+  },
+  {
+   "path": "l11_1/l11.p524_bitches_victim.d524.age.cs",
+   "size": 13777,
+   "sha256": "a9907dd8be9830760269712a790d512a147e28a7f5cd85a7f50c7f38721c54d0"
+  },
+  {
+   "path": "l11_1/l11.p525_sutener_destroyer.d525.age.cs",
+   "size": 6099,
+   "sha256": "c576f275074a3b4e8c60c3d9ea4b6b7f75657a3f28ff8ac934090f49fad95005"
+  },
+  {
+   "path": "l11_1/l11.p526_literate_smith.d526.age.cs",
+   "size": 24296,
+   "sha256": "6355554b1e87397a84be1fd175713dccaa3a0da73dc06a29204eedbeb42a1e1e"
+  },
+  {
+   "path": "l11_1/l11.p527_witch_doctor.d527.age.cs",
+   "size": 17390,
+   "sha256": "7cc72aa47b57ff6f8cb717909f6a408f4e0caa4f6ff7771d91f94c45520ecbb1"
+  },
+  {
+   "path": "l11_1/l11.p528_hustler.d528.age.cs",
+   "size": 26755,
+   "sha256": "75f109c6d086d5eeb2b04933846c9c7650745172ccce5ba51ed25b719318f572"
+  },
+  {
+   "path": "l11_1/l11_ruler.age.cs",
+   "size": 2956,
+   "sha256": "d6797d81abe1f837be7413a86aabfd3b59ab6c15d5294d02bddff90eb058a494"
+  },
+  {
+   "path": "l11_2.p232_turbern_caravan_leader.d232.age.cs",
+   "size": 2938,
+   "sha256": "8d5b1618a488005a88ae2374a9607cc8dc5243c47ab0b1a999b538f2300d99af"
+  },
+  {
+   "path": "l11_2.p242_serugen_marksman_leader.d242.age.cs",
+   "size": 29743,
+   "sha256": "220efc509a48a41688229d0adf3e203a6bbbcd2f19f0e8810dccb898a62afa68"
+  },
+  {
+   "path": "l11_nap/l11_1.p1_liot_fighter.d1.age.cs",
+   "size": 4343,
+   "sha256": "43ded2fadc8d369bc97a2e9e9924d40085f4193a8438db999be73af53b05309a"
+  },
+  {
+   "path": "l11_nap/l11_1.p2_audun_fighter.d2.age.cs",
+   "size": 4966,
+   "sha256": "950d2d4b642b143bf8c50f3fc072109a60d282c6772cdc18619aefe57ee77e60"
+  },
+  {
+   "path": "l11_nap/l11_female1.age.cs",
+   "size": 6989,
+   "sha256": "c49dd860525eea22b67351ad9a3f5766159522de6b4fe62b25a35fb296de357b"
+  },
+  {
+   "path": "l11_nap/l11_male1.age.cs",
+   "size": 8566,
+   "sha256": "836ac19b78169ae65b0e463089309bc42e1239b94bd4df6832f76acf54705783"
+  },
+  {
+   "path": "l11_nap/l11_male2.age.cs",
+   "size": 4202,
+   "sha256": "ced2491b9d57e354de70e11fb299a6248c46e7d1fe4a9a75b6fd1ca13fb8dee2"
+  },
+  {
+   "path": "l11_nap/l11_male3.age.cs",
+   "size": 2359,
+   "sha256": "d766aac2beb52974363115bdda2197efe1acda4b01a238e6ce488077c46f8bf7"
+  },
+  {
+   "path": "l11_nap/l81.posilatel.d244.age.cs",
+   "size": 10083,
+   "sha256": "fc01cbb6b8d260af5e49477816b12ac1ba413a2b6ce6bfc462f2547c26adb6b8"
+  },
+  {
+   "path": "l12_1/l12.p529_well_wisher.d529.age.cs",
+   "size": 29356,
+   "sha256": "c911bc344376bf4e8655e3b0d6ebae028c12bc56275e655272e00875891b4ba1"
+  },
+  {
+   "path": "l12_1/l12.p530_mangaurs_agent1.d530.age.cs",
+   "size": 17521,
+   "sha256": "9cad225c5f41a15046c2a242bd9d5d2af40ff50341f078a7e6b29e6f140a2518"
+  },
+  {
+   "path": "l12_1/l12.p531_mangaurs_agent2.d531.age.cs",
+   "size": 12753,
+   "sha256": "31f46afbc29e77e378444d196c9f0576e3d6d300baf54f467d0fd1108d7cc8f5"
+  },
+  {
+   "path": "l12_1/l12.p532_strikers_son.d532.age.cs",
+   "size": 15639,
+   "sha256": "9b4c9f1de04cf34c0b769a246679b9d6b2c2a1be2f802d84f526e8eaeac1ae0c"
+  },
+  {
+   "path": "l12_1/l12.p533_strikers_leader.d533.age.cs",
+   "size": 14552,
+   "sha256": "3215a75cbf47d7fa6802380b3bf8034c32330e011c24c6ca8777bf82db9f3d97"
+  },
+  {
+   "path": "l12_1/l12.p534_mangaurs_agent3.d534.age.cs",
+   "size": 10506,
+   "sha256": "e2194fec0ec32cbeaee9a1ad96382ef560b31242aebc1bf03a8d952f3c6be9d3"
+  },
+  {
+   "path": "l12_1/l12.p536_mother.d536.age.cs",
+   "size": 7458,
+   "sha256": "2cf7435f581ee03b72f9c535b2aa3c76c1834424c5ffbb434ee2534e0d09f4d1"
+  },
+  {
+   "path": "l12_1/l12.p631_boy_friend.d631.age.cs",
+   "size": 14164,
+   "sha256": "7caf865a1ea89450f8a68aa4a5e501ce26403bcc88c73c12b965260b59f430fc"
+  },
+  {
+   "path": "l12_1/l12_3_vishibala.age.cs",
+   "size": 14817,
+   "sha256": "01c0b0f20f40020eb7f4546a236b38883ab3594ff51b23caea6b33d79982b87a"
+  },
+  {
+   "path": "l12_1/l32.p214_feather_girl.d214.age.cs",
+   "size": 33561,
+   "sha256": "a1f7d73b139b61b3ef5f90b9d49ffed635b47da1e8ebba8aa4f964d57a639ad2"
+  },
+  {
+   "path": "l12_1/l6.p575_hunter1.d575.age.cs",
+   "size": 14164,
+   "sha256": "a1656bcbeb2713046baa9411bff60a3858011b56842f54ef68bdad113ad0846b"
+  },
+  {
+   "path": "l12_1/l7_2.p217_weak_hunter.d217.age.cs",
+   "size": 14913,
+   "sha256": "b9dbb16c740684587d2208c10665d6403bc4045ccef0c03cc5ae4be9dc2579a8"
+  },
+  {
+   "path": "l12_1/l7_2.p219_strong_hunter.d219.age.cs",
+   "size": 13454,
+   "sha256": "709f5ff591a6aee63d4454e394251120449cbaf0441e8a9758cf4fb50d311ed2"
+  },
+  {
+   "path": "l12_1/l82.p537_son.d537.age.cs",
+   "size": 6531,
+   "sha256": "0e1bb1da1cbe827ba1fe4f0cd704509ce5623beb6146f833ffaf1e77f25d5253"
+  },
+  {
+   "path": "l12_1/l8_3.p499_gmur_psychologist.d499.age.cs",
+   "size": 12553,
+   "sha256": "a30ef10dc676afc6b02b6283b3bb635dec14439130a1693cebb7c1b7706470f0"
+  },
+  {
+   "path": "l12_1/l92.p406_gnily_derevnya_civil1.d406.age.cs",
+   "size": 3661,
+   "sha256": "c8f47c46395f404eba1ab6c980d3a3f25ef436ee61326cdd073b5b84cbac4e1c"
+  },
+  {
+   "path": "l12_1/l92.p408_gnily_derevnya_civil3.d408.age.cs",
+   "size": 1929,
+   "sha256": "972b90886553776da89158527a00d5d9735714c88eee46f47b5a5e503406ca2b"
+  },
+  {
+   "path": "l12_2.p234_nature_wizard.d234.age.cs",
+   "size": 22246,
+   "sha256": "a1ec28ddc99a8f39d63e251af577b12eb41c8bc20821dbd74ca12c9848c9e7d0"
+  },
+  {
+   "path": "l12_nap/l12_female1.age.cs",
+   "size": 4275,
+   "sha256": "98d22fe3c8f6e4260ba4ee3c6dbcfaff7a36565e2c2b9006e3c7acacee8c85a9"
+  },
+  {
+   "path": "l12_nap/l12_male1.age.cs",
+   "size": 3637,
+   "sha256": "1440737b499848038d594981816719e96298eac40a724196ce7eb73e4bb026d8"
+  },
+  {
+   "path": "l12_nap/l12_male2.age.cs",
+   "size": 4510,
+   "sha256": "4e0485c0116df008b5be9c31a0fefb44ed7efc0d1e7ac86f3853e8311f6bb90a"
+  },
+  {
+   "path": "l12_nap/l7_2.p217_weak_hunter.d217.age.cs",
+   "size": 12837,
+   "sha256": "cac5e3a1a8f95ce107e13f54dbe87fd14eba236d4f110da0b11c111fd29a949c"
+  },
+  {
+   "path": "l12_ruler.age.cs",
+   "size": 4615,
+   "sha256": "870cb87f5853142a20a2ca427b43861dcf180b369ecf1e1cc5a7e30b4242f36a"
+  },
+  {
+   "path": "l13_1.p512_mangaur_fisher.d512.age.cs",
+   "size": 11382,
+   "sha256": "cc15c076932a8b372c0bb31c7f9fccf75aa65aae8700b64eda5f3c979b8e7d76"
+  },
+  {
+   "path": "l13_1/l13_1.p512_mangaur_fisher.d512.age.cs",
+   "size": 11382,
+   "sha256": "1d25e42a4a6960c693e93344ce97d6a43d96dd2a228f69032215a2a6317a10a6"
+  },
+  {
+   "path": "l13_1/l13_1.p513_serugens_son.d513.age.cs",
+   "size": 2148,
+   "sha256": "eb09dc385487d9735acfeb8bb6ab5c6eb97d8fb212dcc25d90fc65b82d48a64f"
+  },
+  {
+   "path": "l13_1/l13_1.p516_boat_fisher.d516.age.cs",
+   "size": 10452,
+   "sha256": "07b66a56cdc55eff51350a7830589ef51a3b2d98f97970ffed08a97a176742c5"
+  },
+  {
+   "path": "l13_1/l13_1.p517_boat_trader.d517.age.cs",
+   "size": 2484,
+   "sha256": "7f6cbd30e5d4f17a50179f89a26269ab30abbd24e9836267eab76c2db54bb52b"
+  },
+  {
+   "path": "l13_1/l13_1.p518_criminal_fisher.d518.age.cs",
+   "size": 8191,
+   "sha256": "925249a6e8f00947c366008e3ee65767cd3ea86a62fabb589e946ccc6df97849"
+  },
+  {
+   "path": "l13_1/l13_1.p519_criminals_victim.d519.age.cs",
+   "size": 12153,
+   "sha256": "a47dc8f499c1b6b23dc56a553c0a4d64a59800b29bc1ae4ccad18dc0577f5f7a"
+  },
+  {
+   "path": "l13_1/l13_1.p520_criminals_neighbour.d520.age.cs",
+   "size": 5620,
+   "sha256": "aa2576b84c6c9eb34ac621ed6d7ea34cd6facb2a00a23912f667eaae82efac24"
+  },
+  {
+   "path": "l13_1_nap/l13_female1.age.cs",
+   "size": 2944,
+   "sha256": "1da7002b69fbff4f4ce53ec8f199f166c19768d82615a23f2476369386e82f30"
+  },
+  {
+   "path": "l13_1_nap/l13_male1.age.cs",
+   "size": 3945,
+   "sha256": "2a6d24419641488805fa8b5530e30ca6c4142a6ae16fd29c5873c32baadb5a19"
+  },
+  {
+   "path": "l13_1_nap/l13_male2.age.cs",
+   "size": 2924,
+   "sha256": "7719e3ed557ff4fab514e199f17151418b509f979f7b83a8689f53711c439873"
+  },
+  {
+   "path": "l13_2.p240_krokodil.d240.age.cs",
+   "size": 13243,
+   "sha256": "94746c9dcf738248e3424aedc4e3f8369943bd90c0c8ea34321cbcdd441015d4"
+  },
+  {
+   "path": "l14_1/l14_1.p501_fairy_taler.d501.age.cs",
+   "size": 20334,
+   "sha256": "62aeac505951f60de67b34cf00ff36cf7327ddc598f8b36a7312e81c2a91be77"
+  },
+  {
+   "path": "l14_1/l14_1.p502_florofil.d502.age.cs",
+   "size": 12420,
+   "sha256": "9a654a845a1b8b023cb4716f710502e169b461dd7fbecc9d7ae10ac60f570865"
+  },
+  {
+   "path": "l14_1/l14_2.p507_astrologist_leader.d507.age.cs",
+   "size": 16361,
+   "sha256": "861bc09214a46e9c52671bc26b54b1367a3c07ef88ed4c71a532280758fdc426"
+  },
+  {
+   "path": "l14_1/l14_2.p508_mechanic_leader.d508.age.cs",
+   "size": 11839,
+   "sha256": "3b23ad16b9d50fff89955bbe4ba727d7dd3206ed6f23f7bb2cd1eff720cab88f"
+  },
+  {
+   "path": "l14_1/l14_2.p510_wisard.d510.age.cs",
+   "size": 11955,
+   "sha256": "d3dda0f83a53f828947474dbed4adb9eb0b76946c2b5939694439ca9f666c29b"
+  },
+  {
+   "path": "l14_1_nap/l14_male1.age.cs",
+   "size": 3489,
+   "sha256": "3177710c38a199fbafecdf6166660fcd7568e5dbd86950480de1f3808a50f57b"
+  },
+  {
+   "path": "l14_1_nap/l14_male2.age.cs",
+   "size": 4658,
+   "sha256": "459abe22d7aaedbf9b9c0027bd81050f83ac8f0197c29c77cc0caf9edf72ba45"
+  },
+  {
+   "path": "l14_1_nap/l14_male3.age.cs",
+   "size": 3232,
+   "sha256": "039d879d8f6c98f0f47830ddae360a53c779d9d4da3375f763ecf2b6ee2d2849"
+  },
+  {
+   "path": "l15.p10_plenenny_plotnic.d10.age.cs",
+   "size": 11057,
+   "sha256": "a71d62a191a143bde87160ec55deb4fc984ffcf986f304d818013360048407d0"
+  },
+  {
+   "path": "l19/l0.a11_cock1.age.cs",
+   "size": 13028,
+   "sha256": "2607a1052040ad7071395ce7c090bacc8c8c2d286fcec4300357c0d64c4e4762"
+  },
+  {
+   "path": "l19/l19.p138_svetlana.d138.age.cs",
+   "size": 11794,
+   "sha256": "88893e5ec163bc1f57e4902fbc5615d8a5b0ee59bb9600fa7ce8d366f68a2377"
+  },
+  {
+   "path": "l19/l19.p373_jena_raba.d373.age.cs",
+   "size": 7991,
+   "sha256": "84cfd21a9fe5c269a7160f874cbda7f17adea5a7de6704343a8174ef5e1e91a0"
+  },
+  {
+   "path": "l19/l19.p374_boromiritsa_rich_peasant.d374.age.cs",
+   "size": 11906,
+   "sha256": "ae978a2f4bf5b54a32f0b2c52d0e2abd56c89f8f12474d1409465ad0e386fe08"
+  },
+  {
+   "path": "l19/l19.p375_rab.d375.age.cs",
+   "size": 7497,
+   "sha256": "ba3463084bb1643ee61c60f187bf2004cea7044f626c57b991979bd36a5d8e1a"
+  },
+  {
+   "path": "l19/l19_female1.age.cs",
+   "size": 4520,
+   "sha256": "4d6bc587f6ce6f476a028fbde7b6cbb44336fb63189201afe0af5637450158db"
+  },
+  {
+   "path": "l19/l19_male1.age.cs",
+   "size": 7160,
+   "sha256": "fb080ec8668b37a2bc39715700de4ee35f3c3e41536f25b3939a0b11335bf02a"
+  },
+  {
+   "path": "l19/l19_male2.age.cs",
+   "size": 4350,
+   "sha256": "119ecdd1b320418e487e27e8a473fd27a03820bb4ec7d0ba99cfeef8cfad696f"
+  },
+  {
+   "path": "l19/l89_1_diimer.age.cs",
+   "size": 24936,
+   "sha256": "117529b8dda9b78e57265c0565ed919aa1b87c4d416677b81277ef492fd9f806"
+  },
+  {
+   "path": "l19/l92.p381_hungry_womans_sponsor.d381.age.cs",
+   "size": 4576,
+   "sha256": "71591be204047b7ab6b84413a18c2aeb50146913ed9c77d30b3aa5f9561a54f5"
+  },
+  {
+   "path": "l1_1/l0_inter_traider2.age.cs",
+   "size": 4494,
+   "sha256": "a4ab425bbb4d0047c6545bfaff400054d8fd2ed10131385af2544444f3b7172f"
+  },
+  {
+   "path": "l1_1/l1.p618_svet_1zav.d618.age.cs",
+   "size": 8399,
+   "sha256": "fb07b00fe4d6612213a4385815ca624901654764887d6db9b446cad05da9f598"
+  },
+  {
+   "path": "l1_1/l1.p619_svet_3circusworker1.d619.age.cs",
+   "size": 5189,
+   "sha256": "ef549832fdcc137577523dc23fba70f7f513997cd8b0b88d61093890a74d56bf"
+  },
+  {
+   "path": "l1_1/l1.p620_svet_3circusworker2.d620.age.cs",
+   "size": 2090,
+   "sha256": "1833c48c8184ccc185cc04fbe917f48ce8f393a482ac5f6ba06001768e61a08f"
+  },
+  {
+   "path": "l1_1/l1.p621_svet_3circusworkerv.d621.age.cs",
+   "size": 6295,
+   "sha256": "e2c2667381409ad8f93200add116fefe50005194dec133096070ebe9c5ad9867"
+  },
+  {
+   "path": "l1_1/l1.p622_svet_6getletterknower.d622.age.cs",
+   "size": 3694,
+   "sha256": "8f6bc1fd01c8bf2819c8d13b8e7e5d8b786661d28aa098a5f4744032bb687ea0"
+  },
+  {
+   "path": "l1_1/l1.p623_svet_6incasser2.d623.age.cs",
+   "size": 1094,
+   "sha256": "01396615e6dd04a218d0cca0f1b19e6f55cef5ecedb64caa2205e953053800a4"
+  },
+  {
+   "path": "l1_1/l1.p624_svet_6postman1.d624.age.cs",
+   "size": 1094,
+   "sha256": "77275e8d6ab7ab427df682c7397da73755d3ab516a3e5b03308ced5c787f07d3"
+  },
+  {
+   "path": "l1_1/l1.p625_svet_6postman2.d625.age.cs",
+   "size": 2634,
+   "sha256": "8196284895cade85e8a84b8eb80157974ab8f1f203f511b88967801674907a23"
+  },
+  {
+   "path": "l1_1/l1.p626_svet_7monkgirl3.d626.age.cs",
+   "size": 1665,
+   "sha256": "5949de922e9f711d8b41baba015de072d8273aa47f9521286c3fb9bd5cc96d15"
+  },
+  {
+   "path": "l1_1/l15.p10_plenenny_plotnic.d10.age.cs",
+   "size": 11057,
+   "sha256": "0846da70c2a5fc1ac3bb6e03d0ec1820ac13458a8a2276fa0f27b06618038b85"
+  },
+  {
+   "path": "l1_1/l15.p11_svetlograd_bandit1.d11.age.cs",
+   "size": 7568,
+   "sha256": "aeefc727189be3d195c8693935b65e3ec3985fdc098e32398aca2d53ca99b036"
+  },
+  {
+   "path": "l1_1/l15.p12_svetlograd_bandit2.d12.age.cs",
+   "size": 1094,
+   "sha256": "fda69de30e3d3fb712768c023de3d029025c239c20a034f570f4f82f82c14155"
+  },
+  {
+   "path": "l1_1/l1_1.p385_snake_summoner.d385.age.cs",
+   "size": 16965,
+   "sha256": "6d369c8a2f2e8790115d872a331c42e472db2893b15d3b62d98c920c36b6e685"
+  },
+  {
+   "path": "l1_1/l1_1.p387_poison_plotnik.d387.age.cs",
+   "size": 7462,
+   "sha256": "39e23094eb6facf472eb54ac5b443d130fdef80a221c593b7fc9a68b73f34809"
+  },
+  {
+   "path": "l1_1/l1_1.p389_crying_guardian.d389.age.cs",
+   "size": 8904,
+   "sha256": "fefa3728678e7407a7d89b94abdddfbf178b4282b0335d3c04c61e67dfbbbebc"
+  },
+  {
+   "path": "l1_1/l1_1.p398_post_leader.d398.age.cs",
+   "size": 11478,
+   "sha256": "54d062c85a7dc91ad95c556082410f4e850ae8f8637d83e6e71a8d61fba8b56f"
+  },
+  {
+   "path": "l1_1/l1_1.p401_inkassator.d401.age.cs",
+   "size": 478,
+   "sha256": "4ed0d05fb0b413148b9e09d5b3f9eb5523ea329747c8f8bcd0cd0184f6c93003"
+  },
+  {
+   "path": "l1_1/l1_2.p382_weaponary_leader.d382.age.cs",
+   "size": 7703,
+   "sha256": "21521f69cedec1a7611e5acc0d92a58c1212852bb886d57ab6a65c4b815b7353"
+  },
+  {
+   "path": "l1_1/l1_2.p386_snake_thief.d386.age.cs",
+   "size": 16306,
+   "sha256": "150c92581867fdc77f5de293bd4f3b16398b4810c11730325f49b173bcc043fd"
+  },
+  {
+   "path": "l1_1/l1_2.p388_kojemyaka.d388.age.cs",
+   "size": 12189,
+   "sha256": "e168c363f59167f132dd5bef479a4b97bcaa919de77c4d6dec8f393ae3fab019"
+  },
+  {
+   "path": "l1_1/l1_2.p390_city_guard_leader.d390.age.cs",
+   "size": 7208,
+   "sha256": "2918403c39dabd9f65eec67c1d3a15137ee9fd1a0262d9c162fd2cf10c1c44f5"
+  },
+  {
+   "path": "l1_1/l1_2.p392_ranger_leader.d392.age.cs",
+   "size": 9693,
+   "sha256": "71868cdcd52cd883daeb86582c458cff8981966f064d03f916045fd16a1e21ea"
+  },
+  {
+   "path": "l1_1/l1_2.p396_tipograf_leader.d396.age.cs",
+   "size": 15050,
+   "sha256": "c5b21a37cb448501eb2a758ba7ac364c1ec68f4c292cbcae5b6843606ce0a352"
+  },
+  {
+   "path": "l1_1/l1_2.p397_healer_experimentator.d397.age.cs",
+   "size": 33606,
+   "sha256": "6c0766cff201c1848b7401470084c283c99ab2edde29eca954e06b8a44ec37af"
+  },
+  {
+   "path": "l1_1/l1_2.p399_mail_adressat.d399.age.cs",
+   "size": 4084,
+   "sha256": "1889db27ef5dc85f41e74a69b26ce9d48d72733892e15266e2f030a71fccdd11"
+  },
+  {
+   "path": "l1_1/l1_2.p3_myasen.d3.age.cs",
+   "size": 21878,
+   "sha256": "f0140104dcbbe95d5b3dc23790fd9c82f07ebfdd206c2094c11a14ed39edc2b7"
+  },
+  {
+   "path": "l1_1/l1_2.p402_sister_of_mercy_leader.d402.age.cs",
+   "size": 9334,
+   "sha256": "63d17c04b7b7fa752c23690ad78028afad3eb3209bf8c0a59a02fffba9c1bf28"
+  },
+  {
+   "path": "l1_1/l1_2.p403_sister_of_mercy1.d403.age.cs",
+   "size": 4246,
+   "sha256": "460fecf0665e276dbcce197cab51781617eff513af50a435d12a6eb3405ead2b"
+  },
+  {
+   "path": "l1_1/l1_2.p404_sister_of_mercy2.d404.age.cs",
+   "size": 1665,
+   "sha256": "1331bb26430c4d24565d2d210d0afa32a3190e218c78d5e76c0ea3c3c94fd8de"
+  },
+  {
+   "path": "l1_1/l1_2.p5_kolbasen.d5.age.cs",
+   "size": 8481,
+   "sha256": "855c663c2deedd3a6db4c7a5a2da0eb9f9c7590307bd064e5b20cf6aa60eb41c"
+  },
+  {
+   "path": "l1_1/l1_2.p9_plotniks_son.d9.age.cs",
+   "size": 19192,
+   "sha256": "08d9da0392317390effe04797568c87e3556960b6b737999432f608aef818dbf"
+  },
+  {
+   "path": "l1_1/l1_3.p1_kotar.d1.age.cs",
+   "size": 19123,
+   "sha256": "41537755168509997edd337e55e6b5dbb8c55559f1cf88e883e6c4d5711ce2d0"
+  },
+  {
+   "path": "l1_1/l61.p395_logovo_bandit_leader.d395.age.cs",
+   "size": 887,
+   "sha256": "f49d86eda5f7b21aa18eb7eeb6c04ce4fcdedc40b63be22c0747d8912ca0f555"
+  },
+  {
+   "path": "l1_1/l89_2.p400_adresat.d400.age.cs",
+   "size": 7275,
+   "sha256": "5542fb2882333bee5fca3a627b5658cd447ac8b870be5c39d74a691451a415f9"
+  },
+  {
+   "path": "l1_1/l89_3.p15_zazabornaya_bandit1.d15.age.cs",
+   "size": 29594,
+   "sha256": "848c7596e1d2c460e58f4f6aebe015a92a6d9dfd7f72df1fb4d82b86a3cc24d4"
+  },
+  {
+   "path": "l1_1/zhrez_1.age.cs",
+   "size": 2057,
+   "sha256": "41ce723925816951ca4c4f9c4b263f956b504261710022b651b97e317f21dbb3"
+  },
+  {
+   "path": "l1_1_nap/l1_svet_femalepeasant1.age.cs",
+   "size": 7118,
+   "sha256": "566b90618429e68fa21640bad10dc34f5c0bd243b6866f64a7e3740425c240ed"
+  },
+  {
+   "path": "l1_1_nap/l1_svet_femalepeasant2.age.cs",
+   "size": 3024,
+   "sha256": "d9523c7a52c97b8bd3da074654d05373d3c5d7ad89e8167d5a7e886cadfc20cd"
+  },
+  {
+   "path": "l1_1_nap/l1_svet_malepeasant1.age.cs",
+   "size": 6929,
+   "sha256": "3ebad6b139be68b3139996adf6c0682b7a0cbeba4b75dffb669d96934404ecab"
+  },
+  {
+   "path": "l1_1_nap/l1_svet_malepeasant2.age.cs",
+   "size": 5353,
+   "sha256": "8d20e1ad055a53ae3e920445d27650afb3737b580ef1c161a685adb8b8189d58"
+  },
+  {
+   "path": "l1_1_nap/l1_svet_malepeasant3.age.cs",
+   "size": 4772,
+   "sha256": "7c270dae526ea4b6f9e6c5f759a29904415db59959669edefec301841cdac034"
+  },
+  {
+   "path": "l1_2.p397_healer_experimentator.d397.age.cs",
+   "size": 30646,
+   "sha256": "6e8b513f1d841163db6793b4443df74b85072849d1e3471e87d67a84030c8e57"
+  },
+  {
+   "path": "l1_2.p3_myasen.d3.age.cs",
+   "size": 21186,
+   "sha256": "a18b6403455f058cafbf93a38580faa16f62d0919685dbc9de78eaf1274f8115"
+  },
+  {
+   "path": "l1_2.p404_sister_of_mercy2.d404.age.cs",
+   "size": 1665,
+   "sha256": "b5415e725911c9a47ca8adbc8c933f6ed33960bdf841c83fdf0d0ed57db6ef4a"
+  },
+  {
+   "path": "l1_3.p2_kotar_ghost.d2.age.cs",
+   "size": 19742,
+   "sha256": "73ddc55cdcdc7b3762b388b1ed8fee458df70eea381860255d747a733d88bec6"
+  },
+  {
+   "path": "l2.p588_kor_aferist.d588.age.cs",
+   "size": 17922,
+   "sha256": "e6d738594d8f77c76471adab1fa2c224f1fe4044a589aec67cd50f8ea1e21782"
+  },
+  {
+   "path": "l29_1.p478_escort_leader.d478.age.cs",
+   "size": 5510,
+   "sha256": "baaaee5d7328e4ffd30cf634f51cb18d38100bfd775a60658d9e73a13cfe2bbd"
+  },
+  {
+   "path": "l2_1/l0.p358_good_ghost.d358.age.cs",
+   "size": 6040,
+   "sha256": "f3c45403f2a2f99f114dee917fdcf35cd82a47812b0b800a62c88c3adeba58cb"
+  },
+  {
+   "path": "l2_1/l2.p588_kor_aferist.d588.age.cs",
+   "size": 17576,
+   "sha256": "a7ed3a4d0fe8ac3b0669d6f9d4380059725bff26d593618cf4f7adf0fe6fa2eb"
+  },
+  {
+   "path": "l2_1/l2.p589_kor_aferistfriend.d589.age.cs",
+   "size": 8227,
+   "sha256": "ebabd0fe4729cc760c9cccc937530951f02a57ed3fc5c8244bad7b397160ec13"
+  },
+  {
+   "path": "l2_1/l2.p594_kor_mage2.d594.age.cs",
+   "size": 12091,
+   "sha256": "b33be90363dadad2ef1a38a876c4528f040d25bf565d83ac03be054dc8e7b872"
+  },
+  {
+   "path": "l2_1/l2.p595_kor_posetitel1.d595.age.cs",
+   "size": 2844,
+   "sha256": "fbb9dfbc5129e022b44ce6f82a23f85f069f0cbf0f771bcfa903dcb7d83e2a9a"
+  },
+  {
+   "path": "l2_1/l2.p596_kor_posetitel2.d596.age.cs",
+   "size": 3658,
+   "sha256": "0b012508f90c48f1a9116fb1d7e7d65bbfcf67ee077830ba66e7a734dd006c6a"
+  },
+  {
+   "path": "l2_1/l2_1.p352_vinovny_trader.d352.age.cs",
+   "size": 9391,
+   "sha256": "475149bd2cc2faa5c96cb8fae54a4f2897c1fe38d87aad996d212a6de9394b03"
+  },
+  {
+   "path": "l2_1/l2_1.p353_krutaya_mafia_trader.d353.age.cs",
+   "size": 7971,
+   "sha256": "eced5f002d02e94b2aa889899d6894ba7e8b8e5f709d73a6d8759a9f67c10bbc"
+  },
+  {
+   "path": "l2_1/l2_1.p354_vinovny_traders_guard1.d354.age.cs",
+   "size": 478,
+   "sha256": "dca3dd00cf174572afd8e7c2784e491cc2bc3cdccd3b2ac04a7f55dc7061bdbf"
+  },
+  {
+   "path": "l2_1/l2_1.p355_vinovny_traders_guard2.d355.age.cs",
+   "size": 478,
+   "sha256": "20d0875d9eea2838ddf33903080ba6f28149344d49c703dd3a3428dc70c8a70f"
+  },
+  {
+   "path": "l2_1/l2_1.p356_scroll_man.d356.age.cs",
+   "size": 11129,
+   "sha256": "7e1c36d049021777ac120ee2e5711f0ed005a883b6fba44bafce758c59c3a033"
+  },
+  {
+   "path": "l2_1/l2_1.p359_scroll_wizard.d359.age.cs",
+   "size": 23419,
+   "sha256": "062e3ca3bbe6bba8148238fe186002251c185ca7568fbaddbf1f90b391ecc019"
+  },
+  {
+   "path": "l2_1/l2_1.p361_otmorozok_leader.d361.age.cs",
+   "size": 28197,
+   "sha256": "2f9beb9505920d450278b5f0cf9a7819786a48d63047ccc9a56da218cca05be3"
+  },
+  {
+   "path": "l2_1/l2_1.p362_zaletny_leader.d362.age.cs",
+   "size": 16509,
+   "sha256": "1b3157142f5a0cf29f131853aaf83019f01a9c9b29847f9b1fe13a31cb98ace0"
+  },
+  {
+   "path": "l2_1/l2_1.p363_otmorozok_bandit1.d363.age.cs",
+   "size": 1053,
+   "sha256": "7dea682af7874f5e5d2218c33d7f1cce385a527dd704b7acbe0d0bc34303e304"
+  },
+  {
+   "path": "l2_1/l2_1.p50_burtun.d50.age.cs",
+   "size": 7700,
+   "sha256": "2bbbf8c45af9f979a9ee0527dfd7e7da878cf4fdbabbeb3bee3036ec1c6119b3"
+  },
+  {
+   "path": "l2_1/l2_1.p55_korchma_trader1.d55.age.cs",
+   "size": 1938,
+   "sha256": "375bd26c7fbaaa452c021417786bc2597dfcb79950d551514ec252d3458128b3"
+  },
+  {
+   "path": "l2_1/l2_1.p56_korchma_trader2.d56.age.cs",
+   "size": 7902,
+   "sha256": "b289bbf7c23c18ef4eea88d8cb76898e5888689165aee3f9c02da52ec589c3bb"
+  },
+  {
+   "path": "l2_1/l2_1.p57_korchma_trader3.d57.age.cs",
+   "size": 1737,
+   "sha256": "ba07e82177089796cda976e71eecdcf3202ce493dfd575135828c20c734f4c9f"
+  },
+  {
+   "path": "l2_1/l2_1.p65_kukuy.d65.age.cs",
+   "size": 26940,
+   "sha256": "7a920c1f044aa8e7a14a7c9cc44fb8dbf95d5f9adfbb6a41e40f0ee72a302e45"
+  },
+  {
+   "path": "l2_1/l2_2.p351_krutaya_mafia_leader.d351.age.cs",
+   "size": 33494,
+   "sha256": "b5c3443c0be067adc3c6853b5365eb095809c50973540d72f6abadfdf9b31fb7"
+  },
+  {
+   "path": "l2_1/l2_2.p367_gans.d367.age.cs",
+   "size": 9056,
+   "sha256": "ff9a66d0485e3703f8eb081c180c8549fe1ef8b7864c022e0d77ca002bcd43c7"
+  },
+  {
+   "path": "l2_1/l2_2.p51_korchma_bandit_leader.d51.age.cs",
+   "size": 51141,
+   "sha256": "b879b20ca7e9a9f91b7ca7d1b1747970e9e301815eafe1c5647f3197f12e9421"
+  },
+  {
+   "path": "l2_1/l2_2.p54_korchma_bandit_zam.d54.age.cs",
+   "size": 11477,
+   "sha256": "84618464e6cbaf9b199289409d5f46219c6b8bc795e418e25465b61b0da334cf"
+  },
+  {
+   "path": "l2_1/l2_2.p72_alfey.d72.age.cs",
+   "size": 26920,
+   "sha256": "628627645e0da34f68ff78e369ae57fc74e64c432b93ae503cc1dbfb8a55db25"
+  },
+  {
+   "path": "l2_1/l2_2.p73_bormotan.d73.age.cs",
+   "size": 12546,
+   "sha256": "4e0fd8e10d9298bea68cd511dc91c33da37d36846f7dedb40ce85770dde8afbe"
+  },
+  {
+   "path": "l2_1/l2_2.p74_piven.d74.age.cs",
+   "size": 16701,
+   "sha256": "a7adf5bf1932b1373420f7fb23a6f318e77bb10e650340e8ac7d93da687129c8"
+  },
+  {
+   "path": "l2_1/l2_2.p78_tankar.d78.age.cs",
+   "size": 8486,
+   "sha256": "7fe7726fb7f06bbc9df6edd0ff8810894760b64de0f56f4cc8b6cb990fff86e4"
+  },
+  {
+   "path": "l2_1/l56.p360_monstr_wizard.d360.age.cs",
+   "size": 1766,
+   "sha256": "e958ea3b39383cf6f1c2764a75266293d63f702fd2e56174e99309b0722eee71"
+  },
+  {
+   "path": "l2_1/piven_slave.age.cs",
+   "size": 7453,
+   "sha256": "913f73a220751d0572af38d4b81da1567ea4eb1aa6940f92e2c0e03a97ee2181"
+  },
+  {
+   "path": "l2_nap/l2_korchma_female1.age.cs",
+   "size": 3688,
+   "sha256": "4095a0f8662487c918a49e24ef3441cae54b67cff1841b0ec4722053e8278f04"
+  },
+  {
+   "path": "l2_nap/l2_korchma_male1.age.cs",
+   "size": 3775,
+   "sha256": "0772d3ee6d2de1b506af084adb3680969cc065eefb3ba4532d5bf2cec240bbf1"
+  },
+  {
+   "path": "l2_nap/l2_korchma_male2.age.cs",
+   "size": 7305,
+   "sha256": "dbcc615720dd1cb316b2edb9fc17b713daf33c0b699f7405bd5c21bc06547421"
+  },
+  {
+   "path": "l2_nap/l2_korchma_male3.age.cs",
+   "size": 5623,
+   "sha256": "c544d4d3767452769336b7298dfa5a9030527c63c983974107d2492cb8e68ca2"
+  },
+  {
+   "path": "l37_1.p572_grodval.d572.age.cs",
+   "size": 3779,
+   "sha256": "2f0d40567a5daecf53743bad5315b5c6f4c99dda924a72d6c06bec57467e941c"
+  },
+  {
+   "path": "l3_1/l0.p700_sailor4.age.cs",
+   "size": 6601,
+   "sha256": "82d799b1e64c729b68210d51fc367c1a6f90ae585d3c8b99a48a223ae0d06585"
+  },
+  {
+   "path": "l3_1/l3.p613_ra_guardhouseguard3.d613.age.cs",
+   "size": 1094,
+   "sha256": "da88a351074c499fadb009fff80c56dfd54295cf51d82af548bc165db9a6a7da"
+  },
+  {
+   "path": "l3_1/l3.p614_ra_nextguard2.d614.age.cs",
+   "size": 478,
+   "sha256": "a84c454f2fa1a759c9d106984232ab3f7d4d78cf9a23bf83b75d95a99b534940"
+  },
+  {
+   "path": "l3_1/l3.p615_ra_podsguard2.d615.age.cs",
+   "size": 1094,
+   "sha256": "27a72e22b4f0a12068629b601b8568bca67161ecc8c5537432bddbf64701ef00"
+  },
+  {
+   "path": "l3_1/l3.p616_ra_podsguard3.d616.age.cs",
+   "size": 1094,
+   "sha256": "3732e8002a0a7d023d77cedc22577597364985e5e909de2b0235c19f37012177"
+  },
+  {
+   "path": "l3_1/l3.p617_silkmanufacturer.d617.age.cs",
+   "size": 3933,
+   "sha256": "29e53c6f7a6088c9077b69d2637666c01e7ba3ed4b021f4f769d4578bb66631b"
+  },
+  {
+   "path": "l3_1/l3_1.p320_bugs_traders_friend.d320.age.cs",
+   "size": 20377,
+   "sha256": "995afccd6f800d8d16c9e7975507a232463ca4de9b0bfa36b80f58679998e6d2"
+  },
+  {
+   "path": "l3_1/l3_1.p321_bugs_traders_friend.d321.age.cs",
+   "size": 5873,
+   "sha256": "b4391052c11d95ec777ea87c9941482f3fae2652dbe0acc3588eaf822f24b166"
+  },
+  {
+   "path": "l3_1/l3_1.p326_crying_woman.d326.age.cs",
+   "size": 14525,
+   "sha256": "9cd02c2a704f7c95c11d745542f971a35148f79bc719bc83077137c503eb2769"
+  },
+  {
+   "path": "l3_1/l3_1.p333_shantagist1.d333.age.cs",
+   "size": 16557,
+   "sha256": "350f058c7d734e5204ff32539184d53084c3b01bb3803b7b587daa20bd1354b7"
+  },
+  {
+   "path": "l3_1/l3_1.p336_shantagists_smena.d336.age.cs",
+   "size": 3330,
+   "sha256": "9a22e8bdd80e9879b79d9038c59d4d601e23835b7c9db64287671d37aee00aa0"
+  },
+  {
+   "path": "l3_1/l3_1.p341_antimarvian1.d341.age.cs",
+   "size": 18916,
+   "sha256": "cf6ffb7468e9e74ef1ed2adfa7ae129dff1ec74eb4bac8862031cc610051aca9"
+  },
+  {
+   "path": "l3_1/l3_1.p342_antimarvian2.d342.age.cs",
+   "size": 1094,
+   "sha256": "dfc2f94c916d04e3df4fbc631aef0de6139a8f62fe998bc5642f2cc79a768225"
+  },
+  {
+   "path": "l3_1/l3_1.p343_antimarvian3.d343.age.cs",
+   "size": 1710,
+   "sha256": "db2023c932f6069811184ead1459a9ac574f00b3ca97b5a66e2b843a1d42affb"
+  },
+  {
+   "path": "l3_1/l3_2.p331_klad_home_keeper.d331.age.cs",
+   "size": 4944,
+   "sha256": "bde0f0de0fa0d08f15e4bd782996d58f126457088f6a6e16859e724663457fcc"
+  },
+  {
+   "path": "l3_1/l3_2.p337_rest_guard1.d337.age.cs",
+   "size": 4018,
+   "sha256": "ec86d8c9f7bfe211cb82a3dfbbc58f274fc7854857c448b36bcc8df1826481dc"
+  },
+  {
+   "path": "l3_1/l3_2.p338_rest_guard2.d338.age.cs",
+   "size": 786,
+   "sha256": "817ffe9e4ff5f05c5eb718053f43ea0c8d691d20d83e54c01dc130991ffbe4fa"
+  },
+  {
+   "path": "l3_1/l3_2.p344_marvian_podstrekatel.d344.age.cs",
+   "size": 9614,
+   "sha256": "eae7ae7621b2ebb15f3e8abf301c4b121004e8981e76fc47bca8c980e69dbc13"
+  },
+  {
+   "path": "l3_1/l3_3.p318_bugs_trader.d318.age.cs",
+   "size": 25945,
+   "sha256": "6e2e3bd14e63aeebca876116a319d7521d14d519dae9119de16b2f43bb2a75a7"
+  },
+  {
+   "path": "l3_1/l3_3.p319_tamojna_leader.d319.age.cs",
+   "size": 20886,
+   "sha256": "14ccc1c7a996cc6bc0ef90f688345d1e4ebc4a34e20b8741613d1ecab0ce68aa"
+  },
+  {
+   "path": "l3_1/l3_3.p327_marvian1.d327.age.cs",
+   "size": 3827,
+   "sha256": "4d0209c62dcc2a39778ebe798859f7ee381e436b1adc3f9e3c6ad7addf44b5b9"
+  },
+  {
+   "path": "l3_1/l3_3.p328_marvian2.d328.age.cs",
+   "size": 1094,
+   "sha256": "b92dafb224a31c4e72ba8d42b4c20aad5359ed1d37cde028f58616da38cbdff1"
+  },
+  {
+   "path": "l3_1/l3_3.p329_rich_peasant.d329.age.cs",
+   "size": 2600,
+   "sha256": "36e4493f4d35d90a91b86a07b925089c51b9c1404c36dfa9fa032fdd253aaf3f"
+  },
+  {
+   "path": "l3_1/l3_3.p330_monk.d330.age.cs",
+   "size": 16907,
+   "sha256": "98230816f5e385b6b665f61106c188606718d43ec26dfedad1521a53d6ffa7e8"
+  },
+  {
+   "path": "l3_1/l3_3.p335_marvian_capitan.d335.age.cs",
+   "size": 24536,
+   "sha256": "32a90792a0d24607813c91828ae000a739e660595a536c2ff8d2b73aa2d2c6a9"
+  },
+  {
+   "path": "l3_1/marv_capitan.age.cs",
+   "size": 9406,
+   "sha256": "b752da15546a7815c882233687d9c231b2a31deae840e05399cc317d1fbae6c5"
+  },
+  {
+   "path": "l3_1_nap/l3_female1.age.cs",
+   "size": 5237,
+   "sha256": "ffc10b3ce4ce300a46bba1ad2e6023c8e77bf07e19b8f10f72f3bf92de5fc311"
+  },
+  {
+   "path": "l3_1_nap/l3_male1.age.cs",
+   "size": 5613,
+   "sha256": "22bbb1a23af7476f268c88b61a06faefdf9326f03e0f9b8a47c4e03e12465fd6"
+  },
+  {
+   "path": "l3_1_nap/l3_male2.age.cs",
+   "size": 8877,
+   "sha256": "e40175ba8a4ec5d6d44383c7b544529d9412a02d20df9035dd0282fc0a65234a"
+  },
+  {
+   "path": "l3_1_nap/l3_marvmale4.age.cs",
+   "size": 4857,
+   "sha256": "b204aaddb6f07f60cbaa85f09b71e78ea1695d065ebcb850224f195350eb64c5"
+  },
+  {
+   "path": "l3_1_nap/l3_zlatomale3.age.cs",
+   "size": 5115,
+   "sha256": "4832160720b9a48f2b96f6e54a9867909394741deb081c63608e8832e276254e"
+  },
+  {
+   "path": "l3_3.p318_bugs_trader.d318.age.cs",
+   "size": 25945,
+   "sha256": "6e2e3bd14e63aeebca876116a319d7521d14d519dae9119de16b2f43bb2a75a7"
+  },
+  {
+   "path": "l3_3.p327_marvian1.d327.age.cs",
+   "size": 3827,
+   "sha256": "4d0209c62dcc2a39778ebe798859f7ee381e436b1adc3f9e3c6ad7addf44b5b9"
+  },
+  {
+   "path": "l3_3.p328_marvian2.d328.age.cs",
+   "size": 1094,
+   "sha256": "b92dafb224a31c4e72ba8d42b4c20aad5359ed1d37cde028f58616da38cbdff1"
+  },
+  {
+   "path": "l3_3.p329_rich_peasant.d329.age.cs",
+   "size": 2908,
+   "sha256": "6e4b1e90b5f0ac51220cb6f544e635401de2307b119df9b6a2e1b7ca7f61cc02"
+  },
+  {
+   "path": "l3_3.p335_marvian_capitan.d335.age.cs",
+   "size": 25090,
+   "sha256": "b824f49fd988db1a3a760523c0371a10fa9010ab1ff7e8c82b5be547dcfedeb4"
+  },
+  {
+   "path": "l4_1/inter_oficer3.age.cs",
+   "size": 4646,
+   "sha256": "b49ca20b0af43168b583123619379cf37b7b8e714e31b12100c441c80e865ada"
+  },
+  {
+   "path": "l4_1/l4.p586_5guardkarzer.d586.age.cs",
+   "size": 1710,
+   "sha256": "c1466adae4062549097346f3ca20bb9a148a13ce6051e1486194b0467636796e"
+  },
+  {
+   "path": "l4_1/l4.p587_doctor2.d587.age.cs",
+   "size": 1821,
+   "sha256": "0e499b32cdd737df0fdcb9ad5a0d8d1014543f99ad8fc507f49c61dc3a5e015e"
+  },
+  {
+   "path": "l4_1/l4_1.p297_hunters_wife.d297.age.cs",
+   "size": 11947,
+   "sha256": "02ffd1e5b14e974cad0345ffcf4c034c47a54e5fac3b2e3a95409439879740bc"
+  },
+  {
+   "path": "l4_1/l4_1.p298_artel_leader.d298.age.cs",
+   "size": 12330,
+   "sha256": "1a3e2e38d5a4f3652b085c2135b8cf6bcc80537cf41c6899c9e0d0c00770d221"
+  },
+  {
+   "path": "l4_1/l4_1.p299_crazy_hunter.d299.age.cs",
+   "size": 4463,
+   "sha256": "62230d84185f018f6acb173d9c0f166a440bdba32f2161db618a9a9df02f319f"
+  },
+  {
+   "path": "l4_1/l4_1.p300_marvian_trader.d300.age.cs",
+   "size": 19633,
+   "sha256": "1ec7eb70550b535e985bd46048cfc593d8e11f0dd8f45c9cd80b54e8b6bd0d52"
+  },
+  {
+   "path": "l4_1/l4_1.p303_healer.d303.age.cs",
+   "size": 8879,
+   "sha256": "c49cda35556f3b63b00accfbd70652281e6577255b8324b15b65bec111041c6c"
+  },
+  {
+   "path": "l4_1/l4_1.p304_allergy_healer.d304.age.cs",
+   "size": 23837,
+   "sha256": "6d9c1b2cad2d8814dbbf4c49177735b8a12d8f1ac45825723f746c948e1a36b9"
+  },
+  {
+   "path": "l4_1/l4_1.p308_provider.d308.age.cs",
+   "size": 10486,
+   "sha256": "560190344c0cc5fe5048f10cccd463b24331ff0db49c310a3565ff4b5334c853"
+  },
+  {
+   "path": "l4_1/l4_1.p311_vine_guardian_helper.d311.age.cs",
+   "size": 14204,
+   "sha256": "6b3777dbd23baf7251d3468560490f2c80562baef3da294993d708ef5b7e963c"
+  },
+  {
+   "path": "l4_1/l4_1.p313_karcer_leader.d313.age.cs",
+   "size": 31076,
+   "sha256": "e2b370f6eb4ca98c2c146600bbf25bb3712bbaf0d817db342b7ea402858298ee"
+  },
+  {
+   "path": "l4_1/l4_1.p314_forpost_leader_officer.d314.age.cs",
+   "size": 7129,
+   "sha256": "443568bc6a49208d92ae12740446c180be314ed763ad5aafe77a648819f062ce"
+  },
+  {
+   "path": "l4_1/l4_2.p301_paper_guardian.d301.age.cs",
+   "size": 9167,
+   "sha256": "c87bffbf8d5ffb41c0526ac1cc5b89c90cb6f9c294cdf21661c0577e5e81ca17"
+  },
+  {
+   "path": "l4_1/l4_2.p302_allergy_guardian.d302.age.cs",
+   "size": 11108,
+   "sha256": "008c53a0abd3030aaca99d22d7c43e61cecbe0c6b0014d8a00cfeb31189214ac"
+  },
+  {
+   "path": "l4_1/l4_2.p310_vine_guardian.d310.age.cs",
+   "size": 21701,
+   "sha256": "1452dd23e45bf1c60c1096d258b36f41b22957c4cac78f82b6e796f994c331e6"
+  },
+  {
+   "path": "l4_1/l4_2.p312_near_vine_guardian.d312.age.cs",
+   "size": 5001,
+   "sha256": "aeeb8227da24992d2789e76f4435e4e7ea82ad8f0bfe7b38193679b3ab1dd66c"
+  },
+  {
+   "path": "l4_1/l94.p306_healers_friend.d306.age.cs",
+   "size": 8917,
+   "sha256": "53dbac85dc942cd365f986f7b64a86ad87f701ad2ec6cd7e34ad65e6ee1152fb"
+  },
+  {
+   "path": "l4_1/sisterofmercy.age.cs",
+   "size": 2791,
+   "sha256": "c0f25c78a0461fe4df5ad6a5510f793e8a013b29f0b91433dcd27a753073c0f1"
+  },
+  {
+   "path": "l4_1_nap/l4_female1.age.cs",
+   "size": 3648,
+   "sha256": "79ed62763cd98e0235fafb71bcbd4e65c07bc169c8ac92fc2634e9554f978d84"
+  },
+  {
+   "path": "l4_1_nap/l4_male1.age.cs",
+   "size": 3626,
+   "sha256": "8c5ff57bb8d5b04076891a5fd0ceecf352661294e476bdd0816c4af772c37883"
+  },
+  {
+   "path": "l4_1_nap/l4_male2.age.cs",
+   "size": 6160,
+   "sha256": "2ee0644a615c17cf850e9f5c1923b5fcf379db927de4a5a9dd8c9dc593fd3ab0"
+  },
+  {
+   "path": "l4_2.p168_good_enchanter.d168.age.cs",
+   "size": 8900,
+   "sha256": "1f115ecbd49471f995e4ba40fd351332b5dfc0afe95bcd598d05b7105da85a0f"
+  },
+  {
+   "path": "l50.p166_varuh.d166.age.cs",
+   "size": 13088,
+   "sha256": "40e41dcae88d38b856850b7d5dc2d28d85abfec28d93307587f94fc750b4b709"
+  },
+  {
+   "path": "l5_1.p372_podstrekatel_leader.d372.age.cs",
+   "size": 10200,
+   "sha256": "1ce7210398d799a659f799d4199ba553612c55e5e49ddef53a06c61693d3b6d3"
+  },
+  {
+   "path": "l5_1/l5_1.p371_skotik.d371.age.cs",
+   "size": 20460,
+   "sha256": "7d56e116496ddd9980bb798b41f683ca2daf248a3464f33a28d673a6c2d46468"
+  },
+  {
+   "path": "l5_1/l5_2.p309_starosta_deviche_pole.d309.age.cs",
+   "size": 17896,
+   "sha256": "e881585a0e63f32af220d141fd04ea081f6987b4075cdc61e4a74f54e7ea2684"
+  },
+  {
+   "path": "l5_1/l5_2.p369_deviche_pole_voevoda.d369.age.cs",
+   "size": 32153,
+   "sha256": "ff9c0a6db3851626c1d691f6e4ab6e745cdcd52da048ac34ca0d03b53e027100"
+  },
+  {
+   "path": "l5_1/l5_2.p370_deviche_pole_koldun.d370.age.cs",
+   "size": 24261,
+   "sha256": "1bf6aa7c85abcba7cc9f7b23c0ee49bae4eb3bbdfb68a690911aef1b95704dc2"
+  },
+  {
+   "path": "l5_1_nap/l5_female1.age.cs",
+   "size": 5951,
+   "sha256": "8f7b3c6eaefd76f296c0e087221056cb6c7b5fefee522b5b277c926f822ca95f"
+  },
+  {
+   "path": "l5_1_nap/l5_male1.age.cs",
+   "size": 3934,
+   "sha256": "1bd558f47e96df5766b2441245f2d889d58c11c02accca818dd79023d1fa71b5"
+  },
+  {
+   "path": "l5_1_nap/l5_male2.age.cs",
+   "size": 5236,
+   "sha256": "5fc87b3ade5a4044ba395f668fcf44607d3a6e915c3384bd66272f2e79bfc295"
+  },
+  {
+   "path": "l6_1.p461_sfinks.d461.age.cs",
+   "size": 12448,
+   "sha256": "79b72cc69652035834cf852ce90996b242ac863b2fa3c58b17b1b699087e031a"
+  },
+  {
+   "path": "l6_1/inter_clerk2.age.cs",
+   "size": 5166,
+   "sha256": "265b4d49e97e409671b1f238dc569e18e6e69e72746d5fccf205096b86f50a37"
+  },
+  {
+   "path": "l6_1/l0.p473_izergil.d473.age.cs",
+   "size": 9312,
+   "sha256": "ff258894e2f6a3ca48db5b026f80a852c0ea6f50bd4d2a5ab1d72395e5c468c9"
+  },
+  {
+   "path": "l6_1/l29_1.p478_escort_leader.d478.age.cs",
+   "size": 5510,
+   "sha256": "cd105c92391829857a190b95917a5c65cfd423a4222fd772c1fe2bc7396f4ce6"
+  },
+  {
+   "path": "l6_1/l32.p462_creature_hunter.d462.age.cs",
+   "size": 19098,
+   "sha256": "8bfcb1f410120ca25a213ae80602d87d7b71e39e381ab40648bbe6859142adba"
+  },
+  {
+   "path": "l6_1/l6.p573_med_worker2.d573.age.cs",
+   "size": 5288,
+   "sha256": "8cf610d4b3f0a640e7d8b6129c3a35ee87425630af14a3d304c25d412ab13fdd"
+  },
+  {
+   "path": "l6_1/l6.p574_veget_traider2.d574.age.cs",
+   "size": 1813,
+   "sha256": "fcb896a98666ca98d39ffa4f0e69ec4b201ac93c8ed98c039087b8f165059444"
+  },
+  {
+   "path": "l6_1/l6.p577_fight_student2.d577.age.cs",
+   "size": 2907,
+   "sha256": "5724498ca52515bed95f8dd609b2d68dba0b51e80faf3beb95f8c2a2123985f4"
+  },
+  {
+   "path": "l6_1/l6_1.p460_mad_scientist.d460.age.cs",
+   "size": 20042,
+   "sha256": "facc96661ca73455d0cce72f0e6224a5c59a6894920315478aff3de70e7cc468"
+  },
+  {
+   "path": "l6_1/l6_1.p461_sfinks.d461.age.cs",
+   "size": 12448,
+   "sha256": "34f3f8a906a618fa7ba6b0ab00e22990300b7128ec4260c8daba337b6505bdc6"
+  },
+  {
+   "path": "l6_1/l6_1.p466_fist_fighter_leaders_relative.d466.age.cs",
+   "size": 3022,
+   "sha256": "75e92fa09668864c29bef89052ab921638013dc6079b947094c9cdefb0f1c57a"
+  },
+  {
+   "path": "l6_1/l6_1.p469_hospital_worker.d469.age.cs",
+   "size": 10311,
+   "sha256": "78121b491dce1119abe1cb5150957a7c6561a75d5c126bbe5a941eef4d89cc73"
+  },
+  {
+   "path": "l6_1/l6_1.p470_ill_rich_peasant.d470.age.cs",
+   "size": 4129,
+   "sha256": "2079e0285aaf1c54c9d658066dbb55181181cf00a8ffe5bf0d1121a596c9c08e"
+  },
+  {
+   "path": "l6_1/l6_1.p471_hospital_leader.d471.age.cs",
+   "size": 20196,
+   "sha256": "793c8c4186fbe7b7fc3b5eb1e5d33872258aad2346ea198c1e76eb005d2c4371"
+  },
+  {
+   "path": "l6_1/l6_2.p458_architechtor.d458.age.cs",
+   "size": 16147,
+   "sha256": "14cf77f7885dc5c023eb9b05a502292285a9dfdfdc53dbfa635259823b5be87d"
+  },
+  {
+   "path": "l6_1/l6_2.p463_fist_fighter.d463.age.cs",
+   "size": 1675,
+   "sha256": "5441745a157c4cc0f08736bfa581d99665ad5e6e38824277204ec7a8bbfe57f0"
+  },
+  {
+   "path": "l6_1/l6_2.p464_fist_fighter_leader.d464.age.cs",
+   "size": 25881,
+   "sha256": "11a7b347582a026cc36dfbaae1e3b0b94fcbbfafb06ed997849f9ff9ed295d93"
+  },
+  {
+   "path": "l6_1/l6_2.p465_new_fist_fighter_leader.d465.age.cs",
+   "size": 7680,
+   "sha256": "73c1461919648ba92e54f0abfa0275335a4451257ba1fafdea320f6f361cc810"
+  },
+  {
+   "path": "l6_1/l6_2.p472_marvian_potion_trader.d472.age.cs",
+   "size": 533,
+   "sha256": "7b453200e93e09c37227daff0db9314856682870dcd3d3d83cb13d80e9495630"
+  },
+  {
+   "path": "l6_1/l6_2.p474_trading_minister.d474.age.cs",
+   "size": 16050,
+   "sha256": "702d5ce2b56481539d70539068da9311e01b85e6e1d6cdb853cf7f5e606dda9a"
+  },
+  {
+   "path": "l6_1/l6_2.p479_maria_capital_major.d479.age.cs",
+   "size": 3413,
+   "sha256": "1bca2e2cd80c938146cc833cdc399311334092de49e47757957a41f51f77cb62"
+  },
+  {
+   "path": "l6_1/l7_2.p217_weak_hunter.d217.age.cs",
+   "size": 9834,
+   "sha256": "bff4e158b2f0286be4098b885b5859f11a1f38167845e7f5877488f174e0c8cb"
+  },
+  {
+   "path": "l6_napol/inter_clerk1.age.cs",
+   "size": 4163,
+   "sha256": "4eb57313646b94c617f2b50e4dde2e90dc685a42dc478aab00115d2e5d70b20f"
+  },
+  {
+   "path": "l6_napol/inter_clerk2.age.cs",
+   "size": 5166,
+   "sha256": "ba99f435da6700a59e0856091f227a9a3134606a0072786fcfe6b59bb1196b65"
+  },
+  {
+   "path": "l6_napol/inter_good_guard2.age.cs",
+   "size": 2904,
+   "sha256": "6daa0a99b5a1550527c7b07c1f2ab74c0c8885f8d31d3bc8bc471a50ec05925a"
+  },
+  {
+   "path": "l6_napol/inter_guard1.age.cs",
+   "size": 4930,
+   "sha256": "606ca4a68ea21885fbc9ba38904a6451b75ca55b1b44e1a7d3017c0cb369e243"
+  },
+  {
+   "path": "l6_napol/inter_oficer1.age.cs",
+   "size": 3670,
+   "sha256": "fee96de29586d5f8980669648aecf8cb40d8fde29e118dc1d8e817da639c5747"
+  },
+  {
+   "path": "l6_napol/inter_oficer3.age.cs",
+   "size": 4646,
+   "sha256": "b49ca20b0af43168b583123619379cf37b7b8e714e31b12100c441c80e865ada"
+  },
+  {
+   "path": "l6_napol/l6_female1.age.cs",
+   "size": 5237,
+   "sha256": "c506dfd4e568316410b2736de2570e1fe00c4dfb660b42c2a77f0a5bf53392ba"
+  },
+  {
+   "path": "l6_napol/l6_male1.age.cs",
+   "size": 6866,
+   "sha256": "91805cfa228ff77f0337042b4cd150e063c8d55ced439478c99e3110b56b5749"
+  },
+  {
+   "path": "l6_napol/l6_male2.age.cs",
+   "size": 12280,
+   "sha256": "8990b7f7d38fe447961696c0bfb493a1a78d02aa8da55645c1f1d605ed53c94a"
+  },
+  {
+   "path": "l6_napol/l6_ruler.age.cs",
+   "size": 3009,
+   "sha256": "3f0504495addfbb64915585b72042272dd5bc1db11cc6feeb7e96b81841c9e3c"
+  },
+  {
+   "path": "l7.p568_barman.d568.age.cs",
+   "size": 6472,
+   "sha256": "f4c637693d900b9bcdf8c13a8877008492b11ec8c8a518796f002499826ed10f"
+  },
+  {
+   "path": "l7_1.p230_turbern_caravan_guardian.d230.age.cs",
+   "size": 3279,
+   "sha256": "bc8b54a1a79c420da48a2311ec9d453f7aa7a2a38923e74e4a1a6c2185ab21dc"
+  },
+  {
+   "path": "l7_1/l17.p410_desert_bandit_leader.d410.age.cs",
+   "size": 14271,
+   "sha256": "9ea069ba1d750e01fb9c1acf9200a7a382fd434de3f2f6c37e2e86b36084f9b7"
+  },
+  {
+   "path": "l7_1/l7.p578_karav_1generalguard.d578.age.cs",
+   "size": 23375,
+   "sha256": "c1d01b22d9e87901542e07c6c52de08cf510c8eae08504a76e7b979b3f36ce2b"
+  },
+  {
+   "path": "l7_1/l7.p579_karav_1shipowner.d579.age.cs",
+   "size": 10940,
+   "sha256": "218e527537d45762a61c8c8c2a14dbb950e1c5b4c4c5303c8ad1122e47b55bb1"
+  },
+  {
+   "path": "l7_1/l7.p580_karav_2caravaner1.d580.age.cs",
+   "size": 3341,
+   "sha256": "3b0747d6b3871a6bc1b1b7c87c904cc0a0e86dd9a2e229f05f4ef97815519af7"
+  },
+  {
+   "path": "l7_1/l7.p581_karav_2caravaner2.d581.age.cs",
+   "size": 4628,
+   "sha256": "a85e8c299317eb374db4ef79746af9b9d55a2cdf2ec1f2849d67f01b3400913c"
+  },
+  {
+   "path": "l7_1/l7.p582_karav_2caravanerthief2.d582.age.cs",
+   "size": 2983,
+   "sha256": "a31b855ee01eb9794cc013cf082bb169bdf890c80cc0444bcab62b5d88b151fb"
+  },
+  {
+   "path": "l7_1/l7.p585_karav_4tavernacustomer1.d585.age.cs",
+   "size": 4520,
+   "sha256": "f76a98c72dbf84ba5e5d92da2c17d5a46bc84b48bb75eca80bb9885a3e1af982"
+  },
+  {
+   "path": "l7_1/l7_1.p416_fok_leader.d416.age.cs",
+   "size": 21809,
+   "sha256": "59c5ef04d6043c7f1db93a702051eb15296ccea81ca2d1b4c40fc4735b3b4ad6"
+  },
+  {
+   "path": "l7_1/l7_1.p417_karavan_mochennik1.d417.age.cs",
+   "size": 3991,
+   "sha256": "958c1ccd7940f131a2e706ab752aacf5e288cce7e9c920215261d8e7f18ed65e"
+  },
+  {
+   "path": "l7_1/l7_1.p419_radar_seller.d419.age.cs",
+   "size": 33944,
+   "sha256": "80005354c45e0a02f0b41f180df643e6e3edf8a373dd99cc5d0c474ede863e01"
+  },
+  {
+   "path": "l7_1/l7_1.p427_aferist.d427.age.cs",
+   "size": 3899,
+   "sha256": "91423548b1e6027e4a70e2427e548128b8ed12a77716e8fff125b45229e46d55"
+  },
+  {
+   "path": "l7_1/l7_1.p428_aferists_lover.d428.age.cs",
+   "size": 2366,
+   "sha256": "de7779d2f52b0a21e4d58e03b5fc240f9bd2733fa682bcbdbfff02f0634b4ab8"
+  },
+  {
+   "path": "l7_1/l7_2.p418_prolem_ustranitel.d418.age.cs",
+   "size": 27600,
+   "sha256": "e7763b4fec3a415a5297a84140827ef19452beaa33e481c36d0af8e8bb585064"
+  },
+  {
+   "path": "l7_1/l7_2.p424_vishibatel_leader.d424.age.cs",
+   "size": 12868,
+   "sha256": "d94a3960d4efd1da6b5d4fc4a2c224e4b9ffef9e0eb6aed9a10a4d13d042e497"
+  },
+  {
+   "path": "l7_1/l7_2.p425_dolgnitsa.d425.age.cs",
+   "size": 4073,
+   "sha256": "e0eab04dc1a79ca7ce751e87ad9e95ddfbfe3573d6f86764499d3a6d710e865f"
+  },
+  {
+   "path": "l7_1/l7_2_1.p405_drunk_sotnik.d405.age.cs",
+   "size": 18904,
+   "sha256": "c2cde8678b4413dfdda52daff5d6f16d7969ebc8373af06d7b94d2ad306ac720"
+  },
+  {
+   "path": "l7_1/l7_female1.age.cs",
+   "size": 3648,
+   "sha256": "3800529a7228c40c254371c195682498fabef69381119d0f498203a3f2aed19e"
+  },
+  {
+   "path": "l7_1/l7_female_2.age.cs",
+   "size": 6875,
+   "sha256": "70efad6148d61b30f657dc7827a72ed162d7f8a7eb09b612a908822e620833e5"
+  },
+  {
+   "path": "l7_1/l7_male1.age.cs",
+   "size": 3477,
+   "sha256": "6d427dbf4e10d6b1dc347011212c0cc44098622be3aa4d9f617bba4df8ae92aa"
+  },
+  {
+   "path": "l7_1/l7_male2.age.cs",
+   "size": 4901,
+   "sha256": "438295af8377bda51c0e9b2010c453712af43094f8edff1b4ad8d3f4f588c593"
+  },
+  {
+   "path": "l7_1/l7_malekaravaner.age.cs",
+   "size": 4887,
+   "sha256": "5d275efda74b9e413a34281e8a7785bc7945d2ca788841526e335e429bbde7f1"
+  },
+  {
+   "path": "l7_1/l81.posilatel.d244.age.cs",
+   "size": 10083,
+   "sha256": "fc01cbb6b8d260af5e49477816b12ac1ba413a2b6ce6bfc462f2547c26adb6b8"
+  },
+  {
+   "path": "l7_1/l92.p406_gnily_derevnya_civil1.d406.age.cs",
+   "size": 3661,
+   "sha256": "c8f47c46395f404eba1ab6c980d3a3f25ef436ee61326cdd073b5b84cbac4e1c"
+  },
+  {
+   "path": "l7_1/l92.p408_gnily_derevnya_civil3.d408.age.cs",
+   "size": 2779,
+   "sha256": "b6db012ea0d6aee311559c198e40b1871d070b0cab9f28465188371b916afac8"
+  },
+  {
+   "path": "l7_1/l9_3.p415_sotniks_friend.d415.age.cs",
+   "size": 3877,
+   "sha256": "80e2e7284ca0586ae77b0d5249a7ac96972ba10dff03948d3e09a19dce373977"
+  },
+  {
+   "path": "l7_1/l9_3_slave.age.cs",
+   "size": 2251,
+   "sha256": "4e1302fb60c74178d58d2be23a37a93ad647f17015de945a2e902f807dd5aacd"
+  },
+  {
+   "path": "l7_1/l9_3_slave2.age.cs",
+   "size": 2251,
+   "sha256": "1eee69851cc090e2d8913f424bccd1efac2ece71788fcfd867f95a15a591db22"
+  },
+  {
+   "path": "l7_1/l9_3_slave3.age.cs",
+   "size": 2251,
+   "sha256": "74dab9f7883f6baa970015a369060e450f8b54c910bf5b28766b0256f4197d89"
+  },
+  {
+   "path": "l7_2_1.p229_hidden_nazgul.d229.age.cs",
+   "size": 14241,
+   "sha256": "70f67890bc3b42ea660b56966261681dcaf87d1cf47143fdcab51dc9b4f75588"
+  },
+  {
+   "path": "l7_nap/inter_good_guard2.age.cs",
+   "size": 2904,
+   "sha256": "6daa0a99b5a1550527c7b07c1f2ab74c0c8885f8d31d3bc8bc471a50ec05925a"
+  },
+  {
+   "path": "l7_nap/inter_slut1.age.cs",
+   "size": 11540,
+   "sha256": "c873a892576c31d64a667b96e5ef3641626e92e63aae2a67de2cff70885d95a8"
+  },
+  {
+   "path": "l7_nap/inter_slut2.age.cs",
+   "size": 8491,
+   "sha256": "52cae61bff038c5b9ad681601ea78b7bf8736f911c31283973c34be573155622"
+  },
+  {
+   "path": "l7_nap/l7_female1.age.cs",
+   "size": 3648,
+   "sha256": "3800529a7228c40c254371c195682498fabef69381119d0f498203a3f2aed19e"
+  },
+  {
+   "path": "l7_nap/l7_female_2.age.cs",
+   "size": 6875,
+   "sha256": "70efad6148d61b30f657dc7827a72ed162d7f8a7eb09b612a908822e620833e5"
+  },
+  {
+   "path": "l7_nap/l7_male1.age.cs",
+   "size": 3477,
+   "sha256": "6d427dbf4e10d6b1dc347011212c0cc44098622be3aa4d9f617bba4df8ae92aa"
+  },
+  {
+   "path": "l7_nap/l7_male2.age.cs",
+   "size": 4901,
+   "sha256": "438295af8377bda51c0e9b2010c453712af43094f8edff1b4ad8d3f4f588c593"
+  },
+  {
+   "path": "l7_nap/l7_malekaravaner.age.cs",
+   "size": 4887,
+   "sha256": "5d275efda74b9e413a34281e8a7785bc7945d2ca788841526e335e429bbde7f1"
+  },
+  {
+   "path": "l7_nap/l7_ruler.age.cs",
+   "size": 2132,
+   "sha256": "5f91d6b2f8e3d967c11c2f65debafca184311671327ddaaea594825b3548608b"
+  },
+  {
+   "path": "l81.p244_meet_traders_killer.d244.age.cs",
+   "size": 2183,
+   "sha256": "c4ebbda8c7d89d0b76e163a4733f0a17f7963bc030fe7ce2d31d3fb6b2e83d71"
+  },
+  {
+   "path": "l81.posilatel.d244.age.cs",
+   "size": 10083,
+   "sha256": "c847c671caad4ec67eca59235abe5321ea48e0842ebd03117154e63b485412e5"
+  },
+  {
+   "path": "l82.p537_son.d537.age.cs",
+   "size": 6531,
+   "sha256": "0e1bb1da1cbe827ba1fe4f0cd704509ce5623beb6146f833ffaf1e77f25d5253"
+  },
+  {
+   "path": "l89/l89_1.p376_circle_guard.d376.age.cs",
+   "size": 7671,
+   "sha256": "42e3955f2cb9a9b444e7f234be03739f0189b997253ae957a181272fef706feb"
+  },
+  {
+   "path": "l89/l89_1.p380_hungry_woman.d380.age.cs",
+   "size": 12818,
+   "sha256": "f667e4bfa080f3bad50f197d7c4a053a1e084e349e8c08b5630ef27d9e0c99ee"
+  },
+  {
+   "path": "l89/l89_2.p13_zazabornaya_starosta1.d13.age.cs",
+   "size": 57270,
+   "sha256": "940f4111d1d27b5f19f6170b1c65b5f8ee3c5625b5fc46f37dd07a62fa066c8f"
+  },
+  {
+   "path": "l89/l89_3.p15_zazabornaya_bandit1.d15.age.cs",
+   "size": 31241,
+   "sha256": "49077b51e5f41f898456e2ef8a54e6d6048fd9ac949e80c513f1863ad1227228"
+  },
+  {
+   "path": "l89/l89_3.p16_zazabornaya_bandit2.d16.age.cs",
+   "size": 1094,
+   "sha256": "f41cc3ce3a40aba31503d10998729b455903695995a98f3a644d8a2347058f42"
+  },
+  {
+   "path": "l89/sheep.age.cs",
+   "size": 4168,
+   "sha256": "2c2625892ff9ec04197646a7a686ce77c92ade59c84e869c7ce9a3b72a2fd7fb"
+  },
+  {
+   "path": "l89_nap/l89_som_female1.age.cs",
+   "size": 2375,
+   "sha256": "d041844e501d7368ecb5e3472c71f2de76a85dc1433f8fdfc99b27330a993cc5"
+  },
+  {
+   "path": "l89_nap/l89_som_male1.age.cs",
+   "size": 6144,
+   "sha256": "89c4ee669deacbe931c4892e8d55bf367bef06b75e40265622e156fec7cec74a"
+  },
+  {
+   "path": "l89_nap/l89_som_male2.age.cs",
+   "size": 2359,
+   "sha256": "d84c1aeba4b904b2b7ba2392aa8994c03b738eaedd5499cf62209d87b5bebf76"
+  },
+  {
+   "path": "l8_1/l6_2.p485_capital_mine_leader.d485.age.cs",
+   "size": 9543,
+   "sha256": "8cd475180e52d535aa365717388c89ac2c7302841899f692f7f79be6c5b70407"
+  },
+  {
+   "path": "l8_1/l8.p632_gmurmage2.d632.age.cs",
+   "size": 478,
+   "sha256": "bdd3cdf8fa923301de0314772649bfd2223bdb8ae343de4fce2a1081beefb112"
+  },
+  {
+   "path": "l8_1/l8.p633_totalizgmur.d633.age.cs",
+   "size": 35802,
+   "sha256": "8c5928fc9a930510816aae554acf06fc054c1e9be3583f37003112d22415da65"
+  },
+  {
+   "path": "l8_1/l8.p634_miner.d634.age.cs",
+   "size": 9273,
+   "sha256": "372c98b96c4bb773a1bec1bae052b2aa64cecd11ad4f29b150276fa066446b23"
+  },
+  {
+   "path": "l8_1/l8_1.p480_steel_master.d480.age.cs",
+   "size": 7735,
+   "sha256": "f6d11308bb6f593d506392f3df235c077051474c146deb4b4a640753b7a445d3"
+  },
+  {
+   "path": "l8_1/l8_1.p481_leader_miner.d481.age.cs",
+   "size": 13649,
+   "sha256": "ae8228b6e27e068fa086b1d6ace5dacce749a336295d972ee2954abfa05bb9a0"
+  },
+  {
+   "path": "l8_1/l8_1.p482_striker_miner1.d482.age.cs",
+   "size": 11205,
+   "sha256": "d9c47d55ee66468129eeec98fd1c53834c31e5551484603d13ff492f3341751f"
+  },
+  {
+   "path": "l8_1/l8_1.p483_striker_miner2.d483.age.cs",
+   "size": 1653,
+   "sha256": "9c0d2aa215e8763a832057cfdc600a9b95820e218c520dcaa104ebfa51a79ab3"
+  },
+  {
+   "path": "l8_1/l8_1.p487_mines_boss.d487.age.cs",
+   "size": 28959,
+   "sha256": "ae096677f93afdb1a3d12cf99a02662d5bdf08029ccd93f0d591a63355770b52"
+  },
+  {
+   "path": "l8_1/l8_1.p488_working_miner.d488.age.cs",
+   "size": 11785,
+   "sha256": "32cbe1d88ea35b6994804423314cf00b3e689a09033485caa191fb7f33b10769"
+  },
+  {
+   "path": "l8_1/l8_1.p498_mad_miner.d498.age.cs",
+   "size": 10545,
+   "sha256": "10bd45483d0d7d255d34dbc3e47341c7ec570480da68ef5d533fe7e1ff1f2c8e"
+  },
+  {
+   "path": "l8_1/l8_3.p490_gmur_golem_scientist.d490.age.cs",
+   "size": 6107,
+   "sha256": "21ebfa081e46176b31d2c0bf913292a458567e66e6f04d3e8337fdded5b18369"
+  },
+  {
+   "path": "l8_1/l8_3.p491_gmur_wizard.d491.age.cs",
+   "size": 6841,
+   "sha256": "0fc2d02cc4b9f9ec85f03f74b125feb92ccf8e3365d9c66f6b640366ebb78d55"
+  },
+  {
+   "path": "l8_1/l8_3.p492_gmur_talker.d492.age.cs",
+   "size": 7417,
+   "sha256": "cd007263348c259c5ce09ff975a1002002c316f046ce0cbd1e6158e811018e88"
+  },
+  {
+   "path": "l8_1/l8_3.p496_gmur_mage_team_leader.d496.age.cs",
+   "size": 12138,
+   "sha256": "4ed01ce281398491c1dda9b49c3a6c91bf45464e7be93c0aa20373b4917401fa"
+  },
+  {
+   "path": "l8_1/l8_3.p497_gmur_mechanic_team_leader.d497.age.cs",
+   "size": 15753,
+   "sha256": "33fc6fa478f1063ff812e3986bc21384f6b440f077767f4f9aa651dd90ec7f36"
+  },
+  {
+   "path": "l8_1/l8_3.p499_gmur_psychologist.d499.age.cs",
+   "size": 12553,
+   "sha256": "a30ef10dc676afc6b02b6283b3bb635dec14439130a1693cebb7c1b7706470f0"
+  },
+  {
+   "path": "l8_nap/l8_female1.age.cs",
+   "size": 3809,
+   "sha256": "9dae49075a9ee1b3a5abd43bf966d168d84159c7fe73e947bc45c6d892671756"
+  },
+  {
+   "path": "l8_nap/l8_gmur1.age.cs",
+   "size": 2914,
+   "sha256": "3299c19356e952f432718d035d0a4945e1a605680eb9448586c2b0c64a5525d4"
+  },
+  {
+   "path": "l8_nap/l8_gmur2.age.cs",
+   "size": 2914,
+   "sha256": "920130a828d8fa9cb52d89d2f853a407160240f1611c2b53925dda9b451ec958"
+  },
+  {
+   "path": "l8_nap/l8_male1.age.cs",
+   "size": 2914,
+   "sha256": "816dee8ac70908b989ea7d3150cbdcd591084dc8107ad6f0df8af6634a90102a"
+  },
+  {
+   "path": "l9.p610_5alivecitizen.d610.age.cs",
+   "size": 2138,
+   "sha256": "152140206dd2d2157c57fc7394bba970243d438bf14999286665fc2ff0cf6d63"
+  },
+  {
+   "path": "l9_1.p443_father_mage.d443.age.cs",
+   "size": 3125,
+   "sha256": "c78a54f4aed0ad40f5b94e73f2525157d8002823bc1dcef1acd1db655f87b185"
+  },
+  {
+   "path": "l9_1/inter_rouge1.age.cs",
+   "size": 5024,
+   "sha256": "5f30152d88caedeed0468b6a1858004ee81c1b475c26fd22f26844ac27064520"
+  },
+  {
+   "path": "l9_1/inter_rouge2.age.cs",
+   "size": 6199,
+   "sha256": "01cf381c4f51579b9daeb08073d4ded69fdb613d75f0338de8203bf582ee5632"
+  },
+  {
+   "path": "l9_1/l0.p448_life_potion_trader.d448.age.cs",
+   "size": 2905,
+   "sha256": "008d84884d9d61fca29282c3ae22375cec0dcbef17b781d67f599680f6c407a5"
+  },
+  {
+   "path": "l9_1/l81.posilatel.d244.age.cs",
+   "size": 10083,
+   "sha256": "fc01cbb6b8d260af5e49477816b12ac1ba413a2b6ce6bfc462f2547c26adb6b8"
+  },
+  {
+   "path": "l9_1/l9.p559_magicschool_librarian.d559.age.cs",
+   "size": 7029,
+   "sha256": "4aa0d46acfe92df0dc4d964362c9a31ff07a5515fedd384e995cf875c0bdde3b"
+  },
+  {
+   "path": "l9_1/l9.p560_mageschool_leader.d560.age.cs",
+   "size": 7264,
+   "sha256": "becb816b1fb43b5ec2d9973a1b3061f7923a626ef9ee6659376a19bc5ca7ed00"
+  },
+  {
+   "path": "l9_1/l9.p600_choolservant.d600.age.cs",
+   "size": 7740,
+   "sha256": "d173df5a5743b5365e4d75d68f9453301c4443e51d55f65e95fd3d19a895d80c"
+  },
+  {
+   "path": "l9_1/l9.p604_1capitan1.d604.age.cs",
+   "size": 2965,
+   "sha256": "eb395cb2f7d23f21415c17bfd406186d5a6adbfea2d5176268d19c74b721833b"
+  },
+  {
+   "path": "l9_1/l9.p605_1capitan2.d605.age.cs",
+   "size": 1733,
+   "sha256": "19fc0bd868b2057b059dc784dec250dc2dc4dd8446bdb3ba19a7003cf499d48e"
+  },
+  {
+   "path": "l9_1/l9.p606_1capitanknower.d606.age.cs",
+   "size": 2618,
+   "sha256": "684ab5fcb2670fd39bd476cf8e27e33544b85c88064dc2435446cedbf0c30f52"
+  },
+  {
+   "path": "l9_1/l9.p607_2tavernacustomer1.d607.age.cs",
+   "size": 6486,
+   "sha256": "89ddb64e064ba44534da0e1008b0bf1a77dc54cbc64870cf418c8d5ac1aff9de"
+  },
+  {
+   "path": "l9_1/l9.p609_3alivetraider.d609.age.cs",
+   "size": 2254,
+   "sha256": "5df2e0f0341c1362b5ff1b0506d01e1d5688217d22b13d10a3f6e89bf98830c6"
+  },
+  {
+   "path": "l9_1/l9.p610_5alivecitizen.d610.age.cs",
+   "size": 2138,
+   "sha256": "20e1132657d596e1b403f46350a8ec739899924210791890ae17485d7e0590a3"
+  },
+  {
+   "path": "l9_1/l9_1.p442_father_mages_worker.d442.age.cs",
+   "size": 14390,
+   "sha256": "a232e5035d782b468112ba55412cb816364279884abf0e6c0ef605fe1f4c707f"
+  },
+  {
+   "path": "l9_1/l9_1.p453_sea_admin.d453.age.cs",
+   "size": 7708,
+   "sha256": "d23f6013ae74f920313f034fade222e6b21b0b3e4acfda01df182ebfb2c5809b"
+  },
+  {
+   "path": "l9_1/l9_2.p438_thief_girl.d438.age.cs",
+   "size": 24389,
+   "sha256": "4b667bf32f9a9d504857eb670907535fda092419811c647124325e841069dc40"
+  },
+  {
+   "path": "l9_1/l9_2.p439_thief_girl_party1.d439.age.cs",
+   "size": 3440,
+   "sha256": "3f851e85451fe8d63cd999e3d3fbbbf8188c029dfa598479478267acc1e7382c"
+  },
+  {
+   "path": "l9_1/l9_2.p440_thief_girl_party2.d440.age.cs",
+   "size": 3875,
+   "sha256": "7262f9b88a3aa15d607acd3c614a6bfe9a3b899ecb9a701218208834d5eaeb4c"
+  },
+  {
+   "path": "l9_1/l9_2.p444_mege_loser.d444.age.cs",
+   "size": 14935,
+   "sha256": "48cc4c3274d8958034da9825d8059d8d3ad66e680cae2e854f0785643fd04581"
+  },
+  {
+   "path": "l9_1/l9_2.p445_clerics_leader.d445.age.cs",
+   "size": 23354,
+   "sha256": "0b4d894d74da645270ac181e2134db03f5d0cd57a1a686893e64a983d444cf94"
+  },
+  {
+   "path": "l9_1/l9_2.p446_cleric.d446.age.cs",
+   "size": 2775,
+   "sha256": "0234552a7af25dd0cdc45cf78425024ca4451cd0b7df234cb2d3666a01646b06"
+  },
+  {
+   "path": "l9_1/l9_2.p447_trash_trader.d447.age.cs",
+   "size": 11286,
+   "sha256": "5e6906f1291015647354a9713148203d2ea4bdc3316b379c56b77b24e10017fd"
+  },
+  {
+   "path": "l9_1/l9_2.p449_ship_trader.d449.age.cs",
+   "size": 10014,
+   "sha256": "254b524ff6e27133178ad44f184cef8b5b53aad569b36fc8c3208fa297bedb4b"
+  },
+  {
+   "path": "l9_1/l9_2.p454_prety_witch.d454.age.cs",
+   "size": 19256,
+   "sha256": "4c6224f09664262ef64f54e5d1bcc596ae0610a788842480fe8833f9501a5470"
+  },
+  {
+   "path": "l9_1/l9_2.p457_port_sutener.d457.age.cs",
+   "size": 10768,
+   "sha256": "a4d760e2b61a9430a4c22ac7a4a8879ba48794e85c010e0f09622d1ff17c97eb"
+  },
+  {
+   "path": "l9_1/l9_2.p601_spell_trader.d601.age.cs",
+   "size": 2441,
+   "sha256": "6e72827eb252dff0e37f9b08f7a94db9da0c2c63290683767394b967a7eea84c"
+  },
+  {
+   "path": "l9_1/l9_2.p602_weapon_trader.d602.age.cs",
+   "size": 1517,
+   "sha256": "4628776dd4b2516d9bcd085c7b8cd0fd05d0cd2b6d25594fde1a06262eb8f1fb"
+  },
+  {
+   "path": "l9_1/l9_2_1.p450_sailor_leader.d450.age.cs",
+   "size": 44240,
+   "sha256": "20441780803bcd2c1727f34b8d81a187746c26d5df6696e0ee0aab62d3ae3d9e"
+  },
+  {
+   "path": "l9_1/l9_3.p432_docks_worker.d432.age.cs",
+   "size": 7791,
+   "sha256": "dde56a1da081a94b4e167d107aebc5a478fde4b52ddf90a0e09fb0e5fc38d1c8"
+  },
+  {
+   "path": "l9_1/l9_3.p433_docks_ghost.d433.age.cs",
+   "size": 9305,
+   "sha256": "c23b80d04be6fadcdbd93901cc0a5aaa7f51dfd29d759637454a1261e6f79c74"
+  },
+  {
+   "path": "l9_1/l9_3.p434_redeye_joe.d434.age.cs",
+   "size": 6956,
+   "sha256": "c759f30855c4dbcefe24664aa0dc2a86ba3841d25269bc62c8a39d495fa58008"
+  },
+  {
+   "path": "l9_1/l9_3.p435_primorskay_bandit1.d435.age.cs",
+   "size": 1544,
+   "sha256": "dc8abdf2344e95c5987b64659d75af21bc607304c294778027989be35bc9a38f"
+  },
+  {
+   "path": "l9_1/l9_3.p436_primorskay_bandit2.d436.age.cs",
+   "size": 2673,
+   "sha256": "de642666ab42ccf8cd688267cbbdf9821103d4d9c8110cb8d2c190cfc696b783"
+  },
+  {
+   "path": "l9_1/l9_3.p437_primorskay_bandit3.d437.age.cs",
+   "size": 2351,
+   "sha256": "7c5fdb2287eae83cbc36ffb1fd127af39d922b37330e943591f317768aa6558d"
+  },
+  {
+   "path": "l9_1/l9_3.p456_port_slut.d456.age.cs",
+   "size": 31486,
+   "sha256": "0297f0704afea195cbc3cd270b368b6a4871ca1530a1bbba07141584640530d5"
+  },
+  {
+   "path": "l9_1/l9_female1.age.cs",
+   "size": 5237,
+   "sha256": "bc8c33757d290d32f66b80b15a9b7cf82d149c0918fa820e23734dd138237fcc"
+  },
+  {
+   "path": "l9_2.p265_sea_koldunsha.d265.age.cs",
+   "size": 23272,
+   "sha256": "b0ffff86d1e509184ad4e327c23b5fc2b88b3390d4c7c1528089a23e5dd30ead"
+  },
+  {
+   "path": "l9_2.p438_thief_girl.d438.age.cs",
+   "size": 24927,
+   "sha256": "ae9abe2ce07095dcc2f512949fb5e74791b5bac50121e5983ff5398b94d2a628"
+  },
+  {
+   "path": "l9_3.p415_sotniks_friend.d415.age.cs",
+   "size": 3877,
+   "sha256": "80e2e7284ca0586ae77b0d5249a7ac96972ba10dff03948d3e09a19dce373977"
+  },
+  {
+   "path": "l9_3.p433_docks_ghost.d433.age.cs",
+   "size": 9376,
+   "sha256": "d33162286f8f82bdac22dec3fd41b225ab1db5a0ffbc1baedb90e2e4ed379bdd"
+  },
+  {
+   "path": "l9_nap/inter_clerk1.age.cs",
+   "size": 4163,
+   "sha256": "4eb57313646b94c617f2b50e4dde2e90dc685a42dc478aab00115d2e5d70b20f"
+  },
+  {
+   "path": "l9_nap/inter_clerk2.age.cs",
+   "size": 5166,
+   "sha256": "265b4d49e97e409671b1f238dc569e18e6e69e72746d5fccf205096b86f50a37"
+  },
+  {
+   "path": "l9_nap/inter_good_guard2.age.cs",
+   "size": 2904,
+   "sha256": "6daa0a99b5a1550527c7b07c1f2ab74c0c8885f8d31d3bc8bc471a50ec05925a"
+  },
+  {
+   "path": "l9_nap/inter_slut1.age.cs",
+   "size": 11540,
+   "sha256": "c873a892576c31d64a667b96e5ef3641626e92e63aae2a67de2cff70885d95a8"
+  },
+  {
+   "path": "l9_nap/inter_slut2.age.cs",
+   "size": 8491,
+   "sha256": "52cae61bff038c5b9ad681601ea78b7bf8736f911c31283973c34be573155622"
+  },
+  {
+   "path": "l9_nap/l9_female1.age.cs",
+   "size": 5237,
+   "sha256": "bc8c33757d290d32f66b80b15a9b7cf82d149c0918fa820e23734dd138237fcc"
+  },
+  {
+   "path": "l9_nap/l9_male1.age.cs",
+   "size": 9466,
+   "sha256": "8cc2fe9b59db69f13fc356126719eb47dbee600f9ff6d01068e6754c1580ccf6"
+  },
+  {
+   "path": "l9_nap/l9_male2.age.cs",
+   "size": 4497,
+   "sha256": "eca0983264458a816f00463a411688183981a9a49466158f58478ccaa8ed86a4"
+  },
+  {
+   "path": "l9_nap/l9_ruler.age.cs",
+   "size": 2132,
+   "sha256": "7af8f8b6cf8b0ab7d7121615839382920ef0c698a7c73d8cc5423b08b9ee2312"
+  },
+  {
+   "path": "multic/l10.p540_turbernian_commander.d540.age.cs",
+   "size": 20790,
+   "sha256": "893072dc5ff86b885baf5a997d4b5f11cf62697ebb532708f007f7d3ebc97bf0"
+  },
+  {
+   "path": "multic/l10.p544_anarchists_peredast.d544.age.cs",
+   "size": 5975,
+   "sha256": "367497d73b77004c0962edfc7530883684a21766a4a9ab1c84ccb8c487f5cc8f"
+  },
+  {
+   "path": "multic/l10.p545_capitol_anarchist.d545.age.cs",
+   "size": 581,
+   "sha256": "efd4073857e6f35442da96bd87b2477adc90957166ffda0a22cd535193cece65"
+  },
+  {
+   "path": "multic/l10.p548_suburb_starosta.d548.age.cs",
+   "size": 17268,
+   "sha256": "8a1289dfc13dcc16fe1e7eaae5207f9c8dee18994c590803c6e165a24d5415ab"
+  },
+  {
+   "path": "multic/l10_2_1.p253_kings_guard1.d253.age.cs",
+   "size": 6146,
+   "sha256": "fe2048241d901295524e91084764b6bb97649eca6d66b695892171db02ef312a"
+  },
+  {
+   "path": "multic/l11.p527_witch_doctor.d527.age.cs",
+   "size": 9270,
+   "sha256": "b6249f917a6dfabf7aaf739ec3f90f589b03c30d060424ad6d2014828c35e36e"
+  },
+  {
+   "path": "multic/l41.p549_grifon_leader.d549.age.cs",
+   "size": 19986,
+   "sha256": "5a9c998cf2379870ac9e5182c5561dc3436f347db232444fe49ff1149d4eef7a"
+  },
+  {
+   "path": "multic/l7.p585_karav_4tavernacustomer1.d585.age.cs",
+   "size": 5233,
+   "sha256": "b554ee0fdf7bbabff18153d1fbf8143ee7077835f372a34a186fb9aa0de3852c"
+  },
+  {
+   "path": "multic/l7_2.p424_vishibatel_leader.d424.age.cs",
+   "size": 12676,
+   "sha256": "084cab06d27c782d46dad5f2c8ffe0a624f62566bf51bd790650bae0fbf2d385"
+  },
+  {
+   "path": "new_top_rebel.age.cs",
+   "size": 4859,
+   "sha256": "f032c5c2a40855371f19c03faf8fa90be47934a528291c44719da8886d0c6849"
+  },
+  {
+   "path": "old_test.age.cs",
+   "size": 2470,
+   "sha256": "b46b565a4816906e2a111586d7c725c8ab250c3f5137bfe21d8ba5463390ae72"
+  },
+  {
+   "path": "random/bomzh.age.cs",
+   "size": 3998,
+   "sha256": "3b78cc909bbc42cd1b0a5e8978b6a64f6a230ca3fba6a32b7f63138b6bb47084"
+  },
+  {
+   "path": "random/golden_civil.age.cs",
+   "size": 5273,
+   "sha256": "90d65f5a2695f811dc9940fc038ea80e70e561563a8ba4bb6ab25f1db0fb1b06"
+  },
+  {
+   "path": "random/inter_rouge1.age.cs",
+   "size": 5024,
+   "sha256": "5f30152d88caedeed0468b6a1858004ee81c1b475c26fd22f26844ac27064520"
+  },
+  {
+   "path": "random/inter_rouge2.age.cs",
+   "size": 6199,
+   "sha256": "01cf381c4f51579b9daeb08073d4ded69fdb613d75f0338de8203bf582ee5632"
+  },
+  {
+   "path": "random/inter_rouge3.age.cs",
+   "size": 3202,
+   "sha256": "f70b6c9f5981f629edc0ff25ab779b8ae7fbad86d20ed6ea9b5c035c60581630"
+  },
+  {
+   "path": "random/inter_rouge4.age.cs",
+   "size": 4314,
+   "sha256": "bad39567dd3be820e85e176ddd0109b1fcc1eb9dbf1d3123d3d7a353bfc78dd4"
+  },
+  {
+   "path": "random/l0.p637_sailor1.d637.age.cs",
+   "size": 3978,
+   "sha256": "0c79ad5889412e3a4ca1089446009ab00dfee3f7fb55c8a1cf3ad6a5608aa0a1"
+  },
+  {
+   "path": "random/l0.p645_hunter1.d645.age.cs",
+   "size": 3499,
+   "sha256": "7d22a69626100e9e7ef933c1173c279a074c003f8446b4b1aa8a3a2c5fe6d7f1"
+  },
+  {
+   "path": "random/l0.p648_monk1.d648.age.cs",
+   "size": 7987,
+   "sha256": "25574fceda20c5217fad8657de3abacba0f798018d71c92b9d679d3f4e2ceeaf"
+  },
+  {
+   "path": "random/l0.p656_travelwoman1.d656.age.cs",
+   "size": 4734,
+   "sha256": "ae6f8eb1f2f2c95defe2dff905535109c7ab1834403d2ea7037e6adc753098fe"
+  },
+  {
+   "path": "random/l0.p657_travelman1.d657.age.cs",
+   "size": 1925,
+   "sha256": "ef19f9bbfd9930f1c8b3ca8c345c4fb7c7e6f01f86a2de6262e730072d912ac9"
+  },
+  {
+   "path": "random/l0.p683_guard4.d683.age.cs",
+   "size": 2289,
+   "sha256": "e0c66fdc7047e1bc07dad1ebe418fe3264d854b2cd68df4b2fe191652de62689"
+  },
+  {
+   "path": "random/l0.p702_blackslave1.d.age.cs",
+   "size": 1674,
+   "sha256": "28a7db471e0fb84741dce4d679c5175dbabc38eea340b3fdf6082aafe3678973"
+  },
+  {
+   "path": "random/l0.p733_artist1.d733.age.cs",
+   "size": 3943,
+   "sha256": "7dd9367da6ac8d358eb7575ab9744dcebf51207f7850d5d3d0f9c3fe4cff97c7"
+  },
+  {
+   "path": "random/l0.p742_soldier4.d742.age.cs",
+   "size": 1453,
+   "sha256": "ba7d3b91adf12fc9239ea0c9f3d6615ab50cfb1d6a406de336314055d335c7f9"
+  },
+  {
+   "path": "random/l0.p777_sister1.d777.age.cs",
+   "size": 6381,
+   "sha256": "7efb20e8067107fcfcc05aa3863353b1e6e97ff6d7223c2eb13e640f60b1e3c0"
+  },
+  {
+   "path": "random/l0.p785_witch3.d785.age.cs",
+   "size": 1967,
+   "sha256": "89274518ca16c5c3028d17d82d89822169b4bdd6ae067ae50f85f44c253a0025"
+  },
+  {
+   "path": "random/l0.p786_lekar4.d786.age.cs",
+   "size": 1967,
+   "sha256": "c286a3fe2dbf4f8a0b2abf68b32a07ade141b7fb8819b8cb8549555311ca3f01"
+  },
+  {
+   "path": "random/marvia_civil.age.cs",
+   "size": 4068,
+   "sha256": "943fa545fa55bdbbc01e7995a9409283c63246893fa8af25c7429216959a925a"
+  },
+  {
+   "path": "random/turbern_civil.age.cs",
+   "size": 4068,
+   "sha256": "0d8594eed998078b2f3333de44dc1164c2b43c0b9983d8e27bc7034c5b36456c"
+  },
+  {
+   "path": "rebel.age.cs",
+   "size": 4110,
+   "sha256": "32ae49110e4d9c423eb9dd9d48c609c58d8314d43f9c411048317fff89ab19ac"
+  },
+  {
+   "path": "rouge_action.age.cs",
+   "size": 872,
+   "sha256": "b24660c57181c4ee246dcdb03997419dd480499bedeb1915f7e2ff5170e2fab5"
+  },
+  {
+   "path": "scen/l30.p192_assasin_leader.d192.age.cs",
+   "size": 35894,
+   "sha256": "5e71472526a719d76bc2e13c7c46a8c07ed6ab96c5b5c73cae5f0d40bb9ab3ca"
+  },
+  {
+   "path": "scen/l31_2.p183_low_rebel_leader.d183.age.cs",
+   "size": 21719,
+   "sha256": "ef2ab6d37c6b3098379d178b590c5aaa0d2dbaaecd18a2d34029ad204a83c9bf"
+  },
+  {
+   "path": "scen/l33.p179_turbern_ambassador.d179.age.cs",
+   "size": 5328,
+   "sha256": "c8821cd298acc0996b47f6413d9435658bc3b8d0fc39fcfcac9c3fcea60919ec"
+  },
+  {
+   "path": "scen/l33.p180_turbern_ambassador_guard1.d180.age.cs",
+   "size": 7744,
+   "sha256": "7c71e7671122d897a7925fdb80b8525643b45a8fd342bb00f31eef2f7af62f5a"
+  },
+  {
+   "path": "scen/l36.p226_highlander_amulet_keeper.d226.age.cs",
+   "size": 17258,
+   "sha256": "416028d5dade6eb9705c481e768479e168ba96200205964165df7423c8f29116"
+  },
+  {
+   "path": "scen/l42.p231_old_man.d231.age.cs",
+   "size": 2456,
+   "sha256": "539633344be5cffd31069c4f33dd1f0228f7c15688b7764a8fcb256dc7ce23c9"
+  },
+  {
+   "path": "scen/l6_2.p195_capital_trader.d195.age.cs",
+   "size": 14494,
+   "sha256": "5e2a01f3682498ef7a8a139b1e1d420b017a3290ef2fc2f538ac0b1cef98b1a6"
+  },
+  {
+   "path": "scen/l6_2.p200_shurba_hals_guardian.d200.age.cs",
+   "size": 5249,
+   "sha256": "a26093188523a95e55b6053d3ede69d14069e03ab7f0e459e8eb5cf9ba515ce6"
+  },
+  {
+   "path": "scen/l6_4.p199_shurba_hal.d199.age.cs",
+   "size": 17835,
+   "sha256": "6c82a4b48cc195515f7eaab806540f80c60ed44143aad3ed9cb32287ba4ab272"
+  },
+  {
+   "path": "scen/l7.p568_barman.d568.age.cs",
+   "size": 8034,
+   "sha256": "35a3aa20c0c70ae4a03a62efbdf4c380db73ba44fa86aa7148a31d9931335563"
+  },
+  {
+   "path": "scen/l73.p189_assasin_helper.d189.age.cs",
+   "size": 12301,
+   "sha256": "6e9d752b9705ec4d1f16e24befc92c8a495a7208c5385787f6342efa3c44c40a"
+  },
+  {
+   "path": "scen/l7_1.p170_strikers_agent.d170.age.cs",
+   "size": 20059,
+   "sha256": "edc61c00e4c29a34cafc4e35bf1f04be06a1355b7ded571f3c51806510a6f959"
+  },
+  {
+   "path": "scen/l7_1.p184_garun.d184.age.cs",
+   "size": 22328,
+   "sha256": "7433a0f2c007d7b2d6396a3183b87cbc6f5a4bed5f82179cd3071bb3a4642551"
+  },
+  {
+   "path": "scen/l7_1.p230_turbern_caravan_guardian.d230.age.cs",
+   "size": 3214,
+   "sha256": "84983abf0e037e76f155b133d288615298026ef98f38f42b3ed9136c3795dab0"
+  },
+  {
+   "path": "scen/l7_2.p174_documents_maker.d174.age.cs",
+   "size": 31372,
+   "sha256": "fb5e65a31e4a797ba42a66d9a3fdf70e2dfa510d09ccb4fc1f1a234ea46f42a4"
+  },
+  {
+   "path": "scen/l7_2.p175_caravans_city_main_guardian.d175.age.cs",
+   "size": 34683,
+   "sha256": "3c8f32a173f5adc6c1e7d667021c5794001692d4cd513a0b71d7b820ffd477fc"
+  },
+  {
+   "path": "scen/l7_2.p178_top_rebel_leader.d178.age.cs",
+   "size": 24028,
+   "sha256": "30d97ce85134810506facc5e4258ad234c52cbf1f9228e131b7c7965cefc4c57"
+  },
+  {
+   "path": "scen/l7_2.p227_shurba_hals_girlfriend.d227.age.cs",
+   "size": 21851,
+   "sha256": "ca02f776abdfb9971ee311795f2c6c7ca9da28322f503b9f7bab05ef238c475f"
+  },
+  {
+   "path": "scen/l8_3.p213_gmur_mechanic_leader.d213.age.cs",
+   "size": 16168,
+   "sha256": "93944d043dcee32b89be5810b9dd84a4d4688b564d016642474283f3b0bcb286"
+  },
+  {
+   "path": "scen/l91.p216_fisherman_hermit.d216.age.cs",
+   "size": 8153,
+   "sha256": "9c40e49796e344b89e0b942b8e6ce110970780110051985f0c9e52b4772cecad"
+  },
+  {
+   "path": "scen/l9_2.p447_trash_trader.d447.age.cs",
+   "size": 9510,
+   "sha256": "24e57e8631ed979d75d3aa8dfba66f3d111b5620ab4b8ac17a83944e91873418"
+  },
+  {
+   "path": "scen/skin_traider.age.cs",
+   "size": 9457,
+   "sha256": "c71947e46dac51b6d8015f6e7b857051aed0df2f7ded3b5e767111c4167b2b58"
+  },
+  {
+   "path": "scen1/l10_2_1.p251_king.d251.age.cs",
+   "size": 21671,
+   "sha256": "5bda4574c61fc7f2bb12da25588951b62c69fc3655db574bff9327383885eeba"
+  },
+  {
+   "path": "scen1/l10_2_1.p252_canceler.d252.age.cs",
+   "size": 20335,
+   "sha256": "bfad9ce061d32537a9f2728acfaed96e5c685a4f1e131abf1c8d31c1d0afe934"
+  },
+  {
+   "path": "scen1/l10_2_1.p253_kings_guard1.d253.age.cs",
+   "size": 6292,
+   "sha256": "fdcac08198b67a117dacc04fe5c26c1bc3566909b0b34f2e376e8f587b2668ea"
+  },
+  {
+   "path": "scen1/l11_1.p233_orogs_peasant.d233.age.cs",
+   "size": 4020,
+   "sha256": "411c782673f082d3bdd7e10312a9ea9b9d64a6233308e0c7ba94cbf37e4ef28e"
+  },
+  {
+   "path": "scen1/l11_1_1.p247_mangaur_leader.d247.age.cs",
+   "size": 66323,
+   "sha256": "250ce0c87fae443ae3091e0a3d9da44d104b4d23079981e2ce54321612db0e45"
+  },
+  {
+   "path": "scen1/l11_2.p232_turbern_caravan_leader.d232.age.cs",
+   "size": 2938,
+   "sha256": "8d5b1618a488005a88ae2374a9607cc8dc5243c47ab0b1a999b538f2300d99af"
+  },
+  {
+   "path": "scen1/l11_2.p242_serugen_marksman_leader.d242.age.cs",
+   "size": 35993,
+   "sha256": "c9894aa4c25ae80d7113970c0010d9e656129b81e19fd40c16188473ee7d9a14"
+  },
+  {
+   "path": "scen1/l11_2.p243_kubatai.d243.age.cs",
+   "size": 3711,
+   "sha256": "7c85c6c139a7fc0bdf9f5efbf41e9c57243d67014ca32da90ccbecd3e2800904"
+  },
+  {
+   "path": "scen1/l12_2.p234_nature_wizard.d234.age.cs",
+   "size": 19267,
+   "sha256": "1aad08bee44cee8314a7c161c29778954b07cb4269323982782ad4978231c4fc"
+  },
+  {
+   "path": "scen1/l12_2.p237_serugen_leader.d237.age.cs",
+   "size": 18013,
+   "sha256": "07412951b0c638de4a14260f07843ff0f4a02caf47e729d04d9b97f94ff7c980"
+  },
+  {
+   "path": "scen1/l13_1.p239_fishermans_leader.d239.age.cs",
+   "size": 36565,
+   "sha256": "ce280621e940ecab768cd8c811a83c40cee7d17f999514bdda0933edf2069ff6"
+  },
+  {
+   "path": "scen1/l14.p238_volxv.d238.age.cs",
+   "size": 35494,
+   "sha256": "3adade148cb3ac9133633f7b176bac1d97403e2b60c36b45183c5cc55eb8addc"
+  },
+  {
+   "path": "scen1/l14.p569_invisible_mage.d569.age.cs",
+   "size": 9020,
+   "sha256": "dba821446ce966c0c9b07d3d1ffbd1921f479944df44bafc71754e94388afd97"
+  },
+  {
+   "path": "scen1/l41.p262_gertranger.d262.age.cs",
+   "size": 12312,
+   "sha256": "edcb8a8d3767a64065e635060a744be73671b3692cdda8908c13cdffbfacab76"
+  },
+  {
+   "path": "scen1/l43_1.p0_trup.d0.age.cs",
+   "size": 1499,
+   "sha256": "338bd700302a1dd52943e4a0ee2ae508a854830688e8207ce656907079b1ead7"
+  },
+  {
+   "path": "scen1/l43_1.p1_wall.d1.age.cs",
+   "size": 3610,
+   "sha256": "ee2dd83d2f2d04584102153a76c969970ec572d9502269c5e5fff93eb2e05725"
+  },
+  {
+   "path": "scen2/37_1_soul.age.cs",
+   "size": 6181,
+   "sha256": "db8e3b63349d71d21724c4d817bcdf50856148231d540fb629bfb40521d8c26e"
+  },
+  {
+   "path": "scen2/l0.p228_nazgul.d228.age.cs",
+   "size": 4149,
+   "sha256": "57b3c6f25d83aabdd4ebc02e3c782d7307801ae366f856514450697c707e4206"
+  },
+  {
+   "path": "scen2/l35_altar.age.cs",
+   "size": 1776,
+   "sha256": "67e793d22098736222fb41e682f7a734a51a53d0c3e3a19f1629031618bcc3a8"
+  },
+  {
+   "path": "scen2/l37_1_soul_1.age.cs",
+   "size": 4167,
+   "sha256": "bc3da10d24513dbd8abd89180e488a985f342fe8012ffdc0fded8c80fae4b4ef"
+  },
+  {
+   "path": "scen2/l37_3.p283_veles.d283.age.cs",
+   "size": 8402,
+   "sha256": "456f9d91668fd51b582e1b9518ff5ff37ab0b290a6c565bc2826f6d5aacc9dcd"
+  },
+  {
+   "path": "scen2/l93_4.p284_chernobog.d284.age.cs",
+   "size": 4397,
+   "sha256": "f8fe1000c1340c25532b4d4e625875dfe3806e6f28c165c05f9c2a556da3e625"
+  },
+  {
+   "path": "scen2/l93_4.p286_belobog.d286.age.cs",
+   "size": 6014,
+   "sha256": "f38679b5656923bdbc6fe3aa062dc62bab2def34b02d21549802f1d3d5c615f8"
+  },
+  {
+   "path": "scen2/l9_2.p10_zhertva_trader.age.cs",
+   "size": 3370,
+   "sha256": "ca0893b0eee59daee314d0ca96e6bcd5b7ef616f7e06e3a5660421fb2a1d371e"
+  },
+  {
+   "path": "scen2/l9_2.p265_sea_koldunsha.d265.age.cs",
+   "size": 26353,
+   "sha256": "ca2ae41d4842839b99b1f41a7a6d53bf84245b9701b7fb233aa3a86cfbb31a80"
+  },
+  {
+   "path": "scen2/l9_2.p277_chernobogs_follower.d277.age.cs",
+   "size": 10995,
+   "sha256": "76a3a4fdabb5b113c63e587fe214e3564c7420691bf0c4e2d1ed8243b91f6997"
+  },
+  {
+   "path": "scen2/l9_3.p267_pirat_kapitan.d267.age.cs",
+   "size": 17900,
+   "sha256": "5f1906a0a003a14fc375d9b3a72219f963a7ca6b2487e4b13a8a96cead36c23e"
+  },
+  {
+   "path": "scen2/molchun.age.cs",
+   "size": 2224,
+   "sha256": "638b2651b741373b3714a0faa1f10d94c37a4c6d25909a2526996765a537e690"
+  },
+  {
+   "path": "scen2/uznik.age.cs",
+   "size": 3496,
+   "sha256": "aa9672837ad7c1fee0fc30524f5a86fa985d6c8f4a7405a39d92c0cdce443494"
+  },
+  {
+   "path": "scen2/uznik2.age.cs",
+   "size": 478,
+   "sha256": "1ceee9dc45994d618d9ff873f1955d68a6cc605260a42bad9be473a8a09677d8"
+  },
+  {
+   "path": "sheep.age.cs",
+   "size": 4168,
+   "sha256": "2c2625892ff9ec04197646a7a686ce77c92ade59c84e869c7ce9a3b72a2fd7fb"
+  },
+  {
+   "path": "test.age.cs",
+   "size": 478,
+   "sha256": "3055b694960fc810798999f5babdb2ecadee1b652760ca272017f2911476c09d"
+  },
+  {
+   "path": "unique/alana.age.cs",
+   "size": 1893,
+   "sha256": "cc34d66bff264d5e9bee4a9f78bfd4ba380755615bdfa1d55a318ae1246f93db"
+  },
+  {
+   "path": "unique/circus_leader.age.cs",
+   "size": 7554,
+   "sha256": "f553f05ea039e710179aaa4b5eeeb09a43e573945a5bc12c587459aa42bb1f94"
+  },
+  {
+   "path": "unique/circus_unic.age.cs",
+   "size": 478,
+   "sha256": "21521d9d3455a5e2841d28e9af8c7b99658ec7bb81c8d756a3949f14c9b38255"
+  },
+  {
+   "path": "unique/cool_smith.age.cs",
+   "size": 5349,
+   "sha256": "2bf4e25c8ea581e88d79ccf06d6bdd2e333f352c10a8d8f43b3ea62523c278df"
+  },
+  {
+   "path": "unique/gypsy.age.cs",
+   "size": 1346,
+   "sha256": "af70c7d09ffb5758e13817d6f557844dcba552a6de00ddfcbce3f5963d8c7922"
+  },
+  {
+   "path": "unique/ivor.age.cs",
+   "size": 870,
+   "sha256": "e541d773cdb7cbed0ca52116776e786b2a117d47e1fd79225ceb1b5e9b6c53ba"
+  },
+  {
+   "path": "unique/santa_claus.age.cs",
+   "size": 1283,
+   "sha256": "ad6657c5339b77dc7615fdefe4025f7470991b521079d0d4457fb084d717ef8e"
+  },
+  {
+   "path": "zlato_czen_1/l16.p69_kukuy_prison_keeper.d69.age.cs",
+   "size": 19557,
+   "sha256": "85963a3d91ee4c8ba611d4f34f8d9c680200095d73a70a6026d7b6d523ad5458"
+  },
+  {
+   "path": "zlato_czen_1/l1_2.p134_svetlograd_guardian.d14.age.cs",
+   "size": 7505,
+   "sha256": "71553ac66169d187d6ab473e9110192a927488fd2236b42bfd13a5c3c0f30119"
+  },
+  {
+   "path": "zlato_czen_1/l1_2.p135_svetlograd_guardians_girlfriend.d135.age.cs",
+   "size": 2096,
+   "sha256": "32e6225f28b592778ee0d75fea8ba2e8f2233b2ac4c9bf55978b54041395f5fa"
+  },
+  {
+   "path": "zlato_czen_1/l28.p146_high_priest_real_temple.d146.age.cs",
+   "size": 10973,
+   "sha256": "861dbc5e9edc46cbaad5a676a720b13f92bd0af43b8e3adc01fad167d534ec7b"
+  },
+  {
+   "path": "zlato_czen_1/l28.p147_gmansut.d147.age.cs",
+   "size": 13890,
+   "sha256": "5b6763c4aec16917e842b82a96d9a7e0ef1f946cbd6ea7450b9265e85cd5335e"
+  },
+  {
+   "path": "zlato_czen_1/l2_1.p143_zemfira.d143.age.cs",
+   "size": 21543,
+   "sha256": "2e624fc8e4b337e8325c7db4d5a3423e46eb4d970f0c86d881c65ba07fdbbccd"
+  },
+  {
+   "path": "zlato_czen_1/l2_1.p50_burtun.d50.age.cs",
+   "size": 7700,
+   "sha256": "c87784ee17c8aa88d15aa0094909e1f5c9fd2654ed62c4e10d2219a26f831468"
+  },
+  {
+   "path": "zlato_czen_1/l2_2.p71_ivlis.d71.age.cs",
+   "size": 25476,
+   "sha256": "d40db297ba4de8a1b8de4f49b95abd55ada83e8a4db88ef762d6044d1af82247"
+  },
+  {
+   "path": "zlato_czen_1/l48.p66_guard's_agent.d66.age.cs",
+   "size": 7384,
+   "sha256": "da9a6002e46bd657ec91a6c8dd447c43e40ccdaef84f31ba0a32b94cae9dd089"
+  },
+  {
+   "path": "zlato_czen_1/l50.p166_varuh.d166.age.cs",
+   "size": 13166,
+   "sha256": "63c61ae614a805bac80135672c9762ebbff04b0378685790035ef1fb19767280"
+  },
+  {
+   "path": "zlato_czen_1/l52_2.p136_navya_queen.d136.age.cs",
+   "size": 9916,
+   "sha256": "384e7a00d24c14ed5c27b73a88fa49da9ed5df712ed96db478b6e0403697213e"
+  },
+  {
+   "path": "zlato_czen_1/l53_2.p167_smith_hermit.d167.age.cs",
+   "size": 15703,
+   "sha256": "9eebe024aefc222b6208a45123f2110f903706e9281ef1768e1ba27d6d0c7feb"
+  },
+  {
+   "path": "zlato_czen_1/l5_2.p116_talec.d116.age.cs",
+   "size": 37681,
+   "sha256": "b7d21d4c9616dcd90d498b5b79e3fb134de90e45401001625a07b24db0df2e18"
+  },
+  {
+   "path": "zlato_czen_1/l62.p114_volkodlak_human.d114.age.cs",
+   "size": 7083,
+   "sha256": "03a760eb3af30c1b24cb537a9fc67870ed1490b6c4519e5cf1a2b56c0e39b1bd"
+  },
+  {
+   "path": "zlato_czen_1/marvia_enter.age.cs",
+   "size": 1553,
+   "sha256": "d9b6cb61aaf05ba0a74766d26ff50bb3a371e477dfa2bc29ce66418087d7800a"
+  },
+  {
+   "path": "zlato_czen_1/navia.age.cs",
+   "size": 1094,
+   "sha256": "82bc20706a2fd4e488ad05b9f4f5928adab95b9e74877c783c2ca5e6378befbc"
+  },
+  {
+   "path": "zlato_czen_1/piven_slave_01.age.cs",
+   "size": 10055,
+   "sha256": "e18457cd24ac6ad4b1afc2cab1106e91ca0f5ac2402d10a58b10809bea48950e"
+  },
+  {
+   "path": "zlato_czen_1/priest.age.cs",
+   "size": 5991,
+   "sha256": "a350febb0ec30b880f6eb28d2afeb30d8c5c760c901eaa8c047fbdb4d344f6c1"
+  },
+  {
+   "path": "zlato_scen2/bear_1.age.cs",
+   "size": 2335,
+   "sha256": "11ff3d9ead598c9c2f6e4a4e0592d312f34a0b8556384a168d38676c7de3a24c"
+  },
+  {
+   "path": "zlato_scen2/l18.p152_bone_chamber_wizard.d152.age.cs",
+   "size": 21757,
+   "sha256": "f74f17bef7feb098a4cda9209483f62c40aef80666a3ad4ddc8efac78c62a5e3"
+  },
+  {
+   "path": "zlato_scen2/l24.p157_grand_bear_leader.d157.age.cs",
+   "size": 11480,
+   "sha256": "7edfafb1ad86f24d5fb8756a90a915e94bcc0375f42de41ee51383eed7eea14d"
+  },
+  {
+   "path": "zlato_scen2/l25_1.p101_mine_keeper.d101.age.cs",
+   "size": 7812,
+   "sha256": "e9990cd4be219ac5ae5df44af0861724cd303a701ee67172adee6fa59ab51eb1"
+  },
+  {
+   "path": "zlato_scen2/l25_3.p106_mine_gmur1.d106.age.cs",
+   "size": 16157,
+   "sha256": "b3532e8482e269ed187f137c4bb126163afab78db06b33da181b49e0b8226263"
+  },
+  {
+   "path": "zlato_scen2/l27.p154_alive_big_tree.d154.age.cs",
+   "size": 8414,
+   "sha256": "2987792503e80a9c6bc6ac1eeb46a4f6ef8d9d42a4b3ae56276fe4217a70163d"
+  },
+  {
+   "path": "zlato_scen2/l2_1.p169_kukuys_slave.d169.age.cs",
+   "size": 17226,
+   "sha256": "a93b767bad2b97383a14196abf83f9c105664566ce56b49ef1f4b1dacfba79e5"
+  },
+  {
+   "path": "zlato_scen2/l3.p80_ra_town_smith.d80.age.cs",
+   "size": 13135,
+   "sha256": "7e4152c53727cf4a53f0d32fa3f12f2772861f1b8dcac9c8a353e0d1343a934b"
+  },
+  {
+   "path": "zlato_scen2/l3.p88_ra_town_jeveler.d88.age.cs",
+   "size": 35106,
+   "sha256": "06c7fff8ce811ebcf0069e0f1fbe66c0519f39d61aeea8eb8231f4c19b54ab37"
+  },
+  {
+   "path": "zlato_scen2/l3.p89_jeveler's_friend.d89.age.cs",
+   "size": 5970,
+   "sha256": "3713eb8f95f7a7868d4410e58902a1ac34d3b26ada0208602ef211eae7723dce"
+  },
+  {
+   "path": "zlato_scen2/l3_3.p158_ra_town_thief.d158.age.cs",
+   "size": 15904,
+   "sha256": "6ded09bb83c659723276f515b265bb73e2b8fac445c3c59101ffbe72e7baba9b"
+  },
+  {
+   "path": "zlato_scen2/l3_3_1.p148_ra_town_governor.d148.age.cs",
+   "size": 12648,
+   "sha256": "5fb4829eaaeba3113f16c8c568a289e0b53eb645f7ea20fdbd8c6b1f11517654"
+  },
+  {
+   "path": "zlato_scen2/l3_3_1.p151_ra_town_governors_advisor.d151.age.cs",
+   "size": 17547,
+   "sha256": "5551aac1db786fced902978e947e18beccc3c7ef93e5f597959b5164a1b48219"
+  },
+  {
+   "path": "zlato_scen2/l4_2.p117_forpost_game_master.d117.age.cs",
+   "size": 8808,
+   "sha256": "81ed2df62279c06f2a687b0f484cb8a720727438f1f89b63a2de8f633a1cf79e"
+  },
+  {
+   "path": "zlato_scen2/l4_2.p159_buyer_of_stolen.d159.age.cs",
+   "size": 31769,
+   "sha256": "c8dc6addb988feb047981c1d25c603a01796aaf5f1f3af775d17a89c535ee1c4"
+  },
+  {
+   "path": "zlato_scen2/l4_2.p168_good_enchanter.d168.age.cs",
+   "size": 16661,
+   "sha256": "5eff24f363826eb4c377051890f09bdb133109d1c4e62f10b52ad17a61659910"
+  },
+  {
+   "path": "zlato_scen2/l4_2_1.p77_forpost_trainer.d77.age.cs",
+   "size": 23057,
+   "sha256": "7662493e94c03f8b56cdbf4270dd042accc36e58927ead0075b57a001f0e8827"
+  }
+ ]
+}
