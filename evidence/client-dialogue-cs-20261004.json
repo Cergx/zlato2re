@@ -1,6 +1,6 @@
 {
   "status": "OPEN - binary dialogue (.cs) format, first structural probe",
-  "module": "**Server.dll** (owner of scripts\\dialogs\\%s.cs)",
+  "module": "Server.dll (primary candidate; ownership NOT yet proven)",
   "corpus": {
     "files": 555,
     "sizes": "highly variable (290..10083+); no shared magic - the first-4-byte prefixes are all different because **the first u32 is per-file data, not a magic**",
@@ -45,16 +45,12 @@
       "do_not": "**do not decode it by guessing.** The identical head across five different-sized files is genuinely odd and deserves a look, but the mechanism comes from the NATIVE CONSUMER, not from more file-side work."
     }
   },
-  "LOADER_SWEEP__HEURISTIC_NEGATIVE": {
-    "attempt": "A structural heuristic over all Ghidra functions in Client.dll: >=3 dword MOVs, >=1 CMP, >=2 loop branches, body <= 4000 bytes, each reported with its callers.",
-    "RESULT": "**USELESS - returned dozens of candidates, and every one clustered in `FUN_12001xxx`, i.e. the low CRT/import-thunk region at the image base, not application code.** The filter is far too loose to discriminate a container reader from ordinary parsing.",
-    "why_it_matters": "**A matcher that returns everything is as worthless as one that returns nothing** - the same discipline as a void zero. It is recorded as a NEGATIVE and NOT used.",
-    "CORRECT_NEXT_ROUTE": "**Route A, not more heuristics: trace `%s.cs` PATH CONSTRUCTION first.** The corpus filename pattern is concrete (`l<level>_<sub>.<npc>.<name>.age.cs`, and `.age.cs`), so a path-format string is a specific, greppable anchor. Follow the returned buffer to its consumers; that gives a real call chain. **Only then read the candidate bodies** - and require function boundary plus reachability before anything may be named the loader."
+  "PATH_ANCHOR__CORRECTED": {
+    "string": "**ONE contiguous NUL-terminated string**, start **`0x14091C8C`**, NUL at **`0x14091CA1`**: `scripts\\dialogs\\%s.cs` (20 bytes).",
+    "MY_ADDRESS_WAS_WRONG": "**I recorded `0x14091C9C` - that is the `%s.cs` SUBSTRING at offset +16, not the string start.** A normal reference holds the string's real start, so searching the interior pointer necessarily returns zero. **Verified in Python from the bytes, not by hand-arithmetic.**",
+    "MECHANISM_STORY_DELETED": "**The \"indirect reference mechanism\" explanation is WITHDRAWN - it was wrong.** Re-running at the TRUE start gives **2 xrefs** (`0x1408CEB2`, `0x1408D3B5`); the interior pointer still gives 0. **The zero was a wrong-address artefact, full stop.**",
+    "no_second_string": "the bytes after the NUL are an immediate 0x00, so the \"second `scripts\\dialogs\\` string\" I appeared to see **does not exist**. One string, one anchor.",
+    "positive_control_caveat": "the control I used (`dialogs` at its first occurrence) returned 0 as well, so **that control is void too** - `data.find` matched a different fragment. The reliable result is the A/B: true start 2 hits vs interior pointer 0 hits, from the same scan."
   },
-  "OWNER_AND_PATH__FOUND": {
-    "answer": "**Server.dll OWNS the `.cs` loader.** It is the ONLY module containing the format string: **`%s.cs` at `0x14091C9C`**, with the full path visible beside it as **`scripts\\dialogs\\%s.cs`**. Client.dll has **zero** occurrences of `.cs` or `%s.cs`; GoldenLand.exe likewise zero. So the earlier \"Server.dll contains dialogue-related vocabulary\" is now upgraded from vocabulary proximity to a **format-string anchor**.",
-    "corroborating_context": "the literal sits immediately after `HeroName` and `LastAnswer` - both dialogue-domain identifiers - so the string region is coherent with a dialogue loader.",
-    "XREF_SCAN_VOID": "**Zero xrefs found to `0x14091C9C` across push/`mov reg,imm`/lea forms - and that zero is VOID.** A format string consumed by a path formatter is typically reached through a base+relative pair or an offset table, not a bare immediate. **Do not conclude the string is unreferenced.** Next: find the path formatter (the same role `FUN_1406AD5A` played for `%s\\persons\\*.scr`) and trace ITS consumers. This is the concrete continuation of route A.",
-    "this_is_NOT_yet_the_loader": "**no function has been named the loader.** Establishing one requires a real function boundary plus proven call-chain reachability from this path, per the standing bar."
-  }
+  "OWNERSHIP__PRECISE_WORDING": "**PROVEN_STATIC: Server.dll is the only inspected module containing the canonical `scripts\\dialogs\\%s.cs` path-format literal, and it carries associated dialogue vocabulary. That makes Server.dll the strongest / primary native-consumer candidate.** **NOT YET PROVEN: \"Server.dll owns the .cs loader.\"** Loader ownership becomes proven only once a real function consuming/building that path is identified, its call/data flow reaches loaded `.cs` bytes, and it processes structure matching the container. Two call sites are now known: `0x1408CEB2` and `0x1408D3B5`."
 }
