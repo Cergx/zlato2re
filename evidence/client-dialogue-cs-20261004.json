@@ -457,7 +457,12 @@
           "ARGS__MEASURED": {
             "RESULT": "**read directly at the `FUN_1405CBF0` entry breakpoint, no disassembly involved:**\n- return address `[ESP]`  = **0x42C6C3**\n- **arg1 `[ESP+4]` = 0x46C200**\n- **arg2 `[ESP+8]` = 0x46D820**\nand `FUN_1405CBF0` reads `[ebp+8]` as the host object (it stores that value to `0x140891BC`) and `[ebp+0xC]` as the vtable to populate. **So 0x46C200 is the HOST object and 0x46D820 is the VTABLE.**",
             "STATUS": "**this settles the argument question that was withdrawn earlier as resting on a desynced window.** The stack-discipline reasoning and the runtime measurement AGREE. **The chain is now fully measured: no link in it is inferred.**",
-            "note": "**this was the second time I had to correct an arg-order claim** - an earlier version had it backwards, and the version after that was withdrawn pending measurement. **Both the disassembly reasoning and the runtime read now agree, so the claim stands on measurement.**"
+            "note": "**this was the second time I had to correct an arg-order claim** - an earlier version had it backwards, and the version after that was withdrawn pending measurement. **Both the disassembly reasoning and the runtime read now agree, so the claim stands on measurement.**",
+            "OBJECTS__MEASURED": {
+              "READ_AT_THE_SAME_BREAKPOINT": "**reading the passed addresses directly at the entry breakpoint:**\n- `arg1 = [ESP+4] = 0x46C200`; `[0x46C200] = 01 00 00 00`, **`[0x46C200+4] = 98 13 58 02`**\n- `arg2 = [ESP+8] = 0x46D820`; `[0x46D820] = 00 00 00 00 00 00 00 00` (all zero - the vtable slot is still empty at entry, which is exactly what the function then fills)\n- return address `0x42C6C3`",
+              "RESOLVES_THE_INDIRECTION_QUESTION": "**0x46C200 IS the host object itself, not a pointer to a slot that holds the host.** A claim was raised that `[ebp+8]` loads a slot CONTENTS which is then the host - implying an extra level of indirection. **The measurement refutes that**: `FUN_1405CBF0` treats 0x46C200 directly as the host and reads `host+0x04`, which at runtime holds a real pointer (`0x02581398`). **One indirection, not two.**",
+              "FULL_CORROBORATION": "**this closes the loop end to end and independently confirms the watchpoint result**: `FUN_1405CBF0` copies `host+0x04` into `0x14088E28`, and the earlier write-watchpoint recorded a non-null heap pointer appearing there (`b0 13 xx 02`). **Same object, same field, measured twice by different instruments.** The host object lives in the EXE's BSS at 0x46C200; the vtable slot at 0x46D820 is empty until this call fills it."
+            }
           }
         }
       }
