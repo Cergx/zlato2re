@@ -430,7 +430,22 @@
           "semantics": "string-shaped rather than pointer-shaped: this slot appears to REGISTER or CREATE something from a C string, passing two flags plus a length. The length+1 suggests an explicit NUL terminator being included.",
           "caveat": "INFERENCE - the argument shape is measured, the role is not",
           "provenance_CONFIRMED": "**checked, not assumed**: the site dispatches through `esi`, and `esi` is loaded directly from the global at `0x14002294 mov esi, dword ptr [0x14088E24]`. The attribution to the 0x14088E24 object is therefore sound, not inferred from proximity.",
-          "argument_shape": "**three pushes: (0, 0, strlen+1)** measured at 0x140022B9-0x140022BB. **WITHDRAWN comparison**: an earlier note called this \"the same shape as the settings registration calls (arg1, arg2, key-string-VA)\" - that was a coincidence of arity, not of shape. Both are three-argument pushes, but the third operand here is a LENGTH while the registration pushes a string ADDRESS. Two shapes of equal arity with different operands are not the same shape, and the comparison was doing no work."
+          "argument_shape": "**three pushes: (0, 0, strlen+1)** measured at 0x140022B9-0x140022BB. **WITHDRAWN comparison**: an earlier note called this \"the same shape as the settings registration calls (arg1, arg2, key-string-VA)\" - that was a coincidence of arity, not of shape. Both are three-argument pushes, but the third operand here is a LENGTH while the registration pushes a string ADDRESS. Two shapes of equal arity with different operands are not the same shape, and the comparison was doing no work.",
+          "RETURNS_A_VALUE": {
+            "status": "PROVEN_STATIC - +0x04 is a CONSTRUCTOR, not a consumer",
+            "site": "0x140022BE",
+            "code": [
+              "0x140022B0  mov edx, dword ptr [esi]        ; vtable",
+              "0x140022B9  push eax ; push eax ; push ecx  ; (0, 0, strlen+1)",
+              "0x140022BE  call dword ptr [edx + 4]          ; *** +0x04 DISPATCH ***",
+              "0x140022C1  mov dword ptr [ebp + 0xC], eax    ; *** THE RETURN VALUE IS STORED ***",
+              "0x140022C4  mov esi, eax                      ; and reused as the next object"
+            ],
+            "finding": "**the call result in eax is stored, not discarded** - so +0x04 RETURNS an object. Combined with the string+length arguments this reads as a **create/register** operation, mirroring +0x08's consume-and-clear. **The two slots are complementary: +0x08 destroys/dequeues, +0x04 constructs.**",
+            "contrast_with_+0x08": "+0x08 ignores eax and zeroes the source field; +0x04 consumes the result and stores it",
+            "still_INFERENCE": "the precise role (string registry vs object factory vs allocator) is not distinguished by these bytes"
+          },
+          "control_address_NOTE": "**the +0x04 control for any future sampling is 0x140022BE**. Note 0x14002281 is a global LOAD and 0x1400228A is the **+0x08** dispatch in the same function - neither is a valid +0x04 control. That is the load/dispatch confusion that has now cost three iterations."
         },
         "asymmetry": "the two slots have clearly different contracts - +0x08 consumes a pointer and clears the field, +0x04 registers a string with flags and a length. That is consistent with a general-purpose service/registry interface rather than a single-purpose class.",
         "not_proven": [
