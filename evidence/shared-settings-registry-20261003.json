@@ -909,7 +909,15 @@
           "cause_1": "a 10-byte lookahead is too short for the `mov reg,[global]` -> `mov tmp,[reg]` -> `call [tmp+imm]` shape, so widening alone did not fix it",
           "cause_2": "**the real error**: the byte-hit offset is the DISPLACEMENT, i.e. the middle of the instruction. Disassembling from there desynchronises, which is why even the 40-byte window emitted nonsense like `call [ebp+0x18]` for a site already known to be a dispatch",
           "so": "reference COUNTS above are valid; every dispatch number produced in this turn is discarded",
-          "how_to_do_it_properly": "snap each hit back to an instruction boundary (resynchronise by finding a preceding prologue or by decoding forward from the nearest known-good instruction start), then decode forward and look for `call [reg+imm]`"
+          "how_to_do_it_properly": "snap each hit back to an instruction boundary (resynchronise by finding a preceding prologue or by decoding forward from the nearest known-good instruction start), then decode forward and look for `call [reg+imm]`",
+          "SECOND_ATTEMPT_ALSO_FAILED_ITS_CONTROL": {
+            "what_i_tried": "snapped each byte hit back to an instruction boundary by trying starts in [hit-6, hit] and accepting the one whose decoded instruction contains the hit address, then decoded 48 bytes forward looking for `call [reg+0xNN]`",
+            "result": "CONTROL FAILED. 0x14088DF4 - independently proven to dispatch at slots +0x04/+0x08/+0x14/+0x28 - came back with **0 dispatches**, and the only slots reported anywhere were nonsense like `c` and `18`, which are not valid offsets.",
+            "verdict": "**EVERY DISPATCH NUMBER FROM THIS ANALYSIS IS DISCARDED, INCLUDING FOR 0x14088E10.** In particular, \"E10 shows no dispatch sites\" is NOT evidence that E10 is unused, and the plan to drop it from the model on that basis is **withdrawn**.",
+            "why_it_still_failed": "the displacement is not necessarily the only match - the same 4 bytes can also occur as an operand elsewhere, and picking \"an instruction that contains the hit\" is ambiguous when several candidates decode cleanly. A correct version needs real instruction boundaries from a known-good start, e.g. disassemble each function from its prologue and record which instructions reference the address.",
+            "what_remains_valid": "the reference COUNTS (E10 = 2 refs @ 0x1402B434 and 0x1405BC9C) are byte-scan facts and stand. E10 is therefore **referenced** and stays in the model. Its dispatch slots are UNKNOWN.",
+            "LESSON": "Two scanner builds failed the same way. **Snap-to-boundary is not boundary recovery** - when several starts decode cleanly you have not found the instruction, you have found an ambiguity. The only reliable fix is to disassemble from known-good instruction starts rather than to search backward from a hit."
+          }
         }
       }
     }
