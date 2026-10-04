@@ -192,7 +192,9 @@ def main():
                         rec = {'n': len(hits) + 1, 'tid': int(ev.tid), 'eip': hex(eip),
                                'module': path, 'module_base': base,
                                'bytes_at_eip': read_bytes(pi.process, eip, 8).hex(' '),
-                               'watch_now': read_bytes(pi.process, WATCH, 4).hex(' ')}
+                               'E20': read_bytes(pi.process, 0x14088E20, 4).hex(' '),
+                               'E28': read_bytes(pi.process, 0x14088E28, 4).hex(' '),
+                               'E2C': read_bytes(pi.process, 0x14088E2C, 4).hex(' ')}
                         hits.append(rec)
                         print('HIT %s' % rec)
             k.ContinueDebugEvent(pi.pid, ev.tid, DBG_CONTINUE)
