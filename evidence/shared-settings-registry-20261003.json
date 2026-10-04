@@ -486,6 +486,15 @@
             "the 86 +0x04 sites (not sampled)"
           ],
           "caveat": "a 24-site sample of 171 (14%); the ratio should not be treated as exact."
+        },
+        "+0x04_SAMPLE_ATTEMPT_ABORTED": {
+          "status": "ABORTED - classifier failed its control; NO cross-site claim is made for +0x04",
+          "result_that_was_thrown_away": "18 sites \"0arg/no-ret\", 5 \"0arg/returns-eax\", 1 \"3arg/no-ret\" - discarded",
+          "control_failed": "the known-good `0x140022BE` classified **0arg/no-ret**, but it demonstrably takes three pushes and stores the returned eax. The control caught it again.",
+          "the_bug": "the argument counter walked backwards from the `call` and stopped at the first non-push — but a `mov ecx, esi` at 0x140022BC sits BETWEEN the pushes and the call, so it counted 0. Arguments are **not necessarily adjacent** to the dispatch.",
+          "pattern_recognised": "this is the same defect as the settings-init registration scan many iterations ago, where `push 0xa ; mov eax,[esi] ; mov ecx,esi ; push 0 ; push key ; call` interleaved a mov and the bounded lookback silently dropped a push. **Argument collection must scan a small window and tolerate interleaved instructions, not stop at the first gap.**",
+          "what_stands": "unchanged - slot +0x04 is characterised at ONE site (0x140022BE: three pushes `(0,0,strlen+1)` and a stored return). The 86-site cross-check remains **open** and this attempt is evidence neither way.",
+          "fix_for_next_attempt": "collect pushes within ~8 instructions before the dispatch, skipping non-push instructions, instead of stopping at the first non-push"
         }
       }
     }
