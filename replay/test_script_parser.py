@@ -10,9 +10,9 @@ import unittest
 
 sys.path.insert(0, r'G:\ws\zlato2re\replay')
 
-from script_parser import (CellGroup, CellGroups, Lexer, PointsEntrance,
-                           UnresolvedDirection, match_cell, parse_cell_groups,
-                           parse_points_entrance, to_int32)
+from script_parser import (CellGroups, Lexer, PointsEntrance, match_cell,
+                           parse_cell_groups, parse_points_entrance,
+                           resolve_direction, to_int32)
 
 
 class TestLexical(unittest.TestCase):
@@ -74,12 +74,27 @@ class TestCellMatcher(unittest.TestCase):
         self.assertFalse(match_cell(b''))
 
 
-class TestDirectionIsUnknown(unittest.TestCase):
-    def test_direction_refuses_to_masquerade_as_an_id(self):
-        d = UnresolvedDirection(b'north')
-        self.assertEqual(str(d), 'north')          # raw token preserved
-        with self.assertRaises(TypeError):
-            int(d)                                  # not silently 0
+class TestDirectionTable(unittest.TestCase):
+    def test_clockwise_enum(self):
+        # ids read from each `je` target's `mov eax, imm` at 0x1401FB1C
+        for tok, want in ((b'UP', 0), (b'UP_LEFT', 1), (b'LEFT', 2),
+                          (b'DOWN_LEFT', 3), (b'DOWN', 4), (b'DOWN_RIGHT', 5),
+                          (b'RIGHT', 6), (b'UP_RIGHT', 7)):
+            self.assertEqual(resolve_direction(tok), want, tok)
+
+    def test_table_is_complete_and_dense(self):
+        ids = [resolve_direction(t) for t in
+               (b'UP', b'UP_LEFT', b'LEFT', b'DOWN_LEFT', b'DOWN',
+                b'DOWN_RIGHT', b'RIGHT', b'UP_RIGHT')]
+        self.assertEqual(sorted(ids), list(range(8)))
+
+    def test_case_sensitive_unlike_cell(self):
+        self.assertEqual(resolve_direction(b'up'), 7)   # not UP
+        self.assertEqual(resolve_direction(b'Up_Left'), 7)
+
+    def test_unknown_is_default_not_an_error(self):
+        self.assertEqual(resolve_direction(b'north'), 7)
+        self.assertEqual(resolve_direction(b''), 7)
 
 
 class TestCellGroups(unittest.TestCase):

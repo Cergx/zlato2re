@@ -11,6 +11,9 @@ lexical    boundary = (byte <= 0x20) OR byte in the 4-byte set '";,  (0x140790C8
            still yields a trailing partial token.
 values     signed base-10 int32 in EAX; acc = acc*10 + (c-0x30); '-' negates,
            '+' is accepted; no FPU instruction anywhere in 0x1406B35E.
+direction  exact, CASE-SENSITIVE ladder (0x1401FB1C) over 8 names:
+           UP=0 UP_LEFT=1 LEFT=2 DOWN_LEFT=3 DOWN=4 DOWN_RIGHT=5 RIGHT=6
+           UP_RIGHT=7; anything unmatched is also 7 - never an error.
 name:      exact, CASE-SENSITIVE whole-token compare (inlined strcmp).
 cell_      bounded CASE-INSENSITIVE compare of the FIRST 5 BYTES (0x14074330).
            This is a PREFIX test: b'cell_12' MATCHES. It is not equality.
@@ -22,11 +25,6 @@ unknown    an unrecognised keyword is SKIPPED silently and parsing continues
 
 UNKNOWN
 -------
-(1) 0x1401FB1C resolves a direction string to an id. It has NOT been decoded,
-    so this module does not invent a mapping -- see UnresolvedDirection below.
-    This is the one fidelity gap that keeps cell_groups: records from being
-    fully populated.
-
 (2) BLOCK SHAPE IS INFERRED, NOT PROVEN. The two `}` call sites are read
     correctly from control flow -- the record-internal one is consumed by the
     expect-literal helper 0x14006778 and falls through to the loop tail, while
@@ -151,26 +149,31 @@ def match_cell(token: bytes) -> bool:
     return len(token) >= CELL_PREFIX_LEN and token[:CELL_PREFIX_LEN].lower() == b'cell_'
 
 
-class UnresolvedDirection(str):
-    """The direction id is UNKNOWN: 0x1401FB1C was never decoded.
+DIRECTION_IDS = {
+    b'UP': 0, b'UP_LEFT': 1, b'LEFT': 2, b'DOWN_LEFT': 3,
+    b'DOWN': 4, b'DOWN_RIGHT': 5, b'RIGHT': 6,
+}
+# UP_RIGHT has no compare of its own and falls through to the default, which is
+# also 7 - so the table is a complete 0..7 clockwise enum (0x1401FB1C).
+DIRECTION_DEFAULT = 7
 
-    Carries the raw token so no information is lost, and refuses to masquerade
-    as a numeric id.
+
+def resolve_direction(tok: bytes) -> int:
+    """PROVEN mapping (0x1401FB1C), an exact CASE-SENSITIVE ladder of strcmps.
+
+    Ids 0..6 are read from each `je` target's `mov eax, imm`; the remaining
+    literal and any unmatched string both yield the default 7. There is no
+    error path - an unrecognised direction is not a parse failure.
     """
-    __slots__ = ()
-
-    def __new__(cls, token: bytes):
-        return super().__new__(cls, token.decode('cp1251', 'replace'))
-
-    def __int__(self) -> int:
-        raise TypeError(
-            'direction id is UNKNOWN: 0x1401FB1C was not decoded. '
-            'Decode it before mapping a direction string to an id.')
+    return DIRECTION_IDS.get(tok, DIRECTION_DEFAULT)
 
 
-def resolve_direction(tok: bytes) -> UnresolvedDirection:
-    """UNKNOWN by construction -- no mapping is invented here."""
-    return UnresolvedDirection(tok)
+def direction_name(tok: bytes) -> str | None:
+    """The token if it is one of the 8 accepted directions, else None."""
+    return tok.decode('cp1251', 'replace') if tok in ALL_DIRECTIONS else None
+
+
+ALL_DIRECTIONS = set(DIRECTION_IDS) | {b'UP_RIGHT'}
 
 
 def expect(lx: Lexer, want: bytes) -> None:
@@ -206,7 +209,7 @@ class CellGroup:
     """12-byte semantic record: x, y, direction."""
     x: int
     y: int
-    direction: object          # UnresolvedDirection -- see module docstring
+    direction: int             # 0..7, see DIRECTION_IDS
 
 
 @dataclass
