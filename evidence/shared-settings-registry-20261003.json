@@ -1175,12 +1175,20 @@
       "NET": "solid: `.data1 >= 0x14091B00` holds 286 distinct strings with 421 immediate references, none of them a file open. Still unknown: what consumes them, now that the `0x1406BE8C` resolver theory is retracted."
     },
     "CRT_FILTER_NARROWS_LITTLE": {
-      "status": "PROVEN_STATIC - the CRT filter barely narrows; the strings are used across MANY functions",
+      "status": "HEURISTIC-BOUNDED - see BOUNDS_ARE_HEURISTIC; direction survives, numbers do not",
       "METHOD": "for each of the 392 distinct functions containing a string-block reference, computed the function bounds (nearest `pushl %ebp; movl %esp,%ebp` back, `retl` forward) and tested the whole body for the stream globals proved earlier: `0x14088E94`, `0x14088E98`, `0x1407C908`, `0x1407C928`.",
       "RESULT": "**24 of 392 are CRT stream plumbing; 368 remain as candidate consumers.** The filter does almost no work, which is itself the finding.",
       "INTERPRETATION": "a narrow dialogue consumer would show up as a *few* functions. **The strings are referenced across 368 distinct functions**, which fits a general identifier/name table consumed throughout the module far better than a dialogue-specific path. The `.cs` strings may be a **shared symbol table** rather than dialogue-only vocabulary.",
       "STRENGTHENS_THE_0_FILE_OPENS_RESULT": "\"0 of 421 are file opens\" was an unvalidated negative. This filter is independent and points the same way: the usage is broad and non-stream, so file I/O plumbing does not explain the population.",
-      "still_not_established": "what any individual consumer DOES with a string, and whether the table is a lookup map, a validation registry, or something else. 368 functions is a candidate set, not a result."
+      "still_not_established": "what any individual consumer DOES with a string, and whether the table is a lookup map, a validation registry, or something else. 368 functions is a candidate set, not a result.",
+      "BOUNDS_ARE_HEURISTIC": {
+        "status": "HEURISTIC-BOUNDED - the 24/392 CRT split is NOT a sound measurement",
+        "problem": "function bounds were found by scanning back for `pushl %ebp; movl %esp, %ebp`. **Leaf functions compiled without a frame pointer have no such prologue**, so their bounds collapsed back to the previous function. Inflated bodies then make a CRT-touch appear where there is none, or hide one.",
+        "EXPOSURE_measured": "of the 421 string-block reference lines, **only 66 have a frame-pointer prologue within 400 lines; 355 do not - 84% of the population at risk.** The file contains 368 `movl %esp, %ebp` occurrences in total, so the matcher works; it simply does not cover most of this population.",
+        "so": "**the \"24 of 392 are CRT plumbing / 368 are candidates\" split must not be quoted as a measurement.** The direction of the original finding is unaffected - 368 >> 24 - but the exact numbers are unreliable, and a body that swallowed a CRT function could inflate the 24.",
+        "how_to_do_it_properly": "use the artifact's symbol annotations (`<Symbol+0x…>`) as exact function starts, or take bounds as **the next symbol annotation after the reference**, not a prologue search. The nearest-export annotation is not an owner, but it IS a reliable boundary marker.",
+        "GENERAL_LESSON": "**a prologue-based function-bounds search silently mis-bounds every frame-pointer-less function.** This is the third bounds-related error this session after the section-tuple `+0x1000` bug and the byte-scan hits. **Measure how much of a population your bounds method covers before quoting its output.**"
+      }
     },
     "ADDRESS_FORM_CORRECTION": {
       "ADDRESS_FORM_CORRECTION": "The per-function listing in an earlier run printed bare numbers like `82197 <- 82474`. Those are **disassembly LINE NUMBERS, not virtual addresses** - they lack the `0x14` prefix. Read them as \"lines 82197..82474\".",
