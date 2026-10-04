@@ -1104,7 +1104,6 @@
       "0x14091C64 LastPhrase": "1 ref - PASS",
       "0x14091B10 RS_StartDialog": "1 ref - PASS"
     },
-    "THE_REGISTRAR": "**0x1406BE8C is the dialogue string registrar** - 110 of the 421 string-block references call it (it also accounts for 110 of the 112 total, so it is almost exclusively a string-table writer). Other callees are minor: `0x14074260` x6, `0x1406AD5A` x5, `0x14005E78` x4, `0x1400607C` x2, `0x14004F64` x2.",
     "METHOD": "searched immediates across the whole `.data1` VA range `$0x1408` **and** `$0x1409` (a `$0x1408`-only pattern would miss every dialogue string, which all sit at `0x14091xxx`).",
     "REGISTRAR_DECODED_0x1406BE8C": {
       "status": "PROVEN_STATIC - 0x1406BE8C decoded; it is a COMPARATOR/PROBE, not an inserter",
@@ -1133,6 +1132,8 @@
         "the layout of those tables"
       ],
       "CAVEAT": "the disassembly labels call targets `GetServerAPI+0x...`, which is just the nearest exported symbol annotating an address - these are internal functions, **not** GetServerAPI code. Do not attribute them to the host boundary."
-    }
+    },
+    "THE_RESOLVER": "**0x1406BE8C is the common dialogue-key resolution entry point, NOT a writer.** It fans one string out to five sub-functions and compares two results for consistency (see REGISTRAR_DECODED_0x1406BE8C). An earlier note here called it \"the dialogue string registrar\" and \"almost exclusively a string-table writer\" - **both are wrong**; the decode shows it does not insert anything. The table layout lives in its callees.",
+    "NAME_CORRECTION": "the key is still usable for grepping (`0x1406BE8C`, 110 of 421 string-block references), but call it the **resolver**, not the registrar."
   }
 }
