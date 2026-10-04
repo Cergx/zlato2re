@@ -4313,7 +4313,25 @@
         "what_the_escalation_is_worth": "it remains a correct **fallback** for a hung or unresponsive instance, and the record now says which method was used. But **the primary path was never broken**, and the data loss last night was caused by ME killing the process with an improvised elevated `taskkill` instead of letting `_stop_capture` run - not by a harness defect.",
         "status": "**VERIFIED** end to end against a live elevated Procmon"
       },
-      "root_cause_of_last_nights_data_loss": "**my own improvisation**, not a harness bug: I killed Procmon with elevated `taskkill` rather than using `_stop_capture`, so no `procmon_stop` evidence was written, the clean-stop branch was skipped, and no CSV was exported. The harness behaved correctly throughout."
+      "root_cause_of_last_nights_data_loss": "**my own improvisation**, not a harness bug: I killed Procmon with elevated `taskkill` rather than using `_stop_capture`, so no `procmon_stop` evidence was written, the clean-stop branch was skipped, and no CSV was exported. The harness behaved correctly throughout.",
+      "CHECK_3_export_csv": {
+        "status": "PARTIAL - fail-closed arm verified; _export_csv is NOT verified and HANGS",
+        "arm_A_fail_closed_VERIFIED": "with `_free_bytes` stubbed to return its error dict, `assert_capture_headroom` **correctly REFUSED** with \"REFUSING CAPTURE: free space could not be determined\". Both arms are now demonstrated: measurable paths pass with a number (four shapes), unmeasurable paths fail closed.",
+        "arm_B_export_FAILED": {
+          "what_happened": "calling `_export_csv` on the verified-stop run dir `runs/stoptest` (a 0.33 GB PML that had stopped cleanly) **hung past a 300s timeout and produced no CSV**.",
+          "side_effect": "**it left Procmon64 running.** The stop had to be done again afterwards. **This is exactly the \"never leave a capture running between experiments\" guardrail failing inside the export step itself** - and it reproduces, in miniature, the shape of the original data loss.",
+          "status": "**UNVERIFIED AND CURRENTLY FAILING.** Not DONE.",
+          "prior_evidence": "the earlier manual `Procmon64 /OpenLog /SaveAs` on a 1.2 GB PML also produced nothing within its window, so **export has failed twice by the same route** - this is not a one-off."
+        },
+        "BUG_IN_MY_OWN_ESCALATION_FIX": {
+          "bug": "`_stop_capture` initialised `escalate = None` but then did `escalate += \"...\"` in the escalation branch. **When the unelevated terminate ran without raising, `escalate` was still None and the concatenation raised `TypeError`** - so the escalation path I added was itself broken, and it failed during the real stop I performed tonight.",
+          "fix": "initialise `escalate = \"\"` so the concatenation is always safe",
+          "status": "fixed; syntax OK; 17/17 tests pass",
+          "lesson": "**I added an escalation path and never exercised it - it broke on first real use.** The path that succeeded was the graceful one, so the bug stayed hidden until the graceful path failed. A fallback is code too, and untested code is worse than none because it looks like coverage."
+        },
+        "CORRECTION_on_the_escalation": "the live test returned `method: unelevated_terminate` and never reached escalation, so **the escalation path remains UNTESTED** - it is now fixed but not verified. Do not claim it works.",
+        "pml_size_note": "in the live test the PML went 402,653,184 -> 352,649,093, i.e. it **shrank** on finalisation. **A size decrease after a clean stop is expected**, not a contradiction - I had previously treated a shrink as suspicious, which was wrong for a finalised backing file."
+      }
     }
   }
 }

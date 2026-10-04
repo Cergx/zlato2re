@@ -315,7 +315,7 @@ def _stop_capture(procmon, pid):
     # the unelevated `-terminate` does not. Escalate rather than leaving a
     # capture running between experiments.
     result = None
-    escalate = None
+    escalate = ""
     try:
         result = subprocess.run([str(procmon), "-terminate", "-quiet"], cwd=ROOT,
                                 stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
