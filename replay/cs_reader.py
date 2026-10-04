@@ -109,33 +109,36 @@ def pass1_scan(buf):
     return recs, cur
 
 
-def _read_tag48(buf, cur, n):
-    """Unrolled -1 chain (0x1403E402..0x1403E4CE) into node+0x24..+0x38.
+def _read_tag48(buf, cur, n, size):
+    """Arm 0x1403E343 (0x1403E343..0x1403E4D2), fully decoded.
 
-    Native stores the CURRENT value, then reads the NEXT dword and tests it for
-    -1; the terminator is consumed by the cursor but never stored.
+    Fixed 5-dword part (cursor += 0x14):
+        buf[0]  -> node+0x0C  (dword)
+        buf[4]  -> node+0x08  (dword)
+        buf[8]  -> node+0x40  (x87 `fld qword` / `fstp qword` - a real float64)
+        buf[16] -> esi, the FIRST -1 test value
+    Then an unrolled `-1`-terminated chain storing into node+0x18, +0x1C, +0x20,
+    +0x24 ... Each block STORES the value already in esi, then reads the next
+    dword, advances the cursor, and exits on -1.
     """
-    if TAG48_LEADING_DWORD:
-        n.dword[F_0C] = _u32(buf, cur)
-        cur += 4
-    first = _u32(buf, cur)
-    n.dword.setdefault(F_0C, first)
-    n.dword[F_24_38[0]] = first
-    cur += 4
-    for off in F_24_38[1:]:
-        v = _u32(buf, cur)
-        cur += 4
-        if v == SENTINEL:
-            n.dwords = [n.dword.get(o) for o in F_24_38]
-            return cur
-        n.dword[off] = v
-    # All six slots filled WITHOUT hitting -1: native then reads ONE more dword -
-    # the terminator - and consumes it. Skipping this read makes the cursor land on
-    # the -1 itself and the next iteration reads it as a tag. Proven by the
-    # re-anchored divergence trace (l0.p100_guard1.age.cs: payload indices 0..6 are
-    # data, index 7 is 0xFFFFFFFF, index 8 is the next tag 22).
-    cur += 4
-    n.dwords = [n.dword.get(o) for o in F_24_38]
+    n.dword[F_0C] = _u32(buf, cur)
+    n.dword[F_08] = _u32(buf, cur + 4)
+    n.f64 = _f64(buf, cur + 8)
+    v = _u32(buf, cur + 16)
+    cur += 0x14
+    vals = []
+    if v != SENTINEL:
+        i = 0
+        while i < 9 and cur + 4 <= size:
+            off = 0x18 + 4 * i
+            n.dword[off] = v
+            vals.append(v)
+            v = _u32(buf, cur)
+            cur += 4
+            if v == SENTINEL:
+                break
+            i += 1
+    n.dwords = vals
     return cur
 
 
@@ -174,7 +177,7 @@ def pass2_populate(buf):
         elif tag <= 47:                    # 0x1403E5E3, empty record
             pass
         elif tag == 48:                    # 0x1403E343 + unrolled -1 chain
-            cur = _read_tag48(buf, cur, n)
+            cur = _read_tag48(buf, cur, n, size)
         elif tag == 49:                    # 0x1403E30B
             n.dword[F_0C] = _u32(buf, cur)
             cur += 8

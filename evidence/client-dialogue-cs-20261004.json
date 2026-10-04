@@ -262,6 +262,20 @@
       "TEST": "**the \"variable-length chain\" reading is FALSIFIED by direct experiment.** Replacing the `F_24_38` cap with `while cur + 4 <= size:` (store at `+0x24 + 4*i`, break on -1) gives **5 clean / 549 stray** - catastrophically worse than the capped version's **434 clean**.\n**So the chain IS bounded at six slots, and \"one extra dword in some records\" was NOT an unbounded chain - it means something else consumes that dword.** The revert to the capped implementation stands at 434/554.",
       "what_the_extra_dword_must_be": "**the 8-vs-9-dword observation is real but its explanation is wrong.** Options still open: (a) an adjacent record boundary is being mis-attributed because a preceding arm mis-strided; (b) tag 22/23 (the strlen arm) has a variable width I have not modelled; (c) the leading dword is itself conditionally consumed. **Do NOT re-open \"unbounded chain\" - it is measured worse.**",
       "method_note": "the cheap empirical test (swap the cap for a real loop, one run) beat a 400-byte disassembly for settling this question in seconds. **Prefer a discriminating experiment over a decode when both are available.**"
+    },
+    "TAG48_TRUE_STRUCTURE__FULL_CONFORMANCE": {
+      "DECODED": "**arm `0x1403E343` fully decoded - my earlier model was wrong in FOUR ways, not off by a field:**\n```\nFIXED 5-dword prefix (add ebx,0x14):\n  buf[0]  -> node+0x0C   (dword)\n  buf[4]  -> node+0x08   (dword)\n  buf[8]  -> node+0x40   (x87 fld qword / fstp qword - a REAL float64)\n  buf[16] -> esi, the FIRST -1 test value\ncmp esi,-1 ; je commit        <- test BEFORE any chain store\nthen unrolled chain -> node+0x18,+0x1C,+0x20,+0x24,+0x28,+0x2C,+0x30,+0x34,+0x38\n     NINE slots, each: store; read next; cursor+=4; test -1\n```\n**Errors corrected: omitted `+0x08`; omitted the `+0x40` float64; started the chain at `+0x24` instead of `+0x18`; and lacked the leading `-1` test before the chain.**",
+      "FLOAT_CLAIM__PARTIALLY_RESTORED": "**the blanket \"not floats\" withdrawal was too broad.** `node+0x40` IS a genuine float64 written by `fld qword`/`fstp qword` at `0x1403E382/0x1403E386` - for tag 48 as well as tags 21/24. **Only the `+0x24..+0x38` window is u32.** Both statements are now scoped correctly.",
+      "RESULT": {
+        "files parsed": "554/555",
+        "header invariant": "554",
+        "pass1 consumes exactly": "554/554",
+        "pass2 clean (no stray -1)": "**554/554**",
+        "stray -1 tags": "**0**",
+        "out-of-range +0x10 links": "**0**",
+        "remaining": "1 file - the known Tier C bad header (`header_word_0 1549490792 != size 2130`), which native rejects in `FUN_14038958` before ever reaching the parser"
+      },
+      "method_note": "**decoding the 400-byte arm beat every heuristic.** The `+0x18` window start, the `+0x08` field, the `+0x40` double and the pre-chain `-1` test were all invisible to the six-block sample I had been fitting to. Worth remembering: **a bounded sample of an unrolled block cannot tell you where the block starts.**"
     }
   }
 }
