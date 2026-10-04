@@ -18,7 +18,7 @@ Last updated: 2026-10-03, on the user's return.
 
 ## Current objective
 
-Recover the gameplay input contract statically while the mode is `USER_ACTIVE_BACKGROUND_ONLY`: establish what Client.dll's input surfaces actually are, and identify candidate breakpoints for a later runtime pass. Runtime confirmation (held keys, movement driving) is deferred and mode-gated.
+Recover the gameplay input contract. **Statically** it is largely done (Client.dll WndProc root `0x120C99D8`, LL keyboard hook `0x120C22D8`, `SetWindowsHookExA` at `0x120C2401`, the `vk*4` table at `0x1212555C`, `VK_UP` proven to move the camera). **Runtime confirmation of movement is now permitted** and is the outstanding half: character movement is still UNKNOWN and only camera movement is proven.
 
 Secondary objective once capture works: recover contracts that unblock multiple subsystems at once (input/event dispatch, scene/world structure, save format), rather than deepening one isolated corner.
 
@@ -27,9 +27,9 @@ Secondary objective once capture works: recover contracts that unblock multiple 
 - Project root `G:\ws\zlato2re` is a git repo; branch `master`. Uncommitted work is substantial and predates this window (see Blockers).
 - Authoritative installs `E:\Games\zlato2`, `E:\Games\zlato22`, `E:\Games\dxwnd` are read-only inputs. `runtime/dxwnd-game` and `runtime/original-game` are Windows junctions to them; never write through them.
 - A project-local disposable runtime exists and works: `python -m automation.disposable prepare|reset`, hash-verified against `runtime/disposable/baseline.json` (69 game files, 2612 DXWnd files).
-- `BLOCKED: needs USER_AWAY_RUNTIME_ALLOWED` — the bounded unmonitored capture path (`python -m automation.render_capture --allow-unmonitored-capture`) launches DXWnd, steals foreground, and captures. It works and is described here for reference only; do not run it in `USER_ACTIVE_BACKGROUND_ONLY`.
-- `BLOCKED: needs USER_AWAY_RUNTIME_ALLOWED` — the Procmon-backed path (`python -m automation.goldenctl monitored-run prepare` then `... continue <run-id>`) likewise launches the game and the monitor. Reference only.
-- `BLOCKED: needs USER_AWAY_RUNTIME_ALLOWED` — `tools/_native_menu_input.py` sends input to a foregrounded game window. Never invoke it in `USER_ACTIVE_BACKGROUND_ONLY`.
+- **AVAILABLE in the current mode** - the bounded unmonitored capture path (`python -m automation.render_capture --allow-unmonitored-capture`) launches DXWnd, takes foreground and captures. Previously gated; the user is away so this is now permitted.
+- **AVAILABLE in the current mode** - the Procmon-backed path (`python -m automation.goldenctl monitored-run prepare` then `... continue <run-id>`), which launches the game and the monitor.
+- **AVAILABLE in the current mode** - `tools/_native_menu_input.py` sends input to a foregrounded game window. It produced the character-creation, gameplay and tutorial evidence files and can do so again.
 - `PROVEN_RUNTIME`: the pipeline captured a validated frame on 2026-10-03 — `runs/20261003T154454.455033Z-render-ca6e5017`, status PARTIAL, backend `desktop`, 1024x768, sha256 `74af2891...`, `hkcu_restored`, `disposable_reset_after`, `external_source_unchanged`, no cleanup errors. Content is the RussoBit-M splash.
 - `PROVEN_RUNTIME`: the foreground gate passes when the user is not using the desktop. All five earlier foreground failures were that condition alone; no code defect was involved.
 - `PROVEN_RUNTIME`: the window is foreground but blank for roughly 12 seconds. Sampling before that produced a 99.95% black "frame" — the earlier PARTIAL result was a blank window, not a rendering failure. `_await_renderable()` now gates capture.
@@ -406,7 +406,7 @@ helper bodies and the 32 message-type semantics as next work, both long since co
    bodies undecoded.
 3. **Settings defaults and types** at `0x14003884`-`0x14003980` for the 74 shared registry keys.
 4. **Physical VK-code to `vk_*` action bindings**; and `[host+0x90]` slot `+0x08` from `GetClientAPI`.
-5. **`BLOCKED: needs USER_AWAY_RUNTIME_ALLOWED`** - the `.cs` parser's last route (the `.data1` table consumer), plus the
+5. **the `.cs`/`.scr` parser** - no longer gated: the token matcher `0x14006544` is decoded (exact case-sensitive strcmp, cursors at `+0x110`/`+0x118`) and `0x1400664C` is the last static gap. Runtime can additionally settle **script file-type routing**, which static analysis cannot.
    held-key sweep, explicit-save trigger and Alt-F12 `Shot*.bmp` test.
 
 **Note:** the authoritative next task is the `Current NEXT` line at the TOP of this file - it is authoritative. The single `Current NEXT` header replaced the
