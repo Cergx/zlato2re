@@ -421,6 +421,14 @@
             "CONCLUSION": "**the in-module computed-write route is ALSO CLOSED.** Server.dll imports the module APIs but uses them only for CPU detection, EXE version reads and an error dialog - never to compute a host address. **Combined with the earlier negatives, no code in Server.dll and no other game module writes `0x14088E28` by any discoverable means.**",
             "what_remains": "**this is a genuine blocker, and it should be recorded as one rather than resolved by another literature search.** The writer either (a) comes from a module not present in these trees, (b) computes the address from an offset TABLE rather than a literal, or (c) runs under instrumentation. **Distinguishing those requires runtime observation of who writes `0x14088E28` - a write watchpoint, which is now the specific, cheap experiment (one address, one load).**\n**Do not re-run the literal searches or the call-site enumeration - all are closed and recorded.**"
           }
+        },
+        "RUNTIME_EXPERIMENT__SPECIFIED": {
+          "GOAL": "**one question: which code writes `0x14088E28`?** Everything else on the load side is traced.",
+          "METHOD": "**a WRITE WATCHPOINT on `0x14088E28` during process load.** Server.dll is FIXED-base (`DllCharacteristics=0`, `ImageBase=0x14000000`), so the address is stable and known before load - ideal for a watchpoint, with no ASLR bookkeeping.",
+          "TOOLING_PRESENT": "**`tools/_native_shared_field_watch.py`** (shared-field watch probe) and `automation/goldenctl.py {inspect,monitored-run}` already exist; `GoldenLand.exe` and `Server.dll` are staged in `runtime/disposable/base/game/`.",
+          "READOUT": "a watchpoint hit names the writing module and instruction directly. **Compare against the closed routes**: if the writer is inside Server.dll, one recorded negative is wrong and must be re-examined; if another module, the address came from an offset table that no literal search could find.",
+          "SAFETY": "**disposable tree only; the authoritative install stays immutable.** Instrumentation must be reversible with verified cleanup; the experiment-owned process terminated only after ownership is verified.",
+          "NOT_YET_RUN": "**this experiment has NOT been executed** - it is specified, not performed. **No claim about who writes the host global is made.**"
         }
       }
     },
