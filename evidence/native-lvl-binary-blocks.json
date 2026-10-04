@@ -1885,13 +1885,27 @@
     "HANDLERS_DECODED": {
       "status": "PROVEN_STATIC - all three state handlers decoded end to end; +0x08 is now genuinely absent",
       "search_scope": "GetServerAPI's own body 0x1405CBF0..ret 0x1405CD2E, plus all three installed handlers decoded from their prologues to their `ret`. **Zero `[edx + imm]` reads in any handler.**",
-      "plus_0x08_VERDICT": "**ABSENT** - and now the claim is earned: previously I had only searched the export body and recorded it UNRESOLVED. The three handlers are the remaining place such a read would live, and they are tiny stubs with none.",
       "0x1405CB94_state_+0x08": "`mov ecx,[0x14088DC4]` -> `mov eax,[ecx]` -> **`call [eax+0x24]`**; then if the global is non-null `push 1 / call 0x1405D3AC` (conditional release), `mov [0x14088DC4], 0` (clears it), `jmp 0x14038CCC`. 25 instructions.",
       "0x1405CBC4_state_+0x0C": "if `[0x14088E14]` non-null -> **`call [eax+0x20]`**; then `mov ecx,[esp+4] / call 0x14007CC4` and the result is stored to **`0x14088E1C`**; then `call 0x1402A2A4`; `ret 4`. 11 instructions.",
       "0x1405CD60_state_+0x04": "`call 0x14042464`, `call 0x1400F924`, then `mov ecx,[0x14088DC4] / mov eax,[ecx] / **`call [eax+0x20]`**; `ret`. 6 instructions.",
       "THE_SIBLING_KEY_WAS_RIGHT": "`native_server_api_handlers_20260914` in native-lvl-binary-blocks.json described 0x1405CB94 calling 0x14088DC4 slot +0x24 with release via 0x1405D3AC, and 0x1405CBC4 calling 0x14088E14 slot +0x20 storing a result at 0x14088E1C. **Every detail checks out.** That record was correct and I nearly overwrote it with an unverified claim - the review that blocked that was right.",
       "NEW_GLOBALS_NOT_IN_THE_HOST_13": "**0x14088E14** (dispatches slot +0x20) and **0x14088E1C** (receives the result of `0x14007CC4`) are touched here but are **not** host-struct members, so they come from somewhere else - open question.",
-      "slot_11_chain_is_separate": "the slot-11 chain (DF0->DEC plus E08/E0C/E10) belongs to the HOST object and is unrelated to these +0x20/+0x24 calls on 0x14088DC4 / 0x14088E14."
+      "slot_11_chain_is_separate": "the slot-11 chain (DF0->DEC plus E08/E0C/E10) belongs to the HOST object and is unrelated to these +0x20/+0x24 calls on 0x14088DC4 / 0x14088E14.",
+      "plus_0x08_NARROWED_VERDICT": {
+        "status": "PROVEN_STATIC (scoped) - +0x08 not found, and the scope is now stated honestly",
+        "scope_of_the_search": "(1) GetServerAPI body 0x1405CBF0..ret 0x1405CD2E; (2) all three state handlers from their prologues to `ret`; (3) **one more level**: the tail-jump target `0x14038CCC` reached from 0x1405CB94, decoded 99 instructions with **no** further tail targets.",
+        "PATTERN_FIXED": "the first pass matched only `[edx + imm]`. **edx is merely the register GetServerAPI happened to use**, so that pattern could not see a handler holding the host elsewhere - my own \"untracked ≠ absent\" rule, repeated. Re-ran over **all GPRs** (eax, ecx, edx, ebx, esi, edi, ebp).",
+        "result": "**Zero `[reg + imm]` reads of +0x08 in any of the three levels.** 0x14038CCC also produced zero `[reg + imm]` hits of any offset at all.",
+        "LIMITATION_stated": "this is **one level deep**. `0x1405CBC4` and `0x1405CD60` call out to 0x14007CC4, 0x1402A2A4, 0x14042464 and 0x1400F924, none of which were searched. So the honest claim is \"**+0x08 is not read by GetServerAPI, its three handlers, or 0x14038CCC**\" - not \"does not exist in this subsystem\".",
+        "so_the_20260914_record": "its single error stands: **+0x08 is not a host field** it copies. The other five it named (+0x04, +0x1C, +0x8C, +0x94, +0xA4) are real, plus +0x10 which it missed."
+      },
+      "SERVER_SIDE_GLOBALS_STILL_OPEN": {
+        "status": "OPEN - globals touched by the handlers that are NOT host-struct members",
+        "0x14088E14": "loaded at 0x1405CBC4 and dispatched at **vtable slot +0x20** (0x1405CBD0). Not one of the 13 host members, so it is populated from elsewhere - source unknown.",
+        "0x14088E1C": "receives the return value of `call 0x14007CC4` at 0x1405CBE2",
+        "0x14088DC4": "the 24,672-byte server context, vtable 0x14092EA0. Dispatched at **slot +0x24** (0x1405CB9C) and **slot +0x20** (0x1405CD72). Released via 0x1405D3AC(1) then cleared.",
+        "note": "these are the SERVER-side objects, distinct from the host object and its slot-11 chain."
+      }
     }
   }
 }
