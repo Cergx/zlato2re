@@ -409,7 +409,13 @@
           "IMPORTS_PRESENT": "**Server.dll DOES import the module APIs:** `GetModuleHandle`, `GetModuleHandleA`, `GetModuleFileName`, `LoadLibrary`, `GetProcAddress` all present (only `GetModuleHandleW`/`GetModuleHandleEx` absent).",
           "IMPLICATION": "**this reopens the static route from inside the module.** Server.dll can obtain a module handle and compute `base + offset` itself, so the computed-write hypothesis is viable in-module; the earlier framing that it \"must come from outside\" is **NOT established.**",
           "NEXT_CONCRETE_STEP": "**find the call site that obtains a handle for Server.dll and adds `0x14088E28`** (or adds a base then indexes the host block at `0x14088E20..0x14088E30`). **The block is several adjacent slots, so a writer populating several at once is likely doing `base+0x14088E20` plus a small index loop - that is the signature to look for. Static, launch-free, and the right next action.**",
-          "VERIFY_WRITE_DISCIPLINE": "**the evidence writer printed \"recorded\" on two occasions while writing NOTHING** (it assigned into a string-valued node). **Verify a write by re-reading the file and asserting the key is present before relying on it or reporting it** - `git status` saying \"nothing to commit\" was the only tell. **The five-route closure has been verified present.**"
+          "VERIFY_WRITE_DISCIPLINE": "**the evidence writer printed \"recorded\" on two occasions while writing NOTHING** (it assigned into a string-valued node). **Verify a write by re-reading the file and asserting the key is present before relying on it or reporting it** - `git status` saying \"nothing to commit\" was the only tell. **The five-route closure has been verified present.**",
+          "CALL_SITES__BOUNDED_TO_7": {
+            "IAT_SLOTS": "parsed the import directory: `GetModuleHandleA` @ `0x140770BC`, `GetProcAddress` @ `0x140770B8`, `LoadLibraryA` @ `0x1407706C`, `GetModuleFileNameA` @ `0x14077020` - all KERNEL32.dll.",
+            "CALL_SITES": "**only SEVEN call sites in the whole module:**\n- `GetModuleHandleA`: `0x1406CC4D`, `0x140700B6`\n- `GetProcAddress`: `0x1406CC5D`\n- `LoadLibraryA`: `0x14073AD0`\n- `GetModuleFileNameA`: `0x1407018D`, `0x1407188C`, `0x14071C8E`\n**this makes the computed-write search bounded and hand-checkable - no further scanning needed.**",
+            "DECODED_SITE__BENIGN": "`0x1406CC4D` + `0x1406CC5D` are adjacent: `push \"KERNEL32\"` -> `GetModuleHandleA` -> `push \"IsProcessorFeaturePresent\"` -> `GetProcAddress`. **A CPU-feature probe, NOT a host binder.** **So the most promising-looking site is benign - checked rather than assumed.**",
+            "REMAINING": "**6 sites left to inspect for a `base + 0x14088E28` store:** `0x140700B6` (GetModuleHandleA), `0x14073AD0` (LoadLibraryA), and the three `GetModuleFileNameA` sites. **This is a bounded, launch-free list - the static route is open, not exhausted.**"
+          }
         }
       }
     },
