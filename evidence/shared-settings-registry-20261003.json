@@ -807,9 +807,7 @@
             ],
             "window_proof": "decoded 67 instructions, 0x1405CBF0 .. 0x1405CCF9; probe 0x1405CC8E PASS",
             "mappings": {
-              "[edx + 0x94] -> 0x14088E2C": "new",
-              "[edx + 0x10] -> 0x14088E20": "new",
-              "[edx + 0x1C] -> 0x14088DE4": "pairing CORRECTED from the earlier (wrong) 0x14088E24",
+              "[edx + 0x1C] -> 0x14088DE4": "ECX-sourced store at 0x1405CC88 (the earlier 0x14088E24 pairing was cross-wired)",
               "[edx + 0x24] -> 0x14088DFC": "name formatter",
               "[edx + 0x34] -> 0x14088E10": "",
               "[edx + 0x40] -> 0x14088E0C": "slot 11, 7 sites",
