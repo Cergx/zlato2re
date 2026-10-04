@@ -380,11 +380,12 @@
         "op_str": "mov dword ptr [0x14088e24], ebx",
         "direction": "STORE (destination is the global)",
         "why_it_missed": "the classifier tested op_str.split(',')[0].startswith('['), but capstone renders the destination as 'dword ptr [0x14088e24]' - it starts with 'dword'. The `, ebx` SOURCE was what distinguished it; direction must be read from the decoded form, not a string prefix."
-      }
+      },
+      "call_sites": "the global is dispatched through at **261 load sites** (259 in the six originally-tracked registers, 2 into ebp), of which 258 reach a dispatch."
     },
     "SLOT_FINGERPRINT_VALIDATED": {
       "status": "PROVEN_STATIC - the host object 0x14088E24 dispatches through **at least 2** vtable slots (lower bound; a phantom +0x00 was withdrawn - see PHANTOM_+0x00_WITHDRAWN)",
-      "method": "at each of the 262 load sites, follow the DOUBLE DEREF (global -> object reg -> `mov vtreg,[objreg]`) and record every `call [vtreg+imm]`",
+      "method": "at each load site of the global, follow the double deref (global -> object register -> `mov vtreg,[objreg]`) across all seven GPRs, and record every `call [vtreg+imm]`. Only indirect CALLS count; field reads are excluded.",
       "why_it_matters": "the interface of a host-supplied, image-unreachable class is now partially recovered from call sites alone - slot 2 (+0x08) is the dominant entry at 171 sites.",
       "caveats": [
         "LOWER BOUND: a slot never used in scanned text cannot appear",
@@ -398,16 +399,18 @@
       },
       "PHANTOM_+0x00_WITHDRAWN": "an earlier version of this record listed a +0x00 slot \"seen at 0x140057E4 - the CONTROL\". **That is wrong and withdrawn**: the control dispatch is `call dword ptr [eax+4]`, i.e. **+0x04**, not +0x00. There is **no evidence for a +0x00 slot** anywhere. The lower bound is therefore **2 slots, not 3**.",
       "control": "POSITIVE CONTROL PASSED: the known dispatch at 0x140057E4 (`call [eax+4]`) is correctly classified as slot **+0x04**. Without this, the zero would have been meaningless.",
-      "strength": "**2 slots, a lower bound.** Coverage of the 255 dispatching sites is complete; the map is still a lower bound because a slot never used in scanned text cannot appear, but there is no unexplained remainder.",
+      "strength": "**2 slots, a lower bound**, from 261 load sites with 258 covered. Not a class layout; it establishes that the object has at least two virtual methods, slot 2 dominant.",
       "not_a_class_layout": true,
       "ACCOUNTING_resolved": {
-        "status": "PROVEN_STATIC - the remainder is classified",
-        "dispatching_sites": "**255** load sites each reach exactly one dispatch: +0x04 x84, +0x08 x171",
-        "chain_breaks": "**4** sites never reach a dispatch, and **all four fail the same way** - the object register is redefined by a `mov` inside the window before any dispatch: 0x14005F0E (edx), 0x140075BA (eax), 0x14038B44 (ecx), 0x1403E4D6 (edx)",
-        "total": "262 references = 261 loads + 1 store. Of the 261 loads, 259 use tracked registers (**255 reach a dispatch, 4 chain-break**) and 2 load into ebp, which was not in the tracked register set.",
-        "control": "0x140057E4 reached: **True** (positive control passes)",
-        "consequence": "the remainder is **2 ebp-loads + 1 store**, not \"3 non-LOAD forms\". Adding ebp to the tracked set is cheap and may recover those 2 sites.",
-        "chain_break_caveat": "the 4 chain breaks are **scanner artifacts, not evidence those sites lack a dispatch** - the register is merely redefined mid-window. The true slot map may be LARGER than 2."
+        "status": "PROVEN_STATIC - final accounting, ebp included",
+        "total": "261 loads + 1 store = 262 references. Of the 261 loads, **258 reach a dispatch** and **3 chain-break** (0x14005F0E, 0x140075BA, 0x1403E4D6).",
+        "slots": {
+          "+0x04 (slot 1)": "87 dispatches, e.g. 0x140022BE",
+          "+0x08 (slot 2)": "171 dispatches, e.g. 0x1400179A (dominant)"
+        },
+        "improvement": "adding **ebp** to the tracked register set recovered 3 sites (255 -> 258 dispatches; slot +0x04 84 -> 87) and cleared one chain break (0x14038B44 now resolves). It had simply been missing from the register list - a coverage bug, not a property of the code.",
+        "control": "0x140057E4 classified as slot **+0x04**: PASS",
+        "residual": "the 3 remaining chain breaks are scanner artifacts - the register is redefined mid-window - so the true map may still be LARGER than 2 slots. They are not evidence those sites lack a dispatch."
       }
     }
   }
