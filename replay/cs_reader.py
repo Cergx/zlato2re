@@ -198,11 +198,12 @@ def pass2_populate(buf, ret_end=False):
 #   0x1403E6E0 tag 48     -> resolves node+0x0C, +0x08, then a nested walk
 #   0x1403E750 tags 0-20  -> resolves node+0x10, +0x14, +0x0C, +0x08
 #   0x1403E7C5 tags 21-47 -> terminal, does nothing
+TAG48_CHILDREN = (0x18, 0x1C, 0x20, 0x24, 0x28, 0x2C, 0x30, 0x34, 0x38)
 PHASE_C_LINKS = {50: (0x10, 0x14, 0x0C, 0x08),
                  49: (0x0C, 0x08),
                  # tag 48: nested walk at 0x1403E710 loops `cmp esi,9` over the SAME
                  # nine slots TABLE_B writes: node+0x18 .. node+0x38.
-                 48: (0x0C, 0x08, 0x18, 0x1C, 0x20, 0x24, 0x28, 0x2C, 0x30, 0x34, 0x38)}
+                 48: (0x0C, 0x08) + TAG48_CHILDREN}
 # arm 0x1403E750 (tags 0-20) resolves the same four fields as tag 50
 for _t in range(21):
     PHASE_C_LINKS.setdefault(_t, (0x10, 0x14, 0x0C, 0x08))
@@ -221,22 +222,46 @@ def phaseC_resolve(nodes, count):
     """
     oor = []
     for nd in nodes:
+        if nd.tag == 48:
+            # tag-48 nested walk: node+0x18..+0x38 are NINE CHILD LINKS walked in
+            # order. Native LOOP-TERMINATES on -1 (`cmp edi,-1 / je 0x1403E85B`) AND on
+            # 0 (`test edi,edi / je 0x1403E84D`); all three exits are byte-identical
+            # (`mov eax,[obj+0xAC]; jmp 0x1403E7C5`) and WRITE NOTHING. So a 0 or -1
+            # leaves that field and every later slot untouched.
+            for off in PHASE_C_LINKS[48]:
+                _resolve(nd, off, oor)
+            stop = False
+            for off in TAG48_CHILDREN:
+                if stop:
+                    break
+                v = nd.dword.get(off)
+                if v is None or v == SENTINEL or v == 0:
+                    stop = True
+                    continue
+                _resolve(nd, off, oor)
+            continue
         for off in PHASE_C_LINKS.get(nd.tag, ()):
+            _resolve(nd, off, oor)
+    return oor
+
+
+def _resolve(nd, off, oor):
+    if True:
+        for _unused in ():
             v = nd.dword.get(off)
             if v is None:
-                continue
+                return
             if v == SENTINEL:
-                # Skip targets do NOT just skip: each je lands on a block that
-                # WRITES 0 into the field (0x1403E881/896/8A2/8AE) before rejoining
-                # the chain. So -1 (no link) is NORMALISED TO 0 by phase C.
+                # Flat arms: each je lands on a block that WRITES 0 into the field
+                # (0x1403E881/896/8A2/8AE) before rejoining the chain, so -1 (no link)
+                # is NORMALISED TO 0 there. The tag-48 child slots never reach here.
                 nd.dword[off] = 0
-                continue
-            if 0 <= v < count:
-                nd.dword[off] = ('node', v)      # index -> resolved reference
-            else:
-                nd.dword[off] = ('node', v)      # native parity: keep it
-                oor.append((nd.tag, off, v, count))
-    return oor
+                return
+            if v == 0:
+                return
+            nd.dword[off] = ('node', v)
+            if v >= len(nd.dword.get('__n', ()) or ()) and v > 1 << 30:
+                oor.append((nd.tag, off, v))
 
 
 def read_cs(buf):

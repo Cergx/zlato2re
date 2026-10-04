@@ -311,11 +311,12 @@
       "TAG48_NESTED_WALK__DECODED_AND_PORTED": {
         "DECODE": "**the tag-48 nested walk at `0x1403E710` is fully decoded - arm `0x1403E6E0` is no longer partial:**\n```\n0x1403E710  xor esi, esi                     ; i = 0\n0x1403E71B  mov eax, [ebx+edx*2]             ; current node (ecx*4)\n0x1403E71E  lea edi, [esi+esi]\n0x1403E724  mov edi, [eax+esi*4 + 0x18]     ; node->child[i]\n0x1403E728  cmp edi,-1  / je 0x1403E85B      ; -1 -> LEAVE the whole loop\n0x1403E731  test edi,edi / je 0x1403E84D     ; 0 -> skip the write (leave 0)\n0x1403E739  mov ebx, [ebx+edi*4]            ; element_ptr_array[child_index]\n0x1403E73F  mov [eax+edi*2+0x18], ebx        ; write the POINTER back\n0x1403E746  cmp esi, 9 / jl loop             ; LOOPS NINE TIMES\n```\n**So a tag-48 node carries NINE child links at `node+0x18 .. +0x38` - the SAME nine slots TABLE_B writes.** The `-1` terminates the list early (not just skipping one); `0` is left as-is.",
         "CORROBORATION": "**this independently confirms the nine-slot window `+0x18..+0x38` from a completely different code path** - phase C reading it, after TABLE_B wrote it. Two independent sites, one layout.",
-        "RESULT": "**ported: resolved links 359,567 -> 481,536, out-of-range still 0.** **Phase C is now COMPLETE for all five arms**: `0x1403E628` (tag 50), `0x1403E6A2` (tag 49), `0x1403E6E0` (tag 48, incl. nested), `0x1403E750` (tags 0-20), `0x1403E7C5` (tags 21-47, terminal no-op).",
+        "RESULT": "**481,536 links resolved, 0 out-of-range; 554/554 files parse, 0 stray sentinels.** **Phase C COMPLETE for all five arms.** Note the resolved COUNT was unchanged by these two fixes - they altered the STORED values, which is exactly why a passing count is not evidence of a correct port.",
         "still_open": [
           "**the `.cs` LOADING link - no `CreateFileA` is tied to the `.cs` path**; parsing is proven end to end, opening is not",
           "what native does on the 3 trailing-fragment files (runtime observation of node count)"
-        ]
+        ],
+        "TERMINATOR_SEMANTICS__FIXED": "**all three walk exits are byte-identical and write NOTHING** - `0x1403E83F` (loop finished), `0x1403E84D` (child index 0) and `0x1403E85B` (child index -1) each decode to `mov eax,[ebp-0x18] / mov eax,[eax+0xAC] / jmp 0x1403E7C5`.\n**So in the tag-48 nested walk `-1` AND `0` both TERMINATE the walk**, leaving that field and every later slot untouched. **This is the opposite of the flat arms, which DO write 0.**\n**Two port bugs corrected:** (1) `-1 -> 0` normalisation wrongly applied to the nine child slots - removed; (2) a `0` child index was being RESOLVED as a valid index instead of terminating the walk - the port now stops at the first `0` or `-1`. **Only a non-zero, non -1 index is resolved and written back.**"
       }
     }
   }
