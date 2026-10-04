@@ -1961,22 +1961,27 @@
       "GENERAL_LESSON": "**a direct-global-load census misses register-forwarded uses.** A member with 0 loads can still be live via the register it was stored from. Before calling anything unused, read the instructions after its store.",
       "E20_IS_CONSUMED_NOT_UNUSED": "**\"never read / carries no behaviour\" was WRONG — it is a property of my metric, not of the field.** The load census counts only *direct global loads* (`movl ADDR, %reg`). Here the value is consumed **immediately, via the register that was just stored**:\n  0x1405CC7F  mov eax, [edx + 0x10]\n  0x1405CC82  mov dword ptr [0x14088E20], eax\n  0x1405CC87  push eax\nSo `0x14088E20` is **cached for later and consumed immediately as an argument**. Do not drop this member, and do not read \"0 loads\" as \"unused\" for any global whose value flows through a register.",
       "SLOT11_SET_VS_TEST_ALL_SITES": {
-        "status": "PROVEN_STATIC - DEFINITIVE across every slot-11 call site: the return value is TESTED, never SET",
-        "method": "from `evidence/native-server-full-disassembly-20260916.txt`: take each exact load address of a host global, decode **forward bounded** to the next `calll *(%reg)`, and read the instruction after it. No prologue search and no fixed-window guessing.",
-        "VERDICT": "**All 22 slot-11 sites consume the return with `testl %eax, %eax` followed by a conditional branch.** There is **no `sete`/`setne`/`setl`, no store of %eax into memory, and no `or`/`and` against a bit** at any of them. **Slot 11 is a pure predicate: it is queried, never set.**",
+        "status": "PROVEN_STATIC - the return value is TESTED, never SET, at every slot-11 site",
+        "COUNT_CORRECTION": "**Six** host globals dispatch slot 11, not five: `DFC`, `E0C`, `DF0`, `DEC`, `E08`, `E10`. `DFC` is one of them - the earlier scanner already showed it at `+0x28` AND `+0x2C`, and 11 of its sites are slot 11. **Only `DF4` is excluded** (0 slot-11 sites).",
         "sites": {
-          "DFC": "11 sites, all `testl`+branch",
-          "E0C": "7 sites, all `testl`+branch",
-          "DF0": "1 site at 0x14057E78 (its fallback partner)",
-          "DEC": "1 site at 0x14057ED6",
-          "E08": "1 site",
-          "E10": "1 site",
-          "DF4": "0 slot-11 sites - consistent with its +0x14 / +0x1C dispatch, so it is NOT a slot-11 provider"
+          "DFC": 11,
+          "E0C": 7,
+          "DF0": 1,
+          "DEC": 1,
+          "E08": 1,
+          "E10": 1,
+          "DF4": 0
         },
-        "fallback_chain_confirmed": "`DF0` at 0x14057E78 and `DEC` at 0x14057ED6 are consecutive - DF0 is called, and its failure path at `0x14057ec0` is exactly DEC's site. **The DF0 -> DEC fallback is confirmed by adjacent instruction addresses.**",
-        "failure_convention": "most sites return 0 (`xorl %eax,%eax`) on the false branch, several return `0xffffffff`; the value is a status/lookup result, never a bit to store.",
-        "CONSEQUENCE": "this retires the earlier \"is the bit SET or TESTED\" open question: **TESTED**. It also means the `BT_ENTS` bitmap link is a READ-side lookup, not a write path - the module asks the host whether a bit index is valid rather than setting it.",
-        "residual": "`BT_ENTS` bit polarity still needs a live consumer; this only settles how the return is USED."
+        "VERDICT": "**All 22 sites consume the return with `testl %eax, %eax` + a conditional branch** - no `sete`/`setne`/`setl`, no store to memory, no `or`/`and` into a bit. **Slot 11 is a pure predicate: queried, never set.**",
+        "THE_GLOBAL_SHORTCUT_FAILED": "A tempting shortcut - \"if the module contains zero `setXxx`, then no site can be setting a bit\" - **does not apply: the module contains 205 `setXxx` instructions** (`sete %dl` at 0x140014D6, `setne %al` at 0x1400E35F, and ~203 more). The matcher was validated against 5,497 `testl` instructions, so the 205 are real. **The \"tested only\" verdict therefore rests on the per-site decode of all 22 sites, not on any module-wide absence.**",
+        "fallback_confirmed": "`DF0` at 0x14057E78 and `DEC` at 0x14057ED6 are consecutive, with DEC landing on DF0's `je` target - the fallback chain is confirmed by adjacent instruction addresses."
+      },
+      "0x14088DF8_NOT_A_BITMAP_YET": {
+        "status": "PROVEN_STATIC - 0x14088DF8 is a major global, NOT a DFC-gated bitmap",
+        "references": "**232** across Server.dll (first at 0x1400F0DA, 0x1400F8A4, 0x14016C2B, ...)",
+        "the_observed_pattern": "at DFC sites 0x140413C3 and 0x14041519, `movl 0x14088df8, %ecx` follows the slot-11 `testl`+branch - so those two predicates gate a DF8 use.",
+        "BUT": "**232 references is not \"gated by DFC slot 11\"** - it is read throughout the module. The two adjacent uses are a local pattern, not the global role. Do not infer the bitmap semantics from them.",
+        "open": "what 0x14088DF8 actually is remains UNKNOWN; it is not one of the 13 host members."
       }
     }
   }
