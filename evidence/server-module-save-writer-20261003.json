@@ -1126,6 +1126,25 @@
           "0x1408FECC"
         ],
         "not_yet_done": "the body continues past 0x140327A3; the chunk loop and state restore are still unread."
+      },
+      "CHUNK_DISPATCH_LOOP": {
+        "status": "PROVEN_STATIC - the save chunk dispatch loop",
+        "THE_PATTERN": "the body repeats a fixed idiom: **push a tag literal, `calll 0x14006544` to read that chunk, and on a non-NULL result call a per-chunk consumer** with the buffer and `this`.",
+        "instances_seen": [
+          "0x140327FF pushl $0x1408FEFC / 0x14032804 calll 0x14006544  (then 0x14032815 pushl $0x22 / calll 0x14006830)",
+          "0x1403282A pushl $0x1408FF28 / 0x1403282F calll 0x14006544  -> success -> 0x14032842 calll 0x14031844",
+          "0x14032854 pushl $0x1408FF18 / 0x14032859 calll 0x14006544  -> success -> 0x1403286C calll 0x140319A0"
+        ],
+        "READER_AND_CONSUMERS": {
+          "0x14006544": "**the chunk reader** - takes the local buffer (`-0x6d0(%ebp)`), a tag literal, and `1`; result tested",
+          "0x14006830": "called with `0x22` (34) right after the first chunk read",
+          "0x14031844": "per-chunk consumer for the chunk at tag `0x1408FF28`",
+          "0x140319A0": "per-chunk consumer for the chunk at tag `0x1408FF18`"
+        },
+        "HEADER_FIELD_BEFORE_THE_LOOP": "`0x140327AC pushl $0x1408FEE4 / calll 0x1400607C` returns a **char pointer**, which is then copied by a **byte-at-a-time loop** (`0x140327D3 movb (%edi),%dl / addl $1,%edi / movb %dl,(%esi) / addl $1,%esi / testb %dl,%dl / jne`) into a stack buffer - i.e. **a C string is copied out of the parsed header**.",
+        "VTABLE_SURFACE": "`0x140327B9 movl $0x1408D770, -0x4a0(%ebp)` - the local object at `-0x4a0` takes vtable **`0x1408D770`**, and `0x140790B8` is pushed before `calll 0x1406BF2A`.",
+        "WHY_IT_MATTERS": "**this is the container reader a reimplementation must match.** The loop is tag-driven and uniform, so a reimplementation can iterate tags and dispatch, rather than hard-coding a chunk order. Two distinct consumers already identified (`0x14031844`, `0x140319A0`).",
+        "OPEN": "the tag literals `0x1408FEFC`, `0x1408FF28`, `0x1408FF18`, `0x1408FEE4` are **not** in the tag table I mapped at `0x1408FF64..0x14090004` - they sit just below it, so **there is at least a second tag block**. Read them before assuming the earlier table is complete."
       }
     }
   },
