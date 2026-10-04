@@ -175,7 +175,7 @@
     "evidence/server-module-save-writer-20261003.json": "its namespace_observation, which described the gv_/cl_ overlap as a shared namespace on the strength of prefix matches alone - now verified by literal identity across both images"
   },
   "open": [
-    "settings: decode a high-frequency site per slot (+0x04 e.g. 0x140022BE, +0x08 e.g. 0x1400179A); add ebp to the tracked registers to recover 2 sites; and determine what ebx at the 0x1405CC68 store is (pointer or flag)"
+    "settings/object 0x14088E24: confirm slot +0x08 is a consume/drain (clear-after-call) and +0x04 a string-register across more of their 171 and 87 sites; distinguish release vs dequeue vs destroy"
   ],
   "not_done": "String content and cross-module identity only. No default values, types, or runtime behaviour were recovered.",
   "username_versus_hero_name": {
@@ -386,7 +386,7 @@
     "SLOT_FINGERPRINT_VALIDATED": {
       "status": "PROVEN_STATIC - the host object 0x14088E24 dispatches through **at least 2** vtable slots (lower bound; a phantom +0x00 was withdrawn - see PHANTOM_+0x00_WITHDRAWN)",
       "method": "at each load site of the global, follow the double deref (global -> object register -> `mov vtreg,[objreg]`) across all seven GPRs, and record every `call [vtreg+imm]`. Only indirect CALLS count; field reads are excluded.",
-      "why_it_matters": "the interface of a host-supplied, image-unreachable class is now partially recovered from call sites alone - slot 2 (+0x08) is the dominant entry at 171 sites.",
+      "why_it_matters": "the interface of this object is now partially recovered from its call sites alone. **It is NOT purely host-supplied**: the store at 0x1405CC68 lies inside the module, in GetServerAPI, so the object is both host-populated and written once locally. Its vtable is still unreachable from the file image, which is why call-site fingerprinting is the working route here.",
       "caveats": [
         "LOWER BOUND: a slot never used in scanned text cannot appear",
         "only `call [reg+imm]` counts; a `mov r,[vtreg+imm]` field read is excluded",
@@ -411,6 +411,36 @@
         "improvement": "adding **ebp** to the tracked register set recovered 3 sites (255 -> 258 dispatches; slot +0x04 84 -> 87) and cleared one chain break (0x14038B44 now resolves). It had simply been missing from the register list - a coverage bug, not a property of the code.",
         "control": "0x140057E4 classified as slot **+0x04**: PASS",
         "residual": "the 3 remaining chain breaks are scanner artifacts - the register is redefined mid-window - so the true map may still be LARGER than 2 slots. They are not evidence those sites lack a dispatch."
+      },
+      "SLOT_SEMANTICS_FROM_HIGH_FREQUENCY_SITES": {
+        "status": "PROVEN_STATIC - argument shape and call pattern read directly at two high-frequency sites",
+        "+0x08 (slot 2, 171 sites)": {
+          "site": "0x1400179A",
+          "code": [
+            "0x14001787  mov eax, dword ptr [edi + 0xC]   ; take a pointer out of a node field",
+            "0x1400178D  test eax,eax / je 0x140017A4      ; NULL guard",
+            "0x14001791  mov ecx, dword ptr [0x14088E24]",
+            "0x14001797  push eax                           ; ONE pointer argument",
+            "0x14001798  mov edx, dword ptr [ecx]",
+            "0x1400179A  call dword ptr [edx + 8]           ; *** dispatch ***",
+            "0x1400179D  mov dword ptr [edi + 0xC], 0       ; field CLEARED immediately after"
+          ],
+          "semantics": "a **drain/consume** call: load the pointer held in the node field, pass it, then **zero the field**. That take-then-clear shape is the signature of a dequeue/release/destroy operation rather than a getter, and the NULL guard before it means an empty slot is a normal state.",
+          "caveat": "INFERENCE from the call pattern, not a name - release vs dequeue vs destroy is not distinguished by these bytes alone"
+        },
+        "+0x04 (slot 1, 87 sites)": {
+          "site": "0x140022BE",
+          "observed": "the surrounding code runs the **same NUL-scan length loop** seen at the string emitter 0x1400116C, then pushes `ecx = strlen+1` preceded by two zeros, then loads the vtable `mov edx,[esi]` before the dispatch.",
+          "argument_shape": "**three pushes: (0, 0, strlen+1)** - the same shape as the settings registration calls (arg1, arg2, key)",
+          "semantics": "string-shaped rather than pointer-shaped: this slot appears to REGISTER or CREATE something from a C string, passing two flags plus a length. The length+1 suggests an explicit NUL terminator being included.",
+          "caveat": "INFERENCE - the argument shape is measured, the role is not"
+        },
+        "asymmetry": "the two slots have clearly different contracts - +0x08 consumes a pointer and clears the field, +0x04 registers a string with flags and a length. That is consistent with a general-purpose service/registry interface rather than a single-purpose class.",
+        "not_proven": [
+          "which of release / dequeue / destroy slot +0x08 performs",
+          "what slot +0x04 creates or registers",
+          "whether all 171 and 87 sites share these shapes (only 2 were decoded)"
+        ]
       }
     }
   }
