@@ -1278,7 +1278,7 @@
               "tokenise via `0x1400664C`",
               "if token[0] == 0x7D `}` -> end of block, jump to loop tail (`0x14031990`)",
               "if token != `name:` -> **SKIP this record**, jump to loop tail (`0x14031975`) - so an unknown keyword is **silently ignored, not an error**",
-              "parse value as a **quoted string** (`pushl $0x22` = `\"`) via `0x14006830`",
+              "copy the name: `pushl 0x1cdc(%eax)` (the shared counter), `leal 0x1a74(%eax)` (name buffer), `pushl &token`, `calll 0x14005E78` -> **appends the name at `[obj+0x1A74]`** (see `obj_0x1CDC_SINGLE_COUNTER` - this is the SAME dword as the record count, not a separate name-length field)",
               "copy the name: `pushl 0x1cdc(%eax)` (current length), `leal 0x1a74(%eax)` (name buffer), `calll 0x14005E78` -> **appends to the name buffer at `[obj+0x1A74]`, length `[obj+0x1CDC]`**",
               "expect literal `{` via `0x14006778`",
               "expect keyword `position` via `0x14006778`",
@@ -1289,8 +1289,8 @@
               "expect literal `}` via `0x14006778`"
             ],
             "RECORD_APPEND": {
-              "capacity": "`cmpl 0x1ce0(%edx),%eax / jge` -> **if count >= capacity the record is DROPPED silently** (no error, no append). `[obj+0x1CE0]` is the capacity, `[obj+0x1CDC]` the count.",
-              "index_math": "`movl %eax,%eax; add; add; leal (%eax,%eax),%ecx; addl %eax,%ecx` = **`ecx = index * 12`**",
+              "capacity": "`0x14031940 movl 0x1cdc(%edx),%eax / 0x14031946 cmpl 0x1ce0(%edx),%eax / 0x1403194C jge 0x14031975` - when the count is **>= `0x1CE0` the append is skipped**: the branch targets the loop tail, and there is **no error path, flag or diagnostic** between the compare and the store. **PROVEN: the record is not stored.** *STRONG_INFERENCE:* that `0x1CE0` is a **capacity** - it is only ever compared against the count, never loaded for any other purpose.",
+              "index_math": "`0x14031957-0x1403195E` = **`ecx = count * 12`**; stores at `0x1A84+12*i` (x), `0x1A88+12*i` (y), `0x1A8C+12*i` (direction id)",
               "LAYOUT": "**12 bytes per cell**: `+0x00` = position.x (`%edi`), `+0x04` = position.y (`%ebp`), `+0x08` = direction id (`%esi`)",
               "field_order": "name -> position(x,y) -> direction; **strictly order-dependent**, enforced by `expect` helpers rather than by a dispatch table",
               "repeated": "**yes** - the outer loop builds an array of these"
@@ -1304,7 +1304,7 @@
             "spin_loop": "`movl $0x32,%eax; addl $-0x1,%eax; jne` at `0x14031A6C` = a **50-iteration loop**; purpose not yet identified (candidate: clearing/initialising the new object)."
           },
           "INFERENCE_WITHDRAWN": "I previously wrote that `points_entrance:` has a **heavier 296-byte frame**, implying a **richer record**. That inference is **withdrawn**: a bigger frame and an SEH prologue do **not** imply more fields. Its record is *structurally different* (a single allocated child object vs a 12-byte packed array), not demonstrably richer.",
-          "numeric_charset_rescoped": "`0x140790D0` (`0123456789.-`) is **not referenced in either handler body**. That remains the whole of the result. **It is NOT proven unused**: `position` is parsed by `0x14006BF4`, which returns two integers and is the obvious candidate for a numeric charset - **that callee has not been checked**, so the charset question is OPEN, not closed.",
+          "numeric_charset_rescoped": "`0x140790D0` (`0123456789.-`) is **not referenced in either handler body** - that is the whole result, and it is **NOT proven unused**: `position` is parsed by `0x14006BF4`, which returns **two integers** and is the obvious candidate for a numeric charset. **That callee is unchecked, so the question is OPEN.**",
           "HELPERS_catalogue": {
             "0x1400664C": "tokeniser (already decoded) - returns the next token",
             "0x14006778": "**expect literal** - consume a specific token, fail the block if absent (used for `{`, `}`, `position`, `direction`)",
@@ -1314,7 +1314,13 @@
             "0x1401FB1C": "**resolve string to id** (direction string -> enum)",
             "0x140057CC": "**allocate child object** `0x140057CC(size, count, 0, 0)`"
           },
-          "IMPLEMENTABLE": "**`cell_groups:` is now sufficient to implement without the disassembly.** `points_entrance:` is sufficient up to its allocation step; the rest needs the main path past `0x14031AA2`."
+          "IMPLEMENTABLE": "**`cell_groups:` is now sufficient to implement without the disassembly.** `points_entrance:` is sufficient up to its allocation step; the rest needs the main path past `0x14031AA2`.",
+          "obj_0x1CDC_SINGLE_COUNTER": {
+            "CONTRADICTION_RESOLVED": "I had written `[obj+0x1CDC]` as the *name length* in one step and as the *record count* in another, both marked proven. **That was my framing error, not a real dual-field layout.** A full sweep of the handler finds **`0x1CDC` written exactly ONCE**: `0x14031951 movl %ecx, 0x1cdc(%edx)` where `ecx = eax + 1`, i.e. the per-record increment.",
+            "the_two_reads": "`0x140318C1 pushl 0x1cdc(%eax)` - passed as an **argument to the name appender** `0x14005E78` together with `ecx = &obj[0x1A74]`. `0x14031940 movl 0x1cdc(%edx),%eax` - compared against `0x1CE0` and used as the **record index**.",
+            "RESOLUTION": "**ONE shared counter, not two fields.** It is coherent as a single counter because **each record appends exactly one name AND one 12-byte entry**, so *N records corresponds to N names*. An implementer should use **one counter**, not two.",
+            "OPEN_CAVEAT": "**`0x14005E78` has not been decoded**, so it is unknown whether the helper *also* increments `0x1CDC` internally. If it did, the counter would advance twice per record and the layout above would be wrong. The single-counter reading is the coherent one and matches the one visible write, but **this remains the open check** on the record layout."
+          }
         }
       }
     }
