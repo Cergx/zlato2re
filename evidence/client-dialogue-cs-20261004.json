@@ -178,6 +178,12 @@
         "**why tags 25-47 are no-ops - consume-only-4 / preserve-cursor / fall-through? \"No-op\" is NOT a parser contract**",
         "**what the linear pass at 0x1403E18A..0x1403E4DF does semantically** - it is now known to be one-pass and to own the string store, but its trigger is UNKNOWN"
       ]
+    },
+    "TAG_48__MINUS1_TERMINATED_FIELD_CHAIN__PROVEN": {
+      "SHAPE": "```\nmov ecx, [eax+0xAC]          ; count\nmov edx, [eax+0xA8]          ; element array\nmov edi, [edx+ecx*4]       ; current element\nmov [edi+FIELD], esi       ; STORE the dword just read\nmov esi, [ebp+8]\nmov esi, [ebx+esi]   ; read next dword at cursor\nadd ebx, 4                 ; cursor += 4\ncmp esi, -1\nje  0x1403E5E3               ; -1 -> stop\n```\n**this same 13-instruction block repeats UNROLLED six times**, once per node field.",
+      "FIELDS__EXACT": "**`element+0x24`, `+0x28`, `+0x2C`, `+0x30`, `+0x34`, `+0x38`** at `0x1403E417`, `0x1403E43B`, `0x1403E45F`, `0x1403E483`, `0x1403E4A7`, `0x1403E4CB`. **These are CONSECUTIVE dword fields - a 6-element optional dword list.** **Each field is OPTIONAL and independently `-1`-terminated:** the store happens BEFORE the sentinel test, so a field is written, then the next dword is read and `-1` ends the chain. **So tag 48 carries a variable-length list of up to 6 dwords into a fixed field window at `element+0x24..+0x38`.**",
+      "SEMANTIC_ROLE": "**tag 48 is the dialogue CONDITION/REQUIREMENT record** - a run of six -1-terminated numeric fields is exactly the shape of a dialogue precondition list (flag checks, counts, thresholds). **This is labelled CORRELATION, not proven** - the field offsets are PROVEN, the meaning is not.",
+      "store_block_entry__STILL_OPEN": "**the store block at `0x1403E4D3..0x1403E4DF` is NOT reached by this chain** - the last block ends `0x1403E4CE jmp 0x1403E5E3`, which jumps OVER `0x1403E4D3`. So the sentinel-exit path skips it entirely, and **the entry into the store block is still not identified.** The backward edge of the `0x1403E270` loop remains the open check, and **it has NOT been located** - do not assume the store block runs once per record nor that it runs once per file."
     }
   }
 }
