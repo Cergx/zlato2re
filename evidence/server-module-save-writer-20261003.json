@@ -1481,6 +1481,13 @@
             "APPARENT_ANOMALIES_EXPLAINED": "an initial scan flagged `level` and `experience_value` as non-integer in `l14_3.p503_alive_plant.scr`. **That was a defect in my regex, not in the data**: the values are `20\\t//48`, i.e. an integer followed by a tab and a `//` comment. **Because the recovered lexical contract splits on `<= 0x20`, the native reads `20` and never sees the comment** - so this CONFIRMS the whitespace boundary rather than contradicting it.",
             "OPTIONAL_BLOCK_PRESENCE": "`weapon` 782/782, `skills` 782/782, `magic` 782/782, `trade_panel` **755/782**, `ai` **754/782**. The two that are not universal exist in the binary as OPTIONAL (`FUN_14006544(..., required=0, ...)`), which is exactly why their absence is legal - **the optional-key gating is corroborated by the corpus.**",
             "CONCLUSION": "**the decompiled grammar and the corpus agree completely.** No disagreement found. The remaining work is the keys after `weapon` and the destination offsets, not a contract correction."
+          },
+          "COMMENT_HANDLING__MEASURED": {
+            "finding": "**there is NO comment syntax for `//` in the binary.** Measured: only **2** inline comments occur after a value in the whole 782-file persons corpus, both in `l14_3.p503_alive_plant.scr`; the other **11,306** are whole-line `//` comments.",
+            "why_// is_not_a_comment": "**`/` = 0x2F is neither a delimiter nor `<= 0x20`** - the proven delimiter set is only `0x27 0x22 0x3B 0x2C` at `0x140790C8..CC`, and 0x2F is outside it. So `//48` is read as an ordinary **token**; nothing strips it. **By contrast `;` = 0x3B IS a delimiter**, so semicolon-style comments would work by construction, and `#` = 0x23 would not.",
+            "why_the_grammar_survives_anyway": "`FUN_14006900(parser, tag)` **searches for a named tag**: it tokenises and inlined-`strcmp`s each token, calling `FUN_140067E4` on a match and `FUN_14006364` (push the token back) otherwise. **A `//48` token simply never matches and is skipped.** Comments are tolerated by the SEARCH shape, not by any comment handling.",
+            "FIDELITY_DIFFERENCE__IMPORTANT": "**this does NOT generalise to the positional grammar.** A positional reader like `cell_groups:` (`name:` `{` `position` `direction` `}`) advances by expect-literal and would **NOT** skip a stray token the same way - an inline comment there would desynchronise it. **So \"comments are harmless\" is true only for the tag-SEARCHING handlers, not for the positional ones.** An implementer must not carry that assumption across grammar shapes.",
+            "STATUS": "**the persons grammar is now fully corroborated; no open comment-handling question remains.**"
           }
         }
       },
