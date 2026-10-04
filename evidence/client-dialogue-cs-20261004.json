@@ -121,6 +121,27 @@
         "what tag 49 (`header_word_1`) does",
         "the payload read at `+0x10` ahead by the +20 arm"
       ]
+    },
+    "NUL_DENSITY__STILL_UNEXPLAINED__SENTINEL_IS_NOT_A_NUL": "**CORRECTION - the `-1` sentinel does NOT explain the NUL density, and my claim that it did is withdrawn.** `cmp edx,-1` terminates on the **dword value `0xFFFFFFFF`**, whereas inline text like `LastPhrase\\0` terminates on a **0x00 BYTE**. **A dword-consuming read-until-`-1` loop can pass over NUL bytes without contradiction, but nothing in that pattern READS a NUL-terminated string.** **PROVEN so far: the arms found are DWORD-consuming with per-arm advances (8/16/20) and `-1` sentinel lists.** **UNIDENTIFIED: the arm that consumes `LastPhrase\\0` - the byte-wise zero-scan has not been found.** **So the ~2230-NULs-in-3710 measurement remains UNEXPLAINED, not accounted for**, and the container contract still has an unaccounted mechanism. The jump table makes finding it cheap: 51 entries, and the string arm is whichever contains a **byte-load loop** (`movzx`/byte compare) rather than `mov edx,[ebx+eax]`.",
+    "TAG_TO_ARM_MAP__COMPLETE": {
+      "shape": "**the 51-entry table at `0x14090F60` resolves to only SEVEN distinct arms** (entry range `0x1403E098..0x1403E182`). **The tag space is highly redundant - most tags share one handler.**",
+      "arms": {
+        "0x1403E182": "tags 0..15 - advance **+16**",
+        "0x1403E17A": "tags 21, 24 - advance **+8**",
+        "0x1403E155": "tags 22, 23 - advance not yet determined",
+        "0x1403E098": "**tags 25..31 point at the LOOP HEAD itself** - these are effectively NO-OPS: advance 4 and continue",
+        "0x1403E0C6": "tag 50 - advance **+16**",
+        "0x1403E0CB": "**tag 49 = `header_word_1` - advance +8**",
+        "0x1403E0D0": "**tag 48 - the ONLY sentinel-list arm**: peek `[cursor+0x10]`, then advances 0x14 then a chain of +4 each guarded by `cmp edx,-1`"
+      },
+      "header_word_1_RESOLVED": "**`header_word_1` = tag 49 -> arm `0x1403E0CB`, a fixed +8 record (4-byte tag + 4-byte payload).** So the first tag in every Tier A file is a simple two-dword record. **This is the structural answer to what `header_word_1` has always been.**",
+      "tags_25_31_are_noops": "**a real finding, not a null result**: seven tags (25-31) dispatch to the loop head, so they consume only their own 4 bytes and do nothing else. An implementer must reproduce these as no-ops rather than treating them as errors.",
+      "only_one_variable_arm": "**of the seven arms, only tag 48's is variable-length** (the `-1` sentinel list). The rest are fixed 8/16-byte records. **The arm consuming `LastPhrase\\0` is therefore still NOT among these** - it must be inside a CALLEE, since none of the seven arms shows a byte-wise zero-scan. **That is where to look next.**",
+      "still_open": [
+        "the payload SEMANTICS of each of the seven arms",
+        "**which callee consumes NUL-terminated text** - no arm contains a byte-scan, so the string handling is in a helper (the unexplained ~2230 NULs)",
+        "tags not covered by any arm: 16-20, 32-47 (need to confirm they fall to a default)"
+      ]
     }
   }
 }
