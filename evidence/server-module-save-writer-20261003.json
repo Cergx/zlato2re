@@ -1245,8 +1245,9 @@
         "0x14031844_shape": "register frame, `subl $0x110` = **272 bytes of locals**, one stack arg at `0x124(%esp)`",
         "0x140319A0_shape": "**SEH-framed** (`pushl $-0x1 / pushl $0x140757ae / movl %fs:0x0`), `subl $0x128` = **296 bytes of locals** - noticeably heavier than the `cell_groups:` handler, consistent with a block carrying more fields.",
         "STILL_OPEN": [
-          "the full keyword list per block and each field's target offset - only the first keyword of `0x14031844` is identified so far",
-          "whether `0x140790D0` (`0123456789.-`) is consumed by `0x140319A0` - still HYPOTHESIS"
+          "each keyword's **conversion helper, field order, required/optional/repeated status and target offset** - the *literal inventory* is complete (see EXHAUSTIVE_LITERAL_SWEEP); only the field semantics remain",
+          "behaviour on an unknown or missing keyword",
+          "`0x140790D0` (`0123456789.-`) - **NOT consumed by either handler** (tested and resolved). Its global consumer is **UNKNOWN**; a whole-image search has not been done, so it is neither proven used nor dead."
         ],
         "lexical_plus_grammar_status": "**the lexical layer is DONE** and the block/record structure is now recovered; the per-field layout is the remaining work and needs a longer decode of both handlers.",
         "keywords_and_terminator_VERIFIED": "**`0x1408FF48` = `name:`** (bytes `6e 61 6d 65 3a`, NUL at +5) and **`0x1408FF50` = `}`** (byte `0x7d`). Both are strcmp targets in `0x14031844`, and `name:` also appears in `0x140319A0` - so **the two blocks share the same record terminator and first field key**. The block end is checked twice: by the immediate `cmpb $0x7d` and by a strcmp against the `}` literal.",
