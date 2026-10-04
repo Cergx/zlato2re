@@ -560,5 +560,17 @@
     "CONSEQUENCE__TIER_C_IS_RETIRED": "**there is NO third format.** The \"1 malformed Tier C file rejected by `FUN_14038958`\" in the pinned corpus is **a damaged copy of the Tier B file `l9.p610_5alivecitizen`**, missing its leading size dword. **The three-tier model (Tier A / Tier B / Tier C) collapses to TWO tiers: A and B.** The pinned corpus contains a locally corrupted artifact, and the shipped build has no malformed `.cs` at all.",
     "CORPUS_HYGIENE": "**the pinned corpus at `runtime/disposable/pak/extracted/dialogs` is not a faithful copy of `scripts.pak`** - 1 of 555 files is damaged. Any conformance run against it must exclude that path, and future work should prefer the fresh extraction. Re-verified here by extracting `scripts.pak` alone into `.tmp/baseonly`: **554 identical, 1 damaged, 0 missing.**",
     "PRIORITY": "**this raises the Tier B work further**: Tier B is the ONLY undecoded format, and the one file that looked like a third format was a corrupted Tier B instance all along."
+  },
+  "CS__TIER_B__CORRECTED__6_IN_BOTH_REVISIONS__PATCH_DOES_NOT_ADD_TIER_B": {
+    "MEASURED_ALL_THREE_TREES": {
+      "FRESH-BASE (scripts.pak alone)": "A=549, B=6, errors=0",
+      "PINNED (runtime/disposable/...)": "A=549, B=5, **ERROR=1**",
+      "PATCHED (shipped)": "A=550, B=6, errors=0"
+    },
+    "RETRACTION_1__PATCH_DOES_NOT_ADD_A_TIER_B_FILE": "**PREVIOUSLY CLAIMED AND NOW WITHDRAWN:** that `l9.p610_5alivecitizen.d610.age.cs` was \"NEW in the patch\" and therefore \"one of the 7 DIFF files\" / \"the patch-added Tier B file\". **It is in NEITHER list.** Parsed in isolation it is **Tier B in the BASE archive too**. The apparent 5 -> 6 rise was an artifact of the PINNED corpus holding a corrupted copy that raised `CsError: header_word_0 1549490792 != size 2130` and was therefore counted neither way.",
+    "RETRACTION_2__TIER_B_IS_6_IN_BOTH_REVISIONS": "**Tier B is 6 files in BOTH the base archive and the shipped patched tree.** The patch adds exactly one dialogue file, `old_test.age.cs`, which is **Tier A** (`header_word_1 = 0x31`).",
+    "NO_ORDER_DEPENDENCE": "**the suspected order-dependence was tested and does NOT exist.** The disputed file parses in isolation from a fresh base extraction as `tier=B, nodes=0`, identically to its patched copy. **No cross-file state in `cs_reader`; classification is per-file.** The 550A/6B and 549A/6B splits are position-independent and correct.",
+    "WHAT_SURVIVES": "the substantive finding is unchanged and now better supported: **Tier B is live shipped content present in BOTH revisions (6 files), and the reader returns an EMPTY NODE LIST for all 6.** It is not reachable-only-in-patch, but it is definitely shipped - so the deprioritisation stays retired and decoding it remains the highest-value item in the slice.",
+    "CORPUS_WARNING_STRONGER": "**the pinned corpus is provably defective and must not be used for conformance**: it contains a file that RAISES rather than returning a tier. Prefer `.tmp/baseonly` (clean) or `.tmp/patched` (shipped)."
   }
 }
