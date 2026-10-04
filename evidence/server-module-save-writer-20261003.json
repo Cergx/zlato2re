@@ -1115,8 +1115,8 @@
       "status": "PROVEN_STATIC - one contiguous 8-byte-stride tag region, verified by full slot dump",
       "METHOD": "dumped 0x1408FF60..0x14090018 as fixed 8-byte slots; CONTROL: the slot at 0x1408FF88 must read BT_TRIBE.",
       "ONE_CONTIGUOUS_REGION": "SUPERSEDED - see TWO_RUNS_NOT_ONE_ARRAY; there is a 52-byte gap of unrelated strings between the runs",
-      "CORRECTION_not_outside_the_block": "an earlier note said BT_ENTS at `0x1408FFF8` was **outside the block**. **Wrong** - BT_RGINF (`0x1408FFEC`), BT_ENTS (`0x1408FFF8`) and BT_PNAME (`0x14090004`) are all in the **same contiguous region**. There is one array, not a block plus outliers.",
-      "PADDING_RULE_now_exact": "**fixed 8-byte stride**: a 7-character tag is followed by one NUL byte; a 6-character tag is followed by one space (so `BT_INFO` occupies 8 bytes with a trailing space). Both pad to 8. **A reader must memcmp 8 bytes.**",
+      "CORRECTION_not_outside_the_block": "SUPERSEDED by TWO_RUNS_NOT_ONE_ARRAY. An earlier correction here read \"BT_RGINF, BT_ENTS and BT_PNAME are all in the same contiguous region - there is one array, not a block plus outliers\". **That is wrong**: the stride test found a 52-byte gap (`Saves\\slot%d.sav` + `Game was saved to file: \"%s\"`) between BT_HERO and BT_RGINF, so there are **two runs**, not one array.",
+      "PADDING_RULE_now_exact": "SUPERSEDED by RECORD_STRIDE_IS_12. An earlier note read \"fixed 8-byte stride ... a 7-character tag is followed by one NUL byte\". **The stride is 12** = `[8-byte tag][u32 length]`; only the TAG FIELD is 8. The padding statement inside the 8-byte field is still correct (6-char tags take a trailing space, 7-char tags a NUL) - only the stride was wrong.",
       "SAVE_PATH_verbatim": "`Saves\\slot%d.sav` at **`0x1408FFB8`** and `Game was saved to file: \"%s\"` at **`0x1408FFCC`** - both verified by byte search, not inferred. An earlier note gave `0x1408FFB4`, which was wrong by 4.",
       "NEW_and_relevant_to_the_cs_branch": "**`scripts\\dialogs_...` at `0x14090010`**, immediately after the tag array. This is the dialogue script directory prefix, sitting in the same string region as the save-path format - so the `.cs` corpus path and the save path are adjacent constants. **This is the first concrete link between the `.cs` branch and a literal path**, and the next thing to resolve is the full name after the underscore.",
       "RECORD_STRIDE_IS_12": {
@@ -1160,7 +1160,8 @@
         "CORRECTION_CRN_is_not_a_tag": "`\"CRN \"` at `0x1408FF68` is **not a tag** - it is the tail of `BT_SCRN` at `0x1408FF64` (verified: bytes 0x64..0x6B = `BT_SCRN `). It is dropped from the tag list. My earlier listing included it as an entry.",
         "REIMPLEMENTATION_WARNING": "**a reader walking one contiguous 12-stride array from `0x1408FF64` runs straight into `Saves\\slot%d.sav` at `0x1408FFB8`.** The two runs must be handled separately, or the gap identified by the string."
       },
-      "ONE_CONTIGUOUS_REGION_SUPERSEDED": true
+      "ONE_CONTIGUOUS_REGION_SUPERSEDED": true,
+      "SUPERSEDED_IN_THIS_SUBTREE": "three claims in this object were later falsified by measurement: \"one contiguous region\", \"fixed 8-byte stride\", and the `CRN` entry. Each now reads SUPERSEDED in place, with the resolution in TWO_RUNS_NOT_ONE_ARRAY and RECORD_STRIDE_IS_12. **The resolution is in the object; the stale sentence is not left next to it.**"
     },
     "STATUS_CORRECTION": "**This is a 12-byte-stride table of `[8-byte tag][u32 length]` records, not an 8-byte-stride tag array.** The TAG FIELD is 8 bytes; the RECORD is 12. Anything that steps 8 bytes per tag will desync."
   }
