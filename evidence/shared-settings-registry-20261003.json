@@ -768,14 +768,14 @@
         "status": "PROVEN_STATIC - the complete GetServerAPI struct copy, decoded from the true start of the block",
         "range": "approximately 0x1405CC80 - 0x1405CCCF, immediately before `call 0x14003884` (the settings init)",
         "complete_map": {
-          "[edx + 0x24] -> 0x14088DFC": "the name formatter (slot 10) found this iteration",
+          "[edx + 0x1C] -> 0x14088E24": "the factory-forwarder object (`call [ecx+4]` at 0x140057CC) - **now known to be a struct member too**, at store 0x1405CC68",
+          "[edx + 0x24] -> 0x14088DFC": "the name formatter (slot 10)",
           "[edx + 0x34] -> 0x14088E10": "not yet characterised",
-          "[edx + 0x40] -> 0x14088E0C": "slot 11 query, 7 sites - (key, &index) -> status",
-          "[edx + 0x4C] -> 0x14088E08": "slot 11, 1 site, 2 args",
-          "[edx + 0x70] -> 0x14088DF0": "slot 11, primary lookup provider (falls back to 0x14088DEC)",
-          "[edx + 0x74] -> 0x14088DEC": "slot 11, fallback provider",
-          "[edx + 0x84] -> 0x14088DF4": "the outlier - slots 1, 2, 5, 7",
-          "also seen above 0x1405CC80": "0x14088DE4 and 0x14088E20 (targets partly outside this window)"
+          "[edx + 0x40] -> 0x14088E0C": "slot 11, 7 sites",
+          "[edx + 0x4C] -> 0x14088E08": "slot 11, 1 site",
+          "[edx + 0x70] -> 0x14088DF0": "slot 11 primary lookup",
+          "[edx + 0x74] -> 0x14088DEC": "slot 11 fallback lookup",
+          "[edx + 0x84] -> 0x14088DF4": "the outlier - slots 1, 2, 5, 7. NOTE: copied via **edx**, not ecx, so the ecx-only extractor misses it (see KNOWN_GAP)"
         },
         "consequence": "the host hands over **at least 7 interface pointers**, not 5. Four of them are consumed through **slot 11 alone**, one formats names (slot 10), and one - 0x14088DF4 - uses four different slots and is the structural outlier.",
         "not_proven": [
@@ -792,7 +792,15 @@
           ],
           "conclusion": "**0 bad opcodes does not mean correctly aligned** - it bit me again here. The failure here is in the extractor pattern, not the disassembly. Rather than spend more iterations on it, the verified direct decode stands as the source of truth.",
           "future_work": "if this is automated later, match on `\\[edx \\+ 0x[0-9a-f]+\\]` with flexible whitespace, and **pin a positive control** - the run must report the known `[edx + 0x24] -> 0x14088DFC` pair - or its zero is meaningless."
-        }
+        },
+        "automated_extraction_NOW_WORKS": {
+          "status": "PROVEN_STATIC - extractor runs, with a passing positive control",
+          "the_bug_that_ate_four_iterations": "capstone's `op_str` EXCLUDES the mnemonic: it renders `ecx, dword ptr [edx + 0x24]`, not `mov ecx, ...`. Both regexes required a leading `mov `, so they matched **nothing** while the decode reported 0 bad opcodes.",
+          "fix": "match the operand text alone (`^ecx, dword ptr \\[edx \\+ (0x..)\\]`) and anchor the decode at the KNOWN function start 0x1405CBF0, not a guessed address",
+          "control": "the run asserts the hand-verified pair `[edx+0x24] -> 0x14088DFC` is present - **PASS**",
+          "KNOWN_GAP": "the extractor only matches the ECX idiom, so **[edx + 0x84] -> 0x14088DF4 is MISSED** - that pair copies through EDX. It is included in the table above from direct decode. A complete extractor should accept either register."
+        },
+        "RESOLVES_an_earlier_anomaly": "**0x14088E24 is a struct member**, at field +0x1C - which is why the store at 0x1405CC68 exists. That reconciles the earlier \"262 loads / 0 stores\" anomaly, where the store was initially missed by the same broken store-detection."
       }
     }
   }
