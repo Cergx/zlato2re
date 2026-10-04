@@ -2007,6 +2007,34 @@
       "0x14091B10 RS_StartDialog": "1 ref - PASS"
     },
     "THE_REGISTRAR": "**0x1406BE8C is the dialogue string registrar** - 110 of the 421 string-block references call it (it also accounts for 110 of the 112 total, so it is almost exclusively a string-table writer). Other callees are minor: `0x14074260` x6, `0x1406AD5A` x5, `0x14005E78` x4, `0x1400607C` x2, `0x14004F64` x2.",
-    "METHOD": "searched immediates across the whole `.data1` VA range `$0x1408` **and** `$0x1409` (a `$0x1408`-only pattern would miss every dialogue string, which all sit at `0x14091xxx`)."
+    "METHOD": "searched immediates across the whole `.data1` VA range `$0x1408` **and** `$0x1409` (a `$0x1408`-only pattern would miss every dialogue string, which all sit at `0x14091xxx`).",
+    "REGISTRAR_DECODED_0x1406BE8C": {
+      "status": "PROVEN_STATIC - 0x1406BE8C decoded; it is a COMPARATOR/PROBE, not an inserter",
+      "prologue": "standard frame, saves ebx/esi/edi; two stack args: `0x8(%ebp)` = the `.data1` string, `0xc(%ebp)` = a caller-supplied context",
+      "body": [
+        "0x1406BE92  pushl 0x8(%ebp)        ; the string",
+        "0x1406BE95  calll 0x1406F650        ; -> %eax, kept in %edi   (lookup A on the string)",
+        "0x1406BE9A  movl 0xc(%ebp), %esi   ; arg2 -> %esi",
+        "0x1406BE9F  pushl %esi / calll 0x1406CACF",
+        "0x1406BEA5  pushl %esi / calll 0x1406EDEF   ; -> %ebx",
+        "0x1406BEAB  pushl %esi, %edi, $0x1, 0x8(%ebp) / calll 0x1406AAE2  ; -> stored to 0x8(%ebp)",
+        "0x1406BEB9  pushl %esi, %ebx / calll 0x1406EE7C",
+        "0x1406BEC3  pushl %esi / calll 0x1406CB21",
+        "0x1406BEC9  addl $0x28, %esp       ; five callees, stdcall",
+        "0x1406BECE  cmpl %edi, 0x8(%ebp)   ; compare the intermediate against lookup A",
+        "0x1406BED3  sete %al",
+        "0x1406BED6  decl %eax             ; 0 on match, 0xFFFFFFFF on mismatch",
+        "0x1406BED9  retl"
+      ],
+      "RETURN_CONVENTION": "**0 on match, -1 (0xFFFFFFFF) on mismatch.** `sete %al; dec %eax` turns 1->0 and 0->-1. The same convention as the `movl $0xffffffff` failure returns seen at slot-11 call sites, so this is the module's standard not-found sentinel.",
+      "WHAT_IT_IS": "It does **not** insert into the string table. It pushes the same string through **five different sub-functions** (0x1406F650, 0x1406CACF, 0x1406EDEF, 0x1406AAE2, 0x1406EE7C, 0x1406CB21) and then **compares two of the results for consistency**. So it is a **multi-table lookup or self-check**, noting that the same name must resolve consistently across several tables.",
+      "WHY_THAT_MATTERS": "this is why one global had ~110 call sites: `0x1406BE8C` is the **common entry point for resolving a dialogue key**, fanning out to five tables. That is the hook the `.cs` parser route needed - the string block is consumed through this, not by a single inserter.",
+      "NOT_YET_KNOWN": [
+        "what each of the five sub-functions returns (indices? handles? pointers?)",
+        "which of them is the table the `.cs` parser reads",
+        "the layout of those tables"
+      ],
+      "CAVEAT": "the disassembly labels call targets `GetServerAPI+0x...`, which is just the nearest exported symbol annotating an address - these are internal functions, **not** GetServerAPI code. Do not attribute them to the host boundary."
+    }
   }
 }
