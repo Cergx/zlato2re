@@ -438,6 +438,7 @@
       "what_this_means": "**the `.cs` load path is entered from exactly the 2 functions already traced (`FUN_14043EAC`, `FUN_140441D8`), both of which format `scripts\\dialogs\\%s.cs`.** The 5 untraced callers are **not established as `.cs` consumers** and should not be counted as unexplored `.cs` open/read paths.",
       "caveat": "a 0x400-byte window is a heuristic: a caller could build the path further back. **This narrows the claim, it does not prove absence.** But it removes the unfounded \"7 `.cs` entry points\" assertion.",
       "VALIDATED_WITH_A_POSITIVE_CONTROL": "**the scan was validated against a known positive before its negatives were trusted.** Control: `0x14044419` must find the `.cs` push `292` bytes back - **it returns `0x14043EE2` and `0x140442F5`.** The first pass used a 0x100 window and **missed it**; the 0x400 window caught it; a 0x1000 re-check also finds it.\n**With the control passing, the five negatives were re-run at 0x1000 (4x the original window) and all five remain negative.** So \"2 of 7 callers carry a `.cs` path\" rests on a scanner demonstrably able to find one at that distance, not on a blind window.\n**This is the same discipline as the byte-load control earlier in this slice - a zero is only meaningful when the matcher has been shown to fire.**"
-    }
+    },
+    "__writer_selftest__": null
   }
 }
