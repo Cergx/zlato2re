@@ -1049,13 +1049,20 @@
             "moderate": "DFC (24, the name formatter), E2C (36), E28 (12)",
             "light": "E0C (7), DF4 (4), DE4 (2)",
             "minimal": "E10, E08, DF0, DEC - 1 load each",
-            "zero": "E20 (+0x10) - 0 loads"
+            "zero": "E20 (+0x10) - 0 DIRECT loads, but consumed as a call argument; **not dead**"
           },
           "WHAT_THIS_DOES_NOT_ANSWER": "a write census says **who populates** each member, **not what a caller does with a slot-11 return value**. The open question - is slot 11's bit SET or merely TESTED - needs the instruction **after** each `calll *0x2c(%eax)` (a `sete`/`setne`/`setl` means set; a bare `test`+branch means only tested). Not answered here.",
           "KEY_FINDING_corrected": "**Every member has exactly one store** (its GetServerAPI copy), so the census is internally consistent. Usage tiers: E24 261 loads, E30 137, E2C 36, DFC 24, E28 12, E0C 7, DF4 4, DE4 2, E10/E08/DF0/DEC 1 each, and E20 0 direct loads. **E20 is NOT unused - see CORRECTION_not_write_only.**",
           "zero_loads_meaning": "**0 direct loads means \"never loaded directly from the global\", NOT \"unused\".** Only E20 scored zero; it is consumed through the register it was stored from, as a call argument. A reader must not see the old WRITE-ONLY label - the table row now carries the consumer.",
-          "CORRECTION_not_write_only": "**\"never read / carries no behaviour\" was WRONG — it is a property of my metric, not of the field.** The load census counts only *direct global loads* (`movl ADDR, %reg`). Here the value is consumed **immediately, via the register that was just stored**:\n  0x1405CC7F  mov eax, [edx + 0x10]\n  0x1405CC82  mov dword ptr [0x14088E20], eax\n  0x1405CC87  push eax\nSo `0x14088E20` is **cached for later and consumed immediately as an argument**. Do not drop this member, and do not read \"0 loads\" as \"unused\" for any global whose value flows through a register.",
-          "GENERAL_LESSON": "**a direct-global-load census misses register-forwarded uses.** A member with 0 loads can still be live via the register it was stored from. Before calling anything unused, read the instructions after its store."
+          "GENERAL_LESSON": "**a direct-global-load census misses register-forwarded uses.** A member with 0 loads can still be live via the register it was stored from. Before calling anything unused, read the instructions after its store.",
+          "E20_IS_CONSUMED_NOT_UNUSED": "**\"never read / carries no behaviour\" was WRONG — it is a property of my metric, not of the field.** The load census counts only *direct global loads* (`movl ADDR, %reg`). Here the value is consumed **immediately, via the register that was just stored**:\n  0x1405CC7F  mov eax, [edx + 0x10]\n  0x1405CC82  mov dword ptr [0x14088E20], eax\n  0x1405CC87  push eax\nSo `0x14088E20` is **cached for later and consumed immediately as an argument**. Do not drop this member, and do not read \"0 loads\" as \"unused\" for any global whose value flows through a register.",
+          "SLOT11_SET_VS_TEST_SEARCH": {
+            "status": "INCONCLUSIVE - the pattern I used was wrong; do NOT read this as \"no slot-11 dispatches\"",
+            "what_i_tried": "load the host global into a register, then within 13 lines load `(%reg)` into a second register, then within 3 lines look for `calll *0x2c(%vt)`. That shape returned **nothing** for DFC/DF0/DEC/E08/E0C/E10/E14, even though E0C slot 11 at 7 sites is independently verified.",
+            "why": "the real vtable fetch is not `movl (%obj), %vt` immediately after the global load - arguments and setup sit between them, so the fixed line windows miss it.",
+            "HOW_TO_DO_IT": "decode each known dispatch function from its **prologue** and read the instructions there. Verified sites to start from: E0C (7 sites), DFC slot +0x28 at the name-formatter caller.",
+            "ALSO_NOTE": "a bare grep for `calll *0x2c(` gives **50 hits**, almost all unrelated vtables in FP code - the offset alone means nothing without the receiver."
+          }
         }
       }
     }
