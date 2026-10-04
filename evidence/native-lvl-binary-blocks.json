@@ -1824,7 +1824,7 @@
   "native_client_renderer_format_forwarded_context_boundary_20260916": "The 0x12028584 and 0x120285EA paths read source contexts from object fields +0x48 and +0x4C, then pass each source context's +0x94 list into 0x12006CFC. Static assignments in the scanned Client.full.dis show these fields are commonly initialized/copied as part of a repeated context-family object layout (for example, paired +0x44/+0x48/+0x4C/+0x50/+0x54 writes and field-to-field copies), but the reviewed chain does not reach 0x120061F4 or identify a CSX filename/resource family. The 0x00FF00FF value is therefore non-discriminating. Forwarded-context identity remains an explicit unresolved boundary; exact table comparison is not claimed.",
   "native_client_renderer_related_csx_producer_20260916": "A separate producer at 0x12028B0E calls 0x12015C04 with ECX=-0x18, where -0x18 is a freshly allocated/constructed context from 0x12003F58 followed by constructor 0x12019E44. The loader returns status in EAX; the context is not returned. After successful loading, 0x12028C98..0x12028CA4 stores locals derived from -0x18 into an outer dynamic record at base [object pointer loaded at instruction 0x12028C70]+index*0x10, specifically record fields +0x04/+0x08/+0x0C/+0x10. This proves a real CSX producer and context propagation into that record family, but the stored record base is not proven to alias the 0x12028584 outer object's +0x48 field. It is related producer evidence only; no exact table identity claim follows.",
   "SUPERSEDED_20261004_getserverapi_host_field_list": {
-    "status": "partially resolved: state-table installs CONFIRMED (old record right); four field offsets UNRESOLVED",
+    "status": "RESOLVED against the 20260914 record: it was mostly right; my table was incomplete",
     "the_verified_list": "+0x1C, +0x24, +0x34, +0x40, +0x4C, +0x70, +0x74, +0x84, +0x8C  (9 members)",
     "evidence": "evidence/shared-settings-registry-20261003.json -> DISPATCH_TABLE_RECOVERED_CORRECTLY",
     "NOT_supERSEDED_THESE": "the rest of this record STANDS and is independently corroborated elsewhere in this same file: the created object 0x14088DC4 (24,672 bytes via `push 0x6060` / `call 0x140057CC`, initialised by 0x1405CD78), stored to the global at 0x1405CD01 and to **state +0x10** at 0x1405CD1E where `edx = [ebp-0x18] = [ebp+0xC]` - the **second** export argument, the server API table, a DIFFERENT object from the host. `native_server_api_handlers_20260914` describes 0x1405CB94 calling 0x14088DC4 slot +0x24 with release via 0x1405D3AC; that is consistent with this decode.",
@@ -1837,13 +1837,6 @@
       "LESSON": "**before calling a claim an error, locate the instructions that would implement it, and decode from a known-good boundary.** Third instance today: \"E24 is not a struct field\", \"no second copy block\", this.",
       "ADDRESS_CORRECTION": "The instruction addresses are **0x1405CC3B, 0x1405CC42, 0x1405CC49** - from the decode anchored at the known-good boundary 0x1405CC35. The earlier byte-pattern offsets 0x1405CC3E/45/4C are **displacement bytes, NOT instruction starts**, and must not be quoted as addresses. Same class as the earlier `op_str`-includes-no-mnemonic mistake: a plausible-looking number that is not the thing it claims to be.",
       "verified_from_boundary": "0x1405CC35 `mov edx, dword ptr [0x140891BC]` (6 bytes, `8b 15 bc 91 08 14`), re-anchoring capstone"
-    },
-    "THE_FOUR_OFFSETS_ARE_UNRESOLVED_NOT_FALSIFIED": {
-      "status": "DOWNGRADED from \"FALSIFIED\" to \"UNRESOLVED\" - my falsification was too strong",
-      "what_I_actually_proved": "only that GetServerAPI's OWN BODY (0x1405CBF0..ret 0x1405CD2E, fully decoded) contains no read of +0x04, +0x08, +0x94 or +0xA4.",
-      "what_I_did_NOT_search": "the callee `0x1405CD78` (only ~13 instructions decoded) and the three handlers `0x1405CD60` / `0x1405CB94` / `0x1405CBC4` are **unexamined**. An `[edx + 0x94]` read in any of them would satisfy the old record. \"Locate the instructions that would implement it\" applies to falsification as much as to refutation.",
-      "CONTRARY_EVIDENCE_I_DELETED_RATHER_THAN_DISPROVED": "the widened extractor run reported `[edx + 0x94] -> 0x14088E2C` and `[edx + 0x10] -> 0x14088E20`. I removed both as \"cross-wired\". They were never disproved - only unexplained. **+0x10 is not even in the old record's list**, so there are two independent signals of host-field reads past the point I trust.",
-      "correct_state": "these four offsets are **UNRESOLVED**, not falsified. Record that. Decode the callee and the three handlers for `[edx + 0x04/+0x08/+0x94/+0xA4]` before asserting anything."
     },
     "SERVER_CONTEXT_OBJECT_0x14088DC4": {
       "status": "PROVEN_STATIC - the server context object layout",
@@ -1859,15 +1852,27 @@
       "state_table_now_complete": "+0x04 = 0x1405CD60, +0x08 = 0x1405CB94, +0x0C = 0x1405CBC4, +0x10 = 0x14088DC4",
       "DISTINCT_FROM": "the slot-11 chain (0x14088DF0/0x14088DEC/E08/E0C/E10) which belongs to the HOST object, not this one"
     },
-    "CALLEE_SEARCH_PARTIAL": {
-      "searched": "`0x1405CD78` fully decoded - **433 instructions**, decode anchored at the function prologue, 0 bad opcodes",
-      "result": "**no read of `[edx + 0x04]`, `[edx + 0x08]`, `[edx + 0x94]` or `[edx + 0xA4]` occurs.** The only `[edx + ...]` in the whole function is `0x1405CF78 mov dword ptr [edx + 0x10], eax`, and that is a **store** into a different object, not a host-field read.",
-      "still_unchecked": [
-        "0x1405CD60 (state +0x04 handler)",
-        "0x1405CB94 (state +0x08 handler)",
-        "0x1405CBC4 (state +0x0C handler)"
+    "THE_20260914_RECORD_WAS_MOSTLY_RIGHT_AND_I_WAS_WRONG": {
+      "status": "MY EXHAUSTIVE NEGATIVES WERE FALSE - the register-provenance gap repeated for the third time",
+      "the_block_0x1405CC50..0x1405CC87": [
+        "0x1405CC50  mov ebx, [edx + 0x8C]",
+        "0x1405CC56  mov esi, [edx + 0x94]",
+        "0x1405CC5C  mov edi, [edx + 0xA4]",
+        "0x1405CC62  mov eax, [edx + 0x04]",
+        "0x1405CC65  mov ecx, [edx + 0x1C]",
+        "0x1405CC68  mov [0x14088E24], ebx",
+        "0x1405CC6E  mov [0x14088E2C], esi",
+        "0x1405CC74  mov [0x14088E30], edi      <- NEW MEMBER, from +0xA4",
+        "0x1405CC7A  mov [0x14088E28], eax      <- NEW MEMBER, from +0x04",
+        "0x1405CC7F  mov eax, [edx + 0x10]",
+        "0x1405CC82  mov [0x14088E20], eax      <- +0x10 IS a member",
+        "0x1405CC87  push eax"
       ],
-      "so": "the four offsets remain **UNRESOLVED**, not falsified - one of four callees is now cleared. Do not restate as falsified until the three handlers are searched too."
+      "WHAT_I_CLAIMED_FALSE": "\"no eax/esi write from an [edx+imm] field exists in the function\" and \"adding eax/esi recovers nothing\". **Both are false.** The single-write scan I eventually ran for esi and eax found `mov esi, [edx+0x94]` at 0x1405CC56 and `mov eax, [edx+0x10]` at 0x1405CC7F immediately.",
+      "THE_TABLE_IS_13_MEMBERS_NOT_9": "+0x04 -> 0x14088E28, +0x10 -> 0x14088E20, +0x1C -> 0x14088DE4, +0x24 -> 0x14088DFC, +0x34 -> 0x14088E10, +0x40 -> 0x14088E0C, +0x4C -> 0x14088E08, +0x70 -> 0x14088DF0, +0x74 -> 0x14088DEC, +0x84 -> 0x14088DF4, +0x8C -> 0x14088E24, +0x94 -> 0x14088E2C, +0xA4 -> 0x14088E30",
+      "SCORE_VS_THE_20260914_RECORD": "it named +0x04, +0x08, +0x1C, +0x8C, +0x94, +0xA4 - **5 of 6 are real**. Its only error is +0x08, which does not exist; +0x10 is a member it missed. **It was far closer than my 9-member table, which had missed four members.**",
+      "THE_REPEATED_MISTAKE": "three times now: (1) \"E24 is not a struct member\" - it was, at +0x8C via ebx; (2) \"no second copy block\" - a mapping bug; (3) \"no esi/eax field write exists\" - both existed. **In every case I concluded from a matcher's silence instead of running the single-write scan that actually answers the question.**",
+      "STANDING_RULE": "**never conclude from a matcher's silence; run the single-write scan over the whole function for the register in question.** Silence means untracked, not absent."
     }
   }
 }
