@@ -492,6 +492,20 @@
     "MEASURED": "**name-table scan of both archives (raw byte scan for the path prefix, not a parsed traversal):**\n- `scripts.pak` (3,000,694 B): **4485 entries, 558 occurrences of `scripts\\dialogs\\` (.cs)**\n- `scripts.update.3.pak` (1,358,131 B): **560 entries, 544 of them `scripts\\dialogs\\` (.cs)**\nSample names confirmed identical in shape across both: `scripts\\dialogs\\demon.d1.age.cs`, `ghost.age.cs`, `inter_clerk2.age.cs`, `inter_good_guard2.age.cs`.",
     "CONSEQUENCE__SERIOUS": "**THE 549/549 CONFORMANCE NUMBER WAS MEASURED AGAINST A SUPERSEDED BUILD.** The corpus at `runtime/disposable/pak/extracted/dialogs` was extracted from the BASE `scripts.pak` alone, but the shipped build layers `scripts.update.3.pak` on top and that patch contains 544 dialogue entries - i.e. it overrides essentially the WHOLE dialogue tree. **The reader conforms to the base build, not to what the game actually runs.** The 549/547/554 figures all describe the wrong revision.",
     "SCOPE": "Base has 558 dialogue entries and the patch overrides 544, so roughly 14 base dialogue entries survive unpatched. **Quantifying exactly which corpus files the patch replaces requires parsing the entry table** (still provisional) or extracting the patch with the existing `tools/pak/` toolchain - the README already documents `--patch=` selection for exactly this.",
-    "STATUS": "**This outranks every remaining item.** Before any further format work: re-extract the dialogue corpus WITH the patch applied, re-run conformance against that, and see whether the reader still holds. **A container contract validated only against a superseded revision is not a validated contract.** The .cs parse grammar itself is unaffected - it is the DATA that was stale."
+    "STATUS": "**This outranks every remaining item.** Before any further format work: re-extract the dialogue corpus WITH the patch applied, re-run conformance against that, and see whether the reader still holds. **A container contract validated only against a superseded revision is not a validated contract.** The .cs parse grammar itself is unaffected - it is the DATA that was stale.",
+    "NAME_SET_COMPARISON": {
+      "METHOD": "raw byte scan for the `scripts\\dialogs\\` path prefix in both archives, extracting the name token after it. **NOTE: the regex over-consumes one trailing byte on some entries, so counts are approximate; the STRUCTURE is what matters.**",
+      "COUNTS": {
+        "base dialogue names": 558,
+        "patch dialogue names": 544,
+        "patch names also in base (OVERRIDES)": 539,
+        "patch-only (NEW files not in base)": 5,
+        "base-only (survive unpatched)": 19
+      },
+      "PATCH_ONLY_NAMES": "`l12_1\\l6.p575_hunter1.d575.age.cs`, `l3_1\\l0.p700_sailor4.age.cs`, `l3_1\\l3_1.p320_bugs_traders_friend.d320.age.cs`, `l8_1\\l8.p633_totalizgmur.d633.age.cs`, and **`old_test.age.cs`**.",
+      "VERDICT": "**CONFIRMED: the shipped build uses the patched dialogue for 539 entries, and the patch adds 5 files the base does not have.** The corpus extracted from base `scripts.pak` is therefore a SUPERSEDED tree, and the 549/549 conformance number does not describe what the game runs. **`old_test.age.cs` appearing only in the patch is itself notable** - it is the kind of entry worth checking against the Tier B question, since a patch-added file is a plausible home for a format variant.",
+      "SAFETY_NOTE": "an accidental full-tree extraction was started by invoking the tool without its documented positional arguments. **VERIFIED CLEAN: 0 files modified in `E:/Games/zlato22/Data`**; output landed in the project `dist/` tree. Authoritative install untouched.",
+      "NEXT": "extract with the patch applied into a NEW destination (leaving the pinned base corpus intact for comparison), then re-run conformance against the patched tree."
+    }
   }
 }
