@@ -296,7 +296,9 @@
         "the NESTED walk in arm `0x1403E6E0` (tag 48) beyond the first two fields",
         "**the `.cs` LOADING link - no `CreateFileA` is tied to the `.cs` path**",
         "what native does on the 3 trailing-fragment files (runtime observation)"
-      ]
+      ],
+      "GRAPH_CLAIM__WITHDRAWN": "**\"0 out-of-range link indices confirms a well-formed node graph\" is WITHDRAWN.** It is unfalsifiable as stated and trivially satisfied: arm `0x1403E750` (tags 0-20) is undecoded, so those tags resolve NO links - and tag 7 alone occurs ~27,669 times in the corpus. **Most nodes currently have no resolved references, so the out-of-range count is near-meaningless until tags 0-20 are ported.** **Phase C is PARTIALLY PORTED, not done.**",
+      "measurement_discipline": "**a \"0 failures\" number is worthless without the denominator.** Any future phase-C conformance claim must report: (a) how many link fields were actually non-`-1` and therefore resolved, broken down per field offset, and (b) an assertion that each resolved reference is identity-equal to an element of the node list. **Without both, a zero proves nothing.**"
     }
   }
 }
