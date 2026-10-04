@@ -4370,6 +4370,31 @@
       "GUARDRAIL_HELD": "the newly added finally-block in `_export_csv` was not involved, but the run still stranded Procmon because `continue_run` aborted before `_finish_capture`. **Stopped it manually; disk is back to 40 GB.** An aborted `continue_run` is a THIRD way to strand a capture - the guardrail needs an abort path too, not just an export path.",
       "NEXT_FIX": "either `continue_run` must accept and advance an `awaiting_procmon_uac` manifest once `launcher.json` and a live PID are verified, or the launch must be done through the harness rather than by hand. **Right now the harness has no path that launches Procmon and continues in one step.**",
       "NOT_REGRESSED": "the stdlib fix, the guardrail both arms, the stop path and the export fix all remain verified; this is a new gap between \"helper launched externally\" and \"continue_run\" accepting the state."
+    },
+    "FINAL_RUNTIME_STATE": {
+      "status": "CORRECTION plus a NEW finding - I blamed the harness for a sequencing bug that was mine",
+      "CORRECTION": "I called the `awaiting_procmon_uac` refusal a **harness defect** and queued a fix to make `continue_run` accept an out-of-order state. **That was wrong and the fix would have weakened a deliberate safety check.** The real cause: my `capture_menu.py` launched the helper MANUALLY instead of using the documented `prepare()` -> helper -> `continue_run` sequence, so the manifest status was never advanced in order. **My script was at fault, not the harness. Do NOT relax the status guard.**",
+      "EXPORT_SCALES_BADLY": {
+        "0.33_GB_PML": "exported in **4.9s**, 143 MB CSV - verified working",
+        "0.94_GB_PML": "**did NOT complete within a 500s window** - no CSV produced. So export is **not** linear in PML size and the 0.33 GB success does not generalise. **The 900s `EXPORT_TIMEOUT_SECONDS` may be adequate or may not; it is untested at this size.**",
+        "pml_still_on_disk": "`runs/20261004T025917.626737Z-2033c8c8/procmon/capture.pml`, 0.94 GB, unexported. The routing answer remains recoverable from it with a longer budget."
+      },
+      "OUTER_TIMEOUT_DEFEATS_THE_FINALLY_BLOCK": "I ran the export under an **outer** `timeout 500`, which killed the Python process outright. **That defeated the finally-block I added**, so Procmon was stranded again. **A finally-block only helps on a path the process actually reaches** - an external kill bypasses it entirely. For export, the timeout must live INSIDE the code (it does, `EXPORT_TIMEOUT_SECONDS`) and the outer shell timeout must be strictly larger.",
+      "PROCESS_STATE": "Procmon stopped (pid 8920); scratch run dir `runs/stoptest` removed; 40 GB free.",
+      "net_position": {
+        "verified": [
+          "stdlib shadowing fix",
+          "disk guardrail both arms",
+          "clean stop with evidence",
+          "export works at 0.33 GB with finally-stop"
+        ],
+        "not_verified": [
+          "export at ~1 GB scale",
+          "the escalation arm of _stop_capture",
+          "menu-stage routing"
+        ],
+        "routing": "**still OPEN** - no exported CSV has ever contained a GoldenLand.exe event"
+      }
     }
   }
 }
