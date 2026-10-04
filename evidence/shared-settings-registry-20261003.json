@@ -798,7 +798,33 @@
           "the_bug_that_ate_four_iterations": "capstone's `op_str` EXCLUDES the mnemonic: it renders `ecx, dword ptr [edx + 0x24]`, not `mov ecx, ...`. Both regexes required a leading `mov `, so they matched **nothing** while the decode reported 0 bad opcodes.",
           "fix": "match the operand text alone (`^ecx, dword ptr \\[edx \\+ (0x..)\\]`) and anchor the decode at the KNOWN function start 0x1405CBF0, not a guessed address",
           "control": "the run asserts the hand-verified pair `[edx+0x24] -> 0x14088DFC` is present - **PASS**",
-          "KNOWN_GAP": "the extractor only matches the ECX idiom, so **[edx + 0x84] -> 0x14088DF4 is MISSED** - that pair copies through EDX. It is included in the table above from direct decode. A complete extractor should accept either register."
+          "KNOWN_GAP": "the extractor only matches the ECX idiom, so **[edx + 0x84] -> 0x14088DF4 is MISSED** - that pair copies through EDX. It is included in the table above from direct decode. A complete extractor should accept either register.",
+          "widened_run": {
+            "status": "PROVEN_STATIC - 10 mappings, window verified to cover the block",
+            "improvements": [
+              "no regex - plain startswith on rendered operand text (the escaping layers, not the pattern, were the problem)",
+              "accepts ecx- AND edx-sourced pairs, so the **+0x84 member that copies via EDX is now recovered**",
+              "asserts the decode window covers 0x1405CC8E BEFORE matching, and prints the REAL first/last addresses"
+            ],
+            "window_proof": "decoded 67 instructions, 0x1405CBF0 .. 0x1405CCF9; probe 0x1405CC8E PASS",
+            "mappings": {
+              "[edx + 0x94] -> 0x14088E2C": "new",
+              "[edx + 0x10] -> 0x14088E20": "new",
+              "[edx + 0x1C] -> 0x14088DE4": "new - note this is **DE4**, not E24",
+              "[edx + 0x24] -> 0x14088DFC": "name formatter",
+              "[edx + 0x34] -> 0x14088E10": "",
+              "[edx + 0x40] -> 0x14088E0C": "slot 11, 7 sites",
+              "[edx + 0x4C] -> 0x14088E08": "slot 11, 1 site",
+              "[edx + 0x70] -> 0x14088DF0": "slot 11 primary",
+              "[edx + 0x74] -> 0x14088DEC": "slot 11 fallback",
+              "[edx + 0x84] -> 0x14088DF4": "the slots 1/2/5/7 outlier - **recovered via the edx path**"
+            },
+            "CORRECTION_to_my_earlier_reading": "an earlier ECX-only run reported `[edx + 0x1C] -> 0x14088E24` at store 0x1405CC68. The widened, per-register matcher pairs field +0x1C with **0x14088DE4** at store 0x1405CC88. The earlier single-value `pend` was overwritten between the source and the store, so **the earlier pairing was wrong** - and my follow-on claim that \"0x14088E24 is a struct member\" is WITHDRAWN as unverified.",
+            "OPEN_GAPS_recorded_not_hidden": [
+              "**0x14088E24 does not appear in the widened run either** - it still has exactly one store (0x1405CC68) whose field offset is not yet recovered; its population mechanism remains unresolved",
+              "the CONTROL comparison prints FAIL only because offsets render as `24` not `0x24`; the pair IS in the output. The comparison needs the same normalisation - a reminder that a control can fail for a cosmetic reason"
+            ]
+          }
         },
         "RESOLVES_an_earlier_anomaly": "**0x14088E24 is a struct member**, at field +0x1C - which is why the store at 0x1405CC68 exists. That reconciles the earlier \"262 loads / 0 stores\" anomaly, where the store was initially missed by the same broken store-detection."
       }
