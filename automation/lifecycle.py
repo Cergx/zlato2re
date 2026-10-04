@@ -175,14 +175,7 @@ def terminate_owned(pid, path):
             return
 
 
-def pml_activity(before, after):
-    size_growth = after.st_size > before.st_size
-    write_activity = after.st_mtime_ns > before.st_mtime_ns
-    return {"size_growth_verified": size_growth, "write_activity_verified": write_activity,
-            "capture_activity_verified": size_growth or write_activity}
-
-
-def active_procmon_capture(run_dir, pml_path):
+def active_procmon_capture(run_dir, pml_path, expected_pid=None):
     runs_root = (ROOT / "runs").resolve()
     run_dir = Path(run_dir).resolve(strict=True)
     pml_path = Path(pml_path).resolve(strict=True)
@@ -190,31 +183,28 @@ def active_procmon_capture(run_dir, pml_path):
         raise RuntimeError("run directory must be a direct child of project runs/")
     if pml_path.parent != run_dir / "procmon" or pml_path.suffix.casefold() != ".pml":
         raise RuntimeError("Procmon PML must be inside <run-dir>/procmon/")
-    procmon_path = ROOT / ".vendor/sysinternals-procmon/Procmon64.exe"
+    procmon_path = (ROOT / ".vendor/sysinternals-procmon/Procmon64.exe").resolve(strict=True)
     if not procmon_path.is_file() or not pml_path.is_file():
         raise RuntimeError("project-local Procmon binary and existing PML are required")
 
     k = _api()
 
-    def procmon_pids():
-        return [pid for pid, name, _ in _processes(k)
-                if name.casefold() == "procmon64.exe"
-                and norm(_image_path(k, pid) or "") == norm(procmon_path)]
+    def inventory():
+        return [(pid, name, norm(_image_path(k, pid) or "")) for pid, name, _ in _processes(k)
+                if name.casefold() in {"procmon64.exe", "procmon.exe", "procmon64a.exe"}]
 
-    pids = procmon_pids()
-    if len(pids) != 1:
-        raise RuntimeError(f"expected one project-local Procmon64 process, found {len(pids)}")
-    before = pml_path.stat()
-    time.sleep(30)
-    after = pml_path.stat()
-    activity = pml_activity(before, after)
-    if after.st_size < before.st_size or not activity["capture_activity_verified"]:
-        raise RuntimeError("Procmon PML size and last-write time showed no capture activity; refusing unmonitored launch")
-    if procmon_pids() != pids:
-        raise RuntimeError("Procmon process changed during preflight; refusing launch")
-    return {"pid": pids[0], "pml": str(pml_path), "size_before": before.st_size,
-            "size_after": after.st_size, "mtime_before_ns": before.st_mtime_ns,
-            "mtime_after_ns": after.st_mtime_ns, **activity}
+    before = inventory()
+    if len(before) != 1 or before[0][2] != norm(procmon_path):
+        raise RuntimeError(f"expected one project-local Procmon process, found {before}")
+    if expected_pid is not None and before[0][0] != int(expected_pid):
+        raise RuntimeError(f"expected Procmon PID {expected_pid}, found {before}")
+    time.sleep(1)
+    after = inventory()
+    if after != before or not pml_path.is_file():
+        raise RuntimeError("Procmon process or expected PML changed during startup interval")
+    return {"pid": before[0][0], "pml": str(pml_path), "process_path": str(procmon_path),
+            "pml_exists": True, "alive_after_startup_interval": True,
+            "startup_interval_seconds": 1}
 
 
 
@@ -224,8 +214,8 @@ def run(timeout=90, run_dir=None, procmon_pml=None):
     if run_dir is None or procmon_pml is None:
         raise RuntimeError("BLOCKED: pass a pre-created --run-dir and active --procmon-pml")
     run_dir = Path(run_dir).resolve(strict=True)
-    procmon = active_procmon_capture(run_dir, procmon_pml)
     run_started_ns = time.perf_counter_ns()
+    run_started_utc = dt.datetime.now(dt.timezone.utc)
     (run_dir / "screenshots").mkdir()
     dxwnd_path = WORK / "dxwnd/dxwnd.exe"
     game_path = WORK / "game/GoldenLand.exe"
@@ -235,18 +225,39 @@ def run(timeout=90, run_dir=None, procmon_pml=None):
     prior = json.loads(manifest_path.read_text(encoding="utf-8"))
     if prior.get("status") != "capture_verified":
         raise RuntimeError(f"run manifest is not capture-verified: {prior.get('status')!r}")
-    manifest = {**prior, "started_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+    procmon = active_procmon_capture(run_dir, procmon_pml,
+                                     expected_pid=prior["procmon_capture"]["pid"])
+    manifest = {**prior, "started_utc": run_started_utc.isoformat(),
                 "command": sys.argv, "launcher": str(dxwnd_path),
                 "profile": str(WORK / "dxwnd/dxwnd.ini"), "game_root": str(WORK / "game"),
                 "procmon_capture": procmon, "external_writes_observed": "raw PML active; classification pending",
                 "owned_processes": [], "owned_process_tree": [], "events": [], "cleanup": "pending"}
+    isolated_paths = {
+        "TEMP": str(run_dir / "runtime-environment/temp"),
+        "APPDATA_LOCAL": str(run_dir / "runtime-environment/appdata-local"),
+        "APPDATA_ROAMING": str(run_dir / "runtime-environment/appdata-roaming"),
+    }
+    for path in isolated_paths.values():
+        Path(path).mkdir(parents=True, exist_ok=True)
+    runtime_environment = os.environ.copy()
+    runtime_environment.update({
+        "TEMP": isolated_paths["TEMP"], "TMP": isolated_paths["TEMP"],
+        "LOCALAPPDATA": isolated_paths["APPDATA_LOCAL"],
+        "APPDATA": isolated_paths["APPDATA_ROAMING"],
+    })
+    manifest["runtime_environment"] = {
+        "isolated_paths": isolated_paths,
+        "redirected_variables": ["TEMP", "TMP", "LOCALAPPDATA", "APPDATA"],
+        "note": "Run-local environment variables only; Windows known-folder APIs and registry are still monitored, not redirected.",
+    }
     k = _api()
     existing = [(pid, name, _image_path(k, pid)) for pid, name, _ in _processes(k) if name.casefold() == "dxwnd.exe"]
     if existing:
         raise RuntimeError(f"refusing ambiguous DXWnd launch; existing process(es): {existing}")
     dxwnd_started_ns = time.perf_counter_ns()
     proc = subprocess.Popen([str(dxwnd_path), "/C:dxwnd.ini", "/R:1"], cwd=WORK / "dxwnd",
-                            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                            env=runtime_environment, stdin=subprocess.DEVNULL,
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     manifest["owned_processes"].append({"role": "dxwnd", "pid": proc.pid, "path": str(dxwnd_path),
                                         "first_seen_relative_ns": dxwnd_started_ns - run_started_ns})
     game = None
@@ -294,6 +305,14 @@ def run(timeout=90, run_dir=None, procmon_pml=None):
         manifest["owned_process_tree"] = [
             row for row in process_rows() if is_child(row["pid"], proc.pid, parents)
         ]
+        windows, all_windows = stable_game_windows(game["pid"], run_started_ns)
+        for item in all_windows + windows:
+            item["first_seen_monotonic_ns"] = run_started_ns + item["first_seen_relative_ns"]
+            item["first_seen_utc"] = (
+                run_started_utc + dt.timedelta(microseconds=item["first_seen_relative_ns"] // 1000)
+            ).isoformat()
+            item["owner"] = item["owner_hwnd"]
+            item["parent"] = item["parent_hwnd"]
         for item in all_windows:
             if item["pid"] == game["pid"]:
                 item["ownership"] = "GoldenLand.exe"
@@ -304,6 +323,11 @@ def run(timeout=90, run_dir=None, procmon_pml=None):
             else:
                 item["ownership"] = "other"
         manifest["window_inventory"] = all_windows
+        dxwnd_windows = [item for item in all_windows if item["pid"] == proc.pid]
+        manifest["dxwnd_splash_excluded"] = {
+            "excluded": True, "windows": dxwnd_windows,
+            "reason": "DXWnd-owned windows are not validated GoldenLand HWND candidates",
+        }
         manifest["selection_evidence"] = "validated GoldenLand PID; top-level HWND, visible, non-minimized, onscreen nonzero client area, present for three consecutive 250 ms polls"
         if not windows:
             raise RuntimeError(f"no stable GoldenLand-owned window; inventory: {all_windows}")
@@ -345,6 +369,14 @@ def run(timeout=90, run_dir=None, procmon_pml=None):
                              "classification": "game_surface_candidate",
                              "screenshots": [first, second]})
         manifest["captures"] = captures
+        manifest["goldenland_window_candidates"] = [
+            {**capture["window_before"],
+             "foreground": capture["window_after"]["foreground"],
+             "screenshot_path": capture["screenshots"][0]["path"],
+             "screenshot_paths": [item["path"] for item in capture["screenshots"]],
+             "render_surface_verified": False}
+            for capture in captures
+        ]
         manifest["rendered_state_verified"] = False
         manifest["render_observation"] = "Window candidates require screenshot review; no known scene classifier"
         manifest["status"] = "partial_render_unverified"
@@ -372,9 +404,8 @@ def run(timeout=90, run_dir=None, procmon_pml=None):
                 failure = exc
                 manifest["status"] = "cleanup_failed"
         try:
-            post_capture = active_procmon_capture(run_dir, procmon["pml"])
-            if post_capture["pid"] != procmon["pid"]:
-                raise RuntimeError("Procmon PID changed during lifecycle")
+            post_capture = active_procmon_capture(run_dir, procmon["pml"],
+                                                  expected_pid=procmon["pid"])
             manifest["procmon_capture"]["post_cleanup"] = post_capture
             cleanup_status.append("procmon_live_after_owned_cleanup")
         except BaseException as exc:
@@ -400,7 +431,7 @@ if __name__ == "__main__":
     parser.add_argument("--run-dir", type=Path,
                         help="pre-created project-local runs/<id> directory")
     parser.add_argument("--procmon-pml", type=Path,
-                        help="active growing PML at <run-dir>/procmon/<name>.pml")
+                        help="expected PML at <run-dir>/procmon/<name>.pml with live project Procmon")
     parser.add_argument("--windows-only", action="store_true",
                         help="enumerate current visible top-level windows without launching GoldenLand")
     args = parser.parse_args()

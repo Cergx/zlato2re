@@ -9,7 +9,9 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import time
+import uuid
 
 from automation.disposable import ROOT, WORK, reset
 from automation.goldenctl import _api, _image_path, _processes
@@ -47,14 +49,18 @@ def _ps_quote(value):
     return "'" + str(value).replace("'", "''") + "'"
 
 
-def _elevated_helper(path, executable, arguments, label):
-    # Paths are fixed project-local paths without spaces; keep the batch command
-    # transparent so the user can inspect the exact executable and arguments.
+def _elevated_helper(path, executable, arguments, label, launch_record=None, backing_pml=None):
     command = ("try { $p=Start-Process -FilePath " + _ps_quote(executable) +
                " -ArgumentList " + _ps_quote(arguments) +
-               " -Verb RunAs -PassThru -ErrorAction Stop; "
-               "Write-Host (" + _ps_quote(label + " PID: ") + " + $p.Id) } "
-               "catch { Write-Error $_; exit 1 }")
+               " -Verb RunAs -PassThru -ErrorAction Stop; ")
+    if launch_record:
+        record = ("$r=@{pid=$p.Id; launched_utc=[DateTime]::UtcNow.ToString('o'); executable=" +
+                  _ps_quote(executable) + "; backing_pml=" + _ps_quote(backing_pml) + "}; " +
+                  "$r | ConvertTo-Json -Compress | Set-Content -LiteralPath " +
+                  _ps_quote(launch_record) + " -Encoding ASCII -NoNewline; ")
+        command += record
+    command += ("Write-Host (" + _ps_quote(label + " PID: ") + " + $p.Id) } "
+                "catch { Write-Error $_; exit 1 }")
     path.write_text("@echo off\nsetlocal\npowershell.exe -NoProfile -NonInteractive -Command \"" +
                     command + "\"\nexit /b %errorlevel%\n", encoding="utf-8")
 
@@ -78,16 +84,18 @@ def prepare():
     pml = procmon_dir / "capture.pml"
     start_helper = procmon_dir / "start-procmon-elevated.cmd"
     stop_helper = procmon_dir / "stop-procmon-elevated.cmd"
+    launch_record = procmon_dir / "launcher.json"
     start_arguments = f"-accepteula -backingfile {pml} -quiet -minimized /Runtime 1800"
-    _elevated_helper(start_helper, procmon, start_arguments, "Procmon")
+    _elevated_helper(start_helper, procmon, start_arguments, "Procmon",
+                     launch_record=launch_record, backing_pml=pml)
     _elevated_helper(stop_helper, procmon, "-terminate -quiet", "Procmon stop")
     manifest = {
         "run_id": run_id,
         "status": "awaiting_procmon_uac",
         "created_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "procmon": {"executable": str(procmon), "sha256": _sha256(procmon),
-                    "expected_pml": str(pml), "baseline_processes": [],
-                    "start_arguments": start_arguments},
+                    "expected_pml": str(pml), "launch_record": str(launch_record),
+                    "baseline_processes": [], "start_arguments": start_arguments},
         "scope": {"launcher": str(WORK / "dxwnd/dxwnd.exe"),
                   "game": str(WORK / "game/GoldenLand.exe"),
                   "protected_roots": list(PROTECTED_ROOTS)},
@@ -124,23 +132,95 @@ def _verify_expected(manifest, run_dir):
     if pml_path.absolute() != expected_pml.absolute() or expected_pml.is_symlink():
         raise RuntimeError("manifest PML is not this run's exact, non-symlink capture path")
     procmon = expected_procmon.resolve(strict=True)
-    pml = expected_pml.resolve(strict=True)
-    if pml.parent != (run_dir / "procmon").resolve(strict=True):
-        raise RuntimeError("PML resolved outside this run's Procmon directory")
+    procmon_dir = (run_dir / "procmon").resolve(strict=True)
+    if expected_pml.exists():
+        pml = expected_pml.resolve(strict=True)
+        if pml.parent != procmon_dir:
+            raise RuntimeError("PML resolved outside this run's Procmon directory")
+    else:
+        pml = expected_pml
     if _sha256(procmon) != manifest["procmon"]["sha256"]:
         raise RuntimeError("Procmon binary hash changed since prepare")
     return procmon, pml
+def _verify_saved_capture(run_dir, manifest):
+    procmon, pml = _verify_expected(manifest, run_dir)
+    procmon_meta = manifest.get("procmon", {})
+    capture = manifest.get("procmon_capture", {})
+    capture_after = capture.get("post_cleanup", {})
+    stop = manifest.get("procmon_stop", {})
+    export = manifest.get("procmon_export", {})
+    expected_pml = run_dir / "procmon/capture.pml"
+    csv_path = run_dir / "procmon/events.csv"
+    launcher_path = run_dir / "procmon/launcher.json"
+    if (Path(procmon_meta.get("launch_record", "")).absolute() != launcher_path.absolute()
+            or launcher_path.is_symlink() or not launcher_path.is_file()):
+        raise RuntimeError("missing or unexpected run-local Procmon launcher record")
+    launch = json.loads(launcher_path.read_text(encoding="ascii"))
+    expected_image = os.path.normcase(os.path.abspath(procmon))
+    expected_pml_name = os.path.normcase(os.path.abspath(expected_pml))
+    if (int(launch.get("pid", -1)) != int(capture.get("pid", -2))
+            or os.path.normcase(os.path.abspath(launch.get("executable", ""))) != expected_image
+            or os.path.normcase(os.path.abspath(launch.get("backing_pml", ""))) != expected_pml_name):
+        raise RuntimeError("launcher record does not bind the expected Procmon PID and PML")
+    launched = dt.datetime.fromisoformat(launch["launched_utc"].replace("Z", "+00:00"))
+    created = dt.datetime.fromisoformat(manifest["created_utc"])
+    capture_verified = dt.datetime.fromisoformat(manifest["capture_verified_utc"])
+    if not created <= launched <= capture_verified:
+        raise RuntimeError("Procmon launch record falls outside this run's preflight interval")
+    if (not capture.get("alive_after_startup_interval") or not capture.get("pml_exists")
+            or not capture_after.get("alive_after_startup_interval") or not capture_after.get("pml_exists")
+            or os.path.normcase(os.path.abspath(capture.get("pml", ""))) != expected_pml_name
+            or os.path.normcase(os.path.abspath(capture.get("process_path", ""))) != expected_image
+            or int(capture_after.get("pid", -1)) != int(capture.get("pid", -2))
+            or os.path.normcase(os.path.abspath(capture_after.get("pml", ""))) != expected_pml_name):
+        raise RuntimeError("saved active-capture evidence does not match this run's Procmon/PML")
+    if stop.get("status") != "stopped" or stop.get("returncode") != 0 or stop.get("other_procmon_instances") != []:
+        raise RuntimeError("saved Procmon stop evidence is not a clean, unambiguous stop")
+    if (export.get("returncode") != 0
+            or os.path.normcase(os.path.abspath(export.get("csv", ""))) !=
+            os.path.normcase(os.path.abspath(csv_path))):
+        raise RuntimeError("saved CSV export metadata does not bind to this run")
+    if (pml.is_symlink() or csv_path.is_symlink() or not pml.is_file() or not csv_path.is_file()
+            or pml.stat().st_size <= 0 or csv_path.stat().st_size <= 0
+            or export.get("pml_bytes") != pml.stat().st_size
+            or export.get("csv_bytes") != csv_path.stat().st_size):
+        raise RuntimeError("saved PML/CSV files do not match their final export metadata")
+    return {"valid": True, "procmon_pid": capture["pid"], "procmon": str(procmon),
+            "pml": str(pml), "csv": str(csv_path), "pml_bytes": pml.stat().st_size,
+            "csv_bytes": csv_path.stat().st_size}
 
 
-def _capture_preflight(run_dir, pml):
+
+
+def _capture_preflight(run_dir, pml, manifest):
     matches = _procmon_processes()
     expected = os.path.normcase(os.path.abspath(PROCMON))
     if len(matches) != 1 or matches[0][1] is None or os.path.normcase(os.path.abspath(matches[0][1])) != expected:
         raise RuntimeError(f"expected exactly one matching project-local Procmon process, found {matches}")
+    if manifest["procmon"].get("baseline_processes") != []:
+        raise RuntimeError("Procmon was present in the pre-launch baseline")
+    record_path = run_dir / "procmon/launcher.json"
+    if (Path(manifest["procmon"].get("launch_record", "")).absolute() != record_path.absolute()
+            or record_path.is_symlink() or not record_path.is_file()):
+        raise RuntimeError("missing or unexpected run-local Procmon launcher record")
+    record = json.loads(record_path.read_text(encoding="ascii"))
+    pid, image = matches[0]
+    if int(record.get("pid", -1)) != pid:
+        raise RuntimeError(f"Procmon PID does not match launcher record: {pid} != {record.get('pid')}")
+    if (os.path.normcase(os.path.abspath(record.get("executable", ""))) != expected or
+            os.path.normcase(os.path.abspath(record.get("backing_pml", ""))) !=
+            os.path.normcase(os.path.abspath(pml))):
+        raise RuntimeError("launcher record names a different Procmon image or PML")
+    created = dt.datetime.fromisoformat(manifest["created_utc"])
+    launched = dt.datetime.fromisoformat(record["launched_utc"])
+    if launched < created:
+        raise RuntimeError("recorded Procmon launch predates this run")
     from automation.lifecycle import active_procmon_capture
-    proof = active_procmon_capture(run_dir, pml)
-    if proof["pid"] != matches[0][0]:
+    proof = active_procmon_capture(run_dir, pml, expected_pid=pid)
+    if proof["pid"] != pid:
         raise RuntimeError("active PML proof and Procmon process inventory disagree")
+    proof["launcher_record"] = str(record_path)
+    proof["launched_utc"] = record["launched_utc"]
     return proof
 
 
@@ -151,26 +231,33 @@ def _manifest_process_ids(manifest):
 
 def _stop_capture(procmon, pid):
     active = _procmon_processes()
-    same = [(p, path) for p, path in active if p == pid and path and
-            os.path.normcase(os.path.abspath(path)) == os.path.normcase(str(procmon))]
-    if not same:
-        if any(p == pid for p, _ in active):
-            raise RuntimeError("recorded Procmon PID now names a different image")
-        return {"status": "already_stopped", "verified_absent": True}
+    matching_pid = [(p, path) for p, path in active if p == pid]
+    if not matching_pid:
+        return {"status": "already_stopped", "verified_absent": True,
+                "process_inventory": active}
+    expected = os.path.normcase(os.path.abspath(procmon))
+    if (len(active) != 1 or len(matching_pid) != 1 or not matching_pid[0][1] or
+            os.path.normcase(os.path.abspath(matching_pid[0][1])) != expected):
+        return {"status": "stop_failed", "reason": "refusing all-instance termination with ambiguous Procmon inventory",
+                "process_inventory": active}
     try:
         result = subprocess.run([str(procmon), "-terminate", "-quiet"], cwd=ROOT,
                                 stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                                 stderr=subprocess.PIPE, text=True, timeout=30, check=False)
     except (OSError, subprocess.SubprocessError) as exc:
-        return {"status": "stop_failed", "error": f"{type(exc).__name__}: {exc}"}
+        return {"status": "stop_failed", "error": f"{type(exc).__name__}: {exc}",
+                "process_inventory": _procmon_processes()}
     deadline = time.monotonic() + 15
     while time.monotonic() < deadline:
-        if all(p != pid for p, _ in _procmon_processes()):
+        remaining = _procmon_processes()
+        if all(p != pid for p, _ in remaining):
             return {"status": "stopped", "returncode": result.returncode,
-                    "stdout": result.stdout, "stderr": result.stderr}
+                    "stdout": result.stdout, "stderr": result.stderr,
+                    "other_procmon_instances": remaining}
         time.sleep(0.25)
     return {"status": "stop_failed", "returncode": result.returncode,
-            "stdout": result.stdout, "stderr": result.stderr}
+            "stdout": result.stdout, "stderr": result.stderr,
+            "process_inventory": _procmon_processes()}
 
 
 def _stop_preflight_capture(procmon):
@@ -190,26 +277,30 @@ def _stop_preflight_capture(procmon):
     return result
 
 
-def _stable_pml(pml):
-    first = pml.stat().st_size
-    time.sleep(1)
-    second = pml.stat().st_size
-    if first <= 0 or second != first:
-        raise RuntimeError(f"PML is not stable after Procmon stop: {first} -> {second} bytes")
-    return second
-
-
 def _category(operation, detail):
     op = operation.casefold()
     detail = detail.casefold()
+    if op == "regcreatekey":
+        if "reg_opened_existing_key" in detail:
+            return "READ"
+        if "reg_created_new_key" in detail:
+            return "REGISTRY_CREATE"
+        return "REGISTRY_CREATE_OPEN"
+    if op in {"regdeletevalue", "regdeletekey"}:
+        return "REGISTRY_DELETE"
+    if op == "regsetvalue":
+        return "REGISTRY_SET"
+    if op == "regrenamekey":
+        return "REGISTRY_RENAME"
+    if op == "regsetkeysecurity":
+        return "REGISTRY_SECURITY"
     if op.startswith("reg"):
-        if op in {"regsetvalue", "regcreatekey", "regdeletevalue", "regdeletekey",
-                  "regrenamekey", "regsetkeysecurity"}:
-            return "REGISTRY_WRITE"
         if op.startswith(("regquery", "regopen", "regenum")):
             return "READ"
         return None
-    if op in {"setdispositioninformationfile", "setdispositioninformationfileex", "deletefile"}:
+    if op in {"setdispositioninformationfile", "setdispositioninformationfileex"}:
+        return "DISPOSITION"
+    if op.startswith("delete"):
         return "DELETE"
     if op in {"setrenameinformationfile", "setrenameinformationfileex"}:
         return "RENAME"
@@ -217,43 +308,305 @@ def _category(operation, detail):
               "setbasicinformationfile", "flushbuffersfile"}:
         return "WRITE"
     if op == "createfile":
-        if any(x in detail for x in ("disposition: create", "disposition: openif",
-                                     "disposition: overwrite", "disposition: supersede")):
+        disposition = re.search(r"disposition:\s*([^,]+)", detail)
+        open_result = re.search(r"openresult:\s*([^,]+)", detail)
+        disposition = disposition.group(1).strip() if disposition else ""
+        open_result = open_result.group(1).strip() if open_result else ""
+        if disposition == "create":
             return "CREATE"
-        if "write" in detail or "delete" in detail:
-            return "WRITE"
+        if disposition == "openif":
+            if open_result == "created":
+                return "CREATE"
+            return "READ" if open_result == "opened" else "CREATE_OPEN"
+        if disposition in {"overwrite", "supersede"}:
+            return "CREATE" if open_result == "created" else "WRITE"
         return "READ"
     if op in {"readfile", "querydirectory", "queryinformationfile", "querybasicinformationfile",
-              "querynetworkopeninformationfile", "queryeaFile".casefold(), "querysecurityfile"}:
+              "querynetworkopeninformationfile", "queryeafile", "querysecurityfile"}:
         return "READ"
     return None
 
 
-def _persistence(category, target):
+def _under(path, root):
+    if not path or not root:
+        return False
+    target = os.path.normcase(os.path.abspath(path))
+    base = os.path.normcase(os.path.abspath(root))
+    return target == base or target.startswith(base + os.sep)
 
-    if category == "READ":
-        return "read_only"
-    if category == "REGISTRY_WRITE":
-        return "persistent_registry_candidate"
-    value = os.path.normcase(os.path.abspath(target)) if ":\\" in target else target.casefold()
-    if any(value == root or value.startswith(root + os.sep) for root in PROTECTED_ROOTS):
-        return "protected_authoritative_target"
-    project_root = os.path.normcase(os.path.abspath(ROOT))
-    if ":\\" in target and (value == project_root or value.startswith(project_root + os.sep)):
-        return "project_workspace"
-    temp_roots = [os.path.normcase(os.path.abspath(os.environ.get(k, "")))
-                  for k in ("TEMP", "TMP") if os.environ.get(k)]
-    if ":\\" in target and any(value == root or value.startswith(root + os.sep) for root in temp_roots):
-        return "temporary_path_candidate"
-    if "\\appdata\\local\\temp\\" in target.casefold():
-        return "temporary_path_candidate"
-    return "persistent_external_candidate"
+
+def _scope(target, isolated_paths=None):
+    value = target.replace("/", "\\").casefold()
+    if value.rsplit("\\", 1)[-1] in {"$logfile", "$mft", "$bitmap", "$boot", "$secure",
+                                     "$extend", "$usnjrnl"}:
+        return "FILESYSTEM_METADATA"
+    for prefixes, category in (
+        (("hkcu\\", "hkey_current_user\\", "\\registry\\user\\"), "HKCU"),
+        (("hklm\\", "hkey_local_machine\\", "\\registry\\machine\\"), "HKLM"),
+        (("hku\\", "hkey_users\\"), "HKU"),
+        (("hkcr\\", "hkey_classes_root\\"), "HKCR"),
+        (("hkcc\\", "hkey_current_config\\"), "HKCC"),
+    ):
+        if value.startswith(prefixes):
+            return category
+    for category, root in (isolated_paths or {}).items():
+        if _under(target, root):
+            return category
+    if _under(target, WORK):
+        return "DISPOSABLE_TREE"
+    if _under(target, ROOT):
+        return "PROJECT_LOCAL"
+    for key in ("TEMP", "TMP"):
+        if os.environ.get(key) and _under(target, os.environ[key]):
+            return "TEMP"
+    if "\\appdata\\local\\temp\\" in value:
+        return "TEMP"
+    if os.environ.get("LOCALAPPDATA") and _under(target, os.environ["LOCALAPPDATA"]):
+        return "APPDATA_LOCAL"
+    if os.environ.get("APPDATA") and _under(target, os.environ["APPDATA"]):
+        return "APPDATA_ROAMING"
+    if "\\appdata\\roaming\\" in value:
+        return "APPDATA_ROAMING"
+    if os.environ.get("PROGRAMDATA") and _under(target, os.environ["PROGRAMDATA"]):
+        return "PROGRAMDATA"
+    return "OTHER"
+
+
+def _protected_target(target):
+    return any(_under(target, root) for root in PROTECTED_ROOTS)
+
+
+def _timed_action(name, action):
+    started_utc = dt.datetime.now(dt.timezone.utc)
+    started_local = dt.datetime.now().astimezone()
+    started_ns = time.perf_counter_ns()
+    try:
+        result = action()
+    except Exception as exc:
+        ended_ns = time.perf_counter_ns()
+        ended_local = dt.datetime.now().astimezone()
+        ended_utc = dt.datetime.now(dt.timezone.utc)
+        return {"name": name, "success": False, "error": f"{type(exc).__name__}: {exc}",
+                "utc_start": started_utc.isoformat(), "utc_end": ended_utc.isoformat(),
+                "local_start": started_local.isoformat(), "local_end": ended_local.isoformat(),
+                "monotonic_start_ns": started_ns, "monotonic_end_ns": ended_ns}, None
+    ended_ns = time.perf_counter_ns()
+    ended_local = dt.datetime.now().astimezone()
+    ended_utc = dt.datetime.now(dt.timezone.utc)
+    return {"name": name, "success": True,
+            "utc_start": started_utc.isoformat(), "utc_end": ended_utc.isoformat(),
+            "local_start": started_local.isoformat(), "local_end": ended_local.isoformat(),
+            "monotonic_start_ns": started_ns, "monotonic_end_ns": ended_ns}, result
+
+
+def _emit_canary(run_dir):
+    procmon_dir = run_dir / "procmon"
+    token = uuid.uuid4().hex
+    path = procmon_dir / f"canary-{token}.txt"
+    marker = f"zlato2re-procmon-canary:{token}\n".encode("ascii")
+    actions = []
+    descriptor = None
+    created = False
+    error = None
+
+    def record(name, action):
+        nonlocal error
+        item, result = _timed_action(name, action)
+        actions.append(item)
+        if not item["success"]:
+            error = item["error"]
+        return result if item["success"] else None
+
+    try:
+        descriptor = record("create", lambda: os.open(
+            path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0), 0o600))
+        created = descriptor is not None
+        if created:
+            written = record("write", lambda: os.write(descriptor, marker))
+            if written != len(marker):
+                error = f"short canary write: {written} of {len(marker)} bytes"
+            record("close", lambda: os.close(descriptor))
+            if actions[-1]["success"]:
+                descriptor = None
+    except Exception as exc:
+        error = f"{type(exc).__name__}: {exc}"
+    finally:
+        if descriptor is not None:
+            record("cleanup_close", lambda: os.close(descriptor))
+            descriptor = None
+        if created and path.exists():
+            record("delete", path.unlink)
+
+    successful = {item["name"] for item in actions if item["success"]}
+    emitted = created and not path.exists() and error is None and {"create", "write", "delete"} <= successful
+    return {"path": str(path), "token": token, "marker_sha256": hashlib.sha256(marker).hexdigest(),
+            "process": Path(sys.executable).name, "pid": os.getpid(), "emitted": emitted,
+            "error": error, "expected_actions": ["create", "write", "delete"],
+            "actions": actions}
+
+
+def _parse_procmon_time(value):
+    value = (value or "").strip()
+    if "," in value:
+        clock, fraction = value.rsplit(",", 1)
+    elif "." in value:
+        clock, fraction = value.rsplit(".", 1)
+    else:
+        clock, fraction = value, ""
+    clock = clock.strip()
+    try:
+        parsed = dt.datetime.strptime(clock, "%H:%M:%S")
+    except ValueError:
+        parsed = dt.datetime.strptime(clock, "%I:%M:%S %p")
+    if fraction and not fraction.isdigit():
+        raise ValueError(f"invalid Procmon fractional time: {value!r}")
+    microsecond = int((fraction + "000000")[:6]) if fraction else 0
+    return parsed.time().replace(microsecond=microsecond)
+
+
+def _event_in_action_window(value, action):
+    try:
+        event_time = _parse_procmon_time(value)
+        start = dt.datetime.fromisoformat(action["local_start"])
+        end = dt.datetime.fromisoformat(action["local_end"])
+    except (KeyError, TypeError, ValueError):
+        return False
+    event = dt.datetime.combine(start.date(), event_time, tzinfo=start.tzinfo)
+    if event < start - dt.timedelta(hours=12):
+        event += dt.timedelta(days=1)
+    elif event > end + dt.timedelta(hours=12):
+        event -= dt.timedelta(days=1)
+    tolerance = dt.timedelta(milliseconds=50)
+    return start - tolerance <= event <= end + tolerance
+
+
+def _delete_related_event(row):
+    operation = row.get("Operation", "").casefold()
+    detail = (row.get("Detail") or "").casefold()
+    return (
+        operation.startswith("delete")
+        or operation in {"setdispositioninformationfile", "setdispositioninformationfileex"}
+        or operation in {"cleanup", "closefile"} and "delete" in detail
+    )
+
+
+def _validate_canary(csv_path, canary):
+    canary_path = Path(canary.get("path", ""))
+    required = {"Time of Day", "Process Name", "PID", "Operation", "Path", "Result", "Detail"}
+    observed = {"create": [], "write": [], "delete_related": []}
+    base = {"valid": False, "path": canary.get("path"), "pid": canary.get("pid"),
+            "process": canary.get("process"), "observed": observed,
+            "missing": ["create", "write"], "final_file_exists": canary_path.exists()}
+    if not _under(str(canary_path), str(Path(csv_path).parent)):
+        return {**base, "reason": "canary path is outside the exported Procmon directory"}
+    if not canary.get("emitted"):
+        return {**base, "reason": "canary create/write/delete stimulus was not completed"}
+    if base["final_file_exists"]:
+        return {**base, "reason": "canary path still exists after the stimulus"}
+    actions = {item["name"]: item for item in canary.get("actions", []) if item.get("success")}
+    expected_path = os.path.normcase(os.path.abspath(canary["path"]))
+    try:
+        with csv_path.open("r", encoding="utf-8-sig", newline="", errors="replace") as stream:
+            reader = csv.DictReader(stream)
+            if not reader.fieldnames or not required.issubset(reader.fieldnames):
+                return {**base, "reason": f"unexpected Procmon CSV columns: {reader.fieldnames}"}
+            for row in reader:
+                try:
+                    if int(row.get("PID", "")) != int(canary["pid"]):
+                        continue
+                except (TypeError, ValueError):
+                    continue
+                if (row.get("Process Name", "").casefold() != canary["process"].casefold() or
+                        os.path.normcase(os.path.abspath(row.get("Path", ""))) != expected_path or
+                        row.get("Result", "").casefold() != "success"):
+                    continue
+                operation = row.get("Operation", "").casefold()
+                event_name = ("create" if operation == "createfile" and
+                              _category(row.get("Operation", ""), row.get("Detail", "")) == "CREATE" else
+                              "write" if operation == "writefile" else
+                              "delete_related" if _delete_related_event(row) else None)
+                action_name = "delete" if event_name == "delete_related" else event_name
+                if (event_name in observed and action_name in actions and
+                        _event_in_action_window(row.get("Time of Day", ""), actions[action_name])):
+                    observed[event_name].append({"time": row.get("Time of Day"),
+                                                 "operation": row.get("Operation"),
+                                                 "path": row.get("Path"),
+                                                 "result": row.get("Result"),
+                                                 "detail": row.get("Detail")})
+    except OSError as exc:
+        return {**base, "reason": f"{type(exc).__name__}: {exc}"}
+    missing = [name for name in ("create", "write") if not observed[name]]
+    return {**base, "valid": not missing, "observed": observed, "missing": missing,
+            "reason": None if not missing else "successful canary create/open or write event absent"}
+
+
+
+
+def _state_at_analysis(target, category, operation):
+    if category.startswith("REGISTRY_"):
+        if os.name != "nt":
+            return "unknown"
+        import winreg
+        value = target.replace("/", "\\")
+        aliases = {
+            "HKCU": winreg.HKEY_CURRENT_USER, "HKEY_CURRENT_USER": winreg.HKEY_CURRENT_USER,
+            "HKLM": winreg.HKEY_LOCAL_MACHINE, "HKEY_LOCAL_MACHINE": winreg.HKEY_LOCAL_MACHINE,
+            "HKU": winreg.HKEY_USERS, "HKEY_USERS": winreg.HKEY_USERS,
+            "HKCR": winreg.HKEY_CLASSES_ROOT, "HKEY_CLASSES_ROOT": winreg.HKEY_CLASSES_ROOT,
+            "HKCC": winreg.HKEY_CURRENT_CONFIG, "HKEY_CURRENT_CONFIG": winreg.HKEY_CURRENT_CONFIG,
+        }
+        hive, separator, subkey = value.partition("\\")
+        root = aliases.get(hive.upper())
+        if root is None and value.casefold().startswith("\\registry\\machine\\"):
+            root, subkey, separator = winreg.HKEY_LOCAL_MACHINE, value[len("\\Registry\\Machine\\"):], "\\"
+        elif root is None and value.casefold().startswith("\\registry\\user\\"):
+            root, subkey, separator = winreg.HKEY_USERS, value[len("\\Registry\\User\\"):], "\\"
+        if root is None:
+            return "unknown"
+
+        def missing(exc):
+            return isinstance(exc, FileNotFoundError) or getattr(exc, "winerror", None) in {2, 3}
+
+        if operation.casefold() in {"regsetvalue", "regdeletevalue"}:
+            if "\\deviceinstances\\" in subkey.casefold() or "\\device\\" in subkey.casefold():
+                return "unknown"
+            key_path, _, value_name = subkey.rpartition("\\")
+            try:
+                with winreg.OpenKey(root, key_path, 0, winreg.KEY_READ) as key:
+                    winreg.QueryValueEx(key, value_name)
+                    return "present"
+            except OSError as exc:
+                if not missing(exc):
+                    return "unknown"
+                try:
+                    with winreg.OpenKey(root, subkey, 0, winreg.KEY_READ):
+                        return "unknown"
+                except OSError as key_exc:
+                    return "absent" if missing(key_exc) else "unknown"
+        try:
+            with winreg.OpenKey(root, subkey if separator else "", 0, winreg.KEY_READ):
+                return "present"
+        except OSError as exc:
+            return "absent" if missing(exc) else "unknown"
+    if _scope(target) == "FILESYSTEM_METADATA":
+        return "unknown"
+    if not Path(target).is_absolute() or target.casefold().startswith(("\\device\\", "\\??\\")):
+        return "unknown"
+    try:
+        return "present" if Path(target).exists() else "absent"
+    except OSError:
+        return "unknown"
 
 
 def _analyze_csv(csv_path, manifest):
     pids = set(_manifest_process_ids(manifest))
     groups = {}
-    row_count = 0
+    scope_counts = {name: 0 for name in ("DISPOSABLE_TREE", "PROJECT_LOCAL", "TEMP",
+                                         "APPDATA_LOCAL", "APPDATA_ROAMING", "PROGRAMDATA",
+                                         "HKCU", "HKLM", "HKU", "HKCR", "HKCC",
+                                         "FILESYSTEM_METADATA", "OTHER")}
+    mutation_count = read_count = 0
+    category_counts = {}
     with csv_path.open("r", encoding="utf-8-sig", newline="", errors="replace") as stream:
         reader = csv.DictReader(stream)
         if not reader.fieldnames or not {"PID", "Operation", "Path", "Result"}.issubset(reader.fieldnames):
@@ -263,55 +616,184 @@ def _analyze_csv(csv_path, manifest):
                 pid = int(row.get("PID", ""))
             except (TypeError, ValueError):
                 continue
-            if pid not in pids:
+            if pid not in pids or row.get("Result", "").casefold() != "success":
                 continue
             operation = row.get("Operation", "")
             detail = row.get("Detail", "") or ""
             category = _category(operation, detail)
-            if not category:
+            if category == "READ":
+                read_count += 1
                 continue
-            row_count += 1
+            if category not in {"CREATE", "CREATE_OPEN", "WRITE", "DELETE", "RENAME",
+                                "DISPOSITION", "REGISTRY_CREATE", "REGISTRY_CREATE_OPEN",
+                                "REGISTRY_SET", "REGISTRY_DELETE", "REGISTRY_RENAME", "REGISTRY_SECURITY"}:
+                continue
             process = row.get("Process Name", "")
             target = row.get("Path", "")
-            result = row.get("Result", "")
-            persistence = _persistence(category, target)
-            key = (category, operation, pid, process, target, result, persistence)
-            item = groups.get(key)
+            isolated = manifest.get("runtime_environment", {}).get("isolated_paths", {})
+            scope = _scope(target, isolated)
+            protected = _protected_target(target)
+            key = (category, scope, operation, pid, process, target, protected)
             timestamp = row.get("Time of Day", "")
+            item = groups.get(key)
             if item is None:
-                item = groups[key] = {"category": category, "operation": operation, "pid": pid,
-                                      "process": process, "target": target, "result": result,
-                                      "persistence": persistence, "count": 0,
+                item = groups[key] = {"category": category, "scope": scope,
+                                      "operation": operation, "pid": pid, "process": process,
+                                      "target": target, "result": row.get("Result"),
+                                      "protected_authoritative_target": protected, "count": 0,
                                       "first_time": timestamp, "last_time": timestamp,
                                       "details": detail}
             item["count"] += 1
             item["last_time"] = timestamp
-    return {"owned_pids": sorted(pids), "scope_verified": bool(pids),
-            "classified_event_count": row_count, "targets": list(groups.values()),
-            "analysis_limit": "Only recorded DXWnd/GoldenLand process-tree PIDs are included; unrelated Procmon events are excluded.",
-            "persistent_registry_candidate_note": "PML records observed mutations, not prior registry values; do not roll back without a separately verified pre-run value."}
+            scope_counts[scope] += 1
+            category_counts[category] = category_counts.get(category, 0) + 1
+            mutation_count += 1
+    targets = list(groups.values())
+    for item in targets:
+        item["state_at_analysis"] = _state_at_analysis(
+            item["target"], item["category"], item["operation"])
+    return {"census_performed": True, "owned_pids": sorted(pids), "scope_verified": bool(pids),
+            "classified_event_count": mutation_count, "category_counts": category_counts,
+            "read_event_count_ignored": read_count, "scope_counts": scope_counts, "targets": targets,
+            "analysis_limit": ("Successful mutating events only, limited to recorded DXWnd/GoldenLand process-tree PIDs. "
+                               "Target states are checks at analysis time, not a pre-reset or pre-run baseline; file "
+                               "state was checked after disposable reset. Registry presence is reported only when "
+                               "the event path identifies a value or key unambiguously; volume metadata remains unknown.")}
 
 
-def _export_and_analyze(run_dir, procmon, pml, manifest):
+def _export_csv(run_dir, procmon, pml):
     csv_path = run_dir / "procmon/events.csv"
+    if csv_path.exists():
+        raise RuntimeError(f"refusing to overwrite existing Procmon export: {csv_path}")
     result = subprocess.run([str(procmon), "-openlog", str(pml), "-saveas", str(csv_path), "-quiet"],
                             cwd=run_dir, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                            stderr=subprocess.PIPE, text=True, timeout=180, check=False)
+                            stderr=subprocess.PIPE, text=True, timeout=1800, check=False)
     if result.returncode != 0 or not csv_path.is_file() or csv_path.stat().st_size == 0:
         raise RuntimeError(f"Procmon CSV export failed (exit={result.returncode}): {result.stderr or result.stdout}")
-    analysis = _analyze_csv(csv_path, manifest)
-    (run_dir / "procmon/analysis.json").write_text(json.dumps(analysis, indent=2) + "\n", encoding="utf-8")
-    manifest["procmon_export"] = {"csv": str(csv_path), "returncode": result.returncode,
-                                  "pml_bytes": pml.stat().st_size, "csv_bytes": csv_path.stat().st_size}
-    manifest["external_writes_observed"] = analysis
+    return {"csv": str(csv_path), "returncode": result.returncode,
+            "pml_bytes": pml.stat().st_size, "csv_bytes": csv_path.stat().st_size}
+
+
+def _finish_capture(run_dir, procmon, pml):
+    manifest_path, manifest = _read_manifest(run_dir)
+    proof = manifest.get("procmon_capture", {})
+    stop = _stop_capture(procmon, int(proof.get("pid", 0)))
+    manifest["procmon_stop"] = stop
+    analysis = None
+    analyze_after_reset = False
+    if stop["status"] not in {"stopped", "already_stopped"}:
+        manifest["postprocess_error"] = stop.get("reason", "Procmon did not stop cleanly")
+        manifest["monitoring_validated"] = False
+        manifest["write_monitor_invalid"] = True
+        manifest["external_writes_observed"] = {
+            "census_performed": False, "reason": "capture could not be safely stopped"}
+    else:
+        manifest["status"] = "procmon_stopped"
+        _write_manifest(manifest_path, manifest)
+        try:
+            exported = _export_csv(run_dir, procmon, pml)
+            manifest["procmon_export"] = exported
+            binding = _verify_saved_capture(run_dir, manifest)
+            manifest["procmon_saved_capture_binding"] = binding
+            validation = _validate_canary(Path(exported["csv"]), manifest.get("canary", {}))
+            manifest["canary_validation"] = validation
+            manifest["monitoring_validated"] = bool(validation["valid"])
+            manifest["write_monitor_invalid"] = not bool(validation["valid"])
+            analyze_after_reset = bool(validation["valid"])
+            if not validation["valid"]:
+                manifest["external_writes_observed"] = {
+                    "census_performed": False, "reason": validation["reason"]}
+        except Exception as exc:
+            manifest["monitoring_validated"] = False
+            manifest["write_monitor_invalid"] = True
+            manifest["postprocess_error"] = f"{type(exc).__name__}: {exc}"
+            manifest["external_writes_observed"] = {
+                "census_performed": False, "reason": manifest["postprocess_error"]}
+
+    try:
+        reset()
+        manifest["disposable_reset_after_capture"] = "verified"
+    except Exception as exc:
+        manifest["disposable_reset_after_capture"] = "failed"
+        manifest["reset_error"] = f"{type(exc).__name__}: {exc}"
+    if analyze_after_reset:
+        try:
+            analysis = _analyze_csv(Path(manifest["procmon_export"]["csv"]), manifest)
+            analysis["state_checked_utc"] = dt.datetime.now(dt.timezone.utc).isoformat()
+            (run_dir / "procmon/analysis.json").write_text(
+                json.dumps(analysis, indent=2) + "\n", encoding="utf-8")
+            manifest["external_writes_observed"] = analysis
+        except Exception as exc:
+            manifest["census_error"] = f"{type(exc).__name__}: {exc}"
+            manifest["external_writes_observed"] = {
+                "census_performed": False, "reason": manifest["census_error"]}
+    lifecycle = manifest.get("lifecycle_result", {})
+    if manifest.get("reset_error"):
+        manifest["status"] = "reset_failed"
+    elif not manifest.get("monitoring_validated"):
+        manifest["status"] = "write_monitor_invalid"
+    elif lifecycle.get("status") == "failed":
+        manifest["status"] = "lifecycle_failed"
+    elif lifecycle.get("status") == "partial_render_unverified":
+        manifest["status"] = "partial_render_unverified"
+    elif lifecycle.get("status") == "not_started":
+        manifest["status"] = "lifecycle_not_started"
+    elif lifecycle.get("status") == "complete":
+        manifest["status"] = "complete"
+    else:
+        manifest["status"] = "lifecycle_failed"
     manifest["completed_utc"] = dt.datetime.now(dt.timezone.utc).isoformat()
-    manifest["status"] = "analysis_complete"
-    _write_manifest(run_dir / "manifest.json", manifest)
+    _write_manifest(manifest_path, manifest)
     print(json.dumps({"status": manifest["status"], "run_id": manifest["run_id"],
-                      "pml": str(pml), "csv": str(csv_path),
-                      "analysis": str(run_dir / "procmon/analysis.json"),
-                      "classified_event_count": analysis["classified_event_count"]}, indent=2))
-    return analysis
+                      "lifecycle_status": lifecycle.get("status"),
+                      "monitoring_validated": manifest.get("monitoring_validated"),
+                      "write_monitor_invalid": manifest.get("write_monitor_invalid"),
+                      "disposable_reset_after_capture": manifest.get("disposable_reset_after_capture"),
+                      "classified_event_count": (analysis or {}).get("classified_event_count")}, indent=2))
+    return manifest
+
+
+def reanalyze_retained_run(run_id):
+    run_dir = _run_dir(run_id)
+    manifest_path, manifest = _read_manifest(run_dir)
+    if manifest.get("run_id") != run_id:
+        raise RuntimeError("run ID does not match manifest")
+    binding = _verify_saved_capture(run_dir, manifest)
+    validation = _validate_canary(Path(binding["csv"]), manifest.get("canary", {}))
+    if "initial_canary_validation" not in manifest:
+        manifest["initial_canary_validation"] = manifest.get("canary_validation")
+    manifest["procmon_saved_capture_binding"] = binding
+    manifest["canary_validation"] = validation
+    manifest["monitoring_validated"] = bool(validation["valid"])
+    manifest["write_monitor_invalid"] = not bool(validation["valid"])
+    manifest["retained_reanalysis_utc"] = dt.datetime.now(dt.timezone.utc).isoformat()
+    if validation["valid"]:
+        analysis = _analyze_csv(Path(binding["csv"]), manifest)
+        analysis["state_checked_utc"] = dt.datetime.now(dt.timezone.utc).isoformat()
+        (run_dir / "procmon/analysis.json").write_text(
+            json.dumps(analysis, indent=2) + "\n", encoding="utf-8")
+        manifest["external_writes_observed"] = analysis
+        lifecycle = manifest.get("lifecycle_result", {}).get("status")
+        if manifest.get("disposable_reset_after_capture") == "failed":
+            manifest["status"] = "reset_failed"
+        elif lifecycle == "partial_render_unverified":
+            manifest["status"] = "partial_render_unverified"
+        elif lifecycle == "complete":
+            manifest["status"] = "complete"
+        elif lifecycle == "failed":
+            manifest["status"] = "lifecycle_failed"
+    else:
+        manifest["external_writes_observed"] = {
+            "census_performed": False, "reason": validation["reason"]}
+        manifest["status"] = "write_monitor_invalid"
+    _write_manifest(manifest_path, manifest)
+    result = {"run_id": run_id, "status": manifest["status"],
+              "monitoring_validated": manifest["monitoring_validated"],
+              "canary_validation": validation,
+              "classified_event_count": manifest.get("external_writes_observed", {}).get(
+                  "classified_event_count")}
+    print(json.dumps(result, indent=2))
+    return manifest
 
 
 def continue_run(run_id, timeout=90):
@@ -324,8 +806,8 @@ def continue_run(run_id, timeout=90):
 
     if status == "awaiting_procmon_uac":
         try:
-            proof = _capture_preflight(run_dir, pml)
-        except BaseException as exc:
+            proof = _capture_preflight(run_dir, pml, manifest)
+        except Exception as exc:
             manifest["status"] = "capture_preflight_failed"
             manifest["capture_preflight_error"] = f"{type(exc).__name__}: {exc}"
             stop = _stop_preflight_capture(procmon)
@@ -335,90 +817,54 @@ def continue_run(run_id, timeout=90):
                 inventory = stop.get("process_inventory")
                 if inventory is None:
                     inventory = stop.get("process_inventory_after_stop",
-                                          stop.get("process_inventory_before_stop", []))
+                                         stop.get("process_inventory_before_stop", []))
                 _write_manifest(manifest_path, manifest)
                 print(json.dumps({"status": manifest["status"], "run_id": run_id,
                                   "expected_pml": str(pml), "process_inventory": inventory,
                                   "matching_project_pids": stop.get("matching_project_pids"),
-                                  "next": ("Do not run the all-instance stop helper. Inspect each Procmon UI's "
-                                           "backing-file path; close only an instance whose path exactly matches "
-                                           "this expected PML. If the mapping is uncertain, leave all instances "
-                                           "running and report the inventory.")}, indent=2))
+                                  "next": "Do not terminate an ambiguous Procmon inventory; inspect the exact backing-file mapping."},
+                                 indent=2))
                 return
             _write_manifest(manifest_path, manifest)
             raise RuntimeError(f"capture preflight failed; game launch refused: {exc}") from exc
         manifest["procmon_capture"] = proof
         manifest["status"] = "capture_verified"
         manifest["capture_verified_utc"] = dt.datetime.now(dt.timezone.utc).isoformat()
+        manifest["canary"] = _emit_canary(run_dir)
         _write_manifest(manifest_path, manifest)
-        lifecycle_attempted = False
-        lifecycle_returned = False
+        lifecycle_attempted = lifecycle_returned = False
         try:
             reset()
             from automation.lifecycle import run
             lifecycle_attempted = True
             run(timeout=timeout, run_dir=run_dir, procmon_pml=pml)
             lifecycle_returned = True
-        except BaseException as exc:
+        except Exception as exc:
             manifest_path, manifest = _read_manifest(run_dir)
             manifest["lifecycle_error"] = f"{type(exc).__name__}: {exc}"
         manifest_path, manifest = _read_manifest(run_dir)
+        runner_status = manifest.get("status")
+        lifecycle_status = ("failed" if lifecycle_attempted and runner_status == "capture_verified"
+                            else "not_started" if not lifecycle_attempted and runner_status == "capture_verified"
+                            else runner_status)
         manifest["lifecycle_execution"] = {
-            "attempted": lifecycle_attempted,
-            "returned": lifecycle_returned,
-            "runner_status": manifest.get("status"),
-        }
+            "attempted": lifecycle_attempted, "returned": lifecycle_returned,
+            "runner_status": runner_status}
+        manifest["lifecycle_result"] = {
+            "status": lifecycle_status, "runner_manifest_status": runner_status,
+            "error": manifest.get("lifecycle_error")}
         manifest["lifecycle_completed_utc"] = dt.datetime.now(dt.timezone.utc).isoformat()
-        proof = manifest.get("procmon_capture", proof)
-        manifest["procmon_capture"] = proof
-        manifest["status"] = "lifecycle_complete"
         _write_manifest(manifest_path, manifest)
-        stop = _stop_capture(procmon, int(proof["pid"]))
-        manifest["procmon_stop"] = stop
-        if stop["status"] == "stop_failed":
-            manifest["status"] = "awaiting_elevated_stop"
-            _write_manifest(manifest_path, manifest)
-            print(json.dumps({"status": manifest["status"], "run_id": run_id,
-                              "helper_to_launch": manifest["procmon"]["stop_helper"],
-                              "next": "Run the helper, confirm UAC, then reply готово."}, indent=2))
-            return
-        manifest["status"] = "procmon_stopped"
-        _write_manifest(manifest_path, manifest)
-    elif status == "awaiting_elevated_stop":
+        _finish_capture(run_dir, procmon, pml)
+        return
+
+    if status == "awaiting_elevated_stop":
         active = _procmon_processes()
         if any(pid == int(manifest["procmon_capture"]["pid"]) for pid, _ in active):
             raise RuntimeError("Procmon is still active; run the prepared elevated stop helper first")
         manifest["procmon_stop"] = {"status": "stopped_by_user_helper", "verified_absent": True}
         manifest["status"] = "procmon_stopped"
         _write_manifest(manifest_path, manifest)
-    elif status != "procmon_stopped":
-        raise RuntimeError(f"run cannot continue from status {status!r}")
-
-    try:
-        _stable_pml(pml)
-        analysis = _export_and_analyze(run_dir, procmon, pml, manifest)
-    except BaseException as exc:
-        manifest_path, manifest = _read_manifest(run_dir)
-        manifest["postprocess_error"] = f"{type(exc).__name__}: {exc}"
-        try:
-            reset()
-            manifest["disposable_reset_after_capture"] = "verified"
-        except BaseException as reset_exc:
-            manifest["reset_error"] = f"{type(reset_exc).__name__}: {reset_exc}"
-        _write_manifest(manifest_path, manifest)
-        raise
-    try:
-        reset()
-    except BaseException as exc:
-        manifest_path, manifest = _read_manifest(run_dir)
-        manifest["status"] = "reset_failed"
-        manifest["reset_error"] = f"{type(exc).__name__}: {exc}"
-        _write_manifest(manifest_path, manifest)
-        raise
-    manifest_path, manifest = _read_manifest(run_dir)
-    manifest["status"] = "complete"
-    manifest["disposable_reset_after_capture"] = "verified"
-    _write_manifest(manifest_path, manifest)
-    print(json.dumps({"status": manifest["status"], "run_id": run_id,
-                      "disposable_reset_after_capture": "verified",
-                      "classified_event_count": analysis["classified_event_count"]}, indent=2))
+        _finish_capture(run_dir, procmon, pml)
+        return
+    raise RuntimeError(f"run cannot continue from status {status!r}")
