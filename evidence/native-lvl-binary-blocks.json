@@ -1832,12 +1832,11 @@
     "why_the_clear_does_not_refute_the_installs": "`mov [ecx+4], edx` with edx=0 is a **clear** of state slots +0x00..+0x10. A clear does not prove the slots are never filled - the installs may occur elsewhere. So this record's state-table claims are **left standing, not overturned**; only the host-field clause is falsified.",
     "IMPORTANT_distinction": "the **slot-11 fallback chain (0x14088DF0 -> 0x14088DEC) is a DIFFERENT interface** from the 0x14088DC4 object reached through the server API state table. Do not merge them.",
     "STATE_TABLE_INSTALLS_ARE_REAL_I_WAS_WRONG": {
-      "status": "RETRACTED - my claim that the state-table installs were a store/load error is WRONG",
-      "what_happened": "I called the old note's \"installs function pointers\" claim a store-vs-load inversion because I saw `mov [ecx+4], edx` with edx=0. But those are the **clear** instructions; the installs are separate instructions a few bytes later, which I never printed.",
-      "proof_the_installs_are_real": "at 0x1405CC3E the bytes are `c7 41 04 60 cd 05 14`, i.e. **`mov dword ptr [ecx+4], 0x1405CD60`**; equivalently at 0x1405CC45 `mov [ecx+8], 0x1405CB94` and 0x1405CC4C `mov [ecx+0xC], 0x1405CBC4`. The byte scan finds each of those three addresses exactly once in the image, and all three land on the offsets the 20260914 record named.",
-      "the_mistake": "I decoded a window and read what was in front of me, then generalised to \"the installs do not happen\". **A clear does not disprove a later install** - the two are different instructions at different addresses, and I had printed only part of the function.",
-      "verdict": "the 20260914 record is **correct on both counts**: it copies 9 host fields (its extra four are wrong) AND it installs state +0x04/+0x08/+0x0C with 0x1405CD60/0x1405CB94/0x1405CBC4.",
-      "LESSON": "**before calling a claim an error, locate the instructions that would implement it.** Absence of evidence in a window you only partly printed is not evidence of absence. I made this mistake three times this session: \"E24 is not a struct field\", \"no second copy block\", and now this."
+      "status": "RETRACTED - this record is CORRECT that state +0x04/+0x08/+0x0C are installed",
+      "proof": "bytes at 0x1405CC3E are `c7 41 04 60 cd 05 14` = **`mov dword ptr [ecx+4], 0x1405CD60`**, with `mov [ecx+8], 0x1405CB94` at 0x1405CC45 and `mov [ecx+0xC], 0x1405CBC4` at 0x1405CC4C. Each of the three values appears exactly once in the image. The 21 bytes fit exactly between the five zero-clears (0x1405CC27..0x1405CC32) and the next instruction I had printed (0x1405CC50).",
+      "my_error": "I saw `mov [ecx+4], edx` with edx=0 and concluded the installs were a store-vs-load inversion. Those are the **clear** instructions at 0x1405CC29; the installs are 7 instructions later in bytes I never printed. **A clear does not disprove a later install.**",
+      "net_verdict": "this record is correct on BOTH counts - the 9-field host copy and the state-table installs. Only its extra four field offsets (+0x04, +0x08, +0x94, +0xA4) remain falsified.",
+      "LESSON": "before calling a claim an error, locate the instructions that would implement it. This is the third time this session I generalised from a partly-printed window: \"E24 is not a struct field\", \"no second copy block\", and now this."
     }
   }
 }
