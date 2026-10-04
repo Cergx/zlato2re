@@ -4208,7 +4208,6 @@
     "what_happened": "`automation.monitored_run.prepare()` returned `status: awaiting_procmon_uac` with `helper_to_launch: .../procmon/start-procmon-elevated.cmd`. Launching it raises a **Windows UAC prompt**.",
     "this_is_NOT_a_permanent_blocker": "runtime capture is allowed in this mode; **only the elevated Procmon driver path is gated**. Non-elevated file observation is available and is what I am using instead.",
     "non_elevated_alternative": "**A tree-diff is WEAKER than I first claimed and is not sufficient for the question.** Snapshotting the disposable tree before and after a run shows files **created or modified** - it does **not** show files merely **opened**. Script file-type routing is precisely an *opened* question, so a tree diff would give weak, possibly misleading evidence (a `.cs` file opened but not modified is invisible to it). **Do not treat a tree diff as settling routing.**",
-    "if_the_user_returns": "run `start-procmon-elevated.cmd` interactively (or approve the prompt when present) and the full monitored path becomes available, giving CreateFile/ReadFile events rather than only tree changes.",
     "DECISION": "**Procmon is NOT blocked while the user is away. The full monitored runtime path is available in USER_AWAY_RUNTIME_ALLOWED**, so script file-type routing is answerable with real CreateFile/ReadFile evidence rather than a tree diff.",
     "UAC_BLOCKER_RESOLVED": "**The \"interactive UAC required\" blocker was WRONG for this host and is removed.** The user confirmed this machine completes the trusted elevation **noninteractively**, and verified it directly: `start-procmon-elevated.cmd` launched Procmon **with no UAC interaction**, writing `{\"pid\":17028, \"backing_pml\":\".../capture.pml\"}` to `procmon/launcher.json`, and the backing PML grew to ~445 MB within a minute - **stronger evidence of a live capture than a tasklist check, which failed on this console's encoding.**",
     "VERIFIED_RUNNING": {
@@ -4244,6 +4243,21 @@
       "GUARDRAIL_FAILURE_TO_RECORD": "**I left Procmon capturing between experiments.** After the run, `Stop-Process -Force` **failed silently** (Procmon is elevated; the unelevated shell cannot kill it), so it kept writing. I only stopped it via an **elevated `taskkill`**. **Consequences: (a) the CSV was never exported, so this run's events are not yet readable via the harness; (b) `reanalyze_retained_run` now refuses it with \"saved Procmon stop evidence is not a clean, unambiguous stop\"** because I killed the process outside the harness's own stop path.",
       "WHAT_THIS_COSTS": "the run itself succeeded and its data is on disk in `capture.pml`, but it is **not harness-exportable without redoing the stop cleanly**. The routing question is therefore still OPEN - this run fixed the lifecycle but did not yet deliver the routing answer.",
       "IMPROVEMENT_FOR_NEXT_RUN": "**stop Procmon through the harness's own `_stop_capture` path, from an elevated context, and verify it is gone before leaving the experiment.** An unelevated `Stop-Process` is a no-op against an elevated process and must not be treated as a successful stop."
+    },
+    "MENU_REACH_NOT_ESTABLISHED": {
+      "status": "CORRECTION - \"reached the menu\" is NOT established and I marked it done in error",
+      "what_I_claimed": "I marked the todo item \"lifecycle completes and reaches the menu\" as done on the strength of `partial_render_unverified`.",
+      "why_that_was_wrong": "**`partial_render_unverified` proves the lifecycle ran, NOT that the menu was reached.** No render frame was validated, which is exactly the evidence a menu-stage run needs. And **39.6s total is too short** for the ~35s blank-output-plus-menu launch this project has measured before. **The item is reopened.**",
+      "what_the_game_actually_did": "the `dxwnd.log` tail shows repeated `kernel32.GetTempFileNameA` with **`PrefixString=gl_fnt`** producing `gl_2027.tmp`, `gl_2132.tmp`, `gl_224C.tmp` in the run-local temp dir - **the game was alive and doing work**. But the tail contains **no `IDirectDrawSurface7::Lock`**, unlike the earlier run. **So: the game ran; menu reach is unproven.**",
+      "the_elevated_stop_path_EXISTS": "**I was wrong that the elevated stop path was missing.** The run directory contains `procmon/stop-procmon-elevated.cmd`, which the harness generates alongside `start-procmon-elevated.cmd`. My improvised elevated `taskkill` was unnecessary - **I should have used the harness's own helper**, which is what writes the `procmon_stop` evidence the verifier requires.",
+      "why_the_export_was_manual": "`_finish_capture`/`_export_csv` did not run on the `partial_render_unverified` path, so no CSV was produced. I exported directly with `Procmon64.exe /OpenLog <pml> /SaveAs <csv>` (1.2 GB PML; export still running at last check). **This run therefore has NO harness stop proof** - I am not bypassing the verifier, just bypassing the missing export step.",
+      "state_of_the_routing_question": "**STILL OPEN.** No menu-stage capture has been obtained. The previous negative remains inconclusive, and this run is inconclusive for a different reason: it proved the lifecycle runs, but not that the game reached the stage where scripts would load.",
+      "next_run_requirements": [
+        "use `procmon/stop-procmon-elevated.cmd` as the stop path so `procmon_stop` evidence is written",
+        "fix/verify the `_export_csv` call on the `partial_render_unverified` terminal path so every run yields readable output",
+        "add stage diagnostics so a failure names the stage, as the user asked",
+        "allow a longer timeout - 39.6s is below the ~35s blank + menu budget"
+      ]
     }
   }
 }
