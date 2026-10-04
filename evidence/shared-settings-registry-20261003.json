@@ -609,6 +609,22 @@
             "what the result pair contains",
             "whether the other 11 slots share this shape"
           ]
+        },
+        "SLOT_MAP_COMPLETE": {
+          "status": "PROVEN_STATIC - all 7 call sites use ONE slot; the map is a single offset",
+          "method": "distinct DISPATCH offsets (`call [edx+imm]`) collected across every load site of 0x14088E0C",
+          "result": {
+            "+0x2C (slot 11)": "**7 of 7 sites** - e.g. 0x14058E19, 0x14058E3C, 0x1405905F",
+            "unparsed": 0
+          },
+          "control": "0x14058E19 -> slot +0x2C : **PASS**",
+          "conclusion": "the vtable has **>=12 methods**, but **Server.dll only ever calls slot 11**. So this host object is effectively a SINGLE-METHOD interface from this module's side: 7 of its 7 call sites are the same query. **A reimplementation needs to implement exactly one method of it** — the others exist for the host's other consumers, not for Server.dll.",
+          "contrast": "this is the OPPOSITE shape to 0x14088E24, whose 261 load sites spread across TWO slots with distinct contracts (create vs drain). The host interface set is mixed: some objects are broad and barely used, some are narrow and heavily used.",
+          "what_remains_for_this_object": "the CONTENT of the 8-byte result pair at slot 11 - the shape is settled, the meaning is not",
+          "not_proven": [
+            "what the result pair contains",
+            "whether the other 11 slots are ever used by other Server.dll code paths not in .text/.text1"
+          ]
         }
       }
     }
