@@ -461,7 +461,12 @@
             "OBJECTS__MEASURED": {
               "READ_AT_THE_SAME_BREAKPOINT": "**reading the passed addresses directly at the entry breakpoint:**\n- `arg1 = [ESP+4] = 0x46C200`; `[0x46C200] = 01 00 00 00`, **`[0x46C200+4] = 98 13 58 02`**\n- `arg2 = [ESP+8] = 0x46D820`; `[0x46D820] = 00 00 00 00 00 00 00 00` (all zero - the vtable slot is still empty at entry, which is exactly what the function then fills)\n- return address `0x42C6C3`",
               "RESOLVES_THE_INDIRECTION_QUESTION": "**0x46C200 IS the host object itself, not a pointer to a slot that holds the host.** A claim was raised that `[ebp+8]` loads a slot CONTENTS which is then the host - implying an extra level of indirection. **The measurement refutes that**: `FUN_1405CBF0` treats 0x46C200 directly as the host and reads `host+0x04`, which at runtime holds a real pointer (`0x02581398`). **One indirection, not two.**",
-              "FULL_CORROBORATION": "**this closes the loop end to end and independently confirms the watchpoint result**: `FUN_1405CBF0` copies `host+0x04` into `0x14088E28`, and the earlier write-watchpoint recorded a non-null heap pointer appearing there (`b0 13 xx 02`). **Same object, same field, measured twice by different instruments.** The host object lives in the EXE's BSS at 0x46C200; the vtable slot at 0x46D820 is empty until this call fills it."
+              "FULL_CORROBORATION": "**this closes the loop end to end and independently confirms the watchpoint result**: `FUN_1405CBF0` copies `host+0x04` into `0x14088E28`, and the earlier write-watchpoint recorded a non-null heap pointer appearing there (`b0 13 xx 02`). **Same object, same field, measured twice by different instruments.** The host object lives in the EXE's BSS at 0x46C200; the vtable slot at 0x46D820 is empty until this call fills it.",
+              "ARG2_WORDING": {
+                "CORRECT": "**arg2 is not \"the vtable\" in any meaningful sense at entry.** [0x46D820] is ALL ZEROS at the breakpoint, so 0x46D820 is an UNINITIALISED SLOT that FUN_1405CBF0 then populates with the three entries offset +0x04=0x1405CD60, +0x08=0x1405CB94, +0x0C=0x1405CBC4. **Accurate wording: arg2 = pointer to the vtable object at 0x46D820, zeroed before the call and filled by the callee.**",
+                "ARG1": "**arg1 = pointer to the host object at 0x46C200** - already populated: [0x46C200]=1 and [0x46C200+4]=0x02581398. **The asymmetry is real: arg1 arrives populated, arg2 arrives empty.**",
+                "STATUS": "the chain remains complete; this is a wording precision on arg2 only."
+              }
             }
           }
         }
