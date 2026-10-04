@@ -20,12 +20,6 @@
     "THE_ONE_MISMATCH__NOT_DIALOGUE": "**`dialogs/l9_1/l9.p610_5alivecitizen.d610.age.cs` (2130 bytes) is NOT in this format at all.** Its head is `68 5a 5b 5c 5c 5e 5f 60 60 62 63 64 62 66 67 68 6b 6a 6b 6c 6e 6e 6f 70 ...` - a **strictly ascending byte sequence**, i.e. ASCII symbols, not a binary table. **It is a mislabelled/foreign asset that carries the `.cs` extension.** Its `dword[0]` is just `hj[\\` read as an integer. **So the real format population is 554 files, and this one must be excluded explicitly rather than counted as a parse failure.**",
     "consequence": "the size-header check is now a **positive discriminator**: it identifies the format population (554) and isolates the single outlier, which is exactly what a conformance harness should do instead of tolerating one bad file as \"a failure\"."
   },
-  "HEADER__REPROVEN_MECHANICALLY": {
-    "header_word_0": "**PROVEN over all 554 in-format files: `header_word_0 == file size`.** The one failure is excluded and classified below. This is a free per-file integrity check.",
-    "header_word_1__MY_CLAIM_WAS_WRONG": "**I called `header_word_1` a string-table count of 49. That was inferred from ONE sample file and it is NOT a corpus-wide property.** Measured over the 554: **49 in 549 files, but `0x5C5B5A68` = the ASCII `hj[\\` in 5 files.** **So `header_word_1` has 2 distinct values and its meaning is UNKNOWN - it is NOT established as a count.** No parser is driven by it.",
-    "NEUTRAL_NAMES": "`header_word_0`, `header_word_1`, `table_region`, `string_region`. **The region after `header_word_1` is NOT called an \"index table\"** - its entries have not been shown to index or offset anything. **The `17`/`18` values stay UNKNOWN**: they are neither proven lengths (neither matches `\"LastPhrase\"`'s 10 bytes) nor proven indices.",
-    "five_odd_files": "**5 conforming files carry the ASCII artifact `hj[\\` at `header_word_1` while still having a valid size word at offset 0** - the same byte signature as the excluded outlier. **So the ascending-byte region is not unique to the nonconforming file**, which further weakens any \"obfuscated asset\" reading until the loader is read."
-  },
   "NONCONFORMING_OUTLIER__MECHANISM_UNKNOWN": {
     "classification": "**NONCONFORMING / TRANSFORMED OUTLIER - mechanism UNKNOWN.** `l9.p610_5alivecitizen.d610.age.cs` (2130 bytes) does not satisfy the common header. **It is NOT proven obfuscated.**",
     "what_is_proven": [
@@ -35,5 +29,13 @@
     ],
     "what_is_HYPOTHESIS_ONLY": "compression, RLE, lookup substitution, a wider-word transform, a version difference, or encryption are **all hypotheses**. **Mechanism remains UNKNOWN.**",
     "do_not": "**do NOT perform more blind transform searches.** Revisit only from the NATIVE CONSUMER/LOADER. The 5 files sharing the byte signature make further file-side guessing even less likely to pay."
+  },
+  "THREE_TIERS__CLASSIFIED": {
+    "tier_A__549": "`word_0 == size`, `word_1 == 49`, then a run of small u32s and inline NUL-terminated strings. Example `demon.d1.age.cs`: `7e0e0000 31000000 01000000 01000000 07000000 ...`",
+    "tier_B__5": "`word_0 == size` **valid**, but the `word_1` slot instead holds the byte run `68 5a 5b 5c 5c 5e 5f 60 60 62 63 64 62 66 67 68 6b 6a 6b 6c 6e 6e 6f 70`. Files: `l2.p588_kor_aferist` (17576 B), `l29_1.p478_escort_leader` (5510), `l6_1.p461_sfinks` (12448), `l9_3.p433_docks_ghost` (9305), `l50.p166_varuh` (13166).",
+    "tier_C__1": "`word_0 != size`; the same byte run occupies **offset 0**. `l9.p610_5alivecitizen.d610.age.cs` (2130 B).",
+    "KEY_STRUCTURAL_FINDING": "**All six anomalous files share ONE byte signature, and it sits in the `word_1` SLOT - not a shifted copy of `word_0`.** In tier B the ascending run occupies exactly the 4 bytes where tier A has `49 00 00 00`. **So the three tiers are one format with the `word_1` field taking three different forms, and tier C additionally lacks a valid size word.** **The \"common 554-file contract\" is therefore NOT proven: it is 549 + a variant.**",
+    "word_1_IS_NOT_A_COUNT": "**and 49 being IDENTICAL across 549 distinct scripts is itself evidence AGAINST the count reading.** A real table size would vary per script. **`word_1` is most likely a fixed field - version, type or mode - and any table size is derived elsewhere.** No parser is driven by it.",
+    "mechanism_of_the_anomalous_run": "**UNKNOWN.** The bytes are high values, not ASCII letters, so this is not string data; it is binary content occupying the `word_1` slot. Whether it is a different record type, a version variant, or something transformed is **not established, and file-side guessing is explicitly barred** - 6 files now share it, which makes more blind transforms less likely to pay. **Resolve from the native consumer.**"
   }
 }
