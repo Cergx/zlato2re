@@ -507,6 +507,20 @@
             "control constant was the global load / wrong-slot dispatch rather than the +0x04 call"
           ]
         }
+      },
+      "ALIAS_TRACKING_ATTEMPT_NO_EFFECT": {
+        "status": "PROVEN_STATIC - alias tracking recovers NONE of the 3 chain-breaks; a no-op on this object",
+        "test": "before following the double deref, scan the 12 instructions preceding the global load for a register already holding a copy (`mov <r>, dword ptr [objreg]`), and treat a later redefinition of objreg as an alias source rather than a break.",
+        "result": {
+          "0x14005F0E": "STILL UNRESOLVED",
+          "0x140075BA": "STILL UNRESOLVED",
+          "0x1403E4D6": "STILL UNRESOLVED",
+          "total_sites": "87 before and after - no site gained, none lost"
+        },
+        "control": "0x140022BE still classifies 3arg / ret-eax = True : PASS (the tool is not broken)",
+        "conclusion": "the alias hypothesis is REJECTED for these three - no register holds a copy of the object pointer before the load, so a redefinition is a genuine end of chain, not an alias rename. The remaining explanations are a **control-flow branch** between load and dispatch (a linear scan cannot follow it) or a dispatch **beyond the 60-instruction window**. A branch would explain all three.",
+        "next_route": "inspect 0x14005F0E directly for a `jcc`/`jmp` between the load and the dispatch.",
+        "status_of_slot_map": "unchanged: **two slots** (+0x04 x87, +0x08 x171); the 3 unresolved sites remain scanner artifacts and the map may still be larger. The gap is a control-flow problem, not an alias problem."
       }
     }
   }
