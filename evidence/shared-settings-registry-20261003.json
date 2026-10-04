@@ -540,6 +540,24 @@
         }
       },
       "ALIAS_TRACKING_note": "alias tracking in REGISTERS was a no-op and is superseded as the explanation - the copy lives on the STACK. Kept as history because the rejection is what pointed at stack traffic."
+    },
+    "HOST_INTERFACE_GLOBALS_IDENTIFIED": {
+      "status": "PROVEN_STATIC - five host-supplied interface globals, each written exactly once",
+      "the_five": {
+        "0x14088DF0 <- [edx+0x70]": "2 refs (1 store, 1 load)",
+        "0x14088DEC <- [edx+0x74]": "2 refs (1 store, 1 load)",
+        "0x14088DF4 <- [edx+0x84]": "5 refs (1 store, 4 loads)",
+        "0x14088E08 <- [edx+0x4C]": "2 refs (1 store, 1 load)",
+        "0x14088E0C <- [edx+0x40]": "8 refs (1 store, 7 loads)"
+      },
+      "decisive_shape": "**every load is `mov ecx, dword ptr [<global>]`** - ECX is the x86 `this` register. All five globals therefore hold a single host-supplied INTERFACE POINTER each, invoked thiscall-style, and each is written exactly once by the GetServerAPI struct copy at 0x1405CCA0-0x1405CCCF.",
+      "usage_ranking": "0x14088E0C (7 loads) is the most-used, then 0x14088DF4 (4); the other three are touched once each",
+      "why_it_matters": "this completes the **host <-> Server boundary**: the host passes a struct of interface pointers, Server.dll stores five of them in fixed globals, and the module calls them through ecx. Combined with 0x14088E14/E24 being separately stored/populated, these are the concrete hand-off points a reimplementation must reproduce.",
+      "not_proven": [
+        "what each interface DOES - no callee has been named",
+        "the struct layout the host passes (only the five copied fields are known)",
+        "why only 5 of the struct's fields are copied"
+      ]
     }
   }
 }
