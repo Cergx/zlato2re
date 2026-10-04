@@ -166,6 +166,26 @@
       "TWO_KINDS_OF_STRING_ARM": "**the container has TWO variable-length string mechanisms:**\n- **`0x1403E155` (tags 22, 23) - SKIP**: strlen then `cursor += len+1`, nothing stored.\n- **`0x1403E4DF` region - STORE**: strlen, then **indirect vtable alloc** `call dword ptr [esi+4]`, then a byte-copy loop, length to `[node+0x48]`.\n**Which tags route to the STORE arm is still UNKNOWN** - it is not one of the 51 table arms by address, so its entry point has not been established.",
       "CORRECTION__NO_INDIRECT_CALL_CLAIM": "**my earlier \"no indirect `call [reg]` exists in this body\" scan result is REJECTED and was wrong** - `0x1403E508` is exactly that (`ff 56 04`). That bad scan was the basis on which I withdrew the string-reader hypothesis, so the withdrawal was itself unfounded and is now reversed.",
       "do_not_overclaim": "**do NOT record \"tags 0-24 are fixed records\"** - tags 22/23 are variable-length. The per-tag contract is only complete for 22, 23, 48, 49, 50 and the 25-47 no-op set."
+    },
+    "STRING_STORE_BLOCK__NOT_REACHABLE_FROM_THE_TAG_TABLE": {
+      "REFUTED_HYPOTHESIS": "**\"tags 0-20 are the string-storing family\" is REFUTED by disassembly.** Arm `0x1403E182` is **four instructions total**: `0x1403E182 add ebx,0x10` + `0x1403E185 jmp 0x1403E098`. **It is a pure fixed +16 record and never reaches `0x1403E4DF`.**",
+      "ARM_0x1403E17A": "**also pure fixed:** `0x1403E17A add ebx,8` + `0x1403E17D jmp 0x1403E098` - tags 21 and 24 are a **fixed +8** record, nothing more.",
+      "STORE_BLOCK_UNREACHABLE": "**a scan of the entire function `0x1403E020..0x1403E8C4` for branches into `0x1403E4xx` found ONLY the two branches internal to the strlen loop itself (`je 0x1403E4FB`, `jne 0x1403E4EF`). NOTHING branches into `0x1403E4DF` from outside, and since every one of the 7 arms ends in `jmp` back to the loop head, it cannot be reached by fall-through either.** **So the string-STORE block is NOT part of the 51-tag dispatch: it belongs to a separate routine/path. None of the 51 tags stores a string.**",
+      "FULL_ARM_CONTRACT__PROVEN": {
+        "0x1403E182": "tags 0-20 - FIXED +16 (4-byte tag + 12-byte payload), stores nothing",
+        "0x1403E17A": "tags 21, 24 - FIXED +8 (4-byte tag + 4-byte payload), stores nothing",
+        "0x1403E155": "tags 22, 23 - VARIABLE: inline strlen, cursor += len+1, SKIPS the run, stores nothing",
+        "0x1403E098": "tags 25-47 - no-op: consumes only its own 4-byte opcode, returns to loop head",
+        "0x1403E0D0": "tag 48 - VARIABLE: the -1 (0xFFFFFFFF) sentinel list, peek at cursor+0x10",
+        "0x1403E0CB": "tag 49 (= header_word_1) - FIXED +8",
+        "0x1403E0C6": "tag 50 - FIXED +16"
+      },
+      "CONSEQUENCE": "**the container is a fixed-stride stream with exactly TWO variable-length exceptions: tags 22/23 (skip a NUL-terminated run) and tag 48 (the -1 sentinel list).** Everything else is 8 or 16 bytes. **A naive uniform reader is still wrong, but the correct reader is far simpler than a general variable-length mechanism - it needs two special cases, not a general one.**",
+      "still_open": [
+        "the 12-byte payload semantics of tags 0-20 and the 4-byte payload of tags 21/24",
+        "**why tags 25-47 are no-ops - consume-only-4 / preserve-cursor / fall-through? \"No-op\" is NOT a parser contract**",
+        "what routine actually owns the string-store block at 0x1403E4DF (a different function)"
+      ]
     }
   }
 }
