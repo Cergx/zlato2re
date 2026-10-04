@@ -1129,7 +1129,18 @@
       "CORRECTION_not_outside_the_block": "an earlier note said BT_ENTS at `0x1408FFF8` was **outside the block**. **Wrong** - BT_RGINF (`0x1408FFEC`), BT_ENTS (`0x1408FFF8`) and BT_PNAME (`0x14090004`) are all in the **same contiguous region**. There is one array, not a block plus outliers.",
       "PADDING_RULE_now_exact": "**fixed 8-byte stride**: a 7-character tag is followed by one NUL byte; a 6-character tag is followed by one space (so `BT_INFO` occupies 8 bytes with a trailing space). Both pad to 8. **A reader must memcmp 8 bytes.**",
       "SAVE_PATH_verbatim": "`Saves\\slot%d.sav` at **`0x1408FFB8`** and `Game was saved to file: \"%s\"` at **`0x1408FFCC`** - both verified by byte search, not inferred. An earlier note gave `0x1408FFB4`, which was wrong by 4.",
-      "NEW_and_relevant_to_the_cs_branch": "**`scripts\\dialogs_...` at `0x14090010`**, immediately after the tag array. This is the dialogue script directory prefix, sitting in the same string region as the save-path format - so the `.cs` corpus path and the save path are adjacent constants. **This is the first concrete link between the `.cs` branch and a literal path**, and the next thing to resolve is the full name after the underscore."
-    }
+      "NEW_and_relevant_to_the_cs_branch": "**`scripts\\dialogs_...` at `0x14090010`**, immediately after the tag array. This is the dialogue script directory prefix, sitting in the same string region as the save-path format - so the `.cs` corpus path and the save path are adjacent constants. **This is the first concrete link between the `.cs` branch and a literal path**, and the next thing to resolve is the full name after the underscore.",
+      "RECORD_STRIDE_IS_12": {
+        "status": "PROVEN_STATIC - the stride is 12, not 8: the region is a literal instance of the save-chunk format",
+        "MEASURED": "deltas between consecutive tag VAs: BT_INFO->BT_VARS 0x0C, BT_VARS->BT_TRIBE 0x0C, BT_TRIBE->BT_DIARY 0x0C, BT_DIARY->BT_HSTRY 0x0C, BT_HSTRY->BT_HERO 0x0C, BT_RGINF->BT_ENTS 0x0C, BT_ENTS->BT_PNAME 0x0C. **Uniform +12 across 7 of 8 gaps.**",
+        "STRUCTURE": "**`[8-byte tag][u32 length][payload]`** - exactly the chunk framing already recovered from the save files.",
+        "SIGNIFICANCE": "the `.rdata` region is not a tag list at all: **it is a literal, in-image instance of the save chunk container format**. A reimplementation can validate its reader directly against these bytes.",
+        "the_one_gap": "BT_HERO -> BT_RGINF is **0x40**, not 0x0C - the save-path strings `Saves\\slot%d.sav` and `Game was saved to file: \"%s\"` occupy the intervening 52 bytes. So the array is not perfectly contiguous; it is a run of tag records with unrelated strings placed in the gap.",
+        "tag_padding_still_holds": "within its 8-byte field a tag is space- or NUL-padded to 8 (`BT_INFO `, `BT_VARS `, `BT_HERO `, `BT_ENTS ` end in a space; `BT_TRIBE`, `BT_DIARY`, `BT_HSTRY`, `BT_RGINF`, `BT_PNAME` end in NUL). **The tag field is 8 bytes; the RECORD is 12.**",
+        "SUPERSEDES": "my \"fixed 8-byte stride\" note. A reader stepping 8 bytes per tag will desync at the first entry.",
+        "still_open": "the u32 at +8 for each record - whether it is the same payload-length field as in the save files. The literal here has no payloads, so the value is unverified. Read one at 0x1408FF78 and compare."
+      }
+    },
+    "STATUS_CORRECTION": "**This is a 12-byte-stride table of `[8-byte tag][u32 length]` records, not an 8-byte-stride tag array.** The TAG FIELD is 8 bytes; the RECORD is 12. Anything that steps 8 bytes per tag will desync."
   }
 }
