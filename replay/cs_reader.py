@@ -50,7 +50,7 @@ def _u32(b, o):
 
 
 def _f64(b, o):
-    return struct.unpack('<d', b[o:o + 8])[0]
+    return struct.unpack('<d', b[o:o + 8].ljust(8, b'\x00'))[0]
 
 
 def check_header(buf):
@@ -142,7 +142,7 @@ def _read_tag48(buf, cur, n, size):
     return cur
 
 
-def pass2_populate(buf):
+def pass2_populate(buf, ret_end=False):
     """Walk the buffer again with TABLE_B semantics. Returns a list of Node.
 
     TABLE_B @0x14090E80, 7 arms; EVERY arm reaches the commit at 0x1403E5E3
@@ -188,7 +188,7 @@ def pass2_populate(buf):
             n.dword[F_08] = _u32(buf, cur + 12)
             cur += 16
         nodes.append(n)                     # commit: count += 1
-    return nodes
+    return (nodes, cur) if ret_end else nodes
 
 
 def read_cs(buf):

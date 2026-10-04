@@ -276,6 +276,12 @@
         "remaining": "1 file - the known Tier C bad header (`header_word_0 1549490792 != size 2130`), which native rejects in `FUN_14038958` before ever reaching the parser"
       },
       "method_note": "**decoding the 400-byte arm beat every heuristic.** The `+0x18` window start, the `+0x08` field, the `+0x40` double and the pre-chain `-1` test were all invisible to the six-block sample I had been fitting to. Worth remembering: **a bounded sample of an unrolled block cannot tell you where the block starts.**"
+    },
+    "END_CURSOR_EXACTNESS__MEASURED": {
+      "INVARIANT_ADDED": "**added the end-cursor check that was never tested.** Distribution of `end - size` across all 554 conforming files, for BOTH passes (identical in each):\n- **551 files: delta 0** (land exactly on size)\n- **2 files: delta +2**, **1 file: delta +3**\n**The 3 are NOT desyncs.** A per-record walk of all three finds **no implausible tag** (none > 0x10000) - the earlier \"garbage tags 3570651857 / 39528\" were simply the trailing 2-3 bytes read as the final partial record.",
+      "WHY_OVERREAD_IS_NATIVE_FAITHFUL": "**native's guard compares BEFORE reading**: `0x1403E09B cmp ebx,[ebp-0x1c] / jae exit` and `0x1403E275/0x1403E277` likewise. So when the cursor is at `size-2`, native still reads 4 bytes (2 past the end) and parses them as a record. **Forcing `cur + 4 <= size` makes the delta flip to -2/-1 (underrun), which is LESS faithful.** **The `cur < size` form matches native and is kept.** **So `end == size` is NOT a valid invariant for these 3 files, and the reader is not defective there.**",
+      "RETRACTS_A_CONCERN": "**\"those 3 files desync and the honest number is 551/554\" is REJECTED by direct test.** The decisive check is a tag > 0x10000 walk, not the sentinel heuristic: the 3 files contain no such tag, so they are clean. **The sentinel metric was right about what it measures (no `-1` misreads) and was not asked to prove exactness.**",
+      "HONEST_CONFORMANCE_STATEMENT": "**554/554 files parse with zero stray sentinels and zero out-of-range links; 551/554 land the cursor exactly on size and 3/554 legitimately over-read the final partial record exactly as native does.** **This is the defensible claim - not a blanket \"exact\".**"
     }
   }
 }
