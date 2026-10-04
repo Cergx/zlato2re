@@ -119,13 +119,22 @@ class TestCellGroups(unittest.TestCase):
 
     def test_brace_terminates_the_block(self):
         out = CellGroups(capacity=4)
-        self.assertTrue(parse_cell_groups(Lexer(self.SRC + b' junk'), out))
+        self.assertTrue(parse_cell_groups(Lexer(self.SRC + b' } junk'), out))
         self.assertEqual(len(out.records), 1)       # 'junk' after '}' not consumed
+        self.assertEqual(out.terminated_by, 'brace')
 
-    def test_eof_without_brace_is_a_clean_end(self):
-        # EOF between records is a clean end (same epilogue as '}'), but a
-        # record truncated mid-way is malformed: the expect-literal helper
-        # fails rather than silently accepting a partial record.
+    def test_complete_record_ending_at_eof_is_a_clean_end(self):
+        # A complete record with no trailing block brace still parses: EOF
+        # leaves through the same epilogue as '}'.
+        out = CellGroups(capacity=4)
+        self.assertTrue(parse_cell_groups(Lexer(self.SRC), out))
+        self.assertEqual(len(out.records), 1)
+        self.assertEqual(out.terminated_by, 'eof')
+
+    def test_truncated_record_raises(self):
+        # IMPLEMENTATION-DEFINED edge: the native does not check the return of
+        # 0x14006778, so mid-record EOF behaviour is not proven. Raising keeps
+        # a partial record from being silently accepted.
         out = CellGroups(capacity=4)
         with self.assertRaises(SyntaxError):
             parse_cell_groups(Lexer(b'name: "g" { position 1 2'), out)

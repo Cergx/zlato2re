@@ -1394,7 +1394,9 @@
             "**my multi-record test fixtures invented structure** I never proved; each record is its own brace-delimited block in the fixtures, with the capacity guard exercised per-object."
           ],
           "unknown_left_standing": "`0x1401FB1C` (direction string -> id) is still UNDECODED, so the implementation returns an `UnresolvedDirection` that preserves the raw token and **raises on `int()`** rather than substituting a guessed id. **A compass mapping was written first and removed** - inventing it is exactly what the charter forbids.",
-          "prefix_semantics": "`match_cell` implements a **bounded, case-insensitive PREFIX** test on the first 5 bytes: `cell_`, `CELL_`, `Cell_12` and `cell_xyz` all match; `celX_` does not. **It is not equality** and must not be implemented as `token == \"cell_\"`. The asymmetry with `name:` (exact, case-SENSITIVE) is deliberate and tested."
+          "prefix_semantics": "`match_cell` implements a **bounded, case-insensitive PREFIX** test on the first 5 bytes: `cell_`, `CELL_`, `Cell_12` and `cell_xyz` all match; `celX_` does not. **It is not equality** and must not be implemented as `token == \"cell_\"`. The asymmetry with `name:` (exact, case-SENSITIVE) is deliberate and tested.",
+          "corpus_search": "**`cell_groups` / `points_entrance` are ABSENT from the extracted 3,927-file plaintext corpus** at `runtime/disposable/pak/extracted/`. So the \"real-sample differential\" requirement is **vacuous for these two blocks** - a recorded fact, not an untried suggestion. Consequently the `}`-per-block vs `}`-per-record shape is **not settled by data** and must not be asserted as proven.",
+          "fidelity_gap_open_item": "**`0x1401FB1C` (direction string -> id) remains UNDECODED** - the one fidelity gap left in the delivered parser. It is runtime-free and now isolated behind `UnresolvedDirection`, so `cell_groups:` records cannot be fully populated until it is decoded. Carried as an explicit open item, not as a silent default."
         }
       },
       "VALUE_READER_AND_CHARSET": {

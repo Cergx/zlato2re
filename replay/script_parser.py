@@ -204,6 +204,7 @@ class CellGroups:
     records: list[CellGroup] = field(default_factory=list)
     dropped_overflow: int = 0
     skipped_unknown: int = 0
+    terminated_by: str = ''            # 'brace' | 'eof' - which exit ended the block
 
 
 @dataclass
@@ -214,6 +215,7 @@ class PointsEntrance:
     records: list[tuple[int, int]] = field(default_factory=list)
     dropped_overflow: int = 0
     skipped_unknown: int = 0
+    terminated_by: str = ''
 
 
 def parse_cell_groups(lx: Lexer, out: CellGroups) -> bool:
@@ -221,13 +223,18 @@ def parse_cell_groups(lx: Lexer, out: CellGroups) -> bool:
 
     Strictly order-dependent, enforced by expect-literal comparisons rather
     than a dispatch table. Unknown keywords are skipped, never fatal.
-    Returns False if EOF arrived without a closing '}'.
+    Returns True on a clean end and records which exit was taken in
+    `out.terminated_by` ('brace' or 'eof'). A SyntaxError means a malformed
+    record -- implementation-defined, since the native does not check
+    0x14006778's return.
     """
     while True:
         tok = lx.token()
         if not tok:
-            return True          # EOF exits via the same epilogue as '}', not an error
+            out.terminated_by = 'eof'      # EOF exits via the same epilogue as '}'
+            return True
         if tok == b'}':
+            out.terminated_by = 'brace'    # top-of-loop '}' -> second epilogue
             return True
         if tok != b'name:':
             out.skipped_unknown += 1
@@ -252,8 +259,10 @@ def parse_points_entrance(lx: Lexer, out: PointsEntrance) -> bool:
     while True:
         tok = lx.token()
         if not tok:
-            return True                     # EOF takes the same epilogue as '}'
+            out.terminated_by = 'eof'
+            return True
         if tok == b'}':
+            out.terminated_by = 'brace'
             return True
         if tok != b'name:':
             out.skipped_unknown += 1

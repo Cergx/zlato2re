@@ -31,3 +31,6 @@ Thumbs.db
 .vscode/
 .idea/
 %TEMP%*
+
+# scratch analysis scripts - never committed
+.tmp/
