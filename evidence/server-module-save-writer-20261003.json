@@ -1185,7 +1185,16 @@
         "still_open": [
           "what 0x140062E0 (the char reader) treats as end-of-file / line breaks",
           "whether the CP1251 class at 0x140790C8 overrides the plain <= 0x20 test for high bytes - the two tests appear in the same loop, and their precedence is not yet established"
-        ]
+        ],
+        "CP1251_PRECEDENCE_RESOLVED": {
+          "status": "PROVEN_STATIC - CP1251-class precedence RESOLVED, and the delimiter set is recovered",
+          "PRECEDENCE": "**The class test OVERRIDES the plain `c <= 0x20` test.** `0x1400668B calll 0x1406BDD0` / `testl %eax,%eax` / `jne 0x1400669C` jumps **straight to the token-end path**, bypassing the `cmpl $0x20` comparison at `0x14006697`. A byte flagged by the class test ends the token **whatever its value**.",
+          "WHAT_0x140790C8_IS": "**a STRING, not a class table.** Bytes at that VA are `27 22 3b 2c` = **`\";,`** (single-quote, semicolon, comma). `0x1406BDD0` is a **byte-in-string search** - `movb (%edx),%cl` / `cmpb %bl,%cl` / `je` - using the classic `0x7EFEFEFF` word-at-a-time strlen trick.",
+          "DELIMITER_SET": "**token terminates on: any of `'` `;` `,` , OR any byte <= 0x20.** All three punctuation bytes are above 0x20, so they are caught by the class test and never reach the whitespace comparison - which is exactly why the precedence matters.",
+          "COMPLETE_GRAMMAR_BOUNDARY": "`token = accumulate bytes until (byte in \"';,\") or (byte <= 0x20)`; then match the token with exact case-sensitive `strcmp` (see TOKEN_MATCHER_0x14006544). **Keywords may not contain quotes, semicolons, commas or whitespace.**",
+          "ADJACENT_STRING_NOTE": "immediately after it at `0x140790D4` is `\"0123456789.-\"` - a numeric charset, almost certainly the field-character set for the numeric parser handlers (`0x14031844` / `0x140319A0`).",
+          "REIMPLEMENTATION_READY": "the script parser's lexical layer is now fully specified: **delimiters, buffer model, EOF rule, and exact-match dispatch**. Remaining unknown is the record grammar *inside* each block, which is what the two parser handlers define."
+        }
       },
       "CHAR_READER_0x140062E0": {
         "status": "PROVEN_STATIC - 0x140062E0 is a BUFFERED reader, and it completes the parse-object layout",
