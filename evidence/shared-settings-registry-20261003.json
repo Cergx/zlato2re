@@ -592,7 +592,7 @@
           "this": "`ecx = dword ptr [0x14088E0C]`",
           "arguments": {
             "arg1": "`eax` - a handle/pointer, NULL-checked before the call",
-            "arg2": "`edi` = `lea edi,[esp+0x68]` - a pointer to an **8-byte buffer the caller zeroes itself** (`mov [esp+0x68],edx` and `mov [esp+0x6C],edx` before the pushes)"
+            "arg2": "`edi` = a pointer to an 8-byte buffer the caller zeroes. **SUPERSEDED as a \"result pair\"**: for 0x14088E0C slot 11 the out-parameter is a **bit index** with a 0xFFFFFFFF sentinel - see SLOT11_CONTRACT_FROM_CALLERS."
           },
           "guards": [
             "0x14058DF9 `test eax,eax / je 0x14058E43` - arg1 non-NULL required",
@@ -606,8 +606,8 @@
             "both guard pointers must be non-NULL"
           ],
           "still_unknown": [
-            "what the result pair contains",
-            "whether the other 11 slots share this shape"
+            "what the interface computes",
+            "whether the other slots share the (key, &index) -> status shape"
           ]
         },
         "SLOT_MAP_COMPLETE": {
