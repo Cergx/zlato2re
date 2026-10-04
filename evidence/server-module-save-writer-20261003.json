@@ -1351,20 +1351,6 @@
             "the remainder of the function past `0x14031B4C`"
           ],
           "IMPLEMENTABLE": "**Both block parsers are now implementable without the disassembly.** `cell_groups:` (`0x14031844`): `name:` -> `{` -> `position` -> `direction` -> `}`, 12-byte records (x, y, direction) at `obj+12*index`, `}` returns, unknown keyword silently skipped. `points_entrance:` (`0x140319A0`): `name:` -> `{` -> `cell_` -> an (x, y) pair from `0x14006BF4`, 8-byte records at `obj+8*index`, capacity 50, `}` returns. **Note these are two DIFFERENT layouts** - stride 12 vs 8.",
-          "WHAT_IS_AND_ISNT_KNOWN": {
-            "KNOWN": [
-              "loop structure and both exits (`}` ends the block; EOF exits)",
-              "keyword sequence: `name:` -> `{` -> `cell_` -> triple",
-              "the value arity is THREE (x, y, z) from `0x14006BF4`",
-              "record stride 12 (SIB displacements 0 and 4 off `ebx+esi`)",
-              "count `[obj+0x190]`, capacity `[obj+0x194]` = 50, full -> skip append"
-            ],
-            "MISSING_FOR_IMPLEMENTATION": [
-              "**the absolute base offset of the array in the object** - the stores are `(%ebx,%esi,1)` and `0x4(%ebx,%esi,1)`, where `esi` is pre-scaled to `12*index`; the constant that turns that into an object offset was not read",
-              "the exact pre-scaling instruction for `esi` (it is inside the undecoded tail past `0x14031B4C` or earlier in the range)",
-              "`0x14074330`'s return convention beyond the nonzero=skip branch"
-            ]
-          },
           "CORRECTION_stride_and_arity": "**I recorded \"stride 12\" and \"TRIPLE (x,y,z)\". Both are WRONG.** I misread the SIB scale: byte `0xf3` is `scale=0b11` = **x8**, not x1. So `89 14 f3` = `[ebx+esi*8]` and `89 4c f3 04` = `[ebx+esi*8+4]`. **CORRECT: stride 8, TWO values (x, y).** Cross-check that makes it certain: **50 x 8 = 400 = 0x190**, and the object is `0x198` = 408 bytes, with **count at `obj+0x190` and capacity at `obj+0x194`** - i.e. the array occupies `obj[0x000..0x190)` and the two counters fill the last 8 bytes exactly. **Stride 12 (400/12 = 33.3) does not fit the object at all**, so the x8 reading is the only consistent one.",
           "ARRAY_LAYOUT": {
             "base": "**`obj+0x000`** (stores are `[ebx+esi*8]` with `ebx` = the object)",
@@ -1373,6 +1359,13 @@
             "count": "`[obj+0x190]`",
             "capacity": "`[obj+0x194]` = **50**",
             "object_size": "`0x198` = 408 = 50*8 + 8, exactly"
+          },
+          "SUMMARY_FOR_IMPLEMENTER": {
+            "layout": "**stride 8, TWO values (x, y)** - `movl %edx,(%ebx,%esi,8)` / `movl %ecx,0x4(%ebx,%esi,8)`. SIB `0xf3` is scale **x8**. Base **`obj+0x000`**. Object `0x198` = 50*8 + 8.",
+            "grammar": "tokenise; `}` ends the block; token != `name:` -> skip; `name:` quoted string; expect `{`; allocate 408-byte child (`0x140057CC(0x198,1,0,0)`, NULL -> bail); `[obj+0x190]=0`, `[obj+0x194]=50`; per record: append name, tokenise, `cell_` via `0x14074330(token,\"cell_\",5)` (nonzero -> skip), read the (x,y) pair via `0x14006BF4`, append at `obj+8*index`, count++.",
+            "counters": "count `[obj+0x190]`, capacity `[obj+0x194]` = 50; full -> append skipped, no error",
+            "NOT_TRIPLE": "**only two of `0x14006BF4`'s three results are stored** - `%eax` is overwritten at `0x14031B07` by the object reload. There is **no z value** here.",
+            "NOT_STRIDE_12": "**stride is 8, not 12.** `cell_groups:` is the stride-12 layout (x, y, direction); this handler is not."
           }
         },
         "points_entrance_STATUS": "**grammar recovered, not yet implementable.** `cell_groups:` is the one that is complete."
