@@ -34,3 +34,4 @@ Thumbs.db
 
 # scratch analysis scripts - never committed
 .tmp/
+runtime/ghidra_proj/

@@ -38,6 +38,7 @@ OFFSETS = {
     'perception': 0x0FFC, 'intelligence': 0x1000, 'wisdom': 0x1004,
     'luck': 0x1008, 'reputation': 0x100C,
     'experience_value': 0x1088, 'radius_see': 0x108C, 'radius_hear': 0x1090,
+    'level': 0x1508,          # separate run: NOT adjacent to the attribute block
     'reputation_delta': 0x0F50,
 }
 OPTIONAL = {'reputation_delta'}
