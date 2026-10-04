@@ -668,7 +668,20 @@
         "not_proven": [
           "that the three objects are the same class - the shared slot/arity is suggestive, not proof",
           "what the method at slot 11 does"
-        ]
+        ],
+        "SLOT_OFFSET_WAS_WRONG_WITHDRAWN": {
+          "status": "WITHDRAWN - the slot offset is **+0x2C (slot 11)**, not +0x44",
+          "the_bug": "the scanner computed `int('0x2c', 16) = 44` and then printed it with an `+{off:#x}`-style hex format on an ALREADY-DECIMAL value, producing the string '+44' - which reads as hex 0x44 but is decimal 44 = 0x2C. **A correct parse was rendered as a wrong constant.**",
+          "verified_by_hand": "`0x14057ED6 call dword ptr [eax + 0x2c]` and `0x14059FE9 call dword ptr [eax + 0x2c]` - both read directly from the decoded instruction text.",
+          "corrected": {
+            "0x14088DF0": "dispatch 0x14057E78, slot **+0x2C (11)**, 2 args (ebx, edx)",
+            "0x14088DEC": "dispatch 0x14057ED6, slot **+0x2C (11)**, 2 args - and the decode shows `lea edx,[ebp-0x130] ; lea ebx,[ebp-0x144] ; push ebx ; push edx`, i.e. two POINTERS to locals",
+            "0x14088E08": "dispatch 0x14059FE9, slot **+0x2C (11)**, 2 args (ebp, edx)"
+          },
+          "bound_corrected": "**>=12 vtable entries** by construction (0x2C/4 = slot 11, slots 0..11) - matching 0x14088E0C, not the >=18 previously recorded",
+          "finding_STRENGTHENED": "**four of the five host globals (0x14088DF0, 0x14088DEC, 0x14088E08, 0x14088E0C) all dispatch the SAME slot, **+0x2C (11)**.** 0x14088DF4 is the only outlier (slots 1,2,5,7). So the host contract is far more homogeneous than previously recorded - this strengthens rather than weakens the same-interface-family reading, but on corrected constants.",
+          "lesson": "**a correct parse can still be rendered as a wrong constant.** Every other slot in this session was printed as `+0xNN`; this one was printed as `+44`. A single inconsistent format in a debug print is enough to seed a wrong claim that survives because it looks like the others."
+        }
       }
     }
   }
