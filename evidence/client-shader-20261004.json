@@ -1,0 +1,34 @@
+{
+  "status": "IN PROGRESS - client-side shader (.ssh) slice",
+  "module": "Client.dll",
+  "CORPUS_CENSUS": {
+    "_why_this_file": "**The entire `.ssh` shader slice is CLIENT-side.** The loader is in Client.dll (base 0x12000000), not Server.dll - `eax_factor`, `wave` and `.ssh` are absent from Server.dll and `vol` has zero xrefs there. **Kept out of the server evidence so nobody greps a server file for a client loader.**",
+    "CANONICAL_COUNT": "**`.ssh` = 2502 files exactly.** `.pssh` = **1** (`shaders/persons/l0.m7_umran.pssh`), **NOT merged**. Zero other `*ssh*` paths. **2502 is the one canonical number.**",
+    "CORPUS_SHAPE__NOT_UNIFORM": "**my \"small uniform grammar\" sampling claim was WRONG** - a full census of all 2502 files finds **7 distinct field-set variants**. Sampling generalised from a handful of files; only the census is evidence.",
+    "BLOCKS": "**exactly 2502 blocks in 2502 files - ONE block per file, no exceptions.** Block headers: **`shader` 1962**, **`er` 540** (= 2502).",
+    "FIELDS__COUNTS": {
+      "wave": "8388 occurrences across 2502 files; **repeated within a file in 1950** - a REPEATED field",
+      "vol": "2502 (universal)",
+      "min_dist": "2501 (one file lacks it)",
+      "max_dist": "2501 (one file lacks it)",
+      "eax_factor": "2501 (one file lacks it)",
+      "loop": "2408 (optional)",
+      "type": "11"
+    },
+    "VALUE_KINDS": "`int`-looking 7410, **quoted 8388 - exactly the `wave` count**, so `wave` is a QUOTED path. **FLOAT-looking: `vol` (2502) and `eax_factor` (2501).** Comments in only 90 of 2502 files.",
+    "COMMENTS_MATCH_REAL_DEFAULTS": "**A comment like `max_dist 80 // 50 - default` is content-authorship evidence - and it turned out to be ACCURATE.** The loader's prologue independently initialises 50 for max_dist (see LOADER_RESOLVED). **The caution stands as method: prose is not proof, but here the code confirmed it.**",
+    "LOADER_RESOLVED": {
+      "function": "**`FUN_120BE808`**, body `0x120BE808..0x120BEC59`, **1106 bytes**, SEH-framed, `__thiscall`.",
+      "NATIVE_DEFAULTS__PROVEN_FROM_CODE": "**Defaults are initialised in the prologue and EXACTLY match the `// ... - default` comments:** `[this+0x28] = 0x14` = **20** (min_dist), `[this+0x2C] = 0x32` = **50** (max_dist), `[this+0x30] = 0x3F800000` and `[this+0x34] = 0x3F800000` = **1.0f** (vol and eax_factor), `[this+0x20] = 0` (loop). An implementer gets these by pre-initialising before the parse loop.",
+      "FLOAT_REPRESENTATION__PROVEN": "**`0x3F800000` stored as a 4-byte dword is exactly IEEE754 binary32 for 1.0.** Destination representation is **float32** - not float64, not fixed-point - established from the raw immediate and store width, **not** from Ghidra printing `float`. Ghidra's `float10` for a stack local is an artefact and is ignored.",
+      "helper_family": "**Client.dll mirrors the Server.dll parser family at new addresses**: `FUN_12004A38` = file open, `FUN_12004D70` = keyword match (`shader` at `0x1213204C` and `DAT_1212456C`), `FUN_12004C44` = tokenise, `s_scripts_shaders__12131EA0` = search root.",
+      "block_headers_NOT_fields": "**`shader` (1962) and `er` (540) are TOP-LEVEL BLOCK HEADERS, not fields** - their counts equal the block counts exactly (1962+540 = 2502 = file count). **The real field set is `vol`, `min_dist`, `max_dist`, `eax_factor`, `loop`, `wave`, `type`.** The \"7 variants\" are block-name x field-set combinations. **A model treating `shader:` as a field would mis-parse all 1962 shader files.**"
+    },
+    "STILL_UNKNOWN": [
+      "the float READER: accepted syntax, decimal point, sign, exponent support, malformed-input behaviour - must come from machine code",
+      "whether `wave` repeats in a fixed order or is free-form",
+      "the `shader` vs `er` distinction in native terms",
+      "the single file lacking min_dist/max_dist/eax_factor - which keys are genuinely optional"
+    ]
+  }
+}
