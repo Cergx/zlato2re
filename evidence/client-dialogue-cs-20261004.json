@@ -339,6 +339,12 @@
         ],
         "TERMINATOR_SEMANTICS__FIXED": "**all three walk exits are byte-identical and write NOTHING** - `0x1403E83F` (loop finished), `0x1403E84D` (child index 0) and `0x1403E85B` (child index -1) each decode to `mov eax,[ebp-0x18] / mov eax,[eax+0xAC] / jmp 0x1403E7C5`.\n**So in the tag-48 nested walk `-1` AND `0` both TERMINATE the walk**, leaving that field and every later slot untouched. **This is the opposite of the flat arms, which DO write 0.**\n**Two port bugs corrected:** (1) `-1 -> 0` normalisation wrongly applied to the nine child slots - removed; (2) a `0` child index was being RESOLVED as a valid index instead of terminating the walk - the port now stops at the first `0` or `-1`. **Only a non-zero, non -1 index is resolved and written back.**"
       }
+    },
+    "TIER_BOUNDARY__549_DIALOGUE_PLUS_5_OTHER": {
+      "GROUPING": "grouping all 554 header-valid files by the first dword at offset 4 gives an EXACTLY CLEAN split:\n- **`first_tag = 0x00000031` (49) -> 549 files** - the common dialogue format\n- **`first_tag = 0x5C5B5A68` -> 5 files** - Tier B\n**The 3 outliers are a subset of those 5, not a separate group.**",
+      "TIER_B_HEADER__IDENTICAL": "**all 5 Tier B files share the SAME 24-byte printable header at offset 4:**\n`hZ[\\^_``bcdbfghkjklnnop`\nfollowed by one varying byte (0x17 / 0x5E / 0xF4 / 0xED / 0x3E) then `p` or `s` + `stqvwx`. **So Tier B is ONE format, not several** - the \"different format\" claim now holds, verified by a shared 24-byte signature rather than inferred from 3 samples.",
+      "CORRECT_CONFORMANCE": "**the correct figure is 549/549 dialogue files conformant** - NOT \"551/554\" and NOT \"554/554\". **\"551/554\" was unearned arithmetic**: it counted 2 of the 5 Tier-B files as conformant, which they are not. **The honest statement: every file of the common dialogue format parses exactly (549/549), and 5 files belong to a distinct Tier B format whose contract is UNDECODED.**",
+      "TIER_B_STILL_OPEN": "Tier B now has: a shared 24-byte ASCII header, a varying byte at offset 28, and a known distinguishing first tag. **UNKNOWN: whether offset 28 is a key/length, what record stream follows the header, and whether the header is a cipher alphabet.** This is the last structural gap in the `.cs` slice."
     }
   }
 }
