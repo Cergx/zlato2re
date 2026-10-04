@@ -1,0 +1,23 @@
+{
+  "status": "OPEN - binary dialogue (.cs) format, first structural probe",
+  "module": "UNKNOWN (not yet located in any binary)",
+  "corpus": {
+    "files": 555,
+    "sizes": "highly variable (290..10083+); no shared magic - the first-4-byte prefixes are all different because **the first u32 is per-file data, not a magic**",
+    "example": "dialogs/demon.d1.age.cs, 3710 bytes"
+  },
+  "STRUCTURE__FIRST_PROBE": {
+    "u32_0": "**0x00000E7E = 3710 = EXACTLY the file length.** So u32[0] is a self-describing total size.",
+    "u32_1": "**0x31 = 49** - most plausibly a STRING-TABLE entry count.",
+    "then": "a run of small u32s (1,1,7,2,3,0xC1=193,4,17) - consistent with an **index/id table**, then inline NUL-terminated strings: `17 00 00 00` then `\"LastPhrase\\0\"`, then `18 00 00 00` ...",
+    "confidence": "**the size and count readings are near-certain** (size is exact); **the exact field layout is NOT yet determined** - `17`/`18` may be indices rather than lengths, since \"LastPhrase\" is 10 bytes and neither matches. **No field is named yet and nothing is written to a parser.**"
+  },
+  "method_note": "opened by dumping raw bytes and reading the leading u32s against the known file length - the cheapest possible first probe, and it immediately resolved the format from \"UNKNOWN binary\" to \"self-describing table\". **The long-standing open question - what the 555 `.cs` files are - now has a concrete answer: a compiled dialogue format with a string table.**",
+  "unknown": [
+    "which binary loads it",
+    "the exact field semantics",
+    "what `0xC1` (193) denotes",
+    "the string-table encoding (CP1251 vs UTF-8)",
+    "whether the 49 count is entries or bytes"
+  ]
+}
