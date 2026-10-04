@@ -200,7 +200,9 @@ def pass2_populate(buf, ret_end=False):
 #   0x1403E7C5 tags 21-47 -> terminal, does nothing
 PHASE_C_LINKS = {50: (0x10, 0x14, 0x0C, 0x08),
                  49: (0x0C, 0x08),
-                 48: (0x0C, 0x08)}
+                 # tag 48: nested walk at 0x1403E710 loops `cmp esi,9` over the SAME
+                 # nine slots TABLE_B writes: node+0x18 .. node+0x38.
+                 48: (0x0C, 0x08, 0x18, 0x1C, 0x20, 0x24, 0x28, 0x2C, 0x30, 0x34, 0x38)}
 # arm 0x1403E750 (tags 0-20) resolves the same four fields as tag 50
 for _t in range(21):
     PHASE_C_LINKS.setdefault(_t, (0x10, 0x14, 0x0C, 0x08))
