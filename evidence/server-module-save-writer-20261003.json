@@ -1192,7 +1192,6 @@
           "WHAT_0x140790C8_IS": "**a STRING, not a class table.** Bytes at that VA are `27 22 3b 2c` = **`\";,`** (single-quote, semicolon, comma). `0x1406BDD0` is a **byte-in-string search** - `movb (%edx),%cl` / `cmpb %bl,%cl` / `je` - using the classic `0x7EFEFEFF` word-at-a-time strlen trick.",
           "DELIMITER_SET": "**`'\";,`** - apostrophe (0x27), **double quote (0x22)**, semicolon (0x3B), comma (0x2C)",
           "COMPLETE_GRAMMAR_BOUNDARY": "**boundary = (byte <= 0x20) OR (byte is present in the 4-byte string `'\";,` passed to 0x1406BDD0)**",
-          "ADJACENT_STRING_NOTE": "immediately after it at `0x140790D4` is `\"0123456789.-\"` - a numeric charset, almost certainly the field-character set for the numeric parser handlers (`0x14031844` / `0x140319A0`).",
           "REIMPLEMENTATION_READY": "the script parser's lexical layer is now fully specified: **delimiters, buffer model, EOF rule, and exact-match dispatch**. Remaining unknown is the record grammar *inside* each block, which is what the two parser handlers define.",
           "METHOD": "read the **exact operand of the pushl at `0x14006686`**, not nearby bytes: it pushes **`0x140790C8`**. Bytes there are `27 22 3b 2c 00`, **NUL at offset 4**, so the string is exactly **4 bytes**.",
           "CORRECTION": "my earlier record listed only `'` `;` `,` and **omitted the double quote 0x22** - the apostrophe through comma are all inside one NUL-terminated string, not a mix of set and preceding data. **The delimiter set has been corrected in DELIMITER_SET and COMPLETE_GRAMMAR_BOUNDARY.**",
@@ -1200,7 +1199,10 @@
           "HIGH_BYTES_NOT_DELIMITERS": "**CP1251 and other high bytes are NOT delimiters merely because they are high.** No byte above 0x7F appears in the set. Only the four listed bytes plus `<= 0x20` end a token, so **Cyrillic text continues tokens normally** - which is what a Russian-language script format requires.",
           "NOT_A_CLASS_TABLE": "`0x1406BDD0` is **`strchr`** - identified by the `0x7EFEFEFF` SWAR zero-byte trick followed by byte comparison. It answers \"is this byte present in the delimiter string\", nothing more. **Calling it a class test was my misnomer.**",
           "ADJACENT_STRING_ROLE_UNPROVEN": "bytes at `0x140790D4` read `456789.-`, i.e. the **tail** of a numeric-looking string starting earlier. **Its adjacency is NOT proof** that it is the numeric charset for the handlers `0x14031844` / `0x140319A0`. Recorded as **HYPOTHESIS / candidate** until a handler or xref actually consumes it.",
-          "lexical_layer_status": "DONE - delimiters, buffer model, EOF/partial-token rule and exact-match dispatch are all specified"
+          "lexical_layer_status": "DONE - delimiters, buffer model, EOF/partial-token rule and exact-match dispatch are all specified",
+          "DELIMITER_STRING_PINNED_BY_ADDRESS": "**`0x140790C8 .. 0x140790CC` inclusive** (4 bytes `0x27 0x22 0x3B 0x2C`, NUL at `0x140790CC`). The pointer is the literal immediate of `pushl $0x140790c8` at `0x14006686` - read from the instruction, not inferred from adjacent bytes.",
+          "ADJACENT_NUMERIC_STRING_HYPOTHESIS": "a 12-byte string **`0123456789.-` at `0x140790D0`** sits 4 bytes after the delimiter string. **HYPOTHESIS / CANDIDATE ONLY.** It is *not* established that `0x14031844` or `0x140319A0` consumes it - adjacency in the same data region is not evidence of a consumer. No xref has been shown. (My earlier note called it the \"numeric parser handlers' field-character set\" almost certainly; **that was deleted as an unproven claim**, and its address was also wrong - `0x140790D4` should be `0x140790D0`.",
+          "net_state": "lexical layer DONE; the record grammar inside each block remains, via the two handlers. The numeric string remains an unconsumed candidate."
         }
       },
       "CHAR_READER_0x140062E0": {
