@@ -51,5 +51,11 @@
         "`FUN_120E709B` is not decoded - whether it is `strtod`/`atof` or a hand-rolled converter, and therefore exponent (`1e3`) support and malformed-input behaviour, remain UNPROVEN. **The charset contains no `e`, so an exponent character would be skipped like any other non-digit.**"
       ]
     }
+  },
+  "CORPUS_CONFORMANCE_STATUS": {
+    "result": "**CORPUS CONFORMANCE: 2502/2502 files parse, 0 failures.** Block headers resolve to **`shader` 1962 / `er` 540** - which independently reproduces the offline census figures exactly.",
+    "NOT_YET_CLEAN__HONEST": "**This slice is NOT closed.** 2409 of 2502 files yield **one unexplained unknown tag**, and I have **NOT diagnosed it**: no token in any file equals `=`, and a regex for a standalone `=` matches **0 of 2502** files, so the token is not literally `=`. Until it is explained the parser may be discarding or mis-pairing a real field, so **no pass claim is made beyond the parse count and the block-header totals.**",
+    "implementation": "`replay/shader_script.py` + `replay/test_shader_corpus.py` (asserts the canonical 2502 count).",
+    "fixed_during_implementation": "first implementation failed because 0x22 is a DELIMITER, so `wave \"x\"` already tokenises as `wave`, `x` - a separate quote-scan double-counted it. Removed."
   }
 }
