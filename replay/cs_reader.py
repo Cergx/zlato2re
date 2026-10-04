@@ -191,9 +191,47 @@ def pass2_populate(buf, ret_end=False):
     return (nodes, cur) if ret_end else nodes
 
 
+
+# TABLE_C @0x14090DA0 - phase C link resolution. 5 arms:
+#   0x1403E628 tag 50     -> resolves node+0x10, +0x14, +0x0C, +0x08
+#   0x1403E6A2 tag 49     -> resolves node+0x0C, +0x08
+#   0x1403E6E0 tag 48     -> resolves node+0x0C, +0x08, then a nested walk
+#   0x1403E750 tags 0-20  -> (not yet decoded)
+#   0x1403E7C5 tags 21-47 -> terminal, does nothing
+PHASE_C_LINKS = {50: (0x10, 0x14, 0x0C, 0x08),
+                 49: (0x0C, 0x08),
+                 48: (0x0C, 0x08)}
+
+
+def phaseC_resolve(nodes, count):
+    """Resolve element INDICES stored in link fields into POINTERS, in place.
+
+    Native (0x1403E628 etc): for each link field, `cmp field,-1 / je skip`,
+    then `mov eax,[array + field*4]` and write it back - so the field holds an
+    index on input and a node reference on output. -1 means "no link".
+
+    NATIVE PERFORMS NO BOUNDS CHECK on the index. This port reproduces that
+    unchecked read but LOGS every out-of-range index, because a silently
+    garbage link is indistinguishable from a correct one.
+    """
+    oor = []
+    for nd in nodes:
+        for off in PHASE_C_LINKS.get(nd.tag, ()):
+            v = nd.dword.get(off)
+            if v is None or v == SENTINEL:
+                continue
+            if 0 <= v < count:
+                nd.dword[off] = ('node', v)      # index -> resolved reference
+            else:
+                nd.dword[off] = ('node', v)      # native parity: keep it
+                oor.append((nd.tag, off, v, count))
+    return oor
+
+
 def read_cs(buf):
     size, first = check_header(buf)
     recs, end = pass1_scan(buf)
     nodes = pass2_populate(buf)
+    oor = phaseC_resolve(nodes, len(nodes))
     return {'size': size, 'first_tag': first, 'pass1': recs, 'end': end,
-            'nodes': nodes}
+            'nodes': nodes, 'out_of_range_links': oor}
