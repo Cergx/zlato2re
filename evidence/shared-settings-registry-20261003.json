@@ -175,7 +175,7 @@
     "evidence/server-module-save-writer-20261003.json": "its namespace_observation, which described the gv_/cl_ overlap as a shared namespace on the strength of prefix matches alone - now verified by literal identity across both images"
   },
   "open": [
-    "settings: classify the 7 unaccounted load sites of 0x14088E24 (255/262 covered), then identify what slots +0x04 (x84) and +0x08 (x171) do"
+    "settings: decode a high-frequency site per slot (+0x04 e.g. 0x140022BE, +0x08 e.g. 0x1400179A) to learn what they do; also handle the 2 ebp loads and 4 chain breaks, which may extend the map"
   ],
   "not_done": "String content and cross-module identity only. No default values, types, or runtime behaviour were recovered.",
   "username_versus_hero_name": {
@@ -363,7 +363,18 @@
         "0x1400356A",
         "0x14004B2A",
         "0x140057CC"
-      ]
+      ],
+      "CORRECTION_ONE_STORE_EXISTS": {
+        "status": "PROVEN_STATIC - the earlier \"0 stores\" was WRONG; there is exactly 1 store",
+        "the_bug": "store detection tested op_str.split(',')[0].startswith('['), but capstone prints the destination as 'dword ptr [0x14088e24]' - it starts with 'dword', not '['. **Every store was miscounted as a load.**",
+        "census_of_262": {
+          "259": "mov <tracked-reg>, dword ptr [0x14088E24]  - LOAD (tracked)",
+          "2": "mov ebp, dword ptr [0x14088E24] - load into ebp, not in the tracked set (0x140397B0, 0x1403D8B5)",
+          "1": "mov dword ptr [0x14088E24], ebx - **a STORE at 0x1405CC68**"
+        },
+        "consequence": "the object is NOT purely host-written: there is at least one in-module writer, 0x1405CC68, which lies inside **GetServerAPI** (0x1405CBF0). The interface-struct copy AND an explicit store both populate it, so the \"host-supplied, 0 stores\" framing is corrected.",
+        "note": "this is the same startswith(\"[\") mistake seen three times today in different forms - a direct consequence of testing a capstone operand STRING instead of the decoded instruction."
+      }
     },
     "SLOT_FINGERPRINT_VALIDATED": {
       "status": "PROVEN_STATIC - the host object 0x14088E24 dispatches through **at least 2** vtable slots (lower bound; a phantom +0x00 was withdrawn - see PHANTOM_+0x00_WITHDRAWN)",
@@ -388,9 +399,10 @@
         "dispatching_sites": "**255** load sites each reach exactly one dispatch: +0x04 x84, +0x08 x171",
         "chain_breaks": "**4** sites never reach a dispatch, and **all four fail the same way** - the object register is redefined by a `mov` inside the window before any dispatch: 0x14005F0E (edx), 0x140075BA (eax), 0x14038B44 (ecx), 0x1403E4D6 (edx)",
         "shape_filtered": "**3** further references do not match the `mov <reg>, dword ptr [global]` LOAD shape at all, so this classifier never considered them",
-        "total": "4 + 3 = the **7** previously unaccounted; 255 + 7 = **262** total references",
+        "total": "262 = 259 tracked LOADs + 2 ebp loads (register not tracked) + 1 store. Of the 259 tracked: **255 reach a dispatch, 4 chain-break**.",
         "control": "0x140057E4 reached: **True** (positive control passes)",
-        "consequence": "the ceiling is now explained rather than mysterious - no unknown slot is hiding in the 7; they are 4 chain breaks and 3 non-LOAD forms. Extending coverage means handling redefinitions (alias tracking) and the other operand forms, NOT a wider search."
+        "consequence": "the ceiling is now explained rather than mysterious - no unknown slot is hiding in the 7; they are 4 chain breaks and 3 non-LOAD forms. Extending coverage means handling redefinitions (alias tracking) and the other operand forms, NOT a wider search.",
+        "chain_break_caveat": "the 4 chain breaks are **scanner artifacts, not evidence those sites lack a dispatch** - the register is merely redefined mid-window. The true slot map may be LARGER than 2."
       }
     }
   }
