@@ -1314,7 +1314,7 @@
     }
   },
   "RUNTIME_FILE_ROUTING_20261004": {
-    "status": "PROVEN_RUNTIME - the game opens NO loose script, level or save files",
+    "status": "PROVEN_RUNTIME (measurement only) - 0 loose script files in a run whose lifecycle FAILED",
     "RUN": "runs/20261004T020920.687419Z-fcf92876 (monitoring_validated: true, 734 classified, lifecycle_failed)",
     "GOLDENLAND_EVENT_COUNT": 293311,
     "extension_histogram": {
@@ -1330,14 +1330,23 @@
       ".parc": 40
     },
     "THE_DECISIVE_ZERO": "**zero `.cs`, zero `.scr`, zero `.sef`, zero `.sav`.** The search was exact-extension over all 293,311 game events.",
-    "CONCLUSION": "**GoldenLand.exe reads scripts from inside the PAK archives, not from loose files on disk.** 276,250 archive events against zero loose script files makes that unambiguous. The 555 `.cs` files and the `.scr`/`.sef` names in the string table are therefore **NOT opened by the running game** - which resolves the UNKNOWN the `.cs` branch carried: the premise that the runtime consumes a loose script corpus was wrong.",
     "CORROBORATION": "`.ani` 300 events corroborates the Client.dll cursor table (`data\\Cursors\\*.ani`, 30 records) - an independent runtime confirmation of a static finding.",
-    "WHAT_THIS_MEANS_FOR_REIMPLEMENTATION": "a reimplementation must mount/parse `scripts.pak` (4,485 entries: 3,927 text, 558 binary) and `engineres.pak` rather than expect a loose script tree. **The static string paths (`core.scr`, `levels\\single\\%s\\%s.sef`, `%s\\scripts\\init.scr`) are paths *inside the archive namespace*, not OS paths the game opens.**",
     "LIMITS": [
       "the lifecycle FAILED, so the game may not have reached every startup stage - this is a strong negative over 293k events, not a proven universal one",
       "a later stage (entering a level, saving) could open files that startup does not",
       "the `.log` 1314 events may include a save or load attempt worth checking separately"
     ],
-    "METHOD_NOTE": "**filter by Process Name before concluding anything** - the capture holds 2.9M events total, of which Procmon64 itself produced 1,081,240. The first pass over all rows was 98% system noise and would have produced a meaningless answer."
+    "METHOD_NOTE": "**Filter by Process Name before concluding anything.** The capture holds 2,909,777 events, of which Procmon64 itself produced 1,081,240 and GoldenLand.exe only 293,311. My first pass read all rows and was ~98% system noise; it would have produced a meaningless answer.",
+    "CONCLUSION_WITHDRAWN": "**DOWNGRADED - the conclusion was too strong and is withdrawn.** I wrote \"GoldenLand.exe reads scripts from inside the PAK archives, not from loose files\" as a finding. **That does not follow from this run.** `lifecycle_status: failed` means the game may have died before script load; **a startup that never reaches the menu opens PAKs and little else**, which would produce exactly this profile. **The measurement stands; the explanation does not.**",
+    "WHAT_IS_ACTUALLY_ESTABLISHED": "**In this run, GoldenLand.exe opened 276,250 `.pak` events and zero `.cs`/`.scr`/`.sef`/`.sav`.** That is the whole finding. Whether the runtime would open loose script files **after reaching the menu is untested** - the lifecycle failed, so the absence may simply mean startup never got that far.",
+    "CONFIRMED_BY_THIS_RUN": "`.ani` 300 events **does** independently corroborate the Client.dll cursor table (`data\\Cursors\\*.ani`, 30 records) - that one is safe, because cursors load during startup, which is a stage this run demonstrably reached.",
+    "HYPOTHESIS_NOT_PROVEN": "\"scripts live inside the PAK and the loose corpus is not used at runtime\" remains a **plausible hypothesis**, and it is consistent with the 276,250 archive events - but it is **not established by this run**. A successful run that reaches the menu, and ideally enters a level, is required to separate the two explanations.",
+    "HOW_FAR_DID_IT_GET": {
+      "dxwnd.log": "1312 events. The last entries show **repeated `IDirectDrawSurface7::Lock` with `Width=1024 Height=768 Pitch=2048 BPP=16 RGB=(0xf800,0x7e0,0x1f)`** plus continuous `user32.GetAsyncKeyState` polling for `vkey=0x1b` (ESC), `0x11` (Ctrl) and `0x9` (TAB).",
+      "what_that_means": "**the game reached an active render loop and was polling ESC/Ctrl/TAB** - i.e. it got past archive loading into presenting frames and reading input. **So the run was not a bare crash at startup**, which weakens (without refuting) the \"died before script load\" confound.",
+      "net": "the hypothesis \"scripts are read from the PAK\" is **better supported than it was**, because the game was clearly active - but it is **still not proven**, and the lifecycle failure means I cannot claim the menu was reached or that no later stage would open loose files."
+    },
+    "SIDE_FINDING_config": "`GoldenLand.ini` contains **`cl_username = Вертас`** (CP1251 Cyrillic). Earlier evidence stated `cl_username` was **not** among the recovered settings-registry keys - it is not a registry key, it is a **config-file** value. **The two are different stores; do not conflate them.**",
+    "STILL_TO_CHECK": "the 5 `GoldenLand.ini` events and the run's exit path would show whether a save was ever attempted; `.sav` was never opened in this run."
   }
 }
