@@ -1088,7 +1088,16 @@
     "next": "decode 0x14032488 / 0x140324AA / 0x14032549 for the BT_TRIBE, BT_DIARY and BT_HSTRY field layouts, then find the BT_VARS dispatch sites by their now-known tag VA (`pushl $0x1408ff7c`).",
     "method_note": "written as `.tmp/btvars.py` and run directly - a third heredoc escaping bug today (`\\t`, `\\[`, then `ensure_ascii`) cost a turn each. **Put analysis scripts in files; there is no shell layer to mangle them.**",
     "ABSENCE_CLAIM_RESOLVED": "**RESOLVED - and the resolution is padding, not an encoding trick.** See SAVE_TAG_SLOT_TABLE_8BYTE: all ten tags live in one contiguous array of **fixed 8-byte space-padded fields**. BT_INFO, BT_VARS and BT_HERO end in `0x20` (space) rather than `0x00`, which is why a NUL-terminated search missed them. **They are not inline immediates and not runtime-built.**",
-    "SAVE_PATH_FORMAT": "recorded because it is directly reimplementation-relevant: the string table immediately following the tag array holds `Saves\\slot%d.sav` (the save-path format, one slot file per index) and `Game was saved to file: \"%s\"` (the user-facing message). Both live at `0x1408FFB4` and `0x1408FFC8`, contiguous with the tag block."
+    "SAVE_PATH_FORMAT": "recorded because it is directly reimplementation-relevant: the string table immediately following the tag array holds `Saves\\slot%d.sav` (the save-path format, one slot file per index) and `Game was saved to file: \"%s\"` (the user-facing message). Both live at `0x1408FFB4` and `0x1408FFC8`, contiguous with the tag block.",
+    "SAVE_LOAD_ENTRY_0x140325FC": {
+      "status": "PROVEN_STATIC (prologue) - 0x140325FC decoded; a large SEH-framed loader",
+      "frame": "`pushl %ebp / movl %esp,%ebp / pushl $-0x1 / pushl $0x1407588c / movl %fs:0x0,%eax` - **SEH-framed** - `subl $0x6fc, %esp` = **1788 bytes of locals**, saving edi/esi/ebx and ecx (the `this` pointer) at `-0x14(%ebp)`.",
+      "local_object_constructed": "`0x1403262F calll 0x140016E8` on `-0x6ec(%ebp)` (a 264-byte local) then `movl $0x1408FE58, -0x6ec(%ebp)` - **a vtable store**. So a C++ object is constructed on the stack here; its class vtable is `0x1408FE58`.",
+      "THE_FIRST_ACTION": "`leal 0x26d8(%eax), %ecx` with `eax = this`, `pushl $0x0`, `pushl %edx` then `calll 0x14006040`; the result is tested and a NULL skips a block. **The load operates on `this+0x26D8`.**",
+      "WHY_THAT_OFFSET_MATTERS": "`0x14026C8`-`0x14026D8` is the same neighbourhood as the already-recovered **BT_RGINF** record (`obj+0x26A0` record, `obj+0x26C0` count, `obj+0x26C8` sentinel `0xFFFFFFFF`). **`this+0x26D8` is immediately past that structure**, so the save loader and the region-info record live in one object - a concrete layout lead.",
+      "CONTROL_FAILED_HERE": "the tag census over this window returned **nothing** and its control (BT_RGINF at 0x1403287C) **FAILED**, so that particular scan measured nothing and is discarded. An earlier capstone-based scan of the same address range *did* find BT_TRIBE/BT_DIARY/BT_HSTRY and both BT_RGINF sites with a passing control - the artifact-text scan here is the unreliable one, probably a window-lookup bug. **No tag claim is made from this run.**",
+      "not_yet_done": "the function is far larger than the 34 instructions shown; the header parse, the chunk loop and the state restore are all still undecoded. This is a first look, not a decode."
+    }
   },
   "SAVE_TAG_SLOT_TABLE_8BYTE": {
     "status": "PROVEN_STATIC - the save-chunk tags form a fixed 8-byte space-padded slot table",
