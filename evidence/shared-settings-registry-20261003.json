@@ -781,7 +781,18 @@
         "not_proven": [
           "the two partially-seen targets",
           "what the host struct looks like beyond these fields"
-        ]
+        ],
+        "extraction_note": {
+          "status": "the table above was produced by DIRECT DECODE, which is verified; the automated extractor FAILED",
+          "why_attempted": "a programmatic extraction would let future globals be checked against the whole table rather than the handful noticed by eye - worth trying",
+          "failures": [
+            "backward alignment: decoding one byte at a time from the terminator never satisfied the \"instruction ends here\" test, so nothing was collected",
+            "linear decode from a guessed start 0x1405CC20: 0 bad opcodes but ZERO matches - desynced",
+            "anchored instead at GetServerAPI 0x1405CBF0, which HAS a clean prologue (55 8b ec 6a ff 68 ...) and decodes 53 instructions with 0 bad opcodes - yet still 0 field/global pairs matched, so the extraction pattern itself is wrong"
+          ],
+          "conclusion": "**0 bad opcodes does not mean correctly aligned** - it bit me again here. The failure here is in the extractor pattern, not the disassembly. Rather than spend more iterations on it, the verified direct decode stands as the source of truth.",
+          "future_work": "if this is automated later, match on `\\[edx \\+ 0x[0-9a-f]+\\]` with flexible whitespace, and **pin a positive control** - the run must report the known `[edx + 0x24] -> 0x14088DFC` pair - or its zero is meaningless."
+        }
       }
     }
   }
