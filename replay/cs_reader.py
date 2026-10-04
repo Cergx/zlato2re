@@ -126,8 +126,15 @@ def _read_tag48(buf, cur, n):
         v = _u32(buf, cur)
         cur += 4
         if v == SENTINEL:
-            break
+            n.dwords = [n.dword.get(o) for o in F_24_38]
+            return cur
         n.dword[off] = v
+    # All six slots filled WITHOUT hitting -1: native then reads ONE more dword -
+    # the terminator - and consumes it. Skipping this read makes the cursor land on
+    # the -1 itself and the next iteration reads it as a tag. Proven by the
+    # re-anchored divergence trace (l0.p100_guard1.age.cs: payload indices 0..6 are
+    # data, index 7 is 0xFFFFFFFF, index 8 is the next tag 22).
+    cur += 4
     n.dwords = [n.dword.get(o) for o in F_24_38]
     return cur
 
