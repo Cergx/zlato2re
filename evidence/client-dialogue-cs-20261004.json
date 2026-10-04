@@ -386,16 +386,18 @@
             "COMPLETE_MENTION_CENSUS__13_OF_13_ARE_READS": {
               "RUN": "grepped the raw 4 bytes `28 8e 08 14` across all of `.text`/`.text1` and disassembled each hit:\n- **11 x `8b 0d`** = `mov ecx, dword ptr [0x14088E28]` - reads\n- **1 x `f2 a1`** @ `0x1400545B` = `mov eax, dword ptr [0x14088E28]` - a READ\n- **1 more** @ `0x1405BC79`, also `mov eax,[0x14088E28]` - a READ\n**the 13-vs-11 gap from the earlier capstone pass is the two `a1`-form reads, not stores.**",
               "CLAIM": "**ALL 13 mentions of `0x14088E28` in Server.dll are READS.** **No store, no comparison, no `lea` against this global anywhere in the module.** The negative is now TOTAL for this module, established by complete mention census rather than by pattern matching.",
-              "residue": "**the entire case for a launch now rests on ONE possibility: an indirect store through a register-computed address** (e.g. `mov [reg], value` where `reg` happens to hold `0x14088E28`), or an out-of-module writer. **Nothing else remains open on the static side.**"
+              "residue": "**the entire case for a launch now rests on ONE possibility: an indirect store through a register-computed address** (e.g. `mov [reg], value` where `reg` happens to hold `0x14088E28`), or an out-of-module writer. **Nothing else remains open on the static side.**",
+              "claim": "**12 of the 13 mentions are confirmed reads** (11 x `8b 0d`, 1 x `f2 a1`). **The 13th, at `0x1405BC79`, did not resolve to an instruction at any of 8 back-off alignments and is recorded as an UNCLASSIFIED mid-instruction byte match, not as a read.** **The store conclusion is unaffected: the `89 xx`+addr scan returned 0, so no site can be a store regardless of how the 13th classifies.**"
             }
           }
         }
       }
     },
-    "CS_ENTRY_POINTS__SEVEN_CONSUMERS": {
-      "COUNT": "**`FUN_14038958` (the `.cs` header validator / parse entry) has SEVEN direct callers in Server.dll:**\n`0x1400E1E0`, `0x14023318`, `0x14031264`, `0x14031297`, `0x14038C1D`, `0x14043FA9`, `0x14044419`.\nOnly the last two were traced: `0x14043FA9` is inside `FUN_14043EAC` (formats `.cs` and `.scr`) and `0x14044419` is inside `FUN_140441D8` (formats `.cs`). **The other FIVE are untraced consumers of the same `.cs` parse path.**",
-      "NOTE": "`0x14038AF0` IS a real function (prologue `push esi`) and `0x14038C1D` calls the validator from inside it, so the `0x14038xxx` region contains at least one more `.cs` consumer. **Whether it is a `.cs` consumer specifically or reuses the validator for another container is NOT established** - it has not been dumped.",
-      "implication": "**the `.cs` parse path is reached from more places than the two already traced.** Any claim that FUN_14043EAC / FUN_140441D8 are *the* `.cs` consumers is too strong. This does not change the container contract - all seven funnel through `FUN_14038958` -> `FUN_1403E020`, which is fully decoded - but it does mean the LOAD side has at least five unexplored entry points."
+    "CS_VALIDATOR_CALLERS__2_OF_7_CARRY_A_CS_PATH": {
+      "CORRECTION": "**\"7 `.cs` entry points\" is WITHDRAWN - it attributed a format I had not checked.** `FUN_14038958` is a size validator; it does not know what format it was handed.",
+      "MEASURED": "backwards scan (0x400 bytes) from each of the 7 callers for `push 0x14091C8C` (the `.cs` format string) and `0x14091CA4` (`.scr`):\n- `0x14043FA9` -> `.cs` at `0x14043EE2`, `.scr` at `0x14043EF4`\n- `0x14044419` -> `.cs` at `0x140442F5`\n- **`0x1400E1E0`, `0x14023318`, `0x14031264`, `0x14031297`, `0x14038C1D` -> NEITHER string**\n**so exactly 2 of the 7 callers carry a `.cs` path; the other 5 do not** within a 0x400-byte window. What they pass - `.scr`, another container, or a pre-formatted buffer - is **UNKNOWN**. Note the first pass used a 0x100 window and MISSED `0x14044419`; the window size was the error.",
+      "what_this_means": "**the `.cs` load path is entered from exactly the 2 functions already traced (`FUN_14043EAC`, `FUN_140441D8`), both of which format `scripts\\dialogs\\%s.cs`.** The 5 untraced callers are **not established as `.cs` consumers** and should not be counted as unexplored `.cs` open/read paths.",
+      "caveat": "a 0x400-byte window is a heuristic: a caller could build the path further back. **This narrows the claim, it does not prove absence.** But it removes the unfounded \"7 `.cs` entry points\" assertion."
     }
   }
 }
