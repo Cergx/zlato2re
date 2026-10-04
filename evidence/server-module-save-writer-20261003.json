@@ -1345,7 +1345,7 @@
             "capacity guard `cmpl 0x194(%ebx),%esi / jge` -> **skip the append when full** (50 points max, no error)",
             "`}` ends the block; EOF (`[parser+0x118] == 0`) also exits"
           ],
-          "KEY_DIFFERENCE_FROM_cell_groups": "**`0x14006BF4` is a TRIPLE reader, not a pair.** In `cell_groups:` only two of its results are consumed (x, y); here **three** are (x, y, z). Capacity is **50**, not a load from `0x1CE0`. Records are stored **contiguously at stride 12**, and each carries a **`cell_` reference** rather than a direction id.",
+          "KEY_DIFFERENCE_FROM_cell_groups": "**This handler is stride 8 with TWO values (x, y); `cell_groups:` is stride 12 with THREE (x, y, direction).** Other differences: capacity is a **constant 50** initialised at `0x14031AAF` rather than a value loaded from `0x1CE0`; each record carries a **`cell_` reference** (matched by `0x14074330`) instead of a direction id; and the data lives in a **freshly allocated 408-byte child object** rather than in the handler's own object.",
           "OPEN": [
             "`0x14074330`'s return convention beyond the nonzero=skip branch",
             "the remainder of the function past `0x14031B4C`"
