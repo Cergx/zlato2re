@@ -641,18 +641,19 @@
           "slot 1 (+0x04)": "dispatch 0x14047313, 2 args (edi, esi)",
           "slot 2 (+0x08)": "dispatch 0x140472D5, 1 arg (edi)",
           "slot 5 (+0x14)": "dispatch 0x14047B4C, 2 args (eax, edx)",
-          "slot 7 (+0x28)": "dispatch 0x1404749C, 1 arg (edx)"
+          "slot 7 (+0x28)": "dispatch 0x1404749C, 1 arg (edx) — the HIGHEST offset seen, hence the >=11 bound"
         },
         "observed_vs_inferred": {
           "observed": "**4 distinct slots, each used at exactly one of the 4 load sites** - no slot is repeated",
-          "inferred": "the vtable holds **>=8 entries** by construction (0x28/4 + 1) - an UPPER BOUND from the highest index, NOT an observation of 8 distinct methods"
+          "inferred": "the vtable holds **>=11 entries** by construction: the highest observed offset is **+0x28**, which is 0x28/4 = slot index 10, so slots 0..10 must exist = **11 entries**. That is an UPPER BOUND derived from the highest index, NOT an observation of 11 distinct methods. **An earlier note said \">=8 entries\", which was simply wrong arithmetic** - 0x28/4+1 is 11, not 8."
         },
         "shape_contrast": "**this is the mirror image of 0x14088E0C**: that object is 7 sites over ONE slot, this is 4 sites over FOUR slots. So the host interface set contains both narrow-and-heavily-used and broad-and-barely-used objects - the hand-off is uniform, the usage is not.",
         "arity": "all four take 1 or 2 scalar arguments; **no out-buffer parameter is pre-zeroed**, unlike slot 11 of 0x14088E0C. These read more like setters or simple accessors than the query it is.",
         "not_proven": [
           "what any of the four methods does",
           "why every site uses a different slot - a per-subsystem interface, or the module simply only needs these four"
-        ]
+        ],
+        "reimplementation": "four distinct calls to reproduce, not one: slot 1 (2 args), slot 2 (1 arg), slot 5 (2 args), slot 7 (1 arg). Unlike 0x14088E0C, no slot is reused, so each needs its own stub."
       }
     }
   }
