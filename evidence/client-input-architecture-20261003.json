@@ -64,7 +64,7 @@
         "VK_RWIN 0x5C": "compared at 0x120C2376; suppressed at 0x120C237B"
       },
       "correction": "An earlier draft of this file listed VK_LEFT (0x25) and VK_RIGHT (0x27) as suppressed here. That was wrong: the immediates actually compared in this function are 0x09, 0x1B, 0x5B and 0x5C, and 0x5B/0x5C are VK_LWIN/VK_RWIN. No arrow-key immediate appears in this function.",
-      "additional_site": "GetKeyState(0x2E) at 0x120C23A5 tests VK_INSERT and suppresses at 0x120C2372 when down",
+      "additional_site": "GetKeyState(0x2E) at 0x120C23A5 tests VK_DELETE and suppresses at 0x120C2372 when down",
       "flag_note": "The predicate is literally `testb $0x20, [eax+8]` where [eax+8] is KBDLLHOOKSTRUCT.flags. Semantics UNKNOWN - bit 0x20 is not among the documented KBDLLHOOKSTRUCT flags (0x01 LLKHF_INJECTED, 0x02 LLKHF_LOWER_IL_INJECTED, 0x10 LLKHF_UPPERCASE_INJECTED, 0x80 LLKHF_UP). Recorded verbatim; not named.",
       "purpose": "suppresses Tab/Alt-Tab, Escape, and the Windows keys so the game's own handling is not interrupted. Not a movement consumer."
     },
@@ -73,7 +73,7 @@
       "hook_sites": {
         "0x120C233F": "argument 0x11 = VK_LBUTTON, suppresses Escape while the left button is down",
         "0x120C235A": "argument 0x11 = VK_LBUTTON, same predicate in the modifier-down path",
-        "0x120C23A5": "argument 0x2E = VK_INSERT, suppresses when down"
+        "0x120C23A5": "argument 0x2E = VK_DELETE, suppresses when down"
       },
       "vk_table_sites": {
         "0x120357D9": "table target for VK 0x58 (VK_X); argument 0xA2 = VK_LCONTROL; if Ctrl is down (result & 0x8000) it jumps to 0x12035B96",

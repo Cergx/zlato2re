@@ -1249,7 +1249,26 @@
           "whether `0x140790D0` (`0123456789.-`) is consumed by `0x140319A0` - still HYPOTHESIS"
         ],
         "lexical_plus_grammar_status": "**the lexical layer is DONE** and the block/record structure is now recovered; the per-field layout is the remaining work and needs a longer decode of both handlers.",
-        "keywords_and_terminator_VERIFIED": "**`0x1408FF48` = `name:`** (bytes `6e 61 6d 65 3a`, NUL at +5) and **`0x1408FF50` = `}`** (byte `0x7d`). Both are strcmp targets in `0x14031844`, and `name:` also appears in `0x140319A0` - so **the two blocks share the same record terminator and first field key**. The block end is checked twice: by the immediate `cmpb $0x7d` and by a strcmp against the `}` literal."
+        "keywords_and_terminator_VERIFIED": "**`0x1408FF48` = `name:`** (bytes `6e 61 6d 65 3a`, NUL at +5) and **`0x1408FF50` = `}`** (byte `0x7d`). Both are strcmp targets in `0x14031844`, and `name:` also appears in `0x140319A0` - so **the two blocks share the same record terminator and first field key**. The block end is checked twice: by the immediate `cmpb $0x7d` and by a strcmp against the `}` literal.",
+        "EXHAUSTIVE_LITERAL_SWEEP": {
+          "status": "PROVEN_STATIC - exhaustive operand sweep; the earlier keyword list was INCOMPLETE",
+          "METHOD": "every operand in both bodies through `ret` containing a `0x140xxxx` address was collected and resolved against the real byte map - not a narrow \"push string\" pattern.",
+          "0x14031844_cell_groups__LITERALS": {
+            "0x1408E284": "{   (pushl, line 61730)",
+            "0x1408FF48": "name:   (movl $imm,%esi at 0x1403187A, then inlined strcmp)",
+            "0x1408EC00": "position   (pushl, line 61733)",
+            "0x1408EBE4": "direction   (pushl, line 61742)",
+            "0x1408FF50": "}   (pushl, line 61755)"
+          },
+          "0x140319A0_points_entrance__LITERALS": {
+            "0x1408E284": "{   (pushl, line 61836)",
+            "0x1408FF48": "name:   (movl $imm,%esi at 0x140319F8)"
+          },
+          "CORRECTION": "I had concluded the keyword set was `name:` plus `}`. **It was incomplete** - the narrow pattern missed `position` and `direction`, and both handlers also use a `{` literal. **The block/record grammar is spatial, not numeric**: `cell_groups:` records carry a `name`, a `position` and a `direction`, inside `{ }`.",
+          "why_the_narrow_pattern_missed_them": "I searched for `$0x1408ff` (the region I had already mapped) rather than any operand in the data ranges. `position`/`direction`/`{` live at `0x1408EBE4` / `0x1408EC00` / `0x1408E284` - **a different data region entirely.**",
+          "numeric_charset_scoped": "`0x140790D0` (`0123456789.-`) is **not referenced by either handler**. That is all this proves: **it is not consumed by these two handlers.** Its global consumer remains **UNKNOWN**; do NOT globalise this into \"unused\" or \"dead\" - a whole-image consumer search has not been done.",
+          "STILL_NEEDED": "each keyword's conversion helper, field order, required/optional/repeated status, target offsets and behaviour on unknown keywords. The literal inventory is now complete; the field semantics are not."
+        }
       }
     }
   },
