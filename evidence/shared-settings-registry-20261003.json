@@ -823,7 +823,29 @@
             "OPEN_GAPS_recorded_not_hidden": [
               "**0x14088E24 does not appear in the widened run either** - it still has exactly one store (0x1405CC68) whose field offset is not yet recovered; its population mechanism remains unresolved",
               "the CONTROL comparison prints FAIL only because offsets render as `24` not `0x24`; the pair IS in the output. The comparison needs the same normalisation - a reminder that a control can fail for a cosmetic reason"
-            ]
+            ],
+            "CONTROL_FIXED": {
+              "status": "the control failure was COSMETIC, and the run is therefore valid - but it must be re-run",
+              "cause": "offsets render as `24` in op_str, not `0x24`, so comparing against the string '[edx + 0x24]' can never match. **The pair WAS in the output**; the assertion was comparing formats.",
+              "fix": "normalise the displacement (int(x, 16)) before comparing, never compare rendered strings",
+              "lesson": "**a control that fails for a cosmetic reason trains you to ignore controls.** It failed here while the run was correct - which is worse than a control that never worked, because the habit of trusting it has to be unlearned."
+            },
+            "THREE_PAIRS_UNVERIFIED": {
+              "status": "NOT confirmed - flagged rather than presented as fact",
+              "pairs": {
+                "[edx + 0x94] -> 0x14088E2C": "the store at 0x1405CC6E is `mov [0x14088E2C], esi` - sourced from **ESI**, so it only counts if ESI was itself loaded from an [edx+imm] field earlier",
+                "[edx + 0x10] -> 0x14088E20": "store at 0x1405CC82 is `mov [0x14088E20], eax` - sourced from **EAX**",
+                "[edx + 0x1C] -> 0x14088DE4": "store at 0x1405CC88 is `mov [0x14088DE4], ecx` - ECX-sourced, so this pairing is plausible but the field offset still needs confirming"
+              },
+              "why": "the extractor tracks a per-register pending value, so it can pair a field load with the wrong store if a register is overwritten between them. **The three pairs sourced from ESI/EAX are the risky ones.**",
+              "safe_subset": "the ECX/EDX pairs are directly verified by the decode: +0x24->0x14088DFC, +0x34->0x14088E10, +0x40->0x14088E0C, +0x4C->0x14088E08, +0x70->0x14088DF0, +0x74->0x14088DEC, +0x84->0x14088DF4"
+            },
+            "0x14088E24_NOT_FROM_A_FIELD": {
+              "status": "PROVEN_STATIC - it is stored from a REGISTER, not a struct field",
+              "evidence": "0x1405CC68 `mov dword ptr [0x14088e24], ebx`",
+              "consequence": "**no field offset pairs with 0x14088E24**, which is why no extractor run has ever listed it. EBX must be traced back to its source to learn where it comes from - it may be an interface obtained from another call rather than the struct.",
+              "withdrawn": "my earlier claim that \"0x14088E24 is a struct member at +0x1C\" is WITHDRAWN as wrong - that pairing came from the buggy single-value matcher and is contradicted by the register source."
+            }
           }
         },
         "RESOLVES_an_earlier_anomaly": "**0x14088E24 is a struct member**, at field +0x1C - which is why the store at 0x1405CC68 exists. That reconciles the earlier \"262 loads / 0 stores\" anomaly, where the store was initially missed by the same broken store-detection."
