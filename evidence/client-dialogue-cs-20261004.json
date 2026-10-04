@@ -211,6 +211,11 @@
         "**whether EVERY TABLE_B arm reaches `0x1403E5E3` - arm `0x1403E584` sits ABOVE it and cannot fall through, so its tail must be a jump; `0x1403E5E3` is NOT yet proven universal and the count-increment may be per-arm**",
         "the terminating branch targets `0x1403E7C5` and `0x1403E7CD`"
       ]
+    },
+    "THREE_TABLES__PROVEN": {
+      "TABLES": "**THREE 51-entry jump tables, all in `.data1`, evenly spaced 0xE0 (224) bytes apart:**\n- **TABLE_A `0x14090F60`** - pass 1, buffer scan (dispatch at `0x1403E0BD`)\n- **TABLE_B `0x14090E80`** - pass 2, node population (dispatch at `0x1403E29E`)\n- **TABLE_C `0x14090DA0`** - phase C, node walk (dispatch at `0x1403E61F`: `8b 3c bd a0 0d 09 14` -> `mov edi,[edi*4+0x14090DA0]` / `jmp edi`)",
+      "PHASE_C_ARM__LINK_RESOLUTION": "```\n0x1403E628  mov eax, [ebx+0x10]      ; a field holding an INDEX\n0x1403E62B  cmp eax, -1\n0x1403E62E  je  0x1403E815              ; -1 = no link\n0x1403E634  mov eax, [esi+eax*4]     ; element_array[index]\n0x1403E637  mov [ebx+0x10], eax      ; OVERWRITE index with the resolved POINTER\n```\n**phase C resolves INDICES INTO POINTERS IN PLACE.** `node+0x10` holds an element index on input and a node pointer on output; `-1` means \"no link\". **This is the dialogue cross-reference pass** - linking phrases/nodes to each other after the tree exists. **PROVEN mechanism; the semantic role of `+0x10` is inferred and labelled as such.**",
+      "IMPLICATION": "**the reader is at least FOUR steps, not two:** `pass1_scan` (TABLE_A) -> `allocate` -> `pass2_populate` (TABLE_B, writing tag->`node+0x3C`) -> `phaseC_walk` (TABLE_C, dispatch on `node+0x3C` and resolve `node+0x10` index->pointer). **Every TABLE_C arm has not been mapped - only the first (0x1403E628) is decoded, and it is unknown whether the count increment at 0x1403E5E3 is universal across TABLE_B arms.**"
     }
   }
 }
