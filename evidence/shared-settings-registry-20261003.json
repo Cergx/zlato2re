@@ -1181,6 +1181,11 @@
       "INTERPRETATION": "a narrow dialogue consumer would show up as a *few* functions. **The strings are referenced across 368 distinct functions**, which fits a general identifier/name table consumed throughout the module far better than a dialogue-specific path. The `.cs` strings may be a **shared symbol table** rather than dialogue-only vocabulary.",
       "STRENGTHENS_THE_0_FILE_OPENS_RESULT": "\"0 of 421 are file opens\" was an unvalidated negative. This filter is independent and points the same way: the usage is broad and non-stream, so file I/O plumbing does not explain the population.",
       "still_not_established": "what any individual consumer DOES with a string, and whether the table is a lookup map, a validation registry, or something else. 368 functions is a candidate set, not a result."
+    },
+    "ADDRESS_FORM_CORRECTION": {
+      "ADDRESS_FORM_CORRECTION": "The per-function listing in an earlier run printed bare numbers like `82197 <- 82474`. Those are **disassembly LINE NUMBERS, not virtual addresses** - they lack the `0x14` prefix. Read them as \"lines 82197..82474\".",
+      "why_it_matters": "this artifact mixes forms: the address column is **bare lowercase hex** (`14030016:`) while operands carry **`0x` prefixes** (`0x14088e14`). Mixing the two produced the section-tuple `+0x1000` bug earlier this session, so label every number's form explicitly.",
+      "rule": "always write `line N` for file positions and `0x14xxxxxx` for VAs - never a bare 6-digit hex as if it were a VA"
     }
   }
 }
