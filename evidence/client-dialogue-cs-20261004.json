@@ -506,6 +506,27 @@
       "VERDICT": "**CONFIRMED: the shipped build uses the patched dialogue for 539 entries, and the patch adds 5 files the base does not have.** The corpus extracted from base `scripts.pak` is therefore a SUPERSEDED tree, and the 549/549 conformance number does not describe what the game runs. **`old_test.age.cs` appearing only in the patch is itself notable** - it is the kind of entry worth checking against the Tier B question, since a patch-added file is a plausible home for a format variant.",
       "SAFETY_NOTE": "an accidental full-tree extraction was started by invoking the tool without its documented positional arguments. **VERIFIED CLEAN: 0 files modified in `E:/Games/zlato22/Data`**; output landed in the project `dist/` tree. Authoritative install untouched.",
       "NEXT": "extract with the patch applied into a NEW destination (leaving the pinned base corpus intact for comparison), then re-run conformance against the patched tree."
+    },
+    "NAME_SET_COMPARISON_CORRECTED": {
+      "BUG_FIXED": "**the earlier 558/544/539 figures are WITHDRAWN - they were built from names carrying a junk trailing byte.** The printable-run scan over-captured: names end at `.cs` and the next byte belongs to the following field. **Fixed by cutting the token at the last `.cs` occurrence.** Rejected unterminated tokens are counted rather than silently mangled.",
+      "CLEAN_COUNTS": {
+        "base .cs names": 555,
+        "patch .cs names": 542,
+        "unterminated tokens rejected": "base 3, patch 2",
+        "patch names ALSO in base (OVERRIDES)": 541,
+        "patch-only (new)": 1,
+        "base-only (survive unpatched)": 14,
+        "overlap ratio": "541 of 542 patch entries match a base name"
+      },
+      "CROSS_VALIDATION": "**555 base .cs names is exactly the 555 files in the extracted corpus.** Two independent methods - a raw archive name scan and the extractor - agree on 555, which validates both the extraction and the name walk.",
+      "VERDICT_UNCHANGED": "**the override story is confirmed on clean data: the shipped build uses patched dialogue for 541 entries and adds `old_test.age.cs`, which the base does not contain.** The pinned corpus is therefore a superseded tree and 549/549 does not describe what the game runs. **The override risk is real and re-extraction is justified - that conclusion never depended on the exact counts.**",
+      "NOTE": "`old_test.age.cs` remains the one patch-only entry, and remains a plausible home for a format variant - relevant to the Tier B question, which can now be checked against the PATCHED tree directly."
+    },
+    "PATCHED_EXTRACTION__IN_PROGRESS": {
+      "STATUS": "**the patched extraction has NOT completed.** Launched as `node tools/pak/extract-pak-tree.mjs runtime/original-game/Data .tmp/patched --patch=scripts.update.3.pak`, it processed engineres and part of items (2,763 files) then **stalled** - the log stopped advancing mid-entry at `items\\data\\` and had not moved for ~200s. **The process most likely died when its parent shell exited.** **NO patched dialogue tree exists yet, and NO patched conformance has been run.**",
+      "SAFE": "**nothing was overwritten**: the destination is the new `.tmp/patched`, so the pinned base corpus at `runtime/disposable/pak/extracted` is intact and the 549/549 figure still refers to the same data it always did. **Authoritative install verified untouched (0 files modified).**",
+      "NEXT": "**re-run the extraction in the FOREGROUND (not backgrounded via nohup) so it cannot be orphaned**, targeting `.tmp/patched`. Then: (a) confirm the patch applied - `old_test.age.cs` must exist and at least one of the 541 overridden files must differ from its base counterpart; (b) read `old_test.age.cs` first bytes for the Tier B `0x5C5B5A68` signature, which would turn the deprioritised Tier B question into a live lead; (c) re-point the conformance corpus root at `.tmp/patched/scripts/dialogs` and re-run.",
+      "VERDICT_UNCHANGED": "**the provenance problem stands regardless: 541 of 542 patch dialogue entries override base names, so the shipped build differs from the corpus the reader was validated against.** That is measured on clean names and cross-validated by 555 base names matching the 555-file corpus exactly."
     }
   }
 }
