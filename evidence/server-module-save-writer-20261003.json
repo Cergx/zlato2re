@@ -1387,7 +1387,13 @@
         "implication": "**capture 2 got LESS far than capture 1.** My \"two captures agree, near-identical profiles\" framing glossed over this. They agree on the routing answer but they do NOT agree on how much of the game ran, so the second capture is **weaker** evidence, not corroboration."
       },
       "RESTATED_ROUTING_CLAIM": "**In one startup-stage capture the game reached a render loop and opened 276,250 archive events with zero loose script files; in a second, earlier-stopping capture it opened 276,341 archive events with zero loose script files.** Neither run validated a render frame, so the defensible claim is only a **startup-stage** observation. **This is not evidence that the runtime never opens `.cs`/`.scr`/`.sef`/`.sav`.**",
-      "branch_status": "the runtime branch is closed with this bounded claim; no fourth capture"
+      "branch_status": "the runtime branch is closed with this bounded claim; no fourth capture",
+      "LOG_PROVENANCE_CAPTURE_1_OVERWRITTEN": {
+        "note": "**Capture 1's `dxwnd.log` no longer exists on disk.** The disposable tree is reset between runs, so the file now present at `runtime/disposable/work/game/dxwnd.log` belongs to **capture 2** (`...025917.626737Z-2033c8c8`) and contains **only** `GetTempFileNameA` with `PrefixString=gl_fnt` - **no `IDirectDrawSurface7::Lock`**. The DirectDraw locks at 1024x768x16 for **capture 1** were observed directly in an earlier turn, before the reset overwrote them; that observation is now the ONLY record and is not independently re-checkable from the file.",
+        "so_the_stage_comparison_rests_on": "capture 1 = direct observation of an active render loop (surface locked, ESC/Ctrl/TAB polling); capture 2 = the surviving file, font temp files only, no surface lock. **Capture 1 reached further than capture 2.**",
+        "consequence_for_the_routing_negative": "**capture 1 is the stronger evidence** - its zero for loose script files is bounded by \"reached rendering\", which is still short of the menu but materially further than capture 2's font-loading stage. The two do **not** corroborate each other; capture 1 stands alone and capture 2 only adds a weaker, earlier-stage instance of the same zero.",
+        "recorded_as_a_limitation": "the original evidence for capture 1 was overwritten by the harness's own reset, so it cannot be re-verified without another capture - which this branch has closed. Recorded as a known evidence-provenance limitation, not glossed."
+      }
     }
   }
 }
