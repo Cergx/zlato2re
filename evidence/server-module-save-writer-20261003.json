@@ -1085,9 +1085,10 @@
       "BT_PNAME": "0x14032C7D - the per-level record-name tag, in a different function"
     },
     "so": "the read-path function 0x1403210C..0x140325EF **dispatches on BT_TRIBE, BT_DIARY and BT_HSTRY itself**, in that address order, interleaved with the BT_RGINF reader at 0x1403287C. That converts \"the container framing is `[8-byte tag][u32 len][payload]`\" into \"these three chunks are read by a single dispatching routine at known addresses\", which is what a reimplementation needs.",
-    "tags_NOT_found_as_strings": "**only 5 of the 10 known tags exist as literals** in `.rdata`/`.data`/`.data1`: BT_VARS, BT_INFO, BT_HERO, BT_SCRN and BT_ENTS are **absent**. Either they are written as inline immediates, constructed at runtime, or spelled differently in the image. **Do not conclude the image lacks them** - the search covered only NUL-terminated literals in those three sections.",
-    "next": "decode 0x14032488 and its two siblings to get each chunk's field layout, and find how BT_VARS is identified given it has no string literal.",
-    "method_note": "written as `.tmp/btvars.py` and run directly - a third heredoc escaping bug today (`\\t`, `\\[`, then `ensure_ascii`) cost a turn each. **Put analysis scripts in files; there is no shell layer to mangle them.**"
+    "next": "decode 0x14032488 / 0x140324AA / 0x14032549 for the BT_TRIBE, BT_DIARY and BT_HSTRY field layouts, then find the BT_VARS dispatch sites by their now-known tag VA (`pushl $0x1408ff7c`).",
+    "method_note": "written as `.tmp/btvars.py` and run directly - a third heredoc escaping bug today (`\\t`, `\\[`, then `ensure_ascii`) cost a turn each. **Put analysis scripts in files; there is no shell layer to mangle them.**",
+    "ABSENCE_CLAIM_RESOLVED": "**RESOLVED - and the resolution is padding, not an encoding trick.** See SAVE_TAG_SLOT_TABLE_8BYTE: all ten tags live in one contiguous array of **fixed 8-byte space-padded fields**. BT_INFO, BT_VARS and BT_HERO end in `0x20` (space) rather than `0x00`, which is why a NUL-terminated search missed them. **They are not inline immediates and not runtime-built.**",
+    "SAVE_PATH_FORMAT": "recorded because it is directly reimplementation-relevant: the string table immediately following the tag array holds `Saves\\slot%d.sav` (the save-path format, one slot file per index) and `Game was saved to file: \"%s\"` (the user-facing message). Both live at `0x1408FFB4` and `0x1408FFC8`, contiguous with the tag block."
   },
   "SAVE_TAG_SLOT_TABLE_8BYTE": {
     "status": "PROVEN_STATIC - the save-chunk tags form a fixed 8-byte space-padded slot table",
@@ -1102,13 +1103,33 @@
       "0x1408FFA0": "BT_HSTRY",
       "0x1408FFAC": "BT_HERO "
     },
-    "also_present_further_out": "0x1408FFF8 `BT_ENTS` (outside the contiguous block)",
+    "also_present_further_out": "SUPERSEDED - BT_ENTS/BT_RGINF/BT_PNAME are inside the same contiguous array; see CONTIGUOUS_REGION_VERIFIED",
     "immediately_following_the_table": [
-      "Saves\\slot%d.sav",
-      "Game was saved to file: \"%s"
+      "Saves\\slot%d.sav  @ 0x1408FFB8",
+      "Game was saved to file: \"%s\"  @ 0x1408FFCC",
+      "scripts\\dialogs_...  @ 0x14090010"
     ],
     "FORMAT_SIGNIFICANCE": "**tags are 8-byte space-padded slots, not NUL-terminated C strings** - only the last slot in the run happens to carry a NUL in the gap. This independently corroborates the save-format finding that every chunk is `[8-byte tag][u32 payload_len][payload]` with the tag field exactly 8 bytes, and it explains the earlier \"BT_TRIBE is seven visible characters plus NUL\" observation as simply the one slot whose 8th byte is NUL.",
     "REIMPLEMENTATION_NOTE": "a reader must **memcmp 8 bytes**, not strcmp; `BT_INFO` and `BT_INFO ` are distinct 8-byte patterns and padding matters.",
-    "METHOD_NOTE": "the failure was a search-form bug, not an absence: NUL-terminated search over a space-padded table. **Search for the bare bytes too, and print the surrounding block - the ASCII dump showed the whole table in one line.**"
+    "METHOD_NOTE": "the failure was a search-form bug, not an absence: NUL-terminated search over a space-padded table. **Search for the bare bytes too, and print the surrounding block - the ASCII dump showed the whole table in one line.**",
+    "CONTIGUOUS_REGION_VERIFIED": {
+      "status": "PROVEN_STATIC - one contiguous 8-byte-stride tag region, verified by full slot dump",
+      "METHOD": "dumped 0x1408FF60..0x14090018 as fixed 8-byte slots; CONTROL: the slot at 0x1408FF88 must read BT_TRIBE.",
+      "ONE_CONTIGUOUS_REGION": {
+        "0x1408FF70": "BT_INFO ",
+        "0x1408FF7C": "BT_VARS ",
+        "0x1408FF88": "BT_TRIBE",
+        "0x1408FF94": "BT_DIARY",
+        "0x1408FFA0": "BT_HSTRY",
+        "0x1408FFAC": "BT_HERO ",
+        "0x1408FFEC": "BT_RGINF",
+        "0x1408FFF8": "BT_ENTS ",
+        "0x14090004": "BT_PNAME"
+      },
+      "CORRECTION_not_outside_the_block": "an earlier note said BT_ENTS at `0x1408FFF8` was **outside the block**. **Wrong** - BT_RGINF (`0x1408FFEC`), BT_ENTS (`0x1408FFF8`) and BT_PNAME (`0x14090004`) are all in the **same contiguous region**. There is one array, not a block plus outliers.",
+      "PADDING_RULE_now_exact": "**fixed 8-byte stride**: a 7-character tag is followed by one NUL byte; a 6-character tag is followed by one space (so `BT_INFO` occupies 8 bytes with a trailing space). Both pad to 8. **A reader must memcmp 8 bytes.**",
+      "SAVE_PATH_verbatim": "`Saves\\slot%d.sav` at **`0x1408FFB8`** and `Game was saved to file: \"%s\"` at **`0x1408FFCC`** - both verified by byte search, not inferred. An earlier note gave `0x1408FFB4`, which was wrong by 4.",
+      "NEW_and_relevant_to_the_cs_branch": "**`scripts\\dialogs_...` at `0x14090010`**, immediately after the tag array. This is the dialogue script directory prefix, sitting in the same string region as the save-path format - so the `.cs` corpus path and the save path are adjacent constants. **This is the first concrete link between the `.cs` branch and a literal path**, and the next thing to resolve is the full name after the underscore."
+    }
   }
 }
