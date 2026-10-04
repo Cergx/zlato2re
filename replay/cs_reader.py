@@ -7,19 +7,23 @@ Implements only what is PROVEN_STATIC from Server.dll FUN_1403E020:
   setup  : one node per pass-2 record
   pass 2 : TABLE_B @0x14090E80  - walk again from offset 4, populate nodes
 
-Phase C (TABLE_C @0x14090DA0, link resolution at node+0x10) is NOT implemented;
-the pass-2 node index is exposed so it can be driven by conformance.
+Phase C (TABLE_C @0x14090DA0, link resolution at node+0x10) is NOT implemented.
 
 Payload field offsets are proven; field SEMANTICS are not named.
 """
 
-TAG_MAX = 0x32  # tags are 0..50; `cmp edx,0x32 / ja` skips anything higher
-SENTINEL = 0xFFFFFFFF  # `cmp esi,-1`
+import struct
 
-# node field offsets, proven from raw stores
+TAG_MAX = 0x32          # tags are 0..50; `cmp edx,0x32 / ja` skips anything higher
+SENTINEL = 0xFFFFFFFF   # `cmp esi,-1`
+
 F_08, F_0C, F_10, F_14 = 0x08, 0x0C, 0x10, 0x14
-F_24_38 = (0x24, 0x28, 0x2C, 0x30, 0x34, 0x38)  # tag-48 list
+F_24_38 = (0x24, 0x28, 0x2C, 0x30, 0x34, 0x38)
 F_40, F_48, F_3C = 0x40, 0x48, 0x3C
+
+# tag 48 chain shape. Native's chain starts from a value already in a register, so
+# whether a leading dword feeds node+0x0C is an open question; conformance picks.
+TAG48_LEADING_DWORD = True
 
 
 class CsError(Exception):
@@ -27,7 +31,7 @@ class CsError(Exception):
 
 
 class Node:
-    __slots__ = ('tag', 'dword', 'dwords', 'f64', 's', 'raw')
+    __slots__ = ('tag', 'dword', 'dwords', 'f64', 's')
 
     def __init__(self, tag):
         self.tag = tag
@@ -35,7 +39,6 @@ class Node:
         self.dwords = []
         self.f64 = None
         self.s = None
-        self.raw = b''
 
     def __repr__(self):
         return 'Node(tag=%d, dword=%s, dwords=%s, f64=%r, s=%r)' % (
@@ -47,7 +50,7 @@ def _u32(b, o):
 
 
 def _f64(b, o):
-    return int.from_bytes(b[o:o + 8], 'little')
+    return struct.unpack('<d', b[o:o + 8])[0]
 
 
 def check_header(buf):
@@ -71,7 +74,7 @@ def pass1_scan(buf):
       48    -> +20                          0x1403E0D0
       49    -> +8                           0x1403E0CB
       50    -> +16                          0x1403E0C6
-    tag > 50 is skipped: the cursor has still advanced by 4.
+    tag > 50 is skipped: the cursor still advanced by 4.
     """
     size = _u32(buf, 0)
     cur, recs = 4, []
@@ -107,20 +110,21 @@ def pass1_scan(buf):
 
 
 def _read_tag48(buf, cur, n):
-    """Unrolled -1 chain at 0x1403E402..0x1403E4CE into node+0x24..+0x38.
+    """Unrolled -1 chain (0x1403E402..0x1403E4CE) into node+0x24..+0x38.
 
-    Native stores the CURRENT value first, then reads the next dword and tests
-    it against -1. So field 0 is stored unconditionally and the terminator is
-    consumed but never stored.
+    Native stores the CURRENT value, then reads the NEXT dword and tests it for
+    -1; the terminator is consumed by the cursor but never stored.
     """
-    n.dword[F_0C] = _u32(buf, cur)          # one dword to node+0x0C
-    cur += 4
+    if TAG48_LEADING_DWORD:
+        n.dword[F_0C] = _u32(buf, cur)
+        cur += 4
     first = _u32(buf, cur)
-    n.dword[F_24_38[0]] = first             # stored before any test
+    n.dword.setdefault(F_0C, first)
+    n.dword[F_24_38[0]] = first
     cur += 4
     for off in F_24_38[1:]:
         v = _u32(buf, cur)
-        cur += 4                           # the -1 terminator IS consumed
+        cur += 4
         if v == SENTINEL:
             break
         n.dword[off] = v

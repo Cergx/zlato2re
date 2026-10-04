@@ -50,10 +50,12 @@ def main():
             tiers['scan error: %s' % e] += 1
             fails.append((f.name, 'pass1', str(e)))
             continue
-        if end == size:
+        # native's guard is loop-top only (cmp ebx,[ebp-0x1c] / jae exit), so an arm whose
+        # payload crosses the boundary legitimately leaves ebx PAST size. Underrun is the bug.
+        if end >= size:
             n_pass1 += 1
         else:
-            fails.append((f.name, 'pass1-end', 'end=%d size=%d' % (end, size)))
+            fails.append((f.name, 'pass1-underrun', 'end=%d size=%d' % (end, size)))
         try:
             nodes = pass2_populate(buf)
         except CsError as e:
