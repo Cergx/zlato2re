@@ -940,9 +940,11 @@
         "why_the_old_note_looked_plausible": "0x1405CB94 and 0x1405CBC4 are real code addresses **near** GetServerAPI, and the old note listed them as values written into the state table. Reading nearby *code addresses* as *stored values* is the mirror image of the false positives that made the byte-scan counts look real.",
         "STATE_TABLE_INSTALLS_ARE_REAL_I_WAS_WRONG": {
           "status": "RETRACTED - the record is CORRECT that state +0x04/+0x08/+0x0C are installed",
-          "proof_ALIGNED_DECODE": "decoding from the last known-good boundary 0x1405CC35 gives three clean instructions:\n0x1405CC3B  mov dword ptr [ecx + 4], 0x1405cd60\n0x1405CC42  mov dword ptr [ecx + 8], 0x1405cb94\n0x1405CC49  mov dword ptr [ecx + 0xc], 0x1405cbc4\n(raw bytes 0x1405CC35.. = 8b 15 bc 91 08 14 | c7 41 04 60 cd 05 14 | c7 41 08 94 cb 05 14 | c7 41 0c c4 cb 05 14)",
+          "proof_ALIGNED_DECODE": "decoding forward from the known-good boundary 0x1405CC35 gives three clean instructions at the **true** addresses:\n  0x1405CC3B  mov dword ptr [ecx + 4], 0x1405cd60\n  0x1405CC42  mov dword ptr [ecx + 8], 0x1405cb94\n  0x1405CC49  mov dword ptr [ecx + 0xc], 0x1405cbc4",
           "my_error": "I saw `mov [ecx+4], edx` with edx=0 - the **zero-clears** at 0x1405CC29 - and concluded the installs were a store/load inversion. The installs are 3 instructions later at 0x1405CC3B. **A clear does not disprove a later install.** My two earlier attempts to decode this range (0x1405CC34, 0x1405CC38) were both misaligned and produced `int 5`/`retf` garbage; only decoding from the real prior boundary is clean.",
-          "LESSON": "**before calling a claim an error, locate the instructions that would implement it, and decode from a known-good boundary.** Third instance today: \"E24 is not a struct field\", \"no second copy block\", this."
+          "LESSON": "**before calling a claim an error, locate the instructions that would implement it, and decode from a known-good boundary.** Third instance today: \"E24 is not a struct field\", \"no second copy block\", this.",
+          "ADDRESS_CORRECTION": "The instruction addresses are **0x1405CC3B, 0x1405CC42, 0x1405CC49** - from the decode anchored at the known-good boundary 0x1405CC35. The earlier byte-pattern offsets 0x1405CC3E/45/4C are **displacement bytes, NOT instruction starts**, and must not be quoted as addresses. Same class as the earlier `op_str`-includes-no-mnemonic mistake: a plausible-looking number that is not the thing it claims to be.",
+          "verified_from_boundary": "0x1405CC35 `mov edx, dword ptr [0x140891BC]` (6 bytes, `8b 15 bc 91 08 14`), re-anchoring capstone"
         },
         "THE_FOUR_OFFSETS_ARE_UNRESOLVED_NOT_FALSIFIED": {
           "status": "DOWNGRADED from \"FALSIFIED\" to \"UNRESOLVED\" - my falsification was too strong",
@@ -964,6 +966,16 @@
           "stored": "global 0x14088DC4 at 0x1405CD01, and state +0x10 at 0x1405CD1E (edx = [ebp-0x18] = the SECOND export arg)",
           "state_table_now_complete": "+0x04 = 0x1405CD60, +0x08 = 0x1405CB94, +0x0C = 0x1405CBC4, +0x10 = 0x14088DC4",
           "DISTINCT_FROM": "the slot-11 chain (0x14088DF0/0x14088DEC/E08/E0C/E10) which belongs to the HOST object, not this one"
+        },
+        "CALLEE_SEARCH_PARTIAL": {
+          "searched": "`0x1405CD78` fully decoded - **433 instructions**, decode anchored at the function prologue, 0 bad opcodes",
+          "result": "**no read of `[edx + 0x04]`, `[edx + 0x08]`, `[edx + 0x94]` or `[edx + 0xA4]` occurs.** The only `[edx + ...]` in the whole function is `0x1405CF78 mov dword ptr [edx + 0x10], eax`, and that is a **store** into a different object, not a host-field read.",
+          "still_unchecked": [
+            "0x1405CD60 (state +0x04 handler)",
+            "0x1405CB94 (state +0x08 handler)",
+            "0x1405CBC4 (state +0x0C handler)"
+          ],
+          "so": "the four offsets remain **UNRESOLVED**, not falsified - one of four callees is now cleared. Do not restate as falsified until the three handlers are searched too."
         }
       }
     }
