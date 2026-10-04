@@ -633,6 +633,26 @@
           "correct_statement": "**7 of 7 load sites dispatch slot 11, so slot 11 is the ONLY method used through this global.** The vtable is at least 12 entries long by construction; its contents are UNOBSERVED.",
           "implication_for_reimplementation": "only the slot-11 call shape needs reproducing: `(handle, &result8)` with the caller zeroing the result and both guard pointers checked. Whether the vtable has 12 entries or 12 real methods does not change that work."
         }
+      },
+      "SECOND_INTERFACE_0x14088DF4": {
+        "status": "PROVEN_STATIC - a genuinely multi-method interface, opposite in shape to 0x14088E0C",
+        "method": "distinct dispatch offsets taken from the `call [edx+imm]` instructions (never the loads)",
+        "sites": {
+          "slot 1 (+0x04)": "dispatch 0x14047313, 2 args (edi, esi)",
+          "slot 2 (+0x08)": "dispatch 0x140472D5, 1 arg (edi)",
+          "slot 5 (+0x14)": "dispatch 0x14047B4C, 2 args (eax, edx)",
+          "slot 7 (+0x28)": "dispatch 0x1404749C, 1 arg (edx)"
+        },
+        "observed_vs_inferred": {
+          "observed": "**4 distinct slots, each used at exactly one of the 4 load sites** - no slot is repeated",
+          "inferred": "the vtable holds **>=8 entries** by construction (0x28/4 + 1) - an UPPER BOUND from the highest index, NOT an observation of 8 distinct methods"
+        },
+        "shape_contrast": "**this is the mirror image of 0x14088E0C**: that object is 7 sites over ONE slot, this is 4 sites over FOUR slots. So the host interface set contains both narrow-and-heavily-used and broad-and-barely-used objects - the hand-off is uniform, the usage is not.",
+        "arity": "all four take 1 or 2 scalar arguments; **no out-buffer parameter is pre-zeroed**, unlike slot 11 of 0x14088E0C. These read more like setters or simple accessors than the query it is.",
+        "not_proven": [
+          "what any of the four methods does",
+          "why every site uses a different slot - a per-subsystem interface, or the module simply only needs these four"
+        ]
       }
     }
   }
