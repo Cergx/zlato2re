@@ -40,6 +40,16 @@
       "whether `wave` repeats in a fixed order or is free-form",
       "the `shader` vs `er` distinction in native terms",
       "the single file lacking min_dist/max_dist/eax_factor - which keys are genuinely optional"
-    ]
+    ],
+    "FLOAT_READER_0x120051EC": {
+      "body": "`FUN_120051EC`, 543 bytes. Structure: `strchr` against a charset at `0x120F80B0`, skip while the byte is NOT in it (`FUN_120048D8` reads one byte, loop guarded by the EOF flag `[parser+0x118]`), then consume the numeric run into a local buffer, then convert via `FUN_120E709B`.",
+      "CHARSET": "**`0123456789.` - decimal digits and the point, and NOTHING ELSE.** **No `-` and no `+`.** This is a second, separate numeric charset in the image, distinct from the `0123456789.-` server-side one used for the person attributes.",
+      "SIGN__IMPORTANT": "**because `-` is not in the charset, a negative value is SKIPPED and only the magnitude is consumed** - so `-0.5` would read as `0.5`, sign lost. **No corpus `.ssh` value is negative**, so this is a real-but-currently-unexercised behaviour; **an implementer must reproduce it rather than \"fix\" it.**",
+      "RETURN_PATH": "the loader narrows on store: `fVar10 = (float10)FUN_120051EC(p); *(float*)(this+0x30) = **(float)**fVar10;` - i.e. the reader returns an **x87 80-bit** value that is explicitly **truncated to float32**. **This independently corroborates the float32 conclusion** already drawn from the `0x3F800000` prologue immediate - two separate pieces of evidence.",
+      "integer_reader_for_contrast": "`FUN_12004FCC` is the INTEGER reader used by `min_dist`, `max_dist` and `loop`; `FUN_12004E28` is the QUOTED reader used by `wave`.",
+      "still_unknown": [
+        "`FUN_120E709B` is not decoded - whether it is `strtod`/`atof` or a hand-rolled converter, and therefore exponent (`1e3`) support and malformed-input behaviour, remain UNPROVEN. **The charset contains no `e`, so an exponent character would be skipped like any other non-digit.**"
+      ]
+    }
   }
 }
