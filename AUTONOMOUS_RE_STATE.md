@@ -500,3 +500,5 @@ strong**: `0x416C84` consumes no stream, but its caller at `0x416834` reads six 
 divisor (`0x9FCB9135`, `sar 0xE`) is recorded UNRESOLVED, with arithmetic showing `/10` is unsupported.
 Tooling: `tools/validate_evidence.py` pins the singleton slot table and rejects superseded counts;
 `tools/pe_map.py` provides section-mapped access after five identity-mapping faults.
+
+`tools/fn_bounds.py` recovers function begin/end for the STRIPPED, no-`.pdata` Server.dll: it backward-searches for `55 8B EC` to generate a begin candidate, then forward-decodes with a desync counter (0 bad opcodes = positive control). **Caveat: it stops at the first `ret`, so its END is a lower bound only** - it has already under-measured a function whose continuation lived past a `ret`. For hard boundaries prefer a Ghidra headless `getFunctionContaining` query as the candidate, then validate by forward decode.
