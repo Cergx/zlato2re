@@ -221,7 +221,13 @@ def phaseC_resolve(nodes, count):
     for nd in nodes:
         for off in PHASE_C_LINKS.get(nd.tag, ()):
             v = nd.dword.get(off)
-            if v is None or v == SENTINEL:
+            if v is None:
+                continue
+            if v == SENTINEL:
+                # Skip targets do NOT just skip: each je lands on a block that
+                # WRITES 0 into the field (0x1403E881/896/8A2/8AE) before rejoining
+                # the chain. So -1 (no link) is NORMALISED TO 0 by phase C.
+                nd.dword[off] = 0
                 continue
             if 0 <= v < count:
                 nd.dword[off] = ('node', v)      # index -> resolved reference
