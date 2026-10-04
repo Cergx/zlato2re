@@ -1278,8 +1278,7 @@
               "tokenise via `0x1400664C`",
               "if token[0] == 0x7D `}` -> end of block, jump to loop tail (`0x14031990`)",
               "if token != `name:` -> **SKIP this record**, jump to loop tail (`0x14031975`) - so an unknown keyword is **silently ignored, not an error**",
-              "copy the name: `pushl 0x1cdc(%eax)` (the shared counter), `leal 0x1a74(%eax)` (name buffer), `pushl &token`, `calll 0x14005E78` -> **appends the name at `[obj+0x1A74]`** (see `obj_0x1CDC_SINGLE_COUNTER` - this is the SAME dword as the record count, not a separate name-length field)",
-              "copy the name: `pushl 0x1cdc(%eax)` (current length), `leal 0x1a74(%eax)` (name buffer), `calll 0x14005E78` -> **appends to the name buffer at `[obj+0x1A74]`, length `[obj+0x1CDC]`**",
+              "append the name: `pushl 0x1cdc(%eax)` (the **shared counter**), `leal 0x1a74(%eax)` (name buffer), `pushl &token`, `calll 0x14005E78` -> **appends at `[obj+0x1A74]`**. `[obj+0x1CDC]` is **the same dword as the record count**, NOT a separate name-length field - see `obj_0x1CDC_SINGLE_COUNTER`.",
               "expect literal `{` via `0x14006778`",
               "expect keyword `position` via `0x14006778`",
               "read a **value pair** into `+0x108(%esp)`/`+0x10C(%esp)` via `0x14006BF4` -> `%edi`, `%ebp`",
@@ -1309,7 +1308,7 @@
             "0x1400664C": "tokeniser (already decoded) - returns the next token",
             "0x14006778": "**expect literal** - consume a specific token, fail the block if absent (used for `{`, `}`, `position`, `direction`)",
             "0x14006830": "**parse value with delimiter** - `pushl $0x22` = read a value delimited by `\"`",
-            "0x14005E78": "**append string** - copies into `[obj+0x1A74]`, length at `[obj+0x1CDC]`",
+            "0x14005E78": "**append string** - copies into `[obj+0x1A74]`; receives `[obj+0x1CDC]` as an argument. **Whether the helper also increments `0x1CDC` internally is UNDECODED** - that is the open check on the record layout (see `obj_0x1CDC_SINGLE_COUNTER/OPEN_CAVEAT`). **Do not treat `0x1CDC` as a name-length field.**",
             "0x14006BF4": "**read a value pair** -> two 32-bit ints (position x,y)",
             "0x1401FB1C": "**resolve string to id** (direction string -> enum)",
             "0x140057CC": "**allocate child object** `0x140057CC(size, count, 0, 0)`"
@@ -1319,7 +1318,8 @@
             "CONTRADICTION_RESOLVED": "I had written `[obj+0x1CDC]` as the *name length* in one step and as the *record count* in another, both marked proven. **That was my framing error, not a real dual-field layout.** A full sweep of the handler finds **`0x1CDC` written exactly ONCE**: `0x14031951 movl %ecx, 0x1cdc(%edx)` where `ecx = eax + 1`, i.e. the per-record increment.",
             "the_two_reads": "`0x140318C1 pushl 0x1cdc(%eax)` - passed as an **argument to the name appender** `0x14005E78` together with `ecx = &obj[0x1A74]`. `0x14031940 movl 0x1cdc(%edx),%eax` - compared against `0x1CE0` and used as the **record index**.",
             "RESOLUTION": "**ONE shared counter, not two fields.** It is coherent as a single counter because **each record appends exactly one name AND one 12-byte entry**, so *N records corresponds to N names*. An implementer should use **one counter**, not two.",
-            "OPEN_CAVEAT": "**`0x14005E78` has not been decoded**, so it is unknown whether the helper *also* increments `0x1CDC` internally. If it did, the counter would advance twice per record and the layout above would be wrong. The single-counter reading is the coherent one and matches the one visible write, but **this remains the open check** on the record layout."
+            "OPEN_CAVEAT": "**`0x14005E78` has not been decoded**, so it is unknown whether the helper *also* increments `0x1CDC` internally. If it did, the counter would advance twice per record and the layout above would be wrong. The single-counter reading is the coherent one and matches the one visible write, but **this remains the open check** on the record layout.",
+            "MY_OWN_OFF_BY_ONE": "**my first fix edited `steps[3]` when the stale claim was at `steps[4]`** - so it inserted a corrected step *beside* the original instead of replacing it, the exact annotate-beside pattern I was correcting. Caught by re-reading every `length` + `0x1CDC` occurrence in the block rather than trusting the edit. **All stale claims are now deleted; one correct step remains.**"
           }
         }
       }
