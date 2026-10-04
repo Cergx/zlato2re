@@ -557,7 +557,35 @@
         "what each interface DOES - no callee has been named",
         "the struct layout the host passes (only the five copied fields are known)",
         "why only 5 of the struct's fields are copied"
-      ]
+      ],
+      "FIRST_INTERFACE_METHOD_RECOVERED": {
+        "status": "PROVEN_STATIC - 0x14088E0C has at least 12 virtual slots; slot 11 decoded",
+        "site": "0x14058E01",
+        "code": [
+          "0x14058DF9  test eax,eax / je     ; guard",
+          "0x14058DFD  test ebp,ebp / je     ; second guard",
+          "0x14058E01  mov ecx, dword ptr [0x14088E0C]   ; this = the host interface",
+          "0x14058E07  lea edi, dword ptr [esp + 0x68]",
+          "0x14058E0B  xor edx,edx",
+          "0x14058E0D  mov [esp + 0x68], edx",
+          "0x14058E11  mov [esp + 0x6C], edx                 ; out buffer PRE-ZEROED (8 bytes)",
+          "0x14058E15  push edi                              ; arg2 = out buffer",
+          "0x14058E16  push eax                              ; arg1 = input pointer",
+          "0x14058E17  mov edx, dword ptr [ecx]              ; vtable",
+          "0x14058E19  call dword ptr [edx + 0x2C]           ; *** slot 11 ***"
+        ],
+        "findings": [
+          "**slot 11 is the highest offset seen on this interface**, so it has **at least 12 virtual methods** (0x2C/4 + 1) - far richer than the 2-slot 0x14088E24 object",
+          "the call shape is **(input pointer, pre-zeroed out-buffer)** - a query: the callee is handed something and fills an 8-byte result structure",
+          "the caller zeroes the out-buffer itself, so the callee is expected to overwrite rather than append, and a zero result is a meaningful \"not found\" answer",
+          "two NULL guards precede the call, so the method is only reached when both an input and a secondary pointer are present"
+        ],
+        "not_proven": [
+          "what the method computes",
+          "whether the other 11 slots share this shape"
+        ],
+        "value": "this is the first NAMED-by-behaviour unit on the host boundary: a query interface with a result struct"
+      }
     }
   }
 }
