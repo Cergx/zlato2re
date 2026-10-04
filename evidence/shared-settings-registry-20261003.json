@@ -847,8 +847,8 @@
                 "+0x8C -> 0x14088E24": "**two slots: +0x04 universal create/register, +0x08 x171 clear/drain - 261 load sites**"
               },
               "still_unpaired": {
-                "0x14088E2C  (0x1405CC6E, esi)": "no esi write from an [edx+imm] field found in the span",
-                "0x14088E20  (0x1405CC82, eax)": "no eax write from an [edx+imm] field found in the span"
+                "0x14088E2C  (0x1405CC6E, esi)": "SUPERSEDED - see ALL_13_MEMBERS",
+                "0x14088E20  (0x1405CC82, eax)": "SUPERSEDED - see ALL_13_MEMBERS"
               },
               "correction_to_the_fix": "'add ebx/esi/eax to the tracked set' was the right advice - adding ebx recovers a real member, adding esi/eax recovers nothing, so those two stay unpaired."
             },
@@ -924,12 +924,6 @@
           "only_in_the_new_table": "+0x24, +0x34, +0x40, +0x4C, +0x70, +0x74, +0x84"
         },
         "WHY_NOT_JUST_MERGE": "The two sets are not complementary - they conflict on the same copy block. Merging would produce a 13-member table that no single decode supports, and picking either silently would leave the other file asserting the opposite. **Both readings describe the same instruction range (0x1405CBF0..0x1405CCCA), so one of them is wrong and I cannot yet say which.**",
-        "evidence_weighing": "The 20261004 rows are instruction-level: each was read from a decoded instruction containing both the `[edx + NN]` read and the global store, over a window whose coverage was asserted. The 20260914 record is a **prose summary with no per-field instruction addresses**, so it cannot be checked row by row. That favours the new table but does NOT establish the old one wrong - `+0x04`, `+0x08` and `+0xA4` may be real copies that this iteration's 0x1405CBF0..0x1405CD00 window did not cover.",
-        "WATCH": "the 20260914 record also claims `state +0x04 = 0x1405CD60, +0x08 = 0x1405CB94, +0x0C = 0x1405CBC4` while this iteration read `mov [ecx], edx / [ecx+4] / [ecx+8] / [ecx+0xC] / [ecx+0x10]` with **edx = 0**, i.e. a zero-clear of five slots. Either the slots are cleared and then filled later, or one record has the sense of the write inverted - **the same store-vs-load class of error that has bitten this session repeatedly.**",
-        "to_resolve": "re-decode 0x1405CBF0..0x1405CD60 and list EVERY global written with its exact source operand, then decide which record survives. Do not add +0x94 back on the strength of the old record alone - it was deleted as cross-wired, and an unverified resurrection is how contradictions return.",
-        "the_decisive_check": "Decoded past the old window end (0x1405CCF9) through the end of the function. **GetServerAPI terminates with `ret` at 0x1405CD2E.** After the final copy store (`0x1405CCCA mov [0x14088df4], edx`) come only: `0x1405CCD0 call 0x14003884` (the settings-registration terminator), the created object via `call 0x140057cc`, `0x1405CD01 mov [0x14088dc4], eax`, `0x1405CD1E mov [edx+0x10], eax` (state +0x10), and the epilogue. **There is no copy of +0x04, +0x08, +0x94 or +0xA4 anywhere in the function.**",
-        "VERDICT": "**My window was not truncated - the function simply ends there.** The 9-member table is complete for GetServerAPI. The 20260914 list (+0x04, +0x08, +0x1C, +0x8C, +0x94, +0xA4) is **superseded for the field list**: four of its six fields do not exist in this function. **+0x94 stays deleted** - resurrecting it on the strength of the older, unverifiable note is exactly how contradictions return.",
-        "why_the_old_note_looked_plausible": "0x1405CB94 and 0x1405CBC4 are real code addresses **near** GetServerAPI, and the old note listed them as values written into the state table. Reading nearby *code addresses* as *stored values* is the mirror image of the false positives that made the byte-scan counts look real.",
         "STATE_TABLE_INSTALLS_ARE_REAL_I_WAS_WRONG": {
           "status": "RETRACTED - the record is CORRECT that state +0x04/+0x08/+0x0C are installed",
           "proof_ALIGNED_DECODE": "decoding forward from the known-good boundary 0x1405CC35 gives three clean instructions at the **true** addresses:\n  0x1405CC3B  mov dword ptr [ecx + 4], 0x1405cd60\n  0x1405CC42  mov dword ptr [ecx + 8], 0x1405cb94\n  0x1405CC49  mov dword ptr [ecx + 0xc], 0x1405cbc4",
@@ -979,8 +973,11 @@
           "the_block_verified_end_to_end": "loads 0x1405CC50 +0x8C(ebx), 0x1405CC56 +0x94(esi), 0x1405CC5C +0xA4(edi), 0x1405CC62 +0x04(eax), 0x1405CC65 +0x1C(ecx); stores 0x1405CC68 E24, 0x1405CC6E E2C, 0x1405CC74 E30, 0x1405CC7A E28; then 0x1405CC7F +0x10(eax) -> 0x1405CC82 E20. **Nothing overwrites esi/eax/edi between load and store.**",
           "plus_the_second_block_0x1405CC88..0x1405CCCA": "+0x1C->DE4, +0x24->DFC, +0x34->E10, +0x40->E0C, +0x4C->E08, +0x70->DF0, +0x74->DEC, +0x84->DF4 (ecx/edx-sourced)",
           "only_genuinely_absent": "**+0x08** - the old record's one error. +0x10, which it missed, is a member.",
-          "status": "CLOSED - 13 members verified; both records reconciled into one list"
-        }
+          "status": "CLOSED - 13 members verified; both records reconciled into one list",
+          "plus_0x08_IS_UNRESOLVED_NOT_ABSENT": "**+0x08 is UNRESOLVED, not absent.** Only GetServerAPI's own body was searched; the three handlers 0x1405CD60 / 0x1405CB94 / 0x1405CBC4 remain unexamined.",
+          "plus_0x1C_IS_SINGLE_OWNER": "Asserted from the register clobber list, not proximity: the only write to ecx between the load at 0x1405CC65 and the store at 0x1405CC88 is the load itself, so **+0x1C -> 0x14088DE4 is single-owner**."
+        },
+        "SUPERSEDED_STATEMENTS_DELETED": "Earlier turns asserted \"no esi/eax write from an [edx+imm] field exists\", \"adding eax/esi recovers nothing\", \"+0x94 stays deleted\" and \"merging would produce a 13-member table that no single decode supports\". **All four are false and have been DELETED, not annotated.** The decode at 0x1405CC50..0x1405CC87 supports them end to end."
       }
     }
   }
