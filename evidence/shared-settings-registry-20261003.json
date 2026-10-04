@@ -977,7 +977,7 @@
           "plus_0x08_IS_UNRESOLVED_NOT_ABSENT": "**+0x08 is UNRESOLVED, not absent.** Only GetServerAPI's own body was searched; the three handlers 0x1405CD60 / 0x1405CB94 / 0x1405CBC4 remain unexamined.",
           "plus_0x1C_IS_SINGLE_OWNER": "Asserted from the register clobber list, not proximity: the only write to ecx between the load at 0x1405CC65 and the store at 0x1405CC88 is the load itself, so **+0x1C -> 0x14088DE4 is single-owner**."
         },
-        "SUPERSEDED_STATEMENTS_DELETED": "Earlier turns asserted \"no esi/eax write from an [edx+imm] field exists\", \"adding eax/esi recovers nothing\", \"+0x94 stays deleted\" and \"merging would produce a 13-member table that SUPERSEDED - see FINAL_RECONCILIATION/ALL_13_MEMBERS\". **All four are false and have been DELETED, not annotated.** The decode at 0x1405CC50..0x1405CC87 supports them end to end."
+        "SUPERSEDED_STATEMENTS_DELETED": "Earlier turns asserted \"no esi/eax write from an [edx+imm] field exists\", \"adding eax/esi SUPERSEDED - see ALL_13_MEMBERS\", \"+0x94 is REAL: +0x94 -> 0x14088E2C\" and \"merging would produce a 13-member table that SUPERSEDED - see FINAL_RECONCILIATION/ALL_13_MEMBERS\". **All four are false and have been DELETED, not annotated.** The decode at 0x1405CC50..0x1405CC87 supports them end to end."
       }
     }
   }
