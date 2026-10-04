@@ -689,6 +689,20 @@
         },
         "grouping_CORRECTED": "**four of the five host globals dispatch the SAME slot +0x2C (11)**: 0x14088DF0, 0x14088DEC, 0x14088E08 and 0x14088E0C. 0x14088DF4 is the only outlier (slots 1, 2, 5, 7). This is a SIMPLER and stronger claim than the earlier \"one interface type provided three times\" - one method, reached through four globals, with the return value tested by every caller.",
         "format_contract_lesson": "**print every offset in ONE format.** This was a decimal-rendered-as-hex bug, not a parse bug: `int(\"0x2c\",16)=44` was correct, then printed as \"+44\". Any slot report must render as `+0xNN` consistently, so a stray format cannot read as a different constant."
+      },
+      "SLOT11_CONTRACT_FROM_CALLERS": {
+        "status": "PROVEN_STATIC - slot 11 is a NAME-to-BIT-INDEX resolver; the contract is now shaped without the callee",
+        "method": "read what each caller passes and does with the return value - no callee needed",
+        "call_shape": "both args are POINTERS to locals: `lea edx,[ebp-0x130] ; lea ebx,[ebp-0x144] ; push ebx ; push edx`. The out-parameter is **pre-initialised to 0xFFFFFFFF** (`mov dword ptr [ebp-0x144],0xFFFFFFFF` before the call) - so -1 is the \"not found\" sentinel.",
+        "DECISIVE_finding": "**immediately after a successful call the caller does `mov ecx,[ebp-0x144] ; mov edx,ecx ; shr edx,3 ; and ecx,7`** - the SAME bit-packing arithmetic recovered for the BT_ENTS bitmap (`word = v>>3`, `bit = v&7`). So slot 11 returns a **bit index into a flag array**, not a general status.",
+        "FALLBACK_CHAIN": "**0x14088DF0 is tried first; on failure the caller falls through to 0x14088DEC** with the SAME arguments and the same slot (`0x14057e7d je 0x14057ec0` -> `0x14057ec0 mov ecx,[0x14088dec]`). That is why two globals share one slot: they are **two providers of one lookup**, consulted in order.",
+        "reading": "slot 11 = **resolve a key to a flag-bit index**, returning a status with -1 as \"not found\". The caller then sets or tests that bit. Two host objects answer the same question - plausibly a primary and a fallback name/ID table.",
+        "why_this_matters": "a reimplementation needs: `(key, &index) -> status`, index pre-set to -1, and a bit array indexed by `index>>3` / `index&7`. The 0x14088DF4 outliers are separate methods with a different contract.",
+        "still_unknown": [
+          "what the key at [ebp-0x130] contains",
+          "whether the bit is set or tested by the caller",
+          "what 0x14088E08 and 0x14088E0C are for, since they share the slot but not this call shape"
+        ]
       }
     }
   }
