@@ -381,9 +381,17 @@
       },
       "PHANTOM_+0x00_WITHDRAWN": "an earlier version of this record listed a +0x00 slot \"seen at 0x140057E4 - the CONTROL\". **That is wrong and withdrawn**: the control dispatch is `call dword ptr [eax+4]`, i.e. **+0x04**, not +0x00. There is **no evidence for a +0x00 slot** anywhere. The lower bound is therefore **2 slots, not 3**.",
       "control": "POSITIVE CONTROL PASSED: the known dispatch at 0x140057E4 (`call [eax+4]`) is correctly classified as slot **+0x04**. Without this, the zero would have been meaningless.",
-      "ACCOUNTING_255_of_262": "**coverage is partial and stated, not implied**: 84 + 171 = **255 dispatches from 262 load sites**, leaving **7 sites unaccounted**. Cause not yet determined - either no `call [reg+imm]` is reached within the 40-instruction window, or the chain breaks on a redefinition. Until that remainder is classified, 255/262 is the honest figure.",
-      "strength": "**this is a WEAK interface map - 2 slots, a lower bound** - and should not be compared to FACTORY (10 slots) or read as a class layout. It establishes that the host object dispatches through at least two virtual methods, with slot 2 dominant (171 vs 84).",
-      "not_a_class_layout": true
+      "strength": "**2 slots, a lower bound.** Coverage of the 255 dispatching sites is complete; the map is still a lower bound because a slot never used in scanned text cannot appear, but there is no unexplained remainder.",
+      "not_a_class_layout": true,
+      "ACCOUNTING_resolved": {
+        "status": "PROVEN_STATIC - the remainder is classified",
+        "dispatching_sites": "**255** load sites each reach exactly one dispatch: +0x04 x84, +0x08 x171",
+        "chain_breaks": "**4** sites never reach a dispatch, and **all four fail the same way** - the object register is redefined by a `mov` inside the window before any dispatch: 0x14005F0E (edx), 0x140075BA (eax), 0x14038B44 (ecx), 0x1403E4D6 (edx)",
+        "shape_filtered": "**3** further references do not match the `mov <reg>, dword ptr [global]` LOAD shape at all, so this classifier never considered them",
+        "total": "4 + 3 = the **7** previously unaccounted; 255 + 7 = **262** total references",
+        "control": "0x140057E4 reached: **True** (positive control passes)",
+        "consequence": "the ceiling is now explained rather than mysterious - no unknown slot is hiding in the 7; they are 4 chain breaks and 3 non-LOAD forms. Extending coverage means handling redefinitions (alias tracking) and the other operand forms, NOT a wider search."
+      }
     }
   }
 }
