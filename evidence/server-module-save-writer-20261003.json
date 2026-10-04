@@ -1341,17 +1341,16 @@
             "per-record loop: append the name (`0x14005E78`), tokenise, then `pushl $0x5 / pushl $0x1408FF54 / calll 0x14074330` -> **`0x1408FF54` = `cell_`**, so each record carries a **`cell_` reference** matched by helper `0x14074330` with length 5",
             "if that helper returns nonzero the record is **skipped** (`jne` past the store)",
             "`calll 0x14006BF4` -> **reads a TRIPLE**: `%eax`, `-0x2c(%ebp)`, `-0x28(%ebp)`",
-            "append at stride **12**: `movl %edx,(%ebx,%esi,1)`, `movl %ecx,0x4(%ebx,%esi,1)` with `esi` pre-scaled to `12*index`; count incremented via `movl %eax,0x190(%ebx)`",
+            "append with **stride 8**: `movl %edx,(%ebx,%esi,8)` and `movl %ecx,0x4(%ebx,%esi,8)` where `%esi` = the count; count incremented via `leal 0x1(%esi),%eax / movl %eax,0x190(%ebx)`. Capacity guard `cmpl 0x194(%ebx),%esi / jge` -> skip the append when full (50 max, no error).",
             "capacity guard `cmpl 0x194(%ebx),%esi / jge` -> **skip the append when full** (50 points max, no error)",
             "`}` ends the block; EOF (`[parser+0x118] == 0`) also exits"
           ],
           "KEY_DIFFERENCE_FROM_cell_groups": "**`0x14006BF4` is a TRIPLE reader, not a pair.** In `cell_groups:` only two of its results are consumed (x, y); here **three** are (x, y, z). Capacity is **50**, not a load from `0x1CE0`. Records are stored **contiguously at stride 12**, and each carries a **`cell_` reference** rather than a direction id.",
           "OPEN": [
-            "the exact base offsets of the three parallel arrays relative to the object (the SIB displacements are 0 and 4 off `ebx+esi`, so the three values are contiguous 12-byte records, but the absolute base was not captured)",
-            "the return convention of `0x14074330` beyond the nonzero=skip branch",
+            "`0x14074330`'s return convention beyond the nonzero=skip branch",
             "the remainder of the function past `0x14031B4C`"
           ],
-          "IMPLEMENTABLE": "**`cell_groups:` (`0x14031844`) is implementable without the disassembly.** **`points_entrance:` is NOT yet** - its *control flow, keyword sequence, value arity, stride and capacity* are all recovered, but **the absolute base offset of the record array was never captured**, so the store instructions cannot be written. **I previously claimed both were implementable; that was wrong.** It becomes implementable once the base is pinned. (Claiming \"implementable\" while the OPEN list contradicts it is the same annotate-beside error I have been correcting all session.)",
+          "IMPLEMENTABLE": "**Both block parsers are now implementable without the disassembly.** `cell_groups:` (`0x14031844`): `name:` -> `{` -> `position` -> `direction` -> `}`, 12-byte records (x, y, direction) at `obj+12*index`, `}` returns, unknown keyword silently skipped. `points_entrance:` (`0x140319A0`): `name:` -> `{` -> `cell_` -> an (x, y) pair from `0x14006BF4`, 8-byte records at `obj+8*index`, capacity 50, `}` returns. **Note these are two DIFFERENT layouts** - stride 12 vs 8.",
           "WHAT_IS_AND_ISNT_KNOWN": {
             "KNOWN": [
               "loop structure and both exits (`}` ends the block; EOF exits)",
@@ -1365,6 +1364,15 @@
               "the exact pre-scaling instruction for `esi` (it is inside the undecoded tail past `0x14031B4C` or earlier in the range)",
               "`0x14074330`'s return convention beyond the nonzero=skip branch"
             ]
+          },
+          "CORRECTION_stride_and_arity": "**I recorded \"stride 12\" and \"TRIPLE (x,y,z)\". Both are WRONG.** I misread the SIB scale: byte `0xf3` is `scale=0b11` = **x8**, not x1. So `89 14 f3` = `[ebx+esi*8]` and `89 4c f3 04` = `[ebx+esi*8+4]`. **CORRECT: stride 8, TWO values (x, y).** Cross-check that makes it certain: **50 x 8 = 400 = 0x190**, and the object is `0x198` = 408 bytes, with **count at `obj+0x190` and capacity at `obj+0x194`** - i.e. the array occupies `obj[0x000..0x190)` and the two counters fill the last 8 bytes exactly. **Stride 12 (400/12 = 33.3) does not fit the object at all**, so the x8 reading is the only consistent one.",
+          "ARRAY_LAYOUT": {
+            "base": "**`obj+0x000`** (stores are `[ebx+esi*8]` with `ebx` = the object)",
+            "stride": "**8 bytes** per record",
+            "fields": "`+0x00` = x, `+0x04` = y  (**two** 32-bit values)",
+            "count": "`[obj+0x190]`",
+            "capacity": "`[obj+0x194]` = **50**",
+            "object_size": "`0x198` = 408 = 50*8 + 8, exactly"
           }
         },
         "points_entrance_STATUS": "**grammar recovered, not yet implementable.** `cell_groups:` is the one that is complete."
