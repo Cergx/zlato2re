@@ -12,10 +12,11 @@ lexical    boundary = (byte <= 0x20) OR byte in the 4-byte set '";,  (0x140790C8
 values     signed base-10 int32 in EAX; acc = acc*10 + (c-0x30); '-' negates,
            '+' is accepted; no FPU instruction anywhere in 0x1406B35E.
 direction  exact, CASE-SENSITIVE ladder (0x1401FB1C): seven names have their
-           own ids -- UP=0 UP_LEFT=1 LEFT=2 DOWN_LEFT=3 DOWN=4 DOWN_RIGHT=5
-           RIGHT=6 -- and UP_RIGHT is the LAST candidate, so it falls through to
-           the same default as any unmatched string: **UP_RIGHT == unknown == 7**.
-           Do not special-case UP_RIGHT; it is not distinguished from bad input.
+           UP=0 UP_LEFT=1 LEFT=2 DOWN_LEFT=3 DOWN=4 DOWN_RIGHT=5 RIGHT=6 and
+           UP_RIGHT=7 -- a complete 0..7 clockwise enum. UP_RIGHT is the LAST
+           candidate and is the only one tested with `jne`, so a match falls
+           through to 7 while **any unmatched string jumps to 0x1401FCEE and
+           returns 0**. So bad input aliases UP, not UP_RIGHT.
 name:      exact, CASE-SENSITIVE whole-token compare (inlined strcmp).
 cell_      bounded CASE-INSENSITIVE compare of the FIRST 5 BYTES (0x14074330).
            This is a PREFIX test: b'cell_12' MATCHES. It is not equality.
@@ -153,19 +154,21 @@ def match_cell(token: bytes) -> bool:
 
 DIRECTION_IDS = {
     b'UP': 0, b'UP_LEFT': 1, b'LEFT': 2, b'DOWN_LEFT': 3,
-    b'DOWN': 4, b'DOWN_RIGHT': 5, b'RIGHT': 6,
+    b'DOWN': 4, b'DOWN_RIGHT': 5, b'RIGHT': 6, b'UP_RIGHT': 7,
 }
-# UP_RIGHT has no compare of its own and falls through to the default, which is
-# also 7 - so the table is a complete 0..7 clockwise enum (0x1401FB1C).
-DIRECTION_DEFAULT = 7
+# The ladder's LAST candidate (UP_RIGHT) tests with `jne` rather than `je`, so a
+# MATCH falls through to `mov eax, 7` while a MISMATCH jumps to 0x1401FCEE --
+# which is a terminal epilogue `xor eax,eax / pop esi / pop edi / ret`, i.e. it
+# returns 0. So unmatched input aliases UP rather than UP_RIGHT.
+DIRECTION_DEFAULT = 0
 
 
 def resolve_direction(tok: bytes) -> int:
     """PROVEN mapping (0x1401FB1C), an exact CASE-SENSITIVE ladder of strcmps.
 
-    Ids 0..6 are read from each `je` target's `mov eax, imm`; the remaining
-    literal and any unmatched string both yield the default 7. There is no
-    error path - an unrecognised direction is not a parse failure.
+    Ids 0..6 come from each `je` target's `mov eax, imm`; UP_RIGHT is last and
+    matches into 7. There is no error path - an unrecognised direction returns 0,
+    the same id as UP.
     """
     return DIRECTION_IDS.get(tok, DIRECTION_DEFAULT)
 

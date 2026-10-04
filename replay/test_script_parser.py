@@ -89,12 +89,15 @@ class TestDirectionTable(unittest.TestCase):
         self.assertEqual(sorted(ids), list(range(8)))
 
     def test_case_sensitive_unlike_cell(self):
-        self.assertEqual(resolve_direction(b'up'), 7)   # not UP
-        self.assertEqual(resolve_direction(b'Up_Left'), 7)
+        # 'up' is not UP, so it falls through to the default (which aliases UP)
+        self.assertEqual(resolve_direction(b'up'), 0)
+        self.assertEqual(resolve_direction(b'Up_Left'), 0)
 
     def test_unknown_is_default_not_an_error(self):
-        self.assertEqual(resolve_direction(b'north'), 7)
-        self.assertEqual(resolve_direction(b''), 7)
+        # unmatched jumps to 0x1401FCEE (xor eax,eax / pop / pop / ret) -> 0
+        self.assertEqual(resolve_direction(b'north'), 0)
+        self.assertEqual(resolve_direction(b''), 0)
+        self.assertEqual(resolve_direction(b'up_right'), 0)   # case-sensitive
 
 
 class TestCellGroups(unittest.TestCase):
