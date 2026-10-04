@@ -1084,18 +1084,27 @@
     }
   },
   "CS_DIALOGUE_DATA1_REOPENED": {
-    "status": "PROVEN_STATIC - the \".cs strings have no code xrefs\" route is FALSIFIED; a large live path exists",
+    "status": "PROVEN_STATIC - controls passed on all three known dialogue strings",
     "WHAT_WAS_WRONG": "the earlier finding \"dialogue strings sit in `.data1` with **zero code references**\" was based on a search for the address as a **displacement**. C++ static tables are referenced by **immediate**, so that search could not see them.",
-    "MEASUREMENT": "`.data1` is VA `0x1408C000..0x1409493C` (vsize `0x893C`, raw `0x9000`). Grepping the disassembly for immediates in that range gives **2,385 references** - the opposite of \"no xrefs\".",
-    "STRING_IDIOM": "`0x1400153c` pushes a `.data1` address then a stack value then calls a registrar:\n  14001540  pushl $0x1408c01c        ; the string\n  14001545  pushl 0x10(%esp)\n  14001549  calll 0x1406aaa0",
     "CONFIRMED_STRINGS": {
-      "0x1408C01C": "\"wb\" - a file mode, i.e. the `.cs` opening path",
-      "0x1408C438": "\"int\"",
-      "0x14091BF0": "\"RS_ShowMessage\" - the dialogue vocabulary",
-      "0x14091C64": "\"LastPhrase\""
+      "0x14091BF0": "\"RS_ShowMessage\"",
+      "0x14091C64": "\"LastPhrase\"",
+      "0x14091B10": "\"RS_StartDialog\""
     },
     "REGISTRAR": "**566** `.data1` immediates feed a call within 3 instructions. Top callees: `0x1406BE8C` x112, `0x14005E78` x65, `0x1400607C` x63, `0x1406AD5A` x41, `0x140053F8` x41, `0x1406B260` x19.",
-    "NEXT": "decode `0x1406BE8C` (the 112-site registrar) and `0x1406AAA0` (the `push $string / call` idiom) to learn how dialogue strings are entered into whatever table the `.cs` parser reads.",
-    "METHOD_NOTE": "**an immediate is not a displacement** - always search both forms for a global reference. This single distinction reversed a \"no xrefs\" conclusion that had closed a branch."
+    "NEXT": "decode `0x1406BE8C` to learn the table's layout and insertion rule (what the pushed value is, how the 286 strings are keyed), then decode one caller to see what a registered string is used for.",
+    "METHOD_NOTE": "**an immediate is not a displacement** - always search both forms for a global reference. This single distinction reversed a \"no xrefs\" conclusion that had closed a branch.",
+    "PARTITIONED_census_of_2385": {
+      "key block 0x1408C000-0x1408CFFF": "267 refs - settings/file-mode keys (\"wb\", \"int\"), **NOT dialogue**",
+      "middle 0x1408D000-0x14091AFF": "1697 refs - tables and structures",
+      "STRING BLOCK >= 0x14091B00": "**421 refs to 286 distinct strings** - the dialogue vocabulary"
+    },
+    "CONTROLS": {
+      "0x14091BF0 RS_ShowMessage": "1 ref - PASS",
+      "0x14091C64 LastPhrase": "1 ref - PASS",
+      "0x14091B10 RS_StartDialog": "1 ref - PASS"
+    },
+    "THE_REGISTRAR": "**0x1406BE8C is the dialogue string registrar** - 110 of the 421 string-block references call it (it also accounts for 110 of the 112 total, so it is almost exclusively a string-table writer). Other callees are minor: `0x14074260` x6, `0x1406AD5A` x5, `0x14005E78` x4, `0x1400607C` x2, `0x14004F64` x2.",
+    "CORRECTION_the_wb_claim": "`\"wb\"` at 0x1408C01C is a **generic fopen mode**, and its \".cs opening path\" association is **UNVERIFIED** - I asserted it from a single adjacent push. It belongs to the key block alongside `\"int\"`, which reads as settings/file plumbing, not dialogue."
   }
 }
