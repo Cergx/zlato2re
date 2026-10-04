@@ -148,6 +148,18 @@
       "coverage": "**51/51 slots accounted for. Every table slot is now mapped.**",
       "NOOP_RANGE_CORRECTED": "**the no-op range is 25..47, NOT 25..32.** My earlier 25..31/25..32 figures were partial reads. **23 of the 51 tags (nearly half the tag space) are silent no-ops** that consume only their own 4 bytes and yield nothing - not errors, and not a stop."
     },
-    "BYTE_HANDLING__CORRECTED__ZERO_TESTS_EXIST": "**CORRECTION - \"no byte-wise scan exists\" was too strong and is withdrawn.** Scanning the WHOLE body `0x1403E020..0x1403E8C4` (not just the arm window) finds **4 byte-wise zero tests: `test dl,dl` at `0x1403E16D`, `0x1403E4F7`, `0x1403E53F`, `0x1403E558`**, plus only the two known calls (`0x140057CC` allocator, `0x1403FB04`). There are **no `movzx` byte loads and no `rep movs*`**, so my byte-load count of 0 stands, **but `test dl,dl` IS a NUL test on a byte register** and four of them exist. **So byte-wise NUL handling is PRESENT and inline in `FUN_1403E020`; where `LastPhrase\\0` is consumed has not yet been located, and the container contract must not be written assuming a fixed-stride dword reader until those four sites are read.**"
+    "STRING_READER__FOUND__NULs_ARE_NOT_INCIDENTAL": {
+      "WITHDRAWN": "**\"the NULs are incidental payload, not strings\" is WITHDRAWN.** The four `test dl,dl` sites are exactly the string machinery.",
+      "LENGTH_SCAN__0x1403E4DF": "```\n0x1403E4DF  lea edi, [eax + ebx]     ; cursor into the buffer\n0x1403E4E5  xor eax, eax             ; length = 0\n0x1403E4E7  mov dh, byte ptr [edi]\n0x1403E4EB  test dh, dh / je done\n0x1403E4EF  add ecx, 1   <- SCAN\n0x1403E4F2  add eax, 1   <- length++\n0x1403E4F5  mov dl, byte ptr [ecx]\n0x1403E4F7  test dl, dl / jne back  <- until NUL\n```\n**a hand-inlined byte-at-a-time `strlen` over the buffer at the cursor.**",
+      "ALLOC": "`0x1403E500 add eax,1` (length including the NUL), then `push 0 / push 0 / push eax / call dword ptr [esi + 4]` - **an INDIRECT VTABLE call** `vfunc(size, 0, 0)`, exactly the alloc pattern seen in the person path. **So this arm consumes a VARIABLE-LENGTH NUL-TERMINATED STRING and allocates for it.**",
+      "STORE": "`0x1403E511 mov esi,[edx+0xAC]` (count), `0x1403E517 mov ecx,[edx+0xA8]` (element array), `0x1403E51D mov ecx,[ecx+esi*4]` (element i), **`0x1403E520 mov [ecx+0x48], eax`** - **the string length is stored at element+0x48**.",
+      "COPY_LOOP__0x1403E535": "```\n0x1403E535  mov dl, byte ptr [edi]   <- COPY\n0x1403E537  add edi, 1\n0x1403E53A  mov byte ptr [esi], dl\n0x1403E53C  add esi, 1\n0x1403E53F  test dl, dl / jne back  <- until NUL\n```\n**the NUL-terminated string is then copied byte-by-byte into the allocated buffer.**",
+      "CONSEQUENCE": "**THIS IS THE VARIABLE-STRIDE MECHANISM the NUL density demanded.** The container is a tag-dispatched stream whose arms mix FIXED records (+8/+16/+20, tags 48-50 and 0-24) with a **VARIABLE-LENGTH NUL-TERMINATED STRING arm**. **A fixed-stride reader would mis-parse every real file** - which is why that claim was never committed as proven, and why it must not be implemented.",
+      "still_open": [
+        "which TAGS route to this string arm (the arm address at 0x1403E4DF is below the table arms - it is reached from the `0x1403E155` / `0x1403E17A` region, NOT yet confirmed)",
+        "the remaining payload semantics of arms 0x1403E182 (tags 0-20), 0x1403E17A, 0x1403E155",
+        "why tags 25..47 are no-ops - reserved or a flattened tail (UNKNOWN)"
+      ]
+    }
   }
 }
