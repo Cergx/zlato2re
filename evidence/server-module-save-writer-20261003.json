@@ -1056,5 +1056,15 @@
       },
       "exit_code_regression_CHECKED_AND_CLEAR": "a review reported the mid-instruction case printing UNVALIDATED with exit 0. Re-checked directly (not through a pipe): `return 0 if ok else 1` with `ok = bad == 0 and snap <= 8`, and B measures **exit 1**. The earlier exit=0 reading came from capturing `tail`'s status, not python's."
     }
+  },
+  "CROSS_LINKS_AND_CORRECTIONS": {
+    "0x140891BC_IS_NOT_A_FACTORY": {
+      "status": "CORRECTION - supersedes the FACTORY framing used throughout this file",
+      "this_file_says": "earlier notes here call 0x140891BC \"the world factory\" (FACTORY) and describe the globals as \"populated by a caller-supplied interface struct\". **Both framings are now disproved.**",
+      "the_truth": "`0x1405CC19 mov eax,[ebp+8]` -> `0x1405CC22 mov [0x140891BC],eax` -> `0x1405CC35 mov edx,[0x140891BC]`. **0x140891BC holds GetServerAPI's first argument, and `edx` is the base every field read uses.** The host passes **ONE object**; the +0x24/+0x34/+0x40... fields are **members of the host object itself**, not a separate descriptor. So the ~101 dispatches at slot +0xCC reach the host interface the module was handed - it is not a world factory.",
+      "full_evidence": "shared-settings-registry-20261003.json -> SETTINGS_INIT_CALLER_AND_HOST_INTERFACE -> HOST_INTERFACE_GLOBALS_IDENTIFIED -> RESOLVES_0x140891BC",
+      "also_resolves_the_float_puzzle": "the file value 0x3D753D68 decodes as a float ~0.0596 and lies outside the module. It is a **dead image-time constant, always overwritten before any use** - never a pointer and never a float at runtime.",
+      "member_table_9_fields": "+0x1C->0x14088DE4, +0x24->0x14088DFC, +0x34->0x14088E10, +0x40->0x14088E0C, +0x4C->0x14088E08, +0x70->0x14088DF0, +0x74->0x14088DEC, +0x84->0x14088DF4, +0x8C->0x14088E24"
+    }
   }
 }
