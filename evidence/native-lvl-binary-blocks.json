@@ -1853,7 +1853,6 @@
       "DISTINCT_FROM": "the slot-11 chain (0x14088DF0/0x14088DEC/E08/E0C/E10) which belongs to the HOST object, not this one"
     },
     "THE_20260914_RECORD_WAS_MOSTLY_RIGHT_AND_I_WAS_WRONG": {
-      "status": "MY EXHAUSTIVE NEGATIVES WERE FALSE - the register-provenance gap repeated for the third time",
       "the_block_0x1405CC50..0x1405CC87": [
         "0x1405CC50  mov ebx, [edx + 0x8C]",
         "0x1405CC56  mov esi, [edx + 0x94]",
@@ -1870,16 +1869,16 @@
       ],
       "WHAT_I_CLAIMED_FALSE": "\"no eax/esi write from an [edx+imm] field exists in the function\" and \"adding eax/esi SUPERSEDED - see FINAL_RECONCILIATION/ALL_13_MEMBERS\". **Both are false.** The single-write scan I eventually ran for esi and eax found `mov esi, [edx+0x94]` at 0x1405CC56 and `mov eax, [edx+0x10]` at 0x1405CC7F immediately.",
       "THE_TABLE_IS_13_MEMBERS_NOT_9": "+0x04 -> 0x14088E28, +0x10 -> 0x14088E20, +0x1C -> 0x14088DE4, +0x24 -> 0x14088DFC, +0x34 -> 0x14088E10, +0x40 -> 0x14088E0C, +0x4C -> 0x14088E08, +0x70 -> 0x14088DF0, +0x74 -> 0x14088DEC, +0x84 -> 0x14088DF4, +0x8C -> 0x14088E24, +0x94 -> 0x14088E2C, +0xA4 -> 0x14088E30",
-      "SCORE_VS_THE_20260914_RECORD": "it named +0x04, +0x08, +0x1C, +0x8C, +0x94, +0xA4 - **5 of 6 are real**. Its only error is +0x08, which does not exist; +0x10 is a member it missed. **It was far closer than my 9-member table, which had missed four members.**",
+      "SCORE_VS_THE_20260914_RECORD": "it named +0x04, +0x08, +0x1C, +0x8C, +0x94, +0xA4. **Five of the six are real** (+0x04, +0x1C, +0x8C, +0x94, +0xA4); +0x10, which it missed, is also a member. +0x08 is **not read by GetServerAPI, its three handler stubs, or the tail target 0x14038CCC** - verified with a control-validated all-GPR matcher. It is NOT established that it does not exist in this subsystem: the callees 0x14007CC4 / 0x1402A2A4 / 0x14042464 / 0x1400F924 were not searched, and global-indirect forms `[global + off]` are outside a register pattern.",
       "THE_REPEATED_MISTAKE": "three times now: (1) \"E24 is not a struct member\" - it was, at +0x8C via ebx; (2) \"no second copy block\" - a mapping bug; (3) \"no esi/eax field write exists\" - both existed. **In every case I concluded from a matcher's silence instead of running the single-write scan that actually answers the question.**",
       "STANDING_RULE": "**never conclude from a matcher's silence; run the single-write scan over the whole function for the register in question.** Silence means untracked, not absent."
     },
     "FINAL_RECONCILIATION": {
-      "the_two_records_were_PARTIAL_VIEWS_OF_ONE_FUNCTION_not_rival_claims": "the 20260914 list and my table each saw part of 0x1405CC50..0x1405CC87. Merged, they give **13 members**, and **only +0x08 is genuinely absent** - the old record's single real error.",
+      "the_two_records_were_PARTIAL_VIEWS_OF_ONE_FUNCTION_not_rival_claims": "the 20260914 list and my table each saw part of 0x1405CC50..0x1405CC87. Merged, they give **13 members**.",
       "the_block_verified_end_to_end": "loads 0x1405CC50 +0x8C(ebx), 0x1405CC56 +0x94(esi), 0x1405CC5C +0xA4(edi), 0x1405CC62 +0x04(eax), 0x1405CC65 +0x1C(ecx); stores 0x1405CC68 E24, 0x1405CC6E E2C, 0x1405CC74 E30, 0x1405CC7A E28; then 0x1405CC7F +0x10(eax) -> 0x1405CC82 E20. **Nothing overwrites esi/eax/edi between load and store.**",
       "plus_the_second_block_0x1405CC88..0x1405CCCA": "+0x1C->DE4, +0x24->DFC, +0x34->E10, +0x40->E0C, +0x4C->E08, +0x70->DF0, +0x74->DEC, +0x84->DF4 (ecx/edx-sourced)",
-      "only_genuinely_absent": "**+0x08** - the old record's one error. +0x10, which it missed, is a member.",
-      "status": "CLOSED - 13 members verified; both records reconciled into one list"
+      "status": "CLOSED - 13 members verified; both records reconciled into one list",
+      "plus_0x08_within_the_searched_scope": "+0x08 is **not read by GetServerAPI, its three handler stubs, or the tail target 0x14038CCC** - verified with a control-validated all-GPR matcher. It is NOT established that it does not exist in this subsystem: the callees 0x14007CC4 / 0x1402A2A4 / 0x14042464 / 0x1400F924 were not searched, and global-indirect forms `[global + off]` are outside a register pattern."
     },
     "plus_0x08_IS_UNRESOLVED_NOT_ABSENT": "SUPERSEDED - see HANDLERS_DECODED: +0x08 is genuinely ABSENT",
     "HANDLERS_DECODED": {
