@@ -1868,7 +1868,7 @@
         "0x1405CC82  mov [0x14088E20], eax      <- +0x10 IS a member",
         "0x1405CC87  push eax"
       ],
-      "WHAT_I_CLAIMED_FALSE": "\"no eax/esi write from an [edx+imm] field exists in the function\" and \"adding eax/esi recovers nothing\". **Both are false.** The single-write scan I eventually ran for esi and eax found `mov esi, [edx+0x94]` at 0x1405CC56 and `mov eax, [edx+0x10]` at 0x1405CC7F immediately.",
+      "WHAT_I_CLAIMED_FALSE": "\"no eax/esi write from an [edx+imm] field exists in the function\" and \"adding eax/esi SUPERSEDED - see FINAL_RECONCILIATION/ALL_13_MEMBERS\". **Both are false.** The single-write scan I eventually ran for esi and eax found `mov esi, [edx+0x94]` at 0x1405CC56 and `mov eax, [edx+0x10]` at 0x1405CC7F immediately.",
       "THE_TABLE_IS_13_MEMBERS_NOT_9": "+0x04 -> 0x14088E28, +0x10 -> 0x14088E20, +0x1C -> 0x14088DE4, +0x24 -> 0x14088DFC, +0x34 -> 0x14088E10, +0x40 -> 0x14088E0C, +0x4C -> 0x14088E08, +0x70 -> 0x14088DF0, +0x74 -> 0x14088DEC, +0x84 -> 0x14088DF4, +0x8C -> 0x14088E24, +0x94 -> 0x14088E2C, +0xA4 -> 0x14088E30",
       "SCORE_VS_THE_20260914_RECORD": "it named +0x04, +0x08, +0x1C, +0x8C, +0x94, +0xA4 - **5 of 6 are real**. Its only error is +0x08, which does not exist; +0x10 is a member it missed. **It was far closer than my 9-member table, which had missed four members.**",
       "THE_REPEATED_MISTAKE": "three times now: (1) \"E24 is not a struct member\" - it was, at +0x8C via ebx; (2) \"no second copy block\" - a mapping bug; (3) \"no esi/eax field write exists\" - both existed. **In every case I concluded from a matcher's silence instead of running the single-write scan that actually answers the question.**",

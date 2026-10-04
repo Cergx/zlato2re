@@ -850,7 +850,7 @@
                 "0x14088E2C  (0x1405CC6E, esi)": "SUPERSEDED - see ALL_13_MEMBERS",
                 "0x14088E20  (0x1405CC82, eax)": "SUPERSEDED - see ALL_13_MEMBERS"
               },
-              "correction_to_the_fix": "'add ebx/esi/eax to the tracked set' was the right advice - adding ebx recovers a real member, adding esi/eax recovers nothing, so those two stay unpaired."
+              "correction_to_the_fix": "'add ebx/esi/eax to the tracked set' was the right advice - adding ebx recovers a real member, adding esi/eax SUPERSEDED - see FINAL_RECONCILIATION/ALL_13_MEMBERS, so those two stay unpaired."
             },
             "0x14088E24_IS_A_STRUCT_MEMBER": {
               "status": "PROVEN_STATIC - field +0x8C",
@@ -923,7 +923,7 @@
           "only_in_the_old_record": "+0x04, +0x08, +0x94, +0xA4",
           "only_in_the_new_table": "+0x24, +0x34, +0x40, +0x4C, +0x70, +0x74, +0x84"
         },
-        "WHY_NOT_JUST_MERGE": "The two sets are not complementary - they conflict on the same copy block. Merging would produce a 13-member table that no single decode supports, and picking either silently would leave the other file asserting the opposite. **Both readings describe the same instruction range (0x1405CBF0..0x1405CCCA), so one of them is wrong and I cannot yet say which.**",
+        "WHY_NOT_JUST_MERGE": "The two sets are not complementary - they conflict on the same copy block. Merging would produce a 13-member table that SUPERSEDED - see FINAL_RECONCILIATION/ALL_13_MEMBERS, and picking either silently would leave the other file asserting the opposite. **Both readings describe the same instruction range (0x1405CBF0..0x1405CCCA), so one of them is wrong and I cannot yet say which.**",
         "STATE_TABLE_INSTALLS_ARE_REAL_I_WAS_WRONG": {
           "status": "RETRACTED - the record is CORRECT that state +0x04/+0x08/+0x0C are installed",
           "proof_ALIGNED_DECODE": "decoding forward from the known-good boundary 0x1405CC35 gives three clean instructions at the **true** addresses:\n  0x1405CC3B  mov dword ptr [ecx + 4], 0x1405cd60\n  0x1405CC42  mov dword ptr [ecx + 8], 0x1405cb94\n  0x1405CC49  mov dword ptr [ecx + 0xc], 0x1405cbc4",
@@ -962,7 +962,7 @@
             "0x1405CC82  mov [0x14088E20], eax      <- +0x10 IS a member",
             "0x1405CC87  push eax"
           ],
-          "WHAT_I_CLAIMED_FALSE": "\"no eax/esi write from an [edx+imm] field exists in the function\" and \"adding eax/esi recovers nothing\". **Both are false.** The single-write scan I eventually ran for esi and eax found `mov esi, [edx+0x94]` at 0x1405CC56 and `mov eax, [edx+0x10]` at 0x1405CC7F immediately.",
+          "WHAT_I_CLAIMED_FALSE": "\"no eax/esi write from an [edx+imm] field exists in the function\" and \"adding eax/esi SUPERSEDED - see FINAL_RECONCILIATION/ALL_13_MEMBERS\". **Both are false.** The single-write scan I eventually ran for esi and eax found `mov esi, [edx+0x94]` at 0x1405CC56 and `mov eax, [edx+0x10]` at 0x1405CC7F immediately.",
           "THE_TABLE_IS_13_MEMBERS_NOT_9": "+0x04 -> 0x14088E28, +0x10 -> 0x14088E20, +0x1C -> 0x14088DE4, +0x24 -> 0x14088DFC, +0x34 -> 0x14088E10, +0x40 -> 0x14088E0C, +0x4C -> 0x14088E08, +0x70 -> 0x14088DF0, +0x74 -> 0x14088DEC, +0x84 -> 0x14088DF4, +0x8C -> 0x14088E24, +0x94 -> 0x14088E2C, +0xA4 -> 0x14088E30",
           "SCORE_VS_THE_20260914_RECORD": "it named +0x04, +0x08, +0x1C, +0x8C, +0x94, +0xA4 - **5 of 6 are real**. Its only error is +0x08, which does not exist; +0x10 is a member it missed. **It was far closer than my 9-member table, which had missed four members.**",
           "THE_REPEATED_MISTAKE": "three times now: (1) \"E24 is not a struct member\" - it was, at +0x8C via ebx; (2) \"no second copy block\" - a mapping bug; (3) \"no esi/eax field write exists\" - both existed. **In every case I concluded from a matcher's silence instead of running the single-write scan that actually answers the question.**",
@@ -977,7 +977,7 @@
           "plus_0x08_IS_UNRESOLVED_NOT_ABSENT": "**+0x08 is UNRESOLVED, not absent.** Only GetServerAPI's own body was searched; the three handlers 0x1405CD60 / 0x1405CB94 / 0x1405CBC4 remain unexamined.",
           "plus_0x1C_IS_SINGLE_OWNER": "Asserted from the register clobber list, not proximity: the only write to ecx between the load at 0x1405CC65 and the store at 0x1405CC88 is the load itself, so **+0x1C -> 0x14088DE4 is single-owner**."
         },
-        "SUPERSEDED_STATEMENTS_DELETED": "Earlier turns asserted \"no esi/eax write from an [edx+imm] field exists\", \"adding eax/esi recovers nothing\", \"+0x94 stays deleted\" and \"merging would produce a 13-member table that no single decode supports\". **All four are false and have been DELETED, not annotated.** The decode at 0x1405CC50..0x1405CC87 supports them end to end."
+        "SUPERSEDED_STATEMENTS_DELETED": "Earlier turns asserted \"no esi/eax write from an [edx+imm] field exists\", \"adding eax/esi recovers nothing\", \"+0x94 stays deleted\" and \"merging would produce a 13-member table that SUPERSEDED - see FINAL_RECONCILIATION/ALL_13_MEMBERS\". **All four are false and have been DELETED, not annotated.** The decode at 0x1405CC50..0x1405CC87 supports them end to end."
       }
     }
   }
