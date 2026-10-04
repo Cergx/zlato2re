@@ -1395,10 +1395,18 @@
         ],
         "STRING_TO_NUMBER__SIGNED_INT": {
           "call_chain": "the scanner calls `0x14006BE4 -> 0x1406B3E9`, which is a **3-instruction thunk** (`push dword ptr [esp+4] / call 0x1406B35E / pop ecx / ret`) forwarding its first argument to **`0x1406B35E`**, the real routine.",
-          "VERDICT": "**SIGNED INTEGER (strtol-family), hand-rolled - NOT a float conversion.** **PROVEN_STATIC** on three independent signals in `0x1406B35E`: **`cmp esi, 0x2D` / `je`** (an explicit `-` sign branch), **`cmp esi, 0x2B`** (an explicit `+` sign branch), and **`xor ebx, %ebx`** as the accumulator reset. **No FPU instruction appears.**",
+          "VERDICT": "**PROVEN_STATIC (whole function decoded through `ret`): SIGNED 32-BASE-10 INTEGER.** `0x14006BE4 -> 0x1406B3E9` is a 4-instruction trampoline (`push dword ptr [esp+4] / call 0x1406B35E / pop ecx / ret`) forwarding to **`0x1406B35E`**, the real routine - so the contract is decided there, not in the thunk. **The digit loop, `0x1406B3BF`..:** `lea eax,[ebx+ebx*4]` (=acc*5) then `lea ebx,[esi+eax*2-0x30]` (= c + acc*10 - 0x30) is exactly **`acc = acc*10 + (c - 0x30)` in 32-bit EBX**. The loop guard is a ctype lookup at `[0x1407CED4]` with **2-byte stride** testing **bit `0x4`** (digit); leaving that test exits. **Sign:** `cmp ebp,0x2d / mov eax,ebx / jne / neg eax` - negated only when the saved first char was `-`, and an earlier `cmp esi,0x2b` accepts `+`. **Return register: EAX, 32-bit.** **FPU instructions in the entire function: NONE** - this is now measured over the complete body through `ret`, not a partial prefix. **Therefore: definitely NOT a float conversion.** An implementer must read these values as signed decimal integers; both callers store them with `movl`, and a 64-bit result would have been truncated.",
           "prefix_handling": "if the locale flag `[0x1407D0E0] > 1` it calls `0x1406F200(byte, 8)`; otherwise it indexes a **2-byte-stride ctype table at `0x1407CED4`** and tests bit `0x8`, and on a set it does `inc edi` - **skipping a radix/prefix character before the digits**.",
           "ANSWERS_THE_OPEN_QUESTION": "so the `position` and `cell_` values in both block parsers are **signed 32-bit integers**, and the charset `0123456789.-` (which includes `.`) is **wider than this converter needs** - the `.` is presumably consumed by a caller or is vestigial. **Do not assume float coordinates**.",
-          "STILL_UNCHECKED": "the accumulator arithmetic later in `0x1406B35E` (overflow/base handling) and `0x1406F200`'s exact role. The signed-int verdict does not depend on them."
+          "STILL_UNCHECKED": [
+            "`0x1406F200`'s exact role and the meaning of `[0x1407D0E0]`",
+            "overflow behaviour of the 32-bit accumulator on very long digit runs"
+          ],
+          "globals_by_use": {
+            "0x1407CED4": "**a ctype classification table, 2-byte stride**, indexed by a byte value. Bit `0x4` is tested for the digit test in the accumulate loop; bit `0x8` is tested earlier and on a set causes `inc edi` - skipping a prefix character. Identified from what the code does, not by name.",
+            "0x1407D0E0": "**a mode/locale flag**, compared against 1; above 1 the code calls `0x1406F200(byte, 8)` instead of the table path. Role beyond that is unchecked - **do not assume it is `_base` or a ctype pointer.**"
+          },
+          "charset_note": "the charset `0123456789.-` includes `.`, but **this converter never consumes `.`** - it accumulates decimal digits only. The `.` is therefore consumed by some other consumer or is vestigial. Recorded as an observation, not a conclusion."
         }
       }
     }
