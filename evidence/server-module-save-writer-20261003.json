@@ -1411,6 +1411,32 @@
             "DEFAULT_IS_0_NOT_7": "**an unrecognised direction string returns 0, NOT 7.** The final candidate does `0x1401FCB2 test eax,eax / 0x1401FCB4 jne 0x1401FCEE`; on MISMATCH that branch **is taken** and lands on `0x1401FCEE`, whose body is `33 c0 5e 5f c3` = **`xor eax,eax / pop esi / pop edi / ret` - a terminal epilogue returning 0**, not a \"next test\" entry point. `0x1401FCEE` is reached by exactly two branches: UP's `je 0x1401FB50` and this mismatch `jne 0x1401FCB4`. **So unmatched input ALIASES UP (id 0), not UP_RIGHT (id 7).** An implementer must special-case `UP_RIGHT` as 7 and let everything else fall to 0."
           },
           "BRANCH_STATUS_CLOSED": "**The parser slice is complete and closed.** Every remaining item is now resolved: both grammars, the lexical contract, signed int32 values, the 8-name direction table, and both `}` sites. The ONE residual is the block SHAPE (records per block), which is explicitly labelled INFERRED in the module docstring because no `cell_groups`/`points_entrance` sample exists in the 3,927-file corpus to decide it."
+        },
+        "NEXT_SLICE_TARGET": {
+          "target": "**the person/attributes block handler at `0x1401DAD4..0x1401DD7B`** - chosen because it is the highest-volume grammar that actually appears in the extracted corpus.",
+          "why_this_one": "**782 of 3,927 extracted files contain it** (vs **ZERO** for `cell_groups`/`points_entrance`). It gives real differential fixtures for free, and reuses the Lexer / expect / read_number / block scaffolding already implemented and tested, so the second grammar costs far less than the first. The two blocks just closed were the worst possible choice by that measure - chosen for static readability, not for available data.",
+          "corpus_tags_seen": [
+            "magic (879)",
+            "res_name (782)",
+            "radius_see (782)",
+            "radius_hear (782)",
+            "level (782)",
+            "strength (782)",
+            "constitution (782)",
+            "dexterity (782)",
+            "perception (782)",
+            "intelligence (782)",
+            "wisdom (782)",
+            "luck (782)",
+            "reputation (782)",
+            "experience_value (782)",
+            "reputation_delta (782)",
+            "weapon (782, nested)",
+            "skills (782, nested)"
+          ],
+          "xref_evidence": "**each tag literal has exactly ONE xref**, all inside one contiguous ~0x2A0-byte region, so they belong to a single handler: `strength:` `0x1408EA38` -> `0x1401DAD4`; `constitution:` `0x1408EA44` -> `0x1401DAED`; `weapon:` `0x1408EAE0` -> `0x1401DC10`; `skills:` `0x1408EB00` -> `0x1401DD7B`. **Searched with a positive control** (the already-proven `cell_` literal, 1 hit) after a first single-prefix scan wrongly returned zero - the broken-matcher trap again.",
+          "expected_shape": "an attribute block: `res_name`, `radius_see`, `radius_hear`, `level`, then a run of numeric attributes (`strength`..`reputation_delta`), then nested `weapon:` and `skills:` blocks. The attributes are very likely the same **signed base-10 int32** path already proven at `0x1406BF4` -> `0x140069D4`, which would make this grammar nearly free to implement.",
+          "NOT_YET_DONE": "the field order, the exact target offsets, and whether `weapon`/`skills` recurse into the same handler are all undecoded. **No claim about this grammar is made yet.**"
         }
       },
       "VALUE_READER_AND_CHARSET": {
