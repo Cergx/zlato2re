@@ -1269,6 +1269,52 @@
           "why_the_narrow_pattern_missed_them": "I searched for `$0x1408ff` (the region I had already mapped) rather than any operand in the data ranges. `position`/`direction`/`{` live at `0x1408EBE4` / `0x1408EC00` / `0x1408E284` - **a different data region entirely.**",
           "numeric_charset_scoped": "`0x140790D0` (`0123456789.-`) is **not referenced by either handler**. That is all this proves: **it is not consumed by these two handlers.** Its global consumer remains **UNKNOWN**; do NOT globalise this into \"unused\" or \"dead\" - a whole-image consumer search has not been done.",
           "STILL_NEEDED": "each keyword's conversion helper, field order, required/optional/repeated status, target offsets and behaviour on unknown keywords. The literal inventory is now complete; the field semantics are not."
+        },
+        "RECORD_GRAMMAR_FULL": {
+          "status": "PROVEN_STATIC - cell_groups: fully decoded and implementable; points_entrance: decoded to an early exit",
+          "cell_groups_0x14031844__GRAMMAR": {
+            "control": "outer loop at `0x14031975` -> `0x1403185C`, condition `movl 0x118(%ebx),%eax / testl / je`, i.e. **repeat while the parser EOF flag `[parser+0x118]` is 0**. Terminates on `}` (block end) or EOF.",
+            "steps": [
+              "tokenise via `0x1400664C`",
+              "if token[0] == 0x7D `}` -> end of block, jump to loop tail (`0x14031990`)",
+              "if token != `name:` -> **SKIP this record**, jump to loop tail (`0x14031975`) - so an unknown keyword is **silently ignored, not an error**",
+              "parse value as a **quoted string** (`pushl $0x22` = `\"`) via `0x14006830`",
+              "copy the name: `pushl 0x1cdc(%eax)` (current length), `leal 0x1a74(%eax)` (name buffer), `calll 0x14005E78` -> **appends to the name buffer at `[obj+0x1A74]`, length `[obj+0x1CDC]`**",
+              "expect literal `{` via `0x14006778`",
+              "expect keyword `position` via `0x14006778`",
+              "read a **value pair** into `+0x108(%esp)`/`+0x10C(%esp)` via `0x14006BF4` -> `%edi`, `%ebp`",
+              "expect keyword `direction` via `0x14006778`",
+              "parse value as a quoted string (`$0x22`) via `0x14006830`",
+              "**resolve the direction string to an id** via `0x1401FB1C` -> `%esi`",
+              "expect literal `}` via `0x14006778`"
+            ],
+            "RECORD_APPEND": {
+              "capacity": "`cmpl 0x1ce0(%edx),%eax / jge` -> **if count >= capacity the record is DROPPED silently** (no error, no append). `[obj+0x1CE0]` is the capacity, `[obj+0x1CDC]` the count.",
+              "index_math": "`movl %eax,%eax; add; add; leal (%eax,%eax),%ecx; addl %eax,%ecx` = **`ecx = index * 12`**",
+              "LAYOUT": "**12 bytes per cell**: `+0x00` = position.x (`%edi`), `+0x04` = position.y (`%ebp`), `+0x08` = direction id (`%esi`)",
+              "field_order": "name -> position(x,y) -> direction; **strictly order-dependent**, enforced by `expect` helpers rather than by a dispatch table",
+              "repeated": "**yes** - the outer loop builds an array of these"
+            },
+            "loop_tail": "`0x14031975`: re-check `[parser+0x118]`, loop or `addl $0x110,%esp` + pops + `retl $0x4` at `0x1403198D`"
+          },
+          "points_entrance_0x140319A0__GRAMMAR": {
+            "structure": "same loop shape: tokenise, `}` at `0x7D` ends the block (`je 0x14031A89`), inlined strcmp on `name:` (`0x140319F8`), **mismatch -> skip** (`jne 0x14031A78`), then quoted-string parse (`$0x22`, `0x14006830`) and expect `{` (`0x14006778`).",
+            "KEY_DIFFERENCE": "it then **allocates a child object**: `xorl %eax,%eax; push %eax; push %eax; pushl $0x1; pushl $0x198; calll 0x140057CC` -> `0x140057CC(0x198, 1, 0, 0)`, i.e. **408 bytes, count 1**. A NULL result **bails out** (`je 0x14031B5A`). This is a single object, NOT a packed array like `cell_groups:`.",
+            "FUNCTION_BOUND_CORRECTION": "**the `retl $0x4` at `0x14031A9F` is an EARLY-EXIT path, not the function end.** The main path does `jmp 0x14031AA2` at `0x14031A76`, which is **past** that ret. So my earlier \"78 instructions\" bound was an artifact of stopping at the first `ret`. The true extent is **at least `0x14031AA2`**, and `0x14031B5A` is a further error target. **This is the same first-ret trap as the 8-byte `}` strcmp.**",
+            "spin_loop": "`movl $0x32,%eax; addl $-0x1,%eax; jne` at `0x14031A6C` = a **50-iteration loop**; purpose not yet identified (candidate: clearing/initialising the new object)."
+          },
+          "INFERENCE_WITHDRAWN": "I previously wrote that `points_entrance:` has a **heavier 296-byte frame**, implying a **richer record**. That inference is **withdrawn**: a bigger frame and an SEH prologue do **not** imply more fields. Its record is *structurally different* (a single allocated child object vs a 12-byte packed array), not demonstrably richer.",
+          "numeric_charset_rescoped": "`0x140790D0` (`0123456789.-`) is **not referenced in either handler body**. That remains the whole of the result. **It is NOT proven unused**: `position` is parsed by `0x14006BF4`, which returns two integers and is the obvious candidate for a numeric charset - **that callee has not been checked**, so the charset question is OPEN, not closed.",
+          "HELPERS_catalogue": {
+            "0x1400664C": "tokeniser (already decoded) - returns the next token",
+            "0x14006778": "**expect literal** - consume a specific token, fail the block if absent (used for `{`, `}`, `position`, `direction`)",
+            "0x14006830": "**parse value with delimiter** - `pushl $0x22` = read a value delimited by `\"`",
+            "0x14005E78": "**append string** - copies into `[obj+0x1A74]`, length at `[obj+0x1CDC]`",
+            "0x14006BF4": "**read a value pair** -> two 32-bit ints (position x,y)",
+            "0x1401FB1C": "**resolve string to id** (direction string -> enum)",
+            "0x140057CC": "**allocate child object** `0x140057CC(size, count, 0, 0)`"
+          },
+          "IMPLEMENTABLE": "**`cell_groups:` is now sufficient to implement without the disassembly.** `points_entrance:` is sufficient up to its allocation step; the rest needs the main path past `0x14031AA2`."
         }
       }
     }
