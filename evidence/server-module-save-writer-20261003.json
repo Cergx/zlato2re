@@ -1396,7 +1396,28 @@
           "unknown_left_standing": "`0x1401FB1C` (direction string -> id) is still UNDECODED, so the implementation returns an `UnresolvedDirection` that preserves the raw token and **raises on `int()`** rather than substituting a guessed id. **A compass mapping was written first and removed** - inventing it is exactly what the charter forbids.",
           "prefix_semantics": "`match_cell` implements a **bounded, case-insensitive PREFIX** test on the first 5 bytes: `cell_`, `CELL_`, `Cell_12` and `cell_xyz` all match; `celX_` does not. **It is not equality** and must not be implemented as `token == \"cell_\"`. The asymmetry with `name:` (exact, case-SENSITIVE) is deliberate and tested.",
           "corpus_search": "**`cell_groups` / `points_entrance` are ABSENT from the extracted 3,927-file plaintext corpus** at `runtime/disposable/pak/extracted/`. So the \"real-sample differential\" requirement is **vacuous for these two blocks** - a recorded fact, not an untried suggestion. Consequently the `}`-per-block vs `}`-per-record shape is **not settled by data** and must not be asserted as proven.",
-          "fidelity_gap_open_item": "**`0x1401FB1C` (direction string -> id) remains UNDECODED** - the one fidelity gap left in the delivered parser. It is runtime-free and now isolated behind `UnresolvedDirection`, so `cell_groups:` records cannot be fully populated until it is decoded. Carried as an explicit open item, not as a silent default."
+          "fidelity_gap_open_item": "**`0x1401FB1C` (direction string -> id) remains UNDECODED** - the one fidelity gap left in the delivered parser. It is runtime-free and now isolated behind `UnresolvedDirection`, so `cell_groups:` records cannot be fully populated until it is decoded. Carried as an explicit open item, not as a silent default.",
+          "DIRECTION_RESOLVER_0x1401FB1C": {
+            "status": "PARTIALLY DECODED - the direction vocabulary is PROVEN; the per-name ids are still OPEN",
+            "shape": "`0x1401FB1C` is a **linear ladder of inlined exact `strcmp`s**, each against a string literal loaded into `esi`, with `jne` falling through to the next candidate and the equal case jumping to an id block. Function `ret` at `0x1401FCBD`.",
+            "PROVEN_direction_vocabulary": {
+              "0x1408EF18": "UP",
+              "0x1408EF10": "UP_LEFT",
+              "0x1408EF08": "LEFT",
+              "0x1408EED4": "UP_RIGHT",
+              "0x1408EEE0": "RIGHT",
+              "0x1408EEE8": "DOWN_RIGHT",
+              "0x1408EEF4": "DOWN",
+              "0x1408EEFC": "DOWN_LEFT"
+            },
+            "PROVEN_properties": [
+              "**EXACT, CASE-SENSITIVE comparison** - the same inlined byte-by-byte `strcmp` used for `name:`, **not** the case-folding `0x14074330` used for `cell_`. So the grammar has two comparison styles.",
+              "**8 compass directions**, 45-degree increments.",
+              "**default = 7** (`mov eax, 7` at `0x1401FCB6`) when nothing matches - an unknown direction string is NOT an error, it maps to 7."
+            ],
+            "STILL_OPEN": "**the per-name id mapping.** The equal-branch targets (e.g. `0x1401FCEE`, `0x1401FCE6`) land in an id-assignment region past the `ret`; scanning `0x1401FCE0` returned **padding bytes decoded as instructions** (`00 00`, `00 5e 5f`), so the real block start was not located. **The id for each of the 8 names is therefore UNKNOWN and is NOT guessed here** - a fabricated table is exactly the error that was already written once and removed.",
+            "consequence_for_the_port": "`replay/script_parser.py` must keep `UnresolvedDirection`. It can now narrow the gap: the input is one of 8 known names (case-sensitive) or an unknown string that yields 7. **Only the 8 name->id pairs remain** before the port can be completed."
+          }
         }
       },
       "VALUE_READER_AND_CHARSET": {
