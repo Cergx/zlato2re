@@ -346,11 +346,18 @@
       "CORRECT_CONFORMANCE": "**the correct figure is 549/549 dialogue files conformant** - NOT \"551/554\" and NOT \"554/554\". **\"551/554\" was unearned arithmetic**: it counted 2 of the 5 Tier-B files as conformant, which they are not. **The honest statement: every file of the common dialogue format parses exactly (549/549), and 5 files belong to a distinct Tier B format whose contract is UNDECODED.**",
       "TIER_B_STILL_OPEN": "Tier B now has: a shared 24-byte ASCII header, a varying byte at offset 28, and a known distinguishing first tag. **UNKNOWN: whether offset 28 is a key/length, what record stream follows the header, and whether the header is a cipher alphabet.** This is the last structural gap in the `.cs` slice.",
       "READER_GATE__TIER_B_NEVER_WALKED": "**the reader now CLASSIFIES Tier B instead of walking it.** `classify()` returns `B` on `first_tag == 0x5C5B5A68` and `read_cs()` returns a `tier: B` marker with an EMPTY node list. **Measured: TierA=549, TierB=5.**\n**This is the root cause of the whole wobble** - the reader previously walked those 5 as `skip` records and reported plausible-looking node counts (1376 / 2325 / 3290), which is exactly why they sat inside \"554/554\" for hours. **The 549 figure is now STRUCTURALLY ENFORCED by code, not a convention anyone has to remember.**",
-      "TIER_B__TEMPLATE_24_BYTES__SETTLED_BY_LCP": {
-        "MEASUREMENT": "longest common prefix across all 5 Tier B files, comparing from offset 4 (the size dword at0..3 differs by construction):\n- **TEMPLATE = bytes 4..27, 24 bytes, IDENTICAL in all 5**\n- **first per-file byte = offset 28**\nHeader dwords at 0..3 are valid in all 5 (`header_word_0 == len` for every Tier B file).",
-        "SUPERSEDES": "**this supersedes BOTH prior claims and ends the churn:** `0349431` (\"table length varies 24 or37\") and `d9a0de7` (\"per-file printable alphabet of unmeasured length\") were both artefacts of reading a printable run instead of measuring the LCP. **The template is 24 bytes; the earlier \"37-byte header\" was also wrong.** Bytes 30..40 being identical in all 5 is a SECOND coincidence, not an extension of the common prefix - the LCP stops at 28 because 28 differs.",
-        "LAYOUT_AS_MEASURED": "`[u32 size][24-byte fixed template 4..27][byte 28 VARIES][byte 29 VARIES p/q/s]` then `30..40` happens to match across these 5, and **byte 41 onward is common to all 5 starting `1f 0c f4 d1`**.\n**What bytes 28 and 29 encode, and what the `1f 0c f4 d1` prefix starts, remains UNKNOWN.**\n**But the entry offset is now pinned: per-file content begins at offset 28.**",
-        "note": "**Tier B files DO satisfy `header_word_0 == len`** - so `FUN_14038958`'s size check passes for them and they reach the parser. **The Tier B format is therefore a variant the parser must dispatch on, not a malformed case the size check rejects.**"
+      "TIER_B__RAW_OFFSET_MAP__NO_PROSE": {
+        "NOTE": "**Raw observation only. Any statement about what these regions MEAN is UNKNOWN and deliberately not made here.** Four prose characterisations were committed and three were wrong; this is the measurement.",
+        "offsets": {
+          "0..3": "size dword - VARIES per file. header_word_0 == len holds in all 5.",
+          "4..27": "FIXED - identical in all 5. hex: 68 5a 5b 5c 5c 5e 5f 60 60 62 63 64 62 66 67 68 6b 6a 6b 6c 6e 6e 6f 70",
+          "28": "VARIES: 0x17 / 0x5E / 0xF4 / 0x9A / 0x3E",
+          "29": "VARIES: q / s / p / s / p",
+          "30..40": "FIXED - identical in all 5. ascii: stqvwxnz{|1",
+          "41+": "FIXED at least through the first 4 bytes: 1f 0c f4 d1 (verified only to that depth)"
+        },
+        "lcp_caveat": "**LCP measured from offset 4 returns 28. That is the FIRST VARYING OFFSET, not a template length.** It cannot be read as one: bytes 30..40 are fixed again after the two variable bytes, and 41+ is fixed again after that. **Any single \"template length\" figure for Tier B is wrong.**",
+        "status": "**two variable bytes (28, 29) inside an otherwise fixed prefix. What they encode, and what the `1f 0c f4 d1` region at 41 contains, are UNKNOWN.** Tier B files pass `header_word_0 == len`, so they reach the parser and are a variant the parser must dispatch on, not a malformed case."
       }
     }
   }
