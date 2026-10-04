@@ -755,7 +755,33 @@
           "how it is populated",
           "whether it is in the same family as the other five"
         ],
-        "action": "take its dispatch offsets the same way as the others (from `call [edx+imm]`, never from loads) and add it to the host boundary inventory"
+        "action": "take its dispatch offsets the same way as the others (from `call [edx+imm]`, never from loads) and add it to the host boundary inventory",
+        "CORRECTION_it_IS_from_the_struct": {
+          "status": "WITHDRAWN - 0x14088DFC is NOT populated by an unknown route; it IS a struct copy",
+          "what_i_claimed": "that 0x14088DFC arrived \"by another route entirely\" and therefore proved the struct-copy inventory incomplete",
+          "truth": "**0x1405CC91 `mov dword ptr [0x14088DFC], ecx`** with the source `mov ecx, dword ptr [edx + 0x24]` immediately before - it is copied from host struct field **+0x24**, inside GetServerAPI, exactly like the others. Measured: **1 store, 24 loads**.",
+          "the_actual_error": "I decoded the copy starting at **0x1405CCA0**, which is MID-COPY. The copy actually starts before 0x1405CC80. So my \"five globals\" was a **truncated window**, not a complete inventory - and the truncation made me think an object existed outside the mechanism.",
+          "lesson": "**a partial decode of a copy loop produces a phantom exception.** Reading from the wrong start point made a normal struct member look like an outsider. Same family as decoding a function from the wrong byte boundary."
+        }
+      },
+      "FULL_HOST_STRUCT_COPY": {
+        "status": "PROVEN_STATIC - the complete GetServerAPI struct copy, decoded from the true start of the block",
+        "range": "approximately 0x1405CC80 - 0x1405CCCF, immediately before `call 0x14003884` (the settings init)",
+        "complete_map": {
+          "[edx + 0x24] -> 0x14088DFC": "the name formatter (slot 10) found this iteration",
+          "[edx + 0x34] -> 0x14088E10": "not yet characterised",
+          "[edx + 0x40] -> 0x14088E0C": "slot 11 query, 7 sites - (key, &index) -> status",
+          "[edx + 0x4C] -> 0x14088E08": "slot 11, 1 site, 2 args",
+          "[edx + 0x70] -> 0x14088DF0": "slot 11, primary lookup provider (falls back to 0x14088DEC)",
+          "[edx + 0x74] -> 0x14088DEC": "slot 11, fallback provider",
+          "[edx + 0x84] -> 0x14088DF4": "the outlier - slots 1, 2, 5, 7",
+          "also seen above 0x1405CC80": "0x14088DE4 and 0x14088E20 (targets partly outside this window)"
+        },
+        "consequence": "the host hands over **at least 7 interface pointers**, not 5. Four of them are consumed through **slot 11 alone**, one formats names (slot 10), and one - 0x14088DF4 - uses four different slots and is the structural outlier.",
+        "not_proven": [
+          "the two partially-seen targets",
+          "what the host struct looks like beyond these fields"
+        ]
       }
     }
   }
