@@ -1095,7 +1095,6 @@
     "CORRECTS_my_previous_note": "I recorded \"only 5 of the 10 known tags exist as NUL-terminated literals\" and that BT_VARS, BT_INFO, BT_HERO, BT_SCRN, BT_ENTS were absent. **That was wrong.** They all exist; three of them end in a **space rather than NUL**, so a NUL-terminated search missed them.",
     "the_table": {
       "0x1408FF64": "BT_SCRN  (8 bytes, space-padded)",
-      "0x1408FF6C": "CRN    ",
       "0x1408FF70": "BT_INFO ",
       "0x1408FF7C": "BT_VARS ",
       "0x1408FF88": "BT_TRIBE",
@@ -1115,17 +1114,7 @@
     "CONTIGUOUS_REGION_VERIFIED": {
       "status": "PROVEN_STATIC - one contiguous 8-byte-stride tag region, verified by full slot dump",
       "METHOD": "dumped 0x1408FF60..0x14090018 as fixed 8-byte slots; CONTROL: the slot at 0x1408FF88 must read BT_TRIBE.",
-      "ONE_CONTIGUOUS_REGION": {
-        "0x1408FF70": "BT_INFO ",
-        "0x1408FF7C": "BT_VARS ",
-        "0x1408FF88": "BT_TRIBE",
-        "0x1408FF94": "BT_DIARY",
-        "0x1408FFA0": "BT_HSTRY",
-        "0x1408FFAC": "BT_HERO ",
-        "0x1408FFEC": "BT_RGINF",
-        "0x1408FFF8": "BT_ENTS ",
-        "0x14090004": "BT_PNAME"
-      },
+      "ONE_CONTIGUOUS_REGION": "SUPERSEDED - see TWO_RUNS_NOT_ONE_ARRAY; there is a 52-byte gap of unrelated strings between the runs",
       "CORRECTION_not_outside_the_block": "an earlier note said BT_ENTS at `0x1408FFF8` was **outside the block**. **Wrong** - BT_RGINF (`0x1408FFEC`), BT_ENTS (`0x1408FFF8`) and BT_PNAME (`0x14090004`) are all in the **same contiguous region**. There is one array, not a block plus outliers.",
       "PADDING_RULE_now_exact": "**fixed 8-byte stride**: a 7-character tag is followed by one NUL byte; a 6-character tag is followed by one space (so `BT_INFO` occupies 8 bytes with a trailing space). Both pad to 8. **A reader must memcmp 8 bytes.**",
       "SAVE_PATH_verbatim": "`Saves\\slot%d.sav` at **`0x1408FFB8`** and `Game was saved to file: \"%s\"` at **`0x1408FFCC`** - both verified by byte search, not inferred. An earlier note gave `0x1408FFB4`, which was wrong by 4.",
@@ -1139,7 +1128,39 @@
         "tag_padding_still_holds": "within its 8-byte field a tag is space- or NUL-padded to 8 (`BT_INFO `, `BT_VARS `, `BT_HERO `, `BT_ENTS ` end in a space; `BT_TRIBE`, `BT_DIARY`, `BT_HSTRY`, `BT_RGINF`, `BT_PNAME` end in NUL). **The tag field is 8 bytes; the RECORD is 12.**",
         "SUPERSEDES": "my \"fixed 8-byte stride\" note. A reader stepping 8 bytes per tag will desync at the first entry.",
         "still_open": "the u32 at +8 for each record - whether it is the same payload-length field as in the save files. The literal here has no payloads, so the value is unverified. Read one at 0x1408FF78 and compare."
-      }
+      },
+      "TWO_RUNS_NOT_ONE_ARRAY": {
+        "status": "PROVEN_STATIC - TWO runs of 12-byte tag records, not one contiguous array",
+        "RECORD": "**`[8-byte tag, space/NUL padded to 8][u32 length]` = 12 bytes.**",
+        "RUN_1": {
+          "range": "0x1408FF64 .. 0x1408FFB7",
+          "entries": [
+            "BT_SCRN ",
+            "BT_INFO ",
+            "BT_VARS ",
+            "BT_TRIBE",
+            "BT_DIARY",
+            "BT_HSTRY",
+            "BT_HERO "
+          ],
+          "count": 7
+        },
+        "THE_GAP": "0x1408FFB8..0x1408FFEB = exactly 52 bytes = `Saves\\slot%d.sav` + 4 NULs + `Game was saved to file: \"%s\"` + 4 NULs. Verified verbatim by byte read.",
+        "RUN_2": {
+          "range": "0x1408FFEC .. 0x1409000F",
+          "entries": [
+            "BT_RGINF",
+            "BT_ENTS ",
+            "BT_PNAME"
+          ],
+          "count": 3
+        },
+        "IMMEDIATELY_AFTER": "`scripts\\dialogs_...` at 0x14090010",
+        "ALL_LENGTHS_ARE_ZERO_IN_THE_IMAGE": "**every record's u32 at +8 reads 0** (all ten checked). These are **runtime-populated length fields**, so the region is a template table, not a serialised blob. Do not read the zeros as \"empty chunks\".",
+        "CORRECTION_CRN_is_not_a_tag": "`\"CRN \"` at `0x1408FF68` is **not a tag** - it is the tail of `BT_SCRN` at `0x1408FF64` (verified: bytes 0x64..0x6B = `BT_SCRN `). It is dropped from the tag list. My earlier listing included it as an entry.",
+        "REIMPLEMENTATION_WARNING": "**a reader walking one contiguous 12-stride array from `0x1408FF64` runs straight into `Saves\\slot%d.sav` at `0x1408FFB8`.** The two runs must be handled separately, or the gap identified by the string."
+      },
+      "ONE_CONTIGUOUS_REGION_SUPERSEDED": true
     },
     "STATUS_CORRECTION": "**This is a 12-byte-stride table of `[8-byte tag][u32 length]` records, not an 8-byte-stride tag array.** The TAG FIELD is 8 bytes; the RECORD is 12. Anything that steps 8 bytes per tag will desync."
   }
