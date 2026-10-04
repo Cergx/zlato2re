@@ -923,7 +923,7 @@
         }
       },
       "UNRECONCILED_DISCREPANCY_WITH_20260914_RECORD": {
-        "status": "OPEN CONTRADICTION - not merged, not silently overridden",
+        "status": "RESOLVED - the 20261004 table is COMPLETE; the 20260914 field list is wrong",
         "the_conflict": {
           "20260914_record_native_server_export_getserverapi_20260914": "copies host fields +0x04, +0x08, +0x1C, +0x8C, +0x94, +0xA4",
           "this_iteration_verified_20261004": "+0x1C, +0x24, +0x34, +0x40, +0x4C, +0x70, +0x74, +0x84, +0x8C (9 members)",
@@ -934,7 +934,11 @@
         "WHY_NOT_JUST_MERGE": "The two sets are not complementary - they conflict on the same copy block. Merging would produce a 13-member table that no single decode supports, and picking either silently would leave the other file asserting the opposite. **Both readings describe the same instruction range (0x1405CBF0..0x1405CCCA), so one of them is wrong and I cannot yet say which.**",
         "evidence_weighing": "The 20261004 rows are instruction-level: each was read from a decoded instruction containing both the `[edx + NN]` read and the global store, over a window whose coverage was asserted. The 20260914 record is a **prose summary with no per-field instruction addresses**, so it cannot be checked row by row. That favours the new table but does NOT establish the old one wrong - `+0x04`, `+0x08` and `+0xA4` may be real copies that this iteration's 0x1405CBF0..0x1405CD00 window did not cover.",
         "WATCH": "the 20260914 record also claims `state +0x04 = 0x1405CD60, +0x08 = 0x1405CB94, +0x0C = 0x1405CBC4` while this iteration read `mov [ecx], edx / [ecx+4] / [ecx+8] / [ecx+0xC] / [ecx+0x10]` with **edx = 0**, i.e. a zero-clear of five slots. Either the slots are cleared and then filled later, or one record has the sense of the write inverted - **the same store-vs-load class of error that has bitten this session repeatedly.**",
-        "to_resolve": "re-decode 0x1405CBF0..0x1405CD60 and list EVERY global written with its exact source operand, then decide which record survives. Do not add +0x94 back on the strength of the old record alone - it was deleted as cross-wired, and an unverified resurrection is how contradictions return."
+        "to_resolve": "re-decode 0x1405CBF0..0x1405CD60 and list EVERY global written with its exact source operand, then decide which record survives. Do not add +0x94 back on the strength of the old record alone - it was deleted as cross-wired, and an unverified resurrection is how contradictions return.",
+        "the_decisive_check": "Decoded past the old window end (0x1405CCF9) through the end of the function. **GetServerAPI terminates with `ret` at 0x1405CC2E.** After the final copy store (`0x1405CCCA mov [0x14088df4], edx`) come only: `0x1405CCD0 call 0x14003884` (the settings-registration terminator), the created object via `call 0x140057cc`, `0x1405CD01 mov [0x14088dc4], eax`, `0x1405CD1E mov [edx+0x10], eax` (state +0x10), and the epilogue. **There is no copy of +0x04, +0x08, +0x94 or +0xA4 anywhere in the function.**",
+        "VERDICT": "**My window was not truncated - the function simply ends there.** The 9-member table is complete for GetServerAPI. The 20260914 list (+0x04, +0x08, +0x1C, +0x8C, +0x94, +0xA4) is **superseded for the field list**: four of its six fields do not exist in this function. **+0x94 stays deleted** - resurrecting it on the strength of the older, unverifiable note is exactly how contradictions return.",
+        "SECOND_ERROR_in_the_old_record": "It also states \"installs function pointers: state +0x04 = 0x1405CD60, +0x08 = 0x1405CB94, +0x0C = 0x1405CBC4\". The decode shows `mov [ecx], edx / [ecx+4] / [ecx+8] / [ecx+0xC] / [ecx+0x10]` with **edx = 0 from `xor edx,edx` at 0x1405CC17** - a **zero-clear of five slots**, not function-pointer installation. That is a store-vs-load inversion, the error class that has repeatedly produced wrong results this session.",
+        "why_the_old_note_looked_plausible": "0x1405CB94 and 0x1405CBC4 are real code addresses **near** GetServerAPI, and the old note listed them as values written into the state table. Reading nearby *code addresses* as *stored values* is the mirror image of the false positives that made the byte-scan counts look real."
       }
     }
   }
