@@ -732,16 +732,30 @@
               "0x14057E50 `test eax,eax / je 0x14057F17`        ; on failure, slot 11 is NEVER reached"
             ],
             "correction": "an intermediate reading said \"nothing in this function writes a key\" - **wrong**: the fill is a CALL, not a store, so a scan for writes to `[ebp-0x130]` alone would miss it. That is the same \"check the wrong operation\" class as the store-vs-load error.",
-            "actual_flow": "**0x14088DFC slot 10 formats/copies a name into the 260-byte buffer -> if that FAILS the whole slot-11 path is skipped -> otherwise 0x14088DF0 slot 11 resolves that name to a flag index -> the caller sets/tests the bit.** So slot 11 is not given a name that already exists; it is given one a previous host call produced.",
+            "actual_flow": "**[esi+0xA8] (an input pointer) is passed to 0x14088DFC slot 10 (+0x28), which derives/formats a name into the 260-byte buffer; if that call fails the slot-11 lookup is skipped; otherwise 0x14088DF0 slot 11 resolves that name to a flag index.** The key is produced entirely inside the host boundary - Server.dll supplies only an input pointer and an empty buffer.",
             "sixth_global": "**0x14088DFC** is a sixth host-supplied object, separate from the five already mapped, and it has a slot-10 method that produces strings. It should join the host boundary inventory.",
             "the_name_reading_holds_but_for_the_wrong_reason": "the key IS a name string in a 260-byte buffer, but it is produced by **0x14088DFC**, not by the caller directly - so \"the caller formats a name\" is imprecise. The buffer is seeded empty and filled through a host call whose failure short-circuits the lookup.",
             "still_unknown": [
               "what 0x14088DFC slot 10 does exactly (format vs copy vs path-build)",
               "whether [esi+0xA8] is a name, a path, or a key",
               "whether the bit is then set or tested"
-            ]
+            ],
+            "DIRECTION_fixed": "**`[esi + 0xA8]` is an INPUT, not a source string that becomes the key.** The sequence pushes `&buf` then `[esi+0xA8]` and calls through `[eax+0x28]`, so the **host method WRITES the buffer** - the caller empties it, hands over a pointer, and the host fills it. My wording \"the source string field\" implied data flowed the other way; corrected here."
           }
         }
+      },
+      "SIXTH_HOST_GLOBAL_0x14088DFC": {
+        "status": "PROVEN_STATIC - a sixth host object, NOT among the five the GetServerAPI struct copy revealed",
+        "loaded_at": "0x14057E2B `mov ecx, dword ptr [0x14088DFC]`",
+        "known_method": "slot 10 (**offset +0x28**) - takes (out_buffer_ptr, in_ptr) and WRITES a ~260-byte name string into the caller-supplied buffer; returns a status that gates the subsequent lookup",
+        "why_it_matters": "**the host contract has more members than the struct copy showed.** The five globals at 0x14088DF0/DF4/DEC/E08/E0C are copied from host struct fields by GetServerAPI; 0x14088DFC is populated by some other route, and was found only by tracing an argument backwards. An inventory built from the struct copy alone is therefore INCOMPLETE.",
+        "method_note": "found by walking an argument backwards from a buffer, not by scanning the globals - so it is a reminder that \"which globals exist\" cannot be answered by the writer alone; readers must be checked too.",
+        "not_proven": [
+          "its other slots",
+          "how it is populated",
+          "whether it is in the same family as the other five"
+        ],
+        "action": "take its dispatch offsets the same way as the others (from `call [edx+imm]`, never from loads) and add it to the host boundary inventory"
       }
     }
   }
