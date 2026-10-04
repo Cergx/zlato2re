@@ -890,13 +890,28 @@
           "whether [ebp+0xc] (arg 2) is a second host object"
         ]
       },
-      "BYTESCAN_REFERENCE_COUNTS_WITHDRAWN": {
-        "status": "WITHDRAWN - every per-global reference count from the byte-scan is unreliable and is REMOVED",
-        "reason_1_False_positives": "a byte scan for the 4-byte little-endian address matches **any** occurrence, including operands that merely coincide with the address bytes. Disassembling the alleged \"second copy block\" at 0x1405BC8A..0x1405BCCC shows `push edi / push esi / push ebp / sub esp,0x5c / mov esi,ecx ... pop ebp` - **there is no copy block there**. The 8-byte-apart clustering across DE4/E10/E0C/E08/DF0/DEC/DF4 was **byte coincidence, not a second host entry point**. The \"diff the two copy tables\" plan is withdrawn.",
-        "reason_2_Truncation": "0x14088E24 never appeared in the scan although its store at 0x1405CC68 is verified, so the scan range did not even cover the copy block it was meant to measure. Counts were a truncated lower bound AND contaminated by false positives - neither useful.",
-        "so": "**there is currently NO reliable per-global reference count for any host object.** The only solid statement is qualitative: 0x14088DFC has many textual references, 0x14088E10 has few. Do not quote numbers.",
-        "what_remains_sound": "the 9-member field table - each row was verified by decoding an instruction that literally contains both the `[edx + NN]` read and the global store. That is instruction-level evidence, not byte-scan evidence, so it is unaffected.",
-        "LESSON": "**A byte scan answers \"does this 4-byte sequence occur\", not \"is this address referenced\".** Every conclusion drawn from it must be re-derived by decoding an instruction that actually contains the operand. This is the third tool this session that returned a confident, plausible, wrong number."
+      "DISPATCH_TABLE_RECOVERED_CORRECTLY": {
+        "status": "PROVEN_STATIC - a single index bug invalidated every earlier count",
+        "THE_BUG": "the section tuple is (name, vsz, va0, rsz, ptr): **index 3 is the raw SIZE, index 4 the raw POINTER**. I used `t[3]` as the pointer, so the scan window was file bytes 0x74000..0x75000 instead of .text. Every address reported was shifted and both dispatcher builds were decoding bytes at addresses that do not exist.",
+        "symptom_that_exposed_it": "all reported hits sat exactly 0x1000 below the real GetServerAPI stores, 7/7 in the same order (DE4 0x1405BC8A vs 0x1405CC88, E10 0x1405BC9C vs 0x1405CC9A, E0C, E08, DF0, DEC, DF4 likewise) - a uniform page shift is a mapping bug, not a discovery.",
+        "DISPROVED_ALONG_THE_WAY": "there is **no second copy block**: 0x1405BC8A is `push edi`, mid-function bytes from the wrong window. The \"8-bytes-apart clustering / second host entry point\" lead is dead.",
+        "corrected_counts_and_dispatches": {
+          "0x14088DFC": "25 refs, 23 dispatches, slots +0x28 and +0x2C",
+          "0x14088E0C": "8 refs, 7 dispatches, slot +0x2C  (matches the 7 independently-verified sites)",
+          "0x14088DF4": "5 refs, 2 dispatches, slots +0x14 and +0x1C",
+          "0x14088DE4": "3 refs, 0 dispatches",
+          "0x14088E10": "2 refs, 1 dispatch, slot +0x2C",
+          "0x14088E08": "2 refs, 1 dispatch, slot +0x2C",
+          "0x14088DF0": "2 refs, 1 dispatch, slot +0x2C",
+          "0x14088DEC": "2 refs, 1 dispatch, slot +0x2C"
+        },
+        "E10_ANSWER": "**0x14088E10 is a FIFTH slot-11 global.** It is used - 1 dispatch at +0x2C - so the earlier plan to drop it from the model as unused is closed. Its refcount is 2, one of which IS its own copy store.",
+        "CONTROLS": {
+          "0x14088DF4": "PASS",
+          "0x14088DF0/DEC slot +0x2C": "PASS",
+          "0x14088E0C = 7 sites": "PASS (exact match to independent verification)"
+        },
+        "LESSON": "**section tuple index 3 = raw size, index 4 = raw pointer; a uniform address shift across results is a MAPPING bug, never a finding.** Both dispatcher builds failed their controls for exactly this reason, and the control is what caught it - two builds plus a byte-pattern hint were needed before the real cause was visible. Fix the mapper before believing any count it produces."
       }
     }
   }
