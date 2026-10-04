@@ -1174,26 +1174,19 @@
       "0x1406AAA0_DECODED": "it is a **3-argument wrapper**: `pushl $0x40` / `pushl 0xc(%esp)` / `pushl 0xc(%esp)` / `calll 0x1406AA6F` / `addl $0xc,%esp` / `retl`. `$0x40` = 64 is its own constant, and it is **not self-evidently fopen** - a filename claim needs the callee `0x1406AA6F` decoded, not inferred from the caller.",
       "NET": "solid: `.data1 >= 0x14091B00` holds 286 distinct strings with 421 immediate references, none of them a file open. Still unknown: what consumes them, now that the `0x1406BE8C` resolver theory is retracted."
     },
-    "CRT_FILTER_NARROWS_LITTLE": {
-      "status": "HEURISTIC-BOUNDED - see BOUNDS_ARE_HEURISTIC; direction survives, numbers do not",
-      "METHOD": "for each of the 392 distinct functions containing a string-block reference, computed the function bounds (nearest `pushl %ebp; movl %esp,%ebp` back, `retl` forward) and tested the whole body for the stream globals proved earlier: `0x14088E94`, `0x14088E98`, `0x1407C908`, `0x1407C928`.",
-      "RESULT": "**24 of 392 are CRT stream plumbing; 368 remain as candidate consumers.** The filter does almost no work, which is itself the finding.",
-      "INTERPRETATION": "a narrow dialogue consumer would show up as a *few* functions. **The strings are referenced across 368 distinct functions**, which fits a general identifier/name table consumed throughout the module far better than a dialogue-specific path. The `.cs` strings may be a **shared symbol table** rather than dialogue-only vocabulary.",
-      "STRENGTHENS_THE_0_FILE_OPENS_RESULT": "\"0 of 421 are file opens\" was an unvalidated negative. This filter is independent and points the same way: the usage is broad and non-stream, so file I/O plumbing does not explain the population.",
-      "still_not_established": "what any individual consumer DOES with a string, and whether the table is a lookup map, a validation registry, or something else. 368 functions is a candidate set, not a result.",
-      "BOUNDS_ARE_HEURISTIC": {
-        "status": "HEURISTIC-BOUNDED - the 24/392 CRT split is NOT a sound measurement",
-        "problem": "function bounds were found by scanning back for `pushl %ebp; movl %esp, %ebp`. **Leaf functions compiled without a frame pointer have no such prologue**, so their bounds collapsed back to the previous function. Inflated bodies then make a CRT-touch appear where there is none, or hide one.",
-        "EXPOSURE_measured": "of the 421 string-block reference lines, **only 66 have a frame-pointer prologue within 400 lines; 355 do not - 84% of the population at risk.** The file contains 368 `movl %esp, %ebp` occurrences in total, so the matcher works; it simply does not cover most of this population.",
-        "so": "**the \"24 of 392 are CRT plumbing / 368 are candidates\" split must not be quoted as a measurement.** The direction of the original finding is unaffected - 368 >> 24 - but the exact numbers are unreliable, and a body that swallowed a CRT function could inflate the 24.",
-        "how_to_do_it_properly": "use the artifact's symbol annotations (`<Symbol+0x…>`) as exact function starts, or take bounds as **the next symbol annotation after the reference**, not a prologue search. The nearest-export annotation is not an owner, but it IS a reliable boundary marker.",
-        "GENERAL_LESSON": "**a prologue-based function-bounds search silently mis-bounds every frame-pointer-less function.** This is the third bounds-related error this session after the section-tuple `+0x1000` bug and the byte-scan hits. **Measure how much of a population your bounds method covers before quoting its output.**"
-      }
-    },
     "ADDRESS_FORM_CORRECTION": {
       "ADDRESS_FORM_CORRECTION": "The per-function listing in an earlier run printed bare numbers like `82197 <- 82474`. Those are **disassembly LINE NUMBERS, not virtual addresses** - they lack the `0x14` prefix. Read them as \"lines 82197..82474\".",
       "why_it_matters": "this artifact mixes forms: the address column is **bare lowercase hex** (`14030016:`) while operands carry **`0x` prefixes** (`0x14088e14`). Mixing the two produced the section-tuple `+0x1000` bug earlier this session, so label every number's form explicitly.",
       "rule": "always write `line N` for file positions and `0x14xxxxxx` for VAs - never a bare 6-digit hex as if it were a VA"
+    },
+    "PER_FUNCTION_CENSUS_WITHDRAWN": {
+      "status": "DOWNGRADED - \"392 functions\" was a synthetic bound count, not 392 real functions",
+      "WHAT_392_WAS": "it was the number of **distinct (start,end) pairs** my prologue+ret heuristic produced, drawn from **377 distinct start lines**. Since 355 of 421 references had no nearby frame-pointer prologue, most of those starts were **synthetic** - a collapse onto an unrelated preceding function.",
+      "THE_ANNOTATIONS_ARE_USELESS_AS_BOUNDARIES": "all **6,055** `<Symbol+0x…>` annotations in the artifact name **one symbol: `GetServerAPI`**. They are \"nearest export to the left\" markers, so they give **no function boundaries at all** and must not be used as exact starts - which also means my suggested fix last turn (\"use symbol annotations as exact function starts\") is **not available**.",
+      "CORRECTION_to_my_own_last_turn": "I recommended the symbol annotations as reliable boundary markers. They are not - there is exactly one distinct symbol in the whole file. **That recommendation was wrong and is withdrawn.**",
+      "PROBE_ERROR_recorded": "a probe printed \"prologue sites in file: 0\". That was **my own escaping error** (`\\\\t` instead of a real tab), not a fact; the correct count is **368**. **A control that prints 0 when the same matcher previously printed 368 is a broken probe, not an empty population.**",
+      "so": "**the entire per-function census is withdrawn.** Only line-index-level facts survive: 421 string-block reference lines, 286 distinct string addresses, 0 paired with an fopen mode literal. Nothing function-level (392, 24, 368) may be quoted.",
+      "how_to_get_real_bounds": "walk the disassembly sequentially maintaining an instruction-boundary decode and take **every `retl` as a function end** rather than searching backwards for a prologue; that needs no frame pointer. Expensive but sound, and unnecessary for the current question."
     }
   }
 }
