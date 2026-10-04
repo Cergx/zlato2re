@@ -699,10 +699,28 @@
         "reading": "slot 11 = **resolve a key to a flag-bit index**, returning a status with -1 as \"not found\". The caller then sets or tests that bit. Two host objects answer the same question - plausibly a primary and a fallback name/ID table.",
         "why_this_matters": "a reimplementation needs: `(key, &index) -> status`, index pre-set to -1, and a bit array indexed by `index>>3` / `index&7`. The 0x14088DF4 outliers are separate methods with a different contract.",
         "still_unknown": [
-          "what the key at [ebp-0x130] contains",
+          "what slot 11 computes beyond name -> index",
           "whether the bit is set or tested by the caller",
-          "what 0x14088E08 and 0x14088E0C are for, since they share the slot but not this call shape"
-        ]
+          "why 0x14088E08 and 0x14088E0C share the slot with a different shape"
+        ],
+        "KEY_TYPE_AT_EBP_0x130": {
+          "status": "STRONG_INFERENCE - the key is a 260-byte BUFFER built from a string field; not a dword",
+          "evidence": [
+            "0x14057E31 `lea ebx, dword ptr [ebp - 0x130]` - the key address is taken",
+            "0x14057E37 `push 0x104` - **260**, a fixed buffer size, immediately after the address is formed",
+            "0x14057E3C `mov edx, dword ptr [esi + 0xA8]` - the source is a POINTER field at +0xA8 of some object",
+            "0x14057E42 `mov byte ptr [ebp - 0x130], 0` - only the FIRST BYTE is zeroed, i.e. a NUL terminator, not a dword clear"
+          ],
+          "reading": "**the key is a string in a 260-byte buffer**, sourced from an object field at +0xA8. 260 is not a round number of bytes for a struct - it is a NAME/PATH-sized buffer (Windows MAX_PATH is 260). So slot 11 is **(name -> bit index)**: the caller formats a name, asks the host for its flag index, then sets/tests that bit.",
+          "why_dword_was_wrong": "I had assumed the out-parameter pair was two u32s. The caller clears ONE BYTE before the call and reserves 260 bytes for the other, so the sizes are 4 (the index) and 260 (the name) - **not 8 and 8**.",
+          "surrounding_control_flow": "the same function branches on `cmp eax,0x15` and `cmp eax,0x1A` (21 and 26) before this path, so slot 11 is reached from at least two distinct message/event IDs.",
+          "still_unknown": [
+            "what is at [esi+0xA8] - a name, a path, or a key string",
+            "whether the bit is then SET or merely TESTED",
+            "the meaning of the 21 / 26 event IDs"
+          ],
+          "corroborates": "this links the host interface to the **BT_ENTS bitmap** work: a name is resolved to an index and that index addresses a flag word, the same name->flag-index idea a chunk serialiser encodes."
+        }
       }
     }
   }
