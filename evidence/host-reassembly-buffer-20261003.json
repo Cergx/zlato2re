@@ -4203,5 +4203,14 @@
       "remaining": "the Server.dll .data1 table consumer, or a runtime capture (forbidden in USER_ACTIVE_BACKGROUND_ONLY)",
       "lesson": "record the closed routes so the next iteration does not re-derive them - see method lesson 97"
     }
+  },
+  "OVERNIGHT_RUNTIME": {
+    "status": "BLOCKED_AT_UAC - the Procmon path needs an elevation prompt that cannot be granted unattended",
+    "what_happened": "`automation.monitored_run.prepare()` returned `status: awaiting_procmon_uac` with `helper_to_launch: .../procmon/start-procmon-elevated.cmd`. Launching it raises a **Windows UAC prompt**.",
+    "WHY_I_STOPPED": "AGENTS.md allows ordinary UAC elevation for a trusted tool **only when the user explicitly confirms the prompt**. The user is asleep. **A prompt left sitting on an unattended desktop is exactly what that rule exists to prevent**, so I did not launch it and did not try to dismiss or auto-accept it.",
+    "this_is_NOT_a_permanent_blocker": "runtime capture is allowed in this mode; **only the elevated Procmon driver path is gated**. Non-elevated file observation is available and is what I am using instead.",
+    "non_elevated_alternative": "**A tree-diff is WEAKER than I first claimed and is not sufficient for the question.** Snapshotting the disposable tree before and after a run shows files **created or modified** - it does **not** show files merely **opened**. Script file-type routing is precisely an *opened* question, so a tree diff would give weak, possibly misleading evidence (a `.cs` file opened but not modified is invisible to it). **Do not treat a tree diff as settling routing.**",
+    "if_the_user_returns": "run `start-procmon-elevated.cmd` interactively (or approve the prompt when present) and the full monitored path becomes available, giving CreateFile/ReadFile events rather than only tree changes.",
+    "DECISION": "**Leaving the run documented as awaiting user confirmation, and continuing STATIC work on `0x1400664C`** (the script tokeniser), which needs no runtime and closes the parser contract. `start-procmon-elevated.cmd` is NOT launched, not auto-accepted, and not worked around."
   }
 }
