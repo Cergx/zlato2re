@@ -4264,7 +4264,8 @@
       "1_stop_path_could_not_stop_elevated_procmon": {
         "bug": "`_stop_capture` ran `Procmon64.exe -terminate -quiet` **unelevated** via subprocess. Procmon is launched with `-Verb RunAs`, so an unelevated terminate cannot stop it and the PML keeps growing. This is exactly why the last run lost its data.",
         "fix": "try the unelevated terminate first (it is the graceful path), give it 5s, then **escalate to elevated `taskkill /PID <pid> /F`** - verified to work on this host. The returned stop record now carries `method: unelevated_terminate` or `method: elevated_taskkill` plus an `escalation` string, so a future run shows which path was used.",
-        "note": "the generated `procmon/stop-procmon-elevated.cmd` helper **existed all along** and did **not** stop the process when tried - so the code path, not the improvisation, was the durable fix."
+        "note": "the generated `procmon/stop-procmon-elevated.cmd` helper **existed all along** and did **not** stop the process when tried - so the code path, not the improvisation, was the durable fix.",
+        "status": "**VERIFIED LIVE, and the original diagnosis was wrong** - `Procmon64 -terminate` is IPC and stops an elevated Procmon unelevated. See PREFLIGHT_CHECKS_VERIFIED."
       },
       "2_no_stage_diagnostics": {
         "bug": "a failure surfaced only as a bare `lifecycle_failed`, which cost a full investigation (it was really an ImportError upstream).",
@@ -4273,7 +4274,7 @@
       },
       "3_disk_guardrail_was_a_SILENT_NO_OP": {
         "bug": "the guardrail I added earlier called `pathlib.Path(...)` but `monitored_run.py` **does not import `pathlib`** - it imports `Path`. So `_free_bytes` raised NameError, returned None, and `assert_capture_headroom` **allowed every capture**. **A guardrail that cannot measure was permitting the exact failure it existed to prevent.**",
-        "fix": "use the module's own `Path`, resolve to an absolute path (`shutil.disk_usage` raises on relative paths), and **fail closed**: if free space cannot be determined the capture is REFUSED rather than allowed.",
+        "fix": "use the module's own `Path`, resolve to an absolute path (`shutil.disk_usage` raises on relative paths), and **fail closed**: if free space cannot be determined the capture is REFUSED rather than allowed. **Second bug found and fixed:** the ancestor walk stepped only one `.parent`, so a not-yet-created run_dir was refused EVERY capture; it now walks up to the first existing ancestor (verified on four path shapes).",
         "verified": "now reports 40.8 GB free, refuses below the 15 GB floor, and refuses when the path is undeterminable"
       },
       "tests": "17/17 harness tests pass after all three changes",
@@ -4285,6 +4286,34 @@
       "implication": "**the missing CSV was caused by the broken elevated stop path, not by the `partial_render_unverified` terminal status** - I had assumed the status was the reason and queued a separate fix for it. With `_stop_capture` now escalating to elevated taskkill and writing proper stop evidence, the clean-stop branch is taken and the export runs. **No separate `_export_csv` fix is needed**; that todo item is closed as misdiagnosed.",
       "status_independent": "note this means the export gap was NOT specific to `partial_render_unverified` - any run whose stop failed would lose its CSV the same way. The status-based theory was wrong.",
       "still_outstanding": "the 1.2 GB PML at `runs/20261004T022308.758599Z-5d6a14f9/procmon/capture.pml` is still on disk and was never exported (the manual `/OpenLog /SaveAs` produced no CSV within its timeout). A future session can retry with a Procmon `/LoadConfig` filter for GoldenLand.exe, which is cheaper than a fresh 445 MB capture."
+    },
+    "PREFLIGHT_CHECKS_VERIFIED": {
+      "status": "VERIFIED against a live elevated Procmon - both preflight checks now pass",
+      "CHECK_1_disk_guardrail": {
+        "BUG_FOUND_AND_FIXED": "`_free_bytes` stepped up only ONE `.parent` from the path. The call site passes `run_dir` **before it exists**, so `runs/<id>/procmon` -> parent `runs/<id>/` -> still non-existent -> `disk_usage` raised -> the fail-closed guard **refused EVERY capture**. Tested explicitly and reproduced before fixing.",
+        "fix": "walk UP to the first existing ancestor in a loop, and refuse only if no ancestor exists",
+        "verified_cases": {
+          "fresh run dir, 2 levels missing": "PASS 40.8 GB",
+          "deep missing path runs/a/b/c/d": "PASS 40.8 GB",
+          "existing dir": "PASS 40.8 GB",
+          "absolute existing": "PASS 40.8 GB",
+          "below floor (10^15)": "PASS - correctly REFUSED"
+        },
+        "status": "**VERIFIED** on the real pre-run shape"
+      },
+      "CHECK_2_stop_capture_live": {
+        "setup": "launched Procmon through a project helper exactly as the monitored harness does, confirmed live with PowerShell, then called the real `_stop_capture(procmon, pid)`",
+        "independent_evidence": {
+          "running before stop": "pid 37044, PML growing 268435456 -> 402653184 bytes",
+          "return": "{\"status\": \"stopped\", \"returncode\": 0, \"method\": \"unelevated_terminate\", \"other_procmon_instances\": []} in 5.3s",
+          "running after stop": "NONE",
+          "PML after stop": "352649093 -> 352649093, no longer growing"
+        },
+        "CORRECTION_to_my_earlier_diagnosis": "**I claimed `_stop_capture` \"cannot stop an elevated Procmon\" because unelevated `Stop-Process` failed. That was WRONG.** `Procmon64.exe -terminate` is **IPC to the running instance, not a privileged operation** - an unelevated caller stops an elevated Procmon perfectly well. The live test returned **`method: unelevated_terminate`**, never reaching the escalation. My `Stop-Process` failure was about **terminating a process**, a genuinely privileged act; `-terminate` is not.",
+        "what_the_escalation_is_worth": "it remains a correct **fallback** for a hung or unresponsive instance, and the record now says which method was used. But **the primary path was never broken**, and the data loss last night was caused by ME killing the process with an improvised elevated `taskkill` instead of letting `_stop_capture` run - not by a harness defect.",
+        "status": "**VERIFIED** end to end against a live elevated Procmon"
+      },
+      "root_cause_of_last_nights_data_loss": "**my own improvisation**, not a harness bug: I killed Procmon with elevated `taskkill` rather than using `_stop_capture`, so no `procmon_stop` evidence was written, the clean-stop branch was skipped, and no CSV was exported. The harness behaved correctly throughout."
     }
   }
 }

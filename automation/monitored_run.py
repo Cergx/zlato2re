@@ -35,9 +35,15 @@ def _free_bytes(path):
     """
     try:
         import shutil
+        # Walk UP to the first existing ancestor. A fresh run dir does not exist
+        # yet, and a single `.parent` step from `runs/<id>/procmon` still lands
+        # on a non-existent path -- which made disk_usage raise and the
+        # fail-closed guardrail refuse EVERY capture.
         probe = Path(path).resolve()
-        if not probe.exists():
+        while not probe.exists() and probe.parent != probe:
             probe = probe.parent
+        if not probe.exists():
+            return {"error": f"no existing ancestor for {path}"}
         return int(shutil.disk_usage(str(probe)).free)
     except Exception as exc:
         return {"error": f"{type(exc).__name__}: {exc}"}
