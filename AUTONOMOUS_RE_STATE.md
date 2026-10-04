@@ -1,6 +1,6 @@
 ## Loop control
 
-Mode: `USER_ACTIVE_BACKGROUND_ONLY` — the user has returned and is using the computer. No GoldenLand/DXWnd launch, no foreground acquisition, no input, no cursor or window changes. See AUTONOMOUS_RE_LOOP.md §3.
+Mode: `USER_AWAY_RUNTIME_ALLOWED` — the user is asleep and will not touch the computer until they return. Full runtime permissions per AUTONOMOUS_RE_LOOP.md: GoldenLand/DXWnd may be launched, foreground acquired, keyboard/mouse input sent, probes/debuggers and Procmon run, screenshots taken, and reversible memory instrumentation applied. Authoritative installs stay immutable; work only in disposable/project-local copies. See AUTONOMOUS_RE_LOOP.md §3.
 
 Iteration: 283
 Last completed: **decoded the script token matcher `0x14006544` - the parser now has a mechanical spec.** Signature: `this` in `ecx`; two stack args, the keyword literal and a mode flag (both `1` from the loop). **Two string cursors live at `+0x110` and `+0x118` on the parse object**, and a non-NULL keyword **zeroes both** - a match attempt rewinds the parser. `0x1400658D pushl $0x0 / pushl $0x14088AE0 / calll 0x1400664C` fetches a token into the global buffer `0x14088AE0`, then `0x140065A4` runs an **inlined byte-by-byte strcmp**. **The match is EXACT, case-sensitive, whole-token equality - no prefix rule, no case folding.** So the `cell_` entry in the literal block is a distinct token or a prefix used elsewhere, **not** evidence of prefix matching. Reimplementation spec: `loop { token = next(); if strcmp(token, keyword) == 0 -> dispatch }`. The one open part is what `0x1400664C` accepts as a token boundary. **This decode does not settle whether `.sef` and `.scr` share the parser** - it shows the matcher, not which files reach it. Prior turn:
@@ -446,7 +446,7 @@ This window:
 - `evidence/native-gameplay-reached-20261003.json` — full path to playable gameplay, reproduction command, scene and HUD inventory, keyboard-delivery trace.
 - `evidence/native-tutorial-dialogue-20261003.json` — tutorial branch progression, option coordinates, and the negative result that no save is written.
 - `tools/_native_render_readiness.py` — render timeline probe that produced the readiness timings.
-- `tools/_native_menu_input.py` — `BLOCKED: needs USER_AWAY_RUNTIME_ALLOWED`. Input-sequence runner that produced the character-creation, gameplay and tutorial evidence files.
+- `tools/_native_menu_input.py` — **now permitted**; the user is away so foreground ownership is not a blocker. Input-sequence runner that produced the character-creation, gameplay and tutorial evidence files.
 - `evidence/client-vk-dispatch-table-20261003.json` — VK jump table at `0x1212555C`, WndProc dispatcher, per-key handler map, breakpoint candidates.
 - `evidence/client-input-architecture-20261003.json` — scoped absence of DirectInput in the validated image; `GetKeyState`/hook/Ctrl-shortcut mapping with exact addresses.
 - `evidence/client-arrow-field-semantics-20261003.json` — neutral xref record for the five arrow-handler fields, replacing inferred "camera index" / "text buffer" labels.
@@ -485,7 +485,7 @@ Pre-existing uncommitted working tree (not mine, not committed — preserve and 
 
 ## Blockers
 
-- **Runtime experiments are MODE-BLOCKED, not globally unblocked.** The user is present and active, so mode is `USER_ACTIVE_BACKGROUND_ONLY`: no GoldenLand/DXWnd launch, no foreground acquisition, no input. Runtime work resumes only when the mode flips back to `USER_AWAY_RUNTIME_ALLOWED`.
+- **Runtime work is now UNBLOCKED.** Mode is `USER_AWAY_RUNTIME_ALLOWED`: the user is asleep, so launching the game, taking foreground, sending input, Procmon and reversible instrumentation are all permitted within the existing safety boundaries. Previously deferred runtime questions — input and movement ownership, `BT_ENTS` bit polarity, factory/G1 identity, save/load fixtures, script file-type routing, network transport — are candidates again and should be re-evaluated for information gain, not treated as permanently blocked.
 - **Unresolved ownership question:** the four modified files and two untracked files predate this window. Inspect diffs before reshaping them; if they are the project's in-progress harness, they may be committed as one coherent milestone after the capture path proves out. If any were user edits, leave them unstaged.
 - `docs/AUTONOMOUS_RE_HANDOFF.md` is historical, not current authority. It states there is no git repository at the project root (git works here), that no disposable runtime exists (`automation/disposable.py` implements one), and that game launch and scene loading require the user (`automation/render_capture.py` and `automation/monitored_run.py` launch autonomously). Its §2 runtime-provenance results and §11 do-not-redo list remain useful. Prefer live `git` output and the harness code over its environment claims.
 
