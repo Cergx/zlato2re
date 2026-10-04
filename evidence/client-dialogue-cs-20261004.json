@@ -441,6 +441,13 @@
             "THREE_RUNS": "run 1 EIP=0x1405CC7F slot b0 13 5c 02 | run 2 EIP=0x1405CC7F slot b0 13 6e 02 | run 3 EIP=0x1405CC7F slot b0 13 58 02. **Writer EIP identical in all three; only the heap pointer differs per run, as expected.**",
             "CLEANUP_VERIFIED_FROM_PYTHON": "Process enumeration via CreateToolhelp32Snapshot returned **0 GoldenLand processes** after the run. Cleanup is confirmed, not assumed.",
             "FINAL": "**The writer of 0x14088E28 is the store at 0x1405CC7A inside FUN_1405CBF0, in Server.dll.** PROVEN by direct measurement of all three slots at hit time, reproduced across three runs."
+          },
+          "CALLER_RESOLVED": {
+            "CALLER": "**The caller is in GoldenLand.exe (ImageBase 0x00400000), NOT Server.dll.** The execute-watchpoint hit gave return address 0x42C6C3 - which is BELOW the Server.dll image base, so it belongs to another module. Decoding it in the EXE:\n```\n0x42C6B3  push 0x46D820        ; argument 2 (the host object)\n0x42C6B8  push 0x46C200        ; argument 1 (the vtable to populate)\n0x42C6BD  call dword ptr [0x46C2DC]   ; IAT slot -> resolves to FUN_1405CBF0\n0x42C6C3  add esp, 0x10        ; <- the observed return address, EXACT MATCH\n```",
+            "WHY_STATIC_SEARCH_MISSED_IT": "**this resolves the whole mystery.** The EXE calls Server.dll through an IAT slot, i.e. a NAME import resolved by the loader at load time. **A static grep for the literal VA 0x1405CBF0 inside Server.dll can never find it - the address only appears in the EXE IAT after resolution.** That is why six in-module and cross-module literal searches all returned negative while the function was live and correct.",
+            "ARGUMENTS_MATCH": "**the two pushed arguments match FUN_1405CBF0 exactly**: arg1 [ebp+8] = host object, arg2 [ebp+0xC] = vtable. 0x42C6C3 then does add esp,0x10 - cdecl cleanup of 16 bytes, consistent with two 4-byte arguments plus stack alignment.",
+            "FINAL": "**The full host-binding chain is now closed end to end:** GoldenLand.exe pushes (vtable, host) and calls the imported FUN_1405CBF0, which copies host+0x04 into 0x14088E28 and the rest of the block into the sibling globals, after which 0x140060B0 dispatches through host->vfunc[+0x14] to load the .cs.",
+            "INSTRUMENT_NOTES": "**two instrument faults had to be fixed before the answer was trustworthy**: a data DR0 cannot trap execution (RW/LEN must be 00 with the G0 bit 29 set for execute), and for an execute breakpoint EIP is the breakpoint address, so the CALLER must be read from [ESP]. **Both produced a clean-looking negative first.**"
           }
         }
       }

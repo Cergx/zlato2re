@@ -9,6 +9,7 @@ Usage: python tools/_host_global_watch.py <exe> <cwd> <seconds> [max_hits]
 Disposable tree only. Read-only w.r.t. the game; terminates only the process it
 created, and only via the handle it holds (ownership verified by construction).
 """
+import os
 import ctypes as C
 import ctypes.wintypes as W
 import struct
@@ -28,11 +29,13 @@ DBG_EXCEPTION_NOT_HANDLED = 0x80010001
 LOAD_DLL = 6
 
 SERVER_BASE = 0x14000000
-WATCH = 0x14088E28
+WATCH = int(os.environ.get("HOST_WATCH", "0x14088E28"), 16)
+CODE_WATCH = os.environ.get("CODE_WATCH") == "1"
 CTX_DEBUG_REGISTERS = 0x00010010
 CTX_CONTROL = 0x00010001
 CTX_INTEGER = 0x00010002
-OFF_EIP = 184          # WOW64 CONTEXT.Eip
+OFF_EIP = 184
+OFF_ESP = 196          # WOW64 CONTEXT.Esp          # WOW64 CONTEXT.Eip
 OFF_DR0 = 4            # CONTEXT.DebugRegs.Dr0
 OFF_DR6 = 20
 OFF_DR7 = 24
@@ -89,8 +92,23 @@ def set_watch(tid):
             return False
         struct.pack_into('<I', ctx, OFF_DR0, WATCH)
         struct.pack_into('<I', ctx, OFF_DR6, 0)
-        struct.pack_into('<I', ctx, OFF_DR7, 0xDDDD0005)   # L0=1 RW0=write LEN0=1 byte
+        # DR7: execute needs RW=00/LEN=00 AND the global-enable bit G0 (bit 29) set.
+        struct.pack_into('<I', ctx, OFF_DR7, 0x20000001 if CODE_WATCH else 0xDDDD0005)
         return bool(k.Wow64SetThreadContext(th, ctx))
+    finally:
+        k.CloseHandle(th)
+
+
+def get_esp(tid):
+    th = k.OpenThread(0x1FFFFF, False, tid)
+    if not th:
+        return None
+    try:
+        ctx = C.create_string_buffer(716)
+        struct.pack_into('<I', ctx, 0, CTX_CONTROL | CTX_INTEGER)
+        if not k.Wow64GetThreadContext(th, ctx):
+            return None
+        return struct.unpack_from('<I', ctx, OFF_ESP)[0]
     finally:
         k.CloseHandle(th)
 
@@ -189,7 +207,15 @@ def main():
                     eip = get_eip(ev.tid)
                     if eip:
                         path, base = module_owner(pi.process, eip)
+                        ret = None
+                        if CODE_WATCH:
+                            esp = get_esp(ev.tid)
+                            if esp:
+                                rb = read_bytes(pi.process, esp, 4)
+                                if len(rb) == 4:
+                                    ret = int.from_bytes(rb, 'little')
                         rec = {'n': len(hits) + 1, 'tid': int(ev.tid), 'eip': hex(eip),
+                               'caller_ret': hex(ret) if ret else None,
                                'module': path, 'module_base': base,
                                'bytes_at_eip': read_bytes(pi.process, eip, 8).hex(' '),
                                'E20': read_bytes(pi.process, 0x14088E20, 4).hex(' '),
