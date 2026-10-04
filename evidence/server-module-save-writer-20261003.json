@@ -1369,6 +1369,26 @@
           }
         },
         "points_entrance_STATUS": "**grammar recovered, not yet implementable.** `cell_groups:` is the one that is complete."
+      },
+      "VALUE_READER_AND_CHARSET": {
+        "status": "PROVEN_STATIC - both open items from the branch are now CLOSED",
+        "0x14006BF4_IS_A_PAIR_READER": {
+          "body": "`0x14006BF4` is a **6-instruction wrapper**: `pushl %edi / pushl %ebx / movl %ecx,%edi / movl 0xc(%esp),%ebx`, then **the same call `0x140069D4(edi)` TWICE**, storing the results at `(%ebx)` and `0x4(%ebx)`, then `movl %ebx,%eax / popl / retl $0x4`. It writes **exactly two dwords**.",
+          "CONTRADICTS": "**my earlier \"TRIPLE reader\" claim is disproven by its own body.** It takes an out-pointer in `ebx` and fills `[0]` and `[1]`. There is no third store. In `points_entrance:` the caller passes `leal -0x2c(%ebp),%eax`, so the outputs land at `-0x2c` and `-0x28` - **I had read those two stack slots plus `%eax` as three values, but `%eax` was the buffer pointer, then reloaded from the object at `0x14031B07`.**",
+          "CONTRACT": "`void read_pair(parser* p /*ecx*/, int32_t out[2] /*stack*/)` -> returns the out pointer",
+          "CONSUMED_BY": "`cell_groups:` at `0x140318F5` fills `+0x108`/`+0x10C` -> x, y. `points_entrance:` at `0x14031B02` fills `-0x2c`/`-0x28` -> x, y. **Both handlers read a PAIR - the layouts are consistent, and `cell_groups:` adds only its direction id.**"
+        },
+        "0x140790D0_IS_CONSUMED__CONFIRMED": {
+          "consumer": "**`0x140069D4`** - the single-value reader that `0x14006BF4` calls twice",
+          "site": "`0x14006B21 movsbl (%eax),%ecx` / `0x14006B25 pushl %eax` / `0x14006B26 pushl $0x140790D0` / `0x14006B2B calll 0x1406BDD0` / `0x14006B33 testl %eax,%eax / jne` - **the same `strchr` shape as the tokeniser delimiter test**, with `0x140790D0` = `0123456789.-` as the character set.",
+          "behaviour": "a byte found in `0123456789.-` takes the numeric branch; otherwise the code falls through to `pushl $0x1 / pushl %eax / calll 0x140062E0` (the buffered reader) - so **digits and `.`/`-` are consumed as part of a number, and anything else is treated as a token boundary.**",
+          "STATUS_CHANGE": "**HYPOTHESIS -> PROVEN_STATIC.** The string is genuinely the numeric charset, exactly as originally suspected. My earlier negative was correct **only because it was scoped** to the two handler *bodies*; the actual consumer is one call deeper. **Had I written \"unused\" the claim would have been wrong** - this is the scoping discipline paying off."
+        },
+        "0x140069D4_shape": "opens with a large **explicit zero-fill of a local buffer** (a long run of `movl %eax, disp(%esp)` then `movl %eax, disp(%ebx)` - the compiler unrolled a `memset`), then reaches the charset test at `0x14006B26`. Role: **read one numeric value from the token stream**.",
+        "REMAINING": [
+          "`0x14074330`'s return convention (the `cell_` matcher)",
+          "the tail of `0x140319A0` past `0x14031B4C` - only if it still bears on the parser"
+        ]
       }
     }
   },
