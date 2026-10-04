@@ -847,6 +847,22 @@
           }
         },
         "RESOLVES_an_earlier_anomaly": "**0x14088E24 is a struct member**, at field +0x1C - which is why the store at 0x1405CC68 exists. That reconciles the earlier \"262 loads / 0 stores\" anomaly, where the store was initially missed by the same broken store-detection."
+      },
+      "RESOLVES_0x140891BC": {
+        "status": "PROVEN_STATIC - 0x140891BC is GetServerAPI's FIRST ARGUMENT, i.e. the host object itself",
+        "evidence": [
+          "0x1405CC19  mov eax, dword ptr [ebp + 8]      ; GetServerAPI arg 1",
+          "0x1405CC22  mov dword ptr [0x140891BC], eax   ; stored into that global",
+          "0x1405CC35  mov edx, dword ptr [0x140891BC]   ; and immediately reloaded as `edx` -",
+          "...which is the SAME base the whole struct copy reads ([edx + 0x24], [edx + 0x40], ...)"
+        ],
+        "conclusion": "**0x140891BC holds the host pointer passed into GetServerAPI, and `edx` - the struct base for every field read - is that same object.** So the \"FACTORY\" global with 101 dispatches at slot +0xCC is not a separate factory: it is the host interface object the module was handed.",
+        "closes_a_long_open_question": "an earlier note withdrew \"0x140891BC is a pointer\" because the FILE value 0x3D753D68 decoded as a float (~0.0596) and lies outside the module. That reasoning was right about the file and wrong about the runtime: the slot is **assigned at load time from the export argument**, so the file value is irrelevant exactly as the \"rewritten before use\" note suspected - now with the mechanism identified.",
+        "so_the_struct_is_NOT_a_passed_pointer": "the host passes ONE object, not a struct pointer plus data. The \"host struct\" framing is wrong: the fields at +0x24, +0x34, +0x40 ... are members OF THE HOST OBJECT, read directly through its vtable-bearing layout.",
+        "still_unknown": [
+          "what ebx (stored into 0x14088E24 at 0x1405CC68) is - it is saved at [ebp-0x1C] and so is live from before this point",
+          "whether [ebp+0xc] (arg 2) is a second host object"
+        ]
       }
     }
   }
