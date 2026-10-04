@@ -1202,7 +1202,16 @@
       "CONFIRMS_the_printf_reading": "`%s` is genuinely filled at runtime from a **host interface call**, not a compile-time string - the earlier reading of it as a printf format is now proven end to end.",
       "THE_CS_QUESTION_ANSWERED": "`0x1406AD5A` - the callee that formats the script path - is also one of the top callees of the `.data1` string block (x5 in that census). So **the string block and the script loader are the same subsystem**. The block is a **script/symbol name table** feeding `0x14038BE4`/`0x1406AD5A`, which resolves the mystery of what consumes it - and it says **nothing** about the 555 `.cs` files, whose role remains UNKNOWN.",
       "ALSO_SEEN": "`\"torch\"` at `0x14090048` is passed to a module vtable call at slot `+0x14` whose result is compared against `-1` - the same not-found sentinel seen at the slot-11 sites.",
-      "STILL_LOCAL": "this identifies the **loader**, not the `.scr` parser: `0x14038BE4` registers a path, and what parses its contents is still unidentified."
+      "STILL_LOCAL": "this identifies the **loader**, not the `.scr` parser: `0x14038BE4` registers a path, and what parses its contents is still unidentified.",
+      "RAW_WINDOW_FINDINGS": {
+        "status": "PROVEN_STATIC - read from a raw contiguous dump (lines 63501-63560), no bounds inference",
+        "one_contiguous_routine": "the two path pushes are 0x34 apart inside a single routine; no function-boundary guess was needed. A `jmp 0x14033432` at `0x14033379` shows a **join point**, so the block has a branch structure rather than being a straight line.",
+        "the_script_load_is_CONDITIONAL": "`0x14033337 movl 0x1407FBC0, %eax` / `0x1403333C movl 0x8c(%eax), %edx` / `test %edx,%edx` / `je 0x1403337e`. When `singleton[0x1407FBC0]->+0x8C` is **non-zero**, the code runs `calll 0x140312c0`, sets `+0x8C = 0` and **jumps straight past the script load** to the `\"torch\"` push. **Scripts load only on the first pass.**",
+        "NEW_save_load_entry": "`0x14033387 calll 0x140325FC` with `pushl $0x1` — and `0x140325FC` is the function immediately after the BT_RGINF/BT_ENTS read path (which ends `0x140325EF`, next prologue `0x140325FC`). **That is the save LOAD entry point**, called with a `1` flag. It sits adjacent to the save read path and is now the natural target for reimplementation.",
+        "NEW_fixed_struct_copy": "`0x1403331D leal -0x244(%ebp), %esi` / `0x14033323 leal 0x2574(%eax), %edi` / `0x14033329 movl $0x42, %ecx` / `0x1403332e rep movsl` — a **264-byte (0x42 dword) copy** from a stack buffer to `this+0x2574`. **A fixed-size struct of 264 bytes is transferred here**; its layout is unknown.",
+        "singleton_and_flags": "`0x1407FBC0` is a singleton whose `+0x8C` is a once-only flag (set, tested, cleared). `0x1403336F movl $0x1, 0x218(%edx)` sets another flag at `+0x218`.",
+        "CROSS_BRANCH_LINK": "the advisory's point is recorded: `0x14088E30` is host field **`+0xA4`** and this is its first concrete use in a behavioural context - **the first time one of the 13 host fields appears in the script branch**, tying the closed host-boundary branch to the script branch. `0x14090048` = `\"torch\"` goes through `0x1407F9A0` vtable `+0x14` with a `-1` sentinel check."
+      }
     }
   }
 }
