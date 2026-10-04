@@ -11,9 +11,11 @@ lexical    boundary = (byte <= 0x20) OR byte in the 4-byte set '";,  (0x140790C8
            still yields a trailing partial token.
 values     signed base-10 int32 in EAX; acc = acc*10 + (c-0x30); '-' negates,
            '+' is accepted; no FPU instruction anywhere in 0x1406B35E.
-direction  exact, CASE-SENSITIVE ladder (0x1401FB1C) over 8 names:
-           UP=0 UP_LEFT=1 LEFT=2 DOWN_LEFT=3 DOWN=4 DOWN_RIGHT=5 RIGHT=6
-           UP_RIGHT=7; anything unmatched is also 7 - never an error.
+direction  exact, CASE-SENSITIVE ladder (0x1401FB1C): seven names have their
+           own ids -- UP=0 UP_LEFT=1 LEFT=2 DOWN_LEFT=3 DOWN=4 DOWN_RIGHT=5
+           RIGHT=6 -- and UP_RIGHT is the LAST candidate, so it falls through to
+           the same default as any unmatched string: **UP_RIGHT == unknown == 7**.
+           Do not special-case UP_RIGHT; it is not distinguished from bad input.
 name:      exact, CASE-SENSITIVE whole-token compare (inlined strcmp).
 cell_      bounded CASE-INSENSITIVE compare of the FIRST 5 BYTES (0x14074330).
            This is a PREFIX test: b'cell_12' MATCHES. It is not equality.
