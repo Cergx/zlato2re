@@ -1984,5 +1984,20 @@
         "open": "what 0x14088DF8 actually is remains UNKNOWN; it is not one of the 13 host members."
       }
     }
+  },
+  "CS_DIALOGUE_DATA1_REOPENED": {
+    "status": "PROVEN_STATIC - the \".cs strings have no code xrefs\" route is FALSIFIED; a large live path exists",
+    "WHAT_WAS_WRONG": "the earlier finding \"dialogue strings sit in `.data1` with **zero code references**\" was based on a search for the address as a **displacement**. C++ static tables are referenced by **immediate**, so that search could not see them.",
+    "MEASUREMENT": "`.data1` is VA `0x1408C000..0x1409493C` (vsize `0x893C`, raw `0x9000`). Grepping the disassembly for immediates in that range gives **2,385 references** - the opposite of \"no xrefs\".",
+    "STRING_IDIOM": "`0x1400153c` pushes a `.data1` address then a stack value then calls a registrar:\n  14001540  pushl $0x1408c01c        ; the string\n  14001545  pushl 0x10(%esp)\n  14001549  calll 0x1406aaa0",
+    "CONFIRMED_STRINGS": {
+      "0x1408C01C": "\"wb\" - a file mode, i.e. the `.cs` opening path",
+      "0x1408C438": "\"int\"",
+      "0x14091BF0": "\"RS_ShowMessage\" - the dialogue vocabulary",
+      "0x14091C64": "\"LastPhrase\""
+    },
+    "REGISTRAR": "**566** `.data1` immediates feed a call within 3 instructions. Top callees: `0x1406BE8C` x112, `0x14005E78` x65, `0x1400607C` x63, `0x1406AD5A` x41, `0x140053F8` x41, `0x1406B260` x19.",
+    "NEXT": "decode `0x1406BE8C` (the 112-site registrar) and `0x1406AAA0` (the `push $string / call` idiom) to learn how dialogue strings are entered into whatever table the `.cs` parser reads.",
+    "METHOD_NOTE": "**an immediate is not a displacement** - always search both forms for a global reference. This single distinction reversed a \"no xrefs\" conclusion that had closed a branch."
   }
 }
