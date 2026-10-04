@@ -14,6 +14,9 @@ Payload field offsets are proven; field SEMANTICS are not named.
 
 import struct
 
+TIER_A_FIRST_TAG = 0x31   # every common-format file opens with tag 49
+TIER_B_FIRST_TAG = 0x5C5B5A68
+
 TAG_MAX = 0x32          # tags are 0..50; `cmp edx,0x32 / ja` skips anything higher
 SENTINEL = 0xFFFFFFFF   # `cmp esi,-1`
 
@@ -53,6 +56,15 @@ def _f64(b, o):
     return struct.unpack('<d', b[o:o + 8].ljust(8, b'\x00'))[0]
 
 
+class TierB(Exception):
+    """Not a common-format dialogue stream - do NOT walk it.
+
+    Tier B files open with a 24-byte printable ASCII header instead of a tag.
+    Walking them as tags produces plausible-looking but meaningless node counts,
+    so they are classified, never parsed.
+    """
+
+
 def check_header(buf):
     """FUN_14038958: buffer[0] must equal the supplied size."""
     if len(buf) < 8:
@@ -61,6 +73,15 @@ def check_header(buf):
     if size != len(buf):
         raise CsError('header_word_0 %d != size %d' % (size, len(buf)))
     return size, first
+
+
+def classify(buf):
+    """Return 'A' (common dialogue) or 'B'. Tier B is never walked."""
+    if _u32(buf, 4) == TIER_B_FIRST_TAG:
+        return 'B'
+    if _u32(buf, 4) != TIER_A_FIRST_TAG:
+        return 'A'   # unknown first tag: still a tag stream, walk it
+    return 'A'
 
 
 def pass1_scan(buf):
@@ -266,8 +287,11 @@ def _resolve(nd, off, oor):
 
 def read_cs(buf):
     size, first = check_header(buf)
+    if classify(buf) == 'B':
+        return {'size': size, 'first_tag': first, 'tier': 'B', 'pass1': [],
+                'end': None, 'nodes': [], 'out_of_range_links': []}
     recs, end = pass1_scan(buf)
     nodes = pass2_populate(buf)
     oor = phaseC_resolve(nodes, len(nodes))
-    return {'size': size, 'first_tag': first, 'pass1': recs, 'end': end,
+    return {'size': size, 'first_tag': first, 'tier': 'A', 'pass1': recs, 'end': end,
             'nodes': nodes, 'out_of_range_links': oor}
