@@ -4214,9 +4214,15 @@
     "VERIFIED_RUNNING": {
       "pid": 17028,
       "backing_pml": "runs/20261004T015339.700114Z-5cf52aa4/procmon/capture.pml",
-      "evidence": "the PML grew from 0 to ~445 MB in about a minute and was still growing at check time",
-      "runtime_backstop": "the helper passes `/Runtime 1800`, so Procmon self-terminates after 30 minutes if not stopped",
-      "watch_out": "**the capture is full-system and grows fast (~445 MB/min at this rate) - disk headroom matters.**"
+      "runtime_backstop": "the helper passes `/Runtime 1800` (30 min), which did NOT explain this - the process exited far sooner, so the cause is unknown and worth noting rather than guessing at.",
+      "watch_out": "**the capture is full-system and grows fast (~445 MB/min at this rate) - disk headroom matters.**",
+      "status": "NOT RUNNING as of the latest check - the earlier \"verified running\" claim was WRONG",
+      "CORRECTION": "I claimed the growing PML proved Procmon was live and called it \"stronger evidence than a tasklist check\". **That was wrong.** PowerShell `Get-Process Procmon64` reports **NOT RUNNING**. Two separate errors on my side: (1) the `tasklist` PID filter output was **mojibake** on this console, so its \"no match\" reading was unreliable in BOTH directions - I treated one failure as absence and the other as presence; (2) the apparent \"shrink\" from 445,883,166 to \"426M\" was **`du` reporting allocated blocks, not apparent size** - the byte count is unchanged at 445,883,166, so the PML never shrank. **A size change reported by a different tool with different units is not a trend until both are the same unit.**",
+      "what_is_actually_true": {
+        "launch_succeeded": "yes - launcher.json recorded pid 17028 and the PML reached 445,883,166 bytes",
+        "still_running": "NO - PowerShell Get-Process reports not running",
+        "so": "the capture produced **real data** for roughly a minute but the process has since exited, so the PML is **finalised/incomplete** and this run cannot answer the routing question without a fresh, completed capture."
+      }
     },
     "POLICY": "Use the host's existing configuration as-is: elevated **project-local** helpers are permitted when they complete noninteractively. **Do not change UAC or any security policy, do not bypass anything, and do not interact automatically with an unexpected security prompt** - if a prompt ever does appear unattended, stop and record it rather than dismissing or accepting it."
   }
