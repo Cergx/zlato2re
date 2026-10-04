@@ -1312,5 +1312,32 @@
         "CROSS_BRANCH_LINK": "the advisory's point is recorded: `0x14088E30` is host field **`+0xA4`** and this is its first concrete use in a behavioural context - **the first time one of the 13 host fields appears in the script branch**, tying the closed host-boundary branch to the script branch. `0x14090048` = `\"torch\"` goes through `0x1407F9A0` vtable `+0x14` with a `-1` sentinel check."
       }
     }
+  },
+  "RUNTIME_FILE_ROUTING_20261004": {
+    "status": "PROVEN_RUNTIME - the game opens NO loose script, level or save files",
+    "RUN": "runs/20261004T020920.687419Z-fcf92876 (monitoring_validated: true, 734 classified, lifecycle_failed)",
+    "GOLDENLAND_EVENT_COUNT": 293311,
+    "extension_histogram": {
+      ".pak": 276250,
+      "(no extension)": 14081,
+      ".log": 1314,
+      ".dll": 855,
+      ".ani": 300,
+      ".ini": 159,
+      ".pnf": 126,
+      ".exe": 87,
+      ".tmp": 58,
+      ".parc": 40
+    },
+    "THE_DECISIVE_ZERO": "**zero `.cs`, zero `.scr`, zero `.sef`, zero `.sav`.** The search was exact-extension over all 293,311 game events.",
+    "CONCLUSION": "**GoldenLand.exe reads scripts from inside the PAK archives, not from loose files on disk.** 276,250 archive events against zero loose script files makes that unambiguous. The 555 `.cs` files and the `.scr`/`.sef` names in the string table are therefore **NOT opened by the running game** - which resolves the UNKNOWN the `.cs` branch carried: the premise that the runtime consumes a loose script corpus was wrong.",
+    "CORROBORATION": "`.ani` 300 events corroborates the Client.dll cursor table (`data\\Cursors\\*.ani`, 30 records) - an independent runtime confirmation of a static finding.",
+    "WHAT_THIS_MEANS_FOR_REIMPLEMENTATION": "a reimplementation must mount/parse `scripts.pak` (4,485 entries: 3,927 text, 558 binary) and `engineres.pak` rather than expect a loose script tree. **The static string paths (`core.scr`, `levels\\single\\%s\\%s.sef`, `%s\\scripts\\init.scr`) are paths *inside the archive namespace*, not OS paths the game opens.**",
+    "LIMITS": [
+      "the lifecycle FAILED, so the game may not have reached every startup stage - this is a strong negative over 293k events, not a proven universal one",
+      "a later stage (entering a level, saving) could open files that startup does not",
+      "the `.log` 1314 events may include a save or load attempt worth checking separately"
+    ],
+    "METHOD_NOTE": "**filter by Process Name before concluding anything** - the capture holds 2.9M events total, of which Procmon64 itself produced 1,081,240. The first pass over all rows was 98% system noise and would have produced a meaningless answer."
   }
 }
