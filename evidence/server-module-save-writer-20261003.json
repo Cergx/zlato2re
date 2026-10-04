@@ -1488,6 +1488,16 @@
             "why_the_grammar_survives_anyway": "`FUN_14006900(parser, tag)` **searches for a named tag**: it tokenises and inlined-`strcmp`s each token, calling `FUN_140067E4` on a match and `FUN_14006364` (push the token back) otherwise. **A `//48` token simply never matches and is skipped.** Comments are tolerated by the SEARCH shape, not by any comment handling.",
             "FIDELITY_DIFFERENCE__IMPORTANT": "**this does NOT generalise to the positional grammar.** A positional reader like `cell_groups:` (`name:` `{` `position` `direction` `}`) advances by expect-literal and would **NOT** skip a stray token the same way - an inline comment there would desynchronise it. **So \"comments are harmless\" is true only for the tag-SEARCHING handlers, not for the positional ones.** An implementer must not carry that assumption across grammar shapes.",
             "STATUS": "**the persons grammar is now fully corroborated; no open comment-handling question remains.**"
+          },
+          "KEYWORD_MATCHER_0x14006544": {
+            "signature": "int __thiscall FUN_14006544(void *this, byte *tag, int arg_reset, int arg_mode)  — 263 bytes",
+            "arg_reset__IS_A_STREAM_REWIND": "**`arg_reset != 0` does NOT mean \"required, fail if missing\" - it REWINDS the stream:** `this[0x110] = 0` (read cursor to buffer start) and this[0x118] = 0` (clear EOF). That is why `res_name:` is called with reset=1: it must be found from the beginning. Later optional keys use reset=0 and continue from the cursor. **My earlier description of this argument as a \"required\" flag was wrong.**",
+            "arg_mode__TWO_SEARCH_STRATEGIES": [
+              "**`mode == 0`: `strstr` over the RAW BUFFER** - `strstr(this[0x110] + this[0x10C], tag)`. On a hit it sets `this[0x110] = hit - this[0x10C]` and tokenises. **This is a SUBSTRING match anywhere in the buffer, not a whole-token match** - a fidelity subtlety an implementer must reproduce (a shorter tag can match inside a longer identifier).",
+              "**`mode == 1`: SEQUENTIAL token loop** with the inlined exact `strcmp` against the tag, continuing until a match or EOF."
+            ],
+            "SILENT_SKIP__NOW_PROVEN_FROM_THE_BODY": "**In `mode == 1` a non-matching token is simply consumed and the loop continues** until the tag is found or `this[0x118]` (EOF) is set. **That is the silent skip, and it is now proven from the body rather than inferred from call sites.** It is what lets the person grammar tolerate 11,306 whole-line `//` comment tokens - and it is why \"comments are harmless\" holds ONLY for tag-searching handlers, not for the positional `cell_groups:` grammar.",
+            "IMPLICATION_FOR_THE_PORT": "a faithful person parser must **search for a named tag**, not read positionally, and must implement whichever strategy the call site passes - `strstr` substring search for `mode=0`, exact token compare for `mode=1`."
           }
         }
       },
