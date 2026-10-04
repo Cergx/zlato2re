@@ -1042,7 +1042,7 @@
             "0x14088E08 +0x4C": "1 / 1",
             "0x14088DF0 +0x70": "1 / 1",
             "0x14088DEC +0x74": "1 / 1",
-            "0x14088E20 +0x10": "**1 store / 0 loads - WRITE-ONLY**"
+            "0x14088E20 +0x10": "1 store / 0 direct loads - **consumed at 0x1405CC87 by `push eax`** (load 0x1405CC7F -> store 0x1405CC82 -> push)"
           },
           "USAGE_TIERS": {
             "very hot": "E24 (261), E30 (137) - the factory/create-drain pair and its +0xA4 companion",
@@ -1053,7 +1053,7 @@
           },
           "WHAT_THIS_DOES_NOT_ANSWER": "a write census says **who populates** each member, **not what a caller does with a slot-11 return value**. The open question - is slot 11's bit SET or merely TESTED - needs the instruction **after** each `calll *0x2c(%eax)` (a `sete`/`setne`/`setl` means set; a bare `test`+branch means only tested). Not answered here.",
           "KEY_FINDING_corrected": "**Every member has exactly one store** (its GetServerAPI copy), so the census is internally consistent. Usage tiers: E24 261 loads, E30 137, E2C 36, DFC 24, E28 12, E0C 7, DF4 4, DE4 2, E10/E08/DF0/DEC 1 each, and E20 0 direct loads. **E20 is NOT unused - see CORRECTION_not_write_only.**",
-          "zero_loads_meaning": "**0 direct loads means \"never loaded directly from the global\", NOT \"unused\".** Only E20 scored zero, and it is consumed via the register.",
+          "zero_loads_meaning": "**0 direct loads means \"never loaded directly from the global\", NOT \"unused\".** Only E20 scored zero; it is consumed through the register it was stored from, as a call argument. A reader must not see the old WRITE-ONLY label - the table row now carries the consumer.",
           "CORRECTION_not_write_only": "**\"never read / carries no behaviour\" was WRONG — it is a property of my metric, not of the field.** The load census counts only *direct global loads* (`movl ADDR, %reg`). Here the value is consumed **immediately, via the register that was just stored**:\n  0x1405CC7F  mov eax, [edx + 0x10]\n  0x1405CC82  mov dword ptr [0x14088E20], eax\n  0x1405CC87  push eax\nSo `0x14088E20` is **cached for later and consumed immediately as an argument**. Do not drop this member, and do not read \"0 loads\" as \"unused\" for any global whose value flows through a register.",
           "GENERAL_LESSON": "**a direct-global-load census misses register-forwarded uses.** A member with 0 loads can still be live via the register it was stored from. Before calling anything unused, read the instructions after its store."
         }
