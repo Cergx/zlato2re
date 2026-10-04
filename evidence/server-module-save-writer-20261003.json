@@ -1153,6 +1153,20 @@
         "SO_this_may_be_the_scr_parser": "`0x14006544` is a **script key/token matcher** and this loop is the script parser's main dispatch. **If so, the `.scr` parser the project has chased for many iterations is here**, and its grammar is the keyword set above.",
         "OPEN_scr_vs_sef": "The literal paths are **`.sef`** (`levels\\single\\%s\\%s.sef`, `levels\\multiplayer\\%s\\%s.sef`) while the grammar looks script-like and `core.scr` is its companion. **Whether `.sef` and `.scr` share one parser is not settled by these bytes.** Two readings remain open: one parser serving both, or `.sef` being a level-data dialect of the same grammar. **Do not assert they are the same file.**",
         "the_sef_format_is_named": "**`.sef` is now a named level-file format**, alongside `core.scr`. The project had no name for it before this."
+      },
+      "TOKEN_MATCHER_0x14006544": {
+        "status": "PROVEN_STATIC - the script token matcher, mechanically specified",
+        "SIGNATURE": "`this` in `ecx` (saved to `ebp`); two stack args - `[esp+0x24]` the keyword literal (NULL when skipping) and `[esp+0x28]` a mode flag, both pushed as `1` by the loop.",
+        "SCRIPT_OBJECT_STATE": "**two string cursors live at `+0x110` and `+0x118`** on the parse object. When the keyword argument is non-NULL both are **zeroed** (`0x1400656B movl %ecx,0x110(%ebp)` / `0x14006573 movl %ecx,0x118(%ebp)`) - i.e. a match attempt rewinds the parser.",
+        "THE_MATCH": "`0x1400658D pushl $0x0 / pushl $0x14088AE0 / calll 0x1400664C` obtains a token into the global buffer **`0x14088AE0`**, then `0x140065A4` runs an **inlined byte-by-byte strcmp**: `movb (%edi),%dl / cmpb (%esi),%dl / jne / orb %dl,%dl / je MATCH / addl $2 / ... / jne`.",
+        "MATCH_RULE": "**EXACT, case-sensitive, whole-token equality** - there is no prefix rule and no case folding. So `cell_` in the literal block is a distinct token or a prefix used by a different code path, **not** evidence of prefix matching.",
+        "REIMPLEMENTATION_SPEC": "the script parser is `loop { token = next(); if strcmp(token, keyword) == 0 -> dispatch }. **A reimplementation can follow this exactly.** The only open part is what `0x1400664C` (the tokeniser) accepts as a token boundary.",
+        "CURSOR_LAYOUT": "`+0x110` and `+0x118` are the two cursors; they are the observable parse state and a candidate layout target for the script object.",
+        "NOT_YET_DECODED": [
+          "0x1400664C - the tokeniser that fills 0x14088AE0",
+          "the handlers 0x14031844 (cell_groups:) and 0x140319A0 (points_entrance:)"
+        ],
+        "STILL_OPEN_from_last_turn": "whether `.sef` and `.scr` share this parser. **This decode does not settle it** - it shows the matcher, not which files reach it."
       }
     }
   },
