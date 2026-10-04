@@ -76,5 +76,11 @@
     "model_status": "**the portable parser stores the quoted token VERBATIM**, which matches 8339/8388 corpus values. **This is NOT a proven match to native behaviour - it is a divergence risk, not a divergence.** The 49 files that DO carry `.wav` are exactly the cases where the two could differ, and the model is UNVERIFIED there. **Do not call the model complete on wave paths until the vtable callee is decoded.**",
     "why_it_cannot_be_inferred": "if the loader appended unconditionally, `snow_1.wav` would become `snow_1.wav.wav`; so it must either detect an existing extension or the 49 files use a different convention. **The corpus cannot distinguish these - only the callee can.**",
     "pssh_note": "**\"one block per file\" holds for `.ssh` ONLY.** The excluded `.pssh` file contains ~9 top-level blocks, so widening scope to `.pssh` would need a different shape assumption."
-  }
+  },
+  "UNRESOLVED__DO_NOT_CALL_THIS_SLICE_NATIVE_COMPLETE": [
+    "**`FUN_120E709B`** - the string->float converter behind `vol`/`eax_factor`. Undecoded, so EXPONENT support and malformed-input behaviour are UNPROVEN. The charset contains no `e`, so an exponent char would be skipped like any other non-digit - but that is inference from the charset, not from the converter.",
+    "**`wave` value semantics.** The parser stores the quoted token VERBATIM at `replay/shader_script.py:165`. `.wav` and `.ogg` sit in the SAME keyword table at `0x1213204C` that proved `3d` native, so the loader demonstrably has extension knowledge - but the branch resolves through an opaque vtable handle, so it is UNKNOWN whether the extension is appended here or resolved later in the sound system. **Corpus is split 8339 bare / 49 `.wav`.** Storing raw may well be correct at parser level; **that is a legitimate answer but it is NOT established.**",
+    "**The single `.ssh` file lacking min_dist/max_dist/eax_factor** - which keys are genuinely optional versus merely present everywhere is not fully separated from the seeded-default mechanism.",
+    "**`.pssh` is excluded.** It contains ~9 top-level blocks, so \"one block per file\" is an `.ssh`-only claim."
+  ]
 }

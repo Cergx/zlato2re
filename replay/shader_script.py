@@ -27,8 +27,8 @@ wave       REPEATED: read quoted, converted by a vtable call to a handle, append
 loop       DERIVED as well as read: once any earlier `wave` has been appended, a
            subsequent `wave` forces loop = 1 regardless of any `loop` key.
 
-NOT IMPLEMENTED, deliberately
------------------------------
+UNRESOLVED (not implemented, not guessed)
+----------------------------------------
 FUN_120E709B (the string->float converter) is undecoded, so exponent support and
 malformed-input behaviour are UNPROVEN. Nothing here invents them.
 """
@@ -162,6 +162,12 @@ def parse_shader(data: bytes, wave_capacity: int = 4096) -> Shader:
             if len(sh.waves) >= wave_capacity:
                 sh.wave_capacity_overflow += 1        # dropped silently, as native
             else:
+                # UNRESOLVED: stored VERBATIM, with no extension handling. `.wav`
+                # and `.ogg` sit in the native keyword table at 0x1213204C, so the
+                # loader may resolve the extension behind the vtable handle. The
+                # corpus is split (8339 bare / 49 with .wav), so this matches 99.4%
+                # of real content but is NOT proven against native. Do not treat as
+                # complete - see evidence client-shader-20261004 UNRESOLVED list.
                 sh.waves.append(rest[i + 1].decode('cp1251', 'replace')
                                 if i + 1 < len(rest) else '')
                 if sh.loop == DEFAULT_LOOP and len(sh.waves) >= 2:
