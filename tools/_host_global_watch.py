@@ -208,14 +208,19 @@ def main():
                     if eip:
                         path, base = module_owner(pi.process, eip)
                         ret = None
+                        arg1 = arg2 = None
                         if CODE_WATCH:
                             esp = get_esp(ev.tid)
                             if esp:
-                                rb = read_bytes(pi.process, esp, 4)
-                                if len(rb) == 4:
-                                    ret = int.from_bytes(rb, 'little')
+                                rb = read_bytes(pi.process, esp, 16)
+                                if len(rb) == 16:
+                                    ret = int.from_bytes(rb[0:4], 'little')
+                                    arg1 = int.from_bytes(rb[4:8], 'little')
+                                    arg2 = int.from_bytes(rb[8:12], 'little')
                         rec = {'n': len(hits) + 1, 'tid': int(ev.tid), 'eip': hex(eip),
                                'caller_ret': hex(ret) if ret else None,
+                               'arg1_esp4': hex(arg1) if arg1 else None,
+                               'arg2_esp8': hex(arg2) if arg2 else None,
                                'module': path, 'module_base': base,
                                'bytes_at_eip': read_bytes(pi.process, eip, 8).hex(' '),
                                'E20': read_bytes(pi.process, 0x14088E20, 4).hex(' '),
