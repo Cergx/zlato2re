@@ -1351,8 +1351,23 @@
             "the return convention of `0x14074330` beyond the nonzero=skip branch",
             "the remainder of the function past `0x14031B4C`"
           ],
-          "IMPLEMENTABLE": "**Both block parsers are now implementable without the disassembly.** `cell_groups:` -> `name:` `{` `position` `direction` `}`, 12-byte (x,y,direction) records, silent skip on unknown keyword, `}` returns. `points_entrance:` -> `name:` `{` `cell_` triple (x,y,z), stride 12, capacity 50, `}` returns."
-        }
+          "IMPLEMENTABLE": "**`cell_groups:` (`0x14031844`) is implementable without the disassembly.** **`points_entrance:` is NOT yet** - its *control flow, keyword sequence, value arity, stride and capacity* are all recovered, but **the absolute base offset of the record array was never captured**, so the store instructions cannot be written. **I previously claimed both were implementable; that was wrong.** It becomes implementable once the base is pinned. (Claiming \"implementable\" while the OPEN list contradicts it is the same annotate-beside error I have been correcting all session.)",
+          "WHAT_IS_AND_ISNT_KNOWN": {
+            "KNOWN": [
+              "loop structure and both exits (`}` ends the block; EOF exits)",
+              "keyword sequence: `name:` -> `{` -> `cell_` -> triple",
+              "the value arity is THREE (x, y, z) from `0x14006BF4`",
+              "record stride 12 (SIB displacements 0 and 4 off `ebx+esi`)",
+              "count `[obj+0x190]`, capacity `[obj+0x194]` = 50, full -> skip append"
+            ],
+            "MISSING_FOR_IMPLEMENTATION": [
+              "**the absolute base offset of the array in the object** - the stores are `(%ebx,%esi,1)` and `0x4(%ebx,%esi,1)`, where `esi` is pre-scaled to `12*index`; the constant that turns that into an object offset was not read",
+              "the exact pre-scaling instruction for `esi` (it is inside the undecoded tail past `0x14031B4C` or earlier in the range)",
+              "`0x14074330`'s return convention beyond the nonzero=skip branch"
+            ]
+          }
+        },
+        "points_entrance_STATUS": "**grammar recovered, not yet implementable.** `cell_groups:` is the one that is complete."
       }
     }
   },
