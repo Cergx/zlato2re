@@ -1105,6 +1105,6 @@
       "0x14091B10 RS_StartDialog": "1 ref - PASS"
     },
     "THE_REGISTRAR": "**0x1406BE8C is the dialogue string registrar** - 110 of the 421 string-block references call it (it also accounts for 110 of the 112 total, so it is almost exclusively a string-table writer). Other callees are minor: `0x14074260` x6, `0x1406AD5A` x5, `0x14005E78` x4, `0x1400607C` x2, `0x14004F64` x2.",
-    "CORRECTION_the_wb_claim": "`\"wb\"` at 0x1408C01C is a **generic fopen mode**, and its \".cs opening path\" association is **UNVERIFIED** - I asserted it from a single adjacent push. It belongs to the key block alongside `\"int\"`, which reads as settings/file plumbing, not dialogue."
+    "METHOD": "searched immediates across the whole `.data1` VA range `$0x1408` **and** `$0x1409` (a `$0x1408`-only pattern would miss every dialogue string, which all sit at `0x14091xxx`)."
   }
 }
