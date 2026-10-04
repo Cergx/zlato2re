@@ -383,6 +383,11 @@
             "TWO_MORE_CORROBORATIONS": "- **the vtable written at `[ecx]` matches the early Server API note exactly**: `[+4]=0x1405CD60`, `[+8]=0x1405CB94`, `[+0xC]=0x1405CBC4` (first zeroed at `0x1405CC27..0x1405CC32`, then filled at `0x1405CC3B..0x1405CC49`).\n- **`push 0x6060 / call 0x140057CC`** at `0x1405CCDB/0x1405CCE0` - **the `0x6060` allocation size recorded in the early Server API notes**, reproduced in code.",
             "conclusion": "**`FUN_1405CBF0` is the single point where the passed-in host object is decomposed into module globals.** Three independent early-slice observations (the host copy table, the vtable entries, and the 0x6060 allocation) all land on this one function, which is strong mutual confirmation rather than a single lucky hit."
           }
+        },
+        "HOST_BINDING_CALLERS__NOT_REACHABLE_STATICALLY": {
+          "MEASURED": "searched all of `.text`/`.text1` for **any** instruction referencing `0x1405CBF0` (not just `call`): **ZERO hits** - the address is never taken either, so it cannot be invoked via a register or vtable slot from inside this module. Combined with zero exports and no game-DLL imports, **there is no static route from Server.dll to `FUN_1405CBF0`.** For reference the module does use indirect calls heavily (`call [eax+0x10]` x142, `call [edx+8]` x103, `call [eax+0xCC]` x83, `call [eax+0x14]` x57), so indirect dispatch is real here - just never to this address.",
+          "IMPLICATION": "**either `FUN_1405CBF0` is dead code inside Server.dll, or its caller is outside the module and reaches it by an address resolved at runtime.** The second option would require an out-of-module writer that knows Server.dll's internal VA, which is possible if the game resolves module bases itself.",
+          "TENSION_NOT_RESOLVED": "**an unresolved inconsistency worth recording rather than smoothing over:** the host globals are READ at 12 sites but are written only here, at an unreachable address. **If this function never runs, those reads would dereference a CRT-zero global.** Either the function does run (via a route not visible statically), or the globals are populated by a mechanism outside this module. **Do not assume either.**"
         }
       }
     },
