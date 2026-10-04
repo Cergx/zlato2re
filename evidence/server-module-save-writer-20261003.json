@@ -1088,5 +1088,27 @@
     "tags_NOT_found_as_strings": "**only 5 of the 10 known tags exist as literals** in `.rdata`/`.data`/`.data1`: BT_VARS, BT_INFO, BT_HERO, BT_SCRN and BT_ENTS are **absent**. Either they are written as inline immediates, constructed at runtime, or spelled differently in the image. **Do not conclude the image lacks them** - the search covered only NUL-terminated literals in those three sections.",
     "next": "decode 0x14032488 and its two siblings to get each chunk's field layout, and find how BT_VARS is identified given it has no string literal.",
     "method_note": "written as `.tmp/btvars.py` and run directly - a third heredoc escaping bug today (`\\t`, `\\[`, then `ensure_ascii`) cost a turn each. **Put analysis scripts in files; there is no shell layer to mangle them.**"
+  },
+  "SAVE_TAG_SLOT_TABLE_8BYTE": {
+    "status": "PROVEN_STATIC - the save-chunk tags form a fixed 8-byte space-padded slot table",
+    "CORRECTS_my_previous_note": "I recorded \"only 5 of the 10 known tags exist as NUL-terminated literals\" and that BT_VARS, BT_INFO, BT_HERO, BT_SCRN, BT_ENTS were absent. **That was wrong.** They all exist; three of them end in a **space rather than NUL**, so a NUL-terminated search missed them.",
+    "the_table": {
+      "0x1408FF64": "BT_SCRN  (8 bytes, space-padded)",
+      "0x1408FF6C": "CRN    ",
+      "0x1408FF70": "BT_INFO ",
+      "0x1408FF7C": "BT_VARS ",
+      "0x1408FF88": "BT_TRIBE",
+      "0x1408FF94": "BT_DIARY",
+      "0x1408FFA0": "BT_HSTRY",
+      "0x1408FFAC": "BT_HERO "
+    },
+    "also_present_further_out": "0x1408FFF8 `BT_ENTS` (outside the contiguous block)",
+    "immediately_following_the_table": [
+      "Saves\\slot%d.sav",
+      "Game was saved to file: \"%s"
+    ],
+    "FORMAT_SIGNIFICANCE": "**tags are 8-byte space-padded slots, not NUL-terminated C strings** - only the last slot in the run happens to carry a NUL in the gap. This independently corroborates the save-format finding that every chunk is `[8-byte tag][u32 payload_len][payload]` with the tag field exactly 8 bytes, and it explains the earlier \"BT_TRIBE is seven visible characters plus NUL\" observation as simply the one slot whose 8th byte is NUL.",
+    "REIMPLEMENTATION_NOTE": "a reader must **memcmp 8 bytes**, not strcmp; `BT_INFO` and `BT_INFO ` are distinct 8-byte patterns and padding matters.",
+    "METHOD_NOTE": "the failure was a search-form bug, not an absence: NUL-terminated search over a space-padded table. **Search for the bare bytes too, and print the surrounding block - the ASCII dump showed the whole table in one line.**"
   }
 }
