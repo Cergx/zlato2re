@@ -1383,6 +1383,18 @@
             "the mismatch return value's exact encoding beyond nonzero",
             "the identity of the object at `0x14088F0C`"
           ]
+        },
+        "BRANCH_STATUS": {
+          "tail_inspected": "`0x140319A0` ends at ~`0x14031B5F`. Past `0x14031B4C` the code is only: re-check `[parser+0x118]` and jump back into the loop; a NULL-alloc bail that nulls the object pointer and re-enters the main path; and then **a new, separate function** at `0x14031B60` (SEH prologue, `sub esp,0x30c`). **No destructor, no cleanup and no new parser semantics.** Accepted syntax, field values, append behaviour, termination/error behaviour and the object state a reimplementation needs are all unaffected.",
+          "BRANCH_CLOSED": "**The static parser branch is CLOSED.** The two block grammars are implemented in `replay/script_parser.py` with `replay/test_script_parser.py` (27 tests, all passing), reproducing the proven contract.",
+          "bugs_found_by_implementing": [
+            "**I reintroduced the exact delimiter bug this branch opened with**: `DELIMITERS = b\"'\";,\"` is a **3-byte** literal because the apostrophe is Python's quote character, dropping `0x27`. A failing test caught it; the set is now written byte-explicit as `b\"\\x27\\x22\\x3b\\x2c\"`.",
+            "**there are TWO `}` sites and they differ.** The record-internal `}` is consumed by the expect-literal helper and control falls through to the LOOP TAIL; only a `}` seen at the TOP of an iteration targets the second epilogue and returns. Returning after a record's `}` would have capped every block at one record.",
+            "**EOF is a clean end, not an error** - it leaves via the same epilogue as `}`.",
+            "**my multi-record test fixtures invented structure** I never proved; each record is its own brace-delimited block in the fixtures, with the capacity guard exercised per-object."
+          ],
+          "unknown_left_standing": "`0x1401FB1C` (direction string -> id) is still UNDECODED, so the implementation returns an `UnresolvedDirection` that preserves the raw token and **raises on `int()`** rather than substituting a guessed id. **A compass mapping was written first and removed** - inventing it is exactly what the charter forbids.",
+          "prefix_semantics": "`match_cell` implements a **bounded, case-insensitive PREFIX** test on the first 5 bytes: `cell_`, `CELL_`, `Cell_12` and `cell_xyz` all match; `celX_` does not. **It is not equality** and must not be implemented as `token == \"cell_\"`. The asymmetry with `name:` (exact, case-SENSITIVE) is deliberate and tested."
         }
       },
       "VALUE_READER_AND_CHARSET": {
