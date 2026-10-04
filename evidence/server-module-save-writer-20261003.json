@@ -1181,6 +1181,28 @@
     "OPEN": "whether `init.scr` is the same format as the `.cs` corpus or a distinct init script; and the caller that supplies the `%s` root.",
     "CAVEAT": "this is a **string literal region**, so it shows the paths the module *uses*, not the code that uses them. The consumers are still unidentified - grep the disassembly for `$0x14090010` and `$0x14090034`.",
     "WITHDRAWN_over_reach": "**WITHDRAWN as over-reach.** An earlier note here said \"the dialogue corpus is `.scr`, not `.cs` - these are the engine script files opened at startup, and the 555 `.cs` files are a later layer\". **Two `.scr` literals cannot establish what the `.cs` files are, and calling them \"a later layer\" is a whole-game claim from a module-local find.** The role of the 555 `.cs` files is **UNKNOWN**. Possible readings that remain open: a different layer, a different module (Client.dll owns asset paths), or a tool-side format. **Do not settle it from these two strings.**",
-    "SCOPE": "module-local: this establishes what **Server.dll** names. It says **nothing** about the 555 `.cs` files, which may belong to another module or layer."
+    "SCOPE": "module-local to Server.dll. Says nothing about the 555 `.cs` files, whose role is UNKNOWN.",
+    "CONSUMERS_FOUND": {
+      "status": "PROVEN_STATIC - the script load chain, and a host member slot resolved",
+      "chain": [
+        "0x140333AE  pushl 0x1407F9A0          ; a module object",
+        "0x140333B4  pushl $0x14090010          ; \"scripts\\dialogs_special\\every.scr\"",
+        "0x140333BF  calll 0x14038BE4           ; register the script with the module",
+        "0x140333D6  movl 0x14088E30, %ecx     ; <- HOST MEMBER, field +0xA4",
+        "0x140333DC  movl (%ecx), %eax",
+        "0x140333DE  calll *0x58(%eax)          ; host vtable SLOT +0x58",
+        "0x140333E7  pushl %eax                ; its return value = the %s root",
+        "0x140333E8  pushl $0x14090034          ; \"%s\\scripts\\init.scr\"",
+        "0x140333EE  calll 0x1406AD5A           ; formats and resolves the path",
+        "0x14033432  pushl $0x14090048          ; \"torch\"",
+        "0x1403343F  calll *0x14(%eax)          ; module vtable slot +0x14",
+        "0x14033442  cmpl $-0x1, %eax           ; compared against the -1 sentinel"
+      ],
+      "RESOLVES_0x14088E30": "**host member `0x14088E30` (field `+0xA4`) dispatches vtable slot `+0x58`** and its **return value is the corpus root path** handed to the `%s\\scripts\\init.scr` format. It was previously only counted (137 loads, no known slot), so this is the first concrete contract for it: **it is a root-path provider**, not a table.",
+      "CONFIRMS_the_printf_reading": "`%s` is genuinely filled at runtime from a **host interface call**, not a compile-time string - the earlier reading of it as a printf format is now proven end to end.",
+      "THE_CS_QUESTION_ANSWERED": "`0x1406AD5A` - the callee that formats the script path - is also one of the top callees of the `.data1` string block (x5 in that census). So **the string block and the script loader are the same subsystem**. The block is a **script/symbol name table** feeding `0x14038BE4`/`0x1406AD5A`, which resolves the mystery of what consumes it - and it says **nothing** about the 555 `.cs` files, whose role remains UNKNOWN.",
+      "ALSO_SEEN": "`\"torch\"` at `0x14090048` is passed to a module vtable call at slot `+0x14` whose result is compared against `-1` - the same not-found sentinel seen at the slot-11 sites.",
+      "STILL_LOCAL": "this identifies the **loader**, not the `.scr` parser: `0x14038BE4` registers a path, and what parses its contents is still unidentified."
+    }
   }
 }
