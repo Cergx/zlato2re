@@ -524,7 +524,20 @@
         "why_both_prior_hypotheses_failed": "a **branch** does exist in that window (je/jne, but only the scan loop's own back-edge - it does not divert the object pointer); and **alias tracking failed** because the copy is on the STACK, not in another register. Neither hypothesis looked at stack traffic.",
         "also_confirms": "this site is a **+0x04 dispatch with three pushes (0, 0, strlen+1) that stores eax** - the universal contract, independently reproduced at a third site.",
         "fix_for_the_scanner": "treat `mov [stack], reg` as a definition of reg and `mov reg2, [stack]` as a redefinition of reg2 - i.e. model the stack slot as an alias target. Expect the other two chain-breaks (0x140075BA, 0x1403E4D6) to share this shape.",
-        "status_of_slot_map": "the 3 sites are recoverable; the slot map is still **two slots** unless relinking the spill reveals a new one. Coverage would become 261/261."
+        "status_of_slot_map": "the 3 sites are recoverable; the slot map is still **two slots** unless relinking the spill reveals a new one. Coverage would become 261/261.",
+        "AUTOMATION_ATTEMPT_FAILED": {
+          "status": "PARTIAL - the CAUSE is proven by direct decode, but the scanner fix did not take effect after 4 attempts",
+          "attempted": [
+            "detect `mov [stack], objreg` forward from the load (spill detection windowed backwards first - wrong side)",
+            "treat `mov reg2, [stack]` as a reload (condition required dst == objreg, but the reload destination is a DIFFERENT register, so it never fired)",
+            "accept the reload from any register",
+            "scan the spill window forward rather than backward"
+          ],
+          "net_effect": "site count unchanged at 87 and the same distribution - the fix is a no-op as written",
+          "what_is_STILL_SOLID": "the chain-break CAUSE is **PROVEN_STATIC by direct decode of 0x14005F0E**: the object is spilled to [esp+4], the NUL-scan loop clobbers edx via dh/dl, and it is reloaded from the slot before the vtable load. That finding does not depend on the scanner.",
+          "what_remains": "the scanner still reports 258/261 coverage because it does not model stack traffic. Recovering the 3 sites needs a spill-aware dataflow (a stack-slot map, not a register set), which is a bigger change than a patch and should be done deliberately, not by further guessing.",
+          "cost_lesson": "four successive patches to a dataflow heuristic produced no behavioural change and the control never flagged it - the control only proves the KNOWN site still classifies correctly, not that the new rule fires anywhere. **A no-op fix is indistinguishable from a working one unless you assert it changed something.**"
+        }
       },
       "ALIAS_TRACKING_note": "alias tracking in REGISTERS was a no-op and is superseded as the explanation - the copy lives on the STACK. Kept as history because the rejection is what pointed at stack traffic."
     }
