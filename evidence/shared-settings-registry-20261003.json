@@ -889,6 +889,28 @@
           "what ebx (stored into 0x14088E24 at 0x1405CC68) is - it is saved at [ebp-0x1C] and so is live from before this point",
           "whether [ebp+0xc] (arg 2) is a second host object"
         ]
+      },
+      "0x14088E10_IS_NOT_UNUSED": {
+        "status": "PROVEN_STATIC - it has real references; it is NOT dead",
+        "reference_counts_in_text": {
+          "0x14088DFC": "25 refs",
+          "0x14088E0C": "8 refs",
+          "0x14088DF4": "5 refs",
+          "0x14088DE4": "3 refs",
+          "0x14088E10": "2 refs @ 0x1402B434, 0x1405BC9C",
+          "0x14088E08": "2 refs",
+          "0x14088DF0": "2 refs",
+          "0x14088DEC": "2 refs"
+        },
+        "finding": "0x14088E10 has **two** references, one of them (0x1402B434) far from the GetServerAPI copy at 0x1405CC9A. So it is **not** an unused leftover and should stay in the model. The earlier plan to \"drop it if unused\" is answered: it is used.",
+        "DISPATCH_METRIC_IS_INVALID": {
+          "status": "MY TOOL WAS BROKEN - do not read any dispatch count from this turn",
+          "symptom": "the scan reported 0 dispatch sites for objects I had already proven dispatch (e.g. 0x14088DF0)",
+          "cause_1": "a 10-byte lookahead is too short for the `mov reg,[global]` -> `mov tmp,[reg]` -> `call [tmp+imm]` shape, so widening alone did not fix it",
+          "cause_2": "**the real error**: the byte-hit offset is the DISPLACEMENT, i.e. the middle of the instruction. Disassembling from there desynchronises, which is why even the 40-byte window emitted nonsense like `call [ebp+0x18]` for a site already known to be a dispatch",
+          "so": "reference COUNTS above are valid; every dispatch number produced in this turn is discarded",
+          "how_to_do_it_properly": "snap each hit back to an instruction boundary (resynchronise by finding a preceding prologue or by decoding forward from the nearest known-good instruction start), then decode forward and look for `call [reg+imm]`"
+        }
       }
     }
   }
