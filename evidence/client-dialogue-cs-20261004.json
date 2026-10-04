@@ -94,5 +94,18 @@
       "the `17`/`18` fields and the 49 entries",
       "`param_3` / `p4` / `p5`; `0x41C`/`0x420` inside the `0x428` object (these two ARE set before the parse call, so they are confirmed node fields)"
     ]
+  },
+  "CONTAINER__OPCODE_TAGGED_STREAM__DECODED": {
+    "FUNCTION": "`FUN_1403E020(this, uint* buffer)` - the NORMAL path for all 549 valid files.",
+    "SHAPE": "```\nif (*(this+0xA8) != 0) { free(*(this+0xA8)); *(this+0xA8) = 0; }   // free previous buffer\n*(this+0xAC) = 0;                      // element counter\nuVar3 = *param_1;                      // header_word_0 = TOTAL SIZE = loop bound\nuVar11 = 4;                            // walk starts at offset 4 (after word_0)\nwhile (uVar12 = uVar11, uVar12 < uVar3) {\n    uVar7 = *(uint*)(uVar12 + param_1);  // read a dword\n    iVar13++; *(this+0xAC) = iVar13;     // count\n    uVar11 = uVar12 + 4;                 // advance exactly 4\n    switch (uVar7) { case 0: ... }        // DISPATCH ON THE VALUE\n}\n```",
+    "THE_CONTAINER_IS_AN_OPCODE_STREAM": "**not a header plus a string table - a flat sequence of 4-byte values, each DISPATCHED BY ITS NUMERIC VALUE through a `switch`.** The loop bound is exactly `header_word_0`, and offsets step by 4 from 4 to size.",
+    "word_1_IS_AN_OPCODE__NOT_A_COUNT": "**this finally explains `header_word_1`: it is the FIRST TAG/OPCODE of the stream, NOT a count.** 49 is simply opcode 49. **This independently confirms the earlier doubt** that a fixed 49 across 549 distinct scripts cannot be a table size - identical scripts have identical opcode sequences.",
+    "TIER_B__NOW_FRAMED_CORRECTLY": "Tier B's `header_word_1` is `0x5C5B5A68` = **1549490792 - an unknown opcode**, so it takes a different `switch` arm or falls through the default. **Tier B is now a precise question: what does the switch do with a tag it does not recognise?** Both tiers enter this same function; the divergence is in the dispatch.",
+    "object_fields": "**`this+0xA8` = owned buffer pointer (freed and replaced on each call); `this+0xAC` = element count.** Both are now identified.",
+    "still_open": [
+      "the full `switch` arm table (each opcode and its operands) - the decompile window closed at case 0",
+      "default/fallthrough behaviour for unknown tags (the Tier B question)",
+      "whether operands follow tags, or are fixed-width"
+    ]
   }
 }
