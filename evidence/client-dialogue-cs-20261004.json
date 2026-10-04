@@ -429,6 +429,13 @@
           "READOUT": "a watchpoint hit names the writing module and instruction directly. **Compare against the closed routes**: if the writer is inside Server.dll, one recorded negative is wrong and must be re-examined; if another module, the address came from an offset table that no literal search could find.",
           "SAFETY": "**disposable tree only; the authoritative install stays immutable.** Instrumentation must be reversible with verified cleanup; the experiment-owned process terminated only after ownership is verified.",
           "NOT_YET_RUN": "**this experiment has NOT been executed** - it is specified, not performed. **No claim about who writes the host global is made.**"
+        },
+        "HOST_BINDING__RUNTIME_RESOLVED": {
+          "RESULT": "**RESOLVED by runtime. A WOW64 hardware write-watchpoint on 0x14088E28, armed as soon as Server.dll was mapped, fired with:**\n- **watch value AT ARM TIME = 00 00 00 00** (the CRT zero) - so this is the FIRST write, not a later one\n- **first writer EIP = 0x1405CC7F**, module **Server.dll** (base 0x14000000)\n- bytes at EIP: 8b 42 10 a3 20 8e 08 14  (= mov eax,[edx+0x10] / mov [0x14088E20],eax)\n- value after the write: b0 13 5c 02 (non-null pointer)",
+          "CONCLUSION": "**EIP 0x1405CC7F is the instruction AFTER 0x1405CC7A**, which is  - **the store inside .** **So  DOES RUN: it is the live host-binding path, and the host is bound in-module.**",
+          "WHAT_WAS_WRONG": "**\"unreferenced code\" was true about references but wrong about liveness.** The function has no static reference in Server.dll, yet it executes - so its CALLER reaches it by a computed address, not a literal. **That is the reverse of the hypothesis I was chasing**: the address being computed is the binder's address, not the global's. **The host-global writer is therefore NOT external, and no launch-time mystery remains about who writes 0x14088E28.**",
+          "STILL_OPEN": "**who calls ** - now answerable by watching the CODE at 0x1405CBF0 rather than the global, which would name the caller. **That is the one remaining narrow question on the load side.**",
+          "EXPERIMENT": "tool  (new, this session); run against the DISPOSABLE tree only; debuggee terminated via the handle the script itself created (ownership by construction)."
         }
       }
     },
