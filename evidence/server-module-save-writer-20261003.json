@@ -1372,7 +1372,18 @@
             "NOT_STRIDE_12": "**stride is 8, not 12.** `cell_groups:` is the stride-12 layout (x, y, direction); this handler is not."
           }
         },
-        "points_entrance_STATUS": "**grammar recovered, not yet implementable.** `cell_groups:` is the one that is complete."
+        "points_entrance_STATUS": "**grammar recovered, not yet implementable.** `cell_groups:` is the one that is complete.",
+        "CELL_MATCHER_0x14074330": {
+          "identity": "**a hand-rolled, bounded, CASE-INSENSITIVE strncmp.** Prologue `push ebp / mov ebp,esp` then `[ebp+8]`=s1 (the token, esi), `[ebp+0xc]`=s2 (`\"cell_\"`, edi), `[ebp+0x10]`=n (ecx, = 5). **`n == 0` returns immediately.**",
+          "case_folding": "`mov bh,0x41` ('A'), `mov bl,0x5a` ('Z'), `mov dh,0x20`; each byte is bounds-checked against A..Z and **`add ah,0x20` folded** before the comparison. So matching **ignores case**.",
+          "RETURN_CONVENTION": "**`eax` = 0 means the first `n` bytes matched**; nonzero means mismatch. On a mismatch mid-loop it returns a nonzero value (`mov ecx,0xffffffff` / `neg ecx`). The caller `0x14031AEF` does `testl %eax,%eax / jne` -> **skip the record**, so **a match (0) proceeds to read the (x,y) pair and a mismatch skips it.** This confirms the branch polarity recorded earlier.",
+          "IMPORTANT_ASYMMETRY": "**`cell_` is matched CASE-INSENSITIVELY, but `name:` is matched CASE-SENSITIVELY** (inlined `strcmp` in both handlers). An implementer must reproduce that difference - it is not a single consistent rule across the grammar.",
+          "lazy_init": "`lea eax,[0x14088F0C]` / `cmp dword ptr [eax+8],0 / jne` is a **one-time initialisation guard**; on the not-yet-initialised path it builds `bh/bl/dh` in registers. The initialised object at `0x14088F0C` is **UNIDENTIFIED** - do not assume what it holds.",
+          "STILL_UNCHECKED": [
+            "the mismatch return value's exact encoding beyond nonzero",
+            "the identity of the object at `0x14088F0C`"
+          ]
+        }
       },
       "VALUE_READER_AND_CHARSET": {
         "status": "PROVEN_STATIC - both open items from the branch are now CLOSED",
