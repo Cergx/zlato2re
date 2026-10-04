@@ -445,6 +445,14 @@
             "0x14002294 mov esi,[0x14088E24] ; NUL-scan ; push 0,0,strlen+1 ; mov edx,[esi] ; call [edx+4]    <- slot +0x04"
           ],
           "why_it_matters": "**both slots belong to the SAME object and are used back to back in one function** - strong evidence they are one interface rather than two unrelated call sites. The function also gates on `[ebp+8] == 3` at 0x14002275."
+        },
+        "+0x08_TWO_SITE_CONFIRMATION": {
+          "status": "PROVEN_STATIC - the drain shape holds at TWO independent sites, so it is no longer a one-site inference",
+          "site_A": "0x1400179A - `mov eax,[edi+0xC] ; test/je ; push eax ; call [edx+8] ; mov [edi+0xC],0`",
+          "site_B": "0x14002281-0x1400228D - **the same sequence on a `[ebp+0xC]` field**: `mov eax,[ebp+0xC] ; test eax,eax ; je ; push eax ; call [edx+8] ; mov [ebp+0xC],0`",
+          "significance": "two different base registers (`edi` vs `ebp`-relative) and two different field locations produce the identical guard-push-call-clear sequence, so the shape belongs to the SLOT, not to one call site's local layout",
+          "upgrade": "slot +0x08 consume-and-clear: 1-site INFERENCE -> 2-site PROVEN pattern. Release vs dequeue vs destroy remains UNDISTINGUISHED.",
+          "remaining": "confirm across a sample of the remaining 169 sites of +0x08 and 86 of +0x04"
         }
       }
     }
