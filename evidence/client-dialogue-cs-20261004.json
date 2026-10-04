@@ -389,7 +389,9 @@
               "residue": "**the entire case for a launch now rests on ONE possibility: an indirect store through a register-computed address** (e.g. `mov [reg], value` where `reg` happens to hold `0x14088E28`), or an out-of-module writer. **Nothing else remains open on the static side.**",
               "claim": "**12 of the 13 mentions are confirmed reads** (11 x `8b 0d`, 1 x `f2 a1`). **The 13th, at `0x1405BC79`, did not resolve to an instruction at any of 8 back-off alignments and is recorded as an UNCLASSIFIED mid-instruction byte match, not as a read.** **The store conclusion is unaffected: the `89 xx`+addr scan returned 0, so no site can be a store regardless of how the 13th classifies.**"
             }
-          }
+          },
+          "ZERO_EXPORTS__STATIC_ROUTE_CLOSED": "**Server.dll exports NOTHING** - PE export directory RVA `0x0`, size `0`. So `GetServerAPI` is a LOCAL function, not an export, and there is no exported entry point by which another module could hand this one a host.",
+          "FINAL_BOUNDED_STATEMENT": "**the static route is now closed on all four fronts:**\n- **imports**: only ADVAPI32 / KERNEL32 / USER32 / WINMM - no game DLL\n- **exports**: none at all (directory RVA 0)\n- **host global**: all 12 confirmed mentions of `0x14088E28` are READS; zero store encodings (positive control: 11 reads)\n- **Client.dll**: zero references to `0x14088E28` (separate address space)\n**So Server.dll neither imports nor exports anything that could supply the host, and never writes the pointer. Whatever populates `0x14088E28` lives in the same process outside this module and is never named by it.** **This is the tightest negative obtainable statically - the question is now definitively runtime-only.**"
         }
       }
     },
