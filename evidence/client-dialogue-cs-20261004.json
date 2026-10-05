@@ -838,5 +838,12 @@
     "READING": "**both are UI, not the player in-world sprite.** hero_states is 30 uniform 464-byte images - a state/portrait strip consistent with a character-creation screen, and it matches the 30-entry interaction cursor table recovered earlier. hero_generator\\but\\ with l/p pairs reads as a **button/paperdoll generator** widget. **Neither is a walkable character sprite set** (persons.pak csx files run 57KB-679KB).",
     "STATUS__PLAYER_SPRITE_STILL_UNLOCATED": "the player in-world sprite has NOT been found. Ruled out so far, each by evidence rather than by name: persons.pak has no player entry by NAME (withdrawn as unscoped); the person schema has NO role flag across all 782 scripts (content-based, scoped); engineres hero_states/hero_generator are UI by size and naming pattern. wear.pak (6830 entries, grouped by weapon class) is the remaining untested candidate - the body may be assembled from equipment.",
     "METHOD_NOTE": "these two subtrees were visible in my own earlier engineres histogram and I waved them through as \"UI\". **A subtree whose name says hero is exactly the kind of thing not to file by name** - the same error as the persons.pak name search, in the opposite direction."
+  },
+  "ENGINERES_HERO_GENERATOR__CONFIRMED_UI_BY_STRUCTURE__BUTTON_CAPTIONS": {
+    "ALL_13_ENTRIES": "engineres\\hero_generator\\but\\1l.bmp, 1p, 2l, 2p, 3l, 3p, 4l, 4p (9772 bytes each) | closel.bmp, closep.bmp, okl.bmp, okp.bmp (6172 bytes each) | main.bmp (787,512 bytes, the generator panel background).",
+    "DECISIVE": "**the entry names are okl/okp and closel/closep - \"ok\" and \"close\" are UI BUTTON CAPTIONS.** Each of the 12 but\\ images is 162 x 53 px at 8bpp, which is a button, not a character. **l/p is the two-state suffix (light/dark or idle/pressed).**",
+    "CONFIRMS_PREVIOUS_READING": "this upgrades the previous \"reads as a button/paperdoll generator\" inference to a structural fact. **The player in-world sprite is NOT here.**",
+    "STILL_UNLOCATED": "the player walkable sprite remains unlocated. Ruled out: persons.pak (no role flag in any of 782 scripts, content-based); engineres hero_states (30 x 464-byte uniform images, a portrait strip) and hero_generator (button set, confirmed above). **wear.pak (6830 entries, grouped by weapon class) is the last untested candidate** - the player body may be assembled from worn equipment.",
+    "NOTE": "hero_states was ALSO only inferred, though its 30 uniform 464-byte entries are far less ambiguous than a name. It has not been decoded pixel-wise."
   }
 }
