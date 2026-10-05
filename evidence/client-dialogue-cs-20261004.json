@@ -599,14 +599,6 @@
     ],
     "SAFE": "Do NOT use Procmon in away mode: it UAC-elevates to load a kernel driver and the away user cannot confirm the prompt (AGENTS.md)."
   },
-  "PAK_READER__PORT__554_OF_555_PARITY_WITH_BURUTPAK": {
-    "BUILT": "replay/pak_reader.py - stdlib only (struct+zlib). Implements the measured layout: PAK | u32 header | u32 count | index of {u32 namelen, name CP1251, u32 a=usize, u32 b=offset} | data. Each record: u32 codec | u32 clen | payload; codec 1=zlib, codec 0=stored.",
-    "BUG_FOUND_AND_FIXED": "stored (codec 0) entries must be read as a=usize bytes at b+8, NOT clen bytes. Using clen on engineres first entry produced a 49,185,161-byte span (the whole archive). The state file said this; the first implementation did not.",
-    "VALIDATED_INDEPENDENTLY": "scripts.pak 4485 entries, first scripts\\ally_sprite.scr = 1105 bytes (matches measured a=0x451). engineres.pak 1041 entries, first engineres\\aimed\\body.bmp = 9480 bytes. Cross-check scripts\\dialogs\\demon.d1.age.cs a=3710 decompresses to exactly 3710.",
-    "STRONGEST_CHECK": "diffed against corpus/dialogs-base (555 files produced by BurutPak.exe, an INDEPENDENT implementation sharing no failure mode): **554 of 555 BYTE-IDENTICAL**, 0 missing from the archive.",
-    "OPEN__ONE_FILE_DISAGREES": "scripts\\dialogs\\l9_1\\l9.p610_5alivecitizen.d610.age.cs - both copies are 2138 bytes but shifted by 4. Mine starts 68 5a 5b 5c (content); BurutPak starts 5a 08 00 00 (the size dword = 2138) then the same content. NOT EXPLAINED. Either this entry has a 4-byte header variant or one reader is off by one field for it. **UNRESOLVED - do not assume this reader is authoritative for this file.**",
-    "NOTE": "this is the SAME file whose copy in runtime/disposable/pak/extracted was measured earlier as damaged (2130 bytes, size dword stripped). corpus/dialogs-base is clean at 2138; the disagreement here is a 4-byte shift, a different defect from that one."
-  },
   "PAK_READER__CORRECTION__555_OF_555__STORED_RECORD_HEADER_IS_4_BYTES": {
     "WITHDRAWN": "The claim that scripts\\dialogs\\l9_1\\l9.p610_5alivecitizen.d610.age.cs disagreed with BurutPak and was UNRESOLVED, and that it might be a 4-byte header variant. **BOTH WRONG - it was a READER BUG, now fixed. The file was never in dispute.**",
     "ROOT_CAUSE": "A stored (codec 0) record is [u32 0][payload] - a FOUR-byte header. Its second word is NOT a csize: measured 621301058 against a 9480-byte entry, i.e. 65538x usize, which is payload data. The reader had been reading the payload at b+8 and so ran 4 bytes long on EVERY stored entry - which is exactly the 4-byte shift seen on that one file.",
