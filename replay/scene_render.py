@@ -252,20 +252,26 @@ def load_scene(pak_levels, level_name, pak_pack):
     # is not used to identify the level; x/y are read in THIS level's frame.
     # 'single' first: the multiplayer tree carries the SAME AddPerson calls for
     # most levels, so reading both would double-count every person.
+    skipped = []
     for side in ('single', 'multiplayer'):
         found = False
         for stem in ('init', 'core'):
             skey = ('levels' + back + side + back + level_name + back
                     + 'scripts' + back + stem + '.scr')
-            if skey in pak_levels.by_name:
-                try:
-                    scene.add_persons_from_script(
-                        pak_levels.read(skey).decode('cp1251', 'replace'))
-                    found = True
-                except Exception:
-                    pass
+            if skey not in pak_levels.by_name:
+                skipped.append((side, stem, 'absent'))
+                continue
+            try:
+                scene.add_persons_from_script(
+                    pak_levels.read(skey).decode('cp1251', 'replace'))
+                found = True
+            except Exception as exc:
+                # Recorded, not swallowed: a decode/path regression must not look
+                # identical to a level that genuinely has no persons.
+                skipped.append((side, stem, repr(exc)))
         if found:
             break
+    scene.persons_skipped = skipped
     return scene
 
 

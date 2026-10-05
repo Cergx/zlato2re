@@ -47,7 +47,10 @@ def collect():
         if scene.void_mask is None or not scene.persons:
             continue
         seen.add(level)
+
         yield level, scene.persons, scene
+
+
 
 
 def test_persons_land_on_non_void_at_12x9():
@@ -67,7 +70,9 @@ def test_persons_land_on_non_void_at_12x9():
                 miss += 1
             else:
                 hit += 1
-    assert levels >= 25, 'corpus shrank: only %d levels' % levels
+    # Pin the corpus exactly: a level that stops loading must fail loudly rather
+    # than silently shrink the denominator and keep the percentage at 100.
+    assert levels == 27, 'corpus changed: %d levels (expected 27)' % levels
     assert hit == 62, 'expected 62 non-void hits, got %d' % hit
     assert miss == 1, 'expected exactly 1 void miss, got %d' % miss
 
