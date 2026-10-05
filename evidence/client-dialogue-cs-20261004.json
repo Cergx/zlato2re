@@ -904,5 +904,13 @@
     "HONEST_STATUS": "the hypothesis \"the player reuses one of the 269 NPC sprite sets\" is **UNTESTED, not refuted**. The test failed on its own instrument, not on the hypothesis. **Do not read this as a negative.**",
     "NEXT": "the .csx container format must be decoded before frame dimensions can be read at all - the header layout is unknown, so a dimension field cannot even be located yet. Related: the 276 .pad animation descriptors in persons.pak are unexamined and would likely declare frame counts and sizes, making them the better entry point.",
     "METHOD_NOTE": "I sampled 400 files and reported the result without first checking that the field varied. A constant across 400 samples means the offset is wrong - **establish that a field varies before interpreting what it says.**"
+  },
+  "CSX__FRAME_TABLE_DECODED__FF_FF_ARE_SENTINELS": {
+    "HEADER_DUMP": "persons\\l0.a11_cock1\\animation\\tb_go.csx, 57864 bytes. head64 = 00 01 00 00 | ff 00 | ff 00 | 48 40 | a8 00 | 28 18 | 78 00 | 63 50 | 8b 00 | 80 5c | a8 00 | 54 2c | 70 00 | ff 00 | ff 00 | 18 08 | 18 00 | ec ce | ...",
+    "STRUCTURE": "**u16 256 (0x0100, likely a version/format tag), then a repeating 4-byte FRAME RECORD of [u16 X][u16 Y]** starting at offset 4: (255,255), (16456,168), (6184,120), (20579,139), (23680,168), (11348,112), (255,255), (6176,24), ... **ff ff is an END-OF-FRAME sentinel, not a dimension.**",
+    "WHY_THE_PREVIOUS_TEST_FAILED": "I read offsets 4-5 as width/height. That offset is the first frame record X, and its value is the sentinel - hence a constant 255 x 255 across 400 files. **The offset was wrong, and the constant was the tell.**",
+    "CAUTION": "**the X/Y values are large (up to 23680) so they are NOT pixel coordinates in a 255-wide image.** They may be packed words, colour values, offsets, or a 2-byte-per-channel pair. **DO NOT name them width and height.** Their semantics are UNDECODED.",
+    "PLAYER_HYPOTHESIS": "**still untested, not refuted.** Finding the frame dimensions requires decoding this record table first; the raw X/Y values do not yet yield a usable aspect ratio.",
+    "METHOD_NOTE": "**establish that a field varies before interpreting what it says** - a constant across 400 samples meant the offset was wrong, and I should have checked that before running the scan at all."
   }
 }
