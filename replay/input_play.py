@@ -4,9 +4,14 @@ The milestone asks for "basic player movement/input"; programmatic stepping alon
 did not satisfy it. This is a Pillow/Tk window whose key handler calls
 Player.step, so one code path serves both a human and a scripted headless check.
 
-Keyboard only. Input handling was already recovered from the binary:
-  WndProc root 0x120C99D8, keyboard hook 0x120C22D8,
-  raw keyboard table 0x121255C.
+Proven from the binary: WndProc root 0x120C99D8 and the WH_KEYBOARD_LL hook at
+0x120C22D8, with a raw key table at 0x1212555C.
+
+NOT recovered: the key-to-movement mapping. Movement ownership is still
+UNKNOWN - the recorded finding is that movement is neither arrow-driven nor
+WASD-driven in this build, and must come from the mouse path at 0x120C9A62 or
+from DirectInput polling that bypasses the WndProc. The arrow-key mapping below
+is this port's own choice, chosen because it is driveable headlessly.
 """
 import os
 import sys
