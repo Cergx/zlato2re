@@ -1069,5 +1069,13 @@
     "FIX": "build_index now maps stem -> LIST of dialogue keys, and person_dialogues()/says() consume every one. 555 .cs files are now indexed instead of 481.",
     "NOW_ASSERTED_EXACTLY": "the self-check asserts **prose_files == 8**, **prose_stems == 7**, and **linked == 6** - exact figures, not floors - plus the existing coverage floor (>= 300) and a negative control on a nonexistent stem. **None can pass vacuously.**",
     "EFFECT_ON_THE_JOIN": "coverage is unchanged at **341 of 782 (43.6 percent)** - the duplicate stem was already counted there. **What changed is the dialogue reachable for those persons: one real script is no longer being dropped.**"
+  },
+  "INTERACTION__555_ENTRIES_ALL_UNIQUE__DUPLICATE_STEMS_ARE_SCENE_VARIANTS": {
+    "DUPLICATE_ENTRY_CLAIM_IS_FALSE": "checked directly: **555 .cs entries, 555 unique names, zero literal duplicates.** **The headline 555/555 byte-identical parity figure is unaffected and stands.** The \"8th file is a duplicate entry\" hypothesis is **refuted**.",
+    "WHAT_THE_8_VS_7_ACTUALLY_IS": "**8 prose FILES across 7 stems.** The extra file is a SCENE VARIANT, not a duplicate: `scripts\\dialogs\\l0.p358_good_ghost.d358.age.cs` contains **Эдверт** while `scripts\\dialogs\\l2_1\\l0.p358_good_ghost.d358.age.cs` contains **Илон** - **the same character, different lines per scene.**",
+    "SCENE_PARTITIONING": "dialogue is partitioned by directory across **100 dialogue subdirectories** (l1_1 37, l9_1 36, l2_1 30, l7_1 28, l3_1 26 ...). **64 stems therefore resolve to more than one file, and first-wins indexing discards a genuine scene variant** - the mechanism behind the earlier 5-of-6 error.",
+    "FINAL_NUMBERS__ALL_AGREE": "**555 entries / 555 unique; 481 distinct stems with 64 duplicated; 8 prose FILES; 7 prose STEMS; 6 of 7 stems join a person .scr.** The single unlinked stem is **l37_1_soul_1**, a scene script with no person - consistent, not a gap.",
+    "NO_MORE_FIRST_WINS": "build_index maps stem -> LIST and person_dialogues()/says() consume every candidate, so a scene variant can no longer be discarded. **When a person speaks differently in two scenes, both lines are returned.**",
+    "SCENE_DIR_LEVER__NOT_YET_USED": "the obvious next step - retrying the 441 unmatched persons with the join restricted to the scene directory matching their level prefix - is **recorded but NOT attempted**, since only 64 stems are affected and those already join. **No coverage claim is made from it.**"
   }
 }
