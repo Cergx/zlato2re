@@ -2587,5 +2587,12 @@
     "COCK1_ARITHMETIC_CONFIRMED": "**verified cock1 pad_grid = (16, 5, 41, 37) is exact division, not a stale number: sheet 656x185, pad cols=16, frames=80, rows=5, so 656/16 = 41 and 185/5 = 37.**",
     "SELECTION_LOGIC_EXTRACTED": "**the pad-first-then-blob selection was moved out of person_frame into person_grid(pak, res_name, anim, sheet), and the frozen corpus test now calls person_grid instead of re-implementing the selection itself - otherwise the contract could stay green while the renderer drifted.**",
     "CLASSIFICATION": "PROVEN_STATIC: records start at offset 56 and are 8 bytes. STRONG_INFERENCE: each record is a per-frame (x,y,w,h) footprint and the record order is frame order. HYPOTHESIS needing verification: the first 60 records are exactly tb_stay in order. UNKNOWN: block boundaries, and TIMING, which does not appear to live in this table at all."
+  },
+  "PROVEN__PAD_RECORDS_START_AT_OFFSET_56__DISCRIMINATED_BY_VALUE_PLAUSIBILITY": {
+    "THE_GAP_IN_THE_PREVIOUS_CLAIM": "**I had asserted records start at offset 56 on the strength of the readable dump, but I had NOT discriminated it against offset 52, and divisibility cannot: (18072-52-4)/8 and (18072-56-4)/8 both give 2252, and cock1 both give 1104. **So the earlier claim rested on an assumption divisibility does not force.**",
+    "THE_FIRST_DISCRIMINATOR_FAILED": "**scored every record for x<cell_w, y<cell_h, 0<w<=cell_w, 0<h<=cell_h: **offset 52 gave 74.1 percent and offset 56 gave 74.8 percent - no discrimination at all, because most records in the file belong to OTHER animations whose cells are sized differently.** A corpus-wide fit rate is the wrong test here.",
+    "THE_DECISIVE_TEST": "**scored only the FIRST FOUR records of each person, where the fields must be simultaneously plausible: **offset 52 gives **0 of 268** with all four records fitting, while offset 56 gives **265 of 268**.** At 52 the first record is (480,0,4,2) and x=480 exceeds any cell width, which is why it can never fit.",
+    "THE_THREE_REMAINING": "**3 persons still fail at offset 56** and are not explained; they should be named before the rule is called universal, as with l0.p1081_interwizards07 for the 8-byte rule.",
+    "CLASSIFICATION": "PROVEN_STATIC: records start at offset 56, discriminated from 52 by first-record value plausibility at 265/268 versus 0/268. STRONG_INFERENCE: each record is a per-frame (x,y,w,h) footprint. UNKNOWN: block boundaries, frame timing."
   }
 }
