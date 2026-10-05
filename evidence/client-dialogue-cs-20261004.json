@@ -623,5 +623,12 @@
     "PORT": "replay/lvl_reader.py - stdlib only. Level/parse/Block with an explicit overrun check and a mandatory exact-closure assertion; self-check parses all 175 levels.",
     "ALSO_MEASURED": "levels.pak holds 10111 entries: pack:8663 (.csx animation/sprite packs), single:1187 (.sdb per-level data), lvl:175, multiplayer:86. engineres.pak is UI/art only - no scene geometry.",
     "NEXT": "descend into BLK_MHDR/BLK_MDSC to recover the mesh record layout, which is the scene itself. Do NOT assume the .cs tag semantics carry over - the tag namespaces are unrelated (BLK_* vs 0..50)."
+  },
+  "LVL_MESH__MHDR_ARRAY__STRIDE_FROM_MPSZ__CLOSES_ON_3_LEVELS": {
+    "STRUCTURE": "BLK_MHDR = [u32 count][u32 count again][count x stride bytes of mesh record]. **stride is BLK_MPSZ[0]**. BLK_MPSZ = [u32 stride][u32 ?].",
+    "PROOF": "8 + count*stride == len(BLK_MHDR) EXACTLY on three independent levels: l1_3 8+174*4176=726632; l2_1 8+170*4080=693608; l10_1 8+120*2880=345608. **All three match.** The stride is not assumed - it is read from BLK_MPSZ[0] and the arithmetic closes with zero slack.",
+    "OTHER_FIELDS": "l1_3: count=174 duplicated in both header words; BLK_MPSZ=(4176 stride, 3132 unknown). BLK_LVER = u32 65539 = 0x00010003 (a packed version: major 1, minor 3). BLK_MDSC len=980 starts 3d 00 00 00. BLK_SDSC len=169 starts 05 00 00 00 and contains the literal L1_3_sta... (a level object name), so SDSC holds scene object records.",
+    "OPEN": "the 4176-byte mesh record layout is NOT decoded - this is the next link. 4176 is not a multiple of 12 (348 verts), so the vertex layout is unknown. Also undecoded: BLK_MPSZ[1]=3132, BLK_MDSC, and the two duplicated count words (why count appears twice).",
+    "METHOD": "applied exact-closure one level down BEFORE building on the geometry, per review - that is what caught both earlier reader bugs and it costs one assertion."
   }
 }
