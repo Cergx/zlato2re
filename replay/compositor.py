@@ -3,9 +3,11 @@
 Placement set is BLK_MDSC, the corpus-confirmed one: field1 is the mask
 number (5036/5036 records hit an existing mask), field2/field3 are x/y.
 Only MDSC-referenced masks are drawn - we do NOT enumerate the mask
-directory, because only ~216 distinct mask numbers are referenced across 173
-levels while 5702 mask files ship. The remainder has no established consumer
-and is left alone.
+directory. Measured over 174 levels: 5702 mask resources, 5002 MDSC records,
+4889 distinct referenced numbers, so 813 are unreferenced (14.3%, median 2 per
+level). Unreferenced does NOT mean missing: CSX is a general container with
+several consumers (5859 level masks, 5618 anim_*, 8228 other paths), and the
+remainder has no established consumer here, so it is left alone.
 
 Masks are read from the extracted resource tree, not from a PAK.
 """
