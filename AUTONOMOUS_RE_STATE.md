@@ -5,7 +5,7 @@ Mode: `USER_AWAY_RUNTIME_ALLOWED` - **the user has left the computer.** Full run
 Iteration: 310
 Last completed: **the `.cs` slice remains CLOSED on both sides; the PAK re-plan ran and corrected four of my own claims.** `FUN_1403E020` stays a four-phase parser over three 51-entry jump tables (`TABLE_A 0x14090F60`, `TABLE_B 0x14090E80`, `TABLE_C 0x14090DA0`), all arms decoded and ported. **CORRECTION — the conformance figures are now 549 A + 6 B = 555/555 on a clean base extraction, and 550 A + 6 B = 556/556 on the shipped patched tree** (see Current NEXT for the four retractions). Load side unchanged and fully measured: EXE `GetProcAddress("GetServerAPI")` -> BSS cache `0x46C2DC` -> `FUN_1405CBF0` (`EAT[0]` RVA `0x5CBF0`) -> binds `host+0x04`; arg1 = host object at `0x46C200` (populated), arg2 = pointer to the vtable slot at `0x46D820` (zeroed at entry, filled by the callee).
 Prior turn: **the game uses DirectInput 7** (DI8 prefix `31 08 79 bf` absent from both `GoldenLand.exe` and `dinput.dll`); the two GUIDs it uses are **vtable-call arguments, not the creation REFIID**. Every WS2_32 import has live call sites: `socket(AF_INET=2, SOCK_DGRAM=2, IPPROTO_UDP=0x11)`, `bind` with `sin_family=AF_INET`, `recvfrom` into a **1024-byte** buffer, `sendto` in a flush loop, `WSAStartup(0x101)` (MAKEWORD(1,1), WinSock 1.1), and error handling on **`WSAEWOULDBLOCK` (10035)** and **`WSAENETDOWN` (10049)**. A **2-entry socket table** at `0x47D908` is closed on shutdown. Evidence: `evidence/host-udp-subsystem-20261003.json`.
-Current NEXT: **THE LEVEL OF THE NATIVE GAMEPLAY FRAME IS SOLVED: IT IS `l1_3`. Two independent grounds, and three earlier claims are WITHDRAWN - do not re-derive them.** **(1) PROVEN_STATIC, the level script names it: `levels.pak` `core.scr` contains `if ( RS_IsPersonExistsI( "L1_3", "L1_3.P1_Kotar" ) )` followed by `result = RS_StartDialog( "L1_3.P1_Kotar", "L1_1\L1_3.P1_Kotar.D1.age" );` - the game gates and names the level itself, no image required. (2) PROVEN_RUNTIME by direct visual comparison: the scale-preserving sub-region of the l1_3 layer at offset (2800,222), size 600x450, IS the room in the native frame - same stone wall diagonal, same three bookshelves with the same coloured book spines, same bench and scroll, same floor tiles. Side-by-side at `evidence-adjacent/l1_3_subroom_vs_native.png`; 49.7% of pixels exactly equal, mean abs diff 8.24. **WITHDRAWN #1: "l1_3 refuted (visual: large complex with circular chamber, corridors, bridge, cave)"** - that test downscaled the FULL 4176x3132 layer to fit the 1024x768 frame, but the native view is a ZOOM on one room, so the mismatch was manufactured. **WITHDRAWN #2: the PLATE/SCENE GAP finding ("layer.jpg is a base plate, the port renders the plate not the scene, which is why no layer could ever match a native frame")** - layer.jpg is a FULL scene render including furniture, shelving and props; it matches the native frame closely at the correct sub-region. The port's l1_3 render is already close to native. **WITHDRAWN #3: l2_2_1 and l18_2**, which were settled by the same broken downscale-to-fit comparison; three wrong level claims, one bad assumption. **ALL ARTEFACT ROUTES TO THE LEVEL ARE NOW CLOSED - do not re-try them:** the window title is a static build string ("GoldenLand v1.3 (Apr 19 2004 10:44:02)") measured at launch and at both gameplay steps; `game/Saves/slot0-5.sav` are SHIPPED SAMPLE SAVES (old timestamps, like the shipped `Shot0000-0005.bmp`) and the engine writes no save during the run; file access times are useless because the disposable tree is reset before it is inspected. **THE GENERAL RULE these three taught, apply it before trusting any in-tree artefact as evidence of what a run DID: prove the file was written by that run - compare its mtime against the run window, never infer it from the name.** **On comparators: full-frame pixel/template matching stays CLOSED (its self-control failed at 77% and a refuted level won at 80%), but that closure applies to THAT comparator only.** A **AND THE NUMERIC RANKING IS NOW RETRACTED: with ONE fixed crop size all three candidates TIE (l1_3 53.0%, l18_2 52.7%, l2_2_1 53.0% exact-equal) because 52.7% of the native window is PURE BLACK VOID - the score measures blackness, not content, and the old 82.1/74.3/69.3 ordering was a CROP-SIZE artifact (l1_3 was searched at 600x450, both negatives only at 400x300).** **Next work, in order: (a) MASK COMPOSITING - the port draws only layer.jpg, and each level also ships 5-226 `.csx` masks whose byte layout is still unrecovered; this is the remaining rendering gap. (b) the ogg-stem to displayed-sentence table (62 Kotar stems act as keys; the shown sentences appear in no parsed .cs and no filename). (c) if .csx is resumed, attack the CONSUMER in Client/Server.dll, never the byte layout again.** Tier B stays deferred as UNKNOWN; `.csx` mask layout, `alt\` precedence, the MHDR cell predicate and the engine graphics backend all stay UNKNOWN.
+Current NEXT: **THE LEVEL OF THE NATIVE GAMEPLAY FRAME IS SOLVED: IT IS `l1_3`. Two independent grounds, and three earlier claims are WITHDRAWN - do not re-derive them.** **(1) PROVEN_STATIC, the level script names it: `levels.pak` `core.scr` contains `if ( RS_IsPersonExistsI( "L1_3", "L1_3.P1_Kotar" ) )` followed by `result = RS_StartDialog( "L1_3.P1_Kotar", "L1_1\L1_3.P1_Kotar.D1.age" );` - the game gates and names the level itself, no image required. (2) PROVEN_RUNTIME by direct visual comparison: the scale-preserving sub-region of the l1_3 layer at offset (2800,222), size 600x450, IS the room in the native frame - same stone wall diagonal, same three bookshelves with the same coloured book spines, same bench and scroll, same floor tiles. Side-by-side at `evidence-adjacent/l1_3_subroom_vs_native.png`; 49.7% of pixels exactly equal, mean abs diff 8.24. **WITHDRAWN #1: "l1_3 refuted (visual: large complex with circular chamber, corridors, bridge, cave)"** - that test downscaled the FULL 4176x3132 layer to fit the 1024x768 frame, but the native view is a ZOOM on one room, so the mismatch was manufactured. **WITHDRAWN #2: the PLATE/SCENE GAP finding ("layer.jpg is a base plate, the port renders the plate not the scene, which is why no layer could ever match a native frame")** - layer.jpg is a FULL scene render including furniture, shelving and props; it matches the native frame closely at the correct sub-region. The port's l1_3 render is already close to native. **WITHDRAWN #3: l2_2_1 and l18_2**, which were settled by the same broken downscale-to-fit comparison; three wrong level claims, one bad assumption. **ALL ARTEFACT ROUTES TO THE LEVEL ARE NOW CLOSED - do not re-try them:** the window title is a static build string ("GoldenLand v1.3 (Apr 19 2004 10:44:02)") measured at launch and at both gameplay steps; `game/Saves/slot0-5.sav` are SHIPPED SAMPLE SAVES (old timestamps, like the shipped `Shot0000-0005.bmp`) and the engine writes no save during the run; file access times are useless because the disposable tree is reset before it is inspected. **THE GENERAL RULE these three taught, apply it before trusting any in-tree artefact as evidence of what a run DID: prove the file was written by that run - compare its mtime against the run window, never infer it from the name.** **On comparators: full-frame pixel/template matching stays CLOSED (its self-control failed at 77% and a refuted level won at 80%), but that closure applies to THAT comparator only.** A **AND THE NUMERIC RANKING IS NOW RETRACTED: with ONE fixed crop size all three candidates TIE (l1_3 53.0%, l18_2 52.7%, l2_2_1 53.0% exact-equal) because 52.7% of the native window is PURE BLACK VOID - the score measures blackness, not content, and the old 82.1/74.3/69.3 ordering was a CROP-SIZE artifact (l1_3 was searched at 600x450, both negatives only at 400x300).** **Next work, in order: (a) MASK COMPOSITING - the port draws only layer.jpg, and each level also ships 5-226 `.csx` masks whose byte layout is still unrecovered; this is the remaining rendering gap. (b) the ogg-stem to displayed-sentence table (62 Kotar stems act as keys; the shown sentences appear in no parsed .cs and no filename). (c) the CONSUMER in Client/Server.dll - to settle TS-vs-C# pixel semantics and alt\ precedence; the byte layout is NO LONGER unknown, it is decoded 5859/5859 (see EXTERNAL REFERENCE INTAKE below).** Tier B stays deferred as UNKNOWN; `.csx` mask layout, `alt\` precedence, the MHDR cell predicate and the engine graphics backend all stay UNKNOWN.
 Why this is highest-value: **the only question left is whether native ever opens the 6 Tier B files, and it is a runtime question.** Tier A is complete and derived from the binary, so it is unaffected by any data finding, and the reader conforms to both shipped revisions (555/555 clean base, 556/556 shipped). Tier B is a **different serialization or container class**, not an undecoded dialogue variant: its discriminator appears in **ZERO of 549** Tier A files, and its body is an alphabet table (110 printable ASCII ramps), not dialogue text. **Therefore building a dialogue decoder for it would be the wrong build, and byte archaeology cannot settle whether it is even read.** The load path is already measured end to end, so one runtime run - a module-base-resolved breakpoint logging requested `.cs` names, with a Tier A sibling control **from the same level directory** - decides it. **Fix the probe's module-base resolution first:** targets are Server.dll RVAs (`0x606B0`, `0x43EAC`, `0x441D8`), **not** the inherited framework's hardcoded GoldenLand.exe addresses (`0x1200xxxx`), and the probe must **refuse to arm unless Server.dll is loaded and every target lies inside `[base, base+size)`**. **Do NOT route back to the host-boundary input-type question:** slot 11's contract is settled and its premise is stale. The superseded "entry-population code behind vtable slot +0x10" route stays CLOSED: that object is host-supplied, its vtable is not in the image, and the consumer scan found zero readers of `entry+0`.
 
 Decided-so-far save grammar (do not re-derive): 104-byte header + `BT_SCRN` world record + a stream of per-level `[u32 namelen][name][u32 A][u32 declen][u32 clen][zlib]` records, all `BT_PNAME`. slot1 holds 114. Evidence: `evidence/save-record-stream-20261003.json`.
@@ -502,3 +502,66 @@ Tooling: `tools/validate_evidence.py` pins the singleton slot table and rejects 
 `tools/pe_map.py` provides section-mapped access after five identity-mapping faults.
 
 `tools/fn_bounds.py` recovers function begin/end for the STRIPPED, no-`.pdata` Server.dll: it backward-searches for `55 8B EC` to generate a begin candidate, then forward-decodes with a desync counter (0 bad opcodes = positive control). **Caveat: it stops at the first `ret`, so its END is a lower bound only** - it has already under-measured a function whose continuation lived past a `ret`. For hard boundaries prefer a Ghidra headless `getFunctionContaining` query as the candidate, then validate by forward decode.
+
+## EXTERNAL REFERENCE INTAKE
+
+One-off intake of `reference/`. **No external file was copied into the implementation
+tree; no external binary was executed.**
+
+### Sources examined
+- `reference/legacy-ts-parsers/` - TypeScript parsers: CSX, LVL, LAO, HAD, PersonAnimation, ANI, AGE, GlobalEncounter, INV, MDF, SEF, PRS, IAD, engineObject, SDB.
+- `reference/external/csharp-goldenland2-decoding/` - C#: `CSX Decoder/`, `SDB Decoder/`, `PAK.cs`.
+- `reference/external/goldenland-file-formats-gl1/` - GoldenLand 1 project.
+
+### Lineage warning (binding)
+The C# README links to the TypeScript parser, so **C# + TS are ONE lineage, not two
+confirmations.** Their agreement yields hypotheses, never corroboration. Only the
+corpus and native binary can promote anything.
+
+### CONFIRMED (CORPUS_CONFIRMED)
+- **CSX is fully decoded: 5859/5859** (5702 plain + 157 alt), zero loosened checks.
+  Layout: `int32 paletteCount` (=256 everywhere), `BGRA fillColor` (`FF FF FF 00`),
+  `palette[paletteCount]` BGRA, `int32 width`, `int32 height`,
+  `int32 lineOffsets[height+1]`, compressed payload. Offsets: `[0]==0`,
+  `[height]==payload length`, monotonic. **The old "magic (256,0,65535,255)" was these
+  bytes read at the wrong widths** - that item is CLOSED, not deferred.
+- **Opcodes in use: 105 (skip 1), 106 (run), 108 (clear run), plain 0..255 literals.**
+  **Opcode 107 never occurs in any of the 5859 files.**
+- **Palette/fill bytes are B,G,R,A with the alpha byte INVERTED on read (`255 - a`).**
+- **Masks are alpha/occlusion silhouettes** (candelabras, furniture outlines, wall
+  blobs) to composite OVER `layer.jpg` - not replacement textures.
+- **`BLK_MDSC` legacy reading CONFIRMED: `field1` is the mask number.** 5036 records
+  across 174 levels; field1 hits the level's mask-number set **5036/5036 = 100.0%**,
+  while field0 (4.6%) and field2 (99.3%) are chance. Records per level 2..149.
+  field0 = type, field1 = mask number, field2/field3 = grid x/y.
+
+### PARTIALLY CONFIRMED
+- **TS vs C# decodeLine:** both parse 5859/5859 identically, but differ in pixels in
+  5678/5702 files (median 1.04%, max 7.85%). Visually TS is cleaner; C#'s
+  `pixels[i-1] = colour` smears each run one pixel left, and its own source says
+  `//wtf why need it?`. **Implemented choice = TS semantics: CORPUS_CONFIRMED for
+  validity, REFERENCE_HINT for pixel-exactness** until the native consumer decides.
+- **157 `alt\` files** decode cleanly, all have a same-named plain partner, 154/157
+  share dimensions, only 1 is byte-identical. They are real alternate revisions.
+
+### REFUTED
+- **My own earlier claim that `BLK_MDSC.f1` is "a sparse global/mesh ID, not
+  addressing"** - refuted by 100.0% referential integrity.
+- **The C# previous-pixel rewrite is not required for validity** - 5859/5859 parse
+  without it.
+
+### STILL UNKNOWN (do not invent)
+- **`alt\` precedence** - which revision native loads. No override rule.
+- **Whether native implements TS or C# pixel semantics** - needs the consumer.
+- Tier B; `.cs` shown-sentence mapping; MHDR cell predicate; graphics backend.
+
+### High-value unverified leads
+1. `LAOParser.ts` - may give animation-strip frame height and timing.
+2. `SEFParser.ts` - persons, entrances, doors, cell groups, triggers.
+3. `PAD/HAD/IAD` - animation anchors, movement vectors, hotspots/shadows.
+4. `SDB` - possible `id + len + CP1251 string` records and an XOR 0xAA variant; may
+   explain the unresolved displayed-dialogue / OGG-stem mapping.
+5. `MDF` - may reference BMP/CSX sprites and timing.
+6. GL1 `MAP.bt` and the DirectDraw wrapper - **ancestor/architecture hints ONLY.**
+   **DO NOT regress the standing conclusion: DXWnd proxying `IDirectDrawSurface7`
+   does not prove the native renderer is DirectDraw 7.**
