@@ -890,5 +890,12 @@
     "DIFF_STANDS": "comparing 269 distinct resource names against 276 persons.pak directories is apples-to-apples. **0 scripts without a sprite dir; 7 directories without a script** (n_porta, gmur_leader, speargirl, children_male001, citizens_male004, sailors_male001, l50.p166_varuh - all NPCs). **This result was correct from the first measurement and never needed rescuing.**",
     "THREE_WRONG_EXPLANATIONS": "I successively claimed (1) corrupted names, (2) a quote-requiring regex artifact, (3) an unquoted form. **All three were wrong**, and each sounded plausible because I reasoned about what the number should be instead of printing what it was. **One raw excerpt ended a three-round argument at a cost of one command.**",
     "PLAYER_STATUS": "unchanged. Not an ordinary person entry: no role flag across 782 scripts, and zero distinct res_names lack a sprite dir. **wear.pak .iad/.had (only 7 .had game-wide) is the untested lead.**"
+  },
+  "WEAR_HAD__ONE_PER_WEAPON_CLASS__NOT_THE_PLAYER": {
+    "MEASURED": "**the 7 .had files are one per weapon class**, not one per body part: wear\\bows\\bows.had (15496), wear\\noweapon_thrw\\noweapon_thrw.had (18152), onehand_wpn (16824), two_axes_maces (16824), two_spears_staffs (16824), two_swords (16824), xbows_guns (15496). **That is exactly the 7 weapon subtrees, one descriptor each.**",
+    "HEADER": "magic **\"HAD \"** then 0x3c3c (15420), 0x807 (2055), then u32 fields. **The same magic convention as SDB (\\\"SDB \\\") and the BLK_ level tags** - a common AGE Engine container header.",
+    "VERDICT": "**this lead is closed: .had is a weapon-class descriptor, NOT the player.** The hypothesis that 7 .had files might cover a 7-piece player body is refuted - they map 1:1 onto the weapon classes, and the largest one (noweapon_thrw, 18152) is the unarmed state.",
+    "PLAYER_SEARCH__WHERE_THIS_LEAVES_IT": "ruled out with evidence: the person schema has **no role flag across all 782 scripts**; **782 scripts cover only 269 distinct resources** and **zero of those lack a sprite directory**; engineres hero_generator is UI (162x53 buttons + a 1024x768 panel) with a static baked player body; **wear.pak .had is weapon-class descriptors**. **The player walk animation remains UNLOCATED.** 314 .iad files in wear.pak are still unexamined, as are the .pad descriptors in persons.pak.",
+    "ENGINE_CONVENTION__NOTED": "container magics seen so far: PAK , SDB , HAD , BLK_* level tags. **All four use an ASCII magic followed by length/count fields** - one convention across the whole content set."
   }
 }
