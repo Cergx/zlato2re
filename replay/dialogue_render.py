@@ -14,8 +14,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cs_reader import read_cs
 from pak_reader import Pak
 
-# Node tags that carry a literal string, from the tag map decoded this session.
-TEXT_TAGS = (23, 24)
+# Tag 22 carries SPOKEN TEXT; tags 23/24 carry link/script NAMES
+# (LastPhrase, LastAnswer, result, demon_univ). Reading only 23/24 printed
+# control-flow identifiers rather than dialogue - measured and wrong.
+TEXT_TAGS = (22, 23, 24)
 
 
 def decode(raw):
@@ -47,6 +49,18 @@ def render_lines(result):
     return out
 
 
+def is_prose(text):
+    """True when the string is real Cyrillic text, not a link name.
+
+    A run of 'я' characters comes from 0xff filler and must not count.
+    """
+    import re
+    letters = [c for c in text if 'А' <= c <= 'я' or c in 'Ёё']
+    if len(letters) < 3:
+        return False
+    return not re.match(r'^[яЯ]+$', text.strip())
+
+
 def render_text(result, width=72):
     """Human-readable transcript."""
     lines = []
@@ -70,8 +84,10 @@ def self_check():
     assert len(keys) == 555, 'expected 555 .cs entries, got %d' % len(keys)
 
     parsed = 0
+    tier_a = 0
+    tier_b = 0
     with_nodes = 0
-    with_text = 0
+    with_prose = 0
     for k in keys:
         r = load_dialogue(pak, k)
         # Tier A closes exactly. Tier B returns end=None with an empty node
@@ -79,23 +95,31 @@ def self_check():
         # check and is counted separately rather than asserted.
         if r['tier'] == 'A':
             assert r['end'] == r['size'], 'stream does not close for %s' % k
-            assert r['end'] is not None, 'Tier A missing closure for %s' % k
+            tier_a += 1
+        else:
+            tier_b += 1
         parsed += 1
         if r['nodes']:
             with_nodes += 1
-        if r['nodes'] and render_lines(r):
-            with_text += 1
+        # Falsifiable: count files with actual Cyrillic PROSE (tag 22),
+        # not merely non-empty output, which link names also satisfy.
+        if any(is_prose(t) for _, t in render_lines(r)):
+            with_prose += 1
 
     assert parsed == 555, 'not every .cs parsed: %d' % parsed
-    assert with_nodes > 500, 'too few files produced nodes: %d' % with_nodes
-    assert with_text > 500, 'too few files produced text: %d' % with_text
+    assert tier_a == 549 and tier_b == 6, 'tier split %d/%d' % (tier_a, tier_b)
+    assert with_nodes == 549, 'files with nodes: %d' % with_nodes
+    assert with_prose > 0, 'no file produced Cyrillic prose'
 
-    demo = load_dialogue(pak, 'scripts\\dialogs\\demon.d1.age.cs')
-    body = render_text(demo)
-    assert 'demon_univ' in body, 'expected CP1251 content to survive'
-    print(demo and body[:600])
-    print('\ndialogue self-check passed: %d parsed, %d with nodes, %d with text'
-          % (parsed, with_nodes, with_text))
+    soul_key = next(e.name for e in pak.entries
+                    if e.name.endswith('l37_1_soul_1.age.cs'))
+    soul = load_dialogue(pak, soul_key)
+    body = render_text(soul)
+    assert 'Великий Гродвал' in body, 'expected real dialogue prose to render'
+    print(body[:500])
+    print('\ndialogue self-check passed: %d parsed (%d Tier A + %d Tier B), '
+          '%d with nodes, %d with Cyrillic prose'
+          % (parsed, tier_a, tier_b, with_nodes, with_prose))
 
 
 if __name__ == '__main__':
