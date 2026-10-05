@@ -580,5 +580,31 @@
     "IMPLICATION__THE_READER_GATE_IS_MORE_RIGHT_THAN_WRONG": "**these 6 files are probably NOT dialogue containers in the Tier A sense.** The header is a fixed 40-byte template with one varying field, and the body is a sorted byte table. So returning an empty node list is closer to correct than the \"deliberate divergence\" framing implied - **but the REASON is wrong, not the behaviour.** This does not license the earlier `old_test.age.cs` speculation (it is Tier A, `header_word_1 = 0x31`).",
     "SCOPED_HONESTLY": "**what this does NOT yet establish:** what the sorted table indexes, whether the container is compressed, obfuscated, or a different resource class that merely shares the `.cs` extension, and whether the native parser consumes it at all. **Treat \"Tier B is a dialogue variant\" as REJECTED; the container role is OPEN.** Do not build a dialogue decoder for it without first identifying what the table is.",
     "NEXT": "identify the ascending table: check whether its length or stride matches a known structure, and whether `header_word_1` (0x5C5B5A68) plus the 36-byte banner corresponds to any other AGE container already decoded."
+  },
+  "CS_TIERB_1": {
+    "A": "signature 68 5a 5b 5c occurs in ZERO of 549 Tier A files, so the 36-byte banner at offset 4 is a Tier B-SPECIFIC prologue.",
+    "B": "FIFTH WITHDRAWAL. My prior claim that Tier B is the same dialogue class with a different serialization rested ONLY on the filename schema. That is a name-derived proxy, the same evidence class as the 558/544/539 counts and the 40-differ diff, both already withdrawn. It is REJECTED on content.",
+    "C": "Scanning printable runs in all 6 files yields ORDERED ASCII CHARACTER INVENTORIES (Gm~z_xcs, #$%)(%+,-, /01 345&789=;<=/?@APCDE), not dialogue strings. The per-file dword at offset 28 lands inside the first such run.",
+    "D": "This is the signature of a compressed or transformed container. Whether it is the same content class as Tier A at all is OPEN.",
+    "E": "TEST 2 has NOT been executed."
+  },
+  "CS_TIERB_2": {
+    "Q": "OPEN: does native ever open the 6 Tier B files? Byte archaeology cannot answer it - the body is already shown to be an alphabet table (110 printable ASCII ramps).",
+    "B": "BLOCKER FOUND: a probe built from tools/_native_weather_breakpoint_probe.py hardcodes GoldenLand.exe addresses (0x1200xxxx) and writes 0xCC at arm time. Targets 0x140060B0 / 0x14043EAC / 0x140441D8 are Server.dll VAs, base 0x14000000. Arming without resolving the base would write into an unmapped range and an empty log would read as a NEGATIVE.",
+    "D": "tools/csprobe.py was DELETED rather than repaired. A parseable probe carrying Server.dll VAs in an EXE-address arming loop is more dangerous than an obviously broken one, because it fails silently and convincingly.",
+    "FIX": [
+      "resolve Server.dll base from the live module list; targets are base + 0x606B0 / 0x43EAC / 0x441D8",
+      "assert every target lies inside a LOADED module before writing 0xCC",
+      "positive control must be a Tier A sibling in the SAME level dir (l2_1, l9_1, zlato_czen_1) - a sibling elsewhere proves the probe armed but not that the level was reached"
+    ],
+    "SAFE": "Do NOT use Procmon in away mode: it UAC-elevates to load a kernel driver and the away user cannot confirm the prompt (AGENTS.md)."
+  },
+  "PAK_READER__PORT__554_OF_555_PARITY_WITH_BURUTPAK": {
+    "BUILT": "replay/pak_reader.py - stdlib only (struct+zlib). Implements the measured layout: PAK | u32 header | u32 count | index of {u32 namelen, name CP1251, u32 a=usize, u32 b=offset} | data. Each record: u32 codec | u32 clen | payload; codec 1=zlib, codec 0=stored.",
+    "BUG_FOUND_AND_FIXED": "stored (codec 0) entries must be read as a=usize bytes at b+8, NOT clen bytes. Using clen on engineres first entry produced a 49,185,161-byte span (the whole archive). The state file said this; the first implementation did not.",
+    "VALIDATED_INDEPENDENTLY": "scripts.pak 4485 entries, first scripts\\ally_sprite.scr = 1105 bytes (matches measured a=0x451). engineres.pak 1041 entries, first engineres\\aimed\\body.bmp = 9480 bytes. Cross-check scripts\\dialogs\\demon.d1.age.cs a=3710 decompresses to exactly 3710.",
+    "STRONGEST_CHECK": "diffed against corpus/dialogs-base (555 files produced by BurutPak.exe, an INDEPENDENT implementation sharing no failure mode): **554 of 555 BYTE-IDENTICAL**, 0 missing from the archive.",
+    "OPEN__ONE_FILE_DISAGREES": "scripts\\dialogs\\l9_1\\l9.p610_5alivecitizen.d610.age.cs - both copies are 2138 bytes but shifted by 4. Mine starts 68 5a 5b 5c (content); BurutPak starts 5a 08 00 00 (the size dword = 2138) then the same content. NOT EXPLAINED. Either this entry has a 4-byte header variant or one reader is off by one field for it. **UNRESOLVED - do not assume this reader is authoritative for this file.**",
+    "NOTE": "this is the SAME file whose copy in runtime/disposable/pak/extracted was measured earlier as damaged (2130 bytes, size dword stripped). corpus/dialogs-base is clean at 2138; the disagreement here is a 4-byte shift, a different defect from that one."
   }
 }
