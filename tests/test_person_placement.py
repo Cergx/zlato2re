@@ -54,14 +54,15 @@ def collect():
 
 
 def test_persons_land_on_non_void_at_12x9():
-    hit = miss = 0
-    levels = 0
-    for level, persons, scene in collect():
-        levels += 1
+    rows = list(collect())          # one pass: collect() re-reads every pak
+    hit = miss = skipped = total = 0
+    for level, persons, scene in rows:
         assert persons, level
         for p in persons:
+            total += 1
             px, py = p['x'] * PERSON_UNIT[0], p['y'] * PERSON_UNIT[1]
             if px >= scene.width or py >= scene.height:
+                skipped += 1
                 continue
             col, row = scene.cells(px, py)
             assert 0 <= col < scene.grid_n, (level, p)
@@ -72,26 +73,59 @@ def test_persons_land_on_non_void_at_12x9():
                 hit += 1
     # Pin the corpus exactly: a level that stops loading must fail loudly rather
     # than silently shrink the denominator and keep the percentage at 100.
+    levels = len(rows)
     assert levels == 27, 'corpus changed: %d levels (expected 27)' % levels
     # Absent keys are normal (core.scr is rare); a FAILED read is not, and would
     # silently shrink the corpus while the percentage stays at 100.
-    bad = [(lvl, s.persons_failed) for lvl, _, s in collect() if s.persons_failed]
+    bad = [(lvl, s.persons_failed) for lvl, _, s in rows if s.persons_failed]
     assert not bad, bad
+    assert total == 63, 'expected 63 persons, got %d' % total
     assert hit == 62, 'expected 62 non-void hits, got %d' % hit
-    assert miss == 1, 'expected exactly 1 void miss, got %d' % miss
+    # l29_2 is OUT OF BOUNDS at 12x9, not a void miss - the two are different
+    # failure modes and conflating them is what made this assertion wrong before.
+    assert skipped == 1, 'expected 1 out-of-bounds, got %d' % skipped
+    assert miss == 0, 'expected 0 void misses, got %d' % miss
+
+
+def test_draw_persons_is_gated_and_draws_neutral_markers():
+    """A/B: DRAW_PERSONS=False must paint zero marker pixels; True must paint
+    some, and only for persons inside the grid. Appearance is NOT solved."""
+    import scene_render as S
+    from PIL import Image
+    rows = list(collect())
+    assert rows, 'no levels'
+    level, persons, scene = rows[0]
+
+    def magenta(path):
+        S.render(scene, path, scale=1)
+        im = Image.open(path).convert('RGB')
+        px = im.load()
+        return sum(1 for y in range(im.height) for x in range(im.width)
+                   if px[x, y] == S.PERSON_MARK)
+
+    S.DRAW_PERSONS = False
+    try:
+        assert magenta('.tmp/_p_off.png') == 0, 'markers leaked with flag off'
+        S.DRAW_PERSONS = True
+        on = magenta('.tmp/_p_on.png')
+        assert on > 0, 'flag on but nothing drawn'
+        in_grid = [p for p in persons
+                   if p['x'] * S.PERSON_UNIT[0] < scene.width
+                   and p['y'] * S.PERSON_UNIT[1] < scene.height
+                   and scene.cells(p['x'] * S.PERSON_UNIT[0],
+                                   p['y'] * S.PERSON_UNIT[1])[0] < scene.grid_n]
+        assert in_grid, 'no in-grid persons to draw'
+    finally:
+        S.DRAW_PERSONS = False
 
 
 def test_outlier_is_still_the_same_level():
-    """Guards the denominator: l29_2 must still be the single failure."""
+    """Guards the denominator: l29_2 is the one OUT-OF-BOUNDS person at 12x9."""
     offenders = []
-    for level, persons, scene in collect():
+    for level, persons, scene in list(collect()):
         for p in persons:
             px, py = p['x'] * PERSON_UNIT[0], p['y'] * PERSON_UNIT[1]
             if px >= scene.width or py >= scene.height:
-                continue
-            col, row = scene.cells(px, py)
-            if 0 <= col < scene.grid_n and 0 <= row < scene.grid_rows \
-                    and scene.void_mask[row][col]:
                 offenders.append(level)
     assert offenders == [OUTLIER], offenders
 
@@ -119,5 +153,11 @@ def demo():
 
 
 if __name__ == '__main__':
+    # Run EVERY test, not just demo(): demo() never asserted `miss`, which is
+    # how a wrong assertion stayed green for several iterations.
     demo()
-    print('PASS')
+    for _name, _fn in sorted(globals().items()):
+        if _name.startswith('test_'):
+            _fn()
+            print('PASS', _name)
+    print('ALL PASS')

@@ -37,6 +37,7 @@ SUB_X, SUB_Y = 24, 18
 # consults these constants, so switching either is observable, not promised.
 PERSON_UNIT = (12, 9)
 DRAW_PERSONS = False
+PERSON_MARK = (255, 0, 255)
 FF = 0xFFFFFFFF
 
 
@@ -50,7 +51,7 @@ class Scene:
         # --- persons (SWITCHABLE EXPERIMENT, not a proven default) ---
         # RS_AddPerson_N in a level's OWN init.scr/core.scr carries
         # (resource, x, y, facing, name, type). The x/y unit is STRONG_INFERENCE,
-        # not native proof: 12x9 is the UNIQUE scale at which all 66 in-bounds
+        # not native proof: 12x9 is the UNIQUE scale at which all 62 in-bounds
         # persons across 27 levels land on a non-void cell of their own map
         # (1x1 71.6%, 6x6 83.3%, 8x6 89.4%, 12x9 100%, 18x12 90.7%,
         # 24x18 86.4%). 24x18 px is REFUTED. Kept behind a flag per charter:
@@ -314,6 +315,22 @@ def render(scene, path, scale=None, debug=False):
             x, y = p['x'], p['y']
             draw.rectangle([x, y, x + SUB_X - 1, y + SUB_Y - 1],
                            outline=DEBUG_MARK, width=1)
+
+    if DRAW_PERSONS and scene.persons:
+        # NEUTRAL markers only. Appearance is UNKNOWN - persons.pak has not been
+        # decoded - so drawing the hero sprite here would imply person rendering is
+        # solved when only placement is. px/py apply the 12x9 inference; raw
+        # coordinates must never reach cells() or the marker lands at 2x.
+        pd = ImageDraw.Draw(out)
+        for p in scene.persons:
+            px, py = p['x'] * PERSON_UNIT[0], p['y'] * PERSON_UNIT[1]
+            if px >= out.width or py >= out.height:
+                continue
+            col, row = scene.cells(px, py)
+            if not (0 <= col < scene.grid_n and 0 <= row < scene.grid_rows):
+                continue
+            pd.ellipse([px - 5, py - 5, px + 5, py + 5],
+                       outline=PERSON_MARK, width=2)
     if scale and scale != 1:
         out = out.resize((out.width // scale, out.height // scale), Image.NEAREST)
     out.save(path)
