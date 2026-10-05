@@ -79,6 +79,37 @@ class Scene:
                                  'y': int(m.group(4))})
         return self.persons
 
+    RES_NAME_RE = re.compile(r'res_name\s*:\s*"([^"]*)"')
+
+    def resolve_person_appearance(self, scripts_pak, persons_pak, person_id):
+        """Two-hop lookup: person id -> scripts\\persons\\<id>.scr -> res_name
+        -> persons\\<res_name.lower()>\\
+
+        Returns the res_name, or None when the id has no person definition.
+        Defensive by contract: a missing key records into persons_absent and
+        returns None - it must never let Pak.read raise KeyError, because spawn
+        directives and other non-person tokens can reach here.
+        """
+        back = chr(92)
+        key = ('scripts' + back + 'persons' + back
+               + person_id.lower() + '.scr')
+        if key not in scripts_pak.by_name:
+            self.persons_absent.append(('appearance', person_id))
+            return None
+        text = scripts_pak.read(key).decode('cp1251', 'replace')
+        m = self.RES_NAME_RE.search(text)
+        if not m:
+            self.persons_absent.append(('no_res_name', person_id))
+            return None
+        res = m.group(1).lower()
+        prefix = 'persons' + back + res + back
+        files = [e.name for e in persons_pak.entries
+                 if e.name.lower().startswith(prefix + 'animation' + back)]
+        if not files:
+            self.persons_absent.append(('no_animation', person_id + '->' + res))
+            return None
+        return res
+
     def cells(self, x, y):
         """Macro-cell containing sub-cell (x, y)."""
         return (x // SUB_X, y // SUB_Y)

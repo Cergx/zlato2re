@@ -193,6 +193,34 @@ def test_outlier_is_still_the_same_level():
     assert offenders == [OUTLIER], offenders
 
 
+def test_appearance_resolves_two_hop_for_every_corpus_id():
+    """Every placement-corpus person id must resolve through
+    scripts\\persons\\<id>.scr -> res_name -> persons\\<res_name>\\"""
+    from scene_render import load_scene, Pak
+    lv = Pak(os.path.join(BASE, 'levels.pak'))
+    sp = Pak(os.path.join(BASE, 'scripts.pak'))
+    pp = Pak(os.path.join(BASE, 'persons.pak'))
+    rows = list(collect())
+    ids = sorted({p['resource'] for _, ps, _ in rows for p in ps})
+    scene = load_scene(lv, DRAW_LEVEL, lv)
+    unresolved = [i for i in ids
+                  if scene.resolve_person_appearance(sp, pp, i) is None]
+    assert not unresolved, unresolved
+    assert len(ids) == 36, 'id set changed: %d (expected 36)' % len(ids)
+
+
+def test_appearance_lookup_is_defensive_not_raising():
+    """A non-person id must return None, never raise KeyError from Pak.read."""
+    from scene_render import load_scene, Pak
+    lv = Pak(os.path.join(BASE, 'levels.pak'))
+    sp = Pak(os.path.join(BASE, 'scripts.pak'))
+    pp = Pak(os.path.join(BASE, 'persons.pak'))
+    scene = load_scene(lv, DRAW_LEVEL, lv)
+    before = len(scene.persons_absent)
+    assert scene.resolve_person_appearance(sp, pp, 'no_such_person_xyz') is None
+    assert len(scene.persons_absent) == before + 1, 'absence not recorded'
+
+
 def test_scale_is_not_hardcoded_to_something_bigger():
     """24x18 px is REFUTED - it must not be the scale in use."""
     assert PERSON_UNIT != (24, 18)
