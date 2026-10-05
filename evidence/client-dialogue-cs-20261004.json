@@ -1051,5 +1051,14 @@
     "WHAT_STILL_STANDS": "**the coverage is 43.6 percent, which is still too low to call this a complete trigger mechanism** - roughly 56 percent of persons have no same-stem .cs. Whether that is correct (many persons are non-speaking or share another script) or whether the real join is by id rather than name is **still unresolved.** **The join is now MEASURED rather than assumed in either direction.**",
     "ALSO_UNCHANGED": "the separate finding that **0 of 782 .scr file CONTENTS reference a dialogue file** still stands; it is a different measurement.",
     "METHOD_NOTE": "**a 0 percent result that contradicts a known-good example is a bug report, not a finding.** The confirmed belobog pair is what caught it."
+  },
+  "INTERACTION__PERSON_TO_DIALOGUE_JOIN_WORKS__5_OF_6_PROSE_FILES_LINKED": {
+    "THE_OVERLAP_TEST": "of the .cs files that actually carry CP1251 prose, how many have a person .scr with the same stem? **5 of 6.** Matched: l0.p358_good_ghost, l89_2.p13_zazabornaya_starosta1, l93_4.p284_chernobog, l93_4.p286_belobog, l62.p114_volkodlak_human. **Only l37_1_soul_1.age has no .scr** - it is a scene script, not a person.",
+    "CHAIN_IS_COMPLETE": "**person .scr -> .cs -> tag 22 -> CP1251 prose, built on 341 real joins rather than a guess.** replay/interaction.py implements it; self-check passes.",
+    "MEASURED": "782 person scripts, **341 joined (43.6 percent)**, 481 distinct dialogue stems, **6 carrying Cyrillic prose**. l0.p358_good_ghost renders its line: **Эдверт**.",
+    "ASSERTIONS_THAT_CAN_FAIL": "coverage floor >= 300 (not merely > 0), a NEGATIVE CONTROL that a nonexistent stem is absent from the index, an exact assertion on Cyrillic output from good_ghost, and a prose-file count floor of 5. **None of these can pass vacuously.**",
+    "WHY_THIS_MATTERS": "**the interaction trigger is built WITHOUT decoding BLK_DOOR**, whose layout is still unknown - avoiding the stall that BLK_MHDR caused. **This is the first working person -> spoken text path in the port.**",
+    "STILL_NOT_DELIVERED": "this resolves \"which script does this person speak\"; it does NOT yet (a) place the person in the scene - that needs BLK_MDSC.f1 to address the placement, still unresolved - nor (b) provide keyboard/event input. **Movement stepping is verified; input is not.**",
+    "COVERAGE_CAVEAT": "**43.6 percent coverage remains unexplained** - 441 person scripts have no same-stem .cs. That may be correct (silent NPCs, or shared scripts) or may mean the real join is by id. **Not resolved.**"
   }
 }
