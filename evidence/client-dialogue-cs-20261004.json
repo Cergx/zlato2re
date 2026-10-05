@@ -744,5 +744,19 @@
     "NEGATIVE__GAP_DOES_NOT_MATCH_SDSC": "the unplaced id space is 14 / 11 / 9, but BLK_SDSC declares 5 records for l1_3, so **f1 does NOT index SDSC by record position**. That candidate is excluded.",
     "STILL_OPEN": "which table f1 addresses. Candidates remain levels\\pack\\*.csx, items.pak, or a global object table. **NOT TESTED.**",
     "STANDING": "placement geometry is unaffected and remains confirmed at 244/244 valid records across three levels with zero misses."
+  },
+  "LVL_MDSC__F1_IS_A_GLOBAL_OBJECT_ID__CROSS_LEVEL_OVERLAP_80_TO_95_PCT": {
+    "MEASURED": "f1 value SETS across three levels overlap heavily: l1_3 and l2_1 share 55 of 59 (93 percent); l2_1 and l10_1 share 38 of 40 (95 percent); l1_3 and l10_1 share 32 of 40 (80 percent); all three share 30.",
+    "VERDICT": "**f1 is a GLOBAL object/resource id, not per-level numbering.** Values recur across different levels at 80-95 percent, which per-level numbering cannot produce. Levels share most of their referenced objects, consistent with one shared world rather than independent scenes.",
+    "CONSEQUENCE": "**the table f1 indexes is NOT in any .lvl and NOT BLK_SDSC.** Every level-local candidate is now excluded: no block declares max(f1)+1, and SDSC declares only 5 records against an f1 span of 75. The mesh reference resolves against a shared table elsewhere - most likely levels\\pack\\*.csx (8454 files) or items.pak.",
+    "OPEN": "the global table itself has not been located or decoded. **The scene can be LAYED OUT (coordinates confirmed 244/244) but cannot be RENDERED until f1 resolves, because f1 is what identifies which mesh to draw.**",
+    "NEXT": "search the pack archives for a table indexed by these global ids - a header count near 155+ or an array whose indices cover the f1 values. This is the last blocker to rendering."
+  },
+  "LVL_SDSC__FRAMING_CONFIRMED__16BYTE_HEADER_PLUS_U32_NAMELEN_PLUS_NAME": {
+    "FRAME": "BLK_SDSC = [u32 count] then count x [16-byte header][u32 namelen][name bytes]. **Closes EXACTLY as 4 + sum(20 + namelen) == len** on all three levels: l1_3 5 records 169/169; l2_1 4 records 145/145; l10_1 7 records 242/242.",
+    "CORRECTION": "my earlier note reported an inconsistent total (189 vs 169) and left the framing unresolved. **That was my arithmetic error - I counted the 4-byte count field twice.** The framing was exact all along.",
+    "NAMES": "l1_3: L1_3_static_0..4. l2_1: L2_1_static_3_not_open, L2_1_static_1, L2_1_statuc_0 (**\"statuc\" is a typo in the shipped data**, preserved verbatim). l10_1: L10_1_static_0.. Names are level-prefixed, so the table is per-level.",
+    "HEADERS_NOT_NAMED": "the 16-byte per-record header is not decoded. **Do not name its fields.** One early reading saw the words 1937 and 13 and speculated they were sizes; that speculation is withdrawn.",
+    "STILL_EXCLUDED": "f1 does NOT index SDSC - SDSC holds 5, 4 and 7 records while f1 spans 75, 155 and 49 ids. Combined with the cross-level 80-95 percent overlap, **f1 is a GLOBAL object id and its table is external.**"
   }
 }
