@@ -1092,5 +1092,14 @@
     "ID_SPACES_DIFFER__STRUCTURAL_ARGUMENT": "**f1 is a GLOBAL id - 156 distinct values across 174 levels - while pNNN is a PER-CHARACTER id scoped to one person script.** These are different id spaces by construction. **A global placement id cannot address a per-character resource id**, which is evidence against f1 being the dialogue key independent of the rate measurement.",
     "COMBINED": "the rate test (**32.4 percent vs a 28.5 percent random control**) and the structural argument (**global vs per-character id space**) agree. **f1 is not the dialogue key.**",
     "CONSEQUENCE": "**placement-to-dialogue addressing remains UNRESOLVED.** It is ruled out in .scr contents (0 of 782), in filename stems for 441 of 782 persons, and now in BLK_MDSC.f1. **What remains is either a scene-scoped join rule or the engine binary.**"
+  },
+  "INTERACTION__THE_441_UNMATCHED__TESTED_HYPOTHESES__NO_SINGLE_EXPLANATION": {
+    "FIRST_CORRECTION": "a scene-scoped retry **cannot** rescue the 441: `stem_of(scr) in index` is already directory-independent, and those stems **do not exist at all among the 481 .cs stems**. No scene filter can create a missing stem. **0 of 441 have even a partial stem match.**",
+    "HYPOTHESIS_REJECTED__RESOURCE_TYPE": "the unmatched look like animals (cock1, bear1, goose1, hen1, pig1) and I expected an aNNN-vs-pNNN split. **It is false: 366 of the 441 DO use a pNNN prefix, identical to the 341 matched.** Resource type does not explain it.",
+    "WHAT_IS_MEASURED": "unmatched by res prefix: p 366, m 61, a 8, other 6. matched: **p 341 and nothing else.** So m/a persons are almost all unmatched, but that leaves 366 p-prefixed persons unexplained - **the split is correlated, not causal.**",
+    "STRONGEST_SINGLE_SIGNAL": "**268 of the 441 unmatched carry the level prefix l0**, against only 15 of the 341 matched. **Dialogue directories are l1_1, l9_1, l2_1, l7_1, scen, random, zlato_czen_1 ... - there is no l0 dialogue directory.** l0 is a common/global resource namespace; many l0 persons are ambient (animals, crowd) and may simply have no dialogue.",
+    "SCENE_PREFIX_TEST": "**only 22 of 441 unmatched have a level prefix that is itself a dialogue directory**, so prefix-to-directory matching is not the rule either.",
+    "CONCLUSION": "**the 441 are UNEXPLAINED as a single rule.** What is established: they have no .cs under any name, no in-file reference, and no partial stem match; they skew heavily to l0 (268) and to non-p prefixes. **A plausible reading is that most are ambient/background persons with no dialogue, but that is an INFERENCE, not a measurement.** **Recorded as unexplained.**",
+    "EFFECT_ON_LINK_12": "**unchanged.** Placement-to-dialogue addressing still needs a join key that does not exist in the archives; the 441 are not the missing lever."
   }
 }
