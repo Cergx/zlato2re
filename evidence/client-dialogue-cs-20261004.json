@@ -664,5 +664,13 @@
     "RETIRED_HYPOTHESIS": "**\"the value indexes a 65412-entry position array\" is REFUTED and withdrawn.** Two independent reasons: (1) the field takes only ~276 distinct values, not 65412; (2) no block in the .lvl is large enough to hold such an array, and MHDR is fully accounted for as the cell grid. **The whole \"find the position array\" framing was wrong** - do not resume it.",
     "WHAT_THE_CELL_IS_THEN": "each 6-byte unit is [packed i32 flags][i16 small enumerator, 0xffff = absent]. 4 units per 24-byte cell. The small index is an enum-like reference (62 distinct in l1_3) and the i32 carries bit flags. Corner structure is retained; the corner TARGETS live in other blocks or other archives.",
     "NEXT": "identify what the flags and the 62-value enumerator select among - candidates already sized: BLK_CGRP 3106, BLK_TDSC 907, BLK_SENV 868, BLK_MDSC 980, BLK_DOOR 584 for l1_3. Do NOT assume a vertex array exists in the .lvl."
+  },
+  "LVL_MESH__CELL_UNIT_IS_I16_VALUE_FLAG_INDEX__INDEX_SELECTS_BLK_MDSC": {
+    "CORRECT_UNIT_DECOMPOSITION": "the 6-byte unit is **[i16 value][i16 flag][i16 index]**, NOT [i32 packed][i16 index]. Proof: the HIGH int16 (bytes 2-3) takes only **2 distinct values, 0 and 4** (99163 / 21941 occurrences) while the LOW int16 (bytes 0-1) takes **230 distinct values**. A 2-valued field is a bit flag, not a coordinate - so the earlier 2D-coordinate reading is also excluded.",
+    "TOP_VALUES": "LOW top: -124 (80439), 3844 (17974), 0 (7234), 1 (2813), -123 (2225), 3845 (1824). Negative values -124/-123 rule out an unsigned reading.",
+    "FLAG_MEANING": "flag 0 vs 4 - a single bit (bit 2). **MEANING UNKNOWN** - do not name it.",
+    "LINKAGE__THE_ANSWER": "**the cell index selects a record in BLK_MDSC.** The index set is DENSE 0..N-1 and BLK_MDSC declares exactly that count at offset 0: l1_3 idxset=61 / BLK_MDSC[0]=61; l2_1 idxset=144 / BLK_MDSC[0]=144; l10_1 idxset=40 / BLK_MDSC[0]=40 (l10_1 also matches BLK_TDSC[0]=40, so verify which on that level). **Three independent levels agree.**",
+    "CORRECTION": "my earlier record said the index was an i16 at byte 4 with 0xffff absent - that is still true (0xffff = -1 absent), and the byte-4 position was independently confirmed by 0xffff appearing at offset 4 in all 21248 units. What changes is the FIRST FOUR BYTES: they are two i16s, not one packed i32.",
+    "NEXT": "decode BLK_MDSC records (980 bytes / 61 records in l1_3). These are the mesh descriptors the grid cells reference."
   }
 }
