@@ -290,7 +290,21 @@ def capture_render_frame(hwnd, game_pid, run_dir, inventory_before, timeout=15.0
     readiness = _await_renderable(hwnd, timeout=60.0, probe=screenshots / "readiness-probe.png")
     if not readiness["renderable"]:
         raise RuntimeError(f"client rect stayed blank for {readiness['waited_s']}s after focus")
-    hotkey = _send_screenshot_key(hwnd, game_pid)
+    # DXWnd writes its PrintScreen output into one of these directories. If they
+    # do not exist the key is still injected (event_count proves it) but nothing
+    # is written - exactly what both runs showed. Create them before the send.
+    for sink in (WORK / "dxwnd" / "Screenshots", WORK / "dxwnd" / "screenshots.out",
+                 WORK / "game" / "Screenshots"):
+        try:
+            sink.mkdir(parents=True, exist_ok=True)
+        except OSError:
+            pass
+    # A guard failure must not abort the capture: record it and fall through to
+    # the desktop grab, which is the path that actually works.
+    try:
+        hotkey = _send_screenshot_key(hwnd, game_pid)
+    except Exception as exc:
+        hotkey = {"error": repr(exc)}
     deadline = time.monotonic() + timeout
     candidates = []
     # Poll until a candidate is actually NON-BLACK, not merely present. The
