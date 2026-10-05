@@ -706,5 +706,13 @@
     "GEOMETRY": "f2 = 24*col + sub_x, f3 = 18*row + sub_y. Each MHDR macro-cell subdivides 24 x 18, consistent with MPSZ[0]=24*N and MPSZ[1]=18*N.",
     "SCALE_IS_KNOWN": "scene placement can now be laid out in cell units without guessing. This was the last thing blocking a render.",
     "NEXT": "decode f0/f1 (small on record 0, possibly a type/count pair - unverified), then the mesh content each placed object references."
+  },
+  "LVL_MDSC__SUBDIVISION__244_OF_244_VALID__ARITHMETIC_CORRECTED": {
+    "CORRECTION": "My previous entry said \"245 of 245 valid records\". **That was wrong: 245 is the TOTAL record count (61+144+40); there are 244 VALID records**, because exactly one record (l2_1 index 76) carries f3 = 0xFFFFFFFF. The correct figure is **244 of 244 valid records = 100 percent on all three levels.**",
+    "VERIFIED": "the single l2_1 miss IS the 0xFFFFFFFF record - index 76, f2 = 0x52b = 1323, f3 = 0xFFFFFFFF. Excluding it, **valid-coordinate misses = 0** on l2_1, and l1_3 and l10_1 were already 61/61 and 40/40.",
+    "RESULT": "l1_3 61/61 (grid 25.2 percent populated); l2_1 143/144 with the one miss being the out-of-range sentinel record (grid 69.9 percent); l10_1 40/40 (grid 46.4 percent). **244/244 valid records land on a populated macro cell.**",
+    "WHY_STRONG": "l2_1 has a 69.9 percent populated grid so 99.3 percent there proves little on its own. The strong cases are l1_3 at 25.2 percent (chance gives 15.4 of 61) and l10_1 at 46.4 percent (chance gives 18.6 of 40). Tight performance across grids of very different fill is what rules out coincidence.",
+    "GEOMETRY": "f2 = 24*col + sub_x, f3 = 18*row + sub_y; each MHDR macro-cell subdivides 24 x 18, matching MPSZ[0]=24*N and MPSZ[1]=18*N. Scene placement scale is KNOWN, so layout no longer requires a guess.",
+    "NEXT": "decode f0/f1 (small on record 0, possibly a type/count pair - UNVERIFIED), then the mesh content each placed object references."
   }
 }
