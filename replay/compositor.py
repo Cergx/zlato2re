@@ -17,6 +17,7 @@ import os
 from PIL import Image
 
 import csx
+import mask_consumer
 
 DEFAULT_MASKS_ROOT = os.path.join('runtime', 'original-game', 'Data', 'levels', 'pack')
 
@@ -63,11 +64,7 @@ def composite(scene, path, pak_levels, previous_pixel_side_effect=False):
         except Exception:
             missing += 1
             continue
-        layer = Image.new('RGBA', (m.width, m.height))
-        px = layer.load()
-        for y in range(m.height):
-            for x in range(m.width):
-                px[x, y] = m.rgba(x, y)
+        layer, _off = mask_consumer.mask_layer(m)
         tile = Image.new('RGBA', out.size, (0, 0, 0, 0))
         tile.paste(layer, (pl['x'], pl['y']))
         out.alpha_composite(tile)

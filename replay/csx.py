@@ -24,7 +24,12 @@ import struct
 from dataclasses import dataclass, field
 from typing import List, Tuple
 
-COLOR_KEY = (255, 0, 255, 0)  # r,g,b,storedAlpha - corpus-dominant
+# This decoder is SEMANTICALLY NEUTRAL. It recovers the encoded image (palette,
+# fill, dimensions, scanline offsets, opcodes, index data) and applies only the
+# format-level alpha convention BOTH legacy lineages apply (255 - stored).
+# It does not decide what a CSX image MEANS. The colour key and the
+# coverage/occlusion reading belong to the consumer (see compositor.py) and only
+# for resources some consumer has actually proven to be masks.
 
 
 class CsxError(ValueError):
@@ -39,13 +44,14 @@ class Csx:
     palette: List[Tuple[int, int, int, int]]
     pixels: List[int] = field(default_factory=list)
 
-    def rgba(self, x: int, y: int):
-        """Return (r,g,b,a) with alpha inverted and the colour key forced clear."""
+    def raw(self, x: int, y: int):
+        """Raw stored B,G,R,A of the palette entry this pixel references."""
         idx = self.pixels[y * self.width + x]
-        raw = self.fill if idx < 0 else self.palette[idx]
-        if raw == COLOR_KEY:
-            return (0, 0, 0, 0)
-        b, g, r, a = raw
+        return self.fill if idx < 0 else self.palette[idx]
+
+    def rgba(self, x: int, y: int):
+        """(r,g,b,a) with the format-level alpha inversion (255 - stored)."""
+        b, g, r, a = self.raw(x, y)
         return (r, g, b, 255 - a)
 
 
