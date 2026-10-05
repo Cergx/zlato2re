@@ -3,9 +3,9 @@
   "binary": "E:/Games/zlato22/Client.dll",
   "facts": {
     "service_global": "0x12110F3C is populated by GetClientAPI at 0x120CA981 from the incoming API/runtime structure field [EDX+0xA4]. It is not a Client-local MDSC pointer discovered by the inspected code.",
-    "mask_table_initializer": "0x1202E370 calls service vtable +0x5C with ECX=[0x12110F3C], stores the returned pointer at Client+0x8344, then queries service vtable +0x44 twice into Client+0x95A4 and Client+0x95A0.",
+    "mask_table_initializer": "0x1202F370 calls service vtable +0x5C with ECX=[0x12110F3C], stores the returned pointer at Client+0x8344, then queries service vtable +0x44 twice into Client+0x95A4 and Client+0x95A0.",
     "mask_consumer": "0x1202F17C consumes Client+0x8344 and queries the same service global through vtable +0x20. Its sole direct caller 0x1202CDEF supplies Client arrays +0x8524/+0x8D24 and quotient/remainder values.",
-    "writer_census": "The executable scan found one direct write to Client+0x8344, at 0x1202E387. No inspected GoldenLand.exe address is passed directly into this initializer."
+    "writer_census": "The executable scan found one direct write to Client+0x8344, at 0x1202F387. No inspected GoldenLand.exe address is passed directly into this initializer."
   },
   "conclusion": "The GetClientAPI/GetServerAPI ABI receives the same host API pointer 0x0046C200 as arg1 and reads its +0xA4 field. GoldenLand writes 0x00469D64 to 0x0046C2A4 at 0x0042C479 before both callbacks; Client stores that value at 0x12110F3C and Server stores it at 0x14088E30. The consumer bridge is resolved: Client vtable +0x20 maps to host vtable[8] 0x00427F38, returning object+0x8D3C+index*0x20. Keep initializer +0x5C separate: it maps to 0x00427E1C and returns object+0x330, not an MDSC record."
 }

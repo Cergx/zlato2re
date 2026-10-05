@@ -2,10 +2,10 @@
   "date": "2026-09-14",
   "binary": "E:/Games/zlato22/Client.dll",
   "facts": {
-    "client_calls": "Client routine 0x1202E370 dispatches service vtable slots +0x5C and +0x44; slot +0x5C stores its result at Client+0x8344 and slot +0x44 results at Client+0x95A4/+0x95A0.",
+    "client_calls": "Client routine 0x1202F370 dispatches service vtable slots +0x5C and +0x44; slot +0x5C stores its result at Client+0x8344 and slot +0x44 results at Client+0x95A4/+0x95A0.",
     "slot_44_scope": "The inspected Client callsite proves only that +0x44 returns two values consumed as Client fields. It does not identify the native implementation or prove that either value is a mask-grid/table receiver.",
     "slot_5c_scope": "Native method 0x00427E1C at service vtable +0x5C returns object+0x330, classified as the MHDR/grid table. Client+0x8344 therefore has established pointer provenance to that native table; only the Client-side candidate-entry interpretation remains unresolved.",
-    "geometry_separation": "The 264*y+x path at 0x1202E410 is called by entity/object routines 0x1202E129 and 0x1202E1DA. The mask consumer 0x1202F17C uses 40*y and has a separate direct caller 0x1202CDF1. These paths must remain separate.",
+    "geometry_separation": "The 264*y+x path at 0x1202F410 is called by entity/object routines 0x1202F129 and 0x1202F1DA. The mask consumer 0x1202F17C uses 40*y and has a separate direct caller 0x1202CDF1. These paths must remain separate.",
     "mask_layout_alias": "Native MHDR evidence gives one row per x with 0x28-byte chunks and candidate fields at chunk offsets +0x10, +0x14, +0x18, and +0x1C. Client 0x1202F17C indexes [Client+0x8344][x] + 40*y and reads +0x10 + slot*4, so the pointer alias and candidate-entry layout match are established; only field naming and coordinate semantics remain unresolved."
   },
   "conclusion": "The +0x5C pointer alias and 0x28-byte candidate-entry layout are established through native 0x00427E1C and Client 0x1202F17C. Native vtable slot +0x44 implementation, field naming, and coordinate semantics remain unresolved; runtime level capture remains the informative next step."

@@ -41,7 +41,7 @@
     "failure_path": "leaves object+0x3BC cleared; returns 0"
   },
   "phase7_relation": {
-    "dispatcher": "0x1202E148",
+    "dispatcher": "0x1202F148",
     "argument": "address(object+0x3BC)",
     "meaning": "phase-7 embedded+0x00 is a readiness/active scalar flag, not an owner pointer",
     "downstream": "phase-7 proceeds only when this flag is nonzero, then uses embedded+0x0C (=object+0x3C8), embedded+0x10 (=object+0x3CC), and embedded+0x14 (=object+0x3D0)"

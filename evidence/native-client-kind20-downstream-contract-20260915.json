@@ -9,7 +9,7 @@
     "0x1200D7F0 then selects between the original and copied RECT based on its argument at [EBP+0x14], computes a clipped rectangle through 0x12015C98, and later reads owner/context +0x98 and +0xC4. The SetRect identity is proven; the subsequent resource/state-dependent rendering path remains unresolved.",
     "0x1201996C is a stack-argument routine ending ret 0x24, so the callee cleans 0x24 bytes; exact calling convention remains unresolved. It receives a rectangle pointer at [EBP+0x0C], coordinate/value arguments at +0x10 and +0x14, a branch/control argument at +0x18, and another value at +0x1C.",
     "0x1201996C copies the four words from its rectangle argument into a local rectangle, computes intersection/clipping with 0x12015C98 when [EBP+0x1C] is zero, and otherwise performs explicit bounds comparisons against a second local rectangle.",
-    "The EF_DOOR one-branch call at 0x1202E2C3 passes embedded+0x14 (drawable+0x3D0) as the fifth value in its stack sequence; exact parameter naming is intentionally not inferred from this call alone.",
+    "The EF_DOOR one-branch call at 0x1202F2C3 passes embedded+0x14 (drawable+0x3D0) as the fifth value in its stack sequence; exact parameter naming is intentionally not inferred from this call alone.",
     "No conclusion is made that either downstream routine is door-specific: both consume generic rectangle/resource state and may be shared compositor helpers."
   ],
   "open": [

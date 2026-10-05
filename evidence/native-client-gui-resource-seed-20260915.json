@@ -12,5 +12,5 @@
     "The inspected +0x98 chain identifies descriptor+0x20 as a resource/association seed and narrows its later use to presence and coordinate-state preparation. It does not by itself prove the concrete BLK_DOOR record or assign door-specific semantics."
   ],
   "runtime_status": "Native scene linkage remains OPEN; no runtime process is required for this static fact.",
-  "next_static_step": "Decode the descriptor/resource producer behind 0x12003600 and correlate descriptor+0x20 with the kind-0x20 renderer service call at 0x1202E1FC."
+  "next_static_step": "Decode the descriptor/resource producer behind 0x12003600 and correlate descriptor+0x20 with the kind-0x20 renderer service call at 0x1202F1FC."
 }

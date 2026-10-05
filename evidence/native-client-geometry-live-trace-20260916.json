@@ -23,7 +23,7 @@
     "thread": 27476,
     "context_failures": 0,
     "geometry_caller_return": "0x120C91C5",
-    "activation_caller_return": "0x1202E344"
+    "activation_caller_return": "0x1202F344"
   },
   "caller_sites": [
     {
@@ -34,16 +34,16 @@
       "postcondition": "0x120C91C5 tests EAX and records the object only when geometry returns nonzero"
     },
     {
-      "return_address": "0x1202E344",
-      "callsite": "Client.dll 0x1202E341",
+      "return_address": "0x1202F344",
+      "callsite": "Client.dll 0x1202F341",
       "instruction": "call *0x10(%eax)",
       "receiver": "ECX loaded from [ESI-0x04] immediately before call",
-      "postcondition": "0x1202E344 tests EAX and continues the activation loop only on success"
+      "postcondition": "0x1202F344 tests EAX and continues the activation loop only on success"
     }
   ],
   "caller_semantics": {
     "geometry_loop": "Client.dll 0x120C90F0..0x120C91C7 iterates candidate indices, checks a bit in the per-object bitset, resolves [context+0x3D8 + 4*index], pushes the caller rectangle pointer, invokes vtable slot +0x0C, and on EAX!=0 appends the object to 0x1211A930 while incrementing 0x1211AB30 up to 0x1211AB34.",
-    "activation_loop": "Client.dll 0x1202E308..0x1202E36A zeroes EBX before iterating an object range, pushes two caller values, invokes vtable slot +0x10 on each object, tests EAX, and stores the successful object in EBX only while EBX is still zero (therefore retaining the first success).",
+    "activation_loop": "Client.dll 0x1202F308..0x1202F36A zeroes EBX before iterating an object range, pushes two caller values, invokes vtable slot +0x10 on each object, tests EAX, and stores the successful object in EBX only while EBX is still zero (therefore retaining the first success).",
     "vtable_mapping": {
       "+0x04": "0x12038D94 initializer (static evidence)",
       "+0x0C": "0x120391F0 geometry overlap method (runtime-correlated through captured indirect call)",
@@ -51,7 +51,7 @@
     },
     "argument_sources": {
       "geometry": "At 0x120C8F96, EDX = object_context + 0x3F8 via LEA (address-of embedded tuple), not a dereference; 0x120C8F9C stores that address at [EBP-0x10]. At 0x120C91BD, the local is pushed once, so the callee receives a pointer to the four-word bounds tuple. Subsequent ESP words are caller-frame leftovers, not geometry arguments.",
-      "activation": "At 0x1202E334 and 0x1202E338, the caller pushes [ESP+0x14] twice. Due to the first push, the effective original caller locations are [ESP+0x14] and [ESP+0x10] respectively; these are the two callee arguments (x/y only as a calling-convention hypothesis, not independently typed here). The remaining captured stack words are frame leftovers."
+      "activation": "At 0x1202F334 and 0x1202F338, the caller pushes [ESP+0x14] twice. Due to the first push, the effective original caller locations are [ESP+0x14] and [ESP+0x10] respectively; these are the two callee arguments (x/y only as a calling-convention hypothesis, not independently typed here). The remaining captured stack words are frame leftovers."
     }
   },
   "bounds_tuple_producer": {
@@ -74,12 +74,12 @@
     "boundary": "This establishes provider-mediated record selection, bounded +0x0C/+0x18 call ABIs, and the selected-record table/index arithmetic; the provider's record type and higher-level asset/block identity remain unresolved."
   },
   "activation_wrapper_xref": {
-    "search": "Bounded llvm-objdump search of the generated Client.full.dis found only the definition at 0x1202E308 and no decoded direct call or embedded little-endian pointer reference to that wrapper.",
-    "conclusion": "The activation wrapper caller remains unresolved statically; the proven 0x1202E341 site is the indirect vtable call into method 0x12039244, not a wrapper caller."
+    "search": "Bounded llvm-objdump search of the generated Client.full.dis found only the definition at 0x1202F308 and no decoded direct call or embedded little-endian pointer reference to that wrapper.",
+    "conclusion": "The activation wrapper caller remains unresolved statically; the proven 0x1202F341 site is the indirect vtable call into method 0x12039244, not a wrapper caller."
   },
   "camera_helper": {
-    "function": "Client.dll 0x1202ECE4..0x1202ED2A",
-    "fact": "The helper subtracts half-extents object+0x95C4/+0x95C8 from two input values, stores centered coordinates at object+0x9590/+0x9594, then calls 0x1202D444 and 0x1202EC58.",
+    "function": "Client.dll 0x1202FCE4..0x1202FD2A",
+    "fact": "The helper subtracts half-extents object+0x95C4/+0x95C8 from two input values, stores centered coordinates at object+0x9590/+0x9594, then calls 0x1202D444 and 0x1202FC58.",
     "relation": "It is adjacent to the activation caller's coordinate machinery but no direct write from this helper to the bounds tuple was proven."
   },
   "verification": {
@@ -94,10 +94,10 @@
       "0x12037A81",
       "0x12037B5C..0x12037BD6",
       "0x12037D14..0x12037D24",
-      "0x1202ECE4..0x1202ED2A",
+      "0x1202FCE4..0x1202FD2A",
       "vtable 0x12125D08 entries +0x04, +0x0C, +0x10"
     ],
-    "runtime_correlation": "Under address-assumed static VA mapping, return addresses 0x120C91C5 and 0x1202E344 were captured by the paired entry probe and match the static callsites 0x120C91C2 and 0x1202E341; this is not module-validated because loaded base was not captured."
+    "runtime_correlation": "Under address-assumed static VA mapping, return addresses 0x120C91C5 and 0x1202F344 were captured by the paired entry probe and match the static callsites 0x120C91C2 and 0x1202F341; this is not module-validated because loaded base was not captured."
   },
   "object_samples": [
     {
@@ -117,7 +117,7 @@
   ],
   "findings": [
     "Both methods execute repeatedly on the same kind-20 vptr 0x12125D08 during the captured native state.",
-    "The geometry method caller return is 0x120C91C5; the activation method caller return is 0x1202E344. This crosses the indirect/vtable boundary and identifies live callers for the two methods. This does not conflict with the earlier bounded direct-call search: no direct immediate call target 0x120391F0 was found, while the caller uses indirect call *0x0C(%eax) through the kind-20 vtable.",
+    "The geometry method caller return is 0x120C91C5; the activation method caller return is 0x1202F344. This crosses the indirect/vtable boundary and identifies live callers for the two methods. This does not conflict with the earlier bounded direct-call search: no direct immediate call target 0x120391F0 was found, while the caller uses indirect call *0x0C(%eax) through the kind-20 vtable.",
     "Object 0x12E48600 has +0x1A8 equal to +0x188, while object 0x12E48208 has distinct +0x1A8 and +0x188 values; runtime data therefore confirms that +0x1A8 cannot be universally equated with +0x188.",
     "The probe records entry context and caller arguments, not post-return EAX; return-value classification remains pending."
   ],

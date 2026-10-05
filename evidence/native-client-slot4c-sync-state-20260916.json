@@ -6,7 +6,7 @@
     "The helper obtains an active keyed record from [0x12110F3C] vtable +0x50 and compares its string against object +0x124, then against object +0x8 when the global state gate [0x12106AE4]+0x8C is active.",
     "On a matching active record it replaces object +0x22C through the record's current value, calls Client global [0x12110F28] vtable +0x1C, copies 0x108 bytes of the active string/state payload into the object, and returns success.",
     "On a mismatch it sends the previous object +0x22C through [0x1210FD04] helper 0x120228A8, updates the object current pointer, and clears +0x22C; the no-active-state path calls Client vtable +0x1C with -1.",
-    "The successful path then calls an object vtable +0x64 with a 0x7C-byte zeroed local record, updates [0x12110F3C] through slot +0x04, calls the selected object vtable +0x80, and performs final cleanup through 0x1203AF7C, 0x1202A9D4, and 0x1202E370.",
+    "The successful path then calls an object vtable +0x64 with a 0x7C-byte zeroed local record, updates [0x12110F3C] through slot +0x04, calls the selected object vtable +0x80, and performs final cleanup through 0x1203AF7C, 0x1202A9D4, and 0x1202F370.",
     "The caller-supplied stack record from GoldenLand 0x00410A5C is not read by 0x120CBCBC before entering this state machine."
   ],
   "conclusion":"Client slot +0x4C is a state/resource refresh transition with keyed-record comparison and downstream object callbacks, not a direct input event consumer."

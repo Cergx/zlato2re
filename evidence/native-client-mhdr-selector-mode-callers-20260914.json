@@ -7,8 +7,8 @@
     "0x12028951",
     "0x1202DE0D",
     "0x1202DE6D",
-    "0x1202E0CF",
-    "0x1202E187"
+    "0x1202F0CF",
+    "0x1202F187"
   ],
   "facts": {
     "common_entry": "All listed callsites invoke routine 0x1202C8AC, whose second stack argument is the mode value later compared against 1, 2, 3, and 4.",

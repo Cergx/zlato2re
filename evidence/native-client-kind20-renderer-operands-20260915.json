@@ -1,11 +1,11 @@
 {
   "date": "20260915",
   "binary": "E:/Games/zlato22/Client.dll",
-  "routine": "0x1202E1FC",
+  "routine": "0x1202F1FC",
   "kind": "masked kind 0x20 / EF_DOOR",
   "callsite_contract": {
-    "dispatcher": "0x1202E148",
-    "kind20_argument": "address(drawable+0x3BC), formed by add ecx,0x3BC at 0x1202E1B4",
+    "dispatcher": "0x1202F148",
+    "kind20_argument": "address(drawable+0x3BC), formed by add ecx,0x3BC at 0x1202F1B4",
     "kind_read": "[drawable+0x14] & 0x3E",
     "embedded_base": "EBP = drawable+0x3BC",
     "offset_normalization": {
@@ -14,22 +14,22 @@
       "embedded+0x10": "drawable+0x3CC",
       "embedded+0x14": "drawable+0x3D0"
     },
-    "kind20_call": "ECX=renderer_context; push address(drawable+0x3BC); call 0x1202E1FC",
-    "type_boundary": "0x1202E1FC EBP is the embedded record/slot address at drawable+0x3BC; [EBP+0] is that embedded record's first scalar field. It is not a value loaded from [drawable+0x3BC]. The kind-0x20 initializer method 0x12039244 writes this field as a 0/1 readiness/active flag."
+    "kind20_call": "ECX=renderer_context; push address(drawable+0x3BC); call 0x1202F1FC",
+    "type_boundary": "0x1202F1FC EBP is the embedded record/slot address at drawable+0x3BC; [EBP+0] is that embedded record's first scalar field. It is not a value loaded from [drawable+0x3BC]. The kind-0x20 initializer method 0x12039244 writes this field as a 0/1 readiness/active flag."
   },
   "facts": [
-    "Phase-7 dispatcher 0x1202E148 classifies each drawable using [drawable+0x14]&0x3E. Only masked kind 0x20 calls 0x1202E1FC.",
-    "The kind-0x20 branch forms address drawable+0x3BC with add ecx,0x3BC at 0x1202E1B4, pushes that address, and calls 0x1202E1FC; the callee loads the same stack argument into EBP at 0x1202E202.",
+    "Phase-7 dispatcher 0x1202F148 classifies each drawable using [drawable+0x14]&0x3E. Only masked kind 0x20 calls 0x1202F1FC.",
+    "The kind-0x20 branch forms address drawable+0x3BC with add ecx,0x3BC at 0x1202F1B4, pushes that address, and calls 0x1202F1FC; the callee loads the same stack argument into EBP at 0x1202F202.",
     "The callee rejects a zero first scalar field at embedded+0x00, equivalently drawable+0x3BC. Static constructor/method tracing identifies this as a readiness/active flag, not an owner pointer.",
-    "The service call loads global [0x12110F3C] into ECX, pushes embedded+0x0C (drawable+0x3C8), and calls service vtable slot [ECX+0x1C] at 0x1202E214..0x1202E221.",
+    "The service call loads global [0x12110F3C] into ECX, pushes embedded+0x0C (drawable+0x3C8), and calls service vtable slot [ECX+0x1C] at 0x1202F214..0x1202F221.",
     "The service return pointer is used at offsets +0x108, +0x10C, and +0x110: +0x108 is added to X, +0x10C is added to Y, and +0x110 selects a resource/record slot in the renderer context.",
     "Coordinates are [ESI+0x95BC]-[ESI+0x9590]+return[0x108] and [ESI+0x95C0]-[ESI+0x9594]+return[0x10C].",
-    "Embedded+0x10 (drawable+0x3CC) is the renderer branch selector: zero enters 0x1200D7F0, one enters 0x1201996C, and other values enter an indirect path at 0x1202E2CF..0x1202E2FE.",
+    "Embedded+0x10 (drawable+0x3CC) is the renderer branch selector: zero enters 0x1200D7F0, one enters 0x1201996C, and other values enter an indirect path at 0x1202F2CF..0x1202F2FE.",
     "Zero branch derives a slot-relative address from return+0x110 and renderer context+0x97D8, pushes context+0x95CC, computed X/Y, zero, and one, and calls 0x1200D7F0 with that address in ECX.",
     "One branch derives the same slot-relative address, uses global [0x1210FD04]+0x4740, pushes context+0x95CC, computed X/Y, embedded+0x14 (drawable+0x3D0), and constants including zero and one, then calls 0x1201996C.",
     "The bounded operand trace does not assign semantic names to embedded+0x0C/+0x10/+0x14, service return+0x108/+0x10C/+0x110, or downstream calls; concrete BLK_DOOR/resource identity remains open.",
     "The separate GUI/type-7 path that seeds object+0x98 from descriptor+0x20 is not this embedded-record path; no cross-object +0x20 equivalence is inferred."
   ],
   "runtime_status": "Runtime registration/resource correlation remains OPEN; this record is static-only.",
-  "source": "llvm-objdump bounded disassembly 0x1202E148..0x1202E305 plus kind-0x20 initializer 0x12039244"
+  "source": "llvm-objdump bounded disassembly 0x1202F148..0x1202F305 plus kind-0x20 initializer 0x12039244"
 }

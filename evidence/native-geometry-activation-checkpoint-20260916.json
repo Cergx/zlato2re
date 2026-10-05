@@ -12,7 +12,7 @@
   "classification": {
     "PROVEN": [
       "The captured active native gameplay process repeatedly executed geometry vtable slot +0x0C at 0x120391F0 and activation vtable slot +0x10 at 0x12039244 through vptr 0x12125D08.",
-      "The geometry caller is the indirect call at 0x120C91C2 with return address 0x120C91C5; the activation caller is the indirect call at 0x1202E341 with return address 0x1202E344.",
+      "The geometry caller is the indirect call at 0x120C91C2 with return address 0x120C91C5; the activation caller is the indirect call at 0x1202F341 with return address 0x1202F344.",
       "The geometry argument is a pointer to the four-word tuple beginning at object+0x3F8; the tuple producer and four opposing edge comparisons are recovered in the cited static ranges.",
       "The paired probe captured 3171 geometry-entry hits and 3014 activation-entry hits with zero context failures, and completed breakpoint cleanup.",
       "The observed gameplay frame is foreground-validated, but contains no level-name attribution."
