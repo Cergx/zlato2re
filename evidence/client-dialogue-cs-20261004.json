@@ -1060,5 +1060,14 @@
     "WHY_THIS_MATTERS": "**the interaction trigger is built WITHOUT decoding BLK_DOOR**, whose layout is still unknown - avoiding the stall that BLK_MHDR caused. **This is the first working person -> spoken text path in the port.**",
     "STILL_NOT_DELIVERED": "this resolves \"which script does this person speak\"; it does NOT yet (a) place the person in the scene - that needs BLK_MDSC.f1 to address the placement, still unresolved - nor (b) provide keyboard/event input. **Movement stepping is verified; input is not.**",
     "COVERAGE_CAVEAT": "**43.6 percent coverage remains unexplained** - 441 person scripts have no same-stem .cs. That may be correct (silent NPCs, or shared scripts) or may mean the real join is by id. **Not resolved.**"
+  },
+  "INTERACTION__DUPLICATE_STEMS_WERE_DROPPING_DIALOGUE__OVERLAP_IS_6_OF_7": {
+    "THE_MISMATCH": "the self-check reported 8 prose files while the overlap listing showed 6 prose stems and an overlap of 5 of 6. **Both were wrong.**",
+    "THE_THREE_REAL_NUMBERS": "**8 prose FILES, 7 distinct STEMS, and an overlap of 6 of 7 stems.** The three views are consistent once separated; they disagreed because two different denominators were being compared.",
+    "ROOT_CAUSE": "**build_index used setdefault, keeping only the FIRST .cs per stem.** **64 stems exist in more than one directory** - 555 .cs files behind only 481 stems. The dropped file was **l89_3.p15_zazabornaya_bandit1**, which exists as both scripts\\dialogs\\l89\\... and scripts\\dialogs\\l1_1\\...; the second was silently discarded, and it is one that carries prose.",
+    "THIS_IS_THE_DUPLICATE_BASENAME_TRAP_AGAIN": "**this project has already been bitten by exactly this - 64 duplicate basenames made a basename-keyed diff report 40 false differences.** The same 64 duplicates reappear here as 64 duplicate stems. **Any index keyed by stem must keep every value.**",
+    "FIX": "build_index now maps stem -> LIST of dialogue keys, and person_dialogues()/says() consume every one. 555 .cs files are now indexed instead of 481.",
+    "NOW_ASSERTED_EXACTLY": "the self-check asserts **prose_files == 8**, **prose_stems == 7**, and **linked == 6** - exact figures, not floors - plus the existing coverage floor (>= 300) and a negative control on a nonexistent stem. **None can pass vacuously.**",
+    "EFFECT_ON_THE_JOIN": "coverage is unchanged at **341 of 782 (43.6 percent)** - the duplicate stem was already counted there. **What changed is the dialogue reachable for those persons: one real script is no longer being dropped.**"
   }
 }

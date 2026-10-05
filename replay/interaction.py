@@ -31,30 +31,34 @@ def stem_of(name):
 
 
 def build_index(pak_scripts):
-    """stem -> dialogue key, for every .cs in the archive."""
+    """stem -> list of dialogue keys, for every .cs in the archive.
+
+    A list, not a single value: 64 stems exist in more than one directory
+    (555 .cs files, 481 distinct stems), so keeping only the first silently
+    dropped real dialogue - l89_3.p15_zazabornaya_bandit1 appears under both
+    scripts\\dialogs\\l89 and scripts\\dialogs\\l1_1.
+    """
     idx = {}
     for e in pak_scripts.entries:
         if not e.name.lower().endswith('.cs'):
             continue
-        key = INFIX.sub('', stem_of(e.name))
-        idx.setdefault(key, e.name)
+        idx.setdefault(INFIX.sub('', stem_of(e.name)), []).append(e.name)
     return idx
 
 
-def person_dialogue(pak_scripts, person_scr_name, index):
-    """Return the parsed .cs for a person .scr, or None."""
-    key = index.get(stem_of(person_scr_name))
-    if key is None:
-        return None
-    return load_dialogue(pak_scripts, key)
+def person_dialogues(pak_scripts, person_scr_name, index):
+    """Every parsed .cs for a person .scr - a stem may span directories."""
+    return [load_dialogue(pak_scripts, k)
+            for k in index.get(stem_of(person_scr_name), [])]
 
 
 def says(pak_scripts, person_scr_name):
     """The spoken lines for a person, i.e. tag-22 prose only."""
-    r = person_dialogue(pak_scripts, person_scr_name, build_index(pak_scripts))
-    if r is None:
-        return []
-    return [t for _, t in render_lines(r) if is_prose(t)]
+    out = []
+    for r in person_dialogues(pak_scripts, person_scr_name,
+                              build_index(pak_scripts)):
+        out.extend(t for _, t in render_lines(r) if is_prose(t))
+    return out
 
 
 def self_check():
@@ -70,6 +74,7 @@ def self_check():
     index = build_index(pak)
     assert len(index) > 0, 'empty dialogue index'
 
+    scr_stems = {stem_of(n) for n in scr}
     joined = sum(1 for n in scr if stem_of(n) in index)
     # 341 of 782 measured; a floor keeps this from silently collapsing to 0.
     assert joined >= 300, 'join coverage collapsed to %d' % joined
@@ -82,20 +87,34 @@ def self_check():
     assert lines, 'good_ghost produced no prose'
     assert any('Эдверт' in t for t in lines), 'expected Cyrillic from good_ghost'
 
+    # Count every .cs, not one per stem: 555 files behind 481 stems, and the
+    # duplicate stems are real dialogue in different directories.
     prose_files = 0
-    for key in index.values():
-        try:
-            r = load_dialogue(pak, key)
-        except Exception:
-            continue
-        if any(is_prose(t) for _, t in render_lines(r)):
-            prose_files += 1
-    assert prose_files >= 5, 'prose-bearing files fell to %d' % prose_files
+    for keys in index.values():
+        for key in keys:
+            try:
+                r = load_dialogue(pak, key)
+            except Exception:
+                continue
+            if any(is_prose(t) for _, t in render_lines(r)):
+                prose_files += 1
+    assert prose_files == 8, 'prose-bearing files fell to %d' % prose_files
+
+    prose_stems = [s for s, ks in index.items()
+                   if any(is_prose(t)
+                          for k in ks
+                          for _, t in render_lines(load_dialogue(pak, k)))]
+    assert len(prose_stems) == 7, 'prose stems: %d' % len(prose_stems)
+    linked = [s for s in prose_stems if s in scr_stems]
+    assert len(linked) == 6, 'prose stems linked to a person: %d' % len(linked)
 
     print('person scripts: %d | joined to a .cs: %d (%.1f%%)'
           % (len(scr), joined, 100.0 * joined / len(scr)))
-    print('distinct dialogue stems: %d | carrying Cyrillic prose: %d'
-          % (len(index), prose_files))
+    print('.cs files indexed: %d across %d stems (%d stems are duplicated)'
+          % (sum(len(v) for v in index.values()), len(index),
+             sum(1 for v in index.values() if len(v) > 1)))
+    print('Cyrillic prose: %d files / %d stems; %d of %d stems join a person'
+          % (prose_files, len(prose_stems), len(linked), len(prose_stems)))
     print('\n%s says:' % stem_of(ghost))
     for t in lines[:5]:
         print('  %s' % t)
