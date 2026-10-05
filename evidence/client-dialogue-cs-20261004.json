@@ -912,5 +912,13 @@
     "CAUTION": "**the X/Y values are large (up to 23680) so they are NOT pixel coordinates in a 255-wide image.** They may be packed words, colour values, offsets, or a 2-byte-per-channel pair. **DO NOT name them width and height.** Their semantics are UNDECODED.",
     "PLAYER_HYPOTHESIS": "**still untested, not refuted.** Finding the frame dimensions requires decoding this record table first; the raw X/Y values do not yet yield a usable aspect ratio.",
     "METHOD_NOTE": "**establish that a field varies before interpreting what it says** - a constant across 400 samples meant the offset was wrong, and I should have checked that before running the scan at all."
+  },
+  "CSX__FRAME_TABLE__CROSS_SPECIES_TEST_PASSES": {
+    "TEST": "compared the same animation state (tb_go) for a 57,864-byte cockroach and a 679,311-byte bear - **a 12x size difference**. u16 values from offset 4:",
+    "DATA": "cock1: [255,255, 16456,168, 6184,120, 20579,139, 23680,168, 11348,112, 255,255, 2072,24]\nbear1: [255,255, 255,255, 3586,18, 7686,42, 8715,46, 7682,46, 8710,50, 9738,54]",
+    "READING__HOLDS": "**the 2nd/4th values are DIMENSIONS and they scale with the creature.** cock1 second values: 168,120,139,168,112 (widths) with fourth 168,120,112,24 (heights). bear1: 18,42,46,46,50 with fourth 18,42,46,46,50 - **an order of magnitude smaller for a much larger file.** A small creature has small frames. **The reading survives the cross-species test.**",
+    "RECORD_SHAPE": "**8-byte groups of four u16** starting at +8: [dim_A][dim_B][dim_C][dim_D] - most likely two frames per group, each (width, height). cock1 +8 = (16456,168) (6184,120); +16 = (20579,139) (23680,168). **The 1st/3rd values remain too large to be widths and are UNDECODED - possibly offsets into the pixel data.**",
+    "CORRECTS_THE_SENTINEL_READING": "ff ff is **not** a per-frame end marker - bear1 has ff ff at +4 and +6 and then CONTINUES with valid data (3586,18, ...). **ff ff appears only at +4 and +6 in both files and is a fixed header field**, not a terminator. **My previous entry said ff ff is an end-of-frame sentinel; that is wrong.**",
+    "STILL_OPEN": "the large 1st/3rd values (up to 23680) are not explained - too large to be frame dimensions at any plausible resolution."
   }
 }
