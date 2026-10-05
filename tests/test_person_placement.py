@@ -349,6 +349,57 @@ def test_person_anim_and_cell_constants_are_really_observable():
         S.PERSON_CELL, S.PERSON_ANIM = cell0, anim0
 
 
+# Frozen corpus contract for person_sheet_grid. These were measured over all
+# 276 persons that have a tb_stay sheet, and are asserted by name so the next
+# grid change becomes a measurable diff instead of an ad-hoc script. The
+# helper was flipped twice this session on throwaway scripts and one set of
+# numbers was misread; this test exists so that cannot recur silently.
+NONE_PERSONS = frozenset(['l0.a22_hen1', 'l0.a23(b)_ciplenok', 'l0.a23_hen2', 'l0.a_rat'])
+PAD_DISAGREEMENTS = frozenset([
+    'l0.p1012_desperado_noji', 'l0.p1023_katorjnik', 'l0.p1047_intercaptain01',
+    'l0.p1057_fishermen_male03', 'l0.p1061_hunters_male03',
+    'l0.p1073_travellers_male02', 'l0.p1082_assasins_male01',
+    'l0.p1108_pirates_male03', 'l0.p1131_inhabitans03',
+    'l0.p1142_rich_inhabitansm04', 'l0.p1159_firefighters_male03',
+    'l0.p1167_otmorozki_male06', 'l0.p1175_peasants_male01',
+    'l0.p1178_peasants_male05', 'l0.p1195_steep_mafia_male02',
+])
+
+
+def test_grid_corpus_contract_is_unchanged():
+    """Freeze both grid axes: which persons derive no grid, and which still
+    disagree with the .pad column count. A change to either must be a
+    deliberate, visible diff rather than a silent regression."""
+    import scene_render as S
+    from csx import decode
+    back = chr(92)
+    pp = Pak(os.path.join(BASE, 'persons.pak'))
+    tb = {}
+    for e in pp.entries:
+        n = e.name.lower()
+        if n.endswith(back + 'animation' + back + 'tb_stay.csx'):
+            tb[n.split(back)[1]] = e.name
+    assert len(tb) == 276, 'tb_stay corpus changed: %d' % len(tb)
+    none, dis = set(), set()
+    for person, name in tb.items():
+        c = decode(pp.read(name))
+        g = S.person_sheet_grid(c.pixels, c.width, c.height,
+                                pad_cols=S.pad_cols(pp, person))
+        if not g:
+            none.add(person)
+            continue
+        c5 = S.pad_cols(pp, person)
+        if c5 is not None and g[0] != c5:
+            dis.add(person)
+    assert none == NONE_PERSONS, \
+        'None set changed: added %s removed %s' % (
+            sorted(none - NONE_PERSONS), sorted(NONE_PERSONS - none))
+    assert dis == PAD_DISAGREEMENTS, \
+        'pad disagreements changed: added %s removed %s' % (
+            sorted(dis - PAD_DISAGREEMENTS),
+            sorted(PAD_DISAGREEMENTS - dis))
+
+
 def demo():
     rows = list(collect())
     print('levels with persons + void mask: %d' % len(rows))

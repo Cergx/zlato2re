@@ -200,7 +200,8 @@ def _appearance_paks():
                             Pak(os.path.join(data, 'persons.pak')))
     return _APPEARANCE_PAKS
 
-def person_sheet_grid(pixels, width, height, min_area=200):
+def person_sheet_grid(pixels, width, height, min_area=200,
+                      pad_cols=None):
     """Derive (cols, rows, cell_w, cell_h) for a person CSX sprite sheet.
 
     CSX carries NO frame field, so the grid is a consumer convention and must be
@@ -252,41 +253,74 @@ def person_sheet_grid(pixels, width, height, min_area=200):
     # grid for exactly the sheets that need it. The spatial containment of each
     # blob inside a single cell is the reliable constraint instead: a detached
     # part that straddles a cell boundary is impossible in a real sheet.
-    cands = []
-    for cols in range(1, width + 1):
-        if width % cols:
-            continue
-        cw = width // cols
-        if cw < max_w:
-            continue
-        for rows in range(1, height + 1):
-            if height % rows or cols * rows > count or cols * rows < 1:
+    # pad_cols, when supplied from the .pad header, is the native column count
+    # for THIS sheet's animation and is preferred over the blob count: blobs
+    # over-count frames (a detached weapon is a second component), so the two
+    # disagree exactly on split-figure sheets. Only trusted when it divides the
+    # width, which is what makes it applicable to this sheet at all.
+    pinned = pad_cols if (pad_cols and width % pad_cols == 0) else None
+
+    def _enumerate(only_cols):
+        out = []
+        for cols in ([only_cols] if only_cols else range(1, width + 1)):
+            if width % cols:
                 continue
-            ch = height // rows
-            if ch < max_h:
+            cw = width // cols
+            if cw < max_w:
                 continue
-            cells = [[0] * cols for _ in range(rows)]
-            split = False
-            for bx0, by0, bx1, by1 in blobs:
-                cx0, cx1 = bx0 // cw, bx1 // cw
-                cy0, cy1 = by0 // ch, by1 // ch
-                if cx0 != cx1 or cy0 != cy1:   # blob crosses a cell boundary
-                    split = True
-                    break
-                cells[cy0][cx0] += 1
-            if split or any(c == 0 for row in cells for c in row):
-                continue      # a real sheet has a figure in EVERY cell
-            cands.append((cols, rows, cw, ch))
-    # Prefer the finest valid partition: cell dims must fit the largest blob,
-    # which already rejects 6x10 and 18x6. Largest cols first, then largest rows.
-    cands.sort(key=lambda g: (g[0], g[1]), reverse=True)
+            for rows in range(1, height + 1):
+                if height % rows or cols * rows > count or cols * rows < 1:
+                    continue
+                ch = height // rows
+                if ch < max_h:
+                    continue
+                cells = [[0] * cols for _ in range(rows)]
+                split = False
+                for bx0, by0, bx1, by1 in blobs:
+                    cx0, cx1 = bx0 // cw, bx1 // cw
+                    cy0, cy1 = by0 // ch, by1 // ch
+                    if cx0 != cx1 or cy0 != cy1:   # blob crosses a cell boundary
+                        split = True
+                        break
+                    cells[cy0][cx0] += 1
+                if split or any(c == 0 for row in cells for c in row):
+                    continue      # a real sheet has a figure in EVERY cell
+                out.append((cols, rows, cw, ch))
+        out.sort(key=lambda g: (g[0], g[1]), reverse=True)
+        return out
+
+    # The pad column count is a PREFERENCE, not a restriction: try it first and
+    # fall back to the blob enumeration if no partition satisfies the spatial
+    # constraints. Restricting outright turned 7 wrong grids into 7 no-grids,
+    # a net loss of renderable persons, so a preference is strictly better.
+    cands = _enumerate(pinned) or _enumerate(None)
     return cands[0] if cands else None
+
 
 # Which animation to draw, and which cell within it. BOTH ARE PLACEHOLDERS:
 # frame order, direction and timing come from the undecoded .pad, so this is a
 # named default that is visibly labelled, NOT native ground truth.
 PERSON_ANIM = 'tb_stay'
 PERSON_CELL = 0
+
+
+def pad_cols(pak, res_name):
+    """Native column count from persons/<res>/<res>.pad u32[5], or None.
+
+    The .pad header carries a column count that agrees with the blob-derived
+    grid on 253/268 tb_stay sheets and disagrees only where a figure splits into
+    several components. It is NOT universal across every animation sheet, so it
+    is used only for the animation it describes and only when it divides width.
+    """
+    import struct
+    back = chr(92)
+    key = 'persons' + back + res_name + back + res_name + '.pad'
+    if key not in pak.by_name:
+        return None
+    raw = pak.read(key)
+    if len(raw) < 28 or raw[:4] != b'PAD ':
+        return None
+    return struct.unpack_from('<I', raw, 24)[0]   # u32[5], not u32[4]
 
 
 def person_frame(pak, res_name, anim=None, cell=None):
@@ -309,7 +343,8 @@ def person_frame(pak, res_name, anim=None, cell=None):
         return None
     from csx import decode as _csx_decode
     c = _csx_decode(pak.read(key))
-    grid = person_sheet_grid(c.pixels, c.width, c.height)
+    grid = person_sheet_grid(c.pixels, c.width, c.height,
+                            pad_cols=pad_cols(pak, res_name))
     if not grid:
         return None
     cols, rows, fw, fh = grid
