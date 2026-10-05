@@ -131,6 +131,46 @@ def test_draw_persons_is_gated_and_draws_neutral_markers():
         S.DRAW_PERSONS = False
 
 
+
+def test_marker_clusters_match_12x9_predictions():
+    """Every parsed person produces exactly one marker, at px=x*12, py=y*9.
+    Flood-fills the marker colour and compares cluster centroids to the
+    predicted positions, so a 2x or half-scale draw cannot pass."""
+    import scene_render as S
+    from PIL import Image
+    lv = Pak(os.path.join(BASE, 'levels.pak'))
+    scene = load_scene(lv, DRAW_LEVEL, lv)
+    assert scene.persons, 'fixture has no persons'
+
+    S.DRAW_PERSONS = True
+    try:
+        S.render(scene, '.tmp/_p_pos.png', scale=1)
+    finally:
+        S.DRAW_PERSONS = False
+    im = Image.open('.tmp/_p_pos.png').convert('RGB')
+    px = im.load()
+    pts = {(x, y) for y in range(im.height) for x in range(im.width)
+           if px[x, y] == S.PERSON_MARK}
+    clusters = []
+    while pts:
+        seed = pts.pop()
+        stack, comp = [seed], [seed]
+        while stack:
+            x, y = stack.pop()
+            for d in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                n = (x + d[0], y + d[1])
+                if n in pts:
+                    pts.discard(n)
+                    stack.append(n)
+                    comp.append(n)
+        clusters.append(comp)
+    got = sorted((sum(c[0] for c in k) // len(k), sum(c[1] for c in k) // len(k))
+                 for k in clusters)
+    want = sorted((p['x'] * S.PERSON_UNIT[0], p['y'] * S.PERSON_UNIT[1])
+                  for p in scene.persons)
+    assert got == want, 'markers %r != predicted %r' % (got, want)
+
+
 def test_outlier_is_still_the_same_level():
     """Guards the denominator: l29_2 is the one OUT-OF-BOUNDS person at 12x9."""
     offenders = []
