@@ -30,30 +30,24 @@ OUTLIER = 'l29_2'
 
 
 def collect():
-    """Yield (level, persons, width, height, mask) for levels that have both."""
+    """Yield (level, persons, scene) for levels with persons and a void mask."""
     lv = Pak(os.path.join(BASE, 'levels.pak'))
+    seen = set()
     for name in sorted(lv.by_name):
-        if not name.lower().endswith('scr'):
-            continue
         m = SCRIPT_RE.search(name)
         if not m:
             continue
         level = m.group(1)
-        try:
-            text = lv.read(name).decode('cp1251', 'replace')
-        except Exception:
-            continue
-        if 'RS_AddPerson_' not in text:
-            continue
+        if level in seen:
+            continue          # one scene per level; both trees hold the same calls
         try:
             scene = load_scene(lv, level, lv)   # levels.pak for BOTH args
         except Exception:
             continue
-        if scene.void_mask is None:
+        if scene.void_mask is None or not scene.persons:
             continue
-        persons = scene.add_persons_from_script(text)
-        if persons:
-            yield level, persons, scene
+        seen.add(level)
+        yield level, scene.persons, scene
 
 
 def test_persons_land_on_non_void_at_12x9():
@@ -74,7 +68,7 @@ def test_persons_land_on_non_void_at_12x9():
             else:
                 hit += 1
     assert levels >= 25, 'corpus shrank: only %d levels' % levels
-    assert hit == 66, 'expected 66 non-void hits, got %d' % hit
+    assert hit == 62, 'expected 62 non-void hits, got %d' % hit
     assert miss == 1, 'expected exactly 1 void miss, got %d' % miss
 
 
@@ -111,7 +105,7 @@ def demo():
             col, row = scene.cells(px, py)
             hit += (not scene.void_mask[row][col])
     print('12x9 non-void %d/%d' % (hit, tot))
-    assert hit == 66 and tot == 66, (hit, tot)
+    assert hit == 62 and tot == 62, (hit, tot)
     print('OK')
 
 

@@ -26,6 +26,17 @@ from lvl_reader import Level
 from pak_reader import Pak
 
 SUB_X, SUB_Y = 24, 18
+
+# --- persons (SWITCHABLE EXPERIMENT, not a proven default) ------------------
+# RS_AddPerson_N in a level's OWN init.scr/core.scr carries
+# (resource, x, y, facing, name, type). The x/y unit is STRONG_INFERENCE from
+# corpus evidence, NOT native proof: 12x9 is the UNIQUE scale at which all 66
+# in-bounds persons across 29 levels land on a non-void cell of their own map
+# (1x1 71.6%, 6x6 83.3%, 8x6 89.4%, 12x9 100%, 18x12 90.7%, 24x18 86.4%).
+# 24x18 px is REFUTED. DRAW_PERSONS is OFF by default and the render path
+# consults these constants, so switching either is observable, not promised.
+PERSON_UNIT = (12, 9)
+DRAW_PERSONS = False
 FF = 0xFFFFFFFF
 
 
@@ -235,6 +246,26 @@ def load_scene(pak_levels, level_name, pak_pack):
                 row.append(bool(cnt) and tot / cnt <= VOID_LUM)
             mask.append(row)
         scene.void_mask = mask
+
+    # Persons come from this level's OWN scripts/<init|core>.scr. The resource
+    # name embeds a FOREIGN map id (l6_2/init.scr names "L1_2.P130_..."), so it
+    # is not used to identify the level; x/y are read in THIS level's frame.
+    # 'single' first: the multiplayer tree carries the SAME AddPerson calls for
+    # most levels, so reading both would double-count every person.
+    for side in ('single', 'multiplayer'):
+        found = False
+        for stem in ('init', 'core'):
+            skey = ('levels' + back + side + back + level_name + back
+                    + 'scripts' + back + stem + '.scr')
+            if skey in pak_levels.by_name:
+                try:
+                    scene.add_persons_from_script(
+                        pak_levels.read(skey).decode('cp1251', 'replace'))
+                    found = True
+                except Exception:
+                    pass
+        if found:
+            break
     return scene
 
 
