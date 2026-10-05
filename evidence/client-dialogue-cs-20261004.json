@@ -672,5 +672,12 @@
     "LINKAGE__THE_ANSWER": "**the cell index selects a record in BLK_MDSC.** The index set is DENSE 0..N-1 and BLK_MDSC declares exactly that count at offset 0: l1_3 idxset=61 / BLK_MDSC[0]=61; l2_1 idxset=144 / BLK_MDSC[0]=144; l10_1 idxset=40 / BLK_MDSC[0]=40 (l10_1 also matches BLK_TDSC[0]=40, so verify which on that level). **Three independent levels agree.**",
     "CORRECTION": "my earlier record said the index was an i16 at byte 4 with 0xffff absent - that is still true (0xffff = -1 absent), and the byte-4 position was independently confirmed by 0xffff appearing at offset 4 in all 21248 units. What changes is the FIRST FOUR BYTES: they are two i16s, not one packed i32.",
     "NEXT": "decode BLK_MDSC records (980 bytes / 61 records in l1_3). These are the mesh descriptors the grid cells reference."
+  },
+  "LVL_MDSC__COUNT_PLUS_16BYTE_RECORDS__CELL_VALUE_IS_A_DIFFERENT_FIELD": {
+    "CLOSURE": "**BLK_MDSC = [u32 count][count x 16-byte records]**, closing EXACTLY on all three levels: l1_3 4+61*16=980; l2_1 4+144*16=2308; l10_1 4+40*16=644. The count equals the cell index-set size in each case, confirming the cell index selects an MDSC record.",
+    "RECORD_0": "l1_3 MDSC record 0 = 00 00 00 00 | 02 00 00 00 | 49 06 00 00 | c4 06 00 00. As 4 i16: (0,0,2,0). As 2 i32: (0, 2). The values 0x649=1609 and 0x6c4=1732 are NOT small counters - **meaning UNKNOWN, do not name them.**",
+    "CORRECTION__CELL_VALUE_NOT_MDSC_CONTENT": "**the cell i16 value is NOT the MDSC record content.** Cell values span a wide negative range (230 distinct, e.g. -32640..-29051) while MDSC record i16s are small (0..10 plus the two larger words above); only 6 values overlap. **The cell selects a record by INDEX; its VALUE field is a separate quantity.** Do not read the value as a lookup into MDSC.",
+    "CORRECTION__PACKED_WORD_WORDING": "retire the earlier \"packed word / bit position\" phrasing for the cell value. Cleaner and measured: unit = **[i16 value (230 distinct)][i16 flag (2 distinct: 0 and 4)][i16 index (dense 0..MDSC_count-1, 0xffff absent)]**. 0x40000 is simply high=4, low=0.",
+    "OPEN": "what the 16-byte MDSC record contains is still undecoded, and what the cell VALUE field means is still undecoded. Two separate unknowns - do not conflate them."
   }
 }
