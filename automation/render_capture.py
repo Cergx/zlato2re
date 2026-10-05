@@ -194,13 +194,13 @@ def _key_event(vk, flags):
     return event
 
 
-def _click_client_point(hwnd, x, y):
+def _click_client_point(hwnd, x, y, game_pid):
     """Click a client-relative point, guarded by window ownership.
 
-    Refuses unless the HWND is the foreground window AND its owner PID
-    resolves, so a click can never land on the desktop or an unowned window.
-    The owner PID is returned so the target is auditable afterwards; it is NOT
-    compared against GoldenLand here (the caller passes no expected pid).
+    Refuses unless the HWND is the foreground window AND its owner PID equals
+    game_pid, the same discipline _send_screenshot_key uses - so a click can
+    never land on the desktop or another process. The owner PID is also
+    returned so the target is auditable afterwards.
     """
     user32 = C.WinDLL("user32", use_last_error=True)
     user32.GetForegroundWindow.restype = W.HWND
@@ -216,8 +216,9 @@ def _click_client_point(hwnd, x, y):
         raise RuntimeError("refusing click: target HWND is not foreground")
     owner = W.DWORD()
     if (not user32.GetWindowThreadProcessId(hwnd, C.byref(owner))
-            or not owner.value):
-        raise RuntimeError("refusing click: cannot resolve HWND owner PID")
+            or owner.value != game_pid):
+        raise RuntimeError(
+            "refusing click: HWND owner is not GoldenLand PID %d" % game_pid)
     if not user32.ClientToScreen(hwnd, C.byref(origin)):
         raise C.WinError(C.get_last_error())
     screen = (origin.x + x, origin.y + y)
@@ -346,7 +347,7 @@ def capture_render_frame(hwnd, game_pid, run_dir, inventory_before, timeout=15.0
     # menu 2748), so a SECOND crossing is evidence the game left the menu.
     menu_click = None
     try:
-        menu_click = _click_client_point(hwnd, 657 + 218 // 2, 119 + 56 // 2)
+        menu_click = _click_client_point(hwnd, 657 + 218 // 2, 119 + 56 // 2, game_pid)
         game = _await_renderable(hwnd, timeout=60.0,
                                  probe=screenshots / "gameplay-probe.png")
     except Exception as exc:
