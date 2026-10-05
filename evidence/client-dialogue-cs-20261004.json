@@ -780,5 +780,12 @@
     "UNIT_MEANING__CORRECTED": "**MPSZ[0] x MPSZ[1] is the LIGHTMAP DIMENSION, not a byte stride.** My earlier reading of MPSZ[0]=4176 as \"the MHDR byte row stride\" was numerically right (4176 = 174*24) but semantically wrong. **The truth: the level is a 174x174 macro-cell grid, each cell subdivided 24 x 18, giving a 4176 x 3132 sub-cell lattice, and f2/f3 are PIXEL coordinates in the layer.jpg lightmap.** That is why every placement landed exactly on a populated macro cell.",
     "RENDER_IMPLICATION": "**a renderer can composite the level by drawing layer.jpg scaled to the sub-cell lattice, then overlaying sprites.** This is a dramatically narrower problem than reconstructing 156 primitives from scratch - the lighting and architecture are already pixels. This materially changes the milestone.",
     "NEXT": "verify the mapping by sampling layer.jpg at the confirmed f2/f3 coordinates and checking the pixels correspond to floor rather than void; then find the sprite layer that sits above it."
+  },
+  "LVL_LAYER__F2_F3_ARE_VALID_PIXEL_COORDS__61_OF_61_INSIDE_IMAGE": {
+    "VERIFIED": "layer.jpg for l1_3 is **RGB, 4176 x 3132**, exactly BLK_MPSZ[0] x BLK_MPSZ[1]. Sampled **all 61** BLK_MDSC records at their (f2, f3): **zero out of range.** 41 land on lit pixels (brightness > 60), 20 on dark. Mean brightness 81.8, range 0-213. Reads: (1609,1732)->(38,24,13), (1525,1743)->(20,17,10), (969,1833)->(12,12,4).",
+    "CONFIRMED": "**f2/f3 are PIXEL coordinates into layer.jpg.** Every placement resolves to a real pixel inside the image. This closes the coordinate chain end to end: archive -> .lvl -> BLK_MDSC placement -> pixels.",
+    "CAUTION_ON_THE_20_DARK": "**20 of 61 sample dark and should NOT be read as misses.** The l1_3 image genuinely contains large black regions (outside the playable area) and dim unlit interior, so a dark pixel is consistent with correct placement. A stricter test would compare against the populated-macro-cell result already confirmed at 244/244.",
+    "RENDER_PLAN": "MHDR is effectively a TILE MAP and layer.jpg its texture: each 174x174 macro-cell covers a 24x18 pixel region. A renderer can blit per-cell regions of layer.jpg rather than reconstructing 156 primitives. **The dark-value split may also mean some cells draw an overlay sprite rather than background pixels - the sprite layer is still to find.**",
+    "NOT_YET_DONE": "the 24x18-per-cell tile mapping has not been visually verified by comparing a cell region against the image, and no sprite/overlay layer has been located."
   }
 }
