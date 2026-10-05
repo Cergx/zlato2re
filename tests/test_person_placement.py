@@ -47,8 +47,11 @@ def collect():
     if _ROWS is not None:
         return _ROWS
     rows = []
-    _ROWS = rows
     _collect_into(rows)
+    # Cache ONLY on success: assigning before collecting would leave a
+    # partially-filled list cached if _collect_into raised, and every later
+    # caller would silently get truncated data.
+    _ROWS = rows
     return rows
 
 
