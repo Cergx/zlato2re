@@ -37,6 +37,49 @@ class Scene:
         return (x // SUB_X, y // SUB_Y)
 
 
+    def solid(self, cx, cy):
+        """True when this macro-cell carries the absent index.
+
+        The index is read with '<3h', so the absent marker 0xffff arrives as
+        Python -1. Comparing against 0xFFFF never matched and made every cell
+        walkable.
+        """
+        cell = getattr(self, 'cells_index', {}).get((cx, cy))
+        return cell is None or cell['index'] == -1
+
+
+class Player:
+    """Player position on the decoded background.
+
+    Collision uses BLK_MHDR: the macro-cell grid is the walkable surface, and
+    a sub-cell with index 0xffff has no placed record and is treated as solid
+    wall, so the player is confined to populated cells.
+    """
+
+    STEP = SUB_X // 2
+
+    def __init__(self, scene, x, y):
+        self.scene = scene
+        self.x, self.y = x, y
+
+    def blocked(self, x, y):
+        cx, cy = self.scene.cells(x, y)
+        if not (0 <= cx < self.scene.grid_n and 0 <= cy < self.scene.grid_n):
+            return True
+        return self.scene.solid(cx, cy)
+
+    def step(self, dx, dy):
+        """Move one step, axis by axis, refusing blocked cells."""
+        moved = []
+        for ax, ay in ((dx, 0), (0, dy)):
+            if not ax and not ay:
+                continue
+            nx, ny = self.x + ax * self.STEP, self.y + ay * self.STEP
+            if not self.blocked(nx, ny):
+                self.x, self.y = nx, ny
+                moved.append((self.x, self.y))
+        return moved
+
 def load_scene(pak_levels, level_name, pak_pack):
     """Build a Scene from the archives. level_name e.g. 'l1_3'."""
     back = chr(92)
@@ -54,6 +97,21 @@ def load_scene(pak_levels, level_name, pak_pack):
 
     scene = Scene(level_name, (w, h))
     scene.grid_n = n
+
+    # Decode the BLK_MHDR cell grid: [u32 n][u32 n][n*n cells of 24 bytes],
+    # unit [i16 value][i16 flag][i16 index], index 0xffff = absent.
+    scene.cells_index = {}
+    if mhdr and n:
+        stride = struct.unpack_from('<I', mhdr.data, 4)[0]
+        for cy in range(n):
+            for cx in range(n):
+                off = 8 + (cy * n + cx) * 24
+                if off + 24 > len(mhdr.data):
+                    continue
+                value, flag, index = struct.unpack_from('<3h', mhdr.data, off)
+                scene.cells_index[(cx, cy)] = {
+                    'value': value, 'flag': flag, 'index': index}
+
     mdsc = lvl.first('BLK_MDSC')
     if mdsc:
         cnt = struct.unpack_from('<I', mdsc.data, 0)[0]
