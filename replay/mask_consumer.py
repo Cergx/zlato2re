@@ -44,10 +44,13 @@ def mask_layer(m):
         for x in range(m.width):
             c = coverage(m.raw(x, y))
             if c is None:
+                # NOT mask-family. Do NOT paint it: the mask model is only
+                # supported for magenta-family entries, and painting unknown
+                # colours opaque destroyed the l1_3 validation rect (20218 of
+                # its pixels) in an earlier revision.
                 off_family += 1
-                r, g, b, _ = m.rgba(x, y)
-                px[x, y] = (r, g, b, 255)
-            elif c == 0:
+                continue
+            if c == 0:
                 px[x, y] = (0, 0, 0, 0)
             else:
                 px[x, y] = (255, 255, 255, c)
