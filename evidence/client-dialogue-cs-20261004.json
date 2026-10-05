@@ -7,7 +7,13 @@
     "example": "dialogs/demon.d1.age.cs, 3710 bytes"
   },
   "method_note": "opened by dumping raw bytes and reading the leading u32s against the known file length - the cheapest possible first probe, and it immediately resolved the format from \"UNKNOWN binary\" to \"self-describing table\". **The long-standing open question - what the 555 `.cs` files are - now has a concrete answer: a compiled dialogue format with a string table.**",
-  "unknown": ["which binary loads it", "the exact field semantics", "what `0xC1` (193) denotes", "the string-table encoding (CP1251 vs UTF-8)", "whether the 49 count is entries or bytes"],
+  "unknown": [
+    "which binary loads it",
+    "the exact field semantics",
+    "what `0xC1` (193) denotes",
+    "the string-table encoding (CP1251 vs UTF-8)",
+    "whether the 49 count is entries or bytes"
+  ],
   "CORPUS_FACTS": {
     "dedup": "**555 files, 521 unique by SHA-256 - so the corpus is genuinely ~521 distinct scripts, NOT a few dozen shared ones.** Only 34 duplicates; largest cluster is 5 copies. **The hypothesis that these are per-NPC copies of one dialogue set is REFUTED by the hash.** Conformance should run against all 521 unique.",
     "size_header__CONFIRMED_554_OF_555": "**`dword[0] == file size` holds for 554 of 555 files**, giving a free per-file integrity check and a cheap way to validate the header before trusting any later field. 476 distinct sizes."
@@ -55,7 +61,12 @@
     "next__read_past_the_check": "**What the function does with `*param_1` after the check** - specifically whether it reads `param_1[1]` as anything structural. That is exactly where a divergent second word would either be consumed or ignored.",
     "POLARITY__MY_ORIGINAL_READING_WAS_CORRECT": "**MY ORIGINAL CLAIM WAS RIGHT; the intermediate \"backwards\" claim was wrong and is deleted.** Traced from raw bytes at `0x14038A46`:\n```\n0x14038A49  cmp eax, 4\n0x14038A4C  jb  0x14038A58      ; size < 4            -> mismatch path\n0x14038A54  cmp eax, [edx]\n0x14038A56  je  0x14038A9D      ; size == buffer[0]  -> VALID path\n```\n**The ONLY route to `0x14038A9D` is `size >= 4 AND size == buffer[0]`.** Every other case - `size < 4`, or `size >= 4` with a mismatch - falls into `0x14038A58`, which calls `FUN_1403D9D8` at `0x14038A96`.\n**So: the reader rejects unless the size matches `buffer[0]`, exactly as first recorded.** Ghidra's rendering was accurate both times; **the error was mine, made twice in opposite directions.**",
     "CORRECT_TARGET__FUN_1403E020_NOT_1403D9D8": "**RE-TARGETED. The semantic puzzle dissolved once I stopped assuming the parse call was the main path:**\n- **`FUN_1403E020` (at `0x14038A9D`) is the NORMAL route for all 549 valid files.**\n- **`FUN_1403D9D8` (at `0x14038A96`) is the MALFORMED/RECOVERY path**, entered only on a size mismatch.\n- **Tier B never reaches `FUN_1403D9D8` at all** - its `header_word_0` is valid.\n**Therefore `FUN_1403E020` is the structural consumer to decode first, and my earlier framing of `FUN_1403D9D8` as \"THE structural consumer\" was WRONG and is withdrawn.**\n**TIER B REMAINS UNEXPLAINED and is now a cleaner question:** both tiers take the same valid-header branch, so the divergence must be inside `FUN_1403E020` when it reads `header_word_1`.",
-    "still_open": ["**`FUN_1403E020` - the actual structural consumer; decode this first**", "how it consumes `header_word_1`, and why 5 files diverge there", "the `17`/`18` fields and the 49 entries", "`param_3` / `p4` / `p5`; `0x41C`/`0x420` inside the `0x428` object (these two ARE set before the parse call, so they are confirmed node fields)"]
+    "still_open": [
+      "**`FUN_1403E020` - the actual structural consumer; decode this first**",
+      "how it consumes `header_word_1`, and why 5 files diverge there",
+      "the `17`/`18` fields and the 49 entries",
+      "`param_3` / `p4` / `p5`; `0x41C`/`0x420` inside the `0x428` object (these two ARE set before the parse call, so they are confirmed node fields)"
+    ]
   },
   "CONTAINER__OPCODE_TAGGED_STREAM__DECODED": {
     "FUNCTION": "`FUN_1403E020(this, uint* buffer)` - the NORMAL path for all 549 valid files.",
@@ -64,7 +75,11 @@
     "word_1_IS_AN_OPCODE__NOT_A_COUNT": "**this finally explains `header_word_1`: it is the FIRST TAG/OPCODE of the stream, NOT a count.** 49 is simply opcode 49. **This independently confirms the earlier doubt** that a fixed 49 across 549 distinct scripts cannot be a table size - identical scripts have identical opcode sequences.",
     "TIER_B__NOW_FRAMED_CORRECTLY": "Tier B's `header_word_1` is `0x5C5B5A68` = **1549490792 - an unknown opcode**, so it takes a different `switch` arm or falls through the default. **Tier B is now a precise question: what does the switch do with a tag it does not recognise?** Both tiers enter this same function; the divergence is in the dispatch.",
     "object_fields": "**`this+0xA8` = owned buffer pointer (freed and replaced on each call); `this+0xAC` = element count.** Both are now identified.",
-    "still_open": ["WHICH TAGS route to the string-STORE block at 0x1403E4DF (its entry point is not one of the 51 table arms)", "payload semantics / node fields written by arm 0x1403E182 (tags 0-20) and 0x1403E17A (tags 21, 24)", "**why tags 25..47 are no-ops - do they consume only the 4-byte opcode, skip creation, preserve the cursor, or fall through? \"No-op\" is NOT a sufficient parser contract.**"],
+    "still_open": [
+      "WHICH TAGS route to the string-STORE block at 0x1403E4DF (its entry point is not one of the 51 table arms)",
+      "payload semantics / node fields written by arm 0x1403E182 (tags 0-20) and 0x1403E17A (tags 21, 24)",
+      "**why tags 25..47 are no-ops - do they consume only the 4-byte opcode, skip creation, preserve the cursor, or fall through? \"No-op\" is NOT a sufficient parser contract.**"
+    ],
     "TIER_B__RECONSIDERED": "**a huge unrecognised opcode may shift the interpretation of the ENTIRE remainder**, not hit one arm - because if an arm consumes a NUL-terminated string whose length is derived from the tag, a bogus tag desynchronises every later read. **Tier B is therefore potentially a single-bad-first-tag desynchronisation, and one bad tag explains all five files.** That is a HYPOTHESIS consistent with the NUL density; it is **not** established.",
     "DISPATCH__RANGE_COMPARE_NOT_A_SWITCH": "**The dispatch is a RANGE COMPARE, not a `switch`/jump table.** Raw bytes at `0x1403E0A9`:\n```\n0x1403E0A9  mov eax, [ebx + eax]    ; eax = the tag dword at the cursor\n0x1403E0AC  add ebx, 4                ; CURSOR ADVANCES BY 4 HERE, UNCONDITIONALLY, BEFORE DISPATCH\n0x1403E0AF  add esi, 1                ; element counter\n0x1403E0B2  mov [edx+0xAC], esi\n0x1403E0B8  cmp eax, 0x32             ; 0x32 = 50\n0x1403E0BB  ja  0x1403E098           ; tag > 50 -> back to the loop, tag SKIPPED\n```\n**So: `0x32` = 50 is the MAXIMUM TAG VALUE, and the tag field itself is always exactly 4 bytes.** `header_word_1` = 49 is simply the first tag of the stream, near the top of the valid range.",
     "TIER_B__MECHANISM__NOW_MECHANICAL": "**Tier B is now answered mechanically, and it does NOT desynchronise.** Its first tag `0x5C5B5A68` = 1549490792 is far above `0x32`, so **`ja` is taken and the tag is silently skipped**, with the cursor already advanced by 4. The reader continues at the next dword. **The earlier \"one bad tag desynchronises everything\" idea is REFUTED - the cursor advance is unconditional and precedes dispatch.** What remains unknown is how the 5 files' *content* then interprets, not whether they desync.",
@@ -73,7 +88,12 @@
       "STRIDE_IS_PER_ARM__NOT_UNIFORM": "**THE STRIDE VARIES BY ARM - the uniform `+4` reading is dead.** Measured advances from the arm window:\n- `0x1403E0C6  add ebx, 0x10` -> **+16** total (tag 4 + 12 payload)\n- `0x1403E0CB  add ebx, 8`    -> **+8** total\n- `0x1403E0D0  mov edx,[ebx+eax+0x10]` then `add ebx, 0x14` -> **+20**, and it peeks a dword 0x10 ahead\n- a run of arms at `0x1403E0E5 / 0x1403E0F3 / 0x1403E101 / 0x1403E10F / 0x1403E11D`, each `cmp edx,-1 / je loop` after `add ebx,4` -> **SENTINEL-DRIVEN VARIABLE-LENGTH LISTS**: read the next dword, stop if it is `-1` (0xFFFFFFFF), otherwise advance 4 and repeat.",
       "WHY_THIS_EXPLAINS_THE_NUL_DENSITY": "**the `-1` sentinel arms are the variable-length mechanism.** A chain that keeps reading until `-1` can span NUL-terminated text of arbitrary length, which is exactly what the ~2230 NULs in 3710 and inline `LastPhrase\\0` require. **A fixed-stride reader would mis-parse every real file**, and that is now PROVEN rather than inferred.",
       "tier_b_confirmed": "Tier B's `0x5C5B5A68 > 0x32` -> `ja` taken, **no jump-table entry is consulted**, the tag is skipped and the cursor has already advanced 4. **No desynchronisation. The earlier cascade hypothesis is falsified by the dispatch, not merely by corpus shape.**",
-      "still_open": ["the mapping of each of the 51 tags to its arm and payload semantics", "the `-1` sentinel arms: which tags use them and what the list elements mean", "what tag 49 (`header_word_1`) does", "the payload read at `+0x10` ahead by the +20 arm"]
+      "still_open": [
+        "the mapping of each of the 51 tags to its arm and payload semantics",
+        "the `-1` sentinel arms: which tags use them and what the list elements mean",
+        "what tag 49 (`header_word_1`) does",
+        "the payload read at `+0x10` ahead by the +20 arm"
+      ]
     },
     "NUL_DENSITY__STILL_UNEXPLAINED__SENTINEL_IS_NOT_A_NUL": "**CORRECTION - the `-1` sentinel does NOT explain the NUL density, and my claim that it did is withdrawn.** `cmp edx,-1` terminates on the **dword value `0xFFFFFFFF`**, whereas inline text like `LastPhrase\\0` terminates on a **0x00 BYTE**. **A dword-consuming read-until-`-1` loop can pass over NUL bytes without contradiction, but nothing in that pattern READS a NUL-terminated string.** **PROVEN so far: the arms found are DWORD-consuming with per-arm advances (8/16/20) and `-1` sentinel lists.** **UNIDENTIFIED: the arm that consumes `LastPhrase\\0` - the byte-wise zero-scan has not been found.** **So the ~2230-NULs-in-3710 measurement remains UNEXPLAINED, not accounted for**, and the container contract still has an unaccounted mechanism. The jump table makes finding it cheap: 51 entries, and the string arm is whichever contains a **byte-load loop** (`movzx`/byte compare) rather than `mov edx,[ebx+eax]`.",
     "TAG_TO_ARM_MAP__COMPLETE": {
@@ -90,7 +110,11 @@
       "header_word_1_RESOLVED": "**`header_word_1` = tag 49 -> arm `0x1403E0CB`, a fixed +8 record (4-byte tag + 4-byte payload).** So the first tag in every Tier A file is a simple two-dword record. **This is the structural answer to what `header_word_1` has always been.**",
       "tags_25_31_are_noops": "**a real finding, not a null result**: seven tags (25-31) dispatch to the loop head, so they consume only their own 4 bytes and do nothing else. An implementer must reproduce these as no-ops rather than treating them as errors.",
       "only_one_variable_arm": "**of the seven arms, only tag 48's is variable-length** (the `-1` sentinel list). The rest are fixed 8/16-byte records. **The arm consuming `LastPhrase\\0` is therefore still NOT among these** - it must be inside a CALLEE, since none of the seven arms shows a byte-wise zero-scan. **That is where to look next.**",
-      "still_open": ["the payload SEMANTICS of each of the seven arms", "**which callee consumes NUL-terminated text** - no arm contains a byte-scan, so the string handling is in a helper (the unexplained ~2230 NULs)", "tags not covered by any arm: 16-20, 32-47 (need to confirm they fall to a default)"]
+      "still_open": [
+        "the payload SEMANTICS of each of the seven arms",
+        "**which callee consumes NUL-terminated text** - no arm contains a byte-scan, so the string handling is in a helper (the unexplained ~2230 NULs)",
+        "tags not covered by any arm: 16-20, 32-47 (need to confirm they fall to a default)"
+      ]
     },
     "FULL_TABLE__51_OF_51_COVERED": {
       "arms": "`0x1403E182`: tags **0-20** (21 tags), +16 | `0x1403E17A`: tags **21, 24**, +8 | `0x1403E155`: tags **22, 23** | `0x1403E098`: tags **25-47** (23 tags) -> loop head, NO-OP | `0x1403E0C6`: tag **50**, +16 | `0x1403E0CB`: tag **49**, +8 | `0x1403E0D0`: tag **48**, sentinel list",
@@ -104,7 +128,11 @@
       "STORE": "`0x1403E511 mov esi,[edx+0xAC]` (count), `0x1403E517 mov ecx,[edx+0xA8]` (element array), `0x1403E51D mov ecx,[ecx+esi*4]` (element i), **`0x1403E520 mov [ecx+0x48], eax`** - **the string length is stored at element+0x48**.",
       "COPY_LOOP__0x1403E535": "```\n0x1403E535  mov dl, byte ptr [edi]   <- COPY\n0x1403E537  add edi, 1\n0x1403E53A  mov byte ptr [esi], dl\n0x1403E53C  add esi, 1\n0x1403E53F  test dl, dl / jne back  <- until NUL\n```\n**the NUL-terminated string is then copied byte-by-byte into the allocated buffer.**",
       "CONSEQUENCE": "**THIS IS THE VARIABLE-STRIDE MECHANISM the NUL density demanded.** The container is a tag-dispatched stream whose arms mix FIXED records (+8/+16/+20, tags 48-50 and 0-24) with a **VARIABLE-LENGTH NUL-TERMINATED STRING arm**. **A fixed-stride reader would mis-parse every real file** - which is why that claim was never committed as proven, and why it must not be implemented.",
-      "still_open": ["which TAGS route to this string arm (the arm address at 0x1403E4DF is below the table arms - it is reached from the `0x1403E155` / `0x1403E17A` region, NOT yet confirmed)", "the remaining payload semantics of arms 0x1403E182 (tags 0-20), 0x1403E17A, 0x1403E155", "why tags 25..47 are no-ops - reserved or a flattened tail (UNKNOWN)"]
+      "still_open": [
+        "which TAGS route to this string arm (the arm address at 0x1403E4DF is below the table arms - it is reached from the `0x1403E155` / `0x1403E17A` region, NOT yet confirmed)",
+        "the remaining payload semantics of arms 0x1403E182 (tags 0-20), 0x1403E17A, 0x1403E155",
+        "why tags 25..47 are no-ops - reserved or a flattened tail (UNKNOWN)"
+      ]
     },
     "ARM_0x1403E155__TAGS_22_23__VARIABLE_STRING_SKIP": {
       "PROVEN": "```\n0x1403E158  lea edi, [eax + ebx]        ; cursor into buffer\n0x1403E15B  xor eax, eax                ; length = 0\n0x1403E15D  mov dh, byte ptr [edi]\n0x1403E161  test dh, dh / je 0x1403E171\n0x1403E165  add ecx,1 / add eax,1 / mov dl,[ecx] / test dl,dl / jne  <- inline strlen\n0x1403E171  lea ebx, [ebx + eax + 1]    ; CURSOR += length + 1 (past the NUL)\n0x1403E175  jmp 0x1403E098              ; back to the loop head\n```\n**Tags 22 and 23 are VARIABLE-LENGTH STRING RECORDS, but this arm SKIPS them** - it measures the NUL-terminated run and advances the cursor past it **without allocating, copying or storing anything**. **It does NOT reach the store block at `0x1403E4DF`** - confirmed by control flow, not inference.",
@@ -118,7 +146,11 @@
       "OBJECT_FIELDS__PROVEN": "`0x1403E1CF mov [ecx+0xA8], eax` - element array base; `0x1403E219 mov [ecx+ebx*4], edx` - element store; `0x1403E25B mov [edx+0xAC], 0` - **count reset to 0**; `0x1403E265 mov [edx+0xBC], eax`; plus a chain reading `[eax]->[eax]` into `obj+0xB0`, `obj+0xB4`, `obj+0xB8`. **This is the array/counter setup that the tag arms then populate.**",
       "ALLOC_SHAPE__REPEATED": "`0x1403E1C3 call dword ptr [edx+4]` and `0x1403E19D call dword ptr [eax]` and `0x1403E1E6 call 0x140057CC` with `push 1 / push 0x50 / push 0 / push 0` - **the same allocator/host idioms already proven elsewhere**, plus a `0x50`-byte element size. `0x1403E1F6 je 0x1403E8BA` is the allocation-failure exit.",
       "CONSEQUENCE": "**the structure is now: setup block -> dispatch loop -> arms.** The arms all `jmp` back to `0x1403E098`, while the code from `0x1403E18A` onward is a **linear one-pass block that falls through into the store block at `0x1403E4DF`**. **The store block is therefore reached by fall-through, not by any tag** - so the open question of \"which tags reach it\" is REFUTED as a premise: **none do, and none need to.** **This reconciles the corpus contradiction**: the strings are handled by this separate linear pass, not by the tag arms, so an all-but-empty tag parse is NOT inconsistent with ~2230 NULs in the file.",
-      "still_open": ["the 12-byte payload semantics of tags 0-20 and the 4-byte payload of tags 21/24", "**why tags 25-47 are no-ops - consume-only-4 / preserve-cursor / fall-through? \"No-op\" is NOT a parser contract**", "**what the linear pass at 0x1403E18A..0x1403E4DF does semantically** - it is now known to be one-pass and to own the string store, but its trigger is UNKNOWN"]
+      "still_open": [
+        "the 12-byte payload semantics of tags 0-20 and the 4-byte payload of tags 21/24",
+        "**why tags 25-47 are no-ops - consume-only-4 / preserve-cursor / fall-through? \"No-op\" is NOT a parser contract**",
+        "**what the linear pass at 0x1403E18A..0x1403E4DF does semantically** - it is now known to be one-pass and to own the string store, but its trigger is UNKNOWN"
+      ]
     },
     "TAG_48__MINUS1_TERMINATED_FIELD_CHAIN__PROVEN": {
       "SHAPE": "```\nmov ecx, [eax+0xAC]          ; count\nmov edx, [eax+0xA8]          ; element array\nmov edi, [edx+ecx*4]       ; current element\nmov [edi+FIELD], esi       ; STORE the dword just read\nmov esi, [ebp+8]\nmov esi, [ebx+esi]   ; read next dword at cursor\nadd ebx, 4                 ; cursor += 4\ncmp esi, -1\nje  0x1403E5E3               ; -1 -> stop\n```\n**this same 13-instruction block repeats UNROLLED six times**, once per node field.",
@@ -141,7 +173,11 @@
     "THIRD_PHASE__NODE_ARRAY_WALK__0x1403E5FA": {
       "MAJOR": "**there is a THIRD phase, not two.** `0x1403E5FA` - previously recorded only as \"the second exit\" - begins a walk over the ALLOCATED ELEMENT ARRAY, not the buffer:\n```\n0x1403E5FA  xor ecx, ecx\n0x1403E5FC  cmp ecx, eax          ; element index vs element count\n0x1403E5FE  jge 0x1403E7CD\n0x1403E604  mov edx, [ebp-0x18]\n0x1403E607  mov esi, [edx+0xA8]    ; element array\n0x1403E60D  mov ebx, [esi+ecx*4]    ; element[i]\n0x1403E610  mov edi, [ebx+0x3C]       ; THE TAG stored at node+0x3C\n0x1403E616  cmp edi, 0x32\n0x1403E619  ja  0x1403E7C5\n```\n**this phase RE-READS each node's tag from `node+0x3C` (the field written at `0x1403E292`) and dispatches on it again** - a third tag dispatch, over the node array rather than the byte buffer.",
       "WHY_THIS_MATTERS": "**the structure is therefore THREE phases, and `node+0x3C` is the hand-off channel between them**: pass B writes the tag into the node, and phase C consumes it. **A two-pass reader is incomplete.** **The contract must be: `pass1_scan` -> `allocate` -> `pass2_populate` (+ tag->node+0x3C) -> `pass3_node_walk`.**",
-      "not_yet_decoded": ["phase C's dispatch target and what it does per tag (0x1403E61B onward)", "**whether EVERY TABLE_B arm reaches `0x1403E5E3` - arm `0x1403E584` sits ABOVE it and cannot fall through, so its tail must be a jump; `0x1403E5E3` is NOT yet proven universal and the count-increment may be per-arm**", "the terminating branch targets `0x1403E7C5` and `0x1403E7CD`"]
+      "not_yet_decoded": [
+        "phase C's dispatch target and what it does per tag (0x1403E61B onward)",
+        "**whether EVERY TABLE_B arm reaches `0x1403E5E3` - arm `0x1403E584` sits ABOVE it and cannot fall through, so its tail must be a jump; `0x1403E5E3` is NOT yet proven universal and the count-increment may be per-arm**",
+        "the terminating branch targets `0x1403E7C5` and `0x1403E7CD`"
+      ]
     },
     "THREE_TABLES__PROVEN": {
       "TABLES": "**THREE 51-entry jump tables, all in `.data1`, evenly spaced 0xE0 (224) bytes apart:**\n- **TABLE_A `0x14090F60`** - pass 1, buffer scan (dispatch at `0x1403E0BD`)\n- **TABLE_B `0x14090E80`** - pass 2, node population (dispatch at `0x1403E29E`)\n- **TABLE_C `0x14090DA0`** - phase C, node walk (dispatch at `0x1403E61F`: `8b 3c bd a0 0d 09 14` -> `mov edi,[edi*4+0x14090DA0]` / `jmp edi`)",
@@ -249,7 +285,11 @@
       "TABLE_C_ARMS": "**TABLE_C `0x14090DA0` has 5 arms** (not 7 like A/B):\n- `0x1403E628` **tag 50** -> resolves `node+0x10`, `+0x14`, `+0x0C`, `+0x08`\n- `0x1403E6A2` **tag 49** -> resolves `node+0x0C`, `+0x08`, then `jmp 0x1403E7C5`\n- `0x1403E6E0` **tag 48** -> resolves `node+0x0C`, `+0x08`, then a NESTED walk (`lea edi,[esi+esi]`, `mov edi,[eax+esi*4+..]`, `cmp edi,-1`)\n- `0x1403E750` **tags 0-20** -> not yet decoded\n- `0x1403E7C5` **tags 21-47** -> **terminal, does nothing** - this is the address I earlier mis-read as \"a phase-C exit\"; **it is simply the no-op arm for tags 21-47.**",
       "SEMANTICS": "every arm does the same shape: `cmp field,-1 / je skip`, then `mov eax,[array + field*4]`, then writes the result BACK into the field. **So a link field holds an element INDEX on input and a node reference on output; `-1` means no link.** Phase C is the dialogue cross-reference pass, run after the tree exists.",
       "PORTED": "**`phaseC_resolve()` implemented in `replay/cs_reader.py`** for tags 50/49/48. **Result over the pinned corpus: 554 files, 0 out-of-range link indices.** **So every index native resolves is in range** - the port logs out-of-range indices and finds none, which confirms the reader produces a well-formed node graph rather than only an in-range cursor.",
-      "still_open": ["the NESTED walk inside arm `0x1403E6E0` (tag 48) beyond its first two fields - not yet decoded", "**the `.cs` LOADING link - no `CreateFileA` is tied to the `.cs` path**; parsing is proven, opening is not", "what native does on the 3 trailing-fragment files (runtime observation of node count)"],
+      "still_open": [
+        "the NESTED walk inside arm `0x1403E6E0` (tag 48) beyond its first two fields - not yet decoded",
+        "**the `.cs` LOADING link - no `CreateFileA` is tied to the `.cs` path**; parsing is proven, opening is not",
+        "what native does on the 3 trailing-fragment files (runtime observation of node count)"
+      ],
       "GRAPH_CLAIM__WITHDRAWN": "**\"0 out-of-range link indices confirms a well-formed node graph\" is WITHDRAWN.** It is unfalsifiable as stated and trivially satisfied: arm `0x1403E750` (tags 0-20) is undecoded, so those tags resolve NO links - and tag 7 alone occurs ~27,669 times in the corpus. **Most nodes currently have no resolved references, so the out-of-range count is near-meaningless until tags 0-20 are ported.** **Phase C is PARTIALLY PORTED, not done.**",
       "measurement_discipline": "**a \"0 failures\" number is worthless without the denominator.** Any future phase-C conformance claim must report: (a) how many link fields were actually non-`-1` and therefore resolved, broken down per field offset, and (b) an assertion that each resolved reference is identity-equal to an element of the node list. **Without both, a zero proves nothing.**",
       "RESOLVED_LINK_COUNTS__MEASURED": "**the denominator, now measured - phase C is NOT a no-op:** **238,153 link fields actually resolved (non -1)** across 554 files.\n| tag | field | resolved |\n|---|---|---|\n| 49 | node+0x0C | 83,649 |\n| 50 | node+0x08 | 38,626 |\n| 50 | node+0x0C | 38,626 |\n| 50 | node+0x10 | 38,626 |\n| 50 | node+0x14 | 38,626 |\n**So the ported arms do substantial work** - the graph claim was wrong to withdraw wholesale, and is restored in the narrow, defensible form: **every index the PORTED arms (48/49/50) resolve is in range**, while **tags 0-20 (~30k occurrences, tag 7 alone 27,669) resolve nothing because that arm is undecoded**.",
@@ -266,7 +306,10 @@
         "DECODE": "**the tag-48 nested walk at `0x1403E710` is fully decoded - arm `0x1403E6E0` is no longer partial:**\n```\n0x1403E710  xor esi, esi                     ; i = 0\n0x1403E71B  mov eax, [ebx+edx*2]             ; current node (ecx*4)\n0x1403E71E  lea edi, [esi+esi]\n0x1403E724  mov edi, [eax+esi*4 + 0x18]     ; node->child[i]\n0x1403E728  cmp edi,-1  / je 0x1403E85B      ; -1 -> LEAVE the whole loop\n0x1403E731  test edi,edi / je 0x1403E84D     ; 0 -> skip the write (leave 0)\n0x1403E739  mov ebx, [ebx+edi*4]            ; element_ptr_array[child_index]\n0x1403E73F  mov [eax+edi*2+0x18], ebx        ; write the POINTER back\n0x1403E746  cmp esi, 9 / jl loop             ; LOOPS NINE TIMES\n```\n**So a tag-48 node carries NINE child links at `node+0x18 .. +0x38` - the SAME nine slots TABLE_B writes.** The `-1` terminates the list early (not just skipping one); `0` is left as-is.",
         "CORROBORATION": "**this independently confirms the nine-slot window `+0x18..+0x38` from a completely different code path** - phase C reading it, after TABLE_B wrote it. Two independent sites, one layout.",
         "RESULT": "**481,536 links resolved, 0 out-of-range; 554/554 files parse, 0 stray sentinels.** **Phase C COMPLETE for all five arms.** Note the resolved COUNT was unchanged by these two fixes - they altered the STORED values, which is exactly why a passing count is not evidence of a correct port.",
-        "still_open": ["**the `.cs` LOADING link - no `CreateFileA` is tied to the `.cs` path**; parsing is proven end to end, opening is not", "what native does on the 3 trailing-fragment files (runtime observation of node count)"],
+        "still_open": [
+          "**the `.cs` LOADING link - no `CreateFileA` is tied to the `.cs` path**; parsing is proven end to end, opening is not",
+          "what native does on the 3 trailing-fragment files (runtime observation of node count)"
+        ],
         "TERMINATOR_SEMANTICS__FIXED": "**all three walk exits are byte-identical and write NOTHING** - `0x1403E83F` (loop finished), `0x1403E84D` (child index 0) and `0x1403E85B` (child index -1) each decode to `mov eax,[ebp-0x18] / mov eax,[eax+0xAC] / jmp 0x1403E7C5`.\n**So in the tag-48 nested walk `-1` AND `0` both TERMINATE the walk**, leaving that field and every later slot untouched. **This is the opposite of the flat arms, which DO write 0.**\n**Two port bugs corrected:** (1) `-1 -> 0` normalisation wrongly applied to the nine child slots - removed; (2) a `0` child index was being RESOLVED as a valid index instead of terminating the walk - the port now stops at the first `0` or `-1`. **Only a non-zero, non -1 index is resolved and written back.**"
       }
     },
@@ -483,6 +526,7 @@
     "EXTRACTOR_NOTE": "**`BurutPak.exe` silently extracts NOTHING (exit 0) if the output directory does not exist** - `extract-pak-tree.mjs` calls `mkdirSync` first, which is why the overlay works and a manual invocation appears to succeed while producing nothing. Anyone reproducing this must create the output dir first.",
     "NET": "the patch re-lists 541 dialogue entries but modifies only 7 and adds 1. **The 8-touched figure and the 556/556 conformance both stand.**"
   },
+  "THE_7_CHANGED": "`l12_1\\l6.p575_hunter1.d575.age.cs`, `l3_1\\l0.p700_sailor4.age.cs`, `l3_1\\l3_1.p320_bugs_traders_friend.d320.age.cs`, `l3_1\\l3_1.p326_crying_woman.d326.age.cs`, `l7_1\\l7_2_1.p405_drunk_sotnik.d405.age.cs`, `l8_1\\l8.p633_totalizgmur.d633.age.cs`, `test.age.cs`.\nPlus new `old_test.age.cs`.",
   "CS__TIER_C__RETRACTED__IT_IS_A_CORRUPTED_TIER_B_COPY": {
     "FOUND": "**the single file differing between a fresh `scripts.pak` extraction and the pinned corpus is `l9_1\\l9.p610_5alivecitizen.d610.age.cs`** - the SAME file the patch modifies and the one that introduced the 6th Tier B entry.\n- **fresh base**: 2138 bytes, head `5a 08 00 00` `68 5a 5b 5c` `5c 5e 5f 60`  (declared u32@0 = 2138 = correct)\n- **pinned corpus**: 2130 bytes, head `68 5a 5b 5c` `5c 5e 5f 60`  - **the 4-byte size dword is STRIPPED**\n`68 5a 5b 5c` is little-endian u32 **0x5C5B5A68 = the Tier B signature.**",
     "CONSEQUENCE__TIER_C_IS_RETIRED": "**there is NO third format.** The \"1 malformed Tier C file rejected by `FUN_14038958`\" in the pinned corpus is **a damaged copy of the Tier B file `l9.p610_5alivecitizen`**, missing its leading size dword. **The three-tier model (Tier A / Tier B / Tier C) collapses to TWO tiers: A and B.** The pinned corpus contains a locally corrupted artifact, and the shipped build has no malformed `.cs` at all.",
@@ -520,7 +564,11 @@
     "Q": "OPEN: does native ever open the 6 Tier B files? Byte archaeology cannot answer it - the body is already shown to be an alphabet table (110 printable ASCII ramps).",
     "B": "BLOCKER FOUND: a probe built from tools/_native_weather_breakpoint_probe.py hardcodes GoldenLand.exe addresses (0x1200xxxx) and writes 0xCC at arm time. Targets 0x140060B0 / 0x14043EAC / 0x140441D8 are Server.dll VAs, base 0x14000000. Arming without resolving the base would write into an unmapped range and an empty log would read as a NEGATIVE.",
     "D": "tools/csprobe.py was DELETED rather than repaired. A parseable probe carrying Server.dll VAs in an EXE-address arming loop is more dangerous than an obviously broken one, because it fails silently and convincingly.",
-    "FIX": ["resolve Server.dll base from the live module list; targets are base + 0x606B0 / 0x43EAC / 0x441D8", "assert every target lies inside a LOADED module before writing 0xCC", "positive control must be a Tier A sibling in the SAME level dir (l2_1, l9_1, zlato_czen_1) - a sibling elsewhere proves the probe armed but not that the level was reached"],
+    "FIX": [
+      "resolve Server.dll base from the live module list; targets are base + 0x606B0 / 0x43EAC / 0x441D8",
+      "assert every target lies inside a LOADED module before writing 0xCC",
+      "positive control must be a Tier A sibling in the SAME level dir (l2_1, l9_1, zlato_czen_1) - a sibling elsewhere proves the probe armed but not that the level was reached"
+    ],
     "SAFE": "Do NOT use Procmon in away mode: it UAC-elevates to load a kernel driver and the away user cannot confirm the prompt (AGENTS.md)."
   },
   "PAK_READER__CORRECTION__555_OF_555__STORED_RECORD_HEADER_IS_4_BYTES": {
@@ -534,7 +582,15 @@
   "LVL_FORMAT__DECODED__TAGGED_BLOCKS__175_LEVELS_CLOSE_EXACTLY": {
     "FINDING": "A level (*.lvl inside levels.pak) is a FLAT SEQUENCE OF BLOCKS: [8-byte ASCII tag][u32 payload_length][payload]. This is the SAME tagged-block shape as the .cs container already decoded.",
     "PROOF": "A full walk of levels\\lvl\\l1_3.lvl consumes **733414 of 733414 bytes exactly - zero slack**. That closure is the assertion, not an absence of error. All **175** .lvl levels in levels.pak parse and close exactly; levels.update.3.pak contains 0 .lvl.",
-    "L1_3_BLOCKS": ["BLK_LVER off=0 len=4 (level version)", "BLK_MPSZ off=16 len=8 (map size)", "BLK_MHDR off=36 len=726632 (mesh header - 99% of the file)", "BLK_MDSC off=726680 len=980 (mesh descriptors)", "BLK_SDSC off=727672 len=169 (scene descriptors)", "BLK_ADSC off=727853 len=4", "BLK_TDSC, BLK_CGRP, BLK_SENV, BLK_WTHR and 2 more"],
+    "L1_3_BLOCKS": [
+      "BLK_LVER off=0 len=4 (level version)",
+      "BLK_MPSZ off=16 len=8 (map size)",
+      "BLK_MHDR off=36 len=726632 (mesh header - 99% of the file)",
+      "BLK_MDSC off=726680 len=980 (mesh descriptors)",
+      "BLK_SDSC off=727672 len=169 (scene descriptors)",
+      "BLK_ADSC off=727853 len=4",
+      "BLK_TDSC, BLK_CGRP, BLK_SENV, BLK_WTHR and 2 more"
+    ],
     "TAG_COUNT": 12,
     "PORT": "replay/lvl_reader.py - stdlib only. Level/parse/Block with an explicit overrun check and a mandatory exact-closure assertion; self-check parses all 175 levels.",
     "ALSO_MEASURED": "levels.pak holds 10111 entries: pack:8663 (.csx animation/sprite packs), single:1187 (.sdb per-level data), lvl:175, multiplayer:86. engineres.pak is UI/art only - no scene geometry.",
@@ -907,7 +963,15 @@
   "CSX__STOPPING__SEVEN_FAILED_FRAMINGS__DEFER_PER_OWN_RULE": {
     "SEVENTH_ATTEMPT__ALSO_FAILED": "walked u16 values over the first 600 bytes of cock1 animation/tb_go.csx (57,864 bytes) looking for 0xffff sentinel runs. **ZERO runs found**, and no non-ffff boundary within the window. The earlier dump showing ff 00 at +4/+6 is **0x00ff as u16, NOT 0xffff** - which confirms **the width I had been reading was wrong**, exactly as the advisory said. **The frame table does not terminate at a u16 sentinel in this region.**",
     "ADVISORY_POINTS_ACCEPTED": "(1) the 16.7M values meant I was summing at a different offset than the one giving 14,004 in-range, so **the companion field is not a length**; (2) **stride alignment is not worth another pass** because bear1 vs cock1 already showed per-file stride varies.",
-    "SEVEN_FAILED_FRAMINGS": [".csx offset 4 as dimensions", "u16 frame table at +4", "cross-species dimension scaling", "big/small pairing", ".pad-to-.csx size mapping", "offset+length chain", "u16 sentinel walk over 600 bytes"],
+    "SEVEN_FAILED_FRAMINGS": [
+      ".csx offset 4 as dimensions",
+      "u16 frame table at +4",
+      "cross-species dimension scaling",
+      "big/small pairing",
+      ".pad-to-.csx size mapping",
+      "offset+length chain",
+      "u16 sentinel walk over 600 bytes"
+    ],
     "STOP_RULE_APPLIED": "my own recorded rule - **no .csx or .pad field is named until an offset set consumes the file exactly** - now governs. That closure was reached for PAK, .lvl and BLK_MDSC and NOT here. **Seven attempts is the signal to defer, not to attempt an eighth.**",
     "ROOT_CAUSE_NAMED": "**guessing a layout.** Every format that decoded quickly had a closure I could check before naming a field; every field I have proposed for .csx/.pad has been wrong. The investigation should stop guessing and either find the closure from a different direction (e.g. the engine binary's .csx loader) or defer.",
     "ALTERNATIVE_ROUTE_NOT_TAKEN": "decoding the .csx loader in the engine binary would settle the framing directly, but that is a fresh subsystem, not a tweak to this one. **Recorded as the option, not started.**",
