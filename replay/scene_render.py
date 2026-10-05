@@ -29,7 +29,7 @@ class Scene:
     def __init__(self, name, lightmap):
         self.name = name
         self.width, self.height = lightmap
-        self.n = 0
+        self.grid_n = 0
         self.placements = []
 
     def cells(self, x, y):
@@ -53,7 +53,7 @@ def load_scene(pak_levels, level_name, pak_pack):
     n = struct.unpack_from('<I', mhdr.data, 0)[0] if mhdr else 0
 
     scene = Scene(level_name, (w, h))
-    scene.n = n
+    scene.grid_n = n
     mdsc = lvl.first('BLK_MDSC')
     if mdsc:
         cnt = struct.unpack_from('<I', mdsc.data, 0)[0]
@@ -102,13 +102,14 @@ def _self_check():
     pk = Pak(os.path.join(base, 'levels.pak'))
     scene = load_scene(lv, 'l1_3', pk)
     print('%s: n=%d lightmap=%dx%d placements=%d'
-          % (scene.name, scene.n, scene.width, scene.height, len(scene.placements)))
+          % (scene.name, scene.grid_n, scene.width, scene.height, len(scene.placements)))
     assert scene.width == 4176 and scene.height == 3132, (scene.width, scene.height)
-    assert scene.n == 174 and len(scene.placements) == 61, (scene.n, len(scene.placements))
+    assert scene.grid_n == 174, ('grid_n', scene.grid_n)
+    assert len(scene.placements) == 61, ('placements', len(scene.placements))
     for p in scene.placements:
         assert p['x'] < scene.width and p['y'] < scene.height, p
         col, row = scene.cells(p['x'], p['y'])
-        assert col < scene.n and row < scene.n, (col, row)
+        assert col < scene.grid_n and row < scene.grid_n, (col, row)
     out = render(scene, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                      '..', '.tmp', 'scene_l1_3.png'), scale=4)
     print('rendered ->', out)
