@@ -308,7 +308,10 @@ def load_scene(pak_levels, level_name, pak_pack):
                 failed.append((side, stem, repr(exc)))
         if found:
             break
-    scene.persons_absent = absent
+    # EXTEND, do not assign: resolve_person_appearance may already have
+    # appended to scene.persons_absent, and an assignment would silently
+    # discard those records.
+    scene.persons_absent.extend(absent)
     scene.persons_failed = failed
     return scene
 

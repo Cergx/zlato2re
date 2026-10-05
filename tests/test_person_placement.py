@@ -221,6 +221,28 @@ def test_appearance_lookup_is_defensive_not_raising():
     assert len(scene.persons_absent) == before + 1, 'absence not recorded'
 
 
+
+def test_appearance_records_survive_load_scene():
+    """A record appended while load_scene is still running must not be
+    clobbered by its tail. Monkeypatches add_persons_from_script so the real
+    load_scene path is exercised, rather than re-implementing its logic."""
+    import scene_render as S
+    from scene_render import Pak
+    lv = Pak(os.path.join(BASE, 'levels.pak'))
+    original = S.Scene.add_persons_from_script
+
+    def patched(self, text):
+        self.persons_absent.append(('sentinel', 'during-load'))
+        return original(self, text)
+
+    S.Scene.add_persons_from_script = patched
+    try:
+        scene = S.load_scene(lv, DRAW_LEVEL, lv)
+    finally:
+        S.Scene.add_persons_from_script = original
+    assert ('sentinel', 'during-load') in scene.persons_absent, \
+        'load_scene tail clobbered an earlier record'
+
 def test_scale_is_not_hardcoded_to_something_bigger():
     """24x18 px is REFUTED - it must not be the scale in use."""
     assert PERSON_UNIT != (24, 18)
