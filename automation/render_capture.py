@@ -264,8 +264,14 @@ def _await_renderable(hwnd, timeout, interval=1.0, probe=None):
     return {"renderable": False, "waited_s": round(time.monotonic() - started, 3), "samples": samples}
 
 
-def capture_render_frame(hwnd, game_pid, run_dir, inventory_before, timeout=4.0):
-    """Wait for real content, then capture; prefer DxWnd Alt-F12 and preserve each candidate."""
+def capture_render_frame(hwnd, game_pid, run_dir, inventory_before, timeout=15.0):
+    """Wait for real content, then capture; prefer DxWnd Alt-F12 and preserve each candidate.
+
+    timeout is the post-hotkey window for the screenshot write to land and be
+    readable. It was 4.0s, which is tight for a hotkey-driven DX/GL write - the
+    loop now correctly waits for a NON-BLACK candidate, so it needs enough time
+    for the real frame to arrive rather than just for a file to appear.
+    """
     run_dir = Path(run_dir).resolve()
     screenshots = run_dir / "screenshots"
     screenshots.mkdir(parents=True, exist_ok=True)
