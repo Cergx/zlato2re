@@ -116,22 +116,37 @@ def load_scene(pak_levels, level_name, pak_pack):
     w, h = struct.unpack_from('<2I', mpsz.data, 0)
 
     mhdr = lvl.first('BLK_MHDR')
-    n = struct.unpack_from('<I', mhdr.data, 0)[0] if mhdr else 0
+    cols = struct.unpack_from('<I', mhdr.data, 0)[0] if mhdr else 0
 
     scene = Scene(level_name, (w, h))
-    scene.grid_n = n
+    scene.grid_n = cols
 
-    # BLK_MHDR layout verified by closure, not assumption (see below).
-    # BLK_MHDR closes exactly: 8 + n*n*24 bytes. Each 24-byte cell is FOUR
-    # 6-byte units of [i32 value][i16 index]; index -1 (0xffff) = absent.
-    # Reading the cell as one <3h triple splits the i32 value across two
-    # fields, so 'value' and 'flag' were garbage; only byte 4 was the index.
-    assert len(mhdr.data) == 8 + n * n * 24, 'BLK_MHDR size mismatch'
+    # BLK_MHDR layout verified by exact closure over the WHOLE corpus, 175/175.
+    #
+    # CORRECTION: it is NOT an n x n grid. The leading u32 is the COLUMN count
+    # and the row count follows from the block length:
+    #     len == 8 + cols * rows * 24,  rows = (len - 8) / 24 / cols
+    # cells % cols == 0 holds for 175 of 175 levels; the old n*n form closed for
+    # only 99 - it happened to hold for l1_3 (174x174), which is why the original
+    # reading looked right. 76 levels are non-square (l13_2 43x46, l2_2_1 104x69,
+    # l16 84x82).
+    #
+    # Each 24-byte cell is FOUR 6-byte units of [i32 value][i16 index];
+    # index -1 (0xffff) = absent. Reading a cell as one <3h triple splits the
+    # i32 value across two fields, which is why 'value'/'flag' were garbage.
+    scene.grid_rows = 0
     scene.cells_index = {}
-    if mhdr and n:
-        for cy in range(n):
-            for cx in range(n):
-                off = 8 + (cy * n + cx) * 24
+    if mhdr and cols:
+        body = len(mhdr.data) - 8
+        assert body % 24 == 0, 'BLK_MHDR body not a multiple of 24'
+        cells = body // 24
+        assert cells % cols == 0, 'BLK_MHDR cells not divisible by cols'
+        rows = cells // cols
+        assert len(mhdr.data) == 8 + cols * rows * 24, 'BLK_MHDR size mismatch'
+        scene.grid_rows = rows
+        for cy in range(rows):
+            for cx in range(cols):
+                off = 8 + (cy * cols + cx) * 24
                 units = []
                 for u in range(4):
                     base = off + u * 6
@@ -139,8 +154,8 @@ def load_scene(pak_levels, level_name, pak_pack):
                     index = struct.unpack_from('<h', mhdr.data, base + 4)[0]
                     units.append((value, index))
                 # 'units' is the source of truth. No per-cell aggregation is
-                # invented here: neither all-absent nor any-absent traces the
-                # room floor, so the cell predicate is not yet established.
+                # invented: neither all-absent nor any-absent traces the room
+                # floor, so the cell predicate is still not established.
                 scene.cells_index[(cx, cy)] = {
                     'units': units,
                     'value': units[0][0],
@@ -163,20 +178,26 @@ def load_scene(pak_levels, level_name, pak_pack):
     # Measured, not assumed - a macro-cell whose centre sample is at or below
     # VOID_LUM is void. l1_3 gives 13041 void cells of 30276.
     scene.void_mask = None
-    if scene.lightmap_bytes is not None and n:
+    if scene.lightmap_bytes is not None and cols and scene.grid_rows:
         from PIL import Image as _Image
         lum = _Image.open(io.BytesIO(scene.lightmap_bytes)).convert('L')
         lp = lum.load()
         mask = []
-        for cy in range(n):
+        for cy in range(scene.grid_rows):
             row = []
-            for cx in range(n):
+            for cx in range(cols):
                 tot = cnt = 0
-                for yy in range(cy * SUB_Y + 5, cy * SUB_Y + 13):
-                    for xx in range(cx * SUB_X + 6, cx * SUB_X + 18):
+                # The grid is ceil(W/24) x ceil(H/18), so the last row/column
+                # can extend a few pixels past the image. Clamp rather than
+                # index off the end - measured: l66 needs 1728 px of width
+                # against a 1705 px image, l16 needs 1476 against 1472.
+                x_hi = min(cx * SUB_X + 18, w)
+                y_hi = min(cy * SUB_Y + 13, h)
+                for yy in range(cy * SUB_Y + 5, y_hi):
+                    for xx in range(cx * SUB_X + 6, x_hi):
                         tot += lp[xx, yy]
                         cnt += 1
-                row.append(tot / cnt <= VOID_LUM)
+                row.append(bool(cnt) and tot / cnt <= VOID_LUM)
             mask.append(row)
         scene.void_mask = mask
     return scene
