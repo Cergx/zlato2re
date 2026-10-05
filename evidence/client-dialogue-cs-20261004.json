@@ -1041,5 +1041,15 @@
     "WHY_IT_IS_STILL_NOT_A_TRIGGER": "**a join key that misses 51 percent of its inputs is not a usable trigger mechanism.** Either half the people have no dialogue (possible), or the real join uses something other than the filename. **Distinguishing those two requires knowing the true count, which is exactly what is missing.** **The trigger mechanism is therefore STILL UNKNOWN and nothing is built on this.**",
     "WHAT_THIS_PREVENTS": "the earlier evidence entry said the person->dialogue join is not in .scr, based on 0/782 *file contents* referencing dialogue. **That measurement stands and is a different question.** This entry adds the filename measurement, which was untested. **Both are negative, for different reasons: no in-file reference, and no reliable filename join.**",
     "NEXT_CANDIDATE": "**BLK_MDSC.f1 - already measured as a 156-value global id across 174 levels - is the remaining archive-side candidate**, since it is the only placement-side identifier that could address a dialogue record. Not attempted; recorded as the next thing to test rather than a conclusion."
+  },
+  "SCR__JOIN_FIGURE_CORRECTED__THE_ZERO_PERCENT_WAS_A_BUG__43_6_PERCENT_STANDS": {
+    "RETRACTION": "**my \"EXACT stem match 0 of 782 (0.0%)\" was a BUG and is RETRACTED.** It is now superseded by **341 of 782 (43.6 percent)**. **The mechanism was real all along; my stem extraction was wrong.**",
+    "THE_BUG": "**I stripped 4 characters with n[:-4], but the .cs extension is 5 characters (.age).** That left `l93_4.p286_belobog.d286.ag` and made every comparison fail - including the one confirmed pair, which is exactly what exposed the bug. The correct form is **os.path.splitext(n)[0]**.",
+    "THE_SECOND_BUG": "even with splitext the match was still 0, because a .cs stem retains the infix: **l93_4.p286_belobog.d286.age**. A .cs stem is `<scene>.P<n>_<name>.D<n>.age`, so the **`.D<n>.age` suffix must be dropped** before comparing with a .scr stem.",
+    "CORRECTED_MEASUREMENT": "**341 of 782 person .scr files (43.6 percent) have an exact .cs with the same stem** once both fixes are applied. Real examples: l0.p228_nazgul -> l0.p228_nazgul; l0.p358_good_ghost -> l0.p358_good_ghost; l0.p448_life_potion_trader -> l0.p448_life_potion_trader.",
+    "CONTROL": "**700 synthetic junk stems produced 0 matches**, so the 341 are real and not substring noise.",
+    "WHAT_STILL_STANDS": "**the coverage is 43.6 percent, which is still too low to call this a complete trigger mechanism** - roughly 56 percent of persons have no same-stem .cs. Whether that is correct (many persons are non-speaking or share another script) or whether the real join is by id rather than name is **still unresolved.** **The join is now MEASURED rather than assumed in either direction.**",
+    "ALSO_UNCHANGED": "the separate finding that **0 of 782 .scr file CONTENTS reference a dialogue file** still stands; it is a different measurement.",
+    "METHOD_NOTE": "**a 0 percent result that contradicts a known-good example is a bug report, not a finding.** The confirmed belobog pair is what caught it."
   }
 }
