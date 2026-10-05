@@ -17,7 +17,17 @@ import os
 from PIL import Image
 
 import csx
-import mask_consumer
+import native_clip
+
+
+def _plain(m):
+    """Raw decoded pixels with no coverage stencil - the honest baseline."""
+    img = Image.new('RGBA', (m.width, m.height), (0, 0, 0, 0))
+    px = img.load()
+    for y in range(m.height):
+        for x in range(m.width):
+            px[x, y] = m.rgba(x, y)
+    return img
 
 DEFAULT_MASKS_ROOT = os.path.join('runtime', 'original-game', 'Data', 'levels', 'pack')
 
@@ -44,14 +54,15 @@ def mask_path(masks_root, level_name, mask_number, prefer_alt=False):
     return alt if os.path.exists(alt) else None
 
 
-def composite(scene, path, pak_levels, previous_pixel_side_effect=False):
+def composite(scene, path, pak_levels, previous_pixel_side_effect=False,
+             use_clip=True):
     """Render layer.jpg with every MDSC-placed mask drawn on top.
 
     Masks are read from levels.pak. Only MDSC-referenced numbers are drawn;
     the rest of the mask directory has no established consumer.
     """
     out = Image.open(io.BytesIO(scene.lightmap_bytes)).convert('RGBA')
-    drawn = missing = 0
+    drawn = missing = dropped = 0
     for pl in scene.placements:
         key = mask_key(scene.name, pl['id'])
         if key not in pak_levels:
@@ -64,13 +75,33 @@ def composite(scene, path, pak_levels, previous_pixel_side_effect=False):
         except Exception:
             missing += 1
             continue
-        layer, _off = mask_consumer.mask_layer(m)
+        # Native contract: the MDSC geometry path clips, it does not paint a
+        # bitmap. The green-channel coverage stencil is therefore NOT used here.
+        #
+        # ASSUMPTION (documented, not proven): native derives its signed delta as
+        # 24*cell_x - record_x, where cell_x is the CALLER's own cell index. The
+        # port has no access to that array, so it uses the grid cell containing
+        # the record position. That reproduces the negative/carry branch. The
+        # delta's provenance for a given level is unverified.
+        cx = pl['x'] // native_clip.CELL_W
+        cy = pl['y'] // native_clip.CELL_H
+        dx = native_clip.CELL_W * cx - pl['x']
+        dy = native_clip.CELL_H * cy - pl['y']
+        ok, rect, extent, _cx, _cy = native_clip.clip(
+            dx, dy, 0, 0, min(scene.width, m.width), min(scene.height, m.height))
+        if use_clip and not ok:
+            dropped += 1
+            continue
+        if use_clip:
+            left, top = rect[0] + pl['x'], rect[1] + pl['y']
+        else:
+            left, top = pl['x'], pl['y']
         tile = Image.new('RGBA', out.size, (0, 0, 0, 0))
-        tile.paste(layer, (pl['x'], pl['y']))
+        tile.paste(m.rgba_layer() if hasattr(m, 'rgba_layer') else _plain(m), (left, top))
         out.alpha_composite(tile)
         drawn += 1
     out.convert('RGB').save(path)
-    return {'drawn': drawn, 'missing': missing,
+    return {'drawn': drawn, 'missing': missing, 'dropped': dropped,
             'placements': len(scene.placements),
             'mask_numbers': len({p['id'] for p in scene.placements})}
 
