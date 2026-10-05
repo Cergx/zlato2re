@@ -63,8 +63,18 @@ class Player:
         self.x, self.y = x, y
 
     def blocked(self, x, y):
-        """True only when the position leaves the decoded background."""
-        return not (0 <= x < self.scene.width and 0 <= y < self.scene.height)
+        """True when the position leaves the frame or enters the black void.
+
+        The void mask is derived from layer.jpg itself: a macro-cell whose
+        centre sample is at or below VOID_LUM is black surround, not level.
+        This is measured from the image, not guessed from BLK_MHDR (whose
+        cell grid was tested and is NOT a floor map).
+        """
+        if not (0 <= x < self.scene.width and 0 <= y < self.scene.height):
+            return True
+        if self.scene.void_mask is None:
+            return False
+        return self.scene.void_mask[y // SUB_Y][x // SUB_X]
 
     def step(self, dx, dy):
         """Move one step, axis by axis, refusing out-of-frame positions."""
@@ -135,7 +145,31 @@ def load_scene(pak_levels, level_name, pak_pack):
 
     img_key = 'levels' + back + 'pack' + back + level_name + back + 'bitmaps' + back + 'layer.jpg'
     scene.lightmap_bytes = pak_pack.read(img_key) if img_key in pak_pack else None
+
+    # Void mask: the black surround outside the level, derived from layer.jpg.
+    # Measured, not assumed - a macro-cell whose centre sample is at or below
+    # VOID_LUM is void. l1_3 gives 13041 void cells of 30276.
+    scene.void_mask = None
+    if scene.lightmap_bytes is not None and n:
+        from PIL import Image as _Image
+        lum = _Image.open(io.BytesIO(scene.lightmap_bytes)).convert('L')
+        lp = lum.load()
+        mask = []
+        for cy in range(n):
+            row = []
+            for cx in range(n):
+                tot = cnt = 0
+                for yy in range(cy * SUB_Y + 5, cy * SUB_Y + 13):
+                    for xx in range(cx * SUB_X + 6, cx * SUB_X + 18):
+                        tot += lp[xx, yy]
+                        cnt += 1
+                row.append(tot / cnt <= VOID_LUM)
+            mask.append(row)
+        scene.void_mask = mask
     return scene
+
+
+VOID_LUM = 2.0
 
 
 def render(scene, path, scale=None):
