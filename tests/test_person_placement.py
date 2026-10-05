@@ -73,6 +73,10 @@ def test_persons_land_on_non_void_at_12x9():
     # Pin the corpus exactly: a level that stops loading must fail loudly rather
     # than silently shrink the denominator and keep the percentage at 100.
     assert levels == 27, 'corpus changed: %d levels (expected 27)' % levels
+    # Absent keys are normal (core.scr is rare); a FAILED read is not, and would
+    # silently shrink the corpus while the percentage stays at 100.
+    bad = [(lvl, s.persons_failed) for lvl, _, s in collect() if s.persons_failed]
+    assert not bad, bad
     assert hit == 62, 'expected 62 non-void hits, got %d' % hit
     assert miss == 1, 'expected exactly 1 void miss, got %d' % miss
 

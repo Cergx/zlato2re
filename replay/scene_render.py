@@ -56,6 +56,11 @@ class Scene:
         # 24x18 86.4%). 24x18 px is REFUTED. Kept behind a flag per charter:
         # unresolved behaviour stays diagnostic.
         self.persons = []
+        # Script keys that do not exist are NORMAL (core.scr is rare); only an
+        # actual read/decode failure belongs in persons_failed. Keeping them apart
+        # stops the diagnostic from reading as alarming noise nobody checks.
+        self.persons_absent = []
+        self.persons_failed = []
 
     # RS_AddPerson_N("resource", x, y, "FACING", "name", "type", ...)
     PERSON_RE = re.compile(
@@ -252,26 +257,27 @@ def load_scene(pak_levels, level_name, pak_pack):
     # is not used to identify the level; x/y are read in THIS level's frame.
     # 'single' first: the multiplayer tree carries the SAME AddPerson calls for
     # most levels, so reading both would double-count every person.
-    skipped = []
+    absent, failed = [], []
     for side in ('single', 'multiplayer'):
         found = False
         for stem in ('init', 'core'):
             skey = ('levels' + back + side + back + level_name + back
                     + 'scripts' + back + stem + '.scr')
             if skey not in pak_levels.by_name:
-                skipped.append((side, stem, 'absent'))
+                absent.append((side, stem))
                 continue
             try:
                 scene.add_persons_from_script(
                     pak_levels.read(skey).decode('cp1251', 'replace'))
                 found = True
             except Exception as exc:
-                # Recorded, not swallowed: a decode/path regression must not look
-                # identical to a level that genuinely has no persons.
-                skipped.append((side, stem, repr(exc)))
+                # Recorded, never swallowed: a decode/path regression must not
+                # look identical to a level that genuinely has no persons.
+                failed.append((side, stem, repr(exc)))
         if found:
             break
-    scene.persons_skipped = skipped
+    scene.persons_absent = absent
+    scene.persons_failed = failed
     return scene
 
 
