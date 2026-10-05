@@ -70,9 +70,11 @@ class Player:
         box covers is tested instead.
 
         The void mask is derived from layer.jpg itself: a macro-cell whose
-        centre sample is at or below VOID_LUM (2.0) is black surround. The
-        threshold sits in a gap - 12712 cells measure exactly 0.00 and the
-        next 4257 start above 2.0 - so it does not cut into dark floor.
+        centre sample is at or below VOID_LUM (2.0) is black surround. Bin
+        counts for l1_3: 12712 cells mean exactly 0.0, 329 more fall in
+        (0, 2.0], and 4257 fall in (2.0, 8.0]. Rendering those two bands
+        shows the (0, 2.0] cells are edge fringe only and the (2.0, 8.0]
+        cells are interior floor, so the threshold is not clipping it.
         """
         x0, y0 = x - PLAYER_W // 2, y - PLAYER_H
         x1, y1 = x + PLAYER_W // 2, y
