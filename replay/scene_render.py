@@ -169,9 +169,14 @@ def load_scene(pak_levels, level_name, pak_pack):
         cnt = struct.unpack_from('<I', mdsc.data, 0)[0]
         d = mdsc.data
         for i in range(cnt):
-            f0, f1, f2, f3 = struct.unpack_from('<4I', d, 4 + i * 16)
-            if f2 > 0x7FFFFFFF or f3 > 0x7FFFFFFF:
-                continue                      # sentinel record, no coordinate
+            # Signed: MDSC placement coordinates are legitimately negative
+            # (measured over 5036 records: x -310..5419 with 111 negatives,
+            # y -332..4234 with 160). The old <4I + ">0x7FFFFFFF" test read a
+            # negative coordinate as a huge unsigned value and silently
+            # DROPPED those 271 real placements.
+            f0, f1, f2, f3 = struct.unpack_from('<4i', d, 4 + i * 16)
+            if f2 == -1 and f3 == -1:
+                continue                      # true sentinel, no coordinate
             scene.placements.append({'flag': f0, 'id': f1, 'x': f2, 'y': f3})
 
     img_key = 'levels' + back + 'pack' + back + level_name + back + 'bitmaps' + back + 'layer.jpg'
