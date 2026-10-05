@@ -606,5 +606,22 @@
     "CORRECTED_FORMAT": "codec 1 = [u32 1][u32 csize][zlib payload] (csize honoured exactly via decompressobj, with an eof assertion). codec 0 = [u32 0][payload] starting at b+4, length = usize.",
     "RESULT": "**555 of 555 dialogue files now byte-identical to the BurutPak.exe extraction. ZERO differences.** Previously 554/555.",
     "SELF_CHECK_HARDENED": "the self-check counted verified archives and now asserts that count is non-zero, so a missing Data dir can no longer read as a green pass. It reports (3 checks)."
+  },
+  "LVL_FORMAT__DECODED__TAGGED_BLOCKS__175_LEVELS_CLOSE_EXACTLY": {
+    "FINDING": "A level (*.lvl inside levels.pak) is a FLAT SEQUENCE OF BLOCKS: [8-byte ASCII tag][u32 payload_length][payload]. This is the SAME tagged-block shape as the .cs container already decoded.",
+    "PROOF": "A full walk of levels\\lvl\\l1_3.lvl consumes **733414 of 733414 bytes exactly - zero slack**. That closure is the assertion, not an absence of error. All **175** .lvl levels in levels.pak parse and close exactly; levels.update.3.pak contains 0 .lvl.",
+    "L1_3_BLOCKS": [
+      "BLK_LVER off=0 len=4 (level version)",
+      "BLK_MPSZ off=16 len=8 (map size)",
+      "BLK_MHDR off=36 len=726632 (mesh header - 99% of the file)",
+      "BLK_MDSC off=726680 len=980 (mesh descriptors)",
+      "BLK_SDSC off=727672 len=169 (scene descriptors)",
+      "BLK_ADSC off=727853 len=4",
+      "BLK_TDSC, BLK_CGRP, BLK_SENV, BLK_WTHR and 2 more"
+    ],
+    "TAG_COUNT": 12,
+    "PORT": "replay/lvl_reader.py - stdlib only. Level/parse/Block with an explicit overrun check and a mandatory exact-closure assertion; self-check parses all 175 levels.",
+    "ALSO_MEASURED": "levels.pak holds 10111 entries: pack:8663 (.csx animation/sprite packs), single:1187 (.sdb per-level data), lvl:175, multiplayer:86. engineres.pak is UI/art only - no scene geometry.",
+    "NEXT": "descend into BLK_MHDR/BLK_MDSC to recover the mesh record layout, which is the scene itself. Do NOT assume the .cs tag semantics carry over - the tag namespaces are unrelated (BLK_* vs 0..50)."
   }
 }
