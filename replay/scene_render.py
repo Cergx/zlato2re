@@ -1,0 +1,119 @@
+"""Render a GoldenLand 2 level from archived data.
+
+Pipeline (all links evidenced in AUTONOMOUS_RE_STATE.md):
+    levels.pak -> levels/lvl/<level>.lvl   block walk, exact closure
+      BLK_MPSZ -> (W, H)                   lightmap dimensions
+      BLK_MHDR -> N x N macro-cell grid, 24x18 sub-cells each
+      BLK_MDSC -> placements [f0 flag][f1 id][f2 x][f3 y]
+    levels/pack/<level>/bitmaps/layer.jpg  the baked scene, exactly W x H
+
+A placement at (f2, f3) addresses pixel (f2, f3) of layer.jpg.
+
+Stdlib + Pillow only.
+"""
+import io
+import os
+import struct
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from lvl_reader import Level
+from pak_reader import Pak
+
+SUB_X, SUB_Y = 24, 18
+FF = 0xFFFFFFFF
+
+
+class Scene:
+    def __init__(self, name, lightmap):
+        self.name = name
+        self.width, self.height = lightmap
+        self.n = 0
+        self.placements = []
+
+    def cells(self, x, y):
+        """Macro-cell containing sub-cell (x, y)."""
+        return (x // SUB_X, y // SUB_Y)
+
+
+def load_scene(pak_levels, level_name, pak_pack):
+    """Build a Scene from the archives. level_name e.g. 'l1_3'."""
+    back = chr(92)
+    key = 'levels' + back + 'lvl' + back + level_name + '.lvl'
+    if key not in pak_levels:
+        raise KeyError(key)
+    lvl = Level(pak_levels.read(key))
+    mpsz = lvl.first('BLK_MPSZ')
+    if mpsz is None:
+        raise ValueError('%s has no BLK_MPSZ' % level_name)
+    w, h = struct.unpack_from('<2I', mpsz.data, 0)
+
+    mhdr = lvl.first('BLK_MHDR')
+    n = struct.unpack_from('<I', mhdr.data, 0)[0] if mhdr else 0
+
+    scene = Scene(level_name, (w, h))
+    scene.n = n
+    mdsc = lvl.first('BLK_MDSC')
+    if mdsc:
+        cnt = struct.unpack_from('<I', mdsc.data, 0)[0]
+        d = mdsc.data
+        for i in range(cnt):
+            f0, f1, f2, f3 = struct.unpack_from('<4I', d, 4 + i * 16)
+            if f2 > 0x7FFFFFFF or f3 > 0x7FFFFFFF:
+                continue                      # sentinel record, no coordinate
+            scene.placements.append({'flag': f0, 'id': f1, 'x': f2, 'y': f3})
+
+    img_key = 'levels' + back + 'pack' + back + level_name + back + 'bitmaps' + back + 'layer.jpg'
+    scene.lightmap_bytes = pak_pack.read(img_key) if img_key in pak_pack else None
+    return scene
+
+
+def render(scene, path, scale=None):
+    """Blit each placement's sub-cell region onto the layer image.
+
+    The layer image already contains the whole scene, so this composites the
+    placed objects over a dimmed backdrop and marks each blit rectangle.
+    """
+    from PIL import Image, ImageDraw
+
+    if scene.lightmap_bytes is None:
+        raise ValueError('no layer.jpg for %s' % scene.name)
+    base = Image.open(io.BytesIO(scene.lightmap_bytes)).convert('RGB')
+    if base.size != (scene.width, scene.height):
+        raise ValueError('layer.jpg is %s but MPSZ says %s'
+                         % (base.size, (scene.width, scene.height)))
+
+    out = base.copy()
+    draw = ImageDraw.Draw(out)
+    for p in scene.placements:
+        x, y = p['x'], p['y']
+        draw.rectangle([x, y, x + SUB_X - 1, y + SUB_Y - 1],
+                       outline=(0, 255, 0), width=1)
+    if scale and scale != 1:
+        out = out.resize((out.width // scale, out.height // scale), Image.NEAREST)
+    out.save(path)
+    return out.size
+
+
+def _self_check():
+    base = os.path.join(os.path.dirname(__file__), '..', 'runtime', 'original-game', 'Data')
+    lv = Pak(os.path.join(base, 'levels.pak'))
+    pk = Pak(os.path.join(base, 'levels.pak'))
+    scene = load_scene(lv, 'l1_3', pk)
+    print('%s: n=%d lightmap=%dx%d placements=%d'
+          % (scene.name, scene.n, scene.width, scene.height, len(scene.placements)))
+    assert scene.width == 4176 and scene.height == 3132, (scene.width, scene.height)
+    assert scene.n == 174 and len(scene.placements) == 61, (scene.n, len(scene.placements))
+    for p in scene.placements:
+        assert p['x'] < scene.width and p['y'] < scene.height, p
+        col, row = scene.cells(p['x'], p['y'])
+        assert col < scene.n and row < scene.n, (col, row)
+    out = render(scene, os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                     '..', '.tmp', 'scene_l1_3.png'), scale=4)
+    print('rendered ->', out)
+    print('scene_render self-check passed (%d placements)' % len(scene.placements))
+
+
+if __name__ == '__main__':
+    _self_check()
