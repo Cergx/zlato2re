@@ -606,5 +606,13 @@
     "STRONGEST_CHECK": "diffed against corpus/dialogs-base (555 files produced by BurutPak.exe, an INDEPENDENT implementation sharing no failure mode): **554 of 555 BYTE-IDENTICAL**, 0 missing from the archive.",
     "OPEN__ONE_FILE_DISAGREES": "scripts\\dialogs\\l9_1\\l9.p610_5alivecitizen.d610.age.cs - both copies are 2138 bytes but shifted by 4. Mine starts 68 5a 5b 5c (content); BurutPak starts 5a 08 00 00 (the size dword = 2138) then the same content. NOT EXPLAINED. Either this entry has a 4-byte header variant or one reader is off by one field for it. **UNRESOLVED - do not assume this reader is authoritative for this file.**",
     "NOTE": "this is the SAME file whose copy in runtime/disposable/pak/extracted was measured earlier as damaged (2130 bytes, size dword stripped). corpus/dialogs-base is clean at 2138; the disagreement here is a 4-byte shift, a different defect from that one."
+  },
+  "PAK_READER__CORRECTION__555_OF_555__STORED_RECORD_HEADER_IS_4_BYTES": {
+    "WITHDRAWN": "The claim that scripts\\dialogs\\l9_1\\l9.p610_5alivecitizen.d610.age.cs disagreed with BurutPak and was UNRESOLVED, and that it might be a 4-byte header variant. **BOTH WRONG - it was a READER BUG, now fixed. The file was never in dispute.**",
+    "ROOT_CAUSE": "A stored (codec 0) record is [u32 0][payload] - a FOUR-byte header. Its second word is NOT a csize: measured 621301058 against a 9480-byte entry, i.e. 65538x usize, which is payload data. The reader had been reading the payload at b+8 and so ran 4 bytes long on EVERY stored entry - which is exactly the 4-byte shift seen on that one file.",
+    "SETTLED_BY": "dumping raw bytes at the entry offset: engineres\\aimed\\body.bmp has bytes 00 00 00 00 42 4d 08 25 at b, and 42 4d is the BMP magic. The payload therefore begins at b+4. **The dump settled it in one command; no assumption was needed.**",
+    "CORRECTED_FORMAT": "codec 1 = [u32 1][u32 csize][zlib payload] (csize honoured exactly via decompressobj, with an eof assertion). codec 0 = [u32 0][payload] starting at b+4, length = usize.",
+    "RESULT": "**555 of 555 dialogue files now byte-identical to the BurutPak.exe extraction. ZERO differences.** Previously 554/555.",
+    "SELF_CHECK_HARDENED": "the self-check counted verified archives and now asserts that count is non-zero, so a missing Data dir can no longer read as a green pass. It reports (3 checks)."
   }
 }

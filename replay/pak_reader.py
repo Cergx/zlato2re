@@ -56,13 +56,20 @@ def read_index(data):
 
 
 def extract(data, entry):
-    codec, clen = struct.unpack_from('<II', data, entry.offset)
-    body = entry.offset + 8
+    codec, = struct.unpack_from('<I', data, entry.offset)
     if codec == CODEC_ZLIB:
-        out = zlib.decompress(data[body:body + clen])
+        # zlib records carry a real compressed_size; honour it exactly.
+        clen, = struct.unpack_from('<I', data, entry.offset + 4)
+        obj = zlib.decompressobj()
+        out = obj.decompress(data[entry.offset + 8:entry.offset + 8 + clen], entry.usize + 1)
+        if not obj.eof:
+            raise PakError('%r: zlib stream did not end within csize' % entry.name)
+        out += obj.flush()
     elif codec == CODEC_STORED:
-        # A stored entry's compressed_size is not usable: read `usize` (a) bytes at b+8.
-        out = data[body:body + entry.usize]
+        # A stored record is [u32 0][payload] - a FOUR-byte header. Its second word is
+        # not a csize (measured: 621301058 for a 9480-byte entry, i.e. 65538x usize);
+        # it is payload data. Reading at b+8 runs 4 bytes long.
+        out = data[entry.offset + 4:entry.offset + 4 + entry.usize]
     else:
         raise PakError('unknown codec %d for %r' % (codec, entry.name))
     if len(out) != entry.usize:
@@ -92,6 +99,7 @@ def _self_check():
     import os
     base = os.path.join(os.path.dirname(__file__), '..', 'runtime', 'original-game', 'Data')
 
+    checked = 0
     # Independently measured facts: entry counts, first entries, and that the first
     # entry's data offset equals the index end.
     for archive, want_entries, want_first in (
@@ -100,6 +108,7 @@ def _self_check():
         path = os.path.join(base, archive)
         if not os.path.exists(path):
             continue
+        checked += 1
         p = Pak(path)
         assert len(p) == want_entries, (archive, len(p), want_entries)
         assert p.entries[0].name == want_first, (archive, p.entries[0].name)
@@ -115,8 +124,12 @@ def _self_check():
         if key in p:
             blob = p.read(key)
             assert len(blob) == 3710, (key, len(blob))
+            checked += 1
             print('cross-check %-32s a=%d decompressed=%d OK' % (key, p.by_name[key].usize, len(blob)))
-    print('pak_reader self-check passed')
+
+    # A missing Data dir must NOT read as a green check.
+    assert checked, 'no archives found under %s - nothing was verified' % base
+    print('pak_reader self-check passed (%d checks)' % checked)
 
 
 if __name__ == '__main__':
