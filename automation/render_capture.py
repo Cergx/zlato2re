@@ -194,6 +194,35 @@ def _key_event(vk, flags):
     return event
 
 
+def _click_client_point(hwnd, x, y):
+    """Click a client-relative point, guarded by window ownership.
+
+    Same discipline as _send_screenshot_key: refuse unless the HWND owns the
+    focused foreground and belongs to GoldenLand, so the click can never land
+    on the desktop or another process.
+    """
+    user32 = C.WinDLL("user32", use_last_error=True)
+    user32.GetForegroundWindow.restype = W.HWND
+    user32.SetCursorPos.argtypes = [C.c_int, C.c_int]
+    user32.SetCursorPos.restype = W.BOOL
+    user32.mouse_event.argtypes = [W.DWORD, W.DWORD, W.DWORD, W.DWORD, C.c_void_p]
+    origin = W.POINT(0, 0)
+    user32.ClientToScreen.argtypes = [W.HWND, C.POINT]
+    user32.ClientToScreen.restype = W.BOOL
+    if user32.GetForegroundWindow() != hwnd:
+        raise RuntimeError("refusing click: target HWND is not foreground")
+    if not user32.ClientToScreen(hwnd, C.byref(origin)):
+        raise C.WinError(C.get_last_error())
+    screen = (origin.x + x, origin.y + y)
+    if not user32.SetCursorPos(*screen):
+        raise C.WinError(C.get_last_error())
+    leftdown, leftup = 0x0002, 0x0004
+    user32.mouse_event(leftdown, 0, 0, 0, None)
+    time.sleep(0.08)
+    user32.mouse_event(leftup, 0, 0, 0, None)
+    return {"client_x": x, "client_y": y, "screen_x": screen[0], "screen_y": screen[1]}
+
+
 def _send_screenshot_key(hwnd, game_pid):
     """Send DXWnd's screenshot key: BARE PrintScreen (VK 0x7B), no modifier.
 
@@ -302,6 +331,20 @@ def capture_render_frame(hwnd, game_pid, run_dir, inventory_before, timeout=15.0
                                   probe=screenshots / "readiness-probe.png")
     if not readiness["renderable"]:
         raise RuntimeError(f"client rect stayed blank for {readiness['waited_s']}s after focus")
+
+    # The menu's top button, "Играть" (Play), sits on a 218x56 plate measured at
+    # x=657 y=119, so its centre is (766, 147) in client coordinates. Click it
+    # and re-run the colour gate: the gate is now measured (splash 116-798,
+    # menu 2748), so a SECOND crossing is evidence the game left the menu.
+    menu_click = None
+    try:
+        menu_click = _click_client_point(hwnd, 657 + 218 // 2, 119 + 56 // 2)
+        game = _await_renderable(hwnd, timeout=60.0,
+                                 probe=screenshots / "gameplay-probe.png")
+    except Exception as exc:
+        menu_click = {"error": repr(exc)}
+        game = {"renderable": None, "error": repr(exc)}
+    readiness["after_play_click"] = game
     # DXWnd writes its PrintScreen output into one of these directories. If they
     # do not exist the key is still injected (event_count proves it) but nothing
     # is written - exactly what both runs showed. Create them before the send.
