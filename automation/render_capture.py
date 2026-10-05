@@ -188,26 +188,38 @@ def _key_event(vk, flags):
     return event
 
 
-def _send_alt_f12(hwnd, game_pid):
+def _send_screenshot_key(hwnd, game_pid):
+    """Send DXWnd's screenshot key: BARE PrintScreen (VK 0x7B), no modifier.
+
+    The previous version pressed Alt as well and called it Alt+F12. Both were
+    wrong for this build. The live DXWnd keymap in the run log reads:
+        keymapping[10](printscreen)=0x7b
+        MapKeysConfig: keymapping GOT=0x7B idx=10(printscreen)
+    so the bound key is 0x7B = VK_SNAPSHOT with NO modifier. Sending Alt+0x7B
+    did not match the mapping and DXWnd wrote nothing, which is why the wait
+    loop found no new file in work/game/Screenshots.
+    """
     user32 = C.WinDLL("user32", use_last_error=True)
     user32.GetForegroundWindow.restype = W.HWND
     user32.GetWindowThreadProcessId.argtypes = [W.HWND, C.POINTER(W.DWORD)]
     user32.GetWindowThreadProcessId.restype = W.DWORD
     if user32.GetForegroundWindow() != hwnd:
-        raise RuntimeError("refusing Alt-F12: target HWND is not foreground")
+        raise RuntimeError("refusing screenshot key: target HWND is not foreground")
     owner = W.DWORD()
     if not user32.GetWindowThreadProcessId(hwnd, C.byref(owner)) or owner.value != game_pid:
-        raise RuntimeError(f"refusing Alt-F12: HWND owner is not GoldenLand PID {game_pid}")
-    events = (_key_event(0x12, 0), _key_event(HOTKEY, 0), _key_event(HOTKEY, 2), _key_event(0x12, 2))
+        raise RuntimeError(f"refusing screenshot key: HWND owner is not GoldenLand PID {game_pid}")
+    events = (_key_event(HOTKEY, 0), _key_event(HOTKEY, 2))
     batch = (_INPUT * len(events))(*events)
     user32.SendInput.argtypes = [W.UINT, C.POINTER(_INPUT), C.c_int]
     user32.SendInput.restype = W.UINT
     sent = user32.SendInput(len(events), batch, C.sizeof(_INPUT))
     if sent != len(events):
-        releases = (_INPUT * 2)(_key_event(HOTKEY, 2), _key_event(0x12, 2))
+        # Never leave the key stuck down after a short send.
+        releases = (_INPUT * 2)(_key_event(HOTKEY, 2), _key_event(0, 0))
         user32.SendInput(len(releases), releases, C.sizeof(_INPUT))
-        raise RuntimeError(f"SendInput inserted {sent}/4 Alt-F12 keyboard events")
-    return {"event_count": sent, "hotkey": "Alt+F12", "hwnd": hwnd, "pid": game_pid}
+        raise RuntimeError(f"SendInput inserted {sent}/2 PrintScreen events")
+    return {"event_count": sent, "hotkey": "PrintScreen(0x7B)", "hwnd": hwnd,
+            "pid": game_pid}
 
 
 def _image_metrics(path: Path):
@@ -265,7 +277,7 @@ def _await_renderable(hwnd, timeout, interval=1.0, probe=None):
 
 
 def capture_render_frame(hwnd, game_pid, run_dir, inventory_before, timeout=15.0):
-    """Wait for real content, then capture; prefer DxWnd Alt-F12 and preserve each candidate.
+    """Wait for real content, then capture; prefer the DxWnd PrintScreen binding and preserve each candidate.
 
     timeout is the post-hotkey window for the screenshot write to land and be
     readable. It was 4.0s, which is tight for a hotkey-driven DX/GL write - the
@@ -278,7 +290,7 @@ def capture_render_frame(hwnd, game_pid, run_dir, inventory_before, timeout=15.0
     readiness = _await_renderable(hwnd, timeout=60.0, probe=screenshots / "readiness-probe.png")
     if not readiness["renderable"]:
         raise RuntimeError(f"client rect stayed blank for {readiness['waited_s']}s after focus")
-    hotkey = _send_alt_f12(hwnd, game_pid)
+    hotkey = _send_screenshot_key(hwnd, game_pid)
     deadline = time.monotonic() + timeout
     candidates = []
     # Poll until a candidate is actually NON-BLACK, not merely present. The
@@ -587,7 +599,7 @@ def run(allow_unmonitored_capture=False):
         if launcher is not None and not (manifest["hotkey_log"]["enabled_hotkeys"]
                                          and manifest["hotkey_log"]["mapping_logged"]):
             manifest["lifecycle_status"] = "FAILED"
-            manifest.setdefault("error", "DxWnd log did not prove ENABLEHOTKEYS and Alt-F12 printscreen mapping")
+            manifest.setdefault("error", "DxWnd log did not prove ENABLEHOTKEYS and the printscreen(0x7B) mapping")
         if registry_snapshot is not None:
             manifest["hkcu_restore_errors"] = _restore_registry(registry_snapshot)
             manifest["hkcu_restored"] = not manifest["hkcu_restore_errors"]
