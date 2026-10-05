@@ -679,5 +679,12 @@
     "CORRECTION__CELL_VALUE_NOT_MDSC_CONTENT": "**the cell i16 value is NOT the MDSC record content.** Cell values span a wide negative range (230 distinct, e.g. -32640..-29051) while MDSC record i16s are small (0..10 plus the two larger words above); only 6 values overlap. **The cell selects a record by INDEX; its VALUE field is a separate quantity.** Do not read the value as a lookup into MDSC.",
     "CORRECTION__PACKED_WORD_WORDING": "retire the earlier \"packed word / bit position\" phrasing for the cell value. Cleaner and measured: unit = **[i16 value (230 distinct)][i16 flag (2 distinct: 0 and 4)][i16 index (dense 0..MDSC_count-1, 0xffff absent)]**. 0x40000 is simply high=4, low=0.",
     "OPEN": "what the 16-byte MDSC record contains is still undecoded, and what the cell VALUE field means is still undecoded. Two separate unknowns - do not conflate them."
+  },
+  "LVL_MDSC__FIELDS_3_AND_4_BOUNDED_BY_MPSZ__SCENE_PLACEMENT": {
+    "MEASURED": "BLK_MDSC record = 16 bytes = [i32 f0][i32 f1][i32 f2][i32 f3]. Across **all 245 records on three levels**, f2 < BLK_MPSZ[0] and f3 < BLK_MPSZ[1]: l1_3 61/61 and 61/61; l2_1 144/144 and 143/144; l10_1 40/40 and 40/40. The single exception is **0xFFFFFFFF = the -1 sentinel**, matching the absent marker already seen in the cell index. Ranges: f2 0..4022 (bounds 4176/4080/2880), f3 0..2811 (bounds 3132/3060/2160).",
+    "READING": "**BLK_MDSC is the scene object PLACEMENT table** - 61 placed objects in l1_3, one per distinct index referenced by the MHDR cell grid. This is the closest thing to geometry recovered so far.",
+    "UNIT__UNRESOLVED": "**do NOT assume f2/f3 are grid cell indices.** f2 max is 4022 while the grid is 174x174 = 30276 cells, so f2 is NOT a cell index. MPSZ[0]=4176 is the MHDR **byte** row stride (24*174) and MPSZ[1]=3132 = 18*174. **Whether f2/f3 are byte offsets, a finer unit, or a different lattice is UNKNOWN.** No rendering should assume a scale.",
+    "ALSO": "f0,f1 are small (record 0 has f0=0, f1=2). Possibly a type/count pair - **UNVERIFIED, do not name it.**",
+    "NEXT": "establish the f2/f3 unit. A cross-level check helps: if the same level family shares a lattice, compare f2/f3 distributions. Then resolve f0/f1 against the object count and BLK_SDSC names."
   }
 }
