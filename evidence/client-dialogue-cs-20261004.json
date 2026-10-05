@@ -1281,5 +1281,10 @@
     "CONTROLS_THAT_FIRED": "IAT slot 0x443068 is referenced twice (0xDAA4, 0xE457), both as `ff 15 68 30 44 00`; `update` 2 refs and `rb` 4 refs. **The whole-file dword scan works in THIS binary - proven by values read out of the instruction stream, not by a cross-binary analogy.**",
     "MODULE_MAP__FINAL": "**GoldenLand.exe enumerates archives** (this entry). **Server.dll is dialogue** - path templates, OpenDialog, dialogue cache, the .lvl parser. **Client.dll is presentation** - 171 engineres\\ path templates, interface/TTF/shaders, the _debug cell renderer with cell_noway_small / cell_noview_small. **The three responsibilities are in three different binaries.**",
     "STILL_UNKNOWN": "**how the enumerated archive is handed to Server.dll and Client.dll** - open handle, memory image, or name. **That is the missing link between \"archives are enumerated\" and \".csx is read\", and it is the concrete next read for link 7.** Nothing named."
+  },
+  "BINARY__4362B8_IS_A_CRT_FORMAT_WRAPPER__ENUMERATION_CHAIN_COMPLETE": {
+    "CALLEE": "0x4362B8 sets a 0x42 (66-byte) buffer bound and a 0x7fffffff index, forwards to 0x438DFC with a va_list, and on failure calls 0x438379 with 0 - the CRT invalid-parameter handler. It is a CRT snprintf-style formatter, not game code.",
+    "CHAIN_COMPLETE": "push .pak + %s star %s -> 0x4362B8 (format) -> FindFirstFileA -> cmp esi,-1 (INVALID_HANDLE_VALUE). Archive enumeration in GoldenLand.exe is fully accounted for: format a wildcard pattern, enumerate, check failure.",
+    "SCOPE": "this resolves how the .pak NAME is built. It does not resolve how the opened archive reaches Server.dll or Client.dll - that remains the open question for link 7 and the NPC placement half of link 12."
   }
 }
