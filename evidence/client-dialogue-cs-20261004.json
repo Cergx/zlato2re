@@ -1004,5 +1004,12 @@
     "ROOT_CAUSE_NAMED": "**guessing a layout.** Every format that decoded quickly had a closure I could check before naming a field; every field I have proposed for .csx/.pad has been wrong. The investigation should stop guessing and either find the closure from a different direction (e.g. the engine binary's .csx loader) or defer.",
     "ALTERNATIVE_ROUTE_NOT_TAKEN": "decoding the .csx loader in the engine binary would settle the framing directly, but that is a fresh subsystem, not a tweak to this one. **Recorded as the option, not started.**",
     "STATE": "player walk animation remains unlocated. All archive-side routes closed by evidence. .csx/.pad framing DEFERRED."
+  },
+  "CSX__NO_SENTINEL_ANYWHERE__THE_BOUNDARY_TEST_IS_TRIVIAL": {
+    "UNCAPPED_WALK": "walked EVERY u16 in cock1 animation/tb_go.csx (57,864 bytes, 28,932 u16 slots) with no cap. **last non-ffff offset = 57862, +2 = 57864 = the file size.** Non-ffff count = 28,932.",
+    "BUT_THE_MATCH_IS_TRIVIAL": "**28,932 of 28,932 u16 values are non-ffff - there is not a single 0xffff in the file.** So \"the last non-ffff lands at file end\" is true of ANY array whose values are not the sentinel; it is **not evidence of a header/table boundary.** A review predicted 57862 would confirm a 600-byte header; **it does not, because the test has no discriminating power here.**",
+    "CORRECTS_THE_DEFERRED_WALK": "my previous entry reported the sentinel walk as finding ZERO 0xffff runs and concluded \"the frame table does not terminate at a u16 sentinel in that region\". **The stronger and correct statement is that it does not terminate that way ANYWHERE - there is no sentinel in the file at all.** The 600-byte cap was irrelevant; the conclusion was accidentally right for the wrong reason.",
+    "WHAT_THIS_RULES_OUT": "**any framing that depends on a 0xffff terminator is dead** - not just in the first 600 bytes, but in the whole file. That kills the premise behind the proposed next step (walk to the sentinel, then stride from byte 600): there is no sentinel to walk to.",
+    "STATE": ".csx framing remains DEFERRED - now for a stronger reason than \"seven attempts failed\": **the container has no sentinel delimiter of the kind every framing I tried assumed.** The deferral stands; the route that unblocks it is decoding the .csx loader in the engine binary, not another archive-side guess."
   }
 }
