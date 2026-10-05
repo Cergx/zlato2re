@@ -107,13 +107,38 @@ def load_player_bmp(data):
 
     img = Image.open(io.BytesIO(data)).convert('RGBA')
     body = img.crop(PLAYER_BOX)
-    # The screen is 8bpp; the figure is keyed by the UI background colour.
+    # The screen is 8bpp and its backdrop (4,4,4) also occurs INSIDE the figure
+    # (4116 of 10347 backdrop-coloured pixels are enclosed by it). Keying flat
+    # would punch holes in the sprite, so only backdrop reachable from the crop
+    # border is cleared.
     bg = body.getpixel((0, 0))[:3]
     px = body.load()
     w, h = body.size
+    outside = [[False] * w for _ in range(h)]
+    stack = []
+
+    def seed(x, y):
+        if not outside[y][x] and px[x, y][:3] == bg:
+            outside[y][x] = True
+            stack.append((x, y))
+
+    for x in range(w):
+        seed(x, 0)
+        seed(x, h - 1)
+    for y in range(h):
+        seed(0, y)
+        seed(w - 1, y)
+    while stack:
+        x, y = stack.pop()
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            nx, ny = x + dx, y + dy
+            if 0 <= nx < w and 0 <= ny < h and not outside[ny][nx] \
+                    and px[nx, ny][:3] == bg:
+                outside[ny][nx] = True
+                stack.append((nx, ny))
     for yy in range(h):
         for xx in range(w):
-            if px[xx, yy][:3] == bg:
+            if outside[yy][xx]:
                 px[xx, yy] = (0, 0, 0, 0)
     return body
 
