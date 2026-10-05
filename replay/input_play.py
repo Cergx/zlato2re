@@ -272,6 +272,13 @@ def _approachable(scene):
 
 
 
+def _lit_pixels(img, box):
+    """Bright pixels inside a box - the dialogue ink is (255,240,190)."""
+    crop = img.crop(box).convert('RGB')
+    return sum(1 for r, g, b in crop.getdata()
+               if r > 200 and g > 180 and b > 120)
+
+
 def slice_check(pak_scripts, level, scene, out_dir='.tmp/out'):
     """Prove the vertical slice end to end: walk -> placement -> dialogue.
 
@@ -296,6 +303,10 @@ def slice_check(pak_scripts, level, scene, out_dir='.tmp/out'):
         % scene.name)
     path, hit = walk_from_outside_reach(scene, seed)
     assert hit is not None, 'walked back without triggering a placement'
+    assert (hit['x'], hit['y']) == (seed['x'], seed['y']), (
+        'triggered on id=%s (%d,%d) but seeded id=%s (%d,%d) - the walk hit a '
+        'neighbour, so this proves nothing about the intended cell'
+        % (hit['id'], hit['x'], hit['y'], seed['id'], seed['x'], seed['y']))
     p = Player(scene, path[-1][0], path[-1][1])
     sprite = _player_sprite()
     # The start is REACH+24px away and STEP is 12, so the first in-range
@@ -304,9 +315,22 @@ def slice_check(pak_scripts, level, scene, out_dir='.tmp/out'):
     # which walk_from_outside_reach refuses to run without.
     assert len(path) >= 2, 'trigger fired with no movement at all'
 
+    # Pixel control: "saved without throwing" is not "the line is visible".
+    # Render the same frame with and without the dialogue and require the
+    # panel region to actually change, so tofu boxes or a silently skipped
+    # draw call cannot pass as a rendered panel.
+    box = (12, 12, 700, 150)
+    with_text = compose_with_dialogue(scene, p, sprite, lines, 1, box)
+    without = compose_with_dialogue(scene, p, sprite, [], 1, box)
+    lit = _lit_pixels(with_text, box)
+    dark = _lit_pixels(without, box)
+    assert lit > dark, (
+        'panel region unchanged by the dialogue (%d vs %d) - text not drawn'
+        % (lit, dark))
+
     os.makedirs(out_dir, exist_ok=True)
     shot = os.path.join(out_dir, 'slice_%s_dialogue.png' % level)
-    compose_with_dialogue(scene, p, sprite, lines, 1).save(shot)
+    with_text.save(shot)
 
     print('%s: %d persons, %d prose lines' % (level, len(persons), len(lines)))
     print('triggered at x=%d y=%d after %d steps'
@@ -342,14 +366,20 @@ if __name__ == '__main__':
     data = os.path.join(os.path.dirname(__file__), '..', 'runtime',
                         'original-game', 'Data')
     pak = Pak(os.path.join(data, 'levels.pak'))
+    # The slice needs a level whose persons actually carry tag-22 prose:
+    # only 8 of the 555 .cs files have any, and l1_3 (the movement scene)
+    # has none - pass --slice l93_4.
+    args = [a for a in sys.argv[1:] if not a.startswith('-')]
+    # bare run = movement self-check on l1_3; --slice or an explicit level runs
+    # the full chain. l89_2 etc. have .cs dialogue but no .lvl, so an explicit
+    # level that is not a real scene must fail loudly, not silently no-op.
+    level = args[0] if args else 'l1_3'
+    scene = load_scene(pak, level, pak)
     if '--play' in sys.argv:
-        play(load_scene(pak, 'l1_3', pak))
+        play(scene)
     elif '--slice' in sys.argv:
-        # A level whose persons actually carry tag-22 prose: only 8 of the
-        # 555 .cs files have any, and l1_3 has none.
         scripts = Pak(os.path.join(data, 'scripts.pak'))
-        scene = load_scene(pak, 'l93_4', pak)
-        controls(scripts, 'l93_4', scene)
-        slice_check(scripts, 'l93_4', scene)
+        controls(scripts, level, scene)
+        slice_check(scripts, level, scene)
     else:
-        self_check(load_scene(pak, 'l1_3', pak))
+        self_check(scene)
