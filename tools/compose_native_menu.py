@@ -37,7 +37,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
 from pak_reader import Pak                                        # noqa: E402
 
 MM = 'engineres\\interface\\main_menu\\'
-STATIC = ['background.bmp', 'tower_center.bmp', 'palm1.bmp', 'palm2.bmp',
+# RETRACTED name: these are animation STRIPS, not static layers.
+# Kept as STRIP_LAYERS so no reader re-derives the static-overlay claim.
+STRIP_LAYERS = ['background.bmp', 'tower_center.bmp', 'palm1.bmp', 'palm2.bmp',
           'palm3.bmp', 'tent_center.bmp', 'tent_left.bmp', 'tent_right.bmp']
 NOT_PLACED = ['button_down.bmp', 'button_glow.bmp', 'flag1.bmp',
               'flag2.bmp', 'flag3.bmp', 'lights.bmp', 'rag.bmp', 'vent.bmp']
@@ -93,7 +95,7 @@ def compose(pak, out):
     """Composite the static layers. Returns (image, placed, missing)."""
     base = None
     placed, missing = [], []
-    for name in STATIC:
+    for name in STRIP_LAYERS:
         if MM + name not in pak.by_name:
             missing.append(name)
             continue

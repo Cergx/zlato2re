@@ -71,10 +71,28 @@ def main():
     if results:
         best = results[0][0]
         runner = results[1][0] if len(results) > 1 else 0.0
-        print('best %.1f%% vs runner-up %.1f%%  -> %s'
-              % (100 * best, 100 * runner,
-                 'SHARP WIN' if best > runner * 1.15 + 0.02 else
-                 'NO CLEAR WINNER'))
+        spread = best - results[-1][0]
+        print('best %.1f%% vs runner-up %.1f%%' % (100 * best, 100 * runner))
+        print('spread max-min = %.1f points over %d candidates'
+              % (100 * spread, len(results)))
+        print('verdict: %s'
+              % ('SHARP WIN' if best > runner * 1.15 + 0.02 else 'NO CLEAR WINNER'))
+
+        # Control: a deliberately WRONG strip must land in the same band. If it
+        # does, the search has no discriminating power, so "no winner" means
+        # the method is blind rather than the geometry being subtle.
+        ctrl = []
+        for h in candidates(strip.height):
+            s2 = score_frame(load_layer(pak, 'palm3.bmp'), nat,
+                             (nat.width - strip.width) // 2, 0, h)
+            if s2 is not None:
+                ctrl.append(s2)
+        ctrl.sort(reverse=True)
+        print('control, deliberately wrong strip palm3: best %.1f%%  spread %.1f'
+              % (100 * ctrl[0], 100 * (ctrl[0] - ctrl[-1])))
+        print('   -> %s'
+              % ('METHOD IS BLIND - control scores like the real search'
+                 if ctrl[0] > best * 0.9 else 'search does discriminate'))
     else:
         print('no candidate produced a score')
 
