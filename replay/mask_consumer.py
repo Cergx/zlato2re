@@ -24,8 +24,10 @@ def coverage(raw):
     b, g, r, a = raw
     if raw == KEY:
         return 0
-    # mask family: magenta-dominant, differing only in green
-    if r == 255 and b == 255 and g < 255:
+    # Mask family: magenta-dominant, differing only in green. g == 255 (pure
+    # white) is the FULL-COVERAGE endpoint of the same ramp - it must NOT be
+    # classed off-family, or the entire content of every mask is discarded.
+    if r == 255 and b == 255:
         return g
     return None
 
