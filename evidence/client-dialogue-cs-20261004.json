@@ -2447,5 +2447,13 @@
     "VERIFIED": "**ALL PASS, eleven tests, one pass at 76.7 s - removing dead constants changed no behaviour, which is the expected result and the reason it was safe.**",
     "NOTE_ON_COMMIT_DISCIPLINE": "**committed with an explicit path rather than git add -A. **Last iteration I used -A and swept 100 reference/ files plus the users LOOP edit into a commit, then destroyed that edit with git checkout -- while trying to undo it. **reference/ and AUTONOMOUS_RE_LOOP.md are standing exclusions; -A silently defeats them.**",
     "CLASSIFICATION": "No claim changed. PROVEN for the port: person sprites render at the 12x9 placements with a verified marker fallback. STRONG_INFERENCE: the 12x9 unit and the FEET anchor. UNKNOWN: .pad frame order/timing and tb_/rt_ semantics."
+  },
+  "FIXED__PERSON_ANIM_AND_CELL_WERE_FROZEN_AT_DEF_TIME__NOW_RESOLVED_INSIDE__12_TESTS_PASS": {
+    "THE_DEFECT": "**person_frame had anim=PERSON_ANIM, cell=PERSON_CELL as DEFAULT ARGUMENTS, so the values were bound once at def time. **Setting scene_render.PERSON_CELL = 5 at runtime was SILENTLY IGNORED, and the only call site (person_frame(pp, res)) passed nothing. **So the two constants looked switchable - and the charter rule is that unknown behaviour stays behind a switch - while not actually being observable at all.** This mattered concretely because decoding .pad, the next step, is precisely a matter of picking frames.",
+    "THE_FIX": "**signature is now person_frame(pak, res_name, anim=None, cell=None) and the function resolves  (and the same for cell) INSIDE the body, with a comment recording why default args would freeze them.**",
+    "MEASURED": "**setting PERSON_CELL=5 changes the returned frame (difference bbox (4,4,47,67)); setting PERSON_ANIM='rt_go' resolves a DIFFERENT cell size (57x90 vs 59x86 for tb_stay). **So both constants are now genuinely switchable, as their names imply.**",
+    "NEW_REGRESSION": "**test_person_anim_and_cell_constants_are_really_observable sets both at runtime and requires the output to actually change - a different frame for a different cell, and a different cell SIZE for a different animation - restoring the constants in a finally block. **A frozen default would fail it.**",
+    "VERIFIED": "**ALL PASS, now TWELVE tests, one pass at 72.5 s; scene_render self-check passes.**",
+    "CLASSIFICATION": "No claim changed, but a promise is now real: PERSON_ANIM/PERSON_CELL are switchable placeholders as documented, which is what the charter requires while frame order/timing are UNKNOWN. PROVEN for the port: sprites render at the 12x9 placements with a verified marker fallback. UNKNOWN: .pad frame order/timing and tb_/rt_ semantics."
   }
 }

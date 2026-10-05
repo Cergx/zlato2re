@@ -318,6 +318,37 @@ def test_scale_is_not_hardcoded_to_something_bigger():
     assert PERSON_UNIT != (24, 18)
 
 
+def test_person_anim_and_cell_constants_are_really_observable():
+    """PERSON_ANIM/PERSON_CELL must be read INSIDE person_frame.
+
+    Binding them as default arguments would freeze their values at def time and
+    silently ignore any runtime change - so this sets both at runtime and
+    requires the returned frame to actually change.
+    """
+    import scene_render as S
+    from PIL import ImageChops
+    pp = Pak(os.path.join(BASE, 'persons.pak'))
+    res = 'l0.p1035_siger'
+    cell0, anim0 = S.PERSON_CELL, S.PERSON_ANIM
+    try:
+        base = S.person_frame(pp, res)
+        assert base is not None, 'fixture person has no frame'
+        S.PERSON_CELL = 5
+        moved = S.person_frame(pp, res)
+        assert moved is not None
+        assert ImageChops.difference(base.convert('RGBA'),
+                                      moved.convert('RGBA')).getbbox() is not None, \
+            'PERSON_CELL was ignored - defaults are frozen at def time'
+        S.PERSON_CELL = 0
+        S.PERSON_ANIM = 'rt_go'
+        other = S.person_frame(pp, res)
+        assert other is not None, 'PERSON_ANIM was ignored'
+        assert other.size != base.size, \
+            'rt_go and tb_stay should have different cell sizes'
+    finally:
+        S.PERSON_CELL, S.PERSON_ANIM = cell0, anim0
+
+
 def demo():
     rows = list(collect())
     print('levels with persons + void mask: %d' % len(rows))

@@ -262,7 +262,7 @@ PERSON_ANIM = 'tb_stay'
 PERSON_CELL = 0
 
 
-def person_frame(pak, res_name, anim=PERSON_ANIM, cell=PERSON_CELL):
+def person_frame(pak, res_name, anim=None, cell=None):
     """Return an RGBA Image of one cell of a person animation sheet, or None.
 
     res_name is the lowercased res_name from the person .scr definition.
@@ -270,6 +270,11 @@ def person_frame(pak, res_name, anim=PERSON_ANIM, cell=PERSON_CELL):
     (BGRA palette, alpha inverted as 255-a, -1 transparent).
     """
     from PIL import Image
+    # Resolve the module constants INSIDE the function: binding them as default
+    # args would freeze their values at def time, so setting PERSON_CELL at
+    # runtime would be silently ignored.
+    anim = PERSON_ANIM if anim is None else anim
+    cell = PERSON_CELL if cell is None else cell
     back = chr(92)
     key = ('persons' + back + res_name + back + 'animation' + back
            + anim + '.csx')
