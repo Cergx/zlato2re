@@ -354,6 +354,11 @@ def capture_render_frame(hwnd, game_pid, run_dir, inventory_before, timeout=15.0
         menu_click = {"error": repr(exc)}
         game = {"renderable": None, "error": repr(exc)}
     readiness["after_play_click"] = game
+    # Persist the click's own screen coordinates and owner PID. Without this the
+    # decisive read is impossible: "did the cursor reach the button" can only be
+    # answered by comparing screen_x/screen_y against window_candidate.client_rect,
+    # and those numbers were being discarded.
+    readiness["play_click"] = menu_click
     # DXWnd writes its PrintScreen output into one of these directories. If they
     # do not exist the key is still injected (event_count proves it) but nothing
     # is written - exactly what both runs showed. Create them before the send.
