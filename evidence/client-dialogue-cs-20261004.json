@@ -1320,5 +1320,13 @@
     "CORRECTION__WHY_NO_CROSS_MODULE_HIT": "**the trigger struct lives inside a heap object whose address comes from the global pointer 0x14088DC4** (a .data pointer, zero on disk, read at runtime). Other modules would fill it through that object, **not by repeating the displacement**, so a displacement search across modules cannot find the owner and was never a valid test. **The owner must be found by tracing 0x14088DC4.**",
     "STRUCTURE": "0x2568 (bitset pointer), 0x256C (bound = 256), 0x2570 - one struct, initialised in a constructor preceded by `rep stosb`. **256 trigger slots, 8 fired-flags per dword = 32 dwords.**",
     "LINK_12_NEXT_READ": "**trace the global pointer 0x14088DC4 to its constructor/owner** - that identifies the object, and then find what writes a dialogue key into a slot. **The placement-to-dialogue join does NOT run through BLK_MDSC placement counts; that path is closed.**"
+  },
+  "LINK12__WORLD_OBJECT_CONSTRUCTOR_FOUND__OPERATOR_NEW_0x6060__CTOR_0X1405CD78": {
+    "THE_GLOBAL": "0x14088DC4 is a **world-state singleton pointer**, read 280 times in .text. It is **written in exactly two places** (found with tools/find_global_writers.py, which decodes only instructions whose mem.disp equals the FULL VA - capstone reports 0x14088DC4, not the RVA): **0x1405CBB2 `mov dword ptr [0x14088dc4], 0`** (teardown) and **0x1405CD01 `mov dword ptr [0x14088dc4], eax`** (construction).",
+    "WHAT_0x1405CBB2_IS": "it sits in a **shutdown path**: test the pointer, `push 1 / call 0x1405D3AC`, then null it. **It is NOT the constructor.** Reading it as one would have been another early misread.",
+    "THE_CONSTRUCTOR": "immediately before the install at 0x1405CD01: `push 0 / push 0 / push 1 / push 0x6060 / call 0x140057CC` = **operator new(0x6060)** (24,736 bytes), null-check, **`call 0x1405CD78` = the constructor**, then the pointer is stored into 0x14088DC4. The object is created by a single SEH-guarded initialiser.",
+    "SIZE__SIGNIFICANT": "**0x6060 bytes for one object, and the trigger table sits at offset 0x2568-0x2570 within it** - the 256-entry table plus bitset is a small part of a much larger world state. **This explains why the trigger bound is a fixed 256: it is a capacity of the world object, not a level quantity.**",
+    "CORRECTION": "the earlier note said \"trace 0x14088DC4 to its constructor\". **Done - and note the global pointer is NULL on disk**, so the object is heap-allocated at runtime and no cross-module displacement search could ever have found its owner. **That is now a measured fact, not a caveat.**",
+    "LINK_12_NEXT_READ": "**the ctor at 0x1405CD78 and its caller** - what populates the 256 trigger slots with keys, and how a .lvl supplies indices. Still not located."
   }
 }
