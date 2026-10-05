@@ -928,5 +928,13 @@
     "WHAT_IS_NOT_ESTABLISHED": "**none of the fields is named.** 284 may be a frame count and 1724 an offset, but nothing ties them to the .csx record table yet, so those remain guesses and are recorded as such.",
     "ENGINE_CONVENTION": "adds to the shared ASCII-magic family: **PAK , SDB , HAD , PAD **, plus the BLK_ level tags. Five container types, one convention.",
     "NEXT": "decode the PAD section framing with the same discipline that worked for PAK and .lvl - walk it and require an exact closure before naming any field, and allow for the per-file header size that the 12-vs-76 delta reveals."
+  },
+  "PAD__FIELD_SEMANTICS_STILL_UNNAMED__FRAME_COUNT_HYPOTHESIS_FALSIFIED": {
+    "TEST": "compared the .pad small-value run against cock1 per-state .csx file list. **cock1 has 4 animation states** (die, tb_go, tb_stay, tb_fun). The .pad small-value run is [4, 85, 16, 41, 37, 13, 33] - **7 values.**",
+    "FALSIFIED": "**the \"these are per-state frame counts\" reading is REFUTED: 7 != 4.** The leading 4 is suggestive but the run as a whole does not match the state count. **Recorded as a failed hypothesis, not adjusted until it fit.**",
+    "HEADER_THEORY__UNRESOLVED": "**neither candidate header reading holds.** One review argued a 12-byte header (u32@4 = 8876 against len 8888); the other rejected it because **u32@8 = 65948 EXCEEDS the 14456-byte bear file**, so it cannot be an offset or length. **Both are right to doubt it: the 12-byte fit was a ONE-FILE coincidence.**",
+    "ARBITER_NOT_YET_FOUND": "**no offset set has been found that consumes a .pad file exactly.** Per both reviews, no field may be named until that closure exists across several files. **Nothing in this file is named.**",
+    "METHOD_NOTE": "I was about to let a 7-value run sit next to a 4-item list and rationalise an alignment. **The arithmetic was 7 != 4; record the failure rather than fitting the theory to it.** This is the pattern of the whole session - a theory adjusted to fit rather than dropped when it fails.",
+    "STATE": "PAD magic confirmed across all 276 files; **field semantics UNNAMED**. player walk animation still unlocated."
   }
 }
