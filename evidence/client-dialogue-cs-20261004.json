@@ -913,12 +913,12 @@
     "PLAYER_HYPOTHESIS": "**still untested, not refuted.** Finding the frame dimensions requires decoding this record table first; the raw X/Y values do not yet yield a usable aspect ratio.",
     "METHOD_NOTE": "**establish that a field varies before interpreting what it says** - a constant across 400 samples meant the offset was wrong, and I should have checked that before running the scan at all."
   },
-  "CSX__FRAME_TABLE__CROSS_SPECIES_TEST_PASSES": {
-    "TEST": "compared the same animation state (tb_go) for a 57,864-byte cockroach and a 679,311-byte bear - **a 12x size difference**. u16 values from offset 4:",
-    "DATA": "cock1: [255,255, 16456,168, 6184,120, 20579,139, 23680,168, 11348,112, 255,255, 2072,24]\nbear1: [255,255, 255,255, 3586,18, 7686,42, 8715,46, 7682,46, 8710,50, 9738,54]",
-    "READING__HOLDS": "**the 2nd/4th values are DIMENSIONS and they scale with the creature.** cock1 second values: 168,120,139,168,112 (widths) with fourth 168,120,112,24 (heights). bear1: 18,42,46,46,50 with fourth 18,42,46,46,50 - **an order of magnitude smaller for a much larger file.** A small creature has small frames. **The reading survives the cross-species test.**",
-    "RECORD_SHAPE": "**8-byte groups of four u16** starting at +8: [dim_A][dim_B][dim_C][dim_D] - most likely two frames per group, each (width, height). cock1 +8 = (16456,168) (6184,120); +16 = (20579,139) (23680,168). **The 1st/3rd values remain too large to be widths and are UNDECODED - possibly offsets into the pixel data.**",
-    "CORRECTS_THE_SENTINEL_READING": "ff ff is **not** a per-frame end marker - bear1 has ff ff at +4 and +6 and then CONTINUES with valid data (3586,18, ...). **ff ff appears only at +4 and +6 in both files and is a fixed header field**, not a terminator. **My previous entry said ff ff is an end-of-frame sentinel; that is wrong.**",
-    "STILL_OPEN": "the large 1st/3rd values (up to 23680) are not explained - too large to be frame dimensions at any plausible resolution."
+  "CSX__FIELDS_VARY_PER_FILE__SEMANTICS_UNNAMED__PAD_IS_THE_ROUTE": {
+    "WITHDRAWN": "commit 84ec027 claimed \"csx frame dims confirmed by cross-species test\" and that \"a small creature has small frames\". **The entry has been REMOVED, not annotated.**",
+    "WHY_IT_WAS_WRONG": "I read bear1 second values of 18/42/46/46/50 as CONFIRMATION against cock1 values of 112/120/139/168/112. **That is backwards: a 12x larger file carrying an order of magnitude SMALLER values CONTRADICTS the dimension reading.** It also cannot be offsets - a bigger file should carry bigger offsets. I inverted the result of my own test.",
+    "WHAT_THE_TEST_VALIDLY_ESTABLISHED": "**the fields VARY per file** - so they are not constants - and **ff ff is a fixed header field, not a terminator**, since bear1 continues with valid data past +4/+6. **Both readings (dimensions, offsets) are now excluded. The semantics remain UNNAMED.**",
+    "FRAMING_MAY_DIFFER_PER_FILE": "bear1 opens with FOUR ff ff bytes where cock1 has two, **so the record framing is not assumed shared between files** - another thing I glossed over.",
+    "THE_ROUTE": "**the 276 .pad descriptors declare what these fields mean.** persons\\<dir>\\<name>.pad, sizes 7224-14456, magic **\"PAD \"** then 0x22ac, 0x011c, 4, 0x06bc, 85, 16, 41, 37, 13, 33, 0, 0, ... **A per-person descriptor is the right entry point rather than guessing offsets in a sprite header.**",
+    "LESSON": "the advisory proposed this as a FALSIFIABLE test - dimensions would have to scale with the creature. It scaled the wrong way and I reported it as passing. **A test that fails is still information; read which way it went before naming the result.**"
   }
 }
