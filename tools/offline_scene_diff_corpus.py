@@ -4,9 +4,15 @@ The single-level result (l1_3, zero strays) is a spot check. This runs the same
 assertion over every level in levels.pak and reports the totals, so the claim
 is a corpus contract rather than one example.
 
-Per level: compose() = layer.jpg + green placement rectangles + player sprite.
-Every differing pixel must fall inside a placement box or the sprite footprint.
-Anything outside means the f2/f3 coordinate mapping is wrong for that level.
+Per level this calls the REAL product path `input_play.compose()` - it used to
+carry its own inline copy of that drawing, which meant it certified a parallel
+implementation rather than the port. Every differing pixel must fall inside a
+placement box or the sprite footprint. Anything outside means the f2/f3
+coordinate mapping is wrong for that level.
+
+NOTE: debug placement rectangles are opt-in now (debug=False by default), so a
+normal compose() adds only the player sprite. The baseline moved when that
+default was introduced; both numbers are recorded in AUTONOMOUS_RE_STATE.md.
 
 The per-pixel loop is done with numpy-style band maths via PIL point ops where
 possible; for speed the allowed mask is built once per level and compared.
@@ -20,7 +26,8 @@ from PIL import Image, ImageChops, ImageDraw
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'replay'))
 
-from scene_render import load_scene                                # noqa: E402
+from scene_render import Player, load_scene                      # noqa: E402
+from input_play import compose                                   # noqa: E402
 from pak_reader import Pak                                        # noqa: E402
 
 SUB_X, SUB_Y = 24, 18
@@ -64,14 +71,8 @@ def check(pak, name, sprite):
             px, py = pl['x'] + SUB_X // 2, pl['y'] + SUB_Y // 2
             break
 
-    out = Image.new('RGB', (w, h))
-    out.paste(layer)
-    d = ImageDraw.Draw(out)
-    for pl in scene.placements:
-        d.rectangle([pl['x'], pl['y'], pl['x'] + SUB_X - 1, pl['y'] + SUB_Y - 1],
-                    outline=(0, 255, 0))
-    if px - sprite.width // 2 >= 0 and py - sprite.height >= 0:
-        out.paste(sprite, (px - sprite.width // 2, py - sprite.height), sprite)
+    # THE REAL PRODUCT PATH, not a local copy of it.
+    out = compose(scene, Player(scene, px, py), sprite)
 
     mask = ImageChops.difference(out, layer).convert('L')
     mask = mask.point(lambda v: 255 if v > TOL else 0)
