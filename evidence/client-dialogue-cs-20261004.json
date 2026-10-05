@@ -866,5 +866,12 @@
     "WEAR_PAK__THREE_UNDECODED_FORMATS": "**wear.pak is WEAPONS** and carries formats not seen anywhere else: **6164 .csx, 345 .seq, 314 .iad, 7 .had**. Subtrees: noweapon_thrw 1430, onehand_wpn 1304, two_axes_maces 887, two_spears_staffs 887, xbows_guns 851, two_swords 773, bows 698. State names carry an **rt_ prefix** (wear\\bows\\animation\\rt_go.csx, rt_stay.csx) versus the **tb_ prefix** in persons.pak - so tb_ and rt_ are distinct animation namespaces.",
     "LEAD__THE_7_HAD_FILES": "**`.had` has only 7 entries in the entire game** - a collection that small is worth opening: if `.iad`/`.had` are animation DESCRIPTORS (as .pad appears to be for persons), then 7 of them may cover the player body while 314 .iad cover NPCs. **NOT TESTED.**",
     "PLAYER_STATUS": "still not located as an animated set. Ruled out with evidence: person schema has no role flag (782 scripts, 27 keys); no script lacks sprites (0 of 782); engineres hero_generator is UI plus a baked static body. **wear.pak .iad/.had descriptors are the next untested lead.**"
+  },
+  "PERSONS_RES_NAME__ALL_782_HAVE_IT__MY_269_COUNT_WAS_A_REGEX_ARTIFACT": {
+    "CORRECTION": "**all 782 person scripts carry `res_name`** (searched for the key with a case-insensitive literal match). My previous structural diff reported only **269**, which was **wrong**.",
+    "WHY": "my regex required a QUOTED value - res_name\\s*:\\s*\"([^\"]+)\" - but **513 scripts use an UNQUOTED form**. The 269 were only those with res_name: \"...\". **I made the matcher stricter than the format and reported the shortfall as a schema split.**",
+    "METHOD_LESSON": "a stricter-than-format regex produces a confident count of a population. This is the same class as every other miscount today - baseline mismatch, wrong denominator, name-window search. **When a count looks like a category split, verify the matcher against a sample before believing the split.**",
+    "IMPACT_ON_CONCLUSIONS": "the earlier finding stands in substance but its basis is now corrected: **zero scripts lack a sprite directory, and all 782 scripts declare res_name**, so the \"one script without sprites is the player\" hypothesis is still falsified - now for a better reason (the player is not distinguished by a missing script at all).",
+    "REMAINS_TO_CHECK": "the res_name values for the 513 unquoted entries were never collected, so the script-to-sprite-dir diff covered only 269 of 782. **Re-run it over all 782 before relying on the zero-orphan result.**"
   }
 }
