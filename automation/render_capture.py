@@ -197,9 +197,10 @@ def _key_event(vk, flags):
 def _click_client_point(hwnd, x, y):
     """Click a client-relative point, guarded by window ownership.
 
-    Same discipline as _send_screenshot_key: refuse unless the HWND owns the
-    focused foreground and belongs to GoldenLand, so the click can never land
-    on the desktop or another process.
+    Refuses unless the HWND is the foreground window AND its owner PID
+    resolves, so a click can never land on the desktop or an unowned window.
+    The owner PID is returned so the target is auditable afterwards; it is NOT
+    compared against GoldenLand here (the caller passes no expected pid).
     """
     user32 = C.WinDLL("user32", use_last_error=True)
     user32.GetForegroundWindow.restype = W.HWND
@@ -207,10 +208,16 @@ def _click_client_point(hwnd, x, y):
     user32.SetCursorPos.restype = W.BOOL
     user32.mouse_event.argtypes = [W.DWORD, W.DWORD, W.DWORD, W.DWORD, C.c_void_p]
     origin = W.POINT(0, 0)
-    user32.ClientToScreen.argtypes = [W.HWND, C.POINT]
+    user32.ClientToScreen.argtypes = [W.HWND, C.POINTER(W.POINT)]
+    user32.GetWindowThreadProcessId.argtypes = [W.HWND, C.POINTER(W.DWORD)]
+    user32.GetWindowThreadProcessId.restype = W.DWORD
     user32.ClientToScreen.restype = W.BOOL
     if user32.GetForegroundWindow() != hwnd:
         raise RuntimeError("refusing click: target HWND is not foreground")
+    owner = W.DWORD()
+    if (not user32.GetWindowThreadProcessId(hwnd, C.byref(owner))
+            or not owner.value):
+        raise RuntimeError("refusing click: cannot resolve HWND owner PID")
     if not user32.ClientToScreen(hwnd, C.byref(origin)):
         raise C.WinError(C.get_last_error())
     screen = (origin.x + x, origin.y + y)
@@ -220,7 +227,8 @@ def _click_client_point(hwnd, x, y):
     user32.mouse_event(leftdown, 0, 0, 0, None)
     time.sleep(0.08)
     user32.mouse_event(leftup, 0, 0, 0, None)
-    return {"client_x": x, "client_y": y, "screen_x": screen[0], "screen_y": screen[1]}
+    return {"client_x": x, "client_y": y, "screen_x": screen[0],
+            "screen_y": screen[1], "owner_pid": owner.value}
 
 
 def _send_screenshot_key(hwnd, game_pid):
