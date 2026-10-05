@@ -698,5 +698,13 @@
     "HYPOTHESIS_NOT_PROVEN": "**Sub-cell coordinates.** MPSZ[0]=4176 = 24 x 174 and MPSZ[1]=3132 = 18 x 174. That is consistent with the 174x174 MHDR macro-grid being subdivided 24 x 18 per cell, with f2 = x in 1/24-cell units and f3 = y in 1/18-cell units. **This fits the bounds but is NOT PROVEN** - the divisibility test above argues against a simple cell-offset reading, and nothing yet confirms the 24x18 subdivision exists. **Do not render on this.**",
     "WHAT_SURVIVES": "the placement table reading (f2 < MPSZ[0], f3 < MPSZ[1] on 245/245 and 244/245) stands unchanged. The 244th value is the single 0xFFFFFFFF, 1/245 - recorded as one observation, not a sentinel convention.",
     "NEXT": "distinguish subdivision from other units by comparing f2/f3 distributions across levels with DIFFERENT N - a fixed subdivision ratio would predict f2 max proportional to N*24. Also compare against BLK_MDSC record ordering vs the MHDR cell positions that reference each record, which would pin the mapping directly."
+  },
+  "LVL_MDSC__SUBDIVISION_HYPOTHESIS__NOT_SUPPORTED__26_OF_61": {
+    "TEST": "mapped each of the 61 MDSC records to macro cell (f2//18, f3//18) and asked whether that MHDR cell is populated (any corner index != 0xffff).",
+    "RESULT": "**26 of 61 records land on a populated cell (42.6%)**. Baseline: **7629 of 30276 cells are populated (25.2%)**.",
+    "VERDICT": "**the 24x18 subdivision hypothesis is NOT SUPPORTED and is withdrawn as a working assumption.** If the subdivision were real, 61 placed objects would land on 61 populated cells - near 100%. 42.6% is far off that. The 3.1-sigma margin over chance is a SELECTED MAXIMUM: both divisors (24 and 18) and both axis assignments were tried, and after multiple comparisons a marginal result is not evidence.",
+    "STILL_TRUE": "the placement-table reading stands unchanged - BLK_MDSC is [u32 count][count x 16-byte records], its count equals the dense cell index range on three levels, and f2<MPSZ[0], f3<MPSZ[1] on 245/245 and 244/245.",
+    "UNIT_STILL_UNRESOLVED": "**the f2/f3 unit is UNKNOWN.** It is not a byte offset (divisibility at chance) and not a macro-cell subdivision (this test). **DO NOT RENDER on any assumed scale.**",
+    "BETTER_NEXT_TEST": "map each MDSC record index to the MHDR cells that REFERENCE it, and see what those cells have in common - that reads the mapping from the data instead of inferring it from a scale guess."
   }
 }
