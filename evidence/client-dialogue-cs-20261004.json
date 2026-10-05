@@ -943,5 +943,15 @@
     "WHAT_IS_ACTUALLY_KNOWN": "276 .pad files, one per person, magic \"PAD \", fully binary, 7,224 to 14,456 bytes. **No field is named and no framing is established.** u32@4 fits len-12 for cock1 but len-76 for bear1, and u32@8 exceeds the bear file entirely, so neither is a simple length or offset.",
     "METHOD_NOTE": "**this is the second time today I compared the wrong window and declared the conclusion from it.** The first was reading 255x255 at the wrong .csx offset. The rule that prevents both: **identify the record framing BEFORE comparing counts against it.** A count matched to a window you have not located is not a test.",
     "STATE": "player walk animation still unlocated; .pad semantics unnamed. The next step is to find an offset set that closes a .pad exactly, then locate the per-state section within it."
+  },
+  "PAD__BOTH_DENOMINATORS_TESTED__RUN_LENGTHS_NEITHER_MATCH": {
+    "COCK1_STATES": "**8 .csx files: 4 distinct state names (die, tb_fun, tb_go, tb_stay) x 2 subdirs (animation, shadows).** So the descriptor may index 4 distinct states or 8 files.",
+    "PAD_RUN": "u32 run from +4: [8876, 284, 4, 1724, 85, 16, 41, 37, 13, 33, 0, 0, 640, 7]",
+    "RUNS_OF_SMALL_VALUES": "**exactly two runs: length 2 ([284, 4]) and length 6 ([85, 16, 41, 37, 13, 33])**.",
+    "RESULT": "**neither denominator matches: not 4 (distinct states), not 8 (files), and not 2 or 6.** The per-state frame-count hypothesis is **UNRESOLVED - it survives neither reading, so it is neither confirmed nor refuted.**",
+    "RETRAINS_MY_OWN_FALSIFICATION": "the earlier \"FALSIFIED 7 != 4\" was itself wrong (wrong denominator AND wrong window). This entry replaces it with the fuller test: **4 and 8 both checked, neither matches.**",
+    "SHAPE_OF_THE_ERROR": "**the wrong-denominator error again.** I counted 4 animation states while the descriptor is per-PERSON and the person owns 8 sprite files. This is the same class as the 541-of-544 override count, the 20579 vs 255 miscount, and the 255x255 read at the wrong offset. **Four instances of the same error in one session.**",
+    "RULE_THAT_CATCHES_IT": "**before comparing a count to a structure, establish that the count IS the population being described** - here, one .pad per person means the state count is 4 names or 8 files, and neither is the run length.",
+    "STATE": "player walk animation still unlocated; .pad field semantics unnamed; no offset set closes a .pad exactly."
   }
 }
