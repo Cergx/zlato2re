@@ -181,8 +181,34 @@ class Player:
 
 
 
-def load_scene(pak_levels, level_name, pak_pack):
-    """Build a Scene from the archives. level_name e.g. 'l1_3'."""
+
+_APPEARANCE_PAKS = None
+
+
+def _appearance_paks():
+    """Open (once) the paks needed to resolve person appearance.
+
+    persons.pak is ~327 MB and Pak.__init__ reads the whole file, so this is
+    memoized: load_scene runs once per level and would otherwise re-read
+    hundreds of megabytes per call.
+    """
+    global _APPEARANCE_PAKS
+    if _APPEARANCE_PAKS is None:
+        data = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            '..', 'runtime', 'original-game', 'Data')
+        _APPEARANCE_PAKS = (Pak(os.path.join(data, 'scripts.pak')),
+                            Pak(os.path.join(data, 'persons.pak')))
+    return _APPEARANCE_PAKS
+def load_scene(pak_levels, level_name, pak_pack, scripts_pak=None,
+               persons_pak=None):
+    """Build a Scene from the archives. level_name e.g. 'l1_3'.
+
+    scripts_pak / persons_pak are optional and default to memoized handles on
+    the project Data directory. They are keyword args so callers that already
+    own Pak objects keep owning them - the caller-owns-the-paks convention is
+    preserved - while the common case does not re-read a 327 MB persons.pak
+    once per level.
+    """
     back = chr(92)
     key = 'levels' + back + 'lvl' + back + level_name + '.lvl'
     if key not in pak_levels:
@@ -313,6 +339,23 @@ def load_scene(pak_levels, level_name, pak_pack):
     # discard those records.
     scene.persons_absent.extend(absent)
     scene.persons_failed = failed
+
+    # Resolve appearance for each person. persons_absent accumulates, so the
+    # diagnostic survives. Handles are memoized: persons.pak is ~327 MB and
+    # load_scene runs once per level.
+    if scene.persons:
+        if scripts_pak is None or persons_pak is None:
+            try:
+                sp, pp = _appearance_paks()
+            except Exception as exc:
+                scene.persons_failed.append(('appearance_paks', repr(exc)))
+                sp = pp = None
+        else:
+            sp, pp = scripts_pak, persons_pak
+        if sp is not None:
+            for p in scene.persons:
+                p['res_name'] = scene.resolve_person_appearance(sp, pp,
+                                                                p['resource'])
     return scene
 
 

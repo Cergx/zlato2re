@@ -243,6 +243,28 @@ def test_appearance_records_survive_load_scene():
     assert ('sentinel', 'during-load') in scene.persons_absent, \
         'load_scene tail clobbered an earlier record'
 
+
+def test_load_scene_populates_res_name_for_every_person():
+    """load_scene must resolve appearance itself, so callers never have to."""
+    import scene_render as S
+    from scene_render import Pak
+    lv = Pak(os.path.join(BASE, 'levels.pak'))
+    rows = list(collect())
+    assert rows
+    total = missing = failed = 0
+    for level, _, _ in rows:
+        scene = S.load_scene(lv, level, lv)
+        if not scene.persons:
+            continue
+        failed += len(scene.persons_failed)
+        for p in scene.persons:
+            total += 1
+            if not p.get('res_name'):
+                missing += 1
+    assert missing == 0, '%d of %d persons lack res_name' % (missing, total)
+    assert failed == 0, 'person lookups failed: %r' % (scene.persons_failed,)
+    assert total == 63, 'person total changed: %d (expected 63)' % total
+
 def test_scale_is_not_hardcoded_to_something_bigger():
     """24x18 px is REFUTED - it must not be the scale in use."""
     assert PERSON_UNIT != (24, 18)
