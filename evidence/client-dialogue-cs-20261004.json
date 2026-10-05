@@ -987,5 +987,22 @@
     "WHAT_STANDS": "**the OFFSET reading survives on range evidence only**: 14,004 of 600 .csx files have u32 fields inside their own length, with 104 exceptions all 65535/65280 sentinel-like. **It is NOT confirmed** - in-range is consistent with offsets but shared by many quantity types.",
     "STOP_RULE": "**no .csx field is named until an offset set consumes the file exactly.** That closure has been reached for PAK, .lvl and BLK_MDSC and NOT for .csx. Six framing attempts have now failed (.csx offset 4, u16 frame table, cross-species dims, big/small pairs, pad-to-csx sizes, offset+length chain). **Guessing a layout is the documented cause of every wrong reading in this investigation - stop guessing and find the closure or defer.**",
     "RECOMMENDATION": "**defer .csx/.pad framing** rather than attempt a seventh guess. The player walk animation is blocked behind it, but six failed attempts is the signal to stop and record, not to continue."
+  },
+  "CSX__STOPPING__SEVEN_FAILED_FRAMINGS__DEFER_PER_OWN_RULE": {
+    "SEVENTH_ATTEMPT__ALSO_FAILED": "walked u16 values over the first 600 bytes of cock1 animation/tb_go.csx (57,864 bytes) looking for 0xffff sentinel runs. **ZERO runs found**, and no non-ffff boundary within the window. The earlier dump showing ff 00 at +4/+6 is **0x00ff as u16, NOT 0xffff** - which confirms **the width I had been reading was wrong**, exactly as the advisory said. **The frame table does not terminate at a u16 sentinel in this region.**",
+    "ADVISORY_POINTS_ACCEPTED": "(1) the 16.7M values meant I was summing at a different offset than the one giving 14,004 in-range, so **the companion field is not a length**; (2) **stride alignment is not worth another pass** because bear1 vs cock1 already showed per-file stride varies.",
+    "SEVEN_FAILED_FRAMINGS": [
+      ".csx offset 4 as dimensions",
+      "u16 frame table at +4",
+      "cross-species dimension scaling",
+      "big/small pairing",
+      ".pad-to-.csx size mapping",
+      "offset+length chain",
+      "u16 sentinel walk over 600 bytes"
+    ],
+    "STOP_RULE_APPLIED": "my own recorded rule - **no .csx or .pad field is named until an offset set consumes the file exactly** - now governs. That closure was reached for PAK, .lvl and BLK_MDSC and NOT here. **Seven attempts is the signal to defer, not to attempt an eighth.**",
+    "ROOT_CAUSE_NAMED": "**guessing a layout.** Every format that decoded quickly had a closure I could check before naming a field; every field I have proposed for .csx/.pad has been wrong. The investigation should stop guessing and either find the closure from a different direction (e.g. the engine binary's .csx loader) or defer.",
+    "ALTERNATIVE_ROUTE_NOT_TAKEN": "decoding the .csx loader in the engine binary would settle the framing directly, but that is a fresh subsystem, not a tweak to this one. **Recorded as the option, not started.**",
+    "STATE": "player walk animation remains unlocated. All archive-side routes closed by evidence. .csx/.pad framing DEFERRED."
   }
 }
