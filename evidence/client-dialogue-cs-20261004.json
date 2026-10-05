@@ -817,5 +817,12 @@
     "NEGATIVE__NOT_PER_LEVEL": "the level-local dynamic candidates do NOT hold: only **84 animated .csx across all 175 levels, and NONE for l1_3** (the 84 are spread over 29 levels, top: l3_3 10, l12_1 9, l3_1 8). **Character sprites come from persons.pak, not from levels.pak.**",
     "RENDER_PLAN__NOW_COMPLETE_IN_PRINCIPLE": "static layer = layer.jpg at MPSZ resolution (decoded); dynamic layer = persons.pak per-person animation state machines (located). Both halves of the render are now accounted for.",
     "OPEN": ".pad descriptor format is NOT decoded - it presumably holds per-state frame counts and timing, which is what a renderer needs to pick the right frame. .csx is a magenta-keyed sprite sheet (00010000 then ff00ff00ff00ff00 then pixels). **Next: parse one .pad for a known person.**"
+  },
+  "PERSONS_PAK__NO_PLAYER_ENTRY__PLAYER_IS_NOT_A_PERSON": {
+    "NEGATIVE__PLAYER_NOT_IN_PERSONS_PAK": "searched all 5212 persons.pak entries for hero/player/actor/verta/protagonist. **Only NPC matches exist**: l0.p1016_glavni_g_k, l0.p1161_high_priest_cult_heroes, and its ...heroes1 variant. **There is NO player/hero person entry.** The player is therefore NOT stored as an ordinary person sprite set - it is either a global resource, assembled from wear.pak equipment, or built into the engine.",
+    "PERSON_STRUCTURE__DECODED": "each person directory has exactly three subtrees: **animation**, **shadows**, **sounds**. So sprites carry a matching SHADOW set per animation state - relevant to rendering a character correctly.",
+    "CSX_IS_MULTIFRAME": "sizes vary hugely within one state: persons\\l0.a11_cock1\\animation\\tb_go.csx is 57,864 bytes while persons\\l0.a1_bear1\\animation\\tb_go.csx is 679,311 - **12x for the same state name**. So a .csx is a multi-frame sheet whose size scales with the creature, not a single frame. **Frame layout within the file is not yet decoded.**",
+    "PLAYER_CANDIDATES": "wear.pak (6830 entries - noweapon_thrw 1430, onehand_wpn 1304, two_axes_maces 887, two_spears_staffs 887, xbows_guns 851) looks like EQUIPMENT, which suggests the player body may be assembled from worn items rather than a single sprite set. **NOT TESTED.**",
+    "OPEN": "where the player character sprite lives, the .csx internal frame layout, and the .pad descriptor format (which presumably holds per-state frame counts and timing)."
   }
 }
