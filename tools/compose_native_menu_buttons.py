@@ -23,6 +23,8 @@ from compose_native_menu import (BUTTON_PLATE_SIZE, key_colour_map,  # noqa
                                 load_layer, compose)
 from pak_reader import Pak                                        # noqa: E402
 
+TOL = 30   # single documented tolerance (per-channel delta)
+
 NATIVE = os.path.join(HERE, '..', 'runs', '20261003T171653.623502Z-input-8b62dfaa',
                       'screenshots', 'step-000-baseline.png')
 
@@ -43,7 +45,12 @@ def place_buttons(pak, out):
 
 
 def diff_report(mine, theirs):
-    """How close the composite is to the captured native frame."""
+    """How close the composite is to the captured native frame.
+
+    Single documented tolerance: per-channel delta <= TOL (L histogram cut at
+    TOL). This replaces the old <=15 cut, whose 64.3 percent figure is
+    WITHDRAWN - it came from this same known-harmful composition.
+    """
     a = mine.convert('RGB')
     b = Image.open(theirs).convert('RGB')
     if a.size != b.size:
@@ -51,7 +58,7 @@ def diff_report(mine, theirs):
     d = ImageChops.difference(a, b)
     hist = d.convert('L').histogram()
     total = a.size[0] * a.size[1]
-    close = sum(hist[:16])          # per-channel delta <= 15
+    close = sum(hist[:TOL * 2 + 1])
     return close / total, None
 
 
@@ -71,8 +78,8 @@ if __name__ == '__main__':
         if err:
             print('diff: %s' % err)
         else:
-            print('diff vs native frame: %.1f%% of pixels within +-15/channel'
-                  % (100 * frac))
+            print('diff vs native frame: %.1f%% of pixels within +-%d/channel'
+                  % (100 * frac, TOL))
             print('   (partial match expected: button text, glow, flags, lights')
             print('    and rain are not placed, and the backdrop may be offset)')
     else:

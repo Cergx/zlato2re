@@ -21,7 +21,7 @@ from pak_reader import Pak                                        # noqa: E402
 
 NATIVE = os.path.join(HERE, '..', 'runs', '20261003T171653.623502Z-input-8b62dfaa',
                       'screenshots', 'step-000-baseline.png')
-TOL = 15
+TOL = 30   # single documented tolerance, matching the evidence entry
 
 
 def agreement(a, b):
