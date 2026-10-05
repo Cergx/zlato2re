@@ -643,5 +643,13 @@
     "SDB_FORMAT": "levels\\single\\<lvl>\\<lvl>.sdb begins with magic **\"SDB \"** (53 44 42 20), then u32 0x20, u32 0x1400, then **CP1251 Russian strings** (d5 f0 e0 ec 20 ... = \"Список отображений.\" = \"Display list.\"). l1_3.sdb is only **705 bytes**, so it carries **object names/descriptions, NOT vertex positions**.",
     "WHERE_POSITIONS_LIVE__NOT_YET_FOUND": "BLK_MHDR is topology - 174x174 cells x 4 corners = 121,176 corner references. The value field (0xff84=65412, 0x0f04=3844) exceeds N=174 so it is not an index into this block. Remaining candidates in levels.pak: **pack:8663 .csx files**, .lao (33), lvl:175. NOT YET TESTED - do not assume.",
     "OPEN": "the cell value field is still undecoded. Next: test whether the value is a global vertex index by finding an array of that many positions."
+  },
+  "LVL_GEOMETRY__NOT_IN_LEVELS_PAK__CSX_IS_BITMAP__LAO_IS_TRIVIAL__SDB_IS_NARRATIVE": {
+    "NEGATIVE__CSX_IS_BITMAP": "all 8454 .csx files are **image data, not geometry**. Header 00 01 00 00 then ff 00 ff 00 ff 00 ff 00 (MAGENTA transparent key) then pixel triples, e.g. l89_1_a/anim_3.csx gives 2f 2c 29 00 = RGB(47,44,41). Total 200,040,190 bytes across the set. Path segment bitmaps\\animated agrees.",
+    "NEGATIVE__LAO_IS_TRIVIAL": "33 .lao files, **672 bytes TOTAL**, 4 u32 each, all under levels\\pack\\<lvl>\\data\\animated\\. Small offset/count lookup tables. Cannot hold geometry.",
+    "NEGATIVE__SDB_IS_NARRATIVE": "levels\\single\\<lvl>\\<lvl>.sdb is 705 bytes for l1_3: magic \"SDB \", u32, u32, then CP1251 Russian prose (\"Мир\", \"сюжета\", \"Что\"). **This is story/dialogue content and is directly relevant to the LATER interaction milestone** - note it there, do not mine it for positions.",
+    "CONSEQUENCE": "BLK_MHDR is topology only (174x174 cells x 4 corners = 121,176 corner refs) and **the vertex positions are NOT in levels.pak**. Remaining untested: **BLK_MDSC (980 bytes) in the same .lvl**, items.pak (3786 entries: res:1938, data:1848), persons.pak, wear.pak.",
+    "OPEN": "the cell value field (0xff84=65412, 0x0f04=3844) is still undecoded. Do NOT assume it is a vertex index - the array it would index has not been found.",
+    "METHOD": "3 candidates eliminated by reading one header each rather than searching all 8663 files. Checking the header of ONE file per candidate class was enough."
   }
 }
