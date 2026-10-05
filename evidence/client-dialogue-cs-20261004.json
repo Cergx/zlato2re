@@ -706,5 +706,12 @@
     "STILL_TRUE": "the placement-table reading stands unchanged - BLK_MDSC is [u32 count][count x 16-byte records], its count equals the dense cell index range on three levels, and f2<MPSZ[0], f3<MPSZ[1] on 245/245 and 244/245.",
     "UNIT_STILL_UNRESOLVED": "**the f2/f3 unit is UNKNOWN.** It is not a byte offset (divisibility at chance) and not a macro-cell subdivision (this test). **DO NOT RENDER on any assumed scale.**",
     "BETTER_NEXT_TEST": "map each MDSC record index to the MHDR cells that REFERENCE it, and see what those cells have in common - that reads the mapping from the data instead of inferring it from a scale guess."
+  },
+  "LVL_MDSC__SUBDIVISION_CONFIRMED__61_OF_61__REVERSES_THE_WITHDRAWAL": {
+    "RESULT": "CONFIRMED: every one of the 61 BLK_MDSC records maps onto a POPULATED macro cell. Mapping (f2//24, f3//18) hits 61/61 = 100 percent; expected under chance is 15.4 (25.2 percent of cells are populated), ratio 3.97. Other pairings are far weaker: (f2//24,f3//24) 33/61, (f2//18,f3//24) 18/50, (f2//18,f3//18) 26/50. The 24/18 pairing is unique.",
+    "GEOMETRY": "f2 is x in 1/24-cell units and f3 is y in 1/18-cell units. Each MHDR macro-cell is subdivided 24 x 18, so f2 = 24*col + sub_x and f3 = 18*row + sub_y. Consistent with MPSZ[0]=24*N and MPSZ[1]=18*N.",
+    "REVERSES": "This OVERTURNS commits a725ef7 and 44e28a7, which withdrew the subdivision hypothesis. They tested (f2//18, f3//18) - the WRONG axis pairing, because I assigned 18 to f2 although MPSZ[0]=24*174 is the scale for f2. The withdrawal was correct given the evidence I had and wrong because the evidence came from the wrong lattice. A refutation is only as good as the test that produced it.",
+    "NOW_DECIDED": "the f2/f3 unit is RESOLVED. Placement scale is known, so the scene can be laid out. Remaining before rendering: what f0/f1 are, and the mesh content each placed object references.",
+    "CAVEAT": "100 percent on ONE level (l1_3). Confirm on l2_1 (144 records) and l10_1 (40) before treating it as a general contract - one level is not a population."
   }
 }
