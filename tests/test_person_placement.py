@@ -28,8 +28,6 @@ SCRIPT_RE = re.compile(
 # PERSON_UNIT is imported from scene_render at module scope below, so the
 # test can never drift from the constant the renderer actually uses.
 DRAW_LEVEL = 'l6_2'
-RING_PX = 60          # magenta ring pixels at radius 5, width 2 (measured)
-EXPECT_MARKER_PX = 480  # l6_2 at 12x9: 8 in-grid persons x 60 - absolute, not derived
 OUTLIER = 'l29_2'
 
 
