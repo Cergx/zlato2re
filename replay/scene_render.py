@@ -199,6 +199,63 @@ def _appearance_paks():
         _APPEARANCE_PAKS = (Pak(os.path.join(data, 'scripts.pak')),
                             Pak(os.path.join(data, 'persons.pak')))
     return _APPEARANCE_PAKS
+
+def person_sheet_grid(pixels, width, height, min_area=200):
+    """Derive (cols, rows, cell_w, cell_h) for a person CSX sprite sheet.
+
+    CSX carries NO frame field, so the grid is a consumer convention and must be
+    derived per file - frame width and row count both vary between animations
+    (tb_stay is 12x5 of 59x86, rt_go is 12x9 of 57x90). Counting opaque
+    connected components gives the figure count directly; divisor guessing
+    produced three wrong answers in a row here, so it is not relied on.
+
+    The blob COUNT alone is not enough: 60 factors as 6x10 as well as 12x5. The
+    extra constraint is that a cell must be able to CONTAIN the largest blob,
+    which rejects 6x10 (118x43 cannot hold a 48x80 figure) and 18x6 (38x135 is
+    too narrow). Returns None when no exact partition satisfies both.
+    """
+    opaque = [[pixels[y * width + x] != -1 for x in range(width)]
+              for y in range(height)]
+    seen = [[False] * width for _ in range(height)]
+    count = 0
+    max_w = max_h = 0
+    for y0 in range(height):
+        for x0 in range(width):
+            if not opaque[y0][x0] or seen[y0][x0]:
+                continue
+            seen[y0][x0] = True
+            stack = [(x0, y0)]
+            xs = []
+            ys = []
+            while stack:
+                x, y = stack.pop()
+                xs.append(x)
+                ys.append(y)
+                for dx in (-1, 0, 1):
+                    for dy in (-1, 0, 1):
+                        nx, ny = x + dx, y + dy
+                        if (0 <= nx < width and 0 <= ny < height
+                                and opaque[ny][nx] and not seen[ny][nx]):
+                            seen[ny][nx] = True
+                            stack.append((nx, ny))
+            if len(xs) >= min_area:
+                count += 1
+                max_w = max(max_w, max(xs) - min(xs) + 1)
+                max_h = max(max_h, max(ys) - min(ys) + 1)
+    if not count:
+        return None
+    for cols in range(1, count + 1):
+        if count % cols or width % cols:
+            continue
+        rows = count // cols
+        if height % rows:
+            continue
+        cw, ch = width // cols, height // rows
+        if cw >= max_w and ch >= max_h:
+            return cols, rows, cw, ch
+    return None
+
+
 def load_scene(pak_levels, level_name, pak_pack, scripts_pak=None,
                persons_pak=None):
     """Build a Scene from the archives. level_name e.g. 'l1_3'.
@@ -228,6 +285,7 @@ def load_scene(pak_levels, level_name, pak_pack, scripts_pak=None,
     # BLK_MHDR layout verified by exact closure over the WHOLE corpus, 175/175.
     #
     # CORRECTION: it is NOT an n x n grid. The leading u32 is the COLUMN count
+
     # and the row count follows from the block length:
     #     len == 8 + cols * rows * 24,  rows = (len - 8) / 24 / cols
     # cells % cols == 0 holds for 175 of 175 levels; the old n*n form closed for

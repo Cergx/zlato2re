@@ -309,6 +309,37 @@ def demo():
     print('OK')
 
 
+def test_person_sheet_grid_derives_the_proven_grids():
+    """Grid must be DERIVED per file, never hard-coded. Both expectations were
+    confirmed visually (uncropped figures, exact partition) and by blob count."""
+    from scene_render import Pak, person_sheet_grid
+    from csx import decode
+    back = chr(92)
+    pp = Pak(os.path.join(BASE, 'persons.pak'))
+    for name, expected in (('tb_stay', (12, 5, 59, 86)),
+                           ('rt_go', (12, 9, 57, 90))):
+        key = ('persons' + back + 'l0.p1035_siger' + back + 'animation'
+               + back + name + '.csx')
+        c = decode(pp.read(key))
+        got = person_sheet_grid(c.pixels, c.width, c.height)
+        assert got == expected, '%s: %r != %r' % (name, got, expected)
+        cols, rows, cw, ch = got
+        assert cols * cw == c.width and rows * ch == c.height
+
+
+def test_person_sheet_grid_rejects_a_partition_too_small_for_the_figure():
+    """The blob COUNT alone is ambiguous (60 = 6x10 = 12x5); cell containment
+    is what picks the right one. Built from a synthetic bitmap, no pak."""
+    from scene_render import person_sheet_grid
+    w, h = 708, 430
+    px = [-1] * (w * h)
+    for k in range(60):
+        cx, cy = (k % 12) * 59, (k // 12) * 86
+        for y in range(80):
+            for x in range(48):
+                px[(cy + y) * w + cx + x] = 0
+    assert person_sheet_grid(px, w, h) == (12, 5, 59, 86)
+
 if __name__ == '__main__':
     # Run EVERY test, not just demo(): demo() never asserted `miss`, which is
     # how a wrong assertion stayed green for several iterations.
