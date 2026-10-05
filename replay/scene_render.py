@@ -321,6 +321,10 @@ def render(scene, path, scale=None, debug=False):
         # decoded - so drawing the hero sprite here would imply person rendering is
         # solved when only placement is. px/py apply the 12x9 inference; raw
         # coordinates must never reach cells() or the marker lands at 2x.
+        # Radius grows with the downscale factor so a marker still reads at
+        # scale=4 (NEAREST) instead of collapsing to ~3 px per person.
+        rad = 5 * (scale or 1)
+        wid = 2 * (scale or 1)
         pd = ImageDraw.Draw(out)
         for p in scene.persons:
             px, py = p['x'] * PERSON_UNIT[0], p['y'] * PERSON_UNIT[1]
@@ -329,8 +333,8 @@ def render(scene, path, scale=None, debug=False):
             col, row = scene.cells(px, py)
             if not (0 <= col < scene.grid_n and 0 <= row < scene.grid_rows):
                 continue
-            pd.ellipse([px - 5, py - 5, px + 5, py + 5],
-                       outline=PERSON_MARK, width=2)
+            pd.ellipse([px - rad, py - rad, px + rad, py + rad],
+                       outline=PERSON_MARK, width=wid)
     if scale and scale != 1:
         out = out.resize((out.width // scale, out.height // scale), Image.NEAREST)
     out.save(path)
