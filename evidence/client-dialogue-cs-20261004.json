@@ -873,5 +873,13 @@
     "METHOD_LESSON": "a stricter-than-format regex produces a confident count of a population. This is the same class as every other miscount today - baseline mismatch, wrong denominator, name-window search. **When a count looks like a category split, verify the matcher against a sample before believing the split.**",
     "IMPACT_ON_CONCLUSIONS": "the earlier finding stands in substance but its basis is now corrected: **zero scripts lack a sprite directory, and all 782 scripts declare res_name**, so the \"one script without sprites is the player\" hypothesis is still falsified - now for a better reason (the player is not distinguished by a missing script at all).",
     "REMAINS_TO_CHECK": "the res_name values for the 513 unquoted entries were never collected, so the script-to-sprite-dir diff covered only 269 of 782. **Re-run it over all 782 before relying on the zero-orphan result.**"
+  },
+  "PERSONS__269_IS_DISTINCT_RES_NAMES__MY_LAST_CORRECTION_WAS_WRONG": {
+    "MEASURED": "all **782** scripts contain res_name as a proper `key: value` (literal match 782, key:value match 782, difference 0). **But only 269 DISTINCT res_name values exist** - the dict collapses them. **513 scripts share a res_name with at least one other script.**",
+    "RETRACTS_MY_LAST_CORRECTION": "the previous entry said \"269 was a regex artifact because 513 use an unquoted form\". **THAT IS WRONG.** A permissive regex still yields 269. **269 is the DISTINCT-value count, not a parse shortfall.**",
+    "THE_DIFF_STANDS__AND_WAS_NEVER_INVALID": "comparing **269 distinct res_names** against **276 persons.pak directories** is apples-to-apples - both are distinct-name sets. Result: **scripts without a sprite dir = 0; sprite dirs without a script = 7.** **That result was correct from the start and never needed rescuing.**",
+    "WHY_I_GOT_IT_WRONG_TWICE": "first I read 269 as \"scripts with res_name\" (it is not - it is distinct values). Then a review correctly noted the earlier key-census had covered only 269, and I over-corrected into \"regex artifact\". **The review was right that the diff needed re-running; my explanation for the number was wrong.**",
+    "FINDING__SCRIPTS_SHARE_RES_NAMES": "**513 of 782 person scripts share a res_name with another script** - roughly 2.9 scripts per distinct resource. That is a structural property of the corpus worth having: person scripts are variants over a smaller set of actual resources.",
+    "PLAYER_STATUS": "unchanged and still open. The player is not an ordinary person entry: no role flag in any of 782 scripts, and zero distinct res_names lack a sprite directory. **wear.pak .iad/.had (7 .had total) remains the untested lead.**"
   }
 }
