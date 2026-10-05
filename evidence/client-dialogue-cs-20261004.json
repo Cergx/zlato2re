@@ -1116,5 +1116,13 @@
     "ALSO_FOUND": "**scripts\\persons\\%s.scr** - confirms the person-script path is a flat %s substitution, consistent with the working stem join. Also **scripts\\inventory\\%s.inv**, **scripts\\useitem\\%s.scr**, **levels\\single\\%s\\%s.sef**, **levels\\multiplayer\\%s\\%s.sef**, and **%s\\scripts\\%s**.",
     "STILL_OPEN": "**who computes that %s** - the level/spawn data that pairs a placement with a dialogue key - is the next read, and it is the same routine region (dialogs cache construction, D_LoadArea). **Not yet located.**",
     "LINK_7_SIDE": "**.csx appears once in Server.dll at 0x81710, immediately followed by \".bmp\"** - a suffix table, suggesting the sprite loader is nearby. **Recorded as the lead for link 7, not as a finding.**"
+  },
+  "LINK12__CORRECTION__TEMPLATE_RECOVERED_KEY_CONSTRUCTION_STILL_OPEN": {
+    "RETRACTION": "my commit 9911be7 claimed \"resolves link 12\". **That overclaimed and is retracted.** I recovered the PATH TEMPLATE, not the join key. **The commit message said more than the evidence supported.**",
+    "WHAT_IS_ACTUALLY_PROVEN": "**CBDialogServer::OpenDialog() exists in Server.dll and formats scripts\\dialogs\\%s.cs and scripts\\dialogs\\%s.scr**, beside LastPhrase / LastAnswer / HeroName. **That much is measured.**",
+    "WHAT_IS_STILL_INFERENCE": "**\"the %s must carry a scene path\" is an INFERENCE, not a measurement.** It rests on the archive holding 555 .age.cs files across 100 subdirectories while the template is flat. A different construction (appending, or a fallback search path) would explain the same data. **The adjacent %s.scr may also be a different call site entirely.**",
+    "THE_TEST_THAT_WAS_NEVER_RUN": "a review pointed out that **RS_StartDialog is an exported script function in the same registry table** (alongside RS_AddPerson_1, RS_SetDoorState, RS_IsPersonExistsI, WD_SetCellsGroupFlag) and that its ARGUMENT would be the %s. **I had searched .scr contents for .age.cs and dNNN and never for StartDialog.** **Now run over ALL 826 .scr entries: StartDialog 0 files, OpenDialog 0 files, Dialog 0 files.**",
+    "WHAT_THAT_MEANS": "**the dialogue trigger is not called from any .scr script.** Dialogue is therefore driven from elsewhere - most likely level/spawn data consumed at load time, which is consistent with every archive-side join measuring negative. **This closes off the .scr route rather than opening the answer.**",
+    "NEXT": "the remaining route is the **level/spawn block** that pairs a placement with a dialogue key, or the code that constructs the %s before calling OpenDialog (dialogs-cache construction / D_LoadArea region). **Neither attempted.** LINK 12 REMAINS OPEN."
   }
 }
