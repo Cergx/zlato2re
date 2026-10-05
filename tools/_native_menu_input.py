@@ -127,6 +127,20 @@ def _window_alive(hwnd):
     user32.IsWindow.restype = W.BOOL
     return bool(user32.IsWindow(hwnd))
 
+def _window_title(hwnd):
+    """Current window title. The game may put the level name here."""
+    user32 = C.WinDLL("user32", use_last_error=True)
+    user32.GetWindowTextLengthW.argtypes = [W.HWND]
+    user32.GetWindowTextLengthW.restype = C.c_int
+    user32.GetWindowTextW.argtypes = [W.HWND, W.LPWSTR, C.c_int]
+    user32.GetWindowTextW.restype = C.c_int
+    n = user32.GetWindowTextLengthW(hwnd)
+    if n <= 0:
+        return ""
+    buf = C.create_unicode_buffer(n + 1)
+    user32.GetWindowTextW(hwnd, buf, n + 1)
+    return buf.value
+
 
 def _send(name, count=1):
     """Send a virtual key only; scan-code flags were mis-encoded and produced no game response."""
@@ -367,6 +381,7 @@ def main():
             path = run_dir / "screenshots" / f"step-{index:03d}-{label}.png"
             after.save(path)
             record = {"index": index, "input": sent, "path": str(path),
+                      "window_title": _window_title(hwnd),
                       "monotonic_s": round(time.perf_counter() - started, 3),
                       "delta_from_before_input": _delta(before, after),
                       "delta_from_previous_step": _delta(previous, after),
