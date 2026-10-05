@@ -219,6 +219,7 @@ def person_sheet_grid(pixels, width, height, min_area=200):
     seen = [[False] * width for _ in range(height)]
     count = 0
     max_w = max_h = 0
+    blobs = []
     for y0 in range(height):
         for x0 in range(width):
             if not opaque[y0][x0] or seen[y0][x0]:
@@ -242,18 +243,44 @@ def person_sheet_grid(pixels, width, height, min_area=200):
                 count += 1
                 max_w = max(max_w, max(xs) - min(xs) + 1)
                 max_h = max(max_h, max(ys) - min(ys) + 1)
+                blobs.append((min(xs), min(ys), max(xs), max(ys)))
     if not count:
         return None
-    for cols in range(1, count + 1):
-        if count % cols or width % cols:
+    # Blob COUNT OVER-COUNTS FRAMES: a figure holding a detached weapon or
+    # shield yields two components, so count is not a frame count and the
+    # constraint "count % cols == 0" is simply WRONG - it discards the correct
+    # grid for exactly the sheets that need it. The spatial containment of each
+    # blob inside a single cell is the reliable constraint instead: a detached
+    # part that straddles a cell boundary is impossible in a real sheet.
+    cands = []
+    for cols in range(1, width + 1):
+        if width % cols:
             continue
-        rows = count // cols
-        if height % rows:
+        cw = width // cols
+        if cw < max_w:
             continue
-        cw, ch = width // cols, height // rows
-        if cw >= max_w and ch >= max_h:
-            return cols, rows, cw, ch
-    return None
+        for rows in range(1, height + 1):
+            if height % rows or cols * rows > count or cols * rows < 1:
+                continue
+            ch = height // rows
+            if ch < max_h:
+                continue
+            cells = [[0] * cols for _ in range(rows)]
+            split = False
+            for bx0, by0, bx1, by1 in blobs:
+                cx0, cx1 = bx0 // cw, bx1 // cw
+                cy0, cy1 = by0 // ch, by1 // ch
+                if cx0 != cx1 or cy0 != cy1:   # blob crosses a cell boundary
+                    split = True
+                    break
+                cells[cy0][cx0] += 1
+            if split or any(c == 0 for row in cells for c in row):
+                continue      # a real sheet has a figure in EVERY cell
+            cands.append((cols, rows, cw, ch))
+    # Prefer the finest valid partition: cell dims must fit the largest blob,
+    # which already rejects 6x10 and 18x6. Largest cols first, then largest rows.
+    cands.sort(key=lambda g: (g[0], g[1]), reverse=True)
+    return cands[0] if cands else None
 
 # Which animation to draw, and which cell within it. BOTH ARE PLACEHOLDERS:
 # frame order, direction and timing come from the undecoded .pad, so this is a
