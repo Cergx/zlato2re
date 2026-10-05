@@ -979,5 +979,13 @@
     "ERROR_SHAPE__NOTED": "**I applied the same faulty inference twice in opposite directions** - rejecting dimensions because values did not scale up, then rejecting offsets because values did not scale up. Both times the premise was that magnitude must track file size, which is not a property of offsets. **One bad premise, applied twice, produced two wrong conclusions in the same investigation.**",
     "RULE": "**before excluding a reading because a quantity does not scale with file size, check whether offsets are expected to scale at all.** They are not.",
     "STOP_RULE_STANDS": "no .csx or .pad field is named until an offset set consumes the file exactly."
+  },
+  "CSX__OFFSET_CHAIN_TEST__NEGATIVE__FRAMING_STILL_UNKNOWN": {
+    "TEST": "chained offset[i] + companion[i] and asked whether it equals offset[i+1] through the table and lands on the file size - the closure test that has worked for PAK, .lvl and BLK_MDSC.",
+    "RESULT__NEGATIVE": "**the chain does not close at any stride alignment.** cock1 animation/tb_go.csx (57,864 bytes): stride-start 0 gives one pair (16711935, 11026504) with chain_ok False and final 27,738,439; stride-start 1 final 18,897,008; stride-start 2 final 17,000,587. **None lands on the file size and no consecutive pair chains.**",
+    "READING_CORRECTION": "**I also mis-specified the widths.** The earlier run used **u16** pairs from offset 4 (values 255, 16456, 168, 6184, 120, ...); this test read **u32** and produced entirely different numbers (16711935, 11026504, ...). **The two runs are not comparable and the advisory's arithmetic was built on the u16 framing.** Either way the chain fails, so the conclusion is robust to the ambiguity - but the two datasets should not be mixed.",
+    "WHAT_STANDS": "**the OFFSET reading survives on range evidence only**: 14,004 of 600 .csx files have u32 fields inside their own length, with 104 exceptions all 65535/65280 sentinel-like. **It is NOT confirmed** - in-range is consistent with offsets but shared by many quantity types.",
+    "STOP_RULE": "**no .csx field is named until an offset set consumes the file exactly.** That closure has been reached for PAK, .lvl and BLK_MDSC and NOT for .csx. Six framing attempts have now failed (.csx offset 4, u16 frame table, cross-species dims, big/small pairs, pad-to-csx sizes, offset+length chain). **Guessing a layout is the documented cause of every wrong reading in this investigation - stop guessing and find the closure or defer.**",
+    "RECOMMENDATION": "**defer .csx/.pad framing** rather than attempt a seventh guess. The player walk animation is blocked behind it, but six failed attempts is the signal to stop and record, not to continue."
   }
 }
