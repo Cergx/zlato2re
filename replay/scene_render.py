@@ -525,6 +525,10 @@ def render(scene, path, scale=None, debug=False):
                            outline=PERSON_MARK, width=wid)
     if scale and scale != 1:
         out = out.resize((out.width // scale, out.height // scale), Image.NEAREST)
+    # Restore RGB: alpha_composite above requires RGBA, but the shipped frame
+    # has always been RGB and the tests compare against 3-tuples.
+    if out.mode == 'RGBA':
+        out = out.convert('RGB')
     out.save(path)
     return out.size
 

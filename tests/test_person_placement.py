@@ -113,10 +113,17 @@ def test_persons_land_on_non_void_at_12x9():
     assert miss == 0, 'expected 0 void misses, got %d' % miss
 
 
-def test_draw_persons_is_gated_and_draws_neutral_markers():
+def test_draw_persons_is_gated_and_draws_sprites_with_marker_fallback():
     """Controlled A/B on a NAMED level (not rows[0], whose identity depends on
-    pak sort order). Asserts the exact marker count, so a change that draws a
-    subset - or draws at 2x - fails instead of passing on `> 0`."""
+    pak sort order).
+
+    Persons now render as REAL sprites; the magenta marker is only the failure
+    path. So this asserts three things instead of one marker count:
+      * flag off  -> nothing drawn at all
+      * flag on   -> the frame changed AND no marker fallback fired
+                       (every person resolved a real sprite)
+      * a person whose sprite cannot resolve -> the marker fallback fires
+    """
     import scene_render as S
     from PIL import Image
     lv = Pak(os.path.join(BASE, 'levels.pak'))
@@ -124,55 +131,65 @@ def test_draw_persons_is_gated_and_draws_neutral_markers():
     persons = scene.persons
     assert persons, 'fixture level has no persons'
 
-    def magenta(path):
-        S.render(scene, path, scale=1)
+    def stats(path):
         im = Image.open(path).convert('RGB')
         px = im.load()
-        return sum(1 for y in range(im.height) for x in range(im.width)
-                   if px[x, y] == S.PERSON_MARK)
+        return im, sum(1 for y in range(im.height) for x in range(im.width)
+                       if px[x, y] == S.PERSON_MARK)
 
-    in_grid = [p for p in persons
-               if p['x'] * S.PERSON_UNIT[0] < scene.width
-               and p['y'] * S.PERSON_UNIT[1] < scene.height
-               and scene.cells(p['x'] * S.PERSON_UNIT[0],
-                               p['y'] * S.PERSON_UNIT[1])[0] < scene.grid_n]
-    assert in_grid, 'no in-grid persons to draw'
-    # ABSOLUTE, measured at 12x9 on l6_2: 8 in-grid persons x 60 ring px = 480.
-    # Deliberately NOT derived from len(in_grid): that would be scale-invariant
-    # and would pass at any scale, which is exactly the regression to catch.
-    expect = EXPECT_MARKER_PX
+    def changed(a, b):
+        pa, pb = a.convert('RGB').load(), b.convert('RGB').load()
+        return sum(1 for y in range(a.height) for x in range(a.width)
+                   if pa[x, y] != pb[x, y])
 
     S.DRAW_PERSONS = False
     try:
-        assert magenta('.tmp/_p_off.png') == 0, 'markers leaked with flag off'
+        off, off_mag = stats('.tmp/_p_off.png')
+        assert off_mag == 0, 'markers leaked with flag off'
         S.DRAW_PERSONS = True
-        on = magenta('.tmp/_p_on.png')
-        assert on == expect, 'drew %d marker px, expected %d (%d persons x %d)' \
-            % (on, expect, len(in_grid), RING_PX)
+        on, on_mag = stats('.tmp/_p_on.png')
+        assert changed(off, on) > 0, 'flag on but frame unchanged'
+        assert on_mag == 0, ('%d marker px - sprites should resolve, so the '
+                             'fallback must not fire' % on_mag)
+
+        scene.persons.append({'resource': 'no_such_person_xyz', 'x': 5, 'y': 5,
+                              'res_name': None})
+        S.render(scene, '.tmp/_p_fallback.png', scale=1)
+        _fb, fb_mag = stats('.tmp/_p_fallback.png')
+        assert fb_mag > 0, 'unresolvable person did not fall back to the marker'
+        scene.persons.pop()
     finally:
         S.DRAW_PERSONS = False
 
 
 
-def test_marker_clusters_match_12x9_predictions():
-    """Every parsed person produces exactly one marker, at px=x*12, py=y*9.
-    Flood-fills the marker colour and compares cluster centroids to the
-    predicted positions, so a 2x or half-scale draw cannot pass."""
+def test_sprite_clusters_match_12x9_predictions():
+    """Each person draws one figure whose FEET land on the 12x9 prediction.
+
+    Persons render as SPRITES now, so this diffs a flag-off baseline against the
+    flag-on frame and flood-fills the CHANGED pixels - representation-agnostic,
+    and still unable to pass for a 2x or half-scale draw.
+    """
     import scene_render as S
     from PIL import Image
     lv = Pak(os.path.join(BASE, 'levels.pak'))
     scene = load_scene(lv, DRAW_LEVEL, lv)
     assert scene.persons, 'fixture has no persons'
 
-    S.DRAW_PERSONS = True
+    S.DRAW_PERSONS = False
     try:
+        S.render(scene, '.tmp/_p_base.png', scale=1)
+        S.DRAW_PERSONS = True
         S.render(scene, '.tmp/_p_pos.png', scale=1)
     finally:
         S.DRAW_PERSONS = False
+    base = Image.open('.tmp/_p_base.png').convert('RGB').load()
     im = Image.open('.tmp/_p_pos.png').convert('RGB')
     px = im.load()
     pts = {(x, y) for y in range(im.height) for x in range(im.width)
-           if px[x, y] == S.PERSON_MARK}
+           if px[x, y] != base[x, y]}
+    assert pts, 'nothing was drawn with DRAW_PERSONS on'
+
     clusters = []
     while pts:
         seed = pts.pop()
@@ -186,11 +203,12 @@ def test_marker_clusters_match_12x9_predictions():
                     stack.append(n)
                     comp.append(n)
         clusters.append(comp)
-    got = sorted((sum(c[0] for c in k) // len(k), sum(c[1] for c in k) // len(k))
-                 for k in clusters)
-    # Filter with the SAME bounds/grid predicate render() uses, so an
-    # out-of-bounds person in the fixture cannot fail this for an unrelated
-    # reason.
+    # The sprite is anchored by its FEET: bottom-centre of each cluster.
+    got = sorted(((min(c[0] for c in k) + max(c[0] for c in k)) // 2,
+                  max(c[1] for c in k)) for k in clusters)
+
+    # Same bounds/grid predicate render() uses, so an out-of-bounds fixture
+    # person cannot fail this for an unrelated reason.
     def drawn(p):
         px, py = p['x'] * S.PERSON_UNIT[0], p['y'] * S.PERSON_UNIT[1]
         if px >= scene.width or py >= scene.height:
@@ -201,7 +219,17 @@ def test_marker_clusters_match_12x9_predictions():
         return (px, py)
 
     want = sorted(w for w in (drawn(p) for p in scene.persons) if w is not None)
-    assert got == want, 'markers %r != predicted %r' % (got, want)
+    assert len(got) == len(want), '%d drawn figures vs %d persons' % (
+        len(got), len(want))
+    # The sprite's OPAQUE pixels do not fill its cell (the figure is narrower
+    # than 102 px and floats above the cell bottom), so the changed-pixel
+    # centroid is not exactly the anchor. Assert CONTAINMENT in the cell the
+    # render placed, which still cannot pass for a 2x or half-scale draw.
+    fw, fh = S.person_frame(S._appearance_paks()[1], 'l0.p1035_siger').size
+    for gx, gy in got:
+        assert any(abs(gx - wx) <= fw // 2 and abs(gy - wy) <= fh
+                   for wx, wy in want), \
+            'drawn figure at %r matches no 12x9 placement in %r' % ((gx, gy), want)
 
 
 def test_outlier_is_still_the_same_level():
