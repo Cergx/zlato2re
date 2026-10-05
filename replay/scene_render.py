@@ -63,18 +63,29 @@ class Player:
         self.x, self.y = x, y
 
     def blocked(self, x, y):
-        """True when the position leaves the frame or enters the black void.
+        """True when the player FOOTPRINT leaves the level.
+
+        The sprite is 147x214 px but a macro-cell is only 24x18, so testing the
+        single anchor cell lets the body hang over void. Every cell the body
+        box covers is tested instead.
 
         The void mask is derived from layer.jpg itself: a macro-cell whose
-        centre sample is at or below VOID_LUM is black surround, not level.
-        This is measured from the image, not guessed from BLK_MHDR (whose
-        cell grid was tested and is NOT a floor map).
+        centre sample is at or below VOID_LUM (2.0) is black surround. The
+        threshold sits in a gap - 12712 cells measure exactly 0.00 and the
+        next 4257 start above 2.0 - so it does not cut into dark floor.
         """
-        if not (0 <= x < self.scene.width and 0 <= y < self.scene.height):
+        x0, y0 = x - PLAYER_W // 2, y - PLAYER_H
+        x1, y1 = x + PLAYER_W // 2, y
+        if x0 < 0 or y0 < 0 or x1 >= self.scene.width or y1 >= self.scene.height:
             return True
         if self.scene.void_mask is None:
             return False
-        return self.scene.void_mask[y // SUB_Y][x // SUB_X]
+        for cy in range(y0 // SUB_Y, y1 // SUB_Y + 1):
+            row = self.scene.void_mask[cy]
+            for cx in range(x0 // SUB_X, x1 // SUB_X + 1):
+                if row[cx]:
+                    return True
+        return False
 
     def step(self, dx, dy):
         """Move one step, axis by axis, refusing out-of-frame positions."""
@@ -170,6 +181,9 @@ def load_scene(pak_levels, level_name, pak_pack):
 
 
 VOID_LUM = 2.0
+
+
+PLAYER_W, PLAYER_H = 147, 214
 
 
 def render(scene, path, scale=None):
