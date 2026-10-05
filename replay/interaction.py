@@ -61,6 +61,50 @@ def says(pak_scripts, person_scr_name):
     return out
 
 
+REACH = 96   # px: how close the player's feet must be to a placement
+
+
+def nearest_placement(scene, x, y, reach=REACH):
+    """The placement the player is standing on, or None.
+
+    Proximity only. A placement record carries [flag][id][x][y] and no name,
+    and f1 was falsified as a dialogue key: it is a dense 0..n index, so the
+    apparent overlap with person pNNN numbers is a coincidence of small
+    integers. What a placement means in-game is still UNKNOWN - this trigger
+    asserts only "the player reached an occupied sub-cell".
+    """
+    best, best_d = None, None
+    for p in scene.placements:
+        dx, dy = p['x'] - x, p['y'] - y
+        d = dx * dx + dy * dy
+        if d <= reach * reach and (best_d is None or d < best_d):
+            best, best_d = p, d
+    return best
+
+
+def level_persons(pak_scripts, level):
+    """Person .scr names belonging to a level, e.g. 'l1_3' -> l1_3.pNNN_*.scr.
+
+    This is the LEVEL, not a placement->person mapping. It is the honest join
+    available archive-side: every person defined for the level becomes
+    reachable once the player reaches one of its occupied cells.
+    """
+    prefix = level.lower() + '.'
+    return sorted(e.name for e in pak_scripts.entries
+                  if e.name.lower().endswith('.scr')
+                  and '\\persons\\' in e.name.lower()
+                  and stem_of(e.name).startswith(prefix))
+
+
+def dialogue_for_level(pak_scripts, level):
+    """Every spoken line any person of this level can say, in stem order."""
+    index = build_index(pak_scripts)
+    out = []
+    for name in level_persons(pak_scripts, level):
+        out.extend(says(pak_scripts, name))
+    return out
+
+
 def self_check():
     base = os.path.join(os.path.dirname(__file__), '..', 'runtime',
                         'original-game', 'Data')

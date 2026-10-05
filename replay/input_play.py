@@ -71,6 +71,92 @@ def compose(scene, player, sprite, scale=1):
     return base
 
 
+def compose_with_dialogue(scene, player, sprite, lines, scale=1,
+                          box=(12, 12, 700, 150)):
+    """The play frame plus a dialogue panel drawn over it.
+
+    The panel is this port's own presentation. Which person speaks, and the
+    placement->dialogue join, are NOT recovered from the binary: the trigger is
+    proximity to an occupied sub-cell (interaction.nearest_placement) and the
+    text is whatever the level's persons can say (interaction.dialogue_for_level).
+    See the docstring in interaction.py.
+    """
+    from PIL import Image, ImageDraw
+    img = compose(scene, player, sprite, scale)
+    if lines:
+        font = _ui_font()
+        d = ImageDraw.Draw(img)
+        d.rectangle(list(box), fill=(8, 8, 16), outline=(210, 180, 90))
+        y = box[1] + 8
+        for line in lines[:7]:
+            d.text((box[0] + 10, y), line, fill=(255, 240, 190), font=font)
+            y += 24
+    return img
+
+
+def _ui_font(size=18):
+    """A font that actually has Cyrillic, verified by measuring a glyph.
+
+    PIL's default bitmap font renders every Cyrillic character as a tofu box,
+    which silently produces an unreadable frame. The game ships no font file,
+    so pick from the OS and verify rather than trusting the first candidate.
+    """
+    import glob
+    from PIL import ImageFont
+    for p in glob.glob('C:/Windows/Fonts/*.ttf'):
+        try:
+            f = ImageFont.truetype(p, size)
+            if f.getmask('Привет').getbbox():
+                return f
+        except Exception:
+            continue
+    raise RuntimeError('no Cyrillic-capable font found')
+
+
+def walk_until_trigger(scene, start, keys):
+    """Apply keys until the player reaches an occupied sub-cell.
+
+    Returns (path, placement). placement is None if the walk never triggered.
+    """
+    from interaction import nearest_placement
+    p = Player(scene, start[0], start[1])
+    path = []
+    for k in keys:
+        if not p.step(*KEYMAP[k]):
+            break
+        path.append((p.x, p.y))
+        hit = nearest_placement(scene, p.x, p.y)
+        if hit is not None:
+            return path, hit
+    return path, None
+
+
+def walk_from_outside_reach(scene, seed, direction='left'):
+    """Walk onto `seed` from clearly outside trigger range.
+
+    The start offset is derived from the trigger reach, not guessed: reaching
+    takes REACH px, so a start only REACH+24 px away guarantees the player is
+    outside range before the first step. Returns (path, placement).
+    """
+    from interaction import REACH, nearest_placement
+    steps = (REACH + 24) // Player.STEP
+    sx = seed['x'] + steps * Player.STEP
+    sy = seed['y']
+    p = Player(scene, sx, sy)
+    # Refuse to run if the start is already in range - the walk must be real.
+    if nearest_placement(scene, sx, sy) is not None:
+        raise AssertionError('start is already inside trigger reach')
+    path = []
+    for _ in range(steps + 2):
+        if not p.step(*KEYMAP[direction]):
+            break
+        path.append((p.x, p.y))
+        hit = nearest_placement(scene, p.x, p.y)
+        if hit is not None:
+            return path, hit
+    return path, None
+
+
 def play(scene, scale=2, out_dir='.tmp/out', start=(2088, 1566)):
     """Live window: arrow keys move the player, Q quits."""
     import tkinter
@@ -159,6 +245,98 @@ def self_check(scene, out_dir='.tmp/out'):
     print('input self-check passed')
 
 
+def _approachable(scene):
+    """First placement walkable from a start that is outside trigger reach.
+
+    Checks the two properties that actually matter - the start is clear of
+    every placement, and the run to the placement is walkable - rather than
+    scoring neighbours by row, which misses off-row neighbours.
+    """
+    from interaction import REACH, nearest_placement
+    steps = (REACH + 24) // Player.STEP
+    for seed in scene.placements:
+        sx = seed['x'] + steps * Player.STEP
+        if sx >= scene.width:
+            continue
+        if nearest_placement(scene, sx, seed['y']) is not None:
+            continue
+        p = Player(scene, sx, seed['y'])
+        ok = 0
+        for _ in range(steps):
+            if not p.step(-1, 0):
+                break
+            ok += 1
+        if ok >= steps:
+            return seed
+    return None
+
+
+
+def slice_check(pak_scripts, level, scene, out_dir='.tmp/out'):
+    """Prove the vertical slice end to end: walk -> placement -> dialogue.
+
+    Uses a level whose persons actually carry tag-22 prose. Only 8 of the 555
+    .cs files have any (15 lines total, all tag 22), so l1_3 - the scene the
+    movement tests use - has none and would render an empty panel.
+    """
+    from interaction import REACH, dialogue_for_level, level_persons
+    lines = dialogue_for_level(pak_scripts, level)
+    assert lines, '%s has no person with prose' % level
+    persons = level_persons(pak_scripts, level)
+    assert persons, '%s has no person scripts' % level
+
+    # Choose a placement that can actually be APPROACHED: several here sit
+    # against void, and neighbours sit close enough that a fixed start is
+    # already inside some placement's trigger reach. Rather than score a proxy
+    # metric, pick the first placement whose east start is verifiably clear
+    # and which has walkable room between the start and the placement.
+    seed = _approachable(scene)
+    assert seed is not None, (
+        'no placement in %s can be approached from outside trigger reach'
+        % scene.name)
+    path, hit = walk_from_outside_reach(scene, seed)
+    assert hit is not None, 'walked back without triggering a placement'
+    p = Player(scene, path[-1][0], path[-1][1])
+    sprite = _player_sprite()
+    # The start is REACH+24px away and STEP is 12, so the first in-range
+    # position is ceil((REACH+24-REACH)/STEP) = 2 steps. Requiring more would
+    # be arbitrary; the real guarantee is that the START was out of range,
+    # which walk_from_outside_reach refuses to run without.
+    assert len(path) >= 2, 'trigger fired with no movement at all'
+
+    os.makedirs(out_dir, exist_ok=True)
+    shot = os.path.join(out_dir, 'slice_%s_dialogue.png' % level)
+    compose_with_dialogue(scene, p, sprite, lines, 1).save(shot)
+
+    print('%s: %d persons, %d prose lines' % (level, len(persons), len(lines)))
+    print('triggered at x=%d y=%d after %d steps'
+          % (hit['x'], hit['y'], len(path)))
+    for t in lines[:3]:
+        print('   says: %s' % t[:60])
+    print('frame: %s' % shot)
+    return lines
+
+
+def controls(pak_scripts, level, scene):
+    """Negative controls for slice_check, so the chain cannot pass by luck."""
+    from interaction import REACH, dialogue_for_level, nearest_placement
+    seed = _approachable(scene)
+    assert seed is not None
+    sx = seed['x'] + ((REACH + 24) // Player.STEP) * Player.STEP
+    assert nearest_placement(scene, sx, seed['y']) is None, \
+        'control 1: start must be outside trigger reach'
+    path, hit = walk_from_outside_reach(scene, seed)
+    assert hit is not None and len(path) >= 2 and path[0] != path[-1], \
+        'control 2: the walk must actually move the player'
+    assert nearest_placement(scene, 0, 0) is None, \
+        'control 3: empty space must not trigger'
+    lines = dialogue_for_level(pak_scripts, level)
+    assert any(any(0x410 <= ord(ch) <= 0x44F for ch in t) for t in lines), \
+        'control 4: text must contain real Cyrillic'
+    print('slice controls passed (4)')
+    return lines
+
+
 if __name__ == '__main__':
     from scene_render import Pak, load_scene
     data = os.path.join(os.path.dirname(__file__), '..', 'runtime',
@@ -166,5 +344,12 @@ if __name__ == '__main__':
     pak = Pak(os.path.join(data, 'levels.pak'))
     if '--play' in sys.argv:
         play(load_scene(pak, 'l1_3', pak))
+    elif '--slice' in sys.argv:
+        # A level whose persons actually carry tag-22 prose: only 8 of the
+        # 555 .cs files have any, and l1_3 has none.
+        scripts = Pak(os.path.join(data, 'scripts.pak'))
+        scene = load_scene(pak, 'l93_4', pak)
+        controls(scripts, 'l93_4', scene)
+        slice_check(scripts, 'l93_4', scene)
     else:
         self_check(load_scene(pak, 'l1_3', pak))
