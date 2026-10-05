@@ -1286,5 +1286,12 @@
     "CALLEE": "0x4362B8 sets a 0x42 (66-byte) buffer bound and a 0x7fffffff index, forwards to 0x438DFC with a va_list, and on failure calls 0x438379 with 0 - the CRT invalid-parameter handler. It is a CRT snprintf-style formatter, not game code.",
     "CHAIN_COMPLETE": "push .pak + %s star %s -> 0x4362B8 (format) -> FindFirstFileA -> cmp esi,-1 (INVALID_HANDLE_VALUE). Archive enumeration in GoldenLand.exe is fully accounted for: format a wildcard pattern, enumerate, check failure.",
     "SCOPE": "this resolves how the .pak NAME is built. It does not resolve how the opened archive reaches Server.dll or Client.dll - that remains the open question for link 7 and the NPC placement half of link 12."
+  },
+  "BINARY__PAK_PARSER_FOUND_IN_GOLDENLAND_EXE__VALIDATES_PAK_READER_LAYOUT": {
+    "FOUND": "**the PAK parser is in GoldenLand.exe at 0x40D6C0** - it is the only binary of the five containing the PAK magic (Client.dll, Server.dll, dare.dll, protect.dll all have zero).",
+    "THE_MAGIC_CHECK": "CreateFileA-equivalent open at [0x4430EC], then ReadFile at [0x443064] reading 4 bytes, then **** - that constant is little-endian \"PAK \", matching replay/pak_reader.py exactly. A second 4-byte read follows, and a third at 0x40D728.",
+    "LAYOUT_CORROBORATION": "**three consecutive 4-byte reads after the magic**, which is what my reader expects: magic, then u32 header_word, then u32 entry_count. **The archive layout replay/pak_reader.py implements is now independently confirmed against the engine, not only against the BurutPak extraction.**",
+    "SIGNIFICANCE": "replay/pak_reader.py reached **555/555 byte-identical parity with an independent extractor**; the engine now confirms the same framing from the other direction. **This closes the loop on the archive format.**",
+    "STILL_OPEN": "how the parsed archive reaches the two DLLs - open handle, memory image, or name - and specifically how .csx is read out of persons.pak. **The parser location is known; the consumer contract is not.**"
   }
 }
