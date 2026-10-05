@@ -1077,5 +1077,14 @@
     "FINAL_NUMBERS__ALL_AGREE": "**555 entries / 555 unique; 481 distinct stems with 64 duplicated; 8 prose FILES; 7 prose STEMS; 6 of 7 stems join a person .scr.** The single unlinked stem is **l37_1_soul_1**, a scene script with no person - consistent, not a gap.",
     "NO_MORE_FIRST_WINS": "build_index maps stem -> LIST and person_dialogues()/says() consume every candidate, so a scene variant can no longer be discarded. **When a person speaks differently in two scenes, both lines are returned.**",
     "SCENE_DIR_LEVER__NOT_YET_USED": "the obvious next step - retrying the 441 unmatched persons with the join restricted to the scene directory matching their level prefix - is **recorded but NOT attempted**, since only 64 stems are affected and those already join. **No coverage claim is made from it.**"
+  },
+  "LVL__MDSC_F1_IS_NOT_A_DIALOGUE_KEY__MATCH_RATE_EQUALS_RANDOM_CONTROL": {
+    "HYPOTHESIS": "**BLK_MDSC.f1 - already measured as a 156-value global id across 174 levels and never explained - addresses a dialogue record, which would complete person placement without decoding BLK_DOOR.**",
+    "TEST": "across l1_3, l2_1 and l10_1: **244 placements, 142 distinct f1 values.** How many f1 values coincide with a pNNN id used by a dialogue stem?",
+    "RESULT": "**46 of 142 distinct f1 (32.4 percent) match a dialogue pNNN id.**",
+    "NEGATIVE_CONTROL__DECISIVE": "**200 random ids drawn from the same 0-1200 range match 57 dialogue ids (28.5 percent).** The dialogue id space has a density of 29.3 percent, so **32.4 percent is indistinguishable from chance.** **The hypothesis is ELIMINATED, not merely unsupported.**",
+    "WHY_THE_CONTROL_MATTERED": "19 of 59 f1 values matched on l1_3 alone, which looks like a strong hit rate. **Only the random control showed it was noise.** Without it this would have been recorded as a working placement key - the same shape of mistake as the .csx 14,004-in-range result.",
+    "CONCLUSION": "**f1 remains UNEXPLAINED and is not a dialogue key.** Placement-to-dialogue addressing is therefore **STILL UNRESOLVED**. It is not in BLK_MDSC.f1, not in person .scr contents (0 of 782 reference dialogue), and not by filename stem for 441 of 782 persons.",
+    "REMAINING_LEVERS": "either (a) the 441 unmatched persons join under a rule not yet found - e.g. restricted to the scene directory matching their level prefix, since 64 stems are scene variants - or (b) the mapping lives in the engine binary and must be decoded there. **Neither attempted.**"
   }
 }
