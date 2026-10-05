@@ -1156,5 +1156,13 @@
     "WHAT_SURVIVES": "**the player is not an ordinary .scr person remains true** - that rests on the 782-scripts measurement (no role key, commented out in all of them), not on this string. **But \"hero is a built-in entity name in a registry\" is NOT established.**",
     "LINK_7_STATUS": "**unchanged and still deferred.** .csx is a flat u16 stream with no 0xffff sentinel; no field named until an offset set consumes a file exactly. **This lead is dead** - the remaining route is still the .csx loader, and the .csx suffix-table entry at 0x81710 (immediately after `.bmp`) is untested.",
     "METHOD_NOTE": "**string adjacency is not structure.** I read three literals next to each other in a data blob and inferred a registry. **The disassembly of even ONE call site would have refuted it in one command.**"
+  },
+  "BINARY__BMP_AND_CSX_ARE_AN_ADJACENT_POINTER_PAIR_IN_DATA": {
+    "FOUND": "**at file 0x790E0 sits the dword 0x1408D948 (the literal \".bmp\") and at 0x790E4 the dword 0x1408D950 (the literal \".csx\")** - an adjacent pointer pair, not inline text. The .data region holds the digits string \"0123456789.-\" immediately before them, so this is a string/format table.",
+    "THE_LITERALS_HAVE_NO_DIRECT_CODE_XREF": "**both VAs have ZERO 4-byte references in .text.** They are reached through the data table, not pushed directly. **So neither literal is a usable anchor for finding the .csx loader** - grepping .text for the VA finds nothing, which is why an earlier lead pointed at \"0x81710 immediately after .bmp\" and that offset was wrong (the real literals are at 0x81948 and 0x81950).",
+    "WHAT_FOLLOWS_THE_PAIR": "after the two pointers: 0x16, 0xFFFFFFCF, 0x81, 0, 0xFFFFFFFF, 0, then a pointer to 0x1401D7FC and the integer 5, then a run of name pointers (L2_zemfira, aub, nazgul, L2_Ghost, fatima, archit, mad_miner, soni ...). **The structure is not yet understood and nothing is claimed about it.**",
+    "CORRECTION_TO_MY_OWN_LEAD": "I previously recorded \".csx appears once at 0x81710 immediately after .bmp (a suffix table)\". **The 0x81710 offset was WRONG (it is in the timestamp-format string region) and \"suffix table\" is not established. Correct offsets: .bmp at 0x81948, .csx at 0x81950, with the pointer pair at 0x790E0/0x790E4.**",
+    "LINK_7_STATUS": "**UNCHANGED - still deferred.** .csx is a flat u16 stream with no 0xffff sentinel (28932 of 28932 slots non-ffff); no field is named until an offset set consumes a file exactly. **This pair does not unblock it**: the suffix literals are reached via a data table, so the next step is to find what READS 0x790E0, not what references the literal.",
+    "NEXT": "xref the ADDRESS 0x1407970E0 (.data) rather than the literal VA. **Not attempted.**"
   }
 }
