@@ -275,11 +275,25 @@ def capture_render_frame(hwnd, game_pid, run_dir, inventory_before, timeout=4.0)
     hotkey = _send_alt_f12(hwnd, game_pid)
     deadline = time.monotonic() + timeout
     candidates = []
+    # Poll until a candidate is actually NON-BLACK, not merely present. The
+    # game or DxWnd can drop a placeholder file the instant the hotkey lands,
+    # and breaking on first appearance ended the wait before the real frame
+    # was written - which is what produced the all-black candidate-*.png sets.
     while time.monotonic() < deadline:
-        candidates = _new_images(inventory_before)
-        if candidates:
-            break
-        time.sleep(0.2)
+        found = _new_images(inventory_before)
+        for candidate in found:
+            if not any(c["path"] == candidate["path"] for c in candidates):
+                candidates.append(candidate)
+            try:
+                ready = _image_metrics(Path(candidate["path"])).get("non_black")
+            except Exception:
+                continue      # still being written; keep polling
+            if ready:
+                break
+        else:
+            time.sleep(0.2)
+            continue
+        break
     attempts = []
     for index, candidate in enumerate(candidates):
         source = Path(candidate["path"])
