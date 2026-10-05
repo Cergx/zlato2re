@@ -630,5 +630,12 @@
     "OTHER_FIELDS": "l1_3: count=174 duplicated in both header words; BLK_MPSZ=(4176 stride, 3132 unknown). BLK_LVER = u32 65539 = 0x00010003 (a packed version: major 1, minor 3). BLK_MDSC len=980 starts 3d 00 00 00. BLK_SDSC len=169 starts 05 00 00 00 and contains the literal L1_3_sta... (a level object name), so SDSC holds scene object records.",
     "OPEN": "the 4176-byte mesh record layout is NOT decoded - this is the next link. 4176 is not a multiple of 12 (348 verts), so the vertex layout is unknown. Also undecoded: BLK_MPSZ[1]=3132, BLK_MDSC, and the two duplicated count words (why count appears twice).",
     "METHOD": "applied exact-closure one level down BEFORE building on the geometry, per review - that is what caught both earlier reader bugs and it costs one assertion."
+  },
+  "LVL_MESH__CELL_IS_4_CORNERS__6BYTE_UNIT_WITH_MINUS1_SENTINEL": {
+    "FINDING": "BLK_MHDR is NOT a flat mesh array. stride/count == 24 on ALL three levels tested (4176/174, 4080/170, 2880/120), so the payload is an N x N grid of **24-byte cells**, N = u32[0] = u32[1].",
+    "CELL_LAYOUT": "a cell is **4 x [i32 value][i16 index]** = 24 bytes. index 0xffff = **-1 = absent**. Proof from real cells: 84 ff 00 00 | ff ff | 04 0f 00 00 | ff ff | ... (uniform, index -1) and the mixed cell 84 ff 00 00 ff ff | **85 ff 00 00 18 00** | 84 ff 00 00 ff ff | 84 ff 00 00 ff ff where unit 2 carries index **24** while its neighbours are -1.",
+    "STRUCTURAL_MEANING": "**4 (value, index) pairs per cell is corner addressing** - a grid cell naming the 4 corners it joins. That is the scene topology needed for rendering.",
+    "CENSUS": "l1_3 has 1362 distinct cells across 30276 cells (174x174); the modal cell 84ff0000ffff repeated occurs 18331 times, second 04 0f ... occurs 3078.",
+    "CAUTION": "the first region of the block is uniform fill, so it cannot reveal the layout - the decisive cell was found by counting distinct 24-byte cells and sampling the modal ones."
   }
 }
