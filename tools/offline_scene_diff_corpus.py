@@ -72,7 +72,10 @@ def check(pak, name, sprite):
             break
 
     # THE REAL PRODUCT PATH, not a local copy of it.
-    out = compose(scene, Player(scene, px, py), sprite)
+    # debug=True so the tool still verifies PLACEMENT GEOMETRY - with debug=False
+    # only the sprite differs from layer.jpg and the placement half of the allowed
+    # mask would be vacuous. The markers are opt-in, so asking for them is explicit.
+    out = compose(scene, Player(scene, px, py), sprite, debug=True)
 
     mask = ImageChops.difference(out, layer).convert('L')
     mask = mask.point(lambda v: 255 if v > TOL else 0)
