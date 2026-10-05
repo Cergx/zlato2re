@@ -714,5 +714,13 @@
     "WHY_STRONG": "l2_1 has a 69.9 percent populated grid so 99.3 percent there proves little on its own. The strong cases are l1_3 at 25.2 percent (chance gives 15.4 of 61) and l10_1 at 46.4 percent (chance gives 18.6 of 40). Tight performance across grids of very different fill is what rules out coincidence.",
     "GEOMETRY": "f2 = 24*col + sub_x, f3 = 18*row + sub_y; each MHDR macro-cell subdivides 24 x 18, matching MPSZ[0]=24*N and MPSZ[1]=18*N. Scene placement scale is KNOWN, so layout no longer requires a guess.",
     "NEXT": "decode f0/f1 (small on record 0, possibly a type/count pair - UNVERIFIED), then the mesh content each placed object references."
+  },
+  "LVL_MDSC__F0_IS_A_NEAR_CONSTANT_FLAG__F1_IS_A_NEAR_UNIQUE_ID": {
+    "MEASURED": "distinct values per field. f0: l1_3 2 distinct (56x0, 5x1), l2_1 1 distinct (all 0, 144/144), l10_1 1 distinct (all 0, 40/40). f1: l1_3 59 distinct over 61 records, l2_1 139 over 144, l10_1 **40 over 40 - every record unique**.",
+    "READING": "**f0 is a flag or type field, near-constant zero** - a boolean-like marker, only 5 of 61 records in l1_3 and none elsewhere set it. **f1 is a near-unique identifier**, not a count: in l10_1 all 40 records have distinct f1. An i32 counter would repeat; this does not.",
+    "RECORD_SUMMARY": "BLK_MDSC record = [i32 f0 flag ~0][i32 f1 id, near-unique][i32 f2 x in 1/24-cell][i32 f3 y in 1/18-cell].",
+    "F0_MEANING__UNKNOWN": "what the rare f0=1 marks is UNKNOWN. Do not name it.",
+    "F1_MAY_INDEX_ANOTHER_TABLE": "f1 reaches 152+ on l2_1, so it is a plausible index into a table this file does not contain. Candidates already sized for l1_3: BLK_CGRP 3106, BLK_TDSC 907, BLK_SENV 868, BLK_DOOR 584. BLK_SDSC holds CP1251 level object names and is the most likely target. **NOT TESTED.**",
+    "NEXT": "test whether f1 indexes BLK_SDSC (parse its record framing and compare its count against max(f1)+1). Then decode the mesh content each placed object references."
   }
 }
