@@ -970,5 +970,14 @@
     "ALSO_KILLS_MY_BIG_SMALL_FRAMING": "index-1 pairing yields **(16, 41)** where BOTH members are small, so **(big, small) is not the record shape either.** The large/small alternation I described is not two-field records - the values are a single sequence of mixed-width fields and the alternation is an artifact of which numbers happen to be big.",
     "LEAD": "**the .csx frame-table values from tb_go are (16456, 168), (6184, 120), (20579, 139), (23680, 168)** - those magnitudes sit in the same range as the .csx usize values, and 168 appears in both. **The .pad may INDEX INTO the .csx record table rather than duplicating it.** NOT TESTED - and per the standing rule, no field is named until an offset set consumes a file exactly.",
     "STOP_RULE_STANDS": "no .pad field is named until an offset set consumes a .pad exactly. That closure exists for PAK, .lvl and BLK_MDSC; it does not yet exist for .pad or .csx, and those are the two formats where guessing has repeatedly produced wrong readings."
+  },
+  "CSX__FRAME_FIELDS_MOSTLY_IN_FILE_RANGE__OFFSET_READING_REINSTATED": {
+    "CORRECTION": "a review is right that **I wrongly excluded the OFFSET reading using the same inverted logic I had just used against dimensions.** I reasoned that a 12x larger bear file carries SMALLER values, so they cannot be offsets. **That is wrong: a larger file can perfectly well contain frames at smaller offsets, and the bear simply having more frames says nothing about where they start.** The offset reading is REINSTATED.",
+    "TEST": "scanned 600 persons.pak .csx files, reading u32 at offsets 8..200 and counting how many fall inside their own file length.",
+    "RESULT": "**14,004 values fall inside the file; 104 exceed it.** The 104 are 65535 and 65280 - **sentinel-like values near 0xFFFF, not real offsets** (examples: animation\\cast.csx +24 = 65535 in a 61129-byte file; animation\\die.csx +24 = 65535 in 44837 bytes).",
+    "READING__NOW_UNNAMED_BUT_LIVE": "**the offset reading is now plausible and is NOT excluded.** It is **still unnamed**: 99.3 percent in-range is consistent with offsets but does not prove them, since many quantity types share that range. **Do not name these fields on this evidence.**",
+    "ERROR_SHAPE__NOTED": "**I applied the same faulty inference twice in opposite directions** - rejecting dimensions because values did not scale up, then rejecting offsets because values did not scale up. Both times the premise was that magnitude must track file size, which is not a property of offsets. **One bad premise, applied twice, produced two wrong conclusions in the same investigation.**",
+    "RULE": "**before excluding a reading because a quantity does not scale with file size, check whether offsets are expected to scale at all.** They are not.",
+    "STOP_RULE_STANDS": "no .csx or .pad field is named until an offset set consumes the file exactly."
   }
 }
