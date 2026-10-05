@@ -33,8 +33,27 @@ EXPECT_MARKER_PX = 480  # l6_2 at 12x9: 8 in-grid persons x 60 - absolute, not d
 OUTLIER = 'l29_2'
 
 
+_ROWS = None
+
+
 def collect():
-    """Yield (level, persons, scene) for levels with persons and a void mask."""
+    """(level, persons, scene) for levels with persons and a void mask.
+
+    Memoized: every call would otherwise re-read levels.pak and re-run
+    load_scene across 27 levels, and several tests call this, which pushed the
+    suite past the tool's 300 s wall clock.
+    """
+    global _ROWS
+    if _ROWS is not None:
+        return _ROWS
+    rows = []
+    _ROWS = rows
+    _collect_into(rows)
+    return rows
+
+
+def _collect_into(out):
+    """Append each qualifying level to `out`."""
     lv = Pak(os.path.join(BASE, 'levels.pak'))
     seen = set()
     for name in sorted(lv.by_name):
@@ -52,7 +71,7 @@ def collect():
             continue
         seen.add(level)
 
-        yield level, scene.persons, scene
+        out.append((level, scene.persons, scene))
 
 
 
