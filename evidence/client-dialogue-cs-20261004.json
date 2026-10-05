@@ -758,5 +758,12 @@
     "NAMES": "l1_3: L1_3_static_0..4. l2_1: L2_1_static_3_not_open, L2_1_static_1, L2_1_statuc_0 (**\"statuc\" is a typo in the shipped data**, preserved verbatim). l10_1: L10_1_static_0.. Names are level-prefixed, so the table is per-level.",
     "HEADERS_NOT_NAMED": "the 16-byte per-record header is not decoded. **Do not name its fields.** One early reading saw the words 1937 and 13 and speculated they were sizes; that speculation is withdrawn.",
     "STILL_EXCLUDED": "f1 does NOT index SDSC - SDSC holds 5, 4 and 7 records while f1 spans 75, 155 and 49 ids. Combined with the cross-level 80-95 percent overlap, **f1 is a GLOBAL object id and its table is external.**"
+  },
+  "LVL_MDSC__F1_IS_A_FIXED_GLOBAL_PRIMITIVE_SET__156_VALUES_GAME_WIDE": {
+    "MEASURED": "surveyed ALL 174 levels that carry MDSC records (1 level has zero records). Global f1 max and distinct count: **156 distinct f1 values game-wide.** Per-level f1 span: min 1, **median 21**, max large (the 0xFFFFFFFF sentinel record).",
+    "VERDICT": "**f1 is a small FIXED GLOBAL primitive/mesh-type id, not a per-level data-table index.** 156 values across the entire game, with a median of only 21 referenced per level, is the signature of a fixed library of building blocks (floor, wall, door, and similar structural pieces) referenced by every level.",
+    "CONSEQUENCE__DO_NOT_SEARCH_THE_ARCHIVES": "**the geometry table is very unlikely to live in any PAK indexed by f1.** Searching levels\\pack\\*.csx (8454 files) or items.pak for a 156-entry table would be wasted effort. The primitive geometry is more likely BUILT INTO THE ENGINE (GoldenLand.exe / Client.dll / Server.dll) than stored as data. **Do not burn time on that search.**",
+    "HOW_TO_SETTLE": "the primitive library, if built in, would appear as a constant table or a string/case list in the engine binaries. A static search for 155 or 156 as an immediate, and for level-prototype strings, is cheaper than any archive scan.",
+    "STANDING": "placement geometry is unaffected and confirmed at 244/244 valid records across three levels with zero misses. Scene LAYOUT is fully recovered; RENDERING needs the primitive library, which is now believed to be engine-side rather than archive-side."
   }
 }
