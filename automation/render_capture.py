@@ -294,7 +294,12 @@ def capture_render_frame(hwnd, game_pid, run_dir, inventory_before, timeout=15.0
     run_dir = Path(run_dir).resolve()
     screenshots = run_dir / "screenshots"
     screenshots.mkdir(parents=True, exist_ok=True)
-    readiness = _await_renderable(hwnd, timeout=60.0, probe=screenshots / "readiness-probe.png")
+    # 120s, not 60: the known-good run needed 34.6s just to reach the menu
+    # (menu_gate.waited_s), and this run must also outlive the splash. A short
+    # timeout would report renderable=False and be misread as "the gate is
+    # wrong" when it only means "not enough time".
+    readiness = _await_renderable(hwnd, timeout=120.0,
+                                  probe=screenshots / "readiness-probe.png")
     if not readiness["renderable"]:
         raise RuntimeError(f"client rect stayed blank for {readiness['waited_s']}s after focus")
     # DXWnd writes its PrintScreen output into one of these directories. If they
