@@ -1006,5 +1006,14 @@
     "RETYPED_CORRECTION": "**my earlier \"26078 absent of 30276\" is WRONG.** That came from the triple read. The correct all-absent count is **22647**, and **7420 cells are partially occupied**, which the old decode silently discarded.",
     "POLARITY_STILL_UNRESOLVED": "**I shipped \"index == -1 means wall\" without measuring it.** Rendering both masks over layer.jpg shows NEITHER traces the room floor: the 4198 \"present\" set lands in large blocks including the black void outside the level. **Walkability is therefore NOT established and the collision rule in Player.blocked() is WITHDRAWN as unevidenced.** The correct next step is to use the per-unit values now that the cell is decoded properly, and to test which subset traces the floor.",
     "STATE": "Player/collision work is built on a decode that has now changed twice. Treat link 9 (movement) as NOT DELIVERED; the sprite-over-background composite (link 8) is unaffected."
+  },
+  "LVL__MHDR_CELL_GRID_IS_NOT_A_WALKABILITY_MAP__TESTED_AND_FAILED": {
+    "TEST": "rendered two cell predicates over layer.jpg and looked for the one that traces the room floor: **all 4 units absent** (22647 cells) and **any unit absent** (30067 cells).",
+    "RESULT__NEGATIVE": "**NEITHER mask traces the floor.** The all-absent mask covers the black void outside the level AND much of the interior; the complement is irregular fragments, not a walkable region. **BLK_MHDR cell occupancy is NOT a walkability map** and the earlier \"index == -1 means wall\" rule is WITHDRAWN.",
+    "LUMINANCE_GROUPS": "grouping cells by their first-unit index and comparing mean layer.jpg luminance gives 26 groups over 62 index values, spanning mean luminance 0.0 (index 32, 216 cells - matches the black void) to 83.3 (index 35, 40 cells). **No group is unambiguously \"floor\"**: luminance alone cannot separate walkable floor from lit wall.",
+    "CODE_STATE": "replay/scene_render.py now keeps cells_index[...][\"units\"] as the source of truth and **invents no per-cell aggregation** (the max() I had added was unsupported). Scene.solid() raises NotImplementedError rather than returning a guessed verdict. Player.blocked() bounds by the 4176x3132 frame only.",
+    "MOVEMENT_DELIVERED__SCOPED": "**Player movement works and is verified, but only as frame-bounded stepping: STEP = 12 px, 8 steps right took (600,800) -> (696,800) with every step exactly +12 in x and all positions inside the frame.** **Per-cell collision is NOT delivered.**",
+    "ADVISORY_VALIDATED": "the review was right on both counts - max() was an invented aggregation, and the cell predicate had to be settled by measurement rather than by picking one.",
+    "NEXT_FOR_WALKABILITY": "the walkable map most likely is NOT in BLK_MHDR at all. Candidates: the per-unit i32 VALUE (a terrain/material code), the .sdb walkmask, or deriving it from layer.jpg luminance. **Not attempted here.**"
   }
 }

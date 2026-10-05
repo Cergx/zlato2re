@@ -38,22 +38,22 @@ class Scene:
 
 
     def solid(self, cx, cy):
-        """True when this macro-cell carries the absent index.
+        """NOT ESTABLISHED. Kept only so callers can be explicit.
 
-        The index is read with '<3h', so the absent marker 0xffff arrives as
-        Python -1. Comparing against 0xFFFF never matched and made every cell
-        walkable.
+        The BLK_MHDR cell grid was tested as a walkability map and FAILED the
+        test: rendering all-absent (22647 cells) and any-absent (30067 cells)
+        over layer.jpg traces neither the room floor. Neither predicate is
+        walkability, so no cell predicate is claimed here.
         """
-        cell = getattr(self, 'cells_index', {}).get((cx, cy))
-        return cell is None or cell['index'] == -1
+        raise NotImplementedError('cell walkability is not established')
 
 
 class Player:
     """Player position on the decoded background.
 
-    Collision uses BLK_MHDR: the macro-cell grid is the walkable surface, and
-    a sub-cell with index 0xffff has no placed record and is treated as solid
-    wall, so the player is confined to populated cells.
+    Movement is bounded by the frame only. Per-cell collision is NOT
+    implemented: the BLK_MHDR cell predicate has not been established, and a
+    guessed predicate silently confines the player to the wrong region.
     """
 
     STEP = SUB_X // 2
@@ -63,13 +63,11 @@ class Player:
         self.x, self.y = x, y
 
     def blocked(self, x, y):
-        cx, cy = self.scene.cells(x, y)
-        if not (0 <= cx < self.scene.grid_n and 0 <= cy < self.scene.grid_n):
-            return True
-        return self.scene.solid(cx, cy)
+        """True only when the position leaves the decoded background."""
+        return not (0 <= x < self.scene.width and 0 <= y < self.scene.height)
 
     def step(self, dx, dy):
-        """Move one step, axis by axis, refusing blocked cells."""
+        """Move one step, axis by axis, refusing out-of-frame positions."""
         moved = []
         for ax, ay in ((dx, 0), (0, dy)):
             if not ax and not ay:
@@ -79,6 +77,8 @@ class Player:
                 self.x, self.y = nx, ny
                 moved.append((self.x, self.y))
         return moved
+
+
 
 def load_scene(pak_levels, level_name, pak_pack):
     """Build a Scene from the archives. level_name e.g. 'l1_3'."""
@@ -115,10 +115,12 @@ def load_scene(pak_levels, level_name, pak_pack):
                     value = struct.unpack_from('<i', mhdr.data, base)[0]
                     index = struct.unpack_from('<h', mhdr.data, base + 4)[0]
                     units.append((value, index))
+                # 'units' is the source of truth. No per-cell aggregation is
+                # invented here: neither all-absent nor any-absent traces the
+                # room floor, so the cell predicate is not yet established.
                 scene.cells_index[(cx, cy)] = {
                     'units': units,
                     'value': units[0][0],
-                    'index': max(u[1] for u in units),
                 }
 
     mdsc = lvl.first('BLK_MDSC')
