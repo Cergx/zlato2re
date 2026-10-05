@@ -730,5 +730,19 @@
     "READING": "**f1 is a SPARSE identifier with gaps, referencing something outside the .lvl** - plausibly a resource in levels\\pack\\ or another archive, or a global table. The recurring gap counts (16, 16, 9) are noted but NOT interpreted; no evidence yet explains them.",
     "STANDING": "the placement-table reading is unaffected - f2/f3 coordinates are confirmed 244/244 and independent of what f1 means.",
     "NEXT": "f1 likely resolves against levels\\pack\\*.csx or items.pak. Test by checking whether f1 values appear as indices/counts in those archives. Separately, decode BLK_SDSC record framing - it holds CP1251 level object names and is the other candidate for a name table."
+  },
+  "LVL_SDSC__NAME_TABLE__L1_3_HAS_5_NAMED_SCENE_OBJECTS": {
+    "MEASURED": "BLK_SDSC for l1_3 is 169 bytes. Leading u32 = 5, then a short header, then 5 printable CP1251 names at offsets 24, 57, 90, 123, 156: L1_3_static_0, L1_3_static_1, L1_3_static_2, L1_3_static_3, L1_3_static_4. **Stride 33 bytes.** Head: 05 00 00 00 | 01 00 | 02 00 00 00 | 00 00 | 91 07 00 00 (=1937) | 00 | 01 00 00 | 0d 00 00 00 (=13).",
+    "READING": "**BLK_SDSC is the scene object NAME table** - 5 named static objects in l1_3. This is the naming layer that pairs with BLK_MDSC placement.",
+    "RECORD_FRAMING__UNRESOLVED": "the count=5 header and the 33-byte stride are measured, but the per-record field layout is NOT decoded. **Do not assume the 1937/13 words are sizes** - one pass produced an inconsistent total (24 + 5*33 = 189 vs an actual 169), so the framing needs a clean walk before any field is named.",
+    "NAMES_ARE_LEVEL_SCOPED": "every name is prefixed L1_3_, matching the level, so the table is per-level and names are level-local.",
+    "STILL_OPEN": "f1 is a sparse id 0..74 with 16 gaps and no block in the .lvl declares max+1, so it is NOT this table by index unless SDSC has 75 entries hidden behind its count=5. **UNRESOLVED - do not link f1 to SDSC yet.** Next: walk SDSC framing properly, then resolve f1 against the pack archives."
+  },
+  "LVL_MDSC__F1_EXCEEDS_RECORD_COUNT__LARGER_OBJECT_LIST_INFERRED_NOT_IDENTIFIED": {
+    "MEASURED": "f1 values >= the MDSC record count exist on every level: l1_3 n=61, f1 span 0..74 (75 ids), 12 records have f1 >= 61; l2_1 n=144, span 0..154 (155 ids), 12 records have f1 >= 144; l10_1 n=40, span 0..48 (49 ids), 7 records have f1 >= 40. Unplaced id space (span - n) = 14, 11, 9.",
+    "READING": "**f1 indexes a LARGER object list than BLK_MDSC places.** MDSC holds only the objects that have a coordinate; f1 addresses a superset. This is consistent and expected for a placement table, but **the identity of that larger list is NOT established.**",
+    "NEGATIVE__GAP_DOES_NOT_MATCH_SDSC": "the unplaced id space is 14 / 11 / 9, but BLK_SDSC declares 5 records for l1_3, so **f1 does NOT index SDSC by record position**. That candidate is excluded.",
+    "STILL_OPEN": "which table f1 addresses. Candidates remain levels\\pack\\*.csx, items.pak, or a global object table. **NOT TESTED.**",
+    "STANDING": "placement geometry is unaffected and remains confirmed at 244/244 valid records across three levels with zero misses."
   }
 }
