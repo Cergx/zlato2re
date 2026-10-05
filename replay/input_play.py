@@ -95,21 +95,26 @@ def compose_with_dialogue(scene, player, sprite, lines, scale=1,
 
 
 def _ui_font(size=18):
-    """A font that actually has Cyrillic, verified by measuring a glyph.
+    """A font that actually has Cyrillic, pinned so the frame is reproducible.
 
     PIL's default bitmap font renders every Cyrillic character as a tofu box,
-    which silently produces an unreadable frame. The game ships no font file,
-    so pick from the OS and verify rather than trusting the first candidate.
+    which silently produces an unreadable frame. The game ships no font file at
+    all, so the font is a port choice - and an unordered glob would make the
+    frame change with the OS font set. Try a fixed, verified order first and
+    only fall back to a scan.
     """
     import glob
     from PIL import ImageFont
-    for p in glob.glob('C:/Windows/Fonts/*.ttf'):
+    pinned = ['C:/Windows/Fonts/times.ttf', 'C:/Windows/Fonts/arial.ttf',
+              'C:/Windows/Fonts/tahoma.ttf', 'C:/Windows/Fonts/verdana.ttf']
+    candidates = pinned + sorted(glob.glob('C:/Windows/Fonts/*.ttf'))
+    for p in candidates:
         try:
             f = ImageFont.truetype(p, size)
-            if f.getmask('Привет').getbbox():
-                return f
         except Exception:
             continue
+        if f.getmask('Привет').getbbox():
+            return f
     raise RuntimeError('no Cyrillic-capable font found')
 
 
@@ -324,9 +329,13 @@ def slice_check(pak_scripts, level, scene, out_dir='.tmp/out'):
     without = compose_with_dialogue(scene, p, sprite, [], 1, box)
     lit = _lit_pixels(with_text, box)
     dark = _lit_pixels(without, box)
-    assert lit > dark, (
-        'panel region unchanged by the dialogue (%d vs %d) - text not drawn'
-        % (lit, dark))
+    # The threshold counts only the ink colour, not the panel border, so the
+    # delta is the glyphs themselves. Require a floor, not just >0: four lines
+    # of Cyrillic produce well over a thousand pixels, so a handful of stray
+    # antialiased border pixels cannot satisfy this.
+    assert lit - dark >= 200, (
+        'panel region changed by only %d px (%d vs %d) - text not drawn'
+        % (lit - dark, lit, dark))
 
     os.makedirs(out_dir, exist_ok=True)
     shot = os.path.join(out_dir, 'slice_%s_dialogue.png' % level)
@@ -366,14 +375,17 @@ if __name__ == '__main__':
     data = os.path.join(os.path.dirname(__file__), '..', 'runtime',
                         'original-game', 'Data')
     pak = Pak(os.path.join(data, 'levels.pak'))
-    # The slice needs a level whose persons actually carry tag-22 prose:
-    # only 8 of the 555 .cs files have any, and l1_3 (the movement scene)
-    # has none - pass --slice l93_4.
+    # Bare run = the movement self-check on l1_3, matching the other modules.
+    # --slice needs a level whose persons actually carry tag-22 prose: only
+    # 8 of the 555 .cs files have any, and l1_3 (the movement scene) has none,
+    # so --slice defaults to l93_4 instead of inheriting the bare default.
     args = [a for a in sys.argv[1:] if not a.startswith('-')]
-    # bare run = movement self-check on l1_3; --slice or an explicit level runs
-    # the full chain. l89_2 etc. have .cs dialogue but no .lvl, so an explicit
-    # level that is not a real scene must fail loudly, not silently no-op.
-    level = args[0] if args else 'l1_3'
+    if args:
+        level = args[0]
+    elif '--slice' in sys.argv:
+        level = 'l93_4'
+    else:
+        level = 'l1_3'
     scene = load_scene(pak, level, pak)
     if '--play' in sys.argv:
         play(scene)
