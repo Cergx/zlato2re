@@ -686,5 +686,11 @@
     "UNIT__UNRESOLVED": "**do NOT assume f2/f3 are grid cell indices.** f2 max is 4022 while the grid is 174x174 = 30276 cells, so f2 is NOT a cell index. MPSZ[0]=4176 is the MHDR **byte** row stride (24*174) and MPSZ[1]=3132 = 18*174. **Whether f2/f3 are byte offsets, a finer unit, or a different lattice is UNKNOWN.** No rendering should assume a scale.",
     "ALSO": "f0,f1 are small (record 0 has f0=0, f1=2). Possibly a type/count pair - **UNVERIFIED, do not name it.**",
     "NEXT": "establish the f2/f3 unit. A cross-level check helps: if the same level family shares a lattice, compare f2/f3 distributions. Then resolve f0/f1 against the object count and BLK_SDSC names."
+  },
+  "LVL_MDSC__FF_SENTINEL_IS_A_SINGLE_OBSERVATION__NOT_A_CONVENTION": {
+    "TEST": "counted 0xFFFFFFFF across all four fields of all 245 records on three levels: f0 0/245, f1 0/245, f2 0/245, **f3 1/245**.",
+    "CORRECTION": "my previous entry said the l2_1 f3 outlier \"matches the absent marker already seen in the cell index\". **That over-claims. One occurrence in 245 records does not establish a sentinel convention** - it is equally consistent with a single degenerate value, a genuine coordinate, or a reserved encoding that simply is unused here. The cell index uses 0xffff in an i16; MDSC is i32 fields. **Do NOT assume the two share a convention.**",
+    "STANDING": "the placement-table reading stands on its own evidence - f2 < MPSZ[0] and f3 < MPSZ[1] hold 245/245 and 244/245, with the one exception being this same value. **That bound is the finding; the sentinel story is not.**",
+    "UNIT_STILL_OPEN": "f2 max 4022 vs a 174x174 = 30276-cell grid, so f2 is not a cell index. MPSZ[0]=4176 is the MHDR byte row stride (24*174) and MPSZ[1]=3132 = 18*174. The f2/f3 UNIT remains UNKNOWN and sets scene scale - resolve before rendering."
   }
 }
