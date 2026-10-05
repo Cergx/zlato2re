@@ -36,6 +36,11 @@ STATIC = ['background.bmp', 'tower_center.bmp', 'palm1.bmp', 'palm2.bmp',
 NOT_PLACED = ['button_down.bmp', 'button_glow.bmp', 'flag1.bmp',
               'flag2.bmp', 'flag3.bmp', 'lights.bmp', 'rag.bmp', 'vent.bmp']
 KEY = (255, 0, 255)
+# Measured: six of the ten key-colour regions in background.bmp are identical
+# 218x56 rectangles at x=657, spaced 90px apart - the six menu buttons. The
+# other four regions are small and unrelated, and are excluded by this size
+# filter rather than by hand-listed coordinates.
+BUTTON_PLATE_SIZE = (218, 56)
 
 
 def load_layer(pak, name):
