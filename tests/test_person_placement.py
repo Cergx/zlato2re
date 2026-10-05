@@ -166,8 +166,19 @@ def test_marker_clusters_match_12x9_predictions():
         clusters.append(comp)
     got = sorted((sum(c[0] for c in k) // len(k), sum(c[1] for c in k) // len(k))
                  for k in clusters)
-    want = sorted((p['x'] * S.PERSON_UNIT[0], p['y'] * S.PERSON_UNIT[1])
-                  for p in scene.persons)
+    # Filter with the SAME bounds/grid predicate render() uses, so an
+    # out-of-bounds person in the fixture cannot fail this for an unrelated
+    # reason.
+    def drawn(p):
+        px, py = p['x'] * S.PERSON_UNIT[0], p['y'] * S.PERSON_UNIT[1]
+        if px >= scene.width or py >= scene.height:
+            return None
+        col, row = scene.cells(px, py)
+        if not (0 <= col < scene.grid_n and 0 <= row < scene.grid_rows):
+            return None
+        return (px, py)
+
+    want = sorted(w for w in (drawn(p) for p in scene.persons) if w is not None)
     assert got == want, 'markers %r != predicted %r' % (got, want)
 
 
