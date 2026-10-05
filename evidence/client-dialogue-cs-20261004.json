@@ -810,5 +810,12 @@
     "WEAK_NON_CIRCUULAR_TEST": "compared each of 25 placement regions against a region at a random coordinate: 25 differ, 0 identical. This shows placements are NOT degenerate, but it is a weak discriminator - most distinct image regions would differ from a random one. **Do not treat it as confirmation of the coordinate mapping.**",
     "STILL_STANDS": "the coordinate mapping itself rests on the paired threshold sweep (2.0-3.2x elevation at every threshold, metric matched on both arms) and the VISUAL crop showing a spider, a crate and a root-covered wall at the first three placements. Those are the load-bearing results, and they are unaffected by this retraction.",
     "ARTIFACT_LOCATION__CORRECTED": "runs/ is **gitignored**, so runs/scene/l1_3_plain.png would NOT survive a clean checkout. The comparison artifact should live in a TRACKED location alongside its evidence entry. Not yet relocated."
+  },
+  "PERSONS_PAK__THE_DYNAMIC_LAYER__BEHAVIOUR_KEYED_ANIMATION_SPRITES": {
+    "FOUND": "**persons.pak is the DYNAMIC layer**: 5212 entries - **4902 .csx (animation sprites), 276 .pad (animation descriptors), 34 .wav**. Sample paths: persons\\l0.a11_cock1\\animation\\die.csx, tb_fun.csx, tb_go.csx, tb_stay.csx. **State names are behaviour-driven**: tb_stay (idle), tb_go (walk), die (death).",
+    "LINKS_TO_EXISTING_WORK": "the path segment l0.a11_cock1 matches the person id scheme already recovered in scripts\\persons (782 files, parsed and evidenced in replay/person_script.py). **The player is a person, so player instantiation resolves a person entry, loads its .pad descriptor and .csx sprites, and draws the current state frames over the decoded static background.**",
+    "NEGATIVE__NOT_PER_LEVEL": "the level-local dynamic candidates do NOT hold: only **84 animated .csx across all 175 levels, and NONE for l1_3** (the 84 are spread over 29 levels, top: l3_3 10, l12_1 9, l3_1 8). **Character sprites come from persons.pak, not from levels.pak.**",
+    "RENDER_PLAN__NOW_COMPLETE_IN_PRINCIPLE": "static layer = layer.jpg at MPSZ resolution (decoded); dynamic layer = persons.pak per-person animation state machines (located). Both halves of the render are now accounted for.",
+    "OPEN": ".pad descriptor format is NOT decoded - it presumably holds per-state frame counts and timing, which is what a renderer needs to pick the right frame. .csx is a magenta-keyed sprite sheet (00010000 then ff00ff00ff00ff00 then pixels). **Next: parse one .pad for a known person.**"
   }
 }
