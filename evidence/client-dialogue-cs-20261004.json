@@ -897,5 +897,12 @@
     "VERDICT": "**this lead is closed: .had is a weapon-class descriptor, NOT the player.** The hypothesis that 7 .had files might cover a 7-piece player body is refuted - they map 1:1 onto the weapon classes, and the largest one (noweapon_thrw, 18152) is the unarmed state.",
     "PLAYER_SEARCH__WHERE_THIS_LEAVES_IT": "ruled out with evidence: the person schema has **no role flag across all 782 scripts**; **782 scripts cover only 269 distinct resources** and **zero of those lack a sprite directory**; engineres hero_generator is UI (162x53 buttons + a 1024x768 panel) with a static baked player body; **wear.pak .had is weapon-class descriptors**. **The player walk animation remains UNLOCATED.** 314 .iad files in wear.pak are still unexamined, as are the .pad descriptors in persons.pak.",
     "ENGINE_CONVENTION__NOTED": "container magics seen so far: PAK , SDB , HAD , BLK_* level tags. **All four use an ASCII magic followed by length/count fields** - one convention across the whole content set."
+  },
+  "CSX__FRAME_DIMENSIONS_NOT_AT_OFFSET_4__INCONCLUSIVE": {
+    "ATTEMPT": "read u16 width/height at offset 4 of 400 persons.pak animation .csx files to look for humanoid-sized frames matching the creation-screen body (~146 x 213 px).",
+    "RESULT__INCONCLUSIVE": "**all 400 returned 255 x 255 - a constant.** So offsets 4-7 are NOT the frame dimensions; they are something else (the header begins 00 01 00 00 ff 00 ff 00 ff 00 ff 00, and ff ff repeating is consistent with a constant field, not a size). **This attempt establishes NOTHING about frame size.**",
+    "HONEST_STATUS": "the hypothesis \"the player reuses one of the 269 NPC sprite sets\" is **UNTESTED, not refuted**. The test failed on its own instrument, not on the hypothesis. **Do not read this as a negative.**",
+    "NEXT": "the .csx container format must be decoded before frame dimensions can be read at all - the header layout is unknown, so a dimension field cannot even be located yet. Related: the 276 .pad animation descriptors in persons.pak are unexamined and would likely declare frame counts and sizes, making them the better entry point.",
+    "METHOD_NOTE": "I sampled 400 files and reported the result without first checking that the field varied. A constant across 400 samples means the offset is wrong - **establish that a field varies before interpreting what it says.**"
   }
 }
