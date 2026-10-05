@@ -920,5 +920,13 @@
     "FRAMING_MAY_DIFFER_PER_FILE": "bear1 opens with FOUR ff ff bytes where cock1 has two, **so the record framing is not assumed shared between files** - another thing I glossed over.",
     "THE_ROUTE": "**the 276 .pad descriptors declare what these fields mean.** persons\\<dir>\\<name>.pad, sizes 7224-14456, magic **\"PAD \"** then 0x22ac, 0x011c, 4, 0x06bc, 85, 16, 41, 37, 13, 33, 0, 0, ... **A per-person descriptor is the right entry point rather than guessing offsets in a sprite header.**",
     "LESSON": "the advisory proposed this as a FALSIFIABLE test - dimensions would have to scale with the creature. It scaled the wrong way and I reported it as passing. **A test that fails is still information; read which way it went before naming the result.**"
+  },
+  "PAD__MAGIC_CONFIRMED__U32_AT_4_IS_A_SECTION_LENGTH_NOT_A_FILE_CLOSURE": {
+    "MEASURED": "all **276 .pad** files carry magic **\"PAD \"**. u32 at offset 4: cock1 8888-byte file -> 8876 (delta 12); bear1 14456-byte file -> 14380 (delta 76). **0 of 276 satisfy u32@4 == len - 8.**",
+    "CORRECTION_TO_MY_EXPECTATION": "I expected the same exact-closure pattern that worked for the PAK index (first b == index end) and .lvl blocks (sum of block lengths == file length). **The delta is 12 for one file and 76 for another, so u32@4 is NOT a whole-file payload length.** It is more likely the length of one SECTION, with a per-file header of varying size. **Do not assume a fixed header.**",
+    "HEADER_SAMPLE": "cock1: PAD | 0x22ac=8876 | 0x011c=284 | 4 | 0x06bc=1724 | 85 | 16 | 41 | 37 | 13 | 33 | 0 | 0. **Zero printable runs** - fully binary, no embedded names.",
+    "WHAT_IS_NOT_ESTABLISHED": "**none of the fields is named.** 284 may be a frame count and 1724 an offset, but nothing ties them to the .csx record table yet, so those remain guesses and are recorded as such.",
+    "ENGINE_CONVENTION": "adds to the shared ASCII-magic family: **PAK , SDB , HAD , PAD **, plus the BLK_ level tags. Five container types, one convention.",
+    "NEXT": "decode the PAD section framing with the same discipline that worked for PAK and .lvl - walk it and require an exact closure before naming any field, and allow for the per-file header size that the 12-vs-76 delta reveals."
   }
 }
