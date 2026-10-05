@@ -832,5 +832,11 @@
     "CONCLUSION": "**the person schema has NO role/player flag. The player is not distinguished from an NPC by any field in a person script.** The player must be defined elsewhere - most likely assembled from equipment (wear.pak, 6830 entries grouped by weapon class) or held engine-side. **This supersedes the withdrawn name-based claim with a properly scoped one.**",
     "SCHEMA_LINK__CONFIRMED": "person scripts link to sprites by **res_name**: scripts\\persons\\l0.a11_cock1.scr declares res_name \"L0.A11_Cock1\" and persons.pak holds persons\\l0.a11_cock1\\{animation,shadows,sounds}. **The script-to-sprite binding is confirmed by content.**",
     "NEXT": "the player resource is NOT a person script. Check wear.pak for a body/equip set, and engineres.pak for a global player resource."
+  },
+  "ENGINERES_HERO_RESOURCES__UI_NOT_PLAYER_SPRITE": {
+    "SURVEYED": "engineres\\hero_states\\ = **30 entries, all .bmp at exactly 464 bytes**, named 001.bmp .. 030.bmp. engineres\\hero_generator\\ = **13 entries**, but\\1l.bmp, 1p.bmp, 2l, 2p, ... at 9772 bytes each, where **l/p are a paired suffix** (light/dark or left/right).",
+    "READING": "**both are UI, not the player in-world sprite.** hero_states is 30 uniform 464-byte images - a state/portrait strip consistent with a character-creation screen, and it matches the 30-entry interaction cursor table recovered earlier. hero_generator\\but\\ with l/p pairs reads as a **button/paperdoll generator** widget. **Neither is a walkable character sprite set** (persons.pak csx files run 57KB-679KB).",
+    "STATUS__PLAYER_SPRITE_STILL_UNLOCATED": "the player in-world sprite has NOT been found. Ruled out so far, each by evidence rather than by name: persons.pak has no player entry by NAME (withdrawn as unscoped); the person schema has NO role flag across all 782 scripts (content-based, scoped); engineres hero_states/hero_generator are UI by size and naming pattern. wear.pak (6830 entries, grouped by weapon class) is the remaining untested candidate - the body may be assembled from equipment.",
+    "METHOD_NOTE": "these two subtrees were visible in my own earlier engineres histogram and I waved them through as \"UI\". **A subtree whose name says hero is exactly the kind of thing not to file by name** - the same error as the persons.pak name search, in the opposite direction."
   }
 }
