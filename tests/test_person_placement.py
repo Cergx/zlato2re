@@ -15,7 +15,7 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                 '..', 'replay'))
 
-from scene_render import load_scene, Pak          # noqa: E402
+from scene_render import load_scene, Pak, PERSON_UNIT          # noqa: E402
 
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                     '..', 'runtime', 'original-game', 'Data')
@@ -25,7 +25,11 @@ SCRIPT_RE = re.compile(
     + re.escape(BACK) + '([^' + re.escape(BACK) + ']+)'
     + re.escape(BACK) + 'scripts' + re.escape(BACK), re.I)
 
-PERSON_UNIT = (12, 9)
+# PERSON_UNIT is imported from scene_render at module scope below, so the
+# test can never drift from the constant the renderer actually uses.
+DRAW_LEVEL = 'l6_2'
+RING_PX = 60          # magenta ring pixels at radius 5, width 2 (measured)
+EXPECT_MARKER_PX = 480  # l6_2 at 12x9: 8 in-grid persons x 60 - absolute, not derived
 OUTLIER = 'l29_2'
 
 
@@ -88,13 +92,15 @@ def test_persons_land_on_non_void_at_12x9():
 
 
 def test_draw_persons_is_gated_and_draws_neutral_markers():
-    """A/B: DRAW_PERSONS=False must paint zero marker pixels; True must paint
-    some, and only for persons inside the grid. Appearance is NOT solved."""
+    """Controlled A/B on a NAMED level (not rows[0], whose identity depends on
+    pak sort order). Asserts the exact marker count, so a change that draws a
+    subset - or draws at 2x - fails instead of passing on `> 0`."""
     import scene_render as S
     from PIL import Image
-    rows = list(collect())
-    assert rows, 'no levels'
-    level, persons, scene = rows[0]
+    lv = Pak(os.path.join(BASE, 'levels.pak'))
+    scene = load_scene(lv, DRAW_LEVEL, lv)
+    persons = scene.persons
+    assert persons, 'fixture level has no persons'
 
     def magenta(path):
         S.render(scene, path, scale=1)
@@ -103,18 +109,24 @@ def test_draw_persons_is_gated_and_draws_neutral_markers():
         return sum(1 for y in range(im.height) for x in range(im.width)
                    if px[x, y] == S.PERSON_MARK)
 
+    in_grid = [p for p in persons
+               if p['x'] * S.PERSON_UNIT[0] < scene.width
+               and p['y'] * S.PERSON_UNIT[1] < scene.height
+               and scene.cells(p['x'] * S.PERSON_UNIT[0],
+                               p['y'] * S.PERSON_UNIT[1])[0] < scene.grid_n]
+    assert in_grid, 'no in-grid persons to draw'
+    # ABSOLUTE, measured at 12x9 on l6_2: 8 in-grid persons x 60 ring px = 480.
+    # Deliberately NOT derived from len(in_grid): that would be scale-invariant
+    # and would pass at any scale, which is exactly the regression to catch.
+    expect = EXPECT_MARKER_PX
+
     S.DRAW_PERSONS = False
     try:
         assert magenta('.tmp/_p_off.png') == 0, 'markers leaked with flag off'
         S.DRAW_PERSONS = True
         on = magenta('.tmp/_p_on.png')
-        assert on > 0, 'flag on but nothing drawn'
-        in_grid = [p for p in persons
-                   if p['x'] * S.PERSON_UNIT[0] < scene.width
-                   and p['y'] * S.PERSON_UNIT[1] < scene.height
-                   and scene.cells(p['x'] * S.PERSON_UNIT[0],
-                                   p['y'] * S.PERSON_UNIT[1])[0] < scene.grid_n]
-        assert in_grid, 'no in-grid persons to draw'
+        assert on == expect, 'drew %d marker px, expected %d (%d persons x %d)' \
+            % (on, expect, len(in_grid), RING_PX)
     finally:
         S.DRAW_PERSONS = False
 
