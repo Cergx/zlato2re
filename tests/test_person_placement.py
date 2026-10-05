@@ -354,15 +354,12 @@ def test_person_anim_and_cell_constants_are_really_observable():
 # grid change becomes a measurable diff instead of an ad-hoc script. The
 # helper was flipped twice this session on throwaway scripts and one set of
 # numbers was misread; this test exists so that cannot recur silently.
-NONE_PERSONS = frozenset(['l0.a22_hen1', 'l0.a23(b)_ciplenok', 'l0.a23_hen2', 'l0.a_rat'])
+NONE_PERSONS = frozenset()  # was 4 before the pad header was used directly
 PAD_DISAGREEMENTS = frozenset([
-    'l0.p1012_desperado_noji', 'l0.p1023_katorjnik', 'l0.p1047_intercaptain01',
     'l0.p1057_fishermen_male03', 'l0.p1061_hunters_male03',
     'l0.p1073_travellers_male02', 'l0.p1082_assasins_male01',
     'l0.p1108_pirates_male03', 'l0.p1131_inhabitans03',
     'l0.p1142_rich_inhabitansm04', 'l0.p1159_firefighters_male03',
-    'l0.p1167_otmorozki_male06', 'l0.p1175_peasants_male01',
-    'l0.p1178_peasants_male05', 'l0.p1195_steep_mafia_male02',
 ])
 
 
@@ -383,8 +380,9 @@ def test_grid_corpus_contract_is_unchanged():
     none, dis = set(), set()
     for person, name in tb.items():
         c = decode(pp.read(name))
-        g = S.person_sheet_grid(c.pixels, c.width, c.height,
-                                pad_cols=S.pad_cols(pp, person))
+        g = (S.pad_grid(pp, person, c.width, c.height)
+             or S.person_sheet_grid(c.pixels, c.width, c.height,
+                                    pad_cols=S.pad_cols(pp, person)))
         if not g:
             none.add(person)
             continue

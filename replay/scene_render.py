@@ -200,6 +200,35 @@ def _appearance_paks():
                             Pak(os.path.join(data, 'persons.pak')))
     return _APPEARANCE_PAKS
 
+def pad_grid(pak, res_name, width, height):
+    """Grid derived DIRECTLY from the .pad, or None.
+
+    The pad header is authoritative for frames, not a hint:
+      u16 @52 == frame_count * 8      (validated corpus-wide, 254/272)
+      u32 @24 == columns              (12 for humans, 16 for small animals)
+    so rows = frames / cols, and the cell is width/cols by height/rows.
+    No blob counting and no enumeration are involved. Derived this way the grid
+    is valid for 268 of 276 tb_stay persons; the blob helper alone got 4 of
+    those wrong (returning None, or a degenerate 185px-tall cell).
+    """
+    import struct
+    back = chr(92)
+    key = 'persons' + back + res_name + back + res_name + '.pad'
+    if key not in pak.by_name:
+        return None
+    raw = pak.read(key)
+    if len(raw) < 54 or raw[:4] != b'PAD ':
+        return None
+    cols = struct.unpack_from('<I', raw, 24)[0]     # u32[5]
+    frames = struct.unpack_from('<H', raw, 52)[0] // 8
+    if not (cols and frames and frames % cols == 0 and width % cols == 0):
+        return None
+    rows = frames // cols
+    if not rows or height % rows:
+        return None
+    return cols, rows, width // cols, height // rows
+
+
 def person_sheet_grid(pixels, width, height, min_area=200,
                       pad_cols=None):
     """Derive (cols, rows, cell_w, cell_h) for a person CSX sprite sheet.
@@ -343,8 +372,11 @@ def person_frame(pak, res_name, anim=None, cell=None):
         return None
     from csx import decode as _csx_decode
     c = _csx_decode(pak.read(key))
-    grid = person_sheet_grid(c.pixels, c.width, c.height,
-                            pad_cols=pad_cols(pak, res_name))
+    # The .pad header is authoritative, so use it directly when it is
+    # self-consistent; fall back to blob-derived grids only when it is not.
+    grid = (pad_grid(pak, res_name, c.width, c.height)
+            or person_sheet_grid(c.pixels, c.width, c.height,
+                                 pad_cols=pad_cols(pak, res_name)))
     if not grid:
         return None
     cols, rows, fw, fh = grid
