@@ -352,6 +352,19 @@ def pad_cols(pak, res_name):
     return struct.unpack_from('<I', raw, 24)[0]   # u32[5], not u32[4]
 
 
+def person_grid(pak, res_name, anim, sheet):
+    """The one place a person sheet grid is chosen. Both the renderer and the
+    tests call this, so a change to the selection cannot leave the frozen
+    corpus contract green while the renderer behaves differently.
+
+    The .pad header is authoritative, so use it directly when self-consistent;
+    fall back to blob-derived grids only when it is not.
+    """
+    return (pad_grid(pak, res_name, sheet.width, sheet.height)
+            or person_sheet_grid(sheet.pixels, sheet.width, sheet.height,
+                                 pad_cols=pad_cols(pak, res_name)))
+
+
 def person_frame(pak, res_name, anim=None, cell=None):
     """Return an RGBA Image of one cell of a person animation sheet, or None.
 
@@ -372,11 +385,7 @@ def person_frame(pak, res_name, anim=None, cell=None):
         return None
     from csx import decode as _csx_decode
     c = _csx_decode(pak.read(key))
-    # The .pad header is authoritative, so use it directly when it is
-    # self-consistent; fall back to blob-derived grids only when it is not.
-    grid = (pad_grid(pak, res_name, c.width, c.height)
-            or person_sheet_grid(c.pixels, c.width, c.height,
-                                 pad_cols=pad_cols(pak, res_name)))
+    grid = person_grid(pak, res_name, anim, c)
     if not grid:
         return None
     cols, rows, fw, fh = grid

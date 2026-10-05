@@ -380,9 +380,7 @@ def test_grid_corpus_contract_is_unchanged():
     none, dis = set(), set()
     for person, name in tb.items():
         c = decode(pp.read(name))
-        g = (S.pad_grid(pp, person, c.width, c.height)
-             or S.person_sheet_grid(c.pixels, c.width, c.height,
-                                    pad_cols=S.pad_cols(pp, person)))
+        g = S.person_grid(pp, person, 'tb_stay', c)
         if not g:
             none.add(person)
             continue
