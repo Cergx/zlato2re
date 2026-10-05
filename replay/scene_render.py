@@ -3,7 +3,10 @@
 Pipeline (all links evidenced in AUTONOMOUS_RE_STATE.md):
     levels.pak -> levels/lvl/<level>.lvl   block walk, exact closure
       BLK_MPSZ -> (W, H)                   lightmap dimensions
-      BLK_MHDR -> N x N macro-cell grid, 24x18 sub-cells each
+      BLK_MHDR -> cols x rows macro-cell grid, 24x18 sub-cells each, where
+                   cols = ceil(W/24) and rows = ceil(H/18) (175/175 levels).
+                   NOT n x n - that form held for only 99/175 and l1_3 is
+                   square by coincidence, which is how the error survived.
       BLK_MDSC -> placements [f0 flag][f1 id][f2 x][f3 y]
     levels/pack/<level>/bitmaps/layer.jpg  the baked scene, exactly W x H
 
@@ -331,15 +334,33 @@ def _self_check():
     lv = Pak(os.path.join(base, 'levels.pak'))
     pk = Pak(os.path.join(base, 'levels.pak'))
     scene = load_scene(lv, 'l1_3', pk)
-    print('%s: n=%d lightmap=%dx%d placements=%d'
-          % (scene.name, scene.grid_n, scene.width, scene.height, len(scene.placements)))
+    print('%s: cols=%d rows=%d lightmap=%dx%d placements=%d'
+          % (scene.name, scene.grid_n, scene.grid_rows, scene.width,
+             scene.height, len(scene.placements)))
     assert scene.width == 4176 and scene.height == 3132, (scene.width, scene.height)
-    assert scene.grid_n == 174, ('grid_n', scene.grid_n)
+    # l1_3 is 174x174 - square by coincidence, which is how the old n*n reading
+    # survived. The square case is asserted here, but the NON-square case is what
+    # actually discriminates, so it is asserted too.
+    assert scene.grid_n == 174 and scene.grid_rows == 174, \
+        ('l1_3 grid', scene.grid_n, scene.grid_rows)
     assert len(scene.placements) == 61, ('placements', len(scene.placements))
+    assert len(scene.void_mask) == scene.grid_rows, \
+        ('void mask rows', len(scene.void_mask), scene.grid_rows)
+    assert len(scene.void_mask[0]) == scene.grid_n, \
+        ('void mask cols', len(scene.void_mask[0]), scene.grid_n)
     for p in scene.placements:
         assert p['x'] < scene.width and p['y'] < scene.height, p
         col, row = scene.cells(p['x'], p['y'])
-        assert col < scene.grid_n and row < scene.grid_n, (col, row)
+        assert col < scene.grid_n and row < scene.grid_rows, (col, row)
+
+    # A non-square level discriminates every square assumption. l13_2 is 43x46.
+    ns = load_scene(lv, 'l13_2', pk)
+    assert ns.grid_n == 43 and ns.grid_rows == 46, \
+        ('l13_2 grid should be 43x46', ns.grid_n, ns.grid_rows)
+    assert ns.grid_n != ns.grid_rows, 'control needs a non-square level'
+    assert len(ns.void_mask) == 46 and len(ns.void_mask[0]) == 43, \
+        ('l13_2 void mask shape', len(ns.void_mask), len(ns.void_mask[0]))
+    print('l13_2 non-square control: %dx%d OK' % (ns.grid_n, ns.grid_rows))
     out = render(scene, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                      '..', '.tmp', 'scene_l1_3.png'), scale=4)
     print('rendered ->', out)
