@@ -936,5 +936,12 @@
     "ARBITER_NOT_YET_FOUND": "**no offset set has been found that consumes a .pad file exactly.** Per both reviews, no field may be named until that closure exists across several files. **Nothing in this file is named.**",
     "METHOD_NOTE": "I was about to let a 7-value run sit next to a 4-item list and rationalise an alignment. **The arithmetic was 7 != 4; record the failure rather than fitting the theory to it.** This is the pattern of the whole session - a theory adjusted to fit rather than dropped when it fails.",
     "STATE": "PAD magic confirmed across all 276 files; **field semantics UNNAMED**. player walk animation still unlocated."
+  },
+  "PAD__FRAME_COUNT_HYPOTHESIS_IS_UNTESTED_NOT_FALSIFIED": {
+    "RETRACTS_MY_LAST_ENTRY": "my previous entry declared the per-state frame-count reading FALSIFIED because cock1 has 4 animation states and the .pad small-value run held 7 values. **That test was invalid.** **The hypothesis is UNTESTED, not falsified.**",
+    "WHY_THE_TEST_WAS_INVALID": "**none of the 4902 .csx files has a sibling .pad** - verified across the whole archive. **The 276 .pad files are ONE PER PERSON** (persons\\<dir>\\<name>.pad), not one per animation state. So the state records must live INSIDE a single .pad, and I have not established where the state section begins. **Comparing \"the first run of small values\" against a 4-item list was never a valid test** - I compared a window I had not located.",
+    "WHAT_IS_ACTUALLY_KNOWN": "276 .pad files, one per person, magic \"PAD \", fully binary, 7,224 to 14,456 bytes. **No field is named and no framing is established.** u32@4 fits len-12 for cock1 but len-76 for bear1, and u32@8 exceeds the bear file entirely, so neither is a simple length or offset.",
+    "METHOD_NOTE": "**this is the second time today I compared the wrong window and declared the conclusion from it.** The first was reading 255x255 at the wrong .csx offset. The rule that prevents both: **identify the record framing BEFORE comparing counts against it.** A count matched to a window you have not located is not a test.",
+    "STATE": "player walk animation still unlocated; .pad semantics unnamed. The next step is to find an offset set that closes a .pad exactly, then locate the per-state section within it."
   }
 }
