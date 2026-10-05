@@ -98,19 +98,28 @@ def load_scene(pak_levels, level_name, pak_pack):
     scene = Scene(level_name, (w, h))
     scene.grid_n = n
 
-    # Decode the BLK_MHDR cell grid: [u32 n][u32 n][n*n cells of 24 bytes],
-    # unit [i16 value][i16 flag][i16 index], index 0xffff = absent.
+    # BLK_MHDR layout verified by closure, not assumption (see below).
+    # BLK_MHDR closes exactly: 8 + n*n*24 bytes. Each 24-byte cell is FOUR
+    # 6-byte units of [i32 value][i16 index]; index -1 (0xffff) = absent.
+    # Reading the cell as one <3h triple splits the i32 value across two
+    # fields, so 'value' and 'flag' were garbage; only byte 4 was the index.
+    assert len(mhdr.data) == 8 + n * n * 24, 'BLK_MHDR size mismatch'
     scene.cells_index = {}
     if mhdr and n:
-        stride = struct.unpack_from('<I', mhdr.data, 4)[0]
         for cy in range(n):
             for cx in range(n):
                 off = 8 + (cy * n + cx) * 24
-                if off + 24 > len(mhdr.data):
-                    continue
-                value, flag, index = struct.unpack_from('<3h', mhdr.data, off)
+                units = []
+                for u in range(4):
+                    base = off + u * 6
+                    value = struct.unpack_from('<i', mhdr.data, base)[0]
+                    index = struct.unpack_from('<h', mhdr.data, base + 4)[0]
+                    units.append((value, index))
                 scene.cells_index[(cx, cy)] = {
-                    'value': value, 'flag': flag, 'index': index}
+                    'units': units,
+                    'value': units[0][0],
+                    'index': max(u[1] for u in units),
+                }
 
     mdsc = lvl.first('BLK_MDSC')
     if mdsc:
