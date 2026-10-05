@@ -845,5 +845,12 @@
     "CONFIRMS_PREVIOUS_READING": "this upgrades the previous \"reads as a button/paperdoll generator\" inference to a structural fact. **The player in-world sprite is NOT here.**",
     "STILL_UNLOCATED": "the player walkable sprite remains unlocated. Ruled out: persons.pak (no role flag in any of 782 scripts, content-based); engineres hero_states (30 x 464-byte uniform images, a portrait strip) and hero_generator (button set, confirmed above). **wear.pak (6830 entries, grouped by weapon class) is the last untested candidate** - the player body may be assembled from worn equipment.",
     "NOTE": "hero_states was ALSO only inferred, though its 30 uniform 464-byte entries are far less ambiguous than a name. It has not been decoded pixel-wise."
+  },
+  "ENGINERES_HERO_GENERATOR_MAIN__FULL_SCREEN_PANEL_1024x768": {
+    "MEASURED": "**engineres\\hero_generator\\main.bmp is 1024 x 768 px at 8bpp**, 787,512 bytes. Extracted to .tmp/hg_main.bmp.",
+    "INTERPRETATION": "**1024 x 768 is the game screen resolution** - the same 1024x768 recorded for the native runtime capture. **It is a FULL-SCREEN panel, the character-generator screen background.** Not a character body sprite.",
+    "METHOD_NOTE": "**my previous entry asserted \"the generator panel background\" without measuring the header.** A review noted the file exceeds the largest persons.pak sprite (679 KB) and suggested ~887x887 - **that arithmetic was wrong** (it assumed file size implies dimensions for a padded BMP); the real header says 1024x768. **The question was right even though the predicted number was wrong - always read the header.**",
+    "CONSEQUENCE": "hero_generator is confirmed UI end to end: but\\ holds 12 button states at 162x53 (ok/close captions), and main.bmp is the 1024x768 screen behind them. **The player walkable sprite is NOT in engineres.**",
+    "STILL_UNLOCATED": "player sprite still unfound. Ruled out with evidence: persons.pak (no role flag across 782 scripts), engineres hero_generator (buttons + full-screen panel). **wear.pak (6830 entries, grouped by weapon class) remains the last untested candidate.**"
   }
 }
