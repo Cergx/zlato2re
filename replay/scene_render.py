@@ -255,6 +255,46 @@ def person_sheet_grid(pixels, width, height, min_area=200):
             return cols, rows, cw, ch
     return None
 
+# Which animation to draw, and which cell within it. BOTH ARE PLACEHOLDERS:
+# frame order, direction and timing come from the undecoded .pad, so this is a
+# named default that is visibly labelled, NOT native ground truth.
+PERSON_ANIM = 'tb_stay'
+PERSON_CELL = 0
+
+
+def person_frame(pak, res_name, anim=PERSON_ANIM, cell=PERSON_CELL):
+    """Return an RGBA Image of one cell of a person animation sheet, or None.
+
+    res_name is the lowercased res_name from the person .scr definition.
+    Uses the EXISTING csx decoder and the ESTABLISHED consumer convention
+    (BGRA palette, alpha inverted as 255-a, -1 transparent).
+    """
+    from PIL import Image
+    back = chr(92)
+    key = ('persons' + back + res_name + back + 'animation' + back
+           + anim + '.csx')
+    if key not in pak.by_name:
+        return None
+    from csx import decode as _csx_decode
+    c = _csx_decode(pak.read(key))
+    grid = person_sheet_grid(c.pixels, c.width, c.height)
+    if not grid:
+        return None
+    cols, rows, fw, fh = grid
+    if not (0 <= cell < cols * rows):
+        return None
+    im = Image.new('RGBA', (fw, fh), (0, 0, 0, 0))
+    px = im.load()
+    ox, oy = (cell % cols) * fw, (cell // cols) * fh
+    for y in range(fh):
+        for x in range(fw):
+            v = c.pixels[(oy + y) * c.width + ox + x]
+            if v == -1:
+                continue
+            pal = c.palette[v]
+            px[x, y] = (pal[2], pal[1], pal[0], 255 - pal[3])
+    return im
+
 
 def load_scene(pak_levels, level_name, pak_pack, scripts_pak=None,
                persons_pak=None):
@@ -452,12 +492,15 @@ def render(scene, path, scale=None, debug=False):
                            outline=DEBUG_MARK, width=1)
 
     if DRAW_PERSONS and scene.persons:
-        # NEUTRAL markers only. Appearance is UNKNOWN - persons.pak has not been
-        # decoded - so drawing the hero sprite here would imply person rendering is
-        # solved when only placement is. px/py apply the 12x9 inference; raw
-        # coordinates must never reach cells() or the marker lands at 2x.
-        # Radius grows with the downscale factor so a marker still reads at
-        # scale=4 (NEAREST) instead of collapsing to ~3 px per person.
+        out = out.convert('RGBA')
+        # Draw the REAL sprite when one resolves, else the neutral marker.
+        # Composited 1:1 - the existing out.resize() at the end handles the
+        # downscale, so the sprite must NOT be pre-resized or upscaled.
+        # px/py are the 12x9 placement point, used as the sprite's FEET anchor.
+        # PERSON_ANIM/PERSON_CELL are named PLACEHOLDERS: frame order and
+        # timing are UNKNOWN until the .pad is decoded.
+        pp = _appearance_paks()[1]
+        cache = {}
         rad = 5 * (scale or 1)
         wid = 2 * (scale or 1)
         pd = ImageDraw.Draw(out)
@@ -468,8 +511,18 @@ def render(scene, path, scale=None, debug=False):
             col, row = scene.cells(px, py)
             if not (0 <= col < scene.grid_n and 0 <= row < scene.grid_rows):
                 continue
-            pd.ellipse([px - rad, py - rad, px + rad, py + rad],
-                       outline=PERSON_MARK, width=wid)
+            res = p.get('res_name')
+            if res and res not in cache:
+                cache[res] = person_frame(pp, res)
+            sprite = cache.get(res) if res else None
+            if sprite is not None:
+                out.alpha_composite(
+                    sprite.convert('RGBA'),
+                    (max(px - sprite.width // 2, 0),
+                     max(py - sprite.height, 0)))
+            else:
+                pd.ellipse([px - rad, py - rad, px + rad, py + rad],
+                           outline=PERSON_MARK, width=wid)
     if scale and scale != 1:
         out = out.resize((out.width // scale, out.height // scale), Image.NEAREST)
     out.save(path)
