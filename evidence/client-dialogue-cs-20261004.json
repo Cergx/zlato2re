@@ -1086,5 +1086,11 @@
     "WHY_THE_CONTROL_MATTERED": "19 of 59 f1 values matched on l1_3 alone, which looks like a strong hit rate. **Only the random control showed it was noise.** Without it this would have been recorded as a working placement key - the same shape of mistake as the .csx 14,004-in-range result.",
     "CONCLUSION": "**f1 remains UNEXPLAINED and is not a dialogue key.** Placement-to-dialogue addressing is therefore **STILL UNRESOLVED**. It is not in BLK_MDSC.f1, not in person .scr contents (0 of 782 reference dialogue), and not by filename stem for 441 of 782 persons.",
     "REMAINING_LEVERS": "either (a) the 441 unmatched persons join under a rule not yet found - e.g. restricted to the scene directory matching their level prefix, since 64 stems are scene variants - or (b) the mapping lives in the engine binary and must be decoded there. **Neither attempted.**"
+  },
+  "LVL__F1_AND_PNNN_ARE_DIFFERENT_ID_SPACES__COINCIDENCE_CONFIRMED": {
+    "RESOLVING_THE_SPECIFIC_MATCHES": "on l1_3, 19 of 61 placements have an f1 that coincides with a dialogue pNNN id. Resolving them individually shows they are unrelated: **f1=10 -> l15.p10_plenenny_plotnic**, **f1=12 -> l15.p12_svetlograd_bandit2**, **f1=13 -> l89_2.p13_zazabornaya_starosta1**. **None of these belongs to l1_3, and several share only the level l15 or l89.** The matches are coincidence, exactly as the random control indicated.",
+    "ID_SPACES_DIFFER__STRUCTURAL_ARGUMENT": "**f1 is a GLOBAL id - 156 distinct values across 174 levels - while pNNN is a PER-CHARACTER id scoped to one person script.** These are different id spaces by construction. **A global placement id cannot address a per-character resource id**, which is evidence against f1 being the dialogue key independent of the rate measurement.",
+    "COMBINED": "the rate test (**32.4 percent vs a 28.5 percent random control**) and the structural argument (**global vs per-character id space**) agree. **f1 is not the dialogue key.**",
+    "CONSEQUENCE": "**placement-to-dialogue addressing remains UNRESOLVED.** It is ruled out in .scr contents (0 of 782), in filename stems for 441 of 782 persons, and now in BLK_MDSC.f1. **What remains is either a scene-scoped join rule or the engine binary.**"
   }
 }
