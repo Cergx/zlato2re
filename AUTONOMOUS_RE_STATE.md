@@ -567,6 +567,22 @@ corpus and native binary can promote anything.
    **DO NOT regress the standing conclusion: DXWnd proxying `IDirectDrawSurface7`
    does not prove the native renderer is DirectDraw 7.**
 
+## OPEN / UNKNOWN — authoritative list (these are NOT resolved)
+
+**SEPARATE MDSC CSX PAINT PATH — UNKNOWN.** The investigated MDSC geometry/visibility path is CLOSED, and that path performs native rectangle clipping with no observed bitmap, surface, blit or graphics import. **That does NOT prove that MDSC-referenced CSX bitmap pixels are never painted** — a separate consumer/path may still consume or paint those pixels, and **no such separate paint path has yet been proven OR refuted.** Keep the guard: **DO NOT write "the MDSC bitmap is never painted."**
+
+The remaining open items, none of which are settled:
+
+1. **CALLER CELL-INDEX MAPPING — OPEN fidelity gap.** The native caller cell array is unmapped, so `compositor.default_cell_of` is a documented ASSUMPTION and the clip is an identity transform on the shipped corpus. Not automatically the next task; promote only if visibly observable.
+2. **SEPARATE MDSC CSX PAINT PATH — UNKNOWN.** As above.
+3. **OPCODE 106 NATIVE PIXEL SEMANTICS — UNKNOWN.** TS vs C# previous-pixel side effect, switchable, 5678/5702 files, median 1.04% of pixels. Opcode 107 is absent from the entire corpus and needs no branch.
+4. **`alt\` PRECEDENCE — UNKNOWN.** 157 alt files decode and all have a same-named plain partner; which revision native loads is not established. No override rule; do not invent one.
+5. **193 OUT-OF-BOUNDS PLACEMENTS — UNKNOWN.** 3.9% of records. Handled by the negative branch, which shows they are clipped rather than dropped — **not that they are valid.**
+6. **OGG-STEM -> DISPLAYED-SENTENCE MAPPING — UNKNOWN.** 62 Kotar stems are keys; the displayed sentences appear in no parsed `.cs` and no filename.
+7. **TIER B — DEFERRED SECONDARY.** Whether native ever opens the six Tier B files. Demoted; not the highest-value action.
+8. **MHDR CELL PREDICATE — UNKNOWN.** The 24-byte cell is four 6-byte `[i32 value][i16 index]` units; the predicate is not established, so no walkability claim is made.
+9. **GRAPHICS BACKEND — UNKNOWN.** DXWnd proxying `IDirectDrawSurface7` does NOT prove the native renderer is DirectDraw 7.
+
 ## Todo/status tool is NOT a planning authority
 
 **The OMP todo/status surface is NON-AUTHORITATIVE for planning.** Observed on 2026-10-05: `done` operates by internal pointer/order rather than by named item, so a batched partial-completion call marked ALL items done including items that were deliberately left open; and `rm` cleared the entire list rather than only the selected items. It also reverted to a stale pre-session list afterwards.
