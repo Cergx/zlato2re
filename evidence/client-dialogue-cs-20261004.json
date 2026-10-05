@@ -960,5 +960,15 @@
     "ARBITER": "**no field is named until an offset set consumes a .pad EXACTLY.** That closure has been found for PAK (first b == index end), for .lvl (block lengths sum to file length) and for BLK_MDSC (4 + count*16 == len). **The same standard applies here and has not yet been met.**",
     "WHY_THIS_STANDARD_MATTERS": "**the two formats that yielded instantly (.lvl, BLK_MDSC) both closed exactly; the ones that resisted (.csx frame fields, .pad layout) both failed when I guessed a layout instead of deriving one. Exact consumption is the arbiter that has worked every time it has been applied.**",
     "STATE": "player walk animation unlocated. .pad semantics unnamed by design until the closure exists. No further .pad field guessing."
+  },
+  "PAD__CSX_SIZE_MAPPING_HYPOTHESIS_ELIMINATED": {
+    "TEST": "cock1 .csx sizes vs the .pad small-value run, paired as (big, small) from index 1.",
+    "CSX_SIZES": "die 168517, tb_fun 14657, tb_go 28139, tb_stay 14739. (These are uncompressed usize values from the archive index, NOT file sizes on disk.)",
+    "PAD_RUN": "[8876, 284, 4, 1724, 85, 16, 41, 37, 13, 33, 0, 0, 640, 7]",
+    "PAIRS": "[(284,4), (1724,85), (16,41), (37,13), (33,0), (0,640)] - small members [4, 85, 41, 13, 0, 640]",
+    "RESULT": "**none of [4, 85, 41, 13, 0, 640] matches any cock1 .csx size or any rank among them.** **The .pad-to-.csx size mapping hypothesis is ELIMINATED - not merely unsupported.** One pass, decisively.",
+    "ALSO_KILLS_MY_BIG_SMALL_FRAMING": "index-1 pairing yields **(16, 41)** where BOTH members are small, so **(big, small) is not the record shape either.** The large/small alternation I described is not two-field records - the values are a single sequence of mixed-width fields and the alternation is an artifact of which numbers happen to be big.",
+    "LEAD": "**the .csx frame-table values from tb_go are (16456, 168), (6184, 120), (20579, 139), (23680, 168)** - those magnitudes sit in the same range as the .csx usize values, and 168 appears in both. **The .pad may INDEX INTO the .csx record table rather than duplicating it.** NOT TESTED - and per the standing rule, no field is named until an offset set consumes a file exactly.",
+    "STOP_RULE_STANDS": "no .pad field is named until an offset set consumes a .pad exactly. That closure exists for PAK, .lvl and BLK_MDSC; it does not yet exist for .pad or .csx, and those are the two formats where guessing has repeatedly produced wrong readings."
   }
 }
