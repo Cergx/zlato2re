@@ -96,6 +96,66 @@ def render(scene, path, scale=None):
     return out.size
 
 
+# Player body, in main.bmp screen coordinates. Region measured by reading the
+# creation screen: the full-body figure spans x 67..213, y 360..573.
+PLAYER_BOX = (67, 360, 214, 574)
+
+
+def load_player_bmp(data):
+    """Crop the player figure out of the hero_generator creation screen."""
+    from PIL import Image
+
+    img = Image.open(io.BytesIO(data)).convert('RGBA')
+    body = img.crop(PLAYER_BOX)
+    # The screen is 8bpp; the figure is keyed by the UI background colour.
+    bg = body.getpixel((0, 0))[:3]
+    px = body.load()
+    w, h = body.size
+    for yy in range(h):
+        for xx in range(w):
+            if px[xx, yy][:3] == bg:
+                px[xx, yy] = (0, 0, 0, 0)
+    return body
+
+
+def render_with_player(scene, path, player_x, player_y, scale=None):
+    """Render the scene with the player figure composited at (x, y).
+
+    player_x/player_y are pixel coordinates in the same space as BLK_MDSC
+    placements. The figure's feet anchor at that point.
+    """
+    from PIL import Image, ImageDraw
+
+    if scene.lightmap_bytes is None:
+        raise ValueError('no layer.jpg for %s' % scene.name)
+    base = Image.open(io.BytesIO(scene.lightmap_bytes)).convert('RGB')
+    if base.size != (scene.width, scene.height):
+        raise ValueError('layer.jpg is %s but MPSZ says %s'
+                         % (base.size, (scene.width, scene.height)))
+
+    out = base.copy()
+    draw = ImageDraw.Draw(out)
+    for p in scene.placements:
+        x, y = p['x'], p['y']
+        draw.rectangle([x, y, x + SUB_X - 1, y + SUB_Y - 1],
+                       outline=(0, 255, 0), width=1)
+
+    base_dir = os.path.join(os.path.dirname(__file__), '..', 'runtime',
+                            'original-game', 'Data')
+    hp = Pak(os.path.join(base_dir, 'engineres.pak'))
+    bmp = hp.read('engineres' + '\\' + 'hero_generator' + '\\' + 'main.bmp')
+    body = load_player_bmp(bmp)
+
+    px = player_x - (body.width // 2)
+    py = player_y - body.height
+    out.paste(body, (px, py), body)
+
+    if scale and scale != 1:
+        out = out.resize((out.width // scale, out.height // scale), Image.NEAREST)
+    out.save(path)
+    return out.size, body.size, (px, py)
+
+
 def _self_check():
     base = os.path.join(os.path.dirname(__file__), '..', 'runtime', 'original-game', 'Data')
     lv = Pak(os.path.join(base, 'levels.pak'))
