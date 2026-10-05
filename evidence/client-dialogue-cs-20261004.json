@@ -824,5 +824,13 @@
     "ALSO_UNSOURCED": "I wrote that l0.p1016_glavni_g_k is a \"main quest giver\". **That was inferred from the NAME** (glavni = main/chief in Serbian; g_k plausibly a character initial) and is exactly as unfounded as inferring a role from a name would be. **Do not name NPC roles from names.**",
     "WHAT_IS_MEASURED_AND_STANDS": "the structural facts are independent of any naming and survive: (1) each persons.pak directory has exactly three subtrees - **animation**, **shadows**, **sounds** - so every state carries a matching shadow set; (2) .csx files are multi-frame, scaling 57,864 bytes for l0.a11_cock1 tb_go vs 679,311 for l0.a1_bear1 tb_go, 12x for the same state name.",
     "HOW_TO_SETTLE": "**check the person scripts, not the names.** scripts\\persons has 782 parsed files (replay/person_script.py) with a res_name and a weapon/trade_panel/ai block; a role or player flag there is real evidence. Otherwise check engineres.pak and wear.pak for a player resource. **The current state of knowledge is UNKNOWN - neither \"the player is a person\" nor \"the player is not\" has been established.**"
+  },
+  "PERSONS_SCHEMA__NO_ROLE_FLAG__PLAYER_IS_NOT_DISTINGUISHED_IN_PERSON_SCRIPTS": {
+    "METHOD": "**content-based, not name-based.** Read all **782** scripts\\persons\\*.scr from scripts.pak and extracted every top-level key.",
+    "MEASURED": "**only 27 distinct keys across all 782 scripts**, and the rarest are all near-universal: skills 782, magic 782, trade_panel 755, change/repair/charging/identification/take_off_curse 755 each, ai 754, battle_magic_use/life_escape/life_heating 754 each. **No rare or outlier key exists** that could serve as a role discriminator.",
+    "NEGATIVE": "**zero of 782 scripts mention hero, player or actor anywhere in their text.**",
+    "CONCLUSION": "**the person schema has NO role/player flag. The player is not distinguished from an NPC by any field in a person script.** The player must be defined elsewhere - most likely assembled from equipment (wear.pak, 6830 entries grouped by weapon class) or held engine-side. **This supersedes the withdrawn name-based claim with a properly scoped one.**",
+    "SCHEMA_LINK__CONFIRMED": "person scripts link to sprites by **res_name**: scripts\\persons\\l0.a11_cock1.scr declares res_name \"L0.A11_Cock1\" and persons.pak holds persons\\l0.a11_cock1\\{animation,shadows,sounds}. **The script-to-sprite binding is confirmed by content.**",
+    "NEXT": "the player resource is NOT a person script. Check wear.pak for a body/equip set, and engineres.pak for a global player resource."
   }
 }
