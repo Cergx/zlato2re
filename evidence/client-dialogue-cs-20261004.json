@@ -1249,5 +1249,13 @@
     "CORRECTION": "I had been treating Server.dll as the only module worth searching for resource paths because that is where OpenDialog lives. **Dialogue is server-side; sprites are client-side.** Both halves of the chain are not in the same module.",
     "ARCHIVE_NAMING__STILL_UNKNOWN": "**neither module contains \".pak\".** The PAK filenames (engineres.pak, persons.pak, levels.pak ...) are resolved by something not present as a literal in either DLL. **Not established.**",
     "LINK_7_STATUS": "**STILL DEFERRED**, but the search now has a concrete target: **Client.dll engineres\\ path construction for .csx**, not Server.dll. **The Server.dll CreateFileA route is closed and should not be re-walked.**"
+  },
+  "BINARY__ARCHIVES_ENUMERATED_BY_GOLDENLAND_EXE_VIA_WILDCARD__SPLIT_IS_NOW_COMPLETE": {
+    "THE_LAUNCHER__MEASURED": "**GoldenLand.exe is the only binary containing a \".pak\" literal, and it sits next to `%s\\*%s` and the string `update` at file offset 0x4E114.** That is an **archive-enumeration pattern: build a directory + wildcard, append the .pak extension, and iterate** - which explains why the individual PAK filenames appear nowhere. **The .pak discovery path lives in the EXE, not in either DLL.**",
+    "ZERO_ELSEWHERE": "**dare.dll, protect.dll, Client.dll and Server.dll contain ZERO \".pak\" and no Data\\* wildcard.** One grep across all five settles it, as suggested.",
+    "THE_MODULE_SPLIT__NOW_COMPLETE": "**three modules, three responsibilities:** (1) **GoldenLand.exe** discovers archives by wildcard enumeration; (2) **Server.dll** is dialogue - path templates, OpenDialog, the dialogue cache, and the level .lvl parser; (3) **Client.dll** is presentation - 171 engineres\\ path templates, the interface/TTF/shader paths, and the _debug cell renderer. **Dialogue and sprites are not in the same module, which is why Server.dll searches for sprite paths kept returning nothing.**",
+    "WHAT_IS_STILL_UNKNOWN": "**how the EXE hands a discovered archive to the modules** - whether by passing an open handle, a memory image, or a name. **Not established**, and it is the missing link between \"archives are enumerated\" and \".csx is read\".",
+    "LINK_7_NEXT_ROUTE__CONCRETE": "**Client.dll engineres\\ path construction for .csx** (171 engineres refs, 0 in Server.dll), reached through whatever the EXE passes it. **The Server.dll CreateFileA route stays closed.**",
+    "WALKABILITY_SIDE_NOTE": "Client.dll also carries engineres\\_debug\\cell, cell_baseline, cell_busy%d, cell_cursor, **cell_noway_small**, **cell_noview_small** - a named walkability/perception cell vocabulary that the BLK_MHDR archive-side work could not resolve. **Worth a pass when link 12/7 permits; not started.**"
   }
 }
