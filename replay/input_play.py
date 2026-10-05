@@ -18,7 +18,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from scene_render import Player, render_with_player
+from scene_render import DEBUG_MARK, Player, render_with_player
 
 KEYMAP = {
     'right': (1, 0),
@@ -52,16 +52,22 @@ def _player_sprite():
     return load_player_bmp(pak.read('engineres\\hero_generator\\main.bmp'))
 
 
-def compose(scene, player, sprite, scale=1):
-    """Background + placements + player, at one position."""
+def compose(scene, player, sprite, scale=1, debug=False):
+    """Background + player, at one position.
+
+    The placement rectangles are debug scaffolding and are drawn ONLY when
+    debug=True. This loop previously ran unconditionally here as well as in
+    scene_render, so the shipped slice frame carried green markers.
+    """
     import io
     from PIL import Image, ImageDraw
     base = Image.open(io.BytesIO(scene.lightmap_bytes)).convert('RGB')
-    draw = ImageDraw.Draw(base)
-    for p in scene.placements:
-        x, y = p['x'], p['y']
-        draw.rectangle([x, y, x + SUB_X - 1, y + SUB_Y - 1],
-                       outline=(0, 255, 0), width=1)
+    if debug:
+        draw = ImageDraw.Draw(base)
+        for p in scene.placements:
+            x, y = p['x'], p['y']
+            draw.rectangle([x, y, x + SUB_X - 1, y + SUB_Y - 1],
+                           outline=DEBUG_MARK, width=1)
     x = player.x - sprite.width // 2
     y = player.y - sprite.height
     base.paste(sprite, (x, y), sprite)

@@ -217,11 +217,16 @@ VOID_LUM = 2.0
 PLAYER_W, PLAYER_H = 147, 214
 
 
-def render(scene, path, scale=None):
-    """Blit each placement's sub-cell region onto the layer image.
+DEBUG_MARK = (0, 255, 0)
 
-    The layer image already contains the whole scene, so this composites the
-    placed objects over a dimmed backdrop and marks each blit rectangle.
+
+def render(scene, path, scale=None, debug=False):
+    """Render the level scene.
+
+    The layer image already contains the finished scene, so the normal output is
+    the layer plus whatever the caller adds. Debug placement rectangles are
+    scaffolding and are drawn ONLY when debug=True - they used to be drawn
+    unconditionally and shipped in the vertical-slice frame.
     """
     from PIL import Image, ImageDraw
 
@@ -233,11 +238,12 @@ def render(scene, path, scale=None):
                          % (base.size, (scene.width, scene.height)))
 
     out = base.copy()
-    draw = ImageDraw.Draw(out)
-    for p in scene.placements:
-        x, y = p['x'], p['y']
-        draw.rectangle([x, y, x + SUB_X - 1, y + SUB_Y - 1],
-                       outline=(0, 255, 0), width=1)
+    if debug:
+        draw = ImageDraw.Draw(out)
+        for p in scene.placements:
+            x, y = p['x'], p['y']
+            draw.rectangle([x, y, x + SUB_X - 1, y + SUB_Y - 1],
+                           outline=DEBUG_MARK, width=1)
     if scale and scale != 1:
         out = out.resize((out.width // scale, out.height // scale), Image.NEAREST)
     out.save(path)
@@ -296,7 +302,7 @@ def load_player_bmp(data):
     return body
 
 
-def render_with_player(scene, path, player_x, player_y, scale=None):
+def render_with_player(scene, path, player_x, player_y, scale=None, debug=False):
     """Render the scene with the player figure composited at (x, y).
 
     player_x/player_y are pixel coordinates in the same space as BLK_MDSC
@@ -313,10 +319,11 @@ def render_with_player(scene, path, player_x, player_y, scale=None):
 
     out = base.copy()
     draw = ImageDraw.Draw(out)
-    for p in scene.placements:
-        x, y = p['x'], p['y']
-        draw.rectangle([x, y, x + SUB_X - 1, y + SUB_Y - 1],
-                       outline=(0, 255, 0), width=1)
+    if debug:
+        for p in scene.placements:
+            x, y = p['x'], p['y']
+            draw.rectangle([x, y, x + SUB_X - 1, y + SUB_Y - 1],
+                           outline=DEBUG_MARK, width=1)
 
     base_dir = os.path.join(os.path.dirname(__file__), '..', 'runtime',
                             'original-game', 'Data')
