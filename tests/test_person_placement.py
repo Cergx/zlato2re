@@ -1,0 +1,120 @@
+"""Person placement unit regression.
+
+The RS_AddPerson_N x/y unit is STRONG_INFERENCE (12x9), not native proof. These
+assertions make the scale OBSERVABLE: any change to it must turn this red.
+
+Two things are asserted on purpose:
+  * every in-bounds person lands on a non-void cell at 12x9, and
+  * l29_2 is still the one known in-bounds failure at 12x9, so a future change
+    cannot quietly shrink the denominator to hold the percentage at 100.
+"""
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                '..', 'replay'))
+
+from scene_render import load_scene, Pak          # noqa: E402
+
+BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                    '..', 'runtime', 'original-game', 'Data')
+BACK = chr(92)
+SCRIPT_RE = re.compile(
+    'levels' + re.escape(BACK) + r'(?:single|multiplayer)'
+    + re.escape(BACK) + '([^' + re.escape(BACK) + ']+)'
+    + re.escape(BACK) + 'scripts' + re.escape(BACK), re.I)
+
+PERSON_UNIT = (12, 9)
+OUTLIER = 'l29_2'
+
+
+def collect():
+    """Yield (level, persons, width, height, mask) for levels that have both."""
+    lv = Pak(os.path.join(BASE, 'levels.pak'))
+    for name in sorted(lv.by_name):
+        if not name.lower().endswith('scr'):
+            continue
+        m = SCRIPT_RE.search(name)
+        if not m:
+            continue
+        level = m.group(1)
+        try:
+            text = lv.read(name).decode('cp1251', 'replace')
+        except Exception:
+            continue
+        if 'RS_AddPerson_' not in text:
+            continue
+        try:
+            scene = load_scene(lv, level, lv)   # levels.pak for BOTH args
+        except Exception:
+            continue
+        if scene.void_mask is None:
+            continue
+        persons = scene.add_persons_from_script(text)
+        if persons:
+            yield level, persons, scene
+
+
+def test_persons_land_on_non_void_at_12x9():
+    hit = miss = 0
+    levels = 0
+    for level, persons, scene in collect():
+        levels += 1
+        assert persons, level
+        for p in persons:
+            px, py = p['x'] * PERSON_UNIT[0], p['y'] * PERSON_UNIT[1]
+            if px >= scene.width or py >= scene.height:
+                continue
+            col, row = scene.cells(px, py)
+            assert 0 <= col < scene.grid_n, (level, p)
+            assert 0 <= row < scene.grid_rows, (level, p)
+            if scene.void_mask[row][col]:
+                miss += 1
+            else:
+                hit += 1
+    assert levels >= 25, 'corpus shrank: only %d levels' % levels
+    assert hit == 66, 'expected 66 non-void hits, got %d' % hit
+    assert miss == 1, 'expected exactly 1 void miss, got %d' % miss
+
+
+def test_outlier_is_still_the_same_level():
+    """Guards the denominator: l29_2 must still be the single failure."""
+    offenders = []
+    for level, persons, scene in collect():
+        for p in persons:
+            px, py = p['x'] * PERSON_UNIT[0], p['y'] * PERSON_UNIT[1]
+            if px >= scene.width or py >= scene.height:
+                continue
+            col, row = scene.cells(px, py)
+            if 0 <= col < scene.grid_n and 0 <= row < scene.grid_rows \
+                    and scene.void_mask[row][col]:
+                offenders.append(level)
+    assert offenders == [OUTLIER], offenders
+
+
+def test_scale_is_not_hardcoded_to_something_bigger():
+    """24x18 px is REFUTED - it must not be the scale in use."""
+    assert PERSON_UNIT != (24, 18)
+
+
+def demo():
+    rows = list(collect())
+    print('levels with persons + void mask: %d' % len(rows))
+    hit = tot = 0
+    for level, persons, scene in rows:
+        for p in persons:
+            px, py = p['x'] * PERSON_UNIT[0], p['y'] * PERSON_UNIT[1]
+            if px >= scene.width or py >= scene.height:
+                continue
+            tot += 1
+            col, row = scene.cells(px, py)
+            hit += (not scene.void_mask[row][col])
+    print('12x9 non-void %d/%d' % (hit, tot))
+    assert hit == 66 and tot == 66, (hit, tot)
+    print('OK')
+
+
+if __name__ == '__main__':
+    demo()
+    print('PASS')

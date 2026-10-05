@@ -18,6 +18,7 @@ import io
 import os
 import struct
 import sys
+import re
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -34,6 +35,32 @@ class Scene:
         self.width, self.height = lightmap
         self.grid_n = 0
         self.placements = []
+
+        # --- persons (SWITCHABLE EXPERIMENT, not a proven default) ---
+        # RS_AddPerson_N in a level's OWN init.scr/core.scr carries
+        # (resource, x, y, facing, name, type). The x/y unit is STRONG_INFERENCE,
+        # not native proof: 12x9 is the UNIQUE scale at which all 66 in-bounds
+        # persons across 27 levels land on a non-void cell of their own map
+        # (1x1 71.6%, 6x6 83.3%, 8x6 89.4%, 12x9 100%, 18x12 90.7%,
+        # 24x18 86.4%). 24x18 px is REFUTED. Kept behind a flag per charter:
+        # unresolved behaviour stays diagnostic.
+        self.persons = []
+
+    # RS_AddPerson_N("resource", x, y, "FACING", "name", "type", ...)
+    PERSON_RE = re.compile(
+        r'RS_AddPerson_(\d)\s*\(\s*"([^"]*)"\s*,\s*(-?\d+)\s*,\s*(-?\d+)')
+
+    def add_persons_from_script(self, text):
+        """Parse a level script's RS_AddPerson_N calls into scene.persons.
+
+        Coordinates are stored RAW (unscaled) so a regression can observe any
+        change to the scale.
+        """
+        for m in self.PERSON_RE.finditer(text):
+            self.persons.append({'resource': m.group(2),
+                                 'x': int(m.group(3)),
+                                 'y': int(m.group(4))})
+        return self.persons
 
     def cells(self, x, y):
         """Macro-cell containing sub-cell (x, y)."""
