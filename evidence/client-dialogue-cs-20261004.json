@@ -722,5 +722,13 @@
     "F0_MEANING__UNKNOWN": "what the rare f0=1 marks is UNKNOWN. Do not name it.",
     "F1_MAY_INDEX_ANOTHER_TABLE": "f1 reaches 152+ on l2_1, so it is a plausible index into a table this file does not contain. Candidates already sized for l1_3: BLK_CGRP 3106, BLK_TDSC 907, BLK_SENV 868, BLK_DOOR 584. BLK_SDSC holds CP1251 level object names and is the most likely target. **NOT TESTED.**",
     "NEXT": "test whether f1 indexes BLK_SDSC (parse its record framing and compare its count against max(f1)+1). Then decode the mesh content each placed object references."
+  },
+  "LVL_MDSC__F1_IS_NOT_A_LOCAL_INDEX__SPARSE_ID_WITH_GAPS": {
+    "MEASURED": "f1 per level: l1_3 range 0..74, 59 distinct of 75 possible (16 gaps); l2_1 range 0..154, 139 distinct of 155 (16 gaps); l10_1 range 0..48, 40 distinct of 49 (9 gaps). **f1 is NOT dense on any level.**",
+    "DECISIVE_NEGATIVE": "searched the first 16 bytes of EVERY block in each .lvl for a leading u32 equal to max(f1)+1 (75 / 155 / 49). **No match on any level.** So f1 does not index a table declared inside the same .lvl file.",
+    "CORRECTION": "an advisory described l10_1 as \"dense 0..39\"; that is wrong - l10_1 spans 0..48 with 9 gaps, so it is not dense either. The set of f1 values is sparse on all three levels.",
+    "READING": "**f1 is a SPARSE identifier with gaps, referencing something outside the .lvl** - plausibly a resource in levels\\pack\\ or another archive, or a global table. The recurring gap counts (16, 16, 9) are noted but NOT interpreted; no evidence yet explains them.",
+    "STANDING": "the placement-table reading is unaffected - f2/f3 coordinates are confirmed 244/244 and independent of what f1 means.",
+    "NEXT": "f1 likely resolves against levels\\pack\\*.csx or items.pak. Test by checking whether f1 values appear as indices/counts in those archives. Separately, decode BLK_SDSC record framing - it holds CP1251 level object names and is the other candidate for a name table."
   }
 }
