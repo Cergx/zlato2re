@@ -18,6 +18,12 @@ from automation.goldenctl import _api, _modules, process_rows
 from automation.lifecycle import focus, norm, parent_map, stable_game_windows, terminate_owned
 
 HOTKEY = 0x7B
+# "The game is really up" threshold, measured not guessed. The Burut SPLASH
+# yields about 116-198 distinct colours; the native MENU (run 20261003T171653,
+# menu_gate) reached 2782 with content_ratio 1.0. The old gate was `distinct > 2`,
+# which passes on the first non-blank frame - that is why readiness returned
+# mid-transition and the probe and the captured frame agreed on 0.0 percent.
+MENU_DISTINCT_COLORS = 1800
 REG_VALUES = (
     (r"Software\Classes\VirtualStore\MACHINE\SOFTWARE\WOW6432Node\Microsoft\DirectDraw\MostRecentApplication", "Name"),
     (r"Software\Classes\VirtualStore\MACHINE\SOFTWARE\WOW6432Node\Microsoft\DirectDraw\MostRecentApplication", "ID"),
@@ -268,10 +274,11 @@ def _await_renderable(hwnd, timeout, interval=1.0, probe=None):
         pixels = list(image.convert("RGB").resize((64, 48)).getdata())
         distinct = len(set(pixels))
         samples.append({"elapsed_s": round(time.monotonic() - started, 3), "distinct_colors": distinct})
-        if probe is not None and distinct > 2:
+        if probe is not None and distinct >= MENU_DISTINCT_COLORS:
             image.save(probe)
-        if distinct > 2:
-            return {"renderable": True, "waited_s": round(time.monotonic() - started, 3), "samples": samples}
+        if distinct >= MENU_DISTINCT_COLORS:
+            return {"renderable": True, "waited_s": round(time.monotonic() - started, 3),
+                    "distinct_colors": distinct, "samples": samples}
         time.sleep(interval)
     return {"renderable": False, "waited_s": round(time.monotonic() - started, 3), "samples": samples}
 
