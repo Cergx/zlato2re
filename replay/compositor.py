@@ -54,8 +54,19 @@ def mask_path(masks_root, level_name, mask_number, prefer_alt=False):
     return alt if os.path.exists(alt) else None
 
 
+def default_cell_of(placement):
+    """ASSUMED cell-index derivation (documented, not recovered from native).
+
+    Native derives its delta as 24*cell_x - record_x from the CALLER's own cell
+    array, which the port cannot see. This reproduces the negative/carry branch
+    for any record position. Tests inject their own resolver.
+    """
+    return (placement['x'] // native_clip.CELL_W,
+            placement['y'] // native_clip.CELL_H)
+
+
 def composite(scene, path, pak_levels, previous_pixel_side_effect=False,
-             use_clip=True):
+             use_clip=True, cell_of=None):
     """Render layer.jpg with every MDSC-placed mask drawn on top.
 
     Masks are read from levels.pak. Only MDSC-referenced numbers are drawn;
@@ -83,8 +94,7 @@ def composite(scene, path, pak_levels, previous_pixel_side_effect=False,
         # port has no access to that array, so it uses the grid cell containing
         # the record position. That reproduces the negative/carry branch. The
         # delta's provenance for a given level is unverified.
-        cx = pl['x'] // native_clip.CELL_W
-        cy = pl['y'] // native_clip.CELL_H
+        cx, cy = (cell_of or default_cell_of)(pl)
         dx = native_clip.CELL_W * cx - pl['x']
         dy = native_clip.CELL_H * cy - pl['y']
         ok, rect, extent, _cx, _cy = native_clip.clip(
