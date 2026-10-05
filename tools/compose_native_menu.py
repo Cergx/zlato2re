@@ -17,8 +17,14 @@ Three measured facts this relies on:
   single deterministic value, not a tolerance guess.
 * button_up.bmp is 227x64, matching the button plates.
 
-Layers that are interactive or animated (button_glow, flags, lights, rag,
-vent) are listed but NOT placed: a missing layer is named, never invented.
+RETRACTED, do not re-derive: these are NOT static overlay layers. Every one of
+them is a vertical ANIMATION STRIP - tower_center 222x8505, palm1 127x7854,
+tent_center 361x19740, tent_right 68x18480 (h/w up to 272) - so centering the
+whole strip produces visible vertical banding, which is what this tool does.
+Only background.bmp (1024x768) and button_up.bmp (227x64) are single-frame.
+**STRIP FRAME GEOMETRY IS NOT RECOVERED**: square frames divide only tent_left
+(135x11880 = 88), the rest do not, so no frame count, size or offset is
+claimed and this tool must not be read as a compositing contract.
 """
 import io
 import os
