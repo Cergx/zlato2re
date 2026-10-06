@@ -3745,5 +3745,12 @@
     "CORRECTION": "My flat 8-byte-quad census (2252 'records' for siger, 1104 for cock1) is WITHDRAWN as a structural claim: it reads entry payload bytes as uniform records. The (x,y,w,h)-drift shape was real bytes but misparsed structure. Record-count-vs-frame-count comparisons are VOID.",
     "ENTRY_SHAPE": ">=6 dwords per animation entry: [edx+0x00] then +0x04/+0x08/+0x0C/+0x10/+0x14. The out record at [ecx+0x18/+0x4/+0x8/+0xC/+0x10/+0x14] feeds the csx fetch (0x120E692A with persons\\%s\\animation\\%s) and the 0x4740-table blit setup (0x12015C04). NEXT: parse one entry's 6 words for tb_stay and map to the (12,5,59,86) sheet grid - that closes frame order per animation.",
     "CLASSIFICATION": "PROVEN_STATIC: query walk, stride, 6-word copy, call args. WITHDRAWN: flat-quad record structure. UNKNOWN: entry word semantics, frame order."
+  },
+  "STATIC__PAD_HEADER_IS_ANIM_GEOMETRY_TABLE__RT_STAY_EXACT": {
+    "HEADER": "siger .pad u32 header (13 words @4): (17996, 132607, 1, 1308, 89, 12, 55, 86, 29, 75, 0, 0, 480). Words[5..7] = (12, 55, 86) EXACTLY match the rt_stay sheet grid (12,5,55,86): cols=12, w=55, h=86. tb_stay (12,5,59,86) shares cols=12/h=86 but w=59 - header describes rt_stay (or another 55-wide anim), not tb_stay.",
+    "STREAM": "From offset 788: repeating 8-byte records (12, sub, 36, 27/28) - (kind, variant, w, h) piece entries, NOT frame bboxes. The flat-quad withdrawal stands: structure is (header geometry table) + (kind-keyed piece streams).",
+    "WALK_BASE": "Direct file-level emulation of the 0x1207DB14 walk fails (strides garbage) because the walk operates on the loader-PARSED object (service +0x14/+0x1C fetch path), not the raw file. File<->object mapping needs the fetch parser, not the query.",
+    "NEXT": "Map header words[8..9]=(29,75) and 1308/89/132607/17996 against other siger anim grids (cast 12,5,80,113? die 16,5,143,133?) to assign each header slot an animation; then the tb_stay slot gives its frame geometry natively.",
+    "CLASSIFICATION": "PROVEN_STATIC: header words, exact rt_stay match, piece-stream shape, parsed-object (not file) walk. UNKNOWN: remaining header slots, frame order."
   }
 }
