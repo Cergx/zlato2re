@@ -102,10 +102,12 @@ def level_strings(pak, level):
     the slice dialogue panel is trying to show when it prints Veles, Kronor
     and Belobog out of the .cs scripts.
 
-    *** THERE IS NO MEASURED RECORD-TO-PERSON BINDING. *** Counting across all
-    247 levels that have an .sdb, the record count equals the person-script
-    count in only 2 and differs in 245, so record N does not line up with
-    person N. Record 0 is not a fixed slot either: only 41 of 247 contain the
+    *** THERE IS NO MEASURED RECORD-TO-PERSON BINDING. *** Of the 64 levels
+    that have person scripts, only 2 have a matching record count and 62
+    differ - usually by a wide margin (l10_2 has 40 records against 1 person,
+    l11_1 has 53 against 2). **The table is not a per-person list.** The other
+    183 levels are not counted here because one side is zero there, which
+    carries no information about alignment. Record 0 is not a fixed slot either: only 41 of 247 contain the
     Name - Place dash form, and the content varies by level kind - a place for
     l10_1, a person for l100, a quest line for l101, and the generic
     Lokatsiya dlya odinochnoy igry placeholder for l105. **The table is a FLAT
