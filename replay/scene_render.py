@@ -623,7 +623,19 @@ def render(scene, path, scale=None, debug=False):
         rad = 5 * (scale or 1)
         wid = 2 * (scale or 1)
         pd = ImageDraw.Draw(out)
-        for p in scene.persons:
+        # Back-to-front by feet row. p['y'] is a sub-cell row and is
+        # monotonic with pixel y, so sorting on it IS the depth order.
+        #
+        # HONEST SCOPE: this changes NOTHING for any level currently in the
+        # corpus. 6 person pairs have overlapping bounding boxes, but an
+        # alpha-level census found ZERO overlapping non-transparent pixels, so
+        # every one of those overlaps falls in transparent padding. An earlier
+        # version of this comment claimed a visible occlusion bug; that was a
+        # bounding-box artefact and is retracted.
+        #
+        # Stable sort, so two persons on the SAME row keep their scene order:
+        # which of them stands in front is UNKNOWN and is not guessed here.
+        for p in sorted(scene.persons, key=lambda q: q['y']):
             px, py = p['x'] * PERSON_UNIT[0], p['y'] * PERSON_UNIT[1]
             if px >= out.width or py >= out.height:
                 continue

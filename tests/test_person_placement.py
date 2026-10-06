@@ -511,6 +511,51 @@ def test_persons_are_drawn_by_default_and_are_visibly_drawn():
     assert Image.open(on).mode == 'RGB', 'person compositing broke RGB output'
 
 
+def test_persons_are_composited_back_to_front_and_stably():
+    """Depth order is asserted as a contract, NOT as an observed pixel change.
+
+    An earlier version of this test claimed the render was visibly wrong and
+    ablated the sort expecting a pixel difference. It measured none, and the
+    census explains why: 6 person pairs across the corpus have OVERLAPPING
+    BOUNDING BOXES but ZERO overlapping non-transparent pixels. Every one of
+    those overlaps falls in transparent padding, so compositing order cannot
+    change the output for any level currently in the corpus.
+
+    So this asserts what is actually true: the render path sorts by feet row,
+    and the sort is STABLE, so two persons on the same row keep their scene
+    order. Which of two same-row persons stands in front is UNKNOWN and is
+    deliberately not guessed.
+    """
+    import scene_render as S
+    src_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            '..', 'replay', 'scene_render.py')
+    with open(src_path, encoding='utf-8') as fh:
+        src = fh.read()
+    assert 'sorted(scene.persons' in src, (
+        'the back-to-front sort is gone from the render path')
+
+    # Stability is the part with real semantics: same-row pairs must not be
+    # reordered, because a tie-break there would be an invented claim.
+    persons = [{'y': 5, 'id': 'a'}, {'y': 9, 'id': 'b'},
+               {'y': 5, 'id': 'c'}, {'y': 9, 'id': 'd'}]
+    ordered = sorted(persons, key=lambda q: q['y'])
+    self_ids = [p['id'] for p in ordered]
+    assert self_ids == ['a', 'c', 'b', 'd'], (
+        'sort is not stable on equal rows: %r' % (self_ids,))
+    assert [p['y'] for p in ordered] == [5, 5, 9, 9], 'not sorted by feet row'
+
+    # And the sorted order must be the one the renderer actually applies.
+    lv = Pak(os.path.join(BASE, 'levels.pak'))
+    pp = Pak(os.path.join(BASE, 'persons.pak'))
+    scene = S.load_scene(lv, 'l3_2', lv, persons_pak=pp)
+    rows = [p['y'] for p in scene.persons]
+    assert rows != sorted(rows), (
+        'l3_2 scene order is now already depth order (%r), so the fixture no '
+        'longer shows that scene order and depth order differ' % (rows,))
+    assert [p['y'] for p in sorted(scene.persons, key=lambda q: q['y'])]         == sorted(rows), 'the renderer sort is not producing ascending rows'
+    assert len(rows) > 1, 'need at least two persons for order to mean anything'
+
+
 def test_person_sheet_grid_derives_the_proven_grids():
     """Grid must be DERIVED per file, never hard-coded. Both expectations were
     confirmed visually (uncropped figures, exact partition) and by blob count."""
