@@ -83,3 +83,30 @@ def is_sentence(s):
     produced the 16,470 and 9,101 figures above.
     """
     return len(s) >= 40 and is_cyrillic(s) >= 25
+
+def level_strings(pak, level):
+    """The level's OWN string table: [(ordinal, text), ...].
+
+    MEASURED: the key field is a per-file ORDINAL, not a category - 313 of
+    315 .sdb files carry keys exactly 0..n-1, and 0 files carry 1..n. So a
+    record is addressable by position within its own file, and the natural
+    container for a level is that level's .sdb.
+
+    Concretely, the l93_4 table holds exactly four records:
+    [0] Zamok Chernoboga - tronnyy zal  (the location name)
+    [1] Sluga Chernoboga                (a servant)
+    [2] Sluga Chernoboga                (a second servant)
+    [3] Chernobog                       (Belobog himself)
+
+    **These are the games own display names for that level** - which is what
+    the slice dialogue panel is trying to show when it prints Veles, Kronor
+    and Belobog out of the .cs scripts. Whether record N corresponds to person
+    N, and in what order, is still UNKNOWN; this returns the table, not a
+    binding.
+    """
+    back = chr(92)
+    name = ('levels' + back + 'single' + back + level + back
+            + level + '.sdb')
+    if name not in pak.by_name:
+        return []
+    return walk_sdb(pak.read(name))
