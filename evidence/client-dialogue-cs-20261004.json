@@ -3856,5 +3856,10 @@
     "READING": "All three Hero* string consumers are SCRIPT/INVENTORY LOGGING + file-load paths, not party-body assembly. No body-construction consumer found via these strings. The creation-consumer lead is COLD: 8th negative probe on the player-sprite question.",
     "DECISION": "Per anti-thrash (2-failure pivot, now 8 negatives): STOP the player-sprite hunt. It is parked with a full elimination log. Next: port-visible gaps or unrelated fresh RE with a positive lead.",
     "CLASSIFICATION": "PROVEN_STATIC (pedis decodes + string ctx). Park decision."
+  },
+  "GAP__PORT_MOVEMENT_IS_ARROW_CHOICE__MOUSE_PATH_UNRECOVERED": {
+    "STATE": "Port KEYMAP is arrows-by-choice (headless-driveable), NOT native: prior RUNTIME evidence shows synthetic mouse ignored, keyboard moves menu selection but ENTER does not activate, movement must come from mouse path or DirectInput polling bypassing WndProc. The cited WndProc/mouse addresses (0x120C99D8 etc.) are STALE - outside Client.dll sections (base 0x12000000, .text ends ~0x120F1000), likely from a different module build.",
+    "GAP": "Native movement ownership (click-to-move? DirectInput poll sites?) is the largest port-visible behavior gap after sprites: the port walks by teleport-steps, the game walks by held mouse/anims. Recovering it needs Client mouse/DI consumer RE with valid VAs, not the stale addresses.",
+    "CLASSIFICATION": "STRONG_INFERENCE (runtime input facts stand; addresses stale). UNKNOWN: native movement consumer."
   }
 }
