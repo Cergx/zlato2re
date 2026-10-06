@@ -3796,5 +3796,9 @@
     "CHANGE": "replay/scene_render.py: ANIM_ELAPSED=None default keeps deterministic cell 0; when set, _composite_persons advances each person's cell via person_cell_for(pad_record frames, ANIM_ELAPSED). Frame count from the anim's own pad_record, not the per-person scalar.",
     "PROOF": "A/B on l6_2 render: 37066px diff between elapsed=None and 2.1s. New test_anim_elapsed_advances_rendered_person_cells (l93_4): mid-interval 0.35s identical to None (negative control), 2.1s visibly advances (>1000px). Standalone PASS.",
     "CLASSIFICATION": "PORT on PROVEN_STATIC contract (0x1207DC60 + 0.7s). Suite pending full re-run."
+  },
+  "REVIEW__ANIMATED_L6_2_VISUALLY_VERIFIED": {
+    "FRAME": "l6_2 at ANIM_ELAPSED=2.1s (cell 3), 52 persons: plaza close-up shows go-pose walkers, idle figures, procedural shadows, correct feet anchors, zero magenta, no occlusion artifacts. Matches the iter-344 cell-0 review with poses advanced - animation wiring changes poses, not placement/geometry.",
+    "CLASSIFICATION": "Visual review (eyeballed render). Port behavior confirmed end-to-end."
   }
 }
