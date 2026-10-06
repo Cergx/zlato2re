@@ -354,7 +354,13 @@ def slice_check(pak_scripts, level, scene, out_dir=OUT_DIR):
     shot = os.path.join(out_dir, 'slice_%s_dialogue.png' % level)
     with_text.save(shot)
 
-    print('%s: %d persons, %d prose lines' % (level, len(persons), len(lines)))
+    # Deliberately NOT called prose: is_prose only asks whether a string is
+    # Cyrillic with three or more letters, so an NPC NAME record passes it
+    # exactly as speech does. On l93_4 three of the four lines are the names
+    # Veles, Kroner and Belobog and only one is actual speech. Calling these
+    # prose lines overstated what has been recovered.
+    print('%s: %d persons, %d Cyrillic lines (is_prose is a text heuristic; '
+          'names pass it too)' % (level, len(persons), len(lines)))
     print('triggered at x=%d y=%d after %d steps'
           % (hit['x'], hit['y'], len(path)))
     for t in lines[:3]:

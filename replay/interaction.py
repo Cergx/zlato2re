@@ -98,11 +98,42 @@ def level_persons(pak_scripts, level):
 
 def dialogue_for_level(pak_scripts, level):
     """Every spoken line any person of this level can say, in stem order."""
-    index = build_index(pak_scripts)
+    return [line for _who, line in
+            dialogue_with_source(pak_scripts, level)]
+
+
+def dialogue_with_source(pak_scripts, level):
+    """(containing person script, line) for every line, in stem order.
+
+    dialogue_for_level flattened to bare strings and discarded provenance, so
+    this keeps the file each line came from.
+
+    **This is SOURCE, NOT SPEAKER.** A person .scr is a CONTAINER: on l93_4
+    the single script p284_chernobog yields three different strings, so
+    crediting them to it would be a false attribution - an earlier version of
+    this function was named dialogue_with_speakers and would have filed
+    Kroners line under chernobog. Naming it honestly is the whole fix.
+
+    **Who actually speaks is still UNKNOWN.** The four l93_4 strings are
+    themselves the speaker labels, not speech. RS_StartDialogs second argument
+    is a voice asset path ending in .age, NOT a name, and the display name
+    recovered from RS_AddPerson_2 has an EMPTY intersection with those
+    speaker values - so neither available field binds a line to a speaker.
+    """
     out = []
-    for name in level_persons(pak_scripts, level):
-        out.extend(says(pak_scripts, name))
+    for scr in level_persons(pak_scripts, level):
+        for line in says(pak_scripts, scr):
+            out.append((scr, line))
     return out
+
+
+def source_label(person_scr):
+    """The handle for the CONTAINING script, e.g. l93_4.p286_belobog.
+
+    Lowercased stem of the file the lines were read from. Explicitly not a
+    speaker name: one script can hold lines from several speakers.
+    """
+    return os.path.splitext(os.path.basename(person_scr))[0].lower()
 
 
 def self_check():
