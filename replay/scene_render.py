@@ -615,9 +615,6 @@ def _composite_persons(out, scene, player=None, scale=None):
         rad = 5 * (scale or 1)
         wid = 2 * (scale or 1)
         pd = ImageDraw.Draw(out)
-        # Back-to-front by feet row. p['y'] is a sub-cell row and is
-        # monotonic with pixel y, so sorting on it IS the depth order.
-        #
         # HONEST SCOPE: this changes NOTHING for any level currently in the
         # corpus. 6 person pairs have overlapping bounding boxes, but an
         # alpha-level census found ZERO overlapping non-transparent pixels, so

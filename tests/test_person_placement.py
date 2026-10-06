@@ -180,13 +180,18 @@ def test_sprite_clusters_match_12x9_predictions():
     scene = load_scene(lv, DRAW_LEVEL, lv)
     assert scene.persons, 'fixture has no persons'
 
-    S.DRAW_PERSONS = False
+    # Restore the flag on the way out. Leaving it False leaked into every
+    # later test in this module, because the runner walks globals() in
+    # insertion order and the next person to read the flag would inherit
+    # whatever this A/B ended on.
+    _saved = S.DRAW_PERSONS
     try:
+        S.DRAW_PERSONS = False
         S.render(scene, os.path.join(TMP, '_p_base.png'), scale=1)
         S.DRAW_PERSONS = True
         S.render(scene, os.path.join(TMP, '_p_pos.png'), scale=1)
     finally:
-        S.DRAW_PERSONS = False
+        S.DRAW_PERSONS = _saved
     base = Image.open(os.path.join(TMP, '_p_base.png')).convert('RGB').load()
     im = Image.open(os.path.join(TMP, '_p_pos.png')).convert('RGB')
     px = im.load()
