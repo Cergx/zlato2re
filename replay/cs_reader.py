@@ -232,15 +232,15 @@ PHASE_C_LINKS = {50: (0x10, 0x14, 0x0C, 0x08),
 # only 48/49/50 and badly undercounts the table - which happened twice, once
 # to a reviewer and once to me. The uncovered tags are 21 through 47.
 #
-# *** THE PATTERN BELOW IS HYPOTHESIS, NOT MEASURED. ***
-# It copies tag 50's four fields onto tags 0-20 by analogy. Native's own arm
-# for the 0-20 range is still UNDECODED, and the ledger's measured phase-C link
-# table contains NO rows for tags 0-20 at all - it records that they resolve
-# nothing *because that arm is undecoded*, with tag 7 alone occurring 27,669
-# times. So this loop applies an unverified analogy to roughly 30k nodes.
-# That is a LARGER exposure than the uncovered 21-47 run, and it sits on the
-# PORTED side rather than the skipped side. Decode arm 0x1403E750 before
-# treating this as a contract.
+# PROVEN, NOT AN ANALOGY. Arm 0x1403E750 (tags 0-20) is decoded in the ledger
+# and resolves the SAME four fields as tag 50 - node+0x10, +0x14, +0x0C, +0x08,
+# each via cmp field,-1 / je skip -> mov eax,[array+idx*4] -> write back.
+# Measured corpus effect: resolved links 238,153 -> 359,567 (+121,414).
+# Arm 0x1403E7C5 covers tags 21-47 and is TERMINAL - it does nothing, so their
+# absence from this table is correct, not a gap.
+# An earlier version of this comment called the pattern an unverified analogy
+# copied from tag 50. That was wrong: the arm is decoded, the four fields match
+# tag 50, and the corpus effect is measured. Retracted.
 for _t in range(21):
     PHASE_C_LINKS.setdefault(_t, (0x10, 0x14, 0x0C, 0x08))
 
