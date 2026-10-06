@@ -3918,5 +3918,10 @@
   "SUITE__79_GREEN_WITH_UI_PANEL": {
     "TOTAL": "79 tests OK, REAL_EXIT=0: 73 prior + 6 new test_ui_panel (count pins, button-1 geometry/art/sound, commented-33 negative control, per-object typing, 22-script coverage, stinger out-of-scope). Floors updated (test_ui_panel: 6).",
     "CLASSIFICATION": "Suite verification."
+  },
+  "STATIC__NO_DIALOGUE_PANEL_SCRIPT__WIRING_BLOCKED_HONESTLY": {
+    "CENSUS": "23 ui scripts: 22 OBJECT grammar + 1 stinger. OBJECT_TYPE vocabulary = BUTTON/EDIT/CHECK/LISTBOX/DD_CONTAINER/VSLIDER/SLIDER only (443 buttons, 0 text-panel/dialogue types). The lone 'dialog' hit is a slider SOUND (dialog_scroller). There is NO dialogue/conversation panel definition in scripts\\\\ui - the conversation UI is engine-drawn (Client), not script-defined.",
+    "CONSEQUENCE": "The NEXT ('wire panel geometry into port panels') is BLOCKED honestly: no native dialogue geometry exists to wire. The port's hardcoded dialogue box stays as-is (already labeled port's-own-presentation). The ui_panel reader stands for the 22 script-defined panels (gpanel/inventory/trade/etc.) when those get ported.",
+    "CLASSIFICATION": "PROVEN_STATIC (type census + string ctx). Wiring blocked, stated as such."
   }
 }
