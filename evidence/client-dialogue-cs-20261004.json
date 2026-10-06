@@ -3850,5 +3850,11 @@
     "FINDING": "GoldenLand.exe is PACKED: .data1 has virtual size 0x7318 at VA 0x47F000 but raw 0x8000 at file 0x4C000 (raw > virtual, sections overlap file space); .text similar. File 372736 bytes vs image 581632. The herowear.scr string at file 0x52DD8 sits in packed/overlaid raw space - NO file-derived VA is valid, and 0 raw refs in .text/.text1 is MEANINGLESS (scanner vs packed image = no positive control possible).",
     "PIVOT": "Static xref from the exe file is the wrong tool (packed). The creation consumer must be found via (a) Client.dll/Server.dll strings+xrefs (not packed - prior VA work there succeeded), or (b) live runtime observation (imports/memory), not exe file scans. WearQuery in exe + HeroPartyName/HeroName in Server + hero_states paths in Client are the unpacked leads.",
     "CLASSIFICATION": "PROVEN_STATIC (section headers). Method correction, not a content claim."
+  },
+  "STATIC__HERO_STRINGS_ARE_SCRIPT_LOGGING__NOT_BODY_ASSEMBLY": {
+    "XREFS": "Server.dll (unpacked, base 0x14000000): 'HeroName' 0x14091C74 has exactly 1 ref (0x14043961, inside a script/parse-helper at ~0x140436C4: pushes 0x14091C70 + record slot, calls 0x1406AD5A sprintf-shape; sibling arms push 0x1408DFB8 and call [eax+0xC]). Preceded in .rdata by '%u' + 'LastPhrase' - a FORMAT/LOG context. 'hero_items' 0x1408E598 has 1 ref (0x14018B86: pushes 'scripts\\\\inventory\\\\%s.inv' + hero_items, calls 0x1406AD5A - inventory .inv file load logging as '%Person - ...log'). 'HeroPartyName' 0 refs in Server code.",
+    "READING": "All three Hero* string consumers are SCRIPT/INVENTORY LOGGING + file-load paths, not party-body assembly. No body-construction consumer found via these strings. The creation-consumer lead is COLD: 8th negative probe on the player-sprite question.",
+    "DECISION": "Per anti-thrash (2-failure pivot, now 8 negatives): STOP the player-sprite hunt. It is parked with a full elimination log. Next: port-visible gaps or unrelated fresh RE with a positive lead.",
+    "CLASSIFICATION": "PROVEN_STATIC (pedis decodes + string ctx). Park decision."
   }
 }
