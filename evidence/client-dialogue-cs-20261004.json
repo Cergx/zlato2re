@@ -3861,5 +3861,12 @@
     "STATE": "Port KEYMAP is arrows-by-choice (headless-driveable), NOT native: prior RUNTIME evidence shows synthetic mouse ignored, keyboard moves menu selection but ENTER does not activate, movement must come from mouse path or DirectInput polling bypassing WndProc. The cited WndProc/mouse addresses (0x120C99D8 etc.) are STALE - outside Client.dll sections (base 0x12000000, .text ends ~0x120F1000), likely from a different module build.",
     "GAP": "Native movement ownership (click-to-move? DirectInput poll sites?) is the largest port-visible behavior gap after sprites: the port walks by teleport-steps, the game walks by held mouse/anims. Recovering it needs Client mouse/DI consumer RE with valid VAs, not the stale addresses.",
     "CLASSIFICATION": "STRONG_INFERENCE (runtime input facts stand; addresses stale). UNKNOWN: native movement consumer."
+  },
+  "STATIC__CLIENT_INPUT_DISPATCH__KEY_JUMP_TABLE_PLUS_CTRL_GATES": {
+    "IMPORTS": "Client input APIs (IAT-resolved, base 0x12000000): GetKeyState x4 callers, GetCursorInfo x1 (thunk 0x120CC424), GetCursor x1, ClientToScreen/GetClientRect x2 (window geometry). NO GetAsyncKeyState, NO DirectInput imports in Client - polling is via GetKeyState, not DI.",
+    "DISPATCH": "0x120357B0 key handler: [esp+0x120]-9 <= 0x6F jump table via [edx*4+0x1212555C] (the raw key table cited in input_play docstring - CONFIRMED at a valid VA). Arms test GetKeyState(VK_CONTROL=0x11/0xA2...) & 0x8000 (key-down bit): jne goes to action blocks (0x12035B96/0x12035BB0/0x12035C94), else falls to 0x12035A9A (ignore). So actions are CTRL-modified keys.",
+    "FILTER": "0x120C2310 pre-filter: TAB(9)/ESC(1B) with flag bit 0x20 pass through (al=1); bare ESC + GetKeyState(VK_CONTROL=0x11) down also passes; WIN keys 0x5B/0x5C pass. Returns boolean consume/forward - a system-key guard, not movement.",
+    "NOT_MOVEMENT": "Neither site is click-to-move: no cursor-position read feeds a pathfinder here (GetCursorInfo has ONE caller, ClientToScreen only geometry). Movement ownership still open - but the key table 0x1212555C is now a VALID anchor for mapping native key bindings.",
+    "CLASSIFICATION": "PROVEN_STATIC (pedis + IAT-resolved xrefs)."
   }
 }
