@@ -3592,5 +3592,12 @@
     "CALLER_UNKNOWN": "Who supplies esi (the state index) and edi (the person object) is unrecovered - function head not decoded, caller(s) not scanned. The push-8/7/6 ints before 0x140200D0 look like the same small-int encoding family as facing (0..7?) but that is UNPROVEN - do not equate.",
     "ROW_STILL_OPEN": "This sets NAMED STATES server-side. The atlas row at draw time (Client) is still unlocated. But the chain is now complete from facing string -> int (0..7) -> animation name -> state setter, all Server-side. Client receives resolved state, never strings.",
     "CLASSIFICATION": "PROVEN_STATIC: 16-way table location/entries, per-arm Set-state + state-code pattern, PERSON_ANIMATION name pushes. UNKNOWN: caller/esi source, state-int meaning, Client row derivation."
+  },
+  "STATIC__STATE_DISPATCH_CALLER__SCRIPT_CALLBACK_NOT_FACING": {
+    "QUESTION": "Who supplies esi/edi to the 16-way animation-state dispatch (Current NEXT)?",
+    "CHAIN": "Dispatch entry 0x14021BC8 (esi=state index arg, edi=ecx person object; guards edx=[edi+0x168]!=0xE, esi<=0x10) has exactly 1 caller: 0x1401790D inside function at ~0x140177FB. That function: vtable +0x14 call on [ecx] (arg=[ebp+4]), -1 check, bit-table test ([0x14088DF8]+0x1C/0x20, shr-3/and-7/shl), then EITHER error path (0x1408D770 'Base exception' + 0x1408DD68 copy + 0x1406BF2A) OR table lookup [eax+0x18][esi*4] -> call 0x1402B518 -> host [edx+0xA8] vtable call -> then 0x14021BC8(ebx=person, args=[esp+0x428] pair). No callers found into 0x140177xx (next hop indirect/vtable).",
+    "CONCLUSION": "The dispatch is reached via a script-callback path (vtable +0x14 on a passed object, bit-table gating, host call), NOT via the facing-int chain. No link from facing int 0..7 to dispatch esi is visible: the _2 path stores facing at [0x140893EC] while this path passes [esp+0x428] args. The facing->state-index link is still unrecovered; the two chains (spawn-time facing store vs runtime state dispatch) have no proven connection.",
+    "STATUS": "Static caller-climb ends again at an indirect hop. Remaining options: runtime watch (blocked twice at foreground), or the Client row site directly (draw path past clip), or Ghidra dataflow on [0x140893EC] readers.",
+    "CLASSIFICATION": "PROVEN_STATIC: single caller, callback-path structure, no facing link. NEGATIVE: facing int does not visibly feed dispatch esi. UNKNOWN: state-index source, Client row site."
   }
 }
