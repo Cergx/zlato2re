@@ -3779,5 +3779,12 @@
     "ROW_COUNT_ARGUMENT": "Stay sheets have 5 rows, go sheets 9 rows (siger tb_stay 12x5, rt_go 12x9). Facing-indexed rows would need 8. Neither is 8 - facing does not index sheet rows. Remaining possibility is a mirror flag inside entry words (unexamined) or facing used only for movement direction, not sprite selection.",
     "CONSEQUENCE": "Facing->row downgraded from UNKNOWN to STRONG_INFERENCE-ABSENT (display-ignored for sprite selection). Do NOT build facing->row mapping without a positive sighting (mirror flag or entry-row select). Port stays with state-driven anim + cell 0 + sequencer clock, which is now the complete natively-supported sprite behavior.",
     "CLASSIFICATION": "STRONG_INFERENCE (absence): 5-hop no-facing chain + row-count mismatch. Not PROVEN absence (entry words unexamined)."
+  },
+  "触发__TRIGGER_ATTRIBUTION_GAP__48_OF_59_ANONYMOUS": {
+    "QUESTION": "Next port-visible gap after sprite completion (Current NEXT)?",
+    "CENSUS": "l6_2: 59 proximity placements, 52 rendered persons. nearest_person at each placement: 48 of 59 placements have NO person within REACH=96px. The trigger layer (placements) and the person layer (rendered figures) are largely disjoint populations - most triggers fire far from any figure.",
+    "CONSEQUENCE": "Speaker attribution (nearest_person) covers only ~11/59 triggers. The placement->meaning join is the actual next gap: 48 anonymous triggers need either (a) placement semantics from native (what a placement IS - still UNKNOWN, f1 falsified as key), or (b) honest anonymous presentation. Do NOT force-attribute distant persons to triggers.",
+    "NEXT": "Recover placement semantics natively (BLK placement record shape + consumer), or present anonymous triggers honestly. Facing->row stays parked STRONG_INFERENCE-ABSENT.",
+    "CLASSIFICATION": "CORRELATION (census mismatch) -> HYPOTHESIS: two disjoint layers. UNKNOWN: placement meaning."
   }
 }
