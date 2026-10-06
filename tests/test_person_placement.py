@@ -795,6 +795,53 @@ def test_rs_addperson_facing_name_and_type_are_recovered_not_discarded():
     assert len(facings) >= 4, 'only %d distinct facings: %r' % (
         len(facings), facings.most_common())
 
+def test_person_name_labels_are_diagnostic_and_observable_when_enabled():
+    """The recovered person name is drawn, but ONLY behind a flag.
+
+    The name comes verbatim from RS_AddPerson_2, so the data is real. What is
+    NOT established is that the game renders NPC names at all, so this is a
+    diagnostic overlay: off by default, and explicitly not wired into
+    dialogue, because nearest_placement already records that a placement
+    index is not a dialogue key and dialogue speakers come from a different
+    source.
+
+    The default being False is part of the contract, so it is asserted, and
+    the ablation proves the overlay is really wired to the render path.
+    """
+    import scene_render as S
+    from PIL import Image
+
+    assert S.DRAW_PERSON_LABELS is False, (
+        'labels must stay OFF by default: drawing NPC names is a diagnostic, '
+        'not established native behaviour')
+    lv = Pak(os.path.join(BASE, 'levels.pak'))
+    pp = Pak(os.path.join(BASE, 'persons.pak'))
+    scene = S.load_scene(lv, 'l3_2', lv, persons_pak=pp)
+    named = [p for p in scene.persons if p.get('name')]
+    assert named, 'l3_2 has no named persons to label'
+    # The names must be the game's own Cyrillic, not a placeholder.
+    for p in named:
+        assert any('Ѐ' <= ch <= 'ӿ' for ch in p['name']), (
+            'name %r is not Cyrillic - the label would be meaningless'
+            % (p['name'],))
+
+    off = os.path.join(TMP, '_lab_off.png')
+    on = os.path.join(TMP, '_lab_on.png')
+    saved = S.DRAW_PERSON_LABELS
+    try:
+        S.DRAW_PERSON_LABELS = False
+        S.render(scene, off)
+        S.DRAW_PERSON_LABELS = True
+        S.render(scene, on)
+    finally:
+        S.DRAW_PERSON_LABELS = saved
+    A = Image.open(off).convert('RGB')
+    B = Image.open(on).convert('RGB')
+    assert A.size == B.size, 'label render changed the frame size'
+    changed = sum(1 for a, b in zip(A.getdata(), B.getdata()) if a != b)
+    assert changed > 0, ('turning the labels on changed NOTHING: the overlay is '
+                         'not wired into the render path')
+
 def test_person_sheet_grid_derives_the_proven_grids():
     """Grid must be DERIVED per file, never hard-coded. Both expectations were
     confirmed visually (uncropped figures, exact partition) and by blob count."""

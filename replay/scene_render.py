@@ -52,7 +52,16 @@ PERSON_DEPTH_SORT = True
 # The player figure is drawn whenever render_with_player is called, even on a
 # level with no persons. Kept as a named switch so it stays observable.
 _PLAYER_ALWAYS = True
+# DIAGNOSTIC ONLY, OFF by default. Draws the person name recovered from
+# RS_AddPerson_2 next to each NPC. This is a debugging aid, NOT the game's NPC
+# labelling: no native evidence says the game renders these names, and it is
+# deliberately NOT wired into dialogue. nearest_placement already records that
+# a placement index is not a dialogue key, and dialogue speakers come from a
+# different source, so binding a name to a speaker here would be a guess.
+# A named switch so turning it on is observable in the output.
+DRAW_PERSON_LABELS = False
 PERSON_MARK = (255, 0, 255)
+LABEL_MARK = (255, 255, 0)
 FF = 0xFFFFFFFF
 
 
@@ -679,6 +688,9 @@ def _composite_persons(out, scene, player=None, scale=None):
             else:
                 pd.ellipse([px - rad, py - rad, px + rad, py + rad],
                            outline=PERSON_MARK, width=wid)
+            if DRAW_PERSON_LABELS and p.get('name'):
+                pd.text((px + rad + 2, py - rad), p['name'],
+                        fill=LABEL_MARK)
     return out
 
 
