@@ -3817,5 +3817,11 @@
     "ELIMINATION": "Ruled out for the player base body: hero_generator (UI), hero_states (portrait strip), persons.pak (NPC-only by name + no role flag), wear.pak (overlay kit, needs a body). Remaining: native party-spawn path (how Server creates party members - the add_person event bus carries them; the BODY may be a person record with a party flag set at runtime, i.e. spawned from the SAME persons.pak pool via RS_AddPerson with a party marker).",
     "NEXT": "Trace how the party enters the world natively: RS_AddPerson callers with party context, or save-file party records (BT_PNAME stream already decoded - check whether party members carry a flag/body ref). Do NOT guess a body from names.",
     "CLASSIFICATION": "STRONG_INFERENCE (name census + prior content census). UNKNOWN: party spawn path."
+  },
+  "SAVE__NO_PARTY_BODY_IN_BT_PNAME__SPAWN_PATH_NARROWED": {
+    "CHECK": "slot1.sav read-only: 'Goldenland II save' magic + binary records (no ASCII tags at top level). Prior PROVEN_STATIC decode: 104-byte header + BT_SCRN world record + per-level [namelen][name][A][declen][clen][zlib] records; payloads begin BT_PNAME holding a per-level NAME TABLE (script/object keys, variable bindings like inv014_money). Hero's own name in 0 of 114 records - NOT a party roster.",
+    "ELIMINATION": "Save BT_PNAME ruled out as the party-body source (name table, not bodies). Remaining native path: the add_person EVENT BUS (Server 0x1400E22C handler): party members arrive as add_person events with a runtime flag/body ref, OR a separate unexamined save chunk (world record / other tags).",
+    "NEXT": "Decode the add_person handler payload shape (what fields ride the event: res_name? party flag?) or scan save for other record tags beyond the level stream.",
+    "CLASSIFICATION": "STRONG_INFERENCE (prior proven decode + absence census). UNKNOWN: party spawn fields."
   }
 }
