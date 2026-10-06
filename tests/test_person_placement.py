@@ -511,49 +511,91 @@ def test_persons_are_drawn_by_default_and_are_visibly_drawn():
     assert Image.open(on).mode == 'RGB', 'person compositing broke RGB output'
 
 
-def test_persons_are_composited_back_to_front_and_stably():
-    """Depth order is asserted as a contract, NOT as an observed pixel change.
+def test_back_to_front_sort_actually_controls_which_person_wins_the_pixels():
+    """Synthetic OPAQUE overlap: the only way to observe the sort at all.
 
-    An earlier version of this test claimed the render was visibly wrong and
-    ablated the sort expecting a pixel difference. It measured none, and the
-    census explains why: 6 person pairs across the corpus have OVERLAPPING
-    BOUNDING BOXES but ZERO overlapping non-transparent pixels. Every one of
-    those overlaps falls in transparent padding, so compositing order cannot
-    change the output for any level currently in the corpus.
+    The real corpus cannot show this: 6 person pairs have overlapping bounding
+    boxes but an alpha census found zero overlapping non-transparent pixels, so
+    every overlap falls in transparent padding and compositing order cannot
+    change the output. An earlier version of this test asserted that scene
+    order differs from sorted order on l3_2 -- that is a property of the LEVEL
+    DATA, and it would still pass with the sort deleted from render().
 
-    So this asserts what is actually true: the render path sorts by feet row,
-    and the sort is STABLE, so two persons on the same row keep their scene
-    order. Which of two same-row persons stands in front is UNKNOWN and is
-    deliberately not guessed.
+    So this stubs person_frame to return solid, fully opaque rects in two
+    distinct colours, places two persons so they genuinely overlap, and reads
+    the composited pixel. The assertion is on RENDER OUTPUT, and it is run
+    twice: once with the sort live and once with it removed, which is what
+    proves the sort is actually load-bearing rather than decorative.
     """
     import scene_render as S
-    src_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                            '..', 'replay', 'scene_render.py')
-    with open(src_path, encoding='utf-8') as fh:
-        src = fh.read()
-    assert 'sorted(scene.persons' in src, (
-        'the back-to-front sort is gone from the render path')
+    from PIL import Image
 
-    # Stability is the part with real semantics: same-row pairs must not be
-    # reordered, because a tie-break there would be an invented claim.
-    persons = [{'y': 5, 'id': 'a'}, {'y': 9, 'id': 'b'},
-               {'y': 5, 'id': 'c'}, {'y': 9, 'id': 'd'}]
-    ordered = sorted(persons, key=lambda q: q['y'])
-    self_ids = [p['id'] for p in ordered]
-    assert self_ids == ['a', 'c', 'b', 'd'], (
-        'sort is not stable on equal rows: %r' % (self_ids,))
-    assert [p['y'] for p in ordered] == [5, 5, 9, 9], 'not sorted by feet row'
+    W, H = 240, 180
+    CELL_W, CELL_H = 57, 88
+    FRONT, BACK = (0, 255, 0, 255), (0, 0, 255, 255)   # opaque green / blue
 
-    # And the sorted order must be the one the renderer actually applies.
-    lv = Pak(os.path.join(BASE, 'levels.pak'))
-    pp = Pak(os.path.join(BASE, 'persons.pak'))
-    scene = S.load_scene(lv, 'l3_2', lv, persons_pak=pp)
-    rows = [p['y'] for p in scene.persons]
-    assert rows != sorted(rows), (
-        'l3_2 scene order is now already depth order (%r), so the fixture no '
-        'longer shows that scene order and depth order differ' % (rows,))
-    assert [p['y'] for p in sorted(scene.persons, key=lambda q: q['y'])]         == sorted(rows), 'the renderer sort is not producing ascending rows'
-    assert len(rows) > 1, 'need at least two persons for order to mean anything'
+    class Stub:
+        pass
+
+    def make():
+        sc = Stub()
+        sc.name = 'stub'
+        sc.width, sc.height = W, H
+        import io as _io
+        _b = _io.BytesIO()
+        Image.new('RGB', (W, H), (128, 128, 128)).save(_b, 'JPEG')
+        sc.lightmap_bytes = _b.getvalue()
+        sc.placements = []
+        sc.grid_n, sc.grid_rows = 10, 10
+        # Same column, different rows: the FRONT person has the larger y.
+        # Both sprites are fully opaque, so the overlap is real pixels.
+        sc.persons = [
+            {'x': 2, 'y': 5, 'res_name': 'front'},
+            {'x': 2, 'y': 2, 'res_name': 'back'},
+        ]
+        return sc
+
+    def cells(self, x, y):
+        return (x // 24, y // 18)
+    Stub.cells = cells
+
+    def fake_frame(pak, res, *a, **kw):
+        im = Image.new('RGBA', (CELL_W, CELL_H),
+                       FRONT if res == 'front' else BACK)
+        return im
+    saved_frame = S.person_frame
+    saved_sort = getattr(S, 'PERSON_DEPTH_SORT', None)
+
+    def shoot(tag, sc):
+        path = os.path.join(TMP, '_ovl_%s.png' % tag)
+        S.render(sc, path)
+        return Image.open(path).convert('RGB')
+
+    try:
+        S.person_frame = fake_frame
+        sc = make()
+        # Sample inside the overlap band: the back sprite's lower half, which
+        # the front sprite's feet region covers.
+        fx = 2 * 12
+        sx, sy = fx - CELL_W // 2 + 30, 2 * 12 + 9 * 5 - 40
+
+        S.PERSON_DEPTH_SORT = True
+        with_sort = shoot('sorted', make())
+        S.PERSON_DEPTH_SORT = False
+        without = shoot('unsorted', make())
+    finally:
+        S.person_frame = saved_frame
+        S.PERSON_DEPTH_SORT = saved_sort
+
+    assert with_sort.getpixel((sx, sy)) == FRONT[:3], (
+        'with the sort on, the FRONT person (larger y) should own the '
+        'overlap pixel, got %r' % (with_sort.getpixel((sx, sy)),))
+    assert without.getpixel((sx, sy)) != with_sort.getpixel((sx, sy)), (
+        'the sort changed NOTHING in the render: it is decorative, not '
+        'load-bearing, and this test would pass on a dead path')
+    assert without.getpixel((sx, sy)) == BACK[:3], (
+        'with the sort off the scene order should let the BACK person win, '
+        'got %r' % (without.getpixel((sx, sy)),))
 
 
 def test_person_sheet_grid_derives_the_proven_grids():

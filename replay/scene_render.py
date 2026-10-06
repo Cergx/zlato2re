@@ -42,6 +42,13 @@ SUB_X, SUB_Y = 24, 18
 # consults them, so any change is observable in the output, not promised.
 PERSON_UNIT = (12, 9)
 DRAW_PERSONS = True
+# Back-to-front compositing by feet row. STRONG_INFERENCE, not native proof:
+# the native z-order for persons is not recovered, but feet-row order is the
+# standard for this genre and is what makes occlusion plausible. A named
+# switchable constant, not an inline sorted(), so a later iteration can flip
+# it and read the diff off the output. Stable sort, so two persons on the
+# SAME row keep their scene order; which of them stands in front is UNKNOWN.
+PERSON_DEPTH_SORT = True
 PERSON_MARK = (255, 0, 255)
 FF = 0xFFFFFFFF
 
@@ -635,7 +642,9 @@ def render(scene, path, scale=None, debug=False):
         #
         # Stable sort, so two persons on the SAME row keep their scene order:
         # which of them stands in front is UNKNOWN and is not guessed here.
-        for p in sorted(scene.persons, key=lambda q: q['y']):
+        _persons = (sorted(scene.persons, key=lambda q: q['y'])
+                    if PERSON_DEPTH_SORT else scene.persons)
+        for p in _persons:
             px, py = p['x'] * PERSON_UNIT[0], p['y'] * PERSON_UNIT[1]
             if px >= out.width or py >= out.height:
                 continue
