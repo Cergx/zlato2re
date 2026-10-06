@@ -3829,5 +3829,11 @@
     "ELIMINATION": "Script AddPerson ruled out as the party source (NPC-only by type census). Combined with 5 eliminated asset/save candidates, the party does NOT enter through any content path examined. Remaining: engine-level party creation (party members constructed by the exe/Client at game start from hero_generator choices - the creation screen IS the party source, and its in-world body is built from wear.pak kit + an unlocated base).",
     "NEXT": "Hero creation flow: what hero_generator writes (choices -> records?) and how Client builds the in-world party body from them. Or park the player-sprite question: the UI cutout suffices for the movement/dialogue slice.",
     "CLASSIFICATION": "STRONG_INFERENCE (type census). UNKNOWN: creation-to-body path."
+  },
+  "SCRIPT__HERO_DEFS_ARE_STATS_AND_KIT__PARK_PLAYER_SPRITE": {
+    "PROBE": "scripts\\\\hero.scr (2355B) = stat blocks (Default/Fighter: strength..luck, skills, skill_points 10, person_points 300) - NO body/sprite ref. scripts\\\\herowear.scr (17KB) = kit groups (category weapon; Kopie_* -> two_spears_staffs + SPR_* items) - starting equipment, NO body ref. No RS_Hero/Party/Create call exists in any script population (level .scr has 0 RS_ at all; init/core carry only AddPerson; person defs carry 1 unrelated RS_ machine-glyph).",
+    "CONCLUSION": "The creation flow is stats + kit selection; the in-world party body is ENGINE-BUILT (exe/Client constructs from creation choices + wear.pak kit), not script-spawned. Recovering it needs engine RE (creation-screen consumer -> body assembly), NOT more content census. 7 content candidates eliminated with zero positive lead: PARK the player-sprite question per anti-thrash. The UI cutout suffices for the movement/dialogue slice.",
+    "NEXT": "Park player sprite. Next: other port-visible gaps or fresh RE with a positive lead.",
+    "CLASSIFICATION": "STRONG_INFERENCE (content census complete, 7/7 negative). Parked, not closed."
   }
 }
