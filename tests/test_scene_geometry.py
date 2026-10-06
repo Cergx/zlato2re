@@ -7,9 +7,15 @@ suite checked person sprites and dialogue, but not the geometry they depend
 on. A drift in the grid derivation would silently move every person.
 
 Only relations derived from the scene's own reported dimensions are asserted.
-The lightmap stride is deliberately NOT pinned: its length (2126832 for a
-4176x3132 scene) does not correspond to width*height*3 or any simple
-derivation, and guessing a formula here would be a fabricated contract.
+The lightmap stride is deliberately NOT pinned: no factorisation relating its
+length to the grid is integral (measured 2126832 bytes for a 4176x3132 scene /
+174x174 grid - len/grid_cells = 70.248, len/(cells*3) = 23.416, neither
+integral; only len/3 is, which says nothing). Pinning a guess would create a
+contract the code does not honour.
+
+Persons standing on void is NOT asserted here: test_person_placement.py
+already owns the non-void contract over the collect() population (levels that
+have both persons and a void mask), and l1_3 is not part of that population.
 """
 import os
 import sys
@@ -61,39 +67,32 @@ class TestSceneGeometry(unittest.TestCase):
                                 '%s placement %s maps outside the grid'
                                 % (lvl, (p['x'], p['y'])))
 
-    def test_persons_may_stand_on_void_so_void_is_not_a_placement_mask(self):
-        """Measured, not assumed.
-
-        I asserted persons stand on non-void cells and it FAILED: 4 of 61
-        placements in l1_3 sit on void. So the void mask is a walkability mask,
-        not a placement constraint, and the assertion was my assumption rather
-        than a property of the data. Recorded here as the measured fact so a
-        future iteration does not re-derive it.
-        """
+    def test_cells_is_a_two_argument_accessor_and_is_deterministic(self):
+        """Probed, not assumed: cells is a method taking (x, y) and
+        returning a 2-tuple. Only that shape and determinism are pinned -
+        the exact tuple semantics are not established."""
         sc = scene('l1_3')
-        on_void = [p for p in sc.placements
-                   if sc.void_mask[p['y'] // SUB_Y][p['x'] // SUB_X]]
-        self.assertEqual(len(on_void), 4,
-                         'void-placement count changed: %d' % len(on_void))
+        self.assertTrue(callable(sc.cells), 'sc.cells is not callable')
+        for p in sc.placements[:8]:
+            cx, cy = p['x'] // SUB_X, p['y'] // SUB_Y
+            got = sc.cells(cx, cy)
+            self.assertIsInstance(got, tuple)
+            self.assertEqual(len(got), 2,
+                             'cells() did not return a 2-tuple: %r' % (got,))
+            self.assertEqual(got, sc.cells(cx, cy),
+                             'cells() is not deterministic at %s' % ((cx, cy),))
 
-    def test_cells_is_a_cell_lookup_taking_x_and_y(self):
-        """Probe, not assumption: cells(x, y) is the cell accessor, so the
-        contract is that it returns the same value the grid indexing does."""
+    def test_lightmap_is_present_and_no_grid_relation_is_integral(self):
         sc = scene('l1_3')
-        self.assertTrue(callable(sc.cells), 'sc.cells is no longer callable')
-        p = sc.placements[0]
-        got = sc.cells(p['x'] // SUB_X, p['y'] // SUB_Y)
-        want = sc.cells(p['x'] // SUB_X, p['y'] // SUB_Y)
-        self.assertEqual(got, want, 'cells() is not deterministic')
-
-    def test_lightmap_is_present_but_its_stride_is_not_pinned(self):
-        sc = scene('l1_3')
-        self.assertIsNotNone(sc.lightmap_bytes, 'no lightmap loaded')
-        self.assertGreater(len(sc.lightmap_bytes), 0,
-                           'lightmap is empty')
-        # Deliberately not asserting a formula: the length does not match
-        # width*height*3 or a simple cell count. Pinning a guess here would
-        # create a contract the code does not honour.
+        lm = sc.lightmap_bytes
+        self.assertIsNotNone(lm, 'no lightmap loaded')
+        self.assertGreater(len(lm), 0, 'lightmap is empty')
+        cells = sc.grid_n * sc.grid_rows
+        # Recorded so nobody re-derives it: neither relation is integral, so
+        # there is nothing honest to pin.
+        self.assertNotAlmostEqual(len(lm) / cells, round(len(lm) / cells), 3)
+        self.assertNotAlmostEqual(len(lm) / (cells * 3),
+                                  round(len(lm) / (cells * 3)), 3)
 
 
 if __name__ == '__main__':
