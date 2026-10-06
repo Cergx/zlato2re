@@ -3943,5 +3943,10 @@
     "LAYOUT": "magic.pak 258 entries: bitmap/**.csx layers (161) + ~97 .mdf spell defs. .mdf = 'MDF ' magic + [u32 len][path\\\\layer.csx] segments interleaved with u32 flags and f32 params (0x85B55555 ~= 53.33? plain f32 field). BoilingBlood: 2 layers (blOOd.csx + front_blood.csx) = back/front compositing pair.",
     "READING": "Spells are LAYERED CSX composites (back + front) with float tuning params - same CSX decoder + alpha_composite pipeline as persons, new consumer. Combat/magic visuals are the next unported visual system with a bounded record shape.",
     "CLASSIFICATION": "PROVEN_STATIC (magic bytes + struct sighting). UNKNOWN: flag/float semantics, layer compositing order."
+  },
+  "REVIEW__SPELL_LAYERS_COMPOSITE_TO_BLOOD_RING": {
+    "FRAMES": "BoilingBlood blood.csx + front_blood.csx are 200x5000 vertical filmstrips = 25 frames of 200x200. Occupancy rises 0->6472 then falls to 3 (grow-decay lifecycle). Mid frames 8-12 composited back-over-front with the person-sheet CSX convention (BGRA, alpha 255-a): a coherent DARK-RED BLOOD RING/RADIAL BURST, growing across the strip. Back+front order confirmed visually (ring body + bright front droplets).",
+    "CONTRACT": "Spell visuals = N-frame vertical filmstrips, back/front CSX pair alpha-composited per frame. Same decoder + composite as persons. Frame count from strip height / frame height (25 here); pacing floats in .mdf still UNKNOWN.",
+    "CLASSIFICATION": "Visual review (eyeballed composite). Filmstrip geometry proven as art fact."
   }
 }
