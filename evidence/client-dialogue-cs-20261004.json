@@ -3772,5 +3772,12 @@
     "PORT": "person_cell_for(frame_count, elapsed): sequential mod-frames step per PERSON_FRAME_SECONDS=0.7 (pure function; renderer stays deterministic on PERSON_CELL). Float-boundary guard (1e-9) for exact multiples. Test covers wrap/degenerate/mid-interval + constant pin.",
     "FLOORS": "Person file 28->29, suite TOTAL 72, REAL_EXIT=0.",
     "CLASSIFICATION": "PROVEN_STATIC (gate math + clock constant) -> PORTED. Facing->row is now the SOLE remaining sprite UNKNOWN."
+  },
+  "STATIC__FACING_ROW_LIKELY_ABSENT__NO_FACING_IN_UPDATE_LOOP": {
+    "CALLER": "Client 0x1207DD84 (per-frame, 2nd sequencer caller): entry selected by STATE [ebx+0xA4] (x9-stride to [ebx+edx+0x3C]); timing via [ebx+0x1C8] timestamp vs [entry+0x54]; sequencer call; screen pos from [ebx+0x1B0/1B4/1C0/1C4] minus [entry+0x4C/0x50]; rect via native 0x12015D38 (SetRect builder). NO facing input at any step.",
+    "CLOSED_PATH": "Full sprite-selection chain now traced with zero facing inputs: loader (fixed anims) -> state dispatch (16-way, Server) -> entry select (by state) -> sequencer (stride x index) -> blit (pre-resolved frames). Five consecutive no-facing findings across loader/query/sequencer/caller/draw.",
+    "ROW_COUNT_ARGUMENT": "Stay sheets have 5 rows, go sheets 9 rows (siger tb_stay 12x5, rt_go 12x9). Facing-indexed rows would need 8. Neither is 8 - facing does not index sheet rows. Remaining possibility is a mirror flag inside entry words (unexamined) or facing used only for movement direction, not sprite selection.",
+    "CONSEQUENCE": "Facing->row downgraded from UNKNOWN to STRONG_INFERENCE-ABSENT (display-ignored for sprite selection). Do NOT build facing->row mapping without a positive sighting (mirror flag or entry-row select). Port stays with state-driven anim + cell 0 + sequencer clock, which is now the complete natively-supported sprite behavior.",
+    "CLASSIFICATION": "STRONG_INFERENCE (absence): 5-hop no-facing chain + row-count mismatch. Not PROVEN absence (entry words unexamined)."
   }
 }
