@@ -12,15 +12,17 @@ silently skip the former.
 
     python tests/run_all.py
 """
+import glob
 import os
 import re
 import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FILES = ('test_compositor.py', 'test_render_debug.py',
-         'test_person_placement.py', 'test_dialogue.py',
-         'test_movement.py')
+# Discovered, NOT hand-listed: an explicit list is exactly how a new test file
+# gets written and silently left out of the suite.
+FILES = sorted(os.path.basename(p) for p in
+               glob.glob(os.path.join(HERE, 'test_*.py')))
 
 
 def run(path):
