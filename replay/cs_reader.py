@@ -233,6 +233,17 @@ for _t in range(21):
 def phaseC_resolve(nodes, count):
     """Resolve element INDICES stored in link fields into POINTERS, in place.
 
+    NOTE the reader has THREE phases, not two. The ledger key
+    THIRD_PHASE__NODE_ARRAY_WALK__0x1403E5FA supersedes the earlier
+    reader_shape wording that says two explicit passes; read that key, not
+    reader_shape, when reasoning about this function.
+
+    Native phase C is a 51-way dispatch (`cmp edi,0x32 / ja` on the tag re-read
+    from node+0x3C). This port re-reads the tag and dispatches too, but EVERY
+    branch here only resolves link fields - so it is plausibly the
+    link-resolution SUBSET of that dispatch. STRONG_INFERENCE, not proven:
+    anything else the native arms do is still missing here.
+
     Native (0x1403E628 etc): for each link field, `cmp field,-1 / je skip`,
     then `mov eax,[array + field*4]` and write it back - so the field holds an
     index on input and a node reference on output. -1 means "no link".
