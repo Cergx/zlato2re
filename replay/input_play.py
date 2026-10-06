@@ -401,11 +401,13 @@ if __name__ == '__main__':
     # filter. l1_3 (the movement scene) yields none, so --slice defaults to
     # l93_4.
     #
-    # MEASURED, and it deflates what this panel can be: across ALL 782 person
-    # scripts reachable through build_index, and across all 11 trigger
-    # dialogue files, exactly ONE string is a genuine Cyrillic sentence - the
-    # Kotara line, reachable by both routes. A corpus sweep over every
-    # decompressed entry of every pak finds that phrase in exactly ONE file.
+    # MEASURED OVER THE COMPLETE POPULATION, and it deflates what this panel
+    # can be: every scripts\dialogs\*.cs entry - all 555, all decoding
+    # without error - yields 79,633 tag strings, of which exactly ONE is a
+    # genuine Cyrillic sentence (len>=25 and 20+ Cyrillic letters): the Kotara
+    # line. The same single string is what build_index reaches, what the 11
+    # RS_StartDialog trigger files hold, and what a decompressed sweep of every
+    # pak locates in one file.
     # **So this panel renders a VOICE-ASSET MANIFEST, not a text corpus: the
     # thousands of tag-22 strings are .ogg voice paths and identifiers. An
     # earlier version of this comment claimed 8 of 555 .cs files and 15 lines
