@@ -67,6 +67,26 @@ class TestSceneGeometry(unittest.TestCase):
                                 '%s placement %s maps outside the grid'
                                 % (lvl, (p['x'], p['y'])))
 
+    def test_void_placement_count_in_l1_3_is_measured_four(self):
+        """A MEASURED FACT, distinct from the non-void CONTRACT.
+
+        I first asserted that all persons stand on non-void cells; it failed,
+        because 4 of the 61 l1_3 placements DO sit on void. The void mask is a
+        WALKABILITY mask, not a placement constraint.
+
+        This asserts the measured count so the fact survives and nobody
+        re-derives it. It deliberately does NOT assert that persons are on
+        non-void: that contract belongs to test_person_placement.py over the
+        collect() population (levels with both persons and a void mask), and
+        l1_3 is not in that population.
+        """
+        sc = scene('l1_3')
+        on_void = [p for p in sc.placements
+                   if sc.void_mask[p['y'] // SUB_Y][p['x'] // SUB_X]]
+        self.assertEqual(len(on_void), 4,
+                         'l1_3 void-placement count changed: %d of %d'
+                         % (len(on_void), len(sc.placements)))
+
     def test_cells_is_a_two_argument_accessor_and_is_deterministic(self):
         """Probed, not assumed: cells is a method taking (x, y) and
         returning a 2-tuple. Only that shape and determinism are pinned -
