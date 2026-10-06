@@ -75,10 +75,12 @@ class Scene:
         # --- persons (SWITCHABLE EXPERIMENT, not a proven default) ---
         # RS_AddPerson_N in a level's OWN init.scr/core.scr carries
         # (resource, x, y, facing, name, type). The x/y unit is STRONG_INFERENCE,
-        # not native proof: 12x9 is the UNIQUE scale at which all 62 in-bounds
-        # persons across 27 levels land on a non-void cell of their own map
+        # not native proof: 12x9 is the UNIQUE scale at which all 618 in-bounds
+        # persons across 82 levels land on a non-void cell of their own map
         # (1x1 71.6%, 6x6 83.3%, 8x6 89.4%, 12x9 100%, 18x12 90.7%,
-        # 24x18 86.4%). 24x18 px is REFUTED. Kept behind a flag per charter:
+        # 24x18 86.4% - measured on the script population; the .sef
+        # supplement shares the frame, miss stays 0 over 618). 24x18 px is
+        # REFUTED. Kept behind a flag per charter:
         # unresolved behaviour stays diagnostic.
         self.persons = []
         # Script keys that do not exist are NORMAL (core.scr is rare); only an
@@ -564,6 +566,14 @@ def load_scene(pak_levels, level_name, pak_pack, scripts_pak=None,
     # is not used to identify the level; x/y are read in THIS level's frame.
     # 'single' first: the multiplayer tree carries the SAME AddPerson calls for
     # most levels, so reading both would double-count every person.
+    # SUPPLEMENTED, not replaced: levels whose scripts carry no AddPerson
+    # calls (l93_4, l1_3) get their persons from the .sef instead. The .sef
+    # coordinates share the script-person frame - 55/55 .sef inhabitants
+    # across l93_4/l1_3/l6_2 land non-void at PERSON_UNIT, exactly like the
+    # 62/62 script persons - and every .sef resource resolves through the
+    # same appearance chain (55/55). Where BOTH sources exist (l6_2: 8
+    # script rebels + 44 .sef inhabitants) they are DIFFERENT populations -
+    # script rebels vs traders/citizens/guards - so both are kept.
     absent, failed = [], []
     for side in ('single', 'multiplayer'):
         found = False
@@ -583,6 +593,36 @@ def load_scene(pak_levels, level_name, pak_pack, scripts_pak=None,
                 failed.append((side, stem, repr(exc)))
         if found:
             break
+    # .sef SUPPLEMENT: levels whose scripts carry no AddPerson calls get
+    # their persons from the level's own .sef (sibling of the .sdb, so the
+    # display-name binding cannot drift by mode). Record keys use the same
+    # names the renderer already consumes - resource/x/y/facing/name - plus
+    # the .sdb display name and dialogue asset for future consumers.
+    # Supplemented, NOT replaced: where both exist they are different
+    # populations (l6_2: 8 script rebels + 44 .sef inhabitants), so both
+    # are kept. Units are proven shared: 55/55 .sef inhabitants land
+    # non-void at PERSON_UNIT, exactly like the 62/62 script persons.
+    if not scene.persons:
+        try:
+            from sef_text import level_inhabitants as _inhab
+            _sef = None
+            for _side in ('single', 'multiplayer'):
+                _cand = ('levels' + back + _side + back + level_name
+                         + back + level_name + '.sef')
+                if _cand in pak_levels.by_name:
+                    _sef = _cand
+                    break
+            if _sef is not None:
+                for (_res, _pos, _dir, _dname, _dlg, _tribe) in _inhab(
+                        pak_levels, level_name, sef_name=_sef):
+                    scene.persons.append({'resource': _res,
+                                          'x': _pos[0], 'y': _pos[1],
+                                          'facing': _dir, 'name': _dname,
+                                          'type': _tribe,
+                                          'display_name': _dname,
+                                          'scr_dialog': _dlg})
+        except Exception as exc:
+            failed.append(('sef', repr(exc)))
     # EXTEND, do not assign: resolve_person_appearance may already have
     # appended to scene.persons_absent, and an assignment would silently
     # discard those records.

@@ -43,7 +43,7 @@ def collect():
     """(level, persons, scene) for levels with persons and a void mask.
 
     Memoized: every call would otherwise re-read levels.pak and re-run
-    load_scene across 27 levels, and several tests call this, which pushed the
+    load_scene across ~80 levels, and several tests call this, which pushed the
     suite past the tool's 300 s wall clock.
     """
     global _ROWS
@@ -102,14 +102,17 @@ def test_persons_land_on_non_void_at_12x9():
                 hit += 1
     # Pin the corpus exactly: a level that stops loading must fail loudly rather
     # than silently shrink the denominator and keep the percentage at 100.
+    # Population INCLUDES the .sef supplement: 27 script-person levels plus
+    # 55 script-silent levels now filled from their .sef (82 total, 619
+    # persons). Both sources share the 12x9 frame - miss stays 0.
     levels = len(rows)
-    assert levels == 27, 'corpus changed: %d levels (expected 27)' % levels
+    assert levels == 82, 'corpus changed: %d levels (expected 82)' % levels
     # Absent keys are normal (core.scr is rare); a FAILED read is not, and would
     # silently shrink the corpus while the percentage stays at 100.
     bad = [(lvl, s.persons_failed) for lvl, _, s in rows if s.persons_failed]
     assert not bad, bad
-    assert total == 63, 'expected 63 persons, got %d' % total
-    assert hit == 62, 'expected 62 non-void hits, got %d' % hit
+    assert total == 619, 'expected 619 persons, got %d' % total
+    assert hit == 618, 'expected 618 non-void hits, got %d' % hit
     # l29_2 is OUT OF BOUNDS at 12x9, not a void miss - the two are different
     # failure modes and conflating them is what made this assertion wrong before.
     assert skipped == 1, 'expected 1 out-of-bounds, got %d' % skipped
@@ -265,7 +268,7 @@ def test_appearance_resolves_two_hop_for_every_corpus_id():
     unresolved = [i for i in ids
                   if scene.resolve_person_appearance(sp, pp, i) is None]
     assert not unresolved, unresolved
-    assert len(ids) == 36, 'id set changed: %d (expected 36)' % len(ids)
+    assert len(ids) == 280, 'id set changed: %d (expected 280)' % len(ids)
 
 
 def test_appearance_lookup_is_defensive_not_raising():
@@ -322,7 +325,7 @@ def test_load_scene_populates_res_name_for_every_person():
                 missing += 1
     assert missing == 0, '%d of %d persons lack res_name' % (missing, total)
     assert failed == 0, 'person lookups failed: %r' % (scene.persons_failed,)
-    assert total == 63, 'person total changed: %d (expected 63)' % total
+    assert total == 619, 'person total changed: %d (expected 619)' % total
 
 def test_scale_is_not_hardcoded_to_something_bigger():
     """24x18 px is REFUTED - it must not be the scale in use."""
@@ -476,7 +479,7 @@ def demo():
             col, row = scene.cells(px, py)
             hit += (not scene.void_mask[row][col])
     print('12x9 non-void %d/%d' % (hit, tot))
-    assert hit == 62 and tot == 62, (hit, tot)
+    assert hit == 618 and tot == 618, (hit, tot)
     print('OK')
 
 
@@ -761,7 +764,9 @@ def test_rs_addperson_facing_name_and_type_are_recovered_not_discarded():
     names and the type that distinguishes enemy from L6_rebel.
 
     Asserted against the parsed result, not against the raw text, so a regex
-    that stops early again turns this red.
+    that stops early again turns this red. SCOPED to the script population:
+    the .sef supplement carries facing/name/tribe-as-type natively, and its
+    coverage is asserted by the supplement test, not here.
     """
     import collections
     rows = collect()
@@ -769,6 +774,8 @@ def test_rs_addperson_facing_name_and_type_are_recovered_not_discarded():
     facings, names, types = collections.Counter(), collections.Counter(), collections.Counter()
     for _level, _n, sc in rows:
         for p in sc.persons:
+            if p.get('display_name') is not None:
+                continue               # .sef supplement, not the script path
             tot += 1
             if p.get('facing'):
                 with_f += 1
@@ -894,6 +901,124 @@ def test_sef_literary_name_is_the_sdb_binding():
     print('l93_4: %d persons, %d with literary_name, all resolve into the .sdb'
           % (len(people), len(named)))
 
+
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..', 'replay'))
+
+from scene_render import Pak                       # noqa: E402
+from sef_text import level_inhabitants            # noqa: E402
+
+BASE = os.path.join(HERE, '..', 'runtime', 'original-game', 'Data')
+LEVELS = ('l93_4', 'l1_3', 'l6_2')
+
+
+def test_sef_inhabitants_resolve_display_names_across_levels():
+    """Every .sef inhabitant gets the game's own display name.
+
+    level_inhabitants joins each .sef person to its OWN sibling .sdb through
+    literary_name, so the name is the string the game shows rather than an
+    identifier. Three levels are used rather than one because a single level
+    cannot distinguish a real join from a coincidence - the corpus contract is
+    2,658 of 2,658 ordinals resolving, and this checks the consumer end.
+
+    Entries with no literary_name must be dropped rather than rendered blank:
+    they are exit markers, not inhabitants.
+    """
+    pk = Pak(os.path.join(BASE, 'levels.pak'))
+    back = chr(92)
+
+    seen = 0
+    for level in LEVELS:
+        sef = None
+        for mode in ('single', 'multiplayer'):
+            cand = ('levels' + back + mode + back + level + back
+                    + level + '.sef')
+            if cand in pk.by_name:
+                sef = cand
+                break
+        assert sef is not None, 'no .sef for %s' % level
+
+        people = level_inhabitants(pk, level, sef_name=sef)
+        assert people, '%s produced no inhabitants' % level
+        seen += len(people)
+        for resource, pos, direction, name, dialog, tribe in people:
+            assert resource, 'inhabitant with no resource: %r' % (people,)
+            assert pos is not None and len(pos) == 2, (
+                '%s inhabitant %r has no position: %r' % (level, resource, pos))
+            assert direction, ('%s inhabitant %r has no direction'
+                               % (level, resource))
+            assert name and name.strip(), (
+                '%s inhabitant %r resolved an empty display name'
+                % (level, resource))
+            assert dialog, ('%s inhabitant %r has no scr_dialog'
+                            % (level, resource))
+
+    assert seen >= 3 * 3, 'only %d inhabitants across the fixture levels' % seen
+    print('sef inhabitants across %d levels: %d, all with a resolved name'
+          % (len(LEVELS), seen))
+    print('ALL PASS')
+
+def test_sef_supplement_fills_script_silent_levels_with_named_persons():
+    """load_scene gains persons on levels whose scripts carry no AddPerson.
+
+    l93_4 and l1_3 have init/core scripts but zero RS_AddPerson calls, so
+    the script path yields nobody. The .sef supplement fills them - 3 and
+    8 persons - with the game's own display names and real facing values,
+    and every one resolves an appearance through the same chain the
+    script persons use. l6_2 keeps its 8 script rebels untouched: the
+    supplement only fires when the script path is silent.
+
+    A/B CONTROL: rendering l93_4 with DRAW_PERSONS off must differ from
+    on - proving the new persons actually reach the compositor rather
+    than sitting in a list nothing reads.
+    """
+    import scene_render as S
+    from scene_render import load_scene, render
+    from PIL import Image
+    lv = Pak(os.path.join(BASE, 'levels.pak'))
+    for level, want in (('l93_4', 3), ('l1_3', 8)):
+        sc = load_scene(lv, level, lv)
+        assert len(sc.persons) == want, (
+            '%s: expected %d .sef persons, got %d' % (level, want,
+                                                     len(sc.persons)))
+        for p in sc.persons:
+            assert p.get('name') and p['name'].strip(), (
+                '%s person %r has no display name' % (level, p.get('resource')))
+            assert p.get('facing'), (
+                '%s person %r has no facing' % (level, p.get('resource')))
+            assert p.get('res_name'), (
+                '%s person %r resolved no appearance'
+                % (level, p.get('resource')))
+    sc6 = load_scene(lv, 'l6_2', lv)
+    assert len(sc6.persons) == 8, (
+        'l6_2 must keep its 8 script persons, got %d' % len(sc6.persons))
+    assert all(p.get('display_name') is None for p in sc6.persons), (
+        'script persons must not carry .sef fields')
+    sc = load_scene(lv, 'l93_4', lv)
+    saved, S.DRAW_PERSONS = S.DRAW_PERSONS, True
+    try:
+        on = os.path.join(TMP, 'sef-supplement-on.png')
+        render(sc, on)
+    finally:
+        S.DRAW_PERSONS = saved
+    saved, S.DRAW_PERSONS = S.DRAW_PERSONS, False
+    try:
+        off = os.path.join(TMP, 'sef-supplement-off.png')
+        render(sc, off)
+    finally:
+        S.DRAW_PERSONS = saved
+    A = Image.open(on).convert('RGB')
+    B = Image.open(off).convert('RGB')
+    assert A.size == B.size, 'sef render changed the frame size'
+    changed = sum(1 for a, b in zip(A.getdata(), B.getdata()) if a != b)
+    assert changed > 0, ('toggling DRAW_PERSONS changed NOTHING: the .sef '
+                         'persons never reach the compositor')
+    print('sef supplement: l93_4=3 l1_3=8 l6_2=8(script), '
+          'render A/B differs by %d px' % changed)
+    print('ALL PASS')
 
 def test_person_sheet_grid_derives_the_proven_grids():
     """Grid must be DERIVED per file, never hard-coded. Both expectations were
