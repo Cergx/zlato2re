@@ -3077,5 +3077,14 @@
     "NOTE_ON_THE_FLOORS_THEMSELVES": "test_person_placement.py uses bare test_ functions at module level rather than methods in a TestCase, so a naive grep for indented test_ finds 0 in it; its floor of 15 comes from counting PASS lines, which is how run_all already scores it. **The floors are therefore recorded from what the runner actually observes, not from a second counting scheme that could disagree.**",
     "VERIFIED": "Run with floors in place: 56 tests across 8 files, all OK, exit 0.",
     "CLASSIFICATION": "PROVEN_RUNTIME: run_all.py now fails on a per-file test-count regression, verified green at the recorded floors."
+  },
+  "TOOLING__FLOOR_GUARD_PROVEN_TO_FIRE_BY_REAL_DELETION": {
+    "THE_REVIEWS_WERE_CHECKING_MY_CLAIM_AND_WERE_RIGHT_TO": "I asserted that silent test loss was now structurally impossible without proving the guard fires. That claim was unproven when I made it.",
+    "MY_FIRST_PROOF_ATTEMPT_WAS_INVALID": "I RENAMED test_control_3_empty_space_does_not_trigger rather than deleting it. A renamed method still begins with test_, so unittest still collected it, the count correctly stayed at 8, and the run passed with exit 0. **The guard was not exercised at all; my experiment had no ability to fail.** Renaming a test is not dropping one.",
+    "THE_PROOF_THAT_WORKS": "Deleting the whole method body deleted 190 characters and dropped the file to 7 tests. The runner then printed: test_movement.py 7 tests OK DROPPED BELOW FLOOR 8, and TOTAL 55 tests FAIL: [test_movement.py]. **The guard fires, names the file, names the floor, and fails the run.**",
+    "THE_MORE_USEFUL_LESSON": "**A guard that has never been observed firing is a hypothesis, not a feature. Two experiments this session - renaming instead of deleting, and grepping for indented def test_ to check a floor - looked like verification and were not. Both produced confident numbers that could not have caught the failure they were aimed at. The test for a guard is that it has been seen to fail.**",
+    "ON_THE_FLOOR_VALUE_REPORTED_AS_ZERO": "Two reviews read the committed FLOORS table as having a floor of 0 for test_person_placement.py. It is 15 in the committed file; the zero came from MY OWN verification grep, which counts indented def test_ and finds none in that file because its tests are module-level functions. **The table was right and my verification command was wrong** - a third instance of the same pattern, and a reminder to verify the tool before believing its verdict on its own output.",
+    "VERIFIED": "Restored after the experiment: test_movement.py is 8 tests, OK. Suite 56 across 8 files, all OK, with the floor guard live.",
+    "CLASSIFICATION": "PROVEN_RUNTIME: run_all.py fails the run when a file reports fewer tests than its recorded floor, observed by a real deletion."
   }
 }
