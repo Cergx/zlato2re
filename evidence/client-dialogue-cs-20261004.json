@@ -3614,5 +3614,14 @@
     "CONSEQUENCE": "The facing int staged at [0x140893EC] must cross to the consumer via a Server EXPORT (function return / out-param / message), not via the global. Next bounded question: which Server export carries spawn/person data outward - the 0x1404307C struct-copy at AddPerson tail (rep movsd 0x42 x2 + 4 dwords) is the shape of a message fill; or the Client row site directly.",
     "CLOSED_BRANCHES": "Server.dll-internal consumer (write-only proven), exe-global-reader (structurally excluded). Remaining: Server export/message path, Client row site, runtime watch.",
     "CLASSIFICATION": "PROVEN_STATIC: zero literal refs, single-import API boundary. UNKNOWN: export/message carrier, row site."
+  },
+  "STATIC__SPAWN_STRUCT_COPY_TWO_CALLERS__COM_NOTIFY_CARRIER": {
+    "QUESTION": "What does the 0x1404307C struct-copy at AddPerson tail fill - message carrier for spawn data (Current NEXT)?",
+    "COPY_SHAPE": "0x1404307C is a large POD struct copy: 5x rep movsd 0x42 (0x108 bytes each at +0x0/+0x108/+0x230/+0x348/+0x450) interleaved with dword field copies (+0x210..0x22C, +0x338..0x344), total struct >= 0x570 bytes. Pure memcpy shape - copies a whole person/world record.",
+    "TWO_CALLERS": "Exactly 2 call sites: 0x14041BC1 (AddPerson_1 tail: growable array append at [ecx+ebx*8+0x2794] from staging block 0x140891C0, index from [ecx+0x5E44]) and 0x140527ED (same shape: copy into [ecx+ebx*8+0x2794] from stack buffer [ebp-0xABC], then identical epilogue).",
+    "NOTIFY_PATTERN": "Both call sites are immediately followed by the IDENTICAL COM-style notify: mov ecx,[0x14088E2C]; push 1; mov eax,[ecx]; push 0x1408E150; call dword ptr [eax+0x10]. So the copy lands in a shared array and a host listener is notified with code 1 - this is the spawn-data carrier path across the Server/host boundary.",
+    "ARRAY_BASE": "[ecx+ebx*8+0x2794] with ebx derived from index by x9-ish multiply (lea/add/sub chain) - indexed record array, element stride 9 dwords-ish. Destination base comes from [0x14088DC4] (AddPerson) - a world/person table pointer.",
+    "CONSEQUENCE": "The facing int staged at [0x140893EC] travels: staging block -> 0x1404307C struct copy into shared record array -> COM notify (code 1, vtable +0x10) to host. The facing->row consumer is downstream of this notify: host exe or Client. Static Server-side hunt for the row mapping is now fully closed; next is the notify target ([eax+0x10] resolution via 0x14088E2C object) or Client row site or runtime watch.",
+    "CLASSIFICATION": "PROVEN_STATIC: copy shape, 2 callers, identical notify epilogue, array indexing. UNKNOWN: notify target object, row site, frame order."
   }
 }
