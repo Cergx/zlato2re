@@ -3878,5 +3878,10 @@
     "ARMS": "0x12035B96/0x12035C94 (CTRL+key): call 0x12035310 + 0x120352D0 then clear [ebp+0x52178] - console line EXECUTE + clear. 0x12035BB0 (CTRL+key): IAT calls [0x120F52D0]/[0x120F5250]/[0x120F52D4] (console output handles), rep movsd copy + NUL-terminate + scasb/append loop - console line SUBMIT/append. All three CTRL-gated arms serve the debug console at [ebp+0x52000] region.",
     "CLOSURE": "The whole 0x120357B0 dispatch (jump table + CTRL arms + pre-filter) is the DEBUG CONSOLE input path, not game input. Console branch CLOSED with full decode: line editor (cursor/insert/execute/clear/submit). Game movement/input ownership remains elsewhere - the console is excluded, not the answer.",
     "CLASSIFICATION": "PROVEN_STATIC (pedis arm decodes). Branch closed."
+  },
+  "STATIC__REAL_WNDPROC_0x120C9554__IFACE_DISPATCH_NOT_RAW_INPUT": {
+    "ADDRESSES": "Real Client WndProc starts 0x120C9554 (55 8B EC prologue; DefWindowProc tail at 0x120C9A8E). Message pump 0x120C24C8 (PeekMessage/Translate/Dispatch loop). WndProc head dispatches via interface slots ([edx+8] with [esp+0x20] message args; [0x120F51AC] time query; 0x120E692A/0x120E6670/0x120E6683/0x120E67BC chain) - an INTERFACE/COM-style dispatch, not a raw WM_* switch. Prior cited 0x120C99D8/0x120C22D8/0x120C9A62 were mid-function offsets, not entry points.",
+    "READING": "Client input flows through registered interface objects ([0x121112F0]+0x90/+0x94), consistent with Dare.dll-mediated input. Raw key/mouse binding recovery needs the interface vtable targets (0x120E6xxx family), not a WM_* case list.",
+    "CLASSIFICATION": "PROVEN_STATIC (pedis + prologue bytes). Corrects prior mid-function addresses."
   }
 }
