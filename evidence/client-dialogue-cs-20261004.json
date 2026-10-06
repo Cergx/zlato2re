@@ -3630,5 +3630,13 @@
     "CHAIN_COMPLETE": "Script RS_AddPerson -> staging globals -> 0x1404307C struct copy into record array -> event-bus 'add_person' notify -> host/Client subscriber -> (row mapping downstream, still UNKNOWN). The Server-side producer chain is now fully traced end to end. Nothing further to find in Server.dll on this path.",
     "CONSEQUENCE": "The facing->row consumer is a SUBSCRIBER-side concern (host exe dispatch or Client.dll render). Static Server work on this hunt is done (5th closed branch). Next: Client row site (draw path past the clip), subscriber handler 0x1400E22C shape, or runtime watch.",
     "CLASSIFICATION": "PROVEN_STATIC: event names, slot pattern, 37-ref census, spawn tails on same bus. UNKNOWN: subscriber-side row mapping, frame order."
+  },
+  "STATIC__ADD_PERSON_HANDLER_SYNC_LOOP__WORLD_INDEX_PUBLISH": {
+    "QUESTION": "What does subscriber handler 0x1400E22C do with spawn records (Current NEXT)?",
+    "ADD_HANDLER": "0x1400E22C (the registered add_person callback): iterates all [ecx+0x5E44] person records at [ecx+0x2794] with the same x9-ish index multiply, calls 0x14036978 per record, steps +0x578, then clears [eax+0x36B0]. A broadcast-sync: every existing record is pushed through the sync function on each add.",
+    "SYNC_SHAPE": "0x14036978: allocates via 0x1405C83C(2), reads [ebx+0x2150] through 0x14003718, stores result at record+0x218, does bounds check vs [ebx+0x256C] (grow via 0x14030C50 if out of range), writes pointer into [edx+esi*4] slot table (a world index: pointer-per-slot), then touches the SIBLING bus object [0x14088E24] (262 refs - the main world/event bus vs 0x14088E2C's 37 script-side refs). So add_person syncs: record array -> indexed pointer table -> world bus publish.",
+    "DEL_HANDLER_NOTE": "0x1400E2A0 (del_person): checks [esi+0x1100]==1 else prints 'usage: del_person tech_name' (0x1408DEB0) via [0x140891BC] vtable +0xCC/+0x34 - a script-console error path. Confirms these handlers serve BOTH script callbacks and console commands.",
+    "CONSEQUENCE": "The facing int now lives in: staging global -> record array slot -> world pointer table -> world bus [0x14088E24] subscribers. The row-mapping consumer reads from the WORLD record, not the spawn args. Next bounded step: find which Client/host reader consumes the world record's facing field, or take the runtime watch - static Server chain is exhausted (6th closed branch).",
+    "CLASSIFICATION": "PROVEN_STATIC: handler loop, sync slot-table write, sibling bus, del usage string. UNKNOWN: world-record facing offset, subscriber row mapping, frame order."
   }
 }
