@@ -3840,5 +3840,10 @@
     "IMPORTS": "Client.dll (disposable copy, hash-matched): KERNEL32/USER32/GDI32/ADVAPI32/DDRAW/WINMM/Dare. Sole DDRAW import = DirectDrawCreateEx. GoldenLand.exe itself imports only KERNEL32/USER32/ADVAPI32/DINPUT/WS2_32 (no graphics at all - it is host/input/net; all rendering lives in Client).",
     "READING": "Client renders via DirectDraw surfaces (CreateEx + COM surface methods via Dare.dll presumably), NOT GDI BitBlt chains. This bounds the frame-capture problem: primary-surface lock/read or DXWnd-emulated surface is the capture point, not exe GDI calls.",
     "CLASSIFICATION": "PROVEN_STATIC (import tables, VA-mapped PE reads)."
+  },
+  "RUNTIME__LIVE_PARTY_BODY_OBSERVED__ENGINE_BUILT_CONFIRMED": {
+    "CAPTURE": "Background-safe ImageGrab of live game window (PID 28012, Храм Великих Героев, loot container open: 62 + 1000 gold): standing party figure in grey sleeveless tunic, bare arms, rear view. Gray/dark palette, fitted torso garment - matches NO persons.pak NPC sheet by description (NPCs are robed/armored archetypes) and matches NO wear.pak overlay alone (overlays need a body).",
+    "READING": "The live party body is real and renderable but absent from every content census (persons/npcs, wear overlays, hero stats/kit scripts). CONFIRMS the parked conclusion: the party body is ENGINE-BUILT at runtime (creation choices + kit assembled by Client/exe), not a shipped sprite. Unparks only via creation-consumer RE.",
+    "CLASSIFICATION": "PROVEN_RUNTIME (live frame eyeballed, no input sent, window untouched)."
   }
 }
