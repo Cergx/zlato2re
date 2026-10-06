@@ -3921,7 +3921,7 @@
     "why": "the validator's lesson-loss guard compares the working state file against git HEAD. Once a lossy edit is COMMITTED, HEAD itself contains the loss and the comparison passes forever. These counters are the independent anchor: they live in the evidence file, only ever increase, and the validator requires the state file to meet or exceed them.",
     "state_max_lesson": 131,
     "state_lesson_count": 130,
-    "recorded_at_iteration": 322,
+    "recorded_at_iteration": 323,
     "rule": "increment only; if the state file legitimately loses lessons, raise a new evidence file rather than lowering this",
     "raise_history": "raised from 68 to 98 (count 67 -> 97). The mark must be RAISED whenever the state file legitimately gains lessons, or it silently stops protecting the range between the old mark and the new maximum."
   },

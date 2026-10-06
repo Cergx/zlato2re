@@ -3578,5 +3578,12 @@
     "STATUS": "8 of 8 pinned mechanically: UP=0, UP_LEFT=1, LEFT=2, DOWN_LEFT=3, DOWN=4, DOWN_RIGHT=5, RIGHT=6. UP_RIGHT=7: FCA9 equal-path jumps to FCB2, test finds eax==0 so jne NOT taken, falls to mov-eax-7. (Mismatch path jne->FCEE=0 is the not-equal arm, consistent with all 7 siblings.) Full map: UP=0, UP_LEFT=1, LEFT=2, DOWN_LEFT=3, DOWN=4, DOWN_RIGHT=5, RIGHT=6, UP_RIGHT=7.",
     "CHAIN1_ROUTE_WORDS": "STAY/STAY_ROTATE/MOVED/MOVED_FLIP/RANDOM/RANDOM_RADIUS order extracted (EEC C->EEC0->EEB8->EEAC->EE9C->EE94); values not read (route, not facing - out of scope).",
     "CLASSIFICATION": "PROVEN_STATIC: all 8 facing->int values by mechanical exit read (clockwise UP=0..UP_RIGHT=7). UNKNOWN: downstream row derivation."
+  },
+  "STATIC__FACING_INT_CONSUMER__ANIMATION_NAME_LOOKUP": {
+    "QUESTION": "What consumes the facing int - numeric row derivation (Current NEXT)?",
+    "CHAIN": "Int-dispatch 0x1401FCF4 (0..0xE/0xFF/0xFFFF -> string-table pointers 0x1408EF1C..0x1408F0E4) has exactly 1 caller: 0x14020186. That site: result pushed with format string 0x1408F308 ('Animation \"%s\" not loaded' + 'Setting stay after fun...') into 0x1400607C (error/log call). So the int selects an ANIMATION NAME from the table for load/error reporting - NOT a sprite row.",
+    "CORRECTION": "Current NEXT mislabeled these tables as 'Client 0x1401FCF4-style' - they are Server-side (0x140xxxxx VA space). The facing int's known consumer is animation-name resolution for asset loading, consistent with PERSON_ANIMATION_RT_*/TB_* names adjacent to the direction table.",
+    "CONCLUSION": "Facing int -> animation NAME (string), not facing int -> row. The row question moves with it: which animation record's rows, in which atlas, for the resolved name. Row derivation itself still unlocated - but the search space is now 'animation selection by name', a different and narrower question than 'numeric row math'.",
+    "CLASSIFICATION": "PROVEN_STATIC: single caller, error-format consumer, animation-name role. UNKNOWN: animation-name -> atlas-row binding, frame order, shadow rows."
   }
 }
