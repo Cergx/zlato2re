@@ -36,13 +36,30 @@ def run(path):
     return n, ok, out
 
 
+# Recorded test counts per file. String-anchored patching silently deleted a
+# test twice this session - the file went 7 -> 6 with a green run and no error,
+# because a lost test is not a failure. These floors turn that into a failure.
+FLOORS = {
+    'test_compositor.py': 6, 'test_dialogue.py': 5, 'test_movement.py': 8,
+    'test_person_placement.py': 15, 'test_render_debug.py': 6,
+    'test_render_player.py': 4, 'test_scene_geometry.py': 6,
+    'test_self_check.py': 6,
+}
+
+
 if __name__ == '__main__':
     total = 0
     bad = []
     for f in FILES:
         n, ok, out = run(f)
         total += n
-        print('%-28s %3d tests  %s' % (f, n, 'OK' if ok else 'FAIL'))
+        floor = FLOORS.get(f)
+        short = (floor is not None and n < floor)
+        print('%-28s %3d tests  %s%s' % (
+            f, n, 'OK' if ok else 'FAIL',
+            '  DROPPED BELOW FLOOR %d' % floor if short else ''))
+        if short:
+            bad.append(f)
         if not ok:
             bad.append(f)
             print(out[-2500:])
