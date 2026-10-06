@@ -3758,5 +3758,13 @@
     "AGREEMENT": "270/276 match rt_stay/tb_stay sheet grids exactly (181 rt + 89 tb). 6 misses are ALL small animals (cock/goose/hen/rat) where the blob grid returns degenerate 1-row cells or None - the header carries the true geometry (cock1: 16,41,37) where derivation fails. Native cross-check, independent of pad_record walk and blobs.",
     "TEST": "test_pad_header_stay_geometry_matches_sheet_grids with wrong-offset control (offset 20 must not agree). Person file 27->28, suite TOTAL 71, REAL_EXIT=0.",
     "CLASSIFICATION": "PROVEN_STATIC header semantics -> PORTED reader + regression. Frame order still UNKNOWN."
+  },
+  "STATIC__FRAME_SEQUENCER_0x1207DC60__SEQUENTIAL_STRIDE_TIMING": {
+    "ROUTINE": "Client 0x1207DC60 (called once per person load at 0x1207DAD0, ecx=person record): the per-animation FRAME SEQUENCER.",
+    "STATE": "[ebp+0xA0] = frame index (wraps at [entry+0x40] frame count, reset to 0 at 0x1207DC8E); [ebp+0xA4] = play state (0/1/2, set at 0x1207DC9E/0x1207DCC1/0x1207DCF9); [ebp+0x1D0] = counter to 3 (0x1207DCCE-0x1207DCD7); 0x1207DCDD pushes float 0x3F333333 (0.7) and calls 0x12004880 as a TIMING gate (fail path 0x1207DD12 recomputes without advancing state).",
+    "ORDER": "Frame offset = imul([entry+0x44] stride, edx index) -> [ebp+0x90]; end = offset + stride -> [ebp+0x98]; [entry+0x48] scaled x3 -> [ebp+0x94]/[ebp+0x9C]; index+1 stored at 0x1207DD5C. SEQUENTIAL order (index adi 1, stride multiply) - no shuffle table, no facing input anywhere in the routine.",
+    "CONSEQUENCE": "Frame ORDER is settled: sequential sheet order (cell N, N+1, ...) with per-entry stride, gated by 0.7-timeout x 3-count. Facing->row remains the only open sprite question; frame order/timing move from UNKNOWN to PROVEN_STATIC (order) + STRONG_INFERENCE (0.7s x3 = ~2.1s per frame? units unproven - the float may be seconds or normalized ticks).",
+    "NEXT": "Port: PERSON_CELL advance = (cell+1) % frames with stay/go stride already in person_frame. Timing float units need a runtime tick check before porting durations.",
+    "CLASSIFICATION": "PROVEN_STATIC: index/state/counter/wrap/stride math. STRONG_INFERENCE: timing-gate role. UNKNOWN: float units, facing row."
   }
 }
