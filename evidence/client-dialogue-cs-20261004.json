@@ -3766,5 +3766,11 @@
     "CONSEQUENCE": "Frame ORDER is settled: sequential sheet order (cell N, N+1, ...) with per-entry stride, gated by 0.7-timeout x 3-count. Facing->row remains the only open sprite question; frame order/timing move from UNKNOWN to PROVEN_STATIC (order) + STRONG_INFERENCE (0.7s x3 = ~2.1s per frame? units unproven - the float may be seconds or normalized ticks).",
     "NEXT": "Port: PERSON_CELL advance = (cell+1) % frames with stay/go stride already in person_frame. Timing float units need a runtime tick check before porting durations.",
     "CLASSIFICATION": "PROVEN_STATIC: index/state/counter/wrap/stride math. STRONG_INFERENCE: timing-gate role. UNKNOWN: float units, facing row."
+  },
+  "PORT__FRAME_SEQUENCER_CLOCK__SECONDS_FLOAT_SETTLED": {
+    "UNITS": "Client 0x12004880: arg>0, arg>1.0 -> 1; else ticks=0x120E7DE5(), 1 iff ticks*3.0518e-05 >= arg. 3.0518e-05 = 1/32768: ticks are a 32768 Hz clock, the float IS SECONDS. 0.7 pushed at 0x1207DCDD = 0.7 s per gate. No runtime tick check needed - the clock rate is in the constant.",
+    "PORT": "person_cell_for(frame_count, elapsed): sequential mod-frames step per PERSON_FRAME_SECONDS=0.7 (pure function; renderer stays deterministic on PERSON_CELL). Float-boundary guard (1e-9) for exact multiples. Test covers wrap/degenerate/mid-interval + constant pin.",
+    "FLOORS": "Person file 28->29, suite TOTAL 72, REAL_EXIT=0.",
+    "CLASSIFICATION": "PROVEN_STATIC (gate math + clock constant) -> PORTED. Facing->row is now the SOLE remaining sprite UNKNOWN."
   }
 }

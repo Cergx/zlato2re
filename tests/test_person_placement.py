@@ -1270,6 +1270,27 @@ def test_person_sheet_grid_derives_the_proven_grids():
         assert cols * cw == c.width and rows * ch == c.height
 
 
+def test_person_cell_advances_sequentially_and_wraps():
+    """Ported native sequencer order: cell N, N+1, ... mod frames at 0.7s.
+
+    PROVEN_STATIC Client 0x1207DC60 (sequential stride advance, wrap at
+    entry count; 0.7s float gate at 0x12004880 against a 32768 Hz clock).
+    No pak needed - pure clock arithmetic, including the float-boundary
+    guard (59*0.7//0.7 is 58.0 in binary FP) and degenerate inputs.
+    """
+    from scene_render import person_cell_for
+    import scene_render as S
+    assert S.PERSON_FRAME_SECONDS == 0.7
+    assert person_cell_for(60, 0) == 0
+    assert person_cell_for(60, S.PERSON_FRAME_SECONDS) == 1
+    assert person_cell_for(60, 59 * S.PERSON_FRAME_SECONDS) == 59
+    assert person_cell_for(60, 60 * S.PERSON_FRAME_SECONDS) == 0
+    assert person_cell_for(60, 121 * S.PERSON_FRAME_SECONDS) == 1
+    assert person_cell_for(108, 107 * S.PERSON_FRAME_SECONDS) == 107
+    assert person_cell_for(0, 5) == 0
+    assert person_cell_for(60, -1) == 0
+    assert person_cell_for(60, 0.35) == 0
+
 def test_person_sheet_grid_rejects_a_partition_too_small_for_the_figure():
     """The blob COUNT alone is ambiguous (60 = 6x10 = 12x5); cell containment
     is what picks the right one. Built from a synthetic bitmap, no pak."""

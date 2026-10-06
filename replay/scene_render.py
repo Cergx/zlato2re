@@ -424,7 +424,26 @@ def person_sheet_grid(pixels, width, height, min_area=200,
 # named default that is visibly labelled, NOT native ground truth.
 PERSON_ANIM = 'tb_stay'
 PERSON_CELL = 0
+# Native frame pacing (PROVEN_STATIC: Client 0x1207DC60 sequencer advances
+# the frame index sequentially with stride multiply and wrap; 0x12004880
+# gates on a seconds float, 0.7 pushed at 0x1207DCDD, against a 32768 Hz
+# tick clock x 3.0518e-05). The renderer stays deterministic (PERSON_CELL),
+# so this pure function is the ported clock-surface for animated consumers.
+PERSON_FRAME_SECONDS = 0.7
 
+
+def person_cell_for(frame_count, elapsed):
+    """Sequential cell index at `elapsed` seconds, wrapping at frame_count.
+
+    Matches the native order (cell N, N+1, ... mod frames); the 3-count in
+    the sequencer paces multi-stage transitions, not the per-frame step,
+    so the port steps one cell per PERSON_FRAME_SECONDS.
+    """
+    if not frame_count or elapsed < 0:
+        return 0
+    # 1e-9 absorbs float error at exact multiples (59*0.7//0.7 is 58.0
+    # in binary floating point); mid-interval values are unaffected.
+    return int(elapsed / PERSON_FRAME_SECONDS + 1e-9) % frame_count
 
 def pad_cols(pak, res_name):
     """Native column count from persons/<res>/<res>.pad u32[5], or None.
