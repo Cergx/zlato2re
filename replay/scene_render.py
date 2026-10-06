@@ -33,10 +33,14 @@ SUB_X, SUB_Y = 24, 18
 # corpus evidence, NOT native proof: 12x9 is the UNIQUE scale at which all 66
 # in-bounds persons across 29 levels land on a non-void cell of their own map
 # (1x1 71.6%, 6x6 83.3%, 8x6 89.4%, 12x9 100%, 18x12 90.7%, 24x18 86.4%).
-# 24x18 px is REFUTED. DRAW_PERSONS is OFF by default and the render path
-# consults these constants, so switching either is observable, not promised.
+# 24x18 px is REFUTED. DRAW_PERSONS is ON: persons are real level content and
+# a slice with no NPCs in it is not the game. What remains UNKNOWN is ONLY the
+# frame order and timing, and that is already isolated to PERSON_ANIM and
+# PERSON_CELL below, so drawing cell 0 of tb_stay is a visible placeholder
+# rather than a claim. Both constants stay switchable and the render path
+# consults them, so any change is observable in the output, not promised.
 PERSON_UNIT = (12, 9)
-DRAW_PERSONS = False
+DRAW_PERSONS = True
 PERSON_MARK = (255, 0, 255)
 FF = 0xFFFFFFFF
 

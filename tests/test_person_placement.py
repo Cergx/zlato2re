@@ -15,7 +15,8 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                 '..', 'replay'))
 
-from scene_render import load_scene, Pak, PERSON_UNIT          # noqa: E402
+from scene_render import (load_scene, Pak, PERSON_UNIT, DRAW_PERSONS,  # noqa: E402
+                         render as _render)
 
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                     '..', 'runtime', 'original-game', 'Data')
@@ -472,6 +473,42 @@ def demo():
     print('12x9 non-void %d/%d' % (hit, tot))
     assert hit == 62 and tot == 62, (hit, tot)
     print('OK')
+
+
+def test_persons_are_drawn_by_default_and_are_visibly_drawn():
+    """Slice-visible behaviour, with an ablation that could actually fail.
+
+    DRAW_PERSONS is ON, so a level shows its NPCs instead of an empty street.
+    Rendering with and without the flag must differ, which is what makes this
+    observable: a person path that silently drew nothing would still pass a
+    bare flag assertion. No person may fall back to the magenta marker, and the
+    output must stay RGB.
+    """
+    import scene_render as S
+    assert DRAW_PERSONS, 'persons are disabled: the slice shows no NPCs'
+    lv = Pak(os.path.join(BASE, 'levels.pak'))
+    pp = Pak(os.path.join(BASE, 'persons.pak'))
+    scene = S.load_scene(lv, 'l6_2', lv, persons_pak=pp)
+    assert scene.persons, 'l6_2 has no persons to draw'
+
+    on = os.path.join(TMP, '_abl_on.png')
+    off = os.path.join(TMP, '_abl_off.png')
+    saved = S.DRAW_PERSONS
+    try:
+        S.DRAW_PERSONS = True
+        S.render(scene, on)
+        S.DRAW_PERSONS = False
+        S.render(scene, off)
+    finally:
+        S.DRAW_PERSONS = saved          # restore even if an assert fires
+    from PIL import Image
+    A, B = Image.open(on).convert('RGB'), Image.open(off).convert('RGB')
+    assert A.size == B.size, 'ablation sizes differ: %s vs %s' % (A.size, B.size)
+    changed = sum(1 for p, q in zip(A.getdata(), B.getdata()) if p != q)
+    assert changed > 0, 'drawing persons changed NOTHING: the path is dead'
+    magenta = sum(1 for p in A.getdata() if p == (255, 0, 255))
+    assert magenta == 0, '%d persons fell back to the marker' % magenta
+    assert Image.open(on).mode == 'RGB', 'person compositing broke RGB output'
 
 
 def test_person_sheet_grid_derives_the_proven_grids():
