@@ -3607,5 +3607,12 @@
     "CONCLUSION": "Server.dll stages spawn args (facing int included) into globals that no Server code reads. The consumer is OUT-OF-IMAGE: GoldenLand.exe (host) or Client.dll via shared memory, or a message not yet traced. Static Server.dll hunting for the facing consumer is CLOSED - the read side is not here. This also explains why Client.dll has no facing strings: it receives resolved state through a channel, not these globals (or via the host).",
     "NEXT": "GoldenLand.exe scan for 0x140893EC readers (host-side consumer?); or Client row site directly; or runtime watch. Do NOT rescan Server.dll for this.",
     "CLASSIFICATION": "PROVEN_STATIC: write-only store (1 ref = the write), sibling write-only/clear pattern, zeroing site. NEGATIVE: no Server.dll consumer. UNKNOWN: out-of-image consumer, row site."
+  },
+  "STATIC__EXE_NEVER_READS_SERVER_GLOBALS__IPC_IS_API_CALLS": {
+    "QUESTION": "Does GoldenLand.exe read Server.dll staging globals incl. facing store (Current NEXT)?",
+    "RESULT": "No - structurally impossible: Server globals (0x14089xxx) live in Server.dll's address space; the exe contains ZERO literal refs to 0x140893EC/E4/E8 (byte counts 0/0/0). The exe talks to Server.dll through exactly 1 import (GetServerAPI, 1 string ref each) + 181 IAT calls to its own imports. Inter-module data flow is API calls through the GetServerAPI vtable, not shared globals.",
+    "CONSEQUENCE": "The facing int staged at [0x140893EC] must cross to the consumer via a Server EXPORT (function return / out-param / message), not via the global. Next bounded question: which Server export carries spawn/person data outward - the 0x1404307C struct-copy at AddPerson tail (rep movsd 0x42 x2 + 4 dwords) is the shape of a message fill; or the Client row site directly.",
+    "CLOSED_BRANCHES": "Server.dll-internal consumer (write-only proven), exe-global-reader (structurally excluded). Remaining: Server export/message path, Client row site, runtime watch.",
+    "CLASSIFICATION": "PROVEN_STATIC: zero literal refs, single-import API boundary. UNKNOWN: export/message carrier, row site."
   }
 }
