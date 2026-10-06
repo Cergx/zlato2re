@@ -53,7 +53,17 @@ def person_dialogues(pak_scripts, person_scr_name, index):
 
 
 def says(pak_scripts, person_scr_name):
-    """The spoken lines for a person, i.e. tag-22 prose only."""
+    """Lines for a person that pass the is_prose text filter.
+
+    NOT "tag-22 prose". Tag 22 is a generic string-value tag: a corpus
+    census found 9721 tag-22 strings, of which 5901 are short identifiers,
+    2002 resource ids and thousands are .ogg voice-asset paths, with exactly
+    ONE Cyrillic sentence reachable. Tag 23 also carries strings. Two native
+    passes treat 22/23 differently (pass1 skips at 0x1403E155, pass2 stores
+    at 0x1403E4D3) and NEITHER assigns them speech semantics. is_prose only
+    asks whether a string is Cyrillic with three or more letters, so this
+    returns names and identifiers too. What the game displays is UNKNOWN.
+    """
     out = []
     for r in person_dialogues(pak_scripts, person_scr_name,
                               build_index(pak_scripts)):

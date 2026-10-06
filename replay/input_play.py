@@ -300,9 +300,11 @@ def _lit_pixels(img, box):
 def slice_check(pak_scripts, level, scene, out_dir=OUT_DIR):
     """Prove the vertical slice end to end: walk -> placement -> dialogue.
 
-    Uses a level whose persons actually carry tag-22 prose. Only 8 of the 555
-    .cs files have any (15 lines total, all tag 22), so l1_3 - the scene the
-    movement tests use - has none and would render an empty panel.
+    Uses a level whose persons yield lines passing the is_prose filter. The
+    older wording here said tag-22 prose and all tag 22; both were wrong.
+    **Tag 22 is a generic string-value tag, not a prose tag**, and across the
+    reachable link graph only ONE Cyrillic sentence exists in total, so the
+    count of "prose" here is whatever a Cyrillic-length heuristic admits.
     """
     from interaction import REACH, dialogue_for_level, level_persons
     lines = dialogue_for_level(pak_scripts, level)
