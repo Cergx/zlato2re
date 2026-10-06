@@ -72,6 +72,36 @@ class TestMovementAndControls(unittest.TestCase):
             any(any(0x410 <= ord(ch) <= 0x44F for ch in t) for t in lines),
             'no prose line contains real Cyrillic text')
 
+    def test_dialogue_reach_is_a_euclidean_radius_of_REACH(self):
+        """Read from the function, not inferred from probes.
+
+        nearest_placement computes dx*dx + dy*dy and accepts when that is
+        <= reach*reach. I first recorded a measured '171 by 98' boundary and
+        that was an ARTEFACT: the function scans ALL placements, so a probe
+        far from my target was being caught by a different, closer placement.
+        The invariant below is immune to placement density - whatever it
+        returns must satisfy the predicate against the QUERY point.
+        """
+        from interaction import nearest_placement, REACH
+        self.pak = levels_pak()
+        scene = load_scene(self.pak, SLICE_LEVEL, self.pak)
+        pts = [(p['x'], p['y']) for p in scene.placements[:12]]
+        pts += [(0, 0), (50, 60), (300, 400)]
+        for x, y in pts:
+            hit = nearest_placement(scene, x, y)
+            if hit is None:
+                continue
+            d2 = (hit['x'] - x) ** 2 + (hit['y'] - y) ** 2
+            self.assertLessEqual(d2, REACH * REACH,
+                                 'returned a placement at norm^2=%d, beyond '
+                                 'REACH^2=%d' % (d2, REACH * REACH))
+            # And it must genuinely be the nearest, not merely one inside.
+            best = min(((p['x'] - x) ** 2 + (p['y'] - y) ** 2)
+                       for p in scene.placements)
+            self.assertEqual(d2, best,
+                             'returned a placement at %d but the nearest is '
+                             'at %d' % (d2, best))
+
     def test_mutation_control__the_walk_ends_where_it_was_told_to(self):
         """Control: proves the walk assertion can actually fail.
 
