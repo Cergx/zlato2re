@@ -100,9 +100,16 @@ def level_strings(pak, level):
 
     **These are the games own display names for that level** - which is what
     the slice dialogue panel is trying to show when it prints Veles, Kronor
-    and Belobog out of the .cs scripts. Whether record N corresponds to person
-    N, and in what order, is still UNKNOWN; this returns the table, not a
-    binding.
+    and Belobog out of the .cs scripts.
+
+    *** THERE IS NO MEASURED RECORD-TO-PERSON BINDING. *** Counting across all
+    247 levels that have an .sdb, the record count equals the person-script
+    count in only 2 and differs in 245, so record N does not line up with
+    person N. Record 0 is not a fixed slot either: only 41 of 247 contain the
+    Name - Place dash form, and the content varies by level kind - a place for
+    l10_1, a person for l100, a quest line for l101, and the generic
+    Lokatsiya dlya odinochnoy igry placeholder for l105. **The table is a FLAT
+    PER-LEVEL STRING POOL; this returns the pool, not a binding.**
     """
     back = chr(92)
     name = ('levels' + back + 'single' + back + level + back
