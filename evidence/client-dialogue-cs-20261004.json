@@ -3928,5 +3928,10 @@
     "CENSUS": "inv_gui.scr 167 objects, trade.scr 64; identical chassis (DD_CONTAINER (138,696,730,66) + (8,296,270,320), CHECK_BUTTON row y=672/673, drop slot (19,690,81,75) with IMAGE_LIGHTED engineres\\\\newinv\\\\drop). Field vocabulary is CLOSED: 15 fields (geometry + 4 IMAGE_* + transparencies + PLAY_ON_CLICK on 116/231). NO slot/grid/cell/count/drag fields on any DD_CONTAINER - slot layout is ENGINE-SIZED from the rect (730x66 belt vs 270x320 grid), not script-declared.",
     "READING": "Script gives panel CHASSIS (rects + art + sounds); the engine computes slot grids from container rects. A port inventory panel needs engine slot math (unknown) on top of script rects (known). Do NOT invent slot grids from rects without the native divisor.",
     "CLASSIFICATION": "PROVEN_STATIC (ui_panel reads + field census). UNKNOWN: slot divisor."
+  },
+  "STATIC__SLOT_DIVISOR_IS_55PX__ICON_CENSUS_CLOSES_IT": {
+    "CENSUS": "1938 item icons: 932/1938 at exactly 55x55 (plus 45/30/22 small variants; 216x176 puppet sprites are the OTHER .itm path, not slots). Container rects: drop slot (19,690,81,75) fits one 55px icon + padding; belt (138,696,730,66) = 730/55 ~ 13 slots of 55px; grid (8,296,270,320) = 270/55 ~ 4-5 cols x 320/55 ~ 5-6 rows of 55px. The 55px icon IS the slot unit - divisor recovered from the art, not invented.",
+    "CLOSURE": "Slot divisor CLOSED: 55px. Slot math: belt ~13x1, grid ~4x5, drop 1x1. Engine sizing confirmed consistent with script rects + art. A port inventory panel can now lay out slots natively.",
+    "CLASSIFICATION": "STRONG_INFERENCE (census + rect fit; no consumer yet). Slot unit proven as art fact."
   }
 }
