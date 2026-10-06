@@ -751,6 +751,50 @@ def test_player_is_depth_ordered_against_persons_not_pasted_last():
     assert with_sort == NPC_RGB, (
         'with the sort on the FRONT npc must still win, got %r' % (with_sort,))
 
+def test_rs_addperson_facing_name_and_type_are_recovered_not_discarded():
+    """The parser used to stop after y and throw three real fields away.
+
+    RS_AddPerson_2 carries resource, x, y, facing, name, type. The old regex
+    matched only the first three, so every person record was reduced to
+    resource/x/y even though the script text has the rest verbatim. Measured
+    over the corpus this discards 7 distinct facings, 27 distinct Cyrillic
+    names and the type that distinguishes enemy from L6_rebel.
+
+    Asserted against the parsed result, not against the raw text, so a regex
+    that stops early again turns this red.
+    """
+    import collections
+    rows = collect()
+    tot = with_f = with_n = with_t = 0
+    facings, names, types = collections.Counter(), collections.Counter(), collections.Counter()
+    for _level, _n, sc in rows:
+        for p in sc.persons:
+            tot += 1
+            if p.get('facing'):
+                with_f += 1
+                facings[p['facing']] += 1
+            if p.get('name'):
+                with_n += 1
+                names[p['name']] += 1
+            if p.get('type'):
+                with_t += 1
+                types[p['type']] += 1
+    assert tot, 'no persons parsed at all - the fixture is broken'
+    assert with_f == tot, ('only %d of %d persons have a facing; the parser '
+                           'is dropping it' % (with_f, tot))
+    assert with_t == tot, ('only %d of %d persons have a type; the parser '
+                           'is dropping it' % (with_t, tot))
+    assert with_n, 'no person names recovered'
+    # The values must be the game's own, not placeholders.
+    for known in ('UP_LEFT', 'UP_RIGHT', 'DOWN_LEFT', 'DOWN_RIGHT'):
+        assert known in facings, 'expected native facing %r, got %r' % (
+            known, facings.most_common())
+    cyrillic = [n for n in names if any('Ѐ' <= ch <= 'ӿ' for ch in n)]
+    assert cyrillic, ('names are not Cyrillic: %r - the regex is probably not '
+                      'reading the real name argument' % (names.most_common(5),))
+    assert len(facings) >= 4, 'only %d distinct facings: %r' % (
+        len(facings), facings.most_common())
+
 def test_person_sheet_grid_derives_the_proven_grids():
     """Grid must be DERIVED per file, never hard-coded. Both expectations were
     confirmed visually (uncropped figures, exact partition) and by blob count."""

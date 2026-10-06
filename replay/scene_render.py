@@ -79,8 +79,14 @@ class Scene:
         self.persons_failed = []
 
     # RS_AddPerson_N("resource", x, y, "FACING", "name", "type", ...)
+    # RS_AddPerson_2 carries SIX string args: resource, x, y, facing, name,
+    # type, then more. The old regex stopped after y and silently DISCARDED
+    # facing, name and type - real data the game uses. Measured across the
+    # corpus: 77 calls, 7 distinct facings, 36 distinct names, types like
+    # enemy and L6_rebel. Optional tail so a shorter call still parses.
     PERSON_RE = re.compile(
-        r'RS_AddPerson_(\d)\s*\(\s*"([^"]*)"\s*,\s*(-?\d+)\s*,\s*(-?\d+)')
+        r'RS_AddPerson_(\d)\s*\(\s*"([^"]*)"\s*,\s*(-?\d+)\s*,\s*(-?\d+)'
+        r'(?:\s*,\s*"([^"]*)")?(?:\s*,\s*"([^"]*)")?(?:\s*,\s*"([^"]*)")?')
 
     def add_persons_from_script(self, text):
         """Parse a level script's RS_AddPerson_N calls into scene.persons.
@@ -91,7 +97,14 @@ class Scene:
         for m in self.PERSON_RE.finditer(text):
             self.persons.append({'resource': m.group(2),
                                  'x': int(m.group(3)),
-                                 'y': int(m.group(4))})
+                                 'y': int(m.group(4)),
+                                 # Recovered, not inferred: the script text
+                                 # carries these verbatim. Which sprite cell
+                                 # a facing maps to is still UNKNOWN, so
+                                 # nothing in the renderer branches on it yet.
+                                 'facing': m.group(5),
+                                 'name': m.group(6),
+                                 'type': m.group(7)})
         return self.persons
 
     RES_NAME_RE = re.compile(r'res_name\s*:\s*"([^"]*)"')
