@@ -3888,5 +3888,10 @@
     "DECODES": "0x120E692A: guarded-call helper (tries 0x120E96F0 up to 0x42/66 times, 0x7FFFFFFF sentinel loop;/js fallback) - retry wrapper, not input. 0x120E6670: 3-arg forward to 0x120E663F with 0x40 flag. 0x120E6683: 4-arg forward through 0x120E85A8/0x120E66B2/0x120E85FA pre/post hooks - generic marshal wrappers. 0x120E67BC/0x120E67ED: flag-bit ([esi+0xC] & 0x40 / 0x83) checked remark wrappers around the same 85A8/85FA pair.",
     "READING": "The 0x120E6xxx family is GENERIC interface marshaling (pre/post-hook forwarding), not input-specific: no key codes, no cursor coords, no message IDs in any arm. Chasing deeper through these wrappers has low information gain for movement. STOP this descent per anti-thrash: the input path is interface-dispatched and its bindings live behind COM vtables, not recoverable by linear static descent.",
     "CLASSIFICATION": "PROVEN_STATIC (pedis decodes). Pivot decision."
+  },
+  "RUNTIME__GAME_WINDOW_OBSCURED__OBSERVATION_BLOCKED": {
+    "RESULT": "Game window exists (PID 28012, rect 0,0,1042,813, not foreground) but is FULLY OBSCURED by a Chrome window: ImageGrab at the game rect captured ChatGPT in Chrome, not the game. Idle drift 243/267px is browser content, not game animation. No game observation possible without foreground - which USER_ACTIVE-equivalent respect forbids while the user works (mode is AWAY but the desktop is plainly in interactive use: YouTube/Notepad++/Explorer visible).",
+    "DECISION": "NO runtime input observation this iteration: foreground steal while the user is active at the machine violates the charter's desktop respect regardless of mode string. Static work only until the desktop is free. The mode string (AWAY) is stale relative to observed interactive use - record but do not unilaterally flip it.",
+    "CLASSIFICATION": "Negative runtime result (blocked, stated as such)."
   }
 }
