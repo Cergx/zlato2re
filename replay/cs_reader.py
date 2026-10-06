@@ -236,7 +236,9 @@ def phaseC_resolve(nodes, count):
     NOTE the reader has THREE phases, not two. The ledger key
     THIRD_PHASE__NODE_ARRAY_WALK__0x1403E5FA supersedes the earlier
     reader_shape wording that says two explicit passes; read that key, not
-    reader_shape, when reasoning about this function.
+    reader_shape, when reasoning about this function. The ledger is
+    APPEND-ONLY: a later dated key qualifies or supersedes an earlier one and
+    the earlier text is left exactly as it was written.
 
     Native phase C is a 51-way dispatch (`cmp edi,0x32 / ja` on the tag re-read
     from node+0x3C). This port re-reads the tag and dispatches too, but EVERY
