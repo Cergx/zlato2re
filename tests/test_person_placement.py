@@ -15,8 +15,7 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                 '..', 'replay'))
 
-from scene_render import (load_scene, Pak, PERSON_UNIT, DRAW_PERSONS,  # noqa: E402
-                         render as _render)
+from scene_render import load_scene, Pak, PERSON_UNIT       # noqa: E402
 
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                     '..', 'runtime', 'original-game', 'Data')
@@ -491,7 +490,10 @@ def test_persons_are_drawn_by_default_and_are_visibly_drawn():
     output must stay RGB.
     """
     import scene_render as S
-    assert DRAW_PERSONS, 'persons are disabled: the slice shows no NPCs'
+    # Read the LIVE flag. The module-level DRAW_PERSONS name was bound once at
+    # import, so asserting it could never fail no matter what the flag did -
+    # a dead assertion that shipped before this was found.
+    assert S.DRAW_PERSONS, 'persons are disabled: the slice shows no NPCs'
     lv = Pak(os.path.join(BASE, 'levels.pak'))
     pp = Pak(os.path.join(BASE, 'persons.pak'))
     scene = S.load_scene(lv, 'l6_2', lv, persons_pak=pp)
