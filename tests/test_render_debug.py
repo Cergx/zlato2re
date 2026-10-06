@@ -32,6 +32,7 @@ class FakeScene:
     name = 'test'
     width, height = 240, 180
     lightmap_bytes = None
+    persons = []          # real Scene always has this; DRAW_PERSONS reads it
     placements = [{'flag': 0, 'id': 0, 'x': 24, 'y': 36},
                   {'flag': 0, 'id': 1, 'x': 120, 'y': 90}]
 
