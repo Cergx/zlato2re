@@ -3938,5 +3938,10 @@
     "PORT": "replay/ui_panel.py: SLOT_PX=55, slots_of (partial cells dropped), containers_of, render_panel (1024x768, outlines + 1:1 icon paste, no resampling). inv_gui chassis renders: grid 4x5, belt 13 slots with 3 icons, drop slot.",
     "PROOF": "A/B 8978px with 3 real icons; bogus key 0px (negative control). New test_render_panel_slots_and_icons; floor 7. Full suite TOTAL 80 OK, REAL_EXIT=0.",
     "CLASSIFICATION": "PORT on PROVEN_STATIC + STRONG_INFERENCE contracts."
+  },
+  "STATIC__MDF_SPELL_RECORD__LAYERED_CSX_PLUS_FLOATS": {
+    "LAYOUT": "magic.pak 258 entries: bitmap/**.csx layers (161) + ~97 .mdf spell defs. .mdf = 'MDF ' magic + [u32 len][path\\\\layer.csx] segments interleaved with u32 flags and f32 params (0x85B55555 ~= 53.33? plain f32 field). BoilingBlood: 2 layers (blOOd.csx + front_blood.csx) = back/front compositing pair.",
+    "READING": "Spells are LAYERED CSX composites (back + front) with float tuning params - same CSX decoder + alpha_composite pipeline as persons, new consumer. Combat/magic visuals are the next unported visual system with a bounded record shape.",
+    "CLASSIFICATION": "PROVEN_STATIC (magic bytes + struct sighting). UNKNOWN: flag/float semantics, layer compositing order."
   }
 }
