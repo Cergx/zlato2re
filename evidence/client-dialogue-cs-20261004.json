@@ -2741,5 +2741,13 @@
     "CHARTER_COMPLIANCE": "The slice frame lands in .tmp/out inside G:/ws/zlato2re, so the controllable output stays in the project run tree as the charter requires.",
     "WORKING_TREE": "Clean apart from the users pre-existing AUTONOMOUS_RE_LOOP.md modification and the intentionally untracked reference/. No scratch files leaked into the repo root.",
     "CLASSIFICATION": "PROVEN_RUNTIME: the full replay slice runs end to end - 4 persons, 4 prose lines, dialogue triggering at (909, 1461) after 2 steps with three resolved speakers - and the test suite is cwd-independent with all scratch output inside the repo."
+  },
+  "FIXED__SLICE_OUTPUT_WAS_CWD_DEPENDENT__NOW_ANCHORED_TO_THE_REPO_ROOT": {
+    "THE_DEFECT": "replay/input_play.py defaulted out_dir to the bare relative string \".tmp/out\" in all three signatures - play (line 171), self_check (line 219) and slice_check (line 293). **Every slice frame therefore landed wherever the calling process happened to be, so the charter claim that slice output stays inside G:/ws/zlato2re was only true because I had been running from the repo root. **Run from anywhere else it would write outside the project tree.",
+    "THE_FIX": "Added _REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) and OUT_DIR = os.path.join(_REPO, \".tmp\", \"out\") next to the imports, with a comment recording why, and changed all three signatures to out_dir=OUT_DIR. **One edit, three signatures, no bare .tmp defaults remain. **replay/scene_render.py needed no change - it already builds its path from \"..\" at its line 774.",
+    "VERIFIED_FROM_A_FOREIGN_CWD": "Ran python G:/ws/zlato2re/replay/input_play.py --slice l93_4 from C:/Windows/Temp with no .tmp present there beforehand. **Result: the frame was written to G:/ws/zlato2re/.tmp/out/slice_l93_4_dialogue.png (6150069 bytes) as an ABSOLUTE path, and C:/Windows/Temp/.tmp does not exist afterwards - nothing leaked into the foreign cwd.** That is the same proof standard that caught the test-suite defect.",
+    "SLICE_STILL_BEHAVES": "The run also confirms the slice itself is unaffected: 4 persons, 4 prose lines, dialogue triggered at x=909 y=1461 after 2 steps, speakers Велес, Кронер, Белобог.",
+    "WHY_IT_MATTERED": "This was the last known instance of the same defect class. It had already been fixed in tests/test_person_placement.py in commit 946087d; leaving it in the slice harness would have meant the vertical slice itself could write outside the project whenever an agent or script ran it from another directory.",
+    "CLASSIFICATION": "PROVEN_RUNTIME: run from C:/Windows/Temp, the slice writes into G:/ws/zlato2re/.tmp/out and creates nothing in the foreign cwd."
   }
 }

@@ -14,6 +14,13 @@ from DirectInput polling that bypasses the WndProc. The arrow-key mapping below
 is this port's own choice, chosen because it is driveable headlessly.
 """
 import os
+
+# Slice frames must land inside the project tree regardless of the caller's
+# working directory: a bare relative '.tmp/out' writes wherever the process
+# happens to be, which can escape the repo and violates the charter rule that
+# controllable output stays under G:/ws/zlato2re.
+_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT_DIR = os.path.join(_REPO, '.tmp', 'out')
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -168,7 +175,7 @@ def walk_from_outside_reach(scene, seed, direction='left'):
     return path, None
 
 
-def play(scene, scale=2, out_dir='.tmp/out', start=(2088, 1566)):
+def play(scene, scale=2, out_dir=OUT_DIR, start=(2088, 1566)):
     """Live window: arrow keys move the player, Q quits."""
     import tkinter
     from PIL import ImageTk
@@ -216,7 +223,7 @@ def play(scene, scale=2, out_dir='.tmp/out', start=(2088, 1566)):
     return player
 
 
-def self_check(scene, out_dir='.tmp/out'):
+def self_check(scene, out_dir=OUT_DIR):
     """Headless verification: scripted keys move the player, bounds hold."""
     p = Player(scene, 2088, 1566)
     start = (p.x, p.y)
@@ -290,7 +297,7 @@ def _lit_pixels(img, box):
                if r > 200 and g > 180 and b > 120)
 
 
-def slice_check(pak_scripts, level, scene, out_dir='.tmp/out'):
+def slice_check(pak_scripts, level, scene, out_dir=OUT_DIR):
     """Prove the vertical slice end to end: walk -> placement -> dialogue.
 
     Uses a level whose persons actually carry tag-22 prose. Only 8 of the 555
