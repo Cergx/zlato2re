@@ -3845,5 +3845,10 @@
     "CAPTURE": "Background-safe ImageGrab of live game window (PID 28012, Храм Великих Героев, loot container open: 62 + 1000 gold): standing party figure in grey sleeveless tunic, bare arms, rear view. Gray/dark palette, fitted torso garment - matches NO persons.pak NPC sheet by description (NPCs are robed/armored archetypes) and matches NO wear.pak overlay alone (overlays need a body).",
     "READING": "The live party body is real and renderable but absent from every content census (persons/npcs, wear overlays, hero stats/kit scripts). CONFIRMS the parked conclusion: the party body is ENGINE-BUILT at runtime (creation choices + kit assembled by Client/exe), not a shipped sprite. Unparks only via creation-consumer RE.",
     "CLASSIFICATION": "PROVEN_RUNTIME (live frame eyeballed, no input sent, window untouched)."
+  },
+  "STATIC__EXE_PACKED__STATIC_XREF_FROM_FILE_INVALID": {
+    "FINDING": "GoldenLand.exe is PACKED: .data1 has virtual size 0x7318 at VA 0x47F000 but raw 0x8000 at file 0x4C000 (raw > virtual, sections overlap file space); .text similar. File 372736 bytes vs image 581632. The herowear.scr string at file 0x52DD8 sits in packed/overlaid raw space - NO file-derived VA is valid, and 0 raw refs in .text/.text1 is MEANINGLESS (scanner vs packed image = no positive control possible).",
+    "PIVOT": "Static xref from the exe file is the wrong tool (packed). The creation consumer must be found via (a) Client.dll/Server.dll strings+xrefs (not packed - prior VA work there succeeded), or (b) live runtime observation (imports/memory), not exe file scans. WearQuery in exe + HeroPartyName/HeroName in Server + hero_states paths in Client are the unpacked leads.",
+    "CLASSIFICATION": "PROVEN_STATIC (section headers). Method correction, not a content claim."
   }
 }
