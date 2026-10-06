@@ -1,0 +1,93 @@
+"""Dialogue surface of the vertical slice, asserted rather than printed.
+
+input_play.py --slice l93_4 prints "4 persons, 4 prose lines" and "triggered
+at x=909 y=1461", but a print is not a regression: nothing fails if the prose
+disappears, the speaker names stop resolving, or the trigger point drifts.
+These tests assert the same facts so a future change shows up as a failure.
+
+Shapes established by probing the real API, not assumed:
+  dialogue_for_level(pak, level) -> list[str] of SPEAKER NAMES
+  nearest_placement(scene, x, y) -> dict with keys flag/id/x/y
+  level_persons(pak, level) -> list[str] of person script paths,
+      which lives in scripts.pak. levels.pak yields 0 for the same call.
+"""
+import os
+import sys
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.join(HERE, '..', 'runtime', 'original-game', 'Data')
+TMP = os.path.normpath(os.path.join(HERE, '..', '.tmp'))
+os.makedirs(TMP, exist_ok=True)
+sys.path.insert(0, os.path.join(HERE, '..', 'replay'))
+
+from scene_render import Pak, load_scene                      # noqa: E402
+from interaction import (dialogue_for_level, level_persons,   # noqa: E402
+                         nearest_placement, REACH)
+
+SLICE_LEVEL = 'l93_4'
+SLICE_PERSONS = 4
+SLICE_SPEAKERS = 4
+SLICE_TRIGGER = (909, 1461)
+# Recorded from the slice run; asserted so drift becomes visible.
+SLICE_SPEAKER_NAMES = ('Велес', 'Кронер', 'Белобог',
+                       'Призрак Верховного Жреца Котара')
+
+
+def scripts_pak():
+    # scripts.pak, NOT levels.pak - probed, levels.pak gives 0 for l93_4.
+    return Pak(os.path.join(BASE, 'scripts.pak'))
+
+
+def levels_pak():
+    return Pak(os.path.join(BASE, 'levels.pak'))
+
+
+class TestDialogueSurface(unittest.TestCase):
+
+    def test_slice_level_has_the_recorded_prose_surface(self):
+        sp = scripts_pak()
+        persons = level_persons(sp, SLICE_LEVEL)
+        speakers = dialogue_for_level(sp, SLICE_LEVEL)
+        self.assertEqual(len(persons), SLICE_PERSONS,
+                         'person count for %s changed' % SLICE_LEVEL)
+        self.assertEqual(len(speakers), SLICE_SPEAKERS,
+                         'speaker count for %s changed' % SLICE_LEVEL)
+
+    def test_speakers_are_resolved_names_not_placeholders(self):
+        speakers = dialogue_for_level(scripts_pak(), SLICE_LEVEL)
+        self.assertEqual(len(speakers), SLICE_SPEAKERS)
+        self.assertEqual(tuple(speakers), SLICE_SPEAKER_NAMES,
+                         'speaker names for %s changed' % SLICE_LEVEL)
+        for i, s in enumerate(speakers):
+            self.assertTrue(s.strip(), 'speaker %d is empty' % i)
+            # An unresolved speaker shows up as a placeholder, not Cyrillic.
+            self.assertTrue(any('А' <= c <= 'я' or c == 'Ё' for c in s),
+                            'speaker %d is not a resolved name: %r' % (i, s))
+
+    def test_dialogue_trigger_resolves_to_a_real_placement(self):
+        scene = load_scene(levels_pak(), SLICE_LEVEL, levels_pak())
+        hit = nearest_placement(scene, *SLICE_TRIGGER)
+        self.assertIsNotNone(hit, 'no placement near %s' % (SLICE_TRIGGER,))
+        self.assertIn('x', hit)
+        self.assertLessEqual(abs(hit['x'] - SLICE_TRIGGER[0]), REACH)
+        self.assertLessEqual(abs(hit['y'] - SLICE_TRIGGER[1]), REACH)
+
+    def test_trigger_point_lies_inside_the_scene_bounds(self):
+        scene = load_scene(levels_pak(), SLICE_LEVEL, levels_pak())
+        x, y = SLICE_TRIGGER
+        self.assertTrue(0 <= x < scene.width and 0 <= y < scene.height,
+                        'trigger %s outside the %dx%d scene'
+                        % (SLICE_TRIGGER, scene.width, scene.height))
+
+    def test_movement_control__a_far_point_has_no_reachable_placement(self):
+        """Control: proves the trigger assertion is not vacuous."""
+        scene = load_scene(levels_pak(), SLICE_LEVEL, levels_pak())
+        hit = nearest_placement(scene, 0, 0)
+        far = hit is None or (abs(hit['x'] - 0) > REACH or abs(hit['y'] - 0) > REACH)
+        self.assertTrue(far, 'a far-off point also reached a placement; '
+                             'the trigger test proves nothing')
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)
