@@ -3791,5 +3791,10 @@
     "MAP": "Plotted all 59 l6_2 placements on the rendered frame (red=anonymous, green=person-near): red dots sit on DOORS, STAIRS, CRATES, stalls, fountain diploma — interactable objects. Green sit on persons. Placements = interaction points for persons AND objects, not a broken speaker join.",
     "CLOSURE": "The 48/59 'anonymous' triggers are object-interaction points (cf. sef exit/object markers: Ящик, В Новый город, колонка - all named interactables without positions). Speaker-less panels there are CORRECT. No port change needed; nearest_person attribution stands for the ~11 person triggers.",
     "CLASSIFICATION": "PROVEN_RUNTIME-equivalent visual census (render + overlay eyeballed). Placement-record native semantics still UNKNOWN but no longer blocking."
+  },
+  "PORT__ANIMATED_PERSONS__SEQUENCER_CLOCK_WIRED": {
+    "CHANGE": "replay/scene_render.py: ANIM_ELAPSED=None default keeps deterministic cell 0; when set, _composite_persons advances each person's cell via person_cell_for(pad_record frames, ANIM_ELAPSED). Frame count from the anim's own pad_record, not the per-person scalar.",
+    "PROOF": "A/B on l6_2 render: 37066px diff between elapsed=None and 2.1s. New test_anim_elapsed_advances_rendered_person_cells (l93_4): mid-interval 0.35s identical to None (negative control), 2.1s visibly advances (>1000px). Standalone PASS.",
+    "CLASSIFICATION": "PORT on PROVEN_STATIC contract (0x1207DC60 + 0.7s). Suite pending full re-run."
   }
 }

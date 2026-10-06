@@ -424,6 +424,7 @@ def person_sheet_grid(pixels, width, height, min_area=200,
 # named default that is visibly labelled, NOT native ground truth.
 PERSON_ANIM = 'tb_stay'
 PERSON_CELL = 0
+ANIM_ELAPSED = None
 # Native frame pacing (PROVEN_STATIC: Client 0x1207DC60 sequencer advances
 # the frame index sequentially with stride multiply and wrap; 0x12004880
 # gates on a seconds float, 0.7 pushed at 0x1207DCDD, against a 32768 Hz
@@ -822,8 +823,17 @@ def _composite_persons(out, scene, player=None, scale=None):
                 # stayers idle (tb_stay). Matches the native 16-way state
                 # dispatch (tb_stay vs tb_go by STATE). Falls back to tb_stay
                 # when the go sheet is absent; facing->row stays UNKNOWN.
+                # Sequencer clock (PROVEN_STATIC 0x1207DC60 + 0.7s gate):
+                # ANIM_ELAPSED=None keeps the deterministic default cell 0;
+                # a set clock advances cells via person_cell_for. Frame count
+                # comes from the anim's own grid (person_grid), not the
+                # per-person pad scalar (wrong for non-first animations).
                 anim = 'tb_go' if p.get('is_mover') else 'tb_stay'
-                cache[res] = (person_frame(pp, res, anim=anim)
+                _cell = PERSON_CELL
+                if ANIM_ELAPSED is not None:
+                    _rec = pad_record(pp, res, anim)
+                    _cell = person_cell_for(_rec[0] * _rec[1], ANIM_ELAPSED) if _rec else PERSON_CELL
+                cache[res] = (person_frame(pp, res, anim=anim, cell=_cell)
                               or person_frame(pp, res))
             sprite = cache.get(res) if res else None
             if sprite is not None:

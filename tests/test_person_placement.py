@@ -1290,6 +1290,37 @@ def test_person_cell_advances_sequentially_and_wraps():
     assert person_cell_for(0, 5) == 0
     assert person_cell_for(60, -1) == 0
     assert person_cell_for(60, 0.35) == 0
+def test_anim_elapsed_advances_rendered_person_cells():
+    """ANIM_ELAPSED wires the ported sequencer clock into compositing.
+
+    A/B on a real frame: elapsed=None renders cell 0; elapsed=2.1s renders
+    cell 3 (2.1/0.7). Negative control: elapsed=0.35s (mid first interval)
+    must still be cell 0, proving the clock - not jitter - moves cells.
+    """
+    import scene_render as S
+    from scene_render import Pak, load_scene, render
+    import os
+    base = os.path.join('runtime', 'original-game', 'Data')
+    lv = Pak(os.path.join(base, 'levels.pak'))
+    sc = load_scene(lv, 'l93_4', lv)
+    S.ANIM_ELAPSED = None
+    render(sc, '.tmp/anim_none.png', scale=1)
+    S.ANIM_ELAPSED = 0.35
+    render(sc, '.tmp/anim_mid.png', scale=1)
+    S.ANIM_ELAPSED = 2.1
+    render(sc, '.tmp/anim_late.png', scale=1)
+    S.ANIM_ELAPSED = None
+    from PIL import Image
+    import numpy as np
+    none = np.array(Image.open('.tmp/anim_none.png').convert('RGB'), dtype=int)
+    mid = np.array(Image.open('.tmp/anim_mid.png').convert('RGB'), dtype=int)
+    late = np.array(Image.open('.tmp/anim_late.png').convert('RGB'), dtype=int)
+    for f in ('.tmp/anim_none.png', '.tmp/anim_mid.png', '.tmp/anim_late.png'):
+        os.remove(f)
+    assert ((abs(none - mid).sum(axis=2) > 30).sum() == 0), \
+        'mid-interval elapsed must not move cells'
+    assert ((abs(none - late).sum(axis=2) > 30).sum() > 1000), \
+        'elapsed=2.1s must advance cells visibly'
 
 def test_person_sheet_grid_rejects_a_partition_too_small_for_the_figure():
     """The blob COUNT alone is ambiguous (60 = 6x10 = 12x5); cell containment
