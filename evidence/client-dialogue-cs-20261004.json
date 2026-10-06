@@ -3704,5 +3704,12 @@
     "DESIGN_FIX": "Next probe must LOCATE the figure live each cycle: screenshot -> diff/template against last known walker position (grey-robe pixels) -> click figure -> click distant floor -> verify motion via post-click diff BEFORE trusting the watch window. Two vacuous probes in a row from stale drives; no third without live tracking.",
     "GAME_STATE": "Game UP (PID 28012). Probe cleanup verified (restore + detach, game found after).",
     "CLASSIFICATION": "PROVEN_RUNTIME: vacuous verdict with diff proof, stale-coord mechanism. UNKNOWN: decoder inputs, row mapping (unchanged)."
+  },
+  "STATIC__WALK_HOT_IS_RLE_BLIT_FAMILY__WATCH_THREAD_PARKED": {
+    "IDENTIFICATION": "Walk-hot 0x120163xx sits inside a large RLE scanline-blit function (fast entry 0x12015F45, variants at 0x1201615C/0x12015FD2, common exit jmp 0x1201650E). Opcode bytes 0x69/0x6A/0x6B/0x6C select RLE ops (skip/fill/table-word/palette-word); [ebp+0x18] selects decode variant at 0x12015FC7. NO direct callers (entered via jump/dispatch, like the renderer arms). Inputs: edx=palette/table, esi=stream, edi=dest, ebp frame.",
+    "PIVOT_RATIONALE": "Three vacuous INT3 probes (idle x2, stale-drive x1) + static climb now inside pixel loops = anti-thrash pivot triggers (2-failure rule exceeded on blind-drive probes). The facing->row answer is not in the pixel pipeline - it is upstream at frame-DESCRIPTOR selection (+0x110 writer = load-time copy, loader = fixed anims). Remaining runtime path needs live figure tracking (designed, not built). Parking the watch thread with game UP; switching to port-visible work.",
+    "PORT_VISIBLE_NEXT": "The port draws tb_stay row-0 placeholder for all persons. PROVEN native facts awaiting port use: (1) Client loads tb_stay+tb_fun+hits0-3 per person; (2) Server 16-way state table selects tb_stay vs tb_go by STATE; (3) in-world click selects, ground click orders walk (portrait = charsheet). A state-driven anim switch (stay/go by movement) is implementable WITHOUT facing and matches native state dispatch.",
+    "GAME_STATE": "Game UP (PID 28012). No probes attached (all detached with verified restore).",
+    "CLASSIFICATION": "PROVEN_STATIC: blit-family shape, entries/exit, variant select, no-direct-callers. PROVEN_RUNTIME: walk/facing-change/loot (prior). UNKNOWN: row mapping, frame order (unchanged)."
   }
 }
