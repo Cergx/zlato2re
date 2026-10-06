@@ -3948,5 +3948,11 @@
     "FRAMES": "BoilingBlood blood.csx + front_blood.csx are 200x5000 vertical filmstrips = 25 frames of 200x200. Occupancy rises 0->6472 then falls to 3 (grow-decay lifecycle). Mid frames 8-12 composited back-over-front with the person-sheet CSX convention (BGRA, alpha 255-a): a coherent DARK-RED BLOOD RING/RADIAL BURST, growing across the strip. Back+front order confirmed visually (ring body + bright front droplets).",
     "CONTRACT": "Spell visuals = N-frame vertical filmstrips, back/front CSX pair alpha-composited per frame. Same decoder + composite as persons. Frame count from strip height / frame height (25 here); pacing floats in .mdf still UNKNOWN.",
     "CLASSIFICATION": "Visual review (eyeballed composite). Filmstrip geometry proven as art fact."
+  },
+  "PORT__SPELL_FX_COMPOSITOR__LAYERED_FILMSTRIP_PAIRS": {
+    "PORT": "replay/spell_fx.py: spell_frames (back-under-front alpha composite per frame, square-frame default, size/tiling/missing-layer guards) + self_check (25 frames, grow-decay, guards). tests/test_spell_fx.py: 4 tests incl. front-occupancy proof (2361px, corrected from a composite-diff that read 11px). Floor 4.",
+    "CORRECTION": "Front layer is mostly UNDER the back's opaque blood (composite-vs-back diff only 11px) - the pair's front adds droplets inside the ring, not a cover. Test asserts front occupancy, not composite difference.",
+    "SUITE": "TOTAL 84 OK, REAL_EXIT=0.",
+    "CLASSIFICATION": "PORT on proven contracts."
   }
 }
