@@ -146,6 +146,7 @@ def test_draw_persons_is_gated_and_draws_sprites_with_marker_fallback():
         return sum(1 for y in range(a.height) for x in range(a.width)
                    if pa[x, y] != pb[x, y])
 
+    _saved_flag = S.DRAW_PERSONS
     S.DRAW_PERSONS = False
     try:
         off, off_mag = stats(os.path.join(TMP, '_p_off.png'))
@@ -163,7 +164,7 @@ def test_draw_persons_is_gated_and_draws_sprites_with_marker_fallback():
         assert fb_mag > 0, 'unresolvable person did not fall back to the marker'
         scene.persons.pop()
     finally:
-        S.DRAW_PERSONS = False
+        S.DRAW_PERSONS = _saved_flag
 
 
 
@@ -783,8 +784,21 @@ if __name__ == '__main__':
     # Run EVERY test, not just demo(): demo() never asserted `miss`, which is
     # how a wrong assertion stayed green for several iterations.
     demo()
+    import scene_render as _S
+    # Restore module flags around EVERY test. Several tests A/B toggles such
+    # as DRAW_PERSONS, and a hardcoded restore left them False for whatever
+    # ran next; tests iterate in sorted order and share one module, so a leak
+    # silently becomes a phantom failure or phantom pass in a later test.
+    # Snapshot-and-restore here makes that class of leak impossible.
     for _name, _fn in sorted(globals().items()):
         if _name.startswith('test_'):
-            _fn()
+            _flags = {k: getattr(_S, k) for k in dir(_S)
+                      if k.isupper() and isinstance(getattr(_S, k, None),
+                                                    (bool, int, str, tuple))}
+            try:
+                _fn()
+            finally:
+                for _k, _v in _flags.items():
+                    setattr(_S, _k, _v)
             print('PASS', _name)
     print('ALL PASS')
