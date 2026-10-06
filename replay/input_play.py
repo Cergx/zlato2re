@@ -403,9 +403,11 @@ if __name__ == '__main__':
     #
     # MEASURED OVER THE COMPLETE POPULATION, and it deflates what this panel
     # can be: every scripts\dialogs\*.cs entry - all 555, all decoding
-    # without error - yields 79,633 tag strings, of which exactly ONE is a
-    # genuine Cyrillic sentence (len>=25 and 20+ Cyrillic letters): the Kotara
-    # line. The same single string is what build_index reaches, what the 11
+    # without error - yields 79,633 tag strings, of which only 15 bear ANY
+    # Cyrillic (3+ Cyrillic letters, no length floor), and those are single
+    # words and proper nouns such as Eduardt, Ilon and Ovtsa - not utterances.
+    # Exactly ONE is sentence-length (len>=25 and 20+ Cyrillic letters): the
+    # Kotara line. The same single string is what build_index reaches, what the 11
     # RS_StartDialog trigger files hold, and what a decompressed sweep of every
     # pak locates in one file.
     # **So this panel renders a VOICE-ASSET MANIFEST, not a text corpus: the
