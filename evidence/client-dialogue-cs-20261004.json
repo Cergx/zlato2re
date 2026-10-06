@@ -3732,5 +3732,12 @@
     "GHOST_FIXTURE": "My .tmp cleanup deleted _p_off/_p_on.png, which test_draw_persons read but NOTHING writes (stale artifacts from an older test version) - the suite passed on ghosts. Fixed by rendering both frames in-test. Lesson: .tmp cleanup must run the suite; tests must never read files they don't write.",
     "FLOORS": "Dialogue 5->7, suite TOTAL 70, REAL_EXIT=0.",
     "CLASSIFICATION": "PORTED presentation join on PROVEN geometry+display-name data. Native speaker behavior stays UNKNOWN."
+  },
+  "REVIEW__PORT_FRAMES_VISUALLY_VERIFIED__L6_2_L93_4": {
+    "METHOD": "Rendered l6_2 (52 persons) and l93_4 slice panel fresh and eyeballed them - first visual check since the anim-switch, supplement, shadow, and speaker work landed. Pixel-count tests all pass but never LOOK at composition.",
+    "L6_2": "Marketplace crowd renders correctly: traders/citizens/guards with shadows at feet, movers in go-poses, depth order sane, zero magenta. 52 persons compose without obvious misplacement.",
+    "L93_4": "Two guards + Chernobog (white robe, staff) render at their 12x9 anchors with shadows. Slice panel shows 4 lines but NO speaker: trigger (909,1461) is near a placement yet >96px from any person, so nearest_person correctly returns None. Honest None path, not a defect; positive case (Chernobog at feet) is test-covered.",
+    "FALSE_ALARM": "First crops suggested persons missing - crop-coordinate error on my side (display scaling vs 2880x2160). Direct on/off diff: 5950 changed px in the person bbox. Persons were always there.",
+    "CLASSIFICATION": "PROVEN_RUNTIME-equivalent visual verification (port output eyeballed). No code change this iteration beyond the review itself."
   }
 }
