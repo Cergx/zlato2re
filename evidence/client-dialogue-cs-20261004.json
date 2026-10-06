@@ -3914,5 +3914,9 @@
     "READER": "replay/ui_panel.py: parse_objects (//-comment-stripped OBJECT_START..END, FIELD value/\"quoted\"), rect_of, load_ui. Covers the OBJECT grammar (22/23 ui scripts); main_menu_obj uses a distinct lowercase object:{} stinger grammar (out of scope, noted).",
     "PROOF": "self_check: 45 live gpanel objects (46 markers minus commented block 33), button-1 rect (12,639,63,21) + type + art + click-sound exact; every object typed + numeric geometry; 22 OBJECT scripts parse. Adjacent dialogue suite OK.",
     "CLASSIFICATION": "PORT on PROVEN_STATIC contract. Suite: focused green; full run pending next iteration."
+  },
+  "SUITE__79_GREEN_WITH_UI_PANEL": {
+    "TOTAL": "79 tests OK, REAL_EXIT=0: 73 prior + 6 new test_ui_panel (count pins, button-1 geometry/art/sound, commented-33 negative control, per-object typing, 22-script coverage, stinger out-of-scope). Floors updated (test_ui_panel: 6).",
+    "CLASSIFICATION": "Suite verification."
   }
 }
