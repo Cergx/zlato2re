@@ -3623,5 +3623,12 @@
     "ARRAY_BASE": "[ecx+ebx*8+0x2794] with ebx derived from index by x9-ish multiply (lea/add/sub chain) - indexed record array, element stride 9 dwords-ish. Destination base comes from [0x14088DC4] (AddPerson) - a world/person table pointer.",
     "CONSEQUENCE": "The facing int staged at [0x140893EC] travels: staging block -> 0x1404307C struct copy into shared record array -> COM notify (code 1, vtable +0x10) to host. The facing->row consumer is downstream of this notify: host exe or Client. Static Server-side hunt for the row mapping is now fully closed; next is the notify target ([eax+0x10] resolution via 0x14088E2C object) or Client row site or runtime watch.",
     "CLASSIFICATION": "PROVEN_STATIC: copy shape, 2 callers, identical notify epilogue, array indexing. UNKNOWN: notify target object, row site, frame order."
+  },
+  "STATIC__NOTIFY_IS_EVENT_BUS__ADD_DEL_KILL_PERSON": {
+    "QUESTION": "What object sits at [0x14088E2C] and where does its +0x10 handler deliver (Current NEXT)?",
+    "FINDING": "It is an EVENT BUS, not a single callback. [0x14088E2C] has 37 refs: a cluster at 0x1400F924..0x1400FAED fires named events through vtable slots: [eax+4] with ('add_person', handler 0x1400E22C), ('del_person', 0x1400E2A0), ('kill_person', 0x1400E438) - literal ASCII at 0x1408E150/15C/168. The spawn tails fire the SAME bus with ('add_person', +0x10 slot). So AddPerson_1/2 publish an 'add_person' event carrying the copied record; subscribers (host exe via GetServerAPI, Client via its own channel) consume downstream.",
+    "CHAIN_COMPLETE": "Script RS_AddPerson -> staging globals -> 0x1404307C struct copy into record array -> event-bus 'add_person' notify -> host/Client subscriber -> (row mapping downstream, still UNKNOWN). The Server-side producer chain is now fully traced end to end. Nothing further to find in Server.dll on this path.",
+    "CONSEQUENCE": "The facing->row consumer is a SUBSCRIBER-side concern (host exe dispatch or Client.dll render). Static Server work on this hunt is done (5th closed branch). Next: Client row site (draw path past the clip), subscriber handler 0x1400E22C shape, or runtime watch.",
+    "CLASSIFICATION": "PROVEN_STATIC: event names, slot pattern, 37-ref census, spawn tails on same bus. UNKNOWN: subscriber-side row mapping, frame order."
   }
 }
