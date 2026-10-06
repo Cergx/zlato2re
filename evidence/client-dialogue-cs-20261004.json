@@ -3547,5 +3547,12 @@
     "CALLERS": "Setter has 2 callers: 0x1203D19E (push -1 = NO-OP write, in a teardown chain with +0xC/+0x18 releases) and 0x120804C8 (value = [esi+4]-1 where [esi+4] was compared to 0x27/0x3F/0x4F/0x56 selectors). So the real value comes from a +4 field of a command/message object after 4-way selector dispatch - a COMMAND/EVENT dispatch, not a facing assignment. No direction literal, no row math, no atlas dims at any hop.",
     "CONCLUSION": "+0x438 is a command/event type selecting draw behavior arms. Facing is NOT assigned here either. Two independent dispatch hunts (+0xA4 selector, +0x438 type) both land on non-facing machinery - the facing->row site is elsewhere. Next cheapest: the type-3 draw path PAST the clip gate (what happens after 0x12015AB0 passes), or runtime watch.",
     "CLASSIFICATION": "PROVEN_STATIC: 4 object-relative writers (1 setter + 1 init + 2 others), setter callers, command-dispatch role. NEGATIVE: no facing semantics. UNKNOWN: actual row-select site, frame order, shadow rows."
+  },
+  "RUNTIME__FOREGROUND_GATE_BLOCKS_WATCH__STATIC_PIVOT_RECORDED": {
+    "ATTEMPT": "Runtime watch on ticker/draw path at NPC spawn (Current NEXT option 1): launched game via render_capture --allow-unmonitored-capture.",
+    "RESULT": "FAILED at foreground gate: 'could not focus GX-Class HWND; foreground is HWND owned by PID 11996'. No frame, no process to attach to. Run: runs/20261006T102315.116658Z-render-d14409f8 (hkcu_restored, disposable_reset_after, external_source_unchanged - clean failure).",
+    "NOTE": "Mode is USER_AWAY but the desktop is evidently in use by another process; foreground ownership is a runtime precondition, not a mode permission. Do NOT retry blindly - check foreground availability first (goldenctl inspect) or defer runtime until the desktop is free.",
+    "PIVOT": "Took Current NEXT option 2 (static): caller census - draw gate 0x1207DE4C has exactly 1 caller (0x12080C41); clip 0x12015AB0 has 11 callers (9 elsewhere + draw gate + 0x120B7FB0); SetRect-builder 0x12015D38 has 175 callers (shared compositor primitive, not draw-specific). So the person-draw path is a single narrow gate feeding shared clip machinery - row selection is NOT in the clip layer.",
+    "CLASSIFICATION": "PROVEN_RUNTIME-negative: foreground gate blocks watch this iteration (clean failure, run dir recorded). PROVEN_STATIC: caller census (1 / 11 / 175). UNKNOWN: row-select site, frame order, shadow rows."
   }
 }
