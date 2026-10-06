@@ -3898,5 +3898,11 @@
     "LAYOUT": "items.pak 3786 entries: data/*.itm (1848) + res/puppet/**.bmp (1938). .itm = [u32 tag=4][u32 id][u32 f1][u32 f2][u32 f3][u32 slen][puppet\\\\path.bmp][u32 tlen][T_TYPE\\\\path.bmp][19 x u32 stat tail]. Bracelet #0: f=(15,140,1), stats (0,0,140,1,0,0,1,0,...,13,7,1x6,0). Quest item #1090: stats (0,0,10000,45,0,20,15,9,0,75,8,1,14,...) - price-like 10000 vs 140.",
     "READING": "Dual paths (puppet render sprite + T_TYPE inventory icon) + numeric stat block (price/params/flags). Semantics of individual stat words UNKNOWN (no consumer yet). Inventory/loot slice now has its record shape; the loot panel's 62/1000 gold is the visible consumer.",
     "CLASSIFICATION": "PROVEN_STATIC (struct walk, 2 samples). UNKNOWN: stat word semantics."
+  },
+  "STATIC__ICON_PIPELINE__ITEMS_RES_FORMAT_PLUS_RETRY_LOADER": {
+    "FORMAT_STRING": "Client .data1 holds 'items\\\\res\\\\%s' beside UI strings (gpanel_new.scr, main_interface, extra_small_interface, '%s%d', '%d/%d', arial): the inventory/panel icon path is items/res/<name>, sprintf-built with a count suffix - the T_TYPE icon half of the .itm dual paths.",
+    "CONSUMER": "54 code refs to the format string (0x12051xxx-0x12096xxx UI cluster). Sample 0x120516BC: push [edx+0x54] (item id/slot) + format + esi, call 0x120E692A (the retry-wrapper found in the marshal iteration) - icon loads go through the guarded-call helper, i.e. pak-read-with-retry. So the CLIENT reads item ICONS via formatted paths; the .itm stat block itself has no Client string refs (Server owns stats: 'scripts\\\\inventory\\\\%s.inv' logging seen earlier).",
+    "SPLIT": "Item pipeline split natively: Client = icons/UI (items/res/%s), Server = stats/inventory (.inv + .itm stat words). Port work on loot icons vs stat display should respect that split.",
+    "CLASSIFICATION": "PROVEN_STATIC (string ctx + xref count + call decode)."
   }
 }
