@@ -424,6 +424,34 @@ def test_person_grid_is_not_wrong_for_non_first_animations():
     assert S.person_grid(pp, res, 'tb_stay', stay) == (12, 5, 59, 86)
 
 
+def test_every_placed_person_in_l6_2_draws_a_real_sprite():
+    """End-to-end slice check, promoted from a throwaway probe.
+
+    l6_2 is the level the vertical slice renders. Every person it places must
+    resolve a real sprite through person_grid, so the magenta
+    unresolved-sprite fallback is never taken. This also guards person_grid
+    against regressing into the fallback after the blob-first correction that
+    fixed the rt_go wrong-render bug.
+    """
+    import scene_render as S
+    lv = Pak(os.path.join(BASE, 'levels.pak'))
+    pp = Pak(os.path.join(BASE, 'persons.pak'))
+    scene = S.load_scene(lv, 'l6_2', lv, persons_pak=pp)
+    assert len(scene.persons) == 8, 'l6_2 placement count changed: %d' % len(scene.persons)
+    missing = [p.get('res_name') for p in scene.persons
+               if S.person_frame(pp, p.get('res_name')) is None]
+    assert not missing, 'persons fell through to the magenta fallback: %s' % (missing,)
+    # The rendered frame must still be RGB: person compositing works in RGBA
+    # and converts back before saving.
+    out_path = os.path.join('.tmp', 'l6_2_persons.png')
+    size = S.render(scene, out_path)   # render returns out.size, not a path
+    assert os.path.exists(out_path), 'render produced no file at %s' % out_path
+    assert size == (2880, 2160), 'unexpected render size %s' % (size,)
+    from PIL import Image
+    with Image.open(out_path) as im:
+        assert im.mode == 'RGB', 'render mode changed to %s' % im.mode
+
+
 def demo():
     rows = list(collect())
     print('levels with persons + void mask: %d' % len(rows))

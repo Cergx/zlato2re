@@ -2717,5 +2717,14 @@
     "SUITE": "ALL PASS, fourteen tests, 132.5 s, including test_person_grid_is_not_wrong_for_non_first_animations and test_grid_corpus_contract_is_unchanged.",
     "NET": "The renderer is in a known-good state: real person sprites draw, the fallback path is not being taken, output mode is unchanged, and the suite is green. Whatever the .pad semantics turn out to be, none of that work can regress the slice without a test failing.",
     "CLASSIFICATION": "PROVEN_RUNTIME for the runnable slice: l6_2 draws 8 of 8 person sprites with zero magenta fallback, output is 2880x2160 RGB, self-check and fourteen tests pass."
+  },
+  "PROMOTED__THE_END_TO_END_PERSON_SLICE_CHECK_IS_NOW_A_TEST_NOT_A_THROWAWAY_PROBE": {
+    "WHY": "The l6_2 verification (8 of 8 persons resolve real sprites, zero magenta fallback, RGB output) had been run as a throwaway script. A review correctly noted that a result living only in a probe is not observable later, so it was promoted into the permanent suite.",
+    "THE_TEST": "test_every_placed_person_in_l6_2_draws_a_real_sprite asserts that l6_2 still places exactly 8 persons, that every one resolves a real frame through person_grid so the unresolved-sprite fallback is never taken, that the render writes a file of exactly 2880x2160, and that the saved image is RGB. It fails loudly and names the offending res_name if anyone regresses into the fallback path.",
+    "WHY_RGB_IS_ASSERTED": "Person compositing happens in RGBA and the renderer converts back before saving. That conversion is the kind of thing that silently reverts, so the test pins it rather than trusting it.",
+    "THE_RENDER_CONTRACT": "render(scene, path, scale=None, debug=False) returns out.size, NOT a path - line 647 returns out.size after out.save(path). Two probe errors in a row came from treating the return as a path and passing a Pak as the second positional (which is `path`, with `scale` third). The test now uses the size return and checks the path directly. Both were probe bugs; the renderer was never at fault.",
+    "RESULT": "ALL PASS, now fifteen tests, 132.3 s.",
+    "NET": "The end-to-end property that took eleven iterations of .pad work to protect - real person sprites draw, no fallback, unchanged output mode - is now guarded permanently rather than re-verified by hand each session.",
+    "CLASSIFICATION": "PROVEN_RUNTIME, now as an assertion rather than a probe result: l6_2 draws 8 of 8 person sprites with zero magenta fallback at 2880x2160 RGB."
   }
 }
