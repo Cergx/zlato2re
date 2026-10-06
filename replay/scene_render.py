@@ -719,9 +719,8 @@ PLAYER_W, PLAYER_H = 147, 214
 
 DEBUG_MARK = (0, 255, 0)
 
-
 def _composite_persons(out, scene, player=None, scale=None):
-    from PIL import ImageDraw
+    from PIL import Image, ImageDraw
     # The player must be admitted independently of the persons. Gating the
     # whole block on scene.persons made the player vanish on any person-less
     # level: render() and render_with_player() then produced identical frames
@@ -790,6 +789,18 @@ def _composite_persons(out, scene, player=None, scale=None):
                               or person_frame(pp, res))
             sprite = cache.get(res) if res else None
             if sprite is not None:
+                # Procedural ground shadow, NOT the native shadow sheet:
+                # per-person shadows/*.csx are a glyph atlas (3-entry
+                # palette, marks not frame grids), a separate decode, so the
+                # port draws a translucent dark ellipse at the feet instead.
+                # ponytail: flat ellipse; decode the sheet if native-exact
+                # shadows ever matter.
+                _sw, _sh = sprite.width // 2, max(sprite.height // 12, 3)
+                _sh_im = Image.new('RGBA', (_sw * 2, _sh * 2), (0, 0, 0, 0))
+                ImageDraw.Draw(_sh_im).ellipse([0, 0, _sw * 2, _sh * 2],
+                                               fill=(0, 0, 0, 90))
+                out.alpha_composite(
+                    _sh_im, (max(px - _sw, 0), max(py - _sh * 2, 0)))
                 out.alpha_composite(
                     sprite.convert('RGBA'),
                     (max(px - sprite.width // 2, 0),
