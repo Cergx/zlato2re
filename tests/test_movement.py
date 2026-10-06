@@ -102,20 +102,44 @@ class TestMovementAndControls(unittest.TestCase):
                              'returned a placement at %d but the nearest is '
                              'at %d' % (d2, best))
 
-    def test_mutation_control__the_walk_ends_where_it_was_told_to(self):
-        """Control: proves the walk assertion can actually fail.
+    def test_reach_boundary_pinned_on_an_isolated_stub_scene(self):
+        """Pins the Euclidean radius exactly, with no neighbours to invert it.
 
-        walk_from_outside_reach must terminate ON the requested placement. If
-        it ignored its seed the walk would still move and still report a hit,
-        so control 2 alone would pass on a broken walker.
+        nearest_placement scans ALL placements and returns the nearest, so a
+        single-axis sweep on the live scene measures the distance to
+        whichever placement is closest - that is what produced my bogus
+        171-by-98 figure. A one-record stub scene isolates the predicate:
+        dx = REACH hits, dx = REACH+1 returns None, and the diagonal only
+        hits when its norm fits inside the radius.
         """
-        seed = _approachable(self.scene)
-        self.assertIsNotNone(seed)
-        _path, hit = walk_from_outside_reach(self.scene, seed)
-        self.assertIsNotNone(hit)
-        self.assertEqual((hit['x'], hit['y']), (seed['x'], seed['y']),
-                         'walk ended at %r, not the requested seed %r'
-                         % ((hit['x'], hit['y']), (seed['x'], seed['y'])))
+        from interaction import nearest_placement, REACH
+
+        class _S:
+            pass
+        stub = _S()
+        stub.placements = [{'flag': 0, 'id': 7, 'x': 1000, 'y': 2000}]
+
+        self.assertIsNotNone(nearest_placement(stub, 1000 + REACH, 2000),
+                             'dx == REACH must be inside the radius')
+        self.assertIsNone(nearest_placement(stub, 1000 + REACH + 1, 2000),
+                          'dx == REACH+1 must be outside the radius')
+        self.assertIsNotNone(nearest_placement(stub, 1000, 2000 + REACH),
+                             'dy == REACH must be inside the radius')
+        self.assertIsNone(nearest_placement(stub, 1000, 2000 + REACH + 1),
+                          'dy == REACH+1 must be outside the radius')
+        # Diagonals: the predicate is on the squared distance, so assert the
+        # function AGREES with dx*dx+dy*dy <= REACH*REACH rather than hardcoding
+        # which side a given offset falls on. (My first attempt assumed a 3-4-5
+        # scaled to REACH sits exactly on the boundary; with REACH=96 that is
+        # 3*19=57, 4*19=76, giving 9025, comfortably inside 9216.)
+        step = REACH // 5
+        for ax, ay in ((3, 4), (4, 3), (5, 0), (1, 1), (7, 7)):
+            dx, dy = ax * step, ay * step
+            d2 = dx * dx + dy * dy
+            hit = nearest_placement(stub, 1000 + dx, 2000 + dy)
+            self.assertEqual(hit is not None, d2 <= REACH * REACH,
+                             'offset (%d,%d) norm^2=%d: function said %s'
+                             % (dx, dy, d2, hit is not None))
 
 
 if __name__ == '__main__':

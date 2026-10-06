@@ -3054,5 +3054,12 @@
     "THE_TEST_NOW_ASSERTED_INVARIANT_WISE": "Rather than a boundary probe, it asserts what must hold for ANY query point: whatever nearest_placement returns satisfies d2 <= REACH*REACH against the QUERY point, AND is the true minimum over all placements. **That is immune to placement density, is the actual contract, and would fail if the function returned an out-of-reach or non-nearest placement.**",
     "THE_RULE_THAT_WAS_IGNORED_ONCE": "**Read the function when reading is available.** The cells() episode taught that in the same session and I then made the identical mistake on nearest_placement: four probes and a binary search against a dozen-line function whose body states the predicate. **Probing is for when the source is unavailable, not a substitute for reading it.**",
     "CLASSIFICATION": "PROVEN_STATIC, read from the body: nearest_placement accepts a placement when (px-x)^2 + (py-y)^2 <= reach^2, returning the minimum - a Euclidean radius of REACH=96. RETRACTED: my measured 171-by-98 boundary, which was an artefact of a neighbouring placement."
+  },
+  "TESTED_REACH_PINNED_ON_AN_ISOLATED_STUB_SCENE": {
+    "WHY_A_STUB_SCENE": "The live-scene invariant is density-robust but cannot pin REACH exactly, because nearest_placement returns the globally nearest record, so a neighbour can invert a boundary probe. Added a one-record stub scene so nothing can invert the result: dx equal to REACH hits, dx equal to REACH+1 returns None, dy equal to REACH hits, dy equal to REACH+1 returns None.",
+    "MY_FIRST_DIAGONAL_ASSERTION_WAS_ARITHMETICALLY_WRONG": "I assumed a 3-4-5 triangle scaled to REACH sits exactly on the boundary. With REACH equal to 96 the step is 19, giving 57 and 76, so the squared distance is 3249 plus 5776, which is 9025 - comfortably inside 9216. One extra pixel gives 9140, still inside, so my assertion that it must be outside FAILED. The failure was my arithmetic, not the function.",
+    "THE_FIX": "The diagonal cases now assert that the function AGREES with the squared-distance predicate across five offsets: 3-4, 4-3, 5-0, 1-1 and 7-7 scaled by REACH//5. That tests the contract directly, and unlike a hardcoded side it cannot go stale if REACH ever changes.",
+    "VERIFIED": "Suite is 54 tests across 8 files, all passing.",
+    "CLASSIFICATION": "PROVEN_STATIC, read from the body: nearest_placement accepts a placement when the squared distance is at most reach squared, returning the nearest such placement. Now pinned by a test that cannot pass vacuously and cannot be inverted by placement density."
   }
 }
