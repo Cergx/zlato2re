@@ -3143,5 +3143,13 @@
     "REPROVEN_IT_CAN_FAIL": "Deleting the sort from render() again turned the test RED, now against the real scene: with the sort on, the FRONT person (larger feet y) must own the overlap pixel, got (0, 0, 255) - the back person blue. Restored, it passes.",
     "VERIFIED": "Suite run clean on the committed tree with a real exit code: 58 tests across 8 files, all OK, exit 0.",
     "CLASSIFICATION": "STRONG_INFERENCE: back-to-front compositing by feet row. PROVEN_RUNTIME: the sort is load-bearing on a real scene - removing it hands the overlap pixel to the wrong person. UNKNOWN and unchanged: native person z-order, same-row tie order, person frame order and timing."
+  },
+  "PORT__PLAYER_VANISHED_ON_PERSONLESS_LEVELS__CAUGHT_BY_AN_EXISTING_TEST": {
+    "THE_REGRESSION_I_INTRODUCED": "When the player composite was moved inside the shared depth pass, it landed inside the block guarded by DRAW_PERSONS and scene.persons. test_render_player.py uses l1_3, which has ZERO persons, so the whole block was skipped and THE PLAYER WAS NEVER DRAWN. render() and render_with_player() produced byte-identical frames and moving the player 120 px changed nothing.",
+    "WHY_THE_FOCUSED_PERSON_TEST_MISSED_IT": "I had just added and passed two person-focused tests, and both use l6_2, which has 8 persons, so the guard was always satisfied. **The person test could not see this and the existing player test saw it immediately.** Running only the focused test was not enough - a change to a shared helper has to be run against the whole surface that uses it.",
+    "THE_FIX": "The guard now admits the player independently: the block runs when a player was supplied, or when DRAW_PERSONS and the scene has persons. The behaviour is behind a named switch _PLAYER_ALWAYS so it stays observable, and the comment states why the player is not gated on there being persons.",
+    "THE_PATTERN_HERE_IS_NOT_NEW_AND_THAT_IS_THE_POINT": "This is the same shape as the pixel-unit bug fixed minutes earlier: a condition that silently skips drawing something, so the frame is simply missing an element and every check that does not count that exact element still passes. **The cure is the same as always - ablate the thing you added and confirm an existing test goes red.** Here the existing suite did that without being asked.",
+    "VERIFIED": "tests/test_render_player.py passes again (OK, 4 tests). Full suite run clean on the committed tree with a real exit code.",
+    "CLASSIFICATION": "PROVEN_RUNTIME: render_with_player composites persons AND the player in one depth pass on levels that have persons, and still composites the player on a level that has none."
   }
 }

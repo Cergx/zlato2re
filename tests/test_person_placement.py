@@ -590,6 +590,159 @@ def test_back_to_front_sort_actually_controls_which_person_wins_the_pixels():
         'got %r' % (without,))
 
 
+def test_player_view_shows_persons_and_the_player():
+    """render_with_player previously drew NO persons at all.
+
+    DRAW_PERSONS was only consulted inside render(), so the function the
+    interactive slice actually walks the player around with rendered the layer
+    and the player and nothing else: every NPC vanished the moment the player
+    was shown. Persons and the player now share one depth pass.
+
+    Both effects are asserted separately, because they failed differently:
+      * ablating DRAW_PERSONS must change the frame, or persons are still
+        missing from this path;
+      * MOVING the player must change the frame, or the player is missing. That
+        second assertion is what caught a real unit bug: the player record
+        carries PIXEL coordinates while persons carry sub-cell rows, so the
+        generic loop scaled the player's y by PERSON_UNIT, pushed it off
+        canvas and dropped it SILENTLY - the person ablation still passed,
+        because it was counting the NPCs and never the player.
+    """
+    import scene_render as S
+    from PIL import Image
+
+    lv = Pak(os.path.join(BASE, 'levels.pak'))
+    pp = Pak(os.path.join(BASE, 'persons.pak'))
+    scene = S.load_scene(lv, 'l6_2', lv, persons_pak=pp)
+    assert scene.persons, 'l6_2 has no persons to draw'
+
+    X, Y = 3000, 800
+    on = os.path.join(TMP, '_pw_on.png')
+    # Own the precondition explicitly. An earlier test in this module leaves
+    # DRAW_PERSONS wherever its own A/B ended, so rendering first and ablating
+    # after would compare two person-less frames and report a vacuous zero.
+    saved_on = S.DRAW_PERSONS
+    try:
+        S.DRAW_PERSONS = True
+        ret = S.render_with_player(scene, on, X, Y)
+    finally:
+        S.DRAW_PERSONS = saved_on
+    frame = Image.open(on).convert('RGB')
+
+    # 1. persons reach the player view
+    saved = S.DRAW_PERSONS
+    try:
+        S.DRAW_PERSONS = False
+        off = os.path.join(TMP, '_pw_nonpcs.png')
+        S.render_with_player(scene, off, X, Y)
+    finally:
+        S.DRAW_PERSONS = saved
+    without = Image.open(off).convert('RGB')
+    npc_pixels = sum(1 for a, b in zip(frame.getdata(), without.getdata())
+                     if a != b)
+    assert npc_pixels > 0, ('DRAW_PERSONS changes nothing in the player view: '
+                            'persons are still absent from this path')
+
+    # 2. the player reaches the frame, and moving it is observable
+    moved = os.path.join(TMP, '_pw_moved.png')
+    S.render_with_player(scene, moved, 600, Y)
+    other = Image.open(moved).convert('RGB')
+    player_pixels = sum(1 for a, b in zip(frame.getdata(), other.getdata())
+                        if a != b)
+    assert player_pixels > 0, ('moving the player changed NOTHING: the player '
+                               'is not being composited into this view')
+
+    # The reported paste position must be the requested pixel position, not
+    # one multiplied by PERSON_UNIT. This is the unit bug, pinned directly.
+    body_w, body_h = ret[1]
+    assert ret[2] == (X - body_w // 2, Y - body_h), (
+        'player pasted at %r but (%d, %d) was requested: the pixel coords '
+        'were rescaled by PERSON_UNIT' % (ret[2], X, Y))
+
+    magenta = sum(1 for p in frame.getdata() if p == (255, 0, 255))
+    assert magenta == 0, '%d persons fell back to the marker' % magenta
+    assert Image.open(on).mode == 'RGB', 'player view lost RGB output'
+
+def test_player_is_depth_ordered_against_persons_not_pasted_last():
+    """Distinguishes 'player in the depth pass' from 'player pasted last'.
+
+    An ablation removed the player from the shared depth pass and the suite
+    still said ALL PASS, because the earlier assertions only proved the player
+    is drawn SOMEWHERE and that its paste position is right - both of which the
+    old unconditional end-paste also satisfied. This is the assertion that
+    tells the two apart.
+
+    One NPC is put in front of the player in the same column, with person
+    sprites stubbed to solid opaque rects so the overlap is real pixels. With
+    PERSON_DEPTH_SORT on, the higher-feet NPC must own the overlap; with it
+    off, the player is appended and drawn last, so the player owns it. A player
+    that never entered the pass at all would own neither and fail.
+    """
+    import scene_render as S
+    from PIL import Image
+
+    SPRITE_W, SPRITE_H = 57, 88
+    NPC_RGB, PLAYER_RGB = (0, 255, 0), (255, 255, 0)   # green / yellow
+
+    lv = Pak(os.path.join(BASE, 'levels.pak'))
+    pp = Pak(os.path.join(BASE, 'persons.pak'))
+    scene = S.load_scene(lv, 'l6_2', lv, persons_pak=pp)
+
+    col = scene.grid_n // 2
+    # Rows well inside the canvas: at small rows the 214px player sprite
+    # extends past y=0 and the sample point clips off-canvas, which reads as
+    # background and would fail for the wrong reason.
+    row_npc, row_player = 44, 40        # the NPC is IN FRONT (larger feet row)
+    scene.persons = [{'x': col, 'y': row_npc, 'res_name': 'npc'}]
+    px = col * PERSON_UNIT[0]
+    py_player = row_player * PERSON_UNIT[1]
+    py_npc = row_npc * PERSON_UNIT[1]
+
+    def fake_frame(pak, res, *a, **kw):
+        return Image.new('RGBA', (SPRITE_W, SPRITE_H),
+                         NPC_RGB + (255,) if res == 'npc' else NPC_RGB)
+    saved_frame = S.person_frame
+    saved_sort = S.PERSON_DEPTH_SORT
+    saved_draw = S.DRAW_PERSONS
+    try:
+        S.person_frame = fake_frame
+        S.DRAW_PERSONS = True
+        S.PERSON_DEPTH_SORT = True
+        a_path = os.path.join(TMP, '_pd_on.png')
+        S.render_with_player(scene, a_path, px, py_player)
+        S.PERSON_DEPTH_SORT = False
+        b_path = os.path.join(TMP, '_pd_off.png')
+        S.render_with_player(scene, b_path, px, py_player)
+    finally:
+        S.person_frame = saved_frame
+        S.PERSON_DEPTH_SORT = saved_sort
+        S.DRAW_PERSONS = saved_draw
+
+    # Shared band: player spans [py_player-Ph, py_player], npc spans
+    # [py_npc-Ph, py_npc], so they overlap over [py_npc-Ph, py_player].
+    sx = px - 10
+    sy = py_npc - SPRITE_H + 5          # inside the shared band
+    assert py_npc - SPRITE_H < sy < py_player, (
+        'sample point %d is not inside the shared band (%d, %d)'
+        % (sy, py_npc - SPRITE_H, py_player))
+
+    with_sort = Image.open(a_path).convert('RGB').getpixel((sx, sy))
+    without = Image.open(b_path).convert('RGB').getpixel((sx, sy))
+    assert with_sort == NPC_RGB, (
+        'with depth sort the FRONT npc (larger feet y) must own the overlap, '
+        'got %r - so the player is not participating in the depth order'
+        % (with_sort,))
+    # The player sprite is the real hero figure from main.bmp, which is
+    # TRANSPARENT away from the body, so it cannot be required to own an
+    # arbitrary pixel when drawn last. What is decisive is that toggling the
+    # sort CHANGES the overlap: if the player were pasted after the depth pass
+    # - or never entered it - the two renders would be identical.
+    assert with_sort != without, (
+        'depth order changed NOTHING: the player is composited after the '
+        'pass regardless, exactly the defect this test exists to catch')
+    assert with_sort == NPC_RGB, (
+        'with the sort on the FRONT npc must still win, got %r' % (with_sort,))
+
 def test_person_sheet_grid_derives_the_proven_grids():
     """Grid must be DERIVED per file, never hard-coded. Both expectations were
     confirmed visually (uncropped figures, exact partition) and by blob count."""

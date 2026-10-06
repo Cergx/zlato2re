@@ -49,6 +49,9 @@ DRAW_PERSONS = True
 # it and read the diff off the output. Stable sort, so two persons on the
 # SAME row keep their scene order; which of them stands in front is UNKNOWN.
 PERSON_DEPTH_SORT = True
+# The player figure is drawn whenever render_with_player is called, even on a
+# level with no persons. Kept as a named switch so it stays observable.
+_PLAYER_ALWAYS = True
 PERSON_MARK = (255, 0, 255)
 FF = 0xFFFFFFFF
 
@@ -592,6 +595,83 @@ PLAYER_W, PLAYER_H = 147, 214
 DEBUG_MARK = (0, 255, 0)
 
 
+def _composite_persons(out, scene, player=None, scale=None):
+    from PIL import ImageDraw
+    # The player must be admitted independently of the persons. Gating the
+    # whole block on scene.persons made the player vanish on any person-less
+    # level: render() and render_with_player() then produced identical frames
+    # and moving the player changed nothing. The player is not a person and
+    # does not depend on there being any.
+    if player is not None or (DRAW_PERSONS and scene.persons):
+        out = out.convert('RGBA')
+        # Draw the REAL sprite when one resolves, else the neutral marker.
+        # Composited 1:1 - the existing out.resize() at the end handles the
+        # downscale, so the sprite must NOT be pre-resized or upscaled.
+        # px/py are the 12x9 placement point, used as the sprite's FEET anchor.
+        # PERSON_ANIM/PERSON_CELL are named PLACEHOLDERS: frame order and
+        # timing are UNKNOWN until the .pad is decoded.
+        pp = _appearance_paks()[1]
+        cache = {}
+        rad = 5 * (scale or 1)
+        wid = 2 * (scale or 1)
+        pd = ImageDraw.Draw(out)
+        # Back-to-front by feet row. p['y'] is a sub-cell row and is
+        # monotonic with pixel y, so sorting on it IS the depth order.
+        #
+        # HONEST SCOPE: this changes NOTHING for any level currently in the
+        # corpus. 6 person pairs have overlapping bounding boxes, but an
+        # alpha-level census found ZERO overlapping non-transparent pixels, so
+        # every one of those overlaps falls in transparent padding. An earlier
+        # version of this comment claimed a visible occlusion bug; that was a
+        # bounding-box artefact and is retracted.
+        #
+        # Stable sort, so two persons on the SAME row keep their scene order:
+        # which of them stands in front is UNKNOWN and is not guessed here.
+        # The player is admitted independently of the persons, but the
+        # persons still respect DRAW_PERSONS on their own: gating the block
+        # on scene.persons alone dropped the player on person-less levels,
+        # and exempting the whole block from DRAW_PERSONS stopped the flag
+        # ablating anything.
+        _persons = list(scene.persons) if DRAW_PERSONS else []
+        if player is not None and _PLAYER_ALWAYS:
+            _persons.append(player)
+        if PERSON_DEPTH_SORT:
+            # Sort on FEET Y IN PIXELS. Persons carry a sub-cell row, so it
+            # must be scaled; the player record carries pixels already, and
+            # mixing the two would both mis-sort and, because the generic
+            # loop scales p['y'] by PERSON_UNIT, push the player off-canvas
+            # and drop it silently.
+            _persons.sort(key=lambda q: q['y'] if q.get('_is_player')
+                          else q['y'] * PERSON_UNIT[1])
+        for p in _persons:
+            if p.get('_is_player'):
+                # Handled BEFORE the sub-cell path: the player is already in
+                # pixel space and must NOT be multiplied by PERSON_UNIT.
+                sp = p['_sprite'].convert('RGBA')
+                out.alpha_composite(sp, (p['x'] - sp.width // 2,
+                                         p['y'] - sp.height))
+                continue
+            px, py = p['x'] * PERSON_UNIT[0], p['y'] * PERSON_UNIT[1]
+            if px >= out.width or py >= out.height:
+                continue
+            col, row = scene.cells(px, py)
+            if not (0 <= col < scene.grid_n and 0 <= row < scene.grid_rows):
+                continue
+            res = p.get('res_name')
+            if res and res not in cache:
+                cache[res] = person_frame(pp, res)
+            sprite = cache.get(res) if res else None
+            if sprite is not None:
+                out.alpha_composite(
+                    sprite.convert('RGBA'),
+                    (max(px - sprite.width // 2, 0),
+                     max(py - sprite.height, 0)))
+            else:
+                pd.ellipse([px - rad, py - rad, px + rad, py + rad],
+                           outline=PERSON_MARK, width=wid)
+    return out
+
+
 def render(scene, path, scale=None, debug=False):
     """Render the level scene.
 
@@ -617,52 +697,8 @@ def render(scene, path, scale=None, debug=False):
             draw.rectangle([x, y, x + SUB_X - 1, y + SUB_Y - 1],
                            outline=DEBUG_MARK, width=1)
 
-    if DRAW_PERSONS and scene.persons:
-        out = out.convert('RGBA')
-        # Draw the REAL sprite when one resolves, else the neutral marker.
-        # Composited 1:1 - the existing out.resize() at the end handles the
-        # downscale, so the sprite must NOT be pre-resized or upscaled.
-        # px/py are the 12x9 placement point, used as the sprite's FEET anchor.
-        # PERSON_ANIM/PERSON_CELL are named PLACEHOLDERS: frame order and
-        # timing are UNKNOWN until the .pad is decoded.
-        pp = _appearance_paks()[1]
-        cache = {}
-        rad = 5 * (scale or 1)
-        wid = 2 * (scale or 1)
-        pd = ImageDraw.Draw(out)
-        # Back-to-front by feet row. p['y'] is a sub-cell row and is
-        # monotonic with pixel y, so sorting on it IS the depth order.
-        #
-        # HONEST SCOPE: this changes NOTHING for any level currently in the
-        # corpus. 6 person pairs have overlapping bounding boxes, but an
-        # alpha-level census found ZERO overlapping non-transparent pixels, so
-        # every one of those overlaps falls in transparent padding. An earlier
-        # version of this comment claimed a visible occlusion bug; that was a
-        # bounding-box artefact and is retracted.
-        #
-        # Stable sort, so two persons on the SAME row keep their scene order:
-        # which of them stands in front is UNKNOWN and is not guessed here.
-        _persons = (sorted(scene.persons, key=lambda q: q['y'])
-                    if PERSON_DEPTH_SORT else scene.persons)
-        for p in _persons:
-            px, py = p['x'] * PERSON_UNIT[0], p['y'] * PERSON_UNIT[1]
-            if px >= out.width or py >= out.height:
-                continue
-            col, row = scene.cells(px, py)
-            if not (0 <= col < scene.grid_n and 0 <= row < scene.grid_rows):
-                continue
-            res = p.get('res_name')
-            if res and res not in cache:
-                cache[res] = person_frame(pp, res)
-            sprite = cache.get(res) if res else None
-            if sprite is not None:
-                out.alpha_composite(
-                    sprite.convert('RGBA'),
-                    (max(px - sprite.width // 2, 0),
-                     max(py - sprite.height, 0)))
-            else:
-                pd.ellipse([px - rad, py - rad, px + rad, py + rad],
-                           outline=PERSON_MARK, width=wid)
+    out = _composite_persons(out, scene)
+
     if scale and scale != 1:
         out = out.resize((out.width // scale, out.height // scale), Image.NEAREST)
     # Restore RGB: alpha_composite above requires RGBA, but the shipped frame
@@ -756,7 +792,16 @@ def render_with_player(scene, path, player_x, player_y, scale=None, debug=False)
 
     px = player_x - (body.width // 2)
     py = player_y - body.height
-    out.paste(body, (px, py), body)
+    # Persons AND the player share one depth order, keyed on feet y in PIXEL
+    # space. Persons carry their sub-cell row, so scale it; the player is
+    # already in pixels. The player was previously pasted after everything,
+    # which put it permanently in front of every NPC, and persons were not
+    # drawn here AT ALL: the player view showed an empty street.
+    _player_rec = {'_sprite': body, 'y': player_y,
+                   'x': player_x, '_is_player': True}
+    out = out.convert('RGBA')
+    out = _composite_persons(out, scene, player=_player_rec, scale=scale)
+    out = out.convert('RGB')
 
     if scale and scale != 1:
         out = out.resize((out.width // scale, out.height // scale), Image.NEAREST)
