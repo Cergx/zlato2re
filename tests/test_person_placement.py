@@ -780,25 +780,39 @@ def test_person_sheet_grid_rejects_a_partition_too_small_for_the_figure():
                 px[(cy + y) * w + cx + x] = 0
     assert person_sheet_grid(px, w, h) == (12, 5, 59, 86)
 
+def run_all_tests(verbose=True):
+    """Run every module-level test_, restoring scene_render flags around each.
+
+    Extracted from __main__ so the guard can be CALLLED and checked: when the
+    loop lived inline, proving the guard did anything meant copying its logic,
+    which proves nothing. Returns the number of tests run.
+
+    The guard exists because tests iterate in sorted order and share one
+    module, so a flag left mutated by one A/B silently becomes a phantom
+    failure or a phantom PASS in a later test.
+    """
+    import scene_render as _S
+    n = 0
+    for _name, _fn in sorted(globals().items()):
+        if not _name.startswith('test_'):
+            continue
+        _flags = {k: getattr(_S, k) for k in dir(_S)
+                  if k.isupper() and isinstance(getattr(_S, k, None),
+                                                (bool, int, str, tuple))}
+        try:
+            _fn()
+        finally:
+            for _k, _v in _flags.items():
+                setattr(_S, _k, _v)
+        n += 1
+        if verbose:
+            print('PASS', _name)
+    return n
+
+
 if __name__ == '__main__':
     # Run EVERY test, not just demo(): demo() never asserted `miss`, which is
     # how a wrong assertion stayed green for several iterations.
     demo()
-    import scene_render as _S
-    # Restore module flags around EVERY test. Several tests A/B toggles such
-    # as DRAW_PERSONS, and a hardcoded restore left them False for whatever
-    # ran next; tests iterate in sorted order and share one module, so a leak
-    # silently becomes a phantom failure or phantom pass in a later test.
-    # Snapshot-and-restore here makes that class of leak impossible.
-    for _name, _fn in sorted(globals().items()):
-        if _name.startswith('test_'):
-            _flags = {k: getattr(_S, k) for k in dir(_S)
-                      if k.isupper() and isinstance(getattr(_S, k, None),
-                                                    (bool, int, str, tuple))}
-            try:
-                _fn()
-            finally:
-                for _k, _v in _flags.items():
-                    setattr(_S, _k, _v)
-            print('PASS', _name)
+    run_all_tests()
     print('ALL PASS')
