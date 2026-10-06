@@ -2898,5 +2898,12 @@
     "VERIFIED": "Ran it: test_compositor 6 OK, test_render_debug 6 OK, test_person_placement 15 OK, test_dialogue 5 OK, **TOTAL 32 OK, exit 0, 136.9 s.**",
     "THE_PROPERTY_THAT_MATTERS": "**The suite total is now produced by one command that cannot report a subset.** A future iteration can no longer cite a single file as the suite without that being visibly inconsistent with the TOTAL line.",
     "CLASSIFICATION": "PROVEN_RUNTIME: python tests/run_all.py reports 32 tests across 4 files, all passing, exit 0."
+  },
+  "TESTING__MOVEMENT_AND_THE_FOUR_SLICE_CONTROLS_ARE_NOW_PERMANENT_ASSERTIONS": {
+    "WHAT_WAS_ONLY_A_SCRIPT_RUN": "input_play.controls() already asserted four negative controls and printed \"slice controls passed (4)\", and walk_from_outside_reach() proved the player can travel from outside trigger reach into a placement. **Both only ran when the slice script was executed by hand**, so nothing failed if the walk stopped moving or a control began passing by luck.",
+    "WHAT_TESTS_TEST_MOVEMENT_PY_ASSERTS": "The same facts, permanently: control 1 that the out-of-reach start point is not within REACH; control 2 that the walk actually moves (path length and distinct endpoints); control 3 that empty space at the origin does not trigger; control 4 that prose contains real Cyrillic in the 0x410..0x44F range; plus a MUTATION CONTROL that the walk terminates exactly on the requested placement. That last one exists because if walk_from_outside_reach ignored its seed it would still move and still report a hit, so control 2 alone would pass on a broken walker.",
+    "MY_FIRST_MUTATION_CONTROL_WAS_WRONG": "I first wrote it to walk to two different placements and compare endpoints. **It failed with \"start is already inside trigger reach\"** - the walker correctly rejects a seed that is not outside reach, so my control was invalid rather than the product being broken. I also imported STEP from a bare \"Player\" module before discovering it lives in scene_render. **Two API assumptions wrong in one draft, both caught by running it, neither papered over.**",
+    "VERIFIED": "python tests/run_all.py now reports compositor 6, render_debug 6, person_placement 15, dialogue 5, movement 5, **TOTAL 37 OK, 136.1 s.** run_all.py was updated to include the new file.",
+    "CLASSIFICATION": "PROVEN_RUNTIME: the four slice negative controls and the walk are now permanent assertions rather than manual-script output, and the suite is 37 tests across five files, all passing."
   }
 }

@@ -19,7 +19,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FILES = ('test_compositor.py', 'test_render_debug.py',
-         'test_person_placement.py', 'test_dialogue.py')
+         'test_person_placement.py', 'test_dialogue.py',
+         'test_movement.py')
 
 
 def run(path):
