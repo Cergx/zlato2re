@@ -3893,5 +3893,10 @@
     "RESULT": "Game window exists (PID 28012, rect 0,0,1042,813, not foreground) but is FULLY OBSCURED by a Chrome window: ImageGrab at the game rect captured ChatGPT in Chrome, not the game. Idle drift 243/267px is browser content, not game animation. No game observation possible without foreground - which USER_ACTIVE-equivalent respect forbids while the user works (mode is AWAY but the desktop is plainly in interactive use: YouTube/Notepad++/Explorer visible).",
     "DECISION": "NO runtime input observation this iteration: foreground steal while the user is active at the machine violates the charter's desktop respect regardless of mode string. Static work only until the desktop is free. The mode string (AWAY) is stale relative to observed interactive use - record but do not unilaterally flip it.",
     "CLASSIFICATION": "Negative runtime result (blocked, stated as such)."
+  },
+  "STATIC__ITM_RECORD_LAYOUT__TAG4_ID_PATHS_STATS": {
+    "LAYOUT": "items.pak 3786 entries: data/*.itm (1848) + res/puppet/**.bmp (1938). .itm = [u32 tag=4][u32 id][u32 f1][u32 f2][u32 f3][u32 slen][puppet\\\\path.bmp][u32 tlen][T_TYPE\\\\path.bmp][19 x u32 stat tail]. Bracelet #0: f=(15,140,1), stats (0,0,140,1,0,0,1,0,...,13,7,1x6,0). Quest item #1090: stats (0,0,10000,45,0,20,15,9,0,75,8,1,14,...) - price-like 10000 vs 140.",
+    "READING": "Dual paths (puppet render sprite + T_TYPE inventory icon) + numeric stat block (price/params/flags). Semantics of individual stat words UNKNOWN (no consumer yet). Inventory/loot slice now has its record shape; the loot panel's 62/1000 gold is the visible consumer.",
+    "CLASSIFICATION": "PROVEN_STATIC (struct walk, 2 samples). UNKNOWN: stat word semantics."
   }
 }
