@@ -445,6 +445,25 @@ def pad_cols(pak, res_name):
     return struct.unpack_from('<I', raw, 24)[0]   # u32[5], not u32[4]
 
 
+def pad_stay_geometry(pak, res_name):
+    """(cols, frame_w, frame_h) of the person's STAY animation from the pad.
+
+    The 13-word header carries the stay-anim grid at words 5/6/7
+    (PROVEN_STATIC: Client 0x1207DB14-adjacent header walk; exact match on
+    rt_stay grids 3/3 probed persons). Independent of the per-action
+    record walk (pad_record) and of blob geometry: a native cross-check.
+    Returns None when the file is absent or short.
+    """
+    import struct
+    back = chr(92)
+    key = 'persons' + back + res_name + back + res_name + '.pad'
+    if key not in pak.by_name:
+        return None
+    raw = pak.read(key)
+    if len(raw) < 56 or raw[:4] != b'PAD ':
+        return None
+    return struct.unpack_from('<3I', raw, 24)
+
 def person_grid(pak, res_name, anim, sheet):
     """The one place a person sheet grid is chosen. Both the renderer and the
     tests call this, so a change to the selection cannot leave the frozen

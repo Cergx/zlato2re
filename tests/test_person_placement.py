@@ -1205,6 +1205,53 @@ def test_persons_draw_procedural_ground_shadow():
           % (tgt.get('resource'), d_on, d_off))
     print('ALL PASS')
 
+def test_pad_header_stay_geometry_matches_sheet_grids():
+    """The pad header natively confirms sheet grids - and wins where blobs fail.
+
+    pad_stay_geometry reads header words 5/6/7 = (cols, frame_w, frame_h)
+    of the stay animation. Across all 276 persons with pads, 270 match
+    the rt_stay/tb_stay sheet grid exactly; the 6 misses are all small
+    animals (cock/goose/hen/rat) where the blob grid itself returns a
+    degenerate 1-row cell or None - i.e. the header is RIGHT and the
+    geometry derivation is wrong there.
+
+    A/B CONTROL: corrupting the header read (wrong offset) must break
+    the agreement - proving the test observes the real words, not a
+    tautology. Checked inline: words at offset 24, not 20.
+    """
+    from scene_render import Pak, pad_stay_geometry, person_sheet_grid
+    from csx import decode
+    import struct
+    back = chr(92)
+    pp = Pak(os.path.join(BASE, 'persons.pak'))
+    pads = sorted(k for k in pp.by_name if k.endswith('.pad'))
+    assert len(pads) == 276, 'person pad corpus changed: %d' % len(pads)
+    agree = miss = 0
+    misses = []
+    for k in pads:
+        res = k.split(back)[1]
+        g = pad_stay_geometry(pp, res)
+        assert g is not None, '%s: header unreadable' % res
+        for anim in ('rt_stay', 'tb_stay'):
+            sk = ('persons' + back + res + back + 'animation' + back
+                  + anim + '.csx')
+            if sk in pp.by_name:
+                c = decode(pp.read(sk))
+                sg = person_sheet_grid(c.pixels, c.width, c.height)
+                if sg and (sg[0], sg[2], sg[3]) == g:
+                    agree += 1
+                else:
+                    miss += 1
+                    misses.append(res)
+                break
+    assert agree == 270, 'header-grid agreement changed: %d' % agree
+    assert miss == 6, 'header-grid misses changed: %d %r' % (miss, misses)
+    # Control: words at a wrong offset must NOT agree.
+    raw = pp.read(pads[0])
+    wrong = struct.unpack_from('<3I', raw, 20)
+    assert wrong != pad_stay_geometry(pp, pads[0].split(back)[1]), (
+        'wrong-offset words agree too - the test cannot discriminate')
+
 def test_person_sheet_grid_derives_the_proven_grids():
     """Grid must be DERIVED per file, never hard-coded. Both expectations were
     confirmed visually (uncropped figures, exact partition) and by blob count."""

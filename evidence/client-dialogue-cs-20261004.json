@@ -3752,5 +3752,11 @@
     "WALK_BASE": "Direct file-level emulation of the 0x1207DB14 walk fails (strides garbage) because the walk operates on the loader-PARSED object (service +0x14/+0x1C fetch path), not the raw file. File<->object mapping needs the fetch parser, not the query.",
     "NEXT": "Map header words[8..9]=(29,75) and 1308/89/132607/17996 against other siger anim grids (cast 12,5,80,113? die 16,5,143,133?) to assign each header slot an animation; then the tb_stay slot gives its frame geometry natively.",
     "CLASSIFICATION": "PROVEN_STATIC: header words, exact rt_stay match, piece-stream shape, parsed-object (not file) walk. UNKNOWN: remaining header slots, frame order."
+  },
+  "PORT__PAD_STAY_GEOMETRY_READER__HEADER_CONFIRMS_GRIDS": {
+    "READER": "pad_stay_geometry(pak, res_name): header words 5/6/7 = (cols, frame_w, frame_h) of the stay animation. 276/276 pads parseable.",
+    "AGREEMENT": "270/276 match rt_stay/tb_stay sheet grids exactly (181 rt + 89 tb). 6 misses are ALL small animals (cock/goose/hen/rat) where the blob grid returns degenerate 1-row cells or None - the header carries the true geometry (cock1: 16,41,37) where derivation fails. Native cross-check, independent of pad_record walk and blobs.",
+    "TEST": "test_pad_header_stay_geometry_matches_sheet_grids with wrong-offset control (offset 20 must not agree). Person file 27->28, suite TOTAL 71, REAL_EXIT=0.",
+    "CLASSIFICATION": "PROVEN_STATIC header semantics -> PORTED reader + regression. Frame order still UNKNOWN."
   }
 }
