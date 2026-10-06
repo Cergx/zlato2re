@@ -3554,5 +3554,13 @@
     "NOTE": "Mode is USER_AWAY but the desktop is evidently in use by another process; foreground ownership is a runtime precondition, not a mode permission. Do NOT retry blindly - check foreground availability first (goldenctl inspect) or defer runtime until the desktop is free.",
     "PIVOT": "Took Current NEXT option 2 (static): caller census - draw gate 0x1207DE4C has exactly 1 caller (0x12080C41); clip 0x12015AB0 has 11 callers (9 elsewhere + draw gate + 0x120B7FB0); SetRect-builder 0x12015D38 has 175 callers (shared compositor primitive, not draw-specific). So the person-draw path is a single narrow gate feeding shared clip machinery - row selection is NOT in the clip layer.",
     "CLASSIFICATION": "PROVEN_RUNTIME-negative: foreground gate blocks watch this iteration (clean failure, run dir recorded). PROVEN_STATIC: caller census (1 / 11 / 175). UNKNOWN: row-select site, frame order, shadow rows."
+  },
+  "STATIC__FACING_STRINGS_ABSENT_FROM_CLIENT__NEGATIVE": {
+    "QUESTION": "Does Client.dll consume facing strings (DOWN_RIGHT etc.) - the direct consumer for facing->row?",
+    "SCAN": "Whole-image byte scan for 8 direction tokens with word boundaries. Control: scan found 11 'UP' hits, so the method detects literals when present.",
+    "RESULT": "DOWN_RIGHT/DOWN_LEFT/UP_RIGHT/UP_LEFT/DOWN/LEFT/RIGHT: ZERO word-hits each. The 11 UP hits are all x86 bytes (55 50 = push ebp/push eax, 8B 55 50 = mov edx,[ebp+0x50], etc.), not string references - verified by context dump at 5 sites. No push-site references to any UP literal either (whole-.text sweep).",
+    "CONCLUSION": "Client.dll never compares or loads facing strings. Facing (script/.sef data) must be converted to a numeric form BEFORE reaching this module - by Server.dll or GoldenLand.exe - or consumed elsewhere. The facing->row site is NOT searchable by string in this image. Combined with 3 prior negatives (+0xA4=resource ID, +0x438=command dispatch, draw-side=visibility gate), static Client.dll hunting for facing semantics is exhausted.",
+    "NEXT_OPTIONS": "Server.dll RS_AddPerson_2 impl 0x14041900 (does IT branch on facing?); runtime watch (blocked twice at foreground gate, retry when desktop free); Ghidra decompile of the type-3 arm past the clip for row math keyed on numerics not strings.",
+    "CLASSIFICATION": "PROVEN_STATIC-negative: no facing-string consumption in Client.dll (0/7 multi-char tokens, UP hits all code bytes). UNKNOWN: numeric facing encoding, Server-side handling, row site."
   }
 }
