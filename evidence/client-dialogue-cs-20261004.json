@@ -3585,5 +3585,12 @@
     "CORRECTION": "Current NEXT mislabeled these tables as 'Client 0x1401FCF4-style' - they are Server-side (0x140xxxxx VA space). The facing int's known consumer is animation-name resolution for asset loading, consistent with PERSON_ANIMATION_RT_*/TB_* names adjacent to the direction table.",
     "CONCLUSION": "Facing int -> animation NAME (string), not facing int -> row. The row question moves with it: which animation record's rows, in which atlas, for the resolved name. Row derivation itself still unlocated - but the search space is now 'animation selection by name', a different and narrower question than 'numeric row math'.",
     "CLASSIFICATION": "PROVEN_STATIC: single caller, error-format consumer, animation-name role. UNKNOWN: animation-name -> atlas-row binding, frame order, shadow rows."
+  },
+  "STATIC__ANIM_STATE_DISPATCH__16WAY_TABLE_SETS_STATE": {
+    "QUESTION": "What reads the resolved animation name (Current NEXT: animation-name -> atlas-row binding)?",
+    "DISPATCH": "16-entry jump table at 0x1408F280 indexed [esi*4] (0x14021BE8), targets 0x14021C96..0x1402216E. Each arm: optionally logs \"Set state '%s'\" (0x1408F380) via 0x140053F8 with a PERSON_ANIMATION_* name (DIE/SUFFER/CAST/ATTACK_3/...), stores 0 to [edi+0x20], pushes a small int (6/7/8...) + calls 0x140200D0, stores 0 to [edi+0x634], 1 to [edi+0x160]. So this is an ANIMATION-STATE setter: int -> named state + state-code int.",
+    "CALLER_UNKNOWN": "Who supplies esi (the state index) and edi (the person object) is unrecovered - function head not decoded, caller(s) not scanned. The push-8/7/6 ints before 0x140200D0 look like the same small-int encoding family as facing (0..7?) but that is UNPROVEN - do not equate.",
+    "ROW_STILL_OPEN": "This sets NAMED STATES server-side. The atlas row at draw time (Client) is still unlocated. But the chain is now complete from facing string -> int (0..7) -> animation name -> state setter, all Server-side. Client receives resolved state, never strings.",
+    "CLASSIFICATION": "PROVEN_STATIC: 16-way table location/entries, per-arm Set-state + state-code pattern, PERSON_ANIMATION name pushes. UNKNOWN: caller/esi source, state-int meaning, Client row derivation."
   }
 }
