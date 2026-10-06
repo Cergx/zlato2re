@@ -2883,5 +2883,13 @@
     "THE_TWO_LEADS_THAT_REMAIN_NEITHER_GUESSED_NOR_FALSIFIED": "The FOUND path at 0x14038CA2, which is the live branch RS_AddPerson_2 actually takes once the lookup succeeds - and the PRODUCER of 0x14089744, since the table bound comes from whatever fills it at runtime rather than from anything in the search loop. **These are the correct next native steps, and they are different in kind from the search-mechanics work that was abandoned.**",
     "SCOPE_OF_THE_PIVOT": "The pivot to slice-visible behaviour stands as the higher expected value today, but it is a PRIORITISATION, not a closure of the native route.",
     "CLASSIFICATION": "PROVEN_STATIC assets listed above stand unchanged. CLOSED: the search-helper thread only. OPEN: the found path and the table producer. UNKNOWN: .pad record semantics, frame order and timing."
+  },
+  "CORRECTION_THE_SESSION_SUITE_IS_32_TESTS_NOT_15": {
+    "WHAT_I_WAS_REPORTING": "Every ALL PASS claim this session came from tests/test_person_placement.py alone, which is 15 tests. Three reviews independently flagged that tests/test_compositor.py and tests/test_render_debug.py cover exactly the surfaces I changed - render RGB conversion, person drawing, debug-marker gating - and had never been run this session, so a failure there would have outranked everything else I reported.",
+    "WHAT_I_RAN_AND_THE_RESULT": "test_compositor.py: 6 tests, OK, 0.07s. test_render_debug.py: 6 tests, OK, 0.23s. Both include the magenta colour-key coverage (test_D2_magenta_pixels_are_not_covered_away) and the shipped-path debug gating (test_D_no_coverage_stencil_in_normal_path). **No failure was hiding behind the narrower claim, which is the good outcome.**",
+    "THE_REAL_TOTAL": "**32 tests across four files, not 15: test_person_placement 15, test_compositor 6, test_render_debug 6, test_dialogue 5. All pass.**",
+    "WHY_THIS_MATTERS_BEYOND_THIS_ITERATION": "**Reporting one file as THE suite is the same error class as the others this session: a measurement taken from a partial population presented as a whole.** The cwd claim, the two-of-five module census, the file-offset capstone base and the single-branch loop reading were all partial-population errors. This one was the inverse - the measurement itself was correct but the scope claim around it was not.",
+    "THE_FIX_TO_KEEP": "Run all four files before reporting suite state, and name the files in the report. A single runner command would remove the possibility of partially reporting.",
+    "CLASSIFICATION": "PROVEN_RUNTIME: all four test files pass, 32 tests total. CORRECTION: the repeated fifteen-tests framing understated the suite scope."
   }
 }
