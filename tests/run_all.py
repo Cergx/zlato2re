@@ -55,10 +55,21 @@ if __name__ == '__main__':
         total += n
         floor = FLOORS.get(f)
         short = (floor is not None and n < floor)
-        print('%-28s %3d tests  %s%s' % (
-            f, n, 'OK' if ok else 'FAIL',
-            '  DROPPED BELOW FLOOR %d' % floor if short else ''))
-        if short:
+        # A new test file has no floor, so it would be unguarded in silence.
+        # Say so, and warn when a floor is stale-low so the table cannot drift.
+        if floor is None:
+            note = '  NO FLOOR RECORDED'
+        elif short:
+            note = '  DROPPED BELOW FLOOR %d' % floor
+        elif n > floor:
+            note = '  RAISE THE FLOOR TO %d' % n
+        else:
+            note = ''
+        if note:
+            print('%-28s %3d tests  %s%s' % (f, n, 'OK' if ok else 'FAIL', note))
+        else:
+            print('%-28s %3d tests  %s' % (f, n, 'OK' if ok else 'FAIL'))
+        if short or floor is None:
             bad.append(f)
         if not ok:
             bad.append(f)
