@@ -397,9 +397,10 @@ if __name__ == '__main__':
                         'original-game', 'Data')
     pak = Pak(os.path.join(data, 'levels.pak'))
     # Bare run = the movement self-check on l1_3, matching the other modules.
-    # --slice needs a level whose persons actually carry tag-22 prose: only
-    # 8 of the 555 .cs files have any, and l1_3 (the movement scene) has none,
-    # so --slice defaults to l93_4 instead of inheriting the bare default.
+    # --slice needs a level whose persons yield lines passing the is_prose
+    # filter. The older wording here said tag-22 prose, which is wrong: tag 22
+    # is a generic string-value tag. l1_3 (the movement scene) yields none, so
+    # --slice defaults to l93_4 instead of inheriting the bare default.
     args = [a for a in sys.argv[1:] if not a.startswith('-')]
     if args:
         level = args[0]
