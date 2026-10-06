@@ -3883,5 +3883,10 @@
     "ADDRESSES": "Real Client WndProc starts 0x120C9554 (55 8B EC prologue; DefWindowProc tail at 0x120C9A8E). Message pump 0x120C24C8 (PeekMessage/Translate/Dispatch loop). WndProc head dispatches via interface slots ([edx+8] with [esp+0x20] message args; [0x120F51AC] time query; 0x120E692A/0x120E6670/0x120E6683/0x120E67BC chain) - an INTERFACE/COM-style dispatch, not a raw WM_* switch. Prior cited 0x120C99D8/0x120C22D8/0x120C9A62 were mid-function offsets, not entry points.",
     "READING": "Client input flows through registered interface objects ([0x121112F0]+0x90/+0x94), consistent with Dare.dll-mediated input. Raw key/mouse binding recovery needs the interface vtable targets (0x120E6xxx family), not a WM_* case list.",
     "CLASSIFICATION": "PROVEN_STATIC (pedis + prologue bytes). Corrects prior mid-function addresses."
+  },
+  "STATIC__E6_FAMILY_IS_GENERIC_DISPATCH__NOT_INPUT_BINDINGS": {
+    "DECODES": "0x120E692A: guarded-call helper (tries 0x120E96F0 up to 0x42/66 times, 0x7FFFFFFF sentinel loop;/js fallback) - retry wrapper, not input. 0x120E6670: 3-arg forward to 0x120E663F with 0x40 flag. 0x120E6683: 4-arg forward through 0x120E85A8/0x120E66B2/0x120E85FA pre/post hooks - generic marshal wrappers. 0x120E67BC/0x120E67ED: flag-bit ([esi+0xC] & 0x40 / 0x83) checked remark wrappers around the same 85A8/85FA pair.",
+    "READING": "The 0x120E6xxx family is GENERIC interface marshaling (pre/post-hook forwarding), not input-specific: no key codes, no cursor coords, no message IDs in any arm. Chasing deeper through these wrappers has low information gain for movement. STOP this descent per anti-thrash: the input path is interface-dispatched and its bindings live behind COM vtables, not recoverable by linear static descent.",
+    "CLASSIFICATION": "PROVEN_STATIC (pedis decodes). Pivot decision."
   }
 }
