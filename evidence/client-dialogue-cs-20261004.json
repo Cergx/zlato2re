@@ -3835,5 +3835,10 @@
     "CONCLUSION": "The creation flow is stats + kit selection; the in-world party body is ENGINE-BUILT (exe/Client constructs from creation choices + wear.pak kit), not script-spawned. Recovering it needs engine RE (creation-screen consumer -> body assembly), NOT more content census. 7 content candidates eliminated with zero positive lead: PARK the player-sprite question per anti-thrash. The UI cutout suffices for the movement/dialogue slice.",
     "NEXT": "Park player sprite. Next: other port-visible gaps or fresh RE with a positive lead.",
     "CLASSIFICATION": "STRONG_INFERENCE (content census complete, 7/7 negative). Parked, not closed."
+  },
+  "STATIC__CLIENT_IS_DDRAW_BLITTER__ONE_ENTRY_POINT": {
+    "IMPORTS": "Client.dll (disposable copy, hash-matched): KERNEL32/USER32/GDI32/ADVAPI32/DDRAW/WINMM/Dare. Sole DDRAW import = DirectDrawCreateEx. GoldenLand.exe itself imports only KERNEL32/USER32/ADVAPI32/DINPUT/WS2_32 (no graphics at all - it is host/input/net; all rendering lives in Client).",
+    "READING": "Client renders via DirectDraw surfaces (CreateEx + COM surface methods via Dare.dll presumably), NOT GDI BitBlt chains. This bounds the frame-capture problem: primary-surface lock/read or DXWnd-emulated surface is the capture point, not exe GDI calls.",
+    "CLASSIFICATION": "PROVEN_STATIC (import tables, VA-mapped PE reads)."
   }
 }
