@@ -31,6 +31,7 @@ interchangeable:
 An earlier figure of 6,686 came from a further lossy filter that kept only
 short label lines, so it undercounts and must not be compared with the others.
 """
+import os
 import struct
 
 MAGIC = b'SDB '
@@ -84,38 +85,31 @@ def is_sentence(s):
     """
     return len(s) >= 40 and is_cyrillic(s) >= 25
 
-def level_strings(pak, level):
+def level_strings(pak, level, mode='single', sef_name=None):
     """The level's OWN string table: [(ordinal, text), ...].
 
-    MEASURED: the key field is a per-file ORDINAL, not a category - 313 of
-    315 .sdb files carry keys exactly 0..n-1, and 0 files carry 1..n. So a
-    record is addressable by position within its own file, and the natural
-    container for a level is that level's .sdb.
+    *** MODE MATTERS, AND PREVIOUSLY GETTING IT WRONG WAS A REAL BUG. *** A
+    level ships one .sef and one .sdb per mode, and the multiplayer tables are
+    much larger - rl_40 is 2 records in single against 17 in multiplayer, rl_8
+    is 4 against 13, l10_2 is 40 against 53. A reader that silently prefers
+    single makes every multiplayer .sef look out-of-range; that single
+    mistake produced 55 apparently broken bindings across 7 levels, which were
+    then explained away as a trimmed table.
 
-    Concretely, the l93_4 table holds exactly four records:
-    [0] Zamok Chernoboga - tronnyy zal  (the location name)
-    [1] Sluga Chernoboga                (a servant)
-    [2] Sluga Chernoboga                (a second servant)
-    [3] Chernobog                       (Belobog himself)
-
-    **These are the games own display names for that level** - which is what
-    the slice dialogue panel is trying to show when it prints Veles, Kronor
-    and Belobog out of the .cs scripts.
-
-    *** THERE IS NO MEASURED RECORD-TO-PERSON BINDING. *** Of the 64 levels
-    that have person scripts, only 2 have a matching record count and 62
-    differ - usually by a wide margin (l10_2 has 40 records against 1 person,
-    l11_1 has 53 against 2). **The table is not a per-person list.** The other
-    183 levels are not counted here because one side is zero there, which
-    carries no information about alignment. Record 0 is not a fixed slot either: only 41 of 247 contain the
-    Name - Place dash form, and the content varies by level kind - a place for
-    l10_1, a person for l100, a quest line for l101, and the generic
-    Lokatsiya dlya odinochnoy igry placeholder for l105. **The table is a FLAT
-    PER-LEVEL STRING POOL; this returns the pool, not a binding.**
+    **The robust rule is to resolve the .sdb as a SIBLING of the .sef** -
+    same directory, same mode - so the two can never drift apart. Pass sef_name
+    when you have one. mode remains for callers that only know the level name,
+    and it no longer guesses.
     """
     back = chr(92)
-    name = ('levels' + back + 'single' + back + level + back
-            + level + '.sdb')
+    if sef_name:
+        directory = sef_name.rsplit(back, 1)[0]
+        name = directory + back + os.path.basename(sef_name)[:-4] + '.sdb'
+    else:
+        name = ('levels' + back + mode + back + level + back
+                + level + '.sdb')
     if name not in pak.by_name:
         return []
     return walk_sdb(pak.read(name))
+
+

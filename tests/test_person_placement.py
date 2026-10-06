@@ -868,9 +868,9 @@ def test_sef_literary_name_is_the_sdb_binding():
     assert b'//' in head, 'l93_4.sef no longer opens with a comment - not plaintext'
 
     people = persons_of(pk, 'l93_4')
+    table = dict(level_strings(pk, 'l93_4', sef_name=sef_name))
     assert len(people) >= 3, 'expected at least 3 persons in l93_4, got %d' % len(
         people)
-    table = dict(level_strings(pk, 'l93_4'))
 
     named = [p for p in people if p.get('literary_name') is not None]
     assert named, 'no person carried a literary_name at all'
