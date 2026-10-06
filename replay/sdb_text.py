@@ -1,18 +1,33 @@
-"""Readable text out of GoldenLand .sdb containers - the localization corpus.
+"""Readable text out of GoldenLand .sdb containers - HEURISTIC EXTRACTOR.
 
-MEASURED, complete population: every .sdb entry in every pak yields 34,341
-Cyrillic-bearing tokens once control bytes are used as separators. Those split
-into roughly 14,283 short label-like strings - names and roles - and 16,470
-sentence-like strings, of which 9,101 are DISTINCT.
+*** THIS IS NOT A DECODER. *** The .sdb record structure has NOT been
+recovered. This module splits decompressed payloads on control bytes and
+filters the fragments, so it recovers readable strings while claiming NO
+record boundaries and NO field semantics. is_sentence() is a length-and-
+letter-count heuristic in exactly the shape of the older is_prose() - better
+numbers, same kind of guess. Do not read its output as a decoded format.
 
-That second number matters: the .sdb corpus holds real in-game prose, not only
-labels. An earlier claim in this project that .sdb was the localization
-database and NOT dialogue text was falsified by its own sample output, which
-had already printed a complete sentence from l10_1.sdb about a well.
+EACH PUBLISHED NUMBER DESCRIBES A DIFFERENT POPULATION, and they are not
+interchangeable:
 
-Strings are length-prefixed and separated by control bytes, so this is a
-split-based reader rather than a parsed record structure: it recovers readable
-text but does not claim record boundaries or field semantics.
+  315      .sdb entries decoded across every pak (entries, not strings)
+  34,341   Cyrillic-bearing fragments after splitting on control bytes
+           (3+ Cyrillic letters; a fragment may be a truncated field, and
+           splitting can both drop content and glue adjacent fields together)
+  ~14,283  label-like fragments, 30 characters or fewer
+  16,470   sentence-like fragments, 40+ chars and 25+ Cyrillic letters
+  9,101    DISTINCT sentence-like strings, deduplicated
+
+An earlier figure of 6,686 came from a DIFFERENT and LOSSY filter which kept
+only short label-like lines, so it undercounts and must not be compared with
+the numbers above.
+
+What is solid, from the complete population: .sdb contains real in-game prose
+as well as names - text about wells, tables, barrels, stairs and blankets - so
+the earlier claim that .sdb was a name database and NOT a dialogue source was
+wrong. What is NOT established: how any given string is keyed to a person or
+a trigger, which is what would make the text reachable rather than merely
+present.
 """
 import re
 
@@ -25,7 +40,7 @@ def is_cyrillic(text):
 
 
 def sdb_strings(payload):
-    """Readable Cyrillic strings from one decompressed .sdb payload."""
+    """Readable Cyrillic fragments from one decompressed .sdb payload."""
     out = []
     for raw in _SEP.split(payload.decode('cp1251', 'replace')):
         raw = raw.strip()
@@ -35,9 +50,10 @@ def sdb_strings(payload):
 
 
 def is_sentence(s):
-    """A long, letter-dense Cyrillic string - prose rather than a label.
+    """Length-and-letter heuristic separating prose-like fragments from labels.
 
-    Published alongside the counts it produced, so the split can be re-run
-    rather than taken on trust.
+    A GUESS, published so it can be re-run rather than trusted. Its thresholds
+    produced the 16,470 and 9,101 figures above; changing them changes those
+    numbers and nothing else about the data.
     """
     return len(s) >= 40 and is_cyrillic(s) >= 25
