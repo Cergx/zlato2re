@@ -360,9 +360,15 @@ def person_grid(pak, res_name, anim, sheet):
     The .pad header is authoritative, so use it directly when self-consistent;
     fall back to blob-derived grids only when it is not.
     """
-    return (pad_grid(pak, res_name, sheet.width, sheet.height)
-            or person_sheet_grid(sheet.pixels, sheet.width, sheet.height,
-                                 pad_cols=pad_cols(pak, res_name)))
+    # NOTE: the pad header is per-PERSON, so its columns and frame count
+    # describe only the FIRST animation block. Applied to another animation
+    # they are actively wrong - for l0.p1035_siger rt_go the pad yields
+    # (12, 5, 57, 162) while the sheet is really (12, 9, 57, 90). So the
+    # blob-derived grid wins whenever it exists, and pad_grid is used only to
+    # rescue the sheets the blob helper cannot derive at all.
+    return (person_sheet_grid(sheet.pixels, sheet.width, sheet.height,
+                              pad_cols=pad_cols(pak, res_name))
+            or pad_grid(pak, res_name, sheet.width, sheet.height))
 
 
 def person_frame(pak, res_name, anim=None, cell=None):

@@ -354,12 +354,16 @@ def test_person_anim_and_cell_constants_are_really_observable():
 # grid change becomes a measurable diff instead of an ad-hoc script. The
 # helper was flipped twice this session on throwaway scripts and one set of
 # numbers was misread; this test exists so that cannot recur silently.
-NONE_PERSONS = frozenset()  # was 4 before the pad header was used directly
+NONE_PERSONS = frozenset()  # blob helper alone left 4; pad_grid rescues them
 PAD_DISAGREEMENTS = frozenset([
-    'l0.p1057_fishermen_male03', 'l0.p1061_hunters_male03',
-    'l0.p1073_travellers_male02', 'l0.p1082_assasins_male01',
-    'l0.p1108_pirates_male03', 'l0.p1131_inhabitans03',
-    'l0.p1142_rich_inhabitansm04', 'l0.p1159_firefighters_male03',
+    'l0.p1012_desperado_noji', 'l0.p1023_katorjnik',
+    'l0.p1047_intercaptain01', 'l0.p1057_fishermen_male03',
+    'l0.p1061_hunters_male03', 'l0.p1073_travellers_male02',
+    'l0.p1082_assasins_male01', 'l0.p1108_pirates_male03',
+    'l0.p1131_inhabitans03', 'l0.p1142_rich_inhabitansm04',
+    'l0.p1159_firefighters_male03', 'l0.p1167_otmorozki_male06',
+    'l0.p1175_peasants_male01', 'l0.p1178_peasants_male05',
+    'l0.p1195_steep_mafia_male02',
 ])
 
 
@@ -394,6 +398,30 @@ def test_grid_corpus_contract_is_unchanged():
         'pad disagreements changed: added %s removed %s' % (
             sorted(dis - PAD_DISAGREEMENTS),
             sorted(PAD_DISAGREEMENTS - dis))
+
+
+def test_person_grid_is_not_wrong_for_non_first_animations():
+    """The .pad header is per-PERSON: its columns and frame count describe
+    only the FIRST animation block. Applying them to another animation yields
+    a plausible but wrong grid - rt_go would come out (12, 5, 57, 162) instead
+    of the true (12, 9, 57, 90). The corpus contract test only froze tb_stay,
+    so this guards the case it cannot see.
+    """
+    import scene_render as S
+    from csx import decode
+    back = chr(92)
+    pp = Pak(os.path.join(BASE, 'persons.pak'))
+    res = 'l0.p1035_siger'
+    c = decode(pp.read('persons' + back + res + back + 'animation'
+                       + back + 'rt_go.csx'))
+    g = S.person_grid(pp, res, 'rt_go', c)
+    assert g is not None, 'rt_go grid missing entirely'
+    assert g == (12, 9, 57, 90), \
+        'rt_go grid must be (12, 9, 57, 90), got %s - the per-person pad ' \
+        'header is being applied to a non-first animation' % (g,)
+    stay = decode(pp.read('persons' + back + res + back + 'animation'
+                          + back + 'tb_stay.csx'))
+    assert S.person_grid(pp, res, 'tb_stay', stay) == (12, 5, 59, 86)
 
 
 def demo():
