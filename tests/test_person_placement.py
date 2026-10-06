@@ -19,6 +19,11 @@ from scene_render import load_scene, Pak, PERSON_UNIT          # noqa: E402
 
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                     '..', 'runtime', 'original-game', 'Data')
+# Scratch PNGs. Absolute, so the suite does not depend on the caller's cwd,
+# and kept inside the repo so no file escapes the project tree.
+TMP = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '.tmp')
+TMP = os.path.normpath(TMP)
+os.makedirs(TMP, exist_ok=True)
 BACK = chr(92)
 SCRIPT_RE = re.compile(
     'levels' + re.escape(BACK) + r'(?:single|multiplayer)'
@@ -142,18 +147,18 @@ def test_draw_persons_is_gated_and_draws_sprites_with_marker_fallback():
 
     S.DRAW_PERSONS = False
     try:
-        off, off_mag = stats('.tmp/_p_off.png')
+        off, off_mag = stats(os.path.join(TMP, '_p_off.png'))
         assert off_mag == 0, 'markers leaked with flag off'
         S.DRAW_PERSONS = True
-        on, on_mag = stats('.tmp/_p_on.png')
+        on, on_mag = stats(os.path.join(TMP, '_p_on.png'))
         assert changed(off, on) > 0, 'flag on but frame unchanged'
         assert on_mag == 0, ('%d marker px - sprites should resolve, so the '
                              'fallback must not fire' % on_mag)
 
         scene.persons.append({'resource': 'no_such_person_xyz', 'x': 5, 'y': 5,
                               'res_name': None})
-        S.render(scene, '.tmp/_p_fallback.png', scale=1)
-        _fb, fb_mag = stats('.tmp/_p_fallback.png')
+        S.render(scene, os.path.join(TMP, '_p_fallback.png'), scale=1)
+        _fb, fb_mag = stats(os.path.join(TMP, '_p_fallback.png'))
         assert fb_mag > 0, 'unresolvable person did not fall back to the marker'
         scene.persons.pop()
     finally:
@@ -176,13 +181,13 @@ def test_sprite_clusters_match_12x9_predictions():
 
     S.DRAW_PERSONS = False
     try:
-        S.render(scene, '.tmp/_p_base.png', scale=1)
+        S.render(scene, os.path.join(TMP, '_p_base.png'), scale=1)
         S.DRAW_PERSONS = True
-        S.render(scene, '.tmp/_p_pos.png', scale=1)
+        S.render(scene, os.path.join(TMP, '_p_pos.png'), scale=1)
     finally:
         S.DRAW_PERSONS = False
-    base = Image.open('.tmp/_p_base.png').convert('RGB').load()
-    im = Image.open('.tmp/_p_pos.png').convert('RGB')
+    base = Image.open(os.path.join(TMP, '_p_base.png')).convert('RGB').load()
+    im = Image.open(os.path.join(TMP, '_p_pos.png')).convert('RGB')
     px = im.load()
     pts = {(x, y) for y in range(im.height) for x in range(im.width)
            if px[x, y] != base[x, y]}
@@ -443,7 +448,7 @@ def test_every_placed_person_in_l6_2_draws_a_real_sprite():
     assert not missing, 'persons fell through to the magenta fallback: %s' % (missing,)
     # The rendered frame must still be RGB: person compositing works in RGBA
     # and converts back before saving.
-    out_path = os.path.join('.tmp', 'l6_2_persons.png')
+    out_path = os.path.join(TMP, 'l6_2_persons.png')
     size = S.render(scene, out_path)   # render returns out.size, not a path
     assert os.path.exists(out_path), 'render produced no file at %s' % out_path
     assert size == (2880, 2160), 'unexpected render size %s' % (size,)

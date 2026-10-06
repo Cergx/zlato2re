@@ -2726,5 +2726,12 @@
     "RESULT": "ALL PASS, now fifteen tests, 132.3 s.",
     "NET": "The end-to-end property that took eleven iterations of .pad work to protect - real person sprites draw, no fallback, unchanged output mode - is now guarded permanently rather than re-verified by hand each session.",
     "CLASSIFICATION": "PROVEN_RUNTIME, now as an assertion rather than a probe result: l6_2 draws 8 of 8 person sprites with zero magenta fallback at 2880x2160 RGB."
+  },
+  "VERIFIED__SUITE_IS_CWD_INDEPENDENT__SCRATCH_PATHS_NOW_INSIDE_THE_REPO": {
+    "THE_DEFECT": "Every scratch PNG in tests/test_person_placement.py was written through a bare relative '.tmp/...' path, so the suite only worked when invoked from the repository root. Run from anywhere else it would write outside the project tree or fail - and a cwd-dependent write can produce a false pass or a false fail. The charter requires PML files, renders and other controllable outputs to stay inside the run tree under G:/ws/zlato2re.",
+    "THE_FIX": "Added a TMP constant next to BASE, derived from __file__ rather than the process working directory, normalised and created with os.makedirs(exist_ok=True). Every one of the 13 scratch-path uses now goes through os.path.join(TMP, ...), including the pre-existing ones in the draw/fallback and cluster tests at the old lines 145 to 185 that I had not touched. No bare .tmp literal remains in the file.",
+    "VERIFIED_FROM_A_FOREIGN_CWD": "Ran the whole suite from C:/Windows/Temp, i.e. not the repository root: **ALL PASS, fifteen tests, 130.3 s.** That is the actual proof of the fix - the earlier green run only demonstrated it from the repo root, which is what the old relative paths already gave.",
+    "SCOPE_NOTE": "This was pre-existing in six places, not something the new end-to-end test introduced. Worth recording because the new test made it visible: a fresh test adopting an existing bad pattern does not make it new, but it does make it worth fixing.",
+    "CLASSIFICATION": "PROVEN_RUNTIME: the suite passes from an unrelated working directory and all scratch output stays inside G:/ws/zlato2re/.tmp."
   }
 }
