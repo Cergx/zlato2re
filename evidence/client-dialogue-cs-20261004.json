@@ -3904,5 +3904,10 @@
     "CONSUMER": "54 code refs to the format string (0x12051xxx-0x12096xxx UI cluster). Sample 0x120516BC: push [edx+0x54] (item id/slot) + format + esi, call 0x120E692A (the retry-wrapper found in the marshal iteration) - icon loads go through the guarded-call helper, i.e. pak-read-with-retry. So the CLIENT reads item ICONS via formatted paths; the .itm stat block itself has no Client string refs (Server owns stats: 'scripts\\\\inventory\\\\%s.inv' logging seen earlier).",
     "SPLIT": "Item pipeline split natively: Client = icons/UI (items/res/%s), Server = stats/inventory (.inv + .itm stat words). Port work on loot icons vs stat display should respect that split.",
     "CLASSIFICATION": "PROVEN_STATIC (string ctx + xref count + call decode)."
+  },
+  "STATIC__GPANEL_IS_OBJECT_SCRIPT__NATIVE_UI_CONTRACT": {
+    "SCRIPT": "scripts\\\\ui\\\\gpanel_new.scr (14771B): OBJECT_START/OBJECT_ID/OBJECT_TYPE (GUI_SIMPLE_BUTTON, GUI_CHECK_BUTTON)/OBJECT_LEFT/TOP/WIDTH/HEIGHT/IMAGE_BASE/LIGHTED/PRESSED/ADDITIONAL/PLAY_ON_CLICK(sounds\\\\ui\\\\panel\\\\...)/OBJECT_END. Native UI panels are DATA-DRIVEN object scripts with geometry + art + click sounds - not hardcoded C++ layouts.",
+    "IMPLICATION": "The port's dialogue panel (hardcoded box + PIL text) diverges structurally from native UI. The native contract for ANY panel (inventory/loot/dialogue) is: object script -> rect + images + sounds. Loot/inventory panels likely have their own .scr definitions under scripts\\\\ui - the port should read panel geometry from these scripts rather than inventing boxes.",
+    "CLASSIFICATION": "PROVEN_STATIC (script bytes). Port direction, not yet implemented."
   }
 }
