@@ -2891,5 +2891,12 @@
     "WHY_THIS_MATTERS_BEYOND_THIS_ITERATION": "**Reporting one file as THE suite is the same error class as the others this session: a measurement taken from a partial population presented as a whole.** The cwd claim, the two-of-five module census, the file-offset capstone base and the single-branch loop reading were all partial-population errors. This one was the inverse - the measurement itself was correct but the scope claim around it was not.",
     "THE_FIX_TO_KEEP": "Run all four files before reporting suite state, and name the files in the report. A single runner command would remove the possibility of partially reporting.",
     "CLASSIFICATION": "PROVEN_RUNTIME: all four test files pass, 32 tests total. CORRECTION: the repeated fifteen-tests framing understated the suite scope."
+  },
+  "TOOLING__RUN_ALL_PY_MAKES_PARTIAL_SUITE_REPORTING_STRUCTURALLY_IMPOSSIBLE": {
+    "WHY_IT_WAS_NEEDED": "The gap recurred all session: I reported \"fifteen tests all pass\" from tests/test_person_placement.py alone while the session suite is 32 tests across four files, two of which cover surfaces I changed. I named a runner as something to consider and then skipped it, so the mis-scope survived to the next iteration. A review was right that the durable fix costs one commit.",
+    "WHAT_IT_DOES": "tests/run_all.py runs each test file as its own process and prints one total with a non-zero exit on any failure. **It deliberately does NOT use unittest discovery, because the files do not share a runner: test_person_placement.py is a custom script with bare test_* functions and its own demo(), while the other three are unittest modules. Discovery alone would silently skip the largest file - exactly the kind of silent under-count that produced this whole class of mistake.** It counts tests by parsing \"Ran N tests\" for the unittest files and counting PASS lines for the custom runner.",
+    "VERIFIED": "Ran it: test_compositor 6 OK, test_render_debug 6 OK, test_person_placement 15 OK, test_dialogue 5 OK, **TOTAL 32 OK, exit 0, 136.9 s.**",
+    "THE_PROPERTY_THAT_MATTERS": "**The suite total is now produced by one command that cannot report a subset.** A future iteration can no longer cite a single file as the suite without that being visibly inconsistent with the TOTAL line.",
+    "CLASSIFICATION": "PROVEN_RUNTIME: python tests/run_all.py reports 32 tests across 4 files, all passing, exit 0."
   }
 }
