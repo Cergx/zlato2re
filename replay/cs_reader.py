@@ -225,7 +225,12 @@ PHASE_C_LINKS = {50: (0x10, 0x14, 0x0C, 0x08),
                  # tag 48: nested walk at 0x1403E710 loops `cmp esi,9` over the SAME
                  # nine slots TABLE_B writes: node+0x18 .. node+0x38.
                  48: (0x0C, 0x08) + TAG48_CHILDREN}
-# arm 0x1403E750 (tags 0-20) resolves the same four fields as tag 50
+# arm 0x1403E750 (tags 0-20) resolves the same four fields as tag 50.
+#
+# COVERAGE IS 24 OF 51, NOT 3. Tags 0-20 are installed here by a LOOP, so a
+# reader (or a grep, or a truncated print) scanning for literal dict keys sees
+# only 48/49/50 and badly undercounts the table - which happened twice, once
+# to a reviewer and once to me. The uncovered tags are 21 through 47.
 for _t in range(21):
     PHASE_C_LINKS.setdefault(_t, (0x10, 0x14, 0x0C, 0x08))
 
