@@ -3739,5 +3739,11 @@
     "L93_4": "Two guards + Chernobog (white robe, staff) render at their 12x9 anchors with shadows. Slice panel shows 4 lines but NO speaker: trigger (909,1461) is near a placement yet >96px from any person, so nearest_person correctly returns None. Honest None path, not a defect; positive case (Chernobog at feet) is test-covered.",
     "FALSE_ALARM": "First crops suggested persons missing - crop-coordinate error on my side (display scaling vs 2880x2160). Direct on/off diff: 5950 changed px in the person bbox. Persons were always there.",
     "CLASSIFICATION": "PROVEN_RUNTIME-equivalent visual verification (port output eyeballed). No code change this iteration beyond the review itself."
+  },
+  "STATIC__PAD_IS_KIND_KEYED_TABLE__FLAT_QUAD_CENSUS_WITHDRAWN": {
+    "FINDING": "Client 0x1207DB14 (per-animation pad query, called with tb_stay/tb_fun/hits + kind flags 4/8) walks a VAR-LENGTH record list in the fetched pad object: presence-bit test [ecx+0xA8]&eax, then counted-stride walk (cmp eax,[ebx]; stride via [ebx+4] at 0x1207DB4F-6A), then copies SIX entry dwords [edx+0x00..0x14] into the out record. The pad is a KIND-KEYED table (entry per animation kind), not a flat record stream.",
+    "CORRECTION": "My flat 8-byte-quad census (2252 'records' for siger, 1104 for cock1) is WITHDRAWN as a structural claim: it reads entry payload bytes as uniform records. The (x,y,w,h)-drift shape was real bytes but misparsed structure. Record-count-vs-frame-count comparisons are VOID.",
+    "ENTRY_SHAPE": ">=6 dwords per animation entry: [edx+0x00] then +0x04/+0x08/+0x0C/+0x10/+0x14. The out record at [ecx+0x18/+0x4/+0x8/+0xC/+0x10/+0x14] feeds the csx fetch (0x120E692A with persons\\%s\\animation\\%s) and the 0x4740-table blit setup (0x12015C04). NEXT: parse one entry's 6 words for tb_stay and map to the (12,5,59,86) sheet grid - that closes frame order per animation.",
+    "CLASSIFICATION": "PROVEN_STATIC: query walk, stride, 6-word copy, call args. WITHDRAWN: flat-quad record structure. UNKNOWN: entry word semantics, frame order."
   }
 }
