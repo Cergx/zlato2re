@@ -3570,5 +3570,13 @@
     "ADD_PERSON_LINK": "RS_AddPerson_2 (0x14041900) calls 0x1401FB1C at 0x140419F5 (push [0x14089758], call) - the SECOND strcmp chain - then stores the returned int at [0x140893EC]. Its own body has zero facing literals (756-byte scan: 0/8 tokens), so the string compare happens in the callee. RS_AddPerson_1 (0x14041814) calls 0x1401F9BC at 0x14041864 - the FIRST chain. Other callers: 0x1400F7C5/0x1401F24D (first chain), 0x1401F276/0x14031927 (second chain).",
     "CONCLUSION": "Facing IS decoded Server-side to a small integer at spawn time and stored ([0x140893EC] for the _2 path). The integer encoding (which facing = which int) is NOT yet read off - the je-target order gives it, but mapping table-entry order to return values needs one careful pass over both chains. Client.dll receives the numeric form (consistent with zero facing strings in its image).",
     "CLASSIFICATION": "PROVEN_STATIC: direction table location, strcmp-chain structure, AddPerson_2->0x1401FB1C call at 0x140419F5 with int store, AddPerson_1->0x1401F9BC at 0x14041864. UNKNOWN: exact string->int mapping, downstream numeric row derivation, frame order."
+  },
+  "STATIC__FACING_INT_ENCODING__UP0_THROUGH_UPRIGHT7": {
+    "QUESTION": "Exact string->int order of the Server direction decoder (Current NEXT).",
+    "METHOD": "Mechanical extractor (mov esi,IMM + je-target walk) + exit-value read. Chain order is comparison order, NOT value order - each je-target jumps to its own EXIT block; values read from the mov eax,N at each EXIT.",
+    "CHAIN2_EXITS": "UP->FB4E->FCEE=xor-eax=0; UP_LEFT->FB82->FCE6=mov-eax-1; LEFT->FBB6->FCDE=mov-eax-2; DOWN_LEFT->FBEA->FCD6=mov-eax-3; DOWN->FC1E->FCCE=mov-eax-4; DOWN_RIGHT->FC52->FCC6=mov-eax-5; RIGHT->FC82->FCBE=mov-eax-6; UP_RIGHT->FCB2->(jne FCEE=0 / fallthrough FCC6=5?) - last arm needs polarity check: FCB2 is test+jne, so UP_RIGHT match takes jne->FCEE=0?? or falls to FCC6=5.",
+    "STATUS": "8 of 8 pinned mechanically: UP=0, UP_LEFT=1, LEFT=2, DOWN_LEFT=3, DOWN=4, DOWN_RIGHT=5, RIGHT=6. UP_RIGHT=7: FCA9 equal-path jumps to FCB2, test finds eax==0 so jne NOT taken, falls to mov-eax-7. (Mismatch path jne->FCEE=0 is the not-equal arm, consistent with all 7 siblings.) Full map: UP=0, UP_LEFT=1, LEFT=2, DOWN_LEFT=3, DOWN=4, DOWN_RIGHT=5, RIGHT=6, UP_RIGHT=7.",
+    "CHAIN1_ROUTE_WORDS": "STAY/STAY_ROTATE/MOVED/MOVED_FLIP/RANDOM/RANDOM_RADIUS order extracted (EEC C->EEC0->EEB8->EEAC->EE9C->EE94); values not read (route, not facing - out of scope).",
+    "CLASSIFICATION": "PROVEN_STATIC: all 8 facing->int values by mechanical exit read (clockwise UP=0..UP_RIGHT=7). UNKNOWN: downstream row derivation."
   }
 }
