@@ -3697,5 +3697,12 @@
     "DECODE_0x12016300": "Bytecode interpreter, opcode dispatch on al: 0x6c/0x6a/0x69/0x6b ('l','j','i','k'), with RLE/pixel ops (word copies [edi]=ax/eax, table lookups [ebx+edx], counted loops). Walk-time hot path - likely sprite/RLE decoder feeding the walker frames, NOT the facing->row decision itself.",
     "NEXT": "INT3 on 0x120163xx during a new walk order + read its inputs (edx table base, esi stream) to identify the decoded asset; or break on the row-loop 0x1202F6xx during walk and read the frame descriptor per facing. Game UP (PID 28012), scene restored.",
     "CLASSIFICATION": "PROVEN_RUNTIME: walk with facing change, loot container contents, hot-path samples. PROVEN_STATIC: opcode dispatch shape. UNKNOWN: decoded asset identity, row mapping."
+  },
+  "RUNTIME__DECODER_PROBE_VACUOUS__FIXED_COORD_DRIVE_STALE": {
+    "PROBE": "INT3 on 0x1201631C with in-window walk-drive thread (select+ground clicks every ~6s, 60s window): ZERO hits. Post-hoc diff 837px = flicker only - drive did not move the figure. VACUOUS, not a native negative.",
+    "ROOT_CAUSE": "Fixed click coordinates go stale: the figure MOVED after the successful walk ((500,330)->(575,245)->container area), so (575,245)/(640,380) now hit empty floor/container. The one successful drive used FRESH coordinates from a just-taken screenshot. Drive-by-memory fails; drive-by-observation works.",
+    "DESIGN_FIX": "Next probe must LOCATE the figure live each cycle: screenshot -> diff/template against last known walker position (grey-robe pixels) -> click figure -> click distant floor -> verify motion via post-click diff BEFORE trusting the watch window. Two vacuous probes in a row from stale drives; no third without live tracking.",
+    "GAME_STATE": "Game UP (PID 28012). Probe cleanup verified (restore + detach, game found after).",
+    "CLASSIFICATION": "PROVEN_RUNTIME: vacuous verdict with diff proof, stale-coord mechanism. UNKNOWN: decoder inputs, row mapping (unchanged)."
   }
 }
