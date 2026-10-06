@@ -512,90 +512,82 @@ def test_persons_are_drawn_by_default_and_are_visibly_drawn():
 
 
 def test_back_to_front_sort_actually_controls_which_person_wins_the_pixels():
-    """Synthetic OPAQUE overlap: the only way to observe the sort at all.
+    """Synthetic OPAQUE persons on a REAL scene: the sort is load-bearing.
 
-    The real corpus cannot show this: 6 person pairs have overlapping bounding
-    boxes but an alpha census found zero overlapping non-transparent pixels, so
-    every overlap falls in transparent padding and compositing order cannot
-    change the output. An earlier version of this test asserted that scene
-    order differs from sorted order on l3_2 -- that is a property of the LEVEL
-    DATA, and it would still pass with the sort deleted from render().
+    The corpus cannot show depth order: 6 person pairs have overlapping
+    bounding boxes but an alpha census found zero overlapping non-transparent
+    pixels, so every overlap falls in transparent padding. An earlier version
+    of this test asserted that scene order differs from sorted order on l3_2 -
+    that is a property of the LEVEL DATA, so deleting the sort from render()
+    left it passing, and one of its lines compared sorted() against sorted().
 
-    So this stubs person_frame to return solid, fully opaque rects in two
-    distinct colours, places two persons so they genuinely overlap, and reads
-    the composited pixel. The assertion is on RENDER OUTPUT, and it is run
-    twice: once with the sort live and once with it removed, which is what
-    proves the sort is actually load-bearing rather than decorative.
+    This loads the REAL l3_2 scene (real layer.jpg, real cells() and grid, so
+    the real bounds logic runs), replaces ONLY scene.persons with two synthetic
+    entries, and stubs person_frame to return solid fully opaque rects in two
+    distinct colours. It then reads the composited pixel twice - once with
+    PERSON_DEPTH_SORT on and once off - and requires the two to differ. That
+    second render is what proves the sort is load-bearing rather than
+    decorative.
     """
     import scene_render as S
     from PIL import Image
 
-    W, H = 240, 180
-    CELL_W, CELL_H = 57, 88
-    FRONT, BACK = (0, 255, 0, 255), (0, 0, 255, 255)   # opaque green / blue
+    SPRITE_W, SPRITE_H = 57, 88
+    FRONT_RGB, BACK_RGB = (0, 255, 0), (0, 0, 255)   # opaque green / blue
 
-    class Stub:
-        pass
+    lv = Pak(os.path.join(BASE, 'levels.pak'))
+    pp = Pak(os.path.join(BASE, 'persons.pak'))
+    scene = S.load_scene(lv, 'l3_2', lv, persons_pak=pp)
 
-    def make():
-        sc = Stub()
-        sc.name = 'stub'
-        sc.width, sc.height = W, H
-        import io as _io
-        _b = _io.BytesIO()
-        Image.new('RGB', (W, H), (128, 128, 128)).save(_b, 'JPEG')
-        sc.lightmap_bytes = _b.getvalue()
-        sc.placements = []
-        sc.grid_n, sc.grid_rows = 10, 10
-        # Same column, different rows: the FRONT person has the larger y.
-        # Both sprites are fully opaque, so the overlap is real pixels.
-        sc.persons = [
-            {'x': 2, 'y': 5, 'res_name': 'front'},
-            {'x': 2, 'y': 2, 'res_name': 'back'},
-        ]
-        return sc
-
-    def cells(self, x, y):
-        return (x // 24, y // 18)
-    Stub.cells = cells
+    # Same column, two feet rows, both comfortably inside the real grid.
+    col = scene.grid_n // 2
+    row_back, row_front = 2, 4
+    assert row_front > row_back, 'fixture must have a real depth difference'
+    scene.persons = [
+        {'x': col, 'y': row_front, 'res_name': 'front'},
+        {'x': col, 'y': row_back, 'res_name': 'back'},
+    ]
 
     def fake_frame(pak, res, *a, **kw):
-        im = Image.new('RGBA', (CELL_W, CELL_H),
-                       FRONT if res == 'front' else BACK)
-        return im
+        return Image.new('RGBA', (SPRITE_W, SPRITE_H),
+                         FRONT_RGB + (255,) if res == 'front'
+                         else BACK_RGB + (255,))
     saved_frame = S.person_frame
-    saved_sort = getattr(S, 'PERSON_DEPTH_SORT', None)
-
-    def shoot(tag, sc):
-        path = os.path.join(TMP, '_ovl_%s.png' % tag)
-        S.render(sc, path)
-        return Image.open(path).convert('RGB')
-
+    saved_sort = S.PERSON_DEPTH_SORT
     try:
         S.person_frame = fake_frame
-        sc = make()
-        # Sample inside the overlap band: the back sprite's lower half, which
-        # the front sprite's feet region covers.
-        fx = 2 * 12
-        sx, sy = fx - CELL_W // 2 + 30, 2 * 12 + 9 * 5 - 40
-
         S.PERSON_DEPTH_SORT = True
-        with_sort = shoot('sorted', make())
+        p_on = os.path.join(TMP, '_ovl_on.png')
+        S.render(scene, p_on)
         S.PERSON_DEPTH_SORT = False
-        without = shoot('unsorted', make())
+        p_off = os.path.join(TMP, '_ovl_off.png')
+        S.render(scene, p_off)
     finally:
         S.person_frame = saved_frame
         S.PERSON_DEPTH_SORT = saved_sort
 
-    assert with_sort.getpixel((sx, sy)) == FRONT[:3], (
-        'with the sort on, the FRONT person (larger y) should own the '
-        'overlap pixel, got %r' % (with_sort.getpixel((sx, sy)),))
-    assert without.getpixel((sx, sy)) != with_sort.getpixel((sx, sy)), (
-        'the sort changed NOTHING in the render: it is decorative, not '
-        'load-bearing, and this test would pass on a dead path')
-    assert without.getpixel((sx, sy)) == BACK[:3], (
-        'with the sort off the scene order should let the BACK person win, '
-        'got %r' % (without.getpixel((sx, sy)),))
+    # Overlap band: the back sprite spans [py_back-H, py_back], the front
+    # spans [py_front-H, py_front], so they share [py_front-H, py_back].
+    px = col * PERSON_UNIT[0]
+    py_back = row_back * PERSON_UNIT[1]
+    py_front = row_front * PERSON_UNIT[1]
+    sx = px - SPRITE_W // 2 + 20          # inside the shared width
+    sy = py_back - 4                      # strictly inside the shared band
+    assert py_front - SPRITE_H < sy < py_back, (
+        'sample point %d is not inside the overlap band (%d, %d)'
+        % (sy, py_front - SPRITE_H, py_back))
+
+    with_sort = Image.open(p_on).convert('RGB').getpixel((sx, sy))
+    without = Image.open(p_off).convert('RGB').getpixel((sx, sy))
+    assert with_sort == FRONT_RGB, (
+        'with the sort on the FRONT person (larger feet y) must own the '
+        'overlap pixel, got %r' % (with_sort,))
+    assert without != with_sort, (
+        'the sort changed NOTHING in the render: it is decorative, and this '
+        'test would pass on a dead path')
+    assert without == BACK_RGB, (
+        'with the sort off the scene order must let the BACK person win, '
+        'got %r' % (without,))
 
 
 def test_person_sheet_grid_derives_the_proven_grids():
