@@ -3690,5 +3690,12 @@
     "WALK_ATTEMPT": "Clicked NPC (309,479) then ground (200,350): 2216px = no walk (target is NPC, not party; party selection via portrait not attempted). Walk-forcing (facing change + tb_go frames) remains undriven.",
     "NEXT": "Select PARTY via bottom-left portrait (21/21), then click ground - party walk forces tb_go + redraw + facing changes. THEN INT3 on blit callers / +0x110 read. Or load a different save with room to pan. Game is UP (PID 28012).",
     "CLASSIFICATION": "PROVEN_RUNTIME: clamp behavior, hold-vs-press input shape, vacuous-probe verdict. UNKNOWN: person-draw site, row mapping (unchanged)."
+  },
+  "RUNTIME__PARTY_WALKS__WALK_HOT_PATH_SAMPLED": {
+    "DRIVE": "Portrait click opens CHARACTER SHEET (not selection) - closed via X. In-world click on grey figure (500,330) + ground (620,300): FIGURE WALKED (500,330)->(575,245), facing changed (back turned, walk pose) - PROVEN_RUNTIME walk with verified before/after. Second order (575,245)->(700,420) hit a CONTAINER: loot window opened (62 + 1000 gold), figure mid-room - closed via X. Screenshots runs/manual-watch-001/walk2-5.png.",
+    "EIP_DURING_WALK": "400-round suspend-sample during walk: 18 Client hits. New hot cluster 0x120163xx (7 hits: D5 x3, 54/1C/5C/45 x1) + known clip 0x1202CFBD/E3 (x2 each) + row-loop 0x1202F6DA + singles (0x12022338 x2, 0x12016090/0x15FF0/0x15631/0x160C4).",
+    "DECODE_0x12016300": "Bytecode interpreter, opcode dispatch on al: 0x6c/0x6a/0x69/0x6b ('l','j','i','k'), with RLE/pixel ops (word copies [edi]=ax/eax, table lookups [ebx+edx], counted loops). Walk-time hot path - likely sprite/RLE decoder feeding the walker frames, NOT the facing->row decision itself.",
+    "NEXT": "INT3 on 0x120163xx during a new walk order + read its inputs (edx table base, esi stream) to identify the decoded asset; or break on the row-loop 0x1202F6xx during walk and read the frame descriptor per facing. Game UP (PID 28012), scene restored.",
+    "CLASSIFICATION": "PROVEN_RUNTIME: walk with facing change, loot container contents, hot-path samples. PROVEN_STATIC: opcode dispatch shape. UNKNOWN: decoded asset identity, row mapping."
   }
 }
