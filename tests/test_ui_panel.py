@@ -72,5 +72,38 @@ class TestUiPanel(unittest.TestCase):
                 'cp1251', 'replace')), [])
 
 
+    def test_render_panel_slots_and_icons(self):
+        """Native-rect slot grids render; icons land in slots 1:1.
+
+        A/B on inv_gui: 3 real 55x55 icons change ~9k px; a bogus key
+        changes nothing (negative control: no resampling, no crash).
+        """
+        from ui_panel import render_panel, slots_of, rect_of, containers_of, load_ui
+        from pak_reader import Pak
+        base = os.path.join(HERE, '..', 'runtime', 'original-game', 'Data')
+        sp = Pak(os.path.join(base, 'scripts.pak'))
+        ip = Pak(os.path.join(base, 'items.pak'))
+        import struct
+        icons = []
+        for k in sorted(ip.by_name):
+            if not k.startswith('items\\res'):
+                continue
+            raw = ip.read(k)
+            if raw[:2] == b'BM' and struct.unpack_from('<ii', raw, 18) == (55, 55):
+                icons.append(k)
+                if len(icons) == 3:
+                    break
+        self.assertEqual(len(icons), 3)
+        full = render_panel(sp, ip, 'inv_gui.scr', icons=icons)
+        bare = render_panel(sp, ip, 'inv_gui.scr')
+        bogus = render_panel(sp, ip, 'inv_gui.scr', icons=('nope.bmp',))
+        import numpy as np
+        a = np.array(full.convert('RGB'), dtype=int)
+        b = np.array(bare.convert('RGB'), dtype=int)
+        c = np.array(bogus.convert('RGB'), dtype=int)
+        self.assertGreater((abs(a - b).sum(axis=2) > 30).sum(), 1000)
+        self.assertEqual((abs(c - b).sum(axis=2) > 30).sum(), 0)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -39,7 +39,56 @@ def rect_of(rec):
     """(left, top, width, height) ints; missing geometry -> zeros."""
     return (_int(rec, 'OBJECT_LEFT'), _int(rec, 'OBJECT_TOP'),
             _int(rec, 'OBJECT_WIDTH'), _int(rec, 'OBJECT_HEIGHT'))
+# Native item-icon slot unit (STRONG_INFERENCE: 932/1938 item icons are
+# exactly 55x55; belt 730x66 ~ 13 slots, grid 270x320 ~ 4x5, drop 81x75
+# fits one). No script declares slots; the engine sizes them from rects.
+SLOT_PX = 55
 
+
+def slots_of(rect, cell=SLOT_PX):
+    """Slot rects tiling (left, top, width, height); partial edge cells
+    are dropped, matching the engine fit (730//55=13, 270//55=4)."""
+    left, top, width, height = rect
+    cols, rows = width // cell, height // cell
+    return [(left + c * cell, top + r * cell, cell, cell)
+            for r in range(rows) for c in range(cols)]
+
+
+def containers_of(objects):
+    """GUI_DD_CONTAINER objects (the slot grids) in file order."""
+    return [o for o in objects if o.get('OBJECT_TYPE') == 'GUI_DD_CONTAINER']
+
+
+def render_panel(scripts_pak, items_pak, scr_name, icons=(), scale=1):
+    """Render a script-defined panel's slot grids with icons in slots.
+
+    Canvas 1024x768 (native gpanel coordinates top out ~920x760).
+    `icons` are items.pak keys pasted left-to-right into the FIRST
+    container's slots; empty slots get outlines only. Returns PIL Image.
+    """
+    from PIL import Image
+    objs = load_ui(scripts_pak, scr_name)
+    img = Image.new('RGB', (1024, 768), (8, 8, 16))
+    from PIL import ImageDraw
+    d = ImageDraw.Draw(img)
+    slots = []
+    for o in containers_of(objs):
+        slots.extend(slots_of(rect_of(o)))
+    for (x, y, w, h) in slots:
+        d.rectangle([x, y, x + w - 1, y + h - 1], outline=(210, 180, 90))
+    import io
+    for (x, y, w, h), key in zip(slots, icons):
+        try:
+            icon = Image.open(io.BytesIO(items_pak.read(key))).convert('RGB')
+        except Exception:
+            continue
+        if icon.size != (w, h):
+            continue  # only exact-unit icons sit in slots, no resampling
+        img.paste(icon, (x, y))
+    if scale != 1:
+        img = img.resize((img.width // scale, img.height // scale),
+                         Image.NEAREST)
+    return img
 
 def load_ui(scripts_pak, name):
     """Parse scripts\\ui\\<name>.scr from an open Pak; KeyError if absent."""
@@ -77,6 +126,17 @@ def self_check():
             assert parse_objects(sp.read(k).decode('cp1251', 'replace')), k
             n += 1
     assert n >= 20, ('ui OBJECT scripts', n)
+    # slot layout from native rects: belt 13x1, grid 4x5, drop 1x1
+    belts = slots_of((138, 696, 730, 66))
+    assert len(belts) == 13, ('belt slots', len(belts))
+    assert belts[0][:2] == (138, 696) and belts[-1][:2] == (138 + 12 * 55, 696)
+    grids = slots_of((8, 296, 270, 320))
+    assert len(grids) == 20, ('grid slots', len(grids))
+    assert len(slots_of((19, 690, 81, 75))) == 1, 'drop is one slot'
+    assert SLOT_PX == 55
+    inv = load_ui(sp, 'inv_gui.scr')
+    total = sum(len(slots_of(rect_of(o))) for o in containers_of(inv))
+    assert total > 30, ('inv slots', total)
     print('ui_panel self_check OK: 45 gpanel objects, %d ui OBJECT scripts' % n)
 
 

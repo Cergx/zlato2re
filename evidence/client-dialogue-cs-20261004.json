@@ -3933,5 +3933,10 @@
     "CENSUS": "1938 item icons: 932/1938 at exactly 55x55 (plus 45/30/22 small variants; 216x176 puppet sprites are the OTHER .itm path, not slots). Container rects: drop slot (19,690,81,75) fits one 55px icon + padding; belt (138,696,730,66) = 730/55 ~ 13 slots of 55px; grid (8,296,270,320) = 270/55 ~ 4-5 cols x 320/55 ~ 5-6 rows of 55px. The 55px icon IS the slot unit - divisor recovered from the art, not invented.",
     "CLOSURE": "Slot divisor CLOSED: 55px. Slot math: belt ~13x1, grid ~4x5, drop 1x1. Engine sizing confirmed consistent with script rects + art. A port inventory panel can now lay out slots natively.",
     "CLASSIFICATION": "STRONG_INFERENCE (census + rect fit; no consumer yet). Slot unit proven as art fact."
+  },
+  "PORT__INVENTORY_PANEL__NATIVE_RECTS_PLUS_55PX_SLOTS": {
+    "PORT": "replay/ui_panel.py: SLOT_PX=55, slots_of (partial cells dropped), containers_of, render_panel (1024x768, outlines + 1:1 icon paste, no resampling). inv_gui chassis renders: grid 4x5, belt 13 slots with 3 icons, drop slot.",
+    "PROOF": "A/B 8978px with 3 real icons; bogus key 0px (negative control). New test_render_panel_slots_and_icons; floor 7. Full suite TOTAL 80 OK, REAL_EXIT=0.",
+    "CLASSIFICATION": "PORT on PROVEN_STATIC + STRONG_INFERENCE contracts."
   }
 }
