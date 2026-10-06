@@ -3061,5 +3061,13 @@
     "THE_FIX": "The diagonal cases now assert that the function AGREES with the squared-distance predicate across five offsets: 3-4, 4-3, 5-0, 1-1 and 7-7 scaled by REACH//5. That tests the contract directly, and unlike a hardcoded side it cannot go stale if REACH ever changes.",
     "VERIFIED": "Suite is 54 tests across 8 files, all passing.",
     "CLASSIFICATION": "PROVEN_STATIC, read from the body: nearest_placement accepts a placement when the squared distance is at most reach squared, returning the nearest such placement. Now pinned by a test that cannot pass vacuously and cannot be inverted by placement density."
+  },
+  "REACH_BOUNDARY_PINNED_ON_AXIS_AND_OFF_AXIS": {
+    "THE_WEAKNESS_A_REVIEW_IDENTIFIED": "My first stub-scene diagonals asserted that the function AGREES with a recomputed dx*dx+dy*dy <= REACH*REACH. **That is a restatement of the implementation, not a boundary pin: it cannot catch an off-by-one in REACH itself, because the test recomputes with the same constant the code uses.**",
+    "THE_GEOMETRY_THE_REVIEWS_PROPOSED_NEEDED_A_REACH_DIVISIBLE_BY_5": "An exact 3-4-5 point on the circle needs reach divisible by 5, and REACH is 96. **The solution is that nearest_placement takes reach as a parameter**, so the test passes reach=100, uses dx=60 and dy=80 (3-4-5 scaled by 20), which gives d2 = 3600 + 6400 = 10000 = reach^2 exactly.",
+    "WHAT_THAT_PINS_THAT_THE_RESTATEMENT_DID_NOT": "The point sits EXACTLY on the radius, so it must HIT because the code uses less-than-or-equal, and one extra pixel on either axis must MISS. **This pins the inclusive comparison at an angle, which the axis cases cannot reach**, and it cannot be satisfied by a test that simply recomputes the same inequality. The test also asserts its own geometry first, so a future edit cannot silently break the exactness it depends on.",
+    "A_SILENT_TEST_LOSS_I_CAUGHT": "While adding the angled pin, one of my edits anchored on a method that a prior failed edit had already removed, and **the mutation-control test was deleted without an error** - the file simply went from 7 tests to 6 with the loss invisible. **I restored it and now verify the test count by grepping the file before committing, because a suite total that silently shrinks is exactly the partial-population error this session has been about.**",
+    "VERIFIED": "test_movement.py is 8 tests, all OK. Suite total 56 across 8 files, ALL PASS, 140.0 s.",
+    "CLASSIFICATION": "PROVEN_STATIC, read from the body and now pinned by test: nearest_placement accepts when the squared distance is at most reach squared, inclusively, both on axis and off axis, returning the nearest such placement."
   }
 }
