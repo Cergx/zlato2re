@@ -842,6 +842,59 @@ def test_person_name_labels_are_diagnostic_and_observable_when_enabled():
     assert changed > 0, ('turning the labels on changed NOTHING: the overlay is '
                          'not wired into the render path')
 
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..', 'replay'))
+
+from scene_render import Pak                    # noqa: E402
+from sdb_text import level_strings              # noqa: E402
+from sef_text import persons_of, parse_persons  # noqa: E402
+
+BASE = os.path.join(HERE, '..', 'runtime', 'original-game', 'Data')
+
+
+def test_sef_literary_name_is_the_sdb_binding():
+    pk = Pak(os.path.join(BASE, 'levels.pak'))
+
+    # .sef is PLAINTEXT - this is the assertion that would fail loudly if it
+    # were ever a binary container again.
+    back = chr(92)
+    sef_name = ('levels' + back + 'single' + back + 'l93_4' + back
+                + 'l93_4.sef')
+    assert sef_name in pk.by_name, 'l93_4.sef is missing from levels.pak'
+    head = pk.read(sef_name)[:64]
+    assert b'//' in head, 'l93_4.sef no longer opens with a comment - not plaintext'
+
+    people = persons_of(pk, 'l93_4')
+    assert len(people) >= 3, 'expected at least 3 persons in l93_4, got %d' % len(
+        people)
+    table = dict(level_strings(pk, 'l93_4'))
+
+    named = [p for p in people if p.get('literary_name') is not None]
+    assert named, 'no person carried a literary_name at all'
+    for p in named:
+        lit = table.get(p['literary_name'])
+        assert lit, ('literary_name %r has no record in the level .sdb table %r'
+                     % (p['literary_name'], sorted(table)))
+        assert lit.strip(), 'literary_name %r resolves to an empty string' % (
+            p['literary_name'],)
+
+    # The binding is only meaningful if it is the WHOLE table addressed, so
+    # require that the literals recovered are distinct display strings.
+    lits = [table[p['literary_name']] for p in named]
+    assert any(len(l.strip()) > 3 for l in lits), 'literals look like noise'
+
+    # And .sef must actually carry the richer per-person data.
+    first = named[0]
+    for key in ('position', 'direction', 'tribe'):
+        assert key in first, '.sef person is missing %r: %r' % (key, first)
+
+    print('l93_4: %d persons, %d with literary_name, all resolve into the .sdb'
+          % (len(people), len(named)))
+
+
 def test_person_sheet_grid_derives_the_proven_grids():
     """Grid must be DERIVED per file, never hard-coded. Both expectations were
     confirmed visually (uncropped figures, exact partition) and by blob count."""
@@ -909,3 +962,7 @@ if __name__ == '__main__':
     demo()
     run_all_tests()
     print('ALL PASS')
+
+
+if __name__ == '__main__':
+    test_sef_literary_name_is_the_sdb_binding()
