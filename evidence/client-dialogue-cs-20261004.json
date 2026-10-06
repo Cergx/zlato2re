@@ -3599,5 +3599,13 @@
     "CONCLUSION": "The dispatch is reached via a script-callback path (vtable +0x14 on a passed object, bit-table gating, host call), NOT via the facing-int chain. No link from facing int 0..7 to dispatch esi is visible: the _2 path stores facing at [0x140893EC] while this path passes [esp+0x428] args. The facing->state-index link is still unrecovered; the two chains (spawn-time facing store vs runtime state dispatch) have no proven connection.",
     "STATUS": "Static caller-climb ends again at an indirect hop. Remaining options: runtime watch (blocked twice at foreground), or the Client row site directly (draw path past clip), or Ghidra dataflow on [0x140893EC] readers.",
     "CLASSIFICATION": "PROVEN_STATIC: single caller, callback-path structure, no facing link. NEGATIVE: facing int does not visibly feed dispatch esi. UNKNOWN: state-index source, Client row site."
+  },
+  "STATIC__FACING_STORE_WRITEONLY__SERVER_HOLDS_NO_CONSUMER": {
+    "QUESTION": "Who reads the facing-int store [0x140893EC] downstream (Current NEXT)?",
+    "SCAN": "Whole-image operand scan for 0x140893EC with control (writer 0x14041A01 recovered). Result: exactly 1 ref - the WRITE itself. The facing int is stored and never read in this image.",
+    "SIBLINGS": "Same pattern for the whole AddPerson staging block: [0x140893E4]/[0x140893E8] (1 ref each, the writes), [0x140893D0] (1 ref, constant-2 store). The 0x108-byte rep-movsd destination blocks (0x140891C0/0x140892C8/0x14089508/0x14089610) have exactly 2 refs each: the AddPerson rep-movsd fill + a ZEROING site at 0x14042FCF..0x14042FFC (in a builtin-registration function, clearing + NUL byte after each). So the staging area is written at spawn, cleared at registration - and read NOWHERE in Server.dll.",
+    "CONCLUSION": "Server.dll stages spawn args (facing int included) into globals that no Server code reads. The consumer is OUT-OF-IMAGE: GoldenLand.exe (host) or Client.dll via shared memory, or a message not yet traced. Static Server.dll hunting for the facing consumer is CLOSED - the read side is not here. This also explains why Client.dll has no facing strings: it receives resolved state through a channel, not these globals (or via the host).",
+    "NEXT": "GoldenLand.exe scan for 0x140893EC readers (host-side consumer?); or Client row site directly; or runtime watch. Do NOT rescan Server.dll for this.",
+    "CLASSIFICATION": "PROVEN_STATIC: write-only store (1 ref = the write), sibling write-only/clear pattern, zeroing site. NEGATIVE: no Server.dll consumer. UNKNOWN: out-of-image consumer, row site."
   }
 }
