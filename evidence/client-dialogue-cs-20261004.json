@@ -3823,5 +3823,11 @@
     "ELIMINATION": "Save BT_PNAME ruled out as the party-body source (name table, not bodies). Remaining native path: the add_person EVENT BUS (Server 0x1400E22C handler): party members arrive as add_person events with a runtime flag/body ref, OR a separate unexamined save chunk (world record / other tags).",
     "NEXT": "Decode the add_person handler payload shape (what fields ride the event: res_name? party flag?) or scan save for other record tags beyond the level stream.",
     "CLASSIFICATION": "STRONG_INFERENCE (prior proven decode + absence census). UNKNOWN: party spawn fields."
+  },
+  "SCRIPT__NO_PARTY_SPAWN_PATH__ADDPERSON_IS_NPC_ONLY": {
+    "CENSUS": "RS_AddPerson_2 carries 6 args (resource, x, y, facing, name, type); type distinguishes enemy vs rebel. Type census over corpus: enemy/rebel-style NPC roles only - NO party/hero/player type value. The script spawn path creates NPCs; nothing in scripts spawns the party.",
+    "ELIMINATION": "Script AddPerson ruled out as the party source (NPC-only by type census). Combined with 5 eliminated asset/save candidates, the party does NOT enter through any content path examined. Remaining: engine-level party creation (party members constructed by the exe/Client at game start from hero_generator choices - the creation screen IS the party source, and its in-world body is built from wear.pak kit + an unlocated base).",
+    "NEXT": "Hero creation flow: what hero_generator writes (choices -> records?) and how Client builds the in-world party body from them. Or park the player-sprite question: the UI cutout suffices for the movement/dialogue slice.",
+    "CLASSIFICATION": "STRONG_INFERENCE (type census). UNKNOWN: creation-to-body path."
   }
 }
