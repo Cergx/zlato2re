@@ -231,6 +231,16 @@ PHASE_C_LINKS = {50: (0x10, 0x14, 0x0C, 0x08),
 # reader (or a grep, or a truncated print) scanning for literal dict keys sees
 # only 48/49/50 and badly undercounts the table - which happened twice, once
 # to a reviewer and once to me. The uncovered tags are 21 through 47.
+#
+# *** THE PATTERN BELOW IS HYPOTHESIS, NOT MEASURED. ***
+# It copies tag 50's four fields onto tags 0-20 by analogy. Native's own arm
+# for the 0-20 range is still UNDECODED, and the ledger's measured phase-C link
+# table contains NO rows for tags 0-20 at all - it records that they resolve
+# nothing *because that arm is undecoded*, with tag 7 alone occurring 27,669
+# times. So this loop applies an unverified analogy to roughly 30k nodes.
+# That is a LARGER exposure than the uncovered 21-47 run, and it sits on the
+# PORTED side rather than the skipped side. Decode arm 0x1403E750 before
+# treating this as a contract.
 for _t in range(21):
     PHASE_C_LINKS.setdefault(_t, (0x10, 0x14, 0x0C, 0x08))
 
