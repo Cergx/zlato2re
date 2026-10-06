@@ -3675,5 +3675,13 @@
     "CONCLUSION": "Idle persons are NOT redrawn per frame through 0x1202E288/0x1201996C - either static-once compositing or a different blit. INT3-on-draw needs FORCED redraws (camera pan, combat, person walking). Next: drive camera pan (arrow keys - proven VK path per client-vk-dispatch evidence) or select+move a person, THEN watch. Alternatively EIP-sample during forced motion to find the true person-draw site (kind-label caution stands: 0x20 may be doors).",
     "GAME_STATE": "Game LEFT RUNNING (PID 28012, owned disposable copy) for next iteration. No Procmon, no persistence, no authoritative writes.",
     "CLASSIFICATION": "PROVEN_RUNTIME: zero-hit watch with verified patch/cleanup, in-game screenshots, idle-animation census. UNKNOWN: true person-draw site, row mapping."
+  },
+  "RUNTIME__PAN_FORCES_REDRAW__HOT_RENDER_LOOP_SAMPLED": {
+    "DRIVE": "Camera pan via keybd_event VK_UP/DOWN/LEFT/RIGHT on owned PID 28012 (in Храм Великих Героев). VK_UP: no motion (1989px = flicker baseline, clamped or ignored). VK_DOWN: 3497px, VK_LEFT: 4301px - camera PANNED (minimap viewport + scene shift confirmed in runs/manual-watch-001/pan2.png). Persons redraw during pan.",
+    "EIP_SAMPLES": "Suspend/resume EIP sampling during held VK_RIGHT (10 threads, 400 rounds, 16 Client hits). Hot: 0x1202F6B2-0x1202F6C8 (3 hits) + 0x1202CEC2-0x1202CFE9 (3 hits) + singles at 0x12022338(x2), 0x12016345/8D/A7, 0x1201563F, 0x1200ADDA, 0x120BCD9E.",
+    "DECODE": "0x1202CEBx-0x1202CFxx: viewport clip-rect computation - fields +0x8494/+0x8496 vs constants 0x18/0x12 (24x18 macro-cell dims!), results to +0x84A0/+0x84A4/+0x84B0/+0x84B4. 0x1202F6xx: word-copy row loop ([edx]=bx, +2 steps) gated by [ebp+0x8380]/[ecx] compares, engine-context check [edi+0x8C]!=1 via [0x12106BF8]. This is the LIVE scene compositor during camera motion - the true render path, reached by sampling not guessing.",
+    "NEXT": "INT3 on the row loop (0x1202F6B2) or clip-rect (0x1202CEC2) with pan HELD, then walk downstream to the person-draw call. Or break on blit callers 0x1202C55C/0x1202C606/0x1202DEFC (the OTHER three callers of shared blit 0x1201996C - never tried) during pan.",
+    "GAME_STATE": "Game LEFT RUNNING (PID 28012). Pan screenshots raw in runs/manual-watch-001/.",
+    "CLASSIFICATION": "PROVEN_RUNTIME: pan deltas, sampled hot loop, decode of clip dims 24/18. UNKNOWN: person-draw downstream, row mapping."
   }
 }
