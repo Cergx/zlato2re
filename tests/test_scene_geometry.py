@@ -87,20 +87,20 @@ class TestSceneGeometry(unittest.TestCase):
                          'l1_3 void-placement count changed: %d of %d'
                          % (len(on_void), len(sc.placements)))
 
-    def test_cells_is_a_two_argument_accessor_and_is_deterministic(self):
-        """Probed, not assumed: cells is a method taking (x, y) and
-        returning a 2-tuple. Only that shape and determinism are pinned -
-        the exact tuple semantics are not established."""
+    def test_cells_is_the_pixel_to_cell_mapper(self):
+        """PROVEN, and settled by reading the body: cells(x, y) returns
+        (x // SUB_X, y // SUB_Y). Its docstring calls it the macro-cell
+        containing sub-cell (x, y), and the body is exactly that floor
+        division - it is the pixel-to-cell mapper, not a cell-content
+        lookup. Pinned on real placement coordinates plus the extremes,
+        because this is the relation the walk and the void test both use."""
         sc = scene('l1_3')
-        self.assertTrue(callable(sc.cells), 'sc.cells is not callable')
-        for p in sc.placements[:8]:
-            cx, cy = p['x'] // SUB_X, p['y'] // SUB_Y
-            got = sc.cells(cx, cy)
-            self.assertIsInstance(got, tuple)
-            self.assertEqual(len(got), 2,
-                             'cells() did not return a 2-tuple: %r' % (got,))
-            self.assertEqual(got, sc.cells(cx, cy),
-                             'cells() is not deterministic at %s' % ((cx, cy),))
+        probes = [(p['x'], p['y']) for p in sc.placements[:10]]
+        probes += [(0, 0), (1, 0), (5, 5), (sc.width - 1, sc.height - 1)]
+        for x, y in probes:
+            self.assertEqual(sc.cells(x, y), (x // SUB_X, y // SUB_Y),
+                             'cells(%d,%d) is not the floor-division mapping'
+                             % (x, y))
 
     def test_lightmap_is_present_and_no_grid_relation_is_integral(self):
         sc = scene('l1_3')
