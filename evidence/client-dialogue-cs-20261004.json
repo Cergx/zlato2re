@@ -3873,5 +3873,10 @@
     "TABLE": "0x1212555C is in .data1, prefixed by 'debug_info' tag - a DEBUG CONSOLE text buffer, not a key-binding table. Distinct arms: 0x12035865/0x1203592B (cursor index [ebp+0x420E8] bounded by [0x210D8]-[0x210D4], masked 0x1FF, scaled x8 - line cursor up/down in a 512-entry ring); 0x120358D7 (rep movsd/memmove insert at [ebp+0x520F8], count [ebp+0x5220C] - char insert); 0x12035A37/0x12035A40 (call 0x12035278/0x12035240 = execute/clear line). Keys 42-49 (digits/parens region) map to edit ops.",
     "CORRECTION": "The 'raw key table' reading is WITHDRAWN as a bindings anchor: the dispatch at 0x120357B0 (jump via [edx*4+0x1212555C]) feeds a debug-console line editor. Native key BINDINGS (movement keys) are elsewhere. Movement ownership still UNKNOWN.",
     "CLASSIFICATION": "PROVEN_STATIC (table bytes + arm decodes). Supersedes the bindings-anchor claim."
+  },
+  "STATIC__CTRL_ARMS_ARE_CONSOLE_COMMANDS__CONSOLE_CLOSED": {
+    "ARMS": "0x12035B96/0x12035C94 (CTRL+key): call 0x12035310 + 0x120352D0 then clear [ebp+0x52178] - console line EXECUTE + clear. 0x12035BB0 (CTRL+key): IAT calls [0x120F52D0]/[0x120F5250]/[0x120F52D4] (console output handles), rep movsd copy + NUL-terminate + scasb/append loop - console line SUBMIT/append. All three CTRL-gated arms serve the debug console at [ebp+0x52000] region.",
+    "CLOSURE": "The whole 0x120357B0 dispatch (jump table + CTRL arms + pre-filter) is the DEBUG CONSOLE input path, not game input. Console branch CLOSED with full decode: line editor (cursor/insert/execute/clear/submit). Game movement/input ownership remains elsewhere - the console is excluded, not the answer.",
+    "CLASSIFICATION": "PROVEN_STATIC (pedis arm decodes). Branch closed."
   }
 }
