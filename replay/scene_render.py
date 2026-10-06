@@ -27,13 +27,14 @@ from pak_reader import Pak
 
 SUB_X, SUB_Y = 24, 18
 
-# --- persons (SWITCHABLE EXPERIMENT, not a proven default) ------------------
+# --- persons: DRAWN BY DEFAULT; frame order and timing remain UNKNOWN -------
 # RS_AddPerson_N in a level's OWN init.scr/core.scr carries
 # (resource, x, y, facing, name, type). The x/y unit is STRONG_INFERENCE from
 # corpus evidence, NOT native proof: 12x9 is the UNIQUE scale at which all 66
 # in-bounds persons across 29 levels land on a non-void cell of their own map
 # (1x1 71.6%, 6x6 83.3%, 8x6 89.4%, 12x9 100%, 18x12 90.7%, 24x18 86.4%).
-# 24x18 px is REFUTED. DRAW_PERSONS is ON: persons are real level content and
+# 24x18 px is REFUTED. The 12x9 unit stays STRONG_INFERENCE - drawing by default
+# does not promote it to proven. DRAW_PERSONS is ON: persons are real level content and
 # a slice with no NPCs in it is not the game. What remains UNKNOWN is ONLY the
 # frame order and timing, and that is already isolated to PERSON_ANIM and
 # PERSON_CELL below, so drawing cell 0 of tb_stay is a visible placeholder
