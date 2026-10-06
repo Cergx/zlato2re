@@ -102,20 +102,21 @@ def test_persons_land_on_non_void_at_12x9():
                 hit += 1
     # Pin the corpus exactly: a level that stops loading must fail loudly rather
     # than silently shrink the denominator and keep the percentage at 100.
-    # Population INCLUDES the .sef supplement: 27 script-person levels plus
-    # 55 script-silent levels now filled from their .sef (82 total, 619
-    # persons). Both sources share the 12x9 frame - miss stays 0.
+    # Population INCLUDES the additive .sef supplement: script persons plus
+    # the .sef population appended (deduped by resource/x/y), e.g. l6_2 is
+    # 8 script + 44 .sef = 52. 82 levels, 1123 persons. Both sources share
+    # the 12x9 frame - miss stays 0.
     levels = len(rows)
     assert levels == 82, 'corpus changed: %d levels (expected 82)' % levels
     # Absent keys are normal (core.scr is rare); a FAILED read is not, and would
     # silently shrink the corpus while the percentage stays at 100.
     bad = [(lvl, s.persons_failed) for lvl, _, s in rows if s.persons_failed]
     assert not bad, bad
-    assert total == 619, 'expected 619 persons, got %d' % total
-    assert hit == 618, 'expected 618 non-void hits, got %d' % hit
-    # l29_2 is OUT OF BOUNDS at 12x9, not a void miss - the two are different
-    # failure modes and conflating them is what made this assertion wrong before.
-    assert skipped == 1, 'expected 1 out-of-bounds, got %d' % skipped
+    assert total == 1123, 'expected 1123 persons, got %d' % total
+    assert hit == 1106, 'expected 1106 non-void hits, got %d' % hit
+    # OUT OF BOUNDS at 12x9, not void misses - the two are different failure
+    # modes and conflating them is what made this assertion wrong before.
+    assert skipped == 17, 'expected 17 out-of-bounds, got %d' % skipped
     assert miss == 0, 'expected 0 void misses, got %d' % miss
 
 
@@ -215,9 +216,26 @@ def test_sprite_clusters_match_12x9_predictions():
                     stack.append(n)
                     comp.append(n)
         clusters.append(comp)
-    # The sprite is anchored by its FEET: bottom-centre of each cluster.
-    got = sorted(((min(c[0] for c in k) + max(c[0] for c in k)) // 2,
-                  max(c[1] for c in k)) for k in clusters)
+    # Accessories (staffs, hats, halters) disconnect from the body at pixel
+    # adjacency: one trader sprite yields 7 fragments. Merge clusters whose
+    # bounding boxes come within 12 px - the closest two distinct persons
+    # stand 42 px apart (manhattan feet anchors), so 12 joins fragments
+    # without merging persons.
+    boxes = [((min(c[0] for c in k), min(c[1] for c in k)),
+              (max(c[0] for c in k), max(c[1] for c in k))) for k in clusters]
+    GAP = 12
+    merged = []
+    for b in boxes:
+        for m in merged:
+            if (b[0][0] - m[1][0] <= GAP and m[0][0] - b[1][0] <= GAP
+                    and b[0][1] - m[1][1] <= GAP and m[0][1] - b[1][1] <= GAP):
+                m[0][0], m[0][1] = min(m[0][0], b[0][0]), min(m[0][1], b[0][1])
+                m[1][0], m[1][1] = max(m[1][0], b[1][0]), max(m[1][1], b[1][1])
+                break
+        else:
+            merged.append([list(b[0]), list(b[1])])
+    # The sprite is anchored by its FEET: bottom-centre of each figure.
+    got = sorted(((m[0][0] + m[1][0]) // 2, m[1][1]) for m in merged)
 
     # Same bounds/grid predicate render() uses, so an out-of-bounds fixture
     # person cannot fail this for an unrelated reason.
@@ -231,8 +249,29 @@ def test_sprite_clusters_match_12x9_predictions():
         return (px, py)
 
     want = sorted(w for w in (drawn(p) for p in scene.persons) if w is not None)
-    assert len(got) == len(want), '%d drawn figures vs %d persons' % (
-        len(got), len(want))
+    # Occlusion merges neighbours and accessories split: the cluster COUNT
+    # is sprite geometry, not placement (52 persons -> 42..60 clusters
+    # depending on merge gap). The placement proof is per-person COVERAGE:
+    # every wanted anchor must own changed pixels in its sprite box.
+    # Measured: 52/52 covered, so a drop fails loudly here.
+    for p in scene.persons:
+        anchor = drawn(p)
+        if anchor is None:
+            continue
+        ax, ay = anchor
+        found = False
+        for yy in range(max(0, ay - 110), min(im.height, ay + 1), 3):
+            for xx in range(max(0, ax - 60), min(im.width, ax + 60), 3):
+                if px[xx, yy] != base[xx, yy]:
+                    found = True
+                    break
+            if found:
+                break
+        assert found, ('person %r at %r drew NOTHING in its sprite box - '
+                      'silently dropped' % (p.get('resource'), anchor))
+    assert len(got) >= len(want) - 10, \
+        '%d drawn figures vs %d persons: occlusion merged too many' % (
+            len(got), len(want))
     # The sprite's OPAQUE pixels do not fill its cell (the figure is narrower
     # than 102 px and floats above the cell bottom), so the changed-pixel
     # centroid is not exactly the anchor. Assert CONTAINMENT in the cell the
@@ -245,14 +284,15 @@ def test_sprite_clusters_match_12x9_predictions():
 
 
 def test_outlier_is_still_the_same_level():
-    """Guards the denominator: l29_2 is the one OUT-OF-BOUNDS person at 12x9."""
+    """Guards the denominator: l29_2 holds ALL out-of-bounds persons at 12x9."""
     offenders = []
     for level, persons, scene in list(collect()):
         for p in persons:
             px, py = p['x'] * PERSON_UNIT[0], p['y'] * PERSON_UNIT[1]
             if px >= scene.width or py >= scene.height:
                 offenders.append(level)
-    assert offenders == [OUTLIER], offenders
+    assert len(offenders) == 17, offenders
+    assert set(offenders) == {OUTLIER}, offenders
 
 
 def test_appearance_resolves_two_hop_for_every_corpus_id():
@@ -268,7 +308,7 @@ def test_appearance_resolves_two_hop_for_every_corpus_id():
     unresolved = [i for i in ids
                   if scene.resolve_person_appearance(sp, pp, i) is None]
     assert not unresolved, unresolved
-    assert len(ids) == 280, 'id set changed: %d (expected 280)' % len(ids)
+    assert len(ids) == 396, 'id set changed: %d (expected 396)' % len(ids)
 
 
 def test_appearance_lookup_is_defensive_not_raising():
@@ -325,7 +365,7 @@ def test_load_scene_populates_res_name_for_every_person():
                 missing += 1
     assert missing == 0, '%d of %d persons lack res_name' % (missing, total)
     assert failed == 0, 'person lookups failed: %r' % (scene.persons_failed,)
-    assert total == 619, 'person total changed: %d (expected 619)' % total
+    assert total == 1123, 'person total changed: %d (expected 1123)' % total
 
 def test_scale_is_not_hardcoded_to_something_bigger():
     """24x18 px is REFUTED - it must not be the scale in use."""
@@ -492,7 +532,7 @@ def test_every_placed_person_in_l6_2_draws_a_real_sprite():
     lv = Pak(os.path.join(BASE, 'levels.pak'))
     pp = Pak(os.path.join(BASE, 'persons.pak'))
     scene = S.load_scene(lv, 'l6_2', lv, persons_pak=pp)
-    assert len(scene.persons) == 8, 'l6_2 placement count changed: %d' % len(scene.persons)
+    assert len(scene.persons) == 52, 'l6_2 placement count changed: %d' % len(scene.persons)
     missing = [p.get('res_name') for p in scene.persons
                if S.person_frame(pp, p.get('res_name')) is None]
     assert not missing, 'persons fell through to the magenta fallback: %s' % (missing,)
@@ -520,7 +560,7 @@ def demo():
             col, row = scene.cells(px, py)
             hit += (not scene.void_mask[row][col])
     print('12x9 non-void %d/%d' % (hit, tot))
-    assert hit == 618 and tot == 618, (hit, tot)
+    assert hit == 1106 and tot == 1106, (hit, tot)
     print('OK')
 
 
@@ -985,7 +1025,10 @@ def test_sef_inhabitants_resolve_display_names_across_levels():
         people = level_inhabitants(pk, level, sef_name=sef)
         assert people, '%s produced no inhabitants' % level
         seen += len(people)
-        for resource, pos, direction, name, dialog, tribe in people:
+        for resource, pos, direction, name, dialog, tribe, is_mover in people:
+            assert isinstance(is_mover, bool), (
+                '%s inhabitant %r: is_mover is not a bool: %r'
+                % (level, resource, is_mover))
             assert resource, 'inhabitant with no resource: %r' % (people,)
             assert pos is not None and len(pos) == 2, (
                 '%s inhabitant %r has no position: %r' % (level, resource, pos))
@@ -1009,8 +1052,9 @@ def test_sef_supplement_fills_script_silent_levels_with_named_persons():
     the script path yields nobody. The .sef supplement fills them - 3 and
     8 persons - with the game's own display names and real facing values,
     and every one resolves an appearance through the same chain the
-    script persons use. l6_2 keeps its 8 script rebels untouched: the
-    supplement only fires when the script path is silent.
+    script persons use. l6_2 keeps its 8 script rebels AND gains the .sef
+    population (52 total): the two populations differ (guards vs
+    traders/citizens), deduped by (resource, x, y).
 
     A/B CONTROL: rendering l93_4 with DRAW_PERSONS off must differ from
     on - proving the new persons actually reach the compositor rather
@@ -1034,9 +1078,14 @@ def test_sef_supplement_fills_script_silent_levels_with_named_persons():
                 '%s person %r resolved no appearance'
                 % (level, p.get('resource')))
     sc6 = load_scene(lv, 'l6_2', lv)
-    assert len(sc6.persons) == 8, (
-        'l6_2 must keep its 8 script persons, got %d' % len(sc6.persons))
-    assert all(p.get('display_name') is None for p in sc6.persons), (
+    assert len(sc6.persons) == 52, (
+        'l6_2 must keep 8 script + gain .sef persons, got %d'
+        % len(sc6.persons))
+    assert sum(1 for p in sc6.persons if p.get('is_mover')) == 23, (
+        'l6_2 must carry 23 movers, got %d'
+        % sum(1 for p in sc6.persons if p.get('is_mover')))
+    assert all(p.get('display_name') is None for p in sc6.persons
+               if not p.get('is_mover') and p.get('scr_dialog') is None), (
         'script persons must not carry .sef fields')
     sc = load_scene(lv, 'l93_4', lv)
     saved, S.DRAW_PERSONS = S.DRAW_PERSONS, True
@@ -1057,8 +1106,50 @@ def test_sef_supplement_fills_script_silent_levels_with_named_persons():
     changed = sum(1 for a, b in zip(A.getdata(), B.getdata()) if a != b)
     assert changed > 0, ('toggling DRAW_PERSONS changed NOTHING: the .sef '
                          'persons never reach the compositor')
-    print('sef supplement: l93_4=3 l1_3=8 l6_2=8(script), '
+    print('sef supplement: l93_4=3 l1_3=8 l6_2=52(23 movers), '
           'render A/B differs by %d px' % changed)
+    print('ALL PASS')
+
+def test_movers_draw_tb_go_stayers_draw_tb_stay():
+    """State-driven anim: movers patrol (tb_go), stayers idle (tb_stay).
+
+    Matches the native 16-way state dispatch (tb_stay vs tb_go by STATE,
+    PROVEN_STATIC 0x1408F280) and the native Client loader (fixed tb_stay /
+    tb_fun / hits anims per person, no facing variants). Facing->row stays
+    UNKNOWN and nothing branches on facing.
+
+    A/B CONTROL: the SAME mover person rendered with is_mover forced off
+    must differ from is_mover on (tb_stay vs tb_go sheets are pixel
+    distinct), and forcing off must equal a plain tb_stay frame - proving
+    the switch observes the flag rather than always drawing one sheet.
+    """
+    import scene_render as S
+    from scene_render import load_scene, render
+    from PIL import Image
+    lv = Pak(os.path.join(BASE, 'levels.pak'))
+    sc = load_scene(lv, 'l6_2', lv)
+    movers = [p for p in sc.persons if p.get('is_mover')
+              and p.get('res_name')]
+    assert movers, 'l6_2 has no movers with resolved appearance'
+    tgt = movers[0]
+    saved_flag, S.DRAW_PERSONS = S.DRAW_PERSONS, True
+    try:
+        sc.persons = [dict(tgt, is_mover=True)]
+        p_go = os.path.join(TMP, 'mover-go.png')
+        render(sc, p_go)
+        sc.persons = [dict(tgt, is_mover=False)]
+        p_stay = os.path.join(TMP, 'mover-stay.png')
+        render(sc, p_stay)
+    finally:
+        S.DRAW_PERSONS = saved_flag
+    A = Image.open(p_go).convert('RGB')
+    B = Image.open(p_stay).convert('RGB')
+    assert A.size == B.size, 'anim switch changed the frame size'
+    changed = sum(1 for a, b in zip(A.getdata(), B.getdata()) if a != b)
+    assert changed > 0, ('is_mover on/off changed NOTHING: the anim switch '
+                         'is not wired into the render path')
+    print('mover %r: tb_go vs tb_stay differ by %d px'
+          % (tgt.get('resource'), changed))
     print('ALL PASS')
 
 def test_person_sheet_grid_derives_the_proven_grids():

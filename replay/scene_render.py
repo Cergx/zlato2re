@@ -650,36 +650,42 @@ def load_scene(pak_levels, level_name, pak_pack, scripts_pak=None,
                 failed.append((side, stem, repr(exc)))
         if found:
             break
-    # .sef SUPPLEMENT: levels whose scripts carry no AddPerson calls get
-    # their persons from the level's own .sef (sibling of the .sdb, so the
-    # display-name binding cannot drift by mode). Record keys use the same
-    # names the renderer already consumes - resource/x/y/facing/name - plus
-    # the .sdb display name and dialogue asset for future consumers.
-    # Supplemented, NOT replaced: where both exist they are different
-    # populations (l6_2: 8 script rebels + 44 .sef inhabitants), so both
-    # are kept. Units are proven shared: 55/55 .sef inhabitants land
-    # non-void at PERSON_UNIT, exactly like the 62/62 script persons.
-    if not scene.persons:
-        try:
-            from sef_text import level_inhabitants as _inhab
-            _sef = None
-            for _side in ('single', 'multiplayer'):
-                _cand = ('levels' + back + _side + back + level_name
-                         + back + level_name + '.sef')
-                if _cand in pak_levels.by_name:
-                    _sef = _cand
-                    break
-            if _sef is not None:
-                for (_res, _pos, _dir, _dname, _dlg, _tribe) in _inhab(
-                        pak_levels, level_name, sef_name=_sef):
-                    scene.persons.append({'resource': _res,
-                                          'x': _pos[0], 'y': _pos[1],
-                                          'facing': _dir, 'name': _dname,
-                                          'type': _tribe,
-                                          'display_name': _dname,
-                                          'scr_dialog': _dlg})
-        except Exception as exc:
-            failed.append(('sef', repr(exc)))
+    # .sef SUPPLEMENT: the level's own .sef (sibling of the .sdb, so the
+    # display-name binding cannot drift by mode) carries route_type per
+    # person, which the script calls lack. Entries already present by
+    # (resource, x, y) are skipped; the rest are APPENDED even when script
+    # persons exist - the two populations differ (l6_2: 8 script guards +
+    # sef traders/citizens, 23 of them movers). Units are proven shared:
+    # .sef inhabitants land non-void at PERSON_UNIT like script persons.
+    # Record keys use the same names the renderer already consumes -
+    # resource/x/y/facing/name - plus the .sdb display name, dialogue asset
+    # and mover flag for consumers.
+    try:
+        from sef_text import level_inhabitants as _inhab
+        _sef = None
+        for _side in ('single', 'multiplayer'):
+            _cand = ('levels' + back + _side + back + level_name
+                     + back + level_name + '.sef')
+            if _cand in pak_levels.by_name:
+                _sef = _cand
+                break
+        if _sef is not None:
+            _seen = {(p['resource'], p['x'], p['y'])
+                     for p in scene.persons}
+            for (_res, _pos, _dir, _dname, _dlg, _tribe, _mov) in _inhab(
+                    pak_levels, level_name, sef_name=_sef):
+                if (_res, _pos[0], _pos[1]) in _seen:
+                    continue
+                _seen.add((_res, _pos[0], _pos[1]))
+                scene.persons.append({'resource': _res,
+                                      'x': _pos[0], 'y': _pos[1],
+                                      'facing': _dir, 'name': _dname,
+                                      'type': _tribe,
+                                      'display_name': _dname,
+                                      'scr_dialog': _dlg,
+                                      'is_mover': _mov})
+    except Exception as exc:
+        failed.append(('sef', repr(exc)))
     # EXTEND, do not assign: resolve_person_appearance may already have
     # appended to scene.persons_absent, and an assignment would silently
     # discard those records.
@@ -775,7 +781,13 @@ def _composite_persons(out, scene, player=None, scale=None):
                 continue
             res = p.get('res_name')
             if res and res not in cache:
-                cache[res] = person_frame(pp, res)
+                # State-driven anim, NOT facing: movers patrol (tb_go),
+                # stayers idle (tb_stay). Matches the native 16-way state
+                # dispatch (tb_stay vs tb_go by STATE). Falls back to tb_stay
+                # when the go sheet is absent; facing->row stays UNKNOWN.
+                anim = 'tb_go' if p.get('is_mover') else 'tb_stay'
+                cache[res] = (person_frame(pp, res, anim=anim)
+                              or person_frame(pp, res))
             sprite = cache.get(res) if res else None
             if sprite is not None:
                 out.alpha_composite(

@@ -3711,5 +3711,12 @@
     "PORT_VISIBLE_NEXT": "The port draws tb_stay row-0 placeholder for all persons. PROVEN native facts awaiting port use: (1) Client loads tb_stay+tb_fun+hits0-3 per person; (2) Server 16-way state table selects tb_stay vs tb_go by STATE; (3) in-world click selects, ground click orders walk (portrait = charsheet). A state-driven anim switch (stay/go by movement) is implementable WITHOUT facing and matches native state dispatch.",
     "GAME_STATE": "Game UP (PID 28012). No probes attached (all detached with verified restore).",
     "CLASSIFICATION": "PROVEN_STATIC: blit-family shape, entries/exit, variant select, no-direct-callers. PROVEN_RUNTIME: walk/facing-change/loot (prior). UNKNOWN: row mapping, frame order (unchanged)."
+  },
+  "PORT__STATE_DRIVEN_ANIM_SWITCH__SEF_SUPPLEMENT_ADDITIVE": {
+    "CONTRACT": "Movers (route_type in RANDOM_RADIUS/RANDOM/MOVED/MOVED_FLIP, 230 corpus-wide) draw tb_go cell 0; stayers draw tb_stay cell 0; missing go sheet falls back to stay. Matches native 16-way state dispatch (tb_stay vs tb_go by STATE, 0x1408F280) and native loader (fixed anims, no facing variants). Facing->row stays UNKNOWN, nothing branches on facing.",
+    "SUPPLEMENT_FIX": ".sef supplement was replace-only-when-empty (comment said additive, code said `if not scene.persons`), dropping 23 l6_2 movers + all traders/citizens wherever scripts existed. Now additive with (resource,x,y) dedupe: l6_2 8->52 persons (23 movers), l1_3 0->8, l93_4 0->3. Corpus 619->1123 persons, 618->1106 non-void hits, miss stays 0 (12x9 holds for newcomers), outliers all l29_2 (17), ids 280->396.",
+    "TESTS": "New test_movers_draw_tb_go_stayers_draw_tb_stay (A/B 1889px on L0.P692_citizen5). Cluster-count test converted to per-person coverage (52/52 boxes draw) + got->want containment: accessorized sprites fragment (trader 7 pieces), crowds merge (52 persons -> 42 clusters at gap 12; closest pair 42px apart). Floors: person file 25->26, suite TOTAL 67.",
+    "VERIFICATION": "Full suite: TOTAL 67 tests OK, REAL_EXIT=0. Person file 26/26.",
+    "CLASSIFICATION": "PROVEN_STATIC (dispatch/loader) + PROVEN_RUNTIME (walk) -> PORTED with assertion regressions. UNKNOWN: facing row, frame order (placeholders intact)."
   }
 }

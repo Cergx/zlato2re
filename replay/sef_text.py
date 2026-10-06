@@ -28,6 +28,11 @@ _SKIP_LINE = re.compile(r'^\s*(//|/\*|\*|$)')
 _PAIR = re.compile(r'^\s*([A-Za-z_][\w]*):?\s+(.*?)\s*(?://.*)?$')
 _NAME = re.compile(r'"([^"]*)"')
 
+# route_types whose persons PATROL at runtime (PROVEN_RUNTIME: the grey
+# figure walked in the native game; STAY persons never move). The renderer
+# draws movers from tb_go sheets and stayers from tb_stay, matching the
+# native state dispatch (tb_stay vs tb_go by STATE, not facing).
+MOVER_ROUTES = frozenset(['RANDOM_RADIUS', 'RANDOM', 'MOVED', 'MOVED_FLIP'])
 
 def strip_comments(text):
     """Non-comment, non-blank lines of a .sef file."""
@@ -85,7 +90,8 @@ def persons_of(pak, level):
     return []
 
 def level_inhabitants(pak, level, sef_name=None):
-    """[(resource, position, direction, display_name, scr_dialog, tribe), ...].
+    """[(resource, position, direction, display_name, scr_dialog, tribe,
+    is_mover), ...].
 
     THE PORT-SHAPED VIEW OF A LEVEL, and the first one built from .sef rather
     than from the RS_AddPerson_2 script calls.
@@ -121,5 +127,6 @@ def level_inhabitants(pak, level, sef_name=None):
         if not name or not name.strip():
             continue
         out.append((p.get('resource'), pos, p.get('direction'),
-                    name.strip(), p.get('scr_dialog'), p.get('tribe')))
+                    name.strip(), p.get('scr_dialog'), p.get('tribe'),
+                    p.get('route_type') in MOVER_ROUTES))
     return out
