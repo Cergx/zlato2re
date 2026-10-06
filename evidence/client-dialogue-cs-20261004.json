@@ -3923,5 +3923,10 @@
     "CENSUS": "23 ui scripts: 22 OBJECT grammar + 1 stinger. OBJECT_TYPE vocabulary = BUTTON/EDIT/CHECK/LISTBOX/DD_CONTAINER/VSLIDER/SLIDER only (443 buttons, 0 text-panel/dialogue types). The lone 'dialog' hit is a slider SOUND (dialog_scroller). There is NO dialogue/conversation panel definition in scripts\\\\ui - the conversation UI is engine-drawn (Client), not script-defined.",
     "CONSEQUENCE": "The NEXT ('wire panel geometry into port panels') is BLOCKED honestly: no native dialogue geometry exists to wire. The port's hardcoded dialogue box stays as-is (already labeled port's-own-presentation). The ui_panel reader stands for the 22 script-defined panels (gpanel/inventory/trade/etc.) when those get ported.",
     "CLASSIFICATION": "PROVEN_STATIC (type census + string ctx). Wiring blocked, stated as such."
+  },
+  "STATIC__INV_TRADE_SHARE_CHASSIS__SLOTS_ARE_ENGINE_SIZED": {
+    "CENSUS": "inv_gui.scr 167 objects, trade.scr 64; identical chassis (DD_CONTAINER (138,696,730,66) + (8,296,270,320), CHECK_BUTTON row y=672/673, drop slot (19,690,81,75) with IMAGE_LIGHTED engineres\\\\newinv\\\\drop). Field vocabulary is CLOSED: 15 fields (geometry + 4 IMAGE_* + transparencies + PLAY_ON_CLICK on 116/231). NO slot/grid/cell/count/drag fields on any DD_CONTAINER - slot layout is ENGINE-SIZED from the rect (730x66 belt vs 270x320 grid), not script-declared.",
+    "READING": "Script gives panel CHASSIS (rects + art + sounds); the engine computes slot grids from container rects. A port inventory panel needs engine slot math (unknown) on top of script rects (known). Do NOT invent slot grids from rects without the native divisor.",
+    "CLASSIFICATION": "PROVEN_STATIC (ui_panel reads + field census). UNKNOWN: slot divisor."
   }
 }
