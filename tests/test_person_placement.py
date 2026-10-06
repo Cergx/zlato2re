@@ -152,6 +152,9 @@ def test_draw_persons_is_gated_and_draws_sprites_with_marker_fallback():
     _saved_flag = S.DRAW_PERSONS
     S.DRAW_PERSONS = False
     try:
+        S.render(scene, os.path.join(TMP, '_p_off.png'))
+        S.DRAW_PERSONS = True
+        S.render(scene, os.path.join(TMP, '_p_on.png'))
         off, off_mag = stats(os.path.join(TMP, '_p_off.png'))
         assert off_mag == 0, 'markers leaked with flag off'
         S.DRAW_PERSONS = True

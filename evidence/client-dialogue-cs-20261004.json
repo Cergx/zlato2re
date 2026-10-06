@@ -3725,5 +3725,12 @@
     "TEST": "test_persons_draw_procedural_ground_shadow: single-person A/B (persons on vs off), dark-px near feet increases. Cluster-count test converted to per-person coverage (52/52 sprite boxes own pixels) + got->want containment; count equality dropped (occlusion + fragments + shadow bridging make counts geometry, closest pair 42px vs gap 12).",
     "FLOORS": "Person file 26->27, suite TOTAL 68, REAL_EXIT=0.",
     "CLASSIFICATION": "PORTED with assertion regressions. Native shadow sheet decode stays UNKNOWN."
+  },
+  "PORT__DIALOGUE_SPEAKER_ATTRIBUTION__GHOST_FIXTURE_REPAIR": {
+    "CHANGE": "interaction.nearest_person(scene, x, y): nearest rendered person by feet-anchor geometry within REACH (sub-cell scaled, player pixels direct). input_play.compose_with_dialogue gains speaker= line (gold-ish name header); slice_check attributes the panel to the nearest rendered person with None fallback. Geometry attribution, explicitly NOT a native speaker claim.",
+    "TESTS": "test_panel_attributes_nearest_rendered_person (Chernobog at his feet, None far away) + test_speaker_line_renders_in_panel (A/B pixel diff). Dialogue file 5->7.",
+    "GHOST_FIXTURE": "My .tmp cleanup deleted _p_off/_p_on.png, which test_draw_persons read but NOTHING writes (stale artifacts from an older test version) - the suite passed on ghosts. Fixed by rendering both frames in-test. Lesson: .tmp cleanup must run the suite; tests must never read files they don't write.",
+    "FLOORS": "Dialogue 5->7, suite TOTAL 70, REAL_EXIT=0.",
+    "CLASSIFICATION": "PORTED presentation join on PROVEN geometry+display-name data. Native speaker behavior stays UNKNOWN."
   }
 }

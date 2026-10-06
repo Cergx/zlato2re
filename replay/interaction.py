@@ -92,6 +92,29 @@ def nearest_placement(scene, x, y, reach=REACH):
     return best
 
 
+def nearest_person(scene, x, y, reach=REACH):
+    """The rendered person nearest to (x, y) in pixels, or None.
+
+    Geometry only: Euclidean distance from the trigger point to each
+    person's 12x9 feet anchor. Persons carry sub-cell coords, so they are
+    scaled by the scene unit; the player record carries pixels already.
+    Speaker semantics are NOT claimed - this answers "whose panel is
+    this" for the port's own presentation, the same honesty level as
+    the proximity trigger itself.
+    """
+    from scene_render import PERSON_UNIT
+    best, best_d = None, None
+    for p in scene.persons:
+        if p.get('_is_player'):
+            px, py = p['x'], p['y']
+        else:
+            px, py = p['x'] * PERSON_UNIT[0], p['y'] * PERSON_UNIT[1]
+        d = (px - x) * (px - x) + (py - y) * (py - y)
+        if d <= reach * reach and (best_d is None or d < best_d):
+            best, best_d = p, d
+    return best
+
+
 def level_persons(pak_scripts, level):
     """Person .scr names belonging to a level, e.g. 'l1_3' -> l1_3.pNNN_*.scr.
 

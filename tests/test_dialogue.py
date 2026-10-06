@@ -88,6 +88,35 @@ class TestDialogueSurface(unittest.TestCase):
         self.assertTrue(far, 'a far-off point also reached a placement; '
                              'the trigger test proves nothing')
 
+    def test_panel_attributes_nearest_rendered_person(self):
+        """The speaker line names the nearest RENDERED person, by geometry.
+
+        l93_4 has three rendered persons with display names; the trigger
+        at Chernobog's feet must attribute Chernobog. A far-off point
+        attributes nobody (None), proving the join observes distance.
+        Speaker semantics are NOT claimed - this is the port's own
+        presentation attribution.
+        """
+        from interaction import nearest_person
+        scene = load_scene(levels_pak(), SLICE_LEVEL, levels_pak())
+        who = nearest_person(scene, 120 * 12, 127 * 9)
+        self.assertIsNotNone(who, 'nobody near Chernobog')
+        self.assertEqual(who.get('display_name'), 'Чернобог')
+        self.assertIsNone(nearest_person(scene, 0, 0))
+
+    def test_speaker_line_renders_in_panel(self):
+        """compose_with_dialogue draws the speaker line when given one."""
+        from input_play import compose_with_dialogue, Player, _player_sprite
+        from PIL import ImageChops
+        scene = load_scene(levels_pak(), SLICE_LEVEL, levels_pak())
+        p = Player(scene, 909, 1461)
+        sprite = _player_sprite()
+        box = (12, 12, 700, 150)
+        a = compose_with_dialogue(scene, p, sprite, ['Строка'], 1, box,
+                                  speaker='Чернобог')
+        b = compose_with_dialogue(scene, p, sprite, ['Строка'], 1, box)
+        diff = ImageChops.difference(a.convert('RGB'), b.convert('RGB'))
+        self.assertIsNotNone(diff.getbbox(), 'speaker line changed nothing')
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

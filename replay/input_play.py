@@ -85,13 +85,16 @@ def compose(scene, player, sprite, scale=1, debug=False):
 
 
 def compose_with_dialogue(scene, player, sprite, lines, scale=1,
-                          box=(12, 12, 700, 150)):
+                          box=(12, 12, 700, 150), speaker=None):
     """The play frame plus a dialogue panel drawn over it.
 
-    The panel is this port's own presentation. Which person speaks, and the
-    placement->dialogue join, are NOT recovered from the binary: the trigger is
-    proximity to an occupied sub-cell (interaction.nearest_placement) and the
-    text is whatever the level's persons can say (interaction.dialogue_for_level).
+    The panel is this port's own presentation. `speaker` is the display
+    name of the nearest rendered person (interaction.nearest_person):
+    geometry attribution, NOT a native speaker claim - which person
+    speaks, and the placement->dialogue join, are NOT recovered from
+    the binary. The trigger stays proximity to an occupied sub-cell
+    (interaction.nearest_placement) and the text stays whatever the
+    level's persons can say (interaction.dialogue_for_level).
     See the docstring in interaction.py.
     """
     from PIL import Image, ImageDraw
@@ -101,6 +104,10 @@ def compose_with_dialogue(scene, player, sprite, lines, scale=1,
         d = ImageDraw.Draw(img)
         d.rectangle(list(box), fill=(8, 8, 16), outline=(210, 180, 90))
         y = box[1] + 8
+        if speaker:
+            d.text((box[0] + 10, y), speaker, fill=(255, 220, 130),
+                   font=font)
+            y += 24
         for line in lines[:7]:
             d.text((box[0] + 10, y), line, fill=(255, 240, 190), font=font)
             y += 24
@@ -306,7 +313,8 @@ def slice_check(pak_scripts, level, scene, out_dir=OUT_DIR):
     reachable link graph only ONE Cyrillic sentence exists in total, so the
     count of "prose" here is whatever a Cyrillic-length heuristic admits.
     """
-    from interaction import REACH, dialogue_for_level, level_persons
+    from interaction import (REACH, dialogue_for_level, level_persons,
+                            nearest_person)
     lines = dialogue_for_level(pak_scripts, level)
     assert lines, '%s has no person with prose' % level
     persons = level_persons(pak_scripts, level)
@@ -340,7 +348,13 @@ def slice_check(pak_scripts, level, scene, out_dir=OUT_DIR):
     # panel region to actually change, so tofu boxes or a silently skipped
     # draw call cannot pass as a rendered panel.
     box = (12, 12, 700, 150)
-    with_text = compose_with_dialogue(scene, p, sprite, lines, 1, box)
+    # Attribute the panel to the nearest RENDERED person: geometry, not a
+    # native speaker claim. Falls back to no speaker line when nobody is
+    # in reach (placements carry no names; honesty over completeness).
+    who = nearest_person(scene, path[-1][0], path[-1][1])
+    speaker = (who.get('display_name') or who.get('name')) if who else None
+    with_text = compose_with_dialogue(scene, p, sprite, lines, 1, box,
+                                      speaker=speaker)
     without = compose_with_dialogue(scene, p, sprite, [], 1, box)
     lit = _lit_pixels(with_text, box)
     dark = _lit_pixels(without, box)
