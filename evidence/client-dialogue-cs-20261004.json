@@ -3805,5 +3805,11 @@
     "FINDING": "The port's player figure is load_player_bmp() cropped from engineres hero_generator main.bmp (787KB generator panel background). Native evidence already established (prior survey): hero_generator is a button/paperdoll creation-screen widget, hero_states is a 30x464B portrait strip - both UI, NOT walkable sprites (persons.pak CSX run 57-679KB). The player in-world sprite remains UNLOCATED; wear.pak (6830 entries by weapon class) is the last untested candidate (body assembled from equipment).",
     "CONSEQUENCE": "Player-view frames show a creation-screen cutout, not the native party figure. Next: test wear.pak as the player-body source, or find the party-member person records natively.",
     "CLASSIFICATION": "STRONG_INFERENCE (size/naming/role-flag evidence) that current player sprite is wrong; UNKNOWN where the true one lives."
+  },
+  "STATIC__WEAR_PAK_IS_COMPOSITE_PAPERDOLL__NOT_PLAYER_SPRITE": {
+    "LAYOUT": "wear.pak 6830 entries: 7 weapon classes (bows, noweapon_thrw, onehand_wpn, two_axes_maces, two_spears_staffs, two_swords, xbows_guns) each with animation/*.csx (tb_stay/rt_go/die/...) + armor/dospeh_* + limbs/ponogi + helms + 1 .had descriptor. Depth-6 armor anims (6024 entries).",
+    "DIMS": "wear bows tb_stay decodes 816x465; armor dospeh_almaz tb_stay 396x180. Neither matches person-sheet geometry (siger tb_stay 708x430 = 12x5 of 59x86). Weapon sheets are WEAPON-ONLY overlays; armor sheets are BODY-PIECE overlays - layers composited over a base body, not a standalone walkable figure.",
+    "CONSEQUENCE": "wear.pak RULED OUT as the player sprite source: it is the paperdoll compositing kit (weapon + armor + limb layers), and the BASE BODY it dresses is still unlocated. The player in-world figure (base body + worn kit) remains UNKNOWN.",
+    "CLASSIFICATION": "STRONG_INFERENCE (layout + dims mismatch). UNKNOWN: base body location."
   }
 }
