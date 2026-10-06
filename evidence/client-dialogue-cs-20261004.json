@@ -3811,5 +3811,11 @@
     "DIMS": "wear bows tb_stay decodes 816x465; armor dospeh_almaz tb_stay 396x180. Neither matches person-sheet geometry (siger tb_stay 708x430 = 12x5 of 59x86). Weapon sheets are WEAPON-ONLY overlays; armor sheets are BODY-PIECE overlays - layers composited over a base body, not a standalone walkable figure.",
     "CONSEQUENCE": "wear.pak RULED OUT as the player sprite source: it is the paperdoll compositing kit (weapon + armor + limb layers), and the BASE BODY it dresses is still unlocated. The player in-world figure (base body + worn kit) remains UNKNOWN.",
     "CLASSIFICATION": "STRONG_INFERENCE (layout + dims mismatch). UNKNOWN: base body location."
+  },
+  "CENSUS__NO_PARTY_BODY_IN_PERSONS_PAK__DECISION_POINT": {
+    "CENSUS": "persons.pak: 5212 entries, 276 person dirs (204 human l0.p*). Name scan for party/playable body: only NPC-flavored hits (voin, assassin_mage, greatmageghost, siger, paladins, high_priest_cult_heroes). NO hero/player/party/glav/protagonist dir. Combined with prior finding (no role flag in any of 782 scripts), persons.pak holds NPCs + creatures only.",
+    "ELIMINATION": "Ruled out for the player base body: hero_generator (UI), hero_states (portrait strip), persons.pak (NPC-only by name + no role flag), wear.pak (overlay kit, needs a body). Remaining: native party-spawn path (how Server creates party members - the add_person event bus carries them; the BODY may be a person record with a party flag set at runtime, i.e. spawned from the SAME persons.pak pool via RS_AddPerson with a party marker).",
+    "NEXT": "Trace how the party enters the world natively: RS_AddPerson callers with party context, or save-file party records (BT_PNAME stream already decoded - check whether party members carry a flag/body ref). Do NOT guess a body from names.",
+    "CLASSIFICATION": "STRONG_INFERENCE (name census + prior content census). UNKNOWN: party spawn path."
   }
 }
