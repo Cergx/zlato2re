@@ -3683,5 +3683,12 @@
     "NEXT": "INT3 on the row loop (0x1202F6B2) or clip-rect (0x1202CEC2) with pan HELD, then walk downstream to the person-draw call. Or break on blit callers 0x1202C55C/0x1202C606/0x1202DEFC (the OTHER three callers of shared blit 0x1201996C - never tried) during pan.",
     "GAME_STATE": "Game LEFT RUNNING (PID 28012). Pan screenshots raw in runs/manual-watch-001/.",
     "CLASSIFICATION": "PROVEN_RUNTIME: pan deltas, sampled hot loop, decode of clip dims 24/18. UNKNOWN: person-draw downstream, row mapping."
+  },
+  "RUNTIME__PAN_CLAMPED_PROBE_VACUOUS__WALK_NOT_DRIVEN": {
+    "PROBE": "INT3 multi-target probe (.tmp/watchpan.py) on untried blit callers 0x1202C55C/0x1202C606/0x1202DEFC during 40s held VK_RIGHT: ZERO hits. BUT the held pan did NOT move the camera (2133px post-hoc = flicker baseline) - the result is VACUOUS (no forced redraw occurred), NOT a native fact. Lesson applied: verify the drive moved before trusting the watch.",
+    "CLAMP": "Camera is CLAMPED at boundary in all four directions now (discrete presses: RIGHT 2017/1453, UP 1448, DOWN-retest 1371 - all flicker-level; earlier DOWN 3497 / LEFT 4301 moved). Foreground verified correct (0xBE0DDC). Continuous hold never moves (edge-triggered or hold-ignored input); discrete presses move until clamp.",
+    "WALK_ATTEMPT": "Clicked NPC (309,479) then ground (200,350): 2216px = no walk (target is NPC, not party; party selection via portrait not attempted). Walk-forcing (facing change + tb_go frames) remains undriven.",
+    "NEXT": "Select PARTY via bottom-left portrait (21/21), then click ground - party walk forces tb_go + redraw + facing changes. THEN INT3 on blit callers / +0x110 read. Or load a different save with room to pan. Game is UP (PID 28012).",
+    "CLASSIFICATION": "PROVEN_RUNTIME: clamp behavior, hold-vs-press input shape, vacuous-probe verdict. UNKNOWN: person-draw site, row mapping (unchanged)."
   }
 }
