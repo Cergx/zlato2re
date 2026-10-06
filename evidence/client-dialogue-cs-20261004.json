@@ -3800,5 +3800,10 @@
   "REVIEW__ANIMATED_L6_2_VISUALLY_VERIFIED": {
     "FRAME": "l6_2 at ANIM_ELAPSED=2.1s (cell 3), 52 persons: plaza close-up shows go-pose walkers, idle figures, procedural shadows, correct feet anchors, zero magenta, no occlusion artifacts. Matches the iter-344 cell-0 review with poses advanced - animation wiring changes poses, not placement/geometry.",
     "CLASSIFICATION": "Visual review (eyeballed render). Port behavior confirmed end-to-end."
+  },
+  "GAP__PLAYER_SPRITE_IS_UI_CUTOUT__IN_WORLD_UNLOCATED": {
+    "FINDING": "The port's player figure is load_player_bmp() cropped from engineres hero_generator main.bmp (787KB generator panel background). Native evidence already established (prior survey): hero_generator is a button/paperdoll creation-screen widget, hero_states is a 30x464B portrait strip - both UI, NOT walkable sprites (persons.pak CSX run 57-679KB). The player in-world sprite remains UNLOCATED; wear.pak (6830 entries by weapon class) is the last untested candidate (body assembled from equipment).",
+    "CONSEQUENCE": "Player-view frames show a creation-screen cutout, not the native party figure. Next: test wear.pak as the player-body source, or find the party-member person records natively.",
+    "CLASSIFICATION": "STRONG_INFERENCE (size/naming/role-flag evidence) that current player sprite is wrong; UNKNOWN where the true one lives."
   }
 }
