@@ -268,6 +268,60 @@ def pad_grid(pak, res_name, width, height):
     return cols, rows, width // cols, height // rows
 
 
+ANIM_ACTION = {'rt_stay': 0x1, 'tb_stay': 0x4, 'tb_go': 0x10,
+               'rt_go': 0x20}
+
+
+def pad_record(pak, res_name, anim):
+    """(cols, rows, frame_w, frame_h, duration_ms) for one ANIMATION.
+
+    Walks the .pad per-action records (action flag, record size, duration,
+    frame count, frame w/h, anchor, movement, hotspot table) and returns
+    the record matching anim's action flag. Row count comes from the
+    record's own hotspot table (table_size / 8 / frame_count) - idle
+    sheets carry 5 direction rows, movement sheets 9.
+
+    This replaces the per-person scalar reads: u32[5]/u16@52 describe only
+    the FIRST block, so applied to another animation they are actively
+    wrong (88 scalar disagreements across the corpus, e.g. tb_go read as
+    (12,5,43,117) instead of (12,9,43,65)). The record walk is exact on
+    912/912 shipped animation atlases: width == n * frame_w and
+    height == rows * frame_h everywhere.
+    """
+    import struct
+    back = chr(92)
+    action = ANIM_ACTION.get(anim)
+    if action is None:
+        return None
+    key = 'persons' + back + res_name + back + res_name + '.pad'
+    if key not in pak.by_name:
+        return None
+    raw = pak.read(key)
+    if len(raw) < 16 or raw[:4] != b'PAD ':
+        return None
+    end = struct.unpack_from('<I', raw, 4)[0]
+    if end > len(raw):
+        return None
+    off = 12
+    while off < end:
+        if off + 44 > end:
+            return None
+        got, size = struct.unpack_from('<2I', raw, off)
+        if size < 40 or off + 4 + size > end:
+            return None
+        if got == action:
+            dur, n, w, h = struct.unpack_from('<4I', raw, off + 8)
+            tsz = struct.unpack_from('<I', raw, off + 40)[0]
+            if not n or not w or not h:
+                return None
+            rows = tsz // 8 // n
+            if not rows:
+                return None
+            return n, rows, w, h, dur
+        off += 4 + size
+    return None
+
+
 def person_sheet_grid(pixels, width, height, min_area=200,
                       pad_cols=None):
     """Derive (cols, rows, cell_w, cell_h) for a person CSX sprite sheet.
@@ -396,15 +450,18 @@ def person_grid(pak, res_name, anim, sheet):
     tests call this, so a change to the selection cannot leave the frozen
     corpus contract green while the renderer behaves differently.
 
-    The .pad header is authoritative, so use it directly when self-consistent;
-    fall back to blob-derived grids only when it is not.
+    The .pad per-action RECORD is authoritative: it carries this animation's
+    own frame count, frame size and row count, verified exact on 912/912
+    shipped atlases. Blob derivation is the fallback for sheets with no
+    record (unknown anim names, missing .pad); the per-person scalar readers
+    pad_grid/pad_cols are superseded for grid purposes and kept only for the
+    frozen corpus test that pins their historical values.
     """
-    # NOTE: the pad header is per-PERSON, so its columns and frame count
-    # describe only the FIRST animation block. Applied to another animation
-    # they are actively wrong - for l0.p1035_siger rt_go the pad yields
-    # (12, 5, 57, 162) while the sheet is really (12, 9, 57, 90). So the
-    # blob-derived grid wins whenever it exists, and pad_grid is used only to
-    # rescue the sheets the blob helper cannot derive at all.
+    rec = pad_record(pak, res_name, anim)
+    if rec is not None:
+        n, rows, w, h, _dur = rec
+        if (sheet.width == n * w and sheet.height == rows * h):
+            return n, rows, w, h
     return (person_sheet_grid(sheet.pixels, sheet.width, sheet.height,
                               pad_cols=pad_cols(pak, res_name))
             or pad_grid(pak, res_name, sheet.width, sheet.height))

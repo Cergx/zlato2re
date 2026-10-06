@@ -413,7 +413,6 @@ def test_grid_corpus_contract_is_unchanged():
             sorted(dis - PAD_DISAGREEMENTS),
             sorted(PAD_DISAGREEMENTS - dis))
 
-
 def test_person_grid_is_not_wrong_for_non_first_animations():
     """The .pad header is per-PERSON: its columns and frame count describe
     only the FIRST animation block. Applying them to another animation yields
@@ -436,6 +435,48 @@ def test_person_grid_is_not_wrong_for_non_first_animations():
     stay = decode(pp.read('persons' + back + res + back + 'animation'
                           + back + 'tb_stay.csx'))
     assert S.person_grid(pp, res, 'tb_stay', stay) == (12, 5, 59, 86)
+
+
+def test_pad_record_grid_is_exact_on_every_shipped_atlas():
+    """The .pad per-action record must match every shipped animation sheet.
+
+    pad_record walks the record for the animation's own action flag and its
+    (n, rows, w, h) must tile the sheet exactly: width == n * w and
+    height == rows * h. person_grid must return exactly that grid. Covers
+    all four drawn animations (rt_stay/tb_stay/tb_go/rt_go) over the whole
+    persons.pak - 912 sheets, zero mismatches measured. The per-person
+    scalar readers this supersedes were wrong on 392/912.
+    """
+    import scene_render as S
+    from csx import decode
+    back = chr(92)
+    pp = Pak(os.path.join(BASE, 'persons.pak'))
+    checked = bad = 0
+    bad_ex = []
+    for e in pp.entries:
+        n = e.name.lower()
+        for anim in ('rt_stay', 'tb_stay', 'tb_go', 'rt_go'):
+            if not n.endswith(back + 'animation' + back + anim + '.csx'):
+                continue
+            person = n.split(back)[1]
+            c = decode(pp.read(e.name))
+            rec = S.pad_record(pp, person, anim)
+            assert rec is not None, (
+                '%s %s: no .pad record' % (person, anim))
+            rn, rrows, rw, rh, _dur = rec
+            assert c.width == rn * rw and c.height == rrows * rh, (
+                '%s %s: record (%d,%d,%d,%d) does not tile %dx%d'
+                % (person, anim, rn, rrows, rw, rh, c.width, c.height))
+            g = S.person_grid(pp, person, anim, c)
+            checked += 1
+            if g != (rn, rrows, rw, rh):
+                bad += 1
+                if len(bad_ex) < 5:
+                    bad_ex.append((person, anim, g, (rn, rrows, rw, rh)))
+    assert checked >= 900, 'atlas population changed: %d' % checked
+    assert bad == 0, 'record/exact mismatches: %r' % (bad_ex,)
+    print('pad record grid exact on %d shipped atlases' % checked)
+    print('ALL PASS')
 
 
 def test_every_placed_person_in_l6_2_draws_a_real_sprite():
