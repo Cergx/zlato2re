@@ -4461,5 +4461,11 @@
     "READERS": "0x1202E26F/E2AC/E2F4: idx*200 + [person+0x97D8] into blit 0x1201996C / resolver 0x1200D7F0. 200-byte frame records confirmed at all 3 use sites (lea-chain x25/x200).",
     "READING": "Frame table is service-allocated per person at load, not a static layout: resolve-by-key (0x12022838) then fill via iface +0x34. Fill order (row-major? record-exact?) is a runtime heap question - static chain ends here. Port's sequential person_cell_for remains the natively-supported behavior.",
     "CLASSIFICATION": "PROVEN_STATIC (Client image reads)."
+  },
+  "AUDIT__X200_STRIDE_CONFIRMED_FROM_BYTES": {
+    "ANSWERS": "Stride advisory on STATIC__FRAME_TABLE_SERVICE_ALLOCATED__PLUS34.",
+    "BYTES": "0x1202E288 raw: 8B8010010000 mov idx; 8D3C00 lea x2; 03FF add x4; 2BF8 sub x3; 8D0CF8 lea idx+3*8idx=x25; 03C9 x50; 03C9 x100; 03C9 x200. Second arm 0x1202E2D6 and pre-arm 0x1202E260 identical x25->x200 lea-chains.",
+    "VERDICT": "200-byte record stride STANDS at all 3 use sites (raw-byte confirmed). Advisory's x20/x9 confusion was the +0xA4 ENTRY select (different table); the +0x97D8 FRAME table is x200. No softening needed.",
+    "CLASSIFICATION": "PROVEN_STATIC (raw bytes)."
   }
 }
