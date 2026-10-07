@@ -4498,5 +4498,12 @@
     "WHY": "Native frame records are service-filled objects (STATIC__FRAME_RECORDS_ARE_OBJECTS); in-sheet order is host-side UNKNOWN. Port must not present row-major as contract.",
     "PROOF": "tests/test_person_placement.py ALL PASS after edit (edit initially dropped px=im.load(), caught by tests, restored, re-verified).",
     "CLASSIFICATION": "Port hardening (comment-only)."
+  },
+  "RUNTIME__FRAME_FILL_IS_TEXT_SCRIPT_DRIVEN__0x437659": {
+    "LIVE_READ": "Owned disposable game (pid 10500, path-verified, terminated after, no_match confirmed): service obj 0x336DC70, vtable 0x484A00, fill slot +0x34 = 0x427FC0 (exe .text1, NOT Client.dll).",
+    "FILL_CHAIN": "0x427FC0 returns [ecx+0x3D564]. Alloc 0x425FEA: count*200+4 block (lea-chain x25->x200 +4), header dword=count, call 0x437659(buf,count,200,...). 0x437659 loops calling [ebp+0x14] advancing ptr by [ebp+0xC]; worker 0x43775B is a text line-reader (movzx byte, newline 0xA terminate, refill 0x439644).",
+    "READING": "Frame records are filled by parsing a TEXT animation script line-by-line, not by binary sheet walk. In-sheet order = script line order; row-major crop remains a port assumption until script lines are mapped to sheet cells. Runtime trigger CONSUMED (menu-state sufficient: service seeded at init).",
+    "CLEANUP": "Owned pid 10500 terminated via verified path; inspect=no_match. Probe script removed.",
+    "CLASSIFICATION": "PROVEN_RUNTIME (live read) + PROVEN_STATIC (exe disasm)."
   }
 }
