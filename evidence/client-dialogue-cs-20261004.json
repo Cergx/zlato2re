@@ -4389,5 +4389,16 @@
     "CENSUS": "engineres globalmap: 97 assets (pictures 39 + pictures_sprite 39 + interface 9 + root/chrome 6 + other 1 + soundmap 3). Picture basenames are map coords: 39 coords, 36/37 locimages join (loc-only (177,1049); pic-only (117,1049)/(350,233)/(414,224)). Every joined coord ships pictures/ + pictures_sprite/ variants (normal/sprite states). Chrome: hero.csx+mask, map_visible.bmp, map_noway.csx, route_img.bmp, target.csx; scripts side: 32 (actions + 22 czdescriptions + gm_colors.ini).",
     "STATUS": "Art census only; no renderer (no native blit contract). The pictures<->locimage join is the grounded edge for future map work.",
     "CLASSIFICATION": "Census (live pak join)."
+  },
+  "ADDENDUM__MAP_JOIN_TYPO_177_VS_117": {
+    "QUALIFIES": "CENSUS__GLOBALMAP_ART__97_ASSETS_PINS_JOIN.",
+    "TYPO": "loc-only (177,1049) vs file 117_1049.bmp: transposed-x typo (177 vs 117), observed not corrected. The locimage references a coord with no picture; the nearest picture file differs by one transposed digit.",
+    "PIC_ONLY": "(350,233)/(414,224) are genuinely unreferenced pictures (no locimage points at them).",
+    "CLASSIFICATION": "Addendum (append-only; typo stays observed)."
+  },
+  "PORT__MAP_PINS_HAVE_PICTURES__37_OF_37_BY_IMGKEY": {
+    "PORT": "New test_globalmap_pins_have_pictures in tests/test_sound_map.py: every locimage imgkey resolves to a pictures BMP (37/37 by filename). Key finding: the join is by IMGKEY, not coords - L77 sits at (177,1049) but names 117_1049.bmp (transposed-x typo, observed not corrected). Typo + pic-only notes recorded in ADDENDUM__MAP_JOIN_TYPO_177_VS_117.",
+    "TESTS": "Focused 1 OK. Suite TOTAL 147 OK. Floor sound_map 11.",
+    "CLASSIFICATION": "PORT coverage (map pin-to-art join)."
   }
 }

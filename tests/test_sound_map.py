@@ -121,6 +121,23 @@ class TestSoundMap(unittest.TestCase):
         self.assertIn((54, 320, 253), regs)
         self.assertEqual([p for p in pins if p[0] == 'Nope'], [])
 
+    def test_globalmap_pins_have_pictures(self):
+        """Every locimage imgkey resolves to a pictures BMP (37/37).
+
+        The join is by imgkey filename, not coords: L77's locimage
+        sits at (177,1049) but names 117_1049.bmp (transposed-x typo
+        in the coord fields, observed not corrected).
+        """
+        sp = Pak(os.path.join(BASE, 'scripts.pak'))
+        ep = Pak(os.path.join(BASE, 'engineres.pak'))
+        pins = load_locimages(sp)
+        pfiles = {k.split('\\')[-1] for k in ep.by_name
+                  if 'globalmap' in k.lower() and 'pictures' in k
+                  and k.count('\\') == 3}
+        missing = [(lvl, img) for lvl, _x, _y, img in pins
+                   if img + '.bmp' not in pfiles]
+        self.assertEqual(missing, [])
+
     def test_missing_key_returns_none(self):
         self.assertIsNone(resolve(sounds_pak(), 'sounds\\ui\\nope'))
 
