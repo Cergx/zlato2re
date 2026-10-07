@@ -42,7 +42,8 @@ def run(path):
 FLOORS = {
     'test_compositor.py': 6, 'test_dialogue.py': 9, 'test_dialogue_corpus.py': 1,
     'test_movement.py': 8, 'test_person_placement.py': 31, 'test_render_debug.py': 6,
-    'test_person_corpus.py': 1, 'test_render_player.py': 4,
+    'test_person_corpus.py': 1, 'test_level_corpus.py': 1,
+    'test_render_player.py': 4,
     'test_scene_geometry.py': 6, 'test_script_parser.py': 31,
     'test_self_check.py': 6, 'test_ui_panel.py': 7, 'test_spell_fx.py': 4,
     'test_sound_map.py': 9, 'test_shader_corpus.py': 1,

@@ -4240,5 +4240,12 @@
     "ALLOWLIST": "SLOP=2 replaced by explicit SHORT_ALLOWLIST (4 named files, pinned 1/2-byte gaps). New-shorts fail via self.fail; drift fails via gap assert; missing shorts fail via seen==allowlist assert. Negative control (drop docks_ghost): FAILED as expected. Non-vacuous.",
     "COUNT_AGREEMENT_REJECTED": "Advisory asked to re-add pass1/pass2 record-count agreement. REJECTED on live measurement: 0/50 agree on first 50 files. Native walks with different strides (TABLE_A vs TABLE_B); the old harness comment documents an earlier agreement assert only passed via identical desync. Re-adding it would fail 555/555.",
     "CLASSIFICATION": "Audit (live corpus measurement). Advisory half-accepted, half-rejected with cause."
+  },
+  "PORT__LEVEL_CORPUS_PROMOTED__175_LVL_IN_SUITE": {
+    "PORT": "lvl_reader self-check promoted to tests/test_level_corpus.py reading levels.pak direct: 175 .lvl exact byte closure + l1_3 spot (12 blocks, LVER 4, MHDR 726632). Last zero-import module (mask_consumer stays diagnostic by negative guard D/D2).",
+    "MUTATION": "Level.size+1 breaks the test. Non-vacuous.",
+    "FLOORS_DIFF_CHECKED": "Diff is purely additive (one floor added, none dropped) after prior iteration's lesson.",
+    "TESTS": "Focused 1 OK. Suite TOTAL 131 OK.",
+    "CLASSIFICATION": "PORT coverage (corpus harness promoted)."
   }
 }
