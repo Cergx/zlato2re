@@ -4422,5 +4422,12 @@
     "FINDING": "Both families share the call idiom: push [node+0x14] + ecx=obj, post-call fstp + iface [+0x410] + handle [+0x48] float-consume. The fcomp-booleanize at 0x1403AB49 is arm-specific (one B-table arm), not the family convention; A-family sites dispatch on integer iface results the same way. Tables differ in dispatch targets, not calling convention.",
     "STANDS": "Disjoint caller census (44 vs 48, zero shared) - families are separate. Only the value/predicate gloss is withdrawn.",
     "CLASSIFICATION": "Correction (live re-read). Advisory accepted."
+  },
+  "STATIC__NODE_VALUE_VTABLE_SINGLE_SLOT__0x14091308": {
+    "CTOR": "0x1403FB04 sets [obj]=0x14091308, [obj+0x40]=double@0x14091300, zeroes +8..+14. 0x1403FB44 re-sets vtable, releases handle [+0x48] via world-bus [0x14088E24] slot+8, zeroes it.",
+    "READER": "0x1403FACC: [obj+0xBC] if nonzero else [obj+0xB4] - value lives at +0xB4/+0xBC.",
+    "VTABLE": "Image bytes at 0x14091308: slot0=0x1403FB6C, slots1-7=0. Only 2 refs to the vtable VA (both ctor sites). Single live slot = evaluate/dtor functor, not a rich COM iface; the COM-shaped calls ([edx+0x10], [eax+8]) belong to other objects (staging iface, world bus).",
+    "WRITER": "0x1403D944 stores first arg into [obj+0x410] then calls reader + table-A recursion + sibling walk. So [+0x410] holds a node-value object whose slot-0 consumes the evaluated double.",
+    "CLASSIFICATION": "PROVEN_STATIC (pedis + image reads)."
   }
 }
