@@ -4166,5 +4166,10 @@
     "SUPERSEDED": "f6c7866's PAIRING/NEXT + both audits' 'new table' claims. Per advisory, NEXT redirects to the store-arm routing question (line ~3276) - pass-2 0x1403E4D3 alloc+copy path, which decides what the reader KEEPS.",
     "LESSON": "Search entry CONTENTS (json.dumps values), never keys, when checking prior coverage.",
     "CLASSIFICATION": "Retraction (commit archaeology)."
+  },
+  "STATIC__PASS2_STORE_ARM_ROUTES_BY_ELEMENT_INDEX__NOT_TAG": {
+    "ARM": "Pass-2 tag-22/23 store arm 0x1403E4D3: strlen, vtable-alloc(len+1) via [esi+4] on bus [0x14088E24], store handle at [elem+0x48] (element = [edx+0xA8][esi*4], esi = element counter), byte-copy incl. terminator, cursor += len+1. Routing key is the ELEMENT INDEX (esi, bumped per tag in the 0x1403E098 loop), not the tag value: tag-22 strings and tag-23 names land in SEQUENTIAL element slots distinguished by arrival order.",
+    "PAIRING": "This answers the store half of the routing question: text and VO refs are kept as SEQUENTIAL ELEMENTS in arrival order, not keyed pairs. Which element the dialogue-state machine reads for text vs VO is still the open half - but the store layout (index-routed sequence) is now mapped. Ledger's 'alloc plus copy, length at F_48' confirmed in situ.",
+    "CLASSIFICATION": "PROVEN_STATIC (arm + tail bytes)."
   }
 }
