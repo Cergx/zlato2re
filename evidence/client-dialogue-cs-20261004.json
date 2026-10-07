@@ -4400,5 +4400,10 @@
     "PORT": "New test_globalmap_pins_have_pictures in tests/test_sound_map.py: every locimage imgkey resolves to a pictures BMP (37/37 by filename). Key finding: the join is by IMGKEY, not coords - L77 sits at (177,1049) but names 117_1049.bmp (transposed-x typo, observed not corrected). Typo + pic-only notes recorded in ADDENDUM__MAP_JOIN_TYPO_177_VS_117.",
     "TESTS": "Focused 1 OK. Suite TOTAL 147 OK. Floor sound_map 11.",
     "CLASSIFICATION": "PORT coverage (map pin-to-art join)."
+  },
+  "CORRECTION__MAP_JOIN_IS_KEYED_NOT_TYPO": {
+    "CORRECTS": "ADDENDUM__MAP_JOIN_TYPO_177_VS_117.",
+    "FINDING": "L77 record is (level, x=177, y=1049, imgkey=117_1049) and 117_1049.bmp resolves: the KEY was right, the coord fields drifted. No typo in the join path - imgkey join is 37/37 exact and IS the contract (filename-keyed asset lookup, coord-independent). The 177-vs-117 digit match is coincidence worth one line, not a data fix.",
+    "CLASSIFICATION": "Correction (live record read). Advisory accepted."
   }
 }
