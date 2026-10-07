@@ -4543,5 +4543,11 @@
     "NEW_FACTS": "l29_2.sef declares pack L21_2 (foreign-pack is normal: 121 sefs corpus-wide). Its 17 off-map coords all fit L21_2's 4320x3240 frame at 12x9. But 1/18 lands clean in l29_2's own map - inconsistent with a pure foreign frame; consistent with either sub-map origin offset (UNKNOWN) or genuine outliers.",
     "READING": "Withdrawn to UNKNOWN with two live hypotheses: (a) sub-map origin offset vs pack frame, (b) genuine outlier spawns. Decisive test: find the sub-map origin (exit/portal coords linking l29_2 into L21_2) and re-project.",
     "CLASSIFICATION": "Correction (advisory + live re-read)."
+  },
+  "CENSUS__ENTRANCES_ARE_PIXEL_FRAME__NO_OFFSET": {
+    "ENTRANCES": "l29_2.sef points_entrance: L29_2_e_L21_1 (323,325), L29_2_e_L29_1 (93,339). l21_1.sef: L21_1_e_L29_2 (79,62). l29_2 map is 2016x1472 (168x163 cells at 12x9).",
+    "FRAMES": "Entrances fit as RAW PIXELS (323<2016, 339<1472); at 12x9 they are off-map too (323>168 cells). Persons are proven at 12x9 frame (618 census). Frames differ by kind: persons @12x9 cells, entrances @pixels.",
+    "READING": "Sub-map-offset hypothesis REFUTED as stated: entrances cannot supply a pack->submap translation between frames they don't share. l29_2.sef persons remain: 1 in-map + 17 off-map, all from the pack-L21_2 sef. Remaining: genuine outliers OR pack-frame placement without translation (engine places by pack coords at runtime). Needs runtime or the pack-frame consumer; static ends.",
+    "CLASSIFICATION": "PROVEN_STATIC (sef reads + frame arithmetic)."
   }
 }
