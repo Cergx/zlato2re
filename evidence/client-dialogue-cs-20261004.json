@@ -4769,30 +4769,12 @@
       "runtime/original-game/Data/levels.pak:levels\\single\\l1_3\\l1_3.sef"
     ]
   },
-  "STATIC__SERVER_DIALOG_DISPATCH_0x140441D8__CALLERS_AND_BUS_NOTIFY": {
-    "confidence": "PROVEN_STATIC",
-    "module": {
-      "file": "runtime/original-game/Server.dll",
-      "runtime_base": "0x14000000"
-    },
-    "function": "entry 0x140441D8 (55 8B EC, SEH): takes dialogue index arg (ebp+8, bounds-checked vs [0x14088DC4]+0x256C table with bitset idiom), resolves row via +0x2568[index], parses dialogue (0x14038C54/0x14038958/0x14038AF0), pushes LastPhrase literal path (0x14043220-family), and notifies bus [0x14088E24] *+0x8 on both success (0x14044426, with CBDialogServer::OpenDialog tag 0x14091CF4 logged) and failure (0x140444B4) paths",
-    "callers": [
-      "0x1404219F (passes script-arg global 0x14089748 + entity fields into dialogue dispatch — the RS script-arg -> dialogue bridge)",
-      "0x140441C2 (recursive/self: flag-gated +0x2680 notify variant)"
-    ],
-    "bus_sites": "four [0x14088E24] reads in 0x14043F00..0x14044BFF: 0x14043F69 (notify *+0x4 after GetFileSize), 0x14043FCD (*+0x8 completion), 0x14044426 (*+0x8 success with dialog tag), 0x140444B4 (*+0x8 failure path)",
-    "method": "E8-rel32 caller scan (2 callers) + llvm-objdump disassembly of entry/caller/notify windows; bus-global dword-xref scan (262 hits, 4 in range)",
-    "not_claimed": "The bus message CODEC (which field carries phrase index 0x40A2) and the Client-side subscriber decoding remain UNKNOWN. No port change in this entry.",
-    "derived_from": [
-      "runtime/original-game/Server.dll"
-    ]
-  },
   "STATIC__HOST_DLL_ARCHITECTURE__SERVER_AND_CLIENT_ARE_HOST_LOADED_MODULE_OBJECTS": {
     "confidence": "PROVEN_STATIC",
     "architecture": "GoldenLand.exe LoadLibraries Server.dll + Client.dll and GetProcAddresses GetServerAPI/GetClientAPI (each DLL exports exactly one symbol). Each accessor returns a module OBJECT with installed virtuals; all cross-module traffic flows through host-mediated interface calls (e.g. Client display interface global 0x12110F4C: 589 dword-xrefs; phrase-table object 0x12110F28; Server bus global 0x14088E24: 262 xrefs). There is NO shared-memory/UDP/socket bus between Server and Client — Client.dll imports no WS2/socket APIs (0 hits) and only Dare.dll (audio) + standard Win32; the prior UDP subsystem is GoldenLand.exe multiplayer traffic, not the dialogue path.",
-    "consequence": "The phrase-index handoff is a HOST-MEDIATED interface call, not a bus message with a codec. The remaining work is to identify which host-side caller (or Server-object virtual) delivers the dialogue-entry struct into the Client dispatcher 0x120A0F9E — i.e. trace from the host GetServerAPI/GetClientAPI objects inward, not decode a payload.",
+    "consequence": "Server.dll and Client.dll have no direct import/socket channel; any cross-module dialogue handoff must pass through host-owned interface/object wiring. The previously traced Server DAT_14088E24+8 call is a string-registry lookup, not the demonstrated phrase-index handoff. The exact host-side call that supplies phrase key 0x40A2 to Client.dll remains UNKNOWN.",
     "method": "import-string census on Client.dll (WS2/socket/Server/OpenDialog all 0; Dare.dll 1) + GoldenLand.exe host linkage strings + export-table evidence already recorded + dword-xref counts for the three interface globals",
-    "not_claimed": "Which host-mediated call carries phrase index 0x40A2 remains UNKNOWN. No port change in this entry.",
+    "not_claimed": "The host-mediated architecture is established, but this entry does not identify which host callback supplies a dialogue entry to Client.dll or carries phrase key 0x40A2. No port change.",
     "derived_from": [
       "runtime/original-game/Client.dll",
       "runtime/original-game/GoldenLand.exe",
@@ -5045,5 +5027,30 @@
       "runs/20261003T165029.609846Z-input-ce04d66c/screenshots/step-003-DRAG.png",
       "runs/20261003T165029.609846Z-input-ce04d66c/screenshots/step-004-DRAG.png"
     ]
+  },
+  "STATIC__SERVER_DIALOG_DISPATCH_0x140441D8__HOST_STRING_REGISTRY_ROUTE": {
+    "confidence": "PROVEN_STATIC",
+    "module": {
+      "file": "runtime/original-game/Server.dll",
+      "runtime_base": "0x14000000"
+    },
+    "server_call": "FUN_140441D8 (entry 0x140441D8) calls through [0x14088E24] vtable slot +8 at 0x14044426 after loading the scripts\\dialogs\\%s.cs content with FUN_140060B0; the callback's EAX result is not consumed. The failure path has another slot +8 call at 0x140444B4.",
+    "host_object": "GoldenLand.exe global 0x454800 (runtime VA) is the object assigned to Server.dll DAT_14088E24 by GetServerAPI; its vtable at 0x47FB98 has slot +4 -> 0x409F84 and slot +8 -> 0x409FE8.",
+    "slot_plus_4": "0x409F84 allocates a 12-byte entry, stores the third and fourth explicit arguments in it, inserts it into the map rooted at this+0x808 under the second argument, appends an entry to the list at this+0xA24, then updates the count at this+0xA2C.",
+    "slot_plus_8": "0x409FE8 iterates the list at this+0xA24, compares the supplied string against keys found through the map at this+0x808, applies entry state/flag checks, and may recurse through its own slot +8. It returns a pointer; the Server success call does not consume that return value. Its body contains no Client.dll call.",
+    "script_buffer": "FUN_140060B0 reads the named resource through the host file interface, allocates size+1 through the Server host interface, reads the bytes, NUL-terminates the buffer, and returns it; the Server dispatcher passes that content pointer to slot +8.",
+    "reading": "The observed +4/+8 methods implement insertion and string-key lookup over a host-owned map/list. The 0x140441D8 slot +8 call is not evidence of a Server-to-Client event notification. The higher-level purpose of the registry remains unknown.",
+    "not_claimed": "This route does not establish a host-to-Client dispatcher call or carry phrase key 0x40A2/reply key. The Client caller/dispatch path remains UNKNOWN; no port change.",
+    "derived_from": [
+      "runtime/original-game/Server.dll",
+      "runtime/original-game/GoldenLand.exe"
+    ]
+  },
+  "STATIC__SERVER_DIALOG_DISPATCH_0x140441D8__BUS_NOTIFY_READING_WITHDRAWN": {
+    "status": "WITHDRAWN",
+    "withdrawn_claim": "The prior reading that Server dispatcher 0x140441D8 notifies a host event bus through DAT_14088E24+8 is withdrawn.",
+    "why_wrong": "The exact host vtable target at +8 is 0x409FE8, whose body searches string keys in the map/list at this+0x808 and this+0xA24; adjacent slot +4 at 0x409F84 inserts entries into those same structures. The Server call passes the .cs resource contents from FUN_140060B0 and does not consume the +8 return value. No Client.dll call is present in the target body.",
+    "discriminator": "The bus reading would require the resolved +8 target to deliver or queue a Client callback. Instead, the resolved target performs string-key lookup against the structures populated by +4; the discriminator refutes the bus reading for this route.",
+    "superseded_by": "STATIC__SERVER_DIALOG_DISPATCH_0x140441D8__HOST_STRING_REGISTRY_ROUTE"
   }
 }
