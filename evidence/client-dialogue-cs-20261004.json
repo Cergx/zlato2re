@@ -4597,5 +4597,11 @@
     "JOIN": "sef scr_inv -> scripts\\inventory\\%s.inv (native template): 1387/1399 refs join; 12 misses are party\\/unique\\/ subpaths. m60_beast positive.",
     "PORT": "replay/inv_reader.py parse_inv + tests/test_inv_corpus.py (238 files, all non-empty, arity 4-6; trader header + comment negative). Suite 151 OK, floor inv_corpus 2.",
     "CLASSIFICATION": "PORT (corpus grammar + native template)."
+  },
+  "STATIC__INV_LOAD_CHAIN__STEM_PLUS388": {
+    "TEMPLATE": "Server 'scripts\\\\inventory\\\\%s.inv' (0x1408E57C), 8 refs; default stem 'hero_items' adjacent.",
+    "CHAIN": "0x14023718: sprintf(buf, template, [obj+0x388]) via 0x1406AD5A; load via 0x140489EC; handle -> [obj+0x10]; gated by [obj+0x490]. (Desync bytes jl/or interleaved in pedis window; call/shape reads unaffected.)",
+    "READING": "The %s is a per-object inventory-stem field, consistent with sef scr_inv -> template join (1387/1399). Item-row num semantics (price vs level-gate) need the row consumer - one hop open.",
+    "CLASSIFICATION": "PROVEN_STATIC (Server disasm)."
   }
 }
