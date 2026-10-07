@@ -5016,5 +5016,34 @@
     "derived_from": [
       "runs/20261007-dialog-probe/attach_after_arrival.json"
     ]
+  },
+  "RUNTIME__POSTARRIVAL_INT3_CONTROL__X64_EXCEPTION_ADDRESS_CORRECTED": {
+    "confidence": "PROVEN_RUNTIME",
+    "experiment": "Fresh disposable launch; settle-aware gameplay drive without debugger; attach after gameplay; arm three phrase-family sites plus the documented click-forwarder and WndProc-entry controls; request DebugBreakProcess; attempt the stage-0 input; restore and detach.",
+    "result": "Reset reported baseline_hashes_match=true and external_writes=false. Gameplay gates: step-1 diff 0.0710, settle diff 0.0, step-2 diff 0.04295; dialogue panel visible. The attempted click at (255,573) did not advance the dialogue (diff to recorded stage-1 frame 1.6240). No patched target hit. DebugBreakProcess returned true and the event loop observed two BREAKPOINT exceptions at 0x7ff88d203ab0. All five patched bytes restored/read back true; post-run process_rows contained no GoldenLand.exe or DXWnd.",
+    "reading": "The initial handler read ExceptionAddress as a 32-bit value at union offset +12, yielding 0 for x64 DEBUG_EVENTs. Reading the 64-bit pointer at union offset +16 recovered the nonzero control address, so the event loop/parser positive control now works. This does not establish that the five Client.dll target addresses executed: the attached-state input did not advance the dialogue, and hits=[] is not a phrase-index negative. The accepted scene state remains stage 0.",
+    "next": "The clean uninstrumented route is now reproduced through the branch (RUNTIME__KOTAR_DIALOGUE_ROUTE_REPLAYED_TO_BRANCH__CLEAN_INPUT_CONTROL). Phrase-index caller selection remains unknown; use a non-perturbing observation path or trace the host-mediated caller. Do not treat the attached-state quiet window as a refutation.",
+    "derived_from": [
+      "runs/20261007-dialog-probe/probe_result.json",
+      "runs/20261007-dialog-probe/screenshots/seq_step2.png",
+      "runs/20261007-dialog-probe/screenshots/seq_stage1.png",
+      "evidence/native-tutorial-dialogue-20261003.json",
+      "evidence/client-input-architecture-20261003.json"
+    ]
+  },
+  "RUNTIME__KOTAR_DIALOGUE_ROUTE_REPLAYED_TO_BRANCH__CLEAN_INPUT_CONTROL": {
+    "confidence": "PROVEN_RUNTIME",
+    "experiment": "Fresh disposable reset; no debugger; tools/_native_menu_input.py with DRAG@768:147, DRAG@847:724, DRAG@255:573, DRAG@376:665.",
+    "result": "Manifest status COMPLETED; all four steps changed the frame. Stage 1 after (255,573) shows the recorded long Kotar line and two choices. After (376,665), stage 4 shows the final recorded Kotar text and single goodbye choice. The 1024x768 stage-4 frame differs from the pinned native frame by 0.07823 mean absolute grayscale difference / 0.4303% changed pixels; the dialogue crop (198,512)-(822,718) is pixel-identical. HKCU restored, disposable_reset_after=true, cleanup_errors=[], and no game/DXWnd process remained.",
+    "reading": "The dialogue route and both recorded gestures reproduce without a debugger; stage 0 -> stage 1 and the selected branch are visually confirmed. This is a clean positive control for the input path, not evidence for which phrase index the native caller passes. The earlier attached-state click did not advance; the mechanism remains unknown.",
+    "next": "Keep the debugger detached during input. Find a non-perturbing runtime observation path for the phrase-table consumer/argument on the reproducible dialogue transitions; any zero-hit/quiet result needs a control that exercises the target.",
+    "derived_from": [
+      "runs/20261007T154559.654137Z-input-1f78e4c7/manifest.json",
+      "runs/20261007T154559.654137Z-input-1f78e4c7/screenshots/step-003-DRAG.png",
+      "runs/20261007T154559.654137Z-input-1f78e4c7/screenshots/step-004-DRAG.png",
+      "runs/20261003T165029.609846Z-input-ce04d66c/manifest.json",
+      "runs/20261003T165029.609846Z-input-ce04d66c/screenshots/step-003-DRAG.png",
+      "runs/20261003T165029.609846Z-input-ce04d66c/screenshots/step-004-DRAG.png"
+    ]
   }
 }
