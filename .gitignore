@@ -38,3 +38,7 @@ runtime/ghidra_proj/
 
 # extracted game-data corpora - regenerate, never commit the payload
 /corpus/
+
+# Private migration state and local read-only snapshots
+/.omp/
+/local/
