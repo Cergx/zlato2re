@@ -4786,5 +4786,17 @@
     "derived_from": [
       "runtime/original-game/Server.dll"
     ]
+  },
+  "STATIC__HOST_DLL_ARCHITECTURE__SERVER_AND_CLIENT_ARE_HOST_LOADED_MODULE_OBJECTS": {
+    "confidence": "PROVEN_STATIC",
+    "architecture": "GoldenLand.exe LoadLibraries Server.dll + Client.dll and GetProcAddresses GetServerAPI/GetClientAPI (each DLL exports exactly one symbol). Each accessor returns a module OBJECT with installed virtuals; all cross-module traffic flows through host-mediated interface calls (e.g. Client display interface global 0x12110F4C: 589 dword-xrefs; phrase-table object 0x12110F28; Server bus global 0x14088E24: 262 xrefs). There is NO shared-memory/UDP/socket bus between Server and Client — Client.dll imports no WS2/socket APIs (0 hits) and only Dare.dll (audio) + standard Win32; the prior UDP subsystem is GoldenLand.exe multiplayer traffic, not the dialogue path.",
+    "consequence": "The phrase-index handoff is a HOST-MEDIATED interface call, not a bus message with a codec. The remaining work is to identify which host-side caller (or Server-object virtual) delivers the dialogue-entry struct into the Client dispatcher 0x120A0F9E — i.e. trace from the host GetServerAPI/GetClientAPI objects inward, not decode a payload.",
+    "method": "import-string census on Client.dll (WS2/socket/Server/OpenDialog all 0; Dare.dll 1) + GoldenLand.exe host linkage strings + export-table evidence already recorded + dword-xref counts for the three interface globals",
+    "not_claimed": "Which host-mediated call carries phrase index 0x40A2 remains UNKNOWN. No port change in this entry.",
+    "derived_from": [
+      "runtime/original-game/Client.dll",
+      "runtime/original-game/GoldenLand.exe",
+      "runtime/original-game/Server.dll"
+    ]
   }
 }
