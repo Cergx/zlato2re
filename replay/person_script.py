@@ -91,6 +91,28 @@ class Lexer:
         return self.buf[self.pos:].decode('cp1251', 'replace')
 
 
+_TRADE_KEYS = ('change', 'repair', 'charging', 'identification',
+               'take_off_curse')
+
+
+def trade_flags(data: bytes) -> dict:
+    """The 5 trade_panel service flags, {} when the block is absent.
+
+    Uniform grammar corpus-wide (782/782 files, same 5 keys; zeros for
+    non-traders). Matches the 5 native trade sounds (charging/exchange/
+    identifying/rem_curse/repair) and the Client trade UI assets.
+    """
+    m = re.search(rb'trade_panel\s*:\s*\{(.*?)\}', data, re.S)
+    if not m:
+        return {}
+    out = {}
+    for k, v in re.findall(rb'(\w+)\s*:\s*(-?\d+)', m.group(1)):
+        name = k.decode('cp1251', 'replace')
+        if name in _TRADE_KEYS:
+            out[name] = to_int32(v)
+    return out
+
+
 @dataclass
 class Person:
     res_name: str = ''

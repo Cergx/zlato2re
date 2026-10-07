@@ -4585,5 +4585,11 @@
     "CHANGE": "replay/compositor.py: deleted zero-caller mask_path + DEFAULT_MASKS_ROOT; native alt-override order noted at the fallback site.",
     "PROOF": "Full suite 148 OK (no floor change - deletion, no new test).",
     "CLASSIFICATION": "Ponytail deletion."
+  },
+  "PORT__TRADE_FLAGS_PARSED__782_UNIFORM": {
+    "GRAMMAR": "trade_panel 5 flags (change/repair/charging/identification/take_off_curse) present in 782/782 person files, single key shape; zeros for non-traders. Matches the 5 native trade sounds + Client trade UI assets.",
+    "PORT": "replay/person_script.py trade_flags() (brace-matched, standalone - main loop untouched); corpus test pins shape + vinovny-trader values. Suite 149 OK, floor person_corpus 2.",
+    "NOTE": "Edit clobbered the Person class header mid-work (advisory caught it); restored + compile-verified before testing.",
+    "CLASSIFICATION": "PORT (corpus grammar)."
   }
 }

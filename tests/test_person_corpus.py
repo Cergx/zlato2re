@@ -35,6 +35,29 @@ class TestPersonCorpus(unittest.TestCase):
         self.assertEqual(nores, 0)
         self.assertEqual(missing, 0)
 
+    def test_trade_panel_flags_parse_uniformly(self):
+        from person_script import trade_flags
+        sp = Pak(os.path.join(BASE, 'scripts.pak'))
+        keys = [k for k in sp.by_name
+                if 'persons' in k.lower() and k.endswith('.scr')]
+        self.assertEqual(len(keys), 782)
+        shapes = set()
+        traders = 0
+        for k in keys:
+            f = trade_flags(sp.read(k))
+            self.assertEqual(set(f), {'change', 'repair', 'charging',
+                                     'identification', 'take_off_curse'}, k)
+            shapes.add(tuple(sorted(f)))
+            if any(f.values()):
+                traders += 1
+        self.assertEqual(len(shapes), 1)
+        self.assertGreater(traders, 0)
+        # Vinovny trader: change + identification only.
+        t = trade_flags(sp.read(
+            'scripts\\persons\\l2_1.p352_vinovny_trader.scr'))
+        self.assertEqual(t, {'change': 1, 'repair': 0, 'charging': 0,
+                             'identification': 1, 'take_off_curse': 0})
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
