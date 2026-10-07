@@ -4359,5 +4359,10 @@
     "CENSUS": "slot1 114 BT_PNAME payloads: BT_PNAME + u32 total + entries (NUL-terminated <level>.<name> strings, 0-145 per payload, 29 empty) + BT_RGINF + BT_ENTS in all 114. v1=roster byte total (L3_1_4: 22-byte entry + overhead = 30, RGINF at 42). Header tag uniform (suffixed hits are interior bytes, not tag variants).",
     "STATUS": "Interior already ledger-covered (BT_PNAME_contents: per-area roster, hero-name reading withdrawn). No new contract, no port change: save_reader stops at record payloads by design.",
     "CLASSIFICATION": "Census (live walk). Advisory closed with measurement."
+  },
+  "CENSUS__WORLD_SECTIONS__TRIBE_CONSTANT_HERO_GROWS": {
+    "CENSUS": "slot1 BT_SCRN world (911274B): BT_INFO/BT_VARS/BT_TRIBE/BT_DIARY/BT_HSTRY/BT_HERO at 0/750020/750118/779543/838439/858427/859903. Across 7 slots: TRIBE constant 58896 (faction template, 235 tribe-name strings: L10_guard, hero, rebel...), VARS ~28-29K, DIARY/HERO grow with progress (HERO 7284 early -> 51371 late). BT_HERO carries class string (Default), leveled stats, wave/item refs; no interior decode attempted.",
+    "STATUS": "Sections mapped by offset+size only; interiors UNKNOWN. No port change: save_reader stops at record/world payloads by design.",
+    "CLASSIFICATION": "Census (live walk, 7 slots)."
   }
 }
