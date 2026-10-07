@@ -4872,5 +4872,31 @@
     "derived_from": [
       "runtime/original-game/Client.dll"
     ]
+  },
+  "RUNTIME__POST_DRIVE_FRAME_IS_NATIVE_DIALOGUE__SIGNATURE_MATCH_27P8": {
+    "confidence": "STRONG_INFERENCE",
+    "method": "64x48 RGB signatures, mean abs channel diff: mine-vs-native 27.8 (dark-scene variance), rec2-vs-native 0.0 (identical file), menu0-vs-mine 75.0 (different screens)",
+    "reading": "The probe DID reach the dialogue screen: post_drive.png matches the pinned native_gameplay.png as closely as battle-scene darkness allows (rec2-vs-native 0.0 proves the metric saturates on identical frames). The panel gate (>50) was miscalibrated: pinned panel band mean ~97 was measured on the BRIGHT native frame, but live frames render darker (gamma/DXWnd), so 22.6 can still be the open dialogue. The zero INT3 hits are therefore NOT explained by a stuck menu.",
+    "consequence": "Input delivery WORKED. The zero-hits suspect moves from the drive back to the TARGETS: either the consumer addresses are wrong for this build, or the dialogue render path does not execute the patched bytes (different render path, cached text, or VO-only flow). Next: EIP-sample the consumer region during the visible dialogue (no patching, no suspend bias) to test executability directly.",
+    "files": [
+      "runs/20261007-dialog-probe/screenshots/post_drive.png",
+      "runs/20261007-dialog-probe/screenshots/post_drive_panel.png",
+      "evidence-adjacent/native_gameplay.png"
+    ],
+    "derived_from": [
+      "runs/20261007-dialog-probe/probe_result.json",
+      "runs/20261005T091337.214293Z-input-94cd7549/manifest.json"
+    ]
+  },
+  "RUNTIME__EIP_SAMPLER_ZERO_SAMPLES_SUSPEND_BIAS__BASE_AND_BYTES_CONFIRMED": {
+    "confidence": "PROVEN_RUNTIME",
+    "loaded_facts": "Client.dll at 0x12000000 size 1441792 (charter base+size EXACT); live bytes at all 3 INT3 targets match on-disk disassembly (0x120A0C7A = cmp eax,[edi+0x3E0] count-check; format-call sites push 0x1212E750). NO rebase: INT3 targets were correct all along.",
+    "sampler_result": "total=0 samples in 120s: the suspend-sample loop never captured a thread context (Thread32/suspend path returned nothing usable) — a TOOL failure, not a game observation. in_region=0 carries no information.",
+    "drive_result": "eip_post_drive.png profile (0/6/18/23/49/131) matches the pinned native_gameplay dialogue frame shape (dark top, bright panel band at y640) — the drive DID reach the dialogue this time (or a nearby bright-panel state).",
+    "reading": "INT3 targets exonerated (right bytes, right base). The sampler tool needs repair (zero total = broken loop, not idle game). The remaining observable is a working INT3 run against a panel_confirmed drive: gate panel_open on the eip_post_drive-style bright profile, not the miscalibrated band-mean>50.",
+    "run_dir": "runs/20261007-dialog-probe (sample_eip.py + eip_sample.json + screenshots/eip_post_drive.png)",
+    "derived_from": [
+      "runs/20261007-dialog-probe/eip_sample.json"
+    ]
   }
 }
