@@ -4211,5 +4211,10 @@
     "PORT": "scene.persons records carry facing_id (resolve_direction bytes->int, clockwise 0..7, unknown->0) at BOTH sites (script RS_AddPerson + sef supplement). Matches native (AddPerson_2 stores int to [0x140893EC] via 0x1401FB1C). No row mapping invented - renderer still state-driven; the int is observable + guarded.",
     "TESTS": "test_facing_id_matches_native_ladder_and_rejects_garbage (ladder, garbage->0, every corpus person has one, DOWN_RIGHT-heavy). Floor 31. Suite TOTAL 97 OK.",
     "CLASSIFICATION": "PORT of PROVEN_STATIC consumer (0x1401FB1C ladder + AddPerson_2 call site)."
+  },
+  "AUDIT__VERBATIM_IS_NATIVE_EXACT__UPPER_WOULD_DIVERGE": {
+    "ADVISORY_CHECK": "Three advisories demand .upper() before .encode, claiming mixed-case corpus falls to 0. REJECTED on native evidence: the ladder is a proven CASE-SENSITIVE strcmp chain, and AddPerson_2 stages the raw arg with no case fold (iter-400 body read). Corpus is 100% UPPER on both paths (.sef 1356, scripts sample UP_LEFT) - verbatim already hits. Adding .upper() would make mixed-case resolve to 3 where native returns 0: a port DIVERGENCE, not a fix.",
+    "TEST_GAP_CLOSED": "Existing test already asserts resolve_direction(b'up_left') == 0 (line 904) - the case-sensitivity contract is pinned. No code change; verbatim stands as native-exact.",
+    "CLASSIFICATION": "Audit (native body + corpus census). Advisories rejected with cause."
   }
 }
