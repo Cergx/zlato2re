@@ -4145,5 +4145,10 @@
     "FINDING": "Kotar tag-22 .ogg nodes sit between tag-23 control nodes (LastPhrase/LastAnswer/result) - siblings in a flat stream, not children of a text node. Neighbors of zdes_ja/ja_dazhe_ne/talec refs are all control identifiers, never prose. There is NO node-level text<->VO pairing in the .cs: the engine must pair them by dialogue-state machine position at runtime (which answer-path is active), not by static adjacency.",
     "CONSEQUENCE": "The advisory's wire-up (VO bytes alongside text in render_lines) would FABRICATE pairs the format does not contain. Correct scope: vo_for_dialogue_ref resolves single refs (done, 1154/1154); line-level pairing needs the runtime dialogue-state path, which is a separate RE target. No wiring - honestly blocked, not deferred.",
     "CLASSIFICATION": "PROVEN_STATIC (node neighborhoods); UNKNOWN for runtime pairing rule."
+  },
+  "STATIC__DIALOGUE_DISPATCH_IS_JUMP_TABLE__TAG2X_ARMS_MAPPED": {
+    "DISPATCH": "Pass-1 TABLE_A walk at 0x1403E098: tag loop (cursor ebx vs end, tag=[ebx+base], ebx+=4) gated cmp eax,0x32/ja (max tag 50), indirect jump via table [eax*4+0x14090F60]. Tag-22/23 arm at 0x1403E155: strlen + cursor+=len+1, store nothing (pass-1 skip confirmed in situ).",
+    "PAIRING": "The jump table has >=22 arms; pairing rule (which VO ref plays with which text) lives in the HIGHER arms (LastPhrase/LastAnswer/result state machine), not in tag-22's arm. Next: read the table at 0x14090F60 and the LastPhrase/LastAnswer arms to find the state machine that selects text+VO together.",
+    "CLASSIFICATION": "PROVEN_STATIC (dispatch + arm bytes)."
   }
 }
