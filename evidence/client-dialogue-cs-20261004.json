@@ -4704,5 +4704,21 @@
     "derived_from": [
       "runtime/original-game/Client.dll"
     ]
+  },
+  "STATIC__DIALOGUE_DISPATCH_0x120A0F9E__PHRASE_AND_REPLY_CALL_GRAPH": {
+    "confidence": "PROVEN_STATIC",
+    "module": {
+      "file": "runtime/original-game/Client.dll",
+      "runtime_base": "0x12000000"
+    },
+    "dispatcher": "entry 0x120A0F9E (push ebp/ebx, sub esp): iterates a dialogue structure; per entry calls the 0x120A1814 wrapper with (phrase_index, name_ptr): reply path passes (0x144(obj), 0x4(entry)) at 0x120A1128, header path passes (0x4B8(obj), -1) at 0x120A1118; per-reply loop at 0x120A1136 calls 0x120A14C8 with (reply_key, -1)",
+    "chain": "0x120A1814 wrapper (ecx=obj, stack idx+name) -> single direct call 0x120A1872 -> 0x120A0B84 consumer (phrase index -> SDB text, Unknown-NPC fallback, (%d)%s assembly, 0x12110F4C interface display)",
+    "reply_numbering": "0x120A14C8 path formats %d.  (0x1212E7A0) per reply — the numbered-reply renderer seen in the native screenshot",
+    "vo": "sibling xref sounds\\dialogs\\%%s.wav at 0x120A12B5 in the same function family — VO playback keyed by the same dialogue entry",
+    "method": "E8-rel32 caller scan over .text at runtime base 0x12000000 (single direct caller of the consumer; two callers of the wrapper; one caller of the reply renderer); llvm-objdump disassembly of all four regions",
+    "not_claimed": "Which server/UI event drives the dispatcher for the Kotar line and which reply key (0x1E01 vs 0x3551) it passes remain UNKNOWN. No port change in this entry.",
+    "derived_from": [
+      "runtime/original-game/Client.dll"
+    ]
   }
 }
