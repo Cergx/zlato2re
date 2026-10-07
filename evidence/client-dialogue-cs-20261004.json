@@ -4247,5 +4247,12 @@
     "FLOORS_DIFF_CHECKED": "Diff is purely additive (one floor added, none dropped) after prior iteration's lesson.",
     "TESTS": "Focused 1 OK. Suite TOTAL 131 OK.",
     "CLASSIFICATION": "PORT coverage (corpus harness promoted)."
+  },
+  "PORT__INTERACTION_STEM_JOIN_PINNED__4_TESTS_IN_SUITE": {
+    "PORT": "New tests/test_interaction.py, pure functions only: stem_of casing/strip (2 asserts), build_index shape (555 files/481 stems/64 multi), person join 341/782, multi-dir stem keeps both keys + 2 dialogues (l1_1+l89). Render/load_dialogue deliberately not pulled in.",
+    "MUTATION": "stem_of->WRONG breaks 3+1 tests. Non-vacuous.",
+    "FLOORS_DIFF_CHECKED": "Diff additive (one floor added); caught and repaired a duplicated movement line mid-edit before running.",
+    "TESTS": "Focused 4 OK. Suite TOTAL 135 OK.",
+    "CLASSIFICATION": "PORT coverage (pure-function seam pinned)."
   }
 }
