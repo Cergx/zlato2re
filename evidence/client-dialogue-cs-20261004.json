@@ -4171,5 +4171,10 @@
     "ARM": "Pass-2 tag-22/23 store arm 0x1403E4D3: strlen, vtable-alloc(len+1) via [esi+4] on bus [0x14088E24], store handle at [elem+0x48] (element = [edx+0xA8][esi*4], esi = element counter), byte-copy incl. terminator, cursor += len+1. Routing key is the ELEMENT INDEX (esi, bumped per tag in the 0x1403E098 loop), not the tag value: tag-22 strings and tag-23 names land in SEQUENTIAL element slots distinguished by arrival order.",
     "PAIRING": "This answers the store half of the routing question: text and VO refs are kept as SEQUENTIAL ELEMENTS in arrival order, not keyed pairs. Which element the dialogue-state machine reads for text vs VO is still the open half - but the store layout (index-routed sequence) is now mapped. Ledger's 'alloc plus copy, length at F_48' confirmed in situ.",
     "CLASSIFICATION": "PROVEN_STATIC (arm + tail bytes)."
+  },
+  "CORRECTION__STORES_SEQUENTIALLY_LOOP_COUNTER__READ_SIDE_TOO_GENERIC": {
+    "ADVISORY_CHECK": "Advisory VALID: esi is the loop's counter, so 'routes by index' overreads agency - SOFTENED to 'stores sequentially by arrival order (loop counter)'. Pairing question unchanged.",
+    "READ_HUNT": "A8/AC pair scan: 73 corpus-wide, 50 near dialogue code - a generic container idiom, not a dialogue-specific read side. No targeted text-vs-VO index reader identified this iteration; the read side stays UNKNOWN with a narrower search shape (callers of the element base, not the pair pattern).",
+    "CLASSIFICATION": "Correction + honest negative."
   }
 }
