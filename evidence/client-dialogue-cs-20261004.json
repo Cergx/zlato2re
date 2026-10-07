@@ -4291,5 +4291,14 @@
     "CONFIRMATION": "Table 0x14090580 reread live from image bytes: tag22->0x1403A18D, tag23->0x1403A173 (plus tag0->0x1403A7CB, tag1->0x1403A769 as structural controls). Prior entry's wording already said 'table read live' and holds; the four advisories' premise (22 inferred) is stale - both slots were table-derived and both arms disassembled (tag22: fld 0.0/ret, confirmed again this turn).",
     "NO_TIE": "Advisory asked to tie native tag-23-consume to port vo_for_dialogue_ref. REFUSED: native consumes tag-23 handles while the port reads VO paths from tag-22 strings - the tags are on OPPOSITE sides. A tie would assert a text/VO mapping the disassembly does not give. Convergence claim from advisory is backwards.",
     "CLASSIFICATION": "Audit (live re-read). Advisory premise stale; tie refused with cause."
+  },
+  "STATIC__TAG23_FAMILY_CONSUMER__STAGING_GLOBALS_0x14089740": {
+    "LOOP": "Enclosing function (head below 0x14039000, SEH frame) iterates esi=0..8 over [edi+esi*4+0x18] element slots, dispatching on [elem+0x3C]: 0x16->0x14039258, 0x17->0x14039110, 0x18->0x140390BF. Tag-23 family (0x16/0x17), not the full 51-tag table.",
+    "0x16_ARM": "Writes constant 3 to [esi*8+0x14089744] and the element's [eax+0x48] stored handle to [esi*8+0x14089740]. Those are the STAGING GLOBALS from AddPerson_2 (0x14089740/48/68/70/78 family, iter-400): tag-0x16 elements route their string handle into the script-facing staging slots.",
+    "0x17_ARM": "Consumes [edx+0x48] via iface [edx+0x410]+0x14 (same vtable slot as 0x1403A010 head arm), then iterates the same slots calling 0x1403A914 per element and storing float bits + handle into the SAME staging globals [esi*8+0x14089740/44] (0xFFFFFFFF marker on null).",
+    "IFACE_410": "45 op_str hits for disp 0x410: [esi+0x410] reads cluster in 0x1403Axxx (node consumer), [ebp+0x410] in 0x1403Bxxx, [eax+0x410] pushes at 0x1403D1D4/0x1403D241. Single writer found: 0x1403D944 [edi+0x410]=first arg. So +0x410 is set by the post-parse walker and read by the tag-23 consumer loop - same object lifetime, not yet a named type. Vtable identity still open.",
+    "TAG22_ARM_CONFIRMED": "0x1403A18D re-disassembled this turn (fld [0x14090560]=0.0, ret). Both arms confirmed from bytes + disassembly.",
+    "NEXT": "0x1403A914 per-element callee; vtable type behind [esi+0x410].",
+    "CLASSIFICATION": "PROVEN_STATIC (pedis; head-walk discipline: 0x14039100 is mid-function desync, real head below 0x14039000)."
   }
 }
