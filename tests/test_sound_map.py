@@ -56,6 +56,14 @@ class TestSoundMap(unittest.TestCase):
         self.assertEqual(track_at(recs, 194, 189, 'environment'),
                          'sounds\\globalmap\\effects\\sealoop')
         self.assertIsNone(track_at(recs, 194, 189, 'bogus_kind'))
+        # every path resolves to real bytes (extensionless + .ogg alike)
+        sounds = sounds_pak()
+        music = Pak(os.path.join(BASE, 'music.pak'))
+        for kind, _x, _y, _r, path in recs:
+            pak = music if path.startswith('music') else sounds
+            raw = resolve(pak, path)
+            self.assertIsNotNone(raw, path)
+            self.assertGreater(len(raw), 100000, path)
 
     def test_missing_key_returns_none(self):
         self.assertIsNone(resolve(sounds_pak(), 'sounds\\ui\\nope'))

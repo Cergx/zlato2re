@@ -3995,5 +3995,10 @@
     "PORT": "sound_map.parse_soundmap/track_at/load_soundmap: // strip, 4-int grammar, malformed skip; rect-hit first-match (circle-vs-rect UNKNOWN). 6 records: 3 environment + 3 music. gl03 r=200 overlaps gl01/ocean - tested honestly, not as silence.",
     "TESTS": "test_global_soundmap_regions (2 centers, far-field None, environment kind-gate, bogus-kind None). Floors: sound_map 7, person 30 (pre-existing drift). Suite TOTAL 91 OK.",
     "CLASSIFICATION": "PORT on PROVEN_STATIC grammar."
+  },
+  "PORT__SOUNDMAP_PATHS_RESOLVE_TO_BYTES__ALL_6": {
+    "ADVISORY": "Valid: path-string assertions can't catch typos. Extended the regions test: all 6 soundmap paths resolve to real bytes via resolve() - extensionless env loops (sealoop 911496B, dayloop2 3244552B, water 1212768B) + 3 .ogg music tracks (1.2-1.7MB).",
+    "NEGATIVE": "In-level ambience hunt: 9/59 locations stems 'matched' text scripts but spot-checks are substrings (tribes.scr 'amba' is a tribe name, not amb.wav). In-level keying stays UNKNOWN - no false claim.",
+    "CLASSIFICATION": "PORT hardening + honest negative."
   }
 }
