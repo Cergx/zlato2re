@@ -4339,5 +4339,10 @@
     "POLICY_NOTE": "Same-level preference over 61 multi-dir basenames is a census convenience: 136/455 trigger targets differ by duplicate choice (AUDIT__TRANSFER_POLICY_SENSITIVITY). Shape asserts (176/175/1) are policy-invariant; per-target identities are not native-proven. level_transfers() is test-local census, not port behavior.",
     "FLOOR_NOTE": "FLOORS dict was never alpha-sorted (compositor/dialogue/movement grouping); transfers placement is behavior-neutral dict lookup. No reorder for cosmetic alpha.",
     "CLASSIFICATION": "Qualification (append-only, prior entry stands as shape)."
+  },
+  "STATIC__TRIGGERS_HAVE_NO_SEF_GEOMETRY__WIRING_BLOCKED": {
+    "CENSUS": "0/1381 trigger records carry position (parse_persons over every triggers: section, 259 .sef). Exit geometry must come from BLK_DOOR/TDSC attachment, which is explicitly out of scope (dialogue_render/input_play docstrings). Transfer wiring is therefore BLOCKED by scope, not effort.",
+    "VISUAL": "Slice review l1_3 + l6_2 rendered headlessly this turn: zero magenta, zero markers, persons/shadows/anchors correct. No visible defect found.",
+    "CLASSIFICATION": "PROVEN_STATIC (corpus census) + visual review."
   }
 }
