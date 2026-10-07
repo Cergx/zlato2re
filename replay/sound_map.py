@@ -57,7 +57,7 @@ def vo_for_dialogue_ref(sounds_pak, ref):
 
     Script refs carry the NPC dir in NATIVE case (Kotar) while the pak
     stores lowercase (kotar): exact resolve() hits 0/26 Kotar refs.
-    Lowercase-first, exact fallback; None only when both miss.
+    Exact first, lowercase fallback; None only when both miss.
     Bare 'Hero' (no backslash) is the player line: no file, None.
     """
     back = chr(92)
@@ -72,7 +72,6 @@ def vo_for_dialogue_ref(sounds_pak, ref):
     if low in names:
         return sounds_pak.read(low)
     return None
-
 
 
 def anim_sfx(sounds_pak, creature, anim):

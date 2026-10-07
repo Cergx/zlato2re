@@ -31,6 +31,7 @@ class TestSoundMap(unittest.TestCase):
         raw = resolve(sounds_pak(), 'sounds\\ui\\panel\\inventory')
         self.assertIsNotNone(raw)
         self.assertEqual(raw[:4], b'RIFF')
+
     def test_dialogue_ref_case_folds_to_bytes(self):
         """Native-case 'Kotar\\da.ogg' hits lowercase pak bytes (OggS)."""
         sp = sounds_pak()
@@ -39,7 +40,6 @@ class TestSoundMap(unittest.TestCase):
         self.assertEqual(raw[:4], b'OggS')
         self.assertIsNone(vo_for_dialogue_ref(sp, 'Hero'))
         self.assertIsNone(vo_for_dialogue_ref(sp, 'Nope\\nope.ogg'))
-
 
     def test_vo_for_sef_resource_kotar(self):
         """L1_3.P1_Kotar bridges to the kotar VO dir (join proof)."""
