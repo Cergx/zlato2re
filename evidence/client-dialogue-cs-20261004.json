@@ -4455,5 +4455,11 @@
     "A4_TRACE": "+0xA4 has 12 anim-region sites, ALL readers (entry select, x20/x9 strides); only writers are zeroing init/ctor (0x1207D222/0x1207D87F). Nonzero +0xA4 comes from outside 0x1207Dx = Server state dispatch (ledger-covered 16-way). Facing does not enter entry-select Client-side.",
     "STRIDE_NOTE": "bg_38 imul-200 hit 0x120A7632 is divmod-200 (mul 0x51EB851F>>6) in unrelated 0x120A7x code, not the frame-table writer. The idx*200 lea-chain at 0x1202E288 (200-byte frame records) stands; writer unlocated.",
     "CLASSIFICATION": "Correction (live re-read + advisory). Facing-row parking stands via the 5-hop chain, not via this copy."
+  },
+  "STATIC__FRAME_TABLE_SERVICE_ALLOCATED__PLUS34": {
+    "WRITER": "0x1202EEF8: [person+0x97D8]=eax where eax=iface [edx+0x34] on service [0x12110F3C]-obj, arg=[0x121103E0]+0x22C (pre-resolved by 0x12022838).",
+    "READERS": "0x1202E26F/E2AC/E2F4: idx*200 + [person+0x97D8] into blit 0x1201996C / resolver 0x1200D7F0. 200-byte frame records confirmed at all 3 use sites (lea-chain x25/x200).",
+    "READING": "Frame table is service-allocated per person at load, not a static layout: resolve-by-key (0x12022838) then fill via iface +0x34. Fill order (row-major? record-exact?) is a runtime heap question - static chain ends here. Port's sequential person_cell_for remains the natively-supported behavior.",
+    "CLASSIFICATION": "PROVEN_STATIC (Client image reads)."
   }
 }
