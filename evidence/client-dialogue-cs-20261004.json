@@ -4492,5 +4492,11 @@
     "READING": "Frame records are vtable-leading objects (fill impl polymorphic behind +0x34 service), not plain structs. Static field map now: +0= vtable, +0x9C..+0xB8 rect words, +0xB4/+0xB8 into blit SetRects. Fill order/content stays host-side (OPEN trigger stands).",
     "SUITE": "Full run_all.py 147 OK alongside this read.",
     "CLASSIFICATION": "PROVEN_STATIC."
+  },
+  "PORT__ROW_MAJOR_MARKED_ASSUMPTION__PERSON_FRAME": {
+    "CHANGE": "replay/scene_render.py person_frame: row-major crop now labeled PORT ASSUMPTION with pointer to OPEN fill-order trigger; behavior unchanged.",
+    "WHY": "Native frame records are service-filled objects (STATIC__FRAME_RECORDS_ARE_OBJECTS); in-sheet order is host-side UNKNOWN. Port must not present row-major as contract.",
+    "PROOF": "tests/test_person_placement.py ALL PASS after edit (edit initially dropped px=im.load(), caught by tests, restored, re-verified).",
+    "CLASSIFICATION": "Port hardening (comment-only)."
   }
 }

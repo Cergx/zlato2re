@@ -541,6 +541,11 @@ def person_frame(pak, res_name, anim=None, cell=None):
         return None
     im = Image.new('RGBA', (fw, fh), (0, 0, 0, 0))
     px = im.load()
+    # Row-major crop (cell % cols, cell // cols) is a PORT ASSUMPTION, not a
+    # native contract: Client frame records are service-filled vtable objects
+    # (STATIC__FRAME_RECORDS_ARE_OBJECTS), fill order host-side UNKNOWN.
+    # Sequential advance matches the native stride+wrap; in-sheet (x, y)
+    # order is unverified - see OPEN fill-order trigger in the ledger.
     ox, oy = (cell % cols) * fw, (cell // cols) * fh
     for y in range(fh):
         for x in range(fw):
