@@ -4140,5 +4140,10 @@
     "CENSUS": "1154/1154 tag-22 *.ogg refs across all 555 .cs resolve to bytes via vo_for_dialogue_ref (case-fold). Zero misses corpus-wide - the fold is not a Kotar special case, it is the universal rule.",
     "GAP": "No consumer wires it: says()/render_lines() surface is_prose TEXT (Cyrillic); the .ogg refs are filtered out before any VO lookup. Text-to-voice line alignment (which text node pairs with which VO ref) is UNKNOWN - a says_with_voice join would need that mapping, not just ref resolution.",
     "CLASSIFICATION": "PROVEN_STATIC (1154/1154 census); UNKNOWN for text-VO alignment."
+  },
+  "STATIC__VO_REFS_ARE_SIBLINGS_NOT_CHILDREN__NO_PAIRING": {
+    "FINDING": "Kotar tag-22 .ogg nodes sit between tag-23 control nodes (LastPhrase/LastAnswer/result) - siblings in a flat stream, not children of a text node. Neighbors of zdes_ja/ja_dazhe_ne/talec refs are all control identifiers, never prose. There is NO node-level text<->VO pairing in the .cs: the engine must pair them by dialogue-state machine position at runtime (which answer-path is active), not by static adjacency.",
+    "CONSEQUENCE": "The advisory's wire-up (VO bytes alongside text in render_lines) would FABRICATE pairs the format does not contain. Correct scope: vo_for_dialogue_ref resolves single refs (done, 1154/1154); line-level pairing needs the runtime dialogue-state path, which is a separate RE target. No wiring - honestly blocked, not deferred.",
+    "CLASSIFICATION": "PROVEN_STATIC (node neighborhoods); UNKNOWN for runtime pairing rule."
   }
 }
