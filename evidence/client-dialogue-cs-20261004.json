@@ -5006,5 +5006,15 @@
     "derived_from": [
       "runs/20261007-dialog-probe/clickmap.json"
     ]
+  },
+  "RUNTIME__ATTACH_AFTER_ARRIVAL_CLEAN__DEBUGGER_BLOCKS_ACCEPT_TRANSITION": {
+    "confidence": "PROVEN_RUNTIME",
+    "experiment": "Same settle-aware recipe WITHOUT debugger, then DebugActiveProcess + byte reads + detach",
+    "result": "step-2 diff 0.04 (gameplay reached); attach True; target bytes match on-disk; detach clean; game alive and gameplay kept (0.08). The settle-aware INT3 run with the debugger held from launch FAILED the same accept (29.57).",
+    "reading": "The debugger being held from launch correlates with failure of the accept transition, while the same settle-aware inputs reach gameplay without it; input delivery and recipe are exonerated for the observed difference. The mechanism is not established. Post-arrival attach/detach is clean and lossless, so INT3 can be armed AFTER gameplay: next run drives to gameplay debugger-free, attaches, arms INT3, then drives a gameplay click toward Kotar dialogue and breaks on the phrase-index load.",
+    "run_dir": "runs/20261007-dialog-probe (attach_after_arrival.py + attach_after_arrival.json + screenshots/arrival_gameplay.png)",
+    "derived_from": [
+      "runs/20261007-dialog-probe/attach_after_arrival.json"
+    ]
   }
 }
