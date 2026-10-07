@@ -4120,5 +4120,10 @@
     "BODY": "0x1207DB14 (SEH, 0x120 frame): (1) bitmask gate - test [ecx+0xA8],index-arg, miss falls to 0x1207DB6E fail-ret; (2) LINEAR SEARCH over [ebx] table (len-prefixed entries, stride ecx+4) for index match; (3) alloc via 0x12003F58(0,0,1,0xC8) + 0x12019E44, store to [arg+0x14 slot]; (4) sheet load: persons\\\\%s\\\\animation\\\\%s (0x121299B0) via retry-loader, decode via 0x12015C04 (args 1, 0xFF00FF=magenta key, global+0x4740); (5) copy 6 dwords [edx..+0x14] into slot struct [+0x18..+0x14]. Returns 1.",
     "SLOTS": "Slot struct gets sheet geometry at +0x18/+0x4/+0x8/+0xC/+0x10/+0x14 - the GRID the renderer tiles. No pad-record field read in the binder either: geometry comes from the SHEET via 0x12015C04, consistent with port's person_grid sheet-first behavior.",
     "CLASSIFICATION": "PROVEN_STATIC (full body, fmt VA, call targets)."
+  },
+  "AUDIT__SHEET_GATE_NEVER_FIRES__912_OF_912_AGREE": {
+    "ADVISORY_CHECK": "Advisory VALID: converging, not conflicting. Sharpened live: the sheet gate in person_grid (rec accepted only on exact dims match) fires 0 times across all 912 record/sheet pairs - pad_record and sheet agree everywhere. So port's pad-first-with-sheet-gate and native's sheet-sole-source are OBSERVATIONALLY IDENTICAL on the corpus; the gate is a no-op safety net, not a stricter policy.",
+    "STANDS": "No code change (gate costs nothing, guards future corpus drift). Sheet primacy corroborated both sides.",
+    "CLASSIFICATION": "PROVEN_STATIC (912/912 agreement census)."
   }
 }
