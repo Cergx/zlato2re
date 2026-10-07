@@ -118,11 +118,13 @@ class TestDialogueCorpus(unittest.TestCase):
         self.assertEqual(fb, 1)
         self.assertEqual(miss, 0, bad[:10])
 
-    def test_tag22_spoken_text_covers_361_of_555(self):
-        """Tag-22 (spoken text) exists in 361/555; 194 are text-less
-        control skeletons (demon.d1 class: tags 7/23/24/48/49/50, dword
-        links, no strings). Any dialogue_head wiring must handle the
-        text-less class explicitly, not assume tag-22."""
+    def test_tag22_string_presence_covers_361_of_555(self):
+        """Non-empty tag-22 strings exist in 361/555 containers.
+
+        Tag 22 is a generic string-value tag, not a spoken-text contract.
+        The other 194 may contain tag-23 strings; absence of tag 22 does
+        not establish absence of text or an external text source.
+        """
         from dialogue_render import load_dialogue, decode
         sp = Pak(os.path.join(BASE, 'scripts.pak'))
         keys = [k for k in sp.by_name if k.endswith('.cs')]

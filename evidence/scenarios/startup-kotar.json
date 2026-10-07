@@ -1,0 +1,35 @@
+{
+  "id": "startup-kotar",
+  "scope": "Text coverage at the observed first dialogue checkpoint; not execution-equivalent script-state replay or whole-frame fidelity.",
+  "derived_from": ["runs/20261005T091337.214293Z-input-94cd7549/manifest.json", "evidence-adjacent/native_gameplay.png", "evidence/client-dialogue-cs-20261004.json#MILESTONE__LEVEL_IS_L1_3__PROVEN_BY_CORE_SCR__THE_KOTAR_TRIGGER"],
+  "native": {
+    "status": "PROVEN_RUNTIME",
+    "binary_identity": {"Client.dll": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"},
+    "starting_state": "Main menu -> Play -> accept default character; no starting save. Full quest state was not captured.",
+    "inputs": [
+      {"checkpoint_monotonic_s": 53.978, "action": "DRAG", "client_point": [768, 147], "hold_s": 0.35},
+      {"checkpoint_monotonic_s": 71.402, "action": "DRAG", "client_point": [868, 725], "hold_s": 0.35}
+    ],
+    "input_time_note": "Times are recorded post-input checkpoint times, not exact input timestamps.",
+    "checkpoint": {
+      "screenshot": "evidence-adjacent/native_gameplay.png",
+      "screenshot_sha256": "6018678460ba33a3bd49b5bfeae1d7ad1599c61ef492ec4d068b4d5791d98ca7",
+      "dimensions": [1024, 768],
+      "speaker": "Верховный Жрец Котар",
+      "visible_text": ["Доброе утро, Вертас. Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь.", "Я слушаю."],
+      "transcription_note": "Manually read from the pinned native screenshot; first item is speech, second is the numbered reply. Line wrapping and reply numbering excluded. Player name is fixture-specific.",
+      "player_position": null,
+      "player_facing": null,
+      "inventory_delta": null,
+      "script_state": null
+    },
+    "filesystem_diff": {"status": "PARTIAL", "observed": "dxwnd.log modified; see raw manifest game_artifacts. No complete external-write census in this capture."},
+    "cleanup": {"disposable_reset_after": true, "hkcu_restored": true, "cleanup_errors": [], "source": "raw manifest; not a fresh runtime cleanup observation"}
+  },
+  "port": {
+    "level": "l1_3",
+    "backend": "replay.interaction.dialogue_for_level",
+    "scripts_pak_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "comparison_note": "This is the current UI text source, not a dialogue VM. Check whether it can supply the observed strings; no fabricated speaker, choice execution, player state or camera alignment."
+  }
+}

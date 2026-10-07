@@ -1,0 +1,47 @@
+{
+  "scenario": "startup-kotar",
+  "scope": "Text coverage at the observed first dialogue checkpoint; not execution-equivalent script-state replay or whole-frame fidelity.",
+  "derived_from": [
+    "runs/20261005T091337.214293Z-input-94cd7549/manifest.json",
+    "evidence-adjacent/native_gameplay.png",
+    "evidence/client-dialogue-cs-20261004.json#MILESTONE__LEVEL_IS_L1_3__PROVEN_BY_CORE_SCR__THE_KOTAR_TRIGGER"
+  ],
+  "native_checkpoint": {
+    "screenshot": "evidence-adjacent/native_gameplay.png",
+    "screenshot_sha256": "6018678460ba33a3bd49b5bfeae1d7ad1599c61ef492ec4d068b4d5791d98ca7",
+    "dimensions": [
+      1024,
+      768
+    ],
+    "speaker": "Верховный Жрец Котар",
+    "visible_text": [
+      "Доброе утро, Вертас. Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь.",
+      "Я слушаю."
+    ],
+    "transcription_note": "Manually read from the pinned native screenshot; first item is speech, second is the numbered reply. Line wrapping and reply numbering excluded. Player name is fixture-specific.",
+    "player_position": null,
+    "player_facing": null,
+    "inventory_delta": null,
+    "script_state": null
+  },
+  "port_checkpoint": {
+    "dialogue_lines": [],
+    "scripts_pak_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "backend": "replay.interaction.dialogue_for_level"
+  },
+  "diff": {
+    "classification": "CONTENT_GAP",
+    "missing_current": [
+      "Доброе утро, Вертас. Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь.",
+      "Я слушаю."
+    ],
+    "extra_current": [],
+    "matched_count": 0,
+    "native_count": 2,
+    "port_count": 0
+  },
+  "limitations": [
+    "Coverage comparison only; native script selection/state not replayed.",
+    "No inferred text/VO pairing, speaker attribution or pixel alignment."
+  ]
+}

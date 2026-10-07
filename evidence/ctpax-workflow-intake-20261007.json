@@ -1,0 +1,94 @@
+{
+  "milestone": "Bounded independent-reference intake and consumed scenario-oracle/workflow upgrade; return to startup-dialogue playable gap.",
+  "stop_condition": "Reference source inspection plus two-PAK differential and a 23-real-fixture CSX comparison; disagreements reduced to first divergent prefill state, not an open-ended archaeology branch.",
+  "confidence": "CORRELATION",
+  "reference": {
+    "provenance": "evidence/ctpax-pak-intake-20261007.json",
+    "upstream": "https://www.ctpax-x.org/index.php?goto=files&lang=en&show=136",
+    "snapshot_unchanged": true,
+    "supplied_binary_executed": false,
+    "lineage": "Independent historical clue source; no shared TS/C# ancestry established; no native-proof promotion."
+  },
+  "pak": {
+    "report": "evidence/ctpax-pak-intake-20261007.json",
+    "method": "Independent BMS source transcription; trusted QuickBMS was not found in PATH or scoped project tool directories, so no supplied BAT/BMS execution. No tool downloaded.",
+    "exact_entries": 5526,
+    "scope": [
+      "scripts.pak:4485",
+      "engineres.pak:1041"
+    ],
+    "control": "Append one byte to current scripts\\ally_sprite.scr read in memory: 1 CONTENT_MISMATCH/4484 EXACT; restore:4485 EXACT. Actual extraction/path-normalization behavior of QuickBMS is outside scope."
+  },
+  "csx": {
+    "report": "evidence/ctpax-csx-intake-20261007.json",
+    "real_fixtures": 23,
+    "real_rgba_exact": 21,
+    "mismatches": [
+      {
+        "entry": "engineres\\gpanel\\anim\\bar_ap.csx",
+        "pixels": 67886
+      },
+      {
+        "entry": "engineres\\interface\\console_fon.csx",
+        "pixels": 2
+      }
+    ],
+    "first_semantic_divergence": "Prefill initialization (reference palette fallback vs port raw BGRA fill); skipped pixels expose it. Run opcodes/previous-pixel default agree on this bounded sample.",
+    "synthetic_controls": "Unmatched low fill retained as palette index; deliberate naive-index0 mutation RED/restored compiled GREEN. Alpha-only export control ndiff1/maxdelta170.",
+    "native_prefill_semantics": "UNKNOWN; reference behavior not adopted."
+  },
+  "workflow": {
+    "policy": "docs/AUTONOMOUS_WORKFLOW.md",
+    "infrastructure_choice": "Minimum consumed scenario checkpoint oracle; existing captures, corpus readers, replay source reused. No parallel contract-ledger or Ghidra architecture migration."
+  },
+  "live_gap": {
+    "scenario": "evidence/scenarios/startup-kotar.json",
+    "diff": "evidence/scenarios/startup-kotar-diff.json",
+    "native_confidence": "PROVEN_RUNTIME from existing pinned screenshot/input capture, not a new native run",
+    "port_observation": "Actual replay.interaction.dialogue_for_level(scripts.pak,l1_3) returns no lines; two observed native speech/reply strings missing.",
+    "limits": "Text coverage only; not equivalent dialogue VM execution or complete native-vs-port state/pixel fidelity.",
+    "regression": "tests/test_scenario_oracle.py",
+    "mutation": "Erase missing-text computation in compare_text.__code__: test RED1failure; restore:GREEN1pass."
+  },
+  "withdrawal": {
+    "old_key": "PORT__TAG22_COVERS_361_OF_555__TEXTLESS_CLASS",
+    "replacement": "CORPUS__TAG22_STRING_PRESENCE_361_OF_555",
+    "reason": "Tag22 absence does not classify spoken text; demon.d1 has50tag23 strings. Census361/555 retained, semantic overclaim withdrawn."
+  },
+  "verification": [
+    {
+      "command": "python tools/ctpax_pak_compare.py --output evidence/ctpax-pak-intake-20261007.json runtime/original-game/Data/scripts.pak runtime/original-game/Data/engineres.pak",
+      "result": "exit0;5526EXACT"
+    },
+    {
+      "command": "python tools/csx_ctpax_diff.py --out runs/20261007-ctpax-verified --fixtures 23",
+      "result": "exit0;24/24 compiled-vs-transcription;21/23 real exact;synthetic assertion GREEN"
+    },
+    {
+      "command": "python tools/csx_ctpax_diff.py --out reference/external/gltools --fixtures 1",
+      "result": "exit2;immutable destination rejected before writes"
+    },
+    {
+      "command": "python tools/scenario_oracle.py --output evidence/scenarios/startup-kotar-diff.json",
+      "result": "exit1 expected CONTENT_GAP; native2,port0"
+    },
+    {
+      "command": "python -m unittest discover -s tests -p test_dialogue_corpus.py -v",
+      "result": "3PASS"
+    },
+    {
+      "command": "python tests/test_scenario_oracle.py",
+      "result": "1PASS"
+    },
+    {
+      "command": "python tests/run_all.py",
+      "result": "159PASS;173.46s"
+    },
+    {
+      "command": "python tools/validate_evidence.py",
+      "result": "916 evidence files;0failures"
+    }
+  ],
+  "safety": "No GoldenLand/DXWnd launch, input, protected-install mutation, imported binary execution or reference writes. C compiled only from project-local copied/adapted harness; controllable outputs under runs/. Pre-existing charter changes and untracked reference remain outside commit.",
+  "next": "Recover native startup-Kotar displayed speech/reply buffer and producer/lookup with controls; implement minimal native-selected dialogue contract plus observing/mutation regression."
+}
