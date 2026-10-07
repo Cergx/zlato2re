@@ -4070,5 +4070,10 @@
     "WITHDRAWN": "The 'downstream readers at 0x14042FD0/FDA/FEE/FF8' half is WITHDRAWN: those offsets are the same BF-imm32 mid-instruction artifact class (bytes show push/xor/mov-bss-zeroing of a neighboring function head, not facing reads). Reader identification needs function-head walking from each site, not assumed.",
     "NEXT": "Head-walk from the slot2 code-refs (0x14041A64 writer + any true readers of 0x140892C8) to find the facing consumer.",
     "CLASSIFICATION": "STRONG_INFERENCE for slot; UNKNOWN for consumer."
+  },
+  "STATIC__EXE_HAS_NO_FACING_STRINGS__PACKED_HOST_ONLY": {
+    "ADVISORY_CHECK": "Both advisories VALID: ledger already proves zero Server readers (write-only + zeroing site), and the exe scan closes the remaining static host: 0 refs to add_person/direction/facing/DOWN_RIGHT in GoldenLand.exe (372736B, host-only per iter 361-363: imports only KERNEL32/USER32/ADVAPI32/DINPUT/WS2_32, PACKED so file VAs invalid anyway).",
+    "CLOSED": "Static facing-consumer RE is now exhausted on ALL THREE images (Server: write-only; Client: string-free; exe: string-free packed host). No re-scan owed. Remaining discriminant is RUNTIME ONLY: memory watch on slot2 0x140892C8 during spawn, or controlled facing screenshot.",
+    "CLASSIFICATION": "PROVEN_STATIC negative (three images)."
   }
 }
