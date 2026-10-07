@@ -4020,5 +4020,11 @@
     "PROBE": "DOWN_LEFT/DOWN_RIGHT live at file 0x82ee8+ in Server.dll but rva 0x82ee8 falls in NO section (.rdata ends 0x79000, .data starts 0x79000... wait .data is 0x79000-0x80000 - 0x82ee8 IS inside .data 0x79000-0x80000). Immediate-scan for the VA found 0 code xrefs: direction strings are read by the script PARSER (string compare at load), not referenced as immediates by render code.",
     "READ": "Direction is consumed at .sef parse time into a spawn field. No native consumer resolves direction->row in Server code reachable by immediate scan. Facing->row stays UNKNOWN; the decisive experiment must be runtime (controlled observation) or Client.dll-side.",
     "CLASSIFICATION": "STRONG_INFERENCE (zero-xref with section-mapped caveat: immediates could hide behind register loads - not yet a proven negative)."
+  },
+  "STATIC__DIRECTION_CONSUMER_NEGATIVE_BOTH_DLLS__RUNTIME_NEXT": {
+    "ADVISORY_CHECK": "First advisory VALID and now closed: 10732 HIGHLOW fixups scanned, 0 point into the direction string block (0x14082be4-0x14082f10); RVA-form refs also 0. But per second advisory, the evidence already carried this at the right level - now upgraded from STRONG_INFERENCE to a PROVEN_STATIC negative on both ref forms.",
+    "CLIENT_LEG": "Client.dll (disposable, base 0x12000000) contains NO direction/facing tokens at all (DOWN_RIGHT/DOWN_LEFT/UP_LEFT/DOWN/direction/facing all ABSENT) - the renderer never sees direction strings. Direction dies at Server parse into a numeric spawn field; no string-keyed row select exists in either DLL.",
+    "NEXT": "Only remaining discriminant is runtime observation (controlled facing screenshot) - static RE of direction->row is exhausted on both DLLs.",
+    "CLASSIFICATION": "PROVEN_STATIC negative (both DLLs, both ref forms)."
   }
 }
