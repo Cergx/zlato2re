@@ -4720,5 +4720,19 @@
     "derived_from": [
       "runtime/original-game/Client.dll"
     ]
+  },
+  "STATIC__SERVER_DIALOG_LOAD_0x14043EAC__CS_AND_SCR_TEMPLATES_AND_BUS_NOTIFY": {
+    "confidence": "PROVEN_STATIC",
+    "module": {
+      "file": "runtime/original-game/Server.dll",
+      "runtime_base": "0x14000000"
+    },
+    "loader": "OpenDialog region entry 0x14043EAC (SEH frame): formats scripts\\dialogs\\%%s.cs (0x14043EE2, template 0x14091C8C) and scripts\\dialogs\\%%s.scr (0x14043EF4, template 0x14091CA4) from the caller key, opens via CreateFileA-equivalent (*0x1407701C), parses (0x14038C54/0x14038958/0x14038AF0/0x14038920), then notifies the world bus [0x14088E24] (*+0x4 / *+0x8) so Client learns the open dialogue",
+    "lastphrase_site": "0x14043220-function: pushes LastPhrase literal (0x14091C64) with a float arg into interface call *0x1C(eax) (0x14043254..0x14043269) — the Server-side LastPhrase/LastAnswer handle producer feeding the same bus path",
+    "method": "VA-correct xref scan at runtime base 0x14000000 (2 xrefs each for the .cs template and the CBDialogServer::OpenDialog tag; 1 for LastPhrase) + llvm-objdump disassembly",
+    "not_claimed": "Which bus message carries phrase index 0x40A2 to the Client dispatcher, and the exact bus-codec field layout, remain UNKNOWN. No port change in this entry.",
+    "derived_from": [
+      "runtime/original-game/Server.dll"
+    ]
   }
 }
