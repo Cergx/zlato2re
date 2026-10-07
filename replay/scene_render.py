@@ -106,6 +106,8 @@ class Scene:
         change to the scale.
         """
         for m in self.PERSON_RE.finditer(text):
+            from script_parser import resolve_direction as _resolve_dir
+            _facing = m.group(5)
             self.persons.append({'resource': m.group(2),
                                  'x': int(m.group(3)),
                                  'y': int(m.group(4)),
@@ -113,7 +115,12 @@ class Scene:
                                  # carries these verbatim. Which sprite cell
                                  # a facing maps to is still UNKNOWN, so
                                  # nothing in the renderer branches on it yet.
-                                 'facing': m.group(5),
+                                 'facing': _facing,
+                                 # Native int (PROVEN 0x1401FB1C ladder,
+                                 # called at AddPerson_2+0xF5): observable,
+                                 # no row mapping invented.
+                                 'facing_id': _resolve_dir(
+                                     _facing.encode('ascii', 'replace')),
                                  'name': m.group(6),
                                  'type': m.group(7)})
         return self.persons
@@ -716,9 +723,12 @@ def load_scene(pak_levels, level_name, pak_pack, scripts_pak=None,
                 if (_res, _pos[0], _pos[1]) in _seen:
                     continue
                 _seen.add((_res, _pos[0], _pos[1]))
+                from script_parser import resolve_direction as _resolve_dir2
                 scene.persons.append({'resource': _res,
                                       'x': _pos[0], 'y': _pos[1],
                                       'facing': _dir, 'name': _dname,
+                                      'facing_id': _resolve_dir2(str(_dir).encode(
+                                          'ascii', 'replace')),
                                       'type': _tribe,
                                       'display_name': _dname,
                                       'scr_dialog': _dlg,

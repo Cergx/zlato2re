@@ -4206,5 +4206,10 @@
     "ADVISORY_CHECK": "Floor advisory STALE (already 1, suite 96). Speed advisory REJECTED on measurement: full 2502-file sweep runs in 0.15s - no speed case for narrowing to a pinned subset. A pinned-subset test would WEAKEN the contract (a dropped tag in any of 2501 unpinned files goes green); the sweep's value is exactly its completeness (this session's own history: silent narrowings caught by corpus tests).",
     "STANDS": "Full sweep kept. No change.",
     "CLASSIFICATION": "Audit (timed run)."
+  },
+  "PORT__FACING_ID_WIRED__NATIVE_INT_OBSERVABLE": {
+    "PORT": "scene.persons records carry facing_id (resolve_direction bytes->int, clockwise 0..7, unknown->0) at BOTH sites (script RS_AddPerson + sef supplement). Matches native (AddPerson_2 stores int to [0x140893EC] via 0x1401FB1C). No row mapping invented - renderer still state-driven; the int is observable + guarded.",
+    "TESTS": "test_facing_id_matches_native_ladder_and_rejects_garbage (ladder, garbage->0, every corpus person has one, DOWN_RIGHT-heavy). Floor 31. Suite TOTAL 97 OK.",
+    "CLASSIFICATION": "PORT of PROVEN_STATIC consumer (0x1401FB1C ladder + AddPerson_2 call site)."
   }
 }

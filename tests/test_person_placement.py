@@ -887,6 +887,31 @@ def test_rs_addperson_facing_name_and_type_are_recovered_not_discarded():
     assert len(facings) >= 4, 'only %d distinct facings: %r' % (
         len(facings), facings.most_common())
 
+
+def test_facing_id_matches_native_ladder_and_rejects_garbage():
+    """facing_id is the PROVEN 0x1401FB1C int (clockwise 0..7), not a guess.
+
+    UP=0 UP_LEFT=1 LEFT=2 DOWN_LEFT=3 DOWN=4 DOWN_RIGHT=5 RIGHT=6 UP_RIGHT=7;
+    unknown/case-wrong aliases 0 (native default). Every port person carries
+    one, and the corpus distribution is diagonal-heavy, not uniform.
+    """
+    from script_parser import resolve_direction
+    expect = {'UP': 0, 'UP_LEFT': 1, 'LEFT': 2, 'DOWN_LEFT': 3, 'DOWN': 4,
+              'DOWN_RIGHT': 5, 'RIGHT': 6, 'UP_RIGHT': 7}
+    for tok, want in expect.items():
+        assert resolve_direction(tok.encode()) == want, tok
+    assert resolve_direction(b'north') == 0
+    assert resolve_direction(b'up_left') == 0
+    rows = collect()
+    ids = {}
+    for _level, _n, sc in rows:
+        for p in sc.persons:
+            assert 'facing_id' in p, 'person missing facing_id: %r' % (p,)
+            ids[p['facing_id']] = ids.get(p['facing_id'], 0) + 1
+    assert set(ids) <= set(range(8)), ids
+    assert ids.get(5, 0) > ids.get(0, 0), ('expected DOWN_RIGHT-heavy, got %r'
+                                           % (ids,))
+
 def test_person_name_labels_are_diagnostic_and_observable_when_enabled():
     """The recovered person name is drawn, but ONLY behind a flag.
 
