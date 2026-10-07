@@ -4369,5 +4369,10 @@
     "PORT": "New test_says_returns_names_that_pass_the_filter in tests/test_dialogue.py: ghost says()==['Эдверт','Илон'] (2 names from 2 joined files, not speech). Filler-leakage corner checked first: 0 filler-like strings pass corpus-wide (555 files), so no filter change. Join-break mutation detected; filter-bypass correctly inert here (both pass anyway).",
     "TESTS": "Focused 1 OK. Suite TOTAL 146 OK. Floor dialogue 10.",
     "CLASSIFICATION": "PORT coverage (slice dialogue source pinned as observed)."
+  },
+  "CENSUS__PROSE_RATES__15_OF_10397_TAG22_ZERO_TAG23": {
+    "CENSUS": "555 .cs: tag-22 carries 10397 strings, 15 pass is_prose (0.14%, all NPC names: Эдверт/Илон/Овца/Великий Гродвал/Велес/Кронер/Белобог/Призрак Котара/Старец); tag-23 carries 69236 strings, 0 pass. я-guard fires 0/79633 on shipped data (synthetic-only defense).",
+    "READING": "is_prose is a name detector in practice, not a speech detector: 15/15 prose hits are person names. Consistent with native tag-22 arm ignoring strings and says() returning names. No filter change (guard costs nothing, keep as safety net).",
+    "CLASSIFICATION": "Census (full corpus, live)."
   }
 }
