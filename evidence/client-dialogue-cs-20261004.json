@@ -4216,5 +4216,10 @@
     "ADVISORY_CHECK": "Three advisories demand .upper() before .encode, claiming mixed-case corpus falls to 0. REJECTED on native evidence: the ladder is a proven CASE-SENSITIVE strcmp chain, and AddPerson_2 stages the raw arg with no case fold (iter-400 body read). Corpus is 100% UPPER on both paths (.sef 1356, scripts sample UP_LEFT) - verbatim already hits. Adding .upper() would make mixed-case resolve to 3 where native returns 0: a port DIVERGENCE, not a fix.",
     "TEST_GAP_CLOSED": "Existing test already asserts resolve_direction(b'up_left') == 0 (line 904) - the case-sensitivity contract is pinned. No code change; verbatim stands as native-exact.",
     "CLASSIFICATION": "Audit (native body + corpus census). Advisories rejected with cause."
+  },
+  "PORT__PERSON_CORPUS_PROMOTED__782_SCR_IN_SUITE": {
+    "PORT": "replay/test_person_corpus.py promoted to tests/test_person_corpus.py reading from scripts.pak: 782 persons .scr parse, every res_name present, all 13 scalar keys populated (0 missing corpus-wide).",
+    "TESTS": "1 test, floor 1. Suite TOTAL 98 OK.",
+    "CLASSIFICATION": "PORT coverage (corpus harness promoted)."
   }
 }
