@@ -4095,5 +4095,10 @@
     "TEST": "Per-cycle hypothesis REFUTED: dur*n spans 340-1500 (tb_go) and 680-1700 (tb_stay), no constant. Per-frame supported: dur clusters tightly (mode 85, spread 70-92) while n varies 12/16 - dur is a per-frame quantity independent of frame count.",
     "UNITS": "Still open: 85 per-frame units vs 0.7s gate (~8x). Candidates: 85ms at different rate, ticks of an unknown clock, or speed scalar. Sequencer evidence (0x1207DC60/0x12004880) gates on seconds-float 0.7 - dur never reaches that comparator in any read so far. No wiring until a consumer is found.",
     "CLASSIFICATION": "PROVEN_STATIC (276+276 records); HYPOTHESIS for tick-clock."
+  },
+  "STATIC__CLIENT_ANIM_LOADER_AT_0x1207D894__USES_RETRY_LOADER": {
+    "CHAIN": "Client .pad/tb_stay refs found (1 each: tb_stay 0x121299A0, tb_fun 0x121299A8). tb_stay ref at 0x1207DA6F sits in a loader at 0x1207D894 (SEH, 0x240 frame): pushes res_name (0x12129968) through the RETRY loader 0x120E692A (same loader as the icon pipeline, iter 373), then 0x12129980 through 0x12004B3C, branching to 0x1207D973 on success. Animation load = the same retry-loader idiom as icons.",
+    "DUR": "No dur consumer visible on this path yet - the loader resolves FILES (persons/<res>/<res>.pad, animation sheets), not fields. Dur stays unwired; this entry maps the loader for the future field-consumer hunt.",
+    "CLASSIFICATION": "PROVEN_STATIC (head + call shape + string VAs)."
   }
 }
