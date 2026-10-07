@@ -4135,5 +4135,10 @@
     "PORT": "sound_map.parse/load_locimages + parse/load_region_names (// strip, strict grammars, malformed skip - both 0 nonconforming corpus-wide). 37 pins, 21 labels; L73_A pin + first region asserted; Nope-lookup [] negative.",
     "TESTS": "test_globalmap_pins_and_regions. Floor 9. Suite TOTAL 93 OK.",
     "CLASSIFICATION": "PORT on PROVEN_STATIC grammars."
+  },
+  "CENSUS__ALL_1154_VO_REFS_RESOLVE_AFTER_FOLD__NO_CONSUMER": {
+    "CENSUS": "1154/1154 tag-22 *.ogg refs across all 555 .cs resolve to bytes via vo_for_dialogue_ref (case-fold). Zero misses corpus-wide - the fold is not a Kotar special case, it is the universal rule.",
+    "GAP": "No consumer wires it: says()/render_lines() surface is_prose TEXT (Cyrillic); the .ogg refs are filtered out before any VO lookup. Text-to-voice line alignment (which text node pairs with which VO ref) is UNKNOWN - a says_with_voice join would need that mapping, not just ref resolution.",
+    "CLASSIFICATION": "PROVEN_STATIC (1154/1154 census); UNKNOWN for text-VO alignment."
   }
 }
