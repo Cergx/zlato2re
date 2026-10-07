@@ -4620,5 +4620,10 @@
     "WIRING": "sef scr_inv threaded (inhabitant 8th field) -> person['scr_inv'] -> inv_stock (item-row count via native template path), data only, no display.",
     "PROOF": "l6_2: 44 stocked, 8 script rebels None. New test + fixed 7->8 unpack in display-name test. Full suite 152 OK, floor placement 33.",
     "CLASSIFICATION": "PORT on PROVEN_STATIC joins."
+  },
+  "PORT__TRADE_PANEL_PINNED__64_OBJECTS": {
+    "SHAPE": "trade.scr: 64 objects (43 simple buttons, 14 check buttons, 7 DD containers); 49 art refs, 49/49 resolve into engineres.pak.",
+    "PROOF": "New test_trade_panel_shape_and_art; full suite 153 OK, floor ui_panel 8.",
+    "CLASSIFICATION": "PORT pin (existing grammar)."
   }
 }

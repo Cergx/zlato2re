@@ -71,6 +71,32 @@ class TestUiPanel(unittest.TestCase):
             parse_objects(sp.read('scripts\\ui\\main_menu_obj.scr').decode(
                 'cp1251', 'replace')), [])
 
+    def test_trade_panel_shape_and_art(self):
+        """trade.scr: 64 objects (43 buttons, 14 checks, 7 containers);
+        all 49 art refs resolve into engineres.pak."""
+        import collections
+        sp = scripts_pak()
+        objs = load_ui(sp, 'trade.scr')
+        self.assertEqual(len(objs), 64)
+        self.assertEqual(collections.Counter(
+            o.get('OBJECT_TYPE') for o in objs),
+            {'GUI_SIMPLE_BUTTON': 43, 'GUI_CHECK_BUTTON': 14,
+             'GUI_DD_CONTAINER': 7})
+        base = os.path.join(HERE, '..', 'runtime', 'original-game', 'Data')
+        from pak_reader import Pak as _Pak
+        ep = _Pak(os.path.join(base, 'engineres.pak'))
+        low = {k.lower() for k in ep.by_name}
+        imgs = {v.strip() for o in objs
+                for k in ('IMAGE_BASE', 'IMAGE_LIGHTED', 'IMAGE_PRESSED',
+                          'IMAGE_ADDITIONAL')
+                for v in [(o.get(k) or '')] if v.strip()}
+        self.assertEqual(len(imgs), 49)
+        missing = [v for v in imgs
+                   if v.lower() not in low
+                   and (v + '.csx').lower() not in low
+                   and (v + '.bmp').lower() not in low]
+        self.assertEqual(missing, [])
+
 
     def test_render_panel_slots_and_icons(self):
         """Native-rect slot grids render; icons land in slots 1:1.
