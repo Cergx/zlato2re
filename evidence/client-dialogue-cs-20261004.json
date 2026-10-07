@@ -4473,5 +4473,11 @@
     "READING": "Frame-table service object is seeded once at init from a host-provided struct; the +0x34 fill implementation lives behind that object's vtable (host-side). Static x86 ends: fill order needs a live heap read of the +0x34 callee's writes.",
     "CAVEAT": "Bytes above the writer decode as desync garbage (dec esp / mov esp,imm) - start address is mid-stream; only the writer instruction itself is cited.",
     "CLASSIFICATION": "PROVEN_STATIC (single-writer scan: 81 refs, 80 readers, 1 A3 writer)."
+  },
+  "AUDIT__SINGLE_WRITER_VALIDATED__OPCODE_ANCHORED": {
+    "ANSWERS": "Scanner-validation advisory on STATIC__FRAME_SERVICE_SEEDED_FROM_INIT__0x120CA982.",
+    "METHOD": "Opcode-anchored scan (A1/A3 moffs + 8B0D/890D/C705 with modrm check), not raw-pattern substring. Control: same scan finds the known-positive A1 reader family and 80x 8B0D readers of the same global.",
+    "RESULT": "Exactly 1 A3-writer (file 0xCA981 = VA 0x120CA982) among 81 opcode-anchored refs. Single-writer UPGRADED to PROVEN_STATIC with validated scanner.",
+    "NEXT_RETIRED": "Fill-order runtime NEXT retired to OPEN list: trigger = free desktop + disposable launch, break on the +0x34 callee's heap writes to [person+0x97D8] records (idx*200), dump first 3 records' src-rect words to test row-major fill. No longer carried as live NEXT."
   }
 }
