@@ -1,0 +1,74 @@
+"""Native sound lookup: VO lines, animation sfx, UI clicks.
+
+Native joins (PROVEN_STATIC census): sounds\\dialogs\\<npc>\\<line>.ogg is
+per-NPC per-line VO; sounds\\persons\\<creature>\\<anim>_<n>.wav mirrors
+sprite anim names (attack/die/suffer/tb_fun); sounds\\ui\\** keys to
+PLAY_ON_CLICK paths in ui_panel objects (extensionless in scripts, .wav
+in the pak). No playback here - this module resolves keys to pak bytes so
+a future audio backend (or test) can observe exactly what would play.
+"""
+import os
+
+
+def _norm(key):
+    return key.replace('/', chr(92))
+
+
+def resolve(sounds_pak, key):
+    """Return pak bytes for `key`, trying + .wav/.ogg when extensionless.
+
+    PLAY_ON_CLICK paths omit the extension (sounds\\ui\\panel\\inventory);
+    VO/sfx keys carry it. Returns None when absent (defensive, like the
+    appearance lookup) - never raises KeyError.
+    """
+    key = _norm(key)
+    names = sounds_pak.by_name
+    if key in names:
+        return sounds_pak.read(key)
+    for ext in ('.wav', '.ogg'):
+        if key + ext in names:
+            return sounds_pak.read(key + ext)
+    return None
+
+
+def dialogue_lines(sounds_pak, npc):
+    """Sorted VO keys for one NPC dir (sounds\\dialogs\\<npc>\\) or []."""
+    back = chr(92)
+    prefix = 'sounds' + back + 'dialogs' + back + npc + back
+    return sorted(k for k in sounds_pak.by_name if k.startswith(prefix))
+
+
+def anim_sfx(sounds_pak, creature, anim):
+    """Sorted sfx keys for sounds\\persons\\<creature>\\<anim>_<n>.wav."""
+    back = chr(92)
+    prefix = 'sounds' + back + 'persons' + back + creature + back + anim + '_'
+    return sorted(k for k in sounds_pak.by_name
+                  if k.startswith(prefix) and k.endswith('.wav'))
+
+
+def self_check():
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from pak_reader import Pak
+    base = os.path.join(os.path.dirname(__file__), '..', 'runtime',
+                        'original-game', 'Data')
+    sp = Pak(os.path.join(base, 'sounds.pak'))
+    # UI click: extensionless PLAY_ON_CLICK path resolves to RIFF wav
+    raw = resolve(sp, 'sounds\\ui\\panel\\inventory')
+    assert raw is not None and raw[:4] == b'RIFF', (raw and raw[:4])
+    assert resolve(sp, 'sounds\\ui\\nope') is None
+    # VO: alfey dir non-empty, all .ogg
+    lines = dialogue_lines(sp, 'alfey')
+    assert len(lines) >= 8, len(lines)
+    assert all(k.endswith('.ogg') for k in lines)
+    # anim sfx mirror sprite states
+    sfx = anim_sfx(sp, 'aspid', 'attack')
+    assert len(sfx) >= 2, sfx
+    assert all(k.endswith('.wav') for k in sfx)
+    assert anim_sfx(sp, 'aspid', 'nope_anim') == []
+    print('sound_map self_check OK: UI click RIFF, %d alfey lines, %d aspid sfx'
+          % (len(lines), len(sfx)))
+
+
+if __name__ == '__main__':
+    self_check()

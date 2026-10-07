@@ -3960,5 +3960,10 @@
     "JOINS": "dialogs/<npc> keys to dialogue speakers (nearest_person attribution target has VO); persons/<anim> keys to the SAME anim names as sprite sheets (tb_fun/attack/die/suffer) - audio state machine mirrors the visual one. UI clicks key to PLAY_ON_CLICK paths in ui_panel objects.",
     "NEXT": "Audio is the largest untouched consumer with clean native joins. Port value: dialogue-line VO lookup + anim-state sfx + UI click sounds.",
     "CLASSIFICATION": "PROVEN_STATIC (pak census). Join keys observed, not yet wired."
+  },
+  "PORT__SOUND_MAP__VO_SFX_UI_LOOKUP": {
+    "PORT": "replay/sound_map.py: resolve (extensionless + .wav/.ogg fallback, None when absent), dialogue_lines (per-NPC .ogg), anim_sfx (per-creature per-anim .wav). No playback - key resolution to real bytes. tests/test_sound_map.py: 4 tests (RIFF click, None control, alfey 31 lines, aspid sfx + empty control). Floor 4.",
+    "SUITE": "TOTAL 88 OK, REAL_EXIT=0.",
+    "CLASSIFICATION": "PORT on proven census joins."
   }
 }
