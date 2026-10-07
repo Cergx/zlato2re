@@ -4160,5 +4160,11 @@
     "ADVISORY_CHECK": "Advisory now precise enough to adjudicate: the 96KB CONTAINER__OPCODE_TAGGED_STREAM__DECODED entry HAS the dispatch (0x14090F60, cmp 0x32) and the tag-22 arm (0x1403E155) but NOT the full 51-slot tag->arm map ([25,26..] list absent). f6c7866 contributed the arm census (7 arms, 23+21 shared, tag22/23 sharing). PARTIAL overlap, not re-derivation: dispatch rediscovered, arm map new.",
     "RULE": "No more dispatch entries from either side: dispatch + arm map both recorded. Next is genuinely new ground only: TABLE_B/C arms, LastPhrase state machine, or runtime pairing.",
     "CLASSIFICATION": "Audit (entry-content comparison)."
+  },
+  "RETRACTION__F6C7866_REDUNDANT__FULL_TABLE_SINCE_OCT4": {
+    "ADVISORY_CHECK": "Advisory CORRECT, my two audits wrong. git log -S proves FULL_TABLE__51_OF_51 (same 7 arms, same tag22/23@0x1403E155, same 25-47 no-op range) committed Oct 4 (f8bce39), THREE DAYS before f6c7866 (Oct 7). My 'no TABLE_A entry' searches failed on key-vs-content confusion (I grepped entry KEYS; the map lives INSIDE the 96KB container entry). Both adjudications (9f82309, 76bf82d) are RETRACTED.",
+    "SUPERSEDED": "f6c7866's PAIRING/NEXT + both audits' 'new table' claims. Per advisory, NEXT redirects to the store-arm routing question (line ~3276) - pass-2 0x1403E4D3 alloc+copy path, which decides what the reader KEEPS.",
+    "LESSON": "Search entry CONTENTS (json.dumps values), never keys, when checking prior coverage.",
+    "CLASSIFICATION": "Retraction (commit archaeology)."
   }
 }
