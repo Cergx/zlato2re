@@ -4321,5 +4321,11 @@
     "MDF_CLOSED": ".mdf segment walk returned empty on live bytes ([u32 len][path] hypothesis fails); branch ended per advisory, no contract claimed.",
     "TESTS": "Focused 1 OK. Suite TOTAL 136 OK.",
     "CLASSIFICATION": "PORT coverage (UI click census)."
+  },
+  "PORT__LEVEL_TRANSFER_CONTRACT__176_SCRIPTS_TO_TARGETS": {
+    "CONTRACT": "259 .sef carry 1381 triggers (455 is_transition, all scripted; 447 ANOTHER_LOCATION). 176 tg_exit scripts resolve case-insensitively (refs UPPER, files lower; same-level preferred over 61 multi-dir) to 175 WD_LoadArea(level, entry) + 1 RS_GlobalMap. Port has no transfer action (red dots only); level_transfers() is the static half, input wiring separate.",
+    "MUTATION": "level_transfers->{} breaks all 3 tests. Non-vacuous.",
+    "TESTS": "Focused 3 OK. Suite TOTAL 139 OK.",
+    "CLASSIFICATION": "PORT contract (trigger-to-target map)."
   }
 }
