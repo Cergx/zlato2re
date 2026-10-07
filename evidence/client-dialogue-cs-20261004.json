@@ -4549,5 +4549,12 @@
     "FRAMES": "Entrances fit as RAW PIXELS (323<2016, 339<1472); at 12x9 they are off-map too (323>168 cells). Persons are proven at 12x9 frame (618 census). Frames differ by kind: persons @12x9 cells, entrances @pixels.",
     "READING": "Sub-map-offset hypothesis REFUTED as stated: entrances cannot supply a pack->submap translation between frames they don't share. l29_2.sef persons remain: 1 in-map + 17 off-map, all from the pack-L21_2 sef. Remaining: genuine outliers OR pack-frame placement without translation (engine places by pack coords at runtime). Needs runtime or the pack-frame consumer; static ends.",
     "CLASSIFICATION": "PROVEN_STATIC (sef reads + frame arithmetic)."
+  },
+  "STATIC__SEF_PATH_FROM_LEVEL_PACK_IS_KEY__0x1408FEFC": {
+    "PATHS": "Server .data1 key table: 'levels\\\\single\\\\%s\\\\%s.sef' (0x1408FEDF) + 'levels\\\\multiplayer...' variants. Both take (level, level): the FILE is selected by level name, never by pack value.",
+    "KEYS": "Key order: pack, doors, triggers, cell_groups, points_entrance, persons, name. 'pack:' (0x1408FEFC) parses as a regular key; tag->key sled maps small-int tags to key VAs (0x1401FD30 dispatch).",
+    "READING": "Since the file path ignores pack, the pack value (L21_2) can only inform the coordinate frame or be informational - but its consumer was NOT located (direct xref zero; tag-arm byte hits landed in data). Pack-frame translation stays UNKNOWN; pivot per anti-thrash after 2 failed locator approaches.",
+    "CAVEAT": "0x1403140A/0x14032800 byte-hits decode as desync/data, not code - not cited as consumers.",
+    "CLASSIFICATION": "PROVEN_STATIC (path formats + key order); consumer UNKNOWN."
   }
 }
