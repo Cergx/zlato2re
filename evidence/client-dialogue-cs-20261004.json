@@ -4567,5 +4567,11 @@
     "CHANGE": "add_persons_from_script keeps match objects (no re-search), mode token strip().upper() before compare.",
     "PROOF": "Trailing-space synthetic case passes; full suite 148 OK (no floor change - same test count).",
     "CLASSIFICATION": "Port hardening (behavior-identical on corpus)."
+  },
+  "STATIC__ALT_MASK_GATED_OVERRIDE__0x1202ACB5": {
+    "PATHS": "Client .rdata: plain 'levels\\\\pack\\\\%s\\\\bitmaps\\\\masks\\\\mask_%d' (0x12124B87), alt '...\\\\alt\\\\mask_%d' (0x12124BB4/0x12124BD5), error 'AltMask File not found' (0x12124BE0).",
+    "GATE": "Loop 0x1202AC92: per-mask info via iface +0x20; [info+8]&1 tested at 0x1202ACB5, skip if clear; flagged masks resolve the ALT path via 0x120E692A then rebind geometry via 0x12015C04. Alt is a gated OVERRIDE (separate pass from plain load), not a fallback.",
+    "PORT_GAP": "Port draws plain-first with alt fallback: identical when only one exists; DIVERGES when both exist and the flag is set (native draws alt). Flag-bit source (MDSC f0? .lvl mask record?) NOT mapped - raw MDSC scan misaligned, no claim. No safe behavior change until the bit is sourced.",
+    "CLASSIFICATION": "PROVEN_STATIC (Client disasm); bit source UNKNOWN."
   }
 }
