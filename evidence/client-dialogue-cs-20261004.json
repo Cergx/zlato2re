@@ -4032,5 +4032,10 @@
     "IMPORTS": "Server imports KERNEL32x81/USER32x1/ADVAPI32x1/WINMMx1 - NO msvcrt, NO strcmp/memcmp/lstrcmp anywhere. Direction parsing uses no CRT string compare; likely hashed/switch-dispatched or engine-internal compare. Numeric enum path stays OPEN - not closed, not proven.",
     "STANDS": "Static string-consumer negative holds; numeric spawn-field trace is the correct next static step (not runtime yet). Prior 'runtime-only' NEXT overstated.",
     "CLASSIFICATION": "PROVEN_STATIC (imports + zero-ref sweeps); HYPOTHESIS for hash/switch dispatch."
+  },
+  "STATIC__DIRECTION_NEGATIVE_CONTROLS_PASS__SEF_PARSER_UNREFERENCED": {
+    "CONTROLS": "Reloc/imm scanner proven live: first HIGHLOW fixup (0x140011b5 -> 0x1407f860) has 2 code refs. Client token scan proven live: KERNEL32.dll + DirectDrawCreateEx found. Import parse validated: 84 imports, USER32=MessageBoxA only, zero strcmp/memcmp/lstrcmp - earlier crash advisory closed.",
+    "FINDING": "ALL .sef key strings zero-ref in code (route_type/literary_name/position/tribe/RS_AddPerson + all 8 directions, absolute and RVA forms) with a working scanner. The .sef parser is not in Server.dll by string-ref - it lives in the packed exe or an engine lib. Numeric spawn-field trace must start from the RS_AddPerson packet/event-bus side (0x1400E22C handler chain), not from string anchors.",
+    "CLASSIFICATION": "PROVEN_STATIC (controls pass)."
   }
 }
