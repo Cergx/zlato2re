@@ -4944,5 +4944,23 @@
       "runs/20261005T091337.214293Z-input-94cd7549/screenshots/step-001-DRAG.png",
       "runs/20261007-dialog-probe/drive_test.json"
     ]
+  },
+  "RUNTIME__FULL_SEQUENCE_STEP1_VERIFIED_STEP2_ACCEPT_SWALLOWED": {
+    "confidence": "PROVEN_RUNTIME",
+    "experiment": "Fresh launch, INT3 armed on 3 exonerated targets, full recorded sequence with per-step pixel verification, 280s loop, cleanup verified",
+    "gates": {
+      "content": true,
+      "menu": true,
+      "step1_diff_vs_recorded": 0.07,
+      "step1_match": true,
+      "step2_diff_vs_recorded": 29.6,
+      "step2_match": false
+    },
+    "result": "Step-1 VERIFIED (diff 0.07 ~ identical): Play drag lands reliably from a fresh launch. The character-accept drag (868,725) was SWALLOWED: live step-2 frame keeps the char-page profile (y640=50) vs recorded gameplay (y640=131). Zero INT3 hits — expected, dialogue never rendered.",
+    "reading": "Play is deterministic; character-accept is the new flaky gate. Candidates: (a) the accept button needs the character row SELECTED first (recorded run may have had a prior selection state); (b) timing — 5s may be short for the accept transition, or the click must land while a sub-animation completes; (c) coordinate drift for the smaller accept button. Next: inspect the char page for a selection step (bright-pixel map of seq_step1 vs recorded step-1 around the roster rows), then retry accept with select-then-accept and longer settle.",
+    "run_dir": "runs/20261007-dialog-probe (probe script + probe_result.json + screenshots/seq_step1.png + seq_step2.png)",
+    "derived_from": [
+      "runs/20261007-dialog-probe/probe_result.json"
+    ]
   }
 }
