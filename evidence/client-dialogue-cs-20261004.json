@@ -4841,5 +4841,23 @@
     "derived_from": [
       "runs/20261007-dialog-probe/probe_result.json"
     ]
+  },
+  "RUNTIME__PHRASE_PROBE_CLOSED_LOOP_20261007__GATES_FIRED_PANEL_ABSENT": {
+    "confidence": "PROVEN_RUNTIME",
+    "experiment": "same INT3 targets + closed-loop drive (content/menu gates fired; per-step screenshots; INT3 restored readback-verified)",
+    "gates": {
+      "content": true,
+      "menu": true,
+      "post_play_delta": 0.000326,
+      "panel_band_mean": 22.57,
+      "panel_open": false
+    },
+    "result": "ZERO hits; post-drive frame is dark (profile matches pre-dialogue darkness, not the pinned panel band mean ~97). The Play DRAG did not advance the game: post_play_delta ~0.0003 vs the recorded run changed_ratio 1.0.",
+    "reading": "Second zero with a new validated pivot (closed-loop gates): the drive, not the targets, fails — the game never left the menu, so the consumer had no reason to fire. The recorded 20261005 run reached the dialogue from the same nominal inputs, so the difference is drive timing/focus/state, not the input coordinates. DO NOT re-arm the same drive a third time without a new reason.",
+    "next": "EIP-sample the consumer region (0x120A0B00..0x120A1900) during a VISIBLE dialogue (reuse the pinned-screenshot flow until panel_open fires), proving reachability before any further INT3. Or drive Play via the render_capture._click_client_point path (ownership-guarded click, not drag) and gate on post_play_delta > 0.5.",
+    "run_dir": "runs/20261007-dialog-probe (probe script + probe_result.json + screenshots/post_drive.png + post_drive_panel.png)",
+    "derived_from": [
+      "runs/20261007-dialog-probe/probe_result.json"
+    ]
   }
 }
