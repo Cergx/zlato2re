@@ -4530,5 +4530,11 @@
     "ARM106": "esi+=3, count from word, loop stores dx at [edi] with forward edi+=2 only (0x12016BBD..0x12016BD6), exits to dispatch. ZERO backward stores: the pixel before run start is never rewritten.",
     "READING": "Native = TS behavior (previous_pixel_side_effect=False). OPEN item 3 CLOSED: port default is already the native contract; the switch may remain for compat but native selects False.",
     "CLASSIFICATION": "PROVEN_STATIC (Client disasm)."
+  },
+  "CENSUS__OOB_ARE_L0_FOREIGN_SPAWNS__L29_2_ONLY": {
+    "CENSUS": "At 12x9: 17 OOB persons, ALL in l29_2 (18 persons, map 2016x1472). At 1x1: 0 OOB anywhere. No uniform person-unit scale fits l29_2 (max raw 293x301 vs 168x163 cells).",
+    "PREFIXES": "All 17 OOB resources are L0.* foreign-table ids (M60/M7/M61/M62/P31/P64); corpus in-bounds population (1106) is dominated by level-local ids (L9_3/L10) plus settled L0 persons. l29_2 init.scr carries essentially no local AddPerson population (1 AddPerson_2 + STAY directive).",
+    "READING": "OOB persons are foreign-table spawns in a level with no local population - a different spawn path (summon/set-piece), not mis-scaled locals. Rendering them clipped (negative branch) is the observationally safe behavior; their validity needs the spawn mechanic, not a scale fix. OPEN-5 narrowed: not a scale question.",
+    "CLASSIFICATION": "STRONG_INFERENCE (corpus census)."
   }
 }
