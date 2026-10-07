@@ -4416,5 +4416,11 @@
     "B_SITE": "0x1403AB3F: push [esi+0x14] + ecx=ebp, post-call fcomp vs table-B float [0x14090660], booleanize (1/0 via sahf), fild. Predicate evaluation: returned doubles become 0/1 booleans.",
     "READING": "Families split by post-call consumption, not just caller sets: table-A = value production (floats into staging/vtable), table-B = predicate evaluation (booleans into gates/markers). Consistent with B fill-loop storing 0xFFFFFFFF markers and A walk gating on fcomp.",
     "CLASSIFICATION": "PROVEN_STATIC (pedis call-site reads)."
+  },
+  "CORRECTION__TWIN_CALL_IDIOM_SHARED__SPLIT_OVERCLAIMED": {
+    "CORRECTS": "STATIC__TWIN_FAMILIES_SPLIT_BY_POSTCALL__VALUE_VS_PREDICATE.",
+    "FINDING": "Both families share the call idiom: push [node+0x14] + ecx=obj, post-call fstp + iface [+0x410] + handle [+0x48] float-consume. The fcomp-booleanize at 0x1403AB49 is arm-specific (one B-table arm), not the family convention; A-family sites dispatch on integer iface results the same way. Tables differ in dispatch targets, not calling convention.",
+    "STANDS": "Disjoint caller census (44 vs 48, zero shared) - families are separate. Only the value/predicate gloss is withdrawn.",
+    "CLASSIFICATION": "Correction (live re-read). Advisory accepted."
   }
 }
