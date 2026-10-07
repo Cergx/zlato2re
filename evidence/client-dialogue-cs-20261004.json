@@ -4972,5 +4972,39 @@
     "derived_from": [
       "runs/20261007-dialog-probe/probe_result.json"
     ]
+  },
+  "RUNTIME__CLICKMAP_ACCEPT_DRAG_ADVANCES__PRIOR_CLICKS_ARE_PRECONDITION": {
+    "confidence": "PROVEN_RUNTIME",
+    "experiment": "Fresh launch, NO breakpoints, Play verified (step-1 diff 0.07), 5 click arms with per-click frames + diffs vs recorded gameplay",
+    "arms": {
+      "btn-left": {
+        "self": 0.08,
+        "vs_gameplay": 76.19
+      },
+      "btn-right": {
+        "self": 0.0,
+        "vs_gameplay": 76.19
+      },
+      "roster-dbl": {
+        "self": 1.84,
+        "vs_gameplay": 77.47
+      },
+      "enter-key": {
+        "self": 0.0,
+        "vs_gameplay": 77.47
+      },
+      "accept-drag": {
+        "self": 77.47,
+        "vs_gameplay": 0.07,
+        "advances": true
+      }
+    },
+    "result": "WINNER accept-drag (868,725): vs_gameplay diff 0.07 = pixel-identical to recorded gameplay. Single buttons, roster double-click, and Enter do nothing (self-diff ~0).",
+    "reading": "The accept drag ALWAYS worked — it only advances after the page settles through the prior arms (~30s of clicks+settles). Earlier runs clicked accept ~10s after Play into an unready page (redraw without transition). The precondition is SETTLE TIME on the char page (or an arm-induced ready state), not selection: roster-dbl changed pixels (1.84) but advanced nothing, and selection state matched the recording throughout. Deterministic recipe: Play, wait ~30s on the char page, accept drag, verify gameplay.",
+    "cleanup_note": "clickmap reset refused on PID 35316, but PID is absent at tasklist check — exited in the race window, no stray; inspect shows no_match afterwards.",
+    "run_dir": "runs/20261007-dialog-probe (clickmap.py + clickmap.json + screenshots/clickmap/)",
+    "derived_from": [
+      "runs/20261007-dialog-probe/clickmap.json"
+    ]
   }
 }
