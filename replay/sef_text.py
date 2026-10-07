@@ -91,7 +91,7 @@ def persons_of(pak, level):
 
 def level_inhabitants(pak, level, sef_name=None):
     """[(resource, position, direction, display_name, scr_dialog, tribe,
-    is_mover), ...].
+    is_mover, scr_inv), ...].
 
     THE PORT-SHAPED VIEW OF A LEVEL, and the first one built from .sef rather
     than from the RS_AddPerson_2 script calls.
@@ -128,5 +128,5 @@ def level_inhabitants(pak, level, sef_name=None):
             continue
         out.append((p.get('resource'), pos, p.get('direction'),
                     name.strip(), p.get('scr_dialog'), p.get('tribe'),
-                    p.get('route_type') in MOVER_ROUTES))
+                    p.get('route_type') in MOVER_ROUTES, p.get('scr_inv')))
     return out

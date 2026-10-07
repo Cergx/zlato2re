@@ -1054,7 +1054,7 @@ def test_sef_inhabitants_resolve_display_names_across_levels():
         people = level_inhabitants(pk, level, sef_name=sef)
         assert people, '%s produced no inhabitants' % level
         seen += len(people)
-        for resource, pos, direction, name, dialog, tribe, is_mover in people:
+        for resource, pos, direction, name, dialog, tribe, is_mover, _sinv in people:
             assert isinstance(is_mover, bool), (
                 '%s inhabitant %r: is_mover is not a bool: %r'
                 % (level, resource, is_mover))
@@ -1396,6 +1396,23 @@ def test_addperson_1_directive_marks_following_movers():
     got = sum(1 for _lv, _ps, _sc in collect() for p in _sc.persons
               if p.get('display_name') is None and p.get('is_mover'))
     assert got > 0, 'no script-side movers recovered corpus-wide'
+
+
+def test_sef_trader_stock_resolves_via_scr_inv():
+    """sef scr_inv stem joins scripts\\inventory\\%s.inv (native template):
+    l6_2 .sef persons carry stock counts, script rebels carry None.
+    Data only (inv_stock), no display change. Negative: rebels without a
+    stem must read None, not raise."""
+    from scene_render import load_scene
+    lv = Pak(os.path.join(BASE, 'levels.pak'))
+    sc = load_scene(lv, 'l6_2', lv)
+    stocked = [p for p in sc.persons if p.get('inv_stock')]
+    assert len(stocked) == 44, 'expected 44 stocked, got %d' % len(stocked)
+    assert all(s['inv_stock'] > 0 for s in stocked)
+    rebels = [p for p in sc.persons if p.get('display_name') is None]
+    assert rebels, 'no script rebels found'
+    assert all(r.get('inv_stock') is None for r in rebels), [
+        (r['resource'], r.get('inv_stock')) for r in rebels]
 
 def run_all_tests(verbose=True):
     """Run every module-level test_, restoring scene_render flags around each.

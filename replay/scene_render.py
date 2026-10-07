@@ -748,7 +748,8 @@ def load_scene(pak_levels, level_name, pak_pack, scripts_pak=None,
         if _sef is not None:
             _seen = {(p['resource'], p['x'], p['y'])
                      for p in scene.persons}
-            for (_res, _pos, _dir, _dname, _dlg, _tribe, _mov) in _inhab(
+            for (_res, _pos, _dir, _dname, _dlg, _tribe, _mov,
+                    _sinv) in _inhab(
                     pak_levels, level_name, sef_name=_sef):
                 if (_res, _pos[0], _pos[1]) in _seen:
                     continue
@@ -762,6 +763,7 @@ def load_scene(pak_levels, level_name, pak_pack, scripts_pak=None,
                                       'type': _tribe,
                                       'display_name': _dname,
                                       'scr_dialog': _dlg,
+                                      'scr_inv': _sinv,
                                       'is_mover': _mov})
     except Exception as exc:
         failed.append(('sef', repr(exc)))
@@ -784,9 +786,23 @@ def load_scene(pak_levels, level_name, pak_pack, scripts_pak=None,
         else:
             sp, pp = scripts_pak, persons_pak
         if sp is not None:
+            from inv_reader import parse_inv as _parse_inv
             for p in scene.persons:
                 p['res_name'] = scene.resolve_person_appearance(sp, pp,
                                                                 p['resource'])
+                # Trader stock: sef scr_inv stem -> scripts\inventory\%s.inv
+                # (native template). Data only: item-row count, no display.
+                _sinv = p.get('scr_inv')
+                _ikey = ('scripts' + back + 'inventory' + back + _sinv
+                         + '.inv') if _sinv else None
+                if _ikey and _ikey in sp.by_name:
+                    try:
+                        p['inv_stock'] = len(
+                            _parse_inv(sp.read(_ikey))['items'])
+                    except Exception:
+                        p['inv_stock'] = None
+                else:
+                    p['inv_stock'] = None
     return scene
 
 

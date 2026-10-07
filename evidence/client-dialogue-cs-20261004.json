@@ -4615,5 +4615,10 @@
     "NEGATIVES": "(1) Raw imm32 hits for item/MON VAs decode as desync garbage (mov al,[0x8d140920]; ror [edi]) - not consumers. (2) 41 opcode-verified tag-sled arms cover 0x1408ECC0-0x1408F0E4 only, none in 0x140920xx. (3) Zero opcode-verified pushes of the error strings.",
     "READING": "Inv keys are consumed indirectly (tag dispatch outside the found sled, or computed pointers). Row-num semantics stay UNKNOWN; pivot per anti-thrash after 3 failed locators.",
     "CLASSIFICATION": "PROVEN_STATIC (table); consumer UNKNOWN."
+  },
+  "PORT__TRADER_STOCK_WIRED__SCR_INV_TO_INV_STOCK": {
+    "WIRING": "sef scr_inv threaded (inhabitant 8th field) -> person['scr_inv'] -> inv_stock (item-row count via native template path), data only, no display.",
+    "PROOF": "l6_2: 44 stocked, 8 script rebels None. New test + fixed 7->8 unpack in display-name test. Full suite 152 OK, floor placement 33.",
+    "CLASSIFICATION": "PORT on PROVEN_STATIC joins."
   }
 }
