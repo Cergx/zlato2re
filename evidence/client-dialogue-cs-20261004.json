@@ -4105,5 +4105,10 @@
     "ADVISORY_CHECK": "Both VALID and now closed. (1) Client section map verified with control: KERNEL32.dll found at 0xF672A by the same scan; pad-fmt VA 0x1212998C correctly in .data1. (2) Consumption confirmed: 0x1207D894 pushes scripts\\\\persons\\\\%s.scr (0x12129968) then res_name:/persons\\\\%s\\\\%s.pad (0x12129980) - the loader DOES consume the pad-fmt VA, not just generic preamble. 'Anim loader' naming STANDS (upgraded from HYPOTHESIS-risk to confirmed file-consumer).",
     "STILL_OPEN": "Dur FIELD consumer (not file consumer) - the loader resolves files; no field-offset use shown.",
     "CLASSIFICATION": "PROVEN_STATIC (control + push targets + string bytes)."
+  },
+  "STATIC__LOADER_TAIL_BINDS_ANIMS_BY_INDEX__0x1207DB14": {
+    "TAIL": "Loader success tail (0x1207D973+): pad file via retry-loader (push 0x1212998C = persons\\\\%s\\\\%s.pad fmt), COM iface allocs, then THREE calls to 0x1207DB14 binding anim slots by INDEX: push 4 + tb_stay (0x121299A0) into [ecx+0x3C], push 8 + tb_fun (0x121299A8) into [ecx+0x58], then a 4-iteration loop (edi 0..3, bitmask 0x10000<<cl, table [0x120F89A0+edi*4]) calling 0x1207DB14 into [edx+0x74]. Anim binding is INDEX-keyed (4=stay, 8=fun, loop 0..3), not name-dispatched beyond the two literals.",
+    "DUR": "Still no dur-field consumer: the tail binds FILES/slots, never reads record+8. The 0x1207DB14 callee is the next step if field use is suspected - but nothing here suggests dur flows into it (args are index+name+buffer).",
+    "CLASSIFICATION": "PROVEN_STATIC (full tail disasm, string VAs, call targets)."
   }
 }
