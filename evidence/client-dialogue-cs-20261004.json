@@ -4227,5 +4227,13 @@
     "MUTATION": "resolve_direction->999 breaks 4 tests (MUTATION FAILS AS EXPECTED); first Lexer-stub mutation hung in a while-token loop - itself proof the harness exercises Lexer. Non-vacuous.",
     "TESTS": "Focused 31 OK. Suite TOTAL 129 OK.",
     "CLASSIFICATION": "PORT coverage (unit harness promoted)."
+  },
+  "PORT__DIALOGUE_CORPUS_PROMOTED__555_CS_PAK_DIRECT": {
+    "PORT": "New tests/test_dialogue_corpus.py reading 555 .cs pak-direct from scripts.pak: header holds 555/555, pass-1 within 2-byte measured slop 555/555 (4 files stop 1-2B early: 3x gap-2, 1x gap-1, all populate clean), pass-2 nodes 555/555, zero stray sentinels.",
+    "SLOP_JUSTIFICATION": "Record-strided advance stops at last record boundary; exact-equality would fail 4 shipped files. Slop is the measured max (2B), not a guess.",
+    "MUTATION": "pass2_populate->[] breaks the test (FAILED failures=1). Non-vacuous.",
+    "SELF_CHECK": "Mid-iteration edit dropped test_render_debug floor; runner flagged NO FLOOR RECORDED and suite FAIL - floors caught it, restored, reran green. Floors load-bearing, proven again.",
+    "TESTS": "Focused 1 OK. Suite TOTAL 130 OK.",
+    "CLASSIFICATION": "PORT coverage (corpus harness promoted)."
   }
 }
