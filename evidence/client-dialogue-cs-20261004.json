@@ -4405,5 +4405,10 @@
     "CORRECTS": "ADDENDUM__MAP_JOIN_TYPO_177_VS_117.",
     "FINDING": "L77 record is (level, x=177, y=1049, imgkey=117_1049) and 117_1049.bmp resolves: the KEY was right, the coord fields drifted. No typo in the join path - imgkey join is 37/37 exact and IS the contract (filename-keyed asset lookup, coord-independent). The 177-vs-117 digit match is coincidence worth one line, not a data fix.",
     "CLASSIFICATION": "Correction (live record read). Advisory accepted."
+  },
+  "STATIC__TWIN_TABLES_SERVE_DISJOINT_CALLERS__44_VS_48": {
+    "CENSUS": "E8 scan (control: pass-2 single-caller 0x14038AA1 reproduced): 0x1403A010 has 44 callers (43 self-recursions in 0x1403A062-0x1403A8F0 + sibling-walk 0x1403D972), 0x1403A914 has 48 (3 fill-loop 0x14039086/0x140390E0/0x1403915E + 45 self-recursions in 0x1403A966-0x1403B236). ZERO shared call sites.",
+    "READING": "Two disjoint consumer families, not two passes over shared nodes: table-A family rooted in the sibling-walk/post-parse path, table-B family rooted in the 0x14038958 fill loop. Why two tables = which family consumes which node class; vtable/iface identity still open.",
+    "CLASSIFICATION": "PROVEN_STATIC (caller census with positive control)."
   }
 }
