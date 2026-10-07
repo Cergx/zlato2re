@@ -4221,5 +4221,11 @@
     "PORT": "replay/test_person_corpus.py promoted to tests/test_person_corpus.py reading from scripts.pak: 782 persons .scr parse, every res_name present, all 13 scalar keys populated (0 missing corpus-wide).",
     "TESTS": "1 test, floor 1. Suite TOTAL 98 OK.",
     "CLASSIFICATION": "PORT coverage (corpus harness promoted)."
+  },
+  "PORT__SCRIPT_PARSER_HARNESS_PROMOTED__31_TESTS_IN_SUITE": {
+    "PORT": "replay/test_script_parser.py promoted to tests/test_script_parser.py with hardcoded G:/ path replaced by HERE-relative import (matches person_corpus/shader_corpus convention). 31 unit tests: Lexer delimiters, to_int32, cell groups, points entrance, direction ladder.",
+    "MUTATION": "resolve_direction->999 breaks 4 tests (MUTATION FAILS AS EXPECTED); first Lexer-stub mutation hung in a while-token loop - itself proof the harness exercises Lexer. Non-vacuous.",
+    "TESTS": "Focused 31 OK. Suite TOTAL 129 OK.",
+    "CLASSIFICATION": "PORT coverage (unit harness promoted)."
   }
 }
