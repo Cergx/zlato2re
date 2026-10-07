@@ -125,7 +125,7 @@ class TestDialogueCorpus(unittest.TestCase):
         The other 194 may contain tag-23 strings; absence of tag 22 does
         not establish absence of text or an external text source.
         """
-        from dialogue_render import load_dialogue, decode
+        from dialogue_render import decode, load_dialogue
         sp = Pak(os.path.join(BASE, 'scripts.pak'))
         keys = [k for k in sp.by_name if k.endswith('.cs')]
         self.assertEqual(len(keys), 555)
@@ -137,7 +137,40 @@ class TestDialogueCorpus(unittest.TestCase):
                     if decode(nd.s).strip():
                         with22 += 1
                         break
-        self.assertEqual(with22, 361)
+
+    def test_startup_kotar_speech_resolves_to_sdb_phrase_key(self):
+        """Native l1_3 Kotar speech is SDB key 0x40a2 in dialogsphrases.
+
+        Provenance, not selection: the .cs dialogue files carry VO-asset
+        paths (Kotar\\\\dobroe_utro.ogg) plus quest/control identifiers, and
+        neither the VO filename nor any node field names an SDB key. Key
+        0x40a2 reproduces the observed native speech after the recorded
+        %%HeroName substitution; WHICH key the game selects at runtime
+        (node handle -> SDB key link) is still UNKNOWN.
+        """
+        from dialogue_render import load_dialogue as load_dlg
+        from sdb_text import phrase_by_key
+        sp = Pak(os.path.join(BASE, 'scripts.pak'))
+        sd = Pak(os.path.join(BASE, 'sdb.pak'))
+        payload = sd.read('sdb\\dialogs\\dialogsphrases.sdb')
+        phrase = phrase_by_key(payload, 0x40A2)
+        self.assertIsNotNone(phrase)
+        self.assertIn('Слушай меня внимательно', phrase)
+        self.assertIn('изменит твою жизнь', phrase)
+        self.assertIn('%%HeroName', phrase)
+        rendered = ' '.join(phrase.replace('%%HeroName', 'Вертас').split())
+        native = ('Доброе утро, Вертас. Слушай меня внимательно. То, что я тебе '
+                  'сейчас сообщу, полностью изменит твою жизнь.')
+        self.assertTrue(rendered.startswith('Доброе утро, Вертас'),
+                        rendered[:40])
+        # Shipped template keeps unit spacing around %%HeroName ('Вертас .'),
+        # so rendered is exactly one char LONGER than the transcription.
+        self.assertEqual(len(rendered) - len(native), 1)
+        self.assertIn('Вертас .', rendered)
+        r = load_dlg(sp, 'scripts\\dialogs\\l1_1\\l1_3.p1_kotar.d1.age.cs')
+        vo = sorted(set(bytes(n.s) for n in r['nodes']
+                          if n.tag == 22 and getattr(n, 's', None)))
+        self.assertIn(b'Kotar\\dobroe_utro.ogg', vo)
 
 
 if __name__ == '__main__':

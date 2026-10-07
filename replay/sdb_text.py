@@ -72,9 +72,17 @@ def walk_sdb(payload):
     return out
 
 
-def sdb_strings(payload):
-    """Cyrillic-bearing record texts from one decompressed .sdb payload."""
-    return [t for _k, t in walk_sdb(payload) if is_cyrillic(t) >= 3]
+def phrase_by_key(payload, key):
+    """Text of one SDB record by integer key, or None.
+
+    Thin lookup over walk_sdb, so the exact-closure walk remains the proof.
+    No selection/link semantics claimed: which key the game shows for a
+    given dialogue state is resolved by the consumer, not here.
+    """
+    for k, text in walk_sdb(payload):
+        if k == key:
+            return text
+    return None
 
 
 def is_sentence(s):
