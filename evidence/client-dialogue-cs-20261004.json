@@ -4609,5 +4609,11 @@
     "HEAD": "SEH head 6A FF at file 0x23644 = VA 0x14023644. Forward decode clean: [obj+0x490]=init at 0x1402364E, gate test at 0x14023674, sprintf tri-push (stem [obj+0x388] at 0x140236B0, template 0x1408E57C at 0x140236B7) at 0x140236BD, load 0x140489EC, store [obj+0x10] at 0x140236DA.",
     "VERDICT": "Chain CONFIRMED desync-free from the true head. PROVEN_STATIC stands; advisory's soften rejected with evidence.",
     "CLASSIFICATION": "PROVEN_STATIC (head-anchored pedis)."
+  },
+  "STATIC__INV_KEY_TABLE__CONSUMER_INDIRECT": {
+    "TABLE": "Server .data1 key block at 0x14092060: regenerate_chance/chance_decrease/quantity_decrease/special/item + default MON_1_0_1 + 'Undefined item-transaction/using context' errors. (Section mapping verified via sef-fmt control VA.)",
+    "NEGATIVES": "(1) Raw imm32 hits for item/MON VAs decode as desync garbage (mov al,[0x8d140920]; ror [edi]) - not consumers. (2) 41 opcode-verified tag-sled arms cover 0x1408ECC0-0x1408F0E4 only, none in 0x140920xx. (3) Zero opcode-verified pushes of the error strings.",
+    "READING": "Inv keys are consumed indirectly (tag dispatch outside the found sled, or computed pointers). Row-num semantics stay UNKNOWN; pivot per anti-thrash after 3 failed locators.",
+    "CLASSIFICATION": "PROVEN_STATIC (table); consumer UNKNOWN."
   }
 }
