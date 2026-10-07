@@ -4059,5 +4059,10 @@
     "THIRD_SITE": "0x140527FD sits in a SECOND full function at 0x1405241F (SEH, 0xAB0 frame) that REPEATS the AddPerson_2 shape: strlen+cap+copy via 0x1406B260, rep movsd x0x42 staging, world-array append stride 0x578 via 0x1404307C, bus fire with 0x1408E150. Its first source string is a gv_ config (gv_double_click_speed) - this is the LOADER path: level-load spawns persons through the same staging globals as script-spawn.",
     "CONSEQUENCE": "Facing rides as string on BOTH spawn paths. The facing->row decision (if any) is downstream of both - Client loader or renderer. .sef direction and .scr facing converge before the bus; no divergence to exploit.",
     "CLASSIFICATION": "PROVEN_STATIC (head + body + source string)."
+  },
+  "AUDIT__0x1405241F_IS_DISPATCHER_NOT_SPAWNER__DOWNGRADED": {
+    "ADVISORY_VERDICT": "Newest advisory PARTLY VALID and worth the check. Byte-verified: the bus idiom (lea 2794 / call 0x1404307C / bus+0x1408E150: 528d8cd9...ff5010) IS inside the single 0x1405241F body - that half of convergence holds. BUT the head reads gv_ config strings first: role is a general level-load DISPATCHER that spawns persons among other init, not a dedicated spawner. Convergence of .sef/.scr paths DOWNGRADED to HYPOTHESIS for the path-attribution half; the idiom-duplication half stands.",
+    "REDIRECT": "Per advisory, next goes to the four facing-slot write sites (0x140419C7/1A64/1AD3/1B47) and their downstream readers (0x14042FD0/FDA/FEE/FF8) - already mapped, untouched this iteration.",
+    "CLASSIFICATION": "Audit + byte proof. Downgrade recorded."
   }
 }
