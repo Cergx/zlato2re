@@ -4048,5 +4048,10 @@
     "FINDINGS": "0x1408E150 = 'add_person' bus event name (neighbors del_person/kill_person). BUT staging globals (0x140891C0/0x140893E4) are rva 0x891C0+ in the .data/.data1 GAP - runtime-allocated, not file-backed. Static read of the packet layout ENDS here: the packet is built at runtime. Client.dll has zero bus event names - it never sees 'add_person' strings; Server resolves to numeric/load calls before the Client boundary.",
     "CONSEQUENCE": "Static facing trace is EXHAUSTED at the Server/Client boundary: strings die in runtime state, Client is string-free. Remaining discriminants: (1) runtime memory probe of staging globals during spawn, or (2) Client loader row-select logic from numeric fields. Both need runtime or deeper Client RE.",
     "CLASSIFICATION": "PROVEN_STATIC (section-mapped negative + bus-name positive)."
+  },
+  "CORRECTION__STAGING_GLOBALS_ARE_DATA_BSS__GAP_STORY_REVERSED": {
+    "REVERSAL": "STATIC__PACKET_PATH_IS_RUNTIME_STATE Greens 'section gap = runtime-allocated' finding is WRONG. .data VirtualSize 0x1239C covers rva 0x79000-0x8B39C; staging globals (0x891C0/0x893E4), bus (0x88E2C), even direction strings (0x82EE8) are all vs-mapped/raw-unmapped = plain .data BSS, live at runtime, zero-init. The pedis va_to_off RawSize test produced the UNMAPPED artifact.",
+    "STANDS": "Static trace is NOT exhausted: bss globals are analyzable (zero-init + code xrefs valid). Client string-free negative stands (separate scan, unaffected). Next static step revived: xref the staging globals + bus from code.",
+    "CLASSIFICATION": "PROVEN_STATIC (VirtualSize mapping). Correction supersedes the gap story."
   }
 }
