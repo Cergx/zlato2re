@@ -46,6 +46,9 @@ class TestDialogueCorpus(unittest.TestCase):
             _recs, end = pass1_scan(buf)
             size = int.from_bytes(buf[:4], 'little')
             short = k.split('\\')[-1]
+            if end > size:
+                self.fail('pass-1 overshoot: %s end=%d size=%d'
+                          % (k, end, size))
             if end == size:
                 exact += 1
             elif short in SHORT_ALLOWLIST:
