@@ -4524,5 +4524,11 @@
     "TWIN": "Same algorithm as Client 0x12015C98 (four rejections, per-edge clip), already ported in replay/native_clip.py. Slot-0 chain feeds record rects through it.",
     "READING": "Native clip contract now has TWO independent implementations (exe + Client) - upgrades native_clip.py port confidence without code change.",
     "CLASSIFICATION": "PROVEN_STATIC (exe disasm)."
+  },
+  "STATIC__OPCODE106_NO_PREVPIXEL__TS_IS_NATIVE": {
+    "DISPATCH": "Client opcode dispatch near 0x12016B78: 0x6C arm (clear-run), 0x6A/106 arm at 0x12016B98, 0x69/105 arm at 0x12016BDB, 0x6B/107 arm at 0x12016BF3. Found by paired cmp-imm scan (12 sites with 105+106 within 120B).",
+    "ARM106": "esi+=3, count from word, loop stores dx at [edi] with forward edi+=2 only (0x12016BBD..0x12016BD6), exits to dispatch. ZERO backward stores: the pixel before run start is never rewritten.",
+    "READING": "Native = TS behavior (previous_pixel_side_effect=False). OPEN item 3 CLOSED: port default is already the native contract; the switch may remain for compat but native selects False.",
+    "CLASSIFICATION": "PROVEN_STATIC (Client disasm)."
   }
 }
