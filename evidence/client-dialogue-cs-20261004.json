@@ -4518,5 +4518,11 @@
     "SLOT0": "0x40616C pushes [record+0xB8/+0xB4] into imported routine [0x443180] (twice, with two local rect buffers), then calls internal 0x406D3C. The rect words are consumed at draw time through the virtual slot.",
     "READING": "Lazy/virtual fill confirmed end-to-end: ctor zeroes -> slot-0 resolve reads +0xB4/+0xB8 through import. No static fill order exists to recover; the port's sequential+row-major stands as the only static-visible behavior.",
     "CLASSIFICATION": "PROVEN_STATIC (exe disasm)."
+  },
+  "STATIC__EXE_INTERSECTRECT_TWINS_CLIENT__0x406D3C": {
+    "BODY": "0x406D3C(rectA=ecx, rectB=edx, accum=eax): four edge-overlap rejections then per-edge clipping with delta accumulation - hand-rolled IntersectRect.",
+    "TWIN": "Same algorithm as Client 0x12015C98 (four rejections, per-edge clip), already ported in replay/native_clip.py. Slot-0 chain feeds record rects through it.",
+    "READING": "Native clip contract now has TWO independent implementations (exe + Client) - upgrades native_clip.py port confidence without code change.",
+    "CLASSIFICATION": "PROVEN_STATIC (exe disasm)."
   }
 }
