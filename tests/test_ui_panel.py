@@ -119,7 +119,9 @@ class TestUiPanel(unittest.TestCase):
                              'sounds\\ui\\trade\\' + sound)
             self.assertTrue(len(_resolve(
                 sop, 'sounds\\ui\\trade\\' + sound)) > 0)
-
+        # The flag side is the person grammar, not a copy of this table.
+        from person_script import _TRADE_KEYS
+        self.assertEqual({f for _, f in expect.values()}, set(_TRADE_KEYS))
 
     def test_render_panel_slots_and_icons(self):
         """Native-rect slot grids render; icons land in slots 1:1.
