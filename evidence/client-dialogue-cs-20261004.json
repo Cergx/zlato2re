@@ -3985,5 +3985,10 @@
     "ADVISORY_VERDICT": "4 advisories checked live: (1) silence-case stem - REJECTED the premise but test already uses Dragosh, proven absent from all 43 VO dirs - test is valid; (2) floor bump - STALE, floor is already 6 in run_all.py; (3) Belobog silence - already fixed last iteration (Dragosh); (4) normalization misses - TESTED: _ghost/_N/digit-strip variants close zero of 19 gaps; all VO dirs lowercase already so no case issue. 19/43 gaps are REAL (VO without sef stems - quest/global NPCs), not normalization artifacts.",
     "STANDING": "vo_for_sef_resource exact-match + [] fallback stands as specified. No code change.",
     "CLASSIFICATION": "Audit (live census). No behavior change."
+  },
+  "STATIC__GLOBAL_SOUNDMAP__REGION_RECT_TO_TRACK": {
+    "FILE": "scripts\\\\globalmap\\\\soundmap\\\\gmsound.dsc (349B): 'environment <x> <y> <r> \\\"<path>\\\" // <ru-comment>' lines (ocean/forest/river loops) + 'music <x> <y> <r> \\\"music\\\\glNN.ogg\\\" // <Region>' (Zlatogorye/Marvia/Turbern). Global-map audio is REGION-RECT keyed: rect center+radius selects the loop/track.",
+    "PORT_VALUE": "World-map ambience/music lookup is a tiny rect-hit test on this .dsc - directly portable. In-level ambience (locations/bazar/daywind) keying still UNKNOWN.",
+    "CLASSIFICATION": "PROVEN_STATIC (file bytes)."
   }
 }
