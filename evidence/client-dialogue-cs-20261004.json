@@ -4429,5 +4429,11 @@
     "VTABLE": "Image bytes at 0x14091308: slot0=0x1403FB6C, slots1-7=0. Only 2 refs to the vtable VA (both ctor sites). Single live slot = evaluate/dtor functor, not a rich COM iface; the COM-shaped calls ([edx+0x10], [eax+8]) belong to other objects (staging iface, world bus).",
     "WRITER": "0x1403D944 stores first arg into [obj+0x410] then calls reader + table-A recursion + sibling walk. So [+0x410] holds a node-value object whose slot-0 consumes the evaluated double.",
     "CLASSIFICATION": "PROVEN_STATIC (pedis + image reads)."
+  },
+  "STATIC__NODE_VALUE_TWO_VTABLE_STATES__LIVE_DEAD": {
+    "ATTACH": "0x1403FB44 (via slot-0 0x1403FB6C): sets [obj]=0x14091308 (live), releases stale handle [+0x48] via world-bus [0x14088E24] slot+8.",
+    "DETACH": "0x1403F92C: sets [obj]=0x140912F8 (dead), releases handle arrays [+0xC4 x +0xC0] and [+0x2C0 x +0x2BC] via world-bus slot+8, calls 0x1403EE1C/0x1403ED84, releases [+0xA8].",
+    "READING": "Node-value object has live/dead vtable states; slot-0 is attach-then-maybe-destroy. All handle releases route through the world-bus event interface slot+8 - the same bus AddPerson uses. Tag-23 consume path recycles through shared world machinery.",
+    "CLASSIFICATION": "PROVEN_STATIC (pedis)."
   }
 }
