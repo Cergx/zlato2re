@@ -4333,5 +4333,11 @@
     "HEDGE": "test_transfers docstrings restated: census helper (test-local, not port behavior), shape-only. Floor moved to alpha slot (spell_fx < transfers < sound_map).",
     "TESTS": "Focused 3 OK. Suite TOTAL 139 OK.",
     "CLASSIFICATION": "Audit (live policy A/B). Advisory accepted."
+  },
+  "QUALIFICATION__TRANSFER_CONTRACT_IS_SHAPE_ONLY": {
+    "QUALIFIES": "PORT__LEVEL_TRANSFER_CONTRACT__176_SCRIPTS_TO_TARGETS.",
+    "POLICY_NOTE": "Same-level preference over 61 multi-dir basenames is a census convenience: 136/455 trigger targets differ by duplicate choice (AUDIT__TRANSFER_POLICY_SENSITIVITY). Shape asserts (176/175/1) are policy-invariant; per-target identities are not native-proven. level_transfers() is test-local census, not port behavior.",
+    "FLOOR_NOTE": "FLOORS dict was never alpha-sorted (compositor/dialogue/movement grouping); transfers placement is behavior-neutral dict lookup. No reorder for cosmetic alpha.",
+    "CLASSIFICATION": "Qualification (append-only, prior entry stands as shape)."
   }
 }
