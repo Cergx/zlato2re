@@ -4277,5 +4277,14 @@
     "CALLERS": "0x14038958 has 7 code callers (E8 scan, control pass-2=single-caller 0x14038AA1 confirmed): 0x1400E1E0/0x14023318/0x14031264/0x14031297/0x14038C1D/0x14043FA9/0x14044419.",
     "OPEN": "Which list nodes carry text vs VO (tag-22 siblings in arrival order) and what the float gate selects. Ghidra decompile of 0x1403D944 + float at 0x14090858 next.",
     "CLASSIFICATION": "PROVEN_STATIC (pedis disassembly, caller scan with positive control)."
+  },
+  "STATIC__NODE_CONSUMER_0x1403A010__TAG22_IGNORED_TAG23_CONSUMED": {
+    "DISPATCH": "0x1403A010(ecx=obj, node): [node+0x3C] range-checked 0x32, jump table [eax*4+0x14090580] (51 slots, same max as dialogue tags). tag22->0x1403A18D, tag23->0x1403A173 (table read live from image).",
+    "TAG22": "Arm loads float 0.0 from [0x14090560] and returns. Its stored string handle is NEVER read: tag-22 strings (incl. VO .ogg paths) are ignored at consumption. No text/VO pairing claim: the arm does not select anything.",
+    "TAG23": "Arm pushes [node+0x48] (pass-2 stored handle) to iface [esi+0x410] vtable+0xC. Sub-arms on [child+0x3C]==0x16/0x17: 0x16 passes TWO handles ([eax+0x48],[ebp+0x48]) via vtable+0x20; 0x17 passes one handle via vtable+0x14 with ==3 gate. So tag-23 handles are consumed by the interface object; which semantic (text vs name) is UNPROVEN.",
+    "RECURSION": "Head arm on iface+0x14 result==2 recurses 0x1403A010 on [node+0x14] (child), then consumes a second handle via vtable+0x1C with float stack dance. Sibling-walk 0x1403D944 gates node advance on fcomp vs [0x14090858] (double 0.0 read live; second qword nonzero - not decoded as scalar).",
+    "SOFTENED": "Prior entry said 'not element-index reads'. Corrected: walk starts from forwarded [ecx+4]/[ecx+8]; whether those are element indices is UNPROVEN. Keyed by float gate + tag dispatch; index role unproven.",
+    "NEXT": "Iface [esi+0x410] vtable identity (which object consumes tag-23 handles); NO Ghidra needed - pedis suffices.",
+    "CLASSIFICATION": "PROVEN_STATIC (pedis, table bytes, float bytes read from image)."
   }
 }
