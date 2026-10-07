@@ -4064,5 +4064,11 @@
     "ADVISORY_VERDICT": "Newest advisory PARTLY VALID and worth the check. Byte-verified: the bus idiom (lea 2794 / call 0x1404307C / bus+0x1408E150: 528d8cd9...ff5010) IS inside the single 0x1405241F body - that half of convergence holds. BUT the head reads gv_ config strings first: role is a general level-load DISPATCHER that spawns persons among other init, not a dedicated spawner. Convergence of .sef/.scr paths DOWNGRADED to HYPOTHESIS for the path-attribution half; the idiom-duplication half stands.",
     "REDIRECT": "Per advisory, next goes to the four facing-slot write sites (0x140419C7/1A64/1AD3/1B47) and their downstream readers (0x14042FD0/FDA/FEE/FF8) - already mapped, untouched this iteration.",
     "CLASSIFICATION": "Audit + byte proof. Downgrade recorded."
+  },
+  "STATIC__FACING_SLOT_IS_0x140892C8__READERS_UNPROVEN": {
+    "SLOT_ID": "Arg-order mapping (RS_AddPerson_2 string args res,facing,name,type into 4 staging slots): slot2 0x140892C8 <- script-arg [0x14089768] = FACING. From iter-400 full-body read (edi loads precede each rep movsd). STRONG_INFERENCE (order-based, not value-traced).",
+    "WITHDRAWN": "The 'downstream readers at 0x14042FD0/FDA/FEE/FF8' half is WITHDRAWN: those offsets are the same BF-imm32 mid-instruction artifact class (bytes show push/xor/mov-bss-zeroing of a neighboring function head, not facing reads). Reader identification needs function-head walking from each site, not assumed.",
+    "NEXT": "Head-walk from the slot2 code-refs (0x14041A64 writer + any true readers of 0x140892C8) to find the facing consumer.",
+    "CLASSIFICATION": "STRONG_INFERENCE for slot; UNKNOWN for consumer."
   }
 }
