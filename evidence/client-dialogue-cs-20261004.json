@@ -4479,5 +4479,11 @@
     "METHOD": "Opcode-anchored scan (A1/A3 moffs + 8B0D/890D/C705 with modrm check), not raw-pattern substring. Control: same scan finds the known-positive A1 reader family and 80x 8B0D readers of the same global.",
     "RESULT": "Exactly 1 A3-writer (file 0xCA981 = VA 0x120CA982) among 81 opcode-anchored refs. Single-writer UPGRADED to PROVEN_STATIC with validated scanner.",
     "NEXT_RETIRED": "Fill-order runtime NEXT retired to OPEN list: trigger = free desktop + disposable launch, break on the +0x34 callee's heap writes to [person+0x97D8] records (idx*200), dump first 3 records' src-rect words to test row-major fill. No longer carried as live NEXT."
+  },
+  "STATIC__BLIT_RECORD_FIELDS_ARE_RECTS__PLUS_B4_B8": {
+    "CALLER": "0x1202E2AC: 9 pushes to blit 0x1201996C: edi=table+idx*200, [esi+0x95CC], ebx, edx, 0, 0, 1, [ebp+0x14], 0.",
+    "BLIT": "First SetRect via IAT 0x120F52C8 consumes [arg+0/+4/+8/+0xC] (src rect from [esi+0x95CC]); second SetRect consumes [ecx+0xB4/+0xB8] (record words at +0xB4/+0xB8 < 0xC8 record size). Record fields are rect words, not opaque.",
+    "NEGATIVE": "+0xB4/+0xB8 disp scan (405/331 hits) is struct-generic, not record-indexed - no writer isolated; fill stays host-side per prior entry.",
+    "CLASSIFICATION": "PROVEN_STATIC (blit-arg mapping)."
   }
 }
