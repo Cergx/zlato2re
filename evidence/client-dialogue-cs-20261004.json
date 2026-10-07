@@ -4591,5 +4591,11 @@
     "PORT": "replay/person_script.py trade_flags() (brace-matched, standalone - main loop untouched); corpus test pins shape + vinovny-trader values. Suite 149 OK, floor person_corpus 2.",
     "NOTE": "Edit clobbered the Person class header mid-work (advisory caught it); restored + compile-verified before testing.",
     "CLASSIFICATION": "PORT (corpus grammar)."
+  },
+  "PORT__INV_READER__238_FILES_SCR_INV_JOIN": {
+    "GRAMMAR": ".inv = header scalars + item rows with 4-6 ints (iron.inv proved 4-num rows exist); // comments incl. commented-out items stripped first.",
+    "JOIN": "sef scr_inv -> scripts\\inventory\\%s.inv (native template): 1387/1399 refs join; 12 misses are party\\/unique\\/ subpaths. m60_beast positive.",
+    "PORT": "replay/inv_reader.py parse_inv + tests/test_inv_corpus.py (238 files, all non-empty, arity 4-6; trader header + comment negative). Suite 151 OK, floor inv_corpus 2.",
+    "CLASSIFICATION": "PORT (corpus grammar + native template)."
   }
 }
