@@ -4327,5 +4327,11 @@
     "MUTATION": "level_transfers->{} breaks all 3 tests. Non-vacuous.",
     "TESTS": "Focused 3 OK. Suite TOTAL 139 OK.",
     "CLASSIFICATION": "PORT contract (trigger-to-target map)."
+  },
+  "AUDIT__TRANSFER_POLICY_SENSITIVITY__136_OF_455_TARGETS": {
+    "MEASUREMENT": "Same-level vs first-alpha duplicate choice differs on 269/455 resolutions and 136/455 final TARGETS. Same-level preference is therefore a census convenience, not a native contract. Shape asserts (176/175/1) verified policy-invariant under both policies.",
+    "HEDGE": "test_transfers docstrings restated: census helper (test-local, not port behavior), shape-only. Floor moved to alpha slot (spell_fx < transfers < sound_map).",
+    "TESTS": "Focused 3 OK. Suite TOTAL 139 OK.",
+    "CLASSIFICATION": "Audit (live policy A/B). Advisory accepted."
   }
 }

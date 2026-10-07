@@ -1,14 +1,16 @@
-"""Level-transfer contract: triggers -> tg_exit scripts -> targets.
+"""Level-transfer census: triggers -> tg_exit scripts -> targets.
 
 259 .sef files carry 1381 trigger records (455 is_transition, all with
 scripts; 447 CURSOR_ANOTHER_LOCATION). 176 distinct tg_exit scripts
 resolve case-insensitively (script_names are UPPER, files lower) to 175
-WD_LoadArea(level, entry) targets + 1 RS_GlobalMap. 61 scripts exist in
-multiple level dirs (same-level preferred).
+WD_LoadArea(level, entry) targets + 1 RS_GlobalMap.
 
-The port implements no transfer: triggers render as red dots with no
-action. level_transfers() is the static half of the contract (trigger
-name -> target); wiring it into input is a separate step.
+POLICY NOTE (measured 2026-10-07): 61 basenames ship in multiple level
+dirs and 136/455 trigger targets differ by which duplicate is read, so
+same-level preference is a census convenience, NOT a native contract -
+the shape asserts (176/175/1) are policy-invariant, per-target identities
+are not. The port implements no transfer: triggers render as red dots
+with no action; wiring is separate work.
 """
 import os
 import re
@@ -27,8 +29,9 @@ from sef_text import parse_persons  # noqa: E402
 def level_transfers(levels_pak):
     """{script_name: ('loadarea', level, entry) | ('globalmap',)}.
 
-    Case-insensitive script match (native refs are UPPER, files lower);
-    same-level dir preferred when several levels ship the same basename.
+    Census helper (test-local, not port behavior). Case-insensitive
+    script match follows existing port convention; same-level preference
+    is arbitrary where duplicates differ (136/455 targets) - shape only.
     """
     low = defaultdict(list)
     for k in levels_pak.by_name:
