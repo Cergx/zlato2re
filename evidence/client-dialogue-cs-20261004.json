@@ -4000,5 +4000,10 @@
     "ADVISORY": "Valid: path-string assertions can't catch typos. Extended the regions test: all 6 soundmap paths resolve to real bytes via resolve() - extensionless env loops (sealoop 911496B, dayloop2 3244552B, water 1212768B) + 3 .ogg music tracks (1.2-1.7MB).",
     "NEGATIVE": "In-level ambience hunt: 9/59 locations stems 'matched' text scripts but spot-checks are substrings (tribes.scr 'amba' is a tribe name, not amb.wav). In-level keying stays UNKNOWN - no false claim.",
     "CLASSIFICATION": "PORT hardening + honest negative."
+  },
+  "CENSUS__SEF_DIRECTIONS_8_VALUES_1060_PLACED": {
+    "CENSUS": "level_inhabitants over all .lvl levels: 1060 placed persons carry 8 direction values - DOWN_LEFT 299, DOWN_RIGHT 423, UP_LEFT 92, UP_RIGHT 91, UP 26, DOWN 68, LEFT 32, RIGHT 29. (persons_of returns no facing key - direction lives in the inhabited view.)",
+    "RELEVANCE": "Facing data is recovered (8-way, diagonal-heavy). Mapping to sprite rows stays UNKNOWN - no row count divides 8 and the update loop carries no facing. Recorded so the next facing experiment starts from exact denominators.",
+    "CLASSIFICATION": "PROVEN_STATIC (corpus census)."
   }
 }
