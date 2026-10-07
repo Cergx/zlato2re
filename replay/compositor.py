@@ -31,8 +31,6 @@ def _plain(m):
             px[x, y] = m.rgba(x, y)
     return img
 
-DEFAULT_MASKS_ROOT = os.path.join('runtime', 'original-game', 'Data', 'levels', 'pack')
-
 
 
 def mask_key(level_name, mask_number):
@@ -45,16 +43,6 @@ def mask_key_alt(level_name, mask_number):
     b = chr(92)
     return 'levels' + b + 'pack' + b + level_name + b + 'bitmaps' + b + 'masks' \
         + b + 'alt' + b + 'mask_%d.csx' % mask_number
-
-def mask_path(masks_root, level_name, mask_number, prefer_alt=False):
-    """Plain path is canonical; alt\\ precedence is UNKNOWN and not applied."""
-    base = os.path.join(masks_root, level_name, 'bitmaps', 'masks')
-    plain = os.path.join(base, 'mask_%d.csx' % mask_number)
-    if os.path.exists(plain):
-        return plain
-    alt = os.path.join(base, 'alt', 'mask_%d.csx' % mask_number)
-    return alt if os.path.exists(alt) else None
-
 
 def default_cell_of(placement):
     """ASSUMED cell-index derivation (documented, not recovered from native).
@@ -79,6 +67,10 @@ def composite(scene, path, pak_levels, previous_pixel_side_effect=False,
     for pl in scene.placements:
         key = mask_key(scene.name, pl['id'])
         if key not in pak_levels:
+            # Alt is natively a per-mask gated OVERRIDE (Client 0x1202AC92,
+            # [info+8]&1 over a plain base), not a fallback; the port tries
+            # it only when plain is absent. Identical unless both exist AND
+            # flagged; the flag source is UNKNOWN (MDSC f0 refuted).
             key = mask_key_alt(scene.name, pl['id'])
         if key not in pak_levels:
             missing += 1

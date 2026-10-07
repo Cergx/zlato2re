@@ -4580,5 +4580,10 @@
     "F0_REFUTED": "Proper-parser census (175 levels): alt-id placements 4152 (f0=0: 4042, f0!=0: 110); non-alt control 850/850 f0=0. MDSC f0 does NOT select alt. Flag bit lives in mask-record info (iface+0x20 chain), not the placement.",
     "PORT": "No behavior change: without the bit source, preferring alt would misrender 4042 unflagged placements. Fallback stays; divergence bounded to flagged-both-present (unobservable statically).",
     "CLASSIFICATION": "PROVEN_STATIC (175-level census with control)."
+  },
+  "PORT__DEAD_MASK_HELPERS_REMOVED__ORDER_NOTED": {
+    "CHANGE": "replay/compositor.py: deleted zero-caller mask_path + DEFAULT_MASKS_ROOT; native alt-override order noted at the fallback site.",
+    "PROOF": "Full suite 148 OK (no floor change - deletion, no new test).",
+    "CLASSIFICATION": "Ponytail deletion."
   }
 }
