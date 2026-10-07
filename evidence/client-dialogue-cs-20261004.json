@@ -4798,5 +4798,20 @@
       "runtime/original-game/GoldenLand.exe",
       "runtime/original-game/Server.dll"
     ]
+  },
+  "STATIC__HOST_MODULE_WIRING_0x42C640__SERVER_CLIENT_OBJECTS_AND_TEARDOWN": {
+    "confidence": "PROVEN_STATIC",
+    "module": {
+      "file": "runtime/original-game/GoldenLand.exe",
+      "runtime_base": "0x400000",
+      "note": "on-disk ImageBase field reads 0x42000; runtime evidence pins 0x400000 (UDP call sites at 0x41xxxx); string-VA xrefs validated at 0x400000 base (GetServerAPI/GetClientAPI/Server.dll/Client.dll each exactly 1 xref)"
+    },
+    "init": "0x42C640-region: LoadLibrary Server.dll/Client.dll (cached 0x46C2D4/0x46C2D8), GetProcAddress GetServerAPI/GetClientAPI into 0x46C2DC/0x46C2E0, then calls through both objects (*0x46C2E0 with 0x46D840/0x46C200 args; *0x46C2DC likewise) and snapshots six interface dwords into 0x46D8A0..0x46D8B4",
+    "teardown": "0x42C890-region: calls *0x20(eax), *0x46D828, *0x46D848, then FreeLibrary-equivalents (*0x443080) on both module handles and NULLs the cached objects/handles — experiment-owned termination only, per charter",
+    "method": "section-correct VA mapping (second attempt; naive first-match base gave zero xrefs — method validated by the failure) + llvm-objdump disassembly",
+    "not_claimed": "Which host call delivers dialogue entries to the Client dispatcher remains UNKNOWN. No port change in this entry.",
+    "derived_from": [
+      "runtime/original-game/GoldenLand.exe"
+    ]
   }
 }
