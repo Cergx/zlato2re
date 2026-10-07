@@ -4485,5 +4485,12 @@
     "BLIT": "First SetRect via IAT 0x120F52C8 consumes [arg+0/+4/+8/+0xC] (src rect from [esi+0x95CC]); second SetRect consumes [ecx+0xB4/+0xB8] (record words at +0xB4/+0xB8 < 0xC8 record size). Record fields are rect words, not opaque.",
     "NEGATIVE": "+0xB4/+0xB8 disp scan (405/331 hits) is struct-generic, not record-indexed - no writer isolated; fill stays host-side per prior entry.",
     "CLASSIFICATION": "PROVEN_STATIC (blit-arg mapping)."
+  },
+  "STATIC__FRAME_RECORDS_ARE_OBJECTS__VTABLE_AT_PLUS0": {
+    "CALLS": "Pre-arm 0x1202E277: ecx=record ptr, call static 0x1200D7F0. 2nd arm 0x1202E2FA: edi=[record+0], call [edi] - virtual slot-0 on the record itself.",
+    "RESOLVER": "0x1200D7F0 copies record words +0x9C/+0xA0/+0xA8/+0xAC/+0xB0 to locals (rect block inside the object).",
+    "READING": "Frame records are vtable-leading objects (fill impl polymorphic behind +0x34 service), not plain structs. Static field map now: +0= vtable, +0x9C..+0xB8 rect words, +0xB4/+0xB8 into blit SetRects. Fill order/content stays host-side (OPEN trigger stands).",
+    "SUITE": "Full run_all.py 147 OK alongside this read.",
+    "CLASSIFICATION": "PROVEN_STATIC."
   }
 }
