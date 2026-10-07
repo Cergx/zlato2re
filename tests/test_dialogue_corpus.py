@@ -69,6 +69,55 @@ class TestDialogueCorpus(unittest.TestCase):
         self.assertEqual(p2, 555)
         self.assertEqual(clean, 555)
 
+    def test_sef_scr_dialog_join_is_total(self):
+        """Every sef scr_dialog resolves to a scripts\\dialogs key: strip a
+        trailing .scr, join + .cs (377 full-path); one bare value
+        (L10_male2.age.scr) falls back to a unique basename hit. 378/378."""
+        import re
+        from sef_text import level_inhabitants
+        lp = Pak(os.path.join(BASE, 'levels.pak'))
+        sp = Pak(os.path.join(BASE, 'scripts.pak'))
+        back = chr(92)
+        sefs = {}
+        for k in lp.by_name:
+            m = re.match(r'levels' + re.escape(back)
+                         + r'(single|multiplayer)' + re.escape(back)
+                         + r'([^' + re.escape(back) + r']+)' + re.escape(back)
+                         + r'(.+\.sef)$', k, re.I)
+            if m:
+                sefs.setdefault(m.group(2), []).append(k)
+        dlgs = set()
+        for level, keys in sorted(sefs.items()):
+            for sk in keys:
+                for rec in level_inhabitants(lp, level, sef_name=sk):
+                    if rec[4]:
+                        dlgs.add(rec[4])
+        self.assertEqual(len(dlgs), 378)
+        low = {k.lower(): k for k in sp.by_name}
+        droot = 'scripts' + back + 'dialogs' + back
+        bybase = {}
+        for k in sp.by_name:
+            if k.startswith(droot):
+                bybase.setdefault(k.split(back)[-1].lower(), []).append(k)
+        full = fb = miss = 0
+        bad = []
+        for d in sorted(dlgs):
+            ds = d.replace('/', back)
+            if ds.lower().endswith('.scr'):
+                ds = ds[:-4]
+            if (droot + ds + '.cs').lower() in low:
+                full += 1
+                continue
+            ks = bybase.get((ds.split(back)[-1] + '.cs').lower(), [])
+            if len(ks) == 1:
+                fb += 1
+            else:
+                miss += 1
+                bad.append(d)
+        self.assertEqual(full, 377)
+        self.assertEqual(fb, 1)
+        self.assertEqual(miss, 0, bad[:10])
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

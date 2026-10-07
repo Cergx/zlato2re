@@ -4641,5 +4641,10 @@
     "NEGATIVE": "inv item template IDs (MON_*/FOD_*/ARM_*, 1288 distinct) resolve in NO pak key and NO .itm body - definition side unlocated (Server-side table suspected). Single probe each; pivoting per anti-thrash.",
     "PROOF": "New test_header_keys_match_native_table; full suite 156 OK, floor inv_corpus 4.",
     "CLASSIFICATION": "PORT pin + recorded negative."
+  },
+  "PORT__SCR_DIALOG_JOIN_TOTAL__378_NO_MISS": {
+    "JOIN": "sef scr_dialog -> scripts\\dialogs\\<stripped> + .cs: 377 full-path, 1 basename fallback (bare L10_male2.age.scr -> l10_nap variant), 0 misses, 0 ambiguous over 378 distinct values.",
+    "PROOF": "New test_sef_scr_dialog_join_is_total; full suite 157 OK, floor dialogue_corpus 2.",
+    "CLASSIFICATION": "PORT pin (corpus census)."
   }
 }
