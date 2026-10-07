@@ -4085,5 +4085,10 @@
     "PORT": "sound_map.vo_for_dialogue_ref: lowercase-first, exact fallback, bare-Hero/no-backslash -> None. Kotar native-case ref resolves to OggS bytes; Hero/Nope/empty silent.",
     "TESTS": "test_dialogue_ref_case_folds_to_bytes. Floor 8. Suite TOTAL 92 OK.",
     "CLASSIFICATION": "PORT on PROVEN_STATIC mismatch (0/26 exact vs N/N lowered)."
+  },
+  "CENSUS__PAD_RECORD_DUR_VARIES_70_TO_92__NOT_THE_GATE": {
+    "CENSUS": "912 pad records (4 anims x 276 persons): duration field takes 62 distinct (anim,dur) values, mode 85ms (tb_go 157, rt_go 130, tb_stay 95) with spread 70-92. The native frame gate is a FIXED 0.7s (PROVEN_STATIC 0x1207DC60). A per-frame step would be constant across anims - dur varies, so dur is NOT the frame step (likely total-loop or speed scalar; units UNKNOWN). Port correctly discards _dur in person_grid.",
+    "PORT_VALUE": "None needed - confirms current use (discard) is right; kills the tempting 'dur/1000 = frame seconds' misread before anyone wires it.",
+    "CLASSIFICATION": "PROVEN_STATIC (corpus census 912 records)."
   }
 }
