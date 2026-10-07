@@ -4026,5 +4026,11 @@
     "CLIENT_LEG": "Client.dll (disposable, base 0x12000000) contains NO direction/facing tokens at all (DOWN_RIGHT/DOWN_LEFT/UP_LEFT/DOWN/direction/facing all ABSENT) - the renderer never sees direction strings. Direction dies at Server parse into a numeric spawn field; no string-keyed row select exists in either DLL.",
     "NEXT": "Only remaining discriminant is runtime observation (controlled facing screenshot) - static RE of direction->row is exhausted on both DLLs.",
     "CLASSIFICATION": "PROVEN_STATIC negative (both DLLs, both ref forms)."
+  },
+  "STATIC__DIRECTION_PARSED_WITHOUT_CRT_COMPARE__NUMERIC_PATH_OPEN": {
+    "ADVISORY_CHECK": "Advisory VALID: string absence alone doesn't close numeric flow. Pursued: 8 direction strings form a contiguous block 0x14082ed4-0x14082f1c (UP_RIGHT...UP order); 0 pointer tables into it in .data/.data1; 0 code refs (absolute or RVA) in .text/.text1.",
+    "IMPORTS": "Server imports KERNEL32x81/USER32x1/ADVAPI32x1/WINMMx1 - NO msvcrt, NO strcmp/memcmp/lstrcmp anywhere. Direction parsing uses no CRT string compare; likely hashed/switch-dispatched or engine-internal compare. Numeric enum path stays OPEN - not closed, not proven.",
+    "STANDS": "Static string-consumer negative holds; numeric spawn-field trace is the correct next static step (not runtime yet). Prior 'runtime-only' NEXT overstated.",
+    "CLASSIFICATION": "PROVEN_STATIC (imports + zero-ref sweeps); HYPOTHESIS for hash/switch dispatch."
   }
 }
