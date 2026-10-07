@@ -4768,5 +4768,23 @@
       "runtime/original-game/Data/sdb.pak:sdb\\dialogs\\dialogsphrases.sdb",
       "runtime/original-game/Data/levels.pak:levels\\single\\l1_3\\l1_3.sef"
     ]
+  },
+  "STATIC__SERVER_DIALOG_DISPATCH_0x140441D8__CALLERS_AND_BUS_NOTIFY": {
+    "confidence": "PROVEN_STATIC",
+    "module": {
+      "file": "runtime/original-game/Server.dll",
+      "runtime_base": "0x14000000"
+    },
+    "function": "entry 0x140441D8 (55 8B EC, SEH): takes dialogue index arg (ebp+8, bounds-checked vs [0x14088DC4]+0x256C table with bitset idiom), resolves row via +0x2568[index], parses dialogue (0x14038C54/0x14038958/0x14038AF0), pushes LastPhrase literal path (0x14043220-family), and notifies bus [0x14088E24] *+0x8 on both success (0x14044426, with CBDialogServer::OpenDialog tag 0x14091CF4 logged) and failure (0x140444B4) paths",
+    "callers": [
+      "0x1404219F (passes script-arg global 0x14089748 + entity fields into dialogue dispatch — the RS script-arg -> dialogue bridge)",
+      "0x140441C2 (recursive/self: flag-gated +0x2680 notify variant)"
+    ],
+    "bus_sites": "four [0x14088E24] reads in 0x14043F00..0x14044BFF: 0x14043F69 (notify *+0x4 after GetFileSize), 0x14043FCD (*+0x8 completion), 0x14044426 (*+0x8 success with dialog tag), 0x140444B4 (*+0x8 failure path)",
+    "method": "E8-rel32 caller scan (2 callers) + llvm-objdump disassembly of entry/caller/notify windows; bus-global dword-xref scan (262 hits, 4 in range)",
+    "not_claimed": "The bus message CODEC (which field carries phrase index 0x40A2) and the Client-side subscriber decoding remain UNKNOWN. No port change in this entry.",
+    "derived_from": [
+      "runtime/original-game/Server.dll"
+    ]
   }
 }
