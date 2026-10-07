@@ -4254,5 +4254,10 @@
     "FLOORS_DIFF_CHECKED": "Diff additive (one floor added); caught and repaired a duplicated movement line mid-edit before running.",
     "TESTS": "Focused 4 OK. Suite TOTAL 135 OK.",
     "CLASSIFICATION": "PORT coverage (pure-function seam pinned)."
+  },
+  "AUDIT__FLAT_QUAD_READS_MISALIGNED__NATIVE_WALK_STANDS": {
+    "FINDING": "Flat u16-quad stream reads this turn sliced multi-byte fields in half (rec61-62 = u32s (29,40,17,768), not bbox quads). All flat-stream block/header inferences from this turn are WITHDRAWN as misaligned reads. The repo's native-aligned pad_record walk (action flag + record size + hotspot rows) already decodes per-animation blocks and reproduces tb_stay (12,5,59,86,89) / tb_go (12,9,67,93,85) / rt_go (12,9,57,90,85) on siger. No new structure found; the walk stands unmodified.",
+    "LESSON": "Byte-stream RE must use the native-aligned reader; flat fixed-stride unpacking past the first block desyncs.",
+    "CLASSIFICATION": "Audit (self-correction). No code change."
   }
 }
