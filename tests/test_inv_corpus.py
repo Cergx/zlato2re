@@ -37,6 +37,39 @@ class TestInvCorpus(unittest.TestCase):
         self.assertFalse(any('Unique' in i['id'] for i in r['items']))
         self.assertGreater(len(r['items']), 100)
 
+    def test_sef_scr_inv_join_is_total(self):
+        """Every sef scr_inv stem resolves to scripts\\inventory\\<stem>.inv
+        exact-case, corpus-wide. Supersedes the stale 12-miss note."""
+        import re
+        from sef_text import level_inhabitants
+        lp = Pak(os.path.join(BASE, 'levels.pak'))
+        sp = Pak(os.path.join(BASE, 'scripts.pak'))
+        back = chr(92)
+        sefs = {}
+        for k in lp.by_name:
+            m = re.match(r'levels' + re.escape(back)
+                         + r'(single|multiplayer)' + re.escape(back)
+                         + r'([^' + re.escape(back) + r']+)' + re.escape(back)
+                         + r'(.+\.sef)$', k, re.I)
+            if m:
+                sefs.setdefault(m.group(2), []).append(k)
+        hit = miss = 0
+        bad = []
+        for level, keys in sorted(sefs.items()):
+            for sk in keys:
+                for rec in level_inhabitants(lp, level, sef_name=sk):
+                    if not rec[7]:
+                        continue
+                    ikey = ('scripts' + back + 'inventory' + back
+                            + rec[7] + '.inv')
+                    if ikey in sp.by_name:
+                        hit += 1
+                    else:
+                        miss += 1
+                        bad.append(rec[7])
+        self.assertGreater(hit, 1000)
+        self.assertEqual(miss, 0, bad[:10])
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

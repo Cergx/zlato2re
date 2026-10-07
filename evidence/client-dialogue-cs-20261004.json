@@ -4630,5 +4630,10 @@
     "JOIN": "trade_panel 5 flags -> buttons 43-47 -> PLAY_ON_CLICK -> bytes (all 5 resolve: 10KB-581KB). exchange~=change is the only naming edge.",
     "PROOF": "New join test (button IDs + sounds + byte length); full suite 154 OK, floor ui_panel 9.",
     "CLASSIFICATION": "PORT pin (native chain)."
+  },
+  "PORT__SCR_INV_JOIN_TOTAL__1351_ZERO_MISS": {
+    "JOIN": "sef scr_inv stem -> scripts\\inventory\\<stem>.inv exact-case: 1351/1351, 0 misses corpus-wide (247 sef levels). Supersedes stale 12-miss note from iter 503.",
+    "PROOF": "New test_sef_scr_inv_join_is_total; full suite 155 OK, floor inv_corpus 3.",
+    "CLASSIFICATION": "PORT pin (corpus census)."
   }
 }
