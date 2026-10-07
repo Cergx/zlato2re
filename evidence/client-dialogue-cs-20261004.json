@@ -4374,5 +4374,10 @@
     "CENSUS": "555 .cs: tag-22 carries 10397 strings, 15 pass is_prose (0.14%, all NPC names: Эдверт/Илон/Овца/Великий Гродвал/Велес/Кронер/Белобог/Призрак Котара/Старец); tag-23 carries 69236 strings, 0 pass. я-guard fires 0/79633 on shipped data (synthetic-only defense).",
     "READING": "is_prose is a name detector in practice, not a speech detector: 15/15 prose hits are person names. Consistent with native tag-22 arm ignoring strings and says() returning names. No filter change (guard costs nothing, keep as safety net).",
     "CLASSIFICATION": "Census (full corpus, live)."
+  },
+  "CENSUS__TAG23_IS_CONTROL_CHANNEL__69223_OF_69236": {
+    "CENSUS": "555 .cs tag-23 (69236 strings): 69223 bare identifiers (LastPhrase dominant) + 13 dotted control IDs (L19.P373_Jena_Raba_Life etc). Zero Cyrillic, zero paths. Tag-23 is the state-machine control channel (LastPhrase/LastAnswer/result siblings per iter-421); tag-22 carries payload strings (VO paths + 15 names).",
+    "STATUS": "Closes the tag-role split statically: 22=payload, 23=control. Pairing (which control selects which payload) still needs the read side (runtime/Ghidra). No port change.",
+    "CLASSIFICATION": "Census (full corpus, live)."
   }
 }
