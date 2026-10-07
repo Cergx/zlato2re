@@ -133,5 +133,17 @@ class TestDialogueSurface(unittest.TestCase):
         self.assertFalse(is_prose('LastPhrase'))
         self.assertFalse(is_prose('Kotar\\da.ogg'))
 
+    def test_dialogue_key_resolves_known_and_rejects_ghost(self):
+        """DialogueResolver: known .age key -> .cs path; ghost -> None;
+        11 RS_StartDialog calls corpus-wide."""
+        from dialogue_key import BS, DialogueResolver
+        r = DialogueResolver(scripts_pak())
+        got, how = r.resolve('scen2' + BS
+                             + 'l93_4.p286_belobog.d286.age')
+        self.assertTrue(got.lower().endswith('.cs'))
+        self.assertTrue(how.startswith('path'))
+        self.assertEqual(r.resolve('P999_NoSuchKey'), (None, None))
+        self.assertEqual(len(r.keys_in(levels_pak())), 11)
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

@@ -4191,5 +4191,10 @@
     "PORT": "dialogue_render had self_check but zero suite coverage. New test pins render_lines/render_text/is_prose on the ghost fixture: 75 lines, exactly [(22, 'Эдверт')] prose, transcript bracket present, LastPhrase + VO-path both non-prose (the text/voice boundary the VO work depends on).",
     "TESTS": "test_render_text_marks_prose_and_filters_controls. Floor 8. Suite TOTAL 94 OK.",
     "CLASSIFICATION": "PORT coverage (first regression for the module)."
+  },
+  "PORT__DIALOGUE_KEY_FIRST_REGRESSION__RESOLVER_PINNED": {
+    "PORT": "DialogueResolver had self_check but zero suite coverage. New test pins key->.cs path resolution, ghost-key None, and the 11 RS_StartDialog corpus count.",
+    "TESTS": "test_dialogue_key_resolves_known_and_rejects_ghost. Floor 9. Suite TOTAL 95 OK.",
+    "CLASSIFICATION": "PORT coverage (first regression for the module)."
   }
 }
