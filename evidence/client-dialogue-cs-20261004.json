@@ -4155,5 +4155,10 @@
     "ADVISORY_CHECK": "Advisory HALF-RIGHT (a re-derivation caution) but misidentifies the tables. Ledger has TWO prior tables: 0x14090680 (51 slots, 28 targets, fill-loop dispatch at 0x1403A914) and the input key table - NEITHER is the pass-1 TABLE_A walk at 0x14090F60 (51 slots, 7 arms, 23+21 shared, mapped this iteration). No TABLE_A/TAG_TO_ARM entry exists; f6c7866 mapped a NEW table, not a duplicate.",
     "STANDS": "Pass-1 table mapping stands as new work. The caution generalizes correctly: dispatch RE now pivots to the LastPhrase/LastAnswer arms (tags 23/24 share arms with 22/21 - the pairing arms are NOT tag-distinct, reinforcing the sibling finding) or runtime pairing, not more table dumps.",
     "CLASSIFICATION": "Audit (ledger search + table comparison)."
+  },
+  "AUDIT__PRIOR_ENTRY_HAS_DISPATCH_NOT_ARM_MAP__BOTH_STAND": {
+    "ADVISORY_CHECK": "Advisory now precise enough to adjudicate: the 96KB CONTAINER__OPCODE_TAGGED_STREAM__DECODED entry HAS the dispatch (0x14090F60, cmp 0x32) and the tag-22 arm (0x1403E155) but NOT the full 51-slot tag->arm map ([25,26..] list absent). f6c7866 contributed the arm census (7 arms, 23+21 shared, tag22/23 sharing). PARTIAL overlap, not re-derivation: dispatch rediscovered, arm map new.",
+    "RULE": "No more dispatch entries from either side: dispatch + arm map both recorded. Next is genuinely new ground only: TABLE_B/C arms, LastPhrase state machine, or runtime pairing.",
+    "CLASSIFICATION": "Audit (entry-content comparison)."
   }
 }
