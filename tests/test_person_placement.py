@@ -1385,6 +1385,14 @@ def test_addperson_1_directive_marks_following_movers():
         'RS_AddPerson_2( "L0.C", 1, 2, "UP", "N", "e", "", "i" );')
     assert sc2.persons[0]['is_mover'] is False, sc2.persons[0]
     assert sc2.persons[0]['mode_radius'] is None, sc2.persons[0]
+    # Spelling robustness: a trailing-space mode still classifies.
+    sc3 = _S.Scene.__new__(_S.Scene)
+    sc3.persons = []
+    sc3.add_persons_from_script(
+        'RS_AddPerson_1( "RANDOM ", "", 7, 0, 5000 );'
+        'RS_AddPerson_2( "L0.D", 3, 4, "UP", "N", "e", "", "i" );')
+    assert sc3.persons[0]['is_mover'] is True, sc3.persons[0]
+    assert sc3.persons[0]['mode_radius'] == 7, sc3.persons[0]
     got = sum(1 for _lv, _ps, _sc in collect() for p in _sc.persons
               if p.get('display_name') is None and p.get('is_mover'))
     assert got > 0, 'no script-side movers recovered corpus-wide'
