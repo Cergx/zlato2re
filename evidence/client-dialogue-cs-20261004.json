@@ -4859,5 +4859,18 @@
     "derived_from": [
       "runs/20261007-dialog-probe/probe_result.json"
     ]
+  },
+  "STATIC__CLIENT_PHRASE_TABLE_CONSTRUCTED_IN_GETCLIENTAPI__0x120CAD62": {
+    "confidence": "PROVEN_STATIC",
+    "module": {
+      "file": "runtime/original-game/Client.dll",
+      "runtime_base": "0x12000000"
+    },
+    "fill": "Single write to the phrase-table global 0x12110F28 at 0x120CAD6A, inside GetClientAPI (0x120CA88C): 0x718-byte object constructed by 0x120C6870 (vtable 0x121332A0 installed at +0x0) and published to the global. The table object is therefore created at module-init, empty, and filled later — the fill path (dialogs-cache delivery) is the remaining link, not construction.",
+    "method": "A3-imm32 writer scan (exactly 1 writer image-wide) + llvm-objdump disassembly of GetClientAPI region and constructor head",
+    "not_claimed": "Which later call fills count/bitset/rows (host dialogs-cache delivery) remains UNKNOWN. No port change in this entry.",
+    "derived_from": [
+      "runtime/original-game/Client.dll"
+    ]
   }
 }
