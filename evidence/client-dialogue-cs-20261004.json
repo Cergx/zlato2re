@@ -4448,5 +4448,12 @@
     "READERS": "16 image-wide readers of [+0x1C8], ZERO in sprite pipeline (0x1202Ex renderer, 0x1207Dx anim); 12 cluster in 0x120DBxx-0x120DCxx (other subsystem struct).",
     "READING": "The tick copy target is render-inert: the Client sprite path (0x1202E1FC/0x1202E288/0x1201996C) never reads it. Facing->row stays UNKNOWN; the facing int (whatever +0x5B0 is) does not observably steer sprite selection. Consistent with the parked STRONG_INFERENCE-ABSENT.",
     "CLASSIFICATION": "PROVEN_STATIC (Client scan, base 0x12000000)."
+  },
+  "CORRECTION__PLUS5B0_IS_CLOCK_NOT_FACING__0x1207DDB3": {
+    "CORRECTS": "STATIC__SEQ_COPY_TARGET_RENDER_INERT__PLUS1C8 (facing-int gloss only; the inert-copy measurement stands).",
+    "PROOF": "0x1207DDB3: esi=[esi+0x5B0]; 0x1207DDB9: sub esi,[ebx+0x1C8]; 0x1207DDBF: cmp vs [entry+0x54] (duration). [global+0x5B0] is the frame CLOCK, [+0x1C8] its per-person baseline. The tick copy is clock-path isolation, not facing evidence.",
+    "A4_TRACE": "+0xA4 has 12 anim-region sites, ALL readers (entry select, x20/x9 strides); only writers are zeroing init/ctor (0x1207D222/0x1207D87F). Nonzero +0xA4 comes from outside 0x1207Dx = Server state dispatch (ledger-covered 16-way). Facing does not enter entry-select Client-side.",
+    "STRIDE_NOTE": "bg_38 imul-200 hit 0x120A7632 is divmod-200 (mul 0x51EB851F>>6) in unrelated 0x120A7x code, not the frame-table writer. The idx*200 lea-chain at 0x1202E288 (200-byte frame records) stands; writer unlocated.",
+    "CLASSIFICATION": "Correction (live re-read + advisory). Facing-row parking stands via the 5-hop chain, not via this copy."
   }
 }
