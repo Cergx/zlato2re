@@ -3965,5 +3965,10 @@
     "PORT": "replay/sound_map.py: resolve (extensionless + .wav/.ogg fallback, None when absent), dialogue_lines (per-NPC .ogg), anim_sfx (per-creature per-anim .wav). No playback - key resolution to real bytes. tests/test_sound_map.py: 4 tests (RIFF click, None control, alfey 31 lines, aspid sfx + empty control). Floor 4.",
     "SUITE": "TOTAL 88 OK, REAL_EXIT=0.",
     "CLASSIFICATION": "PORT on proven census joins."
+  },
+  "JOIN__VO_DIR_KEYED_BY_SDB_LITERARY_NAME__KOTAR_PROOF": {
+    "JOIN": "sounds\\\\dialogs\\\\<npc> dirs (43) key to .sdb literary_names, not res_names: l1_3 'Верховный Жрец Котар' (sdb key 3) <-> sounds\\\\dialogs\\\\kotar\\\\ (8+ lines: a_ty_eshe_zdes, dobroe_utro...). Chernobog likewise (l93_4 sdb + chernobog VO dir). The speaker-attribution target (nearest_person display_name) is directly VO-addressable.",
+    "PORT_VALUE": "compose_with_dialogue(speaker=...) can now attach VO: speaker display_name -> sounds\\\\dialogs\\\\<latin-key>\\\\<line>.ogg. The latin<->cyrillic key map (kotar <-> Котар) is the remaining join piece - likely res_name or script id, not yet proven.",
+    "CLASSIFICATION": "STRONG_INFERENCE (name correspondence on 2 NPCs; key map unproven)."
   }
 }
