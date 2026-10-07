@@ -14,8 +14,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 os.makedirs(os.path.normpath(os.path.join(HERE, '..', '.tmp')), exist_ok=True)
 sys.path.insert(0, os.path.join(HERE, '..', 'replay'))
 
+from sound_map import (anim_sfx, dialogue_lines, load_soundmap, resolve,  # noqa: E402
+                       track_at, vo_for_sef_resource)
 from pak_reader import Pak  # noqa: E402
-from sound_map import anim_sfx, dialogue_lines, resolve  # noqa: E402
 
 BASE = os.path.join(HERE, '..', 'runtime', 'original-game', 'Data')
 
@@ -33,18 +34,28 @@ class TestSoundMap(unittest.TestCase):
 
     def test_vo_for_sef_resource_kotar(self):
         """L1_3.P1_Kotar bridges to the kotar VO dir (join proof)."""
-        from sound_map import vo_for_sef_resource
         lines = vo_for_sef_resource(sounds_pak(), 'L1_3.P1_Kotar')
         self.assertGreaterEqual(len(lines), 8)
         self.assertTrue(all(k.endswith('.ogg') for k in lines))
 
     def test_vo_for_sef_resource_unknown_is_silent(self):
         """No fuzzy pick: unmatched stem or bad id returns []."""
-        from sound_map import vo_for_sef_resource
         sp = sounds_pak()
         self.assertEqual(vo_for_sef_resource(sp, 'L9_9.P1_Dragosh'), [])
         self.assertEqual(vo_for_sef_resource(sp, 'GM'), [])
         self.assertEqual(vo_for_sef_resource(sp, ''), [])
+
+    def test_global_soundmap_regions(self):
+        """Rect lookup: region centers hit their track, far field is None."""
+        sp = Pak(os.path.join(BASE, 'scripts.pak'))
+        recs = load_soundmap(sp)
+        self.assertEqual(len(recs), 6)
+        self.assertEqual(track_at(recs, 10, 200, 'music'), 'music\\gl01.ogg')
+        self.assertEqual(track_at(recs, 200, 10, 'music'), 'music\\gl02.ogg')
+        self.assertIsNone(track_at(recs, -500, -500, 'music'))
+        self.assertEqual(track_at(recs, 194, 189, 'environment'),
+                         'sounds\\globalmap\\effects\\sealoop')
+        self.assertIsNone(track_at(recs, 194, 189, 'bogus_kind'))
 
     def test_missing_key_returns_none(self):
         self.assertIsNone(resolve(sounds_pak(), 'sounds\\ui\\nope'))

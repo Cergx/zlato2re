@@ -41,10 +41,10 @@ def run(path):
 # because a lost test is not a failure. These floors turn that into a failure.
 FLOORS = {
     'test_compositor.py': 6, 'test_dialogue.py': 7, 'test_movement.py': 8,
-    'test_person_placement.py': 29, 'test_render_debug.py': 6,
+    'test_person_placement.py': 30, 'test_render_debug.py': 6,
     'test_render_player.py': 4, 'test_scene_geometry.py': 6,
     'test_self_check.py': 6, 'test_ui_panel.py': 7, 'test_spell_fx.py': 4,
-    'test_sound_map.py': 6,
+    'test_sound_map.py': 7,
 }
 
 

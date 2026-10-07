@@ -61,6 +61,46 @@ def anim_sfx(sounds_pak, creature, anim):
                   if k.startswith(prefix) and k.endswith('.wav'))
 
 
+def parse_soundmap(text):
+    """[(kind, x, y, radius, path)] from gmsound.dsc lines.
+
+    Grammar: `environment|music <x> <y> <r> \"<path>\" // comment`.
+    // comments stripped; malformed lines skipped, not fatal.
+    """
+    import re
+    recs = []
+    for line in text.splitlines():
+        line = re.sub(r'//.*$', '', line).strip()
+        m = re.match(r'(environment|music)\s+(\d+)\s+(\d+)\s+(\d+)\s+\"([^\"]+)\"',
+                     line)
+        if m:
+            kind, x, y, r, path = m.groups()
+            recs.append((kind, int(x), int(y), int(r), path))
+    return recs
+
+
+def track_at(records, x, y, kind='music'):
+    """First record whose rect contains (x, y), or None.
+
+    Rect = center (x, y) +/- radius (native fields are x/y/r triples;
+    exact circle-vs-rect is UNKNOWN, rect is the conservative read).
+    """
+    for rec_kind, cx, cy, r, path in records:
+        if rec_kind != kind:
+            continue
+        if abs(x - cx) <= r and abs(y - cy) <= r:
+            return path
+    return None
+
+
+def load_soundmap(scripts_pak):
+    """Parse scripts\\globalmap\\soundmap\\gmsound.dsc from an open Pak."""
+    back = chr(92)
+    return parse_soundmap(scripts_pak.read(
+        'scripts' + back + 'globalmap' + back + 'soundmap' + back
+        + 'gmsound.dsc').decode('cp1251', 'replace'))
+
+
 def self_check():
     import sys
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

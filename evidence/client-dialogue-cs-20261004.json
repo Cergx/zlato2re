@@ -3990,5 +3990,10 @@
     "FILE": "scripts\\\\globalmap\\\\soundmap\\\\gmsound.dsc (349B): 'environment <x> <y> <r> \\\"<path>\\\" // <ru-comment>' lines (ocean/forest/river loops) + 'music <x> <y> <r> \\\"music\\\\glNN.ogg\\\" // <Region>' (Zlatogorye/Marvia/Turbern). Global-map audio is REGION-RECT keyed: rect center+radius selects the loop/track.",
     "PORT_VALUE": "World-map ambience/music lookup is a tiny rect-hit test on this .dsc - directly portable. In-level ambience (locations/bazar/daywind) keying still UNKNOWN.",
     "CLASSIFICATION": "PROVEN_STATIC (file bytes)."
+  },
+  "PORT__GLOBAL_SOUNDMAP_LOOKUP__REGION_RECT_HIT": {
+    "PORT": "sound_map.parse_soundmap/track_at/load_soundmap: // strip, 4-int grammar, malformed skip; rect-hit first-match (circle-vs-rect UNKNOWN). 6 records: 3 environment + 3 music. gl03 r=200 overlaps gl01/ocean - tested honestly, not as silence.",
+    "TESTS": "test_global_soundmap_regions (2 centers, far-field None, environment kind-gate, bogus-kind None). Floors: sound_map 7, person 30 (pre-existing drift). Suite TOTAL 91 OK.",
+    "CLASSIFICATION": "PORT on PROVEN_STATIC grammar."
   }
 }
