@@ -4306,5 +4306,13 @@
     "HEDGE_1": "0x1403A914 role softened: called per element from the 0x17 arm (call site observed), callee UNDECODED. Prior 'per-element callee' phrasing implied a decoded role.",
     "HEDGE_2": "Staging-global tie hedged: 0x14089740/44 writes are the same ADDRESS FAMILY as iter-400 AddPerson_2 staging (0x14089740/48/68/70/78); script-facing role of THESE writes unproven. Address coincidence, not a proven data path.",
     "CLASSIFICATION": "Audit (live byte scan + wording correction)."
+  },
+  "STATIC__TWIN_CONSUMER_0x1403A914__TABLE_B_0x14090680": {
+    "TWIN": "0x1403A914 mirrors 0x1403A010: same frame shape, same [node+0x3C]/0x32 dispatch, same iface+0x14/+0x1C consumption, self-recursive. Decoded this turn via pedis (not inferred from call site).",
+    "TABLE_B": "Second jump table 0x14090680, 0/51 slots identical to table A 0x14090580 (all 51 differ). tag22->0x1403AB1E (fld [0x14090660], ret: string ignored, same as table-A tag22), tag23->0x1403AADD (pushes [esi+0x48] via iface+0x14, ==3-gated second consume via +0xC: same handle-consumption shape as table-A tag23).",
+    "LOOP_WORDING_FIX": "Prior entry said the 0x16/0x17 loop sits in 'head below 0x14039000'. Corrected: the loop at 0x1403903A-0x14039117 sits deep INSIDE enclosing function 0x14038958 (backward scan: nearest 55 8B EC / 6A FF is 0x14038958/5B, ~2KB above). Large SEH function, not its own frame.",
+    "STAGING_HEDGE": "0x14089740/44 writes restated: same address family as iter-400 AddPerson_2 staging; script-facing data path unproven.",
+    "OPEN": "Why two full tables (A for 0x1403A010, B for 0x1403A914): different node classes, different passes, or different iface objects. Vtable identity still open.",
+    "CLASSIFICATION": "PROVEN_STATIC (pedis + table bytes)."
   }
 }
