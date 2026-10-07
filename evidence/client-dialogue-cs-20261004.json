@@ -4354,5 +4354,10 @@
     "FIX": "load() now raises SavError on trailing residue (single-pass end tracking); appended-junk control proves it fires ('trailing residue 4 bytes'). Blocker advisory was stale (load already stripped/asserted); double-walk simplified to single pass.",
     "TESTS": "Focused 6 OK. Suite TOTAL 145 OK. Floor save_corpus 6.",
     "CLASSIFICATION": "Fix (residue bar per .lvl precedent)."
+  },
+  "CENSUS__BT_PNAME_INTERIOR__ROSTER_PLUS_RGINF_ENTS": {
+    "CENSUS": "slot1 114 BT_PNAME payloads: BT_PNAME + u32 total + entries (NUL-terminated <level>.<name> strings, 0-145 per payload, 29 empty) + BT_RGINF + BT_ENTS in all 114. v1=roster byte total (L3_1_4: 22-byte entry + overhead = 30, RGINF at 42). Header tag uniform (suffixed hits are interior bytes, not tag variants).",
+    "STATUS": "Interior already ledger-covered (BT_PNAME_contents: per-area roster, hero-name reading withdrawn). No new contract, no port change: save_reader stops at record payloads by design.",
+    "CLASSIFICATION": "Census (live walk). Advisory closed with measurement."
   }
 }
