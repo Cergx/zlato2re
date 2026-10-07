@@ -4349,5 +4349,10 @@
     "PORT": "New replay/save_reader.py from PROVEN_STATIC evidence/save-record-stream-20261003.json (walk verified live before porting: slot1 114 records zero residue): header + BT_SCRN world + per-level BT_PNAME records with exact lengths. New tests/test_save_corpus.py: slot1 114 + all-slots BT_SCRN + 3 SavError negative controls (truncated/corrupt/mismatch).",
     "TESTS": "Focused 5 OK. Suite TOTAL 144 OK.",
     "CLASSIFICATION": "PORT reader (decided grammar, previously unported)."
+  },
+  "FIX__SAVE_READER_ENFORCES_EXACT_CONSUMPTION": {
+    "FIX": "load() now raises SavError on trailing residue (single-pass end tracking); appended-junk control proves it fires ('trailing residue 4 bytes'). Blocker advisory was stale (load already stripped/asserted); double-walk simplified to single pass.",
+    "TESTS": "Focused 6 OK. Suite TOTAL 145 OK. Floor save_corpus 6.",
+    "CLASSIFICATION": "Fix (residue bar per .lvl precedent)."
   }
 }

@@ -41,7 +41,7 @@ def load_world(buf):
 
 
 def iter_records(buf):
-    """Yield (name, A, payload) for each per-level record."""
+    """Yield (name, A, payload, end_off) for each per-level record."""
     _magic, world = load_world(buf)
     off = STREAM_OFF + struct.unpack_from('<I', buf, WORLD_OFF + 4)[0]
     count = struct.unpack_from('<I', buf, off)[0]
@@ -55,11 +55,15 @@ def iter_records(buf):
         off += 12
         out = _decompress(buf, off, dl, cl, name)
         off += cl
-        yield name, a, out
+        yield name, a, out, off
 
 
 def load(buf):
-    """(world_bytes, [(name, A, payload)]). Exact-consumption verified."""
+    """(world_bytes, [(name, A, payload)]). Raises on trailing residue."""
     world_magic, world = load_world(buf)
-    recs = list(iter_records(buf))
+    recs, end = [], None
+    for n, a, p, end in iter_records(buf):
+        recs.append((n, a, p))
+    if end != len(buf):
+        raise SavError('trailing residue %d bytes' % (len(buf) - end))
     return (world_magic, world), recs

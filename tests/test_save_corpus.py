@@ -34,6 +34,10 @@ class TestSaveCorpus(unittest.TestCase):
         for _name, _a, p in recs:
             self.assertEqual(p[:8], b'BT_PNAME')
 
+    def test_appended_junk_raises_residue(self):
+        with self.assertRaises(SavError):
+            load(read_slot(1) + b'JUNK')
+
     def test_every_slot_world_is_btscrn(self):
         for n in range(7):
             (magic, _world), _recs = load(read_slot(n))
