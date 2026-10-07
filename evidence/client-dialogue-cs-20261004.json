@@ -4176,5 +4176,10 @@
     "ADVISORY_CHECK": "Advisory VALID: esi is the loop's counter, so 'routes by index' overreads agency - SOFTENED to 'stores sequentially by arrival order (loop counter)'. Pairing question unchanged.",
     "READ_HUNT": "A8/AC pair scan: 73 corpus-wide, 50 near dialogue code - a generic container idiom, not a dialogue-specific read side. No targeted text-vs-VO index reader identified this iteration; the read side stays UNKNOWN with a narrower search shape (callers of the element base, not the pair pattern).",
     "CLASSIFICATION": "Correction + honest negative."
+  },
+  "STATIC__PASS2_HAS_SINGLE_CALLER__READ_SIDE_IS_POST_POPULATE": {
+    "CALLER": "Pass-2 populate (0x1403E020) has exactly 1 code caller: 0x14038AA1, on a branch that ALSO calls 0x1403D9D8 (pass-1 path) on the other arm (jmp 0x14038AA6 joins). Caller writes results to [ebx+0x41C/0x420] then sets done-flag [edx]=1. So pass-2 output is consumed AFTER return, via the caller's struct - not by a separate reader function hunting elements.",
+    "READ_SIDE": "Redirect: the read side is the caller's struct fields (+0x41C/+0x420 slots) and whatever reads THEM - not element-index hunters. Pairing (text vs VO index) is decided downstream of this struct.",
+    "CLASSIFICATION": "PROVEN_STATIC (single caller, both arms, struct writes)."
   }
 }
