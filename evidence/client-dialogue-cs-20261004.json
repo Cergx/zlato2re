@@ -4005,5 +4005,10 @@
     "CENSUS": "level_inhabitants over all .lvl levels: 1060 placed persons carry 8 direction values - DOWN_LEFT 299, DOWN_RIGHT 423, UP_LEFT 92, UP_RIGHT 91, UP 26, DOWN 68, LEFT 32, RIGHT 29. (persons_of returns no facing key - direction lives in the inhabited view.)",
     "RELEVANCE": "Facing data is recovered (8-way, diagonal-heavy). Mapping to sprite rows stays UNKNOWN - no row count divides 8 and the update loop carries no facing. Recorded so the next facing experiment starts from exact denominators.",
     "CLASSIFICATION": "PROVEN_STATIC (corpus census)."
+  },
+  "AUDIT__DIRECTION_CENSUS_SOURCE_CORRECT": {
+    "ADVISORY_VERDICT": "STALE/MISREAD. Claim: census should use persons_of(pak, level) / parse_persons. Live fact: the committed census used level_inhabitants, which calls parse_persons internally (sef_text.py: parse_persons -> p.get('position')/p.get('direction')) - the advisory's recommended path. The bare-call failure it cites was my transient probe, not the recorded census. The 8-value/1060 census stands unmodified.",
+    "ALSO": "parse_persons key census: dominant shape carries direction+position+literary_name+route_type (841 blocks); anonymous triggers carry direction+position only (296). Direction is a first-class .sef key, not an inhabited-view invention.",
+    "CLASSIFICATION": "Audit (live code + key census). No change."
   }
 }
