@@ -4075,5 +4075,15 @@
     "ADVISORY_CHECK": "Both advisories VALID: ledger already proves zero Server readers (write-only + zeroing site), and the exe scan closes the remaining static host: 0 refs to add_person/direction/facing/DOWN_RIGHT in GoldenLand.exe (372736B, host-only per iter 361-363: imports only KERNEL32/USER32/ADVAPI32/DINPUT/WS2_32, PACKED so file VAs invalid anyway).",
     "CLOSED": "Static facing-consumer RE is now exhausted on ALL THREE images (Server: write-only; Client: string-free; exe: string-free packed host). No re-scan owed. Remaining discriminant is RUNTIME ONLY: memory watch on slot2 0x140892C8 during spawn, or controlled facing screenshot.",
     "CLASSIFICATION": "PROVEN_STATIC negative (three images)."
+  },
+  "STATIC__DIALOGUE_VO_IS_CASE_MISMATCHED__KOTAR_PROOF": {
+    "CHAIN": "Kotar .cs has 85 tag-22 refs (26 unique: 'Kotar\\\\<line>.ogg' + bare 'Hero'); sounds.pak carries lowercase 'kotar\\\\'. resolve() is exact-match: script-case refs resolve 0/26, lowered 26/26 (spot: da.ogg True lowered, False as-is). The native engine MUST fold case (or the pak fs is case-insensitive) - a port using resolve() verbatim plays SILENCE for every scripted line.",
+    "PORT_VALUE": "vo_for_dialogue_ref: lowercase-first lookup (native-consistent), exact fallback. One-line-class fix with byte proof.",
+    "CLASSIFICATION": "PROVEN_STATIC (0/26 vs N/N with live bytes)."
+  },
+  "PORT__DIALOGUE_VO_CASE_FOLD__SCRIPT_CASE_TO_PAK_BYTES": {
+    "PORT": "sound_map.vo_for_dialogue_ref: lowercase-first, exact fallback, bare-Hero/no-backslash -> None. Kotar native-case ref resolves to OggS bytes; Hero/Nope/empty silent.",
+    "TESTS": "test_dialogue_ref_case_folds_to_bytes. Floor 8. Suite TOTAL 92 OK.",
+    "CLASSIFICATION": "PORT on PROVEN_STATIC mismatch (0/26 exact vs N/N lowered)."
   }
 }

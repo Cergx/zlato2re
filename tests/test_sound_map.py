@@ -15,7 +15,7 @@ os.makedirs(os.path.normpath(os.path.join(HERE, '..', '.tmp')), exist_ok=True)
 sys.path.insert(0, os.path.join(HERE, '..', 'replay'))
 
 from sound_map import (anim_sfx, dialogue_lines, load_soundmap, resolve,  # noqa: E402
-                       track_at, vo_for_sef_resource)
+                       track_at, vo_for_dialogue_ref, vo_for_sef_resource)
 from pak_reader import Pak  # noqa: E402
 
 BASE = os.path.join(HERE, '..', 'runtime', 'original-game', 'Data')
@@ -31,6 +31,15 @@ class TestSoundMap(unittest.TestCase):
         raw = resolve(sounds_pak(), 'sounds\\ui\\panel\\inventory')
         self.assertIsNotNone(raw)
         self.assertEqual(raw[:4], b'RIFF')
+    def test_dialogue_ref_case_folds_to_bytes(self):
+        """Native-case 'Kotar\\da.ogg' hits lowercase pak bytes (OggS)."""
+        sp = sounds_pak()
+        raw = vo_for_dialogue_ref(sp, 'Kotar\\da.ogg')
+        self.assertIsNotNone(raw)
+        self.assertEqual(raw[:4], b'OggS')
+        self.assertIsNone(vo_for_dialogue_ref(sp, 'Hero'))
+        self.assertIsNone(vo_for_dialogue_ref(sp, 'Nope\\nope.ogg'))
+
 
     def test_vo_for_sef_resource_kotar(self):
         """L1_3.P1_Kotar bridges to the kotar VO dir (join proof)."""

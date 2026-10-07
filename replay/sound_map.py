@@ -52,6 +52,28 @@ def vo_for_sef_resource(sounds_pak, sef_resource):
         return []
     return dialogue_lines(sounds_pak, m.group(1).lower())
 
+def vo_for_dialogue_ref(sounds_pak, ref):
+    """Pak bytes for a .cs tag-22 VO ref (e.g. 'Kotar\\da.ogg').
+
+    Script refs carry the NPC dir in NATIVE case (Kotar) while the pak
+    stores lowercase (kotar): exact resolve() hits 0/26 Kotar refs.
+    Lowercase-first, exact fallback; None only when both miss.
+    Bare 'Hero' (no backslash) is the player line: no file, None.
+    """
+    back = chr(92)
+    key = _norm(ref or '')
+    if back not in key:
+        return None
+    names = sounds_pak.by_name
+    full = 'sounds' + back + 'dialogs' + back + key
+    if full in names:
+        return sounds_pak.read(full)
+    low = full.lower()
+    if low in names:
+        return sounds_pak.read(low)
+    return None
+
+
 
 def anim_sfx(sounds_pak, creature, anim):
     """Sorted sfx keys for sounds\\persons\\<creature>\\<anim>_<n>.wav."""

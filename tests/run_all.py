@@ -44,7 +44,7 @@ FLOORS = {
     'test_person_placement.py': 30, 'test_render_debug.py': 6,
     'test_render_player.py': 4, 'test_scene_geometry.py': 6,
     'test_self_check.py': 6, 'test_ui_panel.py': 7, 'test_spell_fx.py': 4,
-    'test_sound_map.py': 7,
+    'test_sound_map.py': 8,
 }
 
 
