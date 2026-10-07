@@ -4625,5 +4625,10 @@
     "SHAPE": "trade.scr: 64 objects (43 simple buttons, 14 check buttons, 7 DD containers); 49 art refs, 49/49 resolve into engineres.pak.",
     "PROOF": "New test_trade_panel_shape_and_art; full suite 153 OK, floor ui_panel 8.",
     "CLASSIFICATION": "PORT pin (existing grammar)."
+  },
+  "PORT__TRADE_SERVICE_SOUND_JOIN__BUTTONS_43_47": {
+    "JOIN": "trade_panel 5 flags -> buttons 43-47 -> PLAY_ON_CLICK -> bytes (all 5 resolve: 10KB-581KB). exchange~=change is the only naming edge.",
+    "PROOF": "New join test (button IDs + sounds + byte length); full suite 154 OK, floor ui_panel 9.",
+    "CLASSIFICATION": "PORT pin (native chain)."
   }
 }

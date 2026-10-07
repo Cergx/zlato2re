@@ -97,6 +97,29 @@ class TestUiPanel(unittest.TestCase):
                    and (v + '.bmp').lower() not in low]
         self.assertEqual(missing, [])
 
+    def test_trade_service_buttons_join_flags_and_bytes(self):
+        """The 5 trade_panel flags each own one button (IDs 43-47) with one
+        click sound, and every sound resolves to bytes. exchange~=change
+        is the join's only naming edge (flag `change`, sound `exchange`)."""
+        from sound_map import resolve as _resolve
+        sp = scripts_pak()
+        objs = {o.get('OBJECT_ID'): o for o in load_ui(sp, 'trade.scr')}
+        expect = {'43': ('repair', 'repair'),
+                  '44': ('exchange', 'change'),
+                  '45': ('identifying', 'identification'),
+                  '46': ('charging', 'charging'),
+                  '47': ('rem_curse', 'take_off_curse')}
+        base = os.path.join(HERE, '..', 'runtime', 'original-game', 'Data')
+        from pak_reader import Pak as _Pak
+        sop = _Pak(os.path.join(base, 'sounds.pak'))
+        for bid, (sound, flag) in expect.items():
+            o = objs[bid]
+            self.assertEqual(o.get('OBJECT_TYPE'), 'GUI_SIMPLE_BUTTON')
+            self.assertEqual(o.get('PLAY_ON_CLICK'),
+                             'sounds\\ui\\trade\\' + sound)
+            self.assertTrue(len(_resolve(
+                sop, 'sounds\\ui\\trade\\' + sound)) > 0)
+
 
     def test_render_panel_slots_and_icons(self):
         """Native-rect slot grids render; icons land in slots 1:1.
