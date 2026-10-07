@@ -118,6 +118,25 @@ class TestDialogueCorpus(unittest.TestCase):
         self.assertEqual(fb, 1)
         self.assertEqual(miss, 0, bad[:10])
 
+    def test_tag22_spoken_text_covers_361_of_555(self):
+        """Tag-22 (spoken text) exists in 361/555; 194 are text-less
+        control skeletons (demon.d1 class: tags 7/23/24/48/49/50, dword
+        links, no strings). Any dialogue_head wiring must handle the
+        text-less class explicitly, not assume tag-22."""
+        from dialogue_render import load_dialogue, decode
+        sp = Pak(os.path.join(BASE, 'scripts.pak'))
+        keys = [k for k in sp.by_name if k.endswith('.cs')]
+        self.assertEqual(len(keys), 555)
+        with22 = 0
+        for k in keys:
+            r = load_dialogue(sp, k)
+            for nd in r['nodes']:
+                if nd.tag == 22 and getattr(nd, 's', None):
+                    if decode(nd.s).strip():
+                        with22 += 1
+                        break
+        self.assertEqual(with22, 361)
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

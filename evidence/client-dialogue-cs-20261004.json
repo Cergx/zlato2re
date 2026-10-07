@@ -4646,5 +4646,10 @@
     "JOIN": "sef scr_dialog -> scripts\\dialogs\\<stripped> + .cs: 377 full-path, 1 basename fallback (bare L10_male2.age.scr -> l10_nap variant), 0 misses, 0 ambiguous over 378 distinct values.",
     "PROOF": "New test_sef_scr_dialog_join_is_total; full suite 157 OK, floor dialogue_corpus 2.",
     "CLASSIFICATION": "PORT pin (corpus census)."
+  },
+  "PORT__TAG22_COVERS_361_OF_555__TEXTLESS_CLASS": {
+    "CENSUS": "Tag-22 spoken text in 361/555 .cs; 194 are text-less control skeletons (demon.d1: tags 7/23/24/48/49/50, dword links, zero strings). dialogue_head wiring explicitly NOT done - would bake a wrong tag choice for the text-less class.",
+    "PROOF": "New test_tag22_spoken_text_covers_361_of_555; full suite 158 OK, floor dialogue_corpus 3.",
+    "CLASSIFICATION": "PORT pin (corpus census) + withheld wiring."
   }
 }
