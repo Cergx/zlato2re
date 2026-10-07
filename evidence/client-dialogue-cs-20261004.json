@@ -4196,5 +4196,10 @@
     "PORT": "DialogueResolver had self_check but zero suite coverage. New test pins key->.cs path resolution, ghost-key None, and the 11 RS_StartDialog corpus count.",
     "TESTS": "test_dialogue_key_resolves_known_and_rejects_ghost. Floor 9. Suite TOTAL 95 OK.",
     "CLASSIFICATION": "PORT coverage (first regression for the module)."
+  },
+  "PORT__SHADER_CORPUS_PROMOTED__2502_SSH_IN_SUITE": {
+    "PORT": "replay/test_shader_corpus.py promoted to tests/test_shader_corpus.py reading from scripts.pak (not the disposable extracted tree): 2502 .ssh parse, every block named, zero unknown tags, zero wave overflow.",
+    "TESTS": "1 test, floor 1. Suite TOTAL 96 OK.",
+    "CLASSIFICATION": "PORT coverage (corpus harness promoted)."
   }
 }
