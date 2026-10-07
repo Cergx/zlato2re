@@ -4115,5 +4115,10 @@
     "ADVISORY_CHECK": "Advisory's 'only 2 of 4' does not hold: loop is edi=0, +1 per fall-through, exit edi<4 (bytes 83c701/83ff04/7cd9) - all 4 indices covered, early exit only on bind failure. Table [0x120F89A0+edi*4] = hits0..hits3 (VAs 0x12129948/50/58/60).",
     "CORRECTED_MAP": "Two SEPARATE binds: loop 0..3 binds hits0-hits3 into [ecx+0x74] (bitmask 0x10000<<index), and the EARLIER two direct calls bind tb_stay->+0x3C (index 4) and tb_fun->+0x58 (index 8). So: hits slots 0-3 + stay 4 + fun 8 = the anim slot space is (at least) 0,1,2,3,4,8. Prior 'loop 0..3' shorthand understated the full map; index-binding as mechanism stands.",
     "CLASSIFICATION": "PROVEN_STATIC (loop bytes + table VAs + string bytes)."
+  },
+  "STATIC__SLOT_BINDER_0x1207DB14__CACHE_CHECK_THEN_SHEET_LOAD": {
+    "BODY": "0x1207DB14 (SEH, 0x120 frame): (1) bitmask gate - test [ecx+0xA8],index-arg, miss falls to 0x1207DB6E fail-ret; (2) LINEAR SEARCH over [ebx] table (len-prefixed entries, stride ecx+4) for index match; (3) alloc via 0x12003F58(0,0,1,0xC8) + 0x12019E44, store to [arg+0x14 slot]; (4) sheet load: persons\\\\%s\\\\animation\\\\%s (0x121299B0) via retry-loader, decode via 0x12015C04 (args 1, 0xFF00FF=magenta key, global+0x4740); (5) copy 6 dwords [edx..+0x14] into slot struct [+0x18..+0x14]. Returns 1.",
+    "SLOTS": "Slot struct gets sheet geometry at +0x18/+0x4/+0x8/+0xC/+0x10/+0x14 - the GRID the renderer tiles. No pad-record field read in the binder either: geometry comes from the SHEET via 0x12015C04, consistent with port's person_grid sheet-first behavior.",
+    "CLASSIFICATION": "PROVEN_STATIC (full body, fmt VA, call targets)."
   }
 }
