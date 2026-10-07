@@ -4186,5 +4186,10 @@
     "PIVOT": "Second generic-pattern failure this thread (41C/420: 37/19 sites, same trap as A8/AC's 50). Per anti-thrash, static struct-reader hunting STOPS - the read side needs runtime (memory watch on the caller struct) or Ghidra dataflow, not more byte patterns.",
     "NEXT_GAP": "Port coverage: replay/*.py corpus harnesses (test_person_corpus etc.) live OUTSIDE tests/ and never run in run_all.py - parse_person's 13-key contract has no suite regression. Cheapest port-visible win: promote one corpus conformance into tests/ with floors.",
     "CLASSIFICATION": "Pivot (anti-thrash, 2 generic failures)."
+  },
+  "PORT__DIALOGUE_RENDER_FIRST_REGRESSION__GHOST_PROSE": {
+    "PORT": "dialogue_render had self_check but zero suite coverage. New test pins render_lines/render_text/is_prose on the ghost fixture: 75 lines, exactly [(22, 'Эдверт')] prose, transcript bracket present, LastPhrase + VO-path both non-prose (the text/voice boundary the VO work depends on).",
+    "TESTS": "test_render_text_marks_prose_and_filters_controls. Floor 8. Suite TOTAL 94 OK.",
+    "CLASSIFICATION": "PORT coverage (first regression for the module)."
   }
 }

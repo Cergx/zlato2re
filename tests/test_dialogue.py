@@ -118,5 +118,20 @@ class TestDialogueSurface(unittest.TestCase):
         diff = ImageChops.difference(a.convert('RGB'), b.convert('RGB'))
         self.assertIsNotNone(diff.getbbox(), 'speaker line changed nothing')
 
+    def test_render_text_marks_prose_and_filters_controls(self):
+        """dialogue_render: ghost .cs yields 75 lines, 1 Cyrillic prose
+        ('Эдверт', tag 22); transcript brackets every tag."""
+        from dialogue_render import (is_prose, load_dialogue, render_lines,
+                                     render_text)
+        r = load_dialogue(scripts_pak(),
+                          'scripts\\dialogs\\l0.p358_good_ghost.d358.age.cs')
+        lines = render_lines(r)
+        self.assertEqual(len(lines), 75)
+        prose = [(t, x) for t, x in lines if is_prose(x)]
+        self.assertEqual(prose, [(22, 'Эдверт')])
+        self.assertIn('[22] Эдверт', render_text(r))
+        self.assertFalse(is_prose('LastPhrase'))
+        self.assertFalse(is_prose('Kotar\\da.ogg'))
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
