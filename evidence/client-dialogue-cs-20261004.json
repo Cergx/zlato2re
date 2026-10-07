@@ -4536,5 +4536,12 @@
     "PREFIXES": "All 17 OOB resources are L0.* foreign-table ids (M60/M7/M61/M62/P31/P64); corpus in-bounds population (1106) is dominated by level-local ids (L9_3/L10) plus settled L0 persons. l29_2 init.scr carries essentially no local AddPerson population (1 AddPerson_2 + STAY directive).",
     "READING": "OOB persons are foreign-table spawns in a level with no local population - a different spawn path (summon/set-piece), not mis-scaled locals. Rendering them clipped (negative branch) is the observationally safe behavior; their validity needs the spawn mechanic, not a scale fix. OPEN-5 narrowed: not a scale question.",
     "CLASSIFICATION": "STRONG_INFERENCE (corpus census)."
+  },
+  "CORRECTION__OOB_POPULATION_WAS_WRONG__SEF_NOT_SCRIPT": {
+    "CORRECTS": "CENSUS__OOB_ARE_L0_FOREIGN_SPAWNS__L29_2_ONLY (four errors).",
+    "ERRORS": "(1) Wrong population: OPEN-5's 193/5002 are MDSC mask placements; the 17 are script/.sef persons - separate denominators, must not be conflated. (2) 0-OOB-at-1x1 is vacuous (map dwarfs raw coords), not frame proof. (3) L0.P64 appears in BOTH OOB (1) and OK (32): prefix alone proves nothing. (4) 17/18 persons come from l29_2.sef supplement, not init.scr (single init.scr has 1 AddPerson_2; PERSON_RE is single-line, multiline calls need verify).",
+    "NEW_FACTS": "l29_2.sef declares pack L21_2 (foreign-pack is normal: 121 sefs corpus-wide). Its 17 off-map coords all fit L21_2's 4320x3240 frame at 12x9. But 1/18 lands clean in l29_2's own map - inconsistent with a pure foreign frame; consistent with either sub-map origin offset (UNKNOWN) or genuine outliers.",
+    "READING": "Withdrawn to UNKNOWN with two live hypotheses: (a) sub-map origin offset vs pack frame, (b) genuine outlier spawns. Decisive test: find the sub-map origin (exit/portal coords linking l29_2 into L21_2) and re-project.",
+    "CLASSIFICATION": "Correction (advisory + live re-read)."
   }
 }
