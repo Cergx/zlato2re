@@ -4467,5 +4467,11 @@
     "BYTES": "0x1202E288 raw: 8B8010010000 mov idx; 8D3C00 lea x2; 03FF add x4; 2BF8 sub x3; 8D0CF8 lea idx+3*8idx=x25; 03C9 x50; 03C9 x100; 03C9 x200. Second arm 0x1202E2D6 and pre-arm 0x1202E260 identical x25->x200 lea-chains.",
     "VERDICT": "200-byte record stride STANDS at all 3 use sites (raw-byte confirmed). Advisory's x20/x9 confusion was the +0xA4 ENTRY select (different table); the +0x97D8 FRAME table is x200. No softening needed.",
     "CLASSIFICATION": "PROVEN_STATIC (raw bytes)."
+  },
+  "STATIC__FRAME_SERVICE_SEEDED_FROM_INIT__0x120CA982": {
+    "WRITER": "Single image-wide writer of [0x12110F3C]: 0x120CA982 mov [0x12110F3C],eax with eax=[edx+0xA4] (neighbors seed 0x12110F38/40/44/48/4C from [edx+0x4/+0x10/+0x94/+0x90/+0x8C] - init block).",
+    "READING": "Frame-table service object is seeded once at init from a host-provided struct; the +0x34 fill implementation lives behind that object's vtable (host-side). Static x86 ends: fill order needs a live heap read of the +0x34 callee's writes.",
+    "CAVEAT": "Bytes above the writer decode as desync garbage (dec esp / mov esp,imm) - start address is mid-stream; only the writer instruction itself is cited.",
+    "CLASSIFICATION": "PROVEN_STATIC (single-writer scan: 81 refs, 80 readers, 1 A3 writer)."
   }
 }
