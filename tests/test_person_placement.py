@@ -493,10 +493,12 @@ def test_pad_record_grid_is_exact_on_every_shipped_atlas():
     """
     import scene_render as S
     from csx import decode
+    from collections import Counter
     back = chr(92)
     pp = Pak(os.path.join(BASE, 'persons.pak'))
     checked = bad = 0
     bad_ex = []
+    durs = Counter()
     for e in pp.entries:
         n = e.name.lower()
         for anim in ('rt_stay', 'tb_stay', 'tb_go', 'rt_go'):
@@ -507,10 +509,16 @@ def test_pad_record_grid_is_exact_on_every_shipped_atlas():
             rec = S.pad_record(pp, person, anim)
             assert rec is not None, (
                 '%s %s: no .pad record' % (person, anim))
-            rn, rrows, rw, rh, _dur = rec
+            rn, rrows, rw, rh, dur = rec
             assert c.width == rn * rw and c.height == rrows * rh, (
                 '%s %s: record (%d,%d,%d,%d) does not tile %dx%d'
                 % (person, anim, rn, rrows, rw, rh, c.width, c.height))
+            # Duration cluster (measured 2026-10-07, 912 records): 36 values
+            # in 46..105, mode 85. Units vs the 0.7s sequencer gate remain
+            # UNKNOWN - this pins the distribution, not timing semantics.
+            assert 40 <= dur <= 110, (
+                '%s %s: dur %d outside shipped 46..105' % (person, anim, dur))
+            durs[dur] += 1
             g = S.person_grid(pp, person, anim, c)
             checked += 1
             if g != (rn, rrows, rw, rh):
@@ -519,6 +527,8 @@ def test_pad_record_grid_is_exact_on_every_shipped_atlas():
                     bad_ex.append((person, anim, g, (rn, rrows, rw, rh)))
     assert checked >= 900, 'atlas population changed: %d' % checked
     assert bad == 0, 'record/exact mismatches: %r' % (bad_ex,)
+    assert durs.most_common(1) == [(85, 444)], (
+        'duration mode drifted: %r' % (durs.most_common(3),))
     print('pad record grid exact on %d shipped atlases' % checked)
     print('ALL PASS')
 
