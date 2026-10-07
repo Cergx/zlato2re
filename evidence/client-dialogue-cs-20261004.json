@@ -4556,5 +4556,11 @@
     "READING": "Since the file path ignores pack, the pack value (L21_2) can only inform the coordinate frame or be informational - but its consumer was NOT located (direct xref zero; tag-arm byte hits landed in data). Pack-frame translation stays UNKNOWN; pivot per anti-thrash after 2 failed locator approaches.",
     "CAVEAT": "0x1403140A/0x14032800 byte-hits decode as desync/data, not code - not cited as consumers.",
     "CLASSIFICATION": "PROVEN_STATIC (path formats + key order); consumer UNKNOWN."
+  },
+  "PORT__ADDPERSON1_DIRECTIVE_WIRED__SCRIPT_MOVERS": {
+    "NATIVE": "RS_AddPerson_1 head 0x14041814 calls staging lookup 0x14038C6C then stages slots; creates no person. Corpus forms: 21 distinct (MODE, '', radius, 0, delay), MODE in {STAY, RANDOM}.",
+    "PORT": "replay/scene_render.py DIRECTIVE_RE + ordered span merge: last _1 before each _2 sets is_mover (RANDOM=True), mode_radius/mode_delay carried. Renderer already branches tb_go on is_mover - script persons now patrol.",
+    "PROOF": "New test_addperson_1_directive_marks_following_movers (synthetic A/B + bare-_2 negative + corpus got>0); mutation (drop tracking) bites. l6_2 pin 23->31 (8 script guards all under RANDOM). Full suite 148 OK, floor person_placement 32.",
+    "CLASSIFICATION": "PORT on PROVEN_STATIC."
   }
 }

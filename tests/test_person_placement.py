@@ -1110,8 +1110,8 @@ def test_sef_supplement_fills_script_silent_levels_with_named_persons():
     assert len(sc6.persons) == 52, (
         'l6_2 must keep 8 script + gain .sef persons, got %d'
         % len(sc6.persons))
-    assert sum(1 for p in sc6.persons if p.get('is_mover')) == 23, (
-        'l6_2 must carry 23 movers, got %d'
+    assert sum(1 for p in sc6.persons if p.get('is_mover')) == 31, (
+        'l6_2 must carry 23 .sef + 8 RANDOM-directed script movers, got %d'
         % sum(1 for p in sc6.persons if p.get('is_mover')))
     assert all(p.get('display_name') is None for p in sc6.persons
                if not p.get('is_mover') and p.get('scr_dialog') is None), (
@@ -1359,6 +1359,35 @@ def test_person_sheet_grid_rejects_a_partition_too_small_for_the_figure():
             for x in range(48):
                 px[(cy + y) * w + cx + x] = 0
     assert person_sheet_grid(px, w, h) == (12, 5, 59, 86)
+
+def test_addperson_1_directive_marks_following_movers():
+    """RS_AddPerson_1 is a mode directive, not a placement (native head
+    0x14041814 stages slots, creates no person). RANDOM marks following
+    script persons movers (tb_go); STAY clears. Synthetic A/B + corpus:
+    l10_2-style interleave must split movers from stayers, and a bare _2
+    with no directive stays a non-mover with None radius."""
+    import scene_render as _S
+    sc = _S.Scene.__new__(_S.Scene)
+    sc.persons = []
+    sc.add_persons_from_script(
+        'RS_AddPerson_1( "RANDOM", "", 15, 0, 10000 );'
+        'RS_AddPerson_2( "L0.A", 60, 79, "UP", "N", "enemy", "", "i" );'
+        'RS_AddPerson_1( "STAY", "", 0, 0, 20000 );'
+        'RS_AddPerson_2( "L0.B", 61, 80, "UP", "M", "enemy", "", "j" );')
+    assert len(sc.persons) == 2, sc.persons
+    assert sc.persons[0]['is_mover'] is True, sc.persons[0]
+    assert sc.persons[0]['mode_radius'] == 15, sc.persons[0]
+    assert sc.persons[0]['mode_delay'] == 10000, sc.persons[0]
+    assert sc.persons[1]['is_mover'] is False, sc.persons[1]
+    sc2 = _S.Scene.__new__(_S.Scene)
+    sc2.persons = []
+    sc2.add_persons_from_script(
+        'RS_AddPerson_2( "L0.C", 1, 2, "UP", "N", "e", "", "i" );')
+    assert sc2.persons[0]['is_mover'] is False, sc2.persons[0]
+    assert sc2.persons[0]['mode_radius'] is None, sc2.persons[0]
+    got = sum(1 for _lv, _ps, _sc in collect() for p in _sc.persons
+              if p.get('display_name') is None and p.get('is_mover'))
+    assert got > 0, 'no script-side movers recovered corpus-wide'
 
 def run_all_tests(verbose=True):
     """Run every module-level test_, restoring scene_render flags around each.

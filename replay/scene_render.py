@@ -99,13 +99,32 @@ class Scene:
         r'RS_AddPerson_(\d)\s*\(\s*"([^"]*)"\s*,\s*(-?\d+)\s*,\s*(-?\d+)'
         r'(?:\s*,\s*"([^"]*)")?(?:\s*,\s*"([^"]*)")?(?:\s*,\s*"([^"]*)")?')
 
+    # RS_AddPerson_1 is a MODE directive (PROVEN_STATIC head 0x14041814
+    # stages slots, creates no person): ("STAY"|"RANDOM", "", radius, 0,
+    # delay). 21 forms corpus-wide; RANDOM ~ .sef route_type RANDOM_RADIUS.
+    DIRECTIVE_RE = re.compile(
+        r'RS_AddPerson_1\s*\(\s*"([^"]*)"\s*,\s*"([^"]*)"\s*,\s*(-?\d+)'
+        r'\s*,\s*(-?\d+)\s*,\s*(-?\d+)\s*\)')
     def add_persons_from_script(self, text):
         """Parse a level script's RS_AddPerson_N calls into scene.persons.
 
         Coordinates are stored RAW (unscaled) so a regression can observe any
         change to the scale.
         """
-        for m in self.PERSON_RE.finditer(text):
+        # Mode directive state: the last RS_AddPerson_1 before each _2.
+        # RANDOM marks following persons movers (tb_go); STAY clears.
+        _spans = [(m.start(), m.end(), None) for m in
+                 self.PERSON_RE.finditer(text)]
+        for m in self.DIRECTIVE_RE.finditer(text):
+            _spans.append((m.start(), m.end(), (m.group(1), int(m.group(3)),
+                                               int(m.group(5)))))
+        _spans.sort()
+        _mode = None
+        for _s, _e, _d in _spans:
+            if _d is not None:
+                _mode = _d
+                continue
+            m = self.PERSON_RE.search(text, _s, _e)
             from script_parser import resolve_direction as _resolve_dir
             _facing = m.group(5)
             self.persons.append({'resource': m.group(2),
@@ -122,7 +141,10 @@ class Scene:
                                  'facing_id': _resolve_dir(
                                      _facing.encode('ascii', 'replace')),
                                  'name': m.group(6),
-                                 'type': m.group(7)})
+                                 'type': m.group(7),
+                                 'is_mover': bool(_mode) and _mode[0] == 'RANDOM',
+                                 'mode_radius': _mode[1] if _mode else None,
+                                 'mode_delay': _mode[2] if _mode else None})
         return self.persons
 
     RES_NAME_RE = re.compile(r'res_name\s*:\s*"([^"]*)"')
