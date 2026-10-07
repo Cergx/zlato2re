@@ -4603,5 +4603,11 @@
     "CHAIN": "0x14023718: sprintf(buf, template, [obj+0x388]) via 0x1406AD5A; load via 0x140489EC; handle -> [obj+0x10]; gated by [obj+0x490]. (Desync bytes jl/or interleaved in pedis window; call/shape reads unaffected.)",
     "READING": "The %s is a per-object inventory-stem field, consistent with sef scr_inv -> template join (1387/1399). Item-row num semantics (price vs level-gate) need the row consumer - one hop open.",
     "CLASSIFICATION": "PROVEN_STATIC (Server disasm)."
+  },
+  "AUDIT__INV_CHAIN_HEAD_ANCHORED__0x14023644": {
+    "ANSWERS": "Desync advisory on STATIC__INV_LOAD_CHAIN__STEM_PLUS388.",
+    "HEAD": "SEH head 6A FF at file 0x23644 = VA 0x14023644. Forward decode clean: [obj+0x490]=init at 0x1402364E, gate test at 0x14023674, sprintf tri-push (stem [obj+0x388] at 0x140236B0, template 0x1408E57C at 0x140236B7) at 0x140236BD, load 0x140489EC, store [obj+0x10] at 0x140236DA.",
+    "VERDICT": "Chain CONFIRMED desync-free from the true head. PROVEN_STATIC stands; advisory's soften rejected with evidence.",
+    "CLASSIFICATION": "PROVEN_STATIC (head-anchored pedis)."
   }
 }
