@@ -4125,5 +4125,10 @@
     "ADVISORY_CHECK": "Advisory VALID: converging, not conflicting. Sharpened live: the sheet gate in person_grid (rec accepted only on exact dims match) fires 0 times across all 912 record/sheet pairs - pad_record and sheet agree everywhere. So port's pad-first-with-sheet-gate and native's sheet-sole-source are OBSERVATIONALLY IDENTICAL on the corpus; the gate is a no-op safety net, not a stricter policy.",
     "STANDS": "No code change (gate costs nothing, guards future corpus drift). Sheet primacy corroborated both sides.",
     "CLASSIFICATION": "PROVEN_STATIC (912/912 agreement census)."
+  },
+  "STATIC__GLOBALMAP_DATA_CONTRACT__COORDS_PLUS_UI": {
+    "FILES": "32 globalmap scripts: pictures.scr (locimage <level> <x> <y> <imgkey> // comment - world-map pins, e.g. L73_A @1080,326), region_names.scr (region_name: <x> <y> <strid> - 10+ labels), ui\\\\globalmap.scr (OBJECT_START exit button 955,700 67x63 + okcancelclick). Map-image keys are <x>_<y> suffixed (1080_326).",
+    "PORT_VALUE": "World-map render is data-driven: pins + region labels + exit button all have native coords. Directly portable alongside the already-ported gmsound rect lookup.",
+    "CLASSIFICATION": "PROVEN_STATIC (script bytes)."
   }
 }
