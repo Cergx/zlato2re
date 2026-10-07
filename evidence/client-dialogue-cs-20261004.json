@@ -4962,5 +4962,15 @@
     "derived_from": [
       "runs/20261007-dialog-probe/probe_result.json"
     ]
+  },
+  "RUNTIME__ACCEPT_CLICK_CHANGES_SCREEN_BUT_NOT_STATE__SETTLE_DEAD": {
+    "confidence": "PROVEN_RUNTIME",
+    "experiment": "Fresh launch, INT3 armed x3, Play verified (step-1 diff 0.07), accept drag + 18s settle, cleanup verified",
+    "result": "18s settle changed nothing (step-2 diff 29.5971 vs 29.5977): timing hypothesis DEAD. But live step-1-vs-step-2 diff is 75.6 across the WHOLE frame — the accept click DID repaint everything yet the profile stays char-page. Zero INT3 hits.",
+    "reading": "Whole-frame repaint + same profile = the click triggered a char-page REDRAW (hover/press animation or page refresh), not a state transition. The accept button at (868,725) is either the wrong button (two buttons visible in the corner map: x~750-830 and x~880-960 bands) or requires a precondition (roster row focus, double-click, or a different confirmation control). Next: click-map the two corner buttons separately with per-click frame diffs, and try double-click/Enter on the roster row.",
+    "run_dir": "runs/20261007-dialog-probe (probe script + probe_result.json + screenshots/seq_step1.png + seq_step2.png)",
+    "derived_from": [
+      "runs/20261007-dialog-probe/probe_result.json"
+    ]
   }
 }
