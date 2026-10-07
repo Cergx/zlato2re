@@ -4410,5 +4410,11 @@
     "CENSUS": "E8 scan (control: pass-2 single-caller 0x14038AA1 reproduced): 0x1403A010 has 44 callers (43 self-recursions in 0x1403A062-0x1403A8F0 + sibling-walk 0x1403D972), 0x1403A914 has 48 (3 fill-loop 0x14039086/0x140390E0/0x1403915E + 45 self-recursions in 0x1403A966-0x1403B236). ZERO shared call sites.",
     "READING": "Two disjoint consumer families, not two passes over shared nodes: table-A family rooted in the sibling-walk/post-parse path, table-B family rooted in the 0x14038958 fill loop. Why two tables = which family consumes which node class; vtable/iface identity still open.",
     "CLASSIFICATION": "PROVEN_STATIC (caller census with positive control)."
+  },
+  "STATIC__TWIN_FAMILIES_SPLIT_BY_POSTCALL__VALUE_VS_PREDICATE": {
+    "A_SITE": "0x1403A87E: push [ebp+0x14] + ecx=esi, post-call iface [esi+0x410] + handle [node+0x10]+0x48 through fnstcw/fild float-int conversion into vtable call. Value production: handles become floats.",
+    "B_SITE": "0x1403AB3F: push [esi+0x14] + ecx=ebp, post-call fcomp vs table-B float [0x14090660], booleanize (1/0 via sahf), fild. Predicate evaluation: returned doubles become 0/1 booleans.",
+    "READING": "Families split by post-call consumption, not just caller sets: table-A = value production (floats into staging/vtable), table-B = predicate evaluation (booleans into gates/markers). Consistent with B fill-loop storing 0xFFFFFFFF markers and A walk gating on fcomp.",
+    "CLASSIFICATION": "PROVEN_STATIC (pedis call-site reads)."
   }
 }
