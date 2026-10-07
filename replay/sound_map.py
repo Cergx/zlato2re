@@ -38,6 +38,21 @@ def dialogue_lines(sounds_pak, npc):
     return sorted(k for k in sounds_pak.by_name if k.startswith(prefix))
 
 
+def vo_for_sef_resource(sounds_pak, sef_resource):
+    """VO lines for a .sef resource id (L<map>.P<num>_<Latin> stem).
+
+    Proven on 24/43 dialogs dirs by exact lowercase-stem match (alfey,
+    kotar, chernobog...); suffix variants (kotar_ghost) and unmatched
+    majors (belobog, nazgul) fall back to []. No guessing: no match
+    means silence, not a fuzzy pick.
+    """
+    import re
+    m = re.match(r'[Ll]\d+.*\.P\d+_(.+)', sef_resource or '')
+    if not m:
+        return []
+    return dialogue_lines(sounds_pak, m.group(1).lower())
+
+
 def anim_sfx(sounds_pak, creature, anim):
     """Sorted sfx keys for sounds\\persons\\<creature>\\<anim>_<n>.wav."""
     back = chr(92)

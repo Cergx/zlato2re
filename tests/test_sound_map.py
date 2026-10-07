@@ -31,6 +31,21 @@ class TestSoundMap(unittest.TestCase):
         self.assertIsNotNone(raw)
         self.assertEqual(raw[:4], b'RIFF')
 
+    def test_vo_for_sef_resource_kotar(self):
+        """L1_3.P1_Kotar bridges to the kotar VO dir (join proof)."""
+        from sound_map import vo_for_sef_resource
+        lines = vo_for_sef_resource(sounds_pak(), 'L1_3.P1_Kotar')
+        self.assertGreaterEqual(len(lines), 8)
+        self.assertTrue(all(k.endswith('.ogg') for k in lines))
+
+    def test_vo_for_sef_resource_unknown_is_silent(self):
+        """No fuzzy pick: unmatched stem or bad id returns []."""
+        from sound_map import vo_for_sef_resource
+        sp = sounds_pak()
+        self.assertEqual(vo_for_sef_resource(sp, 'L9_9.P1_Dragosh'), [])
+        self.assertEqual(vo_for_sef_resource(sp, 'GM'), [])
+        self.assertEqual(vo_for_sef_resource(sp, ''), [])
+
     def test_missing_key_returns_none(self):
         self.assertIsNone(resolve(sounds_pak(), 'sounds\\ui\\nope'))
 

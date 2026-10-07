@@ -3975,5 +3975,10 @@
     "MAP": "The latin<->cyrillic bridge is the .sef resource id: 'L1_3.P1_Kotar' (sef resource) -> literary key 3 -> 'Верховный Жрец Котар' (.sdb) AND sounds\\\\dialogs\\\\kotar\\\\ (VO dir stem after P<num>_). Pattern: sef resource 'L<map>.P<num>_<LatinName>' carries the LatinName; VO dir = lowercase LatinName stem (P1_Kotar -> kotar). Chernobog: L93_4.P284_Chernobog -> chernobog dir. 2/2 confirm.",
     "REMAINING": "Prove the stem rule corpus-wide (sef resources with P<num>_ stems vs dialogs dirs) before wiring into sound_map. Lowercase + strip-suffix rule unproven in general.",
     "CLASSIFICATION": "STRONG_INFERENCE (2/2 + structural pattern). Corpus proof pending."
+  },
+  "PORT__VO_BRIDGE_WIRED__SEF_STEM_TO_DIALOGS": {
+    "CORPUS": "333 sef stems vs 43 VO dirs: 24 exact lowercase matches; 19 unmatched are real gaps (belobog/nazgul dirs exist but no sef stem - my earlier 'unmatched' claim was wrong twice, caught by the tests themselves). vo_for_sef_resource bridges with [] fallback, no fuzzy picks.",
+    "PORT": "sound_map.vo_for_sef_resource + 2 tests (Kotar join, Dragosh/GM/empty silence). Floor 6. Suite TOTAL 90 OK.",
+    "CLASSIFICATION": "PORT on partial-but-honest contract."
   }
 }
