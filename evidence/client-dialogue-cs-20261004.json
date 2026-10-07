@@ -4090,5 +4090,10 @@
     "CENSUS": "912 pad records (4 anims x 276 persons): duration field takes 62 distinct (anim,dur) values, mode 85ms (tb_go 157, rt_go 130, tb_stay 95) with spread 70-92. The native frame gate is a FIXED 0.7s (PROVEN_STATIC 0x1207DC60). A per-frame step would be constant across anims - dur varies, so dur is NOT the frame step (likely total-loop or speed scalar; units UNKNOWN). Port correctly discards _dur in person_grid.",
     "PORT_VALUE": "None needed - confirms current use (discard) is right; kills the tempting 'dur/1000 = frame seconds' misread before anyone wires it.",
     "CLASSIFICATION": "PROVEN_STATIC (corpus census 912 records)."
+  },
+  "CENSUS__DUR_IS_PER_FRAME_NOT_PER_CYCLE__UNITS_STILL_OPEN": {
+    "TEST": "Per-cycle hypothesis REFUTED: dur*n spans 340-1500 (tb_go) and 680-1700 (tb_stay), no constant. Per-frame supported: dur clusters tightly (mode 85, spread 70-92) while n varies 12/16 - dur is a per-frame quantity independent of frame count.",
+    "UNITS": "Still open: 85 per-frame units vs 0.7s gate (~8x). Candidates: 85ms at different rate, ticks of an unknown clock, or speed scalar. Sequencer evidence (0x1207DC60/0x12004880) gates on seconds-float 0.7 - dur never reaches that comparator in any read so far. No wiring until a consumer is found.",
+    "CLASSIFICATION": "PROVEN_STATIC (276+276 records); HYPOTHESIS for tick-clock."
   }
 }
