@@ -4512,5 +4512,11 @@
     "LOOP": "0x437659 is a generic counted-call loop; the text line-reader arm (0x43775B) runs conditionally BEFORE construction (header parse), not per record.",
     "READING": "Records are constructed empty with a vtable; field content resolves lazily via virtual slot-0 at draw time (matches vtable-leading records + virtual resolve at 0x1202E2FA). In-sheet order is a draw-time virtual behavior - static ends here, and the port row-major crop stands as the only static-visible order.",
     "CLASSIFICATION": "PROVEN_STATIC (exe disasm) correcting prior gloss."
+  },
+  "STATIC__RECORD_SLOT0_CONSUMES_RECTS__0x40616C": {
+    "VTABLE": "Record vtable 0x47F7D0 file-backed: slot0=0x40616C, slot1=0x406448, slot2=0x40689C (all SEH-prologue functions; slots 3+ read as adjacent string bytes, not slots).",
+    "SLOT0": "0x40616C pushes [record+0xB8/+0xB4] into imported routine [0x443180] (twice, with two local rect buffers), then calls internal 0x406D3C. The rect words are consumed at draw time through the virtual slot.",
+    "READING": "Lazy/virtual fill confirmed end-to-end: ctor zeroes -> slot-0 resolve reads +0xB4/+0xB8 through import. No static fill order exists to recover; the port's sequential+row-major stands as the only static-visible behavior.",
+    "CLASSIFICATION": "PROVEN_STATIC (exe disasm)."
   }
 }
