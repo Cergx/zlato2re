@@ -4734,5 +4734,20 @@
     "derived_from": [
       "runtime/original-game/Server.dll"
     ]
+  },
+  "STATIC__CLIENT_PHRASE_TABLE_OBJECT__COUNT_BITSET_ROWS_AT_0x12110F28": {
+    "confidence": "PROVEN_STATIC",
+    "module": {
+      "file": "runtime/original-game/Client.dll",
+      "runtime_base": "0x12000000"
+    },
+    "object": "phrase-table object at global 0x12110F28: +0x3E0 count (bounds-check both at dispatcher 0x120A0C7A and at independent reader 0x12028414), +0x3DC bitset base (1 bit per index, shr3/and7/BT idiom), +0x3D8 row-pointer array (row = [base+index*4]), text at row+0x44 (0x120A0CE3) / row+0x28 variant (0x12028474) per reader",
+    "readers": "at least two independent functions share the idiom: the dialogue dispatcher family (0x120A0C86..0x120A0CE3) and 0x120283DE-function (same count/bitset/row shape, then 0x200-flag-gated display path)",
+    "global_readers": "30 dword-xrefs to 0x12110F28 across .text — the table is a widely-read shared object, not a dialogue-local",
+    "method": "dword-xref scan (30 hits) + llvm-objdump disassembly of two readers showing the identical count/bitset/row-register shape",
+    "not_claimed": "The runtime row COUNT value (== 12022 dialogsphrases records?) is a runtime observation, not established statically. No port change in this entry.",
+    "derived_from": [
+      "runtime/original-game/Client.dll"
+    ]
   }
 }
