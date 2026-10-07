@@ -4037,5 +4037,10 @@
     "CONTROLS": "Reloc/imm scanner proven live: first HIGHLOW fixup (0x140011b5 -> 0x1407f860) has 2 code refs. Client token scan proven live: KERNEL32.dll + DirectDrawCreateEx found. Import parse validated: 84 imports, USER32=MessageBoxA only, zero strcmp/memcmp/lstrcmp - earlier crash advisory closed.",
     "FINDING": "ALL .sef key strings zero-ref in code (route_type/literary_name/position/tribe/RS_AddPerson + all 8 directions, absolute and RVA forms) with a working scanner. The .sef parser is not in Server.dll by string-ref - it lives in the packed exe or an engine lib. Numeric spawn-field trace must start from the RS_AddPerson packet/event-bus side (0x1400E22C handler chain), not from string anchors.",
     "CLASSIFICATION": "PROVEN_STATIC (controls pass)."
+  },
+  "STATIC__ADDPERSON2_STAGING_GLOBALS__FACING_IS_SCRIPT_STRING": {
+    "READ": "RS_AddPerson_2 (0x14041900): 4x repeated strlen+cap(0x104)+copy blocks from script-arg globals [0x14089740/48/68/70/78] via 0x1406B260 into SEH locals, staged to globals 0x140891C0/0x140892C8/0x14089508/0x14089610 by rep movsd x0x42; numeric globals [0x140893E4/E8/EC] via 0x1401FB1C; then struct-copy 0x1404307C appends to world array [ecx+0x2794] stride 0x578 and fires the bus [0x14088E2C] with 0x1408E150. The 4 string slots are the 6 script args minus 2 numerics: resource/x/y/facing/name/type land as STRINGS in staging globals - facing is never enum-mapped here, it rides the packet as a string.",
+    "CONSEQUENCE": "The numeric-direction hypothesis is REFUTED at this layer: no enum conversion in AddPerson_2. Direction->numeric (if any) happens downstream (Client load or renderer) or not at all. The Client-zero-token negative now means: Client receives direction as packet string or Server-resolved index - next trace is the 0x1408E150 packet layout, not more string scans.",
+    "CLASSIFICATION": "PROVEN_STATIC (full body read, SEH-safe disasm)."
   }
 }
