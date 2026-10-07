@@ -49,7 +49,7 @@ FLOORS = {
     'test_script_parser.py': 31,
     'test_self_check.py': 6, 'test_ui_panel.py': 9, 'test_spell_fx.py': 4,
     'test_transfers.py': 3, 'test_sound_map.py': 11, 'test_shader_corpus.py': 1,
-    'test_inv_corpus.py': 3,
+    'test_inv_corpus.py': 4,
 }
 
 

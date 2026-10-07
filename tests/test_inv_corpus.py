@@ -70,6 +70,26 @@ class TestInvCorpus(unittest.TestCase):
         self.assertGreater(hit, 1000)
         self.assertEqual(miss, 0, bad[:10])
 
+    def test_header_keys_match_native_table(self):
+        """All 238 carry the 3 native key-table scalars
+        (regenerate_chance/chance_decrease/quantity_decrease, 0x14092060);
+        level_offset appears in 46. special/item are row-level."""
+        import collections
+        sp = Pak(os.path.join(BASE, 'scripts.pak'))
+        hk = collections.Counter()
+        n = 0
+        for k in sp.by_name:
+            if not k.endswith('.inv'):
+                continue
+            n += 1
+            for h in parse_inv(sp.read(k))['header']:
+                hk[h] += 1
+        self.assertEqual(n, 238)
+        for h in ('regenerate_chance', 'chance_decrease',
+                  'quantity_decrease'):
+            self.assertEqual(hk[h], 238, h)
+        self.assertEqual(hk['level_offset'], 46)
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

@@ -4635,5 +4635,11 @@
     "JOIN": "sef scr_inv stem -> scripts\\inventory\\<stem>.inv exact-case: 1351/1351, 0 misses corpus-wide (247 sef levels). Supersedes stale 12-miss note from iter 503.",
     "PROOF": "New test_sef_scr_inv_join_is_total; full suite 155 OK, floor inv_corpus 3.",
     "CLASSIFICATION": "PORT pin (corpus census)."
+  },
+  "PORT__INV_HEADERS_MATCH_KEY_TABLE__LEVEL_OFFSET_46": {
+    "CENSUS": "238/238 .inv carry regenerate_chance/chance_decrease/quantity_decrease (native 0x14092060 scalars); level_offset in 46; special/item row-level only.",
+    "NEGATIVE": "inv item template IDs (MON_*/FOD_*/ARM_*, 1288 distinct) resolve in NO pak key and NO .itm body - definition side unlocated (Server-side table suspected). Single probe each; pivoting per anti-thrash.",
+    "PROOF": "New test_header_keys_match_native_table; full suite 156 OK, floor inv_corpus 4.",
+    "CLASSIFICATION": "PORT pin + recorded negative."
   }
 }
