@@ -4010,5 +4010,10 @@
     "ADVISORY_VERDICT": "STALE/MISREAD. Claim: census should use persons_of(pak, level) / parse_persons. Live fact: the committed census used level_inhabitants, which calls parse_persons internally (sef_text.py: parse_persons -> p.get('position')/p.get('direction')) - the advisory's recommended path. The bare-call failure it cites was my transient probe, not the recorded census. The 8-value/1060 census stands unmodified.",
     "ALSO": "parse_persons key census: dominant shape carries direction+position+literary_name+route_type (841 blocks); anonymous triggers carry direction+position only (296). Direction is a first-class .sef key, not an inhabited-view invention.",
     "CLASSIFICATION": "Audit (live code + key census). No change."
+  },
+  "CORRECTION__DIRECTION_DENOMINATOR_1356_NOT_1060": {
+    "ADVISORY_VERDICT": "VALID. Raw parse_persons-with-position census: 1356 placed persons carry direction (DOWN_RIGHT 503, DOWN_LEFT 363, UP_LEFT 142, UP_RIGHT 128, DOWN 86, UP 50, RIGHT 42, LEFT 42). 296/1356 lack literary_name (the anonymous trigger shape) - exactly the 296 direction+position-only blocks from the key census - so the 1060 figure was inhabitants-with-names. Same 8 values, corrected denominator.",
+    "SUPERSEDES": "CENSUS__SEF_DIRECTIONS_8_VALUES_1060_PLACED denominator; distribution updated.",
+    "CLASSIFICATION": "PROVEN_STATIC (corpus census). Correction, not new branch."
   }
 }
