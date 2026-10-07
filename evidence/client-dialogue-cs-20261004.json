@@ -4259,5 +4259,10 @@
     "FINDING": "Flat u16-quad stream reads this turn sliced multi-byte fields in half (rec61-62 = u32s (29,40,17,768), not bbox quads). All flat-stream block/header inferences from this turn are WITHDRAWN as misaligned reads. The repo's native-aligned pad_record walk (action flag + record size + hotspot rows) already decodes per-animation blocks and reproduces tb_stay (12,5,59,86,89) / tb_go (12,9,67,93,85) / rt_go (12,9,57,90,85) on siger. No new structure found; the walk stands unmodified.",
     "LESSON": "Byte-stream RE must use the native-aligned reader; flat fixed-stride unpacking past the first block desyncs.",
     "CLASSIFICATION": "Audit (self-correction). No code change."
+  },
+  "CENSUS__PAD_DURATION_CLUSTERS_85_89__UNITS_UNKNOWN": {
+    "CENSUS": "912 pad per-action records (276 pads x 4 anims minus 192 absent) via native-aligned pad_record: 36 distinct duration values, mode 85 (444/912). Per-anim: tb_go/rt_go mode 85, tb_stay split 85/89, rt_stay mode 89.",
+    "NO_TRACKING": "At fixed 60-frame geometry dur still spans 74-105 (85:79, 89:80, 88:41) - dur does not track frame count. Units vs port 0.7s gate unreconciled (700/60=11.7ms/frame matches no dur value). Timing stays UNKNOWN with measured distribution; NO wiring.",
+    "CLASSIFICATION": "Census (native-aligned reader, full corpus). Advisory accepted as census, wiring refused."
   }
 }
