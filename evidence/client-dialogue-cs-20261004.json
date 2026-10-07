@@ -4923,5 +4923,15 @@
     "derived_from": [
       "runs/20261007-dialog-probe/probe_result.json"
     ]
+  },
+  "RUNTIME__DRIVE_FAILS_WITHOUT_DEBUGGER__PLAY_PLATE_ABSENT_FROM_FRAME": {
+    "confidence": "PROVEN_RUNTIME",
+    "experiment": "Debugger-free 3-arm drive (drag / guarded-click / Enter), frames saved, no breakpoints armed",
+    "result": "All 3 arms delta 0.0003. Frames bit-stable (arm1-vs-arm2 diff 0.08) but the recorded Play plate template matches NOWHERE (best (32,0) garbage score). Live menu frames are much darker than the recorded 20261005 menu and carry no plate at (657..875,119..175).",
+    "reading": "The clicks miss because the plate is not there: this is NOT the same menu state as 20261005 — either a different menu page (no Play visible), a render failure (rain-only background), or a resolution/layout shift. Input delivery is exonerated; STATE is the suspect. Next: classify the live menu state (screenshot vs recorded step-0 montage) and find what screen we are actually on before sending any more input.",
+    "run_dir": "runs/20261007-dialog-probe (drive_test.py + drive_test.json + screenshots/drive_arm1..3.png)",
+    "derived_from": [
+      "runs/20261007-dialog-probe/drive_test.json"
+    ]
   }
 }
