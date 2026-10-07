@@ -33,6 +33,41 @@ class TestSoundMap(unittest.TestCase):
         self.assertIsNotNone(raw)
         self.assertEqual(raw[:4], b'RIFF')
 
+    def test_every_play_on_click_resolves_exactly(self):
+        """All 28 UI PLAY_ON_CLICK paths resolve via resolve() (RIFF).
+
+        Measured 2026-10-07: 28 unique extensionless click paths across
+        scripts.pak UI scripts. resolve() already appends .wav/.ogg,
+        so no fallback is needed - except one script-side quirk:
+        sounds\\ui\\inventory\\panel\\relax_do has an extra inventory
+        segment (bytes live at sounds\\ui\\panel\\relax_do.wav).
+        Pinned as a documented gap, not silently normalized.
+        """
+        from ui_panel import parse_objects
+        sp = Pak(os.path.join(BASE, 'scripts.pak'))
+        snd = sounds_pak()
+        clicks = set()
+        for k in sp.by_name:
+            if not k.endswith('.scr'):
+                continue
+            try:
+                src = sp.read(k).decode('cp1251', 'replace')
+            except Exception:
+                continue
+            for line in src.splitlines():
+                s = line.strip()
+                if s.startswith('PLAY_ON_CLICK'):
+                    clicks.add(s.split('"')[1])
+        self.assertEqual(len(clicks), 28)
+        missing = sorted(c for c in clicks
+                         if resolve(snd, c) is None)
+        self.assertEqual(missing,
+                         ['sounds\\ui\\inventory\\panel\\relax_do'])
+        for c in sorted(clicks):
+            raw = resolve(snd, c)
+            if raw is not None:
+                self.assertEqual(raw[:4], b'RIFF', c)
+
     def test_dialogue_ref_case_folds_to_bytes(self):
         """Native-case 'Kotar\\da.ogg' hits lowercase pak bytes (OggS)."""
         sp = sounds_pak()

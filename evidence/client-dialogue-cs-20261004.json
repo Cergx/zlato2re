@@ -4314,5 +4314,12 @@
     "STAGING_HEDGE": "0x14089740/44 writes restated: same address family as iter-400 AddPerson_2 staging; script-facing data path unproven.",
     "OPEN": "Why two full tables (A for 0x1403A010, B for 0x1403A914): different node classes, different passes, or different iface objects. Vtable identity still open.",
     "CLASSIFICATION": "PROVEN_STATIC (pedis + table bytes)."
+  },
+  "PORT__PLAY_ON_CLICK_ALL_28_RESOLVE__ONE_DOCUMENTED_GAP": {
+    "PORT": "New test_every_play_on_click_resolves_exactly in tests/test_sound_map.py: 28 unique extensionless PLAY_ON_CLICK paths across scripts.pak UI scripts, 27 resolve via resolve() to RIFF bytes (verifies resolve() needs no fallback), 1 pinned gap: sounds\\ui\\inventory\\panel\\relax_do (extra inventory segment; bytes at sounds\\ui\\panel\\relax_do.wav).",
+    "K Impulse": "First probe hit the wrong pak (engineres 0/28); sounds live in sounds.pak (27/28). Documented in test via sounds_pak().",
+    "MDF_CLOSED": ".mdf segment walk returned empty on live bytes ([u32 len][path] hypothesis fails); branch ended per advisory, no contract claimed.",
+    "TESTS": "Focused 1 OK. Suite TOTAL 136 OK.",
+    "CLASSIFICATION": "PORT coverage (UI click census)."
   }
 }
