@@ -4053,5 +4053,11 @@
     "REVERSAL": "STATIC__PACKET_PATH_IS_RUNTIME_STATE Greens 'section gap = runtime-allocated' finding is WRONG. .data VirtualSize 0x1239C covers rva 0x79000-0x8B39C; staging globals (0x891C0/0x893E4), bus (0x88E2C), even direction strings (0x82EE8) are all vs-mapped/raw-unmapped = plain .data BSS, live at runtime, zero-init. The pedis va_to_off RawSize test produced the UNMAPPED artifact.",
     "STANDS": "Static trace is NOT exhausted: bss globals are analyzable (zero-init + code xrefs valid). Client string-free negative stands (separate scan, unaffected). Next static step revived: xref the staging globals + bus from code.",
     "CLASSIFICATION": "PROVEN_STATIC (VirtualSize mapping). Correction supersedes the gap story."
+  },
+  "STATIC__ADDPERSON_PACKET_DUPLICATED_IN_LOADER__0x1405241F": {
+    "XREFS": "Staging globals are live: 0x140891C0x3 (AddPerson_2 + 0x14041B96 + reader 0x14042FD0), 0x140892C8/0x14089508/0x14089610 x2 each, numerics x1 each, bus [0x14088E2C] x37 sites, add_person string x3 (0x1400FABB, 0x14041BD1, 0x140527FD).",
+    "THIRD_SITE": "0x140527FD sits in a SECOND full function at 0x1405241F (SEH, 0xAB0 frame) that REPEATS the AddPerson_2 shape: strlen+cap+copy via 0x1406B260, rep movsd x0x42 staging, world-array append stride 0x578 via 0x1404307C, bus fire with 0x1408E150. Its first source string is a gv_ config (gv_double_click_speed) - this is the LOADER path: level-load spawns persons through the same staging globals as script-spawn.",
+    "CONSEQUENCE": "Facing rides as string on BOTH spawn paths. The facing->row decision (if any) is downstream of both - Client loader or renderer. .sef direction and .scr facing converge before the bus; no divergence to exploit.",
+    "CLASSIFICATION": "PROVEN_STATIC (head + body + source string)."
   }
 }
