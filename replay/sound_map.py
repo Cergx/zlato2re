@@ -121,6 +121,48 @@ def load_soundmap(scripts_pak):
         'scripts' + back + 'globalmap' + back + 'soundmap' + back
         + 'gmsound.dsc').decode('cp1251', 'replace'))
 
+def parse_locimages(text):
+    """[(level, x, y, imgkey)] from pictures.scr locimage lines."""
+    import re
+    recs = []
+    for line in text.splitlines():
+        line = re.sub(r'//.*$', '', line).strip()
+        m = re.match(r'locimage\s+\"([^\"]+)\"\s+(\d+)\s+(\d+)\s+\"([^\"]+)\"',
+                     line)
+        if m:
+            level, x, y, key = m.groups()
+            recs.append((level, int(x), int(y), key))
+    return recs
+
+
+def parse_region_names(text):
+    """[(x, y, strid)] from region_names.scr region_name lines."""
+    import re
+    recs = []
+    for line in text.splitlines():
+        line = re.sub(r'//.*$', '', line).strip()
+        m = re.match(r'region_name:\s+(\d+)\s+(\d+)\s+(\d+)', line)
+        if m:
+            x, y, sid = m.groups()
+            recs.append((int(x), int(y), int(sid)))
+    return recs
+
+
+def load_locimages(scripts_pak):
+    """Parse scripts\\globalmap\\pictures.scr from an open Pak."""
+    back = chr(92)
+    return parse_locimages(scripts_pak.read(
+        'scripts' + back + 'globalmap' + back
+        + 'pictures.scr').decode('cp1251', 'replace'))
+
+
+def load_region_names(scripts_pak):
+    """Parse scripts\\globalmap\\region_names.scr from an open Pak."""
+    back = chr(92)
+    return parse_region_names(scripts_pak.read(
+        'scripts' + back + 'globalmap' + back
+        + 'region_names.scr').decode('cp1251', 'replace'))
+
 
 def self_check():
     import sys

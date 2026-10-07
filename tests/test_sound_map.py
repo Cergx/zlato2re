@@ -74,6 +74,19 @@ class TestSoundMap(unittest.TestCase):
             self.assertIsNotNone(raw, path)
             self.assertGreater(len(raw), 100000, path)
 
+    def test_globalmap_pins_and_regions(self):
+        """37 pins + 21 region labels parse; known pin resolves."""
+        from sound_map import load_locimages, load_region_names
+        sp = Pak(os.path.join(BASE, 'scripts.pak'))
+        pins = load_locimages(sp)
+        regs = load_region_names(sp)
+        self.assertEqual(len(pins), 37)
+        self.assertEqual(len(regs), 21)
+        self.assertIn(('L73_A', 1080, 326, '1080_326'), pins)
+        self.assertIn((54, 320, 253), regs)
+        self.assertEqual([p for p in pins if p[0] == 'Nope'], [])
+
+
     def test_missing_key_returns_none(self):
         self.assertIsNone(resolve(sounds_pak(), 'sounds\\ui\\nope'))
 

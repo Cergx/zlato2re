@@ -4130,5 +4130,10 @@
     "FILES": "32 globalmap scripts: pictures.scr (locimage <level> <x> <y> <imgkey> // comment - world-map pins, e.g. L73_A @1080,326), region_names.scr (region_name: <x> <y> <strid> - 10+ labels), ui\\\\globalmap.scr (OBJECT_START exit button 955,700 67x63 + okcancelclick). Map-image keys are <x>_<y> suffixed (1080_326).",
     "PORT_VALUE": "World-map render is data-driven: pins + region labels + exit button all have native coords. Directly portable alongside the already-ported gmsound rect lookup.",
     "CLASSIFICATION": "PROVEN_STATIC (script bytes)."
+  },
+  "PORT__GLOBALMAP_PINS_AND_REGIONS__37_PLUS_21": {
+    "PORT": "sound_map.parse/load_locimages + parse/load_region_names (// strip, strict grammars, malformed skip - both 0 nonconforming corpus-wide). 37 pins, 21 labels; L73_A pin + first region asserted; Nope-lookup [] negative.",
+    "TESTS": "test_globalmap_pins_and_regions. Floor 9. Suite TOTAL 93 OK.",
+    "CLASSIFICATION": "PORT on PROVEN_STATIC grammars."
   }
 }
