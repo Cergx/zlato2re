@@ -4933,5 +4933,16 @@
     "derived_from": [
       "runs/20261007-dialog-probe/drive_test.json"
     ]
+  },
+  "RUNTIME__LIVE_FRAME_IS_POST_PLAY_CHAR_SCREEN__PLAY_CLICKS_LANDED_UNSEEN": {
+    "confidence": "PROVEN_RUNTIME",
+    "match": "live drive_arm1.png vs recorded step-001-DRAG.png: pixel mean-diff 0.0 (IDENTICAL frames); stats 2268/82.6/1.000 exact on both",
+    "reading": "The game WAS past the main menu the whole time: every Play click in all 4 runs (3x INT3 + drive_test) actually LANDED — the gate compared against the pre-Play baseline, so a delta of 0.0003 measured click N+1 against an already-advanced screen. The plate template matched nowhere because the screen is the character-accept page, not the main menu. The correct next input was always the SECOND recorded drag (868,725 character-accept), never another Play.",
+    "consequence": "No input-path fault, no render fault, no state fault. Re-arm the FULL recorded sequence from a FRESH launch: Play drag, VERIFY step-1 match (diff 0.0 vs recorded step-1), then character-accept drag, verify gameplay, and only then arm INT3 on the exonerated targets.",
+    "derived_from": [
+      "runs/20261007-dialog-probe/screenshots/drive_arm1.png",
+      "runs/20261005T091337.214293Z-input-94cd7549/screenshots/step-001-DRAG.png",
+      "runs/20261007-dialog-probe/drive_test.json"
+    ]
   }
 }
