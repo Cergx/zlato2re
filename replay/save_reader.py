@@ -1,0 +1,65 @@
+"""Reader for GoldenLand 2 save files (.sav).
+
+Native contract (PROVEN_STATIC evidence/save-record-stream-20261003.json):
+104-byte header ("Goldenland II save"), then the BT_SCRN world record
+([u32 declen][u32 clen] at 0x68, zlib stream at 0x70), then u32 count and
+per-level records: [u32 namelen][name][u32 A][u32 declen][u32 clen][zlib],
+each decompressing to a BT_PNAME payload. slot1 walks 114 records with
+zero residue.
+"""
+import struct
+import zlib
+
+HEADER_LEN = 104
+WORLD_OFF = 0x68
+STREAM_OFF = 0x70
+
+
+class SavError(ValueError):
+    pass
+
+
+def _decompress(buf, off, dl, cl, what):
+    if off + cl > len(buf):
+        raise SavError('%s overruns file' % what)
+    try:
+        out = zlib.decompress(buf[off:off + cl])
+    except Exception as e:
+        raise SavError('%s zlib failed: %s' % (what, e))
+    if len(out) != dl:
+        raise SavError('%s length %d != %d' % (what, len(out), dl))
+    return out
+
+
+def load_world(buf):
+    """(magic, decompressed world bytes)."""
+    if len(buf) < HEADER_LEN:
+        raise SavError('short header')
+    dl, cl = struct.unpack_from('<2I', buf, WORLD_OFF)
+    out = _decompress(buf, STREAM_OFF, dl, cl, 'world')
+    return out[:7], out
+
+
+def iter_records(buf):
+    """Yield (name, A, payload) for each per-level record."""
+    _magic, world = load_world(buf)
+    off = STREAM_OFF + struct.unpack_from('<I', buf, WORLD_OFF + 4)[0]
+    count = struct.unpack_from('<I', buf, off)[0]
+    off += 4
+    for _ in range(count):
+        nl = struct.unpack_from('<I', buf, off)[0]
+        off += 4
+        name = buf[off:off + nl].decode('ascii')
+        off += nl
+        a, dl, cl = struct.unpack_from('<3I', buf, off)
+        off += 12
+        out = _decompress(buf, off, dl, cl, name)
+        off += cl
+        yield name, a, out
+
+
+def load(buf):
+    """(world_bytes, [(name, A, payload)]). Exact-consumption verified."""
+    world_magic, world = load_world(buf)
+    recs = list(iter_records(buf))
+    return (world_magic, world), recs

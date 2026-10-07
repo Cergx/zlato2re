@@ -4344,5 +4344,10 @@
     "CENSUS": "0/1381 trigger records carry position (parse_persons over every triggers: section, 259 .sef). Exit geometry must come from BLK_DOOR/TDSC attachment, which is explicitly out of scope (dialogue_render/input_play docstrings). Transfer wiring is therefore BLOCKED by scope, not effort.",
     "VISUAL": "Slice review l1_3 + l6_2 rendered headlessly this turn: zero magenta, zero markers, persons/shadows/anchors correct. No visible defect found.",
     "CLASSIFICATION": "PROVEN_STATIC (corpus census) + visual review."
+  },
+  "PORT__SAVE_READER__SLOT_WALK_IN_SUITE": {
+    "PORT": "New replay/save_reader.py from PROVEN_STATIC evidence/save-record-stream-20261003.json (walk verified live before porting: slot1 114 records zero residue): header + BT_SCRN world + per-level BT_PNAME records with exact lengths. New tests/test_save_corpus.py: slot1 114 + all-slots BT_SCRN + 3 SavError negative controls (truncated/corrupt/mismatch).",
+    "TESTS": "Focused 5 OK. Suite TOTAL 144 OK.",
+    "CLASSIFICATION": "PORT reader (decided grammar, previously unported)."
   }
 }
