@@ -62,6 +62,12 @@ class MonitoredRunTests(unittest.TestCase):
         self.assertEqual(state, "unknown")
         self.assertEqual(winreg.OpenKey.call_count, 2)
 
+    def test_configured_immutable_roots_are_protected(self):
+        for root in monitored_run.PROTECTED_ROOTS:
+            self.assertTrue(monitored_run._protected_target(str(Path(root) / "new-file")))
+        self.assertTrue(monitored_run._protected_target(str(monitored_run.ROOT / "local")))
+        self.assertFalse(monitored_run._protected_target(str(monitored_run.ROOT / "runs/new-file")))
+
     def test_scope_uses_run_local_runtime_redirects_before_project_root(self):
         run_local = monitored_run.ROOT / "runs/run-id/runtime-environment"
         isolated = {

@@ -1,5 +1,5 @@
 {
-  "disassembly": "G:\\ws\\zlato2\\.tmp\\Client.full.dis",
+  "disassembly": {"host_path_key": "legacy_zlato2", "relative_path": ".tmp/Client.full.dis"},
   "base": "0x12000000",
   "ranges": [
     {"name":"queue_setup","start":"0x1202effc","end":"0x1202f020"},

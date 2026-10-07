@@ -6,9 +6,9 @@ The lab is not a renderer-only project. Start with `FULL_GAME_SCOPE.md`, then us
 
 1. Verify `runtime/manifest.json` and `runtime/inventory.json`.
 2. Refresh the inventory with `python tools/snapshot_runtime.py` immediately before tracing.
-3. Preserve original saves; work on copied saves.
-4. Launch only through `runtime/launcher/dxwnd_zlato2.lnk` or `runtime/launcher/start-dxwnd.cmd`.
-5. Confirm the process uses `E:\\Games\\zlato22` and its `version.dll`.
+3. Preserve immutable snapshots; experiment only on copied saves.
+4. Prepare once with `python -m automation.disposable prepare`; use `reset` before later runs, then launch only through `runtime/launcher/start-dxwnd.cmd`.
+5. Confirm the process and loaded `version.dll` use `runtime/disposable/work`, not `local/` snapshots.
 6. Record the selected save and compare hashes against the inventory.
 
 ## Resource check

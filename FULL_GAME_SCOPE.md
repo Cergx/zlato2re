@@ -4,42 +4,38 @@ This lab is for the entire GoldenLand 2 game, not only the door renderer.
 
 ## Runtime copies
 
-- `runtime/original-game/` junction -> `E:\\Games\\zlato2`
-  - untouched executable and DLLs;
-  - original `Data/` archives;
-  - original saves in `Saves/`;
-  - original screenshots and configuration.
-- `runtime/dxwnd-game/` junction -> `E:\\Games\\zlato22`
-  - the runtime copy launched through DXWnd;
-  - extra `dxwnd.ini`;
-  - neural-built `version.dll` forcing 100% system scale;
-  - additional staged saves.
+Host-specific paths are kept in ignored `local/host.json` and resolved by
+`automation.host_paths`. The `local/authoritative/*` directories are immutable
+snapshots of the game and DXWnd installations; `local/legacy/zlato2` is
+read-only reference material.
 
-Do not modify either target through the lab. Copy a save before experiments.
+`runtime/disposable/base/` holds a project-local baseline prepared from those
+snapshots. `runtime/disposable/work/` is the only writable game/DXWnd runtime.
+Never launch or experiment directly from `local/`. Run
+`python -m automation.disposable prepare` once, then `reset` before later runs.
 
 ## Launcher
 
-The supplied shortcut is `G:\\ws\\zlato2\\dxwnd_zlato2.lnk`.
+Use only `runtime/launcher/start-dxwnd.cmd` after preparing/resetting the
+disposable runtime. It derives the project root and launches
+`runtime/disposable/work/dxwnd/dxwnd.exe` with its private profile.
 
-Lab copies:
+Do not use `runtime/launcher/dxwnd_zlato2.lnk`; it is a historical shortcut
+with machine-specific targets. Do not launch `GoldenLand.exe` directly.
 
-- `runtime/launcher/dxwnd_zlato2.lnk`
-- `runtime/launcher/start-dxwnd.cmd`
-
-Resolved target: `E:\\Games\\dxwnd\\dxwnd.exe /R:1`, working directory `E:\\Games\\dxwnd`.
-
-Caveat: launch wrapper still depends on the installed DXWnd at that path.
 ## Resources
 
-- `resources/unpacked/` junction -> `G:\\ws\\zlato2\\public\\assets`; currently a legacy mixed working tree, not clean evidence.
-- `resources/pak-manifest.json` records archive -> entry sizes and SHA-256.
+- `resources/unpacked/` is a legacy mixed working tree, not authoritative evidence.
+- `local/legacy/zlato2/public/assets` is read-only legacy reference material.
+- `resources/pak-manifest.json` records archive-entry hashes.
 - `resources/pak-base-manifest.json` and `resources/pak-patch-manifest.json` keep base and revision variants separate.
 - `tools/pak/` contains the JavaScript and original C# Burut PAK decoder sources plus the copied `BurutPak.exe/.fmt/.txt`.
 
 The existing extracted tree failed the clean base verifier because it contains generated/revision-specific files and mismatches. Regenerate a clean stage before making archive-level provenance claims. The six `*.update.3.pak` files remain separate revision variants; never apply all patches as one authoritative overlay.
 
-
-The shortcut is the authoritative launch path. Do not replace it with a direct `GoldenLand.exe` launch: the original game does not render correctly on this system without DXWnd and the 100%-scale `version.dll` setup.
+The launcher wrapper is the only supported runtime entrypoint. DXWnd and game
+profiles operate on disposable copies; keep saves and all experiment outputs
+inside project-local writable locations.
 
 
 ## Whole-game workstreams

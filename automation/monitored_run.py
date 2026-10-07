@@ -14,6 +14,7 @@ import time
 import uuid
 
 from automation.disposable import ROOT, WORK, reset
+from automation.host_paths import immutable_input_roots, paths_overlap
 from automation.goldenctl import _api, _image_path, _processes
 
 PROCMON = ROOT / ".vendor/sysinternals-procmon/Procmon64.exe"
@@ -71,8 +72,7 @@ def assert_capture_headroom(path, min_free=MIN_FREE_BYTES):
 
 
 RUN_ID = re.compile(r"^\d{8}T\d{6}\.\d{6}Z-[0-9a-f]{8}$")
-PROTECTED_ROOTS = tuple(os.path.normcase(os.path.abspath(p)) for p in (
-    r"G:\ws\zlato2", r"E:\Games\zlato2", r"E:\Games\zlato22"))
+PROTECTED_ROOTS = tuple(str(path) for path in immutable_input_roots().values())
 
 
 def _sha256(path):
@@ -473,7 +473,7 @@ def _scope(target, isolated_paths=None):
 
 
 def _protected_target(target):
-    return any(_under(target, root) for root in PROTECTED_ROOTS)
+    return any(paths_overlap(target, root) for root in PROTECTED_ROOTS)
 
 
 def _timed_action(name, action):

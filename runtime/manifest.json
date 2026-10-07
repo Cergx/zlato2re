@@ -1,29 +1,41 @@
 {
   "scope": "full-game-runtime",
   "launcher": {
-    "shortcut": "runtime/launcher/dxwnd_zlato2.lnk",
-    "source_shortcut": "G:\\ws\\zlato2\\dxwnd_zlato2.lnk",
-    "target": "E:\\Games\\dxwnd\\dxwnd.exe",
-    "arguments": "/R:1",
-    "working_directory": "E:\\Games\\dxwnd",
-    "wrapper": "runtime/launcher/start-dxwnd.cmd",
-    "launch_policy": "use-shortcut-or-equivalent-dxwnd-profile"
+    "entrypoint": "runtime/launcher/start-dxwnd.cmd",
+    "executable": "runtime/disposable/work/dxwnd/dxwnd.exe",
+    "arguments": ["/C:dxwnd.ini", "/R:1"],
+    "working_directory": "runtime/disposable/work/dxwnd",
+    "launch_policy": "prepare/reset disposable copies; never run from local immutable snapshots"
   },
-  "original": {
-    "path": "E:\\Games\\zlato2",
-    "lab_link": "runtime/original-game",
-    "executable": "GoldenLand.exe",
-    "client": "Client.dll",
-    "server": "Server.dll",
-    "saves": "Saves"
-  },
-  "dxwnd": {
-    "path": "E:\\Games\\zlato22",
-    "lab_link": "runtime/dxwnd-game",
-    "extra_files": ["dxwnd.ini", "version.dll"],
-    "scale_requirement": "100% system scale"
+  "inputs": {
+    "authoritative_zlato2": {
+      "host_key": "authoritative_zlato2",
+      "snapshot": "local/authoritative/zlato2"
+    },
+    "authoritative_zlato22": {
+      "host_key": "authoritative_zlato22",
+      "snapshot": "local/authoritative/zlato22",
+      "game_work_copy": "runtime/disposable/work/game"
+    },
+    "authoritative_dxwnd": {
+      "host_key": "authoritative_dxwnd",
+      "snapshot": "local/authoritative/dxwnd",
+      "dxwnd_work_copy": "runtime/disposable/work/dxwnd"
+    },
+    "legacy_zlato2": {
+      "host_key": "legacy_zlato2",
+      "snapshot": "local/legacy/zlato2",
+      "policy": "read-only reference"
+    }
   },
   "inventory": "runtime/inventory.json",
   "inventory_generator": "tools/snapshot_runtime.py",
-  "inventory_policy": "refresh immediately before native tracing and compare hashes against this snapshot"
+  "inventory_policy": "refresh immediately before native tracing and compare hashes against the current local snapshots",
+  "historical_provenance": {
+    "former_shortcut_source": "G:\\ws\\zlato2\\dxwnd_zlato2.lnk",
+    "former_dxwnd_executable": "E:\\Games\\dxwnd\\dxwnd.exe",
+    "former_dxwnd_working_directory": "E:\\Games\\dxwnd",
+    "former_original_root": "E:\\Games\\zlato2",
+    "former_game_root": "E:\\Games\\zlato22"
+  }
 }

@@ -1,9 +1,10 @@
 # PAK toolchain
 
-`extract-pak-tree.mjs` extracts all ten base archives. Select exactly one revision patch when needed:
+`local/host.json` configures the default source as `authoritative_zlato22/Data`. A positional
+data directory overrides that default; output defaults to `dist/stage`.
 
 ```text
-node tools/pak/extract-pak-tree.mjs E:/Games/zlato22/Data dist/stage --patch=sdb.update.3.pak
+node tools/pak/extract-pak-tree.mjs --patch=sdb.update.3.pak
 ```
 `verify-pak-tree.mjs` validates the base tree or base plus one selected patch:
 

@@ -7,11 +7,23 @@ import os
 from pathlib import Path
 import shutil
 
-ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT / "runtime/disposable/base"
-WORK = ROOT / "runtime/disposable/work"
-GAME_SOURCE = Path(r"E:\Games\zlato22")
-DXWND_SOURCE = Path(r"E:\Games\dxwnd")
+from automation.host_paths import (
+    ROOT,
+    assert_writable_target,
+    project_relative,
+    resolve_host_path,
+)
+
+BASE = resolve_host_path("runtime_base")
+WORK = resolve_host_path("runtime_work")
+GAME_SOURCE = resolve_host_path("authoritative_zlato22")
+DXWND_SOURCE = resolve_host_path("authoritative_dxwnd")
+
+
+def _runtime_dirs(destination=None):
+    dest = resolve_host_path("runtime_disposable") if destination is None else destination
+    dest = assert_writable_target(dest, label="runtime disposable root")
+    return dest, dest / "base", dest / "work"
 
 
 def digest(path):
@@ -56,36 +68,56 @@ def private_profile(dxwnd, game):
     profile.write_text("\r\n".join(lines) + "\r\n", encoding="mbcs", newline="")
 
 
-def prepare():
-    dest = ROOT / "runtime/disposable"
+def prepare(destination=None):
+    dest, base, work = _runtime_dirs(destination)
     if dest.exists():
-        raise FileExistsError("runtime/disposable exists; reset it or move it manually")
-    if not GAME_SOURCE.is_dir() or not DXWND_SOURCE.is_dir():
-        raise FileNotFoundError("source game or DXWnd runtime missing")
+        raise FileExistsError(f"{dest} exists; reset it or choose another destination")
+    game_source = resolve_host_path("authoritative_zlato22", must_exist=True)
+    dxwnd_source = resolve_host_path("authoritative_dxwnd", must_exist=True)
+    if not game_source.is_dir() or not dxwnd_source.is_dir():
+        raise FileNotFoundError("configured game or DXWnd input is not a directory")
     try:
-        (BASE / "game").parent.mkdir(parents=True)
-        game_hashes = copy_verified(GAME_SOURCE, BASE / "game")
-        dxwnd_hashes = copy_verified(DXWND_SOURCE, BASE / "dxwnd")
-        WORK.mkdir(parents=True)
-        shutil.copytree(BASE / "game", WORK / "game")
-        shutil.copytree(BASE / "dxwnd", WORK / "dxwnd")
-        private_profile(WORK / "dxwnd", WORK / "game")
-        metadata = {"source_roots": {"game": str(GAME_SOURCE), "dxwnd": str(DXWND_SOURCE)},
-                    "source_files": {"game": game_hashes, "dxwnd": dxwnd_hashes},
-                    "game_original_hashes": game_hashes, "dxwnd_original_hashes": dxwnd_hashes,
-                    "work_profile_sha256": digest(WORK / "dxwnd/dxwnd.ini"),
-                    "profile": "work/dxwnd/dxwnd.ini targets work/game", "launch_tested": False}
+        base.mkdir(parents=True)
+        game_hashes = copy_verified(game_source, base / "game")
+        dxwnd_hashes = copy_verified(dxwnd_source, base / "dxwnd")
+        work.mkdir(parents=True)
+        shutil.copytree(base / "game", work / "game")
+        shutil.copytree(base / "dxwnd", work / "dxwnd")
+        private_profile(work / "dxwnd", work / "game")
+        metadata = {
+            "source_roots": {
+                "game": project_relative(game_source),
+                "dxwnd": project_relative(dxwnd_source),
+            },
+            "source_keys": {
+                "game": "authoritative_zlato22",
+                "dxwnd": "authoritative_dxwnd",
+            },
+            "source_files": {"game": game_hashes, "dxwnd": dxwnd_hashes},
+            "game_original_hashes": game_hashes,
+            "dxwnd_original_hashes": dxwnd_hashes,
+            "work_profile_sha256": digest(work / "dxwnd/dxwnd.ini"),
+            "profile": "work/dxwnd/dxwnd.ini targets work/game",
+            "launch_tested": False,
+        }
         (dest / "baseline.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
     except BaseException:
         shutil.rmtree(dest, ignore_errors=True)
         raise
-    print(json.dumps({"prepared": True, "game_files": len(game_hashes), "dxwnd_files": len(dxwnd_hashes),
-                      "external_writes": False, "launch_tested": False}, indent=2))
+    print(json.dumps({
+        "prepared": True,
+        "game_files": len(game_hashes),
+        "dxwnd_files": len(dxwnd_hashes),
+        "source_roots": metadata["source_roots"],
+        "external_writes": False,
+        "launch_tested": False,
+    }, indent=2))
 
 
-def reset():
+def reset(destination=None):
+    dest, base, work = _runtime_dirs(destination)
     from automation.goldenctl import inspect
-    roots = {"GoldenLand.exe": WORK / "game", "dxwnd.exe": WORK / "dxwnd"}
+    roots = {"GoldenLand.exe": work / "game", "dxwnd.exe": work / "dxwnd"}
     active = []
     for exe, root in roots.items():
         root = os.path.normcase(os.path.abspath(root))
@@ -98,28 +130,38 @@ def reset():
                 pass
     if active:
         raise RuntimeError(f"refusing reset while owned runtime is running: {active}")
-    baseline = json.loads((ROOT / "runtime/disposable/baseline.json").read_text(encoding="utf-8"))
+    baseline_path = dest / "baseline.json"
+    if not baseline_path.is_file():
+        raise FileNotFoundError(f"disposable baseline missing: {baseline_path}")
+    baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
     for name in ("game", "dxwnd"):
-        shutil.rmtree(WORK / name)
-        shutil.copytree(BASE / name, WORK / name)
-    private_profile(WORK / "dxwnd", WORK / "game")
-    work_dxwnd = tree_hashes(WORK / "dxwnd")
+        target = assert_writable_target(work / name, label=f"disposable work/{name}")
+        shutil.rmtree(target)
+        shutil.copytree(base / name, target)
+    private_profile(work / "dxwnd", work / "game")
+    work_dxwnd = tree_hashes(work / "dxwnd")
     profile_ok = work_dxwnd.pop("dxwnd.ini", None) == baseline["work_profile_sha256"]
     expected_dxwnd = baseline["dxwnd_original_hashes"].copy()
     expected_dxwnd.pop("dxwnd.ini")
-    if (tree_hashes(BASE / "game") != baseline["game_original_hashes"]
-            or tree_hashes(BASE / "dxwnd") != baseline["dxwnd_original_hashes"]
-            or tree_hashes(WORK / "game") != baseline["game_original_hashes"]
+    if (tree_hashes(base / "game") != baseline["game_original_hashes"]
+            or tree_hashes(base / "dxwnd") != baseline["dxwnd_original_hashes"]
+            or tree_hashes(work / "game") != baseline["game_original_hashes"]
             or not profile_ok or work_dxwnd != expected_dxwnd):
         raise RuntimeError("reset baseline verification failed")
-    print(json.dumps({"reset": True, "baseline_hashes_match": True, "external_writes": False}, indent=2))
+    print(json.dumps({
+        "reset": True,
+        "baseline_hashes_match": True,
+        "work_root": project_relative(work),
+        "external_writes": False,
+    }, indent=2))
 
 
 def main():
     p = argparse.ArgumentParser(prog="python -m automation.disposable")
     p.add_argument("action", choices=("prepare", "reset"))
-    action = p.parse_args().action
-    prepare() if action == "prepare" else reset()
+    p.add_argument("--destination", help="project-local disposable root (default: runtime/disposable)")
+    args = p.parse_args()
+    (prepare if args.action == "prepare" else reset)(args.destination)
 
 
 if __name__ == "__main__":

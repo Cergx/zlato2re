@@ -1,4 +1,15 @@
 import ctypes as C, ctypes.wintypes as W, json, os, struct, sys, time, threading
+from pathlib import Path
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def configured_path(key):
+    return subprocess.check_output(
+        ["python", "-m", "automation.host_paths", "--get", key],
+        cwd=ROOT, text=True,
+    ).strip()
 k=C.WinDLL('kernel32',use_last_error=True)
 DEBUG_PROCESS=1; DBG_CONTINUE=0x10002; CREATE_PROCESS=3; EXIT_PROCESS=5; LOAD_DLL=6
 class SI(C.Structure):
@@ -31,7 +42,7 @@ def click_profile():
     if not found: return
     r=RECT(); u.GetWindowRect(found[0],C.byref(r)); x,y=r.l+120,r.t+55; u.SetForegroundWindow(found[0]); u.SetCursorPos(x,y); u.mouse_event(2,0,0,0,None); u.mouse_event(4,0,0,0,None); time.sleep(.15); u.mouse_event(2,0,0,0,None); u.mouse_event(4,0,0,0,None)
 def main():
-    exe=r'E:\Games\dxwnd\dxwnd.exe'; cwd=r'E:\Games\dxwnd'; cmd='"'+exe+'"'; seconds=float(sys.argv[1]) if len(sys.argv)>1 else 60
+    exe=configured_path('runtime_dxwnd_executable'); cwd=configured_path('runtime_dxwnd_work'); cmd='"'+exe+'"'; seconds=float(sys.argv[1]) if len(sys.argv)>1 else 60
     si=SI(); si.cb=C.sizeof(si); pi=PI(); assert k.CreateProcessW(exe,C.create_unicode_buffer(cmd),None,None,False,DEBUG_PROCESS,None,cwd,C.byref(si),C.byref(pi)),C.get_last_error()
     events={}; children={}; loads=[]; end=time.time()+seconds; threading.Thread(target=click_profile,daemon=True).start()
     try:

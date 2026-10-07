@@ -6,11 +6,20 @@
 // The parser enforces the same integrity invariants as tools/inspect-pak.mjs:
 // "PAK " magic, bounded directory/payload ranges, codec 0 (raw) or 1 (zlib)
 // only, and decoded length equal to the directory's declared byte length.
-import { readFile, readdir, writeFile } from "node:fs/promises";
+import { readFile, readdir, mkdir, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { inflateSync } from "node:zlib";
-import { extname, join } from "node:path";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { dirname, extname, join, resolve } from "node:path";
 
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
+const hostPath = (key) => execFileSync(process.env.PYTHON ?? "python", [
+    "-m", "automation.host_paths", "--get", key,
+], { cwd: root, encoding: "utf8" }).trim();
+const checkWritable = (path) => execFileSync(process.env.PYTHON ?? "python", [
+    "-m", "automation.host_paths", "--check-writable", path,
+], { cwd: root, stdio: ["ignore", "ignore", "inherit"] });
 const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const cp1251 = new TextDecoder("windows-1251", { fatal: true });
 
@@ -107,8 +116,10 @@ function parsePak(bytes, file) {
     return result;
 }
 
-const dataDir = process.argv[2] ?? "E:/Games/zlato22/Data";
-const outPath = process.argv[3] ?? "dist/extract/pak-manifest.json";
+const positional = process.argv.slice(2);
+const dataDir = resolve(root, positional[0] ?? hostPath("pak_data_dir"));
+const outPath = resolve(root, positional[1] ?? "dist/extract/pak-manifest.json");
+checkWritable(outPath);
 
 const files = (await readdir(dataDir)).filter((name) => extname(name).toLowerCase() === ".pak").sort();
 const manifest = {};
@@ -119,5 +130,6 @@ for (const file of files) {
     manifest[file] = Object.fromEntries(entries);
     entryTotal += entries.size;
 }
+await mkdir(dirname(outPath), { recursive: true });
 await writeFile(outPath, `${JSON.stringify(manifest, null, 2)}\n`);
 console.log(`Wrote ${outPath}: ${files.length} archives, ${entryTotal} entries.`);

@@ -1,7 +1,9 @@
 # Ghidra headless scripts
 
-These are tracked deliberately: each took several compile-fix rounds against this
-host's Ghidra build, and `.tmp/` is gitignored.
+The host-specific Ghidra installation is configured by `ghidra_home` in ignored
+`local/host.json`. Copy `config/host.example.json` to that file on a new machine.
+The scripts here are tracked; Ghidra project data stays under ignored runtime
+directories.
 
 ## Projects
 
@@ -15,25 +17,31 @@ host's Ghidra build, and `.tmp/` is gitignored.
 
 ## Invocation
 
-The **project directory must not contain a leading `.`** — Ghidra rejects it with
-`Path element starting with '.' is not permitted`, which silently wasted a run.
+No element of the Ghidra project path may start with `.`. Ghidra rejects a path
+such as `.tmp` with `Path element starting with '.' is not permitted`. Use an
+ordinary project directory under `runs/` or `runtime/`.
+From the repository root in PowerShell:
 
-```sh
-"C:/Users/serfe/AppData/Local/ghidra_12.1.2_PUBLIC/support/analyzeHeadless.bat" \
-  "G:\ws\zlato2re\runtime\ghidra_proj" cli_p \
-  -process "Client.dll" -noanalysis \
-  -scriptPath "G:\ws\zlato2re\tools\ghidra" \
+```powershell
+$ghidra = python -m automation.host_paths --get ghidra_headless
+$root = python -m automation.host_paths --get project_root
+$game = python -m automation.host_paths --get authoritative_zlato22
+& $ghidra (Join-Path $root "runtime/ghidra_proj") cli_p `
+  -process "Client.dll" -noanalysis `
+  -scriptPath (Join-Path $root "tools/ghidra") `
   -postScript DispatchDump.java 0x120be808
 ```
 
 First-time import of a module:
 
-```sh
-... analyzeHeadless.bat "G:\ws\zlato2re\runtime\ghidra_proj" cli_p \
-  -import "G:\ws\zlato2re\runtime\disposable\base\game\Client.dll" \
-  -scriptPath "G:\ws\zlato2re\tools\ghidra" -postScript DispatchDump.java 0x120be808
+```powershell
+& $ghidra (Join-Path $root "runtime/ghidra_proj") cli_p `
+  -import (Join-Path $game "Client.dll") `
+  -scriptPath (Join-Path $root "tools/ghidra") `
+  -postScript DispatchDump.java 0x120be808
 ```
 
+Keep imported binaries and analysis projects outside immutable `local/` inputs.
 Output arrives on `INFO  <Script>.java> ` prefixes; strip those to read it.
 
 ## Scripts

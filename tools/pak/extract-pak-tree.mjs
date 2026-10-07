@@ -9,17 +9,26 @@
 // overlay into an existing tree (e.g. public/assets) without deleting files
 // that are not produced by the archives (cursors, generated PNGs).
 import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { mkdirSync, readdirSync, rmSync } from "node:fs";
-import { extname, join, resolve } from "node:path";
+import { dirname, extname, join, resolve } from "node:path";
 
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
+const hostPath = (key) => execFileSync(process.env.PYTHON ?? "python", [
+    "-m", "automation.host_paths", "--get", key,
+], { cwd: root, encoding: "utf8" }).trim();
+const checkWritable = (path) => execFileSync(process.env.PYTHON ?? "python", [
+    "-m", "automation.host_paths", "--check-writable", path,
+], { cwd: root, stdio: ["ignore", "ignore", "inherit"] });
 const args = process.argv.slice(2);
 const keep = args.includes("--keep");
 const patchArg = args.find((arg) => arg.startsWith("--patch="))?.slice("--patch=".length);
 const positional = args.filter((arg) => !arg.startsWith("--"));
-const dataDir = positional[0] ?? "E:/Games/zlato22/Data";
-const outputRoot = positional[1] ?? "dist/stage";
+const dataDir = resolve(root, positional[0] ?? hostPath("pak_data_dir"));
+const outputRoot = resolve(root, positional[1] ?? "dist/stage");
+checkWritable(outputRoot);
+const burutPak = resolve(root, "tools/pak/csharp/BurutPak.exe");
 
-const burutPak = resolve("tools/pak/csharp/BurutPak.exe");
 const files = readdirSync(dataDir).filter((name) => extname(name).toLowerCase() === ".pak").sort();
 const bases = files.filter((name) => !name.includes(".update."));
 const updates = patchArg ? files.filter((name) => name === patchArg) : [];
