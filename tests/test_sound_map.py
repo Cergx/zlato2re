@@ -14,8 +14,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 os.makedirs(os.path.normpath(os.path.join(HERE, '..', '.tmp')), exist_ok=True)
 sys.path.insert(0, os.path.join(HERE, '..', 'replay'))
 
-from sound_map import (anim_sfx, dialogue_lines, load_soundmap, resolve,  # noqa: E402
-                       track_at, vo_for_dialogue_ref, vo_for_sef_resource)
+from sound_map import (anim_sfx, dialogue_lines, load_locimages,  # noqa: E402
+                       load_region_names, load_soundmap, resolve, track_at,
+                       vo_for_dialogue_ref, vo_for_sef_resource)
 from pak_reader import Pak  # noqa: E402
 
 BASE = os.path.join(HERE, '..', 'runtime', 'original-game', 'Data')
@@ -76,7 +77,6 @@ class TestSoundMap(unittest.TestCase):
 
     def test_globalmap_pins_and_regions(self):
         """37 pins + 21 region labels parse; known pin resolves."""
-        from sound_map import load_locimages, load_region_names
         sp = Pak(os.path.join(BASE, 'scripts.pak'))
         pins = load_locimages(sp)
         regs = load_region_names(sp)
@@ -85,7 +85,6 @@ class TestSoundMap(unittest.TestCase):
         self.assertIn(('L73_A', 1080, 326, '1080_326'), pins)
         self.assertIn((54, 320, 253), regs)
         self.assertEqual([p for p in pins if p[0] == 'Nope'], [])
-
 
     def test_missing_key_returns_none(self):
         self.assertIsNone(resolve(sounds_pak(), 'sounds\\ui\\nope'))
