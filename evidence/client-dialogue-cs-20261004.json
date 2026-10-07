@@ -4813,5 +4813,22 @@
     "derived_from": [
       "runtime/original-game/GoldenLand.exe"
     ]
+  },
+  "STATIC__HOST_DIALOGS_CACHE__D_CREATE_DIALOGS_CACHE_AND_PHRASE_SDB_LIST": {
+    "confidence": "PROVEN_STATIC",
+    "module": {
+      "file": "runtime/original-game/GoldenLand.exe",
+      "runtime_base": "0x400000"
+    },
+    "cache_command": "d_create_dialogs_cache (VA 0x482F6C) issued once at 0x41D038 via interface slot *+0x10, in a batch with d_random_generate/d_area_load/d_minimize_idle/d_update_idle — the host-side dialogs-cache bootstrap that fills the Client phrase table (0x12110F28 count/bitset/rows) consumed by dispatcher 0x120A0F9E",
+    "sdb_list": "host .data1 SDB path table at 0x485A88.. includes sdb\\dialogs\\dialogsphrases.sdb (0x485AB4, zero direct xrefs — consumed via table walk, not a pushed immediate)",
+    "client_sdb_refs": "Client.dll references sdb\\hero.sdb, multiplayercampaign/*.sdb, perks/*.sdb — but never dialogsphrases by name, consistent with the host filling the phrase table and Client reading rows by index",
+    "pump_shape": "host *0x46D874 (8 call sites: cheat/error/log + FetchSyncCVars/FetchSounds/FetchBaselines sync commands) is the per-frame/event host pump family; dialogue entries plausibly ride the same host-mediated path, but the exact pump call carrying phrase index 0x40A2 is still UNKNOWN",
+    "method": "VA-correct xref scan at 0x400000 + llvm-objdump disassembly of pump sites; SDB path table read live from .data1",
+    "not_claimed": "Which pump call delivers 0x40A2 remains UNKNOWN. No port change in this entry.",
+    "derived_from": [
+      "runtime/original-game/GoldenLand.exe",
+      "runtime/original-game/Client.dll"
+    ]
   }
 }
