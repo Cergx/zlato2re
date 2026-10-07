@@ -4505,5 +4505,12 @@
     "READING": "Frame records are filled by parsing a TEXT animation script line-by-line, not by binary sheet walk. In-sheet order = script line order; row-major crop remains a port assumption until script lines are mapped to sheet cells. Runtime trigger CONSUMED (menu-state sufficient: service seeded at init).",
     "CLEANUP": "Owned pid 10500 terminated via verified path; inspect=no_match. Probe script removed.",
     "CLASSIFICATION": "PROVEN_RUNTIME (live read) + PROVEN_STATIC (exe disasm)."
+  },
+  "CORRECTION__RECORDS_CONSTRUCTED_EMPTY__FILL_LAZY": {
+    "CORRECTS": "RUNTIME__FRAME_FILL_IS_TEXT_SCRIPT_DRIVEN__0x437659 (overbroad gloss).",
+    "CALLEE": "Per-record callee 0x408400 (passed at call-site 0x426026 pushes): sets [record]=vtable 0x47F7D0, zeroes +0x88/+0x8C/+0x90/+0x94/+0x98/+0xBC/+0xC2/+0xC4/+0x4. A record CONSTRUCTOR, not a field fill.",
+    "LOOP": "0x437659 is a generic counted-call loop; the text line-reader arm (0x43775B) runs conditionally BEFORE construction (header parse), not per record.",
+    "READING": "Records are constructed empty with a vtable; field content resolves lazily via virtual slot-0 at draw time (matches vtable-leading records + virtual resolve at 0x1202E2FA). In-sheet order is a draw-time virtual behavior - static ends here, and the port row-major crop stands as the only static-visible order.",
+    "CLASSIFICATION": "PROVEN_STATIC (exe disasm) correcting prior gloss."
   }
 }
