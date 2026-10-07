@@ -4201,5 +4201,10 @@
     "PORT": "replay/test_shader_corpus.py promoted to tests/test_shader_corpus.py reading from scripts.pak (not the disposable extracted tree): 2502 .ssh parse, every block named, zero unknown tags, zero wave overflow.",
     "TESTS": "1 test, floor 1. Suite TOTAL 96 OK.",
     "CLASSIFICATION": "PORT coverage (corpus harness promoted)."
+  },
+  "AUDIT__FULL_SWEEP_KEPT__0P15S_NO_SPEED_CASE": {
+    "ADVISORY_CHECK": "Floor advisory STALE (already 1, suite 96). Speed advisory REJECTED on measurement: full 2502-file sweep runs in 0.15s - no speed case for narrowing to a pinned subset. A pinned-subset test would WEAKEN the contract (a dropped tag in any of 2501 unpinned files goes green); the sweep's value is exactly its completeness (this session's own history: silent narrowings caught by corpus tests).",
+    "STANDS": "Full sweep kept. No change.",
+    "CLASSIFICATION": "Audit (timed run)."
   }
 }
