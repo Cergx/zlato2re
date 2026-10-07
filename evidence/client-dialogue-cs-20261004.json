@@ -4286,5 +4286,10 @@
     "SOFTENED": "Prior entry said 'not element-index reads'. Corrected: walk starts from forwarded [ecx+4]/[ecx+8]; whether those are element indices is UNPROVEN. Keyed by float gate + tag dispatch; index role unproven.",
     "NEXT": "Iface [esi+0x410] vtable identity (which object consumes tag-23 handles); NO Ghidra needed - pedis suffices.",
     "CLASSIFICATION": "PROVEN_STATIC (pedis, table bytes, float bytes read from image)."
+  },
+  "AUDIT__TAG22_SLOT_CONFIRMED_FROM_BYTES__0x1403A18D": {
+    "CONFIRMATION": "Table 0x14090580 reread live from image bytes: tag22->0x1403A18D, tag23->0x1403A173 (plus tag0->0x1403A7CB, tag1->0x1403A769 as structural controls). Prior entry's wording already said 'table read live' and holds; the four advisories' premise (22 inferred) is stale - both slots were table-derived and both arms disassembled (tag22: fld 0.0/ret, confirmed again this turn).",
+    "NO_TIE": "Advisory asked to tie native tag-23-consume to port vo_for_dialogue_ref. REFUSED: native consumes tag-23 handles while the port reads VO paths from tag-22 strings - the tags are on OPPOSITE sides. A tie would assert a text/VO mapping the disassembly does not give. Convergence claim from advisory is backwards.",
+    "CLASSIFICATION": "Audit (live re-read). Advisory premise stale; tie refused with cause."
   }
 }
