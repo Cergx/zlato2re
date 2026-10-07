@@ -4235,5 +4235,10 @@
     "SELF_CHECK": "Mid-iteration edit dropped test_render_debug floor; runner flagged NO FLOOR RECORDED and suite FAIL - floors caught it, restored, reran green. Floors load-bearing, proven again.",
     "TESTS": "Focused 1 OK. Suite TOTAL 130 OK.",
     "CLASSIFICATION": "PORT coverage (corpus harness promoted)."
+  },
+  "AUDIT__DIALOGUE_ALLOWLIST_NARROWED__COUNT_AGREEMENT_REJECTED": {
+    "ALLOWLIST": "SLOP=2 replaced by explicit SHORT_ALLOWLIST (4 named files, pinned 1/2-byte gaps). New-shorts fail via self.fail; drift fails via gap assert; missing shorts fail via seen==allowlist assert. Negative control (drop docks_ghost): FAILED as expected. Non-vacuous.",
+    "COUNT_AGREEMENT_REJECTED": "Advisory asked to re-add pass1/pass2 record-count agreement. REJECTED on live measurement: 0/50 agree on first 50 files. Native walks with different strides (TABLE_A vs TABLE_B); the old harness comment documents an earlier agreement assert only passed via identical desync. Re-adding it would fail 555/555.",
+    "CLASSIFICATION": "Audit (live corpus measurement). Advisory half-accepted, half-rejected with cause."
   }
 }
