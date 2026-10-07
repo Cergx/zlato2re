@@ -4830,5 +4830,16 @@
       "runtime/original-game/GoldenLand.exe",
       "runtime/original-game/Client.dll"
     ]
+  },
+  "RUNTIME__PHRASE_INDEX_PROBE_20261007__ZERO_HITS_WITH_CLEANUP_VERIFIED": {
+    "confidence": "PROVEN_RUNTIME",
+    "experiment": "disposable GoldenLand.exe (owned PID, Client.dll validated, 67 modules), INT3 on 0x120A0C7A/0x120A0F59/0x120A17FE (all verified armed), recorded startup-Kotar drive (menu gate + Play DRAG@768,147 + DRAG@868,725), 280s debug-event loop",
+    "result": "ZERO breakpoint hits on all three targets; INT3 bytes restored with verified readback; debugger detached; owned processes terminated; disposable tree reset",
+    "reading": "A clean zero from a validated probe is a property of the DRIVE, not proof the consumer never fires: the probe never verified the game actually reached the Kotar dialogue (no screenshot gate, no dialogue-panel check — the drive is open-loop). The weather probe this pattern was copied from drove a VERIFIED flow (menu Load + save confirm with window-title checks). This ran blind.",
+    "next": "Rerun with a closed-loop drive: screenshot-gate each step (menu colors -> post-Play content change -> dialogue panel pixels/Cyrillic gate), then break. Alternatively EIP-sample the consumer region during the dialogue to prove reachability before arming INT3.",
+    "run_dir": "runs/20261007-dialog-probe (probe script + probe_result.json; raw screenshots were not captured by this probe)",
+    "derived_from": [
+      "runs/20261007-dialog-probe/probe_result.json"
+    ]
   }
 }
