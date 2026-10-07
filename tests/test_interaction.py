@@ -5,9 +5,9 @@ build_index shape (481 stems, 64 multi-directory, 555 files), and the
 341/782 person-stem join with a pinned multi-dir case
 (l89_3.p15_zazabornaya_bandit1 -> 2 dialogues across l1_1 + l89).
 
-Forward-slash handling is asserted as current behavior, not contract:
-corpus keys are 0/forward-slash, so the backslash-only split is safe on
-shipped data; the test pins what the function does, not what it should.
+Backslash-only split is safe on shipped data (corpus keys carry zero
+forward slashes); forward-slash input behavior is a pinned limitation,
+not asserted here.
 """
 import os
 import sys
