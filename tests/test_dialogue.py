@@ -65,6 +65,19 @@ class TestDialogueSurface(unittest.TestCase):
             self.assertTrue(any('А' <= c <= 'я' or c == 'Ё' for c in s),
                             'speaker %d is not a resolved name: %r' % (i, s))
 
+    def test_says_returns_names_that_pass_the_filter(self):
+        """says() is the slice dialogue source; its output is NAMES here.
+
+        Ghost stem joins 2 files -> ['Эдверт', 'Илон'], both person
+        names, not speech (native tag-22 arm ignores strings; what the
+        game displays is UNKNOWN). Pinned as observed filter behavior:
+        is_prose admits any 3+ Cyrillic run, names included.
+        """
+        from interaction import says
+        lines = says(scripts_pak(),
+                     'scripts\\persons\\l0.p358_good_ghost.scr')
+        self.assertEqual(lines, ['Эдверт', 'Илон'])
+
     def test_dialogue_trigger_resolves_to_a_real_placement(self):
         scene = load_scene(levels_pak(), SLICE_LEVEL, levels_pak())
         hit = nearest_placement(scene, *SLICE_TRIGGER)

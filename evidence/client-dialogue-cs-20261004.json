@@ -4364,5 +4364,10 @@
     "CENSUS": "slot1 BT_SCRN world (911274B): BT_INFO/BT_VARS/BT_TRIBE/BT_DIARY/BT_HSTRY/BT_HERO at 0/750020/750118/779543/838439/858427/859903. Across 7 slots: TRIBE constant 58896 (faction template, 235 tribe-name strings: L10_guard, hero, rebel...), VARS ~28-29K, DIARY/HERO grow with progress (HERO 7284 early -> 51371 late). BT_HERO carries class string (Default), leveled stats, wave/item refs; no interior decode attempted.",
     "STATUS": "Sections mapped by offset+size only; interiors UNKNOWN. No port change: save_reader stops at record/world payloads by design.",
     "CLASSIFICATION": "Census (live walk, 7 slots)."
+  },
+  "PORT__SAYS_OUTPUT_PINNED__NAMES_NOT_SPEECH": {
+    "PORT": "New test_says_returns_names_that_pass_the_filter in tests/test_dialogue.py: ghost says()==['Эдверт','Илон'] (2 names from 2 joined files, not speech). Filler-leakage corner checked first: 0 filler-like strings pass corpus-wide (555 files), so no filter change. Join-break mutation detected; filter-bypass correctly inert here (both pass anyway).",
+    "TESTS": "Focused 1 OK. Suite TOTAL 146 OK. Floor dialogue 10.",
+    "CLASSIFICATION": "PORT coverage (slice dialogue source pinned as observed)."
   }
 }
