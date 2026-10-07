@@ -4042,5 +4042,11 @@
     "READ": "RS_AddPerson_2 (0x14041900): 4x repeated strlen+cap(0x104)+copy blocks from script-arg globals [0x14089740/48/68/70/78] via 0x1406B260 into SEH locals, staged to globals 0x140891C0/0x140892C8/0x14089508/0x14089610 by rep movsd x0x42; numeric globals [0x140893E4/E8/EC] via 0x1401FB1C; then struct-copy 0x1404307C appends to world array [ecx+0x2794] stride 0x578 and fires the bus [0x14088E2C] with 0x1408E150. The 4 string slots are the 6 script args minus 2 numerics: resource/x/y/facing/name/type land as STRINGS in staging globals - facing is never enum-mapped here, it rides the packet as a string.",
     "CONSEQUENCE": "The numeric-direction hypothesis is REFUTED at this layer: no enum conversion in AddPerson_2. Direction->numeric (if any) happens downstream (Client load or renderer) or not at all. The Client-zero-token negative now means: Client receives direction as packet string or Server-resolved index - next trace is the 0x1408E150 packet layout, not more string scans.",
     "CLASSIFICATION": "PROVEN_STATIC (full body read, SEH-safe disasm)."
+  },
+  "STATIC__PACKET_PATH_IS_RUNTIME_STATE__CLIENT_GETS_NO_STRINGS": {
+    "ADVISORY_CHECK": "Ledger grep: NO prior 0x1408E150 packet-layout entry and NO bus entry - no duplication; this is new ground, not a new thread on old work.",
+    "FINDINGS": "0x1408E150 = 'add_person' bus event name (neighbors del_person/kill_person). BUT staging globals (0x140891C0/0x140893E4) are rva 0x891C0+ in the .data/.data1 GAP - runtime-allocated, not file-backed. Static read of the packet layout ENDS here: the packet is built at runtime. Client.dll has zero bus event names - it never sees 'add_person' strings; Server resolves to numeric/load calls before the Client boundary.",
+    "CONSEQUENCE": "Static facing trace is EXHAUSTED at the Server/Client boundary: strings die in runtime state, Client is string-free. Remaining discriminants: (1) runtime memory probe of staging globals during spawn, or (2) Client loader row-select logic from numeric fields. Both need runtime or deeper Client RE.",
+    "CLASSIFICATION": "PROVEN_STATIC (section-mapped negative + bus-name positive)."
   }
 }
