@@ -4442,5 +4442,11 @@
     "READING": "Staging slots tri-state: 0xFFFFFFFF=empty (default double), else float bits consumed via iface. Explains B-family booleanize as presence/absence, not predicates over values.",
     "SUPERSEDES_GLOSS": "STATIC__TWIN_FAMILIES_SPLIT_BY_POSTCALL__VALUE_VS_PREDICATE (already corrected); this grounds the B-side shape in slot presence.",
     "CLASSIFICATION": "PROVEN_STATIC (pedis)."
+  },
+  "STATIC__SEQ_COPY_TARGET_RENDER_INERT__PLUS1C8": {
+    "COPY": "Sequencer-tick sites 0x1207DAD0/0x1207DDC7 copy [global+0x5B0] -> person [+0x1C8].",
+    "READERS": "16 image-wide readers of [+0x1C8], ZERO in sprite pipeline (0x1202Ex renderer, 0x1207Dx anim); 12 cluster in 0x120DBxx-0x120DCxx (other subsystem struct).",
+    "READING": "The tick copy target is render-inert: the Client sprite path (0x1202E1FC/0x1202E288/0x1201996C) never reads it. Facing->row stays UNKNOWN; the facing int (whatever +0x5B0 is) does not observably steer sprite selection. Consistent with the parked STRONG_INFERENCE-ABSENT.",
+    "CLASSIFICATION": "PROVEN_STATIC (Client scan, base 0x12000000)."
   }
 }
