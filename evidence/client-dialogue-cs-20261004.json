@@ -4384,5 +4384,10 @@
     "CENSUS": "levels.pak scripts: 25 RS_/WD_ verbs, all fixed-arity (WD_LoadArea 339x2arg, GlobalMap 103x0arg, AddPerson_1 77x5arg, AddPerson_2 77x8arg, StartDialog 11x2arg...). Faction scripting is BINARY: all 148 RS_SetTribesRelation use level VERY_EVIL; 151 GetTribesRelation gates compare result<2 (plus ==1 x8, ==0 x3). Guards flip VERY_EVIL when citizen relation <2.",
     "STATUS": "Call shapes + faction vocabulary closed statically. Engine semantics (relation scale, hostility behavior) need runtime. No port change.",
     "CLASSIFICATION": "Census (full script corpus, live)."
+  },
+  "CENSUS__GLOBALMAP_ART__97_ASSETS_PINS_JOIN": {
+    "CENSUS": "engineres globalmap: 97 assets (pictures 39 + pictures_sprite 39 + interface 9 + root/chrome 6 + other 1 + soundmap 3). Picture basenames are map coords: 39 coords, 36/37 locimages join (loc-only (177,1049); pic-only (117,1049)/(350,233)/(414,224)). Every joined coord ships pictures/ + pictures_sprite/ variants (normal/sprite states). Chrome: hero.csx+mask, map_visible.bmp, map_noway.csx, route_img.bmp, target.csx; scripts side: 32 (actions + 22 czdescriptions + gm_colors.ini).",
+    "STATUS": "Art census only; no renderer (no native blit contract). The pictures<->locimage join is the grounded edge for future map work.",
+    "CLASSIFICATION": "Census (live pak join)."
   }
 }
