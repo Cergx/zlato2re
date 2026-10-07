@@ -3970,5 +3970,10 @@
     "JOIN": "sounds\\\\dialogs\\\\<npc> dirs (43) key to .sdb literary_names, not res_names: l1_3 'Верховный Жрец Котар' (sdb key 3) <-> sounds\\\\dialogs\\\\kotar\\\\ (8+ lines: a_ty_eshe_zdes, dobroe_utro...). Chernobog likewise (l93_4 sdb + chernobog VO dir). The speaker-attribution target (nearest_person display_name) is directly VO-addressable.",
     "PORT_VALUE": "compose_with_dialogue(speaker=...) can now attach VO: speaker display_name -> sounds\\\\dialogs\\\\<latin-key>\\\\<line>.ogg. The latin<->cyrillic key map (kotar <-> Котар) is the remaining join piece - likely res_name or script id, not yet proven.",
     "CLASSIFICATION": "STRONG_INFERENCE (name correspondence on 2 NPCs; key map unproven)."
+  },
+  "JOIN__VO_KEY_IS_SCRIPT_PERSON_ID__SEF_RESOURCE_MAP": {
+    "MAP": "The latin<->cyrillic bridge is the .sef resource id: 'L1_3.P1_Kotar' (sef resource) -> literary key 3 -> 'Верховный Жрец Котар' (.sdb) AND sounds\\\\dialogs\\\\kotar\\\\ (VO dir stem after P<num>_). Pattern: sef resource 'L<map>.P<num>_<LatinName>' carries the LatinName; VO dir = lowercase LatinName stem (P1_Kotar -> kotar). Chernobog: L93_4.P284_Chernobog -> chernobog dir. 2/2 confirm.",
+    "REMAINING": "Prove the stem rule corpus-wide (sef resources with P<num>_ stems vs dialogs dirs) before wiring into sound_map. Lowercase + strip-suffix rule unproven in general.",
+    "CLASSIFICATION": "STRONG_INFERENCE (2/2 + structural pattern). Corpus proof pending."
   }
 }
