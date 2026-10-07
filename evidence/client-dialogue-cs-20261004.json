@@ -4100,5 +4100,10 @@
     "CHAIN": "Client .pad/tb_stay refs found (1 each: tb_stay 0x121299A0, tb_fun 0x121299A8). tb_stay ref at 0x1207DA6F sits in a loader at 0x1207D894 (SEH, 0x240 frame): pushes res_name (0x12129968) through the RETRY loader 0x120E692A (same loader as the icon pipeline, iter 373), then 0x12129980 through 0x12004B3C, branching to 0x1207D973 on success. Animation load = the same retry-loader idiom as icons.",
     "DUR": "No dur consumer visible on this path yet - the loader resolves FILES (persons/<res>/<res>.pad, animation sheets), not fields. Dur stays unwired; this entry maps the loader for the future field-consumer hunt.",
     "CLASSIFICATION": "PROVEN_STATIC (head + call shape + string VAs)."
+  },
+  "AUDIT__CLIENT_LOADER_CONFIRMED__MAP_CONTROL_PASSES": {
+    "ADVISORY_CHECK": "Both VALID and now closed. (1) Client section map verified with control: KERNEL32.dll found at 0xF672A by the same scan; pad-fmt VA 0x1212998C correctly in .data1. (2) Consumption confirmed: 0x1207D894 pushes scripts\\\\persons\\\\%s.scr (0x12129968) then res_name:/persons\\\\%s\\\\%s.pad (0x12129980) - the loader DOES consume the pad-fmt VA, not just generic preamble. 'Anim loader' naming STANDS (upgraded from HYPOTHESIS-risk to confirmed file-consumer).",
+    "STILL_OPEN": "Dur FIELD consumer (not file consumer) - the loader resolves files; no field-offset use shown.",
+    "CLASSIFICATION": "PROVEN_STATIC (control + push targets + string bytes)."
   }
 }
