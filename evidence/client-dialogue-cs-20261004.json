@@ -4300,5 +4300,11 @@
     "TAG22_ARM_CONFIRMED": "0x1403A18D re-disassembled this turn (fld [0x14090560]=0.0, ret). Both arms confirmed from bytes + disassembly.",
     "NEXT": "0x1403A914 per-element callee; vtable type behind [esi+0x410].",
     "CLASSIFICATION": "PROVEN_STATIC (pedis; head-walk discipline: 0x14039100 is mid-function desync, real head below 0x14039000)."
+  },
+  "AUDIT__HEAD_CONFIRMED_0x14038958__TWO_HEDGES_APPLIED": {
+    "HEAD": "Backward byte scan (55 8B EC / 6A FF) from 0x14039117 lands at 0x14038958/0x1403895B: the committed enclosing-function reading is CONFIRMED. Desync advisories answered; 0x14039117 loop belongs to 0x14038958's SEH frame. No re-walk needed.",
+    "HEDGE_1": "0x1403A914 role softened: called per element from the 0x17 arm (call site observed), callee UNDECODED. Prior 'per-element callee' phrasing implied a decoded role.",
+    "HEDGE_2": "Staging-global tie hedged: 0x14089740/44 writes are the same ADDRESS FAMILY as iter-400 AddPerson_2 staging (0x14089740/48/68/70/78); script-facing role of THESE writes unproven. Address coincidence, not a proven data path.",
+    "CLASSIFICATION": "Audit (live byte scan + wording correction)."
   }
 }
