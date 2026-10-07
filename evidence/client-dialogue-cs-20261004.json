@@ -4573,5 +4573,12 @@
     "GATE": "Loop 0x1202AC92: per-mask info via iface +0x20; [info+8]&1 tested at 0x1202ACB5, skip if clear; flagged masks resolve the ALT path via 0x120E692A then rebind geometry via 0x12015C04. Alt is a gated OVERRIDE (separate pass from plain load), not a fallback.",
     "PORT_GAP": "Port draws plain-first with alt fallback: identical when only one exists; DIVERGES when both exist and the flag is set (native draws alt). Flag-bit source (MDSC f0? .lvl mask record?) NOT mapped - raw MDSC scan misaligned, no claim. No safe behavior change until the bit is sourced.",
     "CLASSIFICATION": "PROVEN_STATIC (Client disasm); bit source UNKNOWN."
+  },
+  "ADDENDUM__ALT_ORDER_AND_F0_REFUTED__FLAG_ELSEWHERE": {
+    "AMENDS": "STATIC__ALT_MASK_GATED_OVERRIDE__0x1202ACB5.",
+    "ORDER": "Native: plain loads in the base pass; the alt loop (0x1202AC92) runs gated by per-mask [info+8]&1 and REBINDS geometry - alt-first-gated-by-flag with plain as base. Port's plain-first-fallback matches whenever the flag is clear OR only one variant exists.",
+    "F0_REFUTED": "Proper-parser census (175 levels): alt-id placements 4152 (f0=0: 4042, f0!=0: 110); non-alt control 850/850 f0=0. MDSC f0 does NOT select alt. Flag bit lives in mask-record info (iface+0x20 chain), not the placement.",
+    "PORT": "No behavior change: without the bit source, preferring alt would misrender 4042 unflagged placements. Fallback stays; divergence bounded to flagged-both-present (unobservable statically).",
+    "CLASSIFICATION": "PROVEN_STATIC (175-level census with control)."
   }
 }
