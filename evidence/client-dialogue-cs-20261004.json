@@ -4688,5 +4688,21 @@
       "runtime/original-game/Data/sdb.pak:sdb\\dialogs\\dialogsphrases.sdb",
       "evidence/scenarios/startup-kotar.json"
     ]
+  },
+  "STATIC__CLIENT_PHRASE_CONSUMER_0x120A0B84__PHRASE_INDEX_INTO_SDB_TABLE": {
+    "confidence": "PROVEN_STATIC",
+    "module": {
+      "file": "runtime/original-game/Client.dll",
+      "runtime_base": "0x12000000"
+    },
+    "function": "entry 0x120A0B84 (55 8B EC prologue), phrase-xref call sites 0x120A0BF9/0x120A1528/0x120A0F5E/0x120A17FE all call 0x120E692A with the same format/buffer convention",
+    "error_strings": "Phrase index %d is not found. (0x1212E750) beside (%d)%s / Unknown NPC / : / sounds\\dialogs\\%%s.wav / %d.  — the consumer formats PHRASE LOOKUPS, VO paths and numbered replies",
+    "mechanism": "arg8(ebp+8) = phrase index (int): -1 -> Unknown-NPC fallback path; else bounds-check vs table count at [0x12110F28]+0x3E0 with a per-index bitset at +0x3DC, row pointer from +0x3D8[index], text at row+0x44 with a validity gate; miss -> Phrase-index error; the resolved text is strcpy-assembled with the NPC name ((%d)%s) and handed to the interface object at [0x12110F4C] (call *(%edx)) for display",
+    "sibling_xrefs": "sibling templates (%d)%s at 0x120A0BF3/0x120A1522, sounds\\dialogs\\%%s.wav at 0x120A12B5, %d. at 0x120A157C — same function family, same interface convention",
+    "tool": "llvm-objdump disassembly + VA-correct xref scan at runtime base 0x12000000 (naive file-offset mapping yields zero xrefs; corrected section mapping yields the call sites)",
+    "not_claimed": "Which caller passes 0x40A2 for the Kotar line and which passes the reply key (0x1E01 vs 0x3551) is UNKNOWN; the .cs node-handle -> phrase-index argument link is still open. No port change in this entry.",
+    "derived_from": [
+      "runtime/original-game/Client.dll"
+    ]
   }
 }
