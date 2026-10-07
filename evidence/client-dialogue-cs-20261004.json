@@ -4749,5 +4749,24 @@
     "derived_from": [
       "runtime/original-game/Client.dll"
     ]
+  },
+  "PORT__STARTUP_KOTAR_PHRASE_CHECKPOINT__HEURISTIC_SELECTION": {
+    "confidence": "STRONG_INFERENCE",
+    "port": "replay/interaction.dialogue_phrase_keys (sef Kotar inhabitant -> pinned keys 0x40A2/0x1E01 -> sdb_text.phrase_by_key), surfaced in tools/scenario_oracle.py port_checkpoint.phrase_provenance with selection HEURISTIC",
+    "resolves": {
+      "speaker": "Верховный Жрец Котар (sef literary_name 3)",
+      "0x40a2": "speech template with %%HeroName",
+      "0x1e01": "Я слушаю."
+    },
+    "explicitly_not_claimed": "Native node-handle->phrase-index selection is UNKNOWN; 0x1E01-vs-0x3551 reply ambiguity unresolved; text-coverage diff stays CONTENT_GAP by design — heuristic provenance must not flip the oracle green",
+    "observing_tests": [
+      "tests/test_scenario_oracle.py::test_provenance_checkpoint_resolves_kotar_keys_heuristically",
+      "tests/test_dialogue_corpus.py::test_startup_kotar_speech_resolves_to_sdb_phrase_key"
+    ],
+    "derived_from": [
+      "evidence/scenarios/startup-kotar-diff.json",
+      "runtime/original-game/Data/sdb.pak:sdb\\dialogs\\dialogsphrases.sdb",
+      "runtime/original-game/Data/levels.pak:levels\\single\\l1_3\\l1_3.sef"
+    ]
   }
 }

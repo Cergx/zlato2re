@@ -21,6 +21,31 @@ class TestScenarioOracle(unittest.TestCase):
                          'EXACT')
         with self.assertRaises(ValueError):
             compare_text([], [])
+    def test_provenance_checkpoint_resolves_kotar_keys_heuristically(self):
+        """Port phrase provenance must resolve both Kotar keys, marked heuristic.
+
+        Observes the new oracle surface (sef binding + SDB texts), not just
+        compare_text: speaker is the sef display name, keys are the pinned
+        provenance keys, selection stays explicitly heuristic, and the
+        reply-key ambiguity is recorded rather than silently picked.
+        """
+        import json
+        diff = json.loads((Path(__file__).resolve().parents[1]
+                           / 'evidence/scenarios/startup-kotar-diff.json')
+                          .read_text(encoding='utf-8'))
+        prov = diff['port_checkpoint']['phrase_provenance']
+        self.assertIn('HEURISTIC', prov['selection'])
+        self.assertIn('0x1E01 vs 0x3551', prov['selection'])
+        by_key = {e['key']: e for e in prov['entries']}
+        self.assertEqual(set(by_key), {'0x40a2', '0x1e01'})
+        for e in prov['entries']:
+            self.assertTrue(e['heuristic'])
+            self.assertEqual(e['speaker'], 'Верховный Жрец Котар')
+        self.assertIn('Слушай меня внимательно', by_key['0x40a2']['text'])
+        self.assertEqual(by_key['0x1e01']['text'], 'Я слушаю.')
+        # The text-coverage diff must STILL complain: heuristic provenance
+        # is not the native selection contract, so no false green.
+        self.assertEqual(diff['diff']['classification'], 'CONTENT_GAP')
 
 
 if __name__ == '__main__':

@@ -134,6 +134,31 @@ def dialogue_for_level(pak_scripts, level):
     return [line for _who, line in
             dialogue_with_source(pak_scripts, level)]
 
+def dialogue_phrase_keys(pak_scripts, pak_levels, pak_sdb, level):
+    """Provenance-keyed SDB phrase resolution for a level's startup dialogue.
+
+    sef person -> scr_dialog binding is PROVEN_STATIC (sef_text); the SDB
+    phrase TEXT at a key is PROVEN_STATIC (sdb_text exact-EOF walk); but
+    WHICH phrase key the native dialogue VM selects for a live node is
+    still UNKNOWN (node-handle -> phrase-index link open). Callers MUST
+    treat the returned keys as explicitly-heuristic provenance, never as
+    the native selection contract.
+    Returns [(speaker, key, text_or_None, heuristic_bool)].
+    """
+    from sdb_text import phrase_by_key
+    from sef_text import level_inhabitants
+    try:
+        payload = pak_sdb.read('sdb\\dialogs\\dialogsphrases.sdb')
+    except KeyError:
+        return []
+    kotar = [p for p in level_inhabitants(pak_levels, level)
+             if 'Kotar' in (p[0] or '') or 'Котар' in (p[3] or '')]
+    if not kotar:
+        return []
+    _resource, _pos, _direction, speaker, _dlg, _tribe, _mover, _inv = kotar[0]
+    return [(speaker, key, phrase_by_key(payload, key), True)
+            for key in (0x40A2, 0x1E01)]
+
 
 def dialogue_with_source(pak_scripts, level):
     """(containing person script, line) for every line, in stem order.

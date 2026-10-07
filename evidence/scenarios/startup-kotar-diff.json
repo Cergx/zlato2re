@@ -27,7 +27,24 @@
   "port_checkpoint": {
     "dialogue_lines": [],
     "scripts_pak_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
-    "backend": "replay.interaction.dialogue_for_level"
+    "backend": "replay.interaction.dialogue_for_level",
+    "phrase_provenance": {
+      "selection": "HEURISTIC — native node-handle->phrase-index link UNKNOWN; keys pinned by corpus provenance (0x40A2 speech, 0x1E01 reply), reply-key ambiguity (0x1E01 vs 0x3551) unresolved",
+      "entries": [
+        {
+          "speaker": "Верховный Жрец Котар",
+          "key": "0x40a2",
+          "text": "Доброе утро, %%HeroName . Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+          "heuristic": true
+        },
+        {
+          "speaker": "Верховный Жрец Котар",
+          "key": "0x1e01",
+          "text": "Я слушаю.",
+          "heuristic": true
+        }
+      ]
+    }
   },
   "diff": {
     "classification": "CONTENT_GAP",
@@ -42,6 +59,7 @@
   },
   "limitations": [
     "Coverage comparison only; native script selection/state not replayed.",
-    "No inferred text/VO pairing, speaker attribution or pixel alignment."
+    "No inferred text/VO pairing, speaker attribution or pixel alignment.",
+    "phrase_provenance keys are heuristic provenance, not the native selection contract."
   ]
 }

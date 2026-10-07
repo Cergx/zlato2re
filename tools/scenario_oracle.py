@@ -12,7 +12,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'replay'))
-from interaction import dialogue_for_level
+sys.path.insert(0, str(ROOT / 'tools'))
+from interaction import dialogue_for_level, dialogue_phrase_keys
 from pak_reader import Pak
 
 
@@ -37,18 +38,35 @@ def run(scenario, data_dir):
         raise ValueError('screenshot outside project')
     if hashlib.sha256(screenshot.read_bytes()).hexdigest() != native['screenshot_sha256']:
         raise ValueError('native screenshot identity mismatch')
-    pak = Pak(data_dir / 'scripts.pak')
-    digest = hashlib.sha256(pak.data).hexdigest()
+    scripts = Pak(data_dir / 'scripts.pak')
+    digest = hashlib.sha256(scripts.data).hexdigest()
     if digest != scenario['port']['scripts_pak_sha256']:
         raise ValueError('scenario resource identity mismatch')
-    lines = dialogue_for_level(pak, scenario['port']['level'])
+    lines = dialogue_for_level(scripts, scenario['port']['level'])
+    # Provenance-keyed SDB phrase checkpoint (heuristic selection): the sef
+    # binding and phrase texts are PROVEN_STATIC, but WHICH key the native
+    # VM selects is UNKNOWN — so this reports what the heuristic resolves,
+    # marked as such, and never promotes it to the native selection contract.
+    heuristic = {'selection': 'HEURISTIC — native node-handle->phrase-index link UNKNOWN; keys pinned by corpus provenance (0x40A2 speech, 0x1E01 reply), reply-key ambiguity (0x1E01 vs 0x3551) unresolved',
+                 'entries': []}
+    try:
+        levels = Pak(data_dir / 'levels.pak')
+        sdb = Pak(data_dir / 'sdb.pak')
+        for speaker, key, text, heur in dialogue_phrase_keys(
+                scripts, levels, sdb, scenario['port']['level']):
+            heuristic['entries'].append({'speaker': speaker, 'key': hex(key),
+                                        'text': text, 'heuristic': heur})
+    except (OSError, KeyError, ValueError):
+        pass
     return {'scenario': scenario['id'], 'scope': scenario['scope'],
             'derived_from': scenario['derived_from'],
             'native_checkpoint': native, 'port_checkpoint': {'dialogue_lines': lines,
-                'scripts_pak_sha256': digest, 'backend': scenario['port']['backend']},
+                'scripts_pak_sha256': digest, 'backend': scenario['port']['backend'],
+                'phrase_provenance': heuristic},
             'diff': compare_text(native['visible_text'], lines),
             'limitations': ['Coverage comparison only; native script selection/state not replayed.',
-                            'No inferred text/VO pairing, speaker attribution or pixel alignment.']}
+                            'No inferred text/VO pairing, speaker attribution or pixel alignment.',
+                            'phrase_provenance keys are heuristic provenance, not the native selection contract.']}
 
 
 def main():
