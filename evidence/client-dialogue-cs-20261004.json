@@ -3980,5 +3980,10 @@
     "CORPUS": "333 sef stems vs 43 VO dirs: 24 exact lowercase matches; 19 unmatched are real gaps (belobog/nazgul dirs exist but no sef stem - my earlier 'unmatched' claim was wrong twice, caught by the tests themselves). vo_for_sef_resource bridges with [] fallback, no fuzzy picks.",
     "PORT": "sound_map.vo_for_sef_resource + 2 tests (Kotar join, Dragosh/GM/empty silence). Floor 6. Suite TOTAL 90 OK.",
     "CLASSIFICATION": "PORT on partial-but-honest contract."
+  },
+  "AUDIT__VO_BRIDGE_ADVISORIES_RESOLVED__19_GAPS_REAL": {
+    "ADVISORY_VERDICT": "4 advisories checked live: (1) silence-case stem - REJECTED the premise but test already uses Dragosh, proven absent from all 43 VO dirs - test is valid; (2) floor bump - STALE, floor is already 6 in run_all.py; (3) Belobog silence - already fixed last iteration (Dragosh); (4) normalization misses - TESTED: _ghost/_N/digit-strip variants close zero of 19 gaps; all VO dirs lowercase already so no case issue. 19/43 gaps are REAL (VO without sef stems - quest/global NPCs), not normalization artifacts.",
+    "STANDING": "vo_for_sef_resource exact-match + [] fallback stands as specified. No code change.",
+    "CLASSIFICATION": "Audit (live census). No behavior change."
   }
 }
