@@ -7492,5 +7492,68 @@
       "python replay/input_play.py --slice": "passed; 4 PORT_ONLY controls, 4 persons, 4 text candidates, placement reached after 2 debug steps"
     },
     "cleanup": "Both Tk viewer runs returned through the Quit viewer control; no native game was launched by the viewer smoke."
+  },
+  "RUNTIME__L1_3_T11_LEFT_EDGE_CANDIDATE_20261009_2255": {
+    "status": "OPEN",
+    "confidence": "PROVEN_RUNTIME that this candidate point resolves to the native inventory HUD; UNKNOWN whether BLK_TDSC descriptor 11 has been mapped to any screen point",
+    "claim": "In a fresh disposable GoldenLand run, the existing saved-scene menu sequence reached the same renderable room used by the prior L1_3 probe. HOVER@35:650 for 8 seconds produced the native HUD tooltip “Инвентарь [I]”; the scene remained unchanged and no L1_2 handoff occurred. This candidate is a HUD hit, not the T11 trigger.",
+    "static_context": {
+      "source": [
+        "evidence/native-l1-3-exit-trigger-contract-20260915.json",
+        "evidence/native-l1-3-tdsc-exit-descriptor-20260915.json",
+        "evidence/native-l1-3-transition-geometry-20260915.json"
+      ],
+      "existing_contract": "tg_exit_l1_2.scr calls WD_LoadArea(\"L1_2\", \"L1_2_e_L1_3\") on hover; BLK_TDSC descriptor 11 is x=-1,y=2933. The screen projection remains unresolved."
+    },
+    "run_id": "20261009T225547.473855Z-input-1726d454",
+    "run_directory": "runs/20261009T225547.473855Z-input-1726d454",
+    "runtime_observation": {
+      "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+      "tested_input": "HOVER@35:650",
+      "client_point": [
+        35,
+        650
+      ],
+      "screen_point": [
+        44,
+        686
+      ],
+      "hover_seconds": 8,
+      "visible_status_text_after_hover": "Инвентарь [I]",
+      "area_handoff_observed": false,
+      "frame_changed_ratio": 0.05599,
+      "frame_content_ratio": 0.760742,
+      "frame_dimensions": [
+        1024,
+        768
+      ],
+      "before_frame": "runs/20261009T225547.473855Z-input-1726d454/screenshots/step-003-before-hover.png",
+      "before_frame_sha256": "72e8a6e6abc4b166d040c11e2746b9bfe3b31f884bcbdb819a643a55cd1bf40a",
+      "after_frame": "runs/20261009T225547.473855Z-input-1726d454/screenshots/step-003-HOVER.png",
+      "after_frame_sha256": "f8db322bd31d781af22aee187875d98e788826ee86407991ee395ca76bbd1fef",
+      "manifest_sha256": "05b72a515d26dff38aea3b27137e0d58aaeccd30ec817e30ee9eda847573fc8f"
+    },
+    "positive_controls": {
+      "input_sequence": "The established load-menu drags reached a renderable game scene; HOVER changed the native HUD status text, proving mouse delivery.",
+      "menu_gate_distinct_colors": 2754,
+      "client_dll": {
+        "path": "C:/re/zlato2re/runtime/disposable/work/game/Client.dll",
+        "base": "0x12000000",
+        "image_size": 1441792,
+        "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+      }
+    },
+    "cleanup": {
+      "status": "COMPLETED",
+      "hkcu_restored": true,
+      "cleanup_errors": [],
+      "disposable_reset_after": true,
+      "baseline_hashes_match": true,
+      "external_writes": false,
+      "post_run_owned_game_or_dxwnd_processes": []
+    },
+    "interpretation": "This rejects the tested client point as TDSC descriptor 11: the cursor landed on the inventory HUD control. It does not refute the T11 transition because no descriptor-to-screen projection was established.",
+    "decision": "Keep the L1_3-to-L1_2 transition disabled and stop this coordinate candidate route. Pivot to a data-backed, read-only trade preview rather than continuing generic caller/vtable tracing.",
+    "reopen_when": "A new direct native observation maps BLK_TDSC descriptor 11 to a screen hit or observes that hit producing a renderable L1_2 handoff."
   }
 }
