@@ -7287,7 +7287,96 @@
         "Whether the host delegates the context pointer to an aliasing helper between callbacks remains open.",
         "No actor movement semantics are inferred."
       ],
-      "next": "Trace the host callback return/caller boundary for a consumer of the deferred action; if static analysis remains alias-incomplete, use a bounded runtime watchpoint only after validating the live Client object address and an exact candidate path. Do not repeat floor-pan/Kotar; preserve mode transitions 1->8 and 2->10 separately."
+      "next": "Trace FUN_120C8E68's indexed object-list vtable +0x0C calls to concrete object constructors/tables and audit exact alias paths for Client context +0x424..+0x430. The post-callback host path 0x40FC82 -> 0x40FB88 -> Client vtable +0xE0 reads context +0x598, not the deferred-action tuple. Do not repeat floor-pan/Kotar or claim movement without the exact consumer; any runtime watchpoint needs a distinct safe trigger and a verified live Client context address.",
+      "followup_evidence": "STATIC_HOST_DEFERRED_ACTION_CONTINUATION_ITER556"
     }
+  },
+  "STATIC_HOST_DEFERRED_ACTION_CONTINUATION_ITER556": {
+    "iteration": 556,
+    "run_id": "20261009T160358Z-host-deferred-action-boundary-continuation-iter556",
+    "prior_evidence": "STATIC_HOST_DEFERRED_ACTION_BOUNDARY_20261009",
+    "scope": "Static-only continuation of the deferred-action boundary trace; no game launch or movement claim in this continuation.",
+    "inputs": {
+      "host_source": "authoritative_zlato2/GoldenLand.exe",
+      "host_sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+      "host_image_base": "0x00400000",
+      "client_source": "authoritative_zlato2/Client.dll",
+      "client_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+      "client_image_base": "0x12000000"
+    },
+    "tooling": {
+      "ghidra": "12.1.2 existing read-only projects host_action_full and cli_p",
+      "ghidra_queries": [
+        "DispatchDump.java 0x120C6870",
+        "DispatchDump.java 0x120C7DF8",
+        "DispatchDump.java 0x120C86B8",
+        "DispatchDump.java 0x120C8E68",
+        "DispatchDump.java 0x0040FC94",
+        "RangeDisasm.java 0x0040FC2C..0x0040FC94",
+        "RangeDisasm.java 0x120C7DF8..0x120C7F40"
+      ],
+      "pe_mapping": "tools.pe_map section-mapped VA lookup; host source resolved through automation.host_paths"
+    },
+    "host_table": {
+      "va": "0x004813C8",
+      "section": ".data1",
+      "raw_offset": "0x0004E3C8",
+      "entries": [
+        "0x0040F1A8",
+        "0x0040F238",
+        "0x0040F43C",
+        "0x0040FB88",
+        "0x0040FC2C",
+        "0x00411E84"
+      ],
+      "following_string": "SVC_Bad at 0x004813E0",
+      "corrects": "The historical 0x000503C8 raw-offset/string-pool interpretation is withdrawn; the corrected section mapping is recorded in native-4813c8 evidence."
+    },
+    "host_continuation": {
+      "method_entry": "0x0040FC2C is static table slot +0x10; the published object at 0x00454A48 is initialized with table address 0x004813C8.",
+      "callback": "0x0040FC78 invokes API slot +0x0C -> Client 0x120CA210.",
+      "after_callback": "0x0040FC82 calls host vtable slot +0x0C; the static table entry is 0x0040FB88.",
+      "delegated_call": "0x0040FBDF dispatches Client context vtable slot +0xE0 via API pointer 0x0046D858.",
+      "client_context_constructor": "FUN_120C6870 sets vptr 0x121332A0.",
+      "client_slot_address": "0x12133380",
+      "client_slot_target": "0x120C7DF8",
+      "client_target_disassembly": "MOV EAX,[ECX+0x598]; RET",
+      "classification": "PROVEN_STATIC_CONNECTION_STATUS_PATH_NOT_A_DEFERRED_ACTION_READER"
+    },
+    "client_queue": {
+      "direct_mode_read": "FUN_120C86B8 reads context +0x424 only for the equality check == 0x13, then clears via FUN_120C7358(0,0,0,0).",
+      "argument_reads": "No direct +0x428/+0x42C/+0x430 read identified in this function or the Client field census.",
+      "update_object_loop": "FUN_120C8E68 iterates the indexed object list and calls each selected object's vtable +0x0C; it has no direct +0x424..+0x430 access and concrete delegated object targets remain unresolved."
+    },
+    "runtime_probe": {
+      "armed_targets": [
+        "0x0040FC78",
+        "0x120CA210",
+        "0x0040FC7E",
+        "0x0040FC82"
+      ],
+      "observed_hits": 0,
+      "status": "No target hit before timeout; runner exited the owned process before debugger patch readback, so this attempt is not dynamic evidence for the reader.",
+      "cleanup": "The input runner reported HKCU restored, cleanup_errors empty, disposable_reset_after true, and external_writes false.",
+      "runner_manifests": [
+        "runs/20261009T164027.799210Z-input-22d168de/manifest.json",
+        "runs/20261009T164746.752972Z-input-6deb151f/manifest.json"
+      ],
+      "debugger_output": "No standalone debugger log was persisted; no-hit status is a session tool observation and is not used as dynamic evidence."
+    },
+    "PROVEN_STATIC": [
+      "The host continuation after the Client callback dispatches through the static host table to 0x0040FB88.",
+      "The delegated Client method at vtable +0xE0 reads context +0x598, not +0x424..+0x430.",
+      "The only direct Client queue-mode read identified remains the ==0x13 check in FUN_120C86B8; it does not establish mode-1 movement consumption."
+    ],
+    "STRONG_INFERENCE": [
+      "The 0x0040FC78 callback continuation is a connection/status path rather than the deferred world-action consumer, based on its host object state and +0x598 delegated getter."
+    ],
+    "UNKNOWN": [
+      "The first reader of mode-1 arguments +0x428/+0x42C/+0x430 and the first world/path/movement consumer remain unidentified.",
+      "Whether an aliasing helper outside the traced callback path consumes the action remains open.",
+      "The concrete targets called by FUN_120C8E68's object vtable +0x0C remain to be resolved."
+    ],
+    "next": "Trace the indexed object-list vtable +0x0C calls in FUN_120C8E68 to concrete constructors/tables and audit those exact targets for queue-field aliases. Do not repeat floor-pan/Kotar; do not claim movement without the exact consumer."
   }
 }

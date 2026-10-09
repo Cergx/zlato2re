@@ -1,7 +1,8 @@
 import ctypes as C, ctypes.wintypes as W, struct, sys, time, threading, json, hashlib
 k=C.WinDLL('kernel32',use_last_error=True); u=C.WinDLL('user32',use_last_error=True)
 ALL=0x1F0FFF; EXC=1; BREAK=0x80000003; WX86_BREAK=0x4000001F; BREAKS=(BREAK,WX86_BREAK); SINGLE=0x80000004; WX86_SINGLE=0x4000001E; SINGLE_BREAKS=(SINGLE,WX86_SINGLE); CONT=0x10002; NOT_HANDLED=0x80010001
-if '--type7-action' in sys.argv: TARGETS=(0x12045970,0x120459c5,0x120451cc)
+if '--deferred-action' in sys.argv: TARGETS=(0x40FC78,0x120CA210,0x40FC7E,0x40FC82)
+elif '--type7-action' in sys.argv: TARGETS=(0x12045970,0x120459c5,0x120451cc)
 elif '--type7-dispatch' in sys.argv: TARGETS=(0x1203f052,0x1203f096,0x120451cc,0x12045970,0x120459c5,0x12021580)
 elif '--cursor-type7' in sys.argv: TARGETS=(0x40AD7C,0x40ADD5,0x40ADD8,0x40ADDD,0x40ADDF,0x40ADE5,0x40AE04,0x40AE0A,0x40AE12,0x40AE18,0x120451cc)
 elif '--door-dispatch' in sys.argv or '--door-candidates' in sys.argv: TARGETS=(0x1202e1fc,)
@@ -30,6 +31,8 @@ class IN(C.Structure): _fields_=[('type',W.DWORD),('mi',MI)]
 u.SendInput.argtypes=[W.UINT,C.POINTER(IN),C.c_int]; u.SendInput.restype=W.UINT
 def read(ph,a,n):
  b=C.create_string_buffer(n); got=C.c_size_t(); return bytes(b.raw[:got.value]) if k.ReadProcessMemory(ph,a,b,n,C.byref(got)) else b''
+def u32(ph,a):
+ b=read(ph,a,4); return int.from_bytes(b,'little') if len(b)==4 else None
 def write(ph,a,d):
  b=C.create_string_buffer(d); got=C.c_size_t(); assert k.WriteProcessMemory(ph,a,b,len(d),C.byref(got)) and got.value==len(d)
 def patch(ph,a,d):
@@ -46,7 +49,7 @@ class ME(C.Structure):
  _fields_=[('dwSize',W.DWORD),('th32ModuleID',W.DWORD),('th32ProcessID',W.DWORD),('GlblcntUsage',W.DWORD),('ProccntUsage',W.DWORD),('modBaseAddr',C.c_void_p),('modBaseSize',W.DWORD),('hModule',C.c_void_p),('szModule',W.WCHAR*256),('szExePath',W.WCHAR*260)]
 k.CreateToolhelp32Snapshot.argtypes=[W.DWORD,W.DWORD]; k.CreateToolhelp32Snapshot.restype=W.HANDLE
 k.Module32FirstW.argtypes=[W.HANDLE,C.POINTER(ME)]; k.Module32NextW.argtypes=[W.HANDLE,C.POINTER(ME)]
-def client_identity(pid):
+def client_identity(pid, include_host=False):
  snap=k.CreateToolhelp32Snapshot(0x8|0x10,pid); assert snap not in (0,None,C.c_void_p(-1).value)
  try:
   m=ME(); m.dwSize=C.sizeof(m); rows=[]; ok=k.Module32FirstW(snap,C.byref(m))
@@ -58,7 +61,22 @@ def client_identity(pid):
  h=hashlib.sha256(open(path,'rb').read()).hexdigest().lower()
  expected='fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16'
  assert h==expected,(path,h,expected)
- return {'module':name,'path':path,'base':hex(base),'size':size,'sha256':h,'rva_base':'0x12000000'}
+ result={'module':name,'path':path,'base':hex(base),'size':size,'sha256':h,'rva_base':'0x12000000'}
+ if include_host:
+  host=next((r for r in rows if r[0].lower()=='goldenland.exe'),None); assert host, rows
+  host_name,host_path,host_base,host_size=host
+  import pathlib
+  sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
+  from automation.host_paths import resolve_host_path
+  expected_host=resolve_host_path('runtime_game_executable',must_exist=True)
+  source_host=resolve_host_path('authoritative_zlato2',must_exist=True)/'GoldenLand.exe'
+  host_hash=hashlib.sha256(pathlib.Path(host_path).read_bytes()).hexdigest().lower()
+  source_hash=hashlib.sha256(source_host.read_bytes()).hexdigest().lower()
+  assert pathlib.Path(host_path).resolve()==expected_host.resolve(),(host_path,str(expected_host))
+  assert host_hash==source_hash,(host_hash,source_hash)
+  assert host_base==0x400000 and host_size==581632,(hex(host_base),host_size)
+  result['host_module']={'name':host_name,'path':host_path,'base':hex(host_base),'size_of_image':host_size,'file_size':source_host.stat().st_size,'sha256':host_hash}
+ return result
 def physical_hover(h,x,y):
  assert u.SetForegroundWindow(h)
  end=time.time()+2
@@ -70,7 +88,7 @@ def physical_click(h,x,y):
  for flags in (2,4):
   event=IN(0,MI(0,0,0,flags,0,None)); assert u.SendInput(1,C.byref(event),C.sizeof(IN))==1
 def main():
- end=time.time()+float(sys.argv[1]) if len(sys.argv)>1 else time.time()+45; win=None; requested_pid=next((int(a) for a in sys.argv[2:] if a.isdigit()),0); no_drive='--no-drive' in sys.argv; hover=next((tuple(map(int,a.split('=')[1].split(','))) for a in sys.argv if a.startswith('--hover=')),None); collect_candidates='--door-candidates' in sys.argv
+ end=time.time()+float(sys.argv[1]) if len(sys.argv)>1 else time.time()+45; win=None; requested_pid=next((int(a) for a in sys.argv[2:] if a.isdigit()),0); no_drive='--no-drive' in sys.argv; hover=next((tuple(map(int,a.split('=')[1].split(','))) for a in sys.argv if a.startswith('--hover=')),None); collect_candidates='--door-candidates' in sys.argv; deferred='--deferred-action' in sys.argv
  if requested_pid:
   win=(0,requested_pid,'pid-only')
  else:
@@ -78,10 +96,11 @@ def main():
  if not win: raise SystemExit('GoldenLand window not found')
  hwnd,pid,title=win
  identity=None; targets=tuple(TARGETS)
- if '--door-dispatch' in sys.argv or '--door-candidates' in sys.argv or '--door-postguard' in sys.argv or '--geometry' in sys.argv:
-  identity=client_identity(pid)
+ if '--door-dispatch' in sys.argv or '--door-candidates' in sys.argv or '--door-postguard' in sys.argv or '--geometry' in sys.argv or deferred:
+  identity=client_identity(pid,include_host=deferred)
   base=int(identity['base'],16)
-  targets=tuple(base+(a-0x12000000) for a in targets)
+  if deferred: assert base==0x12000000,identity
+  else: targets=tuple(base+(a-0x12000000) for a in targets)
  door_target=targets[0] if ('--door-dispatch' in sys.argv or '--door-candidates' in sys.argv) else None
  geometry_targets=set(targets) if '--geometry' in sys.argv else set()
  module_base=int(identity['base'],16) if identity else None
@@ -90,7 +109,15 @@ def main():
  try:
   ph=k.OpenProcess(ALL,False,pid); assert ph and k.DebugActiveProcess(pid)
   process_path_buf=C.create_unicode_buffer(1024); process_path_len=W.DWORD(1024); assert k.QueryFullProcessImageNameW(ph,0,process_path_buf,C.byref(process_path_len)); process_path=process_path_buf.value
-  original={a:read(ph,a,1) for a in targets}; assert all(len(v)==1 for v in original.values()),{hex(a):len(v) for a,v in original.items()}; hits=[]; candidate_map={}; pending={}; server_records=[]; client_descriptors=[]; host_provider_samples=[]; event_counts={}; exception_counts={}; exception_addresses={}; raw_target_counts={}; context_failures={}; type7_mode_counts={}; type7_vtable_counts={}; type7_vtable_matches=0; type7_read_failures=0; type7_samples=[]; exception_address_samples=[]; arm_status={}; drive_status={'started':False,'completed':False,'error':None}
+  if deferred:
+   from pathlib import Path
+   from automation.host_paths import resolve_host_path
+   expected_runtime=resolve_host_path('runtime_game_executable',must_exist=True)
+   assert Path(process_path).resolve()==expected_runtime.resolve(),(process_path,str(expected_runtime))
+  original={a:read(ph,a,1) for a in targets}; assert all(len(v)==1 for v in original.values()),{hex(a):len(v) for a,v in original.items()}; hits=[]; candidate_map={}; pending={}; server_records=[]; client_descriptors=[]; host_provider_samples=[]; event_counts={}; exception_counts={}; exception_addresses={}; raw_target_counts={}; context_failures={}; type7_mode_counts={}; type7_vtable_counts={}; type7_vtable_matches=0; type7_read_failures=0; type7_samples=[]; exception_address_samples=[]; arm_status={}; drive_status={'started':False,'completed':False,'error':None}; stop_reason='timeout'
+  expected_prefixes={0x40FC78:bytes.fromhex('ff154cd84600'),0x120CA210:bytes.fromhex('5783ec0c'),0x40FC7E:bytes.fromhex('8b06'),0x40FC82:bytes.fromhex('ff500c')}
+  if deferred:
+   for a,prefix in expected_prefixes.items(): assert read(ph,a,len(prefix))==prefix,(hex(a),read(ph,a,len(prefix)).hex(),prefix.hex())
   for a in targets:
    patch(ph,a,b'\xcc'); armed=read(ph,a,1); assert armed==b'\xcc',(hex(a),armed.hex()); arm_status[hex(a)]={'original':original[a].hex(),'armed':armed.hex(),'verified':True}
   def drive():
@@ -130,15 +157,33 @@ def main():
     if len(exception_address_samples)<16: exception_address_samples.append({'addr32':hex(addr32),'addr64_low32':hex(addr64),'selected':hex(addr) if addr is not None else None,'address_source':address_source})
     if addr is not None: raw_target_counts[hex(addr)]=raw_target_counts.get(hex(addr),0)+1
    if code==EXC and ex in SINGLE_BREAKS and ev.tid in pending:
-    th=k.OpenThread(0x1FFFFF,False,ev.tid); ctx=C.create_string_buffer(716); struct.pack_into('<I',ctx,0,0x1003F); k.Wow64GetThreadContext(th,ctx); a=pending.pop(ev.tid); patch(ph,a,b'\xcc'); struct.pack_into('<I',ctx,192,struct.unpack_from('<I',ctx,192)[0]&~0x100); k.Wow64SetThreadContext(th,ctx); k.CloseHandle(th); k.ContinueDebugEvent(ev.pid,ev.tid,CONT); continue
+    th=k.OpenThread(0x1FFFFF,False,ev.tid); ctx=C.create_string_buffer(716); struct.pack_into('<I',ctx,0,0x1003F); k.Wow64GetThreadContext(th,ctx); a=pending.pop(ev.tid)
+    if deferred and a==0x40FC82:
+     patch(ph,a,original[a]); struct.pack_into('<I',ctx,192,struct.unpack_from('<I',ctx,192)[0]&~0x100); k.Wow64SetThreadContext(th,ctx); k.CloseHandle(th); k.ContinueDebugEvent(ev.pid,ev.tid,CONT); stop_reason='candidate_vcall_stepped'; break
+    patch(ph,a,b'\xcc'); struct.pack_into('<I',ctx,192,struct.unpack_from('<I',ctx,192)[0]&~0x100); k.Wow64SetThreadContext(th,ctx); k.CloseHandle(th); k.ContinueDebugEvent(ev.pid,ev.tid,CONT); continue
    if code==EXC and ex in BREAKS and ev.pid==pid and addr is not None and addr in targets:
     th=k.OpenThread(0x1FFFFF,False,ev.tid); ctx=C.create_string_buffer(716); struct.pack_into('<I',ctx,0,0x1003F); got=bool(k.Wow64GetThreadContext(th,ctx))
     if not got:
      context_failures[hex(addr)]=context_failures.get(hex(addr),0)+1
      k.CloseHandle(th); k.ContinueDebugEvent(ev.pid,ev.tid,CONT); continue
-    esp,ebp,edi,ebx,ecx,eax=struct.unpack_from('<IIIIII',ctx,196)[0],struct.unpack_from('<I',ctx,180)[0],struct.unpack_from('<I',ctx,156)[0],struct.unpack_from('<I',ctx,164)[0],struct.unpack_from('<I',ctx,172)[0],struct.unpack_from('<I',ctx,176)[0]
-    entry={'ordinal':len(hits)+1,'event_pid':ev.pid,'target':hex(addr),'eip':hex(addr),'client_rva':hex(addr-module_base) if module_base else None,'module':'Client.dll' if module_base else None,'esp':hex(esp),'ebp':hex(ebp),'edi':hex(edi),'ebx':hex(ebx),'ecx':hex(ecx),'eax':hex(eax),'tid':ev.tid,'time':time.time(),'context_valid':got,'stack_dwords':[hex(int.from_bytes(read(ph,esp+o,4),'little')) for o in range(4,0x24,4)]}
-    if addr in (0x42c098,0x42bd34,0x42c024,0x42be71,0x42c08a,0x42c492):
+    esp,ebp,edi,esi,ebx,ecx,eax=struct.unpack_from('<IIIIIII',ctx,196)[0],struct.unpack_from('<I',ctx,180)[0],struct.unpack_from('<I',ctx,156)[0],struct.unpack_from('<I',ctx,160)[0],struct.unpack_from('<I',ctx,164)[0],struct.unpack_from('<I',ctx,172)[0],struct.unpack_from('<I',ctx,176)[0]
+    entry={'ordinal':len(hits)+1,'event_pid':ev.pid,'target':hex(addr),'eip':hex(addr),'client_rva':hex(addr-module_base) if module_base and addr>=module_base else None,'module':'Client.dll' if module_base and addr>=module_base else ('GoldenLand.exe' if deferred else None),'esp':hex(esp),'ebp':hex(ebp),'edi':hex(edi),'esi':hex(esi),'ebx':hex(ebx),'ecx':hex(ecx),'eax':hex(eax),'tid':ev.tid,'time':time.time(),'context_valid':got,'stack_dwords':[hex(int.from_bytes(read(ph,esp+o,4),'little')) for o in range(4,0x24,4)]}
+    if deferred:
+     entry['deferred_action_trace']=True
+     if addr in (0x40FC78,0x40FC7E,0x40FC82):
+      vptr=u32(ph,esi) if esi else None
+      entry.update({'host_receiver':hex(esi),'receiver_vptr':hex(vptr) if vptr is not None else None})
+      if addr==0x40FC78:
+       entry.update({'client_api_callback_target':hex(u32(ph,0x46D84C)) if u32(ph,0x46D84C) is not None else None,'client_context_api_slot':hex(u32(ph,0x46D858)) if u32(ph,0x46D858) is not None else None,'callback_argument':hex(u32(ph,esp)) if u32(ph,esp) is not None else None})
+      elif addr==0x40FC7E:
+       entry.update({'post_callback_return_address':hex(u32(ph,esp)) if u32(ph,esp) is not None else None,'receiver_vptr_slot_0c':hex(u32(ph,vptr+0xc)) if vptr is not None and u32(ph,vptr+0xc) is not None else None})
+      else:
+       target=u32(ph,eax+0xc) if eax else None
+       entry.update({'post_callback_virtual_call_vptr':hex(eax),'post_callback_virtual_call_target':hex(target) if target is not None else None})
+     elif addr==0x120CA210:
+      context=u32(ph,0x12110F28); context_vptr=u32(ph,context) if context else None
+      entry.update({'client_context_global':'0x12110f28','client_context':hex(context) if context is not None else None,'client_context_vptr':hex(context_vptr) if context_vptr is not None else None,'host_context_api_slot':hex(u32(ph,0x46D858)) if u32(ph,0x46D858) is not None else None,'callback_return_address':hex(u32(ph,esp)) if u32(ph,esp) is not None else None,'callback_argument':hex(u32(ph,esp+4)) if u32(ph,esp+4) is not None else None,'queue_fields':{hex(o):hex(u32(ph,context+o)) if context and u32(ph,context+o) is not None else None for o in (0x424,0x428,0x42c,0x430)}})
+    elif addr in (0x42c098,0x42bd34,0x42c024,0x42be71,0x42c08a,0x42c492):
      provider=ecx if addr in (0x42c098,0x42bd34,0x42c024) else int.from_bytes(read(ph,0x46c1e8,4),'little')
      entry.update({'host_provider_trace':True,'provider_object':hex(provider),'provider_vptr':hex(int.from_bytes(read(ph,provider,4),'little')) if provider else None,'provider_plus4':hex(int.from_bytes(read(ph,provider+4,4),'little')) if provider else None,'provider_plus8':hex(int.from_bytes(read(ph,provider+8,4),'little')) if provider else None,'provider_plus18':hex(int.from_bytes(read(ph,provider+0x18,4),'little')) if provider else None,'provider_plus50':hex(int.from_bytes(read(ph,provider+0x50,4),'little')) if provider else None,'global_46c1e8':hex(int.from_bytes(read(ph,0x46c1e8,4),'little')),'context_plus98':hex(int.from_bytes(read(ph,0x46c298,4),'little')),'stack_args':[hex(int.from_bytes(read(ph,esp+o,4),'little')) for o in (4,8)] if addr in (0x42bd34,0x42c024) else [],'post_call_state':addr in (0x42be71,0x42c08a)})
      host_provider_samples.append(entry.copy())
@@ -252,7 +297,9 @@ def main():
      item['last_sample']=sample
      if len(candidate_map)>=20:
       struct.pack_into('<I',ctx,184,addr); k.Wow64SetThreadContext(th,ctx); patch(ph,addr,original[addr]); k.CloseHandle(th); k.ContinueDebugEvent(ev.pid,ev.tid,CONT); print(json.dumps({'stop_on_unique_candidates':20,'process_path':process_path,'client_module':identity,'targets':[hex(a) for a in targets],'arm_status':arm_status,'window':hex(hwnd),'pid':pid,'title':title,'unique_candidates':list(candidate_map.values()),'drive_status':drive_status},indent=2)); return
-    if not collect_candidates: hits.append(entry)
+    if deferred:
+     if not any(item['target']==entry['target'] for item in hits): hits.append(entry)
+    elif not collect_candidates: hits.append(entry)
     elif entry.get('kind20_candidate') and entry['derived_drawable'] not in {x.get('derived_drawable') for x in hits}: hits.append(entry)
     if not collect_candidates and door_target is not None and addr==door_target and int.from_bytes(read(ph,esp,4),'little')==expected_caller and entry.get('kind20_candidate'):
      struct.pack_into('<I',ctx,184,addr); k.Wow64SetThreadContext(th,ctx); patch(ph,addr,original[addr]); k.CloseHandle(th); k.ContinueDebugEvent(ev.pid,ev.tid,CONT); print(json.dumps({'stop_on_target':hex(addr),'process_path':process_path,'client_module':identity,'targets':[hex(a) for a in targets],'arm_status':arm_status,'expected_caller':hex(expected_caller),'window':hex(hwnd),'pid':pid,'title':title,'entry':entry,'drive_status':drive_status,'exception_address_samples':exception_address_samples},indent=2)); return
@@ -261,7 +308,7 @@ def main():
     patch(ph,addr,original[addr]); struct.pack_into('<I',ctx,184,addr); pending[ev.tid]=addr; struct.pack_into('<I',ctx,192,struct.unpack_from('<I',ctx,192)[0]|0x100); k.Wow64SetThreadContext(th,ctx); k.CloseHandle(th); k.ContinueDebugEvent(ev.pid,ev.tid,CONT); continue
    k.ContinueDebugEvent(ev.pid,ev.tid,NOT_HANDLED if code==EXC and ex not in BREAKS and ex not in SINGLE_BREAKS else CONT)
   matches=[{'server_pointer':hex(r['pointer']),'client_pointer':hex(c['pointer']),'server_length':r['length'],'client_length':c['length'],'server_sha256':r['sha256'],'client_sha256':c['sha256'],'byte_equal':r['length']==0x108 and c['length']==0x108 and r['bytes']==c['bytes']} for r in server_records for c in client_descriptors]
-  print(json.dumps({'window':hex(hwnd),'pid':pid,'title':title,'client_module':identity,'targets':[hex(a) for a in targets],'arm_status':arm_status,'drive_status':drive_status,'event_counts':event_counts,'exception_counts':exception_counts,'exception_addresses':exception_addresses,'raw_target_counts':raw_target_counts,'context_failures':context_failures,'type7_vtable_counts':type7_vtable_counts,'type7_vtable_matches':type7_vtable_matches,'type7_mode_counts':type7_mode_counts,'type7_read_failures':type7_read_failures,'type7_samples':type7_samples,'host_provider_samples':host_provider_samples,'exception_address_samples':exception_address_samples,'hits':hits,'unique_candidates':list(candidate_map.values()),'server_client_matches':matches},indent=2))
+  print(json.dumps({'window':hex(hwnd),'pid':pid,'title':title,'process_path':process_path,'client_module':identity,'targets':[hex(a) for a in targets],'arm_status':arm_status,'drive_status':drive_status,'event_counts':event_counts,'exception_counts':exception_counts,'exception_addresses':exception_addresses,'raw_target_counts':raw_target_counts,'context_failures':context_failures,'type7_vtable_counts':type7_vtable_counts,'type7_vtable_matches':type7_vtable_matches,'type7_mode_counts':type7_mode_counts,'type7_read_failures':type7_read_failures,'type7_samples':type7_samples,'host_provider_samples':host_provider_samples,'exception_address_samples':exception_address_samples,'hits':hits,'unique_candidates':list(candidate_map.values()),'server_client_matches':matches,'stop_reason':stop_reason},indent=2))
  finally:
   for a,d in original.items():
    try:

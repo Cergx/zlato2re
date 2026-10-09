@@ -11,28 +11,29 @@
     "rva": "0x000813C8",
     "section": ".data1",
     "section_rva": "0x0007F000",
-    "raw_offset": "0x000503C8",
-    "raw_prefix_hex": "41 2e 00 00 42 65 6c 61 7a 00 00 00 53 65 72 6f 00 00 00 00 63 6d 64 20 62 72 6f 61 64 63 61 73"
+    "raw_offset": "0x0004E3C8",
+    "raw_prefix_hex": "a8 f1 40 00 38 f2 40 00 3c f4 40 00 88 fb 40 00 2c fc 40 00 84 1e 41 00 53 56 43 5f 42 61 64 00"
   },
   "validator": "evidence/native-4813c8-vtable-marker-contract-20260916-validator.py",
-  "validator_sha256": "da199c4d1f69e9de735ee194c227a91728bcbb5608070dfdcbd93fbad25ede73",
+  "validator_sha256": "4482be51b27b4fc93ab6c215b5a109cff65ca6fc8511c2866116c89e30d80b4a",
   "scope": "static references to marker 0x004813C8 and child callback 0x00411E78",
   "PROVEN": [
     "The full disassembly contains exactly two static writes of immediate marker 0x004813C8: constructor 0x004112E3 writes it to object base, and child callback target 0x00411E78 writes it to element base.",
     "The child cleanup callback 0x00411E80 reaches 0x00411E78 for each element before its conditional release test.",
     "A separate constructor 0x004112D8 also writes marker 0x004813C8 at object base; its direct caller 0x0042D670 allocates a 0x1965D4-byte object through 0x00402FDC and publishes it at global 0x00454A48.",
-    "The published object at global 0x00454A48 is later dispatched through object[0] and object[0]+0x10; therefore the marker written by 0x004112D8 must resolve to runtime-callable table contents, even though its raw file image is string data.",
+    "The published object at global 0x00454A48 is later dispatched through object[0] and object[0]+0x10; section-mapped PE bytes at 0x004813C8 contain six static code pointers through +0x14, including 0x0040FC2C at +0x10.",
     "The evidence proves runtime dispatch-table use for the large object, but does not prove that the 0x108-byte child elements and the 0x1965D4-byte object have identical complete types."
   ],
   "INFERRED": [
-    "0x004813C8 is a runtime-populated vtable or vtable-like dispatch-table address for the large object.",
-    "The raw string-pool bytes at that image address are initialization contents that must be replaced before the observed indirect dispatch path executes."
+    "0x004813C8 is a statically initialized vtable-like dispatch table; entries 0 and +0x10 are 0x0040F1A8 and 0x0040FC2C.",
+    "The six code-pointer entries from 0x004813C8 through 0x004813DC are followed by the string SVC_Bad at 0x004813E0."
   ],
   "OPEN": [
-    "The code that overwrites/populates bytes at runtime address 0x004813C8.",
-    "The exact targets in runtime slots 0 and +0x10.",
+    "Whether runtime code later modifies the static table contents.",
+    "The semantic roles of the static method targets at slots 0 through +0x14.",
     "The exact relationship between the 0x004112D8 object and the 0x00411E80 child elements."
   ],
+  "WITHDRAWN": "WITHDRAWN: the prior 0x004813C8 raw-offset 0x000503C8 and string-pool interpretation used the wrong section delta; the correct section-mapped raw offset is 0x0004E3C8.",
   "CONTRADICTED": [],
-  "result": "4813c8_runtime_vtable_use_proven_population_path_open"
+  "result": "4813c8_static_dispatch_table_contents_mapped"
 }

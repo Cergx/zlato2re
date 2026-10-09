@@ -3,9 +3,17 @@
   "date": "2026-09-16",
   "binary": "E:/Games/zlato2/GoldenLand.exe",
   "validator": "evidence/native-4813c8-pointer-census-20260916-validator.py",
-  "validator_sha256": "f0e2582b5e10ef13ffd94037d5d2e93e5eac8ec441039d42ebe7a84935361473",
+  "validator_sha256": "d10d53e96cf9efa3e1bcb133a2df80bcc64fcf94fb765720ee11f928c4070008",
   "binary_sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
   "image_base": "0x00400000",
+  "target_mapping": {
+    "va": "0x004813C8",
+    "rva": "0x000813C8",
+    "section": ".data1",
+    "section_rva": "0x0007F000",
+    "raw_offset": "0x0004E3C8",
+    "raw_prefix_hex": "a8 f1 40 00 38 f2 40 00 3c f4 40 00 88 fb 40 00 2c fc 40 00 84 1e 41 00 53 56 43 5f 42 61 64 00"
+  },
   "needle_le": "c8 13 48 00",
   "occurrences": 2,
   "mapped_occurrences": [
@@ -16,17 +24,16 @@
     "A complete raw-byte scan of the original PE finds exactly two occurrences of little-endian pointer bytes c8 13 48 00.",
     "Both occurrences are embedded in .text immediate stores at 0x004112E3 and 0x00411E78; no occurrence exists in .data, .data1, .rdata, reloc, or resource sections.",
     "The static image contains no additional pointer literal that could identify another direct writer or reader of 0x004813C8.",
-    "The raw target bytes at 0x004813C8 remain string-pool data, so the vtable interpretation is not supported by either target contents or pointer census."
+    "Section-mapped raw bytes at VA 0x004813C8 contain six little-endian code-pointer entries followed by the string SVC_Bad at 0x004813E0; the target is not a string-pool prefix."
   ],
   "INFERRED": [
-    "Any runtime replacement of the target contents would have to be generated through computed addressing, external-module code, or runtime mutation not represented by a static pointer literal in this executable."
+    "Together with the constructor and indirect dispatch evidence, the static table at 0x004813C8 is the vtable or vtable-like interface used by the published object."
   ],
   "OPEN": [
     "Computed-address writes or reads to 0x004813C8 at runtime.",
     "Whether another loaded module mutates the target region."
   ],
-  "CONTRADICTED": [
-    "A static executable-wide pointer-table/vtable reference model for 0x004813C8."
-  ],
-  "result": "4813c8_static_pointer_census_complete_no_additional_literals"
+  "WITHDRAWN": "WITHDRAWN: the prior raw-target string-pool interpretation and static-vtable contradiction used raw offset 0x000503C8 instead of the section-correct 0x0004E3C8.",
+  "CONTRADICTED": [],
+  "result": "4813c8_static_dispatch_table_present_two_pointer_literals_found"
 }

@@ -3,29 +3,37 @@
   "date": "2026-09-16",
   "source": "evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
   "validator": "evidence/native-454a48-runtime-vtable-contract-20260916-validator.py",
-  "validator_sha256": "e5b66c62cc24faa6313aecbc851c9caa98dd5fb6d6aba1733705bc912f1880d3",
+  "validator_sha256": "a0318c055d9830c210c21996a122c7d187deb764065570b3f72911265deadbd6",
   "source_sha256": "79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
   "object_global": "0x00454A48",
   "constructor": "0x004112D8",
+  "binary_source": "authoritative_zlato2/GoldenLand.exe",
+  "binary_sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+  "target_mapping": {
+    "va": "0x004813C8",
+    "rva": "0x000813C8",
+    "section": ".data1",
+    "section_rva": "0x0007F000",
+    "raw_offset": "0x0004E3C8",
+    "raw_prefix_hex": "a8 f1 40 00 38 f2 40 00 3c f4 40 00 88 fb 40 00 2c fc 40 00 84 1e 41 00 53 56 43 5f 42 61 64 00"
+  },
   "PROVEN": [
     "0x0042D670 allocates a 0x1965D4-byte object, calls 0x004112D8 with ECX=object, and publishes the result at global 0x00454A48.",
     "At 0x0042DE66, code loads object=global 0x00454A48, loads object[0] into EAX, and performs an indirect call through *(EAX).",
     "At 0x0042DEB9, code loads object=global 0x00454A48, loads object[0] into EAX, and performs an indirect call through *(EAX+0x10), passing 0x46D800.",
     "At 0x0042DF18, the same global object is passed directly to 0x0040FD90, establishing a non-vtable helper/destructor-like path alongside the indirect slots.",
-    "Constructor 0x004112D8 statically stores 0x004813C8 at object+0, so at runtime the memory at 0x004813C8 must contain a callable table pointer for the observed indirect calls to succeed.",
-    "The original PE bytes at 0x004813C8 are string-pool bytes, so the callable table is runtime-initialized or overwritten; the raw image is not the final runtime vtable contents."
+    "Constructor 0x004112D8 writes 0x004813C8 at object+0; section-mapped raw bytes at that address contain the static pointer table used by the observed indirect dispatch.",
+    "Section-mapped raw bytes at 0x004813C8 statically contain six code pointers through +0x14; entry 0 is 0x0040F1A8 and entry +0x10 is 0x0040FC2C, matching the object's observed indirect dispatch slots."
   ],
   "INFERRED": [
-    "0x004813C8 is a runtime-populated vtable address or vtable-like dispatch table location, despite being initialized as string data in the file image.",
-    "The observed table has at least slot 0 and slot +0x10; exact method identities remain unresolved."
+    "The raw image table at 0x004813C8 is statically initialized; the runtime object uses it as a vtable or vtable-like dispatch table.",
+    "The full object type remains unknown; the table target at +0x10 is the method body at 0x0040FC2C."
   ],
   "OPEN": [
-    "The code that overwrites/populates bytes at runtime address 0x004813C8.",
-    "The concrete targets stored in slots 0 and +0x10.",
-    "Whether child element cleanup uses the same complete table or only restores the shared table pointer."
+    "The semantic roles of the targets in slots 0 and +0x10.",
+    "Whether child element cleanup uses the same complete table or only restores a shared table pointer."
   ],
-  "CONTRADICTED": [
-    "The earlier claim that raw PE string bytes disprove runtime vtable semantics; they disprove only a statically initialized table, not runtime replacement."
-  ],
-  "result": "454a48_object_runtime_dispatch_vtable_proven_runtime_population_open"
+  "WITHDRAWN": "WITHDRAWN: the prior claim that raw bytes at 0x004813C8 were string-pool data and required runtime replacement used the wrong raw offset 0x000503C8; correct PE mapping is 0x0004E3C8.",
+  "CONTRADICTED": [],
+  "result": "454a48_object_static_dispatch_table_proven"
 }
