@@ -5381,7 +5381,7 @@
   "RUNTIME__KOTAR_TYPE12_STAGE2_VISIBLE_REPLY_31B4_20261009": {
     "status": "PROVEN_RUNTIME",
     "confidence": "PROVEN_RUNTIME",
-    "claim": "One observed route showed reply 0x31B4 after seven screenshot-gated down-arrow drags while the 0x31B3 type-12 record remained offered and 0x3AAD was not visible; no branch was selected. A repeat route reached the same record with focus passed, but seven drags did not show the reply line, so the visual gate was rejected and no selection input was sent. The latest per-input screenshot-reviewed route showed 0x31B4 after click 7 with the paired 0x31B3 record gate passing at both Client.dll sites; one 0x31B4 input was sent only after those gates, and a renderable next-dialogue screen was captured. The probe's 180-second debugger event-loop bound expired before the required post-selection type-12 record could be verified at both sites. No resulting record is claimed; seven clicks is not established as a deterministic visibility rule. The earlier selection attempt failed before input at the GX-Class focus gate.",
+    "claim": "In one screenshot-gated route, the 0x31B3 type-12 record offered 0x31B4 and 0x3AAD; 0x31B4 became visibly selectable after six down-arrow drags in this run. One 0x31B4 input produced a renderable dialogue screen and a new type-12 record at the same pointer, phrase 0x52 with replies 0x31B7 / 0x3AAD, captured at both Client.dll sites. The 1800-second debugger bound was preflighted without a game; the 180-second mutation control failed to retain the modeled post-input capture. A prior seven-drag route and a repeat route disagree on visibility, so no deterministic scroll count is claimed. 0x3AAD was not selected.",
     "run_id": "20261009T053824Z-kotar-stage2-reply-visibility",
     "capture_status": "OBSERVED",
     "client_binary": {
@@ -5593,6 +5593,139 @@
       }
     },
     "latest_gated_selection_attempt": {
+      "run_id": "kotar-probe-lifetime-preflight-iter545",
+      "status": "POST_SELECTION_TYPE12_OBSERVED",
+      "client_binary": {
+        "name": "Client.dll",
+        "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Client.dll",
+        "base": "0x12000000",
+        "image_size": 1441792,
+        "file_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+      },
+      "preflight": {
+        "status": "PASSED",
+        "candidate_script": "runs/kotar-probe-lifetime-preflight-iter545/probe_type12.py",
+        "candidate_sha256": "75a8e1e20da2fb23f52cdf702417a4e8b20256b6581d89d30da60a66e7363a92",
+        "source_sha256": "b1077364cf45c02c4a3fb50c8c0a1ed49418908ac9c0beffec64d3556c905537",
+        "change_only_run_copy": true,
+        "debug_event_loop_timeout_seconds": 1800,
+        "modeled_wait_seconds_before_positive_hit": 900,
+        "synthetic_positive_control_captured": true,
+        "mutation_control_180_second_timeout_failed_to_capture_post_input_hit": true,
+        "game_or_dxwnd_launched": false
+      },
+      "stage2_record_gate": {
+        "record_ptr": "0x1af184",
+        "phrase_key": "0x31b3",
+        "reply_keys_offered": [
+          "0x31b4",
+          "0x3aad"
+        ],
+        "same_record_pointer_at_both_sites": true,
+        "sites": [
+          "0x120c706c",
+          "0x120a0f9c"
+        ],
+        "visible_reply_key": "0x31b4",
+        "visible_reply_text": "И я - один из этих трех да?",
+        "scroll_actions_before_visibility": 6,
+        "screenshot": "runs/kotar-probe-lifetime-preflight-iter545/screenshots/step-016-kotar-stage2-scroll-6-after.png",
+        "screenshot_sha256": "d6ed084155111ad760ea67a85f21750298d47d2f9eeef98a0b80a8377433114c",
+        "selection_screenshot": "runs/kotar-probe-lifetime-preflight-iter545/screenshots/step-025-kotar-stage2-reply-31b4-before.png",
+        "selection_screenshot_sha256": "30919d27f26a873c410c0a45bf44cd10d9f8cae6deb2a5cdc7e5ec70da228a66",
+        "selection_screenshot_choice_pixel_diff": 0.0
+      },
+      "selection_input": {
+        "reply_key": "0x31b4",
+        "reply_text": "И я - один из этих трех да?",
+        "client_point": [
+          330,
+          700
+        ],
+        "count": 1,
+        "utc": "2026-10-09T07:49:26.191590+00:00",
+        "changed_ratio": 0.155273
+      },
+      "post_selection_screen": {
+        "status": "RENDERABLE",
+        "screenshot": "runs/kotar-probe-lifetime-preflight-iter545/screenshots/step-026-kotar-stage3-after-31b4.png",
+        "sha256": "21a60316798c859b72d69ea12574bca2e5b517d08645b68d7d3b92d01bd48e3b",
+        "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)"
+      },
+      "post_selection_type12_record": {
+        "record_ptr": "0x1af184",
+        "record_prefix_hex": "0400000052000000020000000200000010000000",
+        "phrase_key": "0x52",
+        "reply_count": 2,
+        "reply_keys": [
+          "0x31b7",
+          "0x3aad"
+        ],
+        "reply_entries_hex": "b7310000ad3a0000",
+        "same_record_pointer_at_both_sites": true,
+        "sites": [
+          "0x120a0f9c",
+          "0x120c706c"
+        ],
+        "hits": [
+          {
+            "site": "type12-vtable-wrapper",
+            "address": "0x120c706c",
+            "utc": "2026-10-09T07:49:27.190703+00:00"
+          },
+          {
+            "site": "type12-client-dispatcher",
+            "address": "0x120a0f9c",
+            "utc": "2026-10-09T07:49:27.191443+00:00"
+          }
+        ]
+      },
+      "target_hit_counts": {
+        "0x120c706c": 4,
+        "0x120a0f9c": 4
+      },
+      "cleanup": {
+        "debugger_detached": true,
+        "code_bytes_restored": true,
+        "thread_contexts_restored": true,
+        "pending_steps": 0,
+        "errors": [],
+        "disposable_reset_after": true,
+        "baseline_hashes_match": true,
+        "external_writes": false,
+        "no_disposable_orphans": true,
+        "configured_inputs_unchanged": {
+          "authoritative_zlato2": true,
+          "authoritative_dxwnd": true,
+          "legacy_zlato2": true
+        }
+      },
+      "source_artifacts": [
+        "runs/kotar-probe-lifetime-preflight-iter545/manifest.json",
+        "runs/kotar-probe-lifetime-preflight-iter545/probe_result.json",
+        "runs/kotar-probe-lifetime-preflight-iter545/preflight-result.json",
+        "runs/kotar-probe-lifetime-preflight-iter545/preflight.py",
+        "runs/kotar-probe-lifetime-preflight-iter545/probe_type12.py",
+        "runs/kotar-probe-lifetime-preflight-iter545/screenshots/step-016-kotar-stage2-scroll-6-after.png",
+        "runs/kotar-probe-lifetime-preflight-iter545/screenshots/step-025-kotar-stage2-reply-31b4-before.png",
+        "runs/kotar-probe-lifetime-preflight-iter545/screenshots/step-026-kotar-stage3-after-31b4.png"
+      ]
+    },
+    "derived_from": [
+      "runs/20261009T053824Z-kotar-stage2-reply-visibility/manifest.json",
+      "runs/20261009T053824Z-kotar-stage2-reply-visibility/screenshots/step-018-kotar-stage2-scroll-7-after.png",
+      "runs/20261009T061625.327800Z-kotar-stage2-select-31b4-retry-5e3a9a/manifest.json",
+      "runs/20261009T061625.327800Z-kotar-stage2-select-31b4-retry-5e3a9a/screenshots/step-018-kotar-stage2-scroll-7-after.png",
+      "runs/20261009T054750Z-kotar-stage2-select-31b4/manifest.json",
+      "runs/kotar-stage2-visual-selection-iter544b/manifest.json",
+      "runs/kotar-stage2-visual-selection-iter544b/probe_result.json",
+      "runs/kotar-stage2-visual-selection-iter544b/probe_type12.py",
+      "runs/kotar-stage2-visual-selection-iter544b/screenshots/step-018-kotar-stage2-scroll-7-after.png",
+      "runs/kotar-stage2-visual-selection-iter544b/screenshots/step-025-kotar-stage2-reply-31b4-before.png",
+      "runs/kotar-stage2-visual-selection-iter544b/screenshots/step-026-kotar-stage3-after-31b4.png",
+      "evidence/scenarios/startup-kotar.json"
+    ],
+    "previous_latest_gated_selection_attempt": {
       "run_id": "kotar-stage2-visual-selection-iter544b",
       "status": "POST_SELECTION_TYPE12_UNVERIFIED",
       "stage2_record_gate": {
@@ -5703,20 +5836,6 @@
         "runs/kotar-stage2-visual-selection-iter544b/probe_result.json",
         "runs/kotar-stage2-visual-selection-iter544b/probe_type12.py"
       ]
-    },
-    "derived_from": [
-      "runs/20261009T053824Z-kotar-stage2-reply-visibility/manifest.json",
-      "runs/20261009T053824Z-kotar-stage2-reply-visibility/screenshots/step-018-kotar-stage2-scroll-7-after.png",
-      "runs/20261009T061625.327800Z-kotar-stage2-select-31b4-retry-5e3a9a/manifest.json",
-      "runs/20261009T061625.327800Z-kotar-stage2-select-31b4-retry-5e3a9a/screenshots/step-018-kotar-stage2-scroll-7-after.png",
-      "runs/20261009T054750Z-kotar-stage2-select-31b4/manifest.json",
-      "runs/kotar-stage2-visual-selection-iter544b/manifest.json",
-      "runs/kotar-stage2-visual-selection-iter544b/probe_result.json",
-      "runs/kotar-stage2-visual-selection-iter544b/probe_type12.py",
-      "runs/kotar-stage2-visual-selection-iter544b/screenshots/step-018-kotar-stage2-scroll-7-after.png",
-      "runs/kotar-stage2-visual-selection-iter544b/screenshots/step-025-kotar-stage2-reply-31b4-before.png",
-      "runs/kotar-stage2-visual-selection-iter544b/screenshots/step-026-kotar-stage3-after-31b4.png",
-      "evidence/scenarios/startup-kotar.json"
-    ]
+    }
   }
 }
