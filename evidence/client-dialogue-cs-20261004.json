@@ -4700,7 +4700,7 @@
     "mechanism": "arg8(ebp+8) = phrase index (int): -1 -> Unknown-NPC fallback path; else bounds-check vs table count at [0x12110F28]+0x3E0 with a per-index bitset at +0x3DC, row pointer from +0x3D8[index], text at row+0x44 with a validity gate; miss -> Phrase-index error; the resolved text is strcpy-assembled with the NPC name ((%d)%s) and handed to the interface object at [0x12110F4C] (call *(%edx)) for display",
     "sibling_xrefs": "sibling templates (%d)%s at 0x120A0BF3/0x120A1522, sounds\\dialogs\\%%s.wav at 0x120A12B5, %d. at 0x120A157C — same function family, same interface convention",
     "tool": "llvm-objdump disassembly + VA-correct xref scan at runtime base 0x12000000 (naive file-offset mapping yields zero xrefs; corrected section mapping yields the call sites)",
-    "not_claimed": "Which caller passes 0x40A2 for the Kotar line and which passes the reply key (0x1E01 vs 0x3551) is UNKNOWN; the .cs node-handle -> phrase-index argument link is still open. No port change in this entry.",
+    "not_claimed": "The host-to-Client static path is now established: host type-12 record +0x04 reaches this consumer as the phrase index, and +0x14+i*4 entries reach the numbered-reply renderer. The concrete live Kotar record value (including whether +0x04 is 0x40A2) and which reply key is selected remain UNKNOWN; the script/corpus candidates 0x1E01 and 0x3551 are not a native selection proof.",
     "derived_from": [
       "runtime/original-game/Client.dll"
     ]
@@ -4716,10 +4716,12 @@
     "reply_numbering": "0x120A14C8 path formats %d.  (0x1212E7A0) per reply — the numbered-reply renderer seen in the native screenshot",
     "vo": "sibling xref sounds\\dialogs\\%%s.wav at 0x120A12B5 in the same function family — VO playback keyed by the same dialogue entry",
     "method": "E8-rel32 caller scan over .text at runtime base 0x12000000 (single direct caller of the consumer; two callers of the wrapper; one caller of the reply renderer); llvm-objdump disassembly of all four regions",
-    "not_claimed": "Which server/UI event drives the dispatcher for the Kotar line and which reply key (0x1E01 vs 0x3551) it passes remain UNKNOWN. No port change in this entry.",
+    "not_claimed": "The native caller/field route is established, but the live Kotar type-12 value at +0x04 and the selected reply entry at +0x14+i*4 remain UNKNOWN. The corpus has two candidate reply keys (0x1E01, 0x3551); no native selection between them is proved.",
     "derived_from": [
       "runtime/original-game/Client.dll"
-    ]
+    ],
+    "function": "Ghidra function entry 0x120A0F9C (0x120A0F9E is an interior instruction); body ends at 0x120A139F. The record pointer is param_1.",
+    "record_fields": "type-12 record +0x04 (param_1[1]) is passed as the phrase index through 0x120A1814 to consumer 0x120A0B84. Count +0x08 (param_1[2]) bounds replies; each dword at +0x14+i*4 is passed with -1 to reply renderer 0x120A14C8. The other pair at 0x120A1118 uses object +0x4B8 and -1."
   },
   "STATIC__SERVER_DIALOG_LOAD_0x14043EAC__CS_AND_SCR_TEMPLATES_AND_BUS_NOTIFY": {
     "confidence": "PROVEN_STATIC",
@@ -4791,10 +4793,11 @@
     "init": "0x42C640-region: LoadLibrary Server.dll/Client.dll (cached 0x46C2D4/0x46C2D8), GetProcAddress GetServerAPI/GetClientAPI into 0x46C2DC/0x46C2E0, then calls through both objects (*0x46C2E0 with 0x46D840/0x46C200 args; *0x46C2DC likewise) and snapshots six interface dwords into 0x46D8A0..0x46D8B4",
     "teardown": "0x42C890-region: calls *0x20(eax), *0x46D828, *0x46D848, then FreeLibrary-equivalents (*0x443080) on both module handles and NULLs the cached objects/handles — experiment-owned termination only, per charter",
     "method": "section-correct VA mapping (second attempt; naive first-match base gave zero xrefs — method validated by the failure) + llvm-objdump disassembly",
-    "not_claimed": "Which host call delivers dialogue entries to the Client dispatcher remains UNKNOWN. No port change in this entry.",
+    "not_claimed": "This static bridge identifies the type-12 record fields carrying phrase and reply keys, but does not observe the live Kotar values or prove which of the two corpus reply candidates is selected. No port change.",
     "derived_from": [
       "runtime/original-game/GoldenLand.exe"
-    ]
+    ],
+    "consequence": "GoldenLand.exe host mediation is established. The type-12 reader 0x411410 calls Client object vtable slot +0xB4 at 0x411524; that slot reaches the dialogue dispatcher and phrase/reply paths. This is distinct from Server DAT_14088E24+8, which remains a string-registry lookup."
   },
   "STATIC__HOST_DIALOGS_CACHE__D_CREATE_DIALOGS_CACHE_AND_PHRASE_SDB_LIST": {
     "confidence": "PROVEN_STATIC",
@@ -4805,9 +4808,9 @@
     "cache_command": "d_create_dialogs_cache (VA 0x482F6C) issued once at 0x41D038 via interface slot *+0x10, in a batch with d_random_generate/d_area_load/d_minimize_idle/d_update_idle — the host-side dialogs-cache bootstrap that fills the Client phrase table (0x12110F28 count/bitset/rows) consumed by dispatcher 0x120A0F9E",
     "sdb_list": "host .data1 SDB path table at 0x485A88.. includes sdb\\dialogs\\dialogsphrases.sdb (0x485AB4, zero direct xrefs — consumed via table walk, not a pushed immediate)",
     "client_sdb_refs": "Client.dll references sdb\\hero.sdb, multiplayercampaign/*.sdb, perks/*.sdb — but never dialogsphrases by name, consistent with the host filling the phrase table and Client reading rows by index",
-    "pump_shape": "host *0x46D874 (8 call sites: cheat/error/log + FetchSyncCVars/FetchSounds/FetchBaselines sync commands) is the per-frame/event host pump family; dialogue entries plausibly ride the same host-mediated path, but the exact pump call carrying phrase index 0x40A2 is still UNKNOWN",
+    "pump_shape": "WITHDRAWN: host *0x46D874 is Client API output +0x34, assigned to Client callback 0x120CA724. Its body is a text/log-buffer path; the cited 8 assorted callsites do not establish a per-frame/event pump. Dialogue delivery instead has a concrete separate path: host type-12 handler 0x411410 -> [0x46D858] Client object vtable +0xB4 -> 0x120C706C -> dialogue dispatcher 0x120A0F9C.",
     "method": "VA-correct xref scan at 0x400000 + llvm-objdump disassembly of pump sites; SDB path table read live from .data1",
-    "not_claimed": "Which pump call delivers 0x40A2 remains UNKNOWN. No port change in this entry.",
+    "not_claimed": "The type-12 record-to-Client route is statically established; the actual Kotar phrase value and selected reply key remain UNKNOWN pending a gated runtime observation. No per-frame/event pump claim is retained.",
     "derived_from": [
       "runtime/original-game/GoldenLand.exe",
       "runtime/original-game/Client.dll"
@@ -5052,5 +5055,33 @@
     "why_wrong": "The exact host vtable target at +8 is 0x409FE8, whose body searches string keys in the map/list at this+0x808 and this+0xA24; adjacent slot +4 at 0x409F84 inserts entries into those same structures. The Server call passes the .cs resource contents from FUN_140060B0 and does not consume the +8 return value. No Client.dll call is present in the target body.",
     "discriminator": "The bus reading would require the resolved +8 target to deliver or queue a Client callback. Instead, the resolved target performs string-key lookup against the structures populated by +4; the discriminator refutes the bus reading for this route.",
     "superseded_by": "STATIC__SERVER_DIALOG_DISPATCH_0x140441D8__HOST_STRING_REGISTRY_ROUTE"
+  },
+  "STATIC__HOST_TYPE12_TO_CLIENT_DIALOGUE_FIELD_TRACE_20261009": {
+    "confidence": "PROVEN_STATIC (native call/dataflow); live Kotar values remain UNKNOWN",
+    "binaries": {
+      "GoldenLand.exe": {
+        "sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+        "runtime_base": "0x00400000"
+      },
+      "Client.dll": {
+        "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+        "runtime_base": "0x12000000"
+      }
+    },
+    "host_record": "GoldenLand.exe handler 0x411410 is reached from dispatcher 0x4102B0. It assembles type-12 record fields on a zeroed 0x2BC stack frame. The first dword is little-endian (four byte reads placed at shifts 0/8/16/24); the second word at +0x04 is little-endian (first byte low, second byte shifted 8).",
+    "host_client_edge": "At 0x411518 the host loads [0x46D858], obtains the Client object vptr at 0x411522, pushes the record address, then calls vtable +0xB4 at 0x411524. GetClientAPI places Client global 0x12110F28 into output block 0x46D840+0x18 (0x46D858); constructor 0x120C6870 gives it vptr 0x121332A0. Slot address 0x12133354 (=vptr+0xB4) contains 0x120C706C. Positive controls: raw-pointer scan maps that VA to .data1; GetClientAPI slot assignment and object constructor are independently recorded in native-lvl-binary-blocks.json.",
+    "client_edge": "0x120C706C calls 0x120A0F9C with the record and separately passes record +0x10 to 0x1207D6CC. Ghidra identifies 0x120A0F9C as the function entry (the earlier 0x120A0F9E address is interior). In the dispatcher, record +0x04 is passed through 0x120A1814 to phrase consumer 0x120A0B84. The count at +0x08 bounds the reply loop; each dword at +0x14+i*4 is passed with -1 to reply renderer 0x120A14C8.",
+    "kotar_key_status": "Static flow proves which input field supplies the phrase index but does not prove that a live Kotar message places 0x40A2 in it. If it does, the two type-12 stream bytes are A2 40 (low byte first). Do not claim the key value without a gated live record observation.",
+    "reply_key_status": "Static flow proves the reply-key array field and renderer call. The Kotar script/corpus has candidate replies 0x1E01 and 0x3551; which array element is delivered/selected remains UNKNOWN.",
+    "pump_correction": "Withdraw the former interpretation of host *0x46D874 as a per-frame/event pump. It is Client API output +0x34 assigned to 0x120CA724; its body is a text/log-buffer path and the cited assorted callsites do not establish pump semantics.",
+    "method": "Configured authoritative GoldenLand.exe/Client.dll; section-correct PE VA mapping and Capstone instruction decode; Ghidra existing Client.dll project decompilation for 0x120C706C, 0x120A0F9C, 0x120A1814 and consumer/reply path; positive-control vtable literal and API/object wiring cross-checks.",
+    "not_claimed": "No live packet bytes, Kotar +0x04 runtime value, reply selection, or behavioral implementation change. The former Server DAT_14088E24+8 route remains a string registry, not this handoff.",
+    "derived_from": [
+      "configured authoritative_zlato2/GoldenLand.exe",
+      "configured authoritative_zlato2/Client.dll",
+      "evidence/host-reassembly-buffer-20261003.json",
+      "evidence/native-lvl-binary-blocks.json",
+      "existing evidence/client-dialogue-cs-20261004.json entries"
+    ]
   }
 }

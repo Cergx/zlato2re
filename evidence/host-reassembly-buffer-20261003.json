@@ -1536,8 +1536,8 @@
         "record_layout_on_the_stack": [
           {
             "offset": "[esp + 0x00]",
-            "build": "u8 read, `shl eax, 0x18` then OR - the FIRST read is placed in the TOP byte of a 32-bit word",
-            "reading": "a big-endian packed value assembled from separate byte reads"
+            "build": "four u8 reads: first stored unshifted, then subsequent bytes shifted left by 8, 16, and 24 before OR; the 700-byte local frame is zeroed first",
+            "reading": "a little-endian packed 32-bit value assembled from separate byte reads"
           },
           {
             "offset": "[esp + 0x04]",
@@ -1587,40 +1587,37 @@
         "dispatch": [
           "0x411518  mov ecx, dword ptr [0x46D858]",
           "0x41151E  lea edx, [esp]                ; the assembled record",
-          "0x411524  call dword ptr [eax + 0xB4]  ; vtable slot +0xB4 on the object at global 0x46D858"
+          "0x411521  push edx",
+          "0x411522  mov eax, dword ptr [ecx]      ; Client object vptr",
+          "0x411524  call dword ptr [eax + 0xB4]  ; Client vtable slot +0xB4"
         ],
-        "reading": "type 12 is a compound record: two packed header values built MSB-first from byte reads, an element count, a u32, a byte, then a 16-bit array, a length-prefixed byte array and a second length-prefixed byte array. The whole record is then handed to vtable slot +0xB4 of the object at 0x46D858.",
-        "why_it_matters": "this is the shape most message types will have: packed multi-byte values read as separate bytes, then count-prefixed arrays. A reimplementation that assumes fixed-width little-endian fields will parse type 12 incorrectly at the first three reads.",
+        "reading": "type 12 is a compound record: a little-endian packed 32-bit value, a little-endian packed 16-bit value, an element count, a u32, a byte, then a 16-bit array, a length-prefixed byte array and a second length-prefixed byte array. The whole record is passed to Client object vtable slot +0xB4 through host global 0x46D858.",
+        "why_it_matters": "the fields are assembled explicitly from byte reads: the first packed dword and second packed word are little-endian, while count-prefixed arrays follow. Reimplementation must match the explicit shifts and ORs, not infer network byte order from the first field.",
         "not_proven": [
-          "the meaning of any field or array",
-          "what the object at 0x46D858 is and what slot +0xB4 does",
-          "whether the 0x2BC frame is sized for the maximum plausible array lengths"
+          "the game-level meanings and runtime values of the first packed dword, u32, byte, and the two byte arrays",
+          "the maximum plausible array lengths accepted by the 0x2BC stack frame"
         ],
         "byte_order_of_the_arrays": {
           "status": "PROVEN_STATIC",
-          "finding": "type 12's u16 array elements are BIG-ENDIAN",
+          "finding": "type 12 16-bit array elements are little-endian",
           "evidence": [
-            "0x41148A  call 0x412E6C                       ; FIRST byte -> eax",
-            "0x41148F  mov [esp + edi*4 + 0x14], eax        ; stored as-is, i.e. in the LOW half",
-            "0x411495  call 0x412E6C                       ; SECOND byte",
-            "0x41149A  shl eax, 8",
-            "0x41149D  or  [esp + edi*4 + 0x14], eax        ; OR'd into the HIGH half"
+            "0x41148A call 0x412E6C; first byte is stored unshifted at [esp + edi*4 + 0x14]",
+            "0x411495 call 0x412E6C; second byte is shifted left 8 and ORed into the first"
           ],
-          "reading": "the first byte occupies bits 0-7 and the second bits 8-15, so first byte = most significant = BIG-ENDIAN",
-          "same_pattern_in_the_header": "[esp + 0x00] uses `shl eax, 0x18` before OR, placing the first byte at bits 24-31 - also big-endian"
+          "reading": "the first byte occupies bits 0-7 and is the least-significant byte; the second occupies bits 8-15",
+          "same_pattern_in_header": "the first byte of [esp + 0x00] is stored at bits 0-7, with subsequent bytes shifted by 8, 16 and 24"
         },
         "byte_order_scope_correction": {
           "status": "PROVEN_STATIC",
-          "issue": "an earlier revision of this project stated 'the wire format is little-endian' as a blanket property. That is TOO WIDE. It is verified only for the emit/read HELPER family (emit_u16, emit_u32, read_u16, read_u32, all confirmed by store order). Type 12's fields are explicitly assembled from individual byte reads MSB-first, which is a DIFFERENT convention at the record level.",
-          "correct_statement": "the stream HELPERS read and write little-endian; some message records (type 12 confirmed) additionally compose multi-byte values from separate byte reads in big-endian order. Both coexist in the same protocol, at different levels - helper level little-endian, record level big-endian where the leaf assembles fields itself.",
-          "why_it_matters": "a blanket 'little-endian' rule would make a reimplementation mis-parse type 12 at its first three fields; the rule must be scoped per-field, not per-protocol",
-          "evidence_that_both_coexist": "leaf 0x4103C8 (type 7) calls read_u32 twice and read_i16 once with NO byte assembly - it takes the helpers' little-endian results directly and stores them at [esi + 0x2358], [esi + 0x2354], [esi + 0x2360]. So type 7 is little-endian-per-helper while type 12 is big-endian-per-byte."
+          "issue": "the earlier type-12 big-endian claim reversed the explicit store/shift order",
+          "correct_statement": "for type 12, the first packed dword, second packed word and u16 array elements are little-endian by explicit byte assembly. This does not establish byte order for every protocol record; preserve the observed per-leaf/helper distinction.",
+          "why_it_matters": "a reimplementation that treated the type-12 packed fields as big-endian would reverse their values."
         },
         "record_shape_summary": {
           "status": "PROVEN_STATIC",
-          "structure": "3 scalar header values (two packed MSB-first, one plain u32) plus 3 length-prefixed arrays: a 16-bit array at [esp + 0x14 + i*4] counted by [esp + 0x08], a byte array at [esp + 0xB5] counted by [esp + 0xB4], and a byte array at [esp + 0x1B8] counted by a u8 read at 0x4114F6",
-          "then": "the whole record is passed by pointer to vtable slot +0xB4 on the singleton at 0x46D858",
-          "not_a_flat_struct": "explicitly recorded because the raw call count (15 reads) initially suggested one, and it is not"
+          "structure": "record contains a little-endian packed u32 at +0, a little-endian packed u16 at +0x04, a u8 element count at +0x08, u32 at +0x0C, u8 at +0x10, a u16 array at +0x14+i*4, a counted byte array at +0xB5, and a second byte array at +0x1B8",
+          "then": "the record pointer is passed to Client object vtable slot +0xB4 on the object at host global 0x46D858",
+          "not_a_flat_struct": "the raw call count initially obscured the three count-prefixed arrays"
         }
       },
       "CORRECTION_of_a_prior_reading": "the previous revision called leaf 0x40E950 (type 32) 'UI-shaped' from a 0x437659 call with UI constants. That was a decode-window artifact: with a wider window it also calls 0x412F40 (the sequence reader), so it is STREAM. The 0x437659 call may still be present later in the body, but the leaf is not a UI handler.",
@@ -1756,7 +1753,7 @@
         "0x410472  call [eax + 0x10] on the singleton"
       ],
       "reading": "type 7 is the OTHER leaf shape: three fixed-width helper reads stored straight into object fields at +0x2354, +0x2358 and +0x2360 (little-endian, no byte assembly), then three vtable calls on the singleton at 0x46D858, then a sequence read whose result is tested as a NUL-terminated string.",
-      "significance": "this is the key comparison with type 12: the protocol has BOTH record shapes. Type 7 = fixed-width fields via the little-endian helpers. Type 12 = byte-assembled big-endian values plus length-prefixed arrays. A reimplementation must determine per message which shape applies - there is no single convention.",
+      "significance": "type 7 and type 12 demonstrate two record shapes with matching observed little-endian order: type 7 uses fixed-width stream helpers; type 12 assembles little-endian values from byte reads and carries counted arrays. Do not infer a single parse path for all messages.",
       "not_proven": [
         "the meaning of the three fields or of the string",
         "what vtable slots +0xE4, +0x34 and +0x10 on 0x46D858 do",
@@ -1833,7 +1830,7 @@
         },
         "type_20_grouping_CORRECTION": "type 20 was moved OUT of ARRAY_CONSTANT and back into the SERVER-SIZED group: 0x412FD0 appends a byte string whose length comes from a caller-supplied stack argument. Its three named arrays (27/9/4) remain constant-bounded and verified, but the record as a whole is no longer a computable fixed size."
       },
-      "reading": "type 12 is the ONLY byte-assembled big-endian record in the set. Four other types carry arrays, of which type 20 is PROVEN constant-count (27/9/4) and types 19/21/22/23 are PROVISIONAL pending a bound check. The 18 FIXED types use the stream helpers directly, so they are little-endian per helper.",
+      "reading": "type 12 is the byte-assembled little-endian record in this set. Four other types carry arrays, of which type 20 is PROVEN constant-count (27/9/4) and types 19/21/22/23 are PROVISIONAL pending a bound check. The 18 FIXED types use stream helpers directly and are also little-endian; the leaf-level parse paths differ.",
       "read_counts": {
         "note": "verified per leaf with a prologue check and a ret-bounded body; supersedes the earlier OBJECT/STREAM split",
         "type 20": {
@@ -2285,7 +2282,7 @@
         "flat_label_caveat": "closure entries record only the FIRST primitive reached and collapse intermediate hops. Use per-leaf read paths to see the actual chain. 0x410B2C was the known case where the flat label hid a two-hop path via 0x413018; its other two callees (0x410A5C, 0x410AC8) are mask+copy helpers that read nothing, which is now verified."
       },
       "singleton_0x46D858_scope": {
-        "status": "PROVEN_STATIC - a previous claim overstated this",
+        "status": "PROVEN_STATIC - Client object identity resolved through the indirect GetClientAPI output-block write",
         "CORRECTION": "an earlier revision described 0x46D858 as 'the common sink for EVERY decoded message type' on the strength of seven observed vtable slots. That is wrong: counting the leaves that actually reference the global gives 17 of 24, not 24.",
         "not_referencing": {
           "count": 14,
@@ -2307,7 +2304,7 @@
           ],
           "reading": "these write straight into object fields (e.g. [esi + 0x2354]/[esi + 0x2358]/[esi + 0x2360] in type 7) instead of calling the singleton"
         },
-        "correct_statement": "0x46D858 is a SHARED DISPATCH OBJECT used by 17 of 24 message types through 19 vtable slots. It is not a universal sink, and the remaining 14 types mutate the peer object directly. Slot count alone does not imply coverage - the leaf count must be measured.",
+        "correct_statement": "0x46D858 is the Client global object pointer exported into GoldenLand GetClientAPI output block +0x18. Its object vptr is 0x121332A0. Type 12 uses slot +0xB4, statically resolved here to 0x120C706C.",
         "initialization": {
           "status": "PROVEN_STATIC - and it BLOCKS the RTTI route",
           "location": {
@@ -2324,12 +2321,10 @@
             "lea_computing_it_found": 0,
             "finding": "there is NO direct store to 0x46D858 anywhere in the image, and no lea that computes its address. Every static reference is a READ."
           },
-          "implication": "the singleton CANNOT be identified via a constructor call site or RTTI, because no code stores into the global directly. It is populated by an indirect path - most likely a pointer computed as an offset from a neighbouring global, or passed to a factory as an out-parameter. Resolving it requires either tracing the indirect writer or a runtime observation of the value.",
+          "implication": "the host-image opcode census found no direct absolute store, LEA or immediate for 0x46D858. This does not exclude indirect output writes: GoldenLand passes 0x46D840 to Client GetClientAPI at 0x42C6A3, whose output +0x18 is 0x46D858 and is populated from Client global 0x12110F28. The constructor at 0x120C6870 gives that object vptr 0x121332A0.",
           "what_this_does_NOT_mean": "it does not mean the object is missing or the references are wrong - 61 consistent read sites across 10 message leaves is ample evidence the global is live and holds a valid object at runtime.",
           "next_step_if_resumed": [
-            "look for writes to the NEIGHBOURING globals in .data (the singleton may be a field of a larger static object)",
-            "scan for any function taking 0x46D858 as a stack/argument value via a computed base",
-            "at runtime, read [0x46D858] and walk its vtable to identify the concrete class"
+            "use a screenshot-gated runtime observer on the type-12 phrase/reply fields; the object-writer hunt is closed by GetClientAPI output wiring"
           ],
           "opcode_census_FINAL": {
             "status": "PROVEN_STATIC - decisive, both executable sections swept",
@@ -2340,7 +2335,7 @@
               "LEA": 0,
               "IMMEDIATE": 0
             },
-            "conclusion": "there is definitively NO in-image initialization of 0x46D858 - not a store, not a lea taking its address, and not an immediate load. The RTTI/constructor route is closed."
+            "conclusion": "there is no direct host-image absolute initialization of 0x46D858; it is initialized indirectly by Client GetClientAPI through the caller-provided output block, as established by the host loader/API output mapping."
           },
           "neighbourhood_census": {
             "status": "PROVEN_STATIC",
@@ -2370,17 +2365,17 @@
               "0x42C702  mov eax, [edx + 0x14] -> mov [0x46D8B4], eax"
             ],
             "reading": "this initialiser COPIES a 24-byte record from the table at 0x46C208 into a global block at 0x46D8A0. It establishes the idiom used to seed globals in this region: load a record pointer, copy consecutive dwords out.",
-            "relevance_to_0x46D858": "the idiom is present nearby but NOT applied to 0x46D858, whose block is never written. This strengthens the conclusion that 0x46D858 is populated by a path outside the static image."
+            "relevance_to_0x46D858": "the nearby table-copy initializer still targets a different block. The 0x46D858 pointer is instead populated through GetClientAPI output +0x18."
           },
           "VERDICT": {
-            "statement": "0x46D858 is a global POINTER whose concrete class is NOT statically identifiable. It is a BSS global in the zero-filled tail of .data, read 61 times and never stored in either executable section. Its value is established at runtime by a path not present in the image (most plausibly an initialisation/registration loop or a computed base address).",
+            "statement": "0x46D858 is the Client object pointer supplied through GetClientAPI output +0x18. Client global 0x12110F28 is constructed by 0x120C6870 with vptr 0x121332A0; the type-12 host call uses the object vtable slot +0xB4, whose table entry at 0x12133354 is 0x120C706C.",
             "hunt_closed": true,
-            "reason": "an exhaustive opcode census across .text and .text1 plus a neighbourhood write census found no store, no lea and no immediate for this address",
+            "reason": "GetClientAPI loader arguments/output layout, API field population, Client constructor/vptr and the slot +0xB4 table value close the pointer identity and call route. The earlier absolute-store census only excluded direct writes in the host image.",
             "runtime_note": "all 61 sites dereference it WITHOUT a null check (`mov ecx, [0x46D858]; mov eax, [ecx]; call [eax+slot]`), so it must be non-NULL before any server message is dispatched - which is itself evidence the framework initialises it during startup",
-            "next_action": "pivot to the semantics of its 19 vtable slots, derived from their call sites, rather than continuing to hunt the writer"
+            "next_action": "observe the live type-12 record during a gated Kotar dialogue to identify its +0x04 phrase value and selected +0x14+i*4 reply entry."
           }
         },
-        "class_identification": "STATICALLY UNIDENTIFIABLE - see initialization.VERDICT",
+        "class_identification": "PROVEN_STATIC: GetClientAPI output +0x18 is Client global object 0x12110F28; constructor 0x120C6870 installs vptr 0x121332A0.",
         "null_check": "none - all 61 sites dereference immediately without a null test, so it must be non-NULL before dispatch",
         "CORRECTION_leaf_and_slot_counts_were_undercounted": {
           "status": "PROVEN_STATIC",
@@ -2390,8 +2385,8 @@
           "lesson": "a matcher keyed on one register name silently drops every call that uses another - count, do not sample"
         },
         "slot_interface_table": {
-          "status": "PROVEN_STATIC - call-site interface; slot TARGETS remain runtime-only",
-          "why_this_not_targets": "the object is a BSS pointer with no static initializer, so which function sits at any slot cannot be resolved statically. What IS available is the interface each message type uses.",
+          "status": "PROVEN_STATIC - call-site interface; type-12 slot +0xB4 resolves to 0x120C706C, other targets remain unresolved in this entry",
+          "why_this_not_targets": "the object identity and vptr are known; this iteration resolves type-12 slot +0xB4 to 0x120C706C. Other slot targets/semantics are not established by this entry.",
           "slots": [
             {
               "slot": "+0x10",
@@ -2598,7 +2593,7 @@
             "The 7 types NOT reaching the singleton are 2, 5, 15, 16, 24, 30, 31, 32 minus those listed - they mutate the peer object directly."
           ],
           "not_proven": [
-            "what any slot does",
+            "the behavior of slots other than the now-resolved type-12 slot +0xB4",
             "why type 7 alone consumes a return value"
           ],
           "SCOPE": "THIS TABLE COVERS LEAF BODIES ONLY (the 24 message leaves). It is NOT the complete singleton interface: helper call sites are excluded. One is already known - 0x410AC8, reached from type 8, calls +0xC8 with the slot pointer it just allocated. Other helpers called by leaves may use further slots, so the true slot count is AT LEAST 19. Counting leaf bodies is a deliberate, stated scope, not a claim of completeness.",
@@ -3096,13 +3091,13 @@
         "LEA": 0,
         "IMMEDIATE": 0
       },
-      "conclusion": "0x46D830 has the SAME profile as the singleton 0x46D858: read many times, never stored, never address-taken. It too is a runtime-initialised BSS pointer whose concrete class is NOT statically identifiable.",
-      "significance": "the image contains at least TWO hot runtime-only service globals - 0x46D858 (61 reads, 11+ vtable slots) and 0x46D830 (64 reads, vtable +0x3C). Neither can be named statically, so both must be identified at runtime by reading the pointer and walking its vtable.",
+      "conclusion": "0x46D830 has the same direct host-image absolute-operand census shape as 0x46D858 (64 loads, no direct store/LEA/immediate), but the census alone does not identify it. 0x46D830 remains an unresolved BSS pointer; 0x46D858 is separately identified through GetClientAPI output +0x18.",
+      "significance": "0x46D830 (64 loads, vtable +0x3C) remains unidentified by this direct-address census. The former 0x46D858 unknown is closed by Client GetClientAPI output wiring; do not treat identical direct-census counts as identical ownership or identity.",
       "note_on_authority": "the review asked whether earlier 'missing' state-file entries were data loss or summary gaps. CHECKED: the type 22 layout (bits 0-10 / 11-21 with 0x7FF sentinel / 22-29 signed / bit 31 flag) and 0x46D830 are both PRESENT in the evidence JSON. Those were SUMMARY gaps in the state file, not data loss.",
       "not_proven": [
-        "its class",
+        "the concrete object/class at 0x46D830",
         "what vtable slot +0x3C does",
-        "whether it is the same subsystem as 0x46D858"
+        "whether 0x46D830 belongs to the same subsystem as the Client object at 0x46D858"
       ]
     },
     "player_left_message_WIRE_LAYOUT": {
@@ -3921,9 +3916,9 @@
     "why": "the validator's lesson-loss guard compares the working state file against git HEAD. Once a lossy edit is COMMITTED, HEAD itself contains the loss and the comparison passes forever. These counters are the independent anchor: they live in the evidence file, only ever increase, and the validator requires the state file to meet or exceed them.",
     "state_max_lesson": 131,
     "state_lesson_count": 130,
-    "recorded_at_iteration": 538,
+    "recorded_at_iteration": 539,
     "rule": "increment only; if the state file legitimately loses lessons, raise a new evidence file rather than lowering this",
-    "raise_history": "raised from 68 to 98 (count 67 -> 97). The mark must be RAISED whenever the state file legitimately gains lessons, or it silently stops protecting the range between the old mark and the new maximum.; iteration header advanced 537 -> 538 after the dialogue-route correction"
+    "raise_history": "raised from 68 to 98 (count 67 -> 97); then 98 to 131 (count 97 -> 130). Iteration header advanced 537 -> 538 after dialogue-route correction; advanced 538 -> 539 after static host-to-Client type-12 dialogue trace correction."
   },
   "cs_compiled_dialogue_format": {
     "status": "PROVEN_STATIC - it is a SERIALISED RECORD STREAM, not a virtual machine",
