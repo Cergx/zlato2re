@@ -5211,5 +5211,359 @@
       "evidence/scenarios/startup-kotar.json",
       "evidence/client-dialogue-cs-20261004.json#STATIC__HOST_TYPE12_TO_CLIENT_DIALOGUE_FIELD_TRACE_20261009"
     ]
+  },
+  "RUNTIME__KOTAR_TYPE12_STAGE1_REPLY_31AD_20261009": {
+    "status": "PROVEN_RUNTIME",
+    "confidence": "PROVEN_RUNTIME",
+    "claim": "The screenshot-gated stage-1 Kotar type-12 record carries phrase 0x31A7 and two visible replies 0x3AAD / 0x31AD. Selecting only visible reply 0x31AD produced a distinct next type-12 record, phrase 0x31B3 with reply keys 0x31B4 / 0x3AAD, and a changed, renderable post-selection screen.",
+    "run_id": "20261009T050756Z-type12-stage1-continuation",
+    "capture_status": "OBSERVED",
+    "client_binary": {
+      "image_base": "0x12000000",
+      "image_size": 1441792,
+      "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+      "path": "runtime/disposable/work/game/Client.dll"
+    },
+    "stage1": {
+      "screen": {
+        "path": "runs/20261009T050756Z-type12-stage1-continuation/screenshots/step-003-kotar-stage1.png",
+        "sha256": "a46a840d1686bc64ba8e67be97696123124674fafa3f1fa168e1eaf5732b1533",
+        "dimensions": [
+          1024,
+          768
+        ],
+        "speaker": "Верховный Жрец Котар",
+        "visible_replies": [
+          {
+            "key": "0x3AAD",
+            "text": "Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали."
+          },
+          {
+            "key": "0x31AD",
+            "text": "Да, конечно. Продолжайте, учитель."
+          }
+        ],
+        "screenshot_gate": {
+          "reference": "runs/20261007T154559.654137Z-input-1f78e4c7/screenshots/step-003-DRAG.png",
+          "mean_gray_diff": 0.0888519287109375,
+          "threshold": 15.0
+        }
+      },
+      "record": {
+        "record_ptr": "0x1af184",
+        "record_prefix_hex": "02000000a7310000020000000200000010000000",
+        "phrase_u16_at_+0x04": "0x31A7",
+        "reply_count_u8_at_+0x08": 2,
+        "reply_keys_u16_at_+0x14_plus_i_times_4": [
+          "0x3AAD",
+          "0x31AD"
+        ],
+        "reply_entries_hex": "ad3a0000ad310000",
+        "sites": [
+          {
+            "site": "type12-vtable-wrapper",
+            "address": "0x120C706C",
+            "utc": "2026-10-09T05:11:42.508848+00:00"
+          },
+          {
+            "site": "type12-client-dispatcher",
+            "address": "0x120A0F9C",
+            "utc": "2026-10-09T05:11:42.509380+00:00"
+          }
+        ],
+        "same_record_pointer_at_both_sites": true
+      },
+      "selection": {
+        "selected_reply_key": "0x31AD",
+        "selected_reply_text": "Да, конечно. Продолжайте, учитель.",
+        "client_point": [
+          255,
+          695
+        ],
+        "gesture": "DRAG",
+        "hold_s": 0.35,
+        "input_utc": "2026-10-09T05:11:47.996079+00:00",
+        "transition_changed_ratio": 0.142253
+      }
+    },
+    "post_selection": {
+      "screen": {
+        "path": "runs/20261009T050756Z-type12-stage1-continuation/screenshots/step-004-kotar-stage2.png",
+        "sha256": "d804dee6941867f7ea65bfc599fe461b40e08a170e3a259b6b3c977d7654efa5",
+        "dimensions": [
+          1024,
+          768
+        ],
+        "content_ratio": 0.76888,
+        "distinct_colors": 1602,
+        "note": "Kotar's continuing paragraph is visible; no further input was sent."
+      },
+      "next_record": {
+        "record_ptr": "0x1af184",
+        "record_prefix_hex": "03000000b3310000020000000200000010000000",
+        "phrase_u16_at_+0x04": "0x31B3",
+        "reply_count_u8_at_+0x08": 2,
+        "reply_keys_u16_at_+0x14_plus_i_times_4": [
+          "0x31B4",
+          "0x3AAD"
+        ],
+        "reply_entries_hex": "b4310000ad3a0000",
+        "sites": [
+          {
+            "site": "type12-vtable-wrapper",
+            "address": "0x120C706C",
+            "utc": "2026-10-09T05:11:48.991786+00:00"
+          },
+          {
+            "site": "type12-client-dispatcher",
+            "address": "0x120A0F9C",
+            "utc": "2026-10-09T05:11:48.992368+00:00"
+          }
+        ],
+        "same_record_pointer_at_both_sites": true,
+        "replies_visible_in_captured_screen": false,
+        "selected_reply_key": null
+      }
+    },
+    "method": {
+      "targets": [
+        "0x120C706C",
+        "0x120A0F9C"
+      ],
+      "same_record_pointer_at_each_pair": true,
+      "target_hit_counts": {
+        "0x120C706C": 3,
+        "0x120A0F9C": 3
+      },
+      "wndproc_positive_control_hits": 3,
+      "screenshot_gates_passed": [
+        "content",
+        "main-menu",
+        "character",
+        "kotar-dialogue",
+        "kotar-stage1"
+      ],
+      "post_selection_frame_renderable": true
+    },
+    "cleanup_and_integrity": {
+      "original_code_bytes_restored": true,
+      "thread_contexts_restored": true,
+      "debugger_detached": true,
+      "hkcu_restored": true,
+      "disposable_reset_after": true,
+      "post_run_reset_baseline_hashes_match": true,
+      "external_writes": false,
+      "no_disposable_orphans": true,
+      "configured_inputs_unchanged": {
+        "authoritative_zlato2": true,
+        "authoritative_dxwnd": true,
+        "legacy_zlato2": true
+      },
+      "input_manifest_sha256": {
+        "authoritative_zlato2": "3ca32b8baa90b95ac27539d1779886578294d522b3777154d24ba99242eaf185",
+        "authoritative_dxwnd": "8a7eda04f45de4a7ad2c187faf9fa064e5b57256f6b0fd9669a57bc8d9e2269a",
+        "legacy_zlato2": "c4b020eb848b46e9dd77200db0aa082ca839b8a0efd4d3f00b266fd7c0266caa"
+      }
+    },
+    "limitations": [
+      "The stage-1 first reply 0x3AAD was not selected.",
+      "The post-selection 0x31B3 record offers 0x31B4 / 0x3AAD, but their visible text and selection were not observed in this run.",
+      "This does not establish the full dialogue VM/tree or execution-equivalent dialogue behavior."
+    ],
+    "derived_from": [
+      "runs/20261009T050756Z-type12-stage1-continuation/manifest.json",
+      "runs/20261009T050756Z-type12-stage1-continuation/screenshots/step-003-kotar-stage1.png",
+      "runs/20261009T050756Z-type12-stage1-continuation/screenshots/step-004-kotar-stage2.png",
+      "evidence/scenarios/startup-kotar.json",
+      "evidence/client-dialogue-cs-20261004.json#STATIC__HOST_TYPE12_TO_CLIENT_DISPATCH__PAYLOAD_FIELDS"
+    ]
+  },
+  "RUNTIME__KOTAR_TYPE12_STAGE2_VISIBLE_REPLY_31B4_20261009": {
+    "status": "PROVEN_RUNTIME",
+    "confidence": "PROVEN_RUNTIME",
+    "claim": "After the visible 0x31AD selection, the observed 0x31B3 dialogue record remained unchanged while the dialogue scrollbar advanced the paragraph. After seven screenshot-gated down-arrow drags, reply 0x31B4 became visibly rendered and matched the offered type-12 key. The other offered key 0x3AAD was not visible in that screenshot; no branch was selected. A subsequent selection attempt stopped before input because the disposable GX-Class focus gate failed.",
+    "run_id": "20261009T053824Z-kotar-stage2-reply-visibility",
+    "capture_status": "OBSERVED",
+    "client_binary": {
+      "name": "Client.dll",
+      "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Client.dll",
+      "base": "0x12000000",
+      "image_size": 1441792,
+      "file_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+    },
+    "stage2_record": {
+      "record_ptr": "0x1af184",
+      "record_prefix_hex": "03000000b3310000020000000200000010000000",
+      "reply_entries_hex": "b4310000ad3a0000",
+      "phrase_key": "0x31b3",
+      "reply_count": 2,
+      "reply_keys_offered": [
+        "0x31b4",
+        "0x3aad"
+      ],
+      "selected_reply_key": null,
+      "same_record_pointer_at_both_sites": true,
+      "sites": [
+        {
+          "site": "type12-vtable-wrapper",
+          "address": "0x120c706c",
+          "utc": "2026-10-09T05:41:57.197929+00:00"
+        },
+        {
+          "site": "type12-client-dispatcher",
+          "address": "0x120a0f9c",
+          "utc": "2026-10-09T05:41:57.198546+00:00"
+        }
+      ],
+      "source": "runs/20261009T053824Z-kotar-stage2-reply-visibility/manifest.json"
+    },
+    "dialogue_page_control": {
+      "control": {
+        "description": "visible lower arrow on the dialogue scrollbar",
+        "client_point": [
+          753,
+          700
+        ],
+        "gesture": "DRAG",
+        "total_clicks_in_run": 10,
+        "clicks_to_first_visible_reply": 7,
+        "scroll_sequence": [
+          {
+            "click": 1,
+            "after_screenshot": "runs/20261009T053824Z-kotar-stage2-reply-visibility/screenshots/step-006-kotar-stage2-after-scroll.png",
+            "sha256": "73b7d5d24eb01f463ae9634938dfbc0352019dfff645d950f8a84790c9fa2c46",
+            "changed_ratio": 0.148438,
+            "type12_hits": 0
+          },
+          {
+            "click": 2,
+            "after_screenshot": "runs/20261009T053824Z-kotar-stage2-reply-visibility/screenshots/step-008-kotar-stage2-scroll-2-after.png",
+            "sha256": "46c69bda0a5645cdbc15b011da228f833bf9a97b290d2997a00f8f0892c47677",
+            "changed_ratio": 0.151367,
+            "type12_hits": 0
+          },
+          {
+            "click": 3,
+            "after_screenshot": "runs/20261009T053824Z-kotar-stage2-reply-visibility/screenshots/step-010-kotar-stage2-scroll-3-after.png",
+            "sha256": "fefe888cfb2af4e5a5debce8061fe25da81157262488972f8de1c1282d889986",
+            "changed_ratio": 0.135091,
+            "type12_hits": 0
+          },
+          {
+            "click": 4,
+            "after_screenshot": "runs/20261009T053824Z-kotar-stage2-reply-visibility/screenshots/step-012-kotar-stage2-scroll-4-after.png",
+            "sha256": "bb7f7a80ecd354b99de2d4ce10e6872b403f905e930a884afaa43c7a5ca7ae71",
+            "changed_ratio": 0.143555,
+            "type12_hits": 0
+          },
+          {
+            "click": 5,
+            "after_screenshot": "runs/20261009T053824Z-kotar-stage2-reply-visibility/screenshots/step-014-kotar-stage2-scroll-5-after.png",
+            "sha256": "e7cef5d08b5fb59a48e3f03cca2e807a607d3d3836d0f2558e6ffcef9f8fbfe8",
+            "changed_ratio": 0.133464,
+            "type12_hits": 0
+          },
+          {
+            "click": 6,
+            "after_screenshot": "runs/20261009T053824Z-kotar-stage2-reply-visibility/screenshots/step-016-kotar-stage2-scroll-6-after.png",
+            "sha256": "9523953e1f7b6f54c428cbbc937ebd58e0cf8604a9179b87d9e1cab4f284541a",
+            "changed_ratio": 0.128255,
+            "type12_hits": 0
+          },
+          {
+            "click": 7,
+            "after_screenshot": "runs/20261009T053824Z-kotar-stage2-reply-visibility/screenshots/step-018-kotar-stage2-scroll-7-after.png",
+            "sha256": "7f35e084089aa900b67fdd1ac64b4c70fda6140f5cccd0d3f1f88d92402aa824",
+            "changed_ratio": 0.136068,
+            "type12_hits": 0
+          }
+        ],
+        "unchanged_type12_record_during_scroll": true,
+        "reply_not_visible_after_six_clicks": {
+          "screenshot": "runs/20261009T053824Z-kotar-stage2-reply-visibility/screenshots/step-016-kotar-stage2-scroll-6-after.png",
+          "sha256": "9523953e1f7b6f54c428cbbc937ebd58e0cf8604a9179b87d9e1cab4f284541a"
+        }
+      },
+      "initial_screen": {
+        "screenshot": "runs/20261009T053824Z-kotar-stage2-reply-visibility/screenshots/step-004-kotar-stage2.png",
+        "sha256": "f3f8f3690904d4515315eb0c24a41a7ce1ee388e8058f6437eae044ce3557cfc"
+      },
+      "visible_text": [
+        "Героев помним, что подобные изменения уже происходили примерно триста лет тому назад, перед появлением на земле Драх-Шу и его темного воинства. Но у нас слишком мало сил, чтобы сделать что-либо самим и предотвратить эту непонятную угрозу. Только Шурба-Хал, великий чародей древности может помочь. Он живет в Марвии, стране по ту сторону Рипейских гор, и вчера, на совете, было принято решение отправить трех лучших послушников Храма на его поиски.",
+        "1. И я - один из этих трех да?"
+      ],
+      "visible_reply": {
+        "key": "0x31b4",
+        "text": "И я - один из этих трех да?",
+        "rendered_line": "1. И я - один из этих трех да?",
+        "screenshot": "runs/20261009T053824Z-kotar-stage2-reply-visibility/screenshots/step-018-kotar-stage2-scroll-7-after.png",
+        "screenshot_sha256": "7f35e084089aa900b67fdd1ac64b4c70fda6140f5cccd0d3f1f88d92402aa824"
+      },
+      "other_offered_reply": {
+        "key": "0x3aad",
+        "visible_in_captured_screen": false,
+        "selected": false
+      }
+    },
+    "positive_control": {
+      "site": "0x120c99d8",
+      "hits": 3,
+      "passed": true
+    },
+    "target_hit_counts": {
+      "0x120c706c": 3,
+      "0x120a0f9c": 3
+    },
+    "selection_attempt": {
+      "run_id": "20261009T054750Z-kotar-stage2-select-31b4",
+      "status": "FAILED_BEFORE_INPUT",
+      "error": "RuntimeError: could not focus the disposable GX-Class window",
+      "inputs_sent": 0,
+      "gates_passed": [],
+      "cleanup": {
+        "goldenland_terminated": true,
+        "dxwnd_terminated": true,
+        "disposable_reset_after": true,
+        "no_disposable_orphans": true,
+        "configured_inputs_unchanged": {
+          "authoritative_zlato2": true,
+          "authoritative_dxwnd": true,
+          "legacy_zlato2": true
+        }
+      }
+    },
+    "cleanup_and_integrity": {
+      "debugger_detached": true,
+      "code_bytes_restored": {
+        "0x120c706c": true,
+        "0x120a0f9c": true,
+        "0x120c99d8": true
+      },
+      "thread_contexts_restored": {
+        "0x120c706c": true,
+        "0x120a0f9c": true,
+        "0x120c99d8": true
+      },
+      "hkcu_restored": true,
+      "disposable_reset_after": true,
+      "external_writes": false,
+      "no_disposable_orphans": true,
+      "configured_inputs_unchanged": {
+        "authoritative_zlato2": true,
+        "authoritative_dxwnd": true,
+        "legacy_zlato2": true
+      },
+      "input_manifest_sha256": {
+        "authoritative_zlato2": "3ca32b8baa90b95ac27539d1779886578294d522b3777154d24ba99242eaf185",
+        "authoritative_dxwnd": "8a7eda04f45de4a7ad2c187faf9fa064e5b57256f6b0fd9669a57bc8d9e2269a",
+        "legacy_zlato2": "c4b020eb848b46e9dd77200db0aa082ca839b8a0efd4d3f00b266fd7c0266caa"
+      }
+    },
+    "derived_from": [
+      "runs/20261009T053824Z-kotar-stage2-reply-visibility/manifest.json",
+      "runs/20261009T053824Z-kotar-stage2-reply-visibility/screenshots/step-018-kotar-stage2-scroll-7-after.png",
+      "runs/20261009T054750Z-kotar-stage2-select-31b4/manifest.json",
+      "evidence/scenarios/startup-kotar.json"
+    ]
   }
 }

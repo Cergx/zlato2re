@@ -61,6 +61,69 @@ class TestScenarioOracle(unittest.TestCase):
         self.assertFalse(by_key['0x3551']['heuristic'])
         self.assertEqual(by_key['0x3551']['text'], 'Я слушаю.')
         self.assertEqual(observed['diff']['classification'], 'CONTENT_GAP')
+        followup = observed['followup_checkpoint']
+        followup_provenance = followup['port_checkpoint']['phrase_provenance']
+        self.assertEqual(followup_provenance['record']['phrase_key'], '0x31a7')
+        self.assertEqual(followup_provenance['record']['reply_count'], 2)
+        self.assertEqual(followup_provenance['record']['reply_keys'],
+                         ['0x3aad', '0x31ad'])
+        self.assertEqual(followup_provenance['record']['selected_reply_key'], '0x31ad')
+        self.assertTrue(followup_provenance['selection_transition']['verified'])
+        next_record = followup_provenance['next_record_after_selection']
+        self.assertEqual(next_record['phrase_key'], '0x31b3')
+        self.assertEqual(next_record['reply_keys'], ['0x31b4', '0x3aad'])
+        self.assertIsNone(next_record['selected_reply_key'])
+        followup_by_key = {entry['key']: entry for entry in followup_provenance['entries']}
+        self.assertEqual(set(followup_by_key), {'0x31a7', '0x3aad', '0x31ad'})
+        self.assertEqual(
+            [followup_by_key[key]['text'] for key in ('0x31a7', '0x3aad', '0x31ad')],
+            scenario['native']['followup_checkpoint']['visible_text'])
+        self.assertTrue(all(not entry['heuristic'] for entry in followup_by_key.values()))
+        self.assertEqual(followup['diff']['classification'], 'CONTENT_GAP')
+        page = followup['dialogue_page_progression']
+        page_record = page['port_checkpoint']['record']
+        self.assertEqual(page_record['phrase_key'], '0x31b3')
+        self.assertEqual(page_record['reply_keys'], ['0x31b4', '0x3aad'])
+        self.assertIsNone(page_record['selected_reply_key'])
+        visible_reply = page['native_screen']['visible_reply']
+        self.assertEqual(visible_reply['key'], '0x31b4')
+        self.assertEqual(visible_reply['text'], 'И я - один из этих трех да?')
+        self.assertEqual(
+            visible_reply['rendered_line'],
+            scenario['native']['followup_checkpoint']['dialogue_page_progression']['visible_text'][1])
+        page_entries = {entry['key']: entry
+                        for entry in page['port_checkpoint']['sdb_entries']}
+        self.assertEqual(page_entries['0x31b4']['text'], visible_reply['text'])
+        self.assertFalse(page_entries['0x31b4']['heuristic'])
+        self.assertFalse(page['native_screen']['other_offered_reply']['visible_in_captured_screen'])
+        self.assertEqual(page['selection_attempt']['inputs_sent'], 0)
+        scrolls = page['native_screen']['scroll_sequence']
+        self.assertEqual(len(scrolls), 7)
+        self.assertTrue(all(step['changed_ratio'] > 0 and step['type12_hits'] == 0
+                            for step in scrolls))
+        self.assertEqual(page['diff']['classification'], 'CONTENT_GAP')
+
+    def test_unoffered_page_reply_is_rejected(self):
+        import json
+        scenario = json.loads((ROOT / 'evidence/scenarios/startup-kotar.json')
+                              .read_text(encoding='utf-8'))
+        scenario['native']['followup_checkpoint']['dialogue_page_progression'][
+            'visible_reply']['key'] = '0xdead'
+        data_dir = Path(resolve_host_path('pak_data_dir', must_exist=True))
+        with self.assertRaisesRegex(ValueError, 'absent from the native record'):
+            run(scenario, data_dir)
+
+
+    def test_unoffered_followup_reply_is_rejected(self):
+        import json
+        scenario = json.loads((ROOT / 'evidence/scenarios/startup-kotar.json')
+                              .read_text(encoding='utf-8'))
+        scenario['native']['followup_checkpoint']['type12_record'][
+            'selected_reply_key'] = '0xdead'
+        data_dir = Path(resolve_host_path('pak_data_dir', must_exist=True))
+        with self.assertRaisesRegex(ValueError, 'absent from the native record'):
+            run(scenario, data_dir)
+
 
 
 if __name__ == '__main__':

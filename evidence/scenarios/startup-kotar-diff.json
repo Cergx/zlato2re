@@ -1,10 +1,17 @@
 {
   "scenario": "startup-kotar",
-  "scope": "Text coverage at the observed first dialogue checkpoint; not execution-equivalent script-state replay or whole-frame fidelity.",
+  "scope": "Text coverage at observed initial and stage-1 Kotar checkpoints, the page-scrolled 0x31B3 reply, and its unselected post-selection record; not execution-equivalent script-state replay or whole-frame fidelity.",
   "derived_from": [
     "runs/20261009T042700Z-type12-wndproc-stackfix-d0e2a551/manifest.json",
     "runs/20261009T042700Z-type12-wndproc-stackfix-d0e2a551/screenshots/step-002-kotar-dialogue.png",
     "runs/20261009T042700Z-type12-wndproc-stackfix-d0e2a551/screenshots/step-003-kotar-stage1.png",
+    "runs/20261009T050756Z-type12-stage1-continuation/manifest.json",
+    "runs/20261009T050756Z-type12-stage1-continuation/screenshots/step-003-kotar-stage1.png",
+    "runs/20261009T050756Z-type12-stage1-continuation/screenshots/step-004-kotar-stage2.png",
+    "runs/20261009T053824Z-kotar-stage2-reply-visibility/manifest.json",
+    "runs/20261009T053824Z-kotar-stage2-reply-visibility/screenshots/step-018-kotar-stage2-scroll-7-after.png",
+    "runs/20261009T054750Z-kotar-stage2-select-31b4/manifest.json",
+    "evidence/client-dialogue-cs-20261004.json#RUNTIME__KOTAR_TYPE12_STAGE1_REPLY_31AD_20261009",
     "evidence/client-dialogue-cs-20261004.json#STATIC__HOST_TYPE12_TO_CLIENT_DIALOGUE_FIELD_TRACE_20261009",
     "evidence/client-dialogue-cs-20261004.json#MILESTONE__LEVEL_IS_L1_3__PROVEN_BY_CORE_SCR__THE_KOTAR_TRIGGER"
   ],
@@ -73,9 +80,414 @@
     "native_count": 2,
     "port_count": 0
   },
+  "followup_checkpoint": {
+    "native_checkpoint": {
+      "run_id": "20261009T050756Z-type12-stage1-continuation",
+      "screenshot": "runs/20261009T050756Z-type12-stage1-continuation/screenshots/step-003-kotar-stage1.png",
+      "screenshot_sha256": "a46a840d1686bc64ba8e67be97696123124674fafa3f1fa168e1eaf5732b1533",
+      "dimensions": [
+        1024,
+        768
+      ],
+      "speaker": "Верховный Жрец Котар",
+      "visible_text": [
+        "Так вот. Намедни у нас в храме состоялся великий совет, на котором обсуждалась ситуация в мире. Ты знаешь, что в последнее время в Златогорье неспокойно. В худшую сторону изменились нравы людей, их поведение, поступки, помыслы. Снизились урожаи, откуда ни возьмись появились чудовища, разбойники и мародеры... Ты слушаешь меня?",
+        "Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали.",
+        "Да, конечно. Продолжайте, учитель."
+      ],
+      "transcription_note": "Transcribed from the screenshot gated against the prior stage-1 image; the record-backed SDB text resolves the same phrase and replies. Both replies were visible; only 0x31AD was selected.",
+      "type12_record": {
+        "record_ptr": "0x1af184",
+        "record_prefix_hex": "02000000a7310000020000000200000010000000",
+        "reply_entries_hex": "ad3a0000ad310000",
+        "phrase_key": "0x31a7",
+        "reply_keys_offered": [
+          "0x3aad",
+          "0x31ad"
+        ],
+        "source": "runs/20261009T050756Z-type12-stage1-continuation/manifest.json: type12-vtable-wrapper at 05:11:42.508848Z and type12-client-dispatcher at 05:11:42.509380Z; both read record 0x1af184",
+        "selected_reply_key": "0x31ad",
+        "selected_reply_input": {
+          "step": "select-stage1-continuation",
+          "action": "DRAG",
+          "client_point": [
+            255,
+            695
+          ],
+          "hold_s": 0.35,
+          "input_utc": "2026-10-09T05:11:47.996079+00:00"
+        },
+        "selection_transition": {
+          "transition_verified": true,
+          "screenshot": "runs/20261009T050756Z-type12-stage1-continuation/screenshots/step-004-kotar-stage2.png",
+          "screenshot_sha256": "d804dee6941867f7ea65bfc599fe461b40e08a170e3a259b6b3c977d7654efa5",
+          "changed_ratio": 0.142253,
+          "content_ratio": 0.76888
+        },
+        "next_record_after_selection": {
+          "record_ptr": "0x1af184",
+          "record_prefix_hex": "03000000b3310000020000000200000010000000",
+          "reply_entries_hex": "b4310000ad3a0000",
+          "phrase_key": "0x31b3",
+          "reply_count": 2,
+          "reply_keys_offered": [
+            "0x31b4",
+            "0x3aad"
+          ],
+          "selected_reply_key": null,
+          "reply_visibility": "not displayed on the immediate post-selection screenshot; later page scrolling reveals only 0x31B4 in the captured choice line; neither offered key was selected",
+          "source": "runs/20261009T050756Z-type12-stage1-continuation/manifest.json: type12-vtable-wrapper at 05:11:48.991786Z and type12-client-dispatcher at 05:11:48.992368Z; both read record 0x1af184"
+        }
+      },
+      "dialogue_page_progression": {
+        "run_id": "20261009T053824Z-kotar-stage2-reply-visibility",
+        "source_manifest": "runs/20261009T053824Z-kotar-stage2-reply-visibility/manifest.json",
+        "initial_screen": {
+          "screenshot": "runs/20261009T053824Z-kotar-stage2-reply-visibility/screenshots/step-004-kotar-stage2.png",
+          "sha256": "f3f8f3690904d4515315eb0c24a41a7ce1ee388e8058f6437eae044ce3557cfc"
+        },
+        "control": {
+          "description": "visible lower arrow on the dialogue scrollbar",
+          "client_point": [
+            753,
+            700
+          ],
+          "gesture": "DRAG",
+          "total_clicks_in_run": 10,
+          "clicks_to_first_visible_reply": 7,
+          "scroll_sequence": [
+            {
+              "click": 1,
+              "after_screenshot": "runs/20261009T053824Z-kotar-stage2-reply-visibility/screenshots/step-006-kotar-stage2-after-scroll.png",
+              "sha256": "73b7d5d24eb01f463ae9634938dfbc0352019dfff645d950f8a84790c9fa2c46",
+              "changed_ratio": 0.148438,
+              "type12_hits": 0
+            },
+            {
+              "click": 2,
+              "after_screenshot": "runs/20261009T053824Z-kotar-stage2-reply-visibility/screenshots/step-008-kotar-stage2-scroll-2-after.png",
+              "sha256": "46c69bda0a5645cdbc15b011da228f833bf9a97b290d2997a00f8f0892c47677",
+              "changed_ratio": 0.151367,
+              "type12_hits": 0
+            },
+            {
+              "click": 3,
+              "after_screenshot": "runs/20261009T053824Z-kotar-stage2-reply-visibility/screenshots/step-010-kotar-stage2-scroll-3-after.png",
+              "sha256": "fefe888cfb2af4e5a5debce8061fe25da81157262488972f8de1c1282d889986",
+              "changed_ratio": 0.135091,
+              "type12_hits": 0
+            },
+            {
+              "click": 4,
+              "after_screenshot": "runs/20261009T053824Z-kotar-stage2-reply-visibility/screenshots/step-012-kotar-stage2-scroll-4-after.png",
+              "sha256": "bb7f7a80ecd354b99de2d4ce10e6872b403f905e930a884afaa43c7a5ca7ae71",
+              "changed_ratio": 0.143555,
+              "type12_hits": 0
+            },
+            {
+              "click": 5,
+              "after_screenshot": "runs/20261009T053824Z-kotar-stage2-reply-visibility/screenshots/step-014-kotar-stage2-scroll-5-after.png",
+              "sha256": "e7cef5d08b5fb59a48e3f03cca2e807a607d3d3836d0f2558e6ffcef9f8fbfe8",
+              "changed_ratio": 0.133464,
+              "type12_hits": 0
+            },
+            {
+              "click": 6,
+              "after_screenshot": "runs/20261009T053824Z-kotar-stage2-reply-visibility/screenshots/step-016-kotar-stage2-scroll-6-after.png",
+              "sha256": "9523953e1f7b6f54c428cbbc937ebd58e0cf8604a9179b87d9e1cab4f284541a",
+              "changed_ratio": 0.128255,
+              "type12_hits": 0
+            },
+            {
+              "click": 7,
+              "after_screenshot": "runs/20261009T053824Z-kotar-stage2-reply-visibility/screenshots/step-018-kotar-stage2-scroll-7-after.png",
+              "sha256": "7f35e084089aa900b67fdd1ac64b4c70fda6140f5cccd0d3f1f88d92402aa824",
+              "changed_ratio": 0.136068,
+              "type12_hits": 0
+            }
+          ],
+          "unchanged_type12_record_during_scroll": true,
+          "reply_not_visible_after_six_clicks": {
+            "screenshot": "runs/20261009T053824Z-kotar-stage2-reply-visibility/screenshots/step-016-kotar-stage2-scroll-6-after.png",
+            "sha256": "9523953e1f7b6f54c428cbbc937ebd58e0cf8604a9179b87d9e1cab4f284541a"
+          }
+        },
+        "type12_record": {
+          "record_ptr": "0x1af184",
+          "record_prefix_hex": "03000000b3310000020000000200000010000000",
+          "reply_entries_hex": "b4310000ad3a0000",
+          "phrase_key": "0x31b3",
+          "reply_count": 2,
+          "reply_keys_offered": [
+            "0x31b4",
+            "0x3aad"
+          ],
+          "selected_reply_key": null,
+          "same_record_pointer_at_both_sites": true,
+          "sites": [
+            {
+              "site": "type12-vtable-wrapper",
+              "address": "0x120c706c",
+              "utc": "2026-10-09T05:41:57.197929+00:00"
+            },
+            {
+              "site": "type12-client-dispatcher",
+              "address": "0x120a0f9c",
+              "utc": "2026-10-09T05:41:57.198546+00:00"
+            }
+          ],
+          "source": "runs/20261009T053824Z-kotar-stage2-reply-visibility/manifest.json"
+        },
+        "visible_text": [
+          "Героев помним, что подобные изменения уже происходили примерно триста лет тому назад, перед появлением на земле Драх-Шу и его темного воинства. Но у нас слишком мало сил, чтобы сделать что-либо самим и предотвратить эту непонятную угрозу. Только Шурба-Хал, великий чародей древности может помочь. Он живет в Марвии, стране по ту сторону Рипейских гор, и вчера, на совете, было принято решение отправить трех лучших послушников Храма на его поиски.",
+          "1. И я - один из этих трех да?"
+        ],
+        "visible_reply": {
+          "key": "0x31b4",
+          "text": "И я - один из этих трех да?",
+          "rendered_line": "1. И я - один из этих трех да?",
+          "screenshot": "runs/20261009T053824Z-kotar-stage2-reply-visibility/screenshots/step-018-kotar-stage2-scroll-7-after.png",
+          "screenshot_sha256": "7f35e084089aa900b67fdd1ac64b4c70fda6140f5cccd0d3f1f88d92402aa824"
+        },
+        "other_offered_reply": {
+          "key": "0x3aad",
+          "visible_in_captured_screen": false,
+          "selected": false
+        },
+        "selection_attempt": {
+          "run_id": "20261009T054750Z-kotar-stage2-select-31b4",
+          "status": "FAILED_BEFORE_INPUT",
+          "error": "RuntimeError: could not focus the disposable GX-Class window",
+          "inputs_sent": 0,
+          "gates_passed": [],
+          "cleanup": {
+            "goldenland_terminated": true,
+            "dxwnd_terminated": true,
+            "disposable_reset_after": true,
+            "no_disposable_orphans": true,
+            "configured_inputs_unchanged": {
+              "authoritative_zlato2": true,
+              "authoritative_dxwnd": true,
+              "legacy_zlato2": true
+            }
+          }
+        }
+      },
+      "post_selection_screen_note": "The immediate post-selection checkpoint shows Kotar's continuing paragraph; later scrollbar-driven page progression and the newly visible 0x31B4 reply are recorded in dialogue_page_progression.",
+      "cleanup": {
+        "debugger_detached": true,
+        "code_and_thread_contexts_restored": true,
+        "hkcu_restored": true,
+        "disposable_reset_after": true,
+        "external_writes": false,
+        "no_disposable_orphans": true,
+        "configured_inputs_unchanged": true,
+        "source": "runs/20261009T050756Z-type12-stage1-continuation/manifest.json"
+      }
+    },
+    "port_checkpoint": {
+      "backend": "replay.interaction.dialogue_for_level",
+      "phrase_provenance": {
+        "selection": "PROVEN_RUNTIME: the stage-1 record offered 0x3aad, 0x31ad; the gated DRAG selected 0x31ad and a distinct next record was captured at both Client.dll sites.",
+        "record": {
+          "source": "runs/20261009T050756Z-type12-stage1-continuation/manifest.json: type12-vtable-wrapper at 05:11:42.508848Z and type12-client-dispatcher at 05:11:42.509380Z; both read record 0x1af184",
+          "phrase_key": "0x31a7",
+          "reply_count": 2,
+          "reply_keys": [
+            "0x3aad",
+            "0x31ad"
+          ],
+          "selected_reply_key": "0x31ad"
+        },
+        "selection_transition": {
+          "verified": true,
+          "screenshot": "runs/20261009T050756Z-type12-stage1-continuation/screenshots/step-004-kotar-stage2.png",
+          "screenshot_sha256": "d804dee6941867f7ea65bfc599fe461b40e08a170e3a259b6b3c977d7654efa5"
+        },
+        "next_record_after_selection": {
+          "source": "runs/20261009T050756Z-type12-stage1-continuation/manifest.json: type12-vtable-wrapper at 05:11:48.991786Z and type12-client-dispatcher at 05:11:48.992368Z; both read record 0x1af184",
+          "phrase_key": "0x31b3",
+          "reply_count": 2,
+          "reply_keys": [
+            "0x31b4",
+            "0x3aad"
+          ],
+          "selected_reply_key": null
+        },
+        "entries": [
+          {
+            "speaker": "Верховный Жрец Котар",
+            "key": "0x31a7",
+            "text": "Так вот. Намедни у нас в храме состоялся великий совет, на котором обсуждалась ситуация в мире. Ты знаешь, что в последнее время в Златогорье неспокойно. В худшую сторону изменились нравы людей, их поведение, поступки, помыслы. Снизились урожаи, откуда ни возьмись появились чудовища, разбойники и мародеры... Ты слушаешь меня?",
+            "heuristic": false
+          },
+          {
+            "speaker": "Верховный Жрец Котар",
+            "key": "0x3aad",
+            "text": "Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали.",
+            "heuristic": false
+          },
+          {
+            "speaker": "Верховный Жрец Котар",
+            "key": "0x31ad",
+            "text": "Да, конечно. Продолжайте, учитель.",
+            "heuristic": false
+          }
+        ]
+      }
+    },
+    "diff": {
+      "classification": "CONTENT_GAP",
+      "missing_current": [
+        "Так вот. Намедни у нас в храме состоялся великий совет, на котором обсуждалась ситуация в мире. Ты знаешь, что в последнее время в Златогорье неспокойно. В худшую сторону изменились нравы людей, их поведение, поступки, помыслы. Снизились урожаи, откуда ни возьмись появились чудовища, разбойники и мародеры... Ты слушаешь меня?",
+        "Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали.",
+        "Да, конечно. Продолжайте, учитель."
+      ],
+      "extra_current": [],
+      "matched_count": 0,
+      "native_count": 3,
+      "port_count": 0
+    },
+    "dialogue_page_progression": {
+      "native_screen": {
+        "initial_screen": {
+          "screenshot": "runs/20261009T053824Z-kotar-stage2-reply-visibility/screenshots/step-004-kotar-stage2.png",
+          "sha256": "f3f8f3690904d4515315eb0c24a41a7ce1ee388e8058f6437eae044ce3557cfc"
+        },
+        "scroll_sequence": [
+          {
+            "click": 1,
+            "after_screenshot": "runs/20261009T053824Z-kotar-stage2-reply-visibility/screenshots/step-006-kotar-stage2-after-scroll.png",
+            "sha256": "73b7d5d24eb01f463ae9634938dfbc0352019dfff645d950f8a84790c9fa2c46",
+            "changed_ratio": 0.148438,
+            "type12_hits": 0
+          },
+          {
+            "click": 2,
+            "after_screenshot": "runs/20261009T053824Z-kotar-stage2-reply-visibility/screenshots/step-008-kotar-stage2-scroll-2-after.png",
+            "sha256": "46c69bda0a5645cdbc15b011da228f833bf9a97b290d2997a00f8f0892c47677",
+            "changed_ratio": 0.151367,
+            "type12_hits": 0
+          },
+          {
+            "click": 3,
+            "after_screenshot": "runs/20261009T053824Z-kotar-stage2-reply-visibility/screenshots/step-010-kotar-stage2-scroll-3-after.png",
+            "sha256": "fefe888cfb2af4e5a5debce8061fe25da81157262488972f8de1c1282d889986",
+            "changed_ratio": 0.135091,
+            "type12_hits": 0
+          },
+          {
+            "click": 4,
+            "after_screenshot": "runs/20261009T053824Z-kotar-stage2-reply-visibility/screenshots/step-012-kotar-stage2-scroll-4-after.png",
+            "sha256": "bb7f7a80ecd354b99de2d4ce10e6872b403f905e930a884afaa43c7a5ca7ae71",
+            "changed_ratio": 0.143555,
+            "type12_hits": 0
+          },
+          {
+            "click": 5,
+            "after_screenshot": "runs/20261009T053824Z-kotar-stage2-reply-visibility/screenshots/step-014-kotar-stage2-scroll-5-after.png",
+            "sha256": "e7cef5d08b5fb59a48e3f03cca2e807a607d3d3836d0f2558e6ffcef9f8fbfe8",
+            "changed_ratio": 0.133464,
+            "type12_hits": 0
+          },
+          {
+            "click": 6,
+            "after_screenshot": "runs/20261009T053824Z-kotar-stage2-reply-visibility/screenshots/step-016-kotar-stage2-scroll-6-after.png",
+            "sha256": "9523953e1f7b6f54c428cbbc937ebd58e0cf8604a9179b87d9e1cab4f284541a",
+            "changed_ratio": 0.128255,
+            "type12_hits": 0
+          },
+          {
+            "click": 7,
+            "after_screenshot": "runs/20261009T053824Z-kotar-stage2-reply-visibility/screenshots/step-018-kotar-stage2-scroll-7-after.png",
+            "sha256": "7f35e084089aa900b67fdd1ac64b4c70fda6140f5cccd0d3f1f88d92402aa824",
+            "changed_ratio": 0.136068,
+            "type12_hits": 0
+          }
+        ],
+        "visible_text": [
+          "Героев помним, что подобные изменения уже происходили примерно триста лет тому назад, перед появлением на земле Драх-Шу и его темного воинства. Но у нас слишком мало сил, чтобы сделать что-либо самим и предотвратить эту непонятную угрозу. Только Шурба-Хал, великий чародей древности может помочь. Он живет в Марвии, стране по ту сторону Рипейских гор, и вчера, на совете, было принято решение отправить трех лучших послушников Храма на его поиски.",
+          "1. И я - один из этих трех да?"
+        ],
+        "visible_reply": {
+          "key": "0x31b4",
+          "text": "И я - один из этих трех да?",
+          "rendered_line": "1. И я - один из этих трех да?",
+          "screenshot": "runs/20261009T053824Z-kotar-stage2-reply-visibility/screenshots/step-018-kotar-stage2-scroll-7-after.png",
+          "screenshot_sha256": "7f35e084089aa900b67fdd1ac64b4c70fda6140f5cccd0d3f1f88d92402aa824"
+        },
+        "other_offered_reply": {
+          "key": "0x3aad",
+          "visible_in_captured_screen": false,
+          "selected": false
+        }
+      },
+      "port_checkpoint": {
+        "record": {
+          "source": "runs/20261009T053824Z-kotar-stage2-reply-visibility/manifest.json",
+          "phrase_key": "0x31b3",
+          "reply_count": 2,
+          "reply_keys": [
+            "0x31b4",
+            "0x3aad"
+          ],
+          "selected_reply_key": null
+        },
+        "sdb_entries": [
+          {
+            "speaker": "Верховный Жрец Котар",
+            "key": "0x31b3",
+            "text": "Перемены эти прошли не сразу, а потому незаметно для большинства людей. Но мы, жрецы храма Великих Героев помним, что подобные изменения уже происходили примерно триста лет тому назад, перед появлением на земле Драх-Шу и его темного воинства. Но у нас слишком мало сил, чтобы сделать что-либо самим и предотвратить эту непонятную угрозу. Только Шурба-Хал, великий чародей древности может помочь. Он живет в Марвии, стране по ту сторону Рипейских гор, и вчера, на совете, было принято решение отправить трех лучших послушников Храма на его поиски. ",
+            "heuristic": false
+          },
+          {
+            "speaker": "Верховный Жрец Котар",
+            "key": "0x31b4",
+            "text": "И я - один из этих трех да?",
+            "heuristic": false
+          },
+          {
+            "speaker": "Верховный Жрец Котар",
+            "key": "0x3aad",
+            "text": "Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали.",
+            "heuristic": false
+          }
+        ]
+      },
+      "selection_attempt": {
+        "run_id": "20261009T054750Z-kotar-stage2-select-31b4",
+        "status": "FAILED_BEFORE_INPUT",
+        "error": "RuntimeError: could not focus the disposable GX-Class window",
+        "inputs_sent": 0,
+        "gates_passed": [],
+        "cleanup": {
+          "goldenland_terminated": true,
+          "dxwnd_terminated": true,
+          "disposable_reset_after": true,
+          "no_disposable_orphans": true,
+          "configured_inputs_unchanged": {
+            "authoritative_zlato2": true,
+            "authoritative_dxwnd": true,
+            "legacy_zlato2": true
+          }
+        }
+      },
+      "diff": {
+        "classification": "CONTENT_GAP",
+        "missing_current": [
+          "Героев помним, что подобные изменения уже происходили примерно триста лет тому назад, перед появлением на земле Драх-Шу и его темного воинства. Но у нас слишком мало сил, чтобы сделать что-либо самим и предотвратить эту непонятную угрозу. Только Шурба-Хал, великий чародей древности может помочь. Он живет в Марвии, стране по ту сторону Рипейских гор, и вчера, на совете, было принято решение отправить трех лучших послушников Храма на его поиски.",
+          "1. И я - один из этих трех да?"
+        ],
+        "extra_current": [],
+        "matched_count": 0,
+        "native_count": 2,
+        "port_count": 0
+      }
+    }
+  },
   "limitations": [
     "Coverage only: dialogue_lines still come from the .cs parser.",
-    "The type-12 observation covers this startup checkpoint, not the full dialogue VM/tree.",
+    "The type-12 observation covers the initial checkpoint, two selected replies, the next records, and one page-scrolled but unselected reply; not the full dialogue VM/tree.",
     "No speaker/text VO pairing or pixel alignment is inferred."
   ]
 }
