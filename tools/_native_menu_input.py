@@ -1,8 +1,9 @@
-"""Bounded input-contract runner: drive the GoldenLand main menu and record which keystroke changes the frame.
+"""Bounded GoldenLand GUI-input runner that records frame changes.
 
-Launches the project-local disposable DXWnd/game, focuses the GX-Class window, waits for real content,
-then sends a scripted key sequence capturing a frame after each step. Records frame hashes and pixel
-deltas so each transition is an observation, not a guess. Restores HKCU and the disposable tree.
+Launches the project-local disposable DXWnd/game, focuses the GX-Class window,
+waits for real content, then sends scripted input steps and captures a frame
+after each. Records frame statistics and pixel deltas.
+Restores HKCU and the disposable tree.
 """
 from __future__ import annotations
 
@@ -234,12 +235,29 @@ def _move_and_click(hwnd, x, y, hold=0.35, steps=6):
     return {"key": "DRAG", "screen_point": [end.x, end.y],
             "client_point": [x or 0, y or 0], "move_events": moved,
             "down_events": pressed, "up_events": released, "hold_s": hold, "count": 1}
-
-
+def _hover(hwnd, x, y, seconds=8.0):
+    """Move the cursor over a client-relative point without pressing a button."""
+    user32 = C.WinDLL("user32", use_last_error=True)
+    user32.GetForegroundWindow.restype = W.HWND
+    user32.ClientToScreen.argtypes = [W.HWND, C.POINTER(W.POINT)]
+    user32.ClientToScreen.restype = W.BOOL
+    user32.SetCursorPos.argtypes = [C.c_int, C.c_int]
+    user32.SetCursorPos.restype = W.BOOL
+    if user32.GetForegroundWindow() != hwnd:
+        raise RuntimeError("refusing hover: target window is not foreground")
+    origin = W.POINT(0, 0)
+    if not user32.ClientToScreen(hwnd, C.byref(origin)):
+        raise C.WinError(C.get_last_error())
+    screen = (origin.x + x, origin.y + y)
+    if not user32.SetCursorPos(*screen):
+        raise C.WinError(C.get_last_error())
+    time.sleep(seconds)
+    return {"key": "HOVER", "screen_point": list(screen), "client_point": [x, y],
+            "duration_s": seconds}
 
 
 def _parse_step(token):
-    """`NAME`, `NAME*count`, or `DRAG@x,y` for a per-step click target."""
+    """`NAME`, `NAME*count`, or `DRAG@x:y` / `HOVER@x:y` for a per-step point."""
     name, _, count = token.partition("*")
     target = None
     if "@" in name:
@@ -250,11 +268,13 @@ def _parse_step(token):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--steps", default="DOWN,ENTER",
-                        help="comma-separated steps: NAME, NAME*count, or DRAG@x,y")
+                        help="comma-separated steps: NAME, NAME*count, DRAG@x:y, or HOVER@x:y")
     parser.add_argument("--click-x", type=int, default=768)
     parser.add_argument("--click-y", type=int, default=147)
     parser.add_argument("--wait-seconds", type=float, default=150.0)
     parser.add_argument("--settle-seconds", type=float, default=2.5)
+    parser.add_argument("--hover-seconds", type=float, default=8.0,
+                        help="time to hold each HOVER target before capture")
     parser.add_argument("--menu-colors", type=int, default=1800,
                         help="distinct-color gate that identifies the main menu")
     parser.add_argument("--content-threshold", type=float, default=0.05)
@@ -268,7 +288,7 @@ def main():
                                + "-input-" + uuid.uuid4().hex[:8])
     (run_dir / "screenshots").mkdir(parents=True)
     manifest = {"kind": "menu-input-sequence", "started_utc": _utc(), "run_dir": str(run_dir),
-                "planned_steps": [f"{name}@{target[0]},{target[1]}" if target else name
+                "planned_steps": [f"{name}@{target[0]}:{target[1]}" if target else name
                                  for name, _, target in steps],
                 "content_threshold": args.content_threshold,
                 "steps": [], "note": "records frame stats and deltas; does not classify game state"}
@@ -364,13 +384,21 @@ def main():
         save()
 
         for index, (name, count, target) in enumerate(steps, start=1):
+            if name == "HOVER" and target is None:
+                raise ValueError("HOVER requires an explicit client point: HOVER@x:y")
             time.sleep(args.settle_seconds)
             before = _grab(hwnd)
+            before_path = None
+            if name == "HOVER":
+                before_path = run_dir / "screenshots" / f"step-{index:03d}-before-hover.png"
+                before.save(before_path)
             x, y = target if target else (args.click_x, args.click_y)
             if name == "DRAG":
                 sent = _move_and_click(hwnd, x, y)
             elif name == "CLICK":
                 sent = _click(hwnd, x, y)
+            elif name == "HOVER":
+                sent = _hover(hwnd, x, y, args.hover_seconds)
             elif name.startswith("SCAN:"):
                 sent = _send_scan(name[5:], count)
             else:
@@ -381,6 +409,7 @@ def main():
             path = run_dir / "screenshots" / f"step-{index:03d}-{label}.png"
             after.save(path)
             record = {"index": index, "input": sent, "path": str(path),
+                      "before_path": str(before_path) if before_path else None,
                       "window_title": _window_title(hwnd),
                       "monotonic_s": round(time.perf_counter() - started, 3),
                       "delta_from_before_input": _delta(before, after),

@@ -7378,5 +7378,119 @@
       "The concrete targets called by FUN_120C8E68's object vtable +0x0C remain to be resolved."
     ],
     "next": "Trace the indexed object-list vtable +0x0C calls in FUN_120C8E68 to concrete constructors/tables and audit those exact targets for queue-field aliases. Do not repeat floor-pan/Kotar; do not claim movement without the exact consumer."
+  },
+  "RUNTIME__L1_3_T11_EXIT_HOVER_BOUNDARY_20261009": {
+    "status": "OPEN",
+    "confidence": "PROVEN_RUNTIME that the tested client point hit a native closed-door hover target; UNKNOWN whether that target is the T11 exit",
+    "claim": "After loading the saved L1_3 scene, hovering the visible lower-left doorway at client (220,690) for 8 seconds changed the native bottom status text to 'Закрытая дверь'. The scene remained on the same visible frame; no WD_LoadArea area handoff was observed.",
+    "static_context": {
+      "source": [
+        "evidence/native-l1-3-exit-trigger-contract-20260915.json",
+        "evidence/native-l1-3-tdsc-exit-descriptor-20260915.json",
+        "evidence/native-l1-3-transition-geometry-20260915.json"
+      ],
+      "existing_contract": "tg_exit_l1_2.scr identifies T11_exit_to_L1_2 with WD_LoadArea('L1_2','L1_2_e_L1_3') on hover and an empty click action; BLK_TDSC descriptor 11 is at (-1,2933). The screen projection and live area handoff were not established by those static facts."
+    },
+    "run_id": "20261009T213634.298663Z-input-3c87db4d",
+    "run_directory": "runs/20261009T213634.298663Z-input-3c87db4d",
+    "runtime_observation": {
+      "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+      "tested_input": "HOVER@220:690",
+      "client_point": [
+        220,
+        690
+      ],
+      "screen_point": [
+        229,
+        726
+      ],
+      "hover_seconds": 8,
+      "status_text_after_hover": "Закрытая дверь",
+      "area_handoff_observed": false,
+      "step_changed_ratio": 0.032227,
+      "frame_content_ratio_before_after": 0.760742,
+      "frame_dimensions": [
+        1024,
+        768
+      ],
+      "before_frame": "runs/20261009T213634.298663Z-input-3c87db4d/screenshots/step-003-before-hover.png",
+      "before_frame_sha256": "27bd518fa88bc61857937a5664ae83407b7d366df4321decc5dc437e14fe3bbe",
+      "after_frame": "runs/20261009T213634.298663Z-input-3c87db4d/screenshots/step-003-HOVER.png",
+      "after_frame_sha256": "dd76f759b4f20556829c519db64ec99b4c3c83dac9b3a88017db857964cb1eea",
+      "manifest_sha256": "bee4e4f045446e5382ee5d97e11a0de006f9836b718c18332da2b3ef8e482754"
+    },
+    "positive_controls": {
+      "input_sequence": "Load-menu drag selected the recorded Quick Save; the following drag entered a renderable room with characters and the HUD. The native hover produced the visible closed-door status label.",
+      "client_dll": {
+        "path": "C:/re/zlato2re/runtime/disposable/work/game/Client.dll",
+        "base": "0x12000000",
+        "image_size": 1441792,
+        "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+      }
+    },
+    "cleanup": {
+      "status": "COMPLETED",
+      "hkcu_restored": true,
+      "cleanup_errors": [],
+      "disposable_reset_after": true,
+      "baseline_hashes_match": true,
+      "external_writes": false,
+      "post_run_owned_game_or_dxwnd_processes": []
+    },
+    "protected_inputs": {
+      "authoritative_zlato2_sha256_before_after": "87386a97a9ff4ed2d0393004a710fa7221e5211dcb311be0a50469ae8c1a22df",
+      "authoritative_dxwnd_sha256_before_after": "0c6a8c623c72fe4b904d468a500f7a1a6ed34e0fed0406ee3e33114ee66487b",
+      "legacy_zlato2": "No writes were directed to this root; a complete tree-hash comparison is not claimed because the attempted walk timed out."
+    },
+    "interpretation": "The hover positive control proves this screen point resolves to a native closed-door target, not that it is T11_exit_to_L1_2. No area handoff was observed. This bounded observation does not refute the T11 route because the TDSC-to-screen projection and exact trigger identity remain unknown.",
+    "decision": "Keep the viewer's L1_3-to-L1_2 transition disabled. Do not continue generic caller/vtable tracing or repeat this hover coordinate.",
+    "reopen_when": "A new direct native observation ties BLK_TDSC descriptor 11 to a specific screen hit target or shows a renderable L1_3-to-L1_2 area handoff."
+  },
+  "PORT_VIEWER__ITERATION_561_MODE_PRESERVATION_SMOKE": {
+    "status": "PROVEN_RUNTIME",
+    "iteration": 561,
+    "run_id": "20261010T025259Z-iter561-viewer-smoke",
+    "claim": "The existing real-resource viewer modes remain observable and exit cleanly after the bounded travel attempt; no travel behavior was added.",
+    "observations": {
+      "l1_3": {
+        "real_resource_scene": "l1_3 scene rendered with 8 resolved actors",
+        "captured_kotar_page": "D generated the visible record-backed Kotar page headed Верховный Жрец Котар",
+        "inventory_preview": "resource-backed inventory art displayed with explicit PORT_ONLY/UNKNOWN ownership, equipment, selection, and item-click disclaimer",
+        "global_map": "static map displayed with explicit PORT_ONLY/UNKNOWN art/coordinates and no route/WD_LoadArea behavior",
+        "screenshots": {
+          "start": {
+            "path": "runs/20261010T025259Z-iter561-viewer-smoke/l1_3-start.png",
+            "sha256": "a5231440b36ee229cff8fb7bcc42a7c8a6a2ccaad00241b893ec9e19cc3f4573"
+          },
+          "kotar": {
+            "path": "runs/20261010T025259Z-iter561-viewer-smoke/l1_3-kotar.png",
+            "sha256": "868b0bd1c60448b787ae17c152f9fe69678d662161c6c68ba6f5c2484a15aca6"
+          },
+          "inventory": {
+            "path": "runs/20261010T025259Z-iter561-viewer-smoke/l1_3-inventory.png",
+            "sha256": "3af54431fb74a9c52b0b57ba0dced891b7ec9ca4495604615284f3121beef001"
+          },
+          "global_map": {
+            "path": "runs/20261010T025259Z-iter561-viewer-smoke/l1_3-global-map.png",
+            "sha256": "85e0d11c89bc38ae7f538bb4379ba74a193bf17f0c2c1d957fd2ed4ef4d87feb"
+          }
+        }
+      },
+      "l93_4": {
+        "interaction": "Run PORT_ONLY approach path visibly reached placement id=3; the dialogue panel displayed four level-wide text candidates",
+        "fidelity_notice": "PORT_ONLY/UNSUPPORTED remained visible: movement, proximity, placement-to-text join and speaker labels are heuristics; native dialogue/VM behavior UNKNOWN",
+        "screenshot": {
+          "path": "runs/20261010T025259Z-iter561-viewer-smoke/l93_4-dialogue.png",
+          "sha256": "3ed6346f5da0881c160b43313e12006599f8406b18995434f1770773a1938408"
+        }
+      }
+    },
+    "focused_checks": {
+      "python tests/test_transfers.py": "3 passed; L1_3 script targets L1_2; static census shape 176/175/1",
+      "python tests/test_global_map.py": "2 passed",
+      "python replay/input_play.py --smoke": "passed; l1_3 real-resource scene, 8 resolved actors, both captured Kotar checkpoints",
+      "python replay/input_play.py --slice": "passed; 4 PORT_ONLY controls, 4 persons, 4 text candidates, placement reached after 2 debug steps"
+    },
+    "cleanup": "Both Tk viewer runs returned through the Quit viewer control; no native game was launched by the viewer smoke."
   }
 }
