@@ -7115,5 +7115,96 @@
         "No actor movement or world-click semantics are established by this run."
       ]
     }
+  },
+  "STATIC__CLIENT_MODE1_EXPORTED_QUEUE_BOUNDARY_20261009": {
+    "classification": {
+      "static": "PROVEN_STATIC",
+      "runtime": "NOT_RUN",
+      "world_movement": "UNRESOLVED"
+    },
+    "run": {
+      "run_id": "20261009T150507Z-deferred-action-static-census",
+      "client_binary": {
+        "configured_source": "authoritative_zlato2/Client.dll",
+        "image_base": "0x12000000",
+        "image_size": 1441792,
+        "file_size": 1331200,
+        "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+      },
+      "analysis": {
+        "tool": "Ghidra 12.1.2 headless",
+        "project": "runtime/ghidra_proj/cli_p",
+        "mode": "-noanalysis against existing Client.dll analysis",
+        "field_scan": "282795 instructions decoded through 0x120f45af; positive controls found all four writes in FUN_120c7358 and handler read at FUN_120c86b8+0x424"
+      },
+      "artifacts": [
+        "runs/20261009T150507Z-deferred-action-static-census/diagnostics/target-function-dump.txt",
+        "runs/20261009T150507Z-deferred-action-static-census/diagnostics/ghidra-headless-output.txt",
+        "runs/20261009T150507Z-deferred-action-static-census/diagnostics/entry-references.txt",
+        "runs/20261009T150507Z-deferred-action-static-census/diagnostics/frame-tail-dump.txt",
+        "runs/20261009T150507Z-deferred-action-static-census/diagnostics/global-xrefs.txt",
+        "runs/20261009T150507Z-deferred-action-static-census/object-init-dump.txt",
+        "runs/20261009T150507Z-deferred-action-static-census/state-constructor-dump.txt",
+        "runs/20261009T150507Z-deferred-action-static-census/field-context-dump.txt"
+      ]
+    },
+    "trace": {
+      "input_handler": {
+        "function": "FUN_120c86b8",
+        "body": [
+          "0x120c86b8",
+          "0x120c8e66"
+        ],
+        "regular_update_caller": "FUN_1203c7f0 at 0x1203ccbd"
+      },
+      "queue_writer": {
+        "function": "FUN_120c7358",
+        "fields": {
+          "+0x424": "mode",
+          "+0x428": "argument 1",
+          "+0x42c": "argument 2",
+          "+0x430": "argument 3"
+        },
+        "mode_one_enqueue": "callsite 0x120c8c01, after nonzero result from getter call at 0x120c8bc3; dynamic return at 0x120c8bc6 was not captured by the prior runtime probe"
+      },
+      "object_hit_test": {
+        "function": "FUN_1202e308",
+        "callsites": [
+          "0x120c8988",
+          "0x120c89f8"
+        ],
+        "behavior": "iterates the indexed object list and calls each candidate object vtable slot +0x10 with the point coordinates; returns the first nonzero object",
+        "relation_to_mode_one": "the second hit-test call at 0x120c89f8 precedes the mode-one enqueue; the null-result branch enqueues mode 1. This is an upstream object hit-test, not a downstream movement consumer."
+      },
+      "host_api_boundary": {
+        "export": "GetClientAPI at 0x120ca88c",
+        "client_context_global": "DAT_12110f28",
+        "allocation": "FUN_120caac0 allocates 0x718 bytes and initializes DAT_12110f28 with FUN_120c6870",
+        "exposure": "GetClientAPI stores DAT_12110f28 into returned API table param_2[6]",
+        "boundary": "the queued object is explicitly exposed through the Client API to the host; the host-side field reader/consumer is outside the scanned Client.dll and remains unidentified"
+      },
+      "field_census": {
+        "direct_queue_writes": "FUN_120c7358 writes +0x424,+0x428,+0x42c,+0x430",
+        "direct_queue_read": "FUN_120c86b8 reads +0x424 for its mode-0x13 check/reset path; no additional direct reads of these queue fields on this object were identified in Client.dll",
+        "scope_limit": "full Client.dll instruction-listing displacement census; aggregate hits include stack locals, indexed arrays, and a separate 0x9e0-byte object initialized by FUN_12081a8c. This does not exclude indirect access or readers in GoldenLand.exe/Server.dll."
+      },
+      "frame_ordering": {
+        "before_handler": "FUN_120c8e68 runs earlier in FUN_1203c7f0; its queued-field consumption was not demonstrated",
+        "after_handler": "the immediate virtual call through DAT_12110ef8 is on a distinct global object allocated as 0x48 bytes by FUN_120b017c, not DAT_12110f28; FUN_120cc260 is a separate debug/render helper"
+      }
+    },
+    "conclusions": {
+      "proven_static": [
+        "Client.dll statically performs an object-point hit-test before the mode-one enqueue; this hit-test is not evidence of actor movement.",
+        "FUN_120c7358 stores the deferred mode and three arguments in the Client context object DAT_12110f28.",
+        "GetClientAPI returns DAT_12110f28 in API table slot 6, establishing a host-facing indirect boundary for the stored action.",
+        "The validated Client.dll direct displacement census found only the handler mode check as a direct read of the queued mode/argument fields within the identified object context."
+      ],
+      "unresolved": [
+        "The host-side reader of DAT_12110f28+0x424..+0x430 and the first path/movement consumer are not identified.",
+        "Mode-one movement semantics and actor movement are not established.",
+        "The prior runtime probe did not capture the return value at 0x120c8bc6; no runtime claim is made here."
+      ]
+    }
   }
 }
