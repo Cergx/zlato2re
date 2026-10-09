@@ -12,7 +12,13 @@ import unittest
 import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SAVES = os.path.join(HERE, '..', 'runtime', 'original-game', 'Saves')
+_ROOT = os.path.dirname(HERE)
+if _ROOT not in sys.path:
+    sys.path.insert(0, _ROOT)
+from automation.host_paths import resolve_host_path
+SAVES = os.path.join(
+    os.fspath(resolve_host_path('authoritative_zlato2', must_exist=True)),
+    'Saves')
 sys.path.insert(0, os.path.join(HERE, '..', 'replay'))
 
 from save_reader import SavError, load  # noqa: E402

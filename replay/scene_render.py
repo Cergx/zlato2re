@@ -17,10 +17,12 @@ Stdlib + Pillow only.
 import io
 import os
 import struct
-import sys
 import re
-
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sys
+_REPLAY_DIR = os.path.dirname(os.path.abspath(__file__))
+if _REPLAY_DIR not in sys.path:
+    sys.path.insert(0, _REPLAY_DIR)
+from host_data import pak_data_dir
 
 from lvl_reader import Level
 from pak_reader import Pak
@@ -256,6 +258,8 @@ class Player:
 _APPEARANCE_PAKS = None
 
 
+
+
 def _appearance_paks():
     """Open (once) the paks needed to resolve person appearance.
 
@@ -265,8 +269,7 @@ def _appearance_paks():
     """
     global _APPEARANCE_PAKS
     if _APPEARANCE_PAKS is None:
-        data = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                            '..', 'runtime', 'original-game', 'Data')
+        data = pak_data_dir()
         _APPEARANCE_PAKS = (Pak(os.path.join(data, 'scripts.pak')),
                             Pak(os.path.join(data, 'persons.pak')))
     return _APPEARANCE_PAKS
@@ -1030,8 +1033,7 @@ def render_with_player(scene, path, player_x, player_y, scale=None, debug=False)
             draw.rectangle([x, y, x + SUB_X - 1, y + SUB_Y - 1],
                            outline=DEBUG_MARK, width=1)
 
-    base_dir = os.path.join(os.path.dirname(__file__), '..', 'runtime',
-                            'original-game', 'Data')
+    base_dir = pak_data_dir()
     hp = Pak(os.path.join(base_dir, 'engineres.pak'))
     bmp = hp.read('engineres' + '\\' + 'hero_generator' + '\\' + 'main.bmp')
     body = load_player_bmp(bmp)
@@ -1056,9 +1058,9 @@ def render_with_player(scene, path, player_x, player_y, scale=None, debug=False)
 
 
 def _self_check():
-    base = os.path.join(os.path.dirname(__file__), '..', 'runtime', 'original-game', 'Data')
+    base = pak_data_dir()
     lv = Pak(os.path.join(base, 'levels.pak'))
-    pk = Pak(os.path.join(base, 'levels.pak'))
+    pk = lv
     scene = load_scene(lv, 'l1_3', pk)
     print('%s: cols=%d rows=%d lightmap=%dx%d placements=%d'
           % (scene.name, scene.grid_n, scene.grid_rows, scene.width,

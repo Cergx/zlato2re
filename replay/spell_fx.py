@@ -57,8 +57,8 @@ def self_check():
     import sys
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from pak_reader import Pak
-    base = os.path.join(os.path.dirname(__file__), '..', 'runtime',
-                        'original-game', 'Data')
+    from host_data import pak_data_dir
+    base = pak_data_dir()
     mp = Pak(os.path.join(base, 'magic.pak'))
     back = 'magic\\bitmap\\dark\\boilingblood_dark\\blood.csx'
     front = 'magic\\bitmap\\dark\\boilingblood_dark\\front_blood.csx'

@@ -1,0 +1,56 @@
+{
+  "claim": "A first runnable, native-free l1_3 port viewer now loads configured game resources, renders the real scene/actors and port player state, exposes the two captured Kotar type-12 checkpoints, and exits cleanly.",
+  "status": "SUPPORTED PORT BUILD (resource/render/UI smoke passed; native behavior not claimed)",
+  "derived_from": [
+    "replay/input_play.py",
+    "replay/host_data.py",
+    "replay/scene_render.py",
+    "evidence/scenarios/startup-kotar.json",
+    "runs/20261009T183915Z-final-deferred-consumer/playable-smoke/l1_3-scene-player.png",
+    "runs/20261009T183915Z-final-deferred-consumer/playable-smoke/kotar-checkpoint-1.png",
+    "runs/20261009T183915Z-final-deferred-consumer/playable-smoke/kotar-checkpoint-2.png",
+    "runs/20261009T183915Z-final-deferred-consumer/playable-smoke/viewer-window.png"
+  ],
+  "launch": "python -m replay.input_play --play (Tk viewer); python -m replay.input_play --smoke --output runs/<run-id>/playable-smoke (headless resource/composition check). Both resolve archive inputs through automation.host_paths and perform no GoldenLand/DXWnd launch.",
+  "resource_smoke": {
+    "scene": "l1_3",
+    "scene_source": "configured authoritative_zlato2 via pak_data_dir",
+    "dimensions": [4176, 3132],
+    "actor_count": 8,
+    "resolved_actor_count": 8,
+    "port_player_start": [2088, 1566],
+    "frame_sha256": "de3388ae6d8c40558786c9f2aec1d7ceca96a58add639aa84a217fdc00fe0db4",
+    "renderable": true
+  },
+  "dialogue_checkpoints": [
+    {
+      "phrase_key": "0x40a2",
+      "reply_keys": ["0x3551"],
+      "frame_sha256": "a9f18058bedbae70b8ae29a026b16833d503d60f15bcbf528c06a14cd4cc67f0"
+    },
+    {
+      "phrase_key": "0x31a7",
+      "reply_keys": ["0x3aad", "0x31ad"],
+      "frame_sha256": "5297297fb00d904e1947df209b6622ad5cc808c81001530b40bcb2d39421596d"
+    }
+  ],
+  "ui_smoke": {
+    "backend": "Tk window + desktop-backed ImageGrab screenshot",
+    "observed": "real l1_3 scene and dialogue panel with legible Kotar text; the checkpoint button displayed the captured first page; the visible Quit viewer button closed the viewer and returned from mainloop",
+    "screenshot": "runs/20261009T183915Z-final-deferred-consumer/playable-smoke/viewer-window.png",
+    "screenshot_sha256": "2ea996a291eb844fb81185fe7eb4797ed28eff401fbc9d3e5b78dd920349139b",
+    "goldenland_or_dxwnd_launched": false
+  },
+  "scenario_oracle": {
+    "classification": "CONTENT_GAP",
+    "exit_code": 1,
+    "native_count": 2,
+    "port_parser_count": 0,
+    "meaning": "The oracle compares the existing .cs-derived dialogue-lines path, which has no current l1_3 lines; it is not a failure of the separate record-backed SDB checkpoint viewer and is not a parity pass."
+  },
+  "limits": [
+    "The viewer composes recorded type-12 phrase/reply checkpoints; it does not execute the native dialogue VM or select native replies.",
+    "Arrow input changes only the port's debug player position. Native movement and interaction triggers remain unsupported.",
+    "This is a runnable integration slice, not a complete playable reimplementation or native-differential pass."
+  ]
+}

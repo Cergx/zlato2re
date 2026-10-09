@@ -101,8 +101,8 @@ def self_check():
     import sys
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from pak_reader import Pak
-    base = os.path.join(os.path.dirname(__file__), '..', 'runtime',
-                        'original-game', 'Data')
+    from host_data import pak_data_dir
+    base = pak_data_dir()
     sp = Pak(os.path.join(base, 'scripts.pak'))
     objs = load_ui(sp, 'gpanel_new.scr')
     # 46 OBJECT_START markers; block 33 ('big hot slot') is commented out

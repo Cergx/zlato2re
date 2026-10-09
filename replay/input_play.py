@@ -1,31 +1,24 @@
-"""Drive the rendered scene with real keyboard input.
+"""Portable scene viewer over the recovered GoldenLand resource slice.
 
-The milestone asks for "basic player movement/input"; programmatic stepping alone
-did not satisfy it. This is a Pillow/Tk window whose key handler calls
-Player.step, so one code path serves both a human and a scripted headless check.
-
-Proven from the binary: WndProc root 0x120C99D8 and the WH_KEYBOARD_LL hook at
-0x120C22D8, with a raw key table at 0x1212555C.
-
-NOT recovered: the key-to-movement mapping. Movement ownership is still
-UNKNOWN - the recorded finding is that movement is neither arrow-driven nor
-WASD-driven in this build, and must come from the mouse path at 0x120C9A62 or
-from DirectInput polling that bypasses the WndProc. The arrow-key mapping below
-is this port's own choice, chosen because it is driveable headlessly.
+Arrow keys only nudge the port's debug player state; native movement and
+interaction triggers are not implemented. D cycles two captured Kotar
+type-12 checkpoints, rendered from their record-backed SDB keys. Q exits.
 """
 import os
-
-# Slice frames must land inside the project tree regardless of the caller's
-# working directory: a bare relative '.tmp/out' writes wherever the process
-# happens to be, which can escape the repo and violates the charter rule that
-# controllable output stays under G:/ws/zlato2re.
-_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT_DIR = os.path.join(_REPO, '.tmp', 'out')
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _REPO not in sys.path:
+    sys.path.insert(0, _REPO)
+OUT_DIR = os.path.join(_REPO, '.tmp', 'out')
 
-from scene_render import DEBUG_MARK, Player, render_with_player
+_REPLAY = os.path.dirname(os.path.abspath(__file__))
+if _REPLAY not in sys.path:
+    sys.path.insert(0, _REPLAY)
+
+from host_data import pak_data_dir
+from scene_render import (DEBUG_MARK, Player, _composite_persons,
+                          load_player_bmp, render_with_player)
 
 KEYMAP = {
     'right': (1, 0),
@@ -49,23 +42,18 @@ def apply_keys(player, keys):
     return path
 
 
-def _player_sprite():
-    """The player figure, cut out of the hero_generator creation screen."""
+def _player_sprite(engine_resources=None):
+    """The port's player cutout from the configured engine-resource archive."""
     from pak_reader import Pak
-    from scene_render import load_player_bmp
-    base = os.path.join(os.path.dirname(__file__), '..', 'runtime',
-                        'original-game', 'Data')
-    pak = Pak(os.path.join(base, 'engineres.pak'))
-    return load_player_bmp(pak.read('engineres\\hero_generator\\main.bmp'))
+    if engine_resources is None:
+        base = pak_data_dir()
+        engine_resources = Pak(os.path.join(base, 'engineres.pak'))
+    return load_player_bmp(
+        engine_resources.read('engineres\\hero_generator\\main.bmp'))
 
 
 def compose(scene, player, sprite, scale=1, debug=False):
-    """Background + player, at one position.
-
-    The placement rectangles are debug scaffolding and are drawn ONLY when
-    debug=True. This loop previously ran unconditionally here as well as in
-    scene_render, so the shipped slice frame carried green markers.
-    """
+    """Compose real level actors and an optional port-controlled player."""
     import io
     from PIL import Image, ImageDraw
     base = Image.open(io.BytesIO(scene.lightmap_bytes)).convert('RGB')
@@ -75,29 +63,40 @@ def compose(scene, player, sprite, scale=1, debug=False):
             x, y = p['x'], p['y']
             draw.rectangle([x, y, x + SUB_X - 1, y + SUB_Y - 1],
                            outline=DEBUG_MARK, width=1)
-    x = player.x - sprite.width // 2
-    y = player.y - sprite.height
-    base.paste(sprite, (x, y), sprite)
+    player_record = None
+    if player is not None:
+        if sprite is None:
+            raise ValueError('a player sprite is required when composing a player')
+        player_record = {'_sprite': sprite, 'y': player.y, 'x': player.x,
+                         '_is_player': True}
+    out = _composite_persons(base, scene, player=player_record, scale=scale)
+    out = out.convert('RGB')
     if scale and scale != 1:
-        base = base.resize((base.width // scale, base.height // scale),
-                           Image.NEAREST)
-    return base
+        out = out.resize((out.width // scale, out.height // scale),
+                         Image.NEAREST)
+    return out
+
+
+def _wrap_dialogue(lines, font, width):
+    wrapped = []
+    for line in lines:
+        current = ''
+        for word in line.split():
+            candidate = word if not current else current + ' ' + word
+            if current and font.getlength(candidate) > width:
+                wrapped.append(current)
+                current = word
+            else:
+                current = candidate
+        if current:
+            wrapped.append(current)
+    return wrapped
 
 
 def compose_with_dialogue(scene, player, sprite, lines, scale=1,
-                          box=(12, 12, 700, 150), speaker=None):
-    """The play frame plus a dialogue panel drawn over it.
-
-    The panel is this port's own presentation. `speaker` is the display
-    name of the nearest rendered person (interaction.nearest_person):
-    geometry attribution, NOT a native speaker claim - which person
-    speaks, and the placement->dialogue join, are NOT recovered from
-    the binary. The trigger stays proximity to an occupied sub-cell
-    (interaction.nearest_placement) and the text stays whatever the
-    level's persons can say (interaction.dialogue_for_level).
-    See the docstring in interaction.py.
-    """
-    from PIL import Image, ImageDraw
+                          box=(12, 12, 1010, 235), speaker=None):
+    """Render a clearly labelled, record-backed dialogue checkpoint panel."""
+    from PIL import ImageDraw
     img = compose(scene, player, sprite, scale)
     if lines:
         font = _ui_font()
@@ -108,10 +107,14 @@ def compose_with_dialogue(scene, player, sprite, lines, scale=1,
             d.text((box[0] + 10, y), speaker, fill=(255, 220, 130),
                    font=font)
             y += 24
-        for line in lines[:7]:
+        for line in _wrap_dialogue(lines, font, box[2] - box[0] - 20):
+            if y + 22 > box[3] - 4:
+                break
             d.text((box[0] + 10, y), line, fill=(255, 240, 190), font=font)
             y += 24
     return img
+
+
 
 
 def _ui_font(size=18):
@@ -182,53 +185,199 @@ def walk_from_outside_reach(scene, seed, direction='left'):
     return path, None
 
 
-def play(scene, scale=2, out_dir=OUT_DIR, start=(2088, 1566)):
-    """Live window: arrow keys move the player, Q quits."""
+def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
+         dialogue_pages=()):
+    """Show the real-resource port viewer; Q closes, D cycles captured pages."""
     import tkinter
-    from PIL import ImageTk
+    from PIL import ImageDraw, ImageTk
 
     if scene.lightmap_bytes is None:
         raise ValueError('no layer.jpg for %s' % scene.name)
     sprite = _player_sprite()
     player = Player(scene, start[0], start[1])
-    state = {'done': False}
+    state = {'done': False, 'dialogue_index': None}
 
     root = tkinter.Tk()
-    root.title('zlato2re ' + scene.name)
+    root.title('zlato2re port viewer — ' + scene.name)
     label = tkinter.Label(root)
     label.pack()
     holder = {}
+    frame_width = scene.width if scale == 1 else scene.width // scale
+    frame_height = scene.height if scale == 1 else scene.height // scale
+    dialogue_box = (
+        12, 12, max(24, min(1010, frame_width - 12)),
+        max(50, min(235, frame_height - 12)))
 
     def refresh():
         if state['done']:
             root.destroy()
             return
+        index = state['dialogue_index']
         img = compose(scene, player, sprite, scale)
-        ImageDraw = __import__('PIL.ImageDraw', fromlist=['ImageDraw'])
-        ImageDraw.Draw(img).text((8, 8), 'arrows move / Q quits  (%d,%d)'
-                                 % (player.x, player.y), fill=(255, 255, 0))
+        if index is not None:
+            page = dialogue_pages[index]
+            img = compose_with_dialogue(
+                scene, player, sprite, page['lines'], scale, dialogue_box,
+                speaker=page['speaker'])
+        overlay_y = 8 if index is None else img.height - 20
+        ImageDraw.Draw(img).text(
+            (8, overlay_y), 'PORT VIEW — arrows: debug nudge / D: captured Kotar '
+            'page / Q: quit  (%d,%d)' % (player.x, player.y),
+            fill=(255, 255, 0))
         holder['img'] = ImageTk.PhotoImage(img)
         label.configure(image=holder['img'])
         root.update()
+        root.focus_force()
+
+    def show_kotar_page():
+        if not dialogue_pages:
+            return
+        old = state['dialogue_index']
+        state['dialogue_index'] = (
+            0 if old is None else (old + 1) % len(dialogue_pages))
+        refresh()
+
+    def quit_viewer():
+        state['done'] = True
+        refresh()
 
     def on_key(event):
-        k = (event.keysym or '').lower()
-        if k == 'q':
-            state['done'] = True
-        elif k in KEYMAP:
-            player.step(*KEYMAP[k])
+        key = (event.keysym or '').lower()
+        if key == 'q':
+            quit_viewer()
+        elif key == 'd':
+            show_kotar_page()
+        elif key in KEYMAP:
+            player.step(*KEYMAP[key])
             refresh()
 
-    root.bind('<Key>', on_key)
-    os.makedirs(out_dir, exist_ok=True)
+    root.bind_all('<Key>', on_key)
+    tkinter.Button(root, text='Show captured Kotar checkpoint',
+                   command=show_kotar_page).pack()
+    tkinter.Button(root, text='Quit viewer', command=quit_viewer).pack()
+
+    root.focus_force()
+    output_dir = _project_output_dir(out_dir)
+    os.makedirs(output_dir, exist_ok=True)
     compose(scene, player, sprite, scale).save(
-        os.path.join(out_dir, 'play_start.png'))
+        os.path.join(output_dir, 'play_start.png'))
     refresh()
     root.mainloop()
     compose(scene, player, sprite, scale).save(
-        os.path.join(out_dir, 'play_last.png'))
+        os.path.join(output_dir, 'play_last.png'))
     return player
 
+
+def _project_output_dir(path):
+    from pathlib import Path
+    from automation.host_paths import immutable_input_roots
+
+    output = Path(path).expanduser().resolve()
+    project = Path(_REPO).resolve()
+    if not output.is_relative_to(project):
+        raise ValueError('output must stay inside the resolved project root')
+    for key, root in immutable_input_roots().items():
+        protected = Path(root).resolve()
+        if output == protected or output.is_relative_to(protected):
+            raise ValueError('output overlaps immutable input %s' % key)
+    return os.fspath(output)
+
+
+def _observed_kotar_pages(pak_levels, pak_sdb, level):
+    """Resolve the two captured type-12 checkpoints; no dialogue VM is claimed."""
+    import json
+    from interaction import dialogue_phrase_keys, type12_dialogue_keys
+
+    if level.lower() != 'l1_3':
+        return []
+    fixture_path = os.path.join(_REPO, 'evidence', 'scenarios',
+                                'startup-kotar.json')
+    with open(fixture_path, encoding='utf-8') as stream:
+        fixture = json.load(stream)
+    native = fixture['native']
+    if native.get('status') != 'PROVEN_RUNTIME':
+        raise ValueError('Kotar checkpoint lacks native runtime provenance')
+    records = [
+        ('captured Kotar checkpoint 1/2', native['type12_record'],
+         native['checkpoint']),
+        ('captured Kotar checkpoint 2/2',
+         native['followup_checkpoint']['type12_record'],
+         native['followup_checkpoint']),
+    ]
+    pages = []
+    for index, (title, record_data, checkpoint) in enumerate(records):
+        record = (bytes.fromhex(record_data['record_prefix_hex'])
+                  + bytes.fromhex(record_data['reply_entries_hex']))
+        phrase_key, reply_keys = type12_dialogue_keys(record)
+        expected_phrase = record_data.get('phrase_key')
+        if expected_phrase is not None and phrase_key != int(expected_phrase, 0):
+            raise ValueError('%s phrase key disagrees with captured bytes' % title)
+        expected_replies = record_data.get('reply_keys_offered')
+        if expected_replies is not None and [
+                hex(key) for key in reply_keys] != expected_replies:
+            raise ValueError('%s reply keys disagree with captured bytes' % title)
+        selected = record_data.get('selected_reply_key')
+        if selected is not None and int(selected, 0) not in reply_keys:
+            raise ValueError('%s selected reply is not offered' % title)
+
+        rows = dialogue_phrase_keys(pak_levels, pak_sdb, level, record)
+        if len(rows) != 1 + len(reply_keys) or any(row[2] is None for row in rows):
+            raise ValueError('%s keys did not resolve to SDB text' % title)
+        speakers = {row[0] for row in rows}
+        if len(speakers) != 1:
+            raise ValueError('%s record resolved inconsistent speakers' % title)
+        lines = [row[2] for row in rows]
+        if index == 0 and '%%HeroName' in lines[0]:
+            observed = ' '.join(checkpoint['visible_text'][0].split())
+            if 'Вертас' not in observed:
+                raise ValueError('captured player name is unavailable for substitution')
+            lines[0] = lines[0].replace('%%HeroName .', 'Вертас.')
+            lines[0] = lines[0].replace('%%HeroName', 'Вертас')
+        pages.append({'title': title, 'speaker': next(iter(speakers)),
+                      'lines': lines,
+                      'keys': [phrase_key, *reply_keys]})
+    return pages
+
+
+def _smoke(scene, sprite, pages, output_dir, scale=4):
+    import hashlib
+    from pathlib import Path
+    from PIL import ImageChops, ImageStat
+
+    output_dir = _project_output_dir(output_dir)
+    os.makedirs(output_dir, exist_ok=True)
+    player = Player(scene, 2088, 1566)
+    background = compose(scene, None, None, scale)
+    frame = compose(scene, player, sprite, scale)
+    if frame.size != (scene.width // scale, scene.height // scale):
+        raise AssertionError('scaled frame dimensions disagree with scene')
+    if ImageChops.difference(background, frame).getbbox() is None:
+        raise AssertionError('player composition did not alter the real scene')
+    if not any(value > 0 for value in ImageStat.Stat(frame).stddev):
+        raise AssertionError('rendered scene is blank')
+
+    frame_path = os.path.join(output_dir, 'l1_3-scene-player.png')
+    frame.save(frame_path)
+    print('scene=%s source=authoritative_zlato2 size=%dx%d actors=%d '
+          'resolved_actors=%d' %
+          (scene.name, scene.width, scene.height, len(scene.persons),
+           sum(bool(person.get('res_name')) for person in scene.persons)))
+    print('frame=%s sha256=%s renderable=yes' %
+          (frame_path, hashlib.sha256(Path(frame_path).read_bytes()).hexdigest()))
+
+    for index, page in enumerate(pages):
+        dialogue = compose_with_dialogue(
+            scene, player, sprite, page['lines'], scale,
+            speaker=page['speaker'])
+        if ImageChops.difference(frame, dialogue).getbbox() is None:
+            raise AssertionError('dialogue checkpoint did not alter the frame')
+        path = os.path.join(output_dir, 'kotar-checkpoint-%d.png' % (index + 1))
+        dialogue.save(path)
+        print('%s speaker=%s keys=%s frame_sha256=%s' %
+              (page['title'], page['speaker'],
+               ','.join(hex(key) for key in page['keys']),
+               hashlib.sha256(Path(path).read_bytes()).hexdigest()))
+    print('playable resource smoke passed; process exits without game launch')
 
 def self_check(scene, out_dir=OUT_DIR):
     """Headless verification: scripted keys move the player, bounds hold."""
@@ -405,42 +554,54 @@ def controls(pak_scripts, level, scene):
     return lines
 
 
-if __name__ == '__main__':
-    from scene_render import Pak, load_scene
-    data = os.path.join(os.path.dirname(__file__), '..', 'runtime',
-                        'original-game', 'Data')
-    pak = Pak(os.path.join(data, 'levels.pak'))
-    # Bare run = the movement self-check on l1_3, matching the other modules.
-    # --slice needs a level whose persons yield lines passing the is_prose
-    # filter. l1_3 (the movement scene) yields none, so --slice defaults to
-    # l93_4.
-    #
-    # MEASURED OVER THE COMPLETE POPULATION, and it deflates what this panel
-    # can be: every scripts\dialogs\*.cs entry - all 555, all decoding
-    # without error - yields 79,633 tag strings, of which only 15 bear ANY
-    # Cyrillic (3+ Cyrillic letters, no length floor), and those are single
-    # words and proper nouns such as Eduardt, Ilon and Ovtsa - not utterances.
-    # Exactly ONE is sentence-length (len>=25 and 20+ Cyrillic letters): the
-    # Kotara line. The same single string is what build_index reaches, what the 11
-    # RS_StartDialog trigger files hold, and what a decompressed sweep of every
-    # pak locates in one file.
-    # **So this panel renders a VOICE-ASSET MANIFEST, not a text corpus: the
-    # thousands of tag-22 strings are .ogg voice paths and identifiers. An
-    # earlier version of this comment claimed 8 of 555 .cs files and 15 lines
-    # of prose; that is falsified by the measurement above.**
-    args = [a for a in sys.argv[1:] if not a.startswith('-')]
-    if args:
-        level = args[0]
-    elif '--slice' in sys.argv:
-        level = 'l93_4'
-    else:
-        level = 'l1_3'
-    scene = load_scene(pak, level, pak)
-    if '--play' in sys.argv:
-        play(scene)
-    elif '--slice' in sys.argv:
-        scripts = Pak(os.path.join(data, 'scripts.pak'))
+def main(argv=None):
+    import argparse
+    from scene_render import Pak, _appearance_paks, load_scene
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--play', action='store_true',
+                       help='open the port scene viewer (arrows are debug nudges)')
+    modes.add_argument('--slice', action='store_true',
+                       help='run the existing script-dialogue slice checks')
+    modes.add_argument('--smoke', action='store_true',
+                       help='render real l1_3 resources and captured Kotar pages')
+    parser.add_argument('--scale', type=int)
+    parser.add_argument('--output', default=OUT_DIR)
+    parser.add_argument('level', nargs='?')
+    args = parser.parse_args(argv)
+
+    scale = args.scale if args.scale is not None else (5 if args.play else 4)
+    if scale < 1:
+        parser.error('--scale must be a positive integer')
+    default_level = 'l93_4' if args.slice else 'l1_3'
+    level = args.level or default_level
+    if args.smoke and level.lower() != 'l1_3':
+        parser.error('--smoke is pinned to the recovered l1_3 checkpoint')
+
+    data = pak_data_dir()
+    levels = Pak(os.path.join(data, 'levels.pak'))
+    scripts, persons = _appearance_paks()
+    scene = load_scene(levels, level, levels, scripts_pak=scripts,
+                       persons_pak=persons)
+
+    if args.play:
+        pages = _observed_kotar_pages(
+            levels, Pak(os.path.join(data, 'sdb.pak')), level)
+        play(scene, scale, args.output, dialogue_pages=pages)
+    elif args.smoke:
+        pages = _observed_kotar_pages(
+            levels, Pak(os.path.join(data, 'sdb.pak')), level)
+        if len(pages) != 2:
+            raise RuntimeError('expected two record-backed Kotar checkpoints')
+        sprite = _player_sprite(Pak(os.path.join(data, 'engineres.pak')))
+        _smoke(scene, sprite, pages, args.output, scale)
+    elif args.slice:
         controls(scripts, level, scene)
         slice_check(scripts, level, scene)
     else:
         self_check(scene)
+
+
+if __name__ == '__main__':
+    main()

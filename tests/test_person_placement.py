@@ -17,8 +17,11 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
 
 from scene_render import load_scene, Pak, PERSON_UNIT       # noqa: E402
 
-BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                    '..', 'runtime', 'original-game', 'Data')
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _ROOT not in sys.path:
+    sys.path.insert(0, _ROOT)
+from automation.host_paths import resolve_host_path
+BASE = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
 # Scratch PNGs. Absolute, so the suite does not depend on the caller's cwd,
 # and kept inside the repo so no file escapes the project tree.
 TMP = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '.tmp')
@@ -969,7 +972,6 @@ from scene_render import Pak                    # noqa: E402
 from sdb_text import level_strings              # noqa: E402
 from sef_text import persons_of, parse_persons  # noqa: E402
 
-BASE = os.path.join(HERE, '..', 'runtime', 'original-game', 'Data')
 
 
 def test_sef_literary_name_is_the_sdb_binding():
@@ -1021,7 +1023,6 @@ sys.path.insert(0, os.path.join(HERE, '..', 'replay'))
 from scene_render import Pak                       # noqa: E402
 from sef_text import level_inhabitants            # noqa: E402
 
-BASE = os.path.join(HERE, '..', 'runtime', 'original-game', 'Data')
 LEVELS = ('l93_4', 'l1_3', 'l6_2')
 
 
@@ -1325,7 +1326,7 @@ def test_anim_elapsed_advances_rendered_person_cells():
     import scene_render as S
     from scene_render import Pak, load_scene, render
     import os
-    base = os.path.join('runtime', 'original-game', 'Data')
+    base = BASE
     lv = Pak(os.path.join(base, 'levels.pak'))
     sc = load_scene(lv, 'l93_4', lv)
     S.ANIM_ELAPSED = None

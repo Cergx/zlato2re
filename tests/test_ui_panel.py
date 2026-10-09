@@ -20,7 +20,11 @@ sys.path.insert(0, os.path.join(HERE, '..', 'replay'))
 from pak_reader import Pak  # noqa: E402
 from ui_panel import load_ui, parse_objects, rect_of  # noqa: E402
 
-BASE = os.path.join(HERE, '..', 'runtime', 'original-game', 'Data')
+_ROOT = os.path.dirname(HERE)
+if _ROOT not in sys.path:
+    sys.path.insert(0, _ROOT)
+from automation.host_paths import resolve_host_path
+BASE = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
 
 
 def scripts_pak():
@@ -82,7 +86,7 @@ class TestUiPanel(unittest.TestCase):
             o.get('OBJECT_TYPE') for o in objs),
             {'GUI_SIMPLE_BUTTON': 43, 'GUI_CHECK_BUTTON': 14,
              'GUI_DD_CONTAINER': 7})
-        base = os.path.join(HERE, '..', 'runtime', 'original-game', 'Data')
+        base = BASE
         from pak_reader import Pak as _Pak
         ep = _Pak(os.path.join(base, 'engineres.pak'))
         low = {k.lower() for k in ep.by_name}
@@ -109,7 +113,7 @@ class TestUiPanel(unittest.TestCase):
                   '45': ('identifying', 'identification'),
                   '46': ('charging', 'charging'),
                   '47': ('rem_curse', 'take_off_curse')}
-        base = os.path.join(HERE, '..', 'runtime', 'original-game', 'Data')
+        base = BASE
         from pak_reader import Pak as _Pak
         sop = _Pak(os.path.join(base, 'sounds.pak'))
         for bid, (sound, flag) in expect.items():
@@ -131,7 +135,7 @@ class TestUiPanel(unittest.TestCase):
         """
         from ui_panel import render_panel, slots_of, rect_of, containers_of, load_ui
         from pak_reader import Pak
-        base = os.path.join(HERE, '..', 'runtime', 'original-game', 'Data')
+        base = BASE
         sp = Pak(os.path.join(base, 'scripts.pak'))
         ip = Pak(os.path.join(base, 'items.pak'))
         import struct

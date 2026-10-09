@@ -11,7 +11,11 @@ import sys
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BASE = os.path.join(HERE, '..', 'runtime', 'original-game', 'Data')
+_ROOT = os.path.dirname(HERE)
+if _ROOT not in sys.path:
+    sys.path.insert(0, _ROOT)
+from automation.host_paths import resolve_host_path
+BASE = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
 TMP = os.path.normpath(os.path.join(HERE, '..', '.tmp'))
 os.makedirs(TMP, exist_ok=True)
 sys.path.insert(0, os.path.join(HERE, '..', 'replay'))

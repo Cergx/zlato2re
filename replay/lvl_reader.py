@@ -100,8 +100,9 @@ def _self_check():
     import sys
     sys.path.insert(0, os.path.dirname(__file__))
     from pak_reader import Pak
+    from host_data import pak_data_dir
 
-    data_dir = os.path.join(os.path.dirname(__file__), '..', 'runtime', 'original-game', 'Data')
+    data_dir = pak_data_dir()
     paks = []
     for archive in ('levels.pak', 'levels.update.3.pak'):
         p = os.path.join(data_dir, archive)

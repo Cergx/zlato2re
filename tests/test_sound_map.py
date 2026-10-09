@@ -19,7 +19,11 @@ from sound_map import (anim_sfx, dialogue_lines, load_locimages,  # noqa: E402
                        vo_for_dialogue_ref, vo_for_sef_resource)
 from pak_reader import Pak  # noqa: E402
 
-BASE = os.path.join(HERE, '..', 'runtime', 'original-game', 'Data')
+_ROOT = os.path.dirname(HERE)
+if _ROOT not in sys.path:
+    sys.path.insert(0, _ROOT)
+from automation.host_paths import resolve_host_path
+BASE = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
 
 
 def sounds_pak():

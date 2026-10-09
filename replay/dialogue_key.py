@@ -70,8 +70,9 @@ class DialogueResolver:
 
 def self_check():
     import os
-    data = os.path.join(os.path.dirname(__file__), '..', 'runtime',
-                        'original-game', 'Data')
+    from host_data import pak_data_dir
+
+    data = pak_data_dir()
     sp = Pak(os.path.join(data, 'scripts.pak'))
     lp = Pak(os.path.join(data, 'levels.pak'))
     r = DialogueResolver(sp)

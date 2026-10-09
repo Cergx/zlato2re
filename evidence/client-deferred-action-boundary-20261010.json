@@ -1,0 +1,39 @@
+{
+  "claim": "One bounded, positive-controlled static attempt did not identify the exact world consumer of the deferred action. The route remains OPEN at the runtime-populated indexed-element vtable slot +0x0C; this is not a claim that no consumer exists.",
+  "status": "OPEN_BOUNDARY (bounded static attempt closed; exact consumer UNKNOWN)",
+  "derived_from": [
+    "runtime/disposable/base/game/Client.dll (sha256 fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16)",
+    "runs/20261009T183915Z-final-deferred-consumer/diagnostics/ghidra-headless-output.txt",
+    "runs/20261009T183915Z-final-deferred-consumer/diagnostics/producer-function-dump.txt",
+    "runs/20261009T150507Z-deferred-action-static-census/diagnostics/frame-tail-dump.txt",
+    "runs/20261009T160358Z-host-deferred-action-boundary/continuation-iter556.txt"
+  ],
+  "bounded_static_attempt": {
+    "method": "Ghidra 12.1.2 headless listing census over Client.dll plus exact function decompilation for the context/list constructor and known field positive control. The census covered 282795 instructions at image base 0x12000000.",
+    "positive_control": "PASS: the listing census recovered the known +0x3D8/+0x3DC/+0x3E0 accesses in FUN_120C8E68. The exact hits include 0x120C91AD (+0x3D8), 0x120C9100 (+0x3DC), and 0x120C9094 (+0x3E0). The bounded producer dump also recovered FUN_120C6870 and the known FUN_120C7358 writer at +0x430.",
+    "census_counts": {
+      "+0x3D8": 81,
+      "+0x3DC": 75,
+      "+0x3E0": 83
+    },
+    "dispatch_proven": "FUN_120C8E68 at 0x120C91C2 issues the indirect element-vtable slot +0x0C call after obtaining indexed pointers from context list storage at +0x3D8 and using adjacent list/count state at +0x3DC/+0x3E0. The exact element pointer/vptr is runtime-populated and the concrete call target is not statically resolved.",
+    "list_storage_proven": "FUN_120C6870 allocates 0x400 bytes for the indexed pointer array and initializes its capacity to 0x100; the constructor does not provide a concrete static element vtable for the entries. The exact entry objects/targets are populated outside the bounded constructor evidence."
+  },
+  "ruled_out_within_scope": [
+    "The inspected immediate host connection/status continuation is not established as the deferred-action world consumer: it dispatches through the host/client continuation already documented in iter556 and reads Client context +0x598, while FUN_120C86B8 checks mode 0x13 and clears the queue without consuming +0x428..+0x430.",
+    "No exact constructor-to-element-vtable-to-slot-target chain was statically resolved from the runtime-populated list in this attempt."
+  ],
+  "not_ruled_out": [
+    "A runtime-created list entry may implement the consumer.",
+    "Other host or Client routes may alias the deferred-action fields; this attempt does not establish global absence."
+  ],
+  "reopen_only_if": [
+    "A safely captured concrete indexed element pointer and vptr at FUN_120C8E68's slot +0x0C call during a deferred-action event, followed by a target read/alias of Client context +0x424..+0x430.",
+    "Direct static dataflow proving a concrete list element target reads or aliases Client context +0x424..+0x430."
+  ],
+  "explicit_nonclaims": [
+    "No exact deferred-action world consumer was found.",
+    "No claim that movement semantics are recovered.",
+    "No runtime probe, game launch, or gameplay RE was performed in this bounded attempt."
+  ]
+}

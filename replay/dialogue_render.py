@@ -77,8 +77,8 @@ def render_text(result, width=72):
 
 def self_check():
     """Assert the chain end to end on a real file from the real archive."""
-    base = os.path.join(os.path.dirname(__file__), '..', 'runtime',
-                        'original-game', 'Data')
+    from host_data import pak_data_dir
+    base = pak_data_dir()
     pak = Pak(os.path.join(base, 'scripts.pak'))
     keys = [e.name for e in pak.entries if e.name.lower().endswith('.cs')]
     assert len(keys) == 555, 'expected 555 .cs entries, got %d' % len(keys)

@@ -97,8 +97,11 @@ class Pak:
 
 def _self_check():
     import os
-    base = os.path.join(os.path.dirname(__file__), '..', 'runtime', 'original-game', 'Data')
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from host_data import pak_data_dir
 
+    base = pak_data_dir()
     checked = 0
     # Independently measured facts: entry counts, first entries, and that the first
     # entry's data offset equals the index end.
@@ -114,7 +117,8 @@ def _self_check():
         assert p.entries[0].name == want_first, (archive, p.entries[0].name)
         blob = p.read(want_first)
         assert len(blob) == p.by_name[want_first].usize
-        print('%-16s %5d entries  first=%-40s %6d bytes OK' % (archive, len(p), want_first, len(blob)))
+        print('%-16s %5d entries  first=%-40s %6d bytes OK' %
+              (archive, len(p), want_first, len(blob)))
 
     # Cross-check one named entry against its independently measured uncompressed size.
     path = os.path.join(base, 'scripts.pak')
@@ -125,7 +129,8 @@ def _self_check():
             blob = p.read(key)
             assert len(blob) == 3710, (key, len(blob))
             checked += 1
-            print('cross-check %-32s a=%d decompressed=%d OK' % (key, p.by_name[key].usize, len(blob)))
+            print('cross-check %-32s a=%d decompressed=%d OK' %
+                  (key, p.by_name[key].usize, len(blob)))
 
     # A missing Data dir must NOT read as a green check.
     assert checked, 'no archives found under %s - nothing was verified' % base
