@@ -5381,7 +5381,7 @@
   "RUNTIME__KOTAR_TYPE12_STAGE2_VISIBLE_REPLY_31B4_20261009": {
     "status": "PROVEN_RUNTIME",
     "confidence": "PROVEN_RUNTIME",
-    "claim": "One observed route showed reply 0x31B4 after seven screenshot-gated down-arrow drags while the 0x31B3 type-12 record remained offered and 0x3AAD was not visible; no branch was selected. A repeat route reached the same record with focus passed, but seven drags did not show the reply line, so the visual gate was rejected and no selection input was sent. 0x31B4 is observed renderable, but seven drags is not a reproducible visibility rule. The earlier selection attempt failed before input at the GX-Class focus gate.",
+    "claim": "One observed route showed reply 0x31B4 after seven screenshot-gated down-arrow drags while the 0x31B3 type-12 record remained offered and 0x3AAD was not visible; no branch was selected. A repeat route reached the same record with focus passed, but seven drags did not show the reply line, so the visual gate was rejected and no selection input was sent. The latest per-input screenshot-reviewed route showed 0x31B4 after click 7 with the paired 0x31B3 record gate passing at both Client.dll sites; one 0x31B4 input was sent only after those gates, and a renderable next-dialogue screen was captured. The probe's 180-second debugger event-loop bound expired before the required post-selection type-12 record could be verified at both sites. No resulting record is claimed; seven clicks is not established as a deterministic visibility rule. The earlier selection attempt failed before input at the GX-Class focus gate.",
     "run_id": "20261009T053824Z-kotar-stage2-reply-visibility",
     "capture_status": "OBSERVED",
     "client_binary": {
@@ -5592,12 +5592,130 @@
         "legacy_zlato2": "c4b020eb848b46e9dd77200db0aa082ca839b8a0efd4d3f00b266fd7c0266caa"
       }
     },
+    "latest_gated_selection_attempt": {
+      "run_id": "kotar-stage2-visual-selection-iter544b",
+      "status": "POST_SELECTION_TYPE12_UNVERIFIED",
+      "stage2_record_gate": {
+        "record_ptr": "0x1af184",
+        "phrase_key": "0x31b3",
+        "reply_keys_offered": [
+          "0x31b4",
+          "0x3aad"
+        ],
+        "reply_entries_hex": "b4310000ad3a0000",
+        "same_record_pointer_at_both_sites": true,
+        "sites": [
+          "0x120a0f9c",
+          "0x120c706c"
+        ]
+      },
+      "scroll_sequence": [
+        {
+          "click": 1,
+          "screenshot": "runs/kotar-stage2-visual-selection-iter544b/screenshots/step-006-kotar-stage2-after-scroll.png",
+          "sha256": "061ddcd1eff79de842338fe38c3f26fb3e5c55b880ddd9222871a15fb95ada0b",
+          "reply_visible": false
+        },
+        {
+          "click": 2,
+          "screenshot": "runs/kotar-stage2-visual-selection-iter544b/screenshots/step-008-kotar-stage2-scroll-2-after.png",
+          "sha256": "4d7d0cd5d6d2a8dbae448d4ae1e0046fbf77eb85d9c36f3ed528c89c0dedf5e6",
+          "reply_visible": false
+        },
+        {
+          "click": 3,
+          "screenshot": "runs/kotar-stage2-visual-selection-iter544b/screenshots/step-010-kotar-stage2-scroll-3-after.png",
+          "sha256": "5c7dce4d190a88c4ec3bcfdea0f25c5446789d99fa7753626d7008351cea1676",
+          "reply_visible": false
+        },
+        {
+          "click": 4,
+          "screenshot": "runs/kotar-stage2-visual-selection-iter544b/screenshots/step-012-kotar-stage2-scroll-4-after.png",
+          "sha256": "c8bf30de16fe5cb7365ddda2260e456959479fcb16df75afd948f9c109830f06",
+          "reply_visible": false
+        },
+        {
+          "click": 5,
+          "screenshot": "runs/kotar-stage2-visual-selection-iter544b/screenshots/step-014-kotar-stage2-scroll-5-after.png",
+          "sha256": "e378343231ab489bf68328315629f7d6a784650fc9b29723d5f6e3e3c0ce579d",
+          "reply_visible": false
+        },
+        {
+          "click": 6,
+          "screenshot": "runs/kotar-stage2-visual-selection-iter544b/screenshots/step-016-kotar-stage2-scroll-6-after.png",
+          "sha256": "293d740187b132c0fbd2f604891b1b87043be8606c1fe07ffbd043c82efa39f3",
+          "reply_visible": false
+        },
+        {
+          "click": 7,
+          "screenshot": "runs/kotar-stage2-visual-selection-iter544b/screenshots/step-018-kotar-stage2-scroll-7-after.png",
+          "sha256": "5c45ec380f3a0fac919c885d97741535466e7b0b2a9599eb90ef734aa7bc6bb1",
+          "reply_visible": true
+        }
+      ],
+      "visible_reply": {
+        "key": "0x31b4",
+        "text": "И я - один из этих трех да?",
+        "scroll_number": 7,
+        "manually_confirmed": true,
+        "selection_screenshot": "runs/kotar-stage2-visual-selection-iter544b/screenshots/step-025-kotar-stage2-reply-31b4-before.png",
+        "selection_screenshot_sha256": "83d5428822c53fea291d3c8b41717c5b5f4bb3271cd435f0ae8c018daf8d4784"
+      },
+      "selection_input": {
+        "reply_key": "0x31b4",
+        "client_point": [
+          330,
+          700
+        ],
+        "count": 1,
+        "utc": "2026-10-09T07:13:47.760270+00:00"
+      },
+      "post_selection_screen": {
+        "status": "RENDERABLE",
+        "screenshot": "runs/kotar-stage2-visual-selection-iter544b/screenshots/step-026-kotar-stage3-after-31b4.png",
+        "sha256": "129468b579e725e4660891ca7eb62ca3676be19b979b5f7c0d13df29539737e5"
+      },
+      "post_selection_type12_record": {
+        "status": "NOT_CAPTURED",
+        "required_sites": [
+          "0x120a0f9c",
+          "0x120c706c"
+        ],
+        "debugger_error": "debug event loop exceeded 180-second bound"
+      },
+      "cleanup": {
+        "debugger_detached": true,
+        "code_bytes_restored": true,
+        "thread_contexts_restored": true,
+        "hkcu_restored": true,
+        "disposable_reset_after": true,
+        "baseline_hashes_match": true,
+        "external_writes": false,
+        "no_disposable_orphans": true,
+        "configured_inputs_unchanged": {
+          "authoritative_zlato2": true,
+          "authoritative_dxwnd": true,
+          "legacy_zlato2": true
+        }
+      },
+      "source_artifacts": [
+        "runs/kotar-stage2-visual-selection-iter544b/manifest.json",
+        "runs/kotar-stage2-visual-selection-iter544b/probe_result.json",
+        "runs/kotar-stage2-visual-selection-iter544b/probe_type12.py"
+      ]
+    },
     "derived_from": [
       "runs/20261009T053824Z-kotar-stage2-reply-visibility/manifest.json",
       "runs/20261009T053824Z-kotar-stage2-reply-visibility/screenshots/step-018-kotar-stage2-scroll-7-after.png",
       "runs/20261009T061625.327800Z-kotar-stage2-select-31b4-retry-5e3a9a/manifest.json",
       "runs/20261009T061625.327800Z-kotar-stage2-select-31b4-retry-5e3a9a/screenshots/step-018-kotar-stage2-scroll-7-after.png",
       "runs/20261009T054750Z-kotar-stage2-select-31b4/manifest.json",
+      "runs/kotar-stage2-visual-selection-iter544b/manifest.json",
+      "runs/kotar-stage2-visual-selection-iter544b/probe_result.json",
+      "runs/kotar-stage2-visual-selection-iter544b/probe_type12.py",
+      "runs/kotar-stage2-visual-selection-iter544b/screenshots/step-018-kotar-stage2-scroll-7-after.png",
+      "runs/kotar-stage2-visual-selection-iter544b/screenshots/step-025-kotar-stage2-reply-31b4-before.png",
+      "runs/kotar-stage2-visual-selection-iter544b/screenshots/step-026-kotar-stage3-after-31b4.png",
       "evidence/scenarios/startup-kotar.json"
     ]
   }

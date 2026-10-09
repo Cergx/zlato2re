@@ -3916,9 +3916,9 @@
     "why": "the validator's lesson-loss guard compares the working state file against git HEAD. Once a lossy edit is COMMITTED, HEAD itself contains the loss and the comparison passes forever. These counters are the independent anchor: they live in the evidence file, only ever increase, and the validator requires the state file to meet or exceed them.",
     "state_max_lesson": 133,
     "state_lesson_count": 132,
-    "recorded_at_iteration": 543,
+    "recorded_at_iteration": 544,
     "rule": "increment only; if the state file legitimately loses lessons, raise a new evidence file rather than lowering this",
-    "raise_history": "raised from 68 to 98 (count 67 -> 97); then 98 to 131 (count 97 -> 130). Iteration header advanced 537 -> 538 after dialogue-route correction; advanced 538 -> 539 after static host-to-Client type-12 dialogue trace correction; advanced 539 -> 540 after adding type-12 runtime observation method lessons 132-133; advanced 540 -> 541 after recording the 0x31AD selection and paired 0x31B3 record; advanced 541 -> 542 after the page progression exposed visible 0x31B4; advanced 542 -> 543 after the repeat route failed the visible-reply gate and no stage-two selection was sent."
+    "raise_history": "raised from 68 to 98 (count 67 -> 97); then 98 to 131 (count 97 -> 130). Iteration header advanced 537 -> 538 after dialogue-route correction; advanced 538 -> 539 after static host-to-Client type-12 dialogue trace correction; advanced 539 -> 540 after adding type-12 runtime observation method lessons 132-133; advanced 540 -> 541 after recording the 0x31AD selection and paired 0x31B3 record; advanced 541 -> 542 after the page progression exposed visible 0x31B4; advanced 542 -> 543 after the repeat route failed the visible-reply gate and no stage-two selection was sent; advanced 543 -> 544 after the per-input visual gate passed, one 0x31B4 input produced a next-screen capture, but the 180-second debugger event-loop bound prevented the post-selection type-12 record."
   },
   "cs_compiled_dialogue_format": {
     "status": "PROVEN_STATIC - it is a SERIALISED RECORD STREAM, not a virtual machine",
