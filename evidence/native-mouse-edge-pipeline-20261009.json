@@ -1,0 +1,170 @@
+{
+  "schema": "zlato2.native-mouse-input-edge-pipeline.v1",
+  "claim": "GoldenLand.exe's host input container samples DirectInput mouse buttons, derives distinct press/release flags, and exposes them through six vtable getters; the first consumer/action dispatch remains an unresolved indirect receiver boundary.",
+  "status": "PROVEN_STATIC",
+  "recorded_at": "2026-10-09",
+  "recorded_at_iteration": 552,
+  "source": {
+    "binary": "configured authoritative_zlato2/GoldenLand.exe",
+    "binary_sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+    "image_base": "0x00400000",
+    "analysis_method": "Section-mapped tools.pe_map.load/u32 against the configured executable; static ranges reused from the existing full disassembly; no raw-byte scan.",
+    "disassembly_artifact": "evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+    "disassembly_sha256": "79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+    "positive_controls": [
+      {
+        "vtable": "0x0047FCE0+0x08",
+        "target": "0x0040A518",
+        "control": "known container message adapter"
+      },
+      {
+        "vtable": "0x0047FCE0+0x70",
+        "target": "0x0040A67C",
+        "control": "known keyboard state poll/reconciliation"
+      },
+      {
+        "vtable": "0x0047FCE0+0x74",
+        "target": "0x0040AD04",
+        "control": "known mouse state poller"
+      },
+      {
+        "runtime_record": "evidence/native-input-poller-40ad7c-runtime-9336.json",
+        "control": "existing idle runtime hit at GetDeviceState callsite 0x0040ADD5; no input was sent"
+      }
+    ]
+  },
+  "pipeline": {
+    "message_adapter": {
+      "entry": "0x0040A518",
+      "handled_messages": {
+        "0x0203 WM_LBUTTONDBLCLK": "sets F64=1 and F58=1",
+        "0x0206 WM_RBUTTONDBLCLK": "sets F64=1 and F60=1",
+        "0x0209 WM_MBUTTONDBLCLK": "sets F64=1 and F5C=1"
+      },
+      "ordinary_left_down": "WM_LBUTTONDOWN 0x0201 follows the Client WndProc default route to USER32!DefWindowProcA; it is not this adapter's ordinary click/hit-test path.",
+      "source_record": "evidence/native-message-adapter-40a518.json"
+    },
+    "pollers": {
+      "0x0040A67C": "keyboard binding poll/reconciliation: uses the device at this+0xF90 and a 0x100-byte state buffer; not the mouse poller",
+      "0x0040AD04": "mouse poll/reconciliation: uses DirectInput device at this+0xF8C and calls GetDeviceState at 0x0040ADD5 with cbData=0x10 and destination this+0xF20"
+    },
+    "button_state": {
+      "prior_sample": "this+0xF10..0xF1F; poller copies the previous this+0xF20 16-byte state here before the new GetDeviceState call",
+      "current_sample": "this+0xF20..0xF2F",
+      "button_bytes": {
+        "left": {
+          "previous": "+0xF1C",
+          "current": "+0xF2C"
+        },
+        "right": {
+          "previous": "+0xF1D",
+          "current": "+0xF2D"
+        },
+        "middle": {
+          "previous": "+0xF1E",
+          "current": "+0xF2E"
+        }
+      },
+      "pressed_test": "current sample bit 0x80 set while prior sample bit 0x80 clear",
+      "released_test": "prior sample bit 0x80 set while current sample bit 0x80 clear",
+      "latch_effect": "When a button's corresponding double-click latch is nonzero, both derived transition flags for that button are zeroed in this poller."
+    },
+    "cursor_state": {
+      "current": "this+0xF94 (client X), this+0xF98 (client Y), sampled through GetCursorPos and ScreenToClient after successful GetDeviceState",
+      "previous": "this+0xF9C, this+0xFA0",
+      "changed_flag": "this+0xF68 is set when either current coordinate differs from the previous sample"
+    }
+  },
+  "accessor_map": {
+    "edge_getters": [
+      {
+        "slot": "+0x50",
+        "target": "0x0040C340",
+        "field": "+0xF40",
+        "meaning": "left release",
+        "return": "normalized 0/1"
+      },
+      {
+        "slot": "+0x54",
+        "target": "0x0040C32C",
+        "field": "+0xF44",
+        "meaning": "middle release",
+        "return": "normalized 0/1"
+      },
+      {
+        "slot": "+0x58",
+        "target": "0x0040C318",
+        "field": "+0xF48",
+        "meaning": "right release",
+        "return": "normalized 0/1"
+      },
+      {
+        "slot": "+0x5C",
+        "target": "0x0040C304",
+        "field": "+0xF4C",
+        "meaning": "left press",
+        "return": "normalized 0/1"
+      },
+      {
+        "slot": "+0x60",
+        "target": "0x0040C2F0",
+        "field": "+0xF50",
+        "meaning": "middle press",
+        "return": "normalized 0/1"
+      },
+      {
+        "slot": "+0x64",
+        "target": "0x0040C2DC",
+        "field": "+0xF54",
+        "meaning": "right press",
+        "return": "normalized 0/1"
+      }
+    ],
+    "cursor_getters": [
+      {
+        "slot": "+0x1C",
+        "target": "0x0040C3B4",
+        "field": "+0xF94",
+        "meaning": "client X"
+      },
+      {
+        "slot": "+0x20",
+        "target": "0x0040C3AC",
+        "field": "+0xF98",
+        "meaning": "client Y"
+      }
+    ],
+    "double_click_latches": {
+      "+0xF58": "left",
+      "+0xF60": "right",
+      "+0xF5C": "middle"
+    }
+  },
+  "indirect_boundary": {
+    "input_vtable": "0x0047FCE0",
+    "update_wrapper": {
+      "slot": "+0x6C",
+      "target": "0x0040B21C",
+      "body": "calls this-vtable +0x70 (0x0040A67C), then +0x74 (0x0040AD04)"
+    },
+    "caller_identity": "The existing +0x74 census has only the internal wrapper call at 0x0040B22A and two slot-offset collisions at 0x00411C80 (global [0x0046D858], with arguments) and 0x00415038 (global [0x0046D830], with arguments). No external receiver is proven to have vptr 0x0047FCE0; the runtime poller's recorded stack has unknown frames.",
+    "consumer_or_hit_test": "NOT IDENTIFIED",
+    "stop_point": "The edge/cursor writers and input-container getter methods are exact; receiver identity at the downstream virtual dispatch and the action/hit-test consumer remain unresolved. Do not infer that a same-offset call on another object is an input-container getter.",
+    "supporting_records": [
+      "evidence/native-input-slot74-callers-20260915.json",
+      "evidence/native-input-vtable-provenance-20260915.json",
+      "evidence/native-input-getter-callsites.json",
+      "evidence/native-client-slot44-4c-handoff-20260916.json",
+      "evidence/native-input-poller-40ad7c-runtime-9336.json"
+    ]
+  },
+  "references": [
+    "evidence/native-input-vtable-47fce0.json",
+    "evidence/native-message-adapter-40a518.json",
+    "evidence/native-input-directinput-state-20260916.json",
+    "evidence/native-input-directinput-mouse-format-20260916.json",
+    "evidence/native-input-polling-predicates-20260915.json",
+    "evidence/native-client-ordinary-click-defwindowproca.json",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt"
+  ]
+}
