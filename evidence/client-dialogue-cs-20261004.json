@@ -5381,7 +5381,7 @@
   "RUNTIME__KOTAR_TYPE12_STAGE2_VISIBLE_REPLY_31B4_20261009": {
     "status": "PROVEN_RUNTIME",
     "confidence": "PROVEN_RUNTIME",
-    "claim": "After the visible 0x31AD selection, the observed 0x31B3 dialogue record remained unchanged while the dialogue scrollbar advanced the paragraph. After seven screenshot-gated down-arrow drags, reply 0x31B4 became visibly rendered and matched the offered type-12 key. The other offered key 0x3AAD was not visible in that screenshot; no branch was selected. A subsequent selection attempt stopped before input because the disposable GX-Class focus gate failed.",
+    "claim": "One observed route showed reply 0x31B4 after seven screenshot-gated down-arrow drags while the 0x31B3 type-12 record remained offered and 0x3AAD was not visible; no branch was selected. A repeat route reached the same record with focus passed, but seven drags did not show the reply line, so the visual gate was rejected and no selection input was sent. 0x31B4 is observed renderable, but seven drags is not a reproducible visibility rule. The earlier selection attempt failed before input at the GX-Class focus gate.",
     "run_id": "20261009T053824Z-kotar-stage2-reply-visibility",
     "capture_status": "OBSERVED",
     "client_binary": {
@@ -5532,6 +5532,39 @@
         }
       }
     },
+    "replication_check": {
+      "run_id": "20261009T061625.327800Z-kotar-stage2-select-31b4-retry-5e3a9a",
+      "status": "VISIBLE_REPLY_NOT_REPRODUCED",
+      "source_manifest": "runs/20261009T061625.327800Z-kotar-stage2-select-31b4-retry-5e3a9a/manifest.json",
+      "foreground_gate_passed": true,
+      "scroll_actions": 7,
+      "screenshot": "runs/20261009T061625.327800Z-kotar-stage2-select-31b4-retry-5e3a9a/screenshots/step-018-kotar-stage2-scroll-7-after.png",
+      "screenshot_sha256": "35f4f47ac77de5498924d42f63525b0192a74d114eab305f39994dfccd4016ce",
+      "visible_reply_in_screenshot": false,
+      "visual_observation": "The screenshot shows the paragraph only; the expected 0x31b4 reply line is absent.",
+      "manual_gate_status": "REJECTED_VISUAL_GATE",
+      "record_ptr": "0x1af184",
+      "phrase_key": "0x31b3",
+      "reply_keys_offered": [
+        "0x31b4",
+        "0x3aad"
+      ],
+      "same_record_pointer_at_both_sites": true,
+      "selected_reply_key": null,
+      "selection_input_sent": false,
+      "cleanup": {
+        "hkcu_restored": true,
+        "disposable_reset_after": true,
+        "baseline_hashes_match": true,
+        "external_writes": false,
+        "no_disposable_orphans": true,
+        "configured_inputs_unchanged": {
+          "authoritative_zlato2": true,
+          "authoritative_dxwnd": true,
+          "legacy_zlato2": true
+        }
+      }
+    },
     "cleanup_and_integrity": {
       "debugger_detached": true,
       "code_bytes_restored": {
@@ -5562,6 +5595,8 @@
     "derived_from": [
       "runs/20261009T053824Z-kotar-stage2-reply-visibility/manifest.json",
       "runs/20261009T053824Z-kotar-stage2-reply-visibility/screenshots/step-018-kotar-stage2-scroll-7-after.png",
+      "runs/20261009T061625.327800Z-kotar-stage2-select-31b4-retry-5e3a9a/manifest.json",
+      "runs/20261009T061625.327800Z-kotar-stage2-select-31b4-retry-5e3a9a/screenshots/step-018-kotar-stage2-scroll-7-after.png",
       "runs/20261009T054750Z-kotar-stage2-select-31b4/manifest.json",
       "evidence/scenarios/startup-kotar.json"
     ]

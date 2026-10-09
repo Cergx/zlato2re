@@ -230,6 +230,118 @@ def run(scenario, data_dir):
                     or attempt['inputs_sent'] != 0 or attempt['gates_passed']
                     or attempt['error'] != 'RuntimeError: could not focus the disposable GX-Class window'):
                 raise ValueError('stage-2 selection attempt does not preserve the focus-gate failure')
+            replication = page_progression.get('replication_check')
+            if replication is not None:
+                replication_manifest_path = (ROOT / replication['run_manifest']).resolve()
+                if not replication_manifest_path.is_relative_to(ROOT):
+                    raise ValueError('replication run manifest outside project')
+                replication_manifest = json.loads(
+                    replication_manifest_path.read_text(encoding='utf-8'))
+                gate = replication_manifest.get('manual_stage2_selection_gate', {})
+                observed = gate.get('record', {})
+                observed_record = observed.get('record', {})
+                replication_keys = [hex(key) for key in page_replies]
+                if (replication['run_id'] != replication_manifest_path.parent.name
+                        or replication_manifest.get('status') != 'STOPPED_AT_MANUAL_VISUAL_GATE'
+                        or replication.get('visible_reply_in_screenshot') is not False
+                        or gate.get('status') != 'REJECTED_VISUAL_GATE'
+                        or gate.get('visible_in_screenshot') is not False
+                        or gate.get('approval_file_created') is not False
+                        or gate.get('selection_input_sent') is not False
+                        or replication.get('selection_input_sent') is not False
+                        or replication.get('manual_gate_status') != 'REJECTED_VISUAL_GATE'
+                        or replication_manifest.get('foreground_gate') is not True
+                        or replication.get('same_record_pointer_at_both_sites') is not True
+                        or replication.get('selected_reply_key') is not None
+                        or observed.get('same_record_pointer') is not True
+                        or set(observed.get('sites', []))
+                        != {'0x120c706c', '0x120a0f9c'}
+                        or observed_record.get('record_ptr') != page_data['record_ptr']
+                        or observed_record.get('record_prefix_hex') != page_data['record_prefix_hex']
+                        or observed_record.get('reply_entries_hex') != page_data['reply_entries_hex']
+                        or observed_record.get('phrase_u32') != hex(page_phrase)
+                        or observed_record.get('reply_keys_u32') != replication_keys
+                        or observed_record.get('reply_count') != len(page_replies)
+                        or replication.get('record_ptr') != page_data['record_ptr']
+                        or replication.get('phrase_key') != hex(page_phrase)
+                        or replication.get('reply_keys_offered') != replication_keys):
+                    raise ValueError('replication gate or record disagrees with the stage-two checkpoint')
+                if (gate.get('screenshot') != replication.get('screenshot')
+                        or gate.get('screenshot_sha256') != replication.get('screenshot_sha256')):
+                    raise ValueError('replication screenshot disagrees with the withheld manual gate')
+
+                page_control = replication_manifest.get('dialogue_page_control', {})
+                additional = page_control.get('additional_scrolls', [])
+                after_refs = [page_control.get('after_gate', {})]
+                after_refs.extend(step.get('after_gate', {}) for step in additional)
+                scroll_inputs = [
+                    item for item in replication_manifest.get('inputs', [])
+                    if item.get('step') == 'stage2-dialogue-scroll-down'
+                    or item.get('step', '').startswith('stage2-dialogue-scroll-down-')]
+                if (len(after_refs) != replication.get('scroll_count')
+                        or len(scroll_inputs) != replication.get('scroll_count')
+                        or [step.get('scroll_number') for step in additional]
+                        != list(range(2, len(additional) + 2))
+                        or page_control.get('branch_selection_sent') is not False
+                        or page_control.get('selected_reply_key') is not None
+                        or page_control.get('type12_hits_after_input') != []
+                        or page_control.get('record_groups_after_input') != []
+                        or page_control.get('debugger_errors') != []
+                        or any(step.get('type12_hits') != []
+                               or step.get('record_groups') != []
+                               or step.get('debugger_errors') != []
+                               or step.get('pixel_delta', {}).get('changed_ratio', 0) <= 0
+                               for step in additional)):
+                    raise ValueError('replication scroll sequence lacks seven clean, unselected gates')
+                for screen_ref in after_refs:
+                    screen_path = (ROOT / screen_ref['screenshot']).resolve()
+                    if not screen_path.is_relative_to(ROOT):
+                        raise ValueError('replication scroll screenshot outside project')
+                    if (screen_ref.get('passed') is not True
+                            or hashlib.sha256(screen_path.read_bytes()).hexdigest()
+                            != screen_ref.get('sha256')):
+                        raise ValueError('replication scroll screenshot identity mismatch')
+                if (after_refs[-1].get('screenshot') != replication['screenshot']
+                        or after_refs[-1].get('sha256') != replication['screenshot_sha256']):
+                    raise ValueError('replication final screen is not the failed visual gate')
+
+                recovery = replication_manifest.get('interrupted_run_recovery', {})
+                cleanup = {
+                    'hkcu_restored': replication_manifest.get('hkcu_restored'),
+                    'disposable_reset_after': replication_manifest.get('disposable_reset_after'),
+                    'baseline_hashes_match': recovery.get('baseline_hashes_match_after_reset'),
+                    'external_writes': recovery.get('external_writes'),
+                    'no_disposable_orphans': replication_manifest.get('no_disposable_orphans'),
+                    'configured_inputs_unchanged':
+                        replication_manifest.get('input_integrity_unchanged'),
+                }
+                if (cleanup['hkcu_restored'] is not True
+                        or cleanup['disposable_reset_after'] is not True
+                        or cleanup['baseline_hashes_match'] is not True
+                        or cleanup['external_writes'] is not False
+                        or cleanup['no_disposable_orphans'] is not True
+                        or not all(cleanup['configured_inputs_unchanged'].get(key) is True
+                                   for key in ('authoritative_zlato2',
+                                               'authoritative_dxwnd', 'legacy_zlato2'))):
+                    raise ValueError('replication cleanup or configured-input integrity failed')
+                replication_result = {
+                    'run_id': replication['run_id'],
+                    'screenshot': replication['screenshot'],
+                    'screenshot_sha256': replication['screenshot_sha256'],
+                    'scroll_count': len(scroll_inputs),
+                    'visible_reply_in_screenshot': False,
+                    'record_ptr': observed_record['record_ptr'],
+                    'phrase_key': hex(page_phrase),
+                    'reply_keys_offered': replication_keys,
+                    'same_record_pointer_at_both_sites': True,
+                    'manual_gate_status': gate['status'],
+                    'foreground_gate_passed': True,
+                    'selection_input_sent': False,
+                    'cleanup': cleanup,
+                }
+            else:
+                replication_result = None
+
             result['followup_checkpoint']['dialogue_page_progression'] = {
                 'native_screen': {
                     'initial_screen': page_progression['initial_screen'],
@@ -249,11 +361,12 @@ def run(scenario, data_dir):
                     'sdb_entries': page_entries,
                 },
                 'selection_attempt': attempt,
+                'replication_check': replication_result,
                 'diff': compare_text(page_progression['visible_text'], lines),
             }
     result['limitations'] = [
         'Coverage only: dialogue_lines still come from the .cs parser.',
-        'The type-12 observation covers the initial checkpoint, two selected replies, the next records, and one page-scrolled but unselected reply; not the full dialogue VM/tree.',
+        'The type-12 observation covers the initial checkpoint, two selected replies, the next records, one visible but unselected page reply, and a repeat route where that reply was not visible; not the full dialogue VM/tree.',
         'No speaker/text VO pairing or pixel alignment is inferred.']
     return result
 

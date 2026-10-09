@@ -98,7 +98,7 @@
           "reply_count": 2,
           "reply_keys_offered": ["0x31b4", "0x3aad"],
           "selected_reply_key": null,
-          "reply_visibility": "not displayed on the immediate post-selection screenshot; later page scrolling reveals only 0x31B4 in the captured choice line; neither offered key was selected",
+          "reply_visibility": "not displayed on the immediate post-selection screenshot; visible in the first page-progression run only, not reproduced by the repeat route after seven scroll inputs; neither offered key was selected",
           "source": "runs/20261009T050756Z-type12-stage1-continuation/manifest.json: type12-vtable-wrapper at 05:11:48.991786Z and type12-client-dispatcher at 05:11:48.992368Z; both read record 0x1af184"
         }
       },
@@ -178,9 +178,39 @@
               "legacy_zlato2": true
             }
           }
+        },
+        "replication_check": {
+          "run_id": "20261009T061625.327800Z-kotar-stage2-select-31b4-retry-5e3a9a",
+          "run_manifest": "runs/20261009T061625.327800Z-kotar-stage2-select-31b4-retry-5e3a9a/manifest.json",
+          "scroll_count": 7,
+          "visible_reply_in_screenshot": false,
+          "visual_assessment": "The screenshot shows the paragraph only; the expected 0x31b4 reply line is absent.",
+          "screenshot": "runs/20261009T061625.327800Z-kotar-stage2-select-31b4-retry-5e3a9a/screenshots/step-018-kotar-stage2-scroll-7-after.png",
+          "screenshot_sha256": "35f4f47ac77de5498924d42f63525b0192a74d114eab305f39994dfccd4016ce",
+          "record_ptr": "0x1af184",
+          "record_prefix_hex": "03000000b3310000020000000200000010000000",
+          "phrase_key": "0x31b3",
+          "reply_keys_offered": ["0x31b4", "0x3aad"],
+          "selected_reply_key": null,
+          "same_record_pointer_at_both_sites": true,
+          "manual_gate_status": "REJECTED_VISUAL_GATE",
+          "foreground_gate_passed": true,
+          "selection_input_sent": false,
+          "cleanup": {
+            "hkcu_restored": true,
+            "disposable_reset_after": true,
+            "baseline_hashes_match": true,
+            "external_writes": false,
+            "no_disposable_orphans": true,
+            "configured_inputs_unchanged": {
+              "authoritative_zlato2": true,
+              "authoritative_dxwnd": true,
+              "legacy_zlato2": true
+            }
+          }
         }
       },
-      "post_selection_screen_note": "The immediate post-selection checkpoint shows Kotar's continuing paragraph; later scrollbar-driven page progression and the newly visible 0x31B4 reply are recorded in dialogue_page_progression.",
+      "post_selection_screen_note": "The immediate post-selection checkpoint shows Kotar's continuing paragraph; the first page-progression run showed 0x31B4, but the repeat route did not render it after seven scroll inputs, so the selection gate remained closed.",
       "cleanup": {
         "debugger_detached": true,
         "code_and_thread_contexts_restored": true,

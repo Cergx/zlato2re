@@ -102,6 +102,32 @@ class TestScenarioOracle(unittest.TestCase):
         self.assertTrue(all(step['changed_ratio'] > 0 and step['type12_hits'] == 0
                             for step in scrolls))
         self.assertEqual(page['diff']['classification'], 'CONTENT_GAP')
+        replication = page['replication_check']
+        self.assertEqual(replication['run_id'],
+                         '20261009T061625.327800Z-kotar-stage2-select-31b4-retry-5e3a9a')
+        self.assertEqual(replication['scroll_count'], 7)
+        self.assertFalse(replication['visible_reply_in_screenshot'])
+        self.assertEqual(replication['manual_gate_status'], 'REJECTED_VISUAL_GATE')
+        self.assertTrue(replication['foreground_gate_passed'])
+        self.assertFalse(replication['selection_input_sent'])
+        self.assertEqual(replication['record_ptr'], '0x1af184')
+        self.assertEqual(replication['reply_keys_offered'], ['0x31b4', '0x3aad'])
+        self.assertTrue(replication['cleanup']['baseline_hashes_match'])
+        self.assertFalse(replication['cleanup']['external_writes'])
+        self.assertTrue(replication['cleanup']['no_disposable_orphans'])
+        self.assertTrue(all(replication['cleanup']['configured_inputs_unchanged'].values()))
+
+    def test_replication_gate_rejects_false_visibility_or_selection(self):
+        import json
+        data_dir = Path(resolve_host_path('pak_data_dir', must_exist=True))
+        for field in ('visible_reply_in_screenshot', 'selection_input_sent'):
+            scenario = json.loads((ROOT / 'evidence/scenarios/startup-kotar.json')
+                                  .read_text(encoding='utf-8'))
+            scenario['native']['followup_checkpoint']['dialogue_page_progression'][
+                'replication_check'][field] = True
+            with self.subTest(field=field):
+                with self.assertRaisesRegex(ValueError, 'replication gate or record disagrees'):
+                    run(scenario, data_dir)
 
     def test_unoffered_page_reply_is_rejected(self):
         import json
