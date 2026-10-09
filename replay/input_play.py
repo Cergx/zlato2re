@@ -1,8 +1,9 @@
-"""Portable scene viewer over the recovered GoldenLand resource slice.
+"""Portable viewer over the recovered GoldenLand resource slice.
 
-Arrow keys only nudge the port's debug player state; native movement and
-interaction triggers are not implemented. D cycles two captured Kotar
-type-12 checkpoints, rendered from their record-backed SDB keys. Q exits.
+`--play` defaults to real l1_3 resources and captured Kotar checkpoints.
+`--play l93_4` exposes a PORT_ONLY proximity/text-candidate path; movement,
+trigger, speaker and native VM semantics remain unsupported or unknown.
+`--smoke` validates only the record-backed l1_3 checkpoints. Q exits.
 """
 import os
 import sys
@@ -95,7 +96,11 @@ def _wrap_dialogue(lines, font, width):
 
 def compose_with_dialogue(scene, player, sprite, lines, scale=1,
                           box=(12, 12, 1010, 235), speaker=None):
-    """Render a clearly labelled, record-backed dialogue checkpoint panel."""
+    """Render supplied text and an optional name label.
+
+    Source semantics are caller-owned: l1_3 supplies recorded checkpoint pages;
+    l93_4 supplies PORT_ONLY text candidates.
+    """
     from PIL import ImageDraw
     img = compose(scene, player, sprite, scale)
     if lines:
@@ -142,9 +147,9 @@ def _ui_font(size=18):
 
 
 def walk_until_trigger(scene, start, keys):
-    """Apply keys until the player reaches an occupied sub-cell.
+    """Run the PORT_ONLY debug walker until its placement predicate matches.
 
-    Returns (path, placement). placement is None if the walk never triggered.
+    Returns (path, placement); no native movement or trigger parity is claimed.
     """
     from interaction import nearest_placement
     p = Player(scene, start[0], start[1])
@@ -160,20 +165,19 @@ def walk_until_trigger(scene, start, keys):
 
 
 def walk_from_outside_reach(scene, seed, direction='left'):
-    """Walk onto `seed` from clearly outside trigger range.
+    """Walk the PORT_ONLY debug player to `seed` from outside heuristic reach.
 
-    The start offset is derived from the trigger reach, not guessed: reaching
-    takes REACH px, so a start only REACH+24 px away guarantees the player is
-    outside range before the first step. Returns (path, placement).
+    The start offset is derived from the port's configured helper radius, not
+    guessed. This proves only the viewer helper path; native movement and
+    proximity rules remain UNKNOWN.
     """
     from interaction import REACH, nearest_placement
     steps = (REACH + 24) // Player.STEP
     sx = seed['x'] + steps * Player.STEP
     sy = seed['y']
     p = Player(scene, sx, sy)
-    # Refuse to run if the start is already in range - the walk must be real.
     if nearest_placement(scene, sx, sy) is not None:
-        raise AssertionError('start is already inside trigger reach')
+        raise AssertionError('start is inside the port heuristic radius')
     path = []
     for _ in range(steps + 2):
         if not p.step(*KEYMAP[direction]):
@@ -186,19 +190,29 @@ def walk_from_outside_reach(scene, seed, direction='left'):
 
 
 def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
-         dialogue_pages=()):
-    """Show the real-resource port viewer; Q closes, D cycles captured pages."""
+         dialogue_pages=(), port_only_seed=None, port_only_text=()):
+    """Open the port viewer; l93_4 proximity/text behavior is PORT_ONLY."""
     import tkinter
     from PIL import ImageDraw, ImageTk
 
     if scene.lightmap_bytes is None:
         raise ValueError('no layer.jpg for %s' % scene.name)
+    port_only_mode = port_only_seed is not None
+    if port_only_mode:
+        from interaction import REACH
+        steps = (REACH + 24) // Player.STEP
+        start = (port_only_seed['x'] + steps * Player.STEP,
+                 port_only_seed['y'])
     sprite = _player_sprite()
     player = Player(scene, start[0], start[1])
-    state = {'done': False, 'dialogue_index': None}
+    state = {
+        'done': False, 'dialogue_index': None, 'port_only_active': False,
+        'port_only_speaker': None, 'walking': False,
+    }
 
     root = tkinter.Tk()
-    root.title('zlato2re port viewer — ' + scene.name)
+    suffix = ' [PORT_ONLY]' if port_only_mode else ''
+    root.title('zlato2re port viewer — ' + scene.name + suffix)
     label = tkinter.Label(root)
     label.pack()
     holder = {}
@@ -207,27 +221,76 @@ def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
     dialogue_box = (
         12, 12, max(24, min(1010, frame_width - 12)),
         max(50, min(235, frame_height - 12)))
+    status_label = None
+    if port_only_mode:
+        status_label = tkinter.Label(
+            root,
+            text=('PORT_ONLY/UNSUPPORTED: arrow movement, the 96px proximity '
+                  'trigger, placement-to-text join, and nearest-person '
+                  'speaker label are heuristics; native dialogue display and '
+                  'VM behavior are UNKNOWN.'),
+            wraplength=max(260, frame_width))
+        status_label.pack()
+
+    def set_port_status(text):
+        if status_label is not None:
+            status_label.configure(text=text)
 
     def refresh():
         if state['done']:
             root.destroy()
             return
         index = state['dialogue_index']
-        img = compose(scene, player, sprite, scale)
-        if index is not None:
+        if port_only_mode and state['port_only_active']:
+            img = compose_with_dialogue(
+                scene, player, sprite, port_only_text, scale, dialogue_box,
+                speaker=state['port_only_speaker'])
+        elif index is not None:
             page = dialogue_pages[index]
             img = compose_with_dialogue(
                 scene, player, sprite, page['lines'], scale, dialogue_box,
                 speaker=page['speaker'])
-        overlay_y = 8 if index is None else img.height - 20
+        else:
+            img = compose(scene, player, sprite, scale)
+        overlay_y = (8 if index is None and not state['port_only_active']
+                     else img.height - 20)
+        overlay = (
+            'PORT_ONLY/UNSUPPORTED — arrows: debug step / Run: approach / Q: quit'
+            if port_only_mode else
+            'PORT VIEW — arrows: debug nudge / D: captured Kotar page / Q: quit')
         ImageDraw.Draw(img).text(
-            (8, overlay_y), 'PORT VIEW — arrows: debug nudge / D: captured Kotar '
-            'page / Q: quit  (%d,%d)' % (player.x, player.y),
+            (8, overlay_y), overlay + '  (%d,%d)' % (player.x, player.y),
             fill=(255, 255, 0))
         holder['img'] = ImageTk.PhotoImage(img)
+        holder['frame'] = img
         label.configure(image=holder['img'])
+        root.update_idletasks()
         root.update()
         root.focus_force()
+
+    def update_port_proximity():
+        from interaction import nearest_person, nearest_placement
+
+        hit = nearest_placement(scene, player.x, player.y)
+        if hit is None:
+            if state['port_only_active']:
+                state['port_only_active'] = False
+                state['port_only_speaker'] = None
+                set_port_status(
+                    'PORT_ONLY: outside the port proximity heuristic; '
+                    'candidate text hidden. Native behavior UNKNOWN.')
+            return False
+        if not state['port_only_active']:
+            who = nearest_person(scene, player.x, player.y)
+            state['port_only_active'] = True
+            state['port_only_speaker'] = (
+                (who.get('display_name') or who.get('name')) if who else None)
+            set_port_status(
+                'PORT_ONLY/UNSUPPORTED: reached placement id=%s; displaying '
+                '%d level-wide text candidates. Placement/text and speaker '
+                'joins are heuristic; native dialogue/VM behavior UNKNOWN.'
+                % (hit.get('id', '?'), len(port_only_text)))
+        return True
 
     def show_kotar_page():
         if not dialogue_pages:
@@ -241,19 +304,69 @@ def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
         state['done'] = True
         refresh()
 
+    def run_port_only_approach():
+        if not port_only_mode or state['walking']:
+            return
+        path, hit = walk_from_outside_reach(scene, port_only_seed)
+        if not path or hit is None:
+            raise RuntimeError('PORT_ONLY approach path did not reach a placement')
+        if (hit['x'], hit['y']) != (
+                port_only_seed['x'], port_only_seed['y']):
+            raise RuntimeError('PORT_ONLY approach reached a different placement')
+        from interaction import REACH
+        steps = (REACH + 24) // Player.STEP
+        player.x = port_only_seed['x'] + steps * Player.STEP
+        player.y = port_only_seed['y']
+        state['port_only_active'] = False
+        state['port_only_speaker'] = None
+        state['walking'] = True
+        set_port_status(
+            'PORT_ONLY: replaying the existing outside-to-placement walk; '
+            'movement and proximity are heuristics.')
+        refresh()
+
+        def animate(index):
+            if state['done']:
+                state['walking'] = False
+                return
+            if index >= len(path):
+                state['walking'] = False
+                if not state['port_only_active']:
+                    raise RuntimeError(
+                        'PORT_ONLY walk ended without the proximity trigger')
+                refresh()
+                return
+            player.x, player.y = path[index]
+            update_port_proximity()
+            refresh()
+            root.after(180, lambda: animate(index + 1))
+
+        animate(0)
+
     def on_key(event):
         key = (event.keysym or '').lower()
         if key == 'q':
             quit_viewer()
+        elif state['walking']:
+            return
         elif key == 'd':
             show_kotar_page()
+        elif port_only_mode and key in ('return', 'r'):
+            run_port_only_approach()
         elif key in KEYMAP:
             player.step(*KEYMAP[key])
+            if port_only_mode:
+                update_port_proximity()
             refresh()
 
     root.bind_all('<Key>', on_key)
-    tkinter.Button(root, text='Show captured Kotar checkpoint',
-                   command=show_kotar_page).pack()
+    if port_only_mode:
+        tkinter.Button(
+            root, text='Run PORT_ONLY approach path',
+            command=run_port_only_approach).pack()
+    else:
+        tkinter.Button(root, text='Show captured Kotar checkpoint',
+                       command=show_kotar_page).pack()
     tkinter.Button(root, text='Quit viewer', command=quit_viewer).pack()
 
     root.focus_force()
@@ -263,8 +376,10 @@ def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
         os.path.join(output_dir, 'play_start.png'))
     refresh()
     root.mainloop()
-    compose(scene, player, sprite, scale).save(
-        os.path.join(output_dir, 'play_last.png'))
+    final_frame = holder.get('frame')
+    if final_frame is None:
+        final_frame = compose(scene, player, sprite, scale)
+    final_frame.save(os.path.join(output_dir, 'play_last.png'))
     return player
 
 
@@ -420,11 +535,10 @@ def self_check(scene, out_dir=OUT_DIR):
 
 
 def _approachable(scene):
-    """First placement walkable from a start that is outside trigger reach.
+    """Choose a walkable placement reachable by the port's heuristic helper.
 
-    Checks the two properties that actually matter - the start is clear of
-    every placement, and the run to the placement is walkable - rather than
-    scoring neighbours by row, which misses off-row neighbours.
+    The seed must be clear of the port radius and have a legal debug-player
+    path; neither property establishes native interaction semantics.
     """
     from interaction import REACH, nearest_placement
     steps = (REACH + 24) // Player.STEP
@@ -447,20 +561,18 @@ def _approachable(scene):
 
 
 def _lit_pixels(img, box):
-    """Bright pixels inside a box - the dialogue ink is (255,240,190)."""
+    """Count bright text-panel pixels, excluding its dark background."""
     crop = img.crop(box).convert('RGB')
     return sum(1 for r, g, b in crop.getdata()
                if r > 200 and g > 180 and b > 120)
 
 
 def slice_check(pak_scripts, level, scene, out_dir=OUT_DIR):
-    """Prove the vertical slice end to end: walk -> placement -> dialogue.
+    """Verify the PORT_ONLY path: heuristic walk -> placement -> text panel.
 
-    Uses a level whose persons yield lines passing the is_prose filter. The
-    older wording here said tag-22 prose and all tag 22; both were wrong.
-    **Tag 22 is a generic string-value tag, not a prose tag**, and across the
-    reachable link graph only ONE Cyrillic sentence exists in total, so the
-    count of "prose" here is whatever a Cyrillic-length heuristic admits.
+    The displayed level-wide strings pass a Cyrillic-length filter. This
+    verifies only the port's candidate-text rendering, not native speech,
+    speaker mapping, placement association, trigger distance, or VM behavior.
     """
     from interaction import (REACH, dialogue_for_level, level_persons,
                             nearest_person)
@@ -469,28 +581,24 @@ def slice_check(pak_scripts, level, scene, out_dir=OUT_DIR):
     persons = level_persons(pak_scripts, level)
     assert persons, '%s has no person scripts' % level
 
-    # Choose a placement that can actually be APPROACHED: several here sit
-    # against void, and neighbours sit close enough that a fixed start is
-    # already inside some placement's trigger reach. Rather than score a proxy
-    # metric, pick the first placement whose east start is verifiably clear
-    # and which has walkable room between the start and the placement.
+    # Choose a PORT_ONLY placement candidate that can actually be approached:
+    # several sit against void, and neighbours may make the initial position
+    # already inside the helper's heuristic radius. Pick an east start that
+    # is verifiably clear and has a walkable path back to the candidate.
     seed = _approachable(scene)
     assert seed is not None, (
-        'no placement in %s can be approached from outside trigger reach'
+        'no PORT_ONLY placement candidate in %s is approachable'
         % scene.name)
     path, hit = walk_from_outside_reach(scene, seed)
-    assert hit is not None, 'walked back without triggering a placement'
+    assert hit is not None, 'port walk did not reach a placement candidate'
     assert (hit['x'], hit['y']) == (seed['x'], seed['y']), (
-        'triggered on id=%s (%d,%d) but seeded id=%s (%d,%d) - the walk hit a '
-        'neighbour, so this proves nothing about the intended cell'
+        'port helper selected id=%s (%d,%d), not seed id=%s (%d,%d)'
         % (hit['id'], hit['x'], hit['y'], seed['id'], seed['x'], seed['y']))
     p = Player(scene, path[-1][0], path[-1][1])
     sprite = _player_sprite()
-    # The start is REACH+24px away and STEP is 12, so the first in-range
-    # position is ceil((REACH+24-REACH)/STEP) = 2 steps. Requiring more would
-    # be arbitrary; the real guarantee is that the START was out of range,
-    # which walk_from_outside_reach refuses to run without.
-    assert len(path) >= 2, 'trigger fired with no movement at all'
+    # Only the port helper's guarantee is relevant here: the START was outside
+    # its radius, and the returned path contains actual debug-player steps.
+    assert len(path) >= 2, 'port walk reached the candidate without movement'
 
     # Pixel control: "saved without throwing" is not "the line is visible".
     # Render the same frame with and without the dialogue and require the
@@ -519,38 +627,35 @@ def slice_check(pak_scripts, level, scene, out_dir=OUT_DIR):
     shot = os.path.join(out_dir, 'slice_%s_dialogue.png' % level)
     with_text.save(shot)
 
-    # Deliberately NOT called prose: is_prose only asks whether a string is
-    # Cyrillic with three or more letters, so an NPC NAME record passes it
-    # exactly as speech does. On l93_4 three of the four lines are the names
-    # Veles, Kroner and Belobog and only one is actual speech. Calling these
-    # prose lines overstated what has been recovered.
-    print('%s: %d persons, %d Cyrillic lines (is_prose is a text heuristic; '
-          'names pass it too)' % (level, len(persons), len(lines)))
-    print('triggered at x=%d y=%d after %d steps'
+    # These are candidates from the port's heuristic, not established speech.
+    print('%s: %d persons, %d level-wide text candidates '
+          '(Cyrillic-filter heuristic; names may pass it)' %
+          (level, len(persons), len(lines)))
+    print('port placement candidate at x=%d y=%d after %d debug steps'
           % (hit['x'], hit['y'], len(path)))
-    for t in lines[:3]:
-        print('   says: %s' % t[:60])
+    for text in lines[:3]:
+        print('   candidate text: %s' % text[:60])
     print('frame: %s' % shot)
     return lines
 
 
 def controls(pak_scripts, level, scene):
-    """Negative controls for slice_check, so the chain cannot pass by luck."""
+    """Negative controls for the PORT_ONLY slice helpers."""
     from interaction import REACH, dialogue_for_level, nearest_placement
     seed = _approachable(scene)
     assert seed is not None
     sx = seed['x'] + ((REACH + 24) // Player.STEP) * Player.STEP
     assert nearest_placement(scene, sx, seed['y']) is None, \
-        'control 1: start must be outside trigger reach'
+        'control 1: start must be outside the port heuristic radius'
     path, hit = walk_from_outside_reach(scene, seed)
     assert hit is not None and len(path) >= 2 and path[0] != path[-1], \
-        'control 2: the walk must actually move the player'
+        'control 2: port debug walk must move to a placement candidate'
     assert nearest_placement(scene, 0, 0) is None, \
-        'control 3: empty space must not trigger'
+        'control 3: empty space must have no port placement candidate'
     lines = dialogue_for_level(pak_scripts, level)
     assert any(any(0x410 <= ord(ch) <= 0x44F for ch in t) for t in lines), \
-        'control 4: text must contain real Cyrillic'
-    print('slice controls passed (4)')
+        'control 4: candidate text must contain real Cyrillic'
+    print('PORT_ONLY slice controls passed (4)')
     return lines
 
 
@@ -561,9 +666,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument('--play', action='store_true',
-                       help='open the port scene viewer (arrows are debug nudges)')
+                       help='open the port viewer; use l93_4 for the PORT_ONLY interaction slice')
     modes.add_argument('--slice', action='store_true',
-                       help='run the existing script-dialogue slice checks')
+                       help='run PORT_ONLY l93_4 text-candidate interaction checks')
     modes.add_argument('--smoke', action='store_true',
                        help='render real l1_3 resources and captured Kotar pages')
     parser.add_argument('--scale', type=int)
@@ -586,9 +691,20 @@ def main(argv=None):
                        persons_pak=persons)
 
     if args.play:
-        pages = _observed_kotar_pages(
-            levels, Pak(os.path.join(data, 'sdb.pak')), level)
-        play(scene, scale, args.output, dialogue_pages=pages)
+        if level.lower() == 'l93_4':
+            from interaction import dialogue_for_level
+            seed = _approachable(scene)
+            if seed is None:
+                raise RuntimeError('no reachable l93_4 placement')
+            text = dialogue_for_level(scripts, level)
+            if not text:
+                raise RuntimeError('l93_4 has no port-only text candidates')
+            play(scene, scale, args.output,
+                 port_only_seed=seed, port_only_text=text)
+        else:
+            pages = _observed_kotar_pages(
+                levels, Pak(os.path.join(data, 'sdb.pak')), level)
+            play(scene, scale, args.output, dialogue_pages=pages)
     elif args.smoke:
         pages = _observed_kotar_pages(
             levels, Pak(os.path.join(data, 'sdb.pak')), level)

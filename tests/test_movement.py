@@ -1,13 +1,8 @@
-"""Movement + negative controls, asserted permanently instead of on slice runs.
+"""PORT_ONLY movement and placement-helper invariants.
 
-input_play.controls() already asserts four negative controls and prints
-"slice controls passed (4)", and walk_from_outside_reach() proves the player
-can actually travel from outside trigger reach into a placement. Both only run
-when the slice script is executed by hand, so nothing fails if the walk stops
-moving or a control starts passing by luck.
-
-These tests promote the same facts into the suite, and add a mutation control
-so the walk assertion cannot pass vacuously.
+These tests exercise the port's debug Player, walk helper and heuristic
+nearest_placement predicate. They do not establish native movement, trigger
+distance/logic, placement meaning, or native dialogue behavior.
 """
 import os
 import sys
@@ -45,46 +40,43 @@ class TestMovementAndControls(unittest.TestCase):
         self.pak = levels_pak()
         self.scene = load_scene(self.pak, SLICE_LEVEL, self.pak)
 
-    def test_control_1_start_is_outside_trigger_reach(self):
+    def test_control_1_port_start_is_outside_heuristic_reach(self):
         seed = _approachable(self.scene)
-        self.assertIsNotNone(seed, 'no approachable placement to walk to')
-        # Walk backwards by whole player steps until out of reach.
+        self.assertIsNotNone(seed, 'no port placement to approach')
         from scene_render import Player as _P
-        STEP = _P.STEP
-        sx = seed['x'] + ((REACH + 24) // STEP) * STEP
+        step = _P.STEP
+        sx = seed['x'] + ((REACH + 24) // step) * step
         self.assertIsNone(
             nearest_placement(self.scene, sx, seed['y']),
-            'the out-of-reach start point is still within %d px' % REACH)
+            'port start remains within heuristic radius %d' % REACH)
 
-    def test_control_2_the_walk_actually_moves_the_player(self):
+    def test_control_2_port_walk_moves_before_reaching_placement(self):
         seed = _approachable(self.scene)
         self.assertIsNotNone(seed)
         path, hit = walk_from_outside_reach(self.scene, seed)
-        self.assertIsNotNone(hit, 'walk never reached the placement')
-        self.assertGreaterEqual(len(path), 2, 'walk path is trivially short')
+        self.assertIsNotNone(hit, 'port walk did not reach a placement')
+        self.assertGreaterEqual(len(path), 2, 'port walk is trivially short')
         self.assertNotEqual(path[0], path[-1],
-                            'walk returned to its start; it never moved')
+                            'port walk returned to its start')
 
-    def test_control_3_empty_space_does_not_trigger(self):
+    def test_control_3_empty_space_has_no_port_placement_candidate(self):
         self.assertIsNone(nearest_placement(self.scene, 0, 0),
-                          'origin unexpectedly triggers dialogue')
+                          'origin unexpectedly selected a port placement')
 
-    def test_control_4_prose_contains_real_cyrillic(self):
-        lines = dialogue_for_level(scripts_pak(), SLICE_LEVEL)
-        self.assertTrue(lines, '%s resolved no prose' % SLICE_LEVEL)
+    def test_control_4_text_candidates_contain_real_cyrillic(self):
+        candidates = dialogue_for_level(scripts_pak(), SLICE_LEVEL)
+        self.assertTrue(candidates, '%s resolved no text candidates' % SLICE_LEVEL)
         self.assertTrue(
-            any(any(0x410 <= ord(ch) <= 0x44F for ch in t) for t in lines),
-            'no prose line contains real Cyrillic text')
+            any(any(0x410 <= ord(ch) <= 0x44F for ch in text)
+                for text in candidates),
+            'no candidate contains real Cyrillic text')
 
-    def test_dialogue_reach_is_a_euclidean_radius_of_REACH(self):
-        """Read from the function, not inferred from probes.
+    def test_port_placement_radius_is_euclidean(self):
+        """This is the port helper's predicate, not a native trigger rule.
 
         nearest_placement computes dx*dx + dy*dy and accepts when that is
-        <= reach*reach. I first recorded a measured '171 by 98' boundary and
-        that was an ARTEFACT: the function scans ALL placements, so a probe
-        far from my target was being caught by a different, closer placement.
-        The invariant below is immune to placement density - whatever it
-        returns must satisfy the predicate against the QUERY point.
+        <= reach*reach. The invariant verifies only this function's current
+        geometric behavior, not GoldenLand's interaction distance.
         """
         from interaction import nearest_placement, REACH
         self.pak = levels_pak()
@@ -97,24 +89,16 @@ class TestMovementAndControls(unittest.TestCase):
                 continue
             d2 = (hit['x'] - x) ** 2 + (hit['y'] - y) ** 2
             self.assertLessEqual(d2, REACH * REACH,
-                                 'returned a placement at norm^2=%d, beyond '
-                                 'REACH^2=%d' % (d2, REACH * REACH))
-            # And it must genuinely be the nearest, not merely one inside.
+                                 'port helper returned distance^2=%d > %d'
+                                 % (d2, REACH * REACH))
             best = min(((p['x'] - x) ** 2 + (p['y'] - y) ** 2)
                        for p in scene.placements)
             self.assertEqual(d2, best,
-                             'returned a placement at %d but the nearest is '
-                             'at %d' % (d2, best))
+                             'port helper returned distance %d; nearest is %d'
+                             % (d2, best))
 
-    def test_reach_boundary_is_inclusive_at_an_angle_too(self):
-        """The axis cases pin <= on the horizontal; this pins it off-axis.
-
-        nearest_placement takes reach as a parameter, so pass one divisible
-        by 5 and land a true 3-4-5 triangle exactly ON the circle: dx=60,
-        dy=80 gives d2 = 10000 = reach^2, which must HIT because the code uses
-        <=. One extra pixel on either axis must MISS. This cannot be faked by
-        restating the predicate the way a recomputed comparison could.
-        """
+    def test_port_radius_boundary_is_inclusive_at_an_angle_too(self):
+        """The port's configurable circle includes an exact diagonal boundary."""
         from interaction import nearest_placement
 
         class _S:
@@ -122,24 +106,23 @@ class TestMovementAndControls(unittest.TestCase):
         stub = _S()
         stub.placements = [{'flag': 0, 'id': 7, 'x': 1000, 'y': 2000}]
 
-        R = 100
-        dx, dy = 60, 80                       # 3-4-5 scaled by R // 5 = 20
-        self.assertEqual(dx * dx + dy * dy, R * R,
+        radius = 100
+        dx, dy = 60, 80
+        self.assertEqual(dx * dx + dy * dy, radius * radius,
                          'the 3-4-5 geometry is not exact')
         self.assertIsNotNone(
-            nearest_placement(stub, 1000 + dx, 2000 + dy, reach=R),
-            'a point exactly on the radius must hit: the code uses <=')
+            nearest_placement(stub, 1000 + dx, 2000 + dy, reach=radius),
+            'point exactly on the port radius must hit')
         for bx, by in ((dx + 1, dy), (dx, dy + 1)):
             self.assertIsNone(
-                nearest_placement(stub, 1000 + bx, 2000 + by, reach=R),
-                'one pixel outside the radius must miss')
+                nearest_placement(stub, 1000 + bx, 2000 + by, reach=radius),
+                'point outside the port radius must miss')
 
-    def test_mutation_control__the_walk_ends_where_it_was_told_to(self):
-        """Control: proves the walk assertions can actually fail.
+    def test_mutation_control__port_walk_ends_at_requested_placement(self):
+        """The port walk helper must terminate at its requested seed.
 
-        walk_from_outside_reach must terminate ON the requested placement. If
-        it ignored its seed it would still move and still report a hit, so
-        control 2 alone would pass on a broken walker.
+        If it ignored the seed it could still move and report some placement,
+        so this control ensures the helper contract itself is observable.
         """
         seed = _approachable(self.scene)
         self.assertIsNotNone(seed)
@@ -149,15 +132,11 @@ class TestMovementAndControls(unittest.TestCase):
                          'walk ended at %r, not the requested seed %r'
                          % ((hit['x'], hit['y']), (seed['x'], seed['y'])))
 
-    def test_reach_boundary_pinned_on_an_isolated_stub_scene(self):
-        """Pins the Euclidean radius exactly, with no neighbours to invert it.
+    def test_port_radius_boundary_pinned_on_an_isolated_stub_scene(self):
+        """Pins the port's current radius predicate with no neighbours.
 
-        nearest_placement scans ALL placements and returns the nearest, so a
-        single-axis sweep on the live scene measures the distance to
-        whichever placement is closest - that is what produced my bogus
-        171-by-98 figure. A one-record stub scene isolates the predicate:
-        dx = REACH hits, dx = REACH+1 returns None, and the diagonal only
-        hits when its norm fits inside the radius.
+        A one-record stub isolates helper behavior from scene density. This
+        does not assert native GoldenLand interaction distance or semantics.
         """
         from interaction import nearest_placement, REACH
 
@@ -167,25 +146,20 @@ class TestMovementAndControls(unittest.TestCase):
         stub.placements = [{'flag': 0, 'id': 7, 'x': 1000, 'y': 2000}]
 
         self.assertIsNotNone(nearest_placement(stub, 1000 + REACH, 2000),
-                             'dx == REACH must be inside the radius')
+                             'dx == port REACH must be inside the radius')
         self.assertIsNone(nearest_placement(stub, 1000 + REACH + 1, 2000),
-                          'dx == REACH+1 must be outside the radius')
+                          'dx == port REACH+1 must be outside the radius')
         self.assertIsNotNone(nearest_placement(stub, 1000, 2000 + REACH),
-                             'dy == REACH must be inside the radius')
+                             'dy == port REACH must be inside the radius')
         self.assertIsNone(nearest_placement(stub, 1000, 2000 + REACH + 1),
-                          'dy == REACH+1 must be outside the radius')
-        # Diagonals: the predicate is on the squared distance, so assert the
-        # function AGREES with dx*dx+dy*dy <= REACH*REACH rather than hardcoding
-        # which side a given offset falls on. (My first attempt assumed a 3-4-5
-        # scaled to REACH sits exactly on the boundary; with REACH=96 that is
-        # 3*19=57, 4*19=76, giving 9025, comfortably inside 9216.)
+                          'dy == port REACH+1 must be outside the radius')
         step = REACH // 5
         for ax, ay in ((3, 4), (4, 3), (5, 0), (1, 1), (7, 7)):
             dx, dy = ax * step, ay * step
             d2 = dx * dx + dy * dy
             hit = nearest_placement(stub, 1000 + dx, 2000 + dy)
             self.assertEqual(hit is not None, d2 <= REACH * REACH,
-                             'offset (%d,%d) norm^2=%d: function said %s'
+                             'offset (%d,%d) norm^2=%d: helper said %s'
                              % (dx, dy, d2, hit is not None))
 
 

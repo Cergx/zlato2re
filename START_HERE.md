@@ -48,3 +48,10 @@ The door/render fixture in `fixtures/l1_3-door-254-110.md` is optional. Use it w
 The current `replay/trace_validate` executable is only a compile-time smoke marker. The structural JSONL gate is `python tools/validate_trace.py <trace.jsonl>`.
 
 The next replay implementation must report stable identity, kind/key tables, execution order, unresolved fields, and contradictions between traces for whichever subsystem was selected. Do not claim those reports from the current marker executable.
+
+Current runnable scene viewer:
+- `python -m replay.input_play --play` loads real `l1_3` resources and exposes the two record-backed Kotar checkpoints.
+- `python -m replay.input_play --play l93_4` loads real `l93_4` resources and exposes the PORT_ONLY outside-to-placement walk and level-wide text-candidate panel.
+
+For `l93_4`, arrow movement, the 96px proximity trigger, placement-to-text join, nearest-person speaker label, and native dialogue/VM behavior remain PORT_ONLY/UNSUPPORTED or UNKNOWN. `--smoke` remains pinned to the two record-backed `l1_3` Kotar checkpoints.
+

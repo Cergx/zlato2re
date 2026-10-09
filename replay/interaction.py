@@ -1,14 +1,8 @@
-"""Join a person script to its dialogue, and render what that person says.
+"""Archive-derived text candidates and record-backed dialogue helpers.
 
-This is the interaction trigger for the vertical slice, built WITHOUT decoding
-BLK_DOOR: the join is by filename stem, measured at 341 of 782 person scripts.
-
-Pipeline:
-    scripts/persons/<stem>.scr   -> <stem>
-    scripts/dialogs/**/<stem>.d<n>.age.cs -> <stem>   (.d<n>.age infix dropped)
-    cs_reader -> nodes -> tag 22 = spoken text (CP1251)
-
-Stdlib only.
+The l93_4 resource path exposes PORT_ONLY strings selected by a heuristic.
+They are not proven speech, speaker assignments, placement joins, or native
+VM transitions. The l1_3 Kotar path separately resolves recorded type-12 keys.
 """
 import os
 import re
@@ -74,17 +68,16 @@ def says(pak_scripts, person_scr_name):
     return out
 
 
-REACH = 96   # px: how close the player's feet must be to a placement
+REACH = 96   # PORT_ONLY heuristic radius; native trigger distance/logic UNKNOWN.
 
 
 def nearest_placement(scene, x, y, reach=REACH):
-    """The placement the player is standing on, or None.
+    """Return the nearest placement inside the port's heuristic radius.
 
-    Proximity only. A placement record carries [flag][id][x][y] and no name,
-    and f1 was falsified as a dialogue key: it is a dense 0..n index, so the
-    apparent overlap with person pNNN numbers is a coincidence of small
-    integers. What a placement means in-game is still UNKNOWN - this trigger
-    asserts only "the player reached an occupied sub-cell".
+    This is a PORT_ONLY geometry helper, not a recovered native trigger rule.
+    Placement records carry [flag][id][x][y] but no name, and f1 was falsified
+    as a dialogue key: it is a dense 0..n index. What placement proximity
+    means in-game remains UNKNOWN.
     """
     best, best_d = None, None
     for p in scene.placements:
@@ -96,14 +89,12 @@ def nearest_placement(scene, x, y, reach=REACH):
 
 
 def nearest_person(scene, x, y, reach=REACH):
-    """The rendered person nearest to (x, y) in pixels, or None.
+    """The rendered person nearest to (x, y), by geometry only.
 
-    Geometry only: Euclidean distance from the trigger point to each
-    person's 12x9 feet anchor. Persons carry sub-cell coords, so they are
-    scaled by the scene unit; the player record carries pixels already.
-    Speaker semantics are NOT claimed - this answers "whose panel is
-    this" for the port's own presentation, the same honesty level as
-    the proximity trigger itself.
+    Persons carry sub-cell coords, so their 12x9 feet anchors are scaled by
+    the scene unit; the player record carries pixels already. Any name shown
+    from this lookup is a PORT_ONLY presentation label, not native speaker
+    attribution.
     """
     from scene_render import PERSON_UNIT
     best, best_d = None, None
@@ -119,11 +110,11 @@ def nearest_person(scene, x, y, reach=REACH):
 
 
 def level_persons(pak_scripts, level):
-    """Person .scr names belonging to a level, e.g. 'l1_3' -> l1_3.pNNN_*.scr.
+    """Person .scr paths belonging to a level, e.g. 'l1_3.pNNN_*.scr'.
 
-    This is the LEVEL, not a placement->person mapping. It is the honest join
-    available archive-side: every person defined for the level becomes
-    reachable once the player reaches one of its occupied cells.
+    This is the level-wide resource list, not a placement-to-person join.
+    Showing its text candidates after a placement is a PORT_ONLY fallback;
+    native placement/dialogue association remains UNKNOWN.
     """
     prefix = level.lower() + '.'
     return sorted(e.name for e in pak_scripts.entries
@@ -133,7 +124,11 @@ def level_persons(pak_scripts, level):
 
 
 def dialogue_for_level(pak_scripts, level):
-    """Every spoken line any person of this level can say, in stem order."""
+    """Every level-wide text candidate, in person-script stem order.
+
+    These are strings selected by a heuristic; they are not proven speech or
+    speaker assignments and are not a recovered dialogue-VM transition.
+    """
     return [line for _who, line in
             dialogue_with_source(pak_scripts, level)]
 
@@ -265,11 +260,11 @@ def self_check():
     print('.cs files indexed: %d across %d stems (%d stems are duplicated)'
           % (sum(len(v) for v in index.values()), len(index),
              sum(1 for v in index.values() if len(v) > 1)))
-    print('Cyrillic prose: %d files / %d stems; %d of %d stems join a person'
+    print('Cyrillic-filter matches: %d files / %d stems; %d of %d stems join a person'
           % (prose_files, len(prose_stems), len(linked), len(prose_stems)))
-    print('\n%s says:' % stem_of(ghost))
+    print('\n%s text candidates:' % stem_of(ghost))
     for t in lines[:5]:
-        print('  %s' % t)
+        print('  candidate text: %s' % t)
     print('\ninteraction self-check passed')
 
 

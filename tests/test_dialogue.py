@@ -1,15 +1,13 @@
-"""Dialogue surface of the vertical slice, asserted rather than printed.
+"""PORT_ONLY text-candidate and placement-helper contracts.
 
-input_play.py --slice l93_4 prints "4 persons, 4 prose lines" and "triggered
-at x=909 y=1461", but a print is not a regression: nothing fails if the prose
-disappears, the speaker names stop resolving, or the trigger point drifts.
-These tests assert the same facts so a future change shows up as a failure.
+These tests pin the existing resource/parser outputs used by the port viewer.
+They do not assert native speech, speaker assignment, proximity behavior,
+placement-to-text linkage, or dialogue-VM parity.
 
-Shapes established by probing the real API, not assumed:
-  dialogue_for_level(pak, level) -> list[str] of SPEAKER NAMES
-  nearest_placement(scene, x, y) -> dict with keys flag/id/x/y
-  level_persons(pak, level) -> list[str] of person script paths,
-      which lives in scripts.pak. levels.pak yields 0 for the same call.
+Shapes established by probing the real API:
+  dialogue_for_level(pak, level) -> level-wide text candidates (names may pass)
+  nearest_placement(scene, x, y) -> nearest port placement within heuristic reach
+  level_persons(pak, level) -> person-script paths in scripts.pak
 """
 import os
 import sys
@@ -31,11 +29,11 @@ from interaction import (dialogue_for_level, level_persons,   # noqa: E402
 
 SLICE_LEVEL = 'l93_4'
 SLICE_PERSONS = 4
-SLICE_SPEAKERS = 4
-SLICE_TRIGGER = (909, 1461)
-# Recorded from the slice run; asserted so drift becomes visible.
-SLICE_SPEAKER_NAMES = ('Велес', 'Кронер', 'Белобог',
-                       'Призрак Верховного Жреца Котара')
+SLICE_TEXT_CANDIDATES = 4
+SLICE_PLACEMENT_POINT = (909, 1461)
+# Recorded level-wide strings; this tuple is not a native speaker/dialogue map.
+SLICE_TEXT = ('Велес', 'Кронер', 'Белобог',
+              'Призрак Верховного Жреца Котара')
 
 
 def scripts_pak():
@@ -49,25 +47,25 @@ def levels_pak():
 
 class TestDialogueSurface(unittest.TestCase):
 
-    def test_slice_level_has_the_recorded_prose_surface(self):
+    def test_slice_level_has_the_recorded_text_candidate_surface(self):
         sp = scripts_pak()
         persons = level_persons(sp, SLICE_LEVEL)
-        speakers = dialogue_for_level(sp, SLICE_LEVEL)
+        candidates = dialogue_for_level(sp, SLICE_LEVEL)
         self.assertEqual(len(persons), SLICE_PERSONS,
                          'person count for %s changed' % SLICE_LEVEL)
-        self.assertEqual(len(speakers), SLICE_SPEAKERS,
-                         'speaker count for %s changed' % SLICE_LEVEL)
+        self.assertEqual(len(candidates), SLICE_TEXT_CANDIDATES,
+                         'text-candidate count for %s changed' % SLICE_LEVEL)
 
-    def test_speakers_are_resolved_names_not_placeholders(self):
-        speakers = dialogue_for_level(scripts_pak(), SLICE_LEVEL)
-        self.assertEqual(len(speakers), SLICE_SPEAKERS)
-        self.assertEqual(tuple(speakers), SLICE_SPEAKER_NAMES,
-                         'speaker names for %s changed' % SLICE_LEVEL)
-        for i, s in enumerate(speakers):
-            self.assertTrue(s.strip(), 'speaker %d is empty' % i)
-            # An unresolved speaker shows up as a placeholder, not Cyrillic.
-            self.assertTrue(any('А' <= c <= 'я' or c == 'Ё' for c in s),
-                            'speaker %d is not a resolved name: %r' % (i, s))
+    def test_text_candidates_are_resolved_names_not_placeholders(self):
+        candidates = dialogue_for_level(scripts_pak(), SLICE_LEVEL)
+        self.assertEqual(len(candidates), SLICE_TEXT_CANDIDATES)
+        self.assertEqual(tuple(candidates), SLICE_TEXT,
+                         'level text candidates for %s changed' % SLICE_LEVEL)
+        for i, text in enumerate(candidates):
+            self.assertTrue(text.strip(), 'candidate %d is empty' % i)
+            self.assertTrue(any('А' <= c <= 'я' or c == 'Ё' for c in text),
+                            'candidate %d is not resolved Cyrillic: %r'
+                            % (i, text))
 
     def test_says_returns_names_that_pass_the_filter(self):
         """says() is the slice dialogue source; its output is NAMES here.
@@ -82,47 +80,44 @@ class TestDialogueSurface(unittest.TestCase):
                      'scripts\\persons\\l0.p358_good_ghost.scr')
         self.assertEqual(lines, ['Эдверт', 'Илон'])
 
-    def test_dialogue_trigger_resolves_to_a_real_placement(self):
+    def test_port_candidate_point_resolves_to_a_real_placement(self):
         scene = load_scene(levels_pak(), SLICE_LEVEL, levels_pak())
-        hit = nearest_placement(scene, *SLICE_TRIGGER)
-        self.assertIsNotNone(hit, 'no placement near %s' % (SLICE_TRIGGER,))
+        hit = nearest_placement(scene, *SLICE_PLACEMENT_POINT)
+        self.assertIsNotNone(hit, 'no port placement near %s'
+                             % (SLICE_PLACEMENT_POINT,))
         self.assertIn('x', hit)
-        self.assertLessEqual(abs(hit['x'] - SLICE_TRIGGER[0]), REACH)
-        self.assertLessEqual(abs(hit['y'] - SLICE_TRIGGER[1]), REACH)
+        self.assertLessEqual(abs(hit['x'] - SLICE_PLACEMENT_POINT[0]), REACH)
+        self.assertLessEqual(abs(hit['y'] - SLICE_PLACEMENT_POINT[1]), REACH)
 
-    def test_trigger_point_lies_inside_the_scene_bounds(self):
+    def test_port_candidate_point_lies_inside_scene_bounds(self):
         scene = load_scene(levels_pak(), SLICE_LEVEL, levels_pak())
-        x, y = SLICE_TRIGGER
+        x, y = SLICE_PLACEMENT_POINT
         self.assertTrue(0 <= x < scene.width and 0 <= y < scene.height,
-                        'trigger %s outside the %dx%d scene'
-                        % (SLICE_TRIGGER, scene.width, scene.height))
+                        'point %s outside the %dx%d scene'
+                        % (SLICE_PLACEMENT_POINT, scene.width, scene.height))
 
-    def test_movement_control__a_far_point_has_no_reachable_placement(self):
-        """Control: proves the trigger assertion is not vacuous."""
+    def test_port_far_point_has_no_reachable_placement_candidate(self):
+        """Control: the port helper finds no placement at a distant point."""
         scene = load_scene(levels_pak(), SLICE_LEVEL, levels_pak())
         hit = nearest_placement(scene, 0, 0)
-        far = hit is None or (abs(hit['x'] - 0) > REACH or abs(hit['y'] - 0) > REACH)
-        self.assertTrue(far, 'a far-off point also reached a placement; '
-                             'the trigger test proves nothing')
+        far = hit is None or (abs(hit['x']) > REACH or abs(hit['y']) > REACH)
+        self.assertTrue(far, 'distant point unexpectedly has a port candidate')
 
-    def test_panel_attributes_nearest_rendered_person(self):
-        """The speaker line names the nearest RENDERED person, by geometry.
+    def test_port_panel_name_label_uses_nearest_person_geometry(self):
+        """The optional presentation label is the nearest rendered name only.
 
-        l93_4 has three rendered persons with display names; the trigger
-        at Chernobog's feet must attribute Chernobog. A far-off point
-        attributes nobody (None), proving the join observes distance.
-        Speaker semantics are NOT claimed - this is the port's own
-        presentation attribution.
+        l93_4's nearest rendered person at this coordinate is Chernobog, but
+        the test makes no native speaker-attribution claim.
         """
         from interaction import nearest_person
         scene = load_scene(levels_pak(), SLICE_LEVEL, levels_pak())
         who = nearest_person(scene, 120 * 12, 127 * 9)
-        self.assertIsNotNone(who, 'nobody near Chernobog')
+        self.assertIsNotNone(who, 'no rendered person near the test point')
         self.assertEqual(who.get('display_name'), 'Чернобог')
         self.assertIsNone(nearest_person(scene, 0, 0))
 
-    def test_speaker_line_renders_in_panel(self):
-        """compose_with_dialogue draws the speaker line when given one."""
+    def test_optional_name_label_renders_in_port_panel(self):
+        """The port renderer draws its optional name label; semantics are unknown."""
         from input_play import compose_with_dialogue, Player, _player_sprite
         from PIL import ImageChops
         scene = load_scene(levels_pak(), SLICE_LEVEL, levels_pak())
@@ -133,7 +128,7 @@ class TestDialogueSurface(unittest.TestCase):
                                   speaker='Чернобог')
         b = compose_with_dialogue(scene, p, sprite, ['Строка'], 1, box)
         diff = ImageChops.difference(a.convert('RGB'), b.convert('RGB'))
-        self.assertIsNotNone(diff.getbbox(), 'speaker line changed nothing')
+        self.assertIsNotNone(diff.getbbox(), 'name label changed nothing')
 
     def test_render_text_marks_prose_and_filters_controls(self):
         """dialogue_render: ghost .cs yields 75 lines, 1 Cyrillic prose
