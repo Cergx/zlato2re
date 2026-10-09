@@ -7206,5 +7206,88 @@
         "The prior runtime probe did not capture the return value at 0x120c8bc6; no runtime claim is made here."
       ]
     }
+  },
+  "STATIC_HOST_DEFERRED_ACTION_BOUNDARY_20261009": {
+    "run_id": "20261009T160358Z-host-deferred-action-boundary",
+    "question": "Follow the GetClientAPI handoff to the first proven reader/consumer of Client context fields +0x424..+0x430.",
+    "scope": "Static-only Ghidra analysis. No GoldenLand/DXWnd launch, gameplay input, runtime observation, or movement claim.",
+    "inputs": {
+      "host_source": "authoritative_zlato2/GoldenLand.exe",
+      "host_path": "C:\\re\\zlato2game\\GoldenLand.exe",
+      "host_sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+      "host_image_base": "0x00400000",
+      "client_source": "authoritative_zlato2/Client.dll",
+      "client_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+      "client_image_base": "0x12000000"
+    },
+    "tooling": {
+      "ghidra": "12.1.2",
+      "host_project": "runtime/ghidra_proj/host_action_full",
+      "client_project": "runtime/ghidra_proj/cli_p",
+      "host_executable_instructions_in_census": 75024,
+      "host_client_pointer_references": 62,
+      "positive_controls": [
+        "Host loader at 0x0042C624 was recognized.",
+        "Known Client-object reference at 0x00411518 was present."
+      ],
+      "query_scripts": [
+        "runs/20261009T160358Z-host-deferred-action-boundary/RefsToAddress.java",
+        "runs/20261009T160358Z-host-deferred-action-boundary/RangeDisasm.java"
+      ]
+    },
+    "observations": {
+      "host_api": {
+        "client_output_block": "0x0046D840",
+        "client_context_output": "0x0046D858",
+        "callback_slot_0x0c": "0x0046D84C",
+        "callback_slot_0x0c_callsite": "0x0040FC78",
+        "callback_slot_0x0c_argument_setup": "0x0040FC73 loads [ESP+0x10], then 0x0040FC77 pushes it before the indirect call",
+        "callback_slot_0x30": "0x0046D870",
+        "callback_slot_0x30_callsites": [
+          "0x0040AE0A",
+          "0x0041D80F"
+        ],
+        "callback_slot_0x30_target": "Client!0x120CBD54; code loads DAT_1210FD04, calls 0x12026824, then returns",
+        "slot_0x30_classification": "current-window-handle callback, not a proven deferred-action reader"
+      },
+      "host_field_census": {
+        "method": "Ghidra executable-listing census of exact scalar operands 0x424, 0x428, 0x42c, 0x430, with Client-global references also enumerated",
+        "hits": {
+          "0x424": 5,
+          "0x428": 0,
+          "0x42c": 21,
+          "0x430": 6
+        },
+        "interpretation": "Inspected hits were stack locals, a door descriptor byte store, record-stride/indexed-array data, or bitmap-table accesses. No proven read of Client context fields was identified in the host listing.",
+        "scope_limit": "This is not alias-complete dataflow and does not prove that no indirect/delegated reader exists. Some callsites are not functionized in Ghidra; the count covers only the 75,024 decoded executable instructions."
+      },
+      "client_event_callback": {
+        "callback_slot_0x0c_target": "Client!0x120CA210",
+        "queue_clear_callsite": "0x120CA23C calls FUN_120C7358 after pushing four zero arguments, with DAT_12110F28 loaded into ECX earlier in the callback",
+        "event_dispatch_callsite": "0x120CA271 calls FUN_1203DCB4 with EDI after the callback state gate succeeds",
+        "update_route": "FUN_1203DCB4 -> FUN_1203CE10 state 13 -> FUN_1203C7F0 -> FUN_120C8E68 then FUN_120C86B8",
+        "mode_transition": "FUN_120C8434 keeps state 1 -> queue mode 8 and state 2 -> queue mode 10 as separate branches"
+      },
+      "frame_update_candidate": {
+        "function": "FUN_120C8E68",
+        "body": "0x120C8E68..0x120C92F6",
+        "observed_behavior": "Updates interpolation/state and iterates the indexed object list, calling each selected object's vtable slot +0x0C.",
+        "queue_field_result": "No access to +0x424..+0x430 appears in this function body; it is not established as the deferred-action reader or movement consumer."
+      }
+    },
+    "result": {
+      "classification": "STATIC_BOUNDARY_TRACED_READER_UNRESOLVED",
+      "proven": [
+        "The host invokes the Client API +0x0C callback at 0x0040FC78.",
+        "The callback clears the Client deferred-action fields through FUN_120C7358(0,0,0,0) before its conditional state dispatch.",
+        "The host census did not establish a direct host read of the queued fields."
+      ],
+      "unresolved": [
+        "The first reader of queue arguments +0x428/+0x42C/+0x430 and the first world path/movement consumer remain unidentified.",
+        "Whether the host delegates the context pointer to an aliasing helper between callbacks remains open.",
+        "No actor movement semantics are inferred."
+      ],
+      "next": "Trace the host callback return/caller boundary for a consumer of the deferred action; if static analysis remains alias-incomplete, use a bounded runtime watchpoint only after validating the live Client object address and an exact candidate path. Do not repeat floor-pan/Kotar; preserve mode transitions 1->8 and 2->10 separately."
+    }
   }
 }
