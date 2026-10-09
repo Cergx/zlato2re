@@ -6569,5 +6569,347 @@
       "No type-12 record transition was observed within five seconds after the actor click; longer-term movement or dispatch behavior remains unresolved.",
       "No dialogue reply was selected after the actor click."
     ]
+  },
+  "RUNTIME__KOTAR_TALK_CURSOR_CLICK_15S_SETTLE_20261009": {
+    "schema": "zlato2re.runtime-kotar-talk-click-window.v1",
+    "classification": "PROVEN_RUNTIME",
+    "iteration": 551,
+    "run_id": "kotar-type12-cursor-iter559",
+    "claim": "After a screenshot-gated 0.35-second DRAG gesture on visually and cursor-verified Kotar in the post-0x3583 L1_3 world state, Client WndProc received one left-button down/up at client (570,315), but no post-click type-12 hit, paired record, or changed paired record appeared during the configured 15-second passive window. The 1024x768 frame at about 16.5 seconds remained renderable and showed the world HUD without a dialogue panel. This establishes no dialogue dispatch in this bounded test, not absence of approach/movement or all interaction paths.",
+    "precondition": {
+      "scene": "L1_3",
+      "visible_reply_selected": {
+        "key": "0x3583",
+        "text": "Прощайте.",
+        "source": "runs/kotar-type12-cursor-iter559/manifest.json#post_stage5_selection"
+      },
+      "pre_click_type12_pair": {
+        "signature": [
+          "0x1af184",
+          "0700000000000000000000000000000010000000",
+          ""
+        ],
+        "record": {
+          "return_address": "0x41152a",
+          "record_ptr": "0x1af184",
+          "record_prefix_hex": "0700000000000000000000000000000010000000",
+          "phrase_u32": "0x0",
+          "reply_count": 0,
+          "reply_keys_u32": [],
+          "reply_entries_hex": ""
+        },
+        "sites": [
+          "0x120a0f9c",
+          "0x120c706c"
+        ],
+        "same_record_pointer": true,
+        "hits": [
+          {
+            "utc": "2026-10-09T13:20:19.607756+00:00",
+            "monotonic": 73888.8011753,
+            "address": "0x120c706c",
+            "site": "type12-vtable-wrapper",
+            "exception_code": "0x4000001f",
+            "first_chance": 1,
+            "was_patched": true,
+            "registers": {
+              "edi": "0x0",
+              "esi": "0x471a13c",
+              "ebx": "0x471a13c",
+              "edx": "0x1af184",
+              "ecx": "0x4032e70",
+              "eax": "0x121332a0",
+              "ebp": "0x471a130",
+              "eip": "0x120c706d",
+              "eflags": "0x200246",
+              "esp": "0x1af17c"
+            },
+            "record": {
+              "return_address": "0x41152a",
+              "record_ptr": "0x1af184",
+              "record_prefix_hex": "0700000000000000000000000000000010000000",
+              "phrase_u32": "0x0",
+              "reply_count": 0,
+              "reply_keys_u32": [],
+              "reply_entries_hex": ""
+            }
+          },
+          {
+            "utc": "2026-10-09T13:20:19.608297+00:00",
+            "monotonic": 73888.8017095,
+            "address": "0x120a0f9c",
+            "site": "type12-client-dispatcher",
+            "exception_code": "0x4000001f",
+            "first_chance": 1,
+            "was_patched": true,
+            "registers": {
+              "edi": "0x0",
+              "esi": "0x471a13c",
+              "ebx": "0x471a13c",
+              "edx": "0x1af184",
+              "ecx": "0x403a4a8",
+              "eax": "0x121332a0",
+              "ebp": "0x1af184",
+              "eip": "0x120a0f9d",
+              "eflags": "0x200246",
+              "esp": "0x1af170"
+            },
+            "record": {
+              "return_address": "0x120c707d",
+              "record_ptr": "0x1af184",
+              "record_prefix_hex": "0700000000000000000000000000000010000000",
+              "phrase_u32": "0x0",
+              "reply_count": 0,
+              "reply_keys_u32": [],
+              "reply_entries_hex": ""
+            }
+          }
+        ]
+      }
+    },
+    "target": {
+      "scene": "L1_3",
+      "person": "L1_3.P1_Kotar",
+      "display_name": "Верховный Жрец Котар",
+      "sef_position": [
+        284,
+        68
+      ],
+      "client_point_candidate": [
+        570,
+        315
+      ],
+      "coordinate_mapping": "unknown; this point is a visual sprite-center candidate, not a recovered transform"
+    },
+    "hover_gate": {
+      "screenshot": "runs/kotar-type12-cursor-iter559/screenshots/step-043-kotar-stage6-hover.png",
+      "sha256": "c3f15b357c158a50eae1045a091de3d24a43ca09490476482c7c1b87b14c0bdc",
+      "visual": "Kotar highlighted; status bar reads Верховный Жрец Котар",
+      "cursor_before_hover": {
+        "global_address": "0x121103c4",
+        "object": "0x3fb7668",
+        "current_id": 1,
+        "applied_id": 1,
+        "table_cursor_handle": 12192549
+      },
+      "cursor_after_hover": {
+        "global_address": "0x121103c4",
+        "object": "0x3fb7668",
+        "current_id": 12,
+        "applied_id": 12,
+        "table_cursor_handle": 2231999
+      },
+      "approval": "CLICK_GATED:Верховный Жрец Котар:570:315:c3f15b357c158a50eae1045a091de3d24a43ca09490476482c7c1b87b14c0bdc"
+    },
+    "actor_input": {
+      "utc": "2026-10-09T13:21:13.615650+00:00",
+      "gesture": {
+        "key": "DRAG",
+        "screen_point": [
+          579,
+          351
+        ],
+        "client_point": [
+          570,
+          315
+        ],
+        "move_events": 6,
+        "down_events": 1,
+        "up_events": 1,
+        "hold_s": 0.35,
+        "count": 1
+      },
+      "wndproc_click_messages": [
+        {
+          "utc": "2026-10-09T13:21:14.572339+00:00",
+          "hwnd": "0x2808de",
+          "message": "0x201",
+          "wparam": "0x1",
+          "lparam": "0x13b023a",
+          "client_xy": [
+            570,
+            315
+          ]
+        },
+        {
+          "utc": "2026-10-09T13:21:14.938654+00:00",
+          "hwnd": "0x2808de",
+          "message": "0x202",
+          "wparam": "0x0",
+          "lparam": "0x13b023a",
+          "client_xy": [
+            570,
+            315
+          ]
+        }
+      ],
+      "wndproc_message_counts_during_window": {
+        "0x84": 7,
+        "0x20": 7,
+        "0x200": 5,
+        "0x201": 1,
+        "0x202": 1
+      },
+      "total_wndproc_hits_during_window": 21
+    },
+    "post_click_observation": {
+      "configured_passive_window_seconds": 15.0,
+      "elapsed_seconds_fields": {
+        "probe": 16.534,
+        "observation": 16.542
+      },
+      "type12_hits_at_0x120c706c_and_0x120a0f9c": [],
+      "paired_type12_records": [],
+      "changed_paired_type12_records": [],
+      "frame_at_5_seconds": {
+        "path": "runs/kotar-type12-cursor-iter559/screenshots/step-044-kotar-stage6-after-click.png",
+        "sha256": "35d712f12e2defa101bcd1121f6113e70ccfbc8c5155da7d2baca457b153411a",
+        "size": [
+          1024,
+          768
+        ],
+        "stats": {
+          "sampled_pixels": 3072,
+          "distinct_colors": 1436,
+          "black_ratio": 0.272786,
+          "content_ratio": 0.727214,
+          "max_channel": 177,
+          "mean_channel": 28.15
+        }
+      },
+      "frame_at_15_seconds": {
+        "path": "runs/kotar-type12-cursor-iter559/screenshots/step-045-kotar-stage6-after-click-15s.png",
+        "sha256": "2ff8875eadeede850d476839c59d3468c2b5660d6bec66f43a739689e162fda2",
+        "size": [
+          1024,
+          768
+        ],
+        "stats": {
+          "sampled_pixels": 3072,
+          "distinct_colors": 1437,
+          "black_ratio": 0.272786,
+          "content_ratio": 0.727214,
+          "max_channel": 177,
+          "mean_channel": 28.15
+        }
+      },
+      "window_alive": true,
+      "foreground_hwnd": "0x2808de",
+      "debugger_errors": [],
+      "visual_note": "The final frame is a nonblank game-world/HUD image with the status bar naming Вертас; no dialogue panel is visible. No actor approach, movement, or coordinate mapping is inferred."
+    },
+    "runtime_identity": {
+      "GoldenLand.exe": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe",
+      "DXWnd.exe": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.exe",
+      "Client.dll": {
+        "name": "Client.dll",
+        "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Client.dll",
+        "base": "0x12000000",
+        "image_size": 1441792,
+        "file_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+      },
+      "type12_positive_control_hits_whole_run": {
+        "0x120c706c": 7,
+        "0x120a0f9c": 7
+      }
+    },
+    "cleanup_and_integrity": {
+      "debugger_detached": true,
+      "breakpoint_restore_readback": {
+        "0x120c706c": true,
+        "0x120a0f9c": true,
+        "0x120c99d8": true
+      },
+      "thread_restore_readback": {
+        "0x120c706c": true,
+        "0x120a0f9c": true,
+        "0x120c99d8": true
+      },
+      "pending_steps": 0,
+      "patched_sites_after_cleanup": [],
+      "debugger_errors": [],
+      "HKCU_restored": true,
+      "GoldenLand_terminated": true,
+      "DXWnd_terminated": true,
+      "remaining_disposable_processes": [],
+      "disposable_reset": true,
+      "baseline_hashes_match": true,
+      "external_writes": false,
+      "configured_input_roots_unchanged": {
+        "authoritative_zlato2": true,
+        "authoritative_dxwnd": true,
+        "legacy_zlato2": true
+      },
+      "input_integrity_snapshots": {
+        "before": {
+          "authoritative_zlato2": {
+            "path": "C:\\re\\zlato2game",
+            "files": 68,
+            "directories": 5,
+            "skipped_reparse_points": [],
+            "manifest_sha256": "3ca32b8baa90b95ac27539d1779886578294d522b3777154d24ba99242eaf185"
+          },
+          "authoritative_dxwnd": {
+            "path": "C:\\re\\dxwnd",
+            "files": 2612,
+            "directories": 19,
+            "skipped_reparse_points": [],
+            "manifest_sha256": "8a7eda04f45de4a7ad2c187faf9fa064e5b57256f6b0fd9669a57bc8d9e2269a"
+          },
+          "legacy_zlato2": {
+            "path": "C:\\re\\zlato2legacy",
+            "files": 76078,
+            "directories": 10798,
+            "skipped_reparse_points": [],
+            "manifest_sha256": "c4b020eb848b46e9dd77200db0aa082ca839b8a0efd4d3f00b266fd7c0266caa"
+          }
+        },
+        "after": {
+          "authoritative_zlato2": {
+            "path": "C:\\re\\zlato2game",
+            "files": 68,
+            "directories": 5,
+            "skipped_reparse_points": [],
+            "manifest_sha256": "3ca32b8baa90b95ac27539d1779886578294d522b3777154d24ba99242eaf185"
+          },
+          "authoritative_dxwnd": {
+            "path": "C:\\re\\dxwnd",
+            "files": 2612,
+            "directories": 19,
+            "skipped_reparse_points": [],
+            "manifest_sha256": "8a7eda04f45de4a7ad2c187faf9fa064e5b57256f6b0fd9669a57bc8d9e2269a"
+          },
+          "legacy_zlato2": {
+            "path": "C:\\re\\zlato2legacy",
+            "files": 76078,
+            "directories": 10798,
+            "skipped_reparse_points": [],
+            "manifest_sha256": "c4b020eb848b46e9dd77200db0aa082ca839b8a0efd4d3f00b266fd7c0266caa"
+          }
+        }
+      }
+    },
+    "provenance": {
+      "route_driver": "runs/kotar-type12-cursor-iter551/probe_type12.py",
+      "route_driver_sha256": "cc57a01dedb54459afc285d62ad7f1ecaffb33ca8e6f6e1378f94add4124d05f",
+      "wrapper": "runs/kotar-type12-cursor-iter559/launch.py",
+      "wrapper_sha256": "f676fdda638352c6b7c5bb4b29c733671a78d59e1c3985e52a82a70c75652109",
+      "runtime_driver_sha256": "659851aa076fb88e9106b23652b00369e3e7a0163ee7de64b971db755db850bf",
+      "wndproc_rearm_scope": "in-memory WndProc rearm flag; active from the gated Kotar click through the 15-second passive window; original file unchanged",
+      "run_manifest": "runs/kotar-type12-cursor-iter559/manifest.json",
+      "probe_result": "runs/kotar-type12-cursor-iter559/probe_result.json",
+      "click_trace": "runs/kotar-type12-cursor-iter559/kotar-click-probe.json",
+      "screenshots": [
+        "runs/kotar-type12-cursor-iter559/screenshots/step-044-kotar-stage6-after-click.png",
+        "runs/kotar-type12-cursor-iter559/screenshots/step-045-kotar-stage6-after-click-15s.png"
+      ],
+      "static_cursor_table": "evidence/client-cursor-table-20261003.json"
+    },
+    "limits": [
+      "The absence is scoped to this single 0.35-second DRAG/one-down-up gesture and the bounded 15-second passive window; no paired type-12 event means no dialogue transition was observed, not that all target interaction is impossible.",
+      "The changed scene composition is not classified as actor approach, movement, or camera motion.",
+      "Client coordinates (570,315) remain a visual sprite-center candidate; no SEF-to-client transform was recovered.",
+      "No further game input was sent after the no-pair stop condition."
+    ]
   }
 }
