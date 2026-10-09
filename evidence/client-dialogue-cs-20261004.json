@@ -6446,5 +6446,128 @@
       "evidence/client-dialogue-cs-20261004.json#STATIC__HOST_TYPE12_TO_CLIENT_DIALOGUE_FIELD_TRACE_20261009",
       "evidence/client-dialogue-cs-20261004.json#RUNTIME__KOTAR_TYPE12_STAGE5_VISIBLE_REPLY_3583_20261009"
     ]
+  },
+  "RUNTIME__KOTAR_TALK_CURSOR_HIT_TEST_AND_CLICK_WINDOW_20261009": {
+    "classification": "PROVEN_RUNTIME",
+    "iteration": 550,
+    "run_id": "kotar-type12-cursor-iter558",
+    "claim": "In the post-0x3583 L1_3 world state, moving the pointer to client point (570,315) visibly highlighted L1_3.P1_Kotar and the status bar named Верховный Жрец Котар. At that point the live cursor current/applied IDs changed from 1 to 12; the existing static cursor table maps ID 12 to data\\Cursors\\talk.ani. The point is a visual sprite-center candidate only; no SEF-to-client coordinate transform was recovered. One screenshot-gated click at that point produced no new Client type-12 hits within the observed five-second post-click window. The resulting frame remained renderable and changed, but no dialogue transition is attributed to that click and no reply was selected.",
+    "target": {
+      "scene": "L1_3",
+      "person_id": "L1_3.P1_Kotar",
+      "display_name": "Верховный Жрец Котар",
+      "sef_position": [
+        284,
+        68
+      ],
+      "candidate_client_point": [
+        570,
+        315
+      ],
+      "client_coordinate_mapping": "unknown"
+    },
+    "cursor": {
+      "global_address": "0x121103c4",
+      "object_address": "0x3f77668",
+      "current_id_before_hover": 1,
+      "applied_id_before_hover": 1,
+      "current_id_after_hover": 12,
+      "applied_id_after_hover": 12,
+      "static_table_id_12_path": "data\\Cursors\\talk.ani",
+      "table_handle_before": 72024845,
+      "table_handle_after": 2166215
+    },
+    "paired_type12_before_actor_click": {
+      "phrase": "0x0",
+      "reply_count": 0,
+      "record_pointer": "0x1af184",
+      "sites": [
+        "0x120c706c",
+        "0x120a0f9c"
+      ],
+      "same_record_pointer": true,
+      "note": "This zero/zero pair was observed after selecting 0x3583 and before the separate Kotar actor click; it is not a post-click transition."
+    },
+    "hover_observation": {
+      "pre_hover_screenshot": "runs/kotar-type12-cursor-iter558/screenshots/step-042-kotar-stage6-before-hover.png",
+      "pre_hover_sha256": "ec9881dcf2ded222d78ebac0bf0b4fcbf61a63ca8e6f6e1378f94add4124d05f",
+      "hover_screenshot": "runs/kotar-type12-cursor-iter558/screenshots/step-043-kotar-stage6-hover.png",
+      "hover_sha256": "ecf4212680b08df59a8e25f29a6ff499d2adcedace172c392f06289fa1934f7e",
+      "image_size": [
+        1024,
+        768
+      ],
+      "hover_content_ratio": 0.760742,
+      "visual_gate": "red/white Kotar actor highlighted green/cyan; status bar reads Верховный Жрец Котар"
+    },
+    "actor_click": {
+      "approval": "CLICK_GATED:Верховный Жрец Котар:570:315:ecf4212680b08df59a8e25f29a6ff499d2adcedace172c392f06289fa1934f7e",
+      "utc": "2026-10-09T12:45:14.106048+00:00",
+      "gesture": "single DRAG; six move events, one down/up, 0.35s hold",
+      "client_point": [
+        570,
+        315
+      ],
+      "screen_point": [
+        579,
+        351
+      ],
+      "post_click_window_seconds": 5.0,
+      "post_click_type12_hits": 0,
+      "post_click_paired_type12_records": 0,
+      "post_click_screenshot": "runs/kotar-type12-cursor-iter558/screenshots/step-044-kotar-stage6-after-click.png",
+      "post_click_sha256": "66da8721607e85dd36445b841a068a0594bf4bb2f128671c5f5db60e9b2af680",
+      "image_size": [
+        1024,
+        768
+      ],
+      "content_ratio": 0.723633,
+      "distinct_colors": 1456,
+      "visible_note": "The frame shows the status bar naming Вертас and a changed actor composition; no specific movement/path behavior is inferred."
+    },
+    "runtime_control": {
+      "probe_result_status": "OBSERVED",
+      "probe_error": null,
+      "client_dll_path": "runtime/disposable/work/game/Client.dll",
+      "client_dll_base": "0x12000000",
+      "client_dll_size": 1441792,
+      "client_dll_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+      "type12_site_hit_counts_whole_run": {
+        "0x120c706c": 7,
+        "0x120a0f9c": 7
+      },
+      "wndproc_positive_control_hits": 3,
+      "debugger_errors": [],
+      "debugger_detached": true,
+      "breakpoint_restore_readback_all_true": true,
+      "thread_restore_readback_all_true": true,
+      "patched_sites_after_cleanup": [],
+      "goldenland_terminated": true,
+      "dxwnd_terminated": true,
+      "hkcu_restored": true,
+      "post_run_disposable_reset": true,
+      "baseline_hashes_match": true,
+      "remaining_disposable_processes": [],
+      "no_disposable_orphans": true,
+      "external_writes": false,
+      "configured_input_roots_unchanged": {
+        "authoritative_zlato2": true,
+        "authoritative_dxwnd": true,
+        "legacy_zlato2": true
+      }
+    },
+    "provenance": {
+      "route_driver": "runs/kotar-type12-cursor-iter551/probe_type12.py",
+      "route_driver_sha256": "cc57a01dedb54459afc285d62ad7f1ecaffb33ca8e6f6e1378f94add4124d05f",
+      "wrapper": "runs/kotar-type12-cursor-iter558/launch.py",
+      "wrapper_sha256": "b542d78f8b2969c2f00ef99b5610f41d49ebee2b5338a069033b80da51cecfc9",
+      "static_cursor_table": "evidence/client-cursor-table-20261003.json",
+      "level_person_source": "evidence/client-dialogue-cs-20261004.json#PORT__SEF_INHABITANTS__EVERY_PERSON_RESOLVES_TO_ITS_OWN_DISPLAY_NAME_AND_DIRECTION"
+    },
+    "limits": [
+      "Cursor ID 12 plus the visible highlight/status identifies the pointer target as talk-actionable at this state; it does not prove the click directly opens dialogue.",
+      "No type-12 record transition was observed within five seconds after the actor click; longer-term movement or dispatch behavior remains unresolved.",
+      "No dialogue reply was selected after the actor click."
+    ]
   }
 }
