@@ -962,41 +962,9 @@
       }
     },
     "BT_ENTS_BITPACKED": {
-      "status": "PROVEN_STATIC - BT_ENTS is a BIT-PACKED entity array, not a record array",
-      "writer": {
-        "tag": "0x14032EA7 push 0x1408FFF8 ; lea ecx,[ebp-0x84] ; call 0x14001000  (WRITE - same routine as BT_RGINF)",
-        "count": "0x14032EBA `mov eax,[eax+0x256C]` ; `test eax,eax ; jle 0x14032F6A` - loop while count > 0",
-        "data": "0x14032ECD `mov edx,[eax+0x2568]` - the base pointer of the packed array"
-      },
-      "bit_packing_proof": [
-        "0x14032EEE  mov ebx,ecx          ; ecx = element index",
-        "0x14032EF0  shr ebx,3           ; word index = index >> 3",
-        "0x14032EF3  and ecx,7           ; bit  = index & 7",
-        "0x14032EF6  mov eax,1",
-        "0x14032EFB  shl al,cl           ; build the single-bit mask 1 << (index & 7)"
-      ],
-      "reading": "entities are stored as **1 bit each**, eight per 32-bit word - `word = index/8`, `bit = index%8`. This is a different storage model from `BT_RGINF` (one fixed 32-byte record) and explains why `BT_ENTS` is a COUNTED array while `BT_RGINF` is not.",
-      "layout": {
-        "[obj+0x256C]": "**count** of entities (u32)",
-        "[obj+0x2568]": "**base pointer** to the packed bit array",
-        "serialised_size": "ceil(count / 8) bytes",
-        "capacity": "**256 entries (0x100)** - the bitmap is 32 bytes when full"
-      },
-      "LINKED_TO_EXISTING_BITMAP_EVIDENCE": {
-        "status": "PROVEN_STATIC - BT_ENTS is the SERIALISED FORM of an already-characterised 256-entry registry bitmap",
-        "cross_reference": "evidence/native-server-registry-dynamic-entry-blocker-20260916.json",
-        "matching_facts": {
-          "[obj+0x256C]": "already recorded there as `capacity = 0x100` (256 entries); here it is read as the loop count",
-          "[obj+0x2568]": "already recorded as the BITMAP OWNER OBJECT; here `mov edx,[eax+0x2568]` then `mov ecx,[edx]` dereferences it, matching that file's 'bitmask pointer at +0x00'"
-        },
-        "conclusion": "**BT_ENTS serialises a fixed 256-entry bitmap** - exactly 32 bytes when fully populated. That also explains why the writer's index arithmetic is `>>3` and `&7`: eight bits per dword, 32 dwords.",
-        "distinction_kept": "this is the SAVE-side view (serialising the bitmap). The registry file describes the LIVE-side owner and its entry-blocker behaviour. Same fields, different use - not a contradiction.",
-        "CAUTION_same_offset_not_same_object": "**+0x256C and +0x2568 are OFFSETS, not identities.** The registry file places capacity at `receiver+0x256C` on a REGISTRY receiver; BT_ENTS reads the same offsets on a WORLD object. Offsets like 0x256C/0x2568 recur across many classes in this binary, at inconsistent widths. **Treat this as SAME-OFFSET-DIFFERENT-OBJECT until the objects are proven identical** - the structural agreement (a 256-entry bitmap behind a count+pointer pair) is evidence of a shared PATTERN, not proof they are the same field. Do not merge the two registries on the strength of a matching number."
-      },
-      "still_undecided": [
-        "whether a SET bit means present or absent (polarity unconfirmed)",
-        "what each entity bit encodes (alive/visited/enabled) - requires a live consumer, forbidden in this mode"
-      ]
+      "status": "SUPERSEDED - the bit-packed structure is a selection bitmap, not the serialized BT_ENTS payload.",
+      "superseded_by": "BT_ENTS_PER_LEVEL_SERIALIZATION",
+      "scope": "The direct writer/reader decompilation in the replacement evidence shows per-entity virtual serialization and restoration."
     }
   },
   "READ_PATH_FUNCTION_BOUND": {
@@ -1784,5 +1752,46 @@
   },
   "EXPERIMENTS": {
     "NOTE": "the .ssh/shader slice is CLIENT-side evidence and now lives in `evidence/client-shader-20261004.json`, not here."
+  },
+  "BT_ENTS_BITPACKED": {
+    "status": "SUPERSEDED - the bit-packed structure is a selection bitmap, not the serialized BT_ENTS payload.",
+    "superseded_by": "BT_ENTS_PER_LEVEL_SERIALIZATION",
+    "scope": "The prior BT_ENTS_BITPACKED payload interpretation is withdrawn; see the direct Ghidra writer/reader contract in the replacement key."
+  },
+  "BT_ENTS_PER_LEVEL_SERIALIZATION": {
+    "status": "PROVEN_STATIC - nested per-level BT_ENTS is an entity-object serialization stream, not a serialized bitmap",
+    "input": {
+      "path": "runtime/disposable/base/game/Server.dll",
+      "size_bytes": 589824,
+      "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+    },
+    "tool": {
+      "ghidra_version": "12.1.2",
+      "project": "runtime/ghidra_proj/srv_p3",
+      "program": "Server.dll",
+      "queries": [
+        "FuncAt.java 0x14036CB5 -> FUN_14036B58, body 0x14036B58..0x14036E99; BT_PNAME string-membership reader",
+        "DispatchDump.java 0x14032E6C -> FUN_14032C2C, Ghidra body 0x14032C2C..0x14033212; writer",
+        "FuncAt.java 0x1403287C -> FUN_140325FC, body 0x140325FC..0x14032C2B; reader",
+        "DispatchDump.java at 0x14032E6C and 0x1403287C for writer/reader decompilation"
+      ],
+      "existing_project_requery": true,
+      "noanalysis": true
+    },
+    "writer": {
+      "function": "FUN_14032C2C",
+      "ordering": "The same builder first receives BT_PNAME, then BT_RGINF and BT_ENTS tags before the finished record is inserted into the per-level store.",
+      "selection": "A one-bit-per-index bitmap and count at object offsets +0x2568/+0x256C select registered entity indices. This bitmap controls iteration; it is not copied as the BT_ENTS payload.",
+      "entity_serialization": "For each selected eligible entity, the writer calls that entity object vtable slot +0 with the stream builder. The serialized BT_ENTS bytes are therefore object-specific entity serialization.",
+      "owner_boundary": "No player-owner discriminator is present in the generic writer wrapper. Owner semantics, if serialized, are behind each entity object serializer."
+    },
+    "reader": {
+      "function": "FUN_140325FC",
+      "ordering": "The matching per-level reader consumes BT_RGINF and then BT_ENTS.",
+      "entity_restore": "For each BT_ENTS record it reads a type value, calls FUN_1405C83C(type) to create an object, obtains an entity index through FUN_14003718, then invokes that object vtable slot +4 with the stream and index before registering the object in the indexed array/bitmap.",
+      "owner_boundary": "The generic reader reconstructs indexed entities but does not identify any as the player or connect a serialized item ID to inv_gui ownership/slot state."
+    },
+    "same_path_result": "The nested BT_ENTS tag in slot0/L1_3 is emitted by the BT_PNAME per-level writer and consumed by the paired per-level reader. It is not a distinct top-level world-chunk serializer. The earlier bit-packed interpretation mistook the selection bitmap for the BT_ENTS stream payload.",
+    "scope_limit": "No type-specific entity vtable serializer was followed; no item-ID-to-entity-type/index/owner mapping was established. Stop at this direct serializer boundary."
   }
 }

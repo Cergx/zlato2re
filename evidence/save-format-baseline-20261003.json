@@ -663,5 +663,191 @@
     "supersedes": "the previous 'absent from ALL 10 slot saves' wording was written from a slot1-only scan whose tag list did not contain BT_RGINF or BT_ENTS, so neither had ever been searched for. The claim happened to be TRUE, but it was not evidenced when made; it is now measured.",
     "BT_PNAME_note": "BT_PNAME is 0 in the top-level buffer yet earlier evidence records per-level record payloads beginning with it. Consistent: BT_PNAME lives inside the per-level sub-streams, each of which is separately zlib-compressed, so it is not visible in the outer payload.",
     "consequence": "BT_RGINF and BT_ENTS are written only by code paths none of these 10 saves exercised. Recovering them needs either a save made after entering a region, or static analysis of their Server.dll writers - the latter is background-safe."
+  },
+  "CENSUS__SAVED_ITEM_REFERENCES__OWNER_UNKNOWN": {
+    "status": "PROVEN_STATIC (literal item references and framing) / UNKNOWN (player ownership)",
+    "scope": "Read-only scan of configured authoritative_zlato2/Saves/slot0.sav through slot6.sav, plus the single .hero character record. No authoritative input was modified.",
+    "derived_from": [
+      "automation.host_paths.resolve_host_path(authoritative_zlato2)",
+      "replay/save_reader.py::load",
+      "replay/inv_reader.py::parse_inv",
+      "evidence/native-inventory-contracts.json",
+      "evidence/save-record-stream-20261003.json",
+      "evidence/client-dialogue-cs-20261004.json#CENSUS__BT_PNAME_INTERIOR__ROSTER_PLUS_RGINF_ENTS",
+      "evidence/server-module-save-writer-20261003.json#BT_ENTS_PER_LEVEL_SERIALIZATION"
+    ],
+    "input_hashes": [
+      {
+        "path": "Saves/slot0.sav",
+        "size_bytes": 159522,
+        "sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438"
+      },
+      {
+        "path": "Saves/slot1.sav",
+        "size_bytes": 495544,
+        "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+      },
+      {
+        "path": "Saves/slot2.sav",
+        "size_bytes": 485433,
+        "sha256": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23"
+      },
+      {
+        "path": "Saves/slot3.sav",
+        "size_bytes": 510851,
+        "sha256": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4"
+      },
+      {
+        "path": "Saves/slot4.sav",
+        "size_bytes": 200091,
+        "sha256": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026"
+      },
+      {
+        "path": "Saves/slot5.sav",
+        "size_bytes": 296462,
+        "sha256": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027"
+      },
+      {
+        "path": "Saves/slot6.sav",
+        "size_bytes": 417845,
+        "sha256": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811"
+      },
+      {
+        "path": "Saves/Вертас.hero",
+        "size_bytes": 284,
+        "sha256": "6dfdfa82e66539dac28fa3c5870a046bb628b7632b379abb8e6fb88f90ec9a38"
+      }
+    ],
+    "item_id_dictionary_control": {
+      "source": "build/native-stage/scripts/inventory/**/*.inv",
+      "file_count": 238,
+      "total_bytes": 440937,
+      "sorted_relative_path_and_file_sha256_manifest_sha256": "9d8798d685cea186de81f04067c55f117f2aacc89ea6d9e35e03e80b4af2596c",
+      "parsed_item_rows": 11904,
+      "unique_item_ids": 1288,
+      "positive_control": {
+        "file": "hero_items.inv",
+        "size_bytes": 103,
+        "sha256": "049a33352aa565aea1da593fc8f7d25258ec482a0ccbc144fb2ebe74504d3d8e",
+        "id": "MON_1_0_1",
+        "result": "exact-token scanner matched the row ID"
+      }
+    },
+    "method": [
+      "Loaded all seven configured slot saves through replay.save_reader.load; walked each decompressed world as [8-byte tag][u32 payload length][payload] with exact end closure. Positive structural controls BT_SCRN and BT_INFO were present in each walk; slot1 returned 114 BT_PNAME records.",
+      "Built the exact ID dictionary from parsed item rows in all 238 native-stage inventory resources. Searched each non-BT_SCRN world chunk and every decompressed BT_PNAME payload for whole byte-token IDs; omitted the BT_SCRN image payload to avoid pixel coincidences.",
+      "Scanned the one configured save-directory .hero file separately with the same ID dictionary.",
+      "Re-queried the existing Ghidra 12.1.2 srv_p3 project: FUN_14032C2C writes BT_PNAME, BT_RGINF, and BT_ENTS through one per-level builder; FUN_140325FC reads BT_RGINF/BT_ENTS and restores indexed entity objects through type-specific virtual methods. The bitset selects objects and is not the serialized BT_ENTS payload."
+    ],
+    "results": {
+      "world_chunk_tags_each_slot": [
+        "BT_SCRN",
+        "BT_INFO",
+        "BT_VARS",
+        "BT_TRIBE",
+        "BT_DIARY",
+        "BT_HSTRY",
+        "BT_HERO"
+      ],
+      "pname_record_counts_by_slot": {
+        "0": 1,
+        "1": 114,
+        "2": 67,
+        "3": 56,
+        "4": 14,
+        "5": 14,
+        "6": 58
+      },
+      "total_pname_records": 324,
+      "whole_item_id_hits_by_slot": {
+        "0": {
+          "count": 5,
+          "ids": [
+            "ARM_1_05_1",
+            "ELB_1_07_2",
+            "ELB_1_12_2",
+            "ELB_1_13_1",
+            "FOD_1_5_1"
+          ]
+        },
+        "1": {
+          "count": 8,
+          "ids": [
+            "BOK_4_0_13",
+            "FOD_1_15_1",
+            "FOD_1_3_1",
+            "FOD_1_9_1",
+            "MON_1_0_1",
+            "RCP_1_0_85",
+            "RNG_1_07_1"
+          ]
+        },
+        "2": {
+          "count": 1,
+          "ids": [
+            "AML_1_07_6"
+          ]
+        },
+        "3": {
+          "count": 2,
+          "ids": [
+            "AML_1_07_6",
+            "BOK_3_0_7"
+          ]
+        },
+        "4": {
+          "count": 1,
+          "ids": [
+            "AML_1_07_6"
+          ]
+        },
+        "5": {
+          "count": 1,
+          "ids": [
+            "AML_1_07_6"
+          ]
+        },
+        "6": {
+          "count": 2,
+          "ids": [
+            "AML_1_07_6",
+            "BOK_3_0_7"
+          ]
+        }
+      },
+      "total_whole_item_id_hits": 20,
+      "matched_location_scope": "All 20 exact ID hits are in per-level BT_PNAME payloads. None are in the non-BT_SCRN top-level world chunks, including BT_HERO. The single Вертас.hero record has no exact item-ID hit.",
+      "slot0_l1_3_nested_sample": {
+        "pname_payload_bytes": 22359,
+        "nested_BT_RGINF": {
+          "offset": 193,
+          "declared_payload_bytes": 36,
+          "end_offset": 241
+        },
+        "nested_BT_ENTS": {
+          "offset": 241,
+          "declared_payload_bytes": 22106,
+          "end_offset": 22359,
+          "exact_closure": true
+        },
+        "item_ids_and_payload_offsets": {
+          "ARM_1_05_1": 6639,
+          "ELB_1_07_2": 6827,
+          "ELB_1_12_2": 7015,
+          "ELB_1_13_1": 7039,
+          "FOD_1_5_1": 12469
+        }
+      }
+    },
+    "interpretation": "The corpus contains real native inventory-ID references inside the nested per-level BT_ENTS entity-object stream within BT_PNAME, including slot0/L1_3. The Server.dll writer/reader pair confirms this is the per-level object serialization path; its bitset is only a selection filter. These facts do not identify the entity type, owning player, equipped/selected state, or inv_gui slot. Do not equate item-ID presence with player ownership.",
+    "decision": "No save payload was integrated into the viewer. Inventory preview stays empty with ownership/equipment semantics UNKNOWN.",
+    "next_question": "Owner mapping was not exposed by the generic per-level serializer boundary. Stop this route; reopen only if a directly parsed entity record and type-specific contract identify an explicit player-owner relation.",
+    "serializer_contract": {
+      "status": "PROVEN_STATIC through the generic per-level boundary; owner association remains UNKNOWN",
+      "writer": "FUN_14032C2C (0x14032C2C..0x14033212): per-level BT_PNAME builder; selected entity objects serialize through vtable slot +0.",
+      "reader": "FUN_140325FC (0x140325FC..0x14032C2B): reads BT_ENTS record type, constructs via FUN_1405C83C, obtains entity index via FUN_14003718, invokes vtable slot +4, and registers the indexed object.",
+      "ownership": "No player-owner discriminator or inv_gui slot mapping appears in the generic writer/reader wrapper. Item IDs remain within the entity-object payload; the specific entity serializer and owner relation are unproven.",
+      "stop_boundary": "Do not follow unrelated or untyped vtables. Reopen only with a concrete record/type mapping that directly ties one of the scanned item-ID records to an explicit player-owner discriminator."
+    }
   }
 }
