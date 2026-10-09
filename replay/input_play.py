@@ -1,8 +1,8 @@
 """Portable viewer over the recovered GoldenLand resource slice.
 
 `--play` defaults to real l1_3 resources and captured Kotar checkpoints.
-`--play l93_4` exposes a PORT_ONLY interaction path. V toggles a static
-inv_gui preview; its art samples are not player inventory state.
+`--play l93_4` exposes the PORT_ONLY interaction path. V toggles a static
+inventory preview; the map button opens a static PORT_ONLY global-map view.
 `--smoke` checks only the record-backed l1_3 checkpoints; Q exits the GUI.
 """
 import os
@@ -209,6 +209,7 @@ def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
         'done': False, 'dialogue_index': None, 'port_only_active': False,
         'port_only_speaker': None, 'walking': False,
         'inventory_visible': False, 'inventory_panel': None,
+        'global_map_window': None, 'global_map_photo': None,
     }
 
     root = tkinter.Tk()
@@ -257,6 +258,56 @@ def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
             state['inventory_panel'] = render_inventory_preview(
                 scripts, items, scale=2)
         return state['inventory_panel']
+
+    def close_global_map_preview():
+        window = state['global_map_window']
+        if window is not None:
+            try:
+                if window.winfo_exists():
+                    window.destroy()
+            except tkinter.TclError:
+                pass
+        state['global_map_window'] = None
+        state['global_map_photo'] = None
+
+    def open_global_map_preview():
+        window = state['global_map_window']
+        if window is not None:
+            try:
+                if window.winfo_exists():
+                    window.deiconify()
+                    window.lift()
+                    return
+            except tkinter.TclError:
+                pass
+
+        from global_map import render_static_global_map
+        from pak_reader import Pak
+
+        data = pak_data_dir()
+        image = render_static_global_map(
+            Pak(os.path.join(data, 'scripts.pak')),
+            Pak(os.path.join(data, 'engineres.pak')), scale=2)
+        window = tkinter.Toplevel(root)
+        window.title('Global map preview — PORT_ONLY')
+        photo = ImageTk.PhotoImage(image, master=window)
+        image_label = tkinter.Label(window, image=photo)
+        image_label.image = photo
+        image_label.pack()
+        notice = (
+            'PORT_ONLY/UNKNOWN: static art and source pin/region coordinates '
+            'only. Region digits are string IDs; exact-magenta transparency '
+            'and the preview font are viewer choices. No current location, '
+            'selection, route, or WD_LoadArea/area-transfer behavior is '
+            'implemented; native draw semantics UNKNOWN.')
+        tkinter.Label(window, text=notice, wraplength=image.width).pack(
+            padx=8, pady=6)
+        tkinter.Button(
+            window, text='Close map preview',
+            command=close_global_map_preview).pack(pady=(0, 8))
+        window.protocol('WM_DELETE_WINDOW', close_global_map_preview)
+        state['global_map_window'] = window
+        state['global_map_photo'] = photo
 
     def refresh():
         if state['done']:
@@ -428,6 +479,9 @@ def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
         root, text='Show inventory preview (PORT_ONLY)',
         command=toggle_inventory)
     inventory_button.pack()
+    tkinter.Button(
+        root, text='Open global-map preview (PORT_ONLY)',
+        command=open_global_map_preview).pack()
     tkinter.Button(root, text='Quit viewer', command=quit_viewer).pack()
 
     root.focus_force()

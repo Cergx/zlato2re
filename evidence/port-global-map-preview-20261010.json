@@ -1,0 +1,89 @@
+{
+  "claim": "The runnable Tk viewer exposes a static PORT_ONLY global-map preview built from the configured GoldenLand resource archives while preserving l1_3/Kotar, l93_4 interaction, and inventory-preview modes.",
+  "status": "SUPPORTED PORT_ONLY UI PREVIEW; no native global-map rendering or travel parity claimed",
+  "derived_from": [
+    "engineres.pak:engineres\\globalmap\\map_visible.bmp",
+    "engineres.pak:engineres\\globalmap\\pictures\\<imgkey>.bmp",
+    "scripts.pak:scripts\\globalmap\\pictures.scr",
+    "scripts.pak:scripts\\globalmap\\region_names.scr",
+    "evidence/native-globalmap-script-contracts.json",
+    "tests/test_sound_map.py",
+    "replay/global_map.py",
+    "replay/input_play.py",
+    "tests/test_global_map.py",
+    "runs/20261010T-globalmap-static-preview/globalmap-gui-smoke.json"
+  ],
+  "resource_contract": {
+    "background": {
+      "resource": "engineres\\globalmap\\map_visible.bmp",
+      "dimensions": [1600, 1200]
+    },
+    "pins": {
+      "script_records": 37,
+      "pictures_art_joins_by_imgkey": "37/37",
+      "position_policy": "uses pictures.scr x/y unchanged; the L77 (177,1049) coordinate paired with 117_1049.bmp is not corrected",
+      "preview_art": "engineres\\globalmap\\pictures\\<imgkey>.bmp"
+    },
+    "regions": {
+      "script_records": 21,
+      "visible_label": "source string ID digits only; no string-table lookup or translated region text is claimed"
+    }
+  },
+  "preview_contract": {
+    "viewer_image_dimensions": [800, 600],
+    "ui": "separate non-interactive PORT_ONLY Toplevel with a Close button; opens in both viewer modes",
+    "compositing": "exact (255,0,255) pixels in pin art are treated as transparent for this viewer preview only; native alpha/blit behavior remains UNKNOWN",
+    "font": "region_names.scr font_color is used with the preview font; native font and text-anchor behavior remain UNKNOWN",
+    "unsupported": [
+      "current map location or player marker",
+      "pin or region selection",
+      "route calculation or map navigation",
+      "WD_LoadArea or any area-transfer effect",
+      "native map drawing, pin anchoring, transparency, and font parity"
+    ]
+  },
+  "gui_smoke": {
+    "run_id": "20261010T-globalmap-static-preview",
+    "backend": "Windows desktop ImageGrab of actual Tk root, map Toplevel, and scene-image label",
+    "goldenland_or_dxwnd_launched": false,
+    "l1_3": {
+      "record_backed_kotar_pages_observed": 2,
+      "inventory_preview_hide_restored_identical_scene_frame": true,
+      "map_window_title": "Global map preview — PORT_ONLY",
+      "map_window_screenshot": "runs/20261010T-globalmap-static-preview/l1_3-global-map-window.png",
+      "map_window_screenshot_sha256": "0b59f781900aeac47d1c21bda67b2603d6f59f54076482a8995cd13f67cc8664",
+      "map_boundary_notice_visible": true,
+      "map_closed_cleanly": true,
+      "viewer_exited_cleanly": true
+    },
+    "l93_4": {
+      "port_only_placement_text_status_observed": "reached placement id=3; displaying 4 level-wide text candidates",
+      "inventory_preview_hide_restored_identical_scene_frame": true,
+      "map_window_title": "Global map preview — PORT_ONLY",
+      "map_window_screenshot": "runs/20261010T-globalmap-static-preview/l93_4-global-map-window.png",
+      "map_window_screenshot_sha256": "1b23eb2d86f0db38d569a13ca32f00167b5da36164c9c0baf8443c0afddd661f",
+      "map_boundary_notice_visible": true,
+      "map_closed_cleanly": true,
+      "viewer_exited_cleanly": true
+    },
+    "manifest": "runs/20261010T-globalmap-static-preview/globalmap-gui-smoke.json"
+  },
+  "tests": {
+    "map_preview_positive_controls": "python tests/test_global_map.py — 2 tests OK; real map dimensions, known pin art/magenta-key pixels, a region-label pixel delta, 37 pins, 21 region IDs, 800x600 scaling, and invalid-scale rejection",
+    "existing_map_data_controls": "python -m unittest discover -s tests -p test_sound_map.py — 11 tests OK; includes 37 pins, 21 regions, 37/37 imgkey art join",
+    "l93_4_interaction_control": "python -m replay.input_play --slice l93_4 — 4 positive controls; 4 persons and 4 text candidates",
+    "full_suite": "python tests/run_all.py — 168 tests OK; recorded test floors match observed counts",
+    "evidence_validator": "python tools/validate_evidence.py — 922 evidence files, 0 failures"
+  },
+  "limits": [
+    "The preview is static and non-interactive; it does not model current location, selection, routing, or travel.",
+    "Source string IDs are displayed as digits; translated region-name resolution is not implemented.",
+    "Pin placement, magenta transparency, and font rendering are viewer choices rather than recovered native rendering behavior.",
+    "This is not a complete playable reimplementation and no GoldenLand/DXWnd process was launched."
+  ],
+  "state_integrity": {
+    "recorded_at_iteration": 560,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
