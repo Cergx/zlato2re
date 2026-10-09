@@ -6175,5 +6175,182 @@
     },
     "next": "Continue from live phrase 0x31CA and reply key 0x3583; confirm its visible row and paired reads at 0x120c706c/0x120a0f9c, select only after both gates, then capture the renderable transition and next paired type-12 record.",
     "not_claimed": "One observed Kotar branch only; no complete dialogue VM or reimplementation parity. Eight scrolls were observed in this replay only; no deterministic scroll-count claim. The last word of the visible 0x31c9 row was clipped in the screenshot. Reply 0x3583 was observed as the next key but not selected."
+  },
+  "RUNTIME__KOTAR_TYPE12_STAGE5_VISIBLE_REPLY_3583_20261009": {
+    "status": "PROVEN_RUNTIME",
+    "iteration": 548,
+    "run_id": "kotar-type12-phrase31ca-iter548",
+    "claim": "The live Kotar phrase-0x31CA type-12 record at 0x1af184 contained the sole reply 0x3583 at both Client.dll sites. The renderable screenshot showed row 1 'Прощайте.'; after a screenshot-hash- and paired-record-gated mouse selection of 0x3583, a renderable post-dialogue world frame followed and both sites read a paired type-12 record at the same pointer with phrase_u32=0 and reply_count=0. The meaning of that zero-phrase record is not established here.",
+    "confidence": "PROVEN_RUNTIME for the paired phrase/reply records, visible row, gated selection, renderable transition, and paired zero-phrase/zero-reply record; PROVEN_STATIC for mapping record entry order to numbered reply rows.",
+    "source_manifest": "runs/kotar-type12-phrase31ca-iter548/manifest.json",
+    "source_probe_result": "runs/kotar-type12-phrase31ca-iter548/probe_result.json",
+    "probe_script": {
+      "path": "runs/kotar-type12-phrase31ca-iter548/probe_type12.py",
+      "sha256": "cc57a01dedb54459afc285d62ad7f1ecaffb33ca8e6f6e1378f94add4124d05f",
+      "change_scope": "isolated run copy of the screenshot-gated Kotar type-12 probe; adds the phrase-0x31CA row/paired-read gate and bounded post-selection paired-record capture; no production game or replay code changed"
+    },
+    "client_binary": {
+      "name": "Client.dll",
+      "path": "runtime/disposable/work/game/Client.dll",
+      "base": "0x12000000",
+      "image_size": 1441792,
+      "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+    },
+    "visible_reply_rows": {
+      "rows": [
+        {
+          "row": 1,
+          "record_entry_index": 0,
+          "reply_key": "0x3583",
+          "text_from_sdb": "Прощайте.",
+          "text_visible_in_capture": "1. Прощайте.",
+          "tail_clipped_in_capture": false
+        }
+      ],
+      "order_basis": "Client.dll iterates the reply array in entry order and passes each key to the numbered-row renderer.",
+      "supporting_static_evidence": [
+        "evidence/client-dialogue-cs-20261004.json#STATIC__DIALOGUE_DISPATCH_0x120A0F9E__PHRASE_AND_REPLY_CALL_GRAPH",
+        "evidence/client-dialogue-cs-20261004.json#STATIC__HOST_TYPE12_TO_CLIENT_DISPATCH__PAYLOAD_FIELDS"
+      ],
+      "screenshot": {
+        "path": "runs/kotar-type12-phrase31ca-iter548/screenshots/step-037-kotar-stage5-after-31c9.png",
+        "sha256": "7eba2ecaeb451f08477ae0ae8dff7202e6d725a2990f2aad458336e3e602b2da",
+        "dimensions": [
+          1024,
+          768
+        ],
+        "renderable": true,
+        "manually_confirmed": true
+      },
+      "fresh_preselection_screenshot": {
+        "path": "runs/kotar-type12-phrase31ca-iter548/screenshots/step-038-kotar-stage5-reply-3583-before.png",
+        "sha256": "842cefa1b94fa0abec21b5c3bbe2cdd20577ee9d839740f0e5800ed7be112b58",
+        "dimensions": [
+          1024,
+          768
+        ],
+        "renderable": true,
+        "manually_confirmed": true,
+        "choice_box_pixel_diff": 0.0
+      }
+    },
+    "preselection_type12": {
+      "record_ptr": "0x1af184",
+      "phrase_key": "0x31ca",
+      "record_prefix_hex": "06000000ca310000010000000200000010000000",
+      "reply_count": 1,
+      "reply_keys_in_record_order": [
+        "0x3583"
+      ],
+      "reply_entries_hex": "83350000",
+      "sites": [
+        "0x120c706c",
+        "0x120a0f9c"
+      ],
+      "same_record_pointer_at_both_sites": true,
+      "paired_hits_utc": [
+        "2026-10-09T09:50:53.035741+00:00",
+        "2026-10-09T09:50:53.036331+00:00"
+      ],
+      "pair_revalidated_at_selection": true
+    },
+    "selection": {
+      "reply_key": "0x3583",
+      "record_entry_index": 0,
+      "visible_row": 1,
+      "visible_text": "1. Прощайте.",
+      "full_reply_text_from_sdb": "Прощайте.",
+      "client_point": [
+        280,
+        551
+      ],
+      "gesture": "one move-then-hold mouse gesture; 6 move events, one down/up pair, 0.35s hold",
+      "input_utc": "2026-10-09T09:51:37.242154+00:00",
+      "frame_changed_ratio": 0.242839,
+      "only_reply_key_in_record": true,
+      "approval_file": "runs/kotar-type12-phrase31ca-iter548/allow-3583-selection.txt",
+      "approval_bound_to_screenshot_sha256": "7eba2ecaeb451f08477ae0ae8dff7202e6d725a2990f2aad458336e3e602b2da"
+    },
+    "postselection_transition": {
+      "screenshot": {
+        "path": "runs/kotar-type12-phrase31ca-iter548/screenshots/step-039-kotar-stage6-after-3583.png",
+        "sha256": "210f805cef4d45975c2240d8a32dda5d7a892ccf9a169cf5a4fbeb2c27653670",
+        "dimensions": [
+          1024,
+          768
+        ],
+        "renderable": true,
+        "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+        "visible_content": "renderable world view; dialogue panel closed"
+      },
+      "next_type12": {
+        "record_ptr": "0x1af184",
+        "phrase_u32": "0x0",
+        "record_prefix_hex": "0700000000000000000000000000000010000000",
+        "reply_count": 0,
+        "reply_keys": [],
+        "sites": [
+          "0x120c706c",
+          "0x120a0f9c"
+        ],
+        "same_record_pointer_at_both_sites": true,
+        "paired_hits_utc": [
+          "2026-10-09T09:51:38.220187+00:00",
+          "2026-10-09T09:51:38.220707+00:00"
+        ]
+      }
+    },
+    "controls_and_cleanup": {
+      "known_positive_wndproc_site": "0x120c99d8",
+      "known_positive_hits": 3,
+      "positive_control_passed": true,
+      "type12_hits_each_site": 7,
+      "patched_code_bytes_restored": true,
+      "thread_contexts_restored": true,
+      "restored_sites": [
+        "0x120c706c",
+        "0x120a0f9c",
+        "0x120c99d8"
+      ],
+      "debugger_detached": true,
+      "pending_single_steps": 0,
+      "debugger_errors": [],
+      "goldenland_path": "runtime/disposable/work/game/GoldenLand.exe",
+      "goldenland_pid": 23132,
+      "goldenland_terminated": true,
+      "dxwnd_path": "runtime/disposable/work/dxwnd/dxwnd.exe",
+      "dxwnd_pid": 7188,
+      "dxwnd_terminated": true,
+      "hkcu_restored": true,
+      "disposable_reset_after": true,
+      "baseline_hashes_match": true,
+      "external_writes": false,
+      "no_disposable_orphans": true,
+      "configured_inputs_unchanged": {
+        "authoritative_zlato2": true,
+        "authoritative_dxwnd": true,
+        "legacy_zlato2": true
+      },
+      "pre_post_manifest_sha256": {
+        "authoritative_zlato2": "3ca32b8baa90b95ac27539d1779886578294d522b3777154d24ba99242eaf185",
+        "authoritative_dxwnd": "8a7eda04f45de4a7ad2c187faf9fa064e5b57256f6b0fd9669a57bc8d9e2269a",
+        "legacy_zlato2": "c4b020eb848b46e9dd77200db0aa082ca839b8a0efd4d3f00b266fd7c0266caa"
+      },
+      "controlled_work_changes_before_reset": [
+        "runtime/disposable/work/dxwnd/dxwnd.gui.log",
+        "runtime/disposable/work/dxwnd/dxwnd.ini"
+      ],
+      "final_reset_verification": {
+        "command": "python -m automation.disposable reset",
+        "result": {
+          "reset": true,
+          "baseline_hashes_match": true,
+          "work_root": "runtime/disposable/work",
+          "external_writes": false
+        }
+      }
+    },
+    "next": "Investigate the paired post-0x3583 type-12 record at 0x1af184 (phrase_u32=0, reply_count=0) against the live dialogue consumer and captured world frame. Determine its role without assuming phrase 0 is a dialogue ending.",
+    "not_claimed": "No meaning is assigned to phrase_u32=0 or reply_count=0; this is one observed Kotar route, not a complete dialogue implementation. No additional input followed the renderable world transition."
   }
 }
