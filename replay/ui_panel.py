@@ -134,6 +134,70 @@ def render_inventory_preview(scripts_pak, items_pak, scale=2):
                          Image.NEAREST)
     return img
 
+def load_sef_inventory_rows(scripts_pak, scr_inv):
+    """Resolve one SEF scr_inv stem to raw .inv rows; infer no fields."""
+    back = chr(92)
+    key = 'scripts' + back + 'inventory' + back + scr_inv + '.inv'
+    if key not in scripts_pak.by_name:
+        raise KeyError(key)
+    from inv_reader import parse_inv
+    return key, parse_inv(scripts_pak.read(key))['items']
+
+
+def format_sef_inventory_rows(items):
+    """Format only each resource row's raw ID and numeric tuple."""
+    return ''.join('%s\t%s\n' % (item['id'], tuple(item['nums']))
+                   for item in items)
+
+
+def render_trade_preview(scripts_pak, engine_resources, scale=2):
+    """Render trade.scr geometry and one raw art state per object.
+
+    Container borders use script rectangles without inferring slot sizes.
+    The first declared IMAGE_* resource is pasted as a static raster sample;
+    native image-state selection and transparency semantics are UNKNOWN.
+    """
+    import io
+    from PIL import Image, ImageDraw
+
+    if (not isinstance(scale, int) or isinstance(scale, bool)
+            or scale < 1):
+        raise ValueError('scale must be a positive integer')
+    objects = load_ui(scripts_pak, 'trade.scr')
+    image = Image.new('RGB', (1024, 768), (8, 8, 16))
+    draw = ImageDraw.Draw(image)
+    for obj in containers_of(objects):
+        x, y, width, height = rect_of(obj)
+        if width > 0 and height > 0:
+            draw.rectangle((x, y, x + width - 1, y + height - 1),
+                           outline=(210, 180, 90))
+
+    resource_names = {key.casefold(): key for key in engine_resources.by_name}
+    art_fields = ('IMAGE_BASE', 'IMAGE_LIGHTED', 'IMAGE_PRESSED',
+                  'IMAGE_ADDITIONAL')
+    for obj in objects:
+        reference = next((obj.get(field, '').strip()
+                          for field in art_fields
+                          if obj.get(field, '').strip()), '')
+        if not reference:
+            continue
+        key = resource_names.get((reference + '.bmp').casefold())
+        if key is None:
+            raise KeyError(reference + '.bmp')
+        x, y, width, height = rect_of(obj)
+        art = Image.open(io.BytesIO(engine_resources.read(key))).convert('RGB')
+        if art.size != (width, height):
+            raise ValueError('%s geometry %r != script rect %r'
+                             % (key, art.size, (width, height)))
+        image.paste(art, (x, y))
+
+    if scale != 1:
+        image = image.resize((image.width // scale, image.height // scale),
+                             Image.NEAREST)
+    return image
+
+
+
 
 def load_ui(scripts_pak, name):
     """Parse scripts\\ui\\<name>.scr from an open Pak; KeyError if absent."""

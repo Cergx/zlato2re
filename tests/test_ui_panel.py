@@ -159,6 +159,48 @@ class TestUiPanel(unittest.TestCase):
         self.assertGreater((abs(a - b).sum(axis=2) > 30).sum(), 1000)
         self.assertEqual((abs(c - b).sum(axis=2) > 30).sum(), 0)
 
+
+    def test_trade_preview_pastes_script_art_at_its_native_rect(self):
+        import io
+        from PIL import Image
+        from pak_reader import Pak
+        from ui_panel import load_ui, rect_of, render_trade_preview
+
+        scripts = scripts_pak()
+        resources = Pak(os.path.join(BASE, 'engineres.pak'))
+        preview = render_trade_preview(scripts, resources, scale=1)
+        self.assertEqual(preview.size, (1024, 768))
+        obj = next(o for o in load_ui(scripts, 'trade.scr')
+                   if o.get('OBJECT_ID') == '3')
+        rect = rect_of(obj)
+        expected = Image.open(io.BytesIO(
+            resources.read('engineres\\trade\\inv_left.bmp'))).convert('RGB')
+        self.assertEqual(
+            preview.crop((rect[0], rect[1], rect[0] + rect[2],
+                          rect[1] + rect[3])).tobytes(),
+            expected.tobytes())
+
+    def test_trade_preview_joins_l62_sef_resource_and_keeps_raw_rows(self):
+        from pak_reader import Pak
+        from sef_text import level_inhabitants
+        from ui_panel import (format_sef_inventory_rows,
+                             load_sef_inventory_rows)
+
+        scripts = scripts_pak()
+        levels = Pak(os.path.join(BASE, 'levels.pak'))
+        person = next(p for p in level_inhabitants(levels, 'l6_2')
+                      if p[7])
+        key, rows = load_sef_inventory_rows(scripts, person[7])
+        self.assertEqual(
+            key, 'scripts\\inventory\\inv020_caster_trader.inv')
+        self.assertEqual(len(rows), 205)
+        visible_rows = format_sef_inventory_rows(rows).splitlines()
+        self.assertEqual(len(visible_rows), len(rows))
+        self.assertEqual(
+            visible_rows[0], 'MON_1_0_1\t(1, 10, 100, 500, 1000)')
+        self.assertEqual(
+            visible_rows[-1], 'SCR_6_0_15\t(30, 100, 50, 1, 10)')
+
     def test_inventory_preview_keeps_art_samples_out_of_slots(self):
         from PIL import ImageChops, ImageStat
         from pak_reader import Pak

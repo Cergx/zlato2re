@@ -31,3 +31,11 @@ inventory. Ownership, equipment, selection, and native item-click semantics
 remain UNKNOWN. Arrow input and the `l93_4` movement/proximity/text joins are
 PORT_ONLY. The headless `--smoke` remains pinned to record-backed `l1_3`
 checkpoints and exits without launching GoldenLand.
+
+For levels with SEF `scr_inv` entries, such as `l6_2`, `--play l6_2` adds a
+“Show SEF inventory preview (PORT_ONLY)” button. It renders `trade.scr` object
+rectangles and one resource-art state per object, then lists the first SEF-
+linked `.inv` rows as raw IDs and numeric tuples. This resource join does not
+establish that the person is a merchant or that rows are owned/current stock.
+Numeric-field meanings, ownership, selection, price/quantity, and buy/sell
+transaction behavior remain UNKNOWN; static art state/compositing is PORT_ONLY.

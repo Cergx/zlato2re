@@ -7555,5 +7555,77 @@
     "interpretation": "This rejects the tested client point as TDSC descriptor 11: the cursor landed on the inventory HUD control. It does not refute the T11 transition because no descriptor-to-screen projection was established.",
     "decision": "Keep the L1_3-to-L1_2 transition disabled and stop this coordinate candidate route. Pivot to a data-backed, read-only trade preview rather than continuing generic caller/vtable tracing.",
     "reopen_when": "A new direct native observation maps BLK_TDSC descriptor 11 to a screen hit or observes that hit producing a renderable L1_2 handoff."
+  },
+  "PORT_VIEWER__ITERATION_564_TRADE_PREVIEW": {
+    "status": "PORT_ONLY",
+    "milestone": "Iteration 564 read-only trade resource preview",
+    "claim": "The viewer exposes trade.scr script geometry/art and an SEF scr_inv to .inv resource join as a static preview; this is not native trade behavior.",
+    "trade_ui": {
+      "script": "scripts\\ui\\trade.scr",
+      "script_objects": 64,
+      "distinct_art_references": 49,
+      "resolved_art_references": 49,
+      "rendered_object_art": 43,
+      "geometry": "GUI_DD_CONTAINER rectangles from script object fields; selected resource images matched their object dimensions",
+      "art_state": "first declared image field selected for static display; native state/compositing semantics are not claimed"
+    },
+    "sef_inventory_join": {
+      "level": "l6_2",
+      "resource_key": "scripts\\inventory\\inv020_caster_trader.inv",
+      "scr_inv_source": "SEF inhabitant resource reference",
+      "raw_rows": 205,
+      "first_row": "MON_1_0_1 (1,10,100,500,1000)",
+      "last_row": "SCR_6_0_15 (30,100,50,1,10)",
+      "numeric_tuple_semantics": "UNKNOWN",
+      "merchant_or_current_stock_semantics": "UNKNOWN"
+    },
+    "unsupported": [
+      "merchant classification/current stock",
+      "ownership/equipment/selection",
+      "price or quantity meanings",
+      "buy/sell or transaction behavior",
+      "native art-state and compositing behavior"
+    ],
+    "gui_smoke": {
+      "run_id": "20261010T-iter564-trade-viewer-smoke",
+      "backend": "Pillow ImageGrab desktop capture of actual Tk viewer windows",
+      "viewer_exits": "clean for l1_3, l93_4, and l6_2",
+      "game_launched": false,
+      "captures": [
+        {
+          "file": "l1_3-kotar-gui.png",
+          "sha256": "6573caa67f53aa3c37994010c24086513a80bd506cee006fd18384c12238b61f",
+          "observed": "Kotar checkpoint mode"
+        },
+        {
+          "file": "l1_3-inventory-gui.png",
+          "sha256": "30c2e8e6ad62bf5428e8a81a25da51463558f8ef67866291d44233b6be6cd5bc",
+          "observed": "existing inventory preview"
+        },
+        {
+          "file": "l1_3-global-map-gui.png",
+          "sha256": "0f8930ee33cfce094b37f019833e3ab710161c8907eb21c52f23238e118fdeb4",
+          "observed": "existing global-map mode"
+        },
+        {
+          "file": "l93_4-dialogue-gui.png",
+          "sha256": "ec4bce96a30ecf8ded3eabcf038281a35edbd02436f1b050834d07ecccee38f9",
+          "observed": "existing PORT_ONLY dialogue mode"
+        },
+        {
+          "file": "l6_2-trade-preview-gui.png",
+          "sha256": "b0d6812072ccb95da403d2a57b1b1eed03554ef9356a2112db265d238ac2ef11",
+          "observed": "trade.scr art plus first and last of all 205 raw joined rows"
+        }
+      ]
+    },
+    "verification": {
+      "python replay/ui_panel.py": "PASS",
+      "python -m unittest discover -s tests -p test_ui_panel.py -v": "12 tests PASS",
+      "python -m unittest discover -s tests -p test_inv_corpus.py -v": "4 tests PASS",
+      "python -m replay.input_play --slice l93_4": "PASS; four existing PORT_ONLY controls",
+      "python tests/run_all.py": "PASS; 170 tests"
+    },
+    "mutation_ablation": "Not applicable: this milestone adds a static read-only resource preview and does not implement native trade or game-state behavior."
   }
 }

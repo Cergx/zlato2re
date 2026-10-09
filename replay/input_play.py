@@ -3,6 +3,8 @@
 `--play` defaults to real l1_3 resources and captured Kotar checkpoints.
 `--play l93_4` exposes the PORT_ONLY interaction path. V toggles a static
 inventory preview; the map button opens a static PORT_ONLY global-map view.
+Levels with SEF `scr_inv` entries expose a read-only linked inventory-resource
+preview; this does not establish merchant, ownership, or transaction semantics.
 `--smoke` checks only the record-backed l1_3 checkpoints; Q exits the GUI.
 """
 import os
@@ -210,6 +212,7 @@ def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
         'port_only_speaker': None, 'walking': False,
         'inventory_visible': False, 'inventory_panel': None,
         'global_map_window': None, 'global_map_photo': None,
+        'trade_window': None, 'trade_photo': None,
     }
 
     root = tkinter.Tk()
@@ -243,6 +246,10 @@ def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
         'equipment, selection, and native item-click semantics are UNKNOWN. '
         'V/button only toggles this display.')
 
+    sef_inventory_records = [
+        person for person in scene.persons if person.get('scr_inv')
+    ]
+
     def set_port_status(text):
         if status_label is not None:
             status_label.configure(text=text)
@@ -258,6 +265,88 @@ def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
             state['inventory_panel'] = render_inventory_preview(
                 scripts, items, scale=2)
         return state['inventory_panel']
+
+    def close_trade_preview():
+        window = state['trade_window']
+        if window is not None:
+            try:
+                if window.winfo_exists():
+                    window.destroy()
+            except tkinter.TclError:
+                pass
+        state['trade_window'] = None
+        state['trade_photo'] = None
+
+    def open_trade_preview():
+        window = state['trade_window']
+        if window is not None:
+            try:
+                if window.winfo_exists():
+                    window.deiconify()
+                    window.lift()
+                    return
+            except tkinter.TclError:
+                pass
+        if not sef_inventory_records:
+            return
+
+        from pak_reader import Pak
+        from scene_render import _appearance_paks
+        from ui_panel import (format_sef_inventory_rows,
+                              load_sef_inventory_rows,
+                              render_trade_preview)
+
+        scripts, _persons = _appearance_paks()
+        data = pak_data_dir()
+        resources = Pak(os.path.join(data, 'engineres.pak'))
+        person = sef_inventory_records[0]
+        resource_key, rows = load_sef_inventory_rows(
+            scripts, person['scr_inv'])
+        panel = render_trade_preview(scripts, resources, scale=2)
+
+        window = tkinter.Toplevel(root)
+        window.title('Trade UI + SEF inventory preview — PORT_ONLY')
+        disclaimer = (
+            'PORT_ONLY/UNKNOWN: static trade.scr art and one SEF scr_inv '
+            'resource only. This join does not establish that the person is a '
+            'merchant or that these rows are owned/current stock. Numeric '
+            'field meanings, price/quantity, ownership, selection, and '
+            'buy/sell behavior are UNKNOWN; no transaction is performed. Art '
+            'state/compositing is also UNKNOWN.')
+        tkinter.Label(
+            window, text=disclaimer, justify='left',
+            wraplength=1000).pack(anchor='w', padx=8, pady=(8, 2))
+        display_name = (person.get('display_name') or person.get('name')
+                        or 'UNKNOWN')
+        tkinter.Label(
+            window,
+            text='Level %s; SEF display name %s; resource %s' %
+            (scene.name, display_name, resource_key),
+            justify='left', wraplength=1000).pack(anchor='w', padx=8, pady=2)
+
+        body = tkinter.Frame(window)
+        body.pack(padx=8, pady=8)
+        photo = ImageTk.PhotoImage(panel, master=window)
+        panel_label = tkinter.Label(body, image=photo)
+        panel_label.image = photo
+        panel_label.pack(side='left', anchor='n')
+        rows_frame = tkinter.Frame(body)
+        rows_frame.pack(side='left', padx=(10, 0), anchor='n')
+        row_text = tkinter.Text(
+            rows_frame, width=58, height=24, wrap='none')
+        scrollbar = tkinter.Scrollbar(
+            rows_frame, orient='vertical', command=row_text.yview)
+        row_text.configure(yscrollcommand=scrollbar.set)
+        row_text.pack(side='left', fill='y')
+        scrollbar.pack(side='right', fill='y')
+        row_text.insert('1.0', format_sef_inventory_rows(rows))
+        row_text.configure(state='disabled')
+        tkinter.Button(
+            window, text='Close preview', command=close_trade_preview).pack(
+                pady=(0, 8))
+        window.protocol('WM_DELETE_WINDOW', close_trade_preview)
+        state['trade_window'] = window
+        state['trade_photo'] = photo
 
     def close_global_map_preview():
         window = state['global_map_window']
@@ -479,6 +568,10 @@ def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
         root, text='Show inventory preview (PORT_ONLY)',
         command=toggle_inventory)
     inventory_button.pack()
+    if sef_inventory_records:
+        tkinter.Button(
+            root, text='Show SEF inventory preview (PORT_ONLY)',
+            command=open_trade_preview).pack()
     tkinter.Button(
         root, text='Open global-map preview (PORT_ONLY)',
         command=open_global_map_preview).pack()

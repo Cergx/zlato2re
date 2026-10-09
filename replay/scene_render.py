@@ -793,8 +793,9 @@ def load_scene(pak_levels, level_name, pak_pack, scripts_pak=None,
             for p in scene.persons:
                 p['res_name'] = scene.resolve_person_appearance(sp, pp,
                                                                 p['resource'])
-                # Trader stock: sef scr_inv stem -> scripts\inventory\%s.inv
-                # (native template). Data only: item-row count, no display.
+                # SEF scr_inv stem -> scripts\inventory\%s.inv resource.
+                # Keep its row count as metadata; the viewer separately
+                # shows raw tuples without assigning field semantics.
                 _sinv = p.get('scr_inv')
                 _ikey = ('scripts' + back + 'inventory' + back + _sinv
                          + '.inv') if _sinv else None
