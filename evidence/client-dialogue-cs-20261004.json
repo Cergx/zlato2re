@@ -6911,5 +6911,209 @@
       "Client coordinates (570,315) remain a visual sprite-center candidate; no SEF-to-client transform was recovered.",
       "No further game input was sent after the no-pair stop condition."
     ]
+  },
+  "RUNTIME__CLIENT_DIRECT_MOUSE_EDGE_CONSUMER_20261009": {
+    "classification": {
+      "runtime": "PROVEN_RUNTIME",
+      "static": "PROVEN_STATIC",
+      "scene_interpretation": "INFERENCE"
+    },
+    "run": {
+      "run_id": "20261009T144905.740005Z-input-object-edge-window",
+      "manifest": "runs/20261009T144905.740005Z-input-object-edge-window/manifest.json",
+      "debugger_output_sha256": "de7c598a71f72f50233d0b8335bbf9ab55afc0cae29e07c6e7c8ea3ed2369d18",
+      "debugger_probe_errors": [],
+      "window": {
+        "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+        "class": "GX-Class",
+        "client_size": [
+          1024,
+          768
+        ],
+        "foreground": true
+      },
+      "processes": {
+        "goldenland": {
+          "pid": 25240,
+          "path": "runtime/disposable/work/game/GoldenLand.exe"
+        },
+        "dxwnd": {
+          "pid": 7196,
+          "path": "runtime/disposable/work/dxwnd/dxwnd.exe"
+        }
+      },
+      "module_identity": {
+        "goldenland": {
+          "base": "0x400000",
+          "image_size": 581632,
+          "sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff"
+        },
+        "client_dll": {
+          "path": "runtime/disposable/work/game/Client.dll",
+          "base": "0x12000000",
+          "image_size": 1441792,
+          "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+        }
+      },
+      "input_container": {
+        "receiver": "0x3bba7f8",
+        "vptr": "0x47fce0",
+        "sites": {
+          "wrapper_entry_0x40b21c": "same receiver/vptr",
+          "mouse_slot_call_0x40b22a": {
+            "ecx_matches_receiver": true,
+            "eax_matches_vptr": true
+          },
+          "poller_0x40ad04": "same receiver/vptr"
+        }
+      },
+      "gesture": {
+        "driver": "_native_menu_input._move_and_click",
+        "requested_client_point": [
+          376,
+          266
+        ],
+        "recorded_screen_point": [
+          385,
+          302
+        ],
+        "move_events": 6,
+        "button_down_events": 1,
+        "button_up_events": 1,
+        "hold_seconds": 0.35,
+        "count": 1,
+        "click_window_epoch_seconds": [
+          1791557586.1859243,
+          1791557587.487233
+        ]
+      },
+      "press_sample": {
+        "site": "0x40ad04",
+        "time_epoch_seconds": 1791557587.1718352,
+        "prior_directinput_16_bytes": "00000000000000000000000000000000",
+        "current_directinput_16_bytes": "00000000000000000000000080000000",
+        "left_press_flag_at_object_plus_0xf4c": "01000000",
+        "left_release_flag_at_object_plus_0xf40": "00000000",
+        "cursor_xy_at_object_plus_0xf94": {
+          "raw_little_endian": "780100000a010000",
+          "client_xy": [
+            376,
+            266
+          ]
+        }
+      },
+      "release_sample": {
+        "site": "0x40ad04",
+        "time_epoch_seconds": 1791557587.5549326,
+        "prior_directinput_16_bytes": "00000000000000000000000080000000",
+        "current_directinput_16_bytes": "00000000000000000000000000000000",
+        "left_press_flag_at_object_plus_0xf4c": "00000000",
+        "left_release_flag_at_object_plus_0xf40": "01000000",
+        "cursor_xy_at_object_plus_0xf94": {
+          "raw_little_endian": "780100000a010000",
+          "client_xy": [
+            376,
+            266
+          ]
+        }
+      },
+      "client_press_getter_calls": {
+        "entry": "0x40c304",
+        "caller_return": "0x120c8bc6",
+        "receiver": "0x3bba7f8",
+        "post_click_sample_count": 118,
+        "press_correlated_sample_epoch_seconds": 1791557587.175366,
+        "release_getter_0x40c340_hits": 0,
+        "dynamic_return_value_at_0x120c8bc6_recorded": false
+      },
+      "screenshots": {
+        "pre": {
+          "path": "runs/20261009T144905.740005Z-input-object-edge-window/screenshots/floor-pan-pre-click-confirmed.png",
+          "sha256": "d7a6152d4f690bb4da6fdfbc82cc7b70e82c4093f2c453eacd194e34a6c32e4f",
+          "gate": "PASS",
+          "image_size": [
+            1024,
+            768
+          ],
+          "distinct_colors": 1491,
+          "content_ratio": 0.760742
+        },
+        "post": {
+          "path": "runs/20261009T144905.740005Z-input-object-edge-window/screenshots/floor-pan-post-input.png",
+          "sha256": "19101dcf10cc6e4f358987914d557cff83eddcb062e9291a82d65b4804b8002a",
+          "gate": "RENDERABLE",
+          "image_size": [
+            1024,
+            768
+          ],
+          "distinct_colors": 1456,
+          "content_ratio": 0.741211,
+          "changed_ratio_from_pre": 0.61849
+        },
+        "visual_observation": "The isometric scene geometry and characters are horizontally displaced between frames while the HUD remains fixed; consistent with a camera pan, but this image comparison does not isolate cursor motion from button action."
+      },
+      "cleanup": {
+        "status": "CLEANED",
+        "errors": [],
+        "breakpoints_restored": true,
+        "debugger_detached": true,
+        "hkcu_restored": true,
+        "baseline_hashes_match": true,
+        "external_writes": false,
+        "remaining_experiment_processes": [],
+        "modified_disposable_artifacts_preserved_under_run": [
+          "dxwnd/dxwnd.gui.log",
+          "dxwnd/dxwnd.ini"
+        ]
+      }
+    },
+    "static_client_consumer": {
+      "source": "existing Ghidra project runtime/ghidra_proj/cli_p, queried with -noanalysis and tools/ghidra/DispatchDump.java plus a bounded ListingWindow.java query",
+      "query_output": "runs/20261009T144905.740005Z-input-object-edge-window/diagnostics/client-consumer-ghidra.txt",
+      "listing_output": "runs/20261009T144905.740005Z-input-object-edge-window/diagnostics/client-callsite-listing.txt",
+      "function": "FUN_120c86b8, body [0x120c86b8, 0x120c8e66]",
+      "edge_consumer_sequence": [
+        "0x120c8bc3 CALL dword ptr [EAX+0x5c] using DAT_12110f48",
+        "0x120c8bc6 TEST EAX,EAX",
+        "0x120c8bc8 JNZ 0x120c8be4",
+        "0x120c8be4 CALL dword ptr [EAX+0x44]",
+        "0x120c8bf2 PUSH EAX; 0x120c8bf3 PUSH [ECX+0x58c]; 0x120c8bf9 PUSH [ECX+0x588]; 0x120c8bff PUSH 1",
+        "0x120c8c01 CALL 0x120c7358"
+      ],
+      "queue_setter": {
+        "function": "FUN_120c7358",
+        "writes": {
+          "+0x424": "param_1 (mode; caller passes 1 on this path)",
+          "+0x428": "param_2 (caller passes this+0x588)",
+          "+0x42c": "param_3 (caller passes this+0x58c)",
+          "+0x430": "param_4 (caller passes the +0x44 virtual result)"
+        }
+      },
+      "related_mode_transition": {
+        "function": "FUN_120c8434",
+        "condition": "this+0x6f0 is 1 or 2, then the same +0x5c press getter is tested",
+        "writes": "mode 1 becomes 8; mode 2 becomes 10; saved fields +0x588/+0x58c and this+0x6f4 are passed to FUN_120c7358"
+      },
+      "boundary": "This identifies a direct input-edge consumer and deferred-action enqueue boundary, not the first world hit-test or movement consumer."
+    },
+    "conclusions": {
+      "proven_runtime": [
+        "One receiver/vptr identity was observed consistently at the host wrapper, mouse virtual call, and poller sites.",
+        "At the requested cursor point, DirectInput's first button byte transitioned to 0x80; the input object's press and release edge flags became 1 on their respective samples.",
+        "The Client.dll left-press getter at 0x40c304 was called from return site 0x120c8bc6 within milliseconds of the sampled press flag."
+      ],
+      "proven_static": [
+        "The Client.dll function tests the +0x5c getter result and on its nonzero branch queues mode 1 and caller-saved fields via FUN_120c7358.",
+        "FUN_120c7358 writes the four queue dwords at this+0x424..+0x430."
+      ],
+      "inference": [
+        "The whole-scene image displacement is consistent with the known floor-pan control, but the capture does not isolate mouse movement from the button edge as its cause."
+      ],
+      "unresolved": [
+        "The first world hit-test/path/movement consumer of the queued action is not identified.",
+        "The dynamic EAX value at Client.dll 0x120c8bc6 was not separately captured; do not claim that the conditional branch was dynamically observed.",
+        "No actor movement or world-click semantics are established by this run."
+      ]
+    }
   }
 }
