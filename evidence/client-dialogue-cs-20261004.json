@@ -5837,5 +5837,167 @@
         "runs/kotar-stage2-visual-selection-iter544b/probe_type12.py"
       ]
     }
+  },
+  "RUNTIME__KOTAR_TYPE12_STAGE3_VISIBLE_REPLY_31B7_20261009": {
+    "status": "PROVEN_RUNTIME",
+    "confidence": "PROVEN_RUNTIME for the gated selection and transition; PROVEN_STATIC for mapping record-entry order to numbered reply rows.",
+    "claim": "The live phrase-0x52 type-12 record at 0x1af184 offered [0x31b7, 0x3aad] at both Client.dll sites. The screenshot showed 0x31b7's record entry 0 as visible row 1 ('Меня?! Но почему меня?'); one gated mouse input selected only 0x31b7. The renderable transition was followed by paired phrase 0x2a75 with reply 0x31c9 at the same pointer.",
+    "iteration": 546,
+    "run_id": "kotar-type12-phrase52-iter546-retry1",
+    "source_manifest": "runs/kotar-type12-phrase52-iter546-retry1/manifest.json",
+    "probe_script": {
+      "path": "runs/kotar-type12-phrase52-iter546-retry1/probe_type12.py",
+      "sha256": "190b62e45d374e9159cb68eca4c9b09564e56de15b440e29761dcdefb16ddfc3",
+      "change_scope": "isolated run copy of runs/kotar-type12-phrase52-iter546/probe_type12.py; manual scroll review deadline extended from 60s to 300s after the first attempt timed out before selection"
+    },
+    "preliminary_attempt": {
+      "run_id": "kotar-type12-phrase52-iter546",
+      "status": "FAILED_BEFORE_SELECTION",
+      "reason": "manual screenshot review timed out at scroll 2",
+      "cleanup_passed": true,
+      "configured_inputs_unchanged": true
+    },
+    "client_binary": {
+      "name": "Client.dll",
+      "path": "runtime/disposable/work/game/Client.dll",
+      "base": "0x12000000",
+      "image_size": 1441792,
+      "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+    },
+    "preselection_type12": {
+      "record_ptr": "0x1af184",
+      "phrase_key": "0x52",
+      "record_prefix_hex": "0400000052000000020000000200000010000000",
+      "reply_count": 2,
+      "reply_keys_in_record_order": [
+        "0x31b7",
+        "0x3aad"
+      ],
+      "reply_entries_hex": "b7310000ad3a0000",
+      "sites": [
+        "0x120c706c",
+        "0x120a0f9c"
+      ],
+      "same_record_pointer_at_both_sites": true,
+      "source_screenshot": {
+        "path": "runs/kotar-type12-phrase52-iter546-retry1/screenshots/step-026-kotar-stage3-after-31b4.png",
+        "sha256": "b6a1ee59e027f9eae8109106d107c5814ffd60f599bbac8cffdfb2ea5bc1ee9b"
+      },
+      "paired_hits_utc": [
+        "2026-10-09T08:23:03.282243+00:00",
+        "2026-10-09T08:23:03.282718+00:00"
+      ]
+    },
+    "visible_reply_rows": {
+      "rows": [
+        {
+          "row": 1,
+          "record_entry_index": 0,
+          "reply_key": "0x31b7",
+          "text": "Меня?! Но почему меня?"
+        },
+        {
+          "row": 2,
+          "record_entry_index": 1,
+          "reply_key": "0x3aad",
+          "text": "Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали."
+        }
+      ],
+      "order_basis": "Client.dll iterates the reply array in index order and passes each key to the renderer that formats numbered replies.",
+      "supporting_static_evidence": [
+        "evidence/client-dialogue-cs-20261004.json#STATIC__DIALOGUE_DISPATCH_0x120A0F9E__PHRASE_AND_REPLY_CALL_GRAPH",
+        "evidence/client-dialogue-cs-20261004.json#STATIC__HOST_TYPE12_TO_CLIENT_DIALOGUE_FIELD_TRACE_20261009"
+      ],
+      "screenshot": {
+        "path": "runs/kotar-type12-phrase52-iter546-retry1/screenshots/step-027-kotar-stage3-reply-31b7-before.png",
+        "sha256": "b3e60397af994d66c48080fe98a43d3b7dc6908b09b670998d2bc502563eeaec",
+        "dimensions": [
+          1024,
+          768
+        ],
+        "renderable": true,
+        "manually_confirmed": true,
+        "row_pixel_diff_after_confirmation": 0.0
+      }
+    },
+    "selection": {
+      "reply_key": "0x31b7",
+      "record_entry_index": 0,
+      "visible_row": 1,
+      "visible_text": "Меня?! Но почему меня?",
+      "client_point": [
+        330,
+        635
+      ],
+      "gesture": "one move-then-hold mouse drag; 6 move events, one down/up pair, 0.35s hold",
+      "input_utc": "2026-10-09T08:23:38.437510+00:00",
+      "frame_changed_ratio": 0.144857,
+      "0x3aad_selected": false
+    },
+    "postselection_transition": {
+      "screenshot": {
+        "path": "runs/kotar-type12-phrase52-iter546-retry1/screenshots/step-028-kotar-stage4-after-31b7.png",
+        "sha256": "069499d2021062ba8dc7f312af0fe36263fba12d10a459e210e8efa3db75a971",
+        "dimensions": [
+          1024,
+          768
+        ],
+        "renderable": true,
+        "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)"
+      },
+      "next_type12": {
+        "record_ptr": "0x1af184",
+        "phrase_key": "0x2a75",
+        "record_prefix_hex": "05000000752a0000010000000200000010000000",
+        "reply_count": 1,
+        "reply_keys": [
+          "0x31c9"
+        ],
+        "reply_entries_hex": "c9310000",
+        "sites": [
+          "0x120c706c",
+          "0x120a0f9c"
+        ],
+        "same_record_pointer_at_both_sites": true,
+        "paired_hits_utc": [
+          "2026-10-09T08:23:39.431548+00:00",
+          "2026-10-09T08:23:39.432108+00:00"
+        ]
+      }
+    },
+    "controls_and_cleanup": {
+      "known_positive_wndproc_site": "0x120c99d8",
+      "known_positive_hits": 3,
+      "positive_control_passed": true,
+      "type12_hits_each_site": 5,
+      "debugger_detached": true,
+      "patched_code_bytes_restored": true,
+      "thread_contexts_restored": true,
+      "pending_single_steps": 0,
+      "debugger_errors": [],
+      "goldenland_terminated": true,
+      "dxwnd_terminated": true,
+      "hkcu_restored": true,
+      "disposable_reset_after": true,
+      "baseline_hashes_match": true,
+      "external_writes": false,
+      "no_disposable_orphans": true,
+      "configured_inputs_unchanged": {
+        "authoritative_zlato2": true,
+        "authoritative_dxwnd": true,
+        "legacy_zlato2": true
+      },
+      "pre_post_manifest_sha256": {
+        "authoritative_zlato2": "3ca32b8baa90b95ac27539d1779886578294d522b3777154d24ba99242eaf185",
+        "authoritative_dxwnd": "8a7eda04f45de4a7ad2c187faf9fa064e5b57256f6b0fd9669a57bc8d9e2269a",
+        "legacy_zlato2": "c4b020eb848b46e9dd77200db0aa082ca839b8a0efd4d3f00b266fd7c0266caa"
+      },
+      "controlled_work_changes_before_reset": [
+        "runtime/disposable/work/dxwnd/dxwnd.gui.log",
+        "runtime/disposable/work/dxwnd/dxwnd.ini"
+      ]
+    },
+    "not_claimed": "One observed Kotar branch only; no complete dialogue VM or reimplementation parity. No deterministic scroll-count claim. The visible text/state after phrase 0x2a75 and reply 0x31c9 remains unverified.",
+    "next": "Continue from live phrase 0x2a75 and reply key 0x31c9; first confirm the visible row and paired reads at 0x120c706c/0x120a0f9c, select only after both gates, then capture the renderable transition and next paired type-12 record."
   }
 }
