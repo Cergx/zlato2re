@@ -6352,5 +6352,99 @@
     },
     "next": "Investigate the paired post-0x3583 type-12 record at 0x1af184 (phrase_u32=0, reply_count=0) against the live dialogue consumer and captured world frame. Determine its role without assuming phrase 0 is a dialogue ending.",
     "not_claimed": "No meaning is assigned to phrase_u32=0 or reply_count=0; this is one observed Kotar route, not a complete dialogue implementation. No additional input followed the renderable world transition."
+  },
+  "STATIC__KOTAR_TYPE12_ZERO_ZERO_DIALOGUE_CLEAR_20261009": {
+    "confidence": "PROVEN_STATIC for the Client.dll dispatcher and clear routine; PROVEN_RUNTIME for the paired zero/zero record and closed-panel world frame. The exact clear-helper invocation was not separately breakpointed.",
+    "claim": "In Client.dll function 0x120A0F9C, on the changed-record path, phrase field param_1[1] == 0 together with reply-count field param_1[2] == 0 takes an explicit clear/close branch: call FUN_120A1F6C and return before the normal phrase consumer and reply-render loop. This is not an SDB phrase-key-0 lookup. The observed post-0x3583 record matches this predicate and is followed by a renderable world frame with the dialogue panel closed.",
+    "client_binary": {
+      "source": "configured authoritative_zlato2/Client.dll",
+      "runtime_base": "0x12000000",
+      "image_size": 1441792,
+      "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+    },
+    "static_dispatch": {
+      "entry": "0x120A0F9C",
+      "body": [
+        "0x120A0F9C",
+        "0x120A139F"
+      ],
+      "record_mapping": "param_1 is the record pointer; +0x00 is the cached record ID, +0x04 is phrase, +0x08 is reply count, and reply keys are dwords at +0x14 + i*4; the existing host-to-Client field trace establishes this mapping.",
+      "control_flow": "The function first compares record ID *param_1 to this+0x4BC; unchanged ID copies this+0x4BC to this+0x4C0 and returns. Otherwise it caches the ID at +0x4BC/+0x4C0, then tests (param_1[1] == 0) && (param_1[2] == 0). True calls FUN_120A1F6C(this) and returns. FUN_120A1814 phrase display and the FUN_120A14C8 reply loop occur only after this early-return branch.",
+      "clear_routine": {
+        "entry": "0x120A1F6C",
+        "body": [
+          "0x120A1F6C",
+          "0x120A211C"
+        ],
+        "effects": "Zeros dialogue-associated fields at this+0x2A4 through this+0x3A4. If this+0x2A0 is not -1, stops/releases that audio handle and resets it to -1. If this+0x13C is nonzero, calls FUN_120A00EC and FUN_120A0360, then sets +0x13C=0, +0x124=-1, +0x4B8=0, +0x4B4=0 and calls FUN_1204C464 with this+0x149C8.",
+        "cleanup_helpers": "FUN_120A00EC (0x120A00EC-0x120A01F2) traverses/releases linked structures at +0x128 and +0x12C. FUN_120A0360 (0x120A0360-0x120A0448) zeros +0x130 and the array at +0x148..+0x284, and traverses/releases the linked structure at +0x140. These are described as cleanup effects; their higher-level object names are not asserted."
+      }
+    },
+    "runtime_observation": {
+      "evidence": "evidence/client-dialogue-cs-20261004.json#RUNTIME__KOTAR_TYPE12_STAGE5_VISIBLE_REPLY_3583_20261009",
+      "run_id": "kotar-type12-phrase31ca-iter548",
+      "same_record_pointer": "0x1af184",
+      "sites": [
+        "0x120C706C",
+        "0x120A0F9C"
+      ],
+      "preselection": {
+        "record_id": 6,
+        "phrase": "0x31CA",
+        "reply_count": 1,
+        "reply_keys": [
+          "0x3583"
+        ]
+      },
+      "postselection": {
+        "record_id": 7,
+        "phrase_u32": "0x0",
+        "reply_count": 0,
+        "reply_keys": []
+      },
+      "record_id_change": "Observed record ID changes 6 to 7 at the same pointer. The object cache value at the exact post-selection handler entry was not separately captured.",
+      "postselection_frame": {
+        "path": "runs/kotar-type12-phrase31ca-iter548/screenshots/step-039-kotar-stage6-after-3583.png",
+        "sha256": "210f805cef4d45975c2240d8a32dda5d7a892ccf9a169cf5a4fbeb2c27653670",
+        "dimensions": [
+          1024,
+          768
+        ],
+        "status": "renderable world view; dialogue panel closed"
+      }
+    },
+    "phrase_zero_control": {
+      "population": "sdb\\dialogs\\dialogsphrases.sdb in both configured authoritative_zlato2/Data/sdb.pak and sdb.update.3.pak",
+      "method": "replay.sdb_text.walk_sdb exact-end parser; duplicate-key census; positive controls 0x31CA and 0x3583",
+      "base_archive": {
+        "entries": 45,
+        "payload_bytes": 854634,
+        "parsed_records": 12022,
+        "duplicate_keys": 0,
+        "key_0_occurrences": 0
+      },
+      "update_archive": {
+        "entries": 7,
+        "payload_bytes": 857229,
+        "parsed_records": 12040,
+        "duplicate_keys": 0,
+        "key_0_occurrences": 0
+      },
+      "positive_controls": {
+        "0x31CA": "Удачи тебе, %%HeroName ...",
+        "0x3583": "Прощайте."
+      },
+      "scope": "Both tested phrase tables have no key 0; positive controls were found in both. This corroborates the consumer branch classification but does not establish which archive is active in this exact frame."
+    },
+    "interpretation": "For this Client.dll dispatcher, the conjunction phrase==0 AND reply_count==0 is a dialogue clear/close transition. Phrase zero alone is not established as a sentinel: if reply_count is nonzero, the explicit clear predicate is false and the normal content path remains. Do not generalize outside this dispatcher and record shape.",
+    "method": "Ghidra 12.1.2 headless, existing runtime/ghidra_proj/cli_p Client.dll program, -noanalysis with tools/ghidra/DispatchDump.java at 0x120A0F9C, 0x120A1F6C, 0x120A00EC and 0x120A0360; Client.dll SHA-256 independently checked against configured authoritative_zlato2. SDB scan reused the exact-closure project parser with known-positive phrase controls.",
+    "not_claimed": "The clear helper was not separately breakpointed during the observed run, and the cached record ID at its exact entry was not captured. No semantics are assigned to phrase zero with a nonzero reply count or to records handled by other consumers. No game/replay implementation code changed in this investigation.",
+    "derived_from": [
+      "configured authoritative_zlato2/Client.dll",
+      "configured authoritative_zlato2/Data/sdb.pak",
+      "configured authoritative_zlato2/Data/sdb.update.3.pak",
+      "evidence/client-dialogue-cs-20261004.json#STATIC__HOST_TYPE12_TO_CLIENT_DIALOGUE_FIELD_TRACE_20261009",
+      "evidence/client-dialogue-cs-20261004.json#RUNTIME__KOTAR_TYPE12_STAGE5_VISIBLE_REPLY_3583_20261009"
+    ]
   }
 }
