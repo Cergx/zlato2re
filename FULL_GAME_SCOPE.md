@@ -5,14 +5,15 @@ This lab is for the entire GoldenLand 2 game, not only the door renderer.
 ## Runtime copies
 
 Host-specific paths are kept in ignored `local/host.json` and resolved by
-`automation.host_paths`. The `local/authoritative/*` directories are immutable
-snapshots of the game and DXWnd installations; `local/legacy/zlato2` is
-read-only reference material.
+`automation.host_paths`. Configured `authoritative_zlato2` and
+`authoritative_dxwnd` are immutable inputs; configured `legacy_zlato2` is
+strictly read-only reference material.
 
-`runtime/disposable/base/` holds a project-local baseline prepared from those
-snapshots. `runtime/disposable/work/` is the only writable game/DXWnd runtime.
-Never launch or experiment directly from `local/`. Run
-`python -m automation.disposable prepare` once, then `reset` before later runs.
+`runtime/disposable/base/` holds the project-local baseline prepared from the
+authoritative inputs. `runtime/disposable/work/` is the only writable
+game/DXWnd runtime. Never launch or experiment directly from configured input
+roots. Run `python -m automation.disposable prepare` once, then `reset` before
+later runs.
 
 ## Launcher
 
@@ -25,8 +26,7 @@ with machine-specific targets. Do not launch `GoldenLand.exe` directly.
 
 ## Resources
 
-- `resources/unpacked/` is a legacy mixed working tree, not authoritative evidence.
-- `local/legacy/zlato2/public/assets` is read-only legacy reference material.
+- Do not recreate `resources/unpacked/` or any junction. If legacy assets are needed, read them directly through configured `legacy_zlato2`.
 - `resources/pak-manifest.json` records archive-entry hashes.
 - `resources/pak-base-manifest.json` and `resources/pak-patch-manifest.json` keep base and revision variants separate.
 - `tools/pak/` contains the JavaScript and original C# Burut PAK decoder sources plus the copied `BurutPak.exe/.fmt/.txt`.

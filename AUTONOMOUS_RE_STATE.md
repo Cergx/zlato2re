@@ -1,6 +1,6 @@
 ## Loop control
 
-Mode: `USER_AWAY_RUNTIME_ALLOWED` - **the user has left the computer.** Full runtime permissions from `AUTONOMOUS_RE_LOOP.md` now apply: GoldenLand/DXWnd may be launched, foreground may be acquired, keyboard/mouse input may be sent, Ghidra/debuggers/probes may be used, screenshots may be taken, Procmon may be used when it has real information value, reversible process-memory instrumentation is permitted, and experiment-owned processes may be terminated **only after ownership is verified**. **Safety boundaries are unchanged: authoritative installs (`E:\Games\zlato2`, `E:\Games\zlato22`, `E:\Games\dxwnd`) are IMMUTABLE; mutate only project/disposable copies; no UAC bypass or security-policy change; no persistence/autostart/scheduled tasks; do not interact with unexpected security prompts; runtime patches must be reversible with cleanup verified.** **Do NOT perform runtime work merely because it is now permitted - choose static or dynamic per iteration by expected information gain.**
+Mode: `USER_AWAY_RUNTIME_ALLOWED` - **the user has left the computer.** Full runtime permissions from `AUTONOMOUS_RE_LOOP.md` now apply: GoldenLand/DXWnd may be launched, foreground may be acquired, keyboard/mouse input may be sent, Ghidra/debuggers/probes may be used, screenshots may be taken, Procmon may be used when it has real information value, reversible process-memory instrumentation is permitted, and experiment-owned processes may be terminated **only after ownership is verified**. **Safety boundaries are unchanged: current `project_root` is `C:\re\zlato2re`; machine-local inputs resolve through `automation.host_paths` from ignored `local/host.json`; configured `authoritative_zlato2` and `authoritative_dxwnd` are IMMUTABLE; configured `legacy_zlato2` is STRICTLY READ-ONLY; runtime changes belong only in `runtime/disposable/work`. Old paths `G:\ws\zlato2re`, `G:\ws\zlato2`, `E:\Games\zlato2`, `E:\Games\zlato22`, and `E:\Games\dxwnd` are historical source-machine provenance only. Machine-specific paths appearing in dated findings below are historical; use the host config for current paths. No UAC bypass or security-policy change; no persistence/autostart/scheduled tasks; do not interact with unexpected security prompts; runtime patches must be reversible with cleanup verified.** **Do NOT perform runtime work merely because it is now permitted - choose static or dynamic per iteration by expected information gain.**
 
 Iteration: 538
 Last completed: **Withdrawn the false Server dialogue “bus notification” interpretation.** Static resolution of `DAT_14088E24` vtable slots shows +4 (`0x409F84`) inserts entries into a host-owned map/list and +8 (`0x409FE8`) performs string-key lookup; Server dispatcher `0x140441D8` passes `.cs` resource contents to +8 and does not consume its return. That path contains no Client call and does not establish delivery of Kotar speech/reply keys. Evidence: `evidence/client-dialogue-cs-20261004.json#STATIC__SERVER_DIALOG_DISPATCH_0x140441D8__HOST_STRING_REGISTRY_ROUTE` and `#STATIC__SERVER_DIALOG_DISPATCH_0x140441D8__BUS_NOTIFY_READING_WITHDRAWN`; the host architecture consequence was narrowed accordingly. Verification: `python tools/validate_evidence.py` → failures: 0. No implementation mutation or ablation.
@@ -25,8 +25,8 @@ Secondary objective once capture works: recover contracts that unblock multiple 
 
 ## Current best understanding
 
-- Project root `G:\ws\zlato2re` is a git repo; branch `master`. Uncommitted work is substantial and predates this window (see Blockers).
-- Authoritative installs `E:\Games\zlato2`, `E:\Games\zlato22`, `E:\Games\dxwnd` are read-only inputs. `runtime/dxwnd-game` and `runtime/original-game` are Windows junctions to them; never write through them.
+- Current project root resolves to `C:\re\zlato2re` (`project_root`); branch `master`. Uncommitted work is substantial and predates this window (see Blockers).
+- Configured `authoritative_zlato2` and `authoritative_dxwnd` are immutable inputs; `legacy_zlato2` is strictly read-only. The project-local `runtime/disposable/base` is the baseline and `runtime/disposable/work` is the only writable game/DXWnd runtime.
 - A project-local disposable runtime exists and works: `python -m automation.disposable prepare|reset`, hash-verified against `runtime/disposable/baseline.json` (69 game files, 2612 DXWnd files).
 - **AVAILABLE under `USER_AWAY_RUNTIME_ALLOWED`** - permitted while the user is away; still choose by information gain:  - the bounded unmonitored capture path (`python -m automation.render_capture --allow-unmonitored-capture`) launches DXWnd, takes foreground and captures. Previously gated; the use
 - **AVAILABLE under `USER_AWAY_RUNTIME_ALLOWED`** - permitted while the user is away; still choose by information gain:  - the Procmon-backed path (`python -m automation.goldenctl monitored-run prepare` then `... continue <run-id>`), which launches the game and the monitor.
@@ -430,10 +430,10 @@ completed work. Do not re-add a second one.
 
 - Disposable tree: `runtime/disposable/{base,work}` with `baseline.json`; `reset` restores and re-verifies hashes.
 - Private DXWnd profile: `runtime/disposable/work/dxwnd/dxwnd.ini`, retargeted to the work game tree, with `printscreen=0x7B` under `[keymapping]` and `ENABLEHOTKEYS` in the target flags. `_profile_mapping()` rewrites this after every reset.
-- Original save fixtures: `E:\Games\zlato2\Saves` and `E:\Games\zlato22\Saves` — read-only; copy before use.
+- Original save fixture locations `E:\Games\zlato2\Saves` and `E:\Games\zlato22\Saves` are historical source-machine provenance only. Use project-local runtime fixtures; copy into `runtime/disposable/work` before any mutation.
 - Optional scene fixture: `fixtures/l1_3-door-254-110.md` (door/render workstream only, not a gate).
 - Procmon: `.vendor/sysinternals-procmon/Procmon64.exe`.
-- Ghidra headless: `C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\support\analyzeHeadless.bat`; Java 21 in PATH.
+- Ghidra headless: resolve from configured `ghidra_home` through `automation.host_paths`; Java 21 in PATH.
 - Address manifests: `tools/address-manifest.json` (use for targeted disassembly reads only).
 
 ## Evidence created

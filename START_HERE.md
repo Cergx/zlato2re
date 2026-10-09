@@ -14,7 +14,7 @@ Read, in order:
 6. `probe/README.md`
 7. `replay/README.md`
 
-The runtime, DXWnd launcher, original saves, PAK archives, extracted assets, and copied PAK-tool sources are described by `runtime/manifest.json` and `resources/manifest.json`.
+The runtime and resource manifests describe project artifacts. Machine-local inputs are resolved from ignored `local/host.json` through `automation.host_paths`; runtime experiments use `runtime/disposable/work`.
 
 Do not load the full disassembly into the prompt. Read only manifest ranges listed in `tools/address-manifest.json`.
 
@@ -29,7 +29,7 @@ Build an evidence matrix before selecting a narrow reverse-engineering target:
 - scripts, dialogues, levels, persons, items, combat, trade, travel, audio, UI, and rendering subsystems;
 - available native entrypoints, probes, traces, and runtime launch constraints.
 
-Use the DXWnd launcher. Preserve original saves and trace selected-copy hashes. If a native runtime is unavailable, do static recovery and never invent a runtime trace.
+Use only `runtime/launcher/start-dxwnd.cmd` after preparing/resetting the disposable runtime; it launches the runtime copy prepared from configured `authoritative_dxwnd`.
 
 ## 3. Select bounded work by evidence
 

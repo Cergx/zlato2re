@@ -57,8 +57,9 @@ Switch to background work rather than waiting. If a runtime experiment is the on
 
 ## 4. Safety boundaries
 
-- Authoritative installs are read-only and immutable: `E:\Games\zlato2`, `E:\Games\zlato22`, `E:\Games\dxwnd`, `G:\ws\zlato2`. Never patch, overwrite, move, or persistently reconfigure them, including their saves, `dxwnd.ini`, and `version.dll`.
-- Perform mutations only inside `G:\ws\zlato2re`. Every intentional write must be verified to land there before it happens.
+- Resolve machine-local roots through ignored `local/host.json` using `automation.host_paths`. Treat configured `authoritative_zlato2` and `authoritative_dxwnd` as immutable; configured `legacy_zlato2` is strictly read-only.
+- All intentional project writes (implementation, evidence, manifests, and controlled artifacts) must be inside resolved `project_root`. Before each mutation, verify the destination is inside `project_root` and outside every configured authoritative/legacy root.
+- Runtime experiments may mutate only `runtime/disposable/work`; treat `runtime/disposable/base` and all configured input roots as immutable. Never write through or run directly from authoritative or legacy roots.
 - Prefer the disposable runtime (`automation.disposable prepare|reset`) over touching any external copy. `reset` refuses to run while owned processes are alive.
 - Never terminate a process whose image path and ownership are not verified. A stale PID, a re-used PID, or an ambiguous inventory is a hard stop for termination, not a reason to guess.
 - Runtime patching (breakpoints, hooks, memory writes) must be reversible: restore the original bytes and verify the restoration, and record cleanup verification explicitly in the run manifest.

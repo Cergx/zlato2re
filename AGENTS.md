@@ -2,18 +2,19 @@
 
 These rules apply to every research and implementation session in this project.
 
-## Protected projects and authoritative game data
+## Protected inputs and writable runtime
 
-- Keep implementation, evidence, manifests, screenshots, traces, dumps, and other intentional project files inside `G:/ws/zlato2re`.
-- `G:/ws/zlato2`, `E:/Games/zlato2`, and `E:/Games/zlato22` are immutable authoritative projects/installs. Never patch, overwrite, delete, move, or persistently alter their executables, DLLs, saves, configuration, or game data.
-- Treat external executables, DLLs, resources, saves, fixtures, and DXWnd/game installations as read-only on disk. They may be read or launched for a bounded experiment; use project-local disposable copies for changes.
-- Never transfer implementation, evidence, or research results into `zlato2` or another project.
+- Resolve machine-local paths from ignored `local/host.json` through `automation.host_paths`; do not hardcode host-specific input paths.
+- Keep implementation, evidence, manifests, screenshots, traces, dumps, and other intentional project files inside resolved `project_root`.
+- Treat configured `authoritative_zlato2` and `authoritative_dxwnd` as immutable inputs. Treat configured `legacy_zlato2` as strictly read-only reference material.
+- `runtime/disposable/base` is the project-local baseline; `runtime/disposable/work` is the only writable game/DXWnd runtime. Use disposable copies for runtime changes and keep run outputs under `project_root/runs/`.
+- Never transfer implementation, evidence, or research results into configured authoritative or legacy roots.
 
 ## Bounded runtime side effects
 
 - A bounded experiment may cause normal transient Windows/tool runtime effects outside the repository, including `%TEMP%`, user-local AppData/cache, HKCU values, process/debugger state, and a trusted tool's driver/service runtime state.
 - Such effects are permitted only as part of the named experiment, attributable to its tool/process tree, and not directed at protected authoritative paths. Incidental OS/tool writes are not automatically a blocker.
-- Keep PML files and experiment logs, traces, screenshots, dumps, and other controllable outputs inside the run directory under `G:/ws/zlato2re/runs/`. Record known external effects with Procmon or equivalent evidence when available; distinguish observed effects from unknowns.
+- Keep PML files and experiment logs, traces, screenshots, dumps, and other controllable outputs inside `project_root/runs/<id>/`. Record known external effects with Procmon or equivalent evidence when available; distinguish observed effects from unknowns.
 - Identify persistent state that can affect reproducibility and restore/reset it when practically safe. If restoration is unsafe or unavailable, record the exact limitation; do not perform speculative cleanup.
 - Avoid external autosaves or persistent game/config changes where practical; do not modify external DXWnd/game configuration as persistent state.
 - Stop before an experiment that targets protected data, requires a global security-policy change, creates lasting persistence such as scheduled tasks, autostart entries, or unrelated durable services, bypasses a privilege boundary, or has an unbounded/unattributable persistent effect. Procmon's normal driver/service runtime lifecycle during a user-approved capture is explicitly permitted by rule 14; it is not a privilege bypass.
@@ -21,6 +22,6 @@ These rules apply to every research and implementation session in this project.
 ## Elevation and implementation
 
 - Ordinary Windows UAC elevation for a trusted tool is allowed only when the user explicitly confirms the prompt. Never bypass UAC, store credentials, create a scheduled-task/service privilege bypass, disable security controls, or change global security policy.
-- Before each intentional file mutation, verify its destination is inside `G:/ws/zlato2re`.
+- Before each intentional mutation, verify the destination is inside resolved `project_root` and is not inside any configured authoritative or legacy root. For game/runtime changes, verify it is under `runtime/disposable/work`.
 - Use the existing `zlato2re` structure, configuration, and technology stack; inspect the repository before choosing tools or languages.
 - If implementing the game or any part of it, implement it inside `zlato2re`; do not assume a language or framework before inspection.

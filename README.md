@@ -4,15 +4,11 @@ Full-game native reverse-engineering lab for GoldenLand 2. Whole-game inventory 
 
 ## Start
 
-Read `START_HERE.md`. When ready, tell the next agent exactly:
-
-```text
-Начинай работу в G:\\ws\\zlato2re по START_HERE.md.
-```
+Read `START_HERE.md` from the repository root. Do not use a machine-specific startup path.
 
 The first milestone is whole-game inventory and native runtime setup. Door/render tracing is one optional bounded workstream among scripts, dialogue, combat, travel, audio, UI, resources, and other engine behavior.
 
-The complete runtime/resource scope is in `FULL_GAME_SCOPE.md` and `START_FULL_GAME.md`. The project links the untouched game, DXWnd runtime copy, existing unpacked assets, and original PAK-tool sources without duplicating large binaries.
+The project resolves host-local inputs from ignored `local/host.json` through `automation.host_paths`. Its immutable baseline and writable game/DXWnd runtime are `runtime/disposable/base` and `runtime/disposable/work`; legacy content is read directly through configured `legacy_zlato2`.
 
 ## Split
 
@@ -23,11 +19,14 @@ The complete runtime/resource scope is in `FULL_GAME_SCOPE.md` and `START_FULL_G
 - `fixtures/`: small scene manifests and frame metadata; large assets stay outside this project.
 - `docs/`: focused technical notes.
 
-## Source locations
+## Historical source-machine locations (provenance only)
 
-- Original port: `G:\\ws\\zlato2`
-- Native disassembly: `G:\\ws\\zlato2\\.tmp\\Client.full.dis`
-- Existing findings: `G:\\ws\\zlato2\\findings\\native-render.md`
+These source-machine paths are historical references, not current inputs for automation:
+
+- Original port: `G:\ws\zlato2`
+- Native disassembly: `G:\ws\zlato2\.tmp\Client.full.dis`
+- Existing findings: `G:\ws\zlato2\findings\native-render.md`
+
 `evidence/example.trace.jsonl` is synthetic schema smoke data only. It is not native evidence: the pointer, object bytes, depth key, and runtime hash are deliberately non-authoritative.
 
 Never copy the full disassembly into prompts or this repository. Use the address manifest and request only the needed ranges.
