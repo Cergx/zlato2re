@@ -7,8 +7,10 @@ asserted.
 """
 import sys
 import unittest
+from pathlib import Path
 
-sys.path.insert(0, r'G:\ws\zlato2re\replay')
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT_ROOT / 'replay'))
 
 from script_parser import (CellGroups, Lexer, PointsEntrance, match_cell,
                            parse_cell_groups, parse_points_entrance,

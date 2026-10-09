@@ -1,9 +1,13 @@
 """CORPUS CONFORMANCE over every exact .ssh file (not a differential)."""
-import collections, pathlib, sys
-sys.path.insert(0, r'G:\ws\zlato2re\replay')
+import collections
+import pathlib
+import sys
+
+PROJECT_ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT_ROOT / 'replay'))
 from shader_script import parse_shader, BLOCK_NAMES, DEFAULT_MIN_DIST, DEFAULT_MAX_DIST
 
-ROOT = pathlib.Path('runtime/disposable/pak/extracted')
+ROOT = PROJECT_ROOT / 'runtime' / 'disposable' / 'pak' / 'extracted'
 FILES = [f for f in sorted(ROOT.rglob('*')) if f.is_file() and f.name.lower().endswith('.ssh')]
 assert len(FILES) == 2502, 'canonical .ssh count changed: %d' % len(FILES)
 

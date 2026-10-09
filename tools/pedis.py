@@ -10,10 +10,14 @@ Usage:
 """
 import struct
 import sys
+from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from automation.host_paths import resolve_host_path
 from capstone import CS_ARCH_X86, CS_MODE_32, Cs
 
-PATH = 'runtime/original-game/Server.dll'
+PATH = resolve_host_path("authoritative_zlato2", must_exist=True) / "Server.dll"
 
 
 def load():

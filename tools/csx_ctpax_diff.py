@@ -1,7 +1,7 @@
 """Bounded differential: CTPAX-X csxtotga DecodeLine vs replay/csx.py.
 
-Fixture authority: runtime/original-game/Data/*.pak (levels, engineres,
-persons, wear, magic). .tmp/patched is a DERIVED extraction tree used only
+Fixture authority: configured authoritative_zlato2/Data/*.pak (levels,
+engineres, persons, wear, magic). .tmp/patched is a DERIVED extraction tree used only
 as a selection index; every real fixture is byte-verified (sha256) against
 its PAK payload before comparison, and both the compiled C and the
 transcription decode the PAK bytes, never the .tmp copy.
@@ -45,7 +45,9 @@ import sys
 import time
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, REPO)
 sys.path.insert(0, os.path.join(REPO, "replay"))
+from automation.host_paths import resolve_host_path  # noqa: E402
 from csx import decode as replay_decode, CsxError  # noqa: E402 (read-only use)
 
 HARNESS_SRC = os.path.join(REPO, "tools", "csx_ctpax_harness.c")
@@ -174,7 +176,7 @@ def c_decode(data: bytes):
 class CReject(Exception):
     pass
 
-PAK_ROOT = os.path.join(REPO, "runtime", "original-game", "Data")
+PAK_ROOT = str(resolve_host_path("pak_data_dir", must_exist=True))
 PAK_FOR_TOP = {"levels": "levels.pak", "engineres": "engineres.pak",
                "persons": "persons.pak", "wear": "wear.pak",
                "magic": "magic.pak"}

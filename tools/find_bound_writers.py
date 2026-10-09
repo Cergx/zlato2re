@@ -6,11 +6,17 @@ the instruction reads or writes that memory operand.
 """
 import re
 import struct
+import sys
 from collections import Counter
+from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from automation.host_paths import resolve_host_path
 import capstone
 
-b = open('runtime/original-game/Server.dll', 'rb').read()
+SERVER_DLL = resolve_host_path("authoritative_zlato2", must_exist=True) / "Server.dll"
+b = open(SERVER_DLL, 'rb').read()
 BASE = 0x14000000
 TEXT = (0x1000, 0x739B6)
 DISP = struct.pack('<I', 0x256C)

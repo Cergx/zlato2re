@@ -8,10 +8,11 @@ import collections
 import pathlib
 import sys
 
-sys.path.insert(0, r'G:\ws\zlato2re\replay')
+PROJECT_ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT_ROOT / 'replay'))
 from person_script import NESTED_BLOCKS, OFFSETS, parse_person
 
-ROOT = pathlib.Path('runtime/disposable/pak/extracted')
+ROOT = PROJECT_ROOT / 'runtime' / 'disposable' / 'pak' / 'extracted'
 files = [f for f in sorted(ROOT.rglob('*.scr')) if 'persons' in str(f).lower()]
 
 REQUIRED_KEYS = [k for k in OFFSETS]          # all 13 recovered scalar keys

@@ -8,6 +8,12 @@ AddressOfNames and AddressOfNameOrdinals are parallel arrays; each name
 points to an ordinal INDEX into AddressOfFunctions.
 """
 import struct
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from automation.host_paths import resolve_host_path
 
 
 def _tables(b):
@@ -56,10 +62,11 @@ def exports(path):
     return out
 
 
+GAME_ROOT = resolve_host_path("authoritative_zlato2", must_exist=True)
 for f in ('GoldenLand.exe', 'Client.dll', 'Server.dll', 'dare.dll',
           'protect.dll'):
     try:
-        ex = exports('runtime/original-game/' + f)
+        ex = exports(GAME_ROOT / f)
     except Exception as exc:
         ex = 'error: %r' % (exc,)
     if isinstance(ex, str):

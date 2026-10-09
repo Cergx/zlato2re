@@ -16,8 +16,9 @@ No utility may silently convert an `INFERRED` claim into a native fact.
 `reference/external/gltools` is immutable, untrusted CTPAX-X material. Never run
 its supplied executable. Provenance and comparisons live under `evidence/`.
 
-```console
-python tools/ctpax_pak_compare.py --output evidence/ctpax-pak-intake-20261007.json runtime/original-game/Data/scripts.pak runtime/original-game/Data/engineres.pak
+```powershell
+$pakData = python -m automation.host_paths --get pak_data_dir
+python tools/ctpax_pak_compare.py --output evidence/ctpax-pak-intake-20261007.json "$pakData\scripts.pak" "$pakData\engineres.pak"
 python tools/csx_ctpax_diff.py --out runs/20261007-ctpax-verified --fixtures 23
 ```
 

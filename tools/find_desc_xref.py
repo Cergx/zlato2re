@@ -7,16 +7,21 @@ range, including indexed forms.
 """
 import struct
 import sys
+from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from automation.host_paths import resolve_host_path
 import capstone
 
+SERVER_DLL = resolve_host_path("authoritative_zlato2", must_exist=True) / "Server.dll"
 SEC = {'.text': (0x1000, 0x739B6), '.text1': (0x75000, 0x112C)}
 BASE = 0x14000000
 TARGET_LO, TARGET_HI = 0x140790E0, 0x14079130   # the descriptor neighbourhood
 
 
 def load():
-    return open('runtime/original-game/Server.dll', 'rb').read()
+    return open(SERVER_DLL, 'rb').read()
 
 
 def linear_instructions(b):

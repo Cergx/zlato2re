@@ -6,11 +6,17 @@ decoded memory operand displacement is exactly 0x88DC4 and that WRITE it.
 """
 import re
 import struct
+import sys
 from collections import Counter
+from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from automation.host_paths import resolve_host_path
 import capstone
 
-b = open('runtime/original-game/Server.dll', 'rb').read()
+SERVER_DLL = resolve_host_path("authoritative_zlato2", must_exist=True) / "Server.dll"
+b = open(SERVER_DLL, 'rb').read()
 BASE = 0x14000000
 TEXT = (0x1000, 0x739B6)          # .text raw range
 GLOBAL = 0x14088DC4   # capstone reports the FULL VA as mem.disp, not the RVA

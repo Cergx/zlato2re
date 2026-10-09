@@ -11,8 +11,10 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / 'replay'))
 sys.path.insert(0, str(ROOT / 'tools'))
+from automation.host_paths import resolve_host_path
 from interaction import dialogue_for_level, dialogue_phrase_keys
 from pak_reader import Pak
 
@@ -72,13 +74,14 @@ def run(scenario, data_dir):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--scenario', type=Path, default=ROOT / 'evidence/scenarios/startup-kotar.json')
-    ap.add_argument('--data', type=Path, default=ROOT / 'runtime/original-game/Data')
+    ap.add_argument('--data', type=Path, default=None)
     ap.add_argument('--output', type=Path, required=True)
     args = ap.parse_args()
     out = args.output.resolve()
     if not out.is_relative_to(ROOT) or out.is_relative_to(ROOT / 'reference'):
         raise ValueError('output must be in project, outside reference')
-    result = run(json.loads(args.scenario.read_text(encoding='utf-8')), args.data)
+    data_dir = args.data if args.data is not None else resolve_host_path('pak_data_dir', must_exist=True)
+    result = run(json.loads(args.scenario.read_text(encoding='utf-8')), data_dir)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
     print(json.dumps(result['diff'], ensure_ascii=False))
