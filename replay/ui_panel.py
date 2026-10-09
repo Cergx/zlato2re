@@ -89,6 +89,51 @@ def render_panel(scripts_pak, items_pak, scr_name, icons=(), scale=1):
         img = img.resize((img.width // scale, img.height // scale),
                          Image.NEAREST)
     return img
+def render_inventory_preview(scripts_pak, items_pak, scale=2):
+    """Render inv_gui slots and a separate, viewer-only resource-art strip.
+
+    The grid uses the existing 55px STRONG_INFERENCE. Sample artwork is
+    placed outside every slot; neither the strip location nor its items are
+    native inventory state.
+    """
+    import io
+    from PIL import Image, ImageDraw
+
+    if not isinstance(scale, int) or scale < 1:
+        raise ValueError('scale must be a positive integer')
+    img = render_panel(scripts_pak, items_pak, 'inv_gui.scr', scale=1)
+    sample_keys = []
+    for key in sorted(items_pak.by_name):
+        if not key.lower().startswith('items\\res'):
+            continue
+        try:
+            icon = Image.open(io.BytesIO(items_pak.read(key)))
+        except Exception:
+            continue
+        if icon.size == (SLOT_PX, SLOT_PX):
+            sample_keys.append(key)
+            if len(sample_keys) == 3:
+                break
+    if len(sample_keys) != 3:
+        raise ValueError('expected three resource-backed 55px art samples')
+
+    draw = ImageDraw.Draw(img)
+    draw.rectangle((304, 352, 552, 442), fill=(18, 18, 28),
+                   outline=(210, 180, 90), width=2)
+    draw.text((312, 356), 'ART SAMPLES - NOT PLAYER INVENTORY',
+              fill=(255, 240, 190))
+    for index, key in enumerate(sample_keys):
+        icon = Image.open(io.BytesIO(items_pak.read(key))).convert('RGB')
+        if icon.size != (SLOT_PX, SLOT_PX):
+            raise ValueError('resource art changed size: %s %r'
+                             % (key, icon.size))
+        img.paste(icon, (312 + index * 63, 378))
+
+    if scale != 1:
+        img = img.resize((img.width // scale, img.height // scale),
+                         Image.NEAREST)
+    return img
+
 
 def load_ui(scripts_pak, name):
     """Parse scripts\\ui\\<name>.scr from an open Pak; KeyError if absent."""

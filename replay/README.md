@@ -21,7 +21,13 @@ actors with the port player sprite. The visible “Show captured Kotar
 checkpoint” button (or `D`) cycles two captured type-12 checkpoints; “Quit
 viewer” (or `Q`) exits. Text and reply keys come from the captured records and
 SDB; this is a checkpoint viewer, not execution of the native dialogue VM.
-Arrow keys only nudge the port's debug position. Native movement, interaction
-triggers, and dialogue progression remain unsupported. `--smoke` renders the
-same scene/dialogue composition, checks visible frame changes, writes
-project-local PNGs, and exits without launching GoldenLand.
+
+`python -m replay.input_play --play l93_4` exposes the existing PORT_ONLY
+outside-to-placement walk and level-wide text-candidate panel. In either mode,
+`V` or “Show inventory preview (PORT_ONLY)” toggles a static `inv_gui.scr`
+grid preview. Its 55px slot tiling is STRONG_INFERENCE, not an exact native
+divisor proof; item art is shown in a separate sample strip and is not player
+inventory. Ownership, equipment, selection, and native item-click semantics
+remain UNKNOWN. Arrow input and the `l93_4` movement/proximity/text joins are
+PORT_ONLY. The headless `--smoke` remains pinned to record-backed `l1_3`
+checkpoints and exits without launching GoldenLand.

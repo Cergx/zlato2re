@@ -1,9 +1,9 @@
 """Portable viewer over the recovered GoldenLand resource slice.
 
 `--play` defaults to real l1_3 resources and captured Kotar checkpoints.
-`--play l93_4` exposes a PORT_ONLY proximity/text-candidate path; movement,
-trigger, speaker and native VM semantics remain unsupported or unknown.
-`--smoke` validates only the record-backed l1_3 checkpoints. Q exits.
+`--play l93_4` exposes a PORT_ONLY interaction path. V toggles a static
+inv_gui preview; its art samples are not player inventory state.
+`--smoke` checks only the record-backed l1_3 checkpoints; Q exits the GUI.
 """
 import os
 import sys
@@ -191,9 +191,9 @@ def walk_from_outside_reach(scene, seed, direction='left'):
 
 def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
          dialogue_pages=(), port_only_seed=None, port_only_text=()):
-    """Open the port viewer; l93_4 proximity/text behavior is PORT_ONLY."""
+    """Open the viewer; l93_4 interaction and inventory display are PORT_ONLY."""
     import tkinter
-    from PIL import ImageDraw, ImageTk
+    from PIL import Image, ImageDraw, ImageTk
 
     if scene.lightmap_bytes is None:
         raise ValueError('no layer.jpg for %s' % scene.name)
@@ -208,6 +208,7 @@ def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
     state = {
         'done': False, 'dialogue_index': None, 'port_only_active': False,
         'port_only_speaker': None, 'walking': False,
+        'inventory_visible': False, 'inventory_panel': None,
     }
 
     root = tkinter.Tk()
@@ -232,9 +233,30 @@ def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
             wraplength=max(260, frame_width))
         status_label.pack()
 
+    inventory_status_label = tkinter.Label(
+        root, text='', wraplength=max(260, frame_width))
+    inventory_status_label.pack_forget()
+    inventory_notice = (
+        'PORT_ONLY/UNKNOWN: 55px slot tiling is STRONG_INFERENCE; slots stay '
+        'empty. Resource icons are samples, not player inventory. Ownership, '
+        'equipment, selection, and native item-click semantics are UNKNOWN. '
+        'V/button only toggles this display.')
+
     def set_port_status(text):
         if status_label is not None:
             status_label.configure(text=text)
+
+    def inventory_preview_image():
+        if state['inventory_panel'] is None:
+            from pak_reader import Pak
+            from scene_render import _appearance_paks
+            from ui_panel import render_inventory_preview
+
+            scripts, _persons = _appearance_paks()
+            items = Pak(os.path.join(pak_data_dir(), 'items.pak'))
+            state['inventory_panel'] = render_inventory_preview(
+                scripts, items, scale=2)
+        return state['inventory_panel']
 
     def refresh():
         if state['done']:
@@ -252,15 +274,30 @@ def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
                 speaker=page['speaker'])
         else:
             img = compose(scene, player, sprite, scale)
-        overlay_y = (8 if index is None and not state['port_only_active']
-                     else img.height - 20)
-        overlay = (
-            'PORT_ONLY/UNSUPPORTED — arrows: debug step / Run: approach / Q: quit'
-            if port_only_mode else
-            'PORT VIEW — arrows: debug nudge / D: captured Kotar page / Q: quit')
-        ImageDraw.Draw(img).text(
-            (8, overlay_y), overlay + '  (%d,%d)' % (player.x, player.y),
-            fill=(255, 255, 0))
+        if state['inventory_visible']:
+            panel = inventory_preview_image()
+            max_width = max(1, img.width - 16)
+            max_height = max(1, img.height - 16)
+            if panel.width > max_width or panel.height > max_height:
+                ratio = min(max_width / panel.width,
+                            max_height / panel.height)
+                panel = panel.resize((
+                    max(1, int(panel.width * ratio)),
+                    max(1, int(panel.height * ratio))), Image.NEAREST)
+            x = max(0, img.width - panel.width - 8)
+            y = max(0, img.height - panel.height - 8)
+            img.paste(panel, (x, y))
+        if not state['inventory_visible']:
+            overlay_y = (
+                8 if index is None and not state['port_only_active']
+                else img.height - 20)
+            overlay = (
+                'PORT_ONLY/UNSUPPORTED — arrows: debug step / Run: approach / Q: quit'
+                if port_only_mode else
+                'PORT VIEW — arrows: debug nudge / D: captured Kotar page / Q: quit')
+            ImageDraw.Draw(img).text(
+                (8, overlay_y), overlay + '  (%d,%d)' % (player.x, player.y),
+                fill=(255, 255, 0))
         holder['img'] = ImageTk.PhotoImage(img)
         holder['frame'] = img
         label.configure(image=holder['img'])
@@ -298,6 +335,24 @@ def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
         old = state['dialogue_index']
         state['dialogue_index'] = (
             0 if old is None else (old + 1) % len(dialogue_pages))
+        refresh()
+
+    def toggle_inventory():
+        if state['walking']:
+            return
+        show = not state['inventory_visible']
+        if show:
+            state['inventory_visible'] = True
+            inventory_preview_image()
+            inventory_status_label.configure(text=inventory_notice)
+            inventory_status_label.pack(before=inventory_button)
+            inventory_button.configure(
+                text='Hide inventory preview (PORT_ONLY)')
+        else:
+            state['inventory_visible'] = False
+            inventory_status_label.pack_forget()
+            inventory_button.configure(
+                text='Show inventory preview (PORT_ONLY)')
         refresh()
 
     def quit_viewer():
@@ -351,6 +406,8 @@ def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
             return
         elif key == 'd':
             show_kotar_page()
+        elif key == 'v':
+            toggle_inventory()
         elif port_only_mode and key in ('return', 'r'):
             run_port_only_approach()
         elif key in KEYMAP:
@@ -367,6 +424,10 @@ def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
     else:
         tkinter.Button(root, text='Show captured Kotar checkpoint',
                        command=show_kotar_page).pack()
+    inventory_button = tkinter.Button(
+        root, text='Show inventory preview (PORT_ONLY)',
+        command=toggle_inventory)
+    inventory_button.pack()
     tkinter.Button(root, text='Quit viewer', command=quit_viewer).pack()
 
     root.focus_force()

@@ -1,0 +1,68 @@
+{
+  "claim": "The runnable Tk viewer exposes the recovered inv_gui.scr grid and resource-backed art as a static PORT_ONLY preview while preserving its l1_3/Kotar and l93_4 interaction modes.",
+  "status": "SUPPORTED PORT-ONLY UI PREVIEW; no native inventory-state or input parity claimed",
+  "derived_from": [
+    "scripts.pak:scripts\\ui\\inv_gui.scr",
+    "evidence/client-dialogue-cs-20261004.json#STATIC__INV_TRADE_SHARE_CHASSIS__SLOTS_ARE_ENGINE_SIZED",
+    "evidence/client-dialogue-cs-20261004.json#STATIC__SLOT_DIVISOR_IS_55PX__ICON_CENSUS_CLOSES_IT",
+    "replay/ui_panel.py",
+    "replay/input_play.py",
+    "tests/test_ui_panel.py",
+    "runs/20261010T-inventory-overlay/inventory-overlay-gui-smoke.json"
+  ],
+  "preview_contract": {
+    "grid": "render_inventory_preview uses inv_gui.scr container/slot geometry with no item keys assigned to slots; 55px tiling remains STRONG_INFERENCE.",
+    "art": "Three real 55x55 items.pak resources are displayed in a separate explicitly labeled sample strip outside every slot.",
+    "controls": "V and the PORT_ONLY button toggle only the static image preview.",
+    "unsupported": [
+      "player item ownership",
+      "equipment state or transitions",
+      "selection state",
+      "native item-click semantics",
+      "55px as an exact native slot divisor"
+    ]
+  },
+  "gui_smoke": {
+    "run_id": "20261010T-inventory-overlay",
+    "backend": "desktop ImageGrab of the actual Tk window and viewer image label",
+    "goldenland_or_dxwnd_launched": false,
+    "clean_exit_both_modes": true,
+    "l1_3": {
+      "window_dimensions": [839, 773],
+      "viewer_frame_dimensions": [839, 630],
+      "inventory_window_screenshot": "runs/20261010T-inventory-overlay/l1_3-window-inventory.png",
+      "inventory_window_sha256": "ba1ea6a8c33a2c0639e3917e32a02ab68b0135466ba7d01a136d8a5f03027bfe",
+      "inventory_frame_sha256": "a91af64047452f84b4b41fa5cf20967fc8ffbcaf44247cf3f09482b0985ab248",
+      "overlay_pixel_delta_sum": 9535301.0,
+      "hide_restored_underlying_frame": true,
+      "displayed_record_backed_kotar_pages": 2,
+      "first_checkpoint_text_ink_delta": 2144
+    },
+    "l93_4": {
+      "window_dimensions": [580, 661],
+      "viewer_frame_dimensions": [580, 436],
+      "inventory_window_screenshot": "runs/20261010T-inventory-overlay/l93_4-window-inventory.png",
+      "inventory_window_sha256": "1b768d3318e6155edb0c310c3c1d0f864d09f7f66af3cf9f5fc97c0eb760533d",
+      "inventory_frame_sha256": "fcd5ae6c5743b39d761901e2b94afb428b2ed6694270268b87ff0cfba0347e01",
+      "overlay_pixel_delta_sum": 6901223.0,
+      "hide_restored_underlying_frame": true,
+      "interaction_status": "PORT_ONLY/UNSUPPORTED: reached placement id=3; displayed 4 level-wide text candidates; placement/text and speaker joins heuristic; native dialogue/VM behavior UNKNOWN.",
+      "text_candidate_ink_delta": 343
+    }
+  },
+  "tests": {
+    "focused_ui_panel": "python -m unittest discover -s tests -p test_ui_panel.py — 10 tests OK",
+    "full_suite": "python tests/run_all.py — 166 tests OK"
+  },
+  "evidence_validation": "python tools/validate_evidence.py — 921 files, 0 failures",
+  "limits": [
+    "The preview is a static resource/geometry view; it does not model player inventory.",
+    "l93_4 movement, proximity, placement-to-text join, speaker selection and native dialogue/VM semantics remain PORT_ONLY/UNSUPPORTED or UNKNOWN.",
+    "The viewer is not a complete playable reimplementation and this smoke did not launch the native game."
+  ],
+  "state_integrity": {
+    "recorded_at_iteration": 559,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}

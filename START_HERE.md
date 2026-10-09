@@ -53,5 +53,7 @@ Current runnable scene viewer:
 - `python -m replay.input_play --play` loads real `l1_3` resources and exposes the two record-backed Kotar checkpoints.
 - `python -m replay.input_play --play l93_4` loads real `l93_4` resources and exposes the PORT_ONLY outside-to-placement walk and level-wide text-candidate panel.
 
+- In either GUI mode, `V` or “Show inventory preview (PORT_ONLY)” toggles the static `inv_gui.scr` grid. Its 55px slot tiling is STRONG_INFERENCE; the separate item-art samples are not player inventory. Ownership, equipment, selection and native item-click semantics remain UNKNOWN.
+
 For `l93_4`, arrow movement, the 96px proximity trigger, placement-to-text join, nearest-person speaker label, and native dialogue/VM behavior remain PORT_ONLY/UNSUPPORTED or UNKNOWN. `--smoke` remains pinned to the two record-backed `l1_3` Kotar checkpoints.
 

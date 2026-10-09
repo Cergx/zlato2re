@@ -159,6 +159,34 @@ class TestUiPanel(unittest.TestCase):
         self.assertGreater((abs(a - b).sum(axis=2) > 30).sum(), 1000)
         self.assertEqual((abs(c - b).sum(axis=2) > 30).sum(), 0)
 
+    def test_inventory_preview_keeps_art_samples_out_of_slots(self):
+        from PIL import ImageChops, ImageStat
+        from pak_reader import Pak
+        from ui_panel import (containers_of, load_ui, rect_of,
+                              render_inventory_preview, render_panel,
+                              slots_of)
+
+        sp = Pak(os.path.join(BASE, 'scripts.pak'))
+        ip = Pak(os.path.join(BASE, 'items.pak'))
+        bare = render_panel(sp, ip, 'inv_gui.scr')
+        preview = render_inventory_preview(sp, ip, scale=1)
+        self.assertEqual(preview.size, (1024, 768))
+
+        sample_box = (312, 378, 501, 433)
+        sample_diff = ImageChops.difference(
+            preview.crop(sample_box), bare.crop(sample_box))
+        self.assertGreater(ImageStat.Stat(sample_diff.convert('L')).sum[0],
+                           10000)
+
+        for obj in containers_of(load_ui(sp, 'inv_gui.scr')):
+            for x, y, width, height in slots_of(rect_of(obj)):
+                self.assertEqual(
+                    preview.getpixel((x + width // 2, y + height // 2)),
+                    (8, 8, 16))
+                self.assertFalse(
+                    x < sample_box[2] and x + width > sample_box[0]
+                    and y < sample_box[3] and y + height > sample_box[1])
+
 
 if __name__ == '__main__':
     unittest.main()
