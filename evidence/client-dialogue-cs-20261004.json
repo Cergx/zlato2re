@@ -5999,5 +5999,181 @@
     },
     "not_claimed": "One observed Kotar branch only; no complete dialogue VM or reimplementation parity. No deterministic scroll-count claim. The visible text/state after phrase 0x2a75 and reply 0x31c9 remains unverified.",
     "next": "Continue from live phrase 0x2a75 and reply key 0x31c9; first confirm the visible row and paired reads at 0x120c706c/0x120a0f9c, select only after both gates, then capture the renderable transition and next paired type-12 record."
+  },
+  "RUNTIME__KOTAR_TYPE12_STAGE4_VISIBLE_REPLY_31C9_20261009": {
+    "status": "PROVEN_RUNTIME",
+    "iteration": 547,
+    "run_id": "kotar-type12-phrase2a75-iter547-retry1",
+    "claim": "The live Kotar phrase-0x2A75 record at 0x1af184 contained only reply 0x31C9 at both Client.dll type-12 sites. After eight screenshot-reviewed scrolls, row 1 visibly began '1. Все это так неожиданно... Но раз надо... Пожелайте мне удачи,'; the trailing text was clipped in the frame. Its SDB text is the sole record entry, and native entry-order numbering maps entry 0 to row 1. One gated mouse input selected only 0x31C9. A renderable transition followed, with paired phrase 0x31CA / reply 0x3583 at the same record pointer.",
+    "confidence": "PROVEN_RUNTIME for the observed 0x31C9 selection, transition, and paired 0x31CA record; PROVEN_STATIC for mapping record-entry order to numbered rows.",
+    "source_manifest": "runs/kotar-type12-phrase2a75-iter547-retry1/manifest.json",
+    "probe_script": {
+      "path": "runs/kotar-type12-phrase2a75-iter547-retry1/probe_type12.py",
+      "sha256": "d206039643f835d6abaf715ec893f39662c6d6287be867a893fa3fa01c3ebadf",
+      "change_scope": "isolated run copy of the screenshot-gated Kotar type-12 probe; adds bounded phrase-0x2A75 scroll review, SDB-backed expected row text, hash-bound selection approval, and paired post-selection capture; no production game or replay code changed"
+    },
+    "client_binary": {
+      "name": "Client.dll",
+      "path": "runtime/disposable/work/game/Client.dll",
+      "base": "0x12000000",
+      "image_size": 1441792,
+      "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+    },
+    "visible_reply_rows": {
+      "rows": [
+        {
+          "row": 1,
+          "record_entry_index": 0,
+          "reply_key": "0x31c9",
+          "text_from_sdb": "Все это так неожиданно... Но раз надо... Пожелайте мне удачи, учитель.",
+          "text_visible_in_capture": "1. Все это так неожиданно... Но раз надо... Пожелайте мне удачи,",
+          "tail_clipped_in_capture": true
+        }
+      ],
+      "order_basis": "Client.dll iterates the reply array in entry order and passes each key to the renderer that formats numbered replies.",
+      "supporting_static_evidence": [
+        "evidence/client-dialogue-cs-20261004.json#STATIC__DIALOGUE_DISPATCH_0x120A0F9E__PHRASE_AND_REPLY_CALL_GRAPH",
+        "evidence/client-dialogue-cs-20261004.json#STATIC__HOST_TYPE12_TO_CLIENT_DIALOGUE_FIELD_TRACE_20261009"
+      ],
+      "screenshot": {
+        "path": "runs/kotar-type12-phrase2a75-iter547-retry1/screenshots/step-036-kotar-stage4-scroll-08-after.png",
+        "sha256": "2f78e9f3e6bbe408f22c13455213ab86bed0ea3221fde0eff440ae174b9118ab",
+        "dimensions": [
+          1024,
+          768
+        ],
+        "renderable": true,
+        "manually_confirmed": true,
+        "scroll_number": 8
+      },
+      "fresh_preselection_screenshot": {
+        "path": "runs/kotar-type12-phrase2a75-iter547-retry1/screenshots/step-037-kotar-stage4-reply-31c9-before.png",
+        "sha256": "035666fd7fad2d2253453556191c414889e347a08bc7bae928dec486bab571a1",
+        "dimensions": [
+          1024,
+          768
+        ],
+        "renderable": true,
+        "manually_confirmed": true,
+        "choice_box_pixel_diff": 0.0
+      }
+    },
+    "preselection_type12": {
+      "record_ptr": "0x1af184",
+      "phrase_key": "0x2a75",
+      "record_prefix_hex": "05000000752a0000010000000200000010000000",
+      "reply_count": 1,
+      "reply_keys_in_record_order": [
+        "0x31c9"
+      ],
+      "reply_entries_hex": "c9310000",
+      "sites": [
+        "0x120c706c",
+        "0x120a0f9c"
+      ],
+      "same_record_pointer_at_both_sites": true,
+      "paired_hits_utc": [
+        "2026-10-09T09:04:34.268944+00:00",
+        "2026-10-09T09:04:34.269532+00:00"
+      ]
+    },
+    "selection": {
+      "reply_key": "0x31c9",
+      "record_entry_index": 0,
+      "visible_row": 1,
+      "visible_text": "1. Все это так неожиданно... Но раз надо... Пожелайте мне удачи,",
+      "full_reply_text_from_sdb": "Все это так неожиданно... Но раз надо... Пожелайте мне удачи, учитель.",
+      "client_point": [
+        330,
+        700
+      ],
+      "gesture": "one move-then-hold mouse gesture; 6 move events, one down/up pair, 0.35s hold",
+      "input_utc": "2026-10-09T09:10:43.037365+00:00",
+      "frame_changed_ratio": 0.16276,
+      "only_reply_key_in_record": true,
+      "approval_file": "runs/kotar-type12-phrase2a75-iter547-retry1/allow-31c9-selection.txt"
+    },
+    "postselection_transition": {
+      "screenshot": {
+        "path": "runs/kotar-type12-phrase2a75-iter547-retry1/screenshots/step-038-kotar-stage5-after-31c9.png",
+        "sha256": "0345b9c1fbfb338bd29cf4744161dc4eb17a94934ccc1fe6c8092335f6a8cd2f",
+        "dimensions": [
+          1024,
+          768
+        ],
+        "renderable": true,
+        "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+        "visible_content": "Верховный Жрец Котар: Удачи тебе, Вертас...; row 1: Прощайте."
+      },
+      "next_type12": {
+        "record_ptr": "0x1af184",
+        "phrase_key": "0x31ca",
+        "record_prefix_hex": "06000000ca310000010000000200000010000000",
+        "reply_count": 1,
+        "reply_keys": [
+          "0x3583"
+        ],
+        "reply_entries_hex": "83350000",
+        "sites": [
+          "0x120c706c",
+          "0x120a0f9c"
+        ],
+        "same_record_pointer_at_both_sites": true,
+        "paired_hits_utc": [
+          "2026-10-09T09:10:44.040791+00:00",
+          "2026-10-09T09:10:44.041435+00:00"
+        ]
+      }
+    },
+    "controls_and_cleanup": {
+      "known_positive_wndproc_site": "0x120c99d8",
+      "known_positive_hits": 3,
+      "positive_control_passed": true,
+      "type12_hits_each_site": 6,
+      "debugger_detached": true,
+      "patched_code_bytes_restored": true,
+      "thread_contexts_restored": true,
+      "restored_sites": [
+        "0x120c706c",
+        "0x120a0f9c",
+        "0x120c99d8"
+      ],
+      "pending_single_steps": 0,
+      "debugger_errors": [],
+      "goldenland_path": "runtime/disposable/work/game/GoldenLand.exe",
+      "goldenland_terminated": true,
+      "dxwnd_terminated": true,
+      "hkcu_restored": true,
+      "disposable_reset_after": true,
+      "baseline_hashes_match": true,
+      "external_writes": false,
+      "no_disposable_orphans": true,
+      "configured_inputs_unchanged": {
+        "authoritative_zlato2": true,
+        "authoritative_dxwnd": true,
+        "legacy_zlato2": true
+      },
+      "pre_post_manifest_sha256": {
+        "authoritative_zlato2": "3ca32b8baa90b95ac27539d1779886578294d522b3777154d24ba99242eaf185",
+        "authoritative_dxwnd": "8a7eda04f45de4a7ad2c187faf9fa064e5b57256f6b0fd9669a57bc8d9e2269a",
+        "legacy_zlato2": "c4b020eb848b46e9dd77200db0aa082ca839b8a0efd4d3f00b266fd7c0266caa"
+      },
+      "controlled_work_changes_before_reset": [
+        "runtime/disposable/work/dxwnd/dxwnd.gui.log",
+        "runtime/disposable/work/dxwnd/dxwnd.ini"
+      ]
+    },
+    "preliminary_attempt": {
+      "run_id": "kotar-type12-phrase2a75-iter547",
+      "status": "FAILED_BEFORE_SELECTION",
+      "reason": "screen-review decision timed out at stage-two scroll 1; no reply selection was sent",
+      "screenshot": "runs/kotar-type12-phrase2a75-iter547/screenshots/step-006-kotar-stage2-after-scroll.png",
+      "screenshot_sha256": "e5c143c9749dda102186ff241f01249f7634ed6869537d169c09ed472c4e34b2",
+      "cleanup_passed": true,
+      "input_integrity_unchanged": true,
+      "no_disposable_orphans": true
+    },
+    "next": "Continue from live phrase 0x31CA and reply key 0x3583; confirm its visible row and paired reads at 0x120c706c/0x120a0f9c, select only after both gates, then capture the renderable transition and next paired type-12 record.",
+    "not_claimed": "One observed Kotar branch only; no complete dialogue VM or reimplementation parity. Eight scrolls were observed in this replay only; no deterministic scroll-count claim. The last word of the visible 0x31c9 row was clipped in the screenshot. Reply 0x3583 was observed as the next key but not selected."
   }
 }
