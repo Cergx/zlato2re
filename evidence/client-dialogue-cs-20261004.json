@@ -4753,30 +4753,33 @@
     ]
   },
   "PORT__STARTUP_KOTAR_PHRASE_CHECKPOINT__HEURISTIC_SELECTION": {
-    "confidence": "STRONG_INFERENCE",
-    "port": "replay/interaction.dialogue_phrase_keys (sef Kotar inhabitant -> pinned keys 0x40A2/0x1E01 -> sdb_text.phrase_by_key), surfaced in tools/scenario_oracle.py port_checkpoint.phrase_provenance with selection HEURISTIC",
+    "confidence": "SUPERSEDED (historical heuristic, not the active mapping)",
+    "port": "Historical heuristic implementation; replaced by replay.interaction.type12_dialogue_keys and record-backed SDB resolution in tools/scenario_oracle.py.",
     "resolves": {
       "speaker": "Верховный Жрец Котар (sef literary_name 3)",
       "0x40a2": "speech template with %%HeroName",
-      "0x1e01": "Я слушаю."
+      "0x1e01": "Historical same-text candidate only; absent from the observed live reply array."
     },
-    "explicitly_not_claimed": "Native node-handle->phrase-index selection is UNKNOWN; 0x1E01-vs-0x3551 reply ambiguity unresolved; text-coverage diff stays CONTENT_GAP by design — heuristic provenance must not flip the oracle green",
+    "explicitly_not_claimed": "Superseded: runtime record and gated click identify 0x3551 as the selected initial reply; 0x1E01 was only a text-equivalent candidate and is absent from the record. Full dialogue VM/tree implementation remains open; text-coverage diff remains CONTENT_GAP.",
     "observing_tests": [
-      "tests/test_scenario_oracle.py::test_provenance_checkpoint_resolves_kotar_keys_heuristically",
-      "tests/test_dialogue_corpus.py::test_startup_kotar_speech_resolves_to_sdb_phrase_key"
+      "tests/test_scenario_oracle.py::test_type12_record_decodes_little_endian_keys_and_rejects_truncation",
+      "tests/test_scenario_oracle.py::test_provenance_checkpoint_uses_observed_record_and_keeps_content_gap",
+      "tests/test_dialogue_corpus.py::test_startup_kotar_speech_and_reply_resolve_to_sdb_keys"
     ],
     "derived_from": [
       "evidence/scenarios/startup-kotar-diff.json",
       "runtime/original-game/Data/sdb.pak:sdb\\dialogs\\dialogsphrases.sdb",
       "runtime/original-game/Data/levels.pak:levels\\single\\l1_3\\l1_3.sef"
-    ]
+    ],
+    "status": "SUPERSEDED",
+    "superseded_by": "RUNTIME__KOTAR_TYPE12_STAGE0_PHRASE_REPLY_20261009"
   },
   "STATIC__HOST_DLL_ARCHITECTURE__SERVER_AND_CLIENT_ARE_HOST_LOADED_MODULE_OBJECTS": {
     "confidence": "PROVEN_STATIC",
     "architecture": "GoldenLand.exe LoadLibraries Server.dll + Client.dll and GetProcAddresses GetServerAPI/GetClientAPI (each DLL exports exactly one symbol). Each accessor returns a module OBJECT with installed virtuals; all cross-module traffic flows through host-mediated interface calls (e.g. Client display interface global 0x12110F4C: 589 dword-xrefs; phrase-table object 0x12110F28; Server bus global 0x14088E24: 262 xrefs). There is NO shared-memory/UDP/socket bus between Server and Client — Client.dll imports no WS2/socket APIs (0 hits) and only Dare.dll (audio) + standard Win32; the prior UDP subsystem is GoldenLand.exe multiplayer traffic, not the dialogue path.",
-    "consequence": "Server.dll and Client.dll have no direct import/socket channel; any cross-module dialogue handoff must pass through host-owned interface/object wiring. The previously traced Server DAT_14088E24+8 call is a string-registry lookup, not the demonstrated phrase-index handoff. The exact host-side call that supplies phrase key 0x40A2 to Client.dll remains UNKNOWN.",
+    "consequence": "Server.dll and Client.dll have no direct import/socket channel; cross-module dialogue handoff passes through host-owned interface/object wiring. The previously traced Server DAT_14088E24+8 call is a string-registry lookup, not the phrase-index handoff. The host type-12 route is statically established at 0x411410 -> Client vtable +0xB4 -> 0x120C706C -> 0x120A0F9C; the live Kotar values are recorded in RUNTIME__KOTAR_TYPE12_STAGE0_PHRASE_REPLY_20261009.",
     "method": "import-string census on Client.dll (WS2/socket/Server/OpenDialog all 0; Dare.dll 1) + GoldenLand.exe host linkage strings + export-table evidence already recorded + dword-xref counts for the three interface globals",
-    "not_claimed": "The host-mediated architecture is established, but this entry does not identify which host callback supplies a dialogue entry to Client.dll or carries phrase key 0x40A2. No port change.",
+    "not_claimed": "This static architecture census does not itself provide the live record values; see RUNTIME__KOTAR_TYPE12_STAGE0_PHRASE_REPLY_20261009 for the gated 0x40A2 / 0x3551 observation. No full dialogue tree or execution-equivalent port is claimed.",
     "derived_from": [
       "runtime/original-game/Client.dll",
       "runtime/original-game/GoldenLand.exe",
@@ -4793,7 +4796,7 @@
     "init": "0x42C640-region: LoadLibrary Server.dll/Client.dll (cached 0x46C2D4/0x46C2D8), GetProcAddress GetServerAPI/GetClientAPI into 0x46C2DC/0x46C2E0, then calls through both objects (*0x46C2E0 with 0x46D840/0x46C200 args; *0x46C2DC likewise) and snapshots six interface dwords into 0x46D8A0..0x46D8B4",
     "teardown": "0x42C890-region: calls *0x20(eax), *0x46D828, *0x46D848, then FreeLibrary-equivalents (*0x443080) on both module handles and NULLs the cached objects/handles — experiment-owned termination only, per charter",
     "method": "section-correct VA mapping (second attempt; naive first-match base gave zero xrefs — method validated by the failure) + llvm-objdump disassembly",
-    "not_claimed": "This static bridge identifies the type-12 record fields carrying phrase and reply keys, but does not observe the live Kotar values or prove which of the two corpus reply candidates is selected. No port change.",
+    "not_claimed": "This static bridge alone does not observe live values; the separately recorded RUNTIME__KOTAR_TYPE12_STAGE0_PHRASE_REPLY_20261009 confirms the initial Kotar phrase/reply and post-selection transition. No other dialogue branch is inferred.",
     "derived_from": [
       "runtime/original-game/GoldenLand.exe"
     ],
@@ -4810,7 +4813,7 @@
     "client_sdb_refs": "Client.dll references sdb\\hero.sdb, multiplayercampaign/*.sdb, perks/*.sdb — but never dialogsphrases by name, consistent with the host filling the phrase table and Client reading rows by index",
     "pump_shape": "WITHDRAWN: host *0x46D874 is Client API output +0x34, assigned to Client callback 0x120CA724. Its body is a text/log-buffer path; the cited 8 assorted callsites do not establish a per-frame/event pump. Dialogue delivery instead has a concrete separate path: host type-12 handler 0x411410 -> [0x46D858] Client object vtable +0xB4 -> 0x120C706C -> dialogue dispatcher 0x120A0F9C.",
     "method": "VA-correct xref scan at 0x400000 + llvm-objdump disassembly of pump sites; SDB path table read live from .data1",
-    "not_claimed": "The type-12 record-to-Client route is statically established; the actual Kotar phrase value and selected reply key remain UNKNOWN pending a gated runtime observation. No per-frame/event pump claim is retained.",
+    "not_claimed": "The cache/path census is static-only; RUNTIME__KOTAR_TYPE12_STAGE0_PHRASE_REPLY_20261009 now records the live initial Kotar phrase and reply keys. No full runtime phrase-table population or other dialogue branch is claimed.",
     "derived_from": [
       "runtime/original-game/GoldenLand.exe",
       "runtime/original-game/Client.dll"
@@ -5057,7 +5060,7 @@
     "superseded_by": "STATIC__SERVER_DIALOG_DISPATCH_0x140441D8__HOST_STRING_REGISTRY_ROUTE"
   },
   "STATIC__HOST_TYPE12_TO_CLIENT_DIALOGUE_FIELD_TRACE_20261009": {
-    "confidence": "PROVEN_STATIC (native call/dataflow); live Kotar values remain UNKNOWN",
+    "confidence": "PROVEN_STATIC (native call/dataflow) + PROVEN_RUNTIME (initial Kotar record values in RUNTIME__KOTAR_TYPE12_STAGE0_PHRASE_REPLY_20261009)",
     "binaries": {
       "GoldenLand.exe": {
         "sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
@@ -5071,17 +5074,142 @@
     "host_record": "GoldenLand.exe handler 0x411410 is reached from dispatcher 0x4102B0. It assembles type-12 record fields on a zeroed 0x2BC stack frame. The first dword is little-endian (four byte reads placed at shifts 0/8/16/24); the second word at +0x04 is little-endian (first byte low, second byte shifted 8).",
     "host_client_edge": "At 0x411518 the host loads [0x46D858], obtains the Client object vptr at 0x411522, pushes the record address, then calls vtable +0xB4 at 0x411524. GetClientAPI places Client global 0x12110F28 into output block 0x46D840+0x18 (0x46D858); constructor 0x120C6870 gives it vptr 0x121332A0. Slot address 0x12133354 (=vptr+0xB4) contains 0x120C706C. Positive controls: raw-pointer scan maps that VA to .data1; GetClientAPI slot assignment and object constructor are independently recorded in native-lvl-binary-blocks.json.",
     "client_edge": "0x120C706C calls 0x120A0F9C with the record and separately passes record +0x10 to 0x1207D6CC. Ghidra identifies 0x120A0F9C as the function entry (the earlier 0x120A0F9E address is interior). In the dispatcher, record +0x04 is passed through 0x120A1814 to phrase consumer 0x120A0B84. The count at +0x08 bounds the reply loop; each dword at +0x14+i*4 is passed with -1 to reply renderer 0x120A14C8.",
-    "kotar_key_status": "Static flow proves which input field supplies the phrase index but does not prove that a live Kotar message places 0x40A2 in it. If it does, the two type-12 stream bytes are A2 40 (low byte first). Do not claim the key value without a gated live record observation.",
-    "reply_key_status": "Static flow proves the reply-key array field and renderer call. The Kotar script/corpus has candidate replies 0x1E01 and 0x3551; which array element is delivered/selected remains UNKNOWN.",
+    "kotar_key_status": "PROVEN_RUNTIME: the gated Kotar type-12 record has little-endian 0x40A2 at +0x04; bytes A2 40. See RUNTIME__KOTAR_TYPE12_STAGE0_PHRASE_REPLY_20261009.",
+    "reply_key_status": "PROVEN_RUNTIME for the initial stage: +0x08 is 1 and +0x14 carries 0x3551; the sole visible option was selected and the stage-1 transition gate passed. Candidate 0x1E01 is absent from this record. See RUNTIME__KOTAR_TYPE12_STAGE0_PHRASE_REPLY_20261009.",
     "pump_correction": "Withdraw the former interpretation of host *0x46D874 as a per-frame/event pump. It is Client API output +0x34 assigned to 0x120CA724; its body is a text/log-buffer path and the cited assorted callsites do not establish pump semantics.",
     "method": "Configured authoritative GoldenLand.exe/Client.dll; section-correct PE VA mapping and Capstone instruction decode; Ghidra existing Client.dll project decompilation for 0x120C706C, 0x120A0F9C, 0x120A1814 and consumer/reply path; positive-control vtable literal and API/object wiring cross-checks.",
-    "not_claimed": "No live packet bytes, Kotar +0x04 runtime value, reply selection, or behavioral implementation change. The former Server DAT_14088E24+8 route remains a string registry, not this handoff.",
+    "not_claimed": "No claim about unselected stage-1 branches, the complete dialogue VM/tree, or full implementation parity. The former live-value unknowns are superseded by RUNTIME__KOTAR_TYPE12_STAGE0_PHRASE_REPLY_20261009; the Server DAT_14088E24+8 route remains a string registry, not this handoff.",
     "derived_from": [
       "configured authoritative_zlato2/GoldenLand.exe",
       "configured authoritative_zlato2/Client.dll",
       "evidence/host-reassembly-buffer-20261003.json",
       "evidence/native-lvl-binary-blocks.json",
       "existing evidence/client-dialogue-cs-20261004.json entries"
+    ]
+  },
+  "RUNTIME__KOTAR_TYPE12_STAGE0_PHRASE_REPLY_20261009": {
+    "status": "PROVEN_RUNTIME",
+    "confidence": "PROVEN_RUNTIME",
+    "claim": "The gated initial Kotar type-12 record carries phrase key 0x40A2, reply count 1, and reply key 0x3551. Selecting its sole visible reply transitions to a separately gated stage-1 record.",
+    "run_id": "20261009T042700Z-type12-wndproc-stackfix-d0e2a551",
+    "capture_status": "OBSERVED",
+    "client_binary": {
+      "image_base": "0x12000000",
+      "image_size": 1441792,
+      "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+    },
+    "record_observations": [
+      {
+        "site": "type12-vtable-wrapper",
+        "address": "0x120C706C",
+        "utc": "2026-10-09T04:29:10.185006+00:00",
+        "record_ptr": "0x1af184",
+        "record_prefix_hex": "01000000a2400000010000000200000010000000",
+        "phrase_u16_at_+0x04": "0x40a2",
+        "reply_count_u8_at_+0x08": 1,
+        "reply_keys_u16_at_+0x14_plus_i_times_4": [
+          "0x3551"
+        ],
+        "reply_entries_hex": "51350000"
+      },
+      {
+        "site": "type12-client-dispatcher",
+        "address": "0x120A0F9C",
+        "utc": "2026-10-09T04:29:10.185599+00:00",
+        "record_ptr": "0x1af184",
+        "record_prefix_hex": "01000000a2400000010000000200000010000000",
+        "phrase_u16_at_+0x04": "0x40a2",
+        "reply_count_u8_at_+0x08": 1,
+        "reply_keys_u16_at_+0x14_plus_i_times_4": [
+          "0x3551"
+        ],
+        "reply_entries_hex": "51350000"
+      }
+    ],
+    "stage0": {
+      "screen": {
+        "path": "runs/20261009T042700Z-type12-wndproc-stackfix-d0e2a551/screenshots/step-002-kotar-dialogue.png",
+        "sha256": "879e0c75eedd89bc94e02456160855383d2472c4f61f030854b6b82dc36bfcf7",
+        "dimensions": [
+          1024,
+          768
+        ],
+        "speaker": "Верховный Жрец Котар",
+        "visible_reply": "Я слушаю."
+      },
+      "sdb_resolution": {
+        "phrase_key": "0x40a2",
+        "phrase_template": "Доброе утро, %%HeroName . Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+        "reply_key": "0x3551",
+        "reply_text": "Я слушаю.",
+        "other_same_text_candidate": {
+          "key": "0x1e01",
+          "text": "Я слушаю.",
+          "status": "same SDB text, but absent from the live record"
+        }
+      },
+      "selection": {
+        "input_utc": "2026-10-09T04:29:16.066932+00:00",
+        "client_point": [
+          255,
+          573
+        ],
+        "gesture": "DRAG, 0.35 s",
+        "selected_key": "0x3551",
+        "basis": "the one record entry and sole visible option were clicked; the following stage-1 screenshot gate passed"
+      },
+      "post_selection": {
+        "path": "runs/20261009T042700Z-type12-wndproc-stackfix-d0e2a551/screenshots/step-003-kotar-stage1.png",
+        "sha256": "3b555ad8a1d1f7050280bd87ee9e55b7203b8ec064e038e7559fce4558e7eed8",
+        "next_record_prefix_hex": "02000000a7310000020000000200000010000000",
+        "phrase_key": "0x31a7",
+        "reply_count": 2,
+        "reply_keys_offered": [
+          "0x3aad",
+          "0x31ad"
+        ],
+        "reply_texts_visible": [
+          "Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали.",
+          "Да, конечно. Продолжайте, учитель."
+        ],
+        "selected_reply_key": null
+      }
+    },
+    "method": {
+      "targets": [
+        "0x120C706C",
+        "0x120A0F9C"
+      ],
+      "same_record_pointer_at_both_sites": true,
+      "positive_control_hits": 3,
+      "wow64_breakpoint_and_single_step_events_handled": true,
+      "x86_entry_stack_arguments_read_after_return_address": true
+    },
+    "cleanup_and_integrity": {
+      "original_code_bytes_and_thread_contexts_restored": true,
+      "debugger_detached": true,
+      "hkcu_restored": true,
+      "disposable_reset_after": true,
+      "external_writes": false,
+      "no_disposable_orphans": true,
+      "configured_authoritative_and_legacy_inputs_unchanged": true,
+      "input_manifest_sha256": {
+        "authoritative_zlato2": "3ca32b8baa90b95ac27539d1779886578294d522b3777154d24ba99242eaf185",
+        "authoritative_dxwnd": "8a7eda04f45de4a7ad2c187faf9fa064e5b57256f6b0fd9669a57bc8d9e2269a",
+        "legacy_zlato2": "c4b020eb848b46e9dd77200db0aa082ca839b8a0efd4d3f00b266fd7c0266caa"
+      }
+    },
+    "limitations": [
+      "The observation identifies this record and selected stage-0 reply; it does not establish the unselected stage-1 branch or the complete dialogue VM/tree.",
+      "The existing scenario oracle still reports CONTENT_GAP because dialogue_lines remain sourced from the .cs parser.",
+      "The second SDB key 0x1e01 has the same visible text but is not the key in the observed reply array."
+    ],
+    "derived_from": [
+      "runs/20261009T042700Z-type12-wndproc-stackfix-d0e2a551/manifest.json",
+      "runs/20261009T042700Z-type12-wndproc-stackfix-d0e2a551/screenshots/step-002-kotar-dialogue.png",
+      "runs/20261009T042700Z-type12-wndproc-stackfix-d0e2a551/screenshots/step-003-kotar-stage1.png",
+      "evidence/scenarios/startup-kotar.json",
+      "evidence/client-dialogue-cs-20261004.json#STATIC__HOST_TYPE12_TO_CLIENT_DIALOGUE_FIELD_TRACE_20261009"
     ]
   }
 }

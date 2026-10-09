@@ -3,8 +3,14 @@ import sys
 from pathlib import Path
 import unittest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from scenario_oracle import compare_text
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / 'replay'))
+sys.path.insert(0, str(ROOT / 'tools'))
+
+from automation.host_paths import resolve_host_path
+from interaction import type12_dialogue_keys
+from scenario_oracle import compare_text, run
 
 
 class TestScenarioOracle(unittest.TestCase):
@@ -21,31 +27,40 @@ class TestScenarioOracle(unittest.TestCase):
                          'EXACT')
         with self.assertRaises(ValueError):
             compare_text([], [])
-    def test_provenance_checkpoint_resolves_kotar_keys_heuristically(self):
-        """Port phrase provenance must resolve both Kotar keys, marked heuristic.
 
-        Observes the new oracle surface (sef binding + SDB texts), not just
-        compare_text: speaker is the sef display name, keys are the pinned
-        provenance keys, selection stays explicitly heuristic, and the
-        reply-key ambiguity is recorded rather than silently picked.
-        """
+    def test_type12_record_decodes_little_endian_keys_and_rejects_truncation(self):
         import json
-        diff = json.loads((Path(__file__).resolve().parents[1]
-                           / 'evidence/scenarios/startup-kotar-diff.json')
-                          .read_text(encoding='utf-8'))
-        prov = diff['port_checkpoint']['phrase_provenance']
-        self.assertIn('HEURISTIC', prov['selection'])
-        self.assertIn('0x1E01 vs 0x3551', prov['selection'])
-        by_key = {e['key']: e for e in prov['entries']}
-        self.assertEqual(set(by_key), {'0x40a2', '0x1e01'})
-        for e in prov['entries']:
-            self.assertTrue(e['heuristic'])
-            self.assertEqual(e['speaker'], 'Верховный Жрец Котар')
-        self.assertIn('Слушай меня внимательно', by_key['0x40a2']['text'])
-        self.assertEqual(by_key['0x1e01']['text'], 'Я слушаю.')
-        # The text-coverage diff must STILL complain: heuristic provenance
-        # is not the native selection contract, so no false green.
-        self.assertEqual(diff['diff']['classification'], 'CONTENT_GAP')
+        scenario = json.loads((ROOT / 'evidence/scenarios/startup-kotar.json')
+                              .read_text(encoding='utf-8'))
+        source = scenario['native']['type12_record']
+        record = (bytes.fromhex(source['record_prefix_hex'])
+                  + bytes.fromhex(source['reply_entries_hex']))
+        self.assertEqual(type12_dialogue_keys(record), (0x40A2, [0x3551]))
+        with self.assertRaises(ValueError):
+            type12_dialogue_keys(record[:-3])
+
+    def test_provenance_checkpoint_uses_observed_record_and_keeps_content_gap(self):
+        import json
+        scenario = json.loads((ROOT / 'evidence/scenarios/startup-kotar.json')
+                              .read_text(encoding='utf-8'))
+        observed = run(scenario, Path(resolve_host_path('pak_data_dir',
+                                                       must_exist=True)))
+        fixture = json.loads((ROOT / 'evidence/scenarios/startup-kotar-diff.json')
+                             .read_text(encoding='utf-8'))
+        self.assertEqual(observed, fixture)
+        provenance = observed['port_checkpoint']['phrase_provenance']
+        self.assertIn('PROVEN_RUNTIME', provenance['selection'])
+        self.assertEqual(provenance['record']['phrase_key'], '0x40a2')
+        self.assertEqual(provenance['record']['reply_count'], 1)
+        self.assertEqual(provenance['record']['reply_keys'], ['0x3551'])
+        self.assertEqual(provenance['record']['selected_reply_key'], '0x3551')
+        self.assertTrue(provenance['selection_transition']['verified'])
+        by_key = {entry['key']: entry for entry in provenance['entries']}
+        self.assertEqual(set(by_key), {'0x40a2', '0x3551'})
+        self.assertFalse(by_key['0x40a2']['heuristic'])
+        self.assertFalse(by_key['0x3551']['heuristic'])
+        self.assertEqual(by_key['0x3551']['text'], 'Я слушаю.')
+        self.assertEqual(observed['diff']['classification'], 'CONTENT_GAP')
 
 
 if __name__ == '__main__':

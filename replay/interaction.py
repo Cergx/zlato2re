@@ -14,10 +14,13 @@ import os
 import re
 import sys
 
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, PROJECT_ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from dialogue_render import is_prose, load_dialogue, render_lines
 from pak_reader import Pak
+from automation.host_paths import resolve_host_path
 
 INFIX = re.compile(r'\.d\d+\.age$')
 
@@ -134,30 +137,47 @@ def dialogue_for_level(pak_scripts, level):
     return [line for _who, line in
             dialogue_with_source(pak_scripts, level)]
 
-def dialogue_phrase_keys(pak_scripts, pak_levels, pak_sdb, level):
-    """Provenance-keyed SDB phrase resolution for a level's startup dialogue.
+def type12_dialogue_keys(record):
+    """Decode the phrase u16 and reply-key u16s from a type-12 record.
 
-    sef person -> scr_dialog binding is PROVEN_STATIC (sef_text); the SDB
-    phrase TEXT at a key is PROVEN_STATIC (sdb_text exact-EOF walk); but
-    WHICH phrase key the native dialogue VM selects for a live node is
-    still UNKNOWN (node-handle -> phrase-index link open). Callers MUST
-    treat the returned keys as explicitly-heuristic provenance, never as
-    the native selection contract.
-    Returns [(speaker, key, text_or_None, heuristic_bool)].
+    The host writes the phrase at +0x04, the reply count at +0x08, and reply
+    keys at +0x14 with a four-byte stride. Each key is little-endian.
     """
+    if len(record) < 9:
+        raise ValueError('truncated type-12 record header')
+    phrase_key = int.from_bytes(record[4:6], 'little')
+    reply_count = record[8]
+    if reply_count:
+        required = 0x14 + 4 * reply_count
+        if len(record) < required:
+            raise ValueError('truncated type-12 reply-key array')
+    reply_keys = [
+        int.from_bytes(record[0x14 + i * 4:0x16 + i * 4], 'little')
+        for i in range(reply_count)]
+    return phrase_key, reply_keys
+
+
+def dialogue_phrase_keys(pak_levels, pak_sdb, level, record):
+    """Resolve record-backed keys from an observed Kotar type-12 record.
+
+    Scope is intentionally limited to l1_3. Resolve the phrase and every
+    reply entry to SDB text; do not infer which of multiple replies was
+    selected. Rows are (speaker, key, text_or_None, heuristic_bool), with
+    False for record-backed keys.
+    """
+    if level.lower() != 'l1_3':
+        return []
     from sdb_text import phrase_by_key
     from sef_text import level_inhabitants
-    try:
-        payload = pak_sdb.read('sdb\\dialogs\\dialogsphrases.sdb')
-    except KeyError:
-        return []
+    payload = pak_sdb.read('sdb\\dialogs\\dialogsphrases.sdb')
     kotar = [p for p in level_inhabitants(pak_levels, level)
              if 'Kotar' in (p[0] or '') or 'Котар' in (p[3] or '')]
     if not kotar:
         return []
     _resource, _pos, _direction, speaker, _dlg, _tribe, _mover, _inv = kotar[0]
-    return [(speaker, key, phrase_by_key(payload, key), True)
-            for key in (0x40A2, 0x1E01)]
+    phrase_key, reply_keys = type12_dialogue_keys(record)
+    return [(speaker, key, phrase_by_key(payload, key), False)
+            for key in [phrase_key] + reply_keys]
 
 
 def dialogue_with_source(pak_scripts, level):
@@ -195,8 +215,7 @@ def source_label(person_scr):
 
 
 def self_check():
-    base = os.path.join(os.path.dirname(__file__), '..', 'runtime',
-                        'original-game', 'Data')
+    base = resolve_host_path('pak_data_dir', must_exist=True)
     pak = Pak(os.path.join(base, 'scripts.pak'))
 
     scr = [e.name for e in pak.entries

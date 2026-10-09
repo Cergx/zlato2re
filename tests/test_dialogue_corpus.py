@@ -13,9 +13,11 @@ import os
 import sys
 import unittest
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-BASE = os.path.join(HERE, '..', 'runtime', 'original-game', 'Data')
-sys.path.insert(0, os.path.join(HERE, '..', 'replay'))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from automation.host_paths import resolve_host_path
+BASE = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+sys.path.insert(0, os.path.join(ROOT, 'replay'))
 
 from cs_reader import check_header, pass1_scan, pass2_populate  # noqa: E402
 from pak_reader import Pak  # noqa: E402
@@ -138,15 +140,12 @@ class TestDialogueCorpus(unittest.TestCase):
                         with22 += 1
                         break
 
-    def test_startup_kotar_speech_resolves_to_sdb_phrase_key(self):
-        """Native l1_3 Kotar speech is SDB key 0x40a2 in dialogsphrases.
+    def test_startup_kotar_speech_and_reply_resolve_to_sdb_keys(self):
+        """Observed l1_3 type-12 keys resolve to the two visible SDB phrases.
 
-        Provenance, not selection: the .cs dialogue files carry VO-asset
-        paths (Kotar\\\\dobroe_utro.ogg) plus quest/control identifiers, and
-        neither the VO filename nor any node field names an SDB key. Key
-        0x40a2 reproduces the observed native speech after the recorded
-        %%HeroName substitution; WHICH key the game selects at runtime
-        (node handle -> SDB key link) is still UNKNOWN.
+        The gated runtime record carries phrase key 0x40a2 and reply key
+        0x3551. The reply text also exists at another key, so the record—not
+        visual wording—distinguishes the native key.
         """
         from dialogue_render import load_dialogue as load_dlg
         from sdb_text import phrase_by_key
@@ -157,6 +156,9 @@ class TestDialogueCorpus(unittest.TestCase):
         self.assertIsNotNone(phrase)
         self.assertIn('Слушай меня внимательно', phrase)
         self.assertIn('изменит твою жизнь', phrase)
+        reply = phrase_by_key(payload, 0x3551)
+        self.assertEqual(reply, 'Я слушаю.')
+        self.assertEqual(phrase_by_key(payload, 0x1E01), reply)
         self.assertIn('%%HeroName', phrase)
         rendered = ' '.join(phrase.replace('%%HeroName', 'Вертас').split())
         native = ('Доброе утро, Вертас. Слушай меня внимательно. То, что я тебе '

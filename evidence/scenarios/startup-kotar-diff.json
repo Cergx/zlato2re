@@ -2,13 +2,15 @@
   "scenario": "startup-kotar",
   "scope": "Text coverage at the observed first dialogue checkpoint; not execution-equivalent script-state replay or whole-frame fidelity.",
   "derived_from": [
-    "runs/20261005T091337.214293Z-input-94cd7549/manifest.json",
-    "evidence-adjacent/native_gameplay.png",
+    "runs/20261009T042700Z-type12-wndproc-stackfix-d0e2a551/manifest.json",
+    "runs/20261009T042700Z-type12-wndproc-stackfix-d0e2a551/screenshots/step-002-kotar-dialogue.png",
+    "runs/20261009T042700Z-type12-wndproc-stackfix-d0e2a551/screenshots/step-003-kotar-stage1.png",
+    "evidence/client-dialogue-cs-20261004.json#STATIC__HOST_TYPE12_TO_CLIENT_DIALOGUE_FIELD_TRACE_20261009",
     "evidence/client-dialogue-cs-20261004.json#MILESTONE__LEVEL_IS_L1_3__PROVEN_BY_CORE_SCR__THE_KOTAR_TRIGGER"
   ],
   "native_checkpoint": {
-    "screenshot": "evidence-adjacent/native_gameplay.png",
-    "screenshot_sha256": "6018678460ba33a3bd49b5bfeae1d7ad1599c61ef492ec4d068b4d5791d98ca7",
+    "screenshot": "runs/20261009T042700Z-type12-wndproc-stackfix-d0e2a551/screenshots/step-002-kotar-dialogue.png",
+    "screenshot_sha256": "879e0c75eedd89bc94e02456160855383d2472c4f61f030854b6b82dc36bfcf7",
     "dimensions": [
       1024,
       768
@@ -18,7 +20,7 @@
       "Доброе утро, Вертас. Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь.",
       "Я слушаю."
     ],
-    "transcription_note": "Manually read from the pinned native screenshot; first item is speech, second is the numbered reply. Line wrapping and reply numbering excluded. Player name is fixture-specific.",
+    "transcription_note": "Manually transcribed from the gated stage-0 screenshot; the second item is the sole visible reply. The post-selection transition is separately gated. Player name is fixture-specific.",
     "player_position": null,
     "player_facing": null,
     "inventory_delta": null,
@@ -29,19 +31,33 @@
     "scripts_pak_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
     "backend": "replay.interaction.dialogue_for_level",
     "phrase_provenance": {
-      "selection": "HEURISTIC — native node-handle->phrase-index link UNKNOWN; keys pinned by corpus provenance (0x40A2 speech, 0x1E01 reply), reply-key ambiguity (0x1E01 vs 0x3551) unresolved",
+      "selection": "PROVEN_RUNTIME: the initial Kotar record carries 0x40a2 and one reply 0x3551; the gated post-selection transition confirms that reply.",
+      "record": {
+        "source": "runs/20261009T042700Z-type12-wndproc-stackfix-d0e2a551/manifest.json: matching type12-vtable-wrapper and type12-client-dispatcher records at 04:29:10.185006Z / 04:29:10.185599Z",
+        "phrase_key": "0x40a2",
+        "reply_count": 1,
+        "reply_keys": [
+          "0x3551"
+        ],
+        "selected_reply_key": "0x3551"
+      },
+      "selection_transition": {
+        "verified": true,
+        "screenshot": "runs/20261009T042700Z-type12-wndproc-stackfix-d0e2a551/screenshots/step-003-kotar-stage1.png",
+        "screenshot_sha256": "3b555ad8a1d1f7050280bd87ee9e55b7203b8ec064e038e7559fce4558e7eed8"
+      },
       "entries": [
         {
           "speaker": "Верховный Жрец Котар",
           "key": "0x40a2",
           "text": "Доброе утро, %%HeroName . Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
-          "heuristic": true
+          "heuristic": false
         },
         {
           "speaker": "Верховный Жрец Котар",
-          "key": "0x1e01",
+          "key": "0x3551",
           "text": "Я слушаю.",
-          "heuristic": true
+          "heuristic": false
         }
       ]
     }
@@ -58,8 +74,8 @@
     "port_count": 0
   },
   "limitations": [
-    "Coverage comparison only; native script selection/state not replayed.",
-    "No inferred text/VO pairing, speaker attribution or pixel alignment.",
-    "phrase_provenance keys are heuristic provenance, not the native selection contract."
+    "Coverage only: dialogue_lines still come from the .cs parser.",
+    "The type-12 observation covers this startup checkpoint, not the full dialogue VM/tree.",
+    "No speaker/text VO pairing or pixel alignment is inferred."
   ]
 }

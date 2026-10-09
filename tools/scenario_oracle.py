@@ -15,7 +15,8 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / 'replay'))
 sys.path.insert(0, str(ROOT / 'tools'))
 from automation.host_paths import resolve_host_path
-from interaction import dialogue_for_level, dialogue_phrase_keys
+from interaction import (dialogue_for_level, dialogue_phrase_keys,
+                         type12_dialogue_keys)
 from pak_reader import Pak
 
 
@@ -45,30 +46,55 @@ def run(scenario, data_dir):
     if digest != scenario['port']['scripts_pak_sha256']:
         raise ValueError('scenario resource identity mismatch')
     lines = dialogue_for_level(scripts, scenario['port']['level'])
-    # Provenance-keyed SDB phrase checkpoint (heuristic selection): the sef
-    # binding and phrase texts are PROVEN_STATIC, but WHICH key the native
-    # VM selects is UNKNOWN — so this reports what the heuristic resolves,
-    # marked as such, and never promotes it to the native selection contract.
-    heuristic = {'selection': 'HEURISTIC — native node-handle->phrase-index link UNKNOWN; keys pinned by corpus provenance (0x40A2 speech, 0x1E01 reply), reply-key ambiguity (0x1E01 vs 0x3551) unresolved',
-                 'entries': []}
-    try:
-        levels = Pak(data_dir / 'levels.pak')
-        sdb = Pak(data_dir / 'sdb.pak')
-        for speaker, key, text, heur in dialogue_phrase_keys(
-                scripts, levels, sdb, scenario['port']['level']):
-            heuristic['entries'].append({'speaker': speaker, 'key': hex(key),
-                                        'text': text, 'heuristic': heur})
-    except (OSError, KeyError, ValueError):
-        pass
+    record_data = scenario['native']['type12_record']
+    record = (bytes.fromhex(record_data['record_prefix_hex'])
+              + bytes.fromhex(record_data['reply_entries_hex']))
+    phrase_key, reply_keys = type12_dialogue_keys(record)
+    selected_reply_key = int(record_data['selected_reply_key'], 0)
+    if selected_reply_key not in reply_keys:
+        raise ValueError('selected reply is absent from the native record')
+    transition = record_data['selection_transition']
+    if transition['transition_verified'] is not True:
+        raise ValueError('native reply transition was not verified')
+    transition_screenshot = (ROOT / transition['screenshot']).resolve()
+    if not transition_screenshot.is_relative_to(ROOT):
+        raise ValueError('selection screenshot outside project')
+    transition_sha = hashlib.sha256(transition_screenshot.read_bytes()).hexdigest()
+    if transition_sha != transition['screenshot_sha256']:
+        raise ValueError('native selection screenshot identity mismatch')
+    levels = Pak(data_dir / 'levels.pak')
+    sdb = Pak(data_dir / 'sdb.pak')
+    entries = [{'speaker': speaker, 'key': hex(key), 'text': text,
+                'heuristic': heuristic}
+               for speaker, key, text, heuristic in dialogue_phrase_keys(
+                   levels, sdb, scenario['port']['level'], record)]
+    if not entries:
+        raise ValueError('native type-12 record did not resolve to Kotar')
+    phrase_provenance = {
+        'selection': ('PROVEN_RUNTIME: the initial Kotar record carries '
+                      '%s and one reply %s; the gated post-selection '
+                      'transition confirms that reply.' %
+                      (hex(phrase_key), hex(selected_reply_key))),
+        'record': {
+            'source': record_data['source'],
+            'phrase_key': hex(phrase_key),
+            'reply_count': len(reply_keys),
+            'reply_keys': [hex(key) for key in reply_keys],
+            'selected_reply_key': hex(selected_reply_key)},
+        'selection_transition': {
+            'verified': True,
+            'screenshot': transition['screenshot'],
+            'screenshot_sha256': transition_sha},
+        'entries': entries}
     return {'scenario': scenario['id'], 'scope': scenario['scope'],
             'derived_from': scenario['derived_from'],
             'native_checkpoint': native, 'port_checkpoint': {'dialogue_lines': lines,
                 'scripts_pak_sha256': digest, 'backend': scenario['port']['backend'],
-                'phrase_provenance': heuristic},
+                'phrase_provenance': phrase_provenance},
             'diff': compare_text(native['visible_text'], lines),
-            'limitations': ['Coverage comparison only; native script selection/state not replayed.',
-                            'No inferred text/VO pairing, speaker attribution or pixel alignment.',
-                            'phrase_provenance keys are heuristic provenance, not the native selection contract.']}
+            'limitations': ['Coverage only: dialogue_lines still come from the .cs parser.',
+                            'The type-12 observation covers this startup checkpoint, not the full dialogue VM/tree.',
+                            'No speaker/text VO pairing or pixel alignment is inferred.']}
 
 
 def main():
