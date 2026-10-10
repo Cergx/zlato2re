@@ -1,0 +1,46 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 588,
+  "milestone": "Second native reply submission PROVEN_RUNTIME: exact edges, repeated id3 record, and new farewell panel on the 0x3aad branch",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 584), iteration 4 of 8",
+    "scope": "one two-click run with always-rearm WndProc; no retained-field watch"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration588-stage1-proven",
+    "manifest": "runs/iteration588-stage1-proven/runtime-observation.json",
+    "manifest_sha256": "a4931954480f38861665f806c097e3d341142a22d049b4e2decba9da9a40b5c8",
+    "observer_source": "runs/iteration588-stage1-proven/stage1_proven.py",
+    "observer_source_sha256": "1c6dacfca1188413b6cf2968a58de7e63bf21bfc171207513817aa0ac47909e4",
+    "status": "COMPLETED_STAGE1_PROVEN",
+    "first_selection": "SENT_AND_HOST_EDGES_VERIFIED",
+    "harness_fix": "WndProc INT3 always rearmed (was: disarm after LBUTTONUP); second click observed",
+    "second_click": {
+      "gesture": "DRAG at client (255,678), stage-1 reply row 1",
+      "host_edges": "exactly one WM_LBUTTONDOWN/UP pair at (255,678), thread 9240",
+      "record": {"record_ptr": "0x1af184", "prefix": "030000002f3b0000010000000200000010000000", "phrase_u32": "0x3b2f", "reply_count": 1, "reply_keys_u32": ["0x3583"], "read_ok": true, "repeat_of_587": true},
+      "breaktime_file": "runs/iteration588-stage1-proven/type12-breaktime.jsonl",
+      "breaktime_file_sha256": "51f239e63bfae0ef376673be937673b49cff0e73c6f24bc29d1a7a9bfb17effe",
+      "panel_after": {"band_mean": 142.9, "content": "Kotar farewell: 'Хм... Какой ты нетерпеливый...' with reply '1. Прощайте.'"},
+      "after_screenshot": "runs/iteration588-stage1-proven/screenshots/second-click-10.0s.png",
+      "after_sha256": "a7ead79e35e59133370f3426561d20d61b0037ba0ff81668fb260a2b365a905f"
+    }
+  },
+  "cleanup": {
+    "debugger_detached": true,
+    "patched_sites_remaining": [],
+    "debugger_errors": [],
+    "owned_game_and_dxwnd_terminated": true,
+    "owned_orphans_absent": true,
+    "hkcu_restored": true,
+    "postrun_disposable_reset": {"status": "PASS", "baseline_hashes_match": true, "external_writes": false},
+    "overall_cleanup": "PASS"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME two-step native dialogue chain: initial 0x3551 row -> stage-1 id2 (0x31a7) -> reply-1 (0x3aad) click -> id3 (0x3b2f/0x3583) farewell panel",
+    "exact_boundary": "Both clicks carry exact host DOWN/UP pairs; both records carry exact persisted break-time bytes; both panels are captured. The reply-1/0x3aad key assignment rests on row geometry plus branch novelty (0x31ad branch leads to fixture id3 0x31b3, this led to 0x3b2f) — STRONG_INFERENCE for the key label, PROVEN for the transition itself.",
+    "confidence": "HIGH for transitions, records, panels, cleanup; MEDIUM-HIGH for the 0x3aad key label."
+  },
+  "next_action": "Branch-complete chain available for port scenario coverage; next grounded work per remaining batch."
+}
