@@ -1,0 +1,30 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 633,
+  "milestone": "Early batch close (folds 634-636): verified cleanup, coherent commits, combined report",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 628), closed early at 5 of 8 under the permitted stop — name-keyed track complete",
+    "scope": "verification + close only"
+  },
+  "batch_commits": [
+    "e46d577 Bound bridge sink resolution (629)",
+    "f5b3034 Resolve bridge sink to state setter (630)",
+    "aec9d88 Decode name registry lookup (631)",
+    "7cd5d83 Pin null-miss parity (632)"
+  ],
+  "verification": {
+    "owned_runtime_processes": [],
+    "disposable_reset": {"reset": true, "baseline_hashes_match": true, "external_writes": false},
+    "evidence_validator": {"files": 979, "failures": 0},
+    "working_tree": "only pre-existing user modifications plus untracked reference/ remain; no batch files left uncommitted"
+  },
+  "combined_progress": {
+    "629": "Bridge sink needs a live vtable read; static stops with boundary.",
+    "630": "Live read resolved the sink to Server-owned 0x140021CC, a typed double setter.",
+    "631": "Name registry decoded: hash buckets + strcmp chain; names are the stable port keys.",
+    "632": "Null-miss parity pinned with mutation proof; zero production change.",
+    "track_now": "Bridge sink to name-keyed state access is fully mapped and consumed in the port."
+  },
+  "remaining_blocker": "Hash internals, sink+0x1C past-image behavior, outgoing request semantics, Server/player/save effects. Next work needs fresh authorization."
+}

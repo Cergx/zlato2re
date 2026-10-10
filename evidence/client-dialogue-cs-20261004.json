@@ -10607,5 +10607,31 @@
     "evidence_file_sha256": "e751e794191767fe4613da591fe741ab1be7773b3e9a7a7f7b4b1e03d9c64292",
     "regression": "tests/test_quest_progress.py::test_unknown_names_miss_null_safe",
     "next_action": "633+: batch close; name-keyed track is fully consumed."
+  },
+  "BATCH_CLOSE_ITERATION633_EARLY": {
+    "status": "Early batch close (5 of 8): verified cleanup, coherent commits",
+    "iteration": 633,
+    "evidence_file": "evidence/product-iteration-633.json",
+    "evidence_file_sha256": "4eee0c5c71881e249ff0393814b28a21ed1b98990ab9dcc8ec2ed5d70e46d83d",
+    "commits": [
+      "e46d577 Bound bridge sink resolution (629)",
+      "f5b3034 Resolve bridge sink to state setter (630)",
+      "aec9d88 Decode name registry lookup (631)",
+      "7cd5d83 Pin null-miss parity (632)"
+    ],
+    "verification": {
+      "owned_runtime_processes": [],
+      "disposable_reset": {
+        "reset": true,
+        "baseline_hashes_match": true,
+        "external_writes": false
+      },
+      "evidence_validator": {
+        "files": 979,
+        "failures": 0
+      },
+      "working_tree": "only pre-existing user modifications plus untracked reference/ remain; no batch files left uncommitted"
+    },
+    "remaining_blocker": "Hash internals, sink+0x1C past-image behavior, outgoing request semantics, Server/player/save effects. Next work needs fresh authorization."
   }
 }
