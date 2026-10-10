@@ -1,0 +1,30 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 679,
+  "milestone": "Minimap-guided west march finds no white-dot person; long marches with camera follow work",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 676), iteration 3 of 8",
+    "scope": "one slot1 load plus two settled westward legs toward the minimap white dot; no INT3"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration679-whitedot",
+    "manifest": "runs/iteration679-whitedot/runtime-observation.json",
+    "manifest_sha256": "97708905b824ee044d4a60cc865e335e91a2ec67df3a89f1ff048a2c7a34c9c3",
+    "observer_source": "runs/iteration679-whitedot/whitedot.py",
+    "observer_source_sha256": "e41ae28d142a0f4cc45f47654dc202daa6fda79979253319d3031a164a283466",
+    "status": "COMPLETED_WHITEDOT with cleanup_ok=true",
+    "minimap_decode": "white viewport box, green party dots, one white dot west, one blue edge dot (from the 678 frame zoom)",
+    "legs": [{"click": [150, 400], "diff": 22.7, "moved": true}, {"settle": 4.65, "arrived": true}, {"click": [100, 450], "diff": 7.28, "moved": true}],
+    "final_frame": "runs/iteration679-whitedot/screenshots/wd-post.png",
+    "final_frame_sha256": "543775b625d1156c4b2de7bec1bc33e1584c8c9df8e14d627f667329887e6890",
+    "final_positions": "party at west edge ~(130,430), camera followed twice; no person, no hostiles at the white-dot bearing",
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME negative on the white-dot target",
+    "exact_boundary": "The white dot was a transient or static marker, not an encounterable person. Combat target still unidentified after ~8 distinctAreas surveyed.",
+    "confidence": "HIGH."
+  },
+  "next_action": "680+: blue-dot bearing or another spine task; batch counter continues."
+}

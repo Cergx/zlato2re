@@ -11138,5 +11138,16 @@
     "run_manifest_sha256": "5e7396315c0e19181bff771e41a64710edde9c34e2cac3b48a046d9aab0d923c",
     "exact_boundary": "35s of walking gained almost no ground east (blocked terrain or arrival-swallow of a single click's path). Combat target still unidentified; random marching is an inefficient search.",
     "next_action": "679+: minimap-guided search or another spine task; batch counter continues."
+  },
+  "RUNTIME_ITERATION679_WHITEDOT": {
+    "status": "PROVEN white-dot bearing empty; long marches work with camera follow",
+    "iteration": 679,
+    "evidence_file": "evidence/product-iteration-679.json",
+    "evidence_file_sha256": "fcebf655218e718653f0945705d20a5d78f1f499f5ad5d6ce35ebd43cc730a06",
+    "run_id": "iteration679-whitedot",
+    "run_manifest": "runs/iteration679-whitedot/runtime-observation.json",
+    "run_manifest_sha256": "97708905b824ee044d4a60cc865e335e91a2ec67df3a89f1ff048a2c7a34c9c3",
+    "exact_boundary": "The white dot was a transient or static marker, not an encounterable person. Combat target still unidentified after ~8 distinctAreas surveyed.",
+    "next_action": "680+: blue-dot bearing or another spine task; batch counter continues."
   }
 }
