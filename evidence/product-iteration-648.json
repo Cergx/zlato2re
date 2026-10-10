@@ -1,0 +1,29 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 648,
+  "milestone": "First right-button delivery ever (exact WM_RBUTTONDOWN/UP at 255,600), but the panel is frozen for 30s: dialogue exit unobserved by any input",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 644), iteration 4 of 8",
+    "scope": "one chain run plus a gated right-click with six timed panel means"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration648-rexit",
+    "manifest": "runs/iteration648-rexit/runtime-observation.json",
+    "manifest_sha256": "3e083545c79a5bcee2d9fd86bffc27b0aaf45acc6c9919e5ec4d2c6206d8ba2b",
+    "observer_source": "runs/iteration648-rexit/rexit.py",
+    "observer_source_sha256": "a97d90035a1c1f6b19143e12ecf6f0e44d5b5fddf0aeb3f03dab628a0acc5f44",
+    "status": "COMPLETED_REXIT",
+    "rexit_click": "SENT_AND_HOST_EDGES_VERIFIED; exact right-button pair at (255,600), same thread, 350ms apart",
+    "panel_means": [135.732, 135.732, 135.732, 135.732, 135.732, 135.732],
+    "verdict": "panel_closed=false; means bit-identical across 30s",
+    "double_arm_fix": "single WndProc arm held; no live-code mismatch this run",
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME negative: no input closes the dialogue",
+    "exact_boundary": "Exhausted: left row clicks (consumed-forever), farewell clicks (Server-invisible), ground clicks (no motion while modal), right-click (delivered, ignored). Untested: keyboard (out of contract), longer-than-30s natural close, walking out of range (blocked by modal).",
+    "confidence": "HIGH."
+  },
+  "next_action": "649: pivot off dialogue-exit; batch counter continues."
+}

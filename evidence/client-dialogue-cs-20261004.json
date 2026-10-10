@@ -10810,5 +10810,16 @@
     "run_manifest_sha256": "8f84044a159391c0c53b65352c2df16b55a1540cd14f5127e472d6e15d6d4cc2",
     "exact_boundary": "Player motion itself remains unobserved in any condition.",
     "next_action": "648: single-arm rerun is pointless for movement (panel will be open); instead probe dialogue exit or pivot; batch counter continues."
+  },
+  "RUNTIME_ITERATION648_REXIT": {
+    "status": "PROVEN no input closes the dialogue; first right-button delivery, panel frozen 30s",
+    "iteration": 648,
+    "evidence_file": "evidence/product-iteration-648.json",
+    "evidence_file_sha256": "4427d2b0003e44a62663976cf104398462b2ed263327566c4790178fdf4c61ba",
+    "run_id": "iteration648-rexit",
+    "run_manifest": "runs/iteration648-rexit/runtime-observation.json",
+    "run_manifest_sha256": "3e083545c79a5bcee2d9fd86bffc27b0aaf45acc6c9919e5ec4d2c6206d8ba2b",
+    "exact_boundary": "Exhausted: left row clicks (consumed-forever), farewell clicks (Server-invisible), ground clicks (no motion while modal), right-click (delivered, ignored). Untested: keyboard (out of contract), longer-than-30s natural close, walking out of range (blocked by modal).",
+    "next_action": "649: pivot off dialogue-exit; batch counter continues."
   }
 }
