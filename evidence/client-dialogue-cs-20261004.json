@@ -10284,5 +10284,12 @@
     "run_manifest_sha256": "af8a86fe1f5bc8b013d46a2fb0c63467cd25b73472a1d2384fb6183c2b58af5d",
     "exact_boundary": "The 0x31b4 continuation is unreachable by direct revealed-row click in this build/state. Combined with 601/603 (event-28 discards; records Server-emitted), the click-to-record path for scrolled panels does not exist client-side. Runtime click probing is exhausted; remaining work is port-side or Server-side.",
     "next_action": "605-607: port-side work only, or close the batch early if no concrete port gap remains. No further click variants."
+  },
+  "AUDIT_ITERATION605_PORT_GAP": {
+    "status": "AUDIT: port surface green (8 files), no concrete port gap remains",
+    "iteration": 605,
+    "evidence_file": "evidence/product-iteration-605.json",
+    "evidence_file_sha256": "463313bc3f159554e49c908e7f2d834bb0a8346a81b7a9853d694f88ef007582",
+    "next_action": "606: early batch close with full verification (folds 607-608)."
   }
 }

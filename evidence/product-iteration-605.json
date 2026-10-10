@@ -1,0 +1,20 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 605,
+  "milestone": "Port-gap audit: all dialogue tests green; no concrete port gap remains — early close recommended",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 600), iteration 5 of 8",
+    "scope": "test verification + coverage audit only; no new tests, no runtime"
+  },
+  "audit": {
+    "tests_run": ["test_dialogue_presentation (6 OK)", "test_dialogue_presentation_sequence (1 OK)", "test_dialogue_viewer_pages (2 OK)", "test_dialogue_farewell_branch (1 OK)", "test_dialogue_branch_identity (2 OK)", "test_scenario_oracle (6 OK)", "test_dialogue (12 OK)", "test_interaction (OK)"],
+    "mapped_facts_without_port_representation": ["scroll visual-only control (engine input behavior, no port input loop models it)", "press-consumed/release-starved + stall-forever (engine busy-state semantics, no port consumer)", "event-28/event-13 topology and WndProc bypass (engine internals, no port consumer)"],
+    "verdict": "No concrete port gap with a consumer exists. Adding tests would be redundant per batch orders. Recommend closing the batch at 606 (folding 607-608) under the explicitly permitted early stop."
+  },
+  "finding": {
+    "classification": "AUDIT: port surface green, no actionable gap",
+    "confidence": "HIGH."
+  },
+  "next_action": "606: early batch close with full verification (folds 607-608)."
+}
