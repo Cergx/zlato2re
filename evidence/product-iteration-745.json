@@ -1,0 +1,37 @@
+{
+  "schema": "zlato2.product-iteration.v1",
+  "iteration": 745,
+  "milestone": "The fresh authorization batch stopped early after the read-only foreground preflight found the same external notification still foreground; no screenshot-dependent interaction or playable implementation change was safe.",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "fresh eight-iteration authorization; iteration 1 of 8, stopped early",
+    "scope": "read-only foreground and owned-game process preflight; no notification interaction, focus bypass, or gameplay input"
+  },
+  "implementation": {
+    "code_changed": false,
+    "runtime_save_changed": false,
+    "game_input_sent": false,
+    "reply_row_clicked": false,
+    "instrumentation": "none",
+    "runtime_process_launched": false
+  },
+  "verification": {
+    "method": "Read-only GetForegroundWindow/GetWindowThreadProcessId/GetWindowTextW query plus automation.goldenctl.process_rows().",
+    "foreground": {
+      "hwnd": 66466,
+      "pid": 7156,
+      "title": "Новое уведомление",
+      "process": "ShellExperienceHost.exe",
+      "executable_path": "C:\\Windows\\SystemApps\\ShellExperienceHost_cw5n1h2txyewy\\ShellExperienceHost.exe"
+    },
+    "goldenland_dxwnd_processes": [],
+    "observed": "The external ShellExperienceHost notification is the foreground owner now. Iteration743's bounded focus attempt failed; its later read-only follow-up also found ShellExperienceHost foreground, but the timing does not establish causality. This iteration did not retry it. Source inspection showed the viewer's non-captured interaction paths are explicitly PORT_ONLY/heuristic, so no native gameplay change is grounded without new runtime evidence.",
+    "cleanup": "No experiment-owned runtime process or instrumentation was started; no cleanup action was required."
+  },
+  "finding": {
+    "classification": "FRESH_BATCH_STOPPED_SAFE_FOREGROUND_PRECONDITION_ABSENT",
+    "confidence": "High for the current foreground owner and empty GoldenLand/DXWnd process inventory; no causal claim about the earlier focus-helper refusal.",
+    "playable_boundary": "No post-click transition observation occurred. Native reply submission remains OPEN. Do not interact with or bypass the notification; do not repeat the prior click/watch route without a newly grounded cause."
+  },
+  "batch_next": "Stop this fresh authorization batch at 1/8 completed iterations, leaving seven unused. The current foreground precondition is unsafe and the remaining implementation paths visible in the viewer are heuristic or record-backed only. Do not extend automatically; resume only under a safe, verified foreground condition and a grounded playable-spine task."
+}
