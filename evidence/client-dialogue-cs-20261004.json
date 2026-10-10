@@ -8075,5 +8075,245 @@
       "evidence/client-dialogue-cs-20261004.json#RUNTIME__CLIENT_DIRECT_MOUSE_EDGE_CONSUMER_20261009",
       "evidence/client-cursor-table-20261003.json"
     ]
+  },
+  "NATIVE_MOVEMENT_ITERATION_573_PREREQUISITE_STOP": {
+    "classification": {
+      "runtime": "PROVEN_RUNTIME for disposable startup, slot0 load, rendered frame and cleanup",
+      "avatar_identity": "UNKNOWN; required identity gate failed",
+      "right_button_movement": "NOT_RUN; no movement or no-displacement conclusion"
+    },
+    "run": {
+      "run_id": "20261010T061011.247017Z-iter573-movement-discrimination",
+      "mode": "USER_AWAY_RUNTIME_ALLOWED",
+      "harness": "diagnostics/movement_trial.py using the existing disposable controller and screenshot gates",
+      "requested_operation": "one right-button press/release at client (376,266), conditional on verified avatar and floor-point starting state",
+      "trial_status": "STOPPED_BEFORE_INPUT: target point was not floor and avatar identity was not directly established",
+      "right_button_presses": 0,
+      "right_button_releases": 0,
+      "host_right_edge_samples": "NOT_TAKEN; the right-button trial was not attempted",
+      "no_post_input_frame_or_avatar_displacement_measurement": true,
+      "prior_left_control": "Not repeated; see evidence/client-dialogue-cs-20261004.json#RUNTIME__CLIENT_DIRECT_MOUSE_EDGE_CONSUMER_20261009. Its scene displacement was described as consistent with camera pan, not as isolated proof of a world-action consumer."
+    },
+    "starting_state": {
+      "configured_slot": "authoritative_zlato2/Saves/slot0.sav",
+      "slot0_size": 159522,
+      "slot0_sha256_before_and_after": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+      "slot0_read_only": true,
+      "existing_tag_evidence": "BT_SCRN plus a unique BT_PNAME record name L1_3; payload does not reconstruct player identity/position (evidence/native-save-load-slot0-20261010.json)",
+      "load_selection": "the first Quick save row was visibly highlighted; preview and loaded interior matched the existing slot0 load checkpoint",
+      "loaded_scene": "renderable L1_3-candidate interior with bookshelf/desk and multiple visible world actors; no entity was assigned as the player",
+      "window": {
+        "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+        "class": "GX-Class",
+        "client_size": [
+          1024,
+          768
+        ],
+        "foreground": true,
+        "capture_backend": "PIL ImageGrab desktop capture cropped to the owned GX-Class client rect"
+      },
+      "goldenland_path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe",
+      "dxwnd_path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.exe",
+      "client_dll": {
+        "name": "Client.dll",
+        "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Client.dll",
+        "base": "0x12000000",
+        "image_size": 1441792,
+        "file_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+      }
+    },
+    "gate_failures": {
+      "target_point": {
+        "client_xy": [
+          376,
+          266
+        ],
+        "result": "NOT_WORLD_FLOOR",
+        "visual": "The marked point falls on the wooden bookcase side panel in the restored slot0 frame, not on floor.",
+        "annotated_crop": "runs/20261010T061011.247017Z-iter573-movement-discrimination/screenshots/target-point-check.png",
+        "annotated_crop_sha256": "289008d649aa8511c235fb1323868959601238b4943615aa035e6987db7252b7",
+        "annotated_crop_size": 364176
+      },
+      "avatar_identity": {
+        "result": "UNKNOWN",
+        "visual": "The frame shows multiple world actors and a bottom-left portrait; none was directly linked to a particular world actor in the existing evidence reviewed for this run.",
+        "relevant_existing_evidence": [
+          "evidence/native-save-load-slot0-20261010.json: slot0 tags/names support a level candidate, not player-state reconstruction",
+          "evidence/client-dialogue-cs-20261004.json#GAP_PLAYER_SPRITE_IS_UI_CUTOUT__IN_WORLD_UNLOCATED"
+        ]
+      }
+    },
+    "screenshots": {
+      "menu": {
+        "path": "runs/20261010T061011.247017Z-iter573-movement-discrimination/screenshots/step-000-menu.png",
+        "sha256": "3a354fd44cb5784d547d8e4f61f8c4ef4081fd00d05be98081cae7b02abd1607",
+        "stage": "menu",
+        "gate": "PASS",
+        "reference_gray_mad": null,
+        "sampled_pixels": 3072,
+        "distinct_colors": 2760,
+        "black_ratio": 0.0,
+        "content_ratio": 1.0,
+        "max_channel": 208,
+        "mean_channel": 95.913,
+        "image_size": [
+          1024,
+          768
+        ],
+        "manual_visual_review": "Observed full 1024x768 Russian GoldenLand main menu; no game prompt or error; capture is nonblank."
+      },
+      "load_menu": {
+        "path": "runs/20261010T061011.247017Z-iter573-movement-discrimination/screenshots/open_load.png",
+        "sha256": "36735d5c8203572f3778616b067b66d4dcfcfd17b5efe6032475825a4be184fd",
+        "stage": "load_menu",
+        "gate": "PASS",
+        "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+        "window_class": "GX-Class",
+        "client_size": [
+          1024,
+          768
+        ],
+        "foreground": true,
+        "stats": {
+          "sampled_pixels": 3072,
+          "distinct_colors": 2378,
+          "black_ratio": 0.041667,
+          "content_ratio": 0.958333,
+          "max_channel": 184,
+          "mean_channel": 90.153,
+          "image_size": [
+            1024,
+            768
+          ]
+        },
+        "threshold": {
+          "min_distinct_colors": 1800,
+          "min_content_ratio": 0.9
+        },
+        "manual_visual_review": "Observed load screen with the Quick save row selected and a rendered Храм Великих Героев preview; this is the existing verified slot0 load route."
+      },
+      "slot0_selected": {
+        "path": "runs/20261010T061011.247017Z-iter573-movement-discrimination/screenshots/select_slot0.png",
+        "sha256": "19e6920d207b44018475862d7e7b6ae80b26240fac077cbd88334d31c4068723",
+        "stage": "slot0_selected",
+        "gate": "PASS",
+        "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+        "window_class": "GX-Class",
+        "client_size": [
+          1024,
+          768
+        ],
+        "foreground": true,
+        "stats": {
+          "sampled_pixels": 3072,
+          "distinct_colors": 2367,
+          "black_ratio": 0.041667,
+          "content_ratio": 0.958333,
+          "max_channel": 184,
+          "mean_channel": 90.267,
+          "image_size": [
+            1024,
+            768
+          ]
+        },
+        "threshold": {
+          "min_distinct_colors": 1800,
+          "min_content_ratio": 0.9
+        },
+        "manual_visual_review": "The first Quick save row is green-highlighted; preview remains Храм Великих Героев, with the known slot0 scene."
+      },
+      "loaded_l1_3": {
+        "path": "runs/20261010T061011.247017Z-iter573-movement-discrimination/screenshots/load_slot0.png",
+        "sha256": "08234b76f7e15a343b8babd6fd1dcbe8a656da5006edc5caddda1f4de46d189e",
+        "stage": "loaded_l1_3",
+        "gate": "PASS",
+        "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+        "window_class": "GX-Class",
+        "client_size": [
+          1024,
+          768
+        ],
+        "foreground": true,
+        "stats": {
+          "sampled_pixels": 3072,
+          "distinct_colors": 1486,
+          "black_ratio": 0.239258,
+          "content_ratio": 0.760742,
+          "max_channel": 177,
+          "mean_channel": 29.965,
+          "image_size": [
+            1024,
+            768
+          ]
+        },
+        "threshold": {
+          "min_distinct_colors": 1200,
+          "min_content_ratio": 0.7
+        },
+        "manual_visual_review": "Observed renderable slot0 L1_3 interior in the 1024x768 GX-Class window. Annotated crop target-point-check.png shows client (376,266) on a wooden bookshelf panel, not world floor. Multiple actors are visible, and existing evidence does not map the bottom-left portrait or BT_PNAME to one world actor. The required starting-state gates fail; no right-button press was sent."
+      },
+      "target_point_annotated_crop": {
+        "path": "runs/20261010T061011.247017Z-iter573-movement-discrimination/screenshots/target-point-check.png",
+        "sha256": "289008d649aa8511c235fb1323868959601238b4943615aa035e6987db7252b7",
+        "size": 364176
+      }
+    },
+    "integrity": {
+      "preflight": {
+        "authoritative_zlato2": {
+          "path": "C:\\re\\zlato2game",
+          "file_count": 68,
+          "tree_sha256": "1c2c00d4b67ca6c206b04a79c8dccda659ca185dfda95822714ef2964c6ce54d"
+        },
+        "authoritative_dxwnd": {
+          "path": "C:\\re\\dxwnd",
+          "file_count": 2612,
+          "tree_sha256": "978630957bf05373d86ff7c6e035a374615731821c2760733fd849cbde109f89"
+        },
+        "legacy_zlato2": {
+          "path": "C:\\re\\zlato2legacy",
+          "file_count": 76078,
+          "tree_sha256": "181a9ade0a0de312522605200b5816f3c741380736432a600a60900dfb875e80"
+        }
+      },
+      "postflight": {
+        "authoritative_zlato2": {
+          "path": "C:\\re\\zlato2game",
+          "file_count": 68,
+          "tree_sha256": "1c2c00d4b67ca6c206b04a79c8dccda659ca185dfda95822714ef2964c6ce54d",
+          "preflight_match": true
+        },
+        "authoritative_dxwnd": {
+          "path": "C:\\re\\dxwnd",
+          "file_count": 2612,
+          "tree_sha256": "978630957bf05373d86ff7c6e035a374615731821c2760733fd849cbde109f89",
+          "preflight_match": true
+        },
+        "legacy_zlato2": {
+          "path": "C:\\re\\zlato2legacy",
+          "file_count": 76078,
+          "tree_sha256": "181a9ade0a0de312522605200b5816f3c741380736432a600a60900dfb875e80",
+          "preflight_match": true
+        }
+      },
+      "authoritative_slot0_pre_post_match": true,
+      "all_configured_input_trees_unchanged": true,
+      "cleanup": {
+        "status": "CLEANED",
+        "hkcu_restored": true,
+        "hkcu_restore_errors": [],
+        "disposable_reset_after": {
+          "reset": true,
+          "baseline_hashes_match": true,
+          "work_root": "runtime/disposable/work",
+          "external_writes": false
+        },
+        "remaining_experiment_processes": [],
+        "cleanup_errors": []
+      },
+      "owned_processes_after_cleanup": []
+    },
+    "decision": "No right-button input was sent because two required preconditions failed. This is not a right-click no-displacement result; native player movement remains UNKNOWN/PORT_ONLY.",
+    "reopen_gate": "Reopen movement discrimination only after a fresh restored frame directly verifies the selected point is walkable floor and a direct saved-state/HUD-to-world-actor identity link is available."
   }
 }
