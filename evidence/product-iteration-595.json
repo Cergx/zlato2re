@@ -1,0 +1,43 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 595,
+  "milestone": "Scroll control replicated and press-consumed evidence on the revealed-row click; release unobserved, two concrete gate fixes identified",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 592), iteration 3 of 8",
+    "scope": "one chain run to id3 0x31b3 plus scroll-down control plus revealed-row click"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration595-scroll-select",
+    "manifest": "runs/iteration595-scroll-select/runtime-observation.json",
+    "manifest_sha256": "1b4b39fd03b02ffbcab8cceefe4bb3b5452b79b909821186b16d68770aa6de89",
+    "observer_source": "runs/iteration595-scroll-select/scroll_select.py",
+    "observer_source_sha256": "195377e3605302aa59c3bc8bd836adc40588dd4cbe77cee4c9c8cba4d8f4566f",
+    "status": "FAILED (fourth edge gate: press only, no release)",
+    "chain_to_id3": "replicated (first + second clicks verified)",
+    "scroll_control": {"clicks": 1, "changed_ratio": 0.150391, "new_type12_records": 0, "screenshot_sha256": "468fd8b914c965ff1f438d52ea84f1f811498acacdd2bf05611b2b054a964528", "verdict": "visual-only progression replicated; early-stop fired prematurely on body text (fix: full series to 7)"},
+    "revealed_row_click": {
+      "point": [255, 740],
+      "sendinput": "6 moves + down 1 + up 1, all inserted",
+      "observed": "press only at (255,740); no release within 5s",
+      "mechanism": "press-triggered synchronous UI-busy state is the leading hypothesis (ignored clicks in 593/594 showed full DOWN/UP pairs promptly); no post-press frames or records were captured before the raise",
+      "grading": "not a failure of the click path; gate too strict (fix: accept press-with-inserted-release and observe anyway)"
+    }
+  },
+  "cleanup": {
+    "debugger_detached": true,
+    "patched_sites_remaining": [],
+    "debugger_errors": [],
+    "owned_game_and_dxwnd_terminated": true,
+    "owned_orphans_absent": true,
+    "hkcu_restored": true,
+    "postrun_disposable_reset": {"status": "PASS", "baseline_hashes_match": true, "external_writes": false},
+    "overall_cleanup": "PASS"
+  },
+  "finding": {
+    "classification": "PARTIAL: new mechanism evidence (press-consumed release-starvation), not a route failure",
+    "exact_boundary": "Nothing about the 0x31b4 selection is refuted. The run stopped on gate strictness with two identified fixes. A same-shape retry is justified (not a repeat without cause).",
+    "confidence": "MEDIUM-HIGH for the mechanism reading; no selection conclusion."
+  },
+  "next_action": "Iteration 596: same run with full 7-scroll series (no early stop) and press-tolerant fourth gate (SendInput-confirmed + post-press frames/records regardless of release)."
+}

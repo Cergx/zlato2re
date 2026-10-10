@@ -10165,5 +10165,16 @@
     "run_manifest_sha256": "de1922d4ae98be4bf17f04e73b920ff9e4adbafe562c2c46ddd33b10f0a7ded2",
     "exact_boundary": "Two materially equivalent failures (593 center-click, 594 hover-first) with exact host edges and zero dispatcher events. Per the two-failure rule the farewell-click route is CLOSED: no further farewell input variants without a concrete new mechanism. The row is most plausibly display-only; dialogue close likely comes from another action or a timed Server event.",
     "next_action": "Pivot to another playable-spine task for 595+: the 0x31b4-stage continuation on the proven 0x31ad branch, or port-side work consuming the mapped chain."
+  },
+  "RUNTIME_ITERATION595_SCROLL_SELECT": {
+    "status": "PARTIAL: scroll control replicated; revealed-row press consumed with release starved; gate fixes identified",
+    "iteration": 595,
+    "evidence_file": "evidence/product-iteration-595.json",
+    "evidence_file_sha256": "4043044abe3af197d1e9108877fae2bb77e94d467fc3243b606ed35f43a2f864",
+    "run_id": "iteration595-scroll-select",
+    "run_manifest": "runs/iteration595-scroll-select/runtime-observation.json",
+    "run_manifest_sha256": "1b4b39fd03b02ffbcab8cceefe4bb3b5452b79b909821186b16d68770aa6de89",
+    "exact_boundary": "Nothing about the 0x31b4 selection is refuted. The run stopped on gate strictness with two identified fixes. A same-shape retry is justified (not a repeat without cause).",
+    "next_action": "Iteration 596: same run with full 7-scroll series (no early stop) and press-tolerant fourth gate (SendInput-confirmed + post-press frames/records regardless of release)."
   }
 }
