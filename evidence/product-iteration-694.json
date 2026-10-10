@@ -1,0 +1,29 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 694,
+  "milestone": "Husband never spawns and dialogue does not repeat: the threat is flavor text",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 692), iteration 2 of 8",
+    "scope": "one slot8 load, NPC click, reply, 30s linger, woman re-click; no INT3"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration694-stakeout",
+    "manifest": "runs/iteration694-stakeout/runtime-observation.json",
+    "manifest_sha256": "59c041ac1f28ed89aa2c7b7a54fafbec9549b80630e010e28ad2320c2ec5e8e6",
+    "observer_source": "runs/iteration694-stakeout/stakeout.py",
+    "observer_source_sha256": "48c603658c00f98f2d6224db9356b3d91efe8494e675230e46acf5ba3f4ef14c",
+    "status": "COMPLETED_STAKEOUT with cleanup_ok=true",
+    "linger_diffs": [0.28, 0.43, 0.72],
+    "reclick_frame": "runs/iteration694-stakeout/screenshots/reclick-post.png",
+    "reclick_frame_sha256": "0b827ae406ff930f696094c10220683e2d7536d92b8ef114f896866fc6fad6d6",
+    "reclick_outcome": "party moved east (blue ~(505,410), pink ~(545,350)); Vertas tooltip again; no dialogue panel, no husband",
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME double negative",
+    "exact_boundary": "Under these conditions the jealous-husband threat produces no spawn and the woman offers no repeat dialogue. Combat via this scene is closed.",
+    "confidence": "HIGH."
+  },
+  "next_action": "695+: next spine slice; batch counter continues."
+}

@@ -11302,5 +11302,16 @@
     "evidence_file_sha256": "83808e70df6bbd10877f2600b492ca86d6a7b6b405cb68889ee60eea03b51fbb",
     "exact_boundary": "Single run, four screenshots decide repeat/spawn/flavor.",
     "next_action": "694: husband-stakeout run; batch counter persisted here."
+  },
+  "RUNTIME_ITERATION694_STAKEOUT": {
+    "status": "PROVEN husband threat is flavor: no spawn, no repeat dialogue",
+    "iteration": 694,
+    "evidence_file": "evidence/product-iteration-694.json",
+    "evidence_file_sha256": "70cee59ad6c7262de337c99c6c9802cf4abe6012918edf2d7a659ddf41f7d5da",
+    "run_id": "iteration694-stakeout",
+    "run_manifest": "runs/iteration694-stakeout/runtime-observation.json",
+    "run_manifest_sha256": "59c041ac1f28ed89aa2c7b7a54fafbec9549b80630e010e28ad2320c2ec5e8e6",
+    "exact_boundary": "Under these conditions the jealous-husband threat produces no spawn and the woman offers no repeat dialogue. Combat via this scene is closed.",
+    "next_action": "695+: next spine slice; batch counter continues."
   }
 }
