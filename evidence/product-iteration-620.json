@@ -1,0 +1,22 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 620,
+  "milestone": "Quest-complete callee decoded: quest-ref resolution through two interface objects with struct copy",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 618), iteration 2 of 8",
+    "scope": "static Capstone decode only; no runtime"
+  },
+  "static_proof": {
+    "method": "section-mapped Capstone decode of authoritative Server.dll",
+    "callee_140591B8": "0x1E90 stack frame; args = quest ref + second ref; [0x14088E0C] vtable+0x2C resolves the ref (test/branch on null); [0x14088E14] vtable+0x18 advances; 0x14004F14 copies an 8-dword quest struct through locals",
+    "chain": "script RS_QuestComplete -> 0x140403DC gate -> 0x140591B8(ref) -> interface resolution -> quest struct copy",
+    "conclusion": "Quest completion is a ref-resolution + struct-copy pipeline over the shared answer-state slots, terminating in local copies (downstream consumer past 0x14004F14 not followed)."
+  },
+  "finding": {
+    "classification": "PROVEN_STATIC quest-callee pipeline with byte-backed decode",
+    "exact_boundary": "Consumer past the struct copy is not followed; stopping before interface-object deepening.",
+    "confidence": "HIGH for the resolution/copy mechanics."
+  },
+  "next_action": "621+: port-side quest-state modeling or further Server slices; batch counter continues."
+}

@@ -10462,5 +10462,13 @@
     "evidence_file_sha256": "fd2fc34df710b2f3c9eee733bc363b2dec8d5b4288aa13e317878f8f11c0ea17",
     "exact_boundary": "Callee bodies (0x140591B8 et al.) and global semantics beyond the linkage are not decoded.",
     "next_action": "620+: decode a quest callee or consume the linkage in port quest-state modeling; batch counter persisted here."
+  },
+  "STATIC_ITERATION620_QUEST_CALLEE": {
+    "status": "PROVEN_STATIC: quest-complete callee resolves quest ref through two interfaces with struct copy",
+    "iteration": 620,
+    "evidence_file": "evidence/product-iteration-620.json",
+    "evidence_file_sha256": "74aadd8453133277ff927cc5217916568d9233762fc21459bd6fb342074b1b39",
+    "exact_boundary": "Consumer past the struct copy is not followed; stopping before interface-object deepening.",
+    "next_action": "621+: port-side quest-state modeling or further Server slices; batch counter continues."
   }
 }
