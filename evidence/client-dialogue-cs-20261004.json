@@ -10518,5 +10518,14 @@
     "evidence_file_sha256": "0dcf8831299b93767b5bc075979f89e6a8f353ea4c25287b5d8e8df9b30fd6bf",
     "exact_boundary": "Flag semantics (0/1/2) and the bit-pattern-1 case are recorded, not interpreted; interior consumers beyond the read-path copy are not traced.",
     "next_action": "625+: quest-state observation program now has its substrate (LastPhrase/LastAnswer keys + flags); port var-table modeling has exact layout."
+  },
+  "IMPL_ITERATION625_VARS_READER": {
+    "status": "PORT CONTRACT: load_vars with exact two-slot regression, mutation-verified",
+    "iteration": 625,
+    "evidence_file": "evidence/product-iteration-625.json",
+    "evidence_file_sha256": "bad741bf29804db3164056ea99c3d14e0bb1767cd440a0e4fba544acafdaea94",
+    "implementation": "replay/save_reader.py load_vars",
+    "new_test": "tests/test_save_vars.py",
+    "next_action": "626+: flag-semantics mapping or batch close; this unblocks the 621 quest-modeling prerequisite structurally."
   }
 }

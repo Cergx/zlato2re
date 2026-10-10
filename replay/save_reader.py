@@ -57,6 +57,52 @@ def iter_records(buf):
         off += cl
         yield name, a, out, off
 
+def load_vars(world):
+    """(count, [(name, value, flags)]) from the BT_VARS chunk of decompressed world bytes.
+
+    Native contract (PROVEN_STATIC evidence/product-iteration-624.json):
+    [u32 count][entries of u32 len + ASCII name + double LE + u32 flags],
+    final entry omitting flags. Raises SavError on any residue or short read.
+    """
+    tag = world.find(b'BT_VARS ')
+    if tag < 0:
+        raise SavError('BT_VARS marker absent')
+    off = tag + 8
+    total = struct.unpack_from('<I', world, off)[0]
+    off += 4
+    end = off + total
+    if end > len(world):
+        raise SavError('BT_VARS overruns world')
+    count = struct.unpack_from('<I', world, off)[0]
+    off += 8
+    rows = []
+    for _ in range(count - 1):
+        if off + 4 > end:
+            raise SavError('BT_VARS entry overruns chunk')
+        name_len = struct.unpack_from('<I', world, off)[0]
+        off += 4
+        if name_len > 200 or off + name_len + 12 > end:
+            raise SavError('BT_VARS name overruns chunk')
+        name = world[off:off + name_len].decode('ascii')
+        off += name_len
+        value = struct.unpack_from('<d', world, off)[0]
+        off += 8
+        flags = struct.unpack_from('<I', world, off)[0]
+        off += 4
+        rows.append((name, value, flags))
+    name_len = struct.unpack_from('<I', world, off)[0]
+    off += 4
+    if name_len > 200 or off + name_len + 8 > end:
+        raise SavError('BT_VARS final entry overruns chunk')
+    rows.append((world[off:off + name_len].decode('ascii'),
+                 struct.unpack_from('<d', world, off + name_len)[0], None))
+    off += name_len + 8
+    if off != end:
+        raise SavError('BT_VARS residue %d bytes' % (end - off))
+    if len(rows) != count:
+        raise SavError('BT_VARS count %d != %d rows' % (count, len(rows)))
+    return count, rows
+
 
 def load(buf):
     """(world_bytes, [(name, A, payload)]). Raises on trailing residue."""

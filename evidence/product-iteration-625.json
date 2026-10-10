@@ -1,0 +1,20 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 625,
+  "milestone": "Port BT_VARS reader landed: load_vars with exact two-slot regression and RED/GREEN proof",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 622), iteration 3 of 8",
+    "scope": "one reader function + one regression test; saves read-only"
+  },
+  "contract": {
+    "implementation": "replay/save_reader.py load_vars(world): (count, [(name, value, flags)]) with residue/short-read guards",
+    "regression": "tests/test_save_vars.py: slot0 878 exact with LastPhrase/LastAnswer/bitch_life values, slot1 945 exact with timer, truncation raises",
+    "verification": "3 tests OK; double->float mutation FAILED as required; restored GREEN; saves never written"
+  },
+  "finding": {
+    "classification": "PORT BEHAVIORAL CONTRACT with observing regression (native-byte-driven, mutation-verified)",
+    "confidence": "HIGH."
+  },
+  "next_action": "626+: flag-semantics mapping or batch close; this unblocks the 621 quest-modeling prerequisite structurally."
+}
