@@ -17,6 +17,25 @@ from tdsc_reader import load_tdsc, tdsc_exits  # noqa: E402
 BASE = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
 L1_3 = 'levels\\lvl\\l1_3.lvl'
 
+# Levels whose BLK_TDSC does not follow the packed 5xu32+bare-name
+# layout (different header magic or trailing bytes). Any change to
+# this set fails the corpus test for review.
+KNOWN_VARIANTS = [
+    'levels\\lvl\\l10_2.lvl',
+    'levels\\lvl\\l10_2_1.lvl',
+    'levels\\lvl\\l10_5.lvl',
+    'levels\\lvl\\l12_1.lvl',
+    'levels\\lvl\\l14_1.lvl',
+    'levels\\lvl\\l14_3.lvl',
+    'levels\\lvl\\l15.lvl',
+    'levels\\lvl\\l21_2.lvl',
+    'levels\\lvl\\l28_1.lvl',
+    'levels\\lvl\\l29_2.lvl',
+    'levels\\lvl\\l35.lvl',
+    'levels\\lvl\\tl26.lvl',
+    'levels\\lvl\\tl33.lvl',
+]
+
 
 class TestTdsc(unittest.TestCase):
     @classmethod
@@ -39,6 +58,22 @@ class TestTdsc(unittest.TestCase):
     def test_first_record_matches_known_values(self):
         self.assertEqual(self.records[0], (5, 0, 2033, 1260, 15,
                                            'L1_3_T0_FILLING'))
+
+    def test_corpus_closure_with_known_variants(self):
+        from lvl_reader import load_level
+        from tdsc_reader import read_tdsc
+
+        levels = [key for key in self.pak.by_name if key.endswith('.lvl')]
+        self.assertEqual(len(levels), 175)
+        exact, variant = 0, []
+        for key in levels:
+            try:
+                read_tdsc(load_level(self.pak, key))
+                exact += 1
+            except Exception:
+                variant.append(key)
+        self.assertEqual(exact, 162)
+        self.assertEqual(variant, KNOWN_VARIANTS)
 
 
 if __name__ == '__main__':

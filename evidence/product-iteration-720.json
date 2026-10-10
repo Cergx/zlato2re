@@ -1,0 +1,24 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 720,
+  "milestone": "TDSC corpus closure: 162 exact, 13 known variants pinned against drift",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 716), iteration 4 of 8",
+    "scope": "static corpus census plus regression pin; no runtime this iteration"
+  },
+  "implementation": {
+    "test": "tests/test_tdsc.py",
+    "test_sha256": "ec2c4ae87c0bc4cee6723ce5df7e078b0e168aecfe2e6d733b58b7626fc59058",
+    "runner": "tests/run_all.py",
+    "runner_sha256": "caefae1a88867cd9df8a80dfa40d1f502a467f0b9f8a56f6251eacd517173d42",
+    "corpus": "175 .lvl files: 162 decode exactly, 13 variants (different header magic/trailer) pinned by key",
+    "test_results": "tdsc 5 tests OK (floor raised 4 to 5)"
+  },
+  "finding": {
+    "classification": "PROVEN_STATIC corpus closure with drift guard",
+    "exact_boundary": "Variant layouts undecoded; any set change fails for review rather than weakening the reader.",
+    "confidence": "HIGH."
+  },
+  "next_action": "721+: next slice; batch counter continues."
+}

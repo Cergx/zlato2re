@@ -11568,5 +11568,13 @@
     "module_sha256": "5cb602e9cf7cb874bd37ecfe94d9f6eedf7ef94a096e86bf1b3baa6dbe0da40c",
     "exact_boundary": "Pixel plotting only; the exit's west-edge position explains why no exit is visible from the Kotar spawn view.",
     "next_action": "720+: next slice; batch counter continues."
+  },
+  "STATIC_ITERATION720_CORPUS": {
+    "status": "PROVEN TDSC corpus closure with variant drift guard",
+    "iteration": 720,
+    "evidence_file": "evidence/product-iteration-720.json",
+    "evidence_file_sha256": "290c92ac23db4e0d9370d9bb3c645619950f085a9bcecb99086550d2521e4a89",
+    "exact_boundary": "Variant layouts undecoded; any set change fails for review rather than weakening the reader.",
+    "next_action": "721+: next slice; batch counter continues."
   }
 }
