@@ -11005,5 +11005,12 @@
     "evidence_file_sha256": "5bb4ed9c4dbaf6e55d749fff314691b15454ea464bb441ab2a9de00c4079a844",
     "exact_boundary": "Three-band model (identity/records/volatile) localizes all observed variance; field semantics still undecoded.",
     "next_action": "667+: next slice or close; batch counter continues."
+  },
+  "CONSOLIDATION_ITERATION667": {
+    "status": "Consolidation: 30 batch-touched tests green, no new claim",
+    "iteration": 667,
+    "evidence_file": "evidence/product-iteration-667.json",
+    "evidence_file_sha256": "4b166619740f86de7a901a1774304b37c2e43d3e370d6f4b12b9294d6e7b51f1",
+    "next_action": "668: batch close with verified cleanup and combined report; no auto-extension."
   }
 }
