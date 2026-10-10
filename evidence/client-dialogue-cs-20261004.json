@@ -7758,5 +7758,95 @@
       "gui_smoke": "Actual Tk viewer observed l1_3/Kotar, inventory, slot1 packaged scene preview, and l93_4; clean viewer exits; GoldenLand not launched.",
       "evidence_validation": "python tools/validate_evidence.py: 924 evidence files, 0 failures"
     }
+  },
+  "PORT_SPELL_EFFECT_PREVIEW_ITERATION568": {
+    "ITERATION": 568,
+    "TRAVEL_GATE": {
+      "CLASSIFICATION": "OPEN_BOUNDED_BOUNDARY",
+      "RESULT": "No direct descriptor-11-to-screen target was established from the existing descriptor/map evidence and active viewer/parser path. Travel remains disabled; this does not refute the L1_3-to-L1_2 route.",
+      "EVIDENCE": [
+        "evidence/native-l1-3-tdsc-exit-descriptor-20260915.json",
+        "evidence/native-l1-3-exit-trigger-contract-20260915.json",
+        "evidence/native-client-tdsc-consumers-20260916.json",
+        "evidence/client-dialogue-cs-20261004.json#RUNTIME__L1_3_T11_EXIT_HOVER_BOUNDARY_20261009",
+        "evidence/client-dialogue-cs-20261004.json#RUNTIME__L1_3_T11_LEFT_EDGE_CANDIDATE_20261009_2255"
+      ],
+      "BOUNDED_METHOD": "Rechecked existing descriptor/consumer records and active parser/viewer projection code. No new hover coordinate or recursive caller/vtable trace was attempted.",
+      "REOPEN_ONLY_IF": "A direct descriptor-to-screen mapping is recovered or an observed renderable L1_2 handoff is produced."
+    },
+    "PORT_ONLY_SPELL_PREVIEW": {
+      "SOURCE_CONTRACTS": [
+        "evidence/client-dialogue-cs-20261004.json#STATIC__MDF_SPELL_RECORD__LAYERED_CSX_PLUS_FLOATS",
+        "evidence/client-dialogue-cs-20261004.json#REVIEW__SPELL_LAYERS_COMPOSITE_TO_BLOOD_RING",
+        "evidence/client-dialogue-cs-20261004.json#PORT__SPELL_FX_COMPOSITOR__LAYERED_FILMSTRIP_PAIRS"
+      ],
+      "IMPLEMENTATION": "replay/input_play.py opens magic.pak through the configured resource path, uses replay.spell_fx frames, and exposes a manual Scale selector in both viewer modes.",
+      "RESOURCE": "BoilingBlood blood.csx + front_blood.csx; 25 composited 200x200 frames.",
+      "PLAYBACK": "No automatic playback; frame timing remains UNKNOWN.",
+      "UNSUPPORTED": [
+        "spell cast/activation",
+        "target selection",
+        "damage or combat-state changes",
+        "native frame pacing/timing"
+      ]
+    },
+    "GUI_SMOKE": {
+      "RUN_ID": "20261010-iter568-spell-save-gui",
+      "CAPTURE_BACKEND": "Pillow ImageGrab desktop window capture; not game capture.",
+      "SPELL_PREVIEW_BUTTON_VISIBLE_IN_DEFAULT_VIEW": true,
+      "GAME_LAUNCHED": false,
+      "CAPTURES": {
+        "l1_3_kotar_checkpoint": {
+          "path": "runs/20261010-iter568-spell-save-gui/l1_3-kotar-checkpoint.png",
+          "sha256": "4bdab95331a6f3c238dfa7a58e70e96246d1b9edca67a4646f11ac808cde20e5",
+          "dimensions": [
+            1048,
+            1018
+          ]
+        },
+        "inventory_preview": {
+          "path": "runs/20261010-iter568-spell-save-gui/l1_3-inventory-preview.png",
+          "sha256": "67717b2cae9d075d9fd8d7544ce69bdfc49d6fa289e985742f677a9fb8d7e8b4",
+          "dimensions": [
+            1048,
+            1057
+          ],
+          "fidelity": "55px slot tiling is STRONG_INFERENCE; sample art is not inventory ownership."
+        },
+        "spell_frame_00": {
+          "path": "runs/20261010-iter568-spell-save-gui/spell-effect-frame-00.png",
+          "sha256": "8c371c8b4a3fd2b457884a1da7ff7d3f4fc936c827fa4672595e5714028f2aec",
+          "desktop_colors": 1
+        },
+        "spell_frame_08": {
+          "path": "runs/20261010-iter568-spell-save-gui/spell-effect-frame-08.png",
+          "sha256": "d7cba19a8b0d45261655699d63974c19ac651576f1bbea340ead47b2b16a5c6f",
+          "desktop_colors": 265
+        },
+        "spell_preview_window": {
+          "path": "runs/20261010-iter568-spell-save-gui/spell-effect-preview-window.png",
+          "sha256": "826ad193898d8478ee228e2b8edc93a116fd16d389e9ca9537fabb8c6ed5cf19",
+          "dimensions": [
+            457,
+            600
+          ],
+          "selected_frame": "8 / 24"
+        },
+        "save_browser": {
+          "path": "runs/20261010-iter568-spell-save-gui/l1_3-save-browser.png",
+          "sha256": "a567f7a48ca95163f1ac7bc5be3732af933f37fe720cd2d179021b0f7b8b6b51"
+        },
+        "packaged_scene_preview": {
+          "path": "runs/20261010-iter568-spell-save-gui/l1_3-packaged-scene-preview.png",
+          "sha256": "4ecc319b967e47b04dfc07735a65080a5da717e4e4d8a55f4bcc3959265ff5ef"
+        },
+        "l93_4_dialogue": {
+          "path": "runs/20261010-iter568-spell-save-gui/l93_4-proximity-dialogue.png",
+          "sha256": "bc65b811795ff2ada91a1ec46c93502e90144da6e636bcd3c1690a082f96783b",
+          "visible_status": "PORT_ONLY/UNSUPPORTED: reached placement id=3; displaying 4 level-wide text candidates. Placement/text and speaker joins are heuristic; native dialogue/VM behavior UNKNOWN."
+        }
+      },
+      "EXIT": "Both viewer windows exited through Quit viewer."
+    }
   }
 }

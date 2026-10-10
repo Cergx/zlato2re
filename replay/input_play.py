@@ -218,6 +218,8 @@ def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
         'trade_window': None, 'trade_photo': None,
         'save_window': None, 'save_photo': None,
         'save_scene_window': None, 'save_scene_photo': None,
+        'spell_window': None, 'spell_photo': None,
+        'spell_frames': None,
     }
 
     root = tkinter.Tk()
@@ -620,6 +622,77 @@ def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
         state['global_map_window'] = window
         state['global_map_photo'] = photo
 
+    def close_spell_effect_preview():
+        window = state['spell_window']
+        if window is not None:
+            try:
+                if window.winfo_exists():
+                    window.destroy()
+            except tkinter.TclError:
+                pass
+        state['spell_window'] = None
+        state['spell_photo'] = None
+        state['spell_frames'] = None
+
+    def open_spell_effect_preview():
+        window = state['spell_window']
+        if window is not None:
+            try:
+                if window.winfo_exists():
+                    window.deiconify()
+                    window.lift()
+                    return
+            except tkinter.TclError:
+                pass
+
+        from pak_reader import Pak
+        from spell_fx import spell_frames
+
+        magic = Pak(os.path.join(pak_data_dir(), 'magic.pak'))
+        frames = spell_frames(
+            magic,
+            'magic\\bitmap\\dark\\boilingblood_dark\\blood.csx',
+            'magic\\bitmap\\dark\\boilingblood_dark\\front_blood.csx')
+        if frames is None:
+            raise RuntimeError('BoilingBlood spell frames are missing')
+
+        window = tkinter.Toplevel(root)
+        window.title('BoilingBlood effect frame preview — PORT_ONLY')
+        state['spell_window'] = window
+        state['spell_frames'] = frames
+        notice = (
+            'PORT_ONLY: layered BoilingBlood resource frames only. Select a '
+            'frame manually; native frame timing, casting, target, damage, '
+            'and world-state changes are not implemented.')
+        tkinter.Label(window, text=notice, wraplength=480).pack(
+            padx=8, pady=6)
+        image_label = tkinter.Label(window)
+        image_label.pack()
+        frame_status = tkinter.Label(window)
+        frame_status.pack(pady=3)
+
+        def show_frame(value):
+            index = max(0, min(len(frames) - 1, int(float(value))))
+            image = frames[index].resize(
+                (400, 400), Image.Resampling.NEAREST)
+            photo = ImageTk.PhotoImage(image, master=window)
+            image_label.configure(image=photo)
+            image_label.image = photo
+            state['spell_photo'] = photo
+            frame_status.configure(
+                text=f'Manually selected frame {index} / {len(frames) - 1}')
+
+        frame_index = tkinter.IntVar(master=window, value=8)
+        tkinter.Scale(
+            window, from_=0, to=len(frames) - 1, resolution=1,
+            orient='horizontal', length=400, variable=frame_index,
+            command=show_frame).pack()
+        show_frame(frame_index.get())
+        tkinter.Button(
+            window, text='Close spell-effect preview',
+            command=close_spell_effect_preview).pack(pady=(3, 8))
+        window.protocol('WM_DELETE_WINDOW', close_spell_effect_preview)
+
     def refresh():
         if state['done']:
             root.destroy()
@@ -786,6 +859,9 @@ def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
     else:
         tkinter.Button(root, text='Show captured Kotar checkpoint',
                        command=show_kotar_page).pack()
+    tkinter.Button(
+        root, text='Preview BoilingBlood effect frames (PORT_ONLY)',
+        command=open_spell_effect_preview).pack()
     inventory_button = tkinter.Button(
         root, text='Show inventory preview (PORT_ONLY)',
         command=toggle_inventory)

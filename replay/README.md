@@ -40,6 +40,13 @@ establish that the person is a merchant or that rows are owned/current stock.
 Numeric-field meanings, ownership, selection, price/quantity, and buy/sell
 transaction behavior remain UNKNOWN; static art state/compositing is PORT_ONLY.
 
+## Read-only spell-effect frame preview
+
+From either main viewer mode, “Preview BoilingBlood effect frames
+(PORT_ONLY)” manually selects among the 25 composited 200×200 resource frames
+from `magic.pak`. It does not play native timing, cast a spell, select a
+target, apply damage, or change world state; those behaviors remain UNKNOWN.
+
 ## Read-only save slots
 
 Every viewer mode exposes “Browse save slots (READ_ONLY / PORT_ONLY)”. It reads
