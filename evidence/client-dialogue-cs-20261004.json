@@ -10821,5 +10821,16 @@
     "run_manifest_sha256": "3e083545c79a5bcee2d9fd86bffc27b0aaf45acc6c9919e5ec4d2c6206d8ba2b",
     "exact_boundary": "Exhausted: left row clicks (consumed-forever), farewell clicks (Server-invisible), ground clicks (no motion while modal), right-click (delivered, ignored). Untested: keyboard (out of contract), longer-than-30s natural close, walking out of range (blocked by modal).",
     "next_action": "649: pivot off dialogue-exit; batch counter continues."
+  },
+  "IMPL_ITERATION649_SERVER_INSPECTOR": {
+    "status": "Implemented read-only Server reply-gate inspector with 4-test regression cover",
+    "iteration": 649,
+    "evidence_file": "evidence/product-iteration-649.json",
+    "evidence_file_sha256": "22d86cc613bbc1049dde495adf835a3a68aac609d444073cbe8d7c920612088e",
+    "module": "replay/server_dialogue.py",
+    "module_sha256": "dfcedc350e16e5e26d365496b8684ad5f1fa3f7c957c3312d279bd7cda689575",
+    "test": "tests/test_server_dialogue.py",
+    "exact_boundary": "The inspector does not simulate transitions and does not claim live state; cross-run pointer slots differ per launch (heap), state slots pinned.",
+    "next_action": "650+: next spine slice; batch counter continues."
   }
 }

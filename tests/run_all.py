@@ -52,7 +52,7 @@ FLOORS = {
     'test_self_check.py': 6, 'test_ui_panel.py': 14, 'test_spell_fx.py': 4,
     'test_transfers.py': 3, 'test_sound_map.py': 11, 'test_shader_corpus.py': 1,
     'test_inv_corpus.py': 4, 'test_viewport.py': 5,
-    'test_scenario_oracle.py': 6,
+    'test_scenario_oracle.py': 6, 'test_server_dialogue.py': 4,
 }
 
 

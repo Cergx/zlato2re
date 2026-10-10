@@ -1,0 +1,28 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 649,
+  "milestone": "Ported the proven Server reply-gate as a read-only viewer inspector with regression cover",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 644), iteration 5 of 8",
+    "scope": "implementation only: one module, one test, one floor entry; no runtime this iteration"
+  },
+  "implementation": {
+    "module": "replay/server_dialogue.py",
+    "module_sha256": "dfcedc350e16e5e26d365496b8684ad5f1fa3f7c957c3312d279bd7cda689575",
+    "test": "tests/test_server_dialogue.py",
+    "test_sha256": "654a380afe8cec6ec161946da3d58cbc5310c12b7f6593bc50aec5d7cf2c1d2e",
+    "runner": "tests/run_all.py",
+    "runner_sha256": "9f10084573d131e11542430e9877de38e489990ed84de017ace91fa43ce65225",
+    "capability": "loads RECORDED staged counter-array windows from run manifests; evaluates the decoded D_Answer zero-gate against recorded values; exposes proven addresses as constants",
+    "test_results": "4 tests OK standalone; full-suite file entry OK (4 tests); floor registered at 4",
+    "suite_note": "run_all TOTAL still lists pre-existing floor-less files (branch_identity, farewell_branch, presentation_sequence, viewer_pages, quest_progress, save_vars) — untouched, out of scope",
+    "no_speculation": "presents recorded state only; gate evaluation is the proven static decode applied to recorded values, including the would_enqueue=True idle-slot case"
+  },
+  "finding": {
+    "classification": "IMPLEMENTATION with consumer (replay viewer)",
+    "exact_boundary": "The inspector does not simulate transitions and does not claim live state; cross-run pointer slots differ per launch (heap), state slots pinned.",
+    "confidence": "HIGH."
+  },
+  "next_action": "650+: next spine slice; batch counter continues."
+}
