@@ -1,0 +1,34 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 671,
+  "milestone": "First native player movement: party displaces across the open world after one ground click",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 668), iteration 3 of 8",
+    "scope": "one slot1 load plus one ground click with frame diffs; no INT3"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration671-slot1move",
+    "manifest": "runs/iteration671-slot1move/runtime-observation.json",
+    "manifest_sha256": "e82e3e55e8fc1b841ab27e681348363138f935049fa84dd96e34bb4bea549697",
+    "observer_source": "runs/iteration671-slot1move/slot1move.py",
+    "observer_source_sha256": "2c1924cc6ae8012dee298157289a4500d20a1967ab29552d9a7de3872c4ca35b",
+    "status": "COMPLETED_SLOT1MOVE with cleanup_ok=true",
+    "selection_gate": "slot1_highlighted=true",
+    "ground_click": "menu._move_and_click at client (512,300), gesture recorded",
+    "frame_diffs": {"diff_1_5s": 22.99, "diff_6_5s": 22.65, "moved": true},
+    "visual": "pre: trio clustered right-center ~(580,430); post: armored ~(430,330) by the signpost, others dispersed; camera panned (palm framing shifted)",
+    "pre_screenshot": "runs/iteration671-slot1move/screenshots/slot1-ground-pre.png",
+    "pre_screenshot_sha256": "b1ea20d85fca2956e7e7c32ef03987c0cd395bccb668aa80a4880122a7d845a5",
+    "post_screenshot": "runs/iteration671-slot1move/screenshots/slot1-ground-post2.png",
+    "post_screenshot_sha256": "f7c29bcab1c2b017272269ea283389b94c4d5c4c03802dd1a978b93053e56ac4",
+    "infra_note": "first attempt failed on a leftover observer.ready call (no-INT3 cut missed it); fixed by deleting the attach block, reran clean",
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME first movement",
+    "exact_boundary": "Click-to-move works in the open world: one ground click displaces the party and pans the camera. Path, speed, formation, and arrival semantics unobserved; which member is player-led undetermined.",
+    "confidence": "HIGH."
+  },
+  "next_action": "672+: second click direction/step follow-up or another open-world spine task; batch counter continues."
+}

@@ -11046,5 +11046,16 @@
     "run_manifest_sha256": "91b1917ef7c107d913bac7ce8bce1f5a2f3c0fb69d7f1a800cc31e049de346f2",
     "exact_boundary": "Slot1 spawns in an open world with a visible party and no dialogue panel. Whether the world accepts movement input is the immediate next probe.",
     "next_action": "671: slot1 load with fixed cleanup stub plus the ground-click movement probe; batch counter continues."
+  },
+  "RUNTIME_ITERATION671_SLOT1MOVE": {
+    "status": "PROVEN first native movement: party displaces + camera pans after one ground click",
+    "iteration": 671,
+    "evidence_file": "evidence/product-iteration-671.json",
+    "evidence_file_sha256": "f1fc44f2c60eeb3927d2eb6e54cb2b1aa93eab4541c6a1dc0a491a1380ee070b",
+    "run_id": "iteration671-slot1move",
+    "run_manifest": "runs/iteration671-slot1move/runtime-observation.json",
+    "run_manifest_sha256": "e82e3e55e8fc1b841ab27e681348363138f935049fa84dd96e34bb4bea549697",
+    "exact_boundary": "Click-to-move works in the open world: one ground click displaces the party and pans the camera. Path, speed, formation, and arrival semantics unobserved; which member is player-led undetermined.",
+    "next_action": "672+: second click direction/step follow-up or another open-world spine task; batch counter continues."
   }
 }
