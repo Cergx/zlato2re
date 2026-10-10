@@ -11190,5 +11190,20 @@
     "module_sha256": "d00cca3599ecf57d2aca51bd471ec2590a654ff8b96c91d5cbf7fb05e4f404cd",
     "exact_boundary": "Join complete across travel/dialogue-counters/hero slices.",
     "next_action": "684: batch close with verified cleanup and combined report; no auto-extension."
+  },
+  "BATCH_CLOSE_ITERATION684": {
+    "status": "Batch complete 8 of 8: target search exhausted, contract + counters ported",
+    "iteration": 684,
+    "evidence_file": "evidence/product-iteration-684.json",
+    "evidence_file_sha256": "638abefcdce60cdb7a910076bc6dc6dd328001505c761cac0cabbf0230c178c3",
+    "cleanup": {
+      "disposable_reset": "passed, baseline hashes match, no external writes",
+      "run_manifests": "all four runtimes cleanup_ok, orphans absent, HKCU restored",
+      "live_processes": "no GoldenLand.exe, no dxwnd.exe",
+      "validator": "to be run at record time",
+      "worktree": "only pre-existing user modifications plus batch commits; runs/ ignored"
+    },
+    "remaining_open": "combat target (needs a new method: quest/NPC-gated spawns?); travel-exit runtime; quest trigger; sink past-image",
+    "next_action": "none authorized; batch complete, no auto-extension."
   }
 }

@@ -1,0 +1,29 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 684,
+  "milestone": "Batch closed: combat-target search exhausted marching; movement contract + counters ported",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 676), iteration 8 of 8",
+    "scope": "batch close: cleanup verification, no new runtime"
+  },
+  "batch_combined": {
+    "677": "compass survey: no hostiles, camera follows long walks",
+    "678": "35s east march: no ground, no hostiles",
+    "679": "white-dot bearing empty; long marches work",
+    "680": "west-edge march empty; marching method exhausted",
+    "681": "native movement contract ported (6 behaviors, 4 tests)",
+    "682": "checkpoints extended with alk/Kotar_povtor",
+    "683": "progress cards carry povtor; join complete",
+    "model": "open-world target search by marching is exhausted; port carries movement contract + full progress join"
+  },
+  "cleanup_verification": {
+    "disposable_reset": "passed, baseline hashes match, no external writes",
+    "run_manifests": "all four runtimes cleanup_ok, orphans absent, HKCU restored",
+    "live_processes": "no GoldenLand.exe, no dxwnd.exe",
+    "validator": "to be run at record time",
+    "worktree": "only pre-existing user modifications plus batch commits; runs/ ignored"
+  },
+  "remaining_open": "combat target (needs a new method: quest/NPC-gated spawns?); travel-exit runtime; quest trigger; sink past-image",
+  "next_action": "none authorized; batch complete, no auto-extension."
+}
