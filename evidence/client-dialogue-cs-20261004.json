@@ -10477,5 +10477,30 @@
     "evidence_file": "evidence/product-iteration-621.json",
     "evidence_file_sha256": "c633e26227e1904724328f77ea02c68e667cf621975603e031f1512724957900",
     "next_action": "622+: a different spine slice with a live consumer, or early close."
+  },
+  "BATCH_CLOSE_ITERATION622_EARLY": {
+    "status": "Early batch close (4 of 8): verified cleanup, coherent commits",
+    "iteration": 622,
+    "evidence_file": "evidence/product-iteration-622.json",
+    "evidence_file_sha256": "5a2ae140fd691d0c9c026a4b2f164860934b67773c360c6a25e1ccb7190fe349",
+    "commits": [
+      "daeb31e Link quest completion to answer state (619)",
+      "c5c37a0 Decode quest-complete callee (620)",
+      "1af55ec Block quest modeling on native observation (621)"
+    ],
+    "verification": {
+      "owned_runtime_processes": [],
+      "disposable_reset": {
+        "reset": true,
+        "baseline_hashes_match": true,
+        "external_writes": false
+      },
+      "evidence_validator": {
+        "files": 968,
+        "failures": 0
+      },
+      "working_tree": "only pre-existing user modifications plus untracked reference/ remain; no batch files left uncommitted"
+    },
+    "remaining_blocker": "Native quest-transition observation, sink+0x1C body past the image, outgoing non-UDP request semantics, Server/player/save effects. Next work needs fresh authorization."
   }
 }

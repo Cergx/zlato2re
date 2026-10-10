@@ -1,0 +1,29 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 622,
+  "milestone": "Early batch close (folds 623-626): no grounded route remains; verified cleanup, coherent commits",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 618), closed early at 4 of 8 under the permitted stop — viewer subsystems lack native levers",
+    "scope": "verification + close only"
+  },
+  "batch_commits": [
+    "daeb31e Link quest completion to answer state (619)",
+    "c5c37a0 Decode quest-complete callee (620)",
+    "1af55ec Block quest modeling on native observation (621)"
+  ],
+  "verification": {
+    "owned_runtime_processes": [],
+    "disposable_reset": {"reset": true, "baseline_hashes_match": true, "external_writes": false},
+    "evidence_validator": {"files": 968, "failures": 0},
+    "working_tree": "only pre-existing user modifications plus untracked reference/ remain; no batch files left uncommitted"
+  },
+  "combined_progress": {
+    "619": "Quest completion shares answer-state globals with the dialogue path.",
+    "620": "Quest-complete callee resolves quest ref through two interfaces with struct copy.",
+    "621": "Port quest modeling blocked on native quest-transition observation.",
+    "622": "Viewer subsystems surveyed: all PORT_ONLY without native levers; no single-iteration slice; batch closed.",
+    "chain_now": "Server answer+quest paths mapped to the bridge/tick boundary with shared state slots."
+  },
+  "remaining_blocker": "Native quest-transition observation, sink+0x1C body past the image, outgoing non-UDP request semantics, Server/player/save effects. Next work needs fresh authorization."
+}
