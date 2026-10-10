@@ -9856,5 +9856,129 @@
       "mutation": "AND->OR clear predicate:4 RED failures; restored6 GREEN",
       "cleanup": "Only port viewer processes launched; returned through Quit. No native process/instrumentation/persistent state; own throwaway GUI/mutation scripts removed after source archival."
     }
+  },
+  "STATIC__KOTAR_REPLY_RENDERER_RETAINED_ROW_DATA_20261010": {
+    "status": "PROVEN_STATIC retained row data; selection/submission OPEN",
+    "client_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "image_base": "0x12000000",
+    "renderer": {
+      "entry": "0x120A14C8",
+      "end_exclusive": "0x120A1811",
+      "bytes": 841,
+      "body_sha256": "4e08882c21fd7e87ed854fbb42708226ccc9f262ea1a299e3a19eb1e72747ebf",
+      "instructions": 246
+    },
+    "stack_provenance": {
+      "frame_depth": "0x28C4",
+      "arg1_at_B_plus": "0x28C8",
+      "arg2_reply_id_at_B_plus": "0x28CC",
+      "this_saved_at_B_plus": "0x28B0",
+      "epilogue": "add esp,0x28B4; four register pops; ret8"
+    },
+    "dataflow": {
+      "supplied_sdb_reply_id": "arg2; SDB lookup at 0x120A14FC; reload ESI at 0x120A1651; node+0x10 writes 0x120A16E6/0x120A17D1",
+      "displayed_number": "Separate this+0x3A8 counter:1 if list+0x140 empty, otherwise increment; verified format literal %d. at 0x1212E7A0. Not reply ID or physical node ordinal. One reply can produce multiple text nodes through the loop.",
+      "retained_arg1": "EDI loaded at 0x120A1658; node+0x14 stores at 0x120A16E3/0x120A17CE. Known dispatcher supplies -1; meaning as selection token UNKNOWN.",
+      "node": "0x20-byte linked allocations rooted at this+0x140; +0x0C text fragment pointer; +0x10 key; +0x14 arg1; +0x18 constant0x1E; +0x1C starts0 or predecessor+0x1C+0x14. No native screen-hit geometry semantics assigned.",
+      "callback_argument": "UNKNOWN: no callback registration with proven ID/token dataflow directly exposed in this body; none eligible to follow.",
+      "outgoing_request": "UNKNOWN: no request format or emitted selection value recovered by this renderer-only pass."
+    },
+    "controls": {
+      "input_record_reply": "0x3551",
+      "resolved_text": "Я слушаю.",
+      "native_visible_row": "1. Я слушаю. (screenshot inspected)",
+      "screenshot": "runs/20261009T042700Z-type12-wndproc-stackfix-d0e2a551/screenshots/step-002-kotar-dialogue.png",
+      "screenshot_sha256": "879e0c75eedd89bc94e02456160855383d2472c4f61f030854b6b82dc36bfcf7",
+      "synthetic_layout_mismatched_id_rejection": true,
+      "native_retained_node_capture": "NOT_RUN"
+    },
+    "decompiler_limitation": "MCP decompile_function mis-models stack-probe prologue, void signature and deletes node-construction blocks as unreachable. Assembly+stack-provenance controls are authoritative; no decompiler-derived absence claim.",
+    "scope": "Only renderer disassembly/decompilation and existing caller instructions for argument control; no new helper/callback/caller/vtable body query. No native runtime/input and no implementation change.",
+    "mcp_queries": [
+      {
+        "tool": "disassemble_function",
+        "program": "Client.dll",
+        "address": "0x120A14C8"
+      },
+      {
+        "tool": "decompile_function",
+        "program": "Client.dll",
+        "address": "0x120A14C8",
+        "timeout": 30
+      }
+    ],
+    "iteration": 579,
+    "recorded_at": "2026-10-10T08:45:06.874759+00:00",
+    "provenance_artifacts": [
+      {
+        "path": "runs/iteration579-reply-row-binding/verify_binding.py",
+        "bytes": 6099,
+        "sha256": "a6b9fe99911fb9b70ca7f5ae86f767d0d9c3771e7a7fd267d6368695a73d4eb0"
+      },
+      {
+        "path": "runs/iteration579-reply-row-binding/binding-validation.json",
+        "bytes": 2929,
+        "sha256": "9796fb9dc59db952cb7398884e33e270f9acfa60db5bb65a48d393e18a8db553"
+      },
+      {
+        "path": "runs/iteration579-reply-row-binding/renderer-capstone.txt",
+        "bytes": 8941,
+        "sha256": "25ef8837ddf5adaae364bcd45c91e79603693e629e5887a335eb9f8c4ddde89f"
+      },
+      {
+        "path": "runs/iteration579-reply-row-binding/mcp-response-excerpts.txt",
+        "bytes": 1659,
+        "sha256": "de182fb64933e66a6ed8cfd952297e7fa4fbafdb852d8ef3d7e4ce4037ea2bb6"
+      },
+      {
+        "path": "runs/iteration579-reply-row-binding/validation-results.json",
+        "bytes": 1161,
+        "sha256": "bfe4edec695c4435f552f384850fdd06e73fafb6ee04bb5c805cc19237cec776"
+      }
+    ],
+    "confidence": "HIGH for assembly/argument/node-field provenance. Existing native screenshot verifies visible row text only; synthetic rejection controls are not runtime node or callback evidence.",
+    "implementation": "Documented retained row binding only. No portable request emitter or selection adapter: callback argument and outgoing request are still unsupported. Viewer and presentation lifecycle unchanged.",
+    "open_boundary": {
+      "proven": "Known incoming dword reply ID is retained at node+0x10; distinct first argument (-1 at known dispatcher) is retained at node+0x14; displayed counter is independent. Wrapped fragments can share a reply ID.",
+      "not_exposed_by_scoped_pass": "No directly identified selection callback or outgoing payload with proven dataflow from these fields. This is a one-renderer scope limitation, NOT a claim that no selection consumer exists.",
+      "reopen_control": "New route: screenshot-gated runtime access observation of renderer-proven retained node+0x10/+0x14 during exactly one already-captured initial 0x3551 selection; capture the accessing instruction and actual values, not another recursive static chain.",
+      "next_runtime_gate": "Only a separate authorized USER_AWAY invocation. Before input require a renderer-store positive hit, matching arg2=0x3551, node+0x10=0x3551, node+0x14=0xFFFFFFFF and visible native initial row. Existing WOW64 write-watch/INT3 code is a reusable foundation, not a verified read-watch implementation. Validate read/write 4-byte access watch and full saved-debug-register/byte restoration before launch; stop on failed preconditions.",
+      "next_stop": "At most one native initial reply click; bound watch to 10 seconds after verified host press/release and at most four access hits total. Decode observed access and retain frames/context. If only redraw/cleanup or no relevant read, retain OPEN boundary; do not infer submission or recursively trace hit callers. No stage3, movement, identity, combat, travel or deferred-action work."
+    },
+    "validation": {
+      "focused": {
+        "command": "python -m unittest discover -s tests -p \"test_dialogue*.py\"",
+        "tests": 22,
+        "result": "OK",
+        "seconds": 5.595
+      },
+      "full_suite": {
+        "command": "python tests/run_all.py",
+        "tests": 189,
+        "result": "OK",
+        "seconds": 216.12
+      },
+      "evidence_validation": {
+        "command": "python tools/validate_evidence.py",
+        "evidence_files": 926,
+        "failures": 0
+      },
+      "bounded_probe": {
+        "command": "python runs/iteration579-reply-row-binding/verify_binding.py",
+        "result": "PASS",
+        "checks": [
+          "known Client.dll hash/image base",
+          "complete 841-byte / 246-instruction renderer",
+          "epilogue-based stack argument offsets",
+          "caller pushes and retained-field stores",
+          "numbering format literal",
+          "captured 0x3551 SDB text and screenshot hash",
+          "synthetic mismatched-ID rejection"
+        ]
+      },
+      "gui": "NOT_RUN: no UI or implementation behavior changed; inspected existing native positive-control screenshot, not a new GUI smoke",
+      "native_runtime": "NOT_RUN; no process launch, input, patch or disposable mutation",
+      "mutation_scope": "Synthetic node+0x10 altered from 0x3551 to 0x1E01 is rejected. This is a layout/control check, not live native node or native submission evidence."
+    }
   }
 }
