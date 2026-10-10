@@ -1,0 +1,30 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 689,
+  "milestone": "NPC dialogue opens on click in the open world: jealous-wife scene with a reply row",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 684), iteration 5 of 8",
+    "scope": "one slot8 load plus one NPC click with 4s/12s frames; no INT3"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration689-npc",
+    "manifest": "runs/iteration689-npc/runtime-observation.json",
+    "manifest_sha256": "4109ee3b1403f2e69d72ef2c0df07326f73d9466a0c871e4f6c08987427e3546",
+    "observer_source": "runs/iteration689-npc/npc.py",
+    "observer_source_sha256": "d106c29f293f2d4c37e9281cea413dcaf038d87010c0afa61c18bd90743abadc",
+    "status": "COMPLETED_NPC with cleanup_ok=true",
+    "click": [585, 335],
+    "dialogue_text": "Женщина: Парень, у меня очень ревнивый муж. Увидит нас вместе - убьет и тебя и меня... 1. Ладно, я пошел....",
+    "dialogue_translation": "Woman: Guy, my husband is very jealous. If he sees us together he will kill you and me... 1. OK, I am leaving...",
+    "dialogue_screenshot": "runs/iteration689-npc/screenshots/npc-post12s.png",
+    "dialogue_screenshot_sha256": "03ab815676c3d31e583354ea723d7ea7f9de4d723598ce6eaa6de8fb40d728a6",
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME first open-world NPC dialogue",
+    "exact_boundary": "NPC clicks open dialogues with reply rows, unlike ground/object clicks. The reply row ('1. Ладно, я пошел...') is selectable; the jealous-husband threat hints a combat-adjacent scene.",
+    "confidence": "HIGH."
+  },
+  "next_action": "690: select the reply row and observe the outcome; batch counter continues."
+}

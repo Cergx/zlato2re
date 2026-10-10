@@ -11246,5 +11246,16 @@
     "run_manifest_sha256": "fab8babc25a010a8bb51fbd85d1abe1296d51f9cb5a739e287afcec2c35b940e",
     "exact_boundary": "L1_2 has 10 travel exits and standing NPCs; NPC clicks and exit triggers are the next probes.",
     "next_action": "689: NPC click and/or exit-trigger probe in the L1_2 market; batch counter continues."
+  },
+  "RUNTIME_ITERATION689_NPC": {
+    "status": "PROVEN open-world NPC dialogue with reply row (jealous-wife scene)",
+    "iteration": 689,
+    "evidence_file": "evidence/product-iteration-689.json",
+    "evidence_file_sha256": "8507f62108f493b7a2a80926895fe039206b0b28325428702c3201a35aeb5956",
+    "run_id": "iteration689-npc",
+    "run_manifest": "runs/iteration689-npc/runtime-observation.json",
+    "run_manifest_sha256": "4109ee3b1403f2e69d72ef2c0df07326f73d9466a0c871e4f6c08987427e3546",
+    "exact_boundary": "NPC clicks open dialogues with reply rows, unlike ground/object clicks. The reply row ('1. Ладно, я пошел...') is selectable; the jealous-husband threat hints a combat-adjacent scene.",
+    "next_action": "690: select the reply row and observe the outcome; batch counter continues."
   }
 }
