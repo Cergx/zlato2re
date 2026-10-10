@@ -11540,5 +11540,13 @@
     },
     "remaining_open": "combat (no method); ruler function; travel-exit positions; reply quest effects; trade entry",
     "next_action": "none authorized; batch complete, no auto-extension."
+  },
+  "ASSESS_ITERATION717_PIVOT": {
+    "status": "Assessment: runtime blocked on all fronts; pivot to port consolidation",
+    "iteration": 717,
+    "evidence_file": "evidence/product-iteration-717.json",
+    "evidence_file_sha256": "e2c4f00e8379a3d1e10ebf8ff42a4eb408fbffb55639eec86a7fc7b62218a4ec",
+    "exact_boundary": "No further runtime probing without a new method; port consolidation is the grounded work.",
+    "next_action": "718: rendered exit overlay or adjacent port slice; batch counter persisted here."
   }
 }

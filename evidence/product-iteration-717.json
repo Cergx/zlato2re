@@ -1,0 +1,24 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 717,
+  "milestone": "Batch pivots to port consolidation: remaining runtime tracks need methods we lack",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 716), iteration 1 of 8",
+    "scope": "assessment only: no runtime this iteration"
+  },
+  "assessment": {
+    "combat": "BLOCKED: no hostile by marching/minimap/market/camp; attack icons silent",
+    "travel_exits": "BLOCKED: TDSC projection unmapped; hover/doorway silent",
+    "reply_effects": "BLOCKED: save-UI mouse path unmapped; keyboard out of contract",
+    "trade": "BLOCKED: merchant clicks move-only; entry unknown",
+    "port_direction": "consolidate open-world findings into the viewer: interaction matrix + travel exits + rendered L1_2/L106 scenes",
+    "first_slice": "rendered-scene exit overlay: travel exits plotted on the port's level render (static, verified against SEF data)"
+  },
+  "finding": {
+    "classification": "ASSESSMENT with pivot",
+    "exact_boundary": "No further runtime probing without a new method; port consolidation is the grounded work.",
+    "confidence": "HIGH."
+  },
+  "next_action": "718: rendered exit overlay or adjacent port slice; batch counter persisted here."
+}
