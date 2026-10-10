@@ -3916,7 +3916,7 @@
     "why": "the validator's lesson-loss guard compares the working state file against git HEAD. Once a lossy edit is COMMITTED, HEAD itself contains the loss and the comparison passes forever. These counters are the independent anchor: they live in the evidence file, only ever increase, and the validator requires the state file to meet or exceed them.",
     "state_max_lesson": 133,
     "state_lesson_count": 132,
-    "recorded_at_iteration": 673,
+    "recorded_at_iteration": 674,
     "iteration_557_note": "Iteration header advanced 556 -> 557 after one bounded positive-controlled FUN_120C8E68 consumer attempt ended at an OPEN runtime-populated vtable boundary and the first real-resource l1_3/Kotar port viewer passed headless and Tk observing smoke; lesson max/count unchanged.",
     "iteration_558_note": "Iteration header advanced 557 -> 558 after integration of the real-resource l93_4 PORT_ONLY viewer and an observing Tk/Desktop capture of its outside-to-placement text-candidate path; lesson max/count unchanged.",
     "iteration_560_note": "Iteration header advanced 559 -> 560 after the resource-backed static PORT_ONLY global-map preview passed its real Tk/Desktop smoke and full test suite; lesson max/count unchanged.",
@@ -4034,7 +4034,8 @@
     "iteration_670_note": "Iteration header advanced 669 -> 670 after slot1 loaded into an open world with no dialogue panel (first non-modal scene); modal metric invalid for this layout and two own cleanup-stub bugs recorded for the 671 fix. Game-side cleanup verified (HKCU/reset/orphans). Batch 2 of 8 complete. Lesson max/count unchanged.",
     "iteration_671_note": "Iteration header advanced 670 -> 671 after first native movement observed (slot1 open world, party displaces, camera pans). Exact cleanup/reset/inputs passed. Batch 3 of 8 complete. Lesson max/count unchanged.",
     "iteration_672_note": "Iteration header advanced 671 -> 672 after two-click redirect showed repeated motion with unresolved direction mapping. Exact cleanup/reset/inputs passed. Batch 4 of 8 complete. Lesson max/count unchanged.",
-    "iteration_673_note": "Iteration header advanced 672 -> 673 after member click showed Segh 80/80-50/50 tooltip with displacement while far-west click ignored. Exact cleanup/reset/inputs passed. Batch 5 of 8 complete. Lesson max/count unchanged."
+    "iteration_673_note": "Iteration header advanced 672 -> 673 after member click showed Segh 80/80-50/50 tooltip with displacement while far-west click ignored. Exact cleanup/reset/inputs passed. Batch 5 of 8 complete. Lesson max/count unchanged.",
+    "iteration_674_note": "Iteration header advanced 673 -> 674 after stepped clicks showed walking-swallow (party west-center; later steps no-op). Withdrew the 673 off-mesh hypothesis. Exact cleanup/reset/inputs passed. Batch 6 of 8 complete. Lesson max/count unchanged."
   },
   "cs_compiled_dialogue_format": {
     "status": "PROVEN_STATIC - it is a SERIALISED RECORD STREAM, not a virtual machine",

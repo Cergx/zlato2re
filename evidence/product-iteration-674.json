@@ -1,0 +1,29 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 674,
+  "milestone": "Clicks-while-walking are swallowed: party ends west-center, later steps show no further change",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 668), iteration 6 of 8",
+    "scope": "one slot1 load plus three stepped westward clicks with frame diffs; no INT3"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration674-stepwest",
+    "manifest": "runs/iteration674-stepwest/runtime-observation.json",
+    "manifest_sha256": "0a14c43a0726a2cd77a061b01a16465cd9ef5207586871db7fbd8c7e932db7e5",
+    "observer_source": "runs/iteration674-stepwest/stepwest.py",
+    "observer_source_sha256": "9378abae286c2b6cfe6e63bf2ebd1067322d6bf4e49eed5703415d1911a0ffc6",
+    "status": "COMPLETED_STEPWEST with cleanup_ok=true",
+    "steps": [{"click": [500, 420], "diff": 22.95, "moved": true}, {"click": [400, 440], "diff": 3.18, "moved": false}, {"click": [300, 460], "diff": 3.48, "moved": false}],
+    "final_frame": "runs/iteration674-stepwest/screenshots/step2-post.png",
+    "final_frame_sha256": "67798049b3b8cd547d41b6d512dd083e5d9731fe141dc416cc8a0e26333b0559",
+    "final_positions": "party west-center (white-shirt ~(320,445), pink ~(435,415), armored ~(345,535)); camera fixed",
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME with correction of prior hypothesis",
+    "exact_boundary": "The party reached west-center on click 1's path; clicks 2-3 while walking were swallowed (same input-busy pattern as the dialogue consumed-forever clicks). The 673 off-mesh/range hypothesis for (250,500) is therefore UNPROVEN — that click also followed a displacing click by 4s. No mesh boundary established.",
+    "confidence": "HIGH."
+  },
+  "next_action": "675+: arrival-settled single clicks for direction mapping, or close; batch counter continues."
+}

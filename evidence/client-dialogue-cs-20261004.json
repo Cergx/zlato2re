@@ -11079,5 +11079,16 @@
     "run_manifest_sha256": "f422ba7c93b267f23aa65d61aa10baf4715d90c8198b9667d421af6698e77fb0",
     "exact_boundary": "Clicks near the party move + reveal member stats; a far-west click is ignored (off-mesh or range-limited, undetermined). No clean select-vs-move split: member clicks also displace.",
     "next_action": "674+: range/mesh mapping with stepped clicks or another open-world task; batch counter continues."
+  },
+  "RUNTIME_ITERATION674_STEPWEST": {
+    "status": "PROVEN clicks-while-walking swallowed; 673 off-mesh hypothesis withdrawn",
+    "iteration": 674,
+    "evidence_file": "evidence/product-iteration-674.json",
+    "evidence_file_sha256": "79cf9921bd60f5c07fe088cbc5a38f4770e45b21f3b571bab8d8ea58ddb2603a",
+    "run_id": "iteration674-stepwest",
+    "run_manifest": "runs/iteration674-stepwest/runtime-observation.json",
+    "run_manifest_sha256": "0a14c43a0726a2cd77a061b01a16465cd9ef5207586871db7fbd8c7e932db7e5",
+    "exact_boundary": "The party reached west-center on click 1's path; clicks 2-3 while walking were swallowed (same input-busy pattern as the dialogue consumed-forever clicks). The 673 off-mesh/range hypothesis for (250,500) is therefore UNPROVEN — that click also followed a displacing click by 4s. No mesh boundary established.",
+    "next_action": "675+: arrival-settled single clicks for direction mapping, or close; batch counter continues."
   }
 }
