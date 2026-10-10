@@ -1,0 +1,22 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 701,
+  "milestone": "Slot2 (L106, 67 visited) assessed as the next survey target; page-I row 2 needs no pager",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 700), iteration 1 of 8",
+    "scope": "assessment only: no runtime this iteration"
+  },
+  "assessment": {
+    "candidate": "slot2: L106 candidate, 67 visited levels, hero 19788, checkpoint 3791/568 — second-most-progressed save",
+    "access": "page I row 2 at ~(210,322) (90px pitch from slot0 row 142); no pager navigation needed",
+    "hypothesis": "a late-game world area may hold hostiles, quest NPCs, or exits absent from the two surveyed areas",
+    "risks": "may be modal-locked like slot0 or empty like slot1 areas; selection gate + spawn survey decide"
+  },
+  "finding": {
+    "classification": "ASSESSMENT with concrete grounded route",
+    "exact_boundary": "Row coordinate inferred from the 90px pitch; the text-presence gate decides at runtime.",
+    "confidence": "MEDIUM."
+  },
+  "next_action": "702: slot2 load with spawn survey; batch counter persisted here."
+}

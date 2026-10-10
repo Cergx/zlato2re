@@ -11378,5 +11378,13 @@
     },
     "remaining_open": "combat (no target by any method); travel-exit ground positions; reply quest effects; trade entry",
     "next_action": "none authorized; batch complete, no auto-extension."
+  },
+  "ASSESS_ITERATION701_SLOT2": {
+    "status": "Assessment: slot2 (L106) survey route mapped, page-I row 2",
+    "iteration": 701,
+    "evidence_file": "evidence/product-iteration-701.json",
+    "evidence_file_sha256": "7ac9ff57304713c5cec38b7e68305efad51a790f24406d98723d91f2db8178e8",
+    "exact_boundary": "Row coordinate inferred from the 90px pitch; the text-presence gate decides at runtime.",
+    "next_action": "702: slot2 load with spawn survey; batch counter persisted here."
   }
 }
