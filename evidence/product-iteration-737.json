@@ -1,0 +1,59 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 737,
+  "milestone": "One slot8 ground click repositioned the L1_2 camera view; the mapped T57 candidate remains offscreen",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "fresh eight-iteration authorization; iteration 2 of 8",
+    "scope": "one no-INT3 slot8/L1_2 click on visually clear pavement, followed by at most 12 seconds of observation; no transition target click"
+  },
+  "implementation": {
+    "code_changed": false,
+    "runtime_save_changed": false,
+    "input": {
+      "action": "single left-button ground-move probe",
+      "client_point": [700, 360],
+      "screen_point": [709, 396],
+      "move_events": 6,
+      "down_events": 1,
+      "up_events": 1,
+      "hold_seconds": 0.35,
+      "target_candidate_clicked": false
+    },
+    "scene_registration": {
+      "source_scene": "L1_2",
+      "scale": 1.0,
+      "pre_input_origins": [[1280, 1148], [1284, 1152]],
+      "pre_input_roi_ncc": [0.788543, 0.844982],
+      "post_input_origins": [[1428, 1224], [1428, 1224]],
+      "post_input_roi_ncc": [0.800865, 0.839080],
+      "post_input_origin_disagreement_px": 0.0,
+      "negative_control_best_ncc": [0.287589, 0.272846],
+      "verified_for_both_frames": true
+    },
+    "camera_view_origin_delta_source_pixels": [148, 76],
+    "candidate_projection": {
+      "name": "L1_2_T57_enter_L1_3",
+      "source_coordinate": [3730, 261],
+      "pre_input": [2450, -887],
+      "post_input": [2302, -963],
+      "inside_native_viewport_after_input": false
+    },
+    "boundary": "The registered camera view changed after the one click. The target remains outside the viewport; no exit, transition, or handoff was observed. The moving party actor was not independently identified, so no player-movement claim is made."
+  },
+  "verification": {
+    "runtime_manifest": "runs/20261010T220742.074622Z-slot8-ground-move/runtime-observation.json",
+    "pre_input_frame": "runs/20261010T220742.074622Z-slot8-ground-move/screenshots/pre-input-30s.png",
+    "post_input_frame": "runs/20261010T220742.074622Z-slot8-ground-move/screenshots/post-input-12s.png",
+    "pre_registration": "runs/20261010T220742.074622Z-slot8-ground-move/alignment-pre-input-30s/registration.json",
+    "post_registration": "runs/20261010T220742.074622Z-slot8-ground-move/alignment-post-input-12s/registration.json",
+    "observation": "Three post-input frames at 3s, 8s, and 12s remain in the market scene; no dialogue panel or scene handoff appears. Post-input HUD text shows Vertas 21/21 health and energy.",
+    "cleanup": "Runtime manifest cleanup.ok=true; owned game/DXWnd processes were terminated only after path/PID ownership checks; process lists before reset and after reset were empty; HKCU was restored; disposable reset matched baseline with external_writes=false; authoritative game, DXWnd, and legacy signatures were unchanged. The only captured runtime-tree modifications were disposable DXWnd log/config artifacts. No INT3 or process-memory instrumentation was used."
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME_VIEW_REPOSITION_AFTER_GROUND_CLICK",
+    "confidence": "HIGH for the two-frame L1_2 registration and +148,+76 source-view-origin change; click causality is supported by the isolated single input and prior camera-pan observation. Party displacement and travel semantics remain UNKNOWN.",
+    "playable_boundary": "Travel remains disabled; T57 remains offscreen and was not clicked."
+  },
+  "batch_next": "Iteration 738 (batch 3/8): register the native minimap against packaged L1_2 in two separated areas with level/random controls. Click only in a later iteration if the target-to-minimap transform is independently verified; otherwise pivot to the known VK_UP camera pan."
+}

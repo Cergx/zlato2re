@@ -11757,5 +11757,15 @@
     "result": "Two disjoint slot8 L1_2 image regions registered to levels.pak at scale 1.0; source origins agree within 5.66px. T57 (3730,261) projects to (2450,-887), outside the 1024x768 view.",
     "boundary": "No exit click, native travel action, or handoff was observed; travel remains disabled.",
     "cleanup": "Runtime manifest cleanup.ok=true; disposable reset and immutable-input signatures passed; no INT3 or process-memory instrumentation used."
+  },
+  "RUNTIME_ITERATION737_SLOT8_GROUND_CLICK_PAN": {
+    "iteration": 737,
+    "product_evidence": "evidence/product-iteration-737.json",
+    "runtime_manifest": "runs/20261010T220742.074622Z-slot8-ground-move/runtime-observation.json",
+    "pre_registration": "runs/20261010T220742.074622Z-slot8-ground-move/alignment-pre-input-30s/registration.json",
+    "post_registration": "runs/20261010T220742.074622Z-slot8-ground-move/alignment-post-input-12s/registration.json",
+    "input": "one left-button click at client (700,360), hold 0.35s; no TDSC target click",
+    "result": "Validated L1_2 view origin shifted from (1280,1148) to (1428,1224); T57 remained offscreen at (2302,-963). No native travel handoff or party movement claim.",
+    "cleanup": "cleanup.ok=true; process lists empty before reset and after; HKCU restored; disposable reset matched baseline; authoritative and legacy input signatures unchanged."
   }
 }

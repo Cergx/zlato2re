@@ -45,5 +45,5 @@
     "confidence": "HIGH for scale and current source-view origin within the measured 5.66px ROI agreement; no native travel semantics are established.",
     "playable_boundary": "Travel remains disabled: the candidate is outside the viewport, and source-coordinate alignment does not prove a clickable exit or handoff."
   },
-  "batch_next": "Iteration 737 (batch 2/8): one bounded, held VK_RIGHT input from the settled slot8 scene, measured against both party/minimap and scene landmarks to distinguish party motion from camera pan. Do not repeat the pre-displayed-row watch/click route."
+  "batch_next": "Iteration 737 (batch 2/8): one bounded no-INT3 ground-move click on clear pavement at (700,360), toward but not onto the mapped offscreen T57 candidate; measure party and camera movement and stop at 12 seconds."
 }
