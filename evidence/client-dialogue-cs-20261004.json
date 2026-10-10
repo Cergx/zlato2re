@@ -11778,5 +11778,15 @@
     "result": "Both disjoint L1_2 regions match local map texture, but the corrected second attempt still has 97.53 source-pixel origin disagreement and its best scale is at the sweep boundary. No unique transform or minimap click coordinate established.",
     "pivot": "Do not retry minimap registration this batch; one bounded VK_UP camera-pan probe is next.",
     "cleanup": "Offline analysis only; no game, DXWnd, debugger, or instrumentation launched."
+  },
+  "RUNTIME_ITERATION739_SLOT8_VK_UP_NO_VIEW_SHIFT": {
+    "iteration": 739,
+    "product_evidence": "evidence/product-iteration-739.json",
+    "runtime_manifest": "runs/20261010T222945.794679Z-slot8-vk-up-camera-pan/runtime-observation.json",
+    "pre_registration": "runs/20261010T222945.794679Z-slot8-vk-up-camera-pan/alignment-pre-input-30s/registration.json",
+    "post_registration": "runs/20261010T222945.794679Z-slot8-vk-up-camera-pan/alignment-post-input-12s/registration.json",
+    "input": "one scan-code VK_UP (0x48) down/up pair; no extended-key flag; no minimap or target click",
+    "result": "Both verified L1_2 registrations estimate the same camera origins (1280,1148)/(1284,1152); T57 remains projected at (2450,-887), outside the viewport. No scene handoff or player-movement claim.",
+    "cleanup": "cleanup.ok=true; owned processes absent before reset and after; HKCU restored; disposable reset matched baseline with external_writes=false; authoritative and legacy input signatures unchanged; post-run GoldenLand/DXWnd inventory empty."
   }
 }

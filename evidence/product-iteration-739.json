@@ -1,0 +1,65 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 739,
+  "milestone": "A single VK_UP scan-code in the settled slot8 market left the registered L1_2 camera origin unchanged; the T57 candidate remains offscreen.",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "fresh eight-iteration authorization; iteration 4 of 8",
+    "scope": "load the existing slot8 save through gated menu input, capture settled L1_2 frames, send one VK_UP scan-code pair, and observe at 3/8/12 seconds; no minimap or target click"
+  },
+  "implementation": {
+    "code_changed": false,
+    "runtime_save_changed": false,
+    "input": {
+      "action": "single VK_UP camera-pan probe",
+      "scancode": "0x48",
+      "down_up_events": 2,
+      "extended_keyflag": false,
+      "hold_seconds": 0.0,
+      "slot8_selected": true,
+      "slot8_gate": {
+        "row0_mean": 134.459949,
+        "row1_mean": 139.118256,
+        "row1_dark_fraction": 0.073026
+      },
+      "minimap_clicked": false,
+      "target_candidate_clicked": false
+    },
+    "scene_registration": {
+      "source_scene": "L1_2",
+      "scale": 1.0,
+      "pre_input_origins": [[1280, 1148], [1284, 1152]],
+      "pre_input_roi_ncc": [0.787032, 0.859968],
+      "post_input_origins": [[1280, 1148], [1284, 1152]],
+      "post_input_roi_ncc": [0.797834, 0.835361],
+      "pre_origin_disagreement_px": 5.656854,
+      "post_origin_disagreement_px": 5.656854,
+      "negative_control_best_ncc": [0.300329, 0.285876],
+      "verified_for_both_frames": true
+    },
+    "camera_view_origin_delta_source_pixels": [0, 0],
+    "candidate_projection": {
+      "name": "L1_2_T57_enter_L1_3",
+      "source_coordinate": [3730, 261],
+      "pre_input": [2450, -887],
+      "post_input": [2450, -887],
+      "inside_native_viewport_after_input": false
+    },
+    "boundary": "The 12-second frame remains in the market with the same registered L1_2 view origin and no visible dialogue or handoff. Actor sprite positions differ, but the party actor is not independently identified; no player-movement claim is made."
+  },
+  "verification": {
+    "runtime_manifest": "runs/20261010T222945.794679Z-slot8-vk-up-camera-pan/runtime-observation.json",
+    "pre_input_frame": "runs/20261010T222945.794679Z-slot8-vk-up-camera-pan/screenshots/pre-input-30s.png",
+    "post_input_frame": "runs/20261010T222945.794679Z-slot8-vk-up-camera-pan/screenshots/post-input-12s.png",
+    "pre_registration": "runs/20261010T222945.794679Z-slot8-vk-up-camera-pan/alignment-pre-input-30s/registration.json",
+    "post_registration": "runs/20261010T222945.794679Z-slot8-vk-up-camera-pan/alignment-post-input-12s/registration.json",
+    "observation": "Captured post-input frames at 3, 8, and 12 seconds; the post-input 12-second screen is still the marketplace scene. Two disjoint source-view ROIs and negative-level controls verified the same L1_2 origin before and after the key.",
+    "cleanup": "Runtime manifest cleanup.ok=true; game and DXWnd were terminated only after disposable path/PID ownership checks; owned process lists were empty before reset and after reset; HKCU was restored; disposable reset matched baseline with external_writes=false; authoritative game, DXWnd, and legacy signatures were unchanged. Only disposable DXWnd log/config artifacts were captured. No INT3 or process-memory instrumentation was used. A post-run process inventory returned no GoldenLand.exe or dxwnd.exe."
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME_NO_CAMERA_VIEW_SHIFT_FROM_SLOT8_VK_UP",
+    "confidence": "HIGH for the unchanged two-ROI L1_2 camera origin in this slot8 state; this does not refute the earlier VK_UP pan in a different camera state and does not establish movement semantics.",
+    "playable_boundary": "Travel remains disabled; T57 remains outside the viewport and was not clicked."
+  },
+  "batch_next": "Iteration 740 (batch 5/8): use the grounded native inventory HUD control at client (35,650), whose prior hover displayed 'Инвентарь [I]', with one click and a bounded post-click observation. Verify an actual inventory panel before claiming the control opens it; no reply-row or travel-target click."
+}
