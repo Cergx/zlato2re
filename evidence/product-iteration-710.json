@@ -1,0 +1,32 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 710,
+  "milestone": "Bow-slot click changes nothing: no mode toggle, no cursor or label change",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 708), iteration 2 of 8",
+    "scope": "one slot2 load, bow click, patrol-area click with frames; no INT3"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration710-bow",
+    "manifest": "runs/iteration710-bow/runtime-observation.json",
+    "manifest_sha256": "437e2aa77180607892854139b8617f72f5d7600d5bd026087615f0d01786626b",
+    "observer_source": "runs/iteration710-bow/bow.py",
+    "observer_source_sha256": "1cf255b91079c5642dc01fffeb85d957633203fd8307f0ae5e4278fa62953726",
+    "status": "COMPLETED_BOW with cleanup_ok=true",
+    "bow_click": [170, 705],
+    "response_4s": {"diff": 26.09, "responded": true},
+    "target_click": [550, 345],
+    "target_10s": {"diff": 26.97, "moved": true},
+    "final_frame": "runs/iteration710-bow/screenshots/bow-post10s.png",
+    "final_frame_sha256": "5097ce847865fac0b46ccf144f7aa4b9fd5d77a012080331d310fdfc2df6ccbc",
+    "mode_check": "bow slot icon, ammo 20, crosshair cursor, damage label all identical pre/post; party walked to mid-camp",
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME negative: bow click is not a mode toggle",
+    "exact_boundary": "The bow slot may display-only (weapon already equipped). Attack input still unknown; melee-icon variant is the remaining adjacent probe.",
+    "confidence": "HIGH."
+  },
+  "next_action": "711: hammer-icon click variant, then close the attack-input thread; batch counter continues."
+}

@@ -11475,5 +11475,16 @@
     "evidence_file_sha256": "4678a8782c6dcd82f1ab0ad8ced4504c049cc078a83f90b3ac567026d6f1cb3b",
     "exact_boundary": "Attack input half of the 569 condition; target/HP halves still missing.",
     "next_action": "710: bow-icon click probe; batch counter persisted here."
+  },
+  "RUNTIME_ITERATION710_BOW": {
+    "status": "PROVEN bow click is not a mode toggle; attack input still unknown",
+    "iteration": 710,
+    "evidence_file": "evidence/product-iteration-710.json",
+    "evidence_file_sha256": "ef1f973d3fe8b90b08b5183e6b5187bed13ca20f4a8140d9146da46e74e764cb",
+    "run_id": "iteration710-bow",
+    "run_manifest": "runs/iteration710-bow/runtime-observation.json",
+    "run_manifest_sha256": "437e2aa77180607892854139b8617f72f5d7600d5bd026087615f0d01786626b",
+    "exact_boundary": "The bow slot may display-only (weapon already equipped). Attack input still unknown; melee-icon variant is the remaining adjacent probe.",
+    "next_action": "711: hammer-icon click variant, then close the attack-input thread; batch counter continues."
   }
 }
