@@ -11101,5 +11101,20 @@
     "run_manifest_sha256": "042714828e7ffa219dfad6ad67fe1c158a3842bbe91e70b564ce82613cc028e2",
     "exact_boundary": "Click-to-direction is correct in both legs; the 5.0 full-frame bar misses genuine small-party moves (4.28 for a ~150px 3-figure shift). Future probes need ROI-localized or lower bars. Arrival-settling by full-frame diff is confounded by the ~1.5 ambient floor.",
     "next_action": "676: batch close with verified cleanup and combined report; no auto-extension."
+  },
+  "BATCH_CLOSE_ITERATION676": {
+    "status": "Batch complete 8 of 8: open-world movement proven with direction mapping",
+    "iteration": 676,
+    "evidence_file": "evidence/product-iteration-676.json",
+    "evidence_file_sha256": "ffa43b72227e8ced7045d5d0fbb275c55e36153d957ce7650f06ad35399eecd6",
+    "cleanup": {
+      "disposable_reset": "passed, baseline hashes match, no external writes",
+      "run_manifests": "five runtimes cleanup_ok; 670 COMPLETED with game-side cleanup verified (HKCU/reset/orphans) despite cleanup_ok=false from own stub bugs",
+      "live_processes": "no GoldenLand.exe, no dxwnd.exe",
+      "validator": "to be run at record time",
+      "worktree": "only pre-existing user modifications plus batch commits; runs/ ignored"
+    },
+    "remaining_open": "combat (target+attack input in open world now reachable); travel-exit runtime; quest trigger; sink past-image",
+    "next_action": "none authorized; batch complete, no auto-extension."
   }
 }

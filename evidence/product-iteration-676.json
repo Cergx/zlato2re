@@ -1,0 +1,29 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 676,
+  "milestone": "Batch closed: open-world movement proven with direction mapping; dialogue era ended",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 668), iteration 8 of 8",
+    "scope": "batch close: cleanup verification, no new runtime"
+  },
+  "batch_combined": {
+    "669": "slot1-load route mapped (slot1 row 210,232)",
+    "670": "slot1 open-world spawn, no dialogue panel (cleanup stub bugs recorded, game-side clean)",
+    "671": "FIRST native movement (party displaces, camera pans)",
+    "672": "repeated motion; direction mapping open",
+    "673": "member tooltip Segh 80/80-50/50; far click ignored",
+    "674": "clicks-while-walking swallowed; off-mesh hypothesis withdrawn",
+    "675": "click-to-direction correct both legs; threshold + ambient corrections",
+    "model": "slot1 = playable open world: click-to-move with correct direction, member tooltips, walking-swallow input-busy; full-frame bars need ROI localization"
+  },
+  "cleanup_verification": {
+    "disposable_reset": "passed, baseline hashes match, no external writes",
+    "run_manifests": "five runtimes cleanup_ok; 670 COMPLETED with game-side cleanup verified (HKCU/reset/orphans) despite cleanup_ok=false from own stub bugs",
+    "live_processes": "no GoldenLand.exe, no dxwnd.exe",
+    "validator": "to be run at record time",
+    "worktree": "only pre-existing user modifications plus batch commits; runs/ ignored"
+  },
+  "remaining_open": "combat (target+attack input in open world now reachable); travel-exit runtime; quest trigger; sink past-image",
+  "next_action": "none authorized; batch complete, no auto-extension."
+}
