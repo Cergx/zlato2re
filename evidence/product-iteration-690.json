@@ -1,0 +1,31 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 690,
+  "milestone": "Reply selection closes the NPC dialogue cleanly back to the open market",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 684), iteration 6 of 8",
+    "scope": "one slot8 load, NPC click, reply-1 click with 4s/12s frames; no INT3"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration690-reply",
+    "manifest": "runs/iteration690-reply/runtime-observation.json",
+    "manifest_sha256": "a879077531cec610dc4757bc2998dc14f0347e31048e71965c95c37fb68f0977",
+    "observer_source": "runs/iteration690-reply/reply.py",
+    "observer_source_sha256": "9846b5eeae3be372e080580d67e0aa5dfb539b475583b2858bf609b6ab5e4859",
+    "status": "COMPLETED_REPLY with cleanup_ok=true",
+    "reply_click": [315, 565],
+    "response_4s": {"diff": 41.23, "responded": true},
+    "response_12s": {"diff": 0.56, "moved": false},
+    "final_frame": "runs/iteration690-reply/screenshots/reply-post12s.png",
+    "final_frame_sha256": "de330be690c8d6f54191285daf25767dc06fb54205c363c75330c3fb6e94fae0",
+    "final_positions": "dialogue panel gone; party north of the stalls (blue ~(490,300), purple ~(555,405), green ~(605,415)); new peasant figure ~(430,185)",
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME full NPC dialogue loop",
+    "exact_boundary": "Open-world NPC dialogue OPENS on NPC click and CLOSES on reply selection — a complete loop, unlike the terminal Kotar modal. Reply semantics (quest effect) unobserved.",
+    "confidence": "HIGH."
+  },
+  "next_action": "691+: next slice or close; batch counter continues."
+}

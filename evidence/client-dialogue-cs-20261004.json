@@ -11257,5 +11257,16 @@
     "run_manifest_sha256": "4109ee3b1403f2e69d72ef2c0df07326f73d9466a0c871e4f6c08987427e3546",
     "exact_boundary": "NPC clicks open dialogues with reply rows, unlike ground/object clicks. The reply row ('1. Ладно, я пошел...') is selectable; the jealous-husband threat hints a combat-adjacent scene.",
     "next_action": "690: select the reply row and observe the outcome; batch counter continues."
+  },
+  "RUNTIME_ITERATION690_REPLY": {
+    "status": "PROVEN full NPC dialogue loop: click opens, reply closes",
+    "iteration": 690,
+    "evidence_file": "evidence/product-iteration-690.json",
+    "evidence_file_sha256": "588a0b52211a8a34ee95eab6aca462c18ad8042421c00ba356e86c2e0666d2a7",
+    "run_id": "iteration690-reply",
+    "run_manifest": "runs/iteration690-reply/runtime-observation.json",
+    "run_manifest_sha256": "a879077531cec610dc4757bc2998dc14f0347e31048e71965c95c37fb68f0977",
+    "exact_boundary": "Open-world NPC dialogue OPENS on NPC click and CLOSES on reply selection — a complete loop, unlike the terminal Kotar modal. Reply semantics (quest effect) unobserved.",
+    "next_action": "691+: next slice or close; batch counter continues."
   }
 }
