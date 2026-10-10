@@ -10017,5 +10017,15 @@
     "selection_status": "NOT_RUN",
     "exact_boundary": "The retained row is re-read continuously by a display consumer (mov pair at 0x120A1D64/0x120A1D6B) while the panel is up. Any unconditional pre-input watch budget started while the row is displayed will overflow before a click. The selection value path remains OPEN; no click, callback, or request observation occurred.",
     "next_action": "Do NOT repeat the same pre-displayed-row watch-then-click sequence without a concrete new cause (charter: two materially equivalent failures would force a pivot; 580's gate failure and 582's overflow are already two). Next: a materially different grounded route — implement the incoming type-12 DialoguePresentation lifecycle slice with an observing regression, or observe the post-click transition without a pre-input retained-field watch."
+  },
+  "IMPL_ITERATION583_DIALOGUE_SEQUENCE_REGRESSION": {
+    "status": "PROVEN_STATIC lifecycle sequence with observing regression (native-byte-driven, mutation-verified)",
+    "iteration": 583,
+    "evidence_file": "evidence/product-iteration-583.json",
+    "evidence_file_sha256": "fd5325e64ce7353fbbc79f17ce3c8e8d56d1937cabe1496abb9fa520967eeab5",
+    "new_test": "tests/test_dialogue_presentation_sequence.py",
+    "verification": "1 test OK; existing tests/test_dialogue_presentation.py 6 tests OK (7 total)",
+    "mutation_red": "duplicate-id guard disabled (== cached_id and False): new sequence test FAILED as required; port file restored byte-identical (sha256 7a802e0a17146606651386e6bf500fd64b4040b3b7c7ed2d295b57b3032e967b, git status clean for replay/interaction.py)",
+    "next_action": "Batch iteration 3 of 3: grounded route per live outcome; no pre-displayed-row watch-then-click repeat without a concrete new cause."
   }
 }

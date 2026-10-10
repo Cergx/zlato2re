@@ -1,0 +1,28 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 583,
+  "milestone": "DialoguePresentation lifecycle sequence regression: native checkpoint chain drives DISPLAYED/DISPLAYED/DISPLAYED/UNCHANGED/CLEARED with RED/GREEN mutation proof",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "three-iteration batch, iteration 2 of 3",
+    "scope": "static implementation regression only; no native launch, no input, no new startup/watch work"
+  },
+  "contract": {
+    "native_basis": "PROVEN_RUNTIME incoming record chain: id1 phrase 0x40a2 (initial Kotar) -> id2 phrase 0x31a7 (stage-1) -> id3 phrase 0x31b3 (stage-2) -> id7 phrase 0 count 0 (captured CLEAR)",
+    "record_sources": ["evidence/scenarios/startup-kotar.json (native.type12_record, followup_checkpoint.type12_record, next_record_after_selection)", "evidence/scenarios/kotar-dialogue-clear.json (record_hex 0700000000000000000000000000000010000000)"],
+    "transitions": ["id1 -> DISPLAYED", "id2 -> DISPLAYED", "id3 -> DISPLAYED", "id3 duplicate -> UNCHANGED (no content re-resolve)", "id7 -> CLEARED (closed, caches at 7/7)"],
+    "gameplay_vs_playback": "The regression exercises actual state handling (cache updates, duplicate suppression, clear/close lifecycle) against the native checkpoint byte sequence, not text playback: the resolver only unwraps records the dispatcher already accepted, and duplicate/clear paths must never invoke content lookup. Text coverage stays with tools/scenario_oracle.py; this test owns the transition contract."
+  },
+  "verification": {
+    "new_test": "tests/test_dialogue_presentation_sequence.py",
+    "result_green": "1 test OK; existing tests/test_dialogue_presentation.py 6 tests OK (7 total)",
+    "mutation_red": "duplicate-id guard disabled (== cached_id and False): new sequence test FAILED as required; port file restored byte-identical (sha256 7a802e0a17146606651386e6bf500fd64b4040b3b7c7ed2d295b57b3032e967b, git status clean for replay/interaction.py)",
+    "mutation_note": "The AND->OR clear-predicate mutation is already proven RED by the existing 6-test suite (4 failures at iteration578); no native OR-discriminator fixture exists (all native records are both-nonzero or both-zero), so the new test proves the complementary axis (ordering/duplicates/lifecycle) instead of re-proving the same mutation.",
+    "changed_surface": "one new test file; zero production source edits"
+  },
+  "finding": {
+    "classification": "PROVEN_STATIC lifecycle sequence with observing regression (native-byte-driven, mutation-verified)",
+    "confidence": "HIGH for the transition contract on the recorded checkpoint chain; Server VM/tree traversal beyond this chain remains UNKNOWN."
+  },
+  "next_action": "Batch iteration 3 of 3: grounded route per live outcome; no pre-displayed-row watch-then-click repeat without a concrete new cause."
+}
