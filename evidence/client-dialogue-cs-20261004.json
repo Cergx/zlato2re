@@ -10788,5 +10788,16 @@
     "run_manifest_sha256": "f74dc0aa9a8136c954670aae434cf2c8ad459e1d9205b354c86613cd6f7e6864",
     "exact_boundary": "Whether the ground click moves the player is still unobserved; post-click frames never ran.",
     "next_action": "646: same design with slice-scoped predicate; batch counter persisted here."
+  },
+  "RUNTIME_ITERATION646_CLICKMOVE": {
+    "status": "PROVEN no motion from ground click while dialogue modal; movement generally open",
+    "iteration": 646,
+    "evidence_file": "evidence/product-iteration-646.json",
+    "evidence_file_sha256": "55e06060f2884f729523713df9342467ec652eaad785a06d4b2b740e58d762f3",
+    "run_id": "iteration646-clickmove2",
+    "run_manifest": "runs/iteration646-clickmove2/runtime-observation.json",
+    "run_manifest_sha256": "bcd0b986246d28b84f64e3330c62fec2b432db65fc28895a16d1c8e53bd61e96",
+    "exact_boundary": "The click was delivered but the dialogue panel was open; modal UI plausibly eats movement input. Untested: ground click with no dialogue open.",
+    "next_action": "647: ground click after the farewell sequence closes the panel; batch counter continues."
   }
 }

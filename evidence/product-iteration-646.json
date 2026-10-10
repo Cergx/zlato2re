@@ -1,0 +1,28 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 646,
+  "milestone": "Ground click during open dialogue produces no visible motion (frame diffs at noise floor over 15s)",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 644), iteration 2 of 8",
+    "scope": "one chain run plus a gated ground click with five timed full-frame diffs"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration646-clickmove2",
+    "manifest": "runs/iteration646-clickmove2/runtime-observation.json",
+    "manifest_sha256": "bcd0b986246d28b84f64e3330c62fec2b432db65fc28895a16d1c8e53bd61e96",
+    "observer_source": "runs/iteration646-clickmove2/clickmove2.py",
+    "observer_source_sha256": "ef4cd1ffe3ba9023663e39e297c0355dc6d8cdaff7a33b19772a8ba315813d8b",
+    "status": "COMPLETED_CLICKMOVE",
+    "ground_click": "SENT_AND_HOST_EDGES_VERIFIED at (512,300)",
+    "frame_diffs": [0.081, 0.085, 0.086, 0.195, 0.107],
+    "verdict": "moved=false; all diffs two orders below the 5.0 motion threshold",
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME scoped negative: no motion while dialogue is modal",
+    "exact_boundary": "The click was delivered but the dialogue panel was open; modal UI plausibly eats movement input. Untested: ground click with no dialogue open.",
+    "confidence": "HIGH for the modal case; movement generally still OPEN."
+  },
+  "next_action": "647: ground click after the farewell sequence closes the panel; batch counter continues."
+}
