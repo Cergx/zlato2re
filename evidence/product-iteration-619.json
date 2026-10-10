@@ -1,0 +1,22 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 619,
+  "milestone": "Quest-complete handler shares the answer-state globals with the dialogue answer path",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 618), iteration 1 of 8",
+    "scope": "static Capstone decode only; no runtime"
+  },
+  "static_proof": {
+    "method": "section-mapped Capstone decode of authoritative Server.dll",
+    "rs_questcomplete_140403DC": "id 0x7000000 family: gate 0x14038C6C, then call 0x140591B8([0x14089740]) on object [0x14088E04]; siblings call 0x14059030/0x14059F6C/0x1405A21C with ([0x14089748],[0x14089740])",
+    "linkage": "The same [0x14089740]/[0x14089748] globals feed both the D_Answer dispatch (613-616 chain) and quest completion — Server quest state and dialogue answer state are the same slots, not separate stores.",
+    "registration": "RS_QuestComplete name pushed at 0x14042BE8 with id 0x7000000 -> handler 0x140403DC, same table pattern as D_Answer"
+  },
+  "finding": {
+    "classification": "PROVEN_STATIC quest/answer state linkage with byte-backed decode",
+    "exact_boundary": "Callee bodies (0x140591B8 et al.) and global semantics beyond the linkage are not decoded.",
+    "confidence": "HIGH for the shared-slot linkage."
+  },
+  "next_action": "620+: decode a quest callee or consume the linkage in port quest-state modeling; batch counter persisted here."
+}

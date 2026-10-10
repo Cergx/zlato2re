@@ -10454,5 +10454,13 @@
       "working_tree": "only pre-existing user modifications plus untracked reference/ remain; no batch files left uncommitted"
     },
     "remaining_blocker": "Sink+0x1C body past the Server image boundary, outgoing non-UDP request semantics, and Server/player/quest/save effects are unknown. Next work needs fresh authorization."
+  },
+  "STATIC_ITERATION619_QUEST_LINKAGE": {
+    "status": "PROVEN_STATIC: quest completion shares answer-state globals [0x14089740/48] with dialogue path",
+    "iteration": 619,
+    "evidence_file": "evidence/product-iteration-619.json",
+    "evidence_file_sha256": "fd2fc34df710b2f3c9eee733bc363b2dec8d5b4288aa13e317878f8f11c0ea17",
+    "exact_boundary": "Callee bodies (0x140591B8 et al.) and global semantics beyond the linkage are not decoded.",
+    "next_action": "620+: decode a quest callee or consume the linkage in port quest-state modeling; batch counter persisted here."
   }
 }
