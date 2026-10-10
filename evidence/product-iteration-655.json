@@ -1,0 +1,27 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 655,
+  "milestone": "Ported the static travel graph: 300 per-level exits, L1_3→L1_2 pinned",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 652), iteration 3 of 8",
+    "scope": "implementation only: one module, one test, one floor entry; no runtime this iteration"
+  },
+  "implementation": {
+    "module": "replay/travel.py",
+    "module_sha256": "a5ff4d2ae68b6b06426f3b1026a18d46826eb04f584b312794a1823e984fc3f1",
+    "test": "tests/test_travel.py",
+    "test_sha256": "bf7614203efe0219b266417309113a6e7a3307a0aa3a2f22f82027415bcd53d1",
+    "runner": "tests/run_all.py",
+    "runner_sha256": "61623f7512fb638fe24fed2c872807c3831f7405a7d8c631167a0af83cc6d885",
+    "capability": "load_exits() over levels.pak: 300 (level, script) exits across 181 levels plus 99 globalmap hooks; 175 distinct scripts; L1_3 exits once to L1_2 at L1_2_e_L1_3",
+    "test_results": "4 tests OK; floor registered at 4",
+    "no_speculation": "static graph only; no transfer executed, no reachability or gating claimed"
+  },
+  "finding": {
+    "classification": "IMPLEMENTATION with consumer (replay viewer travel)",
+    "exact_boundary": "Per-target identity where duplicate basenames differ follows the census same-level preference, not a native contract.",
+    "confidence": "HIGH."
+  },
+  "next_action": "656+: next slice; batch counter continues."
+}

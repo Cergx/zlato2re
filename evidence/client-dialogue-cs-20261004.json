@@ -10889,5 +10889,15 @@
     "run_manifest_sha256": "f9c6614e025a3cebb4a7c6aab12c38ad04959e552e9d4036f1d7b56afe7d2f25",
     "exact_boundary": "The 0x3AAD branch is unreachable by clicking: initial-row-0x3551 is the sole record-emitting native click. Native reply submission value path stays OPEN only for the initial chain.",
     "next_action": "655+: next spine slice; batch counter continues."
+  },
+  "IMPL_ITERATION655_TRAVEL": {
+    "status": "Implemented read-only travel graph with L1_3 exit pinned",
+    "iteration": 655,
+    "evidence_file": "evidence/product-iteration-655.json",
+    "evidence_file_sha256": "826dc9cccc4cc1e2d5004dc8371c02d9f4973d5da64e4f76518c6e46079ef01d",
+    "module": "replay/travel.py",
+    "module_sha256": "a5ff4d2ae68b6b06426f3b1026a18d46826eb04f584b312794a1823e984fc3f1",
+    "exact_boundary": "Per-target identity where duplicate basenames differ follows the census same-level preference, not a native contract.",
+    "next_action": "656+: next slice; batch counter continues."
   }
 }
