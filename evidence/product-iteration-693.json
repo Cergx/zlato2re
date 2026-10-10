@@ -1,0 +1,22 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 693,
+  "milestone": "Husband-stakeout assessed: re-click plus linger to test repeat dialogue and husband spawn",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 692), iteration 1 of 8",
+    "scope": "assessment only: no runtime this iteration"
+  },
+  "assessment": {
+    "threat": "woman warns her jealous husband will kill the party if seen together; husband never visible in any market frame",
+    "design": "slot8 load -> NPC click (585,335) -> reply click (315,565) -> 30s linger with frames (husband spawn?) -> re-click woman (repeat dialogue?) -> frames",
+    "outcomes": "husband spawn = combat-adjacent event; repeat dialogue = Kotar_povtor analogue; neither = threat is flavor text",
+    "risks": "NPC positions consistent across loads so far; linger may show nothing (informative negative)"
+  },
+  "finding": {
+    "classification": "ASSESSMENT with concrete grounded route",
+    "exact_boundary": "Single run, four screenshots decide repeat/spawn/flavor.",
+    "confidence": "MEDIUM."
+  },
+  "next_action": "694: husband-stakeout run; batch counter persisted here."
+}

@@ -11294,5 +11294,13 @@
     },
     "remaining_open": "combat (husband threat untested; attack input unknown); travel-exit runtime in L1_2; quest effects of replies",
     "next_action": "none authorized; batch complete, no auto-extension."
+  },
+  "ASSESS_ITERATION693_STAKEOUT": {
+    "status": "Assessment: husband-stakeout (re-click + linger) route mapped",
+    "iteration": 693,
+    "evidence_file": "evidence/product-iteration-693.json",
+    "evidence_file_sha256": "83808e70df6bbd10877f2600b492ca86d6a7b6b405cb68889ee60eea03b51fbb",
+    "exact_boundary": "Single run, four screenshots decide repeat/spawn/flavor.",
+    "next_action": "694: husband-stakeout run; batch counter persisted here."
   }
 }
