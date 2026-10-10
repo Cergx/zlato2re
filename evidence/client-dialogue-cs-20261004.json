@@ -10572,5 +10572,13 @@
       "quest_tests": "test_save_vars 4 OK + test_quest_progress 3 OK"
     },
     "remaining_blocker": "Native quest-transition observation (live quest firing), sink+0x1C body, outgoing request semantics, Server/player/save effects. Next work needs fresh authorization."
+  },
+  "STATIC_ITERATION629_SINK_BOUNDARY": {
+    "status": "PROVEN_STATIC boundary: bridge sink host-installed; +0x1C needs live vtable read",
+    "iteration": 629,
+    "evidence_file": "evidence/product-iteration-629.json",
+    "evidence_file_sha256": "e73347ecf5b1888d19020d16f8e849b0aab2397b65ed75b3b77eb73d92f25427",
+    "exact_boundary": "Sink+0x1C target identity requires a live-host vtable read; flagged as a runtime observation, not pursued now.",
+    "next_action": "630+: runtime vtable read or port work; batch counter persisted here."
   }
 }

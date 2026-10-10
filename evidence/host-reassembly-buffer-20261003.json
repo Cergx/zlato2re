@@ -3916,7 +3916,7 @@
     "why": "the validator's lesson-loss guard compares the working state file against git HEAD. Once a lossy edit is COMMITTED, HEAD itself contains the loss and the comparison passes forever. These counters are the independent anchor: they live in the evidence file, only ever increase, and the validator requires the state file to meet or exceed them.",
     "state_max_lesson": 133,
     "state_lesson_count": 132,
-    "recorded_at_iteration": 628,
+    "recorded_at_iteration": 629,
     "iteration_557_note": "Iteration header advanced 556 -> 557 after one bounded positive-controlled FUN_120C8E68 consumer attempt ended at an OPEN runtime-populated vtable boundary and the first real-resource l1_3/Kotar port viewer passed headless and Tk observing smoke; lesson max/count unchanged.",
     "iteration_558_note": "Iteration header advanced 557 -> 558 after integration of the real-resource l93_4 PORT_ONLY viewer and an observing Tk/Desktop capture of its outside-to-placement text-candidate path; lesson max/count unchanged.",
     "iteration_560_note": "Iteration header advanced 559 -> 560 after the resource-backed static PORT_ONLY global-map preview passed its real Tk/Desktop smoke and full test suite; lesson max/count unchanged.",
@@ -3989,7 +3989,8 @@
     "iteration_625_note": "Iteration header advanced 624 -> 625 after landing the port BT_VARS reader with an exact two-slot regression and RED/GREEN proof; unblocks quest-modeling structurally. Batch 3 of 8 complete. Lesson max/count unchanged.",
     "iteration_626_note": "Iteration header advanced 625 -> 626 after a ten-slot census mapped flag semantics (flags=1 active states, flags=2 exactly alk+Kotar_povtor everywhere) with a RED/GREEN regression. Batch 4 of 8 complete. Lesson max/count unchanged.",
     "iteration_627_note": "Iteration header advanced 626 -> 627 after landing the quest_progress port contract with a real-slot regression and RED/GREEN proof; satisfies the 621 structural prerequisite. Batch 5 of 8 complete. Lesson max/count unchanged.",
-    "iteration_628_note": "Iteration header advanced 627 -> 628 to close the batch early (folds 629-630): no owned processes, disposable reset clean, 974 evidence files 0 failures, 5 batch commits coherent. Var-table track complete end to end. No auto-extension. Lesson max/count unchanged."
+    "iteration_628_note": "Iteration header advanced 627 -> 628 to close the batch early (folds 629-630): no owned processes, disposable reset clean, 974 evidence files 0 failures, 5 batch commits coherent. Var-table track complete end to end. No auto-extension. Lesson max/count unchanged.",
+    "iteration_629_note": "Iteration header advanced 628 -> 629 after scans showed the bridge object has 44 in-image reads but only a teardown null-write, with the +0x1C sink pattern repeating generically; sink resolution needs a live read. No runtime. New 8-iteration batch 1 of 8 complete (counter persisted here). Lesson max/count unchanged."
   },
   "cs_compiled_dialogue_format": {
     "status": "PROVEN_STATIC - it is a SERIALISED RECORD STREAM, not a virtual machine",

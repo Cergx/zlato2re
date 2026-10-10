@@ -1,0 +1,22 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 629,
+  "milestone": "Bridge sink is host-installed: only in-image write is teardown null; sink+0x1C resolution needs runtime",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 628), iteration 1 of 8",
+    "scope": "static scans only; export-table re-derivation abandoned as low-value (prior evidence: one export per DLL)"
+  },
+  "static_proof": {
+    "method": "byte scans + section-mapped decode of authoritative Server.dll",
+    "refs_1407F9A0": "44 text refs, all reads (mov ecx,[...]/push [...]); single in-image write is teardown null at 0x140307A9 (mov dword ptr [0x1407F9A0], 0)",
+    "sink_pattern_repeats": "0x14024191 calls [eax+0x1C] with a different string (0x1408F6F4) — a generic property-set sink family, not a dialogue-specific target",
+    "conclusion": "The bridge object is installed by the host (via GetServerAPI return path); its vtable contents, including sink+0x1C, are runtime-only. Static resolution stops here by evidence, not by effort."
+  },
+  "finding": {
+    "classification": "PROVEN_STATIC boundary with byte-backed scans (teardown write + sink-family repeat)",
+    "exact_boundary": "Sink+0x1C target identity requires a live-host vtable read; flagged as a runtime observation, not pursued now.",
+    "confidence": "HIGH for the boundary."
+  },
+  "next_action": "630+: runtime vtable read or port work; batch counter persisted here."
+}
