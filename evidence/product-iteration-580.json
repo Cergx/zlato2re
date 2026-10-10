@@ -1,0 +1,136 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 580,
+  "milestone": "Bounded retained Kotar reply-row runtime observation; stopped at the live screenshot gate",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "external_loop": "disabled",
+    "scope": "one bounded runtime attempt; no additional trial or iteration"
+  },
+  "watch_prevalidation": {
+    "status": "PASS",
+    "run": "runs/iteration580-reply-row-watch/watch-selftest.json",
+    "sha256": "f3519b40f7f16ad514b971c0504e6340a55fcfe74ab4ac6cdac74a5aba90e2c0",
+    "harness_source": "runs/iteration580-reply-row-watch/prevalidate_watch.py",
+    "harness_source_sha256": "a6069630a1af26da54e3a4f6cb9c71a907e4bbf45cc3166f0727bff4253a03e2",
+    "controlled_process": {
+      "path": "runs/iteration580-reply-row-watch/watch_control_x86.exe",
+      "sha256": "fd12f14eccb62628ded44a24f0173691efaaf1e2b9d8425dbba579b0cddba737",
+      "bitness": 32,
+      "watched_address": "0x036D0000",
+      "watch_length": 4,
+      "watch_access": "read/write",
+      "watch_tid": 25268,
+      "debug_event_tid_at_attach": 21780,
+      "read_control": {
+        "instruction_bytes": "a100006d03",
+        "eip_after": "0x036E0005",
+        "eax": "0x13572468",
+        "dr6": "0xffff0ff1"
+      },
+      "write_control": {
+        "instruction_bytes": "a300006d03",
+        "eip_after": "0x036E000A",
+        "eax": "0x13572468",
+        "dr6": "0xffff0ff1"
+      },
+      "original_debug_registers_restored": true,
+      "patched_code_bytes": "none"
+    }
+  },
+  "runtime_attempt": {
+    "run_id": "iteration580-reply-row-watch",
+    "manifest": "runs/iteration580-reply-row-watch/runtime-observation.json",
+    "manifest_sha256": "d342d18689a2d32db8f1bef7866d49cebdffed3fedd64b4219fd6de51ecf0a33",
+    "observer_source": "runs/iteration580-reply-row-watch/runtime_observation.py",
+    "observer_source_sha256": "b7a48fb2c09bd0b6aac48a3c47db8b0527df8c65ae779de3ff8a9cce000f73d4",
+    "manifest_sha256_covers": "The runtime manifest as written before this committed summary; no later manual mutation.",
+    "status": "NOT_RUN / PREREQUISITE_FAILED",
+    "runtime_launched": true,
+    "reply_selection": "NOT_RUN",
+    "host_check": "PASS",
+    "prelaunch_disposable_reset": {
+      "status": "PASS",
+      "baseline_hashes_match": true,
+      "external_writes": false
+    },
+    "process_identity": {
+      "game_pid": 23200,
+      "game_path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe",
+      "dxwnd_pid": 21036,
+      "dxwnd_path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.exe",
+      "window": {
+        "class": "GX-Class",
+        "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+        "client_size": [1024, 768]
+      },
+      "client_dll": {
+        "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Client.dll",
+        "base": "0x12000000",
+        "image_size": 1441792,
+        "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+        "identity_gate": "PASS"
+      }
+    },
+    "live_row_prerequisite": {
+      "status": "FAIL",
+      "frame": "runs/iteration580-reply-row-watch/screenshots/step-002-dialogue-row.png",
+      "frame_sha256": "91e4149d7d7dfa9fa9233448948cbfd5e69ced22086688f3e7f387ec09068639",
+      "frame_size": [1024, 768],
+      "reference_frame": "runs/20261009T042700Z-type12-wndproc-stackfix-d0e2a551/screenshots/step-002-kotar-dialogue.png",
+      "reference_sha256": "879e0c75eedd89bc94e02456160855383d2472c4f61f030854b6b82dc36bfcf7",
+      "mean_gray_diff": 29.633649190266926,
+      "configured_threshold": 15.0,
+      "visual_review": "Current image shows the world scene and HUD without the Kotar dialogue panel or visible '1. Я слушаю.' row; the reference gate correctly failed.",
+      "live_row_gate_screenshot": "NOT_CAPTURED",
+      "row_pointer_and_current_fields": "NOT_PERSISTED: the run manifest does not contain the candidate-node snapshot because the reference-image gate aborted first.",
+      "watch_state": "The cleanup record says the runtime watch had been armed; this does not establish a screenshot-verified live row or a selection consumer."
+    },
+    "selection_trial": {
+      "status": "NOT_RUN / PREREQUISITE_FAILED",
+      "selection_input_sent": false,
+      "host_press_release_edges": [],
+      "preinput_baseline": "NOT_STARTED",
+      "postinput_accesses": [],
+      "selection_value_or_request": "UNKNOWN; no click, callback, or request observation occurred"
+    }
+  },
+  "cleanup": {
+    "debugger_detached": true,
+    "watch_thread_id": 4800,
+    "watch_restore_reason": "final-debug-break",
+    "original_debug_registers_exactly_restored": {
+      "DR0": "0x0",
+      "DR1": "0x0",
+      "DR2": "0x0",
+      "DR3": "0x0",
+      "DR6": "0x0",
+      "DR7": "0x0"
+    },
+    "patched_site_readbacks": {
+      "0x120A16E6": {"expected": "89", "readback": "89", "exact_match": true},
+      "0x120A17D1": {"expected": "89", "readback": "89", "exact_match": true}
+    },
+    "owned_game_and_dxwnd_terminated": true,
+    "owned_orphans_absent": true,
+    "hkcu_restored": true,
+    "postrun_disposable_reset": {
+      "status": "PASS",
+      "baseline_hashes_match": true,
+      "external_writes": false
+    },
+    "immutable_input_integrity": {
+      "authoritative_zlato2": {"file_count": 68, "sha256": "1c2c00d4b67ca6c206b04a79c8dccda659ca185dfda95822714ef2964c6ce54d", "unchanged": true},
+      "authoritative_dxwnd": {"file_count": 2612, "sha256": "978630957bf05373d86ff7c6e035a374615731821c2760733fd849cbde109f89", "unchanged": true},
+      "legacy_zlato2": {"file_count": 76078, "sha256": "181a9ade0a0de312522605200b5816f3c741380736432a600a60900dfb875e80", "unchanged": true}
+    },
+    "overall_cleanup": "PASS"
+  },
+  "finding": {
+    "classification": "PREREQUISITE_FAILED, NOT a negative selection result",
+    "exact_boundary": "No current screenshot proved the 0x3551 retained node was the visible initial Kotar row. The run did not pass the screenshot gate, so no baseline, click, host input edges, or retained-field access observation was made. The watch self-test validates the experiment harness only.",
+    "native_reply_selection_or_submission": "OPEN / UNKNOWN",
+    "confidence": "HIGH for the harness positive control, runtime binary identity, screenshot-gate failure, and cleanup; no runtime selection conclusion."
+  },
+  "next_action": "Before any future separately authorized reply-row selection attempt, establish a fresh disposable startup that visibly reaches the initial Kotar '1. Я слушаю.' dialogue row and capture the live renderer node plus current +0x10/+0x14 values in the same screenshot-gated record. This run reached a world/HUD-only frame and did not persist the candidate node record; do not reuse a pointer, send a click, or infer selection/submission from this attempt."
+}
