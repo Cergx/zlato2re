@@ -152,6 +152,24 @@ def type12_dialogue_keys(record):
     return phrase_key, reply_keys
 
 
+def quest_progress(var_rows):
+    """Progress-relevant quest state from BT_VARS rows (name, value, flags).
+
+    Native contract: evidence/product-iteration-626.json (ten-slot census).
+    Returns Kotar repeat count, the active *state set (flags=1), and the
+    (LastPhrase, LastAnswer) SDB keys. Pure query over load_vars output;
+    not Server VM execution.
+    """
+    by_name = dict((name, (value, flags)) for name, value, flags in var_rows)
+    kotar = by_name.get('Kotar_povtor', (0.0, None))[0]
+    active = sorted(name for name, (_, flags) in by_name.items()
+                    if flags == 1 and name.endswith('_state'))
+    last_phrase = by_name.get('LastPhrase', (0.0, None))[0]
+    last_answer = by_name.get('LastAnswer', (0.0, None))[0]
+    return {'kotar_povtor': kotar, 'active_states': active,
+            'last_phrase_key': int(last_phrase), 'last_answer_key': int(last_answer)}
+
+
 class DialoguePresentation:
     """One Client-like presentation scope, not the Server VM.
 

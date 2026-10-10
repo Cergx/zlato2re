@@ -1,0 +1,20 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 627,
+  "milestone": "Quest-progress port contract landed: quest_progress queries over BT_VARS rows with RED/GREEN proof",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 622), iteration 5 of 8",
+    "scope": "one helper + one regression test; saves read-only"
+  },
+  "contract": {
+    "implementation": "replay/interaction.py quest_progress(var_rows): Kotar_povtor count, active *_state set (flags=1), LastPhrase/LastAnswer int keys",
+    "regression": "tests/test_quest_progress.py: slot0 live keys (0x3b2f/0x3583) + Kotar 1.0, slot1 Kotar 6.0, empty-rows defaults",
+    "verification": "3 tests OK; key-swap mutation FAILED as required; GREEN restored after stale-bytecode false alarm cleared; saves never written"
+  },
+  "finding": {
+    "classification": "PORT BEHAVIORAL CONTRACT with observing regression (native-byte-driven, mutation-verified)",
+    "confidence": "HIGH."
+  },
+  "next_action": "628+: batch close; the 621 prerequisite is now structurally satisfied."
+}

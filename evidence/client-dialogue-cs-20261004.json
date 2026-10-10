@@ -10535,5 +10535,14 @@
     "evidence_file_sha256": "f61d5c67aa3a7321276b688687576d1074344a857fedc696da75aa3d2f555458",
     "regression": "tests/test_save_vars.py::test_flags2_marks_counter_vars_in_every_slot",
     "next_action": "627+: quest-state contract atop the reader, or batch close."
+  },
+  "IMPL_ITERATION627_QUEST_CONTRACT": {
+    "status": "PORT CONTRACT: quest_progress queries with RED/GREEN proof",
+    "iteration": 627,
+    "evidence_file": "evidence/product-iteration-627.json",
+    "evidence_file_sha256": "319f6939a27e678f86ceb4e3aec321e6164920a251b57cc1a6cb84ae04272987",
+    "implementation": "replay/interaction.py quest_progress",
+    "new_test": "tests/test_quest_progress.py",
+    "next_action": "628+: batch close; the 621 prerequisite is now structurally satisfied."
   }
 }
