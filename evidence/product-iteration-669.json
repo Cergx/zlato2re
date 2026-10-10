@@ -1,0 +1,23 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 669,
+  "milestone": "Slot1-load route mapped from the proven slot0-load evidence; load menu rows measured",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 668), iteration 1 of 8",
+    "scope": "assessment only: no runtime this iteration"
+  },
+  "assessment": {
+    "load_path": "open load menu (770,235) -> select slot row -> activate (618,693), from evidence/native-save-load-slot0-20261010.json",
+    "slot_rows": "7 rows/page, pages I-IV; slot0 row center y=142; row pitch ~90px; slot1 row target (210,232)",
+    "slot1": "RL_5 candidate, 114 visited levels, hero 51359; mid-game save, may spawn without the modal dialogue",
+    "hypothesis": "slot0 runs are fresh spawns (Kotar modal auto-opens); a slot1 load may spawn in the open world, unlocking movement/travel/combat observation",
+    "risk": "slot1 may equally open modal-adjacent (RL_5 candidate showed actors/portraits); selection highlight must gate before activate"
+  },
+  "finding": {
+    "classification": "ASSESSMENT with concrete grounded route",
+    "exact_boundary": "Row pitch is measured from one screenshot (~90px); the selection-highlight gate decides at runtime.",
+    "confidence": "MEDIUM."
+  },
+  "next_action": "670: slot1 load run with selection gate, post-load modal check, conditional movement probe; batch counter persisted here."
+}

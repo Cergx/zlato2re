@@ -11027,5 +11027,13 @@
     },
     "remaining_open": "dialogue exit via keyboard/out-of-range (untestable in contract); active-slot advancer; sink past-image; quest trigger; combat spine",
     "next_action": "none authorized; batch complete, no auto-extension."
+  },
+  "ASSESS_ITERATION669_SLOT1LOAD": {
+    "status": "Assessment: slot1-load route mapped, slot1 row (210,232), modal-bypass hypothesis",
+    "iteration": 669,
+    "evidence_file": "evidence/product-iteration-669.json",
+    "evidence_file_sha256": "b3e2d1b3c50daa794eef5793f8ad75019cbb7ce7f96895a81677e8cc3d835b78",
+    "exact_boundary": "Row pitch is measured from one screenshot (~90px); the selection-highlight gate decides at runtime.",
+    "next_action": "670: slot1 load run with selection gate, post-load modal check, conditional movement probe; batch counter persisted here."
   }
 }
