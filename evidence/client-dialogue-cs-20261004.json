@@ -10952,5 +10952,16 @@
     },
     "remaining_open": "dialogue exit variants; active-slot advancer; sink past-image; quest-transition trigger; combat spine",
     "next_action": "none authorized; batch complete, no auto-extension."
+  },
+  "RUNTIME_ITERATION661_LONGCLOSE": {
+    "status": "PROVEN no timed dialogue exit: panel bit-identical 300s post-farewell",
+    "iteration": 661,
+    "evidence_file": "evidence/product-iteration-661.json",
+    "evidence_file_sha256": "803b5a11522b93b7b1d2328d284b5c634851d9d630cf3b9bdf18a3096799204f",
+    "run_id": "iteration661-longclose",
+    "run_manifest": "runs/iteration661-longclose/runtime-observation.json",
+    "run_manifest_sha256": "d8a9586102aa283e8076751bed72b3da867cdcf92a4b08a23b703170db786971",
+    "exact_boundary": "The farewell panel is a terminal state under all observed inputs and time. Dialogue exit now exhausted except keyboard (out of contract) and walking out of range (blocked by modal).",
+    "next_action": "662+: next spine slice; batch counter persisted here."
   }
 }

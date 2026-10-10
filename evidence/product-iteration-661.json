@@ -1,0 +1,29 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 661,
+  "milestone": "Dialogue never closes on its own: panel bit-identical for 5 minutes after farewell, counters frozen",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 660), iteration 1 of 8",
+    "scope": "one working chain plus farewell click with eight timed panel means over 300s"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration661-longclose",
+    "manifest": "runs/iteration661-longclose/runtime-observation.json",
+    "manifest_sha256": "d8a9586102aa283e8076751bed72b3da867cdcf92a4b08a23b703170db786971",
+    "observer_source": "runs/iteration661-longclose/longclose.py",
+    "observer_source_sha256": "fdd68ae7b682b9b5a5e4d354760032a56efd96e29d72d99f554ace459e8b3b0a",
+    "status": "COMPLETED_LONGCLOSE",
+    "farewell_click": "SENT_AND_HOST_EDGES_VERIFIED at (255,678)",
+    "panel_means": [142.854, 142.854, 142.854, 142.854, 142.854, 142.854, 142.854, 142.854],
+    "verdict": "panel_closed=false; means bit-identical across 300s",
+    "counter_windows": "all four snapshots identical (active slots 3)",
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME negative: no timed dialogue exit exists",
+    "exact_boundary": "The farewell panel is a terminal state under all observed inputs and time. Dialogue exit now exhausted except keyboard (out of contract) and walking out of range (blocked by modal).",
+    "confidence": "HIGH."
+  },
+  "next_action": "662+: next spine slice; batch counter persisted here."
+}
