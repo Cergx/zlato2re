@@ -3,6 +3,10 @@
 `--play` defaults to real l1_3 resources and captured Kotar checkpoints.
 `--play l93_4` exposes the PORT_ONLY interaction path. V toggles a static
 inventory preview; the map button opens a static PORT_ONLY global-map view.
+A separate PORT_ONLY viewport pan (h/j/k/l or the pan buttons) moves only the
+world view: terrain, actors and the port sprite share one transform, while
+player coordinates, HUD, dialogue and controls stay in screen space. Exact
+native crop/step/bounds are NOT proven by this control.
 Levels with SEF `scr_inv` entries expose a read-only linked inventory-resource
 preview; this does not establish merchant, ownership, or transaction semantics.
 The save-slot browser reads configured authoritative saves and displays verified
@@ -32,7 +36,73 @@ KEYMAP = {
     'up': (0, -1),
 }
 
+# VIEWPORT-ONLY keys, deliberately distinct from KEYMAP above. The runtime
+# observation is a native VK_UP pan, but the port's arrow keys already drive
+# the PORT_ONLY debug player and rebinding them would fuse the view transform
+# to player coordinates, which the NEXT forbids. These keys move the view only.
+PAN_KEYMAP = {
+    'h': (-1, 0),
+    'l': (1, 0),
+    'k': (0, -1),
+    'j': (0, 1),
+}
+
 SUB_X, SUB_Y = 24, 18
+VIEWPORT_STEP = 16
+_VIEWPORT_FRACTION_NUMERATOR = 4
+_VIEWPORT_FRACTION_DENOMINATOR = 5
+
+
+def viewport_geometry(image_size):
+    """Return the PORT_ONLY crop size and maximum source-pixel offset."""
+    width, height = (int(value) for value in image_size)
+    if width < 1 or height < 1:
+        raise ValueError('viewport image dimensions must be positive')
+    crop_width = max(
+        1, width * _VIEWPORT_FRACTION_NUMERATOR //
+        _VIEWPORT_FRACTION_DENOMINATOR)
+    crop_height = max(
+        1, height * _VIEWPORT_FRACTION_NUMERATOR //
+        _VIEWPORT_FRACTION_DENOMINATOR)
+    return crop_width, crop_height, width - crop_width, height - crop_height
+
+
+def clamp_viewport_offset(image_size, offset):
+    """Clamp the independent viewport origin to its PORT_ONLY scene bounds."""
+    _crop_width, _crop_height, max_x, max_y = viewport_geometry(image_size)
+    x, y = (int(value) for value in offset)
+    return min(max(x, 0), max_x), min(max(y, 0), max_y)
+
+
+def crop_viewport(image, offset):
+    """Apply one shared PORT_ONLY world-view transform, preserving frame size.
+
+    The central 80% crop is nearest-neighbour enlarged back to the original
+    frame dimensions. Terrain, actors, and the viewer's designated port sprite
+    are already in one composed image, so all receive exactly the same
+    transform. HUD, dialogue, and controls are overlaid afterwards and remain
+    screen-space. No native camera geometry or parity is claimed.
+    """
+    from PIL import Image
+    crop_width, crop_height, _max_x, _max_y = viewport_geometry(image.size)
+    x, y = clamp_viewport_offset(image.size, offset)
+    crop = image.crop((x, y, x + crop_width, y + crop_height))
+    return crop.resize(image.size, Image.Resampling.NEAREST)
+
+
+def _viewport_status(image_size, offset):
+    _crop_width, _crop_height, max_x, max_y = viewport_geometry(image_size)
+    x, y = clamp_viewport_offset(image_size, offset)
+    return ('PORT_ONLY viewport: central 80%% crop resized to frame; '
+            'step=%d frame px; offset=(%d,%d), bounds=(0..%d,0..%d). '
+            'Scene/player state is unchanged. The displayed cutout is the '
+            'viewer-designated port sprite; native player identity UNKNOWN.'
+            % (VIEWPORT_STEP, x, y, max_x, max_y))
+
+
+def _pan_viewport_offset(image_size, offset, dx, dy):
+    x, y = clamp_viewport_offset(image_size, offset)
+    return clamp_viewport_offset(image_size, (x + dx, y + dy))
 
 
 def apply_keys(player, keys):
@@ -57,8 +127,9 @@ def _player_sprite(engine_resources=None):
         engine_resources.read('engineres\\hero_generator\\main.bmp'))
 
 
-def compose(scene, player, sprite, scale=1, debug=False):
-    """Compose real level actors and an optional port-controlled player."""
+def compose(scene, player, sprite, scale=1, debug=False,
+            viewport_offset=None):
+    """Compose world actors and an optional port sprite, then crop the view."""
     import io
     from PIL import Image, ImageDraw
     base = Image.open(io.BytesIO(scene.lightmap_bytes)).convert('RGB')
@@ -79,6 +150,8 @@ def compose(scene, player, sprite, scale=1, debug=False):
     if scale and scale != 1:
         out = out.resize((out.width // scale, out.height // scale),
                          Image.NEAREST)
+    if viewport_offset is not None:
+        out = crop_viewport(out, viewport_offset)
     return out
 
 
@@ -99,14 +172,16 @@ def _wrap_dialogue(lines, font, width):
 
 
 def compose_with_dialogue(scene, player, sprite, lines, scale=1,
-                          box=(12, 12, 1010, 235), speaker=None):
-    """Render supplied text and an optional name label.
+                          box=(12, 12, 1010, 235), speaker=None,
+                          viewport_offset=None):
+    """Render a screen-space dialogue overlay after the optional world crop.
 
     Source semantics are caller-owned: l1_3 supplies recorded checkpoint pages;
     l93_4 supplies PORT_ONLY text candidates.
     """
     from PIL import ImageDraw
-    img = compose(scene, player, sprite, scale)
+    img = compose(scene, player, sprite, scale,
+                  viewport_offset=viewport_offset)
     if lines:
         font = _ui_font()
         d = ImageDraw.Draw(img)
@@ -206,7 +281,7 @@ def walk_from_outside_reach(scene, seed, direction='left'):
 def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
          dialogue_pages=(), port_only_seed=None, port_only_text=(),
          levels_pak=None, scripts_pak=None, persons_pak=None):
-    """Open the viewer; l93_4 interaction and inventory display are PORT_ONLY."""
+    """Open viewer; viewport and l93_4 interaction behavior are PORT_ONLY."""
     import tkinter
     from PIL import Image, ImageDraw, ImageTk
 
@@ -232,6 +307,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             scripts_pak, engine_resources)
     sprite = _player_sprite(engine_resources)
     player = Player(scene, start[0], start[1])
+    frame_width = scene.width if scale == 1 else scene.width // scale
+    frame_height = scene.height if scale == 1 else scene.height // scale
+    viewport_size = (frame_width, frame_height)
+    _crop_width, _crop_height, max_view_x, max_view_y = viewport_geometry(
+        viewport_size)
+    viewport = {'offset': (max_view_x // 2, max_view_y // 2)}
     state = {
         'done': False, 'dialogue_index': None, 'port_only_active': False,
         'port_only_speaker': None, 'walking': False,
@@ -251,8 +332,6 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     label = tkinter.Label(root)
     label.pack()
     holder = {}
-    frame_width = scene.width if scale == 1 else scene.width // scale
-    frame_height = scene.height if scale == 1 else scene.height // scale
     dialogue_max_height = 330 if dialogue_pages else 235
     dialogue_box = (
         12, 12, max(24, min(1010, frame_width - 12)),
@@ -285,6 +364,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                   'tests/actions, and native transparency/stacking are '
                   'unsupported; no saved-state parity is claimed.'),
             wraplength=max(260, frame_width)).pack()
+
+    viewport_status_label = tkinter.Label(
+        root, text=_viewport_status(viewport_size, viewport['offset']),
+        wraplength=max(260, frame_width))
+    viewport_status_label.pack()
+    viewport_controls = tkinter.Frame(root)
 
     inventory_status_label = tkinter.Label(
         root, text='', wraplength=max(260, frame_width))
@@ -751,17 +836,20 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     text='Select captured reply: %s' % edge[1])
                 if not dialogue_reply_button.winfo_manager():
                     dialogue_reply_button.pack(before=spell_button)
+        viewport_offset = viewport['offset']
         if port_only_mode and state['port_only_active']:
             img = compose_with_dialogue(
                 scene, player, sprite, port_only_text, scale, dialogue_box,
-                speaker=state['port_only_speaker'])
+                speaker=state['port_only_speaker'],
+                viewport_offset=viewport_offset)
         elif index is not None:
             page = dialogue_pages[index]
             img = compose_with_dialogue(
                 scene, player, sprite, page['lines'], scale, dialogue_box,
-                speaker=page['speaker'])
+                speaker=page['speaker'], viewport_offset=viewport_offset)
         else:
-            img = compose(scene, player, sprite, scale)
+            img = compose(scene, player, sprite, scale,
+                          viewport_offset=viewport_offset)
         img = _overlay_static_hud(img, static_hud_layer)
         if state['inventory_visible']:
             panel = inventory_preview_image()
@@ -784,11 +872,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             else:
                 overlay_y = img.height - 20
             overlay = (
-                'PORT_ONLY/UNSUPPORTED — arrows: debug step / Run: approach / Q: quit'
+                'PORT_ONLY/UNSUPPORTED — arrows: debug step / h j k l: pan view / Run: approach / Q: quit'
                 if port_only_mode else
-                ('RECORD_BACKED/LIMITED — arrows: debug nudge / D: replay Kotar / Q: quit'
+                ('RECORD_BACKED/LIMITED — arrows: debug nudge / h j k l: pan view / D: replay Kotar / Q: quit'
                  if dialogue_pages else
-                 'PORT VIEW — arrows: debug nudge / Q: quit'))
+                 'PORT VIEW — arrows: debug nudge / h j k l: pan view / Q: quit'))
             ImageDraw.Draw(img).text(
                 (8, overlay_y), overlay + '  (%d,%d)' % (player.x, player.y),
                 fill=(255, 255, 0))
@@ -798,6 +886,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         root.update_idletasks()
         root.update()
         root.focus_force()
+
+    def pan_viewport(dx, dy):
+        if state['walking'] or state['done']:
+            return
+        old_offset = viewport['offset']
+        viewport['offset'] = _pan_viewport_offset(
+            viewport_size, old_offset, dx, dy)
+        viewport_status_label.configure(
+            text=_viewport_status(viewport_size, viewport['offset']))
+        if viewport['offset'] != old_offset:
+            refresh()
 
     def update_port_proximity():
         from interaction import nearest_person, nearest_placement
@@ -911,6 +1010,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             toggle_inventory()
         elif port_only_mode and key in ('return', 'r'):
             run_port_only_approach()
+        elif key in PAN_KEYMAP:
+            pan_dx, pan_dy = PAN_KEYMAP[key]
+            pan_viewport(pan_dx * VIEWPORT_STEP, pan_dy * VIEWPORT_STEP)
         elif key in KEYMAP:
             player.step(*KEYMAP[key])
             if port_only_mode:
@@ -918,6 +1020,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             refresh()
 
     root.bind_all('<Key>', on_key)
+    for text, dx, dy in (
+            ('Pan view left', -VIEWPORT_STEP, 0),
+            ('Pan view right', VIEWPORT_STEP, 0),
+            ('Pan view up', 0, -VIEWPORT_STEP),
+            ('Pan view down', 0, VIEWPORT_STEP)):
+        tkinter.Button(
+            viewport_controls, text=text,
+            command=lambda dx=dx, dy=dy: pan_viewport(dx, dy)).pack(
+                side='left')
+    viewport_controls.pack()
     if port_only_mode:
         tkinter.Button(
             root, text='Run PORT_ONLY approach path',
@@ -954,14 +1066,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     output_dir = _project_output_dir(out_dir)
     os.makedirs(output_dir, exist_ok=True)
     _overlay_static_hud(
-        compose(scene, player, sprite, scale), static_hud_layer).save(
-            os.path.join(output_dir, 'play_start.png'))
+        compose(scene, player, sprite, scale,
+                viewport_offset=viewport['offset']),
+        static_hud_layer).save(os.path.join(output_dir, 'play_start.png'))
     refresh()
     root.mainloop()
     final_frame = holder.get('frame')
     if final_frame is None:
         final_frame = _overlay_static_hud(
-            compose(scene, player, sprite, scale), static_hud_layer)
+            compose(scene, player, sprite, scale,
+                    viewport_offset=viewport['offset']),
+            static_hud_layer)
     final_frame.save(os.path.join(output_dir, 'play_last.png'))
     return player
 

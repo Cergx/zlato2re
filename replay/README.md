@@ -26,6 +26,20 @@ selectable, and this viewer remains `RECORD_BACKED / LIMITED`, not a dialogue
 VM. Other reply branches and dialogue VM/state behavior are unsupported. `D`
 replays the initial page; “Quit viewer” (or `Q`) exits.
 
+### PORT_ONLY viewport pan
+
+The viewer has four separate pan buttons and `H/J/K/L` keyboard controls.
+They apply a bounded central-80% crop resized with nearest-neighbour
+interpolation after terrain, resource actors, and the viewer-designated port
+sprite have been composed. The crop applies one transform to that whole world
+image; it does not change actor/player coordinates or gameplay state. The
+static HUD, captured dialogue, and Tk controls are layered in screen space and
+remain fixed. Arrow keys remain the separate PORT_ONLY debug-player nudge.
+The 16-frame-pixel step, crop fraction, and bounds are PORT_ONLY choices; this
+control does not claim native camera parity or prove the port sprite is the
+native controlled actor.
+
+
 The `l1_3` viewer also shows a static `PORT_ONLY` HUD layer from
 `scripts\\ui\\gpanel_new.scr`: visible bottom-band objects with script top
 coordinates `>= 630`, their recovered rectangles, and the first exact-size

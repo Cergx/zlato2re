@@ -8315,5 +8315,185 @@
     },
     "decision": "No right-button input was sent because two required preconditions failed. This is not a right-click no-displacement result; native player movement remains UNKNOWN/PORT_ONLY.",
     "reopen_gate": "Reopen movement discrimination only after a fresh restored frame directly verifies the selected point is walkable floor and a direct saved-state/HUD-to-world-actor identity link is available."
+  },
+  "PRODUCT_ITERATION_574_PORT_ONLY_VIEWPORT_PAN": {
+    "classification": {
+      "implementation": "PORT_ONLY; viewport crop is independent of Player and entity world coordinates",
+      "native_parity": "UNKNOWN; no claim of native camera transform, step, bounds, or direction parity",
+      "player_identity": "UNKNOWN; viewer-designated port sprite is not proven to be the native controlled actor"
+    },
+    "implementation_files": [
+      "replay/input_play.py",
+      "replay/README.md",
+      "tests/test_viewport.py",
+      "tests/run_all.py"
+    ],
+    "contract": {
+      "scene_transform": "central 80% crop, resized to the frame; shared by terrain/world actors and the viewer-designated sprite",
+      "screen_layers": "dialogue/HUD/Tk controls remain screen-space",
+      "controls": "HJKL and four pan buttons alter viewport only; arrow keys retain existing debug player nudge",
+      "step": "16 frame pixels per button/key press",
+      "bounds": "crop dimensions; horizontal 0..70, vertical 0..53 in tested l1_3 frame",
+      "unsupported": [
+        "native camera parity",
+        "player identity",
+        "movement semantics",
+        "collision/pathfinding"
+      ]
+    },
+    "observing_gui_smoke": {
+      "run_id": "20261010T072748Z-iter574-viewport-pan",
+      "path": "runs/20261010T072748Z-iter574-viewport-pan",
+      "mode": "real-resource l1_3, GUI viewer only; game_launched=false",
+      "checkpoint": "captured Kotar initial page -> verified 0x31A7 phrase -> verified 0x31AD stage-1 reply -> verified stage-2 phrase; unverified stage-2 replies not selectable",
+      "pan_offsets": {
+        "before": [
+          35,
+          26
+        ],
+        "after_one_right": [
+          51,
+          26
+        ],
+        "right_bound": [
+          70,
+          26
+        ],
+        "tested_max": [
+          70,
+          53
+        ]
+      },
+      "scene_world_sha256_stable": "2186291b575d6a9680a3108293b7cabfcfacd20fb2a85f25297b997ea27f53ff",
+      "viewer_player_world_xy_before_after": [
+        [
+          2088,
+          1566
+        ],
+        [
+          2088,
+          1566
+        ]
+      ],
+      "loaded_person_records_unchanged": true,
+      "opaque_hud_pixels_fixed": true,
+      "dialogue_fixed_during_pan": true,
+      "pan_controls_fixed": true,
+      "captures": [
+        {
+          "kind": "window",
+          "path": "runs/20261010T072748Z-iter574-viewport-pan/before-pan-window.png",
+          "sha256": "43db13476dabfc517c8cde0813ea18f6b62cfe8d3f367760e72426b56ff1d903",
+          "size": [
+            378,
+            851
+          ]
+        },
+        {
+          "kind": "frame",
+          "path": "runs/20261010T072748Z-iter574-viewport-pan/before-pan-frame.png",
+          "sha256": "ea2a042d3a27f54b0ce6a12c2c2f117d20e11f1c7b6e8b74d03eee37f61dd5b3",
+          "size": [
+            352,
+            265
+          ]
+        },
+        {
+          "kind": "window",
+          "path": "runs/20261010T072748Z-iter574-viewport-pan/after-pan-window.png",
+          "sha256": "fa26cfaf70dade8404d1f3c1401b0d1fe079576724df5500e5bbf826643d7c31",
+          "size": [
+            378,
+            851
+          ]
+        },
+        {
+          "kind": "frame",
+          "path": "runs/20261010T072748Z-iter574-viewport-pan/after-pan-frame.png",
+          "sha256": "00ace375d7d92584abbd07182e313ade1af2b92793564e2058d7b15357312ae4",
+          "size": [
+            352,
+            265
+          ]
+        },
+        {
+          "kind": "window",
+          "path": "runs/20261010T072748Z-iter574-viewport-pan/right-bound-window.png",
+          "sha256": "874abd5ebbfed9d75622db79ff95b9d58867f1170f7c6262970bde5233be3c42",
+          "size": [
+            378,
+            851
+          ]
+        },
+        {
+          "kind": "frame",
+          "path": "runs/20261010T072748Z-iter574-viewport-pan/right-bound-frame.png",
+          "sha256": "f22c233ec9dc454965e6b7ba43519e037a21d304679b68840ebfaefbe816b099",
+          "size": [
+            352,
+            265
+          ]
+        }
+      ],
+      "clean_exit": "Quit viewer button invoked; smoke process exited successfully"
+    },
+    "clear_scene_smoke": {
+      "run_id": "20261010T073219Z-iter574-viewport-scene",
+      "path": "runs/20261010T073219Z-iter574-viewport-scene",
+      "mode": "l93_4 PORT_ONLY real-resource GUI; game_launched=false",
+      "offset_before_after": [
+        [
+          36,
+          27
+        ],
+        [
+          52,
+          27
+        ]
+      ],
+      "source_scene_sha256_unchanged": "de8586f2e8748f7593873328f1e2c71d6efe38a27a3b86ff865ee4896b2a1fcf",
+      "player_world_xy_before_after": [
+        [
+          1029,
+          1461
+        ],
+        [
+          1029,
+          1461
+        ]
+      ],
+      "person_records_unchanged": true,
+      "controls_fixed": true,
+      "window_captures": [
+        {
+          "path": "runs/20261010T073219Z-iter574-viewport-scene/before-pan-window.png",
+          "sha256": "3cdec862f342cb50def7a5ba880b73c4c2e132a6af2a39d0ad2c4ed428c6657b",
+          "size": [
+            378,
+            721
+          ]
+        },
+        {
+          "path": "runs/20261010T073219Z-iter574-viewport-scene/after-pan-window.png",
+          "sha256": "0ff7336db14be23da8205a8787c0d10c9479dcee2e90a95d56cff6d82d5ad961",
+          "size": [
+            378,
+            721
+          ]
+        }
+      ],
+      "clean_exit": "Quit viewer button invoked; successful process exit"
+    },
+    "verification": {
+      "focused": "python -m unittest tests/test_viewport.py tests/test_dialogue.py tests/test_render_debug.py tests/test_ui_panel.py: 37 tests passed",
+      "mutation": "temporarily replaced viewport crop with identity; shared-transform regression failed as expected (centroid delta 20 px)",
+      "full_suite": "python tests/run_all.py: 182 tests passed; every discovered test file had a recorded floor",
+      "evidence_validator": "python tools/validate_evidence.py: 926 evidence files, zero failures; includes iteration-574 header high-water match and lesson-count guard"
+    },
+    "identity_boundary": {
+      "previous_right_click_trial": "NOT_RUN / PREREQUISITE_FAILED; preserved, no retry or movement inference",
+      "missing_link": "native controlled actor identity linking a BT_HERO/profile/selected portrait or runtime-controlled actor to one exact BT_ENTS entity/resource/world coordinate",
+      "reopen_route": "first inspect only slot0 BT_HERO and L1_3 BT_PNAME-nested BT_ENTS for an explicit stable ID/reference join; positive controls are existing slot0 parser/tag-boundary evidence and exact L1_3 roster/resource control. If no link exists, one screenshot-gated portrait-selection observation must expose a stable selected actor ID/resource reference that joins exactly one rendered BT_ENTS entity. Stop at first failed join; no appearance/order/proximity inference. Only after identity and a fresh proven floor point may a new movement trial be considered."
+    }
   }
 }
