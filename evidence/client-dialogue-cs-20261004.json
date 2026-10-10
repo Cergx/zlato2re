@@ -10731,5 +10731,13 @@
     "run_manifest_sha256": "552875f343610194ea5c4d78cf0adb918f64bf8e248f8bb7d40234ed8190f37e",
     "exact_boundary": "Queue [ecx+0x2CC]==1 means no queued node pending at these stages; when [ecx+0x2CC]==0 the enqueue pushes [0x14089740] and calls 0x14043CF8. Whoever zeroes the counter/flag (quest completion) unblocks the Server reply flow; that writer census is static and still open.",
     "next_action": "641: static writer census of counter [0x14089744] (who writes it) via section-mapped scan; batch counter continues."
+  },
+  "STATIC_ITERATION641_COUNTER_WRITERS": {
+    "status": "PROVEN counter is an indexed array with 2/3 writers in a type-dispatch loop; no zero writer",
+    "iteration": 641,
+    "evidence_file": "evidence/product-iteration-641.json",
+    "evidence_file_sha256": "ba982a0dc9bf91f6d9b54daee8db7fd35bfce45c14fa2d592f26536c14c5af8f",
+    "exact_boundary": "Counter semantics: per-entry state 2 (plain) vs 3 (kind-0x16/quest-linked); D_Answer's enqueue fires only when the entry's slot reads 0. The 3 observed at runtime is the quest-linked state, consistent with an active Kotar dialogue.",
+    "next_action": "642+: observe a quest-transition run or close; batch counter continues."
   }
 }

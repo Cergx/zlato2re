@@ -1,0 +1,26 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 641,
+  "milestone": "Counter is an indexed array: a type-dispatch loop writes 2/3 per entry kind; nothing writes 0 there",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 636), iteration 5 of 8",
+    "scope": "static section-mapped census plus targeted disassembly; no runtime this iteration"
+  },
+  "static_work": {
+    "method": "absolute-address census of 0x14089744/0x14088DE8/0x14089740/0x14089748 across .text/.text1 via tools.pe_map section mapping, then Capstone decode around counter hits",
+    "writers": [
+      {"va": "0x14039074", "insn": "mov dword ptr [edx+0x14089744], 2", "context": "entry kind != 0x16/0x17/0x18 fallthrough; edx = esi*8 scaled"},
+      {"va": "0x14039218", "insn": "mov dword ptr [ebp+0x14089744], 3", "context": "after vtable call [edx+4] on entry +0x48 quest object"},
+      {"va": "0x14039258", "insn": "mov dword ptr [esi*8+0x14089744], 3", "context": "entry kind == 0x16 branch; also stores entry +0x48 to [esi*8+0x14089740]"}
+    ],
+    "loop_shape": "dispatch over entries [edi+esi*4+0x18], kind dword at entry+0x3C compared against 0x16/0x17/0x18; sibling float stores land in [..+0x14089740] (the arg slot base, same scaling)",
+    "no_zero_writer": "no site in .text/.text1 writes 0 to the counter array; the D_Answer zero-gate is fed only by the loop's initial/untouched state or by runtime paths outside this loop"
+  },
+  "finding": {
+    "classification": "PROVEN_STATIC writer census with exact write sites",
+    "exact_boundary": "Counter semantics: per-entry state 2 (plain) vs 3 (kind-0x16/quest-linked); D_Answer's enqueue fires only when the entry's slot reads 0. The 3 observed at runtime is the quest-linked state, consistent with an active Kotar dialogue.",
+    "confidence": "HIGH."
+  },
+  "next_action": "642+: observe a quest-transition run or close; batch counter continues."
+}
