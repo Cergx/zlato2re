@@ -1,0 +1,26 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 640,
+  "milestone": "Dialog object located at 0x0404F458 (constant); +0x2CC reads 0x1 as a flag and the enqueue gate stays at counter=3",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 636), iteration 4 of 8",
+    "scope": "one two-click chain run with staged dialog-object plain-memory snapshots (no Server INT3)"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration640-dialogobj",
+    "manifest": "runs/iteration640-dialogobj/runtime-observation.json",
+    "manifest_sha256": "552875f343610194ea5c4d78cf0adb918f64bf8e248f8bb7d40234ed8190f37e",
+    "observer_source": "runs/iteration640-dialogobj/dialogobj.py",
+    "observer_source_sha256": "8d6e36a1e39f3eb2a7ccdac30c972a8f632abf826dcaa49bba80c380d695b574",
+    "status": "COMPLETED_DIALOGOBJ",
+    "snapshots": {"dialog_object": "0x404f458 at all stages", "queue_head_+0x2CC": "0x1 at all stages (a flag, no node to walk)", "counter_0x14089744": "0x3 at all stages"},
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME stability with corrected offset semantics",
+    "exact_boundary": "Queue [ecx+0x2CC]==1 means no queued node pending at these stages; when [ecx+0x2CC]==0 the enqueue pushes [0x14089740] and calls 0x14043CF8. Whoever zeroes the counter/flag (quest completion) unblocks the Server reply flow; that writer census is static and still open.",
+    "confidence": "HIGH."
+  },
+  "next_action": "641: static writer census of counter [0x14089744] (who writes it) via section-mapped scan; batch counter continues."
+}
