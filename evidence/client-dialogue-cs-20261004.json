@@ -10198,5 +10198,13 @@
     "run_manifest_sha256": "1d9cddf230870a6eeed1b2f822496be3f28553769b1940ed2e2530a16a5aa1c5",
     "exact_boundary": "The direct revealed-row click route is closed. The point-matched gate fix itself is verified and retained. Next grounded route must not be another (255,740) click variant.",
     "next_action": "598: bounded static slice — trace the WndProc-to-reply-click routing to answer why consumed presses yield no dispatcher record (directly relevant observable contract, no new runtime)."
+  },
+  "STATIC_ITERATION598_CLICK_ROUTING": {
+    "status": "PROVEN_STATIC: single-clicks fall through WndProc to DefWindowProcA; consumer is elsewhere",
+    "iteration": 598,
+    "evidence_file": "evidence/product-iteration-598.json",
+    "evidence_file_sha256": "2ce4814611f5304c573e2537f2e0b20dfaa0077cb217b7e255e75f0acd15f577",
+    "exact_boundary": "Does not identify the actual consumer or the stall site; reframes where to look (consumer-side, not WndProc-side). No claim about which function consumes clicks.",
+    "next_action": "599: bounded consumer-side probe design or port work; 600 closes the batch."
   }
 }

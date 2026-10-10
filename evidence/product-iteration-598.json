@@ -1,0 +1,24 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 598,
+  "milestone": "Static proof: single-clicks fall through Client WndProc to DefWindowProcA; reply consumption routes elsewhere",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 592), iteration 6 of 8",
+    "scope": "static Capstone decode only; no runtime, no edits to prior evidence"
+  },
+  "static_proof": {
+    "method": "section-mapped Capstone decode of authoritative Client.dll via tools/pe_map.py va2off",
+    "wndproc_entry": "0x120c99d8 (file offset 0xc99d8): push edi/esi/ebp/ebx; EDI=[esp+0x18]=uMsg",
+    "buttondown_routing": "No cmp/je arm matches 0x0201 (WM_LBUTTONDOWN). Double-clicks 0x203/0x206/0x209 route via global [0x121112F0]+0x90 vtable+0x08; 0x0201 skips that branch (test/je chain at 0x120c9a69-0x120c9a7e falls to 0x120c9a81 on null).",
+    "default_path": "0x120c9a81: pushes (hwnd,uMsg,wParam,lParam) then call dword ptr [0x120F5238] (file offset 0xf5238).",
+    "slot_identity": "0x120F5238 file content 0xf6a0a = import name RVA -> hint 132, DefWindowProcA (USER32).",
+    "conclusion": "Single-clicks observed at the GX-Class WndProc are forwarded to DefWindowProcA; no WndProc branch consumes reply rows. The reply consumer reads the mouse messages elsewhere (pump/polled input). A consumed DOWN with no dispatcher record means the downstream consumer stalled after reading DOWN — consistent with the press-consumed/release-starved pattern (595/597)."
+  },
+  "finding": {
+    "classification": "PROVEN_STATIC click-routing negative with byte-backed decode",
+    "exact_boundary": "Does not identify the actual consumer or the stall site; reframes where to look (consumer-side, not WndProc-side). No claim about which function consumes clicks.",
+    "confidence": "HIGH for the routing proof; the stall reframing is STRONG_INFERENCE."
+  },
+  "next_action": "599: bounded consumer-side probe design or port work; 600 closes the batch."
+}
