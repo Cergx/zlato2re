@@ -1,0 +1,27 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 639,
+  "milestone": "Outgoing path runs through D_Answer on native clicks; dialog object is [0x14088DE8], queue head [ecx+0x2CC] gated by counter [0x14089744]",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 636), iteration 3 of 8",
+    "scope": "one two-click chain run with D_Answer INT3 probe plus static body decode"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration639-queuehead",
+    "manifest": "runs/iteration639-queuehead/runtime-observation.json",
+    "manifest_sha256": "bdca6ac100c0be1e405de9ad3fc41ead56c5efd6f81315af3e8e2b5c27751b1f",
+    "observer_source": "runs/iteration639-queuehead/queuehead.py",
+    "observer_source_sha256": "5b0acd3a2fd7de2af318142d53f8920df89c32359cd5efb1ca4463953f7d9b65",
+    "status": "COMPLETED_QUEUEHEAD",
+    "danswer_hits": {"hits_whole_run": 3, "timing": "two immediately after the first click, one after the second; same thread", "ecx_at_entry": "0x6 (an index/flag, not the dialog object)"},
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME + static decode",
+    "static_decode": "D_Answer body: eax=[0x14089744]; if eax==0: ecx=[0x14088DE8] (the dialog object); if [ecx+0x2CC]!=0 push [0x14089740]; call 0x14043CF8 (enqueue). Counter!=0 and !=1 (observed 3) skips the enqueue, so clicks are swallowed by design. Queue head offset 0x2CC (not 0x2C4; 0x2C4 belongs to the drain site).",
+    "exact_boundary": "Reading [0x14088DE8] and its +0x2CC head staged across clicks was not done in this run. Counter stayed 3.",
+    "confidence": "HIGH."
+  },
+  "next_action": "640: same design with snapshots of [0x14088DE8] + its +0x2CC head + counter at each stage; batch counter continues."
+}

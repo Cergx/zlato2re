@@ -10709,5 +10709,16 @@
     "run_manifest_sha256": "a38848cd7332a799c41ee98b88b017b7f4e469db9a54df3b867e1c728e7a221d",
     "exact_boundary": "The +0x2C4 queue head needs the dialog object base (drain's ebx), not these globals; that read was not attempted. The queue-drain observation remains open.",
     "next_action": "639+: read the +0x2C4 queue head via the dialog object, or close; batch counter continues."
+  },
+  "RUNTIME_ITERATION639_QUEUEHEAD": {
+    "status": "PROVEN outgoing routing: D_Answer fires on native clicks; dialog=[0x14088DE8], queue=[ecx+0x2CC], gated by [0x14089744]",
+    "iteration": 639,
+    "evidence_file": "evidence/product-iteration-639.json",
+    "evidence_file_sha256": "0fb98dc30b2d419d08c4c4888669a8e9f8d28be64f4807b9c6186b73c1a03c1e",
+    "run_id": "iteration639-queuehead",
+    "run_manifest": "runs/iteration639-queuehead/runtime-observation.json",
+    "run_manifest_sha256": "bdca6ac100c0be1e405de9ad3fc41ead56c5efd6f81315af3e8e2b5c27751b1f",
+    "exact_boundary": "Reading [0x14088DE8] and its +0x2CC head staged across clicks was not done in this run. Counter stayed 3.",
+    "next_action": "640: same design with snapshots of [0x14088DE8] + its +0x2CC head + counter at each stage; batch counter continues."
   }
 }

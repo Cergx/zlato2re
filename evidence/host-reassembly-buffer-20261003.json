@@ -3916,7 +3916,7 @@
     "why": "the validator's lesson-loss guard compares the working state file against git HEAD. Once a lossy edit is COMMITTED, HEAD itself contains the loss and the comparison passes forever. These counters are the independent anchor: they live in the evidence file, only ever increase, and the validator requires the state file to meet or exceed them.",
     "state_max_lesson": 133,
     "state_lesson_count": 132,
-    "recorded_at_iteration": 638,
+    "recorded_at_iteration": 639,
     "iteration_557_note": "Iteration header advanced 556 -> 557 after one bounded positive-controlled FUN_120C8E68 consumer attempt ended at an OPEN runtime-populated vtable boundary and the first real-resource l1_3/Kotar port viewer passed headless and Tk observing smoke; lesson max/count unchanged.",
     "iteration_558_note": "Iteration header advanced 557 -> 558 after integration of the real-resource l93_4 PORT_ONLY viewer and an observing Tk/Desktop capture of its outside-to-placement text-candidate path; lesson max/count unchanged.",
     "iteration_560_note": "Iteration header advanced 559 -> 560 after the resource-backed static PORT_ONLY global-map preview passed its real Tk/Desktop smoke and full test suite; lesson max/count unchanged.",
@@ -3999,7 +3999,8 @@
     "iteration_635_note": "Iteration header advanced 634 -> 635 to close the batch early (folds 636-641): no owned processes, disposable reset clean, 981 evidence files 0 failures, 1 batch commit coherent. No consumer-backed slice in any open track. No auto-extension. Lesson max/count unchanged.",
     "iteration_636_note": "Iteration header advanced 635 -> 636 to close the batch early (folds 637-643): 17-run census shows zero game-side writes during dialogue chains; no owned processes, reset clean, 982 files 0 failures. No auto-extension. Lesson max/count unchanged.",
     "iteration_637_note": "Iteration header advanced 636 -> 637 after staged snapshots showed answer-state slots constant across both clicks (steady containers; deltas deeper). Exact cleanup/reset/inputs passed. New 8-iteration batch 1 of 8 complete (counter persisted here). Lesson max/count unchanged.",
-    "iteration_638_note": "Iteration header advanced 637 -> 638 after one-level dereference showed the answer slots reference string pools with identical contents across stages; +0x2C4 queue head needs the dialog object base, not attempted. Exact cleanup/reset/inputs passed. Batch 2 of 8 complete. Lesson max/count unchanged."
+    "iteration_638_note": "Iteration header advanced 637 -> 638 after one-level dereference showed the answer slots reference string pools with identical contents across stages; +0x2C4 queue head needs the dialog object base, not attempted. Exact cleanup/reset/inputs passed. Batch 2 of 8 complete. Lesson max/count unchanged.",
+    "iteration_639_note": "Iteration header advanced 638 -> 639 after D_Answer probe proved outgoing routing (3 hits on native clicks) and body decode located dialog [0x14088DE8], queue [ecx+0x2CC], counter gate [0x14089744]=3. Exact cleanup/reset/inputs passed. Batch 3 of 8 complete. Lesson max/count unchanged."
   },
   "cs_compiled_dialogue_format": {
     "status": "PROVEN_STATIC - it is a SERIALISED RECORD STREAM, not a virtual machine",
