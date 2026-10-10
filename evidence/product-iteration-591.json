@@ -1,0 +1,25 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 591,
+  "milestone": "Branch byte-identity regression: fresh break-time records locked to fixture bytes with RED/GREEN proof",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 584), iteration 7 of 8",
+    "scope": "static regression only; 0x31ad-branch viewer/oracle coverage already existed, so no duplicate tests added"
+  },
+  "contract": {
+    "new_test": "tests/test_dialogue_branch_identity.py",
+    "pinned": ["588 farewell break-time record == kotar-farewell-0x3b2f.json bytes (prefix + entries + keys)", "590 stage-2 break-time record == kotar-stage2-selection.json bytes"],
+    "why_not_redundant": "No existing test compares the newly observed runtime bytes against fixture bytes; lifecycle and viewer tests use fixtures alone."
+  },
+  "verification": {
+    "result_green": "2 tests OK; full dialogue set now 12 tests OK",
+    "mutation_red": "run-artifact byte swap: test FAILED as required; artifact restored (runs/ ignored, untracked), GREEN re-proven",
+    "changed_surface": "one new test file; zero production source edits"
+  },
+  "finding": {
+    "classification": "PROVEN_STATIC cross-run byte identity with observing regression",
+    "confidence": "HIGH."
+  },
+  "next_action": "592 closes the batch with verified cleanup and the combined report."
+}
