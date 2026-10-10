@@ -11346,5 +11346,15 @@
     "run_manifest_sha256": "723a3620f71f16b3f1e6779309f48094e9f4bee8fc1e49d6cc20a6fd41c45638",
     "exact_boundary": "No transition at this alley. Travel exits need their ground positions walked (TDSC projection still unmapped) or another trigger class.",
     "next_action": "698+: next slice or close; batch counter continues."
+  },
+  "IMPL_ITERATION698_MATRIX": {
+    "status": "Implemented interaction matrix with 3-test cover",
+    "iteration": 698,
+    "evidence_file": "evidence/product-iteration-698.json",
+    "evidence_file_sha256": "f347f7721e24cf9dc9c4c9921a69b33e67332400f6600a8678df3cc670fb832e",
+    "module": "replay/native_interaction.py",
+    "module_sha256": "f3f0a00e85151e96bf9eb572de548a6a1eaa74b9ebf919cbcaa358e5e62cf46e",
+    "exact_boundary": "Matrix documents evidence; it does not drive port click handling.",
+    "next_action": "699+: next slice or close; batch counter continues."
   }
 }

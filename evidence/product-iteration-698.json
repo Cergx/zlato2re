@@ -1,0 +1,26 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 698,
+  "milestone": "Interaction matrix ported: eight click classes with run-pinned outcomes",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 692), iteration 6 of 8",
+    "scope": "implementation only: one matrix module, one test, one floor entry; no runtime this iteration"
+  },
+  "implementation": {
+    "module": "replay/native_interaction.py",
+    "module_sha256": "f3f0a00e85151e96bf9eb572de548a6a1eaa74b9ebf919cbcaa358e5e62cf46e",
+    "test": "tests/test_native_interaction.py",
+    "test_sha256": "c7d5ade93ecde20e0c5334ce30ef1237a44c51a7ec702be1d7397213dd4be78b",
+    "runner": "tests/run_all.py",
+    "runner_sha256": "b97872e91193014a0ec58135e187001f115cff7eb859564705bc02f78b8d6bd6",
+    "capability": "eight InteractionRows (npc x2, member, merchant, object, doorway, ground, hover) each pinned to proving runs; run-dir existence enforced",
+    "test_results": "3 tests OK; floor registered at 3"
+  },
+  "finding": {
+    "classification": "IMPLEMENTATION with consumer (replay viewer interaction)",
+    "exact_boundary": "Matrix documents evidence; it does not drive port click handling.",
+    "confidence": "HIGH."
+  },
+  "next_action": "699+: next slice or close; batch counter continues."
+}
