@@ -22,6 +22,7 @@ class SlotProgressCard(NamedTuple):
     current_candidate: str | None
     last_phrase: float | None
     last_answer: float | None
+    kotar_povtor: float | None
     hero_body_len: int | None
 
 
@@ -47,5 +48,6 @@ def progress_cards():
             prog.current_candidate if prog else slot.scene_candidate,
             check.last_phrase if check else None,
             check.last_answer if check else None,
+            check.kotar_povtor if check else None,
             hero_len))
     return tuple(cards)

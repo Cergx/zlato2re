@@ -26,6 +26,7 @@ class TestProgress(unittest.TestCase):
         self.assertEqual(card.current_candidate, 'L1_3')
         self.assertEqual(card.last_phrase, 15151.0)
         self.assertEqual(card.last_answer, 13699.0)
+        self.assertEqual(card.kotar_povtor, 1.0)
         self.assertEqual(card.hero_body_len, 2404)
 
     def test_slot1_endgame_card(self):

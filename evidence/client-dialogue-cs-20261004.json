@@ -11180,5 +11180,15 @@
     "module_sha256": "339d8fafc803105bbaef13c58712e5da082af96fbbe8438fa126de25eac2447b",
     "exact_boundary": "Counter values exposed; what increments Kotar_povtor natively remains unobserved.",
     "next_action": "683+: next slice or close; batch counter continues."
+  },
+  "IMPL_ITERATION683_CARDPOVTOR": {
+    "status": "Implemented povtor on progress cards with asserts",
+    "iteration": 683,
+    "evidence_file": "evidence/product-iteration-683.json",
+    "evidence_file_sha256": "1476f6dea829ee5ed14d9b74b014e64e8c4c910ec30a7bf59f31e78abbc9b142",
+    "module": "replay/progress.py",
+    "module_sha256": "d00cca3599ecf57d2aca51bd471ec2590a654ff8b96c91d5cbf7fb05e4f404cd",
+    "exact_boundary": "Join complete across travel/dialogue-counters/hero slices.",
+    "next_action": "684: batch close with verified cleanup and combined report; no auto-extension."
   }
 }

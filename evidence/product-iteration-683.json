@@ -1,0 +1,24 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 683,
+  "milestone": "Progress cards carry Kotar_povtor; dashboard join complete",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 676), iteration 7 of 8",
+    "scope": "implementation only: one card field plus asserts; no runtime this iteration"
+  },
+  "implementation": {
+    "module": "replay/progress.py",
+    "module_sha256": "d00cca3599ecf57d2aca51bd471ec2590a654ff8b96c91d5cbf7fb05e4f404cd",
+    "test": "tests/test_progress.py",
+    "test_sha256": "d986cf045b680f4567b63a45f30db0f825d6bda3d70addd7a5dfb60d9e30f31c",
+    "capability": "SlotProgressCard gains kotar_povtor from the checkpoint join; slot0 card pins 1.0",
+    "test_results": "progress 5 tests OK; save corpus 15 OK (count unchanged, no floor change)"
+  },
+  "finding": {
+    "classification": "IMPLEMENTATION with consumer (progress dashboard)",
+    "exact_boundary": "Join complete across travel/dialogue-counters/hero slices.",
+    "confidence": "HIGH."
+  },
+  "next_action": "684: batch close with verified cleanup and combined report; no auto-extension."
+}

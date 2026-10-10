@@ -3916,7 +3916,7 @@
     "why": "the validator's lesson-loss guard compares the working state file against git HEAD. Once a lossy edit is COMMITTED, HEAD itself contains the loss and the comparison passes forever. These counters are the independent anchor: they live in the evidence file, only ever increase, and the validator requires the state file to meet or exceed them.",
     "state_max_lesson": 133,
     "state_lesson_count": 132,
-    "recorded_at_iteration": 682,
+    "recorded_at_iteration": 683,
     "iteration_557_note": "Iteration header advanced 556 -> 557 after one bounded positive-controlled FUN_120C8E68 consumer attempt ended at an OPEN runtime-populated vtable boundary and the first real-resource l1_3/Kotar port viewer passed headless and Tk observing smoke; lesson max/count unchanged.",
     "iteration_558_note": "Iteration header advanced 557 -> 558 after integration of the real-resource l93_4 PORT_ONLY viewer and an observing Tk/Desktop capture of its outside-to-placement text-candidate path; lesson max/count unchanged.",
     "iteration_560_note": "Iteration header advanced 559 -> 560 after the resource-backed static PORT_ONLY global-map preview passed its real Tk/Desktop smoke and full test suite; lesson max/count unchanged.",
@@ -4043,7 +4043,8 @@
     "iteration_679_note": "Iteration header advanced 678 -> 679 after minimap-guided west march found nothing at the white-dot bearing. Exact cleanup/reset/inputs passed. Batch 3 of 8 complete. Lesson max/count unchanged.",
     "iteration_680_note": "Iteration header advanced 679 -> 680 after west-edge march found nothing (marching method exhausted). Exact cleanup/reset/inputs passed. Batch 4 of 8 complete. Lesson max/count unchanged.",
     "iteration_681_note": "Iteration header advanced 680 -> 681 after implementing replay/native_movement.py (4 tests OK, floor registered; edit-collision repaired before recording). No runtime this iteration. Batch 5 of 8 complete. Lesson max/count unchanged.",
-    "iteration_682_note": "Iteration header advanced 681 -> 682 after checkpoints gained alk/Kotar_povtor (corpus 15 OK, progress 5 OK). No runtime this iteration. Batch 6 of 8 complete. Lesson max/count unchanged."
+    "iteration_682_note": "Iteration header advanced 681 -> 682 after checkpoints gained alk/Kotar_povtor (corpus 15 OK, progress 5 OK). No runtime this iteration. Batch 6 of 8 complete. Lesson max/count unchanged.",
+    "iteration_683_note": "Iteration header advanced 682 -> 683 after progress cards gained kotar_povtor (progress 5 OK, corpus 15 OK). No runtime this iteration. Batch 7 of 8 complete. Lesson max/count unchanged."
   },
   "cs_compiled_dialogue_format": {
     "status": "PROVEN_STATIC - it is a SERIALISED RECORD STREAM, not a virtual machine",
