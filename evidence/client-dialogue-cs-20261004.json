@@ -10470,5 +10470,12 @@
     "evidence_file_sha256": "74aadd8453133277ff927cc5217916568d9233762fc21459bd6fb342074b1b39",
     "exact_boundary": "Consumer past the struct copy is not followed; stopping before interface-object deepening.",
     "next_action": "621+: port-side quest-state modeling or further Server slices; batch counter continues."
+  },
+  "BLOCKED_ITERATION621_QUEST_MODEL": {
+    "status": "BLOCKED: port quest modeling needs a native quest-transition observation first",
+    "iteration": 621,
+    "evidence_file": "evidence/product-iteration-621.json",
+    "evidence_file_sha256": "c633e26227e1904724328f77ea02c68e667cf621975603e031f1512724957900",
+    "next_action": "622+: a different spine slice with a live consumer, or early close."
   }
 }
