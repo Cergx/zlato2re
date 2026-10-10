@@ -10867,5 +10867,16 @@
     },
     "remaining_open": "dialogue exit (keyboard/long-close/out-of-range untested); active-slot advancer; sink past-image; travel/combat spines",
     "next_action": "none authorized; batch complete, no auto-extension."
+  },
+  "RUNTIME_ITERATION653_ROW2FIRST": {
+    "status": "INFRA_FAILURE with positive delivery: exact row-2 pair at (255,678); predicate bug",
+    "iteration": 653,
+    "evidence_file": "evidence/product-iteration-653.json",
+    "evidence_file_sha256": "20fb182cb13462f594d36b247b9d1cc8b2a007c94cccce8905aa865caff67ee9",
+    "run_id": "iteration653-row2first",
+    "run_manifest": "runs/iteration653-row2first/runtime-observation.json",
+    "run_manifest_sha256": "26e0ddd506ce7bb6328502e91cf2935c634ee1165ffc04701b3f4ced7dcee7da",
+    "exact_boundary": "Whether row-2-first emits a record or moves the counter is still unobserved; frames never ran.",
+    "next_action": "654: same design with coordinate predicate; batch counter persisted here."
   }
 }

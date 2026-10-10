@@ -1,0 +1,27 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 653,
+  "milestone": "Row-2-first click delivered exactly at (255,678); run failed on a hardcoded expected-point predicate",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 652), iteration 1 of 8",
+    "scope": "one single-click run retargeted to row 2; post-click observation not reached"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration653-row2first",
+    "manifest": "runs/iteration653-row2first/runtime-observation.json",
+    "manifest_sha256": "26e0ddd506ce7bb6328502e91cf2935c634ee1165ffc04701b3f4ced7dcee7da",
+    "observer_source": "runs/iteration653-row2first/row2first.py",
+    "observer_source_sha256": "a313ac488f0c5f6a66847fe506bf3fe63dca4a18a1d73790d7be488659c76b2d",
+    "status": "FAILED on gate predicate (own bug, not a game result)",
+    "delivery": "exactly one WM_LBUTTONDOWN/UP pair at client (255,678), same thread; matches_target=false only because the edge recorder hardcodes expected_point (255,573)",
+    "root_cause": "predicate used down[0]['matches_target'] instead of client_point == [255,678]",
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "INFRA_FAILURE with positive delivery sub-result",
+    "exact_boundary": "Whether row-2-first emits a record or moves the counter is still unobserved; frames never ran.",
+    "confidence": "HIGH for delivery; row-2-first effects OPEN."
+  },
+  "next_action": "654: same design with coordinate predicate; batch counter persisted here."
+}

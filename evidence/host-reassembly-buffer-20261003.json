@@ -3916,7 +3916,7 @@
     "why": "the validator's lesson-loss guard compares the working state file against git HEAD. Once a lossy edit is COMMITTED, HEAD itself contains the loss and the comparison passes forever. These counters are the independent anchor: they live in the evidence file, only ever increase, and the validator requires the state file to meet or exceed them.",
     "state_max_lesson": 133,
     "state_lesson_count": 132,
-    "recorded_at_iteration": 652,
+    "recorded_at_iteration": 653,
     "iteration_557_note": "Iteration header advanced 556 -> 557 after one bounded positive-controlled FUN_120C8E68 consumer attempt ended at an OPEN runtime-populated vtable boundary and the first real-resource l1_3/Kotar port viewer passed headless and Tk observing smoke; lesson max/count unchanged.",
     "iteration_558_note": "Iteration header advanced 557 -> 558 after integration of the real-resource l93_4 PORT_ONLY viewer and an observing Tk/Desktop capture of its outside-to-placement text-candidate path; lesson max/count unchanged.",
     "iteration_560_note": "Iteration header advanced 559 -> 560 after the resource-backed static PORT_ONLY global-map preview passed its real Tk/Desktop smoke and full test suite; lesson max/count unchanged.",
@@ -4013,7 +4013,8 @@
     "iteration_649_note": "Iteration header advanced 648 -> 649 after implementing replay/server_dialogue.py (recorded-window inspector, 4 tests OK, floor registered). No runtime this iteration. Batch 5 of 8 complete. Lesson max/count unchanged.",
     "iteration_650_note": "Iteration header advanced 649 -> 650 after save browser gained visited_vs_current (corpus 10 tests OK, floor raised). No runtime this iteration. Batch 6 of 8 complete. Lesson max/count unchanged.",
     "iteration_651_note": "Iteration header advanced 650 -> 651 after save browser gained dialogue_checkpoints (corpus 11 tests OK, floor raised). No runtime this iteration. Batch 7 of 8 complete. Lesson max/count unchanged.",
-    "iteration_652_note": "Iteration header advanced 651 -> 652 at batch close (8 of 8). Combined model recorded. Cleanup verified: reset clean, all runtimes cleanup_ok, no owned processes. No further iteration authorized. Lesson max/count unchanged."
+    "iteration_652_note": "Iteration header advanced 651 -> 652 at batch close (8 of 8). Combined model recorded. Cleanup verified: reset clean, all runtimes cleanup_ok, no owned processes. No further iteration authorized. Lesson max/count unchanged.",
+    "iteration_653_note": "Iteration header advanced 652 -> 653 after row-2-first click delivery proven (exact pair at 255,678) but frames missed on a hardcoded expected-point predicate bug. Exact cleanup/reset/inputs passed. New 8-iteration batch 1 of 8 complete (counter persisted here). Lesson max/count unchanged."
   },
   "cs_compiled_dialogue_format": {
     "status": "PROVEN_STATIC - it is a SERIALISED RECORD STREAM, not a virtual machine",
