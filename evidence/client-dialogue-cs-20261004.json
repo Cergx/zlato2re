@@ -8817,5 +8817,485 @@
     "runtime": "NOT_RUN: no grounded portrait-identifier export; no native game/DXWnd launched; no input or instrumentation. Iteration573 remains NOT_RUN / PREREQUISITE_FAILED.",
     "reopen_condition": "A directly evidenced typed field/role discriminator plus a stable identifier shared by the HERO receiver and one typed L1_3 ENTS entity, followed by an entity-to-rendered actor/control link. These two wrappers alone do not supply it; do not continue equivalent helper/vtable tracing.",
     "next_product_basis": "Existing PROVEN_RUNTIME RUNTIME__KOTAR_TYPE12_STAGE2_VISIBLE_REPLY_31B4_20261009 has successful selection 0x31B4 followed by phrase0x52 at both Client sites, screenshot and raw-record controls. Next may integrate only this captured edge; 0x31B7/0x3AAD transitions and VM/state effects remain disabled. This iteration does not implement it."
+  },
+  "PRODUCT_ITERATION_577_KOTAR_31B4_TO_52": {
+    "confidence": "PROVEN_RUNTIME captured edge; RECORD_BACKED / LIMITED port playback",
+    "claim": "Validated the successful iter545 screenshot-gated 0x31B4 selection and paired next type12 phrase0x52 records; integrated only this edge into the real-resource l1_3 viewer. Final-page replies and native VM/world-state effects remain disabled.",
+    "derived_from": [
+      "evidence/scenarios/kotar-stage2-selection.json",
+      "evidence/client-dialogue-cs-20261004.json#RUNTIME__KOTAR_TYPE12_STAGE2_VISIBLE_REPLY_31B4_20261009"
+    ],
+    "provenance_checks": {
+      "status": "PASS",
+      "selection_utc": "2026-10-09T07:49:26.191590+00:00",
+      "paired_hits": [
+        {
+          "address": "0x120c706c",
+          "utc": "2026-10-09T07:49:27.190703+00:00",
+          "record_ptr": "0x1af184"
+        },
+        {
+          "address": "0x120a0f9c",
+          "utc": "2026-10-09T07:49:27.191443+00:00",
+          "record_ptr": "0x1af184"
+        }
+      ],
+      "post_screen_utc": "2026-10-09T07:49:33.624364+00:00",
+      "artifact_sha256": {
+        "runs/kotar-probe-lifetime-preflight-iter545/screenshots/step-016-kotar-stage2-scroll-6-after.png": "d6ed084155111ad760ea67a85f21750298d47d2f9eeef98a0b80a8377433114c",
+        "runs/kotar-probe-lifetime-preflight-iter545/screenshots/step-025-kotar-stage2-reply-31b4-before.png": "30919d27f26a873c410c0a45bf44cd10d9f8cae6deb2a5cdc7e5ec70da228a66",
+        "runs/kotar-probe-lifetime-preflight-iter545/screenshots/step-026-kotar-stage3-after-31b4.png": "21a60316798c859b72d69ea12574bca2e5b517d08645b68d7d3b92d01bd48e3b",
+        "runs/kotar-probe-lifetime-preflight-iter545/manifest.json": "ba3ed89ca055345cb898da51626a039bc8c63f864effc78c5e1b7187b1199899",
+        "runs/kotar-probe-lifetime-preflight-iter545/probe_result.json": "8161d620ecabae8302a887d2599c1d048c5bf374232c79838dec6b3a310be499"
+      },
+      "phrase_key": "0x52",
+      "phrase_resource": "sdb\\dialogs\\dialogsphrases.sdb",
+      "phrase_text": "Нет. Ими стали Сигер - лучший воин Храма, Гертрангер - мощнейший чародей и Молчун - опытнейший следопыт. Но в ту же ночь, когда ушли эти трое, Светлые боги послали мне видение, в котором они приказали послать на поиски Шурба-Хала еще одного послушника - тебя, %%HeroName ...",
+      "sdb_payload_sha256": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5",
+      "earlier_failed_branches": "Preserved unchanged in startup-kotar fixture and native ledger; not used to authorize the edge."
+    },
+    "implementation": {
+      "path": "0x40A2 --0x3551--> 0x31A7 --0x31AD--> 0x31B3 --0x31B4--> 0x52",
+      "fidelity": "Checkpoint playback; no native VM execution, controlled actor assignment, quest mutation or saved-state parity.",
+      "unsupported": [
+        "stage2 alternative0x3AAD",
+        "stage3 replies0x31B7/0x3AAD",
+        "native script state effects",
+        "movement/proximity parity"
+      ],
+      "name_substitution": "Captured Verthas/Вертас fixture only, not player-identity proof.",
+      "guard": "Runtime pages retain captured source/reply/destination triple; modified keys or destination cannot advance."
+    },
+    "observing_verification": {
+      "l1_3": {
+        "mode": "l1_3",
+        "events": [
+          {
+            "name": "start",
+            "path": "runs/iteration577-kotar-stage3/l1_3-start-desktop.png",
+            "sha256": "84cefd8b0bc0771555214a440ef7e439bd6da0e462d5b1a4a042f1b1ed1aead6",
+            "dimensions": [
+              600,
+              904
+            ],
+            "dialogue_index": null,
+            "keys": [],
+            "lines": [],
+            "player": [
+              2088,
+              1566
+            ],
+            "viewport": [
+              60,
+              45
+            ],
+            "inventory_visible": false,
+            "port_only_active": false
+          },
+          {
+            "name": "panned",
+            "path": "runs/iteration577-kotar-stage3/l1_3-panned-desktop.png",
+            "sha256": "fc60bd9d8863b88952827a669e79464acb7d5b348b2969345f58e0141785e2fe",
+            "dimensions": [
+              600,
+              904
+            ],
+            "dialogue_index": null,
+            "keys": [],
+            "lines": [],
+            "player": [
+              2088,
+              1566
+            ],
+            "viewport": [
+              76,
+              45
+            ],
+            "inventory_visible": false,
+            "port_only_active": false
+          },
+          {
+            "name": "initial-checkpoint",
+            "path": "runs/iteration577-kotar-stage3/l1_3-initial-checkpoint-desktop.png",
+            "sha256": "12f578fbe73bb126e9df26a21b1c4d90383fc8167010c137ed1e6075bf4c56eb",
+            "dimensions": [
+              600,
+              937
+            ],
+            "dialogue_index": 0,
+            "keys": [
+              16546,
+              13649
+            ],
+            "lines": [
+              "Доброе утро, Вертас. Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+              "Я слушаю."
+            ],
+            "player": [
+              2088,
+              1566
+            ],
+            "viewport": [
+              60,
+              45
+            ],
+            "inventory_visible": false,
+            "port_only_active": false
+          },
+          {
+            "name": "stage1",
+            "path": "runs/iteration577-kotar-stage3/l1_3-stage1-desktop.png",
+            "sha256": "cd0cb1e86eb841ab15cb85b7bb5008e67cb85a8d902395ad5e46b98cf91fc258",
+            "dimensions": [
+              600,
+              937
+            ],
+            "dialogue_index": 1,
+            "keys": [
+              12711,
+              15021,
+              12717
+            ],
+            "lines": [
+              "Так вот. Намедни у нас в храме состоялся великий совет, на котором обсуждалась ситуация в мире. Ты знаешь, что в последнее время в Златогорье неспокойно. В худшую сторону изменились нравы людей, их поведение, поступки, помыслы. Снизились урожаи, откуда ни возьмись появились чудовища, разбойники и мародеры... Ты слушаешь меня?",
+              "Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали.",
+              "Да, конечно. Продолжайте, учитель."
+            ],
+            "player": [
+              2088,
+              1566
+            ],
+            "viewport": [
+              60,
+              45
+            ],
+            "inventory_visible": false,
+            "port_only_active": false
+          },
+          {
+            "name": "verified-reply31b4",
+            "path": "runs/iteration577-kotar-stage3/l1_3-verified-reply31b4-desktop.png",
+            "sha256": "0a972b21be683e4277bb300b0ed1b92e87e2cef91e582555b80449cc5082bcba",
+            "dimensions": [
+              600,
+              937
+            ],
+            "dialogue_index": 2,
+            "keys": [
+              12723,
+              12724
+            ],
+            "lines": [
+              "Перемены эти прошли не сразу, а потому незаметно для большинства людей. Но мы, жрецы храма Великих Героев помним, что подобные изменения уже происходили примерно триста лет тому назад, перед появлением на земле Драх-Шу и его темного воинства. Но у нас слишком мало сил, чтобы сделать что-либо самим и предотвратить эту непонятную угрозу. Только Шурба-Хал, великий чародей древности может помочь. Он живет в Марвии, стране по ту сторону Рипейских гор, и вчера, на совете, было принято решение отправить трех лучших послушников Храма на его поиски. ",
+              "И я - один из этих трех да?"
+            ],
+            "player": [
+              2088,
+              1566
+            ],
+            "viewport": [
+              60,
+              45
+            ],
+            "inventory_visible": false,
+            "port_only_active": false
+          },
+          {
+            "name": "phrase52",
+            "path": "runs/iteration577-kotar-stage3/l1_3-phrase52-desktop.png",
+            "sha256": "2a9263c8640baa552993d08886539914537c64c5233d535f1045126c4250819d",
+            "dimensions": [
+              600,
+              904
+            ],
+            "dialogue_index": 3,
+            "keys": [
+              82
+            ],
+            "lines": [
+              "Нет. Ими стали Сигер - лучший воин Храма, Гертрангер - мощнейший чародей и Молчун - опытнейший следопыт. Но в ту же ночь, когда ушли эти трое, Светлые боги послали мне видение, в котором они приказали послать на поиски Шурба-Хала еще одного послушника - тебя, Вертас ..."
+            ],
+            "player": [
+              2088,
+              1566
+            ],
+            "viewport": [
+              60,
+              45
+            ],
+            "inventory_visible": false,
+            "port_only_active": false
+          },
+          {
+            "name": "inventory",
+            "path": "runs/iteration577-kotar-stage3/l1_3-inventory-desktop.png",
+            "sha256": "54aeae71fc51124885b603302e5e2aefc4f9ed644c57d669fbd28b124f5a688c",
+            "dimensions": [
+              600,
+              967
+            ],
+            "dialogue_index": 3,
+            "keys": [
+              82
+            ],
+            "lines": [
+              "Нет. Ими стали Сигер - лучший воин Храма, Гертрангер - мощнейший чародей и Молчун - опытнейший следопыт. Но в ту же ночь, когда ушли эти трое, Светлые боги послали мне видение, в котором они приказали послать на поиски Шурба-Хала еще одного послушника - тебя, Вертас ..."
+            ],
+            "player": [
+              2088,
+              1566
+            ],
+            "viewport": [
+              60,
+              45
+            ],
+            "inventory_visible": true,
+            "port_only_active": false
+          }
+        ],
+        "errors": [],
+        "clean_exit": true,
+        "backend": "PIL.ImageGrab desktop-backed Tk window",
+        "native_game_launched": false
+      },
+      "l93_4": {
+        "mode": "l93_4",
+        "events": [
+          {
+            "name": "start",
+            "path": "runs/iteration577-kotar-stage3/l93_4-start-desktop.png",
+            "sha256": "c0a20538a4a16b2d24cd145ee6a69ad37e34fe8a97b8b8d368391749e1d3e147",
+            "dimensions": [
+              415,
+              740
+            ],
+            "dialogue_index": null,
+            "keys": [],
+            "lines": [],
+            "player": [
+              1029,
+              1461
+            ],
+            "viewport": [
+              41,
+              31
+            ],
+            "inventory_visible": false,
+            "port_only_active": false
+          },
+          {
+            "name": "panned",
+            "path": "runs/iteration577-kotar-stage3/l93_4-panned-desktop.png",
+            "sha256": "3b8e2603f4075a4f5c72d716050349fcf70f0b60f41329455b97bb0691c320b7",
+            "dimensions": [
+              415,
+              740
+            ],
+            "dialogue_index": null,
+            "keys": [],
+            "lines": [],
+            "player": [
+              1029,
+              1461
+            ],
+            "viewport": [
+              57,
+              31
+            ],
+            "inventory_visible": false,
+            "port_only_active": false
+          },
+          {
+            "name": "port-only-dialogue",
+            "path": "runs/iteration577-kotar-stage3/l93_4-port-only-dialogue-desktop.png",
+            "sha256": "d3bf790cfa38f1db6ff3c9c156c190a2c2091679d1fa65fe1e242164a088db69",
+            "dimensions": [
+              415,
+              721
+            ],
+            "dialogue_index": null,
+            "keys": [],
+            "lines": [],
+            "player": [
+              1005,
+              1461
+            ],
+            "viewport": [
+              41,
+              31
+            ],
+            "inventory_visible": false,
+            "port_only_active": true
+          },
+          {
+            "name": "inventory",
+            "path": "runs/iteration577-kotar-stage3/l93_4-inventory-desktop.png",
+            "sha256": "66d232d2d78fa0ab3e10557a1c94863656f5fb3717a059a3110dab84c6c7e4ee",
+            "dimensions": [
+              415,
+              803
+            ],
+            "dialogue_index": null,
+            "keys": [],
+            "lines": [],
+            "player": [
+              1005,
+              1461
+            ],
+            "viewport": [
+              41,
+              31
+            ],
+            "inventory_visible": true,
+            "port_only_active": true
+          }
+        ],
+        "errors": [],
+        "clean_exit": true,
+        "backend": "PIL.ImageGrab desktop-backed Tk window",
+        "native_game_launched": false
+      },
+      "initial_harness_failure": "First l1_3 smoke reached phrase52 but harness looked up a button by its changed text rather than stored widget key; root destroyed on harness error. Corrected only the throwaway harness; both subsequent runs returned through Quit viewer with no errors.",
+      "native_game_launched": false
+    },
+    "mutation": {
+      "mutation": "Remove verified-edge source/reply/destination guard in memory only",
+      "red_failures": 1,
+      "red_errors": 0,
+      "restored_green": true,
+      "source_files_modified": false,
+      "log": "F\n======================================================================\nFAIL: test_kotar_viewer_exposes_only_captured_reply_transitions (test_dialogue.TestDialogueSurface.test_kotar_viewer_exposes_only_captured_reply_transitions) (mutation='destination')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\re\\zlato2re\\tests\\test_dialogue.py\", line 189, in test_kotar_viewer_exposes_only_captured_reply_transitions\n    self.assertIsNone(captured_reply_transition(changed, 2))\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (3, 'И я - один из этих трех да?') is not None\n\n----------------------------------------------------------------------\nRan 1 test in 0.334s\n\nFAILED (failures=1)\n.\n----------------------------------------------------------------------\nRan 1 test in 0.320s\n\nOK\n"
+    },
+    "artifacts": {
+      "runs/iteration577-kotar-stage3/ablation.json": {
+        "size": 1199,
+        "sha256": "0ac38132cdd5b15ba42dcbf187fd722fa0f2adf24eb0eea4201a67d24d7ad9c9"
+      },
+      "runs/iteration577-kotar-stage3/iteration577_ablation.py.source": {
+        "size": 1686,
+        "sha256": "10e3f3e53c8cb307b99591ee2c631819bf53a17eb35e6cc85fb0b8413632070a"
+      },
+      "runs/iteration577-kotar-stage3/iteration577_gui_smoke.py.source": {
+        "size": 4734,
+        "sha256": "4e81080fbbf245be32b466083f27b14dad4d1c43a4f5e58c87f1370f3a44324e"
+      },
+      "runs/iteration577-kotar-stage3/l1_3-gui-result.json": {
+        "size": 7086,
+        "sha256": "cd0006409cedc79dd224cb1db08a851abedfc1b11a9a6279fc6221af1b085768"
+      },
+      "runs/iteration577-kotar-stage3/l1_3-initial-checkpoint-desktop.png": {
+        "size": 138037,
+        "sha256": "12f578fbe73bb126e9df26a21b1c4d90383fc8167010c137ed1e6075bf4c56eb"
+      },
+      "runs/iteration577-kotar-stage3/l1_3-initial-checkpoint-frame.png": {
+        "size": 108597,
+        "sha256": "2e9b1b94f0ae2f8b0a21fa4e3fde4e45cce1bff919ab825f3a66621da82b1f2a"
+      },
+      "runs/iteration577-kotar-stage3/l1_3-inventory-desktop.png": {
+        "size": 81751,
+        "sha256": "54aeae71fc51124885b603302e5e2aefc4f9ed644c57d669fbd28b124f5a688c"
+      },
+      "runs/iteration577-kotar-stage3/l1_3-inventory-frame.png": {
+        "size": 46200,
+        "sha256": "0d3da38422327a90bf00312d037045e5b297d843cd67005d48d15528a43c516f"
+      },
+      "runs/iteration577-kotar-stage3/l1_3-panned-desktop.png": {
+        "size": 322080,
+        "sha256": "fc60bd9d8863b88952827a669e79464acb7d5b348b2969345f58e0141785e2fe"
+      },
+      "runs/iteration577-kotar-stage3/l1_3-panned-frame.png": {
+        "size": 292053,
+        "sha256": "84c1a0522c74c4f779926bf168c120c7b91a4362d4650604579dfcee40a3be41"
+      },
+      "runs/iteration577-kotar-stage3/l1_3-phrase52-desktop.png": {
+        "size": 148627,
+        "sha256": "2a9263c8640baa552993d08886539914537c64c5233d535f1045126c4250819d"
+      },
+      "runs/iteration577-kotar-stage3/l1_3-phrase52-frame.png": {
+        "size": 119179,
+        "sha256": "a73ef7a0d2b06335246a6b9dee67b2fc58fd38a60bc74a40cca5844ab9a14918"
+      },
+      "runs/iteration577-kotar-stage3/l1_3-stage1-desktop.png": {
+        "size": 163379,
+        "sha256": "cd0cb1e86eb841ab15cb85b7bb5008e67cb85a8d902395ad5e46b98cf91fc258"
+      },
+      "runs/iteration577-kotar-stage3/l1_3-stage1-frame.png": {
+        "size": 130925,
+        "sha256": "1211ce859d6172bdc65d7312f6cdf43c375dd17db5d161a11d6bf6b8a4ed58af"
+      },
+      "runs/iteration577-kotar-stage3/l1_3-start-desktop.png": {
+        "size": 326577,
+        "sha256": "84cefd8b0bc0771555214a440ef7e439bd6da0e462d5b1a4a042f1b1ed1aead6"
+      },
+      "runs/iteration577-kotar-stage3/l1_3-start-frame.png": {
+        "size": 297654,
+        "sha256": "2547309c08b44fe9a78c7652abbfa01495c37878fd63b633eb45cd054f4747ca"
+      },
+      "runs/iteration577-kotar-stage3/l1_3-verified-reply31b4-desktop.png": {
+        "size": 170257,
+        "sha256": "0a972b21be683e4277bb300b0ed1b92e87e2cef91e582555b80449cc5082bcba"
+      },
+      "runs/iteration577-kotar-stage3/l1_3-verified-reply31b4-frame.png": {
+        "size": 138158,
+        "sha256": "695a8cc0129644187538883b3f9fc0503f9206caa059b78e5644ff9a4226e58a"
+      },
+      "runs/iteration577-kotar-stage3/l93_4-gui-result.json": {
+        "size": 2242,
+        "sha256": "dd9013e8ca6756bfdaf0a46af012b1ec62efeb9487c2ef522ef6741dfb2ca52d"
+      },
+      "runs/iteration577-kotar-stage3/l93_4-inventory-desktop.png": {
+        "size": 39953,
+        "sha256": "66d232d2d78fa0ab3e10557a1c94863656f5fb3717a059a3110dab84c6c7e4ee"
+      },
+      "runs/iteration577-kotar-stage3/l93_4-inventory-frame.png": {
+        "size": 17163,
+        "sha256": "36093c70742e26a39759f997519def7cf6a45a740c3de9502bd98aaf5a354421"
+      },
+      "runs/iteration577-kotar-stage3/l93_4-panned-desktop.png": {
+        "size": 195683,
+        "sha256": "3b8e2603f4075a4f5c72d716050349fcf70f0b60f41329455b97bb0691c320b7"
+      },
+      "runs/iteration577-kotar-stage3/l93_4-panned-frame.png": {
+        "size": 175961,
+        "sha256": "79affdd7f5e2d70b40b0ddc434927a47a3c8fc793896fc5bf6338d816e054761"
+      },
+      "runs/iteration577-kotar-stage3/l93_4-port-only-dialogue-desktop.png": {
+        "size": 66502,
+        "sha256": "d3bf790cfa38f1db6ff3c9c156c190a2c2091679d1fa65fe1e242164a088db69"
+      },
+      "runs/iteration577-kotar-stage3/l93_4-port-only-dialogue-frame.png": {
+        "size": 48725,
+        "sha256": "a78614664fd6ecff41794405db76265f4295feef1e831987a7d7a35852e76475"
+      },
+      "runs/iteration577-kotar-stage3/l93_4-start-desktop.png": {
+        "size": 194952,
+        "sha256": "c0a20538a4a16b2d24cd145ee6a69ad37e34fe8a97b8b8d368391749e1d3e147"
+      },
+      "runs/iteration577-kotar-stage3/l93_4-start-frame.png": {
+        "size": 175346,
+        "sha256": "5bd13ea04c125fa3dcb8a51c9d2e1afd2ce7418929f423d148ac90cc194572b3"
+      },
+      "runs/iteration577-kotar-stage3/provenance-validation.json": {
+        "size": 7546,
+        "sha256": "6c014ca2b698c6831336e82c748617932b4091583a2d7b3fc36cbfe51467e2d8"
+      },
+      "runs/iteration577-kotar-stage3/record_product.py": {
+        "size": 4288,
+        "sha256": "99dfa66fbb15251484a431a8a184d2a5e18f185b4575705270ce7d0d49449eaf"
+      },
+      "runs/iteration577-kotar-stage3/validate_capture.py": {
+        "size": 5198,
+        "sha256": "cdacb185500b6ec6c05a6c714e7e95a8c5ab56e2332a036b788ea4681cdad9ba"
+      }
+    },
+    "next_gameplay_basis": "STATIC__KOTAR_TYPE12_ZERO_ZERO_DIALOGUE_CLEAR_20261009 proves incoming record-ID cache handling and changed-record zero-phrase/zero-count clear before rendering. Integrate a record-driven presentation lifecycle instead of extending playback edges indefinitely; this is Client presentation state, not Server VM execution.",
+    "validation": {
+      "focused_dialogue": "12 tests PASS",
+      "full_suite": "python tests/run_all.py: 183 tests PASS",
+      "headless_resource_smoke": "python -m replay.input_play --smoke --output runs/iteration577-kotar-stage3/headless: four pages PASS; l1_3 4176x3132, 8/8 actors resource-resolved",
+      "evidence_validator": "926 files, failures0",
+      "gui": "l1_3 and l93_4 actual Tk/Desktop surface; clean Quit exits",
+      "negative_control": "altered/unverified reply/record/destination/site/time and failed-run identity rejected; destination-guard ablation RED, restored GREEN"
+    }
   }
 }

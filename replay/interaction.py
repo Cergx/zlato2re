@@ -169,6 +169,10 @@ def captured_reply_transition(pages, page_index):
         return None
     keys = page.get('keys', ())
     lines = page.get('lines', ())
+    next_keys = pages[page_index + 1].get('keys', ())
+    if (not keys or not next_keys or tuple(page.get('verified_edge', ())) !=
+            (keys[0], selected, next_keys[0])):
+        return None
     if len(keys) != len(lines) or not keys:
         return None
     try:

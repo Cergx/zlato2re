@@ -21,10 +21,19 @@ It renders resource-backed actors with the port player sprite. “Replay initial
 captured Kotar checkpoint” shows the initial type-12 page. The “Select captured
 reply: Я слушаю.” control advances only along the observed `0x3551` edge to
 phrase `0x31A7`; selecting the recorded `0x31AD` reply advances to the
-`0x31B3` phrase only. The unverified stage-2 replies are not rendered or
-selectable, and this viewer remains `RECORD_BACKED / LIMITED`, not a dialogue
-VM. Other reply branches and dialogue VM/state behavior are unsupported. `D`
-replays the initial page; “Quit viewer” (or `Q`) exits.
+`0x31B3` phrase. Its verified `0x31B4` reply (“И я - один из этих трех да?”)
+now advances to phrase `0x52`; only that selected reply is exposed on stage 2.
+The successful lifetime-preflight capture, paired raw records, screenshot hashes,
+and resource-text identity are preserved in
+`evidence/scenarios/kotar-stage2-selection.json`. Earlier failed visibility
+attempts remain in `startup-kotar.json` as historical branch evidence and do not
+authorize this edge. The final page omits `0x31B7` / `0x3AAD` replies.
+The viewer remains `RECORD_BACKED / LIMITED`: advancing pages is checkpoint
+playback, not native dialogue-VM execution or quest/world-state mutation.
+The captured name “Вертас” is a fixture substitution, not player-identity proof.
+Altered selected keys, destination keys, unverified edges, or inconsistent
+stage-2 records/timing are rejected. `D` replays the initial page;
+“Quit viewer” (or `Q`) exits.
 
 ### PORT_ONLY viewport pan
 

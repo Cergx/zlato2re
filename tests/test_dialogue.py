@@ -151,7 +151,7 @@ class TestDialogueSurface(unittest.TestCase):
         import json
         pages = _observed_kotar_pages(
             levels_pak(), Pak(os.path.join(BASE, 'sdb.pak')), 'l1_3')
-        self.assertEqual(len(pages), 3)
+        self.assertEqual(len(pages), 4)
         self.assertEqual(pages[0]['selected_reply_key'], '0x3551')
         self.assertEqual(
             captured_reply_transition(pages, 0), (1, 'Я слушаю.'))
@@ -166,30 +166,55 @@ class TestDialogueSurface(unittest.TestCase):
         changed[1]['selection_transition_verified'] = False
         self.assertIsNone(captured_reply_transition(changed, 1))
 
-        # The 0x31b3 phrase is runtime-backed; its unrepeatable replies are
-        # intentionally omitted from the UI-facing record.
-        self.assertEqual(pages[2]['keys'], [0x31b3])
-        self.assertEqual(len(pages[2]['lines']), 1)
-        self.assertFalse(pages[2]['selection_transition_verified'])
-        self.assertIsNone(pages[2]['selected_reply_key'])
-        with open(os.path.join(
-                _ROOT, 'evidence', 'scenarios', 'startup-kotar.json'),
-                encoding='utf-8') as stream:
-            scenario = json.load(stream)
-        observed = scenario['native']['followup_checkpoint'][
-            'dialogue_page_progression']['visible_text'][0]
-        offered_stage2 = scenario['native']['followup_checkpoint'][
-            'type12_record']['next_record_after_selection'][
-                'reply_keys_offered']
-        self.assertEqual(offered_stage2, ['0x31b4', '0x3aad'])
-        self.assertNotIn(0x31b4, pages[2]['keys'])
+        self.assertEqual(pages[2]['keys'], [0x31b3, 0x31b4])
+        self.assertEqual(captured_reply_transition(pages, 2),
+                         (3, 'И я - один из этих трех да?'))
+        self.assertEqual(pages[3]['keys'], [0x52])
+        self.assertIn('Нет. Ими стали Сигер', pages[3]['lines'][0])
+        self.assertIn('тебя, Вертас', pages[3]['lines'][0])
+        self.assertNotIn('%%HeroName', pages[3]['lines'][0])
+        self.assertIsNone(captured_reply_transition(pages, 3))
         self.assertNotIn(0x3aad, pages[2]['keys'])
-        self.assertIn(' '.join(observed.split()),
-                      ' '.join(pages[2]['lines'][0].split()))
+        self.assertNotIn(0x31b7, pages[3]['keys'])
+
+        for mutation in ('selected_reply_key', 'destination', 'verification'):
+            changed = [dict(page) for page in pages]
+            if mutation == 'selected_reply_key':
+                changed[2]['selected_reply_key'] = '0x3aad'
+            elif mutation == 'destination':
+                changed[3]['keys'] = [0xdead]
+            else:
+                changed[2]['selection_transition_verified'] = False
+            with self.subTest(mutation=mutation):
+                self.assertIsNone(captured_reply_transition(changed, 2))
 
         changed = [dict(page) for page in pages]
         changed[0]['selection_transition_verified'] = False
         self.assertIsNone(captured_reply_transition(changed, 0))
+
+    def test_stage2_capture_rejects_altered_record_or_unassociated_hits(self):
+        import copy
+        import json
+        from input_play import _validated_stage2_capture
+        with open(os.path.join(_ROOT, 'evidence', 'scenarios',
+                               'kotar-stage2-selection.json'), encoding='utf-8') as stream:
+            capture = json.load(stream)
+        for mutation in ('reply', 'record', 'time', 'site', 'failed-branch'):
+            changed = copy.deepcopy(capture)
+            if mutation == 'reply':
+                changed['record']['selected_reply_key'] = '0x3aad'
+            elif mutation == 'record':
+                changed['next_record']['record_prefix_hex'] = (
+                    '04000000adde0000020000000200000010000000')
+            elif mutation == 'time':
+                changed['post_record_hits'][0]['utc'] = changed['selection_utc']
+            elif mutation == 'site':
+                changed['post_record_hits'][0]['address'] = '0xdead'
+            else:
+                changed['run_id'] = '20261009T054750Z-kotar-stage2-select-31b4'
+            with self.subTest(mutation=mutation):
+                with self.assertRaises(ValueError):
+                    _validated_stage2_capture(changed)
 
     def test_dialogue_key_resolves_known_and_rejects_ghost(self):
         """DialogueResolver: known .age key -> .cs path; ghost -> None;
