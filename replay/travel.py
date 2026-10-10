@@ -111,3 +111,49 @@ def exits_from(source_level, loadarea_exits):
     """Exits leaving one level (case-insensitive; pak keys are lower)."""
     want = source_level.lower()
     return tuple(e for e in loadarea_exits if e.source_level.lower() == want)
+
+
+def exit_positions(levels_pak, source_level):
+    """{script_name: (x, y)} trigger positions for one level.
+
+    Joins SEF transition records (resource -> script_name) with the
+    level's BLK_TDSC descriptors (resource name -> stored x/y).
+    Coordinates are as stored (pixel space per the TDSC contract);
+    projection is not claimed.
+    """
+    import sys
+    sys.path.insert(0, os.path.join(os.path.dirname(
+        os.path.abspath(__file__)), '..', 'replay'))
+    from lvl_reader import LvlError, load_level
+    from sef_text import parse_persons
+    from tdsc_reader import read_tdsc
+
+    pak = levels_pak
+    want = source_level.lower()
+    positions = {}
+    for key in pak.by_name:
+        if not key.endswith('.sef'):
+            continue
+        level = key.split(chr(92))[-2]
+        if level.lower() != want:
+            continue
+        src = pak.read(key).decode('cp1251', 'replace')
+        if 'triggers:' not in src:
+            continue
+        resource_to_script = {}
+        for person in parse_persons(src.split('triggers:')[-1]):
+            if person.get('is_transition') and person.get('resource'):
+                resource_to_script[person['resource']] = person.get(
+                    'script_name')
+        if not resource_to_script:
+            continue
+        lvl_key = 'levels\\lvl\\' + level + '.lvl'
+        try:
+            records = read_tdsc(load_level(pak, lvl_key))
+        except (LvlError, KeyError):
+            continue
+        for _p1, _p2, x, y, _num, name in records:
+            script = resource_to_script.get(name)
+            if script is not None:
+                positions[script] = (x, y)
+    return positions

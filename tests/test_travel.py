@@ -43,6 +43,23 @@ class TestTravel(unittest.TestCase):
     def test_unknown_level_has_no_exits(self):
         self.assertEqual(exits_from('NO_SUCH_LEVEL', self.loadarea), ())
 
+    def test_exit_positions_join_tdsc(self):
+        import os
+
+        from automation.host_paths import resolve_host_path
+        from pak_reader import Pak
+        from travel import exit_positions
+
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        pak = Pak(os.path.join(base, 'levels.pak'))
+        positions = exit_positions(pak, 'L1_3')
+        self.assertEqual(positions, {'tg_exit_L1_2.scr': (-1, 2933)})
+        l1_2 = exit_positions(pak, 'l1_2')
+        self.assertEqual(len(l1_2), 10)
+        self.assertTrue(all(
+            isinstance(xy[0], int) and isinstance(xy[1], int)
+            for xy in l1_2.values()))
+
     def test_globalmap_hooks_carry_no_destination(self):
         import os
 

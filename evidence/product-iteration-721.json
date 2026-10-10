@@ -1,0 +1,26 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 721,
+  "milestone": "Travel exits carry TDSC ground positions: L1_3 exit at (-1,2933), L1_2 ten positioned",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 716), iteration 5 of 8",
+    "scope": "implementation only: SEF-TDSC join plus test; no runtime this iteration"
+  },
+  "implementation": {
+    "module": "replay/travel.py",
+    "module_sha256": "346e9d05938297323ecb5d181a65ef0d1ca4a6d156a3e51a9f2",
+    "test": "tests/test_travel.py",
+    "test_sha256": "93030ad3793742722f78b093b7a6434fdf2f52d97dce8d17986158309a6d4a5f",
+    "runner": "tests/run_all.py",
+    "runner_sha256": "62134710e389a98930f2194c5f650904bb2b953b8bd393768f1b0716b2eb53a4",
+    "capability": "exit_positions() joins SEF resource->script with TDSC name->(x,y); L1_3 one exit, L1_2 ten",
+    "test_results": "travel 7 tests OK (floor raised 6 to 7)"
+  },
+  "finding": {
+    "classification": "IMPLEMENTATION with consumer (travel graph)",
+    "exact_boundary": "Positions as stored; world-to-screen projection for runtime walking still open.",
+    "confidence": "HIGH."
+  },
+  "next_action": "722+: next slice; batch counter continues."
+}

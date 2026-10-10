@@ -11576,5 +11576,15 @@
     "evidence_file_sha256": "290c92ac23db4e0d9370d9bb3c645619950f085a9bcecb99086550d2521e4a89",
     "exact_boundary": "Variant layouts undecoded; any set change fails for review rather than weakening the reader.",
     "next_action": "721+: next slice; batch counter continues."
+  },
+  "IMPL_ITERATION721_POSITIONS": {
+    "status": "Implemented exit-position join with L1_3/L1_2 pins",
+    "iteration": 721,
+    "evidence_file": "evidence/product-iteration-721.json",
+    "evidence_file_sha256": "6768c5222337328f41c1d83f7d65d6194b018ea6373b20dbc75a8c05de49b298",
+    "module": "replay/travel.py",
+    "module_sha256": "346e9d05938297323ecb5d181a65ef0d1ca4a6d156a3e51a9f2",
+    "exact_boundary": "Positions as stored; world-to-screen projection for runtime walking still open.",
+    "next_action": "722+: next slice; batch counter continues."
   }
 }
