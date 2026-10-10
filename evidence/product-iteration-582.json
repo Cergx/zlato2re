@@ -1,0 +1,61 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 582,
+  "milestone": "One bounded reply selection stopped at the pre-input baseline: settled-panel gate passed but a polling display-refresh consumer overflowed the watch budget before any click",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "three-iteration batch, iteration 1 of 3",
+    "scope": "one bounded reply selection with four-access/ten-second budget; no retry in this iteration"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration582-reply-selection",
+    "manifest": "runs/iteration582-reply-selection/runtime-observation.json",
+    "manifest_sha256": "e2b08218b69030e752a75af76a9839eddc3e3a7f2034b7e51a2767bd9427c4c9",
+    "observer_source": "runs/iteration582-reply-selection/reply_selection.py",
+    "observer_source_sha256": "7c97714063d3b5b309b09b102f4147d2a500a4dc6015cd80121ba177cd69d858",
+    "status": "NOT_RUN / PREREQUISITE_FAILED (pre-input baseline overflow)",
+    "reply_selection": "NOT_RUN",
+    "host_check": "PASS",
+    "startup_path": "iteration581 deferred-arm path reused unchanged (Play 768,147; 5x6s settle; accept 847,724; page-leave; reply-strip band)",
+    "settled_panel_rule": "SETTLED_10_OF_LAST_12_AND_FINAL_ABOVE_GATE over 8s at 0.5s cadence",
+    "settled_panel_result": {"held": true, "sample_count": 13, "tail_above": 11, "tail_size": 12},
+    "live_row_gate": {
+      "panel_gate": true,
+      "panel_mean": 143.884,
+      "gate_screenshot": "runs/iteration582-reply-selection/screenshots/row-plus-20.0s.png",
+      "gate_screenshot_sha256": "2dc87694f23156a12da19fc23226567562fbe25345b966c2e853a6f704a98b62",
+      "panel_content": "Kotar panel with visible '1. Я слушаю.' row at +20s",
+      "distinct_nodes": ["0x12af6d28"],
+      "node_fields": {"node_plus_0x10": "0x3551", "node_plus_0x14": "0xffffffff"},
+      "node_reread_match": true,
+      "node_file": "runs/iteration582-reply-selection/row-nodes.jsonl",
+      "node_file_sha256": "120da5868092cf40eb51bafbe9b4bcf1b4243fb3602aa3e74d0550c2031e3b9a"
+    },
+    "baseline_overflow": {
+      "duration_seconds": 1.5,
+      "access_count_slots": 64,
+      "overflow": true,
+      "consumer": "0x120A1D64 mov edx,[ebp+0x10] / 0x120A1D6B mov ecx,[ebp+0x14] alternating reads of node+0x10/+0x14 on one thread across the full 1.55s window",
+      "values": "+0x10 read as 0x3551, +0x14 read as 0xFFFFFFFF",
+      "instruction_bytes": "8b5510 / 8b4d14",
+      "meaning": "Display-refresh polling loop over the retained row, NOT a selection signal. No click had been sent; no WndProc edge existed."
+    }
+  },
+  "cleanup": {
+    "debugger_detached": true,
+    "watch_restored_exact": true,
+    "patched_sites_remaining": [],
+    "debugger_errors": [],
+    "owned_game_and_dxwnd_terminated": true,
+    "owned_orphans_absent": true,
+    "hkcu_restored": true,
+    "postrun_disposable_reset": {"status": "PASS", "baseline_hashes_match": true, "external_writes": false},
+    "overall_cleanup": "PASS (script exit code 1 reflects the baseline gate, not cleanup)"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME scoped negative: settled gate passes, retained-row polling loop overflows a 64-slot unconditional baseline budget",
+    "exact_boundary": "The retained row is re-read continuously by a display consumer (mov pair at 0x120A1D64/0x120A1D6B) while the panel is up. Any unconditional pre-input watch budget started while the row is displayed will overflow before a click. The selection value path remains OPEN; no click, callback, or request observation occurred.",
+    "confidence": "HIGH for the gate pass, overflow mechanism, and cleanup; no selection conclusion."
+  },
+  "next_action": "Do NOT repeat the same pre-displayed-row watch-then-click sequence without a concrete new cause (charter: two materially equivalent failures would force a pivot; 580's gate failure and 582's overflow are already two). Next: a materially different grounded route — implement the incoming type-12 DialoguePresentation lifecycle slice with an observing regression, or observe the post-click transition without a pre-input retained-field watch."
+}

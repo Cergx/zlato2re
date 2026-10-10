@@ -10005,5 +10005,17 @@
     "gate_verdict": "SUBSTANCE PASS, HOLD-RULE FAIL",
     "remaining_blocker": "Replace the continuous-hold rule with a settled-panel rule (for example, N of last M samples above band gate after first detection) before any future selection-authorized attempt reuses this startup path. No new startup exploration is needed; the startup itself reproduces.",
     "next_action": "Before any separately authorized reply-row selection attempt, relax only the panel-hold rule to a flicker-tolerant settled-panel gate and reuse this deferred-arm/page-leave startup path unchanged; then perform one screenshot-gated selection of the verified initial reply with host press/release edges and at most four post-input retained-field accesses. Do not explore new startup inputs."
+  },
+  "RUNTIME_ITERATION582_REPLY_SELECTION_BASELINE": {
+    "status": "PROVEN_RUNTIME scoped negative: settled gate passes, polling display consumer overflows pre-input watch budget",
+    "iteration": 582,
+    "evidence_file": "evidence/product-iteration-582.json",
+    "evidence_file_sha256": "7bc6cc32b2ab75f1a6b7b70bda3fc039caa094e558631cbf742509f21ff5adaa",
+    "run_id": "iteration582-reply-selection",
+    "run_manifest": "runs/iteration582-reply-selection/runtime-observation.json",
+    "run_manifest_sha256": "e2b08218b69030e752a75af76a9839eddc3e3a7f2034b7e51a2767bd9427c4c9",
+    "selection_status": "NOT_RUN",
+    "exact_boundary": "The retained row is re-read continuously by a display consumer (mov pair at 0x120A1D64/0x120A1D6B) while the panel is up. Any unconditional pre-input watch budget started while the row is displayed will overflow before a click. The selection value path remains OPEN; no click, callback, or request observation occurred.",
+    "next_action": "Do NOT repeat the same pre-displayed-row watch-then-click sequence without a concrete new cause (charter: two materially equivalent failures would force a pivot; 580's gate failure and 582's overflow are already two). Next: a materially different grounded route — implement the incoming type-12 DialoguePresentation lifecycle slice with an observing regression, or observe the post-click transition without a pre-input retained-field watch."
   }
 }
