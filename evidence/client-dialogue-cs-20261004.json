@@ -11324,5 +11324,16 @@
     "run_manifest_sha256": "4e97b424d185aefc7ef369ee9a3e1ab230185c9bf7ab56bb933fc8024f7d1996",
     "exact_boundary": "Exits do not announce via hover labels in the market; reaching one needs walking its ground position (TDSC projection still unmapped).",
     "next_action": "696+: next slice; batch counter continues."
+  },
+  "RUNTIME_ITERATION696_MERCHANT": {
+    "status": "PROVEN merchant click move-only; no trade window",
+    "iteration": 696,
+    "evidence_file": "evidence/product-iteration-696.json",
+    "evidence_file_sha256": "291eceeffda091ed9107c61751d843d02a838ee585ff4d4a7474ea6d722986aa",
+    "run_id": "iteration696-merchant",
+    "run_manifest": "runs/iteration696-merchant/runtime-observation.json",
+    "run_manifest_sha256": "a3a8cfa54e167c3b3c95cb9f973b557ee15ae10326196e4860b0648a4b1b48fa",
+    "exact_boundary": "Trade is not opened by clicking merchants. Trade entry (stall UI, dialogue option, hotkey) remains unknown.",
+    "next_action": "697+: next slice or close; batch counter continues."
   }
 }

@@ -1,0 +1,31 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 696,
+  "milestone": "Merchant click is move-only: no trade window, dialogue, or tooltip",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 692), iteration 4 of 8",
+    "scope": "one slot8 load plus one merchant click with 4s/12s frames; no INT3"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration696-merchant",
+    "manifest": "runs/iteration696-merchant/runtime-observation.json",
+    "manifest_sha256": "a3a8cfa54e167c3b3c95cb9f973b557ee15ae10326196e4860b0648a4b1b48fa",
+    "observer_source": "runs/iteration696-merchant/merchant.py",
+    "observer_source_sha256": "11baf2ab44fb65add6555544bdc43237432260ca781d05c9d230fcb09c7132a1",
+    "status": "COMPLETED_MERCHANT with cleanup_ok=true",
+    "click": [735, 210],
+    "response_4s": {"diff": 41.26, "responded": true},
+    "response_12s": {"diff": 1.09, "moved": false},
+    "final_frame": "runs/iteration696-merchant/screenshots/merch-post12s.png",
+    "final_frame_sha256": "63ccebe584978054ba730ccf171f4006bf19b5335fc1f5ed67c8ee605974359d",
+    "final_positions": "party walked north (purple/green ~(565,540)); view panned to new stalls; more merchants, no trade UI",
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME negative: merchant click is move-only",
+    "exact_boundary": "Trade is not opened by clicking merchants. Trade entry (stall UI, dialogue option, hotkey) remains unknown.",
+    "confidence": "HIGH."
+  },
+  "next_action": "697+: next slice or close; batch counter continues."
+}
