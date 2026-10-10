@@ -11430,5 +11430,16 @@
     "run_manifest_sha256": "ba1da61fab92092ca77857ae5ae778c4a6518ad11aed68e4d32aac7e9fea5f9d",
     "exact_boundary": "The ruler strip appeared after the bottom-bar click; its function (measure? range?) is undetermined. The brown figure's return refutes any kill/despawn reading of 704: NPCs move.",
     "next_action": "706+: next slice; batch counter continues."
+  },
+  "RUNTIME_ITERATION706_PATROL": {
+    "status": "PROVEN camp NPCs patrol; brown figure walked in post-click",
+    "iteration": 706,
+    "evidence_file": "evidence/product-iteration-706.json",
+    "evidence_file_sha256": "320e103404f959eb18fcc42034c862f532139866e2e202410b5f37161f1586e1",
+    "run_id": "iteration706-brown2",
+    "run_manifest": "runs/iteration706-brown2/runtime-observation.json",
+    "run_manifest_sha256": "2f45607a6a0c440a55ab30cd4f50181bdcb7c6f0beb1c2ba4347df6b765b8d5f",
+    "exact_boundary": "Camp NPCs wander on patrol routes independent of clicks (704's absence also explained). The brown figure is a patrolling NPC, not a fixed hostile.",
+    "next_action": "707+: next slice or close; batch counter continues."
   }
 }

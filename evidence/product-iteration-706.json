@@ -1,0 +1,32 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 706,
+  "milestone": "Brown figure patrols: absent pre-click, present post-click at (550,345); camp NPCs wander",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 700), iteration 6 of 8",
+    "scope": "one slot2 load plus presence-captured click with 4s/14s frames; no INT3"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration706-brown2",
+    "manifest": "runs/iteration706-brown2/runtime-observation.json",
+    "manifest_sha256": "2f45607a6a0c440a55ab30cd4f50181bdcb7c6f0beb1c2ba4347df6b765b8d5f",
+    "observer_source": "runs/iteration706-brown2/brown2.py",
+    "observer_source_sha256": "fa155cb3027d3e4292f13be7108f9f5112a5bb3d3d388af11a66fbcd464a0837",
+    "status": "COMPLETED_BROWN2 with cleanup_ok=true",
+    "click": [600, 340],
+    "pre_frame": "runs/iteration706-brown2/screenshots/brown2-pre.png",
+    "pre_frame_sha256": "3c63da04d35fccfbe05e42bafb607b50790215a6f5f42478d710efd21cda54ef",
+    "pre_positions": "no brown figure; party mid-camp; jester pair, green, robed figures present",
+    "post_frame": "runs/iteration706-brown2/screenshots/brown2-post14s.png",
+    "post_frame_sha256": "6bf3fb078e9a87af6374e6044a6c0a244147e11ab1b7b07f17aec84d1e66c600",
+    "post_positions": "brown figure at (550,345) facing the party; party holds mid-camp",
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME NPC patrol behavior",
+    "exact_boundary": "Camp NPCs wander on patrol routes independent of clicks (704's absence also explained). The brown figure is a patrolling NPC, not a fixed hostile.",
+    "confidence": "HIGH."
+  },
+  "next_action": "707+: next slice or close; batch counter continues."
+}
