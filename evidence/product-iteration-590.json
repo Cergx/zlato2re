@@ -1,0 +1,44 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 590,
+  "milestone": "0x31ad branch proven: reply row 2 click produced record id3 (0x31b3/0x31b4/0x3aad) with exact edges and a distinct panel",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 584), iteration 6 of 8",
+    "scope": "one two-click run; second click at (255,700); no retained-field watch"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration590-stage1-reply2",
+    "manifest": "runs/iteration590-stage1-reply2/runtime-observation.json",
+    "manifest_sha256": "0d87c2fda5fd0eaf99eff8ac460597de8b0b2ec6b3b85c0ce9c59b90635e7fdb",
+    "observer_source": "runs/iteration590-stage1-reply2/stage1_reply2.py",
+    "observer_source_sha256": "01e872aa4443683ae6ad69d24ec93ac7e4629e18c1489c692cebefa3092e99a8",
+    "status": "COMPLETED_STAGE1_PROVEN (stale status string; verdict fields prove the reply-2 outcome)",
+    "script_artifact": "A duplicate status write left the stale COMPLETED_STAGE1_PROVEN string in place of COMPLETED_STAGE1_REPLY2, hence exit code 1; all verdict fields, edges, records, frames, and cleanup are complete and PASS. Observer line 627-628.",
+    "first_selection": "SENT_AND_HOST_EDGES_VERIFIED",
+    "second_click": {
+      "gesture": "DRAG at client (255,700), stage-1 reply row 2",
+      "host_edges": "exactly one WM_LBUTTONDOWN/UP pair at (255,700), thread 21040",
+      "record": {"record_ptr": "0x1af184", "prefix": "03000000b3310000020000000200000010000000", "phrase_u32": "0x31b3", "reply_count": 2, "reply_keys_u32": ["0x31b4", "0x3aad"], "read_ok": true, "matches_fixture": "evidence/scenarios/kotar-stage2-selection.json record bytes"},
+      "breaktime_file": "runs/iteration590-stage1-reply2/type12-breaktime.jsonl",
+      "breaktime_file_sha256": "830a9cd9da4a250492b2d64a963e0b0c0a6a284d524ac6fa0c051ee60457dc09",
+      "panel_after": {"content": "Kotar 'Перемены эти прошли не сразу...' with scrolled reply rows", "screenshot": "runs/iteration590-stage1-reply2/screenshots/second-click-10.0s.png", "sha256": "2aa239b643f5c215c6de82ce98a9c1b7a3e11dfea59e6d8d463dea6b339ff0eb"}
+    }
+  },
+  "cleanup": {
+    "debugger_detached": true,
+    "patched_sites_remaining": [],
+    "debugger_errors": [],
+    "owned_game_and_dxwnd_terminated": true,
+    "owned_orphans_absent": true,
+    "hkcu_restored": true,
+    "postrun_disposable_reset": {"status": "PASS", "baseline_hashes_match": true, "external_writes": false},
+    "overall_cleanup": "PASS (exit code 1 is the stale-status artifact, not cleanup)"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME both stage-1 branches: row-1 click -> id3 0x3b2f farewell; row-2 click -> id3 0x31b3 with replies 0x31b4/0x3aad",
+    "exact_boundary": "Branch selection is row-geometry driven and both continuations carry exact break-time record bytes plus distinct panels. The row->key labels (0x3aad row 1, 0x31ad row 2) remain STRONG_INFERENCE: row 2 reproduces the historically 0x31ad-selected fixture bytes exactly.",
+    "confidence": "HIGH for both transitions, records, panels, cleanup."
+  },
+  "next_action": "Both initial branches mapped; remaining batch covers port-side branch coverage and batch close."
+}

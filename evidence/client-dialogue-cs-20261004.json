@@ -10093,5 +10093,16 @@
     "new_test": "tests/test_dialogue_farewell_branch.py",
     "verification": "1 test OK; full dialogue set now 10 tests OK",
     "next_action": "Remaining batch per live outcome; native 0x31ad-branch continuation and deeper spine slices stay open."
+  },
+  "RUNTIME_ITERATION590_STAGE1_REPLY2": {
+    "status": "PROVEN_RUNTIME both stage-1 branches mapped (row-2 click -> id3 0x31b3/0x31b4/0x3aad)",
+    "iteration": 590,
+    "evidence_file": "evidence/product-iteration-590.json",
+    "evidence_file_sha256": "2f1f260d81ed0964132a2e23f33b1e1c36046d024da4fe466c96764689433913",
+    "run_id": "iteration590-stage1-reply2",
+    "run_manifest": "runs/iteration590-stage1-reply2/runtime-observation.json",
+    "run_manifest_sha256": "0d87c2fda5fd0eaf99eff8ac460597de8b0b2ec6b3b85c0ce9c59b90635e7fdb",
+    "exact_boundary": "Branch selection is row-geometry driven and both continuations carry exact break-time record bytes plus distinct panels. The row->key labels (0x3aad row 1, 0x31ad row 2) remain STRONG_INFERENCE: row 2 reproduces the historically 0x31ad-selected fixture bytes exactly.",
+    "next_action": "Both initial branches mapped; remaining batch covers port-side branch coverage and batch close."
   }
 }
