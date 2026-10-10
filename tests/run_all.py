@@ -52,6 +52,7 @@ FLOORS = {
     'test_progress.py': 5,
     'test_native_movement.py': 4, 'test_native_interaction.py': 3,
     'test_tdsc.py': 4,
+    'test_render_exits.py': 3,
     'test_script_parser.py': 31,
     'test_self_check.py': 6, 'test_ui_panel.py': 14, 'test_spell_fx.py': 4,
     'test_transfers.py': 3, 'test_sound_map.py': 11, 'test_shader_corpus.py': 1,

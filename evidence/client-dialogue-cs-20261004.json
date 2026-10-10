@@ -11558,5 +11558,15 @@
     "module_sha256": "b8f562c031dace091d08d74368ef0819b78fe30b166e1ef5dd08e063c7d8ac0b",
     "exact_boundary": "Trigger positions recovered as stored; screen/world projection still unclaimed.",
     "next_action": "719+: overlay or next slice; batch counter continues."
+  },
+  "IMPL_ITERATION719_EXITS": {
+    "status": "Implemented TDSC exit overlay with west-edge exit pin",
+    "iteration": 719,
+    "evidence_file": "evidence/product-iteration-719.json",
+    "evidence_file_sha256": "5600f45dbd94c095783fbaffcdd9ab678d2952d71caa0ea6ab26b01bfbe497f4",
+    "module": "replay/render_exits.py",
+    "module_sha256": "5cb602e9cf7cb874bd37ecfe94d9f6eedf7ef94a096e86bf1b3baa6dbe0da40c",
+    "exact_boundary": "Pixel plotting only; the exit's west-edge position explains why no exit is visible from the Kotar spawn view.",
+    "next_action": "720+: next slice; batch counter continues."
   }
 }
