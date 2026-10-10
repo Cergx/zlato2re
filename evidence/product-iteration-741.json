@@ -1,0 +1,51 @@
+{
+  "schema": "zlato2.product-iteration.v1",
+  "iteration": 741,
+  "milestone": "A single foreground-verified scan-code I probe did not open a visible inventory panel in slot8; the prior HUD click route was not repeated.",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "fresh eight-iteration authorization; iteration 6 of 8",
+    "scope": "load slot8 in the owned disposable harness, verify the game HWND/PID foreground, send one scan-code I (0x17), capture at 3/8/12 seconds, verify cleanup"
+  },
+  "implementation": {
+    "code_changed": false,
+    "runtime_save_changed": false,
+    "input": {
+      "action": "single scan-code I inventory shortcut probe",
+      "scancode": "0x17",
+      "events": 2,
+      "count": 1,
+      "extended_keyflag": false,
+      "foreground_verified": true,
+      "foreground_hwnd": 3344456,
+      "foreground_pid": 10908,
+      "owned_game_hwnd": 3344456,
+      "owned_game_pid": 10908,
+      "temporary_helper_mapping_removed_after_send": true,
+      "prior_hover_tooltip": "Инвентарь [I]",
+      "prior_hover_evidence": "evidence/client-dialogue-cs-20261004.json#RUNTIME__L1_3_T11_LEFT_EDGE_CANDIDATE_20261009_2255",
+      "prior_evidence_scope_note": "The tooltip was observed in a different L1_3 runtime; it grounds the shortcut label but does not prove the current slot8 scene's button layout."
+    },
+    "reply_row_clicked": false,
+    "prior_hud_click_repeated": false,
+    "minimap_or_travel_target_clicked": false
+  },
+  "verification": {
+    "runtime_manifest": "runs/20261010T225221.575738Z-slot8-inventory-key-i/runtime-observation.json",
+    "settled_frame": "runs/20261010T225221.575738Z-slot8-inventory-key-i/screenshots/pre-input-30s.png",
+    "post_input_frames": [
+      "runs/20261010T225221.575738Z-slot8-inventory-key-i/screenshots/post-input-03s.png",
+      "runs/20261010T225221.575738Z-slot8-inventory-key-i/screenshots/post-input-08s.png",
+      "runs/20261010T225221.575738Z-slot8-inventory-key-i/screenshots/post-input-12s.png"
+    ],
+    "observed": "All three post-input native captures retain the full gameplay scene; no inventory panel or modal is visible. The 3- and 8-second frames show the market scene with no inventory overlay. Scene contents change by 12 seconds, including a blue-clad figure appearing at a different screen position; actor identity and causal relation to the key are not established, so no movement claim is made.",
+    "delivery_boundary": "The exact owned game HWND and PID were foreground immediately before input; SendInput returned two scan-code events. This establishes a bounded input attempt, not that the game assigned an inventory action to it. The probe did not visibly open inventory.",
+    "cleanup": "Runtime manifest cleanup.ok=true; game and DXWnd were terminated only after ownership/path checks; owned process lists empty before reset and after; HKCU restored; disposable reset matched baseline with external_writes=false; authoritative game, DXWnd, and legacy signatures unchanged. No debugger or process-memory instrumentation was used."
+  },
+  "finding": {
+    "classification": "RUNTIME_I_SHORTCUT_PROBE_NO_VISIBLE_INVENTORY_PANEL",
+    "confidence": "HIGH that no inventory panel is visible in the 3/8/12-second captures; action semantics beyond the observed screen response remain unproven.",
+    "playable_boundary": "Inventory opening remains unproven. Native reply submission remains OPEN. No reply-row, minimap, travel-target, or HUD click was attempted in this iteration."
+  },
+  "batch_next": "Stop this authorized batch at 6/8: this probe yielded no inventory panel, while the available dialogue evidence would require repeating the pre-displayed-row watch-then-click path without a new cause, and no other grounded playable-spine input target is established. Preserve two unused iterations; do not extend automatically."
+}

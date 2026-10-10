@@ -11796,5 +11796,14 @@
     "input": "one left-button click at client (35,650), screen (44,686); prior hover at the coordinate displayed “Инвентарь [I]” in a different L1_3 runtime",
     "result": "No native inventory panel verified. The post-8s and post-12s cropped frames show the Windows Widgets board, and the post-cleanup full desktop also shows that board. The click target/focus and pre-run Widgets state are unresolved; no repeat click or speculative dismissal.",
     "cleanup": "cleanup.ok=true; owned game/DXWnd processes absent before reset and after; HKCU restored; disposable reset matched baseline with external_writes=false; immutable inputs unchanged; post-run process inventory empty."
+  },
+  "RUNTIME_ITERATION741_SLOT8_I_NO_VISIBLE_INVENTORY_PANEL": {
+    "iteration": 741,
+    "product_evidence": "evidence/product-iteration-741.json",
+    "runtime_manifest": "runs/20261010T225221.575738Z-slot8-inventory-key-i/runtime-observation.json",
+    "input": "one scan-code I (0x17), two events, with exact owned game HWND/PID verified foreground immediately before input",
+    "result": "The 3/8/12-second native captures retain the gameplay scene with no visible inventory panel. The prior “Инвентарь [I]” tooltip is from a different L1_3 runtime; no action semantics are inferred beyond this negative visible response. No HUD click, reply-row, minimap, or travel-target input was sent.",
+    "cleanup": "cleanup.ok=true; owned game/DXWnd processes absent before reset and after; HKCU restored; disposable reset matched baseline with external_writes=false; immutable inputs unchanged; no debugger or process-memory instrumentation used.",
+    "batch_stop": "Stopped at 6/8 because available dialogue evidence would require repeating the pre-displayed-row watch-then-click path without a new cause, and no other grounded playable-spine target is established."
   }
 }
