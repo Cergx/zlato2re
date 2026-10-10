@@ -1,0 +1,26 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 642,
+  "milestone": "Live array window shows stride-2 entries: active slots read 3, idle entries read 0; the zero-gate state exists per entry",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 636), iteration 6 of 8",
+    "scope": "one two-click chain run with 16-dword staged plain-memory window reads"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration642-arraywin",
+    "manifest": "runs/iteration642-arraywin/runtime-observation.json",
+    "manifest_sha256": "33df21c297c0e1f28f17cc08598230af7a94641b79059d6543f1f1503a3abe07",
+    "observer_source": "runs/iteration642-arraywin/arraywin.py",
+    "observer_source_sha256": "28ca58d5e5a2102031c758fe74f7580936d05ff7d94b14605dbecdd1e645b9d6",
+    "status": "COMPLETED_ARRAYWIN",
+    "window": "slots [3, ptr, 3, 0, -1, 0, -1, 0, ...]: even slots are per-entry states, odd slots siblings; slots 0 and 2 read 3 (active), even slots 4+ read 0 (idle entries); identical across all three stages",
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME array layout with per-entry gate semantics",
+    "exact_boundary": "Entries are 8 bytes (stride-2 dwords), matching the 641 writer scaling (esi*8). D_Answer's zero-gate reads the calling entry's slot; idle entries already sit at 0. What advances the ACTIVE entry's slot (quest completion vs reply consumption) remains open.",
+    "confidence": "HIGH."
+  },
+  "next_action": "643: close or single targeted probe; batch counter continues."
+}

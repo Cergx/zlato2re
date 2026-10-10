@@ -10739,5 +10739,16 @@
     "evidence_file_sha256": "ba982a0dc9bf91f6d9b54daee8db7fd35bfce45c14fa2d592f26536c14c5af8f",
     "exact_boundary": "Counter semantics: per-entry state 2 (plain) vs 3 (kind-0x16/quest-linked); D_Answer's enqueue fires only when the entry's slot reads 0. The 3 observed at runtime is the quest-linked state, consistent with an active Kotar dialogue.",
     "next_action": "642+: observe a quest-transition run or close; batch counter continues."
+  },
+  "RUNTIME_ITERATION642_ARRAYWIN": {
+    "status": "PROVEN stride-2 array layout; active slots 3, idle entries 0; zero-gate state exists per entry",
+    "iteration": 642,
+    "evidence_file": "evidence/product-iteration-642.json",
+    "evidence_file_sha256": "e16759ed2221646b6fed3c08ee095687e7e7b24748546ddd899454510344630f",
+    "run_id": "iteration642-arraywin",
+    "run_manifest": "runs/iteration642-arraywin/runtime-observation.json",
+    "run_manifest_sha256": "33df21c297c0e1f28f17cc08598230af7a94641b79059d6543f1f1503a3abe07",
+    "exact_boundary": "Entries are 8 bytes (stride-2 dwords), matching the 641 writer scaling (esi*8). D_Answer's zero-gate reads the calling entry's slot; idle entries already sit at 0. What advances the ACTIVE entry's slot (quest completion vs reply consumption) remains open.",
+    "next_action": "643: close or single targeted probe; batch counter continues."
   }
 }
