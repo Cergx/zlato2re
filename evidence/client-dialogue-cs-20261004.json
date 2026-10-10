@@ -11397,5 +11397,16 @@
     "run_manifest_sha256": "9cc89c674eb17ea2fef6c20a423bb21ae25fc5f9b429f5b58f4b7e50d465a1a7",
     "exact_boundary": "Slot2 load not attempted; retry with the green-border gate.",
     "next_action": "703: retry with green gate; batch counter continues."
+  },
+  "RUNTIME_ITERATION703_SLOT2": {
+    "status": "PROVEN slot2 bandit camp with lone-brown-figure hostile candidate",
+    "iteration": 703,
+    "evidence_file": "evidence/product-iteration-703.json",
+    "evidence_file_sha256": "7aea0fe369145bb444b11708d6319f3044952ee0b1131670ccdc2ad33ec71038",
+    "run_id": "iteration703-slot2b",
+    "run_manifest": "runs/iteration703-slot2b/runtime-observation.json",
+    "run_manifest_sha256": "96a85397b0237e16d7df65ca0ec02a230c664817f0112f6b521ea12495b88a26",
+    "exact_boundary": "The lone brown figure east of the party is the first candidate hostile; clicking it may tooltip (NPC), dialogue, attack, or move.",
+    "next_action": "704: click the brown figure; batch counter continues."
   }
 }

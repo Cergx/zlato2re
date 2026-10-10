@@ -1,0 +1,30 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 703,
+  "milestone": "Slot2 loads a bandit camp with 8+ figures including a lone brown figure: first hostile candidate",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 700), iteration 3 of 8",
+    "scope": "one slot2 load via green gate with spawn survey; no INT3"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration703-slot2b",
+    "manifest": "runs/iteration703-slot2b/runtime-observation.json",
+    "manifest_sha256": "96a85397b0237e16d7df65ca0ec02a230c664817f0112f6b521ea12495b88a26",
+    "observer_source": "runs/iteration703-slot2b/slot2b.py",
+    "observer_source_sha256": "52c39dc7e58138b53b0554ae61db29c15852206a60bb67b4beddc2060f533a18",
+    "status": "COMPLETED_SLOT2 with cleanup_ok=true",
+    "selection_gate": "greenfrac 0.051, populated; slot2_selected=true (green gate held)",
+    "scene": "bandit camp: tents, barrels, campfire, workbench; party of 4 center plus robed figure at tent door, jester-like pair, green figure, lone brown figure east (~(585,340))",
+    "scene_screenshot": "runs/iteration703-slot2b/screenshots/s8-post14s.png",
+    "scene_screenshot_sha256": "63ce376f1f94a1bcab945336857690fb3176400bedad1d0a5b5a8c3cb1dcf57d",
+    "segh_stats": "61/61 HP, 38/38 energy here vs 80/80-50/50 in slot1 (stats vary by save)",
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME new scene with hostile candidate",
+    "exact_boundary": "The lone brown figure east of the party is the first candidate hostile; clicking it may tooltip (NPC), dialogue, attack, or move.",
+    "confidence": "HIGH for the scene; hostile identity OPEN."
+  },
+  "next_action": "704: click the brown figure; batch counter continues."
+}
