@@ -10963,5 +10963,15 @@
     "run_manifest_sha256": "d8a9586102aa283e8076751bed72b3da867cdcf92a4b08a23b703170db786971",
     "exact_boundary": "The farewell panel is a terminal state under all observed inputs and time. Dialogue exit now exhausted except keyboard (out of contract) and walking out of range (blocked by modal).",
     "next_action": "662+: next spine slice; batch counter persisted here."
+  },
+  "IMPL_ITERATION662_PROGRESS": {
+    "status": "Implemented campaign-progress join with 4-test cover",
+    "iteration": 662,
+    "evidence_file": "evidence/product-iteration-662.json",
+    "evidence_file_sha256": "b6a20dbb5937db0c8b6b9a87e682fa674e6c2b4527e8d078cba3e299b1d6d11d",
+    "module": "replay/progress.py",
+    "module_sha256": "60b2eb1ceabaa07076ac4f8617c12df8323013e0584845224adf5ce3fc56335a",
+    "exact_boundary": "Cards present recorded slices; they do not explain routes or quest state.",
+    "next_action": "663+: next slice; batch counter continues."
   }
 }

@@ -49,6 +49,7 @@ FLOORS = {
     'test_render_player.py': 4,
     'test_scene_geometry.py': 6, 'test_save_corpus.py': 13,
     'test_travel.py': 6,
+    'test_progress.py': 4,
     'test_script_parser.py': 31,
     'test_self_check.py': 6, 'test_ui_panel.py': 14, 'test_spell_fx.py': 4,
     'test_transfers.py': 3, 'test_sound_map.py': 11, 'test_shader_corpus.py': 1,

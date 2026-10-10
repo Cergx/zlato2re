@@ -1,0 +1,27 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 662,
+  "milestone": "Campaign-progress dashboard joins travel, dialogue checkpoint, and hero span per slot",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 660), iteration 2 of 8",
+    "scope": "implementation only: one join module, one test, one floor entry; no runtime this iteration"
+  },
+  "implementation": {
+    "module": "replay/progress.py",
+    "module_sha256": "60b2eb1ceabaa07076ac4f8617c12df8323013e0584845224adf5ce3fc56335a",
+    "test": "tests/test_progress.py",
+    "test_sha256": "7369dbb53e187f6688dcaf0bbbd4091812f2c29a38a4eead09bc76786a28d5b4",
+    "runner": "tests/run_all.py",
+    "runner_sha256": "5c5105bd1316c1db084cc76b140c513fffd5cd29a72c77720d78c468dbb0053b",
+    "capability": "progress_cards() joins visited count, current candidate, LastPhrase/LastAnswer, hero length for all 10 slots",
+    "test_results": "4 tests OK; floor registered at 4",
+    "no_speculation": "join only; no cross-slot inference drawn"
+  },
+  "finding": {
+    "classification": "IMPLEMENTATION with consumer (replay viewer progress)",
+    "exact_boundary": "Cards present recorded slices; they do not explain routes or quest state.",
+    "confidence": "HIGH."
+  },
+  "next_action": "663+: next slice; batch counter continues."
+}

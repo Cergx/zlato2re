@@ -1,0 +1,47 @@
+"""Regression: campaign-progress join across save slices."""
+import os
+import sys
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+_ROOT = os.path.dirname(HERE)
+if _ROOT not in sys.path:
+    sys.path.insert(0, _ROOT)
+sys.path.insert(0, os.path.join(HERE, '..', 'replay'))
+
+from progress import progress_cards  # noqa: E402
+
+
+class TestProgress(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.cards = {c.number: c for c in progress_cards()}
+
+    def test_ten_cards(self):
+        self.assertEqual(sorted(self.cards), list(range(10)))
+
+    def test_slot0_full_card(self):
+        card = self.cards[0]
+        self.assertEqual(card.visited_count, 1)
+        self.assertEqual(card.current_candidate, 'L1_3')
+        self.assertEqual(card.last_phrase, 15151.0)
+        self.assertEqual(card.last_answer, 13699.0)
+        self.assertEqual(card.hero_body_len, 2404)
+
+    def test_slot1_endgame_card(self):
+        card = self.cards[1]
+        self.assertEqual(card.visited_count, 114)
+        self.assertEqual(card.current_candidate, 'RL_5')
+        self.assertEqual(card.hero_body_len, 51359)
+
+    def test_slots_4_5_share_travel_and_hero_but_not_dialogue(self):
+        four, five = self.cards[4], self.cards[5]
+        self.assertEqual(four.visited_count, five.visited_count)
+        self.assertEqual(four.hero_body_len, five.hero_body_len)
+        self.assertNotEqual(four.current_candidate, five.current_candidate)
+        self.assertNotEqual((four.last_phrase, four.last_answer),
+                            (five.last_phrase, five.last_answer))
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)
