@@ -1,0 +1,24 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 635,
+  "milestone": "Early batch close (folds 636-641): verified cleanup, coherent commits, combined report",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 633), closed early at 2 of 8 under the permitted stop — no consumer-backed slice remains",
+    "scope": "verification + close only"
+  },
+  "batch_commits": [
+    "2c1b505 Decode registry hash algorithm (634)"
+  ],
+  "verification": {
+    "owned_runtime_processes": [],
+    "disposable_reset": {"reset": true, "baseline_hashes_match": true, "external_writes": false},
+    "evidence_validator": {"files": 981, "failures": 0},
+    "working_tree": "only pre-existing user modifications plus untracked reference/ remain; no batch files left uncommitted"
+  },
+  "combined_progress": {
+    "634": "Registry hash decoded as positional-weighted byte sum; explicitly not ported without a bucket oracle.",
+    "survey": "Var-table, bridge-sink, registry, click-routing, UDP, quest-modeling, and viewer tracks all consumed, closed, blocked, or declined with rationale. No consumer-backed slice remains in any open track."
+  },
+  "remaining_blocker": "Native quest-transition observation, sink past-image behavior, outgoing request semantics, Server/player/save effects. Next work needs fresh authorization."
+}

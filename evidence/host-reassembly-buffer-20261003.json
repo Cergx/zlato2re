@@ -3916,7 +3916,7 @@
     "why": "the validator's lesson-loss guard compares the working state file against git HEAD. Once a lossy edit is COMMITTED, HEAD itself contains the loss and the comparison passes forever. These counters are the independent anchor: they live in the evidence file, only ever increase, and the validator requires the state file to meet or exceed them.",
     "state_max_lesson": 133,
     "state_lesson_count": 132,
-    "recorded_at_iteration": 634,
+    "recorded_at_iteration": 635,
     "iteration_557_note": "Iteration header advanced 556 -> 557 after one bounded positive-controlled FUN_120C8E68 consumer attempt ended at an OPEN runtime-populated vtable boundary and the first real-resource l1_3/Kotar port viewer passed headless and Tk observing smoke; lesson max/count unchanged.",
     "iteration_558_note": "Iteration header advanced 557 -> 558 after integration of the real-resource l93_4 PORT_ONLY viewer and an observing Tk/Desktop capture of its outside-to-placement text-candidate path; lesson max/count unchanged.",
     "iteration_560_note": "Iteration header advanced 559 -> 560 after the resource-backed static PORT_ONLY global-map preview passed its real Tk/Desktop smoke and full test suite; lesson max/count unchanged.",
@@ -3995,7 +3995,8 @@
     "iteration_631_note": "Iteration header advanced 630 -> 631 after decode showed the 0x14006014 resolver using hashed-bucket + strcmp lookup (0x14007334); names, not addresses, are the stable port keys. No runtime. Batch 3 of 8 complete. Lesson max/count unchanged.",
     "iteration_632_note": "Iteration header advanced 631 -> 632 after pinning null-miss parity between the native registry miss path and port defaults, with RED/GREEN proof and zero production change. Batch 4 of 8 complete. Lesson max/count unchanged.",
     "iteration_633_note": "Iteration header advanced 632 -> 633 to close the batch early (folds 634-636): no owned processes, disposable reset clean, 979 evidence files 0 failures, 4 batch commits coherent. Bridge-to-named-state track complete. No auto-extension. Lesson max/count unchanged.",
-    "iteration_634_note": "Iteration header advanced 633 -> 634 after decoding the registry hash as a positional-weighted byte sum; bucket oracle open and no port consumer needs it. No runtime. New 8-iteration batch 1 of 8 complete (counter persisted here). Lesson max/count unchanged."
+    "iteration_634_note": "Iteration header advanced 633 -> 634 after decoding the registry hash as a positional-weighted byte sum; bucket oracle open and no port consumer needs it. No runtime. New 8-iteration batch 1 of 8 complete (counter persisted here). Lesson max/count unchanged.",
+    "iteration_635_note": "Iteration header advanced 634 -> 635 to close the batch early (folds 636-641): no owned processes, disposable reset clean, 981 evidence files 0 failures, 1 batch commit coherent. No consumer-backed slice in any open track. No auto-extension. Lesson max/count unchanged."
   },
   "cs_compiled_dialogue_format": {
     "status": "PROVEN_STATIC - it is a SERIALISED RECORD STREAM, not a virtual machine",

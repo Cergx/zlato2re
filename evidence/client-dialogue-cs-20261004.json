@@ -10641,5 +10641,28 @@
     "evidence_file_sha256": "d5f48263076c8a55c06de81b603f7af5c266edf011967668c38bd5d400af9439",
     "exact_boundary": "Do not implement the hash in the port without a bucket oracle; name strings remain the port keys.",
     "next_action": "635+: batch close or a consumer-backed slice; batch counter persisted here."
+  },
+  "BATCH_CLOSE_ITERATION635_EARLY": {
+    "status": "Early batch close (2 of 8): verified cleanup, coherent commits",
+    "iteration": 635,
+    "evidence_file": "evidence/product-iteration-635.json",
+    "evidence_file_sha256": "f1e88b3aa177a766cfb7ec8a1388487a4098f68ee29f4499c54905a076c787ec",
+    "commits": [
+      "2c1b505 Decode registry hash algorithm (634)"
+    ],
+    "verification": {
+      "owned_runtime_processes": [],
+      "disposable_reset": {
+        "reset": true,
+        "baseline_hashes_match": true,
+        "external_writes": false
+      },
+      "evidence_validator": {
+        "files": 981,
+        "failures": 0
+      },
+      "working_tree": "only pre-existing user modifications plus untracked reference/ remain; no batch files left uncommitted"
+    },
+    "remaining_blocker": "Native quest-transition observation, sink past-image behavior, outgoing request semantics, Server/player/save effects. Next work needs fresh authorization."
   }
 }
