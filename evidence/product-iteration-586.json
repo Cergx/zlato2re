@@ -1,0 +1,41 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 586,
+  "milestone": "Reply-value path closed: break-time dispatcher sample matched the known stage-1 record bytes after the verified click",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 584), iteration 2 of 8",
+    "scope": "one corrected post-click record run; identical startup/gates/click, no retained-field watch, no pre-input baseline"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration586-postclick-record",
+    "manifest": "runs/iteration586-postclick-record/runtime-observation.json",
+    "manifest_sha256": "01280575e2364686f9697147eaa87caf626b81f7bce1d05b163487b06aad847d",
+    "observer_source": "runs/iteration586-postclick-record/postclick_record.py",
+    "observer_source_sha256": "4203b05046e68461a75c7b5e85b608f26d18aa4938305c127a3937b97e9f781a",
+    "status": "COMPLETED_POSTCLICK_RECORD",
+    "reply_selection": "SENT_AND_HOST_EDGES_VERIFIED",
+    "concrete_new_cause": "dispatcher record read moved to _handle_code_break time (proven probe convention); 585 read [esp] after the single-stepped prologue",
+    "input": "one DRAG at client (255,573); exactly one WM_LBUTTONDOWN/UP pair at (255,573), thread 25540",
+    "gate": {"panel_mean": 143.884, "distinct_nodes": ["0x12b16578"], "node_file_sha256": "a8ba3c25ee15f06c4cba643980e06346949c01b48bd87e149fbe1e15ee48be43"},
+    "stage1_record_match": {"known_prefix": "02000000a7310000020000000200000010000000", "known_entries": "ad3a0000ad310000", "post_step_matches": 0, "break_time_matches": 1},
+    "transition": {"panel_mean_15s_after": 138.37, "after_screenshot_sha256": "688a92791c9dc4b1c0c73648bac5426d5d3c9c159bbbde98c675e834931a77a3"},
+    "persistence_caveat": "The manifest preserves the machine-computed match count (break_time_matches 1) from the live snapshot; the matched break-time bytes were counted but not embedded, while the post-step garbage sample was persisted to type12-records.jsonl (sha256 45d9992c3c58e31ebc2a6a05704b117e5f7e4701a62015c8ce466d3ff5dba102). A future run should persist break-time bytes to close this provenance gap."
+  },
+  "cleanup": {
+    "debugger_detached": true,
+    "patched_sites_remaining": [],
+    "debugger_errors": [],
+    "owned_game_and_dxwnd_terminated": true,
+    "owned_orphans_absent": true,
+    "hkcu_restored": true,
+    "postrun_disposable_reset": {"status": "PASS", "baseline_hashes_match": true, "external_writes": false},
+    "overall_cleanup": "PASS"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME reply-value path: verified initial-row (retained 0x3551) click produced dispatcher record id2 phrase 0x31a7 with replies 0x3aad/0x31ad",
+    "exact_boundary": "Break-time sampling at 0x120A0F9C matched the known stage-1 record bytes exactly (prefix 02000000a7310000020000000200000010000000, entries ad3a0000ad310000). Combined with 585's visual transition (cross-run 0.168), native reply submission from retained row 0x3551 to stage-1 record id2 is established end to end. Outgoing network/request semantics remain out of scope; no Server/player/quest/save claim follows.",
+    "confidence": "HIGH for the record match (machine-compared bytes at break time) and cleanup; MEDIUM-HIGH overall given the persistence caveat above."
+  },
+  "next_action": "Persist break-time dispatcher bytes in a future run to close the provenance gap; otherwise move to the next playable-spine slice (stage-1 reply selection or the incoming CLEAR lifecycle) with directly observable contracts."
+}

@@ -10049,5 +10049,17 @@
     "selection_status": "SENT_AND_HOST_EDGES_VERIFIED",
     "exact_boundary": "The click on the verified initial row causally advanced the native dialogue to stage-1 (cross-run pixel match 0.168). The outgoing reply value/callback/request was NOT captured — the one dispatcher sample is method-invalid. Do not claim which reply key was submitted beyond the clicked row's retained 0x3551 identity.",
     "next_action": "Iteration 586: corrected re-run with break-time dispatcher record sampling (concrete new cause); identical startup/gates/click, then read the post-click record bytes and compare against the known stage-1 record (id2 phrase 0x31a7)."
+  },
+  "RUNTIME_ITERATION586_POSTCLICK_RECORD": {
+    "status": "PROVEN_RUNTIME reply-value path: verified click produced dispatcher record id2 phrase 0x31a7",
+    "iteration": 586,
+    "evidence_file": "evidence/product-iteration-586.json",
+    "evidence_file_sha256": "35618a7bc478bc96558f1e10c331245127d7cda65ba97f5d4c784d6993ce6833",
+    "run_id": "iteration586-postclick-record",
+    "run_manifest": "runs/iteration586-postclick-record/runtime-observation.json",
+    "run_manifest_sha256": "01280575e2364686f9697147eaa87caf626b81f7bce1d05b163487b06aad847d",
+    "selection_status": "SENT_AND_HOST_EDGES_VERIFIED",
+    "exact_boundary": "Break-time sampling at 0x120A0F9C matched the known stage-1 record bytes exactly (prefix 02000000a7310000020000000200000010000000, entries ad3a0000ad310000). Combined with 585's visual transition (cross-run 0.168), native reply submission from retained row 0x3551 to stage-1 record id2 is established end to end. Outgoing network/request semantics remain out of scope; no Server/player/quest/save claim follows.",
+    "next_action": "Persist break-time dispatcher bytes in a future run to close the provenance gap; otherwise move to the next playable-spine slice (stage-1 reply selection or the incoming CLEAR lifecycle) with directly observable contracts."
   }
 }
