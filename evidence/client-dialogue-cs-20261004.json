@@ -10388,5 +10388,13 @@
       "working_tree": "only pre-existing user modifications plus untracked reference/ remain; no batch files left uncommitted"
     },
     "remaining_blocker": "Event-28 consumer past the discard, outgoing request semantics beyond UDP, and Server/player/quest/save effects are unknown. Next work needs fresh authorization."
+  },
+  "STATIC_ITERATION613_DIALOG_SERVER": {
+    "status": "PROVEN_STATIC Server dialogue-answer entry map (D_Answer id 0x1000006 -> 0x1403FC9C)",
+    "iteration": 613,
+    "evidence_file": "evidence/product-iteration-613.json",
+    "evidence_file_sha256": "495f7bd704b152465e60fa5d4edc472ff94d3389b32212eb4abd3f3e45dc9f27",
+    "exact_boundary": "Handler bodies past the gate (0x14043CF8 target, global semantics) are not decoded; no claim that native clicks reach D_Answer without a script call.",
+    "next_action": "614+: decode 0x14043CF8 or trace script-side D_Answer invocation; batch counter persisted here."
   }
 }

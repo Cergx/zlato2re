@@ -1,0 +1,23 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 613,
+  "milestone": "Server-side dialogue answer consumer mapped: D_Answer registration table and handler with gate calls",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 612), iteration 1 of 8",
+    "scope": "static Capstone decode only; no runtime"
+  },
+  "static_proof": {
+    "method": "section-mapped Capstone decode of authoritative Server.dll (base 0x14000000) via tools/pe_map.py va2off; string VAs resolved via section mapping (not file offsets)",
+    "registration_table_14042500": "repeating pattern per id: push id; push name; mov ecx,[0x14088DE0]; call 0x14005E78 (name registrar); push handler; push id; mov ecx,[0x14088DDC]; call 0x14004D00 (handler registrar)",
+    "bindings": {"D_CloseDialog": {"id": "0x1000005", "handler": "0x1403FC60"}, "D_Answer": {"id": "0x1000006", "handler": "0x1403FC9C"}, "RS_StartDialog_push_at": "0x140427CE", "RS_QuestComplete_push_at": "0x14042BE8"},
+    "d_answer_1403FC9C": "gate call 0x14038C6C(-1,1); on pass reads [0x14089744], then [0x14088DE8]+0x2CC, then calls 0x14043CF8([0x14089740]); returns double constant; sibling handlers at 0x1403FCEC/0x1403FD38/0x1403FD6C share the gate shape with different constants",
+    "related_strings": {"LastAnswer": "0x14091C80", "LastPhrase": "0x14091C64", "CBDialogServer": "in .data near OpenDialog log label"}
+  },
+  "finding": {
+    "classification": "PROVEN_STATIC Server dialogue-answer entry map with byte-backed decode",
+    "exact_boundary": "Handler bodies past the gate (0x14043CF8 target, global semantics) are not decoded; no claim that native clicks reach D_Answer without a script call.",
+    "confidence": "HIGH for registration/handler mapping."
+  },
+  "next_action": "614+: decode 0x14043CF8 or trace script-side D_Answer invocation; batch counter persisted here."
+}
