@@ -28,6 +28,19 @@ class TestRenderExits(unittest.TestCase):
         self.assertEqual(len(self.dots), 22)
         self.assertNotIn('L1_3_T11_exit_to_L1_2', names)
 
+    def test_l1_2_plots_ten_exits(self):
+        from travel import exit_positions
+
+        pak = Pak(os.path.join(BASE, 'levels.pak'))
+        out = os.path.join(HERE, '_tmp_exits_l1_2.png')
+        _path, dots = render_exits(pak, 'l1_2', out)
+        exits = [d for d in dots if d[3] == 'exit']
+        self.assertEqual(len(exits), 10)
+        by_name = dict((d[0], (d[1], d[2])) for d in exits)
+        self.assertEqual(by_name['L1_2_T57_enter_L1_3'], (3730, 261))
+        positions = exit_positions(pak, 'l1_2')
+        self.assertEqual(len(positions), 10)
+
     def test_exit_record_is_west_edge(self):
         from tdsc_reader import load_tdsc
         pak = Pak(os.path.join(BASE, 'levels.pak'))

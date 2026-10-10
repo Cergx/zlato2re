@@ -113,6 +113,30 @@ def exits_from(source_level, loadarea_exits):
     return tuple(e for e in loadarea_exits if e.source_level.lower() == want)
 
 
+def transition_resources(levels_pak, source_level):
+    """{TDSC resource name} with is_transition in the level's SEF."""
+    import sys
+    sys.path.insert(0, os.path.join(os.path.dirname(
+        os.path.abspath(__file__)), '..', 'replay'))
+    from sef_text import parse_persons
+
+    pak = levels_pak
+    want = source_level.lower()
+    names = set()
+    for key in pak.by_name:
+        if not key.endswith('.sef'):
+            continue
+        if key.split(chr(92))[-2].lower() != want:
+            continue
+        src = pak.read(key).decode('cp1251', 'replace')
+        if 'triggers:' not in src:
+            continue
+        for person in parse_persons(src.split('triggers:')[-1]):
+            if person.get('is_transition') and person.get('resource'):
+                names.add(person['resource'])
+    return names
+
+
 def exit_positions(levels_pak, source_level):
     """{script_name: (x, y)} trigger positions for one level.
 

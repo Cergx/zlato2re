@@ -1,0 +1,26 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 722,
+  "milestone": "Exit coloring fixed by SEF membership; L1_2 plots 10 exits including the L1_3 link",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 716), iteration 6 of 8",
+    "scope": "implementation only: SEF-membership coloring, L1_2 pin; no runtime this iteration"
+  },
+  "implementation": {
+    "modules": {"replay/travel.py": "adf3a60ae2a0f56795c39e151a1f47983e3b55ee517087f621bce2a0654d2023", "replay/render_exits.py": "d65b2577a057958bbdb9e91c1db3cbef4193610f7cd382d21e1b97866cae903c"},
+    "test": "tests/test_render_exits.py",
+    "test_sha256": "57cf3b3e0e73a85a3ffbb3b401699d55dfd95bb2a4a1285638e4c6fec2e82e1d",
+    "runner": "tests/run_all.py",
+    "runner_sha256": "c53e3b5fb6d37f8c41ec3cd6db76ffdb2ed59afb2f20f07978930163a3a2c266",
+    "fix": "name-substring filter missed into_/enter_ exits; SEF is_transition membership colors correctly (L1_3 unchanged: exit offmap; L1_2: 10 exits)",
+    "l1_2_link": "L1_2_T57_enter_L1_3 at (3730,261)",
+    "test_results": "render_exits 4 tests OK (floor raised 3 to 4); travel 7 OK"
+  },
+  "finding": {
+    "classification": "IMPLEMENTATION repair with consumer (exit overlay)",
+    "exact_boundary": "Coloring follows SEF membership; exit ground positions stand.",
+    "confidence": "HIGH."
+  },
+  "next_action": "723+: next slice or close; batch counter continues."
+}

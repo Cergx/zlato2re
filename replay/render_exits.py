@@ -1,10 +1,9 @@
 """Render level trigger positions over the port's scene layer.
 
 TDSC coordinates are pixel space (SEF cell positions times PERSON_UNIT
-match their ranges: 284*12=3408 vs TDSC max-x 3637, 324*9=2916 vs
-max-y 2933). Dots are drawn at stored (x, y): red for ordinary
-triggers, green for the exit record. Projection beyond pixel plotting
-is not claimed.
+match their ranges). Dots are drawn at stored (x, y): green for TDSC
+records whose resource has is_transition in the level SEF, red for the
+rest. Projection beyond pixel plotting is not claimed.
 """
 import os
 import sys
@@ -23,6 +22,7 @@ def render_exits(levels_pak, level_name, out_path, scripts_pak=None,
 
     from scene_render import load_scene
     from tdsc_reader import load_tdsc
+    from travel import transition_resources
 
     scene = load_scene(levels_pak, level_name,
                        levels_pak if scripts_pak is None else scripts_pak,
@@ -33,10 +33,11 @@ def render_exits(levels_pak, level_name, out_path, scripts_pak=None,
     out = Image.open(io.BytesIO(scene.lightmap_bytes)).convert('RGB')
     key = 'levels\\lvl\\' + level_name + '.lvl'
     records = load_tdsc(levels_pak, key)
+    transitions = transition_resources(levels_pak, level_name)
     draw = ImageDraw.Draw(out)
     dots = []
     for _p1, _p2, x, y, _num, name in records:
-        is_exit = '_exit_to_' in name and 'FILLING' not in name
+        is_exit = name in transitions
         color = EXIT_GREEN if is_exit else TRIGGER_RED
         if 0 <= x < out.width and 0 <= y < out.height:
             draw.ellipse([x - _MARK_RADIUS, y - _MARK_RADIUS,

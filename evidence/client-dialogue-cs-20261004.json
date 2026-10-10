@@ -11586,5 +11586,17 @@
     "module_sha256": "346e9d05938297323ecb5d181a65ef0d1ca4a6d156a3e51a9f2",
     "exact_boundary": "Positions as stored; world-to-screen projection for runtime walking still open.",
     "next_action": "722+: next slice; batch counter continues."
+  },
+  "IMPL_ITERATION722_EXITCOLOR": {
+    "status": "Implemented SEF-membership exit coloring with L1_2 pin",
+    "iteration": 722,
+    "evidence_file": "evidence/product-iteration-722.json",
+    "evidence_file_sha256": "9c7efe7b6c5dda6b18018015cbf8689a63a57831d3fa5b0937e76d924ab4715a",
+    "modules": {
+      "replay/travel.py": "adf3a60ae2a0f56795c39e151a1f47983e3b55ee517087f621bce2a0654d2023",
+      "replay/render_exits.py": "d65b2577a057958bbdb9e91c1db3cbef4193610f7cd382d21e1b97866cae903c"
+    },
+    "exact_boundary": "Coloring follows SEF membership; exit ground positions stand.",
+    "next_action": "723+: next slice or close; batch counter continues."
   }
 }
