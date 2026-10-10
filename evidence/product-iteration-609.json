@@ -1,0 +1,21 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 609,
+  "milestone": "Server fire cluster classified as entity/economy events, not dialogue emission; stopping per anti-deepening rule",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 606), iteration 3 of 8",
+    "scope": "static Capstone decode of one cluster only; no runtime"
+  },
+  "static_proof": {
+    "method": "section-mapped Capstone decode of authoritative Server.dll (base 0x14000000)",
+    "cluster_1400F924": "repeated [0x14088E2C]->vtable+4 calls with (count, handler, name): names read from image at 0x1408E06C ch_give, 0x1408E074 ch_money, ...; the add/del/kill_person trio lives at 0x1408E150/15C/168 per prior evidence",
+    "conclusion": "This is the entity/economy event path, not the type-12 dialogue-emission path. Following it further would violate the no-deepening-without-dialogue-relevance rule, so the slice stops here by design."
+  },
+  "finding": {
+    "classification": "PROVEN_STATIC bounded negative: dialogue emission is not in the 0x1400F924 fire cluster",
+    "exact_boundary": "Narrows the search (not this cluster) without claiming where emission lives.",
+    "confidence": "HIGH for the classification."
+  },
+  "next_action": "610+: port-side or close; emission writer still with the host/Server boundary."
+}

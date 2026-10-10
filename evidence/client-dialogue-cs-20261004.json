@@ -10339,5 +10339,13 @@
     "run_manifest_sha256": "1e915bd41d14809539c8080cd4dc4df410af1dfdebbd66c24baff26afc260e5c",
     "exact_boundary": "Denominator is exact (whole run, validated probe, error-free observer). Outgoing reply/request semantics do not traverse the UDP sendto path in this path — consistent with type-12 records being host-internal (Server DLL in-process). The 2-socket UDP subsystem stays multiplayer-only until proven otherwise.",
     "next_action": "609+: Server-DLL-side or port-side work; the network hypothesis for reply submission is closed in this path."
+  },
+  "STATIC_ITERATION609_FIRE_CLUSTER": {
+    "status": "PROVEN_STATIC bounded negative: 0x1400F924 cluster is entity/economy events, not dialogue emission",
+    "iteration": 609,
+    "evidence_file": "evidence/product-iteration-609.json",
+    "evidence_file_sha256": "666ec6911cf426d1857008ca97d4321e05f4584574f5d2a6f5078a080a3fac4c",
+    "exact_boundary": "Narrows the search (not this cluster) without claiming where emission lives.",
+    "next_action": "610+: port-side or close; emission writer still with the host/Server boundary."
   }
 }
