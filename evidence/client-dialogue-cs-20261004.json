@@ -10154,5 +10154,16 @@
     "run_manifest_sha256": "a771247e2c5b71ad7b97a24a64228e52ac4a8f174bf0d10036d3fa421bbb78fa",
     "exact_boundary": "Host input delivery is proven (exact edges); the game ignored the click. Unknown whether the row needs hover-highlight-first, a different hit rect, a double input, or is display-only with close via another action. First failure of this kind — one variant retry with a concrete new cause is allowed before pivoting.",
     "next_action": "Iteration 594: same chain with hover-highlight-first variant (hover 1s + highlight-check frame, then click); if a second materially equivalent failure occurs, pivot to another spine task."
+  },
+  "RUNTIME_ITERATION594_FAREWELL_HOVER": {
+    "status": "PROVEN_RUNTIME scoped negative x2: farewell row not click-consumed; route CLOSED per two-failure rule",
+    "iteration": 594,
+    "evidence_file": "evidence/product-iteration-594.json",
+    "evidence_file_sha256": "3e002965c37afd9a516d9f963610f01ac08f59b5c6870d2a123244da6b3c3558",
+    "run_id": "iteration594-farewell-hover",
+    "run_manifest": "runs/iteration594-farewell-hover/runtime-observation.json",
+    "run_manifest_sha256": "de1922d4ae98be4bf17f04e73b920ff9e4adbafe562c2c46ddd33b10f0a7ded2",
+    "exact_boundary": "Two materially equivalent failures (593 center-click, 594 hover-first) with exact host edges and zero dispatcher events. Per the two-failure rule the farewell-click route is CLOSED: no further farewell input variants without a concrete new mechanism. The row is most plausibly display-only; dialogue close likely comes from another action or a timed Server event.",
+    "next_action": "Pivot to another playable-spine task for 595+: the 0x31b4-stage continuation on the proven 0x31ad branch, or port-side work consuming the mapped chain."
   }
 }

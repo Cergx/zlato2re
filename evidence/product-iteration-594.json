@@ -1,0 +1,40 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 594,
+  "milestone": "Two-failure pivot: hover-first farewell variant also unconsumed; farewell-click route closed",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 592), iteration 2 of 8",
+    "scope": "one three-click chain run with hover-1.5s-then-click farewell variant"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration594-farewell-hover",
+    "manifest": "runs/iteration594-farewell-hover/runtime-observation.json",
+    "manifest_sha256": "de1922d4ae98be4bf17f04e73b920ff9e4adbafe562c2c46ddd33b10f0a7ded2",
+    "observer_source": "runs/iteration594-farewell-hover/farewell_hover.py",
+    "observer_source_sha256": "0e6acde87057398291eaa5ccaf3a7f71789d6dd8835e58e75575203dcb8271bc",
+    "status": "FAILED (second materially equivalent farewell failure)",
+    "third_variant": "hover-1.5s-then-click at (255,740)",
+    "third_selection": "SENT_AND_HOST_EDGES_VERIFIED",
+    "third_click_type12": {"events_after_third_click": 0, "break_time_records": []},
+    "hover_check": {"screenshot": "runs/iteration594-farewell-hover/screenshots/third-hover-check.png", "sha256": "f507e4bae90962e94e916a1e809886c4c7d6c3a905243200d9dd311651ca2a65", "panel_mean": 142.9, "highlight": "none visible; row renders identically hovered and unhovered"},
+    "after_screenshot_sha256": "8ce008a98d840cd8ee70b1ba63c02410779e761f5ae2e505b225cac0e9296637",
+    "clear_verdict": {"clear_record_id7_observed": false, "final_band_mean": 142.854, "panel_closed": false}
+  },
+  "cleanup": {
+    "debugger_detached": true,
+    "patched_sites_remaining": [],
+    "debugger_errors": [],
+    "owned_game_and_dxwnd_terminated": true,
+    "owned_orphans_absent": true,
+    "hkcu_restored": true,
+    "postrun_disposable_reset": {"status": "PASS", "baseline_hashes_match": true, "external_writes": false},
+    "overall_cleanup": "PASS"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME scoped negative x2: farewell row is not click-consumed with or without hover highlight",
+    "exact_boundary": "Two materially equivalent failures (593 center-click, 594 hover-first) with exact host edges and zero dispatcher events. Per the two-failure rule the farewell-click route is CLOSED: no further farewell input variants without a concrete new mechanism. The row is most plausibly display-only; dialogue close likely comes from another action or a timed Server event.",
+    "confidence": "HIGH."
+  },
+  "next_action": "Pivot to another playable-spine task for 595+: the 0x31b4-stage continuation on the proven 0x31ad branch, or port-side work consuming the mapped chain."
+}
