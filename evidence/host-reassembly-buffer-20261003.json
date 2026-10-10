@@ -3916,7 +3916,7 @@
     "why": "the validator's lesson-loss guard compares the working state file against git HEAD. Once a lossy edit is COMMITTED, HEAD itself contains the loss and the comparison passes forever. These counters are the independent anchor: they live in the evidence file, only ever increase, and the validator requires the state file to meet or exceed them.",
     "state_max_lesson": 133,
     "state_lesson_count": 132,
-    "recorded_at_iteration": 642,
+    "recorded_at_iteration": 643,
     "iteration_557_note": "Iteration header advanced 556 -> 557 after one bounded positive-controlled FUN_120C8E68 consumer attempt ended at an OPEN runtime-populated vtable boundary and the first real-resource l1_3/Kotar port viewer passed headless and Tk observing smoke; lesson max/count unchanged.",
     "iteration_558_note": "Iteration header advanced 557 -> 558 after integration of the real-resource l93_4 PORT_ONLY viewer and an observing Tk/Desktop capture of its outside-to-placement text-candidate path; lesson max/count unchanged.",
     "iteration_560_note": "Iteration header advanced 559 -> 560 after the resource-backed static PORT_ONLY global-map preview passed its real Tk/Desktop smoke and full test suite; lesson max/count unchanged.",
@@ -4003,7 +4003,8 @@
     "iteration_639_note": "Iteration header advanced 638 -> 639 after D_Answer probe proved outgoing routing (3 hits on native clicks) and body decode located dialog [0x14088DE8], queue [ecx+0x2CC], counter gate [0x14089744]=3. Exact cleanup/reset/inputs passed. Batch 3 of 8 complete. Lesson max/count unchanged.",
     "iteration_640_note": "Iteration header advanced 639 -> 640 after staged snapshots located dialog object 0x0404F458 with queue flag 1 and counter 3 constant (enqueue gated off at runtime). Exact cleanup/reset/inputs passed. Batch 4 of 8 complete. Lesson max/count unchanged.",
     "iteration_641_note": "Iteration header advanced 640 -> 641 after static census located the counter-array writers (0x14039074 writes 2; 0x14039218/0x14039258 write 3) in a kind-dispatch loop; no zero writer exists. No runtime this iteration. Batch 5 of 8 complete. Lesson max/count unchanged.",
-    "iteration_642_note": "Iteration header advanced 641 -> 642 after 16-dword staged windows showed stride-2 entries (active 3, idle 0) with per-entry zero-gate semantics. Exact cleanup/reset/inputs passed. Batch 6 of 8 complete. Lesson max/count unchanged."
+    "iteration_642_note": "Iteration header advanced 641 -> 642 after 16-dword staged windows showed stride-2 entries (active 3, idle 0) with per-entry zero-gate semantics. Exact cleanup/reset/inputs passed. Batch 6 of 8 complete. Lesson max/count unchanged.",
+    "iteration_643_note": "Iteration header advanced 642 -> 643 after farewell-row click left the full counter window identical (active slots 3). Manifest compare block ordered early; corrected compare from stored snapshots recorded here. Exact cleanup/reset/inputs passed. Batch 7 of 8 complete. Lesson max/count unchanged."
   },
   "cs_compiled_dialogue_format": {
     "status": "PROVEN_STATIC - it is a SERIALISED RECORD STREAM, not a virtual machine",

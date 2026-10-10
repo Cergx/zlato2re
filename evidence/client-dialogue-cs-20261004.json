@@ -10750,5 +10750,17 @@
     "run_manifest_sha256": "33df21c297c0e1f28f17cc08598230af7a94641b79059d6543f1f1503a3abe07",
     "exact_boundary": "Entries are 8 bytes (stride-2 dwords), matching the 641 writer scaling (esi*8). D_Answer's zero-gate reads the calling entry's slot; idle entries already sit at 0. What advances the ACTIVE entry's slot (quest completion vs reply consumption) remains open.",
     "next_action": "643: close or single targeted probe; batch counter continues."
+  },
+  "RUNTIME_ITERATION643_FAREWELLWIN": {
+    "status": "PROVEN farewell click Server-invisible at counter array; active slots stay 3",
+    "iteration": 643,
+    "evidence_file": "evidence/product-iteration-643.json",
+    "evidence_file_sha256": "0df30a8405a33de9080eb843e564f8f2302182045bf4e71c5bdd80cc719b0a4b",
+    "run_id": "iteration643-farewellwin",
+    "run_manifest": "runs/iteration643-farewellwin/runtime-observation.json",
+    "run_manifest_sha256": "660d9008dca38d240b8c689c73c6b21ce28064bb40dd6a962f72cae7e79352f9",
+    "exact_boundary": "Consistent with consumed-forever routing: the farewell press never reaches Server logic, so no entry advances. The active-slot advancer remains unobserved; only a quest-completion transition (not a dialogue click) is left as a candidate trigger.",
+    "manifest_caveat": "manifest farewell_window_compare compared pre/post-first only (block ordered before the third snapshot); corrected comparison computed from the three stored snapshots: full equal True",
+    "next_action": "644: batch close with verified cleanup and combined report; no auto-extension."
   }
 }

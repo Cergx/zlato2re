@@ -1,0 +1,28 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 643,
+  "milestone": "Farewell-row click moves nothing in the counter array: active slots stay 3, full window identical",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 636), iteration 7 of 8",
+    "scope": "one chain run with staged 16-dword windows around a row-1 click plus a farewell-row (255,700) click"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration643-farewellwin",
+    "manifest": "runs/iteration643-farewellwin/runtime-observation.json",
+    "manifest_sha256": "660d9008dca38d240b8c689c73c6b21ce28064bb40dd6a962f72cae7e79352f9",
+    "observer_source": "runs/iteration643-farewellwin/farewellwin.py",
+    "observer_source_sha256": "14f9cd9a0eb9e41bdd14f180e398000f6f191fa56cca26ef15a84bb1ecdb73e2",
+    "status": "COMPLETED_FAREWELLWIN",
+    "second_selection": "SENT_AND_HOST_EDGES_VERIFIED at farewell row (255,700); host edges exact",
+    "window_compare": "all three 16-dword windows identical; slot0=slot2=3 throughout; farewell changed nothing",
+    "manifest_caveat": "manifest farewell_window_compare compared pre/post-first only (block ordered before the third snapshot); corrected comparison computed from the three stored snapshots: full equal True",
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME negative: farewell click is Server-invisible at the counter array",
+    "exact_boundary": "Consistent with consumed-forever routing: the farewell press never reaches Server logic, so no entry advances. The active-slot advancer remains unobserved; only a quest-completion transition (not a dialogue click) is left as a candidate trigger.",
+    "confidence": "HIGH."
+  },
+  "next_action": "644: batch close with verified cleanup and combined report; no auto-extension."
+}
