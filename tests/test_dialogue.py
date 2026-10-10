@@ -24,8 +24,9 @@ os.makedirs(TMP, exist_ok=True)
 sys.path.insert(0, os.path.join(HERE, '..', 'replay'))
 
 from scene_render import Pak, load_scene                      # noqa: E402
-from interaction import (dialogue_for_level, level_persons,   # noqa: E402
-                         nearest_placement, REACH)
+from interaction import (dialogue_for_level, level_persons,
+                         nearest_placement, REACH,
+                         captured_reply_transition)
 
 SLICE_LEVEL = 'l93_4'
 SLICE_PERSONS = 4
@@ -144,6 +145,22 @@ class TestDialogueSurface(unittest.TestCase):
         self.assertIn('[22] Эдверт', render_text(r))
         self.assertFalse(is_prose('LastPhrase'))
         self.assertFalse(is_prose('Kotar\\da.ogg'))
+
+    def test_kotar_viewer_exposes_only_captured_reply_transition(self):
+        from input_play import _observed_kotar_pages
+        pages = _observed_kotar_pages(
+            levels_pak(), Pak(os.path.join(BASE, 'sdb.pak')), 'l1_3')
+        self.assertEqual(len(pages), 2)
+        self.assertEqual(pages[0]['selected_reply_key'], '0x3551')
+        self.assertEqual(
+            captured_reply_transition(pages, 0), (1, 'Я слушаю.'))
+        self.assertIsNone(captured_reply_transition(pages, 1))
+        changed = [dict(page) for page in pages]
+        changed[0]['selection_transition_verified'] = False
+        self.assertIsNone(captured_reply_transition(changed, 0))
+        changed[0]['selection_transition_verified'] = True
+        changed[0]['selected_reply_key'] = '0x3aad'
+        self.assertIsNone(captured_reply_transition(changed, 0))
 
     def test_dialogue_key_resolves_known_and_rejects_ghost(self):
         """DialogueResolver: known .age key -> .cs path; ghost -> None;

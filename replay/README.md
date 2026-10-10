@@ -15,12 +15,15 @@ python -m replay.input_play --play
 python -m replay.input_play --smoke --output runs/<run-id>/playable-smoke
 ```
 
-The viewer resolves immutable archives through `automation.host_paths`, opens
-`l1_3` at a display-fitting default scale, and renders its resource-backed
-actors with the port player sprite. The visible “Show captured Kotar
-checkpoint” button (or `D`) cycles two captured type-12 checkpoints; “Quit
-viewer” (or `Q`) exits. Text and reply keys come from the captured records and
-SDB; this is a checkpoint viewer, not execution of the native dialogue VM.
+The viewer resolves immutable archives through `automation.host_paths` and
+opens `l1_3` at scale 7 by default (`--scale` adjusts for smaller displays).
+It renders resource-backed actors with the port player sprite. “Replay initial
+captured Kotar checkpoint” shows the initial type-12 page. The “Select captured
+reply: Я слушаю.” control
+advances only along the observed `0x3551` edge to its captured follow-up; the
+viewer is `RECORD_BACKED / LIMITED`, not a dialogue VM. Other reply branches
+and dialogue VM/state behavior are unsupported. `D` replays the initial page;
+“Quit viewer” (or `Q`) exits.
 
 `python -m replay.input_play --play l93_4` exposes the existing PORT_ONLY
 outside-to-placement walk and level-wide text-candidate panel. In either mode,

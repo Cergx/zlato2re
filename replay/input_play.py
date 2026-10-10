@@ -193,7 +193,7 @@ def walk_from_outside_reach(scene, seed, direction='left'):
     return path, None
 
 
-def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
+def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
          dialogue_pages=(), port_only_seed=None, port_only_text=(),
          levels_pak=None, scripts_pak=None, persons_pak=None):
     """Open the viewer; l93_4 interaction and inventory display are PORT_ONLY."""
@@ -223,17 +223,20 @@ def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
     }
 
     root = tkinter.Tk()
-    suffix = ' [PORT_ONLY]' if port_only_mode else ''
+    suffix = (' [PORT_ONLY]' if port_only_mode else
+              ' [RECORD_BACKED / LIMITED]' if dialogue_pages else '')
     root.title('zlato2re port viewer — ' + scene.name + suffix)
     label = tkinter.Label(root)
     label.pack()
     holder = {}
     frame_width = scene.width if scale == 1 else scene.width // scale
     frame_height = scene.height if scale == 1 else scene.height // scale
+    dialogue_max_height = 330 if dialogue_pages else 235
     dialogue_box = (
         12, 12, max(24, min(1010, frame_width - 12)),
-        max(50, min(235, frame_height - 12)))
+        max(50, min(dialogue_max_height, frame_height - 12)))
     status_label = None
+    dialogue_reply_button = None
     if port_only_mode:
         status_label = tkinter.Label(
             root,
@@ -243,6 +246,13 @@ def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
                   'VM behavior are UNKNOWN.'),
             wraplength=max(260, frame_width))
         status_label.pack()
+    elif dialogue_pages:
+        tkinter.Label(
+            root,
+            text=('RECORD_BACKED / LIMITED: only the captured initial '
+                  'Kotar reply path is interactive. Other replies and '
+                  'dialogue VM/state behavior are unsupported.'),
+            wraplength=max(260, frame_width)).pack()
 
     inventory_status_label = tkinter.Label(
         root, text='', wraplength=max(260, frame_width))
@@ -698,6 +708,17 @@ def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
             root.destroy()
             return
         index = state['dialogue_index']
+        if dialogue_reply_button is not None:
+            from interaction import captured_reply_transition
+            edge = (captured_reply_transition(dialogue_pages, index)
+                    if index is not None else None)
+            if edge is None:
+                dialogue_reply_button.pack_forget()
+            else:
+                dialogue_reply_button.configure(
+                    text='Select captured reply: %s' % edge[1])
+                if not dialogue_reply_button.winfo_manager():
+                    dialogue_reply_button.pack(before=spell_button)
         if port_only_mode and state['port_only_active']:
             img = compose_with_dialogue(
                 scene, player, sprite, port_only_text, scale, dialogue_box,
@@ -729,7 +750,9 @@ def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
             overlay = (
                 'PORT_ONLY/UNSUPPORTED — arrows: debug step / Run: approach / Q: quit'
                 if port_only_mode else
-                'PORT VIEW — arrows: debug nudge / D: captured Kotar page / Q: quit')
+                ('RECORD_BACKED/LIMITED — arrows: debug nudge / D: replay Kotar / Q: quit'
+                 if dialogue_pages else
+                 'PORT VIEW — arrows: debug nudge / Q: quit'))
             ImageDraw.Draw(img).text(
                 (8, overlay_y), overlay + '  (%d,%d)' % (player.x, player.y),
                 fill=(255, 255, 0))
@@ -767,9 +790,16 @@ def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
     def show_kotar_page():
         if not dialogue_pages:
             return
-        old = state['dialogue_index']
-        state['dialogue_index'] = (
-            0 if old is None else (old + 1) % len(dialogue_pages))
+        state['dialogue_index'] = 0
+        refresh()
+
+    def select_captured_kotar_reply():
+        from interaction import captured_reply_transition
+        edge = captured_reply_transition(
+            dialogue_pages, state['dialogue_index'])
+        if edge is None:
+            return
+        state['dialogue_index'] = edge[0]
         refresh()
 
     def toggle_inventory():
@@ -857,11 +887,17 @@ def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
             root, text='Run PORT_ONLY approach path',
             command=run_port_only_approach).pack()
     else:
-        tkinter.Button(root, text='Show captured Kotar checkpoint',
-                       command=show_kotar_page).pack()
-    tkinter.Button(
+        tkinter.Button(
+            root, text='Replay initial captured Kotar checkpoint',
+            command=show_kotar_page).pack()
+        if dialogue_pages:
+            dialogue_reply_button = tkinter.Button(
+                root, text='Select captured reply',
+                command=select_captured_kotar_reply)
+    spell_button = tkinter.Button(
         root, text='Preview BoilingBlood effect frames (PORT_ONLY)',
-        command=open_spell_effect_preview).pack()
+        command=open_spell_effect_preview)
+    spell_button.pack()
     inventory_button = tkinter.Button(
         root, text='Show inventory preview (PORT_ONLY)',
         command=toggle_inventory)
@@ -957,9 +993,14 @@ def _observed_kotar_pages(pak_levels, pak_sdb, level):
                 raise ValueError('captured player name is unavailable for substitution')
             lines[0] = lines[0].replace('%%HeroName .', 'Вертас.')
             lines[0] = lines[0].replace('%%HeroName', 'Вертас')
-        pages.append({'title': title, 'speaker': next(iter(speakers)),
-                      'lines': lines,
-                      'keys': [phrase_key, *reply_keys]})
+        pages.append({
+            'title': title, 'speaker': next(iter(speakers)),
+            'lines': lines,
+            'keys': [phrase_key, *reply_keys],
+            'selected_reply_key': selected,
+            'selection_transition_verified': (
+                (record_data.get('selection_transition') or {})
+                .get('transition_verified') is True)})
     return pages
 
 
@@ -1185,7 +1226,7 @@ def main(argv=None):
     parser.add_argument('level', nargs='?')
     args = parser.parse_args(argv)
 
-    scale = args.scale if args.scale is not None else (5 if args.play else 4)
+    scale = args.scale if args.scale is not None else (7 if args.play else 4)
     if scale < 1:
         parser.error('--scale must be a positive integer')
     default_level = 'l93_4' if args.slice else 'l1_3'

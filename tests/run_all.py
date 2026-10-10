@@ -40,12 +40,12 @@ def run(path):
 # test twice this session - the file went 7 -> 6 with a green run and no error,
 # because a lost test is not a failure. These floors turn that into a failure.
 FLOORS = {
-    'test_compositor.py': 6, 'test_dialogue.py': 10, 'test_dialogue_corpus.py': 4,
+    'test_compositor.py': 6, 'test_dialogue.py': 11, 'test_dialogue_corpus.py': 4,
     'test_interaction.py': 4, 'test_movement.py': 8, 'test_person_placement.py': 33,
     'test_render_debug.py': 6,
     'test_person_corpus.py': 2, 'test_level_corpus.py': 1,
     'test_render_player.py': 4,
-    'test_scene_geometry.py': 6, 'test_save_corpus.py': 7,
+    'test_scene_geometry.py': 6, 'test_save_corpus.py': 9,
     'test_script_parser.py': 31,
     'test_self_check.py': 6, 'test_ui_panel.py': 13, 'test_spell_fx.py': 4,
     'test_transfers.py': 3, 'test_sound_map.py': 11, 'test_shader_corpus.py': 1,

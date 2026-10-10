@@ -1,0 +1,58 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 569,
+  "bounded_combat_gate": {
+    "result": "OPEN_BOUNDARY_NOT_REFUTED",
+    "scope": "one deterministic existing save candidate only",
+    "save_slot": 1,
+    "scene_candidate": "RL_5",
+    "scene_label": "Случайная встреча",
+    "run_id": "20261010T021511.233216Z-input-40e6cb54",
+    "run_manifest": "runs/20261010T021511.233216Z-input-40e6cb54/manifest.json",
+    "loaded_scene_screenshot": "runs/20261010T021511.233216Z-input-40e6cb54/screenshots/step-003-DRAG.png",
+    "observation": "The loaded scene screenshot shows two world actors and two portraits. No distinct attackable target or target-side HP/status indicator was established from this candidate.",
+    "attack_input_sent": false,
+    "target_state_delta": null,
+    "closure_reason": "No directly evidenced attack action and measurable target were available in this one candidate. No attack was guessed from the static X=attacktype_toggle label or cursor art.",
+    "reopen_condition": "A directly grounded attack input and an identified attackable target in an existing scene, with a measurable target HP/status/death before/after delta."
+  },
+  "dialogue_product": {
+    "source_scenario": "evidence/scenarios/startup-kotar.json",
+    "captured_edge": {
+      "selected_reply_key": "0x3551",
+      "reply_text": "Я слушаю.",
+      "transition_verified": true,
+      "next_phrase_key": "0x31a7"
+    },
+    "implementation": "The l1_3 viewer exposes only the record-backed 0x3551 edge to the captured follow-up page.",
+    "fidelity": "RECORD_BACKED / LIMITED",
+    "unsupported": [
+      "other reply branches",
+      "dialogue VM execution and state semantics",
+      "unobserved continuations"
+    ]
+  },
+  "observing_gui_smoke": {
+    "run_id": "20261010T024719.682492Z-kotar-reply-ui",
+    "manifest": "runs/20261010T024719.682492Z-kotar-reply-ui/gui-smoke.json",
+    "status": "PASS",
+    "actions": [
+      "replay initial captured checkpoint",
+      "select captured reply 0x3551",
+      "quit viewer"
+    ],
+    "mode_label": "zlato2re port viewer — l1_3 [RECORD_BACKED / LIMITED]",
+    "visible_reply_control": "Select captured reply: Я слушаю.",
+    "followup_text_visible": true,
+    "unobserved_followup_replies_enabled": false,
+    "clean_exit": true,
+    "initial_window": {
+      "dimensions": [600, 759],
+      "sha256": "40a549f88f972de52240d426fab3a68a0cfeadce7c37e322c9553c80b76de76b"
+    },
+    "followup_window": {
+      "dimensions": [600, 726],
+      "sha256": "f5052536e2ff110d97978854c3206964ebd261d55d97325e1f187a29d7797f82"
+    }
+  }
+}

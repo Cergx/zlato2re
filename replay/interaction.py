@@ -152,6 +152,32 @@ def type12_dialogue_keys(record):
     return phrase_key, reply_keys
 
 
+def captured_reply_transition(pages, page_index):
+    """Return the next captured page and reply text for a verified edge.
+
+    This exposes only a recorded type-12 selection whose next checkpoint was
+    observed. It is not dialogue-VM execution or support for unrecorded branches.
+    """
+    if page_index is None or not 0 <= page_index < len(pages) - 1:
+        return None
+    page = pages[page_index]
+    if page.get('selection_transition_verified') is not True:
+        return None
+    try:
+        selected = int(page.get('selected_reply_key'), 0)
+    except (TypeError, ValueError):
+        return None
+    keys = page.get('keys', ())
+    lines = page.get('lines', ())
+    if len(keys) != len(lines) or not keys:
+        return None
+    try:
+        reply_index = keys[1:].index(selected)
+    except ValueError:
+        return None
+    return page_index + 1, lines[reply_index + 1]
+
+
 def dialogue_phrase_keys(pak_levels, pak_sdb, level, record):
     """Resolve record-backed keys from an observed Kotar type-12 record.
 
