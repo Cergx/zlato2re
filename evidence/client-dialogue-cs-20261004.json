@@ -9992,5 +9992,18 @@
     "selection_status": "NOT_RUN / PREREQUISITE_FAILED",
     "open_boundary": "No current screenshot proved the 0x3551 retained node was the visible initial Kotar row. The run did not pass the screenshot gate, so no baseline, click, host input edges, or retained-field access observation was made. The watch self-test validates the experiment harness only.",
     "next_action": "Before any future separately authorized reply-row selection attempt, establish a fresh disposable startup that visibly reaches the initial Kotar '1. Я слушаю.' dialogue row and capture the live renderer node plus current +0x10/+0x14 values in the same screenshot-gated record. This run reached a world/HUD-only frame and did not persist the candidate node record; do not reuse a pointer, send a click, or infer selection/submission from this attempt."
+  },
+  "RUNTIME_ITERATION581_STARTUP_ROW_REPRO": {
+    "status": "PROVEN_RUNTIME startup-row reproduction with persisted live node; no reply selection performed",
+    "iteration": 581,
+    "evidence_file": "evidence/product-iteration-581.json",
+    "evidence_file_sha256": "c499d274a53fb103617246190da27ba6979b396910956a95ff2f7ea1625f17ca",
+    "run_id": "iteration581-startup-row-repro",
+    "run_manifest": "runs/iteration581-startup-row-repro/runtime-observation.json",
+    "run_manifest_sha256": "deff9fd43d6b8e67b4c85e89567c064649422dcc3af50248ead1d8507f8aa192",
+    "selection_status": "NOT_RUN",
+    "gate_verdict": "SUBSTANCE PASS, HOLD-RULE FAIL",
+    "remaining_blocker": "Replace the continuous-hold rule with a settled-panel rule (for example, N of last M samples above band gate after first detection) before any future selection-authorized attempt reuses this startup path. No new startup exploration is needed; the startup itself reproduces.",
+    "next_action": "Before any separately authorized reply-row selection attempt, relax only the panel-hold rule to a flicker-tolerant settled-panel gate and reuse this deferred-arm/page-leave startup path unchanged; then perform one screenshot-gated selection of the verified initial reply with host press/release edges and at most four post-input retained-field accesses. Do not explore new startup inputs."
   }
 }

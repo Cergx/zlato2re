@@ -1,0 +1,115 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 581,
+  "milestone": "Bounded startup-row reproduction with immediate node persistence; visible initial Kotar row plus live allowlisted renderer node, no reply click",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "external_loop": "disabled",
+    "scope": "one bounded startup-row reproduction; no reply selection"
+  },
+  "comparison_with_success_and_580": {
+    "successful_reference": "runs/20261009T042700Z-type12-wndproc-stackfix-d0e2a551 (Play 768,147; 5s; character gate <5.0; 5x6s settle sampling; accept 847,724; dialogue gate <15.0 at +6s; WndProc control armed pre-Play)",
+    "iteration580_difference": "Armed renderer-store INT3 before Play and coupled a 45s renderable-frame-plus-first-store-hit loop to a whole-frame grayscale gate; the first post-accept store single-step raced panel paint and row-nodes.jsonl did not exist, so no candidate pointer/fields survived the 29.63 whole-frame gate failure.",
+    "material_change_this_attempt": "Debugger attached early but renderer-store INT3 armed only after character accept; character page accepted only after 5x6s pixel settle matched the successful recipe; panel-first timing (page-leave discriminator >=20.0, then reply-strip (200,655,830,690) band >=80.0) with timed captures to +20s; every store observation immediately appended to row-nodes.jsonl; row gate uses the dialogue-band crop plus the live-node list relationship, whole-frame grayscale retained only as supplement. No reply click, no hardware watch, no WndProc arming in this iteration."
+  },
+  "runtime_attempt": {
+    "run_id": "iteration581-startup-row-repro",
+    "manifest": "runs/iteration581-startup-row-repro/runtime-observation.json",
+    "manifest_sha256": "deff9fd43d6b8e67b4c85e89567c064649422dcc3af50248ead1d8507f8aa192",
+    "observer_source": "runs/iteration581-startup-row-repro/startup_row_repro.py",
+    "observer_source_sha256": "0b4e8440c5d56d44402f779232ea470fc774a5a70dab775a68b5d44cf32dd6c7",
+    "status": "GATE_PASS_SUBSTANCE / HOLD_RULE_FAILED (no reply click sent)",
+    "reply_selection": "NOT_RUN",
+    "host_check": "PASS",
+    "prelaunch_disposable_reset": {
+      "status": "PASS"
+    },
+    "process_identity": {
+      "game_path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe",
+      "dxwnd_path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.exe",
+      "window": {
+        "class": "GX-Class",
+        "client_size": [1024, 768]
+      },
+      "client_dll": {
+        "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Client.dll",
+        "base": "0x12000000",
+        "image_size": 1441792,
+        "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+        "identity_gate": "PASS"
+      }
+    },
+    "startup_timing": {
+      "setup_inputs": ["play (768,147)", "accept-character (847,724) after 5x6s settle"],
+      "character_settle": [0.07103729248046875, 0.07103729248046875, 0.0, 0.07103729248046875, 0.07103729248046875],
+      "settle_stable": true,
+      "character_page_left": true,
+      "page_leave_diff": 58.40213267008463,
+      "panel_first_seen_seconds_after_accept": 0.665,
+      "panel_first_mean": 107.883,
+      "store_sites_armed_before_setup": false,
+      "store_sites_armed_after_accept": true
+    },
+    "timed_frames": {
+      "panel_hold_samples": [
+        {"elapsed_since_panel_first_seconds": 0.14, "panel_mean": 107.9},
+        {"elapsed_since_panel_first_seconds": 0.75, "panel_mean": 6.4},
+        {"elapsed_since_panel_first_seconds": 1.38, "panel_mean": 143.6},
+        {"elapsed_since_panel_first_seconds": 2.0, "panel_mean": 143.9}
+      ],
+      "panel_hold_remaining": "11 further samples at 143.9 through +7.7s; 13 samples total",
+      "row_plus_captures_means": [143.884, 143.884, 143.884, 143.884, 143.884, 143.884],
+      "row_plus_offsets": [0.0, 2.0, 5.0, 10.0, 15.0, 20.0],
+      "gate_screenshot": "runs/iteration581-startup-row-repro/screenshots/row-plus-20.0s.png",
+      "gate_screenshot_sha256": "86839305579318ed8a953af6ed814ac6d3a8e007f679a75c1fbe56ae6e4b7893",
+      "transient_flicker_frame": "runs/iteration581-startup-row-repro/screenshots/panel-hold-01.png",
+      "transient_flicker_sha256": "a2a698f9e9a6023ea3c1d0ac9ee02136ab5b41e25831b2a88a3f18277c22dd38",
+      "steady_panel_frame": "runs/iteration581-startup-row-repro/screenshots/panel-hold-02.png",
+      "steady_panel_sha256": "99523be79e166a3ef1268420e4c26f654d3c674ad28e11094dff5ca4e50de351"
+    },
+    "live_row_gate": {
+      "panel_content": "Fresh 1024x768 frame shows the Kotar panel with 'Верховный Жрец Котар: Доброе утро, Вертас. Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь.' and visible '1. Я слушаю.' row.",
+      "persisted_store_observations": 1,
+      "node_file": "runs/iteration581-startup-row-repro/row-nodes.jsonl",
+      "node_file_sha256": "7e3e03e85d824f3b14d4bb17afb07c4ee0cd500eb972117c83dcd9b27dba2785",
+      "distinct_allowlisted_nodes": ["0x12b13db0"],
+      "observations_per_node": {"0x12b13db0": 1},
+      "sites_seen": ["0x120a17d1"],
+      "node_fields": {"node_plus_0x10": "0x3551", "node_plus_0x14": "0xffffffff"},
+      "node_thread": 11676,
+      "node_registers": {"eax": "0x12b13db0", "esi": "0x3551", "edi": "0xffffffff"},
+      "node_reread_at_gate": {"current_node_plus_0x10": "0x3551", "current_node_plus_0x14": "0xffffffff", "readable": true, "links": ["0x0", "0x0"], "text_fragment_pointer": "0x12b13ec8"},
+      "reply_list_anchor_now": "0x4",
+      "wrapping_note": "Single wrapped reply produced one observed node; relationship is row-to-node-list, not pointer uniqueness."
+    }
+  },
+  "gate_result": {
+    "verdict": "SUBSTANCE PASS, HOLD-RULE FAIL",
+    "detail": "All four required row conditions hold at +20s: visible '1. Я слушаю.' row, live renderer-store evidence, node +0x10=0x3551/+0x14=0xFFFFFFFF, and a readable node re-read. The script's 8s-continuous-hold rule failed on one 0.75s paint flicker (panel mean 6.4 between 107.9 and 143.6) during the world-to-panel transition, so the script exited PREREQUISITE_FAILED and sent no reply click. The flicker frame shows the HUD-only world mid-transition, not a lost dialogue.",
+    "remaining_blocker": "Replace the continuous-hold rule with a settled-panel rule (for example, N of last M samples above band gate after first detection) before any future selection-authorized attempt reuses this startup path. No new startup exploration is needed; the startup itself reproduces."
+  },
+  "cleanup": {
+    "debugger_detached": true,
+    "patched_sites_remaining": [],
+    "debugger_errors": [],
+    "code_restore_readbacks": {
+      "0x120a17d1": {"expected": "89", "readback": "89", "exact_match": true},
+      "0x120a16e6": {"expected": "89", "readback": "89", "exact_match": true}
+    },
+    "owned_game_and_dxwnd_terminated": true,
+    "owned_orphans_absent": true,
+    "hkcu_restored": true,
+    "postrun_disposable_reset": {
+      "status": "PASS",
+      "baseline_hashes_match": true,
+      "external_writes": false
+    },
+    "overall_cleanup": "PASS (script exit code 1 reflects the hold-rule gate, not cleanup)"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME startup-row reproduction with persisted live node; no reply selection performed",
+    "native_reply_selection_or_submission": "OPEN / UNKNOWN",
+    "confidence": "HIGH for the visible row, persisted node identity/fields, timed frames, and cleanup; the hold-rule failure is a script-threshold artifact against otherwise steady panel evidence."
+  },
+  "next_action": "Before any separately authorized reply-row selection attempt, relax only the panel-hold rule to a flicker-tolerant settled-panel gate and reuse this deferred-arm/page-leave startup path unchanged; then perform one screenshot-gated selection of the verified initial reply with host press/release edges and at most four post-input retained-field accesses. Do not explore new startup inputs."
+}
