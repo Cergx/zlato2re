@@ -1,0 +1,28 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 712,
+  "milestone": "M-button click silent: no map panel opens",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 708), iteration 4 of 8",
+    "scope": "one slot2 load plus one M-button click with 4s/12s frames; no INT3"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration712-mapbtn",
+    "manifest": "runs/iteration712-mapbtn/runtime-observation.json",
+    "manifest_sha256": "ddc0562323d13d93774ac65e08e5c5e3d015984e5910722ccf2f0a45c604bf5e",
+    "observer_source": "runs/iteration712-mapbtn/mapbtn.py",
+    "observer_source_sha256": "b68e19118d71736d7ea2674a8caba41fb447f023bb468e55372e96ee1105bece",
+    "status": "COMPLETED_MAPBTN with cleanup_ok=true",
+    "m_click": [810, 745],
+    "response_4s": {"diff": 26.76, "responded": true},
+    "response_12s": {"diff": 0.59, "moved": false},
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME negative: M-button silent",
+    "exact_boundary": "The M-labeled button opens nothing on click. Map/world-map access method still unknown.",
+    "confidence": "HIGH."
+  },
+  "next_action": "713+: next slice; batch counter continues."
+}

@@ -11497,5 +11497,16 @@
     "run_manifest_sha256": "ebb490850637535362073b82b00fce1364cb899374317f58d124b5adc7aa3472",
     "exact_boundary": "Neither weapon-slot click toggles a visible mode. Attack input (keyboard VKs? hostile-gated cursor?) remains unknown; UI-icon probing pivots elsewhere.",
     "next_action": "712+: next slice; batch counter continues."
+  },
+  "RUNTIME_ITERATION712_MAPBTN": {
+    "status": "PROVEN M-button silent; no map panel",
+    "iteration": 712,
+    "evidence_file": "evidence/product-iteration-712.json",
+    "evidence_file_sha256": "60a842eda9d00489cc2c0ae3614df1f3b9ebca0c0a1d6f9baf7ac85187cf854e",
+    "run_id": "iteration712-mapbtn",
+    "run_manifest": "runs/iteration712-mapbtn/runtime-observation.json",
+    "run_manifest_sha256": "ddc0562323d13d93774ac65e08e5c5e3d015984e5910722ccf2f0a45c604bf5e",
+    "exact_boundary": "The M-labeled button opens nothing on click. Map/world-map access method still unknown.",
+    "next_action": "713+: next slice; batch counter continues."
   }
 }
