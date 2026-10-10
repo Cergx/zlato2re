@@ -10698,5 +10698,16 @@
     "run_manifest_sha256": "de1f0c2ad82fc7a898fed24ad4cc70eb57187b8dd4c2e77db5be1492c9256140",
     "exact_boundary": "The slots are pointers/counters, not the answer payload itself; per-click deltas (if any) live behind the dereference. Next: dereference +0x2C4-queue and payload fields at the same stages.",
     "next_action": "638: same staged design plus one-level dereference of both pointer slots and the queue head; batch counter persisted here."
+  },
+  "RUNTIME_ITERATION638_DEREF": {
+    "status": "PROVEN_RUNTIME scoped negative: slots point at string pools, no staged deltas",
+    "iteration": 638,
+    "evidence_file": "evidence/product-iteration-638.json",
+    "evidence_file_sha256": "1ea437f6652799354fa1fdc82413d2a4a179e59b61232c00c038cb98f34f3e16",
+    "run_id": "iteration638-deref",
+    "run_manifest": "runs/iteration638-deref/runtime-observation.json",
+    "run_manifest_sha256": "a38848cd7332a799c41ee98b88b017b7f4e469db9a54df3b867e1c728e7a221d",
+    "exact_boundary": "The +0x2C4 queue head needs the dialog object base (drain's ebx), not these globals; that read was not attempted. The queue-drain observation remains open.",
+    "next_action": "639+: read the +0x2C4 queue head via the dialog object, or close; batch counter continues."
   }
 }

@@ -1,0 +1,26 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 638,
+  "milestone": "Dereference shows the answer slots point at string pools, not the answer queue; no staged deltas at this depth",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 636), iteration 2 of 8",
+    "scope": "one two-click chain run with one-level dereference snapshots"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration638-deref",
+    "manifest": "runs/iteration638-deref/runtime-observation.json",
+    "manifest_sha256": "a38848cd7332a799c41ee98b88b017b7f4e469db9a54df3b867e1c728e7a221d",
+    "observer_source": "runs/iteration638-deref/deref.py",
+    "observer_source_sha256": "9620c6b0c2b7aff8cf3a22c354602a6c83c6745ebb99813deba66cc48b8641f9",
+    "status": "COMPLETED_DEREF",
+    "deref": {"0x14089740+deref": ["0x385f314c", "0x7469635f", "0x6e657a69", "0x2020200"], "0x14089748+deref": ["0x6f726568", "0x3906600", "0x224c4956", "0x3900020"], "reading": "LE ASCII fragments (L1_8..., hero...); string-pool contents, identical across all three stages"},
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME scoped negative: no per-click deltas at slot or pool-fragment depth",
+    "exact_boundary": "The +0x2C4 queue head needs the dialog object base (drain's ebx), not these globals; that read was not attempted. The queue-drain observation remains open.",
+    "confidence": "HIGH."
+  },
+  "next_action": "639+: read the +0x2C4 queue head via the dialog object, or close; batch counter continues."
+}
