@@ -1,10 +1,10 @@
 """Read-only travel graph: per-level exits to WD_LoadArea targets.
 
-Built from the same SEF trigger -> tg_exit script -> WD_LoadArea(level,
-entry) census as tests/test_transfers.py. The port executes no transfer:
-this module exposes the static exit graph only (source level, script,
-target level, entry). Per-target identity where duplicate script
-basenames differ is a census convenience, not a native contract.
+Built from SEF trigger -> tg_exit script -> WD_LoadArea(level, entry).
+Duplicate script basenames across level dirs are distinct exits: the
+entry suffix encodes the source level (L10_2_e_L10_1 = entry from
+L10_1), and resolution prefers the copy whose entry names the source
+(294/300 exits). The port executes no transfer: static graph only.
 """
 import os
 import re
@@ -37,6 +37,27 @@ def _levels_pak(levels_pak=None):
     return Pak(os.path.join(base, 'levels.pak'))
 
 
+_LOADAREA_RE = re.compile(r'WD_LoadArea\(\s*"([^"]+)"\s*,\s*"([^"]+)"')
+
+
+def _resolve_copy(pak, cands, same_level, level):
+    """Pick the script copy whose entry names the source level.
+
+    Same-basename copies in different level dirs are different exits:
+    the entry suffix encodes the source (L10_2_e_L10_1 = entry from
+    L10_1). 294/300 exits resolve this way; the rest (GM/a entries)
+    fall back to the same-dir copy, then any copy.
+    """
+    for key in same_level or cands:
+        body = pak.read(key).decode('cp1251', 'replace')
+        match = _LOADAREA_RE.search(body)
+        if match and level.lower() in match.group(2).lower():
+            return key
+    if same_level:
+        return same_level[0]
+    return cands[0] if cands else None
+
+
 def load_exits(levels_pak=None):
     """Return (loadarea_exits, globalmap_exits) over the levels pak."""
     import sys
@@ -67,13 +88,12 @@ def load_exits(levels_pak=None):
                 continue
             cands = low.get(script.lower(), [])
             same = [c for c in cands if (chr(92) + level + chr(92)) in c]
-            target = same[0] if same else (cands[0] if cands else None)
+            target = _resolve_copy(pak, cands, same, level)
             if target is None:
                 continue
             seen.add((level, script))
             body = pak.read(target).decode('cp1251', 'replace')
-            match = re.search(r'WD_LoadArea\(\s*"([^"]+)"\s*,\s*"([^"]+)"',
-                              body)
+            match = _LOADAREA_RE.search(body)
             if match:
                 loadarea.append(LevelExit(
                     level, script, match.group(1), match.group(2)))

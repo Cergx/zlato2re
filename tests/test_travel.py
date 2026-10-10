@@ -28,6 +28,14 @@ class TestTravel(unittest.TestCase):
         self.assertEqual(exits[0].target_level, 'L1_2')
         self.assertEqual(exits[0].entry, 'L1_2_e_L1_3')
 
+    def test_entry_names_source_level(self):
+        # Duplicate basenames across level dirs are distinct exits; the
+        # entry suffix encodes the source. 294/300 resolve this way (the
+        # rest are GM/a special entries).
+        named = [e for e in self.loadarea
+                 if e.source_level.lower() in e.entry.lower()]
+        self.assertEqual(len(named), 294)
+
     def test_query_is_case_insensitive(self):
         self.assertEqual(exits_from('l1_3', self.loadarea),
                          exits_from('L1_3', self.loadarea))

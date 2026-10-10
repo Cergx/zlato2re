@@ -1,0 +1,27 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 658,
+  "milestone": "Travel resolution firmed: entry suffix encodes the source level (294/300); same-dir preference was correct",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 652), iteration 6 of 8",
+    "scope": "static duplicate census plus resolution rule with regression pin; no runtime this iteration"
+  },
+  "implementation": {
+    "module": "replay/travel.py",
+    "module_sha256": "97db9c95d271f45b59552866273dbf41f72c9be85f2bf830fed06e3b63b87ffd",
+    "test": "tests/test_travel.py",
+    "test_sha256": "96b12e6445262f4a4309b9e95ef135119e2b256f39831e990b92fb0e4b830f99",
+    "runner": "tests/run_all.py",
+    "runner_sha256": "210033c32f509757c5f9d6d02d870a424c4cece8f722b1ead2d74a6e2fe74b79",
+    "duplicate_census": "65 duplicate basenames (9 byte-identical, 56 differing); 52 basenames with differing targets across copies",
+    "rule": "entry suffix names the source (L10_2_e_L10_1 = entry from L10_1); resolution prefers the copy whose entry names the source, falls back to same-dir",
+    "test_results": "travel 5 tests OK (floor raised 4 to 5)"
+  },
+  "finding": {
+    "classification": "PROVEN_STATIC resolution rule with regression cover",
+    "exact_boundary": "6 exits use GM/a special entries outside the rule; native trigger-to-copy binding still unobserved at runtime.",
+    "confidence": "HIGH."
+  },
+  "next_action": "659+: next slice or close; batch counter continues."
+}

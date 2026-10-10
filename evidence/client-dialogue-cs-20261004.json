@@ -10917,5 +10917,15 @@
     "evidence_file_sha256": "588e6e64d68b338ab4beb36a4640c961fc6c0581c76cfa6208e615f79b35668a",
     "exact_boundary": "Head words match the 575 serializer header; the interior struct layout remains undecoded.",
     "next_action": "658+: next slice; batch counter continues."
+  },
+  "IMPL_ITERATION658_TRAVEL_RULE": {
+    "status": "Implemented entry-names-source resolution with 294/300 pin",
+    "iteration": 658,
+    "evidence_file": "evidence/product-iteration-658.json",
+    "evidence_file_sha256": "4e8b5309c4264dd6167918df48060b05e8355737b7adb406eef6af31451775dd",
+    "module": "replay/travel.py",
+    "module_sha256": "97db9c95d271f45b59552866273dbf41f72c9be85f2bf830fed06e3b63b87ffd",
+    "exact_boundary": "6 exits use GM/a special entries outside the rule; native trigger-to-copy binding still unobserved at runtime.",
+    "next_action": "659+: next slice or close; batch counter continues."
   }
 }
