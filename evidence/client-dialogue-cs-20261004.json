@@ -10544,5 +10544,33 @@
     "implementation": "replay/interaction.py quest_progress",
     "new_test": "tests/test_quest_progress.py",
     "next_action": "628+: batch close; the 621 prerequisite is now structurally satisfied."
+  },
+  "BATCH_CLOSE_ITERATION628_EARLY": {
+    "status": "Early batch close (6 of 8): verified cleanup, coherent commits",
+    "iteration": 628,
+    "evidence_file": "evidence/product-iteration-628.json",
+    "evidence_file_sha256": "7fab2c22356f283bc53344c7045dfdb8e6575bb4e40bc5bbae3dfc071bc63ad5",
+    "commits": [
+      "45ab536 Decode BT_VARS dispatch and body (623)",
+      "c518bdb Decode BT_VARS var table (624)",
+      "7f0dfff Land BT_VARS port reader (625)",
+      "be88f19 Pin flags=2 counter invariant (626)",
+      "90c2a6b Land quest-progress contract (627)"
+    ],
+    "verification": {
+      "owned_runtime_processes": [],
+      "disposable_reset": {
+        "reset": true,
+        "baseline_hashes_match": true,
+        "external_writes": false
+      },
+      "evidence_validator": {
+        "files": 974,
+        "failures": 0
+      },
+      "working_tree": "only pre-existing user modifications plus untracked reference/ remain; no batch files left uncommitted",
+      "quest_tests": "test_save_vars 4 OK + test_quest_progress 3 OK"
+    },
+    "remaining_blocker": "Native quest-transition observation (live quest firing), sink+0x1C body, outgoing request semantics, Server/player/save effects. Next work needs fresh authorization."
   }
 }
