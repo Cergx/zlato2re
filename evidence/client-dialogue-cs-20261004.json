@@ -7848,5 +7848,136 @@
       },
       "EXIT": "Both viewer windows exited through Quit viewer."
     }
+  },
+  "PRODUCT_ITERATION_571_INVENTORY_BOUNDARY": {
+    "status": "PROVEN_STATIC (bounded record framing and literal-token observations) / UNKNOWN (player ownership and UI-slot mapping)",
+    "iteration": 571,
+    "question": "Does the existing L1_3 BT_PNAME data directly identify a player-owned inventory item and its occupied inv_gui slot/resource?",
+    "scope": "Read-only inspection of configured authoritative_zlato2/Saves/slot1.sav record named L1_3 only, with a narrow MON_1_0_1 positive-control search across that file’s BT_PNAME records; slot0.sav/L1_3 was checked only as the existing native-loaded comparison. No save-format census, game launch, or input-root write.",
+    "inputs": {
+      "slot1_sav": {
+        "path": "Saves/slot1.sav",
+        "size_bytes": 495544,
+        "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+        "world_tag": "BT_SCRN",
+        "BT_PNAME_record_count": 114,
+        "current_scene_candidate": "RL_5",
+        "candidate_basis": "evidence/save-scene-candidate-20261010.json; this file also contains an L1_3 per-level record, which is not the current scene candidate."
+      },
+      "slot0_sav_comparison": {
+        "path": "Saves/slot0.sav",
+        "size_bytes": 159522,
+        "sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+        "native_load_evidence": "evidence/native-save-load-slot0-20261010.json"
+      }
+    },
+    "slot1_l1_3_target": {
+      "record_index_zero_based": 52,
+      "record_name": "L1_3",
+      "BT_PNAME_payload_bytes": 16551,
+      "nested_BT_ENTS": {
+        "offset_in_payload": 241,
+        "tag_bytes_hex": "42545f454e545320",
+        "declared_payload_bytes": 16298,
+        "end_offset": 16551,
+        "exact_closure": true
+      },
+      "exact_ids_from_existing_inventory_dictionary_in_BT_ENTS": [],
+      "negative_scope": "No exact ASCII token from the 1,288 IDs parsed out of the existing 238 native .inv files occurs in this single BT_ENTS payload. This does not establish an empty inventory or exclude other encodings/fields."
+    },
+    "positive_controls": {
+      "item_dictionary": {
+        "source": "build/native-stage/scripts/inventory/**/*.inv",
+        "files_parsed": 238,
+        "unique_ids": 1288,
+        "parser_control": "hero_items.inv parses MON_1_0_1"
+      },
+      "save_scanner_control": {
+        "id": "MON_1_0_1",
+        "matching_BT_PNAME_record_in_slot1": "L2_1",
+        "matches": 1
+      },
+      "slot0_l1_3_known_item_tokens": {
+        "BT_PNAME_payload_bytes": 22359,
+        "nested_BT_RGINF": {
+          "offset": 193,
+          "declared_payload_bytes": 36,
+          "end_offset": 241
+        },
+        "nested_BT_ENTS": {
+          "offset": 241,
+          "declared_payload_bytes": 22106,
+          "end_offset": 22359,
+          "exact_closure": true
+        },
+        "item_ids_and_payload_offsets": {
+          "ARM_1_05_1": 6639,
+          "ELB_1_07_2": 6827,
+          "ELB_1_12_2": 7015,
+          "ELB_1_13_1": 7039,
+          "FOD_1_5_1": 12469
+        },
+        "interpretation": "Literal item IDs in BT_ENTS are PROVEN_STATIC; object boundaries/type, player owner, equipment/selection, UI slot, and art resource are not established."
+      }
+    },
+    "relationship_matrix": {
+      "player_profile_to_per_level_entity": {
+        "status": "UNKNOWN",
+        "evidence": "The named Вертас.hero profile is a 284-byte character record whose core attributes/points/experience are runtime-correlated. A BT_HERO top-level save chunk exists. Existing evidence says the hero name is absent from all 114 slot1 BT_PNAME names; BT_PNAME is a per-level name table, not a player roster. Neither profile nor BT_HERO body is joined to a specific BT_ENTS entity in L1_3."
+      },
+      "item_to_owner": {
+        "status": "UNKNOWN",
+        "evidence": "Slot0/L1_3 contains literal inventory-resource IDs inside BT_ENTS, but the generic Server.dll reader/writer only frames/constructs/registers indexed objects and calls type-specific virtual methods. It provides no proven player-owner discriminator; the specific entity record/type serializer is not identified."
+      },
+      "occupied_ui_slot_to_item_or_resource": {
+        "status": "UNKNOWN",
+        "evidence": "inv_gui.scr supplies slot geometry; the current renderer leaves slots empty and places unassigned resource-art samples outside the grid. No save field/index maps an occupied slot to an item ID or art resource."
+      }
+    },
+    "reopen_only_with": [
+      "A decoded BT_ENTS record boundary/type around a concrete item-ID occurrence plus type-specific read/write evidence that ties that object to an explicit player identity/owner field or stable player entity index.",
+      "An explicit serialized slot index or equivalent slot-container relationship that binds the owned item ID to one inv_gui slot, and an exact key/path mapping that binds that ID to its resource-backed art.",
+      "Alternatively, a controlled native observation that identifies the player/profile and shows an occupied inventory slot with its item/resource, with a matching saved record/field transition."
+    ],
+    "mcp": "No new Ghidra MCP query was made: the slot1 L1_3 payload has no item-ID candidate, and slot0 item-ID bytes are not assigned to a typed BT_ENTS object, so no exact type-specific function target exists for a useful bounded query. Existing generic serializer evidence is retained.",
+    "decision": "No inventory projection implemented; preview remains empty. No UI display change and no GUI smoke was required. No gameplay or game launch.",
+    "verification": {
+      "focused": {
+        "python tests/test_save_corpus.py": "PASS, 9 tests",
+        "python tests/test_inv_corpus.py": "PASS, 4 tests",
+        "python tests/test_ui_panel.py": "PASS, 13 tests"
+      },
+      "full_suite": {
+        "command": "python tests/run_all.py",
+        "result": "PASS, 175 tests",
+        "wall_time_seconds": 219.77
+      },
+      "gui_smoke": "Not required; no display change was made.",
+      "game_launch": false
+    },
+    "next_product_gap": {
+      "status": "STRONG_INFERENCE (visible capability gap backed by existing resources/capture)",
+      "action": "Integrate a static PORT_ONLY gpanel_new.scr HUD art/geometry layer into the l1_3 resource viewer; do not model values, save/player state, hit testing, actions, or native compositing semantics.",
+      "existing_native_visual_control": {
+        "path": "runs/20261010T001549.949008Z-iter566-slot0-load/screenshots/04-post_load_repeat.png",
+        "sha256": "061c32a9137c90788a6bd9722c5e0cb330d28071fa7738f6174db4d521c9c88f",
+        "dimensions": "1024x768",
+        "content": "Stable native-loaded L1_3 scene frame visibly includes the HUD."
+      },
+      "existing_ui_support": "replay/ui_panel.py parses gpanel_new.scr as 45 live objects; its generic render_script_ui_preview resolves declared resource art and rectangles. replay/input_play.py::compose currently composites scene/actors without that HUD.",
+      "required_verification": "Observing GUI smoke of the resource viewer plus full tests and evidence validation; preserve l1_3/Kotar, l93_4, and empty inventory preview."
+    },
+    "derived_from": [
+      "evidence/save-format-baseline-20261003.json#CENSUS__SAVED_ITEM_REFERENCES__OWNER_UNKNOWN",
+      "evidence/save-record-stream-20261003.json",
+      "evidence/server-module-save-writer-20261003.json#BT_ENTS_PER_LEVEL_SERIALIZATION",
+      "evidence/save-scene-candidate-20261010.json",
+      "evidence/native-save-load-slot0-20261010.json",
+      "evidence/port-inventory-preview-20261010.json",
+      "replay/save_reader.py::load",
+      "replay/inv_reader.py::parse_inv",
+      "replay/ui_panel.py",
+      "replay/input_play.py::compose"
+    ]
   }
 }
