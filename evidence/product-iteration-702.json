@@ -1,0 +1,31 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 702,
+  "milestone": "Slot2 row selected but the mean gate missed the green-border highlight; green gate calibrated",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 700), iteration 2 of 8",
+    "scope": "one slot2 load attempt; load not reached"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration702-slot2",
+    "manifest": "runs/iteration702-slot2/runtime-observation.json",
+    "manifest_sha256": "9cc89c674eb17ea2fef6c20a423bb21ae25fc5f9b429f5b58f4b7e50d465a1a7",
+    "observer_source": "runs/iteration702-slot2/slot2.py",
+    "observer_source_sha256": "a96a34622fed39e9ab54c9285ee2be4355e0f430e168ea1a63563f5332c61c66",
+    "status": "NOT_RUN / PREREQUISITE_FAILED on the highlight gate (own metric bug)",
+    "selection": "row 2 (16:51 04.02.2025) visibly selected with a green border; preview shows a campsite (tents, barrels, party)",
+    "selection_screenshot": "runs/iteration702-slot2/screenshots/step-002-slot2-selected.png",
+    "selection_screenshot_sha256": "bb199d316873c22badab78fa8b2749b8be3376561e49b6d66e4da095c0dcfa4d",
+    "gate_bug": "highlight is a thin green border, not full-row brightening; mean delta failed",
+    "green_calibration": "selected row greenfrac 0.051, others 0.0; gate greenfrac >= 0.02",
+    "preview_note": "bottom label 'Локация для одиночной игры. 11:51 29.09.1124' (single-player location)",
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "INFRA_FAILURE with mapping gains",
+    "exact_boundary": "Slot2 load not attempted; retry with the green-border gate.",
+    "confidence": "HIGH."
+  },
+  "next_action": "703: retry with green gate; batch counter continues."
+}

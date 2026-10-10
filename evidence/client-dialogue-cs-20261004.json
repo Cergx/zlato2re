@@ -11386,5 +11386,16 @@
     "evidence_file_sha256": "7ac9ff57304713c5cec38b7e68305efad51a790f24406d98723d91f2db8178e8",
     "exact_boundary": "Row coordinate inferred from the 90px pitch; the text-presence gate decides at runtime.",
     "next_action": "702: slot2 load with spawn survey; batch counter persisted here."
+  },
+  "RUNTIME_ITERATION702_SLOT2": {
+    "status": "INFRA_FAILURE: mean gate missed green-border highlight; green gate calibrated (0.051 vs 0.0)",
+    "iteration": 702,
+    "evidence_file": "evidence/product-iteration-702.json",
+    "evidence_file_sha256": "c752abe0118dd455babcfd865e43eba17833a43baa7877830a92d632eae1a5a8",
+    "run_id": "iteration702-slot2",
+    "run_manifest": "runs/iteration702-slot2/runtime-observation.json",
+    "run_manifest_sha256": "9cc89c674eb17ea2fef6c20a423bb21ae25fc5f9b429f5b58f4b7e50d465a1a7",
+    "exact_boundary": "Slot2 load not attempted; retry with the green-border gate.",
+    "next_action": "703: retry with green gate; batch counter continues."
   }
 }
