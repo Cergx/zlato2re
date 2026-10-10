@@ -1,0 +1,22 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 685,
+  "milestone": "Signpost object-click assessed as the next grounded route; actor-coordinate navigation as backup",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 684), iteration 1 of 8",
+    "scope": "assessment only: no runtime this iteration"
+  },
+  "assessment": {
+    "signpost": "present at ~(610,290) in every spawn-area frame; never clicked directly (all clicks targeted ground/party). Object clicks may trigger dialogue/label/transition.",
+    "signpost_target": "client (610,290) from the current spawn framing; re-anchored at runtime from the post-load frame",
+    "backup": "slot1 BT_ENTS actor placements carry coordinates; navigating to the 569 two-world-actor positions is the follow-up if the signpost is inert",
+    "risks": "spawn framing may shift the signpost; the click may just move the party adjacent (still informative: arrival + label check)"
+  },
+  "finding": {
+    "classification": "ASSESSMENT with concrete grounded route",
+    "exact_boundary": "Object interaction is the one click class never tried in the open world.",
+    "confidence": "MEDIUM."
+  },
+  "next_action": "686: slot1 load with a direct signpost click plus label/tooltip watch; batch counter persisted here."
+}

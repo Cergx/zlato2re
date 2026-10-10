@@ -11205,5 +11205,13 @@
     },
     "remaining_open": "combat target (needs a new method: quest/NPC-gated spawns?); travel-exit runtime; quest trigger; sink past-image",
     "next_action": "none authorized; batch complete, no auto-extension."
+  },
+  "ASSESS_ITERATION685_SIGNPOST": {
+    "status": "Assessment: signpost object-click is the untried click class; route mapped",
+    "iteration": 685,
+    "evidence_file": "evidence/product-iteration-685.json",
+    "evidence_file_sha256": "a6e3a77188fec5a132905351dee2d126c830e8e9ec78cb1d862ad0eda4a0fb66",
+    "exact_boundary": "Object interaction is the one click class never tried in the open world.",
+    "next_action": "686: slot1 load with a direct signpost click plus label/tooltip watch; batch counter persisted here."
   }
 }
