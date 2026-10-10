@@ -249,9 +249,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     elif dialogue_pages:
         tkinter.Label(
             root,
-            text=('RECORD_BACKED / LIMITED: only the captured initial '
-                  'Kotar reply path is interactive. Other replies and '
-                  'dialogue VM/state behavior are unsupported.'),
+            text=('RECORD_BACKED / LIMITED: captured path 0x3551 -> phrase '
+                  '0x31A7, then 0x31AD -> phrase 0x31B3 only. Stage-2 '
+                  'replies and dialogue VM/state behavior are unsupported.'),
             wraplength=max(260, frame_width)).pack()
 
     inventory_status_label = tkinter.Label(
@@ -944,7 +944,7 @@ def _project_output_dir(path):
 
 
 def _observed_kotar_pages(pak_levels, pak_sdb, level):
-    """Resolve the two captured type-12 checkpoints; no dialogue VM is claimed."""
+    """Resolve the captured type-12 path; stage-2 replies stay disabled."""
     import json
     from interaction import dialogue_phrase_keys, type12_dialogue_keys
 
@@ -957,15 +957,19 @@ def _observed_kotar_pages(pak_levels, pak_sdb, level):
     native = fixture['native']
     if native.get('status') != 'PROVEN_RUNTIME':
         raise ValueError('Kotar checkpoint lacks native runtime provenance')
+    followup = native['followup_checkpoint']
+    progression = followup['dialogue_page_progression']
     records = [
-        ('captured Kotar checkpoint 1/2', native['type12_record'],
-         native['checkpoint']),
-        ('captured Kotar checkpoint 2/2',
-         native['followup_checkpoint']['type12_record'],
-         native['followup_checkpoint']),
+        ('captured Kotar checkpoint 1/3', native['type12_record'],
+         native['checkpoint'], True),
+        ('captured Kotar checkpoint 2/3', followup['type12_record'],
+         followup, True),
+        ('captured Kotar stage-2 phrase (replies disabled)',
+         followup['type12_record']['next_record_after_selection'],
+         progression, False),
     ]
     pages = []
-    for index, (title, record_data, checkpoint) in enumerate(records):
+    for index, (title, record_data, checkpoint, include_replies) in enumerate(records):
         record = (bytes.fromhex(record_data['record_prefix_hex'])
                   + bytes.fromhex(record_data['reply_entries_hex']))
         phrase_key, reply_keys = type12_dialogue_keys(record)
@@ -987,6 +991,17 @@ def _observed_kotar_pages(pak_levels, pak_sdb, level):
         if len(speakers) != 1:
             raise ValueError('%s record resolved inconsistent speakers' % title)
         lines = [row[2] for row in rows]
+        if not include_replies:
+            observed_texts = checkpoint.get('visible_text', ())
+            if not observed_texts:
+                raise ValueError('%s lacks captured visible text' % title)
+            observed_phrase = ' '.join(observed_texts[0].split())
+            resolved_phrase = ' '.join(lines[0].split())
+            if observed_phrase not in resolved_phrase:
+                raise ValueError(
+                    '%s visible text does not match its resolved SDB phrase'
+                    % title)
+            lines = lines[:1]
         if index == 0 and '%%HeroName' in lines[0]:
             observed = ' '.join(checkpoint['visible_text'][0].split())
             if 'Вертас' not in observed:
@@ -996,10 +1011,12 @@ def _observed_kotar_pages(pak_levels, pak_sdb, level):
         pages.append({
             'title': title, 'speaker': next(iter(speakers)),
             'lines': lines,
-            'keys': [phrase_key, *reply_keys],
+            'keys': ([phrase_key, *reply_keys] if include_replies
+                     else [phrase_key]),
             'selected_reply_key': selected,
             'selection_transition_verified': (
-                (record_data.get('selection_transition') or {})
+                include_replies
+                and (record_data.get('selection_transition') or {})
                 .get('transition_verified') is True)})
     return pages
 
@@ -1262,8 +1279,8 @@ def main(argv=None):
     elif args.smoke:
         pages = _observed_kotar_pages(
             levels, Pak(os.path.join(data, 'sdb.pak')), level)
-        if len(pages) != 2:
-            raise RuntimeError('expected two record-backed Kotar checkpoints')
+        if len(pages) != 3:
+            raise RuntimeError('expected three record-backed Kotar checkpoints')
         sprite = _player_sprite(Pak(os.path.join(data, 'engineres.pak')))
         _smoke(scene, sprite, pages, args.output, scale)
     elif args.slice:

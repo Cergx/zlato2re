@@ -27,7 +27,7 @@ The OMP connection is configured in ignored `.omp/mcp.json`. Program-scoped call
 
 ## Verified positive control and useful query
 
-A real MCP stdio client, using the project-local bridge configuration, connected to the `cli_p` Ghidra backend and returned:
+An Eval-created MCP stdio client—not an OMP agent-visible tool—used the project-local bridge configuration to connect to the `cli_p` Ghidra backend and returned:
 
 ```text
 get_function_by_address(program="Client.dll", address="0x120BE808")
@@ -42,7 +42,8 @@ This matches the existing headless-derived positive control in `evidence/client-
 From 120c024a in FUN_120c01e4 [UNCONDITIONAL_CALL]
 ```
 
-That address agrees with the existing static evidence `native_client_resource_constructor_false_weather_candidate_20260914` in `evidence/native-lvl-binary-blocks.json`. This only demonstrates a reference lookup and reproduces an existing static fact; it adds no behavioral claim. The call without `program` was rejected by strict routing. Initial lazy loading registered 88 of 215 Ghidra tools; loading `xref` added 13 tools. No debugger tools appeared.
+That address agrees with the existing static evidence `native_client_resource_constructor_false_weather_candidate_20260914` in `evidence/native-lvl-binary-blocks.json`. This demonstrates a reference lookup from the Eval-created client; it adds no behavioral claim.
+The earlier tool-count/lazy-loading measurements and missing-selector rejection also came from that Eval-created client; they are not evidence of OMP tool discovery.
 
 Program metadata reported `Client.dll`, x86/`x86:LE:32:default`, image base `0x12000000`, 2,114 functions, and memory size 1,445,628 bytes. The configured authoritative `Client.dll` hashes to `fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16`, matching the existing project identity. The Ghidra program's stored executable-path metadata still contains the old source-machine import path; that field is provenance, not a current path to resolve or execute. The MCP metadata response does not provide an independent SHA-256 for the stored Ghidra database, so do not claim it independently hashed the database binary.
 
@@ -54,6 +55,7 @@ For repeatable dumps or if the bridge/backend is unavailable, use the existing h
 
 ## OMP reload and rollback
 
-This OMP session was already running before `.omp/mcp.json` was added; its current tool registry is empty, so OMP discovery is **not yet active in this session**. After starting the backend, run `/mcp reload` in the active OMP session (OMP 18.8.6 refreshes the connection and tool registry). If that command is unavailable in the current session, exit and relaunch from the repository root with `.omp/omp-project.cmd`. Do not describe OMP tools as available until they appear in that session.
+After the OMP reload, this session exposed direct agent-callable `xd://mcp__ghidra_mcp_*` tools. `list_open_programs`, `get_metadata(program="Client.dll")`, and `get_function_by_address(program="Client.dll", address="0x120BE808")` succeeded; the selected program was `Client.dll`, the image base was `0x12000000`, and the function body matched the positive control above. These were direct OMP tool calls, not Eval-created clients, shell clients, or direct HTTP calls.
+If tools are absent in a later session, run `/mcp reload` once before reinstalling or creating a duplicate connection. Keep the headless fallback regardless of MCP availability.
 
 To roll back, stop the backend with Ctrl+C, remove only the `ghidra-mcp` entry from ignored `.omp/mcp.json`, remove ignored `.omp/tooling/ghidra-mcp-6.0.0/`, and uninstall `GhidraMCP` from the user's Ghidra 12.1.2 extension profile. Keep the existing `runtime/ghidra_proj/` project and all game/DXWnd/legacy inputs untouched.

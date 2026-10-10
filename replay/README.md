@@ -19,11 +19,12 @@ The viewer resolves immutable archives through `automation.host_paths` and
 opens `l1_3` at scale 7 by default (`--scale` adjusts for smaller displays).
 It renders resource-backed actors with the port player sprite. “Replay initial
 captured Kotar checkpoint” shows the initial type-12 page. The “Select captured
-reply: Я слушаю.” control
-advances only along the observed `0x3551` edge to its captured follow-up; the
-viewer is `RECORD_BACKED / LIMITED`, not a dialogue VM. Other reply branches
-and dialogue VM/state behavior are unsupported. `D` replays the initial page;
-“Quit viewer” (or `Q`) exits.
+reply: Я слушаю.” control advances only along the observed `0x3551` edge to
+phrase `0x31A7`; selecting the recorded `0x31AD` reply advances to the
+`0x31B3` phrase only. The unverified stage-2 replies are not rendered or
+selectable, and this viewer remains `RECORD_BACKED / LIMITED`, not a dialogue
+VM. Other reply branches and dialogue VM/state behavior are unsupported. `D`
+replays the initial page; “Quit viewer” (or `Q`) exits.
 
 `python -m replay.input_play --play l93_4` exposes the existing PORT_ONLY
 outside-to-placement walk and level-wide text-candidate panel. In either mode,

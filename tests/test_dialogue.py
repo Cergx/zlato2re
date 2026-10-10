@@ -146,20 +146,49 @@ class TestDialogueSurface(unittest.TestCase):
         self.assertFalse(is_prose('LastPhrase'))
         self.assertFalse(is_prose('Kotar\\da.ogg'))
 
-    def test_kotar_viewer_exposes_only_captured_reply_transition(self):
+    def test_kotar_viewer_exposes_only_captured_reply_transitions(self):
         from input_play import _observed_kotar_pages
+        import json
         pages = _observed_kotar_pages(
             levels_pak(), Pak(os.path.join(BASE, 'sdb.pak')), 'l1_3')
-        self.assertEqual(len(pages), 2)
+        self.assertEqual(len(pages), 3)
         self.assertEqual(pages[0]['selected_reply_key'], '0x3551')
         self.assertEqual(
             captured_reply_transition(pages, 0), (1, 'Я слушаю.'))
-        self.assertIsNone(captured_reply_transition(pages, 1))
+        self.assertEqual(pages[1]['selected_reply_key'], '0x31ad')
+        self.assertEqual(
+            captured_reply_transition(
+                pages, 1), (2, 'Да, конечно. Продолжайте, учитель.'))
+
+        # An unselected stage-1 alternative cannot be advanced when its
+        # captured transition verification is ablated.
+        changed = [dict(page) for page in pages]
+        changed[1]['selection_transition_verified'] = False
+        self.assertIsNone(captured_reply_transition(changed, 1))
+
+        # The 0x31b3 phrase is runtime-backed; its unrepeatable replies are
+        # intentionally omitted from the UI-facing record.
+        self.assertEqual(pages[2]['keys'], [0x31b3])
+        self.assertEqual(len(pages[2]['lines']), 1)
+        self.assertFalse(pages[2]['selection_transition_verified'])
+        self.assertIsNone(pages[2]['selected_reply_key'])
+        with open(os.path.join(
+                _ROOT, 'evidence', 'scenarios', 'startup-kotar.json'),
+                encoding='utf-8') as stream:
+            scenario = json.load(stream)
+        observed = scenario['native']['followup_checkpoint'][
+            'dialogue_page_progression']['visible_text'][0]
+        offered_stage2 = scenario['native']['followup_checkpoint'][
+            'type12_record']['next_record_after_selection'][
+                'reply_keys_offered']
+        self.assertEqual(offered_stage2, ['0x31b4', '0x3aad'])
+        self.assertNotIn(0x31b4, pages[2]['keys'])
+        self.assertNotIn(0x3aad, pages[2]['keys'])
+        self.assertIn(' '.join(observed.split()),
+                      ' '.join(pages[2]['lines'][0].split()))
+
         changed = [dict(page) for page in pages]
         changed[0]['selection_transition_verified'] = False
-        self.assertIsNone(captured_reply_transition(changed, 0))
-        changed[0]['selection_transition_verified'] = True
-        changed[0]['selected_reply_key'] = '0x3aad'
         self.assertIsNone(captured_reply_transition(changed, 0))
 
     def test_dialogue_key_resolves_known_and_rejects_ghost(self):

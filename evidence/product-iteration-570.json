@@ -1,0 +1,138 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 570,
+  "ghidra_mcp_session": {
+    "availability": "DIRECT_AGENT_VISIBLE_TOOLS_AVAILABLE",
+    "calls": [
+      {
+        "tool": "mcp__ghidra_mcp_list_open_programs",
+        "route": "direct xd:// tool invocation from this OMP agent session",
+        "selected_program": "Client.dll",
+        "program_path": "/Client.dll",
+        "image_base": "0x12000000",
+        "stored_executable_path": "/G:/ws/zlato2re/runtime/disposable/base/game/Client.dll"
+      },
+      {
+        "tool": "mcp__ghidra_mcp_get_function_by_address",
+        "program": "Client.dll",
+        "address": "0x120BE808",
+        "result": "FUN_120be808 at 120be808; body 120be808 - 120bec59"
+      },
+      {
+        "tool": "mcp__ghidra_mcp_get_metadata",
+        "program": "Client.dll",
+        "result": {
+          "architecture": "x86",
+          "language": "x86:LE:32:default",
+          "base_address": "0x12000000",
+          "function_count": 2114,
+          "memory_size_bytes": 1445628
+        }
+      }
+    ],
+    "positive_control": {
+      "headless_evidence": "evidence/client-shader-20261004.json#LOADER_RESOLVED",
+      "expected": "FUN_120BE808; body 0x120BE808..0x120BEC59",
+      "mcp_match": true
+    },
+    "current_authoritative_input": {
+      "semantic_path": "authoritative_zlato2/Client.dll",
+      "resolved_path": "C:\\re\\zlato2game\\Client.dll",
+      "size_bytes": 1331200,
+      "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+    },
+    "limitations": [
+      "Ghidra's stored executable path is historical G:\\ source-machine provenance, not a current path to resolve or execute.",
+      "MCP metadata does not independently hash the imported database binary; the configured authoritative Client.dll was hashed separately.",
+      "These are static database/control checks only; no native behavior claim was added."
+    ],
+    "client_distinction": "The earlier documented Eval-created MCP client is distinct from the direct xd:// calls above; this verification used the OMP agent-visible tools, not Eval, shell MCP, or direct HTTP."
+  },
+  "dialogue_product": {
+    "source_scenario": "evidence/scenarios/startup-kotar.json",
+    "captured_edges": [
+      {
+        "selected_reply_key": "0x3551",
+        "next_phrase_key": "0x31A7",
+        "transition_verified": true,
+        "preserved": true
+      },
+      {
+        "selected_reply_key": "0x31AD",
+        "next_phrase_key": "0x31B3",
+        "transition_verified": true
+      }
+    ],
+    "stage2_phrase_key": "0x31B3",
+    "stage2_record_reply_keys": ["0x31B4", "0x3AAD"],
+    "stage2_rendered_reply_keys": [],
+    "stage2_reply_gate": "Both replies remain disabled: 0x31B4 was visible in one page-progression capture but was absent in the repeated route; neither reply was selected.",
+    "fidelity": "RECORD_BACKED / LIMITED",
+    "unsupported": [
+      "unverified stage-2 replies",
+      "other reply branches",
+      "dialogue VM execution and state semantics",
+      "unobserved continuations"
+    ]
+  },
+  "observing_gui_smoke": {
+    "run_id": "20261010T042812.634572Z-kotar-stage2-viewer",
+    "manifest": "runs/20261010T042812.634572Z-kotar-stage2-viewer/gui-smoke.json",
+    "status": "PASS",
+    "actual_gui": true,
+    "game_or_dxwnd_launched": false,
+    "actions": [
+      "replay initial captured Kotar checkpoint",
+      "select captured reply 0x3551",
+      "select captured reply 0x31AD",
+      "quit viewer"
+    ],
+    "title": "zlato2re port viewer — l1_3 [RECORD_BACKED / LIMITED]",
+    "initial_reply_control": "Select captured reply: Я слушаю.",
+    "stage1_reply_control": "Select captured reply: Да, конечно. Продолжайте, учитель.",
+    "stage2_phrase_visible": true,
+    "stage2_reply_control_visible": false,
+    "stage2_frame": {
+      "path": "runs/20261010T042812.634572Z-kotar-stage2-viewer/screenshots/stage2-frame.png",
+      "dimensions": [600, 451],
+      "sha256": "325d1bdd75a67f79dfea8f4e818a0a56d3960b9087a80c068d76553d0a2cddf0"
+    },
+    "stage2_window": {
+      "path": "runs/20261010T042812.634572Z-kotar-stage2-viewer/screenshots/stage2-window.png",
+      "dimensions": [600, 726],
+      "sha256": "2af6332b2bc03faec712a53a86ab521d67d5f36700f1b30b6fa1e1a26a171d08"
+    },
+    "frame_transitions_changed": {
+      "initial_to_stage1": true,
+      "stage1_to_stage2": true
+    },
+    "clean_exit": true,
+    "visual_review": "The captured stage-2 window displays the complete 0x31B3 phrase and no reply control."
+  },
+  "real_resource_smoke": {
+    "command": "python -m replay.input_play --smoke --output runs/20261010T042812.634572Z-kotar-stage2-viewer/resource-smoke",
+    "scene": "l1_3",
+    "source": "authoritative_zlato2",
+    "actors": 8,
+    "resolved_actors": 8,
+    "renderable": true,
+    "frame": {
+      "path": "runs/20261010T042812.634572Z-kotar-stage2-viewer/resource-smoke/l1_3-scene-player.png",
+      "sha256": "de3388ae6d8c40558786c9f2aec1d7ceca96a58add639aa84a217fdc00fe0db4"
+    },
+    "record_backed_checkpoints_rendered": 3
+  },
+  "tests": {
+    "focused": {
+      "python tests/test_dialogue.py": "11 passed",
+      "python tests/test_dialogue_corpus.py": "4 passed",
+      "python tests/test_scenario_oracle.py": "6 passed"
+    },
+    "full_suite": {
+      "command": "python tests/run_all.py",
+      "total": 175,
+      "passed": true
+    }
+  },
+  "next_product_gap": "One bounded pass over the existing L1_3 slot-1 save and BT_PNAME inventory references to determine whether a direct player-owner/slot-occupancy mapping exists. Integrate a read-only inventory projection only if the mapping is directly evidenced; otherwise keep the preview empty. Do not infer equipment, selection, or item-click behavior."
+}
