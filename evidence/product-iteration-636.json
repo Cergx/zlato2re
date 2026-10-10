@@ -1,0 +1,27 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 636,
+  "milestone": "Early batch close (folds 637-643): dialogue leaves zero filesystem trace; verified cleanup",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 635), closed early at 1 of 8 under the permitted stop — census plus close",
+    "scope": "artifact census + verification + close only"
+  },
+  "census": {
+    "runs_surveyed": 17,
+    "game_side_writes": 0,
+    "only_changes": "2 dxwnd files (dxwnd.gui.log, dxwnd.ini) per run",
+    "meaning": "Full dialogue chains (menu through multi-click record arrivals) produce no game-side work-tree modifications — progression state is host-internal/memory-only. Consistent with the UDP-inactive and Server-emitted findings."
+  },
+  "verification": {
+    "owned_runtime_processes": [],
+    "disposable_reset": {"reset": true, "baseline_hashes_match": true, "external_writes": false},
+    "evidence_validator": {"files": 982, "failures": 0},
+    "working_tree": "only pre-existing user modifications plus untracked reference/ remain; no batch files left uncommitted"
+  },
+  "combined_progress": {
+    "636": "Zero-filesystem-trace census across 17 runs; batch closed.",
+    "track_now": "Dialogue progression is memory-only host-internal state: no packets, no files, no client-side click path for scrolled panels."
+  },
+  "remaining_blocker": "Live memory observation of progression state, sink past-image behavior, Server/player/save effects. Next work needs fresh authorization."
+}
