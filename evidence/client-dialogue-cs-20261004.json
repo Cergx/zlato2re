@@ -11518,5 +11518,12 @@
     "module_sha256": "024285e8dc38870d4ae2ae0937e01468350f769f7cf919f649b6887e05895162",
     "exact_boundary": "Matrix now covers every click class tried; UI-icon thread closed.",
     "next_action": "714+: next slice or close; batch counter continues."
+  },
+  "CONSOLIDATION_ITERATION714": {
+    "status": "Consolidation: 37 batch-touched tests green, no new claim",
+    "iteration": 714,
+    "evidence_file": "evidence/product-iteration-714.json",
+    "evidence_file_sha256": "6589b53229308741fba3239f2362d29eb828236e3128deed36e21711c4f113bf",
+    "next_action": "715+: next slice or close; batch counter continues."
   }
 }

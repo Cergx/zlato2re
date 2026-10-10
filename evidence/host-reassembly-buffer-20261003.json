@@ -3916,7 +3916,7 @@
     "why": "the validator's lesson-loss guard compares the working state file against git HEAD. Once a lossy edit is COMMITTED, HEAD itself contains the loss and the comparison passes forever. These counters are the independent anchor: they live in the evidence file, only ever increase, and the validator requires the state file to meet or exceed them.",
     "state_max_lesson": 133,
     "state_lesson_count": 132,
-    "recorded_at_iteration": 713,
+    "recorded_at_iteration": 714,
     "iteration_557_note": "Iteration header advanced 556 -> 557 after one bounded positive-controlled FUN_120C8E68 consumer attempt ended at an OPEN runtime-populated vtable boundary and the first real-resource l1_3/Kotar port viewer passed headless and Tk observing smoke; lesson max/count unchanged.",
     "iteration_558_note": "Iteration header advanced 557 -> 558 after integration of the real-resource l93_4 PORT_ONLY viewer and an observing Tk/Desktop capture of its outside-to-placement text-candidate path; lesson max/count unchanged.",
     "iteration_560_note": "Iteration header advanced 559 -> 560 after the resource-backed static PORT_ONLY global-map preview passed its real Tk/Desktop smoke and full test suite; lesson max/count unchanged.",
@@ -4074,7 +4074,8 @@
     "iteration_710_note": "Iteration header advanced 709 -> 710 after bow-slot click showed no mode change. Exact cleanup/reset/inputs passed. Batch 2 of 8 complete. Lesson max/count unchanged.",
     "iteration_711_note": "Iteration header advanced 710 -> 711 after hammer click matched the bow null (attack-input thread closed). Exact cleanup/reset/inputs passed. Batch 3 of 8 complete. Lesson max/count unchanged.",
     "iteration_712_note": "Iteration header advanced 711 -> 712 after M-button click showed no map panel. Exact cleanup/reset/inputs passed. Batch 4 of 8 complete. Lesson max/count unchanged.",
-    "iteration_713_note": "Iteration header advanced 712 -> 713 after matrix grew to 13 rows (3 tests OK). No runtime this iteration. Batch 5 of 8 complete. Lesson max/count unchanged."
+    "iteration_713_note": "Iteration header advanced 712 -> 713 after matrix grew to 13 rows (3 tests OK). No runtime this iteration. Batch 5 of 8 complete. Lesson max/count unchanged.",
+    "iteration_714_note": "Iteration header advanced 713 -> 714 after re-verifying all batch-touched suites (37 tests OK). No code change, no runtime. Batch 6 of 8 complete. Lesson max/count unchanged."
   },
   "cs_compiled_dialogue_format": {
     "status": "PROVEN_STATIC - it is a SERIALISED RECORD STREAM, not a virtual machine",
