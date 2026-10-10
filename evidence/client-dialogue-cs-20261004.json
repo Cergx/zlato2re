@@ -10214,5 +10214,34 @@
     "evidence_file_sha256": "4503f9c40b8cb861693b594443d559610aaac254b3433182f9d3f7c84b0d66ce",
     "exact_boundary": "Consumer bodies past the wrappers are not decoded here; no claim about why the event-28 consumer stalls on scrolled panels.",
     "next_action": "600 closes the batch. Future work: decode the event-28 consumer past wrapper 0x411CC0, or probe event-13 emission after a consumed press."
+  },
+  "BATCH_CLOSE_ITERATION600_EIGHT": {
+    "status": "Eight-iteration batch (593-600) complete with verified cleanup",
+    "iteration": 600,
+    "evidence_file": "evidence/product-iteration-600.json",
+    "evidence_file_sha256": "e52eb41e188429b40f4b25c35510352fc84ba04617b53678ca067f3e159bac09",
+    "commits": [
+      "12a6eef Refute farewell-click CLEAR hypothesis (593)",
+      "e13c84a Close farewell-click route after two failures (594)",
+      "a111f71 Record scroll-select partial progress (595)",
+      "f069aa1 Record scroll series and gate bug (596)",
+      "53856d3 Pivot revealed-row route after replication (597)",
+      "a299c3e Prove click routing bypasses WndProc (598)",
+      "4604ca0 Map host event-queue dispatcher (599)"
+    ],
+    "verification": {
+      "owned_runtime_processes": [],
+      "disposable_reset": {
+        "reset": true,
+        "baseline_hashes_match": true,
+        "external_writes": false
+      },
+      "evidence_validator": {
+        "files": 946,
+        "failures": 0
+      },
+      "working_tree": "only pre-existing user modifications plus untracked reference/ remain; no batch files left uncommitted"
+    },
+    "remaining_blocker": "The event-28 consumer body past wrapper 0x411CC0 is undecoded: why scrolled-panel/farewell presses stall before event-13 emission is unknown. Outgoing request semantics and Server/player/quest/save effects remain out of scope. Next work needs fresh authorization."
   }
 }

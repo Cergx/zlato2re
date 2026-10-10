@@ -1,0 +1,34 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 600,
+  "milestone": "Eight-iteration batch (593-600) close: verified cleanup, coherent commits, combined report",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 592), iteration 8 of 8 — batch complete, no auto-extension"
+  },
+  "batch_commits": [
+    "12a6eef Refute farewell-click CLEAR hypothesis (593)",
+    "e13c84a Close farewell-click route after two failures (594)",
+    "a111f71 Record scroll-select partial progress (595)",
+    "f069aa1 Record scroll series and gate bug (596)",
+    "53856d3 Pivot revealed-row route after replication (597)",
+    "a299c3e Prove click routing bypasses WndProc (598)",
+    "4604ca0 Map host event-queue dispatcher (599)"
+  ],
+  "verification": {
+    "owned_runtime_processes": [],
+    "disposable_reset": {"reset": true, "baseline_hashes_match": true, "external_writes": false},
+    "evidence_validator": {"files": 946, "failures": 0},
+    "working_tree": "only pre-existing user modifications plus untracked reference/ remain; no batch files left uncommitted"
+  },
+  "combined_progress": {
+    "593": "Farewell-row center click: exact edges, zero dispatcher events, panel unchanged — CLEAR hypothesis refuted as stated.",
+    "594": "Hover-first variant: identical non-response, no highlight state — second failure closed the farewell-click route per two-failure rule.",
+    "595": "Scroll-select partial: visual-only scroll replicated (0.15, zero type-12); revealed-row press consumed with release starved; gate fixes identified.",
+    "596": "Full 7-scroll series (all ~0.13-0.15, zero type-12) revealed the 0x31b4 row at y~=733; fourth gate failed on absolute indexing while the press existed — gate bug proven.",
+    "597": "Point-matched gate verified itself; press-only replicated with full 10/9 edge census — revealed-row direct-click route pivoted per two-failure rule.",
+    "598": "Static proof: WM_LBUTTONDOWN falls through Client WndProc to DefWindowProcA (hint 132); reply consumption is consumer-side.",
+    "599": "Host event-queue dispatcher mapped: press = event-28 arm (0x4101F8->0x411CC0), type-12 = event-13 arm (0x4102AE->0x411410); stall sits downstream of press dispatch."
+  },
+  "remaining_blocker": "The event-28 consumer body past wrapper 0x411CC0 is undecoded: why scrolled-panel/farewell presses stall before event-13 emission is unknown. Outgoing request semantics and Server/player/quest/save effects remain out of scope. Next work needs fresh authorization."
+}
