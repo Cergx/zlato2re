@@ -46,6 +46,14 @@ Every viewer mode exposes “Browse save slots (READ_ONLY / PORT_ONLY)”. It re
 numeric `slot*.sav` files from the configured authoritative game `Saves`
 directory through `save_reader.py`, and renders the static button art declared
 by `save_load_menu.scr`. The browser shows each filename, its verified
-`BT_SCRN` world tag, the count of verified `BT_PNAME` records, and their raw
-record names. It does not parse other world/party fields or implement native
-slot selection, load, save, timestamps, or mutation.
+`BT_SCRN` world tag, the count and raw names of verified `BT_PNAME` records,
+and a `STRONG_INFERENCE` resource-scene candidate where exactly one
+length-prefixed record name appears 12 bytes before the single `BT_VARS` marker
+in `BT_SCRN`. Slot0's candidate `L1_3` matches the observed native post-load
+scene; candidates in other slots are not independently native-verified.
+
+When a matching packaged `.lvl` resource exists, “Preview packaged scene
+(PORT_ONLY)” renders that resource scene only. It does not reconstruct saved
+position, changed actors, inventory, or world state. The browser does not
+implement native slot selection, load, save, timestamps, mutation, or any other
+world/party fields.

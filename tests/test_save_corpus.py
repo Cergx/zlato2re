@@ -76,6 +76,31 @@ class TestSaveCorpus(unittest.TestCase):
         self.assertEqual(slots[0].level_record_names, ('L1_3',))
         self.assertEqual(len(slots[1].level_record_names), 114)
 
+    def test_scene_candidate_requires_one_length_prefixed_bt_vars_anchor(self):
+        from save_browser import _scene_candidate
+
+        name = 'L1_3'
+        encoded = name.encode('ascii')
+        field = struct.pack('<I', len(encoded)) + encoded + b'\0' * 12
+        world = b'BT_SCRN' + b'\0' * 8 + field + b'BT_VARS '
+        self.assertEqual(_scene_candidate(world, (name,)), name)
+        self.assertIsNone(_scene_candidate(world, (name, name)))
+        bad_prefix = (
+            b'BT_SCRN' + b'\0' * 8
+            + struct.pack('<I', len(encoded) + 1) + encoded
+            + b'\0' * 12 + b'BT_VARS ')
+        self.assertIsNone(_scene_candidate(bad_prefix, (name,)))
+        self.assertIsNone(_scene_candidate(world + b'BT_VARS ', (name,)))
+
+    def test_each_save_has_one_structural_scene_candidate(self):
+        from save_browser import configured_save_slots
+
+        slots = configured_save_slots()
+        self.assertEqual(
+            [slot.scene_candidate for slot in slots],
+            ['L1_3', 'RL_5', 'L106', 'L3_1', 'L1_2_10',
+             'L1_1', 'L25_2', 'L1_3', 'L1_2', 'L1_3'])
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

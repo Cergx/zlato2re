@@ -194,7 +194,8 @@ def walk_from_outside_reach(scene, seed, direction='left'):
 
 
 def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
-         dialogue_pages=(), port_only_seed=None, port_only_text=()):
+         dialogue_pages=(), port_only_seed=None, port_only_text=(),
+         levels_pak=None, scripts_pak=None, persons_pak=None):
     """Open the viewer; l93_4 interaction and inventory display are PORT_ONLY."""
     import tkinter
     from PIL import Image, ImageDraw, ImageTk
@@ -216,6 +217,7 @@ def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
         'global_map_window': None, 'global_map_photo': None,
         'trade_window': None, 'trade_photo': None,
         'save_window': None, 'save_photo': None,
+        'save_scene_window': None, 'save_scene_photo': None,
     }
 
     root = tkinter.Tk()
@@ -352,7 +354,19 @@ def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
         state['trade_photo'] = photo
 
 
+    def close_resource_scene_preview():
+        preview = state['save_scene_window']
+        if preview is not None:
+            try:
+                if preview.winfo_exists():
+                    preview.destroy()
+            except tkinter.TclError:
+                pass
+        state['save_scene_window'] = None
+        state['save_scene_photo'] = None
+
     def close_save_browser():
+        close_resource_scene_preview()
         window = state['save_window']
         if window is not None:
             try:
@@ -377,23 +391,31 @@ def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
         from tkinter import ttk
         from pak_reader import Pak
         from save_browser import configured_save_slots
-        from scene_render import _appearance_paks
+        from scene_render import _appearance_paks, load_scene, render
         from ui_panel import render_save_load_preview
 
         slots = configured_save_slots()
-        scripts, _persons = _appearance_paks()
+        scene_scripts = scripts_pak
+        scene_persons = persons_pak
+        if scene_scripts is None or scene_persons is None:
+            default_scripts, default_persons = _appearance_paks()
+            if scene_scripts is None:
+                scene_scripts = default_scripts
+            if scene_persons is None:
+                scene_persons = default_persons
         resources = Pak(os.path.join(pak_data_dir(), 'engineres.pak'))
-        panel = render_save_load_preview(scripts, resources, scale=2)
+        panel = render_save_load_preview(scene_scripts, resources, scale=2)
 
         window = tkinter.Toplevel(root)
         window.title('Save slot browser — READ_ONLY / PORT_ONLY')
         disclaimer = (
             'READ_ONLY / PORT_ONLY: reads configured authoritative slot files. '
-            'Displays filenames, verified BT_SCRN tags, and BT_PNAME '
-            'counts/names only. '
-            'save_load_menu.scr art is static; native slot selection, load/save '
-            'actions, timestamps, and other world/party fields are not '
-            'implemented or inferred. No file is modified.')
+            'Shows verified BT_SCRN tags and BT_PNAME names. A resource-scene '
+            'candidate is a STRONG_INFERENCE from one length-prefixed name '
+            'before BT_VARS; only slot0 has a native post-load positive '
+            'control. Resource previews are NOT saved-position or world-state '
+            'reconstruction. Native load/save and mutation are not implemented.')
+
         tkinter.Label(
             window, text=disclaimer, justify='left',
             wraplength=1000).pack(anchor='w', padx=8, pady=(8, 2))
@@ -426,6 +448,13 @@ def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
             detail, text='Select a slot to list its BT_PNAME record names.',
             justify='left', anchor='w', wraplength=370)
         names_label.pack(anchor='w', padx=(8, 0), pady=(8, 2))
+        scene_status_label = tkinter.Label(
+            detail, text='', justify='left', anchor='w', wraplength=370)
+        scene_status_label.pack(anchor='w', padx=(8, 0), pady=(2, 2))
+        preview_button = tkinter.Button(
+            detail, text='Preview packaged scene (PORT_ONLY)',
+            command=lambda: preview_resource_scene(), state='disabled')
+        preview_button.pack(anchor='w', padx=(8, 0), pady=(0, 4))
         names_text = tkinter.Text(detail, width=38, height=14, wrap='none')
         names_scroll = tkinter.Scrollbar(
             detail, orient='vertical', command=names_text.yview)
@@ -435,6 +464,53 @@ def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
         names_text.configure(state='disabled')
 
         by_file = {slot.file_name: slot for slot in slots}
+
+        def preview_resource_scene():
+            selected = table.selection()
+            if not selected or levels_pak is None:
+                return
+            slot = by_file[selected[0]]
+            candidate = slot.scene_candidate
+            if candidate is None:
+                return
+            resource_key = 'levels\\lvl\\' + candidate.lower() + '.lvl'
+            if resource_key not in levels_pak:
+                return
+
+            close_resource_scene_preview()
+            preview_scene = load_scene(
+                levels_pak, candidate.lower(), levels_pak,
+                scripts_pak=scene_scripts, persons_pak=scene_persons)
+            scale = max(
+                1, (preview_scene.width + 999) // 1000,
+                (preview_scene.height + 749) // 750)
+            rendered_path = os.path.join(
+                output_dir, 'save-scene-preview.png')
+            render(preview_scene, rendered_path, scale=scale)
+            preview_image = Image.open(rendered_path).convert('RGB')
+
+            preview_window = tkinter.Toplevel(window)
+            preview_window.title(
+                'Packaged scene preview — PORT_ONLY / not saved state')
+            tkinter.Label(
+                preview_window,
+                text=('PORT_ONLY: packaged resource scene %s only; this does '
+                      'not reconstruct saved position, changed actors, '
+                      'inventory, or world state.' % candidate),
+                justify='left', wraplength=1000).pack(
+                    anchor='w', padx=8, pady=(8, 4))
+            photo = ImageTk.PhotoImage(preview_image, master=preview_window)
+            image_label = tkinter.Label(preview_window, image=photo)
+            image_label.image = photo
+            image_label.pack()
+            tkinter.Button(
+                preview_window, text='Close scene preview',
+                command=close_resource_scene_preview).pack(pady=(4, 8))
+            preview_window.protocol(
+                'WM_DELETE_WINDOW', close_resource_scene_preview)
+            state['save_scene_window'] = preview_window
+            state['save_scene_photo'] = photo
+
         for slot in slots:
             table.insert(
                 '', 'end', iid=slot.file_name, text=slot.file_name,
@@ -444,6 +520,7 @@ def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
             selected = table.selection()
             if not selected:
                 return
+            close_resource_scene_preview()
             slot = by_file[selected[0]]
             names_label.configure(
                 text='%s: %s world record; %d BT_PNAME records' %
@@ -454,6 +531,30 @@ def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
             names_text.insert(
                 '1.0', '\n'.join(slot.level_record_names))
             names_text.configure(state='disabled')
+
+            candidate = slot.scene_candidate
+            if candidate is None:
+                scene_status_label.configure(
+                    text='No unique BT_SCRN resource-scene candidate.')
+                preview_button.configure(state='disabled')
+            elif levels_pak is None:
+                scene_status_label.configure(
+                    text='Candidate %s; level resources unavailable.' %
+                    candidate)
+                preview_button.configure(state='disabled')
+            else:
+                resource_key = 'levels\\lvl\\' + candidate.lower() + '.lvl'
+                if resource_key in levels_pak:
+                    scene_status_label.configure(
+                        text=('Resource-scene candidate: %s '
+                              '(STRONG_INFERENCE; packaged scene only).' %
+                              candidate))
+                    preview_button.configure(state='normal')
+                else:
+                    scene_status_label.configure(
+                        text=('Candidate %s has no matching packaged .lvl; '
+                              'preview unavailable.' % candidate))
+                    preview_button.configure(state='disabled')
 
         table.bind('<<TreeviewSelect>>', show_slot_names)
         if slots:
@@ -1032,11 +1133,15 @@ def main(argv=None):
             if not text:
                 raise RuntimeError('l93_4 has no port-only text candidates')
             play(scene, scale, args.output,
-                 port_only_seed=seed, port_only_text=text)
+                 port_only_seed=seed, port_only_text=text,
+                 levels_pak=levels, scripts_pak=scripts,
+                 persons_pak=persons)
         else:
             pages = _observed_kotar_pages(
                 levels, Pak(os.path.join(data, 'sdb.pak')), level)
-            play(scene, scale, args.output, dialogue_pages=pages)
+            play(scene, scale, args.output, dialogue_pages=pages,
+                 levels_pak=levels, scripts_pak=scripts,
+                 persons_pak=persons)
     elif args.smoke:
         pages = _observed_kotar_pages(
             levels, Pak(os.path.join(data, 'sdb.pak')), level)

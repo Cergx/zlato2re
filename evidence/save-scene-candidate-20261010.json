@@ -1,0 +1,183 @@
+{
+  "claim": "All ten configured BT_SCRN worlds contain one structurally anchored scene-resource candidate that matches exactly one BT_PNAME record name; slot0 is runtime-confirmed as L1_3, while other candidates remain inference.",
+  "status": "STRONG_INFERENCE",
+  "proven_static": "Each BT_SCRN world contains one BT_VARS marker and exactly one length-prefixed BT_PNAME record name whose string ends 12 bytes before that marker. All ten save files close through the existing save_reader parser. The BT_VARS payload and all other save-chunk payloads were not decoded.",
+  "positive_control": {
+    "slot": 0,
+    "candidate": "L1_3",
+    "native_observation": "The disposable native load of slot0 rendered the L1_3 scene.",
+    "evidence": "evidence/native-save-load-slot0-20261010.json"
+  },
+  "per_slot_candidates": [
+    {
+      "slot": 0,
+      "record_count": 1,
+      "world_bytes": 839633,
+      "candidate": "L1_3",
+      "candidate_offset": 750106,
+      "bt_vars_offset": 750122,
+      "packaged_lvl_present": true
+    },
+    {
+      "slot": 1,
+      "record_count": 114,
+      "world_bytes": 911274,
+      "candidate": "RL_5",
+      "candidate_offset": 750102,
+      "bt_vars_offset": 750118,
+      "packaged_lvl_present": true
+    },
+    {
+      "slot": 2,
+      "record_count": 67,
+      "world_bytes": 869097,
+      "candidate": "L106",
+      "candidate_offset": 750112,
+      "bt_vars_offset": 750128,
+      "packaged_lvl_present": false
+    },
+    {
+      "slot": 3,
+      "record_count": 56,
+      "world_bytes": 865549,
+      "candidate": "L3_1",
+      "candidate_offset": 750114,
+      "bt_vars_offset": 750130,
+      "packaged_lvl_present": true
+    },
+    {
+      "slot": 4,
+      "record_count": 14,
+      "world_bytes": 848937,
+      "candidate": "L1_2_10",
+      "candidate_offset": 750110,
+      "bt_vars_offset": 750129,
+      "packaged_lvl_present": false
+    },
+    {
+      "slot": 5,
+      "record_count": 14,
+      "world_bytes": 848845,
+      "candidate": "L1_1",
+      "candidate_offset": 750102,
+      "bt_vars_offset": 750118,
+      "packaged_lvl_present": true
+    },
+    {
+      "slot": 6,
+      "record_count": 58,
+      "world_bytes": 866307,
+      "candidate": "L25_2",
+      "candidate_offset": 750111,
+      "bt_vars_offset": 750128,
+      "packaged_lvl_present": true
+    },
+    {
+      "slot": 7,
+      "record_count": 1,
+      "world_bytes": 839633,
+      "candidate": "L1_3",
+      "candidate_offset": 750106,
+      "bt_vars_offset": 750122,
+      "packaged_lvl_present": true
+    },
+    {
+      "slot": 8,
+      "record_count": 2,
+      "world_bytes": 839692,
+      "candidate": "L1_2",
+      "candidate_offset": 750103,
+      "bt_vars_offset": 750119,
+      "packaged_lvl_present": true
+    },
+    {
+      "slot": 9,
+      "record_count": 1,
+      "world_bytes": 839633,
+      "candidate": "L1_3",
+      "candidate_offset": 750106,
+      "bt_vars_offset": 750122,
+      "packaged_lvl_present": true
+    }
+  ],
+  "implementation": {
+    "files": [
+      "replay/save_browser.py",
+      "replay/input_play.py",
+      "tests/test_save_corpus.py",
+      "replay/README.md"
+    ],
+    "behavior": "The read-only save browser exposes the candidate and enables a preview only when the packaged levels archive contains the matching .lvl resource. The preview is the packaged resource scene only; no saved position, changed actors, inventory, or world state is reconstructed. Native load/save remains unimplemented.",
+    "fidelity": "Slot0 L1_3 is supported by the existing native post-load observation; other slot candidates are STRONG_INFERENCE and the preview is labeled PORT_ONLY."
+  },
+  "observing_gui_smoke": {
+    "run_id": "20261010T-iter567-save-scene-gui",
+    "manifest": "runs/20261010T-iter567-save-scene-gui/gui-smoke.json",
+    "actual_surface": "Tk viewer GUI; GoldenLand was not launched.",
+    "captures": {
+      "l1_3_kotar_checkpoint": {
+        "path": "runs/20261010T-iter567-save-scene-gui/l1_3_kotar_checkpoint.png",
+        "sha256": "37ee6c8e25fd4acaac267e55ea24fe6f13bf533d923b4abd3f07f656096cef14",
+        "size": [
+          839,
+          828
+        ],
+        "renderable": true
+      },
+      "l1_3_inventory_preview": {
+        "path": "runs/20261010T-iter567-save-scene-gui/l1_3_inventory_preview.png",
+        "sha256": "988a817e62bd07590a929758f5a6aa03f3201e7f8362e2d33dc254d12c227dcf",
+        "size": [
+          839,
+          872
+        ],
+        "renderable": true
+      },
+      "save_browser_slot1_candidate": {
+        "path": "runs/20261010T-iter567-save-scene-gui/save_browser_slot1_candidate.png",
+        "sha256": "693000d73cf2bbfa7d0cc1b2b05d6e3d57bfdbe676d99efdcddc70859efce559",
+        "size": [
+          1336,
+          518
+        ],
+        "renderable": true
+      },
+      "slot1_resource_scene_rl5": {
+        "path": "runs/20261010T-iter567-save-scene-gui/slot1_resource_scene_rl5.png",
+        "sha256": "762c7dfdb1579b35711d6ebe0c9490278d385f0275cdde21948d3f6430c5206b",
+        "size": [
+          832,
+          617
+        ],
+        "renderable": true
+      },
+      "l93_4_port_only_dialogue_status": {
+        "path": "runs/20261010T-iter567-save-scene-gui/l93_4_port_only_dialogue_status.png",
+        "sha256": "9cafedfae532118e97af6492d5e68b1f2a5fdb0efd3f3fa9e82862182f8dfdd9",
+        "size": [
+          580,
+          697
+        ],
+        "renderable": true
+      }
+    },
+    "l93_4_status": "PORT_ONLY/UNSUPPORTED: reached placement id=3; displaying 4 level-wide text candidates. Placement/text and speaker joins are heuristic; native dialogue/VM behavior UNKNOWN.",
+    "clean_exit": true
+  },
+  "preserved_inventory_contract": {
+    "source": "scripts.pak inv_gui.scr and items.pak resource art",
+    "observed": "The inventory preview still shows the native-rect slot panel and a separate resource sample strip; slots remain empty.",
+    "slot_geometry": "55px tiling remains STRONG_INFERENCE.",
+    "unsupported": "Ownership, equipment, selection, and native item-click semantics remain UNKNOWN; inventory display remains PORT_ONLY."
+  },
+  "tests": {
+    "focused": [
+      "python tests/test_save_corpus.py: 9 tests passed",
+      "python tests/test_ui_panel.py: 13 tests passed",
+      "python -m replay.input_play --slice: four PORT_ONLY controls passed",
+      "python -m replay.input_play --smoke: l1_3/Kotar resource smoke passed and exited cleanly"
+    ],
+    "full_suite": "python tests/run_all.py: 174 tests passed",
+    "evidence_validation": "python tools/validate_evidence.py: 924 evidence files, 0 failures"
+  }
+}

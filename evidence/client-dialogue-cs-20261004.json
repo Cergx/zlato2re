@@ -7748,5 +7748,15 @@
       "python tests/run_all.py": "PASS; 172 tests"
     },
     "mutation_ablation": "Not applicable: this milestone presents verified records read-only and implements no state transition."
+  },
+  "PORT_VIEWER__ITERATION_567_READ_ONLY_PACKAGED_SCENE_PREVIEW": {
+    "milestone": "Iteration 567 read-only packaged-resource scene preview for the save browser.",
+    "claim": "All ten configured saves yield structurally anchored scene candidates; slot0 L1_3 is native-confirmed and other candidates remain STRONG_INFERENCE. Slot1 RL_5 preview displays only the packaged .lvl resource, not reconstructed saved state.",
+    "evidence": "evidence/save-scene-candidate-20261010.json",
+    "verification": {
+      "full_suite": "174 tests passed",
+      "gui_smoke": "Actual Tk viewer observed l1_3/Kotar, inventory, slot1 packaged scene preview, and l93_4; clean viewer exits; GoldenLand not launched.",
+      "evidence_validation": "python tools/validate_evidence.py: 924 evidence files, 0 failures"
+    }
   }
 }
