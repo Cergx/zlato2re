@@ -1,0 +1,28 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 681,
+  "milestone": "Native movement contract ported: six recorded behaviors with manifest-backed regression",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 676), iteration 5 of 8",
+    "scope": "implementation only: one contract module, one test, one floor entry; no runtime this iteration"
+  },
+  "implementation": {
+    "module": "replay/native_movement.py",
+    "module_sha256": "d28dd0ebb844f9bf1484cac8f3e8623d9ddf38e3a6e34fbea5814fc39175acfe",
+    "test": "tests/test_native_movement.py",
+    "test_sha256": "15e903e696aed9ae1734fd0b8a4492b2e84a3693f732691e546d009ced60c479",
+    "runner": "tests/run_all.py",
+    "runner_sha256": "be37201531ed400028e4723f19f05c3c4361197edd459d184e2e20889620d58a",
+    "capability": "six MovementObservations pinned to run manifests; tests assert statuses, first-move diff, swallow pattern, sub-threshold east move",
+    "test_results": "4 tests OK; floor registered at 4",
+    "repair_note": "an edit collision duplicated a test method with a syntax error; repaired by rewriting the method, verified green before recording",
+    "no_speculation": "presents recorded values only; simulates nothing"
+  },
+  "finding": {
+    "classification": "IMPLEMENTATION with consumer (replay viewer movement)",
+    "exact_boundary": "Contract documents evidence; it does not drive port movement helpers.",
+    "confidence": "HIGH."
+  },
+  "next_action": "682+: next slice or close; batch counter continues."
+}

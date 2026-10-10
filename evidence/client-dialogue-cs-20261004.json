@@ -11160,5 +11160,15 @@
     "run_manifest_sha256": "53a47a11e1f03ac8a87c589b6cc9ffea28a1b0e372fd1ee3b0e12ff6d31ddab2",
     "exact_boundary": "Two minimap leads chased with no encounter; the white dot is not encounterable by walking its bearing. Combat target search by blind marching is exhausted as a method.",
     "next_action": "681+: pivot off marching (two equivalent empty results); batch counter continues."
+  },
+  "IMPL_ITERATION681_MOVECONTRACT": {
+    "status": "Implemented native movement contract with 4-test cover",
+    "iteration": 681,
+    "evidence_file": "evidence/product-iteration-681.json",
+    "evidence_file_sha256": "a08988c88fac6a30c2a6163faf848213fad62fb10feef91431e9c3f5d0cd6268",
+    "module": "replay/native_movement.py",
+    "module_sha256": "d28dd0ebb844f9bf1484cac8f3e8623d9ddf38e3a6e34fbea5814fc39175acfe",
+    "exact_boundary": "Contract documents evidence; it does not drive port movement helpers.",
+    "next_action": "682+: next slice or close; batch counter continues."
   }
 }
