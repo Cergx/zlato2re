@@ -1,0 +1,30 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 647,
+  "milestone": "Dialogue auto-opens within seconds of spawn (no pre-dialogue window); run failed on a double-arm bug, diffs are panel-appearance artifact",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 644), iteration 3 of 8",
+    "scope": "one run with a pre-panel ground click; chain flow not reached"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration647-premoved",
+    "manifest": "runs/iteration647-premoved/runtime-observation.json",
+    "manifest_sha256": "8f84044a159391c0c53b65352c2df16b55a1540cd14f5127e472d6e15d6d4cc2",
+    "observer_source": "runs/iteration647-premoved/premoved.py",
+    "observer_source_sha256": "15d2a030c93d008c232ed63f2bbb2e11dc7fcfc3558a1988930666786c05ccd6",
+    "status": "NOT_RUN / PREREQUISITE_FAILED on own double-arm bug",
+    "root_cause": "WndProc armed pre-panel, then the chain flow armed it again while still patched; arm_site correctly refused (live 0xCC). Fix: arm once.",
+    "premove_click": "SENT_AND_HOST_EDGES_VERIFIED at (512,300), but panel_open_at_click=true (panel_mean 107.9)",
+    "frame_diffs": [64.6, 61.5, 61.5, 61.5, 61.5],
+    "diff_reading": "panel-appearance artifact (pre frame had no panel, post frames do), NOT player motion",
+    "cleanup": "cleanup_ok true, owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "INFRA_FAILURE with one grounded sub-finding",
+    "sub_finding": "The Kotar dialogue auto-opens between character-page leave and any input (seconds); there is no pre-dialogue movement window in the spawn flow. Movement testing needs a dialogue exit, which has never been observed.",
+    "exact_boundary": "Player motion itself remains unobserved in any condition.",
+    "confidence": "HIGH for auto-open; movement still OPEN."
+  },
+  "next_action": "648: single-arm rerun is pointless for movement (panel will be open); instead probe dialogue exit or pivot; batch counter continues."
+}

@@ -10799,5 +10799,16 @@
     "run_manifest_sha256": "bcd0b986246d28b84f64e3330c62fec2b432db65fc28895a16d1c8e53bd61e96",
     "exact_boundary": "The click was delivered but the dialogue panel was open; modal UI plausibly eats movement input. Untested: ground click with no dialogue open.",
     "next_action": "647: ground click after the farewell sequence closes the panel; batch counter continues."
+  },
+  "RUNTIME_ITERATION647_PREMOVE": {
+    "status": "INFRA_FAILURE (double-arm) with sub-finding: dialogue auto-opens within seconds of spawn",
+    "iteration": 647,
+    "evidence_file": "evidence/product-iteration-647.json",
+    "evidence_file_sha256": "62b94f961e7df00ce843aa8cd27062d8b985692afe151e384757359827da2dc6",
+    "run_id": "iteration647-premoved",
+    "run_manifest": "runs/iteration647-premoved/runtime-observation.json",
+    "run_manifest_sha256": "8f84044a159391c0c53b65352c2df16b55a1540cd14f5127e472d6e15d6d4cc2",
+    "exact_boundary": "Player motion itself remains unobserved in any condition.",
+    "next_action": "648: single-arm rerun is pointless for movement (panel will be open); instead probe dialogue exit or pivot; batch counter continues."
   }
 }
