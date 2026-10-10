@@ -1,0 +1,28 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 673,
+  "milestone": "Member click shows a stats tooltip (Segh 80/80 HP, 50/50 energy); far-west ground click ignored",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 668), iteration 5 of 8",
+    "scope": "one slot1 load plus member click (650,420) and ground click (250,500); no INT3"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration673-selectmove",
+    "manifest": "runs/iteration673-selectmove/runtime-observation.json",
+    "manifest_sha256": "f422ba7c93b267f23aa65d61aa10baf4715d90c8198b9667d421af6698e77fb0",
+    "observer_source": "runs/iteration673-selectmove/selectmove.py",
+    "observer_source_sha256": "25106ab6e22923b6721f2d3cc64586210835c3c8ed8781158884289d4cba57ae",
+    "status": "COMPLETED_SELMOVE with cleanup_ok=true",
+    "member_click": {"point": [650, 420], "diff": 22.99, "displaced": true, "tooltip": "Сегх, здоровье: 80/80, энергия: 50/50 (Segh, health 80/80, energy 50/50)", "tooltip_screenshot": "runs/iteration673-selectmove/screenshots/sel-mid.png"},
+    "tooltip_screenshot_sha256": "85da2a3abb882c03e9107b324ec0a6944daa97def8105cc6430787ebf28bd671",
+    "ground_click": {"point": [250, 500], "diff": 3.05, "displaced": false},
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME mixed: tooltip + asymmetric click response",
+    "exact_boundary": "Clicks near the party move + reveal member stats; a far-west click is ignored (off-mesh or range-limited, undetermined). No clean select-vs-move split: member clicks also displace.",
+    "confidence": "HIGH."
+  },
+  "next_action": "674+: range/mesh mapping with stepped clicks or another open-world task; batch counter continues."
+}

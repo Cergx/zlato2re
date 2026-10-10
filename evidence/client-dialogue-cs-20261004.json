@@ -11068,5 +11068,16 @@
     "run_manifest_sha256": "74b66a76ffad4b3dbb9bf71a6d17caf5e10f5eabf59f1539c102e5e899fd7d90",
     "exact_boundary": "Click 2 SE produced a northward spread; selection-vs-move ambiguity (click 1 may have selected) and click-to-direction mapping need a dedicated experiment with per-member tracking.",
     "next_action": "673+: selection-vs-move disambiguation or another open-world task; batch counter continues."
+  },
+  "RUNTIME_ITERATION673_SELMOVE": {
+    "status": "PROVEN member tooltip + asymmetric click response; no select/move split",
+    "iteration": 673,
+    "evidence_file": "evidence/product-iteration-673.json",
+    "evidence_file_sha256": "5a4183139c1cc686ef697f2e89e63c0632587e89b541dac4fbd9fbd728be1c7d",
+    "run_id": "iteration673-selectmove",
+    "run_manifest": "runs/iteration673-selectmove/runtime-observation.json",
+    "run_manifest_sha256": "f422ba7c93b267f23aa65d61aa10baf4715d90c8198b9667d421af6698e77fb0",
+    "exact_boundary": "Clicks near the party move + reveal member stats; a far-west click is ignored (off-mesh or range-limited, undetermined). No clean select-vs-move split: member clicks also displace.",
+    "next_action": "674+: range/mesh mapping with stepped clicks or another open-world task; batch counter continues."
   }
 }
