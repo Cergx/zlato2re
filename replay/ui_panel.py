@@ -150,12 +150,12 @@ def format_sef_inventory_rows(items):
                    for item in items)
 
 
-def render_trade_preview(scripts_pak, engine_resources, scale=2):
-    """Render trade.scr geometry and one raw art state per object.
+def render_script_ui_preview(scripts_pak, engine_resources, script_name,
+                             scale=2):
+    """Render one OBJECT script's geometry and first declared resource art.
 
     Container borders use script rectangles without inferring slot sizes.
-    The first declared IMAGE_* resource is pasted as a static raster sample;
-    native image-state selection and transparency semantics are UNKNOWN.
+    Native image-state selection and transparency semantics remain UNKNOWN.
     """
     import io
     from PIL import Image, ImageDraw
@@ -163,7 +163,7 @@ def render_trade_preview(scripts_pak, engine_resources, scale=2):
     if (not isinstance(scale, int) or isinstance(scale, bool)
             or scale < 1):
         raise ValueError('scale must be a positive integer')
-    objects = load_ui(scripts_pak, 'trade.scr')
+    objects = load_ui(scripts_pak, script_name)
     image = Image.new('RGB', (1024, 768), (8, 8, 16))
     draw = ImageDraw.Draw(image)
     for obj in containers_of(objects):
@@ -195,6 +195,18 @@ def render_trade_preview(scripts_pak, engine_resources, scale=2):
         image = image.resize((image.width // scale, image.height // scale),
                              Image.NEAREST)
     return image
+
+
+def render_trade_preview(scripts_pak, engine_resources, scale=2):
+    """Render trade.scr as a static resource preview, not native trade."""
+    return render_script_ui_preview(
+        scripts_pak, engine_resources, 'trade.scr', scale)
+
+
+def render_save_load_preview(scripts_pak, engine_resources, scale=2):
+    """Render save_load_menu.scr button art; no save/load action is modeled."""
+    return render_script_ui_preview(
+        scripts_pak, engine_resources, 'save_load_menu.scr', scale)
 
 
 

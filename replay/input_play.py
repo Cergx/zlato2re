@@ -5,6 +5,8 @@
 inventory preview; the map button opens a static PORT_ONLY global-map view.
 Levels with SEF `scr_inv` entries expose a read-only linked inventory-resource
 preview; this does not establish merchant, ownership, or transaction semantics.
+The save-slot browser reads configured authoritative saves and displays verified
+BT_SCRN / BT_PNAME tags and names; it performs no load or save operation.
 `--smoke` checks only the record-backed l1_3 checkpoints; Q exits the GUI.
 """
 import os
@@ -213,6 +215,7 @@ def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
         'inventory_visible': False, 'inventory_panel': None,
         'global_map_window': None, 'global_map_photo': None,
         'trade_window': None, 'trade_photo': None,
+        'save_window': None, 'save_photo': None,
     }
 
     root = tkinter.Tk()
@@ -347,6 +350,124 @@ def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
         window.protocol('WM_DELETE_WINDOW', close_trade_preview)
         state['trade_window'] = window
         state['trade_photo'] = photo
+
+
+    def close_save_browser():
+        window = state['save_window']
+        if window is not None:
+            try:
+                if window.winfo_exists():
+                    window.destroy()
+            except tkinter.TclError:
+                pass
+        state['save_window'] = None
+        state['save_photo'] = None
+
+    def open_save_browser():
+        window = state['save_window']
+        if window is not None:
+            try:
+                if window.winfo_exists():
+                    window.deiconify()
+                    window.lift()
+                    return
+            except tkinter.TclError:
+                pass
+
+        from tkinter import ttk
+        from pak_reader import Pak
+        from save_browser import configured_save_slots
+        from scene_render import _appearance_paks
+        from ui_panel import render_save_load_preview
+
+        slots = configured_save_slots()
+        scripts, _persons = _appearance_paks()
+        resources = Pak(os.path.join(pak_data_dir(), 'engineres.pak'))
+        panel = render_save_load_preview(scripts, resources, scale=2)
+
+        window = tkinter.Toplevel(root)
+        window.title('Save slot browser — READ_ONLY / PORT_ONLY')
+        disclaimer = (
+            'READ_ONLY / PORT_ONLY: reads configured authoritative slot files. '
+            'Displays filenames, verified BT_SCRN tags, and BT_PNAME '
+            'counts/names only. '
+            'save_load_menu.scr art is static; native slot selection, load/save '
+            'actions, timestamps, and other world/party fields are not '
+            'implemented or inferred. No file is modified.')
+        tkinter.Label(
+            window, text=disclaimer, justify='left',
+            wraplength=1000).pack(anchor='w', padx=8, pady=(8, 2))
+
+        body = tkinter.Frame(window)
+        body.pack(padx=8, pady=8)
+        photo = ImageTk.PhotoImage(panel, master=window)
+        art_label = tkinter.Label(body, image=photo)
+        art_label.image = photo
+        art_label.pack(side='left', anchor='n')
+
+        detail = tkinter.Frame(body)
+        detail.pack(side='left', padx=(10, 0), anchor='n')
+        table = ttk.Treeview(
+            detail, columns=('world', 'records'), show='tree headings',
+            height=9)
+        table.heading('#0', text='Slot file')
+        table.heading('world', text='World record')
+        table.heading('records', text='BT_PNAME count')
+        table.column('#0', width=115, stretch=False)
+        table.column('world', width=120, stretch=False)
+        table.column('records', width=125, stretch=False)
+        table_scroll = tkinter.Scrollbar(
+            detail, orient='vertical', command=table.yview)
+        table.configure(yscrollcommand=table_scroll.set)
+        table.pack(side='left', fill='y')
+        table_scroll.pack(side='left', fill='y')
+
+        names_label = tkinter.Label(
+            detail, text='Select a slot to list its BT_PNAME record names.',
+            justify='left', anchor='w', wraplength=370)
+        names_label.pack(anchor='w', padx=(8, 0), pady=(8, 2))
+        names_text = tkinter.Text(detail, width=38, height=14, wrap='none')
+        names_scroll = tkinter.Scrollbar(
+            detail, orient='vertical', command=names_text.yview)
+        names_text.configure(yscrollcommand=names_scroll.set)
+        names_text.pack(side='left', fill='y', padx=(8, 0))
+        names_scroll.pack(side='left', fill='y')
+        names_text.configure(state='disabled')
+
+        by_file = {slot.file_name: slot for slot in slots}
+        for slot in slots:
+            table.insert(
+                '', 'end', iid=slot.file_name, text=slot.file_name,
+                values=(slot.world_tag, len(slot.level_record_names)))
+
+        def show_slot_names(_event=None):
+            selected = table.selection()
+            if not selected:
+                return
+            slot = by_file[selected[0]]
+            names_label.configure(
+                text='%s: %s world record; %d BT_PNAME records' %
+                (slot.file_name, slot.world_tag,
+                 len(slot.level_record_names)))
+            names_text.configure(state='normal')
+            names_text.delete('1.0', 'end')
+            names_text.insert(
+                '1.0', '\n'.join(slot.level_record_names))
+            names_text.configure(state='disabled')
+
+        table.bind('<<TreeviewSelect>>', show_slot_names)
+        if slots:
+            table.selection_set(slots[0].file_name)
+            show_slot_names()
+        else:
+            names_label.configure(
+                text='No numeric slot*.sav files found in configured Saves.')
+        tkinter.Button(
+            window, text='Close read-only preview',
+            command=close_save_browser).pack(pady=(0, 8))
+        window.protocol('WM_DELETE_WINDOW', close_save_browser)
+        state['save_window'] = window
+        state['save_photo'] = photo
 
     def close_global_map_preview():
         window = state['global_map_window']
@@ -568,6 +689,9 @@ def play(scene, scale=5, out_dir=OUT_DIR, start=(2088, 1566),
         root, text='Show inventory preview (PORT_ONLY)',
         command=toggle_inventory)
     inventory_button.pack()
+    tkinter.Button(
+        root, text='Browse save slots (READ_ONLY / PORT_ONLY)',
+        command=open_save_browser).pack()
     if sef_inventory_records:
         tkinter.Button(
             root, text='Show SEF inventory preview (PORT_ONLY)',

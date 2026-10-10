@@ -65,6 +65,17 @@ class TestSaveCorpus(unittest.TestCase):
         with self.assertRaises(SavError):
             load(bytes(buf))
 
+    def test_configured_slot_browser_reports_verified_records(self):
+        from save_browser import configured_save_slots
+
+        slots = configured_save_slots()
+        self.assertEqual([slot.number for slot in slots], list(range(10)))
+        self.assertTrue(all(slot.file_name == 'slot%d.sav' % slot.number
+                            for slot in slots))
+        self.assertTrue(all(slot.world_tag == 'BT_SCRN' for slot in slots))
+        self.assertEqual(slots[0].level_record_names, ('L1_3',))
+        self.assertEqual(len(slots[1].level_record_names), 114)
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

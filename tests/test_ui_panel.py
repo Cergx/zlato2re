@@ -201,6 +201,27 @@ class TestUiPanel(unittest.TestCase):
         self.assertEqual(
             visible_rows[-1], 'SCR_6_0_15\t(30, 100, 50, 1, 10)')
 
+    def test_save_load_preview_pastes_close_art_at_native_rect(self):
+        import io
+        from PIL import Image
+        from pak_reader import Pak
+        from ui_panel import load_ui, rect_of, render_save_load_preview
+
+        scripts = scripts_pak()
+        resources = Pak(os.path.join(BASE, 'engineres.pak'))
+        preview = render_save_load_preview(scripts, resources, scale=1)
+        self.assertEqual(preview.size, (1024, 768))
+        obj = next(o for o in load_ui(scripts, 'save_load_menu.scr')
+                   if o.get('OBJECT_ID') == '1')
+        rect = rect_of(obj)
+        expected = Image.open(io.BytesIO(resources.read(
+            'engineres\\interface\\save_load_menu\\close_up.bmp'))).convert(
+                'RGB')
+        self.assertEqual(
+            preview.crop((rect[0], rect[1], rect[0] + rect[2],
+                          rect[1] + rect[3])).tobytes(),
+            expected.tobytes())
+
     def test_inventory_preview_keeps_art_samples_out_of_slots(self):
         from PIL import ImageChops, ImageStat
         from pak_reader import Pak

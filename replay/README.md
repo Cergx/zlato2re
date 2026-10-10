@@ -39,3 +39,13 @@ linked `.inv` rows as raw IDs and numeric tuples. This resource join does not
 establish that the person is a merchant or that rows are owned/current stock.
 Numeric-field meanings, ownership, selection, price/quantity, and buy/sell
 transaction behavior remain UNKNOWN; static art state/compositing is PORT_ONLY.
+
+## Read-only save slots
+
+Every viewer mode exposes “Browse save slots (READ_ONLY / PORT_ONLY)”. It reads
+numeric `slot*.sav` files from the configured authoritative game `Saves`
+directory through `save_reader.py`, and renders the static button art declared
+by `save_load_menu.scr`. The browser shows each filename, its verified
+`BT_SCRN` world tag, the count of verified `BT_PNAME` records, and their raw
+record names. It does not parse other world/party fields or implement native
+slot selection, load, save, timestamps, or mutation.

@@ -7627,5 +7627,126 @@
       "python tests/run_all.py": "PASS; 170 tests"
     },
     "mutation_ablation": "Not applicable: this milestone adds a static read-only resource preview and does not implement native trade or game-state behavior."
+  },
+  "PORT_VIEWER__ITERATION_565_READ_ONLY_SAVE_SLOT_BROWSER": {
+    "status": "PORT_ONLY",
+    "milestone": "Iteration 565 read-only save-slot browser",
+    "claim": "The runnable viewer lists configured authoritative save slots and displays only supported BT_SCRN and BT_PNAME evidence; no native save/load operation is implemented.",
+    "source": "configured authoritative_zlato2/Saves/slot*.sav; read-only",
+    "observed_slots": {
+      "count": 10,
+      "files": [
+        "slot0.sav",
+        "slot1.sav",
+        "slot2.sav",
+        "slot3.sav",
+        "slot4.sav",
+        "slot5.sav",
+        "slot6.sav",
+        "slot7.sav",
+        "slot8.sav",
+        "slot9.sav"
+      ],
+      "world_tag": "BT_SCRN for all ten slots",
+      "per_level_payload_tag": "BT_PNAME for every parsed record",
+      "slot0_record_names": [
+        "L1_3"
+      ],
+      "slot1_record_count": 114,
+      "slot1_first_record": "L3_1_4",
+      "slot1_last_record": "L2_2_2"
+    },
+    "ui": {
+      "script": "scripts\\ui\\save_load_menu.scr",
+      "rendering": "static script geometry and declared bitmap art",
+      "displayed_fields": [
+        "filename",
+        "verified BT_SCRN tag",
+        "BT_PNAME record count",
+        "raw BT_PNAME record names"
+      ],
+      "unsupported": [
+        "native slot selection",
+        "native load/save",
+        "timestamps",
+        "unparsed world/party fields",
+        "file modification"
+      ]
+    },
+    "inventory_fidelity": {
+      "inv_gui_geometry_and_resource_art": "already integrated and preserved",
+      "ownership_equipment_selection_and_click_semantics": "UNKNOWN",
+      "inventory_preview": "PORT_ONLY"
+    },
+    "gui_smoke": {
+      "run_id": "20261010T-iter565-save-browser-smoke",
+      "backend": "Pillow ImageGrab desktop capture of actual Tk viewer windows",
+      "viewer_exits": "clean for l1_3, l6_2, and l93_4",
+      "game_launched": false,
+      "captures": [
+        {
+          "file": "l1_3-kotar.png",
+          "size": [
+            839,
+            828
+          ],
+          "sha256": "2c33ec68355d0900ba19b11d0f8de73fb491921a4027f53e0c68f7333e96d3e4",
+          "observed": "Kotar checkpoint"
+        },
+        {
+          "file": "l1_3-inventory.png",
+          "size": [
+            839,
+            872
+          ],
+          "sha256": "08230dd4f3246be0f8a7131d5f8743f5fffe7199b51976effd04416eac25a11c",
+          "observed": "inv_gui slot geometry and resource-art preview"
+        },
+        {
+          "file": "l1_3-global-map.png",
+          "size": [
+            804,
+            720
+          ],
+          "sha256": "ce354fc99a057a357a8e96b14aa0ac8aa627cda33302f913f31301513d9cbc86",
+          "observed": "existing global-map mode"
+        },
+        {
+          "file": "l1_3-save-browser-slot1.png",
+          "size": [
+            1336,
+            518
+          ],
+          "sha256": "63097109e43c2f740c63367709f8072238953b1be01e219df8eb290a0da95523",
+          "observed": "ten slots and 114 raw slot1 BT_PNAME names"
+        },
+        {
+          "file": "l6_2-trade-resource.png",
+          "size": [
+            1146,
+            595
+          ],
+          "sha256": "942843982710b658d10e0c18257c7de98f608cecc22441ba813c35d75af4a2e1",
+          "observed": "existing trade resource preview"
+        },
+        {
+          "file": "l93_4-port-dialogue.png",
+          "size": [
+            580,
+            697
+          ],
+          "sha256": "e6eb8e40f33133aa7db7374af383b1e9805fa32d79860b18d89ce366a393470e",
+          "observed": "existing PORT_ONLY approach/dialogue text candidate"
+        }
+      ]
+    },
+    "verification": {
+      "python tests/test_save_corpus.py": "PASS; 7 tests",
+      "python tests/test_ui_panel.py": "PASS; 13 tests",
+      "python replay/ui_panel.py": "PASS",
+      "python -m replay.input_play --slice l93_4": "PASS; four PORT_ONLY controls",
+      "python tests/run_all.py": "PASS; 172 tests"
+    },
+    "mutation_ablation": "Not applicable: this milestone presents verified records read-only and implements no state transition."
   }
 }
