@@ -1,0 +1,32 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 675,
+  "milestone": "Click-to-direction maps correctly: east click moves the party east; full-frame threshold under-counts small moves",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 668), iteration 7 of 8",
+    "scope": "one slot1 load, west click, arrival watch, east click; no INT3"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration675-settled",
+    "manifest": "runs/iteration675-settled/runtime-observation.json",
+    "manifest_sha256": "042714828e7ffa219dfad6ad67fe1c158a3842bbe91e70b564ce82613cc028e2",
+    "observer_source": "runs/iteration675-settled/settled.py",
+    "observer_source_sha256": "d7b86a9aa95c3c93961d8c60c2ab3ff89e6d7c8bc2bce4785699e5503d4505a6",
+    "status": "COMPLETED_SETTLED with cleanup_ok=true",
+    "leg1": {"click": [500, 420], "diff": 24.99, "moved": true},
+    "arrival_watch": {"settled": false, "diffs": [1.52, 1.57, 1.77, 1.7, 1.68, 1.58, 1.68, 1.28, 1.57, 1.61], "reading": "ambient floor ~1.5 (torch/water/foliage); 1.0 bar too strict; night fell during the watch"},
+    "leg2": {"click": [750, 420], "diff": 4.28, "moved_by_threshold": false, "visual": "party shifted east ~150px (pink 525,295->660,350; Segh 540,390->700,420; armored 480,490->688,470)"},
+    "leg1_screenshot": "runs/iteration675-settled/screenshots/set-leg1.png",
+    "leg1_screenshot_sha256": "7df12c75657c9d94ddf98aef62c51d35db9ab4e404532a7cd89167e4a6eb63cb",
+    "leg2_screenshot": "runs/iteration675-settled/screenshots/set-leg2.png",
+    "leg2_screenshot_sha256": "ed2fbb86c18ec4cc166b5ca63f785688c8d867bb780675b37f341907c7b41164",
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME direction mapping with metric correction",
+    "exact_boundary": "Click-to-direction is correct in both legs; the 5.0 full-frame bar misses genuine small-party moves (4.28 for a ~150px 3-figure shift). Future probes need ROI-localized or lower bars. Arrival-settling by full-frame diff is confounded by the ~1.5 ambient floor.",
+    "confidence": "HIGH."
+  },
+  "next_action": "676: batch close with verified cleanup and combined report; no auto-extension."
+}

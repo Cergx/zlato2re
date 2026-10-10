@@ -11090,5 +11090,16 @@
     "run_manifest_sha256": "0a14c43a0726a2cd77a061b01a16465cd9ef5207586871db7fbd8c7e932db7e5",
     "exact_boundary": "The party reached west-center on click 1's path; clicks 2-3 while walking were swallowed (same input-busy pattern as the dialogue consumed-forever clicks). The 673 off-mesh/range hypothesis for (250,500) is therefore UNPROVEN — that click also followed a displacing click by 4s. No mesh boundary established.",
     "next_action": "675+: arrival-settled single clicks for direction mapping, or close; batch counter continues."
+  },
+  "RUNTIME_ITERATION675_SETTLED": {
+    "status": "PROVEN click-to-direction correct both legs; threshold correction recorded",
+    "iteration": 675,
+    "evidence_file": "evidence/product-iteration-675.json",
+    "evidence_file_sha256": "31fc6b805f50caf04dac108b5f9486ab4be005aaa5e3dfdcd218d3241ff66ebe",
+    "run_id": "iteration675-settled",
+    "run_manifest": "runs/iteration675-settled/runtime-observation.json",
+    "run_manifest_sha256": "042714828e7ffa219dfad6ad67fe1c158a3842bbe91e70b564ce82613cc028e2",
+    "exact_boundary": "Click-to-direction is correct in both legs; the 5.0 full-frame bar misses genuine small-party moves (4.28 for a ~150px 3-figure shift). Future probes need ROI-localized or lower bars. Arrival-settling by full-frame diff is confounded by the ~1.5 ambient floor.",
+    "next_action": "676: batch close with verified cleanup and combined report; no auto-extension."
   }
 }
