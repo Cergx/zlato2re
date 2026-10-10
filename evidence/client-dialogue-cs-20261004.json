@@ -10502,5 +10502,13 @@
       "working_tree": "only pre-existing user modifications plus untracked reference/ remain; no batch files left uncommitted"
     },
     "remaining_blocker": "Native quest-transition observation, sink+0x1C body past the image, outgoing non-UDP request semantics, Server/player/save effects. Next work needs fresh authorization."
+  },
+  "STATIC_ITERATION623_BT_VARS": {
+    "status": "PROVEN_STATIC: BT_VARS dispatch at 0x14032466, fixed 0x42-dword body into bridge sink",
+    "iteration": 623,
+    "evidence_file": "evidence/product-iteration-623.json",
+    "evidence_file_sha256": "2e416b02889aa7838d732ed7ea22b440bbfe396cabcd01e847df33215114adf2",
+    "exact_boundary": "Interior field semantics of the 264 bytes and the writer-side site are not decoded.",
+    "next_action": "624+: decode the 264-byte interior against the 572-identifier census, or map interior fields to quest slots; batch counter persisted here."
   }
 }

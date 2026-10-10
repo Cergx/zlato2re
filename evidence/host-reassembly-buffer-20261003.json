@@ -3916,7 +3916,7 @@
     "why": "the validator's lesson-loss guard compares the working state file against git HEAD. Once a lossy edit is COMMITTED, HEAD itself contains the loss and the comparison passes forever. These counters are the independent anchor: they live in the evidence file, only ever increase, and the validator requires the state file to meet or exceed them.",
     "state_max_lesson": 133,
     "state_lesson_count": 132,
-    "recorded_at_iteration": 622,
+    "recorded_at_iteration": 623,
     "iteration_557_note": "Iteration header advanced 556 -> 557 after one bounded positive-controlled FUN_120C8E68 consumer attempt ended at an OPEN runtime-populated vtable boundary and the first real-resource l1_3/Kotar port viewer passed headless and Tk observing smoke; lesson max/count unchanged.",
     "iteration_558_note": "Iteration header advanced 557 -> 558 after integration of the real-resource l93_4 PORT_ONLY viewer and an observing Tk/Desktop capture of its outside-to-placement text-candidate path; lesson max/count unchanged.",
     "iteration_560_note": "Iteration header advanced 559 -> 560 after the resource-backed static PORT_ONLY global-map preview passed its real Tk/Desktop smoke and full test suite; lesson max/count unchanged.",
@@ -3983,7 +3983,8 @@
     "iteration_619_note": "Iteration header advanced 618 -> 619 after decode showed RS_QuestComplete (id 0x7000000 -> 0x140403DC) and siblings consume the same [0x14089740/48] answer-state globals as the D_Answer chain. No runtime. New 8-iteration batch 1 of 8 complete (counter persisted here). Lesson max/count unchanged.",
     "iteration_620_note": "Iteration header advanced 619 -> 620 after decode showed 0x140591B8 resolving the quest ref via [0x14088E0C]+0x2C and [0x14088E14]+0x18 with an 8-dword struct copy. No runtime. Batch 2 of 8 complete. Lesson max/count unchanged.",
     "iteration_621_note": "Iteration header advanced 620 -> 621 after a survey blocked port quest-state modeling on the missing native quest-transition observation; Server mechanics retained as foundation. Batch 3 of 8 complete. Lesson max/count unchanged.",
-    "iteration_622_note": "Iteration header advanced 621 -> 622 to close the batch early (folds 623-626): no owned processes, disposable reset clean, 968 evidence files 0 failures, 3 batch commits coherent. Quest/answer shared state mapped; viewer lacks native levers. No auto-extension. Lesson max/count unchanged."
+    "iteration_622_note": "Iteration header advanced 621 -> 622 to close the batch early (folds 623-626): no owned processes, disposable reset clean, 968 evidence files 0 failures, 3 batch commits coherent. Quest/answer shared state mapped; viewer lacks native levers. No auto-extension. Lesson max/count unchanged.",
+    "iteration_623_note": "Iteration header advanced 622 -> 623 after decode found the BT_VARS dispatch site (push 0x1408FF7C at 0x14032466) with a fixed 0x42-dword body routed to the bridge sink. No runtime. New 8-iteration batch 1 of 8 complete (counter persisted here). Lesson max/count unchanged."
   },
   "cs_compiled_dialogue_format": {
     "status": "PROVEN_STATIC - it is a SERIALISED RECORD STREAM, not a virtual machine",

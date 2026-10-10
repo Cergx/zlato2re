@@ -1,0 +1,24 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 623,
+  "milestone": "BT_VARS dispatch site found: fixed 0x42-dword body routed into the bridge sink object",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 622), iteration 1 of 8",
+    "scope": "static Capstone decode only; no runtime"
+  },
+  "static_proof": {
+    "method": "section-mapped Capstone decode of authoritative Server.dll; tag slot read from image",
+    "tag_slot": "BT_VARS 8-byte field at 0x1408FF7C (in the space-padded slot table with BT_INFO/BT_TRIBE/BT_DIARY/BT_HSTRY/BT_HERO)",
+    "dispatch_sites": ["0x14032466 (read path 0x1403210C..0x140325EF: push 0x1408FF7C)", "0x14031D32 (second push site, writer side — not decoded)"],
+    "body_layout": "rep movsd ECX=0x42: 0x42 dwords (0x108 bytes) from [ebp-0x13C] to [eax+0x2574] — the VARS store is a fixed 264-byte block",
+    "routing": "chunk reader built at [ebp-0x3EC] via 0x14001084, then call 0x140023F0 with bridge object [0x1407F9A0] — VARS payload flows into the same bridge sink as LastPhrase (616)",
+    "conclusion": "Quest/var persistence is a fixed 0x42-dword block delivered to the host bridge on load. The [eax+0x2574] destination object and the 572-identifier mapping inside the 264 bytes remain open."
+  },
+  "finding": {
+    "classification": "PROVEN_STATIC BT_VARS dispatch + body size with byte-backed decode",
+    "exact_boundary": "Interior field semantics of the 264 bytes and the writer-side site are not decoded.",
+    "confidence": "HIGH for site, size, and routing."
+  },
+  "next_action": "624+: decode the 264-byte interior against the 572-identifier census, or map interior fields to quest slots; batch counter persisted here."
+}
