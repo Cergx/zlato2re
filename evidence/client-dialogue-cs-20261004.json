@@ -11668,5 +11668,13 @@
     "module_sha256": "062329a1e3492419ffbbf85910a4151edaf54a9de9a1dbb15c57e505b951ab94",
     "exact_boundary": "Statics plotted; door positions still sourced outside SDSC.",
     "next_action": "730+: next slice; batch counter continues."
+  },
+  "STATIC_ITERATION730_SDSC_COUNT": {
+    "status": "Pinned SDSC corpus total at 309 statics",
+    "iteration": 730,
+    "evidence_file": "evidence/product-iteration-730.json",
+    "evidence_file_sha256": "f83eccc2b82b9d570b4fa15f7d6591a2ef1bd96d28164b4be8f074995652362b",
+    "exact_boundary": "Total guards against silent record loss; per-level distribution unclaimed.",
+    "next_action": "731+: next slice or close; batch counter continues."
   }
 }

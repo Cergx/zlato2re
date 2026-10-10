@@ -31,8 +31,10 @@ class TestSdsc(unittest.TestCase):
     def test_corpus_closes_exactly(self):
         levels = [key for key in self.pak.by_name if key.endswith('.lvl')]
         self.assertEqual(len(levels), 175)
+        total = 0
         for key in levels:
-            read_sdsc(load_level(self.pak, key))
+            total += len(read_sdsc(load_level(self.pak, key)))
+        self.assertEqual(total, 309)
 
     def test_magics_are_1_2_or_3_2(self):
         for key in (key for key in self.pak.by_name if key.endswith('.lvl')):

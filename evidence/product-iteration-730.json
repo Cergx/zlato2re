@@ -1,0 +1,22 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 730,
+  "milestone": "SDSC corpus total pinned at 309 statics across 175 levels",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 724), iteration 6 of 8",
+    "scope": "static count census plus pin; no runtime this iteration"
+  },
+  "implementation": {
+    "test": "tests/test_sdsc.py",
+    "test_sha256": "65c8679d663455f6cda480c02e2871f10e196b9b8506c9f239739bc083519c8b",
+    "corpus": "175 levels, 309 static records total",
+    "test_results": "sdsc 3 tests OK (count unchanged, no floor change)"
+  },
+  "finding": {
+    "classification": "PROVEN_STATIC count pin",
+    "exact_boundary": "Total guards against silent record loss; per-level distribution unclaimed.",
+    "confidence": "HIGH."
+  },
+  "next_action": "731+: next slice or close; batch counter continues."
+}
