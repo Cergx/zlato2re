@@ -1,0 +1,21 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 665,
+  "milestone": "Hero head-word census: per-save identity with no clean progress mapping; pivoting without test churn",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 660), iteration 5 of 8",
+    "scope": "static census only; no code change, no runtime this iteration"
+  },
+  "static_work": {
+    "method": "head 4xu32 of BT_HERO bodies vs visited count, LastPhrase, scene candidate across all 10 slots",
+    "table": {"0": [279, 71, 7, 5], "1": [73, 81, 1, 8], "2": [37, 33, 1, 8], "3": [85, 74, 1, 8], "4": [36, 65, 3, 8], "5": [168, 201, 5, 8], "6": [309, 274, 1, 8], "7": [275, 70, 3, 5], "8": [149, 170, 2, 5], "9": [279, 71, 7, 5]},
+    "observations": "word4 is 5 in early saves (0/7/8/9) and 8 later; words 1-3 show no mapping to visited count or LastPhrase; slots 0/9 share the full head"
+  },
+  "finding": {
+    "classification": "NEGATIVE census: no pinnable rule",
+    "exact_boundary": "Head words are per-save identity opaque to progress; only the 0/9 sharing (already pinned at 657) is crisp. No test change made rather than pinning noise.",
+    "confidence": "MEDIUM."
+  },
+  "next_action": "666+: next slice; batch counter continues."
+}

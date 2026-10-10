@@ -10989,5 +10989,13 @@
     "evidence_file_sha256": "f6b1d150b398e981b547bca870e5d4bcf25abb4edf402450213fb1a6607f80e2",
     "exact_boundary": "Per-level records are position-independent; per-save state localized to three bands. Field semantics still undecoded.",
     "next_action": "665+: next slice; batch counter continues."
+  },
+  "STATIC_ITERATION665_HEADWORDS": {
+    "status": "NEGATIVE census: hero head words show no pinnable progress mapping",
+    "iteration": 665,
+    "evidence_file": "evidence/product-iteration-665.json",
+    "evidence_file_sha256": "b46f95f81d3108967f3e7b4157599ec6b9ecb02c123d5e1c5c11243873e97690",
+    "exact_boundary": "Head words are per-save identity opaque to progress; only the 0/9 sharing (already pinned at 657) is crisp. No test change made rather than pinning noise.",
+    "next_action": "666+: next slice; batch counter continues."
   }
 }
