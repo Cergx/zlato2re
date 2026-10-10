@@ -11525,5 +11525,20 @@
     "evidence_file": "evidence/product-iteration-714.json",
     "evidence_file_sha256": "6589b53229308741fba3239f2362d29eb828236e3128deed36e21711c4f113bf",
     "next_action": "715+: next slice or close; batch counter continues."
+  },
+  "BATCH_CLOSE_ITERATION716": {
+    "status": "Batch complete 8 of 8 (715 folded): UI icons exhausted, matrix current",
+    "iteration": 716,
+    "evidence_file": "evidence/product-iteration-716.json",
+    "evidence_file_sha256": "949071402ed024365ab99312a5affbf578bdd5bf73f613ec5cf41b3606bb173c",
+    "cleanup": {
+      "disposable_reset": "passed, baseline hashes match, no external writes",
+      "run_manifests": "all three runtimes cleanup_ok, orphans absent, HKCU restored",
+      "live_processes": "no GoldenLand.exe, no dxwnd.exe",
+      "validator": "to be run at record time",
+      "worktree": "only pre-existing user modifications plus batch commits; runs/ ignored"
+    },
+    "remaining_open": "combat (no method); ruler function; travel-exit positions; reply quest effects; trade entry",
+    "next_action": "none authorized; batch complete, no auto-extension."
   }
 }
