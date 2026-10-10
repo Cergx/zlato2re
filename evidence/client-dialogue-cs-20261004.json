@@ -9297,5 +9297,564 @@
       "gui": "l1_3 and l93_4 actual Tk/Desktop surface; clean Quit exits",
       "negative_control": "altered/unverified reply/record/destination/site/time and failed-run identity rejected; destination-guard ablation RED, restored GREEN"
     }
+  },
+  "PRODUCT_ITERATION_578_TYPE12_PRESENTATION_LIFECYCLE": {
+    "confidence": "PROVEN_STATIC Client dispatcher predicate/order; PROVEN_RUNTIME captured terminal record; observed portable presentation implementation",
+    "claim": "Implemented one-scope incoming type12 presentation caching and changed zero/zero clear before content lookup; routed viewer captured pages through it. CLEAR is a separate incoming-record fixture control, not an invented reply or Server VM execution.",
+    "derived_from": [
+      "evidence/client-dialogue-cs-20261004.json#STATIC__KOTAR_TYPE12_ZERO_ZERO_DIALOGUE_CLEAR_20261009",
+      "evidence/scenarios/kotar-dialogue-clear.json",
+      "evidence/client-dialogue-cs-20261004.json#PRODUCT_ITERATION_577_KOTAR_31B4_TO_52"
+    ],
+    "contract_verification": {
+      "mcp_call": {
+        "tool": "disassemble_function",
+        "program": "Client.dll",
+        "address": "0x120A0F9C",
+        "agent_visible": true
+      },
+      "client_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+      "checks": "PASS",
+      "cache_order": "Compare incoming ID against object+4BC; equal writes old cached ID to +4C0 and returns; changed writes +4BC then +4C0 before phrase/count test",
+      "clear": "Changed record AND full dword phrase=0 AND full dword replycount=0 calls clear and returns before phrase consumer",
+      "unsupported": "Native initial/cache reset scope, cross-object scope, audio/linked-object cleanup parity and mixed phrase0/nonzero count content remain UNKNOWN",
+      "fixture": {
+        "status": "PROVEN_RUNTIME",
+        "scope": "Captured incoming clear record ONLY; not a viewer stage-three reply",
+        "record_hex": "0700000000000000000000000000000010000000",
+        "record_id": 7,
+        "phrase": 0,
+        "reply_count": 0,
+        "screen": {
+          "path": "runs/kotar-type12-phrase31ca-iter548/screenshots/step-039-kotar-stage6-after-3583.png",
+          "sha256": "210f805cef4d45975c2240d8a32dda5d7a892ccf9a169cf5a4fbeb2c27653670",
+          "dimensions": [
+            1024,
+            768
+          ],
+          "renderable": true,
+          "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+          "visible_content": "renderable world view; dialogue panel closed"
+        },
+        "derived_from": [
+          "evidence/client-dialogue-cs-20261004.json#RUNTIME__KOTAR_TYPE12_STAGE5_VISIBLE_REPLY_3583_20261009",
+          "evidence/client-dialogue-cs-20261004.json#STATIC__KOTAR_TYPE12_ZERO_ZERO_DIALOGUE_CLEAR_20261009",
+          "runs/kotar-type12-phrase31ca-iter548/probe_result.json"
+        ],
+        "paired_hits": [
+          {
+            "address": "0x120c706c",
+            "utc": "2026-10-09T09:51:38.220187+00:00",
+            "record_ptr": "0x1af184"
+          },
+          {
+            "address": "0x120a0f9c",
+            "utc": "2026-10-09T09:51:38.220707+00:00",
+            "record_ptr": "0x1af184"
+          }
+        ]
+      }
+    },
+    "implementation": {
+      "files": [
+        "replay/interaction.py",
+        "replay/input_play.py"
+      ],
+      "cache": "One presentation instance; explicit caller seed. Native +4BC cache/+4C0 mirror modeled in confirmed order.",
+      "duplicate": "Unchanged ID copies cache to mirror, no content/clear/lookup.",
+      "clear": "Changed ID AND full u32 phrase0 AND full u32 replycount0 closes before resolver.",
+      "mixed": "Nonzero phrase with zero replies uses supported content resolution. Zero phrase with nonzero replies is explicitly unsupported, not clear; last supported display retained as a port policy.",
+      "initialization": "Viewer None/closed bootstrap is PORT_ONLY; no native constructor/reset or cross-object cache semantics asserted.",
+      "unsupported": [
+        "native linked-object/audio cleanup parity",
+        "Server dialogue VM",
+        "native player/quest/save effects",
+        "stage3 unverified replies",
+        "movement/player identity"
+      ],
+      "captured_reply_allowlist": "Existing three verified reply edges unchanged; no edge to terminal fixture added."
+    },
+    "gui": {
+      "l1_3": {
+        "mode": "l1_3",
+        "events": [
+          {
+            "name": "start",
+            "screenshot": "runs/iteration578-dialogue-lifecycle/l1_3-start.png",
+            "sha256": "cd9a3df628da0455de26e34605e03aa3c051bc3263b1126f7bdc502e2cd1f182",
+            "dimensions": [
+              600,
+              981
+            ],
+            "dialogue_index": null,
+            "cached_id": null,
+            "mirror_id": null,
+            "closed": true,
+            "unsupported": null,
+            "display_keys": [],
+            "player": [
+              2088,
+              1566
+            ],
+            "viewport": [
+              60,
+              45
+            ],
+            "port_only_active": false
+          },
+          {
+            "name": "initial",
+            "screenshot": "runs/iteration578-dialogue-lifecycle/l1_3-initial.png",
+            "sha256": "d904bc974f6fab4f2de70f78ec40b2b8ed6fcdcbc11a8f932ad2384db7f99a9c",
+            "dimensions": [
+              600,
+              1014
+            ],
+            "dialogue_index": 0,
+            "cached_id": 1,
+            "mirror_id": 1,
+            "closed": false,
+            "unsupported": null,
+            "display_keys": [
+              16546,
+              13649
+            ],
+            "player": [
+              2088,
+              1566
+            ],
+            "viewport": [
+              60,
+              45
+            ],
+            "port_only_active": false
+          },
+          {
+            "name": "duplicate-display",
+            "screenshot": "runs/iteration578-dialogue-lifecycle/l1_3-duplicate-display.png",
+            "sha256": "d904bc974f6fab4f2de70f78ec40b2b8ed6fcdcbc11a8f932ad2384db7f99a9c",
+            "dimensions": [
+              600,
+              1014
+            ],
+            "dialogue_index": 0,
+            "cached_id": 1,
+            "mirror_id": 1,
+            "closed": false,
+            "unsupported": null,
+            "display_keys": [
+              16546,
+              13649
+            ],
+            "player": [
+              2088,
+              1566
+            ],
+            "viewport": [
+              60,
+              45
+            ],
+            "port_only_active": false
+          },
+          {
+            "name": "page0",
+            "screenshot": "runs/iteration578-dialogue-lifecycle/l1_3-page0.png",
+            "sha256": "d904bc974f6fab4f2de70f78ec40b2b8ed6fcdcbc11a8f932ad2384db7f99a9c",
+            "dimensions": [
+              600,
+              1014
+            ],
+            "dialogue_index": 0,
+            "cached_id": 1,
+            "mirror_id": 1,
+            "closed": false,
+            "unsupported": null,
+            "display_keys": [
+              16546,
+              13649
+            ],
+            "player": [
+              2088,
+              1566
+            ],
+            "viewport": [
+              60,
+              45
+            ],
+            "port_only_active": false
+          },
+          {
+            "name": "page1",
+            "screenshot": "runs/iteration578-dialogue-lifecycle/l1_3-page1.png",
+            "sha256": "5b5df85e2a9ee8f0e6f683dd3edb2448431ec5c2eccb37cacf0a4d19752cca23",
+            "dimensions": [
+              600,
+              1014
+            ],
+            "dialogue_index": 1,
+            "cached_id": 2,
+            "mirror_id": 2,
+            "closed": false,
+            "unsupported": null,
+            "display_keys": [
+              12711,
+              15021,
+              12717
+            ],
+            "player": [
+              2088,
+              1566
+            ],
+            "viewport": [
+              60,
+              45
+            ],
+            "port_only_active": false
+          },
+          {
+            "name": "page2",
+            "screenshot": "runs/iteration578-dialogue-lifecycle/l1_3-page2.png",
+            "sha256": "d8a3a24a1e37c3fd834eee7bf845a22c3473ee78c465c648d23e46d2a55775c0",
+            "dimensions": [
+              600,
+              1014
+            ],
+            "dialogue_index": 2,
+            "cached_id": 3,
+            "mirror_id": 3,
+            "closed": false,
+            "unsupported": null,
+            "display_keys": [
+              12723,
+              12724
+            ],
+            "player": [
+              2088,
+              1566
+            ],
+            "viewport": [
+              60,
+              45
+            ],
+            "port_only_active": false
+          },
+          {
+            "name": "page3",
+            "screenshot": "runs/iteration578-dialogue-lifecycle/l1_3-page3.png",
+            "sha256": "8c50add2d46a188db860809348c5cab535f116dac616de5e2f39d173c48928b0",
+            "dimensions": [
+              600,
+              981
+            ],
+            "dialogue_index": 3,
+            "cached_id": 4,
+            "mirror_id": 4,
+            "closed": false,
+            "unsupported": null,
+            "display_keys": [
+              82
+            ],
+            "player": [
+              2088,
+              1566
+            ],
+            "viewport": [
+              60,
+              45
+            ],
+            "port_only_active": false
+          },
+          {
+            "name": "phrase52",
+            "screenshot": "runs/iteration578-dialogue-lifecycle/l1_3-phrase52.png",
+            "sha256": "8c50add2d46a188db860809348c5cab535f116dac616de5e2f39d173c48928b0",
+            "dimensions": [
+              600,
+              981
+            ],
+            "dialogue_index": 3,
+            "cached_id": 4,
+            "mirror_id": 4,
+            "closed": false,
+            "unsupported": null,
+            "display_keys": [
+              82
+            ],
+            "player": [
+              2088,
+              1566
+            ],
+            "viewport": [
+              60,
+              45
+            ],
+            "port_only_active": false
+          },
+          {
+            "name": "clear",
+            "screenshot": "runs/iteration578-dialogue-lifecycle/l1_3-clear.png",
+            "sha256": "04d3e8225955cd8348b23646cf05734b0d5d3f1e086a15b331592a7d5da71cf7",
+            "dimensions": [
+              600,
+              981
+            ],
+            "dialogue_index": null,
+            "cached_id": 7,
+            "mirror_id": 7,
+            "closed": true,
+            "unsupported": null,
+            "display_keys": [],
+            "player": [
+              2088,
+              1566
+            ],
+            "viewport": [
+              60,
+              45
+            ],
+            "port_only_active": false
+          },
+          {
+            "name": "duplicate-clear",
+            "screenshot": "runs/iteration578-dialogue-lifecycle/l1_3-duplicate-clear.png",
+            "sha256": "04d3e8225955cd8348b23646cf05734b0d5d3f1e086a15b331592a7d5da71cf7",
+            "dimensions": [
+              600,
+              981
+            ],
+            "dialogue_index": null,
+            "cached_id": 7,
+            "mirror_id": 7,
+            "closed": true,
+            "unsupported": null,
+            "display_keys": [],
+            "player": [
+              2088,
+              1566
+            ],
+            "viewport": [
+              60,
+              45
+            ],
+            "port_only_active": false
+          }
+        ],
+        "errors": [],
+        "clean_exit": true,
+        "backend": "PIL.ImageGrab desktop-backed Tk",
+        "native_game_launched": false
+      },
+      "l93_4": {
+        "mode": "l93_4",
+        "events": [
+          {
+            "name": "start",
+            "screenshot": "runs/iteration578-dialogue-lifecycle/l93_4-start.png",
+            "sha256": "c0a20538a4a16b2d24cd145ee6a69ad37e34fe8a97b8b8d368391749e1d3e147",
+            "dimensions": [
+              415,
+              740
+            ],
+            "dialogue_index": null,
+            "cached_id": null,
+            "mirror_id": null,
+            "closed": true,
+            "unsupported": null,
+            "display_keys": [],
+            "player": [
+              1029,
+              1461
+            ],
+            "viewport": [
+              41,
+              31
+            ],
+            "port_only_active": false
+          },
+          {
+            "name": "port-dialogue",
+            "screenshot": "runs/iteration578-dialogue-lifecycle/l93_4-port-dialogue.png",
+            "sha256": "d3bf790cfa38f1db6ff3c9c156c190a2c2091679d1fa65fe1e242164a088db69",
+            "dimensions": [
+              415,
+              721
+            ],
+            "dialogue_index": null,
+            "cached_id": null,
+            "mirror_id": null,
+            "closed": true,
+            "unsupported": null,
+            "display_keys": [],
+            "player": [
+              1005,
+              1461
+            ],
+            "viewport": [
+              41,
+              31
+            ],
+            "port_only_active": true
+          }
+        ],
+        "errors": [],
+        "clean_exit": true,
+        "backend": "PIL.ImageGrab desktop-backed Tk",
+        "native_game_launched": false
+      },
+      "world_hud_frame_equality_after_clear": true,
+      "duplicate_frame_equality": true,
+      "viewing": "Actual desktop pixels inspected; panel absent after clear, world/HUD/controls visible; no native game launched."
+    },
+    "mutation": {
+      "mutation": "clear predicate AND -> OR in memory; no source edit",
+      "red_failures": 4,
+      "red_errors": 0,
+      "restored_green": true,
+      "tests": 6,
+      "log": "F.F.FF\n======================================================================\nFAIL: test_changed_record_updates_both_caches_before_resolution (test_dialogue_presentation.TestDialoguePresentation.test_changed_record_updates_both_caches_before_resolution)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\re\\zlato2re\\tests\\test_dialogue_presentation.py\", line 21, in test_changed_record_updates_both_caches_before_resolution\n    self.assertEqual(state.receive(record(2, 0x31a7), resolve), 'DISPLAYED')\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'CLEARED' != 'DISPLAYED'\n- CLEARED\n+ DISPLAYED\n\n\n======================================================================\nFAIL: test_clear_predicate_uses_full_dwords_not_low_key_or_count_byte (test_dialogue_presentation.TestDialoguePresentation.test_clear_predicate_uses_full_dwords_not_low_key_or_count_byte)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\re\\zlato2re\\tests\\test_dialogue_presentation.py\", line 71, in test_clear_predicate_uses_full_dwords_not_low_key_or_count_byte\n    self.assertEqual(result, 'UNSUPPORTED')\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'CLEARED' != 'UNSUPPORTED'\n- CLEARED\n+ UNSUPPORTED\n\n\n======================================================================\nFAIL: test_nonzero_phrase_zero_replies_uses_content_path (test_dialogue_presentation.TestDialoguePresentation.test_nonzero_phrase_zero_replies_uses_content_path)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\re\\zlato2re\\tests\\test_dialogue_presentation.py\", line 50, in test_nonzero_phrase_zero_replies_uses_content_path\n    self.assertEqual(state.receive(record(2, 0x52),\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                     lambda _: {'phrase': 0x52, 'replies': []}), 'DISPLAYED')\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'CLEARED' != 'DISPLAYED'\n- CLEARED\n+ DISPLAYED\n\n\n======================================================================\nFAIL: test_zero_phrase_nonzero_replies_is_not_clear_and_is_unsupported (test_dialogue_presentation.TestDialoguePresentation.test_zero_phrase_nonzero_replies_is_not_clear_and_is_unsupported)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\re\\zlato2re\\tests\\test_dialogue_presentation.py\", line 60, in test_zero_phrase_nonzero_replies_is_not_clear_and_is_unsupported\n    self.assertEqual(state.receive(record(5, 0, [0x31b7]), forbidden), 'UNSUPPORTED')\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'CLEARED' != 'UNSUPPORTED'\n- CLEARED\n+ UNSUPPORTED\n\n\n----------------------------------------------------------------------\nRan 6 tests in 0.002s\n\nFAILED (failures=4)\n......\n----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK\n"
+    },
+    "artifacts": {
+      "runs/iteration578-dialogue-lifecycle/contract-validation.json": {
+        "size": 2039,
+        "sha256": "415106e19f82f689a48442502afbe8ad4c1344e887ac4b7c4149961087970e38"
+      },
+      "runs/iteration578-dialogue-lifecycle/dispatcher-controls.txt": {
+        "size": 1469,
+        "sha256": "128b6c60f4570f108a2ba826655b9de883ad1a3645d3f809ddc1879b235fd73a"
+      },
+      "runs/iteration578-dialogue-lifecycle/iteration578_gui.py.source": {
+        "size": 4555,
+        "sha256": "74d136c70019209b587423ea81f97332513ae96ce7d63488fe7621c27e9b40bd"
+      },
+      "runs/iteration578-dialogue-lifecycle/iteration578_mutation.py.source": {
+        "size": 1455,
+        "sha256": "702c36875d69dd5102f268483a9eb7d73ce156d3e02fd76a9fb2ca870ce1bb93"
+      },
+      "runs/iteration578-dialogue-lifecycle/l1_3-clear-frame.png": {
+        "size": 297654,
+        "sha256": "2547309c08b44fe9a78c7652abbfa01495c37878fd63b633eb45cd054f4747ca"
+      },
+      "runs/iteration578-dialogue-lifecycle/l1_3-clear.png": {
+        "size": 332914,
+        "sha256": "04d3e8225955cd8348b23646cf05734b0d5d3f1e086a15b331592a7d5da71cf7"
+      },
+      "runs/iteration578-dialogue-lifecycle/l1_3-duplicate-clear-frame.png": {
+        "size": 297654,
+        "sha256": "2547309c08b44fe9a78c7652abbfa01495c37878fd63b633eb45cd054f4747ca"
+      },
+      "runs/iteration578-dialogue-lifecycle/l1_3-duplicate-clear.png": {
+        "size": 332914,
+        "sha256": "04d3e8225955cd8348b23646cf05734b0d5d3f1e086a15b331592a7d5da71cf7"
+      },
+      "runs/iteration578-dialogue-lifecycle/l1_3-duplicate-display-frame.png": {
+        "size": 108597,
+        "sha256": "2e9b1b94f0ae2f8b0a21fa4e3fde4e45cce1bff919ab825f3a66621da82b1f2a"
+      },
+      "runs/iteration578-dialogue-lifecycle/l1_3-duplicate-display.png": {
+        "size": 161392,
+        "sha256": "d904bc974f6fab4f2de70f78ec40b2b8ed6fcdcbc11a8f932ad2384db7f99a9c"
+      },
+      "runs/iteration578-dialogue-lifecycle/l1_3-gui-result.json": {
+        "size": 6087,
+        "sha256": "ef493ffc4a7ed132d229dbcca8f64607903fad8fd5f67770402ef3685c2841b0"
+      },
+      "runs/iteration578-dialogue-lifecycle/l1_3-initial-frame.png": {
+        "size": 108597,
+        "sha256": "2e9b1b94f0ae2f8b0a21fa4e3fde4e45cce1bff919ab825f3a66621da82b1f2a"
+      },
+      "runs/iteration578-dialogue-lifecycle/l1_3-initial.png": {
+        "size": 161392,
+        "sha256": "d904bc974f6fab4f2de70f78ec40b2b8ed6fcdcbc11a8f932ad2384db7f99a9c"
+      },
+      "runs/iteration578-dialogue-lifecycle/l1_3-page0-frame.png": {
+        "size": 108597,
+        "sha256": "2e9b1b94f0ae2f8b0a21fa4e3fde4e45cce1bff919ab825f3a66621da82b1f2a"
+      },
+      "runs/iteration578-dialogue-lifecycle/l1_3-page0.png": {
+        "size": 161392,
+        "sha256": "d904bc974f6fab4f2de70f78ec40b2b8ed6fcdcbc11a8f932ad2384db7f99a9c"
+      },
+      "runs/iteration578-dialogue-lifecycle/l1_3-page1-frame.png": {
+        "size": 130925,
+        "sha256": "1211ce859d6172bdc65d7312f6cdf43c375dd17db5d161a11d6bf6b8a4ed58af"
+      },
+      "runs/iteration578-dialogue-lifecycle/l1_3-page1.png": {
+        "size": 185841,
+        "sha256": "5b5df85e2a9ee8f0e6f683dd3edb2448431ec5c2eccb37cacf0a4d19752cca23"
+      },
+      "runs/iteration578-dialogue-lifecycle/l1_3-page2-frame.png": {
+        "size": 138158,
+        "sha256": "695a8cc0129644187538883b3f9fc0503f9206caa059b78e5644ff9a4226e58a"
+      },
+      "runs/iteration578-dialogue-lifecycle/l1_3-page2.png": {
+        "size": 192941,
+        "sha256": "d8a3a24a1e37c3fd834eee7bf845a22c3473ee78c465c648d23e46d2a55775c0"
+      },
+      "runs/iteration578-dialogue-lifecycle/l1_3-page3-frame.png": {
+        "size": 119179,
+        "sha256": "a73ef7a0d2b06335246a6b9dee67b2fc58fd38a60bc74a40cca5844ab9a14918"
+      },
+      "runs/iteration578-dialogue-lifecycle/l1_3-page3.png": {
+        "size": 155087,
+        "sha256": "8c50add2d46a188db860809348c5cab535f116dac616de5e2f39d173c48928b0"
+      },
+      "runs/iteration578-dialogue-lifecycle/l1_3-phrase52-frame.png": {
+        "size": 119179,
+        "sha256": "a73ef7a0d2b06335246a6b9dee67b2fc58fd38a60bc74a40cca5844ab9a14918"
+      },
+      "runs/iteration578-dialogue-lifecycle/l1_3-phrase52.png": {
+        "size": 155087,
+        "sha256": "8c50add2d46a188db860809348c5cab535f116dac616de5e2f39d173c48928b0"
+      },
+      "runs/iteration578-dialogue-lifecycle/l1_3-start-frame.png": {
+        "size": 297654,
+        "sha256": "2547309c08b44fe9a78c7652abbfa01495c37878fd63b633eb45cd054f4747ca"
+      },
+      "runs/iteration578-dialogue-lifecycle/l1_3-start.png": {
+        "size": 332911,
+        "sha256": "cd9a3df628da0455de26e34605e03aa3c051bc3263b1126f7bdc502e2cd1f182"
+      },
+      "runs/iteration578-dialogue-lifecycle/l93_4-gui-result.json": {
+        "size": 1319,
+        "sha256": "758aec1ee3158d831eafbf6e493a0691d6ac478f2d635e2ac9614a319545fa8d"
+      },
+      "runs/iteration578-dialogue-lifecycle/l93_4-port-dialogue-frame.png": {
+        "size": 48725,
+        "sha256": "a78614664fd6ecff41794405db76265f4295feef1e831987a7d7a35852e76475"
+      },
+      "runs/iteration578-dialogue-lifecycle/l93_4-port-dialogue.png": {
+        "size": 66502,
+        "sha256": "d3bf790cfa38f1db6ff3c9c156c190a2c2091679d1fa65fe1e242164a088db69"
+      },
+      "runs/iteration578-dialogue-lifecycle/l93_4-start-frame.png": {
+        "size": 175346,
+        "sha256": "5bd13ea04c125fa3dcb8a51c9d2e1afd2ce7418929f423d148ac90cc194572b3"
+      },
+      "runs/iteration578-dialogue-lifecycle/l93_4-start.png": {
+        "size": 194952,
+        "sha256": "c0a20538a4a16b2d24cd145ee6a69ad37e34fe8a97b8b8d368391749e1d3e147"
+      },
+      "runs/iteration578-dialogue-lifecycle/mutation.json": {
+        "size": 3376,
+        "sha256": "6a0c5ea7eb5c12f78bbd6b51d142ac54071594665fc309ab3d84b32e460d3f67"
+      },
+      "runs/iteration578-dialogue-lifecycle/record_evidence.py": {
+        "size": 4250,
+        "sha256": "208dfae1b02ee41135297343f2c1a1c1de6930fc6a34f64d6ff6e507768289fb"
+      },
+      "runs/iteration578-dialogue-lifecycle/verify_contract.py": {
+        "size": 3557,
+        "sha256": "78583c4016dc60cd54f1df805380469accd4a5f021be085dd920dfd937d1cf72"
+      }
+    },
+    "next_basis": "The established reply renderer FUN_120A14C8 receives record reply IDs at direct dispatcher call0x120A113E. A bounded key-to-selectable-row/selection-request question directly gates native reply submission, which current checkpoint playback does not execute; do not reopen identity/movement or chain helpers.",
+    "validation": {
+      "focused": "python -m unittest discover -s tests -p test_dialogue*.py:22 PASS",
+      "full_suite": "python tests/run_all.py:189 PASS",
+      "evidence": "python tools/validate_evidence.py:926 files, failures0",
+      "gui": "l1_3 captured path -> changed ID7 clear -> pixel-identical world/HUD restored; duplicate display/clear controls stable; l93_4 approach passed; clean exits both",
+      "mutation": "AND->OR clear predicate:4 RED failures; restored6 GREEN",
+      "cleanup": "Only port viewer processes launched; returned through Quit. No native process/instrumentation/persistent state; own throwaway GUI/mutation scripts removed after source archival."
+    }
   }
 }

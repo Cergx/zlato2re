@@ -1,0 +1,36 @@
+{
+  "status": "PROVEN_RUNTIME",
+  "scope": "Captured incoming clear record ONLY; not a viewer stage-three reply",
+  "record_hex": "0700000000000000000000000000000010000000",
+  "record_id": 7,
+  "phrase": 0,
+  "reply_count": 0,
+  "screen": {
+    "path": "runs/kotar-type12-phrase31ca-iter548/screenshots/step-039-kotar-stage6-after-3583.png",
+    "sha256": "210f805cef4d45975c2240d8a32dda5d7a892ccf9a169cf5a4fbeb2c27653670",
+    "dimensions": [
+      1024,
+      768
+    ],
+    "renderable": true,
+    "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+    "visible_content": "renderable world view; dialogue panel closed"
+  },
+  "derived_from": [
+    "evidence/client-dialogue-cs-20261004.json#RUNTIME__KOTAR_TYPE12_STAGE5_VISIBLE_REPLY_3583_20261009",
+    "evidence/client-dialogue-cs-20261004.json#STATIC__KOTAR_TYPE12_ZERO_ZERO_DIALOGUE_CLEAR_20261009",
+    "runs/kotar-type12-phrase31ca-iter548/probe_result.json"
+  ],
+  "paired_hits": [
+    {
+      "address": "0x120c706c",
+      "utc": "2026-10-09T09:51:38.220187+00:00",
+      "record_ptr": "0x1af184"
+    },
+    {
+      "address": "0x120a0f9c",
+      "utc": "2026-10-09T09:51:38.220707+00:00",
+      "record_ptr": "0x1af184"
+    }
+  ]
+}

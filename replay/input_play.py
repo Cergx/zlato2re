@@ -324,6 +324,18 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'spell_window': None, 'spell_photo': None,
         'spell_frames': None,
     }
+    from interaction import DialoguePresentation
+    presentation = DialoguePresentation(cached_id=None)  # PORT_ONLY bootstrap.
+    clear_record = None
+    if dialogue_pages:
+        import json
+        with open(os.path.join(_REPO, 'evidence', 'scenarios',
+                               'kotar-dialogue-clear.json'), encoding='utf-8') as stream:
+            clear_capture = json.load(stream)
+        clear_record = bytes.fromhex(clear_capture['record_hex'])
+        if (clear_capture.get('status') != 'PROVEN_RUNTIME'
+                or clear_record.hex() != '0700000000000000000000000000000010000000'):
+            raise ValueError('captured dialogue-clear fixture disagrees with evidence')
 
     root = tkinter.Tk()
     suffix = (' [PORT_ONLY]' if port_only_mode else
@@ -842,8 +854,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 scene, player, sprite, port_only_text, scale, dialogue_box,
                 speaker=state['port_only_speaker'],
                 viewport_offset=viewport_offset)
-        elif index is not None:
-            page = dialogue_pages[index]
+        elif not presentation.closed:
+            page = presentation.content
             img = compose_with_dialogue(
                 scene, player, sprite, page['lines'], scale, dialogue_box,
                 speaker=page['speaker'], viewport_offset=viewport_offset)
@@ -922,11 +934,25 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 % (hit.get('id', '?'), len(port_only_text)))
         return True
 
+    def receive_kotar_page(index):
+        page = dialogue_pages[index]
+        result = presentation.receive(page['record'], lambda _record: page)
+        if result == 'DISPLAYED':
+            state['dialogue_index'] = index
+        refresh()
+
+    def receive_captured_clear():
+        if clear_record is None:
+            return
+        presentation.receive(clear_record, lambda _record: None)
+        if presentation.closed:
+            state['dialogue_index'] = None
+        refresh()
+
     def show_kotar_page():
         if not dialogue_pages:
             return
-        state['dialogue_index'] = 0
-        refresh()
+        receive_kotar_page(0)
 
     def select_captured_kotar_reply():
         from interaction import captured_reply_transition
@@ -934,8 +960,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             dialogue_pages, state['dialogue_index'])
         if edge is None:
             return
-        state['dialogue_index'] = edge[0]
-        refresh()
+        receive_kotar_page(edge[0])
 
     def toggle_inventory():
         if state['walking']:
@@ -1042,6 +1067,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             dialogue_reply_button = tkinter.Button(
                 root, text='Select captured reply',
                 command=select_captured_kotar_reply)
+            tkinter.Button(
+                root, text='Feed captured incoming CLEAR (lifecycle only; not a reply)',
+                command=receive_captured_clear).pack()
+            tkinter.Label(
+                root, text='Presentation cache is per viewer instance (PORT_ONLY bootstrap). '
+                'CLEAR feeds a separate post-0x3583 fixture; no player selection or VM/state effects.',
+                wraplength=max(260, frame_width)).pack()
     spell_button = tkinter.Button(
         root, text='Preview BoilingBlood effect frames (PORT_ONLY)',
         command=open_spell_effect_preview)
@@ -1213,6 +1245,7 @@ def _observed_kotar_pages(pak_levels, pak_sdb, level):
             lines[0] = lines[0].replace('%%HeroName', 'Вертас')
         pages.append({
             'title': title, 'speaker': next(iter(speakers)),
+            'record': record,
             'lines': lines,
             'keys': ([phrase_key, *reply_keys] if include_replies
                      else [phrase_key]),

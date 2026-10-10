@@ -35,6 +35,26 @@ Altered selected keys, destination keys, unverified edges, or inconsistent
 stage-2 records/timing are rejected. `D` replays the initial page;
 “Quit viewer” (or `Q`) exits.
 
+Captured incoming pages now pass through `interaction.DialoguePresentation`.
+Within this one presentation scope, an unchanged record ID updates the cache
+mirror without replacing or clearing content. A changed ID updates both caches
+before the full-dword `phrase == 0 AND reply_count == 0` test. That clear path
+removes the dialogue before any phrase/SDB lookup.
+
+“Feed captured incoming CLEAR (lifecycle only; not a reply)” supplies the
+separate recorded post-`0x3583` terminal record from
+`evidence/scenarios/kotar-dialogue-clear.json`. It is not a stage-three reply,
+does not fill missing reply transitions, and does not simulate a player selection.
+The world, static HUD and controls remain visible after clearing.
+
+Native cache initialization/reset and cross-object scope are UNKNOWN; the
+viewer's empty `None` seed is explicitly PORT_ONLY. Nonzero phrase / zero
+replies takes the content path; zero phrase / nonzero replies is known not to
+clear but its content semantics remain unsupported. The portable state marks
+that case unsupported and retains its last supported display, not native parity.
+Native audio/linked-object cleanup, Server VM execution, and player/quest/save
+state effects are not implemented by this presentation model.
+
 ### PORT_ONLY viewport pan
 
 The viewer has four separate pan buttons and `H/J/K/L` keyboard controls.

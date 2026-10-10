@@ -152,6 +152,52 @@ def type12_dialogue_keys(record):
     return phrase_key, reply_keys
 
 
+class DialoguePresentation:
+    """One Client-like presentation scope, not the Server VM.
+
+    Caller supplies cache seed and visible content. None/closed is a PORT_ONLY
+    viewer bootstrap, not a recovered native constructor or reset contract.
+    Cache mirror names correspond only to fields +4BC/+4C0.
+    """
+    def __init__(self, cached_id, content=None):
+        self.cached_id = cached_id
+        self.mirror_id = cached_id
+        self.content = content
+        self.unsupported = None
+
+    @property
+    def closed(self):
+        return self.content is None
+
+    def receive(self, record, resolve_content):
+        import struct
+        if len(record) < 12:
+            raise ValueError('truncated presentation header')
+        record_id, phrase, count = struct.unpack_from('<III', record)
+        if record_id == self.cached_id:
+            self.mirror_id = self.cached_id
+            return 'UNCHANGED'
+        # Native dispatcher updates both caches before testing the clear branch.
+        self.cached_id = record_id
+        self.mirror_id = record_id
+        if phrase == 0 and count == 0:
+            self.content = None
+            self.unsupported = None
+            return 'CLEARED'
+        if phrase == 0:
+            # Static evidence says "not clear", not how key0 content behaves.
+            # Retain last supported display, explicitly marked unsupported.
+            self.unsupported = 'phrase0 with nonzero replies is unsupported'
+            return 'UNSUPPORTED'
+        content = resolve_content(record)
+        if content is None:
+            self.unsupported = 'record content is not supported'
+            return 'UNSUPPORTED'
+        self.content = content
+        self.unsupported = None
+        return 'DISPLAYED'
+
+
 def captured_reply_transition(pages, page_index):
     """Return the next captured page and reply text for a verified edge.
 
