@@ -1,0 +1,30 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 678,
+  "milestone": "35-second east march gains almost no ground: party still at the signpost, no hostiles",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 676), iteration 2 of 8",
+    "scope": "one slot1 load plus one distant east click with 35s of frames; no INT3"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration678-fareast",
+    "manifest": "runs/iteration678-fareast/runtime-observation.json",
+    "manifest_sha256": "5e7396315c0e19181bff771e41a64710edde9c34e2cac3b48a046d9aab0d923c",
+    "observer_source": "runs/iteration678-fareast/fareast.py",
+    "observer_source_sha256": "baf7ccc67a2297820bbaed5e0da22b761c592f7ce55bc61c51fb1a3ff7ba71b4",
+    "status": "COMPLETED_FAREAST with cleanup_ok=true",
+    "march": {"click": [900, 350], "frames": [{"label": "east-10s", "diff": 22.64}, {"label": "east-20s", "diff": 5.02}, {"label": "east-35s", "diff": 7.55}]},
+    "final_frame": "runs/iteration678-fareast/screenshots/east-35s.png",
+    "final_frame_sha256": "0be0e66bec553d3b32d60a706ad174ae3652bec735adf4547964f2546a819be5",
+    "final_positions": "trio still ~(700,360) by the signpost; minimap viewport box barely moved; party faces east",
+    "hostiles": "none",
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME negative: east march unproductive",
+    "exact_boundary": "35s of walking gained almost no ground east (blocked terrain or arrival-swallow of a single click's path). Combat target still unidentified; random marching is an inefficient search.",
+    "confidence": "HIGH."
+  },
+  "next_action": "679+: minimap-guided search or another spine task; batch counter continues."
+}

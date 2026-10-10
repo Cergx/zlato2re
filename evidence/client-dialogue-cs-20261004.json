@@ -11127,5 +11127,16 @@
     "run_manifest_sha256": "6f263c45964f6f2be30c91365aee91d66c8b8692f85fbac55a12c80466295e7a",
     "exact_boundary": "Combat stays blocked: no attackable target identified near the slot1 spawn. Camera-follow on long walks is new behavior for the port.",
     "next_action": "678+: wider search for hostiles or another open-world task; batch counter persisted here."
+  },
+  "RUNTIME_ITERATION678_FAREAST": {
+    "status": "PROVEN east march unproductive; no hostiles; combat target still open",
+    "iteration": 678,
+    "evidence_file": "evidence/product-iteration-678.json",
+    "evidence_file_sha256": "0265dc8b851e0be3491c9608832b22ddc98b850412f4ab91c29104b8447b3aae",
+    "run_id": "iteration678-fareast",
+    "run_manifest": "runs/iteration678-fareast/runtime-observation.json",
+    "run_manifest_sha256": "5e7396315c0e19181bff771e41a64710edde9c34e2cac3b48a046d9aab0d923c",
+    "exact_boundary": "35s of walking gained almost no ground east (blocked terrain or arrival-swallow of a single click's path). Combat target still unidentified; random marching is an inefficient search.",
+    "next_action": "679+: minimap-guided search or another spine task; batch counter continues."
   }
 }
