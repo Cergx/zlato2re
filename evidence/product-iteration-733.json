@@ -1,0 +1,43 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 733,
+  "milestone": "Reply submission remains OPEN; missing dialogue precondition reproduced and iteration690 closure claim withdrawn",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "up to eight additional iterations authorized; iteration 1 of 8",
+    "scope": "slot8 disposable run, single observed NPC click and one click at the recorded reply-row coordinate; 7 post-input frames; no INT3"
+  },
+  "runtime": {
+    "run_id": "iteration733-replytimeline",
+    "manifest": "runs/iteration733-replytimeline/runtime-observation.json",
+    "manifest_sha256": "c2317913658c459399e868ccad81e39c47d3882cf3a7462256551e4f07f7e973",
+    "observer": "runs/iteration733-replytimeline/reply.py",
+    "observer_sha256": "fc230344a078cdb0244bd90b4b2d39fe6936b2a142927b8f353d30633eff4edf",
+    "pre_submit_frame": "runs/iteration733-replytimeline/screenshots/reply-dlg.png",
+    "pre_submit_frame_sha256": "ae71be6be20a778a8638d6d7f480d390fef190b8f7a0b8f7aad79c1d39c47292",
+    "precondition": "No dialogue panel or reply row visible after the fixed NPC coordinate click; reply submission NOT_RUN",
+    "post_input_timeline": [
+      {"target_s": 0.25, "elapsed_s": 0.3778, "mean_gray_delta_from_pre_submit": 41.5261, "screenshot": "runs/iteration733-replytimeline/screenshots/reply-post-0250ms.png", "sha256": "6eb1d60db58fdb24cf63436f29b5e08cfe8d22e98830c67db8a479f6c8883ff4"},
+      {"target_s": 0.5, "elapsed_s": 0.6377, "mean_gray_delta_from_pre_submit": 41.5175, "delta_from_previous": 0.2056},
+      {"target_s": 1.0, "elapsed_s": 1.1232, "mean_gray_delta_from_pre_submit": 41.5158, "delta_from_previous": 0.2082},
+      {"target_s": 2.0, "elapsed_s": 2.1374, "mean_gray_delta_from_pre_submit": 41.4843, "delta_from_previous": 0.1221},
+      {"target_s": 4.0, "elapsed_s": 4.1552, "mean_gray_delta_from_pre_submit": 41.4892, "delta_from_previous": 0.0762},
+      {"target_s": 8.0, "elapsed_s": 8.132, "mean_gray_delta_from_pre_submit": 41.5112, "delta_from_previous": 0.4072},
+      {"target_s": 12.0, "elapsed_s": 12.1401, "mean_gray_delta_from_pre_submit": 41.474, "delta_from_previous": 0.2869, "screenshot": "runs/iteration733-replytimeline/screenshots/reply-post-12000ms.png", "sha256": "11e26506c45e984e9b32b5bb78346f532f322f2e02c1da62710b78735c9d8b52"}
+    ],
+    "classification": "The row coordinate was clicked, but the reply precondition was absent. The full-frame delta cannot be assigned to reply submission; the NPC/scene may have moved after the stale target click.",
+    "cleanup": "cleanup_ok=true; no INT3; owned game/DXWnd terminated; HKCU restored; disposable reset baseline_hashes_match=true and external_writes=false; owned_orphans=[]; all immutable input signatures unchanged"
+  },
+  "supersession": {
+    "withdrawn": ["evidence/product-iteration-690.json: full NPC dialogue loop", "evidence/product-iteration-692.json: loop proven batch summary"],
+    "discriminator": "Visual reply row present immediately before submission; iteration690 and iteration733 pre-submit screenshots lack it. The iteration690 manifest still records reply_selection=NOT_RUN. A 4-second pixel delta alone is not a submission test.",
+    "retained": "Iteration689's screenshot directly proves the NPC dialogue can open. It does not prove reply submission."
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME missing-precondition reproduction; reply submission OPEN",
+    "exact_boundary": "Two materially equivalent post-load attempts (690 and 733) lacked a visible dialogue row before the row-coordinate click. The second confirms the old response delta is non-discriminating; the reply-submit path is not verified.",
+    "confidence": "HIGH for the missing visible precondition in these runs; no claim that a correctly selected reply fails."
+  },
+  "pivot": "Do not repeat the slot8 reply click route after two equivalent missing-precondition attempts. Choose a different grounded playable-spine task; no watch-then-click retry.",
+  "batch_next": "Iteration 734; 7 of the 8 authorized iterations remain. No auto-extension."
+}

@@ -11259,15 +11259,15 @@
     "next_action": "690: select the reply row and observe the outcome; batch counter continues."
   },
   "RUNTIME_ITERATION690_REPLY": {
-    "status": "PROVEN full NPC dialogue loop: click opens, reply closes",
+    "status": "WITHDRAWN: reply-selection/closure claim unsupported; pre-click screenshot lacks dialogue row",
     "iteration": 690,
     "evidence_file": "evidence/product-iteration-690.json",
-    "evidence_file_sha256": "588a0b52211a8a34ee95eab6aca462c18ad8042421c00ba356e86c2e0666d2a7",
+    "evidence_file_sha256": "04f1d5198b8b9d0e28da91d20d2d67ef613f054fa7da5bea15c346532afe37f5",
     "run_id": "iteration690-reply",
     "run_manifest": "runs/iteration690-reply/runtime-observation.json",
     "run_manifest_sha256": "a879077531cec610dc4757bc2998dc14f0347e31048e71965c95c37fb68f0977",
-    "exact_boundary": "Open-world NPC dialogue OPENS on NPC click and CLOSES on reply selection — a complete loop, unlike the terminal Kotar modal. Reply semantics (quest effect) unobserved.",
-    "next_action": "691+: next slice or close; batch counter continues."
+    "exact_boundary": "Visual reply row present immediately before submission; iteration690 and iteration733 pre-submit screenshots lack it. The iteration690 manifest still records reply_selection=NOT_RUN. A 4-second pixel delta alone is not a submission test.",
+    "next_action": "Reply submission remains OPEN; pivot after two materially equivalent unverified attempts."
   },
   "RUNTIME_ITERATION691_PEASANT": {
     "status": "PROVEN Vertas merchant tooltip with party split; NPC nuance recorded",
@@ -11281,10 +11281,10 @@
     "next_action": "692: batch close with verified cleanup and combined report; no auto-extension."
   },
   "BATCH_CLOSE_ITERATION692": {
-    "status": "Batch complete 8 of 8: NPC dialogue loop proven in L1_2 market",
+    "status": "Batch closed; reply-loop claim WITHDRAWN by iteration733; dialogue reply remains OPEN",
     "iteration": 692,
     "evidence_file": "evidence/product-iteration-692.json",
-    "evidence_file_sha256": "ad24b4411a8a2afe66f9f59f9eea9b0fac7e7db989a35528ec8660970df079c3",
+    "evidence_file_sha256": "2696cd36e05976a9bf2ffe4ec8879e6967edc8bb7a91ebd520d41d5e35f58d34",
     "cleanup": {
       "disposable_reset": "passed, baseline hashes match, no external writes",
       "run_manifests": "all six runtimes cleanup_ok, orphans absent, HKCU restored",
@@ -11293,7 +11293,8 @@
       "worktree": "only pre-existing user modifications plus batch commits; runs/ ignored"
     },
     "remaining_open": "combat (husband threat untested; attack input unknown); travel-exit runtime in L1_2; quest effects of replies",
-    "next_action": "none authorized; batch complete, no auto-extension."
+    "next_action": "Do not infer reply submission; choose a different grounded playable-spine task.",
+    "exact_boundary": "The batch close repeated the unsupported iteration690 reply-loop claim. Iteration733 shows iteration690 had no visible reply-row precondition; iteration689 still proves dialogue opening only."
   },
   "ASSESS_ITERATION693_STAKEOUT": {
     "status": "Assessment: husband-stakeout (re-click + linger) route mapped",
@@ -11706,5 +11707,20 @@
       "disposable_reset": "baseline_hashes_match true, external_writes false",
       "owned_processes": "none (GoldenLand.exe/dxwnd absent), host check OK"
     }
+  },
+  "RUNTIME_ITERATION733_REPLYPREREQ": {
+    "status": "PROVEN_RUNTIME missing visible precondition; reply submission remains OPEN",
+    "iteration": 733,
+    "evidence_file": "evidence/product-iteration-733.json",
+    "evidence_file_sha256": "5df512872c0675604cc031230b4620159f2fa0ee96a5145d5b2cb1eaf537b0ed",
+    "run_id": "iteration733-replytimeline",
+    "run_manifest": "runs/iteration733-replytimeline/runtime-observation.json",
+    "run_manifest_sha256": "c2317913658c459399e868ccad81e39c47d3882cf3a7462256551e4f07f7e973",
+    "exact_boundary": "Two materially equivalent post-load attempts (690 and 733) lacked a visible dialogue row before the row-coordinate click. The second confirms the old response delta is non-discriminating; the reply-submit path is not verified.",
+    "supersedes": [
+      "RUNTIME_ITERATION690_REPLY",
+      "BATCH_CLOSE_ITERATION692"
+    ],
+    "next_action": "Do not repeat the slot8 reply click route after two equivalent missing-precondition attempts. Choose a different grounded playable-spine task; no watch-then-click retry."
   }
 }

@@ -17,8 +17,8 @@ class InteractionRow(NamedTuple):
 MATRIX = (
     InteractionRow(
         'npc-click', 'standing woman (585,335)',
-        'dialogue opens (jealous-husband + reply row); reply closes it',
-        'iteration689-npc / iteration690-reply'),
+        'opens dialogue with reply row (iteration689). Reply submission/closure remains OPEN: iteration690 pre-click screenshot has no dialogue; iteration733 repeats missing precondition and ground-click-like scene change.',
+        'iteration689-npc / iteration690-reply / iteration733-replytimeline'),
     InteractionRow(
         'npc-click', 'northern figure (430,185)',
         'Vertas merchant tooltip 21/21 with party split; no dialogue',

@@ -1,7 +1,7 @@
 {
   "schema": "zlato2re.product-iteration.v1",
   "iteration": 692,
-  "milestone": "Batch closed: NPC dialogue loop proven in the L1_2 market; signpost inert; pager mapped",
+  "milestone": "Batch closed; the earlier NPC reply-loop claim is now WITHDRAWN; signpost inert; pager mapped",
   "authorization": {
     "mode": "USER_AWAY_RUNTIME_ALLOWED",
     "batch": "eight-iteration batch (from 684), iteration 8 of 8",
@@ -13,9 +13,9 @@
     "687": "pager miss mapped, gate bug exposed",
     "688": "slot8 market with NPCs via pager + text gate",
     "689": "first open-world NPC dialogue (jealous-wife + reply)",
-    "690": "reply closes dialogue back to market (full loop)",
+    "690": "Reply-selection claim withdrawn: pre-click frame lacked a dialogue row; 4s scene delta does not prove submission",
     "691": "Vertas merchant tooltip 21/21 with party split",
-    "model": "open-world NPCs: some open dialogues (click opens, reply closes), others show stat tooltips; ground/object clicks move; party can split on arrival"
+    "model": "open-world NPCs: some open dialogues (iteration689; click opens) and others show stat tooltips. Reply submission remains OPEN; ground/object clicks move; party can split on arrival"
   },
   "cleanup_verification": {
     "disposable_reset": "passed, baseline hashes match, no external writes",
