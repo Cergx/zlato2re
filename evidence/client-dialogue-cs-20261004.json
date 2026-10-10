@@ -10187,5 +10187,16 @@
     "run_manifest_sha256": "8e22d73761063de0be53b2c4dedc39a037d5e13cbdbdeb356db741be79f96733",
     "exact_boundary": "No conclusion about the 0x31b4 click itself (press consumed per 595 mechanism, but this run's gate never evaluated it). Concrete 597 fix: persist the FULL edge list and match press/release by client_point.",
     "next_action": "Iteration 597: same run with point-matched edge search over the persisted full edge list; then the 0x31b4 selection is proven or refuted on its merits."
+  },
+  "RUNTIME_ITERATION597_POINTMATCH": {
+    "status": "Press-only replicated (10/9 census); revealed-row direct-click route PIVOTS per two-failure rule",
+    "iteration": 597,
+    "evidence_file": "evidence/product-iteration-597.json",
+    "evidence_file_sha256": "f3ea2e4ba2fd1f056b7eb0f8178aaf46c6b1fc2f70ff078febe916ff42286582",
+    "run_id": "iteration597-pointmatch",
+    "run_manifest": "runs/iteration597-pointmatch/runtime-observation.json",
+    "run_manifest_sha256": "1d9cddf230870a6eeed1b2f822496be3f28553769b1940ed2e2530a16a5aa1c5",
+    "exact_boundary": "The direct revealed-row click route is closed. The point-matched gate fix itself is verified and retained. Next grounded route must not be another (255,740) click variant.",
+    "next_action": "598: bounded static slice — trace the WndProc-to-reply-click routing to answer why consumed presses yield no dispatcher record (directly relevant observable contract, no new runtime)."
   }
 }

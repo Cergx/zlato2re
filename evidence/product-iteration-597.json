@@ -1,0 +1,38 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 597,
+  "milestone": "Revealed-row press-only replicated (10 presses/9 releases full list); direct-click route pivots per two-failure rule",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 592), iteration 5 of 8",
+    "scope": "one chain run with point-matched edge search over the persisted full edge list"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration597-pointmatch",
+    "manifest": "runs/iteration597-pointmatch/runtime-observation.json",
+    "manifest_sha256": "1d9cddf230870a6eeed1b2f822496be3f28553769b1940ed2e2530a16a5aa1c5",
+    "observer_source": "runs/iteration597-pointmatch/pointmatch.py",
+    "observer_source_sha256": "7f41273372b2e52eb3535f3bbafa82b24c36ac05b40a16f1f38cb618a38be1af",
+    "status": "FAILED (no id4 record; press-only again)",
+    "edge_census": {"presses": 10, "releases": 9, "scroll_pairs_at_753_700": 7, "missing": "only the (255,740) release", "fourth": "PRESS_ONLY_RELEASE_STARVED"},
+    "fourth_click_type12": {"events_after_fourth_click": 0, "break_time_records": []},
+    "panel_after_10s": {"band_mean": 140.6, "screenshot_sha256": "34734cc0aec7e96636aa65b12c55299cf880a2419b1d2011bc567674ef3f0127"},
+    "gate_fix_verified": "point-matched search worked (found the press); 596's absolute-index failure definitively explained by the 7 scroll pairs shifting positions"
+  },
+  "cleanup": {
+    "debugger_detached": true,
+    "patched_sites_remaining": [],
+    "debugger_errors": [],
+    "owned_game_and_dxwnd_terminated": true,
+    "owned_orphans_absent": true,
+    "hkcu_restored": true,
+    "postrun_disposable_reset": {"status": "PASS", "baseline_hashes_match": true, "external_writes": false},
+    "overall_cleanup": "PASS"
+  },
+  "finding": {
+    "classification": "Two materially equivalent revealed-row failures (595 + 597: press consumed, release starved, zero records) -> PIVOT per two-failure rule",
+    "exact_boundary": "The direct revealed-row click route is closed. The point-matched gate fix itself is verified and retained. Next grounded route must not be another (255,740) click variant.",
+    "confidence": "HIGH."
+  },
+  "next_action": "598: bounded static slice — trace the WndProc-to-reply-click routing to answer why consumed presses yield no dispatcher record (directly relevant observable contract, no new runtime)."
+}
