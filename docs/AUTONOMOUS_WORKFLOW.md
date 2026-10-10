@@ -20,3 +20,5 @@ The playable spine is load/start → movement → interaction → dialogue → i
 External/legacy implementation comparisons are hypotheses or correlations, never native proof. Preserve identity, provenance and counterevidence. CTPAX-X is an independent historical reference relative to the known TS/C# lineage unless contrary lineage evidence appears. A source transcription is not execution of the original program. RGB-only exports cannot corroborate RGBA alpha semantics.
 
 Use existing oracle, ledger and Ghidra infrastructure first; add only the smallest missing capability with a real consumer. Unknown checkpoints remain explicitly unavailable, not empty-success results. Renderer changes require native draw/submit ordering evidence before heuristics; measure any additional sorting/overlap/compositing work on fixed scenes.
+
+For bounded interactive function/reference lookups, see [`docs/GHIDRA_MCP.md`](GHIDRA_MCP.md). Keep headless tooling as the reproducible fallback; MCP output is static evidence, not native behavioral proof.
