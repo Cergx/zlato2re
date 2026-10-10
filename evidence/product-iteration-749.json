@@ -1,0 +1,37 @@
+{
+  "schema": "zlato2.product-iteration.v1",
+  "iteration": 749,
+  "milestone": "The fresh authorization batch stopped early after the read-only foreground preflight again found an external ShellExperienceHost notification; source review found no fully supported alternate playable-spine change.",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "fresh eight-iteration authorization; iteration 1 of 8, stopped early",
+    "scope": "read-only safe-foreground check and bounded review for a distinct evidence-backed implementation path; no repeated focus or click attempt"
+  },
+  "implementation": {
+    "code_changed": false,
+    "runtime_save_changed": false,
+    "game_input_sent": false,
+    "reply_row_clicked": false,
+    "instrumentation": "none",
+    "runtime_process_launched": false
+  },
+  "verification": {
+    "method": "Read-only GetForegroundWindow/GetWindowThreadProcessId/GetWindowTextW query plus automation.goldenctl.process_rows(); reviewed the current state, replay interaction/movement surfaces, and recorded movement evidence.",
+    "foreground": {
+      "hwnd": 66466,
+      "pid": 7156,
+      "title": "Новое уведомление",
+      "process": "ShellExperienceHost.exe",
+      "executable_path": "C:\\Windows\\SystemApps\\ShellExperienceHost_cw5n1h2txyewy\\ShellExperienceHost.exe"
+    },
+    "goldenland_dxwnd_processes": [],
+    "observed": "The same external notification remains foreground. Iterations743 and 745/747 already record the failed focus attempt and repeated read-only observations; this iteration did not retry focus or interact with the notification. Existing native movement records prove only coarse direction/displacement; replay/native_movement.py explicitly presents observations and simulates no movement, while the viewer's movement controls remain debug/PORT_ONLY. The required click projection/path/arrival contract is not established. No fully supported alternate feature was identified in the inspected replay surfaces, so no speculative implementation or extra probe was made.",
+    "cleanup": "No experiment-owned game, DXWnd, debugger, or instrumentation process was started; no cleanup action was required."
+  },
+  "finding": {
+    "classification": "FRESH_BATCH_STOPPED_NO_SAFE_GROUNDED_ROUTE",
+    "confidence": "High for the current foreground owner and empty GoldenLand/DXWnd process inventory; no causal claim about the prior focus-helper refusal.",
+    "playable_boundary": "No gameplay interaction occurred. Native reply submission remains OPEN. The pre-displayed-row watch-then-click route was not repeated."
+  },
+  "batch_next": "Stop this fresh authorization batch at 1/8 completed iterations, leaving seven unused. The external notification remains foreground, and no alternate native implementation can be grounded from the inspected evidence without inventing behavior. Do not extend automatically; resume only when a safe foreground or a different fully grounded playable-spine task becomes available."
+}
