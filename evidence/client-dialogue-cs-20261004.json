@@ -10251,5 +10251,19 @@
     "evidence_file_sha256": "e9bb3b9f3d07c9d15ea33a6db8dbfd8b488806032c82f01922f3a1a335ee1673",
     "exact_boundary": "Does not prove the renderer-polling channel carries the selection (that remains the best-supported hypothesis, not a proof); does not decode the event-28 arm's purpose beyond its bytes (queue advance + fresh poll are plausible but unasserted).",
     "next_action": "602: test the renderer-channel hypothesis against existing runtime data (do the 585-590 dispatcher records align with renderer polling, not with press events?) or decode the event-13 emission site."
+  },
+  "ANALYSIS_ITERATION602_RENDERER_TIMING": {
+    "status": "NEGATIVE analytical result: press-to-record timing cannot grade the renderer-channel hypothesis",
+    "iteration": 602,
+    "evidence_file": "evidence/product-iteration-602.json",
+    "evidence_file_sha256": "1eb8b392e77f05d5ba305ee9b8e4c865f4ac0c65d5a1fb59d1b8669d4e50950f",
+    "latency_ms": {
+      "iteration585-postclick-transition": 47.1,
+      "iteration586-postclick-record": 48.8,
+      "iteration588-stage1-proven": 49.9,
+      "iteration590-stage1-reply2": 50.0
+    },
+    "exact_boundary": "A discriminating test needs new observation (e.g. renderer-store INT3 armed across the click with node-identity logging, or event-13 emission-site decode), not re-analysis of these manifests.",
+    "next_action": "603: decode the event-13 emission site (static) — who emits type-12 events into the host queue after a consumed press."
   }
 }
