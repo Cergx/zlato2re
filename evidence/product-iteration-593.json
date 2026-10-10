@@ -1,0 +1,46 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 593,
+  "milestone": "CLEAR hypothesis refuted as stated: farewell-row click produced exact host edges but zero dispatcher events and an unchanged panel",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 592), iteration 1 of 8",
+    "scope": "one three-click chain run; no retained-field watch"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration593-farewell-click",
+    "manifest": "runs/iteration593-farewell-click/runtime-observation.json",
+    "manifest_sha256": "a771247e2c5b71ad7b97a24a64228e52ac4a8f174bf0d10036d3fa421bbb78fa",
+    "observer_source": "runs/iteration593-farewell-click/farewell_click.py",
+    "observer_source_sha256": "a0825fe0568cd437d235a6000b73e5be968073bbb788b773c96d728b1f8b840b",
+    "status": "FAILED (CLEAR hypothesis not confirmed)",
+    "first_selection": "SENT_AND_HOST_EDGES_VERIFIED",
+    "second_selection": "SENT_AND_HOST_EDGES_VERIFIED",
+    "third_click": {
+      "gesture": "DRAG at client (255,740), farewell '1. Прощайте.' row center",
+      "host_edges": "exactly one WM_LBUTTONDOWN/UP pair at (255,740), thread 4848",
+      "dispatcher_events_after": 0,
+      "break_time_records": [],
+      "panel_after_10s": {"band_mean": 142.9, "content": "unchanged farewell panel"},
+      "after_screenshot": "runs/iteration593-farewell-click/screenshots/third-click-10.0s.png",
+      "after_sha256": "85c68d757efd17ebb3f85d89cd9cc7da5de2129cf6313f2cbe52d04001511050"
+    },
+    "breaktime_file_sha256": "f5eab66b48a347a4924ae4322fbf36da12b5d51b7a1ab0316398df1a574ac757"
+  },
+  "cleanup": {
+    "debugger_detached": true,
+    "patched_sites_remaining": [],
+    "debugger_errors": [],
+    "owned_game_and_dxwnd_terminated": true,
+    "owned_orphans_absent": true,
+    "hkcu_restored": true,
+    "postrun_disposable_reset": {"status": "PASS", "baseline_hashes_match": true, "external_writes": false},
+    "overall_cleanup": "PASS"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME scoped negative: single center-click on the farewell row is not consumed (no dispatcher event, no panel change)",
+    "exact_boundary": "Host input delivery is proven (exact edges); the game ignored the click. Unknown whether the row needs hover-highlight-first, a different hit rect, a double input, or is display-only with close via another action. First failure of this kind — one variant retry with a concrete new cause is allowed before pivoting.",
+    "confidence": "HIGH for input delivery, non-response, and cleanup."
+  },
+  "next_action": "Iteration 594: same chain with hover-highlight-first variant (hover 1s + highlight-check frame, then click); if a second materially equivalent failure occurs, pivot to another spine task."
+}

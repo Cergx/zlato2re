@@ -10143,5 +10143,16 @@
       "dialogue_tests": "12 tests green (6 presentation + 1 sequence + 2 viewer + 1 farewell + 2 identity)"
     },
     "remaining_blocker": "Outgoing network/request semantics of submitted replies unobserved (out of scope throughout); Server/player/quest/save effects of the proven submissions unknown; native 0x31b4-stage continuation and CLEAR-event spark not yet runtime-observed. Next work needs fresh authorization."
+  },
+  "RUNTIME_ITERATION593_FAREWELL_CLICK": {
+    "status": "PROVEN_RUNTIME scoped negative: farewell-row click not consumed, CLEAR hypothesis refuted as stated",
+    "iteration": 593,
+    "evidence_file": "evidence/product-iteration-593.json",
+    "evidence_file_sha256": "d672235c6ac3d5769077d3ebe82f764121927c1128117b9f2668cb6220b649d7",
+    "run_id": "iteration593-farewell-click",
+    "run_manifest": "runs/iteration593-farewell-click/runtime-observation.json",
+    "run_manifest_sha256": "a771247e2c5b71ad7b97a24a64228e52ac4a8f174bf0d10036d3fa421bbb78fa",
+    "exact_boundary": "Host input delivery is proven (exact edges); the game ignored the click. Unknown whether the row needs hover-highlight-first, a different hit rect, a double input, or is display-only with close via another action. First failure of this kind — one variant retry with a concrete new cause is allowed before pivoting.",
+    "next_action": "Iteration 594: same chain with hover-highlight-first variant (hover 1s + highlight-check frame, then click); if a second materially equivalent failure occurs, pivot to another spine task."
   }
 }
