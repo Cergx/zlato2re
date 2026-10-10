@@ -11676,5 +11676,13 @@
     "evidence_file_sha256": "f83eccc2b82b9d570b4fa15f7d6591a2ef1bd96d28164b4be8f074995652362b",
     "exact_boundary": "Total guards against silent record loss; per-level distribution unclaimed.",
     "next_action": "731+: next slice or close; batch counter continues."
+  },
+  "STATIC_ITERATION731_EXITS": {
+    "status": "Pinned per-slot positioned exit availability",
+    "iteration": 731,
+    "evidence_file": "evidence/product-iteration-731.json",
+    "evidence_file_sha256": "72ab86ff850088de558b274c8a7757eeeaa61c3a943650fb0e0d66c03ebbce9c",
+    "exact_boundary": "Counts are as-stored; projection and walkability unclaimed.",
+    "next_action": "732: final verified cleanup plus combined report; no further slice."
   }
 }

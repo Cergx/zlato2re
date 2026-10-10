@@ -53,5 +53,27 @@ class TestProgress(unittest.TestCase):
         self.assertEqual(rows[0], (1, 2404))
         self.assertEqual(rows[-1], (114, 51359))
 
+    def test_exit_counts_at_current_scenes(self):
+        # As-stored positioned exit counts per slot's current scene
+        # candidate. Slots 2 (L106) and 4 (L1_2_10) have no positioned
+        # exits: both are sub-level keys with no own .lvl/geometry.
+        from automation.host_paths import resolve_host_path
+        from pak_reader import Pak
+        from travel import exit_positions
+
+        base = os.fspath(resolve_host_path('pak_data_dir',
+                                            must_exist=True))
+        pak = Pak(os.path.join(base, 'levels.pak'))
+        expected = {0: 1, 1: 1, 2: 0, 3: 5, 4: 0,
+                    5: 5, 6: 1, 7: 1, 8: 10, 9: 1}
+        for number, want in expected.items():
+            candidate = self.cards[number].current_candidate
+            try:
+                count = len(exit_positions(pak, candidate.lower()))
+            except Exception:
+                count = 0
+            self.assertEqual(count, want, 'slot %d (%s)'
+                             % (number, candidate))
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

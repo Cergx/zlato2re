@@ -1,0 +1,24 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 731,
+  "milestone": "Per-slot exit availability pinned: all 10 current scenes carry positioned counts",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 724), iteration 7 of 8",
+    "scope": "static availability census plus pin; no runtime this iteration"
+  },
+  "implementation": {
+    "test": "tests/test_progress.py",
+    "test_sha256": "7a6eee814c2985a8b829069d2dbf6e1e44216987af451da6b326b511c7b521b3",
+    "runner": "tests/run_all.py",
+    "runner_sha256": "466bad431343c5e2120be9a0033fa6aa6299b7ae37d093654ee5f2479d17a69d",
+    "availability": "slot->count: 0:1 1:1 2:0 3:5 4:0 5:5 6:1 7:1 8:10 9:1; zeros are sub-level keys without own geometry",
+    "test_results": "progress 6 tests OK (floor raised 5 to 6)"
+  },
+  "finding": {
+    "classification": "PROVEN_STATIC availability pin with consumer (progress dashboard)",
+    "exact_boundary": "Counts are as-stored; projection and walkability unclaimed.",
+    "confidence": "HIGH."
+  },
+  "next_action": "732: final verified cleanup plus combined report; no further slice."
+}
