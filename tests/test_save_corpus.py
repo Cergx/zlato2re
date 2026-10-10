@@ -123,6 +123,10 @@ class TestSaveCorpus(unittest.TestCase):
         for number in (0, 8, 9):
             self.assertEqual(by_number[number].last_phrase, 15151.0)
             self.assertEqual(by_number[number].last_answer, 13699.0)
+            self.assertEqual(by_number[number].kotar_povtor, 1.0)
+        # alk is 0.0 in every slot; povtor reads 1/3/6.
+        self.assertTrue(all(row.alk == 0.0 for row in by_number.values()))
+        self.assertEqual(by_number[1].kotar_povtor, 6.0)
         # Slots 4/5: same visited set, different dialogue progress too.
         self.assertNotEqual(
             (by_number[4].last_phrase, by_number[4].last_answer),

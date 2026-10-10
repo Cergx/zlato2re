@@ -1,0 +1,25 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 682,
+  "milestone": "Dialogue checkpoints extended with alk/Kotar_povtor counter vars (0/8/9 share povtor 1.0)",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 676), iteration 6 of 8",
+    "scope": "implementation only: two checkpoint fields plus extended asserts; no runtime this iteration"
+  },
+  "implementation": {
+    "module": "replay/save_browser.py",
+    "module_sha256": "339d8fafc803105bbaef13c58712e5da082af96fbbe8438fa126de25eac2447b",
+    "test": "tests/test_save_corpus.py",
+    "test_sha256": "45819fc7ea7a037ddf088062d780749feac3d2ac2d902130fac4437c7aca25c5",
+    "capability": "DialogueCheckpoint gains alk (0.0 everywhere) and kotar_povtor (1/3/6); 0/8/9 share povtor 1.0, slot1 reads 6.0",
+    "test_results": "save corpus 15 tests OK (extended existing test, count unchanged); progress 5 OK",
+    "no_speculation": "povtor-as-repeat-count is a naming inference labelled as reading, not a decoded semantic"
+  },
+  "finding": {
+    "classification": "IMPLEMENTATION with consumer (save browser)",
+    "exact_boundary": "Counter values exposed; what increments Kotar_povtor natively remains unobserved.",
+    "confidence": "HIGH."
+  },
+  "next_action": "683+: next slice or close; batch counter continues."
+}

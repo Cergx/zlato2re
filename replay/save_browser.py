@@ -57,15 +57,18 @@ class DialogueCheckpoint(NamedTuple):
     number: int
     last_phrase: float | None
     last_answer: float | None
+    alk: float | None
+    kotar_povtor: float | None
 
 
 def dialogue_checkpoints(save_dir=None):
-    """Per-slot LastPhrase/LastAnswer dialogue-checkpoint fingerprint.
+    """Per-slot dialogue-checkpoint fingerprint.
 
-    Slots 0/8/9 share (15151.0, 13699.0) despite different visited
-    counts: same dialogue checkpoint, different travel. Slots 4/5 share
-    visited levels but differ here too: dialogue progress distinguishes
-    them beyond position. Missing keys read None, never invented.
+    LastPhrase/LastAnswer locate the dialogue; alk and Kotar_povtor are
+    the two flags==2 counter vars present in every slot (alk is 0.0
+    everywhere; Kotar_povtor reads 1/3/6 as a repeat count). Slots 0/8/9
+    share (15151.0, 13699.0, povtor 1.0) despite different visited
+    counts. Missing keys read None, never invented.
     """
     from save_reader import load_vars, load_world
 
@@ -80,7 +83,8 @@ def dialogue_checkpoints(save_dir=None):
         _count, variables = load_vars(world)
         by_name = dict((name, value) for name, value, _flags in variables)
         rows.append(DialogueCheckpoint(
-            number, by_name.get('LastPhrase'), by_name.get('LastAnswer')))
+            number, by_name.get('LastPhrase'), by_name.get('LastAnswer'),
+            by_name.get('alk'), by_name.get('Kotar_povtor')))
     return tuple(rows)
 
 
