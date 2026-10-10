@@ -1,0 +1,38 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 608,
+  "milestone": "UDP transport proven inactive across the full dialogue chain: zero sendto hits with a validated probe",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 606), iteration 2 of 8",
+    "scope": "one two-click chain run with an INT3 probe on the module-validated sendto call site"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration608-sendto-rerun",
+    "manifest": "runs/iteration608-sendto-rerun/runtime-observation.json",
+    "manifest_sha256": "1e915bd41d14809539c8080cd4dc4df410af1dfdebbd66c24baff26afc260e5c",
+    "observer_source": "runs/iteration608-sendto-rerun/sendto_rerun.py",
+    "observer_source_sha256": "2e29bf19c3e6353bfe007dd80d39c254650feb718897bb64aafde08f434ed3b8",
+    "status": "COMPLETED_SENDTO_PROBE",
+    "probe_validation": "sendto site 0x41489A bytes ff15e4314400 verified against authoritative GoldenLand.exe (sha256 7854019e...) at arm time; INT3 armed post-accept, rearmed through the run; zero debugger errors",
+    "chain": "first + second clicks verified with exact edges; id3 0x3b2f/0x3583 re-matched at break time",
+    "sendto_verdict": {"hits_whole_run": 0, "window": "debugger attach through second-click +10s observation (entire gameplay segment)"},
+    "breaktime_file_sha256": "8b5d4664b2e33b0b2acae1bce163aceca9b642fa6bf69a0971ab68f73f5f2851"
+  },
+  "cleanup": {
+    "debugger_detached": true,
+    "patched_sites_remaining": [],
+    "debugger_errors": [],
+    "owned_game_and_dxwnd_terminated": true,
+    "owned_orphans_absent": true,
+    "hkcu_restored": true,
+    "postrun_disposable_reset": {"status": "PASS", "baseline_hashes_match": true, "external_writes": false},
+    "overall_cleanup": "PASS"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME scoped negative: no UDP datagram is sent during menu/character/dialogue/click/record-arrival gameplay",
+    "exact_boundary": "Denominator is exact (whole run, validated probe, error-free observer). Outgoing reply/request semantics do not traverse the UDP sendto path in this path — consistent with type-12 records being host-internal (Server DLL in-process). The 2-socket UDP subsystem stays multiplayer-only until proven otherwise.",
+    "confidence": "HIGH."
+  },
+  "next_action": "609+: Server-DLL-side or port-side work; the network hypothesis for reply submission is closed in this path."
+}

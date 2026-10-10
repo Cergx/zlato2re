@@ -10328,5 +10328,16 @@
     "run_manifest": "runs/iteration607-sendto-probe/runtime-observation.json",
     "exact_boundary": "The missing first-click release in this run is explained by observer death, NOT by game release-starvation. Must not be cited as a press-only occurrence. The sendto question is fully open.",
     "next_action": "608: re-run the repaired sendto probe; the UDP-activity question remains open with a concrete working observer."
+  },
+  "RUNTIME_ITERATION608_SENDTO_RERUN": {
+    "status": "PROVEN_RUNTIME scoped negative: zero sendto hits across the full dialogue chain",
+    "iteration": 608,
+    "evidence_file": "evidence/product-iteration-608.json",
+    "evidence_file_sha256": "d9a0d6f910fd288884cbb81df66e5d21e0c5764f22e1719c08159b83a6c2257b",
+    "run_id": "iteration608-sendto-rerun",
+    "run_manifest": "runs/iteration608-sendto-rerun/runtime-observation.json",
+    "run_manifest_sha256": "1e915bd41d14809539c8080cd4dc4df410af1dfdebbd66c24baff26afc260e5c",
+    "exact_boundary": "Denominator is exact (whole run, validated probe, error-free observer). Outgoing reply/request semantics do not traverse the UDP sendto path in this path — consistent with type-12 records being host-internal (Server DLL in-process). The 2-socket UDP subsystem stays multiplayer-only until proven otherwise.",
+    "next_action": "609+: Server-DLL-side or port-side work; the network hypothesis for reply submission is closed in this path."
   }
 }
