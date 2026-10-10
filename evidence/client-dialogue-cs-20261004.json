@@ -10176,5 +10176,16 @@
     "run_manifest_sha256": "1b4b39fd03b02ffbcab8cceefe4bb3b5452b79b909821186b16d68770aa6de89",
     "exact_boundary": "Nothing about the 0x31b4 selection is refuted. The run stopped on gate strictness with two identified fixes. A same-shape retry is justified (not a repeat without cause).",
     "next_action": "Iteration 596: same run with full 7-scroll series (no early stop) and press-tolerant fourth gate (SendInput-confirmed + post-press frames/records regardless of release)."
+  },
+  "RUNTIME_ITERATION596_SCROLL_FULL": {
+    "status": "HARNESS BUG with native progress: 7-scroll series + 0x31b4 reveal proven; edge gate must match by point",
+    "iteration": 596,
+    "evidence_file": "evidence/product-iteration-596.json",
+    "evidence_file_sha256": "6230f0c446757e9cba4a4e0e0035d2b4bfdccb422abc99cf839bb29d321bbace",
+    "run_id": "iteration596-scroll-full",
+    "run_manifest": "runs/iteration596-scroll-full/runtime-observation.json",
+    "run_manifest_sha256": "8e22d73761063de0be53b2c4dedc39a037d5e13cbdbdeb356db741be79f96733",
+    "exact_boundary": "No conclusion about the 0x31b4 click itself (press consumed per 595 mechanism, but this run's gate never evaluated it). Concrete 597 fix: persist the FULL edge list and match press/release by client_point.",
+    "next_action": "Iteration 597: same run with point-matched edge search over the persisted full edge list; then the 0x31b4 selection is proven or refuted on its merits."
   }
 }

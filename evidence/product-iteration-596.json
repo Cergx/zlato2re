@@ -1,0 +1,41 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 596,
+  "milestone": "Full 7-scroll series replicated and 0x31b4 row revealed; fourth gate failed on absolute edge indexing despite the press existing",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 592), iteration 4 of 8",
+    "scope": "one chain run with full scroll series and press-tolerant fourth gate"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration596-scroll-full",
+    "manifest": "runs/iteration596-scroll-full/runtime-observation.json",
+    "manifest_sha256": "8e22d73761063de0be53b2c4dedc39a037d5e13cbdbdeb356db741be79f96733",
+    "observer_source": "runs/iteration596-scroll-full/scroll_full.py",
+    "observer_source_sha256": "38b3f2392554b30bbaea27f5923ac80d5e8801f02dbc57e9b83690424f50eab5",
+    "status": "FAILED (fourth gate: absolute-index contradiction)",
+    "scroll_series": {"clicks": 7, "changed_ratios": [0.151042, 0.145182, 0.144531, 0.148438, 0.133464, 0.140951, 0.13444], "new_type12_per_click": 0, "verdict": "full visual-only series replicated"},
+    "revealed_row": {"text": "1. И я - один из этих трех да?", "key": "0x31b4", "position": "y~=733", "screenshot": "runs/iteration596-scroll-full/screenshots/scroll-7-after.png", "sha256": "6e57be3ca52a3796d93655ebd89e615de0ec515ad33765f5728bb6b26c3340e4"},
+    "gate_contradiction": {
+      "saved_slice": "fourth_host_edges.edges[0] is a press at (255,740)",
+      "gate_report": "press_at_255_740 false via len(down4)==3 absolute indexing",
+      "conclusion": "gate bug proven by contradiction; the press exists, the index comparison is wrong (scroll-click edges shift absolute positions and only the slice was persisted, hiding the full list)"
+    }
+  },
+  "cleanup": {
+    "debugger_detached": true,
+    "patched_sites_remaining": [],
+    "debugger_errors": [],
+    "owned_game_and_dxwnd_terminated": true,
+    "owned_orphans_absent": true,
+    "hkcu_restored": true,
+    "postrun_disposable_reset": {"status": "PASS", "baseline_hashes_match": true, "external_writes": false},
+    "overall_cleanup": "PASS"
+  },
+  "finding": {
+    "classification": "HARNESS BUG with native progress: scroll series + row reveal proven; edge gate must match by point, not index",
+    "exact_boundary": "No conclusion about the 0x31b4 click itself (press consumed per 595 mechanism, but this run's gate never evaluated it). Concrete 597 fix: persist the FULL edge list and match press/release by client_point.",
+    "confidence": "HIGH for scroll series, row reveal, gate contradiction, cleanup."
+  },
+  "next_action": "Iteration 597: same run with point-matched edge search over the persisted full edge list; then the 0x31b4 selection is proven or refuted on its merits."
+}

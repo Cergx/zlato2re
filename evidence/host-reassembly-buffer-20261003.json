@@ -3916,7 +3916,7 @@
     "why": "the validator's lesson-loss guard compares the working state file against git HEAD. Once a lossy edit is COMMITTED, HEAD itself contains the loss and the comparison passes forever. These counters are the independent anchor: they live in the evidence file, only ever increase, and the validator requires the state file to meet or exceed them.",
     "state_max_lesson": 133,
     "state_lesson_count": 132,
-    "recorded_at_iteration": 595,
+    "recorded_at_iteration": 596,
     "iteration_557_note": "Iteration header advanced 556 -> 557 after one bounded positive-controlled FUN_120C8E68 consumer attempt ended at an OPEN runtime-populated vtable boundary and the first real-resource l1_3/Kotar port viewer passed headless and Tk observing smoke; lesson max/count unchanged.",
     "iteration_558_note": "Iteration header advanced 557 -> 558 after integration of the real-resource l93_4 PORT_ONLY viewer and an observing Tk/Desktop capture of its outside-to-placement text-candidate path; lesson max/count unchanged.",
     "iteration_560_note": "Iteration header advanced 559 -> 560 after the resource-backed static PORT_ONLY global-map preview passed its real Tk/Desktop smoke and full test suite; lesson max/count unchanged.",
@@ -3956,7 +3956,8 @@
     "iteration_592_note": "Iteration header advanced 591 -> 592 to close the eight-iteration batch: no owned processes, disposable reset clean, 938 evidence files 0 failures, 7 batch commits coherent. Combined native two-branch chain plus 4 mutation-verified regressions. No auto-extension. Lesson max/count unchanged.",
     "iteration_593_note": "Iteration header advanced 592 -> 593 after a three-click chain run showed the farewell-row center click (exact host edges at 255,740) produced zero dispatcher events and an unchanged panel; CLEAR hypothesis refuted as stated. First failure of this kind; hover-first variant identified. Exact cleanup/reset/inputs passed. New 8-iteration batch 1 of 8 complete. Lesson max/count unchanged.",
     "iteration_594_note": "Iteration header advanced 593 -> 594 after the hover-first farewell variant also produced zero dispatcher events with an unchanged panel and no highlight state; second materially equivalent failure closes the farewell-click route per the two-failure rule. Exact cleanup/reset/inputs passed. Batch 2 of 8 complete. Lesson max/count unchanged.",
-    "iteration_595_note": "Iteration header advanced 594 -> 595 after a scroll-select run replicated the chain plus visual-only scroll control (changed 0.15, zero type-12) and showed a press-consumed release-starved revealed-row click; two concrete gate fixes identified, retry justified. Exact cleanup/reset/inputs passed. Batch 3 of 8 complete. Lesson max/count unchanged."
+    "iteration_595_note": "Iteration header advanced 594 -> 595 after a scroll-select run replicated the chain plus visual-only scroll control (changed 0.15, zero type-12) and showed a press-consumed release-starved revealed-row click; two concrete gate fixes identified, retry justified. Exact cleanup/reset/inputs passed. Batch 3 of 8 complete. Lesson max/count unchanged.",
+    "iteration_596_note": "Iteration header advanced 595 -> 596 after a full 7-scroll visual-only series revealed the 0x31b4 row, but the fourth gate failed on absolute edge indexing while the press demonstrably exists; point-matched search identified as the fix. Exact cleanup/reset/inputs passed. Batch 4 of 8 complete. Lesson max/count unchanged."
   },
   "cs_compiled_dialogue_format": {
     "status": "PROVEN_STATIC - it is a SERIALISED RECORD STREAM, not a virtual machine",
