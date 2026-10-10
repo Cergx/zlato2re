@@ -1,0 +1,29 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 644,
+  "milestone": "Batch closed: Server reply path mapped from click to gated enqueue; zero-gate semantics proven per entry",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 636), iteration 8 of 8",
+    "scope": "batch close: cleanup verification, no new runtime"
+  },
+  "batch_combined": {
+    "637": "answer-state slots are steady containers (identical staged snapshots)",
+    "638": "slots reference string pools, not the answer queue",
+    "639": "D_Answer fires 3x on native clicks; body decode: dialog=[0x14088DE8], queue=[ecx+0x2CC], gate=[0x14089744]",
+    "640": "dialog object 0x0404F458 constant; +0x2CC==1 flag; counter==3 (enqueue skipped by design)",
+    "641": "counter is a stride-indexed array; writers 0x14039074 (=2), 0x14039218/0x14039258 (=3); no zero writer in .text",
+    "642": "live 16-dword window: active slots 3, idle entries 0; gate is per-entry",
+    "643": "farewell click Server-invisible at the array; active-slot advancer unobserved (quest-completion candidate)",
+    "model": "click -> WndProc edge -> Server D_Answer(entry) -> counter gate -> if 0: enqueue [0x14089740] via 0x14043CF8 -> drain 0x1404335E -> tick 0x14043220 bridge sink; Kotar entries sit at 3 (quest-linked), so outbound replies are held"
+  },
+  "cleanup_verification": {
+    "disposable_reset": "passed, baseline hashes match, no external writes",
+    "run_manifests": "all six runtimes cleanup_ok, owned orphans absent, HKCU restored",
+    "live_processes": "no GoldenLand.exe, no dxwnd.exe; only the invoking shell",
+    "validator": "to be run at record time",
+    "worktree": "only pre-existing user modifications plus batch commits; runs/ ignored"
+  },
+  "remaining_open": "what advances the active entry slot (quest completion vs reply consumption); sink past-image body; outgoing non-UDP semantics; movement/combat/travel spines",
+  "next_action": "none authorized; batch complete, no auto-extension."
+}

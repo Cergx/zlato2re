@@ -10762,5 +10762,20 @@
     "exact_boundary": "Consistent with consumed-forever routing: the farewell press never reaches Server logic, so no entry advances. The active-slot advancer remains unobserved; only a quest-completion transition (not a dialogue click) is left as a candidate trigger.",
     "manifest_caveat": "manifest farewell_window_compare compared pre/post-first only (block ordered before the third snapshot); corrected comparison computed from the three stored snapshots: full equal True",
     "next_action": "644: batch close with verified cleanup and combined report; no auto-extension."
+  },
+  "BATCH_CLOSE_ITERATION644": {
+    "status": "Batch complete 8 of 8: Server reply path click-to-gate mapped with per-entry zero-gate semantics",
+    "iteration": 644,
+    "evidence_file": "evidence/product-iteration-644.json",
+    "evidence_file_sha256": "f2153952f3a1180a65ee48bb4123f1587510908008b430cc01646cd64f004ef6",
+    "cleanup": {
+      "disposable_reset": "passed, baseline hashes match, no external writes",
+      "run_manifests": "all six runtimes cleanup_ok, owned orphans absent, HKCU restored",
+      "live_processes": "no GoldenLand.exe, no dxwnd.exe; only the invoking shell",
+      "validator": "to be run at record time",
+      "worktree": "only pre-existing user modifications plus batch commits; runs/ ignored"
+    },
+    "remaining_open": "what advances the active entry slot (quest completion vs reply consumption); sink past-image body; outgoing non-UDP semantics; movement/combat/travel spines",
+    "next_action": "none authorized; batch complete, no auto-extension."
   }
 }
