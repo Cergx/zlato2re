@@ -11767,5 +11767,16 @@
     "input": "one left-button click at client (700,360), hold 0.35s; no TDSC target click",
     "result": "Validated L1_2 view origin shifted from (1280,1148) to (1428,1224); T57 remained offscreen at (2302,-963). No native travel handoff or party movement claim.",
     "cleanup": "cleanup.ok=true; process lists empty before reset and after; HKCU restored; disposable reset matched baseline; authoritative and legacy input signatures unchanged."
+  },
+  "RUNTIME_ITERATION738_MINIMAP_REGISTRATION_UNVERIFIED": {
+    "iteration": 738,
+    "product_evidence": "evidence/product-iteration-738.json",
+    "registration_attempts": [
+      "runs/20261010T222048.659007Z-slot8-minimap-iteration738/registration.json",
+      "runs/20261010T222146.197113Z-slot8-minimap-iteration738/registration.json"
+    ],
+    "result": "Both disjoint L1_2 regions match local map texture, but the corrected second attempt still has 97.53 source-pixel origin disagreement and its best scale is at the sweep boundary. No unique transform or minimap click coordinate established.",
+    "pivot": "Do not retry minimap registration this batch; one bounded VK_UP camera-pan probe is next.",
+    "cleanup": "Offline analysis only; no game, DXWnd, debugger, or instrumentation launched."
   }
 }

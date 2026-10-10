@@ -1,0 +1,75 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 738,
+  "milestone": "The native minimap visually corresponds to L1_2, but a single source-to-minimap transform was not verified; route pivoted to the known VK_UP camera pan.",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "fresh eight-iteration authorization; iteration 3 of 8",
+    "scope": "offline registration of two disjoint native minimap regions against the configured read-only L1_2 source, with other-level and random-translation controls; no minimap input"
+  },
+  "implementation": {
+    "code_changed": false,
+    "runtime_save_changed": false,
+    "input": "none",
+    "registration_attempts": [
+      {
+        "run": "runs/20261010T222048.659007Z-slot8-minimap-iteration738",
+        "roi_boxes_relative_to_inset": {
+          "upper_right": [110, 0, 224, 80],
+          "lower_left": [0, 84, 110, 164]
+        },
+        "best_scale": 0.0565,
+        "mean_ncc": 0.763198,
+        "roi_ncc": [0.660654, 0.865742],
+        "source_origin_estimates": [[106.19, 0.0], [0.0, 0.0]],
+        "origin_disagreement_source_px": 106.19,
+        "best_other_level_ncc": 0.277344,
+        "assessment": "Unverified. The upper-right ROI began at x=110, which was not aligned to the 4-pixel downsample grid; this could bias its origin estimate."
+      },
+      {
+        "run": "runs/20261010T222146.197113Z-slot8-minimap-iteration738",
+        "roi_boxes_relative_to_inset": {
+          "upper_right": [112, 0, 224, 80],
+          "lower_left": [0, 84, 108, 164]
+        },
+        "best_scale": 0.058,
+        "scale_sweep": [0.052, 0.058, 0.0005],
+        "best_scale_at_sweep_boundary": true,
+        "mean_ncc": 0.742173,
+        "roi_ncc": [0.707047, 0.777298],
+        "source_origin_estimates": [[137.93, 0.0], [68.97, 68.97]],
+        "origin_disagreement_source_px": 97.53,
+        "best_other_level_ncc": 0.267867,
+        "assessment": "Unverified. Correcting ROI alignment left a roughly 5.7-pixel inset-space origin disagreement; the best scale also sits at the sweep boundary. The two areas match L1_2 texture, but do not establish a unique common transform."
+      }
+    ],
+    "source": {
+      "scene": "L1_2",
+      "asset": "levels.pak resolved through automation.host_paths/host_data, read-only",
+      "native_screenshot": "runs/20261010T220742.074622Z-slot8-ground-move/screenshots/post-input-12s.png",
+      "minimap_screen_box": [800, 0, 1024, 164]
+    },
+    "minimap_target_point": null,
+    "candidate_projection_disposition": "No click coordinate established. Exploratory per-run projections are invalidated by the unresolved common-origin mismatch and must not guide input.",
+    "boundary": "No minimap click, target click, or travel transition was attempted. This is an offline image-registration result only."
+  },
+  "verification": {
+    "primary_result": "Both registration.json outputs report mapping_verified=false; the two disjoint regions produce inconsistent source-origin estimates after the corrected ROI alignment.",
+    "visual_review": "The contact sheets show matching L1_2 local features in both regions; visual correspondence alone does not resolve the global origin.",
+    "controls": "Both attempts compare against l1_3 and l2_2_1; random-translation controls are included in each ROI registration.",
+    "artifacts": [
+      "runs/20261010T222048.659007Z-slot8-minimap-iteration738/registration.json",
+      "runs/20261010T222048.659007Z-slot8-minimap-iteration738/registration-contact-sheet.png",
+      "runs/20261010T222146.197113Z-slot8-minimap-iteration738/registration.json",
+      "runs/20261010T222146.197113Z-slot8-minimap-iteration738/registration-contact-sheet.png"
+    ],
+    "runtime_side_effects": "No game or DXWnd process was launched; the analysis read the configured archive and existing screenshot and wrote only under runs/.",
+    "instrumentation": "none"
+  },
+  "finding": {
+    "classification": "UNVERIFIED_MINIMAP_SOURCE_TRANSFORM",
+    "confidence": "HIGH that the sampled minimap regions contain L1_2 features; insufficient for a unique source-to-inset transform or safe click coordinate.",
+    "playable_boundary": "Travel remains disabled; no minimap coordinate or travel semantics are claimed."
+  },
+  "batch_next": "Iteration 739 (batch 4/8): pivot to one bounded VK_UP camera-pan input from the settled slot8 scene; register pre/post view origins and observe the transition. No minimap or target click."
+}
