@@ -1,0 +1,22 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 634,
+  "milestone": "Registry hash decoded as positional-weighted byte sum; bucket-count oracle open",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 633), iteration 1 of 8",
+    "scope": "static Capstone decode only; no runtime"
+  },
+  "static_proof": {
+    "method": "section-mapped Capstone decode of authoritative Server.dll",
+    "hash_14005834": "strlen; len>=6 path unrolled in 5-char blocks: accumulator += byte[i]*weight[i] with per-position weights stepping +5 per block (add ecx/edx/ebx,5); len<6 path is the simple byte loop at 0x1400591D; final add at 0x14005931 per byte",
+    "algorithm": "h = sum over i of char[i]*w[i] with rotating positional weights; linear, non-cryptographic",
+    "verification_status": "OPEN: bucket = h % nbuckets needs the table size and a known name->bucket pair; neither is statically available. No port consumer needs the hash (ports key by name strings, matching native strcmp fallback semantics)."
+  },
+  "finding": {
+    "classification": "PROVEN_STATIC hash algorithm with byte-backed decode; application unverified",
+    "exact_boundary": "Do not implement the hash in the port without a bucket oracle; name strings remain the port keys.",
+    "confidence": "HIGH for the algorithm."
+  },
+  "next_action": "635+: batch close or a consumer-backed slice; batch counter persisted here."
+}

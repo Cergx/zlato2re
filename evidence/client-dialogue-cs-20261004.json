@@ -10633,5 +10633,13 @@
       "working_tree": "only pre-existing user modifications plus untracked reference/ remain; no batch files left uncommitted"
     },
     "remaining_blocker": "Hash internals, sink+0x1C past-image behavior, outgoing request semantics, Server/player/save effects. Next work needs fresh authorization."
+  },
+  "STATIC_ITERATION634_HASH_ALGO": {
+    "status": "PROVEN_STATIC hash algorithm (positional-weighted sum); bucket oracle open, no port consumer",
+    "iteration": 634,
+    "evidence_file": "evidence/product-iteration-634.json",
+    "evidence_file_sha256": "d5f48263076c8a55c06de81b603f7af5c266edf011967668c38bd5d400af9439",
+    "exact_boundary": "Do not implement the hash in the port without a bucket oracle; name strings remain the port keys.",
+    "next_action": "635+: batch close or a consumer-backed slice; batch counter persisted here."
   }
 }
