@@ -1,0 +1,45 @@
+"""Regression: BLK_TDSC trigger-descriptor decode over real level bytes."""
+import os
+import sys
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+_ROOT = os.path.dirname(HERE)
+if _ROOT not in sys.path:
+    sys.path.insert(0, _ROOT)
+sys.path.insert(0, os.path.join(HERE, '..', 'replay'))
+
+from automation.host_paths import resolve_host_path  # noqa: E402
+from lvl_reader import load_level  # noqa: E402
+from pak_reader import Pak  # noqa: E402
+from tdsc_reader import load_tdsc, tdsc_exits  # noqa: E402
+
+BASE = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+L1_3 = 'levels\\lvl\\l1_3.lvl'
+
+
+class TestTdsc(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.pak = Pak(os.path.join(BASE, 'levels.pak'))
+        cls.records = load_tdsc(cls.pak, L1_3)
+
+    def test_l1_3_walks_23_with_zero_residue(self):
+        self.assertEqual(len(self.records), 23)
+
+    def test_exit_record_matches_legacy_contract(self):
+        exits = tdsc_exits(load_level(self.pak, L1_3))
+        self.assertEqual(len(exits), 1)
+        self.assertEqual(exits[0], (5, 11, -1, 2933, 21,
+                                    'L1_3_T11_exit_to_L1_2'))
+
+    def test_every_record_opens_with_param1_5(self):
+        self.assertTrue(all(rec[0] == 5 for rec in self.records))
+
+    def test_first_record_matches_known_values(self):
+        self.assertEqual(self.records[0], (5, 0, 2033, 1260, 15,
+                                           'L1_3_T0_FILLING'))
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)

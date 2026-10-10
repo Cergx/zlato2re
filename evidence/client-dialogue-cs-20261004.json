@@ -11548,5 +11548,15 @@
     "evidence_file_sha256": "e2c4f00e8379a3d1e10ebf8ff42a4eb408fbffb55639eec86a7fc7b62218a4ec",
     "exact_boundary": "No further runtime probing without a new method; port consolidation is the grounded work.",
     "next_action": "718: rendered exit overlay or adjacent port slice; batch counter persisted here."
+  },
+  "STATIC_ITERATION718_TDSC": {
+    "status": "Implemented exact BLK_TDSC decode with exit-record pin",
+    "iteration": 718,
+    "evidence_file": "evidence/product-iteration-718.json",
+    "evidence_file_sha256": "618ff0735df2618d0c7dfbea7026afa07aaa0f9bffa065ac7ec90b0f764d35b0",
+    "module": "replay/tdsc_reader.py",
+    "module_sha256": "b8f562c031dace091d08d74368ef0819b78fe30b166e1ef5dd08e063c7d8ac0b",
+    "exact_boundary": "Trigger positions recovered as stored; screen/world projection still unclaimed.",
+    "next_action": "719+: overlay or next slice; batch counter continues."
   }
 }

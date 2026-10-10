@@ -1,0 +1,28 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 718,
+  "milestone": "BLK_TDSC decoded exactly: packed 5xu32+bare-name records, 23 walked, exit matches legacy contract",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 716), iteration 2 of 8",
+    "scope": "static binary decode plus regression module; no runtime this iteration"
+  },
+  "implementation": {
+    "module": "replay/tdsc_reader.py",
+    "module_sha256": "b8f562c031dace091d08d74368ef0819b78fe30b166e1ef5dd08e063c7d8ac0b",
+    "test": "tests/test_tdsc.py",
+    "test_sha256": "6f8066fe624e2f9b4f51ce056804f0a057324ae730a4b1432401803d92914456",
+    "runner": "tests/run_all.py",
+    "runner_sha256": "f38337936c88e302a8f827b4df291136c97d33e684d8487175713ae0d6def764",
+    "layout": "[u32 count][records of 5xu32 (param1,param2,x,y,number) + bare word-char name]; param1==5 validated per record; zero residue",
+    "exit": "(5, 11, -1, 2933, 21, 'L1_3_T11_exit_to_L1_2')",
+    "test_results": "4 tests OK; floor registered at 4",
+    "decode_path": "three wrong layouts refuted in-session (NUL-padded-16, pad20, stride-35/40) before the packed form closed exactly"
+  },
+  "finding": {
+    "classification": "PROVEN_STATIC exact decode with regression cover",
+    "exact_boundary": "Trigger positions recovered as stored; screen/world projection still unclaimed.",
+    "confidence": "HIGH."
+  },
+  "next_action": "719+: overlay or next slice; batch counter continues."
+}
