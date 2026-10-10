@@ -1,0 +1,31 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 592,
+  "milestone": "Eight-iteration batch close: verified cleanup, coherent commits, combined report",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 584), iteration 8 of 8 — batch complete, no auto-extension"
+  },
+  "batch_commits": [
+    "2a577d8 Record first native reply submission (585)",
+    "13d32f1 Close native reply-value path (586)",
+    "937b975 Record second native transition evidence (587)",
+    "befc332 Prove second native reply submission (588)",
+    "49ed0ec Land farewell-branch port coverage (589)",
+    "1403781 Map both stage-1 reply branches (590)",
+    "7daa751 Lock branch byte identity (591)"
+  ],
+  "verification": {
+    "owned_runtime_processes": [],
+    "disposable_reset": {"reset": true, "baseline_hashes_match": true, "external_writes": false},
+    "evidence_validator": {"files": 938, "failures": 0},
+    "working_tree": "only pre-existing user modifications plus untracked reference/ remain; no batch files left uncommitted",
+    "dialogue_tests": "12 tests green (6 presentation + 1 sequence + 2 viewer + 1 farewell + 2 identity)"
+  },
+  "combined_progress": {
+    "native_chain": "initial 0x3551 row -> click -> dispatcher id2 (0x31a7) -> stage-1 panel -> row-1 click -> id3 (0x3b2f/0x3583) farewell panel; row-2 click -> id3 (0x31b3/0x31b4/0x3aad) continuation panel. Both branches carry exact host edges, break-time record bytes, and captured panels.",
+    "implementation": "lifecycle sequence, viewer page-path, farewell-branch, and byte-identity regressions, all mutation-verified; new farewell scenario fixture; zero production edits across the batch",
+    "keys": "row->key labels (0x3aad row 1, 0x31ad row 2) remain STRONG_INFERENCE"
+  },
+  "remaining_blocker": "Outgoing network/request semantics of submitted replies unobserved (out of scope throughout); Server/player/quest/save effects of the proven submissions unknown; native 0x31b4-stage continuation and CLEAR-event spark not yet runtime-observed. Next work needs fresh authorization."
+}
