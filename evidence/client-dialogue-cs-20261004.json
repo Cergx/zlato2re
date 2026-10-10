@@ -10909,5 +10909,13 @@
     "module_sha256": "fd51f111eb4f3c7bbb8ed666106f03c33520981f1ba3aced15bed94104a034ec",
     "exact_boundary": "BT_HERO is the final world chunk; interior decode (player position/stats) remains open.",
     "next_action": "657+: next slice; batch counter continues."
+  },
+  "STATIC_ITERATION657_HERO_DIFF": {
+    "status": "PROVEN hero head words and stable-prefix boundary with regression cover",
+    "iteration": 657,
+    "evidence_file": "evidence/product-iteration-657.json",
+    "evidence_file_sha256": "588e6e64d68b338ab4beb36a4640c961fc6c0581c76cfa6208e615f79b35668a",
+    "exact_boundary": "Head words match the 575 serializer header; the interior struct layout remains undecoded.",
+    "next_action": "658+: next slice; batch counter continues."
   }
 }

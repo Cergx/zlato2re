@@ -140,6 +140,25 @@ class TestSaveCorpus(unittest.TestCase):
         length0, _body0 = load_hero(world0)
         self.assertEqual(length0, 2404)
 
+    def test_hero_head_words_and_stable_prefix(self):
+        import struct
+
+        from save_reader import load_hero, load_world
+
+        bodies = {}
+        for number in (0, 7, 9):
+            _magic, world = load_world(read_slot(number))
+            bodies[number] = load_hero(world)[1]
+        # Serializer header words (iteration 575): identical saves share
+        # them, the divergent-checkpoint save does not.
+        self.assertEqual(struct.unpack_from('<3I', bodies[0], 0), (279, 71, 7))
+        self.assertEqual(struct.unpack_from('<3I', bodies[9], 0), (279, 71, 7))
+        self.assertEqual(struct.unpack_from('<3I', bodies[7], 0), (275, 70, 3))
+        # Slots 0/9 (same checkpoint) share the full [0:1864] prefix and
+        # differ only in the volatile tail zone.
+        self.assertEqual(bodies[0][:1864], bodies[9][:1864])
+        self.assertNotEqual(bodies[0][1864:], bodies[9][1864:])
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

@@ -1,0 +1,25 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 657,
+  "milestone": "Hero body interior mapped: serializer head words pinned, stable [0:1864] prefix vs volatile tail",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 652), iteration 5 of 8",
+    "scope": "static diff census plus one regression test; no runtime this iteration"
+  },
+  "implementation": {
+    "test": "tests/test_save_corpus.py",
+    "test_sha256": "6ba1fd156905e3d100225336a57de5eda9634b8fa4ebcf24e10b8e7ccb9ad454",
+    "runner": "tests/run_all.py",
+    "runner_sha256": "f48a08397bc44732a457ec9ac30e0242fce8075fc6c7ab18c2eaf1da314d2c30",
+    "diff_census": {"slots_0_9_shared_prefix": 1864, "slots_0_9_diffs": "57 bytes all at 1864+", "slots_4_5_diffs": "389 bytes over 7272", "head_words_0_9": [279, 71, 7], "head_words_7": [275, 70, 3]},
+    "test_results": "save corpus 13 tests OK (floor raised 12 to 13)",
+    "no_speculation": "regions labelled stable/volatile by observation; no field semantics claimed"
+  },
+  "finding": {
+    "classification": "PROVEN_STATIC diff census with regression cover",
+    "exact_boundary": "Head words match the 575 serializer header; the interior struct layout remains undecoded.",
+    "confidence": "HIGH."
+  },
+  "next_action": "658+: next slice; batch counter continues."
+}
