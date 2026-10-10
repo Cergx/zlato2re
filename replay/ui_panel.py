@@ -197,6 +197,56 @@ def render_script_ui_preview(scripts_pak, engine_resources, script_name,
     return image
 
 
+def render_gpanel_static_layer(scripts_pak, engine_resources, scale=1):
+    """Render bottom-band gpanel geometry/art as a transparent PORT_ONLY layer.
+
+    Only OBJECT_VISIBLE=TRUE entries beginning at screen y=630 or lower are
+    included. The first exact-size declared bitmap is an asset sample, not a
+    recovered active image state. Image-state selection, dynamic slider
+    values/positions, transparency/color-key rules, and native stacking remain
+    UNKNOWN.
+    """
+    import io
+    from PIL import Image, ImageDraw
+
+    if (not isinstance(scale, int) or isinstance(scale, bool)
+            or scale < 1):
+        raise ValueError('scale must be a positive integer')
+    objects = load_ui(scripts_pak, 'gpanel_new.scr')
+    layer = Image.new('RGBA', (1024, 768), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(layer)
+    resource_names = {key.casefold(): key for key in engine_resources.by_name}
+    art_fields = ('IMAGE_BASE', 'IMAGE_LIGHTED', 'IMAGE_PRESSED',
+                  'IMAGE_ADDITIONAL')
+    for obj in objects:
+        if obj.get('OBJECT_VISIBLE') != 'TRUE':
+            continue
+        x, y, width, height = rect_of(obj)
+        if y < 630 or width <= 0 or height <= 0:
+            continue
+        reference = next((obj.get(field, '').strip()
+                          for field in art_fields
+                          if obj.get(field, '').strip()), '')
+        rendered = False
+        if reference:
+            key = resource_names.get((reference + '.bmp').casefold())
+            if key is None:
+                raise KeyError(reference + '.bmp')
+            art = Image.open(
+                io.BytesIO(engine_resources.read(key))).convert('RGBA')
+            if art.size == (width, height):
+                layer.paste(art, (x, y))
+                rendered = True
+        if not rendered:
+            draw.rectangle((x, y, x + width - 1, y + height - 1),
+                           outline=(210, 180, 90, 255), width=1)
+
+    if scale != 1:
+        layer = layer.resize((layer.width // scale, layer.height // scale),
+                             Image.NEAREST)
+    return layer
+
+
 def render_trade_preview(scripts_pak, engine_resources, scale=2):
     """Render trade.scr as a static resource preview, not native trade."""
     return render_script_ui_preview(

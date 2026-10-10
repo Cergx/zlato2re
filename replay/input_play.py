@@ -124,6 +124,16 @@ def compose_with_dialogue(scene, player, sprite, lines, scale=1,
     return img
 
 
+def _overlay_static_hud(frame, hud_layer):
+    """Apply a declared-art PORT_ONLY layer; this is not native compositing."""
+    if hud_layer is None:
+        return frame
+    from PIL import Image
+    if hud_layer.size != frame.size:
+        hud_layer = hud_layer.resize(frame.size, Image.Resampling.NEAREST)
+    result = Image.alpha_composite(
+        frame.convert('RGBA'), hud_layer.convert('RGBA'))
+    return result.convert(frame.mode)
 
 
 def _ui_font(size=18):
@@ -208,7 +218,19 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         steps = (REACH + 24) // Player.STEP
         start = (port_only_seed['x'] + steps * Player.STEP,
                  port_only_seed['y'])
-    sprite = _player_sprite()
+    static_hud_layer = None
+    engine_resources = None
+    if not port_only_mode and scene.name.casefold() == 'l1_3':
+        from pak_reader import Pak
+        from ui_panel import render_gpanel_static_layer
+        if scripts_pak is None:
+            from scene_render import _appearance_paks
+            scripts_pak, _unused_persons = _appearance_paks()
+        engine_resources = Pak(
+            os.path.join(pak_data_dir(), 'engineres.pak'))
+        static_hud_layer = render_gpanel_static_layer(
+            scripts_pak, engine_resources)
+    sprite = _player_sprite(engine_resources)
     player = Player(scene, start[0], start[1])
     state = {
         'done': False, 'dialogue_index': None, 'port_only_active': False,
@@ -252,6 +274,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             text=('RECORD_BACKED / LIMITED: captured path 0x3551 -> phrase '
                   '0x31A7, then 0x31AD -> phrase 0x31B3 only. Stage-2 '
                   'replies and dialogue VM/state behavior are unsupported.'),
+            wraplength=max(260, frame_width)).pack()
+    if static_hud_layer is not None:
+        tkinter.Label(
+            root,
+            text=('PORT_ONLY HUD: gpanel_new.scr bottom-band geometry '
+                  '(object top >= 630) and first exact-size declared bitmap '
+                  'per visible object. This is an asset preview, not an active '
+                  'native state. Dynamic values/slider positions, button hit '
+                  'tests/actions, and native transparency/stacking are '
+                  'unsupported; no saved-state parity is claimed.'),
             wraplength=max(260, frame_width)).pack()
 
     inventory_status_label = tkinter.Label(
@@ -730,6 +762,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 speaker=page['speaker'])
         else:
             img = compose(scene, player, sprite, scale)
+        img = _overlay_static_hud(img, static_hud_layer)
         if state['inventory_visible']:
             panel = inventory_preview_image()
             max_width = max(1, img.width - 16)
@@ -744,9 +777,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             y = max(0, img.height - panel.height - 8)
             img.paste(panel, (x, y))
         if not state['inventory_visible']:
-            overlay_y = (
-                8 if index is None and not state['port_only_active']
-                else img.height - 20)
+            if index is None and not state['port_only_active']:
+                overlay_y = 8
+            elif static_hud_layer is not None:
+                overlay_y = min(img.height - 20, dialogue_box[3] + 4)
+            else:
+                overlay_y = img.height - 20
             overlay = (
                 'PORT_ONLY/UNSUPPORTED — arrows: debug step / Run: approach / Q: quit'
                 if port_only_mode else
@@ -917,13 +953,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     root.focus_force()
     output_dir = _project_output_dir(out_dir)
     os.makedirs(output_dir, exist_ok=True)
-    compose(scene, player, sprite, scale).save(
-        os.path.join(output_dir, 'play_start.png'))
+    _overlay_static_hud(
+        compose(scene, player, sprite, scale), static_hud_layer).save(
+            os.path.join(output_dir, 'play_start.png'))
     refresh()
     root.mainloop()
     final_frame = holder.get('frame')
     if final_frame is None:
-        final_frame = compose(scene, player, sprite, scale)
+        final_frame = _overlay_static_hud(
+            compose(scene, player, sprite, scale), static_hud_layer)
     final_frame.save(os.path.join(output_dir, 'play_last.png'))
     return player
 

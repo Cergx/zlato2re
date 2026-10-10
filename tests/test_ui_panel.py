@@ -222,6 +222,42 @@ class TestUiPanel(unittest.TestCase):
                           rect[1] + rect[3])).tobytes(),
             expected.tobytes())
 
+    def test_gpanel_static_layer_uses_declared_art_and_skips_dynamic_state(self):
+        """The PORT_ONLY HUD uses script geometry without assigning slider values."""
+        import io
+        from PIL import Image
+        from pak_reader import Pak
+        from ui_panel import (load_ui, rect_of,
+                              render_gpanel_static_layer)
+
+        scripts = scripts_pak()
+        resources = Pak(os.path.join(BASE, 'engineres.pak'))
+        layer = render_gpanel_static_layer(scripts, resources)
+        self.assertEqual(layer.size, (1024, 768))
+        self.assertEqual(layer.mode, 'RGBA')
+
+        button = next(o for o in load_ui(scripts, 'gpanel_new.scr')
+                      if o.get('OBJECT_ID') == '1')
+        x, y, width, height = rect_of(button)
+        expected = Image.open(io.BytesIO(resources.read(
+            'engineres\\gpanel\\but1.bmp'))).convert('RGBA')
+        self.assertEqual(
+            layer.crop((x, y, x + width, y + height)).tobytes(),
+            expected.tobytes())
+
+        # Invisible status-bar controls are omitted, not assigned a display state.
+        hidden = (804, 531)
+        self.assertEqual(layer.getpixel(hidden)[3], 0)
+
+        # The dynamic slider above the HUD band is omitted entirely; no knob or
+        # value is guessed from the mismatched image/track dimensions.
+        self.assertEqual(layer.getpixel((745, 546))[3], 0)
+        self.assertEqual(layer.getpixel((755, 616))[3], 0)
+
+        # A visible image-less HUD control contributes only its declared rect.
+        self.assertEqual(layer.getpixel((17, 674)), (210, 180, 90, 255))
+        self.assertEqual(layer.getpixel((45, 700))[3], 0)
+
     def test_inventory_preview_keeps_art_samples_out_of_slots(self):
         from PIL import ImageChops, ImageStat
         from pak_reader import Pak

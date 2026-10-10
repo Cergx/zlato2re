@@ -91,6 +91,18 @@ class RenderDebugRegression(unittest.TestCase):
         found = sum(1 for px in img.getdata() if px == DEBUG_MARK)
         self.assertGreater(found, 0, 'compose(debug=True) drew no markers')
 
+    def test_static_hud_overlay_preserves_uncovered_scene_pixels(self):
+        from input_play import _overlay_static_hud
+
+        scene = Image.new('RGB', (8, 6), (20, 40, 60))
+        layer = Image.new('RGBA', (8, 6), (0, 0, 0, 0))
+        layer.putpixel((2, 3), (200, 150, 100, 255))
+        result = _overlay_static_hud(scene, layer)
+
+        self.assertEqual(result.getpixel((2, 3)), (200, 150, 100))
+        self.assertEqual(result.getpixel((0, 0)), (20, 40, 60))
+        self.assertEqual(scene.getpixel((2, 3)), (20, 40, 60))
+
     def test_debug_render_does_draw_markers(self):
         """CONTROL - proves the marker path still works and the test above is not
         passing simply because the markers stopped being drawn at all."""

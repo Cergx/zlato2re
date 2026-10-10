@@ -26,6 +26,17 @@ selectable, and this viewer remains `RECORD_BACKED / LIMITED`, not a dialogue
 VM. Other reply branches and dialogue VM/state behavior are unsupported. `D`
 replays the initial page; “Quit viewer” (or `Q`) exits.
 
+The `l1_3` viewer also shows a static `PORT_ONLY` HUD layer from
+`scripts\\ui\\gpanel_new.scr`: visible bottom-band objects with script top
+coordinates `>= 630`, their recovered rectangles, and the first exact-size
+declared bitmap as an asset sample. Image-state selection and mismatched
+dynamic control art (including slider position/value) are omitted. The
+viewer’s opaque bitmap placement and rectangle outlines are not native
+transparency, stacking, hit-test, or action semantics. The native slot0
+post-load capture is a visual reference only; this is not saved-state parity
+and does not conflate slot0/L1_3 with slot1/RL_5. `l93_4` remains
+`PORT_ONLY` and does not receive this HUD layer.
+
 `python -m replay.input_play --play l93_4` exposes the existing PORT_ONLY
 outside-to-placement walk and level-wide text-candidate panel. In either mode,
 `V` or “Show inventory preview (PORT_ONLY)” toggles a static `inv_gui.scr`

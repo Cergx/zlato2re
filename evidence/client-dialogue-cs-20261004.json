@@ -7979,5 +7979,101 @@
       "replay/ui_panel.py",
       "replay/input_play.py::compose"
     ]
+  },
+  "PRODUCT_ITERATION_572_STATIC_GPanel_HUD": {
+    "iteration": 572,
+    "status": "PORT_ONLY static presentation integrated; native HUD state and semantics unsupported",
+    "scope": "Integrate the parsed gpanel_new.scr resource geometry/art into the l1_3 resource viewer. No GoldenLand/DXWnd launch and no gameplay RE.",
+    "implementation": {
+      "source": "replay/ui_panel.py::render_gpanel_static_layer",
+      "viewer": "replay/input_play.py::play",
+      "selection": "Only OBJECT_VISIBLE=TRUE objects whose script rect top y >= 630; first declared image field is sampled only when its bitmap exactly matches the declared rectangle; otherwise draw a geometry outline.",
+      "composition": "Transparent RGBA layer over the scaled l1_3 scene/dialogue frame; l93_4 PORT_ONLY mode is excluded."
+    },
+    "fidelity_limits": [
+      "The y>=630 band is a bounded presentation subset, not a claim that the whole native HUD was reconstructed.",
+      "Image-state precedence, active values, slider positions, button actions/hit tests, native transparency/color-key/stacking, and native compositing remain UNKNOWN/unsupported.",
+      "Slot0 L1_3 post-load screenshot is a visual reference only; no saved-state parity is claimed, and slot0/L1_3 is not conflated with slot1/RL_5."
+    ],
+    "preserved": [
+      "l1_3 record-backed Kotar checkpoints 0x3551 -> 0x31A7 and 0x31AD -> phrase 0x31B3",
+      "l93_4 heuristic interaction remains PORT_ONLY and does not receive this HUD layer",
+      "inventory preview remains empty; ownership/equipment/selection/click semantics remain UNKNOWN"
+    ],
+    "gui_smoke": {
+      "run_id": "20261010T054306.920469Z-iter572-gpanel-hud",
+      "manifest": "runs/20261010T054306.920469Z-iter572-gpanel-hud/gui-smoke.json",
+      "mode": "RECORD_BACKED / LIMITED with PORT_ONLY static HUD layer",
+      "backend": "Pillow ImageGrab desktop window bounds",
+      "window_title": "zlato2re port viewer — l1_3 [RECORD_BACKED / LIMITED]",
+      "observed": [
+        "Initial l1_3 real-resource viewer frame visibly includes the bottom-band HUD art/geometry and usable viewer controls.",
+        "Stage-1 Kotar dialogue and captured reply text Я слушаю. are visible.",
+        "Stage-2 captured dialogue and reply text Да, конечно. Продолжайте, учитель. are visible.",
+        "Quit viewer control invoked; viewer main loop returned cleanly."
+      ],
+      "screenshots": {
+        "initial-window": {
+          "path": "runs/20261010T054306.920469Z-iter572-gpanel-hud/initial-window.png",
+          "dimensions": [
+            600,
+            808
+          ],
+          "sha256": "2a44c8e048530065a78daeede6d95b9a746423e6fd343b0283be2e1ae065f4d7"
+        },
+        "stage1-kotar": {
+          "path": "runs/20261010T054306.920469Z-iter572-gpanel-hud/stage1-kotar.png",
+          "dimensions": [
+            600,
+            841
+          ],
+          "sha256": "031301fe2f3df5d1b722232274f0f59f4d825fb361be3ee36ceb558be000739b"
+        },
+        "stage2-kotar": {
+          "path": "runs/20261010T054306.920469Z-iter572-gpanel-hud/stage2-kotar.png",
+          "dimensions": [
+            600,
+            841
+          ],
+          "sha256": "404e496cc6b3fbe422d30d31ea1bd661084349589663cd52301a0afbb3f9ca5b"
+        }
+      },
+      "clean_exit": true,
+      "native_game_launched": false
+    },
+    "verification": {
+      "focused": {
+        "tests/test_ui_panel.py": "PASS, 14 tests",
+        "tests/test_render_debug.py": "PASS, 7 tests"
+      },
+      "full_suite": {
+        "command": "python tests/run_all.py",
+        "result": "PASS, 177 tests",
+        "wall_time_seconds": 216.58
+      },
+      "evidence_validation": {
+        "command": "python tools/validate_evidence.py",
+        "result": "PASS, 926 evidence files; 0 failures"
+      }
+    },
+    "next_product_gap": {
+      "capability": "Native player movement; the viewer currently offers only PORT_ONLY heuristic walking and recorded checkpoint playback.",
+      "question": "From the same restored slot0 L1_3 screen, does exactly one right-button press/release at client (376,266) move the avatar relative to fixed world landmarks, unlike the already observed left-button camera pan at that point?",
+      "bounded_method": "Use the existing screenshot-gated disposable lifecycle; observe the host right-press/release flags as a positive input control, capture renderable pre/post client frames, and compare avatar coordinates relative to fixed scene landmarks.",
+      "stop_condition": "One right-button attempt only. If the input edge is confirmed but no independent avatar displacement/direct movement contract is observed, leave native movement unresolved and require new direct input/state evidence before reopening; do not recurse through callers/vtables.",
+      "prior_control": "AUTONOMOUS_RE_STATE.md records that the left floor action at client (376,266) pans the camera while the player remains anchored; evidence/client-dialogue-cs-20261004.json#RUNTIME__CLIENT_DIRECT_MOUSE_EDGE_CONSUMER_20261009 records the right-button host edge fields but does not identify their world-action consumer."
+    },
+    "derived_from": [
+      "AUTONOMOUS_RE_STATE.md#Current-NEXT",
+      "replay/ui_panel.py",
+      "replay/input_play.py",
+      "replay/README.md",
+      "tests/test_ui_panel.py",
+      "tests/test_render_debug.py",
+      "runs/20261010T001549.949008Z-iter566-slot0-load/screenshots/04-post_load_repeat.png (visual reference only)",
+      "evidence/client-dialogue-cs-20261004.json#PRODUCT_ITERATION_571_INVENTORY_BOUNDARY",
+      "evidence/client-dialogue-cs-20261004.json#RUNTIME__CLIENT_DIRECT_MOUSE_EDGE_CONSUMER_20261009",
+      "evidence/client-cursor-table-20261003.json"
+    ]
   }
 }
