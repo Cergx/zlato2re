@@ -1,0 +1,26 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 589,
+  "milestone": "Farewell-branch port coverage: new scenario fixture plus lifecycle/SDB/screenshot regression with RED/GREEN proof",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 584), iteration 5 of 8",
+    "scope": "static fixture + regression only; no native launch, no viewer changes"
+  },
+  "contract": {
+    "new_fixture": "evidence/scenarios/kotar-farewell-0x3b2f.json (PROVEN_RUNTIME record id3 0x3b2f/0x3583, transition screenshot, visible text, speaker)",
+    "new_test": "tests/test_dialogue_farewell_branch.py",
+    "pinned": ["record decodes to id3/phrase 0x3b2f/count 1", "keys resolve to non-heuristic SDB text with consistent speaker", "stage-1 then farewell drives DISPLAYED/DISPLAYED with caches at 3/3", "transition screenshot sha256 identity"],
+    "gameplay_vs_playback": "Pins state handling (lifecycle transitions on native bytes) plus record-backed text resolution, not pixel output. Viewer page wiring intentionally untouched (smoke pins 4 pages)."
+  },
+  "verification": {
+    "result_green": "1 test OK; full dialogue set now 10 tests OK",
+    "mutation_red": "fixture reply key 0x3583->0x3551: test ERRORED as required; fixture restored, GREEN re-proven",
+    "changed_surface": "one new fixture + one new test; zero production source edits"
+  },
+  "finding": {
+    "classification": "PROVEN_STATIC farewell-branch coverage with observing regression (native-byte-driven, mutation-verified)",
+    "confidence": "HIGH for the branch bytes, text, lifecycle, and screenshot identity."
+  },
+  "next_action": "Remaining batch per live outcome; native 0x31ad-branch continuation and deeper spine slices stay open."
+}

@@ -1,0 +1,34 @@
+{
+  "status": "PROVEN_RUNTIME",
+  "scope": "RECORD_BACKED / LIMITED: one observed branch transition (stage-1 reply row 1 -> farewell); not VM/state execution",
+  "derived_from": [
+    "evidence/client-dialogue-cs-20261004.json#RUNTIME_ITERATION587_STAGE1_REPLY1",
+    "evidence/client-dialogue-cs-20261004.json#RUNTIME_ITERATION588_STAGE1_PROVEN"
+  ],
+  "run_id": "iteration588-stage1-proven",
+  "record": {
+    "record_prefix_hex": "030000002f3b0000010000000200000010000000",
+    "reply_entries_hex": "83350000",
+    "record_ptr": "0x1af184",
+    "phrase_key": "0x3b2f",
+    "reply_keys_offered": ["0x3583"],
+    "selected_reply_key": null,
+    "prior_selection": {
+      "input": "DRAG at client (255,678), stage-1 reply row 1 (presumed key 0x3aad by geometry and branch novelty)",
+      "host_edges": "exactly one WM_LBUTTONDOWN/UP pair at (255,678)",
+      "stage1_record": "02000000a7310000020000000200000010000000 + ad3a0000ad310000 (id2 phrase 0x31a7)"
+    },
+    "selection_transition": {
+      "transition_verified": true,
+      "screenshot": "runs/iteration588-stage1-proven/screenshots/second-click-10.0s.png",
+      "screenshot_sha256": "a7ead79e35e59133370f3426561d20d61b0037ba0ff81668fb260a2b365a905f",
+      "panel_band_mean": 142.9
+    }
+  },
+  "visible_text": [
+    "Хм... Какой ты нетерпеливый. Короче говоря, тебе надо будет найти проход в Марвию, а в Марвии - чародея Шурба-Хала. Светлые Боги приказали мне отдать тебе браслет Алдана - вот он, держи. Кроме тебя мы послали Сигера, Гертрангера и Молчуна. Может быть, ты встретишься с ними. А теперь - удачи тебе, Вертас. Пусть твой путь будет легким.",
+    "1. Прощайте."
+  ],
+  "speaker": "Верховный Жрец Котар",
+  "sdb_backed": true
+}

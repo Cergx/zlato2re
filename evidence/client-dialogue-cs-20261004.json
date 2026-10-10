@@ -10083,5 +10083,15 @@
     "run_manifest_sha256": "a4931954480f38861665f806c097e3d341142a22d049b4e2decba9da9a40b5c8",
     "exact_boundary": "Both clicks carry exact host DOWN/UP pairs; both records carry exact persisted break-time bytes; both panels are captured. The reply-1/0x3aad key assignment rests on row geometry plus branch novelty (0x31ad branch leads to fixture id3 0x31b3, this led to 0x3b2f) — STRONG_INFERENCE for the key label, PROVEN for the transition itself.",
     "next_action": "Branch-complete chain available for port scenario coverage; next grounded work per remaining batch."
+  },
+  "IMPL_ITERATION589_FAREWELL_BRANCH": {
+    "status": "PROVEN_STATIC farewell-branch coverage with observing regression",
+    "iteration": 589,
+    "evidence_file": "evidence/product-iteration-589.json",
+    "evidence_file_sha256": "fa991130a3e3c4cb2b7df39a47eaba0df4b4446279723e095517ebe14950f716",
+    "new_fixture": "evidence/scenarios/kotar-farewell-0x3b2f.json",
+    "new_test": "tests/test_dialogue_farewell_branch.py",
+    "verification": "1 test OK; full dialogue set now 10 tests OK",
+    "next_action": "Remaining batch per live outcome; native 0x31ad-branch continuation and deeper spine slices stay open."
   }
 }
