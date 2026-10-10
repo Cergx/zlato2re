@@ -1,0 +1,22 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 614,
+  "milestone": "D_Answer dispatch decoded: answer ref enqueued into the +0x2C4 list via small-object alloc",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 612), iteration 2 of 8",
+    "scope": "static Capstone decode only; no runtime"
+  },
+  "static_proof": {
+    "method": "section-mapped Capstone decode of authoritative Server.dll via tools/pe_map.py va2off",
+    "target_14043CF8": "push ebx; mov ebx,ecx; call 0x140057CC(1,8,0,0) -> EAX (small-object alloc); [EAX]=0, [EAX+4]=[esp+8] (the pushed [0x14089740] answer ref from D_Answer); walk [ebx+0x2C4] list to tail (or head-store if empty); [tail]=EAX; ret 4. Bytes: 53 8bd9 33c0 50 50 6a01 6a08 e8c41afcff ....",
+    "chain": "script D_Answer(id 0x1000006) -> handler 0x1403FC9C gate -> 0x14043CF8(answer ref) appends node to +0x2C4 queue",
+    "conclusion": "Server-side answer handling terminates in a queue append, not in direct Client writes — consistent with the host draining the queue toward type-12 emission. The +0x2C4 drain site is the next link."
+  },
+  "finding": {
+    "classification": "PROVEN_STATIC answer-enqueue decode with byte-backed proof",
+    "exact_boundary": "Queue drain site (+0x2C4 readers) and 0x140057CC allocator identity are not decoded; no claim linking this queue to event-13 bytes.",
+    "confidence": "HIGH for the enqueue mechanics."
+  },
+  "next_action": "615+: find +0x2C4 queue readers (drain path toward host emission)."
+}

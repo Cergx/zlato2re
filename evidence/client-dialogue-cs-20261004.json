@@ -10396,5 +10396,13 @@
     "evidence_file_sha256": "495f7bd704b152465e60fa5d4edc472ff94d3389b32212eb4abd3f3e45dc9f27",
     "exact_boundary": "Handler bodies past the gate (0x14043CF8 target, global semantics) are not decoded; no claim that native clicks reach D_Answer without a script call.",
     "next_action": "614+: decode 0x14043CF8 or trace script-side D_Answer invocation; batch counter persisted here."
+  },
+  "STATIC_ITERATION614_ANSWER_ENQUEUE": {
+    "status": "PROVEN_STATIC: D_Answer dispatch appends answer-ref node to +0x2C4 queue",
+    "iteration": 614,
+    "evidence_file": "evidence/product-iteration-614.json",
+    "evidence_file_sha256": "129b8913a0228f9b07573237502c77dda6e3f0560424f476e3873c2e85df293e",
+    "exact_boundary": "Queue drain site (+0x2C4 readers) and 0x140057CC allocator identity are not decoded; no claim linking this queue to event-13 bytes.",
+    "next_action": "615+: find +0x2C4 queue readers (drain path toward host emission)."
   }
 }
