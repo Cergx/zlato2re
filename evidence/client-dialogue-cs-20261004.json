@@ -11620,5 +11620,15 @@
     },
     "remaining_open": "combat; ruler function; travel-exit runtime walking; reply effects; trade entry; TDSC variant layouts",
     "next_action": "none authorized; batch complete, no auto-extension."
+  },
+  "STATIC_ITERATION725_DOTNAMES": {
+    "status": "Implemented dotted-name TDSC decode; corpus 172-exact/3-variant",
+    "iteration": 725,
+    "evidence_file": "evidence/product-iteration-725.json",
+    "evidence_file_sha256": "5cb1bf7cf4b0e214247602719a1d401f4240084d1d1f4998fd29daa798bc9844",
+    "module": "replay/tdsc_reader.py",
+    "module_sha256": "78bf4260aa33932ec3d63a9547517a41eb66cad1398c56e181cff3014c5f0994",
+    "exact_boundary": "10 more levels decode; 3 layouts still differ (header magic).",
+    "next_action": "726+: next slice; batch counter persisted here."
   }
 }

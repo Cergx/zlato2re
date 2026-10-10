@@ -18,22 +18,12 @@ BASE = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
 L1_3 = 'levels\\lvl\\l1_3.lvl'
 
 # Levels whose BLK_TDSC does not follow the packed 5xu32+bare-name
-# layout (different header magic or trailing bytes). Any change to
-# this set fails the corpus test for review.
+# layout (different header magic). Dotted names (L29_2.T05_...) decode
+# since iteration 725. Any change to this set fails for review.
 KNOWN_VARIANTS = [
-    'levels\\lvl\\l10_2.lvl',
-    'levels\\lvl\\l10_2_1.lvl',
-    'levels\\lvl\\l10_5.lvl',
     'levels\\lvl\\l12_1.lvl',
-    'levels\\lvl\\l14_1.lvl',
-    'levels\\lvl\\l14_3.lvl',
-    'levels\\lvl\\l15.lvl',
-    'levels\\lvl\\l21_2.lvl',
     'levels\\lvl\\l28_1.lvl',
-    'levels\\lvl\\l29_2.lvl',
     'levels\\lvl\\l35.lvl',
-    'levels\\lvl\\tl26.lvl',
-    'levels\\lvl\\tl33.lvl',
 ]
 
 
@@ -72,7 +62,7 @@ class TestTdsc(unittest.TestCase):
                 exact += 1
             except Exception:
                 variant.append(key)
-        self.assertEqual(exact, 162)
+        self.assertEqual(exact, 172)
         self.assertEqual(variant, KNOWN_VARIANTS)
 
 

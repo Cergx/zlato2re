@@ -1,0 +1,25 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 725,
+  "milestone": "TDSC dotted names decode: corpus exact 162 to 172, variants 13 to 3",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 724), iteration 1 of 8",
+    "scope": "static reader fix plus pin update; no runtime this iteration"
+  },
+  "implementation": {
+    "module": "replay/tdsc_reader.py",
+    "module_sha256": "78bf4260aa33932ec3d63a9547517a41eb66cad1398c56e181cff3014c5f0994",
+    "test": "tests/test_tdsc.py",
+    "test_sha256": "2a758a618a3bb111c3b9c734ca888f7cf5afb34e995ae240807d6e295e953b57",
+    "change": "name scan admits dots (L29_2.T05_doroga...); param1==5 validation keeps it exact",
+    "remaining_variants": ["levels/lvl/l12_1.lvl", "levels/lvl/l28_1.lvl", "levels/lvl/l35.lvl"],
+    "test_results": "tdsc 5 tests OK (count unchanged)"
+  },
+  "finding": {
+    "classification": "IMPLEMENTATION repair with consumer (TDSC reader)",
+    "exact_boundary": "10 more levels decode; 3 layouts still differ (header magic).",
+    "confidence": "HIGH."
+  },
+  "next_action": "726+: next slice; batch counter persisted here."
+}

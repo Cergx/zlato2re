@@ -14,8 +14,10 @@ import struct
 from lvl_reader import LvlError, load_level
 
 RECORD_HEAD = struct.Struct('<2I2iI')
+# Names may contain dots (L29_2.T05_doroga...); the per-record param1==5
+# validation keeps the scan exact (172/175 levels, iteration 725).
 _WORD = frozenset(b'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
-                  b'abcdefghijklmnopqrstuvwxyz0123456789_')
+                  b'abcdefghijklmnopqrstuvwxyz0123456789_.')
 
 
 def read_tdsc(level):
