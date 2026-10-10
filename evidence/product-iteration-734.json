@@ -1,0 +1,35 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 734,
+  "milestone": "Save-slot packaged-scene previews now overlay source-coordinate TDSC triggers/exits and SDSc statics",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "up to eight additional iterations authorized; iteration 2 of 8",
+    "scope": "portable Tk viewer smoke only; no GoldenLand/DXWnd launch or live-game input"
+  },
+  "implementation": {
+    "files": ["replay/render_exits.py", "replay/input_play.py", "tests/test_render_exits.py"],
+    "contract": "The save browser still labels scene candidates STRONG_INFERENCE and preview content as packaged resources only. Green markers are TDSC transition-resource candidates, red markers other TDSC triggers, blue markers SDSc statics. Source-pixel coordinates are projected by the scene preview scale; this does not establish saved position, walkability, or a native travel handoff.",
+    "output": "The saved preview PNG now includes the same overlay shown in the Tk PhotoImage."
+  },
+  "verification": {
+    "unit_test": "python tests/test_render_exits.py — 6 tests passed, including scaled source-coordinate placement; existing L1_2 ten-exit boundary retained",
+    "syntax": "python -m py_compile replay/render_exits.py replay/input_play.py tests/test_render_exits.py — passed",
+    "tk_smoke": "runs/iteration734-exit-preview/tk-smoke.json",
+    "tk_smoke_status": "COMPLETED; opened actual viewer, browsed read-only saves, selected slot8.sav / L1_2, enabled and opened packaged-scene preview, checked its caveat text, captured actual desktop, closed preview/save browser, and exited using Quit viewer",
+    "preview_image": "runs/iteration734-exit-preview/save-scene-preview.png",
+    "preview_image_sha256": "66f56d8ea20861078af88f46d00d1dc94324c62bf3c4dc8ed0f1d0754954c494",
+    "preview_image_dimensions": [806, 588],
+    "desktop_capture": "runs/iteration734-exit-preview/tk-desktop.png",
+    "desktop_capture_sha256": "c9c7eb7d7fc0c325c496c42a08c1ddbc3a597f06a85fecefc5367f49ccdd6a77",
+    "desktop_capture_dimensions": [1920, 1080],
+    "observed_marker_pixels": {"green_exit_color": 39, "red_trigger_color": 184, "blue_static_color": 104, "note": "pixel counts in rendered output, not record or marker counts"},
+    "cleanup": "Viewer process returned after its own Quit control; no game processes or instrumentation were launched."
+  },
+  "finding": {
+    "classification": "PROVEN_PORTABLE_UI_INTEGRATION",
+    "exact_boundary": "The actual Tk window displayed the L1_2 packaged scene with TDSC/SDSc coordinates and explicit STRONG_INFERENCE/PORT_ONLY caveats. It does not prove the save's actual world position or a usable native transition.",
+    "confidence": "HIGH for the rendered overlay and smoke; native movement/travel remains UNKNOWN."
+  },
+  "batch_next": "Iteration 735; 6 of the 8 authorized iterations remain. No auto-extension."
+}

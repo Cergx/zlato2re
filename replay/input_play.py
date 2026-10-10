@@ -532,6 +532,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         from tkinter import ttk
         from pak_reader import Pak
         from save_browser import configured_save_slots
+        from render_exits import load_exit_markers, overlay_exit_markers
         from scene_render import _appearance_paks, load_scene, render
         from ui_panel import render_save_load_preview
 
@@ -629,15 +630,22 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 output_dir, 'save-scene-preview.png')
             render(preview_scene, rendered_path, scale=scale)
             preview_image = Image.open(rendered_path).convert('RGB')
+            dots, statics = load_exit_markers(levels_pak, candidate.lower())
+            overlay_exit_markers(preview_image, dots, statics, scale=scale)
+            preview_image.save(rendered_path)
 
             preview_window = tkinter.Toplevel(window)
             preview_window.title(
-                'Packaged scene preview — PORT_ONLY / not saved state')
+                'Packaged scene preview + coordinates — PORT_ONLY')
             tkinter.Label(
                 preview_window,
-                text=('PORT_ONLY: packaged resource scene %s only; this does '
-                      'not reconstruct saved position, changed actors, '
-                      'inventory, or world state.' % candidate),
+                text=('PORT_ONLY: packaged resource scene %s only; green '
+                      'TDSC transition-resource candidates, red other TDSC '
+                      'triggers, blue SDSc statics. Markers project stored '
+                      'source-pixel coordinates onto this scaled preview; '
+                      'not saved position, walkability, or a verified '
+                      'travel handoff. Scene candidate remains '
+                      'STRONG_INFERENCE.' % candidate),
                 justify='left', wraplength=1000).pack(
                     anchor='w', padx=8, pady=(8, 4))
             photo = ImageTk.PhotoImage(preview_image, master=preview_window)

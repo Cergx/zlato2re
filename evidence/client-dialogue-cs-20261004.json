@@ -11722,5 +11722,18 @@
       "BATCH_CLOSE_ITERATION692"
     ],
     "next_action": "Do not repeat the slot8 reply click route after two equivalent missing-precondition attempts. Choose a different grounded playable-spine task; no watch-then-click retry."
+  },
+  "PORT_ITERATION734_SAVE_EXIT_OVERLAY": {
+    "status": "PROVEN_PORTABLE_UI_INTEGRATION; no native travel semantics claimed",
+    "iteration": 734,
+    "evidence_file": "evidence/product-iteration-734.json",
+    "evidence_file_sha256": "36dd59e647ead43486f090f2f7de214e25ab1373ba8c7f6536bc69fac2b4b85e",
+    "run_id": "iteration734-exit-preview",
+    "smoke_manifest": "runs/iteration734-exit-preview/tk-smoke.json",
+    "smoke_manifest_sha256": "6fadf3214b9dcf4894b802fd29d5ba03022396c35904329b40b7f3f2d8d60a2d",
+    "desktop_capture": "runs/iteration734-exit-preview/tk-desktop.png",
+    "desktop_capture_sha256": "c9c7eb7d7fc0c325c496c42a08c1ddbc3a597f06a85fecefc5367f49ccdd6a77",
+    "exact_boundary": "Tk preview of slot8.sav STRONG_INFERENCE candidate L1_2 displays stored TDSC/SDSc source-coordinate overlays. No saved-position, walkability, or native handoff claim.",
+    "next_action": "Add named transition-candidate coordinates to the same preview so source marker identity is inspectable; preserve PORT_ONLY / UNKNOWN native semantics."
   }
 }

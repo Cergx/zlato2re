@@ -11,7 +11,8 @@ sys.path.insert(0, os.path.join(HERE, '..', 'replay'))
 
 from automation.host_paths import resolve_host_path  # noqa: E402
 from pak_reader import Pak  # noqa: E402
-from render_exits import EXIT_GREEN, TRIGGER_RED, render_exits  # noqa: E402
+from render_exits import (
+    EXIT_GREEN, STATIC_BLUE, TRIGGER_RED, overlay_exit_markers, render_exits)
 
 BASE = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
 OUT = os.path.join(HERE, '_tmp_exits_l1_3.png')
@@ -59,6 +60,21 @@ class TestRenderExits(unittest.TestCase):
     def test_dots_use_trigger_palette(self):
         self.assertEqual(TRIGGER_RED, (255, 0, 0))
         self.assertEqual(EXIT_GREEN, (0, 200, 0))
+
+    def test_scaled_overlay_projects_source_coordinates(self):
+        from PIL import Image
+
+        image = Image.new('RGB', (100, 60), (0, 0, 0))
+        dots = (('exit', 40, 20, 'exit'), ('trigger', 80, 40, 'trigger'))
+        statics = (('static', 60, 40),)
+        overlay_exit_markers(image, dots, statics, scale=2)
+
+        self.assertEqual(image.getpixel((16, 10)), EXIT_GREEN)
+        self.assertEqual(image.getpixel((36, 20)), TRIGGER_RED)
+        self.assertEqual(image.getpixel((26, 20)), STATIC_BLUE)
+        self.assertEqual(image.getpixel((40, 20)), (0, 0, 0))
+
+
 
 
 if __name__ == '__main__':
