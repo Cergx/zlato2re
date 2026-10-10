@@ -1,0 +1,53 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 587,
+  "milestone": "Second native transition captured (stage-1 reply-1 click -> id3 record 0x3b2f/0x3583) with tight timing but unobserved host edges; harness disarm root-caused",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 584), iteration 3 of 8",
+    "scope": "one two-click run: initial-row click plus stage-1 reply-1 click at (255,678); no retained-field watch"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration587-stage1-reply1",
+    "manifest": "runs/iteration587-stage1-reply1/runtime-observation.json",
+    "manifest_sha256": "454c28afec7508e818160dee5a1a98548e887262046cb0e533fb9155b550c9d0",
+    "observer_source": "runs/iteration587-stage1-reply1/stage1_reply1.py",
+    "observer_source_sha256": "dd8997f1682f74726d09e5d18793172228c9d8c682793b28c7c3259edfc9717f",
+    "status": "FAILED (second edge gate; first click fully verified)",
+    "first_selection": "SENT_AND_HOST_EDGES_VERIFIED; stage-1 record re-matched at break time (break_time_matches 1)",
+    "second_click": {
+      "gesture": "DRAG at client (255,678), screen (264,714), 6 moves + 0.35s hold, started 12:13:44.515Z, SendInput succeeded",
+      "host_edges": "NONE observed (observer disarmed, not input failure)",
+      "root_cause": "WndProc INT3 uses should_rearm = (msg != WM_LBUTTONUP); after the first click's release the site stayed disarmed, so the second click's messages passed unobserved. One-line harness fix identified: always rearm (or re-arm before a planned second input)."
+    },
+    "second_record": {
+      "arrival_utc": "2026-10-10T12:13:45.540035+00:00",
+      "after_second_click_start_seconds": 1.02,
+      "record_ptr": "0x1af184",
+      "record_prefix_hex": "030000002f3b0000010000000200000010000000",
+      "phrase_u32": "0x3b2f",
+      "reply_count": 1,
+      "reply_keys_u32": ["0x3583"],
+      "breaktime_file": "runs/iteration587-stage1-reply1/type12-breaktime.jsonl",
+      "breaktime_file_sha256": "694c34c5e85ff6aff5d60f304ae8d2343087e6820e4bc4f1a79d058eda7c23be",
+      "novelty": "new native record on the 0x3aad-branch continuation; fixture id3 was phrase 0x31b3 (0x31ad branch), this is phrase 0x3b2f"
+    },
+    "causal_grading": "STRONG_INFERENCE (1.02s click-to-record latency, same record pointer 0x1af184, same thread 13612), NOT proven: no host DOWN/UP edges and no post-second-click frames were captured. The clicked row (255,678) is presumed reply 1 / key 0x3aad by geometry only."
+  },
+  "cleanup": {
+    "debugger_detached": true,
+    "patched_sites_remaining": [],
+    "debugger_errors": [],
+    "owned_game_and_dxwnd_terminated": true,
+    "owned_orphans_absent": true,
+    "hkcu_restored": true,
+    "postrun_disposable_reset": {"status": "PASS", "baseline_hashes_match": true, "external_writes": false},
+    "overall_cleanup": "PASS"
+  },
+  "finding": {
+    "classification": "STRONG_INFERENCE second native transition with exact record bytes; edge observation failed by harness design",
+    "exact_boundary": "Record id3 (0x3b2f/0x3583) bytes are exact and persisted. Causality to the (255,678) click rests on 1.02s timing alone. Do not claim the 0x3aad submission value as proven; do not claim the post-second-click panel state (no frames).",
+    "confidence": "HIGH for the record bytes and cleanup; MEDIUM for click causality."
+  },
+  "next_action": "Iteration 588: same two-click run with always-rearm WndProc plus post-second-click timed frames; then the second transition is either proven (edges + frames + record) or refuted."
+}
