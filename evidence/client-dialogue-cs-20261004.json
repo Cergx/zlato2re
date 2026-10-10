@@ -10361,5 +10361,32 @@
     "evidence_file": "evidence/product-iteration-611.json",
     "evidence_file_sha256": "8c763ca36216759df8be4fe2c118d9938cf3ffdbc75129864cba0e0ec74f9962",
     "next_action": "612: batch close with full verification (folds 613-614)."
+  },
+  "BATCH_CLOSE_ITERATION612_EARLY": {
+    "status": "Early batch close (6 of 8): verified cleanup, coherent commits",
+    "iteration": 612,
+    "evidence_file": "evidence/product-iteration-612.json",
+    "evidence_file_sha256": "178ab5b126b7a1b0fa0e32daedcb7cb8040363bb234ad17bd011567ffdd7dce1",
+    "commits": [
+      "d3dfa2b Void sendto run on observer defect (607)",
+      "becbb81 Close network hypothesis for reply path (608)",
+      "46643fe Classify Server fire cluster (609)",
+      "195002e Decline farewell wiring with rationale (610)",
+      "8975128 Survey spine slices, plan early close (611)"
+    ],
+    "verification": {
+      "owned_runtime_processes": [],
+      "disposable_reset": {
+        "reset": true,
+        "baseline_hashes_match": true,
+        "external_writes": false
+      },
+      "evidence_validator": {
+        "files": 958,
+        "failures": 0
+      },
+      "working_tree": "only pre-existing user modifications plus untracked reference/ remain; no batch files left uncommitted"
+    },
+    "remaining_blocker": "Event-28 consumer past the discard, outgoing request semantics beyond UDP, and Server/player/quest/save effects are unknown. Next work needs fresh authorization."
   }
 }

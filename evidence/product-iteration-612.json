@@ -1,0 +1,32 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 612,
+  "milestone": "Early batch close (folds 613-614): verified cleanup, coherent commits, combined report",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 606), closed early at 6 of 8 under the permitted stop — no useful grounded route remained",
+    "scope": "verification + close only"
+  },
+  "batch_commits": [
+    "d3dfa2b Void sendto run on observer defect (607)",
+    "becbb81 Close network hypothesis for reply path (608)",
+    "46643fe Classify Server fire cluster (609)",
+    "195002e Decline farewell wiring with rationale (610)",
+    "8975128 Survey spine slices, plan early close (611)"
+  ],
+  "verification": {
+    "owned_runtime_processes": [],
+    "disposable_reset": {"reset": true, "baseline_hashes_match": true, "external_writes": false},
+    "evidence_validator": {"files": 958, "failures": 0},
+    "working_tree": "only pre-existing user modifications plus untracked reference/ remain; no batch files left uncommitted"
+  },
+  "combined_progress": {
+    "607": "Sendto-probe run voided on an observer edit defect (swallowed TYPE12 branch); repaired to known-good shape; cleanup held on the void path.",
+    "608": "Zero sendto hits across the full chain with an error-free observer — UDP inactive in this path; network hypothesis for reply submission closed.",
+    "609": "Server 0x1400F924 fire cluster classified as entity/economy events; stopped per anti-deepening rule.",
+    "610": "Farewell viewer wiring declined as dead code without a branch-selection affordance.",
+    "611": "Spine-slice survey: movement/combat/travel/inventory lack single-iteration levers; close planned.",
+    "model_now": "Reply submission is host-internal (no UDP); records are Server/host-emitted; clicks forward via DefWindowProc and poll through a discarding press arm; scrolled panels have no record-emitting click path."
+  },
+  "remaining_blocker": "Event-28 consumer past the discard, outgoing request semantics beyond UDP, and Server/player/quest/save effects are unknown. Next work needs fresh authorization."
+}
