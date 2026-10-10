@@ -10878,5 +10878,16 @@
     "run_manifest_sha256": "26e0ddd506ce7bb6328502e91cf2935c634ee1165ffc04701b3f4ced7dcee7da",
     "exact_boundary": "Whether row-2-first emits a record or moves the counter is still unobserved; frames never ran.",
     "next_action": "654: same design with coordinate predicate; batch counter persisted here."
+  },
+  "RUNTIME_ITERATION654_ROW2FIRST": {
+    "status": "PROVEN row-2-first ignored: zero records, identical window; initial-row sole emitter",
+    "iteration": 654,
+    "evidence_file": "evidence/product-iteration-654.json",
+    "evidence_file_sha256": "9809edcb2768e1e1c5b400b752d512968b04685a1cdc763fe93815c9e57cab96",
+    "run_id": "iteration654-row2fix",
+    "run_manifest": "runs/iteration654-row2fix/runtime-observation.json",
+    "run_manifest_sha256": "f9c6614e025a3cebb4a7c6aab12c38ad04959e552e9d4036f1d7b56afe7d2f25",
+    "exact_boundary": "The 0x3AAD branch is unreachable by clicking: initial-row-0x3551 is the sole record-emitting native click. Native reply submission value path stays OPEN only for the initial chain.",
+    "next_action": "655+: next spine slice; batch counter continues."
   }
 }

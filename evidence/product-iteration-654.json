@@ -1,0 +1,28 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 654,
+  "milestone": "Row-2-first click is ignored: zero records, identical counter window; only initial-row emits",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 652), iteration 2 of 8",
+    "scope": "one single-click run on row 2 with records + staged windows"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration654-row2fix",
+    "manifest": "runs/iteration654-row2fix/runtime-observation.json",
+    "manifest_sha256": "f9c6614e025a3cebb4a7c6aab12c38ad04959e552e9d4036f1d7b56afe7d2f25",
+    "observer_source": "runs/iteration654-row2fix/row2fix.py",
+    "observer_source_sha256": "dda3f0e63481d318cbe7551d16df34453b3750128a12a5e2e0b8769d5b925e37",
+    "status": "COMPLETED_ROW2FIRST",
+    "delivery": "SENT_AND_HOST_EDGES_VERIFIED at (255,678)",
+    "records": "zero type-12 records sampled in 15s (no Server reply emitted)",
+    "window_compare": "pre/post 16-dword windows identical; active slots stay 3",
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME negative: row-2-first is ignored by the client",
+    "exact_boundary": "The 0x3AAD branch is unreachable by clicking: initial-row-0x3551 is the sole record-emitting native click. Native reply submission value path stays OPEN only for the initial chain.",
+    "confidence": "HIGH."
+  },
+  "next_action": "655+: next spine slice; batch counter continues."
+}
