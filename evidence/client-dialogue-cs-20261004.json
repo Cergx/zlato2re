@@ -10580,5 +10580,16 @@
     "evidence_file_sha256": "e73347ecf5b1888d19020d16f8e849b0aab2397b65ed75b3b77eb73d92f25427",
     "exact_boundary": "Sink+0x1C target identity requires a live-host vtable read; flagged as a runtime observation, not pursued now.",
     "next_action": "630+: runtime vtable read or port work; batch counter persisted here."
+  },
+  "RUNTIME_ITERATION630_VTABLE_READ": {
+    "status": "PROVEN_RUNTIME sink resolution to 0x140021CC + PROVEN_STATIC typed-setter body",
+    "iteration": 630,
+    "evidence_file": "evidence/product-iteration-630.json",
+    "evidence_file_sha256": "170e453826980b6d8a2bb54dccbe18581cc6cb948ff4ffff550100751aa63c0a",
+    "run_id": "iteration630-vtable-read",
+    "run_manifest": "runs/iteration630-vtable-read/runtime-observation.json",
+    "run_manifest_sha256": "dfb7976fadc726b73fc4030bf705a5999ef545fee1266b6a006a57f362916046",
+    "exact_boundary": "Slot resolver 0x14006014 internals and slot identity are not decoded; the LastPhrase write path is now one link from game state.",
+    "next_action": "631+: decode the slot resolver or trace slot writes to quest/var state; batch counter continues."
   }
 }

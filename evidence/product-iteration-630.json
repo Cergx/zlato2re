@@ -1,0 +1,27 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 630,
+  "milestone": "Bridge sink resolved live to 0x140021CC: a typed property setter writing the double into a resolved state slot",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 628), iteration 2 of 8",
+    "scope": "one minimal live vtable read (no input, no debugger) + static decode of the resolved target"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration630-vtable-read",
+    "manifest": "runs/iteration630-vtable-read/runtime-observation.json",
+    "manifest_sha256": "dfb7976fadc726b73fc4030bf705a5999ef545fee1266b6a006a57f362916046",
+    "observer_source": "runs/iteration630-vtable-read/vtable_read.py",
+    "observer_source_sha256": "cfc8cce3b4c85523c1b3203d33670f18066ee712e8d2de0732dfd2dfdc6d346d",
+    "status": "COMPLETED_VTABLE_READ",
+    "chain": "bridge object 0x402CCB8 -> vtable 0x1408C410 -> sink +0x1C = 0x140021CC (Server.dll-owned)",
+    "sink_body": "resolves slot via 0x14006014(ecx+4, name, &slot); if slot type != 3, stores passed double (fld [esp+0xC]; fstp [edx]) — typed LastPhrase-style setter; vtable siblings share the shape",
+    "cleanup": "owned processes terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME vtable resolution + PROVEN_STATIC sink body: answer doubles land in resolved state slots",
+    "exact_boundary": "Slot resolver 0x14006014 internals and slot identity are not decoded; the LastPhrase write path is now one link from game state.",
+    "confidence": "HIGH."
+  },
+  "next_action": "631+: decode the slot resolver or trace slot writes to quest/var state; batch counter continues."
+}
