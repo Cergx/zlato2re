@@ -1,0 +1,28 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 584,
+  "milestone": "Viewer captured-page path regression: receive/select/clear callbacks pinned headless against real observed pages with RED/GREEN proof",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "three-iteration batch, iteration 3 of 3",
+    "scope": "static implementation regression only; no native launch, no input, no Tk construction, no startup/watch work"
+  },
+  "contract": {
+    "path_under_test": "replay/input_play.py captured-page callbacks (receive_kotar_page / select_captured_kotar_reply / receive_captured_clear) replicated headless",
+    "page_source": "real _observed_kotar_pages(levels.pak, sdb.pak, l1_3): 4 record-backed pages with key counts [2,3,2,1]",
+    "pinned_outcomes": ["page 0 receive -> DISPLAYED with dialogue_index 0 and content identity", "verified reply edge advances to page 1 DISPLAYED", "last page has no edge (replies disabled)", "captured CLEAR record closes the presentation"],
+    "gameplay_vs_playback": "Pins the state-handling outcomes of the viewer's page path (index advancement gated on DISPLAYED, edge-gated transition, clear-to-closed), not pixel output. Tkinter never constructed."
+  },
+  "verification": {
+    "new_test": "tests/test_dialogue_viewer_pages.py",
+    "result_green": "2 tests OK; full dialogue set now 9 tests OK (6 presentation + 1 sequence + 2 viewer)",
+    "mutation_red": "receive() DISPLAYED->UNCHANGED: viewer lifecycle test FAILED as required; port file restored (git status clean for replay/); GREEN re-proven after restore",
+    "mutation_note": "Fixture-tolerant guard mutations (edge-verified flag polarity, length guard removal) are no-ops on these well-formed captures and were rejected as mutation choices; the lifecycle-outcome mutation is the discriminating axis for this path.",
+    "changed_surface": "one new test file; zero production source edits"
+  },
+  "finding": {
+    "classification": "PROVEN_STATIC viewer page-path outcomes with observing regression (record-backed, mutation-verified)",
+    "confidence": "HIGH for the callback transition contract on the four captured pages; unrecorded branches and Server VM behavior remain UNKNOWN."
+  },
+  "next_action": "Batch complete. Next batch or direction per combined report; native reply-selection value path remains OPEN with the polling-loop baseline constraint recorded."
+}

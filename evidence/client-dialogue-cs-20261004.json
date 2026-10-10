@@ -10027,5 +10027,15 @@
     "verification": "1 test OK; existing tests/test_dialogue_presentation.py 6 tests OK (7 total)",
     "mutation_red": "duplicate-id guard disabled (== cached_id and False): new sequence test FAILED as required; port file restored byte-identical (sha256 7a802e0a17146606651386e6bf500fd64b4040b3b7c7ed2d295b57b3032e967b, git status clean for replay/interaction.py)",
     "next_action": "Batch iteration 3 of 3: grounded route per live outcome; no pre-displayed-row watch-then-click repeat without a concrete new cause."
+  },
+  "IMPL_ITERATION584_VIEWER_PAGE_REGRESSION": {
+    "status": "PROVEN_STATIC viewer page-path outcomes with observing regression (record-backed, mutation-verified)",
+    "iteration": 584,
+    "evidence_file": "evidence/product-iteration-584.json",
+    "evidence_file_sha256": "518fb54760b2515a106c1a1cd4895e103004d0d39c5c151d683712c816819144",
+    "new_test": "tests/test_dialogue_viewer_pages.py",
+    "verification": "2 tests OK; full dialogue set now 9 tests OK (6 presentation + 1 sequence + 2 viewer)",
+    "mutation_red": "receive() DISPLAYED->UNCHANGED: viewer lifecycle test FAILED as required; port file restored (git status clean for replay/); GREEN re-proven after restore",
+    "next_action": "Batch complete. Next batch or direction per combined report; native reply-selection value path remains OPEN with the polling-loop baseline constraint recorded."
   }
 }
