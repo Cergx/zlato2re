@@ -1,0 +1,23 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 615,
+  "milestone": "Answer queue dispatch drain decoded: count-gated dequeue publishes the answer ref into tick fields",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 612), iteration 3 of 8",
+    "scope": "static Capstone decode + CALL scans only; no runtime"
+  },
+  "static_proof": {
+    "method": "section-mapped Capstone decode of authoritative Server.dll + E8 scan over .text/.text1",
+    "queue_primitives": {"enqueue": "0x14043CF8 (also called from 0x140309DA and 0x14043E81)", "counter": "0x14043E8C (walks +0x2C4 list, returns length)", "flush": "0x140431D4 (frees all nodes, zeroes head; called from 0x14043CDE/0x14043D49/0x14044031/0x140446EA)"},
+    "dispatch_drain_1404335E": "call counter; ESI=[edx+0x2C4] (queue head); ECX=[edx+0x2C0]; EDI=[edx+0x2D8]; [edx+0xC]=count-1; EBX=[ESI+4] (node payload = answer ref); publishes EBX->[edx+8] with neighboring tick fields; cf. empty-path at 0x1404328A (counter==0 -> zero-fill path)",
+    "chain": "script D_Answer -> 0x1403FC9C gate -> 0x14043CF8 enqueue(answer ref) -> +0x2C4 queue -> 0x1404335E drain publishes ref into tick struct",
+    "conclusion": "The Server-side answer path is mechanically complete from script call to tick-field publication. The tick struct consumer (host read toward event-13) is the remaining link."
+  },
+  "finding": {
+    "classification": "PROVEN_STATIC queue dispatch-drain with byte-backed decode",
+    "exact_boundary": "Tick-struct drain consumer (who reads +0x8 toward the host) is not identified; no claim bridging to event-13 bytes.",
+    "confidence": "HIGH for enqueue/counter/flush/drain mechanics."
+  },
+  "next_action": "616+: identify the tick-struct (+0x8) reader toward host emission, or consume the chain in the port."
+}

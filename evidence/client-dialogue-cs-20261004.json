@@ -10404,5 +10404,13 @@
     "evidence_file_sha256": "129b8913a0228f9b07573237502c77dda6e3f0560424f476e3873c2e85df293e",
     "exact_boundary": "Queue drain site (+0x2C4 readers) and 0x140057CC allocator identity are not decoded; no claim linking this queue to event-13 bytes.",
     "next_action": "615+: find +0x2C4 queue readers (drain path toward host emission)."
+  },
+  "STATIC_ITERATION615_DISPATCH_DRAIN": {
+    "status": "PROVEN_STATIC: +0x2C4 queue drain at 0x1404335E publishes answer ref into tick fields",
+    "iteration": 615,
+    "evidence_file": "evidence/product-iteration-615.json",
+    "evidence_file_sha256": "030cc5c0655451bf33ebcdd25bf8b4a921ab80ce5f650bb8d6e15fcbd3004c61",
+    "exact_boundary": "Tick-struct drain consumer (who reads +0x8 toward the host) is not identified; no claim bridging to event-13 bytes.",
+    "next_action": "616+: identify the tick-struct (+0x8) reader toward host emission, or consume the chain in the port."
   }
 }
