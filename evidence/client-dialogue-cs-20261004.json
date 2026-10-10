@@ -10927,5 +10927,15 @@
     "module_sha256": "97db9c95d271f45b59552866273dbf41f72c9be85f2bf830fed06e3b63b87ffd",
     "exact_boundary": "6 exits use GM/a special entries outside the rule; native trigger-to-copy binding still unobserved at runtime.",
     "next_action": "659+: next slice or close; batch counter continues."
+  },
+  "STATIC_ITERATION659_GLOBALMAP": {
+    "status": "PROVEN global-map hooks destination-free with regression cover",
+    "iteration": 659,
+    "evidence_file": "evidence/product-iteration-659.json",
+    "evidence_file_sha256": "8c3465e4264db4546fc45fc7cbdb71591496549097f30ac2e1da032de92128f3",
+    "module": "replay/travel.py",
+    "module_sha256": "c9696722b605f595e699efc0f18a2a4d499b8040ed14f5c198f65e7d680d0538",
+    "exact_boundary": "GlobalMapExit correctly carries no target; global-map region/pin behavior remains viewer-preview only.",
+    "next_action": "660: batch close with verified cleanup and combined report; no auto-extension."
   }
 }

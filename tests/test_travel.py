@@ -43,6 +43,24 @@ class TestTravel(unittest.TestCase):
     def test_unknown_level_has_no_exits(self):
         self.assertEqual(exits_from('NO_SUCH_LEVEL', self.loadarea), ())
 
+    def test_globalmap_hooks_carry_no_destination(self):
+        import os
+
+        from automation.host_paths import resolve_host_path
+        from pak_reader import Pak
+
+        scripts = {e.script_name for e in self.globalmap}
+        self.assertEqual(scripts, {'tg_exit_GM.scr'})
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        pak = Pak(os.path.join(base, 'levels.pak'))
+        bodies = {pak.read(k).decode('cp1251', 'replace')
+                  for k in pak.by_name
+                  if k.split(chr(92))[-1].lower() == 'tg_exit_gm.scr'}
+        self.assertEqual(len(bodies), 1)
+        body = bodies.pop()
+        self.assertIn('RS_GlobalMap()', body)
+        self.assertNotIn('WD_LoadArea', body)
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

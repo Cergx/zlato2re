@@ -26,6 +26,11 @@ class GlobalMapExit(NamedTuple):
     script_name: str
 
 
+# All tg_exit_GM.scr copies are byte-identical and call RS_GlobalMap()
+# with no destination argument: the global map is a mode, not a
+# directed exit, so GlobalMapExit carries no target.
+
+
 def _levels_pak(levels_pak=None):
     if levels_pak is not None:
         return levels_pak

@@ -1,0 +1,26 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 659,
+  "milestone": "Global-map hooks proven destination-free: one shared script, RS_GlobalMap() mode call",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 652), iteration 7 of 8",
+    "scope": "static script census plus regression pin; no runtime this iteration"
+  },
+  "implementation": {
+    "module": "replay/travel.py",
+    "module_sha256": "c9696722b605f595e699efc0f18a2a4d499b8040ed14f5c198f65e7d680d0538",
+    "test": "tests/test_travel.py",
+    "test_sha256": "c57f9bf2b0986f0d0f28583e5c8b921a8ec9a0762aa696411d0fa8585240d950",
+    "runner": "tests/run_all.py",
+    "runner_sha256": "c21ef974945c43c7b11a2fb5eb56ca3d5956ffd5c21c6681e21b9a180fc16f69",
+    "census": "103 tg_exit_GM.scr copies byte-identical; body calls RS_GlobalMap() with no args, no WD_LoadArea",
+    "test_results": "travel 6 tests OK (floor raised 5 to 6)"
+  },
+  "finding": {
+    "classification": "PROVEN_STATIC with regression cover",
+    "exact_boundary": "GlobalMapExit correctly carries no target; global-map region/pin behavior remains viewer-preview only.",
+    "confidence": "HIGH."
+  },
+  "next_action": "660: batch close with verified cleanup and combined report; no auto-extension."
+}
