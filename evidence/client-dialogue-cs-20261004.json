@@ -10981,5 +10981,13 @@
     "evidence_file_sha256": "9c3368ae9a4f49d1c0e54d313310176400ba0ca04b0bf36b4e20f40d82d6e2a3",
     "exact_boundary": "Monotonicity supports accumulate-never-prune saves; it does not identify per-level record layout.",
     "next_action": "664+: next slice; batch counter continues."
+  },
+  "STATIC_ITERATION664_HERO_BANDS": {
+    "status": "PROVEN hero interior bands: shared middle vs state bands",
+    "iteration": 664,
+    "evidence_file": "evidence/product-iteration-664.json",
+    "evidence_file_sha256": "f6b1d150b398e981b547bca870e5d4bcf25abb4edf402450213fb1a6607f80e2",
+    "exact_boundary": "Per-level records are position-independent; per-save state localized to three bands. Field semantics still undecoded.",
+    "next_action": "665+: next slice; batch counter continues."
   }
 }

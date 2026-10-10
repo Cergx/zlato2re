@@ -159,6 +159,23 @@ class TestSaveCorpus(unittest.TestCase):
         self.assertEqual(bodies[0][:1864], bodies[9][:1864])
         self.assertNotEqual(bodies[0][1864:], bodies[9][1864:])
 
+    def test_hero_shared_middle_across_same_visited(self):
+        from save_reader import load_hero, load_world
+
+        _magic, world4 = load_world(read_slot(4))
+        _magic, world5 = load_world(read_slot(5))
+        body4 = load_hero(world4)[1]
+        body5 = load_hero(world5)[1]
+        self.assertEqual(len(body4), len(body5))
+        # Same 14 visited levels: per-level records are position
+        # independent; per-save state lives in the head band, one
+        # byte at 1856, and the tail band.
+        self.assertEqual(body4[9:1856], body5[9:1856])
+        self.assertEqual(body4[1857:6124], body5[1857:6124])
+        self.assertNotEqual(body4[:9], body5[:9])
+        self.assertNotEqual(body4[1856], body5[1856])
+        self.assertNotEqual(body4[6124:], body5[6124:])
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

@@ -1,0 +1,25 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 664,
+  "milestone": "Hero interior banded: 6KB shared middle is position-independent; state lives in head, byte 1856, tail",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 660), iteration 4 of 8",
+    "scope": "static band analysis plus regression pin; no runtime this iteration"
+  },
+  "implementation": {
+    "test": "tests/test_save_corpus.py",
+    "test_sha256": "30991306aef2b5c295c43dfa51204daa32d4864497aa4a664ff140f9b3d7e05d",
+    "runner": "tests/run_all.py",
+    "runner_sha256": "530a91a408266586a6f0f479018ad37a06890529dcc73ae08d868ca2c2bed834",
+    "bands_4_5": {"head": "[0:9] differ", "middle": "[9:1856] and [1857:6124] identical (6115 bytes)", "byte_1856": "23 vs 21", "tail": "[6124:7272] differ"},
+    "correction": "first cut asserted [9:6124] identical but missed the single divergent byte at 1856; corrected to split ranges before recording",
+    "test_results": "save corpus 14 tests OK (floor raised 13 to 14)"
+  },
+  "finding": {
+    "classification": "PROVEN_STATIC interior map with regression cover",
+    "exact_boundary": "Per-level records are position-independent; per-save state localized to three bands. Field semantics still undecoded.",
+    "confidence": "HIGH."
+  },
+  "next_action": "665+: next slice; batch counter continues."
+}
