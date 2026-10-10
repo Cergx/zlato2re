@@ -1,0 +1,29 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 692,
+  "milestone": "Batch closed: NPC dialogue loop proven in the L1_2 market; signpost inert; pager mapped",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 684), iteration 8 of 8",
+    "scope": "batch close: cleanup verification, no new runtime"
+  },
+  "batch_combined": {
+    "685": "signpost object-click assessed",
+    "686": "signpost inert (move-only)",
+    "687": "pager miss mapped, gate bug exposed",
+    "688": "slot8 market with NPCs via pager + text gate",
+    "689": "first open-world NPC dialogue (jealous-wife + reply)",
+    "690": "reply closes dialogue back to market (full loop)",
+    "691": "Vertas merchant tooltip 21/21 with party split",
+    "model": "open-world NPCs: some open dialogues (click opens, reply closes), others show stat tooltips; ground/object clicks move; party can split on arrival"
+  },
+  "cleanup_verification": {
+    "disposable_reset": "passed, baseline hashes match, no external writes",
+    "run_manifests": "all six runtimes cleanup_ok, orphans absent, HKCU restored",
+    "live_processes": "no GoldenLand.exe, no dxwnd.exe",
+    "validator": "to be run at record time",
+    "worktree": "only pre-existing user modifications plus batch commits; runs/ ignored"
+  },
+  "remaining_open": "combat (husband threat untested; attack input unknown); travel-exit runtime in L1_2; quest effects of replies",
+  "next_action": "none authorized; batch complete, no auto-extension."
+}
