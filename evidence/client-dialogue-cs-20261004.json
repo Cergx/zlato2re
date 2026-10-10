@@ -10427,5 +10427,32 @@
     "evidence_file": "evidence/product-iteration-617.json",
     "evidence_file_sha256": "4eaa3604b1bf8292523777a31b975f735d054eb261ab38c6686414d67dccdc7f",
     "next_action": "618+: close the batch (folds 619-620) unless a consumer need appears."
+  },
+  "BATCH_CLOSE_ITERATION618_EARLY": {
+    "status": "Early batch close (6 of 8): verified cleanup, coherent commits",
+    "iteration": 618,
+    "evidence_file": "evidence/product-iteration-618.json",
+    "evidence_file_sha256": "1e379dae5ea4d14c411de69c1b9f28744d8295915cc5a5c0ce1df376f69b87d3",
+    "commits": [
+      "b8ee3d3 Map Server dialogue answer consumer (613)",
+      "9738793 Decode answer enqueue path (614)",
+      "9e521b2 Decode answer dispatch drain (615)",
+      "76a3adb Complete Server answer path to bridge (616)",
+      "da745be Consolidate Server answer chain (617)"
+    ],
+    "verification": {
+      "owned_runtime_processes": [],
+      "disposable_reset": {
+        "reset": true,
+        "baseline_hashes_match": true,
+        "external_writes": false
+      },
+      "evidence_validator": {
+        "files": 964,
+        "failures": 0
+      },
+      "working_tree": "only pre-existing user modifications plus untracked reference/ remain; no batch files left uncommitted"
+    },
+    "remaining_blocker": "Sink+0x1C body past the Server image boundary, outgoing non-UDP request semantics, and Server/player/quest/save effects are unknown. Next work needs fresh authorization."
   }
 }

@@ -1,0 +1,32 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 618,
+  "milestone": "Early batch close (folds 619-620): verified cleanup, coherent commits, combined report",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 612), closed early at 6 of 8 under the permitted stop — Server chain complete, no further grounded route",
+    "scope": "verification + close only"
+  },
+  "batch_commits": [
+    "b8ee3d3 Map Server dialogue answer consumer (613)",
+    "9738793 Decode answer enqueue path (614)",
+    "9e521b2 Decode answer dispatch drain (615)",
+    "76a3adb Complete Server answer path to bridge (616)",
+    "da745be Consolidate Server answer chain (617)"
+  ],
+  "verification": {
+    "owned_runtime_processes": [],
+    "disposable_reset": {"reset": true, "baseline_hashes_match": true, "external_writes": false},
+    "evidence_validator": {"files": 964, "failures": 0},
+    "working_tree": "only pre-existing user modifications plus untracked reference/ remain; no batch files left uncommitted"
+  },
+  "combined_progress": {
+    "613": "Server dialogue registration table mapped (D_Answer id 0x1000006 -> 0x1403FC9C).",
+    "614": "D_Answer dispatch appends answer-ref node to +0x2C4 queue via small-object alloc.",
+    "615": "Queue primitives + dispatch drain at 0x1404335E publishing the ref into tick fields.",
+    "616": "Tick driver 0x14043220 publishes LastPhrase into the host-bridge sink vtable+0x1C.",
+    "617": "Chain cross-checked consistent across all four slices.",
+    "chain_now": "script D_Answer -> gate -> enqueue -> drain -> tick -> bridge sink: one continuous byte-backed Server-side answer path to the image boundary."
+  },
+  "remaining_blocker": "Sink+0x1C body past the Server image boundary, outgoing non-UDP request semantics, and Server/player/quest/save effects are unknown. Next work needs fresh authorization."
+}
