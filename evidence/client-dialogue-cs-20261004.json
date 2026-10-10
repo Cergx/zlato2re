@@ -10899,5 +10899,15 @@
     "module_sha256": "a5ff4d2ae68b6b06426f3b1026a18d46826eb04f584b312794a1823e984fc3f1",
     "exact_boundary": "Per-target identity where duplicate basenames differ follows the census same-level preference, not a native contract.",
     "next_action": "656+: next slice; batch counter continues."
+  },
+  "IMPL_ITERATION656_HERO": {
+    "status": "Implemented BT_HERO exact-span decode with slot0-2404 pin",
+    "iteration": 656,
+    "evidence_file": "evidence/product-iteration-656.json",
+    "evidence_file_sha256": "ad589e91a26bde92607388c887189fbfed1ac2fabe185b882fa65f392575dfc4",
+    "module": "replay/save_reader.py",
+    "module_sha256": "fd51f111eb4f3c7bbb8ed666106f03c33520981f1ba3aced15bed94104a034ec",
+    "exact_boundary": "BT_HERO is the final world chunk; interior decode (player position/stats) remains open.",
+    "next_action": "657+: next slice; batch counter continues."
   }
 }

@@ -40,6 +40,23 @@ def load_world(buf):
     return out[:7], out
 
 
+def load_hero(world):
+    """(declared_len, body) for the BT_HERO chunk of world bytes.
+    Layout: b'BT_HERO ' + [u32 len] + [body len bytes], ending exactly at
+    the world end (final chunk) in all 10 configured slots. Body interior
+    is undecoded; no field semantics claimed.
+    """
+    tag = world.find(b'BT_HERO ')
+    if tag < 0:
+        raise SavError('BT_HERO marker absent')
+    (length,) = struct.unpack_from('<I', world, tag + 8)
+    body = world[tag + 12:tag + 12 + length]
+    if len(body) != length or tag + 12 + length != len(world):
+        raise SavError('BT_HERO span is not exact: len %d world %d tag %d'
+                       % (length, len(world), tag))
+    return length, body
+
+
 def iter_records(buf):
     """Yield (name, A, payload, end_off) for each per-level record."""
     _magic, world = load_world(buf)

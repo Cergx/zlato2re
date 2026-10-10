@@ -128,6 +128,18 @@ class TestSaveCorpus(unittest.TestCase):
             (by_number[4].last_phrase, by_number[4].last_answer),
             (by_number[5].last_phrase, by_number[5].last_answer))
 
+    def test_hero_chunk_span_is_exact_in_every_slot(self):
+        from save_reader import load_hero, load_world
+
+        for number in range(10):
+            _magic, world = load_world(read_slot(number))
+            length, body = load_hero(world)
+            self.assertEqual(len(body), length)
+            self.assertTrue(world.endswith(body))
+        _magic, world0 = load_world(read_slot(0))
+        length0, _body0 = load_hero(world0)
+        self.assertEqual(length0, 2404)
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

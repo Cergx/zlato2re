@@ -1,0 +1,28 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 656,
+  "milestone": "BT_HERO decoded as an exact final-chunk span in all 10 slots (slot0 body 2404)",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 652), iteration 4 of 8",
+    "scope": "implementation only: one reader function, one test, one floor raise; no runtime this iteration"
+  },
+  "implementation": {
+    "module": "replay/save_reader.py",
+    "module_sha256": "fd51f111eb4f3c7bbb8ed666106f03c33520981f1ba3aced15bed94104a034ec",
+    "test": "tests/test_save_corpus.py",
+    "test_sha256": "9c33a85ba1e4d7452e179c278ddff4ff0b36737f3125f7f1f479737c2a7a267b",
+    "runner": "tests/run_all.py",
+    "runner_sha256": "890a58155b16294ad59b3810066ca71f2651d395d74ff7771cd4acb63db3f423",
+    "capability": "load_hero(world) returns (declared_len, body) with exact to-end span; slot0 2404 bytes pinned",
+    "test_results": "save corpus 12 tests OK (floor raised 11 to 12)",
+    "correction": "first cut claimed a 4-byte tail (off-by-4 mixing tag+8/tag+12); corrected to body-to-world-end, verified in all slots before recording",
+    "no_speculation": "body interior undecoded; no position/stats semantics claimed"
+  },
+  "finding": {
+    "classification": "IMPLEMENTATION with consumer (save reader)",
+    "exact_boundary": "BT_HERO is the final world chunk; interior decode (player position/stats) remains open.",
+    "confidence": "HIGH."
+  },
+  "next_action": "657+: next slice; batch counter continues."
+}
