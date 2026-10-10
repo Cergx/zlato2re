@@ -631,6 +631,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             render(preview_scene, rendered_path, scale=scale)
             preview_image = Image.open(rendered_path).convert('RGB')
             dots, statics = load_exit_markers(levels_pak, candidate.lower())
+            exit_rows = tuple((name, x, y) for name, x, y, kind in dots
+                              if kind == 'exit')
             overlay_exit_markers(preview_image, dots, statics, scale=scale)
             preview_image.save(rendered_path)
 
@@ -649,9 +651,38 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 justify='left', wraplength=1000).pack(
                     anchor='w', padx=8, pady=(8, 4))
             photo = ImageTk.PhotoImage(preview_image, master=preview_window)
-            image_label = tkinter.Label(preview_window, image=photo)
+            preview_body = tkinter.Frame(preview_window)
+            preview_body.pack(padx=8, pady=(0, 4))
+            image_label = tkinter.Label(preview_body, image=photo)
             image_label.image = photo
-            image_label.pack()
+            image_label.pack(side='left', anchor='n')
+
+            candidate_panel = tkinter.Frame(preview_body)
+            candidate_panel.pack(
+                side='left', fill='y', padx=(10, 0), anchor='n')
+            tkinter.Label(
+                candidate_panel,
+                text=('TDSC transition-resource candidates\n'
+                      'Raw resource names; stored source pixels (x,y); '
+                      'no route claim.'),
+                justify='left', anchor='w', wraplength=350).pack(
+                    anchor='w', pady=(0, 4))
+            candidate_text = tkinter.Text(
+                candidate_panel, width=46,
+                height=max(6, min(18, len(exit_rows) * 2)),
+                wrap='word')
+            candidate_scroll = tkinter.Scrollbar(
+                candidate_panel, orient='vertical',
+                command=candidate_text.yview)
+            candidate_text.configure(
+                yscrollcommand=candidate_scroll.set, state='normal')
+            candidate_text.insert(
+                '1.0', '\n'.join(
+                    '%s  (%d, %d)' % row for row in exit_rows)
+                or 'No TDSC transition-resource candidates.')
+            candidate_text.configure(state='disabled')
+            candidate_text.pack(side='left', fill='y')
+            candidate_scroll.pack(side='left', fill='y')
             tkinter.Button(
                 preview_window, text='Close scene preview',
                 command=close_resource_scene_preview).pack(pady=(4, 8))

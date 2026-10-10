@@ -11735,5 +11735,18 @@
     "desktop_capture_sha256": "c9c7eb7d7fc0c325c496c42a08c1ddbc3a597f06a85fecefc5367f49ccdd6a77",
     "exact_boundary": "Tk preview of slot8.sav STRONG_INFERENCE candidate L1_2 displays stored TDSC/SDSc source-coordinate overlays. No saved-position, walkability, or native handoff claim.",
     "next_action": "Add named transition-candidate coordinates to the same preview so source marker identity is inspectable; preserve PORT_ONLY / UNKNOWN native semantics."
+  },
+  "PORT_ITERATION735_TDSC_CANDIDATE_LIST": {
+    "status": "PROVEN_PORTABLE_UI_INTEGRATION; raw candidate names/coordinates only",
+    "iteration": 735,
+    "evidence_file": "evidence/product-iteration-735.json",
+    "evidence_file_sha256": "3ee83516f2357daf7592110162c872682f5df4a54b1a4d25159868fcab9a9469",
+    "run_id": "iteration735-exit-list",
+    "smoke_manifest": "runs/iteration735-exit-list/tk-smoke.json",
+    "smoke_manifest_sha256": "d6a145824f9fa3fe624a182d00724a57c53b9c53dfdfe8925df1a4cd8622a635",
+    "desktop_capture": "runs/iteration735-exit-list/tk-desktop.png",
+    "desktop_capture_sha256": "8589efca1bc2f618cba49ee0bb0f08c7deccb4cd0aeab80b7c71817ac65f8113",
+    "exact_boundary": "Selected slot8.sav L1_2 STRONG_INFERENCE preview displays ten raw TDSC transition-resource names and as-stored source coordinates. The UI has no exit action and explicitly makes no route claim; native destination and handoff remain UNKNOWN.",
+    "next_action": "Stop early after iteration735: no further grounded playable-spine route meets current evidence gates; do not extend the authorization."
   }
 }

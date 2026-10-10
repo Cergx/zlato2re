@@ -1,0 +1,43 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 735,
+  "milestone": "The selected save preview now lists raw TDSC transition-resource candidate names and as-stored source coordinates",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "up to eight additional iterations authorized; iteration 3 of 8",
+    "scope": "portable Tk viewer smoke only; no GoldenLand/DXWnd launch or live-game input"
+  },
+  "implementation": {
+    "file": "replay/input_play.py",
+    "selected_preview": "slot8.sav; STRONG_INFERENCE packaged scene candidate L1_2",
+    "rows": [
+      "L1_2_T26_into_high  (1177, 573)",
+      "L1_2_T30_into_dvuhet  (417, 1166)",
+      "L1_2_T33_into_rasliny  (1078, 1722)",
+      "L1_2_T36_into_supracseno  (1432, 2600)",
+      "L1_2_T39_into_market  (2796, 1596)",
+      "L1_2_T42_into_durazky  (3417, 1289)",
+      "L1_2_T45_into_reshetka  (2381, 2766)",
+      "L1_2_T49_into_kuzna  (3123, 2222)",
+      "L1_2_T51_EXIT  (3613, 2636)",
+      "L1_2_T57_enter_L1_3  (3730, 261)"
+    ],
+    "boundary": "Names are displayed as raw resource names, coordinates remain as-stored source pixels, and the UI explicitly says no route claim. The preview has no exit action. No native target, saved position, walkability, or handoff is inferred."
+  },
+  "verification": {
+    "syntax": "python -m py_compile replay/input_play.py .tmp/smoke_iteration735.py — passed",
+    "actual_tk_smoke": "COMPLETED: selected slot8.sav, opened L1_2 packaged-scene preview, read the named coordinate list, confirmed T57 row and no-route caveat, observed only Close scene preview action, captured actual desktop, closed both preview windows, exited through Quit viewer.",
+    "smoke_manifest": "runs/iteration735-exit-list/tk-smoke.json",
+    "preview_image": "runs/iteration735-exit-list/save-scene-preview.png",
+    "desktop_capture": "runs/iteration735-exit-list/tk-desktop.png",
+    "desktop_capture_sha256": "8589efca1bc2f618cba49ee0bb0f08c7deccb4cd0aeab80b7c71817ac65f8113",
+    "desktop_capture_dimensions": [1920, 1080],
+    "cleanup": "Viewer process returned after its own Quit control; no game processes or instrumentation were launched."
+  },
+  "finding": {
+    "classification": "PROVEN_PORTABLE_UI_INTEGRATION",
+    "exact_boundary": "The Tk surface exposes ten raw names and exact TDSC source-pixel coordinates for slot8's STRONG_INFERENCE L1_2 candidate. The names are not treated as verified destinations or actionable exits.",
+    "confidence": "HIGH for the displayed list and screenshot; native travel remains UNKNOWN."
+  },
+  "batch_next": "Iteration 736 if a newly grounded playable-spine route exists; 5 of 8 authorized iterations remain, with no auto-extension."
+}
