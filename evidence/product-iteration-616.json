@@ -1,0 +1,22 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 616,
+  "milestone": "Answer path reaches the host bridge: tick driver publishes LastPhrase through the sink vtable",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 612), iteration 4 of 8",
+    "scope": "static Capstone decode only; no runtime"
+  },
+  "static_proof": {
+    "method": "section-mapped Capstone decode of authoritative Server.dll",
+    "tick_driver_14043220": "push ebp; mov ebp,esp; sub esp,0x34; guard on [ecx+0x2CC]; fild dword [ebx+8] (published answer ref); push 'LastPhrase' (0x14091C64); call [EAX+0x1C] where EAX=[0x1407F9A0] (44-ref global bridge object)",
+    "chain": "script D_Answer -> 0x1403FC9C -> 0x14043CF8 enqueue -> +0x2C4 -> 0x1404335E drain -> tick +0x8 -> 0x14043220 publishes LastPhrase=<ref> into bridge sink vtable+0x1C",
+    "conclusion": "The Server-side answer path is complete end to end at the mechanical level, terminating in the host-bridge sink. The sink+0x1C body lives past the Server image boundary (host object)."
+  },
+  "finding": {
+    "classification": "PROVEN_STATIC bridge-sink publication with byte-backed decode",
+    "exact_boundary": "Sink+0x1C body and the bridge-to-event-13 step are past the image boundary; no claim inside the host object.",
+    "confidence": "HIGH for everything inside Server.dll."
+  },
+  "next_action": "617+: consume the full chain in port evidence docs or close; the mechanical chain is complete."
+}

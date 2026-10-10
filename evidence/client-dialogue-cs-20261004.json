@@ -10412,5 +10412,13 @@
     "evidence_file_sha256": "030cc5c0655451bf33ebcdd25bf8b4a921ab80ce5f650bb8d6e15fcbd3004c61",
     "exact_boundary": "Tick-struct drain consumer (who reads +0x8 toward the host) is not identified; no claim bridging to event-13 bytes.",
     "next_action": "616+: identify the tick-struct (+0x8) reader toward host emission, or consume the chain in the port."
+  },
+  "STATIC_ITERATION616_BRIDGE_SINK": {
+    "status": "PROVEN_STATIC: tick driver publishes LastPhrase into host-bridge sink vtable+0x1C",
+    "iteration": 616,
+    "evidence_file": "evidence/product-iteration-616.json",
+    "evidence_file_sha256": "869822872d527b486bb600f44ca98f73c5d86a83773ad679f602073d01d281c1",
+    "exact_boundary": "Sink+0x1C body and the bridge-to-event-13 step are past the image boundary; no claim inside the host object.",
+    "next_action": "617+: consume the full chain in port evidence docs or close; the mechanical chain is complete."
   }
 }
