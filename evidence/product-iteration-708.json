@@ -1,0 +1,29 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 708,
+  "milestone": "Batch closed: slot2 camp with patrolling NPCs mapped; ruler found; patrol variance proven",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 700), iteration 8 of 8",
+    "scope": "batch close: cleanup verification, no new runtime"
+  },
+  "batch_combined": {
+    "701": "slot2 survey assessed",
+    "702": "green-border gate calibrated (mean gate missed selection)",
+    "703": "slot2 bandit camp with hostile candidate; Segh stats vary by save",
+    "704": "brown figure absent; no combat evidence",
+    "705": "ruler strip on bottom-bar click; brown figure wanders",
+    "706": "NPC patrol proven (absent pre, present post)",
+    "707": "patrol variance: blind clicks only move",
+    "model": "slot2 camp NPCs patrol routes; clicks need same-run presence; ruler strip is a new UI element of open function"
+  },
+  "cleanup_verification": {
+    "disposable_reset": "passed, baseline hashes match, no external writes",
+    "run_manifests": "all six runtimes cleanup_ok (702 gate-failed run included), orphans absent, HKCU restored",
+    "live_processes": "no GoldenLand.exe, no dxwnd.exe",
+    "validator": "to be run at record time",
+    "worktree": "only pre-existing user modifications plus batch commits; runs/ ignored"
+  },
+  "remaining_open": "combat (no hostile by any method); ruler function; travel-exit positions; reply quest effects; trade entry",
+  "next_action": "none authorized; batch complete, no auto-extension."
+}

@@ -11452,5 +11452,20 @@
     "run_manifest_sha256": "f78d032e482ad1edb17d66023bfe2c28130dff58a655641c5c1fe3118ec1bf68",
     "exact_boundary": "Single-click NPC targeting needs same-run presence confirmation (as in 706). Blind position clicks only move the party.",
     "next_action": "708: batch close with verified cleanup and combined report; no auto-extension."
+  },
+  "BATCH_CLOSE_ITERATION708": {
+    "status": "Batch complete 8 of 8: slot2 camp + patrol model mapped",
+    "iteration": 708,
+    "evidence_file": "evidence/product-iteration-708.json",
+    "evidence_file_sha256": "c15c9b953ca8475f0369e3bad918cbf0f25451e8266656aab095ac627ed8e45d",
+    "cleanup": {
+      "disposable_reset": "passed, baseline hashes match, no external writes",
+      "run_manifests": "all six runtimes cleanup_ok (702 gate-failed run included), orphans absent, HKCU restored",
+      "live_processes": "no GoldenLand.exe, no dxwnd.exe",
+      "validator": "to be run at record time",
+      "worktree": "only pre-existing user modifications plus batch commits; runs/ ignored"
+    },
+    "remaining_open": "combat (no hostile by any method); ruler function; travel-exit positions; reply quest effects; trade entry",
+    "next_action": "none authorized; batch complete, no auto-extension."
   }
 }
