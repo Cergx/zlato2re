@@ -11012,5 +11012,20 @@
     "evidence_file": "evidence/product-iteration-667.json",
     "evidence_file_sha256": "4b166619740f86de7a901a1774304b37c2e43d3e370d6f4b12b9294d6e7b51f1",
     "next_action": "668: batch close with verified cleanup and combined report; no auto-extension."
+  },
+  "BATCH_CLOSE_ITERATION668": {
+    "status": "Batch complete 8 of 8: timed exit dead, dashboard + hero map ported",
+    "iteration": 668,
+    "evidence_file": "evidence/product-iteration-668.json",
+    "evidence_file_sha256": "16893c0251c7b9f9c7646cf5a2d6c9954c9cb4b2a09401b8bdd696583519b088",
+    "cleanup": {
+      "disposable_reset": "passed, baseline hashes match, no external writes",
+      "run_manifests": "661 runtime cleanup_ok, orphans absent, HKCU restored",
+      "live_processes": "no GoldenLand.exe, no dxwnd.exe",
+      "validator": "to be run at record time",
+      "worktree": "only pre-existing user modifications plus batch commits; runs/ ignored"
+    },
+    "remaining_open": "dialogue exit via keyboard/out-of-range (untestable in contract); active-slot advancer; sink past-image; quest trigger; combat spine",
+    "next_action": "none authorized; batch complete, no auto-extension."
   }
 }

@@ -1,0 +1,29 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 668,
+  "milestone": "Batch closed: timed exit dead, progress dashboard and hero interior map ported",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 660), iteration 8 of 8",
+    "scope": "batch close: cleanup verification, no new runtime"
+  },
+  "batch_combined": {
+    "661": "no timed dialogue exit (panel bit-identical 300s post-farewell)",
+    "662": "campaign-progress dashboard join (4 tests)",
+    "663": "hero length strictly monotonic in visited count",
+    "664": "hero interior bands (shared middle vs head/byte-1856/tail)",
+    "665": "head-word census negative (no pinnable rule, no churn)",
+    "666": "tail volatility pinned; three-band map complete",
+    "667": "consolidation: 30 batch-touched tests green",
+    "model": "dialogue is terminal under inputs+time; port carries progress dashboard + full hero structural map"
+  },
+  "cleanup_verification": {
+    "disposable_reset": "passed, baseline hashes match, no external writes",
+    "run_manifests": "661 runtime cleanup_ok, orphans absent, HKCU restored",
+    "live_processes": "no GoldenLand.exe, no dxwnd.exe",
+    "validator": "to be run at record time",
+    "worktree": "only pre-existing user modifications plus batch commits; runs/ ignored"
+  },
+  "remaining_open": "dialogue exit via keyboard/out-of-range (untestable in contract); active-slot advancer; sink past-image; quest trigger; combat spine",
+  "next_action": "none authorized; batch complete, no auto-extension."
+}
