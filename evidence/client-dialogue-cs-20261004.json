@@ -10852,5 +10852,20 @@
     "module_sha256": "e563d78d1c6bf18cd8ae9308b1058b9aae552565309033f2cde5f73e19edc404",
     "exact_boundary": "Checkpoint equality suggests same dialogue progress, not proven identical quest state.",
     "next_action": "652: batch close with verified cleanup and combined report; no auto-extension."
+  },
+  "BATCH_CLOSE_ITERATION652": {
+    "status": "Batch complete 8 of 8: dialogue/movement exhausted, three port slices landed",
+    "iteration": 652,
+    "evidence_file": "evidence/product-iteration-652.json",
+    "evidence_file_sha256": "4edc3092ec439d192c2c0317470b7def5104ca8364bf9ac504c0abe6d5bb8e42",
+    "cleanup": {
+      "disposable_reset": "passed, baseline hashes match, no external writes",
+      "run_manifests": "all four runtimes cleanup_ok, orphans absent, HKCU restored",
+      "live_processes": "no GoldenLand.exe, no dxwnd.exe",
+      "validator": "to be run at record time",
+      "worktree": "only pre-existing user modifications plus batch commits; runs/ ignored"
+    },
+    "remaining_open": "dialogue exit (keyboard/long-close/out-of-range untested); active-slot advancer; sink past-image; travel/combat spines",
+    "next_action": "none authorized; batch complete, no auto-extension."
   }
 }

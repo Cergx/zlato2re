@@ -1,0 +1,29 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 652,
+  "milestone": "Batch closed: dialogue/movement spine exhausted at the native boundary; three port slices landed",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 644), iteration 8 of 8",
+    "scope": "batch close: cleanup verification, no new runtime"
+  },
+  "batch_combined": {
+    "645": "ground-click delivery proven (exact pair at 512,300); predicate bug, frames missed",
+    "646": "no motion while dialogue modal (diffs at noise floor over 15s)",
+    "647": "dialogue auto-opens within seconds of spawn (no pre-dialogue window); double-arm bug fixed",
+    "648": "first right-button delivery, panel bit-identical 30s: no input closes the dialogue",
+    "649": "ported Server reply-gate as read-only viewer inspector (4 tests, floor registered)",
+    "650": "save browser visited-vs-current split (slots 4/5 divergence; corpus floor 10)",
+    "651": "per-slot LastPhrase/LastAnswer checkpoints (0/8/9 share; corpus floor 11)",
+    "model": "movement testing is blocked behind an unclosable modal dialogue; native dialogue input is a roach motel (left consumed-forever, right ignored, farewell Server-invisible)"
+  },
+  "cleanup_verification": {
+    "disposable_reset": "passed, baseline hashes match, no external writes",
+    "run_manifests": "all four runtimes cleanup_ok, orphans absent, HKCU restored",
+    "live_processes": "no GoldenLand.exe, no dxwnd.exe",
+    "validator": "to be run at record time",
+    "worktree": "only pre-existing user modifications plus batch commits; runs/ ignored"
+  },
+  "remaining_open": "dialogue exit (keyboard/long-close/out-of-range untested); active-slot advancer; sink past-image; travel/combat spines",
+  "next_action": "none authorized; batch complete, no auto-extension."
+}
