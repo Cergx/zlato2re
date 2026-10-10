@@ -1,0 +1,26 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 707,
+  "milestone": "Brown figure elsewhere this load: patrol variance confirmed, no new info",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 700), iteration 7 of 8",
+    "scope": "one slot2 load plus patrol-position click; no INT3"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration707-brown3",
+    "manifest": "runs/iteration707-brown3/runtime-observation.json",
+    "manifest_sha256": "f78d032e482ad1edb17d66023bfe2c28130dff58a655641c5c1fe3118ec1bf68",
+    "observer_source": "runs/iteration707-brown3/brown3.py",
+    "observer_source_sha256": "7a081266132071609954f8649cbbfdf4d61449270eb1e985f331bd62a5f471fa",
+    "status": "COMPLETED_BROWN3 with cleanup_ok=true",
+    "outcome": "brown figure not at the click spot this load; party moved there instead; no tooltip, dialogue, or combat",
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME patrol variance (no new info)",
+    "exact_boundary": "Single-click NPC targeting needs same-run presence confirmation (as in 706). Blind position clicks only move the party.",
+    "confidence": "HIGH."
+  },
+  "next_action": "708: batch close with verified cleanup and combined report; no auto-extension."
+}

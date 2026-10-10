@@ -11441,5 +11441,16 @@
     "run_manifest_sha256": "2f45607a6a0c440a55ab30cd4f50181bdcb7c6f0beb1c2ba4347df6b765b8d5f",
     "exact_boundary": "Camp NPCs wander on patrol routes independent of clicks (704's absence also explained). The brown figure is a patrolling NPC, not a fixed hostile.",
     "next_action": "707+: next slice or close; batch counter continues."
+  },
+  "RUNTIME_ITERATION707_BROWN3": {
+    "status": "PROVEN patrol variance: blind position clicks only move",
+    "iteration": 707,
+    "evidence_file": "evidence/product-iteration-707.json",
+    "evidence_file_sha256": "fd5076c9510cd31fb5e97c85c3a3dc02b74dac66f342cc360ad3c3a253509042",
+    "run_id": "iteration707-brown3",
+    "run_manifest": "runs/iteration707-brown3/runtime-observation.json",
+    "run_manifest_sha256": "f78d032e482ad1edb17d66023bfe2c28130dff58a655641c5c1fe3118ec1bf68",
+    "exact_boundary": "Single-click NPC targeting needs same-run presence confirmation (as in 706). Blind position clicks only move the party.",
+    "next_action": "708: batch close with verified cleanup and combined report; no auto-extension."
   }
 }

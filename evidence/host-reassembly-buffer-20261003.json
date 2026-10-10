@@ -3916,7 +3916,7 @@
     "why": "the validator's lesson-loss guard compares the working state file against git HEAD. Once a lossy edit is COMMITTED, HEAD itself contains the loss and the comparison passes forever. These counters are the independent anchor: they live in the evidence file, only ever increase, and the validator requires the state file to meet or exceed them.",
     "state_max_lesson": 133,
     "state_lesson_count": 132,
-    "recorded_at_iteration": 706,
+    "recorded_at_iteration": 707,
     "iteration_557_note": "Iteration header advanced 556 -> 557 after one bounded positive-controlled FUN_120C8E68 consumer attempt ended at an OPEN runtime-populated vtable boundary and the first real-resource l1_3/Kotar port viewer passed headless and Tk observing smoke; lesson max/count unchanged.",
     "iteration_558_note": "Iteration header advanced 557 -> 558 after integration of the real-resource l93_4 PORT_ONLY viewer and an observing Tk/Desktop capture of its outside-to-placement text-candidate path; lesson max/count unchanged.",
     "iteration_560_note": "Iteration header advanced 559 -> 560 after the resource-backed static PORT_ONLY global-map preview passed its real Tk/Desktop smoke and full test suite; lesson max/count unchanged.",
@@ -4067,7 +4067,8 @@
     "iteration_703_note": "Iteration header advanced 702 -> 703 after slot2 loaded a bandit camp with a hostile candidate (green gate held). Segh stats differ by save. Exact cleanup/reset/inputs passed. Batch 3 of 8 complete. Lesson max/count unchanged.",
     "iteration_704_note": "Iteration header advanced 703 -> 704 after brown-figure click showed absence with no combat evidence. Exact cleanup/reset/inputs passed. Batch 4 of 8 complete. Lesson max/count unchanged.",
     "iteration_705_note": "Iteration header advanced 704 -> 705 after bottom-bar click revealed a ruler strip and the brown figure reappeared (NPCs wander). Exact cleanup/reset/inputs passed. Batch 5 of 8 complete. Lesson max/count unchanged.",
-    "iteration_706_note": "Iteration header advanced 705 -> 706 after presence-captured click showed the brown figure patrolling in. Exact cleanup/reset/inputs passed. Batch 6 of 8 complete. Lesson max/count unchanged."
+    "iteration_706_note": "Iteration header advanced 705 -> 706 after presence-captured click showed the brown figure patrolling in. Exact cleanup/reset/inputs passed. Batch 6 of 8 complete. Lesson max/count unchanged.",
+    "iteration_707_note": "Iteration header advanced 706 -> 707 after blind patrol-position click showed only movement (presence confirmation required). Exact cleanup/reset/inputs passed. Batch 7 of 8 complete. Lesson max/count unchanged."
   },
   "cs_compiled_dialogue_format": {
     "status": "PROVEN_STATIC - it is a SERIALISED RECORD STREAM, not a virtual machine",
