@@ -11648,5 +11648,15 @@
     "evidence_file_sha256": "21a134be871e1843b914aba60061ef7741170cef4c27a1514449e8e0f7cd4d35",
     "exact_boundary": "The join input is covered; cross-level shared blocks explain all misses.",
     "next_action": "728+: next slice; batch counter continues."
+  },
+  "STATIC_ITERATION728_SDSC": {
+    "status": "Implemented exact BLK_SDSC decode with full-corpus cover",
+    "iteration": 728,
+    "evidence_file": "evidence/product-iteration-728.json",
+    "evidence_file_sha256": "493681cac2d82f8a834309b159cc2430ee1cf9b77ad0d0685a7a25f613b3ad1e",
+    "module": "replay/sdsc_reader.py",
+    "module_sha256": "5d81296602eeb4c87d9eb2ac55abd1660cfa6fe6348a175effc14dba01d44c18",
+    "exact_boundary": "Static placements positioned; the a-field and mesh semantics unclaimed.",
+    "next_action": "729+: next slice; batch counter continues."
   }
 }

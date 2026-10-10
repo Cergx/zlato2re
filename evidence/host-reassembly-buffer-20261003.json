@@ -3916,7 +3916,7 @@
     "why": "the validator's lesson-loss guard compares the working state file against git HEAD. Once a lossy edit is COMMITTED, HEAD itself contains the loss and the comparison passes forever. These counters are the independent anchor: they live in the evidence file, only ever increase, and the validator requires the state file to meet or exceed them.",
     "state_max_lesson": 133,
     "state_lesson_count": 132,
-    "recorded_at_iteration": 727,
+    "recorded_at_iteration": 728,
     "iteration_557_note": "Iteration header advanced 556 -> 557 after one bounded positive-controlled FUN_120C8E68 consumer attempt ended at an OPEN runtime-populated vtable boundary and the first real-resource l1_3/Kotar port viewer passed headless and Tk observing smoke; lesson max/count unchanged.",
     "iteration_558_note": "Iteration header advanced 557 -> 558 after integration of the real-resource l93_4 PORT_ONLY viewer and an observing Tk/Desktop capture of its outside-to-placement text-candidate path; lesson max/count unchanged.",
     "iteration_560_note": "Iteration header advanced 559 -> 560 after the resource-backed static PORT_ONLY global-map preview passed its real Tk/Desktop smoke and full test suite; lesson max/count unchanged.",
@@ -4087,7 +4087,8 @@
     "iteration_724_note": "Iteration header advanced 723 -> 724 at batch close (8 of 8). Combined TDSC/travel model recorded. Cleanup verified: reset clean, no owned processes. No further iteration authorized. Lesson max/count unchanged.",
     "iteration_725_note": "Iteration header advanced 724 -> 725 after dotted TDSC names decoded (corpus 172/3; tdsc 5 OK). No runtime this iteration. New 8-iteration batch 1 of 8 complete (counter persisted here). Lesson max/count unchanged.",
     "iteration_726_note": "Iteration header advanced 725 -> 726 after TDSC reached 175/175 closure (tdsc 5 OK). No runtime this iteration. Batch 2 of 8 complete. Lesson max/count unchanged.",
-    "iteration_727_note": "Iteration header advanced 726 -> 727 after SEF-TDSC coverage pinned (tdsc 6 tests OK, floor raised). No runtime this iteration. Batch 3 of 8 complete. Lesson max/count unchanged."
+    "iteration_727_note": "Iteration header advanced 726 -> 727 after SEF-TDSC coverage pinned (tdsc 6 tests OK, floor raised). No runtime this iteration. Batch 3 of 8 complete. Lesson max/count unchanged.",
+    "iteration_728_note": "Iteration header advanced 727 -> 728 after implementing replay/sdsc_reader.py (175/175 exact; 3 tests OK, floor registered). No runtime this iteration. Batch 4 of 8 complete. Lesson max/count unchanged."
   },
   "cs_compiled_dialogue_format": {
     "status": "PROVEN_STATIC - it is a SERIALISED RECORD STREAM, not a virtual machine",

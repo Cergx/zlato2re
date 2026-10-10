@@ -1,0 +1,26 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 728,
+  "milestone": "BLK_SDSC decoded with full-corpus closure on the first implementation pass",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 724), iteration 4 of 8",
+    "scope": "static binary decode plus regression module; no runtime this iteration"
+  },
+  "implementation": {
+    "module": "replay/sdsc_reader.py",
+    "module_sha256": "5d81296602eeb4c87d9eb2ac55abd1660cfa6fe6348a175effc14dba01d44c18",
+    "test": "tests/test_sdsc.py",
+    "test_sha256": "f1db7870092b210bc9106bb4c56afbfe0b5bd39f9d7d5f0c84382974855600c5",
+    "runner": "tests/run_all.py",
+    "runner_sha256": "6c7e4f9383f9002c06f86f5a9fe4581917a5d0c1dd8de7d17bbea74a777ff754",
+    "layout": "[u32 count][records of magic-(1,2)/(3,2) + 4xu32 (a,x,y,namelen) + bare name]; exact closure 175/175",
+    "test_results": "3 tests OK; floor registered at 3"
+  },
+  "finding": {
+    "classification": "PROVEN_STATIC exact decode with regression cover",
+    "exact_boundary": "Static placements positioned; the a-field and mesh semantics unclaimed.",
+    "confidence": "HIGH."
+  },
+  "next_action": "729+: next slice; batch counter continues."
+}
