@@ -10777,5 +10777,16 @@
     },
     "remaining_open": "what advances the active entry slot (quest completion vs reply consumption); sink past-image body; outgoing non-UDP semantics; movement/combat/travel spines",
     "next_action": "none authorized; batch complete, no auto-extension."
+  },
+  "RUNTIME_ITERATION645_CLICKMOVE": {
+    "status": "INFRA_FAILURE with positive delivery: exact ground DOWN/UP at (512,300); predicate bug, frames not taken",
+    "iteration": 645,
+    "evidence_file": "evidence/product-iteration-645.json",
+    "evidence_file_sha256": "b4a872cc44c1059eefeb33383e74f92de9a56ee7cfa320c332501abf0cddd029",
+    "run_id": "iteration645-clickmove",
+    "run_manifest": "runs/iteration645-clickmove/runtime-observation.json",
+    "run_manifest_sha256": "f74dc0aa9a8136c954670aae434cf2c8ad459e1d9205b354c86613cd6f7e6864",
+    "exact_boundary": "Whether the ground click moves the player is still unobserved; post-click frames never ran.",
+    "next_action": "646: same design with slice-scoped predicate; batch counter persisted here."
   }
 }

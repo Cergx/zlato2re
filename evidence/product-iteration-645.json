@@ -1,0 +1,27 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 645,
+  "milestone": "Ground click reaches the game (exact DOWN/UP at 512,300); gate predicate miscounted, frames not taken",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 644), iteration 1 of 8",
+    "scope": "one chain run plus a single ground click; movement frames not reached"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration645-clickmove",
+    "manifest": "runs/iteration645-clickmove/runtime-observation.json",
+    "manifest_sha256": "f74dc0aa9a8136c954670aae434cf2c8ad459e1d9205b354c86613cd6f7e6864",
+    "observer_source": "runs/iteration645-clickmove/clickmove.py",
+    "observer_source_sha256": "fa1206928fee94194af1699e9535630d7963dada79d317d187f799764945cfe9",
+    "status": "FAILED on gate predicate (own bug, not a game result)",
+    "ground_edges": "exactly one WM_LBUTTONDOWN/UP pair at client (512,300), same thread, 350ms apart; host delivery proven",
+    "root_cause": "predicate counted presses over the whole run (expected 3 from the two-click template) but this run sends only two clicks total; the ground slice itself is exactly one pair",
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "INFRA_FAILURE with positive delivery sub-result",
+    "exact_boundary": "Whether the ground click moves the player is still unobserved; post-click frames never ran.",
+    "confidence": "HIGH for delivery; movement OPEN."
+  },
+  "next_action": "646: same design with slice-scoped predicate; batch counter persisted here."
+}
