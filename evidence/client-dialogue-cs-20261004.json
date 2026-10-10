@@ -8647,5 +8647,175 @@
         "size": 4268
       }
     }
+  },
+  "NATIVE_PLAYER_IDENTITY_ITERATION_576_SERIALIZER_BOUNDARY": {
+    "status": "OPEN_BOUNDARY",
+    "confidence": "PROVEN_STATIC serialization dataflow; identity semantics UNKNOWN",
+    "claim": "The two directly proven HERO receiver serializers expose a fixed 1844-byte prefix and a related-object membership/index loop, but neither body explicitly establishes controlled-player role, a stable serialized reference to one L1_3 entity, or that entity's rendered-actor connection. No player identity is assigned.",
+    "validation": {
+      "body_sha256": "9a74e43e7a119bc12d77688ce6b2ee338528e4575f0ae2763a8ac054dea8aac1",
+      "fixed_prefix_length": 1844,
+      "fields": [
+        {
+          "body_offset": 0,
+          "world_offset": 837229,
+          "length": 4,
+          "origin": "receiver+0x604",
+          "sha256": "df45056ea2b22d55696ca2c95d2063e8e0fbdfd3ed57c690e0e7d59291cca2c1",
+          "raw_u32": 279,
+          "semantic_role": "UNKNOWN"
+        },
+        {
+          "body_offset": 4,
+          "world_offset": 837233,
+          "length": 4,
+          "origin": "receiver+0x608",
+          "sha256": "0ab677189bbd88d8d69abceb88946f32a36333b36d4e75cb1ae69ef3c4cf1fc2",
+          "raw_u32": 71,
+          "semantic_role": "UNKNOWN"
+        },
+        {
+          "body_offset": 8,
+          "world_offset": 837237,
+          "length": 4,
+          "origin": "FUN_14020E64 return: semantics UNKNOWN",
+          "sha256": "e8613f5a5bc9f9feeda32a8e7c80b69dd4878e47b6a91723fb15eb84236b6a2b",
+          "raw_u32": 7,
+          "semantic_role": "UNKNOWN"
+        },
+        {
+          "body_offset": 12,
+          "world_offset": 837241,
+          "length": 284,
+          "origin": "receiver+0xFF0 raw block",
+          "sha256": "b8cc7fd71546f99b080587675fe3fb5311b850fd6ac26c94daf380ac86bb3415",
+          "raw_u32": null,
+          "semantic_role": "UNKNOWN"
+        },
+        {
+          "body_offset": 296,
+          "world_offset": 837525,
+          "length": 4,
+          "origin": "receiver+0x14FC",
+          "sha256": "44b34ba1e158565cd98b8b42da82ab3da3855b9828ef66847eed4a66a20c22b4",
+          "raw_u32": 21,
+          "semantic_role": "UNKNOWN"
+        },
+        {
+          "body_offset": 300,
+          "world_offset": 837529,
+          "length": 4,
+          "origin": "receiver+0x1500",
+          "sha256": "44b34ba1e158565cd98b8b42da82ab3da3855b9828ef66847eed4a66a20c22b4",
+          "raw_u32": 21,
+          "semantic_role": "UNKNOWN"
+        },
+        {
+          "body_offset": 304,
+          "world_offset": 837533,
+          "length": 4,
+          "origin": "receiver+0x1504",
+          "sha256": "42f4aeb81c1ef81f771f3de8abca9dcf66901c575530e7672e4b1146474ae650",
+          "raw_u32": 12,
+          "semantic_role": "UNKNOWN"
+        },
+        {
+          "body_offset": 308,
+          "world_offset": 837537,
+          "length": 1536,
+          "origin": "buffer pointed to by receiver+0x1510",
+          "sha256": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+          "raw_u32": null,
+          "semantic_role": "UNKNOWN"
+        }
+      ],
+      "unresolved_tail_offset": 1844,
+      "unresolved_tail_length": 560,
+      "unresolved_tail_sha256": "ee065312909601f7903b0ae476137b164a67c6557ded7f4841e058baa51cc7c5",
+      "source": {
+        "path": "authoritative_zlato2/Saves/slot0.sav",
+        "size": 159522,
+        "sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438"
+      },
+      "server_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+      "bodies": {
+        "0x1401E690": {
+          "end_exclusive": "0x1401E756",
+          "length": 198,
+          "sha256": "b5c8948c3e8282479620f32e2b0805dfce5a36b8894f46fe1bcf7ef94419015a",
+          "instructions": 59
+        },
+        "0x1401E340": {
+          "end_exclusive": "0x1401E422",
+          "length": 226,
+          "sha256": "3510f964415c163a2120f3c0dc43aa295f7715b5eb35d524952d46b34f018e9b",
+          "instructions": 76
+        }
+      },
+      "controls": {
+        "known_header_values": true,
+        "exact_function_decode": true,
+        "rejected": [
+          "wrong-tag",
+          "truncated-body"
+        ],
+        "semantic_reference_join_test": "NOT_AVAILABLE: no reference semantics established"
+      },
+      "links": {
+        "player_role": "UNKNOWN",
+        "stable_entity_reference": "UNKNOWN",
+        "rendered_actor": "UNKNOWN"
+      },
+      "scope": "Two serializer bodies only. Prior scalar-write primitive verification was 4-byte framing, not identity-helper recursion. No further helpers, callers or vtables queried.",
+      "runtime": "NOT_RUN; no movement input"
+    },
+    "artifacts": {
+      "runs/iteration576-player-identity/0x1401E340-headless.txt": {
+        "size": 5915,
+        "sha256": "85ab48ea3e1b8a63dc21faa030ad3b7280b9fc759fbc484da20a7cc5680b1e80"
+      },
+      "runs/iteration576-player-identity/0x1401E690-headless.txt": {
+        "size": 5681,
+        "sha256": "b3fbd4207f8878d5740904892d7483d9f0600ea0d89fae3089d1d179e27bde3a"
+      },
+      "runs/iteration576-player-identity/1401E340-capstone.txt": {
+        "size": 2882,
+        "sha256": "86810dd676a4b0669d189487d004a455717b575537a38f3f83335d93c47eb5bd"
+      },
+      "runs/iteration576-player-identity/1401E690-capstone.txt": {
+        "size": 2046,
+        "sha256": "87e957ff43478c00acc3d60c843e766c7cd49bf0e53728a136ba4de7a1f9fd3b"
+      },
+      "runs/iteration576-player-identity/prefix-validation.json": {
+        "size": 3813,
+        "sha256": "e1bc5d5ee1ef2676e7d6bd62e5a24d680d6bec04df5efc41f02eb3c2b966706c"
+      },
+      "runs/iteration576-player-identity/query-commands.json": {
+        "size": 731,
+        "sha256": "22851e5972eaa973afeb3a7d43ad3c35ddd2a63ea2ddc0b4e4b726fd15b0115f"
+      },
+      "runs/iteration576-player-identity/query_serializers.py": {
+        "size": 1339,
+        "sha256": "7ea57daac2a5238aa9b3b862f441a736ce97302adeb14ccfa2988d1c33d5e49f"
+      },
+      "runs/iteration576-player-identity/verify_prefix.py": {
+        "size": 4330,
+        "sha256": "fa0919d8dfa0a11d9b67bb5cdcaa28cc423498812d64e9e30b3d2d15a1420dcc"
+      }
+    },
+    "query_method": "Ghidra 12.1.2 headless srv_p3 Server.dll readOnly noanalysis DispatchDump.java; explicit addresses 0x1401E690 and 0x1401E340; exact section-mapped Capstone bodies independently decoded.",
+    "serializer_690": {
+      "order": "u32 receiver+604; u32 receiver+608; u32 helper return; raw 0x11c at receiver+ff0; three u32 at +14fc/+1500/+1504; raw 0x600 from pointer +1510; then unresolved helper-serialized tail.",
+      "limitation": "First values 279/71/7 are raw values, not entity IDs or role flags. Tail length 560 is slot0-specific; helper boundaries and meaning are not recovered."
+    },
+    "serializer_340": {
+      "dataflow": "Writes count receiver+f44; indices in receiver+f34 array are checked against global registered-object bounds +256c and bitmap +2568; registered object is obtained from +2564[index*4], then vslot0 receives the stream.",
+      "limitation": "This proves an in-memory related-object registry lookup, not that a stable index is emitted by the virtual serializer. No vtable target was chased and no offset into the HERO tail was invented."
+    },
+    "controls": "Wrong tag and truncated body rejected; exact whole-function decode and known raw header positive controls pass. No semantic reference rejection test is claimed because no semantic join was established.",
+    "scope_disclosure": "Two identity serializer bodies queried. Before the user stop clarification, the pre-existing scalar stream primitive FUN_1400126C was also checked with a short decode to verify push 4 / stream vslot0 / ret4 framing. This was outside the literal two-body scope, disclosed here; no role-return helper, related-object serializer, caller or vtable was recursively followed. No further expansion after clarification.",
+    "runtime": "NOT_RUN: no grounded portrait-identifier export; no native game/DXWnd launched; no input or instrumentation. Iteration573 remains NOT_RUN / PREREQUISITE_FAILED.",
+    "reopen_condition": "A directly evidenced typed field/role discriminator plus a stable identifier shared by the HERO receiver and one typed L1_3 ENTS entity, followed by an entity-to-rendered actor/control link. These two wrappers alone do not supply it; do not continue equivalent helper/vtable tracing.",
+    "next_product_basis": "Existing PROVEN_RUNTIME RUNTIME__KOTAR_TYPE12_STAGE2_VISIBLE_REPLY_31B4_20261009 has successful selection 0x31B4 followed by phrase0x52 at both Client sites, screenshot and raw-record controls. Next may integrate only this captured edge; 0x31B7/0x3AAD transitions and VM/state effects remain disabled. This iteration does not implement it."
   }
 }
