@@ -1,0 +1,26 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 599,
+  "milestone": "Host event-queue dispatcher mapped: press and type-12 dispatch are distinct queued events; stall sits downstream of press dispatch",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 592), iteration 7 of 8",
+    "scope": "static Capstone decode only; no runtime"
+  },
+  "static_proof": {
+    "method": "section-mapped Capstone decode of authoritative GoldenLand.exe (base 0x400000) via tools/pe_map.py va2off",
+    "event_source": "0x412E6C: byte-stream queue reader ([ecx] base, +0x200C cursor, +0x2008 length; empty -> -1). File offsets via va2off.",
+    "dispatcher": "0x41015D: index = queue byte - 1; bounds-checked (cmp edx,0x1F; ja 0x41036A); jmp [eax*4+0x48113C], 32-entry table at file offset of 0x48113C.",
+    "press_arm": "event 28 -> 0x4101F8: mov ecx,ebx; call 0x411CC0 (wrapper: add ecx,0x11C; call 0x412E6C?? no — wrapper calls [eax+0x5C], the left-press edge getter). Sibling event 27 -> middle-press wrapper 0x411CA4.",
+    "type12_arm": "event 13 -> 0x4102AE: calls 0x411410 (established type-12 host route to Client 0x120C706C -> 0x120A0F9C).",
+    "wrapper_callers": "CALL scan over .text/.text1: single caller cluster 0x4101FA/0x410206/0x410212 for the three press wrappers.",
+    "prior_corroboration": "Task scouts confirmed no byte-backed hit-test path in read evidence; Client.dll has zero DirectInput imports (verified: 0 matches) while GoldenLand.exe owns the GetDeviceState poller (0x0040ADD5); full pipeline in evidence/native-mouse-edge-pipeline-20261009.json with receiver boundary explicitly OPEN — this slice narrows it to the event-13/event-28 arms.",
+    "conclusion": "A consumed mouse press dispatches as queued event 28 to the press consumer; a type-12 record arrives as event 13. Press-consumed/release-starved with no dispatcher record = the event-28 consumer stalled before any event-13 emission. The stall is downstream of press dispatch, upstream of record arrival — the next probe target is the event-28 consumer body, not WndProc, not the watch sites."
+  },
+  "finding": {
+    "classification": "PROVEN_STATIC event-dispatch topology with byte-backed decode",
+    "exact_boundary": "Consumer bodies past the wrappers are not decoded here; no claim about why the event-28 consumer stalls on scrolled panels.",
+    "confidence": "HIGH for the dispatcher topology and arm mapping."
+  },
+  "next_action": "600 closes the batch. Future work: decode the event-28 consumer past wrapper 0x411CC0, or probe event-13 emission after a consumed press."
+}

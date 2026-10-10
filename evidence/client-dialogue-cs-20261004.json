@@ -10206,5 +10206,13 @@
     "evidence_file_sha256": "2ce4814611f5304c573e2537f2e0b20dfaa0077cb217b7e255e75f0acd15f577",
     "exact_boundary": "Does not identify the actual consumer or the stall site; reframes where to look (consumer-side, not WndProc-side). No claim about which function consumes clicks.",
     "next_action": "599: bounded consumer-side probe design or port work; 600 closes the batch."
+  },
+  "STATIC_ITERATION599_EVENT_DISPATCH": {
+    "status": "PROVEN_STATIC host event-queue dispatcher: press (ev28) and type-12 (ev13) are distinct queued events",
+    "iteration": 599,
+    "evidence_file": "evidence/product-iteration-599.json",
+    "evidence_file_sha256": "4503f9c40b8cb861693b594443d559610aaac254b3433182f9d3f7c84b0d66ce",
+    "exact_boundary": "Consumer bodies past the wrappers are not decoded here; no claim about why the event-28 consumer stalls on scrolled panels.",
+    "next_action": "600 closes the batch. Future work: decode the event-28 consumer past wrapper 0x411CC0, or probe event-13 emission after a consumed press."
   }
 }
