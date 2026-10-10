@@ -1,0 +1,23 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 607,
+  "milestone": "Sendto-probe run VOID: observer edit bug killed the debug loop; no sendto evidence; bug fixed for re-run",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 606), iteration 1 of 8",
+    "scope": "one sendto-probe run attempt + observer repair"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration607-sendto-probe",
+    "manifest": "runs/iteration607-sendto-probe/runtime-observation.json",
+    "status": "VOID (observer defect, not game behavior)",
+    "defect": "New SENDTO elif swallowed the TYPE12 break-time block, so TYPE12 breaks never appended to type12_events; the first TYPE12 single-step hit type12_events[-1] on an empty list -> IndexError killed the debug thread -> subsequent events (including the click release) went unobserved. Root-caused to the edit, branch structure restored to the known-good 588 shape plus a minimal SENDTO branch, compiles clean.",
+    "cleanup_despite_void": "debugger detached, all patched bytes read back exact (including 0x41489A), owned processes terminated, reset passed — cleanup contract held even on the void path"
+  },
+  "finding": {
+    "classification": "VOID_RUN with repaired harness; no game conclusion of any kind",
+    "exact_boundary": "The missing first-click release in this run is explained by observer death, NOT by game release-starvation. Must not be cited as a press-only occurrence. The sendto question is fully open.",
+    "confidence": "HIGH for the defect chain (code-inspected); no game claim."
+  },
+  "next_action": "608: re-run the repaired sendto probe; the UDP-activity question remains open with a concrete working observer."
+}

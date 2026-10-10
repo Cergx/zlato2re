@@ -10318,5 +10318,15 @@
       "working_tree": "only pre-existing user modifications plus untracked reference/ remain; no batch files left uncommitted"
     },
     "remaining_blocker": "Event-28 consumer past the discard, outgoing request semantics, and Server/player/quest/save effects are unknown. Next work needs fresh authorization."
+  },
+  "VOID_ITERATION607_SENDTO_PROBE": {
+    "status": "VOID_RUN: observer edit bug killed debug loop; repaired to known-good shape",
+    "iteration": 607,
+    "evidence_file": "evidence/product-iteration-607.json",
+    "evidence_file_sha256": "f82c9cf8339f85b3309702e2512e42824584ec4fd0a966312f09abecebcb5f90",
+    "run_id": "iteration607-sendto-probe",
+    "run_manifest": "runs/iteration607-sendto-probe/runtime-observation.json",
+    "exact_boundary": "The missing first-click release in this run is explained by observer death, NOT by game release-starvation. Must not be cited as a press-only occurrence. The sendto question is fully open.",
+    "next_action": "608: re-run the repaired sendto probe; the UDP-activity question remains open with a concrete working observer."
   }
 }
