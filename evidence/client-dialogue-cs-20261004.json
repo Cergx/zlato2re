@@ -11467,5 +11467,13 @@
     },
     "remaining_open": "combat (no hostile by any method); ruler function; travel-exit positions; reply quest effects; trade entry",
     "next_action": "none authorized; batch complete, no auto-extension."
+  },
+  "ASSESS_ITERATION709_BOW": {
+    "status": "Assessment: bow-icon attack-mode route mapped",
+    "iteration": 709,
+    "evidence_file": "evidence/product-iteration-709.json",
+    "evidence_file_sha256": "4678a8782c6dcd82f1ab0ad8ced4504c049cc078a83f90b3ac567026d6f1cb3b",
+    "exact_boundary": "Attack input half of the 569 condition; target/HP halves still missing.",
+    "next_action": "710: bow-icon click probe; batch counter persisted here."
   }
 }

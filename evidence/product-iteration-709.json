@@ -1,0 +1,23 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 709,
+  "milestone": "Bow-icon attack-mode click assessed: weapon slot at (170,705) with ОА20/18-29 label",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 708), iteration 1 of 8",
+    "scope": "assessment only: no runtime this iteration"
+  },
+  "assessment": {
+    "weapon_slot": "bow icon at ~(170,705) with ammo count 20 and damage label ОА20/Урон 18-29",
+    "neighbors": "figure icon ~(60,640) top row, hammer ~(170,640) top row, crescent ~(170,760) bottom row",
+    "hypothesis": "clicking the bow slot toggles ranged-attack mode (cursor change?) or fires at the current hover/click target",
+    "design": "slot2 load -> click bow slot -> frames (cursor/label change?) -> click brown patrol area -> frames (attack? HP delta?)",
+    "risks": "may just select the weapon with no visible change; no hostile means no HP delta possible"
+  },
+  "finding": {
+    "classification": "ASSESSMENT with concrete grounded route",
+    "exact_boundary": "Attack input half of the 569 condition; target/HP halves still missing.",
+    "confidence": "MEDIUM."
+  },
+  "next_action": "710: bow-icon click probe; batch counter persisted here."
+}
