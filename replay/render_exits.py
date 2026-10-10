@@ -12,12 +12,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 EXIT_GREEN = (0, 200, 0)
 TRIGGER_RED = (255, 0, 0)
+STATIC_BLUE = (80, 140, 255)
 _MARK_RADIUS = 8
 
 
 def render_exits(levels_pak, level_name, out_path, scripts_pak=None,
                  persons_pak=None):
-    """Render the level with TDSC trigger dots. Returns (path, dots)."""
+    """Render triggers + statics. Returns (path, dots, statics)."""
     from PIL import Image, ImageDraw
 
     from scene_render import load_scene
@@ -44,5 +45,13 @@ def render_exits(levels_pak, level_name, out_path, scripts_pak=None,
                           x + _MARK_RADIUS, y + _MARK_RADIUS],
                          outline=color, width=2)
             dots.append((name, x, y, 'exit' if is_exit else 'trigger'))
+    from sdsc_reader import load_sdsc
+    statics = []
+    for _kind, _sub, _a, x, y, name in load_sdsc(levels_pak, key):
+        if 0 <= x < out.width and 0 <= y < out.height:
+            draw.rectangle([x - _MARK_RADIUS, y - _MARK_RADIUS,
+                            x + _MARK_RADIUS, y + _MARK_RADIUS],
+                           outline=STATIC_BLUE, width=2)
+            statics.append((name, x, y))
     out.save(out_path)
-    return out_path, tuple(dots)
+    return out_path, tuple(dots), tuple(statics)

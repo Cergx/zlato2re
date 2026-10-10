@@ -21,19 +21,26 @@ class TestRenderExits(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         pak = Pak(os.path.join(BASE, 'levels.pak'))
-        _path, cls.dots = render_exits(pak, 'l1_3', OUT)
+        _path, cls.dots, cls.statics = render_exits(pak, 'l1_3', OUT)
 
     def test_22_triggers_plotted_exit_offmap(self):
         names = [d[0] for d in self.dots]
         self.assertEqual(len(self.dots), 22)
         self.assertNotIn('L1_3_T11_exit_to_L1_2', names)
 
+    def test_statics_plotted(self):
+        names = [s[0] for s in self.statics]
+        self.assertEqual(len(self.statics), 5)
+        self.assertIn('L1_3_static_0', names)
+        by_name = dict((s[0], (s[1], s[2])) for s in self.statics)
+        self.assertEqual(by_name['L1_3_static_0'], (1937, 256))
+
     def test_l1_2_plots_ten_exits(self):
         from travel import exit_positions
 
         pak = Pak(os.path.join(BASE, 'levels.pak'))
         out = os.path.join(HERE, '_tmp_exits_l1_2.png')
-        _path, dots = render_exits(pak, 'l1_2', out)
+        _path, dots, _statics = render_exits(pak, 'l1_2', out)
         exits = [d for d in dots if d[3] == 'exit']
         self.assertEqual(len(exits), 10)
         by_name = dict((d[0], (d[1], d[2])) for d in exits)

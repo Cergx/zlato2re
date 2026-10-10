@@ -11658,5 +11658,15 @@
     "module_sha256": "5d81296602eeb4c87d9eb2ac55abd1660cfa6fe6348a175effc14dba01d44c18",
     "exact_boundary": "Static placements positioned; the a-field and mesh semantics unclaimed.",
     "next_action": "729+: next slice; batch counter continues."
+  },
+  "IMPL_ITERATION729_STATICS": {
+    "status": "Implemented SDSC static layer on the exit overlay",
+    "iteration": 729,
+    "evidence_file": "evidence/product-iteration-729.json",
+    "evidence_file_sha256": "4d6e0d0f76bdefb4e370dfa51a8e97b090fe40c2419f32c27aa658414051d5e9",
+    "module": "replay/render_exits.py",
+    "module_sha256": "062329a1e3492419ffbbf85910a4151edaf54a9de9a1dbb15c57e505b951ab94",
+    "exact_boundary": "Statics plotted; door positions still sourced outside SDSC.",
+    "next_action": "730+: next slice; batch counter continues."
   }
 }

@@ -1,0 +1,26 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 729,
+  "milestone": "Overlay plots SDSC statics as blue squares; L1_3 has 5, no doors in SDSC",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 724), iteration 5 of 8",
+    "scope": "implementation only: static layer plus test; no runtime this iteration"
+  },
+  "implementation": {
+    "module": "replay/render_exits.py",
+    "module_sha256": "062329a1e3492419ffbbf85910a4151edaf54a9de9a1dbb15c57e505b951ab94",
+    "test": "tests/test_render_exits.py",
+    "test_sha256": "3e7dd62bce05cb59ce390a091e7eb8cb64451a90b48a4154b8e08a1f70c8533a",
+    "runner": "tests/run_all.py",
+    "runner_sha256": "05adde551c0efbeb8def9a84d18e9cf6078b0627524dd5dee094969cfa17ec56",
+    "capability": "render_exits returns (path, dots, statics); L1_3 statics 5 with static_0 at (1937,256); door_* names live outside SDSC",
+    "test_results": "render_exits 5 tests OK (floor raised 4 to 5)"
+  },
+  "finding": {
+    "classification": "IMPLEMENTATION with consumer (exit overlay)",
+    "exact_boundary": "Statics plotted; door positions still sourced outside SDSC.",
+    "confidence": "HIGH."
+  },
+  "next_action": "730+: next slice; batch counter continues."
+}
