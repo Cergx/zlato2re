@@ -1,0 +1,37 @@
+{
+  "schema": "zlato2.product-iteration.v1",
+  "iteration": 750,
+  "milestone": "The fresh authorization batch stopped early after the read-only preflight confirmed the external ShellExperienceHost notification still owns the foreground; no safe game interaction was possible.",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "fresh eight-iteration authorization; iteration 1 of 8, stopped early",
+    "scope": "read-only current foreground/process check; no focus retry, notification interaction, or gameplay input"
+  },
+  "implementation": {
+    "code_changed": false,
+    "runtime_save_changed": false,
+    "game_input_sent": false,
+    "reply_row_clicked": false,
+    "instrumentation": "none",
+    "runtime_process_launched": false
+  },
+  "verification": {
+    "method": "Read-only GetForegroundWindow/GetWindowThreadProcessId/GetWindowTextW query plus automation.goldenctl.process_rows().",
+    "foreground": {
+      "hwnd": 66466,
+      "pid": 7156,
+      "title": "Новое уведомление",
+      "process": "ShellExperienceHost.exe",
+      "executable_path": "C:\\Windows\\SystemApps\\ShellExperienceHost_cw5n1h2txyewy\\ShellExperienceHost.exe"
+    },
+    "goldenland_dxwnd_processes": [],
+    "observed": "The same external notification remains foreground, with no GoldenLand/DXWnd process present. Iteration743's focus attempt already failed; later batches recorded the same read-only foreground condition. This iteration did not retry focus or touch the notification. The prior bounded source review found no fully supported alternate gameplay change; the movement records still do not establish projection/path/arrival semantics. No speculative implementation or extra probe was made.",
+    "cleanup": "No experiment-owned game, DXWnd, debugger, or instrumentation process was started; no cleanup action was required."
+  },
+  "finding": {
+    "classification": "FRESH_BATCH_STOPPED_SAFE_FOREGROUND_PRECONDITION_ABSENT",
+    "confidence": "High for the current foreground owner and empty GoldenLand/DXWnd process inventory; no causal claim about the earlier focus refusal.",
+    "playable_boundary": "No post-click observation occurred. Native reply submission remains OPEN. The pre-displayed-row watch-then-click route was not repeated."
+  },
+  "batch_next": "Stop this fresh authorization batch at 1/8 completed iterations, leaving seven unused. The foreground precondition remains unsafe, and the existing alternate implementation review did not find a fully supported gameplay change. Do not extend automatically; resume only when a safe verified foreground or a different grounded playable-spine route becomes available."
+}
