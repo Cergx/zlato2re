@@ -176,6 +176,18 @@ class TestSaveCorpus(unittest.TestCase):
         self.assertNotEqual(body4[1856], body5[1856])
         self.assertNotEqual(body4[6124:], body5[6124:])
 
+    def test_hero_tail_is_volatile(self):
+        from save_reader import load_hero, load_world
+
+        _magic, world0 = load_world(read_slot(0))
+        _magic, world9 = load_world(read_slot(9))
+        body0 = load_hero(world0)[1]
+        body9 = load_hero(world9)[1]
+        # Same checkpoint and position, yet the tail still differs: the
+        # tail band is volatile (clock/random), not a position signal.
+        self.assertEqual(body0[:1864], body9[:1864])
+        self.assertNotEqual(body0[1864:], body9[1864:])
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

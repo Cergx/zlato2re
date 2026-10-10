@@ -3916,7 +3916,7 @@
     "why": "the validator's lesson-loss guard compares the working state file against git HEAD. Once a lossy edit is COMMITTED, HEAD itself contains the loss and the comparison passes forever. These counters are the independent anchor: they live in the evidence file, only ever increase, and the validator requires the state file to meet or exceed them.",
     "state_max_lesson": 133,
     "state_lesson_count": 132,
-    "recorded_at_iteration": 665,
+    "recorded_at_iteration": 666,
     "iteration_557_note": "Iteration header advanced 556 -> 557 after one bounded positive-controlled FUN_120C8E68 consumer attempt ended at an OPEN runtime-populated vtable boundary and the first real-resource l1_3/Kotar port viewer passed headless and Tk observing smoke; lesson max/count unchanged.",
     "iteration_558_note": "Iteration header advanced 557 -> 558 after integration of the real-resource l93_4 PORT_ONLY viewer and an observing Tk/Desktop capture of its outside-to-placement text-candidate path; lesson max/count unchanged.",
     "iteration_560_note": "Iteration header advanced 559 -> 560 after the resource-backed static PORT_ONLY global-map preview passed its real Tk/Desktop smoke and full test suite; lesson max/count unchanged.",
@@ -4026,7 +4026,8 @@
     "iteration_662_note": "Iteration header advanced 661 -> 662 after implementing replay/progress.py (4 tests OK, floor registered). No runtime this iteration. Batch 2 of 8 complete. Lesson max/count unchanged.",
     "iteration_663_note": "Iteration header advanced 662 -> 663 after hero-length monotonicity pinned (progress 5 tests OK, floor raised). No runtime this iteration. Batch 3 of 8 complete. Lesson max/count unchanged.",
     "iteration_664_note": "Iteration header advanced 663 -> 664 after hero band analysis pinned the shared middle and state bands (corpus 14 tests OK, floor raised; 1856-byte miss corrected before recording). No runtime this iteration. Batch 4 of 8 complete. Lesson max/count unchanged.",
-    "iteration_665_note": "Iteration header advanced 664 -> 665 after hero head-word census showed per-save identity with no pinnable rule (no code change). No runtime this iteration. Batch 5 of 8 complete. Lesson max/count unchanged."
+    "iteration_665_note": "Iteration header advanced 664 -> 665 after hero head-word census showed per-save identity with no pinnable rule (no code change). No runtime this iteration. Batch 5 of 8 complete. Lesson max/count unchanged.",
+    "iteration_666_note": "Iteration header advanced 665 -> 666 after tail-volatility pin completed the three-band hero map (corpus 15 tests OK, floor raised). No runtime this iteration. Batch 6 of 8 complete. Lesson max/count unchanged."
   },
   "cs_compiled_dialogue_format": {
     "status": "PROVEN_STATIC - it is a SERIALISED RECORD STREAM, not a virtual machine",

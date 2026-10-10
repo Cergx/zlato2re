@@ -1,0 +1,24 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 666,
+  "milestone": "Hero interior map complete: head identity, middle records, tail volatile",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 660), iteration 6 of 8",
+    "scope": "static volatility comparison plus regression pin; no runtime this iteration"
+  },
+  "implementation": {
+    "test": "tests/test_save_corpus.py",
+    "test_sha256": "2e539c4fc38dd0ab559536a596e50102f8d2a06d78d98fb51648362d6f584872",
+    "runner": "tests/run_all.py",
+    "runner_sha256": "7740d4e8bdb1feefedc23560200262361c0a82f2373db9a34fc673bf9929e62a",
+    "volatility": "slots 0/9 (same checkpoint+position) still differ in 57/540 tail bytes; tail carries no position signal",
+    "test_results": "save corpus 15 tests OK (floor raised 14 to 15)"
+  },
+  "finding": {
+    "classification": "PROVEN_STATIC interior map with regression cover",
+    "exact_boundary": "Three-band model (identity/records/volatile) localizes all observed variance; field semantics still undecoded.",
+    "confidence": "HIGH."
+  },
+  "next_action": "667+: next slice or close; batch counter continues."
+}
