@@ -11235,5 +11235,16 @@
     "run_manifest_sha256": "dc480fe0aa25c7de55c0b3948ce00e1402d728c61d727aa9f431649030531df8",
     "exact_boundary": "Slot8 load not attempted; retry needs II at (168,725) plus an absolute gate floor.",
     "next_action": "688: retry with corrected pager coordinate and absolute gate; batch counter continues."
+  },
+  "RUNTIME_ITERATION688_SLOT8": {
+    "status": "PROVEN slot8 town-market spawn with NPCs; pager + gate fixes held",
+    "iteration": 688,
+    "evidence_file": "evidence/product-iteration-688.json",
+    "evidence_file_sha256": "c312f5bdc94ee633a1b111b3499bde1cfa3b218c930c8212088268a6efa1c325",
+    "run_id": "iteration688-slot8b",
+    "run_manifest": "runs/iteration688-slot8b/runtime-observation.json",
+    "run_manifest_sha256": "fab8babc25a010a8bb51fbd85d1abe1296d51f9cb5a739e287afcec2c35b940e",
+    "exact_boundary": "L1_2 has 10 travel exits and standing NPCs; NPC clicks and exit triggers are the next probes.",
+    "next_action": "689: NPC click and/or exit-trigger probe in the L1_2 market; batch counter continues."
   }
 }

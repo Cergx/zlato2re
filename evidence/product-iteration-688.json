@@ -1,0 +1,30 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 688,
+  "milestone": "Slot8 loads a modal-free town market (L1_2) with NPCs standing about",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 684), iteration 4 of 8",
+    "scope": "one slot8 load via corrected pager with text-presence gate; no INT3"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration688-slot8b",
+    "manifest": "runs/iteration688-slot8b/runtime-observation.json",
+    "manifest_sha256": "fab8babc25a010a8bb51fbd85d1abe1296d51f9cb5a739e287afcec2c35b940e",
+    "observer_source": "runs/iteration688-slot8b/slot8b.py",
+    "observer_source_sha256": "80f94f98be6927b6b9d8a6871d46fe6101001a55b7e61159a02b714449de84d1",
+    "status": "COMPLETED_SLOT8 with cleanup_ok=true",
+    "pager": "page-II at (168,725) worked",
+    "selection_gate": "populated darkfrac 0.073, highlighted +4.7; slot8_selected=true (text-presence gate held)",
+    "scene": "town market: stalls, three standing figures (blue/purple/green), full HUD, hand cursor; NO modal dialogue",
+    "scene_screenshot": "runs/iteration688-slot8b/screenshots/s8-post14s.png",
+    "scene_screenshot_sha256": "9983026080d080eb6dde455e3544fe167310a5a842f4fb1feb64b3cd7667d0c2",
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME new scene with NPC/exit potential",
+    "exact_boundary": "L1_2 has 10 travel exits and standing NPCs; NPC clicks and exit triggers are the next probes.",
+    "confidence": "HIGH."
+  },
+  "next_action": "689: NPC click and/or exit-trigger probe in the L1_2 market; batch counter continues."
+}
