@@ -11224,5 +11224,16 @@
     "run_manifest_sha256": "e06863e0e27a52cbf81c8b69853465dbf5919136c5bf2f025f9d48bd2f0ffc9c",
     "exact_boundary": "Object clicks collapse to move clicks in this case. Signpost interaction (if any) needs another input class or game state.",
     "next_action": "687: actor-coordinate navigation backup or next task; batch counter continues."
+  },
+  "RUNTIME_ITERATION687_SLOT8": {
+    "status": "INFRA_FAILURE: pager miss + false-positive gate; pager mapped, page-I captured",
+    "iteration": 687,
+    "evidence_file": "evidence/product-iteration-687.json",
+    "evidence_file_sha256": "92af5b0e0d4a249047b56afb01821ddd8834d6927ae313ae0642a41cfb0cd9a2",
+    "run_id": "iteration687-slot8",
+    "run_manifest": "runs/iteration687-slot8/runtime-observation.json",
+    "run_manifest_sha256": "dc480fe0aa25c7de55c0b3948ce00e1402d728c61d727aa9f431649030531df8",
+    "exact_boundary": "Slot8 load not attempted; retry needs II at (168,725) plus an absolute gate floor.",
+    "next_action": "688: retry with corrected pager coordinate and absolute gate; batch counter continues."
   }
 }

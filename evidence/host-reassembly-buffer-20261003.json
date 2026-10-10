@@ -3916,7 +3916,7 @@
     "why": "the validator's lesson-loss guard compares the working state file against git HEAD. Once a lossy edit is COMMITTED, HEAD itself contains the loss and the comparison passes forever. These counters are the independent anchor: they live in the evidence file, only ever increase, and the validator requires the state file to meet or exceed them.",
     "state_max_lesson": 133,
     "state_lesson_count": 132,
-    "recorded_at_iteration": 686,
+    "recorded_at_iteration": 687,
     "iteration_557_note": "Iteration header advanced 556 -> 557 after one bounded positive-controlled FUN_120C8E68 consumer attempt ended at an OPEN runtime-populated vtable boundary and the first real-resource l1_3/Kotar port viewer passed headless and Tk observing smoke; lesson max/count unchanged.",
     "iteration_558_note": "Iteration header advanced 557 -> 558 after integration of the real-resource l93_4 PORT_ONLY viewer and an observing Tk/Desktop capture of its outside-to-placement text-candidate path; lesson max/count unchanged.",
     "iteration_560_note": "Iteration header advanced 559 -> 560 after the resource-backed static PORT_ONLY global-map preview passed its real Tk/Desktop smoke and full test suite; lesson max/count unchanged.",
@@ -4047,7 +4047,8 @@
     "iteration_683_note": "Iteration header advanced 682 -> 683 after progress cards gained kotar_povtor (progress 5 OK, corpus 15 OK). No runtime this iteration. Batch 7 of 8 complete. Lesson max/count unchanged.",
     "iteration_684_note": "Iteration header advanced 683 -> 684 at batch close (8 of 8). Combined model recorded. Cleanup verified: reset clean, all runtimes cleanup_ok, no owned processes. No further iteration authorized. Lesson max/count unchanged.",
     "iteration_685_note": "Iteration header advanced 684 -> 685 after assessing the signpost object-click route. No runtime this iteration. New 8-iteration batch 1 of 8 complete (counter persisted here). Lesson max/count unchanged.",
-    "iteration_686_note": "Iteration header advanced 685 -> 686 after direct signpost click behaved as move-only (party arrived, no label/dialogue). Exact cleanup/reset/inputs passed. Batch 2 of 8 complete. Lesson max/count unchanged."
+    "iteration_686_note": "Iteration header advanced 685 -> 686 after direct signpost click behaved as move-only (party arrived, no label/dialogue). Exact cleanup/reset/inputs passed. Batch 2 of 8 complete. Lesson max/count unchanged.",
+    "iteration_687_note": "Iteration header advanced 686 -> 687 after pager miss mapped the true page-II coordinate and exposed the delta-only gate bug. Exact cleanup/reset/inputs passed. Batch 3 of 8 complete. Lesson max/count unchanged."
   },
   "cs_compiled_dialogue_format": {
     "status": "PROVEN_STATIC - it is a SERIALISED RECORD STREAM, not a virtual machine",

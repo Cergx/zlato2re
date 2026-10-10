@@ -1,0 +1,30 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 687,
+  "milestone": "Pager miss mapped: page-II button at x~168, not 350; gate fired false-positive on blank rows",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 684), iteration 3 of 8",
+    "scope": "one slot8 load attempt with pager navigation; load not reached"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration687-slot8",
+    "manifest": "runs/iteration687-slot8/runtime-observation.json",
+    "manifest_sha256": "dc480fe0aa25c7de55c0b3948ce00e1402d728c61d727aa9f431649030531df8",
+    "observer_source": "runs/iteration687-slot8/slot8.py",
+    "observer_source_sha256": "2af0a367613f107704f2882440af703faad46ef53c240cb9a0c6895c07a46738",
+    "status": "COMPLETED_SLOT8 with cleanup_ok=true but load never sent (gate bug)",
+    "pager": "I/II/III/IV at x~112/168/224/280, y~725; click at (350,725) missed all buttons and blanked the list",
+    "gate_bug": "row1-row0=+3.2 passed on BLANK rows; gate needs an absolute-brightness floor, not just a delta",
+    "page_I": "7 populated rows (Quick save 14:23 09.09.2026 + 6 dated); preview pane shows indoor temple 'Храм Великих Героев' (Temple of Great Heroes)",
+    "page_I_screenshot": "runs/iteration687-slot8/screenshots/step-001-load-menu.png",
+    "page_I_screenshot_sha256": "36735d5c8203572f3778616b067b66d4dcfcfd17b5efe6032475825a4be184fd",
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "INFRA_FAILURE with mapping gains",
+    "exact_boundary": "Slot8 load not attempted; retry needs II at (168,725) plus an absolute gate floor.",
+    "confidence": "HIGH."
+  },
+  "next_action": "688: retry with corrected pager coordinate and absolute gate; batch counter continues."
+}
