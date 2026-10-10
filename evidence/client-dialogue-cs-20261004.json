@@ -10510,5 +10510,13 @@
     "evidence_file_sha256": "2e416b02889aa7838d732ed7ea22b440bbfe396cabcd01e847df33215114adf2",
     "exact_boundary": "Interior field semantics of the 264 bytes and the writer-side site are not decoded.",
     "next_action": "624+: decode the 264-byte interior against the 572-identifier census, or map interior fields to quest slots; batch counter persisted here."
+  },
+  "STATIC_ITERATION624_BT_VARS_BODY": {
+    "status": "PROVEN_STATIC: BT_VARS body is (name, double, flags) var table, exact on slot0/slot1",
+    "iteration": 624,
+    "evidence_file": "evidence/product-iteration-624.json",
+    "evidence_file_sha256": "0dcf8831299b93767b5bc075979f89e6a8f353ea4c25287b5d8e8df9b30fd6bf",
+    "exact_boundary": "Flag semantics (0/1/2) and the bit-pattern-1 case are recorded, not interpreted; interior consumers beyond the read-path copy are not traced.",
+    "next_action": "625+: quest-state observation program now has its substrate (LastPhrase/LastAnswer keys + flags); port var-table modeling has exact layout."
   }
 }

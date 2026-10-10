@@ -1,0 +1,25 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 624,
+  "milestone": "BT_VARS body fully decoded: (name, double, flags) var table with live quest-state values, exact on two slots",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 622), iteration 2 of 8",
+    "scope": "static byte decode of configured save files only; saves are read-only inputs, never written"
+  },
+  "static_proof": {
+    "method": "save_reader.load_world + manual framing against BT_VARS payloads of slot0/slot1",
+    "layout": "u32 count; entries of (u32 len, ASCII name, double LE value, u32 flags); final entry omits flags (8 bytes remain, consumed exactly)",
+    "verification": "slot0: 878 entries exact; slot1: 945 entries exact; zero slack in both",
+    "distinguishing_evidence": "double framing confirmed by LastPhrase=15151.0 (0x3B2F) and LastAnswer=13699.0 (0x3583) matching slot0 live game state exactly; int framing would give absurd magnitudes",
+    "notable_values_slot0": {"LastPhrase": 15151.0, "LastAnswer": 13699.0, "bitch_life": 1.0, "L12_1_state": "1.0 flags=1", "Kotar_povtor": "1.0 flags=2", "problem_ustran_povtor": "5e-324 (bit pattern 1) flags=1", "svet_tipmoney_time_now": 0.0},
+    "notable_values_slot1": {"svet_tipmoney_time_now": 410732.0},
+    "anomaly": "problem_ustran_povtor carries double-bits 1 (5e-324) with flags=1 — recorded factually; whether the engine reads it as int or double is open"
+  },
+  "finding": {
+    "classification": "PROVEN_STATIC BT_VARS body layout with exact two-slot decode",
+    "exact_boundary": "Flag semantics (0/1/2) and the bit-pattern-1 case are recorded, not interpreted; interior consumers beyond the read-path copy are not traced.",
+    "confidence": "HIGH for layout and values."
+  },
+  "next_action": "625+: quest-state observation program now has its substrate (LastPhrase/LastAnswer keys + flags); port var-table modeling has exact layout."
+}
