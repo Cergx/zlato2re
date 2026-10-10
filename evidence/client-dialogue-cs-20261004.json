@@ -11313,5 +11313,16 @@
     "run_manifest_sha256": "59c041ac1f28ed89aa2c7b7a54fafbec9549b80630e010e28ad2320c2ec5e8e6",
     "exact_boundary": "Under these conditions the jealous-husband threat produces no spawn and the woman offers no repeat dialogue. Combat via this scene is closed.",
     "next_action": "695+: next spine slice; batch counter continues."
+  },
+  "RUNTIME_ITERATION695_HOVER": {
+    "status": "PROVEN no hover exit cues; market NPC census recorded",
+    "iteration": 695,
+    "evidence_file": "evidence/product-iteration-695.json",
+    "evidence_file_sha256": "067f70abcb02e204a758fdb1dc58d1b52d5c517fb55af7808c32c6d5d6caf908",
+    "run_id": "iteration695-hover",
+    "run_manifest": "runs/iteration695-hover/runtime-observation.json",
+    "run_manifest_sha256": "4e97b424d185aefc7ef369ee9a3e1ab230185c9bf7ab56bb933fc8024f7d1996",
+    "exact_boundary": "Exits do not announce via hover labels in the market; reaching one needs walking its ground position (TDSC projection still unmapped).",
+    "next_action": "696+: next slice; batch counter continues."
   }
 }

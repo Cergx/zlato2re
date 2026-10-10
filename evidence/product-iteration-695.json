@@ -1,0 +1,30 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 695,
+  "milestone": "Hover sweep shows no exit cues; market holds merchants, townsfolk, and goods stalls",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 692), iteration 3 of 8",
+    "scope": "one slot8 load plus eight hover dwells with frames; no INT3, no presses"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration695-hover",
+    "manifest": "runs/iteration695-hover/runtime-observation.json",
+    "manifest_sha256": "4e97b424d185aefc7ef369ee9a3e1ab230185c9bf7ab56bb933fc8024f7d1996",
+    "observer_source": "runs/iteration695-hover/hover.py",
+    "observer_source_sha256": "a551b9ba29ffbafd242b03d2173a6c30d1ecf58e5ac3849addd6c5fc19d22784",
+    "status": "COMPLETED_HOVER with cleanup_ok=true",
+    "hover_points": 8,
+    "hover_labels": "none at any point; cursor stayed an arrow",
+    "market_census": "merchants behind produce stalls (oranges, melons, pots), townsfolk pairs, armored party trio; goods and stalls inert to hover",
+    "market_screenshot": "runs/iteration695-hover/screenshots/hover-2.png",
+    "market_screenshot_sha256": "66a0fa7ef8dc54ef9279ecde606888c4dcf2058cfe3ed55ecd7a330a8b2ac18e",
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME negative on hover exit cues",
+    "exact_boundary": "Exits do not announce via hover labels in the market; reaching one needs walking its ground position (TDSC projection still unmapped).",
+    "confidence": "HIGH."
+  },
+  "next_action": "696+: next slice; batch counter continues."
+}
