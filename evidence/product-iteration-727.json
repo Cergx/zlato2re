@@ -1,0 +1,24 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 727,
+  "milestone": "SEF-to-TDSC coverage pinned: 321/324 transitions resolve, 3 named cross-level exceptions",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 724), iteration 3 of 8",
+    "scope": "static consistency census plus regression pin; no runtime this iteration"
+  },
+  "implementation": {
+    "test": "tests/test_tdsc.py",
+    "test_sha256": "33106f52930178a4a8330394163b0db29a073a6046ba6864edf9c07aa54f7566",
+    "runner": "tests/run_all.py",
+    "runner_sha256": "ffb2009d92adafacd93b65dce68648f1d39dc013480ad710a9a35738fdc2b48d",
+    "coverage": "324 SEF transition resources in levels with .lvl files; 321 have TDSC descriptors; exceptions are shared cross-level blocks (l14_3 x1, l29_2 x2)",
+    "test_results": "tdsc 6 tests OK (floor raised 5 to 6)"
+  },
+  "finding": {
+    "classification": "PROVEN_STATIC consistency invariant with regression cover",
+    "exact_boundary": "The join input is covered; cross-level shared blocks explain all misses.",
+    "confidence": "HIGH."
+  },
+  "next_action": "728+: next slice; batch counter continues."
+}

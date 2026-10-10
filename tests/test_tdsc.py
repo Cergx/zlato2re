@@ -60,6 +60,36 @@ class TestTdsc(unittest.TestCase):
         self.assertEqual(exact, 175)
         self.assertEqual(variant, KNOWN_VARIANTS)
 
+    def test_sef_transitions_resolve_to_tdsc(self):
+        from lvl_reader import load_level
+        from sef_text import parse_persons
+        from tdsc_reader import read_tdsc
+
+        lvl_names = {key.split(chr(92))[-1][:-4].lower()
+                     for key in self.pak.by_name if key.endswith('.lvl')}
+        total, missing = 0, []
+        for key in self.pak.by_name:
+            if not key.endswith('.sef'):
+                continue
+            level = key.split(chr(92))[-2]
+            if level.lower() not in lvl_names:
+                continue
+            src = self.pak.read(key).decode('cp1251', 'replace')
+            if 'triggers:' not in src:
+                continue
+            names = {rec[5] for rec in read_tdsc(load_level(
+                self.pak, 'levels\\lvl\\' + level + '.lvl'))}
+            for person in parse_persons(src.split('triggers:')[-1]):
+                resource = person.get('resource')
+                if person.get('is_transition') and resource:
+                    total += 1
+                    if resource not in names:
+                        missing.append((level, resource))
+        self.assertEqual(total, 324)
+        self.assertEqual(missing, [('l14_3', 'L14_3_T3_perehod'),
+                                   ('l29_2', 'L21_2_T4_enter_first'),
+                                   ('l29_2', 'L21_2_T3_enter_bottom')])
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

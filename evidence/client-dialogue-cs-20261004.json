@@ -11640,5 +11640,13 @@
     "module_sha256": "a589c5046437c1e341f17125695e3efe288177e76e38badacf1721bcc0d6dda8",
     "exact_boundary": "Every level's trigger descriptors decode with exact residue; variant pin retired (empty).",
     "next_action": "727+: next slice; batch counter continues."
+  },
+  "STATIC_ITERATION727_COVERAGE": {
+    "status": "PROVEN SEF-TDSC coverage 321/324 with named exceptions",
+    "iteration": 727,
+    "evidence_file": "evidence/product-iteration-727.json",
+    "evidence_file_sha256": "21a134be871e1843b914aba60061ef7741170cef4c27a1514449e8e0f7cd4d35",
+    "exact_boundary": "The join input is covered; cross-level shared blocks explain all misses.",
+    "next_action": "728+: next slice; batch counter continues."
   }
 }
