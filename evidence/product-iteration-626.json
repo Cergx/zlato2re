@@ -1,0 +1,24 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 626,
+  "milestone": "Flag semantics mapped across all ten slots; flags=2 invariant pinned with RED/GREEN proof",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 622), iteration 4 of 8",
+    "scope": "static ten-slot census + one regression test; saves read-only"
+  },
+  "census": {
+    "slots_parsed": "all 10 (878-945 rows each, load_vars exact throughout)",
+    "flags0": "default; povtor/state/life/time names; values 0 or small ints",
+    "flags1": "*state names dominate (421) plus povtor/core_NN; values mostly 1.0 — active-state markers",
+    "flags2": "exactly ['alk' (0.0), 'Kotar_povtor' (varying 1/3/6)] in all 10 slots — counter/system vars; Kotar_povtor tracks Kotar dialogue progress",
+    "flags_none": "only the anomalous final entry (svet_tipmoney_time_now timer)"
+  },
+  "regression": "test_flags2_marks_counter_vars_in_every_slot: RED via expectation ablation, GREEN restored",
+  "finding": {
+    "classification": "PROVEN_STATIC flag distribution with exact ten-slot census + observing regression",
+    "exact_boundary": "Causal meanings (why these flags) are inferred from distribution, not proven by code; the invariant itself is exact.",
+    "confidence": "HIGH for the census and invariant."
+  },
+  "next_action": "627+: quest-state contract atop the reader, or batch close."
+}

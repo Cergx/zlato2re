@@ -10527,5 +10527,13 @@
     "implementation": "replay/save_reader.py load_vars",
     "new_test": "tests/test_save_vars.py",
     "next_action": "626+: flag-semantics mapping or batch close; this unblocks the 621 quest-modeling prerequisite structurally."
+  },
+  "STATIC_ITERATION626_FLAG_SEMANTICS": {
+    "status": "PROVEN_STATIC flag distribution; flags=2 invariant pinned in all 10 slots",
+    "iteration": 626,
+    "evidence_file": "evidence/product-iteration-626.json",
+    "evidence_file_sha256": "f61d5c67aa3a7321276b688687576d1074344a857fedc696da75aa3d2f555458",
+    "regression": "tests/test_save_vars.py::test_flags2_marks_counter_vars_in_every_slot",
+    "next_action": "627+: quest-state contract atop the reader, or batch close."
   }
 }

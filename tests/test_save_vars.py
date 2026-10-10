@@ -37,6 +37,19 @@ class TestSaveVars(unittest.TestCase):
         self.assertEqual(by_name['svet_tipmoney_time_now'][0], 410732.0)
         self.assertEqual(by_name['LastPhrase'][1], 0)
 
+    def test_flags2_marks_counter_vars_in_every_slot(self):
+        import sys
+        sys.path.insert(0, str(ROOT))
+        sys.path.insert(0, str(ROOT / 'replay'))
+        from save_reader import load_world, load_vars
+        from automation.host_paths import resolve_host_path
+        base = Path(str(resolve_host_path('authoritative_zlato2', must_exist=True))) / 'Saves'
+        for slot in range(10):
+            _, world = load_world((base / ('slot%d.sav' % slot)).read_bytes())
+            _, rows = load_vars(world)
+            flagged = [(name, value) for name, value, flags in rows if flags == 2]
+            self.assertEqual([name for name, _ in flagged], ['alk', 'Kotar_povtor'])
+            self.assertEqual(flagged[0][1], 0.0)
     def test_truncated_chunk_raises(self):
         _, world = load_world((Path(str(resolve_host_path('authoritative_zlato2', must_exist=True))) / 'Saves' / 'slot0.sav').read_bytes())
         with self.assertRaises(SavError):
