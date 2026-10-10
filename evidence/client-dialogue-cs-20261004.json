@@ -11116,5 +11116,16 @@
     },
     "remaining_open": "combat (target+attack input in open world now reachable); travel-exit runtime; quest trigger; sink past-image",
     "next_action": "none authorized; batch complete, no auto-extension."
+  },
+  "RUNTIME_ITERATION677_SCOUT": {
+    "status": "PROVEN no hostiles near spawn; camera follows on long walks",
+    "iteration": 677,
+    "evidence_file": "evidence/product-iteration-677.json",
+    "evidence_file_sha256": "e858f830f53a55db8b82b107643ff3fb447525ad2a650a4e6b882064468678b5",
+    "run_id": "iteration677-scout",
+    "run_manifest": "runs/iteration677-scout/runtime-observation.json",
+    "run_manifest_sha256": "6f263c45964f6f2be30c91365aee91d66c8b8692f85fbac55a12c80466295e7a",
+    "exact_boundary": "Combat stays blocked: no attackable target identified near the slot1 spawn. Camera-follow on long walks is new behavior for the port.",
+    "next_action": "678+: wider search for hostiles or another open-world task; batch counter persisted here."
   }
 }

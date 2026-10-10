@@ -1,0 +1,31 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 677,
+  "milestone": "Compass survey finds no hostiles near spawn; camera follows the party on long walks",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 676), iteration 1 of 8",
+    "scope": "one slot1 load plus four compass clicks with frames; no INT3"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration677-scout",
+    "manifest": "runs/iteration677-scout/runtime-observation.json",
+    "manifest_sha256": "6f263c45964f6f2be30c91365aee91d66c8b8692f85fbac55a12c80466295e7a",
+    "observer_source": "runs/iteration677-scout/scout.py",
+    "observer_source_sha256": "3ef224006bbb1cbf845e6e772bebbb381fdbadefbec4b2019a14967ace72bdd9",
+    "status": "COMPLETED_SCOUT with cleanup_ok=true",
+    "legs": [{"compass": "N", "diff": 4.83}, {"compass": "E", "diff": 21.0}, {"compass": "S", "diff": 4.89}, {"compass": "W", "diff": 5.02}],
+    "hostiles": "none visible in any of the four frames; only the party, signpost, palms",
+    "camera": "fixed on short walks; follows the party on the long north walk (terrain reframed, canopy at top)",
+    "north_screenshot": "runs/iteration677-scout/screenshots/scout-N.png",
+    "north_screenshot_sha256": "5bd6afd0fe8fe25280f640efd8b301656fa1f32a856b40d00e60251673963d3d",
+    "infra_note": "first attempt failed on a pre_path/prev_path NameError (own cut bug); fixed, reran clean",
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME survey negative + camera behavior",
+    "exact_boundary": "Combat stays blocked: no attackable target identified near the slot1 spawn. Camera-follow on long walks is new behavior for the port.",
+    "confidence": "HIGH."
+  },
+  "next_action": "678+: wider search for hostiles or another open-world task; batch counter persisted here."
+}
