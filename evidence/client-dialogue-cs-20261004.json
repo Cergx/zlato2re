@@ -11605,5 +11605,20 @@
     "evidence_file": "evidence/product-iteration-723.json",
     "evidence_file_sha256": "f5fe1e0780798299eb68eb2f5f75b3d8c494f68dc081dec56deab1749147bfa2",
     "next_action": "724: batch close with verified cleanup and combined report; no auto-extension."
+  },
+  "BATCH_CLOSE_ITERATION724": {
+    "status": "Batch complete 8 of 8: TDSC decoded, positioned, plotted, guarded",
+    "iteration": 724,
+    "evidence_file": "evidence/product-iteration-724.json",
+    "evidence_file_sha256": "9ce8161eba1725be828ceb715e32639b644d62888dcd3328616a91edaa35fc26",
+    "cleanup": {
+      "disposable_reset": "passed, baseline hashes match, no external writes",
+      "run_manifests": "no runtimes this batch; nothing owned",
+      "live_processes": "no GoldenLand.exe, no dxwnd.exe",
+      "validator": "to be run at record time",
+      "worktree": "only pre-existing user modifications plus batch commits; runs/ ignored"
+    },
+    "remaining_open": "combat; ruler function; travel-exit runtime walking; reply effects; trade entry; TDSC variant layouts",
+    "next_action": "none authorized; batch complete, no auto-extension."
   }
 }

@@ -1,0 +1,29 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 724,
+  "milestone": "Batch closed: TDSC decoded, exits positioned and plotted, corpus guarded",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 716), iteration 8 of 8",
+    "scope": "batch close: cleanup verification, no new runtime"
+  },
+  "batch_combined": {
+    "717": "pivot to port consolidation (runtime blocked)",
+    "718": "BLK_TDSC exact decode (packed 5xu32+bare-name, exit pinned)",
+    "719": "exit overlay rendered (22 dots, exit off-map west)",
+    "720": "corpus closure 162-exact/13-variant with drift guard",
+    "721": "exit positions joined into travel (L1_3/L1_2)",
+    "722": "exit coloring by SEF membership; L1_2 ten exits",
+    "723": "consolidation 47 green",
+    "model": "trigger positions recovered as stored pixel space; exits positioned per level; overlay plots them"
+  },
+  "cleanup_verification": {
+    "disposable_reset": "passed, baseline hashes match, no external writes",
+    "run_manifests": "no runtimes this batch; nothing owned",
+    "live_processes": "no GoldenLand.exe, no dxwnd.exe",
+    "validator": "to be run at record time",
+    "worktree": "only pre-existing user modifications plus batch commits; runs/ ignored"
+  },
+  "remaining_open": "combat; ruler function; travel-exit runtime walking; reply effects; trade entry; TDSC variant layouts",
+  "next_action": "none authorized; batch complete, no auto-extension."
+}
