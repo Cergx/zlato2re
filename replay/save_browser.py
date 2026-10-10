@@ -53,6 +53,37 @@ class SlotProgress(NamedTuple):
     current_candidate: str | None
 
 
+class DialogueCheckpoint(NamedTuple):
+    number: int
+    last_phrase: float | None
+    last_answer: float | None
+
+
+def dialogue_checkpoints(save_dir=None):
+    """Per-slot LastPhrase/LastAnswer dialogue-checkpoint fingerprint.
+
+    Slots 0/8/9 share (15151.0, 13699.0) despite different visited
+    counts: same dialogue checkpoint, different travel. Slots 4/5 share
+    visited levels but differ here too: dialogue progress distinguishes
+    them beyond position. Missing keys read None, never invented.
+    """
+    from save_reader import load_vars, load_world
+
+    root = save_dir or (resolve_host_path(
+        'authoritative_zlato2', must_exist=True) / 'Saves')
+    rows = []
+    for number, path in sorted(
+            (int(match.group(1)), path)
+            for path in root.iterdir()
+            if path.is_file() and (match := _SLOT_RE.fullmatch(path.name))):
+        _tag, world = load_world(path.read_bytes())
+        _count, variables = load_vars(world)
+        by_name = dict((name, value) for name, value, _flags in variables)
+        rows.append(DialogueCheckpoint(
+            number, by_name.get('LastPhrase'), by_name.get('LastAnswer')))
+    return tuple(rows)
+
+
 def visited_vs_current(slots):
     """Split each slot into visited levels vs current scene.
 

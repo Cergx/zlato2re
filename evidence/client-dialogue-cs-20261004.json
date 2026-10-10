@@ -10842,5 +10842,15 @@
     "module_sha256": "2d03da039806c1baf4ce177fa962a695948e62d3c62d091f47311c4b9bf8e3ca",
     "exact_boundary": "Record order is file order, not visit order; no claim that the set implies a route.",
     "next_action": "651+: next slice or close; batch counter continues."
+  },
+  "IMPL_ITERATION651_CHECKPOINTS": {
+    "status": "Implemented per-slot dialogue-checkpoint fingerprint with 0/8/9 sharing pinned",
+    "iteration": 651,
+    "evidence_file": "evidence/product-iteration-651.json",
+    "evidence_file_sha256": "540115210afe6d00b9073895b885b29d3e0eb44ef471fc6a08ea369116fdc51e",
+    "module": "replay/save_browser.py",
+    "module_sha256": "e563d78d1c6bf18cd8ae9308b1058b9aae552565309033f2cde5f73e19edc404",
+    "exact_boundary": "Checkpoint equality suggests same dialogue progress, not proven identical quest state.",
+    "next_action": "652: batch close with verified cleanup and combined report; no auto-extension."
   }
 }

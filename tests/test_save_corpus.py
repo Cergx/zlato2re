@@ -115,6 +115,19 @@ class TestSaveCorpus(unittest.TestCase):
         self.assertEqual(by_number[4].current_candidate, 'L1_2_10')
         self.assertEqual(by_number[5].current_candidate, 'L1_1')
 
+    def test_dialogue_checkpoints_share_across_travel(self):
+        from save_browser import dialogue_checkpoints
+
+        by_number = {row.number: row for row in dialogue_checkpoints()}
+        # Slots 0/8/9: same dialogue checkpoint despite 1/2/1 visited.
+        for number in (0, 8, 9):
+            self.assertEqual(by_number[number].last_phrase, 15151.0)
+            self.assertEqual(by_number[number].last_answer, 13699.0)
+        # Slots 4/5: same visited set, different dialogue progress too.
+        self.assertNotEqual(
+            (by_number[4].last_phrase, by_number[4].last_answer),
+            (by_number[5].last_phrase, by_number[5].last_answer))
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

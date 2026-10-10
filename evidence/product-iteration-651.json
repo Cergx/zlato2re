@@ -1,0 +1,27 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 651,
+  "milestone": "Save browser exposes the LastPhrase/LastAnswer dialogue checkpoint per slot (0/8/9 share one; 4/5 diverge)",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 644), iteration 7 of 8",
+    "scope": "implementation only: one browser function, one test, one floor raise; no runtime this iteration"
+  },
+  "implementation": {
+    "module": "replay/save_browser.py",
+    "module_sha256": "e563d78d1c6bf18cd8ae9308b1058b9aae552565309033f2cde5f73e19edc404",
+    "test": "tests/test_save_corpus.py",
+    "test_sha256": "0705c280c4cbdfcfe042136f1891ffb389fb41c6dc2d3db71629706e334c1c05",
+    "runner": "tests/run_all.py",
+    "runner_sha256": "24a8d157ef827d7948df16b2c2040e9e10a274cb9a974e1919c3b1bebc655a72",
+    "capability": "dialogue_checkpoints() reads LastPhrase/LastAnswer per slot; 0/8/9 share (15151.0, 13699.0), 4/5 diverge",
+    "test_results": "save corpus 11 tests OK (floor raised 10 to 11)",
+    "no_speculation": "values read from BT_VARS tables; no mapping of IDs to script lines claimed"
+  },
+  "finding": {
+    "classification": "IMPLEMENTATION with consumer (save browser)",
+    "exact_boundary": "Checkpoint equality suggests same dialogue progress, not proven identical quest state.",
+    "confidence": "HIGH."
+  },
+  "next_action": "652: batch close with verified cleanup and combined report; no auto-extension."
+}
