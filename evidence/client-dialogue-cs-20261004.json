@@ -11748,5 +11748,14 @@
     "desktop_capture_sha256": "8589efca1bc2f618cba49ee0bb0f08c7deccb4cd0aeab80b7c71817ac65f8113",
     "exact_boundary": "Selected slot8.sav L1_2 STRONG_INFERENCE preview displays ten raw TDSC transition-resource names and as-stored source coordinates. The UI has no exit action and explicitly makes no route claim; native destination and handoff remain UNKNOWN.",
     "next_action": "Stop early after iteration735: no further grounded playable-spine route meets current evidence gates; do not extend the authorization."
+  },
+  "PRODUCT_ITERATION_736_NATIVE_SCENE_TO_VIEW_ALIGNMENT": {
+    "iteration": 736,
+    "product_evidence": "evidence/product-iteration-736.json",
+    "runtime_manifest": "runs/20261010T214307.428209Z-slot8-map/runtime-observation.json",
+    "registration": "runs/20261010T214307.428209Z-slot8-map/alignment/registration.json",
+    "result": "Two disjoint slot8 L1_2 image regions registered to levels.pak at scale 1.0; source origins agree within 5.66px. T57 (3730,261) projects to (2450,-887), outside the 1024x768 view.",
+    "boundary": "No exit click, native travel action, or handoff was observed; travel remains disabled.",
+    "cleanup": "Runtime manifest cleanup.ok=true; disposable reset and immutable-input signatures passed; no INT3 or process-memory instrumentation used."
   }
 }

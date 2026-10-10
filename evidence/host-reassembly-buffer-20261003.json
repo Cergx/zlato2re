@@ -3916,7 +3916,7 @@
     "why": "the validator's lesson-loss guard compares the working state file against git HEAD. Once a lossy edit is COMMITTED, HEAD itself contains the loss and the comparison passes forever. These counters are the independent anchor: they live in the evidence file, only ever increase, and the validator requires the state file to meet or exceed them.",
     "state_max_lesson": 133,
     "state_lesson_count": 132,
-    "recorded_at_iteration": 735,
+    "recorded_at_iteration": 737,
     "iteration_557_note": "Iteration header advanced 556 -> 557 after one bounded positive-controlled FUN_120C8E68 consumer attempt ended at an OPEN runtime-populated vtable boundary and the first real-resource l1_3/Kotar port viewer passed headless and Tk observing smoke; lesson max/count unchanged.",
     "iteration_558_note": "Iteration header advanced 557 -> 558 after integration of the real-resource l93_4 PORT_ONLY viewer and an observing Tk/Desktop capture of its outside-to-placement text-candidate path; lesson max/count unchanged.",
     "iteration_560_note": "Iteration header advanced 559 -> 560 after the resource-backed static PORT_ONLY global-map preview passed its real Tk/Desktop smoke and full test suite; lesson max/count unchanged.",
@@ -4095,7 +4095,8 @@
     "iteration_732_note": "Iteration header advanced 731 -> 732 for the batch close after repairing 7 missing runner floors and observing TOTAL 247 tests OK. Disposable reset clean, no owned processes. Lesson max/count unchanged.",
     "iteration_733_note": "Iteration header advanced 732 -> 733 under the new eight-iteration authorization. Reproduced absent visible dialogue precondition after the iteration690 sequence; withdrew the unsupported reply-close claim in iterations690/692. Reply submission remains OPEN. Runtime cleanup verified. No lesson count change.",
     "iteration_734_note": "Iteration header advanced 733 -> 734. Save-browser packaged-scene preview now draws TDSC/SDSc source-coordinate overlays and persists the rendered preview PNG. Actual Tk smoke selected slot8.sav/L1_2 and displayed the explicit STRONG_INFERENCE/PORT_ONLY boundary. Native travel semantics remain UNKNOWN.",
-    "iteration_735_note": "Iteration header advanced 734 -> 735. Packaged-scene preview shows raw TDSC transition-resource candidate names and as-stored source coordinates; actual Tk smoke showed ten slot8/L1_2 rows and no exit action. Native reply remains OPEN after two missing-dialogue-precondition attempts; travel lacks direct descriptor-to-screen mapping/native handoff; combat lacks a grounded action and target. Stop this authorized batch after 3/8; no auto-extension."
+    "iteration_735_note": "Iteration header advanced 734 -> 735. Packaged-scene preview shows raw TDSC transition-resource candidate names and as-stored source coordinates; actual Tk smoke showed ten slot8/L1_2 rows and no exit action. Native reply remains OPEN after two missing-dialogue-precondition attempts; travel lacks direct descriptor-to-screen mapping/native handoff; combat lacks a grounded action and target. Stop this authorized batch after 3/8; no auto-extension.",
+    "iteration_736_note": "Iteration header advanced 735 -> 736 after a bounded no-INT3 slot8 run independently registered two disjoint native-view regions to packaged L1_2 at scale 1.0, with origins agreeing within 5.66px and negative/random controls; T57 projected outside the viewport, so no click or handoff was claimed. Cleanup/reset/immutables passed. Fresh batch 1 of 8 complete; lesson max/count unchanged."
   },
   "cs_compiled_dialogue_format": {
     "status": "PROVEN_STATIC - it is a SERIALISED RECORD STREAM, not a virtual machine",

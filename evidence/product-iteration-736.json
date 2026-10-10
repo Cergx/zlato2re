@@ -1,0 +1,49 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 736,
+  "milestone": "Registered the live slot8 L1_2 view to its packaged source image; the candidate T57 point is outside the current viewport",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "fresh eight-iteration authorization; iteration 1 of 8",
+    "scope": "bounded no-INT3 slot8 runtime observation, source-to-screen registration, and no click unless the mapped target is inside the native viewport"
+  },
+  "implementation": {
+    "code_changed": false,
+    "runtime_save_changed": false,
+    "source_scene": "L1_2 from the configured read-only levels.pak",
+    "source_scene_size": [4032, 2944],
+    "native_view": "slot8.sav market scene, 1024x768 client",
+    "registration": {
+      "scale": 1.0,
+      "independent_roi_source_origins": [[1280, 1148], [1284, 1152]],
+      "origin_disagreement_px": 5.66,
+      "roi_ncc": [0.771848, 0.860503],
+      "negative_control_best_ncc": 0.294492,
+      "random_control_max_ncc": [0.164122, 0.205074]
+    },
+    "candidate_projection": {
+      "name": "L1_2_T57_enter_L1_3",
+      "source_coordinate": [3730, 261],
+      "projected_native_coordinate_using_upper_left_origin": [2450, -887],
+      "inside_native_viewport": false
+    },
+    "boundary": "The source-to-current-view map is verified by two disjoint image regions and negative/random controls. T57 is not visible; no target click, travel action, handoff, or destination claim was made."
+  },
+  "verification": {
+    "runtime_manifest": "runs/20261010T214307.428209Z-slot8-map/runtime-observation.json",
+    "registration": "runs/20261010T214307.428209Z-slot8-map/alignment/registration.json",
+    "native_frames": [
+      "runs/20261010T214307.428209Z-slot8-map/screenshots/post-load-05s.png",
+      "runs/20261010T214307.428209Z-slot8-map/screenshots/post-load-15s.png",
+      "runs/20261010T214307.428209Z-slot8-map/screenshots/post-load-30s.png"
+    ],
+    "visual_check": "The matched source/native crops show the same stall awning, neighboring booth, paving, and roof landmarks; the target projection remains outside the 1024x768 viewport.",
+    "cleanup": "Runtime manifest reports cleanup.ok=true; owned GoldenLand/DXWnd processes exited before disposable reset; HKCU was restored; disposable reset matched baseline with external_writes=false; authoritative game, DXWnd, and legacy input signatures were unchanged. No INT3 or process-memory instrumentation was used."
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME_SCENE_TO_VIEW_ALIGNMENT",
+    "confidence": "HIGH for scale and current source-view origin within the measured 5.66px ROI agreement; no native travel semantics are established.",
+    "playable_boundary": "Travel remains disabled: the candidate is outside the viewport, and source-coordinate alignment does not prove a clickable exit or handoff."
+  },
+  "batch_next": "Iteration 737 (batch 2/8): one bounded, held VK_RIGHT input from the settled slot8 scene, measured against both party/minimap and scene landmarks to distinguish party motion from camera pan. Do not repeat the pre-displayed-row watch/click route."
+}
