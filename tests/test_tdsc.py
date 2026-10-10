@@ -17,14 +17,9 @@ from tdsc_reader import load_tdsc, tdsc_exits  # noqa: E402
 BASE = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
 L1_3 = 'levels\\lvl\\l1_3.lvl'
 
-# Levels whose BLK_TDSC does not follow the packed 5xu32+bare-name
-# layout (different header magic). Dotted names (L29_2.T05_...) decode
-# since iteration 725. Any change to this set fails for review.
-KNOWN_VARIANTS = [
-    'levels\\lvl\\l12_1.lvl',
-    'levels\\lvl\\l28_1.lvl',
-    'levels\\lvl\\l35.lvl',
-]
+# All 175 levels decode since iteration 726 (param1 0/5, extended
+# name punctuation). Any new failure fails for review.
+KNOWN_VARIANTS = []
 
 
 class TestTdsc(unittest.TestCase):
@@ -62,7 +57,7 @@ class TestTdsc(unittest.TestCase):
                 exact += 1
             except Exception:
                 variant.append(key)
-        self.assertEqual(exact, 172)
+        self.assertEqual(exact, 175)
         self.assertEqual(variant, KNOWN_VARIANTS)
 
 

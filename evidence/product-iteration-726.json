@@ -1,0 +1,24 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 726,
+  "milestone": "TDSC full closure: 175/175 levels decode, zero variants remain",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 724), iteration 2 of 8",
+    "scope": "static reader generalization plus pin update; no runtime this iteration"
+  },
+  "implementation": {
+    "module": "replay/tdsc_reader.py",
+    "module_sha256": "a589c5046437c1e341f17125695e3efe288177e76e38badacf1721bcc0d6dda8",
+    "test": "tests/test_tdsc.py",
+    "test_sha256": "55be262495db3f69b33c0a47c22f008804fee24c989081e1ef3ff50237d76f68",
+    "changes": "param1 accepts 0 alongside 5 (l28_1 layout); name scan admits . ' ! - (dotted/typo names); empty-name guard added",
+    "test_results": "tdsc 5 tests OK (count unchanged)"
+  },
+  "finding": {
+    "classification": "PROVEN_STATIC full-corpus closure",
+    "exact_boundary": "Every level's trigger descriptors decode with exact residue; variant pin retired (empty).",
+    "confidence": "HIGH."
+  },
+  "next_action": "727+: next slice; batch counter continues."
+}

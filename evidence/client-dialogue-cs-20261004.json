@@ -11630,5 +11630,15 @@
     "module_sha256": "78bf4260aa33932ec3d63a9547517a41eb66cad1398c56e181cff3014c5f0994",
     "exact_boundary": "10 more levels decode; 3 layouts still differ (header magic).",
     "next_action": "726+: next slice; batch counter persisted here."
+  },
+  "STATIC_ITERATION726_FULLCLOSE": {
+    "status": "PROVEN TDSC 175/175 closure; variant pin retired",
+    "iteration": 726,
+    "evidence_file": "evidence/product-iteration-726.json",
+    "evidence_file_sha256": "e012d00d6708179d3efccb8c771391ac46afd2157b0c1e9f9d18614425f552c2",
+    "module": "replay/tdsc_reader.py",
+    "module_sha256": "a589c5046437c1e341f17125695e3efe288177e76e38badacf1721bcc0d6dda8",
+    "exact_boundary": "Every level's trigger descriptors decode with exact residue; variant pin retired (empty).",
+    "next_action": "727+: next slice; batch counter continues."
   }
 }
