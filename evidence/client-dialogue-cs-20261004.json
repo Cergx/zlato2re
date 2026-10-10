@@ -11213,5 +11213,16 @@
     "evidence_file_sha256": "a6e3a77188fec5a132905351dee2d126c830e8e9ec78cb1d862ad0eda4a0fb66",
     "exact_boundary": "Object interaction is the one click class never tried in the open world.",
     "next_action": "686: slot1 load with a direct signpost click plus label/tooltip watch; batch counter persisted here."
+  },
+  "RUNTIME_ITERATION686_SIGNPOST": {
+    "status": "PROVEN signpost inert to left-click; object clicks collapse to move",
+    "iteration": 686,
+    "evidence_file": "evidence/product-iteration-686.json",
+    "evidence_file_sha256": "7bdbe6c921c360c75457c3e11d51b7b1ef7029d33bc0982051bcb6cba7c28b41",
+    "run_id": "iteration686-signpost",
+    "run_manifest": "runs/iteration686-signpost/runtime-observation.json",
+    "run_manifest_sha256": "e06863e0e27a52cbf81c8b69853465dbf5919136c5bf2f025f9d48bd2f0ffc9c",
+    "exact_boundary": "Object clicks collapse to move clicks in this case. Signpost interaction (if any) needs another input class or game state.",
+    "next_action": "687: actor-coordinate navigation backup or next task; batch counter continues."
   }
 }

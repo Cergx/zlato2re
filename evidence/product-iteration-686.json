@@ -1,0 +1,30 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 686,
+  "milestone": "Signpost click behaves as a plain move click: party arrives, no label, tooltip, or dialogue",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 684), iteration 2 of 8",
+    "scope": "one slot1 load plus one direct signpost click with 4s/12s frames; no INT3"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration686-signpost",
+    "manifest_sha256": "e06863e0e27a52cbf81c8b69853465dbf5919136c5bf2f025f9d48bd2f0ffc9c",
+    "observer_source": "runs/iteration686-signpost/signpost.py",
+    "observer_source_sha256": "f9dec3f9fd856c3594f366c75da3084527d27d3ce01aefbe1638d2e5d2edf687",
+    "status": "COMPLETED_SIGNPOST with cleanup_ok=true",
+    "click": [610, 290],
+    "response_4s": {"diff": 22.29, "responded": true},
+    "response_12s": {"diff": 4.39, "moved": false},
+    "final_frame": "runs/iteration686-signpost/screenshots/sp-post12s.png",
+    "final_frame_sha256": "1833a0826cc7f92dc3f518c873bf9490b8fcd09246fa5b8f9d7555b0877b2dcd",
+    "final_positions": "party stands around the signpost (armored ~(565,270), white-shirt ~(600,310) arm raised, pink ~(560,360)); no label, tooltip, dialogue, or transition",
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME negative: signpost inert to left-click",
+    "exact_boundary": "Object clicks collapse to move clicks in this case. Signpost interaction (if any) needs another input class or game state.",
+    "confidence": "HIGH."
+  },
+  "next_action": "687: actor-coordinate navigation backup or next task; batch counter continues."
+}
