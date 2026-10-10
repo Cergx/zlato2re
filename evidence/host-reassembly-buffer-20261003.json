@@ -3916,7 +3916,7 @@
     "why": "the validator's lesson-loss guard compares the working state file against git HEAD. Once a lossy edit is COMMITTED, HEAD itself contains the loss and the comparison passes forever. These counters are the independent anchor: they live in the evidence file, only ever increase, and the validator requires the state file to meet or exceed them.",
     "state_max_lesson": 133,
     "state_lesson_count": 132,
-    "recorded_at_iteration": 649,
+    "recorded_at_iteration": 650,
     "iteration_557_note": "Iteration header advanced 556 -> 557 after one bounded positive-controlled FUN_120C8E68 consumer attempt ended at an OPEN runtime-populated vtable boundary and the first real-resource l1_3/Kotar port viewer passed headless and Tk observing smoke; lesson max/count unchanged.",
     "iteration_558_note": "Iteration header advanced 557 -> 558 after integration of the real-resource l93_4 PORT_ONLY viewer and an observing Tk/Desktop capture of its outside-to-placement text-candidate path; lesson max/count unchanged.",
     "iteration_560_note": "Iteration header advanced 559 -> 560 after the resource-backed static PORT_ONLY global-map preview passed its real Tk/Desktop smoke and full test suite; lesson max/count unchanged.",
@@ -4010,7 +4010,8 @@
     "iteration_646_note": "Iteration header advanced 645 -> 646 after gated ground click with dialogue open showed frame diffs at noise floor (no motion). Exact cleanup/reset/inputs passed. Batch 2 of 8 complete. Lesson max/count unchanged.",
     "iteration_647_note": "Iteration header advanced 646 -> 647 after pre-dialogue probe showed the panel auto-opens within seconds (no movement window) and failed on a double WndProc arm (fix: arm once). Exact cleanup/reset/inputs passed. Batch 3 of 8 complete. Lesson max/count unchanged.",
     "iteration_648_note": "Iteration header advanced 647 -> 648 after right-click delivery left the panel bit-identical for 30s (no input closes the dialogue). Single-arm fix held. Exact cleanup/reset/inputs passed. Batch 4 of 8 complete. Lesson max/count unchanged.",
-    "iteration_649_note": "Iteration header advanced 648 -> 649 after implementing replay/server_dialogue.py (recorded-window inspector, 4 tests OK, floor registered). No runtime this iteration. Batch 5 of 8 complete. Lesson max/count unchanged."
+    "iteration_649_note": "Iteration header advanced 648 -> 649 after implementing replay/server_dialogue.py (recorded-window inspector, 4 tests OK, floor registered). No runtime this iteration. Batch 5 of 8 complete. Lesson max/count unchanged.",
+    "iteration_650_note": "Iteration header advanced 649 -> 650 after save browser gained visited_vs_current (corpus 10 tests OK, floor raised). No runtime this iteration. Batch 6 of 8 complete. Lesson max/count unchanged."
   },
   "cs_compiled_dialogue_format": {
     "status": "PROVEN_STATIC - it is a SERIALISED RECORD STREAM, not a virtual machine",

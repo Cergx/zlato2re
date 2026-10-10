@@ -10832,5 +10832,15 @@
     "test": "tests/test_server_dialogue.py",
     "exact_boundary": "The inspector does not simulate transitions and does not claim live state; cross-run pointer slots differ per launch (heap), state slots pinned.",
     "next_action": "650+: next spine slice; batch counter continues."
+  },
+  "IMPL_ITERATION650_VISITED_SPLIT": {
+    "status": "Implemented visited-vs-current progress split with slots-4/5 divergence pinned",
+    "iteration": 650,
+    "evidence_file": "evidence/product-iteration-650.json",
+    "evidence_file_sha256": "0d5cac37ab26dec4908dc4ab17fd962ccfb109af7dd3b9340f0bf645309b5a15",
+    "module": "replay/save_browser.py",
+    "module_sha256": "2d03da039806c1baf4ce177fa962a695948e62d3c62d091f47311c4b9bf8e3ca",
+    "exact_boundary": "Record order is file order, not visit order; no claim that the set implies a route.",
+    "next_action": "651+: next slice or close; batch counter continues."
   }
 }

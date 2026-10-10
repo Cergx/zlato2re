@@ -47,6 +47,25 @@ class SaveSlot(NamedTuple):
     scene_candidate: str | None
 
 
+class SlotProgress(NamedTuple):
+    number: int
+    visited_count: int
+    current_candidate: str | None
+
+
+def visited_vs_current(slots):
+    """Split each slot into visited levels vs current scene.
+
+    BT_PNAME record names accumulate one per visited level; the scene
+    candidate (when structurally unique) is the current location. Slots
+    4/5 share the same 14 visited levels but point at different current
+    scenes (L1_2_10 vs L1_1): same progress, different position.
+    """
+    return tuple(SlotProgress(
+        slot.number, len(slot.level_record_names), slot.scene_candidate)
+        for slot in slots)
+
+
 def configured_save_slots():
     """Read verified slot records and one conservative scene-id candidate."""
     save_dir = resolve_host_path(

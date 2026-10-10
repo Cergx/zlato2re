@@ -1,0 +1,27 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 650,
+  "milestone": "Save browser splits visited levels from current scene (slots 4/5: same 14 visited, different position)",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 644), iteration 6 of 8",
+    "scope": "implementation only: one browser function, one test, one floor raise; no runtime this iteration"
+  },
+  "implementation": {
+    "module": "replay/save_browser.py",
+    "module_sha256": "2d03da039806c1baf4ce177fa962a695948e62d3c62d091f47311c4b9bf8e3ca",
+    "test": "tests/test_save_corpus.py",
+    "test_sha256": "733efbfbdae00a3f909c433d7e879727a4054ab0d7d6f0a6a7f10fa506b1f26c",
+    "runner": "tests/run_all.py",
+    "runner_sha256": "b689e53ebf7b93dd9fb8fe5b2ba17e71fdb6f692456615a570a52abbfb6d41fd",
+    "capability": "visited_vs_current() maps each slot to (visited_count, current_candidate); slot0 1/L1_3, slot8 2/L1_2, slots4-5 14/L1_2_10 vs 14/L1_1",
+    "test_results": "save corpus 10 tests OK (floor raised 9 to 10); server_dialogue 4 tests OK",
+    "no_speculation": "visited=set of BT_PNAME record names (observed); current=structural candidate (slot0 native-confirmed, others labelled candidate)"
+  },
+  "finding": {
+    "classification": "IMPLEMENTATION with consumer (save browser)",
+    "exact_boundary": "Record order is file order, not visit order; no claim that the set implies a route.",
+    "confidence": "HIGH."
+  },
+  "next_action": "651+: next slice or close; batch counter continues."
+}

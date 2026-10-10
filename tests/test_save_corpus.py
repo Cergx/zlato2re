@@ -101,6 +101,20 @@ class TestSaveCorpus(unittest.TestCase):
             ['L1_3', 'RL_5', 'L106', 'L3_1', 'L1_2_10',
              'L1_1', 'L25_2', 'L1_3', 'L1_2', 'L1_3'])
 
+    def test_visited_vs_current_splits_progress_from_position(self):
+        from save_browser import configured_save_slots, visited_vs_current
+
+        progress = visited_vs_current(configured_save_slots())
+        by_number = {row.number: row for row in progress}
+        self.assertEqual(by_number[0].visited_count, 1)
+        self.assertEqual(by_number[0].current_candidate, 'L1_3')
+        self.assertEqual(by_number[8].visited_count, 2)
+        # Slots 4/5: same visited set, different current scene.
+        self.assertEqual(by_number[4].visited_count, 14)
+        self.assertEqual(by_number[5].visited_count, 14)
+        self.assertEqual(by_number[4].current_candidate, 'L1_2_10')
+        self.assertEqual(by_number[5].current_candidate, 'L1_1')
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
