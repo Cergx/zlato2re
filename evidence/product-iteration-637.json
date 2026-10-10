@@ -1,0 +1,26 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 637,
+  "milestone": "Answer-state slots are steady containers: constant across both clicks, deltas live deeper",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 636), iteration 1 of 8",
+    "scope": "one two-click chain run with three plain-memory staged snapshots"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration637-server-state",
+    "manifest": "runs/iteration637-server-state/runtime-observation.json",
+    "manifest_sha256": "de1f0c2ad82fc7a898fed24ad4cc70eb57187b8dd4c2e77db5be1492c9256140",
+    "observer_source": "runs/iteration637-server-state/server_state.py",
+    "observer_source_sha256": "68f4e292aadd5c6020843fa795c0a38c34853040049c608abb94672c51b059c1",
+    "status": "COMPLETED_SERVER_STATE",
+    "snapshots": {"pre-first-click": {"0x14089740": "0x10eb1038", "0x14089744": "0x3", "0x14089748": "0x10eaff78"}, "post-first-click": "identical", "post-second-click": "identical"},
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME stability negative with exact staged snapshots",
+    "exact_boundary": "The slots are pointers/counters, not the answer payload itself; per-click deltas (if any) live behind the dereference. Next: dereference +0x2C4-queue and payload fields at the same stages.",
+    "confidence": "HIGH."
+  },
+  "next_action": "638: same staged design plus one-level dereference of both pointer slots and the queue head; batch counter persisted here."
+}

@@ -10687,5 +10687,16 @@
       "working_tree": "only pre-existing user modifications plus untracked reference/ remain; no batch files left uncommitted"
     },
     "remaining_blocker": "Live memory observation of progression state, sink past-image behavior, Server/player/save effects. Next work needs fresh authorization."
+  },
+  "RUNTIME_ITERATION637_SERVER_STATE": {
+    "status": "PROVEN_RUNTIME stability negative: answer slots constant across clicks",
+    "iteration": 637,
+    "evidence_file": "evidence/product-iteration-637.json",
+    "evidence_file_sha256": "c2f8b8b4821bf1a2b93ac9f3c291bfda325c8a8232ed06c23bb6d5a5c854d263",
+    "run_id": "iteration637-server-state",
+    "run_manifest": "runs/iteration637-server-state/runtime-observation.json",
+    "run_manifest_sha256": "de1f0c2ad82fc7a898fed24ad4cc70eb57187b8dd4c2e77db5be1492c9256140",
+    "exact_boundary": "The slots are pointers/counters, not the answer payload itself; per-click deltas (if any) live behind the dereference. Next: dereference +0x2C4-queue and payload fields at the same stages.",
+    "next_action": "638: same staged design plus one-level dereference of both pointer slots and the queue head; batch counter persisted here."
   }
 }
