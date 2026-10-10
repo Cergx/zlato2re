@@ -10354,5 +10354,12 @@
     "evidence_file": "evidence/product-iteration-610.json",
     "evidence_file_sha256": "e1d6f3f052eb76e41821801dc414db7cc597a03441c850d36b5deb02e0bd2497",
     "next_action": "611+: close the batch early if no other concrete gap appears; 614 is the hard stop."
+  },
+  "SURVEY_ITERATION611_SPINE_SLICES": {
+    "status": "SURVEY: no single-iteration grounded slice remains; batch close follows",
+    "iteration": 611,
+    "evidence_file": "evidence/product-iteration-611.json",
+    "evidence_file_sha256": "8c763ca36216759df8be4fe2c118d9938cf3ffdbc75129864cba0e0ec74f9962",
+    "next_action": "612: batch close with full verification (folds 613-614)."
   }
 }

@@ -1,0 +1,21 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 611,
+  "milestone": "Spine-slice survey: no single-iteration grounded slice remains; batch close follows",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 606), iteration 5 of 8",
+    "scope": "state/evidence survey only; no runtime, no edits"
+  },
+  "survey": {
+    "movement": "camera inputs proven (floor-click pan, VK_UP north-to-edge); character movement has no proven input and no new lever — a movement slice would be speculative, declined",
+    "combat_travel_inventory": "OPEN with strict reopen criteria (identified target, descriptor mapping); none satisfiable in one iteration from current evidence — declined",
+    "dialogue": "chain mapped, port green, engine limits proven; remaining opens need Server-side visibility",
+    "verdict": "No concrete single-iteration gap with a consumer remains. Closing the batch at 612 (folding 613-614) under the permitted early stop."
+  },
+  "finding": {
+    "classification": "SURVEY with state-grounded rationale per item",
+    "confidence": "HIGH."
+  },
+  "next_action": "612: batch close with full verification (folds 613-614)."
+}

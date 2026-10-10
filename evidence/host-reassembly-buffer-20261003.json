@@ -3916,7 +3916,7 @@
     "why": "the validator's lesson-loss guard compares the working state file against git HEAD. Once a lossy edit is COMMITTED, HEAD itself contains the loss and the comparison passes forever. These counters are the independent anchor: they live in the evidence file, only ever increase, and the validator requires the state file to meet or exceed them.",
     "state_max_lesson": 133,
     "state_lesson_count": 132,
-    "recorded_at_iteration": 610,
+    "recorded_at_iteration": 611,
     "iteration_557_note": "Iteration header advanced 556 -> 557 after one bounded positive-controlled FUN_120C8E68 consumer attempt ended at an OPEN runtime-populated vtable boundary and the first real-resource l1_3/Kotar port viewer passed headless and Tk observing smoke; lesson max/count unchanged.",
     "iteration_558_note": "Iteration header advanced 557 -> 558 after integration of the real-resource l93_4 PORT_ONLY viewer and an observing Tk/Desktop capture of its outside-to-placement text-candidate path; lesson max/count unchanged.",
     "iteration_560_note": "Iteration header advanced 559 -> 560 after the resource-backed static PORT_ONLY global-map preview passed its real Tk/Desktop smoke and full test suite; lesson max/count unchanged.",
@@ -3971,7 +3971,8 @@
     "iteration_607_note": "Iteration header advanced 606 -> 607 after the sendto-probe run voided on an observer edit defect (swallowed TYPE12 branch -> IndexError -> dead debug loop); defect repaired to the known-good 588 shape, compiles clean; cleanup held on the void path. No game conclusion. New 8-iteration batch 1 of 8 complete (counter persisted here). Lesson max/count unchanged.",
     "iteration_608_note": "Iteration header advanced 607 -> 608 after the repaired sendto probe showed zero hits across menu/character/dialogue/clicks/record-arrival with an error-free observer; UDP transport inactive in this path, network hypothesis for reply submission closed here. Exact cleanup/reset/inputs passed. Batch 2 of 8 complete. Lesson max/count unchanged.",
     "iteration_609_note": "Iteration header advanced 608 -> 609 after decode classified the Server 0x1400F924 fire cluster as entity/economy events (ch_give/ch_money/...) and stopped per the anti-deepening rule. No runtime. Batch 3 of 8 complete. Lesson max/count unchanged.",
-    "iteration_610_note": "Iteration header advanced 609 -> 610 after assessing farewell-branch viewer wiring and declining it as dead code without a branch-selection affordance; native facts already preserved by 589/591. Batch 4 of 8 complete. Lesson max/count unchanged."
+    "iteration_610_note": "Iteration header advanced 609 -> 610 after assessing farewell-branch viewer wiring and declining it as dead code without a branch-selection affordance; native facts already preserved by 589/591. Batch 4 of 8 complete. Lesson max/count unchanged.",
+    "iteration_611_note": "Iteration header advanced 610 -> 611 after a spine-slice survey found movement/combat/travel/inventory all lacking single-iteration levers; batch close follows. Batch 5 of 8 complete. Lesson max/count unchanged."
   },
   "cs_compiled_dialogue_format": {
     "status": "PROVEN_STATIC - it is a SERIALISED RECORD STREAM, not a virtual machine",
