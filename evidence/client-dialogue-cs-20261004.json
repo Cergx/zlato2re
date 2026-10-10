@@ -11408,5 +11408,16 @@
     "run_manifest_sha256": "96a85397b0237e16d7df65ca0ec02a230c664817f0112f6b521ea12495b88a26",
     "exact_boundary": "The lone brown figure east of the party is the first candidate hostile; clicking it may tooltip (NPC), dialogue, attack, or move.",
     "next_action": "704: click the brown figure; batch counter continues."
+  },
+  "RUNTIME_ITERATION704_BROWN": {
+    "status": "PROVEN brown figure absent post-click; no combat evidence; combat still blocked",
+    "iteration": 704,
+    "evidence_file": "evidence/product-iteration-704.json",
+    "evidence_file_sha256": "16ae896c5db78d747cb2e64de769b4b0db48ac2ec7ee1ac8409f6e596da894ed",
+    "run_id": "iteration704-brown",
+    "run_manifest": "runs/iteration704-brown/runtime-observation.json",
+    "run_manifest_sha256": "87381210d60b138edc9d3fd457e4032d249ff995dbe62dd7e6f5e452cac9d805",
+    "exact_boundary": "The figure wandered, despawned, or was never at that spot in this load; kill-without-trace is implausible (no corpse/UI/delta). Combat stays blocked: no target, no attack input, no delta.",
+    "next_action": "705+: next slice; batch counter continues."
   }
 }

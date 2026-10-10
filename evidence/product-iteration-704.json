@@ -1,0 +1,31 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 704,
+  "milestone": "Brown figure absent after the click; party moved east; no combat evidence either way",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 700), iteration 4 of 8",
+    "scope": "one slot2 load plus one brown-figure click with 4s/14s frames; no INT3"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration704-brown",
+    "manifest": "runs/iteration704-brown/runtime-observation.json",
+    "manifest_sha256": "87381210d60b138edc9d3fd457e4032d249ff995dbe62dd7e6f5e452cac9d805",
+    "observer_source": "runs/iteration704-brown/brown.py",
+    "observer_source_sha256": "6e36997bf98a9d8489b4304bde4420fd8cb06354593fa18bfe96668dcc07cd73",
+    "status": "COMPLETED_BROWN with cleanup_ok=true",
+    "click": [585, 340],
+    "response_4s": {"diff": 24.09, "responded": true},
+    "response_14s": {"diff": 0.52, "moved": false},
+    "final_frame": "runs/iteration704-brown/screenshots/brown-post14s.png",
+    "final_frame_sha256": "08f9cd515b6faf68798b0e626635f546d96a93adf907d70ffb49f748e7376986",
+    "final_positions": "party mid-camp east of start; brown figure not visible; Segh 61/61 unchanged; no corpse, no combat UI, no HP delta",
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME ambiguous absence",
+    "exact_boundary": "The figure wandered, despawned, or was never at that spot in this load; kill-without-trace is implausible (no corpse/UI/delta). Combat stays blocked: no target, no attack input, no delta.",
+    "confidence": "HIGH for positions; absence-cause OPEN."
+  },
+  "next_action": "705+: next slice; batch counter continues."
+}
