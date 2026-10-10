@@ -10291,5 +10291,32 @@
     "evidence_file": "evidence/product-iteration-605.json",
     "evidence_file_sha256": "463313bc3f159554e49c908e7f2d834bb0a8346a81b7a9853d694f88ef007582",
     "next_action": "606: early batch close with full verification (folds 607-608)."
+  },
+  "BATCH_CLOSE_ITERATION606_EARLY": {
+    "status": "Early batch close (6 of 8): verified cleanup, coherent commits",
+    "iteration": 606,
+    "evidence_file": "evidence/product-iteration-606.json",
+    "evidence_file_sha256": "3793c10d26b1e39a5dcda079ab6f75f41a1d61ff4fe1fdcf36f42306a1849770",
+    "commits": [
+      "9cd26f9 Prove press event discarded without effect (601)",
+      "0b4f92a Record renderer-timing inconclusive result (602)",
+      "e370323 Bound type-12 emission side (603)",
+      "6126f63 Prove revealed-row stall is forever (604)",
+      "d524aa8 Audit port gap and recommend early close (605)"
+    ],
+    "verification": {
+      "owned_runtime_processes": [],
+      "disposable_reset": {
+        "reset": true,
+        "baseline_hashes_match": true,
+        "external_writes": false
+      },
+      "evidence_validator": {
+        "files": 952,
+        "failures": 0
+      },
+      "working_tree": "only pre-existing user modifications plus untracked reference/ remain; no batch files left uncommitted"
+    },
+    "remaining_blocker": "Event-28 consumer past the discard, outgoing request semantics, and Server/player/quest/save effects are unknown. Next work needs fresh authorization."
   }
 }

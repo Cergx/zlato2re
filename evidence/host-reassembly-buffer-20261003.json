@@ -3916,7 +3916,7 @@
     "why": "the validator's lesson-loss guard compares the working state file against git HEAD. Once a lossy edit is COMMITTED, HEAD itself contains the loss and the comparison passes forever. These counters are the independent anchor: they live in the evidence file, only ever increase, and the validator requires the state file to meet or exceed them.",
     "state_max_lesson": 133,
     "state_lesson_count": 132,
-    "recorded_at_iteration": 605,
+    "recorded_at_iteration": 606,
     "iteration_557_note": "Iteration header advanced 556 -> 557 after one bounded positive-controlled FUN_120C8E68 consumer attempt ended at an OPEN runtime-populated vtable boundary and the first real-resource l1_3/Kotar port viewer passed headless and Tk observing smoke; lesson max/count unchanged.",
     "iteration_558_note": "Iteration header advanced 557 -> 558 after integration of the real-resource l93_4 PORT_ONLY viewer and an observing Tk/Desktop capture of its outside-to-placement text-candidate path; lesson max/count unchanged.",
     "iteration_560_note": "Iteration header advanced 559 -> 560 after the resource-backed static PORT_ONLY global-map preview passed its real Tk/Desktop smoke and full test suite; lesson max/count unchanged.",
@@ -3966,7 +3966,8 @@
     "iteration_602_note": "Iteration header advanced 601 -> 602 after timestamp/thread analysis of four proven runs showed constant ~50ms press-to-record latency with zero intervening stores: structurally inconclusive for the renderer-channel hypothesis, honestly recorded as negative. Batch 2 of 8 complete. Lesson max/count unchanged.",
     "iteration_603_note": "Iteration header advanced 602 -> 603 after E8 scan proved 0x411410 has exactly one static caller (event-13 arm 0x4102B0); queue-append writer unidentified among packet-builder candidates, stopping with Server-driven framing as inference. No runtime. Batch 3 of 8 complete. Lesson max/count unchanged.",
     "iteration_604_note": "Iteration header advanced 603 -> 604 after a 60s post-press window showed zero records and a frozen panel: revealed-row press stalls forever (third occurrence). Runtime click probing exhausted; port-side or Server-side only. Exact cleanup/reset/inputs passed. Batch 4 of 8 complete. Lesson max/count unchanged.",
-    "iteration_605_note": "Iteration header advanced 604 -> 605 after a port-gap audit ran 8 dialogue test files green and found no concrete port gap with a consumer; early batch close recommended per orders. Batch 5 of 8 complete. Lesson max/count unchanged."
+    "iteration_605_note": "Iteration header advanced 604 -> 605 after a port-gap audit ran 8 dialogue test files green and found no concrete port gap with a consumer; early batch close recommended per orders. Batch 5 of 8 complete. Lesson max/count unchanged.",
+    "iteration_606_note": "Iteration header advanced 605 -> 606 to close the batch early (folds 607-608): no owned processes, disposable reset clean, 952 evidence files 0 failures, 5 batch commits coherent. Stall model complete: DefWindowProc forwarding, discarded press events, Server-emitted records. No auto-extension. Lesson max/count unchanged."
   },
   "cs_compiled_dialogue_format": {
     "status": "PROVEN_STATIC - it is a SERIALISED RECORD STREAM, not a virtual machine",

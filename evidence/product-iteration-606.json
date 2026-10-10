@@ -1,0 +1,32 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 606,
+  "milestone": "Early batch close (folds 607-608): verified cleanup, coherent commits, combined report",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 600), closed early at 6 of 8 under the permitted stop — no useful grounded route remained",
+    "scope": "verification + close only"
+  },
+  "batch_commits": [
+    "9cd26f9 Prove press event discarded without effect (601)",
+    "0b4f92a Record renderer-timing inconclusive result (602)",
+    "e370323 Bound type-12 emission side (603)",
+    "6126f63 Prove revealed-row stall is forever (604)",
+    "d524aa8 Audit port gap and recommend early close (605)"
+  ],
+  "verification": {
+    "owned_runtime_processes": [],
+    "disposable_reset": {"reset": true, "baseline_hashes_match": true, "external_writes": false},
+    "evidence_validator": {"files": 952, "failures": 0},
+    "working_tree": "only pre-existing user modifications plus untracked reference/ remain; no batch files left uncommitted"
+  },
+  "combined_progress": {
+    "601": "Event-28 press arm discards the getter result (sole caller proven) — press consumed without effect.",
+    "602": "Press-to-record timing (~50ms, uniform threads, zero intervening stores) structurally inconclusive — honestly negative.",
+    "603": "Type-12 route has exactly one static caller (event-13 arm); queue-append writer unidentified — Server-driven emission inferred.",
+    "604": "Revealed-row press stalls forever (60s, zero records, frozen panel) — slow load excluded, third occurrence.",
+    "605": "Port-gap audit: 8 dialogue test files green, no concrete port gap with a consumer.",
+    "model_now": "Clicks forward via DefWindowProc; game polls (event-28 press arm discards); records are Server/host-emitted (event-13 sole entry); scrolled/farewell panels have no record-emitting click path client-side."
+  },
+  "remaining_blocker": "Event-28 consumer past the discard, outgoing request semantics, and Server/player/quest/save effects are unknown. Next work needs fresh authorization."
+}
