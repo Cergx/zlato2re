@@ -1,0 +1,29 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 672,
+  "milestone": "Second click displaces the party again, but click-point to direction mapping is unresolved",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 668), iteration 4 of 8",
+    "scope": "one slot1 load plus two ground clicks (300,200 then 750,450) with frame diffs; no INT3"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration672-redirect",
+    "manifest": "runs/iteration672-redirect/runtime-observation.json",
+    "manifest_sha256": "74b66a76ffad4b3dbb9bf71a6d17caf5e10f5eabf59f1539c102e5e899fd7d90",
+    "observer_source": "runs/iteration672-redirect/redirect.py",
+    "observer_source_sha256": "f54ed2028ee973d8a583b6b7931bd51b118e57cff01dc316921f3ef31d26c5ed",
+    "status": "COMPLETED_REDIRECT with cleanup_ok=true",
+    "leg1": {"click": [300, 200], "diff_vs_pre": 2.85, "moved": false, "reading": "almost no displacement in 4s"},
+    "leg2": {"click": [750, 450], "diff_vs_mid": 21.91, "redirected": true, "reading": "party spread north, camera fixed (palm framing identical)"},
+    "frames": {"pre": "runs/iteration672-redirect/screenshots/redir-pre.png", "mid": "runs/iteration672-redirect/screenshots/redir-mid.png", "post": "runs/iteration672-redirect/screenshots/redir-post.png"},
+    "frames_sha256": {"pre": "18b7c632b7a1732e20c0f4e377b76011e1eae6191ba3ddcf44feb27753713acb", "mid": "6b0694388a3b26671ff663259bc2f18172bbdd7052f9d3da3ed90d9abde44501", "post": "86ba42cad6959c2a407a1b7bab9ff9e6dad49a4476739f828dcfe91f51592be1"},
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME mixed: motion repeats, direction mapping open",
+    "exact_boundary": "Click 2 SE produced a northward spread; selection-vs-move ambiguity (click 1 may have selected) and click-to-direction mapping need a dedicated experiment with per-member tracking.",
+    "confidence": "HIGH for repeated motion; direction mapping OPEN."
+  },
+  "next_action": "673+: selection-vs-move disambiguation or another open-world task; batch counter continues."
+}

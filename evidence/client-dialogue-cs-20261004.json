@@ -11057,5 +11057,16 @@
     "run_manifest_sha256": "e82e3e55e8fc1b841ab27e681348363138f935049fa84dd96e34bb4bea549697",
     "exact_boundary": "Click-to-move works in the open world: one ground click displaces the party and pans the camera. Path, speed, formation, and arrival semantics unobserved; which member is player-led undetermined.",
     "next_action": "672+: second click direction/step follow-up or another open-world spine task; batch counter continues."
+  },
+  "RUNTIME_ITERATION672_REDIRECT": {
+    "status": "PROVEN repeated motion; click-to-direction mapping unresolved",
+    "iteration": 672,
+    "evidence_file": "evidence/product-iteration-672.json",
+    "evidence_file_sha256": "29b5fc54c8e502f734e9074767a737b904c8aa0c9973250d84a8d94f2a1e18cf",
+    "run_id": "iteration672-redirect",
+    "run_manifest": "runs/iteration672-redirect/runtime-observation.json",
+    "run_manifest_sha256": "74b66a76ffad4b3dbb9bf71a6d17caf5e10f5eabf59f1539c102e5e899fd7d90",
+    "exact_boundary": "Click 2 SE produced a northward spread; selection-vs-move ambiguity (click 1 may have selected) and click-to-direction mapping need a dedicated experiment with per-member tracking.",
+    "next_action": "673+: selection-vs-move disambiguation or another open-world task; batch counter continues."
   }
 }
