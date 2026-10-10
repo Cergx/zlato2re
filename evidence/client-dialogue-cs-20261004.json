@@ -10420,5 +10420,12 @@
     "evidence_file_sha256": "869822872d527b486bb600f44ca98f73c5d86a83773ad679f602073d01d281c1",
     "exact_boundary": "Sink+0x1C body and the bridge-to-event-13 step are past the image boundary; no claim inside the host object.",
     "next_action": "617+: consume the full chain in port evidence docs or close; the mechanical chain is complete."
+  },
+  "CONSOLIDATION_ITERATION617_ANSWER_CHAIN": {
+    "status": "CONSOLIDATION_VERIFIED: Server answer chain consistent across 613-616",
+    "iteration": 617,
+    "evidence_file": "evidence/product-iteration-617.json",
+    "evidence_file_sha256": "4eaa3604b1bf8292523777a31b975f735d054eb261ab38c6686414d67dccdc7f",
+    "next_action": "618+: close the batch (folds 619-620) unless a consumer need appears."
   }
 }
