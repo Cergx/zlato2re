@@ -1,0 +1,37 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 604,
+  "milestone": "Stalled forever, not slow load: zero records and frozen panel across the full 60s post-press window",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 600), iteration 4 of 8",
+    "scope": "one chain run with 60s post-press observation window"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration604-longwindow",
+    "manifest": "runs/iteration604-longwindow/runtime-observation.json",
+    "manifest_sha256": "af8a86fe1f5bc8b013d46a2fb0c63467cd25b73472a1d2384fb6183c2b58af5d",
+    "observer_source": "runs/iteration604-longwindow/longwindow.py",
+    "observer_source_sha256": "094e2c3fdb990b5954059bd014be349137a5ff647b0b529e62263f14020aff42",
+    "status": "FAILED (no id4 record in 60s; third press-only occurrence)",
+    "fourth": "PRESS_ONLY_RELEASE_STARVED (10 presses/9 releases; only the 740 release missing)",
+    "long_window": {"frames": [1.0, 3.0, 6.0, 10.0, 20.0, 30.0, 45.0, 60.0], "panel_mean_all": 140.6, "type12_events_all": 2, "records_in_window": 0},
+    "frame_60s_sha256": "4de592c852b68aa75e9b6ba5eb5f38b88a0954c9ee1e8294ffb8b55ce564a75a"
+  },
+  "cleanup": {
+    "debugger_detached": true,
+    "patched_sites_remaining": [],
+    "debugger_errors": [],
+    "owned_game_and_dxwnd_terminated": true,
+    "owned_orphans_absent": true,
+    "hkcu_restored": true,
+    "postrun_disposable_reset": {"status": "PASS", "baseline_hashes_match": true, "external_writes": false},
+    "overall_cleanup": "PASS"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME: revealed-row press stalls forever (not slow load) — third consistent occurrence",
+    "exact_boundary": "The 0x31b4 continuation is unreachable by direct revealed-row click in this build/state. Combined with 601/603 (event-28 discards; records Server-emitted), the click-to-record path for scrolled panels does not exist client-side. Runtime click probing is exhausted; remaining work is port-side or Server-side.",
+    "confidence": "HIGH."
+  },
+  "next_action": "605-607: port-side work only, or close the batch early if no concrete port gap remains. No further click variants."
+}

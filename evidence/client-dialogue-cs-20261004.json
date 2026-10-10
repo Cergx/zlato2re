@@ -10273,5 +10273,16 @@
     "evidence_file_sha256": "e374fe71b35999457c69bcc624896d83fdd369d3f10f1706255a37b3e046bfef",
     "exact_boundary": "Stop: further writer hunting needs the queue-object producer (Server-side), not more local scans. This also reframes the stall: a consumed press yields no record because record emission is Server/host-driven, not click-driven — the click only sets UI state the Server later reads, or the Server never learned of the click at all.",
     "next_action": "604+: port-side work consuming the mapped chain; 608 closes the batch."
+  },
+  "RUNTIME_ITERATION604_LONGWINDOW": {
+    "status": "PROVEN_RUNTIME: revealed-row press stalls forever (60s, zero records, frozen panel)",
+    "iteration": 604,
+    "evidence_file": "evidence/product-iteration-604.json",
+    "evidence_file_sha256": "9882ee17fc318f688748fa26dac4fa6f3002d0dfde16bc20d35132669b13b423",
+    "run_id": "iteration604-longwindow",
+    "run_manifest": "runs/iteration604-longwindow/runtime-observation.json",
+    "run_manifest_sha256": "af8a86fe1f5bc8b013d46a2fb0c63467cd25b73472a1d2384fb6183c2b58af5d",
+    "exact_boundary": "The 0x31b4 continuation is unreachable by direct revealed-row click in this build/state. Combined with 601/603 (event-28 discards; records Server-emitted), the click-to-record path for scrolled panels does not exist client-side. Runtime click probing is exhausted; remaining work is port-side or Server-side.",
+    "next_action": "605-607: port-side work only, or close the batch early if no concrete port gap remains. No further click variants."
   }
 }
