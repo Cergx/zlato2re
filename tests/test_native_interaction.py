@@ -13,12 +13,14 @@ from native_interaction import MATRIX, outcomes_for  # noqa: E402
 
 
 class TestNativeInteraction(unittest.TestCase):
-    def test_eight_rows(self):
-        self.assertEqual(len(MATRIX), 8)
+    def test_thirteen_rows(self):
+        self.assertEqual(len(MATRIX), 13)
 
     def test_outcomes_for_filters(self):
         self.assertEqual(len(outcomes_for('ground-click')), 1)
         self.assertEqual(len(outcomes_for('npc-click')), 2)
+        self.assertEqual(len(outcomes_for('icon-click')), 4)
+        self.assertEqual(len(outcomes_for('npc-patrol')), 1)
         self.assertEqual(outcomes_for('no-such-class'), ())
 
     def test_every_row_names_a_real_run(self):

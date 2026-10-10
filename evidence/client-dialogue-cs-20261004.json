@@ -11508,5 +11508,15 @@
     "run_manifest_sha256": "ddc0562323d13d93774ac65e08e5c5e3d015984e5910722ccf2f0a45c604bf5e",
     "exact_boundary": "The M-labeled button opens nothing on click. Map/world-map access method still unknown.",
     "next_action": "713+: next slice; batch counter continues."
+  },
+  "IMPL_ITERATION713_MATRIX13": {
+    "status": "Implemented 13-row interaction matrix with cover",
+    "iteration": 713,
+    "evidence_file": "evidence/product-iteration-713.json",
+    "evidence_file_sha256": "0634783bbb87ce70b364252ec39256fbfc797634d259c6d3edd5fe5bedf832b9",
+    "module": "replay/native_interaction.py",
+    "module_sha256": "024285e8dc38870d4ae2ae0937e01468350f769f7cf919f649b6887e05895162",
+    "exact_boundary": "Matrix now covers every click class tried; UI-icon thread closed.",
+    "next_action": "714+: next slice or close; batch counter continues."
   }
 }

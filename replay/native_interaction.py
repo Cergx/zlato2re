@@ -49,6 +49,27 @@ MATRIX = (
         'hover-dwell', '8 edge/corner points, 3s each',
         'no labels; cursor stays arrow',
         'iteration695-hover'),
+    InteractionRow(
+        'icon-click', 'bow slot (170,705)',
+        'silent; no mode toggle, cursor/label unchanged',
+        'iteration710-bow'),
+    InteractionRow(
+        'icon-click', 'hammer slot (170,640)',
+        'silent; matches the bow null, attack thread closed',
+        'iteration711-hammer'),
+    InteractionRow(
+        'icon-click', 'M button (810,745)',
+        'silent; no map panel',
+        'iteration712-mapbtn'),
+    InteractionRow(
+        'icon-click', 'bottom-center bar (505,745)',
+        'tick-marked ruler strip with 52 appears; function open',
+        'iteration705-uibar'),
+    InteractionRow(
+        'npc-patrol', 'brown figure, slot2 camp',
+        'absent pre-click, present post-click; blind clicks only move; '
+        'presence confirmation required for targeting',
+        'iteration706-brown2 / iteration707-brown3'),
 )
 
 

@@ -1,0 +1,24 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 713,
+  "milestone": "Interaction matrix extended to 13 rows: icon clicks, ruler, patrol",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 708), iteration 5 of 8",
+    "scope": "implementation only: five matrix rows plus test updates; no runtime this iteration"
+  },
+  "implementation": {
+    "module": "replay/native_interaction.py",
+    "module_sha256": "024285e8dc38870d4ae2ae0937e01468350f769f7cf919f649b6887e05895162",
+    "test": "tests/test_native_interaction.py",
+    "test_sha256": "b22433c8e6ed67d00333ad7a156a0254b62953b6ab8857ec934332f4c881f7ed",
+    "capability": "new rows: bow/hammer/M silent, ruler strip, npc-patrol; run-dir existence enforced for all",
+    "test_results": "3 tests OK (count unchanged, no floor change)"
+  },
+  "finding": {
+    "classification": "IMPLEMENTATION with consumer (interaction matrix)",
+    "exact_boundary": "Matrix now covers every click class tried; UI-icon thread closed.",
+    "confidence": "HIGH."
+  },
+  "next_action": "714+: next slice or close; batch counter continues."
+}
