@@ -11486,5 +11486,16 @@
     "run_manifest_sha256": "437e2aa77180607892854139b8617f72f5d7600d5bd026087615f0d01786626b",
     "exact_boundary": "The bow slot may display-only (weapon already equipped). Attack input still unknown; melee-icon variant is the remaining adjacent probe.",
     "next_action": "711: hammer-icon click variant, then close the attack-input thread; batch counter continues."
+  },
+  "RUNTIME_ITERATION711_HAMMER": {
+    "status": "PROVEN hammer click silent; attack-input thread closed",
+    "iteration": 711,
+    "evidence_file": "evidence/product-iteration-711.json",
+    "evidence_file_sha256": "abd039b0783748915f0948e64218df7ddefdcdc8b6b24f884e4906350e4b599b",
+    "run_id": "iteration711-hammer",
+    "run_manifest": "runs/iteration711-hammer/runtime-observation.json",
+    "run_manifest_sha256": "ebb490850637535362073b82b00fce1364cb899374317f58d124b5adc7aa3472",
+    "exact_boundary": "Neither weapon-slot click toggles a visible mode. Attack input (keyboard VKs? hostile-gated cursor?) remains unknown; UI-icon probing pivots elsewhere.",
+    "next_action": "712+: next slice; batch counter continues."
   }
 }

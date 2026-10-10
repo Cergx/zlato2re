@@ -1,0 +1,29 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 711,
+  "milestone": "Hammer click also silent: attack-input thread closed after two equivalent nulls",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 708), iteration 3 of 8",
+    "scope": "one slot2 load, hammer click, patrol-area click with frames; no INT3"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration711-hammer",
+    "manifest": "runs/iteration711-hammer/runtime-observation.json",
+    "manifest_sha256": "ebb490850637535362073b82b00fce1364cb899374317f58d124b5adc7aa3472",
+    "observer_source": "runs/iteration711-hammer/hammer.py",
+    "observer_source_sha256": "51eba822903caa6a750be86f94ede99ea4c67efd08ab1f1e7a39ca608dd15ca0",
+    "status": "COMPLETED_HAMMER with cleanup_ok=true",
+    "hammer_click": [170, 640],
+    "response_4s": {"diff": 25.99, "responded": true},
+    "target_10s": {"diff": 26.53, "moved": true},
+    "mode_check": "action bar, cursor, labels unchanged; party walked to mid-camp",
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME negative; thread closed per two-failure discipline",
+    "exact_boundary": "Neither weapon-slot click toggles a visible mode. Attack input (keyboard VKs? hostile-gated cursor?) remains unknown; UI-icon probing pivots elsewhere.",
+    "confidence": "HIGH."
+  },
+  "next_action": "712+: next slice; batch counter continues."
+}
