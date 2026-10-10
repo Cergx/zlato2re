@@ -1,0 +1,32 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 705,
+  "milestone": "Bottom-bar click reveals a ruler strip; brown figure present again (wandering NPC)",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 700), iteration 5 of 8",
+    "scope": "one slot2 load plus one bottom-bar click with 4s/12s frames; no INT3"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration705-uibar",
+    "manifest": "runs/iteration705-uibar/runtime-observation.json",
+    "manifest_sha256": "ba1da61fab92092ca77857ae5ae778c4a6518ad11aed68e4d32aac7e9fea5f9d",
+    "observer_source": "runs/iteration705-uibar/uibar.py",
+    "observer_source_sha256": "b91eaa0519d14e677fea939de700b0ff6ca10df10a4f28905c3c38bcfb6a3014",
+    "status": "COMPLETED_UIBAR with cleanup_ok=true",
+    "click": [505, 745],
+    "response_4s": {"diff": 26.34, "responded": true},
+    "response_12s": {"diff": 0.12, "moved": false},
+    "final_frame": "runs/iteration705-uibar/screenshots/ui-post12s.png",
+    "final_frame_sha256": "4a3d4c4c8ecdeb65e5c112304b477cddef531b43b9abe184e2eb9e27865a0118",
+    "ruler": "tick-marked strip with '52' across the bottom-center (~(350-650,730-750)); possibly a distance tool",
+    "brown_figure": "present again east (~(600,340), arm raised) after absence in 704: NPCs wander or positions vary per load",
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME UI discovery + NPC mobility",
+    "exact_boundary": "The ruler strip appeared after the bottom-bar click; its function (measure? range?) is undetermined. The brown figure's return refutes any kill/despawn reading of 704: NPCs move.",
+    "confidence": "HIGH for positions; ruler function OPEN."
+  },
+  "next_action": "706+: next slice; batch counter continues."
+}

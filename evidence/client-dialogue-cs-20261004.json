@@ -11419,5 +11419,16 @@
     "run_manifest_sha256": "87381210d60b138edc9d3fd457e4032d249ff995dbe62dd7e6f5e452cac9d805",
     "exact_boundary": "The figure wandered, despawned, or was never at that spot in this load; kill-without-trace is implausible (no corpse/UI/delta). Combat stays blocked: no target, no attack input, no delta.",
     "next_action": "705+: next slice; batch counter continues."
+  },
+  "RUNTIME_ITERATION705_UIBAR": {
+    "status": "PROVEN ruler strip on bottom-bar click; brown figure wanders",
+    "iteration": 705,
+    "evidence_file": "evidence/product-iteration-705.json",
+    "evidence_file_sha256": "2cefc5a6dd27d3cdfed8d4a3d2ebfb2eb0a25213c347eaf64f7eb1c5785719e6",
+    "run_id": "iteration705-uibar",
+    "run_manifest": "runs/iteration705-uibar/runtime-observation.json",
+    "run_manifest_sha256": "ba1da61fab92092ca77857ae5ae778c4a6518ad11aed68e4d32aac7e9fea5f9d",
+    "exact_boundary": "The ruler strip appeared after the bottom-bar click; its function (measure? range?) is undetermined. The brown figure's return refutes any kill/despawn reading of 704: NPCs move.",
+    "next_action": "706+: next slice; batch counter continues."
   }
 }
