@@ -1,0 +1,24 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 601,
+  "milestone": "Event-28 press arm discards the getter result: the press event is consumed without effect",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 600), iteration 1 of 8",
+    "scope": "static Capstone decode only; no runtime"
+  },
+  "static_proof": {
+    "method": "section-mapped Capstone decode of authoritative GoldenLand.exe (base 0x400000) via tools/pe_map.py va2off",
+    "wrapper_411CC0": "add ecx,0x11C; call 0x412E6C (queue byte consumed); mov edx,eax; mov ecx,[0x46D858]; push edx; mov eax,[ecx]; call [eax+0x5C] (left-press getter 0x40C304: EAX = ([ecx+0xF4C] != 0)); ret. Bytes: 81c11c010000 e8a1110000 8bd0 8b0d58d84600 52 8b01 ff505c c3.",
+    "event28_arm_4101F8": "mov ecx,ebx; call 0x411CC0; jmp 0x41010C. Loop head at 0x41010C immediately overwrites EAX (mov eax,[ebx+0x2128]). The getter result is DISCARDED.",
+    "wrapper_callers": "CALL scan over .text/.text1: sole caller is 0x4101FA (the event-28 arm). No other consumer of the wrapper exists.",
+    "flag_writers": "Only writer 0x40AC03 (bulk clear path) and clearer 0x40AEEB reference +0xF4C; only reader is getter 0x40C304. Scan for disp32 0xF4C refs; other hits misaligned noise.",
+    "conclusion": "The queued press event is consumed by an arm with no observable effect. Click-to-record linkage cannot flow through event-28 -> getter. The live candidate channel is the Client renderer-node polling consumer (0x120A1D64 mov edx,[ebp+0x10] / 0x120A1D6B mov ecx,[ebp+0x14], proven at runtime in 582) which continuously re-reads the retained row the click visibly selects — consistent with every prior runtime observation (clicks with exact edges advance dialogue; no dispatcher record follows a consumed press until the renderer path runs)."
+  },
+  "finding": {
+    "classification": "PROVEN_STATIC discarded-press-result with byte-backed decode",
+    "exact_boundary": "Does not prove the renderer-polling channel carries the selection (that remains the best-supported hypothesis, not a proof); does not decode the event-28 arm's purpose beyond its bytes (queue advance + fresh poll are plausible but unasserted).",
+    "confidence": "HIGH for the discard proof; MEDIUM-HIGH for the channel hypothesis."
+  },
+  "next_action": "602: test the renderer-channel hypothesis against existing runtime data (do the 585-590 dispatcher records align with renderer polling, not with press events?) or decode the event-13 emission site."
+}

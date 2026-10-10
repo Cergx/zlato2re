@@ -10243,5 +10243,13 @@
       "working_tree": "only pre-existing user modifications plus untracked reference/ remain; no batch files left uncommitted"
     },
     "remaining_blocker": "The event-28 consumer body past wrapper 0x411CC0 is undecoded: why scrolled-panel/farewell presses stall before event-13 emission is unknown. Outgoing request semantics and Server/player/quest/save effects remain out of scope. Next work needs fresh authorization."
+  },
+  "STATIC_ITERATION601_DISCARDED_PRESS": {
+    "status": "PROVEN_STATIC: event-28 press arm discards the getter result; press consumed without effect",
+    "iteration": 601,
+    "evidence_file": "evidence/product-iteration-601.json",
+    "evidence_file_sha256": "e9bb3b9f3d07c9d15ea33a6db8dbfd8b488806032c82f01922f3a1a335ee1673",
+    "exact_boundary": "Does not prove the renderer-polling channel carries the selection (that remains the best-supported hypothesis, not a proof); does not decode the event-28 arm's purpose beyond its bytes (queue advance + fresh poll are plausible but unasserted).",
+    "next_action": "602: test the renderer-channel hypothesis against existing runtime data (do the 585-590 dispatcher records align with renderer polling, not with press events?) or decode the event-13 emission site."
   }
 }
