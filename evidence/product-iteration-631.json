@@ -1,0 +1,23 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 631,
+  "milestone": "Name-to-slot resolution decoded: hash buckets with strcmp chain to the state record",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 628), iteration 3 of 8",
+    "scope": "static Capstone decode only; no runtime"
+  },
+  "static_proof": {
+    "method": "section-mapped Capstone decode of authoritative Server.dll",
+    "resolver_14006014": "name -> 0x14007334(name) -> record; [record+4] stored to out-slot; null-safe",
+    "registry_14007334": "hash via 0x14005834(name) -> bucket [esi+0xC][hash*4] -> strcmp byte-compare chain (next at [ecx+8]) -> record or null",
+    "chain": "sink name -> hash -> bucket -> strcmp -> record -> slot+4 -> double store (630 sink body)",
+    "conclusion": "State slots are a hashed string registry; LastPhrase-style writes resolve by name at call time. No fixed slot addresses — the port must use names, which load_vars already provides."
+  },
+  "finding": {
+    "classification": "PROVEN_STATIC name-registry mechanics with byte-backed decode",
+    "exact_boundary": "Hash function 0x14005834 internals not decoded; bucket-table base object not identified.",
+    "confidence": "HIGH for the lookup mechanics."
+  },
+  "next_action": "632+: port name-keyed state access, or batch close; the registry confirms names (not addresses) are the stable port keys."
+}

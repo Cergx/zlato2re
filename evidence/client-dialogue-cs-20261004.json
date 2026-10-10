@@ -10591,5 +10591,13 @@
     "run_manifest_sha256": "dfb7976fadc726b73fc4030bf705a5999ef545fee1266b6a006a57f362916046",
     "exact_boundary": "Slot resolver 0x14006014 internals and slot identity are not decoded; the LastPhrase write path is now one link from game state.",
     "next_action": "631+: decode the slot resolver or trace slot writes to quest/var state; batch counter continues."
+  },
+  "STATIC_ITERATION631_NAME_REGISTRY": {
+    "status": "PROVEN_STATIC: hashed string registry resolves sink names to state records",
+    "iteration": 631,
+    "evidence_file": "evidence/product-iteration-631.json",
+    "evidence_file_sha256": "6da66fe6c9f997cb588b30b08e226e310616a7f0934ffa0e1cf4c116879ecda8",
+    "exact_boundary": "Hash function 0x14005834 internals not decoded; bucket-table base object not identified.",
+    "next_action": "632+: port name-keyed state access, or batch close; the registry confirms names (not addresses) are the stable port keys."
   }
 }
