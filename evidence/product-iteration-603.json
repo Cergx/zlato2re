@@ -1,0 +1,22 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 603,
+  "milestone": "Type-12 route has exactly one static caller (event-13 arm); queue-append path unidentified with precise boundary",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 600), iteration 3 of 8",
+    "scope": "static Capstone decode + CALL scans only; no runtime"
+  },
+  "static_proof": {
+    "method": "section-mapped Capstone decode + E8 scan over .text/.text1 of authoritative GoldenLand.exe",
+    "callers_of_411410": ["0x4102B0 (the event-13 dispatcher arm: mov ecx,ebx; call 0x411410; jmp 0x41010C) — SOLE static caller"],
+    "writer_candidates": "disp32 +0x2008/+0x200C scan hit packet-assembly paths (0x40FBxx stack packet builders, 0x4134xx/0x4143xx memcpy chains), not queue-append stores; queue object lives at container ebx+0x11C with inline byte buffer per 0x412E6C reader semantics",
+    "conclusion": "Event-13 emission into the host queue has no identified in-binary writer. The bytes likely arrive from the Server/host side filling the queue buffer (consistent with type-12 records being incoming Server data), but no store path is proven."
+  },
+  "finding": {
+    "classification": "PROVEN_STATIC single-caller result; emission-side writer UNKNOWN with precise boundary",
+    "exact_boundary": "Stop: further writer hunting needs the queue-object producer (Server-side), not more local scans. This also reframes the stall: a consumed press yields no record because record emission is Server/host-driven, not click-driven — the click only sets UI state the Server later reads, or the Server never learned of the click at all.",
+    "confidence": "HIGH for the single-caller proof; the Server-driven framing is STRONG_INFERENCE."
+  },
+  "next_action": "604+: port-side work consuming the mapped chain; 608 closes the batch."
+}

@@ -10265,5 +10265,13 @@
     },
     "exact_boundary": "A discriminating test needs new observation (e.g. renderer-store INT3 armed across the click with node-identity logging, or event-13 emission-site decode), not re-analysis of these manifests.",
     "next_action": "603: decode the event-13 emission site (static) — who emits type-12 events into the host queue after a consumed press."
+  },
+  "STATIC_ITERATION603_EMISSION_BOUNDARY": {
+    "status": "PROVEN_STATIC single caller of type-12 route (event-13 arm); queue-append writer UNKNOWN",
+    "iteration": 603,
+    "evidence_file": "evidence/product-iteration-603.json",
+    "evidence_file_sha256": "e374fe71b35999457c69bcc624896d83fdd369d3f10f1706255a37b3e046bfef",
+    "exact_boundary": "Stop: further writer hunting needs the queue-object producer (Server-side), not more local scans. This also reframes the stall: a consumed press yields no record because record emission is Server/host-driven, not click-driven — the click only sets UI state the Server later reads, or the Server never learned of the click at all.",
+    "next_action": "604+: port-side work consuming the mapped chain; 608 closes the batch."
   }
 }
