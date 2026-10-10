@@ -11149,5 +11149,16 @@
     "run_manifest_sha256": "97708905b824ee044d4a60cc865e335e91a2ec67df3a89f1ff048a2c7a34c9c3",
     "exact_boundary": "The white dot was a transient or static marker, not an encounterable person. Combat target still unidentified after ~8 distinctAreas surveyed.",
     "next_action": "680+: blue-dot bearing or another spine task; batch counter continues."
+  },
+  "RUNTIME_ITERATION680_BLUEEDGE": {
+    "status": "PROVEN west-edge march empty; marching method exhausted for target search",
+    "iteration": 680,
+    "evidence_file": "evidence/product-iteration-680.json",
+    "evidence_file_sha256": "8f045de4c5da5d4b5b3f8bc4a5bb4ad4cb7c279b4ef1419b690d2e2d8fc3a9f1",
+    "run_id": "iteration680-blueedge",
+    "run_manifest": "runs/iteration680-blueedge/runtime-observation.json",
+    "run_manifest_sha256": "53a47a11e1f03ac8a87c589b6cc9ffea28a1b0e372fd1ee3b0e12ff6d31ddab2",
+    "exact_boundary": "Two minimap leads chased with no encounter; the white dot is not encounterable by walking its bearing. Combat target search by blind marching is exhausted as a method.",
+    "next_action": "681+: pivot off marching (two equivalent empty results); batch counter continues."
   }
 }

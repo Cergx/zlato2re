@@ -1,0 +1,30 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 680,
+  "milestone": "West-edge march extends the empty survey; white dot persists unresolved; party spreads on long marches",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 676), iteration 4 of 8",
+    "scope": "one slot1 load plus two settled westward legs with minimap crops; no INT3"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration680-blueedge",
+    "manifest": "runs/iteration680-blueedge/runtime-observation.json",
+    "manifest_sha256": "53a47a11e1f03ac8a87c589b6cc9ffea28a1b0e372fd1ee3b0e12ff6d31ddab2",
+    "observer_source": "runs/iteration680-blueedge/blueedge.py",
+    "observer_source_sha256": "ac580b5f6ae7d3e7e5e422e037ddb7f361db84c252a51919fb18e6d8f9c5aa73",
+    "status": "COMPLETED_BLUEEDGE with cleanup_ok=true",
+    "legs": [{"click": [120, 350], "diff": 22.62, "moved": true}, {"settle": 4.91, "arrived": true}, {"click": [80, 400], "diff": 6.91, "moved": true}],
+    "final_frame": "runs/iteration680-blueedge/screenshots/be-post.png",
+    "final_frame_sha256": "3799644fed69b4d7c3f7f3d4eafaa86e7abce40c01315d7aeaa9a89afcb59502",
+    "final_positions": "party at west rim, spread (armored off-frame); Segh tooltip again; minimap still shows white dot west of party + blue edge dot",
+    "hostiles": "none",
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME survey extension, target still open",
+    "exact_boundary": "Two minimap leads chased with no encounter; the white dot is not encounterable by walking its bearing. Combat target search by blind marching is exhausted as a method.",
+    "confidence": "HIGH."
+  },
+  "next_action": "681+: pivot off marching (two equivalent empty results); batch counter continues."
+}
