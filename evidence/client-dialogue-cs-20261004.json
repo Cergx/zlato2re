@@ -11335,5 +11335,16 @@
     "run_manifest_sha256": "a3a8cfa54e167c3b3c95cb9f973b557ee15ae10326196e4860b0648a4b1b48fa",
     "exact_boundary": "Trade is not opened by clicking merchants. Trade entry (stall UI, dialogue option, hotkey) remains unknown.",
     "next_action": "697+: next slice or close; batch counter continues."
+  },
+  "RUNTIME_ITERATION697_DOORWAY": {
+    "status": "PROVEN doorway click move-only; no transition",
+    "iteration": 697,
+    "evidence_file": "evidence/product-iteration-697.json",
+    "evidence_file_sha256": "e4e5ac0d889de375a9ed603701034cc7ef419cd6d2cf8859f636bad9c356b434",
+    "run_id": "iteration697-doorway",
+    "run_manifest": "runs/iteration697-doorway/runtime-observation.json",
+    "run_manifest_sha256": "723a3620f71f16b3f1e6779309f48094e9f4bee8fc1e49d6cc20a6fd41c45638",
+    "exact_boundary": "No transition at this alley. Travel exits need their ground positions walked (TDSC projection still unmapped) or another trigger class.",
+    "next_action": "698+: next slice or close; batch counter continues."
   }
 }

@@ -1,0 +1,31 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 697,
+  "milestone": "Doorway click is move-only: party arrives at the alley, no transition",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 692), iteration 5 of 8",
+    "scope": "one slot8 load plus one alley click with 6s/16s frames; no INT3"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration697-doorway",
+    "manifest": "runs/iteration697-doorway/runtime-observation.json",
+    "manifest_sha256": "723a3620f71f16b3f1e6779309f48094e9f4bee8fc1e49d6cc20a6fd41c45638",
+    "observer_source": "runs/iteration697-doorway/doorway.py",
+    "observer_source_sha256": "fb029c71ed4304baf072ae6c58c601fe4654ad04bcf8c764b217ab9b4930b1c4",
+    "status": "COMPLETED_DOORWAY with cleanup_ok=true",
+    "click": [150, 450],
+    "response_6s": {"diff": 41.44, "responded": true},
+    "response_16s": {"diff": 0.72, "transitioned": false},
+    "final_frame": "runs/iteration697-doorway/screenshots/door-post16s.png",
+    "final_frame_sha256": "c75de2c8ce93ac15d3966ae9b9a1e72dab85dacc6f4aebc6957d55b7a9a10cb7",
+    "final_positions": "party at the alley (armored ~(390,470), pink/green ~(640,455)); no interior, no transition",
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME negative: doorway click is move-only",
+    "exact_boundary": "No transition at this alley. Travel exits need their ground positions walked (TDSC projection still unmapped) or another trigger class.",
+    "confidence": "HIGH."
+  },
+  "next_action": "698+: next slice or close; batch counter continues."
+}
