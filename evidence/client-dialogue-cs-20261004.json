@@ -10937,5 +10937,20 @@
     "module_sha256": "c9696722b605f595e699efc0f18a2a4d499b8040ed14f5c198f65e7d680d0538",
     "exact_boundary": "GlobalMapExit correctly carries no target; global-map region/pin behavior remains viewer-preview only.",
     "next_action": "660: batch close with verified cleanup and combined report; no auto-extension."
+  },
+  "BATCH_CLOSE_ITERATION660": {
+    "status": "Batch complete 8 of 8: row-2 closed, travel/save slices firmed",
+    "iteration": 660,
+    "evidence_file": "evidence/product-iteration-660.json",
+    "evidence_file_sha256": "65cd4517a97a5093e835e8fdcdc22517b5f42ec79a043fe4386cdaa42464e6fe",
+    "cleanup": {
+      "disposable_reset": "passed, baseline hashes match, no external writes",
+      "run_manifests": "both runtimes cleanup_ok, orphans absent, HKCU restored",
+      "live_processes": "no GoldenLand.exe, no dxwnd.exe",
+      "validator": "to be run at record time",
+      "worktree": "only pre-existing user modifications plus batch commits; runs/ ignored"
+    },
+    "remaining_open": "dialogue exit variants; active-slot advancer; sink past-image; quest-transition trigger; combat spine",
+    "next_action": "none authorized; batch complete, no auto-extension."
   }
 }

@@ -1,0 +1,29 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 660,
+  "milestone": "Batch closed: row-2 branch closed natively; travel/save port slices firmed",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 652), iteration 8 of 8",
+    "scope": "batch close: cleanup verification, no new runtime"
+  },
+  "batch_combined": {
+    "653": "row-2-first delivery proven (exact pair at 255,678); predicate bug",
+    "654": "row-2-first proven ignored (zero records, identical window); initial-row sole emitter",
+    "655": "ported static travel graph (300 exits, L1_3 exit pinned)",
+    "656": "BT_HERO exact final-chunk span (slot0 2404; off-by-4 corrected)",
+    "657": "hero head words + 1864 stable-prefix boundary pinned",
+    "658": "travel resolution by entry-names-source rule (294/300)",
+    "659": "global-map hooks destination-free (one shared script)",
+    "model": "native dialogue clicks fully mapped (row-1 emits, row-2 ignored, farewell invisible); port carries travel graph with firmed resolution + save hero span/interior boundary"
+  },
+  "cleanup_verification": {
+    "disposable_reset": "passed, baseline hashes match, no external writes",
+    "run_manifests": "both runtimes cleanup_ok, orphans absent, HKCU restored",
+    "live_processes": "no GoldenLand.exe, no dxwnd.exe",
+    "validator": "to be run at record time",
+    "worktree": "only pre-existing user modifications plus batch commits; runs/ ignored"
+  },
+  "remaining_open": "dialogue exit variants; active-slot advancer; sink past-image; quest-transition trigger; combat spine",
+  "next_action": "none authorized; batch complete, no auto-extension."
+}
