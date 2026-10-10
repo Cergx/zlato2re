@@ -3916,7 +3916,7 @@
     "why": "the validator's lesson-loss guard compares the working state file against git HEAD. Once a lossy edit is COMMITTED, HEAD itself contains the loss and the comparison passes forever. These counters are the independent anchor: they live in the evidence file, only ever increase, and the validator requires the state file to meet or exceed them.",
     "state_max_lesson": 133,
     "state_lesson_count": 132,
-    "recorded_at_iteration": 584,
+    "recorded_at_iteration": 585,
     "iteration_557_note": "Iteration header advanced 556 -> 557 after one bounded positive-controlled FUN_120C8E68 consumer attempt ended at an OPEN runtime-populated vtable boundary and the first real-resource l1_3/Kotar port viewer passed headless and Tk observing smoke; lesson max/count unchanged.",
     "iteration_558_note": "Iteration header advanced 557 -> 558 after integration of the real-resource l93_4 PORT_ONLY viewer and an observing Tk/Desktop capture of its outside-to-placement text-candidate path; lesson max/count unchanged.",
     "iteration_560_note": "Iteration header advanced 559 -> 560 after the resource-backed static PORT_ONLY global-map preview passed its real Tk/Desktop smoke and full test suite; lesson max/count unchanged.",
@@ -3945,7 +3945,8 @@
     "iteration_581_note": "Iteration header advanced 580 -> 581 after one bounded deferred-arm startup reproduction showed the visible initial Kotar row with a persisted live 0x3551 node (fields +0x10/+0x14 exact, readable re-read, timed +20s frames steady) and sent no reply click; the script hold rule failed on one 0.75s paint flicker. Exact debug/code restoration, disposable reset, and immutable-input hashes passed. Lesson max/count unchanged.",
     "iteration_582_note": "Iteration header advanced 581 -> 582 after one bounded reply selection stopped at the pre-input baseline: settled-panel gate passed (11/12 tail, final 143.9) and the live 0x3551 node re-read exact, but a display-refresh polling loop (mov pair 0x120A1D64/0x120A1D6B) filled the 64-slot budget before any click. Selection NOT_RUN; exact debug/code restoration, disposable reset, immutable inputs passed. Lesson max/count unchanged.",
     "iteration_583_note": "Iteration header advanced 582 -> 583 after landing a native-byte-driven DialoguePresentation lifecycle sequence regression (id1->id2->id3->duplicate-UNCHANGED->clear-CLEARED) with RED/GREEN mutation proof; zero production edits, existing 6 tests still green. Lesson max/count unchanged.",
-    "iteration_584_note": "Iteration header advanced 583 -> 584 after landing a headless viewer captured-page-path regression (receive/select/clear callbacks over 4 real observed pages) with RED/GREEN mutation proof; zero production edits, full dialogue set 9 tests green. Three-iteration batch complete. Lesson max/count unchanged."
+    "iteration_584_note": "Iteration header advanced 583 -> 584 after landing a headless viewer captured-page-path regression (receive/select/clear callbacks over 4 real observed pages) with RED/GREEN mutation proof; zero production edits, full dialogue set 9 tests green. Three-iteration batch complete. Lesson max/count unchanged.",
+    "iteration_585_note": "Iteration header advanced 584 -> 585 after the first native reply submission was observed (verified initial-row click, exact host edges, stage-1 transition with 0.168 cross-run match); dispatcher record sample invalid with break-time-sampling fix identified as concrete new cause. Exact cleanup/disposable-reset/inputs passed. Batch 1 of 8 complete. Lesson max/count unchanged."
   },
   "cs_compiled_dialogue_format": {
     "status": "PROVEN_STATIC - it is a SERIALISED RECORD STREAM, not a virtual machine",

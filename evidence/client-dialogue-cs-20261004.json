@@ -10037,5 +10037,17 @@
     "verification": "2 tests OK; full dialogue set now 9 tests OK (6 presentation + 1 sequence + 2 viewer)",
     "mutation_red": "receive() DISPLAYED->UNCHANGED: viewer lifecycle test FAILED as required; port file restored (git status clean for replay/); GREEN re-proven after restore",
     "next_action": "Batch complete. Next batch or direction per combined report; native reply-selection value path remains OPEN with the polling-loop baseline constraint recorded."
+  },
+  "RUNTIME_ITERATION585_POSTCLICK_TRANSITION": {
+    "status": "PROVEN_RUNTIME native reply submission with visual stage transition; record-value path still OPEN",
+    "iteration": 585,
+    "evidence_file": "evidence/product-iteration-585.json",
+    "evidence_file_sha256": "37eb9293a20df4ddae77821296b770d0ff973e8a8cf2f94b9366831812254013",
+    "run_id": "iteration585-postclick-transition",
+    "run_manifest": "runs/iteration585-postclick-transition/runtime-observation.json",
+    "run_manifest_sha256": "6fd04590b121a1515e5aa5353c1bcbced99db1397a7d51513625adbd370610f6",
+    "selection_status": "SENT_AND_HOST_EDGES_VERIFIED",
+    "exact_boundary": "The click on the verified initial row causally advanced the native dialogue to stage-1 (cross-run pixel match 0.168). The outgoing reply value/callback/request was NOT captured — the one dispatcher sample is method-invalid. Do not claim which reply key was submitted beyond the clicked row's retained 0x3551 identity.",
+    "next_action": "Iteration 586: corrected re-run with break-time dispatcher record sampling (concrete new cause); identical startup/gates/click, then read the post-click record bytes and compare against the known stage-1 record (id2 phrase 0x31a7)."
   }
 }

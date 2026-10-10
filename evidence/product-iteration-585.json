@@ -1,0 +1,56 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 585,
+  "milestone": "First native reply submission observed: verified initial-row click advanced Kotar to stage-1; dispatcher record sample invalid with identified root cause",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 584), iteration 1 of 8",
+    "scope": "one bounded post-click transition observation; no retained-field watch, no pre-input baseline"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration585-postclick-transition",
+    "manifest": "runs/iteration585-postclick-transition/runtime-observation.json",
+    "manifest_sha256": "6fd04590b121a1515e5aa5353c1bcbced99db1397a7d51513625adbd370610f6",
+    "observer_source": "runs/iteration585-postclick-transition/postclick_transition.py",
+    "observer_source_sha256": "b72304632b9df82850676bcf213cd5cb402e80fec997823ce893a1b8e395f76d",
+    "status": "COMPLETED_POSTCLICK_OBSERVATION",
+    "reply_selection": "SENT_AND_HOST_EDGES_VERIFIED",
+    "material_difference_from_582": "no retained-field hardware watch and no pre-input baseline; type-12 dispatcher INT3 record sampler plus WndProc edge INT3 only, armed after the settled-panel/live-node gate; one verified reply click then a bounded 15s post-click transition observation",
+    "startup_gates": "settled-panel held; live 0x3551 node re-read exact (row-nodes.jsonl sha256 e443fa01554ccce3ef32fa1b226cd0fc921d7c497630fc5298a29d69b35a8fd2)",
+    "input": {"gesture": "DRAG at client (255,573)", "host_edges": "exactly one WM_LBUTTONDOWN/UP pair at (255,573), thread 15740"},
+    "transition": {
+      "panel_mean_before_click": 143.884,
+      "panel_mean_15s_after": 138.37,
+      "frames": "post-click 0.5/1.5/3/6/10/15s all show the new panel (band ~138.4)",
+      "before_screenshot": "runs/iteration585-postclick-transition/screenshots/row-plus-20.0s.png",
+      "before_sha256": "bab1a6239aac9c27f2bb69b57154ae8e0aa3f69a335c16edc81293f59a40b35a",
+      "after_screenshot": "runs/iteration585-postclick-transition/screenshots/post-click-15.0s.png",
+      "after_sha256": "47945aed925ce424fe6da319c3ce2180acaab2e5ab5171c7b7df6845aa48b113",
+      "after_content": "Kotar stage-1: 'Так вот. Намедни у нас в храме состоялся великий совет...' with replies '1. Мне все это не очень интересно...' and '2. Да, конечно. Продолжайте, учитель.'",
+      "cross_run_match": "mean_gray_diff 0.168 vs the known stage-1 capture runs/20261009T042700Z-type12-wndproc-stackfix-d0e2a551/screenshots/step-003-kotar-stage1.png (gate threshold 15.0)"
+    },
+    "dispatcher_record_sample": {
+      "status": "INVALID - method error, root cause identified",
+      "sampled": {"record_ptr": "0x120c707d", "phrase_u32": "0x110b840d", "reply_count": 1715595282},
+      "record_file": "runs/iteration585-postclick-transition/type12-records.jsonl",
+      "record_file_sha256": "bdfd4e7a7ed1dfbf65424262068368aba1879bfa6041e6560cf95fb382a2e6b5",
+      "root_cause": "sampled [esp] in _handle_single AFTER the single-stepped prologue instruction executed, so return_address/record_ptr were shifted; the proven probe samples [esp] at break time in _handle_code_break. Fix: move record sampling to break time. This is a concrete new cause for a corrected re-run, not a repeat."
+    }
+  },
+  "cleanup": {
+    "debugger_detached": true,
+    "patched_sites_remaining": [],
+    "debugger_errors": [],
+    "owned_game_and_dxwnd_terminated": true,
+    "owned_orphans_absent": true,
+    "hkcu_restored": true,
+    "postrun_disposable_reset": {"status": "PASS", "baseline_hashes_match": true, "external_writes": false},
+    "overall_cleanup": "PASS"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME native reply submission with visual stage transition; record-value path still OPEN",
+    "exact_boundary": "The click on the verified initial row causally advanced the native dialogue to stage-1 (cross-run pixel match 0.168). The outgoing reply value/callback/request was NOT captured — the one dispatcher sample is method-invalid. Do not claim which reply key was submitted beyond the clicked row's retained 0x3551 identity.",
+    "confidence": "HIGH for the submission transition and cleanup; no record-value conclusion."
+  },
+  "next_action": "Iteration 586: corrected re-run with break-time dispatcher record sampling (concrete new cause); identical startup/gates/click, then read the post-click record bytes and compare against the known stage-1 record (id2 phrase 0x31a7)."
+}
