@@ -10599,5 +10599,13 @@
     "evidence_file_sha256": "6da66fe6c9f997cb588b30b08e226e310616a7f0934ffa0e1cf4c116879ecda8",
     "exact_boundary": "Hash function 0x14005834 internals not decoded; bucket-table base object not identified.",
     "next_action": "632+: port name-keyed state access, or batch close; the registry confirms names (not addresses) are the stable port keys."
+  },
+  "IMPL_ITERATION632_NULL_MISS": {
+    "status": "PORT NULL-MISS PARITY with observing regression (no production change needed)",
+    "iteration": 632,
+    "evidence_file": "evidence/product-iteration-632.json",
+    "evidence_file_sha256": "e751e794191767fe4613da591fe741ab1be7773b3e9a7a7f7b4b1e03d9c64292",
+    "regression": "tests/test_quest_progress.py::test_unknown_names_miss_null_safe",
+    "next_action": "633+: batch close; name-keyed track is fully consumed."
   }
 }

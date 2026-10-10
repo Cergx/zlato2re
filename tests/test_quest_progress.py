@@ -40,6 +40,14 @@ class TestQuestProgress(unittest.TestCase):
         self.assertEqual(progress, {'kotar_povtor': 0.0, 'active_states': [],
                                     'last_phrase_key': 0, 'last_answer_key': 0})
 
+    def test_unknown_names_miss_null_safe(self):
+        # Mirrors the native registry null-miss path (0x14007389): absent keys
+        # yield defaults without error, even with a populated table.
+        rows = [('Kotar_povtor', 2.0, 2), ('Some_state', 1.0, 1)]
+        progress = quest_progress(rows)
+        self.assertEqual(progress['kotar_povtor'], 2.0)
+        self.assertEqual(progress['active_states'], ['Some_state'])
+        self.assertEqual((progress['last_phrase_key'], progress['last_answer_key']), (0, 0))
 
 if __name__ == '__main__':
     unittest.main()

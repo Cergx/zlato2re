@@ -1,0 +1,20 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 632,
+  "milestone": "Null-miss parity pinned: port defaults mirror the native registry miss path",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 628), iteration 4 of 8",
+    "scope": "one regression case; no production change needed (behavior already correct)"
+  },
+  "contract": {
+    "native": "registry 0x14007334 returns null on name miss (0x14007389); resolver 0x14006014 returns 0",
+    "port": "quest_progress dict.get defaults; new test_unknown_names_miss_null_safe pins absent-key defaults on a populated table",
+    "verification": "4 tests OK; default-removal mutation ERRORED x2 as required; GREEN restored; replay/interaction.py byte-identical after restore"
+  },
+  "finding": {
+    "classification": "PORT NULL-MISS PARITY with observing regression",
+    "confidence": "HIGH."
+  },
+  "next_action": "633+: batch close; name-keyed track is fully consumed."
+}
