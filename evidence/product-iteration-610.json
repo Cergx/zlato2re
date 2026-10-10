@@ -1,0 +1,20 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 610,
+  "milestone": "Farewell-branch viewer wiring assessed and declined: no branch-selection affordance exists, wiring would be dead code",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 606), iteration 4 of 8",
+    "scope": "code reading only; no edits, no runtime"
+  },
+  "assessment": {
+    "navigation_model": "receive_kotar_page/select_captured_kotar_reply follow single verified edges (captured_reply_transition uses page['selected_reply_key']); terminal pages yield None",
+    "branch_requirement": "farewell support needs a second edge from page 1 keyed on 0x3aad plus a UI affordance to choose the branch",
+    "verdict": "No branch-selection UI exists in the viewer; wiring the edge without an affordance is dead code. Declined per anti-filler rule. The farewell fixture + regressions (589/591) already preserve the native facts."
+  },
+  "finding": {
+    "classification": "ASSESSMENT with code-grounded rationale; no change made",
+    "confidence": "HIGH."
+  },
+  "next_action": "611+: close the batch early if no other concrete gap appears; 614 is the hard stop."
+}

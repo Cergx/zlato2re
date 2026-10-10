@@ -10347,5 +10347,12 @@
     "evidence_file_sha256": "666ec6911cf426d1857008ca97d4321e05f4584574f5d2a6f5078a080a3fac4c",
     "exact_boundary": "Narrows the search (not this cluster) without claiming where emission lives.",
     "next_action": "610+: port-side or close; emission writer still with the host/Server boundary."
+  },
+  "ASSESS_ITERATION610_BRANCH_WIRING": {
+    "status": "ASSESSMENT: farewell viewer wiring declined (would be dead code without branch-selection UI)",
+    "iteration": 610,
+    "evidence_file": "evidence/product-iteration-610.json",
+    "evidence_file_sha256": "e1d6f3f052eb76e41821801dc414db7cc597a03441c850d36b5deb02e0bd2497",
+    "next_action": "611+: close the batch early if no other concrete gap appears; 614 is the hard stop."
   }
 }
