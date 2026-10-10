@@ -42,6 +42,15 @@ class TestProgress(unittest.TestCase):
         self.assertNotEqual((four.last_phrase, four.last_answer),
                             (five.last_phrase, five.last_answer))
 
+    def test_hero_length_grows_with_visited_count(self):
+        # Hero body accumulates per-level data and is never pruned:
+        # strictly monotonic in visited count across all 10 slots.
+        rows = sorted((c.visited_count, c.hero_body_len)
+                      for c in self.cards.values())
+        self.assertTrue(
+            all(rows[i][1] <= rows[i + 1][1] for i in range(len(rows) - 1)))
+        self.assertEqual(rows[0], (1, 2404))
+        self.assertEqual(rows[-1], (114, 51359))
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

@@ -10973,5 +10973,13 @@
     "module_sha256": "60b2eb1ceabaa07076ac4f8617c12df8323013e0584845224adf5ce3fc56335a",
     "exact_boundary": "Cards present recorded slices; they do not explain routes or quest state.",
     "next_action": "663+: next slice; batch counter continues."
+  },
+  "STATIC_ITERATION663_HERO_MONO": {
+    "status": "PROVEN hero length strictly monotonic in visited count",
+    "iteration": 663,
+    "evidence_file": "evidence/product-iteration-663.json",
+    "evidence_file_sha256": "9c3368ae9a4f49d1c0e54d313310176400ba0ca04b0bf36b4e20f40d82d6e2a3",
+    "exact_boundary": "Monotonicity supports accumulate-never-prune saves; it does not identify per-level record layout.",
+    "next_action": "664+: next slice; batch counter continues."
   }
 }

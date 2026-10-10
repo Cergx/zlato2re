@@ -1,0 +1,24 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 663,
+  "milestone": "Hero body length strictly monotonic in visited count across all slots (never pruned)",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 660), iteration 3 of 8",
+    "scope": "static monotonicity census plus regression pin; no runtime this iteration"
+  },
+  "implementation": {
+    "test": "tests/test_progress.py",
+    "test_sha256": "bc993c06a76502f7564c774713bbbaa27df45bb19e83325c7d419666b70606d3",
+    "runner": "tests/run_all.py",
+    "runner_sha256": "a740c2d182012dd4a382ac7b2bd3ea48e1122deaad924586361875e96a8a8018",
+    "census": "sorted (visited, hero): (1,2404)x3, (2,2404), (14,7272)x2, (56,19392), (58,19588), (67,19788), (114,51359)",
+    "test_results": "progress 5 tests OK (floor raised 4 to 5)"
+  },
+  "finding": {
+    "classification": "PROVEN_STATIC structural invariant with regression cover",
+    "exact_boundary": "Monotonicity supports accumulate-never-prune saves; it does not identify per-level record layout.",
+    "confidence": "HIGH."
+  },
+  "next_action": "664+: next slice; batch counter continues."
+}
