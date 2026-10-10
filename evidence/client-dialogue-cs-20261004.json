@@ -11684,5 +11684,27 @@
     "evidence_file_sha256": "72ab86ff850088de558b274c8a7757eeeaa61c3a943650fb0e0d66c03ebbce9c",
     "exact_boundary": "Counts are as-stored; projection and walkability unclaimed.",
     "next_action": "732: final verified cleanup plus combined report; no further slice."
+  },
+  "BATCH_CLOSE_724_732": {
+    "status": "Batch iterations 725-732 closed; full suite green, floors repaired",
+    "iteration": 732,
+    "evidence_file": "evidence/product-iteration-732.json",
+    "evidence_file_sha256": "1fc2536a8987d143239725fa45606852699f73ff287e3694347785cbec425935",
+    "threads": {
+      "725": "dotted TDSC names; corpus 172/3 variants",
+      "726": "TDSC full closure 175/175, variant pin retired",
+      "727": "SEF-TDSC coverage 321/324 with 3 named cross-level exceptions",
+      "728": "BLK_SDSC decoded, 175/175 exact, module plus 3 tests",
+      "729": "overlay plots SDSC statics; L1_3 five statics, doors outside SDSC",
+      "730": "SDSC corpus total pinned at 309",
+      "731": "per-slot exit availability pinned for all 10 current scenes",
+      "732": "floor repair (7 unguarded modules) plus full-suite green"
+    },
+    "verification": {
+      "full_suite": "TOTAL 247 tests OK (post-fix run bg_267)",
+      "validate_evidence": "1077 files 0 failures (pre-close run)",
+      "disposable_reset": "baseline_hashes_match true, external_writes false",
+      "owned_processes": "none (GoldenLand.exe/dxwnd absent), host check OK"
+    }
   }
 }

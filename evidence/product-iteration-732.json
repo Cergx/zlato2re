@@ -1,0 +1,31 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 732,
+  "milestone": "Batch close: 247-test suite green, reset clean, no owned processes",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 724), iteration 8 of 8 FINAL",
+    "scope": "close only: floor repair plus verification plus combined report; no new slice, no runtime"
+  },
+  "batch_combined_report": {
+    "725": "dotted TDSC names; corpus 172/3 variants",
+    "726": "TDSC full closure 175/175, variant pin retired",
+    "727": "SEF-TDSC coverage 321/324 with 3 named cross-level exceptions",
+    "728": "BLK_SDSC decoded, 175/175 exact, module plus 3 tests",
+    "729": "overlay plots SDSC statics; L1_3 five statics, doors outside SDSC",
+    "730": "SDSC corpus total pinned at 309",
+    "731": "per-slot exit availability pinned for all 10 current scenes",
+    "732": "floor repair (7 unguarded modules) plus full-suite green"
+  },
+  "close_repair": {
+    "cause": "six pre-batch modules never had runner floors plus the 729 stale-tag recovery dropped the new sdsc floor; the runner fails unguarded files by design",
+    "fix": "recorded 7 floors at measured counts (2,1,1,2,4,4,3); all modules pass standalone and under the runner",
+    "runner_sha256": "9685613cacf3e4b40e0c4a449cf1cfa4a8d3448f6b6ae8eb57e0a7c56a8fe4ce"
+  },
+  "verification": {
+    "full_suite": "TOTAL 247 tests OK (post-fix run bg_267)",
+    "validate_evidence": "1077 files 0 failures (pre-close run)",
+    "disposable_reset": "baseline_hashes_match true, external_writes false",
+    "owned_processes": "none (GoldenLand.exe/dxwnd absent), host check OK"
+  }
+}
