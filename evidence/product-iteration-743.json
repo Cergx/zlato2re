@@ -1,0 +1,40 @@
+{
+  "schema": "zlato2.product-iteration.v1",
+  "iteration": 743,
+  "milestone": "The disposable game identity was valid, but the owned GX-Class window could not be foregrounded; no screenshot-dependent or gameplay input was sent.",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "fresh eight-iteration authorization; iteration 2 of 8",
+    "scope": "attempt the screenshot-gated slot8 tent-side NPC route only after exact disposable game identity and foreground gates"
+  },
+  "implementation": {
+    "code_changed": false,
+    "runtime_save_changed": false,
+    "game_input_sent": false,
+    "reply_row_clicked": false,
+    "instrumentation": "none",
+    "identity": {
+      "game_pid": 3788,
+      "game_path": "runtime/disposable/work/game/GoldenLand.exe",
+      "window_hwnd": 13961350,
+      "window_class": "GX-Class",
+      "visible": true,
+      "minimized": false,
+      "foreground": false,
+      "Client.dll_path": "runtime/disposable/work/game/Client.dll",
+      "Client.dll_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+    }
+  },
+  "verification": {
+    "runtime_manifest": "runs/iteration743-slot8-reply-transition/runtime-observation.json",
+    "screenshots": [],
+    "observed": "The established focus helper made its bounded attempts and returned false for the visible, non-minimized owned game window. A separate read-only foreground query after cleanup found ShellExperienceHost.exe (PID 7156, title 'Новое уведомление') as the foreground owner; the same owner remained after a 20-second wait. This is consistent with an external foreground blocker but does not prove it caused the earlier refusal. No window was dismissed, no foreground policy was changed, and no input was sent.",
+    "cleanup": "The runtime manifest reports cleanup.ok=true: owned game/DXWnd processes were terminated only after executable-path verification and are absent; HKCU restore returned no errors; disposable reset reported reset=true, baseline_hashes_match=true, external_writes=false; authoritative game, DXWnd, and legacy tree signatures are unchanged. No debugger or process-memory instrumentation was started."
+  },
+  "finding": {
+    "classification": "FOREGROUND_PRECONDITION_FAILED_NO_GAME_INPUT",
+    "confidence": "High that no game input or screenshot-dependent interaction occurred; ShellExperienceHost was the foreground owner at the follow-up observation, but causal attribution to the earlier focus failure remains unproven.",
+    "playable_boundary": "The tent-side NPC route remains untested in this iteration. Native reply submission remains OPEN. Safe runtime interaction is blocked while the external notification retains foreground; do not dismiss it or bypass the focus gate."
+  },
+  "batch_next": "Stop this fresh authorization batch at 2/8 completed iterations, with six unused slots. The remaining grounded playable-spine route requires a verified foreground game window; the bounded focus attempt failed and the external ShellExperienceHost notification remained foreground after 20 seconds. Do not interact with that notification, weaken the focus gate, or auto-extend. Resume only when the safe foreground precondition is available under a fresh user authorization."
+}

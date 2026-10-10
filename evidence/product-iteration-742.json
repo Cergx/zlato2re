@@ -1,0 +1,43 @@
+{
+  "schema": "zlato2.product-iteration.v1",
+  "iteration": 742,
+  "milestone": "A screenshot-grounded slot8 market-vendor click produced visible scene changes but no dialogue row by 12 seconds; no reply was submitted.",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "fresh eight-iteration authorization; iteration 1 of 8",
+    "scope": "load disposable slot8; review a settled screenshot; send one foreground-verified move-and-hold click to a currently visible non-party market actor; capture 3/8/12-second frames; only submit a reply if a current frame visibly shows its row"
+  },
+  "implementation": {
+    "code_changed": false,
+    "runtime_save_changed": false,
+    "input": {
+      "action": "single move-and-hold click on the blue-clad figure behind the upper-center produce stall, selected from the settled slot8 screenshot",
+      "client_point": [510, 94],
+      "gesture": "6 mouse move events, one button-down and one button-up, 0.35-second hold",
+      "foreground_verified": true,
+      "foreground_hwnd": 3867664,
+      "foreground_pid": 6944,
+      "owned_game_path": "runtime/disposable/work/game/GoldenLand.exe",
+      "target_frame_sha256": "141c15e9056606aa703eb677e55543a8edadb40af70444b4b291c1e8e47ca01e",
+      "reply_row_clicked": false,
+      "retained_field_watch_or_INT3": false
+    }
+  },
+  "verification": {
+    "runtime_manifest": "runs/iteration742-slot8-reply-transition/runtime-observation.json",
+    "settled_frame": "runs/iteration742-slot8-reply-transition/screenshots/post-load-30s.png",
+    "post_click_frames": [
+      "runs/iteration742-slot8-reply-transition/screenshots/post-npc-03s.png",
+      "runs/iteration742-slot8-reply-transition/screenshots/post-npc-08s.png",
+      "runs/iteration742-slot8-reply-transition/screenshots/post-npc-12s.png"
+    ],
+    "observed": "The three native captures retain gameplay and show no dialogue panel or reply row. Screen composition and actor positions differ after the click, but the clicked figure's identity and the cause of the visible changes are not established. The exact-frame reply gate remained closed and no reply input was sent.",
+    "cleanup": "The run manifest reports cleanup.ok=true: owned game/DXWnd PIDs were terminated only after path verification and are absent; HKCU restore returned no errors; disposable reset reported reset=true, baseline_hashes_match=true, external_writes=false; authoritative game, DXWnd, and legacy tree signatures are unchanged. No debugger or memory instrumentation was used."
+  },
+  "finding": {
+    "classification": "SCREENSHOT_GATED_MARKET_ACTOR_CLICK_NO_DIALOGUE_ROW",
+    "confidence": "High that no dialogue row is visible in the 3/8/12-second captures; low on actor identity and interaction semantics.",
+    "playable_boundary": "Native reply submission remains OPEN. This click did not establish dialogue or reply submission. The next attempt, if made, must select a distinct actor from its own current screenshot and must not use stale coordinates."
+  },
+  "batch_next": "Iteration743 (fresh batch 2/8): load slot8 again, inspect the fresh settled frame, and select the visible townsperson near the striped market tent. This distinct location is grounded by iteration689, whose nearby click was followed by a visible woman dialogue panel, though actor identity and click causality were not proven; do not reuse the old coordinate. Capture 3/8/12 seconds and submit only if the current frame visibly shows a reply row. After two materially equivalent no-dialogue outcomes, preserve and pivot."
+}
