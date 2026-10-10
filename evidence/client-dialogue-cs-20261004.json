@@ -11035,5 +11035,16 @@
     "evidence_file_sha256": "b3e2d1b3c50daa794eef5793f8ad75019cbb7ce7f96895a81677e8cc3d835b78",
     "exact_boundary": "Row pitch is measured from one screenshot (~90px); the selection-highlight gate decides at runtime.",
     "next_action": "670: slot1 load run with selection gate, post-load modal check, conditional movement probe; batch counter persisted here."
+  },
+  "RUNTIME_ITERATION670_SLOT1LOAD": {
+    "status": "PROVEN slot1 open-world spawn with no dialogue panel; metric + cleanup caveats recorded",
+    "iteration": 670,
+    "evidence_file": "evidence/product-iteration-670.json",
+    "evidence_file_sha256": "4c20d11e9621ec05d9f58e17be12af04d8b5cc63d817cd95512da67f7974b1fc",
+    "run_id": "iteration670-slot1load",
+    "run_manifest": "runs/iteration670-slot1load/runtime-observation.json",
+    "run_manifest_sha256": "91b1917ef7c107d913bac7ce8bce1f5a2f3c0fb69d7f1a800cc31e049de346f2",
+    "exact_boundary": "Slot1 spawns in an open world with a visible party and no dialogue panel. Whether the world accepts movement input is the immediate next probe.",
+    "next_action": "671: slot1 load with fixed cleanup stub plus the ground-click movement probe; batch counter continues."
   }
 }

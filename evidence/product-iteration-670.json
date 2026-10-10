@@ -1,0 +1,32 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 670,
+  "milestone": "Slot1 loads into an open world with no dialogue panel: first non-modal gameplay scene",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 668), iteration 2 of 8",
+    "scope": "one slot1 load with selection gate and post-load frames; no INT3"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration670-slot1load",
+    "manifest": "runs/iteration670-slot1load/runtime-observation.json",
+    "manifest_sha256": "91b1917ef7c107d913bac7ce8bce1f5a2f3c0fb69d7f1a800cc31e049de346f2",
+    "observer_source": "runs/iteration670-slot1load/slot1load.py",
+    "observer_source_sha256": "1e09d83fad0577e0a39742f6b9f03a76c24dd43f27aeefbacdf24581d2cee596",
+    "status": "COMPLETED_SLOT1LOAD with cleanup_ok=false on two own-harness bugs (see caveats)",
+    "selection_gate": "slot1_highlighted=true (row1 142.6 > row0 131.4)",
+    "scene": "tropical open world, party of 3, minimap, action bar; NO dialogue panel visible in full frames",
+    "scene_screenshot": "runs/iteration670-slot1load/screenshots/post-load-full-30s.png",
+    "scene_screenshot_sha256": "1d3f2bc93d07c630f2415aea0e67c1d94d1a3c8316762255a805ca9d4904d43b",
+    "modal_metric_caveat": "panel-mean gate read OPEN (114/103) but the PANEL_BOX region catches the bottom action bar in this layout; visually no modal dialogue. Metric invalid outside the Kotar layout.",
+    "movement_probe": "NOT_RUN (skipped on the false modal_open=true); open-world movement still untested",
+    "cleanup_caveats": "cleanup_ok=false from own bugs: (1) finally-block debugger dict missing no_int3 fields (stub did not apply as written); (2) input_integrity None. Game-side cleanup verified: HKCU restored, reset passed with no external writes, no owned orphans. To be fixed in the 671 rerun.",
+    "cleanup": "game processes terminated owned, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME scene result with metric correction",
+    "exact_boundary": "Slot1 spawns in an open world with a visible party and no dialogue panel. Whether the world accepts movement input is the immediate next probe.",
+    "confidence": "HIGH for the scene; movement OPEN."
+  },
+  "next_action": "671: slot1 load with fixed cleanup stub plus the ground-click movement probe; batch counter continues."
+}
