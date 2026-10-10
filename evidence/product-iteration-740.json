@@ -1,0 +1,47 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 740,
+  "milestone": "The grounded inventory HUD candidate click did not yield a verifiable in-game inventory panel; captured post-click surfaces show a desktop Widgets overlay, so click delivery remains unresolved.",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "fresh eight-iteration authorization; iteration 5 of 8",
+    "scope": "load slot8 through the owned disposable harness, send one click at the prior native inventory-tooltip point (35,650), observe at 3/8/12 seconds, and verify cleanup"
+  },
+  "implementation": {
+    "code_changed": false,
+    "runtime_save_changed": false,
+    "input": {
+      "action": "single left-button click at inventory HUD candidate",
+      "client_point": [35, 650],
+      "screen_point": [44, 686],
+      "move_events": 6,
+      "down_events": 1,
+      "up_events": 1,
+      "hold_seconds": 0.35,
+      "prior_native_hover_tooltip": "Инвентарь [I]",
+      "prior_hover_evidence": "evidence/client-dialogue-cs-20261004.json#RUNTIME__L1_3_T11_LEFT_EDGE_CANDIDATE_20261009_2255",
+      "reply_row_clicked": false,
+      "minimap_or_travel_target_clicked": false
+    },
+    "boundary": "No native inventory panel is confirmed. The prior hover proves the label at this point in a different L1_3 runtime, not the click action. The current run's post-click frame capture is not reliable evidence of game UI content."
+  },
+  "verification": {
+    "runtime_manifest": "runs/20261010T223939.246764Z-slot8-inventory-hud-click/runtime-observation.json",
+    "pre_input_frame": "runs/20261010T223939.246764Z-slot8-inventory-hud-click/screenshots/pre-input-30s.png",
+    "post_input_frames": [
+      "runs/20261010T223939.246764Z-slot8-inventory-hud-click/screenshots/post-input-03s.png",
+      "runs/20261010T223939.246764Z-slot8-inventory-hud-click/screenshots/post-input-08s.png",
+      "runs/20261010T223939.246764Z-slot8-inventory-hud-click/screenshots/post-input-12s.png"
+    ],
+    "observed": "The 3-second crop is a dark placeholder-like surface; the 8- and 12-second crops are pixel-identical and show the Windows Widgets board, not a verifiable GoldenLand inventory panel. The 12-second manifest title still reports GoldenLand, but the capture helper crops the desktop at the window rectangle and does not prove the game remained the topmost surface.",
+    "desktop_after_cleanup": "runs/20261010T223939.246764Z-slot8-inventory-hud-click/screenshots/desktop-after-cleanup.png",
+    "desktop_state_limitation": "The full-desktop capture shows the Widgets board visible after cleanup; a foreground-window query returned title 'Orca'. No pre-run desktop capture establishes whether the Widgets board was opened by this click or was already present behind the game. It was not dismissed to avoid changing possibly unrelated user UI state.",
+    "cleanup": "Runtime manifest cleanup.ok=true; disposable game/DXWnd were terminated only after path/PID ownership checks; owned game/DXWnd lists were empty before reset and after reset; HKCU restored; disposable reset matched baseline with external_writes=false; authoritative game, DXWnd, and legacy signatures unchanged. Only disposable DXWnd log/config artifacts were captured. Post-run process inventory returned no GoldenLand.exe or dxwnd.exe. No debugger or process-memory instrumentation was used."
+  },
+  "finding": {
+    "classification": "UNVERIFIED_INVENTORY_HUD_CLICK_CAPTURE_SURFACE_AMBIGUOUS",
+    "confidence": "HIGH that no inventory panel is visible in the captured images; insufficient evidence to determine whether the HUD click reached the game or whether the desktop overlay pre-existed.",
+    "playable_boundary": "Inventory opening remains unproven; no reply submission or travel transition was attempted."
+  },
+  "batch_next": "Iteration 741 (batch 6/8): pivot away from the ambiguous mouse coordinate and test the grounded 'I' inventory shortcut with one scan-code input (0x17) while the slot8 game window is verified foreground; capture and inspect the native panel. Do not repeat the HUD click, reply-row watch/click, minimap click, or travel-target click."
+}

@@ -11788,5 +11788,13 @@
     "input": "one scan-code VK_UP (0x48) down/up pair; no extended-key flag; no minimap or target click",
     "result": "Both verified L1_2 registrations estimate the same camera origins (1280,1148)/(1284,1152); T57 remains projected at (2450,-887), outside the viewport. No scene handoff or player-movement claim.",
     "cleanup": "cleanup.ok=true; owned processes absent before reset and after; HKCU restored; disposable reset matched baseline with external_writes=false; authoritative and legacy input signatures unchanged; post-run GoldenLand/DXWnd inventory empty."
+  },
+  "RUNTIME_ITERATION740_INVENTORY_HUD_CLICK_CAPTURE_AMBIGUOUS": {
+    "iteration": 740,
+    "product_evidence": "evidence/product-iteration-740.json",
+    "runtime_manifest": "runs/20261010T223939.246764Z-slot8-inventory-hud-click/runtime-observation.json",
+    "input": "one left-button click at client (35,650), screen (44,686); prior hover at the coordinate displayed “Инвентарь [I]” in a different L1_3 runtime",
+    "result": "No native inventory panel verified. The post-8s and post-12s cropped frames show the Windows Widgets board, and the post-cleanup full desktop also shows that board. The click target/focus and pre-run Widgets state are unresolved; no repeat click or speculative dismissal.",
+    "cleanup": "cleanup.ok=true; owned game/DXWnd processes absent before reset and after; HKCU restored; disposable reset matched baseline with external_writes=false; immutable inputs unchanged; post-run process inventory empty."
   }
 }
