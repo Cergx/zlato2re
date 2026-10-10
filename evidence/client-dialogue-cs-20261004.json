@@ -8495,5 +8495,157 @@
       "missing_link": "native controlled actor identity linking a BT_HERO/profile/selected portrait or runtime-controlled actor to one exact BT_ENTS entity/resource/world coordinate",
       "reopen_route": "first inspect only slot0 BT_HERO and L1_3 BT_PNAME-nested BT_ENTS for an explicit stable ID/reference join; positive controls are existing slot0 parser/tag-boundary evidence and exact L1_3 roster/resource control. If no link exists, one screenshot-gated portrait-selection observation must expose a stable selected actor ID/resource reference that joins exactly one rendered BT_ENTS entity. Stop at first failed join; no appearance/order/proximity inference. Only after identity and a fresh proven floor point may a new movement trial be considered."
     }
+  },
+  "NATIVE_PLAYER_IDENTITY_ITERATION_575_SCOPED_BOUNDARY": {
+    "iteration": 575,
+    "status": "PROVEN_STATIC for framed bytes and direct serializer call dataflow; UNKNOWN for all three player-control identity links",
+    "question": "Does existing slot0 BT_HERO and L1_3 BT_ENTS evidence explicitly identify the controlled native player actor?",
+    "scope": "One immutable slot0 save, its final BT_HERO chunk and unique L1_3 per-level record only. One targeted existing Server save-writer query. No other save corpus, inventory literal-ID scan, caller/vtable chain, movement or portrait input.",
+    "derived_from": [
+      "replay/save_reader.py::load",
+      "replay/save_browser.py::_scene_candidate",
+      "evidence/save-format-baseline-20261003.json#save_chunk_bodies",
+      "evidence/client-dialogue-cs-20261004.json#PRODUCT_ITERATION_571_INVENTORY_BOUNDARY",
+      "evidence/server-module-save-writer-20261003.json#BT_ENTS_PER_LEVEL_SERIALIZATION",
+      "evidence/native-save-load-slot0-20261010.json"
+    ],
+    "audit": {
+      "source": {
+        "semantic_path": "authoritative_zlato2/Saves/slot0.sav",
+        "size": 159522,
+        "sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438"
+      },
+      "world": {
+        "size": 839633,
+        "sha256": "8e255bbb260852c770d5569f7f2e21be621389bfc2d390c7a0707c22b87f3943",
+        "compressed_data_file_offset": 112
+      },
+      "BT_HERO": {
+        "offset": 837217,
+        "tag_hex": "42545f4845524f20",
+        "declared_length": 2404,
+        "body_offset": 837229,
+        "end_offset": 839633,
+        "body_sha256": "9a74e43e7a119bc12d77688ce6b2ee338528e4575f0ae2763a8ac054dea8aac1",
+        "first_64_body_bytes_hex": "1701000047000000070000000500000005000000050000000500000005000000050000000500000000000000000000000a0000002c0100000000000000000000"
+      },
+      "L1_3": {
+        "record_index": 0,
+        "name": "L1_3",
+        "A": 4438,
+        "file_record_start": 155072,
+        "file_record_end": 159522,
+        "payload_size": 22359,
+        "payload_sha256": "22e611f0145573159d4018acea9119c513abeda8b58805cb68345d472e75a6db",
+        "roster_region_hex": "42545f504e414d45b50000000f0000004c302e503734315f707269657374311a0000004c315f322e503338325f576561706f6e6172795f4c65616465720d0000004c315f332e50315f4b6f7461720f0000004c302e503734345f6f6669636572310f0000004c302e503734345f6f666963657231110000004c312e503631385f537665745f315a61760f0000004c302e503734315f707269657374311d0000004c315f322e503133345f537665746c6f677261645f477561726469616e00000000",
+        "BT_RGINF": {
+          "offset": 193,
+          "tag_hex": "42545f5247494e46",
+          "declared_length": 36,
+          "body_offset": 205,
+          "end_offset": 241,
+          "body_sha256": "c1eef6cb0cfa30e4cd691a2af4b149b016d8220676651ff14e279a926f3cc510",
+          "first_64_body_bytes_hex": "0000000064040000050000000b0000000000000006000000180000003200000008020000"
+        },
+        "BT_ENTS": {
+          "offset": 241,
+          "tag_hex": "42545f454e545320",
+          "declared_length": 22106,
+          "body_offset": 253,
+          "end_offset": 22359,
+          "body_sha256": "dc2c4e1c3848f3204aef3612b0c64ea04ebc6922724617e6435c1a6c66b70caf",
+          "first_64_body_bytes_hex": "020000000f0000004c302e503734315f7072696573743101000000000000009f0000002600000098000000220000000000000000000000000000000000000000"
+        }
+      },
+      "controls": {
+        "save_exact_closure": true,
+        "L1_3_candidate": true,
+        "known_BT_ENTS_size_and_offset": true,
+        "wrong_tags_rejected": [
+          "BT_ENTS ",
+          "BT_HERO "
+        ],
+        "not_a_semantic_join_test": true
+      },
+      "links": {
+        "explicit_player_role": "UNKNOWN: BT_HERO is a chunk name, not a decoded role on an entity record",
+        "stable_entity_reference": "UNKNOWN: inner HERO/ENTS typed record boundaries/reference fields are not decoded by existing parsers",
+        "rendered_actor": "UNKNOWN: resource scene actors lack a proven saved/native entity identifier join"
+      },
+      "scope_limit": "Only slot0 world BT_HERO and one L1_3 BT_PNAME/BT_RGINF/BT_ENTS frame; no literal-ID inventory scan or other saves/chunks. No assertion that no join exists elsewhere.",
+      "runtime": "NOT_RUN: no evidenced selected-portrait identifier export route; no game launch or movement input"
+    },
+    "targeted_static_query": {
+      "MCP": {
+        "arguments": {
+          "program": "Server.dll",
+          "address": "0x14031B64",
+          "timeout": 60
+        },
+        "result": "Program not found: Server.dll; only Client.dll available. No backend/program configuration changed."
+      },
+      "fallback": {
+        "tool": "Ghidra 12.1.2 / DispatchDump.java; existing srv_p3 project, -readOnly -noanalysis",
+        "selector": "Server.dll",
+        "address": "0x14031B64",
+        "body": "0x14031B64..0x14032108",
+        "binary_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+        "positive_control": "BT_HERO tag push at 0x14031DBA and existing first-set-bit helper call at 0x14031DCD match prior writer evidence and current Capstone output"
+      },
+      "verified_receiver_path": {
+        "tag_push": "0x14031DBA -> 0x1408FFAC",
+        "bit_index_call": "0x14031DCD -> 0x14027F7C; result EDI",
+        "registered_array": "+0x2564; bound +0x256C; membership bitmap +0x2568",
+        "object_load": "0x14031E4D: mov ebx, [ecx + edi*4] after eligibility check; null otherwise",
+        "direct_serializers": [
+          "0x14031E59 -> 0x1401E690",
+          "0x14031E67 -> 0x1401E340"
+        ],
+        "same_receiver": "ECX = EBX at both call sites; same stream builder passed",
+        "not_proven": "Meaning of selection bitmap, serialized entity ID, explicit controlled-player role, and the object-to-rendered-actor join. No numeric HERO/ENTS field was equated with EDI."
+      },
+      "bounded_stop": "Stop at these two direct serializer boundaries. Their bodies were not followed in this iteration; no recursively discovered targets."
+    },
+    "portrait_runtime_gate": {
+      "status": "NOT_RUN / NO_GROUNDED_IDENTIFIER_EXPOSURE",
+      "basis": "Existing RUNTIME__PARTY_WALKS__WALK_HOT_PATH_SAMPLED says portrait opened character sheet, not selection. Slot0 load/movement-prerequisite evidence exposes no stable portrait-selected entity identifier. Appearance or character-sheet name is not a control-role proof. No speculative launch.",
+      "iteration573": "NOT_RUN / PREREQUISITE_FAILED unchanged"
+    },
+    "decision": "Player identity remains OPEN. No identity-based implementation or movement input justified; existing viewer and empty inventory remain unchanged. This does not rule out an explicit join in undecoded bytes or elsewhere.",
+    "next_route": "Use the directly proven BT_HERO receiver serializers FUN_1401E690 and FUN_1401E340 to recover only the header/reference fields needed for hero-role-to-registered-entity identity. Validate emitted fields against the slot0 chunk and reject mismatches. At most these two bodies; no recursive helper/caller/vtable tracing. Stop if they expose only attributes/resources with no role/index reference. Rendered-actor/control connection remains a separate required gate.",
+    "verification": {
+      "scoped_audit": "PASS; exact save/container closure, HERO final boundary, known RGINF/ENTS boundary controls, two wrong-tag rejections, source unchanged readback",
+      "negative_control_limit": "Wrong-tag rejection proves framing guard, NOT a semantic entity-join test; no identity join was claimed",
+      "focused_save_tests": "python tests/test_save_corpus.py: 9 tests passed",
+      "evidence_validation": "python tools/validate_evidence.py: 926 files, zero failures",
+      "runtime_cleanup": "Not applicable: no GoldenLand/DXWnd, instrumentation or experiment-owned runtime state created; authoritative save read only; Ghidra query readOnly"
+    },
+    "artifacts": {
+      "hero-writer-capstone.txt": {
+        "path": "runs/iteration575-player-identity/hero-writer-capstone.txt",
+        "sha256": "8c03ede95205e4ce47a9874d9ba531b302331047a5db1cb37b8011f7f330693c",
+        "size": 3874
+      },
+      "hero-writer-headless.txt": {
+        "path": "runs/iteration575-player-identity/hero-writer-headless.txt",
+        "sha256": "0e7f8635c99a30d54a8748ce0a702adc9a0a79fd5f566077879dd9adeaaeede9",
+        "size": 14752
+      },
+      "query_hero.py": {
+        "path": "runs/iteration575-player-identity/query_hero.py",
+        "sha256": "ef7857b299685c0c5762302537dca6742a9dfdb8fcf7899afdc6e70bab270656",
+        "size": 867
+      },
+      "scoped-audit.json": {
+        "path": "runs/iteration575-player-identity/scoped-audit.json",
+        "sha256": "df34ee01c58799dd60d2acf7db7ce6d11402d6e687e2fe9849dd0103eda3365a",
+        "size": 3161
+      },
+      "scoped_audit.py": {
+        "path": "runs/iteration575-player-identity/scoped_audit.py",
+        "sha256": "3be52bee99f099f3438e86eac3a38269f73a24025940f2ba406aa6483d332d1e",
+        "size": 4268
+      }
+    }
   }
 }
