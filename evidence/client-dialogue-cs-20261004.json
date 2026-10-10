@@ -11268,5 +11268,16 @@
     "run_manifest_sha256": "a879077531cec610dc4757bc2998dc14f0347e31048e71965c95c37fb68f0977",
     "exact_boundary": "Open-world NPC dialogue OPENS on NPC click and CLOSES on reply selection — a complete loop, unlike the terminal Kotar modal. Reply semantics (quest effect) unobserved.",
     "next_action": "691+: next slice or close; batch counter continues."
+  },
+  "RUNTIME_ITERATION691_PEASANT": {
+    "status": "PROVEN Vertas merchant tooltip with party split; NPC nuance recorded",
+    "iteration": 691,
+    "evidence_file": "evidence/product-iteration-691.json",
+    "evidence_file_sha256": "e157d0ba97f47ea713e9b28ecaecf5f626ddeeb14de13b9cdc77991fc35dfdfd",
+    "run_id": "iteration691-peasant",
+    "run_manifest": "runs/iteration691-peasant/runtime-observation.json",
+    "run_manifest_sha256": "8a4dc693080cdb97400f879e8341044119028d4d95c37c361cbe8f87ba012c09",
+    "exact_boundary": "Some NPCs open dialogue (woman), others show stat tooltips (Vertas); clicks toward NPCs can split the party (members arrive at different times). Peasant-woman dialogue did not repeat from this click.",
+    "next_action": "692: batch close with verified cleanup and combined report; no auto-extension."
   }
 }

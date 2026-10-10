@@ -3916,7 +3916,7 @@
     "why": "the validator's lesson-loss guard compares the working state file against git HEAD. Once a lossy edit is COMMITTED, HEAD itself contains the loss and the comparison passes forever. These counters are the independent anchor: they live in the evidence file, only ever increase, and the validator requires the state file to meet or exceed them.",
     "state_max_lesson": 133,
     "state_lesson_count": 132,
-    "recorded_at_iteration": 690,
+    "recorded_at_iteration": 691,
     "iteration_557_note": "Iteration header advanced 556 -> 557 after one bounded positive-controlled FUN_120C8E68 consumer attempt ended at an OPEN runtime-populated vtable boundary and the first real-resource l1_3/Kotar port viewer passed headless and Tk observing smoke; lesson max/count unchanged.",
     "iteration_558_note": "Iteration header advanced 557 -> 558 after integration of the real-resource l93_4 PORT_ONLY viewer and an observing Tk/Desktop capture of its outside-to-placement text-candidate path; lesson max/count unchanged.",
     "iteration_560_note": "Iteration header advanced 559 -> 560 after the resource-backed static PORT_ONLY global-map preview passed its real Tk/Desktop smoke and full test suite; lesson max/count unchanged.",
@@ -4051,7 +4051,8 @@
     "iteration_687_note": "Iteration header advanced 686 -> 687 after pager miss mapped the true page-II coordinate and exposed the delta-only gate bug. Exact cleanup/reset/inputs passed. Batch 3 of 8 complete. Lesson max/count unchanged.",
     "iteration_688_note": "Iteration header advanced 687 -> 688 after slot8 loaded a modal-free market with NPCs (pager + text-presence gate held). Exact cleanup/reset/inputs passed. Batch 4 of 8 complete. Lesson max/count unchanged.",
     "iteration_689_note": "Iteration header advanced 688 -> 689 after NPC click opened a dialogue with a reply row (jealous-wife scene). Exact cleanup/reset/inputs passed. Batch 5 of 8 complete. Lesson max/count unchanged.",
-    "iteration_690_note": "Iteration header advanced 689 -> 690 after reply selection closed the NPC dialogue back to the open market. Exact cleanup/reset/inputs passed. Batch 6 of 8 complete. Lesson max/count unchanged."
+    "iteration_690_note": "Iteration header advanced 689 -> 690 after reply selection closed the NPC dialogue back to the open market. Exact cleanup/reset/inputs passed. Batch 6 of 8 complete. Lesson max/count unchanged.",
+    "iteration_691_note": "Iteration header advanced 690 -> 691 after northern click showed Vertas 21/21 tooltip with party split and no dialogue. Exact cleanup/reset/inputs passed. Batch 7 of 8 complete. Lesson max/count unchanged."
   },
   "cs_compiled_dialogue_format": {
     "status": "PROVEN_STATIC - it is a SERIALISED RECORD STREAM, not a virtual machine",

@@ -1,0 +1,30 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 691,
+  "milestone": "Second NPC contact: Vertas merchant tooltip 21/21 with party split, no dialogue",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "eight-iteration batch (from 684), iteration 7 of 8",
+    "scope": "one slot8 load, NPC click + reply, then northern click; no INT3"
+  },
+  "runtime_attempt": {
+    "run_id": "iteration691-peasant",
+    "manifest": "runs/iteration691-peasant/runtime-observation.json",
+    "manifest_sha256": "8a4dc693080cdb97400f879e8341044119028d4d95c37c361cbe8f87ba012c09",
+    "observer_source": "runs/iteration691-peasant/peasant.py",
+    "observer_source_sha256": "cc3799c6c89f4cfdaed0a169914a213a4899127aec3ecba212233679458c0924",
+    "status": "COMPLETED_PEASANT with cleanup_ok=true",
+    "click": [430, 185],
+    "tooltip": "Вертас, здоровье: 21/21, энергия: 21/21 (Vertas, health 21/21, energy 21/21)",
+    "final_frame": "runs/iteration691-peasant/screenshots/peasant-post12s.png",
+    "final_frame_sha256": "0e6fa86f914ca7aa605b7740cd79de4005e92e6253f6117e6c8b7d817380d239",
+    "final_positions": "party split: blue+pink north at the merchant stalls (~(390,160)), purple+green south (~(535,355)); Vertas merchant in blue behind the stall; no dialogue panel",
+    "cleanup": "owned terminated, HKCU restored, reset passed, inputs intact, no orphans"
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME NPC-pattern nuance + party split",
+    "exact_boundary": "Some NPCs open dialogue (woman), others show stat tooltips (Vertas); clicks toward NPCs can split the party (members arrive at different times). Peasant-woman dialogue did not repeat from this click.",
+    "confidence": "HIGH."
+  },
+  "next_action": "692: batch close with verified cleanup and combined report; no auto-extension."
+}
