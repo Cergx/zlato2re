@@ -11598,5 +11598,12 @@
     },
     "exact_boundary": "Coloring follows SEF membership; exit ground positions stand.",
     "next_action": "723+: next slice or close; batch counter continues."
+  },
+  "CONSOLIDATION_ITERATION723": {
+    "status": "Consolidation: 47 batch-touched tests green, no new claim",
+    "iteration": 723,
+    "evidence_file": "evidence/product-iteration-723.json",
+    "evidence_file_sha256": "f5fe1e0780798299eb68eb2f5f75b3d8c494f68dc081dec56deab1749147bfa2",
+    "next_action": "724: batch close with verified cleanup and combined report; no auto-extension."
   }
 }
