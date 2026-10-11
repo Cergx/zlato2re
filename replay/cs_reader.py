@@ -1,15 +1,15 @@
-"""Portable .cs container reader - pass1_scan + pass2_populate.
+"""Portable .cs container reader and proven Phase-C link resolution.
 
-Implements only what is PROVEN_STATIC from Server.dll FUN_1403E020:
+Implements the established Server.dll FUN_1403E020 data path:
 
   header : [u32 total_size][u32 first_tag]
-  pass 1 : TABLE_A @0x14090F60  - walk the buffer from offset 4, advance cursor
+  pass 1 : TABLE_A @0x14090F60  - scan record boundaries
   setup  : one node per pass-2 record
-  pass 2 : TABLE_B @0x14090E80  - walk again from offset 4, populate nodes
+  pass 2 : TABLE_B @0x14090E80  - populate node payload fields
+  phase C: TABLE_C @0x14090DA0  - resolve covered node-link indices
 
-Phase C (TABLE_C @0x14090DA0, link resolution at node+0x10) is NOT implemented.
-
-Payload field offsets are proven; field SEMANTICS are not named.
+This is a container/link reader, not CScript execution. Payload field
+semantics and the remaining native phase-C effects are not named.
 """
 
 import struct
@@ -222,9 +222,9 @@ def pass2_populate(buf, ret_end=False):
 TAG48_CHILDREN = (0x18, 0x1C, 0x20, 0x24, 0x28, 0x2C, 0x30, 0x34, 0x38)
 PHASE_C_LINKS = {50: (0x10, 0x14, 0x0C, 0x08),
                  49: (0x0C, 0x08),
-                 # tag 48: nested walk at 0x1403E710 loops `cmp esi,9` over the SAME
-                 # nine slots TABLE_B writes: node+0x18 .. node+0x38.
-                 48: (0x0C, 0x08) + TAG48_CHILDREN}
+                 # Tag 48's fixed links are separate from its ordered child walk.
+                 # The latter terminates on a raw 0 or -1 without writing.
+                 48: (0x0C, 0x08)}
 # arm 0x1403E750 (tags 0-20) resolves the same four fields as tag 50.
 #
 # COVERAGE IS 24 OF 51, NOT 3. Tags 0-20 are installed here by a LOOP, so a
@@ -261,57 +261,46 @@ def phaseC_resolve(nodes, count):
     link-resolution SUBSET of that dispatch. STRONG_INFERENCE, not proven:
     anything else the native arms do is still missing here.
 
-    Native (0x1403E628 etc): for each link field, `cmp field,-1 / je skip`,
-    then `mov eax,[array + field*4]` and write it back - so the field holds an
-    index on input and a node reference on output. -1 means "no link".
+    Native flat arms compare each link with -1, then index the node array and
+    write the reference; flat -1 skip targets explicitly write zero. Index zero
+    is a valid first-node reference. The tag-48 child walk is different: either
+    zero or -1 terminates it without writing that slot or later children.
 
-    NATIVE PERFORMS NO BOUNDS CHECK on the index. This port reproduces that
-    unchecked read but LOGS every out-of-range index, because a silently
-    garbage link is indistinguishable from a correct one.
+    Native does not bounds-check indices. The port marks an out-of-range
+    reference and reports it instead of performing an unsafe host read.
     """
     oor = []
     for nd in nodes:
         if nd.tag == 48:
-            # tag-48 nested walk: node+0x18..+0x38 are NINE CHILD LINKS walked in
-            # order. Native LOOP-TERMINATES on -1 (`cmp edi,-1 / je 0x1403E85B`) AND on
-            # 0 (`test edi,edi / je 0x1403E84D`); all three exits are byte-identical
-            # (`mov eax,[obj+0xAC]; jmp 0x1403E7C5`) and WRITE NOTHING. So a 0 or -1
-            # leaves that field and every later slot untouched.
             for off in PHASE_C_LINKS[48]:
-                _resolve(nd, off, oor)
-            stop = False
+                _resolve(nd, off, count, oor)
             for off in TAG48_CHILDREN:
-                if stop:
+                value = nd.dword.get(off)
+                if value is None or value == 0 or value == SENTINEL:
                     break
-                v = nd.dword.get(off)
-                if v is None or v == SENTINEL or v == 0:
-                    stop = True
-                    continue
-                _resolve(nd, off, oor)
+                _resolve(nd, off, count, oor)
             continue
         for off in PHASE_C_LINKS.get(nd.tag, ()):
-            _resolve(nd, off, oor)
+            _resolve(nd, off, count, oor)
     return oor
 
 
-def _resolve(nd, off, oor):
-    if True:
-        for _unused in ():
-            v = nd.dword.get(off)
-            if v is None:
-                return
-            if v == SENTINEL:
-                # Flat arms: each je lands on a block that WRITES 0 into the field
-                # (0x1403E881/896/8A2/8AE) before rejoining the chain, so -1 (no link)
-                # is NORMALISED TO 0 there. The tag-48 child slots never reach here.
-                nd.dword[off] = 0
-                return
-            if v == 0:
-                return
-            nd.dword[off] = ('node', v)
-            if v >= len(nd.dword.get('__n', ()) or ()) and v > 1 << 30:
-                oor.append((nd.tag, off, v))
-
+def _resolve(nd, off, count, oor):
+    value = nd.dword.get(off)
+    if value is None:
+        return
+    if value == SENTINEL:
+        # Flat arms normalize their no-link sentinel; tag-48 child slots never
+        # enter this helper because their walk terminates before writing.
+        nd.dword[off] = 0
+        return
+    if 0 <= value < count:
+        nd.dword[off] = ('node', value)
+    else:
+        # Preserve the attempted reference for diagnosis without dereferencing
+        # outside the parsed element array.
+        nd.dword[off] = ('node', value)
+        oor.append((nd.tag, off, value, count))
 
 def read_cs(buf):
     size, first = check_header(buf)

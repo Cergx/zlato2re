@@ -55,6 +55,19 @@ that case unsupported and retains its last supported display, not native parity.
 Native audio/linked-object cleanup, Server VM execution, and player/quest/save
 state effects are not implemented by this presentation model.
 
+### Compiled dialogue-container links (not dialogue execution)
+
+`cs_reader.read_cs()` now applies the proven Phase-C link rewrite for tags
+0–20, 48–50. Flat fields map valid indices (including index 0) to node-reference
+tuples and normalize `0xFFFFFFFF` to zero. Tag 48's ordered `+0x18..+0x38`
+children stop at raw zero or `0xFFFFFFFF` without changing the terminator or
+later slots. Out-of-range indices are reported rather than dereferenced.
+
+This exposes linked container structure only: payload fields remain unnamed,
+and the reader does not evaluate CScript commands, select SDB keys or generate
+type-12 records. The runnable dialogue path remains record-backed checkpoint
+playback until those execution contracts are recovered.
+
 ### Native-supported RL_5 movement with terrain and snapshot-backed routes
 
 ```text

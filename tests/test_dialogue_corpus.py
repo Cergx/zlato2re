@@ -1,13 +1,10 @@
 """Dialogue container corpus conformance as a suite regression.
 
-555 .cs files read pak-direct from scripts.pak (not the disposable tree):
-every header holds, pass-1 reaches end-of-buffer exactly except 4 named
-shipped files that stop 1-2 bytes early (pass stream ends at the last
-record boundary, nodes populate clean), pass-2 yields nodes on all 555
-with zero stray sentinels.
-
-The allowlist is explicit, not a tolerance: any NEW short file fails,
-and any allowlisted file that drifts from its pinned gap fails.
+555 .cs files read directly from scripts.pak (not the disposable tree):
+headers and pass-1 boundaries match the pinned corpus, pass 2 yields nodes,
+and every Tier-A file passes Phase C with no out-of-range links. Tier-B files
+retain the pre-existing pass-2 population check. Four short pass streams are an
+explicit allowlist, not a tolerance.
 """
 import os
 import sys
@@ -19,7 +16,8 @@ from automation.host_paths import resolve_host_path
 BASE = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
 sys.path.insert(0, os.path.join(ROOT, 'replay'))
 
-from cs_reader import check_header, pass1_scan, pass2_populate  # noqa: E402
+from cs_reader import (Node, SENTINEL, check_header, pass1_scan,
+                       pass2_populate, phaseC_resolve, read_cs)  # noqa: E402
 from pak_reader import Pak  # noqa: E402
 
 # Measured 2026-10-07: pass-1 advance is record-strided, so a file whose
@@ -59,7 +57,12 @@ class TestDialogueCorpus(unittest.TestCase):
             else:
                 self.fail('pass-1 underrun outside allowlist: %s gap=%d'
                           % (k, size - end))
-            nodes = pass2_populate(buf)
+            parsed = read_cs(buf)
+            if parsed['tier'] == 'A':
+                nodes = parsed['nodes']
+                self.assertEqual(parsed['out_of_range_links'], [], k)
+            else:
+                nodes = pass2_populate(buf)
             self.assertTrue(nodes, k)
             p2 += 1
             stray = sum(1 for nd in nodes if nd.tag == 0xFFFFFFFF)
@@ -70,6 +73,39 @@ class TestDialogueCorpus(unittest.TestCase):
         self.assertEqual(seen_shorts, {s: 1 for s in SHORT_ALLOWLIST})
         self.assertEqual(p2, 555)
         self.assertEqual(clean, 555)
+
+    def test_phase_c_flat_links_resolve_zero_and_report_bad_indices(self):
+        node = Node(0)
+        node.dword = {0x10: 0, 0x14: SENTINEL, 0x0C: 1, 0x08: 2}
+
+        oor = phaseC_resolve([Node(0), node], 2)
+
+        self.assertEqual(node.dword[0x10], ('node', 0))
+        self.assertEqual(node.dword[0x14], 0)
+        self.assertEqual(node.dword[0x0C], ('node', 1))
+        self.assertEqual(node.dword[0x08], ('node', 2))
+        self.assertEqual(oor, [(0, 0x08, 2, 2)])
+
+    def test_phase_c_tag48_children_stop_without_writing(self):
+        zero_child = Node(48)
+        zero_child.dword = {
+            0x0C: 0, 0x08: SENTINEL,
+            0x18: 1, 0x1C: 0, 0x20: 2,
+        }
+        sentinel_child = Node(48)
+        sentinel_child.dword = {0x18: SENTINEL, 0x1C: 1}
+
+        oor = phaseC_resolve(
+            [Node(0), Node(0), zero_child, sentinel_child], 4)
+
+        self.assertEqual(oor, [])
+        self.assertEqual(zero_child.dword[0x0C], ('node', 0))
+        self.assertEqual(zero_child.dword[0x08], 0)
+        self.assertEqual(zero_child.dword[0x18], ('node', 1))
+        self.assertEqual(zero_child.dword[0x1C], 0)
+        self.assertEqual(zero_child.dword[0x20], 2)
+        self.assertEqual(sentinel_child.dword[0x18], SENTINEL)
+        self.assertEqual(sentinel_child.dword[0x1C], 1)
 
     def test_sef_scr_dialog_join_is_total(self):
         """Every sef scr_dialog resolves to a scripts\\dialogs key: strip a
