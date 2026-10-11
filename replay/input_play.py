@@ -434,15 +434,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     elif dialogue_pages:
         tkinter.Label(
             root,
-            text=('Port choice buttons pass the generated reply ID directly as '
-                  'LastAnswer; the native callback/outgoing request is not '
-                  'reconstructed. Both calculated key sequences uniquely match '
-                  'native Type12 records. Native 0x31AD -> 0x31B3 selection is '
-                  'PROVEN_RUNTIME; the 0x3AAD -> 0x3B2F association remains '
-                  'STRONG_INFERENCE because its captured click was mapped by '
-                  'row position. Hidden request/state effects, audio, and '
-                  'Kotar_povtor writes are not emulated; later edges remain '
-                  'captured checkpoints.'),
+            text=('Port choice buttons pass generated reply IDs directly as '
+                  'LastAnswer; native callback/outgoing requests are not '
+                  'reconstructed. The calculated 0x31B4 -> 0x52, '
+                  '0x31B7 -> 0x2A75 and 0x31C9 -> 0x31CA paths match '
+                  'independent Type12 records. Only native-confirmed choice '
+                  'rows are buttons; displayed nonchoices stay text. Native '
+                  'CScript state/audio effects remain unsupported. The '
+                  '0x3583 terminal transition is a separately captured clear '
+                  'record, not a claimed state-write result.'),
             wraplength=max(260, frame_width)).pack()
     if static_hud_layer is not None:
         tkinter.Label(
@@ -966,8 +966,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         clear_dialogue_choice_buttons()
         if dialogue_choice_frame is None:
             return
-        for key, line in zip(page.get('display_keys', ())[1:],
-                             page.get('lines', ())[1:]):
+        selectable = set(page.get('selectable_keys', ()))
+        line_by_key = dict(zip(page.get('display_keys', ())[1:],
+                               page.get('lines', ())[1:]))
+        for key in page.get('display_keys', ())[1:]:
+            if key not in selectable:
+                continue
+            line = line_by_key[key]
             button = tkinter.Button(
                 dialogue_choice_frame,
                 text='Choose 0x%04X: %s' % (key, line),
@@ -986,7 +991,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         index = state['dialogue_index']
         is_calculated_choice_page = (
-            state['dialogue_page_kind'] == 'calculated' and index == 1)
+            state['dialogue_page_kind'] == 'calculated'
+            and index in (1, 2, 3, 4, 5))
         if is_calculated_choice_page:
             if dialogue_reply_button is not None:
                 dialogue_reply_button.pack_forget()
@@ -999,7 +1005,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 dialogue_choice_frame.pack_forget()
             if dialogue_reply_button is not None:
                 from interaction import captured_reply_transition
-                if index == 0:
+                if index in (0, 2):
+                    selected_key = dialogue_pages[index]['selected_reply_key']
                     if state['dialogue_error'] is not None:
                         dialogue_reply_button.configure(
                             text='Unsupported CScript path: %s'
@@ -1007,7 +1014,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                             state='disabled')
                     else:
                         dialogue_reply_button.configure(
-                            text='Calculate supported CScript reply for 0x3551',
+                            text='Calculate supported CScript reply for 0x%04X'
+                            % int(selected_key, 0),
                             state='normal')
                     if not dialogue_reply_button.winfo_manager():
                         dialogue_reply_button.pack(before=spell_button)
@@ -1139,7 +1147,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         state['dialogue_page_kind'] = 'calculated'
         state['dialogue_page'] = page
         state['dialogue_error'] = None
-        if anchor['viewer_index'] == 1:
+        if anchor.get('selectable_keys'):
             show_dialogue_choice_buttons(page)
         else:
             clear_dialogue_choice_buttons()
@@ -1164,12 +1172,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
     def select_kotar_reply():
         index = state['dialogue_index']
-        if index == 0:
+        if index in (0, 2):
             try:
                 calculated = _calculated_kotar_page(
                     levels_pak, sdb_pak, scene.name,
-                    dialogue_script_nodes, dialogue_pages[0])
-                receive_calculated_kotar_page(calculated, required_index=1)
+                    dialogue_script_nodes, dialogue_pages[index],
+                    selected_reply_key=dialogue_pages[index]['selected_reply_key'])
+                receive_calculated_kotar_page(
+                    calculated, required_index=1 if index == 0 else 3)
             except ValueError as exc:
                 state['dialogue_error'] = str(exc)
                 refresh()
@@ -1180,18 +1190,25 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             receive_kotar_page(edge[0])
 
     def select_calculated_choice(selected_key):
+        index = state['dialogue_index']
+        page = state['dialogue_page']
         if (state['dialogue_page_kind'] != 'calculated'
-                or state['dialogue_index'] != 1):
+                or index not in (1, 2, 3, 4, 5)
+                or selected_key not in page.get('selectable_keys', ())):
+            return
+        # The final 0x3583 edge is a captured incoming clear record, not a
+        # calculated state-write outcome. Keep that distinction explicit.
+        if page.get('terminal_clear_reply_key') == selected_key:
+            receive_captured_clear()
             return
         try:
             calculated = _calculated_kotar_page(
                 levels_pak, sdb_pak, scene.name, dialogue_script_nodes,
-                state['dialogue_page'], selected_reply_key=selected_key)
+                page, selected_reply_key=selected_key)
             receive_calculated_kotar_page(calculated)
         except ValueError as exc:
             state['dialogue_error'] = str(exc)
             refresh()
-
     def toggle_inventory():
         if state['walking']:
             return
@@ -1343,12 +1360,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             dialogue_reply_button = tkinter.Button(
                 root, text='Calculate supported CScript reply for 0x3551',
                 command=select_kotar_reply)
-            tkinter.Button(
-                root, text='Feed captured incoming CLEAR (lifecycle only; not a reply)',
-                command=receive_captured_clear).pack()
             tkinter.Label(
-                root, text='Presentation cache is per viewer instance (PORT_ONLY bootstrap). '
-                'CLEAR feeds a separate post-0x3583 fixture; no player selection or VM/state effects.',
+                root, text='Bounded Kotar CScript output and record-backed choices only; '
+                'source-side state writes and world effects remain unresolved.',
                 wraplength=max(260, frame_width)).pack()
     spell_button = tkinter.Button(
         root, text='Preview BoilingBlood effect frames (PORT_ONLY)',
@@ -1420,6 +1434,25 @@ def _validated_stage2_capture(capture):
             or source.get('selection_transition', {}).get('transition_verified') is not True
             or target.get('selected_reply_key') is not None):
         raise ValueError('stage-2 captured edge disagrees with verified records')
+    visible_rows = target.get('visible_reply_rows')
+    visible_evidence = target.get('visible_reply_evidence', {})
+    screenshot_path = (
+        'runs/kotar-probe-lifetime-preflight-iter545/screenshots/'
+        'step-026-kotar-stage3-after-31b4.png')
+    artifacts = capture.get('artifact_sha256', {})
+    if (not isinstance(visible_rows, list)
+            or any(not isinstance(row, dict) for row in visible_rows)
+            or [row.get('reply_key') for row in visible_rows]
+            != [hex(key) for key in keys(target)[1]]
+            or any(not isinstance(row.get('text'), str) or not row['text']
+                   for row in visible_rows)
+            or visible_evidence.get('path') != screenshot_path
+            or visible_evidence.get('sha256') != artifacts.get(screenshot_path)
+            or visible_evidence.get('sdb_resource')
+            != 'sdb\\dialogs\\dialogsphrases.sdb'
+            or visible_evidence.get('sdb_payload_sha256')
+            != capture.get('sdb_payload_sha256')):
+        raise ValueError('stage-3 visible replies lack screenshot-backed row evidence')
     hits = capture['post_record_hits']
     if (len(hits) != 2
             or {h['address'] for h in hits} != {'0x120c706c', '0x120a0f9c'}
@@ -1485,7 +1518,7 @@ def _calculated_kotar_page(pak_levels, pak_sdb, level, nodes, source_page,
     }
 
 def _observed_kotar_pages(pak_levels, pak_sdb, level):
-    """Resolve the verified captured path; final-page replies stay disabled."""
+    """Resolve resource-backed Kotar checkpoints for native anchoring."""
     import json
     from interaction import dialogue_phrase_keys, type12_dialogue_keys
 
@@ -1515,8 +1548,9 @@ def _observed_kotar_pages(pak_levels, pak_sdb, level):
          followup, True),
         ('captured Kotar stage-2 verified reply', source,
          progression, True),
-        ('captured Kotar phrase 0x52 (replies disabled)', target,
-         {'visible_text': [stage2['next_visible_phrase']]}, False),
+        ('captured Kotar phrase 0x52 with visible reply rows', target,
+         {'visible_text': [stage2['next_visible_phrase']],
+          'visible_reply_rows': target['visible_reply_rows']}, True),
     ]
     pages = []
     for index, (title, record_data, checkpoint, include_replies) in enumerate(records):
@@ -1548,6 +1582,13 @@ def _observed_kotar_pages(pak_levels, pak_sdb, level):
                 raise ValueError('stage-3 phrase differs from validated resource')
             # Captured name substitution is playback, not native player identity.
             lines[0] = lines[0].replace('%%HeroName', stage2['captured_player_name'])
+            visible_rows = checkpoint.get('visible_reply_rows', ())
+            if ([row['reply_key'] for row in visible_rows]
+                    != [hex(key) for key in reply_keys]
+                    or [row['text'] for row in visible_rows]
+                    != [row[2] for row in rows[1:]]):
+                raise ValueError(
+                    'stage-3 visible reply rows differ from screenshot-backed SDB text')
         if index == 2:
             # Only the selected, visible reply is supported on this page.
             lines = lines[:2]
@@ -1589,9 +1630,12 @@ def _observed_kotar_pages(pak_levels, pak_sdb, level):
 
 
 def _kotar_native_anchor_records(pages):
-    """Collect independent type-12 records and their screenshot-backed rows."""
+    """Build unique native anchors and narrow selectable-row evidence."""
+    import hashlib
     import json
+    from pathlib import Path
     from interaction import type12_dialogue_keys
+
     with open(os.path.join(_REPO, 'evidence', 'scenarios',
                            'kotar-stage2-selection.json'),
               encoding='utf-8') as stream:
@@ -1599,8 +1643,74 @@ def _kotar_native_anchor_records(pages):
     captured_name = stage2.get('captured_player_name')
     if stage2.get('status') != 'PROVEN_RUNTIME' or not captured_name:
         raise ValueError('Kotar captured-name substitution lacks runtime provenance')
+    with open(os.path.join(_REPO, 'evidence',
+                           'client-dialogue-cs-20261004.json'),
+              encoding='utf-8') as stream:
+        ledger = json.load(stream)
+
+    def record_bytes(data):
+        return (bytes.fromhex(data['record_prefix_hex'])
+                + bytes.fromhex(data.get('reply_entries_hex', '')))
+
+    def screenshot_matches(screenshot):
+        path = screenshot.get('path')
+        digest = screenshot.get('sha256')
+        if not path or not digest:
+            return False
+        file_path = Path(_REPO, path)
+        return (file_path.is_file()
+                and hashlib.sha256(file_path.read_bytes()).hexdigest() == digest)
+
+    def validate_reply_capture(entry, data):
+        phrase, replies = type12_dialogue_keys(record_bytes(data))
+        rows = entry['visible_reply_rows']['rows']
+        screenshot = entry['visible_reply_rows']['screenshot']
+        if (phrase != int(data['phrase_key'], 0)
+                or [hex(key) for key in replies]
+                != data['reply_keys_in_record_order']
+                or entry.get('status') != 'PROVEN_RUNTIME'
+                or not screenshot.get('manually_confirmed')
+                or not screenshot_matches(screenshot)
+                or [row.get('reply_key') for row in rows]
+                != [hex(key) for key in replies]
+                or any(not (row.get('text_from_sdb') or row.get('text'))
+                       or not (row.get('text_visible_in_capture') or row.get('text'))
+                       for row in rows)):
+            raise ValueError('native continuation row evidence is incomplete')
+        for row in rows:
+            visible = (row.get('text_visible_in_capture')
+                       or row.get('text'))
+            sdb_text = row.get('text_from_sdb') or row.get('text')
+            if visible[:1].isdigit() and '. ' in visible:
+                visible = visible.split('. ', 1)[1]
+            if not sdb_text.startswith(visible):
+                raise ValueError('captured visible reply is not an SDB text prefix')
+        return phrase, replies, rows
 
     anchors = []
+    selectable_by_index = {
+        0: [],
+        1: [0x3aad, 0x31ad],
+        2: [0x31b4],
+        3: [0x31b7],
+    }
+    stage3_evidence = ledger[
+        'RUNTIME__KOTAR_TYPE12_STAGE3_VISIBLE_REPLY_31B7_20261009']
+    stage3_data = stage3_evidence['preselection_type12']
+    stage3_phrase, stage3_replies, stage3_rows = validate_reply_capture(
+        stage3_evidence, stage3_data)
+    if (stage3_phrase != 0x52 or stage3_replies != [0x31b7, 0x3aad]
+            or record_bytes(stage3_data) != pages[3]['record']
+            or [(row.get('text_from_sdb') or row.get('text'))
+                for row in stage3_rows] != pages[3]['lines'][1:]
+            or stage3_evidence['selection']['reply_key'] != '0x31b7'):
+        raise ValueError('stage-3 native selection does not match the displayed record')
+    stage3_next = stage3_evidence['postselection_transition']['next_type12']
+    if (type12_dialogue_keys(record_bytes(stage3_next))[0] != 0x2a75
+            or not screenshot_matches(
+                stage3_evidence['postselection_transition']['screenshot'])):
+        raise ValueError('0x31B7 native edge lacks its phrase-0x2A75 capture')
+
     for index, page in enumerate(pages):
         phrase, replies = type12_dialogue_keys(page['record'])
         display_keys = list(page['keys'])
@@ -1609,9 +1719,13 @@ def _kotar_native_anchor_records(pages):
                 or len(set(display_keys)) != len(display_keys)
                 or any(key not in [phrase, *replies] for key in display_keys)):
             raise ValueError('captured anchor visibility disagrees with raw type-12 keys')
+        selectable = selectable_by_index.get(index, [])
+        if any(key not in display_keys[1:] for key in selectable):
+            raise ValueError('selectable native reply is not visibly offered')
         anchors.append({
             'record': page['record'],
             'display_keys': display_keys,
+            'selectable_keys': selectable,
             'visible_text': list(page['lines']),
             'captured_player_name': captured_name,
             'viewer_index': index,
@@ -1638,11 +1752,81 @@ def _kotar_native_anchor_records(pages):
     anchors.append({
         'record': record,
         'display_keys': [phrase, *replies],
+        'selectable_keys': [],
         'visible_text': list(visible_text),
         'captured_player_name': captured_name,
         'viewer_index': None,
         'source': 'native farewell screenshot fixture',
     })
+
+    continuation_specs = (
+        ('RUNTIME__KOTAR_TYPE12_STAGE4_VISIBLE_REPLY_31C9_20261009',
+         4, [0x31c9]),
+        ('RUNTIME__KOTAR_TYPE12_STAGE5_VISIBLE_REPLY_3583_20261009',
+         5, [0x3583]),
+    )
+    previous_record = stage3_next
+    stage5_visible_content = ''
+    for evidence_key, index, selectable in continuation_specs:
+        entry = ledger[evidence_key]
+        data = entry['preselection_type12']
+        phrase, replies, rows = validate_reply_capture(entry, data)
+        record = record_bytes(data)
+        if record != record_bytes(previous_record) or replies != selectable:
+            raise ValueError('continued native records do not form the verified choice chain')
+        selection = entry.get('selection', {})
+        transition = entry.get('postselection_transition', {})
+        next_record = transition.get('next_type12', {})
+        next_screenshot = transition.get('screenshot', {})
+        next_phrase, next_replies = type12_dialogue_keys(
+            record_bytes(next_record)) if next_record else (None, [])
+        expected_next = (0, []) if index == 5 else (None, None)
+        if (selection.get('reply_key') != hex(selectable[0])
+                or not next_screenshot.get('renderable')
+                or not screenshot_matches(next_screenshot)
+                or (index == 4 and (next_phrase != 0x31ca
+                                    or next_replies != [0x3583]))
+                or (index == 5 and (next_phrase, next_replies) != expected_next)):
+            raise ValueError('continued reply lacks its bounded native selection edge')
+        anchors.append({
+            'record': record,
+            'display_keys': [phrase, *replies],
+            'selectable_keys': selectable,
+            'visible_text': [
+                row.get('text_visible_in_capture') or row.get('text')
+                for row in rows
+            ],
+            'captured_player_name': captured_name,
+            'viewer_index': index,
+            'source': evidence_key,
+            'expected_reply_texts': {
+                key: row.get('text_from_sdb') or row.get('text')
+                for key, row in zip(replies, rows)
+            },
+        })
+        if index == 4:
+            stage5_visible_content = next_screenshot.get('visible_content', '')
+            if captured_name not in stage5_visible_content:
+                raise ValueError('stage-5 native screenshot lacks captured-name evidence')
+        previous_record = next_record
+
+    with open(os.path.join(_REPO, 'evidence', 'scenarios',
+                           'kotar-dialogue-clear.json'),
+              encoding='utf-8') as stream:
+        clear_fixture = json.load(stream)
+    clear_hex = clear_fixture['record_hex']
+    clear_data = {
+        'record_prefix_hex': clear_hex[:40],
+        'reply_entries_hex': clear_hex[40:],
+    }
+    stage5_next = ledger[
+        'RUNTIME__KOTAR_TYPE12_STAGE5_VISIBLE_REPLY_3583_20261009'
+    ]['postselection_transition']['next_type12']
+    if (clear_fixture.get('status') != 'PROVEN_RUNTIME'
+            or record_bytes(stage5_next) != record_bytes(clear_data)):
+        raise ValueError('captured 0x3583 route does not match the separate CLEAR fixture')
+    anchors[-1]['visible_text'] = [stage5_visible_content]
+    anchors[-1]['terminal_clear_reply_key'] = 0x3583
     return anchors
 
 
@@ -1669,18 +1853,24 @@ def _anchor_calculated_kotar_page(page, anchors):
         raise ValueError('calculated dialogue keys are not uniquely rendered')
     line_by_key = dict(zip(page['keys'], page['lines']))
     display_lines = [line_by_key[key] for key in display_keys]
+    for key, expected in anchor.get('expected_reply_texts', {}).items():
+        if line_by_key.get(key) != expected:
+            raise ValueError('calculated reply text differs from native SDB text evidence')
     if any('%%HeroName' in line for line in display_lines):
         captured_name = anchor.get('captured_player_name')
         if (not captured_name or not any(
                 captured_name in text for text in anchor.get('visible_text', ()))):
             raise ValueError('native anchor does not support captured-name substitution')
         display_lines = [
-            line.replace('%%HeroName .', captured_name + '.')
+            line.replace('%%HeroName ...', captured_name + ' ...')
+                .replace('%%HeroName .', captured_name + '.')
                 .replace('%%HeroName', captured_name)
             for line in display_lines]
     return ({
         **page,
         'display_keys': list(display_keys),
+        'selectable_keys': list(anchor.get('selectable_keys', ())),
+        'terminal_clear_reply_key': anchor.get('terminal_clear_reply_key'),
         'lines': display_lines,
     }, anchor)
 

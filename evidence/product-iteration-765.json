@@ -1,0 +1,68 @@
+{
+  "iteration": 765,
+  "milestone": "Extend the calculated Kotar CScript branch through the native-proven 0x31B7 and 0x31C9 reply selections, and route 0x3583 through the separately captured clear record without claiming the unsupported state-write effect.",
+  "result": "IMPLEMENTED_AND_NATIVE_ANCHORED",
+  "implementation": {
+    "behavior": [
+      "The calculated 0x31B3 page exposes only visible reply 0x31B4; calculating that choice produces phrase 0x52 with both screenshot-backed reply texts rendered.",
+      "On phrase 0x52, only 0x31B7 is a selectable choice; 0x3AAD remains display-only text.",
+      "Selecting 0x31B7 passes that key explicitly as LastAnswer to the bounded CScript evaluator; the calculated phrase 0x2A75/reply 0x31C9 page must match the native record and its captured/SDB-backed reply text.",
+      "Selecting 0x31C9 similarly calculates phrase 0x31CA/reply 0x3583 and validates its exact native record, visible-row evidence, and SDB text.",
+      "Selecting 0x3583 does not run the unsupported CScript state write. It supplies the separate proven zero-phrase/zero-reply Type12 record ID7 to DialoguePresentation, closing the displayed dialogue; the unrelated manual CLEAR injection control was removed."
+    ],
+    "confidence": {
+      "native_0x31B7_selection_to_phrase_0x2A75_reply_0x31C9": "PROVEN_RUNTIME",
+      "native_0x31C9_selection_to_phrase_0x31CA_reply_0x3583": "PROVEN_RUNTIME",
+      "native_0x3583_selection_to_renderable_world_and_zero_zero_record_id7": "PROVEN_RUNTIME; state-write and quest semantics UNKNOWN",
+      "reply_entry_order_to_visible_rows": "PROVEN_STATIC, independently paired with screenshot-backed runtime rows",
+      "0x52_reply_0x31B7_selectable_and_0x3AAD_display_only_in_port": "PORT behavior constrained by native selection and visible-row evidence",
+      "earlier_stage1_0x3AAD_to_farewell_mapping": "STRONG_INFERENCE; unchanged from Iteration764",
+      "native_callback_or_outgoing_request": "UNKNOWN; port passes selected IDs explicitly as LastAnswer"
+    },
+    "unsupported": [
+      "CScript state write L1_Svetlograd_s1_MainQuest and resulting quest/world/save effects",
+      "general Server CScript VM execution",
+      "native reply callback/outgoing submission parity",
+      "audio, linked-object cleanup, and other source-side effects"
+    ]
+  },
+  "native_evidence": [
+    {
+      "ref": "evidence/client-dialogue-cs-20261004.json#RUNTIME__KOTAR_TYPE12_STAGE3_VISIBLE_REPLY_31B7_20261009",
+      "detail": "Phrase 0x52 offered 0x31B7/0x3AAD; screenshot-backed row order/text, selected 0x31B7, and paired next phrase 0x2A75/reply 0x31C9.",
+      "visible_rows_screenshot_sha256": "b3e60397af994d66c48080fe98a43d3b7dc6908b09b670998d2bc502563eeaec",
+      "postselection_screenshot_sha256": "069499d2021062ba8dc7f312af0fe36263fba12d10a459e210e8efa3db75a971"
+    },
+    {
+      "ref": "evidence/client-dialogue-cs-20261004.json#RUNTIME__KOTAR_TYPE12_STAGE4_VISIBLE_REPLY_31C9_20261009",
+      "detail": "Phrase 0x2A75 offered only 0x31C9; selected-row screenshot and SDB text agree, then paired next phrase 0x31CA/reply 0x3583.",
+      "visible_row_screenshot_sha256": "2f78e9f3e6bbe408f22c13455213ab86bed0ea3221fde0eff440ae174b9118ab",
+      "postselection_screenshot_sha256": "0345b9c1fbfb338bd29cf4744161dc4eb17a94934ccc1fe6c8092335f6a8cd2f"
+    },
+    {
+      "ref": "evidence/client-dialogue-cs-20261004.json#RUNTIME__KOTAR_TYPE12_STAGE5_VISIBLE_REPLY_3583_20261009",
+      "detail": "Phrase 0x31CA offered visible row 0x3583; a gated native selection led to a renderable world frame and paired Type12 zero/zero record ID7. No meaning is assigned to the state write or zero/zero record beyond the presentation lifecycle.",
+      "visible_row_screenshot_sha256": "7eba2ecaeb451f08477ae0ae8dff7202e6d725a2990f2aad458336e3e602b2da",
+      "postselection_screenshot_sha256": "210f805cef4d45975c2240d8a32dda5d7a892ccf9a169cf5a4fbeb2c27653670",
+      "clear_record_hex": "0700000000000000000000000000000010000000"
+    }
+  ],
+  "verification": {
+    "full_suite": "python tests/run_all.py — 275 tests OK",
+    "focused_dialogue": "python -m unittest tests.test_cscript_dialogue_subset tests.test_dialogue tests.test_dialogue_viewer_pages — 22 tests OK",
+    "cli_render_smoke": "python -m replay.input_play --smoke --output runs/iteration765-dialogue-ui/render-smoke l1_3 — 4176x3132, 8/8 actors resolved, exits without native-game launch; scene frame sha256 de3388ae6d8c40558786c9f2aec1d7ceca96a58add639aa84a217fdc00fe0db4",
+    "interactive_tk_smoke": "python .tmp/iteration765_tk_smoke.py — actual Tk widgets gated stage3 to 0x31B7, stage4 to 0x31C9, stage5 to 0x3583; DialoguePresentation observed records 1,2,3,1,2,3,4,5,6,7 with record7 returning CLEARED; inventory/HUD and RL_5 camera pan still exercised.",
+    "evidence_validation": "python tools/validate_evidence.py — evidence files: 1103, failures: 0"
+  },
+  "port_screenshots": {
+    "choice-3aad-farewell.png": "660dec44b8f61c5ffc03c02f3d9b077af7cd08ab34e809e6a898bb1774e2eb68",
+    "choice-31ad-stage2.png": "b7734b26c10dcaa4c4209f33d15e6e71dcbd802f3bc4e75f96eac673b5665f38",
+    "choice-31b4-stage3.png": "22119eaf1b9516e7384e2ab2d8629720429a6a3090f27abd7f154f8208a5d247",
+    "choice-31b7-stage4.png": "d864d4aa6aaa818a1752a3ebdf550cbc9490c576b390ae2dfc7683f32af2a9d1",
+    "choice-31c9-stage5.png": "c4601439c7cffa96161ded9f15c39add3a30c54f27dee99e759b9603a4de4ae5",
+    "dialogue-cleared.png": "5a45fdec62791e4c076010ef12a9525c248984e745f0e6814182c347c87bbdee",
+    "dialogue-hud-inventory.png": "9432e2ecc663f566ee8b293f9109f77ff8ab72814e4199dd4fa41e386245c4df",
+    "rl5-viewer-after-pan.png": "60c516a85439f72675723036a2b66f86d374722e6694fddadde6efba24a87120"
+  },
+  "next": "Iteration 766: Recover the concrete semantics and consumer for L1_Svetlograd_s1_MainQuest written in the Kotar CScript path at phrase 0x31CA/reply 0x3583. Start from the parsed script and existing native evidence, trace variable registration/read/write and observable save/world state only within relevant consumers, and do not execute the write until its value/effect and timing are established. If the two distinct grounded analysis routes do not resolve it, pivot to a separate progress/event contract already on the playable spine instead of broadening the CScript VM."
+}

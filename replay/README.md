@@ -26,42 +26,50 @@ checked against an independent native type-12 record before display. That
 record anchors only the viewer cache; native record-ID generation is not
 emulated.
 
-The calculated page exposes two **port input** buttons keyed by generated
-reply IDs and exact SDB text. The port passes the chosen ID explicitly as
-`LastAnswer`; this does not reconstruct the native callback or outgoing
-request. Both calculated full key sequences uniquely match independent native
-type-12 records. Native selection `0x31AD` -> phrase `0x31B3` is
-`PROVEN_RUNTIME`. The calculated `0x3AAD` -> phrase `0x3B2F` / reply `0x3583`
-sequence also matches the independent farewell record and screenshot, but its
-native click-to-ID association remains `STRONG_INFERENCE`: the recorded
-farewell click was assigned to `0x3AAD` by row position and branch novelty.
-Thus that button is an explicit, calculable port input, not a proven native
-selection mapping.
+On the initial calculated phrase `0x31A7`, the port exposes two **port input**
+buttons keyed by generated reply IDs and exact SDB text. The port passes the
+chosen ID explicitly as `LastAnswer`; this does not reconstruct the native
+callback or outgoing request. Both calculated full key sequences uniquely
+match independent native type-12 records. Native selection `0x31AD` -> phrase
+`0x31B3` is `PROVEN_RUNTIME`. The calculated `0x3AAD` -> phrase `0x3B2F` /
+reply `0x3583` sequence also matches the independent farewell record and
+screenshot, but its native click-to-ID association remains `STRONG_INFERENCE`:
+the recorded farewell click was assigned to `0x3AAD` by row position and
+branch novelty. That button is an explicit, calculable port input, not a
+proven native selection mapping.
 
-The stage-2 record exposes only its screenshot-gated visible `0x31B4` row, so
-unobserved `0x3AAD` text remains hidden. The `0x31B4` continuation to phrase
-`0x52` remains a captured checkpoint edge, not calculated execution. The
-captured name “Вертас” remains a fixture substitution, not player-identity
-proof. Altered keys, unanchored outputs, and unverified edges are rejected.
-`D` replays the initial page; “Quit viewer” (or `Q`) exits.
+On the calculated `0x31B3` page, only screenshot-gated visible reply `0x31B4`
+is selectable; unobserved `0x3AAD` text remains hidden. The supported CScript
+graph calculates the `0x31B4` result as phrase `0x52` with replies `0x31B7` /
+`0x3AAD`, matching the independently captured native type-12 record. Both
+reply rows render as text, but only `0x31B7` is a selectable port choice.
+Native paired-record evidence proves selecting `0x31B7` reaches phrase
+`0x2A75` / reply `0x31C9`; CScript calculates that page and the viewer exposes
+only `0x31C9`. Selecting it calculates phrase `0x31CA` / reply `0x3583`,
+again matching the paired native record and visible reply row.
+
+The native capture then proves selection of visible row `0x3583` reaches a
+renderable world frame and paired Type12 record ID 7 with zero phrase/replies.
+The viewer feeds that separate, exact record fixture only after its
+`0x3583` choice and closes dialogue via `DialoguePresentation`; it does not
+run the unsupported source-side state write. Stage-3 `0x3AAD` is displayed
+as plain text, never a button. The captured name “Вертас” remains a fixture
+substitution, not player-identity proof. Altered keys, unanchored outputs,
+and unverified edges are rejected. `D` replays the initial page; “Quit
+viewer” (or `Q`) exits.
 
 The Client dispatcher passes each type-12 reply identifier to the row
-renderer, which retains it. That static dataflow and the observed `0x31AD`
-branch do not establish the hidden click callback, outgoing submission, or
-native state update. The port maps the explicit button ID directly to the
-CScript `LastAnswer` input; native `LastAnswer` effects are not claimed.
+renderer, which retains it. That static dataflow, the observed `0x31AD`
+branch, and the staged native selections do not establish the hidden click
+callback, outgoing submission, or native state update. The port maps explicit
+button IDs directly to CScript `LastAnswer` for the two calculated edges;
+native CScript state-write and quest effects remain unsupported.
 
-Captured incoming pages now pass through `interaction.DialoguePresentation`.
+Captured incoming pages pass through `interaction.DialoguePresentation`.
 Within this one presentation scope, an unchanged record ID updates the cache
 mirror without replacing or clearing content. A changed ID updates both caches
 before the full-dword `phrase == 0 AND reply_count == 0` test. That clear path
-removes the dialogue before any phrase/SDB lookup.
-
-“Feed captured incoming CLEAR (lifecycle only; not a reply)” supplies the
-separate recorded post-`0x3583` terminal record from
-`evidence/scenarios/kotar-dialogue-clear.json`. It is not a stage-three reply,
-does not fill missing reply transitions, and does not simulate a player selection.
-The world, static HUD and controls remain visible after clearing.
+removes dialogue before any phrase/SDB lookup.
 
 Native cache initialization/reset and cross-object scope are UNKNOWN; the
 viewer's empty `None` seed is explicitly PORT_ONLY. Nonzero phrase / zero
@@ -92,8 +100,13 @@ calculated output is matched to exactly one native record by its complete raw
 phrase/reply key sequence; captured records provide only independent
 validation, lifecycle IDs, and screenshot-gated row visibility. Native
 callback/request processing, record-ID generation, audio, and the unobserved
-state-write effect remain unsupported. The stage-2 `0x31B4` edge still uses
-its verified captured checkpoint.
+state-write effect remain unsupported.
+The calculated `0x31B4` result matches the native phrase `0x52` record. Its
+two screenshot-proven reply rows resolve to exact SDB text, but only `0x31B7`
+is selectable. Selecting `0x31B7` and then `0x31C9` calculates the native
+`0x2A75` and `0x31CA` checkpoints under distinct Type12 anchor and exact row
+text checks. The native-selected `0x3583` route feeds the separately captured
+clear record and is marked record-backed rather than an interpreted VM effect.
 
 ### Native-supported RL_5 movement with terrain and snapshot-backed routes
 

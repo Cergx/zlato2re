@@ -12550,5 +12550,52 @@
     },
     "product_record": "evidence/product-iteration-764.json",
     "next": "Calculate the proven 0x31B4 reply from the 0x31B3 page and validate the resulting 0x52 phrase record, while keeping unobserved stage-3 choices hidden."
+  },
+  "PORT_ITERATION765_KOTAR_BRANCH_CONTINUATION_20261012": {
+    "iteration": 765,
+    "status": "IMPLEMENTED_VERIFIED_WITH_NATIVE_RECORD_ANCHORS",
+    "native_claims": {
+      "0x31B7_selected_to_phrase_0x2A75_reply_0x31C9": "PROVEN_RUNTIME",
+      "0x31C9_selected_to_phrase_0x31CA_reply_0x3583": "PROVEN_RUNTIME",
+      "0x3583_selected_to_renderable_frame_and_Type12_ID7_zero_zero": "PROVEN_RUNTIME; state-write/quest semantics UNKNOWN",
+      "reply_array_order_to_visible_row_order": "PROVEN_STATIC with screenshot-backed runtime rows"
+    },
+    "port_contract": {
+      "phrase_0x52_visible_replies": [
+        "0x31B7",
+        "0x3AAD"
+      ],
+      "phrase_0x52_selectable_replies": [
+        "0x31B7"
+      ],
+      "calculated_continuations": {
+        "0x31B7": [
+          "0x2A75",
+          "0x31C9"
+        ],
+        "0x31C9": [
+          "0x31CA",
+          "0x3583"
+        ]
+      },
+      "terminal_0x3583": "Feeds the separate captured ID7 clear record; no CScript state write is executed."
+    },
+    "native_evidence_refs": [
+      "evidence/client-dialogue-cs-20261004.json#RUNTIME__KOTAR_TYPE12_STAGE3_VISIBLE_REPLY_31B7_20261009",
+      "evidence/client-dialogue-cs-20261004.json#RUNTIME__KOTAR_TYPE12_STAGE4_VISIBLE_REPLY_31C9_20261009",
+      "evidence/client-dialogue-cs-20261004.json#RUNTIME__KOTAR_TYPE12_STAGE5_VISIBLE_REPLY_3583_20261009"
+    ],
+    "port_smoke": "python .tmp/iteration765_tk_smoke.py — actual Tk widgets gated stage3 to 0x31B7, stage4 to 0x31C9, stage5 to 0x3583; DialoguePresentation observed records 1,2,3,1,2,3,4,5,6,7 with record7 returning CLEARED; inventory/HUD and RL_5 camera pan still exercised.",
+    "cli_render_smoke": "python -m replay.input_play --smoke --output runs/iteration765-dialogue-ui/render-smoke l1_3 — 4176x3132, 8/8 actors resolved, exits without native-game launch; scene frame sha256 de3388ae6d8c40558786c9f2aec1d7ceca96a58add639aa84a217fdc00fe0db4",
+    "full_suite": "python tests/run_all.py — 275 tests OK",
+    "product_record": "evidence/product-iteration-765.json",
+    "unsupported": [
+      "CScript state write L1_Svetlograd_s1_MainQuest and resulting quest/world/save effects",
+      "general Server CScript VM execution",
+      "native reply callback/outgoing submission parity",
+      "audio, linked-object cleanup, and other source-side effects"
+    ],
+    "previous_stage1_0x3AAD_farewell_mapping": "STRONG_INFERENCE, unchanged",
+    "next": "Iteration 766: Recover the concrete semantics and consumer for L1_Svetlograd_s1_MainQuest written in the Kotar CScript path at phrase 0x31CA/reply 0x3583. Start from the parsed script and existing native evidence, trace variable registration/read/write and observable save/world state only within relevant consumers, and do not execute the write until its value/effect and timing are established. If the two distinct grounded analysis routes do not resolve it, pivot to a separate progress/event contract already on the playable spine instead of broadening the CScript VM."
   }
 }

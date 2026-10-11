@@ -73,6 +73,80 @@ class TestKotarCscriptSubset(unittest.TestCase):
         self.assertEqual(branch_page['display_keys'], [0x31B3, 0x31B4])
         self.assertEqual(branch_page['lines'], self.pages[2]['lines'])
 
+    def test_native_31b4_output_displays_rows_but_only_31b7_is_selectable(self):
+        stage1 = _calculated_kotar_page(
+            self.levels, self.sdb, 'l1_3', self.nodes, self.pages[0])
+        anchors = _kotar_native_anchor_records(self.pages)
+        stage2 = _calculated_kotar_page(
+            self.levels, self.sdb, 'l1_3', self.nodes, stage1,
+            selected_reply_key=0x31AD)
+        stage2_page, stage2_anchor = _anchor_calculated_kotar_page(
+            stage2, anchors)
+        self.assertEqual(stage2_anchor['viewer_index'], 2)
+        self.assertEqual(stage2_page['display_keys'], [0x31B3, 0x31B4])
+
+        stage3 = _calculated_kotar_page(
+            self.levels, self.sdb, 'l1_3', self.nodes, stage2_page,
+            selected_reply_key=0x31B4)
+        stage3_page, stage3_anchor = _anchor_calculated_kotar_page(
+            stage3, anchors)
+        self.assertEqual(stage3['keys'], [0x52, 0x31B7, 0x3AAD])
+        self.assertEqual(stage3_anchor['source'],
+                         'captured Kotar phrase 0x52 with visible reply rows')
+        self.assertIsNone(self.pages[3]['selected_reply_key'])
+        self.assertEqual(stage3_page['display_keys'], [0x52, 0x31B7, 0x3AAD])
+        self.assertEqual(stage3_page['lines'], self.pages[3]['lines'])
+        self.assertEqual(stage3_page['selectable_keys'], [0x31B7])
+
+    def test_captured_31b7_to_31c9_branch_and_terminal_clear_boundary(self):
+        anchors = _kotar_native_anchor_records(self.pages)
+        stage1 = _calculated_kotar_page(
+            self.levels, self.sdb, 'l1_3', self.nodes, self.pages[0])
+        stage2 = _calculated_kotar_page(
+            self.levels, self.sdb, 'l1_3', self.nodes, stage1,
+            selected_reply_key=0x31AD)
+        stage2_page, _ = _anchor_calculated_kotar_page(stage2, anchors)
+        stage3 = _calculated_kotar_page(
+            self.levels, self.sdb, 'l1_3', self.nodes, stage2_page,
+            selected_reply_key=0x31B4)
+        stage3_page, _ = _anchor_calculated_kotar_page(stage3, anchors)
+
+        stage4 = _calculated_kotar_page(
+            self.levels, self.sdb, 'l1_3', self.nodes, stage3_page,
+            selected_reply_key=0x31B7)
+        stage4_page, stage4_anchor = _anchor_calculated_kotar_page(
+            stage4, anchors)
+        self.assertEqual(stage4_page['keys'], [0x2A75, 0x31C9])
+        self.assertEqual(stage4_anchor['viewer_index'], 4)
+        self.assertEqual(stage4_page['selectable_keys'], [0x31C9])
+
+        stage5 = _calculated_kotar_page(
+            self.levels, self.sdb, 'l1_3', self.nodes, stage4_page,
+            selected_reply_key=0x31C9)
+        stage5_page, stage5_anchor = _anchor_calculated_kotar_page(
+            stage5, anchors)
+        self.assertEqual(stage5_page['keys'], [0x31CA, 0x3583])
+        self.assertEqual(stage5_anchor['viewer_index'], 5)
+        self.assertEqual(stage5_page['selectable_keys'], [0x3583])
+        self.assertEqual(stage5_page['terminal_clear_reply_key'], 0x3583)
+
+        with self.assertRaisesRegex(
+                UnsupportedDialogueScript, 'unsupported state write'):
+            evaluate_supported_dialogue(
+                self.nodes, {'LastPhrase': 0x31CA, 'LastAnswer': 0x3583})
+
+        clear = json.loads(
+            (ROOT / 'evidence/scenarios/kotar-dialogue-clear.json')
+            .read_text(encoding='utf-8'))
+        native = json.loads(
+            (ROOT / 'evidence/client-dialogue-cs-20261004.json')
+            .read_text(encoding='utf-8'))[
+                'RUNTIME__KOTAR_TYPE12_STAGE5_VISIBLE_REPLY_3583_20261009']
+        self.assertEqual(
+            native['postselection_transition']['next_type12']['record_prefix_hex']
+            + native['postselection_transition']['next_type12'].get(
+                'reply_entries_hex', ''),
+            clear['record_hex'])
     def test_unoffered_user_reply_is_rejected(self):
         stage1 = _calculated_kotar_page(
             self.levels, self.sdb, 'l1_3', self.nodes, self.pages[0])
