@@ -1,0 +1,43 @@
+{
+  "schema": "zlato2.product-iteration.v1",
+  "iteration": 754,
+  "milestone": "A read-only foreground census identified the current foreground window as Orca.exe. No GoldenLand or DXWnd process was present, and the prior focus route was not retried.",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "fresh eight-iteration authorization; iteration 1 of 8, stopped early with seven unused",
+    "scope": "One bounded read-only foreground-owner check to determine whether a new cause supports a safe playable-spine runtime attempt. Do not retry the two prior focus-gate failures without a concrete new cause."
+  },
+  "implementation": {
+    "product_code_changed": false,
+    "runtime_save_changed": false,
+    "game_process_launched": false,
+    "game_input_sent": false,
+    "reply_row_clicked": false,
+    "instrumentation": "none"
+  },
+  "observation": {
+    "command": "python -m automation.lifecycle --windows-only",
+    "foreground": {
+      "hwnd": 1442628,
+      "pid": 10856,
+      "process_path": "C:\\Users\\serfe\\AppData\\Local\\Programs\\orca\\Orca.exe",
+      "title": "Orca",
+      "class": "Chrome_WidgetWin_1"
+    },
+    "comparison_limit": "Iteration 752 recorded foreground HWND 1442628 but not its owner PID/path. The current census does not establish which process owned that handle at iteration 752 or why SetForegroundWindow failed."
+  },
+  "verification": {
+    "process_inventory": [
+      "runs/20261011T014607.289992Z-54cce0c7: GoldenLand.exe no_match",
+      "runs/20261011T014607.441330Z-933218ad: dxwnd.exe no_match"
+    ],
+    "cleanup": "No game or DXWnd process launched in this iteration; no instrumentation was armed."
+  },
+  "finding": {
+    "classification": "STOPPED_EARLY_NO_NEW_FOCUS_CAUSE",
+    "confidence": "High for the current foreground owner and empty GoldenLand/DXWnd inventories; no claim about the prior HWND owner or Windows focus-denial mechanism.",
+    "failure_pivot": "The prior focus-gate failures at iterations 743 and 752 remain unresolved. The current Orca foreground observation does not provide evidence that another equivalent focus attempt would succeed; do not retry.",
+    "reply_submission": "OPEN; no native reply behavior was inferred or tested."
+  },
+  "batch_next": "Stop this fresh batch at 1 of 8. No grounded alternate native playable-spine contract was found in the reviewed surfaces. Do not automatically extend the batch."
+}
