@@ -1,0 +1,436 @@
+{
+  "schema": "zlato2.movement-slot1-fields.v1",
+  "iteration": 755,
+  "run_id": "movement-slot1-fields",
+  "started_utc": "2026-10-11T02:31:55.915524+00:00",
+  "status": "COMPLETED_SLOT1MOVE",
+  "reply_selection": "NOT_RUN",
+  "screenshots": [
+    {
+      "label": "main-menu",
+      "path": "C:\\re\\zlato2re\\runs\\movement-slot1-fields\\screenshots\\step-000-main-menu.png",
+      "sha256": "b5bacef7a60198af7b7f8fd598482936d6e80fb7887b853d9cee2379b96667da",
+      "size": [
+        1024,
+        768
+      ],
+      "sampled_pixels": 3072,
+      "distinct_colors": 2652,
+      "black_ratio": 0.0,
+      "content_ratio": 1.0,
+      "max_channel": 169,
+      "mean_channel": 77.882
+    },
+    {
+      "label": "load-menu",
+      "path": "C:\\re\\zlato2re\\runs\\movement-slot1-fields\\screenshots\\step-001-load-menu.png",
+      "sha256": "36735d5c8203572f3778616b067b66d4dcfcfd17b5efe6032475825a4be184fd",
+      "size": [
+        1024,
+        768
+      ],
+      "sampled_pixels": 3072,
+      "distinct_colors": 2378,
+      "black_ratio": 0.041667,
+      "content_ratio": 0.958333,
+      "max_channel": 184,
+      "mean_channel": 90.153
+    },
+    {
+      "label": "slot1-selected",
+      "path": "C:\\re\\zlato2re\\runs\\movement-slot1-fields\\screenshots\\step-002-slot1-selected.png",
+      "sha256": "974a67b662c44152dc682dfdcfc7574ec81c6e3f5b93b096384015e1a244ce40",
+      "size": [
+        1024,
+        768
+      ],
+      "sampled_pixels": 3072,
+      "distinct_colors": 2344,
+      "black_ratio": 0.0,
+      "content_ratio": 1.0,
+      "max_channel": 184,
+      "mean_channel": 91.426
+    }
+  ],
+  "cleanup": {
+    "debugger": {
+      "detached": true,
+      "no_int3_design": true,
+      "errors": [],
+      "patched_sites_remaining": [],
+      "watch_was_armed": false,
+      "watch_restore": {
+        "exact_match": true
+      },
+      "code_restore_readbacks": {
+        "no_int3_design": {
+          "expected": "",
+          "readback": "",
+          "exact_match": true
+        }
+      }
+    },
+    "runtime_artifacts": [
+      {
+        "source": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.gui.log",
+        "path": "C:\\re\\zlato2re\\runs\\movement-slot1-fields\\runtime-artifacts\\dxwnd\\dxwnd.gui.log",
+        "size": 771,
+        "sha256": "a549ce7ef167b7adba329b423029b69004ab3d21f049b7eab75b38aaa028c762",
+        "change": "modified"
+      },
+      {
+        "source": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.ini",
+        "path": "C:\\re\\zlato2re\\runs\\movement-slot1-fields\\runtime-artifacts\\dxwnd\\dxwnd.ini",
+        "size": 5136,
+        "sha256": "6280df220dde3c6936195a663361e489413e2d5fd19b5c2eacc5ace11a6c4459",
+        "change": "modified"
+      }
+    ],
+    "game_terminated_owned": true,
+    "dxwnd_terminated_owned": true,
+    "hkcu_restore_errors": [],
+    "hkcu_restored": true,
+    "reset_after": {
+      "returncode": 0,
+      "stdout": "{\n  \"reset\": true,\n  \"baseline_hashes_match\": true,\n  \"work_root\": \"runtime/disposable/work\",\n  \"external_writes\": false\n}\n",
+      "stderr": "",
+      "reset": true,
+      "baseline_hashes_match": true,
+      "external_writes": false,
+      "passed": true
+    },
+    "owned_orphans": [],
+    "owned_orphans_absent": true,
+    "ok": true
+  },
+  "errors": [],
+  "method": "No debugger or process writes. ReadProcessMemory samples selected party ID, registered person positions, pending-command tuple and camera/viewport separately; no-command baseline, parent-verified modal-free frame, one ground gesture and bounded post-input samples.",
+  "input_before": {
+    "paths": {
+      "authoritative_zlato2": "C:\\re\\zlato2game",
+      "authoritative_dxwnd": "C:\\re\\dxwnd",
+      "legacy_zlato2": "C:\\re\\zlato2legacy"
+    },
+    "signatures": {
+      "authoritative_zlato2": {
+        "file_count": 68,
+        "sha256": "1c2c00d4b67ca6c206b04a79c8dccda659ca185dfda95822714ef2964c6ce54d"
+      },
+      "authoritative_dxwnd": {
+        "file_count": 2612,
+        "sha256": "978630957bf05373d86ff7c6e035a374615731821c2760733fd849cbde109f89"
+      },
+      "legacy_zlato2": {
+        "file_count": 76078,
+        "sha256": "181a9ade0a0de312522605200b5816f3c741380736432a600a60900dfb875e80"
+      }
+    }
+  },
+  "prelaunch_input_snapshot": {
+    "paths": {
+      "authoritative_zlato2": "C:\\re\\zlato2game",
+      "authoritative_dxwnd": "C:\\re\\dxwnd",
+      "legacy_zlato2": "C:\\re\\zlato2legacy"
+    },
+    "signatures": {
+      "authoritative_zlato2": {
+        "file_count": 68,
+        "sha256": "1c2c00d4b67ca6c206b04a79c8dccda659ca185dfda95822714ef2964c6ce54d"
+      },
+      "authoritative_dxwnd": {
+        "file_count": 2612,
+        "sha256": "978630957bf05373d86ff7c6e035a374615731821c2760733fd849cbde109f89"
+      },
+      "legacy_zlato2": {
+        "file_count": 76078,
+        "sha256": "181a9ade0a0de312522605200b5816f3c741380736432a600a60900dfb875e80"
+      }
+    }
+  },
+  "host_check": {
+    "returncode": 0,
+    "stdout": "project_root: C:\\re\\zlato2re\nauthoritative_zlato2: C:\\re\\zlato2game\nauthoritative_dxwnd: C:\\re\\dxwnd\nlegacy_zlato2: C:\\re\\zlato2legacy\nghidra_home: C:\\Users\\serfe\\AppData\\Local\\ghidra_12.1.2_PUBLIC\nghidra_headless: C:\\Users\\serfe\\AppData\\Local\\ghidra_12.1.2_PUBLIC\\support\\analyzeHeadless.bat\nomp_sessions: C:\\re\\zlato2re\\.omp\\sessions\nruntime_disposable: C:\\re\\zlato2re\\runtime\\disposable\nruntime_work: C:\\re\\zlato2re\\runtime\\disposable\\work\nhost check: OK\n",
+    "stderr": ""
+  },
+  "reset_before": {
+    "returncode": 0,
+    "stdout": "{\n  \"reset\": true,\n  \"baseline_hashes_match\": true,\n  \"work_root\": \"runtime/disposable/work\",\n  \"external_writes\": false\n}\n",
+    "stderr": ""
+  },
+  "registry_snapshot": {
+    "HKCU\\Software\\Classes\\VirtualStore\\MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\DirectDraw\\MostRecentApplication\\Name": {
+      "key_exists": true,
+      "value_exists": true,
+      "type": 1,
+      "data": {
+        "encoding": "json",
+        "value": "GoldenLand.exe"
+      }
+    },
+    "HKCU\\Software\\Classes\\VirtualStore\\MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\DirectDraw\\MostRecentApplication\\ID": {
+      "key_exists": true,
+      "value_exists": true,
+      "type": 4,
+      "data": {
+        "encoding": "json",
+        "value": 1082357044
+      }
+    },
+    "HKCU\\Software\\Classes\\VirtualStore\\MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Direct3D\\MostRecentApplication\\Name": {
+      "key_exists": true,
+      "value_exists": true,
+      "type": 1,
+      "data": {
+        "encoding": "json",
+        "value": "GoldenLand.exe"
+      }
+    },
+    "HKCU\\Software\\Microsoft\\DirectInput\\MostRecentApplication\\Version": {
+      "key_exists": true,
+      "value_exists": true,
+      "type": 3,
+      "data": {
+        "encoding": "base64",
+        "value": "AAcAAA=="
+      }
+    },
+    "HKCU\\Software\\Microsoft\\DirectInput\\MostRecentApplication\\Name": {
+      "key_exists": true,
+      "value_exists": true,
+      "type": 1,
+      "data": {
+        "encoding": "json",
+        "value": "GOLDENLAND.EXE"
+      }
+    },
+    "HKCU\\Software\\Microsoft\\DirectInput\\MostRecentApplication\\Id": {
+      "key_exists": true,
+      "value_exists": true,
+      "type": 1,
+      "data": {
+        "encoding": "json",
+        "value": "GOLDENLAND.EXE408375340005B000"
+      }
+    },
+    "HKCU\\Software\\Microsoft\\DirectInput\\MostRecentApplication\\MostRecentStart": {
+      "key_exists": true,
+      "value_exists": true,
+      "type": 3,
+      "data": {
+        "encoding": "base64",
+        "value": "SaPH1F9X3QE="
+      }
+    }
+  },
+  "launch_paths": {
+    "dxwnd": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.exe",
+    "game": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe"
+  },
+  "dxwnd_pid": 24820,
+  "runtime_launched": true,
+  "process_identity": {
+    "game": {
+      "pid": 22392,
+      "name": "GoldenLand.exe",
+      "parent_pid": 24820,
+      "executable_path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe"
+    },
+    "dxwnd": {
+      "pid": 24820,
+      "name": "dxwnd.exe",
+      "parent_pid": 21576,
+      "executable_path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.exe"
+    },
+    "client_dll": {
+      "name": "Client.dll",
+      "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Client.dll",
+      "base": "0x12000000",
+      "image_size": 1441792,
+      "file_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+    },
+    "client_validation": {
+      "polls": 3,
+      "loaded_module_count": 68
+    },
+    "expected_client": {
+      "base": "0x12000000",
+      "image_size": 1441792,
+      "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+    },
+    "passed": true
+  },
+  "window": {
+    "hwnd": 4524156,
+    "class": "GX-Class",
+    "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+    "client_size": [
+      1024,
+      768
+    ],
+    "client_rect": [
+      9,
+      36,
+      1033,
+      804
+    ]
+  },
+  "instrumentation_source": {
+    "client_path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Client.dll",
+    "client_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "image_base": "0x12000000",
+    "server_path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Server.dll",
+    "server_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+    "d_answer_site": "0x1403fc9c",
+    "d_answer_bytes": "6aff6a01e8c7",
+    "store_sites": {
+      "0x120a16e6": "8970108b6d1c83c5",
+      "0x120a17d1": "89701089681c8968",
+      "0x120c99d8": "575655538b7c2418",
+      "0x120a0f9c": "5756555383ec188b",
+      "0x1403fc9c": "6aff6a01e8c78fff"
+    },
+    "patched_byte_policy": "one-byte INT3 with immediate original-byte restore, single-step, rearm; exact cleanup readback"
+  },
+  "setup_inputs": [
+    {
+      "step": "open-load-menu",
+      "gesture": {
+        "key": "DRAG",
+        "screen_point": [
+          779,
+          271
+        ],
+        "client_point": [
+          770,
+          235
+        ],
+        "move_events": 6,
+        "down_events": 1,
+        "up_events": 1,
+        "hold_s": 0.35,
+        "count": 1
+      },
+      "utc": "2026-10-11T02:33:15.617289+00:00"
+    },
+    {
+      "step": "select-slot1",
+      "gesture": {
+        "key": "DRAG",
+        "screen_point": [
+          219,
+          268
+        ],
+        "client_point": [
+          210,
+          232
+        ],
+        "move_events": 6,
+        "down_events": 1,
+        "up_events": 1,
+        "hold_s": 0.35,
+        "count": 1
+      },
+      "utc": "2026-10-11T02:33:20.041287+00:00"
+    },
+    {
+      "step": "activate-load",
+      "gesture": {
+        "key": "DRAG",
+        "screen_point": [
+          627,
+          729
+        ],
+        "client_point": [
+          618,
+          693
+        ],
+        "move_events": 6,
+        "down_events": 1,
+        "up_events": 1,
+        "hold_s": 0.35,
+        "count": 1
+      },
+      "utc": "2026-10-11T02:33:23.470028+00:00"
+    }
+  ],
+  "selection_gate": {
+    "row0_mean": 131.3568717948718,
+    "row1_mean": 142.63107692307693,
+    "slot1_highlighted": true
+  },
+  "post_load_frames": [
+    {
+      "label": "post-load-5s",
+      "panel_mean": 114.86,
+      "full_path": "C:\\re\\zlato2re\\runs\\movement-slot1-fields\\screenshots\\post-load-full-5s.png"
+    },
+    {
+      "label": "post-load-15s",
+      "panel_mean": 114.86,
+      "full_path": "C:\\re\\zlato2re\\runs\\movement-slot1-fields\\screenshots\\post-load-full-15s.png"
+    },
+    {
+      "label": "post-load-30s",
+      "panel_mean": 103.369,
+      "full_path": "C:\\re\\zlato2re\\runs\\movement-slot1-fields\\screenshots\\post-load-full-30s.png"
+    }
+  ],
+  "modal_check": {
+    "means": [
+      114.86,
+      114.86,
+      103.369
+    ],
+    "modal_open_panel_metric": true,
+    "metric_note": "PANEL_BOX catches the action bar in open-world layouts; visual frames govern"
+  },
+  "slot1_ground_pre": "C:\\re\\zlato2re\\runs\\movement-slot1-fields\\screenshots\\slot1-ground-pre.png",
+  "slot1_ground_gesture": {
+    "key": "DRAG",
+    "screen_point": [
+      521,
+      336
+    ],
+    "client_point": [
+      512,
+      300
+    ],
+    "move_events": 6,
+    "down_events": 1,
+    "up_events": 1,
+    "hold_s": 0.35,
+    "count": 1
+  },
+  "slot1_ground_verdict": {
+    "diff_1_5s": 23.56417973836263,
+    "diff_6_5s": 24.514068603515625,
+    "moved": true
+  },
+  "input_after": {
+    "paths": {
+      "authoritative_zlato2": "C:\\re\\zlato2game",
+      "authoritative_dxwnd": "C:\\re\\dxwnd",
+      "legacy_zlato2": "C:\\re\\zlato2legacy"
+    },
+    "signatures": {
+      "authoritative_zlato2": {
+        "file_count": 68,
+        "sha256": "1c2c00d4b67ca6c206b04a79c8dccda659ca185dfda95822714ef2964c6ce54d"
+      },
+      "authoritative_dxwnd": {
+        "file_count": 2612,
+        "sha256": "978630957bf05373d86ff7c6e035a374615731821c2760733fd849cbde109f89"
+      },
+      "legacy_zlato2": {
+        "file_count": 76078,
+        "sha256": "181a9ade0a0de312522605200b5816f3c741380736432a600a60900dfb875e80"
+      }
+    }
+  },
+  "input_integrity": {
+    "authoritative_zlato2": true,
+    "authoritative_dxwnd": true,
+    "legacy_zlato2": true
+  },
+  "ended_utc": "2026-10-11T02:35:08.815528+00:00"
+}

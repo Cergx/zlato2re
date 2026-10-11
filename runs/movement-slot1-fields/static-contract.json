@@ -1,0 +1,737 @@
+{
+  "client_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+  "image_base": "0x12000000",
+  "program": "Client.dll",
+  "functions": {
+    "0x120c6130": {
+      "boundary": "Function: FUN_120c6130 at 120c6130\nSignature: undefined __thiscall FUN_120c6130(void * this, uint * param_1)\nEntry: 120c6130\nBody: 120c6130 - 120c6308",
+      "decompile": "\r\n/* WARNING: Removing unreachable block (ram,0x120c6272) */\r\n/* WARNING: Removing unreachable block (ram,0x120c627a) */\r\n\r\nvoid __thiscall FUN_120c6130(void *this,uint *param_1)\r\n\r\n{\r\n  byte bVar1;\r\n  int iVar2;\r\n  byte bVar3;\r\n  int *piVar4;\r\n  undefined4 *puVar5;\r\n  uint uVar6;\r\n  uint uVar7;\r\n  uint uVar8;\r\n  int iVar9;\r\n  uint uVar10;\r\n  undefined4 *puVar11;\r\n  undefined4 *puVar12;\r\n  int local_c;\r\n  \r\n  piVar4 = FUN_120c1ef8(param_1[4] & 0x3e);\r\n  (**(code **)(*piVar4 + 4))(param_1);\r\n  uVar6 = *param_1;\r\n  if (((int)uVar6 < 0) || (*(int *)((int)this + 0x3e0) <= (int)uVar6)) {\r\n    FUN_120c7958((void *)((int)this + 0x3d8),uVar6 + 5);\r\n  }\r\n  *(int **)(*(int *)((int)this + 0x3d8) + uVar6 * 4) = piVar4;\r\n  piVar4 = *(int **)((int)this + 0x3dc);\r\n  iVar2 = piVar4[1];\r\n  if (iVar2 < (int)uVar6) {\r\n    iVar9 = iVar2 / 3 + 1;\r\n    uVar10 = (iVar9 >> 3) + 1;\r\n    if (iVar2 < iVar9) {\r\n      puVar5 = (undefined4 *)(**(code **)(*DAT_12110f4c + 4))(uVar10,0,0);\r\n      puVar11 = puVar5;\r\n      for (uVar7 = uVar10 >> 2; uVar7 != 0; uVar7 = uVar7 - 1) {\r\n        *puVar11 = 0;\r\n        puVar11 = puVar11 + 1;\r\n      }\r\n      for (uVar7 = uVar10 & 3; uVar7 != 0; uVar7 = uVar7 - 1) {\r\n        *(undefined1 *)puVar11 = 0;\r\n        puVar11 = (undefined4 *)((int)puVar11 + 1);\r\n      }\r\n      uVar7 = piVar4[2];\r\n      puVar11 = (undefined4 *)*piVar4;\r\n      puVar12 = puVar5;\r\n      for (uVar8 = uVar7 >> 2; uVar8 != 0; uVar8 = uVar8 - 1) {\r\n        *puVar12 = *puVar11;\r\n        puVar11 = puVar11 + 1;\r\n        puVar12 = puVar12 + 1;\r\n      }\r\n      for (uVar7 = uVar7 & 3; uVar7 != 0; uVar7 = uVar7 - 1) {\r\n        *(undefined1 *)puVar12 = *(undefined1 *)puVar11;\r\n        puVar11 = (undefined4 *)((int)puVar11 + 1);\r\n        puVar12 = (undefined4 *)((int)puVar12 + 1);\r\n      }\r\n      if (*piVar4 != 0) {\r\n        (**(code **)(*DAT_12110f4c + 8))(*piVar4);\r\n        *piVar4 = 0;\r\n      }\r\n      *piVar4 = (int)puVar5;\r\n    }\r\n    piVar4[1] = iVar9;\r\n    piVar4[2] = uVar10;\r\n  }\r\n  local_c = piVar4[3];\r\n  bVar3 = '\\x01' << ((byte)uVar6 & 7);\r\n  bVar1 = *(byte *)(*piVar4 + (uVar6 >> 3));\r\n  if ((bVar1 & bVar3) == 0) {\r\n    local_c = local_c + 1;\r\n    *(byte *)(*piVar4 + (uVar6 >> 3)) = bVar3 | bVar1;\r\n  }\r\n  piVar4[3] = local_c;\r\n  FUN_120c2484(param_1[4]);\r\n  uVar6 = param_1[4] & 0x3e;\r\n  if (uVar6 == 2) {\r\n    *(int *)((int)this + 0x438) = *(int *)((int)this + 0x438) + 1;\r\n  }\r\n  else if (uVar6 == 4) {\r\n    *(int *)((int)this + 0x43c) = *(int *)((int)this + 0x43c) + 1;\r\n  }\r\n  else if (uVar6 == 0x10) {\r\n    *(int *)((int)this + 0x440) = *(int *)((int)this + 0x440) + 1;\r\n  }\r\n  else if (uVar6 == 0x20) {\r\n    *(int *)((int)this + 0x448) = *(int *)((int)this + 0x448) + 1;\r\n  }\r\n  else if (uVar6 == 8) {\r\n    *(int *)((int)this + 0x444) = *(int *)((int)this + 0x444) + 1;\r\n  }\r\n  return;\r\n}\r\n\r\n",
+      "file_first32": "558bec83ec30897de88975e4895de08bd98b55088b421083e03e50e8a8bdffff",
+      "ghidra_first32_match": true,
+      "capstone_first_instructions": [
+        {
+          "va": "0x120c6130",
+          "bytes": "55",
+          "mnemonic": "push",
+          "operands": "ebp"
+        },
+        {
+          "va": "0x120c6131",
+          "bytes": "8bec",
+          "mnemonic": "mov",
+          "operands": "ebp, esp"
+        },
+        {
+          "va": "0x120c6133",
+          "bytes": "83ec30",
+          "mnemonic": "sub",
+          "operands": "esp, 0x30"
+        },
+        {
+          "va": "0x120c6136",
+          "bytes": "897de8",
+          "mnemonic": "mov",
+          "operands": "dword ptr [ebp - 0x18], edi"
+        },
+        {
+          "va": "0x120c6139",
+          "bytes": "8975e4",
+          "mnemonic": "mov",
+          "operands": "dword ptr [ebp - 0x1c], esi"
+        },
+        {
+          "va": "0x120c613c",
+          "bytes": "895de0",
+          "mnemonic": "mov",
+          "operands": "dword ptr [ebp - 0x20], ebx"
+        },
+        {
+          "va": "0x120c613f",
+          "bytes": "8bd9",
+          "mnemonic": "mov",
+          "operands": "ebx, ecx"
+        },
+        {
+          "va": "0x120c6141",
+          "bytes": "8b5508",
+          "mnemonic": "mov",
+          "operands": "edx, dword ptr [ebp + 8]"
+        },
+        {
+          "va": "0x120c6144",
+          "bytes": "8b4210",
+          "mnemonic": "mov",
+          "operands": "eax, dword ptr [edx + 0x10]"
+        },
+        {
+          "va": "0x120c6147",
+          "bytes": "83e03e",
+          "mnemonic": "and",
+          "operands": "eax, 0x3e"
+        },
+        {
+          "va": "0x120c614a",
+          "bytes": "50",
+          "mnemonic": "push",
+          "operands": "eax"
+        },
+        {
+          "va": "0x120c614b",
+          "bytes": "e8a8bdffff",
+          "mnemonic": "call",
+          "operands": "0x120c1ef8"
+        }
+      ]
+    },
+    "0x120c1ef8": {
+      "boundary": "Function: FUN_120c1ef8 at 120c1ef8\nSignature: undefined4 * __cdecl FUN_120c1ef8(int param_1)\nEntry: 120c1ef8\nBody: 120c1ef8 - 120c20c9",
+      "decompile": "\r\nundefined4 * __cdecl FUN_120c1ef8(int param_1)\r\n\r\n{\r\n  undefined4 *puVar1;\r\n  void *local_10;\r\n  undefined1 *puStack_c;\r\n  undefined4 local_8;\r\n  \r\n  local_8 = 0xffffffff;\r\n  puStack_c = &LAB_120f3e3a;\r\n  local_10 = ExceptionList;\r\n  if (param_1 == 2) {\r\n    ExceptionList = &local_10;\r\n    puVar1 = (undefined4 *)FUN_12003f58(0xa68,1,0,0);\r\n    if (puVar1 == (undefined4 *)0x0) {\r\n      puVar1 = (undefined4 *)0x0;\r\n    }\r\n    else {\r\n      local_8 = 4;\r\n      FUN_12037bdc(puVar1);\r\n    }\r\n    ExceptionList = local_10;\r\n    return puVar1;\r\n  }\r\n  if (param_1 == 4) {\r\n    ExceptionList = &local_10;\r\n    puVar1 = (undefined4 *)FUN_12003f58(0x6e4,1,0,0);\r\n    if (puVar1 == (undefined4 *)0x0) {\r\n      puVar1 = (undefined4 *)0x0;\r\n    }\r\n    else {\r\n      local_8 = 3;\r\n      FUN_12038470(puVar1);\r\n    }\r\n    ExceptionList = local_10;\r\n    return puVar1;\r\n  }\r\n  if (param_1 == 0x10) {\r\n    ExceptionList = &local_10;\r\n    puVar1 = (undefined4 *)FUN_12003f58(0x1c8,1,0,0);\r\n    if (puVar1 == (undefined4 *)0x0) {\r\n      puVar1 = (undefined4 *)0x0;\r\n    }\r\n    else {\r\n      local_8 = 2;\r\n      FUN_12038b10(puVar1);\r\n    }\r\n    ExceptionList = local_10;\r\n    return puVar1;\r\n  }\r\n  if (param_1 == 8) {\r\n    ExceptionList = &local_10;\r\n    puVar1 = (undefined4 *)FUN_12003f58(0x1cc,1,0,0);\r\n    if (puVar1 == (undefined4 *)0x0) {\r\n      puVar1 = (undefined4 *)0x0;\r\n    }\r\n    else {\r\n      local_8 = 1;\r\n      FUN_12039b30(puVar1);\r\n    }\r\n    ExceptionList = local_10;\r\n    return puVar1;\r\n  }\r\n  if (param_1 == 0x20) {\r\n    ExceptionList = &local_10;\r\n    puVar1 = (undefined4 *)FUN_12003f58(0x3ec,1,0,0);\r\n    if (puVar1 == (undefined4 *)0x0) {\r\n      puVar1 = (undefined4 *)0x0;\r\n    }\r\n    else {\r\n      local_8 = 0;\r\n      FUN_12039410(puVar1);\r\n    }\r\n    ExceptionList = local_10;\r\n    return puVar1;\r\n  }\r\n  return (undefined4 *)0x0;\r\n}\r\n\r\n",
+      "file_first32": "558bec6aff683a3e0f1264a100000000506489250000000083ec248965f0897d",
+      "ghidra_first32_match": true,
+      "capstone_first_instructions": [
+        {
+          "va": "0x120c1ef8",
+          "bytes": "55",
+          "mnemonic": "push",
+          "operands": "ebp"
+        },
+        {
+          "va": "0x120c1ef9",
+          "bytes": "8bec",
+          "mnemonic": "mov",
+          "operands": "ebp, esp"
+        },
+        {
+          "va": "0x120c1efb",
+          "bytes": "6aff",
+          "mnemonic": "push",
+          "operands": "-1"
+        },
+        {
+          "va": "0x120c1efd",
+          "bytes": "683a3e0f12",
+          "mnemonic": "push",
+          "operands": "0x120f3e3a"
+        },
+        {
+          "va": "0x120c1f02",
+          "bytes": "64a100000000",
+          "mnemonic": "mov",
+          "operands": "eax, dword ptr fs:[0]"
+        },
+        {
+          "va": "0x120c1f08",
+          "bytes": "50",
+          "mnemonic": "push",
+          "operands": "eax"
+        },
+        {
+          "va": "0x120c1f09",
+          "bytes": "64892500000000",
+          "mnemonic": "mov",
+          "operands": "dword ptr fs:[0], esp"
+        },
+        {
+          "va": "0x120c1f10",
+          "bytes": "83ec24",
+          "mnemonic": "sub",
+          "operands": "esp, 0x24"
+        },
+        {
+          "va": "0x120c1f13",
+          "bytes": "8965f0",
+          "mnemonic": "mov",
+          "operands": "dword ptr [ebp - 0x10], esp"
+        }
+      ]
+    },
+    "0x12037bdc": {
+      "boundary": "Function: FUN_12037bdc at 12037bdc\nSignature: undefined4 * __fastcall FUN_12037bdc(undefined4 * param_1)\nEntry: 12037bdc\nBody: 12037bdc - 12037cce",
+      "decompile": "\r\nundefined4 * __fastcall FUN_12037bdc(undefined4 *param_1)\r\n\r\n{\r\n  int iVar1;\r\n  undefined4 *puVar2;\r\n  \r\n  param_1[1] = 0;\r\n  param_1[2] = 0;\r\n  param_1[3] = 0;\r\n  param_1[4] = 0;\r\n  param_1[5] = 0;\r\n  param_1[6] = 0;\r\n  param_1[7] = 0;\r\n  param_1[8] = 0;\r\n  param_1[9] = 0;\r\n  param_1[10] = 0;\r\n  param_1[0xb] = 0;\r\n  param_1[0xc] = 0;\r\n  param_1[0xd] = 0;\r\n  param_1[0xe] = 0;\r\n  param_1[0xf] = 0;\r\n  *param_1 = &PTR_LAB_12125b10;\r\n  param_1[1] = 0xffffffff;\r\n  param_1[2] = 0xffffffff;\r\n  param_1[3] = 0xffffffff;\r\n  param_1[4] = 0xffffffff;\r\n  param_1[0x10] = 0;\r\n  *(undefined1 *)(param_1 + 0x11) = 0;\r\n  param_1[0x52] = 0;\r\n  param_1[0x53] = 0;\r\n  param_1[0x54] = 0;\r\n  param_1[0x55] = 0;\r\n  param_1[0x56] = 0;\r\n  param_1[0x57] = 0;\r\n  param_1[0x58] = 0;\r\n  param_1[0x59] = 0;\r\n  param_1[0x5a] = 0;\r\n  param_1[0x5b] = 0;\r\n  param_1[0x5c] = 0;\r\n  param_1[0x5d] = 0;\r\n  param_1[0x5e] = 0;\r\n  param_1[0x5f] = 0;\r\n  param_1[0x60] = 0;\r\n  *param_1 = &PTR_LAB_12125b28;\r\n  param_1[0x52] = 0xffffffff;\r\n  param_1[0x53] = 0xffffffff;\r\n  param_1[0x298] = 1;\r\n  param_1[0x54] = 0xffffffff;\r\n  param_1[0x55] = 0xffffffff;\r\n  param_1[0xa3] = 0;\r\n  param_1[0xa4] = 0;\r\n  param_1[0xad] = 0;\r\n  param_1[0xae] = 0;\r\n  *(undefined1 *)(param_1 + 0xaf) = 0;\r\n  param_1[0x295] = 0xffffffff;\r\n  param_1[0x296] = 0;\r\n  puVar2 = param_1 + 0xf2;\r\n  for (iVar1 = 0x1a3; iVar1 != 0; iVar1 = iVar1 + -1) {\r\n    *puVar2 = 0;\r\n    puVar2 = puVar2 + 1;\r\n  }\r\n  return param_1;\r\n}\r\n\r\n",
+      "file_first32": "578bd18d7a0433c0890789470489470889470c89471089471489471889471c89",
+      "ghidra_first32_match": true,
+      "capstone_first_instructions": [
+        {
+          "va": "0x12037bdc",
+          "bytes": "57",
+          "mnemonic": "push",
+          "operands": "edi"
+        },
+        {
+          "va": "0x12037bdd",
+          "bytes": "8bd1",
+          "mnemonic": "mov",
+          "operands": "edx, ecx"
+        },
+        {
+          "va": "0x12037bdf",
+          "bytes": "8d7a04",
+          "mnemonic": "lea",
+          "operands": "edi, [edx + 4]"
+        },
+        {
+          "va": "0x12037be2",
+          "bytes": "33c0",
+          "mnemonic": "xor",
+          "operands": "eax, eax"
+        },
+        {
+          "va": "0x12037be4",
+          "bytes": "8907",
+          "mnemonic": "mov",
+          "operands": "dword ptr [edi], eax"
+        },
+        {
+          "va": "0x12037be6",
+          "bytes": "894704",
+          "mnemonic": "mov",
+          "operands": "dword ptr [edi + 4], eax"
+        },
+        {
+          "va": "0x12037be9",
+          "bytes": "894708",
+          "mnemonic": "mov",
+          "operands": "dword ptr [edi + 8], eax"
+        },
+        {
+          "va": "0x12037bec",
+          "bytes": "89470c",
+          "mnemonic": "mov",
+          "operands": "dword ptr [edi + 0xc], eax"
+        },
+        {
+          "va": "0x12037bef",
+          "bytes": "894710",
+          "mnemonic": "mov",
+          "operands": "dword ptr [edi + 0x10], eax"
+        },
+        {
+          "va": "0x12037bf2",
+          "bytes": "894714",
+          "mnemonic": "mov",
+          "operands": "dword ptr [edi + 0x14], eax"
+        },
+        {
+          "va": "0x12037bf5",
+          "bytes": "894718",
+          "mnemonic": "mov",
+          "operands": "dword ptr [edi + 0x18], eax"
+        },
+        {
+          "va": "0x12037bf8",
+          "bytes": "89471c",
+          "mnemonic": "mov",
+          "operands": "dword ptr [edi + 0x1c], eax"
+        }
+      ]
+    },
+    "0x1203784c": {
+      "boundary": "Function: FUN_1203784c at 1203784c\nSignature: undefined FUN_1203784c(void)\nEntry: 1203784c\nBody: 1203784c - 12037952",
+      "decompile": "\r\nvoid __thiscall FUN_1203784c(void *param_1,undefined4 *param_2)\r\n\r\n{\r\n  byte bVar1;\r\n  int iVar2;\r\n  byte *pbVar3;\r\n  uint uVar4;\r\n  char *pcVar5;\r\n  bool bVar6;\r\n  \r\n  FUN_120c20cc(param_1,param_2);\r\n  iVar2 = FUN_120a4b24(DAT_12110edc,param_2[2]);\r\n  if (iVar2 == 0) {\r\n    FUN_120a481c(DAT_12110edc,param_2[2]);\r\n  }\r\n  iVar2 = FUN_120a4b24(DAT_12110edc,param_2[3]);\r\n  if (iVar2 == 0) {\r\n    FUN_120a481c(DAT_12110edc,param_2[3]);\r\n  }\r\n  if ((*(uint *)((int)param_1 + 8) & 0x80000000) == 0) {\r\n    iVar2 = (**(code **)(**(int **)(DAT_121112f0 + 0x98) + 0x14))(*(uint *)((int)param_1 + 8));\r\n    *(int *)((int)param_1 + 0xa5c) = iVar2;\r\n  }\r\n  else {\r\n    iVar2 = (**(code **)(**(int **)(DAT_121112f0 + 0x98) + 0xc))(0,(int)param_1 + 8);\r\n    *(int *)((int)param_1 + 0xa5c) = iVar2;\r\n  }\r\n  *(undefined4 *)((int)param_1 + 0x3c8) = *(undefined4 *)((int)param_1 + 0x148);\r\n  *(undefined4 *)((int)param_1 + 0x41c) = *(undefined4 *)(iVar2 + 0x220);\r\n  pbVar3 = (byte *)(iVar2 + 8);\r\n  pcVar5 = s_L0_M59_Demishadow_12125b40;\r\n  *(undefined4 *)((int)param_1 + 0xa58) = 1;\r\n  *(undefined4 *)((int)param_1 + 0xa60) = 0;\r\n  do {\r\n    bVar1 = *pbVar3;\r\n    bVar6 = bVar1 < (byte)*pcVar5;\r\n    if (bVar1 != *pcVar5) {\r\nLAB_12037933:\r\n      uVar4 = -(uint)bVar6 | 1;\r\n      goto LAB_12037938;\r\n    }\r\n    if (bVar1 == 0) break;\r\n    bVar1 = pbVar3[1];\r\n    bVar6 = bVar1 < (byte)pcVar5[1];\r\n    if (bVar1 != pcVar5[1]) goto LAB_12037933;\r\n    pbVar3 = pbVar3 + 2;\r\n    pcVar5 = pcVar5 + 2;\r\n  } while (bVar1 != 0);\r\n  uVar4 = 0;\r\nLAB_12037938:\r\n  if (uVar4 == 0) {\r\n    *(uint *)((int)param_1 + 0x40c) = *(uint *)((int)param_1 + 0x40c) | 0x400;\r\n  }\r\n  return;\r\n}\r\n\r\n",
+      "file_first32": "5756538bd98b742410568bcbe86fa80800ff76088b0ddc0e1112e8b9d2060085",
+      "ghidra_first32_match": true,
+      "capstone_first_instructions": [
+        {
+          "va": "0x1203784c",
+          "bytes": "57",
+          "mnemonic": "push",
+          "operands": "edi"
+        },
+        {
+          "va": "0x1203784d",
+          "bytes": "56",
+          "mnemonic": "push",
+          "operands": "esi"
+        },
+        {
+          "va": "0x1203784e",
+          "bytes": "53",
+          "mnemonic": "push",
+          "operands": "ebx"
+        },
+        {
+          "va": "0x1203784f",
+          "bytes": "8bd9",
+          "mnemonic": "mov",
+          "operands": "ebx, ecx"
+        },
+        {
+          "va": "0x12037851",
+          "bytes": "8b742410",
+          "mnemonic": "mov",
+          "operands": "esi, dword ptr [esp + 0x10]"
+        },
+        {
+          "va": "0x12037855",
+          "bytes": "56",
+          "mnemonic": "push",
+          "operands": "esi"
+        },
+        {
+          "va": "0x12037856",
+          "bytes": "8bcb",
+          "mnemonic": "mov",
+          "operands": "ecx, ebx"
+        },
+        {
+          "va": "0x12037858",
+          "bytes": "e86fa80800",
+          "mnemonic": "call",
+          "operands": "0x120c20cc"
+        },
+        {
+          "va": "0x1203785d",
+          "bytes": "ff7608",
+          "mnemonic": "push",
+          "operands": "dword ptr [esi + 8]"
+        },
+        {
+          "va": "0x12037860",
+          "bytes": "8b0ddc0e1112",
+          "mnemonic": "mov",
+          "operands": "ecx, dword ptr [0x12110edc]"
+        },
+        {
+          "va": "0x12037866",
+          "bytes": "e8b9d20600",
+          "mnemonic": "call",
+          "operands": "0x120a4b24"
+        }
+      ]
+    },
+    "0x120c20cc": {
+      "boundary": "Function: FUN_120c20cc at 120c20cc\nSignature: undefined __thiscall FUN_120c20cc(void * this, undefined4 * param_1)\nEntry: 120c20cc\nBody: 120c20cc - 120c218d",
+      "decompile": "\r\nvoid __thiscall FUN_120c20cc(void *this,undefined4 *param_1)\r\n\r\n{\r\n  undefined4 uVar1;\r\n  undefined4 uVar2;\r\n  \r\n  *(undefined4 *)((int)this + 4) = *param_1;\r\n  *(undefined4 *)((int)this + 8) = param_1[1];\r\n  *(undefined4 *)((int)this + 0xc) = param_1[2];\r\n  *(undefined4 *)((int)this + 0x10) = param_1[3];\r\n  *(undefined4 *)((int)this + 0x14) = param_1[4];\r\n  *(undefined4 *)((int)this + 0x18) = param_1[5];\r\n  *(undefined4 *)((int)this + 0x1c) = param_1[6];\r\n  *(undefined4 *)((int)this + 0x20) = param_1[7];\r\n  *(undefined4 *)((int)this + 0x24) = param_1[8];\r\n  *(undefined4 *)((int)this + 0x28) = param_1[9];\r\n  *(undefined4 *)((int)this + 0x2c) = param_1[10];\r\n  *(undefined4 *)((int)this + 0x30) = param_1[0xb];\r\n  *(undefined4 *)((int)this + 0x34) = param_1[0xc];\r\n  *(undefined4 *)((int)this + 0x38) = param_1[0xd];\r\n  *(undefined4 *)((int)this + 0x3c) = param_1[0xe];\r\n  uVar1 = param_1[1];\r\n  *(undefined4 *)((int)this + 0x148) = *param_1;\r\n  uVar2 = param_1[2];\r\n  *(undefined4 *)((int)this + 0x14c) = uVar1;\r\n  *(undefined4 *)((int)this + 0x150) = uVar2;\r\n  *(undefined4 *)((int)this + 0x154) = param_1[3];\r\n  *(undefined4 *)((int)this + 0x158) = param_1[4];\r\n  *(undefined4 *)((int)this + 0x15c) = param_1[5];\r\n  *(undefined4 *)((int)this + 0x160) = param_1[6];\r\n  *(undefined4 *)((int)this + 0x164) = param_1[7];\r\n  *(undefined4 *)((int)this + 0x168) = param_1[8];\r\n  *(undefined4 *)((int)this + 0x16c) = param_1[9];\r\n  *(undefined4 *)((int)this + 0x170) = param_1[10];\r\n  *(undefined4 *)((int)this + 0x174) = param_1[0xb];\r\n  *(undefined4 *)((int)this + 0x178) = param_1[0xc];\r\n  uVar1 = param_1[0xe];\r\n  *(undefined4 *)((int)this + 0x17c) = param_1[0xd];\r\n  *(undefined4 *)((int)this + 0x180) = uVar1;\r\n  return;\r\n}\r\n\r\n",
+      "file_first32": "578d41048b5424088b3a89388b7a048978048b7a088978088b7a0c89780c8b7a",
+      "ghidra_first32_match": true,
+      "capstone_first_instructions": [
+        {
+          "va": "0x120c20cc",
+          "bytes": "57",
+          "mnemonic": "push",
+          "operands": "edi"
+        },
+        {
+          "va": "0x120c20cd",
+          "bytes": "8d4104",
+          "mnemonic": "lea",
+          "operands": "eax, [ecx + 4]"
+        },
+        {
+          "va": "0x120c20d0",
+          "bytes": "8b542408",
+          "mnemonic": "mov",
+          "operands": "edx, dword ptr [esp + 8]"
+        },
+        {
+          "va": "0x120c20d4",
+          "bytes": "8b3a",
+          "mnemonic": "mov",
+          "operands": "edi, dword ptr [edx]"
+        },
+        {
+          "va": "0x120c20d6",
+          "bytes": "8938",
+          "mnemonic": "mov",
+          "operands": "dword ptr [eax], edi"
+        },
+        {
+          "va": "0x120c20d8",
+          "bytes": "8b7a04",
+          "mnemonic": "mov",
+          "operands": "edi, dword ptr [edx + 4]"
+        },
+        {
+          "va": "0x120c20db",
+          "bytes": "897804",
+          "mnemonic": "mov",
+          "operands": "dword ptr [eax + 4], edi"
+        },
+        {
+          "va": "0x120c20de",
+          "bytes": "8b7a08",
+          "mnemonic": "mov",
+          "operands": "edi, dword ptr [edx + 8]"
+        },
+        {
+          "va": "0x120c20e1",
+          "bytes": "897808",
+          "mnemonic": "mov",
+          "operands": "dword ptr [eax + 8], edi"
+        },
+        {
+          "va": "0x120c20e4",
+          "bytes": "8b7a0c",
+          "mnemonic": "mov",
+          "operands": "edi, dword ptr [edx + 0xc]"
+        },
+        {
+          "va": "0x120c20e7",
+          "bytes": "89780c",
+          "mnemonic": "mov",
+          "operands": "dword ptr [eax + 0xc], edi"
+        }
+      ]
+    },
+    "0x12037954": {
+      "boundary": "Function: FUN_12037954 at 12037954\nSignature: undefined FUN_12037954(void)\nEntry: 12037954\nBody: 12037954 - 12037b0b",
+      "decompile": "\r\nvoid __fastcall FUN_12037954(void *param_1)\r\n\r\n{\r\n  char cVar1;\r\n  int iVar2;\r\n  undefined4 uVar3;\r\n  char *pcVar4;\r\n  char *pcVar5;\r\n  int iVar6;\r\n  char *pcVar7;\r\n  char *pcVar8;\r\n  int iStack_c;\r\n  \r\n  if ((*(int *)((int)param_1 + 0xa50) != 0) &&\r\n     (*(uint *)((int)param_1 + 0x524) < *(uint *)(DAT_12110f28 + 0x5b0))) {\r\n    iVar2 = *(int *)((int)param_1 + 0xa50) + -1;\r\n    if (0 < iVar2) {\r\n      iStack_c = 0;\r\n      pcVar4 = (char *)((int)param_1 + 0x420);\r\n      pcVar7 = (char *)((int)param_1 + 0x528);\r\n      iVar6 = 0;\r\n      pcVar8 = pcVar7;\r\n      pcVar5 = pcVar4;\r\n      do {\r\n        do {\r\n          cVar1 = *pcVar7;\r\n          pcVar7 = pcVar7 + 1;\r\n          *pcVar4 = cVar1;\r\n          pcVar4 = pcVar4 + 1;\r\n        } while (cVar1 != '\\0');\r\n        *(undefined4 *)(iStack_c + 0x524 + (int)param_1) =\r\n             *(undefined4 *)(iStack_c + 0x62c + (int)param_1);\r\n        iStack_c = iStack_c + 0x108;\r\n        pcVar4 = pcVar5 + 0x108;\r\n        pcVar7 = pcVar8 + 0x108;\r\n        iVar6 = iVar6 + 1;\r\n        iVar2 = *(int *)((int)param_1 + 0xa50) + -1;\r\n        pcVar8 = pcVar7;\r\n        pcVar5 = pcVar4;\r\n      } while (iVar6 < iVar2);\r\n    }\r\n    *(int *)((int)param_1 + 0xa50) = iVar2;\r\n  }\r\n  if (*(int *)((int)param_1 + 0xa60) == 0) {\r\n    iVar2 = *(int *)(*(int *)((int)param_1 + 0xa5c) + 400 + *(int *)((int)param_1 + 0x24) * 4);\r\n    *(int *)((int)param_1 + 0x2b4) = iVar2;\r\n    *(undefined4 *)((int)param_1 + 0x410) = *(undefined4 *)(iVar2 + 0x24);\r\n    *(undefined4 *)((int)param_1 + 0x414) = *(undefined4 *)(iVar2 + 0x28);\r\n    *(undefined4 *)((int)param_1 + 0x404) = *(undefined4 *)((int)param_1 + 0x18);\r\n    *(undefined4 *)((int)param_1 + 0x408) = *(undefined4 *)((int)param_1 + 0x1c);\r\n    FUN_1203766c(param_1,*(int *)((int)param_1 + 0x24));\r\n    FUN_120371d4((int)param_1);\r\n    iVar2 = *(int *)((int)param_1 + 0x18) / 0xc;\r\n    *(int *)((int)param_1 + 0x3c0) = iVar2;\r\n    iVar6 = *(int *)((int)param_1 + 0x1c) / 9;\r\n    *(int *)((int)param_1 + 0x3c4) = iVar6;\r\n    *(int *)((int)param_1 + 0x3cc) = iVar2;\r\n    *(int *)((int)param_1 + 0x3d0) = iVar6;\r\n    if ((*(uint *)((int)param_1 + 0x14) & 0xc0) == 0) {\r\n      *(undefined4 *)((int)param_1 + 0x418) = 0xffffff;\r\n    }\r\n    else {\r\n      if ((*(uint *)((int)param_1 + 0x14) & 0x40) == 0) {\r\n        uVar3 = 0xff1010;\r\n      }\r\n      else {\r\n        uVar3 = 0x20bb20;\r\n      }\r\n      *(undefined4 *)((int)param_1 + 0x418) = uVar3;\r\n    }\r\n  }\r\n  return;\r\n}\r\n\r\n",
+      "file_first32": "555383ec108bd98b83500a000085c00f84dc0000008b2d280f11128b93240500",
+      "ghidra_first32_match": true,
+      "capstone_first_instructions": [
+        {
+          "va": "0x12037954",
+          "bytes": "55",
+          "mnemonic": "push",
+          "operands": "ebp"
+        },
+        {
+          "va": "0x12037955",
+          "bytes": "53",
+          "mnemonic": "push",
+          "operands": "ebx"
+        },
+        {
+          "va": "0x12037956",
+          "bytes": "83ec10",
+          "mnemonic": "sub",
+          "operands": "esp, 0x10"
+        },
+        {
+          "va": "0x12037959",
+          "bytes": "8bd9",
+          "mnemonic": "mov",
+          "operands": "ebx, ecx"
+        },
+        {
+          "va": "0x1203795b",
+          "bytes": "8b83500a0000",
+          "mnemonic": "mov",
+          "operands": "eax, dword ptr [ebx + 0xa50]"
+        },
+        {
+          "va": "0x12037961",
+          "bytes": "85c0",
+          "mnemonic": "test",
+          "operands": "eax, eax"
+        },
+        {
+          "va": "0x12037963",
+          "bytes": "0f84dc000000",
+          "mnemonic": "je",
+          "operands": "0x12037a45"
+        },
+        {
+          "va": "0x12037969",
+          "bytes": "8b2d280f1112",
+          "mnemonic": "mov",
+          "operands": "ebp, dword ptr [0x12110f28]"
+        }
+      ]
+    },
+    "0x120371d4": {
+      "boundary": "Function: FUN_120371d4 at 120371d4\nSignature: undefined __fastcall FUN_120371d4(int param_1)\nEntry: 120371d4\nBody: 120371d4 - 12037362",
+      "decompile": "\r\nvoid __fastcall FUN_120371d4(int param_1)\r\n\r\n{\r\n  int iVar1;\r\n  uint uVar2;\r\n  int iVar3;\r\n  uint uVar4;\r\n  uint uVar5;\r\n  int iVar6;\r\n  \r\n  iVar3 = *(int *)(param_1 + 0x2a8) + *(int *)(param_1 + 0x20);\r\n  iVar6 = *(int *)(*(int *)(param_1 + 0x2b4) + 0x14);\r\n  uVar2 = (uint)*(ushort *)(iVar6 + iVar3 * 8);\r\n  *(uint *)(param_1 + 0x294) = uVar2;\r\n  uVar5 = (uint)*(ushort *)(iVar6 + 2 + iVar3 * 8);\r\n  *(uint *)(param_1 + 0x298) = uVar5;\r\n  *(uint *)(param_1 + 0x3d4) =\r\n       (uint)*(ushort *)(*(int *)(param_1 + 0x2b4) + 4) * *(int *)(param_1 + 0x20) + uVar2;\r\n  *(uint *)(param_1 + 0x3d8) = *(int *)(param_1 + 0x2ac) + uVar5;\r\n  uVar5 = (uint)*(ushort *)(iVar6 + 4 + iVar3 * 8);\r\n  *(uint *)(param_1 + 0x29c) = uVar5;\r\n  iVar1 = *(int *)(param_1 + 0x2b4);\r\n  *(uint *)(param_1 + 0x2a0) = (uint)*(ushort *)(iVar6 + 6 + iVar3 * 8);\r\n  if ((*(uint *)(param_1 + 0x40c) & 0x200) == 0) {\r\n    *(uint *)(param_1 + 0x3f4) =\r\n         (*(int *)(param_1 + 0x18) - (uint)*(ushort *)(iVar1 + 0x10)) + uVar2;\r\n  }\r\n  else {\r\n    *(uint *)(param_1 + 0x3f4) =\r\n         ((*(int *)(param_1 + 0x18) - uVar5) + (uint)*(ushort *)(iVar1 + 0x10)) - uVar2;\r\n  }\r\n  iVar3 = *(int *)(param_1 + 0x2a4) + *(int *)(param_1 + 0x20);\r\n  *(uint *)(param_1 + 0x3f8) =\r\n       (*(int *)(param_1 + 0x1c) - (uint)*(ushort *)(iVar1 + 0x12)) + *(int *)(param_1 + 0x298);\r\n  *(uint *)(param_1 + 0x3dc) = *(int *)(param_1 + 0x3d4) + uVar5;\r\n  *(int *)(param_1 + 0x3e0) = *(int *)(param_1 + 0x3d8) + *(int *)(param_1 + 0x2a0);\r\n  iVar6 = *(int *)(*(int *)(param_1 + 0x2b4) + 0x20);\r\n  uVar2 = (uint)*(ushort *)(iVar6 + iVar3 * 8);\r\n  *(uint *)(param_1 + 0x294) = uVar2;\r\n  uVar4 = (uint)*(ushort *)(iVar6 + 2 + iVar3 * 8);\r\n  *(uint *)(param_1 + 0x298) = uVar4;\r\n  *(uint *)(param_1 + 0x3e4) =\r\n       (uint)*(ushort *)(*(int *)(param_1 + 0x2b4) + 0x18) * *(int *)(param_1 + 0x20) + uVar2;\r\n  *(uint *)(param_1 + 1000) = uVar4 + *(int *)(param_1 + 0x2b0);\r\n  uVar5 = (uint)*(ushort *)(iVar6 + 4 + iVar3 * 8);\r\n  *(uint *)(param_1 + 0x29c) = uVar5;\r\n  *(uint *)(param_1 + 0x2a0) = (uint)*(ushort *)(iVar6 + 6 + iVar3 * 8);\r\n  iVar6 = *(int *)(param_1 + 0x18) - (uint)*(ushort *)(*(int *)(param_1 + 0x2b4) + 0x1c);\r\n  *(uint *)(param_1 + 0x3fc) = iVar6 + uVar2;\r\n  *(uint *)(param_1 + 0x400) =\r\n       (*(int *)(param_1 + 0x1c) - (uint)*(ushort *)(*(int *)(param_1 + 0x2b4) + 0x1e)) + uVar4;\r\n  if ((*(uint *)(param_1 + 0x40c) & 0x200) != 0) {\r\n    *(uint *)(param_1 + 0x3fc) = iVar6 + -1 + uVar2;\r\n  }\r\n  *(uint *)(param_1 + 0x3ec) = *(int *)(param_1 + 0x3e4) + uVar5;\r\n  *(int *)(param_1 + 0x3f0) = *(int *)(param_1 + 1000) + *(int *)(param_1 + 0x2a0);\r\n  return;\r\n}\r\n\r\n",
+      "file_first32": "575655538bd98bb3b40200008b93a80200000353208b4e140fb704d189839402",
+      "ghidra_first32_match": true,
+      "capstone_first_instructions": [
+        {
+          "va": "0x120371d4",
+          "bytes": "57",
+          "mnemonic": "push",
+          "operands": "edi"
+        },
+        {
+          "va": "0x120371d5",
+          "bytes": "56",
+          "mnemonic": "push",
+          "operands": "esi"
+        },
+        {
+          "va": "0x120371d6",
+          "bytes": "55",
+          "mnemonic": "push",
+          "operands": "ebp"
+        },
+        {
+          "va": "0x120371d7",
+          "bytes": "53",
+          "mnemonic": "push",
+          "operands": "ebx"
+        },
+        {
+          "va": "0x120371d8",
+          "bytes": "8bd9",
+          "mnemonic": "mov",
+          "operands": "ebx, ecx"
+        },
+        {
+          "va": "0x120371da",
+          "bytes": "8bb3b4020000",
+          "mnemonic": "mov",
+          "operands": "esi, dword ptr [ebx + 0x2b4]"
+        },
+        {
+          "va": "0x120371e0",
+          "bytes": "8b93a8020000",
+          "mnemonic": "mov",
+          "operands": "edx, dword ptr [ebx + 0x2a8]"
+        },
+        {
+          "va": "0x120371e6",
+          "bytes": "035320",
+          "mnemonic": "add",
+          "operands": "edx, dword ptr [ebx + 0x20]"
+        },
+        {
+          "va": "0x120371e9",
+          "bytes": "8b4e14",
+          "mnemonic": "mov",
+          "operands": "ecx, dword ptr [esi + 0x14]"
+        },
+        {
+          "va": "0x120371ec",
+          "bytes": "0fb704d1",
+          "mnemonic": "movzx",
+          "operands": "eax, word ptr [ecx + edx*8]"
+        }
+      ]
+    },
+    "0x120c86b8": {
+      "boundary": "Function: FUN_120c86b8 at 120c86b8\nSignature: undefined __fastcall FUN_120c86b8(void * param_1)\nEntry: 120c86b8\nBody: 120c86b8 - 120c8e66",
+      "decompile": "\r\nvoid __fastcall FUN_120c86b8(void *param_1)\r\n\r\n{\r\n  char cVar1;\r\n  int *piVar2;\r\n  int iVar3;\r\n  char *pcVar4;\r\n  undefined4 uVar5;\r\n  int iVar6;\r\n  uint uVar7;\r\n  char *pcVar8;\r\n  bool bVar9;\r\n  ushort in_FPUControlWord;\r\n  int local_27c;\r\n  int local_278;\r\n  undefined4 local_274;\r\n  undefined4 local_270;\r\n  int local_26c;\r\n  undefined4 local_268;\r\n  char local_264 [260];\r\n  size_t local_160;\r\n  char local_15c [260];\r\n  int local_58;\r\n  uint local_54;\r\n  char local_50 [12];\r\n  int local_44;\r\n  uint local_34;\r\n  int local_2c;\r\n  void *local_10;\r\n  undefined1 *puStack_c;\r\n  undefined4 local_8;\r\n  \r\n  local_8 = 0xffffffff;\r\n  puStack_c = &LAB_120f4188;\r\n  local_10 = ExceptionList;\r\n  piVar2 = *(int **)((int)param_1 + 0x418);\r\n  ExceptionList = &local_10;\r\n  if (piVar2 != (int *)0x0) {\r\n    ExceptionList = &local_10;\r\n    if ((piVar2[5] & 0x12U) != 0) {\r\n      ExceptionList = &local_10;\r\n      (**(code **)(*piVar2 + 0x10))(0xffffffff,0);\r\n    }\r\n    *(undefined4 *)((int)param_1 + 0x418) = 0;\r\n  }\r\n  (**(code **)(*DAT_12110f48 + 4))(&local_27c);\r\n  *(int *)((int)param_1 + 0x590) = local_27c;\r\n  *(int *)((int)param_1 + 0x594) = local_278;\r\n  FUN_1202eb44(&DAT_12111360,&local_274,local_27c,local_278);\r\n  *(undefined4 *)((int)param_1 + 0x580) = local_274;\r\n  *(undefined4 *)((int)param_1 + 0x584) = local_270;\r\n  FUN_1202eaf4(&DAT_12111360,&local_26c,*(int *)((int)param_1 + 0x590),\r\n               *(int *)((int)param_1 + 0x594));\r\n  *(int *)((int)param_1 + 0x588) = local_26c;\r\n  *(undefined4 *)((int)param_1 + 0x58c) = local_268;\r\n  FUN_120c29dc();\r\n  if ((((((*(char *)(DAT_12110cd0 + 0x951) != '\\0') || (*(int *)(DAT_12110bec + 0x198) != 0)) ||\r\n        (*(char *)(DAT_12110eb0 + 0x25) != '\\0')) ||\r\n       ((*(char *)(DAT_12110ecc + 4) != '\\0' || (iVar3 = FUN_12036b98(), iVar3 != 0)))) ||\r\n      (*(int *)((int)DAT_1211099c + 0xc) != 0)) || (*(int *)(DAT_12110ce0 + 0x68) != -1)) {\r\n    FUN_12034f30(DAT_121112fc);\r\n    FUN_12035168(DAT_121112f8);\r\n    ExceptionList = local_10;\r\n    return;\r\n  }\r\n  iVar3 = FUN_1203bd5c(DAT_12110950,*(int *)((int)param_1 + 0x590),*(int *)((int)param_1 + 0x594));\r\n  if (iVar3 != 0) {\r\n    FUN_1203bdd8(DAT_12110950,*(int *)((int)param_1 + 0x590),*(int *)((int)param_1 + 0x594));\r\n    FUN_12034f30(DAT_121112fc);\r\n    FUN_12035168(DAT_121112f8);\r\n    ExceptionList = local_10;\r\n    return;\r\n  }\r\n  if ((*(int *)(DAT_12106b60 + 0x8c) == 0) && (*(int *)(DAT_12110ed4 + 0x13c) != 0)) {\r\n    FUN_12034f30(DAT_121112fc);\r\n    FUN_12035168(DAT_121112f8);\r\n    iVar3 = (**(code **)(*DAT_12110f48 + 0xc))(0x1d);\r\n    if (iVar3 != 0) {\r\n      FUN_120a1440(DAT_12110ed4);\r\n    }\r\n    iVar3 = (**(code **)(*DAT_12110f48 + 0xc))(0x1e);\r\n    if (iVar3 != 0) {\r\n      FUN_120a13a0(DAT_12110ed4);\r\n    }\r\n    ExceptionList = local_10;\r\n    return;\r\n  }\r\n  iVar3 = FUN_120c2554((int)param_1);\r\n  if (iVar3 == 0) {\r\n    FUN_120c26fc();\r\n  }\r\n  iVar3 = (**(code **)(*DAT_12110f48 + 0xc))(0x1f);\r\n  if ((iVar3 != 0) && (*DAT_12110924 == 0)) {\r\n    FUN_120c277c((int)param_1);\r\n  }\r\n  if (((*(int *)((int)param_1 + 0x41c) == 0) || (iVar3 = FUN_120c44d0((int)param_1), iVar3 != 0)) &&\r\n     (*(int *)((int)param_1 + 0x420) == 0)) {\r\n    iVar3 = FUN_1204c568(DAT_1211099c);\r\n    if ((iVar3 != 0) || (iVar3 = FUN_1203efa4(DAT_12110ec4), iVar3 != 0)) {\r\n      FUN_12034f30(DAT_121112fc);\r\n      FUN_12035168(DAT_121112f8);\r\n      ExceptionList = local_10;\r\n      return;\r\n    }\r\n    if (*(int *)((int)param_1 + 0x41c) != 0) {\r\n      FUN_120c7f30(param_1);\r\n    }\r\n    iVar3 = FUN_1202e308(&DAT_12111360,*(undefined4 *)((int)param_1 + 0x588),\r\n                         *(undefined4 *)((int)param_1 + 0x58c));\r\n    *(int *)((int)param_1 + 0x418) = iVar3;\r\n    if (iVar3 == 0) {\r\n      iVar3 = *(int *)((int)param_1 + 0x6f0);\r\n      if (iVar3 == 0) {\r\n        iVar3 = (**(code **)(*DAT_12110f48 + 0x5c))();\r\n        if ((iVar3 == 0) && (iVar3 = (**(code **)(*DAT_12110f48 + 0x44))(), iVar3 == 0)) {\r\n          iVar3 = *(int *)((int)param_1 + 0x6f0);\r\n        }\r\n        else {\r\n          uVar5 = (**(code **)(*DAT_12110f48 + 0x44))();\r\n          FUN_120c7358(param_1,1,*(undefined4 *)((int)param_1 + 0x588),\r\n                       *(undefined4 *)((int)param_1 + 0x58c),uVar5);\r\n          iVar3 = *(int *)((int)param_1 + 0x6f0);\r\n        }\r\n      }\r\n      if ((iVar3 == 1) || (iVar3 == 2)) {\r\n        FUN_120c8434(param_1);\r\n      }\r\n      FUN_12035168(DAT_121112f8);\r\n      FUN_12034f30(DAT_121112fc);\r\n    }\r\n    else {\r\n      pcVar8 = local_264;\r\n      pcVar4 = (char *)(iVar3 + 0x44);\r\n      do {\r\n        cVar1 = *pcVar4;\r\n        pcVar4 = pcVar4 + 1;\r\n        *pcVar8 = cVar1;\r\n        pcVar8 = pcVar8 + 1;\r\n      } while (cVar1 != '\\0');\r\n      uVar7 = *(uint *)(*(int *)((int)param_1 + 0x418) + 0x14) & 0x3e;\r\n      if (uVar7 == 2) {\r\n        FUN_120c2fb0(param_1,local_264,*(int *)((int)param_1 + 0x418));\r\n        uVar7 = *(uint *)(*(int *)((int)param_1 + 0x418) + 0x14) & 0x3e;\r\n      }\r\n      if (uVar7 == 2) {\r\n        FUN_120c80a4(param_1);\r\n        if (((*(int *)((int)param_1 + 0x41c) != 0) &&\r\n            (iVar3 = *(int *)(*(int *)((int)param_1 + 0x418) + 4),\r\n            iVar6 = FUN_120c54dc((int)param_1), iVar3 != iVar6)) &&\r\n           (*(int *)(DAT_12110f28 + 0x6f0) == 0)) {\r\n          if (*(int *)((int)param_1 + 0x6e8) == 3) {\r\n            uVar7 = FUN_120c54dc((int)param_1);\r\n            if (((int)uVar7 < 0) || (*(int *)((int)param_1 + 0x3e0) <= (int)uVar7)) {\r\n              bVar9 = false;\r\n            }\r\n            else {\r\n              local_58 = **(int **)((int)param_1 + 0x3dc);\r\n              local_54 = (uint)('\\x01' << ((byte)uVar7 & 7) & *(byte *)(local_58 + (uVar7 >> 3)));\r\n              bVar9 = local_54 != 0;\r\n            }\r\n            if (bVar9) {\r\n              iVar3 = *(int *)(*(int *)((int)param_1 + 0x3d8) + uVar7 * 4);\r\n            }\r\n            else {\r\n              iVar3 = 0;\r\n            }\r\n            iVar6 = *(int *)(iVar3 + 0x3c0) - *(int *)(*(int *)((int)param_1 + 0x418) + 0x3c0);\r\n            iVar3 = *(int *)(iVar3 + 0x3c4) - *(int *)(*(int *)((int)param_1 + 0x418) + 0x3c4);\r\n            local_44 = iVar6 * iVar6 + iVar3 * iVar3;\r\n            local_34 = in_FPUControlWord | 0xc00;\r\n            local_2c = (int)ROUND(SQRT((float10)local_44));\r\n          }\r\n          iVar3 = FUN_120c54dc((int)param_1);\r\n          FUN_1201e660(DAT_12110efc,iVar3);\r\n          FUN_120e692a(local_50,&DAT_12133650);\r\n          FUN_12034fa8(DAT_121112fc,local_50);\r\n          FUN_12035168(DAT_121112f8);\r\n          (**(code **)(*DAT_12110d9c + 8))(local_264,1);\r\n          if (*(int *)((int)param_1 + 0x424) == 0x13) {\r\n            FUN_120c7358(param_1,0,0,0,0);\r\n          }\r\n          ExceptionList = local_10;\r\n          return;\r\n        }\r\n      }\r\n      else if (uVar7 == 8) {\r\n        FUN_120c83cc(param_1);\r\n      }\r\n      else if (uVar7 == 0x20) {\r\n        FUN_120c8364(param_1);\r\n      }\r\n      else if (uVar7 == 0x10) {\r\n        FUN_120c8278(param_1);\r\n        FUN_12034f30(DAT_121112fc);\r\n        uVar7 = *(uint *)(*(int *)((int)param_1 + 0x418) + 0x14);\r\n        if (((((uVar7 & 0x100) != 0) && ((uVar7 & 0x200) == 0)) && ((uVar7 & 0x400) == 0)) &&\r\n           (local_264[0] != '\\0')) {\r\n          pcVar8 = local_264;\r\n          local_160 = 0;\r\n          while (local_264[0] != '\\0') {\r\n            pcVar8 = pcVar8 + 1;\r\n            local_160 = local_160 + 1;\r\n            local_264[0] = *pcVar8;\r\n          }\r\n          if (0x103 < (int)local_160) {\r\n            local_160 = 0x103;\r\n          }\r\n          if (local_160 != 0) {\r\n            _strncpy(local_15c,local_264,local_160);\r\n          }\r\n          local_15c[local_160] = '\\0';\r\n          local_8 = 0;\r\n          FUN_12034cdc(DAT_121112f8);\r\n          ExceptionList = local_10;\r\n          return;\r\n        }\r\n      }\r\n      FUN_12034f30(DAT_121112fc);\r\n      FUN_12035168(DAT_121112f8);\r\n      (**(code **)(*DAT_12110d9c + 8))(local_264,1);\r\n    }\r\n    ExceptionList = local_10;\r\n    return;\r\n  }\r\n  FUN_120292c4(DAT_121103c4,0x18);\r\n  FUN_12034f30(DAT_121112fc);\r\n  FUN_12035168(DAT_121112f8);\r\n  if (*(int *)(DAT_12106a90 + 0x8c) != 0) {\r\n    iVar3 = FUN_1202e308(&DAT_12111360,*(undefined4 *)((int)param_1 + 0x588),\r\n                         *(undefined4 *)((int)param_1 + 0x58c));\r\n    *(int *)((int)param_1 + 0x418) = iVar3;\r\n  }\r\n  ExceptionList = local_10;\r\n  return;\r\n}\r\n\r\n",
+      "file_first32": "558bec6aff6888410f1264a100000000506489250000000081ec7c0200008965",
+      "ghidra_first32_match": true,
+      "capstone_first_instructions": [
+        {
+          "va": "0x120c86b8",
+          "bytes": "55",
+          "mnemonic": "push",
+          "operands": "ebp"
+        },
+        {
+          "va": "0x120c86b9",
+          "bytes": "8bec",
+          "mnemonic": "mov",
+          "operands": "ebp, esp"
+        },
+        {
+          "va": "0x120c86bb",
+          "bytes": "6aff",
+          "mnemonic": "push",
+          "operands": "-1"
+        },
+        {
+          "va": "0x120c86bd",
+          "bytes": "6888410f12",
+          "mnemonic": "push",
+          "operands": "0x120f4188"
+        },
+        {
+          "va": "0x120c86c2",
+          "bytes": "64a100000000",
+          "mnemonic": "mov",
+          "operands": "eax, dword ptr fs:[0]"
+        },
+        {
+          "va": "0x120c86c8",
+          "bytes": "50",
+          "mnemonic": "push",
+          "operands": "eax"
+        },
+        {
+          "va": "0x120c86c9",
+          "bytes": "64892500000000",
+          "mnemonic": "mov",
+          "operands": "dword ptr fs:[0], esp"
+        },
+        {
+          "va": "0x120c86d0",
+          "bytes": "81ec7c020000",
+          "mnemonic": "sub",
+          "operands": "esp, 0x27c"
+        }
+      ]
+    },
+    "0x120c7358": {
+      "boundary": "Function: FUN_120c7358 at 120c7358\nSignature: undefined __thiscall FUN_120c7358(void * this, undefined4 param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4)\nEntry: 120c7358\nBody: 120c7358 - 120c7382",
+      "decompile": "\r\nvoid __thiscall\r\nFUN_120c7358(void *this,undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)\r\n\r\n{\r\n  *(undefined4 *)((int)this + 0x424) = param_1;\r\n  *(undefined4 *)((int)this + 0x428) = param_2;\r\n  *(undefined4 *)((int)this + 0x42c) = param_3;\r\n  *(undefined4 *)((int)this + 0x430) = param_4;\r\n  return;\r\n}\r\n\r\n",
+      "file_first32": "8b5424048b4424108991240400008b5424088991280400008b54240c89912c04",
+      "ghidra_first32_match": true,
+      "capstone_first_instructions": [
+        {
+          "va": "0x120c7358",
+          "bytes": "8b542404",
+          "mnemonic": "mov",
+          "operands": "edx, dword ptr [esp + 4]"
+        },
+        {
+          "va": "0x120c735c",
+          "bytes": "8b442410",
+          "mnemonic": "mov",
+          "operands": "eax, dword ptr [esp + 0x10]"
+        },
+        {
+          "va": "0x120c7360",
+          "bytes": "899124040000",
+          "mnemonic": "mov",
+          "operands": "dword ptr [ecx + 0x424], edx"
+        },
+        {
+          "va": "0x120c7366",
+          "bytes": "8b542408",
+          "mnemonic": "mov",
+          "operands": "edx, dword ptr [esp + 8]"
+        },
+        {
+          "va": "0x120c736a",
+          "bytes": "899128040000",
+          "mnemonic": "mov",
+          "operands": "dword ptr [ecx + 0x428], edx"
+        },
+        {
+          "va": "0x120c7370",
+          "bytes": "8b54240c",
+          "mnemonic": "mov",
+          "operands": "edx, dword ptr [esp + 0xc]"
+        }
+      ]
+    },
+    "0x120c54dc": {
+      "boundary": "Function: FUN_120c54dc at 120c54dc\nSignature: undefined4 __fastcall FUN_120c54dc(int param_1)\nEntry: 120c54dc\nBody: 120c54dc - 120c558e",
+      "decompile": "\r\nundefined4 __fastcall FUN_120c54dc(int param_1)\r\n\r\n{\r\n  uint uVar1;\r\n  bool bVar2;\r\n  \r\n  uVar1 = *(uint *)(param_1 + 0x434);\r\n  if (uVar1 != 0xffffffff) {\r\n    if (((int)uVar1 < 0) || (*(int *)(param_1 + 0x3f0) <= (int)uVar1)) {\r\n      bVar2 = false;\r\n    }\r\n    else {\r\n      bVar2 = ('\\x01' << ((byte)uVar1 & 7) & *(byte *)(**(int **)(param_1 + 0x3ec) + (uVar1 >> 3)))\r\n              != 0;\r\n    }\r\n    if (bVar2) {\r\n      return *(undefined4 *)(*(int *)(param_1 + 1000) + 0x108 + *(int *)(param_1 + 0x434) * 0x10c);\r\n    }\r\n  }\r\n  return 0xffffffff;\r\n}\r\n\r\n",
+      "file_first32": "558bec83ec1c897dec8975e8895de48bf98b873404000083f8ff745485c07c08",
+      "ghidra_first32_match": true,
+      "capstone_first_instructions": [
+        {
+          "va": "0x120c54dc",
+          "bytes": "55",
+          "mnemonic": "push",
+          "operands": "ebp"
+        },
+        {
+          "va": "0x120c54dd",
+          "bytes": "8bec",
+          "mnemonic": "mov",
+          "operands": "ebp, esp"
+        },
+        {
+          "va": "0x120c54df",
+          "bytes": "83ec1c",
+          "mnemonic": "sub",
+          "operands": "esp, 0x1c"
+        },
+        {
+          "va": "0x120c54e2",
+          "bytes": "897dec",
+          "mnemonic": "mov",
+          "operands": "dword ptr [ebp - 0x14], edi"
+        },
+        {
+          "va": "0x120c54e5",
+          "bytes": "8975e8",
+          "mnemonic": "mov",
+          "operands": "dword ptr [ebp - 0x18], esi"
+        },
+        {
+          "va": "0x120c54e8",
+          "bytes": "895de4",
+          "mnemonic": "mov",
+          "operands": "dword ptr [ebp - 0x1c], ebx"
+        },
+        {
+          "va": "0x120c54eb",
+          "bytes": "8bf9",
+          "mnemonic": "mov",
+          "operands": "edi, ecx"
+        },
+        {
+          "va": "0x120c54ed",
+          "bytes": "8b8734040000",
+          "mnemonic": "mov",
+          "operands": "eax, dword ptr [edi + 0x434]"
+        },
+        {
+          "va": "0x120c54f3",
+          "bytes": "83f8ff",
+          "mnemonic": "cmp",
+          "operands": "eax, -1"
+        },
+        {
+          "va": "0x120c54f6",
+          "bytes": "7454",
+          "mnemonic": "je",
+          "operands": "0x120c554c"
+        },
+        {
+          "va": "0x120c54f8",
+          "bytes": "85c0",
+          "mnemonic": "test",
+          "operands": "eax, eax"
+        },
+        {
+          "va": "0x120c54fa",
+          "bytes": "7c08",
+          "mnemonic": "jl",
+          "operands": "0x120c5504"
+        }
+      ]
+    },
+    "0x1202eaf4": {
+      "boundary": "Function: FUN_1202eaf4 at 1202eaf4\nSignature: undefined __thiscall FUN_1202eaf4(void * this, int * param_1, int param_2, int param_3)\nEntry: 1202eaf4\nBody: 1202eaf4 - 1202eb42",
+      "decompile": "\r\n/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */\r\n\r\nvoid __thiscall FUN_1202eaf4(void *this,int *param_1,int param_2,int param_3)\r\n\r\n{\r\n  if ((DAT_12110450 & 1) == 0) {\r\n    DAT_12110450 = DAT_12110450 | 1;\r\n  }\r\n  _DAT_12110454 = (param_2 - *(int *)((int)this + 0x95bc)) + *(int *)((int)this + 0x9590);\r\n  _DAT_12110458 = (param_3 - *(int *)((int)this + 0x95c0)) + *(int *)((int)this + 0x9594);\r\n  *param_1 = _DAT_12110454;\r\n  param_1[1] = _DAT_12110458;\r\n  return;\r\n}\r\n\r\n",
+      "file_first32": "8bc10fb61550041112f6c201750980ca018815500411128b4c24088b54240c2b",
+      "ghidra_first32_match": true,
+      "capstone_first_instructions": [
+        {
+          "va": "0x1202eaf4",
+          "bytes": "8bc1",
+          "mnemonic": "mov",
+          "operands": "eax, ecx"
+        },
+        {
+          "va": "0x1202eaf6",
+          "bytes": "0fb61550041112",
+          "mnemonic": "movzx",
+          "operands": "edx, byte ptr [0x12110450]"
+        },
+        {
+          "va": "0x1202eafd",
+          "bytes": "f6c201",
+          "mnemonic": "test",
+          "operands": "dl, 1"
+        },
+        {
+          "va": "0x1202eb00",
+          "bytes": "7509",
+          "mnemonic": "jne",
+          "operands": "0x1202eb0b"
+        },
+        {
+          "va": "0x1202eb02",
+          "bytes": "80ca01",
+          "mnemonic": "or",
+          "operands": "dl, 1"
+        },
+        {
+          "va": "0x1202eb05",
+          "bytes": "881550041112",
+          "mnemonic": "mov",
+          "operands": "byte ptr [0x12110450], dl"
+        },
+        {
+          "va": "0x1202eb0b",
+          "bytes": "8b4c2408",
+          "mnemonic": "mov",
+          "operands": "ecx, dword ptr [esp + 8]"
+        },
+        {
+          "va": "0x1202eb0f",
+          "bytes": "8b54240c",
+          "mnemonic": "mov",
+          "operands": "edx, dword ptr [esp + 0xc]"
+        }
+      ]
+    }
+  }
+}

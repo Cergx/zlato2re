@@ -1,0 +1,130 @@
+{
+  "case": "l1_3",
+  "pid": 24260,
+  "argv": [
+    "--play",
+    "l1_3",
+    "--output",
+    "C:\\re\\zlato2re\\runs\\movement-port-observe\\l1_3"
+  ],
+  "events": [
+    {
+      "capture": "before",
+      "t": 211429.1504431
+    },
+    {
+      "capture": "kotar-initial",
+      "t": 211429.7581369
+    },
+    {
+      "capture": "kotar-next",
+      "t": 211430.357555
+    },
+    {
+      "capture": "cleared",
+      "t": 211430.9537146
+    },
+    {
+      "capture": "inventory",
+      "t": 211431.6335539
+    },
+    {
+      "capture": "restored",
+      "t": 211432.1346594
+    }
+  ],
+  "callback_errors": [],
+  "desktop_captures": [
+    {
+      "name": "before",
+      "bbox": [
+        159,
+        90,
+        759,
+        541
+      ],
+      "size": [
+        600,
+        451
+      ],
+      "sha256": "f2ff0f72dd235c96e91e9d44c85d47932d3f3a7ff7f0778a1c6e6042bbb2d95b"
+    },
+    {
+      "name": "kotar-initial",
+      "bbox": [
+        159,
+        90,
+        759,
+        541
+      ],
+      "size": [
+        600,
+        451
+      ],
+      "sha256": "537a71804aa2b6aa46f1cf397ff78474f04a0d56d221a679c2a62e729bedf292"
+    },
+    {
+      "name": "kotar-next",
+      "bbox": [
+        159,
+        90,
+        759,
+        541
+      ],
+      "size": [
+        600,
+        451
+      ],
+      "sha256": "e1e53568c39f68e8164c3ba36831f5e07aea2a7bd6bd8dc793238ef5a617b7ac"
+    },
+    {
+      "name": "cleared",
+      "bbox": [
+        159,
+        90,
+        759,
+        541
+      ],
+      "size": [
+        600,
+        451
+      ],
+      "sha256": "f2ff0f72dd235c96e91e9d44c85d47932d3f3a7ff7f0778a1c6e6042bbb2d95b"
+    },
+    {
+      "name": "inventory",
+      "bbox": [
+        159,
+        90,
+        759,
+        541
+      ],
+      "size": [
+        600,
+        451
+      ],
+      "sha256": "c9c94c3503d9b7cbd5be6793e47a69cc799cf835eccfe1defadc732843faa30c"
+    },
+    {
+      "name": "restored",
+      "bbox": [
+        159,
+        90,
+        759,
+        541
+      ],
+      "size": [
+        600,
+        451
+      ],
+      "sha256": "f2ff0f72dd235c96e91e9d44c85d47932d3f3a7ff7f0778a1c6e6042bbb2d95b"
+    }
+  ],
+  "returned_world": [
+    2088,
+    1566
+  ],
+  "returned_entity_id": null,
+  "passed": true,
+  "owned_tk_roots_destroyed": true
+}

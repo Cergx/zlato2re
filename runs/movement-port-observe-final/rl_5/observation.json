@@ -1,0 +1,198 @@
+{
+  "case": "rl_5",
+  "pid": 24060,
+  "argv": [
+    "--play",
+    "rl_5",
+    "--output",
+    "C:\\re\\zlato2re\\runs\\movement-port-observe-final\\rl_5"
+  ],
+  "events": [
+    {
+      "capture": "before",
+      "t": 211600.7575035
+    },
+    {
+      "capture": "camera-only",
+      "t": 211601.3482264
+    },
+    {
+      "capture": "moving",
+      "t": 211601.6664931
+    },
+    {
+      "capture": "arrived",
+      "t": 211603.9475934
+    },
+    {
+      "capture": "inventory",
+      "t": 211604.5339269
+    },
+    {
+      "capture": "restored",
+      "t": 211605.1459414
+    }
+  ],
+  "callback_errors": [],
+  "desktop_captures": [
+    {
+      "name": "before",
+      "bbox": [
+        39,
+        36,
+        1063,
+        804
+      ],
+      "size": [
+        1024,
+        768
+      ],
+      "sha256": "3043e0fdd26309347ce290255999c0fc788fdc9e759a6be9008998e781cacd82",
+      "world": [
+        882,
+        733
+      ],
+      "camera": [
+        176,
+        294
+      ],
+      "status": "RL_5 controlled entity 1: world (882, 733); destination None; idle; camera (176, 294) (independent). Click an outlined captured-corridor cell. No pathfinding/collision/formation or automatic camera following."
+    },
+    {
+      "name": "camera-only",
+      "bbox": [
+        39,
+        36,
+        1063,
+        804
+      ],
+      "size": [
+        1024,
+        768
+      ],
+      "sha256": "ae075e219d9be23f9fb4714d0e8b143681bff917cee8f7cf2f691766681f92e8",
+      "world": [
+        882,
+        733
+      ],
+      "camera": [
+        176,
+        326
+      ],
+      "status": "RL_5 controlled entity 1: world (882, 733); destination None; idle; camera (176, 326) (independent). Click an outlined captured-corridor cell. No pathfinding/collision/formation or automatic camera following."
+    },
+    {
+      "name": "moving",
+      "bbox": [
+        39,
+        36,
+        1063,
+        804
+      ],
+      "size": [
+        1024,
+        768
+      ],
+      "sha256": "1cc0028c1b1f085281c079f0f62ad2e3e6fcd8c5710b2cf093b65c0d303632ff",
+      "world": [
+        867,
+        724
+      ],
+      "camera": [
+        176,
+        326
+      ],
+      "status": "RL_5 controlled entity 1: world (867, 724); destination (57, 69); moving; camera (176, 326) (independent). Click an outlined captured-corridor cell. No pathfinding/collision/formation or automatic camera following."
+    },
+    {
+      "name": "arrived",
+      "bbox": [
+        39,
+        36,
+        1063,
+        804
+      ],
+      "size": [
+        1024,
+        768
+      ],
+      "sha256": "48ca864b9c3112f5c53f235835518cc26cbfa00fae1ace804c7f88ba42d19f20",
+      "world": [
+        690,
+        625
+      ],
+      "camera": [
+        176,
+        326
+      ],
+      "status": "RL_5 controlled entity 1: world (690, 625); destination (57, 69); idle; camera (176, 326) (independent). Click an outlined captured-corridor cell. No pathfinding/collision/formation or automatic camera following."
+    },
+    {
+      "name": "inventory",
+      "bbox": [
+        39,
+        36,
+        1063,
+        804
+      ],
+      "size": [
+        1024,
+        768
+      ],
+      "sha256": "648be45931de2b645bf3afb4a21978cd111dee85494ea4f45e4cccecab4f10ea",
+      "world": [
+        690,
+        625
+      ],
+      "camera": [
+        176,
+        326
+      ],
+      "status": "RL_5 controlled entity 1: world (690, 625); destination (57, 69); idle; camera (176, 326) (independent). Click an outlined captured-corridor cell. No pathfinding/collision/formation or automatic camera following."
+    },
+    {
+      "name": "restored",
+      "bbox": [
+        39,
+        36,
+        1063,
+        804
+      ],
+      "size": [
+        1024,
+        768
+      ],
+      "sha256": "48ca864b9c3112f5c53f235835518cc26cbfa00fae1ace804c7f88ba42d19f20",
+      "world": [
+        690,
+        625
+      ],
+      "camera": [
+        176,
+        326
+      ],
+      "status": "RL_5 controlled entity 1: world (690, 625); destination (57, 69); idle; camera (176, 326) (independent). Click an outlined captured-corridor cell. No pathfinding/collision/formation or automatic camera following."
+    }
+  ],
+  "ground_input": {
+    "client": [
+      512,
+      300
+    ],
+    "world_from_camera": [
+      688,
+      626
+    ],
+    "target_cell": [
+      57,
+      69
+    ]
+  },
+  "returned_world": [
+    690,
+    625
+  ],
+  "returned_entity_id": 1,
+  "passed": true,
+  "owned_tk_roots_destroyed": true
+}

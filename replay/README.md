@@ -55,9 +55,47 @@ that case unsupported and retains its last supported display, not native parity.
 Native audio/linked-object cleanup, Server VM execution, and player/quest/save
 state effects are not implemented by this presentation model.
 
-### PORT_ONLY viewport pan
+### Native-supported RL_5 direct movement
 
-The viewer has four separate pan buttons and `H/J/K/L` keyboard controls.
+```text
+python -m replay.input_play --play rl_5 --output runs/<run-id>/movement
+```
+
+This mode initializes the measured slot1/RL_5 scenario, not a general save
+loader. Native Server player record 0 identifies registered entity **1**;
+the Client selected-entity ID independently joins that same reference.
+`ground_movement.GroundMovement` owns its floating world position and destination.
+It does not use the debug `Player.step()` path or move an image in screen space.
+
+Left-click an outlined captured-corridor cell to issue a ground destination.
+The native screen-to-world transform adds the independent camera origin before
+12x9 cell conversion. The direct-segment implementation uses the measured
+53ms tick, anisotropic profile `(5.8333335, 5.0)`, float32 accumulation and
+native nearest-segment-stop behavior. It does not invent an exact floating
+cell-center snap. The recorded command to `(57,69)` moves entity 1 from
+integer world `(882,733)` to `(690,625)`; the final float remains
+`(690.5253295898438,625.2953491210938)`. All 30 retained processed-tick samples
+match the port's integer and floating positions. This comparison aligns actor
+ticks, not mouse/network/frame latency.
+
+Default scale is 1; `--scale 2` reduces the display while preserving the world
+coordinate transform. The world viewport is 1024x720 inside a 1024x768 frame,
+not the other modes' central-80% enlarged crop. `H/J/K/L` and pan buttons move
+the camera only. Their manual 16-world-pixel step is PORT_ONLY; automatic native
+camera following is not implemented. Arrow debug nudges are disabled here.
+
+Targets outside the captured corridor are rejected. Pathfinding, collision
+avoidance, formation, other actors' simulation, combat, travel, native walk/idle
+animation and full slot-save reconstruction remain unsupported. The small
+character-generator UI image is an explicitly limited visual proxy, **not**
+native world appearance or identity proof. Corridor outlines are port input
+hints; HUD art and inventory remain the existing static PORT_ONLY previews.
+The native contract and comparison samples are preserved in
+`evidence/scenarios/slot1-rl5-movement.json`.
+
+### PORT_ONLY viewport pan in other modes
+
+The non-RL_5 modes have four separate pan buttons and `H/J/K/L` keyboard controls.
 They apply a bounded central-80% crop resized with nearest-neighbour
 interpolation after terrain, resource actors, and the viewer-designated port
 sprite have been composed. The crop applies one transform to that whole world
@@ -69,7 +107,7 @@ control does not claim native camera parity or prove the port sprite is the
 native controlled actor.
 
 
-The `l1_3` viewer also shows a static `PORT_ONLY` HUD layer from
+The `l1_3` and movement `rl_5` viewers also show a static `PORT_ONLY` HUD layer from
 `scripts\\ui\\gpanel_new.scr`: visible bottom-band objects with script top
 coordinates `>= 630`, their recovered rectangles, and the first exact-size
 declared bitmap as an asset sample. Image-state selection and mismatched
@@ -81,7 +119,7 @@ and does not conflate slot0/L1_3 with slot1/RL_5. `l93_4` remains
 `PORT_ONLY` and does not receive this HUD layer.
 
 `python -m replay.input_play --play l93_4` exposes the existing PORT_ONLY
-outside-to-placement walk and level-wide text-candidate panel. In either mode,
+outside-to-placement walk and level-wide text-candidate panel. In all viewer modes,
 `V` or “Show inventory preview (PORT_ONLY)” toggles a static `inv_gui.scr`
 grid preview. Its 55px slot tiling is STRONG_INFERENCE, not an exact native
 divisor proof; item art is shown in a separate sample strip and is not player

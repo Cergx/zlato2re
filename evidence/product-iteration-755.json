@@ -1,0 +1,195 @@
+{
+  "milestone": {
+    "iteration": 755,
+    "status": "IMPLEMENTED_AND_OBSERVED",
+    "authorization": "One explicitly reopened movement milestone; completed and closed, no automatic loop or renewal.",
+    "production_files": [
+      "replay/ground_movement.py",
+      "replay/input_play.py"
+    ],
+    "playable_behavior": "In the measured slot1/RL_5 scenario, ground-clicking a captured corridor cell commands registered controlled entity ID1 and advances its actual floating/integer world position with independent camera state.",
+    "native_contract": {
+      "identity": "Server player[0] record -> entity ID1 -> occupied registry actor, vtable0x1408E4A8; actor ID joins independently read Client selected entity ID1. Not appearance or actor order.",
+      "command_route": "Client ground request 0x120C7358 -> getter0x120C7324 -> host0x40FEE4 packet3 -> host0x415E88 -> Server world+0x3C 0x140294A0 -> actor0x1401D4B4 queue (2,4,cellX,cellY) -> 0x1401F48C -> actor+0x34 0x14017798 -> 0x14021BC8 -> 0x1401FF50.",
+      "current_position": "actor integer+0x18/+0x1C; float current/next+0x4FC/+0x500 and previous/published+0x628/+0x62C; native sampled integer world equals truncation of published previous float.",
+      "destination": "actor cells+0x60C/+0x610, waypoint list+0x17C, path count+0x550; segment stop+0x620/+0x624 stores INTEGERS, despite original timing sampler float labels.",
+      "camera": "Client renderer origin+0x9590/+0x9594, separate from entity world; screen-to-world subtracts viewport origin then adds camera origin.",
+      "timing": "Strict elapsed>53ms; native anisotropic profile (5.833333492279053,5.0), float32 weighted velocity, nearest segment stop, one measured path segment.",
+      "before_after": {
+        "initial_world": [
+          882,
+          733
+        ],
+        "target_cell": [
+          57,
+          69
+        ],
+        "arrival_world": [
+          690,
+          625
+        ],
+        "arrival_float": [
+          690.5253295898438,
+          625.2953491210938
+        ]
+      },
+      "discriminating_controls": "No-command baseline keeps ID1 fixed while other actors can move. Native command queue and ID1 world advance after one owned ground gesture. Port camera-only pan leaves ID1 world fixed; port ground click moves ID1 with camera fixed. Native camera-hover control did NOT pan and is not claimed as positive camera-only proof."
+    },
+    "verification": {
+      "observing_regression": "Actual Tk main/play and desktop screenshots: RL_5 camera-only -> ground-click -> intermediate motion -> arrival; arrow nudge disabled; inventory blocks command and pixel-identical restoration. L1_3 captured dialogue/reply/CLEAR restores world/HUD; L93_4 legacy approach/pan still works. All three reports passed without callback errors.",
+      "native_vs_port": "All 30 retained native processed-actor-clock samples exactly match integer and floating world positions; not a claim of input/network/frame-latency parity.",
+      "movement_tests": "python -m unittest discover -s tests -p test_ground_movement.py -v: four passed.",
+      "broad_suite": "python -m unittest discover -s tests: BLOCKED during discovery by existing test_person_corpus import collision (replay module imported where tests module expected). Not claimed passing.",
+      "static_source_control": "All complete Ghidra body ranges for 15 named Server movement functions, plus actor/world vtable byte ranges, match section-mapped immutable Server.dll; Client static controls retained."
+    },
+    "limits": [
+      "Only the 21 captured corridor cells; no general pathfinding or collision contract.",
+      "No formation, other actor simulation, combat or travel.",
+      "No native walk/idle animation or general slot-save loading.",
+      "Manual camera controls and small character-generator UI visual proxy are PORT_ONLY; automatic native camera follow is unsupported.",
+      "Existing dialogue fixtures/presentation preserved; native reply submission remains OPEN."
+    ],
+    "attempts_and_pivots": [
+      "Initial all-root hashing concurrency stalled before launch; changed to file-level bounded hashing without weakening full-tree signatures.",
+      "First Server observation lacked Server module hash metadata; added explicit loaded-file identity/hash checks instead of weakening gate.",
+      "Second observation failed bounded foreground ownership before input; pivoted to owned-thread focus attachment, with exact foreground identity and verified detach.",
+      "Undeclared callback decompiler queries failed; declared the function from the proven actor vtable reference in the scratch cached project, then verified full body bytes."
+    ],
+    "metadata_caveat": "Native manifests inherit unused dialogue-site metadata from the harness. They do not establish reply submission or breakpoint activity: these runs used ReadProcessMemory only, no patches/watches/debugger. Original raw samples/manifests remain preserved.",
+    "cleanup": {
+      "native_cleanup_ok": true,
+      "hkcu_restored": true,
+      "disposable_baseline_reset": true,
+      "owned_processes_remaining": [],
+      "protected_inputs_full_signatures_unchanged": [
+        "authoritative_zlato2",
+        "authoritative_dxwnd",
+        "legacy_zlato2"
+      ],
+      "final_census": "runs/movement-port-observe-final/runtime-cleanup.json"
+    },
+    "sources": [
+      {
+        "path": "runs/movement-slot1-fields/static-contract.json",
+        "sha256": "76862dfc3e75420505334ab67096691c6f7b359e399455ac27604e0862eb72aa"
+      },
+      {
+        "path": "runs/movement-slot1-fields/server-full-function-byte-controls.json",
+        "sha256": "0c42d2d6bb99c0def017d4bc09e2d7ae688519cf102438fa7167e99eac2c72f2"
+      },
+      {
+        "path": "runs/movement-slot1-fields/host-action-decompile.txt",
+        "sha256": "7d77437cd60130c93f2caf396d6ec7717868d69e9d17220f34aa11184b8cb67a"
+      },
+      {
+        "path": "runs/movement-slot1-fields/host-input-dispatch.txt",
+        "sha256": "2da2f81f3023ecf4336bd67f064a9f088b1d0564ecfe74c7b53734aaeeea3be0"
+      },
+      {
+        "path": "runs/movement-slot1-fields/server-ground-command.txt",
+        "sha256": "553d4f1c24fca5a66c62dc514e87f5ced98d9ca8c8907f509af36bbaac5d74ac"
+      },
+      {
+        "path": "runs/movement-slot1-fields/server-queue-consumer.txt",
+        "sha256": "c200fdda5df7cae13fb14e8d36a42bf1c7c8a2cd7f79235ebfb7523d99e302e4"
+      },
+      {
+        "path": "runs/movement-slot1-fields/server-movement-path-and-tick.txt",
+        "sha256": "40917931e5769a013ffb2e6ed80537da623cb05fadddbd80508569a975064cea"
+      },
+      {
+        "path": "runs/movement-slot1-fields/server-position-commit.txt",
+        "sha256": "328f6795ae3a64083a352a85c0c10f0e0ee72d4a3f0330922110f6e0cb92a00a"
+      },
+      {
+        "path": "runs/movement-slot1-fields/server-movement-velocity.txt",
+        "sha256": "0a89d1163b9b4338b893f915f4117a033f5636578308ef2100a58c51721ea427"
+      },
+      {
+        "path": "runs/movement-slot1-fields/server-arrival-rounding.txt",
+        "sha256": "6183f96a0f4043381aeb9ee2e2db74abca7810f0c4bc18a6e6990b7615dd6ddb"
+      },
+      {
+        "path": "runs/movement-slot1-command-ownedfocus/server-identity.json",
+        "sha256": "efe4190f64b74ea7ac5b94405d1424bd476b4ddb4ab1711c65f7718eacc4f587"
+      },
+      {
+        "path": "runs/movement-slot1-command-ownedfocus/samples.json",
+        "sha256": "1987e22211356f5c1862f03779b20b357983b00cd14712f86c979e28ddd8ded8"
+      },
+      {
+        "path": "runs/movement-slot1-command-ownedfocus/runtime-observation.json",
+        "sha256": "c14eeb08654ba350e77449fe3da9e451bfb61d8f45e7e8b24bf53ad1ab3e4beb"
+      },
+      {
+        "path": "runs/movement-slot1-timing/server-identity.json",
+        "sha256": "efe4190f64b74ea7ac5b94405d1424bd476b4ddb4ab1711c65f7718eacc4f587"
+      },
+      {
+        "path": "runs/movement-slot1-timing/samples.json",
+        "sha256": "46770537586cad9cbbd8544c88703070150e46c816df6b8ab2d9b5f6fbea7504"
+      },
+      {
+        "path": "runs/movement-slot1-timing/runtime-observation.json",
+        "sha256": "3ed9d7c5f9dc96a13b1ddc30a43aabb10b0ba957bd6820ee1436c4fd7a791143"
+      },
+      {
+        "path": "runs/movement-port-observe-final/rl_5/observation.json",
+        "sha256": "d19cda08b991ec6ce7c50ca9ec762d912586efe70586979f946f86e2343691cf"
+      },
+      {
+        "path": "runs/movement-port-observe/l1_3/observation.json",
+        "sha256": "ab3e416e74ec206c99e76f4d8cd5bfb72e2c5eccd33a63d6a8338f076d045227"
+      },
+      {
+        "path": "runs/movement-port-observe/l93_4/observation.json",
+        "sha256": "2cf5dd20d593884ca99e61e62019e5211ebf2ef8a387786834c3dfbcada023f0"
+      },
+      {
+        "path": "runs/movement-port-observe-final/runtime-cleanup.json",
+        "sha256": "8340f290d56710a62ad1a4c9437826cb9e27bc86a71d504ee87c9bd29e1bf0da"
+      },
+      {
+        "path": "runs/movement-slot1-fields/observe.py",
+        "sha256": "c3e9c3a8aabd7ee0bbce7df358b338e8fd43f361cdef6563c59596c35804904d"
+      },
+      {
+        "path": "runs/movement-slot1-fields/samples.json",
+        "sha256": "c7045dde7b43f554b02807b5918fd697b6a08cabef53779edb76b29bf2c95cb9"
+      },
+      {
+        "path": "runs/movement-slot1-fields/runtime-observation.json",
+        "sha256": "b85fae20c560d7c0bd02b3c854354890f6b41aa7ea8477abc856be417d42adf6"
+      },
+      {
+        "path": "runs/movement-slot1-fields/server-movement-initiation.txt",
+        "sha256": "6154c8e3854cc4b753a183c0558fbd1074c1d52cdbe8b598da908885f0129a6f"
+      },
+      {
+        "path": "runs/movement-slot1-fields/server-full-function-byte-controls.txt",
+        "sha256": "670dddfe196c60846a9fb1cbe1bed31a2df4f4068f5100f776453d3e868dc944"
+      },
+      {
+        "path": "runs/movement-slot1-fields/MovementByteControls.java",
+        "sha256": "8efbfc22c9b6cfe3bbbcbd918d637f8eb9a099488e89b0db17e0e74b5dcd0313"
+      },
+      {
+        "path": "runs/movement-slot1-command/observe.py",
+        "sha256": "468a4233381866939ef0046edca634c4e2dc8f5f184955c320b3284a87cd3415"
+      },
+      {
+        "path": "runs/movement-slot1-command/runtime-observation.json",
+        "sha256": "4c0bf79d03baec763af4f5d0724287d208f6379fbd9609b00052dc3df990b3fd"
+      },
+      {
+        "path": "runs/movement-slot1-command-verified/runtime-observation.json",
+        "sha256": "1dd0be6781ef601a9b6557d295e7bfe78b011e807b77c01bb48477cc86937ce0"
+      },
+      {
+        "path": "runs/movement-slot1-timing/observe.py",
+        "sha256": "8b12340e3b1239b523cfe0fa28a83492f1196b84f32301206d8898cba7755806"
+      }
+    ],
+    "preserved_sources": "Original field-only manifest also inherits dialogue probe labels; interpreted only as read-only sampled fields and cleanup, not as instrumentation evidence."
+  }
+}

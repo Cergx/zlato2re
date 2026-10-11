@@ -1,0 +1,96 @@
+INFO  Using log config file: jar:file:/C:/Users/serfe/AppData/Local/ghidra_12.1.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\application.log (LoggingInitialization)  
+INFO  Loading user preferences: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (825 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: SHA1PRNG (SecureRandomFactory)  
+INFO  Trust manager disabled, cacerts have not been set (DefaultTrustManagerFactory)  
+INFO  Starting cache cleanup: C:\Users\serfe\AppData\Local\ghidra\fscache2 (FileCacheMaintenanceDaemon)  
+INFO  Finished cache cleanup, estimated storage used: 0 (FileCacheMaintenanceDaemon)  
+INFO  Headless startup complete (2875 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (20 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BSim\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SystemEmulation\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\8051\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FunctionID\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PyGhidra\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SwiftDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BytePatterns\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FileFormats\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Decompiler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\DecompilerDependent\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\GnuDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PDB\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\WildcardAssembler\ghidra_scripts
+    C:\re\zlato2re\tools\ghidra
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Base\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\MicrosoftCodeAnalyzer\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\DATA\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\PIC\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\Atmel\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\JVM\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\VersionTracking\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger-rmi-trace\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger\ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Opening existing project: C:\re\zlato2re\runtime\ghidra_proj\host_action_full (HeadlessAnalyzer)  
+INFO  Opening project: C:\re\zlato2re\runtime\ghidra_proj\host_action_full (HeadlessProject)  
+INFO  REPORT: Processing project file: /GoldenLand.exe (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: DispatchDump.java '0x0040FEE4'  (HeadlessAnalyzer)  
+INFO  SCRIPT: C:\re\zlato2re\tools\ghidra\DispatchDump.java (HeadlessAnalyzer)  
+INFO  DispatchDump.java> ### FUNCTION 0040fee4 FUN_0040fee4 body [[0040fee4, 0040ff9e]] size 187 (GhidraScript)  
+INFO  DispatchDump.java> ### DECOMPILED C ### (GhidraScript)  
+INFO  DispatchDump.java> 
+void __thiscall FUN_0040fee4(void *this,void *param_1)
+
+{
+  int iVar1;
+  int *piVar2;
+  
+  piVar2 = (int *)(**(code **)(*DAT_0046d858 + 0x38))();
+  if (*piVar2 != 0) {
+    FUN_004133e0(param_1,3);
+    FUN_004133e0(param_1,(char)*piVar2);
+    FUN_00412854(param_1,piVar2[1]);
+    FUN_00412854(param_1,piVar2[2]);
+    iVar1 = *piVar2;
+    if ((((((iVar1 == 8) || (iVar1 == 9)) || (iVar1 == 10)) || ((iVar1 == 0xb || (iVar1 == 0xc))))
+        || ((iVar1 == 0xe || ((iVar1 == 1 || (iVar1 == 2)))))) || (iVar1 == 0xf)) {
+      FUN_0041286c(param_1,piVar2[3]);
+    }
+  }
+  if (*(int *)((int)this + 0x2134) != 4) {
+    return;
+  }
+  FUN_004133e0(param_1,5);
+  FUN_0041286c(param_1,*(undefined4 *)((int)this + 0x63e0));
+  return;
+}
+
+ (GhidraScript)  
+INFO  DispatchDump.java> ### STRING XREFS IN BODY ### (GhidraScript)  
+INFO  DispatchDump.java>   0040fefa  JNZ 0x0040ff2b   -> 0040ff2b  "jВ‹L$ГЁВЄ4" (GhidraScript)  
+INFO  DispatchDump.java>   0040ff05  JZ 0x0040ff0c   -> 0040ff0c  "jВ‹L$ГЁГ‰4" (GhidraScript)  
+INFO  DispatchDump.java>   0040ff12  CALL 0x004133e0   -> 004133e0  "jГЁ9ГґГїГїВЉT$В€Г‚" (GhidraScript)  
+INFO  DispatchDump.java>   0040ff21  CALL 0x0041286c   -> 0041286c  "SВ‹\$jГЁВЁГїГїГїВ€В‹Г“ГЃГєВ€PВ‹Г‹ГЃГ№В€HГЃГ»В€X[Г‚" (GhidraScript)  
+INFO  DispatchDump.java>   0040ff31  CALL 0x004133e0   -> 004133e0  "jГЁ9ГґГїГїВЉT$В€Г‚" (GhidraScript)  
+INFO  DispatchDump.java>   0040ff3d  CALL 0x004133e0   -> 004133e0  "jГЁ9ГґГїГїВЉT$В€Г‚" (GhidraScript)  
+INFO  DispatchDump.java>   0040ff49  CALL 0x00412854   -> 00412854  "jГЁГ…ГїГїГїВ‹T$В€ГЃГєВ€PГ‚" (GhidraScript)  
+INFO  DispatchDump.java>   0040ff55  CALL 0x00412854   -> 00412854  "jГЁГ…ГїГїГїВ‹T$В€ГЃГєВ€PГ‚" (GhidraScript)  
+INFO  DispatchDump.java>   0040ff60  JZ 0x0040ff8e   -> 0040ff8e  "ГїuВ‹L$ГЁГ’(" (GhidraScript)  
+INFO  DispatchDump.java>   0040ff65  JZ 0x0040ff8e   -> 0040ff8e  "ГїuВ‹L$ГЁГ’(" (GhidraScript)  
+INFO  DispatchDump.java>   0040ff6a  JZ 0x0040ff8e   -> 0040ff8e  "ГїuВ‹L$ГЁГ’(" (GhidraScript)  
+INFO  DispatchDump.java>   0040ff6f  JZ 0x0040ff8e   -> 0040ff8e  "ГїuВ‹L$ГЁГ’(" (GhidraScript)  
+INFO  DispatchDump.java>   0040ff74  JZ 0x0040ff8e   -> 0040ff8e  "ГїuВ‹L$ГЁГ’(" (GhidraScript)  
+INFO  DispatchDump.java>   0040ff79  JZ 0x0040ff8e   -> 0040ff8e  "ГїuВ‹L$ГЁГ’(" (GhidraScript)  
+INFO  DispatchDump.java>   0040ff7e  JZ 0x0040ff8e   -> 0040ff8e  "ГїuВ‹L$ГЁГ’(" (GhidraScript)  
+INFO  DispatchDump.java>   0040ff83  JZ 0x0040ff8e   -> 0040ff8e  "ГїuВ‹L$ГЁГ’(" (GhidraScript)  
+INFO  DispatchDump.java>   0040ff88  JNZ 0x0040fefc   -> 0040fefc  "В‹В‡4!" (GhidraScript)  
+INFO  DispatchDump.java>   0040ff95  CALL 0x0041286c   -> 0041286c  "SВ‹\$jГЁВЁГїГїГїВ€В‹Г“ГЃГєВ€PВ‹Г‹ГЃГ№В€HГЃГ»В€X[Г‚" (GhidraScript)  
+INFO  DispatchDump.java>   0040ff9a  JMP 0x0040fefc   -> 0040fefc  "В‹В‡4!" (GhidraScript)  
+INFO  REPORT: Save succeeded for processed file: /GoldenLand.exe (HeadlessAnalyzer)  
+
+STDERR

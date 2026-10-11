@@ -1,0 +1,9 @@
+{
+  "checked_at_utc": "2026-10-11T03:44:26.789360+00:00",
+  "owned_runtime_or_observer_processes": [],
+  "native_instrumentation": "read-only observation; no patches or breakpoints installed",
+  "native_cleanup_manifests": [
+    "runs/movement-slot1-command-ownedfocus/runtime-observation.json",
+    "runs/movement-slot1-timing/runtime-observation.json"
+  ]
+}

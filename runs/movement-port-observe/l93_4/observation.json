@@ -1,0 +1,80 @@
+{
+  "case": "l93_4",
+  "pid": 21924,
+  "argv": [
+    "--play",
+    "l93_4",
+    "--output",
+    "C:\\re\\zlato2re\\runs\\movement-port-observe\\l93_4"
+  ],
+  "events": [
+    {
+      "capture": "before",
+      "t": 211434.1653181
+    },
+    {
+      "capture": "approach",
+      "t": 211436.8577356
+    },
+    {
+      "capture": "panned",
+      "t": 211437.5563085
+    }
+  ],
+  "callback_errors": [],
+  "desktop_captures": [
+    {
+      "name": "before",
+      "bbox": [
+        219,
+        246,
+        634,
+        558
+      ],
+      "size": [
+        415,
+        312
+      ],
+      "sha256": "f8ad0ee5614ef18b6ac27a5ebb63f92658bef6d3d59d39b981ec74b0a99762aa"
+    },
+    {
+      "name": "approach",
+      "bbox": [
+        219,
+        246,
+        634,
+        558
+      ],
+      "size": [
+        415,
+        312
+      ],
+      "sha256": "0f0d5940281513291a83baee213f95e7cb8deaa8116eed0e154221826c6300ba"
+    },
+    {
+      "name": "panned",
+      "bbox": [
+        219,
+        246,
+        634,
+        558
+      ],
+      "size": [
+        415,
+        312
+      ],
+      "sha256": "6b68c27713c943eaca7a5d4ec556035cdcbf01ddb779087577d7cb97486bce23"
+    }
+  ],
+  "port_only_status": [
+    "PORT_ONLY/UNSUPPORTED: reached placement id=3; displaying 4 level-wide text candidates. Placement/text and speaker joins are heuristic; native dialogue/VM behavior UNKNOWN.",
+    "PORT_ONLY viewport: central 80% crop resized to frame; step=16 frame px; offset=(41,31), bounds=(0..83,0..62). Scene/player state is unchanged. The displayed cutout is the viewer-designated port sprite; native player identity UNKNOWN."
+  ],
+  "returned_world": [
+    1005,
+    1461
+  ],
+  "returned_entity_id": null,
+  "passed": true,
+  "owned_tk_roots_destroyed": true
+}

@@ -12,6 +12,9 @@ preview; this does not establish merchant, ownership, or transaction semantics.
 The save-slot browser reads configured authoritative saves and displays verified
 BT_SCRN / BT_PNAME tags and names; it performs no load or save operation.
 `--smoke` checks only the record-backed l1_3 checkpoints; Q exits the GUI.
+`--play rl_5` runs the native-supported direct-movement corridor at scale 1.
+Left clicks command the registered entity; H/J/K/L change only its camera.
+Pathfinding, formation, native actor animation and camera following are limited.
 """
 import os
 import sys
@@ -155,6 +158,27 @@ def compose(scene, player, sprite, scale=1, debug=False,
     return out
 
 
+def compose_movement_view(scene, movement, sprite, scale=1):
+    """Native-sized world viewport; corridor outlines are PORT_ONLY input hints."""
+    from PIL import Image, ImageDraw
+    world = compose(scene, movement.controlled, sprite, scale=1)
+    draw = ImageDraw.Draw(world)
+    for column, row in movement.supported_cells:
+        x, y = column * 12, row * 9
+        draw.rectangle((x, y, x + 11, y + 8), outline=(70, 170, 170))
+    if movement.destination is not None:
+        x, y = movement.destination[0] * 12 + 6, movement.destination[1] * 9 + 4
+        draw.line((x - 4, y, x + 4, y), fill=(255, 220, 0))
+        draw.line((x, y - 4, x, y + 4), fill=(255, 220, 0))
+    x, y = movement.camera
+    width, height = movement.scenario['viewport_extent']
+    frame = Image.new('RGB', tuple(movement.scenario['frame_size']))
+    frame.paste(world.crop((x, y, x + width, y + height)), (0, 0))
+    if scale != 1:
+        frame = frame.resize((frame.width // scale, frame.height // scale), Image.NEAREST)
+    return frame
+
+
 def _wrap_dialogue(lines, font, width):
     wrapped = []
     for line in lines:
@@ -288,6 +312,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     if scene.lightmap_bytes is None:
         raise ValueError('no layer.jpg for %s' % scene.name)
     port_only_mode = port_only_seed is not None
+    movement = None
+    if scene.name.casefold() == 'rl_5':
+        from ground_movement import GroundMovement
+        movement = GroundMovement()
     if port_only_mode:
         from interaction import REACH
         steps = (REACH + 24) // Player.STEP
@@ -295,7 +323,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                  port_only_seed['y'])
     static_hud_layer = None
     engine_resources = None
-    if not port_only_mode and scene.name.casefold() == 'l1_3':
+    if not port_only_mode and (scene.name.casefold() == 'l1_3' or movement is not None):
         from pak_reader import Pak
         from ui_panel import render_gpanel_static_layer
         if scripts_pak is None:
@@ -306,13 +334,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         static_hud_layer = render_gpanel_static_layer(
             scripts_pak, engine_resources)
     sprite = _player_sprite(engine_resources)
-    player = Player(scene, start[0], start[1])
-    frame_width = scene.width if scale == 1 else scene.width // scale
-    frame_height = scene.height if scale == 1 else scene.height // scale
+    if movement is not None:
+        # The existing bitmap is a character-generator UI preview, not the
+        # native world actor. Keep this explicitly limited visual proxy small.
+        sprite = sprite.resize((max(1, sprite.width * 72 // sprite.height), 72), Image.NEAREST)
+    player = movement.controlled if movement is not None else Player(scene, start[0], start[1])
+    frame_width = (movement.scenario['frame_size'][0] if movement is not None else scene.width) // scale
+    frame_height = (movement.scenario['frame_size'][1] if movement is not None else scene.height) // scale
     viewport_size = (frame_width, frame_height)
-    _crop_width, _crop_height, max_view_x, max_view_y = viewport_geometry(
-        viewport_size)
-    viewport = {'offset': (max_view_x // 2, max_view_y // 2)}
+    _crop_width, _crop_height, max_view_x, max_view_y = viewport_geometry(viewport_size)
+    viewport = {'offset': (movement.camera if movement is not None else
+                           (max_view_x // 2, max_view_y // 2))}
     state = {
         'done': False, 'dialogue_index': None, 'port_only_active': False,
         'port_only_speaker': None, 'walking': False,
@@ -338,10 +370,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             raise ValueError('captured dialogue-clear fixture disagrees with evidence')
 
     root = tkinter.Tk()
-    suffix = (' [PORT_ONLY]' if port_only_mode else
+    suffix = (' [NATIVE-SUPPORTED DIRECT MOVEMENT / LIMITED]' if movement is not None else
+              ' [PORT_ONLY]' if port_only_mode else
               ' [RECORD_BACKED / LIMITED]' if dialogue_pages else '')
     root.title('zlato2re port viewer — ' + scene.name + suffix)
     label = tkinter.Label(root)
+    if movement is not None:
+        label.configure(borderwidth=0, highlightthickness=0)
     label.pack()
     holder = {}
     dialogue_max_height = 330 if dialogue_pages else 235
@@ -350,6 +385,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         max(50, min(dialogue_max_height, frame_height - 12)))
     status_label = None
     dialogue_reply_button = None
+    if movement is not None:
+        tkinter.Label(
+            root,
+            text=('NATIVE-SUPPORTED RL_5 MOVEMENT: left-click an outlined captured '
+                  'corridor cell. Entity 1 moves in world space on a 53ms clock. '
+                  'H/J/K/L pan the camera only. No pathfinding, collision avoidance, '
+                  'formation or automatic following. Actor art is a scaled UI '
+                  'preview, not native world appearance; HUD state is a preview.'),
+            wraplength=max(260, frame_width)).pack()
     if port_only_mode:
         status_label = tkinter.Label(
             root,
@@ -378,7 +422,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             wraplength=max(260, frame_width)).pack()
 
     viewport_status_label = tkinter.Label(
-        root, text=_viewport_status(viewport_size, viewport['offset']),
+        root, text=(movement.status() if movement is not None else
+                    _viewport_status(viewport_size, viewport['offset'])),
         wraplength=max(260, frame_width))
     viewport_status_label.pack()
     viewport_controls = tkinter.Frame(root)
@@ -871,6 +916,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             command=close_spell_effect_preview).pack(pady=(3, 8))
         window.protocol('WM_DELETE_WINDOW', close_spell_effect_preview)
 
+    def compose_world_view():
+        if movement is not None:
+            return compose_movement_view(scene, movement, sprite, scale)
+        return compose(scene, player, sprite, scale, viewport_offset=viewport['offset'])
+
     def refresh():
         if state['done']:
             root.destroy()
@@ -888,7 +938,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 if not dialogue_reply_button.winfo_manager():
                     dialogue_reply_button.pack(before=spell_button)
         viewport_offset = viewport['offset']
-        if port_only_mode and state['port_only_active']:
+        if movement is not None:
+            img = compose_world_view()
+            viewport_status_label.configure(text=movement.status())
+        elif port_only_mode and state['port_only_active']:
             img = compose_with_dialogue(
                 scene, player, sprite, port_only_text, scale, dialogue_box,
                 speaker=state['port_only_speaker'],
@@ -899,8 +952,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 scene, player, sprite, page['lines'], scale, dialogue_box,
                 speaker=page['speaker'], viewport_offset=viewport_offset)
         else:
-            img = compose(scene, player, sprite, scale,
-                          viewport_offset=viewport_offset)
+            img = compose_world_view()
         img = _overlay_static_hud(img, static_hud_layer)
         if state['inventory_visible']:
             panel = inventory_preview_image()
@@ -923,11 +975,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             else:
                 overlay_y = img.height - 20
             overlay = (
+                'GROUND MOVE — left click outlined corridor / HJKL: camera only / Q: quit'
+                if movement is not None else
                 'PORT_ONLY/UNSUPPORTED — arrows: debug step / h j k l: pan view / Run: approach / Q: quit'
                 if port_only_mode else
-                ('RECORD_BACKED/LIMITED — arrows: debug nudge / h j k l: pan view / D: replay Kotar / Q: quit'
-                 if dialogue_pages else
-                 'PORT VIEW — arrows: debug nudge / h j k l: pan view / Q: quit'))
+                'RECORD_BACKED/LIMITED — arrows: debug nudge / h j k l: pan view / D: replay Kotar / Q: quit'
+                if dialogue_pages else
+                'PORT VIEW — arrows: debug nudge / h j k l: pan view / Q: quit')
             ImageDraw.Draw(img).text(
                 (8, overlay_y), overlay + '  (%d,%d)' % (player.x, player.y),
                 fill=(255, 255, 0))
@@ -942,10 +996,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if state['walking'] or state['done']:
             return
         old_offset = viewport['offset']
-        viewport['offset'] = _pan_viewport_offset(
-            viewport_size, old_offset, dx, dy)
-        viewport_status_label.configure(
-            text=_viewport_status(viewport_size, viewport['offset']))
+        if movement is not None:
+            movement.pan_camera(dx, dy)
+            viewport['offset'] = movement.camera
+            viewport_status_label.configure(text=movement.status())
+        else:
+            viewport['offset'] = _pan_viewport_offset(viewport_size, old_offset, dx, dy)
+            viewport_status_label.configure(
+                text=_viewport_status(viewport_size, viewport['offset']))
         if viewport['offset'] != old_offset:
             refresh()
 
@@ -1077,13 +1135,44 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         elif key in PAN_KEYMAP:
             pan_dx, pan_dy = PAN_KEYMAP[key]
             pan_viewport(pan_dx * VIEWPORT_STEP, pan_dy * VIEWPORT_STEP)
-        elif key in KEYMAP:
+        elif key in KEYMAP and movement is None:
             player.step(*KEYMAP[key])
             if port_only_mode:
                 update_port_proximity()
             refresh()
 
+    def on_ground_click(event):
+        import time
+        if state['inventory_visible'] or not presentation.closed:
+            return
+        if any(state[name] is not None for name in (
+                'global_map_window', 'trade_window', 'save_window',
+                'save_scene_window', 'spell_window')):
+            return
+        # The declared-art HUD is a preview, not recovered native hit testing.
+        # Keep all of its bottom-band input out of ground-command dispatch.
+        if event.y * scale >= 630:
+            return
+        if movement.command_screen(event.x * scale, event.y * scale,
+                                   int(time.monotonic() * 1000)):
+            refresh()
+        else:
+            viewport_status_label.configure(
+                text='Unsupported target: no command sent. ' + movement.status())
+
+    def movement_tick():
+        import time
+        if state['done']:
+            return
+        if movement.advance(int(time.monotonic() * 1000)):
+            refresh()
+        if not state['done']:
+            root.after(16, movement_tick)
+
     root.bind_all('<Key>', on_key)
+    if movement is not None:
+        label.bind('<Button-1>', on_ground_click)
+        root.after(16, movement_tick)
     for text, dx, dy in (
             ('Pan view left', -VIEWPORT_STEP, 0),
             ('Pan view right', VIEWPORT_STEP, 0),
@@ -1098,7 +1187,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         tkinter.Button(
             root, text='Run PORT_ONLY approach path',
             command=run_port_only_approach).pack()
-    else:
+    elif movement is None:
         tkinter.Button(
             root, text='Replay initial captured Kotar checkpoint',
             command=show_kotar_page).pack()
@@ -1137,16 +1226,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     output_dir = _project_output_dir(out_dir)
     os.makedirs(output_dir, exist_ok=True)
     _overlay_static_hud(
-        compose(scene, player, sprite, scale,
-                viewport_offset=viewport['offset']),
+        compose_world_view(),
         static_hud_layer).save(os.path.join(output_dir, 'play_start.png'))
     refresh()
     root.mainloop()
     final_frame = holder.get('frame')
     if final_frame is None:
         final_frame = _overlay_static_hud(
-            compose(scene, player, sprite, scale,
-                    viewport_offset=viewport['offset']),
+            compose_world_view(),
             static_hud_layer)
     final_frame.save(os.path.join(output_dir, 'play_last.png'))
     return player
@@ -1513,7 +1600,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument('--play', action='store_true',
-                       help='open the port viewer; use l93_4 for the PORT_ONLY interaction slice')
+                       help='open viewer: rl_5 native-supported movement, l93_4 PORT_ONLY interaction')
     modes.add_argument('--slice', action='store_true',
                        help='run PORT_ONLY l93_4 text-candidate interaction checks')
     modes.add_argument('--smoke', action='store_true',
@@ -1523,11 +1610,12 @@ def main(argv=None):
     parser.add_argument('level', nargs='?')
     args = parser.parse_args(argv)
 
-    scale = args.scale if args.scale is not None else (7 if args.play else 4)
-    if scale < 1:
-        parser.error('--scale must be a positive integer')
     default_level = 'l93_4' if args.slice else 'l1_3'
     level = args.level or default_level
+    default_scale = 1 if args.play and level.lower() == 'rl_5' else (7 if args.play else 4)
+    scale = args.scale if args.scale is not None else default_scale
+    if scale < 1:
+        parser.error('--scale must be a positive integer')
     if args.smoke and level.lower() != 'l1_3':
         parser.error('--smoke is pinned to the recovered l1_3 checkpoint')
 

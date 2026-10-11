@@ -1,0 +1,1244 @@
+{
+  "movement": {
+    "status": "PROVEN_RUNTIME",
+    "scope": "slot1 RL_5 entity 1, native one-segment movement; targets limited to captured traversed cells; no collision/pathfinding, formation, dynamic actor simulation or automatic camera following",
+    "level": "rl_5",
+    "scene_size": [
+      1200,
+      1062
+    ],
+    "viewport_extent": [
+      1024,
+      720
+    ],
+    "frame_size": [
+      1024,
+      768
+    ],
+    "party_slot": 0,
+    "controlled_entity_id": 1,
+    "initial_world": [
+      882.0,
+      733.0
+    ],
+    "camera_origin": [
+      176,
+      294
+    ],
+    "tick_ms": 53,
+    "profile_xy_step": [
+      5.833333492279053,
+      5.0
+    ],
+    "supported_target_cells": [
+      [
+        57,
+        69
+      ],
+      [
+        58,
+        70
+      ],
+      [
+        59,
+        70
+      ],
+      [
+        59,
+        71
+      ],
+      [
+        60,
+        71
+      ],
+      [
+        61,
+        72
+      ],
+      [
+        62,
+        73
+      ],
+      [
+        63,
+        73
+      ],
+      [
+        64,
+        74
+      ],
+      [
+        64,
+        75
+      ],
+      [
+        65,
+        75
+      ],
+      [
+        66,
+        76
+      ],
+      [
+        67,
+        76
+      ],
+      [
+        67,
+        77
+      ],
+      [
+        68,
+        77
+      ],
+      [
+        69,
+        78
+      ],
+      [
+        70,
+        78
+      ],
+      [
+        71,
+        79
+      ],
+      [
+        71,
+        80
+      ],
+      [
+        72,
+        80
+      ],
+      [
+        73,
+        81
+      ]
+    ],
+    "native_command": {
+      "record": [
+        2,
+        4,
+        57,
+        69
+      ],
+      "destination_cell": [
+        57,
+        69
+      ],
+      "path_cells": [
+        [
+          57,
+          69
+        ]
+      ],
+      "path_count": 1
+    },
+    "native_arrival": {
+      "world": [
+        690,
+        625
+      ],
+      "float_world": [
+        690.5253295898438,
+        625.2953491210938
+      ],
+      "action": 0,
+      "queue_read": 2,
+      "queue_write": 2
+    },
+    "native_entity_reference": {
+      "player_index": 0,
+      "player_record": "0x40e4dd0",
+      "entity_id": 1,
+      "actor": "0x104553f8",
+      "vtable": "0x1408e4a8"
+    },
+    "native_samples": [
+      {
+        "clock_since_command_ms": 45,
+        "world": [
+          882,
+          733
+        ],
+        "float_world": [
+          882.0,
+          733.0
+        ],
+        "next_float_world": [
+          877.0903930664062,
+          730.2383422851562
+        ],
+        "velocity_per_tick": [
+          -4.909616947174072,
+          -2.761659622192383
+        ],
+        "action": 4,
+        "tick_ms": 53,
+        "current_cell": [
+          73,
+          81
+        ],
+        "destination_cell": [
+          57,
+          69
+        ],
+        "path_count": 1,
+        "processed_clock_since_command_ms": 0,
+        "segment_stop_world": [
+          690,
+          625
+        ]
+      },
+      {
+        "clock_since_command_ms": 144,
+        "world": [
+          872,
+          727
+        ],
+        "float_world": [
+          872.1807861328125,
+          727.4766845703125
+        ],
+        "next_float_world": [
+          867.2711791992188,
+          724.7150268554688
+        ],
+        "velocity_per_tick": [
+          -4.909616947174072,
+          -2.761659622192383
+        ],
+        "action": 4,
+        "tick_ms": 53,
+        "current_cell": [
+          72,
+          80
+        ],
+        "destination_cell": [
+          57,
+          69
+        ],
+        "path_count": 1,
+        "processed_clock_since_command_ms": 106,
+        "segment_stop_world": [
+          690,
+          625
+        ]
+      },
+      {
+        "clock_since_command_ms": 244,
+        "world": [
+          862,
+          721
+        ],
+        "float_world": [
+          862.361572265625,
+          721.953369140625
+        ],
+        "next_float_world": [
+          857.4519653320312,
+          719.1917114257812
+        ],
+        "velocity_per_tick": [
+          -4.909616947174072,
+          -2.761659622192383
+        ],
+        "action": 4,
+        "tick_ms": 53,
+        "current_cell": [
+          71,
+          80
+        ],
+        "destination_cell": [
+          57,
+          69
+        ],
+        "path_count": 1,
+        "processed_clock_since_command_ms": 212,
+        "segment_stop_world": [
+          690,
+          625
+        ]
+      },
+      {
+        "clock_since_command_ms": 344,
+        "world": [
+          852,
+          716
+        ],
+        "float_world": [
+          852.5423583984375,
+          716.4300537109375
+        ],
+        "next_float_world": [
+          847.6327514648438,
+          713.6683959960938
+        ],
+        "velocity_per_tick": [
+          -4.909616947174072,
+          -2.761659622192383
+        ],
+        "action": 4,
+        "tick_ms": 53,
+        "current_cell": [
+          71,
+          79
+        ],
+        "destination_cell": [
+          57,
+          69
+        ],
+        "path_count": 1,
+        "processed_clock_since_command_ms": 318,
+        "segment_stop_world": [
+          690,
+          625
+        ]
+      },
+      {
+        "clock_since_command_ms": 444,
+        "world": [
+          842,
+          710
+        ],
+        "float_world": [
+          842.72314453125,
+          710.90673828125
+        ],
+        "next_float_world": [
+          837.8135375976562,
+          708.1450805664062
+        ],
+        "velocity_per_tick": [
+          -4.909616947174072,
+          -2.761659622192383
+        ],
+        "action": 4,
+        "tick_ms": 53,
+        "current_cell": [
+          70,
+          78
+        ],
+        "destination_cell": [
+          57,
+          69
+        ],
+        "path_count": 1,
+        "processed_clock_since_command_ms": 424,
+        "segment_stop_world": [
+          690,
+          625
+        ]
+      },
+      {
+        "clock_since_command_ms": 544,
+        "world": [
+          832,
+          705
+        ],
+        "float_world": [
+          832.9039306640625,
+          705.3834228515625
+        ],
+        "next_float_world": [
+          827.9943237304688,
+          702.6217651367188
+        ],
+        "velocity_per_tick": [
+          -4.909616947174072,
+          -2.761659622192383
+        ],
+        "action": 4,
+        "tick_ms": 53,
+        "current_cell": [
+          69,
+          78
+        ],
+        "destination_cell": [
+          57,
+          69
+        ],
+        "path_count": 1,
+        "processed_clock_since_command_ms": 530,
+        "segment_stop_world": [
+          690,
+          625
+        ]
+      },
+      {
+        "clock_since_command_ms": 644,
+        "world": [
+          823,
+          699
+        ],
+        "float_world": [
+          823.084716796875,
+          699.860107421875
+        ],
+        "next_float_world": [
+          818.1751098632812,
+          697.0984497070312
+        ],
+        "velocity_per_tick": [
+          -4.909616947174072,
+          -2.761659622192383
+        ],
+        "action": 4,
+        "tick_ms": 53,
+        "current_cell": [
+          68,
+          77
+        ],
+        "destination_cell": [
+          57,
+          69
+        ],
+        "path_count": 1,
+        "processed_clock_since_command_ms": 636,
+        "segment_stop_world": [
+          690,
+          625
+        ]
+      },
+      {
+        "clock_since_command_ms": 744,
+        "world": [
+          813,
+          694
+        ],
+        "float_world": [
+          813.2655029296875,
+          694.3367919921875
+        ],
+        "next_float_world": [
+          808.3558959960938,
+          691.5751342773438
+        ],
+        "velocity_per_tick": [
+          -4.909616947174072,
+          -2.761659622192383
+        ],
+        "action": 4,
+        "tick_ms": 53,
+        "current_cell": [
+          67,
+          77
+        ],
+        "destination_cell": [
+          57,
+          69
+        ],
+        "path_count": 1,
+        "processed_clock_since_command_ms": 742,
+        "segment_stop_world": [
+          690,
+          625
+        ]
+      },
+      {
+        "clock_since_command_ms": 844,
+        "world": [
+          808,
+          691
+        ],
+        "float_world": [
+          808.3558959960938,
+          691.5751342773438
+        ],
+        "next_float_world": [
+          803.4462890625,
+          688.8134765625
+        ],
+        "velocity_per_tick": [
+          -4.909616947174072,
+          -2.761659622192383
+        ],
+        "action": 4,
+        "tick_ms": 53,
+        "current_cell": [
+          67,
+          76
+        ],
+        "destination_cell": [
+          57,
+          69
+        ],
+        "path_count": 1,
+        "processed_clock_since_command_ms": 795,
+        "segment_stop_world": [
+          690,
+          625
+        ]
+      },
+      {
+        "clock_since_command_ms": 944,
+        "world": [
+          798,
+          686
+        ],
+        "float_world": [
+          798.5366821289062,
+          686.0518188476562
+        ],
+        "next_float_world": [
+          793.6270751953125,
+          683.2901611328125
+        ],
+        "velocity_per_tick": [
+          -4.909616947174072,
+          -2.761659622192383
+        ],
+        "action": 4,
+        "tick_ms": 53,
+        "current_cell": [
+          66,
+          76
+        ],
+        "destination_cell": [
+          57,
+          69
+        ],
+        "path_count": 1,
+        "processed_clock_since_command_ms": 901,
+        "segment_stop_world": [
+          690,
+          625
+        ]
+      },
+      {
+        "clock_since_command_ms": 1044,
+        "world": [
+          788,
+          680
+        ],
+        "float_world": [
+          788.7174682617188,
+          680.5285034179688
+        ],
+        "next_float_world": [
+          783.807861328125,
+          677.766845703125
+        ],
+        "velocity_per_tick": [
+          -4.909616947174072,
+          -2.761659622192383
+        ],
+        "action": 4,
+        "tick_ms": 53,
+        "current_cell": [
+          65,
+          75
+        ],
+        "destination_cell": [
+          57,
+          69
+        ],
+        "path_count": 1,
+        "processed_clock_since_command_ms": 1007,
+        "segment_stop_world": [
+          690,
+          625
+        ]
+      },
+      {
+        "clock_since_command_ms": 1144,
+        "world": [
+          778,
+          675
+        ],
+        "float_world": [
+          778.8982543945312,
+          675.0051879882812
+        ],
+        "next_float_world": [
+          773.9886474609375,
+          672.2435302734375
+        ],
+        "velocity_per_tick": [
+          -4.909616947174072,
+          -2.761659622192383
+        ],
+        "action": 4,
+        "tick_ms": 53,
+        "current_cell": [
+          64,
+          75
+        ],
+        "destination_cell": [
+          57,
+          69
+        ],
+        "path_count": 1,
+        "processed_clock_since_command_ms": 1113,
+        "segment_stop_world": [
+          690,
+          625
+        ]
+      },
+      {
+        "clock_since_command_ms": 1245,
+        "world": [
+          769,
+          669
+        ],
+        "float_world": [
+          769.0790405273438,
+          669.4818725585938
+        ],
+        "next_float_world": [
+          764.16943359375,
+          666.72021484375
+        ],
+        "velocity_per_tick": [
+          -4.909616947174072,
+          -2.761659622192383
+        ],
+        "action": 4,
+        "tick_ms": 53,
+        "current_cell": [
+          64,
+          74
+        ],
+        "destination_cell": [
+          57,
+          69
+        ],
+        "path_count": 1,
+        "processed_clock_since_command_ms": 1219,
+        "segment_stop_world": [
+          690,
+          625
+        ]
+      },
+      {
+        "clock_since_command_ms": 1378,
+        "world": [
+          759,
+          663
+        ],
+        "float_world": [
+          759.2598266601562,
+          663.9585571289062
+        ],
+        "next_float_world": [
+          754.3502197265625,
+          661.1968994140625
+        ],
+        "velocity_per_tick": [
+          -4.909616947174072,
+          -2.761659622192383
+        ],
+        "action": 4,
+        "tick_ms": 53,
+        "current_cell": [
+          63,
+          73
+        ],
+        "destination_cell": [
+          57,
+          69
+        ],
+        "path_count": 1,
+        "processed_clock_since_command_ms": 1325,
+        "segment_stop_world": [
+          690,
+          625
+        ]
+      },
+      {
+        "clock_since_command_ms": 1478,
+        "world": [
+          749,
+          658
+        ],
+        "float_world": [
+          749.4406127929688,
+          658.4352416992188
+        ],
+        "next_float_world": [
+          744.531005859375,
+          655.673583984375
+        ],
+        "velocity_per_tick": [
+          -4.909616947174072,
+          -2.761659622192383
+        ],
+        "action": 4,
+        "tick_ms": 53,
+        "current_cell": [
+          62,
+          73
+        ],
+        "destination_cell": [
+          57,
+          69
+        ],
+        "path_count": 1,
+        "processed_clock_since_command_ms": 1431,
+        "segment_stop_world": [
+          690,
+          625
+        ]
+      },
+      {
+        "clock_since_command_ms": 1578,
+        "world": [
+          739,
+          652
+        ],
+        "float_world": [
+          739.6213989257812,
+          652.9119262695312
+        ],
+        "next_float_world": [
+          734.7117919921875,
+          650.1502685546875
+        ],
+        "velocity_per_tick": [
+          -4.909616947174072,
+          -2.761659622192383
+        ],
+        "action": 4,
+        "tick_ms": 53,
+        "current_cell": [
+          61,
+          72
+        ],
+        "destination_cell": [
+          57,
+          69
+        ],
+        "path_count": 1,
+        "processed_clock_since_command_ms": 1537,
+        "segment_stop_world": [
+          690,
+          625
+        ]
+      },
+      {
+        "clock_since_command_ms": 1677,
+        "world": [
+          729,
+          647
+        ],
+        "float_world": [
+          729.8021850585938,
+          647.3886108398438
+        ],
+        "next_float_world": [
+          724.892578125,
+          644.626953125
+        ],
+        "velocity_per_tick": [
+          -4.909616947174072,
+          -2.761659622192383
+        ],
+        "action": 4,
+        "tick_ms": 53,
+        "current_cell": [
+          60,
+          71
+        ],
+        "destination_cell": [
+          57,
+          69
+        ],
+        "path_count": 1,
+        "processed_clock_since_command_ms": 1643,
+        "segment_stop_world": [
+          690,
+          625
+        ]
+      },
+      {
+        "clock_since_command_ms": 1777,
+        "world": [
+          719,
+          641
+        ],
+        "float_world": [
+          719.9829711914062,
+          641.8652954101562
+        ],
+        "next_float_world": [
+          715.0733642578125,
+          639.1036376953125
+        ],
+        "velocity_per_tick": [
+          -4.909616947174072,
+          -2.761659622192383
+        ],
+        "action": 4,
+        "tick_ms": 53,
+        "current_cell": [
+          59,
+          71
+        ],
+        "destination_cell": [
+          57,
+          69
+        ],
+        "path_count": 1,
+        "processed_clock_since_command_ms": 1749,
+        "segment_stop_world": [
+          690,
+          625
+        ]
+      },
+      {
+        "clock_since_command_ms": 1877,
+        "world": [
+          710,
+          636
+        ],
+        "float_world": [
+          710.1637573242188,
+          636.3419799804688
+        ],
+        "next_float_world": [
+          705.254150390625,
+          633.580322265625
+        ],
+        "velocity_per_tick": [
+          -4.909616947174072,
+          -2.761659622192383
+        ],
+        "action": 4,
+        "tick_ms": 53,
+        "current_cell": [
+          59,
+          70
+        ],
+        "destination_cell": [
+          57,
+          69
+        ],
+        "path_count": 1,
+        "processed_clock_since_command_ms": 1855,
+        "segment_stop_world": [
+          690,
+          625
+        ]
+      },
+      {
+        "clock_since_command_ms": 1977,
+        "world": [
+          700,
+          630
+        ],
+        "float_world": [
+          700.3445434570312,
+          630.8186645507812
+        ],
+        "next_float_world": [
+          695.4349365234375,
+          628.0570068359375
+        ],
+        "velocity_per_tick": [
+          -4.909616947174072,
+          -2.761659622192383
+        ],
+        "action": 4,
+        "tick_ms": 53,
+        "current_cell": [
+          58,
+          70
+        ],
+        "destination_cell": [
+          57,
+          69
+        ],
+        "path_count": 1,
+        "processed_clock_since_command_ms": 1961,
+        "segment_stop_world": [
+          690,
+          625
+        ]
+      },
+      {
+        "clock_since_command_ms": 2077,
+        "world": [
+          690,
+          625
+        ],
+        "float_world": [
+          690.5253295898438,
+          625.2953491210938
+        ],
+        "next_float_world": [
+          685.61572265625,
+          622.53369140625
+        ],
+        "velocity_per_tick": [
+          -4.909616947174072,
+          -2.761659622192383
+        ],
+        "action": 4,
+        "tick_ms": 53,
+        "current_cell": [
+          57,
+          69
+        ],
+        "destination_cell": [
+          57,
+          69
+        ],
+        "path_count": 1,
+        "processed_clock_since_command_ms": 2067,
+        "segment_stop_world": [
+          690,
+          625
+        ]
+      },
+      {
+        "clock_since_command_ms": 2177,
+        "world": [
+          690,
+          625
+        ],
+        "float_world": [
+          690.5253295898438,
+          625.2953491210938
+        ],
+        "next_float_world": [
+          690.5253295898438,
+          625.2953491210938
+        ],
+        "velocity_per_tick": [
+          0.0,
+          0.0
+        ],
+        "action": 0,
+        "tick_ms": 71,
+        "current_cell": [
+          57,
+          69
+        ],
+        "destination_cell": [
+          57,
+          69
+        ],
+        "path_count": 1,
+        "processed_clock_since_command_ms": 2120,
+        "segment_stop_world": [
+          690,
+          625
+        ]
+      },
+      {
+        "clock_since_command_ms": 2277,
+        "world": [
+          690,
+          625
+        ],
+        "float_world": [
+          690.5253295898438,
+          625.2953491210938
+        ],
+        "next_float_world": [
+          690.5253295898438,
+          625.2953491210938
+        ],
+        "velocity_per_tick": [
+          0.0,
+          0.0
+        ],
+        "action": 0,
+        "tick_ms": 71,
+        "current_cell": [
+          57,
+          69
+        ],
+        "destination_cell": [
+          57,
+          69
+        ],
+        "path_count": 1,
+        "processed_clock_since_command_ms": 2262,
+        "segment_stop_world": [
+          690,
+          625
+        ]
+      },
+      {
+        "clock_since_command_ms": 2377,
+        "world": [
+          690,
+          625
+        ],
+        "float_world": [
+          690.5253295898438,
+          625.2953491210938
+        ],
+        "next_float_world": [
+          690.5253295898438,
+          625.2953491210938
+        ],
+        "velocity_per_tick": [
+          0.0,
+          0.0
+        ],
+        "action": 0,
+        "tick_ms": 71,
+        "current_cell": [
+          57,
+          69
+        ],
+        "destination_cell": [
+          57,
+          69
+        ],
+        "path_count": 1,
+        "processed_clock_since_command_ms": 2333,
+        "segment_stop_world": [
+          690,
+          625
+        ]
+      },
+      {
+        "clock_since_command_ms": 2477,
+        "world": [
+          690,
+          625
+        ],
+        "float_world": [
+          690.5253295898438,
+          625.2953491210938
+        ],
+        "next_float_world": [
+          690.5253295898438,
+          625.2953491210938
+        ],
+        "velocity_per_tick": [
+          0.0,
+          0.0
+        ],
+        "action": 0,
+        "tick_ms": 71,
+        "current_cell": [
+          57,
+          69
+        ],
+        "destination_cell": [
+          57,
+          69
+        ],
+        "path_count": 1,
+        "processed_clock_since_command_ms": 2475,
+        "segment_stop_world": [
+          690,
+          625
+        ]
+      },
+      {
+        "clock_since_command_ms": 2577,
+        "world": [
+          690,
+          625
+        ],
+        "float_world": [
+          690.5253295898438,
+          625.2953491210938
+        ],
+        "next_float_world": [
+          690.5253295898438,
+          625.2953491210938
+        ],
+        "velocity_per_tick": [
+          0.0,
+          0.0
+        ],
+        "action": 0,
+        "tick_ms": 71,
+        "current_cell": [
+          57,
+          69
+        ],
+        "destination_cell": [
+          57,
+          69
+        ],
+        "path_count": 1,
+        "processed_clock_since_command_ms": 2546,
+        "segment_stop_world": [
+          690,
+          625
+        ]
+      },
+      {
+        "clock_since_command_ms": 2677,
+        "world": [
+          690,
+          625
+        ],
+        "float_world": [
+          690.5253295898438,
+          625.2953491210938
+        ],
+        "next_float_world": [
+          690.5253295898438,
+          625.2953491210938
+        ],
+        "velocity_per_tick": [
+          0.0,
+          0.0
+        ],
+        "action": 0,
+        "tick_ms": 71,
+        "current_cell": [
+          57,
+          69
+        ],
+        "destination_cell": [
+          57,
+          69
+        ],
+        "path_count": 1,
+        "processed_clock_since_command_ms": 2617,
+        "segment_stop_world": [
+          690,
+          625
+        ]
+      },
+      {
+        "clock_since_command_ms": 2777,
+        "world": [
+          690,
+          625
+        ],
+        "float_world": [
+          690.5253295898438,
+          625.2953491210938
+        ],
+        "next_float_world": [
+          690.5253295898438,
+          625.2953491210938
+        ],
+        "velocity_per_tick": [
+          0.0,
+          0.0
+        ],
+        "action": 0,
+        "tick_ms": 71,
+        "current_cell": [
+          57,
+          69
+        ],
+        "destination_cell": [
+          57,
+          69
+        ],
+        "path_count": 1,
+        "processed_clock_since_command_ms": 2759,
+        "segment_stop_world": [
+          690,
+          625
+        ]
+      },
+      {
+        "clock_since_command_ms": 2877,
+        "world": [
+          690,
+          625
+        ],
+        "float_world": [
+          690.5253295898438,
+          625.2953491210938
+        ],
+        "next_float_world": [
+          690.5253295898438,
+          625.2953491210938
+        ],
+        "velocity_per_tick": [
+          0.0,
+          0.0
+        ],
+        "action": 0,
+        "tick_ms": 71,
+        "current_cell": [
+          57,
+          69
+        ],
+        "destination_cell": [
+          57,
+          69
+        ],
+        "path_count": 1,
+        "processed_clock_since_command_ms": 2830,
+        "segment_stop_world": [
+          690,
+          625
+        ]
+      },
+      {
+        "clock_since_command_ms": 2977,
+        "world": [
+          690,
+          625
+        ],
+        "float_world": [
+          690.5253295898438,
+          625.2953491210938
+        ],
+        "next_float_world": [
+          690.5253295898438,
+          625.2953491210938
+        ],
+        "velocity_per_tick": [
+          0.0,
+          0.0
+        ],
+        "action": 0,
+        "tick_ms": 71,
+        "current_cell": [
+          57,
+          69
+        ],
+        "destination_cell": [
+          57,
+          69
+        ],
+        "path_count": 1,
+        "processed_clock_since_command_ms": 2972,
+        "segment_stop_world": [
+          690,
+          625
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "path": "runs/movement-slot1-timing/samples.json",
+        "sha256": "46770537586cad9cbbd8544c88703070150e46c816df6b8ab2d9b5f6fbea7504"
+      },
+      {
+        "path": "runs/movement-slot1-timing/runtime-observation.json",
+        "sha256": "3ed9d7c5f9dc96a13b1ddc30a43aabb10b0ba957bd6820ee1436c4fd7a791143"
+      },
+      {
+        "path": "runs/movement-slot1-timing/server-identity.json",
+        "sha256": "efe4190f64b74ea7ac5b94405d1424bd476b4ddb4ab1711c65f7718eacc4f587"
+      },
+      {
+        "path": "runs/movement-slot1-fields/server-position-commit.txt",
+        "sha256": "328f6795ae3a64083a352a85c0c10f0e0ee72d4a3f0330922110f6e0cb92a00a"
+      },
+      {
+        "path": "runs/movement-slot1-fields/server-movement-velocity.txt",
+        "sha256": "0a89d1163b9b4338b893f915f4117a033f5636578308ef2100a58c51721ea427"
+      },
+      {
+        "path": "runs/movement-slot1-fields/server-movement-initiation.txt",
+        "sha256": "6154c8e3854cc4b753a183c0558fbd1074c1d52cdbe8b598da908885f0129a6f"
+      },
+      {
+        "path": "runs/movement-slot1-fields/server-queue-consumer.txt",
+        "sha256": "c200fdda5df7cae13fb14e8d36a42bf1c7c8a2cd7f79235ebfb7523d99e302e4"
+      }
+    ],
+    "cleanup_verified": true,
+    "protected_input_signatures_unchanged": true,
+    "client_selected_entity_id": 1
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "schema": "zlato2.kotar-deref.v1",
+  "iteration": 638,
+  "run_id": "iteration638-deref",
+  "started_utc": "2026-10-11T02:50:42.187283+00:00",
+  "status": "NOT_RUN / PREREQUISITE_FAILED",
+  "reply_selection": "NOT_RUN",
+  "screenshots": [],
+  "cleanup": {
+    "debugger": {
+      "detached": true,
+      "no_int3_design": true,
+      "errors": [],
+      "patched_sites_remaining": [],
+      "watch_was_armed": false,
+      "watch_restore": {
+        "exact_match": true
+      },
+      "code_restore_readbacks": {
+        "no_int3_design": {
+          "expected": "",
+          "readback": "",
+          "exact_match": true
+        }
+      }
+    },
+    "runtime_artifacts": [
+      {
+        "source": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.gui.log",
+        "path": "C:\\re\\zlato2re\\runs\\movement-slot1-command-verified\\runtime-artifacts\\dxwnd\\dxwnd.gui.log",
+        "size": 771,
+        "sha256": "09013e7f920bcf261bbb6d090551a4b62839dbcae68fac9c853a362a1e108116",
+        "change": "modified"
+      },
+      {
+        "source": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.ini",
+        "path": "C:\\re\\zlato2re\\runs\\movement-slot1-command-verified\\runtime-artifacts\\dxwnd\\dxwnd.ini",
+        "size": 5136,
+        "sha256": "6280df220dde3c6936195a663361e489413e2d5fd19b5c2eacc5ace11a6c4459",
+        "change": "modified"
+      }
+    ],
+    "game_terminated_owned": true,
+    "dxwnd_terminated_owned": true,
+    "hkcu_restore_errors": [],
+    "hkcu_restored": true,
+    "reset_after": {
+      "returncode": 0,
+      "stdout": "{\n  \"reset\": true,\n  \"baseline_hashes_match\": true,\n  \"work_root\": \"runtime/disposable/work\",\n  \"external_writes\": false\n}\n",
+      "stderr": "",
+      "reset": true,
+      "baseline_hashes_match": true,
+      "external_writes": false,
+      "passed": true
+    },
+    "owned_orphans": [],
+    "owned_orphans_absent": true,
+    "ok": true
+  },
+  "errors": [],
+  "material_difference_from_582": "no retained-field hardware watch and no pre-input baseline; type-12 dispatcher INT3 record sampler plus WndProc edge INT3 only, armed after the settled-panel/live-node gate; one verified reply click then a bounded 15s post-click transition observation (timed frames plus dispatcher records)",
+  "input_before": {
+    "paths": {
+      "authoritative_zlato2": "C:\\re\\zlato2game",
+      "authoritative_dxwnd": "C:\\re\\dxwnd",
+      "legacy_zlato2": "C:\\re\\zlato2legacy"
+    },
+    "signatures": {
+      "authoritative_zlato2": {
+        "file_count": 68,
+        "sha256": "1c2c00d4b67ca6c206b04a79c8dccda659ca185dfda95822714ef2964c6ce54d"
+      },
+      "authoritative_dxwnd": {
+        "file_count": 2612,
+        "sha256": "978630957bf05373d86ff7c6e035a374615731821c2760733fd849cbde109f89"
+      },
+      "legacy_zlato2": {
+        "file_count": 76078,
+        "sha256": "181a9ade0a0de312522605200b5816f3c741380736432a600a60900dfb875e80"
+      }
+    }
+  },
+  "prelaunch_input_snapshot": {
+    "paths": {
+      "authoritative_zlato2": "C:\\re\\zlato2game",
+      "authoritative_dxwnd": "C:\\re\\dxwnd",
+      "legacy_zlato2": "C:\\re\\zlato2legacy"
+    },
+    "signatures": {
+      "authoritative_zlato2": {
+        "file_count": 68,
+        "sha256": "1c2c00d4b67ca6c206b04a79c8dccda659ca185dfda95822714ef2964c6ce54d"
+      },
+      "authoritative_dxwnd": {
+        "file_count": 2612,
+        "sha256": "978630957bf05373d86ff7c6e035a374615731821c2760733fd849cbde109f89"
+      },
+      "legacy_zlato2": {
+        "file_count": 76078,
+        "sha256": "181a9ade0a0de312522605200b5816f3c741380736432a600a60900dfb875e80"
+      }
+    }
+  },
+  "host_check": {
+    "returncode": 0,
+    "stdout": "project_root: C:\\re\\zlato2re\nauthoritative_zlato2: C:\\re\\zlato2game\nauthoritative_dxwnd: C:\\re\\dxwnd\nlegacy_zlato2: C:\\re\\zlato2legacy\nghidra_home: C:\\Users\\serfe\\AppData\\Local\\ghidra_12.1.2_PUBLIC\nghidra_headless: C:\\Users\\serfe\\AppData\\Local\\ghidra_12.1.2_PUBLIC\\support\\analyzeHeadless.bat\nomp_sessions: C:\\re\\zlato2re\\.omp\\sessions\nruntime_disposable: C:\\re\\zlato2re\\runtime\\disposable\nruntime_work: C:\\re\\zlato2re\\runtime\\disposable\\work\nhost check: OK\n",
+    "stderr": ""
+  },
+  "reset_before": {
+    "returncode": 0,
+    "stdout": "{\n  \"reset\": true,\n  \"baseline_hashes_match\": true,\n  \"work_root\": \"runtime/disposable/work\",\n  \"external_writes\": false\n}\n",
+    "stderr": ""
+  },
+  "registry_snapshot": {
+    "HKCU\\Software\\Classes\\VirtualStore\\MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\DirectDraw\\MostRecentApplication\\Name": {
+      "key_exists": true,
+      "value_exists": true,
+      "type": 1,
+      "data": {
+        "encoding": "json",
+        "value": "GoldenLand.exe"
+      }
+    },
+    "HKCU\\Software\\Classes\\VirtualStore\\MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\DirectDraw\\MostRecentApplication\\ID": {
+      "key_exists": true,
+      "value_exists": true,
+      "type": 4,
+      "data": {
+        "encoding": "json",
+        "value": 1082357044
+      }
+    },
+    "HKCU\\Software\\Classes\\VirtualStore\\MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Direct3D\\MostRecentApplication\\Name": {
+      "key_exists": true,
+      "value_exists": true,
+      "type": 1,
+      "data": {
+        "encoding": "json",
+        "value": "GoldenLand.exe"
+      }
+    },
+    "HKCU\\Software\\Microsoft\\DirectInput\\MostRecentApplication\\Version": {
+      "key_exists": true,
+      "value_exists": true,
+      "type": 3,
+      "data": {
+        "encoding": "base64",
+        "value": "AAcAAA=="
+      }
+    },
+    "HKCU\\Software\\Microsoft\\DirectInput\\MostRecentApplication\\Name": {
+      "key_exists": true,
+      "value_exists": true,
+      "type": 1,
+      "data": {
+        "encoding": "json",
+        "value": "GOLDENLAND.EXE"
+      }
+    },
+    "HKCU\\Software\\Microsoft\\DirectInput\\MostRecentApplication\\Id": {
+      "key_exists": true,
+      "value_exists": true,
+      "type": 1,
+      "data": {
+        "encoding": "json",
+        "value": "GOLDENLAND.EXE408375340005B000"
+      }
+    },
+    "HKCU\\Software\\Microsoft\\DirectInput\\MostRecentApplication\\MostRecentStart": {
+      "key_exists": true,
+      "value_exists": true,
+      "type": 3,
+      "data": {
+        "encoding": "base64",
+        "value": "SaPH1F9X3QE="
+      }
+    }
+  },
+  "launch_paths": {
+    "dxwnd": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.exe",
+    "game": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe"
+  },
+  "dxwnd_pid": 13012,
+  "runtime_launched": true,
+  "process_identity": {
+    "game": {
+      "pid": 21428,
+      "name": "GoldenLand.exe",
+      "parent_pid": 13012,
+      "executable_path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe"
+    },
+    "dxwnd": {
+      "pid": 13012,
+      "name": "dxwnd.exe",
+      "parent_pid": 18936,
+      "executable_path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.exe"
+    },
+    "client_dll": {
+      "name": "Client.dll",
+      "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Client.dll",
+      "base": "0x12000000",
+      "image_size": 1441792,
+      "file_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+    },
+    "client_validation": {
+      "polls": 3,
+      "loaded_module_count": 66
+    },
+    "expected_client": {
+      "base": "0x12000000",
+      "image_size": 1441792,
+      "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+    },
+    "passed": true
+  },
+  "window": {
+    "hwnd": 7276616,
+    "class": "GX-Class",
+    "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+    "client_size": [
+      1024,
+      768
+    ],
+    "client_rect": [
+      9,
+      36,
+      1033,
+      804
+    ]
+  },
+  "error": "RuntimeError: failed to focus disposable game window",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\re\\zlato2re\\runs\\iteration671-slot1move\\slot1move.py\", line 494, in main\n    if not focus(hwnd):raise RuntimeError('failed to focus disposable game window')\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: failed to focus disposable game window\n",
+  "input_after": {
+    "paths": {
+      "authoritative_zlato2": "C:\\re\\zlato2game",
+      "authoritative_dxwnd": "C:\\re\\dxwnd",
+      "legacy_zlato2": "C:\\re\\zlato2legacy"
+    },
+    "signatures": {
+      "authoritative_zlato2": {
+        "file_count": 68,
+        "sha256": "1c2c00d4b67ca6c206b04a79c8dccda659ca185dfda95822714ef2964c6ce54d"
+      },
+      "authoritative_dxwnd": {
+        "file_count": 2612,
+        "sha256": "978630957bf05373d86ff7c6e035a374615731821c2760733fd849cbde109f89"
+      },
+      "legacy_zlato2": {
+        "file_count": 76078,
+        "sha256": "181a9ade0a0de312522605200b5816f3c741380736432a600a60900dfb875e80"
+      }
+    }
+  },
+  "input_integrity": {
+    "authoritative_zlato2": true,
+    "authoritative_dxwnd": true,
+    "legacy_zlato2": true
+  },
+  "ended_utc": "2026-10-11T02:52:24.804606+00:00"
+}
