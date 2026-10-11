@@ -1,0 +1,399 @@
+{
+  "status": "OBSERVED_PARTIAL",
+  "partial_observation": true,
+  "stage0_records": [
+    {
+      "return_address": "0x41152a",
+      "record_ptr": "0x1af184",
+      "record_prefix_hex": "01000000a2400000010000000200000010000000",
+      "phrase_u32": "0x40a2",
+      "reply_count": 1,
+      "reply_keys_u32": [
+        "0x3551"
+      ],
+      "reply_entries_hex": "51350000"
+    },
+    {
+      "return_address": "0x120c707d",
+      "record_ptr": "0x1af184",
+      "record_prefix_hex": "01000000a2400000010000000200000010000000",
+      "phrase_u32": "0x40a2",
+      "reply_count": 1,
+      "reply_keys_u32": [
+        "0x3551"
+      ],
+      "reply_entries_hex": "51350000"
+    }
+  ],
+  "stage1_record_gate": {
+    "record": {
+      "return_address": "0x41152a",
+      "record_ptr": "0x1af184",
+      "record_prefix_hex": "02000000a7310000020000000200000010000000",
+      "phrase_u32": "0x31a7",
+      "reply_count": 2,
+      "reply_keys_u32": [
+        "0x3aad",
+        "0x31ad"
+      ],
+      "reply_entries_hex": "ad3a0000ad310000"
+    },
+    "sites": [
+      "0x120a0f9c",
+      "0x120c706c"
+    ],
+    "same_record_pointer": true,
+    "phrase_offset": "record+0x04",
+    "reply_count_offset": "record+0x08",
+    "reply_keys_offset": "record+0x14+i*4",
+    "visible_replies": [
+      {
+        "key": "0x3aad",
+        "text": "Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали."
+      },
+      {
+        "key": "0x31ad",
+        "text": "Да, конечно. Продолжайте, учитель."
+      }
+    ]
+  },
+  "cscript_transition_hits": [
+    {
+      "utc": "2026-10-11T10:24:38.395414+00:00",
+      "monotonic": 236149.5393343,
+      "address": "0x1403a550",
+      "site": "server-cscript-tag7-equality",
+      "exception_code": "0x4000001f",
+      "first_chance": 1,
+      "was_patched": true,
+      "registers": {
+        "edi": "0x45c9ed0",
+        "esi": "0x45c9ed0",
+        "ebx": "0x1ae85c",
+        "edx": "0x12b0ef60",
+        "ecx": "0x45c9ed0",
+        "eax": "0x1403a550",
+        "ebp": "0x12b0ef60",
+        "eip": "0x1403a551",
+        "eflags": "0x200283",
+        "esp": "0x1ae820"
+      }
+    },
+    {
+      "utc": "2026-10-11T10:24:38.395869+00:00",
+      "monotonic": 236149.5397813,
+      "address": "0x1403d9a7",
+      "site": "server-cscript-branch-update",
+      "exception_code": "0x4000001f",
+      "first_chance": 1,
+      "was_patched": true,
+      "registers": {
+        "edi": "0x45c9ed0",
+        "esi": "0x12a3d9f8",
+        "ebx": "0x1ae878",
+        "edx": "0x12a64f30",
+        "ecx": "0x0",
+        "eax": "0x4622c30",
+        "ebp": "0x1ae8c4",
+        "eip": "0x1403d9a8",
+        "eflags": "0x200206",
+        "esp": "0x1ae868"
+      }
+    }
+  ],
+  "debugger_cleanup": {
+    "restore_readback": {
+      "0x120c706c": true,
+      "0x120a0f9c": true,
+      "0x120c99d8": true,
+      "0x1403a550": true,
+      "0x1403d9a7": true
+    },
+    "thread_restore_readback": {
+      "0x120c706c": true,
+      "0x120a0f9c": true,
+      "0x120c99d8": true,
+      "0x1403a550": true,
+      "0x1403d9a7": true
+    },
+    "detach": true,
+    "errors": [],
+    "hits": [
+      {
+        "utc": "2026-10-11T10:23:53.130744+00:00",
+        "monotonic": 236104.2742326,
+        "address": "0x120c99d8",
+        "site": "wndproc-entry-mouse-input-control",
+        "exception_code": "0x4000001f",
+        "first_chance": 1,
+        "was_patched": true,
+        "registers": {
+          "edi": "0x120c99d8",
+          "esi": "0x84",
+          "ebx": "0x1af5ec",
+          "edx": "0x0",
+          "ecx": "0x120c99d8",
+          "eax": "0x0",
+          "ebp": "0x1af4e4",
+          "eip": "0x120c99d9",
+          "eflags": "0x200206",
+          "esp": "0x1af4bc"
+        },
+        "wndproc": {
+          "return_address": "0x75fc9693",
+          "hwnd": "0x11090c",
+          "message": "0x84",
+          "wparam": "0x0",
+          "lparam": "0x2c0011"
+        }
+      },
+      {
+        "utc": "2026-10-11T10:23:53.131684+00:00",
+        "monotonic": 236104.2751657,
+        "address": "0x120c99d8",
+        "site": "wndproc-entry-mouse-input-control",
+        "exception_code": "0x4000001f",
+        "first_chance": 1,
+        "was_patched": true,
+        "registers": {
+          "edi": "0x120c99d8",
+          "esi": "0x20",
+          "ebx": "0x1af5ec",
+          "edx": "0x0",
+          "ecx": "0x120c99d8",
+          "eax": "0x0",
+          "ebp": "0x1af4e4",
+          "eip": "0x120c99d9",
+          "eflags": "0x200206",
+          "esp": "0x1af4bc"
+        },
+        "wndproc": {
+          "return_address": "0x75fc9693",
+          "hwnd": "0x11090c",
+          "message": "0x20",
+          "wparam": "0x11090c",
+          "lparam": "0x2000001"
+        }
+      },
+      {
+        "utc": "2026-10-11T10:23:53.132561+00:00",
+        "monotonic": 236104.2760415,
+        "address": "0x120c99d8",
+        "site": "wndproc-entry-mouse-input-control",
+        "exception_code": "0x4000001f",
+        "first_chance": 1,
+        "was_patched": true,
+        "registers": {
+          "edi": "0x120c99d8",
+          "esi": "0x200",
+          "ebx": "0x1af9e4",
+          "edx": "0x0",
+          "ecx": "0x120c99d8",
+          "eax": "0x0",
+          "ebp": "0x1af8dc",
+          "eip": "0x120c99d9",
+          "eflags": "0x200206",
+          "esp": "0x1af8b4"
+        },
+        "wndproc": {
+          "return_address": "0x75fc9693",
+          "hwnd": "0x11090c",
+          "message": "0x200",
+          "wparam": "0x0",
+          "lparam": "0x80008"
+        }
+      },
+      {
+        "utc": "2026-10-11T10:24:32.747095+00:00",
+        "monotonic": 236143.8909619,
+        "address": "0x120c706c",
+        "site": "type12-vtable-wrapper",
+        "exception_code": "0x4000001f",
+        "first_chance": 1,
+        "was_patched": true,
+        "registers": {
+          "edi": "0x11",
+          "esi": "0x11",
+          "ebx": "0x475b13c",
+          "edx": "0x1af184",
+          "ecx": "0x4072e70",
+          "eax": "0x121332a0",
+          "ebp": "0x475b130",
+          "eip": "0x120c706d",
+          "eflags": "0x200246",
+          "esp": "0x1af17c"
+        },
+        "record": {
+          "return_address": "0x41152a",
+          "record_ptr": "0x1af184",
+          "record_prefix_hex": "01000000a2400000010000000200000010000000",
+          "phrase_u32": "0x40a2",
+          "reply_count": 1,
+          "reply_keys_u32": [
+            "0x3551"
+          ],
+          "reply_entries_hex": "51350000"
+        }
+      },
+      {
+        "utc": "2026-10-11T10:24:32.747708+00:00",
+        "monotonic": 236143.8915654,
+        "address": "0x120a0f9c",
+        "site": "type12-client-dispatcher",
+        "exception_code": "0x4000001f",
+        "first_chance": 1,
+        "was_patched": true,
+        "registers": {
+          "edi": "0x11",
+          "esi": "0x11",
+          "ebx": "0x475b13c",
+          "edx": "0x1af184",
+          "ecx": "0x407a4a8",
+          "eax": "0x121332a0",
+          "ebp": "0x1af184",
+          "eip": "0x120a0f9d",
+          "eflags": "0x200246",
+          "esp": "0x1af170"
+        },
+        "record": {
+          "return_address": "0x120c707d",
+          "record_ptr": "0x1af184",
+          "record_prefix_hex": "01000000a2400000010000000200000010000000",
+          "phrase_u32": "0x40a2",
+          "reply_count": 1,
+          "reply_keys_u32": [
+            "0x3551"
+          ],
+          "reply_entries_hex": "51350000"
+        }
+      },
+      {
+        "utc": "2026-10-11T10:24:38.395414+00:00",
+        "monotonic": 236149.5393343,
+        "address": "0x1403a550",
+        "site": "server-cscript-tag7-equality",
+        "exception_code": "0x4000001f",
+        "first_chance": 1,
+        "was_patched": true,
+        "registers": {
+          "edi": "0x45c9ed0",
+          "esi": "0x45c9ed0",
+          "ebx": "0x1ae85c",
+          "edx": "0x12b0ef60",
+          "ecx": "0x45c9ed0",
+          "eax": "0x1403a550",
+          "ebp": "0x12b0ef60",
+          "eip": "0x1403a551",
+          "eflags": "0x200283",
+          "esp": "0x1ae820"
+        }
+      },
+      {
+        "utc": "2026-10-11T10:24:38.395869+00:00",
+        "monotonic": 236149.5397813,
+        "address": "0x1403d9a7",
+        "site": "server-cscript-branch-update",
+        "exception_code": "0x4000001f",
+        "first_chance": 1,
+        "was_patched": true,
+        "registers": {
+          "edi": "0x45c9ed0",
+          "esi": "0x12a3d9f8",
+          "ebx": "0x1ae878",
+          "edx": "0x12a64f30",
+          "ecx": "0x0",
+          "eax": "0x4622c30",
+          "ebp": "0x1ae8c4",
+          "eip": "0x1403d9a8",
+          "eflags": "0x200206",
+          "esp": "0x1ae868"
+        }
+      },
+      {
+        "utc": "2026-10-11T10:24:38.396391+00:00",
+        "monotonic": 236149.5403014,
+        "address": "0x120c706c",
+        "site": "type12-vtable-wrapper",
+        "exception_code": "0x4000001f",
+        "first_chance": 1,
+        "was_patched": true,
+        "registers": {
+          "edi": "0xd",
+          "esi": "0xd",
+          "ebx": "0x475b13c",
+          "edx": "0x1af184",
+          "ecx": "0x4072e70",
+          "eax": "0x121332a0",
+          "ebp": "0x475b130",
+          "eip": "0x120c706d",
+          "eflags": "0x200246",
+          "esp": "0x1af17c"
+        },
+        "record": {
+          "return_address": "0x41152a",
+          "record_ptr": "0x1af184",
+          "record_prefix_hex": "02000000a7310000020000000200000010000000",
+          "phrase_u32": "0x31a7",
+          "reply_count": 2,
+          "reply_keys_u32": [
+            "0x3aad",
+            "0x31ad"
+          ],
+          "reply_entries_hex": "ad3a0000ad310000"
+        }
+      },
+      {
+        "utc": "2026-10-11T10:24:38.396905+00:00",
+        "monotonic": 236149.540814,
+        "address": "0x120a0f9c",
+        "site": "type12-client-dispatcher",
+        "exception_code": "0x4000001f",
+        "first_chance": 1,
+        "was_patched": true,
+        "registers": {
+          "edi": "0xd",
+          "esi": "0xd",
+          "ebx": "0x475b13c",
+          "edx": "0x1af184",
+          "ecx": "0x407a4a8",
+          "eax": "0x121332a0",
+          "ebp": "0x1af184",
+          "eip": "0x120a0f9d",
+          "eflags": "0x200246",
+          "esp": "0x1af170"
+        },
+        "record": {
+          "return_address": "0x120c707d",
+          "record_ptr": "0x1af184",
+          "record_prefix_hex": "02000000a7310000020000000200000010000000",
+          "phrase_u32": "0x31a7",
+          "reply_count": 2,
+          "reply_keys_u32": [
+            "0x3aad",
+            "0x31ad"
+          ],
+          "reply_entries_hex": "ad3a0000ad310000"
+        }
+      }
+    ],
+    "events": [
+      {
+        "utc": "2026-10-11T10:23:53.087610+00:00",
+        "code": "0x80000003",
+        "address": "0x7fff840a3ab0",
+        "first_chance": 1
+      }
+    ],
+    "debug_errors": [],
+    "control_hits": 3,
+    "pending_steps": 0,
+    "patched_sites_after_cleanup": []
+  },
+  "input_integrity_unchanged": {
+    "authoritative_zlato2": true,
+    "authoritative_dxwnd": true,
+    "legacy_zlato2": true
+  },
+  "disposable_reset_after": true,
+  "no_disposable_orphans": true
+}

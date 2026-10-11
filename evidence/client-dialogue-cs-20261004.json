@@ -12264,5 +12264,75 @@
       "discriminating_controls": "Actual validator passes; injected Git-read failure exits1; an in-memory lessonless state exits1 with lesson-loss, max and count failures. No evidence gate was skipped or lowered.",
       "iteration_mark": "recorded_at_iteration advanced755->756 to equal live iteration; state_max_lesson133 and state_lesson_count132 unchanged."
     }
+  },
+  "RUNTIME_ITERATION761_CSCRIPT_BRANCH_BEFORE_TYPE12": {
+    "status": "OBSERVED_PARTIAL",
+    "iteration": 761,
+    "confidence": "PROVEN_RUNTIME for the gated 0x40A2/0x3551 to 0x31A7 type-12 transition, the Server property samples, and the pointer-linked tag-7 branch; PROVEN_STATIC for the node crosswalk and evaluator/edge semantics; only CORRELATION for the observed branch preceding the stage-1 record.",
+    "claim": "Three bounded slot-1 RL_5 runs reached the same native stage-1 type-12 record after the single visible 0x3551 reply to stage-0 phrase 0x40A2. Stage-0 and stage-1 records were sampled at both Client wrapper 0x120C706C and dispatcher 0x120A0F9C, using record pointer 0x1AF184 in each run. Stage 1 has phrase 0x31A7, count 2, replies 0x3AAD and 0x31AD. No further reply was selected.",
+    "runs": [
+      {
+        "run_id": "iteration761-cscript-bridge",
+        "manifest": "runs/iteration761-cscript-bridge/manifest.json",
+        "manifest_sha256": "b0a6bcef375b42f7289896bb551517a3171d8aa8742774855f0e6b022573f456",
+        "result": "runs/iteration761-cscript-bridge/probe_result.json",
+        "result_sha256": "af4b08852ca8199fbcf41ff886568dcbdb23d7f7d68ba5297df73341192444ac",
+        "probe_source_sha256": "ace31850fdef45301261520d9244a86ee859e9383fb1f5007458ef0636ba3639",
+        "probe_source_retained": false
+      },
+      {
+        "run_id": "iteration761-cscript-bridge-setter",
+        "manifest": "runs/iteration761-cscript-bridge-setter/manifest.json",
+        "manifest_sha256": "0d269376603320c3c8ee4a829617911b8cf34f071685c222ed5eeb7e40899309",
+        "result": "runs/iteration761-cscript-bridge-setter/probe_result.json",
+        "result_sha256": "39937112a7ae7caba671f4b483d6dde998522fa09248c3f3f5ec46f21427d0cf",
+        "probe_source_sha256": "f30373d3086bbcba3abaed19daab9baca563eaf7e6c22a970d2f40131edebbc7",
+        "probe_source_retained": false
+      },
+      {
+        "run_id": "iteration761-cscript-bridge-setter-multi",
+        "manifest": "runs/iteration761-cscript-bridge-setter-multi/manifest.json",
+        "manifest_sha256": "e3e8faf4346cfa9c5a7fc335332eb0495ec2c2a0e26abf2814089a779177e593",
+        "result": "runs/iteration761-cscript-bridge-setter-multi/probe_result.json",
+        "result_sha256": "5f3da3d890ca63a2726b23b04c3cff9c6ac9d83bff14195f59b58058d05395a5",
+        "probe_source": ".tmp/iteration761_cscript_runtime.py",
+        "probe_source_sha256": "ca5ab51c69b2b0373a45cec076c9ed20a3904f12a95bb82b6d538db89f3627c2",
+        "probe_source_retained": true
+      }
+    ],
+    "server_property_samples": [
+      {
+        "name": "LastAnswer",
+        "value": "0x3551",
+        "caller": "0x14043AB1",
+        "run_id": "iteration761-cscript-bridge-setter-multi"
+      },
+      {
+        "name": "LastPhrase",
+        "value": "0x40A2",
+        "caller": "0x1404326C",
+        "run_id": "iteration761-cscript-bridge-setter-multi"
+      }
+    ],
+    "cscript_node": {
+      "runtime_parent": "0x12C46EF8",
+      "runtime_tag": 7,
+      "parsed_node_index": 36,
+      "identity_basis": "parent - 36*0x58 = 0x12C46298; parsed children node 37 and 38 map exactly to runtime pointers 0x12C46F50 and 0x12C46FA8, and the parsed false edge node 39 maps to runtime link8 0x12C47000",
+      "predicate": "LastPhrase == 0x40A2 (runtime child tags 23/24; tag-24 f64 16546.0)",
+      "branch_observation": "At 0x1403D9A7, EAX was 0x12C46EF8 and EDX was 0x12CD4AC0, equal to the runtime parent's +0x0C link; the node-36 condition's true edge was taken.",
+      "static_edges": {
+        "false_link8": 39,
+        "true_link12": 718
+      },
+      "limit": "The target bytes at 0x12CD4AC0 were not sampled; no later CScript node hit was captured in these runs."
+    },
+    "static_candidates": {
+      "node537": "Parsed node 537 tests LastAnswer == 0x3551 (false node 540, true node 542), but it was not observed at runtime and no direct node-to-type-12 dataflow is established.",
+      "phrase_key_literals": "0x31A7 occurs as tag-24 values at parsed nodes 78, 103, and 546. This does not identify the source of the stage-1 record field at +0x04."
+    },
+    "cleanup": "All three manifests report debugger detach, original breakpoint-byte and thread-context restoration, no pending single-step, owned GoldenLand/DXWnd termination, HKCU restoration, disposable reset and baseline hash match, unchanged configured inputs, no disposable orphans, and no external writes.",
+    "exact_boundary": "The Server-side LastPhrase bridge setter only showed 0x40A2 in the bounded transition; no LastPhrase=0x31A7 write was sampled. This does not exclude Client-side state updates or another record producer. The sampled node-36 true edge temporally precedes the stage-1 type-12 record but is not yet linked to it by a call/dataflow chain. Exact wrapper source for run 3 is retained; runs 1-2 retain only their source hashes.",
+    "next_action": "Iteration762: trace the actual stage-1 type-12 phrase source using a bounded multi-hit Server CScript branch/queue trace and targeted static dataflow from GoldenLand.exe 0x411410. Do not repeat setter-only sampling. Implement only after a node or queue value is directly linked to record+0x04; otherwise take one materially different grounded route."
   }
 }

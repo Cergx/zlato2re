@@ -1,0 +1,802 @@
+{
+  "status": "OBSERVED_PARTIAL",
+  "partial_observation": true,
+  "stage0_records": [
+    {
+      "return_address": "0x41152a",
+      "record_ptr": "0x1af184",
+      "record_prefix_hex": "01000000a2400000010000000200000010000000",
+      "phrase_u32": "0x40a2",
+      "reply_count": 1,
+      "reply_keys_u32": [
+        "0x3551"
+      ],
+      "reply_entries_hex": "51350000"
+    },
+    {
+      "return_address": "0x120c707d",
+      "record_ptr": "0x1af184",
+      "record_prefix_hex": "01000000a2400000010000000200000010000000",
+      "phrase_u32": "0x40a2",
+      "reply_count": 1,
+      "reply_keys_u32": [
+        "0x3551"
+      ],
+      "reply_entries_hex": "51350000"
+    }
+  ],
+  "stage1_record_gate": {
+    "record": {
+      "return_address": "0x41152a",
+      "record_ptr": "0x1af184",
+      "record_prefix_hex": "02000000a7310000020000000200000010000000",
+      "phrase_u32": "0x31a7",
+      "reply_count": 2,
+      "reply_keys_u32": [
+        "0x3aad",
+        "0x31ad"
+      ],
+      "reply_entries_hex": "ad3a0000ad310000"
+    },
+    "sites": [
+      "0x120a0f9c",
+      "0x120c706c"
+    ],
+    "same_record_pointer": true,
+    "phrase_offset": "record+0x04",
+    "reply_count_offset": "record+0x08",
+    "reply_keys_offset": "record+0x14+i*4",
+    "visible_replies": [
+      {
+        "key": "0x3aad",
+        "text": "Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали."
+      },
+      {
+        "key": "0x31ad",
+        "text": "Да, конечно. Продолжайте, учитель."
+      }
+    ]
+  },
+  "cscript_transition_hits": [
+    {
+      "utc": "2026-10-11T10:34:21.093324+00:00",
+      "monotonic": 236732.2426942,
+      "address": "0x1403a550",
+      "site": "server-cscript-tag7-equality",
+      "exception_code": "0x4000001f",
+      "first_chance": 1,
+      "was_patched": true,
+      "registers": {
+        "edi": "0x456a310",
+        "esi": "0x456a310",
+        "ebx": "0x1ae85c",
+        "edx": "0x12c0c420",
+        "ecx": "0x456a310",
+        "eax": "0x1403a550",
+        "ebp": "0x12c0c420",
+        "eip": "0x1403a551",
+        "eflags": "0x200283",
+        "esp": "0x1ae820"
+      }
+    },
+    {
+      "utc": "2026-10-11T10:34:21.093787+00:00",
+      "monotonic": 236732.2431564,
+      "address": "0x1403d9a7",
+      "site": "server-cscript-branch-update",
+      "exception_code": "0x4000001f",
+      "first_chance": 1,
+      "was_patched": true,
+      "registers": {
+        "edi": "0x456a310",
+        "esi": "0x12c453f8",
+        "ebx": "0x1ae878",
+        "edx": "0x12cd4ac0",
+        "ecx": "0x0",
+        "eax": "0x12c46ef8",
+        "ebp": "0x1ae8c4",
+        "eip": "0x1403d9a8",
+        "eflags": "0x200206",
+        "esp": "0x1ae868"
+      }
+    }
+  ],
+  "property_setter_hits": [
+    {
+      "utc": "2026-10-11T10:34:21.092761+00:00",
+      "monotonic": 236732.242136,
+      "address": "0x140021cc",
+      "site": "server-property-setter",
+      "exception_code": "0x4000001f",
+      "first_chance": 1,
+      "was_patched": true,
+      "registers": {
+        "edi": "0x40737a8",
+        "esi": "0x407f458",
+        "ebx": "0x3551",
+        "edx": "0x1408c410",
+        "ecx": "0x407ccb8",
+        "eax": "0x0",
+        "ebp": "0x1ae8f8",
+        "eip": "0x140021cd",
+        "eflags": "0x200256",
+        "esp": "0x1ae8bc"
+      }
+    }
+  ],
+  "debugger_cleanup": {
+    "restore_readback": {
+      "0x120c706c": true,
+      "0x120a0f9c": true,
+      "0x120c99d8": true,
+      "0x1403a550": true,
+      "0x1403d9a7": true,
+      "0x140021cc": true
+    },
+    "thread_restore_readback": {
+      "0x120c706c": true,
+      "0x120a0f9c": true,
+      "0x120c99d8": true,
+      "0x1403a550": true,
+      "0x1403d9a7": true,
+      "0x140021cc": true
+    },
+    "detach": true,
+    "errors": [],
+    "hits": [
+      {
+        "utc": "2026-10-11T10:33:35.894100+00:00",
+        "monotonic": 236687.0430536,
+        "address": "0x120c99d8",
+        "site": "wndproc-entry-mouse-input-control",
+        "exception_code": "0x4000001f",
+        "first_chance": 1,
+        "was_patched": true,
+        "registers": {
+          "edi": "0x120c99d8",
+          "esi": "0x84",
+          "ebx": "0x1af5ec",
+          "edx": "0x0",
+          "ecx": "0x120c99d8",
+          "eax": "0x0",
+          "ebp": "0x1af4e4",
+          "eip": "0x120c99d9",
+          "eflags": "0x200206",
+          "esp": "0x1af4bc"
+        },
+        "wndproc": {
+          "return_address": "0x75fc9693",
+          "hwnd": "0x910480",
+          "message": "0x84",
+          "wparam": "0x0",
+          "lparam": "0x2c0011"
+        }
+      },
+      {
+        "utc": "2026-10-11T10:33:35.894773+00:00",
+        "monotonic": 236687.0437222,
+        "address": "0x120c99d8",
+        "site": "wndproc-entry-mouse-input-control",
+        "exception_code": "0x4000001f",
+        "first_chance": 1,
+        "was_patched": true,
+        "registers": {
+          "edi": "0x120c99d8",
+          "esi": "0x20",
+          "ebx": "0x1af5ec",
+          "edx": "0x0",
+          "ecx": "0x120c99d8",
+          "eax": "0x0",
+          "ebp": "0x1af4e4",
+          "eip": "0x120c99d9",
+          "eflags": "0x200206",
+          "esp": "0x1af4bc"
+        },
+        "wndproc": {
+          "return_address": "0x75fc9693",
+          "hwnd": "0x910480",
+          "message": "0x20",
+          "wparam": "0x910480",
+          "lparam": "0x2000001"
+        }
+      },
+      {
+        "utc": "2026-10-11T10:33:35.895394+00:00",
+        "monotonic": 236687.0443419,
+        "address": "0x120c99d8",
+        "site": "wndproc-entry-mouse-input-control",
+        "exception_code": "0x4000001f",
+        "first_chance": 1,
+        "was_patched": true,
+        "registers": {
+          "edi": "0x120c99d8",
+          "esi": "0x200",
+          "ebx": "0x1af9e4",
+          "edx": "0x0",
+          "ecx": "0x120c99d8",
+          "eax": "0x0",
+          "ebp": "0x1af8dc",
+          "eip": "0x120c99d9",
+          "eflags": "0x200206",
+          "esp": "0x1af8b4"
+        },
+        "wndproc": {
+          "return_address": "0x75fc9693",
+          "hwnd": "0x910480",
+          "message": "0x200",
+          "wparam": "0x0",
+          "lparam": "0x80008"
+        }
+      },
+      {
+        "utc": "2026-10-11T10:34:15.460443+00:00",
+        "monotonic": 236726.6097646,
+        "address": "0x120c706c",
+        "site": "type12-vtable-wrapper",
+        "exception_code": "0x4000001f",
+        "first_chance": 1,
+        "was_patched": true,
+        "registers": {
+          "edi": "0x11",
+          "esi": "0x11",
+          "ebx": "0x46fb13c",
+          "edx": "0x1af184",
+          "ecx": "0x4012e70",
+          "eax": "0x121332a0",
+          "ebp": "0x46fb130",
+          "eip": "0x120c706d",
+          "eflags": "0x200246",
+          "esp": "0x1af17c"
+        },
+        "record": {
+          "return_address": "0x41152a",
+          "record_ptr": "0x1af184",
+          "record_prefix_hex": "01000000a2400000010000000200000010000000",
+          "phrase_u32": "0x40a2",
+          "reply_count": 1,
+          "reply_keys_u32": [
+            "0x3551"
+          ],
+          "reply_entries_hex": "51350000"
+        }
+      },
+      {
+        "utc": "2026-10-11T10:34:15.461125+00:00",
+        "monotonic": 236726.6104441,
+        "address": "0x120a0f9c",
+        "site": "type12-client-dispatcher",
+        "exception_code": "0x4000001f",
+        "first_chance": 1,
+        "was_patched": true,
+        "registers": {
+          "edi": "0x11",
+          "esi": "0x11",
+          "ebx": "0x46fb13c",
+          "edx": "0x1af184",
+          "ecx": "0x401a4a8",
+          "eax": "0x121332a0",
+          "ebp": "0x1af184",
+          "eip": "0x120a0f9d",
+          "eflags": "0x200246",
+          "esp": "0x1af170"
+        },
+        "record": {
+          "return_address": "0x120c707d",
+          "record_ptr": "0x1af184",
+          "record_prefix_hex": "01000000a2400000010000000200000010000000",
+          "phrase_u32": "0x40a2",
+          "reply_count": 1,
+          "reply_keys_u32": [
+            "0x3551"
+          ],
+          "reply_entries_hex": "51350000"
+        }
+      },
+      {
+        "utc": "2026-10-11T10:34:21.092761+00:00",
+        "monotonic": 236732.242136,
+        "address": "0x140021cc",
+        "site": "server-property-setter",
+        "exception_code": "0x4000001f",
+        "first_chance": 1,
+        "was_patched": true,
+        "registers": {
+          "edi": "0x40737a8",
+          "esi": "0x407f458",
+          "ebx": "0x3551",
+          "edx": "0x1408c410",
+          "ecx": "0x407ccb8",
+          "eax": "0x0",
+          "ebp": "0x1ae8f8",
+          "eip": "0x140021cd",
+          "eflags": "0x200256",
+          "esp": "0x1ae8bc"
+        }
+      },
+      {
+        "utc": "2026-10-11T10:34:21.093324+00:00",
+        "monotonic": 236732.2426942,
+        "address": "0x1403a550",
+        "site": "server-cscript-tag7-equality",
+        "exception_code": "0x4000001f",
+        "first_chance": 1,
+        "was_patched": true,
+        "registers": {
+          "edi": "0x456a310",
+          "esi": "0x456a310",
+          "ebx": "0x1ae85c",
+          "edx": "0x12c0c420",
+          "ecx": "0x456a310",
+          "eax": "0x1403a550",
+          "ebp": "0x12c0c420",
+          "eip": "0x1403a551",
+          "eflags": "0x200283",
+          "esp": "0x1ae820"
+        }
+      },
+      {
+        "utc": "2026-10-11T10:34:21.093787+00:00",
+        "monotonic": 236732.2431564,
+        "address": "0x1403d9a7",
+        "site": "server-cscript-branch-update",
+        "exception_code": "0x4000001f",
+        "first_chance": 1,
+        "was_patched": true,
+        "registers": {
+          "edi": "0x456a310",
+          "esi": "0x12c453f8",
+          "ebx": "0x1ae878",
+          "edx": "0x12cd4ac0",
+          "ecx": "0x0",
+          "eax": "0x12c46ef8",
+          "ebp": "0x1ae8c4",
+          "eip": "0x1403d9a8",
+          "eflags": "0x200206",
+          "esp": "0x1ae868"
+        }
+      },
+      {
+        "utc": "2026-10-11T10:34:21.094297+00:00",
+        "monotonic": 236732.2436648,
+        "address": "0x120c706c",
+        "site": "type12-vtable-wrapper",
+        "exception_code": "0x4000001f",
+        "first_chance": 1,
+        "was_patched": true,
+        "registers": {
+          "edi": "0xd",
+          "esi": "0xd",
+          "ebx": "0x46fb13c",
+          "edx": "0x1af184",
+          "ecx": "0x4012e70",
+          "eax": "0x121332a0",
+          "ebp": "0x46fb130",
+          "eip": "0x120c706d",
+          "eflags": "0x200246",
+          "esp": "0x1af17c"
+        },
+        "record": {
+          "return_address": "0x41152a",
+          "record_ptr": "0x1af184",
+          "record_prefix_hex": "02000000a7310000020000000200000010000000",
+          "phrase_u32": "0x31a7",
+          "reply_count": 2,
+          "reply_keys_u32": [
+            "0x3aad",
+            "0x31ad"
+          ],
+          "reply_entries_hex": "ad3a0000ad310000"
+        }
+      },
+      {
+        "utc": "2026-10-11T10:34:21.094778+00:00",
+        "monotonic": 236732.2441459,
+        "address": "0x120a0f9c",
+        "site": "type12-client-dispatcher",
+        "exception_code": "0x4000001f",
+        "first_chance": 1,
+        "was_patched": true,
+        "registers": {
+          "edi": "0xd",
+          "esi": "0xd",
+          "ebx": "0x46fb13c",
+          "edx": "0x1af184",
+          "ecx": "0x401a4a8",
+          "eax": "0x121332a0",
+          "ebp": "0x1af184",
+          "eip": "0x120a0f9d",
+          "eflags": "0x200246",
+          "esp": "0x1af170"
+        },
+        "record": {
+          "return_address": "0x120c707d",
+          "record_ptr": "0x1af184",
+          "record_prefix_hex": "02000000a7310000020000000200000010000000",
+          "phrase_u32": "0x31a7",
+          "reply_count": 2,
+          "reply_keys_u32": [
+            "0x3aad",
+            "0x31ad"
+          ],
+          "reply_entries_hex": "ad3a0000ad310000"
+        }
+      }
+    ],
+    "events": [
+      {
+        "utc": "2026-10-11T10:33:35.839636+00:00",
+        "code": "0x80000003",
+        "address": "0x7fff840a3ab0",
+        "first_chance": 1
+      }
+    ],
+    "debug_errors": [],
+    "control_hits": 3,
+    "pending_steps": 0,
+    "patched_sites_after_cleanup": []
+  },
+  "input_integrity_unchanged": {
+    "authoritative_zlato2": true,
+    "authoritative_dxwnd": true,
+    "legacy_zlato2": true
+  },
+  "disposable_reset_after": true,
+  "native_memory_samples": [
+    {
+      "site": "0x120c99d8",
+      "registers": {
+        "edi": "0x120c99d8",
+        "esi": "0x84",
+        "ebx": "0x1af5ec",
+        "edx": "0x0",
+        "ecx": "0x120c99d8",
+        "eax": "0x0",
+        "ebp": "0x1af4e4",
+        "eip": "0x120c99d9",
+        "eflags": "0x200206",
+        "esp": "0x1af4bc"
+      }
+    },
+    {
+      "site": "0x120c99d8",
+      "registers": {
+        "edi": "0x120c99d8",
+        "esi": "0x84",
+        "ebx": "0x1af5ec",
+        "edx": "0x0",
+        "ecx": "0x120c99d8",
+        "eax": "0x0",
+        "ebp": "0x1af4e4",
+        "eip": "0x120c99d9",
+        "eflags": "0x200206",
+        "esp": "0x1af4b8"
+      }
+    },
+    {
+      "site": "0x120c99d8",
+      "registers": {
+        "edi": "0x120c99d8",
+        "esi": "0x20",
+        "ebx": "0x1af5ec",
+        "edx": "0x0",
+        "ecx": "0x120c99d8",
+        "eax": "0x0",
+        "ebp": "0x1af4e4",
+        "eip": "0x120c99d9",
+        "eflags": "0x200206",
+        "esp": "0x1af4bc"
+      }
+    },
+    {
+      "site": "0x120c99d8",
+      "registers": {
+        "edi": "0x120c99d8",
+        "esi": "0x20",
+        "ebx": "0x1af5ec",
+        "edx": "0x0",
+        "ecx": "0x120c99d8",
+        "eax": "0x0",
+        "ebp": "0x1af4e4",
+        "eip": "0x120c99d9",
+        "eflags": "0x200206",
+        "esp": "0x1af4b8"
+      }
+    },
+    {
+      "site": "0x120c99d8",
+      "registers": {
+        "edi": "0x120c99d8",
+        "esi": "0x200",
+        "ebx": "0x1af9e4",
+        "edx": "0x0",
+        "ecx": "0x120c99d8",
+        "eax": "0x0",
+        "ebp": "0x1af8dc",
+        "eip": "0x120c99d9",
+        "eflags": "0x200206",
+        "esp": "0x1af8b4"
+      }
+    },
+    {
+      "site": "0x120c99d8",
+      "registers": {
+        "edi": "0x120c99d8",
+        "esi": "0x200",
+        "ebx": "0x1af9e4",
+        "edx": "0x0",
+        "ecx": "0x120c99d8",
+        "eax": "0x0",
+        "ebp": "0x1af8dc",
+        "eip": "0x120c99d9",
+        "eflags": "0x200206",
+        "esp": "0x1af8b0"
+      }
+    },
+    {
+      "site": "0x120c706c",
+      "registers": {
+        "edi": "0x11",
+        "esi": "0x11",
+        "ebx": "0x46fb13c",
+        "edx": "0x1af184",
+        "ecx": "0x4012e70",
+        "eax": "0x121332a0",
+        "ebp": "0x46fb130",
+        "eip": "0x120c706d",
+        "eflags": "0x200246",
+        "esp": "0x1af17c"
+      }
+    },
+    {
+      "site": "0x120c706c",
+      "registers": {
+        "edi": "0x11",
+        "esi": "0x11",
+        "ebx": "0x46fb13c",
+        "edx": "0x1af184",
+        "ecx": "0x4012e70",
+        "eax": "0x121332a0",
+        "ebp": "0x46fb130",
+        "eip": "0x120c706d",
+        "eflags": "0x200246",
+        "esp": "0x1af178"
+      }
+    },
+    {
+      "site": "0x120a0f9c",
+      "registers": {
+        "edi": "0x11",
+        "esi": "0x11",
+        "ebx": "0x46fb13c",
+        "edx": "0x1af184",
+        "ecx": "0x401a4a8",
+        "eax": "0x121332a0",
+        "ebp": "0x1af184",
+        "eip": "0x120a0f9d",
+        "eflags": "0x200246",
+        "esp": "0x1af170"
+      }
+    },
+    {
+      "site": "0x120a0f9c",
+      "registers": {
+        "edi": "0x11",
+        "esi": "0x11",
+        "ebx": "0x46fb13c",
+        "edx": "0x1af184",
+        "ecx": "0x401a4a8",
+        "eax": "0x121332a0",
+        "ebp": "0x1af184",
+        "eip": "0x120a0f9d",
+        "eflags": "0x200246",
+        "esp": "0x1af16c"
+      }
+    },
+    {
+      "site": "0x140021cc",
+      "registers": {
+        "edi": "0x40737a8",
+        "esi": "0x407f458",
+        "ebx": "0x3551",
+        "edx": "0x1408c410",
+        "ecx": "0x407ccb8",
+        "eax": "0x0",
+        "ebp": "0x1ae8f8",
+        "eip": "0x140021cd",
+        "eflags": "0x200256",
+        "esp": "0x1ae8bc"
+      },
+      "kind": "property-set",
+      "stack_hex": "b13a0414801c09140000000080a8ca40",
+      "return_address": "0x14043ab1",
+      "name_pointer": "0x14091c80",
+      "name": "LastAnswer",
+      "value_double": 13649.0
+    },
+    {
+      "site": "0x140021cc",
+      "registers": {
+        "edi": "0x40737a8",
+        "esi": "0x407f458",
+        "ebx": "0x3551",
+        "edx": "0x1408c410",
+        "ecx": "0x407ccb8",
+        "eax": "0x0",
+        "ebp": "0x1ae8f8",
+        "eip": "0x140021cd",
+        "eflags": "0x200256",
+        "esp": "0x1ae8b8"
+      },
+      "kind": "property-set",
+      "stack_hex": "58f40704b13a0414801c091400000000",
+      "return_address": "0x407f458",
+      "name_pointer": "0x14043ab1",
+      "name": "�M���(U",
+      "value_double": 1.660759376e-315
+    },
+    {
+      "site": "0x1403a550",
+      "registers": {
+        "edi": "0x456a310",
+        "esi": "0x456a310",
+        "ebx": "0x1ae85c",
+        "edx": "0x12c0c420",
+        "ecx": "0x456a310",
+        "eax": "0x1403a550",
+        "ebp": "0x12c0c420",
+        "eip": "0x1403a551",
+        "eflags": "0x200283",
+        "esp": "0x1ae820"
+      },
+      "kind": "cscript-node",
+      "node_pointer": "0x12c0c420",
+      "node_tag": 7,
+      "node_prefix_hex": "08130914d0b1c012d09ac0128890cd12a0b3c012f8bec0120000000000000000000000000000000000000000000000000000000000000000000000000700000000000000000000000000000000657465",
+      "link8": "0x12c09ad0",
+      "link12": "0x12cd9088",
+      "operand1": "0x12c0b3a0",
+      "operand2": "0x12c0bef8",
+      "children": [
+        {
+          "pointer": "0x12c0b3a0",
+          "tag": 23,
+          "prefix_hex": "0813091478c4c0120000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000017000000000000000000000000a9560428678e03"
+        },
+        {
+          "pointer": "0x12c0bef8",
+          "tag": 24,
+          "prefix_hex": "0813091478c4c01200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000180000000000000000000000000000006c657465",
+          "f64_at_0x40": 0.0
+        }
+      ]
+    },
+    {
+      "site": "0x1403a552",
+      "registers": {
+        "edi": "0x456a310",
+        "esi": "0x456a310",
+        "ebx": "0x1ae85c",
+        "edx": "0x12c0c420",
+        "ecx": "0x456a310",
+        "eax": "0x1403a550",
+        "ebp": "0x12c0c420",
+        "eip": "0x1403a553",
+        "eflags": "0x200283",
+        "esp": "0x1ae81c"
+      }
+    },
+    {
+      "site": "0x1403d9a7",
+      "registers": {
+        "edi": "0x456a310",
+        "esi": "0x12c453f8",
+        "ebx": "0x1ae878",
+        "edx": "0x12cd4ac0",
+        "ecx": "0x0",
+        "eax": "0x12c46ef8",
+        "ebp": "0x1ae8c4",
+        "eip": "0x1403d9a8",
+        "eflags": "0x200206",
+        "esp": "0x1ae868"
+      },
+      "kind": "cscript-node",
+      "node_pointer": "0x12c46ef8",
+      "node_tag": 7,
+      "node_prefix_hex": "0813091478c4c0120070c412c04acd12506fc412a86fc412000000000000000000000000000000000000000000000000000000000000000000000000070000000000000000000000000000005c1e1d3e",
+      "link8": "0x12c47000",
+      "link12": "0x12cd4ac0",
+      "operand1": "0x12c46f50",
+      "operand2": "0x12c46fa8",
+      "branch_target_register": "0x12cd4ac0",
+      "children": [
+        {
+          "pointer": "0x12c46f50",
+          "tag": 23,
+          "prefix_hex": "0813091478c4c01200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000170000000000000000000000d89bc0125025204e"
+        },
+        {
+          "pointer": "0x12c46fa8",
+          "tag": 24,
+          "prefix_hex": "0813091478c4c0120000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000018000000000000008028d0400000000097284e8a",
+          "f64_at_0x40": 16546.0
+        }
+      ]
+    },
+    {
+      "site": "0x1403d9ac",
+      "registers": {
+        "edi": "0x456a310",
+        "esi": "0x12c453f8",
+        "ebx": "0x1ae878",
+        "edx": "0x12cd4ac0",
+        "ecx": "0x0",
+        "eax": "0x12c46ef8",
+        "ebp": "0x1ae8c4",
+        "eip": "0x1403d9ad",
+        "eflags": "0x200206",
+        "esp": "0x1ae868"
+      }
+    },
+    {
+      "site": "0x120c706c",
+      "registers": {
+        "edi": "0xd",
+        "esi": "0xd",
+        "ebx": "0x46fb13c",
+        "edx": "0x1af184",
+        "ecx": "0x4012e70",
+        "eax": "0x121332a0",
+        "ebp": "0x46fb130",
+        "eip": "0x120c706d",
+        "eflags": "0x200246",
+        "esp": "0x1af17c"
+      }
+    },
+    {
+      "site": "0x120c706c",
+      "registers": {
+        "edi": "0xd",
+        "esi": "0xd",
+        "ebx": "0x46fb13c",
+        "edx": "0x1af184",
+        "ecx": "0x4012e70",
+        "eax": "0x121332a0",
+        "ebp": "0x46fb130",
+        "eip": "0x120c706d",
+        "eflags": "0x200246",
+        "esp": "0x1af178"
+      }
+    },
+    {
+      "site": "0x120a0f9c",
+      "registers": {
+        "edi": "0xd",
+        "esi": "0xd",
+        "ebx": "0x46fb13c",
+        "edx": "0x1af184",
+        "ecx": "0x401a4a8",
+        "eax": "0x121332a0",
+        "ebp": "0x1af184",
+        "eip": "0x120a0f9d",
+        "eflags": "0x200246",
+        "esp": "0x1af170"
+      }
+    },
+    {
+      "site": "0x120a0f9c",
+      "registers": {
+        "edi": "0xd",
+        "esi": "0xd",
+        "ebx": "0x46fb13c",
+        "edx": "0x1af184",
+        "ecx": "0x401a4a8",
+        "eax": "0x121332a0",
+        "ebp": "0x1af184",
+        "eip": "0x120a0f9d",
+        "eflags": "0x200246",
+        "esp": "0x1af16c"
+      }
+    }
+  ],
+  "no_disposable_orphans": true
+}
