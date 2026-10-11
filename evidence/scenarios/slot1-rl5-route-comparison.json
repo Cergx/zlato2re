@@ -1,0 +1,3761 @@
+{
+  "schema": "zlato2.rl5-route-comparison.v1",
+  "status": "PROVEN_RUNTIME",
+  "cleanup_verified": true,
+  "controlled_entity_id": 1,
+  "source": "runs/movement757-trigger/samples.json",
+  "source_sha256": "274bc57df92ad6b002993a6e41f93806997a489c1f83e3634e6e9fd774235555",
+  "selection": "One last stable idle checkpoint before each accepted command; independent stable complete processed-clock states through arrival. Never production route inputs.",
+  "segments": [
+    {
+      "label": "route-forward",
+      "occupancy_control_enabled": true,
+      "before": {
+        "tick_clock": 81854,
+        "world": [
+          882,
+          733
+        ],
+        "float_world": [
+          882.0,
+          733.0
+        ],
+        "next_float": [
+          882.0,
+          733.0
+        ],
+        "velocity": [
+          0.0,
+          0.0
+        ],
+        "heading": 1,
+        "action": 0,
+        "animation": 0,
+        "tick_ms": 71,
+        "destination": [
+          0,
+          0
+        ],
+        "stop": [
+          33686018,
+          33686018
+        ],
+        "current_cell": [
+          73,
+          81
+        ],
+        "next_cell": [
+          73,
+          81
+        ],
+        "pending": 33686018,
+        "route_initialized": 0,
+        "route_cells": [
+          [
+            33686018,
+            33686018
+          ]
+        ],
+        "remaining_index": 0,
+        "last_index": 0,
+        "retry": 0
+      },
+      "command_global_clock": 81882,
+      "target": [
+        69,
+        78
+      ],
+      "samples": [
+        {
+          "tick_clock": 81888,
+          "world": [
+            882,
+            733
+          ],
+          "float_world": [
+            882.0,
+            733.0
+          ],
+          "next_float": [
+            876.63427734375,
+            730.9878540039062
+          ],
+          "velocity": [
+            -5.365722179412842,
+            -2.012145757675171
+          ],
+          "heading": 13,
+          "action": 4,
+          "animation": 255,
+          "tick_ms": 34,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            860,
+            724
+          ],
+          "current_cell": [
+            73,
+            81
+          ],
+          "next_cell": [
+            73,
+            81
+          ],
+          "pending": false,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              71,
+              80
+            ],
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 1,
+          "last_index": 2,
+          "retry": 0
+        },
+        {
+          "tick_clock": 81922,
+          "world": [
+            882,
+            733
+          ],
+          "float_world": [
+            882.0,
+            733.0
+          ],
+          "next_float": [
+            876.63427734375,
+            730.9878540039062
+          ],
+          "velocity": [
+            -5.365722179412842,
+            -2.012145757675171
+          ],
+          "heading": 13,
+          "action": 4,
+          "animation": 5,
+          "tick_ms": 53,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            860,
+            724
+          ],
+          "current_cell": [
+            73,
+            81
+          ],
+          "next_cell": [
+            73,
+            81
+          ],
+          "pending": false,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              71,
+              80
+            ],
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 1,
+          "last_index": 2,
+          "retry": 0
+        },
+        {
+          "tick_clock": 81975,
+          "world": [
+            876,
+            730
+          ],
+          "float_world": [
+            876.63427734375,
+            730.9878540039062
+          ],
+          "next_float": [
+            871.5658569335938,
+            733.5220947265625
+          ],
+          "velocity": [
+            -5.068420886993408,
+            2.534210443496704
+          ],
+          "heading": 15,
+          "action": 4,
+          "animation": 5,
+          "tick_ms": 53,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            871,
+            733
+          ],
+          "current_cell": [
+            73,
+            81
+          ],
+          "next_cell": [
+            72,
+            81
+          ],
+          "pending": true,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              72,
+              81
+            ],
+            [
+              71,
+              80
+            ],
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 2,
+          "last_index": 3,
+          "retry": 1
+        },
+        {
+          "tick_clock": 82028,
+          "world": [
+            871,
+            733
+          ],
+          "float_world": [
+            871.5658569335938,
+            733.5220947265625
+          ],
+          "next_float": [
+            866.4974365234375,
+            736.0563354492188
+          ],
+          "velocity": [
+            -5.068420886993408,
+            2.534210443496704
+          ],
+          "heading": 15,
+          "action": 4,
+          "animation": 5,
+          "tick_ms": 53,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            871,
+            733
+          ],
+          "current_cell": [
+            72,
+            81
+          ],
+          "next_cell": [
+            72,
+            81
+          ],
+          "pending": false,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              72,
+              81
+            ],
+            [
+              71,
+              80
+            ],
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 2,
+          "last_index": 3,
+          "retry": 1
+        },
+        {
+          "tick_clock": 82081,
+          "world": [
+            866,
+            730
+          ],
+          "float_world": [
+            866.99169921875,
+            730.3554077148438
+          ],
+          "next_float": [
+            862.4175415039062,
+            727.188720703125
+          ],
+          "velocity": [
+            -4.574129104614258,
+            -3.166705369949341
+          ],
+          "heading": 12,
+          "action": 4,
+          "animation": 5,
+          "tick_ms": 53,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            857,
+            724
+          ],
+          "current_cell": [
+            72,
+            81
+          ],
+          "next_cell": [
+            71,
+            80
+          ],
+          "pending": true,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              72,
+              81
+            ],
+            [
+              71,
+              80
+            ],
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 1,
+          "last_index": 3,
+          "retry": 1
+        },
+        {
+          "tick_clock": 82134,
+          "world": [
+            862,
+            727
+          ],
+          "float_world": [
+            862.4175415039062,
+            727.188720703125
+          ],
+          "next_float": [
+            857.8433837890625,
+            724.0220336914062
+          ],
+          "velocity": [
+            -4.574129104614258,
+            -3.166705369949341
+          ],
+          "heading": 12,
+          "action": 4,
+          "animation": 5,
+          "tick_ms": 53,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            857,
+            724
+          ],
+          "current_cell": [
+            71,
+            80
+          ],
+          "next_cell": [
+            71,
+            80
+          ],
+          "pending": false,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              72,
+              81
+            ],
+            [
+              71,
+              80
+            ],
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 1,
+          "last_index": 3,
+          "retry": 1
+        },
+        {
+          "tick_clock": 82187,
+          "world": [
+            857,
+            724
+          ],
+          "float_world": [
+            857.8433837890625,
+            724.0220336914062
+          ],
+          "next_float": [
+            853.2692260742188,
+            720.8553466796875
+          ],
+          "velocity": [
+            -4.574129104614258,
+            -3.166705369949341
+          ],
+          "heading": 12,
+          "action": 4,
+          "animation": 5,
+          "tick_ms": 53,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            857,
+            724
+          ],
+          "current_cell": [
+            71,
+            80
+          ],
+          "next_cell": [
+            71,
+            80
+          ],
+          "pending": false,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              72,
+              81
+            ],
+            [
+              71,
+              80
+            ],
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 1,
+          "last_index": 3,
+          "retry": 1
+        },
+        {
+          "tick_clock": 82240,
+          "world": [
+            853,
+            720
+          ],
+          "float_world": [
+            853.4989013671875,
+            720.6220092773438
+          ],
+          "next_float": [
+            849.1544189453125,
+            717.2219848632812
+          ],
+          "velocity": [
+            -4.344510555267334,
+            -3.4000513553619385
+          ],
+          "heading": 12,
+          "action": 4,
+          "animation": 5,
+          "tick_ms": 53,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            836,
+            707
+          ],
+          "current_cell": [
+            71,
+            80
+          ],
+          "next_cell": [
+            70,
+            79
+          ],
+          "pending": true,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              72,
+              81
+            ],
+            [
+              71,
+              80
+            ],
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 3,
+          "retry": 1
+        },
+        {
+          "tick_clock": 82293,
+          "world": [
+            849,
+            717
+          ],
+          "float_world": [
+            849.1544189453125,
+            717.2219848632812
+          ],
+          "next_float": [
+            844.8099365234375,
+            713.8219604492188
+          ],
+          "velocity": [
+            -4.344510555267334,
+            -3.4000513553619385
+          ],
+          "heading": 12,
+          "action": 4,
+          "animation": 5,
+          "tick_ms": 53,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            836,
+            707
+          ],
+          "current_cell": [
+            70,
+            79
+          ],
+          "next_cell": [
+            70,
+            79
+          ],
+          "pending": false,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              72,
+              81
+            ],
+            [
+              71,
+              80
+            ],
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 3,
+          "retry": 1
+        },
+        {
+          "tick_clock": 82346,
+          "world": [
+            844,
+            713
+          ],
+          "float_world": [
+            844.8099365234375,
+            713.8219604492188
+          ],
+          "next_float": [
+            840.4654541015625,
+            710.4219360351562
+          ],
+          "velocity": [
+            -4.344510555267334,
+            -3.4000513553619385
+          ],
+          "heading": 12,
+          "action": 4,
+          "animation": 5,
+          "tick_ms": 53,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            836,
+            707
+          ],
+          "current_cell": [
+            70,
+            79
+          ],
+          "next_cell": [
+            70,
+            78
+          ],
+          "pending": true,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              72,
+              81
+            ],
+            [
+              71,
+              80
+            ],
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 3,
+          "retry": 1
+        },
+        {
+          "tick_clock": 82399,
+          "world": [
+            840,
+            710
+          ],
+          "float_world": [
+            840.4654541015625,
+            710.4219360351562
+          ],
+          "next_float": [
+            836.1209716796875,
+            707.0219116210938
+          ],
+          "velocity": [
+            -4.344510555267334,
+            -3.4000513553619385
+          ],
+          "heading": 12,
+          "action": 4,
+          "animation": 5,
+          "tick_ms": 53,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            836,
+            707
+          ],
+          "current_cell": [
+            70,
+            78
+          ],
+          "next_cell": [
+            69,
+            78
+          ],
+          "pending": true,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              72,
+              81
+            ],
+            [
+              71,
+              80
+            ],
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 3,
+          "retry": 1
+        },
+        {
+          "tick_clock": 82452,
+          "world": [
+            836,
+            707
+          ],
+          "float_world": [
+            836.1209716796875,
+            707.0219116210938
+          ],
+          "next_float": [
+            831.7764892578125,
+            703.6218872070312
+          ],
+          "velocity": [
+            -4.344510555267334,
+            -3.4000513553619385
+          ],
+          "heading": 12,
+          "action": 4,
+          "animation": 5,
+          "tick_ms": 53,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            836,
+            707
+          ],
+          "current_cell": [
+            69,
+            78
+          ],
+          "next_cell": [
+            69,
+            78
+          ],
+          "pending": false,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              72,
+              81
+            ],
+            [
+              71,
+              80
+            ],
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 3,
+          "retry": 1
+        },
+        {
+          "tick_clock": 82505,
+          "world": [
+            836,
+            707
+          ],
+          "float_world": [
+            836.1209716796875,
+            707.0219116210938
+          ],
+          "next_float": [
+            836.1209716796875,
+            707.0219116210938
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "heading": 1,
+          "action": 0,
+          "animation": 0,
+          "tick_ms": 71,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            836,
+            707
+          ],
+          "current_cell": [
+            69,
+            78
+          ],
+          "next_cell": [
+            69,
+            78
+          ],
+          "pending": false,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              72,
+              81
+            ],
+            [
+              71,
+              80
+            ],
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 3,
+          "retry": 1
+        },
+        {
+          "tick_clock": 82576,
+          "world": [
+            836,
+            707
+          ],
+          "float_world": [
+            836.1209716796875,
+            707.0219116210938
+          ],
+          "next_float": [
+            836.1209716796875,
+            707.0219116210938
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "heading": 1,
+          "action": 0,
+          "animation": 0,
+          "tick_ms": 71,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            836,
+            707
+          ],
+          "current_cell": [
+            69,
+            78
+          ],
+          "next_cell": [
+            69,
+            78
+          ],
+          "pending": false,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              72,
+              81
+            ],
+            [
+              71,
+              80
+            ],
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 3,
+          "retry": 1
+        },
+        {
+          "tick_clock": 82647,
+          "world": [
+            836,
+            707
+          ],
+          "float_world": [
+            836.1209716796875,
+            707.0219116210938
+          ],
+          "next_float": [
+            836.1209716796875,
+            707.0219116210938
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "heading": 1,
+          "action": 0,
+          "animation": 0,
+          "tick_ms": 71,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            836,
+            707
+          ],
+          "current_cell": [
+            69,
+            78
+          ],
+          "next_cell": [
+            69,
+            78
+          ],
+          "pending": false,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              72,
+              81
+            ],
+            [
+              71,
+              80
+            ],
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 3,
+          "retry": 1
+        },
+        {
+          "tick_clock": 82718,
+          "world": [
+            836,
+            707
+          ],
+          "float_world": [
+            836.1209716796875,
+            707.0219116210938
+          ],
+          "next_float": [
+            836.1209716796875,
+            707.0219116210938
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "heading": 1,
+          "action": 0,
+          "animation": 0,
+          "tick_ms": 71,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            836,
+            707
+          ],
+          "current_cell": [
+            69,
+            78
+          ],
+          "next_cell": [
+            69,
+            78
+          ],
+          "pending": false,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              72,
+              81
+            ],
+            [
+              71,
+              80
+            ],
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 3,
+          "retry": 1
+        },
+        {
+          "tick_clock": 82789,
+          "world": [
+            836,
+            707
+          ],
+          "float_world": [
+            836.1209716796875,
+            707.0219116210938
+          ],
+          "next_float": [
+            836.1209716796875,
+            707.0219116210938
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "heading": 1,
+          "action": 0,
+          "animation": 0,
+          "tick_ms": 71,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            836,
+            707
+          ],
+          "current_cell": [
+            69,
+            78
+          ],
+          "next_cell": [
+            69,
+            78
+          ],
+          "pending": false,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              72,
+              81
+            ],
+            [
+              71,
+              80
+            ],
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 3,
+          "retry": 1
+        },
+        {
+          "tick_clock": 82860,
+          "world": [
+            836,
+            707
+          ],
+          "float_world": [
+            836.1209716796875,
+            707.0219116210938
+          ],
+          "next_float": [
+            836.1209716796875,
+            707.0219116210938
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "heading": 1,
+          "action": 0,
+          "animation": 0,
+          "tick_ms": 71,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            836,
+            707
+          ],
+          "current_cell": [
+            69,
+            78
+          ],
+          "next_cell": [
+            69,
+            78
+          ],
+          "pending": false,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              72,
+              81
+            ],
+            [
+              71,
+              80
+            ],
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 3,
+          "retry": 1
+        },
+        {
+          "tick_clock": 82931,
+          "world": [
+            836,
+            707
+          ],
+          "float_world": [
+            836.1209716796875,
+            707.0219116210938
+          ],
+          "next_float": [
+            836.1209716796875,
+            707.0219116210938
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "heading": 1,
+          "action": 0,
+          "animation": 0,
+          "tick_ms": 71,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            836,
+            707
+          ],
+          "current_cell": [
+            69,
+            78
+          ],
+          "next_cell": [
+            69,
+            78
+          ],
+          "pending": false,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              72,
+              81
+            ],
+            [
+              71,
+              80
+            ],
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 3,
+          "retry": 1
+        }
+      ]
+    },
+    {
+      "label": "clear-return",
+      "occupancy_control_enabled": false,
+      "before": {
+        "tick_clock": 83144,
+        "world": [
+          836,
+          707
+        ],
+        "float_world": [
+          836.1209716796875,
+          707.0219116210938
+        ],
+        "next_float": [
+          836.1209716796875,
+          707.0219116210938
+        ],
+        "velocity": [
+          0.0,
+          0.0
+        ],
+        "heading": 1,
+        "action": 0,
+        "animation": 0,
+        "tick_ms": 71,
+        "destination": [
+          69,
+          78
+        ],
+        "stop": [
+          836,
+          707
+        ],
+        "current_cell": [
+          69,
+          78
+        ],
+        "next_cell": [
+          69,
+          78
+        ],
+        "pending": 0,
+        "route_initialized": 1,
+        "route_cells": [
+          [
+            72,
+            81
+          ],
+          [
+            71,
+            80
+          ],
+          [
+            69,
+            78
+          ],
+          [
+            69,
+            78
+          ]
+        ],
+        "remaining_index": 0,
+        "last_index": 3,
+        "retry": 1
+      },
+      "command_global_clock": 83199,
+      "target": [
+        73,
+        81
+      ],
+      "samples": [
+        {
+          "tick_clock": 83212,
+          "world": [
+            836,
+            707
+          ],
+          "float_world": [
+            836.1209716796875,
+            707.0219116210938
+          ],
+          "next_float": [
+            841.0236206054688,
+            709.79296875
+          ],
+          "velocity": [
+            4.902632236480713,
+            2.771052837371826
+          ],
+          "heading": 10,
+          "action": 4,
+          "animation": 255,
+          "tick_ms": 34,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            880,
+            731
+          ],
+          "current_cell": [
+            69,
+            78
+          ],
+          "next_cell": [
+            70,
+            78
+          ],
+          "pending": true,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              73,
+              81
+            ],
+            [
+              73,
+              81
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 83246,
+          "world": [
+            836,
+            707
+          ],
+          "float_world": [
+            836.1209716796875,
+            707.0219116210938
+          ],
+          "next_float": [
+            841.0236206054688,
+            709.79296875
+          ],
+          "velocity": [
+            4.902632236480713,
+            2.771052837371826
+          ],
+          "heading": 25,
+          "action": 4,
+          "animation": 255,
+          "tick_ms": 34,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            880,
+            731
+          ],
+          "current_cell": [
+            69,
+            78
+          ],
+          "next_cell": [
+            70,
+            78
+          ],
+          "pending": true,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              73,
+              81
+            ],
+            [
+              73,
+              81
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 83280,
+          "world": [
+            836,
+            707
+          ],
+          "float_world": [
+            836.1209716796875,
+            707.0219116210938
+          ],
+          "next_float": [
+            841.0236206054688,
+            709.79296875
+          ],
+          "velocity": [
+            4.902632236480713,
+            2.771052837371826
+          ],
+          "heading": 24,
+          "action": 4,
+          "animation": 255,
+          "tick_ms": 34,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            880,
+            731
+          ],
+          "current_cell": [
+            69,
+            78
+          ],
+          "next_cell": [
+            70,
+            78
+          ],
+          "pending": true,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              73,
+              81
+            ],
+            [
+              73,
+              81
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 83314,
+          "world": [
+            836,
+            707
+          ],
+          "float_world": [
+            836.1209716796875,
+            707.0219116210938
+          ],
+          "next_float": [
+            841.0236206054688,
+            709.79296875
+          ],
+          "velocity": [
+            4.902632236480713,
+            2.771052837371826
+          ],
+          "heading": 23,
+          "action": 4,
+          "animation": 255,
+          "tick_ms": 34,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            880,
+            731
+          ],
+          "current_cell": [
+            69,
+            78
+          ],
+          "next_cell": [
+            70,
+            78
+          ],
+          "pending": true,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              73,
+              81
+            ],
+            [
+              73,
+              81
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 83348,
+          "world": [
+            836,
+            707
+          ],
+          "float_world": [
+            836.1209716796875,
+            707.0219116210938
+          ],
+          "next_float": [
+            841.0236206054688,
+            709.79296875
+          ],
+          "velocity": [
+            4.902632236480713,
+            2.771052837371826
+          ],
+          "heading": 22,
+          "action": 4,
+          "animation": 255,
+          "tick_ms": 34,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            880,
+            731
+          ],
+          "current_cell": [
+            69,
+            78
+          ],
+          "next_cell": [
+            70,
+            78
+          ],
+          "pending": true,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              73,
+              81
+            ],
+            [
+              73,
+              81
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 83382,
+          "world": [
+            836,
+            707
+          ],
+          "float_world": [
+            836.1209716796875,
+            707.0219116210938
+          ],
+          "next_float": [
+            841.0236206054688,
+            709.79296875
+          ],
+          "velocity": [
+            4.902632236480713,
+            2.771052837371826
+          ],
+          "heading": 21,
+          "action": 4,
+          "animation": 255,
+          "tick_ms": 34,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            880,
+            731
+          ],
+          "current_cell": [
+            69,
+            78
+          ],
+          "next_cell": [
+            70,
+            78
+          ],
+          "pending": true,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              73,
+              81
+            ],
+            [
+              73,
+              81
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 83416,
+          "world": [
+            836,
+            707
+          ],
+          "float_world": [
+            836.1209716796875,
+            707.0219116210938
+          ],
+          "next_float": [
+            841.0236206054688,
+            709.79296875
+          ],
+          "velocity": [
+            4.902632236480713,
+            2.771052837371826
+          ],
+          "heading": 21,
+          "action": 4,
+          "animation": 5,
+          "tick_ms": 53,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            880,
+            731
+          ],
+          "current_cell": [
+            69,
+            78
+          ],
+          "next_cell": [
+            70,
+            78
+          ],
+          "pending": true,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              73,
+              81
+            ],
+            [
+              73,
+              81
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 83469,
+          "world": [
+            841,
+            709
+          ],
+          "float_world": [
+            841.0236206054688,
+            709.79296875
+          ],
+          "next_float": [
+            845.92626953125,
+            712.5640258789062
+          ],
+          "velocity": [
+            4.902632236480713,
+            2.771052837371826
+          ],
+          "heading": 21,
+          "action": 4,
+          "animation": 5,
+          "tick_ms": 53,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            880,
+            731
+          ],
+          "current_cell": [
+            70,
+            78
+          ],
+          "next_cell": [
+            70,
+            79
+          ],
+          "pending": true,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              73,
+              81
+            ],
+            [
+              73,
+              81
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 83522,
+          "world": [
+            845,
+            712
+          ],
+          "float_world": [
+            845.92626953125,
+            712.5640258789062
+          ],
+          "next_float": [
+            850.8289184570312,
+            715.3350830078125
+          ],
+          "velocity": [
+            4.902632236480713,
+            2.771052837371826
+          ],
+          "heading": 21,
+          "action": 4,
+          "animation": 5,
+          "tick_ms": 53,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            880,
+            731
+          ],
+          "current_cell": [
+            70,
+            79
+          ],
+          "next_cell": [
+            70,
+            79
+          ],
+          "pending": false,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              73,
+              81
+            ],
+            [
+              73,
+              81
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 83575,
+          "world": [
+            850,
+            715
+          ],
+          "float_world": [
+            850.8289184570312,
+            715.3350830078125
+          ],
+          "next_float": [
+            855.7315673828125,
+            718.1061401367188
+          ],
+          "velocity": [
+            4.902632236480713,
+            2.771052837371826
+          ],
+          "heading": 21,
+          "action": 4,
+          "animation": 5,
+          "tick_ms": 53,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            880,
+            731
+          ],
+          "current_cell": [
+            70,
+            79
+          ],
+          "next_cell": [
+            71,
+            79
+          ],
+          "pending": true,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              73,
+              81
+            ],
+            [
+              73,
+              81
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 83628,
+          "world": [
+            855,
+            718
+          ],
+          "float_world": [
+            855.7315673828125,
+            718.1061401367188
+          ],
+          "next_float": [
+            860.6342163085938,
+            720.877197265625
+          ],
+          "velocity": [
+            4.902632236480713,
+            2.771052837371826
+          ],
+          "heading": 21,
+          "action": 4,
+          "animation": 5,
+          "tick_ms": 53,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            880,
+            731
+          ],
+          "current_cell": [
+            71,
+            79
+          ],
+          "next_cell": [
+            71,
+            80
+          ],
+          "pending": true,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              73,
+              81
+            ],
+            [
+              73,
+              81
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 83681,
+          "world": [
+            860,
+            720
+          ],
+          "float_world": [
+            860.6342163085938,
+            720.877197265625
+          ],
+          "next_float": [
+            865.536865234375,
+            723.6482543945312
+          ],
+          "velocity": [
+            4.902632236480713,
+            2.771052837371826
+          ],
+          "heading": 21,
+          "action": 4,
+          "animation": 5,
+          "tick_ms": 53,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            880,
+            731
+          ],
+          "current_cell": [
+            71,
+            80
+          ],
+          "next_cell": [
+            72,
+            80
+          ],
+          "pending": true,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              73,
+              81
+            ],
+            [
+              73,
+              81
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 83734,
+          "world": [
+            865,
+            723
+          ],
+          "float_world": [
+            865.536865234375,
+            723.6482543945312
+          ],
+          "next_float": [
+            870.4395141601562,
+            726.4193115234375
+          ],
+          "velocity": [
+            4.902632236480713,
+            2.771052837371826
+          ],
+          "heading": 21,
+          "action": 4,
+          "animation": 5,
+          "tick_ms": 53,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            880,
+            731
+          ],
+          "current_cell": [
+            72,
+            80
+          ],
+          "next_cell": [
+            72,
+            80
+          ],
+          "pending": false,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              73,
+              81
+            ],
+            [
+              73,
+              81
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 83787,
+          "world": [
+            870,
+            726
+          ],
+          "float_world": [
+            870.4395141601562,
+            726.4193115234375
+          ],
+          "next_float": [
+            875.3421630859375,
+            729.1903686523438
+          ],
+          "velocity": [
+            4.902632236480713,
+            2.771052837371826
+          ],
+          "heading": 21,
+          "action": 4,
+          "animation": 5,
+          "tick_ms": 53,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            880,
+            731
+          ],
+          "current_cell": [
+            72,
+            80
+          ],
+          "next_cell": [
+            72,
+            81
+          ],
+          "pending": true,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              73,
+              81
+            ],
+            [
+              73,
+              81
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 83840,
+          "world": [
+            875,
+            729
+          ],
+          "float_world": [
+            875.3421630859375,
+            729.1903686523438
+          ],
+          "next_float": [
+            880.2448120117188,
+            731.96142578125
+          ],
+          "velocity": [
+            4.902632236480713,
+            2.771052837371826
+          ],
+          "heading": 21,
+          "action": 4,
+          "animation": 5,
+          "tick_ms": 53,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            880,
+            731
+          ],
+          "current_cell": [
+            72,
+            81
+          ],
+          "next_cell": [
+            73,
+            81
+          ],
+          "pending": true,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              73,
+              81
+            ],
+            [
+              73,
+              81
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 83893,
+          "world": [
+            880,
+            731
+          ],
+          "float_world": [
+            880.2448120117188,
+            731.96142578125
+          ],
+          "next_float": [
+            885.1474609375,
+            734.7324829101562
+          ],
+          "velocity": [
+            4.902632236480713,
+            2.771052837371826
+          ],
+          "heading": 21,
+          "action": 4,
+          "animation": 5,
+          "tick_ms": 53,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            880,
+            731
+          ],
+          "current_cell": [
+            73,
+            81
+          ],
+          "next_cell": [
+            73,
+            81
+          ],
+          "pending": false,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              73,
+              81
+            ],
+            [
+              73,
+              81
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 83946,
+          "world": [
+            880,
+            731
+          ],
+          "float_world": [
+            880.2448120117188,
+            731.96142578125
+          ],
+          "next_float": [
+            880.2448120117188,
+            731.96142578125
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "heading": 5,
+          "action": 0,
+          "animation": 0,
+          "tick_ms": 71,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            880,
+            731
+          ],
+          "current_cell": [
+            73,
+            81
+          ],
+          "next_cell": [
+            73,
+            81
+          ],
+          "pending": false,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              73,
+              81
+            ],
+            [
+              73,
+              81
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 84017,
+          "world": [
+            880,
+            731
+          ],
+          "float_world": [
+            880.2448120117188,
+            731.96142578125
+          ],
+          "next_float": [
+            880.2448120117188,
+            731.96142578125
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "heading": 5,
+          "action": 0,
+          "animation": 0,
+          "tick_ms": 71,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            880,
+            731
+          ],
+          "current_cell": [
+            73,
+            81
+          ],
+          "next_cell": [
+            73,
+            81
+          ],
+          "pending": false,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              73,
+              81
+            ],
+            [
+              73,
+              81
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 84088,
+          "world": [
+            880,
+            731
+          ],
+          "float_world": [
+            880.2448120117188,
+            731.96142578125
+          ],
+          "next_float": [
+            880.2448120117188,
+            731.96142578125
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "heading": 5,
+          "action": 0,
+          "animation": 0,
+          "tick_ms": 71,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            880,
+            731
+          ],
+          "current_cell": [
+            73,
+            81
+          ],
+          "next_cell": [
+            73,
+            81
+          ],
+          "pending": false,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              73,
+              81
+            ],
+            [
+              73,
+              81
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 84159,
+          "world": [
+            880,
+            731
+          ],
+          "float_world": [
+            880.2448120117188,
+            731.96142578125
+          ],
+          "next_float": [
+            880.2448120117188,
+            731.96142578125
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "heading": 5,
+          "action": 0,
+          "animation": 0,
+          "tick_ms": 71,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            880,
+            731
+          ],
+          "current_cell": [
+            73,
+            81
+          ],
+          "next_cell": [
+            73,
+            81
+          ],
+          "pending": false,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              73,
+              81
+            ],
+            [
+              73,
+              81
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 84230,
+          "world": [
+            880,
+            731
+          ],
+          "float_world": [
+            880.2448120117188,
+            731.96142578125
+          ],
+          "next_float": [
+            880.2448120117188,
+            731.96142578125
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "heading": 5,
+          "action": 0,
+          "animation": 0,
+          "tick_ms": 71,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            880,
+            731
+          ],
+          "current_cell": [
+            73,
+            81
+          ],
+          "next_cell": [
+            73,
+            81
+          ],
+          "pending": false,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              73,
+              81
+            ],
+            [
+              73,
+              81
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "label": "clear-forward",
+      "occupancy_control_enabled": false,
+      "before": {
+        "tick_clock": 84443,
+        "world": [
+          880,
+          731
+        ],
+        "float_world": [
+          880.2448120117188,
+          731.96142578125
+        ],
+        "next_float": [
+          880.2448120117188,
+          731.96142578125
+        ],
+        "velocity": [
+          0.0,
+          0.0
+        ],
+        "heading": 5,
+        "action": 0,
+        "animation": 0,
+        "tick_ms": 71,
+        "destination": [
+          73,
+          81
+        ],
+        "stop": [
+          880,
+          731
+        ],
+        "current_cell": [
+          73,
+          81
+        ],
+        "next_cell": [
+          73,
+          81
+        ],
+        "pending": 0,
+        "route_initialized": 1,
+        "route_cells": [
+          [
+            73,
+            81
+          ],
+          [
+            73,
+            81
+          ]
+        ],
+        "remaining_index": 0,
+        "last_index": 1,
+        "retry": 0
+      },
+      "command_global_clock": 84466,
+      "target": [
+        69,
+        78
+      ],
+      "samples": [
+        {
+          "tick_clock": 84477,
+          "world": [
+            880,
+            731
+          ],
+          "float_world": [
+            880.2448120117188,
+            731.96142578125
+          ],
+          "next_float": [
+            875.2864379882812,
+            729.2666625976562
+          ],
+          "velocity": [
+            -4.958356857299805,
+            -2.6947593688964844
+          ],
+          "heading": 19,
+          "action": 4,
+          "animation": 255,
+          "tick_ms": 34,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            835,
+            707
+          ],
+          "current_cell": [
+            73,
+            81
+          ],
+          "next_cell": [
+            72,
+            81
+          ],
+          "pending": true,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 84511,
+          "world": [
+            880,
+            731
+          ],
+          "float_world": [
+            880.2448120117188,
+            731.96142578125
+          ],
+          "next_float": [
+            875.2864379882812,
+            729.2666625976562
+          ],
+          "velocity": [
+            -4.958356857299805,
+            -2.6947593688964844
+          ],
+          "heading": 18,
+          "action": 4,
+          "animation": 255,
+          "tick_ms": 34,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            835,
+            707
+          ],
+          "current_cell": [
+            73,
+            81
+          ],
+          "next_cell": [
+            72,
+            81
+          ],
+          "pending": true,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 84545,
+          "world": [
+            880,
+            731
+          ],
+          "float_world": [
+            880.2448120117188,
+            731.96142578125
+          ],
+          "next_float": [
+            875.2864379882812,
+            729.2666625976562
+          ],
+          "velocity": [
+            -4.958356857299805,
+            -2.6947593688964844
+          ],
+          "heading": 17,
+          "action": 4,
+          "animation": 255,
+          "tick_ms": 34,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            835,
+            707
+          ],
+          "current_cell": [
+            73,
+            81
+          ],
+          "next_cell": [
+            72,
+            81
+          ],
+          "pending": true,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 84579,
+          "world": [
+            880,
+            731
+          ],
+          "float_world": [
+            880.2448120117188,
+            731.96142578125
+          ],
+          "next_float": [
+            875.2864379882812,
+            729.2666625976562
+          ],
+          "velocity": [
+            -4.958356857299805,
+            -2.6947593688964844
+          ],
+          "heading": 16,
+          "action": 4,
+          "animation": 255,
+          "tick_ms": 34,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            835,
+            707
+          ],
+          "current_cell": [
+            73,
+            81
+          ],
+          "next_cell": [
+            72,
+            81
+          ],
+          "pending": true,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 84613,
+          "world": [
+            880,
+            731
+          ],
+          "float_world": [
+            880.2448120117188,
+            731.96142578125
+          ],
+          "next_float": [
+            875.2864379882812,
+            729.2666625976562
+          ],
+          "velocity": [
+            -4.958356857299805,
+            -2.6947593688964844
+          ],
+          "heading": 15,
+          "action": 4,
+          "animation": 255,
+          "tick_ms": 34,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            835,
+            707
+          ],
+          "current_cell": [
+            73,
+            81
+          ],
+          "next_cell": [
+            72,
+            81
+          ],
+          "pending": true,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 84647,
+          "world": [
+            880,
+            731
+          ],
+          "float_world": [
+            880.2448120117188,
+            731.96142578125
+          ],
+          "next_float": [
+            875.2864379882812,
+            729.2666625976562
+          ],
+          "velocity": [
+            -4.958356857299805,
+            -2.6947593688964844
+          ],
+          "heading": 14,
+          "action": 4,
+          "animation": 255,
+          "tick_ms": 34,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            835,
+            707
+          ],
+          "current_cell": [
+            73,
+            81
+          ],
+          "next_cell": [
+            72,
+            81
+          ],
+          "pending": true,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 84681,
+          "world": [
+            880,
+            731
+          ],
+          "float_world": [
+            880.2448120117188,
+            731.96142578125
+          ],
+          "next_float": [
+            875.2864379882812,
+            729.2666625976562
+          ],
+          "velocity": [
+            -4.958356857299805,
+            -2.6947593688964844
+          ],
+          "heading": 13,
+          "action": 4,
+          "animation": 255,
+          "tick_ms": 34,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            835,
+            707
+          ],
+          "current_cell": [
+            73,
+            81
+          ],
+          "next_cell": [
+            72,
+            81
+          ],
+          "pending": true,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 84715,
+          "world": [
+            880,
+            731
+          ],
+          "float_world": [
+            880.2448120117188,
+            731.96142578125
+          ],
+          "next_float": [
+            875.2864379882812,
+            729.2666625976562
+          ],
+          "velocity": [
+            -4.958356857299805,
+            -2.6947593688964844
+          ],
+          "heading": 13,
+          "action": 4,
+          "animation": 5,
+          "tick_ms": 53,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            835,
+            707
+          ],
+          "current_cell": [
+            73,
+            81
+          ],
+          "next_cell": [
+            72,
+            81
+          ],
+          "pending": true,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 84768,
+          "world": [
+            875,
+            729
+          ],
+          "float_world": [
+            875.2864379882812,
+            729.2666625976562
+          ],
+          "next_float": [
+            870.3280639648438,
+            726.5718994140625
+          ],
+          "velocity": [
+            -4.958356857299805,
+            -2.6947593688964844
+          ],
+          "heading": 13,
+          "action": 4,
+          "animation": 5,
+          "tick_ms": 53,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            835,
+            707
+          ],
+          "current_cell": [
+            72,
+            81
+          ],
+          "next_cell": [
+            72,
+            80
+          ],
+          "pending": true,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 84821,
+          "world": [
+            870,
+            726
+          ],
+          "float_world": [
+            870.3280639648438,
+            726.5718994140625
+          ],
+          "next_float": [
+            865.3696899414062,
+            723.8771362304688
+          ],
+          "velocity": [
+            -4.958356857299805,
+            -2.6947593688964844
+          ],
+          "heading": 13,
+          "action": 4,
+          "animation": 5,
+          "tick_ms": 53,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            835,
+            707
+          ],
+          "current_cell": [
+            72,
+            80
+          ],
+          "next_cell": [
+            72,
+            80
+          ],
+          "pending": false,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 84874,
+          "world": [
+            865,
+            723
+          ],
+          "float_world": [
+            865.3696899414062,
+            723.8771362304688
+          ],
+          "next_float": [
+            860.4113159179688,
+            721.182373046875
+          ],
+          "velocity": [
+            -4.958356857299805,
+            -2.6947593688964844
+          ],
+          "heading": 13,
+          "action": 4,
+          "animation": 5,
+          "tick_ms": 53,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            835,
+            707
+          ],
+          "current_cell": [
+            72,
+            80
+          ],
+          "next_cell": [
+            71,
+            80
+          ],
+          "pending": true,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 84927,
+          "world": [
+            860,
+            721
+          ],
+          "float_world": [
+            860.4113159179688,
+            721.182373046875
+          ],
+          "next_float": [
+            855.4529418945312,
+            718.4876098632812
+          ],
+          "velocity": [
+            -4.958356857299805,
+            -2.6947593688964844
+          ],
+          "heading": 13,
+          "action": 4,
+          "animation": 5,
+          "tick_ms": 53,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            835,
+            707
+          ],
+          "current_cell": [
+            71,
+            80
+          ],
+          "next_cell": [
+            71,
+            79
+          ],
+          "pending": true,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 84980,
+          "world": [
+            855,
+            718
+          ],
+          "float_world": [
+            855.4529418945312,
+            718.4876098632812
+          ],
+          "next_float": [
+            850.4945678710938,
+            715.7928466796875
+          ],
+          "velocity": [
+            -4.958356857299805,
+            -2.6947593688964844
+          ],
+          "heading": 13,
+          "action": 4,
+          "animation": 5,
+          "tick_ms": 53,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            835,
+            707
+          ],
+          "current_cell": [
+            71,
+            79
+          ],
+          "next_cell": [
+            70,
+            79
+          ],
+          "pending": true,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 85033,
+          "world": [
+            850,
+            715
+          ],
+          "float_world": [
+            850.4945678710938,
+            715.7928466796875
+          ],
+          "next_float": [
+            845.5361938476562,
+            713.0980834960938
+          ],
+          "velocity": [
+            -4.958356857299805,
+            -2.6947593688964844
+          ],
+          "heading": 13,
+          "action": 4,
+          "animation": 5,
+          "tick_ms": 53,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            835,
+            707
+          ],
+          "current_cell": [
+            70,
+            79
+          ],
+          "next_cell": [
+            70,
+            79
+          ],
+          "pending": false,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 85086,
+          "world": [
+            845,
+            713
+          ],
+          "float_world": [
+            845.5361938476562,
+            713.0980834960938
+          ],
+          "next_float": [
+            840.5778198242188,
+            710.4033203125
+          ],
+          "velocity": [
+            -4.958356857299805,
+            -2.6947593688964844
+          ],
+          "heading": 13,
+          "action": 4,
+          "animation": 5,
+          "tick_ms": 53,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            835,
+            707
+          ],
+          "current_cell": [
+            70,
+            79
+          ],
+          "next_cell": [
+            70,
+            78
+          ],
+          "pending": true,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 85139,
+          "world": [
+            840,
+            710
+          ],
+          "float_world": [
+            840.5778198242188,
+            710.4033203125
+          ],
+          "next_float": [
+            835.6194458007812,
+            707.7085571289062
+          ],
+          "velocity": [
+            -4.958356857299805,
+            -2.6947593688964844
+          ],
+          "heading": 13,
+          "action": 4,
+          "animation": 5,
+          "tick_ms": 53,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            835,
+            707
+          ],
+          "current_cell": [
+            70,
+            78
+          ],
+          "next_cell": [
+            69,
+            78
+          ],
+          "pending": true,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 85192,
+          "world": [
+            835,
+            707
+          ],
+          "float_world": [
+            835.6194458007812,
+            707.7085571289062
+          ],
+          "next_float": [
+            830.6610717773438,
+            705.0137939453125
+          ],
+          "velocity": [
+            -4.958356857299805,
+            -2.6947593688964844
+          ],
+          "heading": 13,
+          "action": 4,
+          "animation": 5,
+          "tick_ms": 53,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            835,
+            707
+          ],
+          "current_cell": [
+            69,
+            78
+          ],
+          "next_cell": [
+            69,
+            78
+          ],
+          "pending": false,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 85245,
+          "world": [
+            835,
+            707
+          ],
+          "float_world": [
+            835.6194458007812,
+            707.7085571289062
+          ],
+          "next_float": [
+            835.6194458007812,
+            707.7085571289062
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "heading": 1,
+          "action": 0,
+          "animation": 0,
+          "tick_ms": 71,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            835,
+            707
+          ],
+          "current_cell": [
+            69,
+            78
+          ],
+          "next_cell": [
+            69,
+            78
+          ],
+          "pending": false,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 85316,
+          "world": [
+            835,
+            707
+          ],
+          "float_world": [
+            835.6194458007812,
+            707.7085571289062
+          ],
+          "next_float": [
+            835.6194458007812,
+            707.7085571289062
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "heading": 1,
+          "action": 0,
+          "animation": 0,
+          "tick_ms": 71,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            835,
+            707
+          ],
+          "current_cell": [
+            69,
+            78
+          ],
+          "next_cell": [
+            69,
+            78
+          ],
+          "pending": false,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 85387,
+          "world": [
+            835,
+            707
+          ],
+          "float_world": [
+            835.6194458007812,
+            707.7085571289062
+          ],
+          "next_float": [
+            835.6194458007812,
+            707.7085571289062
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "heading": 1,
+          "action": 0,
+          "animation": 0,
+          "tick_ms": 71,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            835,
+            707
+          ],
+          "current_cell": [
+            69,
+            78
+          ],
+          "next_cell": [
+            69,
+            78
+          ],
+          "pending": false,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 85458,
+          "world": [
+            835,
+            707
+          ],
+          "float_world": [
+            835.6194458007812,
+            707.7085571289062
+          ],
+          "next_float": [
+            835.6194458007812,
+            707.7085571289062
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "heading": 1,
+          "action": 0,
+          "animation": 0,
+          "tick_ms": 71,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            835,
+            707
+          ],
+          "current_cell": [
+            69,
+            78
+          ],
+          "next_cell": [
+            69,
+            78
+          ],
+          "pending": false,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 85529,
+          "world": [
+            835,
+            707
+          ],
+          "float_world": [
+            835.6194458007812,
+            707.7085571289062
+          ],
+          "next_float": [
+            835.6194458007812,
+            707.7085571289062
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "heading": 1,
+          "action": 0,
+          "animation": 0,
+          "tick_ms": 71,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            835,
+            707
+          ],
+          "current_cell": [
+            69,
+            78
+          ],
+          "next_cell": [
+            69,
+            78
+          ],
+          "pending": false,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        },
+        {
+          "tick_clock": 85600,
+          "world": [
+            835,
+            707
+          ],
+          "float_world": [
+            835.6194458007812,
+            707.7085571289062
+          ],
+          "next_float": [
+            835.6194458007812,
+            707.7085571289062
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "heading": 1,
+          "action": 0,
+          "animation": 0,
+          "tick_ms": 71,
+          "destination": [
+            69,
+            78
+          ],
+          "stop": [
+            835,
+            707
+          ],
+          "current_cell": [
+            69,
+            78
+          ],
+          "next_cell": [
+            69,
+            78
+          ],
+          "pending": false,
+          "route_initialized": 1,
+          "route_cells": [
+            [
+              69,
+              78
+            ],
+            [
+              69,
+              78
+            ]
+          ],
+          "remaining_index": 0,
+          "last_index": 1,
+          "retry": 0
+        }
+      ]
+    }
+  ],
+  "normalization": "The native cell-transition flag is active only when actor+0x560 equals1. Initial uninitialized debug-fill values remain in raw source; they are not active transitions.",
+  "unused_initial_transition_words": {
+    "81888": 33686018,
+    "81922": 33686018
+  }
+}

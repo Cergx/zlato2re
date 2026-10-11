@@ -1,0 +1,123 @@
+{
+  "milestone": {
+    "iteration": 757,
+    "status": "IMPLEMENTED_VERIFIED",
+    "authorization": "One native-supported RL_5 replanning milestone. Closed here; no /loop or renewal.",
+    "playable_behavior": "The actual RL_5 viewer computes a first southwest route and replans when the frozen registered occupancy control intersects ID1 swept 3x3 footprint. It recalculates intermediate targets and per-segment movement from the current published world position. Clear the control to return via the direct route. Captured native positions are not production input."
+  },
+  "contract": {
+    "identity": "Native Server player record0 -> registered entityID1/vtable1408E4A8 independently joined to Client selected ID1. Registered occupancy IDs, not appearance or actor order, identify blocking cells.",
+    "replan_cause": "14020A18 runs after the tick publishes current float. It detects the pending next cell through 3x3 footprint occupancy containing ID3 at73,79 and calls 14020444 for final destination69,78. Static predicate plus reversible synthetic-field control demonstrates the native cause. Iteration756 natural occupant at that specific frame remains NOT_CAPTURED; no NPC presence is claimed.",
+    "route_state": "Actor+550 is route_initialized boolean, not count. +5D8 is last route-buffer index; +554 remaining index; +60C/+610 final destination. Direct buffer [69,78,69,78]; replanned [72,81,71,80,69,78,69,78]. Correction preserves legacy raw native_samples.path_count field labels.",
+    "position_timing": "Collision after first published 53ms step preserves float876.63427734375,730.9878544921875, recalculates segment velocity to(-5.068420886993408,+2.534210443496704), changes heading directly to15 without turn phase/tick reset, and publishes next stable integer world871,733. Remaining processed position/velocity/heading/route/cell/clock/arrival states in comparison fixture match.",
+    "camera": "Viewer world position and camera pan independently. Camera-only GUI capture moved camera without changing entity float.",
+    "output_and_inputs": "Terrain flags and captured registered occupancy map are production route inputs. Test-only native route/position samples are not imported by production code."
+  },
+  "supported_boundary": [
+    "Planner subset is observed southwest/cardinal rays on the frozen terrain/occupancy patch; unknown terrain/footprint outside it fails closed.",
+    "User left-click targets stay within original21 cells. Intermediate waypoints are calculated and include observed cell72,81.",
+    "No dynamic NPC/actor simulation, generic/full A*, other planner mode, second-retry float snap, formation, collision physics, following or auto-camera."
+  ],
+  "native_comparison": {
+    "fixture": "evidence/scenarios/slot1-rl5-route-comparison.json",
+    "world_input": "evidence/scenarios/slot1-rl5-route-world.json",
+    "stable_states": 63,
+    "segments": {
+      "route-forward": {
+        "states": 19,
+        "calculated_route": [
+          [
+            71,
+            80
+          ],
+          [
+            69,
+            78
+          ],
+          [
+            69,
+            78
+          ]
+        ],
+        "arrived_float_world": [
+          836.1209716796875,
+          707.0219116210938
+        ]
+      },
+      "clear-return": {
+        "states": 21,
+        "calculated_route": [
+          [
+            73,
+            81
+          ],
+          [
+            73,
+            81
+          ]
+        ],
+        "arrived_float_world": [
+          880.2448120117188,
+          731.96142578125
+        ]
+      },
+      "clear-forward": {
+        "states": 23,
+        "calculated_route": [
+          [
+            69,
+            78
+          ],
+          [
+            69,
+            78
+          ]
+        ],
+        "arrived_float_world": [
+          835.6194458007812,
+          707.7085571289062
+        ]
+      }
+    }
+  },
+  "actual_viewer": {
+    "manifest": "runs/movement757-viewer/observation.json",
+    "images": [
+      "runs/movement757-viewer/rl_5-commanded.png",
+      "runs/movement757-viewer/rl_5-replanned-arrival.png",
+      "runs/movement757-viewer/rl_5-camera-only.png",
+      "runs/movement757-viewer/rl_5-returned.png",
+      "runs/movement757-viewer/l1_3-reply.png",
+      "runs/movement757-viewer/l93_4-inventory.png"
+    ],
+    "observation": "RL_5 computed route/replan/arrival, separated camera pan, cleared return and HUD/inventory; l1_3 Kotar reply/CLEAR and l93_4 inventory still observed."
+  },
+  "verification": {
+    "movement": "python tests/test_ground_movement.py: 12 OK",
+    "project": "python tests/run_all.py: 260 OK",
+    "automation": "python -m unittest discover -s automation -p \"test_*.py\": 21 OK",
+    "validator": "python tools/validate_evidence.py: 1100 evidence files, failures 0 (after recorded_at_iteration high-water advanced to757)."
+  },
+  "cleanup": {
+    "movement757-route": {
+      "cleanup_ok": true,
+      "game_terminated_owned": true,
+      "dxwnd_terminated_owned": true,
+      "hkcu_restored": true,
+      "owned_orphans_absent": true,
+      "reset_stdout": true,
+      "baseline_hashes_match": true,
+      "external_writes": false
+    },
+    "movement757-trigger": {
+      "cleanup_ok": true,
+      "game_terminated_owned": true,
+      "dxwnd_terminated_owned": true,
+      "hkcu_restored": true,
+      "owned_orphans_absent": true,
+      "reset_stdout": true,
+      "baseline_hashes_match": true,
+      "external_writes": false
+    }
+  }
+}

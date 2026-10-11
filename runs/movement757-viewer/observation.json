@@ -1,0 +1,533 @@
+{
+  "captures": [
+    {
+      "mode": "rl_5",
+      "name": "start",
+      "path": "runs\\movement757-viewer\\rl_5-start.png",
+      "dimensions": [
+        1024,
+        1057
+      ],
+      "sha256": "464a98d3cf3ce7f498877d46f7d20293ab9f1646b8eeffd171352fc0846703e6",
+      "world": [
+        882,
+        733
+      ],
+      "float_world": [
+        882.0,
+        733.0
+      ],
+      "camera": [
+        176,
+        294
+      ],
+      "destination": null,
+      "intermediate": null,
+      "route": [],
+      "moving": false
+    },
+    {
+      "mode": "rl_5",
+      "name": "world-control",
+      "path": "runs\\movement757-viewer\\rl_5-world-control.png",
+      "dimensions": [
+        1024,
+        1057
+      ],
+      "sha256": "b9572fd5c5c9a3dddfc12967edcf817cfddd75026a68da09c3c42f4351adc527",
+      "world": [
+        882,
+        733
+      ],
+      "float_world": [
+        882.0,
+        733.0
+      ],
+      "camera": [
+        176,
+        294
+      ],
+      "destination": null,
+      "intermediate": null,
+      "route": [],
+      "moving": false
+    },
+    {
+      "mode": "rl_5",
+      "name": "commanded",
+      "path": "runs\\movement757-viewer\\rl_5-commanded.png",
+      "dimensions": [
+        1024,
+        1057
+      ],
+      "sha256": "e4b61d8ae3d0f27396d314706ceba9b974505a3c876d557e20e41c368e94ff84",
+      "world": [
+        871,
+        733
+      ],
+      "float_world": [
+        871.5658569335938,
+        733.5220947265625
+      ],
+      "camera": [
+        176,
+        294
+      ],
+      "destination": [
+        69,
+        78
+      ],
+      "intermediate": [
+        72,
+        81
+      ],
+      "route": [
+        [
+          72,
+          81
+        ],
+        [
+          71,
+          80
+        ],
+        [
+          69,
+          78
+        ],
+        [
+          69,
+          78
+        ]
+      ],
+      "moving": true
+    },
+    {
+      "mode": "rl_5",
+      "name": "replanned-arrival",
+      "path": "runs\\movement757-viewer\\rl_5-replanned-arrival.png",
+      "dimensions": [
+        1024,
+        1057
+      ],
+      "sha256": "bdd8a6a98bbdf00464a01be3e7bac031878a59a0890a91c8161fbadb5462a57d",
+      "world": [
+        836,
+        707
+      ],
+      "float_world": [
+        836.1209716796875,
+        707.0219116210938
+      ],
+      "camera": [
+        176,
+        294
+      ],
+      "destination": [
+        69,
+        78
+      ],
+      "intermediate": [
+        69,
+        78
+      ],
+      "route": [
+        [
+          72,
+          81
+        ],
+        [
+          71,
+          80
+        ],
+        [
+          69,
+          78
+        ],
+        [
+          69,
+          78
+        ]
+      ],
+      "moving": false
+    },
+    {
+      "mode": "rl_5",
+      "name": "camera-only",
+      "path": "runs\\movement757-viewer\\rl_5-camera-only.png",
+      "dimensions": [
+        1024,
+        1057
+      ],
+      "sha256": "fc7ad94f9f158691f77aebca5ee1a357b9aca5e1908acd04bd1adf21735bdae8",
+      "world": [
+        836,
+        707
+      ],
+      "float_world": [
+        836.1209716796875,
+        707.0219116210938
+      ],
+      "camera": [
+        176,
+        310
+      ],
+      "destination": [
+        69,
+        78
+      ],
+      "intermediate": [
+        69,
+        78
+      ],
+      "route": [
+        [
+          72,
+          81
+        ],
+        [
+          71,
+          80
+        ],
+        [
+          69,
+          78
+        ],
+        [
+          69,
+          78
+        ]
+      ],
+      "moving": false
+    },
+    {
+      "mode": "rl_5",
+      "name": "returned",
+      "path": "runs\\movement757-viewer\\rl_5-returned.png",
+      "dimensions": [
+        1024,
+        1057
+      ],
+      "sha256": "ae426f91b8f74c3679e1ddcc38b1df8189c737eed93c61adcdc1173710363e28",
+      "world": [
+        880,
+        731
+      ],
+      "float_world": [
+        880.2448120117188,
+        731.96142578125
+      ],
+      "camera": [
+        176,
+        310
+      ],
+      "destination": [
+        73,
+        81
+      ],
+      "intermediate": [
+        73,
+        81
+      ],
+      "route": [
+        [
+          73,
+          81
+        ],
+        [
+          73,
+          81
+        ]
+      ],
+      "moving": false
+    },
+    {
+      "mode": "rl_5",
+      "name": "inventory",
+      "path": "runs\\movement757-viewer\\rl_5-inventory.png",
+      "dimensions": [
+        1024,
+        1057
+      ],
+      "sha256": "1b502f7798c7aabd2c895ea0973ff5525af9407ecf96eeba426f50762a6eeecb",
+      "world": [
+        880,
+        731
+      ],
+      "float_world": [
+        880.2448120117188,
+        731.96142578125
+      ],
+      "camera": [
+        176,
+        310
+      ],
+      "destination": [
+        73,
+        81
+      ],
+      "intermediate": [
+        73,
+        81
+      ],
+      "route": [
+        [
+          73,
+          81
+        ],
+        [
+          73,
+          81
+        ]
+      ],
+      "moving": false
+    },
+    {
+      "mode": "l1_3",
+      "name": "start",
+      "path": "runs\\movement757-viewer\\l1_3-start.png",
+      "dimensions": [
+        600,
+        981
+      ],
+      "sha256": "909185551d5660aa9fb7097f1b4643b0ee6647f007ab03147574adad3e92345c"
+    },
+    {
+      "mode": "l1_3",
+      "name": "inventory",
+      "path": "runs\\movement757-viewer\\l1_3-inventory.png",
+      "dimensions": [
+        600,
+        1044
+      ],
+      "sha256": "002f24290c757778ff667d3a16d2d5dbbbd920226711fd3a078cf33cff4c53e9"
+    },
+    {
+      "mode": "l1_3",
+      "name": "dialogue",
+      "path": "runs\\movement757-viewer\\l1_3-dialogue.png",
+      "dimensions": [
+        600,
+        1014
+      ],
+      "sha256": "10db014d5866faf44b36016748c60d25120399d3363144f7ac5abc6e2cd6ffd2"
+    },
+    {
+      "mode": "l1_3",
+      "name": "reply",
+      "path": "runs\\movement757-viewer\\l1_3-reply.png",
+      "dimensions": [
+        600,
+        1014
+      ],
+      "sha256": "f3d7545a4a742104735cc6eac0efd4c118787e6ae90544fcc9484c4961fb1381"
+    },
+    {
+      "mode": "l1_3",
+      "name": "clear",
+      "path": "runs\\movement757-viewer\\l1_3-clear.png",
+      "dimensions": [
+        600,
+        981
+      ],
+      "sha256": "909185551d5660aa9fb7097f1b4643b0ee6647f007ab03147574adad3e92345c"
+    },
+    {
+      "mode": "l93_4",
+      "name": "start",
+      "path": "runs\\movement757-viewer\\l93_4-start.png",
+      "dimensions": [
+        415,
+        740
+      ],
+      "sha256": "8b7c6588ff2e6410a750d1a5e93eb93066980c9c200765cf1fa3377d9b7de1ae"
+    },
+    {
+      "mode": "l93_4",
+      "name": "inventory",
+      "path": "runs\\movement757-viewer\\l93_4-inventory.png",
+      "dimensions": [
+        415,
+        822
+      ],
+      "sha256": "2cb1f2a6d279e7296ab3084a101399afea120b7238537f843e55c59bfa98a7b6"
+    }
+  ],
+  "route_events": [
+    {
+      "clock": 219865427,
+      "world": [
+        882,
+        733
+      ],
+      "float_world": [
+        882.0,
+        733.0
+      ],
+      "destination": null,
+      "intermediate": null,
+      "route": [],
+      "retry": 0,
+      "moving": false
+    },
+    {
+      "clock": 219865601,
+      "world": [
+        871,
+        733
+      ],
+      "float_world": [
+        871.5658569335938,
+        733.5220947265625
+      ],
+      "destination": [
+        69,
+        78
+      ],
+      "intermediate": [
+        72,
+        81
+      ],
+      "route": [
+        [
+          72,
+          81
+        ],
+        [
+          71,
+          80
+        ],
+        [
+          69,
+          78
+        ],
+        [
+          69,
+          78
+        ]
+      ],
+      "retry": 1,
+      "moving": true
+    },
+    {
+      "clock": 219865760,
+      "world": [
+        857,
+        724
+      ],
+      "float_world": [
+        857.8433837890625,
+        724.0220336914062
+      ],
+      "destination": [
+        69,
+        78
+      ],
+      "intermediate": [
+        71,
+        80
+      ],
+      "route": [
+        [
+          72,
+          81
+        ],
+        [
+          71,
+          80
+        ],
+        [
+          69,
+          78
+        ],
+        [
+          69,
+          78
+        ]
+      ],
+      "retry": 1,
+      "moving": true
+    },
+    {
+      "clock": 219865813,
+      "world": [
+        853,
+        720
+      ],
+      "float_world": [
+        853.4989013671875,
+        720.6220092773438
+      ],
+      "destination": [
+        69,
+        78
+      ],
+      "intermediate": [
+        69,
+        78
+      ],
+      "route": [
+        [
+          72,
+          81
+        ],
+        [
+          71,
+          80
+        ],
+        [
+          69,
+          78
+        ],
+        [
+          69,
+          78
+        ]
+      ],
+      "retry": 1,
+      "moving": true
+    },
+    {
+      "clock": 219866078,
+      "world": [
+        836,
+        707
+      ],
+      "float_world": [
+        836.1209716796875,
+        707.0219116210938
+      ],
+      "destination": [
+        69,
+        78
+      ],
+      "intermediate": [
+        69,
+        78
+      ],
+      "route": [
+        [
+          72,
+          81
+        ],
+        [
+          71,
+          80
+        ],
+        [
+          69,
+          78
+        ],
+        [
+          69,
+          78
+        ]
+      ],
+      "retry": 1,
+      "moving": false
+    }
+  ],
+  "failures": [],
+  "renderer": "actual configured-resource viewer, real Tk widgets, actual desktop ImageGrab",
+  "native_launched": false,
+  "process_exit_required": true
+}

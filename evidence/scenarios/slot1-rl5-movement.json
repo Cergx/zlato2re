@@ -2,6 +2,7 @@
   "movement": {
     "status": "PROVEN_RUNTIME",
     "scope": "slot1 RL_5 entity 1, native one-segment movement; targets limited to captured traversed cells; no collision/pathfinding, formation, dynamic actor simulation or automatic camera following",
+    "route_field_correction": "Iteration757: actor+0x550 is route_initialized, not a buffer count. The historical native_samples retain original raw path_count labels; the original one-cell path capture is only an observed prefix. Route buffer length is actor+0x5D8 + 1.",
     "level": "rl_5",
     "scene_size": [
       1200,
@@ -141,13 +142,13 @@
         57,
         69
       ],
-      "path_cells": [
+      "observed_route_prefix": [
         [
           57,
           69
         ]
       ],
-      "path_count": 1
+      "route_initialized": 1
     },
     "native_arrival": {
       "world": [

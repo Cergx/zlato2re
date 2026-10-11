@@ -1,4 +1,4 @@
-"""Native-supported RL_5 direct movement; GUI observation is recorded separately."""
+"""Native-supported RL_5 movement and routes; actual GUI observation is separate."""
 import json
 import os
 import sys
@@ -7,6 +7,7 @@ import unittest
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(_ROOT, 'replay'))
 from ground_movement import Entity, GroundMovement
+from ground_routes import UnsupportedRoute
 
 
 class TestGroundMovement(unittest.TestCase):
@@ -182,6 +183,101 @@ class TestGroundMovement(unittest.TestCase):
         self.assertEqual((world.controlled.x // 12, world.controlled.y // 9), (73, 81))
         self.assertNotEqual(world.controlled.float_world, outward)
         self.assertEqual(world.camera, (176, 294))
+
+    def test_native_replan_and_cleared_return_match_independent_complete_windows(self):
+        with open(os.path.join(_ROOT, 'evidence', 'scenarios',
+                               'slot1-rl5-route-comparison.json'), encoding='utf-8') as stream:
+            native = json.load(stream)
+        for segment in native['segments']:
+            world = GroundMovement()
+            before = segment['before']
+            world.controlled.float_world = tuple(before['float_world'])
+            world.heading = before['heading']
+            world.tick_ms = before['tick_ms']
+            world._last_tick = before['tick_clock']
+            self.assertTrue(world.set_route_control(segment['occupancy_control_enabled']))
+            # One independent initial native checkpoint. Subsequent native
+            # routes, positions and velocities are EXPECTED values only.
+            x, y = segment['target']
+            self.assertTrue(world.command_screen(
+                x * 12 + 6 - world.camera[0], y * 9 + 4 - world.camera[1],
+                segment['command_global_clock']))
+            for sample in segment['samples']:
+                with self.subTest(segment=segment['label'], clock=sample['tick_clock']):
+                    world.advance(sample['tick_clock'] + 1)
+                    self.assertEqual(list(world.controlled.world_position), sample['world'])
+                    self.assertEqual(list(world.controlled.float_world), sample['float_world'])
+                    self.assertEqual(list(world._next_world), sample['next_float'])
+                    self.assertEqual(list(world.velocity), sample['velocity'])
+                    self.assertEqual(list(world._stop_world), sample['stop'])
+                    self.assertEqual(world.heading, sample['heading'])
+                    self.assertEqual(world.tick_ms, sample['tick_ms'])
+                    self.assertEqual(world.tick_clock, sample['tick_clock'])
+                    self.assertEqual(world.turning, sample['animation'] == 255)
+                    self.assertEqual(world.moving, sample['action'] == 4)
+                    self.assertEqual(list(world.destination), sample['destination'])
+                    self.assertEqual(list(world.current_cell), sample['current_cell'])
+                    self.assertEqual(list(world.next_cell), sample['next_cell'])
+                    self.assertEqual(world._cell_pending, sample['pending'])
+                    self.assertEqual([list(cell) for cell in world.route], sample['route_cells'])
+                    self.assertEqual(len(world.route) - 1, sample['last_index'])
+                    self.assertEqual(len(world.route) - 1 - world.route_index,
+                                     sample['remaining_index'])
+                    self.assertEqual(world.route_retry, sample['retry'])
+            self.assertFalse(world.moving)
+            self.assertIsNone(world.route_error)
+            self.assertEqual(world.camera, (176, 294))
+
+    def test_native_occupancy_changes_computed_route_and_ignores_controlled_id(self):
+        blocked, self_occupied = GroundMovement(), GroundMovement()
+        for world in (blocked, self_occupied):
+            # Removing legacy expected-position data cannot affect executable
+            # route search, segment arithmetic or tick integration.
+            world.scenario.pop('native_samples')
+            world.scenario.pop('native_arrival')
+            self.assertTrue(world.set_route_control(True))
+        self_occupied.route_world.occupancy[self_occupied.route_world.control_cell] = 1
+        for world in (blocked, self_occupied):
+            self.assertTrue(world.command_screen(658, 412, 0))
+            world.advance(122)
+        self.assertEqual(blocked.destination, self_occupied.destination)
+        self.assertEqual(blocked.intermediate_target, (72, 81))
+        self.assertEqual(blocked.route_retry, 1)
+        self.assertEqual(self_occupied.intermediate_target, (69, 78))
+        self.assertEqual(self_occupied.route_retry, 0)
+        self.assertNotEqual(blocked.controlled.float_world, self_occupied.controlled.float_world)
+        blocked.advance(1000)
+        self_occupied.advance(1000)
+        self.assertFalse(blocked.moving)
+        self.assertFalse(self_occupied.moving)
+        self.assertEqual(blocked.current_cell, (69, 78))
+        self.assertEqual(self_occupied.current_cell, (69, 78))
+
+    def test_route_scope_rejects_unknown_world_and_unsafe_controls_without_moving_camera(self):
+        world = GroundMovement()
+        self.assertTrue(world.set_route_control(True))
+        with self.assertRaises(UnsupportedRoute):
+            world.route_world.clear((40, 50))  # Outside captured terrain and occupancy data.
+        self.assertTrue(world.command_screen(658, 412, 0))
+        world.advance(122)
+        before = (world.destination, world.controlled.float_world, world.tick_clock)
+        self.assertFalse(world.set_route_control(False))
+        # (72,80)'s 3x3 footprint overlaps the occupied control cell.
+        self.assertFalse(world.command_screen(694, 430, 123))
+        self.assertEqual((world.destination, world.controlled.float_world, world.tick_clock), before)
+        world.pan_camera(0, 32)
+        self.assertEqual(world.controlled.float_world, before[1])
+        world.advance(1000)
+        arrived = world.controlled.float_world
+        self.assertFalse(world.command_screen(706, 407, 1001))  # NE conservative route unsupported.
+        self.assertEqual(world.controlled.float_world, arrived)
+        self.assertTrue(world.set_route_control(False))
+        self.assertTrue(world.command_screen(706, 407, 1001))
+        world.advance(2500)
+        self.assertFalse(world.moving)
+        self.assertEqual(world.current_cell, (73, 81))
+        self.assertNotEqual(world.controlled.float_world, arrived)
+        self.assertEqual(world.camera, (176, 326))
 
 
 if __name__ == '__main__':

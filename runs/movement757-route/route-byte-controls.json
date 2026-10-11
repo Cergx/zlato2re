@@ -1,0 +1,103 @@
+{
+  "module_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+  "complete_functions": [
+    "0x14020a18",
+    "0x14010d38",
+    "0x14020cc4",
+    "0x14015b48",
+    "0x14012d2c",
+    "0x14012d4c",
+    "0x14014d70",
+    "0x140209d4",
+    "0x140025ac",
+    "0x140025cc",
+    "0x140027c4",
+    "0x140029dc"
+  ],
+  "controls": [
+    {
+      "address": "0x14020a18",
+      "size": 315,
+      "sha256": "d927d0756f657a60ca617aadd2ed5991dd8c701ed66d7b409dec9e8bd6665510",
+      "mapped_native_match": true
+    },
+    {
+      "address": "0x14010d38",
+      "size": 4048,
+      "sha256": "06a00b72a795a1bff6ea6591dc296576148d1dba6f713fe80c72b6835d90234d",
+      "mapped_native_match": true
+    },
+    {
+      "address": "0x14020cc4",
+      "size": 195,
+      "sha256": "996b2486794d6690d4a4985c70a7efb19b74a18ea16e390bae749e4e3ce9a18b",
+      "mapped_native_match": true
+    },
+    {
+      "address": "0x14015b48",
+      "size": 235,
+      "sha256": "f3ac6869c564b63312a2a54a8132f6a5820f35b6ef6da48208c0a97a3f647236",
+      "mapped_native_match": true
+    },
+    {
+      "address": "0x14012d2c",
+      "size": 29,
+      "sha256": "663b8d268ecc210a79a348c23e98ef0e51d34254acf5dd679e59fca90b76d358",
+      "mapped_native_match": true
+    },
+    {
+      "address": "0x14012d4c",
+      "size": 8225,
+      "sha256": "da9c51aa5d25120b9c975cc3eabcf6c9c76988e8b09de6819cce56f87c275a8a",
+      "mapped_native_match": true
+    },
+    {
+      "address": "0x14014d70",
+      "size": 3509,
+      "sha256": "9f0fd6bc950875629d9261330c4c6bbc61c95478fd31badf770964398709c825",
+      "mapped_native_match": true
+    },
+    {
+      "address": "0x140209d4",
+      "size": 65,
+      "sha256": "0aca6a33517786bf98057693cf13eb86670e0fc2d516cddd0bba199774c74406",
+      "mapped_native_match": true
+    },
+    {
+      "address": "0x140025ac",
+      "size": 32,
+      "sha256": "5bf4029a88a8312ddc2d88422b79ab7a7165a17bdf1ad05fe1a2a4ed03cd086c",
+      "mapped_native_match": true
+    },
+    {
+      "address": "0x140025cc",
+      "size": 504,
+      "sha256": "573c8cd57a548db242c3edf99579b19ac961b47bf2d98877b2d4c5fe7bdca879",
+      "mapped_native_match": true
+    },
+    {
+      "address": "0x140027c4",
+      "size": 535,
+      "sha256": "04e04942220e116505df3086d527c25d5feb811cd3687513024ff6d132a5eb09",
+      "mapped_native_match": true
+    },
+    {
+      "address": "0x140029dc",
+      "size": 64,
+      "sha256": "e049cc5ccdf3550e4696575df8220817184f14e72ae9193d35e8e996c7c3d579",
+      "mapped_native_match": true
+    },
+    {
+      "address": "0x1408e4a8",
+      "size": 56,
+      "sha256": "69434af6b3c490a84449759968dd18f95d1115402fd4760d88bfa40d1263186b",
+      "mapped_native_match": true
+    },
+    {
+      "address": "0x14092ea0",
+      "size": 64,
+      "sha256": "25a19b69faa245d23ef4cd365b8ce5b672a12ee95d3d575930cbfed8f53c2001",
+      "mapped_native_match": true
+    }
+  ]
+}

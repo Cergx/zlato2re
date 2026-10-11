@@ -1,0 +1,1076 @@
+INFO  Using log config file: jar:file:/C:/Users/serfe/AppData/Local/ghidra_12.1.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\application.log (LoggingInitialization)  
+INFO  Loading user preferences: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (928 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: SHA1PRNG (SecureRandomFactory)  
+INFO  Trust manager disabled, cacerts have not been set (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (2759 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (20 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BSim\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SystemEmulation\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\8051\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FunctionID\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PyGhidra\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SwiftDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BytePatterns\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FileFormats\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Decompiler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\DecompilerDependent\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\GnuDemangler\ghidra_scripts
+    C:\re\zlato2re\runs\movement-slot1-fields
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PDB\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\WildcardAssembler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Base\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\MicrosoftCodeAnalyzer\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\DATA\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\PIC\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\Atmel\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\JVM\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\VersionTracking\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger-rmi-trace\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger\ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Opening existing project: C:\re\zlato2re\runtime\ghidra_proj\srv_p3 (HeadlessAnalyzer)  
+INFO  Opening project: C:\re\zlato2re\runtime\ghidra_proj\srv_p3 (HeadlessProject)  
+INFO  REPORT: Processing project file: /Server.dll (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: MovementEntryDump.java '0x14020a18' '0x14010d38' '0x14020cc4' '0x14015b48'  (HeadlessAnalyzer)  
+INFO  SCRIPT: C:\re\zlato2re\runs\movement-slot1-fields\MovementEntryDump.java (HeadlessAnalyzer)  
+INFO  MovementEntryDump.java> MAPPED_FIRST32 14020a18 575655538bd98bb3740100008bcbe8dd0100008b837801000033d285c07e438b (GhidraScript)  
+INFO  MovementEntryDump.java> FUNCTION 14020a18 [[14020a18, 14020b52]] (GhidraScript)  
+INFO  MovementEntryDump.java> 
+undefined4 __thiscall FUN_14020a18(void *this,int param_1,int param_2)
+
+{
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int *piVar5;
+  int iVar6;
+  
+  piVar5 = *(int **)((int)this + 0x174);
+  FUN_14020c08((int)this);
+  iVar2 = *(int *)((int)this + 0x178);
+  if (0 < iVar2) {
+    iVar4 = 0;
+    do {
+      iVar6 = *piVar5 + param_1;
+      piVar1 = piVar5 + 1;
+      piVar5 = piVar5 + 2;
+      iVar3 = *piVar1 + param_2;
+      if ((((-1 < iVar6) && (-1 < iVar3)) && (iVar6 < *(int *)((int)DAT_14088da8 + 0x50))) &&
+         (iVar3 < *(int *)((int)DAT_14088da8 + 0x54))) {
+        iVar2 = FUN_14012d2c(DAT_14088da8,iVar6,iVar3);
+        if (iVar2 != -1) {
+          *(undefined4 *)((int)this + 0x560) = 0;
+          if (iVar2 == *(int *)((int)this + 0x5d0)) {
+            *(undefined4 *)((int)this + 0x550) = 0;
+            (**(code **)(*(int *)this + 0x34))(DAT_14088dc0,0,0);
+            FUN_14020c64((int)this);
+            *(undefined4 *)((int)this + 0x640) = 1;
+            return 1;
+          }
+          *(undefined4 *)((int)DAT_14088da8 + 0x4c) = 1;
+          if (*(int *)((int)this + 0x558) != 0) {
+            FUN_140209d4((int)this);
+            *(undefined4 *)((int)this + 0x558) = 0;
+            return 0;
+          }
+          *(undefined4 *)((int)this + 0x558) = 1;
+          *(undefined4 *)((int)this + 0x4fc) = *(undefined4 *)((int)this + 0x628);
+          *(undefined4 *)((int)this + 0x550) = 0;
+          *(undefined4 *)((int)this + 0x500) = *(undefined4 *)((int)this + 0x62c);
+          iVar2 = FUN_14020444(this);
+          if (*(int *)((int)this + 0x550) != 0) {
+            *(undefined4 *)((int)this + 0x594) = 1;
+          }
+          *(int *)((int)this + 0x28) = iVar2;
+          return 1;
+        }
+        iVar2 = *(int *)((int)this + 0x178);
+      }
+      iVar4 = iVar4 + 1;
+    } while (iVar4 < iVar2);
+  }
+  return 0;
+}
+
+ (GhidraScript)  
+INFO  MovementEntryDump.java> MAPPED_FIRST32 14010d38 5756555383ec548bd98b7b148b4b0c8b54246889534833c051c1e902f3ab5983 (GhidraScript)  
+INFO  MovementEntryDump.java> FUNCTION 14010d38 [[14010d38, 14011d07]] (GhidraScript)  
+INFO  MovementEntryDump.java> 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 __thiscall FUN_14010d38(void *this,undefined4 param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  bool bVar3;
+  byte bVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  int *piVar8;
+  int iVar9;
+  int iVar10;
+  uint *puVar11;
+  uint uVar12;
+  uint uVar13;
+  uint *puVar14;
+  int iVar15;
+  int *piVar16;
+  uint uVar17;
+  uint *puVar18;
+  int iVar19;
+  int iVar20;
+  undefined4 *puVar21;
+  int iStack_64;
+  int iStack_60;
+  uint uStack_54;
+  uint local_50;
+  uint uStack_4c;
+  uint uStack_48;
+  uint uStack_44;
+  uint uStack_40;
+  uint uStack_3c;
+  uint uStack_38;
+  undefined1 auStack_34 [28];
+  uint uStack_18;
+  uint uStack_14;
+  
+  uVar13 = *(uint *)((int)this + 0xc);
+  *(undefined4 *)((int)this + 0x48) = param_1;
+  puVar21 = *(undefined4 **)((int)this + 0x14);
+  for (uVar12 = uVar13 >> 2; uVar12 != 0; uVar12 = uVar12 - 1) {
+    *puVar21 = 0;
+    puVar21 = puVar21 + 1;
+  }
+  for (uVar13 = uVar13 & 3; uVar13 != 0; uVar13 = uVar13 - 1) {
+    *(undefined1 *)puVar21 = 0;
+    puVar21 = (undefined4 *)((int)puVar21 + 1);
+  }
+  FUN_140025ac(*(void **)((int)this + 0x44),*(undefined4 *)(*(int *)((int)this + 0x48) + 8),
+               *(undefined4 *)(*(int *)((int)this + 0x48) + 0xc),0);
+  bVar4 = DAT_14089fd4;
+  *(undefined4 *)((int)this + 0x40) = 0;
+  if ((bVar4 & 1) == 0) {
+    DAT_14089fd4 = bVar4 | 1;
+  }
+  iVar10 = **(int **)((int)this + 0x48);
+  DAT_14089fd0 = 0;
+  *(int *)((int)this + 0x2c) = iVar10;
+  iVar9 = (*(int **)((int)this + 0x48))[1];
+  *(int *)((int)this + 0x30) = iVar9;
+LAB_14010da0:
+  *(undefined4 *)(*(int *)((int)this + 0x14) + (iVar9 * *(int *)((int)this + 0x50) + iVar10) * 4) =
+       2;
+  piVar8 = DAT_14088e30;
+  if ((DAT_14089fe0 & 1) == 0) {
+    DAT_14089fe0 = DAT_14089fe0 | 1;
+  }
+  iVar9 = *(int *)((int)this + 0x2c);
+  uVar12 = *(uint *)((int)this + 0x30);
+  uVar13 = iVar9 + 1;
+  iVar10 = *(int *)((int)this + 0x50) * uVar12 + 1 + iVar9;
+  _DAT_14089fd8 = uVar13;
+  _DAT_14089fdc = uVar12;
+  *(undefined4 *)((int)this + 0x1c) = *(undefined4 *)(*(int *)((int)this + 0x48) + 0x14);
+  (**(code **)(*piVar8 + 0x48))(&local_50);
+  if (uVar13 == 0) {
+    iVar15 = *(int *)((int)this + 0x50);
+  }
+  else if (uVar12 == 0) {
+    iVar15 = *(int *)((int)this + 0x50);
+  }
+  else if (uVar13 < uStack_54) {
+    if (uVar12 < local_50) {
+      iVar15 = (**(code **)(*DAT_14088e30 + 100))(uVar13,uVar12,0x100);
+      if (iVar15 == 0) {
+        iVar7 = 0;
+        if (0 < *(int *)(iVar9 + 0x18)) {
+          piVar8 = *(int **)((int)this + 0x1c);
+          do {
+            piVar16 = piVar8 + 1;
+            *(int **)((int)this + 0x1c) = piVar16;
+            iVar5 = *piVar8 + 1 + iStack_60;
+            *(int *)((int)this + 0x20) = iVar5;
+            piVar8 = piVar8 + 2;
+            *(int **)((int)this + 0x1c) = piVar8;
+            iVar6 = *piVar16 + uVar12;
+            *(int *)((int)this + 0x24) = iVar6;
+            iStack_64 = iVar10;
+            if (((((-1 < iVar5) && (-1 < iVar6)) &&
+                 (iVar15 = *(int *)((int)this + 0x50), iVar5 < iVar15)) &&
+                ((iVar6 < *(int *)((int)this + 0x54) &&
+                 (iVar5 = *(int *)(DAT_14088dac + (iVar6 * iVar15 + iVar5) * 4), iVar5 != -1)))) &&
+               (iVar5 != *(int *)(iVar9 + 0x20))) goto LAB_14010f4a;
+            iVar7 = iVar7 + 1;
+          } while (iVar7 < *(int *)(iVar9 + 0x18));
+        }
+        iVar15 = iVar10 * 4;
+        piVar8 = (int *)(*(int *)((int)this + 0x14) + iVar15);
+        iVar9 = *piVar8;
+        if (iVar9 == 1) {
+          iVar9 = FUN_140027c4(*(void **)((int)this + 0x44),(int *)&DAT_14089fd8,10);
+          if (iVar9 == 0) {
+            piVar8 = (int *)(*(int *)((int)this + 0x14) + iVar15);
+            iVar9 = *piVar8;
+          }
+          else {
+            *(undefined4 *)(*(int *)((int)this + 0x10) + iVar10 * 8) =
+                 *(undefined4 *)((int)this + 0x2c);
+            *(undefined4 *)(*(int *)((int)this + 0x10) + 4 + iVar10 * 8) =
+                 *(undefined4 *)((int)this + 0x30);
+            piVar8 = (int *)(*(int *)((int)this + 0x14) + iVar15);
+            iVar9 = *piVar8;
+          }
+        }
+        if (iVar9 == 0) {
+          *piVar8 = 1;
+          *(undefined4 *)(*(int *)((int)this + 0x10) + iVar10 * 8) =
+               *(undefined4 *)((int)this + 0x2c);
+          *(undefined4 *)(*(int *)((int)this + 0x10) + 4 + iVar10 * 8) =
+               *(undefined4 *)((int)this + 0x30);
+          FUN_140025cc(*(void **)((int)this + 0x44),(int *)&DAT_14089fd8,10);
+          iVar15 = *(int *)((int)this + 0x50);
+        }
+        else {
+          iVar15 = *(int *)((int)this + 0x50);
+        }
+      }
+      else {
+        iVar15 = *(int *)((int)this + 0x50);
+      }
+    }
+    else {
+      iVar15 = *(int *)((int)this + 0x50);
+    }
+  }
+  else {
+    iVar15 = *(int *)((int)this + 0x50);
+  }
+LAB_14010f4a:
+  piVar8 = DAT_14088e30;
+  if ((DAT_14089fe0 & 1) == 0) {
+    DAT_14089fe0 = DAT_14089fe0 | 1;
+  }
+  iVar9 = *(int *)((int)this + 0x2c);
+  uVar12 = *(uint *)((int)this + 0x30);
+  uVar13 = iVar9 - 1;
+  iVar10 = iVar15 * uVar12 + -1 + iVar9;
+  iVar15 = *(int *)((int)this + 0x48);
+  _DAT_14089fd8 = uVar13;
+  _DAT_14089fdc = uVar12;
+  *(undefined4 *)((int)this + 0x1c) = *(undefined4 *)(iVar15 + 0x14);
+  (**(code **)(*piVar8 + 0x48))(&uStack_4c);
+  if (uVar13 == 0) {
+    iVar7 = *(int *)((int)this + 0x50);
+  }
+  else if (uVar12 == 0) {
+    iVar7 = *(int *)((int)this + 0x50);
+  }
+  else if (uVar13 < local_50) {
+    if (uVar12 < uStack_4c) {
+      iVar7 = (**(code **)(*DAT_14088e30 + 100))(uVar13,uVar12,0x100);
+      if (iVar7 == 0) {
+        iVar5 = 0;
+        if (0 < *(int *)(iStack_60 + 0x18)) {
+          piVar8 = *(int **)((int)this + 0x1c);
+          do {
+            piVar16 = piVar8 + 1;
+            *(int **)((int)this + 0x1c) = piVar16;
+            iVar6 = *piVar8 + -1 + iVar15;
+            *(int *)((int)this + 0x20) = iVar6;
+            piVar8 = piVar8 + 2;
+            *(int **)((int)this + 0x1c) = piVar8;
+            iVar20 = *piVar16 + uVar12;
+            *(int *)((int)this + 0x24) = iVar20;
+            if (((-1 < iVar6) && (-1 < iVar20)) &&
+               ((iVar7 = *(int *)((int)this + 0x50), iVar6 < iVar7 &&
+                (((iVar20 < *(int *)((int)this + 0x54) &&
+                  (iVar6 = *(int *)(DAT_14088dac + (iVar20 * iVar7 + iVar6) * 4), iVar6 != -1)) &&
+                 (iVar6 != *(int *)(iStack_60 + 0x20))))))) goto LAB_140110e2;
+            iVar5 = iVar5 + 1;
+          } while (iVar5 < *(int *)(iStack_60 + 0x18));
+        }
+        iVar7 = iVar10 * 4;
+        piVar8 = (int *)(*(int *)((int)this + 0x14) + iVar7);
+        iVar15 = *piVar8;
+        if (iVar15 == 1) {
+          iVar15 = FUN_140027c4(*(void **)((int)this + 0x44),(int *)&DAT_14089fd8,10);
+          if (iVar15 == 0) {
+            piVar8 = (int *)(*(int *)((int)this + 0x14) + iVar7);
+            iVar15 = *piVar8;
+          }
+          else {
+            *(undefined4 *)(*(int *)((int)this + 0x10) + iVar10 * 8) =
+                 *(undefined4 *)((int)this + 0x2c);
+            *(undefined4 *)(*(int *)((int)this + 0x10) + 4 + iVar10 * 8) =
+                 *(undefined4 *)((int)this + 0x30);
+            piVar8 = (int *)(*(int *)((int)this + 0x14) + iVar7);
+            iVar15 = *piVar8;
+          }
+        }
+        if (iVar15 == 0) {
+          *piVar8 = 1;
+          *(undefined4 *)(*(int *)((int)this + 0x10) + iVar10 * 8) =
+               *(undefined4 *)((int)this + 0x2c);
+          *(undefined4 *)(*(int *)((int)this + 0x10) + 4 + iVar10 * 8) =
+               *(undefined4 *)((int)this + 0x30);
+          FUN_140025cc(*(void **)((int)this + 0x44),(int *)&DAT_14089fd8,10);
+          iVar7 = *(int *)((int)this + 0x50);
+        }
+        else {
+          iVar7 = *(int *)((int)this + 0x50);
+        }
+      }
+      else {
+        iVar7 = *(int *)((int)this + 0x50);
+      }
+    }
+    else {
+      iVar7 = *(int *)((int)this + 0x50);
+    }
+  }
+  else {
+    iVar7 = *(int *)((int)this + 0x50);
+  }
+LAB_140110e2:
+  piVar8 = DAT_14088e30;
+  if ((DAT_14089fe0 & 1) == 0) {
+    DAT_14089fe0 = DAT_14089fe0 | 1;
+  }
+  puVar11 = &uStack_48;
+  uVar12 = *(uint *)((int)this + 0x2c);
+  iVar10 = *(int *)((int)this + 0x48);
+  uVar13 = *(int *)((int)this + 0x30) + 1;
+  _DAT_14089fd8 = uVar12;
+  _DAT_14089fdc = uVar13;
+  *(undefined4 *)((int)this + 0x1c) = *(undefined4 *)(iVar10 + 0x14);
+  iVar15 = iVar7 * uVar13 + uVar12;
+  (**(code **)(*piVar8 + 0x48))();
+  if (uVar12 == 0) {
+    iVar7 = *(int *)((int)this + 0x50);
+  }
+  else if (uVar13 == 0) {
+    iVar7 = *(int *)((int)this + 0x50);
+  }
+  else if (uVar12 < uStack_4c) {
+    if (uVar13 < uStack_48) {
+      iVar7 = (**(code **)(*DAT_14088e30 + 100))(uVar12,uVar13,0x100);
+      if (iVar7 == 0) {
+        iVar5 = 0;
+        if (0 < *(int *)(iStack_64 + 0x18)) {
+          piVar8 = *(int **)((int)this + 0x1c);
+          do {
+            piVar16 = piVar8 + 1;
+            *(int **)((int)this + 0x1c) = piVar16;
+            iVar20 = *piVar8;
+            piVar8 = piVar8 + 2;
+            iVar20 = iVar20 + uVar12;
+            *(int *)((int)this + 0x20) = iVar20;
+            *(int **)((int)this + 0x1c) = piVar8;
+            iVar6 = *piVar16 + 1 + iVar10;
+            *(int *)((int)this + 0x24) = iVar6;
+            if ((((-1 < iVar20) && (-1 < iVar6)) &&
+                ((iVar7 = *(int *)((int)this + 0x50), iVar20 < iVar7 &&
+                 ((iVar6 < *(int *)((int)this + 0x54) &&
+                  (iVar6 = *(int *)(DAT_14088dac + (iVar6 * iVar7 + iVar20) * 4), iVar6 != -1))))))
+               && (iVar6 != *(int *)(iStack_64 + 0x20))) goto LAB_14011277;
+            iVar5 = iVar5 + 1;
+          } while (iVar5 < *(int *)(iStack_64 + 0x18));
+        }
+        iVar7 = iVar15 * 4;
+        piVar8 = (int *)(*(int *)((int)this + 0x14) + iVar7);
+        iVar10 = *piVar8;
+        if (iVar10 == 1) {
+          iVar10 = FUN_140027c4(*(void **)((int)this + 0x44),(int *)&DAT_14089fd8,10);
+          if (iVar10 == 0) {
+            piVar8 = (int *)(*(int *)((int)this + 0x14) + iVar7);
+            iVar10 = *piVar8;
+          }
+          else {
+            *(undefined4 *)(*(int *)((int)this + 0x10) + iVar15 * 8) =
+                 *(undefined4 *)((int)this + 0x2c);
+            *(undefined4 *)(*(int *)((int)this + 0x10) + 4 + iVar15 * 8) =
+                 *(undefined4 *)((int)this + 0x30);
+            piVar8 = (int *)(*(int *)((int)this + 0x14) + iVar7);
+            iVar10 = *piVar8;
+          }
+        }
+        if (iVar10 == 0) {
+          *piVar8 = 1;
+          *(undefined4 *)(*(int *)((int)this + 0x10) + iVar15 * 8) =
+               *(undefined4 *)((int)this + 0x2c);
+          *(undefined4 *)(*(int *)((int)this + 0x10) + 4 + iVar15 * 8) =
+               *(undefined4 *)((int)this + 0x30);
+          FUN_140025cc(*(void **)((int)this + 0x44),(int *)&DAT_14089fd8,10);
+          iVar7 = *(int *)((int)this + 0x50);
+        }
+        else {
+          iVar7 = *(int *)((int)this + 0x50);
+        }
+      }
+      else {
+        iVar7 = *(int *)((int)this + 0x50);
+      }
+    }
+    else {
+      iVar7 = *(int *)((int)this + 0x50);
+    }
+  }
+  else {
+    iVar7 = *(int *)((int)this + 0x50);
+  }
+LAB_14011277:
+  piVar8 = DAT_14088e30;
+  if ((DAT_14089fe0 & 1) == 0) {
+    DAT_14089fe0 = DAT_14089fe0 | 1;
+  }
+  puVar14 = &uStack_44;
+  uVar12 = *(uint *)((int)this + 0x2c);
+  iStack_60 = *(int *)((int)this + 0x30);
+  uVar17 = *(uint *)((int)this + 0x48);
+  uVar13 = iStack_60 - 1;
+  _DAT_14089fd8 = uVar12;
+  _DAT_14089fdc = uVar13;
+  *(undefined4 *)((int)this + 0x1c) = *(undefined4 *)(uVar17 + 0x14);
+  puVar18 = (uint *)(iVar7 * uVar13 + uVar12);
+  (**(code **)(*piVar8 + 0x48))();
+  if (uVar12 == 0) {
+    iVar10 = *(int *)((int)this + 0x50);
+  }
+  else if (uVar13 == 0) {
+    iVar10 = *(int *)((int)this + 0x50);
+  }
+  else if (uVar12 < uStack_48) {
+    if (uVar13 < uStack_44) {
+      iVar10 = (**(code **)(*DAT_14088e30 + 100))(uVar12,uVar13,0x100);
+      if (iVar10 == 0) {
+        iVar15 = 0;
+        if (0 < (int)puVar11[6]) {
+          piVar8 = *(int **)((int)this + 0x1c);
+          do {
+            piVar16 = piVar8 + 1;
+            *(int **)((int)this + 0x1c) = piVar16;
+            iVar5 = *piVar8;
+            piVar8 = piVar8 + 2;
+            iVar5 = iVar5 + uVar12;
+            *(int *)((int)this + 0x20) = iVar5;
+            *(int **)((int)this + 0x1c) = piVar8;
+            iVar7 = *piVar16 + -1 + iStack_64;
+            *(int *)((int)this + 0x24) = iVar7;
+            puVar14 = puVar18;
+            uVar17 = uVar12;
+            if ((((-1 < iVar5) && (-1 < iVar7)) &&
+                (iVar10 = *(int *)((int)this + 0x50), iVar5 < iVar10)) &&
+               (((iVar7 < *(int *)((int)this + 0x54) &&
+                 (uVar13 = *(uint *)(DAT_14088dac + (iVar7 * iVar10 + iVar5) * 4),
+                 uVar13 != 0xffffffff)) && (uVar13 != puVar11[8])))) goto LAB_1401140a;
+            iVar15 = iVar15 + 1;
+          } while (iVar15 < (int)puVar11[6]);
+        }
+        iVar15 = (int)puVar18 * 4;
+        piVar8 = (int *)(*(int *)((int)this + 0x14) + iVar15);
+        iVar10 = *piVar8;
+        if (iVar10 == 1) {
+          iVar10 = FUN_140027c4(*(void **)((int)this + 0x44),(int *)&DAT_14089fd8,10);
+          if (iVar10 == 0) {
+            piVar8 = (int *)(*(int *)((int)this + 0x14) + iVar15);
+            iVar10 = *piVar8;
+          }
+          else {
+            *(undefined4 *)(*(int *)((int)this + 0x10) + (int)puVar18 * 8) =
+                 *(undefined4 *)((int)this + 0x2c);
+            *(undefined4 *)(*(int *)((int)this + 0x10) + 4 + (int)puVar18 * 8) =
+                 *(undefined4 *)((int)this + 0x30);
+            piVar8 = (int *)(*(int *)((int)this + 0x14) + iVar15);
+            iVar10 = *piVar8;
+          }
+        }
+        if (iVar10 == 0) {
+          *piVar8 = 1;
+          *(undefined4 *)(*(int *)((int)this + 0x10) + (int)puVar18 * 8) =
+               *(undefined4 *)((int)this + 0x2c);
+          *(undefined4 *)(*(int *)((int)this + 0x10) + 4 + (int)puVar18 * 8) =
+               *(undefined4 *)((int)this + 0x30);
+          FUN_140025cc(*(void **)((int)this + 0x44),(int *)&DAT_14089fd8,10);
+          iVar10 = *(int *)((int)this + 0x50);
+        }
+        else {
+          iVar10 = *(int *)((int)this + 0x50);
+        }
+      }
+      else {
+        iVar10 = *(int *)((int)this + 0x50);
+      }
+    }
+    else {
+      iVar10 = *(int *)((int)this + 0x50);
+    }
+  }
+  else {
+    iVar10 = *(int *)((int)this + 0x50);
+  }
+LAB_1401140a:
+  piVar8 = DAT_14088e30;
+  if ((DAT_14089fe0 & 1) == 0) {
+    DAT_14089fe0 = DAT_14089fe0 | 1;
+  }
+  puVar11 = &uStack_40;
+  iVar15 = *(int *)((int)this + 0x2c);
+  iStack_64 = *(int *)((int)this + 0x30);
+  uVar13 = iVar15 + 1;
+  uVar12 = iStack_64 - 1;
+  iVar10 = iVar10 * uVar12 + 1 + iVar15;
+  iVar7 = *(int *)((int)this + 0x48);
+  _DAT_14089fd8 = uVar13;
+  _DAT_14089fdc = uVar12;
+  *(undefined4 *)((int)this + 0x1c) = *(undefined4 *)(iVar7 + 0x14);
+  (**(code **)(*piVar8 + 0x48))();
+  if (uVar13 == 0) {
+    iVar5 = *(int *)((int)this + 0x50);
+  }
+  else if (uVar12 == 0) {
+    iVar5 = *(int *)((int)this + 0x50);
+  }
+  else if (uVar13 < uStack_44) {
+    if (uVar12 < uStack_40) {
+      iVar5 = (**(code **)(*DAT_14088e30 + 100))(uVar13,uVar12,0x100);
+      if (iVar5 == 0) {
+        iVar6 = 0;
+        if (0 < (int)puVar14[6]) {
+          piVar8 = *(int **)((int)this + 0x1c);
+          do {
+            piVar16 = piVar8 + 1;
+            *(int **)((int)this + 0x1c) = piVar16;
+            iVar20 = *piVar8 + 1 + uVar17;
+            *(int *)((int)this + 0x20) = iVar20;
+            piVar8 = piVar8 + 2;
+            *(int **)((int)this + 0x1c) = piVar8;
+            iVar19 = *piVar16 + -1 + iVar15;
+            *(int *)((int)this + 0x24) = iVar19;
+            iVar7 = iVar10;
+            if (((-1 < iVar20) && (-1 < iVar19)) &&
+               ((iVar5 = *(int *)((int)this + 0x50), iVar20 < iVar5 &&
+                (((iVar19 < *(int *)((int)this + 0x54) &&
+                  (uVar13 = *(uint *)(DAT_14088dac + (iVar19 * iVar5 + iVar20) * 4),
+                  uVar13 != 0xffffffff)) && (uVar13 != puVar14[8])))))) goto LAB_140115ac;
+            iVar6 = iVar6 + 1;
+          } while (iVar6 < (int)puVar14[6]);
+        }
+        iVar5 = iVar10 * 4;
+        piVar8 = (int *)(*(int *)((int)this + 0x14) + iVar5);
+        iVar15 = *piVar8;
+        if (iVar15 == 1) {
+          iVar15 = FUN_140027c4(*(void **)((int)this + 0x44),(int *)&DAT_14089fd8,0xe);
+          if (iVar15 == 0) {
+            piVar8 = (int *)(*(int *)((int)this + 0x14) + iVar5);
+            iVar15 = *piVar8;
+          }
+          else {
+            *(undefined4 *)(*(int *)((int)this + 0x10) + iVar10 * 8) =
+                 *(undefined4 *)((int)this + 0x2c);
+            *(undefined4 *)(*(int *)((int)this + 0x10) + 4 + iVar10 * 8) =
+                 *(undefined4 *)((int)this + 0x30);
+            piVar8 = (int *)(*(int *)((int)this + 0x14) + iVar5);
+            iVar15 = *piVar8;
+          }
+        }
+        if (iVar15 == 0) {
+          *piVar8 = 1;
+          *(undefined4 *)(*(int *)((int)this + 0x10) + iVar10 * 8) =
+               *(undefined4 *)((int)this + 0x2c);
+          *(undefined4 *)(*(int *)((int)this + 0x10) + 4 + iVar10 * 8) =
+               *(undefined4 *)((int)this + 0x30);
+          FUN_140025cc(*(void **)((int)this + 0x44),(int *)&DAT_14089fd8,0xe);
+          iVar5 = *(int *)((int)this + 0x50);
+        }
+        else {
+          iVar5 = *(int *)((int)this + 0x50);
+        }
+      }
+      else {
+        iVar5 = *(int *)((int)this + 0x50);
+      }
+    }
+    else {
+      iVar5 = *(int *)((int)this + 0x50);
+    }
+  }
+  else {
+    iVar5 = *(int *)((int)this + 0x50);
+  }
+LAB_140115ac:
+  piVar8 = DAT_14088e30;
+  if ((DAT_14089fe0 & 1) == 0) {
+    DAT_14089fe0 = DAT_14089fe0 | 1;
+  }
+  puVar14 = &uStack_3c;
+  iVar15 = *(int *)((int)this + 0x2c);
+  iVar6 = *(int *)((int)this + 0x30);
+  uVar13 = iVar15 + 1;
+  uVar12 = iVar6 + 1;
+  iVar10 = iVar5 * uVar12 + 1 + iVar15;
+  iVar5 = *(int *)((int)this + 0x48);
+  _DAT_14089fd8 = uVar13;
+  _DAT_14089fdc = uVar12;
+  *(undefined4 *)((int)this + 0x1c) = *(undefined4 *)(iVar5 + 0x14);
+  (**(code **)(*piVar8 + 0x48))();
+  if (uVar13 == 0) {
+    iVar20 = *(int *)((int)this + 0x50);
+  }
+  else if (uVar12 == 0) {
+    iVar20 = *(int *)((int)this + 0x50);
+  }
+  else if (uVar13 < uStack_40) {
+    if (uVar12 < uStack_3c) {
+      iVar20 = (**(code **)(*DAT_14088e30 + 100))(uVar13,uVar12,0x100);
+      if (iVar20 == 0) {
+        iVar19 = 0;
+        if (0 < (int)puVar11[6]) {
+          piVar8 = *(int **)((int)this + 0x1c);
+          do {
+            piVar16 = piVar8 + 1;
+            *(int **)((int)this + 0x1c) = piVar16;
+            iVar2 = *piVar8 + 1 + iVar7;
+            *(int *)((int)this + 0x20) = iVar2;
+            piVar8 = piVar8 + 2;
+            *(int **)((int)this + 0x1c) = piVar8;
+            iVar1 = *piVar16 + 1 + iVar15;
+            *(int *)((int)this + 0x24) = iVar1;
+            iVar5 = iVar10;
+            if (((-1 < iVar2) && (-1 < iVar1)) &&
+               (((iVar20 = *(int *)((int)this + 0x50), iVar2 < iVar20 &&
+                 ((iVar1 < *(int *)((int)this + 0x54) &&
+                  (uVar13 = *(uint *)(DAT_14088dac + (iVar1 * iVar20 + iVar2) * 4),
+                  uVar13 != 0xffffffff)))) && (uVar13 != puVar11[8])))) goto LAB_1401174e;
+            iVar19 = iVar19 + 1;
+          } while (iVar19 < (int)puVar11[6]);
+        }
+        iVar7 = iVar10 * 4;
+        piVar8 = (int *)(*(int *)((int)this + 0x14) + iVar7);
+        iVar15 = *piVar8;
+        if (iVar15 == 1) {
+          iVar15 = FUN_140027c4(*(void **)((int)this + 0x44),(int *)&DAT_14089fd8,0xe);
+          if (iVar15 == 0) {
+            piVar8 = (int *)(*(int *)((int)this + 0x14) + iVar7);
+            iVar15 = *piVar8;
+          }
+          else {
+            *(undefined4 *)(*(int *)((int)this + 0x10) + iVar10 * 8) =
+                 *(undefined4 *)((int)this + 0x2c);
+            *(undefined4 *)(*(int *)((int)this + 0x10) + 4 + iVar10 * 8) =
+                 *(undefined4 *)((int)this + 0x30);
+            piVar8 = (int *)(*(int *)((int)this + 0x14) + iVar7);
+            iVar15 = *piVar8;
+          }
+        }
+        if (iVar15 == 0) {
+          *piVar8 = 1;
+          *(undefined4 *)(*(int *)((int)this + 0x10) + iVar10 * 8) =
+               *(undefined4 *)((int)this + 0x2c);
+          *(undefined4 *)(*(int *)((int)this + 0x10) + 4 + iVar10 * 8) =
+               *(undefined4 *)((int)this + 0x30);
+          FUN_140025cc(*(void **)((int)this + 0x44),(int *)&DAT_14089fd8,0xe);
+          iVar20 = *(int *)((int)this + 0x50);
+        }
+        else {
+          iVar20 = *(int *)((int)this + 0x50);
+        }
+      }
+      else {
+        iVar20 = *(int *)((int)this + 0x50);
+      }
+    }
+    else {
+      iVar20 = *(int *)((int)this + 0x50);
+    }
+  }
+  else {
+    iVar20 = *(int *)((int)this + 0x50);
+  }
+LAB_1401174e:
+  piVar8 = DAT_14088e30;
+  if ((DAT_14089fe0 & 1) == 0) {
+    DAT_14089fe0 = DAT_14089fe0 | 1;
+  }
+  puVar11 = &uStack_38;
+  iVar15 = *(int *)((int)this + 0x2c);
+  uVar13 = iVar15 - 1;
+  uVar12 = *(int *)((int)this + 0x30) - 1;
+  iVar10 = iVar20 * uVar12 + -1 + iVar15;
+  iVar7 = *(int *)((int)this + 0x48);
+  _DAT_14089fd8 = uVar13;
+  _DAT_14089fdc = uVar12;
+  *(undefined4 *)((int)this + 0x1c) = *(undefined4 *)(iVar7 + 0x14);
+  (**(code **)(*piVar8 + 0x48))(puVar11,puVar14,iVar15,iVar5,iVar7,*(int *)((int)this + 0x30),iVar6)
+  ;
+  if (uVar13 == 0) {
+    iVar6 = *(int *)((int)this + 0x50);
+  }
+  else if (uVar12 == 0) {
+    iVar6 = *(int *)((int)this + 0x50);
+  }
+  else if (uVar13 < uStack_3c) {
+    if (uVar12 < uStack_38) {
+      iVar6 = (**(code **)(*DAT_14088e30 + 100))(uVar13,uVar12,0x100);
+      if (iVar6 == 0) {
+        iVar20 = 0;
+        if (0 < *(int *)(iVar5 + 0x18)) {
+          piVar8 = *(int **)((int)this + 0x1c);
+          do {
+            piVar16 = piVar8 + 1;
+            *(int **)((int)this + 0x1c) = piVar16;
+            iVar19 = *piVar8 + -1 + (int)puVar14;
+            *(int *)((int)this + 0x20) = iVar19;
+            piVar8 = piVar8 + 2;
+            *(int **)((int)this + 0x1c) = piVar8;
+            iVar2 = *piVar16 + -1 + iVar7;
+            *(int *)((int)this + 0x24) = iVar2;
+            iVar15 = iVar10;
+            if (((((-1 < iVar19) && (-1 < iVar2)) &&
+                 (iVar6 = *(int *)((int)this + 0x50), iVar19 < iVar6)) &&
+                ((iVar2 < *(int *)((int)this + 0x54) &&
+                 (iVar19 = *(int *)(DAT_14088dac + (iVar2 * iVar6 + iVar19) * 4), iVar19 != -1))))
+               && (iVar19 != *(int *)(iVar5 + 0x20))) goto LAB_140118f0;
+            iVar20 = iVar20 + 1;
+          } while (iVar20 < *(int *)(iVar5 + 0x18));
+        }
+        iVar5 = iVar10 * 4;
+        piVar8 = (int *)(*(int *)((int)this + 0x14) + iVar5);
+        iVar7 = *piVar8;
+        if (iVar7 == 1) {
+          iVar7 = FUN_140027c4(*(void **)((int)this + 0x44),(int *)&DAT_14089fd8,0xe);
+          if (iVar7 == 0) {
+            piVar8 = (int *)(*(int *)((int)this + 0x14) + iVar5);
+            iVar7 = *piVar8;
+          }
+          else {
+            *(undefined4 *)(*(int *)((int)this + 0x10) + iVar10 * 8) =
+                 *(undefined4 *)((int)this + 0x2c);
+            *(undefined4 *)(*(int *)((int)this + 0x10) + 4 + iVar10 * 8) =
+                 *(undefined4 *)((int)this + 0x30);
+            piVar8 = (int *)(*(int *)((int)this + 0x14) + iVar5);
+            iVar7 = *piVar8;
+          }
+        }
+        if (iVar7 == 0) {
+          *piVar8 = 1;
+          *(undefined4 *)(*(int *)((int)this + 0x10) + iVar10 * 8) =
+               *(undefined4 *)((int)this + 0x2c);
+          *(undefined4 *)(*(int *)((int)this + 0x10) + 4 + iVar10 * 8) =
+               *(undefined4 *)((int)this + 0x30);
+          FUN_140025cc(*(void **)((int)this + 0x44),(int *)&DAT_14089fd8,0xe);
+          iVar6 = *(int *)((int)this + 0x50);
+        }
+        else {
+          iVar6 = *(int *)((int)this + 0x50);
+        }
+      }
+      else {
+        iVar6 = *(int *)((int)this + 0x50);
+      }
+    }
+    else {
+      iVar6 = *(int *)((int)this + 0x50);
+    }
+  }
+  else {
+    iVar6 = *(int *)((int)this + 0x50);
+  }
+LAB_140118f0:
+  piVar8 = DAT_14088e30;
+  if ((DAT_14089fe0 & 1) == 0) {
+    DAT_14089fe0 = DAT_14089fe0 | 1;
+  }
+  iVar7 = *(int *)((int)this + 0x2c);
+  uVar13 = iVar7 - 1;
+  uVar12 = *(int *)((int)this + 0x30) + 1;
+  iVar10 = iVar6 * uVar12 + -1 + iVar7;
+  _DAT_14089fd8 = uVar13;
+  _DAT_14089fdc = uVar12;
+  *(undefined4 *)((int)this + 0x1c) = *(undefined4 *)(*(int *)((int)this + 0x48) + 0x14);
+  (**(code **)(*piVar8 + 0x48))
+            (auStack_34,puVar11,iVar7,iVar15,*(int *)((int)this + 0x48),*(int *)((int)this + 0x30));
+  if (((uVar13 != 0) && (uVar12 != 0)) &&
+     ((uVar13 < uStack_18 &&
+      ((uVar12 < uStack_14 &&
+       (iVar15 = (**(code **)(*DAT_14088e30 + 100))(uVar13,uVar12,0x100), iVar15 == 0)))))) {
+    iVar15 = 0;
+    if (0 < *(int *)(iVar9 + 0x18)) {
+      piVar8 = *(int **)((int)this + 0x1c);
+      do {
+        piVar16 = piVar8 + 1;
+        *(int **)((int)this + 0x1c) = piVar16;
+        iVar7 = *piVar8 + -1 + iStack_60;
+        *(int *)((int)this + 0x20) = iVar7;
+        piVar8 = piVar8 + 2;
+        *(int **)((int)this + 0x1c) = piVar8;
+        iVar5 = *piVar16 + 1 + uStack_54;
+        *(int *)((int)this + 0x24) = iVar5;
+        if (((((-1 < iVar7) && (-1 < iVar5)) && (iVar7 < *(int *)((int)this + 0x50))) &&
+            ((iVar5 < *(int *)((int)this + 0x54) &&
+             (iVar7 = *(int *)(DAT_14088dac + (*(int *)((int)this + 0x50) * iVar5 + iVar7) * 4),
+             iVar7 != -1)))) && (iVar7 != *(int *)(iVar9 + 0x20))) goto LAB_14011a74;
+        iVar15 = iVar15 + 1;
+      } while (iVar15 < *(int *)(iVar9 + 0x18));
+    }
+    iVar15 = iVar10 * 4;
+    piVar8 = (int *)(*(int *)((int)this + 0x14) + iVar15);
+    iVar9 = *piVar8;
+    if (iVar9 == 1) {
+      iVar9 = FUN_140027c4(*(void **)((int)this + 0x44),(int *)&DAT_14089fd8,0xe);
+      if (iVar9 == 0) {
+        piVar8 = (int *)(*(int *)((int)this + 0x14) + iVar15);
+        iVar9 = *piVar8;
+      }
+      else {
+        *(undefined4 *)(*(int *)((int)this + 0x10) + iVar10 * 8) = *(undefined4 *)((int)this + 0x2c)
+        ;
+        *(undefined4 *)(*(int *)((int)this + 0x10) + 4 + iVar10 * 8) =
+             *(undefined4 *)((int)this + 0x30);
+        piVar8 = (int *)(*(int *)((int)this + 0x14) + iVar15);
+        iVar9 = *piVar8;
+      }
+    }
+    if (iVar9 == 0) {
+      *piVar8 = 1;
+      *(undefined4 *)(*(int *)((int)this + 0x10) + iVar10 * 8) = *(undefined4 *)((int)this + 0x2c);
+      *(undefined4 *)(*(int *)((int)this + 0x10) + 4 + iVar10 * 8) =
+           *(undefined4 *)((int)this + 0x30);
+      FUN_140025cc(*(void **)((int)this + 0x44),(int *)&DAT_14089fd8,0xe);
+    }
+  }
+LAB_14011a74:
+  iVar15 = FUN_140029dc(*(void **)((int)this + 0x44),&DAT_14089fc8);
+  iVar9 = DAT_14089fcc;
+  iVar10 = DAT_14089fc8;
+  if (iVar15 == 0) {
+    return 0;
+  }
+  piVar8 = *(int **)((int)this + 0x48);
+  *(int *)((int)this + 0x2c) = DAT_14089fc8;
+  *(int *)((int)this + 0x30) = iVar9;
+  if ((iVar10 != piVar8[2]) || (iVar9 != piVar8[3])) {
+    iVar15 = DAT_14089fd0 + 1;
+    bVar3 = 0x834 < DAT_14089fd0;
+    DAT_14089fd0 = iVar15;
+    if ((bVar3) && ((piVar8[4] != 0 && (*(int *)(DAT_1407fc14 + 0x8c) != 0)))) {
+      iVar10 = (**(code **)(*DAT_14088dc4 + 0x14))();
+      if (iVar10 == 0) {
+        return 0;
+      }
+      iVar10 = *(int *)((int)this + 0x2c);
+      iVar9 = *(int *)((int)this + 0x30);
+    }
+    goto LAB_14010da0;
+  }
+  piVar16 = *(int **)((int)this + 0x18);
+  while ((iVar10 != *piVar8 || (iVar9 != piVar8[1]))) {
+    *piVar16 = iVar10;
+    piVar16[1] = *(int *)((int)this + 0x30);
+    piVar16 = piVar16 + 2;
+    iVar9 = *(int *)((int)this + 0x50) * *(int *)((int)this + 0x30) + *(int *)((int)this + 0x2c);
+    iVar10 = *(int *)(*(int *)((int)this + 0x10) + iVar9 * 8);
+    *(int *)((int)this + 0x2c) = iVar10;
+    iVar9 = *(int *)(*(int *)((int)this + 0x10) + 4 + iVar9 * 8);
+    piVar8 = *(int **)((int)this + 0x48);
+    *(int *)((int)this + 0x30) = iVar9;
+  }
+  *piVar16 = iVar10;
+  piVar16[1] = *(int *)((int)this + 0x30);
+  *(int *)((int)this + 0x40) = ((int)piVar16 - *(int *)((int)this + 0x18) >> 3) + 1;
+  *(undefined4 *)(*(int *)((int)this + 0x48) + 0x28) = 0;
+  puVar14 = *(uint **)((int)this + 0x18);
+  iVar10 = *(int *)((int)this + 0x40);
+  puVar11 = puVar14 + iVar10 * 2 + -2;
+  if (*(int *)((int)this + 0x4c) == 0) {
+    uVar13 = *puVar14;
+    uVar12 = puVar14[iVar10 * 2 + -2];
+LAB_14011b77:
+    if ((uVar12 != uVar13) || (puVar11[1] != puVar14[1])) {
+      uVar17 = 0;
+      if (*(int *)((int)this + 0x40) != 1) {
+        while( true ) {
+          iVar10 = FUN_14014d70(this,(int *)puVar11,(int *)(puVar14 + uVar17 * 2));
+          if (iVar10 != 0) break;
+          uVar17 = uVar17 + 1;
+          if (*(int *)((int)this + 0x40) - 1U <= uVar17) {
+            puVar14 = *(uint **)((int)this + 0x18);
+            uVar13 = *puVar14;
+            uVar12 = *puVar11;
+            goto LAB_14011b77;
+          }
+          puVar14 = *(uint **)((int)this + 0x18);
+        }
+        *(undefined4 *)
+         (*(int *)(*(int *)((int)this + 0x48) + 0x24) +
+         *(int *)(*(int *)((int)this + 0x48) + 0x28) * 8) =
+             *(undefined4 *)(*(int *)((int)this + 0x18) + uVar17 * 8);
+        *(undefined4 *)
+         (*(int *)(*(int *)((int)this + 0x48) + 0x24) + 4 +
+         *(int *)(*(int *)((int)this + 0x48) + 0x28) * 8) =
+             *(undefined4 *)(*(int *)((int)this + 0x18) + 4 + uVar17 * 8);
+        puVar11 = (uint *)(*(int *)((int)this + 0x18) + uVar17 * 8);
+        piVar8 = (int *)(*(int *)((int)this + 0x48) + 0x28);
+        *piVar8 = *piVar8 + 1;
+        puVar14 = *(uint **)((int)this + 0x18);
+        uVar13 = *puVar14;
+        uVar12 = *puVar11;
+      }
+      goto LAB_14011b77;
+    }
+  }
+  else {
+    uVar13 = *puVar14;
+    uVar12 = puVar14[iVar10 * 2 + -2];
+LAB_14011bce:
+    if ((uVar12 != uVar13) || (puVar11[1] != puVar14[1])) {
+      uVar17 = 0;
+      if (*(int *)((int)this + 0x40) != 1) {
+        while( true ) {
+          iVar10 = FUN_14012d4c(this,puVar11,(int *)(puVar14 + uVar17 * 2));
+          if (iVar10 != 0) break;
+          uVar17 = uVar17 + 1;
+          if (*(int *)((int)this + 0x40) - 1U <= uVar17) {
+            puVar14 = *(uint **)((int)this + 0x18);
+            uVar13 = *puVar14;
+            uVar12 = *puVar11;
+            goto LAB_14011bce;
+          }
+          puVar14 = *(uint **)((int)this + 0x18);
+        }
+        *(undefined4 *)
+         (*(int *)(*(int *)((int)this + 0x48) + 0x24) +
+         *(int *)(*(int *)((int)this + 0x48) + 0x28) * 8) =
+             *(undefined4 *)(*(int *)((int)this + 0x18) + uVar17 * 8);
+        *(undefined4 *)
+         (*(int *)(*(int *)((int)this + 0x48) + 0x24) + 4 +
+         *(int *)(*(int *)((int)this + 0x48) + 0x28) * 8) =
+             *(undefined4 *)(*(int *)((int)this + 0x18) + 4 + uVar17 * 8);
+        puVar11 = (uint *)(*(int *)((int)this + 0x18) + uVar17 * 8);
+        piVar8 = (int *)(*(int *)((int)this + 0x48) + 0x28);
+        *piVar8 = *piVar8 + 1;
+        puVar14 = *(uint **)((int)this + 0x18);
+        uVar13 = *puVar14;
+        uVar12 = *puVar11;
+      }
+      goto LAB_14011bce;
+    }
+    *(undefined4 *)((int)this + 0x4c) = 0;
+    uVar13 = *puVar14;
+  }
+  *(uint *)(*(int *)(*(int *)((int)this + 0x48) + 0x24) +
+           *(int *)(*(int *)((int)this + 0x48) + 0x28) * 8) = uVar13;
+  *(undefined4 *)
+   (*(int *)(*(int *)((int)this + 0x48) + 0x24) + 4 +
+   *(int *)(*(int *)((int)this + 0x48) + 0x28) * 8) =
+       *(undefined4 *)(*(int *)((int)this + 0x18) + 4);
+  return 1;
+}
+
+ (GhidraScript)  
+INFO  MovementEntryDump.java> MAPPED_FIRST32 14020cc4 565383ec0c8bc18b98740100008b9078010000c7804c050000000000008d8804 (GhidraScript)  
+INFO  MovementEntryDump.java> FUNCTION 14020cc4 [[14020cc4, 14020d86]] (GhidraScript)  
+INFO  MovementEntryDump.java> 
+void __fastcall FUN_14020cc4(int param_1)
+
+{
+  int *piVar1;
+  void *this;
+  int iVar2;
+  int iVar3;
+  int *piVar4;
+  int iVar5;
+  int iVar6;
+  int *local_c;
+  
+  piVar4 = *(int **)(param_1 + 0x174);
+  iVar3 = *(int *)(param_1 + 0x178);
+  *(undefined4 *)(param_1 + 0x54c) = 0;
+  local_c = (int *)(param_1 + 0x504);
+  iVar5 = 0;
+  if (0 < iVar3) {
+    do {
+      iVar2 = *piVar4 + *(int *)(param_1 + 0x604);
+      *(int *)(param_1 + 0x58c) = iVar2;
+      piVar1 = piVar4 + 1;
+      piVar4 = piVar4 + 2;
+      iVar6 = *piVar1 + *(int *)(param_1 + 0x608);
+      *(int *)(param_1 + 0x590) = iVar6;
+      if ((((-1 < iVar2) && (-1 < iVar6)) && (iVar2 < *(int *)((int)DAT_14088da8 + 0x50))) &&
+         (iVar6 < *(int *)((int)DAT_14088da8 + 0x54))) {
+        *local_c = iVar2;
+        local_c[1] = *(int *)(param_1 + 0x590);
+        this = DAT_14088da8;
+        *(int *)(param_1 + 0x54c) = *(int *)(param_1 + 0x54c) + 1;
+        local_c = local_c + 2;
+        FUN_14012cdc(this,*(int *)(param_1 + 0x58c),*(int *)(param_1 + 0x590),
+                     *(undefined4 *)(param_1 + 4));
+        iVar3 = *(int *)(param_1 + 0x178);
+      }
+      iVar5 = iVar5 + 1;
+    } while (iVar5 < iVar3);
+  }
+  return;
+}
+
+ (GhidraScript)  
+INFO  MovementEntryDump.java> MAPPED_FIRST32 14015b48 57565383ec0c8bf98b74241c8b5c24248b53148b0d308e081489571c8d542404 (GhidraScript)  
+INFO  MovementEntryDump.java> FUNCTION 14015b48 [[14015b48, 14015c32]] (GhidraScript)  
+INFO  MovementEntryDump.java> 
+undefined4 __thiscall FUN_14015b48(void *this,uint param_1,undefined4 param_2,int param_3)
+
+{
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  int *piVar4;
+  int unaff_EBX;
+  int unaff_ESI;
+  int iVar5;
+  uint uStack_18;
+  uint local_14 [2];
+  
+  piVar4 = DAT_14088e30;
+  *(undefined4 *)((int)this + 0x1c) = *(undefined4 *)(param_3 + 0x14);
+  (**(code **)(*piVar4 + 0x48))(local_14);
+  if ((((param_1 != 0) && (param_1 != 0)) && (param_1 < uStack_18)) &&
+     ((param_1 < local_14[0] &&
+      (iVar2 = (**(code **)(*DAT_14088e30 + 100))(param_1,param_1,0x100), iVar2 == 0)))) {
+    iVar2 = 0;
+    if (0 < *(int *)(param_3 + 0x18)) {
+      piVar4 = *(int **)((int)this + 0x1c);
+      do {
+        piVar1 = piVar4 + 1;
+        *(int **)((int)this + 0x1c) = piVar1;
+        iVar3 = *piVar4;
+        piVar4 = piVar4 + 2;
+        iVar3 = iVar3 + unaff_EBX;
+        *(int *)((int)this + 0x20) = iVar3;
+        *(int **)((int)this + 0x1c) = piVar4;
+        iVar5 = *piVar1 + unaff_ESI;
+        *(int *)((int)this + 0x24) = iVar5;
+        if (((-1 < iVar3) && (-1 < iVar5)) &&
+           ((iVar3 < *(int *)((int)this + 0x50) &&
+            (((iVar5 < *(int *)((int)this + 0x54) &&
+              (iVar3 = *(int *)(DAT_14088dac + (*(int *)((int)this + 0x50) * iVar5 + iVar3) * 4),
+              iVar3 != -1)) && (iVar3 != *(int *)(param_3 + 0x20))))))) {
+          return 1;
+        }
+        iVar2 = iVar2 + 1;
+      } while (iVar2 < *(int *)(param_3 + 0x18));
+    }
+    return 0;
+  }
+  return 1;
+}
+
+ (GhidraScript)  
+INFO  REPORT: Save succeeded for processed file: /Server.dll (HeadlessAnalyzer)  

@@ -55,7 +55,7 @@ that case unsupported and retains its last supported display, not native parity.
 Native audio/linked-object cleanup, Server VM execution, and player/quest/save
 state effects are not implemented by this presentation model.
 
-### Native-supported RL_5 direct movement
+### Native-supported RL_5 movement with bounded replanning
 
 ```text
 python -m replay.input_play --play rl_5 --output runs/<run-id>/movement
@@ -67,13 +67,52 @@ the Client selected-entity ID independently joins that same reference.
 `ground_movement.GroundMovement` owns its floating world position and destination.
 It does not use the debug `Player.step()` path or move an image in screen space.
 
-Left-click an outlined captured-corridor cell, including while moving or after
-arrival. A new ground command replaces the destination and recalculates velocity
-from the **current** published float/integer position. It discards the old
-prefetched step but preserves both current position and the processed actor clock;
-it does not first advance the old route to input time or restart timing.
-The screen-to-world transform adds the independent camera origin before12x9
-cell conversion. A command to the already-current cell leaves motion unchanged.
+Left-click remains limited to the 21 captured corridor target cells. Commands
+use the screen-to-world transform (camera remains independent). Without the
+control below, the executable movement and retarget behavior remains the
+previous direct-segment contract.
+
+The button **Enable frozen native occupancy control (SW routes only)** loads
+the captured RL_5 world input from `evidence/scenarios/slot1-rl5-route-world.json`.
+The patch records the native 9-cell ID1 footprint, the complete captured
+26×26 terrain flags and occupancy values at their documented map coordinates.
+Cell73,79 is an explicit synthetic native ID3 occupancy control—not evidence
+that a naturally observed NPC occupied that cell. It provides a repeatable
+collision-data discriminator; native collision registration invokes a new
+computed route for ID1. Clear the control after arrival before commanding the
+northeast return.
+
+The supported route model is the observed south-west replanned leg and
+cardinal-ray subset: native ordered eight-neighbor expansion, costs10/14, the
+stable sorted-priority/decrease-key queue with its recovered heuristic,
+parent reconstruction, duplicate final destination, and native
+terrain/occupancy-aware route compression. A control command while moving
+changes route and intermediate target from the actor's current published cell,
+float and clock; it does not reset movement timing. Segment velocity and
+arrival continue through the already recovered movement calculation.
+Unknown terrain outside the captured tile patch, occupancy footprints leaving
+the captured occupancy patch, unsafe destinations and unsupported
+northeast-oriented replanning are rejected, not treated as clear. Direct
+commands do not load or apply the route control and retain their original
+21-cell target boundary.
+
+This is not general pathfinding parity: other native visibility branches and
+planner mode, dynamic actors, route-buffer-full, repeated occupancy recovery
+(including the second-retry float reset), collision dynamics, formation,
+other actor simulation, camera following, native animation and save loading
+remain unsupported. Route and occupancy marks are visual aids; the walker
+still computes and publishes actual entity world-position changes.
+
+`slot1-rl5-route-world.json` is production **input** only. The independently
+captured `slot1-rl5-route-comparison.json` is used solely by regression tests,
+never as route/position input. It records one native seed before each route,
+then observed stable states through replanning, arrival, clear-return and
+clear-forward controls. The calculated model matches every recorded processed
+tick's route indices, destination, actor/cell state, float position, velocity,
+heading, clock and arrival; the clear-vs-occupied control selects distinct
+computed routes. Old `path_count` sample names are raw legacy field labels;
+the corrected native interpretation is that actor+0x550 is `route_initialized`,
+while actor+0x5D8 is the last route-buffer index.
 
 The recovered turn-before-walk phase holds world position. It advances the native
 16-direction heading at34ms, including a separate completion tick, then walks
@@ -98,17 +137,16 @@ results in `tests/test_ground_movement.py`; their processed clocks select when
 to compare, not where to place the entity. A different admitted target verifies
 that calculation stops before the original route's arrival.
 
-`evidence/scenarios/slot1-rl5-repeated-movement.json` independently validates a
-complete moving retarget and a complete post-arrival return from read-only native
-observations. Each comparison seeds **one** native before-command checkpoint;
-the port then calculates every subsequent float/integer position, velocity,
-heading, turn/walk/idle clock and arrival. The production module does not load
-this comparison fixture. All38 retained states match exactly, including velocity
-ULPs that would differ if only the final arithmetic expression were rounded.
-The intervening native forward leg dynamically replanned and is explicitly
-excluded from direct-segment parity; collision/replanning was not implemented.
-The runnable viewer separately exercises a continuous initial command, moving
-retarget, arrival, new forward command and return using its calculated state.
+camera movement never modifies entity world position. Actual native route
+and clear-return comparisons cover63 stable processed states. Their expected
+native positions are comparison data, not runtime route steps.
+
+The native route world is opt-in, disabled at startup. In the route scope above
+and only while enabled, direct targets must remain inside the original21-cell
+corridor. The route finder may add computed intermediate waypoints outside
+that target set because the native comparison observes `(72,81)` in the first
+replanned forward route. Entity float, current cell and route index remain
+separate state.
 
 Run the complete project suite with `python tests/run_all.py`, including its
 custom-script tests and coverage floors, then `python tools/validate_evidence.py`.
@@ -126,14 +164,10 @@ not the other modes' central-80% enlarged crop. `H/J/K/L` and pan buttons move
 the camera only. Their manual 16-world-pixel step is PORT_ONLY; automatic native
 camera following is not implemented. Arrow debug nudges are disabled here.
 
-Targets outside the captured corridor are rejected. Pathfinding, collision
-avoidance, formation, other actors' simulation, combat, travel, native walk/idle
-animation and full slot-save reconstruction remain unsupported. The small
-character-generator UI image is an explicitly limited visual proxy, **not**
-native world appearance or identity proof. Corridor outlines are port input
-hints; HUD art and inventory remain the existing static PORT_ONLY previews.
-The native contract and comparison samples are preserved in
-`evidence/scenarios/slot1-rl5-movement.json`.
+The actual viewer retains GUI modes, HUD/static previews and the original
+direct-movement target behavior. `H/J/K/L` and pan buttons change only camera;
+arrow debug nudges remain disabled for RL_5. The character-generator image
+remains a limited visual proxy, not native world appearance or identity proof.
 
 ### PORT_ONLY viewport pan in other modes
 

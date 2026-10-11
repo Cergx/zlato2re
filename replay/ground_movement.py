@@ -1,23 +1,16 @@
-"""Executable slot1/RL_5 direct-segment movement, not the debug Player.
+"""Executable slot1/RL_5 movement with bounded native route replanning.
 
-The scenario pins the native player-record/entity-ID join. Only captured
-traversed cells are admitted as targets; no pathfinding, collision avoidance,
-formation, actor animation or automatic camera following is implemented.
-The native clock, turn-before-walk phase, anisotropic profile, float32 steps
-and nearest segment-stop rule come from the action-4 consumer and observation.
+Commands remain limited to captured traversed cells. The optional frozen-world
+occupancy control exercises native computed southwest replanning, not NPC AI,
+general collision recovery, formation or automatic camera following.
 """
 from dataclasses import dataclass
 import json
 import math
 from pathlib import Path
-import struct
-
+from ground_routes import NativeRouteWorld, UnsupportedRoute, _float32
 
 CELL_SIZE = (12, 9)
-
-
-def _float32(value):
-    return struct.unpack('<f', struct.pack('<f', value))[0]
 
 
 def load_scenario():
@@ -30,8 +23,8 @@ def load_scenario():
             or reference['player_index'] != scenario['party_slot']
             or reference['entity_id'] != scenario['controlled_entity_id']
             or scenario['client_selected_entity_id'] != scenario['controlled_entity_id']
-            or scenario['native_command']['path_count'] != 1
-            or scenario['native_command']['path_cells'] != [
+            or scenario['native_command']['route_initialized'] != 1
+            or scenario['native_command']['observed_route_prefix'] != [
                 scenario['native_command']['destination_cell']]):
         raise ValueError('movement scenario lacks the verified native identity/direct-path contract')
     return scenario
@@ -81,6 +74,16 @@ class GroundMovement:
         self._last_tick = None
         self._next_world = self.controlled.float_world
         self._stop_world = self.controlled.world_position
+        self.route_world = None
+        self.route = ()
+        self.route_index = 0
+        self.intermediate_target = None
+        self.route_retry = 0
+        self.current_cell = tuple(v // s for v, s in zip(
+            self.controlled.world_position, CELL_SIZE))
+        self.next_cell = self.current_cell
+        self._cell_pending = False
+        self.route_error = None
 
     @property
     def controlled(self):
@@ -124,17 +127,57 @@ class GroundMovement:
         target = world_x // CELL_SIZE[0], world_y // CELL_SIZE[1]
         if target not in self.supported_cells:
             return False
+        entity = self.controlled
+        if not self.route:
+            self.current_cell = entity.x // 12, entity.y // 9
+        if target == self.current_cell:
+            return True  # 1401FF50 leaves an already-current cell unchanged.
+        try:
+            if self.route_world is None:
+                route = [target, target]
+            else:
+                if target[0] > self.current_cell[0] or target[1] > self.current_cell[1]:
+                    raise UnsupportedRoute('occupancy control accepts southwest targets only; clear it to return')
+                route = self.route_world.plan(self.current_cell, target)
+                if route is None:
+                    self.route_error = 'Native world data rejects this destination'
+                    return False
+        except UnsupportedRoute as exc:
+            self.route_error = str(exc)
+            return False
         # 1401B504 consumes commands BEFORE ticking. Acceptance retains the
-        # published float and processed clock; it does not advance the old
-        # segment to input time or restart the timer.
+        # published float and processed clock, rather than advancing the old
+        # segment to input time or restarting the timer.
         if self._last_tick is None:
             self._last_tick = now_ms
-        entity = self.controlled
-        if target == (entity.x // 12, entity.y // 9):
-            return True  # 1401FF50 leaves an already-current cell unchanged.
         if not self.moving:
-            self.heading = 10 + 2 * self.heading  # 14020E14 idle -> walk
+            self.heading = 10 + 2 * self.heading
         self.destination = target
+        self.route = tuple(route)
+        self.route_index = 0
+        self.route_retry = 0
+        self.route_error = None
+        self._turn_target = self._select_segment()
+        delta = self._turn_target - self.heading
+        self.turning = delta != 0
+        self._turn_sign = 1 if (delta > 0) == (abs(delta) < 8) else -1
+        self.tick_ms = self.turn_tick_ms if self.turning else self.walk_tick_ms
+        self.moving = True
+        return True
+
+    def set_route_control(self, enabled):
+        """Idle-only frozen native occupancy control, not a debug actor nudge."""
+        if self.moving:
+            return False
+        self.route_world = NativeRouteWorld.load() if enabled else None
+        self.route_error = None
+        return True
+
+    def _select_segment(self):
+        self.intermediate_target = self.route[self.route_index]
+        self.route_index += 1
+        target = self.intermediate_target
+        entity = self.controlled
         target_world = target[0] * 12 + 6, target[1] * 9 + 4
         dx, dy = target_world[0] - entity.x, target_world[1] - entity.y
         assert dx or dy  # A different cell cannot have the same integer center.
@@ -165,15 +208,39 @@ class GroundMovement:
                 stop.append(int(origin + steps * velocity))
         self._stop_world = tuple(stop)
         self._next_world = tuple(_float32(p + v) for p, v in zip(start, self.velocity))
-        self._turn_target = self._direction_heading(*direction)
-        delta = self._turn_target - self.heading
-        self.turning = delta != 0
-        # Action16 first selects the default movement profile, then scales
-        # its53ms clock to34ms. Half-turn ties take the wrapped direction.
-        self._turn_sign = 1 if (delta > 0) == (abs(delta) < 8) else -1
-        self.tick_ms = self.turn_tick_ms if self.turning else self.walk_tick_ms
-        self.moving = True
-        return True
+        self.next_cell = tuple(int(v / s) for v, s in zip(self._next_world, CELL_SIZE))
+        self._cell_pending = self.next_cell != self.current_cell
+        return self._direction_heading(*direction)
+
+    def _check_route_cell(self):
+        if self.route_world is None or self.route_world.obstacle(self.next_cell) == -1:
+            return
+        if self.route_retry:
+            # 209D4's second-collision float reset is outside this observed
+            # one-replan slice. Stop explicitly, never invent a route/snap.
+            raise UnsupportedRoute('second occupied-cell recovery is not supported')
+        route = self.route_world.plan(self.current_cell, self.destination, conservative=True)
+        if route is None:
+            raise UnsupportedRoute('native route search has no supported result')
+        self.route = tuple(route)
+        self.route_index = 0
+        self.route_retry = 1
+        self._cell_pending = False
+        # 20A18 restores prefetch from the published float, calls 20444 and
+        # assigns its heading directly: no turn phase or clock reset.
+        self.heading = self._select_segment()
+
+    def _publish_step(self):
+        self.controlled.float_world = self._next_world
+        self._next_world = tuple(_float32(p + v) for p, v in zip(
+            self._next_world, self.velocity))
+        if self._cell_pending:
+            self._cell_pending = False
+            self.current_cell = self.next_cell
+        self.next_cell = tuple(int(v / s) for v, s in zip(self._next_world, CELL_SIZE))
+        self._cell_pending = self.next_cell != self.current_cell
+        if self._cell_pending:
+            self._check_route_cell()
 
     def advance(self, now_ms):
         if self._last_tick is None:
@@ -199,6 +266,18 @@ class GroundMovement:
             before = sum((target - value) ** 2 for target, value in zip(self._stop_world, previous))
             after = sum((target - value) ** 2 for target, value in zip(self._stop_world, self._next_world))
             if before < after:
+                if (self.route_index < len(self.route)
+                        and self.current_cell != self.destination):
+                    try:
+                        self.heading = self._select_segment()
+                        self._publish_step()  # 21060 commits a step in this same tick.
+                    except UnsupportedRoute as exc:
+                        self.route_error = str(exc)
+                        self.moving = False
+                        self.velocity = (0.0, 0.0)
+                        self._next_world = self.controlled.float_world
+                    changed = True
+                    continue
                 # Native idle reset restores the previous float, rather than
                 # snapping the accumulator to an invented exact cell center.
                 self.moving = False
@@ -208,16 +287,24 @@ class GroundMovement:
                 self.heading = (0, 1, 1, 1, 2, 3, 3, 3, 4, 5, 5, 5, 6, 7, 7, 7)[
                     self.heading - 10]  # 14020E64 walk -> idle
             else:
-                self.controlled.float_world = self._next_world
-                self._next_world = tuple(
-                    _float32(p + v) for p, v in zip(self._next_world, self.velocity))
+                try:
+                    self._publish_step()
+                except UnsupportedRoute as exc:
+                    self.route_error = str(exc)
+                    self.moving = False
+                    self.velocity = (0.0, 0.0)
+                    self._next_world = self.controlled.float_world
             changed = True
         return changed
 
     def status(self):
-        return ('RL_5 controlled entity %d: world %s; destination %s; %s; '
-                'camera %s (independent). Click a corridor cell again to retarget or return. '
-                'No pathfinding/collision/formation or automatic camera following.' % (
+        return ('RL_5 entity %d: world %s; destination %s; intermediate %s; %s; '
+                'camera %s (independent). %s%s' % (
                     self.controlled.entity_id, self.controlled.world_position,
-                    self.destination, 'turning' if self.turning else
-                    ('moving' if self.moving else 'idle'), self.camera))
+                    self.destination, self.intermediate_target,
+                    'turning' if self.turning else ('moving' if self.moving else 'idle'),
+                    self.camera,
+                    'Frozen native occupancy control; southwest replanning only. '
+                    if self.route_world is not None else
+                    'Captured direct corridor; click again to retarget or return. ',
+                    self.route_error or 'No NPC AI, formation or automatic following.'))
