@@ -23,7 +23,9 @@ class NativeRouteWorld:
     NEIGHBORS = ((1, 0, 10), (-1, 0, 10), (0, 1, 10), (0, -1, 10),
                  (1, -1, 14), (1, 1, 14), (-1, -1, 14), (-1, 1, 14))
 
-    def __init__(self, data, frozen_data=None):
+    def __init__(self, data, frozen_data=None, native_data=None):
+        if frozen_data is not None and native_data is not None:
+            raise ValueError('choose frozen or captured native occupancy, not both')
         terrain = data['terrain_patch']
         self.bounds = tuple(terrain['bounds'])
         self.dimensions = tuple(data['native_dimensions'])
@@ -33,11 +35,13 @@ class NativeRouteWorld:
         self.control_cell = None
         self.ignored_entity_id = data['controlled_entity_id']
         self.frozen_occupancy_enabled = frozen_data is not None
-        if frozen_data is not None:
-            self.footprint = tuple(map(tuple, frozen_data['footprint']))
-            self.control_cell = tuple(frozen_data['control_cell'])
-            self.ignored_entity_id = frozen_data['controlled_entity_id']
-            for x, y, entity_id in frozen_data['occupancy_cells']:
+        self.native_occupancy_enabled = native_data is not None
+        occupancy_data = frozen_data if frozen_data is not None else native_data
+        if occupancy_data is not None:
+            self.footprint = tuple(map(tuple, occupancy_data['footprint']))
+            self.control_cell = tuple(occupancy_data['control_cell'])
+            self.ignored_entity_id = occupancy_data['controlled_entity_id']
+            for x, y, entity_id in occupancy_data['occupancy_cells']:
                 if not self.known((x, y)):
                     raise ValueError('native occupancy fixture escapes its captured bounds')
                 if (x, y) in self.occupancy:
@@ -120,6 +124,66 @@ class NativeRouteWorld:
             raise ValueError('frozen occupancy evidence differs from the verified terrain patch')
         return cls(terrain_data, data)
 
+    @classmethod
+    def load_native_occupancy(cls, snapshot_id=None):
+        terrain_data = cls._load_terrain_data()
+        terrain = terrain_data['terrain_patch']
+        evidence = json.loads(cls._scenario_path(
+            'slot1-rl5-terrain-detours.json').read_text(encoding='utf-8'))
+        snapshot_id = snapshot_id or evidence['viewer_occupancy_snapshot_id']
+        snapshots = [snapshot for snapshot in evidence['occupancy_snapshots']
+                     if snapshot['id'] == snapshot_id]
+        if len(snapshots) != 1:
+            raise ValueError('native viewer occupancy snapshot is not unique')
+        snapshot = snapshots[0]
+        footprint = tuple(map(tuple, evidence['controlled_footprint']))
+        actors = {actor['entity_id']: tuple(actor['cell'])
+                  for actor in snapshot['actors']}
+        cells = [tuple(cell) for cell in snapshot['occupancy_cells']]
+        left, top, right, bottom = terrain['bounds']
+        expected_cells = {
+            (center[0] + dx, center[1] + dy, entity_id)
+            for entity_id, center in actors.items()
+            for dx, dy in footprint
+            if left <= center[0] + dx < right and top <= center[1] + dy < bottom
+        }
+        native_start = tuple(terrain_data['direct_route_samples'][0]['start_cell'])
+        if (evidence['schema'] != 'zlato2.rl5-terrain-detours.v1'
+                or evidence['status'] != 'PROVEN_RUNTIME'
+                or not evidence['cleanup_verified']
+                or not evidence['protected_input_signatures_unchanged']
+                or evidence['controlled_entity_id'] != 1
+                or evidence['native_dimensions'] != terrain_data['native_dimensions']
+                or evidence['terrain_patch']['bounds'] != terrain['bounds']
+                or evidence['terrain_patch']['tile_word_sha256']
+                != terrain['tile_word_sha256']
+                or len(footprint) != 9 or len(set(footprint)) != 9
+                or set(footprint) != {
+                    (dx, dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
+                or snapshot['confidence'] != 'PROVEN_RUNTIME'
+                or not snapshot['capture_kind'].startswith('raw native 26x26')
+                or len(snapshot['source_world_frame']) != 64
+                or any(c not in '0123456789abcdef'
+                       for c in snapshot['source_world_frame'])
+                or set(actors) != {1, 2, 3}
+                or any(not (0 <= x < terrain_data['native_dimensions'][0]
+                            and 0 <= y < terrain_data['native_dimensions'][1])
+                       for x, y in actors.values())
+                or actors[1] != native_start
+                or len(cells) != len(expected_cells) or len(set(cells)) != len(cells)
+                or set(cells) != expected_cells
+                or set(map(tuple, terrain['blocked_cells'])) & {
+                    (x, y) for x, y, _ in cells}):
+            raise ValueError('native occupancy snapshot is incomplete or mismatched')
+        native_data = {
+            'footprint': [list(offset) for offset in footprint],
+            'control_cell': list(actors[1]),
+            'controlled_entity_id': evidence['controlled_entity_id'],
+            'occupancy_cells': [list(cell) for cell in cells],
+        }
+        return cls(terrain_data, native_data=native_data)
+
+
     def known(self, cell):
         x, y = cell
         left, top, right, bottom = self.bounds
@@ -143,7 +207,7 @@ class NativeRouteWorld:
         return [destination, destination]
 
     def obstacle(self, cell):
-        if not self.frozen_occupancy_enabled:
+        if not (self.frozen_occupancy_enabled or self.native_occupancy_enabled):
             return -1
         for dx, dy in self.footprint:
             point = cell[0] + dx, cell[1] + dy
@@ -262,3 +326,13 @@ class NativeRouteWorld:
         # 10D38 writes its final destination without incrementing the count;
         # 20444 treats that count as the last index. Preserve the duplicate.
         return route + [destination]
+
+    def plan_southwest(self, start, destination):
+        """Use the observed native planner only while compressed legs stay SW/axis."""
+        if destination[0] > start[0] or destination[1] > start[1]:
+            raise UnsupportedRoute('indirect native routing is recovered only southwest/axis')
+        route = self.plan(start, destination)
+        if route is not None and any(
+                x > start[0] or y > start[1] for x, y in route):
+            raise UnsupportedRoute('native route leaves the recovered southwest/axis slice')
+        return route

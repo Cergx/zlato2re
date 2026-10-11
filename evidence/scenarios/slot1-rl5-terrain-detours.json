@@ -1,0 +1,191 @@
+{
+  "schema": "zlato2.rl5-terrain-detours.v1",
+  "status": "PROVEN_RUNTIME",
+  "cleanup_verified": true,
+  "protected_input_signatures_unchanged": true,
+  "controlled_entity_id": 1,
+  "native_dimensions": [100, 118],
+  "terrain_patch": {
+    "bounds": [54, 64, 80, 90],
+    "tile_word_sha256": "65bee97e071cd4a0f946b2c4500dcd1ec42b6b916520a2016f29c867e70da324"
+  },
+  "controlled_footprint": [[-1,-1],[-1,0],[-1,1],[0,-1],[0,0],[0,1],[1,-1],[1,0],[1,1]],
+  "occupancy_snapshots": [
+    {
+      "id": "movement758-detour-command",
+      "source_run": "runs/movement758-terrain-detour",
+      "source_world_frame": "ce3d7981a843ff602bc0d565a6c811573b0353594a10fa20daba44efe0074077",
+      "source_phase": "terrain-blocked-ray-detour-down",
+      "capture_kind": "registered native actor cells and independently captured 3x3 native footprints; original occupancy array bytes were not persisted",
+      "confidence": "STRONG_INFERENCE",
+      "controlled_entity_id": 1,
+      "actors": [
+        {"entity_id": 1, "cell": [73,81]},
+        {"entity_id": 2, "cell": [68,88]},
+        {"entity_id": 3, "cell": [68,79]}
+      ],
+      "occupancy_cells": [
+        [72,80,1],[73,80,1],[74,80,1],[72,81,1],[73,81,1],[74,81,1],[72,82,1],[73,82,1],[74,82,1],
+        [67,87,2],[68,87,2],[69,87,2],[67,88,2],[68,88,2],[69,88,2],[67,89,2],[68,89,2],[69,89,2],
+        [67,78,3],[68,78,3],[69,78,3],[67,79,3],[68,79,3],[69,79,3],[67,80,3],[68,80,3],[69,80,3]
+      ]
+    },
+    {
+      "id": "movement759-distinct-detour-command",
+      "source_run": "runs/movement759-terrain-detour-distinct",
+      "source_world_frame": "7aad785b204cd6c9b7491a183951e0729cf1ad4e1e53dbc3bb0f3d0e79e7fb06",
+      "source_phase": "terrain-detour-distinct-down",
+      "capture_kind": "raw native 26x26 navigation occupancy array, with registered actor IDs and footprints",
+      "confidence": "PROVEN_RUNTIME",
+      "controlled_entity_id": 1,
+      "actors": [
+        {"entity_id": 1, "cell": [73,81]},
+        {"entity_id": 2, "cell": [76,69]},
+        {"entity_id": 3, "cell": [65,74]}
+      ],
+      "occupancy_cells": [
+        [72,80,1],[73,80,1],[74,80,1],[72,81,1],[73,81,1],[74,81,1],[72,82,1],[73,82,1],[74,82,1],
+        [75,68,2],[76,68,2],[77,68,2],[75,69,2],[76,69,2],[77,69,2],[75,70,2],[76,70,2],[77,70,2],
+        [64,73,3],[65,73,3],[66,73,3],[64,74,3],[65,74,3],[66,74,3],[64,75,3],[65,75,3],[66,75,3]
+      ]
+    },
+    {
+      "id": "movement759-original-raw-command",
+      "source_run": "runs/movement759-original-raw-route",
+      "source_world_frame": "984fecf1110a7a420fcddac18a7febb5568f907109f0f0206eaebe71181472b4",
+      "source_phase": "pre-down native frame immediately before the single ground click",
+      "capture_kind": "raw native 26x26 navigation occupancy array with entity IDs; ID3 footprint clipped by the sampled right edge",
+      "confidence": "PROVEN_RUNTIME",
+      "controlled_entity_id": 1,
+      "actors": [
+        {"entity_id": 1, "cell": [73,81]},
+        {"entity_id": 2, "cell": [76,76]},
+        {"entity_id": 3, "cell": [80,78]}
+      ],
+      "occupancy_cells": [
+        [72,80,1],[73,80,1],[74,80,1],[72,81,1],[73,81,1],[74,81,1],[72,82,1],[73,82,1],[74,82,1],
+        [75,75,2],[76,75,2],[77,75,2],[75,76,2],[76,76,2],[77,76,2],[75,77,2],[76,77,2],[77,77,2],
+        [79,77,3],[79,78,3],[79,79,3]
+      ]
+    }
+  ],
+  "viewer_occupancy_snapshot_id": "movement759-distinct-detour-command",
+  "route_observations": [
+    {
+      "label": "iteration758-terrain-blocked-ray",
+      "source_run": "runs/movement758-terrain-detour",
+      "capture_manifest_status": "NOT_RUN / PREREQUISITE_FAILED: script compared against a terrain-only candidate after the route had already been captured",
+      "accepted_native_command": true,
+      "start_cell": [73,81],
+      "target_cell": [58,68],
+      "terrain_target_passable": true,
+      "terrain_only_direct_ray_clear": false,
+      "terrain_only_prior_candidate_route": [[60,70],[58,68],[58,68]],
+      "occupancy_snapshot_id": "movement758-detour-command",
+      "native_route_buffer": [[70,76],[62,72],[58,68],[58,68]],
+      "native_post_command": {
+        "position": [858,703],
+        "previous_float": [858.7138061523438,703.8921508789062],
+        "current_cell": [71,78],
+        "destination": [58,68],
+        "route_remaining_index": 2,
+        "route_next_cell": [71,77],
+        "action": 4,
+        "tick_ms": 53,
+        "tick_clock": 77885
+      },
+      "occupancy_limit": "The raw occupancy array for this run was not persisted. The recorded entity cells plus the independently captured native 3x3 footprint reconstruct a candidate occupancy map; it reproduces the native route but is STRONG_INFERENCE, not a raw-grid proof."
+    },
+    {
+      "label": "iteration759-occupancy-driven-detour",
+      "source_run": "runs/movement759-terrain-detour-distinct",
+      "capture_manifest_status": "COMPLETED_SLOT1MOVE",
+      "accepted_native_command": true,
+      "start_cell": [73,81],
+      "target_cell": [55,70],
+      "terrain_target_passable": true,
+      "terrain_only_direct_ray_clear": true,
+      "occupancy_snapshot_id": "movement759-distinct-detour-command",
+      "native_route_buffer": [[61,76],[55,70],[55,70]],
+      "native_post_command": {
+        "position": [854,724],
+        "previous_float": [854.5149536132812,724.4108276367188],
+        "current_cell": [71,80],
+        "destination": [55,70],
+        "route_remaining_index": 1,
+        "route_next_cell": [70,80],
+        "action": 4,
+        "tick_ms": 53,
+        "tick_clock": 105814
+      },
+      "native_arrival": {
+        "position": [667,635],
+        "float_world": [667.8336181640625,635.6351318359375],
+        "current_cell": [55,70],
+        "destination": [55,70],
+        "action": 0,
+        "route_buffer": [[61,76],[55,70],[55,70]],
+        "camera_fields": [176,277,44,69]
+      },
+      "route_cause": "The terrain-only direct ray is clear; the captured ID2/ID3 occupancy makes the native planner choose an indirect route."
+    },
+    {
+      "label": "iteration759-original-target-raw-occupancy",
+      "source_run": "runs/movement759-original-raw-route",
+      "capture_manifest_status": "COMPLETED_SLOT1MOVE",
+      "accepted_native_command": true,
+      "start_cell": [73,81],
+      "target_cell": [58,68],
+      "terrain_target_passable": true,
+      "terrain_only_direct_ray_clear": false,
+      "terrain_only_prior_candidate_route": [[60,70],[58,68],[58,68]],
+      "occupancy_snapshot_id": "movement759-original-raw-command",
+      "native_route_buffer": [[60,70],[58,68],[58,68]],
+      "native_post_command": {
+        "position": [853,715],
+        "previous_float": [853.660400390625,715.015380859375],
+        "current_cell": [71,79],
+        "destination": [58,68],
+        "route_remaining_index": 1,
+        "route_next_cell": [70,79],
+        "active_path_cells": [[60,70]],
+        "action": 4,
+        "tick_ms": 53,
+        "tick_clock": 81631
+      },
+      "native_arrival": {
+        "position": [703,617],
+        "float_world": [703.9987182617188,617.4845581054688],
+        "current_cell": [58,68],
+        "destination": [58,68],
+        "action": 0,
+        "route_buffer": [[60,70],[58,68],[58,68]],
+        "camera_fields": [176,278,44,69]
+      },
+      "route_comparison": "The port planner given this run's raw occupancy frame calculates the native route. The earlier iteration758 native buffer was captured with different actor positions; its raw occupancy grid was not persisted, so reconstructing its obstacle map remains STRONG_INFERENCE rather than exact-input parity."
+    }
+  ],
+  "limits": [
+    "The runnable viewer uses the immutable complete native occupancy snapshot movement759-distinct-detour-command; it does not simulate or refresh NPC movement.",
+    "Only the captured 26x26 terrain patch and its one-cell endpoint safety border are supported. A partial actor footprint at the patch edge is recorded for evidence, but route checks that require cells outside the patch fail closed.",
+    "Iteration758's route buffer is a valid native observation, but that run's occupancy grid was not persisted; its 3x3 occupancy reconstruction remains STRONG_INFERENCE, not exact-input parity.",
+    "The two iteration759 raw occupancy captures have independent native route buffers and arrivals that the recovered calculation reproduces. No general NPC AI, formation behavior, collision recovery, or unrestricted pathfinding is claimed."
+  ],
+  "derived_from": [
+    "evidence/scenarios/slot1-rl5-terrain-routing.json",
+    "evidence/scenarios/slot1-rl5-route-world.json",
+    "runs/movement758-terrain-detour/commands.json",
+    "runs/movement758-terrain-detour/samples.json",
+    "runs/movement758-terrain-detour/runtime-observation.json",
+    "runs/movement759-terrain-detour-distinct/commands.json",
+    "runs/movement759-terrain-detour-distinct/world-frames.json",
+    "runs/movement759-terrain-detour-distinct/arrivals.json",
+    "runs/movement759-terrain-detour-distinct/samples.json",
+    "runs/movement759-terrain-detour-distinct/runtime-observation.json",
+    "runs/movement759-original-raw-route/commands.json",
+    "runs/movement759-original-raw-route/world-frames.json",
+    "runs/movement759-original-raw-route/arrivals.json",
+    "runs/movement759-original-raw-route/samples.json",
+    "runs/movement759-original-raw-route/runtime-observation.json"
+  ]
+}

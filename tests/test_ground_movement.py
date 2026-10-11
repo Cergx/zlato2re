@@ -7,7 +7,7 @@ import unittest
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(_ROOT, 'replay'))
 from ground_movement import Entity, GroundMovement
-from ground_routes import UnsupportedRoute
+from ground_routes import NativeRouteWorld, UnsupportedRoute
 
 
 class TestGroundMovement(unittest.TestCase):
@@ -156,6 +156,77 @@ class TestGroundMovement(unittest.TestCase):
         self.assertTrue(control.set_route_control(True))
         self.assertTrue(control.route_world.frozen_occupancy_enabled)
         self.assertEqual(control.route_world.occupancy[control.route_world.control_cell], 3)
+
+    def test_native_indirect_routes_use_captured_occupancy_and_calculate_arrivals(self):
+        with open(os.path.join(_ROOT, 'evidence', 'scenarios',
+                               'slot1-rl5-terrain-detours.json'), encoding='utf-8') as stream:
+            evidence = json.load(stream)
+        snapshots = {item['id']: item for item in evidence['occupancy_snapshots']}
+        samples = [
+            item for item in evidence['route_observations']
+            if item.get('native_arrival')
+            and snapshots[item['occupancy_snapshot_id']]['confidence'] == 'PROVEN_RUNTIME'
+        ]
+        self.assertGreaterEqual(len(samples), 2)
+        for sample in samples:
+            with self.subTest(route=sample['label']):
+                native_world = NativeRouteWorld.load_native_occupancy(
+                    sample['occupancy_snapshot_id'])
+                self.assertTrue(native_world.native_occupancy_enabled)
+                self.assertFalse(native_world.frozen_occupancy_enabled)
+                route = native_world.plan_southwest(
+                    tuple(sample['start_cell']), tuple(sample['target_cell']))
+                self.assertEqual([list(cell) for cell in route],
+                                 sample['native_route_buffer'])
+
+                movement = GroundMovement(use_native_occupancy=True)
+                movement.route_world = native_world
+                movement.supported_cells = native_world.target_cells
+                x, y = sample['target_cell']
+                self.assertTrue(movement.command_screen(
+                    x * 12 + 6 - movement.camera[0],
+                    y * 9 + 4 - movement.camera[1], 0))
+                self.assertEqual([list(cell) for cell in movement.route],
+                                 sample['native_route_buffer'])
+                intermediate_targets = [movement.intermediate_target]
+                now = 0
+                for _ in range(300):
+                    now += movement.tick_ms + 1
+                    movement.advance(now)
+                    if movement.intermediate_target != intermediate_targets[-1]:
+                        intermediate_targets.append(movement.intermediate_target)
+                    if not movement.moving:
+                        break
+                self.assertFalse(movement.moving)
+                self.assertEqual(intermediate_targets,
+                                 [tuple(cell) for cell in sample['native_route_buffer'][:-1]])
+                arrival = sample['native_arrival']
+                self.assertEqual(list(movement.controlled.world_position),
+                                 arrival['position'])
+                self.assertEqual(list(movement.controlled.float_world),
+                                 arrival['float_world'])
+                self.assertEqual(movement.destination, tuple(sample['target_cell']))
+                self.assertEqual(movement.camera, (176, 294))
+
+        native_world = NativeRouteWorld.load_native_occupancy()
+        with self.assertRaises(UnsupportedRoute):
+            native_world.plan_southwest((73, 81), (74, 82))
+
+    def test_captured_native_occupancy_rejects_occupied_target_and_keeps_synthetic_control_separate(self):
+        movement = GroundMovement(use_native_occupancy=True)
+        self.assertTrue(movement.route_world.native_occupancy_enabled)
+        self.assertFalse(movement.route_world.frozen_occupancy_enabled)
+        occupied = (76, 69)
+        self.assertFalse(movement.command_screen(
+            occupied[0] * 12 + 6 - movement.camera[0],
+            occupied[1] * 9 + 4 - movement.camera[1], 0))
+        self.assertIsNone(movement.destination)
+        self.assertFalse(movement.moving)
+        self.assertTrue(movement.set_route_control(True))
+        self.assertTrue(movement.route_world.frozen_occupancy_enabled)
+        self.assertFalse(movement.route_world.native_occupancy_enabled)
+        self.assertTrue(movement.set_route_control(False))
+        self.assertTrue(movement.route_world.native_occupancy_enabled)
 
     def test_requested_short_destination_stops_before_captured_route_arrival(self):
         short = GroundMovement()

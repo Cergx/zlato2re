@@ -55,65 +55,67 @@ that case unsupported and retains its last supported display, not native parity.
 Native audio/linked-object cleanup, Server VM execution, and player/quest/save
 state effects are not implemented by this presentation model.
 
-### Native-supported RL_5 movement with terrain-backed direct routes
+### Native-supported RL_5 movement with terrain and snapshot-backed routes
 
 ```text
 python -m replay.input_play --play rl_5 --output runs/<run-id>/movement
 ```
 
 This mode initializes the measured slot1/RL_5 scenario, not a general save
-loader. Native Server player record 0 identifies registered entity **1**;
-the Client selected-entity ID independently joins that same reference.
-`ground_movement.GroundMovement` owns its floating world position and destination.
-It does not use the debug `Player.step()` path or move an image in screen space.
+loader. Native Server player record 0 identifies registered entity **1**; the
+Client selected-entity ID independently joins that same reference.
+`ground_movement.GroundMovement` owns its floating world position and
+destination. It does not use the debug `Player.step()` path or move an image
+in screen space.
 
-Normal RL_5 movement now accepts terrain-clear target cells within the captured
-26×26 native tile patch, with a one-cell safety border excluded from endpoints.
-The viewer outlines those cells, but an outlined target is not a promise that a
-route exists: every command is checked from the controlled entity's current
-world cell against the captured native terrain, and only a clear direct ray is
-accepted. The resulting native route buffer contains the target and its
-duplicate final destination. The original 21-cell list is no longer the
-normal-command allowlist.
+Terrain comes from the verified 26×26 tile patch `[54,64,80,90]`. The
+`movement759-distinct-detour-command` occupancy snapshot supplies the native
+actor IDs and their clipped 3×3 footprints. Normal play checks both terrain
+and that fixed occupancy map. Direct clear rays remain supported in all four
+diagonal quadrants. If an otherwise direct ray is blocked, the mapped native
+ordered-queue route search and waypoint compression are used only when the
+resulting route stays southwest or on an axis. The fixed route buffer and
+duplicate terminal destination follow the observed native layout.
 
-The terrain sample covers 676 cells at `[54,64,80,90]`; its blocked flag comes
-from the native world-grid query (`0x100 << ((x & 1) + 2 * (y & 1))`). Direct
-diagonal quadrants: southeast start command, northwest retarget while moving,
-then northeast and southwest commands after arrival. A blocked terrain
-destination is refused without changing the actor. Unknown terrain outside the
-patch is refused. Screen-to-world conversion uses the independent camera
-origin; the recorded camera stayed at `[176,294]` while the native entity
-reached distinct positions.
+The snapshot-backed indirect command `(73,81)->(55,70)` calculates
+`[(61,76),(55,70),(55,70)]`, matching its independent raw native route and
+arrival capture. The viewer calculates the queue, route, intermediate
+targets, timing and floating-point position updates from terrain, occupancy
+and the requested destination; route and position samples are validation
+data only. Camera origin remains separate from entity position for
+screen-to-world commands. The viewer highlights the terrain patch and shows
+the route to the controlled entity's actual world cell.
 
-`evidence/scenarios/slot1-rl5-terrain-routing.json` contains terrain and
-independent native route/arrival observations. Runtime code uses its captured
-bounds and blocked-cell set; it calculates direct-ray decisions and position
-updates, never feeds recorded routes or positions back as movement input. The
-actual `GroundMovement` controller still uses the recovered tick, turn,
-velocity and float-position rules.
+This is a bounded, static-world route contract, not general pathfinding.
+Indirect routes whose destination moves north/east or whose compressed legs
+leave the southwest/axis slice are rejected. The old
+`(73,81)->(58,68)` iteration758 route remains an inference under reconstructed
+occupancy: its raw occupancy frame was not retained. A later raw native
+capture for the same target has different actor positions and matches the
+calculated route for that captured state; it does not retroactively prove the
+old frame. Unknown terrain, blocked terrain, unsupported occupancy bounds and
+unknown route cases are rejected.
 
-Native terrain supports indirect paths too, but the recovered model does not
-yet match them: for `(73,81)->(58,68)` the native route used
-`[(70,76),(62,72),(58,68),(58,68)]`, while the prior port candidate differed.
-Normal gameplay therefore rejects that indirect route instead of applying a
-conventional planner or claiming native parity. No pathfinding is used for
-normal movement.
+The button **Enable frozen synthetic occupancy control (SW routes only)**
+loads the separate `evidence/scenarios/slot1-rl5-route-world.json` fixture,
+including an explicit synthetic ID3 control. It is distinct from normal play
+and must not be interpreted as a naturally observed NPC. Normal gameplay
+does not simulate NPC movement, collision response, formation or following.
+The optional control retains the separately exercised synthetic replanning
+contract; disable it before ordinary movement.
 
-The button **Enable frozen native occupancy control (SW routes only)** loads
-the separate `evidence/scenarios/slot1-rl5-route-world.json` synthetic
-occupancy input. It records the 9-cell ID1 footprint and an explicit synthetic
-ID3 control at `(73,79)`, not a naturally observed NPC. Normal terrain-direct
-commands do not load or consult that frozen occupancy. This optional test
-control retains the separately exercised bounded southwest replanning route;
-disable it before ordinary direct movement.
+Other visibility branches, dynamic occupancy changes, the full native route
+planner, collision dynamics, formation, other actor simulation, camera
+following, native animation and save loading remain unsupported. Terrain and
+occupancy marks are visual aids; movement changes the entity's world position
+rather than nudging its sprite.
 
-The frozen test-control route model is not general pathfinding parity: other
-native visibility branches and planner modes, dynamic actors, route-buffer
-full, repeated occupancy recovery (including the second-retry float reset),
-collision dynamics, formation, other actor simulation, camera following,
-native animation and save loading remain unsupported. Terrain and occupancy
-marks are visual aids; movement changes the entity's world position rather
-than nudging its sprite.
+`evidence/scenarios/slot1-rl5-terrain-routing.json`,
+`slot1-rl5-terrain-detours.json` and `slot1-rl5-route-comparison.json`
+provide independent terrain, native occupancy, route and arrival
+observations. Frozen-control comparisons remain separate from normal
+gameplay; neither evidence file feeds recorded routes or position samples into
+the movement controller.
 
 `slot1-rl5-route-comparison.json` remains independent regression data for the
 frozen occupancy control, never route/position input. It records native seeds

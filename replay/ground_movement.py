@@ -1,7 +1,8 @@
-"""Executable slot1/RL_5 movement with terrain-checked native direct routes.
+"""Executable slot1/RL_5 movement with bounded native terrain/occupancy routes.
 
-Only observed clear direct rays in the captured terrain patch are normal
-commands. Frozen synthetic occupancy replanning remains an optional test mode.
+Normal gameplay uses a captured native occupancy snapshot and supports direct
+routes plus the recovered southwest/axis indirect-route slice. Frozen synthetic
+occupancy remains a separate optional control.
 """
 from dataclasses import dataclass
 import json
@@ -50,14 +51,17 @@ class Entity:
 class GroundMovement:
     """One registered controlled entity with an independent view origin."""
 
-    def __init__(self):
+    def __init__(self, use_native_occupancy=False):
         self.scenario = load_scenario()
+        self.use_native_occupancy = use_native_occupancy
         entity_id = self.scenario['controlled_entity_id']
         self.party = {self.scenario['party_slot']: entity_id}
         self.entities = {entity_id: Entity(entity_id, tuple(self.scenario['initial_world']))}
         self.selected_slot = self.scenario['party_slot']
         self.camera = tuple(self.scenario['camera_origin'])
-        self.route_world = NativeRouteWorld.load()
+        self.route_world = (
+            NativeRouteWorld.load_native_occupancy() if use_native_occupancy
+            else NativeRouteWorld.load())
         self.supported_cells = self.route_world.target_cells
         timing = self.scenario['command_timing']
         self.walk_tick_ms = self.scenario['tick_ms']
@@ -141,11 +145,20 @@ class GroundMovement:
             if self.route_world.frozen_occupancy_enabled:
                 if target[0] > self.current_cell[0] or target[1] > self.current_cell[1]:
                     raise UnsupportedRoute(
-                        'frozen occupancy control accepts southwest targets only; disable it to return')
+                        'frozen synthetic occupancy control accepts southwest targets only')
                 route = self.route_world.plan(self.current_cell, target)
                 if route is None:
-                    self.route_error = 'Frozen native world inputs reject this destination'
+                    self.route_error = 'Frozen synthetic world inputs reject this destination'
                     return False
+            elif self.route_world.native_occupancy_enabled:
+                route = self.route_world.direct_route(self.current_cell, target)
+                if route is None:
+                    route = self.route_world.plan_southwest(
+                        self.current_cell, target)
+                    if route is None:
+                        self.route_error = (
+                            'Captured native terrain and occupancy reject this destination')
+                        return False
             else:
                 route = self.route_world.direct_route(self.current_cell, target)
                 if route is None:
@@ -176,12 +189,13 @@ class GroundMovement:
         return True
 
     def set_route_control(self, enabled):
-        """Idle-only synthetic occupancy control; normal terrain routing stays independent."""
+        """Idle-only synthetic occupancy control, separate from captured gameplay."""
         if self.moving:
             return False
         self.route_world = (
-            NativeRouteWorld.load_frozen_occupancy() if enabled
-            else NativeRouteWorld.load())
+            NativeRouteWorld.load_frozen_occupancy() if enabled else
+            NativeRouteWorld.load_native_occupancy() if self.use_native_occupancy else
+            NativeRouteWorld.load())
         self.route_error = None
         return True
 
@@ -225,14 +239,18 @@ class GroundMovement:
         return self._direction_heading(*direction)
 
     def _check_route_cell(self):
-        if (not self.route_world.frozen_occupancy_enabled
+        if (not (self.route_world.frozen_occupancy_enabled
+                 or self.route_world.native_occupancy_enabled)
                 or self.route_world.obstacle(self.next_cell) == -1):
             return
         if self.route_retry:
             # 209D4's second-collision float reset is outside this observed
             # one-replan slice. Stop explicitly, never invent a route/snap.
             raise UnsupportedRoute('second occupied-cell recovery is not supported')
-        route = self.route_world.plan(self.current_cell, self.destination, conservative=True)
+        route = (
+            self.route_world.plan(self.current_cell, self.destination, conservative=True)
+            if self.route_world.frozen_occupancy_enabled else
+            self.route_world.plan_southwest(self.current_cell, self.destination))
         if route is None:
             raise UnsupportedRoute('native route search has no supported result')
         self.route = tuple(route)
@@ -311,14 +329,18 @@ class GroundMovement:
         return changed
 
     def status(self):
+        mode = (
+            'Frozen synthetic occupancy control; southwest routes only. '
+            if self.route_world.frozen_occupancy_enabled else
+            'Fixed captured native occupancy snapshot; NPCs do not move; '
+            'indirect routes are limited to the recovered southwest/axis slice. '
+            if self.route_world.native_occupancy_enabled else
+            'Captured terrain patch; only clear direct rays are enabled. ')
         return ('RL_5 entity %d: world %s; destination %s; intermediate %s; %s; '
                 'camera %s (independent). %s%s' % (
                     self.controlled.entity_id, self.controlled.world_position,
                     self.destination, self.intermediate_target,
                     'turning' if self.turning else ('moving' if self.moving else 'idle'),
-                    self.camera,
-                    'Frozen synthetic occupancy control; southwest replanning only. '
-                    if self.route_world.frozen_occupancy_enabled else
-                    'Captured terrain patch; only clear direct rays are enabled. ',
+                    self.camera, mode,
                     self.route_error or
-                    'Indirect detours, NPC AI, formation and following are unsupported.'))
+                    'Non-southwest indirect routes, dynamic NPC simulation, formation and following are unsupported.'))

@@ -326,7 +326,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     movement = None
     if scene.name.casefold() == 'rl_5':
         from ground_movement import GroundMovement
-        movement = GroundMovement()
+        movement = GroundMovement(use_native_occupancy=True)
     if port_only_mode:
         from interaction import REACH
         steps = (REACH + 24) // Player.STEP
@@ -381,7 +381,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             raise ValueError('captured dialogue-clear fixture disagrees with evidence')
 
     root = tkinter.Tk()
-    suffix = (' [NATIVE-SUPPORTED MOVEMENT / TERRAIN-RAY ROUTES]' if movement is not None else
+    suffix = (' [NATIVE-SUPPORTED TERRAIN/OCCUPANCY MOVEMENT]' if movement is not None else
               ' [PORT_ONLY]' if port_only_mode else
               ' [RECORD_BACKED / LIMITED]' if dialogue_pages else '')
     root.title('zlato2re port viewer — ' + scene.name + suffix)
@@ -400,13 +400,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         tkinter.Label(
             root,
             text=('NATIVE-SUPPORTED RL_5 MOVEMENT: left-click outlined, passable cells '
-                  'inside the sampled 26×26 terrain patch. Only unobstructed direct '
-                  'terrain rays are enabled; indirect routes are rejected. Commands '
-                  'retarget while moving and may return after arrival. Entity 1 turns '
-                  'at 34 ms, walks at 53 ms and retains its 71 ms idle-clock phase. '
-                  'H/J/K/L pan the camera only. Frozen synthetic occupancy and '
-                  'southwest replanning are a separate test control. No NPC AI, '
-                  'formation or following; actor art and HUD remain previews.'),
+                  'inside the sampled 26×26 terrain patch. Direct routes are checked '
+                  'against terrain and one immutable native occupancy snapshot; '
+                  'indirect routing is limited to the recovered southwest/axis slice. '
+                  'Commands retarget while moving and may return after arrival. Entity 1 '
+                  'turns at 34 ms, walks at 53 ms and retains its 71 ms idle-clock phase. '
+                  'H/J/K/L pan the camera only. Frozen synthetic occupancy is a separate '
+                  'test control. NPCs do not move; formation and following are unsupported. '
+                  'Actor art and HUD remain previews.'),
             wraplength=max(260, frame_width)).pack()
     if port_only_mode:
         status_label = tkinter.Label(
@@ -989,7 +990,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             else:
                 overlay_y = img.height - 20
             overlay = (
-                'GROUND MOVE — terrain cell targets; direct rays only / HJKL pan / Q quit'
+                'GROUND MOVE — terrain/fixed occupancy; bounded SW routes / HJKL pan / Q quit'
                 if movement is not None else
                 'PORT_ONLY/UNSUPPORTED — arrows: debug step / h j k l: pan view / Run: approach / Q: quit'
                 if port_only_mode else
@@ -1181,8 +1182,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 text='Wait for arrival before changing world inputs. ' + movement.status())
             return
         route_control_button.configure(text=(
-            'Clear occupancy control (allow direct return)' if enabled else
-            'Enable frozen native occupancy control (SW routes only)'))
+            'Disable frozen synthetic occupancy control' if enabled else
+            'Enable frozen synthetic occupancy control (SW routes only)'))
         refresh()
     def movement_tick():
         import time
@@ -1209,7 +1210,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     viewport_controls.pack()
     if movement is not None:
         route_control_button = tkinter.Button(
-            root, text='Enable frozen native occupancy control (SW routes only)',
+            root, text='Enable frozen synthetic occupancy control (SW routes only)',
             command=toggle_route_control)
         route_control_button.pack(before=label)
     if port_only_mode:
