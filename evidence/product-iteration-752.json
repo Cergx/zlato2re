@@ -1,0 +1,49 @@
+{
+  "schema": "zlato2.product-iteration.v1",
+  "iteration": 752,
+  "milestone": "A progress-logged, file-gated disposable runtime runner passed reset, launched the exact disposable game, and validated Client.dll plus one stable GX-Class window. One direct SetForegroundWindow call failed; the game was stopped before screenshot-dependent input.",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "fresh eight-iteration authorization; iteration 1 of 8, stopped early with seven unused",
+    "scope": "Fresh screenshot-gated slot8/post-click observation. No pre-displayed-row watch-then-click, no AttachThreadInput or notification interaction, and no reply-row input."
+  },
+  "implementation": {
+    "product_code_changed": false,
+    "runtime_save_changed": false,
+    "game_process_launched": true,
+    "game_identity_validated": true,
+    "screenshot_captured": false,
+    "game_input_sent": false,
+    "reply_row_clicked": false,
+    "instrumentation": "none"
+  },
+  "verification": {
+    "method": "Run-scoped progress manifest plus exact-path process validation, project disposable reset, HKCU restoration, and post-run process inventories.",
+    "run_manifest": "runs/iteration752-slot8-postclick/runtime-observation.json",
+    "observed": {
+      "disposable_reset_before": "reset=true; baseline_hashes_match=true; external_writes=false",
+      "launcher_pid": 20720,
+      "game_pid": 23172,
+      "game_executable": "runtime/disposable/work/game/GoldenLand.exe",
+      "client_dll_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+      "stable_window": "GoldenLand v1.3 (Apr 19 2004 10:44:02), class GX-Class, 1024x768 client",
+      "foreground_before_hwnd": 1442628,
+      "set_foreground_window_return": false,
+      "foreground_after_hwnd": 1442628,
+      "stop_reason": "One direct focus attempt failed; no retry, screenshot, or input."
+    },
+    "runtime_artifacts": [
+      "runs/iteration752-slot8-postclick/runtime-artifacts/dxwnd/dxwnd.ini",
+      "runs/iteration752-slot8-postclick/runtime-artifacts/dxwnd/dxwnd.gui.log"
+    ],
+    "cleanup": "The exact validated game and DXWnd PIDs exited. HKCU restore errors were empty; disposable reset returned baseline_hashes_match=true and external_writes=false. Post-run GoldenLand.exe and dxwnd.exe inventories both reported no_match. The run manifest records cleanup_ok=true, no remaining work-root processes, and path checks disjoint from the three configured immutable roots."
+  },
+  "finding": {
+    "classification": "SAFE_STOP_DIRECT_FOREGROUND_NOT_ACQUIRED",
+    "confidence": "High that game identity was validated, no screenshot or game input occurred, and cleanup passed. The cause of SetForegroundWindow failure is unknown.",
+    "failure_pivot": "This is a second materially equivalent focus-gate failure after iteration 743. Stop the runtime route rather than retrying focus or interacting with the foreground owner.",
+    "immutable_inputs": "Run and disposable-work destinations were path-checked as disjoint from configured authoritative and legacy roots; no content fingerprint was performed in this iteration.",
+    "playable_boundary": "No grounded alternate native playable-spine implementation was identified. Native reply submission remains OPEN; no reply behavior or UI state is inferred."
+  },
+  "batch_next": "Stop this fresh batch at 1 of 8. Do not automatically extend or retry this focus route. Resume only with a materially different, evidence-grounded playable route; native reply submission remains OPEN."
+}
