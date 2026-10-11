@@ -1,0 +1,41 @@
+{
+  "schema": "zlato2.product-iteration.v1",
+  "iteration": 751,
+  "milestone": "Stopped the fresh eight-iteration batch after two stalled prelaunch attempts of a screenshot-gated slot8/post-click observation. No GoldenLand or DXWnd process was launched; disposable runtime cleanup was verified.",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "batch": "fresh eight-iteration authorization; iteration 1 of 8, stopped early",
+    "scope": "One bounded post-click transition route with a direct SetForegroundWindow-only focus method; no AttachThreadInput, notification interaction, pre-displayed-row watch-then-click, or reply-row input."
+  },
+  "implementation": {
+    "product_code_changed": false,
+    "runtime_save_changed": false,
+    "game_input_sent": false,
+    "reply_row_clicked": false,
+    "instrumentation": "none",
+    "runtime_process_launched": false
+  },
+  "verification": {
+    "method": "Run-scoped service observations plus project process-inventory CLI before/after service stop and after disposable reset.",
+    "attempts": [
+      "Full configured immutable-root fingerprint did not complete; the experiment-owned runner service was stopped before game launch.",
+      "A path-boundary-guarded attempt produced no manifest or screenshot and did not launch the game or DXWnd; exact prelaunch blocking point remains unknown."
+    ],
+    "process_inventory_runs": [
+      "runs/20261011T004407.349369Z-e14919d7 (GoldenLand.exe: no_match)",
+      "runs/20261011T004407.509233Z-f680ab1e (dxwnd.exe: no_match)",
+      "runs/20261011T011506.634848Z-cb11db43 (GoldenLand.exe: no_match)",
+      "runs/20261011T011506.804130Z-f99cd44c (dxwnd.exe: no_match)",
+      "runs/20261011T011838.202102Z-c1e7e629 (GoldenLand.exe: no_match)",
+      "runs/20261011T011838.360192Z-00d3f113 (dxwnd.exe: no_match)"
+    ],
+    "cleanup": "Both experiment-owned runner services were stopped. python -m automation.disposable reset returned reset=true, baseline_hashes_match=true, external_writes=false. Post-reset inventory found no GoldenLand/DXWnd. No reversible instrumentation was armed. The runner's registry snapshot is read-only and no game process was launched."
+  },
+  "finding": {
+    "classification": "FRESH_BATCH_STOPPED_AFTER_TWO_PRELAUNCH_STALLS",
+    "confidence": "High for no game input/process and verified disposable baseline cleanup; cause of the prelaunch stalls is unknown.",
+    "immutable_inputs": "Run and disposable-work destinations were path-checked as disjoint from configured immutable roots. The full content fingerprint was not completed; no runtime process launched and no script path targets an immutable root.",
+    "playable_boundary": "No screenshot-dependent route was reached. Native reply submission remains OPEN. No evidence supports an alternate native movement or interaction implementation without inventing semantics."
+  },
+  "batch_next": "Stop this batch at 1/8 with seven slots unused. Do not repeat the same runtime route until a concrete prelaunch cause is understood and fixed. No automatic extension."
+}
