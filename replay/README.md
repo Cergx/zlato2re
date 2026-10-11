@@ -78,6 +78,22 @@ integer world `(882,733)` to `(690,625)`; the final float remains
 match the port's integer and floating positions. This comparison aligns actor
 ticks, not mouse/network/frame latency.
 
+Positions are calculated, not replayed from those samples. `command_screen()`
+converts the requested destination to a cell center and derives velocity from
+the current entity position and recovered profile; `advance()` performs
+float32 accumulation and the recovered arrival-distance check. Neither reads
+`native_samples` or `native_arrival`. The frozen native positions are expected
+results in `tests/test_ground_movement.py`; their processed clocks select when
+to compare, not where to place the entity. A separate short-destination test
+checks that a different admitted target stops before the recorded route does.
+
+Run the complete project suite with `python tests/run_all.py`, including its
+custom-script tests and coverage floors, then `python tools/validate_evidence.py`.
+Suite regressions use distinct module names (`test_person_script_corpus`,
+`test_script_parser_contract`, `test_shader_script_corpus`) to avoid colliding
+with the standalone scripts under `replay/` during unittest discovery. Their
+existing assertions and coverage floors are retained.
+
 Default scale is 1; `--scale 2` reduces the display while preserving the world
 coordinate transform. The world viewport is 1024x720 inside a 1024x768 frame,
 not the other modes' central-80% enlarged crop. `H/J/K/L` and pan buttons move

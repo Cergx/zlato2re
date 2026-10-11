@@ -50,6 +50,25 @@ class TestGroundMovement(unittest.TestCase):
                 self.assertFalse(world.moving)
                 self.assertEqual(world.controlled.world_position, (882, 733))
 
+    def test_requested_short_destination_stops_before_captured_route_arrival(self):
+        short = GroundMovement()
+        captured = GroundMovement()
+        # A different admitted cell exercises destination-derived velocity
+        # and arrival; replaying the captured (57,69) route cannot satisfy it.
+        self.assertTrue(short.command_screen(694, 430, 0))
+        self.assertEqual(short.destination, (72, 80))
+        self.assertTrue(captured.command_screen(514, 331, 0))
+        now = short.tick_ms * 10 + 1
+        short.advance(now)
+        captured.advance(now)
+        self.assertFalse(short.moving)
+        self.assertEqual((short.controlled.x // 12, short.controlled.y // 9), (72, 80))
+        self.assertTrue(captured.moving)
+        self.assertNotEqual(short.controlled.world_position, captured.controlled.world_position)
+        arrived = short.controlled.float_world
+        short.advance(10000)
+        self.assertEqual(short.controlled.float_world, arrived)
+
     def test_native_processed_ticks_match_world_and_float_positions(self):
         world = GroundMovement()
         self.assertTrue(world.command_screen(514, 331, 0))
