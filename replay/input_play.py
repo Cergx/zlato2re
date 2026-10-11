@@ -159,18 +159,19 @@ def compose(scene, player, sprite, scale=1, debug=False,
 
 
 def compose_movement_view(scene, movement, sprite, scale=1):
-    """Native-sized world viewport; corridor outlines are PORT_ONLY input hints."""
+    """Compose the observed terrain patch and independent controlled entity."""
     from PIL import Image, ImageDraw
     world = compose(scene, movement.controlled, sprite, scale=1)
     draw = ImageDraw.Draw(world)
     for column, row in movement.supported_cells:
         x, y = column * 12, row * 9
-        draw.rectangle((x, y, x + 11, y + 8), outline=(70, 170, 170))
-    if movement.route_world is not None:
-        # PORT_ONLY hints for actual world-input cells, not invented NPC art.
+        draw.rectangle((x, y, x + 11, y + 8), outline=(54, 136, 106))
+    if movement.route_world.frozen_occupancy_enabled:
+        # Separate PORT_ONLY synthetic ID3 occupancy control.
         for column, row in movement.route_world.occupancy:
             x, y = column * 12, row * 9
             draw.rectangle((x, y, x + 11, y + 8), outline=(230, 90, 70))
+    if movement.route:
         points = [movement.controlled.world_position]
         points += [(column * 12 + 6, row * 9 + 4)
                    for column, row in movement.route[max(0, movement.route_index - 1):-1]]
@@ -380,7 +381,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             raise ValueError('captured dialogue-clear fixture disagrees with evidence')
 
     root = tkinter.Tk()
-    suffix = (' [NATIVE-SUPPORTED MOVEMENT / BOUNDED ROUTES]' if movement is not None else
+    suffix = (' [NATIVE-SUPPORTED MOVEMENT / TERRAIN-RAY ROUTES]' if movement is not None else
               ' [PORT_ONLY]' if port_only_mode else
               ' [RECORD_BACKED / LIMITED]' if dialogue_pages else '')
     root.title('zlato2re port viewer — ' + scene.name + suffix)
@@ -398,12 +399,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     if movement is not None:
         tkinter.Label(
             root,
-            text=('NATIVE-SUPPORTED RL_5 MOVEMENT: left-click an outlined captured '
-                  'corridor cell again to retarget or return. Entity 1 turns at 34 ms, '
-                  'walks at 53 ms and retains its 71 ms idle-clock phase. '
-                  'H/J/K/L pan the camera only. The frozen occupancy control '
-                  'enables bounded southwest replanning; clear it before returning. '
-                  'No NPC AI, formation or following. Actor art and HUD remain previews.'),
+            text=('NATIVE-SUPPORTED RL_5 MOVEMENT: left-click outlined, passable cells '
+                  'inside the sampled 26×26 terrain patch. Only unobstructed direct '
+                  'terrain rays are enabled; indirect routes are rejected. Commands '
+                  'retarget while moving and may return after arrival. Entity 1 turns '
+                  'at 34 ms, walks at 53 ms and retains its 71 ms idle-clock phase. '
+                  'H/J/K/L pan the camera only. Frozen synthetic occupancy and '
+                  'southwest replanning are a separate test control. No NPC AI, '
+                  'formation or following; actor art and HUD remain previews.'),
             wraplength=max(260, frame_width)).pack()
     if port_only_mode:
         status_label = tkinter.Label(
@@ -986,7 +989,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             else:
                 overlay_y = img.height - 20
             overlay = (
-                'GROUND MOVE — left click outlined corridor / HJKL: camera only / Q: quit'
+                'GROUND MOVE — terrain cell targets; direct rays only / HJKL pan / Q quit'
                 if movement is not None else
                 'PORT_ONLY/UNSUPPORTED — arrows: debug step / h j k l: pan view / Run: approach / Q: quit'
                 if port_only_mode else
@@ -1172,7 +1175,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 text='Unsupported target: no command sent. ' + movement.status())
 
     def toggle_route_control():
-        enabled = movement.route_world is None
+        enabled = not movement.route_world.frozen_occupancy_enabled
         if not movement.set_route_control(enabled):
             viewport_status_label.configure(
                 text='Wait for arrival before changing world inputs. ' + movement.status())
@@ -1181,7 +1184,6 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             'Clear occupancy control (allow direct return)' if enabled else
             'Enable frozen native occupancy control (SW routes only)'))
         refresh()
-
     def movement_tick():
         import time
         if state['done']:

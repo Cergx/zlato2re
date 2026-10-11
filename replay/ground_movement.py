@@ -1,8 +1,7 @@
-"""Executable slot1/RL_5 movement with bounded native route replanning.
+"""Executable slot1/RL_5 movement with terrain-checked native direct routes.
 
-Commands remain limited to captured traversed cells. The optional frozen-world
-occupancy control exercises native computed southwest replanning, not NPC AI,
-general collision recovery, formation or automatic camera following.
+Only observed clear direct rays in the captured terrain patch are normal
+commands. Frozen synthetic occupancy replanning remains an optional test mode.
 """
 from dataclasses import dataclass
 import json
@@ -58,7 +57,8 @@ class GroundMovement:
         self.entities = {entity_id: Entity(entity_id, tuple(self.scenario['initial_world']))}
         self.selected_slot = self.scenario['party_slot']
         self.camera = tuple(self.scenario['camera_origin'])
-        self.supported_cells = frozenset(map(tuple, self.scenario['supported_target_cells']))
+        self.route_world = NativeRouteWorld.load()
+        self.supported_cells = self.route_world.target_cells
         timing = self.scenario['command_timing']
         self.walk_tick_ms = self.scenario['tick_ms']
         self.idle_tick_ms = timing['idle_tick_ms']
@@ -74,7 +74,6 @@ class GroundMovement:
         self._last_tick = None
         self._next_world = self.controlled.float_world
         self._stop_world = self.controlled.world_position
-        self.route_world = None
         self.route = ()
         self.route_index = 0
         self.intermediate_target = None
@@ -126,6 +125,12 @@ class GroundMovement:
         world_x, world_y = self.screen_to_world(x, y)
         target = world_x // CELL_SIZE[0], world_y // CELL_SIZE[1]
         if target not in self.supported_cells:
+            if not self.route_world.known(target):
+                self.route_error = 'Target lies outside the captured terrain patch'
+            elif target in self.route_world.terrain:
+                self.route_error = 'Native terrain marks this destination blocked'
+            else:
+                self.route_error = 'Target is inside the terrain safety border'
             return False
         entity = self.controlled
         if not self.route:
@@ -133,14 +138,19 @@ class GroundMovement:
         if target == self.current_cell:
             return True  # 1401FF50 leaves an already-current cell unchanged.
         try:
-            if self.route_world is None:
-                route = [target, target]
-            else:
+            if self.route_world.frozen_occupancy_enabled:
                 if target[0] > self.current_cell[0] or target[1] > self.current_cell[1]:
-                    raise UnsupportedRoute('occupancy control accepts southwest targets only; clear it to return')
+                    raise UnsupportedRoute(
+                        'frozen occupancy control accepts southwest targets only; disable it to return')
                 route = self.route_world.plan(self.current_cell, target)
                 if route is None:
-                    self.route_error = 'Native world data rejects this destination'
+                    self.route_error = 'Frozen native world inputs reject this destination'
+                    return False
+            else:
+                route = self.route_world.direct_route(self.current_cell, target)
+                if route is None:
+                    self.route_error = (
+                        'Native terrain requires an indirect route; route detours are unsupported')
                     return False
         except UnsupportedRoute as exc:
             self.route_error = str(exc)
@@ -166,10 +176,12 @@ class GroundMovement:
         return True
 
     def set_route_control(self, enabled):
-        """Idle-only frozen native occupancy control, not a debug actor nudge."""
+        """Idle-only synthetic occupancy control; normal terrain routing stays independent."""
         if self.moving:
             return False
-        self.route_world = NativeRouteWorld.load() if enabled else None
+        self.route_world = (
+            NativeRouteWorld.load_frozen_occupancy() if enabled
+            else NativeRouteWorld.load())
         self.route_error = None
         return True
 
@@ -213,7 +225,8 @@ class GroundMovement:
         return self._direction_heading(*direction)
 
     def _check_route_cell(self):
-        if self.route_world is None or self.route_world.obstacle(self.next_cell) == -1:
+        if (not self.route_world.frozen_occupancy_enabled
+                or self.route_world.obstacle(self.next_cell) == -1):
             return
         if self.route_retry:
             # 209D4's second-collision float reset is outside this observed
@@ -304,7 +317,8 @@ class GroundMovement:
                     self.destination, self.intermediate_target,
                     'turning' if self.turning else ('moving' if self.moving else 'idle'),
                     self.camera,
-                    'Frozen native occupancy control; southwest replanning only. '
-                    if self.route_world is not None else
-                    'Captured direct corridor; click again to retarget or return. ',
-                    self.route_error or 'No NPC AI, formation or automatic following.'))
+                    'Frozen synthetic occupancy control; southwest replanning only. '
+                    if self.route_world.frozen_occupancy_enabled else
+                    'Captured terrain patch; only clear direct rays are enabled. ',
+                    self.route_error or
+                    'Indirect detours, NPC AI, formation and following are unsupported.'))

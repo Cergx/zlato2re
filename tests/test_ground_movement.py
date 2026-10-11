@@ -59,6 +59,104 @@ class TestGroundMovement(unittest.TestCase):
                 self.assertFalse(world.moving)
                 self.assertEqual(world.controlled.world_position, (882, 733))
 
+
+    def test_native_terrain_patch_calculates_direct_routes_and_arrivals(self):
+        with open(os.path.join(_ROOT, 'evidence', 'scenarios',
+                               'slot1-rl5-terrain-routing.json'), encoding='utf-8') as stream:
+            native = json.load(stream)
+        world = GroundMovement()
+        for sample in native['direct_route_samples']:
+            with self.subTest(sample=sample['label']):
+                route = world.route_world.direct_route(
+                    tuple(sample['start_cell']), tuple(sample['target_cell']))
+                self.assertEqual([list(cell) for cell in route],
+                                 sample['route_buffer'])
+
+        for sample in native['direct_route_samples']:
+            if 'arrived_float' not in sample or sample.get('retargeted_while_moving'):
+                continue
+            movement = GroundMovement()
+            movement.controlled.float_world = tuple(sample['start_float'])
+            movement._next_world = tuple(sample['start_float'])
+            movement.current_cell = tuple(sample['start_cell'])
+            movement.next_cell = tuple(sample['start_cell'])
+            movement._stop_world = movement.controlled.world_position
+            x, y = sample['target_cell']
+            self.assertTrue(movement.command_screen(
+                x * 12 + 6 - movement.camera[0],
+                y * 9 + 4 - movement.camera[1], 0))
+            movement.advance(30000)
+            self.assertEqual(
+                list(movement.controlled.float_world), sample['arrived_float'])
+            self.assertEqual(
+                list(movement.controlled.world_position), sample['arrived_position'])
+            self.assertEqual(movement.camera, (176, 294))
+
+        retarget = native['direct_route_samples'][1]
+        moving = GroundMovement()
+        moving.controlled.float_world = tuple(retarget['start_float'])
+        moving._next_world = tuple(retarget['start_float'])
+        moving.current_cell = tuple(retarget['start_cell'])
+        moving.next_cell = tuple(retarget['start_cell'])
+        moving._stop_world = moving.controlled.world_position
+        moving.route = ((76, 84), (76, 84))
+        moving.route_index = 1
+        moving.destination = (76, 84)
+        moving.heading = 20
+        moving.tick_ms = moving.walk_tick_ms
+        moving._last_tick = 100
+        moving.moving = True
+        before = moving.controlled.float_world, moving.tick_clock
+        x, y = retarget['target_cell']
+        self.assertTrue(moving.command_screen(
+            x * 12 + 6 - moving.camera[0],
+            y * 9 + 4 - moving.camera[1], 1000))
+        self.assertEqual(moving.destination, tuple(retarget['target_cell']))
+        self.assertEqual([list(cell) for cell in moving.route], retarget['route_buffer'])
+        self.assertEqual((moving.controlled.float_world, moving.tick_clock), before)
+
+    def test_native_terrain_rejects_blocked_destinations_and_unmatched_detours(self):
+        with open(os.path.join(_ROOT, 'evidence', 'scenarios',
+                               'slot1-rl5-terrain-routing.json'), encoding='utf-8') as stream:
+            native = json.load(stream)
+        blocked = GroundMovement()
+        blocked_target = tuple(native['blocked_destination_control']['target_cell'])
+        x, y = blocked_target
+        self.assertFalse(blocked.command_screen(
+            x * 12 + 6 - blocked.camera[0],
+            y * 9 + 4 - blocked.camera[1], 0))
+        self.assertIsNone(blocked.destination)
+        self.assertFalse(blocked.moving)
+        self.assertEqual(blocked.controlled.world_position, (882, 733))
+
+        detour = GroundMovement()
+        sample = native['observed_but_unsupported_detour']
+        start, target = tuple(sample['start_cell']), tuple(sample['target_cell'])
+        self.assertTrue(detour.route_world.terrain_clear(target))
+        self.assertFalse(detour.route_world.visible(start, target, conservative=False))
+        x, y = target
+        self.assertFalse(detour.command_screen(
+            x * 12 + 6 - detour.camera[0],
+            y * 9 + 4 - detour.camera[1], 0))
+        self.assertIsNone(detour.destination)
+        self.assertFalse(detour.moving)
+        self.assertEqual(detour.controlled.world_position, (882, 733))
+
+    def test_normal_terrain_routing_excludes_frozen_occupancy_control(self):
+        normal = GroundMovement()
+        self.assertFalse(normal.route_world.frozen_occupancy_enabled)
+        self.assertEqual(normal.route_world.occupancy, {})
+        target = (58, 69)
+        self.assertTrue(normal.command_screen(
+            target[0] * 12 + 6 - normal.camera[0],
+            target[1] * 9 + 4 - normal.camera[1], 0))
+        self.assertEqual(list(normal.route), [(58, 69), (58, 69)])
+
+        control = GroundMovement()
+        self.assertTrue(control.set_route_control(True))
+        self.assertTrue(control.route_world.frozen_occupancy_enabled)
+        self.assertEqual(control.route_world.occupancy[control.route_world.control_cell], 3)
+
     def test_requested_short_destination_stops_before_captured_route_arrival(self):
         short = GroundMovement()
         captured = GroundMovement()

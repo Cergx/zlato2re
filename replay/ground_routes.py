@@ -23,44 +23,128 @@ class NativeRouteWorld:
     NEIGHBORS = ((1, 0, 10), (-1, 0, 10), (0, 1, 10), (0, -1, 10),
                  (1, -1, 14), (1, 1, 14), (-1, -1, 14), (-1, 1, 14))
 
-    def __init__(self, data):
-        self.bounds = tuple(data['bounds'])
+    def __init__(self, data, frozen_data=None):
+        terrain = data['terrain_patch']
+        self.bounds = tuple(terrain['bounds'])
         self.dimensions = tuple(data['native_dimensions'])
-        self.terrain = frozenset(map(tuple, data['terrain_blocked_cells']))
+        self.terrain = frozenset(map(tuple, terrain['blocked_cells']))
         self.occupancy = {}
-        for x, y, entity_id in data['occupancy_cells']:
-            if not self.known((x, y)):
-                raise ValueError('native occupancy fixture escapes its captured bounds')
-            if (x, y) in self.occupancy:
-                raise ValueError('duplicate cell in native occupancy fixture')
-            self.occupancy[x, y] = entity_id
-        self.footprint = tuple(map(tuple, data['footprint']))
-        self.control_cell = tuple(data['control_cell'])
+        self.footprint = ()
+        self.control_cell = None
         self.ignored_entity_id = data['controlled_entity_id']
+        self.frozen_occupancy_enabled = frozen_data is not None
+        if frozen_data is not None:
+            self.footprint = tuple(map(tuple, frozen_data['footprint']))
+            self.control_cell = tuple(frozen_data['control_cell'])
+            self.ignored_entity_id = frozen_data['controlled_entity_id']
+            for x, y, entity_id in frozen_data['occupancy_cells']:
+                if not self.known((x, y)):
+                    raise ValueError('native occupancy fixture escapes its captured bounds')
+                if (x, y) in self.occupancy:
+                    raise ValueError('duplicate cell in native occupancy fixture')
+                self.occupancy[x, y] = entity_id
+        left, top, right, bottom = self.bounds
+        self.target_cells = frozenset(
+            (x, y) for x in range(left + 1, right - 1)
+            for y in range(top + 1, bottom - 1)
+            if (x, y) not in self.terrain)
+
+    @staticmethod
+    def _scenario_path(name):
+        return Path(__file__).resolve().parents[1] / 'evidence/scenarios' / name
+
+    @classmethod
+    def _load_terrain_data(cls):
+        data = json.loads(cls._scenario_path(
+            'slot1-rl5-terrain-routing.json').read_text(encoding='utf-8'))
+        terrain = data['terrain_patch']
+        bounds = terrain['bounds']
+        blocked = list(map(tuple, terrain['blocked_cells']))
+        if (data['schema'] != 'zlato2.rl5-terrain-routing.v1'
+                or data['status'] != 'PROVEN_RUNTIME'
+                or not data['cleanup_verified']
+                or not data['protected_input_signatures_unchanged']
+                or data['controlled_entity_id'] != 1
+                or data['native_dimensions'] != [100, 118]
+                or bounds != [54, 64, 80, 90]
+                or terrain['cell_count'] != (bounds[2] - bounds[0]) * (bounds[3] - bounds[1])
+                or len(blocked) != 28
+                or len(blocked) != len(set(blocked))
+                or any(not (bounds[0] <= x < bounds[2]
+                            and bounds[1] <= y < bounds[3]) for x, y in blocked)
+                or terrain['tile_word_sha256']
+                != '65bee97e071cd4a0f946b2c4500dcd1ec42b6b916520a2016f29c867e70da324'):
+            raise ValueError('terrain-routing evidence lacks complete native terrain coverage')
+        directions = set()
+        for sample in data['direct_route_samples']:
+            start, target = sample['start_cell'], sample['target_cell']
+            if (not sample['accepted']
+                    or sample['route_buffer'] != [target, target]
+                    or start == target):
+                raise ValueError('terrain-routing sample is not a proven direct native route')
+            directions.add((1 if target[0] > start[0] else -1,
+                            1 if target[1] > start[1] else -1))
+        blocked_control = data['blocked_destination_control']
+        detour = data['observed_but_unsupported_detour']
+        if (directions != {(-1, -1), (-1, 1), (1, -1), (1, 1)}
+                or tuple(blocked_control['target_cell']) not in blocked
+                or blocked_control['accepted']
+                or detour['native_route_buffer'] == detour['prior_port_candidate_route']
+                or data['frozen_occupancy_control']['normal_gameplay_uses_frozen_occupancy']):
+            raise ValueError('terrain-routing evidence does not establish its acceptance limits')
+        return data
 
     @classmethod
     def load(cls):
-        path = Path(__file__).resolve().parents[1] / 'evidence/scenarios/slot1-rl5-route-world.json'
-        data = json.loads(path.read_text(encoding='utf-8'))
+        return cls(cls._load_terrain_data())
+
+    @classmethod
+    def load_frozen_occupancy(cls):
+        terrain_data = cls._load_terrain_data()
+        data = json.loads(cls._scenario_path(
+            'slot1-rl5-route-world.json').read_text(encoding='utf-8'))
+        terrain = terrain_data['terrain_patch']
         if (data['status'] != 'PROVEN_RUNTIME' or not data['cleanup_verified']
                 or not data['protected_input_signatures_unchanged']
                 or data['controlled_entity_id'] != 1
                 or 3 not in data['registered_occupant_ids']
                 or [*data['control_cell'], 3] not in data['occupancy_cells']
-                or data['bounds'] != [54, 64, 80, 90]
-                or data['native_dimensions'] != [100, 118]
-                or len(data['footprint']) != 9 or len(set(map(tuple, data['footprint']))) != 9
+                or data['bounds'] != terrain['bounds']
+                or data['native_dimensions'] != terrain_data['native_dimensions']
+                or set(map(tuple, data['terrain_blocked_cells']))
+                != set(map(tuple, terrain['blocked_cells']))
+                or len(data['footprint']) != 9
+                or len(set(map(tuple, data['footprint']))) != 9
                 or set(map(tuple, data['terrain_blocked_cells'])) & {
                     (x, y) for x, y, _ in data['occupancy_cells']}):
-            raise ValueError('route world lacks verified native identity/control/cleanup')
-        return cls(data)
+            raise ValueError('frozen occupancy evidence differs from the verified terrain patch')
+        return cls(terrain_data, data)
 
     def known(self, cell):
         x, y = cell
         left, top, right, bottom = self.bounds
         return left <= x < right and top <= y < bottom
 
+    def terrain_clear(self, cell):
+        x, y = cell
+        if x <= 0 or y <= 0 or x >= self.dimensions[0] or y >= self.dimensions[1]:
+            raise UnsupportedRoute('route reaches an unsupported world edge')
+        if not self.known(cell):
+            raise UnsupportedRoute('terrain outside captured native terrain patch is unknown')
+        return cell not in self.terrain
+
+    def direct_route(self, start, destination):
+        if not self.known(start):
+            raise UnsupportedRoute('current actor cell is outside captured native terrain')
+        if not self.terrain_clear(destination):
+            return None
+        if not self.visible(start, destination, conservative=False):
+            return None
+        return [destination, destination]
+
     def obstacle(self, cell):
+        if not self.frozen_occupancy_enabled:
+            return -1
         for dx, dy in self.footprint:
             point = cell[0] + dx, cell[1] + dy
             if not self.known(point):
@@ -71,15 +155,7 @@ class NativeRouteWorld:
         return -1
 
     def clear(self, cell):
-        x, y = cell
-        left, top, right, bottom = self.bounds
-        if x <= 0 or y <= 0 or x >= self.dimensions[0] or y >= self.dimensions[1]:
-            raise UnsupportedRoute('route reaches an unsupported world edge')
-        if not left <= x < right or not top <= y < bottom:
-            raise UnsupportedRoute('terrain outside captured native terrain patch is unknown')
-        if cell in self.terrain or self.obstacle(cell) != -1:
-            return False
-        return True
+        return self.terrain_clear(cell) and self.obstacle(cell) == -1
 
     def visible(self, start, end, conservative):
         dx, dy = end[0] - start[0], end[1] - start[1]

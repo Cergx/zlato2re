@@ -252,7 +252,7 @@
   ],
   "limits": [
     "Frozen occupancy and terrain patch, not NPC movement or full-scene reconstruction.",
-    "Normal command targets remain the original21 cells.",
+    "This optional synthetic occupancy input is never loaded in normal terrain-direct gameplay; see slot1-rl5-terrain-routing.json.",
     "Conservative replanning supports southwest and axis rays only; other directions are rejected explicitly.",
     "No distant search, unknown terrain traversal, repeated-collision recovery or alternate native planner modes."
   ]
