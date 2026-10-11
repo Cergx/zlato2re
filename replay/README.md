@@ -18,22 +18,26 @@ python -m replay.input_play --smoke --output runs/<run-id>/playable-smoke
 The viewer resolves immutable archives through `automation.host_paths` and
 opens `l1_3` at scale 7 by default (`--scale` adjusts for smaller displays).
 It renders resource-backed actors with the port player sprite. “Replay initial
-captured Kotar checkpoint” shows the initial type-12 page. The “Select captured
-reply: Я слушаю.” control advances only along the observed `0x3551` edge to
-phrase `0x31A7`; selecting the recorded `0x31AD` reply advances to the
-`0x31B3` phrase. Its verified `0x31B4` reply (“И я - один из этих трех да?”)
-now advances to phrase `0x52`; only that selected reply is exposed on stage 2.
-The successful lifetime-preflight capture, paired raw records, screenshot hashes,
-and resource-text identity are preserved in
+captured Kotar checkpoint” shows the initial type-12 page. The
+“Calculate supported CScript reply for 0x3551” control evaluates the compiled
+`l1_3.p1_kotar.d1.age.cs` graph from the page's `LastPhrase=0x40A2` and
+`LastAnswer=0x3551` inputs. It calculates phrase `0x31A7` and reply keys
+`0x3AAD` / `0x31AD`; the output keys are checked against the independent native
+stage-1 record before display. That captured ID2 record anchors only the
+existing viewer cache; native record-ID generation is not emulated.
+
+The calculated output uses exact SDB text for the phrase and replies. The
+recorded `0x31AD` selection then advances to phrase `0x31B3`; its verified
+`0x31B4` reply (“И я - один из этих трех да?”) advances to phrase `0x52`.
+Those later edges remain captured checkpoint playback; only the selected
+stage-2 reply is exposed. The screenshot-gated stage-2 capture, paired raw
+records, screenshot hashes, and resource-text identity are preserved in
 `evidence/scenarios/kotar-stage2-selection.json`. Earlier failed visibility
-attempts remain in `startup-kotar.json` as historical branch evidence and do not
-authorize this edge. The final page omits `0x31B7` / `0x3AAD` replies.
-The viewer remains `RECORD_BACKED / LIMITED`: advancing pages is checkpoint
-playback, not native dialogue-VM execution or quest/world-state mutation.
-The captured name “Вертас” is a fixture substitution, not player-identity proof.
-Altered selected keys, destination keys, unverified edges, or inconsistent
-stage-2 records/timing are rejected. `D` replays the initial page;
-“Quit viewer” (or `Q`) exits.
+attempts remain historical branch evidence and do not authorize that edge. The
+final page omits `0x31B7` / `0x3AAD` replies. The captured name “Вертас” remains
+a fixture substitution, not player-identity proof. Altered keys, unverified
+edges, or inconsistent stage-2 records/timing are rejected. `D` replays the
+initial page; “Quit viewer” (or `Q`) exits.
 
 Captured incoming pages now pass through `interaction.DialoguePresentation`.
 Within this one presentation scope, an unchanged record ID updates the cache
@@ -52,21 +56,30 @@ viewer's empty `None` seed is explicitly PORT_ONLY. Nonzero phrase / zero
 replies takes the content path; zero phrase / nonzero replies is known not to
 clear but its content semantics remain unsupported. The portable state marks
 that case unsupported and retains its last supported display, not native parity.
-Native audio/linked-object cleanup, Server VM execution, and player/quest/save
-state effects are not implemented by this presentation model.
+Native audio/linked-object cleanup, general Server VM execution, and
+player/quest/save state effects remain unimplemented.
 
-### Compiled dialogue-container links (not dialogue execution)
+### Bounded compiled CScript dialogue execution
 
-`cs_reader.read_cs()` now applies the proven Phase-C link rewrite for tags
-0–20, 48–50. Flat fields map valid indices (including index 0) to node-reference
+`cs_reader.read_cs()` applies the proven Phase-C link rewrite for tags 0–20,
+48–50. Flat fields map valid indices (including index 0) to node-reference
 tuples and normalize `0xFFFFFFFF` to zero. Tag 48's ordered `+0x18..+0x38`
-children stop at raw zero or `0xFFFFFFFF` without changing the terminator or
-later slots. Out-of-range indices are reported rather than dereferenced.
+children stop at raw zero or `0xFFFFFFFF`; out-of-range indices are reported.
 
-This exposes linked container structure only: payload fields remain unnamed,
-and the reader does not evaluate CScript commands, select SDB keys or generate
-type-12 records. The runnable dialogue path remains record-backed checkpoint
-playback until those execution contracts are recovered.
+`cs_dialogue.evaluate_supported_dialogue()` walks the l1_3 Kotar graph from
+node 0 using the supported tag-49 continuation, tag-7 equality branches, and
+convergent tag-50 wrappers. It calculates the phrase/reply keys for the
+observed `LastPhrase=0x40A2`, `LastAnswer=0x3551` case. Unknown state,
+commands, node types, cycles, and non-convergent operations fail closed.
+`D_PlaySound` and the `Kotar_povtor` write are recognized but not applied.
+This is a single supported graph slice, not a general Server VM.
+
+The generated keys and SDB text are independent of the native Type-12 record.
+The viewer compares keys to the captured stage-1 record before showing the
+calculated page; the captured ID2 bytes are used only to anchor the existing
+presentation-cache sequence. Native record-ID generation, audio, and the
+unobserved state-write effect remain unsupported. Subsequent reply edges still
+use verified captured checkpoints.
 
 ### Native-supported RL_5 movement with terrain and snapshot-backed routes
 

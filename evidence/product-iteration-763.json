@@ -1,0 +1,51 @@
+{
+  "milestone": {
+    "iteration": 763,
+    "status": "IMPLEMENTED_VERIFIED",
+    "authorization": "Continuous project-work authorization persisted in AUTONOMOUS_RE_STATE.md.",
+    "playable_behavior": "The l1_3 viewer calculates the supported first Kotar dialogue transition from the parsed compiled CScript graph and resolves generated phrase/reply keys to exact SDB text. It does not display captured Type12 text for this calculated page."
+  },
+  "contract": {
+    "input": "The viewer supplies the observed source checkpoint state LastPhrase=0x40A2 and selected LastAnswer=0x3551 to the parsed l1_3.p1_kotar.d1.age.cs graph.",
+    "calculation": "Starting at node0, the bounded evaluator follows tag-49 continuation, tag-7 equality branches and convergent tag-50 wrappers. D_Say produces phrase 0x31A7; D_Answer produces 0x3AAD and 0x31AD. Exact phrase/reply text is resolved through the level SDB.",
+    "independent_native_comparison": "Calculated keys match the independently observed iteration762 native Host Type12 record ID2: phrase 0x31A7 and replies 0x3AAD/0x31AD. The captured ID2 record is used only as an existing DialoguePresentation lifecycle/cache anchor after the generated keys pass comparison; its content is not used to populate the generated page.",
+    "unsupported_effects": "D_PlaySound and the Kotar_povtor assignment are recognized and reported but not executed. Native record-ID generation, audio, state mutation, general CScript, arbitrary dialogue choices and the later captured checkpoint edges are not implemented. Unknown predicates, commands, node forms, cycles and non-convergent wrappers fail closed."
+  },
+  "integration": {
+    "code": [
+      "replay/cs_dialogue.py",
+      "replay/input_play.py",
+      "replay/interaction.py"
+    ],
+    "documentation": "replay/README.md",
+    "test_guard": "tests/run_all.py records a floor of four for the new behavioral test module and raises existing dialogue/movement/render floors to their observed suite counts without excluding or weakening tests.",
+    "regressions": "tests/test_cscript_dialogue_subset.py checks the compiled graph against the independent native stage-1 keys and rejects unknown state, unknown command and missing required dialogue state. Existing dialogue viewer page regressions remain covered."
+  },
+  "actual_viewer": {
+    "dialogue_smoke": "runs/iteration763-cscript-viewer/smoke-summary.json",
+    "calculated_stage1": {
+      "path": "runs/iteration763-cscript-viewer/calculated-stage1.png",
+      "sha256": "e54147d15aabc81ddcad357edddc72d99f3593f25bd97a8e7fae1375e2a1d986"
+    },
+    "observed_modes": [
+      "Initial captured l1_3 checkpoint displayed.",
+      "Calculated CScript stage-1 page displayed with exact generated phrase and reply content.",
+      "Later stage-2 and final phrase remained captured checkpoint edges.",
+      "Captured clear, inventory preview and read-only save browser still opened.",
+      "Separate RL_5 mode opened with its native-supported terrain/occupancy movement title, independent camera status and controlled entity world position; no movement or dialogue behavior was changed by this compatibility smoke."
+    ],
+    "rl5_compatibility_capture": {
+      "path": "runs/iteration763-cscript-viewer/rl5-viewer-start.png",
+      "sha256": "6010adbe613189af4b1b8ece6bb01bd1c9be2b2f50e3ef253481a3597a0ef865",
+      "result": "Tk viewer smoke completed with errors=[]; actual screenshot was visually inspected."
+    }
+  },
+  "verification": {
+    "focused": "python tests/test_cscript_dialogue_subset.py: 4 tests passed; python tests/test_dialogue_viewer_pages.py: 2 tests passed.",
+    "cli_render": "python -m replay.input_play --smoke --output runs/iteration763-cscript-viewer/render-smoke l1_3: captured checkpoint render smoke passed.",
+    "project_suite": "python tests/run_all.py: 271 tests passed after recording the new test floor; no failures.",
+    "automation_suite": "python -m unittest discover -s automation -p \"test_*.py\": 21 tests passed.",
+    "evidence_validation": "python tools/validate_evidence.py: 1101 evidence files, 0 failures."
+  },
+  "scope_limit": "This is a bounded executable dialogue transition, not a playable general dialogue engine: the initiating LastAnswer is checkpoint-backed, arbitrary choice selection is not exposed, later dialogue edges remain captured, and native audio/state-write effects are unsupported. RL_5 movement, dialogue lifecycle, HUD, inventory preview and save browser remain separate existing viewer surfaces."
+}

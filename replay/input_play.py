@@ -315,8 +315,8 @@ def walk_from_outside_reach(scene, seed, direction='left'):
 
 def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
          dialogue_pages=(), port_only_seed=None, port_only_text=(),
-         levels_pak=None, scripts_pak=None, persons_pak=None):
-    """Open viewer; viewport and l93_4 interaction behavior are PORT_ONLY."""
+         levels_pak=None, scripts_pak=None, persons_pak=None, sdb_pak=None):
+    """Open viewer; dialogue execution is limited to a proven CScript slice."""
     import tkinter
     from PIL import Image, ImageDraw, ImageTk
 
@@ -344,6 +344,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             os.path.join(pak_data_dir(), 'engineres.pak'))
         static_hud_layer = render_gpanel_static_layer(
             scripts_pak, engine_resources)
+    dialogue_script_nodes = None
+    if dialogue_pages:
+        if levels_pak is None or scripts_pak is None:
+            raise ValueError('Kotar CScript playback needs level and script archives')
+        if sdb_pak is None:
+            from pak_reader import Pak
+            sdb_pak = Pak(os.path.join(pak_data_dir(), 'sdb.pak'))
+        dialogue_script_nodes = _kotar_script_nodes(scripts_pak)
     sprite = _player_sprite(engine_resources)
     if movement is not None:
         # The existing bitmap is a character-generator UI preview, not the
@@ -357,8 +365,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     viewport = {'offset': (movement.camera if movement is not None else
                            (max_view_x // 2, max_view_y // 2))}
     state = {
-        'done': False, 'dialogue_index': None, 'port_only_active': False,
-        'port_only_speaker': None, 'walking': False,
+        'done': False, 'dialogue_index': None,
+        'port_only_active': False, 'port_only_speaker': None, 'walking': False,
         'inventory_visible': False, 'inventory_panel': None,
         'global_map_window': None, 'global_map_photo': None,
         'trade_window': None, 'trade_photo': None,
@@ -383,7 +391,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     root = tkinter.Tk()
     suffix = (' [NATIVE-SUPPORTED TERRAIN/OCCUPANCY MOVEMENT]' if movement is not None else
               ' [PORT_ONLY]' if port_only_mode else
-              ' [RECORD_BACKED / LIMITED]' if dialogue_pages else '')
+              ' [CSCRIPT SLICE / CAPTURED CHECKPOINTS]' if dialogue_pages else '')
     root.title('zlato2re port viewer — ' + scene.name + suffix)
     label = tkinter.Label(root)
     if movement is not None:
@@ -421,9 +429,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     elif dialogue_pages:
         tkinter.Label(
             root,
-            text=('RECORD_BACKED / LIMITED: captured path 0x3551 -> phrase '
-                  '0x31A7, 0x31AD -> phrase 0x31B3, and 0x31B4 -> '
-                  'phrase 0x52. Further replies and VM/state effects are disabled.'),
+            text=('CALCULATED CScript slice: the observed 0x3551 selection after '
+                  'phrase 0x40A2 evaluates the compiled l1_3 graph to phrase 0x31A7 '
+                  'and replies 0x3AAD/0x31AD. Output is checked against the independent '
+                  'captured ID2 keys; captured ID2 anchors viewer cache only. Native '
+                  'record-ID generation, audio, and Kotar_povtor effects are not '
+                  'emulated. Later dialogue edges remain captured checkpoints.'),
             wraplength=max(260, frame_width)).pack()
     if static_hud_layer is not None:
         tkinter.Label(
@@ -943,15 +954,28 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         index = state['dialogue_index']
         if dialogue_reply_button is not None:
             from interaction import captured_reply_transition
-            edge = (captured_reply_transition(dialogue_pages, index)
-                    if index is not None else None)
-            if edge is None:
-                dialogue_reply_button.pack_forget()
-            else:
-                dialogue_reply_button.configure(
-                    text='Select captured reply: %s' % edge[1])
+            if index == 0:
+                if state['dialogue_error'] is not None:
+                    dialogue_reply_button.configure(
+                        text='Unsupported CScript path: %s' % state['dialogue_error'],
+                        state='disabled')
+                else:
+                    dialogue_reply_button.configure(
+                        text='Calculate supported CScript reply for 0x3551',
+                        state='normal')
                 if not dialogue_reply_button.winfo_manager():
                     dialogue_reply_button.pack(before=spell_button)
+            else:
+                edge = (captured_reply_transition(dialogue_pages, index)
+                        if index is not None else None)
+                if edge is None:
+                    dialogue_reply_button.pack_forget()
+                else:
+                    dialogue_reply_button.configure(
+                        text='Select captured reply: %s' % edge[1],
+                        state='normal')
+                    if not dialogue_reply_button.winfo_manager():
+                        dialogue_reply_button.pack(before=spell_button)
         viewport_offset = viewport['offset']
         if movement is not None:
             img = compose_world_view()
@@ -994,7 +1018,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 if movement is not None else
                 'PORT_ONLY/UNSUPPORTED — arrows: debug step / h j k l: pan view / Run: approach / Q: quit'
                 if port_only_mode else
-                'RECORD_BACKED/LIMITED — arrows: debug nudge / h j k l: pan view / D: replay Kotar / Q: quit'
+                'CSCRIPT SLICE — arrows: debug nudge / h j k l: pan / D: replay / later edges: captured / Q: quit'
                 if dialogue_pages else
                 'PORT VIEW — arrows: debug nudge / h j k l: pan view / Q: quit')
             ImageDraw.Draw(img).text(
@@ -1051,6 +1075,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         result = presentation.receive(page['record'], lambda _record: page)
         if result == 'DISPLAYED':
             state['dialogue_index'] = index
+            state['dialogue_error'] = None
         refresh()
 
     def receive_captured_clear():
@@ -1059,6 +1084,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         presentation.receive(clear_record, lambda _record: None)
         if presentation.closed:
             state['dialogue_index'] = None
+            state['dialogue_error'] = None
         refresh()
 
     def show_kotar_page():
@@ -1066,13 +1092,33 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         receive_kotar_page(0)
 
-    def select_captured_kotar_reply():
-        from interaction import captured_reply_transition
-        edge = captured_reply_transition(
-            dialogue_pages, state['dialogue_index'])
-        if edge is None:
+    def select_kotar_reply():
+        index = state['dialogue_index']
+        if index == 0:
+            try:
+                calculated = _calculated_kotar_page(
+                    levels_pak, sdb_pak, scene.name,
+                    dialogue_script_nodes, dialogue_pages[0])
+                expected_keys = tuple(dialogue_pages[1]['keys'])
+                if tuple(calculated['keys']) != expected_keys:
+                    raise ValueError(
+                        'calculated keys differ from independent captured ID2')
+                result = presentation.receive(
+                    dialogue_pages[1]['record'], lambda _record: calculated)
+                if result != 'DISPLAYED':
+                    raise ValueError('viewer cache rejected the calculated page anchor')
+            except ValueError as exc:
+                state['dialogue_error'] = str(exc)
+                refresh()
+                return
+            state['dialogue_index'] = 1
+            state['dialogue_error'] = None
+            refresh()
             return
-        receive_kotar_page(edge[0])
+        from interaction import captured_reply_transition
+        edge = captured_reply_transition(dialogue_pages, index)
+        if edge is not None:
+            receive_kotar_page(edge[0])
 
     def toggle_inventory():
         if state['walking']:
@@ -1223,8 +1269,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             command=show_kotar_page).pack()
         if dialogue_pages:
             dialogue_reply_button = tkinter.Button(
-                root, text='Select captured reply',
-                command=select_captured_kotar_reply)
+                root, text='Calculate supported CScript reply for 0x3551',
+                command=select_kotar_reply)
             tkinter.Button(
                 root, text='Feed captured incoming CLEAR (lifecycle only; not a reply)',
                 command=receive_captured_clear).pack()
@@ -1312,6 +1358,56 @@ def _validated_stage2_capture(capture):
                        for h in hits)):
         raise ValueError('stage-2 paired records lack temporal association')
     return source, target
+
+
+_KOTAR_CSCRIPT_RESOURCE = (
+    'scripts\\dialogs\\l1_1\\l1_3.p1_kotar.d1.age.cs')
+
+
+def _kotar_script_nodes(pak_scripts):
+    """Load the closed Tier-A graph used by the bounded Kotar evaluator."""
+    from cs_reader import read_cs
+    parsed = read_cs(pak_scripts.read(_KOTAR_CSCRIPT_RESOURCE))
+    if (parsed['tier'] != 'A' or parsed['end'] != parsed['size']
+            or parsed['out_of_range_links']):
+        raise ValueError('Kotar CScript graph is not a closed Tier-A stream')
+    return parsed['nodes']
+
+
+def _calculated_kotar_page(pak_levels, pak_sdb, level, nodes, source_page):
+    """Calculate one supported Kotar output page from state and CScript nodes."""
+    from cs_dialogue import evaluate_supported_dialogue
+    from interaction import dialogue_content_for_keys
+
+    if level.lower() != 'l1_3' or nodes is None:
+        raise ValueError('supported Kotar CScript graph is unavailable')
+    source_keys = source_page.get('keys', ())
+    selected = source_page.get('selected_reply_key')
+    if len(source_keys) < 2 or selected is None:
+        raise ValueError('source checkpoint lacks phrase/reply state')
+    phrase_key = int(source_keys[0])
+    selected_key = int(selected, 0) if isinstance(selected, str) else int(selected)
+    if selected_key not in [int(key) for key in source_keys[1:]]:
+        raise ValueError('selected reply is not offered by the source checkpoint')
+    result = evaluate_supported_dialogue(
+        nodes, {'LastPhrase': phrase_key, 'LastAnswer': selected_key})
+    keys = [result['phrase_key'], *result['reply_keys']]
+    rows = dialogue_content_for_keys(
+        pak_levels, pak_sdb, level, keys[0], keys[1:])
+    if len(rows) != len(keys) or any(row[2] is None for row in rows):
+        raise ValueError('calculated CScript keys did not resolve to exact SDB text')
+    speakers = {row[0] for row in rows}
+    if len(speakers) != 1:
+        raise ValueError('calculated dialogue keys resolved inconsistent speakers')
+    return {
+        'title': 'calculated from compiled Kotar CScript',
+        'speaker': next(iter(speakers)),
+        'lines': [row[2] for row in rows],
+        'keys': keys,
+        'selected_reply_key': None,
+        'source': 'CSCRIPT_CALCULATED',
+        'ignored_commands': result['ignored_commands'],
+    }
 
 
 def _observed_kotar_pages(pak_levels, pak_sdb, level):
@@ -1669,11 +1765,11 @@ def main(argv=None):
                  levels_pak=levels, scripts_pak=scripts,
                  persons_pak=persons)
         else:
-            pages = _observed_kotar_pages(
-                levels, Pak(os.path.join(data, 'sdb.pak')), level)
+            sdb = Pak(os.path.join(data, 'sdb.pak'))
+            pages = _observed_kotar_pages(levels, sdb, level)
             play(scene, scale, args.output, dialogue_pages=pages,
                  levels_pak=levels, scripts_pak=scripts,
-                 persons_pak=persons)
+                 persons_pak=persons, sdb_pak=sdb)
     elif args.smoke:
         pages = _observed_kotar_pages(
             levels, Pak(os.path.join(data, 'sdb.pak')), level)

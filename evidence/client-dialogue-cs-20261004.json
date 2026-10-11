@@ -12445,6 +12445,54 @@
         "sha256": "46dcc59ffb848d30c207079a73a3ce0d0f83410a7e68fc05af022095c8f313c0"
       }
     ],
-    "supersedes": "RUNTIME_ITERATION761_CSCRIPT_BRANCH_BEFORE_TYPE12 exact_boundary and next_action are historical; this iteration resolves the specific missing phrase source without changing what was observed in iteration761."
+    "supersedes": "RUNTIME_ITERATION761_CSCRIPT_BRANCH_BEFORE_TYPE12 exact_boundary and next_action are historical; this iteration resolves the specific missing phrase source without changing what was observed in iteration761.",
+    "next_action": "Resolved for the 0x40A2/0x3551 transition in iteration763: the runnable viewer now calculates phrase 0x31A7 and replies 0x3AAD/0x31AD from the parsed CScript graph and exact SDB text, then compares keys to the independent native Type12 record. Next: recover actual user reply selection and native-supported branch state for 0x3AAD versus 0x31AD before exposing further calculated choices."
+  },
+  "PORT_ITERATION763_KOTAR_CSCRIPT_SUBSET": {
+    "status": "IMPLEMENTED_VERIFIED",
+    "iteration": 763,
+    "claim": "The l1_3 viewer calculates the bounded 0x40A2/0x3551 Kotar CScript transition from parsed compiled nodes to phrase 0x31A7 and replies 0x3AAD/0x31AD, resolves exact SDB text, and displays the generated page. The captured ID2 record anchors only the existing presentation lifecycle after independent key comparison; its page content is not consumed.",
+    "native_anchor": {
+      "evidence_key": "RUNTIME_ITERATION762_CSCRIPT_D_SAY_TYPE12_SOURCE",
+      "record_id": 2,
+      "phrase_key": "0x31A7",
+      "reply_keys": [
+        "0x3AAD",
+        "0x31AD"
+      ]
+    },
+    "calculation": {
+      "script": "corpus/dialogs-base/l1_1/l1_3.p1_kotar.d1.age.cs",
+      "supported_flow": [
+        "tag-49 continuation",
+        "tag-7 equality predicates",
+        "convergent tag-50 wrappers"
+      ],
+      "commands": [
+        "D_Say",
+        "D_Answer"
+      ],
+      "non_effects": [
+        "D_PlaySound is recognized but not executed",
+        "Kotar_povtor write is recognized but not applied"
+      ]
+    },
+    "integration": [
+      "replay/cs_dialogue.py",
+      "replay/input_play.py",
+      "replay/interaction.py",
+      "replay/README.md",
+      "tests/test_cscript_dialogue_subset.py",
+      "tests/run_all.py"
+    ],
+    "verification": {
+      "focused": "test_cscript_dialogue_subset.py: 4 passed; test_dialogue_viewer_pages.py: 2 passed",
+      "actual_viewer": "Tk observing run displayed generated stage1 page, preserved later captured pages/CLEAR, inventory preview and save browser; RL_5 mode compatibility screenshot captured and errors list empty.",
+      "project_suite": "python tests/run_all.py: 271 passed",
+      "automation_suite": "python -m unittest discover -s automation -p \"test_*.py\": 21 passed",
+      "evidence_validation": "python tools/validate_evidence.py: 1101 evidence files, 0 failures."
+    },
+    "boundary": "Not a general CScript VM. Initial LastPhrase/LastAnswer are checkpoint-backed; arbitrary choice selection, later calculated edges, native record-ID generation, audio and state writes remain unsupported. Unknown predicates, commands, tags, cycles and non-convergent operations fail closed.",
+    "supersedes": "The implementation next-action in RUNTIME_ITERATION762_CSCRIPT_D_SAY_TYPE12_SOURCE is resolved only for this first supported transition; its static/runtime observations remain unchanged."
   }
 }

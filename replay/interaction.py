@@ -246,13 +246,11 @@ def captured_reply_transition(pages, page_index):
     return page_index + 1, lines[reply_index + 1]
 
 
-def dialogue_phrase_keys(pak_levels, pak_sdb, level, record):
-    """Resolve record-backed keys from an observed Kotar type-12 record.
+def dialogue_content_for_keys(pak_levels, pak_sdb, level, phrase_key, reply_keys):
+    """Resolve a known Kotar phrase/reply key list to exact SDB text.
 
-    Scope is intentionally limited to l1_3. Resolve the phrase and every
-    reply entry to SDB text; do not infer which of multiple replies was
-    selected. Rows are (speaker, key, text_or_None, heuristic_bool), with
-    False for record-backed keys.
+    This does not assign a native record ID or imply that the keys came from
+    a received Type-12 record. Rows are (speaker, key, text_or_None, heuristic).
     """
     if level.lower() != 'l1_3':
         return []
@@ -264,10 +262,22 @@ def dialogue_phrase_keys(pak_levels, pak_sdb, level, record):
     if not kotar:
         return []
     _resource, _pos, _direction, speaker, _dlg, _tribe, _mover, _inv = kotar[0]
-    phrase_key, reply_keys = type12_dialogue_keys(record)
     return [(speaker, key, phrase_by_key(payload, key), False)
-            for key in [phrase_key] + reply_keys]
+            for key in [phrase_key] + list(reply_keys)]
 
+
+def dialogue_phrase_keys(pak_levels, pak_sdb, level, record):
+    """Resolve record-backed keys from an observed Kotar type-12 record.
+
+    Scope is intentionally limited to l1_3. Resolve the phrase and every
+    reply entry to SDB text; do not infer which of multiple replies was
+    selected. Rows are (speaker, key, text_or_None, heuristic_bool), with
+    False for text resolved from the exact SDB key.
+    """
+    if level.lower() != 'l1_3':
+        return []
+    phrase_key, reply_keys = type12_dialogue_keys(record)
+    return dialogue_content_for_keys(pak_levels, pak_sdb, level, phrase_key, reply_keys)
 
 def dialogue_with_source(pak_scripts, level):
     """(containing person script, line) for every line, in stem order.
