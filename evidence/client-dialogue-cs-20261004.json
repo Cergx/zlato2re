@@ -12332,7 +12332,119 @@
       "phrase_key_literals": "0x31A7 occurs as tag-24 values at parsed nodes 78, 103, and 546. This does not identify the source of the stage-1 record field at +0x04."
     },
     "cleanup": "All three manifests report debugger detach, original breakpoint-byte and thread-context restoration, no pending single-step, owned GoldenLand/DXWnd termination, HKCU restoration, disposable reset and baseline hash match, unchanged configured inputs, no disposable orphans, and no external writes.",
-    "exact_boundary": "The Server-side LastPhrase bridge setter only showed 0x40A2 in the bounded transition; no LastPhrase=0x31A7 write was sampled. This does not exclude Client-side state updates or another record producer. The sampled node-36 true edge temporally precedes the stage-1 type-12 record but is not yet linked to it by a call/dataflow chain. Exact wrapper source for run 3 is retained; runs 1-2 retain only their source hashes.",
-    "next_action": "Iteration762: trace the actual stage-1 type-12 phrase source using a bounded multi-hit Server CScript branch/queue trace and targeted static dataflow from GoldenLand.exe 0x411410. Do not repeat setter-only sampling. Implement only after a node or queue value is directly linked to record+0x04; otherwise take one materially different grounded route."
+    "exact_boundary": "At iteration761, the bounded setter/branch runs did not capture a LastPhrase=0x31A7 write or link node36 to record+0x04. **>>> SUPERSEDED 2026-10-11 by RUNTIME_ITERATION762_CSCRIPT_D_SAY_TYPE12_SOURCE: static D_Say argument loading and handler dataflow plus the valid queue/drain and host Type12 record now link 0x31A7 to record+0x04; the single run does not dynamically sample every intermediate CScript command. <<<**",
+    "next_action": "Resolved in iteration762 by RUNTIME_ITERATION762_CSCRIPT_D_SAY_TYPE12_SOURCE. Next: calculate the supported Kotar CScript path and Type12 phrase/reply fields in the runnable port; do not replay captured records."
+  },
+  "RUNTIME_ITERATION762_CSCRIPT_D_SAY_TYPE12_SOURCE": {
+    "status": "OBSERVED_PARTIAL",
+    "iteration": 762,
+    "confidence": "PROVEN_STATIC for the Server D_Say registration, typed-argument loader, handler-to-queue call, and compiled CScript graph; PROVEN_RUNTIME for the stage-1 host record and queue value; STRONG_CHAIN for the matching D_Say argument 0x31A7 -> Server queue/drain 0x31A7 -> host type-12 record+0x04 0x31A7. The runtime did not single-step every intermediate command node.",
+    "claim": "One bounded post-click slot1/RL_5 run tied the native stage-1 phrase to the Kotar CScript D_Say argument and type-12 record. Stage 0 was record ID1, phrase 0x40A2, reply 0x3551. Stage 1 was record ID2, phrase 0x31A7, replies 0x3AAD and 0x31AD. The compiled source path also contains the matching D_Answer commands.",
+    "runtime": {
+      "run_id": "iteration762-dialogue-source",
+      "manifest": "runs/iteration762-dialogue-source/manifest.json",
+      "manifest_sha256": "006ee20d871bb23d20e8c111b8917d932614c1f74c23379d43c498c2de08b267",
+      "probe_result": "runs/iteration762-dialogue-source/probe_result.json",
+      "probe_result_sha256": "d23032401804f15622595d5d40c9ffcdae99dd5a7cbf247dc3ffa99eb98084a5",
+      "queue": {
+        "address": "0x14043CF8",
+        "valid_hit_utc": "2026-10-11T11:15:50.043700+00:00",
+        "return_address": "0x14043E86",
+        "payload_key": "0x31A7",
+        "drain_address": "0x1404335E",
+        "drained_key": "0x31A7",
+        "caution": "A later observer hit contains snapshot_error and a malformed stack-derived key; it is excluded. The first enqueue and drain observations are the independently captured valid edges."
+      },
+      "host_type12": {
+        "address": "0x411410",
+        "record_pointer": "0x1AF184",
+        "wrapper": "0x120C706C",
+        "dispatcher": "0x120A0F9C",
+        "record_prefix_hex": "02000000a7310000020000000200000010000000",
+        "record_id": 2,
+        "phrase_offset": "+0x04",
+        "phrase_key": "0x31A7",
+        "reply_count_offset": "+0x08",
+        "reply_count": 2,
+        "reply_keys_offset": "+0x14+i*4",
+        "reply_keys": [
+          "0x3AAD",
+          "0x31AD"
+        ]
+      },
+      "cleanup": {
+        "debugger_detached": true,
+        "breakpoint_bytes_and_threads_restored": true,
+        "patched_sites_after_cleanup": [],
+        "owned_game_terminated": true,
+        "owned_dxwnd_terminated": true,
+        "hkcu_restored": true,
+        "disposable_reset": true,
+        "immutable_input_roots_unchanged": true,
+        "owned_processes_remaining": 0,
+        "errors": []
+      }
+    },
+    "static_server_chain": {
+      "registration": "Server registration at 0x14042464 maps D_Say command ID 0x01000004 to handler 0x1403FC10; D_Answer command ID 0x01000006 maps to 0x1403FC9C.",
+      "argument_loading": "Dispatch owner 0x14039888 calls typed argument loader 0x14038FA8 for the command record; the first argument from record+0x18 is stored in argument slot 0x14089740 before command-handler dispatch.",
+      "d_say_effect": "Handler 0x1403FC10 reads argument slot 0x14089740 and passes that value to helper 0x14043D44, which resets/queues through 0x14043CF8. The bounded runtime enqueue and drain both carry 0x31A7.",
+      "disassembly_source": "evidence/native-server-14071c21-rdata-20260916.txt",
+      "disassembly_sha256": "1904d0114ccee59ed89b9b2a04c41818ac58323ff0623664551a8a7dd6c2b283",
+      "full_disassembly_source": "evidence/native-server-full-disassembly-20260916.txt",
+      "full_disassembly_sha256": "46dcc59ffb848d30c207079a73a3ce0d0f83410a7e68fc05af022095c8f313c0"
+    },
+    "compiled_script": {
+      "path": "corpus/dialogs-base/l1_1/l1_3.p1_kotar.d1.age.cs",
+      "size": 19123,
+      "sha256": "41537755168509997edd337e55e6b5dbb8c55559f1cf88e883e6c4d5711ce2d0",
+      "independent_intake": "evidence/pak-content-manifest-20261004.json and evidence/ctpax-pak-intake-20261007.json agree on archive path, size, and hash.",
+      "parse_closure": "replay.cs_reader.read_cs: 1154 nodes, Tier A closure, end cursor 19123, zero out-of-range links.",
+      "branch_path": [
+        "node36: LastPhrase == 0x40A2; true link+0x0C -> node718 (also observed true at iteration761).",
+        "node719: LastAnswer == 0x321D; reply 0x3551 takes false link+0x08 -> node722, then flow reaches node40.",
+        "nodes41,46,51,56,61,66: LastPhrase equality checks fail for the recorded 0x40A2 state; node71 matches LastPhrase 0x40A2 and true-links to node536.",
+        "node537: LastAnswer == 0x3551; true-link -> node542 -> node543.",
+        "node543/node545: tag-50 command wrapper contains D_Say ID 0x01000004; node546 supplies 12711.0 = 0x31A7; continuation -> node547.",
+        "node547/node549: D_PlaySound ID 0x01000007 with Kotar\\tak_vot.ogg; continuation -> node551.",
+        "node551: assignment Kotar_povtor = 1.0; continuation -> node554.",
+        "node554/node556: D_Answer ID 0x01000006 with argument node557 = 15021 = 0x3AAD; continuation -> node558.",
+        "node558/node560: D_Answer ID 0x01000006 with argument node561 = 12717 = 0x31AD; continuation -> node541."
+      ]
+    },
+    "runtime_node_crosswalk": {
+      "branch_update": "At 0x1403D9A7, parent pointer 0x182751B8 has tag 50. Its operands are 0x18275210 and 0x18275268 (each exactly 0x58 bytes apart), and both continuation links target 0x182752C0.",
+      "parsed_match": "The runtime pointer arithmetic maps these addresses exactly to compiled nodes 551, 552, 553, and 554 at stride 0x58; node551 is tag50, node552 is Kotar_povtor, node553 is 1.0, and both node551 links point to node554. The match is structural (stride, child tags, value, and continuation), not actor order or appearance.",
+      "timing": "Valid queue enqueue at 11:15:50.043700Z; node551 branch update at 11:15:50.044750Z; stage-1 Type12 record at 11:15:50.053468Z.",
+      "boundary": "The single run captures the queue value, parsed-node-551 structural crosswalk, queue drain, and host record; it does not capture every prior D_Say/D_PlaySound/D_Answer invocation or every branch node in this graph path."
+    },
+    "implementation_boundary": [
+      "The D_Say argument-to-queue-to-Type12 phrase field is linked for this native transition; the two static D_Answer arguments match the independently observed stage-1 reply keys.",
+      "No general CScript VM is implemented yet. D_PlaySound, Kotar_povtor mutation, unsupported tags/operators, and broader type-12 record-ID semantics remain outside the current port contract.",
+      "Do not present captured records as computed output; the next slice must calculate the supported path from parsed nodes and live dialogue state, then compare its result against this independent runtime record."
+    ],
+    "sources": [
+      {
+        "path": "runs/iteration762-dialogue-source/manifest.json",
+        "sha256": "006ee20d871bb23d20e8c111b8917d932614c1f74c23379d43c498c2de08b267"
+      },
+      {
+        "path": "runs/iteration762-dialogue-source/probe_result.json",
+        "sha256": "d23032401804f15622595d5d40c9ffcdae99dd5a7cbf247dc3ffa99eb98084a5"
+      },
+      {
+        "path": "corpus/dialogs-base/l1_1/l1_3.p1_kotar.d1.age.cs",
+        "sha256": "41537755168509997edd337e55e6b5dbb8c55559f1cf88e883e6c4d5711ce2d0"
+      },
+      {
+        "path": "evidence/native-server-14071c21-rdata-20260916.txt",
+        "sha256": "1904d0114ccee59ed89b9b2a04c41818ac58323ff0623664551a8a7dd6c2b283"
+      },
+      {
+        "path": "evidence/native-server-full-disassembly-20260916.txt",
+        "sha256": "46dcc59ffb848d30c207079a73a3ce0d0f83410a7e68fc05af022095c8f313c0"
+      }
+    ],
+    "supersedes": "RUNTIME_ITERATION761_CSCRIPT_BRANCH_BEFORE_TYPE12 exact_boundary and next_action are historical; this iteration resolves the specific missing phrase source without changing what was observed in iteration761."
   }
 }
