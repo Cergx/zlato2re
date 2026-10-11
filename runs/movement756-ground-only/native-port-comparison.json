@@ -1,0 +1,25 @@
+{
+  "scope": "Complete direct mid-retarget and post-arrival return windows, each seeded once from its native before-command state. The intervening forward command encountered dynamic replanning and is not claimed as a direct-segment trajectory. No native actor sample is used by production movement.",
+  "comparison": [
+    {
+      "label": "mid-retarget",
+      "checked_native_states": 19,
+      "all_position_velocity_heading_clock_phase_and_arrival_exact": true,
+      "arrival": [
+        882.160400390625,
+        732.782470703125
+      ]
+    },
+    {
+      "label": "return-after-arrival",
+      "checked_native_states": 19,
+      "all_position_velocity_heading_clock_phase_and_arrival_exact": true,
+      "arrival": [
+        884.6992797851562,
+        734.3597412109375
+      ]
+    }
+  ],
+  "original30position_samples_exact": true,
+  "method": "Destination-derived arithmetic; processed native clocks aligned; one initial checkpoint per direct window; no per-tick sample injection."
+}

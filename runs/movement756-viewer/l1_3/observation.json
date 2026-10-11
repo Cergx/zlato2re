@@ -1,0 +1,98 @@
+{
+  "mode": "l1_3",
+  "records": [
+    {
+      "label": "initial",
+      "image": "runs\\movement756-viewer\\l1_3\\initial.png",
+      "size": [
+        600,
+        451
+      ],
+      "sha256": "f2ff0f72dd235c96e91e9d44c85d47932d3f3a7ff7f0778a1c6e6042bbb2d95b",
+      "labels": [
+        "RECORD_BACKED / LIMITED: captured path 0x3551 -> phrase 0x31A7, 0x31AD -> phrase 0x31B3, and 0x31B4 -> phrase 0x52. Further replies and VM/state effects are disabled.",
+        "PORT_ONLY HUD: gpanel_new.scr bottom-band geometry (object top >= 630) and first exact-size declared bitmap per visible object. This is an asset preview, not an active native state. Dynamic values/slider positions, button hit tests/actions, and native transparency/stacking are unsupported; no saved-state parity is claimed.",
+        "PORT_ONLY viewport: central 80% crop resized to frame; step=16 frame px; offset=(60,45), bounds=(0..120,0..90). Scene/player state is unchanged. The displayed cutout is the viewer-designated port sprite; native player identity UNKNOWN.",
+        "Presentation cache is per viewer instance (PORT_ONLY bootstrap). CLEAR feeds a separate post-0x3583 fixture; no player selection or VM/state effects."
+      ]
+    },
+    {
+      "label": "kotar-initial",
+      "image": "runs\\movement756-viewer\\l1_3\\kotar-initial.png",
+      "size": [
+        600,
+        451
+      ],
+      "sha256": "537a71804aa2b6aa46f1cf397ff78474f04a0d56d221a679c2a62e729bedf292",
+      "labels": [
+        "RECORD_BACKED / LIMITED: captured path 0x3551 -> phrase 0x31A7, 0x31AD -> phrase 0x31B3, and 0x31B4 -> phrase 0x52. Further replies and VM/state effects are disabled.",
+        "PORT_ONLY HUD: gpanel_new.scr bottom-band geometry (object top >= 630) and first exact-size declared bitmap per visible object. This is an asset preview, not an active native state. Dynamic values/slider positions, button hit tests/actions, and native transparency/stacking are unsupported; no saved-state parity is claimed.",
+        "PORT_ONLY viewport: central 80% crop resized to frame; step=16 frame px; offset=(60,45), bounds=(0..120,0..90). Scene/player state is unchanged. The displayed cutout is the viewer-designated port sprite; native player identity UNKNOWN.",
+        "Presentation cache is per viewer instance (PORT_ONLY bootstrap). CLEAR feeds a separate post-0x3583 fixture; no player selection or VM/state effects."
+      ]
+    },
+    {
+      "label": "kotar-next",
+      "image": "runs\\movement756-viewer\\l1_3\\kotar-next.png",
+      "size": [
+        600,
+        451
+      ],
+      "sha256": "e1e53568c39f68e8164c3ba36831f5e07aea2a7bd6bd8dc793238ef5a617b7ac",
+      "labels": [
+        "RECORD_BACKED / LIMITED: captured path 0x3551 -> phrase 0x31A7, 0x31AD -> phrase 0x31B3, and 0x31B4 -> phrase 0x52. Further replies and VM/state effects are disabled.",
+        "PORT_ONLY HUD: gpanel_new.scr bottom-band geometry (object top >= 630) and first exact-size declared bitmap per visible object. This is an asset preview, not an active native state. Dynamic values/slider positions, button hit tests/actions, and native transparency/stacking are unsupported; no saved-state parity is claimed.",
+        "PORT_ONLY viewport: central 80% crop resized to frame; step=16 frame px; offset=(60,45), bounds=(0..120,0..90). Scene/player state is unchanged. The displayed cutout is the viewer-designated port sprite; native player identity UNKNOWN.",
+        "Presentation cache is per viewer instance (PORT_ONLY bootstrap). CLEAR feeds a separate post-0x3583 fixture; no player selection or VM/state effects."
+      ]
+    },
+    {
+      "label": "captured-clear-world-hud",
+      "image": "runs\\movement756-viewer\\l1_3\\captured-clear-world-hud.png",
+      "size": [
+        600,
+        451
+      ],
+      "sha256": "f2ff0f72dd235c96e91e9d44c85d47932d3f3a7ff7f0778a1c6e6042bbb2d95b",
+      "labels": [
+        "RECORD_BACKED / LIMITED: captured path 0x3551 -> phrase 0x31A7, 0x31AD -> phrase 0x31B3, and 0x31B4 -> phrase 0x52. Further replies and VM/state effects are disabled.",
+        "PORT_ONLY HUD: gpanel_new.scr bottom-band geometry (object top >= 630) and first exact-size declared bitmap per visible object. This is an asset preview, not an active native state. Dynamic values/slider positions, button hit tests/actions, and native transparency/stacking are unsupported; no saved-state parity is claimed.",
+        "PORT_ONLY viewport: central 80% crop resized to frame; step=16 frame px; offset=(60,45), bounds=(0..120,0..90). Scene/player state is unchanged. The displayed cutout is the viewer-designated port sprite; native player identity UNKNOWN.",
+        "Presentation cache is per viewer instance (PORT_ONLY bootstrap). CLEAR feeds a separate post-0x3583 fixture; no player selection or VM/state effects."
+      ]
+    },
+    {
+      "label": "inventory",
+      "image": "runs\\movement756-viewer\\l1_3\\inventory.png",
+      "size": [
+        600,
+        451
+      ],
+      "sha256": "c9c94c3503d9b7cbd5be6793e47a69cc799cf835eccfe1defadc732843faa30c",
+      "labels": [
+        "RECORD_BACKED / LIMITED: captured path 0x3551 -> phrase 0x31A7, 0x31AD -> phrase 0x31B3, and 0x31B4 -> phrase 0x52. Further replies and VM/state effects are disabled.",
+        "PORT_ONLY HUD: gpanel_new.scr bottom-band geometry (object top >= 630) and first exact-size declared bitmap per visible object. This is an asset preview, not an active native state. Dynamic values/slider positions, button hit tests/actions, and native transparency/stacking are unsupported; no saved-state parity is claimed.",
+        "PORT_ONLY viewport: central 80% crop resized to frame; step=16 frame px; offset=(60,45), bounds=(0..120,0..90). Scene/player state is unchanged. The displayed cutout is the viewer-designated port sprite; native player identity UNKNOWN.",
+        "PORT_ONLY/UNKNOWN: 55px slot tiling is STRONG_INFERENCE; slots stay empty. Resource icons are samples, not player inventory. Ownership, equipment, selection, and native item-click semantics are UNKNOWN. V/button only toggles this display.",
+        "Presentation cache is per viewer instance (PORT_ONLY bootstrap). CLEAR feeds a separate post-0x3583 fixture; no player selection or VM/state effects."
+      ]
+    },
+    {
+      "label": "inventory-restored",
+      "image": "runs\\movement756-viewer\\l1_3\\inventory-restored.png",
+      "size": [
+        600,
+        451
+      ],
+      "sha256": "f2ff0f72dd235c96e91e9d44c85d47932d3f3a7ff7f0778a1c6e6042bbb2d95b",
+      "labels": [
+        "RECORD_BACKED / LIMITED: captured path 0x3551 -> phrase 0x31A7, 0x31AD -> phrase 0x31B3, and 0x31B4 -> phrase 0x52. Further replies and VM/state effects are disabled.",
+        "PORT_ONLY HUD: gpanel_new.scr bottom-band geometry (object top >= 630) and first exact-size declared bitmap per visible object. This is an asset preview, not an active native state. Dynamic values/slider positions, button hit tests/actions, and native transparency/stacking are unsupported; no saved-state parity is claimed.",
+        "PORT_ONLY viewport: central 80% crop resized to frame; step=16 frame px; offset=(60,45), bounds=(0..120,0..90). Scene/player state is unchanged. The displayed cutout is the viewer-designated port sprite; native player identity UNKNOWN.",
+        "PORT_ONLY/UNKNOWN: 55px slot tiling is STRONG_INFERENCE; slots stay empty. Resource icons are samples, not player inventory. Ownership, equipment, selection, and native item-click semantics are UNKNOWN. V/button only toggles this display.",
+        "Presentation cache is per viewer instance (PORT_ONLY bootstrap). CLEAR feeds a separate post-0x3583 fixture; no player selection or VM/state effects."
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,64 @@
+INFO  Using log config file: jar:file:/C:/Users/serfe/AppData/Local/ghidra_12.1.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\application.log (LoggingInitialization)  
+INFO  Loading user preferences: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (938 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: SHA1PRNG (SecureRandomFactory)  
+INFO  Trust manager disabled, cacerts have not been set (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (2800 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (20 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BSim\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SystemEmulation\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\8051\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FunctionID\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PyGhidra\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SwiftDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BytePatterns\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FileFormats\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Decompiler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\DecompilerDependent\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\GnuDemangler\ghidra_scripts
+    C:\re\zlato2re\runs\movement-slot1-fields
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PDB\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\WildcardAssembler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Base\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\MicrosoftCodeAnalyzer\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\DATA\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\PIC\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\Atmel\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\JVM\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\VersionTracking\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger-rmi-trace\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger\ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Opening existing project: C:\re\zlato2re\runtime\ghidra_proj\srv_p3 (HeadlessAnalyzer)  
+INFO  Opening project: C:\re\zlato2re\runtime\ghidra_proj\srv_p3 (HeadlessProject)  
+INFO  REPORT: Processing project file: /Server.dll (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: MovementByteControls.java '0x140200d0' '0x14020c08' '0x14020d88' '0x1402085c' '0x14018350' '0x1401b504' '0x140201ec' '0x1401ff28' '0x14020e14' '0x14020e64'  (HeadlessAnalyzer)  
+INFO  SCRIPT: C:\re\zlato2re\runs\movement-slot1-fields\MovementByteControls.java (HeadlessAnalyzer)  
+INFO  MovementByteControls.java> CONTROL_FUNCTION 140200d0 [[140200d0, 140201eb]] (GhidraScript)  
+INFO  MovementByteControls.java> CONTROL_BYTES 140200d0 284 5756555381ec040400008be98b85700100008b9c241804000081fbff0000000f84e30000008b149889956c01000085d20f847f0000000fb742028985ac0500000fb73a8b1590fb07148bb28c0000008d443eef89855c0500008bcde8f8fdffff8bf08b959405000085d2741485f675108bcde81d0d00008b959405000089452885d2751285f675058b4528eb0c8bcde8b00c0000eb038b452889b594050000894528899df405000081c4040400005b5d5e5fc2040053e869fbffff506808f30814e8e65efeff83c40cc7042470d7081485c0742d8d7424048bf88a1783c701881683c60184d275f28d042468b890071450e864bd04008b956c010000e935ffffffb874d70814ebcc8b15089107148b149089956c010000e912ffffff (GhidraScript)  
+INFO  MovementByteControls.java> CONTROL_FUNCTION 14020c08 [[14020c08, 14020c62]] (GhidraScript)  
+INFO  MovementByteControls.java> CONTROL_BYTES 14020c08 91 5383ec088bd18b8a4c0500008d820405000033db85c97e3e897424048bf0893c248bfa8b0da88d08148b1689978c0500008b460489879005000083c6085052e8b420ffff83c3013b9f4c0500007cd48b7424048b3c2483c4085bc3 (GhidraScript)  
+INFO  MovementByteControls.java> CONTROL_FUNCTION 14020d88 [[14020d88, 14020e10]] (GhidraScript)  
+INFO  MovementByteControls.java> CONTROL_BYTES 14020d88 137 575655538bd18b8a740100008b827801000033db85c07e598bea8bf18b3e037c241489bd8c0500008b56040354241889959005000083c60885ff7c2c85d27c288b0da88d08143b79507d1d3b51547d185257e84d1fffff8985d005000083f8ff75208b857801000083c3013bd87cad8bd5c782d0050000ffffffff5b5d5e5fc208005b5d5e5fc20800 (GhidraScript)  
+INFO  MovementByteControls.java> CONTROL_FUNCTION 1402085c [[1402085c, 140209d2]] (GhidraScript)  
+INFO  MovementByteControls.java> CONTROL_BYTES 1402085c 375 d9442404d9442408d90578f10814d8d2dfe09e0f87b1000000ded9dfe09e725ad81574f10814dfe09e7745d81570f10814dfe09e7730d8156cf10814dfe09e771bd81d68f10814dfe09e7608b819000000c20800b80a000000c20800ddd8b818000000c20800ddd8b817000000c20800ddd8b816000000c20800d81574f10814dfe09e77ebd81570f10814dfe09e7730d8156cf10814dfe09e771bd81d68f10814dfe09e7608b813000000c20800b812000000c20800ddd8b814000000c20800ddd8b815000000c20800ded9dfe09e7258d9e0d81574f10814dfe09e7741d81570f10814dfe09e772cd8156cf10814dfe09e7717d81d68f10814dfe09e0f8651ffffffb80b000000c20800ddd8b80c000000c20800ddd8b80d000000c20800ddd8b80e000000c20800d9e0d81574f10814dfe09e77e9d81570f10814dfe09e772cd8156cf10814dfe09e7717d81d68f10814dfe09e0f8653ffffffb811000000c20800ddd8b810000000c20800ddd8b80f000000c20800 (GhidraScript)  
+INFO  MovementByteControls.java> CONTROL_FUNCTION 14018350 [[14018350, 14018645]] (GhidraScript)  
+INFO  MovementByteControls.java> CONTROL_BYTES 14018350 758 575583ec288be9a184fb07148b908c00000085d20f85b40200008b45148b95e0050000253ff7ffff8945148bba4402000083ff0274278b0dc09f08146a00ffb50c150000e8ffe5ffff83f8027d07b880000000eb05b8400000000945148b855001000085c074298b85540100003b051c8e0814730eff75048b0dc48d0814e8b5fd01008bcde81affffff83c4285d5fc38b85fc14000085c00f8f210100008b856801000083f80e0f84120100008b0de88d08148b81cc02000085c0740f8b81d40200003b45040f84200200008d8d88270000e8c57400008b550033c0508bcd506a0eff52348b85e00500008b901c02000085d274278b0dc48d08148bbd040600008b9508060000893c248d451089542404505257ff7504e88c0601008bcde8ed8b0000ffb588100000ffb59c0600008b0d008e0814e872a503008b0dc48d08148b85e005000083c00850ffb59c060000e85f3f0100ff750468e8d30814e8cadbfeff83c4086aff508bcd68f0000000e850420000ffb59c0600008b0d008e0814e83747ffff8b0d008e08148b95500f000003c250ffb59c060000e82925ffff8b85e0050000ffb0580500008bcde85a4504008bcde8ebfdffff83c4285d5fc38b855406000085c074558b0d148e08148d442408508b11ff52188b0d148e08148d542408528b018dbd5806000057ff500885c0742a8b85580f000085c074168b85fc14000085c07f16c785fc14000000000000eb0ac785fc140000000000008b85dc05000085c074488d8d88270000e8697300008b0db88d0814c78590290000000000008b41183b450475076a00e8c2d8ffff8b85a8050000c785dc0500000000000085c0740ac78504150000000000008b85a405000085c075248b85a805000085c0750d8bcde8292f000083c4285d5fc38bcde8782f000083c4285d5fc38b550033c0508bcd50ff35c08d0814ff52348bcde891ecffff8bcde8e6fcffffc785a40500000000000083c4285d5fc3a11c8e08148985300600008985341600008bcde8befcffff83c4285d5fc3e897af0200e9c9feffff (GhidraScript)  
+INFO  MovementByteControls.java> CONTROL_FUNCTION 1401b504 [[1401b504, 1401b55d]] (GhidraScript)  
+INFO  MovementByteControls.java> CONTROL_BYTES 1401b504 90 568bf18d8e88270000e87a3f00008bcee8475b00008b0dc48d08148b01ff501485c0742d8bcee83d0100008b860415000085c07f1c8b0db88d08148b41183b4604750e6a00e816a9ffff8bcee843bdffff8bcee898cdffff5ec3 (GhidraScript)  
+INFO  MovementByteControls.java> CONTROL_FUNCTION 140201ec [[140201ec, 1402025d]] (GhidraScript)  
+INFO  MovementByteControls.java> CONTROL_BYTES 140201ec 114 568bf18b56283b96f004000074328b86ec04000085c0740d83fa0a744383c2ff895628eb0b83fa19743f83c2018956288bcee8e52200008bcee80afeffff5ec3ffb6000600008bcee897feffff8bcee8c8220000c7863c060000010000005ec3c7462819000000ebc7c746280a000000ebbe (GhidraScript)  
+INFO  MovementByteControls.java> CONTROL_FUNCTION 1401ff28 [[1401ff28, 1401ff4c]] (GhidraScript)  
+INFO  MovementByteControls.java> CONTROL_BYTES 1401ff28 37 8b15089107148b816c0100008b89700100003b049174083b413c740333c0c3b801000000c3 (GhidraScript)  
+INFO  MovementByteControls.java> CONTROL_FUNCTION 14020e14 [[14020e14, 14020e63]] (GhidraScript)  
+INFO  MovementByteControls.java> CONTROL_BYTES 14020e14 80 8b819405000085c075428b412883f80777398b04859cf10814ffe0b818000000c3b816000000c3b814000000c3b812000000c3b810000000c3b80e000000c3b80c000000c3b80a000000c3c38b4128c3 (GhidraScript)  
+INFO  MovementByteControls.java> CONTROL_FUNCTION 14020e64 [[14020e64, 14020ee5]] (GhidraScript)  
+INFO  MovementByteControls.java> CONTROL_BYTES 14020e64 130 8b819405000085c074748b51288d42f683f80f77668b049598f10814ffe0b807000000c3b807000000c3b807000000c3b806000000c3b805000000c3b805000000c3b805000000c3b804000000c3b803000000c3b803000000c3b803000000c3b802000000c3b801000000c3b801000000c3b801000000c333c0c38bc2c38b4128c3 (GhidraScript)  
+INFO  MovementByteControls.java> CONTROL_BYTES 1408e4a8 56 40ec011458e70114a47a011448860114508301143c8e0114c4ed011460d3011400d40114c082011488970114686e0114ccbb011498770114 (GhidraScript)  
+INFO  MovementByteControls.java> CONTROL_BYTES 14092ea0 64 a80a0314ec510314685303140c630314ec890214bcd10514907b031434580314c0fd02147802031414320314d834031448800314e8800314b0d10514a0940214 (GhidraScript)  
+INFO  REPORT: Save succeeded for processed file: /Server.dll (HeadlessAnalyzer)  

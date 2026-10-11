@@ -389,7 +389,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         tkinter.Label(
             root,
             text=('NATIVE-SUPPORTED RL_5 MOVEMENT: left-click an outlined captured '
-                  'corridor cell. Entity 1 moves in world space on a 53ms clock. '
+                  'corridor cell again to retarget or return. Entity 1 turns at 34 ms, '
+                  'walks at 53 ms and retains its 71 ms idle-clock phase. '
                   'H/J/K/L pan the camera only. No pathfinding, collision avoidance, '
                   'formation or automatic following. Actor art is a scaled UI '
                   'preview, not native world appearance; HUD state is a preview.'),

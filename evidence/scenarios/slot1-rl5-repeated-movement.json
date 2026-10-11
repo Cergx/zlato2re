@@ -1,0 +1,1307 @@
+{
+  "schema": "zlato2.native-repeated-ground-movement.v1",
+  "status": "PROVEN_RUNTIME",
+  "controlled_entity_id": 1,
+  "native_reference": "Server world.players[0].entityID -> occupied entity registry -> actorID1/vtable1408E4A8; Client selectedID1 matches",
+  "cleanup_verified": true,
+  "protected_input_signatures_unchanged": true,
+  "source_run": "runs/movement756-ground-only",
+  "scope": "Complete direct mid-retarget and post-arrival return windows, each seeded once from its native before-command state. The intervening forward command encountered dynamic replanning and is not claimed as a direct-segment trajectory. No native actor sample is used by production movement.",
+  "excluded_observations": [
+    "runs/movement756-repeated: mid click emitted type2/entity3, not ground",
+    "runs/movement756-ground-only: forward leg dynamically changed path/velocity after acceptance",
+    "runs/movement756-short-corridor: initial path-change guard failed; cleanup verified; failing row values were not retained"
+  ],
+  "segments": [
+    {
+      "label": "mid-retarget",
+      "target": [
+        73,
+        81
+      ],
+      "before": {
+        "tick_clock": 88667,
+        "global_clock": 88676,
+        "world": [
+          837,
+          708
+        ],
+        "float_world": [
+          837.8135375976562,
+          708.1450805664062
+        ],
+        "next_float": [
+          832.9039306640625,
+          705.3834228515625
+        ],
+        "velocity": [
+          -4.909616947174072,
+          -2.761659622192383
+        ],
+        "heading": 13,
+        "action": 4,
+        "destination": [
+          57,
+          69
+        ],
+        "tick_ms": 53
+      },
+      "command_global_clock": 88709,
+      "samples": [
+        {
+          "tick_clock": 88701,
+          "global_clock": 88709,
+          "world": [
+            837,
+            708
+          ],
+          "float_world": [
+            837.8135375976562,
+            708.1450805664062
+          ],
+          "next_float": [
+            842.740966796875,
+            710.882568359375
+          ],
+          "velocity": [
+            4.927443504333496,
+            2.7374684810638428
+          ],
+          "heading": 12,
+          "animation": 255,
+          "tick_ms": 34,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            882,
+            732
+          ]
+        },
+        {
+          "tick_clock": 88735,
+          "global_clock": 88742,
+          "world": [
+            837,
+            708
+          ],
+          "float_world": [
+            837.8135375976562,
+            708.1450805664062
+          ],
+          "next_float": [
+            842.740966796875,
+            710.882568359375
+          ],
+          "velocity": [
+            4.927443504333496,
+            2.7374684810638428
+          ],
+          "heading": 11,
+          "animation": 255,
+          "tick_ms": 34,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            882,
+            732
+          ]
+        },
+        {
+          "tick_clock": 88769,
+          "global_clock": 88776,
+          "world": [
+            837,
+            708
+          ],
+          "float_world": [
+            837.8135375976562,
+            708.1450805664062
+          ],
+          "next_float": [
+            842.740966796875,
+            710.882568359375
+          ],
+          "velocity": [
+            4.927443504333496,
+            2.7374684810638428
+          ],
+          "heading": 10,
+          "animation": 255,
+          "tick_ms": 34,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            882,
+            732
+          ]
+        },
+        {
+          "tick_clock": 88803,
+          "global_clock": 88809,
+          "world": [
+            837,
+            708
+          ],
+          "float_world": [
+            837.8135375976562,
+            708.1450805664062
+          ],
+          "next_float": [
+            842.740966796875,
+            710.882568359375
+          ],
+          "velocity": [
+            4.927443504333496,
+            2.7374684810638428
+          ],
+          "heading": 25,
+          "animation": 255,
+          "tick_ms": 34,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            882,
+            732
+          ]
+        },
+        {
+          "tick_clock": 88837,
+          "global_clock": 88843,
+          "world": [
+            837,
+            708
+          ],
+          "float_world": [
+            837.8135375976562,
+            708.1450805664062
+          ],
+          "next_float": [
+            842.740966796875,
+            710.882568359375
+          ],
+          "velocity": [
+            4.927443504333496,
+            2.7374684810638428
+          ],
+          "heading": 24,
+          "animation": 255,
+          "tick_ms": 34,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            882,
+            732
+          ]
+        },
+        {
+          "tick_clock": 88871,
+          "global_clock": 88892,
+          "world": [
+            837,
+            708
+          ],
+          "float_world": [
+            837.8135375976562,
+            708.1450805664062
+          ],
+          "next_float": [
+            842.740966796875,
+            710.882568359375
+          ],
+          "velocity": [
+            4.927443504333496,
+            2.7374684810638428
+          ],
+          "heading": 23,
+          "animation": 255,
+          "tick_ms": 34,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            882,
+            732
+          ]
+        },
+        {
+          "tick_clock": 88905,
+          "global_clock": 88926,
+          "world": [
+            837,
+            708
+          ],
+          "float_world": [
+            837.8135375976562,
+            708.1450805664062
+          ],
+          "next_float": [
+            842.740966796875,
+            710.882568359375
+          ],
+          "velocity": [
+            4.927443504333496,
+            2.7374684810638428
+          ],
+          "heading": 22,
+          "animation": 255,
+          "tick_ms": 34,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            882,
+            732
+          ]
+        },
+        {
+          "tick_clock": 88939,
+          "global_clock": 88959,
+          "world": [
+            837,
+            708
+          ],
+          "float_world": [
+            837.8135375976562,
+            708.1450805664062
+          ],
+          "next_float": [
+            842.740966796875,
+            710.882568359375
+          ],
+          "velocity": [
+            4.927443504333496,
+            2.7374684810638428
+          ],
+          "heading": 21,
+          "animation": 255,
+          "tick_ms": 34,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            882,
+            732
+          ]
+        },
+        {
+          "tick_clock": 88973,
+          "global_clock": 88993,
+          "world": [
+            837,
+            708
+          ],
+          "float_world": [
+            837.8135375976562,
+            708.1450805664062
+          ],
+          "next_float": [
+            842.740966796875,
+            710.882568359375
+          ],
+          "velocity": [
+            4.927443504333496,
+            2.7374684810638428
+          ],
+          "heading": 21,
+          "animation": 5,
+          "tick_ms": 53,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            882,
+            732
+          ]
+        },
+        {
+          "tick_clock": 89026,
+          "global_clock": 89059,
+          "world": [
+            842,
+            710
+          ],
+          "float_world": [
+            842.740966796875,
+            710.882568359375
+          ],
+          "next_float": [
+            847.6683959960938,
+            713.6200561523438
+          ],
+          "velocity": [
+            4.927443504333496,
+            2.7374684810638428
+          ],
+          "heading": 21,
+          "animation": 5,
+          "tick_ms": 53,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            882,
+            732
+          ]
+        },
+        {
+          "tick_clock": 89079,
+          "global_clock": 89092,
+          "world": [
+            847,
+            713
+          ],
+          "float_world": [
+            847.6683959960938,
+            713.6200561523438
+          ],
+          "next_float": [
+            852.5958251953125,
+            716.3575439453125
+          ],
+          "velocity": [
+            4.927443504333496,
+            2.7374684810638428
+          ],
+          "heading": 21,
+          "animation": 5,
+          "tick_ms": 53,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            882,
+            732
+          ]
+        },
+        {
+          "tick_clock": 89132,
+          "global_clock": 89160,
+          "world": [
+            852,
+            716
+          ],
+          "float_world": [
+            852.5958251953125,
+            716.3575439453125
+          ],
+          "next_float": [
+            857.5232543945312,
+            719.0950317382812
+          ],
+          "velocity": [
+            4.927443504333496,
+            2.7374684810638428
+          ],
+          "heading": 21,
+          "animation": 5,
+          "tick_ms": 53,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            882,
+            732
+          ]
+        },
+        {
+          "tick_clock": 89185,
+          "global_clock": 89193,
+          "world": [
+            857,
+            719
+          ],
+          "float_world": [
+            857.5232543945312,
+            719.0950317382812
+          ],
+          "next_float": [
+            862.45068359375,
+            721.83251953125
+          ],
+          "velocity": [
+            4.927443504333496,
+            2.7374684810638428
+          ],
+          "heading": 21,
+          "animation": 5,
+          "tick_ms": 53,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            882,
+            732
+          ]
+        },
+        {
+          "tick_clock": 89238,
+          "global_clock": 89259,
+          "world": [
+            862,
+            721
+          ],
+          "float_world": [
+            862.45068359375,
+            721.83251953125
+          ],
+          "next_float": [
+            867.3781127929688,
+            724.5700073242188
+          ],
+          "velocity": [
+            4.927443504333496,
+            2.7374684810638428
+          ],
+          "heading": 21,
+          "animation": 5,
+          "tick_ms": 53,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            882,
+            732
+          ]
+        },
+        {
+          "tick_clock": 89291,
+          "global_clock": 89293,
+          "world": [
+            867,
+            724
+          ],
+          "float_world": [
+            867.3781127929688,
+            724.5700073242188
+          ],
+          "next_float": [
+            872.3055419921875,
+            727.3074951171875
+          ],
+          "velocity": [
+            4.927443504333496,
+            2.7374684810638428
+          ],
+          "heading": 21,
+          "animation": 5,
+          "tick_ms": 53,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            882,
+            732
+          ]
+        },
+        {
+          "tick_clock": 89344,
+          "global_clock": 89359,
+          "world": [
+            872,
+            727
+          ],
+          "float_world": [
+            872.3055419921875,
+            727.3074951171875
+          ],
+          "next_float": [
+            877.2329711914062,
+            730.0449829101562
+          ],
+          "velocity": [
+            4.927443504333496,
+            2.7374684810638428
+          ],
+          "heading": 21,
+          "animation": 5,
+          "tick_ms": 53,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            882,
+            732
+          ]
+        },
+        {
+          "tick_clock": 89397,
+          "global_clock": 89426,
+          "world": [
+            877,
+            730
+          ],
+          "float_world": [
+            877.2329711914062,
+            730.0449829101562
+          ],
+          "next_float": [
+            882.160400390625,
+            732.782470703125
+          ],
+          "velocity": [
+            4.927443504333496,
+            2.7374684810638428
+          ],
+          "heading": 21,
+          "animation": 5,
+          "tick_ms": 53,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            882,
+            732
+          ]
+        },
+        {
+          "tick_clock": 89450,
+          "global_clock": 89459,
+          "world": [
+            882,
+            732
+          ],
+          "float_world": [
+            882.160400390625,
+            732.782470703125
+          ],
+          "next_float": [
+            887.0878295898438,
+            735.5199584960938
+          ],
+          "velocity": [
+            4.927443504333496,
+            2.7374684810638428
+          ],
+          "heading": 21,
+          "animation": 5,
+          "tick_ms": 53,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            882,
+            732
+          ]
+        },
+        {
+          "tick_clock": 89503,
+          "global_clock": 89527,
+          "world": [
+            882,
+            732
+          ],
+          "float_world": [
+            882.160400390625,
+            732.782470703125
+          ],
+          "next_float": [
+            882.160400390625,
+            732.782470703125
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "heading": 5,
+          "animation": 0,
+          "tick_ms": 71,
+          "action": 0,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            882,
+            732
+          ]
+        }
+      ]
+    },
+    {
+      "label": "return-after-arrival",
+      "target": [
+        73,
+        81
+      ],
+      "before": {
+        "tick_clock": 91636,
+        "global_clock": 91642,
+        "world": [
+          835,
+          707
+        ],
+        "float_world": [
+          835.3639526367188,
+          707.06787109375
+        ],
+        "next_float": [
+          835.3639526367188,
+          707.06787109375
+        ],
+        "velocity": [
+          0.0,
+          0.0
+        ],
+        "heading": 1,
+        "action": 0,
+        "destination": [
+          69,
+          78
+        ],
+        "tick_ms": 71
+      },
+      "command_global_clock": 91676,
+      "samples": [
+        {
+          "tick_clock": 91670,
+          "global_clock": 91676,
+          "world": [
+            835,
+            707
+          ],
+          "float_world": [
+            835.3639526367188,
+            707.06787109375
+          ],
+          "next_float": [
+            840.2974853515625,
+            709.7970581054688
+          ],
+          "velocity": [
+            4.933503150939941,
+            2.7291722297668457
+          ],
+          "heading": 11,
+          "animation": 255,
+          "tick_ms": 34,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            884,
+            734
+          ]
+        },
+        {
+          "tick_clock": 91704,
+          "global_clock": 91709,
+          "world": [
+            835,
+            707
+          ],
+          "float_world": [
+            835.3639526367188,
+            707.06787109375
+          ],
+          "next_float": [
+            840.2974853515625,
+            709.7970581054688
+          ],
+          "velocity": [
+            4.933503150939941,
+            2.7291722297668457
+          ],
+          "heading": 10,
+          "animation": 255,
+          "tick_ms": 34,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            884,
+            734
+          ]
+        },
+        {
+          "tick_clock": 91738,
+          "global_clock": 91742,
+          "world": [
+            835,
+            707
+          ],
+          "float_world": [
+            835.3639526367188,
+            707.06787109375
+          ],
+          "next_float": [
+            840.2974853515625,
+            709.7970581054688
+          ],
+          "velocity": [
+            4.933503150939941,
+            2.7291722297668457
+          ],
+          "heading": 25,
+          "animation": 255,
+          "tick_ms": 34,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            884,
+            734
+          ]
+        },
+        {
+          "tick_clock": 91772,
+          "global_clock": 91776,
+          "world": [
+            835,
+            707
+          ],
+          "float_world": [
+            835.3639526367188,
+            707.06787109375
+          ],
+          "next_float": [
+            840.2974853515625,
+            709.7970581054688
+          ],
+          "velocity": [
+            4.933503150939941,
+            2.7291722297668457
+          ],
+          "heading": 24,
+          "animation": 255,
+          "tick_ms": 34,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            884,
+            734
+          ]
+        },
+        {
+          "tick_clock": 91806,
+          "global_clock": 91809,
+          "world": [
+            835,
+            707
+          ],
+          "float_world": [
+            835.3639526367188,
+            707.06787109375
+          ],
+          "next_float": [
+            840.2974853515625,
+            709.7970581054688
+          ],
+          "velocity": [
+            4.933503150939941,
+            2.7291722297668457
+          ],
+          "heading": 23,
+          "animation": 255,
+          "tick_ms": 34,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            884,
+            734
+          ]
+        },
+        {
+          "tick_clock": 91840,
+          "global_clock": 91842,
+          "world": [
+            835,
+            707
+          ],
+          "float_world": [
+            835.3639526367188,
+            707.06787109375
+          ],
+          "next_float": [
+            840.2974853515625,
+            709.7970581054688
+          ],
+          "velocity": [
+            4.933503150939941,
+            2.7291722297668457
+          ],
+          "heading": 22,
+          "animation": 255,
+          "tick_ms": 34,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            884,
+            734
+          ]
+        },
+        {
+          "tick_clock": 91874,
+          "global_clock": 91875,
+          "world": [
+            835,
+            707
+          ],
+          "float_world": [
+            835.3639526367188,
+            707.06787109375
+          ],
+          "next_float": [
+            840.2974853515625,
+            709.7970581054688
+          ],
+          "velocity": [
+            4.933503150939941,
+            2.7291722297668457
+          ],
+          "heading": 21,
+          "animation": 255,
+          "tick_ms": 34,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            884,
+            734
+          ]
+        },
+        {
+          "tick_clock": 91908,
+          "global_clock": 91909,
+          "world": [
+            835,
+            707
+          ],
+          "float_world": [
+            835.3639526367188,
+            707.06787109375
+          ],
+          "next_float": [
+            840.2974853515625,
+            709.7970581054688
+          ],
+          "velocity": [
+            4.933503150939941,
+            2.7291722297668457
+          ],
+          "heading": 21,
+          "animation": 5,
+          "tick_ms": 53,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            884,
+            734
+          ]
+        },
+        {
+          "tick_clock": 91961,
+          "global_clock": 91976,
+          "world": [
+            840,
+            709
+          ],
+          "float_world": [
+            840.2974853515625,
+            709.7970581054688
+          ],
+          "next_float": [
+            845.2310180664062,
+            712.5262451171875
+          ],
+          "velocity": [
+            4.933503150939941,
+            2.7291722297668457
+          ],
+          "heading": 21,
+          "animation": 5,
+          "tick_ms": 53,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            884,
+            734
+          ]
+        },
+        {
+          "tick_clock": 92014,
+          "global_clock": 92042,
+          "world": [
+            845,
+            712
+          ],
+          "float_world": [
+            845.2310180664062,
+            712.5262451171875
+          ],
+          "next_float": [
+            850.16455078125,
+            715.2554321289062
+          ],
+          "velocity": [
+            4.933503150939941,
+            2.7291722297668457
+          ],
+          "heading": 21,
+          "animation": 5,
+          "tick_ms": 53,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            884,
+            734
+          ]
+        },
+        {
+          "tick_clock": 92067,
+          "global_clock": 92077,
+          "world": [
+            850,
+            715
+          ],
+          "float_world": [
+            850.16455078125,
+            715.2554321289062
+          ],
+          "next_float": [
+            855.0980834960938,
+            717.984619140625
+          ],
+          "velocity": [
+            4.933503150939941,
+            2.7291722297668457
+          ],
+          "heading": 21,
+          "animation": 5,
+          "tick_ms": 53,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            884,
+            734
+          ]
+        },
+        {
+          "tick_clock": 92120,
+          "global_clock": 92142,
+          "world": [
+            855,
+            717
+          ],
+          "float_world": [
+            855.0980834960938,
+            717.984619140625
+          ],
+          "next_float": [
+            860.0316162109375,
+            720.7138061523438
+          ],
+          "velocity": [
+            4.933503150939941,
+            2.7291722297668457
+          ],
+          "heading": 21,
+          "animation": 5,
+          "tick_ms": 53,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            884,
+            734
+          ]
+        },
+        {
+          "tick_clock": 92173,
+          "global_clock": 92175,
+          "world": [
+            860,
+            720
+          ],
+          "float_world": [
+            860.0316162109375,
+            720.7138061523438
+          ],
+          "next_float": [
+            864.9651489257812,
+            723.4429931640625
+          ],
+          "velocity": [
+            4.933503150939941,
+            2.7291722297668457
+          ],
+          "heading": 21,
+          "animation": 5,
+          "tick_ms": 53,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            884,
+            734
+          ]
+        },
+        {
+          "tick_clock": 92226,
+          "global_clock": 92242,
+          "world": [
+            864,
+            723
+          ],
+          "float_world": [
+            864.9651489257812,
+            723.4429931640625
+          ],
+          "next_float": [
+            869.898681640625,
+            726.1721801757812
+          ],
+          "velocity": [
+            4.933503150939941,
+            2.7291722297668457
+          ],
+          "heading": 21,
+          "animation": 5,
+          "tick_ms": 53,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            884,
+            734
+          ]
+        },
+        {
+          "tick_clock": 92279,
+          "global_clock": 92309,
+          "world": [
+            869,
+            726
+          ],
+          "float_world": [
+            869.898681640625,
+            726.1721801757812
+          ],
+          "next_float": [
+            874.8322143554688,
+            728.9013671875
+          ],
+          "velocity": [
+            4.933503150939941,
+            2.7291722297668457
+          ],
+          "heading": 21,
+          "animation": 5,
+          "tick_ms": 53,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            884,
+            734
+          ]
+        },
+        {
+          "tick_clock": 92332,
+          "global_clock": 92342,
+          "world": [
+            874,
+            728
+          ],
+          "float_world": [
+            874.8322143554688,
+            728.9013671875
+          ],
+          "next_float": [
+            879.7657470703125,
+            731.6305541992188
+          ],
+          "velocity": [
+            4.933503150939941,
+            2.7291722297668457
+          ],
+          "heading": 21,
+          "animation": 5,
+          "tick_ms": 53,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            884,
+            734
+          ]
+        },
+        {
+          "tick_clock": 92385,
+          "global_clock": 92409,
+          "world": [
+            879,
+            731
+          ],
+          "float_world": [
+            879.7657470703125,
+            731.6305541992188
+          ],
+          "next_float": [
+            884.6992797851562,
+            734.3597412109375
+          ],
+          "velocity": [
+            4.933503150939941,
+            2.7291722297668457
+          ],
+          "heading": 21,
+          "animation": 5,
+          "tick_ms": 53,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            884,
+            734
+          ]
+        },
+        {
+          "tick_clock": 92438,
+          "global_clock": 92443,
+          "world": [
+            884,
+            734
+          ],
+          "float_world": [
+            884.6992797851562,
+            734.3597412109375
+          ],
+          "next_float": [
+            889.6328125,
+            737.0889282226562
+          ],
+          "velocity": [
+            4.933503150939941,
+            2.7291722297668457
+          ],
+          "heading": 21,
+          "animation": 5,
+          "tick_ms": 53,
+          "action": 4,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            884,
+            734
+          ]
+        },
+        {
+          "tick_clock": 92491,
+          "global_clock": 92509,
+          "world": [
+            884,
+            734
+          ],
+          "float_world": [
+            884.6992797851562,
+            734.3597412109375
+          ],
+          "next_float": [
+            884.6992797851562,
+            734.3597412109375
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "heading": 5,
+          "animation": 0,
+          "tick_ms": 71,
+          "action": 0,
+          "destination": [
+            73,
+            81
+          ],
+          "stop": [
+            884,
+            734
+          ]
+        }
+      ]
+    }
+  ]
+}

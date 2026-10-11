@@ -14,7 +14,7 @@
       "current_position": "actor integer+0x18/+0x1C; float current/next+0x4FC/+0x500 and previous/published+0x628/+0x62C; native sampled integer world equals truncation of published previous float.",
       "destination": "actor cells+0x60C/+0x610, waypoint list+0x17C, path count+0x550; segment stop+0x620/+0x624 stores INTEGERS, despite original timing sampler float labels.",
       "camera": "Client renderer origin+0x9590/+0x9594, separate from entity world; screen-to-world subtracts viewport origin then adds camera origin.",
-      "timing": "Strict elapsed>53ms; native anisotropic profile (5.833333492279053,5.0), float32 weighted velocity, nearest segment stop, one measured path segment.",
+      "timing": "SUPERSEDED timing scope by iteration756: 53ms is the walking phase, not the complete command lifecycle. Native command acceptance preserves the processed clock; turning uses34ms with a separate completion tick and idle uses71ms. The original one-segment position comparison remains valid after aligning its completed-turn clock origin. See PRODUCT_ITERATION_756_REPEATED_GROUND_COMMANDS.",
       "before_after": {
         "initial_world": [
           882,

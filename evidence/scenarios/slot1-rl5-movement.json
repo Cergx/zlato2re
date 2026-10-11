@@ -26,6 +26,20 @@
       294
     ],
     "tick_ms": 53,
+    "command_timing": {
+      "initial_idle_heading": 1,
+      "idle_tick_ms": 71,
+      "turn_tick_ms": 34,
+      "direction_thresholds": [
+        0.2079000025987625,
+        0.5878000259399414,
+        0.8615999817848206,
+        0.986299991607666
+      ],
+      "source": "Server 1401FF50 -> 14020444 -> 1402085C; 14021BC8 action16 -> 140200D0/14020E14; 1401B504 queue-before-tick -> 14021060/140201EC; immutable full-body controls and read-only runs/movement756-ground-only",
+      "clock_rule": "Retain the processed actor clock across command acceptance and idle; consume strict elapsed > current interval. Turning holds current float position and requires a separate completion tick.",
+      "legacy_sample_alignment": "The original native_samples clock origin is the completed initial turn, not mouse-down; initial idle heading1 maps to12, target13 takes two34ms ticks before the53ms walking clock."
+    },
     "profile_xy_step": [
       5.833333492279053,
       5.0

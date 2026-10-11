@@ -1,0 +1,1 @@
+Modal-free RL_5 frame inspected; authorize only predeclared corridor commands under verified entity and foreground gates.

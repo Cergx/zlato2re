@@ -1,0 +1,21 @@
+Init ClearType=1
+Init FontSmoothing=1
+Init FontSmoothingContrast=1200
+Init FontSmoothingOrientation=1
+Init FontSmoothingType=2
+Init InitialMouseSpeed=0
+Init StickyKeys=1fe
+Init ToggleKeys=3e
+Init FilterKeys=7e:0:1000:500:1000
+joystick initial deadzone = 5%
+OnRun idx=0 prog="C:\re\zlato2re\runtime\disposable\work\game\GoldenLand.exe" mode=0
+injectsuspended mode=0(DEFAULT)
+InjectSuspended: exe="C:\re\zlato2re\runtime\disposable\work\game\GoldenLand.exe" dir="C:\re\zlato2re\runtime\disposable\work\game" commit=0
+Target handle=388
+injection start address=0x437b9e
+wait cycle 0 eip=437b9e
+WaitForSingleObject ok after 485 mSec
+InjectSuspended done!
+Toolbar window is visible
+Toolbar monitor starting ...
+initial keyboard layout=00000419 hkl=4190419

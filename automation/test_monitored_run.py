@@ -64,9 +64,25 @@ class MonitoredRunTests(unittest.TestCase):
 
     def test_configured_immutable_roots_are_protected(self):
         for root in monitored_run.PROTECTED_ROOTS:
+            self.assertTrue(monitored_run._protected_target(str(root)))
+            self.assertTrue(monitored_run._protected_target(str(Path(root).parent)))
             self.assertTrue(monitored_run._protected_target(str(Path(root) / "new-file")))
-        self.assertTrue(monitored_run._protected_target(str(monitored_run.ROOT / "local")))
         self.assertFalse(monitored_run._protected_target(str(monitored_run.ROOT / "runs/new-file")))
+
+    def test_protection_follows_configured_inputs_not_local_directory_name(self):
+        local = monitored_run.ROOT / "local"
+        # Both supported host layouts retain protection of the input itself,
+        # its descendants and ancestors; similarly named siblings stay writable.
+        for source in (local / "native-input", monitored_run.ROOT.parent / "native-input"):
+            with self.subTest(source=source), patch.object(
+                    monitored_run, "PROTECTED_ROOTS", (str(source),)):
+                self.assertTrue(monitored_run._protected_target(str(source)))
+                self.assertTrue(monitored_run._protected_target(str(source / "Data/file")))
+                self.assertTrue(monitored_run._protected_target(str(source.parent)))
+                self.assertFalse(monitored_run._protected_target(
+                    str(source.with_name(source.name + "-output"))))
+                self.assertEqual(monitored_run._protected_target(str(local)),
+                                 source.parent == local)
 
     def test_scope_uses_run_local_runtime_redirects_before_project_root(self):
         run_local = monitored_run.ROOT / "runs/run-id/runtime-environment"

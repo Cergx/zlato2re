@@ -1,0 +1,1 @@
+Modal-free RL_5 surface visually verified; execute only the four gated ground commands.

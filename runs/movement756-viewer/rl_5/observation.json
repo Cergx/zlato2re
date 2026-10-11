@@ -1,0 +1,450 @@
+{
+  "mode": "rl_5",
+  "records": [
+    {
+      "label": "initial",
+      "image": "runs\\movement756-viewer\\rl_5\\initial.png",
+      "size": [
+        1024,
+        768
+      ],
+      "sha256": "3043e0fdd26309347ce290255999c0fc788fdc9e759a6be9008998e781cacd82",
+      "labels": [
+        "NATIVE-SUPPORTED RL_5 MOVEMENT: left-click an outlined captured corridor cell again to retarget or return. Entity 1 turns at 34 ms, walks at 53 ms and retains its 71 ms idle-clock phase. H/J/K/L pan the camera only. No pathfinding, collision avoidance, formation or automatic following. Actor art is a scaled UI preview, not native world appearance; HUD state is a preview.",
+        "PORT_ONLY HUD: gpanel_new.scr bottom-band geometry (object top >= 630) and first exact-size declared bitmap per visible object. This is an asset preview, not an active native state. Dynamic values/slider positions, button hit tests/actions, and native transparency/stacking are unsupported; no saved-state parity is claimed.",
+        "RL_5 controlled entity 1: world (882, 733); destination None; idle; camera (176, 294) (independent). Click a corridor cell again to retarget or return. No pathfinding/collision/formation or automatic camera following."
+      ],
+      "movement": {
+        "entity_id": 1,
+        "float_world": [
+          882.0,
+          733.0
+        ],
+        "world": [
+          882,
+          733
+        ],
+        "destination": null,
+        "camera": [
+          176,
+          294
+        ],
+        "moving": false,
+        "turning": false,
+        "heading": 1,
+        "tick_clock": 215986393
+      }
+    },
+    {
+      "label": "moving-before-retarget",
+      "image": "runs\\movement756-viewer\\rl_5\\moving-before-retarget.png",
+      "size": [
+        1024,
+        768
+      ],
+      "sha256": "b8865083cc0d55e1b1a897b419eb14c5023dc568ca79915c831c688c5ce757e3",
+      "labels": [
+        "NATIVE-SUPPORTED RL_5 MOVEMENT: left-click an outlined captured corridor cell again to retarget or return. Entity 1 turns at 34 ms, walks at 53 ms and retains its 71 ms idle-clock phase. H/J/K/L pan the camera only. No pathfinding, collision avoidance, formation or automatic following. Actor art is a scaled UI preview, not native world appearance; HUD state is a preview.",
+        "PORT_ONLY HUD: gpanel_new.scr bottom-band geometry (object top >= 630) and first exact-size declared bitmap per visible object. This is an asset preview, not an active native state. Dynamic values/slider positions, button hit tests/actions, and native transparency/stacking are unsupported; no saved-state parity is claimed.",
+        "RL_5 controlled entity 1: world (847, 713); destination (57, 69); moving; camera (176, 294) (independent). Click a corridor cell again to retarget or return. No pathfinding/collision/formation or automatic camera following."
+      ],
+      "movement": {
+        "entity_id": 1,
+        "float_world": [
+          847.6327514648438,
+          713.6683959960938
+        ],
+        "world": [
+          847,
+          713
+        ],
+        "destination": [
+          57,
+          69
+        ],
+        "camera": [
+          176,
+          294
+        ],
+        "moving": true,
+        "turning": false,
+        "heading": 13,
+        "tick_clock": 215986832
+      }
+    },
+    {
+      "label": "retarget-turn-holds-world-position",
+      "image": "runs\\movement756-viewer\\rl_5\\retarget-turn-holds-world-position.png",
+      "size": [
+        1024,
+        768
+      ],
+      "sha256": "6ed10328487c4de6ae35b5753832bc9088e2cb0998973987f037affe1a3878f6",
+      "labels": [
+        "NATIVE-SUPPORTED RL_5 MOVEMENT: left-click an outlined captured corridor cell again to retarget or return. Entity 1 turns at 34 ms, walks at 53 ms and retains its 71 ms idle-clock phase. H/J/K/L pan the camera only. No pathfinding, collision avoidance, formation or automatic following. Actor art is a scaled UI preview, not native world appearance; HUD state is a preview.",
+        "PORT_ONLY HUD: gpanel_new.scr bottom-band geometry (object top >= 630) and first exact-size declared bitmap per visible object. This is an asset preview, not an active native state. Dynamic values/slider positions, button hit tests/actions, and native transparency/stacking are unsupported; no saved-state parity is claimed.",
+        "RL_5 controlled entity 1: world (847, 713); destination (73, 81); turning; camera (176, 294) (independent). Click a corridor cell again to retarget or return. No pathfinding/collision/formation or automatic camera following."
+      ],
+      "movement": {
+        "entity_id": 1,
+        "float_world": [
+          847.6327514648438,
+          713.6683959960938
+        ],
+        "world": [
+          847,
+          713
+        ],
+        "destination": [
+          73,
+          81
+        ],
+        "camera": [
+          176,
+          294
+        ],
+        "moving": true,
+        "turning": true,
+        "heading": 23,
+        "tick_clock": 215987036
+      }
+    },
+    {
+      "label": "retarget-arrived",
+      "image": "runs\\movement756-viewer\\rl_5\\retarget-arrived.png",
+      "size": [
+        1024,
+        768
+      ],
+      "sha256": "6d979c4b893df10b0015294033d21c39fbe5f5b15d91c8c4195bd36e4dc839e5",
+      "labels": [
+        "NATIVE-SUPPORTED RL_5 MOVEMENT: left-click an outlined captured corridor cell again to retarget or return. Entity 1 turns at 34 ms, walks at 53 ms and retains its 71 ms idle-clock phase. H/J/K/L pan the camera only. No pathfinding, collision avoidance, formation or automatic following. Actor art is a scaled UI preview, not native world appearance; HUD state is a preview.",
+        "PORT_ONLY HUD: gpanel_new.scr bottom-band geometry (object top >= 630) and first exact-size declared bitmap per visible object. This is an asset preview, not an active native state. Dynamic values/slider positions, button hit tests/actions, and native transparency/stacking are unsupported; no saved-state parity is claimed.",
+        "RL_5 controlled entity 1: world (881, 733); destination (73, 81); idle; camera (176, 294) (independent). Click a corridor cell again to retarget or return. No pathfinding/collision/formation or automatic camera following."
+      ],
+      "movement": {
+        "entity_id": 1,
+        "float_world": [
+          881.83935546875,
+          733.2149047851562
+        ],
+        "world": [
+          881,
+          733
+        ],
+        "destination": [
+          73,
+          81
+        ],
+        "camera": [
+          176,
+          294
+        ],
+        "moving": false,
+        "turning": false,
+        "heading": 5,
+        "tick_clock": 215987562
+      }
+    },
+    {
+      "label": "post-arrival-forward-command",
+      "image": "runs\\movement756-viewer\\rl_5\\post-arrival-forward-command.png",
+      "size": [
+        1024,
+        768
+      ],
+      "sha256": "642a405102c79e8250ba05f0ecc56bd736e358d23781dda9205f2c26bc7bf996",
+      "labels": [
+        "NATIVE-SUPPORTED RL_5 MOVEMENT: left-click an outlined captured corridor cell again to retarget or return. Entity 1 turns at 34 ms, walks at 53 ms and retains its 71 ms idle-clock phase. H/J/K/L pan the camera only. No pathfinding, collision avoidance, formation or automatic following. Actor art is a scaled UI preview, not native world appearance; HUD state is a preview.",
+        "PORT_ONLY HUD: gpanel_new.scr bottom-band geometry (object top >= 630) and first exact-size declared bitmap per visible object. This is an asset preview, not an active native state. Dynamic values/slider positions, button hit tests/actions, and native transparency/stacking are unsupported; no saved-state parity is claimed.",
+        "RL_5 controlled entity 1: world (881, 733); destination (68, 77); turning; camera (176, 294) (independent). Click a corridor cell again to retarget or return. No pathfinding/collision/formation or automatic camera following."
+      ],
+      "movement": {
+        "entity_id": 1,
+        "float_world": [
+          881.83935546875,
+          733.2149047851562
+        ],
+        "world": [
+          881,
+          733
+        ],
+        "destination": [
+          68,
+          77
+        ],
+        "camera": [
+          176,
+          294
+        ],
+        "moving": true,
+        "turning": true,
+        "heading": 21,
+        "tick_clock": 215987880
+      }
+    },
+    {
+      "label": "forward-arrived",
+      "image": "runs\\movement756-viewer\\rl_5\\forward-arrived.png",
+      "size": [
+        1024,
+        768
+      ],
+      "sha256": "ffb3a18ab1246381ed67372e6ab1771538b32cb41cb655961df702d7fbac436a",
+      "labels": [
+        "NATIVE-SUPPORTED RL_5 MOVEMENT: left-click an outlined captured corridor cell again to retarget or return. Entity 1 turns at 34 ms, walks at 53 ms and retains its 71 ms idle-clock phase. H/J/K/L pan the camera only. No pathfinding, collision avoidance, formation or automatic following. Actor art is a scaled UI preview, not native world appearance; HUD state is a preview.",
+        "PORT_ONLY HUD: gpanel_new.scr bottom-band geometry (object top >= 630) and first exact-size declared bitmap per visible object. This is an asset preview, not an active native state. Dynamic values/slider positions, button hit tests/actions, and native transparency/stacking are unsupported; no saved-state parity is claimed.",
+        "RL_5 controlled entity 1: world (824, 698); destination (68, 77); idle; camera (176, 294) (independent). Click a corridor cell again to retarget or return. No pathfinding/collision/formation or automatic camera following."
+      ],
+      "movement": {
+        "entity_id": 1,
+        "float_world": [
+          824.400634765625,
+          698.1677856445312
+        ],
+        "world": [
+          824,
+          698
+        ],
+        "destination": [
+          68,
+          77
+        ],
+        "camera": [
+          176,
+          294
+        ],
+        "moving": false,
+        "turning": false,
+        "heading": 1,
+        "tick_clock": 215988841
+      }
+    },
+    {
+      "label": "post-arrival-return-command",
+      "image": "runs\\movement756-viewer\\rl_5\\post-arrival-return-command.png",
+      "size": [
+        1024,
+        768
+      ],
+      "sha256": "df22d110d2a1cc4fae8dc2dc10930582785651755e92b7b33eee7c2c8ab82189",
+      "labels": [
+        "NATIVE-SUPPORTED RL_5 MOVEMENT: left-click an outlined captured corridor cell again to retarget or return. Entity 1 turns at 34 ms, walks at 53 ms and retains its 71 ms idle-clock phase. H/J/K/L pan the camera only. No pathfinding, collision avoidance, formation or automatic following. Actor art is a scaled UI preview, not native world appearance; HUD state is a preview.",
+        "PORT_ONLY HUD: gpanel_new.scr bottom-band geometry (object top >= 630) and first exact-size declared bitmap per visible object. This is an asset preview, not an active native state. Dynamic values/slider positions, button hit tests/actions, and native transparency/stacking are unsupported; no saved-state parity is claimed.",
+        "RL_5 controlled entity 1: world (824, 698); destination (73, 81); turning; camera (176, 294) (independent). Click a corridor cell again to retarget or return. No pathfinding/collision/formation or automatic camera following."
+      ],
+      "movement": {
+        "entity_id": 1,
+        "float_world": [
+          824.400634765625,
+          698.1677856445312
+        ],
+        "world": [
+          824,
+          698
+        ],
+        "destination": [
+          73,
+          81
+        ],
+        "camera": [
+          176,
+          294
+        ],
+        "moving": true,
+        "turning": true,
+        "heading": 11,
+        "tick_clock": 215989159
+      }
+    },
+    {
+      "label": "return-arrived",
+      "image": "runs\\movement756-viewer\\rl_5\\return-arrived.png",
+      "size": [
+        1024,
+        768
+      ],
+      "sha256": "8dc98765781cafa3fac3930055765d032a0a5038962e75d8e842ca41196e7276",
+      "labels": [
+        "NATIVE-SUPPORTED RL_5 MOVEMENT: left-click an outlined captured corridor cell again to retarget or return. Entity 1 turns at 34 ms, walks at 53 ms and retains its 71 ms idle-clock phase. H/J/K/L pan the camera only. No pathfinding, collision avoidance, formation or automatic following. Actor art is a scaled UI preview, not native world appearance; HUD state is a preview.",
+        "PORT_ONLY HUD: gpanel_new.scr bottom-band geometry (object top >= 630) and first exact-size declared bitmap per visible object. This is an asset preview, not an active native state. Dynamic values/slider positions, button hit tests/actions, and native transparency/stacking are unsupported; no saved-state parity is claimed.",
+        "RL_5 controlled entity 1: world (882, 732); destination (73, 81); idle; camera (176, 294) (independent). Click a corridor cell again to retarget or return. No pathfinding/collision/formation or automatic camera following."
+      ],
+      "movement": {
+        "entity_id": 1,
+        "float_world": [
+          882.048095703125,
+          732.9548950195312
+        ],
+        "world": [
+          882,
+          732
+        ],
+        "destination": [
+          73,
+          81
+        ],
+        "camera": [
+          176,
+          294
+        ],
+        "moving": false,
+        "turning": false,
+        "heading": 5,
+        "tick_clock": 215990120
+      }
+    },
+    {
+      "label": "camera-only-after-return",
+      "image": "runs\\movement756-viewer\\rl_5\\camera-only-after-return.png",
+      "size": [
+        1024,
+        768
+      ],
+      "sha256": "ec15af40a95d1f2b274f7f99b1663a365f4af1f4b138f25cc710e7883e07d311",
+      "labels": [
+        "NATIVE-SUPPORTED RL_5 MOVEMENT: left-click an outlined captured corridor cell again to retarget or return. Entity 1 turns at 34 ms, walks at 53 ms and retains its 71 ms idle-clock phase. H/J/K/L pan the camera only. No pathfinding, collision avoidance, formation or automatic following. Actor art is a scaled UI preview, not native world appearance; HUD state is a preview.",
+        "PORT_ONLY HUD: gpanel_new.scr bottom-band geometry (object top >= 630) and first exact-size declared bitmap per visible object. This is an asset preview, not an active native state. Dynamic values/slider positions, button hit tests/actions, and native transparency/stacking are unsupported; no saved-state parity is claimed.",
+        "RL_5 controlled entity 1: world (882, 732); destination (73, 81); idle; camera (176, 278) (independent). Click a corridor cell again to retarget or return. No pathfinding/collision/formation or automatic camera following."
+      ],
+      "movement": {
+        "entity_id": 1,
+        "float_world": [
+          882.048095703125,
+          732.9548950195312
+        ],
+        "world": [
+          882,
+          732
+        ],
+        "destination": [
+          73,
+          81
+        ],
+        "camera": [
+          176,
+          278
+        ],
+        "moving": false,
+        "turning": false,
+        "heading": 5,
+        "tick_clock": 215990475
+      }
+    },
+    {
+      "label": "inventory",
+      "image": "runs\\movement756-viewer\\rl_5\\inventory.png",
+      "size": [
+        1024,
+        768
+      ],
+      "sha256": "ccc7f60d57b3d6ab7c1f88583111f2fe0a9f4ccec3335ea23738a25c0e5a0e14",
+      "labels": [
+        "NATIVE-SUPPORTED RL_5 MOVEMENT: left-click an outlined captured corridor cell again to retarget or return. Entity 1 turns at 34 ms, walks at 53 ms and retains its 71 ms idle-clock phase. H/J/K/L pan the camera only. No pathfinding, collision avoidance, formation or automatic following. Actor art is a scaled UI preview, not native world appearance; HUD state is a preview.",
+        "PORT_ONLY HUD: gpanel_new.scr bottom-band geometry (object top >= 630) and first exact-size declared bitmap per visible object. This is an asset preview, not an active native state. Dynamic values/slider positions, button hit tests/actions, and native transparency/stacking are unsupported; no saved-state parity is claimed.",
+        "RL_5 controlled entity 1: world (882, 732); destination (73, 81); idle; camera (176, 278) (independent). Click a corridor cell again to retarget or return. No pathfinding/collision/formation or automatic camera following.",
+        "PORT_ONLY/UNKNOWN: 55px slot tiling is STRONG_INFERENCE; slots stay empty. Resource icons are samples, not player inventory. Ownership, equipment, selection, and native item-click semantics are UNKNOWN. V/button only toggles this display."
+      ],
+      "movement": {
+        "entity_id": 1,
+        "float_world": [
+          882.048095703125,
+          732.9548950195312
+        ],
+        "world": [
+          882,
+          732
+        ],
+        "destination": [
+          73,
+          81
+        ],
+        "camera": [
+          176,
+          278
+        ],
+        "moving": false,
+        "turning": false,
+        "heading": 5,
+        "tick_clock": 215990688
+      }
+    },
+    {
+      "label": "inventory-restored",
+      "image": "runs\\movement756-viewer\\rl_5\\inventory-restored.png",
+      "size": [
+        1024,
+        768
+      ],
+      "sha256": "ec15af40a95d1f2b274f7f99b1663a365f4af1f4b138f25cc710e7883e07d311",
+      "labels": [
+        "NATIVE-SUPPORTED RL_5 MOVEMENT: left-click an outlined captured corridor cell again to retarget or return. Entity 1 turns at 34 ms, walks at 53 ms and retains its 71 ms idle-clock phase. H/J/K/L pan the camera only. No pathfinding, collision avoidance, formation or automatic following. Actor art is a scaled UI preview, not native world appearance; HUD state is a preview.",
+        "PORT_ONLY HUD: gpanel_new.scr bottom-band geometry (object top >= 630) and first exact-size declared bitmap per visible object. This is an asset preview, not an active native state. Dynamic values/slider positions, button hit tests/actions, and native transparency/stacking are unsupported; no saved-state parity is claimed.",
+        "RL_5 controlled entity 1: world (882, 732); destination (73, 81); idle; camera (176, 278) (independent). Click a corridor cell again to retarget or return. No pathfinding/collision/formation or automatic camera following.",
+        "PORT_ONLY/UNKNOWN: 55px slot tiling is STRONG_INFERENCE; slots stay empty. Resource icons are samples, not player inventory. Ownership, equipment, selection, and native item-click semantics are UNKNOWN. V/button only toggles this display."
+      ],
+      "movement": {
+        "entity_id": 1,
+        "float_world": [
+          882.048095703125,
+          732.9548950195312
+        ],
+        "world": [
+          882,
+          732
+        ],
+        "destination": [
+          73,
+          81
+        ],
+        "camera": [
+          176,
+          278
+        ],
+        "moving": false,
+        "turning": false,
+        "heading": 5,
+        "tick_clock": 215990830
+      }
+    },
+    {
+      "label": "save-preview-restored",
+      "image": "runs\\movement756-viewer\\rl_5\\save-preview-restored.png",
+      "size": [
+        1024,
+        768
+      ],
+      "sha256": "ec15af40a95d1f2b274f7f99b1663a365f4af1f4b138f25cc710e7883e07d311",
+      "labels": [
+        "NATIVE-SUPPORTED RL_5 MOVEMENT: left-click an outlined captured corridor cell again to retarget or return. Entity 1 turns at 34 ms, walks at 53 ms and retains its 71 ms idle-clock phase. H/J/K/L pan the camera only. No pathfinding, collision avoidance, formation or automatic following. Actor art is a scaled UI preview, not native world appearance; HUD state is a preview.",
+        "PORT_ONLY HUD: gpanel_new.scr bottom-band geometry (object top >= 630) and first exact-size declared bitmap per visible object. This is an asset preview, not an active native state. Dynamic values/slider positions, button hit tests/actions, and native transparency/stacking are unsupported; no saved-state parity is claimed.",
+        "RL_5 controlled entity 1: world (882, 732); destination (73, 81); idle; camera (176, 278) (independent). Click a corridor cell again to retarget or return. No pathfinding/collision/formation or automatic camera following.",
+        "PORT_ONLY/UNKNOWN: 55px slot tiling is STRONG_INFERENCE; slots stay empty. Resource icons are samples, not player inventory. Ownership, equipment, selection, and native item-click semantics are UNKNOWN. V/button only toggles this display."
+      ],
+      "movement": {
+        "entity_id": 1,
+        "float_world": [
+          882.048095703125,
+          732.9548950195312
+        ],
+        "world": [
+          882,
+          732
+        ],
+        "destination": [
+          73,
+          81
+        ],
+        "camera": [
+          176,
+          278
+        ],
+        "moving": false,
+        "turning": false,
+        "heading": 5,
+        "tick_clock": 215990830
+      }
+    }
+  ],
+  "errors": []
+}

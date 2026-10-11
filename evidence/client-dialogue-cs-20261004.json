@@ -11821,7 +11821,7 @@
       "current_position": "actor integer+0x18/+0x1C; float current/next+0x4FC/+0x500 and previous/published+0x628/+0x62C; native sampled integer world equals truncation of published previous float.",
       "destination": "actor cells+0x60C/+0x610, waypoint list+0x17C, path count+0x550; segment stop+0x620/+0x624 stores INTEGERS, despite original timing sampler float labels.",
       "camera": "Client renderer origin+0x9590/+0x9594, separate from entity world; screen-to-world subtracts viewport origin then adds camera origin.",
-      "timing": "Strict elapsed>53ms; native anisotropic profile (5.833333492279053,5.0), float32 weighted velocity, nearest segment stop, one measured path segment.",
+      "timing": "SUPERSEDED timing scope by iteration756: 53ms is the walking phase, not the complete command lifecycle. Native command acceptance preserves the processed clock; turning uses34ms with a separate completion tick and idle uses71ms. The original one-segment position comparison remains valid after aligning its completed-turn clock origin. See PRODUCT_ITERATION_756_REPEATED_GROUND_COMMANDS.",
       "before_after": {
         "initial_world": [
           882,
@@ -11998,5 +11998,271 @@
       }
     ],
     "preserved_sources": "Original field-only manifest also inherits dialogue probe labels; interpreted only as read-only sampled fields and cleanup, not as instrumentation evidence."
+  },
+  "PRODUCT_ITERATION_756_REPEATED_GROUND_COMMANDS": {
+    "iteration": 756,
+    "status": "IMPLEMENTED_AND_OBSERVED",
+    "authorization": "One repeated-ground-command milestone, completed and closed; no /loop, automatic renewal or further native experiment.",
+    "playable_behavior": "Actual RL_5 viewer accepts a new corridor destination while registered controlled ID1 is moving, turns without changing its published world position, resumes calculated world motion, accepts another destination after arrival and performs a return segment.",
+    "production_files": [
+      "replay/ground_movement.py",
+      "replay/input_play.py"
+    ],
+    "production_data": [
+      "evidence/scenarios/slot1-rl5-movement.json"
+    ],
+    "protection_discrepancy": {
+      "decision": "Protect configured authoritative_zlato2, authoritative_dxwnd and legacy_zlato2 roots, including targets that contain them; project_root/local is not blanket-immutable unless it overlaps a configured input.",
+      "production_implementation_changed": false,
+      "test_fix": "Removed stale local-directory-name assumption; preserved existing coverage and added exact/child/parent/sibling and both local/external configured-input layouts.",
+      "verified_before_native_launch": "21 automation tests OK"
+    },
+    "native_contract": {
+      "identity": "Reused Server player[0] -> registered entityID1/vtable1408E4A8 -> Client selectedID1 join, with loaded module hash/API-byte checks. Not actor appearance or ordering.",
+      "command_acceptance": "Native actor1 destination60C/610 and velocity584/588 change. Current/published float628/62C and integer18/1C remain at acceptance. Prefetch4FC/500 is regenerated from current float; old prefetch is discarded. Processed clock630 is retained, not reset. Queue consumes before movement ticking via1401B504.",
+      "turning": "14021BC8 action16 chooses the default walking profile, converts idle headings via14020E14, then uses34ms when heading differs. 140201EC steps headings10..25 on the shorter signed route (half-turn ties wrap), holds world position and uses a separate completion tick. Then movement uses53ms.",
+      "arrival_and_idle": "14021060 strict elapsed>current interval and lastclock+=interval. Arrival retains the last published float, zeros velocity and changes profile to71ms idle, preserving clock phase. 14020E64 converts walking direction to idle. Already-current-cell commands are ignored by1401FF50.",
+      "arithmetic": "Observed binary32 arithmetic follows14020444 instruction order, including reciprocal/multiply in weight calculation and per-operation rounding. Retarget and return velocities match independently captured native fields exactly, not merely rendered positions. No global FPU-control-word claim is made.",
+      "camera_discriminator": "During initial cursor positioning, native view origin changed(176,294)->(176,265) while ID1 world and float stayed(882,733), pending ground command0. All later commands were camera-adjusted to verified native cursor-world cells. Entity motion then occurred with native origin fixed(176,265). Port manual pan likewise left entity float unchanged.",
+      "static_byte_control": "Ten directly relevant complete helper bodies and actor/world vtable ranges match immutable Server.dll. Original15-function controls reused; full initializer disassembled from its verified entry/range.",
+      "comparison_scope": "Complete native mid-retarget and post-arrival return windows are each seeded once from a recorded before-command checkpoint. All subsequent position, prefetch, velocity, heading, phase, tick clock and arrival are calculated and exactly match38 observed states. The intervening forward leg dynamically replanned and is excluded from direct-path parity."
+    },
+    "native_windows": [
+      {
+        "label": "mid-retarget",
+        "checked_native_states": 19,
+        "all_position_velocity_heading_clock_phase_and_arrival_exact": true,
+        "arrival": [
+          882.160400390625,
+          732.782470703125
+        ]
+      },
+      {
+        "label": "return-after-arrival",
+        "checked_native_states": 19,
+        "all_position_velocity_heading_clock_phase_and_arrival_exact": true,
+        "arrival": [
+          884.6992797851562,
+          734.3597412109375
+        ]
+      }
+    ],
+    "verification": {
+      "project_suite": {
+        "command": "python tests/run_all.py",
+        "tests": 257,
+        "result": "OK",
+        "duration_seconds": 226.34,
+        "remaining_failures": [],
+        "preexisting_advisories": "dialogue and render-exits floors below their observed counts; unchanged outside milestone"
+      },
+      "automation_suite": {
+        "command": "python -m unittest discover -s automation -p \"test_*.py\"",
+        "tests": 21,
+        "result": "OK",
+        "verified_before_native_launch": true,
+        "production_protection_changed": false
+      },
+      "movement_regressions": {
+        "command": "python -m unittest discover -s tests -p test_ground_movement.py",
+        "tests": 9,
+        "result": "OK"
+      },
+      "actual_viewer": {
+        "rl_5": "Initial command; moving retarget held current float while turning; arrival; new forward command; arrival; return; camera-only pan; arrow nudge disabled; inventory and save-preview input blocking; clean Quit",
+        "l1_3": "Captured Kotar initial/reply/CLEAR, restored HUD/world and inventory; clean Quit",
+        "l93_4": "PORT_ONLY approach and camera pan; clean Quit",
+        "callback_errors": []
+      },
+      "native_comparison": [
+        {
+          "label": "mid-retarget",
+          "checked_native_states": 19,
+          "all_position_velocity_heading_clock_phase_and_arrival_exact": true,
+          "arrival": [
+            882.160400390625,
+            732.782470703125
+          ]
+        },
+        {
+          "label": "return-after-arrival",
+          "checked_native_states": 19,
+          "all_position_velocity_heading_clock_phase_and_arrival_exact": true,
+          "arrival": [
+            884.6992797851562,
+            734.3597412109375
+          ]
+        }
+      ],
+      "original_native_samples": {
+        "count": 30,
+        "integer_and_float_positions_exact": true,
+        "alignment": "First recorded native walking tick; recovered initial turn adds68ms to the portable relative clock"
+      },
+      "evidence_validation": {
+        "command": "python tools/validate_evidence.py",
+        "report": "runs/movement756-viewer/evidence-validation.txt",
+        "result": "failures: 0",
+        "evidence_files": 1099,
+        "preexisting_validator_defect_fixed": "Git-state UTF-8 decoding and independent, fail-closed high-water checks",
+        "discriminating_guard_smoke": "runs/movement756-viewer/validator-guard-smoke.txt"
+      }
+    },
+    "limits": [
+      "Only21 previously captured corridor target cells; one direct-segment model, no pathfinding, collision/replanning or formation.",
+      "No simulation of other actors, combat, travel, full save loading or native walk/idle art.",
+      "Manual camera pan and character-generator UI visual proxy remain explicitly PORT_ONLY; no automatic camera-follow contract.",
+      "No claim of mouse/network/frame-latency parity; comparisons align processed actor clocks.",
+      "Existing dialogue/HUD/inventory/save-preview modes retained; native reply submission remains OPEN."
+    ],
+    "attempts_and_method_change": [
+      {
+        "run": "runs/movement756-repeated",
+        "result": "Mid click emitted native type2 targeting entity3, not ground. Preserved as input contamination, not a negative retarget result.",
+        "change": "Used verified ground cursor-world targeting of original start, with strict destination/path gates."
+      },
+      {
+        "run": "runs/movement756-ground-only",
+        "result": "Ground mid-retarget and post-arrival return were complete direct segments. Intervening forward command accepted but later native path/velocity changed dynamically.",
+        "change": "Tried shorter captured-corridor segments with a throughout-path guard."
+      },
+      {
+        "run": "runs/movement756-short-corridor",
+        "result": "Initial throughout-path guard failed; sampler stopped and cleanup verified. No successful repeated sequence claimed; failing row values were not retained.",
+        "change": "After two route contaminations, stopped ambient-route capture and changed to static acceptance/turn dataflow plus checkpointed comparison of clean native windows. No collision or pathfinding expansion."
+      }
+    ],
+    "cleanup": {
+      "all_native_runs_cleanup_verified": true,
+      "hkcu_restored": true,
+      "disposable_baseline_reset": true,
+      "protected_input_full_signatures_unchanged": [
+        "authoritative_zlato2",
+        "authoritative_dxwnd",
+        "legacy_zlato2"
+      ],
+      "owned_native_processes_remaining": [],
+      "native_instrumentation": "ReadProcessMemory only; no debugger/patch/watch/process write. Inherited unused dialogue metadata is not evidence of instrumented native sites.",
+      "viewer_processes_exited": [
+        "rl_5",
+        "l1_3",
+        "l93_4"
+      ],
+      "temporary_gui_driver_removed": true,
+      "final_census": "runs/movement756-viewer/runtime-cleanup.json",
+      "external_effect_limit": "No Procmon capture; known HKCU state restored and disposable baseline reset, other incidental OS/tool effects not inventoried.",
+      "ground_input_approval_markers_retired": true,
+      "approval_receipts": "All three historical approvals renamed approved-ground-input-record.txt; no active allow-ground-input marker remains."
+    },
+    "sources": [
+      {
+        "path": "evidence/scenarios/slot1-rl5-movement.json",
+        "sha256": "5065f630f421a0ffe2247a2548304e1e77376b3885b326b87c8746008daf1942"
+      },
+      {
+        "path": "evidence/scenarios/slot1-rl5-repeated-movement.json",
+        "sha256": "c95d678c653cecbd2efd8141add65724c33b08f34b1173a8653bb2a89f8540e7"
+      },
+      {
+        "path": "runs/movement756-repeated/server-command-helpers.txt",
+        "sha256": "6d7feb294989e58c56101a1531c6a805a19ff5e4ee8ab853efac7cb6f4ee877a"
+      },
+      {
+        "path": "runs/movement756-repeated/server-acceptance-clock-and-turn.txt",
+        "sha256": "7e83f21cae96503800a87f3a04f2b7af8efa153bc6f0a1aa0ea62677e013b893"
+      },
+      {
+        "path": "runs/movement756-repeated/server-repeat-full-byte-controls.json",
+        "sha256": "e2a8155d8da3c0ed99c79ceec9af39322c8aa423f46d59a1adf5b6b37507eef5"
+      },
+      {
+        "path": "runs/movement756-repeated/server-initializer-disassembly.txt",
+        "sha256": "aa1e3c571ea0bbcf726104be87f5a5faa3f4f5f6f5184869ca651f762f45884b"
+      },
+      {
+        "path": "runs/movement756-repeated/runtime-observation.json",
+        "sha256": "ccfa7215d11b3e89262b4c2dc5254c431b78df94906e656d180b904d2de5649a"
+      },
+      {
+        "path": "runs/movement756-repeated/commands.json",
+        "sha256": "9c90bfcb0b78d3ce922ada520decc4158c65e36b57eab77fa86196e7198b2a07"
+      },
+      {
+        "path": "runs/movement756-repeated/samples.json",
+        "sha256": "adc81e7818583d190a2065e8ce62cf0aad33f58ff2924d5b942ef83b2bed8d15"
+      },
+      {
+        "path": "runs/movement756-ground-only/runtime-observation.json",
+        "sha256": "79fa20cd3aa32562d9efac028d59ecca12b09949e3dbc9070819c9c9149ec26f"
+      },
+      {
+        "path": "runs/movement756-ground-only/commands.json",
+        "sha256": "4c8ca9866cf292742b4efad74ade17ac75c6efbc7db39fa1de4314aa9786707a"
+      },
+      {
+        "path": "runs/movement756-ground-only/samples.json",
+        "sha256": "cef6cc7718512656a9fc85cca0b1b94e40f60434ccaf7621628f2910be1e0633"
+      },
+      {
+        "path": "runs/movement756-ground-only/arrivals.json",
+        "sha256": "beef4deefc904f5ba3ddf96db5a749207171f8322d5d917d1dbdb59015876fe9"
+      },
+      {
+        "path": "runs/movement756-ground-only/native-port-comparison.json",
+        "sha256": "b113d16bd079387cf29b7561a4a8b284ce620aa9b15aa0094bb4f7347eaa8917"
+      },
+      {
+        "path": "runs/movement756-short-corridor/runtime-observation.json",
+        "sha256": "8c2bd91f28c0b703865c6810edc9b33a7a916744ac867b04738159d236ef29fc"
+      },
+      {
+        "path": "runs/movement756-short-corridor/samples.json",
+        "sha256": "94785bd95a6248a37e82c3e9c38e2eece2c94509df996daf089e31fde123432c"
+      },
+      {
+        "path": "runs/movement756-viewer/runtime-cleanup.json",
+        "sha256": "9cbf05ad8a3697898cd8aabab31a13843c642b48d15a387d51bc4ccd1bb0c25f"
+      },
+      {
+        "path": "runs/movement756-viewer/verification.json",
+        "sha256": "f937ed231f0650be1b016a3e02c4d05d5120108b093a516dfe380975834ca60d"
+      },
+      {
+        "path": "runs/movement756-viewer/rl_5/observation.json",
+        "sha256": "f9fa29d05c12ea7ad81c10a75e5f515958a84c2f8ef7863d5d25d1d8e193cd27"
+      },
+      {
+        "path": "runs/movement756-viewer/l1_3/observation.json",
+        "sha256": "5fb36a4e5a7e675193c656173d9be3fa0d6cd999a9d25d51a3f00fe7d2dce9f1"
+      },
+      {
+        "path": "runs/movement756-viewer/l93_4/observation.json",
+        "sha256": "959b368a3054488ad447f2d32d4ef8ee9aabfe1aa69e7926eb1d9acf06565bb3"
+      },
+      {
+        "path": "tools/validate_evidence.py",
+        "sha256": "a3a91c170e7ac9d98e96f32583ca1d9a7db8a156aabaccdb8e8ffc684480c618"
+      },
+      {
+        "path": "runs/movement756-viewer/evidence-validation-before-fix.txt",
+        "sha256": "a1391520c05959168baaec803d8a12c0cddb80a61458d426c92f53d2afbeb890"
+      },
+      {
+        "path": "runs/movement756-viewer/evidence-validation.txt",
+        "sha256": "4d8ea59aba94ff2c33a9ef33941505f35bd232b9877a8ef1cce0978f3c903730"
+      },
+      {
+        "path": "runs/movement756-viewer/validator-guard-smoke.txt",
+        "sha256": "639af0aaf967f2b61b405034d11bd2318b3bfb04913ba433732970cceb30dcbd"
+      }
+    ],
+    "verification_tool_fix": {
+      "classification": "Pre-existing standalone validator defect, not a movement regression",
+      "file": "tools/validate_evidence.py",
+      "failure_before": "Git-state decoding used Windows CP1251 on UTF-8 bytes, then the high-water guard referenced an undefined now set.",
+      "fix": "Explicit UTF-8 and checked Git read; always compute live lesson set independently; unreadable committed state fails closed; empty lesson set reports guarded failures instead of crashing.",
+      "discriminating_controls": "Actual validator passes; injected Git-read failure exits1; an in-memory lessonless state exits1 with lesson-loss, max and count failures. No evidence gate was skipped or lowered.",
+      "iteration_mark": "recorded_at_iteration advanced755->756 to equal live iteration; state_max_lesson133 and state_lesson_count132 unchanged."
+    }
   }
 }

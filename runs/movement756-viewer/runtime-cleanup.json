@@ -1,0 +1,78 @@
+{
+  "checked_utc": "2026-10-11T04:53:44.584219+00:00",
+  "native_processes_remaining": [],
+  "instrumentation": "ReadProcessMemory only; no native debugger, INT3, watch or process write in any experiment",
+  "runs": [
+    {
+      "run": "runs\\movement756-repeated\\runtime-observation.json",
+      "cleanup_ok": true,
+      "protected_input_signatures_unchanged": {
+        "authoritative_zlato2": true,
+        "authoritative_dxwnd": true,
+        "legacy_zlato2": true
+      },
+      "hkcu_restored": true,
+      "hkcu_restore_errors": [],
+      "owned_orphans_absent": true,
+      "reset_after": {
+        "returncode": 0,
+        "stdout": "{\n  \"reset\": true,\n  \"baseline_hashes_match\": true,\n  \"work_root\": \"runtime/disposable/work\",\n  \"external_writes\": false\n}\n",
+        "stderr": "",
+        "reset": true,
+        "baseline_hashes_match": true,
+        "external_writes": false,
+        "passed": true
+      }
+    },
+    {
+      "run": "runs\\movement756-ground-only\\runtime-observation.json",
+      "cleanup_ok": true,
+      "protected_input_signatures_unchanged": {
+        "authoritative_zlato2": true,
+        "authoritative_dxwnd": true,
+        "legacy_zlato2": true
+      },
+      "hkcu_restored": true,
+      "hkcu_restore_errors": [],
+      "owned_orphans_absent": true,
+      "reset_after": {
+        "returncode": 0,
+        "stdout": "{\n  \"reset\": true,\n  \"baseline_hashes_match\": true,\n  \"work_root\": \"runtime/disposable/work\",\n  \"external_writes\": false\n}\n",
+        "stderr": "",
+        "reset": true,
+        "baseline_hashes_match": true,
+        "external_writes": false,
+        "passed": true
+      }
+    },
+    {
+      "run": "runs\\movement756-short-corridor\\runtime-observation.json",
+      "cleanup_ok": true,
+      "protected_input_signatures_unchanged": {
+        "authoritative_zlato2": true,
+        "authoritative_dxwnd": true,
+        "legacy_zlato2": true
+      },
+      "hkcu_restored": true,
+      "hkcu_restore_errors": [],
+      "owned_orphans_absent": true,
+      "reset_after": {
+        "returncode": 0,
+        "stdout": "{\n  \"reset\": true,\n  \"baseline_hashes_match\": true,\n  \"work_root\": \"runtime/disposable/work\",\n  \"external_writes\": false\n}\n",
+        "stderr": "",
+        "reset": true,
+        "baseline_hashes_match": true,
+        "external_writes": false,
+        "passed": true
+      }
+    }
+  ],
+  "viewer_modes_exited_cleanly": [
+    "rl_5",
+    "l1_3",
+    "l93_4"
+  ],
+  "active_ground_input_approval_markers_absent": true,
+  "approval_receipts": "Renamed all three allow-ground-input markers to approved-ground-input-record.txt after cleanup; receipts preserved without authorizing a rerun.",
+  "external_effect_limit": "Known HKCU state restored and disposable work baseline reset by each native harness. No Procmon capture; other incidental OS/tool external effects were not inventoried."
+}

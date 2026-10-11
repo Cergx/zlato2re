@@ -1,0 +1,61 @@
+{
+  "project_suite": {
+    "command": "python tests/run_all.py",
+    "tests": 257,
+    "result": "OK",
+    "duration_seconds": 226.34,
+    "remaining_failures": [],
+    "preexisting_advisories": "dialogue and render-exits floors below their observed counts; unchanged outside milestone"
+  },
+  "automation_suite": {
+    "command": "python -m unittest discover -s automation -p \"test_*.py\"",
+    "tests": 21,
+    "result": "OK",
+    "verified_before_native_launch": true,
+    "production_protection_changed": false
+  },
+  "movement_regressions": {
+    "command": "python -m unittest discover -s tests -p test_ground_movement.py",
+    "tests": 9,
+    "result": "OK"
+  },
+  "actual_viewer": {
+    "rl_5": "Initial command; moving retarget held current float while turning; arrival; new forward command; arrival; return; camera-only pan; arrow nudge disabled; inventory and save-preview input blocking; clean Quit",
+    "l1_3": "Captured Kotar initial/reply/CLEAR, restored HUD/world and inventory; clean Quit",
+    "l93_4": "PORT_ONLY approach and camera pan; clean Quit",
+    "callback_errors": []
+  },
+  "native_comparison": [
+    {
+      "label": "mid-retarget",
+      "checked_native_states": 19,
+      "all_position_velocity_heading_clock_phase_and_arrival_exact": true,
+      "arrival": [
+        882.160400390625,
+        732.782470703125
+      ]
+    },
+    {
+      "label": "return-after-arrival",
+      "checked_native_states": 19,
+      "all_position_velocity_heading_clock_phase_and_arrival_exact": true,
+      "arrival": [
+        884.6992797851562,
+        734.3597412109375
+      ]
+    }
+  ],
+  "original_native_samples": {
+    "count": 30,
+    "integer_and_float_positions_exact": true,
+    "alignment": "First recorded native walking tick; recovered initial turn adds68ms to the portable relative clock"
+  },
+  "evidence_validation": {
+    "command": "python tools/validate_evidence.py",
+    "report": "runs/movement756-viewer/evidence-validation.txt",
+    "result": "failures: 0",
+    "evidence_files": 1099,
+    "preexisting_validator_defect_fixed": "Git-state UTF-8 decoding and independent, fail-closed high-water checks",
+    "discriminating_guard_smoke": "runs/movement756-viewer/validator-guard-smoke.txt"
+  }
+}

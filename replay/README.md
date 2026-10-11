@@ -67,16 +67,27 @@ the Client selected-entity ID independently joins that same reference.
 `ground_movement.GroundMovement` owns its floating world position and destination.
 It does not use the debug `Player.step()` path or move an image in screen space.
 
-Left-click an outlined captured-corridor cell to issue a ground destination.
-The native screen-to-world transform adds the independent camera origin before
-12x9 cell conversion. The direct-segment implementation uses the measured
-53ms tick, anisotropic profile `(5.8333335, 5.0)`, float32 accumulation and
-native nearest-segment-stop behavior. It does not invent an exact floating
-cell-center snap. The recorded command to `(57,69)` moves entity 1 from
-integer world `(882,733)` to `(690,625)`; the final float remains
-`(690.5253295898438,625.2953491210938)`. All 30 retained processed-tick samples
-match the port's integer and floating positions. This comparison aligns actor
-ticks, not mouse/network/frame latency.
+Left-click an outlined captured-corridor cell, including while moving or after
+arrival. A new ground command replaces the destination and recalculates velocity
+from the **current** published float/integer position. It discards the old
+prefetched step but preserves both current position and the processed actor clock;
+it does not first advance the old route to input time or restart timing.
+The screen-to-world transform adds the independent camera origin before12x9
+cell conversion. A command to the already-current cell leaves motion unchanged.
+
+The recovered turn-before-walk phase holds world position. It advances the native
+16-direction heading at34ms, including a separate completion tick, then walks
+at53ms. Arrival switches to the71ms idle-clock phase, which continues between
+commands. All phases use the native strict `elapsed > interval` test. The measured
+anisotropic profile `(5.8333335,5.0)`, native instruction-order binary32 arithmetic,
+float accumulation and nearest-segment-stop check calculate movement; arrival does
+not snap to an invented exact floating cell center.
+
+The initial command to `(57,69)` still moves entity1 from `(882,733)` to `(690,625)`,
+with float `(690.5253295898438,625.2953491210938)`. Its30 retained samples begin
+after the initial turn, so the regression aligns their walking-clock origin with
+the recovered two34ms turn ticks. It does not equate mouse/network/frame latency
+with actor ticks.
 
 Positions are calculated, not replayed from those samples. `command_screen()`
 converts the requested destination to a cell center and derives velocity from
@@ -84,8 +95,20 @@ the current entity position and recovered profile; `advance()` performs
 float32 accumulation and the recovered arrival-distance check. Neither reads
 `native_samples` or `native_arrival`. The frozen native positions are expected
 results in `tests/test_ground_movement.py`; their processed clocks select when
-to compare, not where to place the entity. A separate short-destination test
-checks that a different admitted target stops before the recorded route does.
+to compare, not where to place the entity. A different admitted target verifies
+that calculation stops before the original route's arrival.
+
+`evidence/scenarios/slot1-rl5-repeated-movement.json` independently validates a
+complete moving retarget and a complete post-arrival return from read-only native
+observations. Each comparison seeds **one** native before-command checkpoint;
+the port then calculates every subsequent float/integer position, velocity,
+heading, turn/walk/idle clock and arrival. The production module does not load
+this comparison fixture. All38 retained states match exactly, including velocity
+ULPs that would differ if only the final arithmetic expression were rounded.
+The intervening native forward leg dynamically replanned and is explicitly
+excluded from direct-segment parity; collision/replanning was not implemented.
+The runnable viewer separately exercises a continuous initial command, moving
+retarget, arrival, new forward command and return using its calculated state.
 
 Run the complete project suite with `python tests/run_all.py`, including its
 custom-script tests and coverage floors, then `python tools/validate_evidence.py`.
@@ -93,6 +116,9 @@ Suite regressions use distinct module names (`test_person_script_corpus`,
 `test_script_parser_contract`, `test_shader_script_corpus`) to avoid colliding
 with the standalone scripts under `replay/` during unittest discovery. Their
 existing assertions and coverage floors are retained.
+The evidence validator explicitly decodes committed Git state as UTF-8 on Windows.
+An unreadable Git history fails closed; live-state lesson/high-water checks are
+computed independently and still reject an empty or truncated lesson set.
 
 Default scale is 1; `--scale 2` reduces the display while preserving the world
 coordinate transform. The world viewport is 1024x720 inside a 1024x768 frame,

@@ -1,0 +1,16 @@
+{
+  "pid": 21468,
+  "hwnd": "0x620410",
+  "method": "owned target plus prior foreground thread attachment, always detached",
+  "attempts": [
+    {
+      "target_thread": 18956,
+      "foreground_thread": 18956,
+      "attached_and_detached": [
+        18956
+      ],
+      "exact_foreground_match": true
+    }
+  ],
+  "passed": true
+}

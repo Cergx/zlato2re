@@ -124,16 +124,18 @@ if SHAPE in parsed:
 #    missing now. This is the same discipline as check 1b: verify a count, don't sample.
 if STATE.exists():
     import subprocess
+    pat = r'Method lesson (\d+)'
+    now = {int(x) for x in re.findall(pat, STATE.read_text(encoding='utf-8'))}
     try:
         committed = subprocess.run(
             ['git', 'show', 'HEAD:AUTONOMOUS_RE_STATE.md'],
-            capture_output=True, text=True, cwd=str(ROOT), timeout=20).stdout
-    except Exception:
+            capture_output=True, text=True, encoding='utf-8', check=True,
+            cwd=str(ROOT), timeout=20).stdout
+    except Exception as exc:
+        failures.append(f'cannot verify committed state lessons: {exc}')
         committed = ''
     if committed:
-        pat = r'Method lesson (\d+)'
         was = {int(x) for x in re.findall(pat, committed)}
-        now = {int(x) for x in re.findall(pat, STATE.read_text(encoding='utf-8'))}
         lost = sorted(was - now)
         check(not lost,
               f'state file LOST lessons present in the committed version: {lost} '
@@ -148,8 +150,8 @@ if STATE.exists():
         hwm = integ.get('state_max_lesson')
         hwc = integ.get('state_lesson_count')
         if hwm is not None:
-            check(max(now) >= hwm,
-                  f'state max lesson {max(now)} is below the recorded high-water mark {hwm} '
+            check(max(now, default=0) >= hwm,
+                  f'state max lesson {max(now, default=0)} is below the recorded high-water mark {hwm} '
                   f'- lessons were lost; restore from git or raise a NEW evidence file (never lower the mark)')
         if hwc is not None:
             check(len(now) >= hwc,

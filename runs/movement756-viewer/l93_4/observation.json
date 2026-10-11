@@ -1,0 +1,45 @@
+{
+  "mode": "l93_4",
+  "records": [
+    {
+      "label": "initial",
+      "image": "runs\\movement756-viewer\\l93_4\\initial.png",
+      "size": [
+        415,
+        312
+      ],
+      "sha256": "f8ad0ee5614ef18b6ac27a5ebb63f92658bef6d3d59d39b981ec74b0a99762aa",
+      "labels": [
+        "PORT_ONLY/UNSUPPORTED: arrow movement, the 96px proximity trigger, placement-to-text join, and nearest-person speaker label are heuristics; native dialogue display and VM behavior are UNKNOWN.",
+        "PORT_ONLY viewport: central 80% crop resized to frame; step=16 frame px; offset=(41,31), bounds=(0..83,0..62). Scene/player state is unchanged. The displayed cutout is the viewer-designated port sprite; native player identity UNKNOWN."
+      ]
+    },
+    {
+      "label": "approach",
+      "image": "runs\\movement756-viewer\\l93_4\\approach.png",
+      "size": [
+        415,
+        312
+      ],
+      "sha256": "0f0d5940281513291a83baee213f95e7cb8deaa8116eed0e154221826c6300ba",
+      "labels": [
+        "PORT_ONLY/UNSUPPORTED: reached placement id=3; displaying 4 level-wide text candidates. Placement/text and speaker joins are heuristic; native dialogue/VM behavior UNKNOWN.",
+        "PORT_ONLY viewport: central 80% crop resized to frame; step=16 frame px; offset=(41,31), bounds=(0..83,0..62). Scene/player state is unchanged. The displayed cutout is the viewer-designated port sprite; native player identity UNKNOWN."
+      ]
+    },
+    {
+      "label": "camera-pan",
+      "image": "runs\\movement756-viewer\\l93_4\\camera-pan.png",
+      "size": [
+        415,
+        312
+      ],
+      "sha256": "1906aebf5528eefe18469a724a61d08f37f52d0a7dabd95034191b50693023c9",
+      "labels": [
+        "PORT_ONLY/UNSUPPORTED: reached placement id=3; displaying 4 level-wide text candidates. Placement/text and speaker joins are heuristic; native dialogue/VM behavior UNKNOWN.",
+        "PORT_ONLY viewport: central 80% crop resized to frame; step=16 frame px; offset=(41,15), bounds=(0..83,0..62). Scene/player state is unchanged. The displayed cutout is the viewer-designated port sprite; native player identity UNKNOWN."
+      ]
+    }
+  ],
+  "errors": []
+}
