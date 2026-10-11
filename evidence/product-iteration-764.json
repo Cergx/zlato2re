@@ -1,0 +1,48 @@
+{
+  "iteration": 764,
+  "milestone": "Expose the calculated Kotar Type12 reply branches as explicit port-only choice controls while preserving native confidence distinctions.",
+  "result": "IMPLEMENTED_AND_SMOKE_VERIFIED",
+  "implementation": {
+    "behavior": [
+      "The l1_3 generated phrase 0x31A7 page offers explicit port controls for reply IDs 0x3AAD and 0x31AD.",
+      "The selected generated reply ID is passed as LastAnswer to the supported dialogue subset evaluator; generated Type12 keys are calculated, not injected from captured page state.",
+      "The 0x31AD route calculates phrase 0x31B3 and reply IDs 0x31B4 and 0x3AAD; only the independently captured visible row 0x31B4 is rendered.",
+      "The 0x3AAD route calculates phrase 0x3B2F and reply ID 0x3583, matching the native farewell record and text fixture."
+    ],
+    "confidence": {
+      "selected_reply_31AD_and_native_next_record_31B3": "PROVEN_RUNTIME",
+      "selected_reply_3AAD_mapping_to_native_farewell_record": "STRONG_INFERENCE: native row click produced the exact farewell record, but row-to-ID mapping is inferred from geometry/branch novelty",
+      "native_callback_or_outgoing_request_writes_LastAnswer": "UNKNOWN; the port supplies this input explicitly and does not claim native callback parity",
+      "stage2_reply_visibility": "Only visible captured reply row 0x31B4 is displayed; hidden rows are not exposed as user choices",
+      "all_other_script_state_effects": "UNSUPPORTED"
+    }
+  },
+  "native_evidence": [
+    "evidence/client-dialogue-cs-20261004.json:RUNTIME__KOTAR_TYPE12_STAGE1_REPLY_31AD_20261009",
+    "evidence/client-dialogue-cs-20261004.json:RUNTIME_ITERATION588_STAGE1_PROVEN",
+    "evidence/client-dialogue-cs-20261004.json:STATIC__KOTAR_REPLY_RENDERER_RETAINED_ROW_DATA_20261010",
+    "evidence/scenarios/kotar-farewell-0x3b2f.json",
+    "evidence/scenarios/kotar-stage2-selection.json"
+  ],
+  "verification": {
+    "full_suite": "python tests/run_all.py — 273 tests OK",
+    "focused_dialogue": [
+      "python tests/test_cscript_dialogue_subset.py — 6 tests OK",
+      "python tests/test_dialogue.py — 12 tests OK",
+      "python tests/test_dialogue_viewer_pages.py — 2 tests OK"
+    ],
+    "automation": "21 tests OK",
+    "cli_render_smoke": "python -m replay.input_play --smoke --output runs/iteration764-dialogue-ui/render-smoke l1_3 — 4176x3132, 8 actors resolved, frame hash de3388ae6d8c40558786c9f2aec1d7ceca96a58add639aa84a217fdc00fe0db4",
+    "interactive_tk_smoke": "Executed both port-only choices, captured continuation, CLEAR, HUD/inventory and RL_5 pan through the actual Tk window; screenshots reviewed."
+  },
+  "port_screenshots": {
+    "play_start.png": "e098527acf97ffed3a65cf1725db9d5abb4eb229c6d0de27f1e121d830ba02cd",
+    "choice-3aad-farewell.png": "0da9f2694f7e52f19e1781217b54970337791abf8ef7bd3cc533958316349ce5",
+    "choice-31ad-stage2.png": "ab8202f026e2fa0d425c9de456c178975755dbbc827859d424e7b3fd9801ca82",
+    "captured-continuation.png": "e73cf782d12f1976ddfdf4cefd290bfeb7cd5fd57b2c6125a3592828def1e61b",
+    "dialogue-cleared.png": "9c215eb7f8b0e103b5bb3f2df8b5f47036f8e4e6a08ffe040c553505620a327e",
+    "dialogue-hud-inventory.png": "5dd3c114ad4d6255ad9d8fa0fdfd6836290e5ae9c80f54164f0ef304d7457447",
+    "rl5-viewer-after-pan.png": "ea4304aa9fa08700cd2827cece95c8c505f162c3efc74459518fbec4a8107d4e"
+  },
+  "next": "Iteration 765: Extend the calculated 0x31AD path by accepting the native-proven visible 0x31B4 reply ID and validating its calculated phrase 0x52 output against the independent stage-3 Type12 record. Keep unobserved reply choices hidden and label any port-only semantics."
+}

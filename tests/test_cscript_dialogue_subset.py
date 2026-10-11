@@ -10,7 +10,8 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 
 from automation.host_paths import resolve_host_path
 from cs_dialogue import UnsupportedDialogueScript, evaluate_supported_dialogue
-from input_play import (_calculated_kotar_page, _kotar_script_nodes,
+from input_play import (_anchor_calculated_kotar_page, _calculated_kotar_page,
+                        _kotar_native_anchor_records, _kotar_script_nodes,
                         _observed_kotar_pages)
 from pak_reader import Pak
 
@@ -42,6 +43,43 @@ class TestKotarCscriptSubset(unittest.TestCase):
         self.assertEqual(page['source'], 'CSCRIPT_CALCULATED')
         self.assertIn('D_PlaySound', page['ignored_commands'])
         self.assertIn('state_write:Kotar_povtor', page['ignored_commands'])
+
+    def test_each_explicit_reply_id_matches_native_anchored_output(self):
+        stage1 = _calculated_kotar_page(
+            self.levels, self.sdb, 'l1_3', self.nodes, self.pages[0])
+        anchors = _kotar_native_anchor_records(self.pages)
+
+        farewell = _calculated_kotar_page(
+            self.levels, self.sdb, 'l1_3', self.nodes, stage1,
+            selected_reply_key=0x3AAD)
+        farewell_page, farewell_anchor = _anchor_calculated_kotar_page(
+            farewell, anchors)
+        self.assertEqual(farewell_page['keys'], [0x3B2F, 0x3583])
+        self.assertEqual(farewell_anchor['source'],
+                         'native farewell screenshot fixture')
+        self.assertEqual(farewell_page['display_keys'], [0x3B2F, 0x3583])
+        self.assertEqual(len(farewell_page['lines']), 2)
+        self.assertIn('Вертас', farewell_page['lines'][0])
+        self.assertNotIn('%%HeroName', farewell_page['lines'][0])
+
+        branch = _calculated_kotar_page(
+            self.levels, self.sdb, 'l1_3', self.nodes, stage1,
+            selected_reply_key=0x31AD)
+        branch_page, branch_anchor = _anchor_calculated_kotar_page(
+            branch, anchors)
+        self.assertEqual(branch_page['keys'], [0x31B3, 0x31B4, 0x3AAD])
+        self.assertEqual(branch_anchor['source'],
+                         'captured Kotar stage-2 verified reply')
+        self.assertEqual(branch_page['display_keys'], [0x31B3, 0x31B4])
+        self.assertEqual(branch_page['lines'], self.pages[2]['lines'])
+
+    def test_unoffered_user_reply_is_rejected(self):
+        stage1 = _calculated_kotar_page(
+            self.levels, self.sdb, 'l1_3', self.nodes, self.pages[0])
+        with self.assertRaisesRegex(ValueError, 'not offered'):
+            _calculated_kotar_page(
+                self.levels, self.sdb, 'l1_3', self.nodes, stage1,
+                selected_reply_key=0xBEEF)
 
     def test_unknown_state_predicate_is_rejected(self):
         nodes = copy.deepcopy(self.nodes)

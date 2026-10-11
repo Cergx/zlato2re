@@ -345,6 +345,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         static_hud_layer = render_gpanel_static_layer(
             scripts_pak, engine_resources)
     dialogue_script_nodes = None
+    dialogue_anchor_records = []
     if dialogue_pages:
         if levels_pak is None or scripts_pak is None:
             raise ValueError('Kotar CScript playback needs level and script archives')
@@ -352,6 +353,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             from pak_reader import Pak
             sdb_pak = Pak(os.path.join(pak_data_dir(), 'sdb.pak'))
         dialogue_script_nodes = _kotar_script_nodes(scripts_pak)
+        dialogue_anchor_records = _kotar_native_anchor_records(dialogue_pages)
     sprite = _player_sprite(engine_resources)
     if movement is not None:
         # The existing bitmap is a character-generator UI preview, not the
@@ -366,6 +368,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                            (max_view_x // 2, max_view_y // 2))}
     state = {
         'done': False, 'dialogue_index': None,
+        'dialogue_page_kind': None, 'dialogue_page': None,
+        'dialogue_error': None, 'dialogue_choice_buttons': [],
         'port_only_active': False, 'port_only_speaker': None, 'walking': False,
         'inventory_visible': False, 'inventory_panel': None,
         'global_map_window': None, 'global_map_photo': None,
@@ -404,6 +408,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         max(50, min(dialogue_max_height, frame_height - 12)))
     status_label = None
     dialogue_reply_button = None
+    dialogue_choice_frame = tkinter.Frame(root) if dialogue_pages else None
     if movement is not None:
         tkinter.Label(
             root,
@@ -429,12 +434,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     elif dialogue_pages:
         tkinter.Label(
             root,
-            text=('CALCULATED CScript slice: the observed 0x3551 selection after '
-                  'phrase 0x40A2 evaluates the compiled l1_3 graph to phrase 0x31A7 '
-                  'and replies 0x3AAD/0x31AD. Output is checked against the independent '
-                  'captured ID2 keys; captured ID2 anchors viewer cache only. Native '
-                  'record-ID generation, audio, and Kotar_povtor effects are not '
-                  'emulated. Later dialogue edges remain captured checkpoints.'),
+            text=('Port choice buttons pass the generated reply ID directly as '
+                  'LastAnswer; the native callback/outgoing request is not '
+                  'reconstructed. Both calculated key sequences uniquely match '
+                  'native Type12 records. Native 0x31AD -> 0x31B3 selection is '
+                  'PROVEN_RUNTIME; the 0x3AAD -> 0x3B2F association remains '
+                  'STRONG_INFERENCE because its captured click was mapped by '
+                  'row position. Hidden request/state effects, audio, and '
+                  'Kotar_povtor writes are not emulated; later edges remain '
+                  'captured checkpoints.'),
             wraplength=max(260, frame_width)).pack()
     if static_hud_layer is not None:
         tkinter.Label(
@@ -947,35 +955,73 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return compose_movement_view(scene, movement, sprite, scale)
         return compose(scene, player, sprite, scale, viewport_offset=viewport['offset'])
 
+    def clear_dialogue_choice_buttons():
+        for button in state['dialogue_choice_buttons']:
+            button.destroy()
+        state['dialogue_choice_buttons'] = []
+        if dialogue_choice_frame is not None:
+            dialogue_choice_frame.pack_forget()
+
+    def show_dialogue_choice_buttons(page):
+        clear_dialogue_choice_buttons()
+        if dialogue_choice_frame is None:
+            return
+        for key, line in zip(page.get('display_keys', ())[1:],
+                             page.get('lines', ())[1:]):
+            button = tkinter.Button(
+                dialogue_choice_frame,
+                text='Choose 0x%04X: %s' % (key, line),
+                anchor='w', justify='left',
+                wraplength=max(240, frame_width - 24),
+                command=lambda selected_key=key:
+                    select_calculated_choice(selected_key))
+            button.pack(fill='x')
+            state['dialogue_choice_buttons'].append(button)
+        if state['dialogue_choice_buttons']:
+            dialogue_choice_frame.pack(before=spell_button, fill='x')
+
     def refresh():
         if state['done']:
             root.destroy()
             return
         index = state['dialogue_index']
-        if dialogue_reply_button is not None:
-            from interaction import captured_reply_transition
-            if index == 0:
-                if state['dialogue_error'] is not None:
-                    dialogue_reply_button.configure(
-                        text='Unsupported CScript path: %s' % state['dialogue_error'],
-                        state='disabled')
-                else:
-                    dialogue_reply_button.configure(
-                        text='Calculate supported CScript reply for 0x3551',
-                        state='normal')
-                if not dialogue_reply_button.winfo_manager():
-                    dialogue_reply_button.pack(before=spell_button)
-            else:
-                edge = (captured_reply_transition(dialogue_pages, index)
-                        if index is not None else None)
-                if edge is None:
-                    dialogue_reply_button.pack_forget()
-                else:
-                    dialogue_reply_button.configure(
-                        text='Select captured reply: %s' % edge[1],
-                        state='normal')
+        is_calculated_choice_page = (
+            state['dialogue_page_kind'] == 'calculated' and index == 1)
+        if is_calculated_choice_page:
+            if dialogue_reply_button is not None:
+                dialogue_reply_button.pack_forget()
+            if (dialogue_choice_frame is not None
+                    and state['dialogue_choice_buttons']
+                    and not dialogue_choice_frame.winfo_manager()):
+                dialogue_choice_frame.pack(before=spell_button, fill='x')
+        else:
+            if dialogue_choice_frame is not None:
+                dialogue_choice_frame.pack_forget()
+            if dialogue_reply_button is not None:
+                from interaction import captured_reply_transition
+                if index == 0:
+                    if state['dialogue_error'] is not None:
+                        dialogue_reply_button.configure(
+                            text='Unsupported CScript path: %s'
+                            % state['dialogue_error'],
+                            state='disabled')
+                    else:
+                        dialogue_reply_button.configure(
+                            text='Calculate supported CScript reply for 0x3551',
+                            state='normal')
                     if not dialogue_reply_button.winfo_manager():
                         dialogue_reply_button.pack(before=spell_button)
+                else:
+                    edge = (captured_reply_transition(dialogue_pages, index)
+                            if index is not None else None)
+                    if edge is None:
+                        dialogue_reply_button.pack_forget()
+                    else:
+                        dialogue_reply_button.configure(
+                            text='Select captured reply: %s' % edge[1],
+                            state='normal')
+                        if not dialogue_reply_button.winfo_manager():
+                            dialogue_reply_button.pack(before=spell_button)
         viewport_offset = viewport['offset']
         if movement is not None:
             img = compose_world_view()
@@ -1074,8 +1120,29 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         page = dialogue_pages[index]
         result = presentation.receive(page['record'], lambda _record: page)
         if result == 'DISPLAYED':
+            clear_dialogue_choice_buttons()
             state['dialogue_index'] = index
+            state['dialogue_page_kind'] = 'captured'
+            state['dialogue_page'] = page
             state['dialogue_error'] = None
+        refresh()
+
+    def receive_calculated_kotar_page(calculated, required_index=None):
+        page, anchor = _anchor_calculated_kotar_page(
+            calculated, dialogue_anchor_records)
+        if required_index is not None and anchor['viewer_index'] != required_index:
+            raise ValueError('calculated page matched an unexpected native checkpoint')
+        result = presentation.receive(anchor['record'], lambda _record: page)
+        if result != 'DISPLAYED':
+            raise ValueError('viewer cache rejected the calculated native anchor')
+        state['dialogue_index'] = anchor['viewer_index']
+        state['dialogue_page_kind'] = 'calculated'
+        state['dialogue_page'] = page
+        state['dialogue_error'] = None
+        if anchor['viewer_index'] == 1:
+            show_dialogue_choice_buttons(page)
+        else:
+            clear_dialogue_choice_buttons()
         refresh()
 
     def receive_captured_clear():
@@ -1083,7 +1150,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         presentation.receive(clear_record, lambda _record: None)
         if presentation.closed:
+            clear_dialogue_choice_buttons()
             state['dialogue_index'] = None
+            state['dialogue_page_kind'] = None
+            state['dialogue_page'] = None
             state['dialogue_error'] = None
         refresh()
 
@@ -1099,26 +1169,28 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 calculated = _calculated_kotar_page(
                     levels_pak, sdb_pak, scene.name,
                     dialogue_script_nodes, dialogue_pages[0])
-                expected_keys = tuple(dialogue_pages[1]['keys'])
-                if tuple(calculated['keys']) != expected_keys:
-                    raise ValueError(
-                        'calculated keys differ from independent captured ID2')
-                result = presentation.receive(
-                    dialogue_pages[1]['record'], lambda _record: calculated)
-                if result != 'DISPLAYED':
-                    raise ValueError('viewer cache rejected the calculated page anchor')
+                receive_calculated_kotar_page(calculated, required_index=1)
             except ValueError as exc:
                 state['dialogue_error'] = str(exc)
                 refresh()
-                return
-            state['dialogue_index'] = 1
-            state['dialogue_error'] = None
-            refresh()
             return
         from interaction import captured_reply_transition
         edge = captured_reply_transition(dialogue_pages, index)
         if edge is not None:
             receive_kotar_page(edge[0])
+
+    def select_calculated_choice(selected_key):
+        if (state['dialogue_page_kind'] != 'calculated'
+                or state['dialogue_index'] != 1):
+            return
+        try:
+            calculated = _calculated_kotar_page(
+                levels_pak, sdb_pak, scene.name, dialogue_script_nodes,
+                state['dialogue_page'], selected_reply_key=selected_key)
+            receive_calculated_kotar_page(calculated)
+        except ValueError as exc:
+            state['dialogue_error'] = str(exc)
+            refresh()
 
     def toggle_inventory():
         if state['walking']:
@@ -1374,15 +1446,17 @@ def _kotar_script_nodes(pak_scripts):
     return parsed['nodes']
 
 
-def _calculated_kotar_page(pak_levels, pak_sdb, level, nodes, source_page):
-    """Calculate one supported Kotar output page from state and CScript nodes."""
+def _calculated_kotar_page(pak_levels, pak_sdb, level, nodes, source_page,
+                           selected_reply_key=None):
+    """Calculate one supported Kotar output page from explicit reply state."""
     from cs_dialogue import evaluate_supported_dialogue
     from interaction import dialogue_content_for_keys
 
     if level.lower() != 'l1_3' or nodes is None:
         raise ValueError('supported Kotar CScript graph is unavailable')
     source_keys = source_page.get('keys', ())
-    selected = source_page.get('selected_reply_key')
+    selected = (source_page.get('selected_reply_key')
+                if selected_reply_key is None else selected_reply_key)
     if len(source_keys) < 2 or selected is None:
         raise ValueError('source checkpoint lacks phrase/reply state')
     phrase_key = int(source_keys[0])
@@ -1404,11 +1478,11 @@ def _calculated_kotar_page(pak_levels, pak_sdb, level, nodes, source_page):
         'speaker': next(iter(speakers)),
         'lines': [row[2] for row in rows],
         'keys': keys,
+        'display_keys': keys,
         'selected_reply_key': None,
         'source': 'CSCRIPT_CALCULATED',
         'ignored_commands': result['ignored_commands'],
     }
-
 
 def _observed_kotar_pages(pak_levels, pak_sdb, level):
     """Resolve the verified captured path; final-page replies stay disabled."""
@@ -1512,6 +1586,103 @@ def _observed_kotar_pages(pak_levels, pak_sdb, level):
                 next_data['record_prefix_hex'] + next_data['reply_entries_hex']))[0]
             pages[-1]['verified_edge'] = (phrase_key, int(selected, 0), next_key)
     return pages
+
+
+def _kotar_native_anchor_records(pages):
+    """Collect independent type-12 records and their screenshot-backed rows."""
+    import json
+    from interaction import type12_dialogue_keys
+    with open(os.path.join(_REPO, 'evidence', 'scenarios',
+                           'kotar-stage2-selection.json'),
+              encoding='utf-8') as stream:
+        stage2 = json.load(stream)
+    captured_name = stage2.get('captured_player_name')
+    if stage2.get('status') != 'PROVEN_RUNTIME' or not captured_name:
+        raise ValueError('Kotar captured-name substitution lacks runtime provenance')
+
+    anchors = []
+    for index, page in enumerate(pages):
+        phrase, replies = type12_dialogue_keys(page['record'])
+        display_keys = list(page['keys'])
+        if (not display_keys or display_keys[0] != phrase
+                or len(display_keys) != len(page['lines'])
+                or len(set(display_keys)) != len(display_keys)
+                or any(key not in [phrase, *replies] for key in display_keys)):
+            raise ValueError('captured anchor visibility disagrees with raw type-12 keys')
+        anchors.append({
+            'record': page['record'],
+            'display_keys': display_keys,
+            'visible_text': list(page['lines']),
+            'captured_player_name': captured_name,
+            'viewer_index': index,
+            'source': page['title'],
+        })
+
+    with open(os.path.join(_REPO, 'evidence', 'scenarios',
+                           'kotar-farewell-0x3b2f.json'),
+              encoding='utf-8') as stream:
+        fixture = json.load(stream)
+    record_data = fixture.get('record', {})
+    record = (bytes.fromhex(record_data.get('record_prefix_hex', ''))
+              + bytes.fromhex(record_data.get('reply_entries_hex', '')))
+    phrase, replies = type12_dialogue_keys(record)
+    visible_text = fixture.get('visible_text', ())
+    if (fixture.get('status') != 'PROVEN_RUNTIME'
+            or not fixture.get('sdb_backed')
+            or phrase != int(record_data.get('phrase_key', '0'), 0)
+            or [hex(key) for key in replies] != record_data.get(
+                'reply_keys_offered')
+            or len(visible_text) != 1 + len(replies)
+            or captured_name not in ' '.join(visible_text)):
+        raise ValueError('Kotar farewell anchor lacks a complete native visible-row/name contract')
+    anchors.append({
+        'record': record,
+        'display_keys': [phrase, *replies],
+        'visible_text': list(visible_text),
+        'captured_player_name': captured_name,
+        'viewer_index': None,
+        'source': 'native farewell screenshot fixture',
+    })
+    return anchors
+
+
+def _anchor_calculated_kotar_page(page, anchors):
+    """Match calculated keys to one native record without using its content."""
+    from interaction import type12_dialogue_keys
+
+    matches = []
+    for anchor in anchors:
+        phrase, replies = type12_dialogue_keys(anchor['record'])
+        if [phrase, *replies] == list(page['keys']):
+            matches.append(anchor)
+    if len(matches) != 1:
+        raise ValueError(
+            'calculated CScript keys lack one unique independent native anchor')
+    anchor = matches[0]
+    display_keys = anchor['display_keys']
+    if (not display_keys or display_keys[0] != page['keys'][0]
+            or len(set(display_keys)) != len(display_keys)
+            or any(key not in page['keys'] for key in display_keys)):
+        raise ValueError('native visible-row contract does not fit calculated output')
+    if (len(page['keys']) != len(page['lines'])
+            or len(set(page['keys'])) != len(page['keys'])):
+        raise ValueError('calculated dialogue keys are not uniquely rendered')
+    line_by_key = dict(zip(page['keys'], page['lines']))
+    display_lines = [line_by_key[key] for key in display_keys]
+    if any('%%HeroName' in line for line in display_lines):
+        captured_name = anchor.get('captured_player_name')
+        if (not captured_name or not any(
+                captured_name in text for text in anchor.get('visible_text', ()))):
+            raise ValueError('native anchor does not support captured-name substitution')
+        display_lines = [
+            line.replace('%%HeroName .', captured_name + '.')
+                .replace('%%HeroName', captured_name)
+            for line in display_lines]
+    return ({
+        **page,
+        'display_keys': list(display_keys),
+        'lines': display_lines,
+    }, anchor)
 
 
 def _smoke(scene, sprite, pages, output_dir, scale=4):

@@ -12494,5 +12494,61 @@
     },
     "boundary": "Not a general CScript VM. Initial LastPhrase/LastAnswer are checkpoint-backed; arbitrary choice selection, later calculated edges, native record-ID generation, audio and state writes remain unsupported. Unknown predicates, commands, tags, cycles and non-convergent operations fail closed.",
     "supersedes": "The implementation next-action in RUNTIME_ITERATION762_CSCRIPT_D_SAY_TYPE12_SOURCE is resolved only for this first supported transition; its static/runtime observations remain unchanged."
+  },
+  "PORT_ITERATION764_REPLY_CHOICE_PORT_SMOKE_20261012": {
+    "iteration": 764,
+    "classification": "PORT_UI_SMOKE_WITH_NATIVE_BRANCH_ANCHORS",
+    "native_claims": {
+      "reply_31AD_selected_and_native_phrase_31B3_record": "PROVEN_RUNTIME",
+      "reply_3AAD_to_farewell_3B2F_association": "STRONG_INFERENCE; native visible row click produced exact farewell record, row-to-ID mapping inferred from geometry and branch novelty",
+      "renderer_retains_reply_id_in_row_data": "PROVEN_STATIC; callback/outgoing request remains UNKNOWN"
+    },
+    "port_behavior": {
+      "initial_phrase": "0x31A7",
+      "explicit_port_choice_ids": [
+        "0x3AAD",
+        "0x31AD"
+      ],
+      "31AD_calculated_output": {
+        "phrase": "0x31B3",
+        "replies": [
+          "0x31B4",
+          "0x3AAD"
+        ]
+      },
+      "3AAD_calculated_output": {
+        "phrase": "0x3B2F",
+        "replies": [
+          "0x3583"
+        ]
+      },
+      "state_semantics": "Port supplies the chosen ID as LastAnswer to the supported evaluator. This does not establish native callback or state-update semantics."
+    },
+    "unsupported": [
+      "general CScript VM execution",
+      "unobserved native state effects",
+      "hidden reply rows as selectable choices"
+    ],
+    "native_evidence_refs": [
+      "RUNTIME__KOTAR_TYPE12_STAGE1_REPLY_31AD_20261009",
+      "RUNTIME_ITERATION588_STAGE1_PROVEN",
+      "STATIC__KOTAR_REPLY_RENDERER_RETAINED_ROW_DATA_20261010",
+      "evidence/scenarios/kotar-farewell-0x3b2f.json",
+      "evidence/scenarios/kotar-stage2-selection.json"
+    ],
+    "port_smoke": {
+      "command": "python -m replay.input_play --smoke --output runs/iteration764-dialogue-ui/render-smoke l1_3",
+      "result": "4176x3132; 8 actors resolved; screenshot sha256 de3388ae6d8c40558786c9f2aec1d7ceca96a58add639aa84a217fdc00fe0db4",
+      "tk_smoke": "Actual Tk window exercised both port-only choices, captured continuation, CLEAR, HUD/inventory and RL_5 pan; screenshots visually reviewed."
+    },
+    "verification": {
+      "full_suite": "python tests/run_all.py: 273 tests OK",
+      "automation_tests": "21 tests OK",
+      "cscript_subset": "6 tests OK",
+      "dialogue_tests": "12 tests OK",
+      "dialogue_viewer_tests": "2 tests OK"
+    },
+    "product_record": "evidence/product-iteration-764.json",
+    "next": "Calculate the proven 0x31B4 reply from the 0x31B3 page and validate the resulting 0x52 phrase record, while keeping unobserved stage-3 choices hidden."
   }
 }

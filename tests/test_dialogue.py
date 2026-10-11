@@ -146,12 +146,14 @@ class TestDialogueSurface(unittest.TestCase):
         self.assertFalse(is_prose('LastPhrase'))
         self.assertFalse(is_prose('Kotar\\da.ogg'))
 
-    def test_kotar_viewer_exposes_only_captured_reply_transitions(self):
+    def test_native_kotar_capture_edges_remain_constrained(self):
         from input_play import _observed_kotar_pages
         import json
         pages = _observed_kotar_pages(
             levels_pak(), Pak(os.path.join(BASE, 'sdb.pak')), 'l1_3')
         self.assertEqual(len(pages), 4)
+        # This helper describes verified capture links, not the viewer's
+        # selected-reply implementation. The viewer calculates stage-1 choices.
         self.assertEqual(pages[0]['selected_reply_key'], '0x3551')
         self.assertEqual(
             captured_reply_transition(pages, 0), (1, 'Я слушаю.'))

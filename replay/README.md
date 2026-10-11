@@ -20,24 +20,36 @@ opens `l1_3` at scale 7 by default (`--scale` adjusts for smaller displays).
 It renders resource-backed actors with the port player sprite. “Replay initial
 captured Kotar checkpoint” shows the initial type-12 page. The
 “Calculate supported CScript reply for 0x3551” control evaluates the compiled
-`l1_3.p1_kotar.d1.age.cs` graph from the page's `LastPhrase=0x40A2` and
-`LastAnswer=0x3551` inputs. It calculates phrase `0x31A7` and reply keys
-`0x3AAD` / `0x31AD`; the output keys are checked against the independent native
-stage-1 record before display. That captured ID2 record anchors only the
-existing viewer cache; native record-ID generation is not emulated.
+`l1_3.p1_kotar.d1.age.cs` graph from `LastPhrase=0x40A2` and `LastAnswer=0x3551`.
+It calculates phrase `0x31A7` and replies `0x3AAD` / `0x31AD`; output keys are
+checked against an independent native type-12 record before display. That
+record anchors only the viewer cache; native record-ID generation is not
+emulated.
 
-The calculated output uses exact SDB text for the phrase and replies. The
-recorded `0x31AD` selection then advances to phrase `0x31B3`; its verified
-`0x31B4` reply (“И я - один из этих трех да?”) advances to phrase `0x52`.
-Those later edges remain captured checkpoint playback; only the selected
-stage-2 reply is exposed. The screenshot-gated stage-2 capture, paired raw
-records, screenshot hashes, and resource-text identity are preserved in
-`evidence/scenarios/kotar-stage2-selection.json`. Earlier failed visibility
-attempts remain historical branch evidence and do not authorize that edge. The
-final page omits `0x31B7` / `0x3AAD` replies. The captured name “Вертас” remains
-a fixture substitution, not player-identity proof. Altered keys, unverified
-edges, or inconsistent stage-2 records/timing are rejected. `D` replays the
-initial page; “Quit viewer” (or `Q`) exits.
+The calculated page exposes two **port input** buttons keyed by generated
+reply IDs and exact SDB text. The port passes the chosen ID explicitly as
+`LastAnswer`; this does not reconstruct the native callback or outgoing
+request. Both calculated full key sequences uniquely match independent native
+type-12 records. Native selection `0x31AD` -> phrase `0x31B3` is
+`PROVEN_RUNTIME`. The calculated `0x3AAD` -> phrase `0x3B2F` / reply `0x3583`
+sequence also matches the independent farewell record and screenshot, but its
+native click-to-ID association remains `STRONG_INFERENCE`: the recorded
+farewell click was assigned to `0x3AAD` by row position and branch novelty.
+Thus that button is an explicit, calculable port input, not a proven native
+selection mapping.
+
+The stage-2 record exposes only its screenshot-gated visible `0x31B4` row, so
+unobserved `0x3AAD` text remains hidden. The `0x31B4` continuation to phrase
+`0x52` remains a captured checkpoint edge, not calculated execution. The
+captured name “Вертас” remains a fixture substitution, not player-identity
+proof. Altered keys, unanchored outputs, and unverified edges are rejected.
+`D` replays the initial page; “Quit viewer” (or `Q`) exits.
+
+The Client dispatcher passes each type-12 reply identifier to the row
+renderer, which retains it. That static dataflow and the observed `0x31AD`
+branch do not establish the hidden click callback, outgoing submission, or
+native state update. The port maps the explicit button ID directly to the
+CScript `LastAnswer` input; native `LastAnswer` effects are not claimed.
 
 Captured incoming pages now pass through `interaction.DialoguePresentation`.
 Within this one presentation scope, an unchanged record ID updates the cache
@@ -68,18 +80,20 @@ children stop at raw zero or `0xFFFFFFFF`; out-of-range indices are reported.
 
 `cs_dialogue.evaluate_supported_dialogue()` walks the l1_3 Kotar graph from
 node 0 using the supported tag-49 continuation, tag-7 equality branches, and
-convergent tag-50 wrappers. It calculates the phrase/reply keys for the
-observed `LastPhrase=0x40A2`, `LastAnswer=0x3551` case. Unknown state,
-commands, node types, cycles, and non-convergent operations fail closed.
-`D_PlaySound` and the `Kotar_povtor` write are recognized but not applied.
-This is a single supported graph slice, not a general Server VM.
+convergent tag-50 wrappers. It calculates the observed
+`LastPhrase=0x40A2`, `LastAnswer=0x3551` output and both supported replies from
+phrase `0x31A7`. Unknown state, commands, node types, cycles, and
+non-convergent operations fail closed. `D_PlaySound` and the `Kotar_povtor`
+write are recognized but not applied. This is a bounded graph slice, not a
+general Server VM.
 
-The generated keys and SDB text are independent of the native Type-12 record.
-The viewer compares keys to the captured stage-1 record before showing the
-calculated page; the captured ID2 bytes are used only to anchor the existing
-presentation-cache sequence. Native record-ID generation, audio, and the
-unobserved state-write effect remain unsupported. Subsequent reply edges still
-use verified captured checkpoints.
+Generated keys and SDB text are independent of native type-12 content. Each
+calculated output is matched to exactly one native record by its complete raw
+phrase/reply key sequence; captured records provide only independent
+validation, lifecycle IDs, and screenshot-gated row visibility. Native
+callback/request processing, record-ID generation, audio, and the unobserved
+state-write effect remain unsupported. The stage-2 `0x31B4` edge still uses
+its verified captured checkpoint.
 
 ### Native-supported RL_5 movement with terrain and snapshot-backed routes
 
