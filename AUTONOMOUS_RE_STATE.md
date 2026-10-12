@@ -4,15 +4,15 @@ Mode: `USER_AWAY_RUNTIME_ALLOWED` — standing autonomous project work is resume
 Standing authorization: `CONTINUOUS_PROJECT_WORK_ALLOWED` until explicitly paused or revoked.
 External loop invocation rule: Each external invocation performs exactly one meaningful milestone. At its safe boundary, clean up owned runtime processes/instrumentation, record evidence, verify the changed surface, commit coherent milestone work, and update the single authoritative Current NEXT; then return a final report. Returning ends this invocation, not standing authorization; the next external invocation may continue. Never start a second milestone or restart `/loop` in the same invocation.
 
-Iteration: 803
+Iteration: 804
 
-Last completed: **Iteration803** (static quest-reference research; no executable gameplay change). The compiled argument slots resolve `road` and `road_1` through the host SDB to keys 482 and 483; `RS_StageEnable` inserts those two keys and a zero status dword into a pending 0x58-byte record, while `RS_StorylineQuestEnable` writes leading fields `[482, -1, 0, 1]` plus an unresolved provider template. The consumer is statically recovered, but normal gameplay drain timing and remaining record fields are not. No native run or production code change. See `evidence/product-iteration-803.json`.
+Last completed: **Iteration804** (static item-template stack-limit source recovery; no executable gameplay change). `FUN_1404f4fc` resolves an item key, obtains a provider metadata record, and copies its `+0x30` dword into item-instance `+0x34`, the field used as the add/merge quantity limit in prior analysis. The join to a raw `.itm` value, numeric capacity, runtime actor/container ownership, and native-visible result remain unproven. No native run or production code change. See `evidence/product-iteration-804.json`.
 
 
 Prior turn: **the game uses DirectInput 7** (DI8 prefix `31 08 79 bf` absent from both `GoldenLand.exe` and `dinput.dll`); the two GUIDs it uses are **vtable-call arguments, not the creation REFIID**. Every WS2_32 import has live call sites: `socket(AF_INET=2, SOCK_DGRAM=2, IPPROTO_UDP=0x11)`, `bind` with `sin_family=AF_INET`, `recvfrom` into a **1024-byte** buffer, `sendto` in a flush loop, `WSAStartup(0x101)` (MAKEWORD(1,1), WinSock 1.1), and error handling on **`WSAEWOULDBLOCK` (10035)** and **`WSAENETDOWN` (10049)**. A **2-entry socket table** at `0x47D908` is closed on shutdown. Evidence: `evidence/host-udp-subsystem-20261003.json`.
 
 
-Current NEXT: **Iteration804 — pivot to the independently grounded inventory command path. Use the proven `RS_PersonAddItem` handler/merge-create primitive (iteration767) with the per-actor `.inv` container restore contract (iteration800) to implement a supported item-add transition only where actor, item, count, capacity, and ownership inputs are established. Keep Kotar invocation, acquired-item persistence, and native-visible notification unclaimed unless independently proven; if the inventory bridge cannot be closed, choose another executable gameplay route rather than another CScript request/quest inspector.**
+Current NEXT: **Iteration805 — pivot to executable dialogue audio. Integrate actual D_PlaySound playback with a real backend using exact sound-resource resolution; prove resource decoding and observable playback for a corpus command key, and keep native mixing/spatial behavior unresolved unless independently recovered. Do not add another quest/request inspector.**
 
 Previous milestone (iteration 578, retained): **Implemented incoming type-12 dialogue presentation lifecycle, not Server VM execution.** Direct program-scoped MCP disassembly and hash-validated section-mapped Capstone confirm `0x120A0F9C` compares incoming ID against `this+0x4BC`; unchanged ID writes the cache to `+0x4C0` and returns; changed ID updates `+0x4BC` then `+0x4C0` before full-dword phrase/count tests. Changed zero/zero calls clear and returns before phrase lookup. `interaction.DialoguePresentation` implements this one-scope cache/visible-content contract. Iteration765 removed the manually injected CLEAR button and now feeds the separate record ID7 fixture only after selected reply `0x3583`; this is a record-backed presentation transition, not native callback, VM, or quest-state execution. Native cache initialization/reset and cross-object scope remain UNKNOWN.
 
@@ -37,7 +37,9 @@ Decided-so-far save grammar (do not re-derive): 104-byte header + `BT_SCRN` worl
 # Autonomous RE state
 
 Mutable working state. Rewritten freely as research advances. Companion to `AUTONOMOUS_RE_LOOP.md` (stable charter — do not put plan detail there).
-Last updated: iteration803 (static quest-reference mapping; Current NEXT is iteration804)
+Last updated: iteration804 (static item-template stack-limit source recovery; Current NEXT is iteration805)
+
+Iteration804: Static Ghidra tracing connected metadata provider record+0x30 to item instance+0x34, the quantity-limit field used by the add/merge routine. The actual item-template value, Hero/container ownership, and applied item-add transition remain open. No production code or native run. Pivot next to executable D_PlaySound playback rather than another quest/request inspector. See `evidence/product-iteration-804.json`.
 
 Iteration802 preserved the stage-2 Kotar screenshot/checkpoint and a disposable native probe run, but timed out waiting for screenshot review before 0x31CA/0x3583. The quest-command handlers and queue writers were not hit, so no transition contract or gameplay implementation was recovered. Cleanup restored debugger patches/thread state, registry, and disposable runtime; configured immutable-root fingerprints were unchanged. See `evidence/product-iteration-802.json`.
 

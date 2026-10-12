@@ -14203,5 +14203,13 @@
     },
     "queue_contract": "Both handlers pass DAT_14088E04 into direct callees that populate the manager's 0x58-byte pending records at +0x10/+0x14/+0x18. The world-save writer emits BT_DIARY by calling FUN_14058768(DAT_14088E04, stream), which serializes active pending records at 0x58 stride; this is a proven persistent state sink for the same manager global.",
     "limits": "Field meanings, ordinary drain timing, native command execution, quest-stage state semantics, and visible diary/UI transition remain unresolved. No gameplay code change or native runtime experiment. See product evidence for exact trace hashes."
+  },
+  "ITERATION804_ITEM_TEMPLATE_LIMIT_SOURCE": {
+    "status": "PROVEN_STATIC_FIELD_PROVENANCE_ITEM_ADD_UNIMPLEMENTED",
+    "summary": "Server.dll FUN_1404f4fc resolves an item key, obtains its provider metadata record, and copies record+0x30 to item instance+0x34. Prior iteration767 traces item+0x34 as the add/merge quantity limit. The .itm value join, item 1019 numeric limit, runtime actor/container ownership, and native-visible mutation remain unresolved.",
+    "evidence": "evidence/product-iteration-804.json and runs/iteration804-item-object-*",
+    "native_runtime_used": false,
+    "production_behavior_changed": false,
+    "next_route": "Iteration805 D_PlaySound actual audio backend execution, not another CScript quest/request inspector"
   }
 }

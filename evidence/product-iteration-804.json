@@ -1,0 +1,70 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 804,
+  "title": "Item object stack limit is copied from provider metadata",
+  "status": "TEMPLATE_FIELD_SOURCE_RECOVERED_ITEM_MUTATION_UNSUPPORTED",
+  "milestone": "Trace the item object field used as the add/merge quantity limit back to its constructor and metadata provider. Integrate an item-add transition only if actor ownership, item capacity, and input quantity are established end-to-end.",
+  "derived_from": [
+    "evidence/product-iteration-767.json",
+    "evidence/product-iteration-800.json",
+    "runs/iteration804-item-object-factory.ps1",
+    "runs/iteration804-item-object-factory.txt",
+    "runs/iteration804-item-object-init.ps1",
+    "runs/iteration804-item-object-init-1404f4fc.txt",
+    "runs/iteration804-item-object-init-1404f81c.txt",
+    "runs/iteration804-item-object-listing.ps1",
+    "runs/iteration804-item-object-listing.txt",
+    "runs/iteration804-item-object-copy-listing.ps1",
+    "runs/iteration804-item-object-copy-listing.txt"
+  ],
+  "analysis": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED; bounded static Ghidra headless analysis",
+    "target": "Existing analyzed Server.dll project runtime/ghidra_proj/srv_p3; noanalysis queries",
+    "binary": {
+      "path": "runtime/disposable/base/game/Server.dll",
+      "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+    },
+    "method": "Bounded decompiler queries for the item object factory and constructor plus assembly listing of the metadata-copy sequence. Queries reused tools/ghidra/DispatchDump.java and ListingAt.java against the existing project; project scripts and raw logs are preserved under runs/.",
+    "log_sha256": {
+      "runs/iteration804-item-object-factory.txt": "f183205adc86e1235329d614cbd072fbbf7bf540ac9dc357ca48dd9e5acb4b8d",
+      "runs/iteration804-item-object-init-1404f4fc.txt": "593646776b062d4379cb9403e1439816acef1bd06afc60f96efdf873b7076d5a",
+      "runs/iteration804-item-object-init-1404f81c.txt": "a4718277a2e37fb7886a89d02893bb041605a57ebc3e0d4cded15835ec40b91b",
+      "runs/iteration804-item-object-listing.txt": "0bd97b74a9b13f613cbe8e9eda399f09a852b7675a7fb9150873b18098829ce0",
+      "runs/iteration804-item-object-copy-listing.txt": "c67d40aa0a0b729907838d3ff1c9ddab642246713995227b06c6c03a3a492eaa"
+    }
+  },
+  "recovered_contract": {
+    "metadata_lookup": {
+      "function": "FUN_1404f4fc at 0x1404f4fc (Server.dll)",
+      "finding": "The item initializer first calls the provider vtable at DAT_14088DFC+0x2c, passing this+0xa8 as the resolved item key output. On failure it returns 0. After success, it queries the metadata provider at DAT_140891BC+0xa0 using the key stored at item+0xa8; vtable slot +0x0c returns the metadata record pointer."
+    },
+    "stack_limit_copy": {
+      "finding": "The returned metadata record dword at record+0x30 is copied into item-instance+0x34. The assembly listing confirms the load from [EAX+0x30] and store to [EBX+0x34] at 0x1404f59c/0x1404f59f.",
+      "constructor": "FUN_1404f81c initializes selected item fields but does not initialize instance+0x34; that field is later assigned by FUN_1404f4fc.",
+      "cross_reference": "Iteration767 traces the add/merge routine's use of item+0x34 as its quantity limit; iteration800 traces .inv restore through capacity-bounded item objects."
+    },
+    "meaning_boundary": "Recovered only the field source chain: provider metadata record+0x30 -> item instance+0x34 -> previously traced quantity-limit use. This does not establish that record+0x30 directly corresponds to a raw .itm offset/value, does not provide a numeric limit for item 1019, and does not establish a native-visible add result."
+  },
+  "implementation": {
+    "changed_gameplay_behavior": false,
+    "production_files_changed": [],
+    "reason": "The object field provenance is now established, but the exact item metadata record/value, runtime actor/container ownership, and input quantity needed to calculate an item-add transition are not joined. The compiled item template route cannot be implemented without inventing stack semantics or actor state. No production behavior was added."
+  },
+  "verification": {
+    "static_analysis": "Headless Ghidra queries completed for FUN_1404e3a4, FUN_1404f4fc, and FUN_1404f81c. The disassembly at 0x1404f59c/0x1404f59f independently confirms the record+0x30 to instance+0x34 copy. Raw decompiler/listing logs and invoking scripts are retained under runs/iteration804-item-object-*.",
+    "tool_failures": [
+      "The initial PowerShell invocation was rejected by execution policy; it was rerun with process-scoped -ExecutionPolicy Bypass only. No machine or user policy was changed.",
+      "The first constructor-query script failed PowerShell parsing on an interpolated colon; the script was corrected and the bounded query then completed. No Ghidra query ran on the syntax-failure attempt."
+    ],
+    "runtime": "No GoldenLand launch, game input, debugger attachment, or instrumentation occurred. Headless Ghidra processes exited after the bounded queries; no runtime cleanup was needed.",
+    "tests": "No production code changed, so no gameplay test was added or run."
+  },
+  "unresolved": [
+    "The join from provider metadata record+0x30 to a byte-backed item template field or explicit stack-size value.",
+    "The numeric capacity for item key 1019 and whether the field represents a stack cap in all command paths.",
+    "The runtime actor/container ownership and state needed to apply RS_PersonAddItem to Hero.",
+    "The acquired-item persistence and native-visible inventory/notification result."
+  ],
+  "next_action": "Iteration805: pivot to executing D_PlaySound in the supported dialogue path using a real audio backend. Reuse replay/sound_map.py exact key resolution, but do not claim playback until the decoded sound resource is opened and audible through the chosen backend; exercise a corpus command key and preserve unresolved native mixing/spatial semantics.",
+  "scope_guard": "Recovered static source of an item object quantity-limit field, not an item-add implementation, item-template value mapping, or gameplay behavior."
+}
