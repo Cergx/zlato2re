@@ -1,0 +1,79 @@
+{
+  "iteration": 839,
+  "title": "Trace journal-notice text resource into Client record consumer",
+  "status": "SDB_TEXT_KEYS_AND_CLIENT_RECORD_TO_UI_CALL_RECOVERED;_SERVER_FEED_AND_HOVER_LIFECYCLE_OPEN",
+  "missing_gameplay_contract": "How the native Client receives the quest/journal record that follows the Kotar terminal dialogue, and whether its callback which passes ‘Добавлена запись в журнал’ to a UI object is the same action as the observed HUD marker hover tooltip.",
+  "why_this_investigation_can_resolve_it": "A positive-control-backed exact-closure scan of every configured PAK .sdb payload can identify the literal's resource and record IDs; matching Client GetClientAPI fields and exact-key lookup sites can then connect that resource to a record consumer without inferring from filename or vtable shape.",
+  "prior_evidence_reused": [
+    "evidence/product-iteration-835.json: native Kotar reply 0x3583 was followed by a HUD marker whose hover showed the exact Russian string; marker click was unsafe and no diary panel was inspected.",
+    "evidence/product-iteration-837.json: bounded Client/script/engineres string queries did not find the literal; this iteration adds the unsearched SDB corpus rather than repeating those queries.",
+    "evidence/product-iteration-838.json: Client host field +0x60 is the role_perks.sdb enumerator, not a supported BT_DIARY join.",
+    "evidence/product-iteration-801.json: Server quest handlers enqueue 0x58-byte pending records and serialize the manager as BT_DIARY; ordinary queue-to-Client feed remains unresolved."
+  ],
+  "static_inputs": {
+    "pak_data_dir_resolution": "automation.host_paths.resolve_host_path('pak_data_dir', must_exist=True); configured Data directory read only; no configured input was modified.",
+    "archive_population": {
+      "archive_count": 16,
+      "archives": ["engineres.pak", "engineres.update.3.pak", "items.pak", "items.update.3.pak", "levels.pak", "levels.update.3.pak", "magic.pak", "music.pak", "persons.pak", "scripts.pak", "scripts.update.3.pak", "sdb.pak", "sdb.update.3.pak", "sounds.pak", "sounds.update.3.pak", "wear.pak"],
+      "sdb_entry_distribution": {"levels.pak": 261, "levels.update.3.pak": 2, "sdb.pak": 45, "sdb.update.3.pak": 7},
+      "total_sdb_entries": 315,
+      "total_decoded_records": 39906,
+      "exact_closure_failures": 0,
+      "target_matcher": "NFKC-normalized, casefolded CP1251-decoded record text with collapsed whitespace; exact target phrase searched as a substring."
+    },
+    "relevant_archive_hashes": {
+      "sdb.pak": {"size": 542847, "sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf"},
+      "sdb.update.3.pak": {"size": 473504, "sha256": "b786e031707b5288a04f73d57ac8376f2241c92e01166af2afd1833932144f75"}
+    },
+    "positive_control": {
+      "archive": "sdb.pak",
+      "entry": "sdb\\dialogs\\dialogsphrases.sdb",
+      "record_key": "0x31CA",
+      "decoded_text": "Удачи тебе, %%HeroName ...",
+      "control_result": "The exact decoded text matched records in both base and update archives; the SDB walk and text matcher fired."
+    },
+    "target_resource_hits": [
+      {"archive": "sdb.pak", "entry": "sdb\\hints.sdb", "key_decimal": 133, "key_hex": "0x85", "text": "Добавлена запись в журнал"},
+      {"archive": "sdb.pak", "entry": "sdb\\user_interface.sdb", "key_decimal": 221, "key_hex": "0xDD", "text": "Добавлена запись в журнал"},
+      {"archive": "sdb.update.3.pak", "entry": "sdb\\hints.sdb", "key_decimal": 133, "key_hex": "0x85", "text": "Добавлена запись в журнал"},
+      {"archive": "sdb.update.3.pak", "entry": "sdb\\user_interface.sdb", "key_decimal": 221, "key_hex": "0xDD", "text": "Добавлена запись в журнал"}
+    ]
+  },
+  "client_static_trace": {
+    "program": "Client.dll",
+    "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "image_base": "0x12000000",
+    "ghidra_instruction_count": 282802,
+    "host_field_mapping": "GetClientAPI copies input +0x14 to DAT_121109a4 and input +0x18 to DAT_121109a0. The host's section-mapped API builder supplies +0x14 from object global 0x46c368 loaded from sdb\\user_interface.sdb, and +0x18 from global 0x46c364 loaded from sdb\\hints.sdb.",
+    "record_notice_call": "The program-wide Ghidra instruction search for PUSH immediate 0xDD returns one exact match: 0x120808c0 in FUN_120806bc. Its decompile calls DAT_121109a4 vtable +0x30 with key 0xDD, then passes the returned text to DAT_12110d9c vtable +0x08 with second argument 0, inside a conditional branch while processing a record. This is a static text-to-UI-object call; the UI object's method semantics are not named.",
+    "record_batch_boundary": "FUN_120813b4 calls FUN_120806bc once per supplied record, advancing the pointer by 0x16 dwords (0x58 bytes). Ghidra reports an xref to FUN_120813b4 at 0x120c6f76; assembly context shows a call from an unowned code region. The batch's host/Server producer is not recovered.",
+    "alternate_hints_consumer": "FUN_1207d170 reads DAT_121109a0 through vtable +0x30 with dynamic keys while building 0x90-byte role/perk data; this is not evidence that hints.sdb key 0x85 emits the observed notice."
+  },
+  "uncertainty_reduced": "The exact notice text has two resource copies, but the Client's conditional record-processing path specifically fetches user_interface.sdb key 0xDD and passes that string to a UI object. The Client handles a batch of 0x58-byte records, matching the Server pending-record stride; this materially narrows the likely notice path from arbitrary journal-panel resources to a concrete Client record-to-UI call.",
+  "fidelity_boundary": {
+    "proven_static": [
+      "All 315 configured PAK .sdb entries (39,906 decoded records) were walked to exact end with zero errors; the positive control matched.",
+      "The exact phrase occurs at hints.sdb key 0x85 and user_interface.sdb key 0xDD in base and update PAKs.",
+      "Client FUN_120806bc fetches UI string key 0xDD and passes the result to DAT_12110d9c vtable +0x08 under its record-processing branch.",
+      "Client FUN_120813b4 iterates records with a 0x58-byte stride."
+    ],
+    "strong_inference": "The Client string-to-UI callback likely contributes to the native post-dialogue journal notice because it uses the exact observed text while processing 0x58-byte records.",
+    "not_proven": [
+      "That FUN_120806bc's UI call is the hover tooltip rather than a separate toast/notification surface.",
+      "That the records passed to FUN_120813b4 are the Server DAT_14088E04 queue or BT_DIARY entries; equal 0x58 stride is compatibility, not a direct dataflow join.",
+      "The record fields and condition that cause the notice, or how the hover marker is created/removed."
+    ]
+  },
+  "implementation": {
+    "changed_gameplay_behavior": false,
+    "files_changed_for_gameplay": [],
+    "decision": "No production change: the Client text-to-UI call is concrete, but its host/Server feed and relation to the hover marker are not proven. Triggering the notice on the port from an assumed Server queue condition would invent event semantics."
+  },
+  "verification": {
+    "static": "Existing section-mapped host address map and disassembly confirm resource constructors and API-field mappings; Ghidra Client.dll decompilation confirms the key-0xDD call and 0x58-byte batch iteration. Exact corpus search includes every configured Data/*.pak, records archive entry counts and hashes for the two matching archives, and uses the decoded 0x31CA dialogue phrase as positive control.",
+    "runtime": "No GoldenLand/DXWnd launch, foreground input, debugger, memory capture, or instrumentation; no process cleanup was required.",
+    "tests": "No production code changed; no gameplay tests run. Repository evidence validator is run after state/ledger update."
+  },
+  "cleanup": {"owned_game_processes": [], "instrumentation": "None applied.", "protected_inputs_or_runtime_mutations": "None."},
+  "next_milestone": "Iteration 840 — recover the byte-backed producer/wiring for Client FUN_120813b4 and identify DAT_12110d9c vtable +0x08's concrete UI effect. Join the 0x58 input to Server DAT_14088E04 only with direct dataflow and implement the notification only after its trigger and visible lifecycle are supported; do not repeat the archive text search or build another request inspector."
+}
