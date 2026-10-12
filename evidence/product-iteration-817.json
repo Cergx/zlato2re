@@ -1,14 +1,14 @@
 {
   "iteration": 817,
-  "status": "SERVER_SELECTOR2_INDIRECT_TABLE_TARGET_IDENTIFIED_CLIENT_BRIDGE_UNRESOLVED",
+  "status": "SUPERSEDED_BY_ITERATION818_SERVER_PROVIDER_VTABLE_REANCHOR",
   "milestone": "Resolve whether Server selector-2 handler FUN_140294a0 is reached by direct calls or an indirect dispatch table, then identify the exact dispatch slot.",
   "missing_gameplay_contract": "Does Client FUN_120c80a4's kind-2 target descriptor (target key at target+4) reach Server FUN_140294a0, and which host-mediated call/argument path carries it?",
   "investigation_rationale": "A direct caller search of the known Server selector handler can distinguish a normal call edge from table-driven dispatch. If indirect, address references and a bounded dump around the exact data reference can identify the dispatch slot and give the next trace a concrete object/table anchor, without rescanning Client owner fields or inferring from numeric selector coincidences.",
   "uncertainty_reduced": [
     "Ghidra headless project runtime/ghidra_proj/srv_p3, program Server.dll (image base 0x14000000), resolves 0x140294a0 as FUN_140294a0, body 0x140294a0..0x1402a2a3, signature undefined __thiscall FUN_140294a0(void * this, int param_1, char * param_2, uint param_3, int param_4, uint param_5). Its direct function-caller list is empty; this is not evidence that no indirect call exists.",
     "Reference query to 0x140294a0 found one DATA reference at 0x14092edc, not an instruction callsite.",
-    "A bounded 20-dword dump beginning 0x14092ec0 places 0x140294a0 at 0x14092edc (zero-based entry 7, byte offset +0x1c). The surrounding entries are pointer-shaped addresses in the Server image. This is a candidate function-pointer/vtable table; its owner and use were not established.",
-    "Reference query to table base 0x14092ec0 returned zero Ghidra references. The result is limited to the current parsed reference map; it does not prove the table is unused, since object construction or indirect initialization may not be represented as a reference."
+    "The 20-dword dump beginning at 0x14092ec0 placed 0x140294a0 at its +0x1c address 0x14092edc, but incorrectly treated the dump start as a table base. Iteration818 reconciled the function with the constructor-established provider vtable base 0x14092ea0: 0x14092edc is slot +0x3c (zero-based slot 15); 0x14092ec0 is interior base+0x20.",
+    "Iteration817's zero-reference query targeted the interior address 0x14092ec0, not the provider-vtable base; it does not establish reference absence for the actual base 0x14092ea0."
   ],
   "new_executable_gameplay_behavior": [],
   "production_changes": false,
@@ -18,13 +18,13 @@
       "signature": "__thiscall(this, int selector, char * argument2, uint argument3, int argument4, uint argument5)",
       "direct_callers": "none reported by Ghidra getFunctionCallingFunctions"
     },
-    "candidate_dispatch_table": {
-      "base": "0x14092ec0",
+    "provider_vtable_slot": {
+      "base": "0x14092ea0",
       "entry_address": "0x14092edc",
-      "entry_index_zero_based": 7,
-      "entry_offset": "0x1c",
+      "entry_index_zero_based": 15,
+      "entry_offset": "0x3c",
       "entry_value": "0x140294a0",
-      "classification": "candidate indirect function-pointer table; owner/dispatch use unresolved"
+      "classification": "Server provider vtable slot; host exposure established in iteration818"
     },
     "client_target_descriptor": {
       "producer": "Client FUN_120c80a4 emits descriptor kind 2 with target key derived from target+4 (previous evidence Iteration813)",
@@ -38,16 +38,15 @@
       "analyzeHeadless runtime/ghidra_proj srv_p3 -process Server.dll -noanalysis -scriptPath runs/20261009T160358Z-host-deferred-action-boundary -postScript DumpDwordTable.java 0x14092ec0 20",
       "analyzeHeadless runtime/ghidra_proj srv_p3 -process Server.dll -noanalysis -scriptPath runs/20261009T160358Z-host-deferred-action-boundary -postScript RefsToAddress.java 0x14092ec0"
     ],
-    "positive_control": "The function-reference query returned the single data pointer at 0x14092edc, and that table entry exactly equals the queried function 0x140294a0.",
+    "positive_control": "The Iteration817 20-dword dump at 0x14092ec0 contained 0x140294a0 at +0x1c; Iteration818's constructor assignment and 32-dword provider-vtable dump establish that the address is slot +0x3c from base 0x14092ea0.",
     "runtime": "None. No game launch, input, debugger, or instrumentation was used.",
-    "scope_limit": "No host function was traced to this table, no table owner was identified, and no target-key/selector argument equality or Server actor transition was observed. The function-pointer-table classification remains tentative."
+    "scope_limit": "Iteration818 establishes the Server provider vtable owner and host dispatch call, but does not identify the host message producer or connect any argument to the Client target key; no Server actor transition was observed."
   },
   "remaining_limits": [
-    "The Client kind-2 descriptor has not been connected to any host producer or Server argument.",
-    "The role/owner of table 0x14092ec0 and its dispatch callsites remain unknown.",
+    "The Client kind-2 descriptor has not been connected to a host producer or Server argument.",
     "No target action, actor state transition, LIFE delta, damage formula/RNG, or combat input acceptance was implemented or verified."
   ],
-  "next": "Iteration818: identify the owner and initialization/use sites of the candidate Server code-pointer table at 0x14092ec0; only then test whether its +0x1c handler is exposed through the host's Server API and can receive the Client target key. Do not repeat Client owner-field scans or equate descriptor kind 2 with selector value 2 without argument dataflow.",
+  "next": "Iteration819: trace the host case-3 message producer and Client target-key field to determine whether they converge at FUN_00415e88/FUN_140294a0; if not, pivot to a grounded Server current-instance state-change consumer.",
   "derived_from": [
     "evidence/product-iteration-813.json",
     "evidence/product-iteration-816.json",
