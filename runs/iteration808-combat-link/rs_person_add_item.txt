@@ -1,0 +1,99 @@
+INFO  Using log config file: jar:file:/C:/Users/serfe/AppData/Local/ghidra_12.1.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\application.log (LoggingInitialization)  
+INFO  Loading user preferences: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (928 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: SHA1PRNG (SecureRandomFactory)  
+INFO  Trust manager disabled, cacerts have not been set (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (2772 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (20 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BSim\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SystemEmulation\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\8051\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FunctionID\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PyGhidra\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SwiftDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BytePatterns\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FileFormats\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Decompiler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\DecompilerDependent\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\GnuDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PDB\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\WildcardAssembler\ghidra_scripts
+    C:\re\zlato2re\tools\ghidra
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Base\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\MicrosoftCodeAnalyzer\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\DATA\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\PIC\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\Atmel\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\JVM\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\VersionTracking\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger-rmi-trace\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger\ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Opening existing project: C:\re\zlato2re\runtime\ghidra_proj\srv_p3 (HeadlessAnalyzer)  
+INFO  Opening project: C:\re\zlato2re\runtime\ghidra_proj\srv_p3 (HeadlessProject)  
+INFO  REPORT: Processing project file: /Server.dll (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: DispatchDump.java '0x14041320'  (HeadlessAnalyzer)  
+INFO  SCRIPT: C:\re\zlato2re\tools\ghidra\DispatchDump.java (HeadlessAnalyzer)  
+INFO  DispatchDump.java> ### FUNCTION 14041320 FUN_14041320 body [[14041320, 140413fe]] size 223 (GhidraScript)  
+INFO  DispatchDump.java> ### DECOMPILED C ### (GhidraScript)  
+INFO  DispatchDump.java> 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+float10 FUN_14041320(void)
+
+{
+  uint uVar1;
+  int iVar2;
+  void *this;
+  int iVar3;
+  int iVar4;
+  
+  iVar2 = FUN_14038c6c(3);
+  if (iVar2 == 0) {
+    return (float10)_DAT_14091498;
+  }
+  iVar2 = FUN_1402914c(DAT_14088dc4,DAT_14089740);
+  if (iVar2 == 0) {
+    iVar2 = FUN_14029270(DAT_14088dc4,DAT_14089740);
+  }
+  this = (void *)FUN_1404bf8c(DAT_14088df8,*(int *)(iVar2 + 0x10));
+  uVar1 = DAT_14089750;
+  if (DAT_14089750 != 0) {
+    FUN_1404cd28(this,DAT_14089748,DAT_14089750);
+    if (*(int *)((int)this + 0x18) == 0) {
+      *(undefined4 *)((int)this + 0x18) = 1;
+    }
+    else {
+      *(undefined4 *)((int)this + 0x18) = 2;
+    }
+    if (DAT_14089748 != 0) {
+      iVar4 = DAT_14089748;
+      iVar3 = (**(code **)(*DAT_14088dfc + 0x2c))(DAT_14089748,&stack0xfffffff0);
+      if (iVar3 != 0) {
+        FUN_140482e8(-1,*(int *)(iVar2 + 0x10),iVar4,uVar1);
+      }
+    }
+  }
+  return (float10)_DAT_14091498;
+}
+
+ (GhidraScript)  
+INFO  DispatchDump.java> ### STRING XREFS IN BODY ### (GhidraScript)  
+INFO  DispatchDump.java>   14041339  JNZ 0x14041346   -> 14041346  "├┐5@┬Ч┬Л
+├Д┬Н├и├╡}├╛├┐┬Л├и┬Е├н┬Д┬Ж" (GhidraScript)  
+INFO  DispatchDump.java>   14041352  CALL 0x1402914c   -> 1402914c  "U┬Л├м┬Г├м$┬Й}├м┬Л}┬Л┬ЙM├и├┐┬Р├╕" (GhidraScript)  
+INFO  DispatchDump.java>   1404135b  JZ 0x140413e7   -> 140413e7  "├┐5@┬Ч┬Л
+├Д┬Н├иx~├╛├┐┬Л├и├йb├┐├┐├┐┬РUj├┐┬╕" (GhidraScript)  
+INFO  DispatchDump.java>   1404136a  CALL 0x1404bf8c   -> 1404bf8c  "V├З$" (GhidraScript)  
+INFO  DispatchDump.java>   14041386  CALL 0x1404cd28   -> 1404cd28  "WVUS┬Б├м " (GhidraScript)  
+INFO  DispatchDump.java>   14041390  JNZ 0x1404139b   -> 1404139b  "├ЗG" (GhidraScript)  
+INFO  DispatchDump.java>   140413d7  CALL 0x140482e8   -> 140482e8  "U┬Л├м┬Г├м(┬Й}├а┬Йu├Ь┬Й]├Ш┬ЛE┬Е├А┬О┬П" (GhidraScript)  
+INFO  DispatchDump.java>   140413f3  CALL 0x14029270   -> 14029270  "U┬Л├м┬Г├м$┬Й}├м┬Л}┬Л┬ЙM├и├┐┬Р├╕" (GhidraScript)  
+INFO  DispatchDump.java>   140413fa  JMP 0x14041361   -> 14041361  "├┐u┬Л
+├╕┬Н├и┬м" (GhidraScript)  
+INFO  REPORT: Save succeeded for processed file: /Server.dll (HeadlessAnalyzer)  

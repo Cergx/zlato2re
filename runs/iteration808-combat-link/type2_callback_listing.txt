@@ -1,0 +1,115 @@
+INFO  Using log config file: jar:file:/C:/Users/serfe/AppData/Local/ghidra_12.1.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\application.log (LoggingInitialization)  
+INFO  Loading user preferences: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (1006 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: SHA1PRNG (SecureRandomFactory)  
+INFO  Trust manager disabled, cacerts have not been set (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (2866 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (20 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BSim\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SystemEmulation\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\8051\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FunctionID\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PyGhidra\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SwiftDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BytePatterns\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FileFormats\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Decompiler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\DecompilerDependent\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\GnuDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PDB\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\WildcardAssembler\ghidra_scripts
+    C:\re\zlato2re\tools\ghidra
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Base\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\MicrosoftCodeAnalyzer\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\DATA\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\PIC\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\Atmel\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\JVM\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\VersionTracking\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger-rmi-trace\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger\ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Opening existing project: C:\re\zlato2re\runtime\ghidra_proj\srv_p3 (HeadlessAnalyzer)  
+INFO  Opening project: C:\re\zlato2re\runtime\ghidra_proj\srv_p3 (HeadlessProject)  
+INFO  REPORT: Processing project file: /Server.dll (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: ListingAt.java '0x1401d360'  (HeadlessAnalyzer)  
+INFO  SCRIPT: C:\re\zlato2re\tools\ghidra\ListingAt.java (HeadlessAnalyzer)  
+INFO  ListingAt.java> target=1401d360 mem=true (GhidraScript)  
+INFO  ListingAt.java> function=none (GhidraScript)  
+INFO  ListingAt.java> xref 1408e4c4 type=DATA operand=0 (GhidraScript)  
+INFO  ListingAt.java> created_function=1401d360 [[1401d360, 1401d3fd]] (GhidraScript)  
+INFO  ListingAt.java> ### DECOMPILED ###
+
+void __fastcall FUN_1401d360(int *param_1)
+
+{
+  int iVar1;
+  
+  if (param_1[0x17c] != 0) {
+    FUN_140053f8();
+  }
+  FUN_140173ec((int)param_1);
+  FUN_1401f8ec((int)(param_1 + 0x9e2));
+  FUN_1401f854(param_1 + 0x9e2,1,6,0,0);
+  param_1[0xa64] = 0;
+  param_1[0x185] = 0;
+  iVar1 = FUN_140061e4(param_1[0x179],param_1[0x17a]);
+  param_1[0x18e] = 1;
+  param_1[0x1b7] = 0;
+  param_1[0x17b] = iVar1 + param_1[0x18c];
+  param_1[0x1b5] = -1;
+  param_1[0x1b6] = -1;
+  (**(code **)(*param_1 + 0x24))();
+  return;
+}
+
+ (GhidraScript)  
+INFO  ListingAt.java> 1401d360  PUSH EDI (GhidraScript)  
+INFO  ListingAt.java> 1401d361  PUSH EBX (GhidraScript)  
+INFO  ListingAt.java> 1401d362  MOV EDI,ECX (GhidraScript)  
+INFO  ListingAt.java> 1401d364  MOV EAX,dword ptr [EDI + 0x5f0] (GhidraScript)  
+INFO  ListingAt.java> 1401d36a  TEST EAX,EAX (GhidraScript)  
+INFO  ListingAt.java> 1401d36c  JZ 0x1401d37c (GhidraScript)  
+INFO  ListingAt.java> 1401d36e  PUSH 0x1408e8d0 (GhidraScript)  
+INFO  ListingAt.java> 1401d373  PUSH EAX (GhidraScript)  
+INFO  ListingAt.java> 1401d374  CALL 0x140053f8 (GhidraScript)  
+INFO  ListingAt.java> 1401d379  ADD ESP,0x8 (GhidraScript)  
+INFO  ListingAt.java> 1401d37c  MOV ECX,EDI (GhidraScript)  
+INFO  ListingAt.java> 1401d37e  CALL 0x140173ec (GhidraScript)  
+INFO  ListingAt.java> 1401d383  LEA EBX,[EDI + 0x2788] (GhidraScript)  
+INFO  ListingAt.java> 1401d389  MOV ECX,EBX (GhidraScript)  
+INFO  ListingAt.java> 1401d38b  CALL 0x1401f8ec (GhidraScript)  
+INFO  ListingAt.java> 1401d390  XOR EAX,EAX (GhidraScript)  
+INFO  ListingAt.java> 1401d392  PUSH EAX (GhidraScript)  
+INFO  ListingAt.java> 1401d393  PUSH EAX (GhidraScript)  
+INFO  ListingAt.java> 1401d394  MOV ECX,EBX (GhidraScript)  
+INFO  ListingAt.java> 1401d396  PUSH 0x6 (GhidraScript)  
+INFO  ListingAt.java> 1401d398  PUSH 0x1 (GhidraScript)  
+INFO  ListingAt.java> 1401d39a  CALL 0x1401f854 (GhidraScript)  
+INFO  ListingAt.java> 1401d39f  PUSH dword ptr [EDI + 0x5e8] (GhidraScript)  
+INFO  ListingAt.java> 1401d3a5  PUSH dword ptr [EDI + 0x5e4] (GhidraScript)  
+INFO  ListingAt.java> 1401d3ab  XOR EAX,EAX (GhidraScript)  
+INFO  ListingAt.java> 1401d3ad  MOV dword ptr [EDI + 0x2990],EAX (GhidraScript)  
+INFO  ListingAt.java> 1401d3b3  MOV dword ptr [EDI + 0x614],EAX (GhidraScript)  
+INFO  ListingAt.java> 1401d3b9  CALL 0x140061e4 (GhidraScript)  
+INFO  ListingAt.java> 1401d3be  ADD ESP,0x8 (GhidraScript)  
+INFO  ListingAt.java> 1401d3c1  MOV EDX,dword ptr [EDI + 0x630] (GhidraScript)  
+INFO  ListingAt.java> 1401d3c7  MOV EBX,dword ptr [EDI] (GhidraScript)  
+INFO  ListingAt.java> 1401d3c9  MOV dword ptr [EDI + 0x638],0x1 (GhidraScript)  
+INFO  ListingAt.java> 1401d3d3  ADD EAX,EDX (GhidraScript)  
+INFO  ListingAt.java> 1401d3d5  MOV dword ptr [EDI + 0x6dc],0x0 (GhidraScript)  
+INFO  ListingAt.java> 1401d3df  MOV dword ptr [EDI + 0x5ec],EAX (GhidraScript)  
+INFO  ListingAt.java> 1401d3e5  MOV EAX,0xffffffff (GhidraScript)  
+INFO  ListingAt.java> 1401d3ea  MOV dword ptr [EDI + 0x6d4],EAX (GhidraScript)  
+INFO  ListingAt.java> 1401d3f0  MOV dword ptr [EDI + 0x6d8],EAX (GhidraScript)  
+INFO  ListingAt.java> 1401d3f6  MOV ECX,EDI (GhidraScript)  
+INFO  ListingAt.java> 1401d3f8  CALL dword ptr [EBX + 0x24] (GhidraScript)  
+INFO  ListingAt.java> 1401d3fb  POP EBX (GhidraScript)  
+INFO  ListingAt.java> 1401d3fc  POP EDI (GhidraScript)  
+INFO  ListingAt.java> 1401d3fd  RET (GhidraScript)  
+INFO  REPORT: Save succeeded for processed file: /Server.dll (HeadlessAnalyzer)  

@@ -1,0 +1,76 @@
+{
+  "iteration": 808,
+  "status": "RESEARCH_ONLY_CONTRACT_RECOVERED",
+  "milestone": "Trace the Server type2 actor identity path toward a Server world record and inspect actor interaction dispatch for candidate HP/status state.",
+  "native_module": {
+    "name": "Server.dll",
+    "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+    "image_base": "0x14000000",
+    "ghidra_project": "runtime/ghidra_proj/srv_p3",
+    "analysis_mode": "existing project; -noanalysis; read-only function queries plus two vtable-entry boundary recoveries"
+  },
+  "recovered_contracts": {
+    "server_actor_key_to_world_record": {
+      "lookup": "FUN_14026354(world, key) scans the occupied entries of world+0x1cf4 and compares each entry's first dword with key; returns the matching slot or 0xffffffff.",
+      "slot_read": "FUN_140357a4(world, slot) bounds-checks the slot and occupancy bit, then returns the pointer stored at world+0x1cf4+slot*4 or null.",
+      "type2_callsite": "The Server type2 interaction routine FUN_14017aa4 passes its actor's +0x04 dword to FUN_14026354, then passes the returned slot to FUN_140357a4. This is an implementation-enabling Server identity-key-to-record lookup contract; it does not yet prove that Client entity ID3 equals that key or identify the record's HP/status fields.",
+      "independent_scope_control": "Iteration755 observed the controlled Client entity ID1 joined to the selected Server player record/actor. That is one player-control observation, not evidence that ID3's target record has been captured."
+    },
+    "target_action_is_not_hp_mutation": {
+      "type2_interaction": "FUN_14017aa4 checks the target object's class discriminator and branches over interaction kinds. Its recovered paths queue movement/interaction events and invoke FUN_1401d598; no HP or damage field write was identified in this function.",
+      "target_key_use": "FUN_1401d598 uses the target actor's +0x04 dword in Server world lookup and stores it at the caller's +0x2660; the subsequent queue is an action request, not evidence of damage or current HP.",
+      "movement_link_caveat": "movement_action_14018350 calls FUN_14028af8 with the actor's +0x04 dword. On its successful branch, FUN_14028af8 stores that dword in a newly created type8 object at +0x10 and clears the original actor field to -1. The field is therefore lifecycle-sensitive; its exact object/identity semantics and equality to a Client entity ID remain unproven.",
+      "separate_object_table": "Queued event 0x13 reaches FUN_14028138, which reads a source record from world+0x1cf4 and resolves its second operand through the separate world+0x2564 object table, accepting class masks 8 or 0x10. This path is not a generic type2 HP update."
+    }
+  },
+  "unresolved": {
+    "client_id3_server_join": "No ID3 Server record was sampled. Do not claim equality between the Client entity ID3 and the Server actor +0x04/world-record key from the type2 routine alone.",
+    "hp_status_offsets": "No per-instance HP/current-health, maximum-health, hostile, attackable, or dead-state offset was established. The prior L0.M14_Ghost_Guard .inf value 109 is a template field only.",
+    "combat_behavior": "No attack input, combat transition, damage, loot, or death behavior was executed or implemented."
+  },
+  "analysis_provenance": {
+    "queries": [
+      "DispatchDump.java 0x1402914c",
+      "DispatchDump.java 0x14041320",
+      "DispatchDump.java 0x14022368",
+      "DispatchDump.java 0x14026354",
+      "DispatchDump.java 0x140357a4",
+      "DispatchDump.java 0x14038188",
+      "DispatchDump.java 0x14028af8",
+      "DispatchDump.java 0x14028138",
+      "DispatchDump.java 0x1401d598",
+      "ListingAt.java 0x1401d360 (vtable entry at 0x1408e4c4)",
+      "ListingAt.java 0x14018350 (vtable entry at 0x1408e4b8)",
+      "ListingAt.java 0x14017aa4 (vtable entry at 0x1408e4b0)",
+      "DispatchDump.java 0x14041814 (no function; corrected using the existing Iteration769 handler address 0x14041320)",
+      "DispatchDump.java 0x1401d360 (no function; re-queried from its vtable entry using ListingAt.java)"
+    ],
+    "helper_sha256": {
+      "tools/ghidra/DispatchDump.java": "3d407aecb4c10f6ffde2e5e8dffa0e2d06d622960f5544cf2d1a9994021c9854e8",
+      "tools/ghidra/ListingAt.java": "f21df7ca58443ba660f225bd8ed355872d97624d333143cc0e8478c549814004"
+    },
+    "trace_sha256": {
+      "runs/iteration808-combat-link/actor_base_constructor.txt": "c44d87531363f1a91d0f00632bf3a18ad7247098d5399c0b4a0e87d8dce39670",
+      "runs/iteration808-combat-link/actor_coordinate_update.txt": "28b80f154fab747422e120854be2b85a0872f924e3e1c2702ef2a682337a8a5d",
+      "runs/iteration808-combat-link/actor_id_registry_remove.txt": "085f1db2040413febc4768a1bc19777fea514a960ec4e74a87011e8e1fff150e",
+      "runs/iteration808-combat-link/actor_identity_record_lookup.txt": "636c8ee293d5d8a56a4b131f70c1ab5664146e645f6c8a346a17c635e5b0f300",
+      "runs/iteration808-combat-link/actor_key_world_slot.txt": "db0123f759f7db3f3b95af9f6fecbba2331857a862fa11e859debd02a2b882da",
+      "runs/iteration808-combat-link/actor_target_command.txt": "b1bd0d4bd74afb8692364b1eaea85af0f916efa3a6d35249467661389e9434ed",
+      "runs/iteration808-combat-link/rs_add_person_1.txt": "f057e448d3e9b9894cbd7ccd4066b13bcf3d7f6b6b15eac579e1c95fac181e2e",
+      "runs/iteration808-combat-link/rs_person_add_item.txt": "31df0bc994f74180ea6c8f84d44988577bbfc502087d46fd62e559d41d24a752",
+      "runs/iteration808-combat-link/server-person-resolver.txt": "0e1a02cae423e472820ce6c68db45c279120cb1c36e1d80721507d1cc2168ae1",
+      "runs/iteration808-combat-link/type2_callback_0x08_listing.txt": "53cb76ac32ea811cbc8b7b7b5f5e79abec9f371cfaa0652c53477b5b06961d13",
+      "runs/iteration808-combat-link/type2_callback_0x10_listing.txt": "3710801eaf2950a1040e95f34be4f8a5a2b8cb0441b9b44c0f6d27758b673acc",
+      "runs/iteration808-combat-link/type2_callback_listing.txt": "44cc5368b19ffa9eaa46edf54cab90a24e8da41f309cba35e6987daddd538bfc",
+      "runs/iteration808-combat-link/type2_vtable_0x1c.txt": "d5002d9070a1d0e14efc04ab09f22c33fa7496375178e2aa975ed27933db97d0",
+      "runs/iteration808-combat-link/world_action_0x13.txt": "7dc631720b60ff7f6e5ba82be5c277439163da696267740d072c3b459f2caa9a"
+    },
+    "execution": "All Ghidra headless queries completed. No GoldenLand/DXWnd process was launched or attached, no runtime input was sent, and no instrumentation was installed."
+  },
+  "verification": {
+    "cross_checks": "The Server table slot getter and actor+0x04 key-search function were decompiled independently; the type2 interaction and its invoked helper were traced to the consumer's distinct object table. Vtable methods were anchored by existing Server vtable entries, not guessed function starts.",
+    "production_changes": "none; evidence-only milestone"
+  },
+  "next": "Iteration809: in an authorized disposable RL_5 baseline, extend the bounded read-only observer to resolve Client entity ID3 through the Server world-record key search (actor+0x04 -> FUN_14026354 -> FUN_140357a4). Verify the exact ID equality and capture the target record before attempting to identify HP/status offsets. No attack until baseline state and a native field accessor/writer are grounded.",
+  "cleanup": "No game/DXWnd process or debugger instrumentation was started by this iteration; Ghidra headless queries exited normally."
+}
