@@ -1,0 +1,78 @@
+{
+  "iteration": 831,
+  "status": "PROVEN_STATIC_COORDINATE_RESTORE_WITH_PLAYER_IDENTITY_OPEN",
+  "missing_gameplay_contract": "How does a per-level BT_ENTS type-2 actor restore its serialized state into the player/party-visible world object, and can that path be implemented without treating an arbitrary type-2 actor as the player?",
+  "investigation_rationale": "The existing type-2 serializer/restore pair provides a direct and bounded chain: verify that saved actor coordinate fields are read back, follow the restore's coordinate setter and its consumers, and distinguish world simulation state from player ownership or Client rendering. This can close the position handoff or decisively show where the identity join is still missing.",
+  "inputs": {
+    "type2_serializer_restore": {
+      "binary": "runtime/disposable/base/game/Server.dll",
+      "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+      "prior_analysis": "evidence/product-iteration-810.json",
+      "serializer_function": "FUN_1401ec40 at 0x1401ec40",
+      "restore_function": "FUN_1401e758 at 0x1401e758"
+    },
+    "per_level_loader": "evidence/product-iteration-830.json:36-38",
+    "non_player_control": "evidence/product-iteration-809.json:3-4,67-101"
+  },
+  "recovered_contract": {
+    "serialization": "The type-2 serializer at 0x1401ec40 writes actor+0x604 and actor+0x608 as consecutive scalar values at 0x1401ec67 and 0x1401ec74.",
+    "restore_handoff": "The restore at 0x1401e758 reads a two-integer pair through FUN_140011ac and passes those values to FUN_140222d0, with a third restored scalar as its third argument.",
+    "position_setter": "FUN_140222d0 stores its first two arguments to actor+0x604/+0x608 and +0x4f4/+0x4f8, derives world-unit coordinates x*12+6 and y*9+4 into actor+0x18/+0x1c and float mirrors +0x628/+0x62c and +0x4fc/+0x500, then calls the actor vtable slot +0x34 and FUN_14020cc4.",
+    "world_occupancy": "FUN_14020cc4 uses actor+0x604/+0x608 with the actor's serialized footprint arrays to enumerate in-bounds world cells, stores the cell footprint on the actor, and calls FUN_14012cdc on DAT_14088da8 with each occupied cell and actor+0x04. This proves a saved-coordinate-to-server-world-occupancy handoff, not Client sprite rendering or party ownership.",
+    "type2_role_control": "Iteration809 runtime evidence joined Client ID3 / L0.M14_Ghost_Guard to a Server type-2 actor with key 3. Type 2 is therefore not player-exclusive; it cannot be treated as a player discriminator."
+  },
+  "uncertainty_reduced": [
+    "The type-2 coordinate pair is serialized and restored into the same actor grid-coordinate fields.",
+    "Restore immediately derives world-unit coordinate mirrors and reconstructs the server world-cell occupancy footprint from the restored grid coordinates.",
+    "The fields are spatial/world-state inputs, not evidence of HP or combat status."
+  ],
+  "remaining_limits": [
+    "No concrete saved BT_ENTS type-2 record in a named slot/area was decoded to its runtime entity index in this iteration.",
+    "No owner, hero/party discriminator, spawn registration, or player identity join was recovered for a type-2 record.",
+    "No trace links these restored Server coordinate fields to the Client's visible sprite transform; server occupancy is not equivalent to visible rendering.",
+    "No production behavior was implemented because the requested saved-field-to-player-visible-state contract did not close."
+  ],
+  "evidence_sources": [
+    {
+      "path": "runs/iteration810-type2-state-access/headless-initial.log",
+      "lines": "458-478",
+      "supports": "Type-2 serializer and writes of actor+0x604/+0x608."
+    },
+    {
+      "path": "runs/iteration810-type2-state-access/headless-serializer-pair.log",
+      "lines": "211-235",
+      "supports": "Type-2 restore calls FUN_140222d0 with the restored coordinate pair."
+    },
+    {
+      "path": "runs/iteration810-type2-state-access/headless-restore-helpers.log",
+      "lines": "240-269",
+      "supports": "Coordinate setter derives world-unit fields and invokes vtable+0x34 and FUN_14020cc4."
+    },
+    {
+      "path": "runs/movement757-route/route-helpers.txt",
+      "lines": "982-1015",
+      "supports": "FUN_14020cc4 rebuilds the server occupancy footprint using the restored coordinates and actor key."
+    },
+    {
+      "path": "evidence/product-iteration-809.json",
+      "lines": "3-4,67-101",
+      "supports": "Independent native runtime join of a non-player Client actor to a Server type-2 actor."
+    },
+    {
+      "path": "evidence/product-iteration-830.json",
+      "lines": "36-38",
+      "supports": "Generic per-level BT_ENTS factory/restore/index-registration route."
+    }
+  ],
+  "implementation": {
+    "production_behavior_added": false,
+    "reason": "The coordinate restore contract ends at Server world occupancy; actor identity and Client-visible transform are not joined. Parsing/replaying it as player state would invent ownership and renderer semantics."
+  },
+  "verification": {
+    "method": "Re-read the existing Ghidra decompilation and instruction listings at the exact serializer, restore, setter, and occupancy-helper bodies; cross-checked the per-level generic loader and the native ID3 type-2 enemy positive example.",
+    "native_runtime": "No new native experiment; existing Iteration809 runtime evidence is used only to show that the type-2 class can represent a non-player actor.",
+    "production_tests": "Not applicable; no production source changed. Evidence validation is run after the state and ledger updates.",
+    "runtime_cleanup": "No game, DXWnd, debugger, instrumentation, or owned runtime process was started in this iteration."
+  },
+  "next": "Iteration832: recover the specific saved player/party identity join through the BT_HERO restore path and the indexed per-level BT_ENTS actor store. Use the known native player ID1 and the type-2 enemy ID3 as positive/non-player controls; do not infer player ownership from actor type, roster order, or coordinates. Only implement after an exact saved-index/owner-to-visible-actor contract is established."
+}
