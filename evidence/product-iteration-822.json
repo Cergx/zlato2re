@@ -1,0 +1,58 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 822,
+  "title": "Selector-2 registered type-4 route object reaches timed actor-state callbacks",
+  "status": "STATIC_TYPE4_UPDATE_AND_ACTOR_CALLBACK_CONTRACT_RECOVERED",
+  "milestone": "Trace the registered selector-2 route object's dynamic type, world-table dispatch, and concrete per-object update effects; determine whether it directly moves the target or triggers an actor transition.",
+  "missing_gameplay_contract": "After Server selector 2 passes a validated target slot into a type-4 object registered in world+0x2564, which virtual update handles it, and does that update mutate target position or invoke a state transition?",
+  "investigation_rationale": "Iteration821 already proved selector2 calls FUN_14034228, registers its returned object with FUN_14034064, and stores the target slot at object+0x164. Section-mapped Server.dll disassembly can identify FUN_14034064's factory type, constructor vtable, exact vtable slot targets, and the world pass's dispatch conditions; tracing those callees can distinguish route progression from direct actor movement and find any target callback.",
+  "uncertainty_reduced": [
+    "FUN_14034064 calls FUN_1405C83C(4). The type-4 factory allocates 0x1a8 bytes and calls constructor FUN_14022CEC, which writes vtable pointer 0x1408F3F0 and initializes object+0x164 to -1.",
+    "PE-section-mapped words at vtable 0x1408F3F0 resolve slot+0x0c to 0x1401977C (RET) and slot+0x10 to 0x14022848. The registered type-4 object's +0x0c method is a no-op; its +0x10 method is the substantive update.",
+    "Server FUN_1402A2A4 traverses occupied slots in world+0x2564. When world+0x267c is zero it calls each occupied object's vtable+0x10; when nonzero it calls vtable+0x0c across occupied slots, clears +0x267c, then restarts the zero-mode pass. Thus the type-4 update is reached in the ordinary table pass, not inferred from a queue name.",
+    "FUN_14022848 reads the shared time value at 0x14088E1C, maintains per-object time/progress fields, tests resource-record flags and thresholds, and can use route coordinates stored in the object to call FUN_14022524. No direct write to the target actor's coordinate fields was observed in this callback path.",
+    "FUN_14022524 scans occupied world slots and filters candidate objects by type/state fields. It computes deltas from the candidate actor's +0x604/+0x608 coordinates against the supplied route point and checks the resulting distance against resource data at +0x114. When accepted, it stores the candidate slot at route-object+0x174 and calls FUN_1401CCAC on that actor with route-object+0x170 data.",
+    "For selector2-created objects, the caller's target slot at object+0x164 may be copied to +0x190 when the route resource has bit 0x8. A later FUN_14022848 branch re-resolves +0x190 in world+0x2564 and calls FUN_1401CCAC on that actor with data at object+0x18c. This establishes a concrete actor-state callback path, not a proven visible dialogue, movement, damage, or HP result.",
+    "FUN_140347E4, reached by the type-4 update at a resource-controlled threshold when object+0x1a4 is set, resolves another resource and creates/registers a further type-4 object; its constructor/update path remains part of the same timed route mechanism."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "production_changes": false,
+  "contracts": {
+    "type4_factory_and_dispatch": {
+      "factory": "FUN_1405C83C(4) allocates 0x1a8 bytes and invokes FUN_14022CEC.",
+      "constructor": "FUN_14022CEC writes vtable 0x1408F3F0, sets object+0x164=-1, and initializes the route object's state fields.",
+      "ordinary_world_pass": "FUN_1402A2A4 walks world+0x2564 occupancy and calls object vtable+0x10 when world+0x267c==0; type4 slot+0x10 resolves to FUN_14022848.",
+      "alternate_world_pass": "When world+0x267c!=0, FUN_1402A2A4 calls each object vtable+0x0c, then clears world+0x267c and restarts; type4 slot+0x0c resolves to a return-only stub at 0x1401977C."
+    },
+    "route_update_and_target_consumer": {
+      "route_progress": "FUN_14022848 reads global 0x14088E1C and updates per-object timer/progress fields; it evaluates route-resource flags/thresholds and may create a follow-on type4 object through FUN_140347E4.",
+      "candidate_transition": "FUN_14022524 checks actors in the occupied world table near the supplied route point, comparing coordinate-like actor fields +0x604/+0x608 to the route point and resource threshold +0x114. Accepted candidate slot is stored at route+0x174 and FUN_1401CCAC receives route+0x170.",
+      "selector2_target_transition": "Selector2's object+0x164 target slot can be copied to route+0x190 under resource flag bit 0x8; FUN_14022848 can then re-resolve that slot and call FUN_1401CCAC with route+0x18c.",
+      "limit": "Static code establishes timed route-object progression and actor-state-handler handoff. It does not establish a direct target-coordinate write, exact user-visible interaction, HP/damage change, resource identity, or authored runtime entry."
+    }
+  },
+  "verification": {
+    "method": "Read-only Capstone disassembly via tools/pedis.py at Server.dll VAs mapped through the actual PE section table; vtable dwords were read with tools/pe_map.py PeImage.u32, never by treating a VA as a file offset.",
+    "binary": {
+      "module": "configured immutable authoritative Server.dll",
+      "image_base": "0x14000000",
+      "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+    },
+    "positive_controls": [
+      "0x1405C83C type 4 branch allocates 0x1a8 bytes and calls 0x14022CEC.",
+      "0x14022CEC writes vtable VA 0x1408F3F0; vtable dword at 0x1408F3FC is 0x1401977C (RET), and dword at 0x1408F400 is 0x14022848.",
+      "0x1402A3DF and 0x1402A5C0 are the mode-zero +0x10 and mode-nonzero +0x0c indirect calls over occupied table entries.",
+      "0x14022848 calls 0x14022524 with derived route coordinates; 0x14022524 reads actor+0x604/+0x608 and calls 0x1401CCAC on an accepted candidate.",
+      "0x1402A0F0 from Iteration821 writes the selector2 target slot to the newly returned object+0x164."
+    ],
+    "runtime": "None. No game process, input, debugger, or instrumentation was started."
+  },
+  "remaining_limits": [
+    "No concrete runtime CScript entry index was joined to its corresponding Server record, source actor, target slot, or selector2 values.",
+    "Resource DAT_1407FB00+4 identity and the semantics of resource flags and thresholds remain unknown.",
+    "The FUN_1401CCAC actor-state-handler inputs are traced, but the resulting user-visible state is not independently resolved; no target coordinate write, damage, or HP effect is claimed.",
+    "No coherent implementation can yet be verified against a concrete authored executing entry; no production behavior was added."
+  ],
+  "next": "Iteration823: use a single bounded, read-only native runtime observation of an actual CScript opcode-3 selector2 execution to join the current script entry index to Server this+0x1CF4, the source/target actor slots, and the registered type-4 object; observe whether the traced actor callback changes a native visible state. If no safe known selector2 scenario exists after the usual disposable-runtime/process-ownership preflight, pivot to another grounded playable route rather than guessing resource or movement semantics.",
+  "cleanup": "No runtime process or instrumentation was created; no cleanup required."
+}
