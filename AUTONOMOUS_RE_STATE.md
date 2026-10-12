@@ -4,15 +4,15 @@ Mode: `USER_AWAY_RUNTIME_ALLOWED` — standing autonomous project work is resume
 Standing authorization: `CONTINUOUS_PROJECT_WORK_ALLOWED` until explicitly paused or revoked.
 External loop invocation rule: Each external invocation performs exactly one meaningful milestone. At its safe boundary, clean up owned runtime processes/instrumentation, record evidence, verify the changed surface, commit coherent milestone work, and update the single authoritative Current NEXT; then return a final report. Returning ends this invocation, not standing authorization; the next external invocation may continue. Never start a second milestone or restart `/loop` in the same invocation.
 
-Iteration: 799
+Iteration: 800
 
-Last completed: **Iteration799** recovered field-level static dataflow for the `RS_QuestComplete` pending-record writer/consumer in Server.dll: the drain copies active 0x58-stride records, keys a manager container and child records from the first two dwords, performs the conditional child-field writes/append, allocates a 0x580-byte owner on the new-container branch, then clears the pending bitmap. Field/gameplay meanings, normal drain timing, and diary/UI/save effects remain unresolved. No executable game behavior, native run, or code change. The known P618/L1_3 interaction route remains ungrounded; no new input was sent. See `evidence/product-iteration-799.json`.
+Last completed: **Iteration800** traced the existing item-grant owner into the save/load inventory initializer. The BT_HERO reader restores type-2 actor handles and, when guarded, calls `FUN_1404B1C0` with the actor inventory-name at `+0x2ab0`; that routine resolves two separate item containers, reads `scripts\inventory\%s.inv`, creates item objects, and sets capacity-bounded quantity at `+0xB0`. The BT_HERO writer stores actor fields/handles and nested payload, but this trace does not join acquired-item state to save data. No Kotar grant was observed in a native-visible inventory, so no gameplay behavior was implemented. See `evidence/product-iteration-800.json`.
 
 
 Prior turn: **the game uses DirectInput 7** (DI8 prefix `31 08 79 bf` absent from both `GoldenLand.exe` and `dinput.dll`); the two GUIDs it uses are **vtable-call arguments, not the creation REFIID**. Every WS2_32 import has live call sites: `socket(AF_INET=2, SOCK_DGRAM=2, IPPROTO_UDP=0x11)`, `bind` with `sin_family=AF_INET`, `recvfrom` into a **1024-byte** buffer, `sendto` in a flush loop, `WSAStartup(0x101)` (MAKEWORD(1,1), WinSock 1.1), and error handling on **`WSAEWOULDBLOCK` (10035)** and **`WSAENETDOWN` (10049)**. A **2-entry socket table** at `0x47D908` is closed on shutdown. Evidence: `evidence/host-udp-subsystem-20261003.json`.
 
 
-Current NEXT: **Iteration800 — pivot to the statically grounded `RS_PersonAddItem` CScript grant and its concrete inventory consumer. Recover an exact item identity/quantity/ownership representation and a reproducible native-visible effect before implementation; do not add another command inspector or claim synthetic inventory semantics as native parity.**
+Current NEXT: **Iteration801 — pivot from item grant/persistence to the compiled Kotar continuation commands `RS_StorylineQuestEnable(road)` and `RS_StageEnable(road, road_1)`. Recover their registered handlers and concrete state consumer, with a native-visible transition when safely grounded; implement only supported behavior. Do not repeat item-owner/save tracing or substitute command inspectors for execution.**
 
 Previous milestone (iteration 578, retained): **Implemented incoming type-12 dialogue presentation lifecycle, not Server VM execution.** Direct program-scoped MCP disassembly and hash-validated section-mapped Capstone confirm `0x120A0F9C` compares incoming ID against `this+0x4BC`; unchanged ID writes the cache to `+0x4C0` and returns; changed ID updates `+0x4BC` then `+0x4C0` before full-dword phrase/count tests. Changed zero/zero calls clear and returns before phrase lookup. `interaction.DialoguePresentation` implements this one-scope cache/visible-content contract. Iteration765 removed the manually injected CLEAR button and now feeds the separate record ID7 fixture only after selected reply `0x3583`; this is a record-backed presentation transition, not native callback, VM, or quest-state execution. Native cache initialization/reset and cross-object scope remain UNKNOWN.
 
@@ -37,11 +37,11 @@ Decided-so-far save grammar (do not re-derive): 104-byte header + `BT_SCRN` worl
 # Autonomous RE state
 
 Mutable working state. Rewritten freely as research advances. Companion to `AUTONOMOUS_RE_LOOP.md` (stable charter — do not put plan detail there).
-Last updated: iteration799 (complete; Current NEXT is iteration800)
+Last updated: iteration800 (complete; Current NEXT is iteration801)
 
-## Current objective
+Iteration801 pivots to the two compiled Kotar continuation commands following the main-quest flag/item grant. Recover the precise state transition and an actual consumer before implementing any quest progression; keep CScript execution boundaries explicit.
 
-Iteration800 will leave the inaccessible P618 interaction route and investigate the existing `RS_PersonAddItem` grant path (iterations766–767, 775) as a different executable gameplay behavior with a concrete inventory consumer. Recover the owner’s live/saved item representation and only implement if its effect can be validated against native behavior; no guessed grants or placeholder inventory.
+Iteration800 carried the existing item-grant chain through its BT_HERO restore caller: type-2 actor saved inventory-name `+0x2ab0` selects `scripts\inventory\%s.inv`, whose helper populates two separate mapped containers with capacity-bounded item objects. The command's acquired-item persistence and native-visible grant remain unproven; the current invocation did not run native or alter gameplay. See `evidence/product-iteration-800.json`.
 
 ## Current best understanding
 

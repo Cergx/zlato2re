@@ -1,0 +1,88 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 800,
+  "title": "RS_PersonAddItem owner persistence boundary and BT_HERO inventory restoration",
+  "status": "STATIC_DEFAULT_INVENTORY_RESTORE_CONTRACT_RECOVERED; PLAYER_GRANTED_ITEM_STATE_AND_NATIVE_EFFECT_OPEN",
+  "milestone": "Follow the existing RS_PersonAddItem owner/container map into BT_HERO save/load and the named per-person .inv restore routine; determine the exact supported identity/quantity/ownership boundary without inventing a visible grant.",
+  "derived_from": [
+    "evidence/product-iteration-767.json",
+    "evidence/product-iteration-768.json",
+    "evidence/product-iteration-769.json",
+    "evidence/product-iteration-770.json",
+    "evidence/product-iteration-773.json",
+    "evidence/product-iteration-774.json",
+    "evidence/product-iteration-775.json",
+    "evidence/product-iteration-776.json",
+    "evidence/server-module-save-writer-20261003.json",
+    "runs/iteration800-world-reader-decompile.txt",
+    "runs/iteration800-tribe-reader.txt",
+    "runs/iteration800-diary-reader.txt",
+    "runs/iteration800-world-writer.txt",
+    "runs/iteration800-tribe-writer.txt",
+    "runs/iteration800-hero-writer-a.txt",
+    "runs/iteration800-hero-writer-b.txt",
+    "runs/iteration800-hero-nested-writer.txt",
+    "runs/iteration800-container-restore.txt",
+    "runs/iteration800-type2-reader.txt"
+  ],
+  "inputs": {
+    "server_binary": {
+      "path": "runtime/disposable/base/game/Server.dll",
+      "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+      "bytes": 589824
+    },
+    "analysis": "Existing analyzed Server.dll project runtime/ghidra_proj/srv_p3; Ghidra headless -process Server.dll -noanalysis; tools/ghidra/DispatchDump.java. No binary or project input mutation was intended.",
+    "decompilation_artifacts": {
+      "world_reader": {"path":"runs/iteration800-world-reader-decompile.txt","sha256":"9d30cbe15af05eca52081a9bf3e0604b744f4f15ad26fef2e32ecc6b5769b1b3"},
+      "tribe_reader": {"path":"runs/iteration800-tribe-reader.txt","sha256":"15f514e350d0d2b678f6a4c2de8d66856e662a57168d19f044e53aefc2fc3b7c"},
+      "diary_reader": {"path":"runs/iteration800-diary-reader.txt","sha256":"546779f5ec33ac0ac91d923edd0c5e8d98c593653e8d76b5417cb31ee1553348"},
+      "world_writer": {"path":"runs/iteration800-world-writer.txt","sha256":"1709a65ac44cd3927d526171ad5406b88fe79a08ad8f1aa5e703815d1d54df64"},
+      "tribe_writer": {"path":"runs/iteration800-tribe-writer.txt","sha256":"016faa2946cf226c63590feded4a3c30afcd403b88fb7f7cbd54e1fd02478d27"},
+      "hero_writer_a": {"path":"runs/iteration800-hero-writer-a.txt","sha256":"d0c07d71c1e6a8afdbf05e8e87b13823564af1ef217080febf60f16c01b702ab"},
+      "hero_writer_b": {"path":"runs/iteration800-hero-writer-b.txt","sha256":"7313e286cb04c3ee12f263ab7d0081f140eab298c2b06c3de1ab7a9ca94fbb38"},
+      "hero_nested_writer": {"path":"runs/iteration800-hero-nested-writer.txt","sha256":"d78ad89d75471ba0fed4d7cdff421ab9a545100a2e19e194d6d1935fabbe0632"},
+      "container_restore": {"path":"runs/iteration800-container-restore.txt","sha256":"4321f7d0419da322b248d3fad62e350bc045282f4194b1cba1b116a2fddf6c34"},
+      "type2_reader": {"path":"runs/iteration800-type2-reader.txt","sha256":"4ee7edb7beb53c000f88c592ec4bb3893cd49c347b7552a1ea025ba6c11f5b6f"}
+    }
+  },
+  "recovered_contract": {
+    "BT_HERO_writer": {
+      "dispatch": "The world writer at 0x14031B64 emits BT_HERO through FUN_1401E690 and FUN_1401E340 for the selected type-2 actor.",
+      "serialized_actor_fields": "FUN_1401E690 serializes actor bytes +0xFF0 (0x11c bytes) and an object at +0x1510 (0x600 bytes), and writes handles +0x0c, +0x10, +0x109c through FUN_1405C9D8. It also calls FUN_1401D84C.",
+      "nested_payload": "FUN_1401D84C serializes four 0x20-byte regions at actor +0xF5C/+0xF7C/+0xF9C/+0xFBC, then a count and count*0x14 bytes from +0x110c. These regions are not established as item-container entries.",
+      "limit": "The decoded BT_HERO type-2 writer persists actor fields/handles and its nested data, but these traces do not show the separate mapped container's +0x0c item-ID array, +0x10 count, or +0x14 bitmap being serialized by this callback. This does not rule out serialization elsewhere in another chunk/callback."
+    },
+    "BT_HERO_reader_and_default_inventory": {
+      "actor_fields": "FUN_1401E758 reads three mapped handles into actor +0x0c/+0x10/+0x109c and the actor inventory-name string into +0x2ab0.",
+      "restore_call": "When DAT_14088DC4+0x26c0 is nonzero and handles +0x0c/+0x10 are not -1, FUN_1401E758 calls FUN_1404B1C0(DAT_14088DF8, actor+0x0c, actor+0x10, actor+0x2ab0, 0).",
+      "inventory_resource": "FUN_1404B1C0 resolves both handles to separate mapped objects and builds the path scripts\\inventory\\%s.inv from its string argument. Its guarded row loops create item objects via FUN_1404E3A4, resolve them into the corresponding mapped container, and write a quantity bounded by the item object's +0x34 field to quantity +0xB0.",
+      "scope": "This is a per-actor .inv restore/initialization route, with two distinct mapped containers. It is not evidence that the Kotar CScript grant executed, that a particular actor owns a granted item, or that an acquired-item delta survives save/load."
+    },
+    "BT_TRIBE_and_BT_DIARY_boundary": {
+      "tribe": "BT_TRIBE reader dispatches to FUN_140168E4 and writer to FUN_14016828. The reader consumes a count, iterates records through a vtable method, then reads arrays; no item container identity was established.",
+      "diary": "BT_DIARY reader/writer dispatches to FUN_140588C8/FUN_14058768. Existing decoded reader payload has 0x58-byte records and a bitmap, but no inventory/item ownership relation was established.",
+      "decision": "These chunk routes do not close the item-grant persistence question in this milestone."
+    },
+    "item_identity_and_quantity": {
+      "prior_evidence": "Iterations767/774/775 already prove the RS_PersonAddItem handler's merge/create path and QST_1_0_51 -> provider result 1019 -> .itm resource join. Existing native-visible quantity/ownership remains absent.",
+      "new_contract": "The save reader's actor field +0x2ab0 selects a named baseline inventory .inv; the existing CScript command's receiver is still a separate container selected by the actor +0x10 map key. No join from the Kotar grant to an instantiated or visible inventory record was observed."
+    }
+  },
+  "implementation": {
+    "changed_gameplay_behavior": false,
+    "files_changed_for_gameplay": [],
+    "reason": "The trace recovers a native default-inventory restore path but does not supply a native-observed RS_PersonAddItem instance, persisted acquired-item representation, or user-visible item effect. Adding an inventory item to the port would still invent ownership/persistence/UI semantics. No command inspector or synthetic inventory behavior was added."
+  },
+  "verification": {
+    "static": "Headless Ghidra opened the existing Server.dll program and successfully decompiled the world reader/writer, BT_TRIBE/BT_DIARY routines, BT_HERO writer routines, container restore routine, and type-2 reader. The captured output files were hashed and retained.",
+    "runtime": "No native game launch, foreground input, debugger attach, breakpoint, instrumentation, save mutation, or runtime process was started. The synchronous headless analyses completed; no owned GoldenLand/DXWnd process was created.",
+    "tests": "No production code changed; no gameplay tests were run."
+  },
+  "unresolved": [
+    "Which actor inventory .inv name and saved container handles correspond to the player-controlled Hero in a native run.",
+    "Whether/how acquired RS_PersonAddItem deltas are serialized outside the decoded type-2 writer, restored on load, or reconciled with the actor's baseline .inv.",
+    "A reproducible native-visible inventory slot/item/quantity effect for the Kotar QST_1_0_51 grant.",
+    "The item-container-to-inventory UI consumer and native slot layout/placement behavior."
+  ],
+  "next": "Iteration801 pivots to the adjacent but distinct compiled Kotar quest-continuation commands RS_StorylineQuestEnable(road) and RS_StageEnable(road, road_1): recover their registered handlers and exact state transition contract without repeating item-owner/save tracing. Implement only if a concrete consumer and native-visible transition are supported; otherwise choose a materially different gameplay route."
+}
