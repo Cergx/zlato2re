@@ -14513,70 +14513,72 @@
       "Runtime focus refusal is a scenario prerequisite failure, not a project-wide blocker or evidence of absent combat."
     ]
   },
-  "SERVER_PROVIDER_SLOT_3C_HOST_DISPATCH_ITER818": {
-    "iteration": 818,
-    "status": "SERVER_PROVIDER_SLOT_3C_EXPOSED_TO_HOST_DISPATCH",
-    "question": "Does the Client target key emitted by FUN_120c80a4 flow into the Server provider handler FUN_140294a0, and which actor-state effect does that handoff control?",
-    "scope": "Static-only targeted Ghidra headless analysis; no game launch, input, debugger, or instrumentation.",
+  "SERVER_PROVIDER_SCRIPT_OPCODE3_ITER819": {
+    "iteration": 819,
+    "status": "PROVEN_SCRIPT_OPCODE_ROUTE_NOT_CLIENT_TARGET_BRIDGE",
+    "question": "Does host callsite 0x004167fb carry the Client target key into Server FUN_140294a0, or does its first argument come from an unrelated script record?",
+    "scope": "Static-only reconciliation of existing hash-validated native disassembly and bounded Ghidra evidence; no game launch, input, debugger, or instrumentation.",
     "findings": {
-      "provider_vtable": {
-        "constructor": "Server.dll FUN_1405cd78",
-        "vtable_base": "0x14092ea0",
-        "handler_address": "0x140294a0",
-        "slot_offset": "0x3c",
-        "slot_index_zero_based": 15,
-        "host_object": "GoldenLand.exe global 0x0046d830, populated by GetServerAPI output +0x10"
-      },
-      "host_dispatch": {
+      "host_script_parser": {
         "function": "GoldenLand.exe FUN_00415e88",
-        "message_case": 3,
-        "vtable_callsite": "0x004167fb",
-        "slot": "+0x3c",
-        "argument_flow": "param_1 is computed in the host dispatcher; param_2 is the message subselector in EBP; param_3 and param_4 come from two FUN_00412e90 reads; param_5 comes from the conditional FUN_00412ef8 read or is -1. This value-origin mapping follows the pushes at 0x004167d7..0x004167f6; selector and extra-field roles are bounded, while param_1's semantics are unresolved."
+        "parser_stream_offset": "0x11c",
+        "opcode_reader": "FUN_00412e6c",
+        "opcode_table": "0x00481d7c",
+        "direct_caller": "0x00418131 in the script-entry scanner",
+        "caller_argument": "[EDI+0x91ac] current entry; ECX=parser object",
+        "entry_array_base_offset": "0x2130",
+        "entry_stride": "0x6688"
       },
-      "handler_case2": {
-        "actor_map_root_offset": "0x1cf4",
-        "resolved_parameters": [
-          "param_1",
-          "param_3"
-        ],
-        "observed_calls": [
-          "FUN_14034228",
-          "resolved actor vtable +0x08"
-        ],
-        "not_proven": "Neither argument is connected to Client FUN_120c80a4's target key; these calls do not establish damage or an HP delta."
+      "server_provider_call": {
+        "server_handler": "FUN_140294a0",
+        "provider_vtable_base": "0x14092ea0",
+        "provider_slot": "+0x3c (index 15)",
+        "host_provider_global": "0x0046d830",
+        "host_callsite": "0x004167fb",
+        "script_opcode": 3,
+        "param_1": "current script-entry index computed from the parser entry pointer and entry-array base/stride",
+        "other_arguments": "read from parser stream; subselector/value roles remain bounded as previously recorded"
       },
-      "client_target_bridge": "not established"
+      "distinct_same_offset_call": {
+        "host_callsite": "0x004107eb",
+        "receiver_global": "0x0046d858",
+        "meaning": "different interface receiver; not the Server provider object at 0x0046d830"
+      },
+      "client_target_bridge": {
+        "status": "NOT_ESTABLISHED",
+        "limit": "The observed script call does not carry proven Client target descriptor data; a separate host/Server route remains possible and untraced."
+      }
     },
     "uncertainty_reduced": [
-      "The prior dump window beginning at 0x14092ec0 is not the table base. Ghidra decompilation of Server constructor FUN_1405cd78 shows `*param_1 = &PTR_FUN_14092ea0`, establishing provider-vtable base 0x14092ea0.",
-      "A bounded 32-DWORD dump from 0x14092ea0 places FUN_140294a0 at 0x14092edc, provider vtable slot +0x3c (zero-based slot 15). The earlier Iteration817 coordinate 0x14092ec0 is base+0x20; its +0x1c-relative entry is the same slot, not a separate table base.",
-      "Prior verified GetServerAPI evidence establishes that constructor FUN_1405cd78 creates the provider and GetServerAPI publishes its pointer through output table +0x10, which aliases host global 0x0046d830. Thus slot +0x3c is exposed through the host's Server provider object.",
-      "Host function FUN_00415e88 dispatches its message-type-3 case through `[0x0046d830]` vtable slot +0x3c at 0x004167fb. Its selector value is loaded by FUN_00412e6c into EBP and reaches Server handler param_2; two further FUN_00412e90 results and an optional FUN_00412ef8 result (or -1) are also pushed. param_1 is a separately computed value; its semantic identity as a Client target key is not established.",
-      "Decompilation of FUN_140294a0 shows the numeric param_2 switch spans cases 1..0x14. In case 2, param_1 and param_3 are separately resolved through the provider actor map rooted at this+0x1cf4; the branch gates on per-instance fields and calls FUN_14034228 or a resolved object's vtable +0x08. This is a concrete Server actor-operation route, but the callback's visible effect and Client-target provenance remain unresolved."
+      "FUN_00415e88 is a serialized-script command parser, not a generic input/message dispatcher: it reads the opcode byte from parser object+0x11c with FUN_00412e6c and dispatches through its opcode table. Existing direct-caller evidence identifies its sole caller as 0x00418131, which passes parser current entry [EDI+0x91ac] while ECX is the parser object.",
+      "The Server provider slot call at 0x004167fb lies in the parser's opcode-3 branch. Its param_1 is derived from current_entry minus the script-entry allocation base this+0x2130 and converted using the known 0x6688 entry stride; it is a script-entry index, not evidence of the Client target key.",
+      "The remaining handler values are read from the parser stream via FUN_00412e6c, FUN_00412e90, and conditional FUN_00412ef8. This callsite therefore establishes a script-command source for this provider invocation, not a Client-generated target request.",
+      "The other host call using generic vtable slot offset+0x3c is at 0x004107eb, but its receiver is loaded from distinct global 0x0046d858, not Server provider global 0x0046d830. It is not an alternate call to the identified Server provider object.",
+      "Client FUN_120c80a4's kind-2 descriptor still has no proven flow to FUN_140294a0. The script-route result narrows only this host call path; it does not prove that no separate combat transport exists."
     ],
     "remaining_limits": [
-      "Iteration817's table-base classification was incorrect: 0x14092ec0 is an interior dump address, not the vtable base; the corrected base is 0x14092ea0.",
-      "The host message case-3 producer and the semantic source of computed param_1 are unresolved; do not label param_1 a Client target key.",
-      "Client FUN_120c80a4 kind-2 descriptor has not been connected to this host message route; descriptor kind 2 is not equated with Server selector 2.",
-      "Case-2's calls are not decoded through their effects; no attack acceptance, damage formula/RNG, current HP delta, or combat transition is implemented or verified."
+      "No Client target descriptor key is connected to the Server provider call; the target-command transport and consumer remain unresolved.",
+      "No case-2 callback effect, live actor mutation, LIFE delta, damage/RNG rule, or combat transition was recovered by this route.",
+      "The Server current-instance state-change consumer downstream of the calculated source-target event remains a separate grounded route."
     ],
-    "supersedes": "STATIC_SERVER_SELECTOR2_INDIRECT_TABLE_ITER817",
+    "supersedes": "SERVER_PROVIDER_SLOT_3C_HOST_DISPATCH_ITER818",
     "verification": {
-      "commands": [
-        "analyzeHeadless runtime/ghidra_proj srv_p3 -process Server.dll -noanalysis -scriptPath runs/iteration818-server-table-owner -postScript DumpProviderVtable.java 0x14092ea0 32",
-        "analyzeHeadless runtime/ghidra_proj srv_p3 -process Server.dll -noanalysis -scriptPath runs/iteration818-server-table-owner -postScript DecompileOne.java 0x1405cd78",
-        "analyzeHeadless runtime/ghidra_proj srv_p3 -process Server.dll -noanalysis -scriptPath runs/iteration818-server-table-owner -postScript DecompileOne.java 0x140294a0",
-        "analyzeHeadless runtime/ghidra_proj host_action_full -process GoldenLand.exe -noanalysis -scriptPath runs/iteration818-server-table-owner -postScript DecompileContaining.java 0x4167bc",
-        "analyzeHeadless runtime/ghidra_proj host_action_full -process GoldenLand.exe -noanalysis -scriptPath runs/iteration818-server-table-owner -postScript DumpInstructionRange.java 0x416760 0x416830",
-        "python tools/validate_evidence.py"
-      ],
+      "method": "Read existing native-byte disassembly and independently recorded caller/decompiler evidence; no new binary scan, runtime launch, input, debugger, or instrumentation.",
       "positive_controls": [
-        "Server constructor decompilation shows the exact vptr assignment to 0x14092ea0; the bounded vtable dump returns the exact expected function pointer 0x140294a0 at 0x14092edc.",
-        "The exact host instruction at 0x004167fb is CALL [ESI+0x3c], preceded by ESI loaded from the vptr at host object [0x0046d830]."
+        "The raw disassembly shows FUN_00415e88 deriving the bytecode stream as parser+0x11c, reading its opcode, and dispatching through table 0x00481d7c.",
+        "The direct caller at 0x00418131 pushes current entry [EDI+0x91ac], sets ECX=EDI, and calls 0x00415e88.",
+        "At 0x004167fb the raw instruction is CALL [ESI+0x3c]; preceding instructions load the Server provider object from 0x0046d830."
       ],
-      "runtime": "None. No native game launch, input, debugger, or instrumentation was used.",
-      "scope_limit": "Static mapping proves the Server provider method is callable from the host dispatcher. It does not identify the message producer, connect Client target descriptor key to any host field, or prove the resulting Server actor operation's visible/combat effect."
+      "evidence_sources": [
+        "evidence/native-parser-command-dispatcher-415e88-20260916.json",
+        "evidence/native-parser-dispatcher-caller-contract-20260916.json",
+        "evidence/native-parser-entry-state-dispatch-contract-20260916.json",
+        "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:26722-26791,27319-27354",
+        "runs/iteration798-host-provider-slot-census.log",
+        "evidence/product-iteration-813.json",
+        "evidence/product-iteration-818.json"
+      ],
+      "runtime": "None; no owned native runtime or instrumentation was started."
     }
   }
 }

@@ -1,0 +1,80 @@
+{
+  "iteration": 819,
+  "status": "PROVEN_SCRIPT_OPCODE_ROUTE_NOT_CLIENT_TARGET_BRIDGE",
+  "milestone": "Disambiguate the host Server-provider slot+0x3c call from the Client target-request path and select a grounded pivot.",
+  "missing_gameplay_contract": "Does host callsite 0x004167fb carry the Client target key into Server FUN_140294a0, or does its first argument come from an unrelated script record?",
+  "investigation_rationale": "Reuse the known-positive raw host disassembly, direct-caller contract for FUN_00415e88, and Client target-request contract. Trace the exact callsite through its containing function's parser stream and explicit current-entry argument. This distinguishes serialized quest/script dispatch from a Client action without broad rescans or numeric-selector assumptions.",
+  "uncertainty_reduced": [
+    "FUN_00415e88 is a serialized-script command parser, not a generic input/message dispatcher: it reads the opcode byte from parser object+0x11c with FUN_00412e6c and dispatches through its opcode table. Existing direct-caller evidence identifies its sole caller as 0x00418131, which passes parser current entry [EDI+0x91ac] while ECX is the parser object.",
+    "The Server provider slot call at 0x004167fb lies in the parser's opcode-3 branch. Its param_1 is derived from current_entry minus the script-entry allocation base this+0x2130 and converted using the known 0x6688 entry stride; it is a script-entry index, not evidence of the Client target key.",
+    "The remaining handler values are read from the parser stream via FUN_00412e6c, FUN_00412e90, and conditional FUN_00412ef8. This callsite therefore establishes a script-command source for this provider invocation, not a Client-generated target request.",
+    "The other host call using generic vtable slot offset+0x3c is at 0x004107eb, but its receiver is loaded from distinct global 0x0046d858, not Server provider global 0x0046d830. It is not an alternate call to the identified Server provider object.",
+    "Client FUN_120c80a4's kind-2 descriptor still has no proven flow to FUN_140294a0. The script-route result narrows only this host call path; it does not prove that no separate combat transport exists."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "production_changes": false,
+  "contracts": {
+    "host_script_parser": {
+      "function": "GoldenLand.exe FUN_00415e88",
+      "parser_stream_offset": "0x11c",
+      "opcode_reader": "FUN_00412e6c",
+      "opcode_table": "0x00481d7c",
+      "direct_caller": "0x00418131 in the script-entry scanner",
+      "caller_argument": "[EDI+0x91ac] current entry; ECX=parser object",
+      "entry_array_base_offset": "0x2130",
+      "entry_stride": "0x6688"
+    },
+    "server_provider_call": {
+      "server_handler": "FUN_140294a0",
+      "provider_vtable_base": "0x14092ea0",
+      "provider_slot": "+0x3c (index 15)",
+      "host_provider_global": "0x0046d830",
+      "host_callsite": "0x004167fb",
+      "script_opcode": 3,
+      "param_1": "current script-entry index computed from the parser entry pointer and entry-array base/stride",
+      "other_arguments": "read from parser stream; subselector/value roles remain bounded as previously recorded"
+    },
+    "distinct_same_offset_call": {
+      "host_callsite": "0x004107eb",
+      "receiver_global": "0x0046d858",
+      "meaning": "different interface receiver; not the Server provider object at 0x0046d830"
+    },
+    "client_target_bridge": {
+      "status": "NOT_ESTABLISHED",
+      "limit": "The observed script call does not carry proven Client target descriptor data; a separate host/Server route remains possible and untraced."
+    }
+  },
+  "verification": {
+    "method": "Read existing native-byte disassembly and independently recorded caller/decompiler evidence; no new binary scan, runtime launch, input, debugger, or instrumentation.",
+    "positive_controls": [
+      "The raw disassembly shows FUN_00415e88 deriving the bytecode stream as parser+0x11c, reading its opcode, and dispatching through table 0x00481d7c.",
+      "The direct caller at 0x00418131 pushes current entry [EDI+0x91ac], sets ECX=EDI, and calls 0x00415e88.",
+      "At 0x004167fb the raw instruction is CALL [ESI+0x3c]; preceding instructions load the Server provider object from 0x0046d830."
+    ],
+    "evidence_sources": [
+      "evidence/native-parser-command-dispatcher-415e88-20260916.json",
+      "evidence/native-parser-dispatcher-caller-contract-20260916.json",
+      "evidence/native-parser-entry-state-dispatch-contract-20260916.json",
+      "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:26722-26791,27319-27354",
+      "runs/iteration798-host-provider-slot-census.log",
+      "evidence/product-iteration-813.json",
+      "evidence/product-iteration-818.json"
+    ],
+    "runtime": "None; no owned native runtime or instrumentation was started."
+  },
+  "remaining_limits": [
+    "No Client target descriptor key is connected to the Server provider call; the target-command transport and consumer remain unresolved.",
+    "No case-2 callback effect, live actor mutation, LIFE delta, damage/RNG rule, or combat transition was recovered by this route.",
+    "The Server current-instance state-change consumer downstream of the calculated source-target event remains a separate grounded route."
+  ],
+  "next": "Iteration820: trace the consumer of the calculated source-target event from FUN_1401bbcc/FUN_14055c58 into joined live actor LIFE at +0x14fc; identify actual mutation and post-change callback. Do not revisit provider-slot or Client owner-record scans.",
+  "derived_from": [
+    "evidence/product-iteration-817.json (corrected)",
+    "evidence/product-iteration-818.json (superseded and reclassified by this milestone)",
+    "evidence/client-dialogue-cs-20261004.json (Iteration819 current record)",
+    "evidence/native-parser-command-dispatcher-415e88-20260916.json",
+    "evidence/native-parser-dispatcher-caller-contract-20260916.json",
+    "evidence/native-parser-entry-state-dispatch-contract-20260916.json",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt"
+  ]
+}

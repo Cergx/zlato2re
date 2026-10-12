@@ -46,7 +46,7 @@
     "The Client kind-2 descriptor has not been connected to a host producer or Server argument.",
     "No target action, actor state transition, LIFE delta, damage formula/RNG, or combat input acceptance was implemented or verified."
   ],
-  "next": "Iteration819: trace the host case-3 message producer and Client target-key field to determine whether they converge at FUN_00415e88/FUN_140294a0; if not, pivot to a grounded Server current-instance state-change consumer.",
+  "next": "Iteration820: trace the consumer of the calculated source-target event from FUN_1401bbcc/FUN_14055c58 into joined live actor LIFE at +0x14fc; identify the actual mutation and post-change callback.",
   "derived_from": [
     "evidence/product-iteration-813.json",
     "evidence/product-iteration-816.json",
