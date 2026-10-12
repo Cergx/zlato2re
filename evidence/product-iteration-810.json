@@ -1,0 +1,57 @@
+{
+  "iteration": 810,
+  "status": "TYPE2_SAVE_RESTORE_LAYOUT_RECOVERED_HP_STATUS_UNRESOLVED",
+  "milestone": "Use the Iteration809 exact Server type2 actor identity and bounded vtable-method analysis to recover actor state serialization/restore, while withholding unsupported per-instance HP/status semantics.",
+  "identity": {
+    "basis": "Iteration809 same-process Client entity ID3 joined Server type2 actor vtable 0x1408e4a8 with actor+0x04=3.",
+    "binary": "runtime/disposable/base/game/Server.dll",
+    "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+    "preferred_base": "0x14000000"
+  },
+  "static_method": {
+    "tool": "Ghidra headless on existing runtime/ghidra_proj/srv_p3 project, with -noanalysis and the project ListingAt.java script; read-only baseline Server.dll input.",
+    "positive_controls": [
+      "Type2 vtable slot +0x08 resolves to known interaction method 0x14017aa4.",
+      "Slot +0x10 resolves to known movement callback 0x14018350.",
+      "Slot +0x1c resolves to known reset callback 0x1401d360.",
+      "All 14 contiguous slots from +0x00 through +0x34 point into .text; +0x38 transitions to string data."
+    ],
+    "logs": [
+      {"path":"runs/iteration810-type2-state-access/headless-initial.log","sha256":"302ebff436a1906d1ef309aee420e906a3c53e3a1ffe38450254274a33bdc116","return_code":0},
+      {"path":"runs/iteration810-type2-state-access/headless-vtable-sweep.log","sha256":"4b2b182224c440ea247ab94d6429a62405969bc75c91f80fadc379afbd3cc275","return_code":0},
+      {"path":"runs/iteration810-type2-state-access/headless-serializer-pair.log","sha256":"d40adc33519575ef5c2a74cc057c36a9887d592802e337bc44a985a94dd410d2","return_code":0},
+      {"path":"runs/iteration810-type2-state-access/headless-restore-helpers.log","sha256":"0f2170c36cbe69bff1e85d5856e616c86ade0eb43926bac923a7eb6f877f2013","return_code":0}
+    ],
+    "runtime": "No native game launch, process attach, input, or memory instrumentation occurred in Iteration810."
+  },
+  "recovered_contracts": {
+    "type2_vtable": {
+      "address": "0x1408e4a8",
+      "serializer": "Slot +0x00 is FUN_1401ec40 and serializes direct fields/blocks of the type2 actor through serialization helpers.",
+      "restore": "Slot +0x04 is FUN_1401e758 and reads a corresponding sequence back into actor members; its code calls FUN_1401d8bc, FUN_14021658, and FUN_140222d0.",
+      "method_scope": "The remaining nine virtual methods at +0x0c,+0x14,+0x18,+0x20,+0x24,+0x28,+0x2c,+0x30,+0x34 were independently decompiled from their vtable entries. Reviewed bodies cover resource/action/config/movement-related paths; the scoped search did not identify a positively named HP/status accessor."
+    },
+    "serialized_members": {
+      "direct_scalar_offsets": ["0x40","0x44","0x604","0x608","0x5f8","0x5fc","0x654","0x151c","0x1520","0x2668","0x266c","0x150c","0x6cc","0x14fc","0x1500","0x1504","0x1630"],
+      "blocks": ["0x658 length 0x20","0xff0 length 0x11c","0xf5c/0xf7c/0xf9c/0xfbc length 0x20 each","0x110c records of 0x14 bytes, bounded by counters at 0x14f4/0x14f8"],
+      "qualified_field_role": "FUN_140222d0 assigns parameters to actor+0x604/+0x608 and derives additional values via x*12+6 and y*9+4; this supports a coordinate-like role in that routine only, not a combat-health interpretation.",
+      "derived_actor_value": "FUN_14020e64 (called by the serializer) derives the serialized value from actor+0x28, with special remapping conditioned by actor+0x594. It does not establish HP/status semantics."
+    }
+  },
+  "limits": {
+    "health_status": "No field has been established as current HP, max HP, health, hostility, attackability, death state, or damage. Serialization proves persistence only, not member semantics.",
+    "identity_to_serialized_object": "The runtime ID3 actor is joined by vtable/key identity; Iteration810 did not dump or deserialize its live actor state, so no serialized value is joined to that instance.",
+    "combat": "No attack, damage, death, loot, or combat behavior executed or implemented.",
+    "search_scope": "Negative semantic result applies only to the reviewed type2 vtable methods and serializer/restore bodies; it is not a whole-image proof that no HP/status accessors exist."
+  },
+  "implementation": {
+    "production_gameplay_behavior_added": false,
+    "reason": "The recovered method establishes a concrete save/restore layout but does not ground an HP/status field or a gameplay transition. Assigning semantics or implementing combat here would fabricate behavior."
+  },
+  "verification": {
+    "static_trace": "Ghidra headless queries returned success and identified the exact vtable xrefs/entry points; three independent known type2 method slots acted as positive controls. The serializer/restore pair share the member sequence and the restore helper has xrefs from the serializer path and other existing callers.",
+    "scope": "No checks/tests were run because no production code changed. Raw logs are retained under runs/iteration810-type2-state-access/ and cryptographically hashed above.",
+    "cleanup": "All headless invocations completed with return code 0. No native process or instrumentation was started; no runtime cleanup was necessary."
+  },
+  "next": "Iteration811: recover semantics from whole-image direct consumers of the serializer-backed type2 scalar fields, starting with bounded read/write xref census against the positively recognized initialization fields (actor+0x604/+0x608). Prioritize candidate consumers whose control/data flow touches state transitions; do not interpret a field as HP/status without a concrete read/write contract plus independent native evidence."
+}
