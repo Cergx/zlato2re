@@ -1,0 +1,156 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 827,
+  "status": "P389_QUEST_REFERENCE_AND_BRANCH_GATE_RECOVERED; NATIVE_TRIGGER_UNPROVEN; NO_QUEST_EXECUTION",
+  "milestone": "Identify one distinct L1_1 RS_QuestComplete source outside the failed P618/Kotar path, resolve its quest reference to the native SDB key, and determine whether the exact actor can be safely triggered in the existing native slot5 scene before any interaction input.",
+  "missing_gameplay_contract": "For a native-loaded NPC dialogue route that reaches RS_QuestComplete, establish the answer-state gate, exact source-to-quest-key conversion, handler-to-pending-queue consumer timing, and a native-visible or persisted quest/diary state delta. Implement only the transitions supported by an observed trigger and delta.",
+  "investigation_rationale": {
+    "source_selection": "The prior quest-command index contains 219 RS_QuestComplete command nodes across 100 resources; six P618 calls all use armor. Choose the distinct scripts\\dialogs\\l1_1\\l1_1.p389_crying_guardian.d389.age.cs source, which the L1_1 inhabitant join attaches to the P389 guard resource. The native slot5 scene was independently matched visually to L1_1 in iterations789-790.",
+    "expected_resolution": "A successful exact-person hit followed by one bounded interaction could have observed the P389 dialogue answer path, the static quest-key conversion, native queue drain, and a diary/quest/save delta. No command/UI inspector alone was treated as a substitute for that execution.",
+    "stop_condition": "No actor-to-pixel transform or exact P389 hover identity was recoverable without guessing coordinates; the permitted safe interaction gate therefore failed before any click/dialogue trigger. Pivot rather than repeat P618/Kotar geometry or extend another static provider trace."
+  },
+  "recovered_static_contract": {
+    "dialogue_resource": {
+      "path": "scripts\\dialogs\\l1_1\\l1_1.p389_crying_guardian.d389.age.cs",
+      "archive_member_classification": "EXACT",
+      "uncompressed_bytes": 8904,
+      "sha256": "fefa3728678e7407a7d89b94abdddfbf178b4282b0335d3c04c61e67dfbbbebc",
+      "parser": "Existing project CScript reader and exact-closure walk",
+      "parsed_nodes": 551,
+      "structural_graph_check": "A link-graph traversal from node 0 reaches command node 186; this is structural reachability only, not proof that the runtime dialogue state/input reaches it."
+    },
+    "quest_command": {
+      "node_index": 186,
+      "node_tag": 48,
+      "command_id": "0x07000000",
+      "command_name": "RS_QuestComplete",
+      "argument_string": "guard",
+      "path_gate": [
+        { "variable": "LastPhrase", "operator": "!=", "value": 0 },
+        { "variable": "LastPhrase", "operator": "!=", "value": 2216 },
+        { "variable": "LastPhrase", "operator": "!=", "value": 2751 },
+        { "variable": "LastPhrase", "operator": "!=", "value": 2223 },
+        { "variable": "LastPhrase", "operator": "!=", "value": 2143 },
+        { "variable": "LastPhrase", "operator": "!=", "value": 2143 },
+        { "variable": "LastPhrase", "operator": "!=", "value": 2223 },
+        { "variable": "LastPhrase", "operator": "!=", "value": 2751 },
+        { "variable": "LastPhrase", "operator": "!=", "value": 2216 },
+        { "variable": "LastPhrase", "operator": "!=", "value": 2230 },
+        { "variable": "LastPhrase", "operator": "!=", "value": 2232 },
+        { "variable": "LastPhrase", "operator": "==", "value": 2235 },
+        { "variable": "LastAnswer", "operator": "==", "value": 2236 }
+      ],
+      "dialogue_nodes": "This resource contains D_Say(2235) and D_Answer(2236) nodes. A separate branch checks LastPhrase=2232 and LastAnswer=8272 before emitting those dialogue nodes. This is a compiled-resource relationship; no live answer selection was made.",
+      "nearby_script_state": "A preceding path contains a write of 11 to L1_Svetlograd_n4_HelpGuard. Its game meaning is not inferred."
+    },
+    "reference_conversion": {
+      "sdb_resource": "sdb\\diary\\single_quest_tech.sdb",
+      "parsed_bytes": 9134,
+      "parsed_records": 555,
+      "walk_closure": "The existing SDB parser consumes the resource exactly.",
+      "string": "guard",
+      "numeric_key": 271,
+      "evidence_scope": "Static exact-string lookup only; this does not establish native completion, diary text, state mutation, or save persistence."
+    },
+    "actor_association": {
+      "level_join": "runs/iteration791-l1_1-target-join/join-result-expanded.json",
+      "resource": "L1_1.P389_Crying_Guardian",
+      "resource_position": [38, 51],
+      "display_name": "Стражник Позвизд",
+      "direction": "DOWN_RIGHT",
+      "dialogue_resource": "l1_1\\l1_1.p389_crying_guardian.d389.age",
+      "person_script": "scripts\\persons\\l1_1.p389_crying_guardian.scr",
+      "person_script_found": true,
+      "is_mover": false,
+      "coordinate_limit": "[38,51] is the static level record coordinate, not a recovered viewport coordinate or actor hitbox."
+    },
+    "existing_queue_evidence": "Iterations796/803 establish string-to-u32 conversion and pending-record insertion for RS_QuestComplete and show that 0x140591B8 performs a keyed lookup returning a pointer rather than the earlier claimed struct copy. The queue consumer's native drain timing and quest-state effect remain unresolved; no new dispatch semantics were recovered here."
+  },
+  "native_probe": {
+    "run_directory": "runs/20261012T203833.087091Z-input-4222c944",
+    "manifest": "runs/20261012T203833.087091Z-input-4222c944/manifest.json",
+    "started_utc": "2026-10-12T20:38:33.087758+00:00",
+    "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+    "owned_runtime": "Disposable runtime process was selected through the project harness and reset; no protected authoritative runtime was targeted.",
+    "steps": [
+      "DRAG@770:235",
+      "DRAG@210:560",
+      "DRAG@618:693",
+      "HOVER@206:240",
+      "HOVER@735:380",
+      "HOVER@786:415",
+      "HOVER@515:510",
+      "HOVER@566:520"
+    ],
+    "hover_observations": [
+      {
+        "step": 5,
+        "client_point": [735, 380],
+        "screenshot": "runs/20261012T203833.087091Z-input-4222c944/screenshots/step-005-HOVER.png",
+        "status_text": "Акробат, здоровье: 7/44"
+      },
+      {
+        "step": 6,
+        "client_point": [786, 415],
+        "screenshot": "runs/20261012T203833.087091Z-input-4222c944/screenshots/step-006-HOVER.png",
+        "status_text": "Акробатка, здоровье: 7/44"
+      },
+      {
+        "step": 7,
+        "client_point": [515, 510],
+        "screenshot": "runs/20261012T203833.087091Z-input-4222c944/screenshots/step-007-HOVER.png",
+        "status_text": "Сегх, здоровье: 36/36, энергия: 33/34",
+        "role": "Known player-side positive control from the existing slot5 scene record."
+      }
+    ],
+    "result": "The native game returned status text for two unrelated acrobat actors and the known Segkh control. None identifies P389/Стражник Позвизд. The scene was active, but exact P389 pixel identity was not proven.",
+    "interaction_gate": "No click, dialogue selection, or quest-triggering input was sent after the failed hover-identity gate.",
+    "queue_or_state_delta": "NOT_OBSERVED: no quest command was triggered, so no pending queue record, diary/quest state delta, or post-trigger save delta can be claimed.",
+    "cleanup": {
+      "manifest_status": "COMPLETED",
+      "hkcu_restored": true,
+      "game_artifacts": [],
+      "disposable_reset_after": true,
+      "cleanup_errors": []
+    }
+  },
+  "uncertainty_reduced": [
+    "A distinct non-P618 quest-completion source exists in a Tier-A exact-closure P389 dialogue resource attached to an L1_1 inhabitant; its indexed node 186 takes the string argument guard.",
+    "The exact SDB reference conversion for guard is numeric key 271.",
+    "The compiled P389 resource contains a structurally reachable LastPhrase=2235 / LastAnswer=2236 gate around RS_QuestComplete, with neighboring D_Say/D_Answer keys identified.",
+    "The slot5 native scene is an L1_1 visual match, but probing hover points did not identify P389, so the precise actor screen-space mapping is the next necessary gate for this route."
+  ],
+  "remaining_limits": [
+    "No P389 native hover identity or safe interaction point.",
+    "No observed D_Answer-to-RS_QuestComplete runtime route.",
+    "No new queue consumer invocation/drain timing, diary text, quest state mutation, or save persistence delta.",
+    "No supported production behavior changed; do not equate the static record or key 271 with a completed quest."
+  ],
+  "production_code": "None. The milestone recovered an exact reference-conversion and branch-gate candidate but the native actor-to-input mapping and trigger remained unproven.",
+  "verification": {
+    "static_source_hash_and_closure": "Exact archive member size/SHA corroborated by evidence/ctpax-pak-intake-20261007.json; command index corroborated by runs/iteration788-quest-command/quest_command_scan.json; actor join corroborated by runs/iteration791-l1_1-target-join/join-result-expanded.json.",
+    "native_scene_context": "Slot5 load and L1_1 visual scene match are independently recorded in evidence/product-iteration-789.json and evidence/product-iteration-790.json.",
+    "native_hover_screenshots": "The three named screenshot status lines were visually read from their preserved PNG captures; run manifest records all input locations and clean reset.",
+    "evidence_validator": "python tools/validate_evidence.py passed after evidence/state updates: 1,165 evidence JSON files; failures=0."
+  },
+  "pivot": {
+    "decision": "Stop this P389 runtime route before interaction because actor identity was not independently established; do not guess a screen point.",
+    "next_iteration": 828,
+    "next_milestone": "Pivot to one executable inventory/equipment action on the existing native-confirmed slot5 baseline. Intersect its exact carried-item records with exact item-definition/command data first, select one item with a clearly bounded use/equip operation, then observe a gated native UI plus actor/inventory/save delta; implement only the transition independently shown. Do not reopen P389 geometry or repeat the item-provider vcall census without a new concrete cause."
+  },
+  "artifacts": [
+    "evidence/product-iteration-788.json",
+    "runs/iteration788-quest-command/quest_command_scan.json",
+    "evidence/ctpax-pak-intake-20261007.json",
+    "runs/iteration791-l1_1-target-join/join-result-expanded.json",
+    "evidence/product-iteration-789.json",
+    "evidence/product-iteration-790.json",
+    "runs/20261012T203833.087091Z-input-4222c944/manifest.json",
+    "runs/20261012T203833.087091Z-input-4222c944/screenshots/step-005-HOVER.png",
+    "runs/20261012T203833.087091Z-input-4222c944/screenshots/step-006-HOVER.png",
+    "runs/20261012T203833.087091Z-input-4222c944/screenshots/step-007-HOVER.png",
+    "evidence/product-iteration-796.json",
+    "evidence/product-iteration-803.json",
+    "evidence/product-iteration-826.json"
+  ]
+}

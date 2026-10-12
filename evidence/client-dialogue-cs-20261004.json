@@ -14697,5 +14697,17 @@
       "runs/iteration825-provider-population/trace.json",
       "runs/iteration825-provider-population/selected.capstone.txt"
     ]
+  },
+  "PORT__ITERATION827_P389_QUEST_KEY_20261012": {
+    "status": "PROVEN_STATIC",
+    "product_evidence": "evidence/product-iteration-827.json",
+    "resource": "scripts\\dialogs\\l1_1\\l1_1.p389_crying_guardian.d389.age.cs",
+    "resource_sha256": "fefa3728678e7407a7d89b94abdddfbf178b4282b0335d3c04c61e67dfbbbebc",
+    "command_node": 186,
+    "command_id": "0x07000000",
+    "argument_string": "guard",
+    "sdb_numeric_key": 271,
+    "runtime_trigger": "UNKNOWN; actor-to-pixel identity did not pass the safe hover gate",
+    "quest_effect": "UNKNOWN; no command, queue drain, diary delta, or save delta was observed"
   }
 }
