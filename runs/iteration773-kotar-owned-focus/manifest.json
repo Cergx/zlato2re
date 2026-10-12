@@ -1,0 +1,247 @@
+{
+  "kind": "gated-native-client-type12-observation",
+  "started_utc": "2026-10-12T03:25:35.702679+00:00",
+  "run_dir": "C:\\re\\zlato2re\\runs\\iteration773-kotar-owned-focus",
+  "project_root": "C:\\re\\zlato2re",
+  "input_roots": {
+    "authoritative_zlato2": "C:\\re\\zlato2game",
+    "authoritative_dxwnd": "C:\\re\\dxwnd",
+    "legacy_zlato2": "C:\\re\\zlato2legacy"
+  },
+  "derived_from": [
+    "evidence/client-dialogue-cs-20261004.json#STATIC__HOST_TYPE12_TO_CLIENT_DISPATCH__PAYLOAD_FIELDS",
+    "evidence/client-vk-dispatch-table-20261003.json#window_procedure",
+    "evidence/client-dialogue-cs-20261004.json#RUNTIME__KOTAR_TYPE12_STAGE4_VISIBLE_REPLY_31C9_20261009",
+    "runs/20261007T154559.654137Z-input-1f78e4c7/manifest.json"
+  ],
+  "breakpoint_plan": {
+    "0x120c706c": {
+      "site": "type12-vtable-wrapper",
+      "rearm": true
+    },
+    "0x120a0f9c": {
+      "site": "type12-client-dispatcher",
+      "rearm": true
+    },
+    "0x120c99d8": {
+      "site": "wndproc-entry-mouse-input-control",
+      "rearm": false
+    },
+    "0x1404cd28": {
+      "site": "server-inventory-add-primitive",
+      "rearm": true
+    }
+  },
+  "gates": [],
+  "inputs": [],
+  "target_hits": [],
+  "errors": [],
+  "script": {
+    "path": "runs/iteration773-kotar-owned-focus/runner.py",
+    "sha256": "a0024a8d4368cc9701d1670fc66501c93732783cd32f23695b90861f65b0b878"
+  },
+  "experiment_plan": {
+    "hypothesis": "the live phrase-0x31ca record contains only reply 0x3583; its row is visible in entry order, and selecting it yields a renderable transition plus a paired next type-12 record",
+    "controls": [
+      "known-positive type12 sites and WndProc control",
+      "same gated Kotar route through paired 0x31b3, 0x52, 0x2a75, and 0x31ca records"
+    ],
+    "stop_condition": "stop on any screenshot, record, pointer, foreground, or cleanup mismatch; never select without manually confirming the visible row and paired current record",
+    "selection_condition": "select only 0x3583 after screenshot confirmation and fresh paired reads at both Client.dll type-12 sites"
+  },
+  "iteration773_inventory_probe_owned_focus": {
+    "purpose": "observe whether the exact stage-five 0x3583 choice reaches the native item-container add primitive",
+    "retry_reason": "Iteration772 consumed two staged approvals, then safely aborted when another HWND owned foreground before scroll3. This cause-driven run revalidates the live HWND PID and disposable game image before reacquiring game foreground in away mode. Retain y692, complete staged approvals and all fresh screenshot/type12 gates; no concurrent headless launches during drive.",
+    "source_probe": "runs/kotar-type12-phrase31ca-iter548/probe_type12.py",
+    "source_probe_sha256": "cc57a01dedb54459afc285d62ad7f1ecaffb33ca8e6f6e1378f94add4124d05f",
+    "server_source_key": "authoritative_zlato2/Server.dll",
+    "server_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+    "server_image_base": "0x14000000",
+    "probe_site": "0x1404cd28",
+    "container_snapshot_layout": "FUN_1404cd28 listing lines 100-118: dereference DAT_14088df8 to manager object; object array at manager+0x18, count at +0x1c, validity bitmap at +0x20; entry container stores IDs/count/presence bitmap at +0x0c/+0x10/+0x14",
+    "breakpoint_behavior": "INT3 at the known-positive Server.dll FUN_1404cd28; record __thiscall ECX receiver, [ESP+4] item ID, [ESP+8] quantity, and bounded mapped-container state before the function. Add a one-shot breakpoint at a verified return address inside FUN_14041320 to record post-mutation container state.",
+    "output": "runs/iteration773-kotar-owned-focus/server-item-add-events.jsonl"
+  },
+  "preexisting_disposable_processes": [],
+  "pre_reset_verified": true,
+  "pre_input_integrity": {
+    "authoritative_zlato2": {
+      "path": "C:\\re\\zlato2game",
+      "files": 68,
+      "directories": 5,
+      "skipped_reparse_points": [],
+      "manifest_sha256": "3ca32b8baa90b95ac27539d1779886578294d522b3777154d24ba99242eaf185"
+    },
+    "authoritative_dxwnd": {
+      "path": "C:\\re\\dxwnd",
+      "files": 2612,
+      "directories": 19,
+      "skipped_reparse_points": [],
+      "manifest_sha256": "8a7eda04f45de4a7ad2c187faf9fa064e5b57256f6b0fd9669a57bc8d9e2269a"
+    },
+    "legacy_zlato2": {
+      "path": "C:\\re\\zlato2legacy",
+      "files": 76078,
+      "directories": 10798,
+      "skipped_reparse_points": [],
+      "manifest_sha256": "c4b020eb848b46e9dd77200db0aa082ca839b8a0efd4d3f00b266fd7c0266caa"
+    }
+  },
+  "hkcu_snapshot": {
+    "HKCU\\Software\\Classes\\VirtualStore\\MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\DirectDraw\\MostRecentApplication\\Name": {
+      "key_exists": true,
+      "value_exists": true,
+      "type": 1,
+      "data": {
+        "encoding": "json",
+        "value": "GoldenLand.exe"
+      }
+    },
+    "HKCU\\Software\\Classes\\VirtualStore\\MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\DirectDraw\\MostRecentApplication\\ID": {
+      "key_exists": true,
+      "value_exists": true,
+      "type": 4,
+      "data": {
+        "encoding": "json",
+        "value": 1082357044
+      }
+    },
+    "HKCU\\Software\\Classes\\VirtualStore\\MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Direct3D\\MostRecentApplication\\Name": {
+      "key_exists": true,
+      "value_exists": true,
+      "type": 1,
+      "data": {
+        "encoding": "json",
+        "value": "GoldenLand.exe"
+      }
+    },
+    "HKCU\\Software\\Microsoft\\DirectInput\\MostRecentApplication\\Version": {
+      "key_exists": true,
+      "value_exists": true,
+      "type": 3,
+      "data": {
+        "encoding": "base64",
+        "value": "AAcAAA=="
+      }
+    },
+    "HKCU\\Software\\Microsoft\\DirectInput\\MostRecentApplication\\Name": {
+      "key_exists": true,
+      "value_exists": true,
+      "type": 1,
+      "data": {
+        "encoding": "json",
+        "value": "GOLDENLAND.EXE"
+      }
+    },
+    "HKCU\\Software\\Microsoft\\DirectInput\\MostRecentApplication\\Id": {
+      "key_exists": true,
+      "value_exists": true,
+      "type": 1,
+      "data": {
+        "encoding": "json",
+        "value": "GOLDENLAND.EXE408375340005B000"
+      }
+    },
+    "HKCU\\Software\\Microsoft\\DirectInput\\MostRecentApplication\\MostRecentStart": {
+      "key_exists": true,
+      "value_exists": true,
+      "type": 3,
+      "data": {
+        "encoding": "base64",
+        "value": "SaPH1F9X3QE="
+      }
+    }
+  },
+  "work_snapshot_files": 2680,
+  "launch": {
+    "dxwnd_path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.exe",
+    "game_expected_path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe",
+    "cwd": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd",
+    "arguments": [
+      "/C:dxwnd.ini",
+      "/R:1"
+    ]
+  },
+  "dxwnd_pid": 22364,
+  "goldenland_pid": 23396,
+  "goldenland_path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe",
+  "client": {
+    "name": "Client.dll",
+    "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Client.dll",
+    "base": "0x12000000",
+    "image_size": 1441792,
+    "file_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+  },
+  "client_validation": {
+    "polls": 3,
+    "loaded_module_count": 66
+  },
+  "window": {
+    "hwnd": 6097084,
+    "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+    "class": "GX-Class",
+    "client_size": [
+      1024,
+      768
+    ],
+    "process_path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe"
+  },
+  "status": "FAILED",
+  "error": "RuntimeError: could not focus the disposable GX-Class window",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\re\\zlato2re\\runs\\kotar-type12-phrase31ca-iter548\\probe_type12.py\", line 718, in main\n    raise RuntimeError(\"could not focus the disposable GX-Class window\")\nRuntimeError: could not focus the disposable GX-Class window\n",
+  "goldenland_terminated": true,
+  "dxwnd_terminated": true,
+  "hkcu_restore_errors": [],
+  "hkcu_restored": true,
+  "work_changes_before_reset": [
+    {
+      "source": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.gui.log",
+      "relative": "dxwnd/dxwnd.gui.log",
+      "size": 771,
+      "mtime_ns": 1791775590542339200,
+      "sha256": "720547f82b5681c84291a7c0680e02b0a6e5ddda1fb31451ae3fa4a3ef620631",
+      "preserved_tail": "runs/iteration773-kotar-owned-focus/diagnostics/dxwnd-log-tail.txt",
+      "tail_sha256": "720547f82b5681c84291a7c0680e02b0a6e5ddda1fb31451ae3fa4a3ef620631"
+    },
+    {
+      "source": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.ini",
+      "relative": "dxwnd/dxwnd.ini",
+      "size": 5132,
+      "mtime_ns": 1791775589965987300,
+      "sha256": "870fa60ddbe813237ea3d949642b65734f78b7880a1601a31bc63767d3a580d1",
+      "preserved_copy": "runs/iteration773-kotar-owned-focus/work-delta/dxwnd/dxwnd.ini"
+    }
+  ],
+  "post_input_integrity": {
+    "authoritative_zlato2": {
+      "path": "C:\\re\\zlato2game",
+      "files": 68,
+      "directories": 5,
+      "skipped_reparse_points": [],
+      "manifest_sha256": "3ca32b8baa90b95ac27539d1779886578294d522b3777154d24ba99242eaf185"
+    },
+    "authoritative_dxwnd": {
+      "path": "C:\\re\\dxwnd",
+      "files": 2612,
+      "directories": 19,
+      "skipped_reparse_points": [],
+      "manifest_sha256": "8a7eda04f45de4a7ad2c187faf9fa064e5b57256f6b0fd9669a57bc8d9e2269a"
+    },
+    "legacy_zlato2": {
+      "path": "C:\\re\\zlato2legacy",
+      "files": 76078,
+      "directories": 10798,
+      "skipped_reparse_points": [],
+      "manifest_sha256": "c4b020eb848b46e9dd77200db0aa082ca839b8a0efd4d3f00b266fd7c0266caa"
+    }
+  },
+  "input_integrity_unchanged": {
+    "authoritative_zlato2": true,
+    "authoritative_dxwnd": true,
+    "legacy_zlato2": true
+  },
+  "disposable_reset_after": true,
+  "remaining_disposable_processes": [],
+  "no_disposable_orphans": true,
+  "completed_utc": "2026-10-12T03:27:24.729815+00:00"
+}

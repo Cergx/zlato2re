@@ -1,0 +1,59 @@
+{
+  "tag": 4,
+  "embedded_id": 1019,
+  "unresolved_header_values": [
+    25,
+    40,
+    1
+  ],
+  "paths": [
+    {
+      "field": "puppet_path",
+      "length_offset": 20,
+      "length": 0,
+      "payload_offset": 24,
+      "value": ""
+    },
+    {
+      "field": "inventory_icon_path",
+      "length_offset": 24,
+      "length": 27,
+      "payload_offset": 28,
+      "value": "T_QUEST_ITEM\\QST_1_0_51.bmp"
+    }
+  ],
+  "stat_tail_offset": 55,
+  "unresolved_stats": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    4294967295,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0
+  ],
+  "closure": true,
+  "resolved_icon_member": "items\\res\\t_quest_item\\qst_1_0_51.bmp",
+  "icon_member_present": true,
+  "icon_image": {
+    "format": "BMP",
+    "size": [
+      30,
+      30
+    ],
+    "mode": "P",
+    "sha256": "726e7f5e77f3b83f2c3fabd038e8075bfa24a5b43c4d9151462442dd64ef76ce"
+  }
+}

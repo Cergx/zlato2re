@@ -1,0 +1,47 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 773,
+  "status": "INITIAL_FOREGROUND_FAILED_QUEST_DRIVE_CLOSED",
+  "runtime": {
+    "result": "runs/iteration773-kotar-owned-focus/probe_result.json",
+    "error": "RuntimeError: could not focus the disposable GX-Class window",
+    "gates": [],
+    "inputs": "None: aborted at initial focus before readiness gate/input/debugger attach",
+    "debugger": "Not attached; no patches armed; owned-foreground reacquisition modification not exercised",
+    "cleanup": {
+      "input_integrity_unchanged": {
+        "authoritative_zlato2": true,
+        "authoritative_dxwnd": true,
+        "legacy_zlato2": true
+      },
+      "disposable_reset_after": true,
+      "no_disposable_orphans": true
+    },
+    "item_target": "UNAVAILABLE, not zero-effect evidence"
+  },
+  "asset_contract": {
+    "raw": "runs/iteration772-terminal-quest-contract/item1019-raw.json",
+    "parsed": "runs/iteration772-terminal-quest-contract/item1019-parsed.json",
+    "embedded_id": 1019,
+    "tag": 4,
+    "empty_puppet_path": true,
+    "inventory_icon_path": "T_QUEST_ITEM\\QST_1_0_51.bmp",
+    "stat_tail_offset": 55,
+    "stat_words": 19,
+    "exact_closure_bytes": 131,
+    "resolved_member": "items\\res\\t_quest_item\\qst_1_0_51.bmp",
+    "decoded_icon": {
+      "format": "BMP",
+      "size": [
+        30,
+        30
+      ],
+      "mode": "P",
+      "sha256": "726e7f5e77f3b83f2c3fabd038e8075bfa24a5b43c4d9151462442dd64ef76ce"
+    },
+    "limits": "Embedded record ID and declared icon are proven asset inputs. Runtime resolver result, item-object registry ID and object+A8 remain unjoined; header/stat semantics remain unknown."
+  },
+  "full_quest_manager_raw": "runs/iteration772-terminal-quest-contract/full-manager-raw-decode.json",
+  "implementation": "No game code change; no terminal script semantics implemented or claimed.",
+  "pivot": "Close foreground-dependent quest-chain replay. Recover the concrete item-metadata key resolver through bounded native startup memory, no foreground acquisition/input/INT3, reading DAT14088DFC and virtual+2c after module identity validation. This avoids the drive bottleneck and supports rendering owned item IDs once joined. Broad archive/static inventories remain closed."
+}

@@ -1,0 +1,31 @@
+{
+  "status": "FAILED",
+  "error": "RuntimeError: could not focus the disposable GX-Class window",
+  "client": {
+    "name": "Client.dll",
+    "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Client.dll",
+    "base": "0x12000000",
+    "image_size": 1441792,
+    "file_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+  },
+  "gates": [],
+  "positive_control": null,
+  "target_hit_counts": null,
+  "target_hits": [],
+  "input_integrity_unchanged": {
+    "authoritative_zlato2": true,
+    "authoritative_dxwnd": true,
+    "legacy_zlato2": true
+  },
+  "debugger_cleanup": null,
+  "disposable_reset_after": true,
+  "no_disposable_orphans": true,
+  "stage4_record_gate": null,
+  "stage4_scroll_control": null,
+  "stage4_visible_reply_gate": null,
+  "post_stage4_selection": null,
+  "stage5_record_gate": null,
+  "stage5_visible_reply_gate": null,
+  "post_stage5_selection": null,
+  "errors": []
+}
