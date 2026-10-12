@@ -1,0 +1,73 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 802,
+  "title": "Kotar quest-command probe stopped at its first visual-review checkpoint",
+  "status": "NATIVE_PROBE_PARTIAL_STOPPED_BEFORE_0x3583_COMMAND_BRANCH",
+  "milestone": "Execute a bounded, screenshot-gated native probe at the recovered RS_StorylineQuestEnable and RS_StageEnable handlers; compare the shared DAT_14088E04 pending queue before/after dispatch without inferring record-field semantics.",
+  "derived_from": [
+    "evidence/product-iteration-801.json",
+    "evidence/product-iteration-772.json",
+    "runs/iteration802-kotar-command-probe/runner.py",
+    "runs/iteration802-kotar-command-probe/manifest.json",
+    "runs/iteration802-kotar-command-probe/probe_result.json",
+    "runs/iteration802-kotar-command-probe/scroll-01-checkpoint.json",
+    "runs/iteration802-kotar-command-probe/screenshots/step-005-kotar-stage2-before-scroll.png",
+    "runs/iteration802-kotar-command-probe/screenshots/step-006-kotar-stage2-after-scroll.png"
+  ],
+  "runtime": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "runtime_image": "runtime/disposable/work/game/GoldenLand.exe",
+    "window_foreground_gate": true,
+    "client_size": [1024, 768],
+    "server_module": {
+      "path": "runtime/disposable/work/game/Server.dll",
+      "base": "0x14000000",
+      "image_size": 638976,
+      "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+    },
+    "observer": {
+      "source_probe": "runs/kotar-type12-phrase31ca-iter548/probe_type12.py",
+      "source_probe_sha256": "cc57a01dedb54459afc285d62ad7f1ecaffb33ca8e6f6e1378f94add4124d05f",
+      "script_sha256": "cded43a0164b87eadd7d80dd50222d3c7554a4a3260ef9ad3f69b3f00552eaaf",
+      "armed_server_sites": ["0x1404cd28", "0x1404040c", "0x14040484", "0x14059030", "0x1405a21c"]
+    },
+    "client_type12_positive_control": {
+      "hits": 3,
+      "records": [
+        {"phrase": "0x40a2", "reply_keys": ["0x3551"]},
+        {"phrase": "0x31a7", "reply_keys": ["0x3aad", "0x31ad"]},
+        {"phrase": "0x31b3", "reply_keys": ["0x31b4", "0x3aad"]}
+      ]
+    },
+    "stop": {
+      "checkpoint": "scroll-01-checkpoint.json",
+      "reason": "Timed out awaiting a screenshot-review decision before stage-2 scrolling could continue.",
+      "screenshots": {
+        "before": {"path": "runs/iteration802-kotar-command-probe/screenshots/step-005-kotar-stage2-before-scroll.png", "sha256": "4481b0877da54cf7fbc490f829b05126ac14765d8213b7d8214dda17c1367194"},
+        "after": {"path": "runs/iteration802-kotar-command-probe/screenshots/step-006-kotar-stage2-after-scroll.png", "sha256": "2fe817bb239b9bc9079fbdceaef28ce5f5e1ad7e6af51f08fb4d828badee596b"}
+      },
+      "target_handler_hits": 0,
+      "target_writer_hits": 0,
+      "queue_snapshots": 0,
+      "event_lines": 0,
+      "post_0x3583_selection": false
+    }
+  },
+  "implementation": {
+    "changed_gameplay_behavior": false,
+    "files_changed_for_gameplay": [],
+    "reason": "The run reached the known Kotar stage-2 dialogue and captured one bounded scroll, but the screenshot-review gate timed out before the target 0x31CA/0x3583 continuation. No quest command handler fired; no queue/UI transition was measured. No quest semantics or code changes are claimed."
+  },
+  "verification": {
+    "runtime": "Disposable game/process and loaded Server.dll identity checks passed. The Client type-12 positive control recorded the three expected records through phrase 0x31B3. No 0x1404040c, 0x14040484, 0x14059030, or 0x1405a21c hit was recorded.",
+    "cleanup": "All static breakpoint bytes and thread contexts read back restored; debugger detached with no errors; HKCU restored; disposable reset passed; no disposable processes remained; configured authoritative, DXWnd, and legacy fingerprints were unchanged.",
+    "tests": "No production code changed; no gameplay tests run. Evidence validation pending after state/evidence update."
+  },
+  "unresolved": [
+    "Whether the Kotar terminal continuation executes RS_StorylineQuestEnable or RS_StageEnable in the live native VM.",
+    "The meanings of the fields in the 0x58-byte pending records and their visible diary/quest projection.",
+    "The next attempt must not repeat the same unreviewed UI path; recover the road/road_1 argument conversion or choose another concrete gameplay route."
+  ],
+  "next_action": "Iteration803: pivot to the existing compiled-CScript argument/reference conversion path for the road and road_1 operands. Trace how the VM materializes arguments in DAT_14089740/DAT_14089748 and how the writers consume them, relating only byte-backed fields to the opaque 0x58-byte pending slots. Do not repeat the same native UI replay or create another request inspector. Implement a quest transition only if the exact conversion and consumer contract close; otherwise choose a different grounded gameplay subsystem.",
+  "scope_guard": "This is a partial native experiment, not a negative result for quest-command execution. The target branch was not reached; no pending-queue semantics or player-visible quest behavior is inferred."
+}
