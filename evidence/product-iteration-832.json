@@ -1,0 +1,95 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 832,
+  "date": "2026-10-18",
+  "title": "BT_HERO key lookup into indexed world actors",
+  "status": "BT_HERO_TO_INDEXED_ACTOR_LOOKUP_RECOVERED; PLAYER_ID1_JOIN_UNRESOLVED",
+  "missing_gameplay_contract": "Does the restored BT_HERO object identify the native player entity ID1 through the indexed per-level BT_ENTS actor store, and can that identity be joined to a visible Client actor without using type, order, or coordinates?",
+  "investigation_rationale": "The prior Iteration831 route ended at type-2 coordinates and occupancy. This pass follows the distinct BT_HERO restore callback, the per-level BT_ENTS index assignment, and the actual consumer of the BT_HERO-created list key. Static cross-calls can establish the exact key-to-table operation; the already captured ID1 player and ID3 enemy provide independent controls.",
+  "inputs": {
+    "server_binary": {
+      "path": "runtime/disposable/base/game/Server.dll",
+      "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+      "image_base": "0x14000000",
+      "bytes": 589824
+    },
+    "analysis_project": "runtime/ghidra_proj/srv_p3",
+    "prior_evidence": [
+      "evidence/product-iteration-809.json",
+      "evidence/product-iteration-830.json",
+      "evidence/product-iteration-831.json",
+      "evidence/server-module-save-writer-20261003.json#BT_ENTS_PER_LEVEL_SERIALIZATION",
+      "evidence/native-server-registry-registration-contract-20260916.json"
+    ]
+  },
+  "method": {
+    "kind": "targeted read-only Ghidra decompilation of existing Server.dll analysis, joined to the existing native ID1/ID3 runtime snapshot",
+    "ghidra": "12.1.2 headless, -process Server.dll -noanalysis, tools/ghidra/DispatchDump.java",
+    "functions_queried": [
+      "0x1403210C FUN_1403210c: BT_HERO reader caller",
+      "0x1401E424 FUN_1401e424: BT_HERO root restore",
+      "0x1401E758 FUN_1401e758: type-2 restore used by BT_ENTS and additional BT_HERO records",
+      "0x14021658 FUN_14021658: actor key/mode assignment",
+      "0x140222D0 FUN_140222d0: coordinate/state helper",
+      "0x14003718 FUN_14003718: per-level restore index allocator helper",
+      "0x140368D4 FUN_140368d4: unique-pointer list insertion",
+      "0x14034E1C FUN_14034e1c: list consumer",
+      "0x14016FCC FUN_14016fcc: indexed world actor lookup and update"
+    ],
+    "artifacts": [
+      {"path":"runs/iteration832-bthero-identity/hero-root-restore.txt","sha256":"456fe1f7818dbd75d187062ec06a70befdaf72d0993511808a5af332a690dd39"},
+      {"path":"runs/iteration832-bthero-identity/hero-list-insert.txt","sha256":"3103bbb26fcf0c0f7070726304b3e986947a6ed6a253dfae9a692834ae2a2a9d"},
+      {"path":"runs/iteration832-bthero-identity/hero-restore-mode.txt","sha256":"afe1371a58160f157e8bc1cb38c57cb99661396f41f3ecf6f5a288679b28a058"},
+      {"path":"runs/iteration832-bthero-identity/hero-position-state.txt","sha256":"898059cd7d947bd6e730465c97868e828633909632e1ef96ee14ca4ca3635599"},
+      {"path":"runs/iteration832-bthero-identity/saved-entity-index.txt","sha256":"aa9ae21f666935af9379aa4ec62a75e13011e67d5a59f2f246e9723bb4cb10cf"},
+      {"path":"runs/iteration832-bthero-identity/hero-list-consumer.txt","sha256":"d676213d948222a0f221819f0f3ff419c6d95d6725b74b608927b87904e5a4ca"},
+      {"path":"runs/iteration832-bthero-identity/hero-id-consumer.txt","sha256":"6a85a9037cf4001927e73327d8e894d132a7193991335ef07b840a15535bf987"}
+    ],
+    "runtime_controls": "Reused the existing slot1 same-process snapshot in runs/iteration809-id3-server-join/identity-sample.json; no new game launch or input."
+  },
+  "recovered_contract": {
+    "BT_HERO_restore": {
+      "root_object": "FUN_1403210c creates a type-2 object and calls FUN_1401e424(stream, 0). FUN_1401e424 calls FUN_14021658(this, 0, 0); FUN_14021658 writes its first argument to actor+0x04. The BT_HERO root therefore receives key 0 on this restore path, not a key read from the serialized payload.",
+      "additional_records": "FUN_1403210c reads a count, creates additional type-2 objects, and calls their restore vtable slot +4 with second argument 0. For the type-2 restore FUN_1401e758, this reaches FUN_14021658(this, 0, 2), which also sets actor+0x04 to 0. These objects are added to the same unique-pointer list.",
+      "list": "FUN_140368d4 deduplicates object pointers in DAT_14088DC4+0x26E8, using count +0x2768 and capacity +0x276C. This list is separate from the indexed world actor table at +0x2564; its domain is not named here as a player roster."
+    },
+    "per_level_BT_ENTS_restore": {
+      "reader": "FUN_140325fc constructs each BT_ENTS object, obtains an index through FUN_14003718, passes that index to the object's restore vtable slot +4, then registers the object in the indexed store at world+0x2564[index] and its bitmap.",
+      "type2_key": "The type-2 callback FUN_1401e758 calls FUN_14021658(this, index, 2); FUN_14021658 writes index to actor+0x04. The per-level callback therefore carries the allocator-supplied index into the object key.",
+      "allocator": "FUN_14003718 scans/reserves a free index in its 256-entry allocation structure; this is a runtime restore index, not an explicitly decoded persistent player ID."
+    },
+    "list_to_world_actor_handoff": {
+      "consumer": "FUN_14034e1c iterates the BT_HERO-created unique-pointer list; after its actor+0xF28 filter it calls FUN_14016fcc with that list object's actor+0x04.",
+      "lookup": "FUN_14016fcc range-checks the key, tests the corresponding bit in DAT_14088DC4+0x2568, and selects world+0x2564[key] when occupied. It applies subsequent state writes to the selected indexed object; there is no +1 conversion in this path.",
+      "meaning": "The code contains a concrete BT_HERO-list-key -> indexed-world-actor lookup handoff. It does not, by itself, identify the selected object as the player or prove a Client-visible sprite relation."
+    },
+    "native_identity_controls": {
+      "player": "The existing slot1 runtime sample joins Client entity ID1 to a Server type-2 actor at actor-table slot 1 with actor+0x04=1.",
+      "non_player": "The existing slot1 runtime sample joins Client entity ID3 (L0.M14_Ghost_Guard) to a Server type-2 actor at actor-table slot 3 with actor+0x04=3.",
+      "comparison": "The BT_HERO restore callbacks above set their actor+0x04 key to 0, which routes to actor-table slot 0 in FUN_14016fcc, not directly to the observed ID1/slot1 or ID3/slot3 keys. The existing runtime sample did not capture slot 0 or compare its pointer with the BT_HERO list."
+    }
+  },
+  "uncertainty_reduced": [
+    "Recovered the precise BT_HERO-created list consumer and its key-to-world-table lookup; this was absent from the coordinate-only Iteration831 result.",
+    "The key used by this BT_HERO restore path is set to zero by the reader, while the independent native player control is key/slot 1 and the type-2 enemy control is key/slot 3.",
+    "No saved player ID1 is directly identified by this BT_HERO callback chain; a possible slot-0 pointer alias or separate Client mapping remains untested."
+  ],
+  "implementation": {
+    "production_gameplay_behavior_added": false,
+    "reason": "The static trace recovers a list-to-indexed-object handoff but does not join that object to the visible Client ID1. The existing portable replay modules are readers/viewers and do not implement a Server actor registry; adding a synthetic table, player alias, or +1 mapping would invent identity semantics rather than integrate recovered behavior."
+  },
+  "verification": {
+    "static": "Seven bounded Ghidra outputs were retained with SHA-256. The decompilation shows the BT_HERO callbacks, the +0x04 assignment, separate unique list, list consumer, and direct indexed lookup. Existing per-level reader evidence pins the BT_ENTS callback/index registration path.",
+    "native_controls": "Re-read the existing Iteration809 identity-sample and product evidence: Client/Server ID1 actor-table slot1 and Client ID3 enemy actor-table slot3. No new runtime observation was made.",
+    "tests": "No production source changed. Evidence validator only; no gameplay test is applicable.",
+    "runtime_and_cleanup": "No GoldenLand/DXWnd process, foreground input, debugger, breakpoint, or instrumentation was started. The synchronous Ghidra headless jobs exited; no owned runtime process or instrumentation remains."
+  },
+  "remaining_limits": [
+    "The existing runtime capture omitted world actor-table slot0 and the BT_HERO unique-list contents, so pointer equality between slot0, the restored list, and Client ID1 is unknown.",
+    "No serialized stable player ID/owner field was recovered in BT_HERO; the reader supplies key 0 on this route.",
+    "The BT_HERO list's domain and any separate roster-index translation are not established.",
+    "No Client sprite/render transform consumer is joined to the selected Server object.",
+    "No integrated Server save/actor restore runtime exists in the current portable replay modules; no production gameplay behavior can be safely added from this partial join."
+  ],
+  "next": "Iteration833: on the screenshot-gated slot1 native load path, perform a bounded read-only identity crosswalk of the BT_HERO unique list at DAT_14088DC4+0x26E8 and world actor-table slots 0, 1, and 3 at +0x2564. Compare object pointers and actor+0x04 keys against Client IDs1 and 3; do not infer from order, type, or coordinates and send no gameplay input. If the slot0/list pointer still does not explicitly map to the visible ID1 entity, pivot to a different executable gameplay route."
+}
