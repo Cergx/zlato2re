@@ -1,0 +1,56 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 838,
+  "title": "Resolve the Client host +0x60 provider source",
+  "status": "HOST_FIELD_0X60_BOUND_TO_ROLE_PERKS_SDB_ENUMERATOR; NO_BT_DIARY_JOIN",
+  "missing_gameplay_contract": "Whether Client GetClientAPI input field +0x60 is the source of the Server DAT_14088E04/BT_DIARY quest records associated with the native tooltip ‘Добавлена запись в журнал’.",
+  "why_this_investigation_can_resolve_it": "Iteration 837 had established the Client count/indexed-text interface but not its owner. Tracing the host's exact API-field copy back to the object initializer and resource path, then checking the object's virtual methods and Client consumer, distinguishes an SDB string list from the Server pending-record manager without relying on vtable-shape guesswork.",
+  "prior_evidence_reused": [
+    "evidence/product-iteration-801.json: RS_StageEnable and RS_StorylineQuestEnable enqueue 0x58-byte pending records on Server DAT_14088E04 and the same manager is serialized through BT_DIARY; normal drain timing and UI projection remain unresolved.",
+    "evidence/product-iteration-835.json: terminal Kotar reply 0x3583 was followed by the native HUD tooltip ‘Добавлена запись в журнал’; its callback and record source were not identified.",
+    "evidence/product-iteration-837.json: Client copies host input +0x60 to DAT_12110bac and the selected-tab list consumer calls provider slots +0x10 and +0x28. Its previous ‘storyline record source’ interpretation was not independently grounded in provider identity."
+  ],
+  "static_inputs": {
+    "host_image": {
+      "path": "runtime/disposable/base/game/GoldenLand.exe",
+      "sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+      "image_base": "0x00400000",
+      "pe_mapper": "tools/pe_map.py; section-mapped VA reads through PeImage.u32, not VA-as-file-offset"
+    },
+    "host_disassembly": {
+      "path": "evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+      "sha256": "79c555e80da95e7d1e0fd9ba797507e267c199f2dade53679f319de1a9331568",
+      "entries_used": ["0x42d147-0x42d17a", "0x42c5be-0x42c5c3", "0x408eb0", "0x408e28", "0x408fb0", "0x403470"]
+    },
+    "client_decompilation": "Existing Ghidra program Client.dll; GetClientAPI at 0x120ca88c and consumer FUN_1207f3d0 at 0x1207f3d0 were decompiled read-only during this iteration."
+  },
+  "recovered_contract": {
+    "producer_and_binding": {
+      "host_global": "At 0x42d163 the host stores its newly constructed object pointer in global 0x46c32c. The host API builder at 0x42c5be copies that same pointer into API field 0x46c260, i.e. host input +0x60.",
+      "resource_initialization": "Immediately after object construction, host code calls 0x408a00 on that object with string VA 0x485bf8. The independently mapped executable string bytes at 0x485bf8 spell sdb\\diary\\role_perks.sdb.",
+      "constructor_vtable": "Constructor 0x408eb0 writes vtable pointer 0x47f808 to the object. The section-mapped GoldenLand.exe vtable cells are +0x10 -> 0x408fb0 and +0x28 -> 0x408e28."
+    },
+    "virtual_method_contracts": {
+      "count": "Vtable +0x10 enters 0x408fb0, which calls 0x403470. That helper walks the object's bucket array and counts linked nodes; it returns that count. This is an enumerable table cardinality, not a Server queue-drain call.",
+      "indexed_text": "Vtable +0x28 enters 0x408e28 and consumes three stack arguments. It resolves the indexed entry through 0x408684, obtains a NUL-terminated string pointer, checks that string length plus terminator fits the caller's capacity, copies the string when the output pointer is non-null, and returns success/failure; it cleans 12 argument bytes.",
+      "client_use": "GetClientAPI copies host input +0x60 into DAT_12110bac. FUN_1207f3d0 calls its vtable +0x10 for a count and then +0x28(index, output, 0x1040). It appends successful strings only when the separate bit at DAT_12110efc+0xf8 for that index is set. The function's association with a particular diary tab remains a Client UI-dispatch fact; it does not rename the backing records."
+    }
+  },
+  "server_comparison": {
+    "known_server_contract": "Iteration 801 traces quest command handlers to pending records on DAT_14088E04 and the Server BT_DIARY writer/reader to that same manager. Its records are 0x58 bytes with opaque fields and a pending-presence bitmap.",
+    "result": "No pointer/dataflow join from the +0x60 SDB object or its count/indexed-string methods to Server DAT_14088E04 was found. The +0x60 object is initialized from the role_perks SDB resource and exposes enumerated strings; this does not identify the native journal notice source or prove what the loaded SDB rows contain at runtime.",
+    "caveat": "This is a scoped separation result for the identified field/provider, not proof that no other host/UI path reads BT_DIARY or mirrors quest state."
+  },
+  "uncertainty_reduced": "Client host field +0x60 is no longer an anonymous provider: the host binds it to an object loaded from sdb\\diary\\role_perks.sdb. Its count and bounded indexed-C-string methods are incompatible with directly treating this observed object as the opaque Server 0x58-byte pending-record manager. The selected-tab list's role/name semantics and the journal-notice callback remain unresolved.",
+  "implementation": {
+    "changed_gameplay_behavior": false,
+    "files_changed_for_gameplay": [],
+    "decision": "Do not implement quest/diary records through the role-perks SDB provider or equate it with BT_DIARY. No executable quest behavior was supported by this trace."
+  },
+  "verification": {
+    "static": "Hash-pinned baseline GoldenLand.exe, existing full disassembly, section-mapped bytes at vtable 0x47f808, exact resource-string mapping, and Client.dll Ghidra decompilation agree on the producer, interface slots, and Client calls. Server comparison reuses the independent product-iteration-801 handler/serializer trace.",
+    "runtime": "No game or DXWnd launched, no foreground input, debugger, memory access, or instrumentation used. No cleanup action required.",
+    "negative_scope": "No claim that all host/UI routes to BT_DIARY were searched; only the particular provider copied from Client API field +0x60 was resolved."
+  },
+  "next_milestone": "Iteration 839 — pivot to the exact source/callback that produces the observed hover tooltip ‘Добавлена запись в журнал’. Begin from the tooltip hit-test/consumer or its resource producer; do not reuse the now-resolved role_perks provider as a journal source, do not claim object 5 opens the diary panel, and do not repeat panel/asset parsing or add another request inspector."
+}
