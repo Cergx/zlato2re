@@ -11,11 +11,11 @@
   },
   "registration": {
     "function": "0x14042464",
-    "command_id": "0x00500004 (same numeric ID as compiled CScript tag 0x05000004)",
+    "command_id": "0x05000004",
     "registered_name": "RS_PersonAddItem",
     "handler": "0x14041320",
     "inverse_control": {
-      "command_id": "0x00500005",
+      "command_id": "0x05000005",
       "registered_name": "RS_PersonRemoveItem",
       "handler": "0x14041478"
     }
@@ -25,7 +25,7 @@
     "add_primitive": "0x1404cd28 rejects zero count, traverses the receiver's item entries, compares item metadata, increments an existing object's quantity at +0xB0 up to the object's limit at +0x34, and forwards any remaining quantity to FUN_1404e3a4. The latter allocates an item object, links it into the manager arrays, copies resource/item fields, stores the quantity argument, and performs manager notification/update calls.",
     "remove_control": "0x14041478 uses the same 3-argument validation, person resolution, and FUN_1404bf8c lookup, but calls the separate FUN_1404cae8 primitive and passes the item event to FUN_140482e8 with the person and -1 endpoints reversed. This independent sibling path corroborates that the add handler operates on the person's item container; it does not establish the exact user-visible notification semantics.",
     "boundaries": [
-      "PROVEN_STATIC: registry maps native command ID 0x00500004 to the symbol RS_PersonAddItem and handler 0x14041320.",
+      "PROVEN_STATIC: registry maps native command ID 0x05000004 to the symbol RS_PersonAddItem and handler 0x14041320. Corrected in iteration771 from the erroneous 0x00500004 transcription using entry-anchored raw-byte decode of FUN_14042464.",
       "PROVEN_STATIC: handler dataflow passes person, item and count state to a routine that updates existing item quantities and creates/links additional item objects.",
       "UNKNOWN: whether the native Kotar reply 0x3583 dynamically executes this command in the captured run.",
       "UNKNOWN: pre/post native save or visible inventory contents after that reply; the earlier native capture only proves a renderable post-selection frame and separate Type12 clear record ID7.",
@@ -62,5 +62,5 @@
     "evidence_validator": "python tools/validate_evidence.py passed; evidence files 1105, failures 0.",
     "tests": "No source behavior changed; tests are not a substitute for the missing runtime/persistence check."
   },
-  "next": "Iteration 768: recover the saved-person inventory representation from BT_PNAME/BT_HERO with a positive native data control, then decide whether the Kotar add-item effect can be verified in a disposable native save and represented as real persistent game state. Do not infer item ownership from QST_1_0_51 resource presence or decode PNAME with guessed field offsets."
+  "next": "Iteration 768: trace the concrete object created by FUN_1404e3a4 into its typed BT_ENTS save/load callbacks, using one already measured item-bearing record as a positive control. This is the next distinct route after the new RS_PersonAddItem handler contract; Iteration571 already closed the generic BT_PNAME item-owner census. Do not repeat broad item-ID scans or infer ownership, equipment, or UI slots from token presence."
 }

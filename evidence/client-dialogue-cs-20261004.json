@@ -12615,11 +12615,11 @@
     "milestone": "Trace CScript command 0x05000004 from native Server.dll registration through its person/item/count handler into inventory-object updates, using RS_PersonRemoveItem as an inverse positive control.",
     "registration": {
       "function": "0x14042464",
-      "command_id": "0x00500004 (same numeric ID as compiled CScript tag 0x05000004)",
+      "command_id": "0x05000004",
       "registered_name": "RS_PersonAddItem",
       "handler": "0x14041320",
       "inverse_control": {
-        "command_id": "0x00500005",
+        "command_id": "0x05000005",
         "registered_name": "RS_PersonRemoveItem",
         "handler": "0x14041478"
       }
@@ -12629,7 +12629,7 @@
       "add_primitive": "0x1404cd28 rejects zero count, traverses the receiver's item entries, compares item metadata, increments an existing object's quantity at +0xB0 up to the object's limit at +0x34, and forwards any remaining quantity to FUN_1404e3a4. The latter allocates an item object, links it into the manager arrays, copies resource/item fields, stores the quantity argument, and performs manager notification/update calls.",
       "remove_control": "0x14041478 uses the same 3-argument validation, person resolution, and FUN_1404bf8c lookup, but calls the separate FUN_1404cae8 primitive and passes the item event to FUN_140482e8 with the person and -1 endpoints reversed. This independent sibling path corroborates that the add handler operates on the person's item container; it does not establish the exact user-visible notification semantics.",
       "boundaries": [
-        "PROVEN_STATIC: registry maps native command ID 0x00500004 to the symbol RS_PersonAddItem and handler 0x14041320.",
+        "PROVEN_STATIC: registry maps native command ID 0x05000004 to the symbol RS_PersonAddItem and handler 0x14041320. Corrected in iteration771 from the erroneous 0x00500004 transcription using entry-anchored raw-byte decode of FUN_14042464.",
         "PROVEN_STATIC: handler dataflow passes person, item and count state to a routine that updates existing item quantities and creates/links additional item objects.",
         "UNKNOWN: whether the native Kotar reply 0x3583 dynamically executes this command in the captured run.",
         "UNKNOWN: pre/post native save or visible inventory contents after that reply; the earlier native capture only proves a renderable post-selection frame and separate Type12 clear record ID7.",
@@ -12680,5 +12680,87 @@
       "result": "Reran the preserved six-query Server.dll trace script; every headless query exited 0 and the raw outputs plus SHA-256 hashes are retained under runs/iteration767-cscript-item-command/"
     },
     "next_action": "Iteration 768: recover the saved-person inventory representation from BT_PNAME/BT_HERO with a positive native data control, then decide whether the Kotar add-item effect can be verified in a disposable native save and represented as real persistent game state. Do not infer item ownership from QST_1_0_51 resource presence or decode PNAME with guessed field offsets."
+  },
+  "IMPL_ITERATION771_ITEM_PROBE_PARTIAL": {
+    "schema": "zlato2re.product-iteration.v1",
+    "iteration": 771,
+    "milestone": "Close two gated Kotar probe attempts; correct stage2 targeting and native item-command ID transcription; rule out the two container virtual entries as serializers",
+    "status": "RUNTIME_DRIVE_PARTIAL_ITEM_EFFECT_OPEN",
+    "implementation_progress": "No game implementation change. No calculated inventory or quest effect is claimed.",
+    "native_runs": {
+      "03": {
+        "result": "runs/iteration771-kotar-mainquest-retry-03/probe_result.json",
+        "status": "FAILED",
+        "error": "RuntimeError: no new type-12 record observed after selecting visible reply 0x31b4",
+        "target_observation": "UNAVAILABLE: stage5 was not reached; target_hit_counts is null, not a negative item-effect observation",
+        "cleanup": {
+          "input_integrity_unchanged": {
+            "authoritative_zlato2": true,
+            "authoritative_dxwnd": true,
+            "legacy_zlato2": true
+          },
+          "restore_readback": {
+            "0x120c706c": true,
+            "0x120a0f9c": true,
+            "0x1404cd28": true,
+            "0x120c99d8": true
+          },
+          "detach": true,
+          "errors": [],
+          "no_disposable_orphans": true,
+          "disposable_reset_after": true
+        },
+        "observable": "Click at client330,700 leaves the visible stage2 reply and no new paired type12 record."
+      },
+      "04": {
+        "result": "runs/iteration771-kotar-mainquest-retry-04/probe_result.json",
+        "status": "FAILED",
+        "error": "RuntimeError: invalid manual stage-3 reply gate: ''",
+        "target_observation": "UNAVAILABLE: stage5 was not reached; target_hit_counts is null, not a negative item-effect observation",
+        "cleanup": {
+          "input_integrity_unchanged": {
+            "authoritative_zlato2": true,
+            "authoritative_dxwnd": true,
+            "legacy_zlato2": true
+          },
+          "restore_readback": {
+            "0x120c706c": true,
+            "0x120a0f9c": true,
+            "0x1404cd28": true,
+            "0x120c99d8": true
+          },
+          "detach": true,
+          "errors": [],
+          "no_disposable_orphans": true,
+          "disposable_reset_after": true
+        },
+        "observable": "Corrected client330,692 reaches paired phrase0x52 replies0x31B7/0x3AAD; fresh screenshot visibly resolves both numbered rows. Abort before selecting stage3: harness read empty approval string. Partial-file handoff race is INFERENCE; next approval is staged then renamed to avoid it.",
+        "paired_record": "runs/iteration771-kotar-mainquest-retry-04/awaiting-stage3-selection.json",
+        "screenshot": "runs/iteration771-kotar-mainquest-retry-04/screenshots/step-026-kotar-stage3-after-31b4.png"
+      }
+    },
+    "static_contract": {
+      "server_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+      "virtual_methods": {
+        "0x14092190": "0x1404f40c: calls 0x1404f0e0 and conditionally deallocates this via 0x1400579c",
+        "0x14092194": "0x1404f3ec: calls 0x1404f3a4 and conditionally deallocates this via 0x1400579c"
+      },
+      "scope": "These two virtual methods are deleting destructors, not recovered persistence callbacks. All-save item payload persistence remains OPEN. Constructor vptr writes and method xrefs supply positive structural controls.",
+      "raw_proof": "runs/iteration771-container-serialization/raw-decode-proof.json",
+      "command_id_correction": {
+        "add": "0x05000004",
+        "remove": "0x05000005",
+        "source": "runs/iteration771-container-serialization/registration-id-proof.json",
+        "method": "Section-mapped Capstone decode from FUN_14042464 through its return; selected both registry pairs. Corrected product767, central dialogue ledger, highwater note and working state. Prior shorter hex spellings were not equal numeric IDs."
+      }
+    },
+    "next": "One cause-driven runtime continuation with complete approvals published by rename. Retain row-center y692; verify every fresh screenshot/record pair. If the next drive fails at a native transition, pivot out of this quest branch rather than repeating it.",
+    "open": [
+      "Native Kotar 0x3583 invocation of RS_PersonAddItem",
+      "Pre/post inventory-container mutation",
+      "MainQuest write and subsequent script consumers",
+      "Inventory save serialization",
+      "Full-game integrated implementation"
+    ]
   }
 }
