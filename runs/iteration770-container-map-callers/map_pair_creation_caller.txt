@@ -1,0 +1,131 @@
+﻿command: headless Server.dll -noanalysis -postScript DispatchDump.java 0x14006d24
+INFO  Using log config file: jar:file:/C:/Users/serfe/AppData/Local/ghidra_12.1.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\application.log (LoggingInitialization)  
+INFO  Loading user preferences: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (952 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: SHA1PRNG (SecureRandomFactory)  
+INFO  Trust manager disabled, cacerts have not been set (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (2779 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (20 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BSim\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SystemEmulation\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\8051\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FunctionID\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PyGhidra\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SwiftDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BytePatterns\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FileFormats\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Decompiler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\DecompilerDependent\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\GnuDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PDB\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\WildcardAssembler\ghidra_scripts
+    C:\re\zlato2re\tools\ghidra
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Base\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\MicrosoftCodeAnalyzer\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\DATA\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\PIC\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\Atmel\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\JVM\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\VersionTracking\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger-rmi-trace\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger\ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Opening existing project: C:\re\zlato2re\runtime\ghidra_proj\srv_p3 (HeadlessAnalyzer)  
+INFO  Opening project: C:\re\zlato2re\runtime\ghidra_proj\srv_p3 (HeadlessProject)  
+INFO  REPORT: Processing project file: /Server.dll (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: DispatchDump.java '0x14006d24'  (HeadlessAnalyzer)  
+INFO  SCRIPT: C:\re\zlato2re\tools\ghidra\DispatchDump.java (HeadlessAnalyzer)  
+INFO  DispatchDump.java> ### FUNCTION 14006d24 FUN_14006d24 body [[14006d24, 14006e80]] size 349 (GhidraScript)  
+INFO  DispatchDump.java> ### DECOMPILED C ### (GhidraScript)  
+INFO  DispatchDump.java> 
+undefined4 __thiscall FUN_14006d24(void *this,undefined4 param_1)
+
+{
+  uint uVar1;
+  int *piVar2;
+  int *piVar3;
+  uint uVar4;
+  int *piVar5;
+  int *piVar6;
+  int *piVar7;
+  int iVar8;
+  bool bVar9;
+  
+  FUN_14006cc8((int)this);
+  piVar2 = (int *)FUN_140060b0(param_1);
+  if (piVar2 == (int *)0x0) {
+    return 0;
+  }
+  iVar8 = *piVar2;
+  bVar9 = iVar8 != 0x20424453;
+  piVar5 = piVar2;
+  if (!bVar9) {
+    piVar5 = piVar2 + 1;
+  }
+  if (piVar5 < piVar2) {
+    do {
+      iVar8 = *piVar5;
+      uVar1 = piVar5[1];
+      piVar3 = (int *)FUN_140057cc(uVar1 + 1,1,0,0);
+      piVar6 = piVar5 + 2;
+      piVar7 = piVar3;
+      for (uVar4 = uVar1 >> 2; uVar4 != 0; uVar4 = uVar4 - 1) {
+        *piVar7 = *piVar6;
+        piVar6 = piVar6 + 1;
+        piVar7 = piVar7 + 1;
+      }
+      for (uVar4 = uVar1 & 3; uVar4 != 0; uVar4 = uVar4 - 1) {
+        *(char *)piVar7 = (char)*piVar6;
+        piVar6 = (int *)((int)piVar6 + 1);
+        piVar7 = (int *)((int)piVar7 + 1);
+      }
+      piVar5 = (int *)((int)(piVar5 + 2) + uVar1);
+      if ((bVar9) && (uVar4 = 0, uVar1 != 0)) {
+        if (5 < uVar1) {
+          do {
+            *(byte *)(uVar4 + (int)piVar3) = *(byte *)(uVar4 + (int)piVar3) ^ 0xaa;
+            *(byte *)(uVar4 + 1 + (int)piVar3) = *(byte *)(uVar4 + 1 + (int)piVar3) ^ 0xaa;
+            *(byte *)(uVar4 + 2 + (int)piVar3) = *(byte *)(uVar4 + 2 + (int)piVar3) ^ 0xaa;
+            *(byte *)(uVar4 + 3 + (int)piVar3) = *(byte *)(uVar4 + 3 + (int)piVar3) ^ 0xaa;
+            *(byte *)(uVar4 + 4 + (int)piVar3) = *(byte *)(uVar4 + 4 + (int)piVar3) ^ 0xaa;
+            uVar4 = uVar4 + 5;
+          } while (uVar4 <= uVar1 - 6);
+        }
+        do {
+          *(byte *)(uVar4 + (int)piVar3) = *(byte *)(uVar4 + (int)piVar3) ^ 0xaa;
+          uVar4 = uVar4 + 1;
+        } while (uVar4 < uVar1);
+      }
+      *(undefined1 *)((int)piVar3 + uVar1) = 0;
+      FUN_14004c48((void *)((int)this + 4),iVar8,piVar3);
+    } while (piVar5 < piVar2);
+  }
+  *(int *)((int)this + 0xc) = iVar8 + 1;
+  if (piVar2 != (int *)0x0) {
+    (**(code **)(*DAT_14088e24 + 8))(piVar2);
+  }
+  return 1;
+}
+
+ (GhidraScript)  
+INFO  DispatchDump.java> ### STRING XREFS IN BODY ### (GhidraScript)  
+INFO  DispatchDump.java>   14006d45  CALL 0x140060b0   -> 140060b0  "WVUV┬Л
+(┬Оj" (GhidraScript)  
+INFO  DispatchDump.java>   14006d4f  JZ 0x14006e75   -> 14006e75  "3├А┬Г├Д$[]^_├В" (GhidraScript)  
+INFO  DispatchDump.java>   14006d64  JNZ 0x14006d6b   -> 14006d6b  ";├к┬Г├Э" (GhidraScript)  
+INFO  DispatchDump.java>   14006d6d  JNC 0x14006e50   -> 14006e50  "┬Г├З┬Й~┬Е├Аt┬Л
+$┬ОP┬Л├┐R┬╕" (GhidraScript)  
+INFO  DispatchDump.java>   14006dc3  JZ 0x14006e25   -> 14006e25  "├Ж" (GhidraScript)  
+INFO  DispatchDump.java>   14006dc9  JBE 0x14006e25   -> 14006e25  "├Ж" (GhidraScript)  
+INFO  DispatchDump.java>   14006dce  JC 0x14006e1a   -> 14006e1a  "┬А4┬к┬Г├Б;├Лr├╡├Ж" (GhidraScript)  
+INFO  DispatchDump.java>   14006e23  JC 0x14006e1a   -> 14006e1a  "┬А4┬к┬Г├Б;├Лr├╡├Ж" (GhidraScript)  
+INFO  DispatchDump.java>   14006e33  CALL 0x14004c48   -> 14004c48  "WVUS┬Л├й┬Л]┬Е├Ыtt┬ЛU" (GhidraScript)  
+INFO  DispatchDump.java>   14006e3e  JC 0x14006d8a   -> 14006d8a  "┬Л]" (GhidraScript)  
+INFO  DispatchDump.java>   14006e58  JZ 0x14006e66   -> 14006e66  "┬╕" (GhidraScript)  
+INFO  REPORT: Save succeeded for processed file: /Server.dll (HeadlessAnalyzer)  
+exit_code: 0

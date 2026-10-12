@@ -1,0 +1,69 @@
+﻿command: headless Server.dll -noanalysis -postScript DumpPointers.java 0x14092030 24
+INFO  Using log config file: jar:file:/C:/Users/serfe/AppData/Local/ghidra_12.1.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\application.log (LoggingInitialization)  
+INFO  Loading user preferences: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (824 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: SHA1PRNG (SecureRandomFactory)  
+INFO  Trust manager disabled, cacerts have not been set (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (2588 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (20 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BSim\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SystemEmulation\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\8051\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FunctionID\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PyGhidra\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SwiftDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BytePatterns\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FileFormats\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Decompiler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\DecompilerDependent\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\GnuDemangler\ghidra_scripts
+    C:\re\zlato2re\runs\iteration768-item-object-serializer
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PDB\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\WildcardAssembler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Base\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\MicrosoftCodeAnalyzer\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\DATA\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\PIC\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\Atmel\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\JVM\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\VersionTracking\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger-rmi-trace\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger\ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Opening existing project: C:\re\zlato2re\runtime\ghidra_proj\srv_p3 (HeadlessAnalyzer)  
+INFO  Opening project: C:\re\zlato2re\runtime\ghidra_proj\srv_p3 (HeadlessProject)  
+INFO  REPORT: Processing project file: /Server.dll (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: DumpPointers.java '0x14092030' '24'  (HeadlessAnalyzer)  
+INFO  SCRIPT: C:\re\zlato2re\runs\iteration768-item-object-serializer\DumpPointers.java (HeadlessAnalyzer)  
+INFO  DumpPointers.java> program=Server.dll base=14092030 count=24 stride=4 (GhidraScript)  
+INFO  DumpPointers.java> 14092030 -> 1404c2b0 symbol=LAB_1404c2b0 function=none (GhidraScript)  
+INFO  DumpPointers.java> 14092034 -> 1404c270 symbol=LAB_1404c270 function=none (GhidraScript)  
+INFO  DumpPointers.java> 14092038 -> 1404c250 symbol=LAB_1404c250 function=none (GhidraScript)  
+INFO  DumpPointers.java> 1409203c -> 1404c290 symbol=LAB_1404c290 function=none (GhidraScript)  
+INFO  DumpPointers.java> 14092040 -> 65646e49 symbol=none function=none (GhidraScript)  
+INFO  DumpPointers.java> 14092044 -> 72652078 symbol=none function=none (GhidraScript)  
+INFO  DumpPointers.java> 14092048 -> 20726f72 symbol=none function=none (GhidraScript)  
+INFO  DumpPointers.java> 1409204c -> 754f202d symbol=none function=none (GhidraScript)  
+INFO  DumpPointers.java> 14092050 -> 666f2074 symbol=none function=none (GhidraScript)  
+INFO  DumpPointers.java> 14092054 -> 756f6220 symbol=none function=none (GhidraScript)  
+INFO  DumpPointers.java> 14092058 -> 7261646e symbol=none function=none (GhidraScript)  
+INFO  DumpPointers.java> 1409205c -> 00736569 symbol=none function=none (GhidraScript)  
+INFO  DumpPointers.java> 14092060 -> 65676572 symbol=none function=none (GhidraScript)  
+INFO  DumpPointers.java> 14092064 -> 6172656e symbol=none function=none (GhidraScript)  
+INFO  DumpPointers.java> 14092068 -> 635f6574 symbol=none function=none (GhidraScript)  
+INFO  DumpPointers.java> 1409206c -> 636e6168 symbol=none function=none (GhidraScript)  
+INFO  DumpPointers.java> 14092070 -> 00000065 symbol=none function=none (GhidraScript)  
+INFO  DumpPointers.java> 14092074 -> 6e616863 symbol=none function=none (GhidraScript)  
+INFO  DumpPointers.java> 14092078 -> 645f6563 symbol=none function=none (GhidraScript)  
+INFO  DumpPointers.java> 1409207c -> 65726365 symbol=none function=none (GhidraScript)  
+INFO  DumpPointers.java> 14092080 -> 00657361 symbol=none function=none (GhidraScript)  
+INFO  DumpPointers.java> 14092084 -> 6e617571 symbol=none function=none (GhidraScript)  
+INFO  DumpPointers.java> 14092088 -> 79746974 symbol=none function=none (GhidraScript)  
+INFO  DumpPointers.java> 1409208c -> 6365645f symbol=none function=none (GhidraScript)  
+INFO  REPORT: Save succeeded for processed file: /Server.dll (HeadlessAnalyzer)  
+exit_code: 0

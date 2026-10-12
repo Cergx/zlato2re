@@ -1,0 +1,545 @@
+﻿command: headless Server.dll -noanalysis -postScript DispatchDump.java 0x1401edc4
+INFO  Using log config file: jar:file:/C:/Users/serfe/AppData/Local/ghidra_12.1.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\application.log (LoggingInitialization)  
+INFO  Loading user preferences: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (933 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: SHA1PRNG (SecureRandomFactory)  
+INFO  Trust manager disabled, cacerts have not been set (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (2694 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (20 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BSim\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SystemEmulation\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\8051\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FunctionID\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PyGhidra\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SwiftDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BytePatterns\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FileFormats\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Decompiler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\DecompilerDependent\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\GnuDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PDB\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\WildcardAssembler\ghidra_scripts
+    C:\re\zlato2re\tools\ghidra
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Base\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\MicrosoftCodeAnalyzer\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\DATA\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\PIC\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\Atmel\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\JVM\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\VersionTracking\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger-rmi-trace\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger\ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Opening existing project: C:\re\zlato2re\runtime\ghidra_proj\srv_p3 (HeadlessAnalyzer)  
+INFO  Opening project: C:\re\zlato2re\runtime\ghidra_proj\srv_p3 (HeadlessProject)  
+INFO  REPORT: Processing project file: /Server.dll (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: DispatchDump.java '0x1401edc4'  (HeadlessAnalyzer)  
+INFO  SCRIPT: C:\re\zlato2re\tools\ghidra\DispatchDump.java (HeadlessAnalyzer)  
+INFO  DispatchDump.java> ### FUNCTION 1401edc4 FUN_1401edc4 body [[1401edc4, 1401f418]] size 1621 (GhidraScript)  
+INFO  DispatchDump.java> ### DECOMPILED C ### (GhidraScript)  
+INFO  DispatchDump.java> 
+void __thiscall FUN_1401edc4(void *this,void *param_1,int param_2)
+
+{
+  byte bVar1;
+  void *this_00;
+  undefined4 uVar2;
+  uint uVar3;
+  int iVar4;
+  void *extraout_ECX;
+  void *extraout_EDX;
+  void *unaff_EBX;
+  char *pcVar5;
+  size_t *psVar6;
+  byte *pbVar7;
+  size_t *psVar8;
+  bool bVar9;
+  size_t local_66c [66];
+  byte local_564 [260];
+  size_t local_460 [66];
+  size_t local_358 [66];
+  size_t local_250 [66];
+  void *local_148;
+  void *local_144;
+  char local_140 [260];
+  void *local_3c;
+  void *local_2c;
+  int local_28;
+  void *local_20;
+  void *local_1c;
+  void *local_10;
+  undefined1 *puStack_c;
+  undefined4 local_8;
+  
+  local_8 = 0xffffffff;
+  puStack_c = &LAB_140753ca;
+  local_10 = ExceptionList;
+  ExceptionList = &local_10;
+  uVar2 = FUN_1404bc04((int)DAT_14088df8);
+  *(undefined4 *)((int)this + 0x10) = uVar2;
+  FUN_14006c4c(param_1,local_66c,'\"');
+  local_8 = 0;
+  psVar6 = local_66c;
+  psVar8 = (size_t *)((int)this + 0x48);
+  for (iVar4 = 0x42; iVar4 != 0; iVar4 = iVar4 + -1) {
+    *psVar8 = *psVar6;
+    psVar6 = psVar6 + 1;
+    psVar8 = psVar8 + 1;
+  }
+  local_8 = 0xffffffff;
+  FUN_14006778(param_1,&DAT_1408e284);
+  local_20 = extraout_ECX;
+  local_1c = extraout_EDX;
+  if (*(int *)((int)param_1 + 0x118) == 0) {
+    local_1c = param_1;
+    unaff_EBX = extraout_ECX;
+    local_20 = extraout_EDX;
+    do {
+      FUN_1400664c(param_1,(char *)local_564,0);
+      if (local_564[0] == 0x7d) break;
+      pbVar7 = local_564;
+      pcVar5 = s_position_1408ec00;
+      do {
+        bVar1 = *pbVar7;
+        bVar9 = bVar1 < (byte)*pcVar5;
+        if (bVar1 != *pcVar5) {
+LAB_1401eeae:
+          uVar3 = -(uint)bVar9 | 1;
+          goto LAB_1401eeb3;
+        }
+        if (bVar1 == 0) break;
+        bVar1 = pbVar7[1];
+        bVar9 = bVar1 < (byte)pcVar5[1];
+        if (bVar1 != pcVar5[1]) goto LAB_1401eeae;
+        pbVar7 = pbVar7 + 2;
+        pcVar5 = pcVar5 + 2;
+      } while (bVar1 != 0);
+      uVar3 = 0;
+LAB_1401eeb3:
+      if (uVar3 == 0) {
+        FUN_14006bf4(param_1,&local_148);
+        local_20 = local_148;
+        local_1c = local_144;
+      }
+      else {
+        pbVar7 = local_564;
+        pcVar5 = s_literary_name_1408ebf0;
+        do {
+          bVar1 = *pbVar7;
+          bVar9 = bVar1 < (byte)*pcVar5;
+          if (bVar1 != *pcVar5) {
+LAB_1401eee6:
+            uVar3 = -(uint)bVar9 | 1;
+            goto LAB_1401eeeb;
+          }
+          if (bVar1 == 0) break;
+          bVar1 = pbVar7[1];
+          bVar9 = bVar1 < (byte)pcVar5[1];
+          if (bVar1 != pcVar5[1]) goto LAB_1401eee6;
+          pbVar7 = pbVar7 + 2;
+          pcVar5 = pcVar5 + 2;
+        } while (bVar1 != 0);
+        uVar3 = 0;
+LAB_1401eeeb:
+        if (uVar3 == 0) {
+          uVar2 = FUN_140069d4(param_1);
+          *(undefined4 *)((int)this + 0x44) = 0;
+          *(undefined4 *)((int)this + 0x40) = uVar2;
+        }
+        else {
+          pbVar7 = local_564;
+          pcVar5 = s_direction_1408ebe4;
+          do {
+            bVar1 = *pbVar7;
+            bVar9 = bVar1 < (byte)*pcVar5;
+            if (bVar1 != *pcVar5) {
+LAB_1401ef1e:
+              uVar3 = -(uint)bVar9 | 1;
+              goto LAB_1401ef23;
+            }
+            if (bVar1 == 0) break;
+            bVar1 = pbVar7[1];
+            bVar9 = bVar1 < (byte)pcVar5[1];
+            if (bVar1 != pcVar5[1]) goto LAB_1401ef1e;
+            pbVar7 = pbVar7 + 2;
+            pcVar5 = pcVar5 + 2;
+          } while (bVar1 != 0);
+          uVar3 = 0;
+LAB_1401ef23:
+          if (uVar3 == 0) {
+            FUN_14006830(param_1,(char *)local_564,'\"');
+            unaff_EBX = (void *)FUN_1401fb1c(local_564);
+          }
+          else {
+            pbVar7 = local_564;
+            pcVar5 = s_route_type_1408ebd8;
+            do {
+              bVar1 = *pbVar7;
+              bVar9 = bVar1 < (byte)*pcVar5;
+              if (bVar1 != *pcVar5) {
+LAB_1401ef56:
+                uVar3 = -(uint)bVar9 | 1;
+                goto LAB_1401ef5b;
+              }
+              if (bVar1 == 0) break;
+              bVar1 = pbVar7[1];
+              bVar9 = bVar1 < (byte)pcVar5[1];
+              if (bVar1 != pcVar5[1]) goto LAB_1401ef56;
+              pbVar7 = pbVar7 + 2;
+              pcVar5 = pcVar5 + 2;
+            } while (bVar1 != 0);
+            uVar3 = 0;
+LAB_1401ef5b:
+            if (uVar3 == 0) {
+              FUN_14006830(param_1,(char *)local_564,'\"');
+              uVar2 = FUN_1401f9bc(local_564);
+              *(undefined4 *)((int)this + 0x151c) = uVar2;
+            }
+            else {
+              pbVar7 = local_564;
+              pcVar5 = s_route_1408ebd0;
+              do {
+                bVar1 = *pbVar7;
+                bVar9 = bVar1 < (byte)*pcVar5;
+                if (bVar1 != *pcVar5) {
+LAB_1401ef8e:
+                  uVar3 = -(uint)bVar9 | 1;
+                  goto LAB_1401ef93;
+                }
+                if (bVar1 == 0) break;
+                bVar1 = pbVar7[1];
+                bVar9 = bVar1 < (byte)pcVar5[1];
+                if (bVar1 != pcVar5[1]) goto LAB_1401ef8e;
+                pbVar7 = pbVar7 + 2;
+                pcVar5 = pcVar5 + 2;
+              } while (bVar1 != 0);
+              uVar3 = 0;
+LAB_1401ef93:
+              if (uVar3 == 0) {
+                FUN_14006c4c(param_1,local_250,'\"');
+                local_8 = 3;
+                psVar6 = local_250;
+                psVar8 = (size_t *)((int)this + 0x1524);
+                for (iVar4 = 0x42; iVar4 != 0; iVar4 = iVar4 + -1) {
+                  *psVar8 = *psVar6;
+                  psVar6 = psVar6 + 1;
+                  psVar8 = psVar8 + 1;
+                }
+                local_8 = 0xffffffff;
+              }
+              else {
+                pbVar7 = local_564;
+                pcVar5 = s_radius_1408ebc8;
+                do {
+                  bVar1 = *pbVar7;
+                  bVar9 = bVar1 < (byte)*pcVar5;
+                  if (bVar1 != *pcVar5) {
+LAB_1401efc6:
+                    uVar3 = -(uint)bVar9 | 1;
+                    goto LAB_1401efcb;
+                  }
+                  if (bVar1 == 0) break;
+                  bVar1 = pbVar7[1];
+                  bVar9 = bVar1 < (byte)pcVar5[1];
+                  if (bVar1 != pcVar5[1]) goto LAB_1401efc6;
+                  pbVar7 = pbVar7 + 2;
+                  pcVar5 = pcVar5 + 2;
+                } while (bVar1 != 0);
+                uVar3 = 0;
+LAB_1401efcb:
+                if (uVar3 == 0) {
+                  uVar2 = FUN_140069d4(param_1);
+                  *(undefined4 *)((int)this + 0x1520) = uVar2;
+                }
+                else {
+                  pbVar7 = local_564;
+                  pcVar5 = s_delay_min_1408ebbc;
+                  do {
+                    bVar1 = *pbVar7;
+                    bVar9 = bVar1 < (byte)*pcVar5;
+                    if (bVar1 != *pcVar5) {
+LAB_1401effe:
+                      uVar3 = -(uint)bVar9 | 1;
+                      goto LAB_1401f003;
+                    }
+                    if (bVar1 == 0) break;
+                    bVar1 = pbVar7[1];
+                    bVar9 = bVar1 < (byte)pcVar5[1];
+                    if (bVar1 != pcVar5[1]) goto LAB_1401effe;
+                    pbVar7 = pbVar7 + 2;
+                    pcVar5 = pcVar5 + 2;
+                  } while (bVar1 != 0);
+                  uVar3 = 0;
+LAB_1401f003:
+                  if (uVar3 == 0) {
+                    uVar2 = FUN_140069d4(param_1);
+                    *(undefined4 *)((int)this + 0x2668) = uVar2;
+                  }
+                  else {
+                    pbVar7 = local_564;
+                    pcVar5 = s_delay_max_1408ebb0;
+                    do {
+                      bVar1 = *pbVar7;
+                      bVar9 = bVar1 < (byte)*pcVar5;
+                      if (bVar1 != *pcVar5) {
+LAB_1401f036:
+                        uVar3 = -(uint)bVar9 | 1;
+                        goto LAB_1401f03b;
+                      }
+                      if (bVar1 == 0) break;
+                      bVar1 = pbVar7[1];
+                      bVar9 = bVar1 < (byte)pcVar5[1];
+                      if (bVar1 != pcVar5[1]) goto LAB_1401f036;
+                      pbVar7 = pbVar7 + 2;
+                      pcVar5 = pcVar5 + 2;
+                    } while (bVar1 != 0);
+                    uVar3 = 0;
+LAB_1401f03b:
+                    if (uVar3 == 0) {
+                      uVar2 = FUN_140069d4(param_1);
+                      *(undefined4 *)((int)this + 0x266c) = uVar2;
+                    }
+                    else {
+                      pbVar7 = local_564;
+                      pcVar5 = s_tribe_1408eba8;
+                      do {
+                        bVar1 = *pbVar7;
+                        bVar9 = bVar1 < (byte)*pcVar5;
+                        if (bVar1 != *pcVar5) {
+LAB_1401f06e:
+                          uVar3 = -(uint)bVar9 | 1;
+                          goto LAB_1401f073;
+                        }
+                        if (bVar1 == 0) break;
+                        bVar1 = pbVar7[1];
+                        bVar9 = bVar1 < (byte)pcVar5[1];
+                        if (bVar1 != pcVar5[1]) goto LAB_1401f06e;
+                        pbVar7 = pbVar7 + 2;
+                        pcVar5 = pcVar5 + 2;
+                      } while (bVar1 != 0);
+                      uVar3 = 0;
+LAB_1401f073:
+                      if (uVar3 == 0) {
+                        FUN_14006830(param_1,(char *)local_564,'\"');
+                        uVar2 = FUN_140162e4(DAT_14089fc0,local_564);
+                        *(undefined4 *)((int)this + 0x150c) = uVar2;
+                      }
+                      else {
+                        pbVar7 = local_564;
+                        pcVar5 = s_scr_dialog_1408eb9c;
+                        do {
+                          bVar1 = *pbVar7;
+                          bVar9 = bVar1 < (byte)*pcVar5;
+                          if (bVar1 != *pcVar5) {
+LAB_1401f0a6:
+                            uVar3 = -(uint)bVar9 | 1;
+                            goto LAB_1401f0ab;
+                          }
+                          if (bVar1 == 0) break;
+                          bVar1 = pbVar7[1];
+                          bVar9 = bVar1 < (byte)pcVar5[1];
+                          if (bVar1 != pcVar5[1]) goto LAB_1401f0a6;
+                          pbVar7 = pbVar7 + 2;
+                          pcVar5 = pcVar5 + 2;
+                        } while (bVar1 != 0);
+                        uVar3 = 0;
+LAB_1401f0ab:
+                        if (uVar3 == 0) {
+                          FUN_14006c4c(param_1,local_358,'\"');
+                          local_8 = 2;
+                          psVar6 = local_358;
+                          psVar8 = (size_t *)((int)this + 0x267c);
+                          for (iVar4 = 0x42; iVar4 != 0; iVar4 = iVar4 + -1) {
+                            *psVar8 = *psVar6;
+                            psVar6 = psVar6 + 1;
+                            psVar8 = psVar8 + 1;
+                          }
+                          local_8 = 0xffffffff;
+                        }
+                        else {
+                          pbVar7 = local_564;
+                          pcVar5 = s_scr_inv_1408eb94;
+                          do {
+                            bVar1 = *pbVar7;
+                            bVar9 = bVar1 < (byte)*pcVar5;
+                            if (bVar1 != *pcVar5) {
+LAB_1401f0de:
+                              uVar3 = -(uint)bVar9 | 1;
+                              goto LAB_1401f0e3;
+                            }
+                            if (bVar1 == 0) break;
+                            bVar1 = pbVar7[1];
+                            bVar9 = bVar1 < (byte)pcVar5[1];
+                            if (bVar1 != pcVar5[1]) goto LAB_1401f0de;
+                            pbVar7 = pbVar7 + 2;
+                            pcVar5 = pcVar5 + 2;
+                          } while (bVar1 != 0);
+                          uVar3 = 0;
+LAB_1401f0e3:
+                          if (uVar3 == 0) {
+                            FUN_14006c4c(param_1,local_460,'\"');
+                            local_8 = 1;
+                            psVar6 = local_460;
+                            psVar8 = (size_t *)((int)this + 0x2aac);
+                            for (iVar4 = 0x42; iVar4 != 0; iVar4 = iVar4 + -1) {
+                              *psVar8 = *psVar6;
+                              psVar6 = psVar6 + 1;
+                              psVar8 = psVar8 + 1;
+                            }
+                            local_8 = 0xffffffff;
+                            iVar4 = FUN_1404bc04((int)DAT_14088df8);
+                            this_00 = DAT_14088df8;
+                            *(int *)((int)this + 0xc) = iVar4;
+                            FUN_1404b1c0(this_00,iVar4,*(int *)((int)this + 0x10),
+                                         (byte *)((int)this + 0x2ab0),1);
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    } while (*(int *)((int)param_1 + 0x118) == 0);
+  }
+  if ((*(int *)(DAT_1407fb08 + 0x8c) == 0x100) || (*(int *)(DAT_1407fb08 + 0x8c) == param_2)) {
+    FUN_1406ad5a(local_140,(byte *)s_Person_____s____03d__log_1408ec0c);
+    local_2c = (void *)FUN_140057cc(0x120,1,0,0);
+    local_3c = local_2c;
+    if (local_2c == (void *)0x0) {
+      local_2c = (void *)0x0;
+    }
+    else {
+      local_8 = 4;
+      FUN_14005504(local_2c,local_140,1);
+    }
+    *(void **)((int)this + 0x5f0) = local_2c;
+    local_8 = 0xffffffff;
+  }
+  local_28 = (int)this + 0x4c;
+  FUN_1401d99c(local_28,(char *)local_564);
+  uVar2 = (**(code **)(**(int **)(DAT_140891bc + 0x98) + 0x10))(local_564,(int)this + 8);
+  *(undefined4 *)((int)this + 0x5e0) = uVar2;
+  *(undefined4 *)((int)this + 0x5a8) = 2;
+  FUN_14021658(this,param_2,2);
+  *(void **)((int)this + 0x5f8) = local_20;
+  *(void **)((int)this + 0x5fc) = local_1c;
+  FUN_140222d0(this,(int)local_20,(int)local_1c,(int)unaff_EBX);
+  FUN_140196b4((int)this);
+  *(uint *)((int)this + 0x6d0) = (uint)(*(int *)(*(int *)((int)this + 0x5e0) + 0x244) != 0);
+  ExceptionList = local_10;
+  return;
+}
+
+ (GhidraScript)  
+INFO  DispatchDump.java> ### STRING XREFS IN BODY ### (GhidraScript)  
+INFO  DispatchDump.java>   1401edf7  CALL 0x1404bc04   -> 1404bc04  "U┬Л├мj├┐h├║\d┬б" (GhidraScript)  
+INFO  DispatchDump.java>   1401ee0e  CALL 0x14006c4c   -> 14006c4c  "WU┬Б├м" (GhidraScript)  
+INFO  DispatchDump.java>   1401ee3c  CALL 0x14006778   -> 14006778  "WVU┬Б├м" (GhidraScript)  
+INFO  DispatchDump.java>   1401ee55  JNZ 0x1401f2cc   -> 1401f2cc  "┬б├╗┬Л┬А┬М" (GhidraScript)  
+INFO  DispatchDump.java>   1401ee70  CALL 0x1400664c   -> 1400664c  "WVUSV┬Л├▒┬ЛD$┬Л|$├З┬Ж" (GhidraScript)  
+INFO  DispatchDump.java>   1401ee7d  JZ 0x1401f2cc   -> 1401f2cc  "┬б├╗┬Л┬А┬М" (GhidraScript)  
+INFO  DispatchDump.java>   1401ee92  JNZ 0x1401eeae   -> 1401eeae  "├А┬Г├И┬Е├А┬Д├Я" (GhidraScript)  
+INFO  DispatchDump.java>   1401ee96  JZ 0x1401eeaa   -> 1401eeaa  "3├А├л├А┬Г├И┬Е├А┬Д├Я" (GhidraScript)  
+INFO  DispatchDump.java>   1401ee9e  JNZ 0x1401eeae   -> 1401eeae  "├А┬Г├И┬Е├А┬Д├Я" (GhidraScript)  
+INFO  DispatchDump.java>   1401eeac  JMP 0x1401eeb3   -> 1401eeb3  "┬Е├А┬Д├Я" (GhidraScript)  
+INFO  DispatchDump.java>   1401eeca  JNZ 0x1401eee6   -> 1401eee6  "├А┬Г├И┬Е├А┬Д┬Р" (GhidraScript)  
+INFO  DispatchDump.java>   1401eece  JZ 0x1401eee2   -> 1401eee2  "3├А├л├А┬Г├И┬Е├А┬Д┬Р" (GhidraScript)  
+INFO  DispatchDump.java>   1401eed6  JNZ 0x1401eee6   -> 1401eee6  "├А┬Г├И┬Е├А┬Д┬Р" (GhidraScript)  
+INFO  DispatchDump.java>   1401eee4  JMP 0x1401eeeb   -> 1401eeeb  "┬Е├А┬Д┬Р" (GhidraScript)  
+INFO  DispatchDump.java>   1401eeed  JZ 0x1401f283   -> 1401f283  "┬ЛM├иIw├╛├┐┬ЛU├м├ЗBD" (GhidraScript)  
+INFO  DispatchDump.java>   1401ef02  JNZ 0x1401ef1e   -> 1401ef1e  "├А┬Г├И┬Е├А┬Д3" (GhidraScript)  
+INFO  DispatchDump.java>   1401ef06  JZ 0x1401ef1a   -> 1401ef1a  "3├А├л├А┬Г├И┬Е├А┬Д3" (GhidraScript)  
+INFO  DispatchDump.java>   1401ef0e  JNZ 0x1401ef1e   -> 1401ef1e  "├А┬Г├И┬Е├А┬Д3" (GhidraScript)  
+INFO  DispatchDump.java>   1401ef1c  JMP 0x1401ef23   -> 1401ef23  "┬Е├А┬Д3" (GhidraScript)  
+INFO  DispatchDump.java>   1401ef25  JZ 0x1401f25e   -> 1401f25e  "┬ЛM┬Н┬Е┬а├║├┐├┐j"P├и├Бu├╛├┐┬Н┬Е┬а├║├┐├┐P├и┬б" (GhidraScript)  
+INFO  DispatchDump.java>   1401ef3a  JNZ 0x1401ef56   -> 1401ef56  "├А┬Г├И┬Е├А┬Д├Т" (GhidraScript)  
+INFO  DispatchDump.java>   1401ef3e  JZ 0x1401ef52   -> 1401ef52  "3├А├л├А┬Г├И┬Е├А┬Д├Т" (GhidraScript)  
+INFO  DispatchDump.java>   1401ef46  JNZ 0x1401ef56   -> 1401ef56  "├А┬Г├И┬Е├А┬Д├Т" (GhidraScript)  
+INFO  DispatchDump.java>   1401ef54  JMP 0x1401ef5b   -> 1401ef5b  "┬Е├А┬Д├Т" (GhidraScript)  
+INFO  DispatchDump.java>   1401ef5d  JZ 0x1401f235   -> 1401f235  "┬ЛM┬Н┬Е┬а├║├┐├┐j"P├и├кu├╛├┐┬Н┬Е┬а├║├┐├┐P├иj" (GhidraScript)  
+INFO  DispatchDump.java>   1401ef72  JNZ 0x1401ef8e   -> 1401ef8e  "├А┬Г├И┬Е├А┬Д`" (GhidraScript)  
+INFO  DispatchDump.java>   1401ef76  JZ 0x1401ef8a   -> 1401ef8a  "3├А├л├А┬Г├И┬Е├А┬Д`" (GhidraScript)  
+INFO  DispatchDump.java>   1401ef7e  JNZ 0x1401ef8e   -> 1401ef8e  "├А┬Г├И┬Е├А┬Д`" (GhidraScript)  
+INFO  DispatchDump.java>   1401ef8c  JMP 0x1401ef93   -> 1401ef93  "┬Е├А┬Д`" (GhidraScript)  
+INFO  DispatchDump.java>   1401ef95  JZ 0x1401f1fb   -> 1401f1fb  "┬ЛM┬Н┬Е┬┤├╜├┐├┐j"P├и@z├╛├┐├ЗE├╝" (GhidraScript)  
+INFO  DispatchDump.java>   1401efaa  JNZ 0x1401efc6   -> 1401efc6  "├А┬Г├И┬Е├А┬Д" (GhidraScript)  
+INFO  DispatchDump.java>   1401efae  JZ 0x1401efc2   -> 1401efc2  "3├А├л├А┬Г├И┬Е├А┬Д" (GhidraScript)  
+INFO  DispatchDump.java>   1401efb6  JNZ 0x1401efc6   -> 1401efc6  "├А┬Г├И┬Е├А┬Д" (GhidraScript)  
+INFO  DispatchDump.java>   1401efc4  JMP 0x1401efcb   -> 1401efcb  "┬Е├А┬Д" (GhidraScript)  
+INFO  DispatchDump.java>   1401efcd  JZ 0x1401f1e5   -> 1401f1e5  "┬ЛM├и├зw├╛├┐┬ЛU├м┬Й┬В " (GhidraScript)  
+INFO  DispatchDump.java>   1401efe2  JNZ 0x1401effe   -> 1401effe  "├А┬Г├И┬Е├А┬Д├Д" (GhidraScript)  
+INFO  DispatchDump.java>   1401efe6  JZ 0x1401effa   -> 1401effa  "3├А├л├А┬Г├И┬Е├А┬Д├Д" (GhidraScript)  
+INFO  DispatchDump.java>   1401efee  JNZ 0x1401effe   -> 1401effe  "├А┬Г├И┬Е├А┬Д├Д" (GhidraScript)  
+INFO  DispatchDump.java>   1401effc  JMP 0x1401f003   -> 1401f003  "┬Е├А┬Д├Д" (GhidraScript)  
+INFO  DispatchDump.java>   1401f005  JZ 0x1401f1cf   -> 1401f1cf  "┬ЛM├и├╜w├╛├┐┬ЛU├м┬Й┬Вh&" (GhidraScript)  
+INFO  DispatchDump.java>   1401f01a  JNZ 0x1401f036   -> 1401f036  "├А┬Г├И┬Е├А┬Дv" (GhidraScript)  
+INFO  DispatchDump.java>   1401f01e  JZ 0x1401f032   -> 1401f032  "3├А├л├А┬Г├И┬Е├А┬Дv" (GhidraScript)  
+INFO  DispatchDump.java>   1401f026  JNZ 0x1401f036   -> 1401f036  "├А┬Г├И┬Е├А┬Дv" (GhidraScript)  
+INFO  DispatchDump.java>   1401f034  JMP 0x1401f03b   -> 1401f03b  "┬Е├А┬Дv" (GhidraScript)  
+INFO  DispatchDump.java>   1401f03d  JZ 0x1401f1b9   -> 1401f1b9  "┬ЛM├иx├╛├┐┬ЛU├м┬Й┬Вl&" (GhidraScript)  
+INFO  DispatchDump.java>   1401f052  JNZ 0x1401f06e   -> 1401f06e  "├А┬Г├И┬Е├А┬Д
+" (GhidraScript)  
+INFO  DispatchDump.java>   1401f056  JZ 0x1401f06a   -> 1401f06a  "3├А├л├А┬Г├И┬Е├А┬Д
+" (GhidraScript)  
+INFO  DispatchDump.java>   1401f05e  JNZ 0x1401f06e   -> 1401f06e  "├А┬Г├И┬Е├А┬Д
+" (GhidraScript)  
+INFO  DispatchDump.java>   1401f06c  JMP 0x1401f073   -> 1401f073  "┬Е├А┬Д
+" (GhidraScript)  
+INFO  DispatchDump.java>   1401f08a  JNZ 0x1401f0a6   -> 1401f0a6  "├А┬Г├И┬Е├А┬Д┬Ы" (GhidraScript)  
+INFO  DispatchDump.java>   1401f08e  JZ 0x1401f0a2   -> 1401f0a2  "3├А├л├А┬Г├И┬Е├А┬Д┬Ы" (GhidraScript)  
+INFO  DispatchDump.java>   1401f096  JNZ 0x1401f0a6   -> 1401f0a6  "├А┬Г├И┬Е├А┬Д┬Ы" (GhidraScript)  
+INFO  DispatchDump.java>   1401f0a4  JMP 0x1401f0ab   -> 1401f0ab  "┬Е├А┬Д┬Ы" (GhidraScript)  
+INFO  DispatchDump.java>   1401f0ad  JZ 0x1401f14e   -> 1401f14e  "┬ЛM┬Н┬Е┬м├╝├┐├┐j"P├и├нz├╛├┐├ЗE├╝" (GhidraScript)  
+INFO  DispatchDump.java>   1401f0c2  JNZ 0x1401f0de   -> 1401f0de  "├А┬Г├И┬Е├А┬Е├Р" (GhidraScript)  
+INFO  DispatchDump.java>   1401f0c6  JZ 0x1401f0da   -> 1401f0da  "3├А├л├А┬Г├И┬Е├А┬Е├Р" (GhidraScript)  
+INFO  DispatchDump.java>   1401f0ce  JNZ 0x1401f0de   -> 1401f0de  "├А┬Г├И┬Е├А┬Е├Р" (GhidraScript)  
+INFO  DispatchDump.java>   1401f0dc  JMP 0x1401f0e3   -> 1401f0e3  "┬Е├А┬Е├Р" (GhidraScript)  
+INFO  DispatchDump.java>   1401f0e5  JNZ 0x1401f2bb   -> 1401f2bb  "┬ЛE┬Л┬Р" (GhidraScript)  
+INFO  DispatchDump.java>   1401f0f7  CALL 0x14006c4c   -> 14006c4c  "WU┬Б├м" (GhidraScript)  
+INFO  DispatchDump.java>   1401f126  CALL 0x1404bc04   -> 1404bc04  "U┬Л├мj├┐h├║\d┬б" (GhidraScript)  
+INFO  DispatchDump.java>   1401f144  CALL 0x1404b1c0   -> 1404b1c0  "U┬Л├мj├┐h├Ь\d┬б" (GhidraScript)  
+INFO  DispatchDump.java>   1401f149  JMP 0x1401f2bb   -> 1401f2bb  "┬ЛE┬Л┬Р" (GhidraScript)  
+INFO  DispatchDump.java>   1401f15a  CALL 0x14006c4c   -> 14006c4c  "WU┬Б├м" (GhidraScript)  
+INFO  DispatchDump.java>   1401f183  JMP 0x1401f2bb   -> 1401f2bb  "┬ЛE┬Л┬Р" (GhidraScript)  
+INFO  DispatchDump.java>   1401f194  CALL 0x14006830   -> 14006830  "WVUS┬░" (GhidraScript)  
+INFO  DispatchDump.java>   1401f1a6  CALL 0x140162e4   -> 140162e4  "V├З$" (GhidraScript)  
+INFO  DispatchDump.java>   1401f1b4  JMP 0x1401f2bb   -> 1401f2bb  "┬ЛE┬Л┬Р" (GhidraScript)  
+INFO  DispatchDump.java>   1401f1bc  CALL 0x140069d4   -> 140069d4  "VS┬Б├м" (GhidraScript)  
+INFO  DispatchDump.java>   1401f1ca  JMP 0x1401f2bb   -> 1401f2bb  "┬ЛE┬Л┬Р" (GhidraScript)  
+INFO  DispatchDump.java>   1401f1d2  CALL 0x140069d4   -> 140069d4  "VS┬Б├м" (GhidraScript)  
+INFO  DispatchDump.java>   1401f1e0  JMP 0x1401f2bb   -> 1401f2bb  "┬ЛE┬Л┬Р" (GhidraScript)  
+INFO  DispatchDump.java>   1401f1e8  CALL 0x140069d4   -> 140069d4  "VS┬Б├м" (GhidraScript)  
+INFO  DispatchDump.java>   1401f1f6  JMP 0x1401f2bb   -> 1401f2bb  "┬ЛE┬Л┬Р" (GhidraScript)  
+INFO  DispatchDump.java>   1401f207  CALL 0x14006c4c   -> 14006c4c  "WU┬Б├м" (GhidraScript)  
+INFO  DispatchDump.java>   1401f230  JMP 0x1401f2bb   -> 1401f2bb  "┬ЛE┬Л┬Р" (GhidraScript)  
+INFO  DispatchDump.java>   1401f241  CALL 0x14006830   -> 14006830  "WVUS┬░" (GhidraScript)  
+INFO  DispatchDump.java>   1401f25c  JMP 0x1401f2bb   -> 1401f2bb  "┬ЛE┬Л┬Р" (GhidraScript)  
+INFO  DispatchDump.java>   1401f26a  CALL 0x14006830   -> 14006830  "WVUS┬░" (GhidraScript)  
+INFO  DispatchDump.java>   1401f281  JMP 0x1401f2bb   -> 1401f2bb  "┬ЛE┬Л┬Р" (GhidraScript)  
+INFO  DispatchDump.java>   1401f286  CALL 0x140069d4   -> 140069d4  "VS┬Б├м" (GhidraScript)  
+INFO  DispatchDump.java>   1401f298  JMP 0x1401f2bb   -> 1401f2bb  "┬ЛE┬Л┬Р" (GhidraScript)  
+INFO  DispatchDump.java>   1401f2a4  CALL 0x14006bf4   -> 14006bf4  "WS┬Л├╣┬Л\$┬Л├П├и├С├╜├┐├┐┬Й┬Л├П├и├И├╜├┐├┐┬ЙC┬Л├Г[_├В" (GhidraScript)  
+INFO  DispatchDump.java>   1401f2c6  JZ 0x1401ee64   -> 1401ee64  "┬ЛM┬Н┬Е┬а├║├┐├┐j" (GhidraScript)  
+INFO  DispatchDump.java>   1401f2dc  JZ 0x1401f2e5   -> 1401f2e5  "┬ЛE├м┬ЛU┬Н┬Э├Д├╛├┐├┐R┬НHL┬ЙM├ЬQh├мS├иV┬║" (GhidraScript)  
+INFO  DispatchDump.java>   1401f2ff  CALL 0x1406ad5a   -> 1406ad5a  "U┬Л├м┬Г├м ┬ЛEV┬ЙE├и┬ЙE├а┬НE├ЗE├мB" (GhidraScript)  
+INFO  DispatchDump.java>   1401f31f  JZ 0x1401f40f   -> 1401f40f  "3├А┬ЙE├Ш├й#├┐├┐├┐┬Р┬Р┬Р┬Л┬Б" (GhidraScript)  
+INFO  DispatchDump.java>   1401f337  CALL 0x14005504   -> 14005504  "WVUS┬Б├м" (GhidraScript)  
+INFO  DispatchDump.java>   1401f34f  JMP 0x1401f35a   -> 1401f35a  "┬ЛU├Ь┬ЛM├м┬Н┬Е┬а├║├┐├┐PR├и/├ж├┐├┐┬б┬╝┬С┬ЛU├м┬Н┬╡┬а├║├┐├┐┬Л┬И┬Ш" (GhidraScript)  
+INFO  DispatchDump.java>   1401f368  CALL 0x1401d99c   -> 1401d99c  "U┬Л├мj├┐h(Sd┬б" (GhidraScript)  
+INFO  DispatchDump.java>   1401f3a4  CALL 0x14021658   -> 14021658  "VU┬Л├▒┬Лl$┬Л┬О├а" (GhidraScript)  
+INFO  DispatchDump.java>   1401f3c4  CALL 0x140222d0   -> 140222d0  "WV┬Г├м┬Л├▒┬ЛD$┬ЛT$ ┬Н<" (GhidraScript)  
+INFO  DispatchDump.java>   1401f3cc  CALL 0x140196b4   -> 140196b4  "┬Л┬Б┬М" (GhidraScript)  
+INFO  DispatchDump.java>   1401f3e2  JNZ 0x1401f3e8   -> 1401f3e8  "┬╕" (GhidraScript)  
+INFO  DispatchDump.java>   1401f3e6  JMP 0x1401f3ed   -> 1401f3ed  "┬ЛU├м┬Л}├М┬Лu├Р┬Л]├Ф┬Й┬В├Р" (GhidraScript)  
+INFO  DispatchDump.java>   1401f414  JMP 0x1401f33c   -> 1401f33c  "┬ЛE├Ш┬ЛU├м┬Й┬В├░" (GhidraScript)  
+INFO  REPORT: Save succeeded for processed file: /Server.dll (HeadlessAnalyzer)  
+exit_code: 0

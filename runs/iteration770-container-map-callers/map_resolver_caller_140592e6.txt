@@ -1,0 +1,649 @@
+﻿command: headless Server.dll -noanalysis -postScript ListingAt.java 0x140592e6
+INFO  Using log config file: jar:file:/C:/Users/serfe/AppData/Local/ghidra_12.1.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\application.log (LoggingInitialization)  
+INFO  Loading user preferences: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (948 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: SHA1PRNG (SecureRandomFactory)  
+INFO  Trust manager disabled, cacerts have not been set (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (2725 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (20 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BSim\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SystemEmulation\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\8051\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FunctionID\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PyGhidra\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SwiftDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BytePatterns\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FileFormats\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Decompiler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\DecompilerDependent\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\GnuDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PDB\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\WildcardAssembler\ghidra_scripts
+    C:\re\zlato2re\tools\ghidra
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Base\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\MicrosoftCodeAnalyzer\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\DATA\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\PIC\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\Atmel\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\JVM\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\VersionTracking\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger-rmi-trace\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger\ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Opening existing project: C:\re\zlato2re\runtime\ghidra_proj\srv_p3 (HeadlessAnalyzer)  
+INFO  Opening project: C:\re\zlato2re\runtime\ghidra_proj\srv_p3 (HeadlessProject)  
+INFO  REPORT: Processing project file: /Server.dll (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: ListingAt.java '0x140592e6'  (HeadlessAnalyzer)  
+INFO  SCRIPT: C:\re\zlato2re\tools\ghidra\ListingAt.java (HeadlessAnalyzer)  
+INFO  ListingAt.java> target=140592e6 mem=true (GhidraScript)  
+INFO  ListingAt.java> function=140591b8 FUN_140591b8 body=[[140591b8, 14059f68]] (GhidraScript)  
+INFO  ListingAt.java> ### DECOMPILED ###
+
+/* WARNING: Removing unreachable block (ram,0x14059d57) */
+/* WARNING: Removing unreachable block (ram,0x14059efc) */
+/* WARNING: Removing unreachable block (ram,0x14059f10) */
+/* WARNING: Removing unreachable block (ram,0x14059f1a) */
+/* WARNING: Removing unreachable block (ram,0x14059f06) */
+/* WARNING: Removing unreachable block (ram,0x14059ef5) */
+/* WARNING: Removing unreachable block (ram,0x14059d4d) */
+
+undefined4 FUN_140591b8(void)
+
+{
+  byte *pbVar1;
+  byte bVar2;
+  char cVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  undefined4 uVar6;
+  undefined4 uVar7;
+  undefined4 uVar8;
+  undefined4 uVar9;
+  undefined4 uVar10;
+  undefined4 uVar11;
+  undefined4 uVar12;
+  undefined4 uVar13;
+  undefined4 uVar14;
+  undefined4 uVar15;
+  undefined4 uVar16;
+  int iVar17;
+  int iVar18;
+  int iVar19;
+  int iVar20;
+  int iVar21;
+  int iVar22;
+  int iVar23;
+  int iVar24;
+  int iVar25;
+  int iVar26;
+  int iVar27;
+  int iVar28;
+  undefined4 *puVar29;
+  int iVar30;
+  uint uVar31;
+  uint uVar32;
+  uint uVar33;
+  uint uVar34;
+  uint uVar35;
+  int *piVar36;
+  void *this;
+  undefined4 *puVar37;
+  uint uVar38;
+  char *pcVar39;
+  undefined4 *puVar40;
+  char *pcVar41;
+  void *pvStack000000e0;
+  undefined4 uStack000000f0;
+  undefined4 uStack000000f4;
+  undefined4 uStack000000f8;
+  undefined4 uStack000000fc;
+  undefined4 uStack00000100;
+  int iStack00000104;
+  int iStack00000108;
+  int iStack0000010c;
+  int iStack00000110;
+  int iStack00000114;
+  int iStack00000118;
+  int iStack0000011c;
+  int iStack00000120;
+  int iStack00000124;
+  int iStack00000128;
+  int iStack0000012c;
+  int iStack00000130;
+  int iStack00000134;
+  int iStack00000138;
+  int iStack0000013c;
+  int iStack00000140;
+  undefined4 uStack00000144;
+  int in_stack_00000148;
+  undefined4 in_stack_0000014c;
+  undefined4 uStack00000150;
+  undefined4 uStack00000154;
+  undefined4 uStack00000158;
+  undefined4 in_stack_0000015c;
+  int iStack00000160;
+  int iStack00000164;
+  int iStack00000168;
+  int iStack0000016c;
+  int iStack00000170;
+  int iStack00000174;
+  int iStack00000178;
+  int iStack0000017c;
+  int in_stack_00000180;
+  int in_stack_00000184;
+  int in_stack_00000188;
+  int in_stack_0000018c;
+  int in_stack_00000190;
+  int in_stack_00000194;
+  int in_stack_00000198;
+  int in_stack_0000019c;
+  undefined4 in_stack_000001a0;
+  undefined4 *puStack000001a4;
+  undefined **in_stack_000001a8;
+  int in_stack_00001e7c;
+  int in_stack_00001e94;
+  uint uStack_14;
+  
+  FUN_1406aa40();
+  if (in_stack_00001e94 != 0) {
+    uStack00000154 = 0;
+    iVar30 = (**(code **)(*DAT_14088e0c + 0x2c))();
+    if (iVar30 != 0) {
+      uStack00000154 = 0xffffffff;
+      uStack00000150 = in_stack_0000014c;
+      uStack00000158 = 1;
+      (**(code **)(*DAT_14088e14 + 0x18))();
+      puStack000001a4 = (undefined4 *)0x0;
+      iVar30 = FUN_14004f14((void *)(in_stack_00001e7c + 4),in_stack_00000148,&stack0x000001a4);
+      if (iVar30 == 0) {
+        uVar32 = *(uint *)(in_stack_00001e7c + 0x14);
+        if (uVar32 != 0) {
+          uVar31 = 0;
+          uVar38 = uVar32;
+LAB_14059c26:
+          if (uVar31 < uVar38) {
+            uVar33 = uVar31 >> 3;
+            uVar34 = 1 << ((byte)uVar31 & 7);
+            uVar35 = *(byte *)(uVar33 + *(int *)(in_stack_00001e7c + 0x18)) & uVar34;
+            if (uVar35 == 0) goto LAB_14059d3a;
+            if ((uVar38 <= uVar31) || (uVar35 == 0)) {
+              in_stack_000001a8 = &PTR_LAB_1408d770;
+              pcVar41 = s_Warning____Using_unused_element__1408dd68;
+              pcVar39 = &stack0x000001ac;
+              do {
+                cVar3 = *pcVar41;
+                pcVar41 = pcVar41 + 1;
+                *pcVar39 = cVar3;
+                pcVar39 = pcVar39 + 1;
+              } while (cVar3 != '\0');
+              __CxxThrowException_8(&stack0x000001a8,&DAT_140790b8);
+            }
+            iVar30 = uVar31 * 0x58;
+            piVar36 = (int *)(*(int *)(in_stack_00001e7c + 0x10) + iVar30);
+            if (*piVar36 != in_stack_00000148) goto LAB_14059d3a;
+            if ((*(uint *)(in_stack_00001e7c + 0x14) <= uVar31) ||
+               ((uVar34 & *(byte *)(uVar33 + *(int *)(in_stack_00001e7c + 0x18))) == 0)) {
+              pcVar41 = s_Warning____Using_unused_element__1408dd68;
+              pcVar39 = &stack0x000005b0;
+              do {
+                cVar3 = *pcVar41;
+                pcVar41 = pcVar41 + 1;
+                *pcVar39 = cVar3;
+                pcVar39 = pcVar39 + 1;
+              } while (cVar3 != '\0');
+              __CxxThrowException_8(&stack0x000005ac,&DAT_140790b8);
+              piVar36 = (int *)(*(int *)(in_stack_00001e7c + 0x10) + iVar30);
+            }
+            if (piVar36[1] != -1) goto LAB_14059d3a;
+            if ((*(uint *)(in_stack_00001e7c + 0x14) <= uVar31) ||
+               ((uVar34 & *(byte *)(uVar33 + *(int *)(in_stack_00001e7c + 0x18))) == 0)) {
+              pcVar41 = s_Warning____Using_unused_element__1408dd68;
+              pcVar39 = &stack0x000009b4;
+              do {
+                cVar3 = *pcVar41;
+                pcVar41 = pcVar41 + 1;
+                *pcVar39 = cVar3;
+                pcVar39 = pcVar39 + 1;
+              } while (cVar3 != '\0');
+              __CxxThrowException_8(&stack0x000009b0,&DAT_140790b8);
+              piVar36 = (int *)(*(int *)(in_stack_00001e7c + 0x10) + iVar30);
+            }
+            iStack00000160 = piVar36[5];
+            iStack00000164 = piVar36[6];
+            iStack00000168 = piVar36[7];
+            iStack0000016c = piVar36[8];
+            iStack00000170 = piVar36[9];
+            iStack00000174 = piVar36[10];
+            iStack00000178 = piVar36[0xb];
+            iStack0000017c = piVar36[0xc];
+            if ((*(uint *)(in_stack_00001e7c + 0x14) <= uVar31) ||
+               ((uVar34 & *(byte *)(uVar33 + *(int *)(in_stack_00001e7c + 0x18))) == 0)) {
+              pcVar41 = s_Warning____Using_unused_element__1408dd68;
+              pcVar39 = &stack0x00000db8;
+              do {
+                cVar3 = *pcVar41;
+                pcVar41 = pcVar41 + 1;
+                *pcVar39 = cVar3;
+                pcVar39 = pcVar39 + 1;
+              } while (cVar3 != '\0');
+              __CxxThrowException_8(&stack0x00000db4,&DAT_140790b8);
+            }
+            uStack00000158 =
+                 *(undefined4 *)(*(int *)(in_stack_00001e7c + 0x10) + 0xc + uVar31 * 0x58);
+            if ((*(uint *)(in_stack_00001e7c + 0x14) <= uVar31) ||
+               ((uVar34 & *(byte *)(uVar33 + *(int *)(in_stack_00001e7c + 0x18))) == 0)) {
+              pcVar41 = s_Warning____Using_unused_element__1408dd68;
+              pcVar39 = &stack0x000011bc;
+              do {
+                cVar3 = *pcVar41;
+                pcVar41 = pcVar41 + 1;
+                *pcVar39 = cVar3;
+                pcVar39 = pcVar39 + 1;
+              } while (cVar3 != '\0');
+              __CxxThrowException_8(&stack0x000011b8,&DAT_140790b8);
+            }
+            in_stack_000001a0 =
+                 *(undefined4 *)(*(int *)(in_stack_00001e7c + 0x10) + 0x54 + uVar31 * 0x58);
+            goto LAB_140592c8;
+          }
+LAB_14059d3a:
+          uVar31 = uVar31 + 1;
+          if (uVar31 < uVar32) goto LAB_14059c23;
+        }
+        iStack00000160 = in_stack_00000180;
+        iStack00000164 = in_stack_00000184;
+        iStack00000168 = in_stack_00000188;
+        iStack0000016c = in_stack_0000018c;
+        iStack00000170 = in_stack_00000190;
+        iStack00000174 = in_stack_00000194;
+        iStack00000178 = in_stack_00000198;
+        iStack0000017c = in_stack_0000019c;
+      }
+      else {
+        iStack00000160 = *(int *)((int)puStack000001a4 + 0x14);
+        iStack00000164 = *(int *)((int)puStack000001a4 + 0x18);
+        iStack00000168 = *(int *)((int)puStack000001a4 + 0x1c);
+        iStack0000016c = *(int *)((int)puStack000001a4 + 0x20);
+        iStack00000170 = *(int *)((int)puStack000001a4 + 0x24);
+        iStack00000174 = *(int *)((int)puStack000001a4 + 0x28);
+        iStack00000178 = *(int *)((int)puStack000001a4 + 0x2c);
+        iStack0000017c = *(int *)((int)puStack000001a4 + 0x30);
+        uStack00000158 = *(undefined4 *)((int)puStack000001a4 + 0xc);
+        in_stack_000001a0 = *(undefined4 *)((int)puStack000001a4 + 0x54);
+      }
+LAB_140592c8:
+      this = (void *)(in_stack_00001e7c + 0xc);
+      puStack000001a4 = (undefined4 *)0x0;
+      iVar30 = FUN_14004f14((void *)(in_stack_00001e7c + 4),in_stack_00000148,&stack0x000001a4);
+      puVar37 = puStack000001a4;
+      if (iVar30 != 0) {
+        uVar32 = puStack000001a4[1];
+        uVar38 = 0;
+        if (uVar32 != 0) {
+          iVar30 = 0;
+          puVar29 = puStack000001a4;
+          do {
+            if (*(int *)(iVar30 + 0x60 + (int)puVar37) == 0) {
+              uVar4 = puVar29[0x16];
+              uVar5 = puVar29[0x17];
+              uVar6 = puVar29[0x19];
+              uVar7 = puVar29[0x1a];
+              uVar8 = puVar29[0x1b];
+              uVar9 = puVar29[0x1c];
+              uVar10 = puVar29[0x1d];
+              uVar11 = puVar29[0x1e];
+              uVar12 = puVar29[0x1f];
+              uVar13 = puVar29[0x20];
+              uVar14 = puVar29[0x21];
+              uVar15 = puVar29[0x22];
+              uVar16 = puVar29[0x2b];
+              uStack_14 = *(uint *)(in_stack_00001e7c + 0x14);
+              uVar35 = uStack_14 + 7 >> 3;
+              uVar31 = 0;
+              if (uVar35 != 0) {
+                do {
+                  bVar2 = *(byte *)(*(int *)(in_stack_00001e7c + 0x18) + uVar31);
+                  uVar34 = (uint)bVar2;
+                  if (uVar34 != 0xff) {
+                    uStack_14 = uVar31 << 3;
+                    if ((bVar2 & 1) != 0) {
+                      do {
+                        uVar34 = uVar34 >> 1;
+                        uStack_14 = uStack_14 + 1;
+                      } while ((uVar34 & 1) != 0);
+                    }
+                    break;
+                  }
+                  uVar31 = uVar31 + 1;
+                } while (uVar31 < uVar35);
+              }
+              if (*(uint *)(in_stack_00001e7c + 0x14) <= uStack_14) {
+                FUN_1405abec(this,uStack_14 + 10);
+              }
+              pbVar1 = (byte *)((uStack_14 >> 3) + *(int *)(in_stack_00001e7c + 0x18));
+              *pbVar1 = *pbVar1 | (byte)(1 << ((byte)uStack_14 & 7));
+              puVar40 = (undefined4 *)(uStack_14 * 0x58 + *(int *)(in_stack_00001e7c + 0x10));
+              *puVar40 = uVar4;
+              puVar40[1] = uVar5;
+              puVar40[2] = 1;
+              puVar40[3] = uVar6;
+              puVar40[4] = uVar7;
+              puVar40[5] = uVar8;
+              puVar40[6] = uVar9;
+              puVar40[7] = uVar10;
+              puVar40[8] = uVar11;
+              puVar40[9] = uVar12;
+              puVar40[10] = uVar13;
+              puVar40[0xb] = uVar14;
+              puVar40[0xc] = uVar15;
+              puVar40[0xd] = in_stack_00000180;
+              puVar40[0xe] = in_stack_00000184;
+              puVar40[0xf] = in_stack_00000188;
+              puVar40[0x10] = in_stack_0000018c;
+              puVar40[0x11] = in_stack_00000190;
+              puVar40[0x12] = in_stack_00000194;
+              puVar40[0x13] = in_stack_00000198;
+              puVar40[0x14] = in_stack_0000019c;
+              puVar40[0x15] = uVar16;
+            }
+            iVar30 = iVar30 + 0x58;
+            uVar38 = uVar38 + 1;
+            puVar29 = puVar29 + 0x16;
+          } while (uVar38 < uVar32);
+        }
+      }
+      uVar32 = FUN_14030f98((int)this);
+      uVar38 = 0;
+      if (uVar32 == 0) {
+        uVar31 = *(uint *)(in_stack_00001e7c + 0x14);
+      }
+      else {
+        uVar31 = *(uint *)(in_stack_00001e7c + 0x14);
+        do {
+          if (uVar38 < uVar31) {
+            uVar34 = 1 << ((byte)uVar38 & 7);
+            uVar35 = *(byte *)((uVar38 >> 3) + *(int *)(in_stack_00001e7c + 0x18)) & uVar34;
+            if (uVar35 != 0) {
+              if ((uVar31 <= uVar38) || (uVar35 == 0)) {
+                pcVar41 = s_Warning____Using_unused_element__1408dd68;
+                pcVar39 = &stack0x00001618;
+                do {
+                  cVar3 = *pcVar41;
+                  pcVar41 = pcVar41 + 1;
+                  *pcVar39 = cVar3;
+                  pcVar39 = pcVar39 + 1;
+                } while (cVar3 != '\0');
+                __CxxThrowException_8(&stack0x00001614,&DAT_140790b8);
+                uVar31 = *(uint *)(in_stack_00001e7c + 0x14);
+              }
+              piVar36 = (int *)(*(int *)(in_stack_00001e7c + 0x10) + uVar38 * 0x58);
+              if (*piVar36 == in_stack_00000148) {
+                if ((uVar31 <= uVar38) ||
+                   ((uVar34 & *(byte *)((uVar38 >> 3) + *(int *)(in_stack_00001e7c + 0x18))) == 0))
+                {
+                  pcVar41 = s_Warning____Using_unused_element__1408dd68;
+                  pcVar39 = &stack0x00001a1c;
+                  do {
+                    cVar3 = *pcVar41;
+                    pcVar41 = pcVar41 + 1;
+                    *pcVar39 = cVar3;
+                    pcVar39 = pcVar39 + 1;
+                  } while (cVar3 != '\0');
+                  __CxxThrowException_8(&stack0x00001a18,&DAT_140790b8);
+                  piVar36 = (int *)(*(int *)(in_stack_00001e7c + 0x10) + uVar38 * 0x58);
+                }
+                iVar30 = *piVar36;
+                iVar17 = piVar36[1];
+                iVar18 = piVar36[3];
+                iVar19 = piVar36[4];
+                iVar20 = piVar36[5];
+                iVar21 = piVar36[6];
+                iVar22 = piVar36[7];
+                iVar23 = piVar36[8];
+                iVar24 = piVar36[9];
+                iVar25 = piVar36[10];
+                iVar26 = piVar36[0xb];
+                iVar27 = piVar36[0xc];
+                iVar28 = piVar36[0x15];
+                uVar31 = *(uint *)(in_stack_00001e7c + 0x14);
+                uVar35 = uVar31 + 7 >> 3;
+                uVar34 = 0;
+                if (uVar35 != 0) {
+                  do {
+                    bVar2 = *(byte *)(*(int *)(in_stack_00001e7c + 0x18) + uVar34);
+                    uVar33 = (uint)bVar2;
+                    if (uVar33 != 0xff) {
+                      uVar31 = uVar34 << 3;
+                      if ((bVar2 & 1) != 0) {
+                        do {
+                          uVar33 = uVar33 >> 1;
+                          uVar31 = uVar31 + 1;
+                        } while ((uVar33 & 1) != 0);
+                      }
+                      break;
+                    }
+                    uVar34 = uVar34 + 1;
+                  } while (uVar34 < uVar35);
+                }
+                if (*(uint *)(in_stack_00001e7c + 0x14) <= uVar31) {
+                  FUN_1405abec(this,uVar31 + 10);
+                }
+                pbVar1 = (byte *)((uVar31 >> 3) + *(int *)(in_stack_00001e7c + 0x18));
+                *pbVar1 = *pbVar1 | (byte)(1 << ((byte)uVar31 & 7));
+                piVar36 = (int *)(uVar31 * 0x58 + *(int *)(in_stack_00001e7c + 0x10));
+                *piVar36 = iVar30;
+                piVar36[1] = iVar17;
+                piVar36[2] = 1;
+                piVar36[3] = iVar18;
+                piVar36[4] = iVar19;
+                piVar36[5] = iVar20;
+                piVar36[6] = iVar21;
+                piVar36[7] = iVar22;
+                piVar36[8] = iVar23;
+                piVar36[9] = iVar24;
+                piVar36[10] = iVar25;
+                piVar36[0xb] = iVar26;
+                piVar36[0xc] = iVar27;
+                piVar36[0xd] = in_stack_00000180;
+                piVar36[0xe] = in_stack_00000184;
+                piVar36[0xf] = in_stack_00000188;
+                piVar36[0x10] = in_stack_0000018c;
+                piVar36[0x11] = in_stack_00000190;
+                piVar36[0x12] = in_stack_00000194;
+                piVar36[0x13] = in_stack_00000198;
+                piVar36[0x14] = in_stack_0000019c;
+                piVar36[0x15] = iVar28;
+                uVar31 = *(uint *)(in_stack_00001e7c + 0x14);
+              }
+            }
+          }
+          uVar38 = uVar38 + 1;
+        } while (uVar38 < uVar32);
+      }
+      uVar38 = uVar31 + 7 >> 3;
+      uVar32 = 0;
+      if (uVar38 != 0) {
+        do {
+          bVar2 = *(byte *)(*(int *)(in_stack_00001e7c + 0x18) + uVar32);
+          uVar35 = (uint)bVar2;
+          if (uVar35 != 0xff) {
+            uVar31 = uVar32 << 3;
+            if ((bVar2 & 1) != 0) {
+              do {
+                uVar35 = uVar35 >> 1;
+                uVar31 = uVar31 + 1;
+              } while ((uVar35 & 1) != 0);
+            }
+            break;
+          }
+          uVar32 = uVar32 + 1;
+        } while (uVar32 < uVar38);
+      }
+      uStack000000f0 = in_stack_0000014c;
+      uStack000000f4 = uStack00000150;
+      uStack000000f8 = uStack00000154;
+      uStack000000fc = uStack00000158;
+      uStack00000100 = in_stack_0000015c;
+      iStack00000104 = iStack00000160;
+      iStack00000108 = iStack00000164;
+      iStack0000010c = iStack00000168;
+      iStack00000110 = iStack0000016c;
+      iStack00000114 = iStack00000170;
+      iStack00000118 = iStack00000174;
+      iStack0000011c = iStack00000178;
+      iStack00000120 = iStack0000017c;
+      iStack00000124 = in_stack_00000180;
+      iStack00000128 = in_stack_00000184;
+      iStack0000012c = in_stack_00000188;
+      iStack00000130 = in_stack_0000018c;
+      iStack00000134 = in_stack_00000190;
+      iStack00000138 = in_stack_00000194;
+      iStack0000013c = in_stack_00000198;
+      iStack00000140 = in_stack_0000019c;
+      uStack00000144 = in_stack_000001a0;
+      pvStack000000e0 = this;
+      if (*(uint *)(in_stack_00001e7c + 0x14) <= uVar31) {
+        FUN_1405abec(this,uVar31 + 10);
+      }
+      pbVar1 = (byte *)((uVar31 >> 3) + *(int *)((int)pvStack000000e0 + 0xc));
+      *pbVar1 = *pbVar1 | (byte)(1 << ((byte)uVar31 & 7));
+      puVar37 = (undefined4 *)(uVar31 * 0x58 + *(int *)((int)pvStack000000e0 + 4));
+      *puVar37 = uStack000000f0;
+      puVar37[1] = uStack000000f4;
+      puVar37[2] = uStack000000f8;
+      puVar37[3] = uStack000000fc;
+      puVar37[4] = uStack00000100;
+      puVar37[5] = iStack00000104;
+      puVar37[6] = iStack00000108;
+      puVar37[7] = iStack0000010c;
+      puVar37[8] = iStack00000110;
+      puVar37[9] = iStack00000114;
+      puVar37[10] = iStack00000118;
+      puVar37[0xb] = iStack0000011c;
+      puVar37[0xc] = iStack00000120;
+      puVar37[0xd] = iStack00000124;
+      puVar37[0xe] = iStack00000128;
+      puVar37[0xf] = iStack0000012c;
+      puVar37[0x10] = iStack00000130;
+      puVar37[0x11] = iStack00000134;
+      puVar37[0x12] = iStack00000138;
+      puVar37[0x13] = iStack0000013c;
+      puVar37[0x14] = iStack00000140;
+      puVar37[0x15] = uStack00000144;
+      return 1;
+    }
+  }
+  return 0;
+LAB_14059c23:
+  uVar38 = *(uint *)(in_stack_00001e7c + 0x14);
+  goto LAB_14059c26;
+}
+
+ (GhidraScript)  
+INFO  ListingAt.java> 140592e6  CALL 0x14004f14 (GhidraScript)  
+INFO  ListingAt.java> 140592eb  TEST EAX,EAX (GhidraScript)  
+INFO  ListingAt.java> 140592ed  JZ 0x14059637 (GhidraScript)  
+INFO  ListingAt.java> 140592f3  MOV EDX,dword ptr [ESP + 0x1c4] (GhidraScript)  
+INFO  ListingAt.java> 140592fa  MOV EAX,dword ptr [EDX + 0x4] (GhidraScript)  
+INFO  ListingAt.java> 140592fd  XOR ESI,ESI (GhidraScript)  
+INFO  ListingAt.java> 140592ff  TEST EAX,EAX (GhidraScript)  
+INFO  ListingAt.java> 14059301  JBE 0x14059637 (GhidraScript)  
+INFO  ListingAt.java> 14059307  MOV dword ptr [ESP + 0x4],EAX (GhidraScript)  
+INFO  ListingAt.java> 1405930b  MOV dword ptr [ESP],EDX (GhidraScript)  
+INFO  ListingAt.java> 1405930e  MOV dword ptr [ESP + 0x8],EBP (GhidraScript)  
+INFO  ListingAt.java> 14059312  LEA EBX,[ESI + ESI*0x1] (GhidraScript)  
+INFO  ListingAt.java> 14059315  ADD EBX,EBX (GhidraScript)  
+INFO  ListingAt.java> 14059317  SUB EBX,ESI (GhidraScript)  
+INFO  ListingAt.java> 14059319  ADD EBX,EBX (GhidraScript)  
+INFO  ListingAt.java> 1405931b  ADD EBX,EBX (GhidraScript)  
+INFO  ListingAt.java> 1405931d  SUB EBX,ESI (GhidraScript)  
+INFO  ListingAt.java> 1405931f  ADD EBX,EBX (GhidraScript)  
+INFO  ListingAt.java> 14059321  ADD EBX,EBX (GhidraScript)  
+INFO  ListingAt.java> 14059323  ADD EBX,EBX (GhidraScript)  
+INFO  ListingAt.java> 14059325  LEA EDI,[ESI + ESI*0x1] (GhidraScript)  
+INFO  ListingAt.java> 14059328  ADD EDI,EDI (GhidraScript)  
+INFO  ListingAt.java> 1405932a  SUB EDI,ESI (GhidraScript)  
+INFO  ListingAt.java> 1405932c  ADD EDI,EDI (GhidraScript)  
+INFO  ListingAt.java> 1405932e  ADD EDI,EDI (GhidraScript)  
+INFO  ListingAt.java> 14059330  SUB EDI,ESI (GhidraScript)  
+INFO  ListingAt.java> 14059332  LEA ECX,[EDI + EDI*0x1] (GhidraScript)  
+INFO  ListingAt.java> 14059335  ADD ECX,ECX (GhidraScript)  
+INFO  ListingAt.java> 14059337  LEA EDI,[ECX + EDI*0x4 + 0x58] (GhidraScript)  
+INFO  ListingAt.java> 1405933b  ADD EDI,EDX (GhidraScript)  
+INFO  ListingAt.java> 1405933d  MOV EAX,dword ptr [ESP] (GhidraScript)  
+INFO  ListingAt.java> 14059340  MOV EDX,dword ptr [EBX + EAX*0x1 + 0x60] (GhidraScript)  
+INFO  ListingAt.java> 14059344  TEST EDX,EDX (GhidraScript)  
+INFO  ListingAt.java> 14059346  JNZ 0x1405961e (GhidraScript)  
+INFO  ListingAt.java> 1405934c  LEA EAX,[ESP + 0x15dc] (GhidraScript)  
+INFO  ListingAt.java> 14059353  MOV EDX,dword ptr [EDI] (GhidraScript)  
+INFO  ListingAt.java> 14059355  MOV ECX,dword ptr [EDI + 0x4] (GhidraScript)  
+INFO  ListingAt.java> 14059358  MOV EBP,dword ptr [EDI + 0x8] (GhidraScript)  
+INFO  ListingAt.java> 1405935b  MOV dword ptr [EAX],EDX (GhidraScript)  
+INFO  ListingAt.java> 1405935d  MOV EDX,dword ptr [EDI + 0xc] (GhidraScript)  
+INFO  ListingAt.java> 14059360  MOV dword ptr [EAX + 0x4],ECX (GhidraScript)  
+INFO  ListingAt.java> 14059363  MOV dword ptr [EAX + 0x8],EBP (GhidraScript)  
+INFO  ListingAt.java> 14059366  MOV dword ptr [EAX + 0xc],EDX (GhidraScript)  
+INFO  ListingAt.java> 14059369  MOV EDX,dword ptr [EDI + 0x10] (GhidraScript)  
+INFO  ListingAt.java> 1405936c  MOV dword ptr [EAX + 0x10],EDX (GhidraScript)  
+INFO  ListingAt.java> 1405936f  MOV EDX,dword ptr [EDI + 0x14] (GhidraScript)  
+INFO  ListingAt.java> 14059372  MOV dword ptr [EAX + 0x14],EDX (GhidraScript)  
+INFO  ListingAt.java> 14059375  MOV EDX,dword ptr [EDI + 0x18] (GhidraScript)  
+INFO  ListingAt.java> 14059378  MOV dword ptr [EAX + 0x18],EDX (GhidraScript)  
+INFO  ListingAt.java> 1405937b  MOV EDX,dword ptr [EDI + 0x1c] (GhidraScript)  
+INFO  ListingAt.java> 1405937e  MOV dword ptr [EAX + 0x1c],EDX (GhidraScript)  
+INFO  ListingAt.java> 14059381  MOV EDX,dword ptr [EDI + 0x20] (GhidraScript)  
+INFO  ListingAt.java> 14059384  MOV dword ptr [EAX + 0x20],EDX (GhidraScript)  
+INFO  ListingAt.java> 14059387  MOV EDX,dword ptr [EDI + 0x24] (GhidraScript)  
+INFO  ListingAt.java> 1405938a  MOV dword ptr [EAX + 0x24],EDX (GhidraScript)  
+INFO  ListingAt.java> 1405938d  MOV EDX,dword ptr [EDI + 0x28] (GhidraScript)  
+INFO  ListingAt.java> 14059390  MOV dword ptr [EAX + 0x28],EDX (GhidraScript)  
+INFO  ListingAt.java> 14059393  MOV EDX,dword ptr [EDI + 0x2c] (GhidraScript)  
+INFO  ListingAt.java> 14059396  MOV dword ptr [EAX + 0x2c],EDX (GhidraScript)  
+INFO  ListingAt.java> 14059399  MOV EDX,dword ptr [EDI + 0x30] (GhidraScript)  
+INFO  ListingAt.java> 1405939c  MOV dword ptr [EAX + 0x30],EDX (GhidraScript)  
+INFO  ListingAt.java> 1405939f  MOV EDX,dword ptr [EDI + 0x34] (GhidraScript)  
+INFO  ListingAt.java> 140593a2  MOV dword ptr [EAX + 0x34],EDX (GhidraScript)  
+INFO  ListingAt.java> 140593a5  MOV EDX,dword ptr [EDI + 0x38] (GhidraScript)  
+INFO  ListingAt.java> 140593a8  MOV dword ptr [EAX + 0x38],EDX (GhidraScript)  
+INFO  ListingAt.java> 140593ab  MOV EDX,dword ptr [EDI + 0x3c] (GhidraScript)  
+INFO  ListingAt.java> 140593ae  MOV dword ptr [EAX + 0x3c],EDX (GhidraScript)  
+INFO  ListingAt.java> 140593b1  MOV EDX,dword ptr [EDI + 0x40] (GhidraScript)  
+INFO  ListingAt.java> 140593b4  MOV dword ptr [EAX + 0x40],EDX (GhidraScript)  
+INFO  ListingAt.java> 140593b7  MOV EDX,dword ptr [EDI + 0x44] (GhidraScript)  
+INFO  ListingAt.java> 140593ba  MOV dword ptr [EAX + 0x44],EDX (GhidraScript)  
+INFO  ListingAt.java> 140593bd  MOV EDX,dword ptr [EDI + 0x48] (GhidraScript)  
+INFO  ListingAt.java> 140593c0  MOV dword ptr [EAX + 0x48],EDX (GhidraScript)  
+INFO  ListingAt.java> 140593c3  MOV EDX,dword ptr [EDI + 0x4c] (GhidraScript)  
+INFO  ListingAt.java> 140593c6  MOV dword ptr [EAX + 0x4c],EDX (GhidraScript)  
+INFO  ListingAt.java> 140593c9  MOV EDX,dword ptr [EDI + 0x50] (GhidraScript)  
+INFO  ListingAt.java> 140593cc  MOV dword ptr [EAX + 0x50],EDX (GhidraScript)  
+INFO  ListingAt.java> 140593cf  MOV EDX,dword ptr [EDI + 0x54] (GhidraScript)  
+INFO  ListingAt.java> 140593d2  MOV dword ptr [EAX + 0x54],EDX (GhidraScript)  
+INFO  ListingAt.java> 140593d5  MOV EAX,dword ptr [ESP + 0x1a0] (GhidraScript)  
+INFO  ListingAt.java> 140593dc  MOV EDX,dword ptr [ESP + 0x1a4] (GhidraScript)  
+INFO  ListingAt.java> 140593e3  MOV ECX,dword ptr [ESP + 0x1a8] (GhidraScript)  
+INFO  ListingAt.java> 140593ea  MOV EBP,dword ptr [ESP + 0x1ac] (GhidraScript)  
+INFO  ListingAt.java> 140593f1  MOV dword ptr [ESP + 0x1610],EAX (GhidraScript)  
+INFO  ListingAt.java> 140593f8  MOV EAX,dword ptr [ESP + 0x1b0] (GhidraScript)  
+INFO  ListingAt.java> 140593ff  MOV dword ptr [ESP + 0x15e4],0x1 (GhidraScript)  
+INFO  ListingAt.java> 1405940a  MOV dword ptr [ESP + 0x1614],EDX (GhidraScript)  
+INFO  ListingAt.java> 14059411  MOV dword ptr [ESP + 0x1618],ECX (GhidraScript)  
+INFO  ListingAt.java> 14059418  MOV dword ptr [ESP + 0x161c],EBP (GhidraScript)  
+INFO  ListingAt.java> 1405941f  MOV dword ptr [ESP + 0x1620],EAX (GhidraScript)  
+INFO  ListingAt.java> 14059426  MOV EAX,dword ptr [ESP + 0x1b4] (GhidraScript)  
+INFO  ListingAt.java> 1405942d  MOV dword ptr [ESP + 0x1624],EAX (GhidraScript)  
+INFO  ListingAt.java> 14059434  MOV EAX,dword ptr [ESP + 0x1b8] (GhidraScript)  
+INFO  ListingAt.java> 1405943b  MOV dword ptr [ESP + 0x1628],EAX (GhidraScript)  
+INFO  ListingAt.java> 14059442  MOV EAX,dword ptr [ESP + 0x1bc] (GhidraScript)  
+INFO  ListingAt.java> 14059449  MOV dword ptr [ESP + 0x162c],EAX (GhidraScript)  
+INFO  ListingAt.java> 14059450  MOV EAX,dword ptr [ESP + 0x8] (GhidraScript)  
+INFO  ListingAt.java> 14059454  MOV EAX,dword ptr [EAX + 0x8] (GhidraScript)  
+INFO  ListingAt.java> 14059457  LEA EDX,[EAX + 0x7] (GhidraScript)  
+INFO  ListingAt.java> 1405945a  SHR EDX,0x3 (GhidraScript)  
+INFO  REPORT: Save succeeded for processed file: /Server.dll (HeadlessAnalyzer)  
+exit_code: 0

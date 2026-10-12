@@ -1,0 +1,394 @@
+﻿command: headless Server.dll -noanalysis -postScript ListingAt.java 0x14004d00
+INFO  Using log config file: jar:file:/C:/Users/serfe/AppData/Local/ghidra_12.1.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\application.log (LoggingInitialization)  
+INFO  Loading user preferences: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (964 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: SHA1PRNG (SecureRandomFactory)  
+INFO  Trust manager disabled, cacerts have not been set (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (2778 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (20 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BSim\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SystemEmulation\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\8051\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FunctionID\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PyGhidra\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SwiftDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BytePatterns\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FileFormats\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Decompiler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\DecompilerDependent\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\GnuDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PDB\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\WildcardAssembler\ghidra_scripts
+    C:\re\zlato2re\tools\ghidra
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Base\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\MicrosoftCodeAnalyzer\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\DATA\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\PIC\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\Atmel\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\JVM\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\VersionTracking\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger-rmi-trace\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger\ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Opening existing project: C:\re\zlato2re\runtime\ghidra_proj\srv_p3 (HeadlessAnalyzer)  
+INFO  Opening project: C:\re\zlato2re\runtime\ghidra_proj\srv_p3 (HeadlessProject)  
+INFO  REPORT: Processing project file: /Server.dll (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: ListingAt.java '0x14004d00'  (HeadlessAnalyzer)  
+INFO  SCRIPT: C:\re\zlato2re\tools\ghidra\ListingAt.java (HeadlessAnalyzer)  
+INFO  ListingAt.java> target=14004d00 mem=true (GhidraScript)  
+INFO  ListingAt.java> function=14004d00 FUN_14004d00 body=[[14004d00, 14004f13]] (GhidraScript)  
+INFO  ListingAt.java> xref 1404bc6e type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 1405894c type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042524 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 1404254e type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042578 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 140425a2 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 140425cc type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 140425f6 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042620 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 1404264a type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042674 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 1404269e type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 140426c8 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 140426f2 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 1404271c type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042746 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042770 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 1404279a type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 140427c4 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 140427ee type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042818 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042842 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 1404286c type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042896 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 140428c0 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 140428ea type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042914 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 1404293e type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042968 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042992 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 140429bc type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 140429e6 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042a10 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042a3a type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042a64 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042a8e type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042ab8 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042ae2 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042b0c type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042b36 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042b60 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042b8a type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042bb4 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042bde type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042c08 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042c32 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042c5c type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042c86 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042cb0 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042cda type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042d04 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042d2e type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042d58 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042d82 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042dac type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042dd6 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042e00 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042e2a type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042e54 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042e7e type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042ea8 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042ed2 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042efc type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042f26 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042f50 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042f7a type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 14042fa4 type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> xref 1405aa3b type=UNCONDITIONAL_CALL operand=0 (GhidraScript)  
+INFO  ListingAt.java>   CALL 0x14004d00 (GhidraScript)  
+INFO  ListingAt.java> ### DECOMPILED ###
+
+void __thiscall FUN_14004d00(void *this,uint param_1,undefined4 param_2)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  uint uVar4;
+  uint uVar5;
+  undefined4 unaff_ESI;
+  undefined4 *puVar6;
+  undefined4 unaff_EDI;
+  undefined4 *puVar7;
+  uint uVar8;
+  uint local_14;
+  
+  if (*(int *)((int)this + 4) == 0) {
+    puVar3 = (undefined4 *)(**(code **)(*DAT_14088e24 + 4))(8,0,0);
+    *(undefined4 **)((int)this + 4) = puVar3;
+    *puVar3 = unaff_ESI;
+    *(undefined4 *)(*(int *)((int)this + 4) + 4) = unaff_EDI;
+    *(undefined4 *)this = 1;
+    return;
+  }
+  local_14 = 0;
+  iVar1 = FUN_14004a20(this,param_1,&local_14);
+  if (iVar1 != 0) {
+    *(undefined4 *)(*(int *)((int)this + 4) + 4 + local_14 * 8) = param_2;
+    return;
+  }
+  uVar8 = *(uint *)this;
+  uVar4 = 0;
+  uVar5 = uVar4;
+  if (uVar8 == 0) {
+    iVar1 = 0;
+  }
+  else {
+    if (uVar8 < 6) {
+      iVar2 = *(int *)((int)this + 4);
+    }
+    else {
+      iVar2 = *(int *)((int)this + 4);
+      do {
+        iVar1 = uVar4 << 3;
+        uVar5 = uVar4;
+        if (param_1 < *(uint *)(iVar2 + uVar4 * 8)) goto LAB_14004ddd;
+        uVar5 = uVar4 + 1;
+        iVar1 = uVar5 * 8;
+        if (param_1 < *(uint *)(iVar2 + uVar5 * 8)) goto LAB_14004ddd;
+        uVar5 = uVar4 + 2;
+        iVar1 = uVar5 * 8;
+        if (param_1 < *(uint *)(iVar2 + uVar5 * 8)) goto LAB_14004ddd;
+        uVar5 = uVar4 + 3;
+        iVar1 = uVar5 * 8;
+        if (param_1 < *(uint *)(iVar2 + uVar5 * 8)) goto LAB_14004ddd;
+        uVar5 = uVar4 + 4;
+        iVar1 = uVar5 * 8;
+        if (param_1 < *(uint *)(iVar2 + uVar5 * 8)) goto LAB_14004ddd;
+        uVar4 = uVar4 + 5;
+        uVar5 = uVar4;
+      } while (uVar4 <= uVar8 - 6);
+    }
+    do {
+      iVar1 = uVar5 << 3;
+      if (param_1 < *(uint *)(iVar2 + uVar5 * 8)) goto LAB_14004ddd;
+      uVar5 = uVar5 + 1;
+    } while (uVar5 < uVar8);
+    iVar1 = uVar5 * 8;
+  }
+LAB_14004ddd:
+  uVar8 = uVar8 * 8 + 8;
+  puVar3 = (undefined4 *)(**(code **)(*DAT_14088e24 + 4))(uVar8,0,0,iVar1);
+  if (uVar5 != 0) {
+    puVar6 = *(undefined4 **)((int)this + 4);
+    puVar7 = puVar3;
+    for (uVar4 = uVar8 >> 2; uVar4 != 0; uVar4 = uVar4 - 1) {
+      *puVar7 = *puVar6;
+      puVar6 = puVar6 + 1;
+      puVar7 = puVar7 + 1;
+    }
+    for (uVar4 = uVar8 & 3; uVar4 != 0; uVar4 = uVar4 - 1) {
+      *(undefined1 *)puVar7 = *(undefined1 *)puVar6;
+      puVar6 = (undefined4 *)((int)puVar6 + 1);
+      puVar7 = (undefined4 *)((int)puVar7 + 1);
+    }
+  }
+  if (uVar5 < *(uint *)this) {
+    puVar6 = (undefined4 *)(*(int *)((int)this + 4) + uVar8);
+    puVar7 = (undefined4 *)(uVar8 + 8 + (int)puVar3);
+    for (uVar5 = uVar5 * -8 + *(uint *)this * 8 >> 2; uVar5 != 0; uVar5 = uVar5 - 1) {
+      *puVar7 = *puVar6;
+      puVar6 = puVar6 + 1;
+      puVar7 = puVar7 + 1;
+    }
+    for (iVar1 = 0; iVar1 != 0; iVar1 = iVar1 + -1) {
+      *(undefined1 *)puVar7 = *(undefined1 *)puVar6;
+      puVar6 = (undefined4 *)((int)puVar6 + 1);
+      puVar7 = (undefined4 *)((int)puVar7 + 1);
+    }
+  }
+  if (*(int *)((int)this + 4) != 0) {
+    (**(code **)(*DAT_14088e24 + 8))(*(int *)((int)this + 4));
+  }
+  *(undefined4 **)((int)this + 4) = puVar3;
+  *(undefined4 *)((int)puVar3 + uVar8) = unaff_ESI;
+  *(undefined4 *)(*(int *)((int)this + 4) + 4 + uVar8) = unaff_EDI;
+  *(int *)this = *(int *)this + 1;
+  return;
+}
+
+ (GhidraScript)  
+INFO  ListingAt.java> 14004d00  PUSH EDI (GhidraScript)  
+INFO  ListingAt.java> 14004d01  PUSH ESI (GhidraScript)  
+INFO  ListingAt.java> 14004d02  PUSH EBP (GhidraScript)  
+INFO  ListingAt.java> 14004d03  PUSH EBX (GhidraScript)  
+INFO  ListingAt.java> 14004d04  SUB ESP,0xc (GhidraScript)  
+INFO  ListingAt.java> 14004d07  MOV EBP,ECX (GhidraScript)  
+INFO  ListingAt.java> 14004d09  MOV EAX,dword ptr [EBP + 0x4] (GhidraScript)  
+INFO  ListingAt.java> 14004d0c  TEST EAX,EAX (GhidraScript)  
+INFO  ListingAt.java> 14004d0e  JZ 0x14004ebf (GhidraScript)  
+INFO  ListingAt.java> 14004d14  MOV dword ptr [ESP + 0x8],0x0 (GhidraScript)  
+INFO  ListingAt.java> 14004d1c  LEA EAX,[ESP + 0x8] (GhidraScript)  
+INFO  ListingAt.java> 14004d20  MOV ECX,EBP (GhidraScript)  
+INFO  ListingAt.java> 14004d22  PUSH EAX (GhidraScript)  
+INFO  ListingAt.java> 14004d23  MOV EDX,dword ptr [ESP + 0x24] (GhidraScript)  
+INFO  ListingAt.java> 14004d27  PUSH EDX (GhidraScript)  
+INFO  ListingAt.java> 14004d28  CALL 0x14004a20 (GhidraScript)  
+INFO  ListingAt.java> 14004d2d  TEST EAX,EAX (GhidraScript)  
+INFO  ListingAt.java> 14004d2f  JNZ 0x14004e84 (GhidraScript)  
+INFO  ListingAt.java> 14004d35  MOV EDX,dword ptr [EBP] (GhidraScript)  
+INFO  ListingAt.java> 14004d38  XOR EBX,EBX (GhidraScript)  
+INFO  ListingAt.java> 14004d3a  TEST EDX,EDX (GhidraScript)  
+INFO  ListingAt.java> 14004d3c  JBE 0x14004eb5 (GhidraScript)  
+INFO  ListingAt.java> 14004d42  CMP EDX,0x6 (GhidraScript)  
+INFO  ListingAt.java> 14004d45  JC 0x14004ead (GhidraScript)  
+INFO  ListingAt.java> 14004d4b  MOV EDI,dword ptr [ESP + 0x20] (GhidraScript)  
+INFO  ListingAt.java> 14004d4f  MOV EAX,dword ptr [EBP + 0x4] (GhidraScript)  
+INFO  ListingAt.java> 14004d52  LEA ESI,[EBX + EBX*0x1] (GhidraScript)  
+INFO  ListingAt.java> 14004d55  ADD ESI,ESI (GhidraScript)  
+INFO  ListingAt.java> 14004d57  ADD ESI,ESI (GhidraScript)  
+INFO  ListingAt.java> 14004d59  CMP EDI,dword ptr [EAX + EBX*0x8] (GhidraScript)  
+INFO  ListingAt.java> 14004d5c  JC 0x14004ea5 (GhidraScript)  
+INFO  ListingAt.java> 14004d62  ADD EBX,0x1 (GhidraScript)  
+INFO  ListingAt.java> 14004d65  LEA ESI,[EBX + EBX*0x1] (GhidraScript)  
+INFO  ListingAt.java> 14004d68  ADD ESI,ESI (GhidraScript)  
+INFO  ListingAt.java> 14004d6a  ADD ESI,ESI (GhidraScript)  
+INFO  ListingAt.java> 14004d6c  CMP EDI,dword ptr [EAX + EBX*0x8] (GhidraScript)  
+INFO  ListingAt.java> 14004d6f  JC 0x14004f0c (GhidraScript)  
+INFO  ListingAt.java> 14004d75  ADD EBX,0x1 (GhidraScript)  
+INFO  ListingAt.java> 14004d78  LEA ESI,[EBX + EBX*0x1] (GhidraScript)  
+INFO  ListingAt.java> 14004d7b  ADD ESI,ESI (GhidraScript)  
+INFO  ListingAt.java> 14004d7d  ADD ESI,ESI (GhidraScript)  
+INFO  ListingAt.java> 14004d7f  CMP EDI,dword ptr [EAX + EBX*0x8] (GhidraScript)  
+INFO  ListingAt.java> 14004d82  JC 0x14004f04 (GhidraScript)  
+INFO  ListingAt.java> 14004d88  ADD EBX,0x1 (GhidraScript)  
+INFO  ListingAt.java> 14004d8b  LEA ESI,[EBX + EBX*0x1] (GhidraScript)  
+INFO  ListingAt.java> 14004d8e  ADD ESI,ESI (GhidraScript)  
+INFO  ListingAt.java> 14004d90  ADD ESI,ESI (GhidraScript)  
+INFO  ListingAt.java> 14004d92  CMP EDI,dword ptr [EAX + EBX*0x8] (GhidraScript)  
+INFO  ListingAt.java> 14004d95  JC 0x14004efc (GhidraScript)  
+INFO  ListingAt.java> 14004d9b  ADD EBX,0x1 (GhidraScript)  
+INFO  ListingAt.java> 14004d9e  LEA ESI,[EBX + EBX*0x1] (GhidraScript)  
+INFO  ListingAt.java> 14004da1  ADD ESI,ESI (GhidraScript)  
+INFO  ListingAt.java> 14004da3  ADD ESI,ESI (GhidraScript)  
+INFO  ListingAt.java> 14004da5  CMP EDI,dword ptr [EAX + EBX*0x8] (GhidraScript)  
+INFO  ListingAt.java> 14004da8  JC 0x14004ef4 (GhidraScript)  
+INFO  ListingAt.java> 14004dae  ADD EBX,0x1 (GhidraScript)  
+INFO  ListingAt.java> 14004db1  LEA ESI,[EDX + -0x6] (GhidraScript)  
+INFO  ListingAt.java> 14004db4  CMP EBX,ESI (GhidraScript)  
+INFO  ListingAt.java> 14004db6  JBE 0x14004d52 (GhidraScript)  
+INFO  ListingAt.java> 14004db8  MOV ESI,dword ptr [ESP + 0x20] (GhidraScript)  
+INFO  ListingAt.java> 14004dbc  LEA EDI,[EBX + EBX*0x1] (GhidraScript)  
+INFO  ListingAt.java> 14004dbf  ADD EDI,EDI (GhidraScript)  
+INFO  ListingAt.java> 14004dc1  ADD EDI,EDI (GhidraScript)  
+INFO  ListingAt.java> 14004dc3  CMP ESI,dword ptr [EAX + EBX*0x8] (GhidraScript)  
+INFO  ListingAt.java> 14004dc6  JC 0x14004e9d (GhidraScript)  
+INFO  ListingAt.java> 14004dcc  ADD EBX,0x1 (GhidraScript)  
+INFO  ListingAt.java> 14004dcf  CMP EBX,EDX (GhidraScript)  
+INFO  ListingAt.java> 14004dd1  JC 0x14004dbc (GhidraScript)  
+INFO  ListingAt.java> 14004dd3  LEA EAX,[EBX + EBX*0x1] (GhidraScript)  
+INFO  ListingAt.java> 14004dd6  ADD EAX,EAX (GhidraScript)  
+INFO  ListingAt.java> 14004dd8  ADD EAX,EAX (GhidraScript)  
+INFO  ListingAt.java> 14004dda  MOV dword ptr [ESP],EAX (GhidraScript)  
+INFO  ListingAt.java> 14004ddd  MOV ECX,dword ptr [0x14088e24] (GhidraScript)  
+INFO  ListingAt.java> 14004de3  MOV EAX,dword ptr [ECX] (GhidraScript)  
+INFO  ListingAt.java> 14004de5  LEA ESI,[EDX + EDX*0x1] (GhidraScript)  
+INFO  ListingAt.java> 14004de8  ADD ESI,ESI (GhidraScript)  
+INFO  ListingAt.java> 14004dea  LEA EDI,[ESI + EDX*0x4 + 0x8] (GhidraScript)  
+INFO  ListingAt.java> 14004dee  XOR EDX,EDX (GhidraScript)  
+INFO  ListingAt.java> 14004df0  PUSH EDX (GhidraScript)  
+INFO  ListingAt.java> 14004df1  PUSH EDX (GhidraScript)  
+INFO  ListingAt.java> 14004df2  PUSH EDI (GhidraScript)  
+INFO  ListingAt.java> 14004df3  CALL dword ptr [EAX + 0x4] (GhidraScript)  
+INFO  ListingAt.java> 14004df6  MOV dword ptr [ESP + 0x4],EAX (GhidraScript)  
+INFO  ListingAt.java> 14004dfa  TEST EBX,EBX (GhidraScript)  
+INFO  ListingAt.java> 14004dfc  JZ 0x14004e12 (GhidraScript)  
+INFO  ListingAt.java> 14004dfe  MOV EDI,EAX (GhidraScript)  
+INFO  ListingAt.java> 14004e00  MOV ECX,dword ptr [ESP] (GhidraScript)  
+INFO  ListingAt.java> 14004e03  MOV ESI,dword ptr [EBP + 0x4] (GhidraScript)  
+INFO  ListingAt.java> 14004e06  PUSH ECX (GhidraScript)  
+INFO  ListingAt.java> 14004e07  SHR ECX,0x2 (GhidraScript)  
+INFO  ListingAt.java> 14004e0a  MOVSD.REP ES:EDI,ESI (GhidraScript)  
+INFO  ListingAt.java> 14004e0c  POP ECX (GhidraScript)  
+INFO  ListingAt.java> 14004e0d  AND ECX,0x3 (GhidraScript)  
+INFO  ListingAt.java> 14004e10  MOVSB.REP ES:EDI,ESI (GhidraScript)  
+INFO  ListingAt.java> 14004e12  MOV ECX,dword ptr [EBP] (GhidraScript)  
+INFO  ListingAt.java> 14004e15  CMP EBX,ECX (GhidraScript)  
+INFO  ListingAt.java> 14004e17  JNC 0x14004e47 (GhidraScript)  
+INFO  ListingAt.java> 14004e19  MOV EDX,dword ptr [ESP] (GhidraScript)  
+INFO  ListingAt.java> 14004e1c  MOV EAX,dword ptr [ESP + 0x4] (GhidraScript)  
+INFO  ListingAt.java> 14004e20  MOV ESI,dword ptr [EBP + 0x4] (GhidraScript)  
+INFO  REPORT: Save succeeded for processed file: /Server.dll (HeadlessAnalyzer)  
+exit_code: 0
