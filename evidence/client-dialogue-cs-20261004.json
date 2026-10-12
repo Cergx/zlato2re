@@ -12597,5 +12597,15 @@
     ],
     "previous_stage1_0x3AAD_farewell_mapping": "STRONG_INFERENCE, unchanged",
     "next": "Iteration 766: Recover the concrete semantics and consumer for L1_Svetlograd_s1_MainQuest written in the Kotar CScript path at phrase 0x31CA/reply 0x3583. Start from the parsed script and existing native evidence, trace variable registration/read/write and observable save/world state only within relevant consumers, and do not execute the write until its value/effect and timing are established. If the two distinct grounded analysis routes do not resolve it, pivot to a separate progress/event contract already on the playable spine instead of broadening the CScript VM."
+  },
+  "IMPL_ITERATION766_MAINQUEST": {
+    "status": "CONCRETE_STATIC_CONTRACT_RECOVERED_EFFECT_UNKNOWN",
+    "iteration": 766,
+    "evidence_file": "evidence/product-iteration-766.json",
+    "milestone": "Trace the Kotar L1_Svetlograd_s1_MainQuest state variable through its compiled CScript assignment branch and candidate consumers; preserve the unresolved native state-write and generic command semantics.",
+    "source_assignment": "For LastPhrase=0x31CA and LastAnswer=0x3583, graph trace reaches node 428, which assigns L1_Svetlograd_s1_MainQuest=1.0. The path includes a Tag7 predicate at node 422 comparing LastAnswer against 0x3583. Node 431 follows the assignment and is Tag48 command ID 0x05000004; its arguments decode as Hero, QST_1_0_51, and 1.0.",
+    "consumer_boundary": "Six Tag7 nodes reference the variable in equality comparisons against 1.0 (nodes 846, 884, 898, 920, 954) or 0.0 (node 960). Each has an incoming reference from a Tag2 node. This establishes candidate expression references only; interpreter reachability/consumer semantics were not resolved.",
+    "native_boundary": "No GoldenLand.exe process was running during this static-only investigation. No attach, launch, memory patch, or instrumentation was performed. Existing native capture proves selection 0x3583 led to a renderable frame and Type12 zero/zero record ID7, not the state write or quest effect.",
+    "next_action": "Iteration 767: Independently investigate native/static handler semantics for CScript command ID 0x05000004 and its observable inventory/save effect. Do not implement a generic command or claim item-grant behavior without a proven handler-to-effect chain. If this remains unresolved, pivot to another concrete playable contract rather than repeat the same CScript static search."
   }
 }

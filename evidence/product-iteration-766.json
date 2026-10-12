@@ -1,0 +1,49 @@
+{
+  "iteration": 766,
+  "milestone": "Trace the Kotar L1_Svetlograd_s1_MainQuest state variable through its compiled CScript assignment branch and candidate consumers; preserve the unresolved native state-write and generic command semantics.",
+  "result": "CONCRETE_STATIC_CONTRACT_RECOVERED_EFFECT_UNKNOWN",
+  "findings": {
+    "source_declaration": {
+      "resource": "scripts\\dialogs_special\\zlato_vars.scr",
+      "declaration": "int L1_Svetlograd_s1_MainQuest 0",
+      "comment_cp1251": "Котар посылает героя в путешествие = 1",
+      "confidence": "PROVEN_STATIC"
+    },
+    "native_save_census": {
+      "source": "configured read-only saves, all ten slots",
+      "values": "L1_Svetlograd_s1_MainQuest=1.0 in slots 0-9; every parsed row set had flags 0",
+      "interpretation": "These existing saves establish a persisted current value, not that reply 0x3583 caused it or when it was written.",
+      "confidence": "PROVEN_STATIC current values; causality UNKNOWN"
+    },
+    "compiled_kotar_path": {
+      "resource": "scripts\\dialogs\\l1_1\\l1_3.p1_kotar.d1.age.cs",
+      "bounded_trace": "For LastPhrase=0x31CA and LastAnswer=0x3583, graph trace reaches node 428, which assigns L1_Svetlograd_s1_MainQuest=1.0. The path includes a Tag7 predicate at node 422 comparing LastAnswer against 0x3583. Node 431 follows the assignment and is Tag48 command ID 0x05000004; its arguments decode as Hero, QST_1_0_51, and 1.0.",
+      "structural_checks": "Resource parsed Tier A; all links within declared file; 1,154 nodes, size/link end 19,123. Assignment nodes 428 and 457 both write constant 1.0 and converge to nodes 431 and 460 respectively.",
+      "confidence": "PROVEN_STATIC for graph structure and literals; runtime effects of command ID 0x05000004 UNKNOWN"
+    },
+    "candidate_consumers": {
+      "resource": "scripts\\dialogs\\l1_3\\p2_kotar_ghost.d2.age.cs",
+      "details": "Six Tag7 nodes reference the variable in equality comparisons against 1.0 (nodes 846, 884, 898, 920, 954) or 0.0 (node 960). Each has an incoming reference from a Tag2 node. This establishes candidate expression references only; interpreter reachability/consumer semantics were not resolved.",
+      "structural_checks": "Tier A; all links within declared file; 1,156 nodes; size/link end 19,742. Writes at nodes 615 and 636 assign 1.0 and continue to nodes 618 and 639.",
+      "confidence": "PROVEN_STATIC reference structure; actual reachable consumption UNKNOWN"
+    },
+    "quest_item_cross_reference": {
+      "resource": "scripts\\inventory\\q51.inv",
+      "contents": "QST_1_0_51 row, with parsed numeric fields [1,100,1,1,1]",
+      "resource_item": "items\\data\\1019.itm contains a texture path referencing QST_1_0_51",
+      "interpretation": "These data references link the command argument to a quest-item resource, but do not establish command side effects or grant timing.",
+      "confidence": "PROVEN_STATIC references; command effect UNKNOWN"
+    },
+    "runtime_limit": "No GoldenLand.exe process was running during this static-only investigation. No attach, launch, memory patch, or instrumentation was performed. Existing native capture proves selection 0x3583 led to a renderable frame and Type12 zero/zero record ID7, not the state write or quest effect."
+  },
+  "native_evidence": [
+    "evidence/client-dialogue-cs-20261004.json#RUNTIME__KOTAR_TYPE12_STAGE5_VISIBLE_REPLY_3583_20261009",
+    "evidence/client-dialogue-cs-20261004.json#IMPL_ITERATION683_CARDPOVTOR"
+  ],
+  "verification": {
+    "probe": "python .tmp/iteration766_vars_probe.py; python .tmp/iteration766_script_refs_probe.py; python .tmp/iteration766_consumer_probe.py; python .tmp/iteration766_kotar_path_trace.py; python .tmp/iteration766_qst_ref_probe.py; python .tmp/iteration766_qst_asset_probe.py; python .tmp/iteration766_command_probe.py",
+    "result": "All probes completed after one initial guessed resource path was replaced with the exact archive path discovered by positive-control resource enumeration. The consumer probe's incoming-reference check found a Tag2 parent for each of the six Tag7 references.",
+    "tests": "No source implementation changed in this research milestone; tests not applicable."
+  },
+  "next": "Iteration 767: Independently investigate native/static handler semantics for CScript command ID 0x05000004 and its observable inventory/save effect. Do not implement a generic command or claim item-grant behavior without a proven handler-to-effect chain. If this remains unresolved, pivot to another concrete playable contract rather than repeat the same CScript static search."
+}
