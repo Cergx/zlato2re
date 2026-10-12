@@ -4,15 +4,15 @@ Mode: `USER_AWAY_RUNTIME_ALLOWED` — standing autonomous project work is resume
 Standing authorization: `CONTINUOUS_PROJECT_WORK_ALLOWED` until explicitly paused or revoked.
 External loop invocation rule: Each external invocation performs exactly one meaningful milestone. At its safe boundary, clean up owned runtime processes/instrumentation, record evidence, verify the changed surface, commit coherent milestone work, and update the single authoritative Current NEXT; then return a final report. Returning ends this invocation, not standing authorization; the next external invocation may continue. Never start a second milestone or restart `/loop` in the same invocation.
 
-Iteration: 797
+Iteration: 798
 
-Last completed: **Iteration797** improved the static contract for `RS_QuestComplete` without inventing runtime behavior. Headless Ghidra xrefs verify manager vtable cell `0x14092F24` points to thunk `0x14030A38`, which calls `FUN_1405A46C` at `0x14030A42`. A census of all 1,126 defined Server.dll function bodies found no internal caller proven to dispatch this manager drain; the scan is scoped to Server.dll and cannot exclude GoldenLand.exe/Client.dll or indirect external dispatch. The consumer uses pending dword 0 as its map key, branches on dword 1 == -1 versus a child-key path, gates record updates/appends on dword 2, and clears the pending-presence bits. Raw field semantics and drain timing remain unresolved. No quest-state code or request inspector was added. No game/runtime process or instrumentation was used; see `evidence/product-iteration-797.json`.
+Last completed: **Iteration798** recovered a statically proven teardown-time pending-record handoff: GoldenLand.exe cleanup calls Server API +0x08, which dispatches the world object's vtable +0x24 through thunk `0x14030A38` to `FUN_1405A46C` before module/object release. A distinct time-gated API +0x0C service callback and its active-object processing chain were traced, but no direct drain call or ordinary gameplay drain timing was established. No quest-state mutation or player-visible behavior is claimed; no source implementation change, native run, or lesson-count change. See `evidence/product-iteration-798.json` and `runs/iteration798-*`.
 
 
 Prior turn: **the game uses DirectInput 7** (DI8 prefix `31 08 79 bf` absent from both `GoldenLand.exe` and `dinput.dll`); the two GUIDs it uses are **vtable-call arguments, not the creation REFIID**. Every WS2_32 import has live call sites: `socket(AF_INET=2, SOCK_DGRAM=2, IPPROTO_UDP=0x11)`, `bind` with `sin_family=AF_INET`, `recvfrom` into a **1024-byte** buffer, `sendto` in a flush loop, `WSAStartup(0x101)` (MAKEWORD(1,1), WinSock 1.1), and error handling on **`WSAEWOULDBLOCK` (10035)** and **`WSAENETDOWN` (10049)**. A **2-entry socket table** at `0x47D908` is closed on shutdown. Evidence: `evidence/host-udp-subsystem-20261003.json`.
 
 
-Current NEXT: **Iteration798 — pivot from the scoped Server.dll census to cross-module analysis of GoldenLand.exe/Client.dll server-interface consumption and tick dispatch to identify who invokes manager vtable +0x24 and when relative to script evaluation. Recover additional record meanings only from source/consumer dataflow with positive controls. If static interfaces do not establish a real drain event, choose a bounded runtime observation only when it safely preserves the disposable run; do not add simulated quest state or another request inspector.**
+Current NEXT: **Iteration799 — pivot from the teardown-only drain route. First determine whether a bounded disposable native scenario can expose an existing positive-control `RS_QuestComplete` source-to-drain event and its observable outcome without introducing unsafe persistent state. If queue/consumer behavior is not observable or safely reachable, pivot to a different executable quest/script behavior with a concrete consumer; do not add an inspector or simulate quest mutation.**
 
 Previous milestone (iteration 578, retained): **Implemented incoming type-12 dialogue presentation lifecycle, not Server VM execution.** Direct program-scoped MCP disassembly and hash-validated section-mapped Capstone confirm `0x120A0F9C` compares incoming ID against `this+0x4BC`; unchanged ID writes the cache to `+0x4C0` and returns; changed ID updates `+0x4BC` then `+0x4C0` before full-dword phrase/count tests. Changed zero/zero calls clear and returns before phrase lookup. `interaction.DialoguePresentation` implements this one-scope cache/visible-content contract. Iteration765 removed the manually injected CLEAR button and now feeds the separate record ID7 fixture only after selected reply `0x3583`; this is a record-backed presentation transition, not native callback, VM, or quest-state execution. Native cache initialization/reset and cross-object scope remain UNKNOWN.
 
@@ -37,11 +37,11 @@ Decided-so-far save grammar (do not re-derive): 104-byte header + `BT_SCRN` worl
 # Autonomous RE state
 
 Mutable working state. Rewritten freely as research advances. Companion to `AUTONOMOUS_RE_LOOP.md` (stable charter — do not put plan detail there).
-Last updated: iteration797 (complete; Current NEXT is iteration798)
+Last updated: iteration798 (complete; Current NEXT is iteration799)
 
 ## Current objective
 
-Iteration798 will pivot to the GoldenLand.exe/Client.dll side of the manager interface and tick dispatch to recover the real drain caller/timing. No runtime execution or quest-state transition is established by iteration797.
+Iteration799 will test a materially different route from static teardown dispatch: use an existing grounded native-reachable quest-completion action only if a bounded disposable observation can capture its queue/consumer result safely. Otherwise choose another executable quest/script behavior with a concrete consumer. Teardown static evidence alone does not establish normal gameplay drain timing or quest state effects.
 
 ## Current best understanding
 

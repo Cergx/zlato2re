@@ -14149,5 +14149,14 @@
     "implementation": "No code change. No observer-only/request inspector added. Mutating quest state without caller timing and payload semantics would invent behavior.",
     "verification": "Positive controls: known thunk xref at 0x14092F24 and direct wrapper call at 0x14030A42; wrapper/consumer decompiled from the existing analyzed Server.dll Ghidra program. No runtime experiment.",
     "next_action": "Pivot to cross-module GoldenLand.exe/Client.dll server-interface and tick-dispatch analysis; only then consider a bounded runtime observation if it can capture a real drain event safely."
+  },
+  "STATIC_ITERATION798_QUEST_DRAIN_TEARDOWN_20261014": {
+    "iteration": 798,
+    "status": "STATIC_TEARDOWN_HANDOFF_CONFIRMED_GAMEPLAY_TIMING_OPEN",
+    "claim": "Host cleanup FUN_0042C870 invokes API +0x08 (0x1405CB94), which dispatches world vtable +0x24 through thunk 0x14030A38 to FUN_1405A46C before module/object release. The distinct time-gated API +0x0C callback was not proven to drain this queue. No gameplay quest mutation or normal drain timing established.",
+    "evidence": "evidence/product-iteration-798.json; runs/iteration798-host-server-audit.log; runs/iteration798-host-cleanup-caller.log; runs/iteration798-server-callback-targets.log; runs/iteration798-host-callback-gate.log; runs/iteration798-server-callback-chain.log; runs/iteration798-host-provider-slot-census.log; runs/iteration798-host-slot24-windows.log",
+    "implementation_changed": false,
+    "runtime_experiment": false,
+    "lesson_count_changed": false
   }
 }

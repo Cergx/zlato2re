@@ -1,0 +1,57 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 798,
+  "title": "Host/server deferred-action teardown handoff",
+  "status": "STATIC_TEARDOWN_HANDOFF_CONFIRMED_GAMEPLAY_TIMING_OPEN",
+  "milestone": "Trace GoldenLand.exe host calls into the Server API and determine whether normal tick dispatch invokes the RS_QuestComplete pending-record drain.",
+  "derived_from": [
+    "evidence/product-iteration-797.json",
+    "evidence/product-iteration-796.json",
+    "runs/iteration798-host-server-audit.log",
+    "runs/iteration798-host-cleanup-caller.log",
+    "runs/iteration798-server-callback-targets.log",
+    "runs/iteration798-host-callback-gate.log",
+    "runs/iteration798-server-callback-chain.log",
+    "runs/iteration798-host-provider-slot-census.log",
+    "runs/iteration798-host-slot24-windows.log"
+  ],
+  "recovered_contract": {
+    "teardown_handoff": {
+      "host_cleanup": "GoldenLand.exe FUN_0042C870 is called from 0x0042DF3C. When the client module is present it invokes the host function pointer at 0x0046D828, then another host callback at 0x0046D848, frees the client/server modules, and clears API globals.",
+      "api_slot": "The host API table's Server callback at +0x08 is 0x1405CB94.",
+      "drain_call": "Server.dll 0x1405CB94 calls the world object vtable slot +0x24. Vtable cell 0x14092F24 contains thunk 0x14030A38; that thunk calls FUN_1405A46C at 0x14030A42.",
+      "conclusion": "The pending-record consumer has a proven host-to-Server-API teardown handoff before module release and world-object release. This establishes a teardown drain route, not the ordinary gameplay drain schedule."
+    },
+    "separate_server_tick_callback": {
+      "host_slot": "GoldenLand.exe callsite 0x00418532 invokes host callback pointer 0x0046D82C on a time-gated path; global 0x0046D82C is written at 0x0042C91A.",
+      "gate": "The surrounding path checks buffer state and compares elapsed float time against integer 1000/ECX before the call; after the call it increments [EDI+0x9160], invokes [EDI vtable+0x0C], and updates the float timestamp.",
+      "api_slot": "The Server API callback at +0x0C is 0x1405CBC4.",
+      "target_behavior": "0x1405CBC4 conditionally calls a global object vtable +0x20, calls 0x14007CC4, stores its result at 0x14088E1C, sets ECX to world object 0x14088DC4, and calls FUN_1402A2A4. FUN_1402A2A4 processes active object/event lists in its recovered decompilation.",
+      "boundary": "The examined callback chain does not directly identify a call to FUN_1405A46C. Exact update cadence, transitive callbacks and relation to script evaluation remain unresolved."
+    },
+    "host_dispatch_census_scope": {
+      "decoded_call_sites": 7,
+      "sites_without_defined_function_ownership": 4,
+      "result": "No additional direct manager +0x24 drain call was proven in the bounded host +0x24 callsite/window audit.",
+      "scope_guard": "This does not prove the host never invokes the drain by another path, nor exclude indirect dispatch, undefined code, external modules or runtime behavior."
+    }
+  },
+  "implementation": {
+    "changed_behavior": false,
+    "reason": "Static evidence confirms teardown calls the native pending-record drain, but the normal timer-gated Server callback was not shown to invoke it and no gameplay payload-to-state semantics were recovered. Adding a simulated quest transition would invent behavior.",
+    "existing_limit": "RS_QuestComplete remains an output-only deferred request in the bounded replay evaluator. No quest state mutation or player-visible completion behavior is claimed."
+  },
+  "verification": {
+    "static": "Targeted headless Ghidra inspections of the existing GoldenLand.exe and Server.dll projects; inspected host global reads/writes and xrefs, host cleanup control flow, API callback targets, callsite bytes, vtable/thunk bytes, decompiled update chain, and bounded host indirect +0x24 callsite windows. Existing known vtable/thunk/consumer chain served as positive control.",
+    "runtime": "No game launch, input, debugger, breakpoint, instrumentation, or runtime mutation occurred. No runtime/native behavior was observed.",
+    "code_tests": "No implementation code changed; no code test was run."
+  },
+  "unresolved": [
+    "Whether and when normal gameplay drains pending records, including any indirect path from the timer-gated callback.",
+    "Whether the teardown drain performs meaningful quest progression or only flushes/clears pending data.",
+    "Semantic names for pending-record fields and their mapping to quest/stage/player-visible state.",
+    "Native quest completion, journal, progression, save, and script side effects."
+  ],
+  "next_action": "Iteration799: pivot from teardown-only static dispatch to a bounded, evidence-led native-reachable RS_QuestComplete source-to-drain observation only if an existing known-positive action can be driven on a disposable runtime and the actual queue/consumer outcome is observable without unsafe persistent changes. If that is not achievable, pivot to a different supported executable quest/script behavior; do not add another request inspector or simulate the pending drain.",
+  "scope_guard": "Teardown handoff is static evidence, not gameplay execution. Do not claim normal tick drain timing, quest mutation, quest-stage meaning, or a player-visible result."
+}
