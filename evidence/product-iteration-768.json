@@ -1,0 +1,80 @@
+{
+  "iteration": 768,
+  "milestone": "Trace the object created by Server.dll FUN_1404e3a4 into typed BT_ENTS serialization callbacks and compare against the existing slot0/L1_3 item-bearing positive control.",
+  "result": "ITEM_OBJECT_IS_NOT_A_DIRECT_BT_ENTS_ENTITY; TYPE2_ACTOR_CALLBACK_RECOVERED; ITEM_TOKEN_TO_TYPE2_RECORD_JOIN_UNRESOLVED",
+  "native_module": {
+    "name": "Server.dll",
+    "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+    "ghidra_project": "runtime/ghidra_proj/srv_p3",
+    "ghidra_version": "12.1.2",
+    "mode": "existing project, -noanalysis"
+  },
+  "direct_item_object": {
+    "factory": "FUN_1404e3a4 allocates and initializes a 0xc0 item object through FUN_1404f81c.",
+    "constructor_vptr": "FUN_1404f81c sets vptr 0x14092248.",
+    "slot0": "0x14092248[0] = 0x1404f960; ListingAt decompiles this target as a deleting destructor calling FUN_1404f858, with conditional free when param_2 bit0 is set.",
+    "slot4_boundary": "0x14092248+4 contains bytes 0x5f6e7077 (not a code pointer). No class extent or additional virtual slots are inferred from this two-word read.",
+    "conclusion": "This item object is not itself the entity type whose BT_ENTS writer callback is invoked at vtable+0. The route from the item object to its containing/owning entity remains unresolved."
+  },
+  "generic_bt_ents_contract": {
+    "writer": "FUN_14032C2C serializes each selected registered entity by invoking that entity's vtable slot+0; the selection bitmap is not the BT_ENTS payload.",
+    "reader": "FUN_140325FC reads an entity type, creates it through FUN_1405C83C, obtains an index through FUN_14003718, invokes vtable slot+4, and registers the entity.",
+    "boundary": "The generic wrapper still does not identify player ownership or map item-token strings to a serialized entity record."
+  },
+  "type2_actor_callbacks": {
+    "type_factory": "FUN_1405C83C maps type 2 to a 0x2bc8-byte object constructed by FUN_14018f7c with vtable 0x1408e4a8.",
+    "independent_runtime_identity": "Iteration755 measured the slot1/RL_5 controlled Server actor as entity ID1 with vtable 0x1408E4A8 and independently joined Client selected entity ID1. This validates type2 as a concrete actor class; it does not prove that a particular script's Hero argument or slot0 save record is that actor.",
+    "writer": "Vtable+0 callback 0x1401ec40 serializes many fields, including length-prefixed strings sourced from actor offsets +0x4c, +0x1528, +0x2680, and +0x2ab0; it invokes FUN_1401d84c near the end.",
+    "nested_writer": "FUN_1401d84c writes fixed 0x20-byte blocks from actor offsets +0xf5c, +0xf7c, +0xf9c, and +0xfbc, then a count and count*0x14 bytes from actor offset +0x110c.",
+    "reader": "Vtable+4 callback 0x1401e758 restores the corresponding actor fields and calls FUN_1401d8bc.",
+    "nested_reader": "FUN_1401d8bc reads the four 0x20-byte blocks, a count, then 0x14-byte entries and stores them in the actor array at +0x110c subject to its capacity field +0x14f8.",
+    "string_helpers": "FUN_1400116c writes a C-string length followed by bytes through the stream vtable; FUN_14001214 delegates to FUN_14001114 with a 0x104-byte buffer cap. The item-bearing record was not walked with these callbacks, so this does not join item-token strings to a type2 field.",
+    "interpretation_limit": "The count*0x14 actor array and the several actor strings are recovered serialization fields, not identified as inventory, equipment, or item storage."
+  },
+  "positive_control": {
+    "source": "runtime/disposable/base/game/Saves/slot0.sav",
+    "sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+    "format_evidence": "evidence/save-format-baseline-20261003.json#CENSUS__SAVED_ITEM_REFERENCES__OWNER_UNKNOWN",
+    "measured_record": "slot0/L1_3 BT_PNAME payload 22359 bytes; nested BT_RGINF at offset193 length36; nested BT_ENTS at offset241 length22106 with exact closure.",
+    "verified_item_tokens": {
+      "ARM_1_05_1": 6639,
+      "ELB_1_07_2": 6827,
+      "ELB_1_12_2": 7015,
+      "ELB_1_13_1": 7039,
+      "FOD_1_5_1": 12469
+    },
+    "control_scope": "The project-local baseline bytes were read at the five previously measured offsets and each token matched exactly; the current baseline slot0.sav SHA-256 matches the earlier evidence fingerprint. This is a positive control for item-token presence and BT_ENTS framing only, not a type2 callback or owner control."
+  },
+  "analysis_provenance": {
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File runs/iteration768-item-object-serializer/capture.ps1",
+    "capture_script_sha256": "7eee52ea348445f50fb087adc8d07b3a195aaa253081fbcdcccc4d2a968e94f7",
+    "queries": 22,
+    "bounded_entity_vtable_heads": 5,
+    "relevant_trace_hashes": {
+      "runs/iteration768-item-object-serializer/item_object_vtable_slot0_listing.txt": "9f1b0071a8c147e148913c6570c14777b03e1b4b646a18104629896981bfee9b",
+      "runs/iteration768-item-object-serializer/type2_entity_vtable_head.txt": "98a0f98e6dccd56579d04ad0c0b22c34b175c74973b95d93dc51cb2ab9b01e06",
+      "runs/iteration768-item-object-serializer/type2_entity_writer_listing.txt": "e291ae77216a6f83c27a1311fc8bfde2e8ab81cf12b6788bb67b7e78cbdb0a55",
+      "runs/iteration768-item-object-serializer/type2_entity_reader_listing.txt": "f24096437d154b6b6f34874b71b97c4f768c6b1701a9c09cbde242231a74cb72",
+      "runs/iteration768-item-object-serializer/type2_entity_nested_writer.txt": "ed132e69df6ff22272e5f1d8fff6e663b2ee32fc86e26d8b9a32fcc4ba58c1f8",
+      "runs/iteration768-item-object-serializer/type2_entity_nested_reader.txt": "d6a5cede059fade600bbe094a7958b359506146cbb3a65fe0fd2261751737761",
+      "runs/iteration768-item-object-serializer/stream_write_string.txt": "9e9b8d37d0e9221454043fbe73e0c9177cbece601d46c8e6a3285ba7f5d95d4b",
+      "runs/iteration768-item-object-serializer/stream_read_string.txt": "7e4cecae9b47188c2f836c0f5fdf2838ebb58632183ab35cc64dc6a2a9075330"
+    },
+    "analysis_tools": {
+      "ListingAt.java": "f21df7ca58443ba660f225bd8ed355872d97624d333143cc0e8478c549814004",
+      "DispatchDump.java": "3d407aecb4c10f6ffde2e5dffa0e2f06d622960f5544cf2d1a9994021c9854e8"
+    },
+    "capture_outcome": "All 22 headless traces and five bounded vtable-head reads completed with exit code 0. No game process, runtime input, or game-code mutation was used.",
+    "item_object_vtable_words_sha256": "5e8449cfb33d98252a4036403d3a231dc279ba8fdd536a169bfc2dd1151122b4"
+  },
+  "boundaries": [
+    "The slot0/L1_3 item tokens were not assigned to any particular typed entity record; the generic BT_ENTS walker and item-ID census do not provide that mapping.",
+    "No player, Hero, equipment, or UI slot ownership is inferred from token presence, type2 actor identity, or serialization fields.",
+    "The type2 count*20-byte array is not semantically named as inventory without an independent data-flow connection.",
+    "No code behavior changed; this turn added static contracts and persisted analysis evidence only."
+  ],
+  "pivot": {
+    "reason": "The created item object is not a direct BT_ENTS entity, and the existing slot0 item-bearing record did not identify a typed record/callback or establish a positive join to the type2 actor serializer. Continuing to infer an owner from tokens or the type2 array would exceed evidence.",
+    "next": "Iteration769: trace RS_PersonAddItem's concrete receiver from person-ID resolution through FUN_1404bf8c/FUN_1404cd28 into type2 actor fields or another explicit item-container object; identify the serialized index/reference contract without inferring Hero/player ownership. Use the measured slot0/L1_3 token record only as a positive control after a concrete object/type join is established."
+  }
+}

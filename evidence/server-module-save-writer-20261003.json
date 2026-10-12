@@ -1792,6 +1792,6 @@
       "owner_boundary": "The generic reader reconstructs indexed entities but does not identify any as the player or connect a serialized item ID to inv_gui ownership/slot state."
     },
     "same_path_result": "The nested BT_ENTS tag in slot0/L1_3 is emitted by the BT_PNAME per-level writer and consumed by the paired per-level reader. It is not a distinct top-level world-chunk serializer. The earlier bit-packed interpretation mistook the selection bitmap for the BT_ENTS stream payload.",
-    "scope_limit": "No type-specific entity vtable serializer was followed; no item-ID-to-entity-type/index/owner mapping was established. Stop at this direct serializer boundary."
+    "scope_limit": "The type2 actor callback pair was traced at 0x1401ec40/+0x1401e758 and its nested 20-byte-array helper pair at 0x1401d84c/+0x1401d8bc. The direct item object vptr+0 target is a deleting destructor, not its BT_ENTS writer. The slot0/L1_3 item-bearing positive control still has no item-token-to-typed-entity-record/index join; owner, equipment, and UI slot remain UNKNOWN."
   }
 }
