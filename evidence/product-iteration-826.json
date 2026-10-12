@@ -1,0 +1,76 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 826,
+  "title": "Bound the provider insertion vcall and pivot to quest-record execution",
+  "status": "CLASS_LEVEL_PROVIDER_INSERT_VCALL_RECOVERED; GLOBAL_POPULATION_UNPROVEN; QUEST_EXECUTION_REMAINS_NEXT",
+  "missing_gameplay_contract": "For item template 1019 / QST_1_0_51, prove the live insertion receiver is provider global 0x469d50+0x38 and recover the actual alias-to-metadata record value consumed at +0x30, then identify the receiving actor/container. Without those joins the item-add path is not executable.",
+  "investigation_rationale": "The Iteration825 direct-call census explicitly did not cover vtable dispatch. This invocation followed the provider constructor's installed primary vtable to the exact method containing the +0x38/+0x1c candidate insertion call and retained the known lookup 0x41fa48 as positive control. It can identify a class-level insertion method and its receiver expression, but a vtable entry alone cannot prove a callsite carries the item-provider global or that QST_1_0_51 is inserted. Because that owner join is still absent, this route is not extended into generic map analysis; the next route is the unresolved CScript pending-record execution contract, using a method distinct from the already-completed static reference/record analyses.",
+  "uncertainty_reduced": [
+    "Hash-pinned GoldenLand.exe SHA-256 7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff is PE32 at image base 0x00400000. The primary table beginning at 0x00483794 contains seven decoded function pointers; the secondary table installed at object+0x04 begins at 0x004837a4 and contains three entries. The 0x0041fa84 constructor installs primary table 0x00483794 and secondary table 0x004837a4 on its object.",
+    "Primary vtable index 0 points to 0x0041f768. That method's entry-anchored disassembly shows this held in EBP, this+0x08 lookup first, a miss path through the +0x04 subobject's slot 0, and then (only while its internal flag remains false and its second argument is not -1) an indirect call at 0x0041f7eb using ECX=this+0x38 and vptr=*(this+0x38), slot+0x1c; caller-pushed values are EBX then EDX.",
+    "Primary vtable index 3 points to the positive-control lookup method 0x0041fa48. The existing nested resolver slot cell 0x0047f830 independently resolves to 0x00408e28. This confirms the decoded table contains the previously established provider lookup entry, not an unrelated arbitrary table.",
+    "The constructor's table installation and class-level method are mechanically connected, but this evidence does not connect the method's runtime this value at the insertion site to global 0x00469d50. It therefore does not establish actual provider population, the QST_1_0_51 alias, metadata record+0x30, or a receiving owner."
+  ],
+  "recovered_contract": {
+    "vtable": {
+      "primary_base": "0x00483794",
+      "primary_entries": [
+        "0x0041f768",
+        "0x0041f9b8",
+        "0x0041f8e8",
+        "0x0041fa48",
+        "0x0041e450",
+        "0x0041f578",
+        "0x0041fcd0"
+      ],
+      "secondary_base": "0x004837a4",
+      "secondary_entries": [
+        "0x0041e450",
+        "0x0041f578",
+        "0x0041fcd0"
+      ],
+      "constructor": "0x0041fa84",
+      "constructor_install_sites": {
+        "primary": "0x0041facc",
+        "secondary": "0x0041fad8"
+      }
+    },
+    "candidate_insertion_method": {
+      "entry": "0x0041f768",
+      "primary_index": 0,
+      "insert_callsite": "0x0041f7eb",
+      "condition": "first +0x08 lookup misses; the +0x04 subobject slot-0 path leaves the method's local success flag false; second argument is not -1",
+      "receiver": "ECX=this+0x38; call *(vptr at this+0x38)+0x1c",
+      "stack_argument_push_order": ["EBX", "EDX"],
+      "provenance_limit": "No callsite dataflow proves this is provider global 0x00469d50."
+    },
+    "positive_control": {
+      "lookup_entry": "0x0041fa48",
+      "primary_index": 3,
+      "nested_resolver_cell": "0x0047f830",
+      "nested_resolver_target": "0x00408e28"
+    }
+  },
+  "implementation": {
+    "changed_gameplay_behavior": false,
+    "production_files_changed": [],
+    "reason": "The method and vcall are class-level only. There is no grounded QST_1_0_51 alias value, provider-population callsite, metadata record+0x30 value, or owner. Implementing a grant or generic loader behavior here would invent the missing dataflow and gameplay contract."
+  },
+  "verification": {
+    "command": "python runs/iteration826-provider-vtable-trace/inspect_vtable.py",
+    "result": "PASS; executable hash asserted, PE base asserted, both table ranges decoded, and the 0x0047f830 lookup positive control decoded to 0x00408e28.",
+    "independent_disassembly": "evidence/native-parser-dispatcher-full-disassembly-20260916.txt lines 38440-38484 (method and indirect insert site), 38684-38702 (lookup positive control), and 38703-38734 (constructor and table installation).",
+    "runtime": "Static file analysis only. No GoldenLand/DXWnd process was launched or terminated; no input, debugger, instrumentation, or memory write occurred. No owned runtime process or instrumentation was created."
+  },
+  "remaining_limits": [
+    "The actual provider-global receiver provenance at 0x0041f7eb is unknown.",
+    "No QST_1_0_51 alias population or metadata record+0x30 value is proven.",
+    "No receiving actor/container or native item quantity transition is established.",
+    "The CScript quest-reference conversion and pending-record enqueue were statically recovered in Iterations796/803; the ordinary consumer handoff, runtime drain timing, state effect, and player-visible result remain unproven."
+  ],
+  "pivot": "The provider route is not extended: the identified vtable method does not establish the global receiver or item-specific alias, and repeated generic map analysis would not close it. Iteration827 pivots to the unresolved CScript pending-record execution contract, not to another request inspector or another static writer census. Select a distinct already-indexed command source with an independently reachable native trigger; observe handler, queue, consumer, and a supported visible/save-state delta in one bounded disposable run. Do not repeat the P618/Kotar click/scroll sequence from Iterations795/802. If no distinct trigger is proven reachable without guessed input, pivot to a different grounded gameplay route.",
+  "artifacts": [
+    "runs/iteration826-provider-vtable-trace/inspect_vtable.py",
+    "runs/iteration826-provider-vtable-trace/trace.json"
+  ]
+}
