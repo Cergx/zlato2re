@@ -1,0 +1,67 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 806,
+  "title": "Runtime item metadata service dispatch captured; per-item value remains unresolved",
+  "status": "RUNTIME_PROVIDER_POINTER_RECOVERED_NUMERIC_METADATA_UNJOINED",
+  "milestone": "Follow the known QST_1_0_51 -> template 1019 route into the runtime metadata provider without invoking it, writing process memory, or repeating the blocked Kotar interaction path.",
+  "derived_from": [
+    "evidence/product-iteration-804.json",
+    "evidence/product-iteration-774.json",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+    "runs/iteration806-item-metadata/snapshot.json",
+    "runs/iteration772-terminal-quest-contract/item1019-raw.json"
+  ],
+  "runtime_capture": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED; bounded no-input read-only startup capture",
+    "run": "runs/iteration806-item-metadata",
+    "snapshot_sha256": "a13efb9e02269fb9bacdd17e5a8d44817bbda155a82ecf898b821abb016eff16",
+    "snapshot_bytes": 4725,
+    "target": "Server.dll DAT_140891BC + 0xa0 service object and vtable slot +0x0c",
+    "native_effects": "No foreground acquisition, screenshot, input, debugger attach, INT3, process-memory write, or call into the service occurred.",
+    "identity": {
+      "Server.dll_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+      "GoldenLand.exe_sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+      "disposable_child_pid": 11860,
+      "disposable_DXWnd_pid": 27272
+    },
+    "observed": {
+      "DAT_140891BC_runtime_address": "0x140891bc",
+      "context_pointer": "0x46c200",
+      "service_object_at_context_plus_0xa0": "0x3c94af8",
+      "service_vtable": "0x483794",
+      "slot_0x0c_runtime_target": "GoldenLand.exe+0x1fa48 (0x41fa48)",
+      "first_128_live_code_bytes_match_existing_static_disassembly": true,
+      "disassembly_check": "The live slot begins with the bytes at 0x41fa48 in the existing full GoldenLand.exe disassembly; 128/128 bytes matched. That entry reads this+0x38, calls its vtable slot +0x28 with a 0x104-byte destination buffer and key argument, then passes the buffer into 0x403754. This records dispatch mechanics only; no function semantics or record value is inferred."
+    },
+    "cleanup": {
+      "registry_restore_errors": [],
+      "disposable_reset": true,
+      "remaining_owned_processes": [],
+      "no_owned_orphans": true,
+      "authoritative_game_image_hashes_unchanged": true
+    },
+    "preflight_failure_and_pivot": "An initial bounded runner attempt timed out before launch while using full-root fingerprints. No runtime process or input resulted. The validated alternate preflight checked the exact authoritative executable/module hashes and disposable work executable hashes, then captured the provider pointer successfully."
+  },
+  "recovered_contract": {
+    "existing_static_chain": "FUN_1404f4fc calls the key-to-template provider, then calls the metadata service at DAT_140891BC+0xa0; metadata vtable slot +0x0c returns a record pointer. Its dword at record+0x30 is copied to item-instance+0x34, which the add/merge path uses as a quantity limit. See iteration804.",
+    "runtime_dispatch": "In this startup capture, that service field is non-null and its vtable slot +0x0c resolves to a code entry inside the verified disposable GoldenLand.exe image. The live bytes match the pre-existing static disassembly exactly over the captured 128-byte prefix.",
+    "concrete_template": "The previously verified provider-map walk maps QST_1_0_51 to template 1019. Its exact member is items\\data\\1019.itm (131 bytes); tag 4 and embedded template ID 1019 lead to icon path T_QUEST_ITEM\\QST_1_0_51.bmp."
+  },
+  "implementation": {
+    "changed_gameplay_behavior": false,
+    "production_files_changed": [],
+    "reason": "The read-only startup capture identifies the runtime dispatch target but does not invoke the provider or observe its returned record. No numeric record+0x30 value for key 1019, native item instance, owner/container, or add input/result was obtained. Writing a stack limit or inventory behavior would invent semantics."
+  },
+  "verification": {
+    "runtime": "The owned disposable GoldenLand.exe and loaded Server.dll identities matched the expected images; process-memory reads were read-only. The runtime slot code prefix matched 128 bytes from the existing static disassembly. Registry restoration, disposable reset, protected image hashes, and absence of owned orphans all passed.",
+    "resource_boundary": "The exact .itm raw bytes are preserved in the derived artifact. Its byte at file offset 0x30 lies inside the embedded icon-path bytes; no direct equivalence between file offset 0x30 and provider-record offset 0x30 is supported.",
+    "tests": "No production code changed; no gameplay test was added or run. The initial static JSON/evidence validity check remains to be run before commit."
+  },
+  "unresolved": [
+    "The returned metadata record pointer/value for the concrete key QST_1_0_51 / template 1019.",
+    "The numeric meaning/value of record+0x30 for this item and any relation to a field encoded in its .itm resource.",
+    "A runtime item instance, actor/container ownership, add count, and native-visible inventory or notification result."
+  ],
+  "next_action": "Iteration807: pivot from the item metadata lookup to the higher-impact open combat spine. Use existing RL_5 native evidence to identify one reachable, attackable target and a measurable pre-action HP/status/death field before sending any attack input. Do not act on the visual target alone; if no target and state observables can be joined, pivot again without reusing the item or Kotar reply path.",
+  "scope_guard": "The runtime capture confirms a live service object and dispatch code address only. It does not recover the per-key metadata record or prove a working native item-add transition."
+}
