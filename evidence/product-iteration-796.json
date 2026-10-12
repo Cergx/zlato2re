@@ -1,0 +1,70 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 796,
+  "title": "Quest reference resolution and pending-record handoff",
+  "status": "STRING_TO_KEY_CONVERSION_RECOVERED_PENDING_DRAIN_HANDOFF_STATIC",
+  "milestone": "Resolve the CScript RS_QuestComplete string reference through the native host SDB service and trace the accepted request into the quest manager's pending-record path.",
+  "derived_from": [
+    "evidence/product-iteration-788.json",
+    "evidence/product-iteration-794.json",
+    "evidence/product-iteration-795.json",
+    "runs/iteration794-quest-consumer/helper-140591b8.txt",
+    "runs/iteration794-quest-consumer/native-oracle.json",
+    "runs/iteration796-quest-reference-handoff.json"
+  ],
+  "recovered_contract": {
+    "script_reference": {
+      "command_id": "0x07000000",
+      "corpus_usage": "Existing Iteration788 Tier-A CScript evidence: 219 RS_QuestComplete invocations in 100 resources; each has one string argument. The six calls in scripts\\dialogs\\l1_1\\l1.p618_svet_1zav.d618.age.cs pass the literal 'armor'.",
+      "interpretation_limit": "The resource string is a lookup key, not itself the numeric quest record key. The command name and local script branch do not establish completion effects."
+    },
+    "host_sdb_service": {
+      "resource_request": "sdb_diary_single_quest_tech.sdb",
+      "native_object": "GoldenLand.exe constructs the host SDB string-to-u32 table, loads this resource request, and publishes the table pointer in the host API field at +0x40.",
+      "vtable": "At host vtable 0x0047F808, +0x1c inserts a string/u32 pair through 0x00408F80; +0x2c resolves a string through 0x00408E84.",
+      "lookup_behavior": "0x00408E84 performs the hash-table string lookup and, when found, writes the stored u32 value through the output pointer and returns true; a miss returns false.",
+      "server_bridge": "Server GetServerAPI at 0x1405CCA0 reads host API +0x40 into DAT_14088E0C. FUN_140591B8 invokes the +0x2c lookup with the RS_QuestComplete string and output storage."
+    },
+    "asset_cross_check": {
+      "archive": "configured host data archive sdb.pak, located via replay.host_data.pak_data_dir()",
+      "candidate_entry": "sdb\\diary\\single_quest_tech.sdb",
+      "payload_bytes": 9134,
+      "payload_sha256": "4620a2f8fdf3fe64b61bcd321c3c2a545a58ba1b4bc362e6b7369b8e997c025a",
+      "records": 555,
+      "unique_numeric_values": 555,
+      "unique_string_keys": 555,
+      "examples": {
+        "armor": 252,
+        "road": 482,
+        "road_1": 483,
+        "tower": 0
+      },
+      "resource_name_mapping_limit": "The host requests the flattened resource basename shown above; the archive contains the matching directory entry. The static archive cross-check does not claim a runtime file-open trace."
+    },
+    "pending_handoff": {
+      "command_site": "Server callback FUN_140403DC for command 0x07000000 passes DAT_14089740 to FUN_140591B8 with manager DAT_14088E04 as this.",
+      "accepted_request": "After successful reference resolution, FUN_140591B8 writes a 0x58-byte pending record into the manager's queue and sets its pending-presence bit; it grows the queue through FUN_1405ABEC when capacity is reached.",
+      "drain_entry": "The manager vtable slot +0x24 points to thunk 0x14030A38, which calls FUN_1405A46C. Existing Iteration794 evidence shows that this consumer scans presence bits and 0x58-stride records, performs quest/stage record updates, and clears drained bits.",
+      "handoff_status": "The write-to-queue and exposed drain entry are proven statically. No direct call from the writer to the drain was found in this scoped path; invocation timing and the caller that triggers the drain remain unknown."
+    }
+  },
+  "implementation": {
+    "changed_behavior": false,
+    "reason": "The numeric reference conversion and pending-record queue handoff are now supported contracts, but the drain trigger, raw record-field meaning, native quest-state semantics, and player-visible progression are not established. Mutating calculated quest state here would invent behavior.",
+    "deferred_request_behavior": "Iteration794's bounded dialogue evaluator still preserves RS_QuestComplete as an output-only deferred request. This milestone did not change the viewer, script evaluator, save model, or game runtime."
+  },
+  "verification": {
+    "static": "Headless Ghidra inspection of the existing GoldenLand.exe and Server.dll programs checked the host SDB constructor/loader, hash-table lookup and insertion, API +0x40 bridge, RS_QuestComplete callback callsite, manager writer, vtable slot, and drain wrapper.",
+    "data": "The configured sdb.pak target entry was read through the repository PAK resolver. A separate manual little-endian length walk closed exactly at byte 9134 and matched replay.sdb_text.walk_sdb record-for-record. All 555 numeric values and all 555 string keys are unique; armor resolves to 252. Positive-control entry sdb\\dialogs\\dialogsphrases.sdb was present and its decompressed size matched the archive index.",
+    "runtime": "No game launch, input, debugger, breakpoint, instrumentation, or native runtime state mutation was used in this milestone.",
+    "code_tests": "No implementation code changed; no test suite was run."
+  },
+  "unresolved": [
+    "Whether the host request string resolves to this exact PAK entry during runtime; static resource request and archive basename agree, but no runtime file-open trace was taken.",
+    "The exact raw 0x58 pending-record field semantics and how the script reference is represented inside it.",
+    "Which caller/tick invokes the manager vtable +0x24 drain and when it runs relative to script evaluation.",
+    "The native meaning of the quest/stage record updates and any visible journal, progression, or save effect.",
+    "Whether the six 'armor' script calls are reachable in the native scenario and their resulting quest state."
+  ],
+  "scope_guard": "This is a recovered conversion and queue-handoff contract, not an executable quest completion implementation or proof of a player-visible effect. Do not label raw record fields as completed stages without recovering the drain trigger and semantics."
+}

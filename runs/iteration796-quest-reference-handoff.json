@@ -1,0 +1,104 @@
+{
+  "iteration": 796,
+  "kind": "static_binary_and_archive_cross_check",
+  "runtime_experiment": false,
+  "binary_programs": [
+    {
+      "program": "GoldenLand.exe",
+      "analysis_project": "runtime/ghidra_proj/host_action_full",
+      "findings": [
+        {
+          "address": "0x0042CF56",
+          "evidence": "FUN_0042CA7C allocates and constructs the SDB hash table with FUN_00408EB0(..., 8), stores the object at DAT_0046C348, then calls FUN_00408A00 with resource request 'sdb_diary_single_quest_tech.sdb'."
+        },
+        {
+          "address": "0x0042C350",
+          "evidence": "The host API builder publishes DAT_0046C348 in the API field at +0x40. Server GetServerAPI at 0x1405CCA0 reads that field into DAT_14088E0C."
+        },
+        {
+          "address": "0x0047F808",
+          "evidence": "Host SDB object vtable: slot +0x1c -> FUN_00408F80 insert; slot +0x2c -> FUN_00408E84 lookup."
+        },
+        {
+          "address": "0x00408A00..0x00408BB9",
+          "evidence": "The loader reads each SDB record's u32 value and string, then uses vtable slot +0x1c. At 0x00408B52..0x00408B6D, EAX is the u32 value, EDX points to the text key, and CALL dword ptr [EBX+0x1c] receives value and key."
+        },
+        {
+          "address": "0x00408E84",
+          "evidence": "Calls FUN_004031C4 to find a string key; on match writes entry[1] through the output parameter and returns 1; miss returns 0."
+        },
+        {
+          "address": "0x004031C4",
+          "evidence": "Computes the hash bucket, follows entry[2] chains, compares entry[0] strings, and returns the matching entry pointer."
+        },
+        {
+          "address": "0x00408F80 / 0x00408808",
+          "evidence": "Insertion allocates a node, copies the string key at node+0, stores the u32 value at node+4, links node+8 into the bucket chain, and indexes the pair in the sorted list."
+        }
+      ]
+    },
+    {
+      "program": "Server.dll",
+      "analysis_project": "runtime/ghidra_proj/srv_p3",
+      "findings": [
+        {
+          "address": "0x140403F3..0x14040404",
+          "evidence": "RS_QuestComplete callback passes DAT_14089740 as the reference; ECX is DAT_14088E04; it calls FUN_140591B8."
+        },
+        {
+          "address": "0x1405CCA0..0x1405CCA3",
+          "evidence": "GetServerAPI copies host API field +0x40 to DAT_14088E0C, the host SDB interface used by FUN_140591B8."
+        },
+        {
+          "address": "0x140591B8..0x14059F68",
+          "evidence": "The helper queries the host string-to-u32 lookup and, when found, writes a 0x58-byte pending record to the manager queue at this+4 and sets a pending-presence bit. Capacity growth uses FUN_1405ABEC. It does not directly call the drain in the scoped path."
+        },
+        {
+          "address": "0x14092F00 vtable +0x24; 0x14030A38",
+          "evidence": "The manager vtable's +0x24 slot targets thunk 0x14030A38, which calls FUN_1405A46C."
+        },
+        {
+          "address": "0x1405A46C",
+          "evidence": "Existing Iteration794 evidence: scans pending-presence bits and records with 0x58 stride, updates whole-quest or matching-stage record fields, then clears drained bits. The caller/timing of the drain is not recovered here."
+        }
+      ]
+    }
+  ],
+  "archive_cross_check": {
+    "resolver": "replay.host_data.pak_data_dir()",
+    "archive": "sdb.pak",
+    "archive_entry_count": 45,
+    "target_entry": "sdb\\diary\\single_quest_tech.sdb",
+    "target_uncompressed_size": 9134,
+    "target_sha256": "4620a2f8fdf3fe64b61bcd321c3c2a545a58ba1b4bc362e6b7369b8e997c025a",
+    "magic": "SDB ",
+    "manual_walk": {
+      "record_layout": "u32 numeric value, u32 byte length, CP1251 string bytes",
+      "records": 555,
+      "final_offset": 9134,
+      "exact_closure": true,
+      "unique_numeric_values": 555,
+      "unique_string_keys": 555,
+      "matches_replay_sdb_text_walk": true,
+      "selected_keys": {
+        "armor": 252,
+        "road": 482,
+        "road_1": 483,
+        "tower": 0,
+        "QST_1_0_51": null
+      }
+    },
+    "positive_control": {
+      "entry": "sdb\\dialogs\\dialogsphrases.sdb",
+      "present": true,
+      "uncompressed_size": 854634,
+      "read_length_matches_index": true
+    }
+  },
+  "corpus_link": "Existing evidence/product-iteration-788.json supplies the independently parsed CScript corpus evidence: RS_QuestComplete command ID 0x07000000; six 'armor' calls in scripts\\dialogs\\l1_1\\l1.p618_svet_1zav.d618.age.cs. This milestone does not rescan or claim runtime reachability.",
+  "limitations": [
+    "No game process was launched and no runtime state or instrumentation was touched.",
+    "No direct call from the 0x140591B8 writer to the 0x1405A46C drain was observed; the drain's vtable entry is recovered, not its invocation timing.",
+    "No source-code or viewer behavior was changed because raw pending-record semantics and visible quest effects remain unresolved."
+  ]
+}

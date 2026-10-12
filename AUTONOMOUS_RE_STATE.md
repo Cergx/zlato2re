@@ -4,15 +4,15 @@ Mode: `USER_AWAY_RUNTIME_ALLOWED` — standing autonomous project work is resume
 Standing authorization: `CONTINUOUS_PROJECT_WORK_ALLOWED` until explicitly paused or revoked.
 External loop invocation rule: Each external invocation performs exactly one meaningful milestone. At its safe boundary, clean up owned runtime processes/instrumentation, record evidence, verify the changed surface, commit coherent milestone work, and update the single authoritative Current NEXT; then return a final report. Returning ends this invocation, not standing authorization; the next external invocation may continue. Never start a second milestone or restart `/loop` in the same invocation.
 
-Iteration: 795
+Iteration: 796
 
-Last completed: **Iteration795** identified the native L1_3 storage-room actor by hover as `Заведующий складом`, but two distinct left-input forms did not open dialogue or show a quest transition. Ghidra decompilation reclassified `0x14058B1C` as a pending-record flatten/copy helper, not a command-to-key converter; direct callers are absent from the current static call graph, while virtual dispatch remains unexamined. No supported quest behavior changed. Runtime evidence is `evidence/product-iteration-795.json`; all three owned runs ended `CLEANED`, HKCU restored, baseline matched, no external writes/processes. Iterations755–759 are prior RL_5 movement progress, not new 760–794 work.
+Last completed: **Iteration796** recovered the native `RS_QuestComplete` string-to-u32 lookup through the host SDB table and its handoff into the quest manager. The host loader registers text keys with numeric values; the Server helper resolves the script reference and queues a 0x58-byte pending record when found. The manager's vtable +0x24 points to the drain at `0x1405A46C`. The configured `sdb.pak` candidate `sdb\\diary\\single_quest_tech.sdb` closes exactly at 9,134 bytes in two independent walks (555 unique key/value records); `armor` maps to 252. Drain invocation timing, pending-record field meaning, and visible quest effects remain unresolved, so no quest-state mutation or production code change was made. No game/runtime process or instrumentation was used. Evidence: `evidence/product-iteration-796.json` and `runs/iteration796-quest-reference-handoff.json`. Iterations755–759 are prior RL_5 movement progress, not new progress760–794.
 
 
 Prior turn: **the game uses DirectInput 7** (DI8 prefix `31 08 79 bf` absent from both `GoldenLand.exe` and `dinput.dll`); the two GUIDs it uses are **vtable-call arguments, not the creation REFIID**. Every WS2_32 import has live call sites: `socket(AF_INET=2, SOCK_DGRAM=2, IPPROTO_UDP=0x11)`, `bind` with `sin_family=AF_INET`, `recvfrom` into a **1024-byte** buffer, `sendto` in a flush loop, `WSAStartup(0x101)` (MAKEWORD(1,1), WinSock 1.1), and error handling on **`WSAEWOULDBLOCK` (10035)** and **`WSAENETDOWN` (10049)**. A **2-entry socket table** at `0x47D908` is closed on shutdown. Evidence: `evidence/host-udp-subsystem-20261003.json`.
 
 
-Current NEXT: **Iteration796 — pivot from the two ineffective L1_3 actor-click forms to targeted static writer/vtable dataflow for `RS_QuestComplete`: recover the string-reference-to-native-key conversion and the indirect handoff into the pending-record manager; implement only a behavior supported by that recovered contract. Do not build another request inspector or repeat the same scene inputs.**
+Current NEXT: **Iteration797 — close the concrete quest execution gap: identify the actual caller/timing of the manager vtable +0x24 drain and recover the exact 0x58 pending-record fields used by `FUN_1405A46C`; then implement the supported resolved-key→pending→state transition in the runnable script/game path, with an observing regression. Do not stop at another request inspector or infer player-visible semantics from field names.**
 
 Previous milestone (iteration 578, retained): **Implemented incoming type-12 dialogue presentation lifecycle, not Server VM execution.** Direct program-scoped MCP disassembly and hash-validated section-mapped Capstone confirm `0x120A0F9C` compares incoming ID against `this+0x4BC`; unchanged ID writes the cache to `+0x4C0` and returns; changed ID updates `+0x4BC` then `+0x4C0` before full-dword phrase/count tests. Changed zero/zero calls clear and returns before phrase lookup. `interaction.DialoguePresentation` implements this one-scope cache/visible-content contract. Iteration765 removed the manually injected CLEAR button and now feeds the separate record ID7 fixture only after selected reply `0x3583`; this is a record-backed presentation transition, not native callback, VM, or quest-state execution. Native cache initialization/reset and cross-object scope remain UNKNOWN.
 
@@ -37,11 +37,11 @@ Decided-so-far save grammar (do not re-derive): 104-byte header + `BT_SCRN` worl
 # Autonomous RE state
 
 Mutable working state. Rewritten freely as research advances. Companion to `AUTONOMOUS_RE_LOOP.md` (stable charter — do not put plan detail there).
-Last updated: iteration795 (complete; Current NEXT is iteration796)
+Last updated: iteration796 (complete; Current NEXT is iteration797)
 
 ## Current objective
 
-Iteration796 will perform one bounded, static quest-reference/manager-handoff investigation. The live P618 actor is identified, but this scene’s tested left drag and bare left click did not execute dialogue. Follow the pending-record writer and indirect/vtable dispatch rather than retrying these inputs; stop after this one milestone and do not start iteration797 in the same invocation.
+Iteration797 will trace the recovered quest manager's +0x24 drain and exact pending-record fields to establish a safe executable transition for `RS_QuestComplete`. Integrate the supported transition into the runnable script/game path; keep quest UI, save effects, and any unsupported semantics separate, and do not produce another request inspector.
 
 ## Current best understanding
 
