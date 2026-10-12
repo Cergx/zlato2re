@@ -1,0 +1,43 @@
+{
+  "milestone": {
+    "iteration": 781,
+    "status": "RESEARCH_COMPLETE_PIVOT",
+    "authorization": "Continuous project-work authorization remains persisted in AUTONOMOUS_RE_STATE.md.",
+    "summary": "Compared explicit Kotar_povtor starting values on supported dialogue paths, checked all ten configured save checkpoints for a supported calculated CScript page, and recovered the bounded Server.dll D_PlaySound string-buffer contract. No gameplay implementation or native runtime run this iteration."
+  },
+  "state_branch_scope": {
+    "method": "Evaluate the six existing independently native-key-anchored Kotar dialogue inputs with initial Kotar_povtor set to 0, 1, 3, and 6. Inspect the exact compiled graph's remaining Kotar_povtor predicates and parent nodes.",
+    "observed_supported_outputs": [
+      {"input": ["0x40A2", "0x3551"], "output": ["phrase 0x31A7", "replies 0x3AAD/0x31AD"], "visited": 114},
+      {"input": ["0x31A7", "0x31AD"], "output": ["phrase 0x31B3", "replies 0x31B4/0x3AAD"], "visited": 113},
+      {"input": ["0x31A7", "0x3AAD"], "output": ["phrase 0x3B2F", "reply 0x3583"], "visited": 112},
+      {"input": ["0x31B3", "0x31B4"], "output": ["phrase 0x52", "replies 0x31B7/0x3AAD"], "visited": 113},
+      {"input": ["0x52", "0x31B7"], "output": ["phrase 0x2A75", "reply 0x31C9"], "visited": 112},
+      {"input": ["0x2A75", "0x31C9"], "output": ["phrase 0x31CA", "reply 0x3583"], "visited": 109}
+    ],
+    "interpretation": "These six supported paths produce identical outputs for the tested Kotar_povtor values; none reaches a Kotar_povtor predicate. The compiled graph contains six separate equality predicates comparing Kotar_povtor with 3, 2, 1, 0, 5, and 6. Their tag-2 parents/control semantics remain unsupported. No global claim about all native Kotar dialogue paths is made."
+  },
+  "save_checkpoint_scope": {
+    "method": "Read-only parse of all ten configured authoritative slot saves and attempted evaluation against the existing fail-closed compiled-graph subset.",
+    "observed_state": "All ten saves have L1_Svetlograd_s1_MainQuest=1.0. Slots 0/8/9 carry LastPhrase=0x3B2F, LastAnswer=0x3583, Kotar_povtor=1; slot1 carries 0x1AA4/0x0F97, Kotar_povtor=6; slots2-6 have distinct dialogue combinations with Kotar_povtor=3; slot7 carries 0x32BD/0x32FD, Kotar_povtor=3.",
+    "calculated_result": "No save checkpoint maps to a supported calculated page: slots0/8/9 fail closed on unsupported L1_Svetlograd_s1_MainQuest write; slot7 on unsupported command 0x01000005; slots1-6 on a path with no D_Say phrase. This is bounded to the current evaluator subset and ten configured saves; it does not establish native VM causality."
+  },
+  "d_play_sound_contract": {
+    "compiled_native_anchor": "Existing runtime-crosswalked compiled node 547 carries D_PlaySound command 0x01000007 with string argument Kotar\\tak_vot.ogg before the independently crosswalked stage-1 Type12 record. Registration in the Server.dll full-disassembly artifact maps ID 0x01000007 to handler 0x1403FCEC.",
+    "handler": "Server.dll handler 0x1403FCEC accepts the typed three-argument command route; when the active context at 0x14088DE8 and its +0x2CC object are non-null, it passes string storage 0x14089740 to helper 0x1404345C.",
+    "helper": "At 0x1404345C, the helper clears 0x104 bytes beginning at context+0x1BC, measures the input C string, removes its final four bytes only when the fourth-from-end byte is '.', then copies the resulting NUL-terminated string into the field. For Kotar\\tak_vot.ogg the stored form is Kotar\\tak_vot. The helper does not show path prefixing, case conversion, archive access, or sound-device output.",
+    "bounded_field_census": "The complete 9,074,845-byte evidence/native-server-full-disassembly-20260916.txt artifact was searched for the literal 0x1BC; the positive controls include setter 0x1404346C and reset 0x14043D4E. Apart from control-flow/branch text and unrelated stack offsets, no direct object+0x1BC read appears in this Server.dll artifact. This census excludes neither indirect use nor a consumer in another module or runtime-generated code.",
+    "resource_candidate": "The configured immutable sounds.pak contains sounds\\dialogs\\kotar\\tak_vot.ogg (506882 bytes, OggS header, SHA-256 48359ec9bbc3f7bdabc0b01fc7e08dcb79410202f44bf4c22fb5fc0e520367b2). This exact archive key is a matching resource candidate; the D_PlaySound handler's mapping from its stored stem to this archive key is not proven."
+  },
+  "verification": {
+    "runtime": "No GoldenLand/DXWnd process launched; no native input or playback attempted.",
+    "tests": "No production code changed. Evidence validation is required after recording this product, state, ledger, and high-water mark."
+  },
+  "claim_limits": [
+    "D_PlaySound is not implemented as actual audio playback.",
+    "No native sound-device output, file open, volume, timing, repeat, or cue-consumer behavior is established.",
+    "No Kotar_povtor branch semantics or native global readback is established.",
+    "Unsupported save effects and the terminal 0x3583 item/quest effects remain unsupported."
+  ],
+  "next": "Iteration782: trace the D_PlaySound context field across the Server/host/Client boundary and identify an independently evidenced playback consumer. Do not repeat the Server.dll setter-only scan; use a different module/API route or pivot to another playable-spine behavior if no concrete cross-module consumer is found. Implement audio only when the consumer, resource-key mapping, and timing are grounded."
+}
