@@ -1,0 +1,38 @@
+{
+  "iteration": 823,
+  "purpose": "Read-only preflight for selector-2 attach, then targeted immutable item-template offset comparison after no attachable process was found.",
+  "process_inventory": {
+    "method": "automation.goldenctl.process_rows()",
+    "process_rows": 269,
+    "positive_control": {
+      "pid": 5344,
+      "name": "python3.13.exe",
+      "image_path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\python3.13.exe"
+    },
+    "target_names": ["GoldenLand.exe", "dxwnd.exe"],
+    "target_matches": [],
+    "actions": "No game/DXWnd launch, foreground input, debugger, instrumentation, or process termination."
+  },
+  "asset_probe": {
+    "asset_root": "automation.host_paths.resolve_host_path('pak_data_dir', must_exist=True)",
+    "archives": {
+      "items.pak": {
+        "entry_count": 3786,
+        "member": "items\\data\\1019.itm",
+        "member_bytes": 131,
+        "sha256": "5b36d7723207ffc12f0d5604a59263a74575e69f09e606024a4a60372f7efc43",
+        "embedded_template_id": 1019,
+        "icon_path": "T_QUEST_ITEM\\QST_1_0_51.bmp",
+        "tag4_tail_offset": 55,
+        "icon_path_data_range": [28, 55],
+        "raw_file_offset_0x30": "5f35312e",
+        "raw_file_offset_0x30_ascii": "_51."
+      },
+      "items.update.3.pak": {
+        "member_1019_present": false
+      }
+    },
+    "parsers": ["replay.pak_reader.Pak", "replay.item_catalog.parse_tag4_item_record"],
+    "interpretation_limit": "The raw .itm file offset 0x30 falls inside the icon-path bytes. This does not map the separate native provider metadata record+0x30 to a .itm field or numeric stack cap."
+  }
+}
