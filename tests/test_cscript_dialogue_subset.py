@@ -38,11 +38,20 @@ class TestKotarCscriptSubset(unittest.TestCase):
         self.assertEqual(page['keys'], expected)
         self.assertEqual(page['keys'], self.pages[1]['keys'])
         self.assertTrue(all(text for text in page['lines']))
-        # This output is calculated from the compiled graph; these source-side
-        # effects are deliberately not applied by the bounded evaluator.
+        # Calculated script state uses explicit input state and the compiled
+        # graph; it is not copied from the captured Type12 record.
         self.assertEqual(page['source'], 'CSCRIPT_CALCULATED')
         self.assertIn('D_PlaySound', page['ignored_commands'])
-        self.assertIn('state_write:Kotar_povtor', page['ignored_commands'])
+        self.assertEqual(page['state_writes'], (('Kotar_povtor', 1.0),))
+        self.assertEqual(page['script_state'], {'Kotar_povtor': 1.0})
+
+    def test_supported_state_write_is_local_to_the_calculation(self):
+        initial = {'LastPhrase': 0x40A2, 'LastAnswer': 0x3551}
+        result = evaluate_supported_dialogue(self.nodes, initial)
+        self.assertEqual(
+            result['state_writes'], (('Kotar_povtor', 1.0),))
+        self.assertEqual(result['state']['Kotar_povtor'], 1.0)
+        self.assertEqual(initial, {'LastPhrase': 0x40A2, 'LastAnswer': 0x3551})
 
     def test_each_explicit_reply_id_matches_native_anchored_output(self):
         stage1 = _calculated_kotar_page(
@@ -72,6 +81,7 @@ class TestKotarCscriptSubset(unittest.TestCase):
                          'captured Kotar stage-2 verified reply')
         self.assertEqual(branch_page['display_keys'], [0x31B3, 0x31B4])
         self.assertEqual(branch_page['lines'], self.pages[2]['lines'])
+        self.assertEqual(branch_page['script_state'], {'Kotar_povtor': 1.0})
 
     def test_native_31b4_output_displays_rows_but_only_31b7_is_selectable(self):
         stage1 = _calculated_kotar_page(

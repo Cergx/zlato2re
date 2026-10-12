@@ -1,0 +1,52 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 780,
+  "status": "IMPLEMENTED_BOUNDED_CSCRIPT_STATE_WRITE",
+  "milestone": "Carry one runtime-crosswalked Kotar CScript state assignment through calculated dialogue pages without reusing a captured state value.",
+  "observable_gap": "The parsed l1_3 Kotar graph executes the observed stage-1 dialogue path and computes its phrase/replies, but the evaluator previously recognized Kotar_povtor = 1.0 only as an ignored command and did not propagate it into the next calculated CScript step.",
+  "native_contract": {
+    "compiled_graph": "The pinned Kotar .age.cs graph has tag-50 node 551 with operands Kotar_povtor (tag 23) and 1.0 (tag 24), and convergent continuation to node 554. The independent runtime crosswalk maps the live node pointer/0x58 stride to parsed nodes 551-554; it records the node-551 update at 11:15:50.044750Z before the stage-1 Type12 record at 11:15:50.053468Z.",
+    "independent_dialogue_result": "The existing native Type12 capture for explicit input LastPhrase=0x40A2 / LastAnswer=0x3551 independently anchors calculated phrase 0x31A7 and replies 0x3AAD/0x31AD. The capture anchors output keys only; it is not used as the calculated page content or as the Kotar_povtor value.",
+    "evidence_sources": [
+      "evidence/client-dialogue-cs-20261004.json:RUNTIME_ITERATION762_CSCRIPT_D_SAY_TYPE12_SOURCE",
+      "evidence/product-iteration-763.json",
+      "evidence/product-iteration-763.json: scope limit on native state readback and downstream consumer"
+    ],
+    "boundary": "This crosswalk observes a CScript node update and its ordering relative to the Type12 record, not a readback of the native variable table or any later world/quest consumer. Do not claim native global-state readback or general Server VM execution."
+  },
+  "implementation": {
+    "files": [
+      "replay/cs_dialogue.py",
+      "replay/input_play.py",
+      "tests/test_cscript_dialogue_subset.py",
+      "tests/run_all.py",
+      "replay/README.md"
+    ],
+    "contract": "The fail-closed bounded evaluator applies the supported Kotar_povtor assignment to its copied calculation state, returns the ordered state_writes and state mapping, and never mutates the caller's mapping. _calculated_kotar_page carries only its non-dialogue script_state into a subsequent calculated step and exposes the current state's writes. Unsupported state writes remain rejected. D_PlaySound and native item/quest command effects remain unapplied.",
+    "user_surface": "The l1_3 Tk replay viewer calculates the 0x40A2/0x3551 page from the parsed graph; selecting calculated reply 0x31AD calculates the next page while carrying script_state. Captured native rows/records are used as anchors and text validation, not injected page state. This remains a bounded replay surface, not a general runnable game."
+  },
+  "verification": {
+    "focused": "python tests/test_cscript_dialogue_subset.py: 9 tests passed, including independent native key matching, local state-write result, caller-state immutability, state carry, and existing fail-closed cases.",
+    "full_suite": "python tests/run_all.py: 276 tests passed; the CScript test floor is 9.",
+    "cli_smoke": "python -m replay.input_play --smoke --output runs/iteration780-cscript-state/cli-smoke l1_3: PASS; resolved all 8 actors and rendered the scene plus 4 resource-backed Kotar checkpoints. The smoke exited without launching GoldenLand.",
+    "gui_smoke": {
+      "command": "python runs/iteration780-cscript-state/reproduce_viewer_smoke.py",
+      "result": "runs/iteration780-cscript-state/viewer-smoke/result.json (PASS; actual 600x1057 mapped Tk window, no callback failures)",
+      "stage1_screenshot": {
+        "path": "runs/iteration780-cscript-state/viewer-smoke/calculated-stage1-window.png",
+        "sha256": "40574d80df1f3a938bbe2a72de62b830d52e4f9d851101a1d2127e893e0303ff"
+      },
+      "stage2_screenshot": {
+        "path": "runs/iteration780-cscript-state/viewer-smoke/calculated-stage2-window.png",
+        "sha256": "77125c52175e1f089706b5ad7955e5baf972effd52e2c4a0cca36d68c98a1e71"
+      },
+      "scope": "Viewer opened/quit through its own controls; it did not launch GoldenLand. Screenshots visibly show the calculated Russian stage-1 and stage-2 dialogue pages."
+    }
+  },
+  "unsupported": [
+    "No direct native variable-table readback, persisted quest state, or world-side effect is demonstrated.",
+    "The L1_Svetlograd_s1_MainQuest / RS_PersonAddItem branch associated with terminal LastAnswer 0x3583 still fails closed; item/quest commands were not implemented, and native terminal-row click attempts remain distinct from a selectable choice.",
+    "D_PlaySound, generic CScript, server command execution, native dialogue callbacks/record-ID generation, and full-game integration remain unsupported."
+  ],
+  "next": "Iteration781: trace the six Kotar_povtor equality checks in the exact compiled graph through only their reachable input paths; compare their calculated outputs using explicit value 0 versus the runtime-crosswalked value 1.0, then extend only a selectable, independently native-anchored branch. If no branch output is affected, pivot to a different playable-spine contract rather than growing state infrastructure without a consumer."
+}

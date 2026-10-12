@@ -12855,5 +12855,877 @@
     "full_quest_manager_raw": "runs/iteration772-terminal-quest-contract/full-manager-raw-decode.json",
     "implementation": "No game code change; no terminal script semantics implemented or claimed.",
     "pivot": "Close foreground-dependent quest-chain replay. Recover the concrete item-metadata key resolver through bounded native startup memory, no foreground acquisition/input/INT3, reading DAT14088DFC and virtual+2c after module identity validation. This avoids the drive bottleneck and supports rendering owned item IDs once joined. Broad archive/static inventories remain closed."
+  },
+  "STATIC__ITER774_ITEM_KEY_METADATA_MATCH_CONTRACT": {
+    "schema": "zlato2re.item-metadata-native-contract.v1",
+    "iteration": 774,
+    "server_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+    "image_base": "0x14000000",
+    "source_input": "host:authoritative_zlato2/Server.dll",
+    "install_function": {
+      "start": "0x1405cbf0",
+      "end_exclusive": "0x1405cd2f",
+      "raw_sha256": "cd64e86620c0cb967defde7556b1402357bb13c21bf76e89eba576a7d323321f",
+      "instruction_count": 81,
+      "terminal_ret_verified": true,
+      "instructions": [
+        {
+          "va": "0x1405cbf0",
+          "bytes": "55",
+          "mnemonic": "push",
+          "op_str": "ebp"
+        },
+        {
+          "va": "0x1405cbf1",
+          "bytes": "8bec",
+          "mnemonic": "mov",
+          "op_str": "ebp, esp"
+        },
+        {
+          "va": "0x1405cbf3",
+          "bytes": "6aff",
+          "mnemonic": "push",
+          "op_str": "-1"
+        },
+        {
+          "va": "0x1405cbf5",
+          "bytes": "681e5f0714",
+          "mnemonic": "push",
+          "op_str": "0x14075f1e"
+        },
+        {
+          "va": "0x1405cbfa",
+          "bytes": "64a100000000",
+          "mnemonic": "mov",
+          "op_str": "eax, dword ptr fs:[0]"
+        },
+        {
+          "va": "0x1405cc00",
+          "bytes": "50",
+          "mnemonic": "push",
+          "op_str": "eax"
+        },
+        {
+          "va": "0x1405cc01",
+          "bytes": "64892500000000",
+          "mnemonic": "mov",
+          "op_str": "dword ptr fs:[0], esp"
+        },
+        {
+          "va": "0x1405cc08",
+          "bytes": "83ec18",
+          "mnemonic": "sub",
+          "op_str": "esp, 0x18"
+        },
+        {
+          "va": "0x1405cc0b",
+          "bytes": "8965f0",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [ebp - 0x10], esp"
+        },
+        {
+          "va": "0x1405cc0e",
+          "bytes": "897ddc",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [ebp - 0x24], edi"
+        },
+        {
+          "va": "0x1405cc11",
+          "bytes": "8975e0",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [ebp - 0x20], esi"
+        },
+        {
+          "va": "0x1405cc14",
+          "bytes": "895de4",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [ebp - 0x1c], ebx"
+        },
+        {
+          "va": "0x1405cc17",
+          "bytes": "33d2",
+          "mnemonic": "xor",
+          "op_str": "edx, edx"
+        },
+        {
+          "va": "0x1405cc19",
+          "bytes": "8b4508",
+          "mnemonic": "mov",
+          "op_str": "eax, dword ptr [ebp + 8]"
+        },
+        {
+          "va": "0x1405cc1c",
+          "bytes": "8b4d0c",
+          "mnemonic": "mov",
+          "op_str": "ecx, dword ptr [ebp + 0xc]"
+        },
+        {
+          "va": "0x1405cc1f",
+          "bytes": "894de8",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [ebp - 0x18], ecx"
+        },
+        {
+          "va": "0x1405cc22",
+          "bytes": "a3bc910814",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [0x140891bc], eax"
+        },
+        {
+          "va": "0x1405cc27",
+          "bytes": "8911",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [ecx], edx"
+        },
+        {
+          "va": "0x1405cc29",
+          "bytes": "895104",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [ecx + 4], edx"
+        },
+        {
+          "va": "0x1405cc2c",
+          "bytes": "895108",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [ecx + 8], edx"
+        },
+        {
+          "va": "0x1405cc2f",
+          "bytes": "89510c",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [ecx + 0xc], edx"
+        },
+        {
+          "va": "0x1405cc32",
+          "bytes": "895110",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [ecx + 0x10], edx"
+        },
+        {
+          "va": "0x1405cc35",
+          "bytes": "8b15bc910814",
+          "mnemonic": "mov",
+          "op_str": "edx, dword ptr [0x140891bc]"
+        },
+        {
+          "va": "0x1405cc3b",
+          "bytes": "c7410460cd0514",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [ecx + 4], 0x1405cd60"
+        },
+        {
+          "va": "0x1405cc42",
+          "bytes": "c7410894cb0514",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [ecx + 8], 0x1405cb94"
+        },
+        {
+          "va": "0x1405cc49",
+          "bytes": "c7410cc4cb0514",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [ecx + 0xc], 0x1405cbc4"
+        },
+        {
+          "va": "0x1405cc50",
+          "bytes": "8b9a8c000000",
+          "mnemonic": "mov",
+          "op_str": "ebx, dword ptr [edx + 0x8c]"
+        },
+        {
+          "va": "0x1405cc56",
+          "bytes": "8bb294000000",
+          "mnemonic": "mov",
+          "op_str": "esi, dword ptr [edx + 0x94]"
+        },
+        {
+          "va": "0x1405cc5c",
+          "bytes": "8bbaa4000000",
+          "mnemonic": "mov",
+          "op_str": "edi, dword ptr [edx + 0xa4]"
+        },
+        {
+          "va": "0x1405cc62",
+          "bytes": "8b4204",
+          "mnemonic": "mov",
+          "op_str": "eax, dword ptr [edx + 4]"
+        },
+        {
+          "va": "0x1405cc65",
+          "bytes": "8b4a1c",
+          "mnemonic": "mov",
+          "op_str": "ecx, dword ptr [edx + 0x1c]"
+        },
+        {
+          "va": "0x1405cc68",
+          "bytes": "891d248e0814",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [0x14088e24], ebx"
+        },
+        {
+          "va": "0x1405cc6e",
+          "bytes": "89352c8e0814",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [0x14088e2c], esi"
+        },
+        {
+          "va": "0x1405cc74",
+          "bytes": "893d308e0814",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [0x14088e30], edi"
+        },
+        {
+          "va": "0x1405cc7a",
+          "bytes": "a3288e0814",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [0x14088e28], eax"
+        },
+        {
+          "va": "0x1405cc7f",
+          "bytes": "8b4210",
+          "mnemonic": "mov",
+          "op_str": "eax, dword ptr [edx + 0x10]"
+        },
+        {
+          "va": "0x1405cc82",
+          "bytes": "a3208e0814",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [0x14088e20], eax"
+        },
+        {
+          "va": "0x1405cc87",
+          "bytes": "50",
+          "mnemonic": "push",
+          "op_str": "eax"
+        },
+        {
+          "va": "0x1405cc88",
+          "bytes": "890de48d0814",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [0x14088de4], ecx"
+        },
+        {
+          "va": "0x1405cc8e",
+          "bytes": "8b4a24",
+          "mnemonic": "mov",
+          "op_str": "ecx, dword ptr [edx + 0x24]"
+        },
+        {
+          "va": "0x1405cc91",
+          "bytes": "890dfc8d0814",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [0x14088dfc], ecx"
+        },
+        {
+          "va": "0x1405cc97",
+          "bytes": "8b4a34",
+          "mnemonic": "mov",
+          "op_str": "ecx, dword ptr [edx + 0x34]"
+        },
+        {
+          "va": "0x1405cc9a",
+          "bytes": "890d108e0814",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [0x14088e10], ecx"
+        },
+        {
+          "va": "0x1405cca0",
+          "bytes": "8b4a40",
+          "mnemonic": "mov",
+          "op_str": "ecx, dword ptr [edx + 0x40]"
+        },
+        {
+          "va": "0x1405cca3",
+          "bytes": "890d0c8e0814",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [0x14088e0c], ecx"
+        },
+        {
+          "va": "0x1405cca9",
+          "bytes": "8b4a4c",
+          "mnemonic": "mov",
+          "op_str": "ecx, dword ptr [edx + 0x4c]"
+        },
+        {
+          "va": "0x1405ccac",
+          "bytes": "890d088e0814",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [0x14088e08], ecx"
+        },
+        {
+          "va": "0x1405ccb2",
+          "bytes": "8b4a70",
+          "mnemonic": "mov",
+          "op_str": "ecx, dword ptr [edx + 0x70]"
+        },
+        {
+          "va": "0x1405ccb5",
+          "bytes": "890df08d0814",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [0x14088df0], ecx"
+        },
+        {
+          "va": "0x1405ccbb",
+          "bytes": "8b4a74",
+          "mnemonic": "mov",
+          "op_str": "ecx, dword ptr [edx + 0x74]"
+        },
+        {
+          "va": "0x1405ccbe",
+          "bytes": "8b9284000000",
+          "mnemonic": "mov",
+          "op_str": "edx, dword ptr [edx + 0x84]"
+        },
+        {
+          "va": "0x1405ccc4",
+          "bytes": "890dec8d0814",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [0x14088dec], ecx"
+        },
+        {
+          "va": "0x1405ccca",
+          "bytes": "8915f48d0814",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [0x14088df4], edx"
+        },
+        {
+          "va": "0x1405ccd0",
+          "bytes": "e8af6bfaff",
+          "mnemonic": "call",
+          "op_str": "0x14003884"
+        },
+        {
+          "va": "0x1405ccd5",
+          "bytes": "33c0",
+          "mnemonic": "xor",
+          "op_str": "eax, eax"
+        },
+        {
+          "va": "0x1405ccd7",
+          "bytes": "50",
+          "mnemonic": "push",
+          "op_str": "eax"
+        },
+        {
+          "va": "0x1405ccd8",
+          "bytes": "50",
+          "mnemonic": "push",
+          "op_str": "eax"
+        },
+        {
+          "va": "0x1405ccd9",
+          "bytes": "6a01",
+          "mnemonic": "push",
+          "op_str": "1"
+        },
+        {
+          "va": "0x1405ccdb",
+          "bytes": "6860600000",
+          "mnemonic": "push",
+          "op_str": "0x6060"
+        },
+        {
+          "va": "0x1405cce0",
+          "bytes": "e8e78afaff",
+          "mnemonic": "call",
+          "op_str": "0x140057cc"
+        },
+        {
+          "va": "0x1405cce5",
+          "bytes": "83c414",
+          "mnemonic": "add",
+          "op_str": "esp, 0x14"
+        },
+        {
+          "va": "0x1405cce8",
+          "bytes": "8945ec",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [ebp - 0x14], eax"
+        },
+        {
+          "va": "0x1405cceb",
+          "bytes": "85c0",
+          "mnemonic": "test",
+          "op_str": "eax, eax"
+        },
+        {
+          "va": "0x1405cced",
+          "bytes": "7440",
+          "mnemonic": "je",
+          "op_str": "0x1405cd2f"
+        },
+        {
+          "va": "0x1405ccef",
+          "bytes": "c745fc00000000",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [ebp - 4], 0"
+        },
+        {
+          "va": "0x1405ccf6",
+          "bytes": "8b4dec",
+          "mnemonic": "mov",
+          "op_str": "ecx, dword ptr [ebp - 0x14]"
+        },
+        {
+          "va": "0x1405ccf9",
+          "bytes": "e87a000000",
+          "mnemonic": "call",
+          "op_str": "0x1405cd78"
+        },
+        {
+          "va": "0x1405ccfe",
+          "bytes": "8b45ec",
+          "mnemonic": "mov",
+          "op_str": "eax, dword ptr [ebp - 0x14]"
+        },
+        {
+          "va": "0x1405cd01",
+          "bytes": "a3c48d0814",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [0x14088dc4], eax"
+        },
+        {
+          "va": "0x1405cd06",
+          "bytes": "c745fcffffffff",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [ebp - 4], 0xffffffff"
+        },
+        {
+          "va": "0x1405cd0d",
+          "bytes": "a1c48d0814",
+          "mnemonic": "mov",
+          "op_str": "eax, dword ptr [0x14088dc4]"
+        },
+        {
+          "va": "0x1405cd12",
+          "bytes": "8b55e8",
+          "mnemonic": "mov",
+          "op_str": "edx, dword ptr [ebp - 0x18]"
+        },
+        {
+          "va": "0x1405cd15",
+          "bytes": "8b7ddc",
+          "mnemonic": "mov",
+          "op_str": "edi, dword ptr [ebp - 0x24]"
+        },
+        {
+          "va": "0x1405cd18",
+          "bytes": "8b75e0",
+          "mnemonic": "mov",
+          "op_str": "esi, dword ptr [ebp - 0x20]"
+        },
+        {
+          "va": "0x1405cd1b",
+          "bytes": "8b5de4",
+          "mnemonic": "mov",
+          "op_str": "ebx, dword ptr [ebp - 0x1c]"
+        },
+        {
+          "va": "0x1405cd1e",
+          "bytes": "894210",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [edx + 0x10], eax"
+        },
+        {
+          "va": "0x1405cd21",
+          "bytes": "8b4df4",
+          "mnemonic": "mov",
+          "op_str": "ecx, dword ptr [ebp - 0xc]"
+        },
+        {
+          "va": "0x1405cd24",
+          "bytes": "64890d00000000",
+          "mnemonic": "mov",
+          "op_str": "dword ptr fs:[0], ecx"
+        },
+        {
+          "va": "0x1405cd2b",
+          "bytes": "8be5",
+          "mnemonic": "mov",
+          "op_str": "esp, ebp"
+        },
+        {
+          "va": "0x1405cd2d",
+          "bytes": "5d",
+          "mnemonic": "pop",
+          "op_str": "ebp"
+        },
+        {
+          "va": "0x1405cd2e",
+          "bytes": "c3",
+          "mnemonic": "ret",
+          "op_str": ""
+        }
+      ],
+      "dataflow": {
+        "arg0": "[ebp+8] stored temporarily as image-global 0x140891bc at 0x1405cc22, then used as base register edx",
+        "arg0_plus_0x24": "loaded at 0x1405cc8e into ecx and stored to global DAT_14088dfc at 0x1405cc91",
+        "arg0_plus_0x40": "loaded at 0x1405cca0 into ecx and stored to global DAT_14088e0c at 0x1405cca3"
+      },
+      "limits": "Exact installer routine disassembled to ret; owner class/name and caller not identified by this proof; pointed provider implementations require runtime vptr or separate class recovery."
+    },
+    "add_function": {
+      "start": "0x1404cd28",
+      "end_exclusive": "0x1404d04b",
+      "raw_size": 803,
+      "raw_sha256": "126602e3168d9011c849702f3d1a21e5271a5a349530280afe9f9a12f7f054c9",
+      "instruction_count": 248,
+      "terminal_ret_verified": true,
+      "selected_instructions": [
+        {
+          "va": "0x1404cd51",
+          "bytes": "8b0dfc8d0814",
+          "mnemonic": "mov",
+          "op_str": "ecx, dword ptr [0x14088dfc]"
+        },
+        {
+          "va": "0x1404cd57",
+          "bytes": "c7442414ffffffff",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [esp + 0x14], 0xffffffff"
+        },
+        {
+          "va": "0x1404cd5f",
+          "bytes": "8b19",
+          "mnemonic": "mov",
+          "op_str": "ebx, dword ptr [ecx]"
+        },
+        {
+          "va": "0x1404cd61",
+          "bytes": "8d442414",
+          "mnemonic": "lea",
+          "op_str": "eax, [esp + 0x14]"
+        },
+        {
+          "va": "0x1404cd65",
+          "bytes": "50",
+          "mnemonic": "push",
+          "op_str": "eax"
+        },
+        {
+          "va": "0x1404cd66",
+          "bytes": "8b942438080000",
+          "mnemonic": "mov",
+          "op_str": "edx, dword ptr [esp + 0x838]"
+        },
+        {
+          "va": "0x1404cd6d",
+          "bytes": "52",
+          "mnemonic": "push",
+          "op_str": "edx"
+        },
+        {
+          "va": "0x1404cd6e",
+          "bytes": "ff532c",
+          "mnemonic": "call",
+          "op_str": "dword ptr [ebx + 0x2c]"
+        },
+        {
+          "va": "0x1404cd71",
+          "bytes": "85c0",
+          "mnemonic": "test",
+          "op_str": "eax, eax"
+        },
+        {
+          "va": "0x1404cd73",
+          "bytes": "7512",
+          "mnemonic": "jne",
+          "op_str": "0x1404cd87"
+        },
+        {
+          "va": "0x1404ce94",
+          "bytes": "68b8900714",
+          "mnemonic": "push",
+          "op_str": "0x140790b8"
+        },
+        {
+          "va": "0x1404ce99",
+          "bytes": "50",
+          "mnemonic": "push",
+          "op_str": "eax"
+        },
+        {
+          "va": "0x1404ce9a",
+          "bytes": "e88bf00100",
+          "mnemonic": "call",
+          "op_str": "0x1406bf2a"
+        },
+        {
+          "va": "0x1404ce9f",
+          "bytes": "8b742408",
+          "mnemonic": "mov",
+          "op_str": "esi, dword ptr [esp + 8]"
+        },
+        {
+          "va": "0x1404cea3",
+          "bytes": "8b44240c",
+          "mnemonic": "mov",
+          "op_str": "eax, dword ptr [esp + 0xc]"
+        },
+        {
+          "va": "0x1404cea7",
+          "bytes": "8b5618",
+          "mnemonic": "mov",
+          "op_str": "edx, dword ptr [esi + 0x18]"
+        },
+        {
+          "va": "0x1404ceaa",
+          "bytes": "8b0482",
+          "mnemonic": "mov",
+          "op_str": "eax, dword ptr [edx + eax*4]"
+        },
+        {
+          "va": "0x1404cead",
+          "bytes": "eb02",
+          "mnemonic": "jmp",
+          "op_str": "0x1404ceb1"
+        },
+        {
+          "va": "0x1404ceaf",
+          "bytes": "33c0",
+          "mnemonic": "xor",
+          "op_str": "eax, eax"
+        },
+        {
+          "va": "0x1404ceb1",
+          "bytes": "85c0",
+          "mnemonic": "test",
+          "op_str": "eax, eax"
+        },
+        {
+          "va": "0x1404ceb3",
+          "bytes": "0f8432010000",
+          "mnemonic": "je",
+          "op_str": "0x1404cfeb"
+        },
+        {
+          "va": "0x1404ceb9",
+          "bytes": "8b90a8000000",
+          "mnemonic": "mov",
+          "op_str": "edx, dword ptr [eax + 0xa8]"
+        },
+        {
+          "va": "0x1404cebf",
+          "bytes": "3b542414",
+          "mnemonic": "cmp",
+          "op_str": "edx, dword ptr [esp + 0x14]"
+        },
+        {
+          "va": "0x1404cf10",
+          "bytes": "8b742410",
+          "mnemonic": "mov",
+          "op_str": "esi, dword ptr [esp + 0x10]"
+        },
+        {
+          "va": "0x1404cf14",
+          "bytes": "a1bc910814",
+          "mnemonic": "mov",
+          "op_str": "eax, dword ptr [0x140891bc]"
+        },
+        {
+          "va": "0x1404cf65",
+          "bytes": "8b94243c080000",
+          "mnemonic": "mov",
+          "op_str": "edx, dword ptr [esp + 0x83c]"
+        },
+        {
+          "va": "0x1404cf6c",
+          "bytes": "52",
+          "mnemonic": "push",
+          "op_str": "edx"
+        },
+        {
+          "va": "0x1404cf6d",
+          "bytes": "e832140000",
+          "mnemonic": "call",
+          "op_str": "0x1404e3a4"
+        },
+        {
+          "va": "0x1404cf72",
+          "bytes": "89442408",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [esp + 8], eax"
+        }
+      ],
+      "contract": {
+        "zero_quantity": "Returns -1 at entry for quantity zero.",
+        "metadata_lookup": "Resolver pointer DAT_14088dfc; virtual slot+0x2c receives item-key pointer in argument1 and output dword initialized -1; nonzero return indicates lookup success.",
+        "existing_item_match": "Resolved item-object at container entry is reused only when object field+0xa8 equals resolver output dword; existing quantity is field+0xb0, maximum is +0x34, increment bounded by remaining capacity/request.",
+        "new_object_path": "Remaining requested quantity is forwarded through constructor/manager virtual calls then FUN_1404e3a4; returned object/global registry ID checked against -1. The runtime map result for QST_1_0_51 equals its embedded .itm ID1019; direct object-field+A8 contents are not captured.",
+        "separation": "Container resolver DAT_14088e0c is installed from arg0+0x40 separately from item metadata provider DAT_14088dfc at arg0+0x24."
+      },
+      "limits": "Read-only runtime map/object snapshot plus exact-key traversal and resource extraction. No item object/player ownership, constructor effect, object+A8 value, or inventory UI placement/sizing was observed."
+    },
+    "live_lookup_observation": {
+      "source": "runs/iteration774-provider-snapshot/snapshot.json",
+      "server_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+      "disposable_game_sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+      "runtime_wrapper": {
+        "va": "0x408e84",
+        "live_code_sha256": "d3e037c68fe962bb78e5e220583ead6883bed3777d40d105eca7beb288b750e3",
+        "contract": "Calls the string-map lookup at 0x4031c4. On success returns true and copies node+4 to the caller's output DWORD; on miss returns false."
+      },
+      "live_lookup_helper": {
+        "va": "0x4031c4",
+        "live_code_sha256": "4e501750e1c605a25dbae2b9d7f5d2ea0c76dcebd39c578df5339570dd85746e",
+        "contract": "Uses object+0xC as bucket array, key at node+0, DWORD value at node+4, and next pointer at node+8. Key comparison is exact bytewise matching."
+      },
+      "metadata_provider_result": {
+        "server_global_preferred_va": "0x14088DFC",
+        "declared_entries": 1848,
+        "walked_entries": 1848,
+        "complete_table_walk": true,
+        "key": "QST_1_0_51",
+        "unique_node_count": 1,
+        "node_value": 1019
+      },
+      "other_installed_map_control": {
+        "server_global_preferred_va": "0x14088E0C",
+        "declared_entries": 555,
+        "walked_entries": 555,
+        "complete_table_walk": true,
+        "key_matches": 0
+      },
+      "interpretation": "The map walk did not execute the game's lookup code; static wrapper semantics and read-only native node fields establish the same key-to-value output."
+    },
+    "item1019_resource_join": {
+      "script_key": "QST_1_0_51",
+      "template_record_id": 1019,
+      "runtime_lookup_value": 1019,
+      "runtime_lookup_equals_template_record_id": true,
+      "icon_path": "T_QUEST_ITEM\\QST_1_0_51.bmp",
+      "member": "items\\res\\t_quest_item\\qst_1_0_51.bmp",
+      "icon_dimensions": [
+        30,
+        30
+      ],
+      "sources": [
+        "runs/iteration772-terminal-quest-contract/item1019-parsed.json",
+        "runs/iteration772-terminal-quest-contract/item1019-raw.json",
+        "runs/iteration774-provider-snapshot/snapshot.json#target_key_search",
+        "replay/item_catalog.py",
+        "evidence/client-dialogue-cs-20261004.json#STATIC__ITM_RECORD_LAYOUT__TAG4_ID_PATHS_STATS"
+      ],
+      "boundary": "Runtime map key QST_1_0_51 resolves to the same ID1019 embedded in its .itm record and the record resolves the 30x30 art. The Server add routine compares object+A8 to that value, but no native owned item object, UI placement, or scaling was observed."
+    }
+  },
+  "STATIC_ITER775_ITEM_GRANT_SCRIPT_CALLER": {
+    "milestone": "Iteration775 exact CScript caller census for QST_1_0_51 / RS_PersonAddItem.",
+    "corpus": {
+      "archives": {
+        "scripts.pak": {
+          "entries": 4485,
+          "scr": 826,
+          "cs": 555
+        },
+        "scripts.update.3.pak": {
+          "entries": 560,
+          "scr": 12,
+          "cs": 542
+        }
+      },
+      "unique_names": {
+        "scr": 826,
+        "cs": 556
+      },
+      "exact_qst_key_occurrences_in_cs": 9,
+      "key_bearing_cs_resources": [
+        "scripts\\dialogs\\l1_1\\l1_3.p1_kotar.d1.age.cs",
+        "scripts\\dialogs\\l1_3.p2_kotar_ghost.d2.age.cs",
+        "scripts\\dialogs\\rouge_action.age.cs",
+        "scripts\\dialogs\\zlato_czen_1\\marvia_enter.age.cs",
+        "scripts\\dialogs\\zlato_scen2\\l3_3_1.p151_ra_town_governors_advisor.d151.age.cs"
+      ]
+    },
+    "positive_controls": {
+      "known_kotar_cs": "scripts\\dialogs\\l1_1\\l1_3.p1_kotar.d1.age.cs",
+      "sha256": "41537755168509997edd337e55e6b5dbb8c55559f1cf88e883e6c4d5711ce2d0",
+      "exact_key_and_le_command_hit": true,
+      "read_cs_parse": true,
+      "inv_gui_scr_parser_control": 167
+    },
+    "command": {
+      "registered_id": "0x05000004",
+      "name": "RS_PersonAddItem",
+      "handler": "0x14041320",
+      "matching_tag48_nodes": [
+        433,
+        462
+      ],
+      "arguments_each": [
+        "Hero",
+        "QST_1_0_51",
+        1.0
+      ],
+      "parent_result_nodes": [
+        431,
+        460
+      ],
+      "preceding_assignment_nodes": [
+        428,
+        457
+      ],
+      "preceding_assignment": "L1_Svetlograd_s1_MainQuest = 1.0",
+      "LastAnswer_predicates": [
+        {
+          "node": 422,
+          "constant": "0x3583",
+          "true_edge": 427,
+          "false_edge": 425
+        },
+        {
+          "node": 451,
+          "constant": "0x3583",
+          "true_edge": 456,
+          "false_edge": 454
+        }
+      ]
+    },
+    "other_key_bearing_files_have_same_command": false,
+    "overlay": "All five key-bearing CScript entries are byte-identical in scripts.pak and scripts.update.3.pak.",
+    "classification": "PROVEN_STATIC for script literals, linked arguments, command registry/handler path, and template/resource join. UNKNOWN whether the command ran in a particular native capture or which native object it created.",
+    "runtime_unknowns": [
+      "Hero identity in the captured save",
+      "container item ID and membership",
+      "object+0xa8",
+      "quantity+0xb0",
+      "capacity+0x34",
+      "native inventory icon placement"
+    ],
+    "positive_control_reason": "The exact known Kotar .cs independently matched both key and command and read_cs resolved the expected node arguments; the inv_gui.scr parser independently loaded its known 167-object source. The zero in .scr is limited to direct bytes of these targets.",
+    "next": "Iteration776 must capture a concrete container entry only after the exact native branch is reached in the disposable runtime; if that scene/branch is not safely reachable, pivot to one specifically bounded Client item-icon consumer without claiming ownership."
+  },
+  "STATIC_ITER778_INV_GUI_ROW_MAPPING": {
+    "milestone": "Separate native inv_gui dynamic rows from the distinct gpanel_new collection refresh path.",
+    "product_evidence": "evidence/product-iteration-778.json",
+    "previous_records": [
+      "evidence/product-iteration-776.json: bounded Kotar runtime input did not establish execution or inventory ownership; Client row builder observations were retained as unlabelled field uses.",
+      "evidence/product-iteration-777.json: selected-entry setter/caller and gpanel_new refresh only; owner global is 0x1211099c, distinct from inventory global 0x121109a8."
+    ],
+    "new_static_contract": "FUN_120c9cc0 loads inv_gui.scr into global 0x121109a8. FUN_1203cfd0 branch 0x0e stores selected-entry-derived keys at owner+0x188/+0x184 and global+0x66c at +0x18c, then calls row builders FUN_1205f74c/FUN_1205f148/FUN_1205eb44. All three enumerate active records and build dynamic type-6 children; row ids, resource fields +0x54/+0x5c, and conditional quantity +0xb0 are traced.",
+    "reproduction": "python runs/iteration778-inv-gui-rows/reproduce.py; PASS against authoritative Client.dll SHA-256. The raw-byte scanner starts at branch block 0x1203d890 because function-entry linear decoding terminates at an earlier RET.",
+    "unknown": "Property code 0x2a semantics, inv_gui control IDs, row hit-test/callback, live inventory ownership/content, and native visual appearance remain UNKNOWN; static 55px UI slot preview remains PORT_ONLY.",
+    "next": "Iteration779 traces only the dynamic child/object ID and type-6 event binding; pivot to save/inventory ownership if no actual mapping appears."
+  },
+  "STATIC_ITER779_TYPE6_PROPERTY_2A_FALLBACK": {
+    "milestone": "Resolve the type-6 dynamic row's native property ID 0x2a dispatch without assigning unknown semantics.",
+    "product_evidence": "evidence/product-iteration-779.json",
+    "previous_records": [
+      "evidence/product-iteration-776.json: bounded Kotar runtime attempt did not prove grant execution or inventory ownership.",
+      "evidence/product-iteration-777.json: selected-entry setter and refresh belong to gpanel_new.scr owner 0x1211099c.",
+      "evidence/product-iteration-778.json: inv_gui.scr uses distinct owner 0x121109a8 and three native type-6 row builders call property 0x2a with values 1, 1, and 99."
+    ],
+    "new_static_contract": "In the pinned authoritative Client.dll, type-6 vtable 0x12126d60 slot +0x6c resolves to 0x120456b0. The dispatcher subtracts 1 from the property ID and uses table 0x12126b5c; ID 0x2a indexes entry VA 0x12126c00, which targets 0x12045924. Target bytes mov eax,-1; pop ebx; pop esi; pop edi; ret 0x0c show a generic fallback with no dedicated property-0x2a handler arm.",
+    "reproduction": "python runs/iteration779-property-2a/reproduce.py; PASS against the authoritative Client.dll SHA-256; result is runs/iteration779-property-2a/result.json.",
+    "unknown": "The reason the row builders issue property 0x2a and the meaning of values 1/99 are UNKNOWN. No inv_gui control mapping, row activation, item ownership, runtime inventory contents, or native appearance is established.",
+    "next": "Pivot to a calculated, fail-closed CScript command/event slice with a real replay consumer, or choose another playable-spine gap if existing script consumers cannot support it. Do not represent event records as native item instances or use capture playback as calculated state."
+  },
+  "IMPL_ITER780_KOTAR_LOCAL_STATE_WRITE": {
+    "milestone": "Apply the runtime-crosswalked Kotar_povtor=1.0 assignment to copied local CScript evaluation state and carry it to the next calculated page.",
+    "product_evidence": "evidence/product-iteration-780.json",
+    "native_anchor": "The existing runtime crosswalk maps CScript node 551's tag-50 assignment at 11:15:50.044750Z before the stage-1 Type12 record at 11:15:50.053468Z. The independent Type12 key crosswalk for explicit LastPhrase=0x40A2/LastAnswer=0x3551 anchors phrase 0x31A7 and reply keys 0x3AAD/0x31AD.",
+    "implementation": "replay/cs_dialogue.py applies only the supported Kotar_povtor finite numeric assignment to a copied state, returns state_writes, and keeps caller input immutable; replay/input_play.py carries non-dialogue script_state into subsequent calculations. Other state writes remain fail-closed. D_PlaySound and native item/quest effects are not executed.",
+    "verification": "9 focused CScript tests pass, including caller immutability and cross-page state carry; the full tests/run_all.py suite has 276 passing tests and test floor 9. runs/iteration780-cscript-state/reproduce_viewer_smoke.py drives actual Tk viewer controls and captures calculated stage1/stage2 windows; result.json PASS.",
+    "claim_limit": "The native evidence proves the node update was executed before a Type12 record, not a global variable table readback or downstream world/quest effect. The replay derives the assignment from parsed script bytes and explicit starting keys; it does not inject captured Kotar_povtor state or generalize native VM semantics.",
+    "next": "Trace the six Kotar_povtor equality checks through their reachable compiled graph paths; compare calculated outputs for explicit state 0 and runtime-crosswalked 1.0 and extend only a user-selectable independently native-anchored branch. If none differs, pivot to another playable-spine gap rather than adding state infrastructure without a consumer."
   }
 }

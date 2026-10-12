@@ -58,12 +58,13 @@ def _argument(nodes, call, offset=0x18):
 
 
 def evaluate_supported_dialogue(nodes, initial_state):
-    """Calculate a phrase/reply record from a parsed Tier-A node graph.
+    """Calculate dialogue output and the supported state writes on its path.
 
     Supported control flow: tag-49 continuation, tag-7 equality branches,
     and tag-50 wrappers with convergent continuations. D_Say/D_Answer output
-    is calculated; D_PlaySound and the observed Kotar_povtor write are reported
-    but not applied. The graph's first node is the supported entry point.
+    and the observed Kotar_povtor assignment are calculated. D_PlaySound is
+    reported but not applied. The graph's first node is the supported entry
+    point.
     """
     if not nodes or not isinstance(initial_state, dict):
         raise UnsupportedDialogueScript('missing graph or dialogue state')
@@ -76,6 +77,7 @@ def evaluate_supported_dialogue(nodes, initial_state):
     phrase_key = None
     reply_keys = []
     ignored_commands = []
+    state_writes = []
 
     while pc is not None:
         if pc in visited:
@@ -121,7 +123,11 @@ def evaluate_supported_dialogue(nodes, initial_state):
                 name = _name(left)
                 if name != 'Kotar_povtor':
                     raise UnsupportedDialogueScript('unsupported state write %r' % name)
-                ignored_commands.append('state_write:Kotar_povtor')
+                value = right.f64
+                if not isinstance(value, (int, float)) or not math.isfinite(value):
+                    raise UnsupportedDialogueScript('state-write value is not finite')
+                state[name] = value
+                state_writes.append((name, value))
             elif left.tag == 23 and right.tag == 48:
                 name = _name(left)
                 if name != 'result':
@@ -133,7 +139,7 @@ def evaluate_supported_dialogue(nodes, initial_state):
                         raise UnsupportedDialogueScript('D_Say argument is not numeric')
                     key = _number(arg, 'D_Say key')
                     if phrase_key is not None:
-                        return _result(phrase_key, reply_keys, state, ignored_commands, visited)
+                        return _result(phrase_key, reply_keys, state, ignored_commands, state_writes, visited)
                     phrase_key = key
                 elif command == D_ANSWER:
                     if phrase_key is None or arg.tag != 24:
@@ -154,14 +160,15 @@ def evaluate_supported_dialogue(nodes, initial_state):
 
     if phrase_key is None:
         raise UnsupportedDialogueScript('path produced no D_Say phrase')
-    return _result(phrase_key, reply_keys, state, ignored_commands, visited)
+    return _result(phrase_key, reply_keys, state, ignored_commands, state_writes, visited)
 
 
-def _result(phrase_key, reply_keys, state, ignored_commands, visited):
+def _result(phrase_key, reply_keys, state, ignored_commands, state_writes, visited):
     return {
         'phrase_key': phrase_key,
         'reply_keys': tuple(reply_keys),
         'state': state,
         'ignored_commands': tuple(ignored_commands),
+        'state_writes': tuple(state_writes),
         'visited_nodes': len(visited),
     }

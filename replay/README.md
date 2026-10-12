@@ -76,8 +76,9 @@ viewer's empty `None` seed is explicitly PORT_ONLY. Nonzero phrase / zero
 replies takes the content path; zero phrase / nonzero replies is known not to
 clear but its content semantics remain unsupported. The portable state marks
 that case unsupported and retains its last supported display, not native parity.
-Native audio/linked-object cleanup, general Server VM execution, and
-player/quest/save state effects remain unimplemented.
+Native audio/linked-object cleanup, general Server VM execution, native
+player/quest/save state readback, and world-side state application remain
+unimplemented.
 
 ### Bounded compiled CScript dialogue execution
 
@@ -91,16 +92,28 @@ node 0 using the supported tag-49 continuation, tag-7 equality branches, and
 convergent tag-50 wrappers. It calculates the observed
 `LastPhrase=0x40A2`, `LastAnswer=0x3551` output and both supported replies from
 phrase `0x31A7`. Unknown state, commands, node types, cycles, and
-non-convergent operations fail closed. `D_PlaySound` and the `Kotar_povtor`
-write are recognized but not applied. This is a bounded graph slice, not a
-general Server VM.
+non-convergent operations fail closed. `D_PlaySound` is reported but not applied.
+The `Kotar_povtor = 1.0` tag-50 assignment is now applied only to the evaluator's
+copied `script_state`, returned with the calculated page and carried into the
+next calculated dialogue step; the caller's input mapping is not mutated. The
+script node is independently crosswalked to a native runtime branch update
+before the matching stage-1 Type12 record, but no global-variable readback or
+downstream consumer was observed. This is a calculated local CScript value,
+not a captured state or claimed native memory readback.
+Iteration 780 reproduces this bounded UI path with
+`python runs/iteration780-cscript-state/reproduce_viewer_smoke.py`; the actual
+Tk viewer calculates and displays both the stage-1 page and the selected
+`0x31AD` stage-2 page. `evidence/product-iteration-780.json` records the native
+crosswalk, tests, screenshot hashes, and unsupported global/world effects. This
+smoke opens the replay viewer only; it does not launch GoldenLand.
+
 
 Generated keys and SDB text are independent of native type-12 content. Each
 calculated output is matched to exactly one native record by its complete raw
 phrase/reply key sequence; captured records provide only independent
 validation, lifecycle IDs, and screenshot-gated row visibility. Native
-callback/request processing, record-ID generation, audio, and the unobserved
-state-write effect remain unsupported.
+callback/request processing, record-ID generation, audio, general CScript, and
+item/quest command effects remain unsupported.
 The calculated `0x31B4` result matches the native phrase `0x52` record. Its
 two screenshot-proven reply rows resolve to exact SDB text, but only `0x31B7`
 is selectable. Selecting `0x31B7` and then `0x31C9` calculates the native
@@ -268,6 +281,65 @@ inventory. Ownership, equipment, selection, and native item-click semantics
 remain UNKNOWN. Arrow input and the `l93_4` movement/proximity/text joins are
 PORT_ONLY. The headless `--smoke` remains pinned to record-backed `l1_3`
 checkpoints and exits without launching GoldenLand.
+
+`replay.item_catalog.resolve_item_icon(items_pak, template_id)` implements one
+strict, data-backed resource join. A nonforeground read-only snapshot found
+`QST_1_0_51 -> 1019` in the exact provider map used by the Server item-add
+routine; `items\\data\\1019.itm` carries
+`T_QUEST_ITEM\\QST_1_0_51.bmp`, which resolves to a decoded 30x30 image in
+`items.pak`. The resolver validates the embedded ID and returns actual image
+bytes. It does not create ownership or draw the image.
+
+Client.dll has three statically verified collection-row builders:
+`FUN_120513b0` uses the receiver field `+0x1a0`, `FUN_120519b4` uses `+0x20c`,
+and `FUN_12051fb8` uses `+0x208`. Each walks an active collection, resolves a
+record, conditionally formats record fields `+0x54` and `+0x5c` with the fixed
+`items\\res\\%s` prefix into row-child fields `+0x44` and `+0x48`, and formats
+`+0xb0` when record `+0x34` exceeds one. These are field-use facts, not
+recovered semantic names. The `param_1==0xd` path in `FUN_1203cfd0` obtains an
+active entry, passes its `+0x10` and `+0x0c` fields to `FUN_12050e70`, and
+refreshes row builders; that setter validates and stores the two collection
+keys in receiver `+0x20c` and `+0x1a0`. This is static dispatch evidence only.
+The parsed `.itm` icon string is not proven to populate either Client record
+field. Runtime ownership, list placement, click/selection semantics and actual
+panel appearance remain UNKNOWN. `python runs/iteration776-client-row-disasm/reproduce.py`
+rechecks section-mapped bytes, the three row routines and both setter callsites.
+
+Iteration 778 separates that `gpanel_new.scr` refresh path from the native
+inventory UI owner. `FUN_120c9cc0` initializes distinct globals: `0x1211099c`
+loads `gpanel_new.scr`, while `0x121109a8` loads `inv_gui.scr`. The
+`FUN_1203cfd0` inventory branch (`param_1==0xe`, block `0x1203d890`) stores
+selected-entry values into owner fields `+0x188`, `+0x18c`, and `+0x184`,
+then calls `FUN_1205f74c`, `FUN_1205f148`, and `FUN_1205eb44`. Those builders
+enumerate active collection records and create type-6 dynamic children; the
+child index is stored at `+0x98`, item resource paths are formed from record
+fields `+0x54`/`+0x5c` using `items\\res\\%s`, and quantity text uses `+0xb0`
+when `+0x34 > 1`. Their receiver collection fields are respectively
+`+0x188/+0x18c/+0x184`, with child-list fields `+0x178/+0x17c/+0x180`.
+Dynamic property code `0x2a` is called with values `1`, `1`, and `99`;
+semantics are not recovered.
+
+This proves native static row population, not item ownership or an observed
+inventory. The current `inv_gui.scr` object parser and 55-pixel slot tiling
+do not map those three collections to script object IDs, and the row
+hit-test/callback path remains UNKNOWN. Keep the static preview PORT_ONLY and
+do not inject captured save state as computed native inventory. The bounded
+reproduction checks the authoritative Client.dll hash and decodes the branch
+from `0x1203d890`; starting at the function entry stops at an earlier RET and
+misses this separate CFG block. See `evidence/product-iteration-778.json` and
+`python runs/iteration778-inv-gui-rows/reproduce.py`.
+
+Iteration 779 resolves only the native type-6 vtable dispatch for those row
+builders. Slot `+0x6c` of type-6 vtable `0x12126d60` enters
+`0x120456b0`, which dispatches property ID `0x2a` through table index
+`0x2a - 1 = 41`; the entry at `0x12126c00` points to generic handler
+`0x12045924`. That handler returns `0xffffffff` with `ret 0x0c`, so property
+`0x2a` has no dedicated mutation arm in this binary. The purpose of the calls
+and values `1`/`99` remains UNKNOWN; do not assign them item or UI semantics.
+The bounded byte-level reproduction is `python
+runs/iteration779-property-2a/reproduce.py`, with details in
+`evidence/product-iteration-779.json`. No runtime behavior or inventory data
+was established.
 
 For levels with SEF `scr_inv` entries, such as `l6_2`, `--play l6_2` adds a
 “Show SEF inventory preview (PORT_ONLY)” button. It renders `trade.scr` object

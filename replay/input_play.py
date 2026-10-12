@@ -1361,8 +1361,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 root, text='Calculate supported CScript reply for 0x3551',
                 command=select_kotar_reply)
             tkinter.Label(
-                root, text='Bounded Kotar CScript output and record-backed choices only; '
-                'source-side state writes and world effects remain unresolved.',
+                root, text='Kotar_povtor is calculated and carried in local '
+                'CScript state; item/quest command effects and native variable '
+                'readback remain unsupported.',
                 wraplength=max(260, frame_width)).pack()
     spell_button = tkinter.Button(
         root, text='Preview BoilingBlood effect frames (PORT_ONLY)',
@@ -1496,8 +1497,12 @@ def _calculated_kotar_page(pak_levels, pak_sdb, level, nodes, source_page,
     selected_key = int(selected, 0) if isinstance(selected, str) else int(selected)
     if selected_key not in [int(key) for key in source_keys[1:]]:
         raise ValueError('selected reply is not offered by the source checkpoint')
-    result = evaluate_supported_dialogue(
-        nodes, {'LastPhrase': phrase_key, 'LastAnswer': selected_key})
+    carried_state = source_page.get('script_state', {})
+    if not isinstance(carried_state, dict):
+        raise ValueError('source page script state is not a mapping')
+    initial_state = {'LastPhrase': phrase_key, 'LastAnswer': selected_key}
+    initial_state.update(carried_state)
+    result = evaluate_supported_dialogue(nodes, initial_state)
     keys = [result['phrase_key'], *result['reply_keys']]
     rows = dialogue_content_for_keys(
         pak_levels, pak_sdb, level, keys[0], keys[1:])
@@ -1515,6 +1520,11 @@ def _calculated_kotar_page(pak_levels, pak_sdb, level, nodes, source_page,
         'selected_reply_key': None,
         'source': 'CSCRIPT_CALCULATED',
         'ignored_commands': result['ignored_commands'],
+        'script_state': {
+            name: value for name, value in result['state'].items()
+            if name not in ('LastPhrase', 'LastAnswer')
+        },
+        'state_writes': result['state_writes'],
     }
 
 def _observed_kotar_pages(pak_levels, pak_sdb, level):
