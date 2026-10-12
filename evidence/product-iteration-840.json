@@ -1,0 +1,68 @@
+{
+  "iteration": 840,
+  "title": "Trace Client batch-record callback and timed notice rendering",
+  "status": "CLIENT_BATCH_CALLBACK_AND_NOTICE_DRAW_PATH_RECOVERED;_UPSTREAM_RECORD_SOURCE_OPEN",
+  "missing_gameplay_contract": "What concrete host or Server event supplies the record batch consumed by Client FUN_120813b4, and how does its conditional message callback map to the native post-dialogue journal tooltip?",
+  "why_this_investigation_can_resolve_it": "Client Ghidra dataflow can establish whether FUN_120813b4 is reachable through the record-dispatch table, recover its count/record-buffer contract, resolve the vtable target of DAT_12110d9c+0x08, and follow the receiver into the actual frame-render path. That discriminates a visible timed notification from a state-only object or hover-tooltip provider without assuming equal record strides imply shared ownership.",
+  "prior_evidence_reused": [
+    "evidence/product-iteration-839.json: the exact Russian text appears in hints.sdb key 0x85 and user_interface.sdb key 0xDD; FUN_120806bc fetches UI key 0xDD and invokes DAT_12110d9c vtable+0x08 with flag 0 while processing a record; FUN_120813b4 advances through a batch at stride 0x58.",
+    "evidence/product-iteration-835.json: native Kotar terminal reply 0x3583 was followed by a HUD marker whose hover tooltip displayed the exact Russian text; marker-click behavior and diary contents remain unresolved.",
+    "evidence/product-iteration-801.json: Server quest handlers enqueue 0x58-byte pending records and serialize the manager as BT_DIARY; matching stride alone does not prove Client batch ownership."
+  ],
+  "client_static_trace": {
+    "program": "Client.dll",
+    "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "image_base": "0x12000000",
+    "ghidra_instruction_count": 282832,
+    "batch_dispatch_table": {
+      "table_base": "0x12133310",
+      "entry_at": "0x12133324",
+      "entry_offset": "0x14",
+      "entry_value": "0x120c6f68",
+      "entry_target": "0x120813b4",
+      "evidence": "Ghidra read_memory at 0x12133310 returned 16 consecutive code pointers; the sixth pointer at +0x14 is 0x120c6f68. The stub at 0x120c6f68 pushes the two stack arguments, loads ECX from DAT_12110ba0, calls 0x120813b4, and returns with RET 8. The table's external/API role is not established."
+    },
+    "batch_contract": "FUN_120813b4(this, count, record_ptr) loops count times, calls FUN_120806bc(this, record_ptr) for each item, and advances record_ptr by 0x16 dwords (0x58 bytes). The xref from the callback stub is at 0x120c6f76. Its position in a code-pointer table is proven; the table consumer/host producer of the records is not.",
+    "notice_object": {
+      "global": "DAT_12110d9c",
+      "construction": "FUN_120caac0 allocates and constructs the object; FUN_12097dfc assigns vtable 0x1212da78.",
+      "vtable_slot_plus_8": "0x12098348",
+      "record_branch_call": "FUN_120806bc looks up user_interface.sdb key 0xDD and passes the returned text to DAT_12110d9c vtable+0x08 with second argument 0 under its conditional record-processing branch.",
+      "flag_zero_effect": "FUN_12098348 writes the message into the current text buffer, appends entries into a bounded 0x28-slot/0x210-stride history ring, and updates timer/index/count state. It can wrap long strings. A default timer value of 0xBB8 (3000 ms) is explicitly assigned; an alternate configured duration is also read from global UI settings.",
+      "draw_lifecycle": "FUN_120989cc formats and draws the current object text via FUN_12030584 at offsets +0xD5 and +0x2BA relative to the UI origin fields; it also advances the displayed message using the timer/global tick fields. FUN_12098fc4 forwards to FUN_120989cc. Client UI render function FUN_1204d160 calls FUN_12098fc4 at 0x1204d6f2 inside its active render path (the branch checks this+0x264)."
+    },
+    "differing_callers": "Other native record/selection paths call the same UI method with flag 1, including FUN_120c86b8 and FUN_120c7f30; the journal-text consumer is specifically the flag-0 call in FUN_120806bc. These flag-1 paths are not substituted for the batch-record route."
+  },
+  "uncertainty_reduced": "The DAT_12110d9c+0x08 effect is no longer an unknown generic UI callback: the exact record path adds text to a timed, bounded message-history object, and a normal Client UI draw path paints that object's current text. FUN_120813b4 is a callback-table batch consumer with count plus pointer to 0x58-byte records. This proves a distinct timed screen-message surface exists; it does not prove that the message is the observed hover tooltip or that the callback receives Server DAT_14088E04 records.",
+  "fidelity_boundary": {
+    "proven_static": [
+      "The Client callback-table entry at 0x12133324 points to the stub that forwards count and record pointer to FUN_120813b4 with receiver DAT_12110ba0.",
+      "FUN_120813b4 processes count records at 0x58-byte stride through FUN_120806bc.",
+      "FUN_120806bc's conditional notice route obtains user_interface.sdb key 0xDD and calls DAT_12110d9c+0x08 with flag 0.",
+      "DAT_12110d9c+0x08 resolves through vtable 0x1212da78 to FUN_12098348; that method maintains timed message/history state.",
+      "FUN_1204d160 calls the object's update/draw function FUN_12098fc4, which calls FUN_120989cc and draws the current text through FUN_12030584."
+    ],
+    "not_proven": [
+      "The host or Server code that supplies the Client API callback's record batch.",
+      "A direct dataflow join between Client input records and Server DAT_14088E04/BT_DIARY pending records; 0x58 stride equality is not a join.",
+      "That the timed on-screen notice and the independently captured hover tooltip are the same surface or share a trigger.",
+      "The concrete record fields/condition that cause the key-0xDD message, and the source-side quest or diary state effect."
+    ]
+  },
+  "implementation": {
+    "changed_gameplay_behavior": false,
+    "files_changed_for_gameplay": [],
+    "decision": "No production change. The native UI draw/timer lifecycle is now supported, but the port has no recovered producer feeding this Client batch consumer. Emitting the notice from an assumed Server queue, a captured post-dialogue state, or a viewer-only button would invent the gameplay trigger."
+  },
+  "verification": {
+    "static": "Program-scoped Ghidra xrefs, memory reads, disassembly, and decompilation in Client.dll verified the callback table entry, forwarded arguments, batch count/stride, UI vtable target, timer/history state, and actual draw call. Iteration839 independently records the SDB key/text mapping and positive-control-backed exact-closure scan; this iteration did not repeat that scan.",
+    "runtime": "No GoldenLand/DXWnd process launch, focus acquisition, input, debugger, memory capture, or instrumentation.",
+    "tests": "No production code changed; no gameplay tests run. python tools/validate_evidence.py passed: 1,177 evidence files, 0 failures; the new product evidence parsed with python -m json.tool and the state contains one Current NEXT."
+  },
+  "cleanup": {
+    "owned_game_processes": [],
+    "instrumentation": "None applied.",
+    "protected_inputs_or_runtime_mutations": "None."
+  },
+  "next_milestone": "Iteration 841 — trace the caller/consumer of the Client code-pointer table at 0x12133310 slot +0x14 across the GoldenLand.exe/Server boundary to identify the producer and record provenance for FUN_120813b4. Join Server DAT_14088E04 only if byte-level dataflow proves it. If this callback source is external or unrecoverable in this path, pivot to a separate executable gameplay behavior rather than extending the message inspector or repeating the same static batch walk."
+}
