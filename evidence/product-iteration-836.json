@@ -1,0 +1,86 @@
+{
+  "iteration": 836,
+  "title": "Resolve the native journal-notice action",
+  "status": "STATIC_JOURNAL_BUTTON_CANDIDATE; NATIVE_PANEL_UNINSPECTED; MENU_GATE_TIMEOUT",
+  "missing_gameplay_contract": "Which ordinary HUD action opens the journal panel after the native ‘Journal entry added’ notice, and which persistent record supplies that entry?",
+  "why_this_investigation_can_resolve_it": "The prior native run established the tooltip text but not its hit target. The configured scripts.pak can be queried through the existing PAK resolver and UI parser to locate an explicit journal control and panel definition; a fresh screenshot-gated route can then confirm the control before input and inspect the actual entry. If the ordinary panel cannot be safely inspected, tracing the exact notice callback/data writer can connect the native presentation to its record source.",
+  "prior_evidence_reused": [
+    "evidence/product-iteration-835.json: native reply 0x3583 closes dialogue and displays the hover tooltip ‘Добавлена запись в журнал’; the attempted click was unsafe/unverified and opened Windows Widgets.",
+    "evidence/product-iteration-801.json: pending quest-record writer and BT_DIARY save sink are connected statically, but normal-play drain timing, record semantics, and visible journal contents are unknown.",
+    "evidence/save-format-baseline-20261003.json: BT_DIARY is a distinct structured numeric-only record, separate from the human-readable BT_HSTRY event log."
+  ],
+  "method": {
+    "static_assets": "Read-only scripts.pak via replay.host_data.pak_data_dir(), replay.pak_reader.Pak, and replay.ui_panel; no alternate archive parser or game-source mutation.",
+    "native_attempt": "Fresh disposable launch of the exact configured runtime, screenshot-gated before any game input. The launcher and game identity were checked and Client.dll hash-pinned. Main-menu visual gate timed out; no screenshot passed the gate and no gameplay/UI input was sent.",
+    "runtime_safety": "No debugger, process-memory read/write, INT3, synthetic request, or save injection. The run was terminated by its bounded failure path; registry was restored and disposable runtime reset."
+  },
+  "observations": {
+    "hud_resource_candidate": {
+      "member": "scripts\\ui\\gpanel_new.scr",
+      "object_id": 5,
+      "object_type": "GUI_SIMPLE_BUTTON",
+      "visible": true,
+      "enabled": true,
+      "rect": [869, 637, 66, 23],
+      "candidate_center_client_xy": [902, 648],
+      "pressed_image": "engineres\\gpanel\\newbut1",
+      "play_on_click": "sounds\\ui\\panel\\journal"
+    },
+    "panel_resource": {
+      "member": "scripts\\ui\\diary.scr",
+      "file_size": 4065,
+      "sha256_decompressed_payload": "5b03fb2ca208a7cb957bc20fa7e8bc339b5c17e90d3e48358cbd4e2357b92f08",
+      "tab_object_id_2": "storyline quests; rect (220, 7, 178, 44)",
+      "other_tab_comments": ["killed monsters", "non-storyline quest", "countries", "role perks"],
+      "exit_object_id": 10,
+      "exit_rect": [909, 687, 71, 65]
+    },
+    "native_run": {
+      "status": "FAILED",
+      "error": "RuntimeError: main menu visual gate timed out",
+      "game_path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe",
+      "client_module_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+      "screenshots": [],
+      "input_events": []
+    }
+  },
+  "uncertainty_reduced": "The HUD resource contains a visible/enabled button with a journal-specific sound, and the archive has a separate diary panel resource with a storyline-quest tab. This gives a precise static hit-target candidate for a later screenshot-gated test, replacing the invalid marker coordinate (23,606). It does not prove that object 5 opens diary.scr or identifies any record/content binding.",
+  "fidelity_boundary": {
+    "recovered": "Static script-resource fields and the separate diary-panel resource as listed above; the prior native tooltip remains independently established in iteration 835.",
+    "not_proven": [
+      "That gpanel_new object 5 is the native hit target for the journal notice or that its click opens diary.scr.",
+      "Any native journal-panel open action or actual entry content; no screenshot-gated menu appeared and no click was sent.",
+      "A relationship between the diary panel and the pending manager/BT_DIARY writer, including record IDs, title/body, stage, or completion semantics.",
+      "Whether journal data was naturally saved or loaded in this run; no gameplay/save action occurred and no game artifact changed.",
+      "Any calculated reimplementation behavior; no production code changed."
+    ],
+    "implementation_decision": "Do not implement panel opening or quest/diary content from resource layout and a click sound alone. Preserve object 5 only as a static candidate; next trace the native journal-notification callback/data-writer route rather than inventing the unresolved UI dispatch."
+  },
+  "artifacts": {
+    "run_directory": "runs/iteration836-journal-panel/",
+    "runner": {
+      "path": "runs/iteration836-journal-panel/runner.py",
+      "sha256": "f9a1675c8960d53c777ee3a1a6c504b2bd3870f148e1cbd6dc3079ce97f0c15b"
+    },
+    "manifest": {
+      "path": "runs/iteration836-journal-panel/manifest.json",
+      "sha256": "0e18559c370ee3f83dec4e1147c756c4dbcfc9e15bf502e18d8eee4b090af8ef",
+      "final_status": "FAILED",
+      "registry_restored": true,
+      "disposable_reset_after": true,
+      "cleanup_errors": [],
+      "game_artifacts": [],
+      "screenshots": [],
+      "events": []
+    }
+  },
+  "cleanup_and_verification": {
+    "owned_game_processes_after_run": [],
+    "registry_restored": true,
+    "disposable_baseline_reset_and_hashes_match": true,
+    "cleanup_errors": [],
+    "production_behavior_changed": false,
+    "evidence_verification": "Manifest and runner SHA-256 recorded; evidence validator to run after state and integrity update."
+  },
+  "next_milestone": "Iteration 837 — trace the native callback/data-writer path that emits ‘Добавлена запись в журнал’ from its exact resource/string or tooltip consumer to the journal record source. Reuse the static gpanel_new object-5 and diary.scr data as anchors, but do not claim object 5 opens the panel without native evidence; avoid another request inspector."
+}
