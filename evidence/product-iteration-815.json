@@ -33,7 +33,7 @@
     },
     "descriptor_record": {
       "writer": "FUN_120c7358 stores four dwords at owner+0x424..+0x430.",
-      "distinction": "Descriptor kinds in the first dword are not owner mode +0x6f0. No evidence in this milestone proves a queue, dispatcher, Server handoff, or action execution for the record.",
+      "distinction": "Descriptor kinds in the first dword are not owner mode +0x6f0. Iteration816 found one owner-update reader for the +0x424 marker 0x13, which clears all four dwords through FUN_120c7358 after a Client output callback. This branch is not an action/Server handoff; other kinds and indirect consumers remain unresolved. See evidence/product-iteration-816.json.",
       "path_examples": "FUN_120c8434 mode 1/2 writes kinds 8/10 on its no-target path; FUN_120c80a4 mode 8/1/2/0x10 writes kinds 12/9/11/2 on a selected-record path."
     }
   },
@@ -50,11 +50,11 @@
   },
   "remaining_limits": [
     "User-visible labels for owner modes and opaque input indices are unresolved.",
-    "The complete consumer of owner+0x424..+0x430 is unresolved; do not label the record a queue or action until its downstream read/dispatch is traced.",
+    "A marker-specific owner update consumer is now known: FUN_120c86b8 reads owner+0x424 and resets the record only for value 0x13. This partial finding does not establish generic record dispatch; see Iteration816.",
     "No target input-to-action execution, Server actor state transition, LIFE delta, hostility/attackability, damage formula/RNG, or death effect was established or implemented.",
     "Iteration814's target attempt remains a refused stale-identity gate, not evidence of unattackability or absence of combat."
   ],
-  "next": "Iteration816: trace actual reads/callers of owner+0x424..+0x430, beginning from the record writer FUN_120c7358; determine whether the data is consumed as action execution or merely UI/client state. Connect any proven consumer to Server actor state only when the dataflow supports it; do not use another request inspector or infer queue semantics.",
+  "next": "Iteration815 completed; Iteration816 found one marker-specific owner update reset but no generic action consumer. Iteration817 pivots to the Client target descriptor-to-host packet/Server selector-2 bridge. See evidence/product-iteration-816.json.",
   "artifacts": [
     "evidence/client-dialogue-cs-20261004.json",
     "evidence/product-iteration-814.json",

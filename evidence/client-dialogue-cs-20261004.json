@@ -7133,8 +7133,8 @@
       },
       "owner_mode": {
         "constructor": "FUN_120c6870 initializes owner+0x6f0=0 and +0x6f4=0xffffffff.",
-        "consumer": "FUN_120c8434 reads owner+0x6f0 modes 1/2 and writes descriptor kinds 8/10 into the four-dword record at owner+0x424 through FUN_120c7358; it does not store owner+0x6f0. Iteration815 identified direct mode writers and their callers, but this record is not proven to be a queue or action execution.",
-        "setter": "Iteration815 identified direct owner+0x6f0 writers in FUN_1203cfd0, FUN_120501b4, FUN_12054a20, FUN_1205625c, FUN_1205b118, FUN_1208bcac and FUN_120c6870. Input polling callers FUN_1205b30c/FUN_1205b068 and event callers FUN_1204cb68/FUN_1205625c connect selected branches to actual mode writes; UI/key labels and downstream action effect remain unresolved. See evidence/product-iteration-815.json."
+        "consumer": "FUN_120c8434 reads owner+0x6f0 modes 1/2 and writes descriptor kinds 8/10 into the four-dword record at owner+0x424 through FUN_120c7358; it does not store owner+0x6f0. Iteration816 found a separate owner-update read of +0x424: value 0x13 triggers a four-dword reset after a Client output callback, not a proven action or Server handoff.",
+        "setter": "Iteration815 identified direct owner+0x6f0 writers in FUN_1203cfd0, FUN_120501b4, FUN_12054a20, FUN_1205625c, FUN_1205b118, FUN_1208bcac and FUN_120c6870. Input polling callers FUN_1205b30c/FUN_1205b068 and event callers FUN_1204cb68/FUN_1205625c connect selected branches to actual mode writes; UI/key labels remain unresolved. See evidence/product-iteration-815.json and evidence/product-iteration-816.json."
       },
       "runtime": {
         "run": "runs/iteration814-combat-input/runtime-observation.json",
@@ -7147,7 +7147,7 @@
       },
       "classification_limits": [
         "Slot meanings do not by themselves establish an attack key binding or prove a Client queue branch ran.",
-        "The constructor's initial mode 0 does not prove the gameplay mode remained 0; its setters remain unknown.",
+        "Direct mode writers and selected callers are identified in Iteration815; human-readable mode/key mapping remains unresolved.",
         "A stale-target refusal is a harness safety outcome, not a negative combat result."
       ],
       "source_records": [

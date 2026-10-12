@@ -1,0 +1,65 @@
+{
+  "iteration": 816,
+  "status": "CLIENT_OWNER_RECORD_HAS_ONE_OBSERVED_MARKER_CONSUMER_UI_ACTION_UNRESOLVED",
+  "milestone": "Trace Client reads/callers of the four-dword owner record written by FUN_120c7358; determine whether its data is dispatched as gameplay action or used only as Client state.",
+  "missing_gameplay_contract": "Does Client owner record +0x424..+0x430 reach an executable target action/Server actor path, or is its observed consumption only local Client update state?",
+  "investigation_rationale": "Program-scoped Ghidra operand searches for each record offset, then function-scoped searches and decompilation of the actual owner update reader, distinguish accesses to the known owner instance from unrelated class fields at colliding offsets. Tracing the update caller verifies that the reader receives the same global owner object used by FUN_120c7358.",
+  "uncertainty_reduced": [
+    "In Client.dll (image base 0x12000000), Ghidra parsed-instruction operand searches for 0x424, 0x428, 0x42c, and 0x430 each scanned 282802 instructions and returned respectively 27, 28, 40, and 23 matches; every search was program-scoped and truncated=false.",
+    "Function-scoped search of FUN_120c86b8 scanned all 526 parsed instructions: one 0x424 operand occurrence at 0x120c8d6e (MOV EDX,dword ptr [EAX+0x424]); zero occurrences of 0x428, 0x42c, or 0x430.",
+    "FUN_1203c7f0 calls FUN_120c86b8(DAT_12110f28) on the active owner update path. FUN_120c86b8 itself passes the same param_1 to FUN_120c7358, establishing that its direct +0x424 read and the helper's four stores refer to the same owner object.",
+    "In FUN_120c86b8, after the indirect output callback at DAT_12110d9c+8 receives local_264, code reads owner+0x424; only when it equals 0x13 does it call FUN_120c7358(param_1,0,0,0,0), clearing all four dwords. This establishes one marker-specific Client update/reset consumer, not a general action dispatcher.",
+    "The complete owner update decompilation shows local resource selection, Client helper calls (including FUN_120c80a4/FUN_120c8434), and the marker-specific clear; this observed consumer branch does not call the Server target gate or establish a Server actor transition.",
+    "Offset collisions were excluded by object/call context: FUN_120811c0 uses +0x424/+0x428/+0x42c as drawing-resource pointers; FUN_12080dc8 looks up a resource from its own this+0x430; FUN_12038d94 passes its own this+0x424 address to a resource interface; FUN_12081a8c initializes fields of a different class. These matches are not owner-record consumers."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "production_changes": false,
+  "contracts": {
+    "same_owner_provenance": {
+      "outer_update": "FUN_1203c7f0 calls FUN_120c86b8(DAT_12110f28) when the surrounding state gates permit.",
+      "record_writer": "FUN_120c7358 stores four parameters at owner+0x424,+0x428,+0x42c,+0x430.",
+      "record_reader": "FUN_120c86b8 reads param_1+0x424; it passes param_1 to FUN_120c7358 for the marker-specific reset."
+    },
+    "observed_consumer_branch": {
+      "read_site": "0x120c8d6e, dword ptr [EAX+0x424], in FUN_120c86b8.",
+      "condition": "owner+0x424 == 0x13.",
+      "effect": "Call FUN_120c7358(owner,0,0,0,0), resetting the four-dword record after the function's indirect output callback.",
+      "scope": "One branch in the active Client owner update. It does not define other descriptor kinds or prove execution, request transport, or Server effects."
+    },
+    "owner_function_operand_search": {
+      "function": "FUN_120c86b8",
+      "instructions_scanned": 526,
+      "0x424_matches": 1,
+      "0x428_matches": 0,
+      "0x42c_matches": 0,
+      "0x430_matches": 0,
+      "truncated": false
+    },
+    "program_operand_search": {
+      "instructions_scanned_per_query": 282802,
+      "0x424_matches": 27,
+      "0x428_matches": 28,
+      "0x42c_matches": 40,
+      "0x430_matches": 23,
+      "truncated": false,
+      "interpretation_limit": "Substring searches include stack-frame and other-class offsets. The search results were classified by function/object context; the counts are not counts of owner-field reads."
+    }
+  },
+  "verification": {
+    "tools": "Ghidra MCP Client.dll program-scoped search_instructions; function-scoped search_instructions; decompile_function for FUN_120c86b8, FUN_1203c7f0, FUN_12038d94, FUN_120811c0, FUN_12080dc8, and FUN_12081a8c; get_function_callers for FUN_120c7358 and FUN_120c86b8; disassemble_bytes around 0x12038ff9 to classify its LEA use.",
+    "positive_control": "The program-scoped searches returned the known writer instructions for FUN_120c7358 at 0x120c7360/0x120c736a/0x120c7374/0x120c737a, and the function-scoped +0x424 search found the known consumer at 0x120c8d6e.",
+    "runtime": "None; no game process, input, debugger, or instrumentation was used.",
+    "scope_limit": "The result identifies a single marker-specific local Client consumer and disambiguates offset collisions. It does not refute other indirect/aliased code paths or establish all record-kind behavior."
+  },
+  "remaining_limits": [
+    "Only the 0x13 marker reset branch is connected to a direct owner-record read. Semantics of other first-dword values and use of the other three dwords remain unresolved.",
+    "No Client record-to-host packet producer, Server selector-2 invocation, action-queue transition, Server actor-state change, or LIFE delta was observed.",
+    "No runtime target action, hostility/attackability, damage formula/RNG, or death effects were verified or implemented."
+  ],
+  "next": "Iteration817: pivot from the owner-mode UI record to the concrete Client-to-Server gameplay bridge. Trace the existing Client target descriptor path (FUN_120c80a4 / descriptor kind 2 with target key) to the host packet producer and Server target-selector-2 arguments; require a real producer/consumer dataflow link rather than another request inspector or guessed click.",
+  "artifacts": [
+    "evidence/product-iteration-813.json",
+    "evidence/product-iteration-815.json",
+    "Ghidra Client.dll operand-search and decompiler results for Iteration816"
+  ]
+}
