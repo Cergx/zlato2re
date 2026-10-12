@@ -381,10 +381,12 @@ numeric `slot*.sav` files from the configured authoritative game `Saves`
 directory through `save_reader.py`, and renders the static button art declared
 by `save_load_menu.scr`. The browser shows each filename, its verified
 `BT_SCRN` world tag, the count and raw names of verified `BT_PNAME` records,
-and a `STRONG_INFERENCE` resource-scene candidate where exactly one
-length-prefixed record name appears 12 bytes before the single `BT_VARS` marker
-in `BT_SCRN`. Slot0's candidate `L1_3` matches the observed native post-load
-scene; candidates in other slots are not independently native-verified.
+and the exact ASCII area key parsed from the top-level `BT_INFO` chunk.
+Server.dll's save reader passes that key to the per-level loader, which looks
+up the matching named `BT_PNAME` record and consumes its `BT_RGINF` and
+`BT_ENTS` chunks before resolving a `.sef` level path. The `.lvl` resource
+preview below is a separate PORT_ONLY visualization, not native save loading
+or a full saved-scene reconstruction.
 
 When a matching packaged `.lvl` resource exists, “Preview packaged scene
 (PORT_ONLY)” renders that resource scene only. It does not reconstruct saved

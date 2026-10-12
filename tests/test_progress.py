@@ -23,7 +23,7 @@ class TestProgress(unittest.TestCase):
     def test_slot0_full_card(self):
         card = self.cards[0]
         self.assertEqual(card.visited_count, 1)
-        self.assertEqual(card.current_candidate, 'L1_3')
+        self.assertEqual(card.saved_area_key, 'L1_3')
         self.assertEqual(card.last_phrase, 15151.0)
         self.assertEqual(card.last_answer, 13699.0)
         self.assertEqual(card.kotar_povtor, 1.0)
@@ -32,14 +32,14 @@ class TestProgress(unittest.TestCase):
     def test_slot1_endgame_card(self):
         card = self.cards[1]
         self.assertEqual(card.visited_count, 114)
-        self.assertEqual(card.current_candidate, 'RL_5')
+        self.assertEqual(card.saved_area_key, 'RL_5')
         self.assertEqual(card.hero_body_len, 51359)
 
     def test_slots_4_5_share_travel_and_hero_but_not_dialogue(self):
         four, five = self.cards[4], self.cards[5]
         self.assertEqual(four.visited_count, five.visited_count)
         self.assertEqual(four.hero_body_len, five.hero_body_len)
-        self.assertNotEqual(four.current_candidate, five.current_candidate)
+        self.assertNotEqual(four.saved_area_key, five.saved_area_key)
         self.assertNotEqual((four.last_phrase, four.last_answer),
                             (five.last_phrase, five.last_answer))
 
@@ -53,10 +53,9 @@ class TestProgress(unittest.TestCase):
         self.assertEqual(rows[0], (1, 2404))
         self.assertEqual(rows[-1], (114, 51359))
 
-    def test_exit_counts_at_current_scenes(self):
-        # As-stored positioned exit counts per slot's current scene
-        # candidate. Slots 2 (L106) and 4 (L1_2_10) have no positioned
-        # exits: both are sub-level keys with no own .lvl/geometry.
+    def test_exit_counts_at_saved_area_keys(self):
+        # The area key is read from BT_INFO and used only to select the
+        # packaged resource preview; it is not a saved spawn coordinate.
         from automation.host_paths import resolve_host_path
         from pak_reader import Pak
         from travel import exit_positions
@@ -67,13 +66,13 @@ class TestProgress(unittest.TestCase):
         expected = {0: 1, 1: 1, 2: 0, 3: 5, 4: 0,
                     5: 5, 6: 1, 7: 1, 8: 10, 9: 1}
         for number, want in expected.items():
-            candidate = self.cards[number].current_candidate
+            area_key = self.cards[number].saved_area_key
             try:
-                count = len(exit_positions(pak, candidate.lower()))
+                count = len(exit_positions(pak, area_key.lower()))
             except Exception:
                 count = 0
             self.assertEqual(count, want, 'slot %d (%s)'
-                             % (number, candidate))
+                             % (number, area_key))
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

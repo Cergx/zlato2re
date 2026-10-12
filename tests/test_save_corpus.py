@@ -76,44 +76,77 @@ class TestSaveCorpus(unittest.TestCase):
         self.assertEqual(slots[0].level_record_names, ('L1_3',))
         self.assertEqual(len(slots[1].level_record_names), 114)
 
-    def test_scene_candidate_requires_one_length_prefixed_bt_vars_anchor(self):
-        from save_browser import _scene_candidate
+    def test_info_area_key_reads_top_level_bt_info(self):
+        from save_reader import load_info_area_key
 
-        name = 'L1_3'
-        encoded = name.encode('ascii')
-        field = struct.pack('<I', len(encoded)) + encoded + b'\0' * 12
-        world = b'BT_SCRN' + b'\0' * 8 + field + b'BT_VARS '
-        self.assertEqual(_scene_candidate(world, (name,)), name)
-        self.assertIsNone(_scene_candidate(world, (name, name)))
-        bad_prefix = (
-            b'BT_SCRN' + b'\0' * 8
-            + struct.pack('<I', len(encoded) + 1) + encoded
-            + b'\0' * 12 + b'BT_VARS ')
-        self.assertIsNone(_scene_candidate(bad_prefix, (name,)))
-        self.assertIsNone(_scene_candidate(world + b'BT_VARS ', (name,)))
+        def lp(value):
+            return struct.pack('<I', len(value)) + value
 
-    def test_each_save_has_one_structural_scene_candidate(self):
+        def chunk(tag, body):
+            return tag + struct.pack('<I', len(body)) + body
+
+        body = (
+            lp(b'Vertas') + struct.pack('<I', 0) + bytes(32)
+            + lp('Храм'.encode('cp1251')) + lp(b'L1_3')
+            + struct.pack('<I', 1) + bytes(8))
+        world = (
+            chunk(b'BT_SCRN ', b'opaque BT_INFO embedded marker')
+            + chunk(b'BT_INFO ', body)
+            + chunk(b'BT_VARS ', b''))
+        self.assertEqual(load_info_area_key(world), 'L1_3')
+
+    def test_info_area_key_rejects_malformed_or_ambiguous_chunks(self):
+        from save_reader import load_info_area_key
+
+        info = (
+            struct.pack('<I', 1) + b'u' + struct.pack('<I', 0) + bytes(32)
+            + struct.pack('<I', 1) + b'c'
+            + struct.pack('<I', 2) + b'L1'
+            + struct.pack('<I', 0) + bytes(8))
+        chunk = lambda tag, body: (
+            tag + struct.pack('<I', len(body)) + body)
+        world = chunk(b'BT_INFO ', info)
+        with self.assertRaises(SavError):
+            load_info_area_key(world + b'BT_')
+        with self.assertRaises(SavError):
+            load_info_area_key(world + world)
+        with self.assertRaises(SavError):
+            load_info_area_key(chunk(b'BT_INFO ', info + b'x'))
+        bad_ascii = bytearray(info)
+        bad_ascii[4 + 1 + 4 + 32 + 4 + 1 + 4] = 0xFF
+        with self.assertRaises(SavError):
+            load_info_area_key(chunk(b'BT_INFO ', bytes(bad_ascii)))
+        too_long = (
+            info[:46] + struct.pack('<I', 0x105) + b'A' * 0x105
+            + struct.pack('<I', 0) + bytes(8))
+        with self.assertRaises(SavError):
+            load_info_area_key(chunk(b'BT_INFO ', too_long))
+
+    def test_each_saved_area_key_matches_a_per_level_record(self):
         from save_browser import configured_save_slots
 
         slots = configured_save_slots()
         self.assertEqual(
-            [slot.scene_candidate for slot in slots],
+            [slot.saved_area_key for slot in slots],
             ['L1_3', 'RL_5', 'L106', 'L3_1', 'L1_2_10',
              'L1_1', 'L25_2', 'L1_3', 'L1_2', 'L1_3'])
+        for slot in slots:
+            self.assertIn(slot.saved_area_key, slot.level_record_names)
 
-    def test_visited_vs_current_splits_progress_from_position(self):
-        from save_browser import configured_save_slots, visited_vs_current
+    def test_visited_records_and_saved_area_key_remain_distinct(self):
+        from save_browser import configured_save_slots, visited_and_saved_area
 
-        progress = visited_vs_current(configured_save_slots())
+        progress = visited_and_saved_area(configured_save_slots())
         by_number = {row.number: row for row in progress}
         self.assertEqual(by_number[0].visited_count, 1)
-        self.assertEqual(by_number[0].current_candidate, 'L1_3')
+        self.assertEqual(by_number[0].saved_area_key, 'L1_3')
         self.assertEqual(by_number[8].visited_count, 2)
-        # Slots 4/5: same visited set, different current scene.
+        # Slots 4/5 share visited counts but have distinct BT_INFO area keys.
         self.assertEqual(by_number[4].visited_count, 14)
         self.assertEqual(by_number[5].visited_count, 14)
-        self.assertEqual(by_number[4].current_candidate, 'L1_2_10')
-        self.assertEqual(by_number[5].current_candidate, 'L1_1')
+        self.assertEqual(by_number[4].saved_area_key, 'L1_2_10')
+        self.assertEqual(by_number[5].saved_area_key, 'L1_1')
+
 
     def test_dialogue_checkpoints_share_across_travel(self):
         from save_browser import dialogue_checkpoints

@@ -1,0 +1,95 @@
+{
+  "schema": "zlato2.product-iteration.v1",
+  "iteration": 830,
+  "status": "BT_INFO_SAVED_AREA_KEY_CONNECTED_TO_LEVEL_RESTORE",
+  "milestone": "Recover the saved area-key handoff from native save parsing into the per-level restoration consumer, then replace the browser's speculative BT_SCRN string heuristic with that exact field while keeping packaged-scene preview explicitly PORT_ONLY.",
+  "missing_gameplay_contract": "The native load path's saved area identity was not connected to the level restoration routine. The browser inferred a candidate from an incidental string near BT_VARS, which was not a native load contract. Current actor position, player/party ownership, and restored-world presentation remain unresolved.",
+  "why_the_investigation_can_resolve_it": "The Server save-reader and per-level-reader functions are already bounded in the reusable Ghidra project, and the authoritative save corpus contains both the top-level BT_INFO chunk and named BT_PNAME per-level records. Tracing the exact key passed from BT_INFO into the per-level consumer establishes the field and its consumer without relying on position-like templates or packaged resources.",
+  "method": {
+    "kind": "targeted read-only Server.dll decompilation joined to exact chunk parsing over configured saves",
+    "program": "Server.dll",
+    "program_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+    "ghidra_project": "runtime/ghidra_proj/srv_p3",
+    "functions": [
+      {
+        "address": "0x1403210C",
+        "name": "FUN_1403210c",
+        "function_end_exclusive": "0x140325F8",
+        "source": "runs/iteration800-world-reader-decompile.txt:120-162",
+        "existing_bounds_cross_check": "evidence/server-module-save-writer-20261003.json:1048-1055"
+      },
+      {
+        "address": "0x140325FC",
+        "name": "FUN_140325fc",
+        "function_end_exclusive": "0x14032C2C",
+        "source": "evidence/server-module-save-writer-20261003.json:1768-1795"
+      }
+    ],
+    "corpus": "Configured authoritative Saves/slot0.sav through slot9.sav, opened read-only through automation.host_paths",
+    "independent_prior_evidence": [
+      "evidence/server-module-save-writer-20261003.json",
+      "evidence/save-record-stream-20261003.json",
+      "evidence/product-iteration-829.json"
+    ]
+  },
+  "recovered_contract": {
+    "save_reader": "FUN_1403210c copies the 0x68-byte save header, opens the compressed world and registers the serialized per-level records in this+0x26d8 by their BT_PNAME names. It then seeks BT_INFO in the world stream, reads the user-name string, a scalar and 32 fixed bytes, the caption string, and the length-prefixed area key; after reading a scalar and 8 fixed bytes, it calls FUN_140325fc(this, area_key, 0).",
+    "area_key_consumer": "FUN_140325fc looks up the supplied key in the saved per-level-name map at this+0x26d8. It consumes that matching record's BT_RGINF and BT_ENTS chunks and resolves a mode/context-dependent levels\\single or levels\\multiplayer .sef path. The nested BT_ENTS loop reads a type, creates an object, obtains an entity index, calls the object's restore vtable slot +4, and registers it in the indexed entity store.",
+    "top_level_boundary": "In the traced load route, the top-level BT_SCRN stream is framed and searched for BT_INFO; FUN_1403210c does not dispatch a restore of the top-level BT_SCRN payload as the current rendered scene. The restored level-state route is the named BT_PNAME record, not the packaged .lvl preview.",
+    "corpus_area_keys": [
+      ["slot0.sav", "L1_3", 1],
+      ["slot1.sav", "RL_5", 114],
+      ["slot2.sav", "L106", 67],
+      ["slot3.sav", "L3_1", 56],
+      ["slot4.sav", "L1_2_10", 14],
+      ["slot5.sav", "L1_1", 14],
+      ["slot6.sav", "L25_2", 58],
+      ["slot7.sav", "L1_3", 1],
+      ["slot8.sav", "L1_2", 2],
+      ["slot9.sav", "L1_3", 1]
+    ],
+    "uncertainty_reduced": "The saved location identifier is an explicit length-prefixed ASCII BT_INFO field passed into the per-level restoration routine, and each of the ten corpus keys matches a saved BT_PNAME record name. This replaces the incidental BT_SCRN/BT_VARS string heuristic with a native-consumer-backed field.",
+    "fidelity_boundary": "This establishes the area-key-to-record selection contract, not the exact .sef execution outcome or the identity, position, inventory, equipment, quest state, or visible transform of a restored player or party actor. No full save-load behavior is implemented."
+  },
+  "implementation": {
+    "files": [
+      "replay/save_reader.py",
+      "replay/save_browser.py",
+      "replay/progress.py",
+      "replay/input_play.py",
+      "replay/README.md",
+      "tests/test_save_corpus.py",
+      "tests/test_progress.py"
+    ],
+    "behavior": "Added load_info_area_key(world): it walks exact top-level [8-byte tag][u32 length][payload] spans, skips embedded BT_INFO marker bytes in unrelated payloads, requires one BT_INFO chunk, parses the bounded string/fixed-field layout, and rejects malformed, duplicate, non-ASCII, or non-closing payloads. SaveSlot and progress models now expose saved_area_key from BT_INFO, not the removed STRONG_INFERENCE heuristic. The Tk browser labels the value as a saved area key and labels the matched packaged .lvl visualization as a separate PORT_ONLY preview.",
+    "corpus_distinction": "Visited-level BT_PNAME names remain distinct from the single saved BT_INFO area key; existing progress/exit previews use the key only as a resource lookup and do not claim that the preview is a restored save."
+  },
+  "verification": {
+    "save_corpus_tests": "python tests/test_save_corpus.py — PASS, 16 tests, including top-level parsing, embedded-marker negative control, malformed and duplicate chunks, all ten saved-key to PNAME matches, and visited-vs-current distinction.",
+    "progress_tests": "python tests/test_progress.py — PASS, 6 tests.",
+    "corpus_readback": "Configured-slot readback printed all ten file/key/BT_PNAME-count tuples exactly as recorded above.",
+    "gui_smoke": {
+      "command": "python .tmp/iteration830_savearea_gui_smoke.py",
+      "result": "PASS after fixing the temporary harness's initial immediate-child-only Toplevel lookup; the harness verified slot0 displays 'Saved area key (BT_INFO): L1_3; packaged-scene preview only.', the packaged preview button is enabled for this resource, and its preview window states that the image is not saved position or a verified travel handoff.",
+      "screenshots": [
+        {
+          "path": "runs/iteration830-savearea-gui/save-browser.png",
+          "sha256": "426d1b9825a5d66e257eb1cb60687053954c144bba6dd30542e700716ccf453c"
+        },
+        {
+          "path": "runs/iteration830-savearea-gui/packaged-scene-preview.png",
+          "sha256": "13fe52c53abb8f49cd1c7246956839a98b61b23c645e5913aeaae5ad172631d7"
+        }
+      ],
+      "ui_smoke_manifest": "runs/iteration830-savearea-gui/gui-smoke.json"
+    },
+    "native_runtime": "No GoldenLand.exe or DXWnd launch, gameplay input, debugger attach, breakpoint, or new instrumentation. Independent native support for the static load path is reused from the cited Ghidra evidence; the Tk run verifies the port's read-only presentation only."
+  },
+  "cleanup": {
+    "owned_processes": "The successful bounded Python/Tk viewer smoke exited normally via its own Quit viewer button. The first harness attempt had an incorrect Toplevel lookup; only its own stalled background job was canceled before rerunning.",
+    "instrumentation": "None created or left active.",
+    "protected_inputs": "Authoritative game saves were read-only; authoritative DXWnd and legacy roots were not modified.",
+    "throwaway_harness": "Remove .tmp/iteration830_savearea_gui_smoke.py after preserving the screenshot outputs and manifest under runs/."
+  },
+  "next": "Iteration831: trace the existing type-2 BT_ENTS serializer/restore callbacks into a specific saved actor field that can be joined to player-visible transform or ownership state. Do not label any type-2 instance as the player without a proven owner/spawn connection; implement only after a saved-field-to-visible-state contract closes."
+}

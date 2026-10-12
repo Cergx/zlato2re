@@ -1,42 +1,11 @@
 """Read-only summaries for saves in the configured authoritative game tree."""
 import re
-import struct
 from typing import NamedTuple
 
 from automation.host_paths import resolve_host_path
-from save_reader import SavError, load
+from save_reader import SavError, load, load_info_area_key
 
 _SLOT_RE = re.compile(r"slot([0-9]+)\.sav\Z", re.IGNORECASE)
-
-
-def _scene_candidate(world, record_names):
-    """Return a structurally matched BT_PNAME name, never a saved-state claim.
-
-    Across the configured corpus, exactly one length-prefixed BT_PNAME record
-    name sits 12 bytes before the single BT_VARS marker in BT_SCRN. Slot0's
-    candidate L1_3 matches the observed post-load scene; other slots remain
-    STRONG_INFERENCE until individually checked against native loads.
-    """
-    marker = b'BT_VARS '
-    marker_pos = world.find(marker)
-    if world[:7] != b'BT_SCRN' or marker_pos < 0:
-        return None
-    if world.find(marker, marker_pos + len(marker)) >= 0:
-        return None
-
-    matches = []
-    for name in record_names:
-        encoded = name.encode('ascii')
-        start = 0
-        while True:
-            pos = world.find(encoded, start)
-            if pos < 4:
-                break
-            start = pos + 1
-            if (struct.unpack_from('<I', world, pos - 4)[0] == len(encoded)
-                    and pos + len(encoded) + 12 == marker_pos):
-                matches.append(name)
-    return matches[0] if len(matches) == 1 else None
 
 
 class SaveSlot(NamedTuple):
@@ -44,13 +13,13 @@ class SaveSlot(NamedTuple):
     file_name: str
     world_tag: str
     level_record_names: tuple[str, ...]
-    scene_candidate: str | None
+    saved_area_key: str
 
 
 class SlotProgress(NamedTuple):
     number: int
     visited_count: int
-    current_candidate: str | None
+    saved_area_key: str
 
 
 class DialogueCheckpoint(NamedTuple):
@@ -88,21 +57,15 @@ def dialogue_checkpoints(save_dir=None):
     return tuple(rows)
 
 
-def visited_vs_current(slots):
-    """Split each slot into visited levels vs current scene.
-
-    BT_PNAME record names accumulate one per visited level; the scene
-    candidate (when structurally unique) is the current location. Slots
-    4/5 share the same 14 visited levels but point at different current
-    scenes (L1_2_10 vs L1_1): same progress, different position.
-    """
+def visited_and_saved_area(slots):
+    """Pair visited-record count with the area key loaded from BT_INFO."""
     return tuple(SlotProgress(
-        slot.number, len(slot.level_record_names), slot.scene_candidate)
+        slot.number, len(slot.level_record_names), slot.saved_area_key)
         for slot in slots)
 
 
 def configured_save_slots():
-    """Read verified slot records and one conservative scene-id candidate."""
+    """Read verified per-level records and the native BT_INFO area key."""
     save_dir = resolve_host_path(
         'authoritative_zlato2', must_exist=True) / 'Saves'
     if not save_dir.is_dir():
@@ -126,8 +89,8 @@ def configured_save_slots():
                 raise SavError('%s record %r is not BT_PNAME'
                                % (path.name, record_name))
             names.append(record_name)
-        candidate = _scene_candidate(world, names)
+        area_key = load_info_area_key(world)
         summaries.append(SaveSlot(
             number, path.name, world_tag.decode('ascii'), tuple(names),
-            candidate))
+            area_key))
     return tuple(summaries)

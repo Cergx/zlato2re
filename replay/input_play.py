@@ -656,11 +656,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         window.title('Save slot browser — READ_ONLY / PORT_ONLY')
         disclaimer = (
             'READ_ONLY / PORT_ONLY: reads configured authoritative slot files. '
-            'Shows verified BT_SCRN tags and BT_PNAME names. A resource-scene '
-            'candidate is a STRONG_INFERENCE from one length-prefixed name '
-            'before BT_VARS; only slot0 has a native post-load positive '
-            'control. Resource previews are NOT saved-position or world-state '
-            'reconstruction. Native load/save and mutation are not implemented.')
+            'Shows verified BT_SCRN tags and BT_PNAME names, plus the saved '
+            'area key from BT_INFO. The native Server load path passes that '
+            'key to its per-level loader. Packaged-resource previews do NOT '
+            'reconstruct saved player position or complete world state. '
+            'Native load/save and mutation are not implemented.')
 
         tkinter.Label(
             window, text=disclaimer, justify='left',
@@ -716,16 +716,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             if not selected or levels_pak is None:
                 return
             slot = by_file[selected[0]]
-            candidate = slot.scene_candidate
-            if candidate is None:
-                return
-            resource_key = 'levels\\lvl\\' + candidate.lower() + '.lvl'
+            area_key = slot.saved_area_key
+            resource_key = 'levels\\lvl\\' + area_key.lower() + '.lvl'
             if resource_key not in levels_pak:
                 return
 
             close_resource_scene_preview()
             preview_scene = load_scene(
-                levels_pak, candidate.lower(), levels_pak,
+                levels_pak, area_key.lower(), levels_pak,
                 scripts_pak=scene_scripts, persons_pak=scene_persons)
             scale = max(
                 1, (preview_scene.width + 999) // 1000,
@@ -734,7 +732,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 output_dir, 'save-scene-preview.png')
             render(preview_scene, rendered_path, scale=scale)
             preview_image = Image.open(rendered_path).convert('RGB')
-            dots, statics = load_exit_markers(levels_pak, candidate.lower())
+            dots, statics = load_exit_markers(levels_pak, area_key.lower())
             exit_rows = tuple((name, x, y) for name, x, y, kind in dots
                               if kind == 'exit')
             overlay_exit_markers(preview_image, dots, statics, scale=scale)
@@ -745,13 +743,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'Packaged scene preview + coordinates — PORT_ONLY')
             tkinter.Label(
                 preview_window,
-                text=('PORT_ONLY: packaged resource scene %s only; green '
-                      'TDSC transition-resource candidates, red other TDSC '
-                      'triggers, blue SDSc statics. Markers project stored '
-                      'source-pixel coordinates onto this scaled preview; '
-                      'not saved position, walkability, or a verified '
-                      'travel handoff. Scene candidate remains '
-                      'STRONG_INFERENCE.' % candidate),
+                text=('PORT_ONLY: packaged resource scene for saved area key '
+                      '%s only; green TDSC transition-resource candidates, '
+                      'red other TDSC triggers, blue SDSc statics. Markers '
+                      'project stored source-pixel coordinates onto this '
+                      'scaled preview; not saved position, walkability, or a '
+                      'verified travel handoff.' % area_key),
                 justify='left', wraplength=1000).pack(
                     anchor='w', padx=8, pady=(8, 4))
             photo = ImageTk.PhotoImage(preview_image, master=preview_window)
@@ -816,28 +813,23 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 '1.0', '\n'.join(slot.level_record_names))
             names_text.configure(state='disabled')
 
-            candidate = slot.scene_candidate
-            if candidate is None:
+            area_key = slot.saved_area_key
+            if levels_pak is None:
                 scene_status_label.configure(
-                    text='No unique BT_SCRN resource-scene candidate.')
-                preview_button.configure(state='disabled')
-            elif levels_pak is None:
-                scene_status_label.configure(
-                    text='Candidate %s; level resources unavailable.' %
-                    candidate)
+                    text=('Saved area key (BT_INFO): %s; level resources '
+                          'unavailable.' % area_key))
                 preview_button.configure(state='disabled')
             else:
-                resource_key = 'levels\\lvl\\' + candidate.lower() + '.lvl'
+                resource_key = 'levels\\lvl\\' + area_key.lower() + '.lvl'
                 if resource_key in levels_pak:
                     scene_status_label.configure(
-                        text=('Resource-scene candidate: %s '
-                              '(STRONG_INFERENCE; packaged scene only).' %
-                              candidate))
+                        text=('Saved area key (BT_INFO): %s; packaged-scene '
+                              'preview only.' % area_key))
                     preview_button.configure(state='normal')
                 else:
                     scene_status_label.configure(
-                        text=('Candidate %s has no matching packaged .lvl; '
-                              'preview unavailable.' % candidate))
+                        text=('Saved area key %s has no matching packaged '
+                              '.lvl; preview unavailable.' % area_key))
                     preview_button.configure(state='disabled')
 
         table.bind('<<TreeviewSelect>>', show_slot_names)

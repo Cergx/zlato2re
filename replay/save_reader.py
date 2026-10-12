@@ -40,6 +40,64 @@ def load_world(buf):
     return out[:7], out
 
 
+def _read_length_prefixed_bytes(data, off, end, field, max_length=None):
+    if off + 4 > end:
+        raise SavError('%s length prefix is truncated' % field)
+    (length,) = struct.unpack_from('<I', data, off)
+    off += 4
+    if ((max_length is not None and length > max_length)
+            or off + length > end):
+        raise SavError('%s length exceeds its bound or BT_INFO payload'
+                       % field)
+    return data[off:off + length], off + length
+
+
+def load_info_area_key(world):
+    """Return the area key from the unique, exactly framed top-level BT_INFO.
+
+    Server's save reader skips each top-level [8-byte tag][u32 size][payload]
+    until BT_INFO, then passes its area-key string to the per-level loader.
+    The other BT_INFO fields remain uninterpreted here.
+    """
+    off = 0
+    matches = []
+    while off < len(world):
+        if off + 12 > len(world):
+            raise SavError('truncated top-level save chunk header at %d' % off)
+        tag = world[off:off + 8]
+        (length,) = struct.unpack_from('<I', world, off + 8)
+        body_start = off + 12
+        body_end = body_start + length
+        if body_end > len(world):
+            raise SavError('%r chunk overruns world' % tag)
+        if tag == b'BT_INFO ':
+            matches.append(world[body_start:body_end])
+        off = body_end
+
+    if len(matches) != 1:
+        raise SavError('expected one top-level BT_INFO chunk, found %d'
+                       % len(matches))
+
+    body = matches[0]
+    end = len(body)
+    off = 0
+    _user_name, off = _read_length_prefixed_bytes(
+        body, off, end, 'BT_INFO user name')
+    if off + 36 > end:
+        raise SavError('BT_INFO fixed fields are truncated')
+    off += 4 + 32
+    _caption, off = _read_length_prefixed_bytes(
+        body, off, end, 'BT_INFO caption')
+    area_key, off = _read_length_prefixed_bytes(
+        body, off, end, 'BT_INFO area key', max_length=0x104)
+    if off + 12 != end:
+        raise SavError('BT_INFO trailing fixed fields do not close payload')
+    try:
+        return area_key.decode('ascii')
+    except UnicodeDecodeError as exc:
+        raise SavError('BT_INFO area key is not ASCII') from exc
+
+
 def load_hero(world):
     """(declared_len, body) for the BT_HERO chunk of world bytes.
     Layout: b'BT_HERO ' + [u32 len] + [body len bytes], ending exactly at
