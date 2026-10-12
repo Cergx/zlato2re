@@ -1,0 +1,59 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 795,
+  "status": "RESEARCH_ONLY_TARGET_IDENTIFIED_QUEST_HANDOFF_OPEN",
+  "milestone": "Test the native P618 warehouse-manager path from the loaded L1_3 world and continue the quest-reference/pending-record handoff investigation only as far as evidence supports.",
+  "derived_from": [
+    "evidence/product-iteration-788.json",
+    "evidence/product-iteration-793.json",
+    "evidence/product-iteration-794.json",
+    "runs/iteration795-quest-native-01/manifest.json",
+    "runs/iteration795-quest-native-02/manifest.json",
+    "runs/iteration795-quest-native-03/manifest.json",
+    "runs/iteration795-quest-target-probe.py",
+    "runs/iteration795-pan-step.py",
+    "runs/iteration795-hover-p618-candidate.py",
+    "runs/iteration795-click-p618-manager.py",
+    "runs/iteration795-postclick-settle.py",
+    "runs/iteration795-quest-native-02.py",
+    "runs/iteration795-quest-native-03.py",
+    "runs/iteration795-pan-reveal-03.py",
+    "runs/iteration795-hover-target-03.py",
+    "runs/iteration795-click-target-03.py",
+    "runs/iteration794-quest-consumer/raw-proof.json"
+  ],
+  "native_runtime": {
+    "scenario": "Configured disposable runtime, slot0 Quick save in L1_3, with independent screenshot review and foreground checks before each input.",
+    "observable": "A single clear-floor drag revealed the lower storage room. Hovering its lower-room actor highlighted it green and displayed the native status label 'Заведующий складом'. This supplies direct identity for the P618 warehouse manager, independent of the tentative person-coordinate projection.",
+    "interaction_attempts": [
+      {
+        "input": "one move-and-hold left gesture at the identified actor",
+        "result": "camera view shifted; no dialogue or quest transition appeared in the post-click and 15-second settled captures"
+      },
+      {
+        "input": "one bare left down/up click after the identity-confirming hover",
+        "result": "no dialogue or visible state transition; the same actor remained hover-highlighted"
+      }
+    ],
+    "scope_limit": "The target is independently identified and exposed in the slot0 L1_3 view, but no P618 dialogue/CScript execution or quest state change was observed. The drag and bare-click paths are closed for this scene; do not infer movement, conversation, or quest effects from camera translation or cursor feedback."
+  },
+  "static_contract": {
+    "function_14058b1c": "Ghidra headless decompilation in the existing srv_p3 Server.dll project identifies 0x14058B1C..0x14058D66 (587 bytes) as int __thiscall FUN_14058b1c(void *this, int output). It enumerates records through FUN_14004B00(this+4), copies flattened 0x58-byte records and child-record data into an optional output buffer, and returns the aggregate record count. This is a pending-record enumeration/copy helper, not the script-string-to-quest-key conversion or a proven handoff to FUN_1405A46C.",
+    "direct_call_graph": "FuncAt.java reports no direct callers for FUN_14058B1C or FUN_1405A46C in the existing Ghidra Server.dll program. That is not a negative dispatch result: indirect/virtual vtable callsites were not enumerated.",
+    "remaining_unknown": "No string-reference-to-key conversion, writer path, manager vtable slot, indirect dispatch site, tick timing, or native quest effect was recovered. Existing RS_QuestComplete requests remain output-only deferred records."
+  },
+  "implementation": {
+    "changed_behavior": false,
+    "files_changed_for_gameplay": [],
+    "reason": "The two name-confirmed actor input forms did not open the P618 conversation or expose command execution. The decompiled helper does not resolve the missing conversion/handoff. Adding another request inspector or guessed quest mutation would not implement recovered native behavior."
+  },
+  "verification": {
+    "native_runs": [
+      "runs/iteration795-quest-native-01/manifest.json: cleanup CLEANED, HKCU restored, disposable baseline hashes matched, external_writes false, no remaining processes.",
+      "runs/iteration795-quest-native-02/manifest.json: cleanup CLEANED, HKCU restored, disposable baseline hashes matched, external_writes false, no remaining processes.",
+      "runs/iteration795-quest-native-03/manifest.json: cleanup CLEANED, HKCU restored, disposable baseline hashes matched, external_writes false, no remaining processes."
+    ],
+    "verification_scope": "Direct screenshot review establishes actor name and absence of a dialogue panel after the tested input. Static decompile and direct-call census are function-scoped. No production tests or native quest transition was exercised."
+  },
+  "pivot": "Stop repeating mouse interaction attempts in this L1_3 scene. Iteration796 should pivot to bounded static dataflow/vtable analysis of the RS_QuestComplete reference producer and the pending-record manager dispatch; implement only if it establishes a concrete runtime contract beyond request inspection."
+}

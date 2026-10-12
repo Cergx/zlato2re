@@ -1,17 +1,18 @@
 ## Loop control
 
-Mode: `USER_PAUSED` — the user has paused continuous project work. Do not start iteration795 or perform further runtime/research actions until explicit resume; project/runtime safety boundaries remain in `AUTONOMOUS_RE_LOOP.md`.
-Standing authorization: `USER_PAUSED` — continuous project authorization is suspended by the user; wait for explicit resume.
+Mode: `USER_AWAY_RUNTIME_ALLOWED` — standing autonomous project work is resumed. Apply the charter's bounded runtime and protected-input boundaries.
+Standing authorization: `CONTINUOUS_PROJECT_WORK_ALLOWED` until explicitly paused or revoked.
+External loop invocation rule: Each external invocation performs exactly one meaningful milestone. At its safe boundary, clean up owned runtime processes/instrumentation, record evidence, verify the changed surface, commit coherent milestone work, and update the single authoritative Current NEXT; then return a final report. Returning ends this invocation, not standing authorization; the next external invocation may continue. Never start a second milestone or restart `/loop` in the same invocation.
 
-Iteration: 794
+Iteration: 795
 
-Last completed: **Iteration794: corrected the quest helper boundary and implemented only an honest deferred-request seam.** Section-mapped Server.dll evidence shows `0x140591B8` is a keyed boolean lookup/output-pointer helper, not the struct-copy routine; caller/consumer `0x1405A46C` processes pending 0x58 records. Eight Unicorn cases executed unmodified native bytes against synthetic fixtures, with no live-game/timing/key-name claims. `RS_QuestComplete("armor")` is now preserved as an unresolved request, not applied; exact native effect is still unknown. 10 dialogue tests and the complete 277-test suite passed; actual Tk viewer smoke displays the unresolved/no-mutation caveat; evidence validator reported 0 failures. No live game launch, runtime input, INT3, or memory instrumentation in iteration794. Evidence/product-iteration-794.json.
+Last completed: **Iteration795** identified the native L1_3 storage-room actor by hover as `Заведующий складом`, but two distinct left-input forms did not open dialogue or show a quest transition. Ghidra decompilation reclassified `0x14058B1C` as a pending-record flatten/copy helper, not a command-to-key converter; direct callers are absent from the current static call graph, while virtual dispatch remains unexamined. No supported quest behavior changed. Runtime evidence is `evidence/product-iteration-795.json`; all three owned runs ended `CLEANED`, HKCU restored, baseline matched, no external writes/processes. Iterations755–759 are prior RL_5 movement progress, not new 760–794 work.
 
 
 Prior turn: **the game uses DirectInput 7** (DI8 prefix `31 08 79 bf` absent from both `GoldenLand.exe` and `dinput.dll`); the two GUIDs it uses are **vtable-call arguments, not the creation REFIID**. Every WS2_32 import has live call sites: `socket(AF_INET=2, SOCK_DGRAM=2, IPPROTO_UDP=0x11)`, `bind` with `sin_family=AF_INET`, `recvfrom` into a **1024-byte** buffer, `sendto` in a flush loop, `WSAStartup(0x101)` (MAKEWORD(1,1), WinSock 1.1), and error handling on **`WSAEWOULDBLOCK` (10035)** and **`WSAENETDOWN` (10049)**. A **2-entry socket table** at `0x47D908` is closed on shutdown. Evidence: `evidence/host-udp-subsystem-20261003.json`.
 
 
-Current NEXT: **USER_PAUSED — do not start iteration795 until the user explicitly resumes continuous authorization.**
+Current NEXT: **Iteration796 — pivot from the two ineffective L1_3 actor-click forms to targeted static writer/vtable dataflow for `RS_QuestComplete`: recover the string-reference-to-native-key conversion and the indirect handoff into the pending-record manager; implement only a behavior supported by that recovered contract. Do not build another request inspector or repeat the same scene inputs.**
 
 Previous milestone (iteration 578, retained): **Implemented incoming type-12 dialogue presentation lifecycle, not Server VM execution.** Direct program-scoped MCP disassembly and hash-validated section-mapped Capstone confirm `0x120A0F9C` compares incoming ID against `this+0x4BC`; unchanged ID writes the cache to `+0x4C0` and returns; changed ID updates `+0x4BC` then `+0x4C0` before full-dword phrase/count tests. Changed zero/zero calls clear and returns before phrase lookup. `interaction.DialoguePresentation` implements this one-scope cache/visible-content contract. Iteration765 removed the manually injected CLEAR button and now feeds the separate record ID7 fixture only after selected reply `0x3583`; this is a record-backed presentation transition, not native callback, VM, or quest-state execution. Native cache initialization/reset and cross-object scope remain UNKNOWN.
 
@@ -36,11 +37,11 @@ Decided-so-far save grammar (do not re-derive): 104-byte header + `BT_SCRN` worl
 # Autonomous RE state
 
 Mutable working state. Rewritten freely as research advances. Companion to `AUTONOMOUS_RE_LOOP.md` (stable charter — do not put plan detail there).
-Last updated: 2026-10-13 (iteration 794 complete; USER_PAUSED)
+Last updated: iteration795 (complete; Current NEXT is iteration796)
 
 ## Current objective
 
-Iteration794 completed a targeted Server.dll quest-consumer trace and a bounded output-only CScript/UI integration; full end-to-end gameplay remains incomplete. The native string-reference-to-quest-key mapping and runtime progression semantics remain unresolved. The user has paused continuous authorization; preserve evidence and wait without starting iteration795.
+Iteration796 will perform one bounded, static quest-reference/manager-handoff investigation. The live P618 actor is identified, but this scene’s tested left drag and bare left click did not execute dialogue. Follow the pending-record writer and indirect/vtable dispatch rather than retrying these inputs; stop after this one milestone and do not start iteration797 in the same invocation.
 
 ## Current best understanding
 
