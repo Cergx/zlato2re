@@ -14329,5 +14329,88 @@
       "Hostility, reachability, attackability, maximum LIFE formula inputs, guard semantics and death effects unresolved.",
       "No combat gameplay integration or new request inspector; this milestone is implementation-enabling state-contract recovery only."
     ]
+  },
+  "ITERATION812_LIVE_LIFE_AND_NATIVE_EVENT_PRODUCER": {
+    "iteration": 812,
+    "status": "PROVEN_RUNTIME_BASELINE_PROVEN_STATIC_PRODUCER",
+    "missing_gameplay_contract": "Executable combat needs live instance LIFE/guard and a native source-target event producer with before/after LIFE change, not template HP or an injected damage record.",
+    "investigation_rationale": "Reuse owned slot1 load with read-only field sampling and player HUD control. Pivot from ungrounded target input to all five previously identified direct consumer callers: recover the producer and deferred delivery, then inspect the guard writer to explain its native purpose.",
+    "uncertainty_reduced": [
+      "Fresh ID3 current LIFE is 99 with gate0; template HP109 cannot stand in for this measured baseline.",
+      "Player ID1 LIFE80 agrees with native HUD80/80, independently corroborating the current-LIFE interpretation.",
+      "FUN_1401bbcc constructs source/target input and calls FUN_14055c58 before consuming or deferring the five-dword output; the event is calculated natively rather than supplied by the UI as a raw decrement.",
+      "The +0xf58 writer is a native god-mode handler for the first hero, identified by its exact usage literal."
+    ],
+    "runtime_instances": [
+      {
+        "slot": 1,
+        "object": "0x10455050",
+        "vtable": "0x1408e4a8",
+        "actor_plus_0x04": 1,
+        "flags_plus_0x14": 66,
+        "header_0x00_0x17": "a8e40814010000000d521286010000000200000042000000",
+        "client_entity_id_match": true,
+        "current_LIFE_plus_0x14fc": 80,
+        "decrease_gate_plus_0xf58": 0,
+        "LIFE_raw_bytes": "50000000",
+        "gate_raw_bytes": "00000000"
+      },
+      {
+        "slot": 3,
+        "object": "0x10682e80",
+        "vtable": "0x1408e4a8",
+        "actor_plus_0x04": 3,
+        "flags_plus_0x14": 66,
+        "header_0x00_0x17": "a8e40814030000007e000000090000000a00000042000000",
+        "client_entity_id_match": true,
+        "current_LIFE_plus_0x14fc": 99,
+        "decrease_gate_plus_0xf58": 0,
+        "LIFE_raw_bytes": "63000000",
+        "gate_raw_bytes": "00000000"
+      }
+    ],
+    "contracts": {
+      "source_target_producer": {
+        "status": "PROVEN_STATIC",
+        "entry": "0x1401bbcc",
+        "end_inclusive": "0x1401c0f7",
+        "dataflow": "Source actor+0x04, target actor+0x2660, mode+0xf54 seed a local record. After occupied-table/type2 target checks, mode0x200 takes a separate path; otherwise FUN_14055c58 is called with the input record and output buffer. For mode!=0x20, that same output buffer is passed to target FUN_1401ccac at0x1401bd98. Mode0x20 instead copies five output dwords into a created object at+0x18c..+0x19c for deferred delivery. The calculator return is not checked at these caller sites.",
+        "mapped_callsites": [
+          "0x1401bd41 -> 0x14055c58",
+          "0x1401bd98 -> 0x1401ccac",
+          "0x1401be01 -> 0x14055c58"
+        ],
+        "fidelity_limit": "Mode names/input dispatch/animation trigger and resource ownership not assigned from numeric constants. Do not model mode0x20 as a complete projectile contract yet."
+      },
+      "calculator_output": {
+        "status": "PROVEN_STATIC",
+        "entry": "0x14055c58",
+        "end_inclusive": "0x14057199",
+        "dataflow": "Source/target occupancy/type checks and source+0x1504 availability plus service eligibility can return0 early. Successful branches output five dwords: source key, target key, flags, calculated magnitude, auxiliary input field. The ordinary final magnitude sums intermediate components and signed-clamps to at least1. Earlier branches can output other flags/magnitudes. Numerous service/equipment/skill/random and state-change dependencies remain.",
+        "limit": "No complete damage formula, RNG semantics, flag taxonomy or all side effects ported. Ghidra float-like target-key variable is not treated as a gameplay type; byte-level table/caller key flow is authoritative."
+      },
+      "deferred_consumer": {
+        "status": "PROVEN_STATIC",
+        "entry": "0x14022848",
+        "end_inclusive": "0x14022ceb",
+        "dataflow": "Resource flags/timing select freshly calculated record+0x170 or copied record+0x18c; resolves target key against world object table and calls FUN_1401ccac. FUN_14022524 is a separate area-target producer path via FUN_140549a0.",
+        "limit": "Timing/resource units, precise event ownership and observed runtime delivery remain unresolved. Coordinate fields only appear here with concrete range-to-consumer dataflow; no coordinate census performed."
+      },
+      "god_mode_guard_writer": {
+        "status": "PROVEN_STATIC",
+        "entry": "0x1400f428",
+        "end_inclusive": "0x1400f52c",
+        "literal_va": "0x1408dff0",
+        "literal": "usage: god 0/1 - set god mode for first hero",
+        "dataflow": "Requires one parsed argument, selects first hero via FUN_14027f7c, checks occupied type2 and actor+0x150==0, parses integer via FUN_14005020, writes actor+0xf58 at0x1400f520. Together with iteration811 setter, nonzero protects LIFE from signed decreases.",
+        "limit": "Command UI availability/registration and invocation unverified; no god command was sent. Other damage/status side effects can still occur."
+      }
+    },
+    "evidence": "evidence/product-iteration-812.json",
+    "remaining_limits": [
+      "No native before/after LIFE change or attack-input-to-producer join.",
+      "No recovered complete damage/RNG, resource-dependent delivery timing, reachability/hostility, or death transition.",
+      "Current ID3 LIFE99 is captured input, not a generated initial state or general resource rule."
+    ]
   }
 }

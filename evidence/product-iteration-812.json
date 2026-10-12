@@ -1,0 +1,229 @@
+{
+  "iteration": 812,
+  "status": "PROVEN_RUNTIME_BASELINE_AND_PROVEN_STATIC_PRODUCER_TRANSITION_OPEN",
+  "milestone": "Join fresh current-instance LIFE to native semantic anchors and recover the calculated event producer/delivery boundary",
+  "missing_gameplay_contract": "Executable combat needs live instance LIFE/guard and a native source-target event producer with before/after LIFE change, not template HP or an injected damage record.",
+  "investigation_rationale": "Reuse owned slot1 load with read-only field sampling and player HUD control. Pivot from ungrounded target input to all five previously identified direct consumer callers: recover the producer and deferred delivery, then inspect the guard writer to explain its native purpose.",
+  "uncertainty_reduced": [
+    "Fresh ID3 current LIFE is 99 with gate0; template HP109 cannot stand in for this measured baseline.",
+    "Player ID1 LIFE80 agrees with native HUD80/80, independently corroborating the current-LIFE interpretation.",
+    "FUN_1401bbcc constructs source/target input and calls FUN_14055c58 before consuming or deferring the five-dword output; the event is calculated natively rather than supplied by the UI as a raw decrement.",
+    "The +0xf58 writer is a native god-mode handler for the first hero, identified by its exact usage literal."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "production_changes": false,
+  "derived_from": [
+    "evidence/product-iteration-811.json",
+    "evidence/product-iteration-807.json",
+    "runs/iteration809-id3-server-join/observe_server_identity.py",
+    "runs/movement-slot1-fields/observe.py",
+    "runs/iteration671-slot1move/slot1move.py"
+  ],
+  "runtime": {
+    "method": "ReadProcessMemory only after owned disposable slot1 load; no debugger/INT3/process writes; optional ground/target input suppressed.",
+    "process_identity": {
+      "game": {
+        "pid": 22904,
+        "name": "GoldenLand.exe",
+        "parent_pid": 25856,
+        "executable_path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe"
+      },
+      "dxwnd": {
+        "pid": 25856,
+        "name": "dxwnd.exe",
+        "parent_pid": 27064,
+        "executable_path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.exe"
+      },
+      "client_dll": {
+        "name": "Client.dll",
+        "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Client.dll",
+        "base": "0x12000000",
+        "image_size": 1441792,
+        "file_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+      },
+      "client_validation": {
+        "polls": 3,
+        "loaded_module_count": 68
+      },
+      "expected_client": {
+        "base": "0x12000000",
+        "image_size": 1441792,
+        "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+      },
+      "passed": true
+    },
+    "module_identity": {
+      "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Server.dll",
+      "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+      "base": "0x14000000",
+      "image_size": 638976
+    },
+    "client_target": {
+      "id": 3,
+      "object": "0x109880f8",
+      "resource_key": 126,
+      "resource": "L0.M14_Ghost_Guard",
+      "flags": 66,
+      "position": [
+        873,
+        698
+      ],
+      "grid": [
+        72,
+        77
+      ],
+      "direction": 6,
+      "action": 0,
+      "name": "Илон"
+    },
+    "instance_measurements": [
+      {
+        "slot": 1,
+        "object": "0x10455050",
+        "vtable": "0x1408e4a8",
+        "actor_plus_0x04": 1,
+        "flags_plus_0x14": 66,
+        "header_0x00_0x17": "a8e40814010000000d521286010000000200000042000000",
+        "client_entity_id_match": true,
+        "current_LIFE_plus_0x14fc": 80,
+        "decrease_gate_plus_0xf58": 0,
+        "LIFE_raw_bytes": "50000000",
+        "gate_raw_bytes": "00000000"
+      },
+      {
+        "slot": 3,
+        "object": "0x10682e80",
+        "vtable": "0x1408e4a8",
+        "actor_plus_0x04": 3,
+        "flags_plus_0x14": 66,
+        "header_0x00_0x17": "a8e40814030000007e000000090000000a00000042000000",
+        "client_entity_id_match": true,
+        "current_LIFE_plus_0x14fc": 99,
+        "decrease_gate_plus_0xf58": 0,
+        "LIFE_raw_bytes": "63000000",
+        "gate_raw_bytes": "00000000"
+      }
+    ],
+    "screenshot": "runs/iteration812-live-life-baseline/screenshots/baseline-before-ground-step.png",
+    "visual_control": "Selected player HUD shows 80/80; same-process Server actor key1 LIFE reads80. This does not corroborate a maximum formula or display ID3 LIFE.",
+    "template_comparison": {
+      "native_template_HP": 109,
+      "sampled_ID3_LIFE": 99,
+      "conclusion": "Different quantities in this baseline; no claim about ID3 maximum or why current LIFE is lower."
+    }
+  },
+  "contracts": {
+    "source_target_producer": {
+      "status": "PROVEN_STATIC",
+      "entry": "0x1401bbcc",
+      "end_inclusive": "0x1401c0f7",
+      "dataflow": "Source actor+0x04, target actor+0x2660, mode+0xf54 seed a local record. After occupied-table/type2 target checks, mode0x200 takes a separate path; otherwise FUN_14055c58 is called with the input record and output buffer. For mode!=0x20, that same output buffer is passed to target FUN_1401ccac at0x1401bd98. Mode0x20 instead copies five output dwords into a created object at+0x18c..+0x19c for deferred delivery. The calculator return is not checked at these caller sites.",
+      "mapped_callsites": [
+        "0x1401bd41 -> 0x14055c58",
+        "0x1401bd98 -> 0x1401ccac",
+        "0x1401be01 -> 0x14055c58"
+      ],
+      "fidelity_limit": "Mode names/input dispatch/animation trigger and resource ownership not assigned from numeric constants. Do not model mode0x20 as a complete projectile contract yet."
+    },
+    "calculator_output": {
+      "status": "PROVEN_STATIC",
+      "entry": "0x14055c58",
+      "end_inclusive": "0x14057199",
+      "dataflow": "Source/target occupancy/type checks and source+0x1504 availability plus service eligibility can return0 early. Successful branches output five dwords: source key, target key, flags, calculated magnitude, auxiliary input field. The ordinary final magnitude sums intermediate components and signed-clamps to at least1. Earlier branches can output other flags/magnitudes. Numerous service/equipment/skill/random and state-change dependencies remain.",
+      "limit": "No complete damage formula, RNG semantics, flag taxonomy or all side effects ported. Ghidra float-like target-key variable is not treated as a gameplay type; byte-level table/caller key flow is authoritative."
+    },
+    "deferred_consumer": {
+      "status": "PROVEN_STATIC",
+      "entry": "0x14022848",
+      "end_inclusive": "0x14022ceb",
+      "dataflow": "Resource flags/timing select freshly calculated record+0x170 or copied record+0x18c; resolves target key against world object table and calls FUN_1401ccac. FUN_14022524 is a separate area-target producer path via FUN_140549a0.",
+      "limit": "Timing/resource units, precise event ownership and observed runtime delivery remain unresolved. Coordinate fields only appear here with concrete range-to-consumer dataflow; no coordinate census performed."
+    },
+    "god_mode_guard_writer": {
+      "status": "PROVEN_STATIC",
+      "entry": "0x1400f428",
+      "end_inclusive": "0x1400f52c",
+      "literal_va": "0x1408dff0",
+      "literal": "usage: god 0/1 - set god mode for first hero",
+      "dataflow": "Requires one parsed argument, selects first hero via FUN_14027f7c, checks occupied type2 and actor+0x150==0, parses integer via FUN_14005020, writes actor+0xf58 at0x1400f520. Together with iteration811 setter, nonzero protects LIFE from signed decreases.",
+      "limit": "Command UI availability/registration and invocation unverified; no god command was sent. Other damage/status side effects can still occur."
+    }
+  },
+  "verification": {
+    "runtime_status": "COMPLETED_BASELINE_NO_GROUND_INPUT",
+    "control": "Unique fresh key1/key3 exact vtable and class matches; player current LIFE matches visible80/80. Captured raw LIFE and guard bytes.",
+    "static": "Three headless runs returned0; section-mapped Capstone fully decoded the four verified producer/calculator/guard function spans and confirmed shared output buffer between calculation and consumer, named guard literal and guard store.",
+    "implementation_decision": "No gameplay integration: native input-to-event and full calculation/state side effects plus an independently observed LIFE delta are not closed. A baseline or source transcription is not calculated combat."
+  },
+  "cleanup": {
+    "ok": true,
+    "game_terminated_owned": true,
+    "dxwnd_terminated_owned": true,
+    "hkcu_restored": true,
+    "reset_after": {
+      "returncode": 0,
+      "stdout": "{\n  \"reset\": true,\n  \"baseline_hashes_match\": true,\n  \"work_root\": \"runtime/disposable/work\",\n  \"external_writes\": false\n}\n",
+      "stderr": "",
+      "reset": true,
+      "baseline_hashes_match": true,
+      "external_writes": false,
+      "passed": true
+    },
+    "owned_orphans_absent": true,
+    "immutable_inputs_unchanged": {
+      "authoritative_zlato2": true,
+      "authoritative_dxwnd": true,
+      "legacy_zlato2": true
+    },
+    "no_instrumentation_by_design": true
+  },
+  "raw_manifest_limit": "Inherited harness metadata names historical probes and movement; curated method and no-input gesture plus no_int3_design govern this run. No movement/combat result claimed.",
+  "artifacts": {
+    "observe_live_life.py": {
+      "path": "runs/iteration812-live-life-baseline/observe_live_life.py",
+      "sha256": "f345f67fe1b520dae7e09c92f731810a90de1caa9bd997bc9e92b87b6d7a5c08"
+    },
+    "identity-sample.json": {
+      "path": "runs/iteration812-live-life-baseline/identity-sample.json",
+      "sha256": "93e0e3a571b3bdf3fbdff2a5144dd58e4830347cbd4853198cfe2d58ac4c76f7"
+    },
+    "baseline-gate.json": {
+      "path": "runs/iteration812-live-life-baseline/baseline-gate.json",
+      "sha256": "00646f1bcc4937ea2d3bf5a566f8396b79f933e80f24e4589099557d8d6f83af"
+    },
+    "runtime-observation.json": {
+      "path": "runs/iteration812-live-life-baseline/runtime-observation.json",
+      "sha256": "aad113c94bb37263add6e759007774eb60182e143e5d0740303e1a891659b41d"
+    },
+    "screenshots/baseline-before-ground-step.png": {
+      "path": "runs/iteration812-live-life-baseline/screenshots/baseline-before-ground-step.png",
+      "sha256": "39e3a344b74730c491e7c72ef12c2671a894dcc0e7b17156dd3072a8c32d3688"
+    },
+    "LifeProducer812.java": {
+      "path": "runs/iteration812-live-life-baseline/LifeProducer812.java",
+      "sha256": "71b118d93ea82f53d8145eaa0c4abcdd60b4779879d4a6b22ce2af1a8b426506"
+    },
+    "life-producers.log": {
+      "path": "runs/iteration812-live-life-baseline/life-producers.log",
+      "sha256": "a26dd7dd68874d885479f12f82f598c98f62c31ef7eb291ff38fb04f667a9b36"
+    },
+    "life-calculators.log": {
+      "path": "runs/iteration812-live-life-baseline/life-calculators.log",
+      "sha256": "b873d091a573bbd35f2349856e4d984afa7b5edf61b2a1e117fc8976e8454df6"
+    },
+    "life-guard-writer.log": {
+      "path": "runs/iteration812-live-life-baseline/life-guard-writer.log",
+      "sha256": "4ba46124985c8647a9da2a20f56ec1e279c4617b2beeb1d5df89d6ff8f74203e"
+    },
+    "producer-mapped-proof.txt": {
+      "path": "runs/iteration812-live-life-baseline/producer-mapped-proof.txt",
+      "sha256": "c2ae0d3d9e5abe1d10b50041b63f3d9431e6038ec20e1e0c0af15bc3371dff1d"
+    }
+  },
+  "remaining_limits": [
+    "No native before/after LIFE change or attack-input-to-producer join.",
+    "No recovered complete damage/RNG, resource-dependent delivery timing, reachability/hostility, or death transition.",
+    "Current ID3 LIFE99 is captured input, not a generated initial state or general resource rule."
+  ],
+  "next": "Iteration813: join the native input/action trigger to FUN_1401bbcc and its FUN_14055c58 output, then capture a real native event delivery and LIFE before/after in a bounded owned scenario. Account for direct versus mode0x20 deferred delivery. Do not repeat LIFE baseline as the milestone, fabricate events, invoke god/kill callbacks artificially, or port partial arithmetic as full combat. If two equivalent input paths fail, switch scenario or grounded subsystem."
+}
