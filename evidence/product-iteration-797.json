@@ -1,0 +1,56 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 797,
+  "title": "Quest manager drain scope and pending-record control flow",
+  "status": "PARTIAL_STATIC_RECORD_CONTROL_FLOW_DRAIN_CALLER_OPEN",
+  "milestone": "Resolve the Server-side drain caller and map supported 0x58-byte pending-record control flow without inventing quest-state names.",
+  "derived_from": [
+    "evidence/product-iteration-796.json",
+    "evidence/product-iteration-794.json",
+    "runs/iteration797-quest-drain-xrefs.log",
+    "runs/iteration797-quest-drain-audit.log",
+    "runs/iteration797-quest-drain-decompile.log",
+    "runs/iteration797-quest-drain-callsites.log"
+  ],
+  "recovered_contract": {
+    "drain_entry": {
+      "manager_vtable_slot": "+0x24",
+      "vtable_entry": "Server.dll address 0x14092F24 contains 0x14030A38",
+      "wrapper": "0x14030A38 calls FUN_1405A46C at 0x14030A42",
+      "xref_controls": "The target-specific Ghidra xref query reports the known vtable data reference 0x14092F24 to 0x14030A38 and the known direct call 0x14030A42 to FUN_1405A46C. The wrapper and target are therefore positive controls for the query."
+    },
+    "server_scan_scope": {
+      "program": "Existing analyzed Server.dll Ghidra program",
+      "defined_functions": 1126,
+      "instructions_examined": "All instructions in those defined function bodies; the helper counted decoded CALL instructions whose operand text contained +0x24.",
+      "candidate_count": 16,
+      "result_limit": "This census did not identify an internal Server.dll callsite whose object identity is proven to be this manager and which invokes its +0x24 drain. It does not exclude external calls from GoldenLand.exe/Client.dll, indirect dispatch not represented in the scanned bodies, or missed/undefined Server code; no global absence claim is made.",
+      "positive_control": "The same target-specific xref query found the known thunk-to-consumer call, and the disassembly census emitted actual CALL +0x24 sites including the unrelated destructor dispatch through DAT_1407F9A0."
+    },
+    "pending_record_control_flow": {
+      "manager_layout": "The consumer reads pending count from manager +0x14, 0x58-byte-stride records from +0x10, and a pending-presence bit vector through +0x18.",
+      "record_identity": "Consumer word 0 is used as a key to find/create a quest record in the map embedded at manager +4.",
+      "word_1_branch": "Consumer tests word 1 against -1. The -1 path updates record-level fields; the other path searches/appends a matching child record using word 1 as its compared key. This is a control-flow fact, not a recovered display name or quest-stage meaning.",
+      "word_2_branch": "In the record-level path, word 2 gates copying a value and associated payload words into an existing record; in the child-record path, word 2 gates updating a matching child or appending a 0x58-byte child copy. The high-level semantic type of word 2 remains unresolved.",
+      "drain_cleanup": "The consumer clears pending-presence bits after processing the active queued records. Iteration794's independent native-byte fixtures remain the positive-control evidence for selected consumer branches."
+    }
+  },
+  "implementation": {
+    "changed_behavior": false,
+    "reason": "Although the consumer's key/sentinel branching is now better localized, the external drain caller/timing and semantic types of the pending payload remain unresolved. Adding a simulated queue transition would not establish when native processing occurs or what state the fields mean; no quest-state mutation or request-only inspector was added.",
+    "existing_limit": "RS_QuestComplete remains an output-only deferred request in the bounded replay evaluator; no native quest-state mutation is claimed."
+  },
+  "verification": {
+    "static": "Headless Ghidra analysis of the existing Server.dll program: xrefs to the manager global and drain thunk/consumer, targeted decompilation of the manager writer and drain, and a 1126-defined-function instruction census for indirect CALL operands containing +0x24. The known thunk-to-consumer call served as positive control.",
+    "runtime": "No game launch, input, debugger, breakpoint, instrumentation, or runtime mutation was used.",
+    "code_tests": "No implementation code changed; no code test was run."
+  },
+  "unresolved": [
+    "Which GoldenLand.exe/Client.dll/API-side caller invokes manager vtable +0x24, and when it runs relative to script evaluation.",
+    "Semantic types and names for most raw fields in the 0x58-byte pending record, including the fully qualified meaning of word 2 and payload words.",
+    "Native quest/stage state semantics and any journal, progression, save, or player-visible effect.",
+    "Whether the six existing 'armor' script calls are reachable in a native scenario and what they produce."
+  ],
+  "next_action": "Pivot from the scoped Server.dll census to cross-module analysis of GoldenLand.exe/Client.dll server-interface consumption and tick dispatch; if that proves only interface availability, use a bounded runtime observation only if it can capture a real drain event without changing the disposable run beyond the approved scenario.",
+  "scope_guard": "The consumer's branch structure is statically recovered, but no player-visible completion semantics or executable gameplay transition is established. Do not label word 0/1/2 as quest/stage/value names beyond the exact comparisons and map operations above."
+}
