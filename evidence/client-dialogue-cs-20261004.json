@@ -14512,5 +14512,59 @@
       "Complete damage calculation/RNG/equipment dependencies and death/state effects unported.",
       "Runtime focus refusal is a scenario prerequisite failure, not a project-wide blocker or evidence of absent combat."
     ]
+  },
+  "STATIC_SERVER_SELECTOR2_INDIRECT_TABLE_ITER817": {
+    "iteration": 817,
+    "status": "PROVEN_STATIC_FUNCTION_POINTER_ENTRY_OWNER_UNRESOLVED",
+    "question": "Does Client kind-2 target descriptor reach Server FUN_140294a0, and what host-mediated call/argument path carries it?",
+    "scope": "Static-only targeted Ghidra headless query of Server.dll; no game launch, input, debugger, or instrumentation.",
+    "program": {
+      "project": "runtime/ghidra_proj/srv_p3",
+      "name": "Server.dll",
+      "image_base": "0x14000000"
+    },
+    "findings": {
+      "handler": {
+        "address": "0x140294a0",
+        "signature": "undefined __thiscall FUN_140294a0(void * this, int param_1, char * param_2, uint param_3, int param_4, uint param_5)",
+        "body": "0x140294a0..0x1402a2a3",
+        "direct_callers": "none reported"
+      },
+      "reference": {
+        "count_to_function": 1,
+        "from": "0x14092edc",
+        "type": "DATA",
+        "instruction": "none"
+      },
+      "candidate_table": {
+        "base": "0x14092ec0",
+        "entry_address": "0x14092edc",
+        "entry_offset": "0x1c",
+        "index_zero_based": 7,
+        "value": "0x140294a0",
+        "dump_size_dwords": 20,
+        "classification": "candidate indirect code-pointer table; owner/use not proven"
+      },
+      "table_base_refs": {
+        "count": 0,
+        "limit": "Ghidra parsed reference map only; this is not proof of no indirect or unrepresented use"
+      },
+      "client_bridge": "not established"
+    },
+    "verification": {
+      "positive_control": "The query to the handler returned the single data reference at 0x14092edc, and the bounded table dump at 0x14092ec0 contains the exact handler address at that slot.",
+      "commands": [
+        "analyzeHeadless runtime/ghidra_proj srv_p3 -process Server.dll -noanalysis -postScript FuncAt.java 0x140294a0",
+        "analyzeHeadless runtime/ghidra_proj srv_p3 -process Server.dll -noanalysis -postScript RefsToAddress.java 0x140294a0",
+        "analyzeHeadless runtime/ghidra_proj srv_p3 -process Server.dll -noanalysis -postScript DumpDwordTable.java 0x14092ec0 20",
+        "analyzeHeadless runtime/ghidra_proj srv_p3 -process Server.dll -noanalysis -postScript RefsToAddress.java 0x14092ec0"
+      ]
+    },
+    "uncertainty_reduced": [
+      "The selector handler has no direct Ghidra caller edges; a data-pointer table entry is the only recorded reference to its entry address.",
+      "The exact candidate table slot is offset +0x1c (index 7) at 0x14092edc, narrowing future call-site/owner tracing to one indirect dispatch candidate.",
+      "No evidence yet equates Client descriptor kind 2 with Server selector argument 2 or connects the Client target key to this function."
+    ],
+    "next": "Identify the owner and initialization/use sites of the candidate table at 0x14092ec0, then test whether its +0x1c handler is exposed through the host Server API and receives the Client target key."
   }
 }

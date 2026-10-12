@@ -1,0 +1,58 @@
+{
+  "iteration": 817,
+  "status": "SERVER_SELECTOR2_INDIRECT_TABLE_TARGET_IDENTIFIED_CLIENT_BRIDGE_UNRESOLVED",
+  "milestone": "Resolve whether Server selector-2 handler FUN_140294a0 is reached by direct calls or an indirect dispatch table, then identify the exact dispatch slot.",
+  "missing_gameplay_contract": "Does Client FUN_120c80a4's kind-2 target descriptor (target key at target+4) reach Server FUN_140294a0, and which host-mediated call/argument path carries it?",
+  "investigation_rationale": "A direct caller search of the known Server selector handler can distinguish a normal call edge from table-driven dispatch. If indirect, address references and a bounded dump around the exact data reference can identify the dispatch slot and give the next trace a concrete object/table anchor, without rescanning Client owner fields or inferring from numeric selector coincidences.",
+  "uncertainty_reduced": [
+    "Ghidra headless project runtime/ghidra_proj/srv_p3, program Server.dll (image base 0x14000000), resolves 0x140294a0 as FUN_140294a0, body 0x140294a0..0x1402a2a3, signature undefined __thiscall FUN_140294a0(void * this, int param_1, char * param_2, uint param_3, int param_4, uint param_5). Its direct function-caller list is empty; this is not evidence that no indirect call exists.",
+    "Reference query to 0x140294a0 found one DATA reference at 0x14092edc, not an instruction callsite.",
+    "A bounded 20-dword dump beginning 0x14092ec0 places 0x140294a0 at 0x14092edc (zero-based entry 7, byte offset +0x1c). The surrounding entries are pointer-shaped addresses in the Server image. This is a candidate function-pointer/vtable table; its owner and use were not established.",
+    "Reference query to table base 0x14092ec0 returned zero Ghidra references. The result is limited to the current parsed reference map; it does not prove the table is unused, since object construction or indirect initialization may not be represented as a reference."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "production_changes": false,
+  "contracts": {
+    "server_handler": {
+      "address": "0x140294a0",
+      "signature": "__thiscall(this, int selector, char * argument2, uint argument3, int argument4, uint argument5)",
+      "direct_callers": "none reported by Ghidra getFunctionCallingFunctions"
+    },
+    "candidate_dispatch_table": {
+      "base": "0x14092ec0",
+      "entry_address": "0x14092edc",
+      "entry_index_zero_based": 7,
+      "entry_offset": "0x1c",
+      "entry_value": "0x140294a0",
+      "classification": "candidate indirect function-pointer table; owner/dispatch use unresolved"
+    },
+    "client_target_descriptor": {
+      "producer": "Client FUN_120c80a4 emits descriptor kind 2 with target key derived from target+4 (previous evidence Iteration813)",
+      "bridge_to_server_handler": "not established by this milestone"
+    }
+  },
+  "verification": {
+    "commands": [
+      "analyzeHeadless runtime/ghidra_proj srv_p3 -process Server.dll -noanalysis -scriptPath tools/ghidra -postScript FuncAt.java 0x140294a0",
+      "analyzeHeadless runtime/ghidra_proj srv_p3 -process Server.dll -noanalysis -scriptPath runs/20261009T160358Z-host-deferred-action-boundary -postScript RefsToAddress.java 0x140294a0",
+      "analyzeHeadless runtime/ghidra_proj srv_p3 -process Server.dll -noanalysis -scriptPath runs/20261009T160358Z-host-deferred-action-boundary -postScript DumpDwordTable.java 0x14092ec0 20",
+      "analyzeHeadless runtime/ghidra_proj srv_p3 -process Server.dll -noanalysis -scriptPath runs/20261009T160358Z-host-deferred-action-boundary -postScript RefsToAddress.java 0x14092ec0"
+    ],
+    "positive_control": "The function-reference query returned the single data pointer at 0x14092edc, and that table entry exactly equals the queried function 0x140294a0.",
+    "runtime": "None. No game launch, input, debugger, or instrumentation was used.",
+    "scope_limit": "No host function was traced to this table, no table owner was identified, and no target-key/selector argument equality or Server actor transition was observed. The function-pointer-table classification remains tentative."
+  },
+  "remaining_limits": [
+    "The Client kind-2 descriptor has not been connected to any host producer or Server argument.",
+    "The role/owner of table 0x14092ec0 and its dispatch callsites remain unknown.",
+    "No target action, actor state transition, LIFE delta, damage formula/RNG, or combat input acceptance was implemented or verified."
+  ],
+  "next": "Iteration818: identify the owner and initialization/use sites of the candidate Server code-pointer table at 0x14092ec0; only then test whether its +0x1c handler is exposed through the host's Server API and can receive the Client target key. Do not repeat Client owner-field scans or equate descriptor kind 2 with selector value 2 without argument dataflow.",
+  "derived_from": [
+    "evidence/product-iteration-813.json",
+    "evidence/product-iteration-816.json",
+    "tools/ghidra/FuncAt.java",
+    "runs/20261009T160358Z-host-deferred-action-boundary/RefsToAddress.java",
+    "runs/20261009T160358Z-host-deferred-action-boundary/DumpDwordTable.java"
+  ]
+}
