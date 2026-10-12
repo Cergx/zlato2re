@@ -1,0 +1,54 @@
+{
+  "schema": "zlato2.product-iteration.v1",
+  "iteration": 829,
+  "status": "NATIVE_SAVE_MENU_SLOT_ARGUMENT_RECOVERED",
+  "milestone": "Recover the native save/load menu's page-row to save-slot argument and connect its load command to the host callback using existing evidence; do not rerun the already-proven slot5 load.",
+  "missing_gameplay_contract": "The native menu's selected row/page conversion into game_load's slot number was not explicit in prior evidence. The runnable browser exposes slots read-only and cannot restore a saved world.",
+  "method": {
+    "kind": "targeted static Client.dll Ghidra trace joined to existing host disassembly and prior native runtime captures",
+    "program": "Client.dll",
+    "program_path": "/G:/ws/zlato2re/runtime/disposable/base/game/Client.dll",
+    "client_sha256_from_existing_evidence": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "functions": [
+      "0x12089358",
+      "0x120881B8",
+      "0x1208886C",
+      "0x12088C60",
+      "0x120046C4"
+    ],
+    "existing_independent_sources": [
+      "evidence/native-save-load-slot0-20261010.json",
+      "evidence/native-game-load-callback-41d504.json",
+      "evidence/native-script-command-registry.json",
+      "evidence/native-load-transition-gameplay-9336.json",
+      "evidence/product-iteration-789.json",
+      "evidence/client-save-subsystem-20261003.json",
+      "build/native-stage/scripts/ui/save_load_menu.scr"
+    ]
+  },
+  "recovered_contract": {
+    "menu_grid": "Client function 0x12089358 iterates four pages, each with seven rows, and calls 0x120881B8(page,row) for each entry. The menu state fields this+0xE4 and this+0x1BC supply the page and selected row.",
+    "selected_slot_number": "Function 0x12088C60 computes slot = 7 * page + selected_row, then passes that value with format string 'game_load %d' to 0x120046C4. Its x86 caller 0x1208886C reaches 0x12088C60 through the existing-row load-action branch.",
+    "format_and_dispatch": "0x120046C4 forwards its caller's varargs to 0x120E75F4, producing the formatted command. 0x12088C60 sends the resulting command to the host command manager's vtable slot +0x10 with priority argument 1.",
+    "host_callback": "GoldenLand.exe registers the command name 'game_load' to callback 0x0041D504. The callback resolves its one 32-bit argument through 0x00402B94 to the numeric slot value, formats Saves\\slot%d.sav, opens it as rb, reads the 0x68-byte record, and on the supported mode 0x11 path enters transition helper 0x00418600.",
+    "native_runtime_corroboration": "Historical evidence is consistent with the static chain: iteration789 selected slot5 by a calibrated screenshot gate and its load click produced a populated game scene; the independent PID9336 runtime trace records the save-load callback 0x0041D504 hit after its native load-confirm click and then the 0x00418600 transition breakpoint. These are separate prior runs, not a newly combined trace."
+  },
+  "uncertainty_reduced": "The menu's slot-index conversion is now explicit: page*7+row, with a 4x7 layout. The formatted game_load command's route to the host's Saves\\slot%d.sav callback and transition is established from static handoff evidence. This closes the slot-selection-to-loader argument contract without re-running slot5.",
+  "implementation_decision": {
+    "production_behavior_changed": false,
+    "reason": "The existing runnable surface is a READ_ONLY/PORT_ONLY browser: it parses BT_SCRN/BT_PNAME and can preview a candidate packaged .lvl, but it does not restore the save's BT_SCRN/world state. Adding a UI button or treating the packaged-scene preview as a native save load would overclaim the observed behavior. The slot mapping is now available for integration once actual saved-world restoration is decoded.",
+    "boundary": "The meaning of the menu mode values and the complete Server-side saved-world restoration path remain unresolved. Slot selection plus a host transition is not enough to claim restored actor positions, inventory, or world objects in the reimplementation."
+  },
+  "verification": {
+    "static": "Ghidra program-scoped decompilation of Client.dll functions 0x12089358, 0x1208886C, 0x12088C60, 0x120046C4, and 0x12088DD8; assembly of 0x12088C60 confirms the page*7+row arithmetic and varargs order.",
+    "historical_native_controls": "Reused only; product-iteration-789 and native-load-transition-gameplay-9336 evidence. No fresh game launch, click, screenshot, or breakpoint was used.",
+    "tests": "No code changed; evidence validation is run during finalization."
+  },
+  "cleanup": {
+    "runtime_processes_started": [],
+    "instrumentation_started": [],
+    "cleanup_required": false,
+    "note": "This milestone used read-only Ghidra analysis and existing captures only."
+  },
+  "next": "Iteration830: recover actual saved-world restoration from the Server BT_SCRN payload and its load-side consumers, using the now-proven slot-number contract as the entry point. Integrate an actual saved world only when the decoded fields initialize the scene; do not relabel the existing packaged-scene preview as save loading."
+}
