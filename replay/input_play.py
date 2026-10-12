@@ -408,6 +408,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         max(50, min(dialogue_max_height, frame_height - 12)))
     status_label = None
     dialogue_reply_button = None
+    deferred_command_label = (
+        tkinter.Label(root, text='', wraplength=max(260, frame_width))
+        if dialogue_pages else None)
+    if deferred_command_label is not None:
+        deferred_command_label.pack_forget()
     dialogue_choice_frame = tkinter.Frame(root) if dialogue_pages else None
     if movement is not None:
         tkinter.Label(
@@ -1134,6 +1139,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             state['dialogue_page'] = page
             state['dialogue_error'] = None
         refresh()
+        deferred_commands = page.get('deferred_commands', ())
+        if deferred_command_label is not None and deferred_commands:
+            references = ', '.join(
+                command['reference'] for command in deferred_commands)
+            deferred_command_label.configure(
+                text=('Deferred script command reference(s): %s. Native quest '
+                      'effect is unresolved; no quest state was changed.'
+                      % references))
+            deferred_command_label.pack(before=spell_button)
+        elif deferred_command_label is not None:
+            deferred_command_label.pack_forget()
 
     def receive_calculated_kotar_page(calculated, required_index=None):
         page, anchor = _anchor_calculated_kotar_page(
@@ -1147,6 +1163,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         state['dialogue_page_kind'] = 'calculated'
         state['dialogue_page'] = page
         state['dialogue_error'] = None
+        deferred_commands = page.get('deferred_commands', ())
+        if deferred_command_label is not None and deferred_commands:
+            references = ', '.join(
+                command['reference'] for command in deferred_commands)
+            deferred_command_label.configure(
+                text=('Deferred script command reference(s): %s. Native quest '
+                      'effect is unresolved; no quest state was changed.'
+                      % references))
+            deferred_command_label.pack(before=spell_button)
+        elif deferred_command_label is not None:
+            deferred_command_label.pack_forget()
         if anchor.get('selectable_keys'):
             show_dialogue_choice_buttons(page)
         else:
@@ -1163,6 +1190,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             state['dialogue_page_kind'] = None
             state['dialogue_page'] = None
             state['dialogue_error'] = None
+            if deferred_command_label is not None:
+                deferred_command_label.pack_forget()
         refresh()
 
     def show_kotar_page():
@@ -1520,6 +1549,7 @@ def _calculated_kotar_page(pak_levels, pak_sdb, level, nodes, source_page,
         'selected_reply_key': None,
         'source': 'CSCRIPT_CALCULATED',
         'ignored_commands': result['ignored_commands'],
+        'deferred_commands': result['deferred_commands'],
         'script_state': {
             name: value for name, value in result['state'].items()
             if name not in ('LastPhrase', 'LastAnswer')

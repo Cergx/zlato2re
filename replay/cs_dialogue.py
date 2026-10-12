@@ -9,6 +9,7 @@ import math
 
 D_SAY = 0x01000004
 D_ANSWER = 0x01000006
+D_QUEST_COMPLETE = 0x07000000
 D_PLAY_SOUND = 0x01000007
 SUPPORTED_STATE = frozenset(('LastPhrase', 'LastAnswer', 'Kotar_povtor'))
 
@@ -58,7 +59,10 @@ def _argument(nodes, call, offset=0x18):
 
 
 def evaluate_supported_dialogue(nodes, initial_state):
-    """Calculate dialogue output and the supported state writes on its path.
+    """Calculate dialogue output and local supported state writes.
+
+    QuestComplete requests are retained as deferred command records with an
+    explicitly unresolved native effect. No quest state is mutated.
 
     Supported control flow: tag-49 continuation, tag-7 equality branches,
     and tag-50 wrappers with convergent continuations. D_Say/D_Answer output
@@ -78,6 +82,7 @@ def evaluate_supported_dialogue(nodes, initial_state):
     reply_keys = []
     ignored_commands = []
     state_writes = []
+    deferred_commands = []
 
     while pc is not None:
         if pc in visited:
@@ -139,7 +144,7 @@ def evaluate_supported_dialogue(nodes, initial_state):
                         raise UnsupportedDialogueScript('D_Say argument is not numeric')
                     key = _number(arg, 'D_Say key')
                     if phrase_key is not None:
-                        return _result(phrase_key, reply_keys, state, ignored_commands, state_writes, visited)
+                        return _result(phrase_key, reply_keys, state, ignored_commands, state_writes, deferred_commands, visited)
                     phrase_key = key
                 elif command == D_ANSWER:
                     if phrase_key is None or arg.tag != 24:
@@ -149,6 +154,20 @@ def evaluate_supported_dialogue(nodes, initial_state):
                     if arg.tag != 22 or not isinstance(arg.s, bytes):
                         raise UnsupportedDialogueScript('D_PlaySound argument is not a string')
                     ignored_commands.append('D_PlaySound')
+                elif command == D_QUEST_COMPLETE:
+                    if arg.tag != 22 or not isinstance(arg.s, bytes):
+                        raise UnsupportedDialogueScript('RS_QuestComplete argument is not a byte string')
+                    try:
+                        quest_reference = arg.s.decode('ascii')
+                    except UnicodeDecodeError as exc:
+                        raise UnsupportedDialogueScript('RS_QuestComplete reference is not ASCII') from exc
+                    if not quest_reference:
+                        raise UnsupportedDialogueScript('RS_QuestComplete reference is empty')
+                    deferred_commands.append({
+                        'command_id': command,
+                        'reference': quest_reference,
+                        'effect': 'UNRESOLVED_NATIVE_QUEST_EFFECT',
+                    })
                 else:
                     raise UnsupportedDialogueScript('unsupported command 0x%08X' % command)
             else:
@@ -160,15 +179,16 @@ def evaluate_supported_dialogue(nodes, initial_state):
 
     if phrase_key is None:
         raise UnsupportedDialogueScript('path produced no D_Say phrase')
-    return _result(phrase_key, reply_keys, state, ignored_commands, state_writes, visited)
+    return _result(phrase_key, reply_keys, state, ignored_commands, state_writes, deferred_commands, visited)
 
 
-def _result(phrase_key, reply_keys, state, ignored_commands, state_writes, visited):
+def _result(phrase_key, reply_keys, state, ignored_commands, state_writes, deferred_commands, visited):
     return {
         'phrase_key': phrase_key,
         'reply_keys': tuple(reply_keys),
         'state': state,
         'ignored_commands': tuple(ignored_commands),
         'state_writes': tuple(state_writes),
+        'deferred_commands': tuple(deferred_commands),
         'visited_nodes': len(visited),
     }

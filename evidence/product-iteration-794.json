@@ -1,0 +1,74 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 794,
+  "status": "QUEST_COMMAND_EFFECT_BOUNDED_AND_DEFERRED",
+  "milestone": "Trace the registered RS_QuestComplete callback through its static helper and downstream pending-record consumer; preserve supported script requests without inventing native quest effects.",
+  "derived_from": [
+    "runs/iteration794-quest-consumer/raw-proof.json",
+    "runs/iteration794-quest-consumer/helper-140591b8.txt",
+    "runs/iteration794-quest-consumer/helper-1405a46c.txt",
+    "runs/iteration794-quest-consumer/query-0x140403dc-console.log",
+    "runs/iteration794-quest-consumer/native-oracle.json",
+    "runs/iteration794-quest-consumer/reproduce_deferred_command_smoke.py",
+    "runs/iteration794-quest-consumer/viewer-smoke/result.json",
+    "runs/iteration794-quest-consumer/viewer-smoke/deferred-command-window.png"
+  ],
+  "binary_identity": {
+    "module": "configured authoritative Server.dll",
+    "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+    "image_base": "0x14000000",
+    "complete_disassembly_lines": 148661,
+    "parsed_instruction_rows": 148649
+  },
+  "static_contract": {
+    "registered_callback": "RS_QuestComplete id 0x07000000 at 0x140403DC calls gate FUN_14038C6C(3); gate-false returns the shared floating constant, gate-true calls FUN_140591B8 then returns the same constant. This handler does not itself reveal a committed quest effect or a command-to-key conversion.",
+    "helper_140591b8": "Function occupies 0x140591B8..0x14059F68 inclusive (3505 bytes). It queries the manager keyed by the first dword using FUN_14004F14; returns zero when the key is absent and one when found, writing the associated value pointer through the output parameter. The eight-dword copy observed by iteration620 is in the caller/consumer path, not this helper. This supersedes the iteration620 helper characterization.",
+    "lookup_14004f14": "Linear/binary lookup of the first-dword key in a sorted key/value table; boolean return and output pointer. It is not a struct-copy routine.",
+    "consumer_1405a46c": "The manager processing method scans pending-record presence bits and records at stride 0x58. It performs keyed quest lookup and updates whole-quest or matching-stage record fields; a zero-status missing stage may append a child record, while a nonzero-status missing stage is ignored. The pending bitmap is cleared after the drain. It returns the pending-record count. Field labels here are structural; native quest completion semantics and visible progression timing are not claimed.",
+    "evidence_links": [
+      "Product iteration620 STATIC_ITERATION620_QUEST_CALLEE is superseded on helper semantics only; retain the historical entry and its independent callback evidence.",
+      "Product iteration613 establishes D_Answer id 0x01000006; replay/cs_dialogue.py now uses this previously evidenced command constant."
+    ]
+  },
+  "native_bytes_fixture_oracle": {
+    "classification": "UNMODIFIED_NATIVE_BYTES_EMULATED_WITH_SYNTHETIC_FIXTURES",
+    "function": "0x1405A46C",
+    "emulator": "Unicorn 2.1.4",
+    "callee_hooks": 0,
+    "cases_passed": [
+      "empty-drain",
+      "count-query-does-not-drain",
+      "existing-quest-completion",
+      "whole-quest-zero-status-noop",
+      "existing-stage-completion",
+      "missing-stage-nonzero-ignored",
+      "missing-stage-zero-appends",
+      "stage-enable-then-complete-ordered"
+    ],
+    "scope_limit": "Existing keys and synthetic memory only. No unknown-key allocation branch, native game run, CScript-to-key conversion, save write, user-visible state, or dispatch/tick timing claim. The raw fixture field values remain opaque where no independent semantic label exists."
+  },
+  "implementation": {
+    "files": [
+      "replay/cs_dialogue.py",
+      "replay/input_play.py",
+      "tests/test_cscript_dialogue_subset.py",
+      "tests/run_all.py",
+      "replay/README.md"
+    ],
+    "behavior": "The bounded dialogue evaluator retains RS_QuestComplete (0x07000000) ASCII references as ordered deferred_commands. The calculated page carries them into the viewer; a visible label explicitly states that native quest effects are unresolved and no quest state was changed. No string-to-quest-key resolution, queue timing, quest mutation, or progression behavior was added.",
+    "safety": "Unknown, empty, or non-ASCII references fail closed. Deferred records are output-only; calculated dialogue state and input mappings are not mutated by the command.",
+    "additional_repair": "Added the D_Answer command constant 0x01000006 already established by product-iteration-613; without the declaration the existing bounded dialogue evaluator raised NameError before its previously supported branches."
+  },
+  "verification": {
+    "unit": "python -m unittest tests.test_cscript_dialogue_subset: 10 tests passed.",
+    "full_suite": "python tests/run_all.py: 277 tests passed across the complete discovered test suite. The invocation was started before tests/run_all.py's new test floor was updated from 9 to 10; it exercised the existing suite and reported the stale floor as a raise-to-10 warning. The persisted floor is now 10, matching the actual dialogue test count.",
+    "evidence_validator": "python tools/validate_evidence.py: 1132 evidence files, 0 failures after final updates.",
+    "actual_tk_viewer": "python runs/iteration794-quest-consumer/reproduce_deferred_command_smoke.py: PASS. The real viewer UI displayed exactly one deferred 'armor' request label and explicitly said the effect was unresolved and no quest state changed. The graph was a synthetic fixture; this is not native quest execution.",
+    "independent_native_execution": "The 8-case native-byte emulator fixture output is runs/iteration794-quest-consumer/native-oracle.json; this is instruction execution of the authoritative unchanged Server.dll bytes, not a live native game experiment."
+  },
+  "supersedes": {
+    "product_iteration620": "Corrects its claim that 0x140591B8 copies an eight-dword quest structure: the helper is a keyed boolean lookup and output-pointer producer. The caller/consumer owns the record-copy path.",
+    "iteration788_command_usage": "No change to P618 command occurrence counts or reachability evidence; the six source occurrences remain static-only, and command effects remain unresolved."
+  },
+  "next": "On explicit user resume, recover the CScript ASCII resource-reference to native quest-table key/record mapping using writer and call-site evidence, and determine where the pending record is handed to the 0x1405A46C manager. Keep RS_QuestComplete requests deferred and unmutated until this conversion/dispatch contract is independently established."
+}

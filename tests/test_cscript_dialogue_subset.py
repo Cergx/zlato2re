@@ -4,6 +4,7 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
@@ -195,6 +196,49 @@ class TestKotarCscriptSubset(unittest.TestCase):
     def test_missing_dialogue_state_is_rejected(self):
         with self.assertRaisesRegex(UnsupportedDialogueScript, 'LastAnswer'):
             evaluate_supported_dialogue(self.nodes, {'LastPhrase': 0x40A2})
+
+    def test_quest_complete_is_preserved_as_unresolved_request_only(self):
+
+        def node(tag, f64=None, text=None, links=None):
+            return SimpleNamespace(
+                tag=tag, f64=f64, s=text, dword=links or {})
+
+        nodes = [
+            node(50, links={
+                0x10: ('node', 1), 0x14: ('node', 2),
+                0x0C: ('node', 3), 0x08: ('node', 3)}),
+            node(23, text=b'result'),
+            node(48, f64=float(0x07000000),
+                 links={0x18: ('node', 4), 0x1C: 0}),
+            node(50, links={
+                0x10: ('node', 5), 0x14: ('node', 6),
+                0x0C: ('node', 7), 0x08: ('node', 7)}),
+            node(22, text=b'armor'),
+            node(23, text=b'result'),
+            node(48, f64=float(0x01000004),
+                 links={0x18: ('node', 8), 0x1C: 0}),
+            node(49, links={0x0C: 0}),
+            node(24, f64=float(0x40A2)),
+        ]
+        initial = {'LastPhrase': 0x31AD, 'LastAnswer': 0x3551}
+        result = evaluate_supported_dialogue(nodes, initial)
+        self.assertEqual(result['phrase_key'], 0x40A2)
+        self.assertEqual(result['deferred_commands'], ({
+            'command_id': 0x07000000,
+            'reference': 'armor',
+            'effect': 'UNRESOLVED_NATIVE_QUEST_EFFECT',
+        },))
+        self.assertEqual(result['state_writes'], ())
+        self.assertNotIn('quest_state', result['state'])
+        self.assertEqual(initial, {'LastPhrase': 0x31AD, 'LastAnswer': 0x3551})
+
+        nodes[4].s = b'\xE9'
+        with self.assertRaisesRegex(
+                UnsupportedDialogueScript, 'reference is not ASCII'):
+            evaluate_supported_dialogue(
+                nodes, {'LastPhrase': 0x31AD, 'LastAnswer': 0x3551})
+
+
 
 
 if __name__ == '__main__':

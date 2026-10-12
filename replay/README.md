@@ -97,9 +97,11 @@ The `Kotar_povtor = 1.0` tag-50 assignment is now applied only to the evaluator'
 copied `script_state`, returned with the calculated page and carried into the
 next calculated dialogue step; the caller's input mapping is not mutated. The
 script node is independently crosswalked to a native runtime branch update
-before the matching stage-1 Type12 record, but no global-variable readback or
-downstream consumer was observed. This is a calculated local CScript value,
-not a captured state or claimed native memory readback.
+before the matching stage-1 Type12 record. No global-variable readback or
+native mutation of `Kotar_povtor` is established. This is a calculated local
+CScript value, not captured state or claimed native memory readback. Iteration
+794 separately recovered the `RS_QuestComplete` pending-record consumer; it did
+not close the `Kotar_povtor` variable-readback question.
 Iteration 780 reproduces this bounded UI path with
 `python runs/iteration780-cscript-state/reproduce_viewer_smoke.py`; the actual
 Tk viewer calculates and displays both the stage-1 page and the selected
@@ -112,8 +114,11 @@ Generated keys and SDB text are independent of native type-12 content. Each
 calculated output is matched to exactly one native record by its complete raw
 phrase/reply key sequence; captured records provide only independent
 validation, lifecycle IDs, and screenshot-gated row visibility. Native
-callback/request processing, record-ID generation, audio, general CScript, and
-item/quest command effects remain unsupported.
+item/quest command effects remain unsupported. `RS_QuestComplete` is now
+preserved in calculated dialogue output as an ordered deferred request carrying
+its ASCII resource reference (for example, `armor`), but this does not resolve
+the request to a native quest key or mutate quest state. The Tk viewer labels
+such requests as unresolved and explicitly reports that no quest state changed.
 The calculated `0x31B4` result matches the native phrase `0x52` record. Its
 two screenshot-proven reply rows resolve to exact SDB text, but only `0x31B7`
 is selectable. Selecting `0x31B7` and then `0x31C9` calculates the native

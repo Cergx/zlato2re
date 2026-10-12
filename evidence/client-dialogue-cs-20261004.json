@@ -10464,12 +10464,13 @@
     "next_action": "620+: decode a quest callee or consume the linkage in port quest-state modeling; batch counter persisted here."
   },
   "STATIC_ITERATION620_QUEST_CALLEE": {
-    "status": "PROVEN_STATIC: quest-complete callee resolves quest ref through two interfaces with struct copy",
+    "status": "SUPERSEDED: iteration794 byte-backed reanalysis shows FUN_140591B8 is a keyed boolean lookup/output-pointer helper, not the eight-dword struct-copy callee described here",
     "iteration": 620,
     "evidence_file": "evidence/product-iteration-620.json",
     "evidence_file_sha256": "74aadd8453133277ff927cc5217916568d9233762fc21459bd6fb342074b1b39",
-    "exact_boundary": "Consumer past the struct copy is not followed; stopping before interface-object deepening.",
-    "next_action": "621+: port-side quest-state modeling or further Server slices; batch counter continues."
+    "superseded_by": "evidence/product-iteration-794.json",
+    "historical_scope": "Retain the dated record as the iteration620 understanding; do not use its helper/copy classification as current.",
+    "next_action": "See iteration794 for the corrected helper boundary and the remaining string-reference-to-quest-key conversion."
   },
   "BLOCKED_ITERATION621_QUEST_MODEL": {
     "status": "BLOCKED: port quest modeling needs a native quest-transition observation first",
@@ -14127,5 +14128,15 @@
     "implementation": "None: this result does not justify any camera or gameplay parity implementation.",
     "verification": "python runs/iteration793-p618-native.py completed in 114.89s; controller cleanup succeeded; independent registration and visual native frame review found unchanged view",
     "pivot": "Close this instantaneous-keyboard-pan route for the current scenario. Several source/capture milestones have not changed gameplay; switch to the known RS_QuestComplete callee's downstream consumer after the copied struct, using the existing analyzed Server project. Recover return/effect semantics instead of retrying camera input or expanding inventories."
+  },
+  "STATIC_ITERATION794_QUEST_CONSUMER_AND_DEFERRED_COMMAND": {
+    "status": "PROVEN_STATIC + UNMODIFIED_NATIVE_BYTES_EMULATED_WITH_SYNTHETIC_FIXTURES; game-visible quest effect unresolved",
+    "iteration": 794,
+    "evidence_file": "evidence/product-iteration-794.json",
+    "supersedes": "STATIC_ITERATION620_QUEST_CALLEE helper classification only",
+    "finding": "FUN_140591B8 at 0x140591B8..0x14059F68 is a keyed lookup with boolean return and output pointer; the eight-dword record-copy sequence is in the later caller/consumer path. FUN_1405A46C scans pending records and presence bits, updates whole-quest or matching-stage fields, and clears drained bits. Eight unmodified-native-byte fixture cases exercise existing-key branches only; no live game or command-name-to-key conversion is claimed.",
+    "implementation": "The bounded replay evaluator now carries an ASCII RS_QuestComplete reference as an ordered deferred command. The viewer marks its native effect unresolved and confirms no quest state was changed; no native quest state mutation is implemented.",
+    "verification": "10 dialogue tests pass; full test suite 277 tests passed; evidence validator reports 1132 files and 0 failures. Tk viewer smoke displays the deferred request honestly; see product-iteration-794.json and runs/iteration794-quest-consumer/native-oracle.json.",
+    "next_action": "On explicit user resume, recover resource-reference to native quest-key conversion and the dispatch handoff to the 0x1405A46C manager."
   }
 }
