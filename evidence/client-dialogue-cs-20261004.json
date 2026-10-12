@@ -14412,5 +14412,64 @@
       "No recovered complete damage/RNG, resource-dependent delivery timing, reachability/hostility, or death transition.",
       "Current ID3 LIFE99 is captured input, not a generated initial state or general resource rule."
     ]
+  },
+  "ITERATION813_TARGET_QUEUE_AND_FRAME_HIT_TRIGGER": {
+    "iteration": 813,
+    "classification": "PROVEN_STATIC_RUNTIME_INPUT_NOT_REACHED",
+    "missing_gameplay_contract": "Which native input/action route makes FUN_1401bbcc calculate and deliver a LIFE-changing source-target event, and when that event executes relative to request acceptance and animation.",
+    "investigation_rationale": "Follow the type2 producer vtable+0x30 rather than arbitrary actor fields. Trace the world target selector, interaction method, native action queue consumer and frame callback. Attempt one fresh reviewed ID3 gesture, then pivot to Client command creation and byte-verified live MCP when runtime gates and headless access fail.",
+    "uncertainty_reduced": [
+      "The calculated hit producer is invoked by equality with a resource cue frame, not directly by accepting a target command.",
+      "The ordinary Server target selector2 validates the target and dispatches source virtual+8; zero world+0x605c selects a type2 interaction/dialogue queue path, whereas nonzero enables the service/mode-checked action branch.",
+      "Native target action stores the target key at source+0x2660 and queues native type1/action before the virtual+0x34 animation transition.",
+      "Two byte-verified Client target command branches emit descriptor2 with target+0x04; explicit numeric owner modes produce other descriptors, so visible weapon-slot clicks cannot be assumed to toggle attack mode."
+    ],
+    "contracts": {
+      "hit_cue": {
+        "classification": "PROVEN_STATIC",
+        "vtable": "actor0x1408e4a8 +0x30 -> 0x1401bbcc",
+        "normal_animation": "FUN_14021060 selector(this+0x5f4)==6 advances/wraps frame+0x20 and calls virtual+0x30 at0x14021161 only when frame==*(resource+0x240).",
+        "variant_animation": "Selectors11..14 call FUN_14020b54 with selector-11; frame==*(resource+0x230+index*4) calls virtual+0x30 at0x14020b71 before completion/reset handling.",
+        "limit": "Equality is not a crossed-threshold rule. No once-per-attack guarantee, cue-zero special case, native frame count/step/rate or runtime attack cycle established; no animation mode names invented."
+      },
+      "source_target_queue": {
+        "classification": "PROVEN_STATIC",
+        "entry": "FUN_1401d598",
+        "flow": "Requires source+0x5f4 match one of two native state constants; calls target-orientation helper1401d50c, queries service for current action eligibility/mode, may set+0xf54 to0x100/0x40/0x80, computes action through14054ff0, enqueues via1401f854(queue actor+0x2788,type1,action,0,0), then stores target+0x04 into source+0x2660.",
+        "queue_execution": "FUN_1401f48c uses queue read/write counters and dispatches ordinary entries to owning actor virtual+0x34, whose type2 entry is14017798; actions8..11 go through resource/equipment action selection before14021bc8 updates animation state.",
+        "limit": "Full queue types, movement/turn/approach timing, service14054ff0 result and all action gates remain native dependencies, not a complete command implementation."
+      },
+      "server_target_gate": {
+        "classification": "PROVEN_STATIC",
+        "entry": "FUN_140294a0 selector2",
+        "flow": "Resolves source identity-record key and target object against occupied world+0x2564; target+0x150 must be0; for type2 target LIFE+0x14fc must be>0. A configuration branch can create an intermediate resource object; immediate branch sets source+0x644 via140224d8 then calls source virtual+8 ->14017aa4.",
+        "interaction_modes": "Type2 interaction world virtual+0x14 is seven-byte1405d1bc returning world+0x605c. Zero-mode path excludes source==target, has record/config guards, stores interaction target and queues action0x11. Nonzero-mode path has resource/service/budget gates and can call1401d598 or special resource action branches.",
+        "limit": "No broad hostility/attackability rule from a positive LIFE check. Not all selectors/modes are damage-producing."
+      },
+      "client_target_request": {
+        "classification": "PROVEN_STATIC",
+        "entry": "FUN_120c80a4",
+        "native_byte_match": {
+          "begin": "0x120c80a4",
+          "end_inclusive": "0x120c8277",
+          "bytes": 468
+        },
+        "flow": "Owner+0x418 points to target. Owner numeric mode+0x6f0==0 with input-interface+0x5c or+0x44 signal emits (2,target+4,interface+0x44,0) through120c7358; mode0x10 emits(2,target+4,0,0) with+0x5c signal. Modes1,2,8 emit respectively9,0xb,0xc with owner+0x6f4 as auxiliary input.",
+        "secondary": "FUN_120c8278 (236byte full native match) mode0 delegates based on target flags: bit0x200 clear emits coordinate descriptor1; set emits target descriptor2. Nonzero mode delegates120c8434.",
+        "limit": "Input-interface getter meanings, top-level mouse/key binding and owner mode setters are unresolved. Host packet target-command runtime join was not observed. Do not name numerical modes attack/weapon/spell without their native mapping."
+      }
+    },
+    "evidence": "evidence/product-iteration-813.json",
+    "runtime_failures": [
+      "RuntimeError: target point outside scene guard",
+      "RuntimeError: failed to focus disposable game window"
+    ],
+    "no_target_input": true,
+    "remaining_limits": [
+      "No actual attack gesture, produced event, deferred delivery or LIFE delta observed.",
+      "Owner mode+0x6f0 setters and native meanings of interface slots+0x5c/+0x44 and top-level input dispatch remain unresolved.",
+      "Complete damage calculation/RNG/equipment dependencies and death/state effects unported.",
+      "Runtime focus refusal is a scenario prerequisite failure, not a project-wide blocker or evidence of absent combat."
+    ]
   }
 }

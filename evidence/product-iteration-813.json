@@ -1,0 +1,309 @@
+{
+  "iteration": 813,
+  "status": "PROVEN_STATIC_TARGET_QUEUE_FRAME_TRIGGER_RUNTIME_TRANSITION_UNOBSERVED",
+  "milestone": "Recover the source-target action queue and resource-frame trigger of the calculated LIFE event; bounded runtime verification did not reach target input.",
+  "missing_gameplay_contract": "Which native input/action route makes FUN_1401bbcc calculate and deliver a LIFE-changing source-target event, and when that event executes relative to request acceptance and animation.",
+  "investigation_rationale": "Follow the type2 producer vtable+0x30 rather than arbitrary actor fields. Trace the world target selector, interaction method, native action queue consumer and frame callback. Attempt one fresh reviewed ID3 gesture, then pivot to Client command creation and byte-verified live MCP when runtime gates and headless access fail.",
+  "uncertainty_reduced": [
+    "The calculated hit producer is invoked by equality with a resource cue frame, not directly by accepting a target command.",
+    "The ordinary Server target selector2 validates the target and dispatches source virtual+8; zero world+0x605c selects a type2 interaction/dialogue queue path, whereas nonzero enables the service/mode-checked action branch.",
+    "Native target action stores the target key at source+0x2660 and queues native type1/action before the virtual+0x34 animation transition.",
+    "Two byte-verified Client target command branches emit descriptor2 with target+0x04; explicit numeric owner modes produce other descriptors, so visible weapon-slot clicks cannot be assumed to toggle attack mode."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "production_changes": false,
+  "derived_from": [
+    "evidence/product-iteration-812.json",
+    "evidence/product-iteration-808.json",
+    "evidence/product-iteration-755.json",
+    "evidence/native-server-full-disassembly-20260916.txt",
+    "runs/iteration812-live-life-baseline/observe_live_life.py"
+  ],
+  "contracts": {
+    "hit_cue": {
+      "classification": "PROVEN_STATIC",
+      "vtable": "actor0x1408e4a8 +0x30 -> 0x1401bbcc",
+      "normal_animation": "FUN_14021060 selector(this+0x5f4)==6 advances/wraps frame+0x20 and calls virtual+0x30 at0x14021161 only when frame==*(resource+0x240).",
+      "variant_animation": "Selectors11..14 call FUN_14020b54 with selector-11; frame==*(resource+0x230+index*4) calls virtual+0x30 at0x14020b71 before completion/reset handling.",
+      "limit": "Equality is not a crossed-threshold rule. No once-per-attack guarantee, cue-zero special case, native frame count/step/rate or runtime attack cycle established; no animation mode names invented."
+    },
+    "source_target_queue": {
+      "classification": "PROVEN_STATIC",
+      "entry": "FUN_1401d598",
+      "flow": "Requires source+0x5f4 match one of two native state constants; calls target-orientation helper1401d50c, queries service for current action eligibility/mode, may set+0xf54 to0x100/0x40/0x80, computes action through14054ff0, enqueues via1401f854(queue actor+0x2788,type1,action,0,0), then stores target+0x04 into source+0x2660.",
+      "queue_execution": "FUN_1401f48c uses queue read/write counters and dispatches ordinary entries to owning actor virtual+0x34, whose type2 entry is14017798; actions8..11 go through resource/equipment action selection before14021bc8 updates animation state.",
+      "limit": "Full queue types, movement/turn/approach timing, service14054ff0 result and all action gates remain native dependencies, not a complete command implementation."
+    },
+    "server_target_gate": {
+      "classification": "PROVEN_STATIC",
+      "entry": "FUN_140294a0 selector2",
+      "flow": "Resolves source identity-record key and target object against occupied world+0x2564; target+0x150 must be0; for type2 target LIFE+0x14fc must be>0. A configuration branch can create an intermediate resource object; immediate branch sets source+0x644 via140224d8 then calls source virtual+8 ->14017aa4.",
+      "interaction_modes": "Type2 interaction world virtual+0x14 is seven-byte1405d1bc returning world+0x605c. Zero-mode path excludes source==target, has record/config guards, stores interaction target and queues action0x11. Nonzero-mode path has resource/service/budget gates and can call1401d598 or special resource action branches.",
+      "limit": "No broad hostility/attackability rule from a positive LIFE check. Not all selectors/modes are damage-producing."
+    },
+    "client_target_request": {
+      "classification": "PROVEN_STATIC",
+      "entry": "FUN_120c80a4",
+      "native_byte_match": {
+        "begin": "0x120c80a4",
+        "end_inclusive": "0x120c8277",
+        "bytes": 468
+      },
+      "flow": "Owner+0x418 points to target. Owner numeric mode+0x6f0==0 with input-interface+0x5c or+0x44 signal emits (2,target+4,interface+0x44,0) through120c7358; mode0x10 emits(2,target+4,0,0) with+0x5c signal. Modes1,2,8 emit respectively9,0xb,0xc with owner+0x6f4 as auxiliary input.",
+      "secondary": "FUN_120c8278 (236byte full native match) mode0 delegates based on target flags: bit0x200 clear emits coordinate descriptor1; set emits target descriptor2. Nonzero mode delegates120c8434.",
+      "limit": "Input-interface getter meanings, top-level mouse/key binding and owner mode setters are unresolved. Host packet target-command runtime join was not observed. Do not name numerical modes attack/weapon/spell without their native mapping."
+    }
+  },
+  "runtime_attempts": [
+    {
+      "run": "runs/iteration813-attack-trigger",
+      "outcome": "NOT_RUN / PREREQUISITE_FAILED",
+      "error": "RuntimeError: target point outside scene guard",
+      "target_input_sent": false,
+      "meaning": "Fresh screenshot and identity captured. Visible ID3 at foot816,358/body816,329 fell outside initial conservative x<790 scene band. Guard refused before input; no gameplay negative result.",
+      "cleanup": {
+        "debugger": {
+          "detached": true,
+          "no_int3_design": true,
+          "errors": [],
+          "patched_sites_remaining": [],
+          "watch_was_armed": false,
+          "watch_restore": {
+            "exact_match": true
+          },
+          "code_restore_readbacks": {
+            "no_int3_design": {
+              "expected": "",
+              "readback": "",
+              "exact_match": true
+            }
+          }
+        },
+        "runtime_artifacts": [
+          {
+            "source": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.gui.log",
+            "path": "C:\\re\\zlato2re\\runs\\iteration813-attack-trigger\\runtime-artifacts\\dxwnd\\dxwnd.gui.log",
+            "size": 771,
+            "sha256": "5ba389f587912ee887a0eb718949948c2c717e312a5963688aada2936cb666c6",
+            "change": "modified"
+          },
+          {
+            "source": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.ini",
+            "path": "C:\\re\\zlato2re\\runs\\iteration813-attack-trigger\\runtime-artifacts\\dxwnd\\dxwnd.ini",
+            "size": 5136,
+            "sha256": "6280df220dde3c6936195a663361e489413e2d5fd19b5c2eacc5ace11a6c4459",
+            "change": "modified"
+          }
+        ],
+        "game_terminated_owned": true,
+        "dxwnd_terminated_owned": true,
+        "hkcu_restore_errors": [],
+        "hkcu_restored": true,
+        "reset_after": {
+          "returncode": 0,
+          "stdout": "{\n  \"reset\": true,\n  \"baseline_hashes_match\": true,\n  \"work_root\": \"runtime/disposable/work\",\n  \"external_writes\": false\n}\n",
+          "stderr": "",
+          "reset": true,
+          "baseline_hashes_match": true,
+          "external_writes": false,
+          "passed": true
+        },
+        "owned_orphans": [],
+        "owned_orphans_absent": true,
+        "ok": true
+      },
+      "input_integrity": {
+        "authoritative_zlato2": true,
+        "authoritative_dxwnd": true,
+        "legacy_zlato2": true
+      }
+    },
+    {
+      "run": "runs/iteration813-attack-trigger/reviewed-target",
+      "outcome": "NOT_RUN / PREREQUISITE_FAILED",
+      "error": "RuntimeError: failed to focus disposable game window",
+      "target_input_sent": false,
+      "meaning": "Corrected gameplay-band guard in fresh run; failed owned-window foreground prerequisite before target gate. No native transition evidence or third launch.",
+      "cleanup": {
+        "debugger": {
+          "detached": true,
+          "no_int3_design": true,
+          "errors": [],
+          "patched_sites_remaining": [],
+          "watch_was_armed": false,
+          "watch_restore": {
+            "exact_match": true
+          },
+          "code_restore_readbacks": {
+            "no_int3_design": {
+              "expected": "",
+              "readback": "",
+              "exact_match": true
+            }
+          }
+        },
+        "runtime_artifacts": [
+          {
+            "source": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.gui.log",
+            "path": "C:\\re\\zlato2re\\runs\\iteration813-attack-trigger\\reviewed-target\\runtime-artifacts\\dxwnd\\dxwnd.gui.log",
+            "size": 771,
+            "sha256": "80281957795a157cd847f3ba0c007ddce8c7dbd31fc5e1594cb08582b72023ed",
+            "change": "modified"
+          },
+          {
+            "source": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.ini",
+            "path": "C:\\re\\zlato2re\\runs\\iteration813-attack-trigger\\reviewed-target\\runtime-artifacts\\dxwnd\\dxwnd.ini",
+            "size": 5136,
+            "sha256": "6280df220dde3c6936195a663361e489413e2d5fd19b5c2eacc5ace11a6c4459",
+            "change": "modified"
+          }
+        ],
+        "game_terminated_owned": true,
+        "dxwnd_terminated_owned": true,
+        "hkcu_restore_errors": [],
+        "hkcu_restored": true,
+        "reset_after": {
+          "returncode": 0,
+          "stdout": "{\n  \"reset\": true,\n  \"baseline_hashes_match\": true,\n  \"work_root\": \"runtime/disposable/work\",\n  \"external_writes\": false\n}\n",
+          "stderr": "",
+          "reset": true,
+          "baseline_hashes_match": true,
+          "external_writes": false,
+          "passed": true
+        },
+        "owned_orphans": [],
+        "owned_orphans_absent": true,
+        "ok": true
+      },
+      "input_integrity": {
+        "authoritative_zlato2": true,
+        "authoritative_dxwnd": true,
+        "legacy_zlato2": true
+      }
+    }
+  ],
+  "failed_analysis": [
+    "Ghidra mode-gates query returned process0 but script errored on unclassified entry1405d1bc; discarded as a successful query. Recovered accessor with section-mapped exact seven-byte decode, then re-queried the remaining known entries successfully.",
+    "Client headless timed out240seconds; existing MCP service owns cli_p analysis. No remaining owned headless Java found; existing service preserved. Used program-scoped MCP instead, with entire two target function byte ranges matching native input.",
+    "find replay behavior search had all25 judge requests fail; no absence conclusion; reported tool issue."
+  ],
+  "verification": {
+    "server": "Successful headless producer-reference, target-action, queued-action, animation-hit, command-bridge and action-selection queries; exact mapped decodes of callback/target/guard routines and vtable pointer resolution.",
+    "client": "Program-scoped MCP decompile; full468+236bytes matched section-mapped SHA-verified Client.dll. Complete Capstone decode and descriptor construction callsites retained. MCP historical executable path is not used as module provenance.",
+    "runtime": "Both bounded attempts cleaned up; target input was never sent. Fresh screenshot actually reviewed on first attempt. No before/after LIFE trace or event breakpoint hit claimed.",
+    "scope": "No tests or gameplay implementation changes; native behavioral parity remains unverified."
+  },
+  "remaining_limits": [
+    "No actual attack gesture, produced event, deferred delivery or LIFE delta observed.",
+    "Owner mode+0x6f0 setters and native meanings of interface slots+0x5c/+0x44 and top-level input dispatch remain unresolved.",
+    "Complete damage calculation/RNG/equipment dependencies and death/state effects unported.",
+    "Runtime focus refusal is a scenario prerequisite failure, not a project-wide blocker or evidence of absent combat."
+  ],
+  "next": "Iteration814: resolve the input-interface signals and owner+0x6f0 mode setters feeding Client120c80a4, then use that concrete native input route to observe a real source-target action reaching its resource cue and calculated event/LIFE delta. Do not repeat icon-null probes, baseline-only capture or fabricate request/damage fields. Keep foreground fail-closed; pivot scenario/method after two equivalent failures.",
+  "artifacts": [
+    {
+      "path": "runs/iteration813-attack-trigger/Trigger813.java",
+      "sha256": "b4f9e94bfb13f2eadd7f6a4b8ad14a1b3e10fd6e33c5c2920297409bdc61a905"
+    },
+    {
+      "path": "runs/iteration813-attack-trigger/attack-producer-refs.log",
+      "sha256": "32187d8f6d50ce61bb559e4451f4f69a057cf2e5822694a16cdca327a90262a2"
+    },
+    {
+      "path": "runs/iteration813-attack-trigger/target-action.log",
+      "sha256": "0d2323d83d5e8fa4fe222193728197d3c78e2e4ae78ade37b6099e38f358def4"
+    },
+    {
+      "path": "runs/iteration813-attack-trigger/queued-action.log",
+      "sha256": "5d40b29d2efada3e58b71dd5e9b672bf8b37b51b45d13de7fd25385fa7efb203"
+    },
+    {
+      "path": "runs/iteration813-attack-trigger/animation-hit.log",
+      "sha256": "4be64322634229b4bcfc430a2686a18a924d3f12a7ed9304aaff989edc8462cd"
+    },
+    {
+      "path": "runs/iteration813-attack-trigger/command-bridge.log",
+      "sha256": "761d0450dcf8222f3f8789e71e0af01c71a23df661c40e194989ff3cd1c294e8"
+    },
+    {
+      "path": "runs/iteration813-attack-trigger/mode-gates.log",
+      "sha256": "bd72f27b2863dd6f2c274a514f64ffbc11e5ed6e8e19620bc8965ea143d6d7a2"
+    },
+    {
+      "path": "runs/iteration813-attack-trigger/action-selection.log",
+      "sha256": "7128fffe12d26a5b21a8068b38a65f6c34250479f618f205b93974ba3d018016"
+    },
+    {
+      "path": "runs/iteration813-attack-trigger/mapped-trigger-proof.txt",
+      "sha256": "53a75fe39ce2292e872c0dae2cf3185761c5bf0203901daffd11c3422ec5c4da"
+    },
+    {
+      "path": "runs/iteration813-attack-trigger/0x120c80a4-client.json",
+      "sha256": "c27ca46cc87c1bbbe9dcbfde3396f81e42d92b87b9328823c0df87a4357cc619"
+    },
+    {
+      "path": "runs/iteration813-attack-trigger/0x120c8278-client.json",
+      "sha256": "48e2d43ca90c06a86675ec03b2d99495b094e35d64d3ea2fc7818e86f2983dff"
+    },
+    {
+      "path": "runs/iteration813-attack-trigger/0x120c7f30-client.json",
+      "sha256": "2fcb71e3855571ce27298648e4e683cc0b413d6a75034dacdecc19b71f0376af"
+    },
+    {
+      "path": "runs/iteration813-attack-trigger/0x120c80a4-bounds.json",
+      "sha256": "5637f864bbdf903f39270ce6900613520af4fc5bdb634deacbebda308316410f"
+    },
+    {
+      "path": "runs/iteration813-attack-trigger/0x120c8278-bounds.json",
+      "sha256": "919e9a6192bfea83c87b7059dbbaa871e18077f9b09e7f03983bde1c4e4084e7"
+    },
+    {
+      "path": "runs/iteration813-attack-trigger/client-program-byte-control.json",
+      "sha256": "1257f5d197b170507fd60866efc43edca3abd543cc3f897937681a20b678f5b5"
+    },
+    {
+      "path": "runs/iteration813-attack-trigger/client-target-byte-control.json",
+      "sha256": "8267615f830780adb4fc232a8e6156c3a379b6599c5d6a1fe268c9f35a8f73f7"
+    },
+    {
+      "path": "runs/iteration813-attack-trigger/client-mapped-trigger-proof.txt",
+      "sha256": "9801a47444a10be1dceee2dd3b72f752f1f448c5d903cee74a87a2121a23ad4c"
+    },
+    {
+      "path": "runs/iteration813-attack-trigger/experiment-outcomes.json",
+      "sha256": "806ea14af5cd271e2f49cdd4901ac97527f5f95db0ef92686c60a85cdacc4002"
+    },
+    {
+      "path": "runs/iteration813-attack-trigger/observe_target_transition.py",
+      "sha256": "d1c76a49cf9a83f5abdcb4ac8e43a13771dd0ffc373343a5d7f1030147aea158"
+    },
+    {
+      "path": "runs/iteration813-attack-trigger/identity-sample.json",
+      "sha256": "c18acc693e2a543e5b7e18e72e59ef838abdf0dae7535b1ca6c520bb0d864880"
+    },
+    {
+      "path": "runs/iteration813-attack-trigger/baseline-gate.json",
+      "sha256": "bf184ff2bd6da78461034b47ff66a80ab19d55994acd131182a22ffda8831e56"
+    },
+    {
+      "path": "runs/iteration813-attack-trigger/allow-target-input.json",
+      "sha256": "4c2321f81c4b01aeea3b01882def56a42ba5fcda270a7ada34262d56b6372445"
+    },
+    {
+      "path": "runs/iteration813-attack-trigger/runtime-observation.json",
+      "sha256": "6364e9e69d0bab939fb045d8790019239820c5b92d92420a9b7af4284dc69c80"
+    },
+    {
+      "path": "runs/iteration813-attack-trigger/screenshots/baseline-before-ground-step.png",
+      "sha256": "db2118228995f8b18134e78172673894d43d219fb6be525c2689e23d7a6c006b"
+    },
+    {
+      "path": "runs/iteration813-attack-trigger/reviewed-target/observe_target_transition.py",
+      "sha256": "85f888a6863e786a419ef3c4cf1ceaebc719c2500c3364c43b07dde49b1e6a9e"
+    },
+    {
+      "path": "runs/iteration813-attack-trigger/reviewed-target/runtime-observation.json",
+      "sha256": "3d976439bf7d0220a14a9fa02d4762278f9ed76029042dc6b72f534e005c610e"
+    }
+  ]
+}
