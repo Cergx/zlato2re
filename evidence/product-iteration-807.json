@@ -1,0 +1,136 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 807,
+  "title": "RL_5 Ghost Guard instance identified; live combat-state join remains unavailable",
+  "status": "COMBAT_TARGET_CANDIDATE_IDENTIFIED_LIVE_HP_UNJOINED",
+  "milestone": "Pivot from prior visual actor searches by joining the existing RL_5 client entity table to exact native Ghost Guard resources, and stop before any attack input unless a runtime HP/status baseline is available.",
+  "derived_from": [
+    "evidence/product-iteration-569.json",
+    "evidence/product-iteration-755.json",
+    "runs/movement-slot1-command-ownedfocus/samples.json",
+    "runs/movement-slot1-command-ownedfocus/screenshots/slot1-ground-pre.png",
+    "runs/20261009T020703.014609Z-laptop-runtime-smoke-preflight-2ba43b01/disposable-before-reprepare/pak/extracted/persons/l0.m14_ghost_guard.scr",
+    "runs/20261009T020703.014609Z-laptop-runtime-smoke-preflight-2ba43b01/disposable-before-reprepare/pak/extracted/monsters/l0.m14_ghost_guard.inf",
+    "runs/movement-slot1-fields/observe.py"
+  ],
+  "existing_native_capture": {
+    "capture": "runs/movement-slot1-command-ownedfocus/samples.json",
+    "sha256": "1987e22211356f5c1862f03779b20b357983b00cd14712f86c979e28ddd8ded8",
+    "screenshot": "runs/movement-slot1-command-ownedfocus/screenshots/slot1-ground-pre.png",
+    "screenshot_sha256": "7b7e1d2c8b7dc856c63c394d7c85f6ecd95d05b6f1d7146071b3fb8cf5794b24",
+    "native_capture_phase": "no-command",
+    "observations": {
+      "client_entity_count": 3,
+      "entity_id_1": {
+        "resource": "-2045619699",
+        "name": "Cergx",
+        "position": [882, 733],
+        "grid": [73, 81]
+      },
+      "entity_id_2": {
+        "resource": "L0.P1044_Zemfira",
+        "name": "Земфира",
+        "position": [774, 796],
+        "grid": [64, 88]
+      },
+      "entity_id_3": {
+        "resource": "L0.M14_Ghost_Guard",
+        "name": "Илон",
+        "position": [990, 669],
+        "grid": [82, 74]
+      },
+      "camera_fields_9590": [176, 294, 44, 73],
+      "viewport_95bc": [0, 0, 1024, 720],
+      "selected_server_actor": {
+        "entity_id": 1,
+        "vtable": "0x1408e4a8",
+        "position": [882, 733]
+      }
+    },
+    "visual_corroboration": "The existing screenshot shows two party portraits/actors and a distinct armored figure on the right. The screen-space foothold implied by entity position minus camera origin is approximately (814,375), within the captured world viewport; this is a coordinate correlation, not proof of reachability or attackability."
+  },
+  "resource_contract": {
+    "ghost_guard_script": {
+      "path": "runs/20261009T020703.014609Z-laptop-runtime-smoke-preflight-2ba43b01/disposable-before-reprepare/pak/extracted/persons/l0.m14_ghost_guard.scr",
+      "sha256": "e7f2302cdd164da680ddcf7e9cbbc0399bd738e4068f72daca0a85da79596c81",
+      "declares": {
+        "level": 42,
+        "weapon": "NPC_ONE_HANDED_AXE_AC_HPMax_CDRES_PDRES_13",
+        "weapon_quantity": 1,
+        "weapon_parameter": 100
+      }
+    },
+    "ghost_guard_monster_info": {
+      "path": "runs/20261009T020703.014609Z-laptop-runtime-smoke-preflight-2ba43b01/disposable-before-reprepare/pak/extracted/monsters/l0.m14_ghost_guard.inf",
+      "sha256": "ceb283d666b1215acc4b91da5a1d2f167f03f84250ba8e852e65c9a093f78e1c",
+      "declares_template_hp": 109,
+      "other_declared_values": {
+        "level": 42,
+        "ep": 85,
+        "chth": 75,
+        "ap": 48,
+        "ac": 47,
+        "best_attack": "hack",
+        "worst_attack": "crush",
+        "additive_damage": "life_stealing",
+        "best_resist": "prick",
+        "worst_resist": "hack",
+        "best_immunity": "shadow",
+        "worst_immunity": "god"
+      }
+    },
+    "interpretation_limit": "The native entity resource name joins entity 3 to the exact Ghost Guard script and monster-info resource. The 109 HP is declared template data; the existing captures do not establish this instance's live HP or state, hostile disposition, reachability, target-selection behavior, or attackability."
+  },
+  "capture_coverage": {
+    "all_existing_entity_record_keys": [
+      "action",
+      "direction",
+      "flags",
+      "grid",
+      "id",
+      "name",
+      "object",
+      "position",
+      "resource",
+      "resource_key"
+    ],
+    "all_existing_server_record_keys": [
+      "actor",
+      "entity_id",
+      "movement_mode",
+      "player_index",
+      "player_record",
+      "position",
+      "queue_aux",
+      "queue_read",
+      "queue_records",
+      "queue_write",
+      "vtable",
+      "world"
+    ],
+    "result": "The prior observer omits target HP/status and samples only the selected player actor on the server side. No runtime field can be inferred from these captures."
+  },
+  "runtime_attempt": {
+    "process_check": "A bounded read-only process inventory found no running GoldenLand.exe. The safe native runtime-capture procedure is attach-only; it forbids launching the game from this probe and requires an already-running owned disposable process.",
+    "outcome": "No game launch, foreground manipulation, input, debugger attachment, memory read, instrumentation, or process mutation occurred in this invocation."
+  },
+  "implementation": {
+    "changed_gameplay_behavior": false,
+    "production_files_changed": [],
+    "reason": "A static template HP is not a measured live target baseline. The native target ID-to-server-actor mapping and a target HP/status/death observable remain unknown. Sending an attack or implementing combat effects would invent semantics."
+  },
+  "verification": {
+    "existing_capture_review": "The observer JSON and pre-command screenshot were read directly; the actor/resource join and screen-space location were compared against the exact resource script/info files.",
+    "resource_identity": "The .scr and .inf SHA-256 values match the existing CTPAX-X extracted-resource manifest entries for these relative paths.",
+    "capture_schema": "A structured query over all entity and server records confirms their recorded keys; no HP/status/death field is present in the captured schema.",
+    "tests": "No production code changed; no gameplay test was added or run. Evidence validator to be run before commit."
+  },
+  "unresolved": [
+    "Whether instance ID3 is hostile/attackable and can be reached by the controlled player through native movement.",
+    "How Client entity ID3 maps to a Server actor/combat record.",
+    "The live HP/status/death field and baseline for this specific instance.",
+    "The grounded direct-attack input and verified before/after target-state transition."
+  ],
+  "next_action": "Iteration808: use existing static Client/Server actor-registration and combat-state code to trace the target entity-to-Server-record join and candidate HP/status offsets for the confirmed RL_5 entity resource. Do not send attack input until an owned native scene exposes that per-instance state and a baseline is captured.",
+  "scope_guard": "This iteration identifies a concrete Ghost Guard instance and exact static template data from prior evidence; it does not claim a reachable hostile, live HP=109, combat parity, or an attack action."
+}
