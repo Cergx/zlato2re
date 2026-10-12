@@ -59,16 +59,18 @@ def _argument(nodes, call, offset=0x18):
 
 
 def evaluate_supported_dialogue(nodes, initial_state):
-    """Calculate dialogue output and local supported state writes.
+    """Calculate dialogue output, local writes, and D_PlaySound references.
 
     QuestComplete requests are retained as deferred command records with an
-    explicitly unresolved native effect. No quest state is mutated.
+    explicitly unresolved native effect. D_PlaySound references are collected
+    as port actions; the caller may route them to an audio backend. This does
+    not establish native mixing, spatial parameters, or the Server/Client
+    command handoff.
 
     Supported control flow: tag-49 continuation, tag-7 equality branches,
     and tag-50 wrappers with convergent continuations. D_Say/D_Answer output
-    and the observed Kotar_povtor assignment are calculated. D_PlaySound is
-    reported but not applied. The graph's first node is the supported entry
-    point.
+    and the observed Kotar_povtor assignment are calculated. The graph's first
+    node is the supported entry point.
     """
     if not nodes or not isinstance(initial_state, dict):
         raise UnsupportedDialogueScript('missing graph or dialogue state')
@@ -80,7 +82,7 @@ def evaluate_supported_dialogue(nodes, initial_state):
     visited = set()
     phrase_key = None
     reply_keys = []
-    ignored_commands = []
+    audio_commands = []
     state_writes = []
     deferred_commands = []
 
@@ -144,7 +146,7 @@ def evaluate_supported_dialogue(nodes, initial_state):
                         raise UnsupportedDialogueScript('D_Say argument is not numeric')
                     key = _number(arg, 'D_Say key')
                     if phrase_key is not None:
-                        return _result(phrase_key, reply_keys, state, ignored_commands, state_writes, deferred_commands, visited)
+                        return _result(phrase_key, reply_keys, state, audio_commands, state_writes, deferred_commands, visited)
                     phrase_key = key
                 elif command == D_ANSWER:
                     if phrase_key is None or arg.tag != 24:
@@ -153,7 +155,13 @@ def evaluate_supported_dialogue(nodes, initial_state):
                 elif command == D_PLAY_SOUND:
                     if arg.tag != 22 or not isinstance(arg.s, bytes):
                         raise UnsupportedDialogueScript('D_PlaySound argument is not a string')
-                    ignored_commands.append('D_PlaySound')
+                    try:
+                        reference = arg.s.decode('ascii')
+                    except UnicodeDecodeError as exc:
+                        raise UnsupportedDialogueScript('D_PlaySound reference is not ASCII') from exc
+                    if not reference:
+                        raise UnsupportedDialogueScript('D_PlaySound reference is empty')
+                    audio_commands.append(reference)
                 elif command == D_QUEST_COMPLETE:
                     if arg.tag != 22 or not isinstance(arg.s, bytes):
                         raise UnsupportedDialogueScript('RS_QuestComplete argument is not a byte string')
@@ -179,15 +187,15 @@ def evaluate_supported_dialogue(nodes, initial_state):
 
     if phrase_key is None:
         raise UnsupportedDialogueScript('path produced no D_Say phrase')
-    return _result(phrase_key, reply_keys, state, ignored_commands, state_writes, deferred_commands, visited)
+    return _result(phrase_key, reply_keys, state, audio_commands, state_writes, deferred_commands, visited)
 
 
-def _result(phrase_key, reply_keys, state, ignored_commands, state_writes, deferred_commands, visited):
+def _result(phrase_key, reply_keys, state, audio_commands, state_writes, deferred_commands, visited):
     return {
         'phrase_key': phrase_key,
         'reply_keys': tuple(reply_keys),
         'state': state,
-        'ignored_commands': tuple(ignored_commands),
+        'audio_commands': tuple(audio_commands),
         'state_writes': tuple(state_writes),
         'deferred_commands': tuple(deferred_commands),
         'visited_nodes': len(visited),

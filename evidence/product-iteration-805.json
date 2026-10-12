@@ -1,0 +1,103 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 805,
+  "title": "Compiled D_PlaySound reference starts a port-only DARE stream",
+  "status": "PORT_ONLY_DARE_PLAYBACK_STREAM_VERIFIED",
+  "milestone": "Connect the bounded Kotar D_PlaySound output to a real audio backend without claiming native Server-to-Client routing or native mixing/spatial parity.",
+  "authorization": "Continuous project-work authorization remains active. USER_AWAY_RUNTIME_ALLOWED. One meaningful milestone completed; this invocation ends here.",
+  "derived_from": [
+    "evidence/product-iteration-781.json",
+    "evidence/native-lvl-block-reader-401000.json",
+    "evidence/scenarios/startup-kotar.json",
+    "runs/iteration805-dplaysound/gui-smoke/desktop.png"
+  ],
+  "recovered_contract": {
+    "compiled_command": {
+      "node": 547,
+      "command_id": "0x01000007",
+      "name": "D_PlaySound",
+      "argument": "Kotar\\tak_vot.ogg",
+      "native_server_limit": "Handler strips a final .ogg extension before storing a short stem. No Server.dll consumer, archive prefixing, case normalization, or device output was proven; resource-key mapping remains PORT_ONLY."
+    },
+    "resource_route": {
+      "resolution": "Existing sound_map resolver uses an exact key lookup first; the short dialogue reference falls back to the exact sounds\\dialogs\\ prefix plus the archive's lowercase key.",
+      "archive_key": "sounds\\dialogs\\kotar\\tak_vot.ogg",
+      "size_bytes": 506882,
+      "sha256": "48359ec9bbc3f7bdabc0b01fc7e08dcb79410202f44bf4c22fb5fc0e520367b2",
+      "container": "configured immutable sounds.pak",
+      "format_gate": "OggS signature required; non-OGG resources fail closed."
+    },
+    "backend": {
+      "module": "configured read-only runtime/disposable/base/game/dare.dll",
+      "architecture": "32-bit DARE loaded in a Windows x86 PowerShell worker",
+      "api_sequence": [
+        "DARE_Init(-1, 44100, 4, 0)",
+        "DARE_Start()",
+        "DARE_StreamCreateFile(0, temporary_resource_path, 0, 0, 0)",
+        "DARE_StreamPlay(token, 1, 0, 0)",
+        "poll DARE_StreamGetFilePosition(token, 0)",
+        "DARE_StreamFree / DARE_Stop / DARE_CDFree / DARE_Free"
+      ],
+      "cleanup": "Temporary resource and worker files are under project_root/runs/dplay-audio/<uuid> and removed after worker exit; no protected roots are written."
+    }
+  },
+  "implementation": {
+    "changed_gameplay_behavior": true,
+    "scope": "The bounded CScript evaluator now returns exact D_PlaySound reference strings as audio_commands. The Windows Tk Kotar viewer routes those references to the DARE file-stream backend and displays the PORT_ONLY status. This executes one command path as a local port action; it is not native VM parity.",
+    "production_files_changed": [
+      "replay/cs_dialogue.py",
+      "replay/dare_audio.py",
+      "replay/input_play.py",
+      "replay/README.md",
+      "tests/test_cscript_dialogue_subset.py"
+    ],
+    "viewer_fix": "The first end-to-end smoke exposed an undeclared deferred_command_label when replaying a dialogue page. Added the existing intended label widget; repeated GUI smoke completed without callback exceptions."
+  },
+  "verification": {
+    "direct_dare_worker": {
+      "resource_reference": "Kotar\\tak_vot.ogg",
+      "backend_return": "STARTED_PORT_ONLY_DARE_STREAM",
+      "resource_bytes": 506882,
+      "worker_returncode": 0,
+      "worker_output": {
+        "init": 1,
+        "start": 1,
+        "token": 1610612737,
+        "play": 1,
+        "position_before": 0,
+        "position_after": 176400,
+        "elapsed_ms": 900
+      },
+      "interpretation": "The DARE file stream opened, StreamPlay succeeded, and its file cursor advanced. This is backend stream/decode-path evidence, not independent audio loopback capture or proof of audible output on a physical device."
+    },
+    "tk_viewer": {
+      "command": "python .tmp/iteration805_audio_ui_smoke.py (temporary harness removed after verification)",
+      "sequence": [
+        "Invoked Replay initial captured Kotar checkpoint",
+        "Invoked Calculate supported CScript reply for 0x3551"
+      ],
+      "visible_audio_status": "PORT_ONLY D_PlaySound: Kotar\\tak_vot.ogg (STARTED_PORT_ONLY_DARE_STREAM)",
+      "screenshot": {
+        "path": "runs/iteration805-dplaysound/gui-smoke/desktop.png",
+        "size": [1920, 1080],
+        "sha256": "d08e6db595259ddb3550835b43f12417034197cf025978a55daf913b3b933138"
+      },
+      "exit": "Viewer exited through its own Quit viewer button; harness returned exit code 0."
+    },
+    "tests": "python -m unittest tests.test_cscript_dialogue_subset: 10 tests passed. python -m py_compile replay/cs_dialogue.py replay/dare_audio.py replay/input_play.py passed.",
+    "cleanup": "No GoldenLand/DXWnd process was launched; no debugger or instrumentation used. Direct DARE worker returned code 0. GUI audio backend closed on viewer exit. runs/dplay-audio was verified empty."
+  },
+  "approaches_not_used": [
+    "Windows MCI could not initialize the OGG path (MCI error 277); switched to the configured x86 DARE backend rather than claiming MCI playback.",
+    "An initial GUI harness attempted to activate a calculated reply before opening the captured initial page; this did not exercise audio. The corrected sequence opened the checkpoint first and then selected the supported reply.",
+    "That corrected smoke exposed the missing deferred_command_label widget. After adding it, the repeated run produced the screenshot and DARE status above without Tk callback errors."
+  ],
+  "unresolved": [
+    "The native Server context+0x1BC stem to host/Client audio consumer and resource-key mapping remains unknown; the sounds\\dialogs\\ join is PORT_ONLY.",
+    "No native volume, loop count, timing, priority, interruption, mixing, spatialization, or lifecycle contract was recovered.",
+    "No WASAPI/loopback recording was made; stream cursor advancement, not independent physical-device audibility, is the observed playback evidence.",
+    "Only the corpus command Kotar\\tak_vot.ogg was exercised; the backend currently supports OGG only and does not implement arbitrary Server sound commands."
+  ],
+  "next_action": "Iteration806: resume the live item-add bottleneck from Iteration804. Determine the exact provider metadata record/value and actor/container ownership for one concrete add transition, then implement only if a native-visible result is calculable; avoid repeating stack-limit tracing without a new join or runtime evidence.",
+  "scope_guard": "A successful port-side DARE OGG stream for one compiled dialogue reference is new executable behavior. It does not prove GoldenLand's native D_PlaySound routing, exact native path semantics, physical audibility, or complete gameplay."
+}

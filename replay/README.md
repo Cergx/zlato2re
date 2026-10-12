@@ -76,9 +76,11 @@ viewer's empty `None` seed is explicitly PORT_ONLY. Nonzero phrase / zero
 replies takes the content path; zero phrase / nonzero replies is known not to
 clear but its content semantics remain unsupported. The portable state marks
 that case unsupported and retains its last supported display, not native parity.
-Native audio/linked-object cleanup, general Server VM execution, native
-player/quest/save state readback, and world-side state application remain
-unimplemented.
+The native Server-to-Client D_PlaySound handoff, audio mixing/spatial parameters,
+linked-object cleanup, general Server VM execution, native player/quest/save
+state readback, and world-side state application remain unimplemented. One
+compiled dialogue reference can now start a PORT_ONLY DARE OGG stream; see
+below.
 
 ### Bounded compiled CScript dialogue execution
 
@@ -92,7 +94,10 @@ node 0 using the supported tag-49 continuation, tag-7 equality branches, and
 convergent tag-50 wrappers. It calculates the observed
 `LastPhrase=0x40A2`, `LastAnswer=0x3551` output and both supported replies from
 phrase `0x31A7`. Unknown state, commands, node types, cycles, and
-non-convergent operations fail closed. `D_PlaySound` is reported but not applied.
+non-convergent operations fail closed. The supported D_PlaySound reference is
+collected and, in the Windows viewer, can start a DARE OGG stream. The short
+`Kotar\\line.ogg` to `sounds\\dialogs\\kotar\\line.ogg` join is PORT_ONLY:
+the native Server context-to-host/Client resource handoff remains unknown.
 The `Kotar_povtor = 1.0` tag-50 assignment is now applied only to the evaluator's
 copied `script_state`, returned with the calculated page and carried into the
 next calculated dialogue step; the caller's input mapping is not mutated. The
@@ -102,6 +107,14 @@ native mutation of `Kotar_povtor` is established. This is a calculated local
 CScript value, not captured state or claimed native memory readback. Iteration
 794 separately recovered the `RS_QuestComplete` pending-record consumer; it did
 not close the `Kotar_povtor` variable-readback question.
+`replay/dare_audio.py` loads the read-only baseline `dare.dll` in the Windows
+x86 PowerShell host, starts a DARE file stream asynchronously, and frees its
+temporary `runs/` resource after the worker exits. The bounded Kotar route
+resolves the exact archive member and checks OggS bytes before dispatch.
+Native volume, looping, spatialization, full command-string semantics, and
+Server-to-Client linkage are not recovered; this is a playable port action,
+not a native-parity claim. Non-Windows hosts or missing x86 DARE prerequisites
+fail closed.
 Iteration 780 reproduces this bounded UI path with
 `python runs/iteration780-cscript-state/reproduce_viewer_smoke.py`; the actual
 Tk viewer calculates and displays both the stage-1 page and the selected

@@ -354,6 +354,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             sdb_pak = Pak(os.path.join(pak_data_dir(), 'sdb.pak'))
         dialogue_script_nodes = _kotar_script_nodes(scripts_pak)
         dialogue_anchor_records = _kotar_native_anchor_records(dialogue_pages)
+    audio_backend = None
+    audio_backend_error = None
+    if dialogue_pages:
+        from dare_audio import AudioPlaybackError, DareAudioBackend
+        from pak_reader import Pak
+        try:
+            sounds_pak = Pak(os.path.join(pak_data_dir(), 'sounds.pak'))
+            audio_backend = DareAudioBackend(sounds_pak)
+        except (AudioPlaybackError, OSError) as exc:
+            audio_backend_error = str(exc)
     sprite = _player_sprite(engine_resources)
     if movement is not None:
         # The existing bitmap is a character-generator UI preview, not the
@@ -408,11 +418,21 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         max(50, min(dialogue_max_height, frame_height - 12)))
     status_label = None
     dialogue_reply_button = None
-    deferred_command_label = (
-        tkinter.Label(root, text='', wraplength=max(260, frame_width))
+    audio_status_label = (
+        tkinter.Label(
+            root,
+            text=('PORT_ONLY DARE audio ready; native command handoff, '
+                  'mixing, and spatial parameters remain unresolved.'
+                  if audio_backend is not None else
+                  'D_PlaySound has no active audio backend: %s'
+                  % (audio_backend_error or 'unsupported runtime')),
+            wraplength=max(260, frame_width))
         if dialogue_pages else None)
-    if deferred_command_label is not None:
-        deferred_command_label.pack_forget()
+    deferred_command_label = (
+        tkinter.Label(root, wraplength=max(260, frame_width))
+        if dialogue_pages else None)
+    if audio_status_label is not None:
+        audio_status_label.pack()
     dialogue_choice_frame = tkinter.Frame(root) if dialogue_pages else None
     if movement is not None:
         tkinter.Label(
@@ -443,11 +463,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                   'LastAnswer; native callback/outgoing requests are not '
                   'reconstructed. The calculated 0x31B4 -> 0x52, '
                   '0x31B7 -> 0x2A75 and 0x31C9 -> 0x31CA paths match '
-                  'independent Type12 records. Only native-confirmed choice '
-                  'rows are buttons; displayed nonchoices stay text. Native '
-                  'CScript state/audio effects remain unsupported. The '
-                  '0x3583 terminal transition is a separately captured clear '
-                  'record, not a claimed state-write result.'),
+                  'independent Type12 records. CScript state writes are local '
+                  'calculations. OGG playback is a PORT_ONLY DARE route; native '
+                  'command handoff, mixing, and spatial parameters remain '
+                  'unresolved. The 0x3583 terminal transition is a separately '
+                  'captured clear record, not a claimed state-write result.'),
             wraplength=max(260, frame_width)).pack()
     if static_hud_layer is not None:
         tkinter.Label(
@@ -1163,6 +1183,21 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         state['dialogue_page_kind'] = 'calculated'
         state['dialogue_page'] = page
         state['dialogue_error'] = None
+        if audio_status_label is not None:
+            commands = page.get('audio_commands', ())
+            playbacks = page.get('audio_playbacks', ())
+            if playbacks:
+                detail = ', '.join(
+                    '%s (%s)' % (item['reference'], item['status'])
+                    for item in playbacks)
+                audio_status_label.configure(
+                    text='PORT_ONLY D_PlaySound: ' + detail)
+            elif commands:
+                audio_status_label.configure(
+                    text='D_PlaySound collected, but no audio backend action ran.')
+            else:
+                audio_status_label.configure(
+                    text='No D_PlaySound command on this calculated path.')
         deferred_commands = page.get('deferred_commands', ())
         if deferred_command_label is not None and deferred_commands:
             references = ', '.join(
@@ -1206,6 +1241,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 calculated = _calculated_kotar_page(
                     levels_pak, sdb_pak, scene.name,
                     dialogue_script_nodes, dialogue_pages[index],
+                    audio_player=audio_backend,
                     selected_reply_key=dialogue_pages[index]['selected_reply_key'])
                 receive_calculated_kotar_page(
                     calculated, required_index=1 if index == 0 else 3)
@@ -1233,7 +1269,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         try:
             calculated = _calculated_kotar_page(
                 levels_pak, sdb_pak, scene.name, dialogue_script_nodes,
-                page, selected_reply_key=selected_key)
+                page, selected_reply_key=selected_key,
+                audio_player=audio_backend)
             receive_calculated_kotar_page(calculated)
         except ValueError as exc:
             state['dialogue_error'] = str(exc)
@@ -1422,6 +1459,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         static_hud_layer).save(os.path.join(output_dir, 'play_start.png'))
     refresh()
     root.mainloop()
+    if audio_backend is not None:
+        audio_backend.close()
     final_frame = holder.get('frame')
     if final_frame is None:
         final_frame = _overlay_static_hud(
@@ -1510,7 +1549,7 @@ def _kotar_script_nodes(pak_scripts):
 
 
 def _calculated_kotar_page(pak_levels, pak_sdb, level, nodes, source_page,
-                           selected_reply_key=None):
+                           selected_reply_key=None, audio_player=None):
     """Calculate one supported Kotar output page from explicit reply state."""
     from cs_dialogue import evaluate_supported_dialogue
     from interaction import dialogue_content_for_keys
@@ -1537,6 +1576,19 @@ def _calculated_kotar_page(pak_levels, pak_sdb, level, nodes, source_page,
         pak_levels, pak_sdb, level, keys[0], keys[1:])
     if len(rows) != len(keys) or any(row[2] is None for row in rows):
         raise ValueError('calculated CScript keys did not resolve to exact SDB text')
+    audio_playbacks = []
+    if audio_player is not None:
+        from dare_audio import AudioPlaybackError
+        for reference in result['audio_commands']:
+            try:
+                audio_playbacks.append(
+                    audio_player.play_dialogue_ref(reference))
+            except AudioPlaybackError as exc:
+                audio_playbacks.append({
+                    'reference': reference,
+                    'status': 'UNAVAILABLE_PORT_ONLY_AUDIO',
+                    'error': str(exc),
+                })
     speakers = {row[0] for row in rows}
     if len(speakers) != 1:
         raise ValueError('calculated dialogue keys resolved inconsistent speakers')
@@ -1548,8 +1600,9 @@ def _calculated_kotar_page(pak_levels, pak_sdb, level, nodes, source_page,
         'display_keys': keys,
         'selected_reply_key': None,
         'source': 'CSCRIPT_CALCULATED',
-        'ignored_commands': result['ignored_commands'],
+        'audio_commands': result['audio_commands'],
         'deferred_commands': result['deferred_commands'],
+        'audio_playbacks': tuple(audio_playbacks),
         'script_state': {
             name: value for name, value in result['state'].items()
             if name not in ('LastPhrase', 'LastAnswer')

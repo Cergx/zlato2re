@@ -42,7 +42,8 @@ class TestKotarCscriptSubset(unittest.TestCase):
         # Calculated script state uses explicit input state and the compiled
         # graph; it is not copied from the captured Type12 record.
         self.assertEqual(page['source'], 'CSCRIPT_CALCULATED')
-        self.assertIn('D_PlaySound', page['ignored_commands'])
+        self.assertEqual(page['audio_commands'], ('Kotar\\tak_vot.ogg',))
+        self.assertEqual(page['audio_playbacks'], ())
         self.assertEqual(page['state_writes'], (('Kotar_povtor', 1.0),))
         self.assertEqual(page['script_state'], {'Kotar_povtor': 1.0})
 
