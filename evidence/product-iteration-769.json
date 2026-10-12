@@ -1,0 +1,64 @@
+{
+  "iteration": 769,
+  "milestone": "Trace RS_PersonAddItem's resolved type2 actor handle through FUN_1404bf8c to the item-container receiver consumed by FUN_1404cd28.",
+  "result": "TYPE2_ACTOR_PLUS_0x10_IS_A_PERSISTED_CONTAINER_KEY;_CONTAINER_IS_A_DISTINCT_MAPPED_OBJECT;ITEM_TOKEN_TO_SAVED_RECORD_JOIN_STILL_OPEN",
+  "native_module": {
+    "name": "Server.dll",
+    "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+    "ghidra_project": "runtime/ghidra_proj/srv_p3",
+    "ghidra_version": "12.1.2",
+    "mode": "existing project, -noanalysis"
+  },
+  "person_resolution": {
+    "handler": "RS_PersonAddItem at 0x14041320 (from evidence/product-iteration-767.json#handler_to_effect) resolves the named person through FUN_1402914c, then FUN_14029270 as fallback.",
+    "primary_filter": "FUN_1402914c enumerates registered objects, matches the exact name at object+0x4c, requires (object+0x14 & 0x3e)==2 and object+0x150==0, then returns the matching object pointer.",
+    "fallback_filter": "FUN_14029270 uses the same registry/name comparison but accepts (object+0x14 & 0x3e)==0x10; it does not impose the primary resolver's object+0x150==0 test.",
+    "type2_identity_link": "Type2 constructor FUN_14018f7c sets vptr 0x1408e4a8 and writes object+0x14=2 (param_1[5]=2), matching the primary resolver's class discriminator. Iteration755 independently measured the controlled Server actor as type2 vptr 0x1408e4a8. This establishes the type2 class filter correspondence, not the identity/ownership of any particular Hero script argument."
+  },
+  "handle_to_container": {
+    "actor_handle_field": "RS_PersonAddItem passes the resolved person's dword at +0x10 as the key argument to FUN_1404bf8c.",
+    "handle_is_persisted": "Type2 writer 0x1401ec40 serializes actor dwords +0x0c, +0x10 and +0x109c through FUN_1405c9d8; reader 0x1401e758 restores the same three fields through FUN_1405ca18.",
+    "global_lookup": "FUN_1404bf8c calls FUN_14004f14 on DAT_14088df8+0x0c. FUN_14004a20 searches that mapping's key/value entries (linear for up to four entries, binary search otherwise) and returns the matching entry index. FUN_14004f14's raw listing at 0x14004f3b..0x14004f45 uses that index to load value at entry*8+4 and return it through the out pointer; its decompiler omitted the index term, so the raw instruction sequence is authoritative.",
+    "receiver_mutation": "The returned mapped pointer is passed as `this` to FUN_1404cd28. That routine reads container+0x0c as item-ID array, container+0x10 as entry count, and container+0x14 as presence bitmap; it resolves IDs through DAT_14088df8's item-object registry and updates quantity +0xb0 or creates/links a new item object via FUN_1404e3a4.",
+    "distinct_structure_proof": "The resolver returns a value pointer from the ID-to-object table; FUN_1404cd28 treats that value as a separate container receiver. Its +0x0c/+0x10/+0x14 fields are array/count/bitmap, whereas a type2 actor has +0x14=2 as its class discriminator and the actor's +0x0c/+0x10 are serialized integer handles. Therefore the receiver is not the actor object itself; actor +0x10 is the key that selects the separate container object.",
+    "other_actor_fields": "The lookup established the +0x10 route only. No meaning or relation to the container is assigned here to actor +0x0c or +0x109c, despite their serialization alongside +0x10."
+  },
+  "remaining_gap": {
+    "slot0_item_control": "The five measured item tokens in slot0/L1_3 remain a positive control for token presence and BT_ENTS framing only. None has been joined to a type2 actor's persisted +0x10 handle, a mapped container, or a typed save record.",
+    "persistence": "The in-memory actor-handle-to-container mapping is recovered, but the code that populates/serializes the mapped container and the save-record callback containing the item object IDs/quantities are not yet established.",
+    "ownership_limit": "No player/Hero ownership, equipment-slot, UI-slot or specific person-name identity is inferred from the available item tokens or this generic name resolver."
+  },
+  "analysis_provenance": {
+    "commands": [
+      "powershell -NoProfile -ExecutionPolicy Bypass -File runs/iteration769-item-container-relation/capture.ps1",
+      "powershell -NoProfile -ExecutionPolicy Bypass -File runs/iteration769-item-container-relation/capture-context.ps1"
+    ],
+    "queries": 8,
+    "all_exit_code_zero": true,
+    "trace_hashes": {
+      "runs/iteration769-item-container-relation/person_container_index_lookup.txt": "15eea337666219a0beec6c6d85e8d03d12ccba723a272b08b2aed99cfee84a07",
+      "runs/iteration769-item-container-relation/person_name_resolver_primary.txt": "ec76e6744942bd74d9a4c069441f2792b20fae31a46a1bec75fb80d67ef27f00",
+      "runs/iteration769-item-container-relation/person_name_resolver_fallback.txt": "1ea13cb39df2d4eb9b2a80f7f0500b72c2b134b809febd62adea49e8cd7053f1",
+      "runs/iteration769-item-container-relation/person_inventory_container_resolver.txt": "fbe2678200dc883093baf5fa94d79ec5588e512b0a32aaf218570d301df008b0",
+      "runs/iteration769-item-container-relation/resolved_container_item_mutation.txt": "696f16ea83a2579d77a9b4e47f0fd933720a43a981132a89f79eb4708a8fee46",
+      "runs/iteration769-item-container-relation/container_resolver_raw_listing.txt": "5a63b6c0b8e268a30000d2a2f8cceec09eb5e3feab0d10eafb9e3c0657d9d262",
+      "runs/iteration769-item-container-relation/type2_actor_constructor.txt": "bbe08e158a971a436ba4cf7ff0805136fd4c2b796dd36cdb9f3b3bfd3d8d96a2",
+      "runs/iteration767-cscript-item-command/person_add_item_handler.txt": "15437b4dff47d53f7bfe7ab3909210a84de7cb08eff7c757e80550b9b7d2378a",
+      "runs/iteration768-item-object-serializer/type2_entity_writer_listing.txt": "e291ae77216a6f83c27a1311fc8bfde2e8ab81cf12b6788bb67b7e78cbdb0a55",
+      "runs/iteration768-item-object-serializer/type2_entity_reader_listing.txt": "f24096437d154b6b6f34874b71b97c4f768c6b1701a9c09cbde242231a74cb72"
+    },
+    "analysis_tools": {
+      "ListingAt.java": "f21df7ca58443ba660f225bd8ed355872d97624d333143cc0e8478c549814004",
+      "DispatchDump.java": "3d407aecb4c10f6ffde2e5dffa0e2f06d622960f5544cf2d1a9994021c9854e8"
+    },
+    "capture_script_hashes": {
+      "runs/iteration769-item-container-relation/capture.ps1": "b77f67b8d2fe3bb58ac2ed6973b390fa8f309cd1c9d8dc338b6dd2249185f0e8",
+      "runs/iteration769-item-container-relation/capture-context.ps1": "0e04243e9d673697e1de53baa82e74fe00384fdb986eca0a20f625bd8524ac2a"
+    },
+    "scope": "Read-only Ghidra analysis of the configured native Server.dll; no game process, runtime input, or binary mutation was used."
+  },
+  "pivot": {
+    "reason": "The field path is now grounded: a type2 actor's serialized +0x10 handle selects a separate item-container object. The unresolved contract is container/item persistence, not whether the container is the actor's own +0x0c/+0x10/+0x14 storage.",
+    "next": "Iteration770: Trace direct callers and lifecycle paths of the ID-to-container mapping to identify its insertion/removal and any writer/reader for the mapped container. Then follow the separate item-object registry/container entries toward the existing slot0 item-token positive control. Keep +0x10 as a handle, not the container payload; do not infer Hero/player ownership or UI semantics."
+  }
+}

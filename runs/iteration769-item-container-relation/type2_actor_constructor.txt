@@ -1,0 +1,272 @@
+﻿command: headless Server.dll -noanalysis -postScript DispatchDump.java 0x14018f7c
+INFO  Using log config file: jar:file:/C:/Users/serfe/AppData/Local/ghidra_12.1.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\application.log (LoggingInitialization)  
+INFO  Loading user preferences: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (939 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: SHA1PRNG (SecureRandomFactory)  
+INFO  Trust manager disabled, cacerts have not been set (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (2709 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (20 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BSim\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SystemEmulation\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\8051\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FunctionID\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PyGhidra\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SwiftDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BytePatterns\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FileFormats\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Decompiler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\DecompilerDependent\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\GnuDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PDB\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\WildcardAssembler\ghidra_scripts
+    C:\re\zlato2re\tools\ghidra
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Base\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\MicrosoftCodeAnalyzer\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\DATA\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\PIC\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\Atmel\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\JVM\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\VersionTracking\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger-rmi-trace\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger\ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Opening existing project: C:\re\zlato2re\runtime\ghidra_proj\srv_p3 (HeadlessAnalyzer)  
+INFO  Opening project: C:\re\zlato2re\runtime\ghidra_proj\srv_p3 (HeadlessProject)  
+INFO  REPORT: Processing project file: /Server.dll (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: DispatchDump.java '0x14018f7c'  (HeadlessAnalyzer)  
+INFO  SCRIPT: C:\re\zlato2re\tools\ghidra\DispatchDump.java (HeadlessAnalyzer)  
+INFO  DispatchDump.java> ### FUNCTION 14018f7c FUN_14018f7c body [[14018f7c, 1401947e]] size 1283 (GhidraScript)  
+INFO  DispatchDump.java> ### DECOMPILED C ### (GhidraScript)  
+INFO  DispatchDump.java> 
+undefined4 * __fastcall FUN_14018f7c(undefined4 *param_1)
+
+{
+  int iVar1;
+  undefined4 *puVar2;
+  void *local_10;
+  undefined1 *puStack_c;
+  undefined4 local_8;
+  
+  local_8 = 0xffffffff;
+  puStack_c = &LAB_140751f0;
+  local_10 = ExceptionList;
+  ExceptionList = &local_10;
+  FUN_14022368(param_1);
+  *param_1 = &PTR_FUN_1408e4a8;
+  param_1[0x195] = 0;
+  param_1[0x1a4] = 4;
+  param_1[0x1a3] = 0;
+  param_1[0x1a5] = 0;
+  param_1[0x1ae] = 0x42480000;
+  param_1[0x1ac] = 0xffffffff;
+  param_1[0x1b3] = 1;
+  param_1[0x1b1] = 5;
+  param_1[0x1b4] = 1;
+  param_1[0x1b6] = 0xffffffff;
+  param_1[0x1b7] = 0;
+  param_1[0x1b2] = 0x14;
+  param_1[0x1b8] = 0;
+  param_1[0x1b9] = 0;
+  iVar1 = 99;
+  do {
+    iVar1 = iVar1 + -1;
+  } while (iVar1 != 0);
+  param_1[0x347] = 99;
+  param_1[0x346] = 0;
+  param_1[0x348] = 0;
+  *(undefined1 *)(param_1 + 0x349) = 0;
+  puVar2 = param_1 + 0x38a;
+  iVar1 = 0x14;
+  do {
+    *puVar2 = 0;
+    puVar2[1] = 0;
+    puVar2 = puVar2 + 2;
+    iVar1 = iVar1 + -1;
+  } while (iVar1 != 0);
+  param_1[0x3d2] = 4;
+  param_1[0x3b2] = 0;
+  param_1[0x3b3] = 0x14;
+  param_1[0x3c8] = 0;
+  param_1[0x3c9] = 0x14;
+  param_1[0x3ca] = 0xffffffff;
+  param_1[0x3cc] = 0;
+  param_1[0x3d1] = 0;
+  param_1[0x3d3] = 0xffffffff;
+  param_1[0x3d4] = 0;
+  param_1[0x3d6] = 0;
+  param_1[0x3f7] = 0;
+  param_1[0x3f8] = 0;
+  param_1[0x3f9] = 0;
+  param_1[0x3fa] = 0;
+  param_1[0x3fb] = 0;
+  param_1[0x3fc] = 0;
+  param_1[0x3fd] = 0;
+  param_1[0x3fe] = 0;
+  param_1[0x3ff] = 0;
+  param_1[0x400] = 0;
+  param_1[0x401] = 0;
+  param_1[0x402] = 0;
+  param_1[0x403] = 0;
+  param_1[0x404] = 0;
+  param_1[0x405] = 0;
+  param_1[0x406] = 0;
+  param_1[0x407] = 0;
+  param_1[0x408] = 0;
+  param_1[0x409] = 0;
+  param_1[0x40a] = 0;
+  param_1[0x40b] = 0;
+  param_1[0x40c] = 0;
+  param_1[0x40d] = 0;
+  param_1[0x40e] = 0;
+  param_1[0x40f] = 0;
+  param_1[0x410] = 0;
+  param_1[0x411] = 0;
+  param_1[0x412] = 0;
+  param_1[0x413] = 0;
+  param_1[0x414] = 0;
+  param_1[0x415] = 0;
+  param_1[0x416] = 0;
+  param_1[0x417] = 0;
+  param_1[0x418] = 0;
+  param_1[0x419] = 0;
+  param_1[0x41a] = 0;
+  param_1[0x41b] = 0;
+  param_1[0x41c] = 0;
+  param_1[0x41d] = 0;
+  param_1[0x41e] = 0;
+  param_1[0x41f] = 0;
+  param_1[0x420] = 0;
+  param_1[0x421] = 0;
+  param_1[0x422] = 0;
+  param_1[0x423] = 0;
+  param_1[0x424] = 0;
+  param_1[0x425] = 0;
+  param_1[0x426] = 0;
+  param_1[0x427] = 0;
+  param_1[0x428] = 0;
+  param_1[0x429] = 0;
+  param_1[0x42a] = 0;
+  param_1[0x42b] = 0;
+  param_1[0x42c] = 0;
+  param_1[0x42d] = 0;
+  param_1[0x42e] = 0;
+  param_1[0x42f] = 0;
+  param_1[0x430] = 0;
+  param_1[0x431] = 0;
+  param_1[0x432] = 0;
+  param_1[0x433] = 0;
+  param_1[0x434] = 0;
+  param_1[0x435] = 0;
+  param_1[0x436] = 0;
+  param_1[0x437] = 0;
+  param_1[0x438] = 0;
+  param_1[0x439] = 0;
+  param_1[0x43a] = 0;
+  param_1[0x43b] = 0;
+  param_1[0x43c] = 0;
+  param_1[0x43d] = 0;
+  param_1[0x43e] = 0;
+  param_1[0x43f] = 0;
+  param_1[0x440] = 0;
+  param_1[0x441] = 0;
+  param_1[0x442] = 0;
+  param_1[0x427] = 0xffffffff;
+  param_1[0x42b] = 0xffffffff;
+  param_1[0x42c] = 0xffffffff;
+  param_1[0x42d] = 0xffffffff;
+  param_1[0x42e] = 0xffffffff;
+  param_1[0x42f] = 0xffffffff;
+  param_1[0x430] = 0xffffffff;
+  param_1[0x431] = 0xffffffff;
+  param_1[0x432] = 0xffffffff;
+  param_1[0x433] = 0xffffffff;
+  param_1[0x434] = 0xffffffff;
+  param_1[0x435] = 0xffffffff;
+  param_1[0x436] = 0xffffffff;
+  param_1[0x437] = 0xffffffff;
+  param_1[0x53d] = 0;
+  param_1[0x53e] = 0x32;
+  param_1[0x544] = 0;
+  param_1[0x546] = 0xffffffff;
+  param_1[0x547] = 0;
+  param_1[0x549] = 0;
+  *(undefined1 *)(param_1 + 0x54a) = 0;
+  param_1[0x997] = 0x100;
+  param_1[0x58b] = 0;
+  param_1[0x99a] = 4000;
+  param_1[0x58c] = 0;
+  param_1[0x58e] = 0;
+  param_1[0x996] = 0;
+  param_1[0x99b] = 18000;
+  param_1[0x99d] = 0;
+  param_1[0x99e] = 0;
+  param_1[0x99f] = 0;
+  param_1[0x99c] = 0xffffffff;
+  *(undefined1 *)(param_1 + 0x9a0) = 0;
+  param_1[0xa62] = 0;
+  param_1[0xa63] = 0;
+  param_1[0xa69] = 0;
+  *(undefined1 *)(param_1 + 0xa6a) = 0;
+  param_1[0xaab] = 0;
+  *(undefined1 *)(param_1 + 0xaac) = 0;
+  local_8 = 6;
+  param_1[0xaf1] = 1;
+  param_1[0xaed] = 0;
+  param_1[0x9e1] = 0xffffffff;
+  param_1[0xaee] = 0;
+  param_1[0xaf0] = 0;
+  param_1[0x3d7] = 0;
+  param_1[0x3d8] = 0;
+  param_1[0x3d9] = 0;
+  param_1[0x3da] = 0;
+  param_1[0x3db] = 0;
+  param_1[0x3dc] = 0;
+  param_1[0x3dd] = 0;
+  param_1[0x3de] = 0;
+  param_1[0x3df] = 0;
+  param_1[0x3e0] = 0;
+  param_1[0x3e1] = 0;
+  param_1[0x3e2] = 0;
+  param_1[0x3e3] = 0;
+  param_1[0x3e4] = 0;
+  param_1[0x3e5] = 0;
+  param_1[0x3e6] = 0;
+  param_1[999] = 0;
+  param_1[1000] = 0;
+  param_1[0x3e9] = 0;
+  param_1[0x3ea] = 0;
+  param_1[0x3eb] = 0;
+  param_1[0x3ec] = 0;
+  param_1[0x3ed] = 0;
+  param_1[0x3ee] = 0;
+  param_1[0x3ef] = 0;
+  param_1[0x3f0] = 0;
+  param_1[0x3f1] = 0;
+  param_1[0x3f2] = 0;
+  param_1[0x3f3] = 0;
+  param_1[0x3f4] = 0;
+  param_1[0x3f5] = 0;
+  param_1[0x3f6] = 0;
+  FUN_1401f814(param_1 + 0x9e2,(int)param_1);
+  param_1[5] = 2;
+  param_1[0x54] = 0;
+  param_1[0x590] = 0xffffffff;
+  param_1[0x55] = 0;
+  ExceptionList = local_10;
+  return param_1;
+}
+
+ (GhidraScript)  
+INFO  DispatchDump.java> ### STRING XREFS IN BODY ### (GhidraScript)  
+INFO  DispatchDump.java>   14018fa6  CALL 0x14022368   -> 14022368  "U┬Л├мj├┐h├ЮSd┬б" (GhidraScript)  
+INFO  DispatchDump.java>   14019033  JNZ 0x14019030   -> 14019030  "┬Г├А├┐u├╗├З┬Г
+" (GhidraScript)  
+INFO  DispatchDump.java>   14019075  JNZ 0x14019068   -> 14019068  "3├Т┬Й┬ЙQ┬Г├Б┬Г├Г├┐u├▒├З┬АH" (GhidraScript)  
+INFO  DispatchDump.java>   14019431  CALL 0x1401f814   -> 1401f814  "┬ЛT$3├А┬Й┬Б" (GhidraScript)  
+INFO  REPORT: Save succeeded for processed file: /Server.dll (HeadlessAnalyzer)  
+exit_code: 0
