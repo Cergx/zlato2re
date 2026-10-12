@@ -1,0 +1,81 @@
+{
+  "iteration": 835,
+  "title": "Observe native quest branch and visible journal-notice boundary",
+  "status": "NATIVE_VISIBLE_JOURNAL_NOTICE_OBSERVED; QUEST_STATE_AND_DRAIN_SEMANTICS_OPEN",
+  "missing_gameplay_contract": "Whether ordinary completion of Kotar's 0x31CA/0x3583 dialogue branch produces a player-visible quest/journal transition through pending quest-record processing, and what native UI evidence identifies it.",
+  "why_this_investigation_can_resolve_it": "A disposable, screenshot-gated native UI route selected the already-known terminal answer without debugger, memory reads, request injection, save injection, or recorded-state playback. The post-selection screen and hover tooltip directly test for a native-visible effect of this branch.",
+  "prior_evidence_reused": [
+    "evidence/product-iteration-765.json: existing UI route reaches phrase 0x31CA and reply 0x3583; static script/state effects remain unconfirmed at runtime.",
+    "evidence/product-iteration-772.json: static terminal script sequence includes main-quest flag/item and StorylineQuestEnable/StageEnable commands, but processing remains unresolved.",
+    "evidence/product-iteration-794.json: bounded deferred-request implementation, not proof of native ordinary-play drain timing."
+  ],
+  "method": {
+    "runtime": "Disposable runtime only; native process identity and GoldenLand foreground were gated before each mouse action; screenshots captured after each step. No INT3, debugger attach, process-memory read/write, injected request, or save-file injection.",
+    "route": "Fresh main-menu Play -> accept default character -> progress the known Kotar conversation with visible mouse replies and scroll arrow -> select replies through phrase 0x31CA, ending with reply 0x3583 -> inspect the resulting HUD and hover its small lower-left exclamation marker.",
+    "observation": "After selecting reply 0x3583, dialogue closed to the world/HUD and a small exclamation marker was visible. Hovering the marker displayed the Russian tooltip ‘Добавлена запись в журнал’ (‘Journal entry added’). This is a native-visible post-dialogue notification on the tested route.",
+    "uncertainty_reduced": "The branch has a native-visible journal-notice presentation after the terminal answer, beyond the prior static pending-record writer/handoff evidence. The observation identifies a UI effect but does not identify the underlying writer or record."
+  },
+  "fidelity_boundary": {
+    "recovered": "In this fresh native dialogue route, selecting reply 0x3583 closes dialogue and presents a journal-entry notification marker; hovering it yields the exact tooltip ‘Добавлена запись в журнал’.",
+    "not_proven": [
+      "That the server pending-record manager drain specifically caused this notification.",
+      "The journal entry's content, quest ID, quest stage, active/completed state, or repeat behavior.",
+      "Whether the preceding static item command granted an item to the live player.",
+      "Any save/load persistence effect: no native save was explicitly written during this run and the disposable capture reported no changed game artifacts.",
+      "Any calculated reimplementation behavior; no production game code changed."
+    ],
+    "implementation_decision": "Do not implement or claim quest execution from the notification alone. Preserve the UI observation as native evidence; diary content, state mutation and queue-to-notice causality remain unresolved."
+  },
+  "unexpected_ui_effect_and_safety": {
+    "event": "A subsequent click at client coordinate (23,606), intended to activate the hovered marker, produced a screenshot of a Windows Widgets overlay instead of the game surface.",
+    "response": "Stopped the disposable UI run immediately. No further input was sent to the unrelated overlay/application; do not repeat this coordinate. The overlay may remain open; no attempt was made to dismiss or manipulate it.",
+    "interpretation_limit": "This does not establish that the journal panel opened or that the click reached the journal marker."
+  },
+  "artifacts": {
+    "run_directory": "runs/iteration835-kotar-quest-execution/",
+    "runner": {
+      "path": "runs/iteration835-kotar-quest-execution/runner.py",
+      "sha256": "3427b7e6b1b8b25ef9e6a8ebe41fea7ba9e64725c2b9dd881fcdff307f78d338"
+    },
+    "manifest": {
+      "path": "runs/iteration835-kotar-quest-execution/manifest.json",
+      "sha256": "a27e7a2a5c7d36a13a031d781b9e687b09cf8c03ccf7f181533611e9708a9026",
+      "final_status": "STOPPED_CLEANLY",
+      "registry_restored": true,
+      "disposable_reset_after": true,
+      "cleanup_errors": null,
+      "game_artifacts": []
+    },
+    "screenshots": [
+      {
+        "path": "runs/iteration835-kotar-quest-execution/screenshots/step-014-drag-014.png",
+        "description": "Terminal phrase 0x31CA before answer selection.",
+        "sha256": "766a4f70d272a2aac5795d4096f2498a5e170ca819d7a86d6af91566027385eb"
+      },
+      {
+        "path": "runs/iteration835-kotar-quest-execution/screenshots/step-015-drag-015.png",
+        "description": "World/HUD after selecting answer 0x3583; notification marker visible.",
+        "sha256": "07adabefc17647b66701e9ec1100e52667709155a01f1764fc8d190e0693a4c1"
+      },
+      {
+        "path": "runs/iteration835-kotar-quest-execution/screenshots/step-016-hover-016.png",
+        "description": "Hover tooltip states ‘Добавлена запись в журнал’.",
+        "sha256": "bec8cf1210ff11a79b6394b47b7e36c42cf7864e67ac569164844912561a514e"
+      },
+      {
+        "path": "runs/iteration835-kotar-quest-execution/screenshots/step-017-drag-017.png",
+        "description": "Unexpected Windows Widgets overlay after the attempted marker click; not evidence of diary-panel behavior.",
+        "sha256": "26a89019750d7db6f8f898ae749496c85ea6545c37c92f8da0a175570bac1a37"
+      }
+    ]
+  },
+  "cleanup_and_verification": {
+    "owned_game_processes_after_run": [],
+    "registry_restored": true,
+    "disposable_baseline_reset_and_hashes_match": true,
+    "cleanup_errors": null,
+    "production_behavior_changed": false,
+    "evidence_verification": "Run manifest and decisive screenshot SHA-256 values recorded; evidence validator to run after ledger/state update."
+  },
+  "next_milestone": "Iteration 836 — recover a safe, confirmed native journal-panel action and inspect the actual entry through ordinary UI, connecting the ‘journal entry added’ notification to an observable record without reusing client coordinate (23,606). Resolve UI hit target/mapping before any click; compare only naturally written disposable save data if an in-game save route is confirmed. If the panel target cannot be established safely, pivot to the notification's concrete callback/data-writer path rather than another quest request inspector."
+}
