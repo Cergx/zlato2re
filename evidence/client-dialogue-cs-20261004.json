@@ -14222,14 +14222,33 @@
       "FUN_140357a4": "Bounds- and occupancy-checks a slot and returns the record pointer from world+0x1cf4+slot*4 or null.",
       "type2_use": "FUN_14017aa4 passes its actor+0x04 key to FUN_14026354 and uses FUN_140357a4 on the returned slot.",
       "target_action": "FUN_1401d598 stores a target object's +0x04 key at caller+0x2660 and queues an action; this is not a damage/HP write.",
-      "lifecycle_caveat": "A movement callback path stores actor+0x04 in a new type8 object+0x10 and clears actor+0x04 to -1. Runtime equality to Client entity ID3 and exact lifecycle semantics remain unproven."
+      "lifecycle_caveat": "A movement callback path stores actor+0x04 in a new type8 object+0x10 and clears actor+0x04 to -1; lifetime semantics remain unresolved. Iteration809 separately measured Client ID3 == Server type2 actor+0x04 in one loaded RL_5 snapshot."
     },
     "limits": [
-      "No Client ID3-to-Server key equality sampled; Iteration755's ID1 player join is a scoped positive control only.",
+      "Iteration809's same-process baseline joined Client ID3 to Server actor key 3, but its world+0x1cf4 key lookup had no ID3 record; this is scoped to that loaded scene.",
       "No per-instance HP/current/max-health, hostility, attackability, or death offset identified.",
       "The Ghost Guard .inf HP 109 value remains a template value only; no attack or combat implementation occurred."
     ],
     "analysis": "Existing Server Ghidra project, -noanalysis. Vtable entries at 0x1408e4b0/0x1408e4b8/0x1408e4c4 were used as function-entry anchors. Trace hashes and full query inventory are in product-iteration-808.json.",
-    "runtime": "No GoldenLand/DXWnd launch, attach, input, or instrumentation."
+    "runtime": "Iteration808 had no runtime; the Iteration809 same-process Client/Server identity capture and bounded lookup result are recorded separately in evidence/product-iteration-809.json."
+  },
+  "RUNTIME_ITERATION809_ACTOR_ID_JOIN": {
+    "classification": "RUNTIME_IDENTITY_JOIN_RECOVERED_TARGET_RECORD_ABSENT",
+    "iteration": 809,
+    "product_evidence": "evidence/product-iteration-809.json",
+    "run": "runs/iteration809-id3-server-join",
+    "same_process_join": {
+      "client": "ID3, resource L0.M14_Ghost_Guard, name Илон, resource key 126.",
+      "server": "Server type2 actor vtable 0x1408e4a8, actor+0x04=3, class mask flags&0x3e==2; exact same-process numeric ID equality.",
+      "control": "The bounded ReadProcessMemory scan implementing the recovered lookup predicate found exactly one occupied world+0x1cf4 record for Client/Server actor key 1 (slot 0, first dword 1); the native lookup was not directly invoked.",
+      "target_lookup": "The same bounded scan found no occupied world+0x1cf4 entry with first dword 3 in the sampled RL_5 slot1 scene; this does not generalize to other scenes or actor lifetimes."
+    },
+    "runtime_safety": "ReadProcessMemory only; no debugger or code instrumentation; target/movement input suppressed. Owned game/DXWnd were terminated, HKCU restored, disposable reset verified baseline hashes/external_writes=false, immutable roots unchanged, no owned orphans.",
+    "limits": [
+      "One loaded scene snapshot only.",
+      "No target HP/status accessor or writer recovered; raw record dword +0x220 remains unclassified.",
+      "No attack, damage, loot, or death behavior executed or implemented."
+    ],
+    "next": "Iteration810 traces Server type2 actor state accessors/writers/serialization using the exact ID3 actor identity; no attack until a per-instance health/status contract is grounded."
   }
 }

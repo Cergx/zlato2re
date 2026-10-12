@@ -1,0 +1,113 @@
+{
+  "iteration": 809,
+  "status": "RUNTIME_IDENTITY_JOIN_RECOVERED_TARGET_RECORD_ABSENT",
+  "milestone": "In an authorized disposable RL_5 slot1 baseline, join Client entity ID3 to a live Server type2 actor by exact actor+0x04 equality, then evaluate the recovered Server world-record lookup with ID1 as a positive control.",
+  "native_runtime": {
+    "run_dir": "runs/iteration809-id3-server-join",
+    "harness": {
+      "path": "runs/iteration809-id3-server-join/observe_server_identity.py",
+      "sha256": "1399e029fec6c5feee41b2317d8a389f5e84d903956b5c1f1f4961a2f84184a5",
+      "source_observer": "runs/movement-slot1-fields/observe.py",
+      "source_observer_sha256": "c3e9c3a8aabd7ee0bbce7df358b338e8fd43f361cdef6563c59596c35804904d",
+      "base_harness": "runs/iteration671-slot1move/slot1move.py",
+      "base_harness_sha256": "2c1924cc6ae8012dee298157289a4500d20a1967ab29552d9a7de3872c4ca35b"
+    },
+    "game_process": {
+      "pid": 12456,
+      "path": "runtime/disposable/work/game/GoldenLand.exe",
+      "dxwnd_pid": 25004,
+      "dxwnd_path": "runtime/disposable/work/dxwnd/dxwnd.exe",
+      "window_class": "GX-Class",
+      "window_size": [1024, 768]
+    },
+    "capture_phase": "post-slot1-load baseline; before the optional ground click",
+    "game_input": "Mouse UI interactions opened the load menu, selected slot1, and activated load. The optional ground click and all target/combat input were suppressed; no movement result is claimed.",
+    "module_identity": {
+      "client_dll_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+      "client_base": "0x12000000",
+      "server_dll_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+      "server_base": "0x14000000",
+      "server_image_size": 638976,
+      "loaded_server_path": "runtime/disposable/work/game/Server.dll"
+    },
+    "read_method": "ReadProcessMemory only (OpenProcess 0x410); no debugger attach, INT3, hardware watch, process memory write, or gameplay target input.",
+    "cleanup": {
+      "runtime_status": "COMPLETED_BASELINE_NO_GROUND_INPUT",
+      "cleanup_ok": true,
+      "owned_game_terminated": true,
+      "owned_dxwnd_terminated": true,
+      "owned_orphans_absent": true,
+      "hkcu_restored": true,
+      "disposable_reset": true,
+      "baseline_hashes_match": true,
+      "external_writes": false,
+      "immutable_roots_unchanged": true,
+      "registry_restore_errors": [],
+      "runtime_errors": []
+    }
+  },
+  "captured_artifacts": {
+    "identity_sample": {
+      "path": "runs/iteration809-id3-server-join/identity-sample.json",
+      "sha256": "9a11b20ef697065cc6a663afe94d3eeb52bfe9e945271b3d00eecad5786cc46c"
+    },
+    "baseline_gate": {
+      "path": "runs/iteration809-id3-server-join/baseline-gate.json",
+      "sha256": "5cd0963312f87bdc48197b2f1f3cf85cc5511f7488e27769ad947457974e0222"
+    },
+    "baseline_screenshot": {
+      "path": "runs/iteration809-id3-server-join/screenshots/baseline-before-ground-step.png",
+      "sha256": "63bc48683ea85470bc17efe66b569f8c2f85ae7adbb59689ca0b5d4a7d4bcca1"
+    },
+    "runtime_manifest": {
+      "path": "runs/iteration809-id3-server-join/runtime-observation.json",
+      "sha256": "3a426cd86f8a19064e2829f405e46097506ed04317a182349844d8eccbdf6364"
+    }
+  },
+  "recovered_contracts": {
+    "client_to_server_actor_identity": {
+      "client_entity": {
+        "id": 3,
+        "resource": "L0.M14_Ghost_Guard",
+        "name": "Илон",
+        "resource_key": 126,
+        "position": [810, 789],
+        "grid": [67, 87]
+      },
+      "server_actor": {
+        "object": "0x10374fb0",
+        "object_table_slot": 3,
+        "vtable": "0x1408e4a8",
+        "actor_plus_0x04": 3,
+        "flags_plus_0x14": 66,
+        "class_mask": "flags & 0x3e == 2"
+      },
+      "result": "Exact same-process Client entity ID3 == Server type2 actor+0x04 key3 in this loaded slot1 baseline."
+    },
+    "lookup_positive_control_and_target": {
+      "static_contract": "FUN_14026354(world,key) searches occupied slots in world+0x1cf4 comparing each record's first dword; FUN_140357a4 bounds/occupancy-checks the selected slot and returns its record pointer.",
+      "runtime_method": "A bounded ReadProcessMemory scan of all active slots applied that recovered key predicate; the native functions themselves were not called.",
+      "runtime_manager": "Server.dll DAT_14088DC4 pointed to world/manager 0x4143e88.",
+      "actor_table": "world+0x2564 table, bitmap root at +0x2568, slot count at +0x256c; 256 slots observed. Vtable 0x1408e4a8 plus class mask selected Server type2 actors.",
+      "record_table": "world+0x1cf4 table, bitmap root at +0x1cf8, slot count at +0x1cfc; 8 slots observed.",
+      "id1_positive_control": "Client ID1 joined to a Server type2 actor with actor+0x04=1; the bounded scan found exactly one occupied record matching the recovered predicate (slot 0, record first dword 1).",
+      "id3_target_result": "Client ID3 joined to a Server type2 actor with actor+0x04=3; the bounded scan of all occupied world+0x1cf4 entries found no record whose first dword equals 3. The recovered lookup contract therefore has no target record to return in this loaded scene."
+    }
+  },
+  "unresolved": {
+    "target_record": "No ID3 record was present in the world+0x1cf4 lookup table in this baseline; do not treat the ID1 positive-control record as the target record.",
+    "health_status_semantics": "No HP/current-health/max-health, hostile, attackable, dead-state, or damage field/accessor was recovered. The raw record dword at +0x220 from the ID1 control is unclassified; it is not a health claim.",
+    "combat": "No attack or target input, damage transition, loot, or death behavior was executed or implemented.",
+    "scope": "This is one loaded RL_5 slot1 runtime snapshot. The exact ID equality and absent record are not generalized to other scenes or actor lifetimes."
+  },
+  "implementation": {
+    "production_gameplay_behavior_added": false,
+    "reason": "The target actor identity is now joined, but the bounded runtime scan applying the recovered key predicate found no ID3 record and no grounded per-instance health/status accessor or writer. No substitute or fabricated combat semantics were added."
+  },
+  "verification": {
+    "runtime_capture": "The native run reached the screenshot-gated slot1-loaded baseline and captured Client and Server tables from the same PID. Server.dll path, SHA-256, preferred base, and image size matched the disposable module identity. The ID1 positive-control scan found one matching record; the ID3 scan found none. The native lookup functions were not directly invoked.",
+    "safety_cleanup": "Manifest cleanup passed: owned GoldenLand/DXWnd stopped, HKCU restored without errors, disposable reset returned reset=true/baseline_hashes_match=true/external_writes=false, all configured immutable-root fingerprints matched, no owned orphans remained, no debugger or code instrumentation was used.",
+    "changed_surface": "Research/evidence only; no production implementation files changed. The optional ground click was suppressed, so no movement/combat result is claimed."
+  },
+  "next": "Iteration810: pivot from the sparse world+0x1cf4 lookup to Server type2 actor state access. Using the exact ID3 actor vtable/object identity established here, recover bounded field readers/writers/serialization consumers that can distinguish per-instance HP or status; do not attack or assign semantics until a field is grounded by a native accessor/writer and independent evidence."
+}
