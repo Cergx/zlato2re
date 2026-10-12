@@ -14580,5 +14580,11 @@
       ],
       "runtime": "None; no owned native runtime or instrumentation was started."
     }
+  },
+  "RUNTIME_ITERATION820_COMBAT_EVENT_CONSUMER": {
+    "iteration": 820,
+    "status": "STATIC_EVENT_LIFE_AND_POST_MUTATION_CONTRACT_RECOVERED",
+    "product": "evidence/product-iteration-820.json",
+    "production_changes": false
   }
 }

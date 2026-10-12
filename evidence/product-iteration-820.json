@@ -1,0 +1,75 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 820,
+  "title": "Calculated event consumer mutates current actor LIFE and follows with a keyed state update",
+  "status": "STATIC_EVENT_LIFE_AND_POST_MUTATION_CONTRACT_RECOVERED",
+  "milestone": "Trace the consumer of the calculated source-target event from FUN_1401bbcc/FUN_14055c58 into the joined live actor LIFE field and recover its post-change follow-up.",
+  "missing_gameplay_contract": "What state transition does the native Server apply when the calculated source-target event reaches its receiver, and what follows the LIFE mutation?",
+  "investigation_rationale": "The prior provider and producer traces already establish an event output and a type2 target actor. The most direct path to an implementable combat contract was to follow the actual event record through FUN_1401ccac, then decode the common post-setter call by its exact receiver key instead of expanding coordinate-like fields or rescanning Client owner records.",
+  "uncertainty_reduced": [
+    "The direct event consumer FUN_1401ccac copies the five event dwords into receiver fields +0x69c..+0x6ac. On the event[2]&0x400 branch, it derives a proposed LIFE value by subtracting event[3] from the receiver's current LIFE at +0x14fc and passes that proposal to FUN_14019674. This confirms an event-gated current-instance LIFE update route, not a universal damage rule; the other guarded branches remain distinct.",
+    "The three LIFE-setter call paths at 0x1401ceda, 0x1401cef1, and 0x1401cf08 join at 0x1401cf0d. The joined path obtains the receiver actor's +0x04 key, loads the Server context global 0x14088e00 into ECX, and calls FUN_14054ee4 at 0x1401cf19. The callback key is the receiver actor key, not event[0] or a Client entity ID.",
+    "FUN_14054ee4 resolves the passed key through the occupied world table, requires a live type2 actor, and calls FUN_1400c280 with two zero-initialized output dwords. If that helper succeeds and its second output is signed-less than its first, the function submits the second output to the same LIFE setter. It then calls FUN_1400c1fc with the output pair; on success, a second comparison can write the actor's +0x1500 field and clamp it to zero when the first output is negative.",
+    "Existing named-field evidence identifies +0x14fc as LIFE and +0x1500 as ENERGY, and the LIFE setter's signed decrease gate was previously recovered. The callback therefore performs a concrete conditional post-event LIFE/ENERGY update, while the meanings of the two helper outputs and the conditions they encode remain unresolved."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "production_changes": false,
+  "contracts": {
+    "event_input": {
+      "consumer": "FUN_1401ccac at 0x1401ccac",
+      "event_record": "five dwords copied to receiver+0x69c through receiver+0x6ac",
+      "bounded_life_branch": "event[2]&0x400 gates a path that subtracts event[3] from current receiver LIFE+0x14fc and submits the result to FUN_14019674",
+      "limits": "Flag meanings, event generation, magnitude formula, branch conditions, producer-to-input-action causality, and all secondary effects remain unresolved."
+    },
+    "post_life_follow_up": {
+      "callsite": "0x1401cf19",
+      "function": "FUN_14054ee4",
+      "context_ecx": "Server context global 0x14088e00",
+      "key_argument": "receiver actor+0x04",
+      "type_gate": "world-table lookup must find an occupied entry whose object discriminator satisfies (actor+0x14 & 0x3e)==2",
+      "conditional_writes": [
+        "FUN_1400c280 output pair may be applied to LIFE through FUN_14019674 when output[-4] is signed-less-than output[-8]",
+        "FUN_1400c1fc output pair may write ENERGY+0x1500 when output[-8] exceeds output[-4]; a negative output[-8] selects a zero clamp"
+      ],
+      "limits": "The names, semantics, and source data of FUN_1400c280/FUN_1400c1fc outputs are not recovered; the helper is not claimed to implement death, loot, hostility, or a complete combat result."
+    }
+  },
+  "verification": {
+    "method": "Read-only review of the existing full Server.dll disassembly, cross-checked against prior event-producer and LIFE-setter evidence; independently checked raw call/store bytes through the PE section map against the configured authoritative_zlato2 Server.dll (SHA-256 418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837).",
+    "section_mapped_byte_check": {
+      "image_base": "0x14000000",
+      "calls": {
+        "0x1401cf19": "0x14054ee4",
+        "0x14054f8f": "0x1400c280",
+        "0x14054fa3": "0x14019674",
+        "0x14054fb7": "0x1400c1fc"
+      },
+      "writes": {
+        "0x14054fca_actor_plus_0x1500": "89 83 00 15 00 00",
+        "0x14054fd4_actor_plus_0x1500_zero_clamp": "c7 83 00 15 00 00 00 00 00 00"
+      },
+      "result": "PASS"
+    },
+    "positive_controls": [
+      "At 0x1401cf19 the mapped instruction calls 0x14054ee4; preceding instructions push [receiver+4] and load 0x14088e00 as ECX.",
+      "Inside FUN_14054ee4 the mapped calls at 0x14054f8f, 0x14054fa3, and 0x14054fb7 target FUN_1400c280, FUN_14019674, and FUN_1400c1fc respectively.",
+      "The same callback contains conditional writes to actor+0x1500 at 0x14054fca and its zero clamp at 0x14054fd4; the named LIFE/ENERGY field identity and LIFE setter gate are independently recorded in evidence/product-iteration-811.json."
+    ],
+    "evidence_sources": [
+      "evidence/native-server-full-disassembly-20260916.txt:36357-36376",
+      "evidence/native-server-full-disassembly-20260916.txt:105415-105510",
+      "evidence/product-iteration-811.json",
+      "evidence/product-iteration-812.json",
+      "evidence/product-iteration-819.json"
+    ],
+    "runtime": "None; no game process, input, debugger, or instrumentation was started."
+  },
+  "remaining_limits": [
+    "The meanings of event[2] bits and the calculation producing event[3] are not recovered; this path cannot support a general combat formula.",
+    "FUN_1400c280 and FUN_1400c1fc output semantics and their backing data are unresolved; the follow-up writes are conditional but not a named game rule.",
+    "The Client target descriptor to Server event/action transport, accepted attack input, hostility/attackability, and a native-observed target LIFE transition remain open.",
+    "No death-state, loot, trade, quest, save/load delta, or integrated combat behavior was implemented or observed."
+  ],
+  "next": "Iteration821: pivot to the proven host CScript opcode-3 path. Trace Server handler FUN_140294a0 from its actual script-entry index and staged parser values into a concrete state/queue consumer; implement one supported script effect only if the input, mutation, and observing consumer close end-to-end. Do not build another request inspector or infer semantics from the opcode number.",
+  "cleanup": "No native runtime, debugger, breakpoint, or other instrumentation was started; no owned process cleanup was required."
+}
