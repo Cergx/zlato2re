@@ -3,14 +3,15 @@
 Mode: `USER_AWAY_RUNTIME_ALLOWED` - **the user has left the computer.** Full runtime permissions from `AUTONOMOUS_RE_LOOP.md` now apply: GoldenLand/DXWnd may be launched, foreground may be acquired, keyboard/mouse input may be sent, Ghidra/debuggers/probes may be used, screenshots may be taken, Procmon may be used when it has real information value, reversible process-memory instrumentation is permitted, and experiment-owned processes may be terminated **only after ownership is verified**. **Safety boundaries are unchanged: current `project_root` is `C:\re\zlato2re`; machine-local inputs resolve through `automation.host_paths` from ignored `local/host.json`; configured `authoritative_zlato2` and `authoritative_dxwnd` are IMMUTABLE; configured `legacy_zlato2` is STRICTLY READ-ONLY; runtime changes belong only in `runtime/disposable/work`. Old paths `G:\ws\zlato2re`, `G:\ws\zlato2`, `E:\Games\zlato2`, `E:\Games\zlato22`, and `E:\Games\dxwnd` are historical source-machine provenance only. Machine-specific paths appearing in dated findings below are historical; use the host config for current paths. No UAC bypass or security-policy change; no persistence/autostart/scheduled tasks; do not interact with unexpected security prompts; runtime patches must be reversible with cleanup verified.** **Do NOT perform runtime work merely because it is now permitted - choose static or dynamic per iteration by expected information gain.**
 Standing authorization: `CONTINUOUS_PROJECT_WORK_ALLOWED` — the user authorizes routine research, implementation, verification and coherent local commits until explicit pause or revocation. This supersedes temporary one-milestone, batch-limit and fresh-authorization restrictions; repeated loop invocations continue the same authorization and do not reset progress or failure history. Do not start `/loop` automatically.
 
-Iteration: 781
+Iteration: 794
 
-Last completed: **Iteration781: research-only CScript/audio boundary and pivot.** The six supported Kotar dialogue inputs return identical keys for `Kotar_povtor=0,1,3,6`; the remaining six equality nodes are nested under unsupported tag-2 control. All ten configured saves fail closed outside the current evaluator subset. The registered `D_PlaySound` handler stores a suffix-stripped string at context+0x1BC; the full Server.dll disassembly shows no direct read of that field. No playback, code change, or native runtime is claimed. Evidence: `evidence/product-iteration-781.json`; prior iterations 776-780 remain documented in their product evidence.
- 
- 
+Last completed: **Iteration793: screenshot-gated disposable native slot0/L1_3 load matched the independent frame (gray MAD 0.047). One DOWN scan-code down/up pair, followed by four seconds of settling, left both disjoint registered camera origins unchanged at (2840,260)/(2844,256). The source-backed P618 coordinate candidate remained (472,766), below gameplay, so no hover or actor click occurred. No native name, dialogue or quest-effect claim. Cleanup CLEANED, HKCU restored, baseline hashes match, no remaining owned processes. Evidence/product-iteration-793.json. Close this keyboard-pan route; pivot to the quest callback downstream consumer.**
+
+
 Prior turn: **the game uses DirectInput 7** (DI8 prefix `31 08 79 bf` absent from both `GoldenLand.exe` and `dinput.dll`); the two GUIDs it uses are **vtable-call arguments, not the creation REFIID**. Every WS2_32 import has live call sites: `socket(AF_INET=2, SOCK_DGRAM=2, IPPROTO_UDP=0x11)`, `bind` with `sin_family=AF_INET`, `recvfrom` into a **1024-byte** buffer, `sendto` in a flush loop, `WSAStartup(0x101)` (MAKEWORD(1,1), WinSock 1.1), and error handling on **`WSAEWOULDBLOCK` (10035)** and **`WSAENETDOWN` (10049)**. A **2-entry socket table** at `0x47D908` is closed on shutdown. Evidence: `evidence/host-udp-subsystem-20261003.json`.
- 
-Current NEXT: **Iteration782: trace the `D_PlaySound` context field across the Server/host/Client boundary for an independently evidenced playback consumer. Do not repeat the Server.dll setter-only scan; use a different module/API route, and pivot to another playable-spine behavior if no concrete consumer appears. Implement audio only when consumer, resource-key mapping, and timing are grounded.**
+
+
+Current NEXT: **Iteration794: recover the downstream consumer of RS_QuestComplete's helper 0x140591B8 after its eight-dword struct copy, using the existing analyzed Server.dll headless project and section-mapped instruction verification. Establish actual return values, quest-reference lookup and state mutations/dispatch conditions before integrating any supported behavior. Do not replay the completed registry/callback chain, retry instantaneous keyboard camera input, guess quest effects from resource names, or expand broad inventories.**
 
 Previous milestone (iteration 578, retained): **Implemented incoming type-12 dialogue presentation lifecycle, not Server VM execution.** Direct program-scoped MCP disassembly and hash-validated section-mapped Capstone confirm `0x120A0F9C` compares incoming ID against `this+0x4BC`; unchanged ID writes the cache to `+0x4C0` and returns; changed ID updates `+0x4BC` then `+0x4C0` before full-dword phrase/count tests. Changed zero/zero calls clear and returns before phrase lookup. `interaction.DialoguePresentation` implements this one-scope cache/visible-content contract. Iteration765 removed the manually injected CLEAR button and now feeds the separate record ID7 fixture only after selected reply `0x3583`; this is a record-backed presentation transition, not native callback, VM, or quest-state execution. Native cache initialization/reset and cross-object scope remain UNKNOWN.
 
@@ -35,11 +36,11 @@ Decided-so-far save grammar (do not re-derive): 104-byte header + `BT_SCRN` worl
 # Autonomous RE state
 
 Mutable working state. Rewritten freely as research advances. Companion to `AUTONOMOUS_RE_LOOP.md` (stable charter — do not put plan detail there).
-Last updated: 2026-10-13 (iteration 781)
+Last updated: 2026-10-13 (iteration 794 in progress)
 
 ## Current objective
 
-Iteration781 found no selectable output difference from the tested `Kotar_povtor` values, and the ten native saves remain outside the current CScript evaluator's supported subset. Static Server.dll evidence bounds `D_PlaySound` to a handler that copies an OGG stem minus its extension into context+0x1BC; actual playback and any cross-module consumer remain unresolved. Iteration782 traces that consumer boundary through a different module/API route, then pivots if no implementable audio contract is found. See `evidence/product-iteration-781.json`.
+Iteration794 pivots from several source/capture milestones without gameplay implementation to the known quest callback's unresolved downstream consumer. Recover a concrete state/effect contract that can connect scripted quest execution to the integrated playable build. P618's L1_3 source ownership remains recovered; native reachability/name/dialogue remain unobserved. Full end-to-end gameplay remains incomplete.
 
 ## Current best understanding
 

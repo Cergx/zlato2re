@@ -1,0 +1,66 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 791,
+  "status": "TARGET_PERSON_SCRIPT_NOT_IN_L1_1_INHABITANT_POPULATION",
+  "milestone": "Test whether the exact target compiled dialogue is joined to an L1_1 person by the established SEF/SDB reader, existing person-resource path, compiled dialogue stem index, and level AddPerson parser.",
+  "contract": {
+    "inputs": {
+      "resolution": "automation.host_paths.resolve_host_path('pak_data_dir', must_exist=True)",
+      "archives": ["configured pak_data_dir/levels.pak (read-only)", "configured pak_data_dir/scripts.pak (read-only)"],
+      "target_dialogue": "scripts\\dialogs\\l1_1\\l1.p618_svet_1zav.d618.age.cs"
+    },
+    "exact_person_stem_join": {
+      "target_normalized_stem": "l1.p618_svet_1zav",
+      "person_script": "scripts\\persons\\l1.p618_svet_1zav.scr",
+      "person_script_exists": true,
+      "compiled_dialogue_index_keys": ["scripts\\dialogs\\l1_1\\l1.p618_svet_1zav.d618.age.cs"],
+      "same_stem_record_count": 1,
+      "same_stem_node_count": 523,
+      "meaning": "The target .cs shares the exact stem used by a person-script key; this is a data association and does not prove the person is loaded in L1_1 or that the UI presents this resource."
+    },
+    "l1_1_population": {
+      "SEF_SDB_inhabitant_count": 16,
+      "person_scripts_found_for_these_rows": 16,
+      "direct_SEF_dialogue_or_person_resource_matches": 0,
+      "L1_1_init_core_keys": ["levels\\single\\l1_1\\scripts\\init.scr", "levels\\single\\l1_1\\scripts\\core.scr"],
+      "L1_1_init_core_read_errors": [],
+      "RS_AddPerson_parser_records": 0,
+      "target_person_resource_in_script_spawn_records": 0,
+      "RS_StartDialog_calls_in_exact_target_person_scr_pattern": 0
+    },
+    "positive_controls": {
+      "L1_1_inhabitant_records": 16,
+      "known_L1_3_Kotar_inhabitant_resolved": 1,
+      "target_dialogue_archive_and_index_presence": true,
+      "target_person_script_presence": true
+    },
+    "other_level_RS_StartDialog_calls": {
+      "calls_found_across_levels_pak": 11,
+      "calls_with_L1_1_source_path": 0,
+      "calls_resolved_to_target_by_current_DialogueResolver": 0,
+      "qualification": "The current resolver returned null for all 11 keys in this probe; because the comparison did not resolve any calls, this call table is not used to claim the target is unreachable."
+    }
+  },
+  "interpretation": {
+    "supported": [
+      "L1_1's 16 SEF/SDB inhabitants do not include the P618 target resource by exact normalized resource or scr_dialog stem.",
+      "The same-stem target person .scr key exists and the dialogue index contains the target compiled .cs under that stem.",
+      "The exact L1_1 init/core resources load without parser errors but produce no RS_AddPerson records; they therefore provide no dynamic person record for P618 in this parser path."
+    ],
+    "unresolved": [
+      "The same-stem person-script/dialogue association does not identify a live visible actor; the scene screenshot's characters have no identity-to-pixel correspondence.",
+      "Whether the target P618 person is conditionally spawned, linked through another script command, or reachable from some other state is not answered by this L1_1-only source join.",
+      "No native interaction or dialogue was attempted, and RS_QuestComplete semantics remain unknown."
+    ],
+    "scope_guard": "Static, targeted archive cross-reference only. Do not pick a visible character or treat the target .cs as a proven reachable L1_1 interaction."
+  },
+  "reproducibility": {
+    "script": "runs/iteration791-l1_1-target-join.py",
+    "initial_SEF_only_result": "SUPERSEDED scratch output: runs/iteration791-l1_1-target-join/join-result.json used filename splitext on extensionless dotted person IDs. Use expanded_result after the identifier-safe correction.",
+    "expanded_result": "runs/iteration791-l1_1-target-join/join-result-expanded.json",
+    "methods": ["replay.sef_text.level_inhabitants", "replay.interaction.build_index", "replay.interaction.person_dialogues", "replay.dialogue_key.DialogueResolver", "replay.scene_render.Scene.add_persons_from_script"],
+    "execution_note": "Missing Pak import and stale variable name were corrected before execution. Iteration792 then exposed filename splitext truncating extensionless dotted person IDs; iteration791's scratch matcher was corrected to retain the semantic dot and rerun. The L1_1-scoped no-match result remained unchanged. The corrected expanded_result is authoritative."
+  },
+  "production_code": "None. The evidence narrows the target's scene association but does not support native interaction or quest behavior.",
+  "next": "Iteration 792: perform a targeted, corpus-wide search for the exact P618 person resource stem in level .sef/.scr source members, using the existing resource parsers and a known positive control such as L1_3.P1_Kotar. Include both single and multiplayer script trees, count resources scanned, print literal keys/paths, and do not infer a global negative if the control fails or any candidate input is missing. This may locate a scene/spawn owner; if no relevant context is found, pivot to a different gameplay subsystem."
+}

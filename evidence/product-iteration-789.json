@@ -1,0 +1,80 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 789,
+  "status": "NATIVE_SLOT5_LOAD_CONFIRMED_SCENE_ID_OPEN",
+  "milestone": "Confirm that the structurally matched read-only baseline slot5 can be selected and loaded by the native game, and preserve an independent post-load scene observation without speculative interaction.",
+  "contract": {
+    "input_source": "runtime/disposable/base/game/Saves/slot5.sav, read-only baseline copied by the disposable runtime harness into runtime/disposable/work",
+    "native_build": {
+      "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+      "goldenland_sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+      "client_dll_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+      "client_window": "GX-Class, 1024x768, foreground verified"
+    },
+    "selection_gate": {
+      "method": "Predeclared green-outline image gate calibrated against manually reviewed positive and negative screenshots",
+      "selected_slot5_bottom_border_green_pixels": 302,
+      "wrong_slot0_bottom_border_green_pixels": 0,
+      "slot5_text_band_dark_pixels": 3563,
+      "thresholds": {
+        "slot5_green_min": 250,
+        "slot0_green_max": 50,
+        "slot5_text_band_dark_min": 100
+      },
+      "selected_frame": "runs/iteration789-slot5-load-03/screenshots/step-002-slot5_selected.png",
+      "selected_frame_sha256": "346e495d1a288f7c5cf71b3f3200769485eb30b5bf66a0249e3a21d47e6bc430",
+      "preview_text_observed": "Вход в Светлоград"
+    },
+    "load_transition": {
+      "input": "One left-button drag/click at client (618,693) on the selected slot's load control",
+      "post_frame": "runs/iteration789-slot5-load-03/screenshots/step-003-loaded_candidate.png",
+      "post_frame_sha256": "47b91f4b544e0f029296e8446971f5c63064c5c30bdbda4eb89cb4ddf681a29c",
+      "client_pixels_changed_ratio": 0.999674,
+      "distinct_colors_sampled": 2205,
+      "interpretation": "A populated in-game world scene is visible after the native load action; this confirms slot5 is loadable and does not identify the exact level resource."
+    },
+    "post_load_observation": {
+      "frames": [
+        {
+          "path": "runs/iteration789-slot5-load-03/screenshots/post-load-observe-00.png",
+          "sha256": "a2c9c090abbd990b0f2c03e96aebba5ac730e7e4d28564dd9c33d684a8a246c9",
+          "elapsed_s": 2.0
+        },
+        {
+          "path": "runs/iteration789-slot5-load-03/screenshots/post-load-observe-01.png",
+          "sha256": "d06f8f198845c0e33d2214a234cf88771c1575a4f1fa68ba96f3355b2800c2b6",
+          "elapsed_s": 4.0
+        },
+        {
+          "path": "runs/iteration789-slot5-load-03/screenshots/post-load-observe-02.png",
+          "sha256": "9105110af3783b334586989e77526697e7d69ea25b3b0ca33b3220c10fca058f",
+          "elapsed_s": 6.0
+        }
+      ],
+      "visual_observation": "All three frames show the same outdoor play area with a raised wooden platform, cobbled path, striped tent/crates, minimap, HUD, and several visible characters; character positions differ slightly across frames. The bottom status line reads 'Выход из города' (Exit from city).",
+      "stop_rule": "Three post-activation observations completed within the predeclared time bound; no input was sent after the load action."
+    }
+  },
+  "interpretation": {
+    "proven_native": [
+      "The baseline slot5 row was selected by an image gate that passed its calibrated positive/negative controls.",
+      "Activating the selected row transitioned from the load menu to an in-game world scene, confirmed by the saved frame and three independent later captures.",
+      "The run used the disposable GoldenLand and Client.dll binaries; cleanup restored HKCU, reset runtime/disposable/work with baseline hashes matching, recorded no external writes, and left no experiment-owned processes."
+    ],
+    "unresolved": [
+      "The exact native scene/level resource identity remains unproven. The earlier save-browser structural candidate L1_1 is not promoted by this screenshot alone.",
+      "The preview text 'Вход в Светлоград' and in-game status text 'Выход из города' are preserved as visible UI strings, but their relationship does not establish an internal scene ID.",
+      "The target compiled resource scripts\\dialogs\\l1_1\\l1.p618_svet_1zav.d618.age.cs is not proven reachable from this loaded state; no character interaction was attempted."
+    ],
+    "scope_guard": "This is native start/load evidence only. It does not establish movement, exit/travel, NPC identity, quest state, RS_QuestComplete behavior, or player-visible quest semantics."
+  },
+  "reproducibility": {
+    "run": "runs/iteration789-slot5-load-03/",
+    "manifest": "runs/iteration789-slot5-load-03/manifest.json",
+    "controller": "runs/iteration789-slot5-load-auto.py",
+    "method_note": "Two earlier control paths did not reach the final load action: the first run lacked a required screenshots directory; the second interactive pty gate dropped its approval line. The pivoted automatic image-gated run above completed. No more retries of the failed control methods are needed.",
+    "cleanup_evidence": "manifest status CLEANED; hkcu_restored=true; hkcu_restore_errors=[]; disposable_reset_after.baseline_hashes_match=true; external_writes=false; remaining_experiment_processes=[]; cleanup_errors=[]"
+  },
+  "production_code": "None. The successful result confirms a native load path but does not identify a new production behavior contract.",
+  "next": "Iteration 790: resolve the actual loaded scene using read-only asset evidence: render the four slot5 per-level candidates (L1_1, L1_1_4, L1_1_1, L1_1_3) from the configured pak-data directory into project-local run artifacts and compare their distinctive static landmarks to the native screenshot. Do not infer an exact scene ID from save-record names or UI strings; pivot if assets do not discriminate."
+}

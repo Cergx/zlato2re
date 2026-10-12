@@ -1,0 +1,50 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 790,
+  "status": "L1_1_LEVEL_ASSET_MATCHES_NATIVE_SLOT5_VIEW",
+  "milestone": "Compare the load-confirmed slot5 native scene with read-only level candidates using only the available archive image and the native screenshot's independent minimap/landmarks.",
+  "contract": {
+    "input_resolution": "automation.host_paths.resolve_host_path('pak_data_dir', must_exist=True)",
+    "archive": "configured pak_data_dir/levels.pak, read-only",
+    "candidate_intersection": {
+      "baseline_slot5_record_names": ["L1_1", "L1_1_4", "L1_1_1", "L1_1_3"],
+      "actual_levels_lvl_assets_present": ["L1_1"],
+      "names_without_matching_levels_lvl_asset": ["L1_1_4", "L1_1_1", "L1_1_3"],
+      "interpretation": "The four save-record names cannot be treated as four level asset IDs. Only L1_1 resolves to a levels/lvl/*.lvl resource and matching layer.jpg among these names."
+    },
+    "l1_1_asset": {
+      "level_key": "levels\\lvl\\l1_1.lvl",
+      "level_sha256": "a5fc29cd6cbe618a9cbf66fb52a1c3b77b2a9dafc9550cb6d8885ca72f63ce65",
+      "background_key": "levels\\pack\\l1_1\\bitmaps\\layer.jpg",
+      "background_sha256": "d461f342f851bbba497d1d723e8c05cedbd56d76289f73cca523551c61b1303e",
+      "mpsz_dimensions": [2760, 2016],
+      "background_dimensions": [2760, 2016],
+      "display_artifact": "runs/iteration790-slot5-scene-id/l1_1-background-x4.png"
+    },
+    "native_visual_reference": {
+      "frame": "runs/iteration789-slot5-load-03/screenshots/post-load-observe-00.png",
+      "sha256": "a2c9c090abbd990b0f2c03e96aebba5ac730e7e4d28564dd9c33d684a8a246c9",
+      "observed_landmarks": "The live camera frame shows a raised wooden platform with colored pennants, cobbled pavement at left, a tent/crates at right, and an upper-right minimap. The minimap layout corresponds visually to L1_1's static layer: a large pale stone building, a domed building at lower-left, the colorful tent at right, and the platform near the lower central area; the live camera view shows the platform and cobbled street."
+    },
+    "reproducibility": {
+      "renderer": "runs/iteration790-slot5-scene-id.py",
+      "manifest": "runs/iteration790-slot5-scene-id/manifest.json",
+      "collage": "runs/iteration790-slot5-scene-id/slot5-level-candidates-collage.png",
+      "initial_direct_candidate_lookup": "The first attempt treated all four save-record names as level asset IDs and stopped at missing levels\\lvl\\l1_1_4.lvl. The script was corrected to intersect the four names with actual archive entries; no asset was fabricated for the three missing names."
+    }
+  },
+  "interpretation": {
+    "supported": [
+      "The only slot5 record-name candidate that resolves to a level asset, L1_1, has a distinctive static map whose building/tent/platform layout is visually consistent with the native post-load screenshot and minimap. This is an independent visual match, not an inference from the save record or displayed UI strings.",
+      "The loaded native area is strongly visually identified with the L1_1 scene asset for purposes of selecting a targeted static script/inhabitant join next."
+    ],
+    "unresolved": [
+      "No in-memory scene identifier or native loader trace was read; the visual match does not prove the exact internal resource key at runtime.",
+      "No alternate level asset corresponding to L1_1_4, L1_1_1, or L1_1_3 exists under those exact levels/lvl keys in the configured archive; their save-record semantics remain unknown.",
+      "The target compiled dialogue resource scripts\\dialogs\\l1_1\\l1.p618_svet_1zav.d618.age.cs is not yet joined to a specific person/visible actor or proven reachable. No runtime interaction was attempted."
+    ],
+    "scope_guard": "Static archive comparison only. No movement, interaction, dialogue, travel, quest-state, or production rendering claim is made."
+  },
+  "production_code": "None. This milestone narrowed the loaded scene asset candidate for a targeted interaction/script-ownership join; it did not supply new native game mechanics.",
+  "next": "Iteration 791: use existing person/SEF/dialogue resolution helpers and the L1_1 level's own resources to determine whether any inhabitant is linked to l1.p618_svet_1zav.d618.age.cs. Record the exact resource/association and visible coordinates only if independently recoverable; do not send interaction input unless the target actor is unambiguously identified on a fresh native frame. Pivot if the association is absent or the live actors cannot be identified without guessed geometry."
+}

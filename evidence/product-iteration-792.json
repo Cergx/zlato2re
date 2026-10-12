@@ -1,0 +1,46 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 792,
+  "status": "RECOVERED_SOURCE_OWNER_NATIVE_REACHABILITY_OPEN",
+  "milestone": "Locate the P618 warehouse-manager dialogue's scene owner and discriminate the earlier filename-directory assumption from the exact SEF/SDB link.",
+  "derived_from": ["runs/iteration792-p618-corpus-join/corpus-join.json", "runs/iteration792-p618-registration/04-post_load_repeat/registration.json", "runs/20261010T001549.949008Z-iter566-slot0-load/screenshots/04-post_load_repeat.png"],
+  "contract": {
+    "source_scope": "831 configured levels.pak source members: 261 SEF and 570 SCR across single/multiplayer; 247 distinct same-name SEF level IDs; zero read/parse errors",
+    "positive_controls": ["L1_3.P1_Kotar found by the literal SEF scan and existing inhabitant parser", "L1_2.P130_Svetlograd_Heavy_Guard1 found in L6_2 init.scr by literal scan and Scene.add_persons_from_script (8 records)"],
+    "target_matches": 1,
+    "scene": "L1_3",
+    "sef_key": "levels\\single\\l1_3\\l1_3.sef",
+    "resource": "L1.P618_Svet_1Zav",
+    "raw_position": [276, 114],
+    "direction": "DOWN_LEFT",
+    "route_type": "STAY",
+    "literary_name_ordinal": 6,
+    "sdb_key": "levels\\single\\l1_3\\l1_3.sdb",
+    "sdb_records": 25,
+    "display_name": "Заведующий складом",
+    "scr_dialog": "l1_1\\l1.p618_svet_1zav.d618.age",
+    "compiled_dialogue_key": "scripts\\dialogs\\l1_1\\l1.p618_svet_1zav.d618.age.cs",
+    "scr_inv": "inv014_money",
+    "tribe": "L1_7_citizen",
+    "meaning": "An L1_3 SEF inhabitant explicitly refers to a dialogue stored under the l1_1 archive directory. Dialogue directory/resource prefix does not define the owning scene."
+  },
+  "native_frame_registration": {
+    "background_scale": 1.0,
+    "disjoint_roi_origins": [[2840, 260], [2844, 256]],
+    "origin_disagreement_px": 5.656854249492381,
+    "roi_ncc": [0.8937256684807929, 0.7972240852133485],
+    "negative_L1_1_mean_ncc": 0.4719378716011625,
+    "random_controls_and_runner_up_discrimination": "PASS in both ROIs; recorded in derived registration",
+    "existing_12x9_candidate_Kotar_projection": [568, 352],
+    "existing_12x9_candidate_P618_projection": [472, 766],
+    "limit": "Background registration is verified against native imagery. P618 projects below the gameplay viewport, under the HUD; this does not identify a live actor or establish P618's coordinate conversion. Do not click this point."
+  },
+  "corrections": {
+    "scratch_matcher": "stem_of uses splitext on archive filenames. Applying it to dotted extensionless person IDs silently truncated L1.P618_Svet_1Zav to l1. The scratch scans now preserve the semantic dot; corrected scan finds one fully joined inhabitant. Iteration791 was corrected and rerun; its L1_1-scoped result stayed zero.",
+    "production_consumer_review": "LSP unavailable. Text reference census in replay/tests found production stem_of callers only with archive filenames. No supported production defect was established; no speculative API/refactor change made."
+  },
+  "classification": "STRONG_INFERENCE source ownership plus verified native background registration; native P618 identity/reachability and quest effects remain UNKNOWN",
+  "implementation": "No production behavior changed. This recovers a concrete scene/person/dialogue contract enabling a targeted native experiment, not a playable-game completion.",
+  "verification": ["python runs/iteration791-l1_1-target-join.py", "python runs/iteration792-p618-corpus-join.py", "python runs/iteration792-p618-registration.py"],
+  "next": "Iteration793: load disposable slot0 into L1_3, verify against independent native scene imagery, issue at most one bounded DOWN camera-pan input, register the resulting view, and hover the P618 candidate only if it lies within the gameplay viewport. Require a visible native name before any interaction. No guessed click, quest-state write or INT3 instrumentation."
+}

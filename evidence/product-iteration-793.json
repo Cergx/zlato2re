@@ -1,0 +1,36 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 793,
+  "status": "BOUNDED_KEYBOARD_PAN_NO_VIEW_SHIFT",
+  "milestone": "Test the source-backed P618 warehouse-manager candidate in native slot0/L1_3 without clicking an unidentified actor.",
+  "derived_from": ["runs/iteration793-p618-native-01/manifest.json", "runs/iteration793-p618-native-01/screenshots/pre-pan-world.png", "runs/iteration793-p618-native-01/screenshots/post-down-world.png", "runs/iteration792-p618-registration/post-down-world/registration.json"],
+  "native_contract": {
+    "load": "Screenshot-gated native menu -> populated selected slot0 -> load activation; each input targets the owned foreground GX-Class HWND.",
+    "independent_world_reference": "runs/20261010T001549.949008Z-iter566-slot0-load/screenshots/04-post_load_repeat.png",
+    "world_reference_gray_mad": 0.047,
+    "camera_input": {"key": "DOWN", "scancode": "0x50", "events": 2, "count": 1},
+    "post_input_wait_seconds": 4,
+    "background_scale": 1.0,
+    "post_input_disjoint_roi_origins": [[2840, 260], [2844, 256]],
+    "comparison": "Origins match the independent pre-experiment registration exactly at its 4px search resolution; no camera-origin shift observed.",
+    "post_input_roi_ncc": [0.8935151729469291, 0.7972240852133485],
+    "P618_existing_coordinate_candidate": [472, 766],
+    "hover": "Refused: candidate remains below gameplay viewport, under HUD.",
+    "actor_clicks": 0,
+    "native_name_or_dialogue": "NOT OBSERVED; no P618 reachability, quest semantics or party-movement conclusion"
+  },
+  "cleanup": {
+    "status": "CLEANED",
+    "hkcu_restored": true,
+    "cleanup_errors": [],
+    "remaining_experiment_processes": [],
+    "disposable_reset": true,
+    "baseline_hashes_match": true,
+    "external_writes": false,
+    "instrumentation": "No INT3, debugger or process-memory patch. Only owned disposable GoldenLand/DXWnd were terminated.",
+    "known_runtime_artifacts": "Disposable DXWnd GUI log and dxwnd.ini changes preserved under run/game-artifacts before reset. No full external-root filesystem-write trace was captured; do not infer one from baseline reset."
+  },
+  "implementation": "None: this result does not justify any camera or gameplay parity implementation.",
+  "verification": "python runs/iteration793-p618-native.py completed in 114.89s; controller cleanup succeeded; independent registration and visual native frame review found unchanged view",
+  "pivot": "Close this instantaneous-keyboard-pan route for the current scenario. Several source/capture milestones have not changed gameplay; switch to the known RS_QuestComplete callee's downstream consumer after the copied struct, using the existing analyzed Server project. Recover return/effect semantics instead of retrying camera input or expanding inventories."
+}
