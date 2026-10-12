@@ -1,0 +1,106 @@
+{
+  "iteration": 811,
+  "status": "PROVEN_STATIC_CONTRACT_RUNTIME_VALIDATION_OPEN",
+  "milestone": "Identify current-instance LIFE storage and its mutation gate on the Server type2 actor already joined to Client ID3",
+  "missing_gameplay_contract": "Combat needs current-instance LIFE and its mutation rule; template HP 109 cannot supply the live value or a damage transition.",
+  "investigation_rationale": "Pivot from coordinate-like +0x604/+0x608 to named kill_person and literal LIFE assignment, then follow their common setter and subtractive event consumer. These independent semantic anchors can identify the instance field without guessing from serializer order.",
+  "uncertainty_reduced": "Type2 actor+0x14fc is the mutable native LIFE field, with a signed decrease-blocking gate at +0xf58. Named LIFE assignment, kill_person zero assignment, subtractive hit/update consumption and persistence all touch the same field. The previous unknown field location is resolved statically, not by a live HP sample.",
+  "new_executable_gameplay_behavior": [],
+  "production_changes": false,
+  "binary": {
+    "path": "runtime/disposable/base/game/Server.dll",
+    "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+    "image_base": "0x14000000"
+  },
+  "recovered_contracts": {
+    "named_LIFE_assignment": {
+      "entry": "0x140409d4",
+      "literal_va": "0x140917c8",
+      "literal_bytes": "4c 49 46 45 00",
+      "dataflow": "FUN_1402914c resolves the actor; literal LIFE equality at 0x14040a73 selects 0x14040cdc; DAT_14089750 is pushed and actor is put in ECX; call 0x14040ce4 targets FUN_14019674. ENERGY instead writes +0x1500.",
+      "evidence": "Headless decompile at the known entry, whole-image existing assembly and section-mapped Capstone at the literal compare and setter call agree."
+    },
+    "LIFE_setter": {
+      "entry": "0x14019674",
+      "end_inclusive": "0x1401969b",
+      "current_field": "actor+0x14fc signed i32",
+      "guard_field": "actor+0xf58 dword; gameplay name unresolved",
+      "rule": "If guard == 0, assign proposed LIFE. If guard != 0, assign only when proposed >= current using signed comparison; otherwise leave current unchanged. This setter itself does not clamp to zero or maximum.",
+      "store_sites": [
+        "0x1401968a",
+        "0x14019693"
+      ]
+    },
+    "named_kill_person": {
+      "registration_literal_va": "0x1408e168",
+      "handler": "0x1400e438",
+      "dataflow": "Enumerates occupied world+0x2564 actor slots, requires (actor+0x14 & 0x3e) == 2 and matching actor+0x4c techname, then calls LIFE setter with zero at 0x1400e5b6.",
+      "limit": "Static named operation only. Not executed on ID3; guard can reject a decrease to zero. Full death effects not recovered."
+    },
+    "subtractive_event_consumer": {
+      "entry": "0x1401ccac",
+      "end_inclusive": "0x1401d35e",
+      "dataflow": "Copies five event dwords to +0x69c..+0x6ac, resolves event[0] source actor, and in the event[2]&0x400 branch subtracts event[3] from current LIFE through FUN_14019674; normal setter calls at 0x1401cef1/0x1401cf08. Other guarded branches split the magnitude with +0x1500 or return.",
+      "limit": "Event producer, magnitude generation, all flag meanings, attack-input dispatch and full side effects unresolved. No general damage algorithm implemented."
+    },
+    "persistence_join": {
+      "prior_evidence": "evidence/product-iteration-810.json",
+      "restore": "0x1401e758 writes +0x14fc at 0x1401eb11",
+      "serializer": "0x1401ec40 consumes +0x14fc at 0x1401ed5f",
+      "limit": "Static field identity does not measure ID3's live value or substitute template HP."
+    }
+  },
+  "verification": {
+    "headless_queries": "Constructor/base initializer, named kill handler, setter, event consumer, state accessor and named attribute setter completed with return code 0; known-entry final named setter query succeeded after cache cleanup.",
+    "mapped_proof": "runs/iteration811-actor-state-init/mapped-proof.txt: asserted exact LIFE literal, decoded entire 40-byte setter and complete literal/assignment/kill/update call spans with section-mapped Capstone.",
+    "rejected_analysis": "An interior query at 0x14040ce4 created a spurious Ghidra function; its function/signature output is excluded. The named setter is queried at 0x140409d4 and independently checked against mapped bytes. An initial cache repair/re-query timed out at 240s; a narrower repair removed only the spurious interior function and saved successfully, then final known-entry query returned 0. A first mapped compare span cut an instruction; corrected span asserted full decoding."
+  },
+  "raw_artifact_directory": "runs/iteration811-actor-state-init",
+  "artifacts": {
+    "constructor.log": {
+      "path": "runs/iteration811-actor-state-init/constructor.log",
+      "sha256": "5ed90a3f3543450e5cbe986d1f9ff6f38ee2da737d704a8da9f69fb2ecc97c1f"
+    },
+    "kill-consumer.log": {
+      "path": "runs/iteration811-actor-state-init/kill-consumer.log",
+      "sha256": "5ff86a1695b0a798dfe59983f28bff997fcad6af3f18ce560c54a4cbc2ea58a0"
+    },
+    "death-transition.log": {
+      "path": "runs/iteration811-actor-state-init/death-transition.log",
+      "sha256": "b67e193bd0d148350a6afeced1b66b713dd6abfac1734967e53b8a641bf4b591"
+    },
+    "state-accessors.log": {
+      "path": "runs/iteration811-actor-state-init/state-accessors.log",
+      "sha256": "387cbb477afd60f9366f19cd6e1f596603bdcd493d6c404ec82458e0ec4e91ab"
+    },
+    "health-init-max.log": {
+      "path": "runs/iteration811-actor-state-init/health-init-max.log",
+      "sha256": "a80f95f8de74cf12d2e8ca3b370ea044f15d5f883b9d274e5cdf142f29c59b81"
+    },
+    "named-attribute-final.log": {
+      "path": "runs/iteration811-actor-state-init/named-attribute-final.log",
+      "sha256": "80c4cb47ad5ca970c020019e88a9c27fc03e357f7794ecdafa932939589e68b3"
+    },
+    "mapped-proof.txt": {
+      "path": "runs/iteration811-actor-state-init/mapped-proof.txt",
+      "sha256": "bb076b67a6767c18700abd6c62ba14ca128569780ac45aec962cdeba251b3006"
+    },
+    "cache-repair.log": {
+      "path": "runs/iteration811-actor-state-init/cache-repair.log",
+      "sha256": "6a8b744b362d88166469668e726413f3c718c1dfca0cd9396e8c9647833ddab4"
+    }
+  },
+  "cleanup": {
+    "native_game_launches": 0,
+    "native_input_or_instrumentation": false,
+    "owned_headless_residue": "No matching java/cmd srv_p3, PruneInterior811 or analyzeHeadless process after timeout; rechecked after final query.",
+    "cache_repair": "Removed only spurious interior function 0x14040ce4; no game binary mutation. All intentional outputs under project_root."
+  },
+  "remaining_limits": [
+    "No live ID3 LIFE/guard value; no template/current or maximum/current equality claim.",
+    "No independent native before/after damage transition or attack-input producer joined to this consumer.",
+    "Hostility, reachability, attackability, maximum LIFE formula inputs, guard semantics and death effects unresolved.",
+    "No combat gameplay integration or new request inspector; this milestone is implementation-enabling state-contract recovery only."
+  ],
+  "next": "Iteration812: use the recovered LIFE offset and named native operation for bounded independent instance/state-change validation in disposable RL_5. Join actor identity again, obtain actual LIFE/guard baseline and a naturally supported native mutation through its existing entry point, preserve before/after state and visible evidence. Do not inject a guessed damage event, write LIFE directly, or call a captured path calculated combat. If safe independent mutation lacks a grounded route, recover its producer/guard contract in the same milestone rather than expanding coordinate-field inventory."
+}

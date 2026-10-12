@@ -14250,8 +14250,7 @@
       "No attack, damage, loot, or death behavior executed or implemented."
     ],
     "next": "Iteration810 traces Server type2 actor state accessors/writers/serialization using the exact ID3 actor identity; no attack until a per-instance health/status contract is grounded."
-  }
-  ,
+  },
   "STATIC_ITERATION810_TYPE2_ACTOR_SERIALIZER": {
     "classification": "TYPE2_SAVE_RESTORE_LAYOUT_RECOVERED_HP_STATUS_UNRESOLVED",
     "iteration": 810,
@@ -14273,5 +14272,62 @@
       "No gameplay behavior implemented."
     ],
     "next": "Iteration811 performs bounded whole-image direct-consumer/xref analysis of serializer-backed fields, using actor+0x604/+0x608 as initialization-field controls before assigning any candidate HP/status semantics."
+  },
+  "STATIC_ITERATION811_TYPE2_CURRENT_LIFE_MUTATION": {
+    "status": "PROVEN_STATIC",
+    "iteration": 811,
+    "claim": "Type2 actor+0x14fc is the mutable native LIFE field, with a signed decrease-blocking gate at +0xf58. Named LIFE assignment, kill_person zero assignment, subtractive hit/update consumption and persistence all touch the same field. The previous unknown field location is resolved statically, not by a live HP sample.",
+    "missing_gameplay_contract": "Combat needs current-instance LIFE and its mutation rule; template HP 109 cannot supply the live value or a damage transition.",
+    "investigation_rationale": "Pivot from coordinate-like +0x604/+0x608 to named kill_person and literal LIFE assignment, then follow their common setter and subtractive event consumer. These independent semantic anchors can identify the instance field without guessing from serializer order.",
+    "contracts": {
+      "named_LIFE_assignment": {
+        "entry": "0x140409d4",
+        "literal_va": "0x140917c8",
+        "literal_bytes": "4c 49 46 45 00",
+        "dataflow": "FUN_1402914c resolves the actor; literal LIFE equality at 0x14040a73 selects 0x14040cdc; DAT_14089750 is pushed and actor is put in ECX; call 0x14040ce4 targets FUN_14019674. ENERGY instead writes +0x1500.",
+        "evidence": "Headless decompile at the known entry, whole-image existing assembly and section-mapped Capstone at the literal compare and setter call agree."
+      },
+      "LIFE_setter": {
+        "entry": "0x14019674",
+        "end_inclusive": "0x1401969b",
+        "current_field": "actor+0x14fc signed i32",
+        "guard_field": "actor+0xf58 dword; gameplay name unresolved",
+        "rule": "If guard == 0, assign proposed LIFE. If guard != 0, assign only when proposed >= current using signed comparison; otherwise leave current unchanged. This setter itself does not clamp to zero or maximum.",
+        "store_sites": [
+          "0x1401968a",
+          "0x14019693"
+        ]
+      },
+      "named_kill_person": {
+        "registration_literal_va": "0x1408e168",
+        "handler": "0x1400e438",
+        "dataflow": "Enumerates occupied world+0x2564 actor slots, requires (actor+0x14 & 0x3e) == 2 and matching actor+0x4c techname, then calls LIFE setter with zero at 0x1400e5b6.",
+        "limit": "Static named operation only. Not executed on ID3; guard can reject a decrease to zero. Full death effects not recovered."
+      },
+      "subtractive_event_consumer": {
+        "entry": "0x1401ccac",
+        "end_inclusive": "0x1401d35e",
+        "dataflow": "Copies five event dwords to +0x69c..+0x6ac, resolves event[0] source actor, and in the event[2]&0x400 branch subtracts event[3] from current LIFE through FUN_14019674; normal setter calls at 0x1401cef1/0x1401cf08. Other guarded branches split the magnitude with +0x1500 or return.",
+        "limit": "Event producer, magnitude generation, all flag meanings, attack-input dispatch and full side effects unresolved. No general damage algorithm implemented."
+      },
+      "persistence_join": {
+        "prior_evidence": "evidence/product-iteration-810.json",
+        "restore": "0x1401e758 writes +0x14fc at 0x1401eb11",
+        "serializer": "0x1401ec40 consumes +0x14fc at 0x1401ed5f",
+        "limit": "Static field identity does not measure ID3's live value or substitute template HP."
+      }
+    },
+    "binary": {
+      "path": "runtime/disposable/base/game/Server.dll",
+      "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+      "image_base": "0x14000000"
+    },
+    "evidence": "evidence/product-iteration-811.json",
+    "limits": [
+      "No live ID3 LIFE/guard value; no template/current or maximum/current equality claim.",
+      "No independent native before/after damage transition or attack-input producer joined to this consumer.",
+      "Hostility, reachability, attackability, maximum LIFE formula inputs, guard semantics and death effects unresolved.",
+      "No combat gameplay integration or new request inspector; this milestone is implementation-enabling state-contract recovery only."
+    ]
   }
 }
