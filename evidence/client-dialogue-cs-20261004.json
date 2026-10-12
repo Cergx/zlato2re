@@ -12607,5 +12607,78 @@
     "consumer_boundary": "Six Tag7 nodes reference the variable in equality comparisons against 1.0 (nodes 846, 884, 898, 920, 954) or 0.0 (node 960). Each has an incoming reference from a Tag2 node. This establishes candidate expression references only; interpreter reachability/consumer semantics were not resolved.",
     "native_boundary": "No GoldenLand.exe process was running during this static-only investigation. No attach, launch, memory patch, or instrumentation was performed. Existing native capture proves selection 0x3583 led to a renderable frame and Type12 zero/zero record ID7, not the state write or quest effect.",
     "next_action": "Iteration 767: Independently investigate native/static handler semantics for CScript command ID 0x05000004 and its observable inventory/save effect. Do not implement a generic command or claim item-grant behavior without a proven handler-to-effect chain. If this remains unresolved, pivot to another concrete playable contract rather than repeat the same CScript static search."
+  },
+  "IMPL_ITERATION767_PERSON_ADD_ITEM_STATIC": {
+    "status": "STATIC_HANDLER_SEMANTICS_PROVEN_RUNTIME_EFFECT_OPEN",
+    "iteration": 767,
+    "evidence_file": "evidence/product-iteration-767.json",
+    "milestone": "Trace CScript command 0x05000004 from native Server.dll registration through its person/item/count handler into inventory-object updates, using RS_PersonRemoveItem as an inverse positive control.",
+    "registration": {
+      "function": "0x14042464",
+      "command_id": "0x00500004 (same numeric ID as compiled CScript tag 0x05000004)",
+      "registered_name": "RS_PersonAddItem",
+      "handler": "0x14041320",
+      "inverse_control": {
+        "command_id": "0x00500005",
+        "registered_name": "RS_PersonRemoveItem",
+        "handler": "0x14041478"
+      }
+    },
+    "handler_to_effect": {
+      "add_handler": "0x14041320 calls the 3-argument validator FUN_14038c6c(3), resolves the person through FUN_1402914c with fallback FUN_14029270 using parsed argument slot DAT_14089740, calls FUN_1404bf8c with the resolved person's +0x10 field, then calls FUN_1404cd28(receiver, DAT_14089748, DAT_14089750) when the parsed count is nonzero. The item/count globals are the second/third parsed argument slots in this same handler. A valid item also reaches FUN_140482e8(-1, person_handle, item, count).",
+      "add_primitive": "0x1404cd28 rejects zero count, traverses the receiver's item entries, compares item metadata, increments an existing object's quantity at +0xB0 up to the object's limit at +0x34, and forwards any remaining quantity to FUN_1404e3a4. The latter allocates an item object, links it into the manager arrays, copies resource/item fields, stores the quantity argument, and performs manager notification/update calls.",
+      "remove_control": "0x14041478 uses the same 3-argument validation, person resolution, and FUN_1404bf8c lookup, but calls the separate FUN_1404cae8 primitive and passes the item event to FUN_140482e8 with the person and -1 endpoints reversed. This independent sibling path corroborates that the add handler operates on the person's item container; it does not establish the exact user-visible notification semantics.",
+      "boundaries": [
+        "PROVEN_STATIC: registry maps native command ID 0x00500004 to the symbol RS_PersonAddItem and handler 0x14041320.",
+        "PROVEN_STATIC: handler dataflow passes person, item and count state to a routine that updates existing item quantities and creates/links additional item objects.",
+        "UNKNOWN: whether the native Kotar reply 0x3583 dynamically executes this command in the captured run.",
+        "UNKNOWN: pre/post native save or visible inventory contents after that reply; the earlier native capture only proves a renderable post-selection frame and separate Type12 clear record ID7.",
+        "UNKNOWN: full CScript VM behavior, item stack limits across resource classes, failure policy, persistence serialization, and exact event/UI effects."
+      ]
+    },
+    "script_context": {
+      "resource": "scripts\\dialogs\\l1_1\\l1_3.p1_kotar.d1.age.cs",
+      "existing_graph_finding": "For LastPhrase=0x31CA and LastAnswer=0x3583, node 428 assigns L1_Svetlograd_s1_MainQuest=1.0 and node 431 then executes Tag48 command 0x05000004(Hero,QST_1_0_51,1.0).",
+      "resource_cross_reference": "scripts\\inventory\\q51.inv contains QST_1_0_51; items\\data\\1019.itm references its texture path."
+    },
+    "reproducible_traces": [
+      {
+        "path": "runs/iteration767-cscript-item-command/registry.txt",
+        "sha256": "1207333b613b6c1db88c4c73f3ca21347b0a11e78f1af6a26ebea3edfe1f855e"
+      },
+      {
+        "path": "runs/iteration767-cscript-item-command/person_add_item_handler.txt",
+        "sha256": "15437b4dff47d53f7bfe7ab3909210a84de7cb08eff7c757e80550b9b7d2378a"
+      },
+      {
+        "path": "runs/iteration767-cscript-item-command/inventory_add_primitive.txt",
+        "sha256": "a8052fc9e4d5f10cefdc2c50a7a06d4db48facedc1fe4eb6d9c7b4976b92386c"
+      },
+      {
+        "path": "runs/iteration767-cscript-item-command/person_remove_item_handler.txt",
+        "sha256": "fba28432db3b8f2bb67acbf480e95e5502414cb6c63e1b892f7fb1c9daa28081"
+      },
+      {
+        "path": "runs/iteration767-cscript-item-command/inventory_remove_primitive.txt",
+        "sha256": "ae3c3e0d7b634a2bf18cc3069ac30d74ca9c9447c7fd5ac8d72ad269b23bb7a3"
+      },
+      {
+        "path": "runs/iteration767-cscript-item-command/person_inventory_lookup.txt",
+        "sha256": "a6f6634cafb505dc8852837c915a7e199dbb74de1a81810adf3a388f6df6dd5b"
+      }
+    ],
+    "analysis_tools": {
+      "registration_and_helpers": "tools/ghidra/DispatchDump.java",
+      "dispatch_dump_sha256": "3d407aecb4c10f6ffde2e5dffa0e2f06d622960f5544cf2d1a9994021c9854e8",
+      "indirect_entry_disassembly_and_decompilation": "tools/ghidra/ListingAt.java",
+      "listing_at_sha256": "f21df7ca58443ba660f225bd8ed355872d97624d333143cc0e8478c549814004",
+      "input_inventory_sha256": "f9e90df08a3a30096a5129186ac5e052203dc42633ba61fa323af795468b71d7",
+      "capture_script": "runs/iteration767-cscript-item-command/capture.ps1",
+      "capture_script_sha256": "440cbe4952e8896c5082f22dd0a79cebbc41cde9256052a6e96f88954ba39197",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File runs/iteration767-cscript-item-command/capture.ps1",
+      "headless_runs": 6,
+      "result": "Reran the preserved six-query Server.dll trace script; every headless query exited 0 and the raw outputs plus SHA-256 hashes are retained under runs/iteration767-cscript-item-command/"
+    },
+    "next_action": "Iteration 768: recover the saved-person inventory representation from BT_PNAME/BT_HERO with a positive native data control, then decide whether the Kotar add-item effect can be verified in a disposable native save and represented as real persistent game state. Do not infer item ownership from QST_1_0_51 resource presence or decode PNAME with guessed field offsets."
   }
 }

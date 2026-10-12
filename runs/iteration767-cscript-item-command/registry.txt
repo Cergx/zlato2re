@@ -1,0 +1,351 @@
+﻿command: headless Server.dll -noanalysis -postScript DispatchDump.java 0x14042464
+INFO  Using log config file: jar:file:/C:/Users/serfe/AppData/Local/ghidra_12.1.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\application.log (LoggingInitialization)  
+INFO  Loading user preferences: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (853 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: SHA1PRNG (SecureRandomFactory)  
+INFO  Trust manager disabled, cacerts have not been set (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (2614 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (20 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BSim\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SystemEmulation\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\8051\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FunctionID\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PyGhidra\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SwiftDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BytePatterns\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FileFormats\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Decompiler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\DecompilerDependent\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\GnuDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PDB\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\WildcardAssembler\ghidra_scripts
+    C:\re\zlato2re\tools\ghidra
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Base\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\MicrosoftCodeAnalyzer\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\DATA\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\PIC\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\Atmel\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\JVM\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\VersionTracking\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger-rmi-trace\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger\ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Opening existing project: C:\re\zlato2re\runtime\ghidra_proj\srv_p3 (HeadlessAnalyzer)  
+INFO  Opening project: C:\re\zlato2re\runtime\ghidra_proj\srv_p3 (HeadlessProject)  
+INFO  REPORT: Processing project file: /Server.dll (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: DispatchDump.java '0x14042464'  (HeadlessAnalyzer)  
+INFO  SCRIPT: C:\re\zlato2re\tools\ghidra\DispatchDump.java (HeadlessAnalyzer)  
+INFO  DispatchDump.java> ### FUNCTION 14042464 FUN_14042464 body [[14042464, 14042fc7]] size 2916 (GhidraScript)  
+INFO  DispatchDump.java> ### DECOMPILED C ### (GhidraScript)  
+INFO  DispatchDump.java> 
+void FUN_14042464(void)
+
+{
+  void *this;
+  undefined4 *puVar1;
+  void *local_10;
+  undefined1 *puStack_c;
+  undefined4 local_8;
+  
+  local_8 = 0xffffffff;
+  puStack_c = &LAB_14075c40;
+  local_10 = ExceptionList;
+  ExceptionList = &local_10;
+  this = (void *)FUN_140057cc(0x10,1,0,0);
+  if (this == (void *)0x0) {
+    this = (void *)0x0;
+  }
+  else {
+    local_8 = 0;
+    FUN_14005f88(this,8);
+  }
+  local_8 = 0xffffffff;
+  DAT_14088de0 = this;
+  puVar1 = (undefined4 *)FUN_140057cc(8,1,0,0);
+  if (puVar1 == (undefined4 *)0x0) {
+    puVar1 = (undefined4 *)0x0;
+  }
+  else {
+    local_8 = 1;
+    FUN_14004f64(puVar1);
+  }
+  local_8 = 0xffffffff;
+  DAT_14088ddc = puVar1;
+  FUN_14005e78(DAT_14088de0,(byte *)s_D_Say_14091638,0x1000004);
+  FUN_14004d00(DAT_14088ddc,0x1000004,&LAB_1403fc10);
+  FUN_14005e78(DAT_14088de0,(byte *)s_D_CloseDialog_14091640,0x1000005);
+  FUN_14004d00(DAT_14088ddc,0x1000005,&LAB_1403fc60);
+  FUN_14005e78(DAT_14088de0,(byte *)s_D_Answer_14091650,0x1000006);
+  FUN_14004d00(DAT_14088ddc,0x1000006,&LAB_1403fc9c);
+  FUN_14005e78(DAT_14088de0,(byte *)s_D_PlaySound_1409165c,0x1000007);
+  FUN_14004d00(DAT_14088ddc,0x1000007,&LAB_1403fcec);
+  FUN_14005e78(DAT_14088de0,&DAT_14091668,0x1000000);
+  FUN_14004d00(DAT_14088ddc,0x1000000,&LAB_1403fd38);
+  FUN_14005e78(DAT_14088de0,(byte *)s_Signal_14091670,0x1000001);
+  FUN_14004d00(DAT_14088ddc,0x1000001,&LAB_1403fd6c);
+  FUN_14005e78(DAT_14088de0,(byte *)s_Console_14091688,0x1000002);
+  FUN_14004d00(DAT_14088ddc,0x1000002,&LAB_1403fda4);
+  FUN_14005e78(DAT_14088de0,&DAT_14091690,0x1000003);
+  FUN_14004d00(DAT_14088ddc,0x1000003,&LAB_1403fdf4);
+  FUN_14005e78(DAT_14088de0,(byte *)s_LE_CastEffect_14091694,0x2000000);
+  FUN_14004d00(DAT_14088ddc,0x2000000,&LAB_1403fe2c);
+  FUN_14005e78(DAT_14088de0,(byte *)s_LE_DelEffect_140916a4,0x2000001);
+  FUN_14004d00(DAT_14088ddc,0x2000001,&LAB_1403fe88);
+  FUN_14005e78(DAT_14088de0,(byte *)s_LE_CastMagic_140916b4,0x2000002);
+  FUN_14004d00(DAT_14088ddc,0x2000002,&LAB_1403feb8);
+  FUN_14005e78(DAT_14088de0,(byte *)s_WD_LoadArea_140916c4,0x3000000);
+  FUN_14004d00(DAT_14088ddc,0x3000000,FUN_1403ff1c);
+  FUN_14005e78(DAT_14088de0,(byte *)s_WD_TitlesAndLoadArea_140916d0,0x3000007);
+  FUN_14004d00(DAT_14088ddc,0x3000007,&LAB_14040034);
+  FUN_14005e78(DAT_14088de0,(byte *)s_C_TitlesAndFINISHED_14091624,0x3000008);
+  FUN_14004d00(DAT_14088ddc,0x3000008,&LAB_1403fbd8);
+  FUN_14005e78(DAT_14088de0,(byte *)s_WD_SetCellsGroupFlag_14091aac,0x3000001);
+  FUN_14004d00(DAT_14088ddc,0x3000001,&LAB_14043008);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_SetTribesRelation_140916e8,0x3000002);
+  FUN_14004d00(DAT_14088ddc,0x3000002,&LAB_14040078);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_GetTribesRelation_14091700,0x3000003);
+  FUN_14004d00(DAT_14088ddc,0x3000003,&LAB_140400e4);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_StartDialog_14091b10,0x3000004);
+  FUN_14004d00(DAT_14088ddc,0x3000004,FUN_14041ff0);
+  FUN_14005e78(DAT_14088de0,(byte *)s_WD_SetVisible_14091bbc,0x3000005);
+  FUN_14004d00(DAT_14088ddc,0x3000005,&LAB_140423e8);
+  FUN_14005e78(DAT_14088de0,(byte *)s_C_FINISHED_14091618,0x3000006);
+  FUN_14004d00(DAT_14088ddc,0x3000006,&LAB_1403fb8c);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_TestPersonHasItem_14091718,0x5000000);
+  FUN_14004d00(DAT_14088ddc,0x5000000,&LAB_14040144);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_PersonTransferItemI_14091730,0x5000001);
+  FUN_14004d00(DAT_14088ddc,0x5000001,&LAB_140401dc);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_GetItemCountI_14091884,0x5000002);
+  FUN_14004d00(DAT_14088ddc,0x5000002,&LAB_14040d40);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_PersonTransferAllItemsI_14091914,0x5000003);
+  FUN_14004d00(DAT_14088ddc,0x5000003,&LAB_14040fb0);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_GetMoney_14091944,0x5000008);
+  FUN_14004d00(DAT_14088ddc,0x5000008,FUN_14041120);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_PersonAddItemToTrade_14091974,0x5000006);
+  FUN_14004d00(DAT_14088ddc,0x5000006,&LAB_140412a4);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_PersonRemoveItemToTrade_140919a0,0x5000007);
+  FUN_14004d00(DAT_14088ddc,0x5000007,&LAB_14041400);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_PersonAddItem_1409198c,0x5000004);
+  FUN_14004d00(DAT_14088ddc,0x5000004,FUN_14041320);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_PersonRemoveItem_140919bc,0x5000005);
+  FUN_14004d00(DAT_14088ddc,0x5000005,FUN_14041478);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_GetPersonParameterI_140917a8,0x4000000);
+  FUN_14004d00(DAT_14088ddc,0x4000000,&LAB_140404f0);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_SetPersonParameterI_14091860,0x4000001);
+  FUN_14004d00(DAT_14088ddc,0x4000001,&LAB_140409d4);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_GetPersonSkillI_1409184c,0x400000c);
+  FUN_14004d00(DAT_14088ddc,0x400000c,&LAB_14040944);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_AddPerson_1_14091a34,0x4000002);
+  FUN_14004d00(DAT_14088ddc,0x4000002,&LAB_14041814);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_AddPerson_2_14091a44,0x4000003);
+  FUN_14004d00(DAT_14088ddc,0x4000003,FUN_14041900);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_AddExp_14091878,0x4000005);
+  FUN_14004d00(DAT_14088ddc,0x4000005,&LAB_14040d04);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_IsPersonExistsI_14091a88,0x4000004);
+  FUN_14004d00(DAT_14088ddc,0x4000004,&LAB_14041cb4);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_DelPerson_14091a9c,0x4000006);
+  FUN_14004d00(DAT_14088ddc,0x4000006,&LAB_14041cf8);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_AddToHeroPartyName_14091ac4,0x4000007);
+  FUN_14004d00(DAT_14088ddc,0x4000007,FUN_14041d28);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_RemoveFromHeroPartyName_14091adc,0x4000008);
+  FUN_14004d00(DAT_14088ddc,0x4000008,FUN_14041e24);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_TestHeroHasPartyName_14091af8,0x4000009);
+  FUN_14004d00(DAT_14088ddc,0x4000009,FUN_14041f20);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_AllyCmd_14091bb0,0x400000a);
+  FUN_14004d00(DAT_14088ddc,0x400000a,FUN_14042308);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_ShowMessage_14091bf0,0x400000b);
+  FUN_14004d00(DAT_14088ddc,0x400000b,&LAB_14042434);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_QuestComplete_14091748,0x7000000);
+  FUN_14004d00(DAT_14088ddc,0x7000000,&LAB_140403dc);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_StageEnable_1409175c,0x7000001);
+  FUN_14004d00(DAT_14088ddc,0x7000001,&LAB_1404040c);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_QuestEnable_1409176c,0x7000002);
+  FUN_14004d00(DAT_14088ddc,0x7000002,&LAB_14040448);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_StorylineQuestEnable_1409177c,0x7000004);
+  FUN_14004d00(DAT_14088ddc,0x7000004,&LAB_14040484);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_StageComplete_14091794,0x7000003);
+  FUN_14004d00(DAT_14088ddc,0x7000003,&LAB_140404b4);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_GetDayOrNight_14091898,0x6000000);
+  FUN_14004d00(DAT_14088ddc,0x6000000,&LAB_14040d98);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_EnableTrigger_14091a20,0x7000009);
+  FUN_14004d00(DAT_14088ddc,0x7000009,&LAB_140416e8);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_GetRandMinMaxI_14091a54,0x700000a);
+  FUN_14004d00(DAT_14088ddc,0x700000a,&LAB_14041bf8);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_GetCurrentTimeOfDayI_140918ac,0x6000001);
+  FUN_14004d00(DAT_14088ddc,0x6000001,&LAB_14040db8);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_GetDaysFromBeginningI_140918c4,0x6000002);
+  FUN_14004d00(DAT_14088ddc,0x6000002,&LAB_14040de8);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_SetEvent_140918e0,0x7000005);
+  FUN_14004d00(DAT_14088ddc,0x7000005,&LAB_14040e2c);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_GetEvent_140918ec,0x7000006);
+  FUN_14004d00(DAT_14088ddc,0x7000006,&LAB_14040ec8);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_ClearEvent_140918f8,0x7000007);
+  FUN_14004d00(DAT_14088ddc,0x7000007,&LAB_14040f04);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_AddTime_14091908,0x6000003);
+  FUN_14004d00(DAT_14088ddc,0x6000003,&LAB_14040f34);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_GetDialogEnabled_14091930,0x700000e);
+  FUN_14004d00(DAT_14088ddc,0x700000e,&LAB_140410b4);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_SetWeather_14091950,0x700000b);
+  FUN_14004d00(DAT_14088ddc,0x700000b,&LAB_14041204);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_SetSpecialPerk_14091960,0x700000c);
+  FUN_14004d00(DAT_14088ddc,0x700000c,&LAB_14041264);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_PassToTradePanel_140919d0,0x700000d);
+  FUN_14004d00(DAT_14088ddc,0x700000d,&LAB_14041558);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_SetUndeadState_140919f4,0x700000f);
+  FUN_14004d00(DAT_14088ddc,0x700000f,&LAB_140415e0);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_SetLocationAccess_14091a08,0x7000008);
+  FUN_14004d00(DAT_14088ddc,0x7000008,&LAB_14041634);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_GlobalMap_140919e4,0x7000010);
+  FUN_14004d00(DAT_14088ddc,0x7000010,&LAB_140415a0);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_SetInjured_14091a68,0x7000013);
+  FUN_14004d00(DAT_14088ddc,0x7000013,&LAB_14041c34);
+  FUN_14005e78(DAT_14088de0,(byte *)s_RS_SetDoorState_14091a78,0x7000014);
+  FUN_14004d00(DAT_14088ddc,0x7000014,&LAB_14041c74);
+  ExceptionList = local_10;
+  return;
+}
+
+ (GhidraScript)  
+INFO  DispatchDump.java> ### STRING XREFS IN BODY ### (GhidraScript)  
+INFO  DispatchDump.java>   140424b2  CALL 0x14005f88   -> 14005f88  "US┬Л├Щ┬ЛL$├З┬Р├Ч┬ЙK┬║" (GhidraScript)  
+INFO  DispatchDump.java>   140424eb  CALL 0x14004f64   -> 14004f64  "3├Т┬ЙQ┬Й┬Л├Б├Г┬Р┬РV┬Л├▒┬ЛV┬Е├Т├З" (GhidraScript)  
+INFO  DispatchDump.java>   1404250f  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042524  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042539  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   1404254e  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042563  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042578  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   1404258d  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   140425a2  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   140425b7  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   140425cc  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   140425e1  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   140425f6  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   1404260b  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042620  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042635  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   1404264a  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   1404265f  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042674  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042689  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   1404269e  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   140426b3  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   140426c8  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   140426dd  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   140426f2  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042707  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   1404271c  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042731  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042746  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   1404275b  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042770  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042785  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   1404279a  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   140427af  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   140427c4  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   140427d9  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   140427ee  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042803  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042818  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   1404282d  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042842  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042857  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   1404286c  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042881  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042896  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   140428ab  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   140428c0  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   140428d5  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   140428ea  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   140428ff  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042914  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042929  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   1404293e  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042953  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042968  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   1404297d  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042992  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   140429a7  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   140429bc  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   140429d1  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   140429e6  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   140429fb  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042a10  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042a25  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042a3a  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042a4f  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042a64  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042a79  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042a8e  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042aa3  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042ab8  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042acd  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042ae2  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042af7  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042b0c  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042b21  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042b36  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042b4b  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042b60  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042b75  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042b8a  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042b9f  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042bb4  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042bc9  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042bde  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042bf3  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042c08  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042c1d  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042c32  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042c47  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042c5c  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042c71  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042c86  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042c9b  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042cb0  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042cc5  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042cda  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042cef  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042d04  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042d19  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042d2e  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042d43  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042d58  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042d6d  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042d82  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042d97  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042dac  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042dc1  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042dd6  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042deb  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042e00  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042e15  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042e2a  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042e3f  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042e54  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042e69  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042e7e  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042e93  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042ea8  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042ebd  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042ed2  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042ee7  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042efc  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042f11  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042f26  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042f3b  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042f50  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042f65  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042f7a  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042f8f  CALL 0x14005e78   -> 14005e78  "WVUS┬Г├м┬Л├й┬Л|$ ┬Лt$$┬Е├┐┬Д├Ш" (GhidraScript)  
+INFO  DispatchDump.java>   14042fa4  CALL 0x14004d00   -> 14004d00  "WVUS┬Г├м┬Л├й┬ЛE┬Е├А┬Д┬л" (GhidraScript)  
+INFO  DispatchDump.java>   14042fbc  JMP 0x140424f3   -> 140424f3  "┬г├Ь┬Н├ЗE├╝├┐├┐├┐├┐h" (GhidraScript)  
+INFO  DispatchDump.java>   14042fc3  JMP 0x140424ba   -> 140424ba  "┬г├а┬Н├ЗE├╝├┐├┐├┐├┐3├АPPjj├и├╣2├╝├┐┬Г├Д┬ЙE├м┬Е├А┬Д├Щ
+" (GhidraScript)  
+INFO  REPORT: Save succeeded for processed file: /Server.dll (HeadlessAnalyzer)  
+exit_code: 0

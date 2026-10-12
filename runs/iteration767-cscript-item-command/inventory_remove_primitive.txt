@@ -1,0 +1,178 @@
+﻿command: headless Server.dll -noanalysis -postScript DispatchDump.java 0x1404cae8
+INFO  Using log config file: jar:file:/C:/Users/serfe/AppData/Local/ghidra_12.1.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\application.log (LoggingInitialization)  
+INFO  Loading user preferences: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (948 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: SHA1PRNG (SecureRandomFactory)  
+INFO  Trust manager disabled, cacerts have not been set (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (2755 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (20 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BSim\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SystemEmulation\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\8051\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FunctionID\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PyGhidra\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SwiftDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BytePatterns\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FileFormats\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Decompiler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\DecompilerDependent\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\GnuDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PDB\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\WildcardAssembler\ghidra_scripts
+    C:\re\zlato2re\tools\ghidra
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Base\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\MicrosoftCodeAnalyzer\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\DATA\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\PIC\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\Atmel\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\JVM\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\VersionTracking\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger-rmi-trace\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger\ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Opening existing project: C:\re\zlato2re\runtime\ghidra_proj\srv_p3 (HeadlessAnalyzer)  
+INFO  Opening project: C:\re\zlato2re\runtime\ghidra_proj\srv_p3 (HeadlessProject)  
+INFO  REPORT: Processing project file: /Server.dll (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: DispatchDump.java '0x1404cae8'  (HeadlessAnalyzer)  
+INFO  SCRIPT: C:\re\zlato2re\tools\ghidra\DispatchDump.java (HeadlessAnalyzer)  
+INFO  DispatchDump.java> ### FUNCTION 1404cae8 FUN_1404cae8 body [[1404cae8, 1404cd24]] size 573 (GhidraScript)  
+INFO  DispatchDump.java> ### DECOMPILED C ### (GhidraScript)  
+INFO  DispatchDump.java> 
+/* WARNING: Removing unreachable block (ram,0x1404cc7f) */
+/* WARNING: Removing unreachable block (ram,0x1404cd04) */
+/* WARNING: Removing unreachable block (ram,0x1404ccfd) */
+
+void __thiscall FUN_1404cae8(void *this,undefined4 param_1,uint param_2)
+
+{
+  char cVar1;
+  uint uVar2;
+  int iVar3;
+  uint uVar4;
+  uint uVar5;
+  uint uVar6;
+  uint uVar7;
+  char *pcVar8;
+  char *pcVar9;
+  uint uStack_c2c;
+  int iStack_c28;
+  undefined **ppuStack_c24;
+  char local_c20 [1024];
+  undefined **ppuStack_820;
+  char acStack_81c [1024];
+  undefined **ppuStack_41c;
+  char acStack_418 [1032];
+  
+  uVar2 = *(uint *)((int)this + 0x10);
+  local_c20[0] = -1;
+  local_c20[1] = -1;
+  local_c20[2] = -1;
+  local_c20[3] = -1;
+  iVar3 = (**(code **)(*DAT_14088dfc + 0x2c))(param_1,local_c20);
+  if (iVar3 == 0) {
+    return;
+  }
+  if (uVar2 != 0) {
+    uStack_c2c = param_2;
+    uVar5 = 0;
+    do {
+      if (uVar5 < *(uint *)((int)this + 0x10)) {
+        uVar6 = uVar5 >> 3;
+        uVar7 = 1 << ((byte)uVar5 & 7);
+        uVar4 = *(byte *)(uVar6 + *(int *)((int)this + 0x14)) & uVar7;
+        if (uVar4 != 0) {
+          if ((*(uint *)((int)this + 0x10) <= uVar5) || (uVar4 == 0)) {
+            ppuStack_c24 = &PTR_LAB_1408d770;
+            pcVar9 = s_Warning____Using_unused_element__1408dd68;
+            pcVar8 = local_c20;
+            do {
+              cVar1 = *pcVar9;
+              pcVar9 = pcVar9 + 1;
+              *pcVar8 = cVar1;
+              pcVar8 = pcVar8 + 1;
+            } while (cVar1 != '\0');
+            __CxxThrowException_8(&ppuStack_c24,&DAT_140790b8);
+          }
+          iVar3 = FUN_1404dbec(this,*(uint *)(*(int *)((int)this + 0xc) + uVar5 * 4));
+          if ((iVar3 != 0) && (*(int *)(iVar3 + 0xa8) == iStack_c28)) {
+            uVar4 = *(uint *)(iVar3 + 0xb0);
+            if (uStack_c2c < uVar4) {
+              *(uint *)(iVar3 + 0xb0) = uVar4 - uStack_c2c;
+              return;
+            }
+            if (uStack_c2c == uVar4) {
+              if ((*(uint *)((int)this + 0x10) <= uVar5) ||
+                 ((uVar7 & *(byte *)(uVar6 + *(int *)((int)this + 0x14))) == 0)) {
+                ppuStack_820 = &PTR_LAB_1408d770;
+                pcVar9 = s_Warning____Using_unused_element__1408dd68;
+                pcVar8 = acStack_81c;
+                do {
+                  cVar1 = *pcVar9;
+                  pcVar9 = pcVar9 + 1;
+                  *pcVar8 = cVar1;
+                  pcVar8 = pcVar8 + 1;
+                } while (cVar1 != '\0');
+                __CxxThrowException_8(&ppuStack_820,&DAT_140790b8);
+              }
+              FUN_1404dd6c();
+              return;
+            }
+            uStack_c2c = uStack_c2c - uVar4;
+            if ((*(uint *)((int)this + 0x10) <= uVar5) ||
+               ((uVar7 & *(byte *)(uVar6 + *(int *)((int)this + 0x14))) == 0)) {
+              ppuStack_41c = &PTR_LAB_1408d770;
+              pcVar9 = s_Warning____Using_unused_element__1408dd68;
+              pcVar8 = acStack_418;
+              do {
+                cVar1 = *pcVar9;
+                pcVar9 = pcVar9 + 1;
+                *pcVar8 = cVar1;
+                pcVar8 = pcVar8 + 1;
+              } while (cVar1 != '\0');
+              __CxxThrowException_8(&ppuStack_41c,&DAT_140790b8);
+            }
+            FUN_1404dd6c();
+          }
+        }
+      }
+      uVar5 = uVar5 + 1;
+    } while (uVar5 < uVar2);
+  }
+  return;
+}
+
+ (GhidraScript)  
+INFO  DispatchDump.java> ### STRING XREFS IN BODY ### (GhidraScript)  
+INFO  DispatchDump.java>   1404cb1f  JZ 0x1404ccf0   -> 1404ccf0  "┬Б├Д$" (GhidraScript)  
+INFO  DispatchDump.java>   1404cb29  JBE 0x1404cc72   -> 1404cc72  "┬Б├Д$" (GhidraScript)  
+INFO  DispatchDump.java>   1404cb3e  JNC 0x1404cc63   -> 1404cc63  "┬ЛT$┬Г├Е;├к┬В├З├╛├┐├┐┬Б├Д$" (GhidraScript)  
+INFO  DispatchDump.java>   1404cb65  JZ 0x1404cc63   -> 1404cc63  "┬ЛT$┬Г├Е;├к┬В├З├╛├┐├┐┬Б├Д$" (GhidraScript)  
+INFO  DispatchDump.java>   1404cb6d  JNC 0x1404cb73   -> 1404cb73  "├ЗD$p├Ч┬║h├Э┬Е├Т┬Д|" (GhidraScript)  
+INFO  DispatchDump.java>   1404cb71  JNZ 0x1404cbae   -> 1404cbae  "┬ЛS┬Нt-" (GhidraScript)  
+INFO  DispatchDump.java>   1404cb82  JZ 0x1404cd04   -> 1404cd04  "┬┐t├Ч├й├╛├┐├┐┬Л├╛+├Ч┬Й┬Р┬░" (GhidraScript)  
+INFO  DispatchDump.java>   1404cb9d  JNZ 0x1404cb91   -> 1404cb91  "┬К┬Г├З┬И┬Г├Ж┬Д├Тu├▓┬НT$h┬╕┬РR├и|├│" (GhidraScript)  
+INFO  DispatchDump.java>   1404cbbe  CALL 0x1404dbec   -> 1404dbec  "WVUS┬Б├м" (GhidraScript)  
+INFO  DispatchDump.java>   1404cbc5  JZ 0x1404cc63   -> 1404cc63  "┬ЛT$┬Г├Е;├к┬В├З├╛├┐├┐┬Б├Д$" (GhidraScript)  
+INFO  DispatchDump.java>   1404cbd5  JNZ 0x1404cc63   -> 1404cc63  "┬ЛT$┬Г├Е;├к┬В├З├╛├┐├┐┬Б├Д$" (GhidraScript)  
+INFO  DispatchDump.java>   1404cbe7  JC 0x1404cd0e   -> 1404cd0e  "┬Л├╛+├Ч┬Й┬Р┬░" (GhidraScript)  
+INFO  DispatchDump.java>   1404cbef  JZ 0x1404cc86   -> 1404cc86  "┬Лt$┬Л$┬Л├Е┬Лl$;Cs┬ЛC┬╢┬Е├Цu@├З┬Д$" (GhidraScript)  
+INFO  DispatchDump.java>   1404cbfe  JNC 0x1404cc12   -> 1404cc12  "├З┬Д$ " (GhidraScript)  
+INFO  DispatchDump.java>   1404cc10  JNZ 0x1404cc52   -> 1404cc52  "┬ЛT$┬Лs├┐4V┬Л├Л├и	" (GhidraScript)  
+INFO  DispatchDump.java>   1404cc3e  JNZ 0x1404cc32   -> 1404cc32  "┬К┬Г├З┬И┬Г├Ж┬Д├Тu├▓┬Н┬Ф$ " (GhidraScript)  
+INFO  DispatchDump.java>   1404cc5e  CALL 0x1404dd6c   -> 1404dd6c  "WVUSQ┬╕D " (GhidraScript)  
+INFO  DispatchDump.java>   1404cc6c  JC 0x1404cb39   -> 1404cb39  "┬ЛS;├к┬Г" (GhidraScript)  
+INFO  DispatchDump.java>   1404cc84  JMP 0x1404cc2b   -> 1404cc2b  "┬Н┬┤$$" (GhidraScript)  
+INFO  DispatchDump.java>   1404cc96  JNC 0x1404cca3   -> 1404cca3  "├З┬Д$" (GhidraScript)  
+INFO  DispatchDump.java>   1404cca1  JNZ 0x1404cce3   -> 1404cce3  "┬ЛC├┐4h┬Л├Л├и|" (GhidraScript)  
+INFO  DispatchDump.java>   1404ccb5  JZ 0x1404ccfd   -> 1404ccfd  "┬┐t├Ч├л┬╕┬┐t├Ч├й├╛├┐├┐┬Л├╛+├Ч┬Й┬Р┬░" (GhidraScript)  
+INFO  DispatchDump.java>   1404cccf  JNZ 0x1404ccc3   -> 1404ccc3  "┬К┬Г├З┬И┬Г├Ж┬Д├Тu├▓┬Н┬Д$" (GhidraScript)  
+INFO  DispatchDump.java>   1404cceb  CALL 0x1404dd6c   -> 1404dd6c  "WVUSQ┬╕D " (GhidraScript)  
+INFO  DispatchDump.java>   1404cd02  JMP 0x1404ccbc   -> 1404ccbc  "┬Н┬┤$ " (GhidraScript)  
+INFO  DispatchDump.java>   1404cd09  JMP 0x1404cb8d   -> 1404cb8d  "┬Нt$┬К┬Г├З┬И┬Г├Ж┬Д├Тu├▓┬НT$h┬╕┬РR├и|├│" (GhidraScript)  
+INFO  REPORT: Save succeeded for processed file: /Server.dll (HeadlessAnalyzer)  
+exit_code: 0

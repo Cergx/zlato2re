@@ -1,0 +1,110 @@
+﻿command: headless Server.dll -noanalysis -postScript ListingAt.java 0x14041478
+INFO  Using log config file: jar:file:/C:/Users/serfe/AppData/Local/ghidra_12.1.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\application.log (LoggingInitialization)  
+INFO  Loading user preferences: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (942 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: SHA1PRNG (SecureRandomFactory)  
+INFO  Trust manager disabled, cacerts have not been set (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (2777 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (20 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BSim\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SystemEmulation\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\8051\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FunctionID\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PyGhidra\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SwiftDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BytePatterns\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FileFormats\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Decompiler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\DecompilerDependent\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\GnuDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PDB\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\WildcardAssembler\ghidra_scripts
+    C:\re\zlato2re\tools\ghidra
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Base\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\MicrosoftCodeAnalyzer\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\DATA\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\PIC\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\Atmel\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\JVM\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\VersionTracking\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger-rmi-trace\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger\ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Opening existing project: C:\re\zlato2re\runtime\ghidra_proj\srv_p3 (HeadlessAnalyzer)  
+INFO  Opening project: C:\re\zlato2re\runtime\ghidra_proj\srv_p3 (HeadlessProject)  
+INFO  REPORT: Processing project file: /Server.dll (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: ListingAt.java '0x14041478'  (HeadlessAnalyzer)  
+INFO  SCRIPT: C:\re\zlato2re\tools\ghidra\ListingAt.java (HeadlessAnalyzer)  
+INFO  ListingAt.java> target=14041478 mem=true (GhidraScript)  
+INFO  ListingAt.java> function=14041478 FUN_14041478 body=[[14041478, 14041554]] (GhidraScript)  
+INFO  ListingAt.java> xref 140429ac type=DATA operand=0 (GhidraScript)  
+INFO  ListingAt.java>   PUSH 0x14041478 (GhidraScript)  
+INFO  ListingAt.java> ### DECOMPILED ###
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+float10 FUN_14041478(void)
+
+{
+  uint uVar1;
+  int iVar2;
+  void *this;
+  int iVar3;
+  int iVar4;
+  
+  iVar2 = FUN_14038c6c(3);
+  if (iVar2 == 0) {
+    return (float10)_DAT_140914a8;
+  }
+  iVar2 = FUN_1402914c(DAT_14088dc4,DAT_14089740);
+  if (iVar2 == 0) {
+    iVar2 = FUN_14029270(DAT_14088dc4,DAT_14089740);
+  }
+  this = (void *)FUN_1404bf8c(DAT_14088df8,*(int *)(iVar2 + 0x10));
+  uVar1 = DAT_14089750;
+  if (DAT_14089750 != 0) {
+    FUN_1404cae8(this,DAT_14089748,DAT_14089750);
+    if (*(int *)((int)this + 0x18) == 0) {
+      *(undefined4 *)((int)this + 0x18) = 1;
+    }
+    else {
+      *(undefined4 *)((int)this + 0x18) = 2;
+    }
+    if (DAT_14089748 != 0) {
+      iVar4 = DAT_14089748;
+      iVar3 = (**(code **)(*DAT_14088dfc + 0x2c))(DAT_14089748,&stack0xfffffff0);
+      if (iVar3 != 0) {
+        FUN_140482e8(*(int *)(iVar2 + 0x10),-1,iVar4,uVar1);
+      }
+    }
+  }
+  return (float10)_DAT_140914a8;
+}
+
+ (GhidraScript)  
+INFO  ListingAt.java> 14041478  PUSH EDI (GhidraScript)  
+INFO  ListingAt.java> 14041479  PUSH ESI (GhidraScript)  
+INFO  ListingAt.java> 1404147a  PUSH EBP (GhidraScript)  
+INFO  ListingAt.java> 1404147b  PUSH ESI (GhidraScript)  
+INFO  ListingAt.java> 1404147c  PUSH -0x1 (GhidraScript)  
+INFO  ListingAt.java> 1404147e  PUSH 0x0 (GhidraScript)  
+INFO  ListingAt.java> 14041480  MOV EAX,0x3 (GhidraScript)  
+INFO  ListingAt.java> 14041485  PUSH EAX (GhidraScript)  
+INFO  ListingAt.java> 14041486  PUSH EAX (GhidraScript)  
+INFO  ListingAt.java> 14041487  CALL 0x14038c6c (GhidraScript)  
+INFO  ListingAt.java> 1404148c  ADD ESP,0x10 (GhidraScript)  
+INFO  ListingAt.java> 1404148f  TEST EAX,EAX (GhidraScript)  
+INFO  ListingAt.java> 14041491  JNZ 0x1404149e (GhidraScript)  
+INFO  ListingAt.java> 14041493  FLD double ptr [0x140914a8] (GhidraScript)  
+INFO  ListingAt.java> 14041499  POP ECX (GhidraScript)  
+INFO  ListingAt.java> 1404149a  POP EBP (GhidraScript)  
+INFO  ListingAt.java> 1404149b  POP ESI (GhidraScript)  
+INFO  ListingAt.java> 1404149c  POP EDI (GhidraScript)  
+INFO  ListingAt.java> 1404149d  RET (GhidraScript)  
+INFO  REPORT: Save succeeded for processed file: /Server.dll (HeadlessAnalyzer)  
+exit_code: 0
