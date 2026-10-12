@@ -1,0 +1,165 @@
+INFO  Using log config file: jar:file:/C:/Users/serfe/AppData/Local/ghidra_12.1.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\application.log (LoggingInitialization)  
+INFO  Loading user preferences: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (931 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: SHA1PRNG (SecureRandomFactory)  
+INFO  Trust manager disabled, cacerts have not been set (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (2749 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (20 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BSim\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SystemEmulation\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\8051\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FunctionID\ghidra_scripts
+    C:\re\zlato2re\runs\iteration772-terminal-quest-contract
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PyGhidra\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SwiftDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BytePatterns\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FileFormats\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Decompiler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\DecompilerDependent\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\GnuDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PDB\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\WildcardAssembler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Base\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\MicrosoftCodeAnalyzer\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\DATA\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\PIC\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\Atmel\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\JVM\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\VersionTracking\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger-rmi-trace\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger\ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Opening existing project: C:\re\zlato2re\runtime\ghidra_proj\srv_p3 (HeadlessAnalyzer)  
+INFO  Opening project: C:\re\zlato2re\runtime\ghidra_proj\srv_p3 (HeadlessProject)  
+INFO  REPORT: Processing project file: /Server.dll (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: ListingAt.java '0x14059072'  (HeadlessAnalyzer)  
+INFO  SCRIPT: C:\re\zlato2re\runs\iteration772-terminal-quest-contract\ListingAt.java (HeadlessAnalyzer)  
+INFO  ListingAt.java> target=14059072 mem=true (GhidraScript)  
+INFO  ListingAt.java> function=14059030 FUN_14059030 body=[[14059030, 140591b7]] (GhidraScript)  
+INFO  ListingAt.java> xref 14059064 type=CONDITIONAL_JUMP operand=0 (GhidraScript)  
+INFO  ListingAt.java>   JNZ 0x14059072 (GhidraScript)  
+INFO  ListingAt.java> ### DECOMPILED ###
+
+undefined4 __thiscall FUN_14059030(void *this,int param_1,int param_2)
+
+{
+  byte *pbVar1;
+  byte bVar2;
+  uint uVar3;
+  int iVar4;
+  uint uVar5;
+  uint uVar6;
+  uint uVar7;
+  uint uVar8;
+  int *piVar9;
+  undefined4 **ppuStack_74;
+  int local_70;
+  int local_6c;
+  int iStack_68;
+  int iStack_64;
+  int iStack_60;
+  int iStack_5c;
+  int iStack_58;
+  int iStack_54;
+  int iStack_50;
+  int iStack_4c;
+  int iStack_48;
+  int iStack_44;
+  int iStack_40;
+  int iStack_3c;
+  int iStack_38;
+  int iStack_34;
+  int iStack_30;
+  int iStack_2c;
+  int iStack_28;
+  int iStack_24;
+  
+  ppuStack_74 = (undefined4 **)&local_70;
+  if ((param_1 != 0) && (param_2 != 0)) {
+    local_70 = 0;
+    local_6c = 0;
+    iVar4 = (**(code **)(*DAT_14088e0c + 0x2c))(param_1);
+    if (iVar4 == 0) {
+      return 0;
+    }
+    iVar4 = (**(code **)(*DAT_14088e0c + 0x2c))();
+    if (iVar4 != 0) {
+      local_70 = 0;
+      uVar3 = *(uint *)((int)this + 0x14);
+      uVar8 = uVar3 + 7 >> 3;
+      uVar6 = 0;
+      uVar7 = uVar3;
+      if (uVar8 != 0) {
+        do {
+          bVar2 = *(byte *)(*(int *)((int)this + 0x18) + uVar6);
+          uVar5 = (uint)bVar2;
+          if (uVar5 != 0xff) {
+            uVar7 = uVar6 * 8;
+            if ((bVar2 & 1) != 0) {
+              do {
+                uVar5 = uVar5 >> 1;
+                uVar7 = uVar7 + 1;
+              } while ((uVar5 & 1) != 0);
+            }
+            break;
+          }
+          uVar6 = uVar6 + 1;
+        } while (uVar6 < uVar8);
+      }
+      ppuStack_74 = &ppuStack_74;
+      if (uVar3 <= uVar7) {
+        FUN_1405abec((void *)((int)this + 0xc),uVar7 + 10);
+      }
+      pbVar1 = (byte *)(*(int *)((int)this + 0x18) + (uVar7 >> 3));
+      *pbVar1 = *pbVar1 | (byte)(1 << ((byte)uVar7 & 7));
+      piVar9 = (int *)(uVar7 * 0x58 + *(int *)((int)this + 0x10));
+      *piVar9 = param_2;
+      piVar9[1] = (int)ppuStack_74;
+      piVar9[2] = local_70;
+      piVar9[3] = local_6c;
+      piVar9[4] = iStack_68;
+      piVar9[5] = iStack_64;
+      piVar9[6] = iStack_60;
+      piVar9[7] = iStack_5c;
+      piVar9[8] = iStack_58;
+      piVar9[9] = iStack_54;
+      piVar9[10] = iStack_50;
+      piVar9[0xb] = iStack_4c;
+      piVar9[0xc] = iStack_48;
+      piVar9[0xd] = iStack_44;
+      piVar9[0xe] = iStack_40;
+      piVar9[0xf] = iStack_3c;
+      piVar9[0x10] = iStack_38;
+      piVar9[0x11] = iStack_34;
+      piVar9[0x12] = iStack_30;
+      piVar9[0x13] = iStack_2c;
+      piVar9[0x14] = iStack_28;
+      piVar9[0x15] = iStack_24;
+      return 1;
+    }
+  }
+  return 0;
+}
+
+ (GhidraScript)  
+INFO  ListingAt.java> 14059072  MOV ECX,dword ptr [0x14088e0c] (GhidraScript)  
+INFO  ListingAt.java> 14059078  LEA EDX,[ESP + 0x4] (GhidraScript)  
+INFO  ListingAt.java> 1405907c  PUSH EDX (GhidraScript)  
+INFO  ListingAt.java> 1405907d  MOV EAX,dword ptr [ECX] (GhidraScript)  
+INFO  ListingAt.java> 1405907f  PUSH EBX (GhidraScript)  
+INFO  ListingAt.java> 14059080  CALL dword ptr [EAX + 0x2c] (GhidraScript)  
+INFO  ListingAt.java> 14059083  TEST EAX,EAX (GhidraScript)  
+INFO  ListingAt.java> 14059085  JNZ 0x14059093 (GhidraScript)  
+INFO  ListingAt.java> 14059087  XOR EAX,EAX (GhidraScript)  
+INFO  ListingAt.java> 14059089  ADD ESP,0x60 (GhidraScript)  
+INFO  ListingAt.java> 1405908c  POP EBX (GhidraScript)  
+INFO  ListingAt.java> 1405908d  POP EBP (GhidraScript)  
+INFO  ListingAt.java> 1405908e  POP ESI (GhidraScript)  
+INFO  ListingAt.java> 1405908f  POP EDI (GhidraScript)  
+INFO  ListingAt.java> 14059090  RET 0x8 (GhidraScript)  
+INFO  REPORT: Save succeeded for processed file: /Server.dll (HeadlessAnalyzer)  

@@ -1,0 +1,78 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 803,
+  "title": "Compiled quest references resolve into pending-record keys",
+  "status": "REFERENCE_CONVERSION_AND_WRITER_HANDOFF_RECOVERED; GAMEPLAY_DRAIN_TIMING_OPEN",
+  "milestone": "Trace the compiled CScript operands road and road_1 through argument staging, string-table key resolution, and the RS_StorylineQuestEnable/RS_StageEnable pending-record writers. Model quest behavior only if both the conversion and executable consumer contract close.",
+  "derived_from": [
+    "evidence/product-iteration-772.json",
+    "evidence/product-iteration-794.json",
+    "evidence/product-iteration-796.json",
+    "evidence/product-iteration-801.json",
+    "evidence/product-iteration-802.json",
+    "evidence/client-dialogue-cs-20261004.json",
+    "runs/iteration803-quest-reference/query.ps1",
+    "runs/iteration803-quest-reference/stage-writer-success-path.txt",
+    "runs/iteration803-quest-reference/stage-writer-record-path.txt",
+    "runs/iteration803-quest-reference/storyline-writer-success-path.txt",
+    "runs/iteration803-quest-reference/storyline-writer-record-path.txt"
+  ],
+  "analysis": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED; static Ghidra headless analysis only",
+    "target": "Existing analyzed Server.dll in runtime/ghidra_proj/srv_p3; noanalysis",
+    "binary": {
+      "path": "runtime/disposable/base/game/Server.dll",
+      "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+    },
+    "query_method": "Reused the project ListingAt.java script and ran bounded queries at the writer success/record paths. Raw x86 listings were checked alongside decompiler output; no binary or Ghidra project mutation was intended."
+  },
+  "recovered_contract": {
+    "compiled_argument_staging": {
+      "source": "evidence/client-dialogue-cs-20261004.json, STATIC__TAG23_FAMILY_CONSUMER__STAGING_GLOBALS_0x14089740",
+      "finding": "The tag-23 argument loop dispatches tag 0x16 through the string-reference path and stages its handle at DAT_14089740 + argument_index*8, with type 3 at the following dword. Therefore the first and second command arguments occupy DAT_14089740 and DAT_14089748 respectively. This is an argument-slot mapping, not quest-state semantics."
+    },
+    "string_reference_to_native_key": {
+      "keys": {
+        "road": 482,
+        "road_1": 483
+      },
+      "source": "evidence/product-iteration-796.json",
+      "finding": "The existing host SDB resolver maps the exact strings road and road_1 to native u32 keys 482 and 483. The key lookup routine at GoldenLand.exe 0x408E84 returns success/failure and writes the u32 through its output pointer."
+    },
+    "stage_enable_writer": {
+      "handler": "RS_StageEnable, registry id 0x07000001, handler 0x1404040C",
+      "writer": "FUN_14059030 called with manager DAT_14088E04 and argument slots DAT_14089740/DAT_14089748",
+      "record_contract": "Two SDB lookups resolve road and road_1. On success, the writer marks a free pending slot in the manager's presence bitmap and copies 0x58 bytes at record stride 0x58. The first three dwords are [482, 483, 0] for these exact operands. The remainder is copied from the stack template; its semantic fields are not named here and are not treated as initialized zeroes.",
+      "raw_confirmation": "At 0x14059072 the second lookup pushes EBX and an output pointer at ESP+4; the success path at 0x14059093 copies the two output dwords into ESP+8/ESP+0xC, zeros ESP+0x10, then uses the bitmap and 0x58 stride. See the paired raw listings."
+    },
+    "storyline_quest_enable_writer": {
+      "handler": "RS_StorylineQuestEnable, registry id 0x07000004, handler 0x14040484",
+      "writer": "FUN_1405A21C called with manager DAT_14088E04 and the first argument slot DAT_14089740",
+      "record_contract": "For road, the success path resolves key 482 and places the leading record dwords [482, -1, 0, 1], then marks a free pending slot and copies a 0x58-byte record. A provider callback through DAT_14088E14 vtable +0x18 supplies additional template data; those payload semantics remain unknown."
+    },
+    "consumer": {
+      "function": "FUN_1405A46C",
+      "source": "evidence/product-iteration-794.json",
+      "finding": "The manager drain scans pending presence bits and 0x58-byte records, performs keyed root/stage lookup, has distinct whole-record and stage paths, may append a missing stage when its status dword is zero, ignores the missing-stage case for nonzero status, and clears the pending bitmap after draining. Field labels remain structural only."
+    },
+    "handoff_boundary": "The command handlers pass DAT_14088E04 to their writers, which put records into its pending slots. Existing teardown evidence reaches the consumer, but no ordinary gameplay drain schedule or native-visible timing was established. Iteration802 never reached the target reply, so it provides no runtime execution evidence."
+  },
+  "implementation": {
+    "changed_gameplay_behavior": false,
+    "production_files_changed": [],
+    "reason": "The conversion and queue insertion path are now statically pinned, but routine gameplay dispatch timing, callback template semantics, remaining copied bytes, and a native-visible quest progression result remain open. Immediately draining these requests or inventing quest presentation would exceed the evidence. No request inspector or quest transition was added."
+  },
+  "verification": {
+    "static_analysis": "Four bounded Ghidra headless queries completed and saved at the stage writer success/record paths and storyline writer success/record paths. Raw instruction sequences agree with the recovered leading fields and 0x58-byte copy. The positive SDB key mappings and compiled argument-slot staging are independently cited above.",
+    "runtime": "No GoldenLand process launch, foreground input, debugger attachment, or instrumentation was performed in this iteration. The headless Ghidra processes exited after the queries.",
+    "tests": "No production code changed; no gameplay test was added or run."
+  },
+  "unresolved": [
+    "When and where normal gameplay calls FUN_1405A46C to drain the pending queue.",
+    "Whether the compiled Kotar branch actually dispatches both quest commands at runtime; iteration802 stopped before the target reply.",
+    "The DAT_14088E14 callback template's field meanings and the semantics of remaining 0x58-byte record fields.",
+    "The resulting player-visible quest/diary transition and save/load delta."
+  ],
+  "next_action": "Iteration804: pivot from the quest-manager queue to the independently grounded inventory path. Use the proven RS_PersonAddItem handler/merge-create primitive (product iteration767) together with the per-actor .inv container restore contract (iteration800) to implement a supported item-add state transition where exact actor, item, count, capacity, and ownership inputs are established. Keep the Kotar invocation, acquired-item persistence, and native-visible notification unclaimed unless independently proven; if the inventory bridge cannot be closed, choose a different gameplay route rather than another CScript request/quest inspector.",
+  "scope_guard": "Recovered static reference conversion and pending-record insertion, not runtime command execution, quest advancement, or a complete playable quest slice."
+}
