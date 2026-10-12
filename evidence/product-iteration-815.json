@@ -1,0 +1,63 @@
+{
+  "iteration": 815,
+  "status": "CLIENT_OWNER_MODE_WRITERS_AND_SELECTED_INPUT_CALLERS_RECOVERED",
+  "milestone": "Trace Client owner+0x6f0 stores from its constructor, identify direct mode writers and callers, and distinguish owner mode from descriptor record kinds.",
+  "missing_gameplay_contract": "Which Client input/event paths actually write owner+0x6f0 modes, and is the separate four-dword record at owner+0x424 consumed as an executable action or forwarded to Server actor state?",
+  "investigation_rationale": "A program-scoped direct-write census for owner+0x6f0, followed by decompilation/caller tracing for the concrete writer functions, can establish where mode changes occur without inferring them from UI labels or a stale target click. Separately tracing the record writer FUN_120c7358 prevents conflating mode values with its descriptor-kind argument.",
+  "uncertainty_reduced": [
+    "Client.dll image base is 0x12000000. A complete Ghidra MOV search for operand 0x6F0 scanned 282802 parsed instructions, returned 50 matches without truncation; filtering stack-relative operands leaves 15 direct object stores.",
+    "Direct owner+0x6f0 writes occur at 0x1203d024 in FUN_1203cfd0; 0x120501dd/0x12050247/0x1205025f in FUN_120501b4; 0x12054ab9/0x12054b4b in FUN_12054a20; 0x1205628d/0x120567ae/0x1205680d/0x12056830/0x1205714f in FUN_1205625c; 0x1205b23e/0x1205b25b in FUN_1205b118; 0x1208bd52 in FUN_1208bcac; and 0x120c6da8 in constructor FUN_120c6870.",
+    "Constructor FUN_120c6870 initializes owner+0x6f0 to 0 and owner+0x6f4 to -1; its caller is FUN_120caac0.",
+    "FUN_1205625c is called by FUN_1204cb68 and FUN_1205b068. In selected resource-record branches, record type 0x13/0x14 can set mode 8 and selected index at +0x6f4, while type 0x16 can set mode 1; additional event branches are conditional and are not generalized here.",
+    "FUN_1205b068 is called by the input polling path and applies a 200ms throttle before passing event pair (0x27,0) into FUN_1205625c when owner+0x264 is zero. FUN_1205b30c, called by FUN_1204cb68, maps host input-index ranges to FUN_1205b068 events or ordinal arguments to FUN_1205b118. These opaque indices do not establish symbolic key names.",
+    "FUN_1205b118 is called by FUN_1205b30c; matching a record nibble to its ordinal selects mode 8 for type 0x13/0x14 or mode 1 for type 0x16 and stores the selected resource index at +0x6f4.",
+    "Other direct writers include FUN_120501b4 (called from FUN_1204cb68 and FUN_1205625c), FUN_12054a20, FUN_1208bcac, and reset path FUN_1203cfd0. Their existence is established; this milestone does not assign every branch a complete UI meaning.",
+    "FUN_120c7358 is a four-dword record writer: it stores its four parameters at owner+0x424, +0x428, +0x42c, and +0x430. It is not demonstrated to enqueue work or execute an action.",
+    "Descriptor-kind values are context-specific data passed to FUN_120c7358, distinct from owner mode +0x6f0. FUN_120c8434 emits kind 8 for mode 1 and kind 10 for mode 2 on its no-target path; FUN_120c80a4 emits kinds 12/9/11/2 for owner modes 8/1/2/0x10 on its selected-record path."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "production_changes": false,
+  "contracts": {
+    "owner_mode_writers": {
+      "direct_object_store_locations": [
+        "0x1203d024 FUN_1203cfd0",
+        "0x120501dd, 0x12050247, 0x1205025f FUN_120501b4",
+        "0x12054ab9, 0x12054b4b FUN_12054a20",
+        "0x1205628d, 0x120567ae, 0x1205680d, 0x12056830, 0x1205714f FUN_1205625c",
+        "0x1205b23e, 0x1205b25b FUN_1205b118",
+        "0x1208bd52 FUN_1208bcac",
+        "0x120c6da8 FUN_120c6870"
+      ],
+      "input_and_event_callers": "FUN_1205b30c calls FUN_1205b068 for mapped host input ranges and FUN_1205b118 for ordinal input cases. FUN_1204cb68 calls FUN_1205b30c and FUN_1205625c; FUN_1205b068 also calls FUN_1205625c. These routes establish concrete paths to selected stores, not human-readable bindings for opaque host indices.",
+      "selected_resource_record_cases": "For resource records selected in FUN_1205625c/FUN_1205b118, types 0x13/0x14 can set mode 8; type 0x16 can set mode 1. Selection index is stored at owner+0x6f4. Full mode semantics and all branch conditions remain incomplete."
+    },
+    "descriptor_record": {
+      "writer": "FUN_120c7358 stores four dwords at owner+0x424..+0x430.",
+      "distinction": "Descriptor kinds in the first dword are not owner mode +0x6f0. No evidence in this milestone proves a queue, dispatcher, Server handoff, or action execution for the record.",
+      "path_examples": "FUN_120c8434 mode 1/2 writes kinds 8/10 on its no-target path; FUN_120c80a4 mode 8/1/2/0x10 writes kinds 12/9/11/2 on a selected-record path."
+    }
+  },
+  "runtime": {
+    "performed": false,
+    "reason": "The named contract was addressed by direct-write census and static dataflow/caller tracing; no runtime experiment was needed or launched.",
+    "processes_or_instrumentation": "None created; no cleanup action required."
+  },
+  "verification": {
+    "method": "Ghidra program-scoped Client.dll MOV search for 0x6F0, instruction addresses, decompiler dataflow and direct caller lists for writer/input functions, plus direct field-store inspection of FUN_120c7358.",
+    "search_result": "282802 parsed instructions scanned; 50 matches; truncated=false; 15 direct object writes after excluding stack locals.",
+    "evidence_correction": "Corrected iteration814 and client dialogue ledger wording: FUN_120c8434 writes kinds 8/10 into the four-dword record via FUN_120c7358; it does not prove a queue and does not set owner mode.",
+    "scope_limit": "Static Client contract only. No production implementation, runtime behavior, Server-side effect, or combat result was verified."
+  },
+  "remaining_limits": [
+    "User-visible labels for owner modes and opaque input indices are unresolved.",
+    "The complete consumer of owner+0x424..+0x430 is unresolved; do not label the record a queue or action until its downstream read/dispatch is traced.",
+    "No target input-to-action execution, Server actor state transition, LIFE delta, hostility/attackability, damage formula/RNG, or death effect was established or implemented.",
+    "Iteration814's target attempt remains a refused stale-identity gate, not evidence of unattackability or absence of combat."
+  ],
+  "next": "Iteration816: trace actual reads/callers of owner+0x424..+0x430, beginning from the record writer FUN_120c7358; determine whether the data is consumed as action execution or merely UI/client state. Connect any proven consumer to Server actor state only when the dataflow supports it; do not use another request inspector or infer queue semantics.",
+  "artifacts": [
+    "evidence/client-dialogue-cs-20261004.json",
+    "evidence/product-iteration-814.json",
+    "Ghidra Client.dll instruction search and decompiler/caller results from Iteration815"
+  ]
+}
