@@ -1,0 +1,49 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 833,
+  "date": "2026-10-18",
+  "title": "BT_HERO native pointer crosswalk precondition",
+  "status": "ATTACH_ONLY_PRECONDITION_BLOCKED; PLAYER_ID1_JOIN_UNRESOLVED",
+  "missing_gameplay_contract": "Do the BT_HERO restored unique-list pointers or their actor+0x04 keys explicitly identify the Client-visible ID1 through world actor slots 0, 1, or 3?",
+  "investigation_rationale": "The live Current NEXT requires comparing BT_HERO list and actor-table pointers on a screenshot-gated native load. The attach-only capture procedure requires an already-running GoldenLand process whose image path is verified inside runtime/disposable/work; process_rows is the project's positive-control-backed read-only inventory.",
+  "method": {
+    "kind": "read-only process precondition inventory",
+    "command": "python -c \"from automation.goldenctl import process_rows; import json; print(json.dumps([r for r in process_rows() if r.get('name','').casefold() in ('goldenland.exe','dxwnd.exe')],indent=2))\"",
+    "raw_result": "runs/iteration833-bthero-crosswalk/preflight.json",
+    "raw_result_sha256": "a0328d5fa6abd95a3dead3f3fe24420d3af2e643e3763959fba1376cdcf83d73",
+    "result": "[]",
+    "scope": "Names GoldenLand.exe and dxwnd.exe as returned by automation.goldenctl.process_rows; no process module/window enumeration, screenshot, or memory read was attempted."
+  },
+  "decision": {
+    "crosswalk_performed": false,
+    "reason": "No already-running GoldenLand.exe or dxwnd.exe existed to verify against the disposable work image. The safe-native-runtime-capture procedure is attach-only and explicitly forbids launching runtime/launcher/start-dxwnd.cmd from this path.",
+    "claim_boundary": "This does not refute or confirm pointer equality, slot0 contents, or the Client ID1 join. It establishes only that the required live-process precondition is absent in this invocation.",
+    "actions_not_taken": [
+      "No launch or termination",
+      "No foreground acquisition or user input",
+      "No screenshot",
+      "No process attachment or memory reads",
+      "No debugger, breakpoint, instrumentation, or process writes"
+    ]
+  },
+  "implementation": {
+    "production_gameplay_behavior_added": false,
+    "reason": "No runtime pointer relation was observed; fabricating an alias or ID mapping would be unsupported."
+  },
+  "uncertainty_reduced": [
+    "Confirmed the specific screenshot-gated attach-only experiment cannot run without an already-running process; no presumed PID or image identity was available.",
+    "Kept the BT_HERO actor-slot identity question OPEN rather than treating an absent process as a negative pointer result.",
+    "Selected a different implementation-oriented next route: close the existing CScript quest-reference conversion and pending-record handoff gap, requiring a real resolver/dispatch implementation rather than another request-inspection surface."
+  ],
+  "verification": {
+    "process_inventory": "automation.goldenctl.process_rows returned no GoldenLand.exe or dxwnd.exe rows.",
+    "runtime_safety": "No game processes were started or terminated; no instrumentation was armed.",
+    "tests": "No production source changed; no gameplay test applies. Evidence validation is performed before commit."
+  },
+  "remaining_limits": [
+    "No pointer values for the BT_HERO list or actor-table slots 0, 1, or 3 were captured.",
+    "No Client-visible ID1-to-Server-object pointer join was observed.",
+    "The native capture route remains unavailable without an already-running disposable GoldenLand process; this invocation did not ask the user to manipulate the desktop."
+  ],
+  "next": "Iteration834: recover the still-open CScript ASCII quest-reference-to-native-key/record conversion and the exact pending-record handoff to the 0x1405A46C quest manager from the existing writer, table-population, and consumer evidence. Implement a real resolver/consumer in the supported CScript gameplay path only if the native contract is closed; do not add another request inspector or invent queue timing/effects. If no implementation-enabling conversion/dispatch contract is found, choose a materially different playable route."
+}
