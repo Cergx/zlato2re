@@ -1,0 +1,73 @@
+{
+  "iteration": 814,
+  "status": "CLIENT_MOUSE_EDGE_CONTRACTS_PINNED_RUNTIME_TARGET_GATE_REFUSED_STALE_INPUT",
+  "milestone": "Resolve the Client input predicates feeding the target-command path and use one screenshot-gated native target gesture to seek a real action/LIFE transition.",
+  "missing_gameplay_contract": "Which host input predicates and owner modes select Client FUN_120c80a4 command branches, and can a grounded target gesture reach the Server source-target action and calculated LIFE event?",
+  "investigation_rationale": "The exact Client calls at owner update FUN_120c86b8 use API-interface slots +0x5c and +0x44; joining those slots to the host input object's verified vtable and edge field map can resolve their meanings without guessing from the UI. A fresh disposable runtime can then test the supported default-mode target route while refusing stale identity, focus, or screenshot gates.",
+  "uncertainty_reduced": [
+    "Client interface +0x5c is the host input container's left-press predicate: vtable 0x47fce0+0x5c -> 0x40c304 -> normalized value from +0xf4c.",
+    "Client interface +0x44 is the host input container's left double-click predicate: vtable 0x47fce0+0x44 -> 0x40c2c8 -> normalized value from left latch +0xf58.",
+    "Client owner +0x6f0 initializes to 0 and +0x6f4 to -1 in FUN_120c6870; FUN_120c8434 only reads modes 1/2 and queues descriptor kinds 8/10, it does not set the owner mode.",
+    "The runtime screenshot-gated ID3 target click was refused because ID3's world position changed by more than the 5-unit freshness threshold after the screenshot review; no stale target gesture was sent."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "production_changes": false,
+  "contracts": {
+    "client_input_slots": {
+      "source": "evidence/native-input-vtable-47fce0.json; evidence/native-mouse-edge-pipeline-20261009.json; Client FUN_120c86b8 static call sequence retained in evidence/client-dialogue-cs-20261004.json",
+      "+0x5c": {
+        "host_vtable_target": "0x0040c304",
+        "host_member": "+0xf4c",
+        "meaning": "left press predicate, normalized 0/1"
+      },
+      "+0x44": {
+        "host_vtable_target": "0x0040c2c8",
+        "host_member": "+0xf58",
+        "meaning": "left double-click latch predicate, normalized 0/1"
+      },
+      "boundary": "These meanings identify Client's two queried predicates; they do not establish a universal attack binding or prove the conditional queue branch was dynamically taken."
+    },
+    "client_owner_modes": {
+      "constructor": "Client FUN_120c6870 initializes owner+0x6f0=0 and owner+0x6f4=0xffffffff.",
+      "FUN_120c8434": "Reads owner+0x6f0 states 1 or 2 and queues descriptor kinds 8 or 10; no store to owner+0x6f0 occurs in this function.",
+      "setter": "UNRESOLVED; no setter location or user-visible mode mapping recovered."
+    }
+  },
+  "runtime_attempt": {
+    "run": "runs/iteration814-combat-input/runtime-observation.json",
+    "runtime": "Disposable slot1 RL_5; exact GoldenLand.exe and Client.dll identity checks passed before load.",
+    "screenshot": {
+      "path": "runs/iteration814-combat-input/screenshots/baseline-before-ground-step.png",
+      "sha256": "43547bd35a1cece304cf4bbe232d1ec4802939c5cff2e7a05b0c946a845d4aba",
+      "reviewed": true,
+      "target_client_point": [731, 489],
+      "target_world_identity_at_review": [896, 822],
+      "identity": "Client entity ID3, resource L0.M14_Ghost_Guard, matched to Server type2 actor key3"
+    },
+    "result": "The fresh immediate-before-target capture differed from the reviewed ID3 world position by more than 5; the observer raised 'target moved after screenshot review; no stale input' before focus acquisition or input. No target mouse event, command queue change, animation cue, calculated event, or before/after LIFE transition was observed.",
+    "instrumentation": "ReadProcessMemory sampling only; no debugger, breakpoints, or process writes. The attempted target gesture was not sent.",
+    "cleanup": "Owned GoldenLand/DXWnd absent; disposable reset returned baseline_hashes_match=true and external_writes=false; immutable authoritative/legacy fingerprints were unchanged."
+  },
+  "verification": {
+    "static_contract": "The input slot mappings and +0x6f0 initialization/consumer semantics were checked against existing exact vtable and Client evidence; prior erroneous wording that modes 1/2 'become' descriptors 8/10 was corrected to say those are queued descriptor kinds, not writes to the owner mode.",
+    "harness": "Derived observer compiled successfully with the x scene bound relaxed from x<790 to x<1014 and with read-only mode/edge samples added; original iteration813 source remained unchanged.",
+    "runtime": "Fresh screenshot and exact entity identity were gated; stale target detection prevented input. Cleanup and protected-input checks passed."
+  },
+  "remaining_limits": [
+    "Writers/setters for owner+0x6f0 remain unresolved; initial constructor value 0 is not proof that it stays 0 during gameplay.",
+    "No mode-to-UI gesture mapping or complete target input dispatch was recovered.",
+    "No native action queue transition, actor action animation, Server event delivery, LIFE delta, hostility/attackability, damage formula/RNG, or death effects were observed or implemented.",
+    "The screenshot freshness failure is a runtime gate refusal, not evidence that the target is unattackable or that combat is absent."
+  ],
+  "next": "Iteration815: trace Client owner+0x6f0 stores from the constructor and direct accessors/callers, with a whole-function/module-scoped result rather than another guessed UI click. Recover the actual mode setter and its caller before attempting a target gesture again. Keep any later input bound to a fresh screenshot and live identity, and change scenario/method if the setter route stalls.",
+  "artifacts": [
+    "runs/iteration814-combat-input/observer-source.json",
+    "runs/iteration814-combat-input/observe.py",
+    "runs/iteration814-combat-input/input-before.json",
+    "runs/iteration814-combat-input/identity-sample.json",
+    "runs/iteration814-combat-input/baseline-gate.json",
+    "runs/iteration814-combat-input/allow-target-input.json",
+    "runs/iteration814-combat-input/screenshots/baseline-before-ground-step.png",
+    "runs/iteration814-combat-input/runtime-observation.json"
+  ]
+}

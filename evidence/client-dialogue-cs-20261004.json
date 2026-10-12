@@ -7092,7 +7092,7 @@
       "related_mode_transition": {
         "function": "FUN_120c8434",
         "condition": "this+0x6f0 is 1 or 2, then the same +0x5c press getter is tested",
-        "writes": "mode 1 becomes 8; mode 2 becomes 10; saved fields +0x588/+0x58c and this+0x6f4 are passed to FUN_120c7358"
+        "writes": "The owner+0x6f0 value is not written here: state 1 enqueues descriptor kind 8, state 2 enqueues descriptor kind 10; saved fields +0x588/+0x58c and owner+0x6f4 are passed to FUN_120c7358"
       },
       "boundary": "This identifies a direct input-edge consumer and deferred-action enqueue boundary, not the first world hit-test or movement consumer."
     },
@@ -7113,6 +7113,47 @@
         "The first world hit-test/path/movement consumer of the queued action is not identified.",
         "The dynamic EAX value at Client.dll 0x120c8bc6 was not separately captured; do not claim that the conditional branch was dynamically observed.",
         "No actor movement or world-click semantics are established by this run."
+      ]
+    },
+    "iteration814_followup": {
+      "status": "PROVEN_STATIC_INPUT_SLOT_JOIN; RUNTIME_GESTURE_REFUSED_STALE_WORLD_IDENTITY",
+      "missing_gameplay_contract": "Meanings of the Client API input slots +0x5c/+0x44 and whether a fresh ID3 target gesture reaches the native action/LIFE path.",
+      "rationale": "Join Client FUN_120c86b8 indirect calls to the constructor-proven host input vtable and its exact getter/edge field map, then use the now-grounded ordinary target click under the existing screenshot/identity guard.",
+      "client_input_slots": {
+        "+0x5c": {
+          "target": "host vtable 0x47fce0+0x5c -> 0x40c304",
+          "field": "+0xf4c",
+          "meaning": "left press, normalized 0/1"
+        },
+        "+0x44": {
+          "target": "host vtable 0x47fce0+0x44 -> 0x40c2c8",
+          "field": "+0xf58",
+          "meaning": "left double-click latch, normalized 0/1"
+        }
+      },
+      "owner_mode": {
+        "constructor": "FUN_120c6870 initializes owner+0x6f0=0 and +0x6f4=0xffffffff.",
+        "consumer": "FUN_120c8434 reads owner+0x6f0 values 1 and 2, then queues descriptor kinds 8 and 10, respectively; it does not store owner+0x6f0.",
+        "setter": "UNRESOLVED"
+      },
+      "runtime": {
+        "run": "runs/iteration814-combat-input/runtime-observation.json",
+        "screenshot_sha256": "43547bd35a1cece304cf4bbe232d1ec4802939c5cff2e7a05b0c946a845d4aba",
+        "reviewed_target": "Client ID3 / Server key3 at world [896,822], projected visually to client [731,489].",
+        "outcome": "Immediate-before-target identity changed by more than the existing 5-unit stale-input bound. The gate refused before focus acquisition/input; no target click, queue/action, cue, event or LIFE transition.",
+        "input_sent": false,
+        "instrumentation": "ReadProcessMemory only; no debugger or process writes.",
+        "cleanup": "No owned GoldenLand/DXWnd processes remained; disposable reset baseline hashes matched, external_writes=false; protected-root signatures matched."
+      },
+      "classification_limits": [
+        "Slot meanings do not by themselves establish an attack key binding or prove a Client queue branch ran.",
+        "The constructor's initial mode 0 does not prove the gameplay mode remained 0; its setters remain unknown.",
+        "A stale-target refusal is a harness safety outcome, not a negative combat result."
+      ],
+      "source_records": [
+        "evidence/native-input-vtable-47fce0.json",
+        "evidence/native-mouse-edge-pipeline-20261009.json",
+        "evidence/client-dialogue-cs-20261004.json"
       ]
     }
   },
@@ -7266,7 +7307,7 @@
         "queue_clear_callsite": "0x120CA23C calls FUN_120C7358 after pushing four zero arguments, with DAT_12110F28 loaded into ECX earlier in the callback",
         "event_dispatch_callsite": "0x120CA271 calls FUN_1203DCB4 with EDI after the callback state gate succeeds",
         "update_route": "FUN_1203DCB4 -> FUN_1203CE10 state 13 -> FUN_1203C7F0 -> FUN_120C8E68 then FUN_120C86B8",
-        "mode_transition": "FUN_120C8434 keeps state 1 -> queue mode 8 and state 2 -> queue mode 10 as separate branches"
+        "mode_transition": "FUN_120C8434 branches on owner+0x6f0 state 1 or 2 and enqueues descriptor kind 8 or 10 respectively; it does not write owner+0x6f0"
       },
       "frame_update_candidate": {
         "function": "FUN_120C8E68",
