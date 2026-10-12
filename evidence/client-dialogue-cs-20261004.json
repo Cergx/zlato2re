@@ -14586,5 +14586,49 @@
     "status": "STATIC_EVENT_LIFE_AND_POST_MUTATION_CONTRACT_RECOVERED",
     "product": "evidence/product-iteration-820.json",
     "production_changes": false
+  },
+  "CSCRIPT_OPCODE3_SELECTOR2_SERVER_OBJECT_ROUTE": {
+    "status": "PROVEN_STATIC",
+    "claim": "Host CScript opcode 3 stages a current-entry index, an 8-bit selector, two signed 16-bit values, and (for selector 2) one optional unsigned dword into Server FUN_140294a0. Selector 2 validates source/target actors and, depending on the Server mode flag, either creates/registers a routed object or dispatches an immediate actor callback.",
+    "entry_index": "At host 0x004167C8..0x004167E9, entry pointer [this+0x2130] is subtracted from current pointer [ESP+0x1328] and divided by stride 0x6688; that index is pushed as handler param1. Server 0x140294CA..0x140294D6 directly indexes this+0x1CF4 by param1.",
+    "argument_map": {
+      "param1": "computed CScript current-entry array index",
+      "param2": "byte returned by FUN_00412E6C; selector",
+      "param3": "first signed-16 result from FUN_00412E90",
+      "param4": "second signed-16 result from FUN_00412E90",
+      "param5": "for selector 2, unsigned 32-bit result from FUN_00412EF8; otherwise opcode3 code sets -1 unless selector is one of the other extended cases",
+      "this": "Server provider object from global 0x0046D830 vtable slot +0x3C"
+    },
+    "selector2_contract": {
+      "dispatch": "Server jump table at 0x1408F7FC uses selector2 entry at 0x1408F804 -> 0x14029F4A.",
+      "source": "FUN_140294A0 reads source record pointer from this+0x1CF4[param1], then uses the record first dword as a key; FUN_1401618C and occupied world+0x2564 lookup resolve its type2/source object.",
+      "target": "param3 is used as a target slot in the occupied world+0x2564 table; target must exist and have +0x150==0. If target type bits satisfy (target+0x14 & 0x3E)==2, target LIFE+0x14FC must be positive.",
+      "mode_zero": "When *(DAT_1407FAFC+0x8C)==0, the handler requests resource DAT_1407FB00+4 and calls FUN_14034228 with source and target actor pointers. On non-null return, it writes the original param3 slot value to returned_object+0x164.",
+      "state_registration": "FUN_14034228 calculates a route using the two object positions and calls FUN_14034064. FUN_14034064 inserts the created object pointer into world+0x2564[slot], updates the occupancy bitmap rooted at world+0x2568, and returns the object; this is an object-table state mutation, not proof of a deferred queue.",
+      "mode_nonzero": "When the same flag is nonzero, the handler calls FUN_140224D8 on the source object with param4, then source vtable+0x08 with target pointer. The callback’s visible result is unresolved.",
+      "unused_argument": "The selector2 branch does not visibly consume param5 after host staging; no meaning is assigned to the optional dword."
+    },
+    "limits": [
+      "No concrete native script entry payload was joined to an execution or actor identity; the entry index is proven to index Server this+0x1CF4 but its runtime identity mapping is not independently sampled.",
+      "The resource +4 meaning and routed object tick/update consumer are unresolved; object registration alone does not prove visible movement or interaction outcome.",
+      "Mode flag source/config semantics and param4 meaning remain unresolved.",
+      "No Client combat target bridge, damage, death, or HP semantics follow from this selector2 route."
+    ],
+    "verification": {
+      "method": "Read-only PE-section-mapped Capstone disassembly of configured immutable GoldenLand.exe and Server.dll; cross-checked against the existing complete native disassembly/decompilation and prior Iteration813/819 evidence.",
+      "sha256": {
+        "GoldenLand.exe": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+        "Server.dll": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+      },
+      "positive_controls": [
+        "GoldenLand.exe 0x4167FB decodes as indirect provider vtable call [ESI+0x3C]; argument-push sequence at 0x4167EF..0x4167F7 supplies param5,param4,param3,param2,param1 in reverse order.",
+        "Reader function bodies prove FUN_412E6C returns one byte, FUN_412E90 sign-extends a 16-bit little-endian value, and FUN_412EF8 reads a little-endian 32-bit value.",
+        "Server table entry at 0x1408F804 is 0x14029F4A; this resolves selector2 independently of switch decompiler case ordering.",
+        "Server 0x1402A0E0 calls FUN_14034228; 0x1402A0F0 stores param3 at returned object+0x164. Server 0x140340E0 stores created object pointer in world+0x2564[slot]."
+      ],
+      "runtime": "None; no native game, input, debugger, or instrumentation started."
+    },
+    "next": "Iteration822: trace the typed update/tick consumer of the selector-2 object returned by FUN_14034228 after FUN_14034064 registers it in world+0x2564. Determine whether the registered object produces native movement or an interaction transition, and connect a concrete executing entry before implementing. Do not call it a queue or port a guessed visible effect.",
+    "cleanup": "No runtime process or instrumentation was created; no cleanup required."
   }
 }
