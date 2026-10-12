@@ -14630,5 +14630,52 @@
     },
     "next": "Iteration822: trace the typed update/tick consumer of the selector-2 object returned by FUN_14034228 after FUN_14034064 registers it in world+0x2564. Determine whether the registered object produces native movement or an interaction transition, and connect a concrete executing entry before implementing. Do not call it a queue or port a guessed visible effect.",
     "cleanup": "No runtime process or instrumentation was created; no cleanup required."
+  },
+  "iteration824_item_metadata_two_map_contract": {
+    "source": "evidence/product-iteration-824.json",
+    "status": "TWO_STAGE_KEY_RESOLUTION_RECOVERED_POPULATION_AND_RECORD_VALUE_OPEN",
+    "claim_level": {
+      "service_subobject_vptr": "PROVEN_RUNTIME",
+      "static_vtable_slot_target": "PROVEN_STATIC",
+      "two_stage_alias_then_metadata_lookup": "PROVEN_STATIC",
+      "specific_item1019_alias_and_record_value": "UNKNOWN",
+      "record_plus_0x30_numeric_capacity": "UNKNOWN"
+    },
+    "runtime_anchor": {
+      "snapshot": "runs/iteration806-item-metadata/snapshot.json",
+      "service_object": "0x3c94af8",
+      "embedded_subobject_offset": "0x38",
+      "captured_subobject_vptr": "0x0047f808",
+      "slot_offset": "0x28",
+      "slot_va": "0x0047f830",
+      "slot_target_va": "0x00408e28",
+      "host_executable_sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff"
+    },
+    "provider_entry": {
+      "runtime_vtable_target": "0x0041fa48",
+      "input": "one caller-supplied key argument",
+      "nested_resolver": "embedded object at service+0x38, vtable slot +0x28",
+      "resolver_buffer_bytes": 260,
+      "map_object_offset": "0x08",
+      "map_lookup": "FUN_00403754(buffer, fallback=0)",
+      "return_path": "stored map value; prior evidence identifies it as the metadata-record pointer"
+    },
+    "alias_map": {
+      "resolver_target": "0x00408e28",
+      "lookup": "FUN_00408684",
+      "node_value": "pointer at node+0x00, interpreted as a NUL-terminated string by the copying resolver",
+      "node_key": "pointer at node+0x04; lookup loop compares pointer identity after bucket selection",
+      "chain_next": "node+0x08",
+      "copy_bound": "strlen(value)+1 must be <= 0x104; otherwise resolver returns false"
+    },
+    "metadata_map": {
+      "wrapper": "FUN_00403754",
+      "bytewise_key_lookup": "FUN_004031c4",
+      "node_key": "node+0x00, compared byte-by-byte",
+      "stored_value": "node+0x04",
+      "chain_next": "node+0x08",
+      "miss_value": "zero"
+    },
+    "scope": "No gameplay behavior implemented; map population, concrete alias/value, cap and owner remain unresolved."
   }
 }

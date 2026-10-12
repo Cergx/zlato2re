@@ -1,0 +1,95 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 824,
+  "title": "Recovered two-stage native item-metadata key resolution; resource population remains open",
+  "status": "TWO_STAGE_KEY_RESOLUTION_RECOVERED_POPULATION_AND_RECORD_VALUE_OPEN",
+  "missing_gameplay_contract": "For item key QST_1_0_51 / template 1019, identify the concrete provider maps' populated alias and metadata record and the numeric value at record+0x30 that bounds item quantity.",
+  "investigation_rationale": "The preceding Server object-field trace established that a metadata record dword at +0x30 reaches the item-instance cap field but not where the record comes from. The prior read-only startup snapshot already preserves the live service subobject at service+0x38. Deriving that object's vtable target from the snapshot and the hash-pinned host image can identify the exact key-resolution function; following its nested lookup and the known metadata-map consumer can distinguish alias conversion from .itm parsing without another process preflight or arbitrary function enumeration.",
+  "uncertainty_reduced": [
+    "The Iteration806 snapshot's exact 0x80-byte runtime service-object prefix contains the pointer at service+0x38. That captured subobject vptr is 0x0047f808. On the hash-verified configured GoldenLand.exe image, vtable slot +0x28 is at 0x0047f830 and contains code pointer 0x00408e28.",
+    "The verified slot+0x0c provider target 0x0041fa48 takes one caller-supplied key argument. It calls the runtime-derived service+0x38 resolver with a 0x104-byte output buffer and maximum length 0x104, then passes that resulting buffer to FUN_00403754 using a separate map rooted at this+0x08 and a null fallback.",
+    "The nested resolver at 0x00408e28 calls 0x00408684 on its subobject map, obtains a node, reads a string pointer from node+0, and copies that NUL-terminated string to the caller buffer only when its length plus terminator fits the supplied bound. It returns false for a missing node or oversized string. The caller proceeds to the second map lookup regardless of this boolean, so its failure-buffer semantics are not recovered.",
+    "FUN_00408684 hashes the incoming key through FUN_00408524, selects a bucket from the map's +0x0c array, and follows node+0x08 links. The shown equality test is pointer equality between the incoming key and node+0x04; the hash helper and pointer-canonicalization contract remain unresolved. Do not treat this as bytewise string equality.",
+    "FUN_00403754 delegates to FUN_004031c4. That lookup compares key bytes directly, walks the map's linked nodes at +0x08, and returns node+0x04 (the stored value) when a match exists; the wrapper returns zero on a miss. Existing Iteration804 evidence identifies the returned stored value on this service route as the metadata-record pointer consumed at +0x30.",
+    "This recovers a two-stage runtime binding shape: caller key pointer -> alias-map value string -> exact-string metadata-map lookup -> stored metadata value. It does not recover either map's population, the concrete alias/resource string for QST_1_0_51, the numeric record+0x30 value for template 1019, or actor/container identity."
+  ],
+  "recovered_contract": {
+    "runtime_anchor": {
+      "snapshot": "runs/iteration806-item-metadata/snapshot.json",
+      "service_object": "0x3c94af8",
+      "embedded_subobject_offset": "0x38",
+      "captured_subobject_vptr": "0x0047f808",
+      "slot_offset": "0x28",
+      "slot_va": "0x0047f830",
+      "slot_target_va": "0x00408e28",
+      "host_executable_sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff"
+    },
+    "provider_entry": {
+      "runtime_vtable_target": "0x0041fa48",
+      "input": "one caller-supplied key argument",
+      "nested_resolver": "embedded object at service+0x38, vtable slot +0x28",
+      "resolver_buffer_bytes": 260,
+      "map_object_offset": "0x08",
+      "map_lookup": "FUN_00403754(buffer, fallback=0)",
+      "return_path": "stored map value; prior evidence identifies it as the metadata-record pointer"
+    },
+    "alias_map": {
+      "resolver_target": "0x00408e28",
+      "lookup": "FUN_00408684",
+      "node_value": "pointer at node+0x00, interpreted as a NUL-terminated string by the copying resolver",
+      "node_key": "pointer at node+0x04; lookup loop compares pointer identity after bucket selection",
+      "chain_next": "node+0x08",
+      "copy_bound": "strlen(value)+1 must be <= 0x104; otherwise resolver returns false"
+    },
+    "metadata_map": {
+      "wrapper": "FUN_00403754",
+      "bytewise_key_lookup": "FUN_004031c4",
+      "node_key": "node+0x00, compared byte-by-byte",
+      "stored_value": "node+0x04",
+      "chain_next": "node+0x08",
+      "miss_value": "zero"
+    }
+  },
+  "implementation": {
+    "changed_gameplay_behavior": false,
+    "production_files_changed": [],
+    "reason": "The static code now explains how a live item-metadata service resolves a key through two in-memory maps, but the concrete population record, alias for 1019, numeric cap, and Hero/container ownership are unavailable. Implementing or granting inventory state would invent values and semantics."
+  },
+  "verification": {
+    "configured_host_image": "SHA-256 7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff; PE32 image base 0x00400000; provider entry and runtime-derived accessor target were section-mapped into .text before Capstone decoding.",
+    "runtime_pointer_provenance": "Reused the Iteration806 bounded no-input, read-only startup snapshot; no new game launch, input, debugger attach, instrumentation, or memory write was used.",
+    "ghidra": "The existing local host_action_full project returned no defined function at/containing 0x0041fa48 or 0x00408e28. Its decompile of 0x00403754 and direct callee 0x004031c4 supplied the exact metadata-map wrapper and bytewise key comparison. No function boundary was inferred for the two vtable-dispatched gaps; Capstone decoding starts at their runtime/direct-call anchors.",
+    "commands": [
+      "python .tmp/iteration824_query.py",
+      "python .tmp/iteration824_vtable.py",
+      "python .tmp/iteration824_accessor.py",
+      "python .tmp/iteration824_host_disasm.py",
+      "python .tmp/iteration824_accessor_disasm.py",
+      "python .tmp/iteration824_lookup_disasm.py",
+      "python tools/validate_evidence.py"
+    ],
+    "run_artifacts": [
+      "runs/iteration824-provider-resource/manifest.json",
+      "runs/iteration824-provider-resource/captured_accessor_vtable.json",
+      "runs/iteration824-provider-resource/provider_entry.capstone.txt",
+      "runs/iteration824-provider-resource/record_lookup_wrapper.capstone.txt",
+      "runs/iteration824-provider-resource/accessor_resolver.capstone.txt",
+      "runs/iteration824-provider-resource/resource_name_lookup.capstone.txt",
+      "runs/iteration824-provider-resource/provider_entry.stdout.txt",
+      "runs/iteration824-provider-resource/provider_entry_decompile.stdout.txt",
+      "runs/iteration824-provider-resource/resource_consumer.stdout.txt",
+      "runs/iteration824-provider-resource/record_lookup.stdout.txt",
+      "runs/iteration824-provider-resource/accessor_boundary.stdout.txt",
+      "runs/iteration824-provider-resource/accessor_decompile.stdout.txt"
+    ],
+    "runtime_and_cleanup": "No native process or instrumentation was created; all headless Ghidra subprocesses exited successfully. No unrelated GUI process was stopped."
+  },
+  "remaining_limits": [
+    "Alias-map population and the concrete QST_1_0_51 -> resource-string mapping.",
+    "Metadata-map population and the record pointer/value for template 1019.",
+    "Numeric metadata record+0x30 value, item stack-cap semantics beyond the previously established consumer, and actor/container identity for a native item grant.",
+    "The alias hash function and whether input string pointers are canonicalized; the lookup code compares the key pointers by identity.",
+    "The resolver's output-buffer contents on a failed lookup are not guaranteed by the observed caller; it ignores the resolver boolean and consults the second map anyway."
+  ],
+  "next_action": "Iteration825: trace population of the two proven provider maps, starting from the exact key-alias map insertion/constructor and resource-loader callsites, and test only the concrete QST_1_0_51 / item 1019 data path. Require a positive control for any xref scan. Recover the alias and metadata record+0x30 value from configured resources or a witnessed loader input; if that population is not represented in available inputs, pivot to another gameplay route rather than further disassembling lookup helpers."
+}
