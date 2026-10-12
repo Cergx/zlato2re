@@ -1,0 +1,59 @@
+{
+  "iteration": 837,
+  "title": "Trace Client diary list data provider",
+  "status": "CLIENT_DIARY_CONSUMER_RECOVERED; NOTICE_WRITER_AND_PROVIDER_IDENTITY_OPEN",
+  "missing_gameplay_contract": "The terminal Kotar branch shows the native notice `Добавлена запись в журнал`, but no evidence identifies the code that emits it or the record later shown in the native diary. The missing implementation contract is the consumer path from the diary UI to the persistent quest-record source.",
+  "why_this_investigation_can_resolve_it": "Iteration 836 supplied resource anchors (`gpanel_new.scr` and `diary.scr`) but no UI dispatch. Following Client.dll xrefs from the diary script/asset strings to their loader and then through diary state dispatch can recover the record-provider interface without repeating an asset/request inspector. Comparing that interface boundary with the already-proven Server pending-record/BT_DIARY writer will show whether the two are actually joined or remain separate.",
+  "prior_evidence_reused": [
+    "evidence/product-iteration-835.json: a screenshot-gated native dialogue route observed the tooltip after terminal reply 0x3583; the subsequent click was unsafe and no diary panel was inspected.",
+    "evidence/product-iteration-836.json: scripts/ui/diary.scr has a storyline-quest tab labeled object ID 2; the static button candidate remains unlinked to the panel.",
+    "evidence/product-iteration-801.json: Server quest-reference handlers enqueue 0x58-byte pending records and the world writer serializes the same manager as BT_DIARY; ordinary drain timing and Client/UI consumption remain unresolved."
+  ],
+  "method": {
+    "analysis": "Read-only Ghidra MCP analysis of the already-open Client.dll (image base 0x12000000): xrefs from the diary script and texture strings, decompilation of the diary initializer, tab dispatcher, tab-2 list builder, and GetClientAPI host-field copy. No module import, edit, runtime launch, input, debugger, breakpoint, or instrumentation.",
+    "search_control": "Program-wide Ghidra instruction search scanned 282802 instructions for absolute operand 0x12106938 and returned the one initializer write only. This was used only to avoid mistaking the vk_diary_show config global for the diary-record consumer; it is not an absence claim about indirect/API reads.",
+    "string_search_scope": "The exact CP1251 tooltip string was not found in the bounded Client.dll string query or scripts.pak/engineres.pak entry scan recorded during this investigation. Positive controls fired. These bounded results do not establish absence from every module, archive revision, runtime-generated string, or data source."
+  },
+  "observations": {
+    "diary_panel_initialization": {
+      "client_function": "FUN_12081400 at 0x12081400",
+      "xrefs": [
+        "scripts/UI/diary.scr at 0x12129b30 is referenced from FUN_12081400 at 0x12081516",
+        "engineres/diary/main at 0x12129a84 is referenced from 0x120f8a20"
+      ],
+      "behavior": "FUN_12081400 initializes seven diary image/resource objects from the engineres/diary string table, loads scripts/UI/diary.scr into object field +0x410, and clears object fields +0x3c, +0x58, and +0x74. The global diary owner is DAT_12110ba0."
+    },
+    "tab_dispatch": {
+      "client_function": "FUN_1208051c",
+      "behavior": "When given a concrete selected tab value, the function stores it at diary owner +0x438 and dispatches value 2 to FUN_1207f3d0. A value of 0xffffffff preserves the current tab. This is the record-list path corresponding by index to the static diary.scr object-ID-2 storyline-quest tab; the script-to-field callback binding itself was not separately recovered."
+    },
+    "tab_2_record_provider": {
+      "client_function": "FUN_1207f3d0 at 0x1207f3d0",
+      "provider_pointer": "GetClientAPI copies host input field +0x60 into Client global DAT_12110bac at 0x120caa3d. This establishes a host-provided interface pointer, not its concrete owner/class.",
+      "read_contract": "FUN_1207f3d0 calls provider vtable slot +0x10 for a record count; for each index i it calls slot +0x28 with (i, output buffer, 0x1040). Only a successful getter result whose bit i is set in the bitmap read from DAT_12110efc+0xf8 is appended to the diary list via FUN_120829dc/FUN_12082664. The provider output is therefore the Client's source for tab-2 displayed records, subject to that bitmask gate.",
+      "unresolved_names": "The interface's methods, buffer encoding/content, bitmap semantics, and identity of the host-provided object at input +0x60 are unresolved. No name/title/body or record-ID mapping was recovered."
+    },
+    "server_persistence_comparison": {
+      "server_side_fact": "Iteration 801 established RS_StageEnable/RS_StorylineQuestEnable pending-record insertion and BT_DIARY serialization through the same Server manager DAT_14088E04.",
+      "join_result": "No evidence in this Client trace proves that host input +0x60 is DAT_14088E04, a projection of its queued/serialized records, or the writer for the tooltip. The Client list provider and Server persistence sink remain distinct observed interfaces until the host binding is recovered."
+    },
+    "notification_literal": "No xref from a literal `Добавлена запись в журнал` was available in the queried Client program; the exact bounded string searches listed above produced no hit. The actual notification callback/writer remains unidentified."
+  },
+  "uncertainty_reduced": "The diary storyline-tab renderer is no longer an unknown static panel: Client.dll reads its displayed records from a host-supplied indexed provider (count at vtable +0x10, record retrieval at +0x28) and applies a separate per-index bitmap gate before appending rows. This narrows the missing link to the producer/binding behind GetClientAPI input field +0x60 and its relationship, if any, to Server DAT_14088E04/BT_DIARY. It does not connect the native tooltip to an emitted record.",
+  "implementation": {
+    "files_changed_for_gameplay": [],
+    "decision": "No production implementation: provider object identity, payload encoding, visibility-bit semantics, record lifetime, the notification callback, and the Client-host-to-Server pending-record join remain unsupported. Implementing quest/diary content or associating the tooltip with BT_DIARY would invent semantics."
+  },
+  "verification": {
+    "static": "Successful Ghidra xref/decompile chain: diary script string -> FUN_12081400 -> global diary owner DAT_12110ba0 -> FUN_1208051c tab dispatch -> FUN_1207f3d0 indexed provider reads -> GetClientAPI host field +0x60 copied to DAT_12110bac. The tool-reported instruction scan covered all 282802 parsed Client.dll instructions for operand 0x12106938; positive controls for the bounded string searches succeeded.",
+    "runtime": "No GoldenLand/DXWnd process launched or owned; no foreground input, debugger, memory capture, instrumentation, or external persistent-state changes. No cleanup was needed.",
+    "tests": "No production code changed; no gameplay tests were run. Evidence JSON validation and repository evidence validator are required after state/integrity updates."
+  },
+  "cleanup": {
+    "owned_game_processes": [],
+    "instrumentation": "None applied.",
+    "protected_inputs_or_runtime_mutations": "None.",
+    "unrelated_changes": "Unchanged."
+  },
+  "next_milestone": "Iteration 838 — resolve the concrete producer/owner bound to Client GetClientAPI input field +0x60 and test whether its count/get-record vtable serves the Server DAT_14088E04/BT_DIARY record family. Follow the host API construction/copy path and compare method contracts; if no direct join exists, preserve that separation and pivot to the exact tooltip callback source. Do not repeat diary asset parsing or claim the tooltip writer from adjacency."
+}
