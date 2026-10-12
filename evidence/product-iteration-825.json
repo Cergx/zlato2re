@@ -1,0 +1,73 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 825,
+  "title": "Recovered item-provider alias-map construction and generic insertion contract",
+  "status": "GENERIC_PROVIDER_ALIAS_MAP_MECHANISM_RECOVERED; ITEM_ALIAS_AND_METADATA_POPULATION_UNRESOLVED",
+  "missing_gameplay_contract": "For QST_1_0_51/template 1019, resolve the provider alias-map key/value and metadata record pointer, especially the numeric record+0x30 value consumed as the item quantity cap; identify the receiving actor/container before implementing a grant.",
+  "investigation_rationale": "Iteration824 recovered the provider's two-stage runtime lookup but not how either map is populated. This iteration traced the exact provider constructor and embedded alias-map constructor, then used a positive-control-backed direct-call census and a complete CFG walk of the generic map insertion helper. That can distinguish generic map mechanics from actual item data. The direct-call census is explicitly not treated as coverage of virtual insertion calls.",
+  "uncertainty_reduced": [
+    "Hash-pinned GoldenLand.exe at SHA-256 7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff has PE32 image base 0x400000. Exact decoded direct calls across raw-backed .text (VA 0x401000, raw size 0x40000) and .text1 (VA 0x441000, raw size 0x2000) total 2,848. The scanner fired on known positive controls 0x41fa75->0x403754 and 0x41fb03->0x408eb0.",
+    "The provider-construction caller 0x42ca7c invokes constructor 0x41fa84 at 0x42cd1e; the existing object/service observation identifies the constructed service global at 0x469d50. The provider's embedded alias subobject is at +0x38 and has vtable 0x47f808.",
+    "At 0x41fb03 the provider constructor calls generic alias-map constructor 0x408eb0 with exponent 8 for service+0x38. The constructor stores capacity as 1<<8 (256), allocates and zeroes the bucket array, and clears its count/vector fields. This is an empty-map construction, not item-map population.",
+    "The alias-map vtable insertion cell 0x47f824 points to wrapper 0x408f80, which forwards to primitive 0x408808. The primitive takes a NUL-terminated string value as argument 1 and an opaque 32-bit key as argument 2; it copies the string into node+0, stores the key at node+4 and the chain-next pointer at node+8.",
+    "A CFG traversal of 0x408808 reaches 195 instructions in 0x408808..0x4089fb, two return sites, and no indirect exits. It checks the sorted key vector for a duplicate before allocating; on a new key it hashes the key, allocates/copies the string, links the node into the hash bucket, and inserts a sorted-vector key/hash pair.",
+    "The raw-backed exact direct-call census found 32 calls to constructor 0x408eb0 and only one direct call to insertion primitive 0x408808, from wrapper 0x408f88. This does not exclude virtual insertion calls. The nearby separate global map at 0x46c308 is initialized with static skill names keyed by IDs 0..26; it is not the item provider global 0x469d50.",
+    "No provider-population call was proven to add the QST_1_0_51 alias or template-1019 metadata record. The record pointer/value at +0x30, item cap, and receiving actor/container remain unresolved."
+  ],
+  "recovered_contract": {
+    "provider": {
+      "global": "0x469d50",
+      "constructor_callsite": "0x42cd1e",
+      "constructor": "0x41fa84",
+      "alias_map_offset": "0x38",
+      "alias_map_vtable": "0x47f808",
+      "insertion_slot_cell": "0x47f824",
+      "insertion_slot_target": "0x408f80"
+    },
+    "alias_map_constructor": {
+      "entry": "0x408eb0",
+      "provider_argument": 8,
+      "capacity_expression": "1 << argument",
+      "capacity": 256,
+      "effect": "allocates/zeros bucket array and clears table metadata; inserts no records"
+    },
+    "generic_insert": {
+      "wrapper": "0x408f80",
+      "primitive": "0x408808",
+      "primitive_caller": "0x408f88",
+      "arguments": "copied string value first; opaque u32 key second",
+      "node_layout": "12 bytes: value pointer +0, key +4, chain next +8",
+      "duplicate_policy": "sorted key vector rejects an existing key",
+      "new_key_path": "hash key, allocate/copy NUL-terminated value, link node into bucket, insert sorted-vector key/hash pair"
+    }
+  },
+  "implementation": {
+    "changed_gameplay_behavior": false,
+    "production_files_changed": [],
+    "reason": "The generic map insertion contract does not identify the QST_1_0_51 alias, template-1019 provider record or record+0x30 value, and does not identify an inventory owner. No inventory transition can be implemented without inventing these values or semantics."
+  },
+  "verification": {
+    "host_binary": "Configured authoritative GoldenLand.exe SHA-256 7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff; PE32 base 0x400000.",
+    "xref_method": "Exact Capstone CALL-immediate decoding across raw-backed .text/.text1; 2,848 direct call instructions. Positive controls 0x41fa75->0x403754 and 0x41fb03->0x408eb0 both asserted.",
+    "cfg_method": "Entry-anchored CFG traversal of the constructor, insertion primitive, wrapper, and provider constructor; conditional branches retain both successors, direct calls fall through, returns terminate paths, and indirect exits are recorded. Insert primitive reached 195 instructions, two returns, no indirect exits.",
+    "commands": [
+      "python runs/iteration825-provider-population/analyze.py",
+      "python tools/validate_evidence.py"
+    ],
+    "runtime_and_cleanup": "Static file analysis only. No GoldenLand/DXWnd process was launched or terminated; no game input, debugger, instrumentation, or memory write. No owned runtime processes or instrumentation were created."
+  },
+  "remaining_limits": [
+    "Virtual insertion callsites whose receiver is provably provider global 0x469d50 plus 0x38 have not been traced.",
+    "The actual QST_1_0_51 alias value and its provider-map insertion are unknown.",
+    "The metadata map population and template-1019 metadata record pointer/value remain unknown.",
+    "The numeric metadata record+0x30 value and exact item quantity-cap behavior remain unresolved.",
+    "The receiving actor/container, inventory identity, and visible acquired quantity are not joined to a native transition.",
+    "No executable gameplay behavior was added; this is an implementation-enabling map contract, not item-grant execution."
+  ],
+  "next_action": "Iteration826: trace only virtual insertion dispatches where backward dataflow proves the receiver derives from provider global 0x469d50 plus alias subobject +0x38. Reuse the known lookup 0x41fa48 as positive control and search only for the QST_1_0_51 key/alias handoff. Direct-call scan results do not refute virtual population. If provider population is not proven, pivot to the unresolved CScript quest-reference/pending-record execution contract rather than repeating generic map analysis.",
+  "artifacts": [
+    "runs/iteration825-provider-population/analyze.py",
+    "runs/iteration825-provider-population/trace.json",
+    "runs/iteration825-provider-population/selected.capstone.txt"
+  ]
+}

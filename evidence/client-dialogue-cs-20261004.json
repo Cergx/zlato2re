@@ -14677,5 +14677,25 @@
       "miss_value": "zero"
     },
     "scope": "No gameplay behavior implemented; map population, concrete alias/value, cap and owner remain unresolved."
+  },
+  "ITEMPROVIDERITER825": {
+    "iteration": 825,
+    "status": "PROVEN_STATIC_GENERIC_ALIAS_MAP; ITEM_POPULATION_UNKNOWN",
+    "missing_contract": "QST_1_0_51/template 1019 alias, native metadata record+0x30 cap value, and receiving actor/container",
+    "evidence": {
+      "host_sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+      "scan": "2,848 exact decoded direct calls in raw-backed GoldenLand.exe .text/.text1; positive controls 0x41fa75->0x403754 and 0x41fb03->0x408eb0",
+      "provider": "global 0x469d50, constructor call 0x42cd1e->0x41fa84; embedded alias object +0x38",
+      "map": "constructor 0x408eb0 gets exponent 8 -> 256 empty buckets; insertion vtable cell 0x47f824->0x408f80->0x408808",
+      "insert_contract": "string value arg1, opaque u32 key arg2; duplicate check via sorted-key vector; copied 12-byte node, bucket link and sorted key/hash pair",
+      "direct_call_limit": "helper 0x408808 has only wrapper direct call 0x408f88; census does not cover virtual calls; no item population is refuted"
+    },
+    "implementation": "none; alias, metadata record/value and owner remain unknown",
+    "verification": "runs/iteration825-provider-population/analyze.py; python tools/validate_evidence.py returned failures: 0",
+    "artifacts": [
+      "evidence/product-iteration-825.json",
+      "runs/iteration825-provider-population/trace.json",
+      "runs/iteration825-provider-population/selected.capstone.txt"
+    ]
   }
 }
