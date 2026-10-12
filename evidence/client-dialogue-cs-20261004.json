@@ -14172,5 +14172,36 @@
     },
     "runtime": "No new game launch/input/debugging. Existing no_match process check and Iteration795 P618 interaction failures show the known L1_3 route is not grounded for another input; no global unreachability claim.",
     "implementation": "No code change; quest mutation, save/UI consumer, callback field meanings, and ordinary drain trigger remain unsupported. Iteration800 pivots to RS_PersonAddItem and a concrete inventory consumer."
+  },
+  "STATIC_ITERATION800_INVENTORY_RESTORE_CONTRACT": {
+    "schema": "zlato2re.item-save-restore-boundary.v1",
+    "iteration": 800,
+    "product_evidence": "evidence/product-iteration-800.json",
+    "finding": "BT_HERO type2 reader restores actor handles and calls FUN_1404B1C0 with the actor inventory-name at +0x2ab0; the helper resolves two separate mapped containers, forms scripts/inventory/%s.inv, creates item objects from its guarded row loops, and assigns bounded quantities at +0xb0. The matching writer persists actor fields/handles and nested payload, not the separate container arrays in the traced callback.",
+    "limits": [
+      "No acquired RS_PersonAddItem delta was joined to save data.",
+      "No native-visible Kotar item, owner, quantity, or UI slot was observed.",
+      "Other save callbacks may persist container contents; absence from this type2 writer is not an all-save negative."
+    ],
+    "implementation": "No inventory behavior added; current evidence does not establish grant persistence, player ownership, or a reproducible visible effect."
+  },
+  "STATIC_ITERATION801_QUEST_ENABLE_CONTRACT": {
+    "schema": "zlato2re.quest-enable-pending-record.v1",
+    "iteration": 801,
+    "product_evidence": "evidence/product-iteration-801.json",
+    "registered_handlers": {
+      "RS_StageEnable": {
+        "id": "0x07000001",
+        "handler": "0x1404040C",
+        "callee": "FUN_14059030"
+      },
+      "RS_StorylineQuestEnable": {
+        "id": "0x07000004",
+        "handler": "0x14040484",
+        "callee": "FUN_1405A21C"
+      }
+    },
+    "queue_contract": "Both handlers pass DAT_14088E04 into direct callees that populate the manager's 0x58-byte pending records at +0x10/+0x14/+0x18. The world-save writer emits BT_DIARY by calling FUN_14058768(DAT_14088E04, stream), which serializes active pending records at 0x58 stride; this is a proven persistent state sink for the same manager global.",
+    "limits": "Field meanings, ordinary drain timing, native command execution, quest-stage state semantics, and visible diary/UI transition remain unresolved. No gameplay code change or native runtime experiment. See product evidence for exact trace hashes."
   }
 }

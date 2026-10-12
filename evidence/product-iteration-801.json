@@ -1,0 +1,76 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 801,
+  "title": "Kotar quest-continuation handlers enqueue BT_DIARY records",
+  "status": "STATIC_COMMAND_TO_PERSISTED_PENDING_QUEUE_CONTRACT_RECOVERED; QUEST_SEMANTICS_AND_NATIVE_VISIBLE_EFFECT_OPEN",
+  "milestone": "Recover the registered handlers for RS_StorylineQuestEnable(road) and RS_StageEnable(road, road_1), and determine whether their mutations reach an identified state consumer without inventing quest semantics.",
+  "derived_from": [
+    "evidence/product-iteration-772.json",
+    "evidence/product-iteration-798.json",
+    "evidence/product-iteration-799.json",
+    "evidence/product-iteration-800.json",
+    "runs/iteration767-cscript-item-command/registry.txt",
+    "runs/iteration800-world-writer.txt",
+    "runs/iteration800-diary-reader.txt",
+    "runs/iteration801-stage-enable-handler.txt",
+    "runs/iteration801-storyline-enable-handler.txt",
+    "runs/iteration801-stage-state-consumer.txt",
+    "runs/iteration801-storyline-state-consumer.txt",
+    "runs/iteration801-diary-writer.txt"
+  ],
+  "inputs": {
+    "server_binary": {
+      "path": "runtime/disposable/base/game/Server.dll",
+      "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+      "bytes": 589824
+    },
+    "registry_artifact": {
+      "path": "runs/iteration767-cscript-item-command/registry.txt",
+      "sha256": "1207333b613b6c1db88c4c73f3ca21347b0a11e78f1af6a26ebea3edfe1f855e"
+    },
+    "analysis": "Existing analyzed Server.dll project runtime/ghidra_proj/srv_p3; Ghidra headless -process Server.dll -noanalysis with tools/ghidra/DispatchDump.java. The project/binary input was not intentionally modified.",
+    "decompilation_artifacts": {
+      "stage_enable_handler": {"path": "runs/iteration801-stage-enable-handler.txt", "sha256": "5a3f47c0f8d60d8d6cb219129df788f19f7c8f240d8af49a4bd6b5629a6e4968"},
+      "storyline_enable_handler": {"path": "runs/iteration801-storyline-enable-handler.txt", "sha256": "e8a176ddbc62859b4fd6bd46e014b9b55deac73e71c77ee24a445642d71b3777"},
+      "stage_queue_writer": {"path": "runs/iteration801-stage-state-consumer.txt", "sha256": "5fce960d7e0c0612c1d1e414aa3d620a1c6e7b7141ff29f25682118d17b7fb86"},
+      "storyline_queue_writer": {"path": "runs/iteration801-storyline-state-consumer.txt", "sha256": "b397b542cb75f7e62dfa6a977f6f35a6df5ad3c8016655c3f1715f71d4dc9757"},
+      "diary_writer": {"path": "runs/iteration801-diary-writer.txt", "sha256": "d4a763e0bc5b5a5da8d26cf98f44f4340544cbab18e5c3c8f574c21f7cc67bc6"},
+      "prior_world_writer": {"path": "runs/iteration800-world-writer.txt", "sha256": "1709a65ac44cd3927d526171ad5406b88fe79a08ad8f1aa5e703815d1d54df64"}
+    }
+  },
+  "recovered_contract": {
+    "registration": {
+      "stage_enable": "Registry entry maps RS_StageEnable to id 0x07000001 and handler 0x1404040C.",
+      "storyline_quest_enable": "Registry entry maps RS_StorylineQuestEnable to id 0x07000004 and handler 0x14040484.",
+      "source": "Existing registry dump runs/iteration767-cscript-item-command/registry.txt, lines 165-170; its Server.dll identity matches the current base binary hash above."
+    },
+    "RS_StageEnable": {
+      "handler": "FUN_1404040C calls FUN_14038C6C(3); on accepted dispatch it passes DAT_14088E04, DAT_14089740, and DAT_14089748 to FUN_14059030.",
+      "queue_write": "FUN_14059030 rejects null argument pointers, calls the provider at DAT_14088E0C through vtable offset +0x2C with the first argument, then makes a second +0x2C vtable call with no explicit argument in the decompilation. On success it finds/expands a pending slot, sets its presence bit, and writes a 0x58-byte record containing the second argument and stack-derived values into manager fields +0x10/+0x14/+0x18. The exact payload mapping is unresolved."
+    },
+    "RS_StorylineQuestEnable": {
+      "handler": "FUN_14040484 calls FUN_14038C6C(3); on accepted dispatch it passes DAT_14088E04 and DAT_14089740 to FUN_1405A21C.",
+      "queue_write": "FUN_1405A21C rejects a null argument, queries the same provider at DAT_14088E0C through vtable offset +0x2C, finds/expands a pending slot, sets its presence bit, and writes a 0x58-byte record into manager fields +0x10/+0x14/+0x18. The 0x58-byte layout is not semantically named."
+    },
+    "persistent_state_sink": "The handlers pass DAT_14088E04 as the queue manager. The world-save writer at FUN_14031B64 emits BT_DIARY by directly calling FUN_14058768(DAT_14088E04, stream). FUN_14058768 serializes the manager's keyed records at 0x58 stride and serializes every active pending-queue slot selected by the +0x18 presence bitmap, also at 0x58 stride. The BT_DIARY reader FUN_140588C8 restores this manager (see iteration800 diary-reader evidence). This proves the command writer and save/load sink refer to the same global manager object; it does not prove normal gameplay drains these requests or show their journal/UI meaning.",
+    "prior_consumer_boundary": "Iteration798/799 recovered FUN_1405A46C's record-drain branch and a teardown dispatch, but did not prove the ordinary gameplay drain schedule or name the fields. This iteration does not claim that the stage/storyline records take a particular branch of that consumer."
+  },
+  "implementation": {
+    "changed_gameplay_behavior": false,
+    "files_changed_for_gameplay": [],
+    "reason": "Native queue insertion and BT_DIARY persistence are statically recovered, but the request fields' quest/stage meanings, ordinary consumer timing, user-visible projection, and a native-observed state transition remain unknown. Modeling quest enablement or status would invent semantics. No command inspector or simulated quest state was added."
+  },
+  "verification": {
+    "static": "Successful decompilations of the two registered handlers, their direct queue writers, and the BT_DIARY serializer in the existing Server.dll project. The exact manager global is shared between handler calls and world-save BT_DIARY dispatch. The Server.dll SHA-256 matches the validated iteration800 input.",
+    "runtime": "No native game launch, input, debugger, breakpoint, instrumentation, save mutation, or runtime process was started. No native-visible transition was observed.",
+    "tests": "No production code changed; gameplay tests were not run."
+  },
+  "unresolved": [
+    "Meaning of the fields written by FUN_14059030 and FUN_1405A21C, including how road and road_1 are encoded in their 0x58-byte records.",
+    "Whether and when normal gameplay drains these records, beyond the previously recovered teardown route.",
+    "The relationship between each pending record and a named quest/storyline/stage state.",
+    "A reproducible native-visible diary/quest transition caused by these Kotar commands."
+  ],
+  "next_action": "Iteration802: use a bounded, screenshot-gated native probe on the previously reached Kotar continuation with INT3 breakpoints at the recovered handler entries to determine whether the actual commands execute, how the shared BT_DIARY queue changes, and whether a journal/quest surface changes. Start only from a verified owned disposable runtime and exact known page; preserve per-step visual/record gates and restore INT3 state. If no reliable trigger or visible consumer remains after this materially different runtime method, pivot to another grounded gameplay route rather than repeating static command/state inspectors.",
+  "scope_guard": "The static pending-record writer and BT_DIARY persistence are recovered contracts. They are not proof of native CScript execution, normal quest progression, quest-stage meaning, a player-visible state change, or end-to-end gameplay."
+}
