@@ -1,0 +1,46 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 772,
+  "status": "FOREGROUND_GUARD_STOP_TERMINAL_CONTRACT_EXPANDED",
+  "milestone": "Atomic approval handoff passes through two scroll reviews; owned game loses foreground before scroll3. Recover full terminal quest command sequence and static handler paths.",
+  "runtime": {
+    "result": "runs/iteration772-kotar-mainquest-atomic/probe_result.json",
+    "status": "FAILED",
+    "error": "RuntimeError: foreground gate failed before stage-2 dialogue scrollbar down 3; another window owns foreground",
+    "input_after_failed_gate": "None; exception aborts before the third scrollbar gesture.",
+    "item_effect": "UNAVAILABLE: stage5 not reached; target_hit_counts null is not a negative item-effect result.",
+    "approval_method": "Write complete .staged file then tool MV into final decision filename. Two reviews consumed without empty-file failure.",
+    "cleanup": {
+      "input_integrity_unchanged": {
+        "authoritative_zlato2": true,
+        "authoritative_dxwnd": true,
+        "legacy_zlato2": true
+      },
+      "disposable_reset_after": true,
+      "no_disposable_orphans": true
+    },
+    "patch_restore": {
+      "0x120c706c": true,
+      "0x120a0f9c": true,
+      "0x1404cd28": true,
+      "0x120c99d8": true
+    },
+    "detach": true,
+    "errors": []
+  },
+  "static_terminal_sequence": [
+    "L1_Svetlograd_s1_MainQuest=1.0",
+    "RS_PersonAddItem(Hero,QST_1_0_51,1.0)",
+    "RS_StorylineQuestEnable(road)",
+    "RS_StageEnable(road,road_1)",
+    "D_CloseDialog(0.0)"
+  ],
+  "source_nodes": "runs/iteration772-terminal-quest-contract/terminal-graph.json",
+  "static_handlers": {
+    "storyline": "Registered0x07000004 ->0x14040484 validates the string argument and invokes0x1405a21c with manager DAT_14088e04. Manager resolves the key through DAT_14088e0c virtual+0x2c and allocates a presence-bit-backed0x58 record. Dynamic effect processing is OPEN.",
+    "stage": "Registered0x07000001 ->0x1404040c validates two string args and invokes0x14059030. Callee resolves the keys and adds a presence-bit-backed0x58 record; decompiler stack aliases do not establish complete record fields. Dynamic effect processing is OPEN.",
+    "close": "Registered0x01000005 ->0x1403fc60, when DAT_14088de8 and its+0x2cc pointer are nonzero, stores1 at+0x5528. Consumer/record-production timing remains OPEN."
+  },
+  "implementation": "No game implementation change. Do not implement only the grant and discard storyline/stage requests while presenting terminal execution as complete.",
+  "next": "In away mode, acquire foreground only for the still-live experiment-owned GX-Class HWND after revalidating HWND PID and disposable image ownership, then verify foreground before any input. One cause-driven continuation, with no concurrent headless launches during drive; failure of native transition closes this chain and pivots to RL5."
+}
