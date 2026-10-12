@@ -1,0 +1,69 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 799,
+  "title": "Quest pending-record field flow and bounded runtime reachability",
+  "status": "STATIC_RECORD_FIELD_FLOW_RECOVERED_NATIVE_TRIGGER_AND_EFFECT_OPEN",
+  "milestone": "Resolve field-level flow through the existing RS_QuestComplete pending queue and drain, then decide whether an already grounded native scenario can expose its consumer effect without inventing input or state changes.",
+  "derived_from": [
+    "evidence/product-iteration-795.json",
+    "evidence/product-iteration-796.json",
+    "evidence/product-iteration-797.json",
+    "evidence/product-iteration-798.json",
+    "runs/iteration799-quest-drain-decompile.txt",
+    "runs/iteration799-quest-writer-decompile.txt",
+    "runs/iteration799-quest-callback-decompile.txt",
+    "runs/20261012T110205.449206Z-051599ec/result.json"
+  ],
+  "inputs": {
+    "server_binary": {
+      "path": "runtime/disposable/base/game/Server.dll",
+      "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+      "bytes": 589824
+    },
+    "analysis": "Existing analyzed Server.dll Ghidra project srv_p3, headless -process/-noanalysis, tools/ghidra/DispatchDump.java",
+    "decompilation_artifacts": {
+      "drain": {"path": "runs/iteration799-quest-drain-decompile.txt", "sha256": "854d93ec2f5ca1cfb96cea37f3a4498cf71fa28ef9bab29de3f0ab1554b98ab4"},
+      "writer": {"path": "runs/iteration799-quest-writer-decompile.txt", "sha256": "f0ffd8e5b1085b89224591c3e366361a9ce1156d7fabd833c3f7d231524c49f9"},
+      "callback": {"path": "runs/iteration799-quest-callback-decompile.txt", "sha256": "1f5985179a34743ed0237bcc79f123170392da31924911c50d1c626b509c7a67"}
+    }
+  },
+  "recovered_contract": {
+    "drain_0x1405A46C": {
+      "function": "int __thiscall FUN_1405A46C(void *this, undefined4 *output)",
+      "queue": "Uses manager fields +0x10 (0x58-byte records), +0x14 (count), and +0x18 (presence bitmap). Active records are copied to the output buffer at 0x58 stride before manager-state processing.",
+      "keyed_state": "The first copied dword is passed to FUN_14004B40 on the container at this+4. Existing child records are scanned at 0x58 stride and compared using the copied second dword against the child key at +0x5c.",
+      "update_branch": "For a matching child key, when the copied third dword is nonzero, the consumer writes copied dwords 2 and 3 to child offsets +0x60 and +0x64. If no child matches, the consumer appends the 0x58-byte copied record only when the third dword is zero.",
+      "new_container_branch": "When the first-dword key has no container, the function allocates a 0x580-byte object and initializes its fields from the copied record; the branch distinguishes second dword == -1 from other values.",
+      "drain_completion": "After processing active records, the consumer clears the pending presence bitmap and returns the count supplied by FUN_14030F98.",
+      "semantic_limit": "Offsets and branch conditions are native decompiler observations only. The fields are not named as quest, stage, completion, or diary values; UI/save meaning remains unresolved."
+    },
+    "request_writer_0x140591B8": {
+      "function": "FUN_140591B8, confirmed in the existing Server.dll project as a keyed lookup plus pending-record mutation path; not the later record-copy helper.",
+      "new_detail": "The writer's output queue is a 0x58-byte stride with a presence bit. It copies request data into the first available/expanded pending slot, and the decompiler shows the source values copied into dwords 0..21. The VM callback enters only after FUN_14038C6C(3) succeeds, then calls FUN_140591B8.",
+      "scope": "The stack-derived inputs in the stripped callback were not assigned gameplay names or mapped to a fully interpreted 0x58-byte record. Iteration796 remains the source for the host SDB string-to-u32 lookup and armor -> 252 cross-check."
+    },
+    "reachability_assessment": {
+      "prior_native_scene": "Iteration795 identified the L1_3 warehouse manager from native hover, but the tested move-and-hold and bare-click inputs did not open a dialogue or expose CScript execution. Iterations792-793 place the P618 projection under the HUD and find no safe visible target input.",
+      "current_process_check": "Existing read-only inspect result runs/20261012T110205.449206Z-051599ec/result.json reports no_match and process_count 0.",
+      "decision": "The known P618/L1_3 route has no grounded native action that triggers RS_QuestComplete; this invocation did not repeat input, launch the game, attach a debugger, or synthesize a quest mutation. This does not establish that every possible native quest scenario is unreachable."
+    }
+  },
+  "implementation": {
+    "changed_gameplay_behavior": false,
+    "files_changed_for_gameplay": [],
+    "reason": "The field-level native queue/container dataflow is now more precise, but the callback's gameplay-field mapping, active drain trigger, user-visible quest semantics, and save/UI consumer are still unknown. Implementing quest status or progress would invent semantics. No replacement request inspector was added."
+  },
+  "verification": {
+    "static": "Headless Ghidra processed the existing Server.dll program and completed decompilation for 0x1405A46C, 0x140591B8, and 0x140403DC. Each output ends with a successful project save. The module SHA-256 matches the validated Iteration794 Server.dll input.",
+    "runtime": "No native game launch, input, debugger, breakpoint, instrumentation, or state mutation was used in Iteration799. The cited no_match process check is pre-existing evidence, not a new experiment.",
+    "tests": "No production code changed; no gameplay tests were run."
+  },
+  "unresolved": [
+    "Which ordinary gameplay caller invokes the vtable +0x24 drain and its timing relative to CScript execution.",
+    "How the VM callback's stack-derived values map to the 0x58-byte record fields and the 0x580-byte owner object.",
+    "Whether the copied record changes a quest diary, quest stage, scene, NPC, inventory, or other player-visible state.",
+    "Which BT_DIARY save/load or UI path consumes the manager-owned state.",
+    "Whether the P618 script action is reachable in a native scenario with a safe, previously untried input path."
+  ],
+  "next": "Iteration800 pivots away from the inaccessible P618 interaction route to the statically grounded RS_PersonAddItem/CScript item-grant behavior and its concrete inventory consumer. Recover a complete item identity/quantity/ownership representation and a reproducible native-visible effect before implementation; do not build another command inspector or claim synthetic inventory semantics as native parity."
+}

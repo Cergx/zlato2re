@@ -4,15 +4,15 @@ Mode: `USER_AWAY_RUNTIME_ALLOWED` — standing autonomous project work is resume
 Standing authorization: `CONTINUOUS_PROJECT_WORK_ALLOWED` until explicitly paused or revoked.
 External loop invocation rule: Each external invocation performs exactly one meaningful milestone. At its safe boundary, clean up owned runtime processes/instrumentation, record evidence, verify the changed surface, commit coherent milestone work, and update the single authoritative Current NEXT; then return a final report. Returning ends this invocation, not standing authorization; the next external invocation may continue. Never start a second milestone or restart `/loop` in the same invocation.
 
-Iteration: 798
+Iteration: 799
 
-Last completed: **Iteration798** recovered a statically proven teardown-time pending-record handoff: GoldenLand.exe cleanup calls Server API +0x08, which dispatches the world object's vtable +0x24 through thunk `0x14030A38` to `FUN_1405A46C` before module/object release. A distinct time-gated API +0x0C service callback and its active-object processing chain were traced, but no direct drain call or ordinary gameplay drain timing was established. No quest-state mutation or player-visible behavior is claimed; no source implementation change, native run, or lesson-count change. See `evidence/product-iteration-798.json` and `runs/iteration798-*`.
+Last completed: **Iteration799** recovered field-level static dataflow for the `RS_QuestComplete` pending-record writer/consumer in Server.dll: the drain copies active 0x58-stride records, keys a manager container and child records from the first two dwords, performs the conditional child-field writes/append, allocates a 0x580-byte owner on the new-container branch, then clears the pending bitmap. Field/gameplay meanings, normal drain timing, and diary/UI/save effects remain unresolved. No executable game behavior, native run, or code change. The known P618/L1_3 interaction route remains ungrounded; no new input was sent. See `evidence/product-iteration-799.json`.
 
 
 Prior turn: **the game uses DirectInput 7** (DI8 prefix `31 08 79 bf` absent from both `GoldenLand.exe` and `dinput.dll`); the two GUIDs it uses are **vtable-call arguments, not the creation REFIID**. Every WS2_32 import has live call sites: `socket(AF_INET=2, SOCK_DGRAM=2, IPPROTO_UDP=0x11)`, `bind` with `sin_family=AF_INET`, `recvfrom` into a **1024-byte** buffer, `sendto` in a flush loop, `WSAStartup(0x101)` (MAKEWORD(1,1), WinSock 1.1), and error handling on **`WSAEWOULDBLOCK` (10035)** and **`WSAENETDOWN` (10049)**. A **2-entry socket table** at `0x47D908` is closed on shutdown. Evidence: `evidence/host-udp-subsystem-20261003.json`.
 
 
-Current NEXT: **Iteration799 — pivot from the teardown-only drain route. First determine whether a bounded disposable native scenario can expose an existing positive-control `RS_QuestComplete` source-to-drain event and its observable outcome without introducing unsafe persistent state. If queue/consumer behavior is not observable or safely reachable, pivot to a different executable quest/script behavior with a concrete consumer; do not add an inspector or simulate quest mutation.**
+Current NEXT: **Iteration800 — pivot to the statically grounded `RS_PersonAddItem` CScript grant and its concrete inventory consumer. Recover an exact item identity/quantity/ownership representation and a reproducible native-visible effect before implementation; do not add another command inspector or claim synthetic inventory semantics as native parity.**
 
 Previous milestone (iteration 578, retained): **Implemented incoming type-12 dialogue presentation lifecycle, not Server VM execution.** Direct program-scoped MCP disassembly and hash-validated section-mapped Capstone confirm `0x120A0F9C` compares incoming ID against `this+0x4BC`; unchanged ID writes the cache to `+0x4C0` and returns; changed ID updates `+0x4BC` then `+0x4C0` before full-dword phrase/count tests. Changed zero/zero calls clear and returns before phrase lookup. `interaction.DialoguePresentation` implements this one-scope cache/visible-content contract. Iteration765 removed the manually injected CLEAR button and now feeds the separate record ID7 fixture only after selected reply `0x3583`; this is a record-backed presentation transition, not native callback, VM, or quest-state execution. Native cache initialization/reset and cross-object scope remain UNKNOWN.
 
@@ -37,11 +37,11 @@ Decided-so-far save grammar (do not re-derive): 104-byte header + `BT_SCRN` worl
 # Autonomous RE state
 
 Mutable working state. Rewritten freely as research advances. Companion to `AUTONOMOUS_RE_LOOP.md` (stable charter — do not put plan detail there).
-Last updated: iteration798 (complete; Current NEXT is iteration799)
+Last updated: iteration799 (complete; Current NEXT is iteration800)
 
 ## Current objective
 
-Iteration799 will test a materially different route from static teardown dispatch: use an existing grounded native-reachable quest-completion action only if a bounded disposable observation can capture its queue/consumer result safely. Otherwise choose another executable quest/script behavior with a concrete consumer. Teardown static evidence alone does not establish normal gameplay drain timing or quest state effects.
+Iteration800 will leave the inaccessible P618 interaction route and investigate the existing `RS_PersonAddItem` grant path (iterations766–767, 775) as a different executable gameplay behavior with a concrete inventory consumer. Recover the owner’s live/saved item representation and only implement if its effect can be validated against native behavior; no guessed grants or placeholder inventory.
 
 ## Current best understanding
 
