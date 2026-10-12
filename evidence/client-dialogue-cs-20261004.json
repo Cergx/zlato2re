@@ -14709,5 +14709,30 @@
     "sdb_numeric_key": 271,
     "runtime_trigger": "UNKNOWN; actor-to-pixel identity did not pass the safe hover gate",
     "quest_effect": "UNKNOWN; no command, queue drain, diary delta, or save delta was observed"
+  },
+  "PRODUCT_ITERATION_828_SLOT5_ITEM_JOIN": {
+    "iteration": 828,
+    "status": "SLOT5_SCOPED_ITEM_SEARCH_NEGATIVE; CARRIED_ITEM_IDENTITY_UNRESOLVED",
+    "missing_gameplay_contract": "Map one exact player-carried item instance to its item definition/command and a native-visible or persisted use/equip transition.",
+    "input": "Native-confirmed baseline slot5.sav bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027; active L1_1 scene was previously matched to the native view.",
+    "method": "Compared the exact L1_1 nested BT_ENTS and BT_HERO body to the existing 1,288 literal IDs from 238 .inv files in configured authoritative_zlato2/Data/scripts.pak; framing closed exactly. Positive control MON_1_0_1 found twice in slot1/L2_1 BT_ENTS.",
+    "result": {
+      "slot5_L1_1_BT_ENTS_bytes": 27314,
+      "slot5_L1_1_exact_item_ID_hits": [],
+      "slot5_BT_HERO_bytes": 7272,
+      "slot5_BT_HERO_exact_item_ID_hits": [],
+      "positive_control_slot1_L2_1_MON_1_0_1_offsets": [
+        93892,
+        95188
+      ]
+    },
+    "uncertainty_reduced": "No literal inventory-resource ID from the existing dictionary occurs in the slot5 current-scene BT_ENTS or top-level BT_HERO body. This does not prove empty inventory or exclude handle/non-text encodings, other records, or unknown ownership. No exact item/template/action was available; no native use/equip input or process was started.",
+    "pivot": "Iteration 829: investigate and integrate the native title/load-menu save-slot selection path, grounded by the existing native-confirmed slot5 load and reusable start/load goal; avoid another item-token scan absent a new owner/encoding discriminator.",
+    "product_evidence": "evidence/product-iteration-828.json",
+    "verification": {
+      "focused_static": "Slot5 L1_1 BT_ENTS closed exactly; zero exact IDs in BT_HERO and the current-scene frame; known MON_1_0_1 positive control matched twice in slot1/L2_1.",
+      "validator": "python tools/validate_evidence.py reported 1166 evidence files and zero failures.",
+      "native": "No new native run; no exact item action prerequisite."
+    }
   }
 }

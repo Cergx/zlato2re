@@ -1,0 +1,86 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 828,
+  "status": "SLOT5_SCOPED_ITEM_SEARCH_NEGATIVE; CARRIED_ITEM_IDENTITY_UNRESOLVED",
+  "milestone": "Test whether one exact carried item can be selected from the native-confirmed slot5 save by joining its player and active-scene records to the existing inventory-resource ID dictionary, before attempting any use/equip input.",
+  "missing_gameplay_contract": "Map one exact player-carried item instance in a save to its item definition/command and execute one bounded use/equip transition with a native-visible or persisted state delta.",
+  "investigation_rationale": {
+    "target": "The project-local baseline runtime/disposable/base/game/Saves/slot5.sav is independently native-load-confirmed in evidence/product-iteration-789.json and its L1_1 scene asset match is documented in evidence/product-iteration-790.json. Test the exact current-scene BT_ENTS record and top-level BT_HERO body, the two grounded places to recover an item reference without scanning unrelated saves.",
+    "method": "Parse the slot5 save with replay.save_reader; parse the configured read-only authoritative_zlato2/Data/scripts.pak .inv corpus with replay.inv_reader; compare exact ASCII item-ID tokens at identifier boundaries. Reuse the existing 1,288-ID dictionary contract and a known MON_1_0_1 saved-token positive control before treating a no-hit as a scoped result.",
+    "stop_condition": "If no exact candidate item ID appears in the player chunk or active L1_1 BT_ENTS record, do not guess from coordinates, template HP, actor order, default inventory files, or an unjoined item definition; send no native use/equip input and pivot the next milestone to another supported playable-spine route."
+  },
+  "inputs": {
+    "slot5_save": {
+      "path": "runtime/disposable/base/game/Saves/slot5.sav",
+      "size_bytes": 296462,
+      "sha256": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027",
+      "native_load_evidence": [
+        "evidence/product-iteration-789.json#proven_native",
+        "evidence/product-iteration-790.json#interpretation"
+      ]
+    },
+    "item_dictionary": {
+      "source": "configured authoritative_zlato2/Data/scripts.pak (read-only)",
+      "parser": "replay.inv_reader.parse_inv",
+      "files_parsed": 238,
+      "unique_item_ids": 1288
+    }
+  },
+  "scoped_parse": {
+    "slot5_per_level_records": 14,
+    "active_scene_record": {
+      "record_name": "L1_1",
+      "BT_PNAME_payload_bytes": 27748,
+      "nested_BT_ENTS": {
+        "offset_in_payload": 422,
+        "tag_hex": "42545f454e545320",
+        "declared_payload_bytes": 27314,
+        "end_offset": 27748,
+        "exact_closure": true
+      },
+      "exact_item_ID_token_matches_from_dictionary": []
+    },
+    "player_record": {
+      "record": "BT_HERO",
+      "body_bytes": 7272,
+      "exact_item_ID_token_matches_from_dictionary": []
+    },
+    "positive_control": {
+      "save": "runtime/disposable/base/game/Saves/slot1.sav",
+      "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "record_name": "L2_1",
+      "BT_PNAME_payload_bytes": 109769,
+      "nested_BT_ENTS": {
+        "offset_in_payload": 741,
+        "declared_payload_bytes": 109016,
+        "exact_closure": true
+      },
+      "known_dictionary_ID": "MON_1_0_1",
+      "exact_occurrence_offsets_in_BT_ENTS": [93892, 95188]
+    }
+  },
+  "uncertainty_reduced": [
+    "The exact active-scene L1_1 BT_ENTS frame in slot5 contains none of the 1,288 literal inventory-resource IDs parsed from the existing .inv corpus.",
+    "The slot5 BT_HERO body also contains none of those literal IDs.",
+    "The exact-token matcher and framing procedure detect the known MON_1_0_1 positive control in slot1/L2_1 BT_ENTS."
+  ],
+  "remaining_limits": [
+    "This scoped no-hit does not establish that the player has no inventory; item IDs may be encoded as numeric handles, references, another record, or an unsearched level/entity field.",
+    "No BT_ENTS object boundary/type or player-owner discriminator was decoded, so a token match alone would not establish player ownership.",
+    "No item in slot5 was joined to an exact item template/command or an occupied UI slot; use/equip semantics and a native state delta remain unknown.",
+    "The configured authoritative input and baseline save were read only. No native game launch or input was performed because there was no exact actionable item candidate."
+  ],
+  "native_action": {
+    "status": "NOT_RUN_PREREQUISITE_FAILED_NO_EXACT_ACTIONABLE_ITEM",
+    "reason": "No exact carried-item candidate was identified in the two scoped records; selecting an item or use/equip command would require an unsupported ownership or encoding assumption.",
+    "runtime_processes_created": [],
+    "instrumentation_created": []
+  },
+  "production_code": "None. This research-only milestone narrows literal item-ID persistence in the slot5 player and current-scene records; it does not establish empty inventory or native item behavior.",
+  "verification": {
+    "focused_static": "Slot5 L1_1 BT_ENTS closes exactly at its declared length; zero exact matches across the existing 1,288-ID dictionary in both L1_1 BT_ENTS and BT_HERO; the slot1/L2_1 MON_1_0_1 positive control matched twice.",
+    "evidence_validator": "python tools/validate_evidence.py: evidence files 1166; failures 0.",
+    "native": "No new native run: the action prerequisite failed because no exact actionable item candidate was identified. Existing slot5 native-load and L1_1 visual-match evidence is cited from iterations789-790."
+  },
+  "next": "Iteration 829: pivot to the start/load spine. Recover the native title/load-menu save-slot selection and load transition using the existing native-confirmed slot5 path, then integrate only the reusable behavior demonstrated by the observed surface. Do not repeat slot5 item scans without a new ownership or encoding discriminator; do not modify saves."
+}
