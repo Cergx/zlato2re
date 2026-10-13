@@ -1,0 +1,63 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 893,
+  "title": "Resolve saved owner references to item templates and display owner-backed saved rows",
+  "status": "OWNER_REFERENCE_TO_NUMERIC_TEMPLATE_ID_CROSSWALK_PROVEN_BY_NATIVE_RESOLVER_AND_EXACT_CORPUS; CALCULATED_SAVED_OWNER_ITEM_VIEW_INTEGRATED",
+  "missing_gameplay_contract": "Determine whether saved owner-item reference +0xa8 maps to the numeric item template under items\\data\\%d.itm, then expose a calculated saved-owner display without inventing slot placement, item names, or tooltip parity.",
+  "why_investigation_can_resolve_it": "Iteration892 identified the remaining implementation bridge and Iteration866 already established a full technical-name/provider map with reference 1019 as a positive control. The Server item-add routine receives the item key and writes its provider resolution to current-item +0xa8. Cross-checking every provider output against the numeric .itm corpus tests the generic ID bridge; rendering only rows parsed from the selected save's BT_HERO owner group binds the display to saved ownership rather than template presence alone.",
+  "uncertainty_reduced": [
+    "The exact technical-name table has 1,848 records and closes its XOR-0xAA payload at 39,076 bytes. The corresponding provider has 1,848 keys and 1,848 unique numeric output IDs.",
+    "Every one of those 1,848 provider output IDs has an items\\data\\<id>.itm member; all 1,848 embedded template IDs match the numeric filename. No template member is missing and no embedded-ID mismatch was found.",
+    "Positive control QST_1_0_51 resolves to 1019 and items\\data\\1019.itm embeds ID 1019. Independent control MON_1_0_1 resolves to 812 and items\\data\\812.itm embeds ID 812.",
+    "1,597 of the provider IDs resolve through the recovered tag-4 icon path to an existing safe items.pak resource. 251 do not resolve through that path; they remain visible as saved raw records without art. No user-facing item name is inferred.",
+    "The existing static Server evidence for FUN_1404f4fc passes the item key to provider vtable+0x2c with destination current-item +0xa8. Combined with the exact provider/table crosswalk and corpus match, +0xa8 is the numeric template ID for the supported key map.",
+    "The actual Tk viewer loaded read-only slot0.sav BT_HERO root owner group +0x10 and displayed the two parsed records: kind 0x12/reference 812/amount 1000 and kind 0x19/reference 1019/amount 1, with two resolved template icons. The screenshot is a port saved-snapshot view, not a native tooltip comparison."
+  ],
+  "implementation": {
+    "production_code_changed": true,
+    "files": [
+      "replay/input_play.py",
+      "replay/item_catalog.py"
+    ],
+    "behavior": "After a save is loaded, a READ_ONLY saved-owner button opens a scrollable view over the parsed BT_HERO root +0x10 records. Each saved +0xa8 reference is resolved as a data-driven numeric item template; the template icon is shown when its safe resource path resolves. Every row retains raw kind/reference/amount and displays an explicit icon-unavailable fallback when resolution fails.",
+    "boundaries": "This view does not restore the saved world or native live actor, infer item names or inventory positions, implement equipment or interactions, or claim Client row resource-key/tooltip parity. The static inventory preview remains explicitly PORT_ONLY and separate from this saved-record display."
+  },
+  "verification": {
+    "corpus": "python runs/iteration893-owner-item-template/verify_crosswalk.py: PASS; exact table closure and 1,848/1,848 numeric template identity; input archive SHA-256 values and results are preserved in runs/iteration893-owner-item-template/verification.json.",
+    "positive_control": "python replay/item_catalog.py: PASS for QST_1_0_51 -> 1019 -> items\\data\\1019.itm -> T_QUEST_ITEM\\QST_1_0_51.bmp -> existing 30x30 resource.",
+    "ui": "python runs/iteration893-owner-item-template/smoke_saved_owner_items.py: PASS; actual Tk Toplevel was captured with ImageGrab (960x485, SHA-256 c7dec28fecb327da64f6757d28e9d13e7f063344be161c3c4282a168702efb8e), showed both expected saved reference rows and two visible icons, and exited cleanly.",
+    "viewer": "python replay/input_play.py --smoke: PASS for record-backed l1_3 checkpoints; no GoldenLand process was launched.",
+    "syntax": "python -m py_compile replay/input_play.py replay/item_catalog.py: PASS.",
+    "evidence_validation": "python tools/validate_evidence.py: 1,230 evidence files; 0 failures."
+  },
+  "evidence_paths": [
+    "evidence/product-iteration-864.json",
+    "evidence/product-iteration-866.json",
+    "evidence/product-iteration-883.json",
+    "evidence/product-iteration-889.json",
+    "runs/iteration893-owner-item-template/verify_crosswalk.py",
+    "runs/iteration893-owner-item-template/verification.json",
+    "runs/iteration893-owner-item-template/smoke_saved_owner_items.py",
+    "runs/iteration893-owner-item-template/gui-smoke.json",
+    "runs/iteration893-owner-item-template/saved-owner-items-window.png"
+  ],
+  "cleanup": {
+    "game_or_dxwnd": "Not launched.",
+    "instrumentation": "No debugger or runtime instrumentation used.",
+    "gui": "The project viewer exited cleanly through its own Quit control; no experiment-owned UI process remained.",
+    "inputs": "Configured authoritative .sav and PAK archives were read only; all generated reports and screenshots are under project_root/runs/iteration893-owner-item-template."
+  },
+  "limits": [
+    "The corpus proves the numeric template-ID crosswalk, not that a reconstructed Client row uses the same image field. Client row resource-key parity remains unclaimed.",
+    "251 provider IDs have no safe icon resource according to the resolver and are displayed only as raw saved records; their item semantics remain unresolved.",
+    "The display is a calculated saved BT_HERO snapshot, not native live state or a full load. Item names, slot positions, equipment, selection, tooltip/native UI semantics, spending, combat, and world restoration remain unsupported."
+  ],
+  "next": "Iteration894 — Pivot to the identified live combat actor's state lifecycle: trace its initialization/accessors into concrete damage or state-change consumers and recover a calculable native LIFE transition. Treat actor+0x604/+0x608 only as coordinate-like unless concrete dataflow connects them; never substitute template HP or an inspector-only result for current-instance state.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "invocations_this_turn": 1,
+    "next_milestone_started": false,
+    "recorded_at_iteration": 893
+  }
+}

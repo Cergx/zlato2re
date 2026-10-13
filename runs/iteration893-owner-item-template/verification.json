@@ -1,0 +1,97 @@
+{
+  "status": "PASS",
+  "inputs": {
+    "sdb_archive_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+    "tech_names_sha256": "bacfc79409dfea4fad1ab85d21235c2e4d7f37c4525b69c87f7838634f391796",
+    "items_archive_sha256": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0"
+  },
+  "technical_name_record_count": 1848,
+  "technical_name_exact_closure_bytes": 39076,
+  "provider_key_count": 1848,
+  "provider_unique_output_ids": 1848,
+  "numeric_item_template_file_count": 1848,
+  "provider_ids_missing_template_file_count": 0,
+  "provider_id_template_header_mismatch_count": 0,
+  "provider_ids_with_existing_icon_resource_count": 1597,
+  "provider_id_icon_failure_count": 251,
+  "positive_controls": {
+    "QST_1_0_51": {
+      "provider_id": 1019,
+      "template_member": "items\\data\\1019.itm",
+      "embedded_template_id": 1019
+    },
+    "MON_1_0_1": {
+      "provider_id": 812,
+      "template_member": "items\\data\\812.itm",
+      "embedded_template_id": 812
+    }
+  },
+  "missing_template_id_sample": [],
+  "header_mismatch_sample": [],
+  "icon_failure_sample": [
+    {
+      "provider_id": 1596,
+      "error": "unsafe or empty inventory icon path"
+    },
+    {
+      "provider_id": 1597,
+      "error": "unsafe or empty inventory icon path"
+    },
+    {
+      "provider_id": 1598,
+      "error": "unsafe or empty inventory icon path"
+    },
+    {
+      "provider_id": 1599,
+      "error": "unsafe or empty inventory icon path"
+    },
+    {
+      "provider_id": 1600,
+      "error": "unsafe or empty inventory icon path"
+    },
+    {
+      "provider_id": 1601,
+      "error": "unsafe or empty inventory icon path"
+    },
+    {
+      "provider_id": 1602,
+      "error": "unsafe or empty inventory icon path"
+    },
+    {
+      "provider_id": 1603,
+      "error": "unsafe or empty inventory icon path"
+    },
+    {
+      "provider_id": 1604,
+      "error": "unsafe or empty inventory icon path"
+    },
+    {
+      "provider_id": 1605,
+      "error": "unsafe or empty inventory icon path"
+    },
+    {
+      "provider_id": 1606,
+      "error": "unsafe or empty inventory icon path"
+    },
+    {
+      "provider_id": 1607,
+      "error": "unsafe or empty inventory icon path"
+    },
+    {
+      "provider_id": 1608,
+      "error": "unsafe or empty inventory icon path"
+    },
+    {
+      "provider_id": 1609,
+      "error": "unsafe or empty inventory icon path"
+    },
+    {
+      "provider_id": 1610,
+      "error": "unsafe or empty inventory icon path"
+    },
+    {
+      "provider_id": 1611,
+      "error": "unsafe or empty inventory icon path"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "native_game_launched": false,
+  "read_only_save": true,
+  "selected_save": "slot0.sav",
+  "window_title": "Saved BT_HERO owner records — slot0.sav",
+  "capture": "saved-owner-items-window.png",
+  "capture_dimensions": [
+    960,
+    485
+  ],
+  "capture_sha256": "c7dec28fecb327da64f6757d28e9d13e7f063344be161c3c4282a168702efb8e",
+  "saved_record_lines": [
+    "  kind=0x00000012  reference=812  amount=1000",
+    "  kind=0x00000019  reference=1019  amount=1"
+  ],
+  "visible_icon_count": 2,
+  "backend": "Pillow ImageGrab of actual Tk Toplevel",
+  "errors": [],
+  "clean_exit": true
+}

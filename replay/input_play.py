@@ -9,13 +9,15 @@ player coordinates, HUD, dialogue and controls stay in screen space. Exact
 native crop/step/bounds are NOT proven by this control.
 Levels with SEF `scr_inv` entries expose a read-only linked inventory-resource
 preview; this does not establish merchant, ownership, or transaction semantics.
-The save-slot browser reads configured authoritative saves and can load the
-decoded BT_HERO root wallet into the inventory display. It does not restore
-the world/actors, equipment or transactions, and never writes native saves.
-`--smoke` checks only the record-backed l1_3 checkpoints; Q exits the GUI.
-`--play rl_5` runs the native-supported movement corridor at scale 1.
-Left clicks command entity1; the frozen occupancy control enables southwest
-native route replanning. H/J/K/L change only its independent camera.
+The save-slot browser reads configured authoritative saves and can load a
+decoded BT_HERO root wallet into the inventory display. “Show saved owner
+items” resolves those saved +0xa8 references through item templates and
+displays template art when present, without restoring the world, assigning
+slots, or claiming native tooltip parity. The viewer never writes native saves.
+`--smoke` checks only the record-backed l1_3 checkpoints and exits without
+launching GoldenLand. `--play rl_5` runs the native-supported movement corridor
+at scale 1. Left clicks command entity1; the frozen occupancy control enables
+southwest native route replanning. H/J/K/L change only its independent camera.
 """
 import os
 import sys
@@ -395,6 +397,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'scene_changed': False, 'travel_status': None,
         'inventory_visible': False, 'inventory_panel': None,
         'saved_wallet': None, 'saved_wallet_slot': None,
+        'saved_owner_items_window': None, 'saved_owner_items_photos': [],
         'global_map_window': None, 'global_map_photo': None,
         'trade_window': None, 'trade_photo': None,
         'save_window': None, 'save_photo': None,
@@ -763,9 +766,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 wallet = load_hero_wallet(world)
             except (OSError, SavError) as exc:
                 scene_status_label.configure(text='Wallet load failed: %s' % exc)
-                return
+            close_saved_owner_items()
             state['saved_wallet'] = wallet
             state['saved_wallet_slot'] = slot.file_name
+            saved_owner_items_button.configure(state='normal')
             close_save_browser()
             if state['inventory_visible']:
                 inventory_status_label.configure(text=inventory_caption())
@@ -908,6 +912,96 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         window.protocol('WM_DELETE_WINDOW', close_save_browser)
         state['save_window'] = window
         state['save_photo'] = photo
+    def close_saved_owner_items():
+        window = state['saved_owner_items_window']
+        if window is not None:
+            try:
+                if window.winfo_exists():
+                    window.destroy()
+            except tkinter.TclError:
+                pass
+        state['saved_owner_items_window'] = None
+        state['saved_owner_items_photos'] = []
+
+    def open_saved_owner_items():
+        wallet = state['saved_wallet']
+        if wallet is None:
+            return
+        existing = state['saved_owner_items_window']
+        if existing is not None:
+            try:
+                if existing.winfo_exists():
+                    existing.deiconify()
+                    existing.lift()
+                    return
+            except tkinter.TclError:
+                pass
+
+        import io
+        from PIL import Image, ImageTk
+        from item_catalog import ItemTemplateError, resolve_item_icon
+        from pak_reader import Pak
+
+        items_pak = Pak(os.path.join(pak_data_dir(), 'items.pak'))
+        window = tkinter.Toplevel(root)
+        window.title('Saved BT_HERO owner records — %s'
+                     % state['saved_wallet_slot'])
+        disclaimer = (
+            'READ_ONLY saved snapshot: BT_HERO root owner group +0x10. '
+            'Each +0xa8 reference resolves to its data-driven numeric '
+            'items\\data\\<reference>.itm template; image art is shown '
+            'only where that template names an existing safe resource. '
+            'Rows expose raw kind/reference/amount, not item names, native '
+            'slot positions, equipment, tooltip parity, or a restored world.')
+        tkinter.Label(
+            window, text=disclaimer, justify='left',
+            wraplength=760).pack(anchor='w', padx=8, pady=8)
+
+        body = tkinter.Frame(window)
+        body.pack(fill='both', expand=True, padx=8, pady=(0, 8))
+        text = tkinter.Text(body, width=92, height=18, wrap='none')
+        scrollbar = tkinter.Scrollbar(
+            body, orient='vertical', command=text.yview)
+        text.configure(yscrollcommand=scrollbar.set)
+        text.pack(side='left', fill='both', expand=True)
+        scrollbar.pack(side='left', fill='y')
+        icon_cache = {}
+        photos = []
+        icon_count = 0
+        for item in wallet.items:
+            reference = item.item_reference
+            if reference not in icon_cache:
+                try:
+                    icon = resolve_item_icon(items_pak, reference)
+                    image = Image.open(
+                        io.BytesIO(icon.image_bytes)).convert('RGBA')
+                    photo = ImageTk.PhotoImage(image, master=window)
+                    icon_cache[reference] = (photo, None)
+                    photos.append(photo)
+                except (ItemTemplateError, KeyError, OSError, ValueError) as exc:
+                    icon_cache[reference] = (None, type(exc).__name__)
+            photo, failure = icon_cache[reference]
+            if photo is not None:
+                text.image_create('end', image=photo)
+                icon_count += 1
+            else:
+                text.insert('end', '[icon unavailable: %s]' % failure)
+            text.insert(
+                'end', '  kind=0x%08x  reference=%d  amount=%d\n'
+                % (item.kind, reference, item.amount))
+        if not wallet.items:
+            text.insert('end', '(no saved owner-item records)\n')
+        text.configure(state='disabled')
+        tkinter.Label(
+            window, text='%d saved records; %d template icons resolved.'
+            % (len(wallet.items), icon_count), anchor='w').pack(
+                fill='x', padx=8, pady=(0, 4))
+        tkinter.Button(
+            window, text='Close saved owner-item view',
+            command=close_saved_owner_items).pack(pady=(0, 8))
+        window.protocol('WM_DELETE_WINDOW', close_saved_owner_items)
+        state['saved_owner_items_window'] = window
+        state['saved_owner_items_photos'] = photos
 
     def close_global_map_preview():
         window = state['global_map_window']
@@ -1369,7 +1463,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         if any(state[name] is not None for name in (
                 'global_map_window', 'trade_window', 'save_window',
-                'save_scene_window', 'spell_window')):
+                'save_scene_window', 'spell_window',
+                'saved_owner_items_window')):
             return
         from travel import load_destination_scene
         destination = load_destination_scene(
@@ -1508,7 +1603,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         if any(state[name] is not None for name in (
                 'global_map_window', 'trade_window', 'save_window',
-                'save_scene_window', 'spell_window')):
+                'save_scene_window', 'spell_window',
+                'saved_owner_items_window')):
             return
         # The declared-art HUD is a preview, not recovered native hit testing.
         # Keep all of its bottom-band input out of ground-command dispatch.
@@ -1603,6 +1699,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         root, text='Show inventory preview (PORT_ONLY)',
         command=toggle_inventory)
     inventory_button.pack()
+    saved_owner_items_button = tkinter.Button(
+        root, text='Show saved owner-item records (READ_ONLY)',
+        command=open_saved_owner_items, state='disabled')
+    saved_owner_items_button.pack()
     tkinter.Button(
         root, text='Browse save slots (READ_ONLY / PORT_ONLY)',
         command=open_save_browser).pack()

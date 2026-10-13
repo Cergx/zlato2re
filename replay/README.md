@@ -309,6 +309,19 @@ routine; `items\\data\\1019.itm` carries
 `items.pak`. The resolver validates the embedded ID and returns actual image
 bytes. It does not create ownership or draw the image.
 
+Iteration 893 extends the resolver with the saved-owner record consumer.
+The exact 1,848-entry key/value provider crosswalk has 1,848 unique output IDs;
+each ID has a numeric `items\\data\\<id>.itm` member whose embedded template ID
+matches. Of those templates, 1,597 resolve to existing safe icon resources;
+251 have no safe/usable icon path and stay visible as raw rows without art.
+After loading a save's BT_HERO root `+0x10` owner group, “Show saved
+owner-item records (READ_ONLY)” resolves each serialized `+0xa8` reference
+as a template ID and displays raw kind/reference/amount plus icon where
+available. This is a calculated saved-record view, not restored live
+inventory, item names, slot placement, equipment, tooltips, or interaction.
+The corpus proof and GUI evidence are under
+`runs/iteration893-owner-item-template/`.
+
 
 Iteration 866 ties the installed currency technical-name table to the
 native provider: the 1,848 `sdb\\items\\tech_names.sdb` records use an
@@ -415,15 +428,23 @@ three inline inventory references, bounded item records and extra-record spans.
 It sums only kind `0x12` amounts with signed 32-bit wrapping, rather than using
 a default balance or treating saved pointers/IDs as live identity.
 
+The calculated saved-owner view now resolves each stored reference through
+the complete technical-name/provider table and the matching numeric `.itm`
+template. The native Server allocator stores its resolver output at current
+item `+0xa8`; corpus-wide IDs and embedded template headers match. The viewer
+shows raw saved kind/reference/amount and packaged icon art where present,
+without native item names, row/slot placement, tooltip parity, or restoration.
+
 Iteration864 independently joined native selected actor 22 → owner 43 → owned
 items 82/83: kind `0x12` amount 1000 and kind `0x19` amount 1. The native
 inventory screenshot shows 1000 and the money tooltip; slot0's second BT_HERO
 group supplies those same kind/amount pairs. These IDs are observed runtime
 values, not port constants. Evidence: `evidence/product-iteration-864.json`.
 The native writer selects its root through the same script player accessor.
-Other BT_HERO fields and actors remain opaque. This is a wallet-only load/display
-slice, not native save loading, a complete saved-world restore, equipment,
-spending, loot, trade or quest execution. Source saves are never modified.
+Other BT_HERO fields and actors remain opaque. The calculated saved-item view is
+a read-only owner-record slice, not native save loading or a complete saved-
+world restore. It does not implement equipment, spending, loot, trade or quest
+execution. Source saves are never modified.
 
 ## Explicit L1_3 to L1_2 scene switch — PORT_ONLY
 
