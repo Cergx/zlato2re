@@ -1,0 +1,107 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 880,
+  "title": "Identify L1_3 entities that moved during the no-input interval",
+  "status": "NO_INPUT_POSITION_DELTAS_JOINED_TO_NAMED_CLIENT_ENTITIES; PLAYER_POSITION_STABLE",
+  "missing_gameplay_contract": "Determine whether the post-dialogue no-click position deltas observed in Iteration879 belong to the sampled player or other named scene entities, without assigning an unobserved movement cause.",
+  "why_this_investigation_can_resolve_it": "Iteration879 already captured same-process Client entity IDs, name-region strings, type-2 resource keys, and Server type-2 positions at both ends of a screenshot-confirmed 8.185-second interval with no subsequent input. Its verifier established exact numeric Client-ID/Server-key position joins. The existing Iteration854 technames crosswalk maps the ordinary resource keys to their person-resource names. Joining those retained records identifies which named entities changed without repeating the sample or the already recovered general Server ground-movement trace.",
+  "derived_from": [
+    "evidence/product-iteration-879.json",
+    "runs/iteration879-l1-3-no-click/movement-observation.json",
+    "evidence/product-iteration-854.json",
+    "runs/iteration854-client-resource-registry/crosswalk.json",
+    "evidence/product-iteration-755.json"
+  ],
+  "source_sha256": {
+    "evidence/product-iteration-879.json": "26fa012b3ff7e3ad6456313cc87f4237db301f77fa000b7a16e66600150a230a",
+    "runs/iteration879-l1-3-no-click/movement-observation.json": "2ef88c9e4f6ff3bf38fec576a4a720baa0132124e36b5c7b80a4a87938ab2bd8",
+    "evidence/product-iteration-854.json": "95e866b601ed886375cce33c430eb4a907de5b49e96cb4c6d38f375f73c83ca0",
+    "runs/iteration854-client-resource-registry/crosswalk.json": "a40e4eff7cf49cb072daddb14d8b3c916d5cf1bde2d2dba127f977c6d52c3902",
+    "evidence/product-iteration-755.json": "3992647df73d6a95448311f63f3d5628187780f7499671c6d0fcd6661e78a68f"
+  },
+  "method": {
+    "type": "offline evidence crosswalk",
+    "join": "same-run Client entity_id to Server actor_key by numeric ID/key, as verified in Iteration879; Client resource_key_raw to the hash-pinned Iteration854 technames SDB mapping",
+    "runtime_or_instrumentation": "none in Iteration880; no Ghidra query or new process sample",
+    "position_scope": "The recorded Server type-2 position pair is actor+0x18/+0x1c; no new field semantics are inferred beyond the existing Iteration755 evidence."
+  },
+  "actors": [
+    {
+      "client_id_server_key": 0,
+      "client_name_region_cp1251": "Жрец",
+      "resource_key": "0x86",
+      "resource_name": "L0.P1161_High_Priest_Cult_Heroes",
+      "position_before": [2178, 492],
+      "position_after": [2368, 600],
+      "delta": [190, 108],
+      "position_changed": true
+    },
+    {
+      "client_id_server_key": 6,
+      "client_name_region_cp1251": "Жрец",
+      "resource_key": "0x86",
+      "resource_name": "L0.P1161_High_Priest_Cult_Heroes",
+      "position_before": [1719, 1362],
+      "position_after": [1708, 1366],
+      "delta": [-11, 4],
+      "position_changed": true
+    },
+    {
+      "client_id_server_key": 7,
+      "client_name_region_cp1251": "Стражник",
+      "resource_key": "0x5e",
+      "resource_name": "L0.P1164_Officers_Male03",
+      "position_before": [717, 2563],
+      "position_after": [363, 2747],
+      "delta": [-354, 184],
+      "position_changed": true
+    },
+    {
+      "client_id_server_key": 22,
+      "client_name_region_cp1251": "Вертас",
+      "resource_key_raw": "0x80000000",
+      "resource_identity": "alternate high-bit lookup path; ordinary technames mapping unresolved",
+      "position_before": [3354, 643],
+      "position_after": [3354, 643],
+      "delta": [0, 0],
+      "position_changed": false
+    }
+  ],
+  "other_controls": {
+    "unchanged_client_server_ids": [1, 2, 3, 4, 5],
+    "camera_before": [2842, 259, 710, 64],
+    "camera_after": [2842, 259, 710, 64],
+    "post_farewell_interval_ground_or_keyboard_input": false,
+    "capture_interval_seconds": 8.185
+  },
+  "uncertainty_reduced": "The three recorded position changes belong to two Client records named `Жрец` (both resource key 0x86, mapped in Iteration854 to the high-priest person-resource family) and one named `Стражник` (resource key 0x5e, mapped to the officers-male03 family). The record named `Вертас` (ID/key22) stayed at its sampled position. Thus Iteration879's no-input position deltas do not indicate movement of the sampled player record; the changed records are other named entities, with the sampled camera unchanged.",
+  "causality_and_identity_limits": {
+    "position_source": "UNKNOWN: the retained interval does not distinguish dialogue/script event processing, autonomous/idle updates, or another simulation update.",
+    "ground_click_relation": "The movement of these three records occurred in the no-ground-input control; this does not establish whether any separate Iteration878 changes were click-caused.",
+    "visual_actor_join": "The Client name-region strings and resource keys identify captured record data; this crosswalk does not prove a pixel-level sprite-to-record join or a scene-script target mapping.",
+    "movement_semantics": "Destination, path, speed, arrival, animation, and movement algorithm remain UNKNOWN."
+  },
+  "implementation": {
+    "production_code_changed": false,
+    "executable_gameplay_behavior_added": false,
+    "reason": "This is an identity/control join over captured native records. It narrows which actors move but recovers neither the event that scheduled the movement nor a calculated update contract. Replaying these deltas would be checkpoint playback, not reimplementation."
+  },
+  "verification": {
+    "source_inspection": "Directly inspected Iteration879's before/after Client records and Iteration854's mapped_resource_keys entries for 0x86 and 0x5e.",
+    "numeric_join": "Iteration879 independently states that Client and Server type-2 positions matched exactly by numeric ID/key at both samples.",
+    "source_hashes": "All five source-file SHA-256 values are recorded above and were computed before writing this record.",
+    "runtime": "No game, Ghidra, debugger, input, or instrumentation process was started in Iteration880; no owned process was created. Iteration879's native-run cleanup remains as recorded in its evidence."
+  },
+  "remaining_limits": [
+    "Why the two `Жрец` records and the `Стражник` record changed position is unresolved.",
+    "No relation from the terminal Kotar reply to these position updates is proven.",
+    "No exact person-definition script, motion command, destination, or Server movement queue entry is joined to these records.",
+    "The ordinary Server movement path recovered for a separate slot1/RL_5 player scenario is not evidence that this L1_3 NPC update uses the same request source."
+  ],
+  "state_integrity": {
+    "state_max_lesson": 133,
+    "state_lesson_count": 132,
+    "recorded_at_iteration": 880
+  },
+  "next_milestone": "Iteration881 — In one screenshot-gated native run, stop at the visible Kotar farewell phrase before selecting its final reply; passively sample the same Client IDs/names/resource keys and Server positions for an 8-second no-input interval, then make only the known goodbye DRAG and repeat the sample after the dialogue visibly closes. This same-session before/after contrast tests whether the already identified priest/guard deltas begin before or only after the terminal reply, without repeating an uncontrolled floor click. Preserve screenshot state gates and do not infer script causality unless the controlled sequence supports it."
+}
