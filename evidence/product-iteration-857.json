@@ -1,0 +1,105 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 857,
+  "title": "Two screenshot-gated L1_3 exit-hover candidates did not produce visible travel",
+  "status": "NO_NATIVE_TRAVEL_OBSERVED; PIVOT_REQUIRED",
+  "missing_gameplay_contract": "Whether the actual L1_3 exit activates WD_LoadArea for L1_2 and whether the staged points_entrance key causes a visible player landing or reposition.",
+  "why_this_investigation_can_resolve_it": "Existing evidence already identifies tg_exit_L1_2.scr as an OnHover WD_LoadArea call and identifies the Server points_entrance consumer. A fresh, disposable slot0 load with a screenshot-confirmed L1_3 source scene followed by one mouse hover at each of two distinct visible exit candidates would directly show whether either candidate produces a rendered L1_2 transition. Screenshots and any naturally written save artifacts provide separate observables; pixel-change statistics alone are not state classification.",
+  "inputs": [
+    "evidence/native-l1-3-exit-trigger-contract-20260915.json",
+    "evidence/product-iteration-842.json",
+    "evidence/product-iteration-845.json",
+    "evidence/product-iteration-846.json",
+    "evidence/product-iteration-855.json",
+    "replay/travel.py",
+    "replay/save_reader.py",
+    "tools/_native_menu_input.py",
+    "runs/20261013T063800.617537Z-input-d6cf1498/manifest.json",
+    "runs/20261013T064046.637146Z-input-2eaaff84/manifest.json"
+  ],
+  "investigation": {
+    "source_scene_and_startup": {
+      "route": "DRAG@770:235, DRAG@210:142, DRAG@618:693; the first two actions opened/selected the existing load path and the third loaded slot0.",
+      "visual_gate": "In each run, step-003-DRAG.png was inspected and showed the same L1_3 interior gameplay scene, HUD, player, and room/arch composition as the previously captured native slot0/L1_3 scene.",
+      "window_title": "GoldenLand v1.3 (Apr 19 2004 10:44:02); the native title is generic and does not name the current area.",
+      "runtime_identity": "Both manifests identify GoldenLand.exe and the disposable Client.dll at runtime base 0x12000000 with SHA-256 fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16. The runner recorded focus before the mouse action."
+    },
+    "candidate_hover_observations": [
+      {
+        "run": "20261013T063800.617537Z-input-d6cf1498",
+        "candidate_client_point": [35, 663],
+        "candidate_description": "Lower-left/south-edge point immediately above the HUD, selected from the native scene image; this is only a screen-coordinate hypothesis, not a proven TDSC projection.",
+        "input": "HOVER for 8 seconds; no click was sent.",
+        "screenshots": {
+          "loaded_source": "runs/20261013T063800.617537Z-input-d6cf1498/screenshots/step-003-DRAG.png",
+          "before_hover": "runs/20261013T063800.617537Z-input-d6cf1498/screenshots/step-004-before-hover.png",
+          "after_hover": "runs/20261013T063800.617537Z-input-d6cf1498/screenshots/step-004-HOVER.png"
+        },
+        "content_result": "Direct inspection shows the same L1_3 room and HUD before and after; there is no visible L1_2 scene or landing. A small lower-left actor/scene difference is visible, but its cause is unestablished and is not treated as a travel event.",
+        "manifest_title_after_hover": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+        "screenshot_sha256": {
+          "loaded_source": "e0805abdc38c7206f139fed3d575f91aff42bcfc262c649c3c273b642a694639",
+          "before_hover": "1c26a46879ed24bc6da09358a7ae7458eaba863cf07d5dba29193d4e5e5dfb13",
+          "after_hover": "5ee43e19247c5fc68e663caf5fb86a2394a10f0adcb59cd18ab90308992da3db"
+        }
+      },
+      {
+        "run": "20261013T064046.637146Z-input-2eaaff84",
+        "candidate_client_point": [428, 475],
+        "candidate_description": "Center of the separate interior arch visible in the L1_3 screenshot; this is a distinct point hypothesis, not a proven dispatcher target.",
+        "input": "HOVER for 8 seconds; no click was sent.",
+        "screenshots": {
+          "loaded_source": "runs/20261013T064046.637146Z-input-2eaaff84/screenshots/step-003-DRAG.png",
+          "before_hover": "runs/20261013T064046.637146Z-input-2eaaff84/screenshots/step-004-before-hover.png",
+          "after_hover": "runs/20261013T064046.637146Z-input-2eaaff84/screenshots/step-004-HOVER.png"
+        },
+        "content_result": "Direct inspection again shows the same L1_3 room and HUD before and after; there is no visible L1_2 scene or landing. A small lower-left actor/scene difference is visible, but its cause is unestablished and is not treated as a travel event.",
+        "manifest_title_after_hover": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+        "screenshot_sha256": {
+          "loaded_source": "58c2c872a6a66f6ca531cd8c038b7d6eda04e1c5ec115906b1db3890a3c78305",
+          "before_hover": "7d3d941c08809e614b5ee9434071c41c51e86db81f8dd3ce91827fd5d63c4def",
+          "after_hover": "9415814c249b0bfa8c3b4ab37a60e180b9fdec3d7d9fb1ce43b495e96fcfc396"
+        }
+      }
+    ],
+    "saved_area_key": "Both helper manifests report game_artifacts=[]; no naturally written save was available to compare BT_INFO or a per-level area key. No saved-area transition is claimed."
+  },
+  "uncertainty_reduced": [
+    "The established mouse-only startup route reliably loads the known slot0 L1_3 scene when the existing menu/load screenshot gates pass.",
+    "Neither of the two visually distinct screen points tested here produced a visible L1_2 transition during an 8-second hover; this narrows only these point hypotheses, not the compiled OnHover behavior or the actual trigger projection.",
+    "The run tool observed no changed game files, so it supplied no new BT_INFO/per-level area-key evidence and no landing/reposition evidence."
+  ],
+  "recovered_contracts": {
+    "startup_load": "The screenshot-gated DRAG sequence reaches the loaded slot0/L1_3 native gameplay scene and is reusable for a controlled native UI experiment.",
+    "observed_input": "The two recorded HOVER actions are 8-second cursor-position changes with no button press; each run stayed focused on the disposable GoldenLand process.",
+    "travel_boundary": "The compiled script and points_entrance handler remain static evidence only. This runtime sample did not observe WD_LoadArea, L1_2, an entry-key update, or player landing."
+  },
+  "implementation": {
+    "production_code_changed": false,
+    "executable_gameplay_behavior_added": false,
+    "reason": "Neither candidate produced a native-observed area transition or landing. Implementing either hit point or injecting a recorded destination would invent behavior."
+  },
+  "verification": {
+    "screenshots": "Inspected step-003 source images and both before/after hover pairs directly; the verdict is based on visible room/scene content, not changed-pixel ratios.",
+    "manifests": "Both runs completed all four steps without errors; both report focused=true, the expected disposable Client.dll identity, game_artifacts=[], hkcu_restored=true, hkcu_restore_errors=[], disposable_reset_after=true, cleanup_errors=[], and external_writes=false.",
+    "runtime_cleanup": "After both helpers returned, automation.goldenctl.process_rows() returned no GoldenLand.exe or dxwnd.exe processes.",
+    "disposable_state": "The helper reported reset=true and baseline_hashes_match=true before and after each run; the configured project-local writable target was runtime/disposable/work, with configured authoritative game/DXWnd inputs used only as copy sources.",
+    "instrumentation": "No debugger, breakpoint, memory read/write, Procmon capture, or persistent instrumentation was used."
+  },
+  "remaining_limits": [
+    "The L1_3_T11 TDSC descriptor (number 11, x=-1, y=2933) has no recovered projection to screen coordinates; neither tested point is proven to hit its dispatcher object.",
+    "A visible L1_3-to-L1_2 native transition and the actual WD_LoadArea activation remain unobserved.",
+    "The points_entrance key's callback timing and join to the Client-rendered player remain unobserved.",
+    "No naturally written save or area-key delta was captured; the loaded slot remained unchanged in the helper's tracked artifacts.",
+    "No production behavior changed; native travel remains unsupported."
+  ],
+  "pivot": {
+    "reason": "Two distinct screenshot-gated hover candidates left the visible native scene in L1_3. Repeating another guessed point with the same input method would not resolve the projection or enable travel.",
+    "next": "Iteration858: pivot to a live combat state-change contract, using the already recovered Server current-instance LIFE field +0x14fc and event-gated subtraction/post-setter path (evidence/product-iteration-820.json). Identify a screenshot-verified native combat-ready actor and measure its actual LIFE initialization/consumer transition; do not chase actor+0x604/+0x608 unless dataflow reaches the LIFE path. Add one supported combat behavior only if the native input, live actor identity, event, and LIFE delta are joined; otherwise narrow the blocker and change method rather than expand coordinate analysis."
+  },
+  "state_integrity": {
+    "recorded_at_iteration": 857,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
