@@ -1,0 +1,59 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 902,
+  "title": "Zemfira dialogue asset and entry selector traced",
+  "status": "STATIC_ASSET_AND_GRAPH_LINK_CONFIRMED; RUNTIME_DISPATCH_AND_ENTRY_STATE_UNPROVEN",
+  "derived_from": [
+    "runs/iteration902-zemfira-dialogue-link/resolve.py",
+    "runs/iteration902-zemfira-dialogue-link/analysis.json",
+    "runs/iteration901-client-interaction/route-observation.json",
+    "runs/iteration901-client-interaction/gate-06-gameplay.png",
+    "runs/iteration901-client-interaction/hover-575-348.png",
+    "evidence/product-iteration-901.json",
+    "evidence/product-iteration-807.json",
+    "evidence/native-client-ally-ui-loader-20260914.json",
+    "evidence/host-reassembly-buffer-20261003.json"
+  ],
+  "missing_gameplay_contract": "Which dialogue resource and state selector produce the observed live Client ID2 / Zemfira topic prompt after the Iteration901 click?",
+  "why_this_investigation_can_resolve_it": "Join the existing ID2 resource identity to the native ally descriptor, inspect its explicit dialogue annotation and co-named person/dialogue assets, parse the compiled D143 command sequence, resolve command keys through dialogsphrases.sdb, and compare the output strings with the retained native screenshot. Read the compiled root predicate and attempt only the existing bounded evaluator; preserve any unsupported control-flow boundary.",
+  "uncertainty_reduced": [
+    "Existing Iteration807 evidence identifies Client entity ID2 as resource `L0.P1044_Zemfira`; the native ally UI initialization evidence proves that Client.dll consumes `scripts\\ally_sprite.scr` records keyed by `ally:`. The unique Zemfira record pairs that identity with sprite `engineres\\interface\\ally\\scr\\marianna_(Zemfira)` and has trailing comment `//L2_1.P143_Zemfira.D143`.",
+    "The exact archive person script `scripts\\persons\\l2_1.p143_zemfira.scr` declares `res_name: \"L0.P1044_Zemfira\"`. The exact dialogue graph member is `scripts\\dialogs\\zlato_czen_1\\l2_1.p143_zemfira.d143.age.cs` (21,543 bytes; SHA256 `2e624fc8e4b337e8325c7db4d5a3423e46eb4d970f0c86d881c65ba07fdbbccd`). The ally annotation and file share the L2_1/P143/Zemfira/D143 identity; the annotation omits the `zlato_czen_1` directory and `.age` suffix, so the actual runtime key-resolution step is not proven.",
+    "Tier A CScript parsing consumes the D143 file exactly to EOF with 1,311 nodes and zero out-of-range links. The sequential Tag50 wrappers 1134, 1138, 1142, and 1146 contain D_Say key 886 and D_Answer keys 892, 6645, and 4391, respectively. Exact SDB phrase lookup resolves them to `О чем ты хотел поговорить?`, `Ни о чем. Пойдем дальше.`, `Я хотел, что бы ты подождала меня здесь.`, and `Я хотел бы поговорить о твоей манере боя.` These four strings match the post-click Iteration901 screenshot text exactly, including its three numbered replies.",
+    "The D143 graph's root is Tag49 node 0 leading to Tag7 node 1. Node 1 compares Tag23 `LastPhrase` with Tag24 value 0; the bounded Tag7 semantics route equality to link +0x0c (node1062) and inequality to +0x08 (node4). This is the compiled graph's first entry gate. It does not establish the runtime LastPhrase value at the Iteration901 click or prove the path from this gate to the matched prompt.",
+    "The existing bounded evaluator does not calculate this entry path: LastPhrase=0 stops at unsupported Tag2 node1063; LastPhrase=886 yields no D_Say phrase. D143 command/reply content is now identified, but generic Tag2 execution, runtime resource dispatch, initial dialogue-state handoff, and reply effects remain unimplemented and unproven."
+  ],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "tests_added": false,
+    "reason": "A static ally annotation, matching person-script resource, and D143 page match the native screenshot, but the annotation's runtime use, missing `zlato_czen_1` path resolution, LastPhrase handoff, unsupported Tag2 branch semantics, and reply effects are not known. Wiring a viewer page to the captured screenshot or hardcoding this resource would present an unproven dispatch as calculated behavior."
+  },
+  "verification": {
+    "offline_script": "`python runs/iteration902-zemfira-dialogue-link/resolve.py` completed with exit code 0; it reads only configured scripts.pak and sdb.pak members through existing Pak, CScript, and SDB readers and writes a bounded analysis report under runs/.",
+    "member_hashes": "The run report records decompressed member sizes and SHA256 for ally_sprite.scr, the L2_1 P143 person script, its P1044 person resource, D143.age.cs, and dialogsphrases.sdb.",
+    "native_crosscheck": "Visually inspected the retained Iteration901 post-click screenshot. Its heading and three reply strings exactly equal the D_Say/D_Answer keys resolved from D143 through dialogsphrases.sdb; the separate pre-click gameplay gate has no dialogue panel.",
+    "entry_boundary": "Called the existing bounded D143 evaluator for LastPhrase=0 and LastPhrase=886; it failed closed at unsupported Tag2 node1063 and no-D_Say path, respectively. No semantics were inferred from these failures.",
+    "runtime": "No native game, debugger, Ghidra, instrumentation, or process was launched or changed in Iteration902."
+  },
+  "cleanup": {
+    "owned_processes": "None started; the bounded Python query exited.",
+    "instrumentation": "None used.",
+    "runtime_and_protected_inputs": "Configured archives were read-only; all generated analysis is in project-local runs/.",
+    "unrelated_changes": "No unrelated files were targeted."
+  },
+  "remaining_limits": [
+    "The ally_sprite.scr trailing D143 text is a comment; the native ally record parser's use of comments as dialogue dispatch is unknown. Exact script-key resolution into the `zlato_czen_1` directory is not proven.",
+    "The graph root's `LastPhrase == 0` selector is measured, but the runtime LastPhrase value at the observed click and the branch that led to node1134 are not recovered. Tag2 node1063 is outside the existing evaluator contract.",
+    "The three native reply rows are identified as D_Answer text keys, but selecting any reply, state writes, side effects, and follow-on dialogue remain unobserved.",
+    "No production gameplay behavior was added. Iteration901 remains a single live actor, one scene, one activation observation."
+  ],
+  "next_milestone": "Iteration903 — trace the native dialogue-resource dispatcher and LastPhrase state handoff from the ally/person interaction path; resolve the D143 annotation to its scene-directory member and identify the actual branch reaching D_Say(886). If that requires unsupported Tag2 semantics, recover the exact node contract before implementing a bounded dialogue interaction slice.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "invocations_this_turn": 1,
+    "next_milestone_started": false,
+    "recorded_at_iteration": 902
+  }
+}

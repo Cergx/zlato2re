@@ -16157,5 +16157,22 @@
     "raw_state_limit": "Server key2 +0x69c dwords and LIFE44, owner selection/action fields, and Client ID2 +0x24 remained unchanged in tracked snapshots. Cursor raw changed 12 to 1, meaning unknown. Untracked event/Server consumers remain possible.",
     "implementation_limit": "Active person-script/dialogue asset binding, entry selector, state preconditions, and reply semantics are not proven. Do not hardcode screenshot text or present captured state as calculated behavior. No production code or tests changed.",
     "cleanup": "Harness completed with HKCU restored, disposable reset/hash check passing, and no game artifacts/cleanup errors. Post-run process check found no GoldenLand.exe or dxwnd.exe."
+  },
+  "NATIVE_ITERATION902_ZEMFIRA_DIALOGUE_RESOURCE_AND_ENTRY_SELECTOR": {
+    "status": "STATIC_RESOURCE_CONTENT_MATCHED_TO_NATIVE_SCREEN; RUNTIME_DISPATCH_UNPROVEN",
+    "claim": "Client ID2 resource L0.P1044_Zemfira is named by the unique ally_sprite.scr descriptor whose trailing annotation is L2_1.P143_Zemfira.D143. The exact L2_1 P143 person script declares res_name L0.P1044_Zemfira. Its D143.age.cs graph contains sequential D_Say(886) and three D_Answer keys (892, 6645, 4391); all four SDB strings exactly match the Iteration901 screenshot. The D143 graph root first compares LastPhrase to 0.",
+    "missing_gameplay_contract": "Determine whether the native ally/person interaction follows the D143 annotation, how it resolves into the zlato_czen_1 scene directory, what LastPhrase value is handed to D143, and which root branch reaches the prompt.",
+    "uncertainty_reduced": "The visible Iteration901 prompt and all three reply rows are exactly present in the co-named D143 dialogue graph and resolve to the same SDB strings. The compiled root gate is LastPhrase==0 (equal edge +0x0c to node1062, unequal +0x08 to node4). The existing evaluator stops at unsupported Tag2 node1063 for LastPhrase=0; no runtime value or entry-path semantics are claimed.",
+    "direct_asset_annotation": "scripts\\ally_sprite.scr line: ally: \\\"L0.P1044_Zemfira\\\" \\\"engineres\\\\interface\\\\ally\\\\scr\\\\marianna_(Zemfira)\\\" //L2_1.P143_Zemfira.D143. The trailing text is a comment; whether runtime parsing uses it is unknown.",
+    "verification": "Read-only offline query completed with exit code 0; Tier A CScript parser consumed 21,543 bytes to EOF, 1,311 nodes, zero out-of-range links; exact SDB keys resolve. Visually compared against runs/iteration901-client-interaction/hover-575-348.png.",
+    "implementation": "No production behavior or tests added; actor-to-dialogue dispatch, state handoff, Tag2 semantics, and answer effects remain unsupported.",
+    "evidence": [
+      "evidence/product-iteration-902.json",
+      "runs/iteration902-zemfira-dialogue-link/analysis.json",
+      "runs/iteration902-zemfira-dialogue-link/resolve.py",
+      "runs/iteration901-client-interaction/hover-575-348.png",
+      "evidence/native-client-ally-ui-loader-20260914.json",
+      "evidence/product-iteration-807.json"
+    ]
   }
 }
