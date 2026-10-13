@@ -15894,5 +15894,34 @@
       "harness_stdout_sha256": "9f663d617dcbcce025b5239732071ab567aee0c0d8840de6b17586a991d6c2ab",
       "outer_stderr_sha256": "d446740a5c7e55141f3246697ffb8950e19512f63234b5bb436f57237f2bf58d"
     }
+  },
+  "NATIVE_ITERATION886_ZERO_MODE_ITEM_CANDIDATE_GATE": {
+    "iteration": 886,
+    "status": "STATIC_MODE_ZERO_CANDIDATE_GATE_RECOVERED; NO_INTEGRATED_COMMAND_CONSUMER",
+    "evidence_file": "evidence/product-iteration-886.json",
+    "evidence_file_sha256": "c55874bcbf45ae65708ae1c0ceda104507ac26ad543aca4a41d504956e4864b9",
+    "missing_gameplay_contract": "Trace the mode-zero item allocation path to understand candidate duplicate gating and common registry/owner insertion, then check for an integrated runnable consumer.",
+    "resolved": [
+      "FUN_1404e3a4 constructs and template-populates a new 0xc0 current-item candidate before evaluating mode zero.",
+      "Mode-zero candidates bypass the duplicate scan when raw +0x08==0x19 or raw +0x0c bit0x20 is clear; only otherwise does the routine scan occupied registry records for equal +0xa8 references.",
+      "A matching reference calls candidate vtable slot0 with argument 1 and returns 0xffffffff; no match and both bypass cases join the shared manager/owner registration path.",
+      "Iteration885's observer reads the runtime kind at raw current-item +0x08, so its kind25/ref1019/amount1 record numerically matches the special 0x19 bypass; this is not instruction-level proof that the reply used this path.",
+      "Generic owner stack merging/chunking is inherited from Iteration883 and is not new in Iteration886."
+    ],
+    "implementation": "None: replay/cs_dialogue.py is a strict dialogue subset, replay/item_catalog.py resolves art only, and replay/input_play.py has a static PORT_ONLY inventory preview. replay/ contains no RS_PersonAddItem or opcode 0x05000004 executor/current-item owner state; no disconnected grant model was added.",
+    "unresolved": [
+      "Meaning of raw candidate +0x0c bit0x20.",
+      "Instruction-level causal link from the Iteration885 reply interval to the allocator branch.",
+      "Save/load persistence and a native visible inventory consumer for the acquired record."
+    ],
+    "source_sha256": {
+      "evidence/native-server-full-disassembly-20260916.txt": "46dcc59ffb848d30c207079a73a3ce0d0f83410a7e68fc05af022095c8f313c0",
+      "runs/iteration885-kotar-owner-bracket/observe.py": "f1a22ecaf17e3b99b6d2dba1bb2bbae35f385d50266e3ff56ed7273fb8ac16e6",
+      "evidence/product-iteration-885.json": "677bd727551f888a863445b9f0644a714a8488d4f9e05f8b307bba2017adef4e",
+      "replay/cs_dialogue.py": "c023a06b8815a7ce316277e5df5a0693390ac6ae748fdd74b81cd87f474963a8",
+      "replay/item_catalog.py": "47c39878a9f7cdbe203d3b991f7d796abf45eaa521239e2397494db9eb748187",
+      "replay/input_play.py": "a560da956b4b5c44024aa385645aa8d6a9055edbd05b4847bdd9758769fe910a"
+    },
+    "next": "Iteration887: test whether the reply-associated owner delta is consumed by an actual native inventory UI and identify visible name/icon/slot only if directly observable. Treat this as a distinct UI-consumption question; do not infer persistence or rerun static allocator-branch analysis."
   }
 }

@@ -1,0 +1,88 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 886,
+  "title": "Trace zero-mode RS_PersonAddItem candidate gate and shared owner insertion",
+  "status": "STATIC_MODE_ZERO_BRANCH_AND_RUNTIME_FIELD_MAPPING_RECOVERED; NO_INTEGRATED_COMMAND_CONSUMER",
+  "missing_gameplay_contract": "Given the proven mode-zero call from the Kotar RS_PersonAddItem handler, determine how FUN_1404e3a4 handles a newly constructed current-item candidate, whether it reaches global/owner registration, and whether the runnable port has a command/state consumer where this behavior can be integrated.",
+  "why_this_investigation_can_resolve_it": "The complete preserved Server disassembly contains the allocator, mode split, complete zero-branch loop and common insertion tail, as well as the template-copy routine. Iteration885's read-only owner observer directly identifies the captured kind field's byte offset, allowing an exact field-to-branch comparison without replaying the Kotar route or treating the reply interval as an instruction trace.",
+  "uncertainty_reduced": [
+    "FUN_1404e3a4 allocates a 0xc0-byte candidate, initializes it with FUN_1404f81c, and populates it through FUN_1404f4fc before taking the mode-zero branch. The provider copy routine copies record +0x04 to candidate +0x08 and record +0x08 to candidate +0x0c; it also copies record +0x30 to candidate +0x34. The template/reference resolver populates candidate +0xa8.",
+    "In the mode-zero branch at 0x1404ea89, candidate +0x08 is compared with exactly 0x19. Equality bypasses the duplicate scan and rejoins the common path at 0x1404e748. If unequal, the code tests bit 0x20 of candidate +0x0c; a clear bit also bypasses the scan and rejoins the common path. No semantic name for the +0x0c bit is recovered.",
+    "Only when candidate +0x08 differs from 0x19 and candidate +0x0c has bit 0x20 set does the function scan the manager registry: global DAT_14088DF8, span +0x1c, bitmap pointer +0x20, and record-pointer table +0x18. For each occupied record, it compares existing record +0xa8 to candidate +0xa8.",
+    "A matching +0xa8 reference calls the candidate's first vtable slot with argument 1 and returns 0xffffffff. An exhausted scan (or an empty manager span) joins the common path at 0x1404e748. Thus the duplicate rejection does not apply to every mode-zero new item; it is gated by the exact candidate-field conditions above.",
+    "The shared path receives both bypass and no-duplicate cases and performs registry/owner registration. The candidate receives owner-container +0x04 at +0xac and requested chunk amount at +0xb0; manager occupancy/pointer state is updated, and the numeric registry index is written into the owner slot array at +0x0c with the owner presence bitmap at +0x14 updated. These insertion fields are inherited from Iteration883 and confirmed in the complete branch listing; they are not a new stack/owner layout discovery.",
+    "Iteration885's observer reads `kind_u32_at_0x08` directly from current-item record offset +0x08. The observed reply-interval item therefore has raw candidate +0x08 equal to 25 (0x19). If that candidate reached the proven mode-zero branch, the exact equality test would bypass the duplicate scan and continue into common registration. Iteration885 did not trace the handler/allocator call, so this is a static conditional cross-check, not instruction-level causality.",
+    "Generic existing-stack behavior is inherited from Iteration883: FUN_1404cd28 merges matching owner references into +0xb0 up to candidate cap +0x34, then chunks remaining amount by provider record +0x30; FUN_1404e3a4 has its existing-object +0xb0 increment path. It is not newly recovered in Iteration886.",
+    "The runnable consumer audit found no RS_PersonAddItem/opcode implementation in replay/. replay/cs_dialogue.py is an explicitly strict dialogue subset and rejects unsupported command 0x05000004; replay/item_catalog.py resolves item icon resources only and explicitly has no owner, slot, or stack state; replay/input_play.py's inventory view is a static PORT_ONLY preview. No current executable command/state consumer exists for this transition, so adding a disconnected item-grant model would not integrate gameplay."
+  ],
+  "evidence": {
+    "native_disassembly": {
+      "path": "evidence/native-server-full-disassembly-20260916.txt",
+      "sha256": "46dcc59ffb848d30c207079a73a3ce0d0f83410a7e68fc05af022095c8f313c0",
+      "functions_and_lines": {
+        "FUN_1404cd28_generic_owner_merge_and_chunking_inherited_from_iteration883": [95359, 95575],
+        "FUN_1404e3a4_allocation_construction_mode_split_duplicate_scan_and_common_registration": [97016, 97675],
+        "FUN_1404f4fc_template_record_to_candidate_field_copy": [98446, 98505]
+      }
+    },
+    "runtime_field_offset_crosscheck": {
+      "product_evidence": "evidence/product-iteration-885.json",
+      "product_sha256": "677bd727551f888a863445b9f0644a714a8488d4f9e05f8b307bba2017adef4e",
+      "observer": "runs/iteration885-kotar-owner-bracket/observe.py",
+      "observer_sha256": "f1a22ecaf17e3b99b6d2dba1bb2bbae35f385d50266e3ff56ed7273fb8ac16e6",
+      "observer_line": 532,
+      "observation": "raw current-item +0x08 was named kind_u32_at_0x08; Iteration885 observed kind25/reference1019/amount1 at owner slot1 and registry index57 after the reply interval. No handler/allocator call trace was captured."
+    },
+    "prior_command_and_count_contract": {
+      "product_iteration883_sha256": "58d8f521f090d4ac9650a1110e9def27fcdbf29f8faa710e8fee15fee3c5da3a",
+      "product_iteration884_sha256": "661fad8b3441a9234efe28abb469c7ede0660b5f59d987d2adfbda978d07aedd",
+      "contract": "Kotar command 0x05000004 materializes count 1; RS_PersonAddItem passes allocator mode 0, selecting 0x1404ea89."
+    },
+    "port_audit": {
+      "replay/cs_dialogue.py": {
+        "sha256": "c023a06b8815a7ce316277e5df5a0693390ac6ae748fdd74b81cd87f474963a8",
+        "ranges": [[1, 5], [61, 74], [138, 183]],
+        "result": "Strict dialogue evaluator supports D_Say, D_Answer, D_PlaySound and deferred RS_QuestComplete only; unsupported command IDs raise."
+      },
+      "replay/item_catalog.py": {
+        "sha256": "47c39878a9f7cdbe203d3b991f7d796abf45eaa521239e2397494db9eb748187",
+        "ranges": [[1, 8], [87, 116]],
+        "result": "Item-template icon resolution only; no ownership/current-item instance, slot, stack, or UI sizing model."
+      },
+      "replay/input_play.py": {
+        "sha256": "a560da956b4b5c44024aa385645aa8d6a9055edbd05b4847bdd9758769fe910a",
+        "ranges": [[1, 16], [507, 548], [1128, 1150], [1340, 1360]],
+        "result": "Inventory screen is a static PORT_ONLY item-art preview; no native owner records feed the panel."
+      },
+      "search": "Literal RS_PersonAddItem, 0x05000004, and 83886084 searches over replay/ returned no matches."
+    }
+  },
+  "implementation_decision": {
+    "new_executable_gameplay_behavior": "NONE",
+    "reason": "The native branch conditions and shared registration path are now precise, but the runnable port has no command dispatcher for RS_PersonAddItem and no current-item owner/registry state. The only existing item path resolves art, while the viewer's inventory preview is static. A new standalone grant helper would be disconnected and would overstate the integrated playable game; no production code or test was added.",
+    "fidelity_boundary": "The numeric mode-zero control flow and raw field offsets are recovered. Semantic meaning of candidate +0x0c bit 0x20 remains unresolved. The Iteration885 kind25 record is an interval observation; no call trace proves the exact CScript/allocator causal chain, and no save persistence is claimed."
+  },
+  "verification": {
+    "method": "Read-only inspection of the already preserved full Server disassembly, Iteration885 owner observer/product, and the existing runnable port's evaluator/item-art/UI paths. No new game launch, Ghidra query, memory read, debugger, instrumentation, production-code change, or test run.",
+    "source_hashes_recomputed": true,
+    "control": "The mode split is anchored by Iteration884's proven mode-zero handler argument; the runtime +0x08 interpretation is checked against the exact observer unpack_from offset at line 532. The addressed mode-zero branches at 0x1404ea89-0x1404ec0a show the specified conditionals, bitmap/pointer-table reference loop, duplicate return, and common-path joins.",
+    "port_boundary": "Existing source declares itself a strict non-general CScript evaluator; exact command-ID searches over replay/ found no RS_PersonAddItem implementation. The icon resolver docstring and viewer's inventory disclaimer explicitly prohibit treating art preview as ownership."
+  },
+  "cleanup": {
+    "owned_runtime_processes_launched": 0,
+    "instrumentation_changed": false,
+    "cleanup_required": false
+  },
+  "limits": [
+    "The symbolic meaning of current-item +0x0c bit 0x20 is unknown; report it only as a tested bit.",
+    "No runtime call trace links the observed Iteration885 reply-interval delta to FUN_14041320 or FUN_1404e3a4, despite the numeric +0x08 equality matching the mode-zero bypass condition.",
+    "No save/load persistence was tested; Iteration885 wrote no save.",
+    "No integrated item grant or current-item owner state is implemented in the runnable port.",
+    "Generic merge/count rules are prior Iteration883 findings, not a new Iteration886 result."
+  ],
+  "next": "Iteration887 — Determine whether a real native inventory surface consumes the newly observed current-item owner delta and what visible slot/name/icon it presents. Treat this as a distinct UI-consumption question, not another allocator-branch scan; preserve the rule that a reply-interval record is not persistence. If the visible surface cannot be reached without relying on an ungrounded state assumption, pivot to a different grounded playable behavior rather than replaying completed item-dispatch analysis.",
+  "state_integrity": {
+    "recorded_at_iteration": 886,
+    "unrelated_working_tree_changes_preserved": true
+  }
+}
