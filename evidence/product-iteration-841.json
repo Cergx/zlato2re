@@ -1,0 +1,77 @@
+{
+  "iteration": 841,
+  "title": "Audit Client callback-table exposure and pivot from the unresolved notice batch",
+  "status": "CLIENT_TABLE_NOT_JOINED_TO_GETCLIENTAPI_OUTPUT;_PIVOT_TO_TRAVEL_INTEGRATION",
+  "missing_gameplay_contract": "Identify the caller/consumer and record producer for Client FUN_120813b4, specifically whether the table at 0x12133310 slot +0x14 is a host/Server handoff or a Client-local dispatch table.",
+  "why_this_investigation_can_resolve_it": "The Client callback target, candidate receiver object, and complete GetClientAPI output construction can be compared directly. This can reject a direct exported-API handoff without assuming that matching 0x58 strides join Client and Server records.",
+  "prior_evidence_reused": [
+    "evidence/product-iteration-840.json: table entry 0x12133324 points to the wrapper 0x120c6f68, which invokes FUN_120813b4 with DAT_12110ba0; the batch consumer advances records by 0x58 bytes; source and Server DAT_14088E04 join remain unknown.",
+    "evidence/client-dialogue-cs-20261004.json: host and Client/Server dialogue traffic is mediated through exported API objects; host type-12 dispatch uses Client object DAT_12110f28 vtable +0xb4, not a previously established DAT_12110ba0 pointer.",
+    "evidence/product-iteration-784.json: a separate, bounded map/load_area command-to-Server path exists, but the final player landing contract remains unresolved."
+  ],
+  "static_trace": {
+    "program_scope": {
+      "open_programs": ["Client.dll"],
+      "image_base": "0x12000000",
+      "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+      "provenance_note": "The Client program and hash are inherited from the Iteration 840 Ghidra project/evidence; this invocation did not hash an authoritative file or open GoldenLand.exe/Server.dll."
+    },
+    "table_xrefs": {
+      "table_base": "0x12133310",
+      "xrefs_to_base": "Ghidra get_xrefs_to returned no references to 0x12133310.",
+      "callback_target": "Ghidra get_xrefs_to for 0x120c6f68 returned exactly the data reference from 0x12133324, the slot at table_base+0x14.",
+      "classification_limit": "The table consumer is not identified. A missing xref to the base in this Client database is not proof that no indirect/external consumer exists."
+    },
+    "GetClientAPI_output": {
+      "entry": "0x120ca88c",
+      "cleared_size": "0x58 bytes",
+      "function_callbacks": {
+        "offsets": ["+0x04", "+0x08", "+0x0c", "+0x10", "+0x14", "+0x30", "+0x34", "+0x38", "+0x3c", "+0x40", "+0x44", "+0x48", "+0x4c", "+0x50", "+0x54"],
+        "targets": ["0x120c9cc0", "0x120ca0d0", "0x120ca210", "0x120ca75c", "0x120cbd3c", "0x120cbd54", "0x120ca724", "0x120cbd18", "0x120cbcf4", "0x120cbcc8", "0x120cbf8c", "0x120cc188", "0x120cbcbc", "0x120c9c14", "0x12098fec"]
+      },
+      "returned_objects": {
+        "+0x18": "DAT_12110f28",
+        "+0x1c": "DAT_12110954",
+        "+0x20": "DAT_12110f18",
+        "+0x24": "DAT_12110f14",
+        "+0x28": "DAT_12110d9c",
+        "+0x2c": "DAT_12110cd0"
+      },
+      "negative_scope": "The decompiled output assignments contain neither 0x12133310 nor DAT_12110ba0; they establish that neither is directly returned in this GetClientAPI table, not that no other handoff path exists."
+    },
+    "receiver_object": {
+      "global": "DAT_12110ba0",
+      "allocation_and_constructor": "FUN_120caac0 allocates 0x9e0 bytes, calls FUN_12081a8c, and assigns the result to DAT_12110ba0.",
+      "constructor_vptr": "FUN_12081a8c writes PTR_LAB_121298c8 to the object's first dword; xrefs to 0x121298c8 include that constructor and FUN_12081cf8.",
+      "dispatch_relation": "FUN_120c92f8 resets this object through FUN_1208161c, but this global-object constructor does not install 0x12133310 as its vtable.",
+      "limit": "This identifies an initialized Client-side receiver, not the owner or consumer of the separate 0x12133310 table and not the upstream record producer."
+    },
+    "batch_function": "Existing Iteration 840 decompilation remains: FUN_120813b4(this,count,records) calls FUN_120806bc for each record and advances 0x58 bytes per record. This invocation did not repeat its body or inspect the Server producer."
+  },
+  "uncertainty_reduced": "The +0x14 table entry is not directly tied to the GetClientAPI output block: the complete 0x58-byte exported table returns different callbacks and object globals, while DAT_12110ba0 is constructed with a distinct vptr at 0x121298c8. Ghidra found the target's table-cell data reference but no reference to table base 0x12133310. Therefore a host/Server producer, table consumer, and direct join to DAT_14088E04 are still unproven; the original cross-module hypothesis cannot be used as an implementation contract.",
+  "pivot": {
+    "reason": "This is the third research-only milestone on the same notice/record-source branch (Iterations 839–841). The API/receiver checks narrowed the direct route but did not identify a consumer or enable executable notice behavior. Stop extending this inspector branch.",
+    "next_milestone": "Iteration 842 — pivot to an integrated travel transition using the existing WD_LoadArea -> host `map <target>` -> Server path-loading contract and a concrete exit already parsed by replay/travel.py. Implement only a scene change whose destination resource is verified in the configured levels corpus and the runnable game world; keep the entry string opaque and do not claim player landing or actor persistence. If the integrated app cannot consume the scene transition, pivot to a different executable play-spine behavior rather than another static inspector."
+  },
+  "implementation": {
+    "changed_gameplay_behavior": false,
+    "production_files_changed": [],
+    "reason": "The batch producer/consumer remains unproven and 0x58 stride equality is insufficient to implement a queue join. No request was enqueued, no UI notice was synthesized, and no source/record semantics were invented."
+  },
+  "verification": {
+    "ghidra": "Program-scoped Ghidra calls verified open program list, table-base xrefs, wrapper target xref, GetClientAPI decompilation, and the DAT_12110ba0 allocator/constructor/reset routines. Only Client.dll was open; no GoldenLand.exe or Server.dll xref census was performed.",
+    "runtime": "No native game process launched, foreground acquired, input sent, debugger attached, or instrumentation changed.",
+    "code": "No production code changed; no runtime or tests were run."
+  },
+  "cleanup": {
+    "owned_processes_started": [],
+    "instrumentation": "None applied.",
+    "protected_inputs_or_runtime_mutations": "None."
+  },
+  "remaining_limits": [
+    "The full Client callback table consumer and its host/Server producer remain unidentified.",
+    "No direct byte-level dataflow joins Client FUN_120813b4 records to Server DAT_14088E04/BT_DIARY.",
+    "FUN_120806bc record fields and the message condition remain unknown; the timed notice is not proven equal to the native hover tooltip.",
+    "No gameplay behavior was implemented in this milestone."
+  ]
+}
