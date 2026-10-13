@@ -1,0 +1,232 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 881,
+  "title": "Bracket named L1_3 actor movement around Kotar's terminal farewell",
+  "status": "NAMED_ACTOR_POSITION_DELTAS_OBSERVED_BEFORE_AND_AFTER_TERMINAL_REPLY; SCREENSHOT_GATES_PASSED",
+  "missing_gameplay_contract": "Determine whether the named priest and guard records already change position while Kotar's farewell phrase and goodbye row are visibly open, or whether changes are first observed only after the terminal reply closes the dialogue.",
+  "why_this_investigation_can_resolve_it": "Iteration880 joined the no-input changes to Client IDs 0, 6, and 7 (two `Жрец` records and one `Стражник`) and found Client ID/Server key22 `Вертас` stable. A same-session pair of no-input intervals brackets the one known goodbye DRAG: one interval begins with the visible farewell phrase open; the second begins only after a screenshot confirms dialogue closure. This can establish whether those records already change during the open-farewell interval, without assigning a cause.",
+  "derived_from": [
+    "evidence/product-iteration-880.json",
+    "evidence/product-iteration-879.json",
+    "evidence/product-iteration-874.json",
+    "runs/iteration879-l1-3-no-click/movement-observation.json",
+    "runs/iteration881-kotar-farewell-bracket/execution-manifest.json",
+    "runs/iteration881-kotar-farewell-bracket/launch-manifest.json",
+    "runs/iteration881-kotar-farewell-bracket/farewell-observation.json",
+    "runs/20261013T163217.060942Z-input-69f845bd/manifest.json"
+  ],
+  "source_sha256": {
+    "evidence/product-iteration-880.json": "647e2639cadf6ec71816a67c5f991283221aadcbd9e045e1e3c31baa54abf47e",
+    "evidence/product-iteration-879.json": "26fa012b3ff7e3ad6456313cc87f4237db301f77fa000b7a16e66600150a230a",
+    "evidence/product-iteration-874.json": "a424cf8579c2bb9f7847956ea8a5c8250e563a5346c805db12b79335350d9b53",
+    "runs/iteration879-l1-3-no-click/movement-observation.json": "2ef88c9e4f6ff3bf38fec576a4a720baa0132124e36b5c7b80a4a87938ab2bd8",
+    "runs/iteration881-kotar-farewell-bracket/observe.py": "963d6ea45a40010cf47336847c35c6e809d7e621d61656299e41f2cd0cac8243",
+    "tools/_native_menu_input.py": "ac86d7cea4c9b381a1bb649a45f66bd857ac7fdb4ea391de3a75459beb5c0a0d",
+    "runs/iteration881-kotar-farewell-bracket/execution-manifest.json": "99049abef37dd5e19532a2fade63ec363a2505f62fe74781e66af25b53e58e42",
+    "runs/iteration881-kotar-farewell-bracket/launch-manifest.json": "7de5e073eafbf189906b74c0e004c52bdcac7885775ba4227c7e578a7a2c5781",
+    "runs/iteration881-kotar-farewell-bracket/farewell-observation.json": "810ce0d735099f13c49ca943b8a3efc86e8443216f5763e955f7411a7118b65c",
+    "runs/20261013T163217.060942Z-input-69f845bd/manifest.json": "47873603591a19bf804c22df24537c260255fd92ddc7dc3ba72b1078c8c358d9",
+    "runs/iteration881-kotar-farewell-bracket/farewell-open-before-wait.png": "a03a4dba250a64a8e77b6dfd0120528e5a5e5f9e4ca85afadd98b112fe18ba54",
+    "runs/iteration881-kotar-farewell-bracket/farewell-open-after-wait.png": "c810cea3d95a10eb0801234fb518da0f9f9ae1963ffd3c7011f00f86de54e320",
+    "runs/iteration881-kotar-farewell-bracket/farewell-closed-after-reply.png": "0b9be3e3ab05bf4aa4978df3942236d6ec055419b5f510a43cc20ef52ca67b3a",
+    "runs/iteration881-kotar-farewell-bracket/farewell-closed-after-wait.png": "d58edbb987ccbe62307f3192b47649618aab6d2b8f29fb559ef47c7f481de32d",
+    "runs/iteration881-kotar-farewell-bracket/harness-stdout.log": "a3893e147ebe956c8c941659ef273690e33cd2a654b3dc8621b934598091a3f8",
+    "runs/iteration881-kotar-farewell-bracket/outer.stderr.log": "92e584f20c7be943800f33451bc3c01dbd686f0f96c33efb9e8cb1f38713f7da"
+  },
+  "method": {
+    "type": "one bounded disposable native gameplay run with passive read-only process-memory samples",
+    "run_directory": "runs/iteration881-kotar-farewell-bracket/",
+    "harness_run_directory": "runs/20261013T163217.060942Z-input-69f845bd/",
+    "outer_process": {
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "C:\\re\\zlato2re\\runs\\iteration881-kotar-farewell-bracket\\observe.py"
+      ],
+      "cwd": "C:\\re\\zlato2re",
+      "shell": false,
+      "timeout_seconds": 540,
+      "stdout_log": "runs/iteration881-kotar-farewell-bracket/outer.stdout.log",
+      "stderr_log": "runs/iteration881-kotar-farewell-bracket/outer.stderr.log"
+    },
+    "input_route": [
+      "DRAG@768:147",
+      "DRAG@847:724",
+      "DRAG@255:573",
+      "DRAG@255:695",
+      "DRAG@753:700",
+      "DRAG@753:700",
+      "DRAG@753:700",
+      "DRAG@255:695",
+      "DRAG@300:685",
+      "DRAG@300:635",
+      "DRAG@753:700",
+      "DRAG@753:700",
+      "DRAG@753:700",
+      "DRAG@300:685",
+      "DRAG@300:553"
+    ],
+    "gate_and_timing": "Before the last DRAG, confirm the screen matches the known open farewell phrase and visible `1. Прощайте.` row; capture a sample, wait 8 seconds with no input and capture again. Send `DRAG@300:553` only after both open-state screenshot gates pass. Confirm closure by screenshot and a matching closed-state reference, wait 8 seconds with no input and capture the last sample.",
+    "screenshot_gate_calibration": {
+      "roi": [230, 520, 700, 575],
+      "farewell_reference": "runs/iteration874-journal-ui/screenshots/step-014-choice.png",
+      "farewell_reference_sha256": "5893e9c1cdb8a88989d8e03a9bb9dc07133869aa338090297eb57d61603df7a9",
+      "same-route-positive_mean_abs_luma": 0.0,
+      "different-dialogue-negative_mean_abs_luma": 15.8038,
+      "different-dialogue-negative_changed_gt8_fraction": 0.1188,
+      "thresholds": {
+        "mean_abs_luma_lt": 2.0,
+        "changed_gt8_fraction_lt": 0.02
+      },
+      "actual_open_gates": [
+        {
+          "phase": "before no-input interval",
+          "dialogue_open": true,
+          "mean_abs_luma": 0.0,
+          "changed_gt8_fraction": 0.0,
+          "accepted": true
+        },
+        {
+          "phase": "after eight seconds with no input",
+          "dialogue_open": true,
+          "mean_abs_luma": 0.0,
+          "changed_gt8_fraction": 0.0,
+          "accepted": true
+        }
+      ],
+      "actual_closed_gates": [
+        {
+          "phase": "after terminal reply",
+          "dialogue_closed": true,
+          "mean_abs_luma": 0.00804642166344294,
+          "changed_gt8_fraction": 0.0003094777562862669,
+          "accepted": true
+        },
+        {
+          "phase": "after eight seconds with no input",
+          "dialogue_closed": true,
+          "mean_abs_luma": 0.00390715667311412,
+          "changed_gt8_fraction": 0.00019342359767891682,
+          "accepted": true
+        }
+      ]
+    },
+    "memory_access": "OpenProcess(PROCESS_QUERY_INFORMATION|PROCESS_VM_READ) and ReadProcessMemory only; no debugger, breakpoint, or memory write",
+    "runtime_root": "runtime/disposable/work"
+  },
+  "observed_records": [
+    {
+      "client_id_server_key": 0,
+      "name": "Жрец",
+      "resource_key_raw": "0x86",
+      "open_farewell_delta_raw": [
+        146,
+        82
+      ],
+      "post_reply_delta_raw": [
+        146,
+        82
+      ],
+      "client_server_positions_matched": true,
+      "server_actor_count_per_sample": 1
+    },
+    {
+      "client_id_server_key": 6,
+      "name": "Жрец",
+      "resource_key_raw": "0x86",
+      "open_farewell_delta_raw": [
+        -158,
+        63
+      ],
+      "post_reply_delta_raw": [
+        -468,
+        -270
+      ],
+      "client_server_positions_matched": true,
+      "server_actor_count_per_sample": 1
+    },
+    {
+      "client_id_server_key": 7,
+      "name": "Стражник",
+      "resource_key_raw": "0x5e",
+      "open_farewell_delta_raw": [
+        324,
+        -168
+      ],
+      "post_reply_delta_raw": [
+        -504,
+        261
+      ],
+      "client_server_positions_matched": true,
+      "server_actor_count_per_sample": 1
+    },
+    {
+      "client_id_server_key": 22,
+      "name": "Вертас",
+      "resource_key_raw": "0x80000000",
+      "open_farewell_delta_raw": [
+        0,
+        0
+      ],
+      "post_reply_delta_raw": [
+        0,
+        0
+      ],
+      "client_server_positions_matched": true,
+      "server_actor_count_per_sample": 1
+    }
+  ],
+  "intervals": {
+    "farewell_open_no_input_seconds": 8.228,
+    "farewell_closed_post_reply_no_input_seconds": 8.206,
+    "camera_fields_9590_raw": [
+      2842,
+      259,
+      710,
+      64
+    ],
+    "viewport_95bc_raw": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "camera_viewport_stable_at_all_four_samples": true
+  },
+  "post_reply_ui_observation": {
+    "screenshot_text": "Получен предмет: Браслет Алдана",
+    "basis": "visually read from farewell-closed-after-reply.png",
+    "inventory_record_or_persistence_checked": false
+  },
+  "uncertainty_reduced": "The priest/guard records were already changing position during the 8.228-second interval while the screenshot showed `Верховный Жрец Котар: Удачи тебе, Вертас...` and `1. Прощайте.`. They also changed during the 8.206-second no-input interval after the reply and screenshot-confirmed closure. Thus their observed movement did not begin only after the terminal reply; the specific start time, trigger, destination, and cause remain unknown.",
+  "implementation": {
+    "production_code_changed": false,
+    "executable_gameplay_behavior_added": false,
+    "reason": "This single-session bracket establishes an observed pre-reply interval and confirms the terminal dialogue transition/reward notification, but it recovers no movement command or item inventory write contract. The measured deltas are not a movement algorithm and the notification is not proof of stored item state."
+  },
+  "verification": {
+    "observer_syntax": "Parsed and compiled before the native run.",
+    "screenshot_content": "Both open-dialogue screenshots visually show the farewell phrase and `1. Прощайте.`; both closed-state screenshots visually show the dialogue panel closed. Text-region template gates and the dialogue brightness gate passed at all four checkpoints.",
+    "numeric_join": "At all four samples each tracked Server key occurred once and its raw position exactly matched the numerically equal Client ID record.",
+    "runtime_cleanup": "Native harness status COMPLETED; HKCU restored; disposable reset verified; cleanup_errors empty; no GoldenLand.exe or dxwnd.exe processes remained.",
+    "disposable_integrity": {
+      "base_game_hashes_match_baseline": true,
+      "work_game_hashes_match_baseline": true,
+      "base_dxwnd_hashes_match_baseline": true,
+      "work_dxwnd_nonprofile_hashes_match_baseline": true,
+      "work_private_dxwnd_profile_matches_expected": true
+    },
+    "stderr": "Only one Pillow Image.getdata deprecation warning from the temporary observer; no runtime failure."
+  },
+  "remaining_limits": [
+    "Movement was observed during the open farewell interval, but the earlier 14 dialogue/menu drags had already occurred; the time at which those actors first began moving is not bounded by this comparison.",
+    "Movement in both intervals does not identify a dialogue script, idle update, path, destination, speed, animation, movement queue, or cause.",
+    "The notification names `Браслет Алдана`, but no native inventory record or save persistence was checked.",
+    "Position pairs remain raw actor+0x18/+0x1c fields; numeric ID/key equality does not establish sprite-to-record identity."
+  ],
+  "state_integrity": {
+    "state_max_lesson": 133,
+    "state_lesson_count": 132,
+    "recorded_at_iteration": 881
+  },
+  "next_milestone": "Iteration882 — Recover the native contract behind the screenshot-confirmed `Получен предмет: Браслет Алдана` notification. Reuse the screenshot-gated Kotar route to capture the owner’s native item/current-inventory records immediately before the final goodbye and after the notification, join the exact item definition by existing resource evidence, and implement the smallest verified reward insertion only if the record delta supports it. Do not equate the UI notification with persistent ownership or replay captured inventory state."
+}

@@ -15665,5 +15665,122 @@
       "evidence/product-iteration-755.json": "3992647df73d6a95448311f63f3d5628187780f7499671c6d0fcd6661e78a68f"
     },
     "next_milestone": "Iteration881 — In one screenshot-gated native run, stop at the visible Kotar farewell phrase before selecting its final reply; passively sample the same Client IDs/names/resource keys and Server positions for an 8-second no-input interval, then make only the known goodbye DRAG and repeat the sample after the dialogue visibly closes. This same-session before/after contrast tests whether the already identified priest/guard deltas begin before or only after the terminal reply, without repeating an uncontrolled floor click. Preserve screenshot state gates and do not infer script causality unless the controlled sequence supports it."
+  },
+  "NATIVE_ITERATION881_FAREWELL_MOVEMENT_BRACKET": {
+    "status": "NAMED_ACTOR_POSITION_DELTAS_OBSERVED_BEFORE_AND_AFTER_TERMINAL_REPLY; SCREENSHOT_GATES_PASSED",
+    "product_evidence": "evidence/product-iteration-881.json",
+    "missing_gameplay_contract": "Determine whether the named priest and guard records already change position while Kotar's farewell phrase and goodbye row are visibly open, or whether changes are first observed only after the terminal reply closes the dialogue.",
+    "uncertainty_reduced": "The priest/guard records were already changing position during the 8.228-second interval while the screenshot showed `Верховный Жрец Котар: Удачи тебе, Вертас...` and `1. Прощайте.`. They also changed during the 8.206-second no-input interval after the reply and screenshot-confirmed closure. Thus their observed movement did not begin only after the terminal reply; the specific start time, trigger, destination, and cause remain unknown.",
+    "observed_records": [
+      {
+        "client_id_server_key": 0,
+        "name": "Жрец",
+        "resource_key_raw": "0x86",
+        "open_farewell_delta_raw": [
+          146,
+          82
+        ],
+        "post_reply_delta_raw": [
+          146,
+          82
+        ],
+        "client_server_positions_matched": true,
+        "server_actor_count_per_sample": 1
+      },
+      {
+        "client_id_server_key": 6,
+        "name": "Жрец",
+        "resource_key_raw": "0x86",
+        "open_farewell_delta_raw": [
+          -158,
+          63
+        ],
+        "post_reply_delta_raw": [
+          -468,
+          -270
+        ],
+        "client_server_positions_matched": true,
+        "server_actor_count_per_sample": 1
+      },
+      {
+        "client_id_server_key": 7,
+        "name": "Стражник",
+        "resource_key_raw": "0x5e",
+        "open_farewell_delta_raw": [
+          324,
+          -168
+        ],
+        "post_reply_delta_raw": [
+          -504,
+          261
+        ],
+        "client_server_positions_matched": true,
+        "server_actor_count_per_sample": 1
+      },
+      {
+        "client_id_server_key": 22,
+        "name": "Вертас",
+        "resource_key_raw": "0x80000000",
+        "open_farewell_delta_raw": [
+          0,
+          0
+        ],
+        "post_reply_delta_raw": [
+          0,
+          0
+        ],
+        "client_server_positions_matched": true,
+        "server_actor_count_per_sample": 1
+      }
+    ],
+    "intervals": {
+      "farewell_open_no_input_seconds": 8.228,
+      "farewell_closed_post_reply_no_input_seconds": 8.206,
+      "camera_fields_9590_raw": [
+        2842,
+        259,
+        710,
+        64
+      ],
+      "viewport_95bc_raw": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "camera_viewport_stable_at_all_four_samples": true
+    },
+    "post_reply_ui_observation": {
+      "screenshot_text": "Получен предмет: Браслет Алдана",
+      "basis": "visually read from farewell-closed-after-reply.png",
+      "inventory_record_or_persistence_checked": false
+    },
+    "screenshot_content": "Both open-dialogue screenshots visually show the farewell phrase and `1. Прощайте.`; both closed-state screenshots visually show the dialogue panel closed. Text-region template gates and the dialogue brightness gate passed at all four checkpoints.",
+    "numeric_join": "At all four samples each tracked Server key occurred once and its raw position exactly matched the numerically equal Client ID record.",
+    "implementation": {
+      "production_code_changed": false,
+      "executable_gameplay_behavior_added": false,
+      "reason": "This single-session bracket establishes an observed pre-reply interval and confirms the terminal dialogue transition/reward notification, but it recovers no movement command or item inventory write contract. The measured deltas are not a movement algorithm and the notification is not proof of stored item state."
+    },
+    "remaining_limits": [
+      "Movement was observed during the open farewell interval, but the earlier 14 dialogue/menu drags had already occurred; the time at which those actors first began moving is not bounded by this comparison.",
+      "Movement in both intervals does not identify a dialogue script, idle update, path, destination, speed, animation, movement queue, or cause.",
+      "The notification names `Браслет Алдана`, but no native inventory record or save persistence was checked.",
+      "Position pairs remain raw actor+0x18/+0x1c fields; numeric ID/key equality does not establish sprite-to-record identity."
+    ],
+    "runtime_cleanup": "Native harness status COMPLETED; HKCU restored; disposable reset verified; cleanup_errors empty; no GoldenLand.exe or dxwnd.exe processes remained.",
+    "disposable_integrity": {
+      "base_game_hashes_match_baseline": true,
+      "work_game_hashes_match_baseline": true,
+      "base_dxwnd_hashes_match_baseline": true,
+      "work_dxwnd_nonprofile_hashes_match_baseline": true,
+      "work_private_dxwnd_profile_matches_expected": true
+    },
+    "next_milestone": "Iteration882 — Recover the native contract behind the screenshot-confirmed `Получен предмет: Браслет Алдана` notification. Reuse the screenshot-gated Kotar route to capture the owner’s native item/current-inventory records immediately before the final goodbye and after the notification, join the exact item definition by existing resource evidence, and implement the smallest verified reward insertion only if the record delta supports it. Do not equate the UI notification with persistent ownership or replay captured inventory state.",
+    "source_sha256": {
+      "evidence/product-iteration-881.json": "e116202b8e41375473699e52a7ff07317e29b724acd03f5951fc83a9ce023e01",
+      "runs/iteration881-kotar-farewell-bracket/farewell-observation.json": "810ce0d735099f13c49ca943b8a3efc86e8443216f5763e955f7411a7118b65c",
+      "runs/iteration881-kotar-farewell-bracket/observe.py": "963d6ea45a40010cf47336847c35c6e809d7e621d61656299e41f2cd0cac8243"
+    }
   }
 }
