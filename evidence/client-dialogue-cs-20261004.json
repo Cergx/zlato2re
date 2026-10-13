@@ -15512,5 +15512,26 @@
       "state_max_lesson": 133,
       "state_lesson_count": 132
     }
+  },
+  "NATIVE_ITERATION878_L13_FLOOR_CLICK_STATE_DELTA": {
+    "iteration": 878,
+    "status": "FLOOR_CLICK_ASSOCIATED_STATE_DELTA_OBSERVED; CAUSALITY_AND_MOVEMENT_CONTRACT_OPEN",
+    "product_evidence": "evidence/product-iteration-878.json",
+    "finding": "One screenshot-confirmed floor-only click at client (475,330) was followed 8s later by Client/Server position changes for numeric IDs/keys 0,1,6,7 and unchanged positions for 2-5,22; camera fields changed [2842,259,710,64] to [2910,327,727,81], screen content changed 0.7106, and owner selection/action samples remained zero. No no-click control distinguishes click response from idle, camera-follow, or post-dialogue activity.",
+    "implementation": "No production gameplay code or executable behavior added; one-click causal ambiguity and controlled actor remain open.",
+    "verification": "16/16 DRAG steps; actual harness status COMPLETED; HKCU restored=True; disposable reset=True; cleanup_errors=[]; post-run game and DXWnd process inventories returned no_match; a follow-up disposable reset reported baseline_hashes_match=true and external_writes=false. Raw Client/Server position join and module identity verified offline; pre/post screenshots directly inspected.",
+    "limits": [
+      "A no-input control is absent; position/camera deltas cannot be attributed causally to the floor click rather than idle, camera-follow, or post-dialogue/script activity.",
+      "The controlled-actor identity in this L1_3 route remains UNKNOWN; numeric Client-ID/Server-key equality does not establish semantic identity.",
+      "No destination, path, speed, formation, collision, arrival, camera-follow, interaction, quest, travel, or combat semantics are recovered.",
+      "Only one post-click sample at 8 seconds was taken; no repeatability or movement timeline was measured.",
+      "The inherited raw execution manifest and observation contain stale iteration/target metadata; the bootstrap and harness records plus screenshot/input logs establish the actual Iteration878 target. Raw files were not altered."
+    ],
+    "next_milestone": "Iteration879 — Run the same bounded L1_3 Kotar route to a screenshot-verified closed-dialogue HUD, send no ground input, and capture the same read-only Client/Server positions, camera, and frames at the corresponding eight-second interval. Compare this control with Iteration878 to determine whether the observed numeric actor/camera changes are specific to the floor click or occur without it; do not infer actor identity or movement semantics from temporal similarity alone. If the control reproduces the changes, pivot away from ground-click assumptions toward controlled-actor/state initialization.",
+    "state_integrity": {
+      "recorded_at_iteration": 878,
+      "state_max_lesson": 133,
+      "state_lesson_count": 132
+    }
   }
 }

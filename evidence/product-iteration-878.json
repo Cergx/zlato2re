@@ -1,0 +1,282 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 878,
+  "title": "Bounded L1_3 floor-click observation after the Kotar farewell",
+  "status": "FLOOR_CLICK_ASSOCIATED_STATE_DELTA_OBSERVED; CAUSALITY_AND_MOVEMENT_CONTRACT_OPEN",
+  "missing_gameplay_contract": "Recover the opening L1_3 ground-input contract: whether a screenshot-verified floor click changes a controlled actor's state, which Client/Server actor is controlled, and how a world destination/path is represented. Separate click response from idle, camera-follow, or post-dialogue behavior.",
+  "why_this_investigation_can_resolve_it": "Replaying the proven Kotar branch to an actual closed-dialogue HUD, then recording a hash-bound floor-only click and read-only Client/Server positions/camera provides a bounded observation of the candidate ground-input response. The target and before/after screenshots establish the UI context; raw state alone cannot resolve causality without a no-input control.",
+  "derived_from": [
+    "evidence/product-iteration-877.json",
+    "evidence/product-iteration-874.json",
+    "evidence/product-iteration-671.json",
+    "runs/iteration877-l1-3-movement/pre-click.png",
+    "runs/iteration878-l1-3-movement/bootstrap-manifest.json",
+    "runs/iteration878-l1-3-movement/movement-observation.json"
+  ],
+  "runtime_attempt": {
+    "run_id": "iteration878-l1-3-movement",
+    "observer": "runs/iteration878-l1-3-movement/observe.py",
+    "observation": "runs/iteration878-l1-3-movement/movement-observation.json",
+    "bootstrap_manifest": "runs/iteration878-l1-3-movement/bootstrap-manifest.json",
+    "execution_manifest": "runs/iteration878-l1-3-movement/execution-manifest.json",
+    "harness_run": "C:/re/zlato2re/runs/20261013T152911.589396Z-input-f7fc3961",
+    "harness_manifest": "C:/re/zlato2re/runs/20261013T152911.589396Z-input-f7fc3961/manifest.json",
+    "harness_status": "COMPLETED",
+    "harness_error": null,
+    "memory_access": "OpenProcess(PROCESS_QUERY_INFORMATION|PROCESS_VM_READ); ReadProcessMemory only; no debugger, breakpoints, hooks, or process writes",
+    "input_scope": "proven menu/character/Kotar drags from Iteration874, then exactly one DRAG at client (475,330); no keyboard and no other input after it",
+    "foreground": "owned GX-Class window verified foreground before each capture and each input primitive; live pre-click screenshot gate required and hash-bound to the reviewed frame",
+    "module_identity": {
+      "Client.dll": {
+        "base": "0x12000000",
+        "image_size": 1441792,
+        "file_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+      },
+      "Server.dll": {
+        "base": "0x14000000",
+        "image_size": 638976,
+        "file_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+      }
+    },
+    "manifest_caveat": "The inherited execution-manifest.json retains stale source literals iteration=877, input_scope (560,300), and PREPARED_BEFORE_LAUNCH. The pre-execution bootstrap manifest and completed harness manifest independently record Iteration878 and final target DRAG@475:330; curated claims use the latter and raw samples, not the stale fields."
+  },
+  "dialogue_close_gate": {
+    "method": "after the Kotar goodbye drag, crop dialogue band x190-825,y500-705 and require bright pixels >=130 below 8%",
+    "observed_bright_fraction": 0.02336854234684079,
+    "threshold": 0.08,
+    "dialogue_closed": true,
+    "pre_click_frame": "runs/iteration878-l1-3-movement/pre-click.png",
+    "pre_click_sha256": "347beb7b39edee545f0a43e7e8c87c33dcecd17d366166e2527bc00b1f93bfde"
+  },
+  "click_target_correction": {
+    "intended": "a single target at client (475,330), chosen from the Iteration877 same-scene frame",
+    "actual": "Direct inspection of the live, hash-bound 1024x768 pre-click frame and 40x40 patch [455,310,495,350] shows the repeating floor tile texture; no visible actor, doorway, desk, tooltip, or HUD overlaps the target patch. The dialogue-close gate passed.",
+    "consequence": "This is a genuine floor-texture input rather than the Iteration877 actor-sprite click. The post-click temporal state delta is observed, but without a no-input control it is only correlated with the click; no click-to-move causality or destination/path semantics are claimed."
+  },
+  "native_state_delta": {
+    "post_click_frame": "runs/iteration878-l1-3-movement/post-click.png",
+    "post_click_sha256": "c16c30e2588540b7aa1410e04fd6df4e96a6fa01457f5348f09f1cf9e35505ca",
+    "post_click_point_client_xy": [
+      475,
+      330
+    ],
+    "pixel_delta_64x48_changed_ratio": 0.7106119791666666,
+    "owner_selection_plus_0x41c": {
+      "before": 0,
+      "after": 0
+    },
+    "owner_action_dwords_plus_0x424": {
+      "before": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "after": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "camera_fields_9590": {
+      "before": [
+        2842,
+        259,
+        710,
+        64
+      ],
+      "after": [
+        2910,
+        327,
+        727,
+        81
+      ]
+    },
+    "viewport_95bc": {
+      "before": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "after": [
+        0,
+        0,
+        1024,
+        720
+      ]
+    },
+    "client_server_position_join": "In both snapshots, every captured Client entity position exactly equals the same numeric Server type-2 actor key position; numeric ID/key equality is not proof of semantic identity or controlled-actor identity.",
+    "client_position_before_after_delta": {
+      "0": {
+        "before": [
+          2145,
+          529
+        ],
+        "after": [
+          1869,
+          321
+        ],
+        "delta": [
+          -276,
+          -208
+        ]
+      },
+      "1": {
+        "before": [
+          2456,
+          400
+        ],
+        "after": [
+          2479,
+          434
+        ],
+        "delta": [
+          23,
+          34
+        ]
+      },
+      "2": {
+        "before": [
+          3414,
+          616
+        ],
+        "after": [
+          3414,
+          616
+        ],
+        "delta": [
+          0,
+          0
+        ]
+      },
+      "3": {
+        "before": [
+          3210,
+          778
+        ],
+        "after": [
+          3210,
+          778
+        ],
+        "delta": [
+          0,
+          0
+        ]
+      },
+      "4": {
+        "before": [
+          3306,
+          832
+        ],
+        "after": [
+          3306,
+          832
+        ],
+        "delta": [
+          0,
+          0
+        ]
+      },
+      "5": {
+        "before": [
+          3318,
+          1030
+        ],
+        "after": [
+          3318,
+          1030
+        ],
+        "delta": [
+          0,
+          0
+        ]
+      },
+      "6": {
+        "before": [
+          1843,
+          1299
+        ],
+        "after": [
+          1716,
+          1421
+        ],
+        "delta": [
+          -127,
+          122
+        ]
+      },
+      "7": {
+        "before": [
+          342,
+          2757
+        ],
+        "after": [
+          358,
+          2749
+        ],
+        "delta": [
+          16,
+          -8
+        ]
+      },
+      "22": {
+        "before": [
+          3354,
+          643
+        ],
+        "after": [
+          3354,
+          643
+        ],
+        "delta": [
+          0,
+          0
+        ]
+      }
+    },
+    "names_raw_cp1251": {
+      "0": "Жрец",
+      "1": "Полковник Драгош",
+      "2": "Верховный Жрец Котар",
+      "3": "Стражник",
+      "4": "Стражник",
+      "5": "Заведующий складом",
+      "6": "Жрец",
+      "7": "Стражник",
+      "22": "Вертас"
+    },
+    "post_image_content": "The source-room view shifted substantially and a bottom description panel about the high priest's desk is visible; this is a content observation only, not an identified selection/action or travel result.",
+    "timing": "The post snapshot was captured 8.0 seconds after the final DRAG; no intermediate timing sample or no-input control exists."
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME floor-texture target and raw post-click state delta; input-to-delta relation is CORRELATION; movement contract remains OPEN",
+    "exact_boundary": "One screenshot-confirmed floor-only click at client (475,330) was followed 8s later by Client/Server position changes for numeric IDs/keys 0,1,6,7 and unchanged positions for 2-5,22; camera fields changed [2842,259,710,64] to [2910,327,727,81], screen content changed 0.7106, and owner selection/action samples remained zero. No no-click control distinguishes click response from idle, camera-follow, or post-dialogue activity.",
+    "confidence": "HIGH for the sampled frame, floor target, and raw before/after values; click causality, controlled actor, destination, and movement semantics remain UNKNOWN."
+  },
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "reason": "One click and one eight-second post sample do not identify the controlled actor or separate the click response from idle/script movement. Porting a destination, path, or actor-selection behavior would invent semantics."
+  },
+  "verification": {
+    "harness": "16/16 DRAG steps; actual harness status COMPLETED; HKCU restored=True; disposable reset=True; cleanup_errors=[]; post-run game and DXWnd process inventories returned no_match; a follow-up disposable reset reported baseline_hashes_match=true and external_writes=false.",
+    "screenshots": "The live pre-click frame was directly inspected; the dialogue-close band was dark and the 40x40 floor target patch contained no visible actor or UI. The post-click frame was directly inspected and shows a shifted view plus a desk-description panel; no behavior beyond that visible content is inferred.",
+    "memory": "Read-only Client owner/table/bitmap and Server actor-table snapshots with exact executable path and Client.dll/Server.dll path/base/size/hash checks. Independent offline assertion verified Client positions equal matching numeric Server actor-key positions in both snapshots.",
+    "production_tests": "No production code changed and no gameplay regression was added. Raw observation consistency checks and project evidence validation are verification, not new gameplay behavior."
+  },
+  "remaining_limits": [
+    "A no-input control is absent; position/camera deltas cannot be attributed causally to the floor click rather than idle, camera-follow, or post-dialogue/script activity.",
+    "The controlled-actor identity in this L1_3 route remains UNKNOWN; numeric Client-ID/Server-key equality does not establish semantic identity.",
+    "No destination, path, speed, formation, collision, arrival, camera-follow, interaction, quest, travel, or combat semantics are recovered.",
+    "Only one post-click sample at 8 seconds was taken; no repeatability or movement timeline was measured.",
+    "The inherited raw execution manifest and observation contain stale iteration/target metadata; the bootstrap and harness records plus screenshot/input logs establish the actual Iteration878 target. Raw files were not altered."
+  ],
+  "next_milestone": "Iteration879 — Run the same bounded L1_3 Kotar route to a screenshot-verified closed-dialogue HUD, send no ground input, and capture the same read-only Client/Server positions, camera, and frames at the corresponding eight-second interval. Compare this control with Iteration878 to determine whether the observed numeric actor/camera changes are specific to the floor click or occur without it; do not infer actor identity or movement semantics from temporal similarity alone. If the control reproduces the changes, pivot away from ground-click assumptions toward controlled-actor/state initialization.",
+  "state_integrity": {
+    "recorded_at_iteration": 878,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
