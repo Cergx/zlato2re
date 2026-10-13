@@ -15216,5 +15216,73 @@
     ],
     "evidence": "evidence/product-iteration-865.json",
     "next": "Resolve the exact currency key to owned-reference mapping and retain saved item+0xa8; then integrate a supported real money-assignment/tag10 reply branch in the existing evaluator and runnable presentation, rather than using the unrelated RS_GetMoney sum or another inspector."
+  },
+  "ITERATION866_CURRENCY_REFERENCE_OWNERSHIP_COUNT": {
+    "iteration": 866,
+    "classification": "PROVEN_FULL_NATIVE_KEY_MAP_AND_SAVED_REFERENCE_COUNT; DIALOGUE_EXECUTION_CONTEXT_UNRESOLVED",
+    "missing_gameplay_contract": "Join the compiled RS_GetItemCountI currency key to saved owned-item references rather than infer localmoney from kind-0x12 money.",
+    "static_resource": {
+      "archive_member": "sdb\\items\\tech_names.sdb",
+      "xor_mask": "0xAA",
+      "decoded_rows": 1848,
+      "currency": {
+        "key": "MON_1_0_1",
+        "reference": 812
+      },
+      "positive_control": {
+        "key": "QST_1_0_51",
+        "reference": 1019
+      }
+    },
+    "native_runtime_crosscheck": {
+      "provider_global": "0x14088DFC",
+      "complete_metadata_rows": 1848,
+      "complete_map_equal_to_archive": true,
+      "alternate_provider_global": "0x14088E0C",
+      "alternate_provider_rows": 555,
+      "alternate_provider_exact_matches": [],
+      "run": "runs/iteration866-currency-provider/snapshot.json"
+    },
+    "saved_ownership_join": {
+      "save": "Saves/slot0.sav",
+      "bt_hero_owned_item_fields": {
+        "kind": "+0x08",
+        "reference": "+0xA8",
+        "signed_amount": "+0xB0"
+      },
+      "saved_items": [
+        [
+          18,
+          812,
+          1000
+        ],
+        [
+          25,
+          1019,
+          1
+        ]
+      ],
+      "independent_native_reference": "runs/iteration864-wallet/observation.json snapshots[].items[].raw_0xc0; selected actor22 exact name Hero",
+      "item_count_812": 1000,
+      "arithmetic_money_gt_499": true,
+      "dialogue_branch_observed": false
+    },
+    "implementation": {
+      "file": "replay/save_reader.py",
+      "behavior": "SavedWalletItem retains item_reference and SavedWallet.count_reference sums matching owned-item signed amounts modulo 2^32; remains distinct from kind-0x12 money.",
+      "regression": "tests/test_save_corpus.py"
+    },
+    "reproducibility": {
+      "manifest": "runs/iteration866-currency-provider/run_manifest.json",
+      "native_capture_runner": "runs/iteration866-currency-provider/runner.py",
+      "offline_independent_verifier": "runs/iteration866-currency-provider/verify_mapping.py",
+      "verification_output": "runs/iteration866-currency-provider/verification.json",
+      "product": "evidence/product-iteration-866.json"
+    },
+    "limits": [
+      "Exact compiled-consumer dialogue entry, LastPhrase/LastAnswer and presentation state are not joined.",
+      "The specific runtime actor-to-saved-BT_HERO instance handoff is not proven; selected-actor and saved item data are independently concordant.",
+      "No assertion is made about money consumers in the six opaque Tier-B files or broader RS_GetMoney absence."
+    ]
   }
 }

@@ -309,6 +309,21 @@ routine; `items\\data\\1019.itm` carries
 `items.pak`. The resolver validates the embedded ID and returns actual image
 bytes. It does not create ownership or draw the image.
 
+
+Iteration 866 ties the installed currency technical-name table to the
+native provider: the 1,848 `sdb\\items\\tech_names.sdb` records use an
+XOR-`0xAA` byte transform, and the complete decoded key/value map matches all
+1,848 entries of the live metadata provider. `MON_1_0_1` maps to 812;
+`QST_1_0_51` is the independent 1019 control. The alternate 555-entry
+provider has neither exact key. `SavedWalletItem` now retains the serialized
+`+0xa8` item reference, and `SavedWallet.count_reference()` sums matching
+owned-item `+0xb0` signed amounts with native dword wrap, distinct from the
+kind-`0x12` `money` property. Slot0 independently produces currency count
+1000 and quest-item count 1, matching the Iteration 864 native inventory
+capture. The compiled `money > 499` arithmetic would be true for that saved
+wallet, but the viewer does not run the native dialogue: the active execution
+context, exact actor-to-save association, and presentation entry state remain
+unresolved. See `runs/iteration866-currency-provider/`.
 Client.dll has three statically verified collection-row builders:
 `FUN_120513b0` uses the receiver field `+0x1a0`, `FUN_120519b4` uses `+0x20c`,
 and `FUN_12051fb8` uses `+0x208`. Each walks an active collection, resolves a

@@ -37,9 +37,15 @@ def wallet_world(groups):
         if items is None:
             continue
         body.extend(struct.pack('<I', len(items)))
-        for kind, amount, extras in items:
+        for item in items:
+            if len(item) == 3:
+                kind, amount, extras = item
+                reference = 0
+            else:
+                kind, amount, extras, reference = item
             record = bytearray(0xc0)
             struct.pack_into('<I', record, 8, kind)
+            struct.pack_into('<I', record, 0xa8, reference)
             struct.pack_into('<i', record, 0xb0, amount)
             body.extend(record)
             body.extend(struct.pack('<I', len(extras) // 0x14))
@@ -208,8 +214,8 @@ class TestSaveCorpus(unittest.TestCase):
             [(0x12, 8000, b'')]))
         wallet = load_hero_wallet(world)
         self.assertEqual(wallet.items, (
-            SavedWalletItem(0x12, 17), SavedWalletItem(0x19, 200),
-            SavedWalletItem(0x12, 23)))
+            SavedWalletItem(0x12, 0, 17), SavedWalletItem(0x19, 0, 200),
+            SavedWalletItem(0x12, 0, 23)))
         self.assertEqual(wallet.money, 40)
 
     def test_wallet_zero_for_absent_or_empty_owner(self):
@@ -228,6 +234,22 @@ class TestSaveCorpus(unittest.TestCase):
         wallet = load_hero_wallet(wallet_world((
             None, [(0x12, -12, b''), (0x12, 5, b'')], None)))
         self.assertEqual(wallet.money, -7)
+
+    def test_reference_count_uses_item_a8_not_kind_and_wraps_signed(self):
+        from save_reader import load_hero_wallet
+
+        wallet = load_hero_wallet(wallet_world((
+            None, [(0x12, 300, b'', 812), (0x19, 250, b'', 812),
+                   (0x12, 90, b'', 1019)], None)))
+        self.assertEqual(wallet.count_reference(812), 550)
+        self.assertEqual(wallet.count_reference(1019), 90)
+        self.assertEqual(wallet.count_reference(0x12), 0)
+        self.assertEqual(wallet.money, 390)
+
+        wrapped = load_hero_wallet(wallet_world((
+            None, [(0x19, 0x7fffffff, b'', 812),
+                   (0x19, 2, b'', 812)], None)))
+        self.assertEqual(wrapped.count_reference(812), -0x7fffffff)
 
     def test_wallet_rejects_truncated_groups_and_overrunning_counts(self):
         from save_reader import load_hero_wallet
@@ -251,9 +273,12 @@ class TestSaveCorpus(unittest.TestCase):
 
         _magic, world = load_world(read_slot(0))
         wallet = load_hero_wallet(world)
-        self.assertEqual([(item.kind, item.amount) for item in wallet.items],
-                         [(0x12, 1000), (0x19, 1)])
+        self.assertEqual([(item.kind, item.item_reference, item.amount)
+                          for item in wallet.items],
+                         [(0x12, 812, 1000), (0x19, 1019, 1)])
         self.assertEqual(wallet.money, 1000)
+        self.assertEqual(wallet.count_reference(812), 1000)
+        self.assertEqual(wallet.count_reference(1019), 1)
 
 
 

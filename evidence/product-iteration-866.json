@@ -1,0 +1,55 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 866,
+  "state_integrity": {
+    "recorded_at_iteration": 866,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  },
+  "title": "Currency technical name resolves to the same owned-item reference in archive, live provider, and saved wallet",
+  "status": "PROVEN_FULL_NATIVE_KEY_MAP_AND_SAVED_REFERENCE_COUNT; DIALOGUE_EXECUTION_CONTEXT_UNRESOLVED",
+  "why_this_investigation_can_resolve_it": "Cross-compare the complete static 1848-record map with an independent complete native provider walk, then join the exact mapped currency ID to native-captured and serialized owned-item +0xa8 references.",
+  "missing_gameplay_contract": "Determine whether the compiled RS_GetItemCountI(Hero, MON_1_0_1) money local is the saved owned-item count associated with the real currency key, rather than the separate kind-0x12 wallet total, so the supported tag-10 money threshold can be calculated without injected balances.",
+  "method": "Read the exact installed sdb\\items\\tech_names.sdb member through the existing Pak reader, decode the encoded technical-name bytes, capture the full installer-wired Server metadata provider and alternate provider read-only from disposable runtime, compare every exact key/value entry, then join the key to the owned saved-item +0xa8 field and native slot0 capture. Integrate only the supported saved-reference count into load_hero_wallet.",
+  "uncertainty_reduced": [
+    "The installed technical-name member contains 1848 records whose names are bytewise XOR 0xAA encoded. Decoding gives an exact 1848/1848 key-to-value match with the captured native metadata provider; this validates both the encoding and complete table mapping rather than merely one candidate string.",
+    "MON_1_0_1 resolves to reference ID 812; QST_1_0_51 independently resolves to 1019. The separately wired 555-entry provider's complete table walk has neither exact key.",
+    "The slot0 BT_HERO +0x10 owned items serialize reference IDs 812 and 1019 at item-record +0xa8 and signed quantities 1000 and 1 at +0xb0. The independent Iteration864 native inventory capture of selected actor22 records the same exact name Hero and +0xa8/+0xb0 values for both live items.",
+    "The added SavedWallet.count_reference(reference) performs the recovered occupied-owned-item aggregation by reference, with signed-dword wrap. It remains separate from SavedWallet.money, which sums kind-0x12 records. For the selected slot0 save, the data-backed currency count is 1000 and its arithmetic comparison against 499 is true."
+  ],
+  "new_executable_behavior": "SavedWalletItem retains the serialized +0xa8 item reference. SavedWallet.count_reference sums signed owned-item amounts whose reference matches, wrapping modulo 2^32 and returning the signed result. The verified slot0 save yields MON_1_0_1 reference 812 count 1000 and QST_1_0_51 reference 1019 count 1.",
+  "verification": {
+    "native_capture": "runs/iteration866-currency-provider/snapshot.json: exact 1848-node metadata walk and exact 555-node alternate-provider walk; status OBSERVED_READ_ONLY_STARTUP_POINTERS_AND_TARGET_KEY_SEARCH, no errors, protected-input fingerprints match, work runtime reset, no owned orphans.",
+    "independent_join": "runs/iteration866-currency-provider/verify_mapping.py exited successfully and wrote verification.json: all 1848 decoded archive entries equal all 1848 native entries; controls MON_1_0_1=812 and QST_1_0_51=1019; slot0 saved references/amounts equal the independently captured Iteration864 native records.",
+    "regression": "python tests/test_save_corpus.py: 19 tests passed, including reference-vs-kind separation, signed wrapping, and actual slot0 reference fields.",
+    "cleanup": "Native snapshot reports protected authoritative and legacy roots unchanged, disposable work reset, and no remaining owned processes. The disposable DXWnd ini/log changed during launch and is preserved under runs/iteration866-currency-provider/work-delta/; no debugger, INT3, screenshot, input, or memory write was used."
+  },
+  "cleanup": {
+    "protected_input_fingerprints_match": true,
+    "disposable_work_reset": true,
+    "owned_processes_after_run": [],
+    "preserved_disposable_work_delta": [
+      "runs/iteration866-currency-provider/work-delta/dxwnd/dxwnd.ini",
+      "runs/iteration866-currency-provider/work-delta/dxwnd/dxwnd.gui.log"
+    ],
+    "registry_restore_errors": [],
+    "instrumentation": "none; passive process read only"
+  },
+  "limits": [
+    "The selected exact-owner script path and native handler are recovered, but this invocation does not prove that the saved BT_HERO root is the runtime actor instance chosen by the conversation context; slot0 saved data and Iteration864 live actor observations are concordant item records, not an execution-time save-to-actor identity handoff.",
+    "The active dialogue graph entry, LastPhrase/LastAnswer and presentation lifecycle for the money-dependent consumer remain unresolved. The viewer does not execute the real money-dependent reply, and this work does not claim that the native tag-10 branch ran.",
+    "Six base Tier-B CScript streams remain opaque, and no new conclusion about RS_GetMoney outside the prior Iteration865 bounded corpus is drawn."
+  ],
+  "evidence_paths": [
+    "evidence/client-dialogue-cs-20261004.json:NATIVE_SCRIPT_MONEY_REFERENCE_COUNT_AND_NUMERIC_THRESHOLD_ITERATION865",
+    "evidence/client-dialogue-cs-20261004.json:ITERATION866_CURRENCY_REFERENCE_OWNERSHIP_COUNT",
+    "evidence/product-iteration-864.json",
+    "runs/iteration864-wallet/observation.json",
+    "runs/iteration866-currency-provider/run_manifest.json",
+    "runs/iteration866-currency-provider/runner.py",
+    "runs/iteration866-currency-provider/snapshot.json",
+    "runs/iteration866-currency-provider/verify_mapping.py",
+    "runs/iteration866-currency-provider/verification.json"
+  ],
+  "next": "Recover the actual compiled consumer's dialogue entry and invocation-state handoff, then bind the proven provider-mapped currency reference count into the evaluator only if the exact owner and presentation inputs are joined; calculate and verify the selected tag-10 continuation without substituting captured state."
+}

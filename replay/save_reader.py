@@ -118,6 +118,7 @@ def load_hero(world):
 
 class SavedWalletItem(NamedTuple):
     kind: int
+    item_reference: int
     amount: int
 
 
@@ -126,22 +127,29 @@ class SavedWallet(NamedTuple):
 
     @property
     def money(self):
-        """Native FUN_1404c494's kind-0x12 sum, with signed dword wrap."""
+        """Native kind-0x12 total, distinct from a reference-key query."""
         total = sum(item.amount for item in self.items
                     if item.kind == 0x12) & 0xffffffff
         return total - 0x100000000 if total & 0x80000000 else total
 
+    def count_reference(self, reference):
+        """Native RS_GetItemCountI primitive: sum owned items by +0xa8 key."""
+        total = sum(item.amount for item in self.items
+                    if item.item_reference == reference) & 0xffffffff
+        return total - 0x100000000 if total & 0x80000000 else total
+
 
 def load_hero_wallet(world):
-    """Decode only the BT_HERO root actor's +0x10 owned-item wallet.
+    """Decode the BT_HERO root actor's +0x10 owned-item wallet.
 
     Iteration864 pins the native writer/reader pair: three dwords, 0x11c
     bytes, three dwords, 0x600 bytes, then three inline owner groups for
     actor+0x0c, +0x10 and +0x109c. A nonzero presence word precedes a count;
     each item is 0xc0 bytes followed by a count of 0x14-byte extra records.
-    Only saved kind +0x08 and amount +0xb0 are interpreted. Serialized
-    pointers, runtime item/owner IDs, other properties, additional actors
-    and the remainder of the root actor are not restored.
+    Saved kind +0x08, native-count reference +0xa8, and signed amount +0xb0
+    are retained. Serialized pointers, runtime item/owner IDs, other
+    properties, additional actors and the remainder of the root actor are
+    not restored.
     """
     try:
         _length, body = load_hero(world)
@@ -170,6 +178,7 @@ def load_hero_wallet(world):
             if group == 1:
                 wallet_items.append(SavedWalletItem(
                     struct.unpack_from('<I', body, off + 8)[0],
+                    struct.unpack_from('<I', body, off + 0xa8)[0],
                     struct.unpack_from('<i', body, off + 0xb0)[0]))
             off += 0xc0
             extra_count = word()
@@ -177,6 +186,9 @@ def load_hero_wallet(world):
                 raise SavError('BT_HERO item extras exceed payload')
             off += extra_count * 0x14
     return SavedWallet(tuple(wallet_items))
+
+
+
 
 
 def iter_records(buf):

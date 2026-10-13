@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "inputs": {
+    "sdb_archive_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+    "technical_names_member_sha256": "bacfc79409dfea4fad1ab85d21235c2e4d7f37c4525b69c87f7838634f391796",
+    "native_server_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+    "saved_slot0_sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438"
+  },
+  "static_technical_names": 1848,
+  "native_metadata_entries": 1848,
+  "full_mapping_equal": true,
+  "currency_reference": {
+    "key": "MON_1_0_1",
+    "id": 812,
+    "slot0_saved_count": 1000
+  },
+  "positive_control": {
+    "key": "QST_1_0_51",
+    "id": 1019
+  },
+  "alternate_provider_entries": 555,
+  "alternate_provider_exact_keys": [],
+  "slot0_saved_items": [
+    [
+      18,
+      812,
+      1000
+    ],
+    [
+      25,
+      1019,
+      1
+    ]
+  ],
+  "saved_count_is_over_499": true,
+  "native_dialogue_branch_executed": false
+}
