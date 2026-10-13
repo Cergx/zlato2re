@@ -1,0 +1,49 @@
+{
+  "iteration": 854,
+  "title": "Map Client type2 records to native person resource assets",
+  "status": "TYPE2_RESOURCE_IDENTITY_MAPPED; SCENE_RENDER_JOIN_OPEN; PIVOT_TO_INVENTORY",
+  "missing_gameplay_contract": "Determine whether the observed Client type2 record's resource field names a resource family that the runnable game can render, and whether the record also has enough scene/transform context for a calculated actor placement.",
+  "why_this_investigation_can_resolve_it": "The existing Client type2 trace identifies a loader and resource-handle field, while the retained runtime probe supplies raw records. The loader's host resource object identifies its SDB namespace. Mapping captured dword1 values through that SDB and checking exact archive assets establishes whether the type2 resource key is an implementation-enabling identity rather than an unexplained number. Existing position consumers bound the remaining transform questions.",
+  "uncertainty_reduced": "For eight of nine captured mask-0x02 records, dword1 maps through sdb\\persons\\technames.sdb to one of five person resource names. Each name has an exact scripts\\persons_res\\<name>.prs entry and a persons.pak family containing same-name .pad and tb_stay.csx assets. The numeric record-to-person-resource identity bridge is supported. The 0x80000000 record uses an alternate high-bit lookup branch and is not a technames-table entry. The captured scene identity, final transform/projection and draw join remain unknown.",
+  "derived_from": [
+    "evidence/product-iteration-847.json",
+    "evidence/product-iteration-852.json",
+    "evidence/product-iteration-853.json",
+    "runs/iteration847-client-transform/client-transform-trace.json",
+    "runs/iteration852-startup-callback-single-session/client-record-samples-0x3c.json",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt:53590-53654",
+    "evidence/native-goldenland-host-plus98-vtable-boundary-20260916.json",
+    "runs/iteration854-client-resource-registry/crosswalk.json"
+  ],
+  "recovered_contracts": {
+    "client_type2_resource_field": "FUN_120c20cc copies record dword1 to Client object+0x08. FUN_1203784c uses that field for type2 resource lookup and stores its returned resource handle at object+0xa5c.",
+    "native_resource_namespace": "When the resource key high bit is clear, the Client loader dispatches through host global+0x98 vtable+0x14 to FUN_0042BF60. Host global+0x98 is initialized with sdb\\persons\\technames.sdb at VA 0x00485608. FUN_0042BF60 resolves the numeric key to a string and follows the host name-cache/load path. The high-bit-set dword takes the alternate vtable+0x0c route.",
+    "person_asset_crosswalk": "Eight captured records use five ordinary numeric keys, 0x5e, 0x86, 0x87, 0xfa and 0x108. The SDB values map to exact person resource stems; each has the matching persons_res .prs and a same-stem persons .pad and tb_stay.csx entry. See the hash-pinned source paths and per-key counts in runs/iteration854-client-resource-registry/crosswalk.json.",
+    "position_boundary": "Record dwords5/6 copy to Client object+0x18/+0x1c. FUN_12037954 derives grid coordinates with x/12 and y/9 and FUN_120371d4 derives local sprite bounds. This proves local transform use, not association with a particular level background, camera projection, draw submission or exact visible placement.",
+    "namespace_correction": "The SDB output is a persons_res resource name, not a scripts\\persons\\<id>.scr definition ID. Passing it to Scene.resolve_person_appearance is therefore the wrong namespace; its None result does not negate the exact .prs/.pad/.csx entries. The attempted l1_3 SEF name comparison is likewise namespace-incompatible and neither identifies nor excludes the captured scene."
+  },
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "reason": "A resource family is now identified, but the callback records are not joined to the active level/background or the renderer's camera/draw transform, and frame/direction scheduling is unresolved. Placing the captured rows into the viewer would replay a sample rather than calculate native actor state."
+  },
+  "verification": {
+    "resource_crosswalk": "replay.sdb_text.walk_sdb decoded the configured technames SDB (283 rows, keys 0..282); replay.pak_reader.read_index parsed sdb.pak, scripts.pak and persons.pak and checked that each first data offset equals its parsed index end. All five distinct .prs/.pad/tb_stay.csx exact members were present. persons.pak was read with mmap and not extracted.",
+    "input_hashes": "GoldenLand.exe SHA256 7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff; sdb.pak SHA256 f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf; scripts.pak SHA256 25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46; persons.pak SHA256 5392ca119fae6695d9c3b484acca230491e799ce2d99a94e71eb7d22c930fca1.",
+    "raw_record_check": "The nine sample rows were parsed from Iteration852's raw callback evidence and filtered by (dword4 & 0x3e) == 2. The eight clear-high-bit dword1 keys map to five distinct SDB rows; ID 0x16 has dword1 0x80000000 and is kept separate.",
+    "runtime_cleanup": "No GoldenLand/DXWnd process, input, live memory read or debugger instrumentation was started in Iteration854. The bounded Ghidra headless import completed and exited. Temporary archive copies were removed; immutable archives were not modified."
+  },
+  "remaining_limits": [
+    "No Client callback producer/host packet source or Server-to-Client actor association was recovered for the captured rows.",
+    "The captured rows are not joined to a specific level background; the attempted comparison against l1_3 SEF names used incompatible resource namespaces and is explicitly not treated as a negative scene result.",
+    "Client local x/y to the reimplementation's active scene, camera projection, draw submission and native animation direction/frame timing remain unresolved.",
+    "The observed 0x80000000 resource route and mask-0x10/mask-0x20 record classes remain unresolved.",
+    "No production gameplay behavior changed; full-game integration remains incomplete."
+  ],
+  "next_milestone": "Iteration855 — pivot to the integrated inventory gameplay gap. Reuse Iteration852's screenshot-content-gated disposable gameplay startup path and verify the game window is foreground before input. Open the actual in-game inventory using a screenshot-identified HUD hit target, not the previously ineffective bare I key or an unverified screen click. Capture the visible panel/row/selection state and compare it with Iteration778's three Client collection builders and a known native saved inventory. Implement only behavior supported by a native panel-to-ownership join; otherwise record the exact missing link and pivot after two distinct bounded input methods rather than adding another static inspector.",
+  "state_integrity": {
+    "recorded_at_iteration": 854,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
