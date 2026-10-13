@@ -15782,5 +15782,35 @@
       "runs/iteration881-kotar-farewell-bracket/farewell-observation.json": "810ce0d735099f13c49ca943b8a3efc86e8443216f5763e955f7411a7118b65c",
       "runs/iteration881-kotar-farewell-bracket/observe.py": "963d6ea45a40010cf47336847c35c6e809d7e621d61656299e41f2cd0cac8243"
     }
+  },
+  "ITERATION882_CURRENT_ITEM_DIRECT_BITMAP_OWNER": {
+    "status": "PROVEN_STATIC",
+    "runtime_status": "PARTIAL_PRE_REPLY_READ_ONLY_CAPTURE",
+    "evidence": "evidence/product-iteration-882.json",
+    "contract": {
+      "status": "PROVEN_STATIC",
+      "function": "Server FUN_1404cd28",
+      "source_line_range": [
+        95392,
+        95487
+      ],
+      "owner_container": {
+        "table": "0x0c",
+        "count": "0x10",
+        "direct_bitmap": "0x14"
+      },
+      "manager_DAT_14088DF8": {
+        "pointer_table": "0x18",
+        "count": "0x1c",
+        "direct_bitmap": "0x20"
+      },
+      "record_fields": {
+        "reference": "0xa8",
+        "max_stack_raw": "0x34",
+        "amount": "0xb0"
+      }
+    },
+    "runtime_observation": "Unique Hero key22 owner39: one stable kind18/ref812/amount1000 record before goodbye; terminal reply not sent, reward delta UNKNOWN.",
+    "implementation": "No production gameplay behavior changed."
   }
 }

@@ -1,0 +1,215 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 882,
+  "title": "Recover native indexed current-item ownership and preserve pre-farewell Hero inventory",
+  "status": "PARTIAL_NATIVE_OWNER_CONTRACT_RECOVERED; REWARD_DELTA_UNOBSERVED",
+  "missing_gameplay_contract": "Does Kotar terminal goodbye insert QST_1_0_51 / Aldan bracelet into the live Hero current-item owner, with what reference and amount?",
+  "why_this_investigation_can_resolve_it": "A same-owner native inventory bracket around the known screenshot-gated goodbye can distinguish item notification from actual ownership and quantify the inserted record; native owner/registry dataflow provides independent lookup semantics.",
+  "uncertainty_reduced": [
+    "Owner-container +0x0c values are numeric registry indices, not item pointers or owner-map keys. Owner +0x14 and item manager +0x20 are direct bitmap byte-array pointers, not pointer roots.",
+    "A fresh-start pre-goodbye sample identifies a unique type-2 Server actor named Hero at key22, owner39, with one stable current-item record (kind18, reference812, amount1000)."
+  ],
+  "contracts": {
+    "indexed_current_item_lookup": {
+      "status": "PROVEN_STATIC",
+      "function": "Server FUN_1404cd28",
+      "source_line_range": [
+        95392,
+        95487
+      ],
+      "owner_container": {
+        "table": "0x0c",
+        "count": "0x10",
+        "direct_bitmap": "0x14"
+      },
+      "manager_DAT_14088DF8": {
+        "pointer_table": "0x18",
+        "count": "0x1c",
+        "direct_bitmap": "0x20"
+      },
+      "record_fields": {
+        "reference": "0xa8",
+        "max_stack_raw": "0x34",
+        "amount": "0xb0"
+      }
+    },
+    "pre_goodbye_inventory": {
+      "status": "PROVEN_RUNTIME",
+      "scope": "one partial read-only snapshot; not a completed reply bracket",
+      "hero_actor_key": 22,
+      "hero_actor_inline_name": "Hero",
+      "owner_key": 39,
+      "owner_item_ids": [
+        {
+          "owner_slot": 0,
+          "item_registry_index": 49
+        }
+      ],
+      "item_records": [
+        {
+          "owner_slot": 0,
+          "item_registry_index": 49,
+          "registry_bit_occupied": true,
+          "pointer": "0x110f0a20",
+          "global_current_item_pointer": "0x110f0a20",
+          "kind_u32_at_0x08": 18,
+          "max_stack_raw_u32_at_0x34": 100000000,
+          "item_reference_u32_at_0xA8": 812,
+          "amount_raw_u32_at_0xB0": 1000,
+          "amount_signed_i32_at_0xB0": 1000,
+          "record_read_stable": true,
+          "first_read_sha256": "5de597a90bb319106e3db3e60c0b67e09f2ad2207276d63581e479db30d170d7",
+          "record_sha256": "5de597a90bb319106e3db3e60c0b67e09f2ad2207276d63581e479db30d170d7",
+          "raw_0xC0": "4822091420d1fe1012000000000000c00100000000000000000000000000000001000000000000000000000000000000ffffffff00e1f50501000000010000000100000001000000010000000100000001000000100436100000000000000000000000000000000000000000c05656100000000000000000000000000000000000000000000000000000000000000000e091000000000000000000000b0000001f000000310000002c03000027000000e8030000640000000000000000000000"
+        }
+      ],
+      "resource_crosswalk": "Existing Iteration866 identifies reference812 as MON_1_0_1 and reference1019 as QST_1_0_51. This fresh sample contains only reference812; no post-reply sample exists."
+    }
+  },
+  "attempts": [
+    {
+      "run_directory": "runs/iteration882-kotar-inventory-bracket",
+      "harness_run_directory": "runs/20261013T165951.917468Z-input-e9c7e321",
+      "status": "FAILED",
+      "error": "ValueError: out-of-bounds read 0xffffffff+0x7d",
+      "terminal_reply_sent": false,
+      "hkcu_restored": true,
+      "disposable_reset_after": true,
+      "cleanup_errors": [],
+      "game_artifacts": []
+    },
+    {
+      "run_directory": "runs/iteration882-kotar-inventory-attempt-02",
+      "harness_run_directory": "runs/20261013T170928.242189Z-input-220a4b95",
+      "status": "FAILED",
+      "error": "RuntimeError: Server current-item registry slot table read failed: {'label': 'Server current-item registry', 'manager': '0x3fcb350', 'count': 1000, 'table': '0x3fd3380', 'bitmap_root': '0x3fcb4c8', 'bitmap': '0xffffffff', 'table_offset': '0x18', 'count_offset': '0x1c', 'bitmap_root_offset': '0x20', 'status': 'read_failed', 'read_error': 'ValueError: out-of-bounds read 0xffffffff+0x7d'}",
+      "terminal_reply_sent": false,
+      "hkcu_restored": true,
+      "disposable_reset_after": true,
+      "cleanup_errors": [],
+      "game_artifacts": []
+    },
+    {
+      "run_directory": "runs/iteration882-kotar-inventory-map-resolver",
+      "harness_run_directory": "runs/20261013T173351.836930Z-input-98048252",
+      "status": "FAILED",
+      "error": "NameError: name 'sample_started' is not defined",
+      "terminal_reply_sent": false,
+      "hkcu_restored": true,
+      "disposable_reset_after": true,
+      "cleanup_errors": [],
+      "game_artifacts": []
+    },
+    {
+      "run_directory": "runs/iteration882-kotar-inventory-indexed-registry-retry",
+      "harness_run_directory": "runs/20261013T173958.797450Z-input-70aab570",
+      "status": "FAILED",
+      "error": "RuntimeError: could not focus the GX-Class window",
+      "terminal_reply_sent": false,
+      "hkcu_restored": true,
+      "disposable_reset_after": true,
+      "cleanup_errors": [],
+      "game_artifacts": []
+    }
+  ],
+  "pivot": "After two double-dereference failures, inspected concrete native item consumer FUN_1404cd28 and changed to its direct bitmap/index semantics. Attempt3 completed the item reads but failed on missing sample_started; corrected initialization offline. Attempt4 failed foreground before gameplay. No further launch in this invocation.",
+  "verification": {
+    "syntax": "ok",
+    "direct_bitmap_control_rows": [
+      {
+        "slot": 0,
+        "pointer": 0
+      },
+      {
+        "slot": 7,
+        "pointer": 7
+      },
+      {
+        "slot": 8,
+        "pointer": 8
+      }
+    ],
+    "direct_bitmap_no_root_dereference": true,
+    "timestamp_initialized_before_process_lookup": true,
+    "timestamp_fix_limit": "Offline initialization exercised; full corrected memory snapshot not reached during focus-failed retry.",
+    "captured_item_raw_sha256_verified": true,
+    "reference": 812,
+    "amount_signed": 1000,
+    "farewell_crop_mean_abs_luma": 0.0,
+    "farewell_crop_changed_gt8_fraction": 0.0,
+    "farewell_offline_gate_accepted": true,
+    "terminal_reply_sent": false
+  },
+  "new_executable_gameplay_behavior": "NONE; no production code changed; no item grant or quest state was synthesized.",
+  "cleanup": {
+    "all_four_harnesses_hkcu_restored": true,
+    "all_four_disposable_resets_completed": true,
+    "remaining_game_dxwnd_processes": [],
+    "instrumentation": "No debugger, INT3, hooks, or process-memory writes used.",
+    "protected_input_limit": "Destination guards exclude authoritative and legacy roots; full protected-root content hashes were not collected."
+  },
+  "limits": [
+    "No terminal reply was sent in any Iteration882 attempt.",
+    "No post-reply inventory sample, acquisition notification, insertion writer, branch causality, equipment change, or persistence was observed.",
+    "The corrected complete memory_snapshot was not exercised by the focus-failed retry; only its timestamp initialization and indexed-bitmap helper were verified offline.",
+    "Attempt3 execution manifest pins the historical source hash; observe.py was subsequently corrected for attempt4. The old source bytes were not retained separately; do not equate current script hash with attempt3 source hash."
+  ],
+  "derived_from": [
+    "evidence/product-iteration-866.json",
+    "evidence/product-iteration-881.json",
+    "evidence/native-server-full-disassembly-20260916.txt",
+    "runs/iteration882-kotar-inventory-bracket/item-observation.json",
+    "runs/20261013T165951.917468Z-input-e9c7e321/manifest.json",
+    "runs/iteration882-kotar-inventory-bracket/execution-manifest.json",
+    "runs/iteration882-kotar-inventory-bracket/harness-stdout.log",
+    "runs/iteration882-kotar-inventory-attempt-02/item-observation.json",
+    "runs/20261013T170928.242189Z-input-220a4b95/manifest.json",
+    "runs/iteration882-kotar-inventory-attempt-02/execution-manifest.json",
+    "runs/iteration882-kotar-inventory-attempt-02/harness-stdout.log",
+    "runs/iteration882-kotar-inventory-map-resolver/item-observation.json",
+    "runs/20261013T173351.836930Z-input-98048252/manifest.json",
+    "runs/iteration882-kotar-inventory-map-resolver/execution-manifest.json",
+    "runs/iteration882-kotar-inventory-map-resolver/harness-stdout.log",
+    "runs/iteration882-kotar-inventory-indexed-registry-retry/item-observation.json",
+    "runs/20261013T173958.797450Z-input-70aab570/manifest.json",
+    "runs/iteration882-kotar-inventory-indexed-registry-retry/execution-manifest.json",
+    "runs/iteration882-kotar-inventory-indexed-registry-retry/harness-stdout.log",
+    "runs/iteration882-kotar-inventory-map-resolver/observe.py",
+    "runs/iteration882-kotar-inventory-map-resolver/indexed-registry-farewell-open-before-wait.png",
+    "runs/iteration882-kotar-inventory-indexed-registry-retry/offline-verification.json",
+    "runs/iteration882-kotar-inventory-map-resolver/runner-preflight.json",
+    "runs/iteration882-kotar-inventory-indexed-registry-retry/runner-preflight.json"
+  ],
+  "source_sha256": {
+    "evidence/product-iteration-866.json": "5f953f14ac09b38737649d7da7f548e61640faacc943dcd83e6179961ca06523",
+    "evidence/product-iteration-881.json": "e116202b8e41375473699e52a7ff07317e29b724acd03f5951fc83a9ce023e01",
+    "evidence/native-server-full-disassembly-20260916.txt": "46dcc59ffb848d30c207079a73a3ce0d0f83410a7e68fc05af022095c8f313c0",
+    "runs/iteration882-kotar-inventory-bracket/item-observation.json": "24784eff6fcc86915e3826ed48ce29dd9d1af4b20bebd00062cd7fa983a9a4e0",
+    "runs/20261013T165951.917468Z-input-e9c7e321/manifest.json": "a9641222f7aec9f96a88b626faeda87b2aa4664ad9049dc921de4ef3891c7a7a",
+    "runs/iteration882-kotar-inventory-bracket/execution-manifest.json": "d1f51abef6c876a5c64f032d0ec3eb855f31e482952d2d9334bd6097e497ae70",
+    "runs/iteration882-kotar-inventory-bracket/harness-stdout.log": "9dce2d4e00ac18fe93246ed55e3897909adefac150dae29a681ac1197267c46b",
+    "runs/iteration882-kotar-inventory-attempt-02/item-observation.json": "701b24d064c75c5e1e3c06731baa0b77ddab2a985b90f469d6d2e46c08223ac1",
+    "runs/20261013T170928.242189Z-input-220a4b95/manifest.json": "c841d56a88c72b59a7cb9f494dc62e248023a98d6b296dc918020120de16539c",
+    "runs/iteration882-kotar-inventory-attempt-02/execution-manifest.json": "a9e711bf6153db0d857efbb341e95cf9a6d15e1b8f2eb4979aaea7f7cdc4c961",
+    "runs/iteration882-kotar-inventory-attempt-02/harness-stdout.log": "19838945f4dee4c7768c4a321b636c3d1a673c6b9447c6fb8d63cfa7373b7ed3",
+    "runs/iteration882-kotar-inventory-map-resolver/item-observation.json": "72e19c74627ab2ddcaf9d11db5c05e836d4cda181ef5a3c4ad015e10e83420ff",
+    "runs/20261013T173351.836930Z-input-98048252/manifest.json": "51f0af633776cd31043fcf309704b1760770020cfa2626f243c825ab1572f484",
+    "runs/iteration882-kotar-inventory-map-resolver/execution-manifest.json": "e37cd292df3bd0021715545e4e5683e825c38e73bca544fba6106862b251b922",
+    "runs/iteration882-kotar-inventory-map-resolver/harness-stdout.log": "ae3ea4306d70643e7136a574b2b2fb71fe18288a9259dcf2f972e74041f0366e",
+    "runs/iteration882-kotar-inventory-indexed-registry-retry/item-observation.json": "01964394950f43fcf8b3c7afe452d93bfc65158da0141cfff57b0c58e552d53b",
+    "runs/20261013T173958.797450Z-input-70aab570/manifest.json": "cb07d0153a3df4214eb9023dd55f4d77ab9e6860cada2f321fb7840ac1d98982",
+    "runs/iteration882-kotar-inventory-indexed-registry-retry/execution-manifest.json": "4fd26331ca43333cff48256b3147154a015a26c08fdb229c7576890675c77784",
+    "runs/iteration882-kotar-inventory-indexed-registry-retry/harness-stdout.log": "3153caf85e35830146056a427fb7db55cfba45f653500b5270f068403e88e4a6",
+    "runs/iteration882-kotar-inventory-map-resolver/observe.py": "d89d14f4f1069670e01bb7d4ad284ff06db28fe9ea3ffb84d92ac783a4014b14",
+    "runs/iteration882-kotar-inventory-map-resolver/indexed-registry-farewell-open-before-wait.png": "ce06a7abd1b2bdc973a18c9d74397528ea3719f293882a7b4216d1d097285952",
+    "runs/iteration882-kotar-inventory-indexed-registry-retry/offline-verification.json": "9480ac453cddb69bb86ea68de5759bf6dd5b44db9692a9473161d9845bd57d83",
+    "runs/iteration882-kotar-inventory-map-resolver/runner-preflight.json": "4542622b4a48f602c3680e489878ba3b729c16855cbfcc6455924ac601ac4eb7",
+    "runs/iteration882-kotar-inventory-indexed-registry-retry/runner-preflight.json": "8f87dd14a6c4f0e070315eb0cd9e24a3f1ae13a37913f8ea04a5d9f4a45e2bc8"
+  },
+  "next": "Iteration883: trace the independently grounded RS_AddItem/QST_1_0_51 writer into the recovered current-item owner/registry insertion contract using existing static evidence. Do not repeat full dialogue traversal just to repair the observer; integrate supported insertion only when owner/reference/amount/stack behavior is proven.",
+  "state_integrity": {
+    "recorded_at_iteration": 882,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
