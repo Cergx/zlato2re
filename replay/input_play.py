@@ -9,8 +9,9 @@ player coordinates, HUD, dialogue and controls stay in screen space. Exact
 native crop/step/bounds are NOT proven by this control.
 Levels with SEF `scr_inv` entries expose a read-only linked inventory-resource
 preview; this does not establish merchant, ownership, or transaction semantics.
-The save-slot browser reads configured authoritative saves and displays verified
-BT_SCRN / BT_PNAME tags and names; it performs no load or save operation.
+The save-slot browser reads configured authoritative saves and can load the
+decoded BT_HERO root wallet into the inventory display. It does not restore
+the world/actors, equipment or transactions, and never writes native saves.
 `--smoke` checks only the record-backed l1_3 checkpoints; Q exits the GUI.
 `--play rl_5` runs the native-supported movement corridor at scale 1.
 Left clicks command entity1; the frozen occupancy control enables southwest
@@ -393,6 +394,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'port_only_active': False, 'port_only_speaker': None, 'walking': False,
         'scene_changed': False, 'travel_status': None,
         'inventory_visible': False, 'inventory_panel': None,
+        'saved_wallet': None, 'saved_wallet_slot': None,
         'global_map_window': None, 'global_map_photo': None,
         'trade_window': None, 'trade_photo': None,
         'save_window': None, 'save_photo': None,
@@ -507,9 +509,22 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     inventory_status_label.pack_forget()
     inventory_notice = (
         'PORT_ONLY/UNKNOWN: 55px slot tiling is STRONG_INFERENCE; slots stay '
-        'empty. Resource icons are samples, not player inventory. Ownership, '
-        'equipment, selection, and native item-click semantics are UNKNOWN. '
-        'V/button only toggles this display.')
+        'empty. Resource icons are samples, not owned item icons. Equipment, '
+        'item names, selection, and native item-click semantics are UNKNOWN. '
+        'V/button toggles this display; only the selected saved wallet loads.')
+
+    def inventory_caption():
+        wallet = state['saved_wallet']
+        if wallet is None:
+            wallet_text = ('Wallet unavailable: choose a save slot and load '
+                           'its BT_HERO wallet.\n')
+        else:
+            wallet_text = (
+                'Loaded saved wallet — %s: %d money (BT_HERO root owner).\n'
+                'Calculated from owned kind-0x12 records; world/actors are '
+                'NOT restored.\n' %
+                (state['saved_wallet_slot'], wallet.money))
+        return wallet_text + inventory_notice
 
     sef_inventory_records = [
         person for person in scene.persons if person.get('scr_inv')
@@ -675,7 +690,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             'area key from BT_INFO. The native Server load path passes that '
             'key to its per-level loader. Packaged-resource previews do NOT '
             'reconstruct saved player position or complete world state. '
-            'Native load/save and mutation are not implemented.')
+            'Only the selected BT_HERO wallet can load into the inventory '
+            'display; world/actors, equipment, transactions and native '
+            'save writing are not implemented.')
 
         tkinter.Label(
             window, text=disclaimer, justify='left',
@@ -716,6 +733,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             detail, text='Preview packaged scene (PORT_ONLY)',
             command=lambda: preview_resource_scene(), state='disabled')
         preview_button.pack(anchor='w', padx=(8, 0), pady=(0, 4))
+        wallet_button = tkinter.Button(
+            detail, text='Load wallet into inventory (BT_HERO only)',
+            command=lambda: load_selected_wallet(), state='disabled')
+        wallet_button.pack(anchor='w', padx=(8, 0), pady=(0, 4))
         names_text = tkinter.Text(detail, width=38, height=14, wrap='none')
         names_scroll = tkinter.Scrollbar(
             detail, orient='vertical', command=names_text.yview)
@@ -725,6 +746,32 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         names_text.configure(state='disabled')
 
         by_file = {slot.file_name: slot for slot in slots}
+
+        def load_selected_wallet():
+            selected = table.selection()
+            if not selected or state['walking']:
+                return
+            from automation.host_paths import resolve_host_path
+            from save_reader import SavError, load_hero_wallet, load_world
+
+            slot = by_file[selected[0]]
+            path = (resolve_host_path(
+                'authoritative_zlato2', must_exist=True) / 'Saves'
+                / slot.file_name)
+            try:
+                _tag, world = load_world(path.read_bytes())
+                wallet = load_hero_wallet(world)
+            except (OSError, SavError) as exc:
+                scene_status_label.configure(text='Wallet load failed: %s' % exc)
+                return
+            state['saved_wallet'] = wallet
+            state['saved_wallet_slot'] = slot.file_name
+            close_save_browser()
+            if state['inventory_visible']:
+                inventory_status_label.configure(text=inventory_caption())
+                refresh()
+            else:
+                toggle_inventory()
 
         def preview_resource_scene():
             selected = table.selection()
@@ -818,6 +865,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 return
             close_resource_scene_preview()
             slot = by_file[selected[0]]
+            wallet_button.configure(state='normal')
             names_label.configure(
                 text='%s: %s world record; %d BT_PNAME records' %
                 (slot.file_name, slot.world_tag,
@@ -1298,8 +1346,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if show:
             state['inventory_visible'] = True
             inventory_preview_image()
-            inventory_status_label.configure(text=inventory_notice)
-            inventory_status_label.pack(before=inventory_button)
+            inventory_status_label.configure(text=inventory_caption())
+            inventory_status_label.pack(before=label)
             inventory_button.configure(
                 text='Hide inventory preview (PORT_ONLY)')
         else:

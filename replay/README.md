@@ -295,8 +295,9 @@ outside-to-placement walk and level-wide text-candidate panel. In all viewer mod
 `V` or “Show inventory preview (PORT_ONLY)” toggles a static `inv_gui.scr`
 grid preview. Its 55px slot tiling is STRONG_INFERENCE, not an exact native
 divisor proof; item art is shown in a separate sample strip and is not player
-inventory. Ownership, equipment, selection, and native item-click semantics
-remain UNKNOWN. Arrow input and the `l93_4` movement/proximity/text joins are
+inventory. Equipment, item names, selection, and native item-click semantics
+remain UNKNOWN; the decoded saved wallet is separate from those sample icons.
+Arrow input and the `l93_4` movement/proximity/text joins are
 PORT_ONLY. The headless `--smoke` remains pinned to record-backed `l1_3`
 checkpoints and exits without launching GoldenLand.
 
@@ -390,9 +391,24 @@ or a full saved-scene reconstruction.
 
 When a matching packaged `.lvl` resource exists, “Preview packaged scene
 (PORT_ONLY)” renders that resource scene only. It does not reconstruct saved
-position, changed actors, inventory, or world state. The browser does not
-implement native slot selection, load, save, timestamps, mutation, or any other
-world/party fields.
+position, changed actors, inventory, or world state.
+
+“Load wallet into inventory (BT_HERO only)” loads the selected save's root
+actor `+0x10` owned-item group into local viewer state and displays its calculated
+money total. `save_reader.load_hero_wallet` follows the native root serializer's
+three inline inventory references, bounded item records and extra-record spans.
+It sums only kind `0x12` amounts with signed 32-bit wrapping, rather than using
+a default balance or treating saved pointers/IDs as live identity.
+
+Iteration864 independently joined native selected actor 22 → owner 43 → owned
+items 82/83: kind `0x12` amount 1000 and kind `0x19` amount 1. The native
+inventory screenshot shows 1000 and the money tooltip; slot0's second BT_HERO
+group supplies those same kind/amount pairs. These IDs are observed runtime
+values, not port constants. Evidence: `evidence/product-iteration-864.json`.
+The native writer selects its root through the same script player accessor.
+Other BT_HERO fields and actors remain opaque. This is a wallet-only load/display
+slice, not native save loading, a complete saved-world restore, equipment,
+spending, loot, trade or quest execution. Source saves are never modified.
 
 ## Explicit L1_3 to L1_2 scene switch — PORT_ONLY
 

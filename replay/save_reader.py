@@ -9,6 +9,7 @@ zero residue.
 """
 import struct
 import zlib
+from typing import NamedTuple
 
 HEADER_LEN = 104
 WORLD_OFF = 0x68
@@ -101,8 +102,8 @@ def load_info_area_key(world):
 def load_hero(world):
     """(declared_len, body) for the BT_HERO chunk of world bytes.
     Layout: b'BT_HERO ' + [u32 len] + [body len bytes], ending exactly at
-    the world end (final chunk) in all 10 configured slots. Body interior
-    is undecoded; no field semantics claimed.
+    the world end (final chunk) in all 10 configured slots. The root wallet
+    subset is decoded by load_hero_wallet; other body fields remain opaque.
     """
     tag = world.find(b'BT_HERO ')
     if tag < 0:
@@ -113,6 +114,69 @@ def load_hero(world):
         raise SavError('BT_HERO span is not exact: len %d world %d tag %d'
                        % (length, len(world), tag))
     return length, body
+
+
+class SavedWalletItem(NamedTuple):
+    kind: int
+    amount: int
+
+
+class SavedWallet(NamedTuple):
+    items: tuple[SavedWalletItem, ...]
+
+    @property
+    def money(self):
+        """Native FUN_1404c494's kind-0x12 sum, with signed dword wrap."""
+        total = sum(item.amount for item in self.items
+                    if item.kind == 0x12) & 0xffffffff
+        return total - 0x100000000 if total & 0x80000000 else total
+
+
+def load_hero_wallet(world):
+    """Decode only the BT_HERO root actor's +0x10 owned-item wallet.
+
+    Iteration864 pins the native writer/reader pair: three dwords, 0x11c
+    bytes, three dwords, 0x600 bytes, then three inline owner groups for
+    actor+0x0c, +0x10 and +0x109c. A nonzero presence word precedes a count;
+    each item is 0xc0 bytes followed by a count of 0x14-byte extra records.
+    Only saved kind +0x08 and amount +0xb0 are interpreted. Serialized
+    pointers, runtime item/owner IDs, other properties, additional actors
+    and the remainder of the root actor are not restored.
+    """
+    try:
+        _length, body = load_hero(world)
+    except struct.error as exc:
+        raise SavError('BT_HERO header is truncated') from exc
+    off = 3 * 4 + 0x11c + 3 * 4 + 0x600
+    wallet_items = []
+
+    def word():
+        nonlocal off
+        if off + 4 > len(body):
+            raise SavError('BT_HERO inventory word is truncated')
+        value = struct.unpack_from('<I', body, off)[0]
+        off += 4
+        return value
+
+    for group in range(3):
+        if not word():
+            continue
+        count = word()
+        if count > (len(body) - off) // (0xc0 + 4):
+            raise SavError('BT_HERO inventory item count exceeds payload')
+        for _ in range(count):
+            if off + 0xc0 > len(body):
+                raise SavError('BT_HERO item record is truncated')
+            if group == 1:
+                wallet_items.append(SavedWalletItem(
+                    struct.unpack_from('<I', body, off + 8)[0],
+                    struct.unpack_from('<i', body, off + 0xb0)[0]))
+            off += 0xc0
+            extra_count = word()
+            if extra_count > (len(body) - off) // 0x14:
+                raise SavError('BT_HERO item extras exceed payload')
+            off += extra_count * 0x14
+    return SavedWallet(tuple(wallet_items))
 
 
 def iter_records(buf):

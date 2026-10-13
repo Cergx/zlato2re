@@ -48,7 +48,7 @@ FLOORS = {
     'test_render_debug.py': 7,
     'test_person_script_corpus.py': 2, 'test_level_corpus.py': 1,
     'test_render_player.py': 4,
-    'test_scene_geometry.py': 6, 'test_save_corpus.py': 15,
+    'test_scene_geometry.py': 6, 'test_save_corpus.py': 18,
     'test_travel.py': 8,
     'test_progress.py': 6,
     'test_native_movement.py': 4, 'test_native_interaction.py': 3,

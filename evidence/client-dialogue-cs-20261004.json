@@ -14745,5 +14745,215 @@
     "lookup_correction": "Ghidra output for FUN_1404bf8c misleadingly shows return zero on both branches. Complete PE-mapped bytes prove the success branch returns the out-pointer from [esp]; only lookup failure yields zero.",
     "limits": "No current-player or saved owner join, native UI total crosscheck, quest/trade/loot mutation contract, template inference, or production gameplay change. Native menu availability check sent zero inputs; travel projection and landing remain open.",
     "verification": "Six read-only disposable-project queries retained exit 0 and verifier success; per-file copy hashes unchanged and cleanup passed in each. Complete byte decoding crosschecks six bodies and binding window. No owned game/headless processes or patches remained."
+  },
+  "NATIVE_SELECTED_PLAYER_SAVED_WALLET_JOIN_AND_LOAD_ITERATION864": {
+    "status": "PROVEN_STATIC_WALLET_SERIALIZATION; PROVEN_RUNTIME_SLOT0_OWNER_MONEY_CONTROL; IMPLEMENTED_WALLET_ONLY_SAVE_LOAD",
+    "evidence": "evidence/product-iteration-864.json",
+    "contract": {
+      "identity": "FUN_14027f7c enumerates the identity occupancy table and returns the first occupied record first-dword not equal to 0xffffffff; no hardcoded player index.",
+      "owner_map": "FUN_14004f14 uses FUN_14004a20's out-index into 8-byte key/pointer rows. Raw 0x14004f41 loads [ebp+eax*8+4].",
+      "root_inventory_prefix": "3 dwords + 0x11c bytes + 3 dwords + 0x600 bytes = 0x734. Three inventory references in order +0x0c,+0x10,+0x109c.",
+      "inline_owner": "u32 presence; if nonzero, u32 item count then each 0xc0-byte record, u32 extra count and extra_count*0x14 bytes. Native restoration allocates fresh owner/item identities; saved pointers are not port ownership.",
+      "money": "Only owned kind+0x08==0x12 contributes signed amount+0xb0; sum wraps as a dword. Other item amount fields are not generalized to quantity/value.",
+      "slot0_saved_groups": [
+        {
+          "actor_field": "+0x0c",
+          "offset": 1844,
+          "item_count": 0
+        },
+        {
+          "actor_field": "+0x10",
+          "offset": 1852,
+          "item_offsets": [
+            1860,
+            2056
+          ],
+          "kind_amount": [
+            [
+              18,
+              1000
+            ],
+            [
+              25,
+              1
+            ]
+          ]
+        },
+        {
+          "actor_field": "+0x109c",
+          "offset": 2252,
+          "item_count": 0
+        }
+      ],
+      "undecoded_tail": 144
+    },
+    "native_observation": {
+      "observer": "runs/iteration864-wallet/observe.py",
+      "result": "runs/iteration864-wallet/observation.json",
+      "screenshot": "runs/iteration864-wallet/money-tooltip.png",
+      "launcher_manifest": "runs/20261013T100508.532982Z-input-9f28d19c/manifest.json",
+      "access": "ReadProcessMemory only; no debugger, breakpoint or remote call",
+      "input": "DRAG@770:235, DRAG@210:142, DRAG@618:693, DRAG@35:650, HOVER@151:729; screenshot-content gates before each action and passive foreground validation",
+      "sample_player_key": 22,
+      "sample_owner_key": 43,
+      "sample_item_keys": [
+        82,
+        83
+      ],
+      "money": 1000,
+      "sample_limit": "Two snapshots of one slot0 inventory run; getter algorithm evaluated from captured state, not invoked remotely."
+    },
+    "implementation": {
+      "production_code_changed": true,
+      "new_executable_behavior": [
+        "save_reader.load_hero_wallet decodes the bounded root owner group and computes money from saved instance fields.",
+        "The actual viewer save browser loads a selected wallet into local state and displays its computed money balance in the inventory surface."
+      ],
+      "files": [
+        "replay/save_reader.py",
+        "replay/input_play.py",
+        "tests/test_save_corpus.py",
+        "replay/README.md",
+        "tests/run_all.py"
+      ],
+      "not_claimed": [
+        "Full actor/world/party restoration",
+        "Owned icon/name or equipment reconstruction",
+        "Native save writing",
+        "Money spending, credit, loot, trade or quest execution",
+        "General provider-reference +0xa8 semantics",
+        "Saved/runtime identity equality"
+      ]
+    },
+    "limits": [
+      "The viewer scene/player remains its previous PORT_ONLY/captured-checkpoint context, not the saved native actor/world. The wallet source is explicitly labeled.",
+      "General current-item reconstruction via provider references and equipment effects remain unknown.",
+      "The diagnostic ch_money replacement is not evidence for gameplay debit/credit.",
+      "Travel projection/callback/landing and original Iteration861 launcher/matcher causes remain unresolved historical findings."
+    ],
+    "verification": {
+      "targeted_command": "python -m unittest discover -s tests -p test_save_corpus.py",
+      "targeted_tests": 18,
+      "targeted_passed": true,
+      "full_suite": {
+        "command": "python tests/run_all.py",
+        "status": "TIMED_OUT_AFTER_180_SECONDS",
+        "limit": "Printed successful results through test_person_script_corpus.py before the deadline. No full-suite pass is claimed. Post-timeout process inventory found no owned test process.",
+        "test_floor_updated": "test_save_corpus.py: 18"
+      },
+      "gui_smoke": "runs/iteration864-wallet/gui-smoke.json",
+      "gui_screenshot": "runs/iteration864-wallet/wallet-view.png",
+      "gui_result": "Actual Tk wallet load displayed slot0.sav:1000; independently inspected pixels; clean viewer exit. First smoke failed an existing clipped lower-button visibility assertion; wallet notice moved above scene and the changed visible label was verified.",
+      "native_save_agreement": true,
+      "raw_verification": "runs/iteration864-wallet/raw-verification.json",
+      "server_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+      "save_sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+      "queries": [
+        {
+          "manifest": "runs\\iteration864-inventory-restore\\run-manifest.json",
+          "address": "0x1404c890",
+          "size": 599,
+          "exit_code": 0,
+          "query_verified": true,
+          "copy_content_unchanged": true,
+          "cleanup_verified": true
+        },
+        {
+          "manifest": "runs\\iteration864-item-record-write\\run-manifest.json",
+          "address": "0x1404f4bc",
+          "size": 61,
+          "exit_code": 0,
+          "query_verified": true,
+          "copy_content_unchanged": true,
+          "cleanup_verified": true
+        },
+        {
+          "manifest": "runs\\iteration864-item-serialize\\run-manifest.json",
+          "address": "0x1404c7a8",
+          "size": 229,
+          "exit_code": 0,
+          "query_verified": true,
+          "copy_content_unchanged": true,
+          "cleanup_verified": true
+        },
+        {
+          "manifest": "runs\\iteration864-owner-map\\run-manifest.json",
+          "address": "0x14004f14",
+          "size": 80,
+          "exit_code": 0,
+          "query_verified": true,
+          "copy_content_unchanged": true,
+          "cleanup_verified": true
+        },
+        {
+          "manifest": "runs\\iteration864-owner-search\\run-manifest.json",
+          "address": "0x14004a20",
+          "size": 224,
+          "exit_code": 0,
+          "query_verified": true,
+          "copy_content_unchanged": true,
+          "cleanup_verified": true
+        },
+        {
+          "manifest": "runs\\iteration864-owner-serialize\\run-manifest.json",
+          "address": "0x1405c9d8",
+          "size": 63,
+          "exit_code": 0,
+          "query_verified": true,
+          "copy_content_unchanged": true,
+          "cleanup_verified": true
+        },
+        {
+          "manifest": "runs\\iteration864-root-serializer\\run-manifest.json",
+          "address": "0x1401e690",
+          "size": 198,
+          "exit_code": 0,
+          "query_verified": true,
+          "copy_content_unchanged": true,
+          "cleanup_verified": true
+        },
+        {
+          "manifest": "runs\\iteration864-root-wallet-write\\run-manifest.json",
+          "address": "0x1401e340",
+          "size": 226,
+          "exit_code": 0,
+          "query_verified": true,
+          "copy_content_unchanged": true,
+          "cleanup_verified": true
+        },
+        {
+          "manifest": "runs\\iteration864-saved-inventory-ref\\run-manifest.json",
+          "address": "0x1405ca18",
+          "size": 68,
+          "exit_code": 0,
+          "query_verified": true,
+          "copy_content_unchanged": true,
+          "cleanup_verified": true
+        },
+        {
+          "manifest": "runs\\iteration864-selected-actor\\run-manifest.json",
+          "address": "0x14027f7c",
+          "size": 443,
+          "exit_code": 0,
+          "query_verified": true,
+          "copy_content_unchanged": true,
+          "cleanup_verified": true
+        }
+      ],
+      "cleanup": "runs/iteration864-wallet/cleanup-and-corpus.json",
+      "all_ten_saves_decoded": true,
+      "corpus_money_values": [
+        1000,
+        64846,
+        19964,
+        10591,
+        3993,
+        3993,
+        10995,
+        1000,
+        1000,
+        1000
+      ]
+    }
   }
 }

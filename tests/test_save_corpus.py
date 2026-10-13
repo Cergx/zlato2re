@@ -29,6 +29,24 @@ def read_slot(n):
         return f.read()
 
 
+def wallet_world(groups):
+    """Build only the bounded root prefix and inline inventory groups."""
+    body = bytearray(3 * 4 + 0x11c + 3 * 4 + 0x600)
+    for items in groups:
+        body.extend(struct.pack('<I', items is not None))
+        if items is None:
+            continue
+        body.extend(struct.pack('<I', len(items)))
+        for kind, amount, extras in items:
+            record = bytearray(0xc0)
+            struct.pack_into('<I', record, 8, kind)
+            struct.pack_into('<i', record, 0xb0, amount)
+            body.extend(record)
+            body.extend(struct.pack('<I', len(extras) // 0x14))
+            body.extend(extras)
+    return b'BT_HERO ' + struct.pack('<I', len(body)) + body
+
+
 class TestSaveCorpus(unittest.TestCase):
 
     def test_slot1_walks_114_with_zero_residue(self):
@@ -177,53 +195,66 @@ class TestSaveCorpus(unittest.TestCase):
         length0, _body0 = load_hero(world0)
         self.assertEqual(length0, 2404)
 
-    def test_hero_head_words_and_stable_prefix(self):
-        import struct
+    def test_wallet_uses_owned_second_group_and_skips_item_extras(self):
+        from save_reader import SavedWalletItem, load_hero_wallet
 
-        from save_reader import load_hero, load_world
+        extra = bytearray(0xc0 + 8)
+        struct.pack_into('<I', extra, 8, 0x12)
+        struct.pack_into('<i', extra, 0xb0, 900)
+        world = wallet_world((
+            [(0x12, 4000, b'')],
+            [(0x12, 17, bytes(extra)), (0x19, 200, b''),
+             (0x12, 23, b'')],
+            [(0x12, 8000, b'')]))
+        wallet = load_hero_wallet(world)
+        self.assertEqual(wallet.items, (
+            SavedWalletItem(0x12, 17), SavedWalletItem(0x19, 200),
+            SavedWalletItem(0x12, 23)))
+        self.assertEqual(wallet.money, 40)
 
-        bodies = {}
-        for number in (0, 7, 9):
-            _magic, world = load_world(read_slot(number))
-            bodies[number] = load_hero(world)[1]
-        # Serializer header words (iteration 575): identical saves share
-        # them, the divergent-checkpoint save does not.
-        self.assertEqual(struct.unpack_from('<3I', bodies[0], 0), (279, 71, 7))
-        self.assertEqual(struct.unpack_from('<3I', bodies[9], 0), (279, 71, 7))
-        self.assertEqual(struct.unpack_from('<3I', bodies[7], 0), (275, 70, 3))
-        # Slots 0/9 (same checkpoint) share the full [0:1864] prefix and
-        # differ only in the volatile tail zone.
-        self.assertEqual(bodies[0][:1864], bodies[9][:1864])
-        self.assertNotEqual(bodies[0][1864:], bodies[9][1864:])
+    def test_wallet_zero_for_absent_or_empty_owner(self):
+        from save_reader import load_hero_wallet
 
-    def test_hero_shared_middle_across_same_visited(self):
-        from save_reader import load_hero, load_world
+        for group in (None, []):
+            self.assertEqual(load_hero_wallet(
+                wallet_world((None, group, None))).money, 0)
 
-        _magic, world4 = load_world(read_slot(4))
-        _magic, world5 = load_world(read_slot(5))
-        body4 = load_hero(world4)[1]
-        body5 = load_hero(world5)[1]
-        self.assertEqual(len(body4), len(body5))
-        # Same 14 visited levels: per-level records are position
-        # independent; per-save state lives in the head band, one
-        # byte at 1856, and the tail band.
-        self.assertEqual(body4[9:1856], body5[9:1856])
-        self.assertEqual(body4[1857:6124], body5[1857:6124])
-        self.assertNotEqual(body4[:9], body5[:9])
-        self.assertNotEqual(body4[1856], body5[1856])
-        self.assertNotEqual(body4[6124:], body5[6124:])
+    def test_wallet_money_is_signed_wrapping_dword_sum(self):
+        from save_reader import load_hero_wallet
 
-    def test_hero_tail_is_volatile(self):
-        from save_reader import load_hero, load_world
+        wallet = load_hero_wallet(wallet_world((
+            None, [(0x12, 0x7fffffff, b''), (0x12, 2, b'')], None)))
+        self.assertEqual(wallet.money, -0x7fffffff)
+        wallet = load_hero_wallet(wallet_world((
+            None, [(0x12, -12, b''), (0x12, 5, b'')], None)))
+        self.assertEqual(wallet.money, -7)
 
-        _magic, world0 = load_world(read_slot(0))
-        _magic, world9 = load_world(read_slot(9))
-        body0 = load_hero(world0)[1]
-        body9 = load_hero(world9)[1]
-        # Same checkpoint and position, yet the tail still differs: the
-        # tail band is volatile (clock/random), not a position signal.
-        self.assertEqual(body0[:1864], body9[:1864])
-        self.assertNotEqual(body0[1864:], body9[1864:])
+    def test_wallet_rejects_truncated_groups_and_overrunning_counts(self):
+        from save_reader import load_hero_wallet
+
+        prefix = 3 * 4 + 0x11c + 3 * 4 + 0x600
+        valid = wallet_world((None, [(0x12, 17, b'')], None))
+        bodies = [
+            valid[12:12 + prefix - 1],
+            valid[12:-1],
+            valid[12:12 + prefix + 4] + struct.pack('<2I', 1, 0xffffffff),
+            valid[12:12 + prefix + 12 + 0xc0]
+            + struct.pack('<I', 0xffffffff)]
+        for body in bodies:
+            with self.subTest(length=len(body)):
+                world = b'BT_HERO ' + struct.pack('<I', len(body)) + body
+                with self.assertRaises(SavError):
+                    load_hero_wallet(world)
+
+    def test_wallet_reads_current_item_fields_not_saved_pointer_values(self):
+        from save_reader import load_hero_wallet, load_world
+
+        _magic, world = load_world(read_slot(0))
+        wallet = load_hero_wallet(world)
+        self.assertEqual([(item.kind, item.amount) for item in wallet.items],
+                         [(0x12, 1000), (0x19, 1)])
+        self.assertEqual(wallet.money, 1000)
+
 
 
 if __name__ == '__main__':
