@@ -1,0 +1,89 @@
+{
+  "iteration": 871,
+  "scope": "Read-only Ghidra MCP analysis of the Client.dll cursor hit/action path from FUN_120c86b8 through the selector-0x20 handler and local state setter, plus a section-aware exact-displacement candidate census and targeted function-boundary checks. No native runtime, input, debugger, instrumentation, project save, or production edit.",
+  "missing_gameplay_contract": "Does the selector-0x20 hit branch turn an object hit into a travel command or host/Server event, and can its target be joined to the known L1_3 T11 exit?",
+  "why_this_investigation_can_resolve_it": "The already-recovered hit pointer at Client controller+0x418 dispatches on the object's selector mask. Tracing the selector-0x20 branch through its only setter and then following that setter's callsites/local fields can distinguish a direct event handoff from a local Client state write. A positive-control byte-offset scan over the exact Client.dll .text plus Ghidra function boundaries can distinguish likely controller-field readers from stack offsets, indexed layouts, or different UI classes.",
+  "program_scope": {
+    "program": "Client.dll",
+    "image_base": "0x12000000",
+    "binary_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "hash_scope": "Read-only configured authoritative_zlato2/Client.dll; exact match to the project-pinned binary identity."
+  },
+  "queries": [
+    {
+      "tool": "mcp__ghidra_mcp_decompile_function",
+      "arguments": {"program": "Client.dll", "address": "0x120c86b8"},
+      "result": "FUN_120c86b8 refreshes the mouse coordinates, converts them to local coordinates, invokes FUN_1202e308 and stores its return in controller+0x418. For a non-null hit it reads hit+0x14 & 0x3e; selector 0x20 calls FUN_120c8364(controller)."
+    },
+    {
+      "tool": "mcp__ghidra_mcp_decompile_function",
+      "arguments": {"program": "Client.dll", "address": "0x120c8364"},
+      "result": "If controller+0x6f0 is nonzero, calls FUN_120c8434 and returns. Otherwise checks input vtable slots +0x5c and +0x44; if either permits, passes literal 2, raw hit-object dword+4, a raw second vtable+0x44 result, and zero to FUN_120c7358. No field or return value semantics are inferred."
+    },
+    {
+      "tool": "mcp__ghidra_mcp_decompile_function",
+      "arguments": {"program": "Client.dll", "address": "0x120c7358"},
+      "result": "Leaf setter with exactly four stores: this+0x424=param_1; this+0x428=param_2; this+0x42c=param_3; this+0x430=param_4; returns without calling another function."
+    },
+    {
+      "tool": "mcp__ghidra_mcp_get_function_callers",
+      "arguments": {"program": "Client.dll", "address": "0x120c7358"},
+      "result": "20 direct callers, including FUN_120c8364, FUN_120c8434, FUN_120c86b8 and type-specific local handlers. This identifies local setter callsites, not a downstream consumer or travel event."
+    },
+    {
+      "tool": "mcp__ghidra_mcp_decompile_function",
+      "arguments": {"program": "Client.dll", "address": "0x1203c7f0"},
+      "result": "The screen-update function invokes FUN_120c86b8 when its observed frame conditions pass, then invokes vtable slot+0x20 through global DAT_12110ef8 and FUN_120cc260 before continuing ordinary frame/UI work. This path does not itself read the four +0x424..+0x430 controller words or visibly call the host/Server travel route. The indirect slot target is not classified from this decompilation."
+    },
+    {
+      "tool": "mcp__ghidra_mcp_decompile_function",
+      "arguments": {"program": "Client.dll", "address": "0x1203ce10"},
+      "result": "The active-window handler dispatches param_1[4]==0x0d to FUN_1203c7f0; no travel event is visible in this caller body."
+    },
+    {
+      "tool": "project script: .tmp/iteration871_client_action_field_scan.py",
+      "arguments": {"module": "configured authoritative_zlato2/Client.dll", "image_base": "0x12000000", "section": ".text", "rva": "0x1000", "raw_offset": "0x1000", "raw_size": "0xf1000", "displacements": ["0x424", "0x428", "0x42c", "0x430"]},
+      "positive_control": "All four known FUN_120c7358 writer instructions at 0x120c7360, 0x120c736a, 0x120c7374, 0x120c737a were detected. Raw instruction candidate counts were 32, 23, 36, 25 respectively. Candidates include ESP stack locals and indexed/table accesses and therefore are not treated as controller-member references without object-flow/boundary confirmation.",
+      "relevant_boundary_checks": [
+        {"address": "0x12081381", "function": "FUN_120811c0", "boundary": "0x120811c0..0x120813b2", "limit": "Distinct HDC/UI resource renderer; this+0x424, +0x428 and +0x42c are not proven to be the cursor-controller object."},
+        {"address": "0x1208b04d", "function": "FUN_1208af1c", "boundary": "0x1208af1c..0x1208b23c", "limit": "Indexed table access; no cursor-controller identity established."},
+        {"address": "0x12080deb", "function": "FUN_12080dc8", "boundary": "0x12080dc8..0x120811be", "limit": "Different UI/resource object; no cursor-controller identity established."}
+      ]
+    }
+  ],
+  "independent_travel_evidence": [
+    "evidence/product-iteration-843.json: L1_3 T11 maps statically to trigger_11.csx, but the caller-coordinate/input-to-hover projection and native map handoff remain unknown.",
+    "evidence/product-iteration-850.json: Host opcode 0x0f builds a 15-dword record and calls Client API record admission through vtable+0x50; this is a record admission handoff and does not link the local cursor tuple to a travel command.",
+    "evidence/product-iteration-869.json: Screenshot-gated L1_3 hover at the visible arch point (425,455) returned null Client actor pointer; a visible person joined to Client/Server actor ID/key 22. The arch point was not clicked and remains unclassified as a non-actor trigger.",
+    "evidence/product-iteration-870.json: Selector 0x20 has a door-resource class whose bounded local vtable+0x10 method had no direct Server travel call; caller-side handoff was still open."
+  ],
+  "uncertainty_reduced": "The selector-0x20 path does not directly call a travel function in its handler: under its input gate it writes four raw dwords into local Client controller fields through a leaf four-store setter. The frame path calls the cursor dispatcher and then an unclassified vtable slot+0x20, but this query did not prove that the slot or any later component consumes the tuple as a host/Server command. The exact-offset census found no uniquely identified controller consumer; relevant matches resolve to stack, table, or separate UI/resource classes. This narrows the direct action path to a local-state handoff but leaves its event semantics unresolved.",
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "reason": "Only a local four-dword Client state update is proven; no receiver-tied consumer, event opcode, travel call, or T11 runtime instance is established. Adding a click command, travel action, or event semantics would invent behavior."
+  },
+  "verification": {
+    "static_analysis": "Read-only Ghidra MCP decompiles plus direct caller query; section-aware scan against the exact pinned Client.dll hash; its four setter writes are positive controls; targeted Ghidra function boundaries checked for potentially relevant non-stack candidates.",
+    "runtime": "Not run. No game/DXWnd launch, hover, click, debugger, memory sampling, or instrumentation.",
+    "tests": "No production source changed; no gameplay test was added. Evidence validator and state integrity validation are run before commit."
+  },
+  "cleanup": {
+    "native_runtime": "No owned runtime process was started; no process termination was needed.",
+    "instrumentation": "No debugger, breakpoint, patch, or runtime instrumentation installed.",
+    "analysis": "Ghidra MCP queries only; Client.dll program was not saved or opened concurrently in another process. The temporary exact-offset scan script is removed before commit.",
+    "unrelated_work": "Preserve every pre-existing staged, unstaged, and untracked path; stage only Iteration871 analysis/product evidence, the central ledger entry, high-water metadata, and state."
+  },
+  "remaining_limits": [
+    "The consumer of controller+0x424..+0x430 and semantics of all four raw dwords remain unknown; no proof excludes a later or indirect/asynchronous consumer.",
+    "No host/Server travel event has been connected to the selector-0x20 local-state tuple.",
+    "The L1_3 T11 trigger resource has not been joined to a live selector-0x20 Client object or hit pointer.",
+    "No gameplay behavior was implemented or clicked."
+  ],
+  "next_milestone": "Iteration872 — pivot from static controller-field guesses to one bounded read-only native capture on the verified disposable gameplay harness: arm Client FUN_120c6130 before loading, capture only selector-0x20 admission records and the relevant raw object/record identity during loading, then use screenshot-content-gated cursor-only hover to sample owner+0x418 and +0x424..+0x430 at the visible L1_3 exit candidate. Do not click. If record fields do not expose an asset/trigger identity, preserve that gap and pivot again rather than claiming T11 or travel semantics.",
+  "state_integrity": {
+    "recorded_at_iteration": 871,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}

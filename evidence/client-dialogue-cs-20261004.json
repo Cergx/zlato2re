@@ -15353,5 +15353,23 @@
     ],
     "implementation": "None; T11 identity, upper-level event dispatch, Server travel, and landing remain unresolved.",
     "runtime": "Read-only Ghidra MCP static queries only; no game process, input, debugger, instrumentation, or project save."
+  },
+  "ITERATION871_CLIENT_SELECTOR20_LOCAL_STATE_NO_TRAVEL_EVENT": {
+    "iteration": 871,
+    "title": "Client selector-0x20 local action tuple; travel event consumer not proven",
+    "claim_status": "PROVEN_STATIC_LOCAL_CONTROLLER_STATE_WRITE; TRAVEL_CONSUMER_AND_T11_INSTANCE_UNKNOWN",
+    "contract": "FUN_120c86b8 stores the hit-test result at controller+0x418 and dispatches selector 0x20 to FUN_120c8364. Under its input gate, FUN_120c8364 calls the four-store leaf FUN_120c7358 with literal 2 and three raw fields; the setter writes controller+0x424/+0x428/+0x42c/+0x430 only. No event dispatch is present in that setter or selector handler.",
+    "uncertainty_reduced": "The immediate effect is a local Client controller state update, not a direct Server travel call. The downstream consumer and any host/Server event remain UNKNOWN; the exact-offset scan did not establish a receiver-tied consumer. No runtime selector-0x20 object or L1_3 T11 identity was sampled.",
+    "source_files": [
+      "evidence/product-iteration-843.json",
+      "evidence/product-iteration-850.json",
+      "evidence/product-iteration-859.json",
+      "evidence/product-iteration-869.json",
+      "evidence/product-iteration-870.json",
+      "evidence/product-iteration-871.json",
+      "runs/iteration871-client-action-consumer/analysis.json"
+    ],
+    "implementation": "None. The raw setter fields have no proven command semantics or downstream consumer; no native travel event was linked.",
+    "runtime": "Read-only Client.dll Ghidra MCP analysis and section-aware exact-field scan only; no game, input, debugger, instrumentation, or Ghidra save."
   }
 }

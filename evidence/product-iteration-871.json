@@ -1,0 +1,65 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 871,
+  "title": "Trace selector-0x20 Client hit handoff into controller-local state",
+  "status": "PROVEN_STATIC_LOCAL_CONTROLLER_STATE_HANDOFF; TRAVEL_CONSUMER_AND_T11_INSTANCE_UNKNOWN",
+  "missing_gameplay_contract": "Does a Client hit on a selector-0x20 object write a travel command or signal a host/Server event, and can that object be joined to the L1_3 T11 exit?",
+  "why_this_investigation_can_resolve_it": "Iteration870 closed only the direct event hypothesis inside the target vtable method. Following the generic cursor dispatcher through its selector-0x20 branch, the branch's setter/callers, and exact field-offset candidates tests whether the caller converts the hit into a native command or a local controller-state update. Ghidra boundary checks and known setter writes provide positive controls against stack-offset and class-collision false matches.",
+  "derived_from": [
+    "evidence/product-iteration-843.json",
+    "evidence/product-iteration-850.json",
+    "evidence/product-iteration-859.json",
+    "evidence/product-iteration-869.json",
+    "evidence/product-iteration-870.json",
+    "runs/iteration871-client-action-consumer/analysis.json"
+  ],
+  "recovered_contracts": {
+    "generic_hit_dispatch": {
+      "function": "Client.dll FUN_120c86b8",
+      "hit_pointer": "Stores FUN_1202e308 result at controller+0x418.",
+      "selector_branch": "For non-null hit, reads hit+0x14 & 0x3e; selector 0x20 calls FUN_120c8364(controller)."
+    },
+    "selector_0x20_local_state_write": {
+      "function": "Client.dll FUN_120c8364",
+      "gate": "If controller+0x6f0 != 0 it calls FUN_120c8434; otherwise it checks input vtable slots +0x5c and +0x44 and only proceeds if permitted.",
+      "setter_arguments": "The branch calls FUN_120c7358(controller, 2, raw hit-object dword+4, raw input-vtable +0x44 result, 0).",
+      "setter_contract": "FUN_120c7358 stores its four arguments to this+0x424, +0x428, +0x42c, +0x430 and returns; its complete body has no call or host/Server dispatch.",
+      "semantic_boundary": "The values and fields remain raw/unnamed. Literal 2 is not labeled as click, activation, travel, or command."
+    },
+    "caller_and_consumer_scope": {
+      "frame_path": "FUN_1203c7f0 calls FUN_120c86b8 under frame-state conditions, then an unclassified vtable slot+0x20 through DAT_12110ef8 and FUN_120cc260. FUN_1203ce10 routes its case 0x0d into FUN_1203c7f0.",
+      "field_scan": "Section-aware exact-displacement candidate counts for Client.dll .text: +0x424=32, +0x428=23, +0x42c=36, +0x430=25. All four known setter writers fired as positive controls. The relevant non-stack candidates checked by Ghidra resolve to different renderer/UI classes or indexed tables, not a proven controller receiver.",
+      "claim_boundary": "No receiver-tied consumer or action/event dispatch was identified. The bounded findings do not exclude an indirect, deferred, or asynchronous consumer elsewhere."
+    }
+  },
+  "uncertainty_reduced": "The selector-0x20 hit handler's proven immediate effect is a gated four-dword write into local Client controller fields. The handler is not itself a travel call; neither the subsequent consumer nor a host/Server event is proven. This narrows the action handoff to an unresolved local-state consumer rather than direct dispatch.",
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "reason": "No command semantics, consumer, Server event, or live T11 instance is supported; implementing a travel action would invent behavior."
+  },
+  "verification": {
+    "binary_identity": "Client.dll at image base 0x12000000; SHA-256 fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16, matching the project-pinned identity.",
+    "static_analysis": "Read-only Client.dll MCP queries decompiled FUN_120c86b8, FUN_120c8364, FUN_120c7358, FUN_1203c7f0, and FUN_1203ce10; direct caller query returned 20 setter callers. A section-aware Capstone exact-offset scan used the pinned binary and confirmed all four setter writers. Ghidra function-boundary checks resolved candidates in FUN_120811c0, FUN_1208af1c, and FUN_12080dc8 as distinct class/table contexts.",
+    "runtime": "No native runtime, cursor movement, hover, click, memory sampling, or instrumentation was performed.",
+    "tests": "No production code changed and no gameplay tests were added. Evidence validation and state-integrity checks run before commit."
+  },
+  "cleanup": {
+    "runtime_processes": "None started by this milestone; no owned process required termination.",
+    "instrumentation": "None installed.",
+    "ghidra": "Read-only MCP operations; no project save, second headless process, or project lock interaction.",
+    "scratch": "The temporary exact-offset scan script is removed before commit; reproducible scope, hash, counts, positive controls, and checked boundaries are preserved in runs/iteration871-client-action-consumer/analysis.json."
+  },
+  "remaining_limits": [
+    "The local action-state fields' consumer and semantics are unknown; later indirect/deferred consumers have not been excluded.",
+    "No Client-to-host/Server travel event or WD_LoadArea handoff has been linked to this tuple.",
+    "No runtime record identifies L1_3 T11 as a selector-0x20 instance, and the one screenshot-verified arch point only had a null actor hit.",
+    "No gameplay behavior is executable in the port from this static contract."
+  ],
+  "next_milestone": "Iteration872 — use the verified disposable native harness for a bounded read-only capture, arming the Client record-admission callback before loading to avoid missing load-time admissions. Capture only selector-0x20 records and raw identity/resource fields; after screenshot-content confirmation, cursor-hover the visible L1_3 exit candidate and sample the local hit/state tuple. Do not click. If the record lacks an exposed T11 identity or no consumer evidence appears, record that limit and pivot rather than extending another broad field scan.",
+  "state_integrity": {
+    "recorded_at_iteration": 871,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
