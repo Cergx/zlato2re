@@ -1,0 +1,59 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 895,
+  "title": "Event calculator LIFE-subtraction output branch correlated to receiver",
+  "status": "PROVEN_STATIC_CONDITIONAL_EVENT_TO_LIFE_SINK",
+  "missing_gameplay_contract": "Determine whether the candidate event producer's output flag and magnitude reach the existing current-LIFE subtraction branch, and whether its inputs identify concrete live actors.",
+  "investigation_rationale": "Current NEXT named FUN_14055c58, but its full Ghidra decompilation and source-target caller contract were already preserved in Iteration812. Avoided rerunning the same query. Re-read the producer's output writes in the existing decompilation and correlated them with the direct receiver contract from Iteration820.",
+  "uncertainty_reduced": [
+    "The normal final-output path in FUN_14055c58 sets local_8ec |= 0x401, then writes local_8ec to output dword2 and a positive-clamped magnitude to output dword3. The same function has earlier paths that can emit different flags and/or magnitudes, so this is a conditional branch contract, not a rule for every calculator result.",
+    "FUN_1401bbcc builds the calculator input from source actor+0x04, target actor+0x2660, and mode+0xf54. On the direct path its five-dword output is passed to FUN_1401ccac; mode 0x20 instead defers the five dwords in a created object. Thus source and target are identified as Server actor keys at the static call boundary, but no specific runtime actor pair was captured in this milestone.",
+    "FUN_1401ccac checks output dword2 & 0x400 and, when set, subtracts output dword3 from the receiving actor's current LIFE at +0x14fc before calling the guarded setter. Therefore the normal producer branch's 0x401 flags satisfy the receiver's bit gate and its output dword3 is the amount supplied to that subtraction, if that branch reaches this receiver.",
+    "The producer's local +0x604/+0x608 reads occur under an input-mask gate and compute a rounded distance value. In the preserved decompilation that local is not subsequently read in FUN_14055c58; no coordinate-to-output or coordinate-to-LIFE semantics are claimed."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "production_changes": false,
+  "contracts": {
+    "producer_output": {
+      "function": "FUN_14055c58",
+      "entry": "0x14055c58",
+      "success_flag_store": "0x14055c58 decompilation line 622: local_8ec = local_8ec | 0x401",
+      "magnitude_store": "decompilation lines 753-761: local_28 += local_8e8; clamp signed local_28 to at least 1; write dword2=local_8ec and dword3=local_28",
+      "magnitude_composition": "local_8e8 is derived from helper/random bounds, a selected scalar helper, float constants and optional multiplier; local_28 also accumulates conditional equipment/status helper outputs before adding local_8e8",
+      "limit": "The branch's helpers, random bounds/source, flag gates, and concrete per-instance input values are not sufficient here to port an exact calculated attack."
+    },
+    "caller_and_receiver": {
+      "caller": "FUN_1401bbcc",
+      "calculator_callsites": ["0x1401bd41 -> 0x14055c58", "0x1401be01 -> 0x14055c58"],
+      "direct_receiver_callsite": "0x1401bd98 -> 0x1401ccac",
+      "event_words": "five dwords: source key, target key, flags, magnitude, auxiliary input",
+      "delivery_modes": "mode != 0x20 directly passes the output buffer to FUN_1401ccac; mode 0x20 copies the five output dwords into a created object at +0x18c..+0x19c",
+      "specific_runtime_actors": "UNKNOWN; the static input fields are actor keys, but this milestone captured no event or actor pair."
+    },
+    "receiver_life_gate": {
+      "function": "FUN_1401ccac",
+      "predicate": "event[2] & 0x400",
+      "proposed_life": "receiver current LIFE at +0x14fc minus event[3]",
+      "setter": "FUN_14019674",
+      "fidelity_limit": "This proves a conditional event-driven LIFE write, not a universal damage rule, death/loot behavior, or user-input causality."
+    }
+  },
+  "verification": {
+    "method": "Read-only review of existing Iteration812 Ghidra decompilation lines 615-764, grep-checked all local_48 references within the producer excerpt, and cross-checked the producer/caller and consumer contracts against product evidence from Iterations812 and820.",
+    "evidence_sources": [
+      "runs/iteration812-live-life-baseline/life-calculators.log:615-764",
+      "evidence/product-iteration-812.json:115-140",
+      "evidence/product-iteration-820.json:7-22"
+    ],
+    "new_ghidra_query": false,
+    "runtime": "None; no native process, input, debugger, breakpoint, or instrumentation started."
+  },
+  "remaining_limits": [
+    "The producer's magnitude formula is not closed: several helper outputs, mode/flag gates, RNG semantics, equipment/status contributions, and instance inputs remain unresolved.",
+    "No runtime event record, selected target identity, producer-to-input-action causality, or before/after LIFE transition was observed.",
+    "The event consumer has no existing integrated reimplementation actor-state path; no isolated event-application helper was added as a substitute for gameplay integration.",
+    "The +0x604/+0x608 distance computation does not establish its effect on the LIFE-producing output branch."
+  ],
+  "next": "Iteration896: Reuse the proven disposable RL_5 startup path and perform one same-session, screenshot-content-gated event capture. Arm consumer/producer observation before the loading transition. Use automatic hover/hit identity association to join the visible target to Client ID3 and Server key3 before any target input; do not use an external manual approval gate. If the identity gate cannot be closed, stop before input and pivot without clicking. Sample the event's five dwords and current LIFE before/after. If a high-frequency input-poll breakpoint is needed, use only a bounded positive-control sample and disarm/read back restoration before menu/gameplay input.",
+  "cleanup": "No runtime process or instrumentation was started, so no owned process cleanup or restoration was required."
+}
