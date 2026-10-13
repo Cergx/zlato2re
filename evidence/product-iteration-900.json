@@ -1,0 +1,95 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 900,
+  "title": "Client hover-to-action handoff attempt",
+  "status": "RESEARCH_ONLY_CLICK_GATE_CLOSED_AND_OBSERVER_SERIALIZATION_FAILED",
+  "derived_from": [
+    "evidence/product-iteration-899.json",
+    "runs/iteration900-client-interaction-retry/analysis.json",
+    "runs/iteration900-client-interaction-retry/runner-manifest.json",
+    "runs/iteration900-client-interaction-retry/route-observation.json"
+  ],
+  "missing_gameplay_contract": "How does the live Client hover pointer at controller owner+0x418 flow through input activation to an event or Server receiver, and does an actual action target the hovered object?",
+  "why_this_investigation_can_resolve_it": "A same-session screenshot-content-gated live hover read, unique Client ID2/Server key2 association, and a single move-then-hold activation bracketed by raw pre/post snapshots can expose an observable target transition without assuming that the hit object is the action target.",
+  "uncertainty_reduced": [
+    "The Iteration897 slot1 startup route reproduced: six screenshot-content gates matched the menu/load/slot1/gameplay sequence, with the game foreground before each gate.",
+    "The previous run's ID2 hover coordinate [606,386] did not reproduce in the current gameplay screenshot; owner+0x418 read as null there, and there were no hit Client IDs. That coordinate is not stable across screenshots/camera/actor placement.",
+    "The same-session baseline had exactly one Client type2 ID2 object (pointer 0x1098f9c8, CP1251 name Земфира) and one Server actor key2 (pointer 0x103d95d0). This is an identity join only; it did not prove the hovered pointer was that Client object.",
+    "Server actor+0x69c raw dwords were [4,43,27,8,4] and LIFE was 44 in both baseline and hover samples. Client ID2 object+0x24 changed from 0 to 5, but its meaning and cause are unknown; no click occurred, so it is not evidence of an action transition.",
+    "Static Client analysis bounds the known path: FUN_120c86b8 clears/sets the hover pointer at owner+0x418; the type2 selector path FUN_120c80a4 is cursor/UI handling. Selector 0x20 reaches FUN_120c8364 and calls FUN_120c7358 to store four raw dwords at owner+0x424..+0x430. No event or Server receiver was demonstrated in these paths; Iteration871's unrelated census was not repeated.",
+    "The new observer source retained the PIL Image returned by screen_gate() in the JSON result. json.dumps raised TypeError before original_drag(), proven by the source, traceback, and two pre-click snapshots in route-observation.json. No mouse button input or post-click sample was produced."
+  ],
+  "attempts": [
+    {
+      "command": "python runs/iteration900-client-interaction/prepare_and_run.py",
+      "cwd": "C:\\re\\zlato2re",
+      "result": "PRELAUNCH_FAILURE",
+      "cause": "The generated-template guard expected two iteration markers, but the reused observer contained three.",
+      "game_or_dxwnd_launched": false
+    },
+    {
+      "command": "python runs/iteration900-client-interaction/prepare_and_run.py",
+      "cwd": "C:\\re\\zlato2re",
+      "result": "PRELAUNCH_FAILURE",
+      "cause": "A broad ID3-to-ID2 replacement changed an archival reference directory, causing FileNotFoundError before menu.main().",
+      "game_or_dxwnd_launched": false
+    },
+    {
+      "command": "python runs/iteration900-client-interaction/prepare_and_run.py",
+      "cwd": "C:\\re\\zlato2re",
+      "actual_game_runner_argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "C:\\re\\zlato2re\\runs\\iteration900-client-interaction-retry\\prepared-observer.py"
+      ],
+      "cwd_actual_runner": "C:\\re\\zlato2re",
+      "shell": false,
+      "timeout_seconds": 420,
+      "elapsed_seconds": 96.1,
+      "result": "FAILED_BEFORE_CLICK",
+      "return_code": 1,
+      "stdout_bytes": 0,
+      "stderr_bytes": 1346,
+      "game_process_pid_observed": 12420,
+      "screenshot_content_gates": 6,
+      "click_gate_passed": false,
+      "click_sent": false,
+      "error": "TypeError: Object of type Image is not JSON serializable"
+    }
+  ],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "tests_added": false,
+    "reason": "No fresh owner+0x418 hit was found at the stale point, so the click gate stayed closed; the observer then failed during JSON serialization before any click."
+  },
+  "verification": {
+    "static_analysis": "Read-only Ghidra Client.dll analysis of FUN_120c86b8, FUN_120c80a4, FUN_120c8364, FUN_120c7358, and FUN_1203c7f0, plus existing Iteration871 evidence; no new direct event/Server receiver identified.",
+    "runtime_observation": "runs/iteration900-client-interaction-retry/route-observation.json; only baseline and pre-click hover snapshots. Screenshots gate-00 through gate-05, baseline.png, and hover-606-386.png.",
+    "runner_manifest": "runs/iteration900-client-interaction-retry/runner-manifest.json; argv and cwd recorded with shell=false; outer stdout/stderr redirected to bounded files.",
+    "failure_log": "runs/iteration900-client-interaction-retry/outer.stderr.log",
+    "harness_cleanup": "Manifest reports FAILED, hkcu_restored=true, hkcu_restore_errors=[], disposable_reset_after=true, game_artifacts=[], cleanup_errors=[].",
+    "post_run_processes": "automation.goldenctl.process_rows() found no GoldenLand.exe or dxwnd.exe processes after the run.",
+    "disposable_content_integrity": "All 68 game files in base/work match. All 2,611 DXWnd files except dxwnd.ini match. Work dxwnd.ini SHA256 870fa60ddbe813237ea3d949642b65734f78b7880a1601a31bc63767d3a580d1 matches the configured disposable profile hash; it intentionally differs from base dxwnd.ini SHA256 f9910eefbc7708fe84eb03277e7276df0771026eec6f816410d42935f5c8761d.",
+    "instrumentation": "No debugger, INT3, breakpoint, process-memory write, or Ghidra save command was used."
+  },
+  "cleanup": {
+    "game_and_dxwnd": "No owned GoldenLand.exe or dxwnd.exe processes remain.",
+    "registry": "Harness restored captured HKCU settings with zero restore errors.",
+    "runtime": "Disposable reset and file-integrity comparison completed; environment temporary/app-data paths were run-local. No external persistent game/config write observed.",
+    "unrelated_changes": "No unrelated repository changes targeted."
+  },
+  "remaining_limits": [
+    "No click, post-click sample, action transition, event receipt, Server-side response, or LIFE change was observed.",
+    "Client ID2/Server key2 numerical equality is an identity join only; semantics of owner+0x424..+0x430 and Client object+0x24 remain unknown.",
+    "The prior ID2 coordinate did not reproduce; do not reuse it as a captured target. Next attempt must derive a candidate from a fresh screenshot and store JSON-safe metadata, not a PIL Image.",
+    "The prior static trace does not prove the hover pointer is consumed by an action/event path."
+  ],
+  "next_milestone": "Iteration901 — if continuing this interaction contract, find a fresh screenshot-derived ID2 candidate, gate on owner+0x418 and the same-session ID2/Server-key2 join, serialize only JSON-safe screenshot metadata, then issue at most one move-then-hold click and capture raw pre/post state. If no live ID2 hit is found, pivot statically to event/Server state consumers instead of repeating the old coordinate.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "invocations_this_turn": 1,
+    "next_milestone_started": false,
+    "recorded_at_iteration": 900
+  }
+}

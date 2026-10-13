@@ -16140,5 +16140,13 @@
       "Client hover owner+0x418 action/event/Server handoff remains unresolved."
     ],
     "next": "Iteration900: pivot to the interaction commit/event/Server handoff from the existing owner+0x418 hover path; no ID3 cursor scan."
+  },
+  "NATIVE_ITERATION900_INTERACTION_GATE_CLOSED": {
+    "status": "RESEARCH_ONLY_NO_CLICK",
+    "claim": "The previous Iteration897 ID2 point [606,386] did not hit a Client object in the Iteration900 screenshot; owner+0x418 stayed null, so the click gate closed. A later JSON serialization TypeError occurred before click input.",
+    "uncertainty_reduced": "Slot1 startup and six screenshot content gates reproduced; the archived coordinate is unstable. No action/event/Server handoff or LIFE transition was observed.",
+    "evidence": "evidence/product-iteration-900.json; runs/iteration900-client-interaction-retry/analysis.json; route-observation.json; runner-manifest.json; outer.stderr.log",
+    "cleanup": "No GoldenLand.exe or dxwnd.exe remained; HKCU restore and disposable reset succeeded; game trees 68/68 and non-profile DXWnd files 2611/2611 match.",
+    "next": "Iteration901: use fresh screenshot-derived point and JSON-safe metadata, or pivot to static event/Server consumers if no live ID2 hit."
   }
 }
