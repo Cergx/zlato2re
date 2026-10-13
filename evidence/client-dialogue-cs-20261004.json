@@ -16022,5 +16022,65 @@
     ],
     "next": "Iteration897: Pivot from stale fixed coordinates to a screenshot-driven, no-click hover scan of the freshly captured slot1 RL_5 frame. Track the visible person positions from the same-session image, sample owner+0x418 after each short cursor-only hover, and stop input until a live pointer uniquely maps to Client ID3 (Илон) and Server actor key3. Do not replay the 858-era coordinates. If a direct identity join is found, record a fresh screenshot and actor event/LIFE before/after a single approved target gesture; if not, choose a materially different scene/save rather than widen the same guessed-coordinate approach.",
     "cleanup": "The harness restored HKCU, reset disposable work to its baseline and reported unchanged base/work hashes with no external writes. The outer runner observed no GoldenLand.exe or dxwnd.exe processes on exit. No debugger/breakpoint was installed; no target click was sent."
+  },
+  "NATIVE_ITERATION897_SCREENSHOT_DERIVED_HOVER_SCAN": {
+    "status": "PROVEN_RUNTIME_PARTIAL_IDENTITY_GATE_NOT_CLOSED",
+    "question": "Do fresh screenshot-derived cursor candidates in slot1 RL_5 produce a Client ID3 hit uniquely joining to Server actor key3, enabling a target interaction observation?",
+    "method": "Screenshot-content-gated slot1 load; derive actor-local region and 504 cursor-only 8px-grid candidates from fresh gameplay image; sample owner+0x418 read-only; no click without fresh ID3/key3 gate.",
+    "observed": {
+      "screenshot_gates_passed": 6,
+      "scan_region_xyxy": [
+        514,
+        318,
+        708,
+        484
+      ],
+      "actor_color_core_bbox_xyxy": [
+        602,
+        382,
+        620,
+        448
+      ],
+      "cursor_samples": 504,
+      "hit_counts_by_client_id": {
+        "1": 12,
+        "2": 25
+      },
+      "client_id3_hits": 0,
+      "client_id3_name": "Илон",
+      "client_id3_resource_key_raw": 126,
+      "server_actor_keys": [
+        1,
+        2,
+        3
+      ],
+      "client_id3_pointer": "0x10988d10",
+      "server_key3_pointer": "0x103f70a0",
+      "passive_key3_event_dwords": [
+        5439520,
+        65539,
+        5439520,
+        65540,
+        5439520
+      ],
+      "passive_key3_current_LIFE_plus_0x14fc": 99,
+      "target_gate": "NOT_REACHED",
+      "click_sent": false,
+      "post_action_sample": false
+    },
+    "uncertainty_reduced": "The tested bounded screenshot-derived region produces native hover hits for IDs1/2 but not ID3. This does not establish global absence, invisibility, or hit eligibility. Passive event/LIFE values are baseline only.",
+    "new_executable_gameplay_behavior": [],
+    "production_changes": false,
+    "verification": {
+      "route_observation": "runs/iteration897-rl5-target-scan/route-observation.json",
+      "runner_exit_code": 0,
+      "runner_timeout": false,
+      "harness_reset": true,
+      "baseline_hashes_match": true,
+      "external_writes": false,
+      "owned_game_or_dxwnd_processes_remaining": 0,
+      "debugger_or_breakpoints": "none"
+    },
+    "next": "Iteration898 static Client hit/render eligibility dataflow: compare IDs1/2/3 across the Client object table, FUN_120c8e68 candidate collection, and FUN_1202e308 reverse hit-test; no further guessed-coordinate scan."
   }
 }

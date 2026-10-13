@@ -1,0 +1,73 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 897,
+  "title": "Screenshot-derived local hover scan hits IDs1/2; ID3 target gate remains closed",
+  "status": "PROVEN_RUNTIME_PARTIAL_IDENTITY_GATE_NOT_CLOSED",
+  "missing_gameplay_contract": "In the loaded slot1 RL_5 scene, can a live cursor hit on visible Client ID3 (Илон) be uniquely joined to Server actor key3, and what event/LIFE transition follows an interaction?",
+  "investigation_rationale": "Reuse the proven screenshot-content-gated slot1 load, but derive cursor-only candidates from the current gameplay screenshot rather than stale coordinates. Sample owner+0x418 read-only at each candidate. A click is allowed only after a fresh hit uniquely identifies Client ID3 and its numeric ID uniquely joins to one Server actor key3.",
+  "uncertainty_reduced": [
+    "All six screenshot-content gates passed for menu, load menu, selected slot1, and the gameplay checkpoints; the harness completed four steps, including three proven menu drags and the cursor-only scan hook. The actual game runner returned 0 without timeout.",
+    "Fresh screenshot color segmentation found a blue component of area 519 at [602,404,620,448], pink components of areas 110 and 41, and an actor color-core box [602,382,620,448]. The bounded scan region was [514,318,708,484], on an 8-pixel grid: 504 candidates, all cursor-only.",
+    "Across these 504 candidates, fresh owner+0x418 hits associated with Client IDs2 and1 occurred 25 and 12 times respectively; no ID3 hit was observed. The gated click was not sent.",
+    "The baseline contained one Client type2 entity each for IDs1,2,3 named Cergx, Земфира, Илон, and one Server type2 actor for each numeric key1,2,3. Client ID3 pointer 0x10988d10 and Server key3 pointer 0x103f70a0 are distinct objects; association is by the observed numeric ID/key, not pointer equality. ID3's raw Client resource key was 126.",
+    "Before any target input, passive Server key3 event-receiver dwords were [5439520,65539,5439520,65540,5439520] and current LIFE at +0x14fc was 99. This is baseline state only; no event/LIFE transition or action causality was observed.",
+    "The scan's bounded local region returns hits for IDs1/2 but none for ID3. This narrows the local screenshot-derived candidate route only; it does not establish that ID3 is globally absent, invisible, ineligible, or un-hittable."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "production_changes": false,
+  "contracts": {
+    "runtime_route": {
+      "save_slot": 1,
+      "screenshot_content_gates": 6,
+      "harness_steps": 4,
+      "status": "PROVEN_RUNTIME_COMPLETED",
+      "target_input_sent": false
+    },
+    "bounded_screenshot_scan": {
+      "actor_color_core_bbox": [602, 382, 620, 448],
+      "scan_region": [514, 318, 708, 484],
+      "grid_spacing_px": 8,
+      "candidate_count": 504,
+      "hit_counts_by_client_id": {"1": 12, "2": 25},
+      "client_id3_hit_count": 0,
+      "target_gate": "NOT_REACHED",
+      "target_click_sent": false,
+      "status": "PROVEN_RUNTIME_FOR_THIS_BOUNDED_REGION_ONLY"
+    },
+    "baseline_id3_key3": {
+      "client_name": "Илон",
+      "client_resource_key_raw": 126,
+      "client_pointer": "0x10988d10",
+      "server_actor_key": 3,
+      "server_actor_pointer": "0x103f70a0",
+      "passive_event_receiver_dwords": [5439520, 65539, 5439520, 65540, 5439520],
+      "passive_current_LIFE_plus_0x14fc": 99,
+      "post_action_sample": "NOT PERFORMED: identity gate remained closed"
+    }
+  },
+  "verification": {
+    "runtime_observer": "runs/iteration897-rl5-target-scan/route-observation.json",
+    "outer_runner_manifest": "runs/iteration897-rl5-target-scan/runner-manifest.json",
+    "execution_manifest": "runs/iteration897-rl5-target-scan/execution-manifest.json",
+    "inner_runner_result": "runs/iteration897-rl5-target-scan/runner-result.json",
+    "harness_log": "runs/iteration897-rl5-target-scan/harness-stdout.log",
+    "screenshots": [
+      "runs/iteration897-rl5-target-scan/gate-00-menu.png",
+      "runs/iteration897-rl5-target-scan/gate-01-load.png",
+      "runs/iteration897-rl5-target-scan/gate-02-slot1.png",
+      "runs/iteration897-rl5-target-scan/baseline.png"
+    ],
+    "runner": {"shell": false, "timeout_seconds": 420, "exit_code": 0, "timed_out": false},
+    "harness_summary": "COMPLETED; four steps; reset=true; baseline_hashes_match=true; external_writes=false",
+    "cleanup": {"owned_GoldenLand_or_DXWnd_processes_remaining": 0, "debugger_or_breakpoints": "none", "disposable_work_reset_and_hashes": "passed"},
+    "scope": "No target click, save, debugger, breakpoint, or process-memory write. All game/DXWnd changes and reset are in runtime/disposable/work. The 504-point negative applies only to this screenshot-derived bounded local region."
+  },
+  "remaining_limits": [
+    "No ID3 hover hit occurred in the bounded region, so the target-identity gate stayed closed and there is no post-action event or LIFE sample.",
+    "The region was inferred from one sprite-color component and a bounded grid, not a complete census of the viewport or all interactive objects. No global absence, visibility, hit eligibility, or interaction semantics follow.",
+    "The meaning of Client resource key 126 and the raw event dwords was not inferred. ID3's baseline LIFE99 and event bytes are passive state only.",
+    "No implementation or production change was supported by this run."
+  ],
+  "next": "Iteration898: Pivot to static Client hit/render eligibility dataflow. Trace the live ID3/Илон Client object (resource key raw126) through the Client object table, FUN_120c8e68 candidate collection, and FUN_1202e308 reverse hit-test path. Compare the actual membership and gate conditions for IDs1/2/3; determine whether table membership predicts renderer submission or hit-test candidacy. Use full-function/decompiler and caller/callee evidence from the existing Client analysis project, not another guessed-coordinate hover sweep. Keep visibility, clickability, resource semantics, and any unobserved runtime behavior UNKNOWN unless independently supported.",
+  "cleanup": "Runner returned exit code 0 without timeout. Harness reported reset=true, base/work baseline hashes match=true, and external_writes=false. Post-run process enumeration found no GoldenLand.exe or dxwnd.exe owned by this run; no debugger or breakpoint was installed."
+}
