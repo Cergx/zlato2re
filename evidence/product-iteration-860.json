@@ -1,0 +1,82 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 860,
+  "title": "Attempt target-thread focus for Client hover; foreground gate still blocks input",
+  "status": "TARGET_THREAD_FOCUS_NOT_ACQUIRED_NO_GAMEPLAY_SAMPLE",
+  "missing_gameplay_contract": "Does a native Client scene pointer resolve to live entity ID3, and what owner+0x418 handoff is produced by cursor-only hover?",
+  "investigation_rationale": "Iteration859 recovered the native Client hit-test path but its runtime observer stopped before screenshot or cursor input because the lifecycle focus helper did not foreground the game. This iteration made a concrete focus-method change: attach the automation input thread to the verified disposable GX-Class window thread, then restore the attachment in finally; bring the game window to top and call SetForegroundWindow/SetFocus. The experiment was gated on observing the disposable game as foreground before any input. If the gate opened, the same bounded slot1/RL_5 observer would capture screenshot content and sample the live hover owner. No click was planned.",
+  "inputs": [
+    "AUTONOMOUS_RE_LOOP.md",
+    "AUTONOMOUS_RE_STATE.md",
+    "docs/AUTONOMOUS_WORKFLOW.md",
+    "evidence/product-iteration-859.json",
+    "runs/iteration860-client-hover/observe_hover.py",
+    "runs/iteration860-client-hover/focus-attempt.json",
+    "runs/iteration860-client-hover/runtime-observation.json",
+    "runs/iteration860-client-hover/runtime-artifacts/dxwnd/dxwnd.gui.log",
+    "runs/iteration860-client-hover/runtime-artifacts/dxwnd/dxwnd.ini"
+  ],
+  "uncertainty_reduced": [
+    "The verified disposable game's GX-Class window existed after launch, and the focus routine successfully attached the automation thread to the game's UI thread; BringWindowToTop returned true. This separates target HWND/process discovery and target-thread attachment from the still-unmet foreground gate.",
+    "SetForegroundWindow returned false and GetForegroundWindow remained Orca.exe (title Orca) during the bounded attempt. The same-session observer stopped before its first screenshot, menu input, Client identity sample, or cursor movement. This is evidence of a foreground-acquisition failure in this desktop context, not a negative Client hit-test result and not proof of a universal OS or application cause.",
+    "This is a second unsuccessful foreground method after Iteration859 used the lifecycle focus helper. Further equivalent focus retries are not justified by the current evidence; the NEXT pivots to a focus-independent travel contract."
+  ],
+  "recovered_contracts": {
+    "focus_gate_observation": "PROVEN_RUNTIME: target-thread AttachThreadInput=true; BringWindowToTop=true; SetForegroundWindow=false; foreground remained Orca.exe; foreground_verified=false.",
+    "client_hover_pointer_to_id3": "UNKNOWN: no screenshot, cursor movement, or live owner+0x418 sample occurred.",
+    "server_combat_handoff": "UNOBSERVED: no click, Client action, Server event, or LIFE change occurred."
+  },
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_gameplay_behavior_added": false,
+    "reason": "The foreground prerequisite failed. The native hover association and mask/projection contract remain unobserved; synthesizing target selection or a Server command from candidate coordinates would invent behavior."
+  },
+  "runtime": {
+    "performed": true,
+    "run_id": "iteration860-client-hover",
+    "loader": "Bounded observer reused the validated slot1/RL_5 disposable loader. Client.dll identity was validated at base 0x12000000, image size 1441792, SHA-256 fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f9d55dab5c16.",
+    "bootstrap_note": "An initial observer bootstrap stopped before game launch on a Python ModuleNotFoundError for automation; the project-root import path was fixed and the bounded runtime was then executed once. The import error is not counted as a game/runtime failure.",
+    "focus_attempt": {
+      "foreground_before": "Orca.exe, window title Orca, HWND 1442628",
+      "target": "Disposable GoldenLand GX-Class HWND 6947644, PID 26640, UI thread 22836",
+      "automation_thread": 24004,
+      "security_prompt_guard": false,
+      "AttachThreadInput_to_target_thread": true,
+      "BringWindowToTop": true,
+      "SetForegroundWindow_return": false,
+      "SetFocus_previous_HWND": 6947644,
+      "foreground_after": "Orca.exe, HWND 1442628",
+      "foreground_verified": false,
+      "result": "FOREGROUND_NOT_ACQUIRED"
+    },
+    "gameplay_input": "None: no screenshot capture, keyboard input, mouse button, cursor movement, reply selection, Client owner+0x418 read, or Server action was performed."
+  },
+  "verification": {
+    "runtime_manifest_status": "NOT_RUN / PREREQUISITE_FAILED; screenshots is empty; runtime observation error is failed focus before the observer's screenshot/input path.",
+    "raw_manifest_correction": "Corrected inherited iteration value 859 to 860 and replaced inherited Iteration582 focus-comparison/input-verdict text with Iteration860 focus-gate facts. The underlying reused source-runner traceback still names Iteration671 because the bounded observer dynamically executes that runner with the Iteration860 target-thread focus override.",
+    "cleanup": "Manifest reports owned game and DXWnd terminated, debugger detached, no patched sites, no HKCU restore errors, disposable reset succeeded with baseline hashes matching and external_writes=false, no owned orphans, cleanup.ok=true. A post-run process check returned no GoldenLand.exe or dxwnd.exe.",
+    "protected_inputs": "Runtime manifest input-integrity flags are true for authoritative_zlato2, authoritative_dxwnd, and legacy_zlato2.",
+    "verification_scope": "Runtime prerequisite/cleanup verification only. No behavioral gameplay test passed because the observer never reached the game screen."
+  },
+  "remaining_limits": [
+    "No screenshot-confirmed loaded scene or point-to-Client-ID3 association was obtained.",
+    "Portable Client surface-mask construction, asset mapping, viewport projection, and screen coordinate convention remain unresolved.",
+    "Hover remains distinct from selected party member, action execution, Server combat state, damage, or death.",
+    "No new executable behavior was implemented in Iteration860."
+  ],
+  "next_milestone": "Iteration861 — pivot away from focus/hover. Using existing Iteration842/845/846 evidence as anchors, trace the packaged L1_3 exit/trigger path into the proven WD_LoadArea/Server entry-key handoff. Require exact trigger identity, destination key, and load/relocation acceptance before implementing native-equivalent travel; do not replay screen hovers or infer travel from door art. If the Client-to-Server trigger boundary remains absent, record that exact boundary and choose another gameplay route rather than repeating the failed focus method.",
+  "state_integrity": {
+    "recorded_at_iteration": 860,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  },
+  "artifacts": [
+    "evidence/product-iteration-859.json",
+    "runs/iteration860-client-hover/observe_hover.py",
+    "runs/iteration860-client-hover/focus-attempt.json",
+    "runs/iteration860-client-hover/runtime-observation.json",
+    "runs/iteration860-client-hover/runtime-artifacts/dxwnd/dxwnd.gui.log",
+    "runs/iteration860-client-hover/runtime-artifacts/dxwnd/dxwnd.ini"
+  ]
+}
