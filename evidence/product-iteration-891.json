@@ -1,0 +1,62 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 891,
+  "title": "Trace inventory row hover handoff and delayed tooltip presenter",
+  "status": "NATIVE_GENERIC_DELAYED_HOVER_TEXT_PRESENTER_RECOVERED; TYPE6_FLAG_LINK_AND_ITEM_METADATA_UNRESOLVED; PORT_TOOLTIP_UNSUPPORTED",
+  "missing_gameplay_contract": "Determine whether the native type-6 inventory row enters the character-sheet delayed hover path, which value it supplies as tooltip text, and whether that value is resolved through item metadata; integrate a calculated owner-backed tooltip only if equivalent port state and resolver are present.",
+  "why_investigation_can_resolve_it": "Iteration890 established that type-6 inventory rows receive `items\\res\\%s` visual-resource strings in object+0x44/+0x48 but did not trace hover. Read-only Client.dll tracing of the pointer hit-test/update, its delayed-hint helper, and the main UI frame's popup presenter can distinguish resource-art loading from text presentation and identify any name/description resolver. Comparing the type-6 constructor's flag initialization with the dispatch mask can show whether the row-to-tooltip edge is proven.",
+  "uncertainty_reduced": [
+    "The read-only cursor update FUN_120c86b8 obtains cursor coordinates, maps them through the GUI coordinate transforms, and calls FUN_1202e308 for the hit-tested UI object. In the branch whose object flags satisfy `(object+0x14 & 0x3e) == 0x10`, plus bit checks `(flags & 0x100) != 0`, `(flags & 0x200) == 0`, `(flags & 0x400) == 0`, and a nonempty object+0x44 string, it copies object+0x44 and calls FUN_12034cdc on DAT_121112f8. The callsite disassembly at 0x120c8b40-0x120c8b55 confirms the receiver, hovered object, copied string buffer, and final literal argument; this is a generic flagged-target route, not yet a proven type-6-row route.",
+    "FUN_12034cdc reads the configured `gv_OnHintDelay` value at DAT_12106ba4+0x8c (default 0x44c milliseconds from FUN_120022d4), remembers cursor coordinates and the frame timer at DAT_12110f28+0x5b0, and marks the pending state only after the cursor remains stable for the configured delay. It then copies 0x42 dwords from the supplied text buffer into the pending-hover object. Movement resets/restarts the pending state; the separately captured fast-delay setting is not used in this inspected path.",
+    "The main character/UI frame function FUN_1204d160 calls FUN_12034e2c(DAT_121112f8). FUN_12034e2c gates on the hints-enabled setting, absence of competing UI states, and a pending delayed-hover flag; it creates the popup via FUN_12034ea4 and dispatches it to DAT_12110ef0 for display. FUN_12034ea4 passes the pending object's +0x18 string field to FUN_120a8934 with maximum width 600, then positions the popup. FUN_120a8934 measures the supplied string and calls FUN_120a6a80 to set text; no SDB, item-key, or localized name/description lookup occurs in this presenter chain.",
+    "The pending-hover buffer layout has an unresolved four-byte offset: FUN_12034cdc copies the caller buffer starting at object+0x14, while FUN_12034ea4 presents object+0x18. The constructor FUN_12034c4c initializes its text length at +0x14 and text bytes at +0x18, but the cursor caller supplies a local NUL-terminated buffer. The exact meaning of the first copied dword and resulting visible text is not established; do not claim that the complete resource path or a localized item name is displayed.",
+    "Type-6 rows use FUN_1204660c and the base FUN_12047ac4; the constructor initializes object+0x14 to zero and the row class code at +0xc0 to 6. Inventory builder FUN_1205f74c applies generic property IDs 0x2a, 0x03, 0x25, and 0x01 after construction, but this investigation did not prove that these calls change object+0x14 to a value meeting the generic hover branch's 0x10 mask. Therefore actual type-6 row admission into the delayed-tooltip branch remains unresolved.",
+    "The existing port audit of replay/ui_panel.py still shows a static inventory preview with sample artwork explicitly outside player slots. It has no calculated current-owner inventory row object, hover tooltip, or generic localized item metadata resolver in this path. No supported production behavior can be integrated without inventing state or semantics."
+  ],
+  "static_observation": {
+    "program": "Client.dll",
+    "image_base": "0x12000000",
+    "queries": [
+      {"target": "FUN_120c86b8", "method": "decompile cursor/hit-test update and inspect 0x120c8b20-0x120c8b9f disassembly", "addresses": ["0x120c8b40", "0x120c8b46", "0x120c8b4c", "0x120c8b4e", "0x120c8b4f", "0x120c8b55"]},
+      {"target": "FUN_12034cdc", "method": "decompile and inspect raw instructions", "addresses": ["0x12034cce", "0x12034d0b", "0x12034d20", "0x12034d78", "0x12034d99", "0x12034db3"]},
+      {"target": "gv_OnHintDelay", "method": "string xrefs and owner function decompiles", "global": "DAT_12106ba4", "default": "0x44c"},
+      {"target": "FUN_1204d160", "method": "decompile main UI frame path", "calls": ["FUN_12034e2c", "FUN_1203509c"]},
+      {"target": "FUN_12034e2c/FUN_12034ea4/FUN_120a8934", "method": "decompile delayed popup gate, setup, and text presenter"},
+      {"target": "FUN_1204660c/FUN_12047ac4", "method": "decompile type-6 row and common base constructors", "type_field": "object+0xc0 = 6", "base_hover_flags": "object+0x14 = 0"},
+      {"target": "FUN_1205f74c", "method": "decompile collection row builder", "property_ids": ["0x2a", "0x03", "0x25", "0x01"], "row_visual_path_field": "object+0x44"},
+      {"target": "FUN_12045508", "method": "decompile type-6 visual initializer", "fields": ["object+0x44", "object+0x48"]},
+      {"target": "tooltip/string literal search", "method": "Ghidra string search", "matches": ["gv_OnHintDelay", "gv_OnFastHintDelay", "gv_hints_show", "cc_description", "items\\res\\%s", "sdb\\multiplayercampaign\\descriptions.sdb", "scripts\\globalmap\\czdescriptions\\%s.dsc"]}
+    ],
+    "hover_text_flow": "A qualifying generic hover target's object+0x44 string is copied to the delayed-hover state; after the OnHintDelay gate, FUN_120a8934 measures and sets the resulting pending-state string in the popup window. No localized item-description resolver is called in this chain. The type-6 row's flag eligibility and the four-byte buffer offset remain unresolved.",
+    "type6_row_link": "NOT_PROVEN: constructor has +0x14=0; builder invokes property setters but no inspected code proves they set the dispatch mask to 0x10."
+  },
+  "implementation_decision": {
+    "production_code_changed": false,
+    "tests_changed": false,
+    "reason": "Native generic delayed-hover presentation is recovered, but type-6 row flag eligibility, exact displayed source bytes, and any localized item title/description resolver are unresolved. The port has neither calculated owner-backed row state nor a generic metadata tooltip consumer. Adding a hover label or mapping an item resource key to text would invent behavior."
+  },
+  "verification": {
+    "static": "Decompiled the Client.dll cursor dispatcher, timer state helper, per-frame presentation gate, tooltip setup, text setter, and type-6 constructor/builder. The 0x120c8b20-0x120c8b9f instruction listing verifies the three stack arguments to FUN_12034cdc. Type-6 base +0x14 initialization and row visual-resource key dataflow are separate static observations; no direct runtime class-flag mutation was established.",
+    "port_audit": "Read replay/ui_panel.py: inventory preview draws only script-defined slots and places labeled resource-art samples outside the slots. It does not model current owner items or tooltips. No production source or test changed.",
+    "runtime": "No native game, headless Ghidra process, screenshot, debugger, or input was started. Queries used the existing Client.dll MCP program and did not issue a save.",
+    "cleanup": "No owned processes or runtime instrumentation were created; no cleanup action was necessary. Existing Ghidra project/database was not intentionally modified."
+  },
+  "limits": [
+    "The property setter implementations called by FUN_1205f74c were not traced to establish whether an inventory type-6 row sets the 0x10 generic hover flag.",
+    "The pending-hover copy starts at object+0x14 but the popup consumes object+0x18; the first-dword layout and exact resulting text remain unknown.",
+    "The popup presenter displays an input string and does not resolve localized item metadata; the source of any character-sheet item title or description remains unresolved.",
+    "Port owner-backed inventory state and generic hover-tooltip presentation are absent. Resource-key to item-name/description mapping and runtime UI parity remain unsupported."
+  ],
+  "evidence_paths": [
+    "evidence/product-iteration-890.json",
+    "replay/ui_panel.py"
+  ],
+  "next": "Iteration892 — Trace the four property setter IDs used by FUN_1205f74c and their writes to type-6 row object+0x14; determine whether inventory rows satisfy the delayed-hover mask `(flags & 0x3e) == 0x10`. If that edge remains unproven, pivot from repeated UI tracing to a concrete port-side owner-item/metadata contract rather than claiming tooltip text parity.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "invocations_this_turn": 1,
+    "next_milestone_started": false,
+    "recorded_at_iteration": 891
+  }
+}
