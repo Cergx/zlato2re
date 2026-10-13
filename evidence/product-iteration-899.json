@@ -1,0 +1,65 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 899,
+  "title": "Client viewport-candidate diagnostics and frame-path boundary",
+  "status": "PROVEN_VIEWPORT_COUNT_DIAGNOSTIC_DIRECT_DRAW_HANDOFF_NOT_ESTABLISHED",
+  "derived_from": [
+    "evidence/product-iteration-898.json",
+    "runs/iteration898-client-hit-render-eligibility/analysis.json",
+    "runs/iteration899-client-candidate-diagnostics/analysis.json"
+  ],
+  "missing_gameplay_contract": "Does the Client viewport-candidate array at 0x1211a930 feed native graphics submission, or is the frame's observable count only a diagnostic?",
+  "why_this_investigation_can_resolve_it": "Iteration898 identified the candidate-array writer and count. Following its existing frame caller and the count's diagnostic xref distinguishes a direct draw-queue handoff from debug reporting, without repeating cursor scans or assuming a sprite is submitted.",
+  "uncertainty_reduced": [
+    "FUN_120c29dc reads count 0x1211ab30 and passes it with the format string at 0x12133490 ('Entity in viewport: %d') to FUN_120cc188. FUN_120cc188 formats that text into the debug-text record queue at DAT_12110f5c; FUN_120cc260 later enumerates debug records and draws them through an HDC path. Thus the candidate count is an explicit Client diagnostic, not evidence of rendered actor content.",
+    "The frame caller FUN_1203c7f0 calls FUN_120c8e68, then calls FUN_1202f7b4 with DAT_12111360; this parameter is a separate count-and-lines queue drawn by GDI CreatePen/MoveToEx/LineTo. The inspected frame body does not forward 0x1211a930 to this line renderer.",
+    "The inspected post-candidate frame path reaches cursor dispatch and Client surface/rectangle update functions, including FUN_12023964, without an explicit candidate-array argument. Xrefs recorded in Iteration898 show the array write in FUN_120c8e68 and no direct reader. This does not prove the array is never consumed through aliases or indirect dispatch.",
+    "The concrete interpretation is narrower than 'draw queue': the viewport count is demonstrably diagnostic. Whether the candidate pointers also feed a graphics submission path remains unresolved; no sprite/actor draw call was identified by this bounded query."
+  ],
+  "contracts": {
+    "viewport_count_diagnostic": {
+      "producer": "FUN_120c8e68 resets and increments 0x1211ab30 while writing eligible object pointers to 0x1211a930; prior evidence Iteration898.",
+      "format_site": "FUN_120c29dc pushes [0x1211ab30] and string 0x12133490 ('Entity in viewport: %d') to FUN_120cc188.",
+      "debug_queue": "FUN_120cc188 formats the string into records at DAT_12110f5c+0x0c, with 0x108-byte record stride and count at DAT_12110f5c+0x339c.",
+      "display_path": "FUN_120cc260 enumerates the debug-text queue and draws records through an HDC using FUN_12030584.",
+      "scope": "Proves the candidate count appears in debug text; does not prove pointer-array consumption by graphics submission."
+    },
+    "frame_path_boundary": {
+      "caller": "FUN_1203c7f0",
+      "post_candidate_calls": "Calls FUN_1202f7b4(&DAT_12111360), conditionally FUN_120c86b8, and later surface/rectangle update paths including FUN_12023964.",
+      "separate_line_queue": "FUN_1202f7b4 consumes the DAT_12111360 line records and draws them with GDI; it is not passed 0x1211a930 in the inspected call.",
+      "direct_candidate_handoff": "None observed in the inspected frame function, surface updater, line helper, or prior direct-xref results. Indirect aliases and unexamined consumers remain possible."
+    }
+  },
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "reason": "The query recovered the viewport-count debug path, not object-to-surface submission or a stable rendering contract that can be implemented without inventing semantics."
+  },
+  "verification": {
+    "analysis": "Read-only Ghidra MCP queries against the already-open Client.dll program: decompile FUN_1203c7f0, FUN_1202f7b4, FUN_120c29dc, FUN_120cc188, FUN_120cc260, and FUN_12023964; inspect callers/callees for the frame, debug line/text and surface paths. Reused Iteration898 direct xrefs for 0x1211a930/count/capacity; no cursor scan.",
+    "binary_identity": "Reused Client.dll SHA-256 fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16 from Iteration859; not rehashed.",
+    "runtime": "No game/DXWnd launch, input, memory observation, debugger, breakpoint, or headless runner.",
+    "tests": "No production code changed; evidence validator is the applicable verification."
+  },
+  "cleanup": {
+    "game_and_dxwnd_processes": "None launched or owned.",
+    "debugger_and_instrumentation": "None installed or modified.",
+    "ghidra": "Used existing Client.dll MCP program; no explicit save command issued. Before/after project/database content hashes were not captured, so persistence and database integrity are unverified.",
+    "unrelated_working_tree_changes": "Preserved; only Iteration899 state, product, and evidence-ledger changes are intended for commit."
+  },
+  "remaining_limits": [
+    "No direct candidate-array reader was found in the inspected frame path and Ghidra xrefs, but indirect aliases, pointer copies, or unexamined consumers are not ruled out.",
+    "Actual graphics submission for a type2 actor, per-instance candidate admission, and rendered visibility remain unknown.",
+    "The viewport count diagnostic does not establish that each candidate pointer is drawable or that the array itself is diagnostic-only.",
+    "No runtime sampling or executable behavior was added. The Client-to-Server interaction/action handoff, target action, and combat/LIFE transition remain unresolved."
+  ],
+  "next_milestone": "Iteration900 — pivot from viewport-array inspection to the interaction commit path: trace the known Client hover pointer at controller owner+0x418 through the actual input activation and event/Server handoff, reusing existing ID1/ID2 positive-hit evidence. Target one observable action transition; do not repeat the ID3 cursor scan or assume the hovered object becomes the event target.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "invocations_this_turn": 1,
+    "next_milestone_started": false,
+    "recorded_at_iteration": 899
+  }
+}

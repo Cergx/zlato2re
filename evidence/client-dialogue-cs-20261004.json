@@ -16110,5 +16110,35 @@
       "The Client-to-Server event/action handoff, target action and combat/LIFE transition remain open."
     ],
     "next": "Iteration899: trace the type2 viewport-candidate path to the actual Client graphics submission consumer; begin with bounded references from 0x1211a930 and the frame caller, and pivot if this array is only diagnostic."
+  },
+  "NATIVE_ITERATION899_CLIENT_VIEWPORT_COUNT_DEBUG_PATH": {
+    "status": "PROVEN_VIEWPORT_COUNT_DIAGNOSTIC_DIRECT_DRAW_HANDOFF_NOT_ESTABLISHED",
+    "question": "Does the Client viewport-candidate array 0x1211a930 feed native graphics submission, or is the frame count only diagnostic?",
+    "method": "Read-only Ghidra MCP against the existing Client.dll program; decompile FUN_1203c7f0, FUN_1202f7b4, FUN_120c29dc, FUN_120cc188, FUN_120cc260 and FUN_12023964. Reuse Iteration898 xrefs; no game launch, cursor scan, or headless runner.",
+    "static_findings": {
+      "count_diagnostic": "FUN_120c29dc pushes [0x1211ab30] with format string 0x12133490 (\"Entity in viewport: %d\") into FUN_120cc188. FUN_120cc188 appends formatted debug-text records at DAT_12110f5c+0x0c with stride 0x108; FUN_120cc260 renders the queue through an HDC.",
+      "separate_line_helper": "FUN_1203c7f0 calls FUN_120c8e68 then FUN_1202f7b4(&DAT_12111360). The helper draws its own five-dword line records with GDI CreatePen/MoveToEx/LineTo; the inspected call does not pass 0x1211a930.",
+      "submission_boundary": "The inspected frame, surface update FUN_12023964, and prior direct xrefs contain no explicit candidate-array read/handoff. This does not rule out indirect aliases or unexamined consumers."
+    },
+    "uncertainty_reduced": "The candidate count is a Client debug diagnostic; the pointer array is not established as a draw queue. Actual array-to-graphics submission remains unknown.",
+    "new_executable_gameplay_behavior": [],
+    "production_changes": false,
+    "verification": {
+      "analysis": "Ghidra MCP decompile/caller/callee queries; existing Client.dll program explicitly targeted.",
+      "binary_sha256": "Reused Iteration859 pin fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16; not rehashed.",
+      "runtime": "No game/DXWnd launch, input, memory sample, debugger, or breakpoint.",
+      "ghidra_database_integrity": "UNVERIFIED; no before/after content hashes and no explicit save command."
+    },
+    "cleanup": {
+      "owned_game_or_dxwnd_processes_remaining": 0,
+      "debugger_or_breakpoints": "none installed or modified",
+      "unrelated_changes": "preserved"
+    },
+    "remaining_limits": [
+      "No direct xref does not exclude aliases/indirect consumers.",
+      "Per-instance candidate membership and actual type2 draw submission unknown.",
+      "Client hover owner+0x418 action/event/Server handoff remains unresolved."
+    ],
+    "next": "Iteration900: pivot to the interaction commit/event/Server handoff from the existing owner+0x418 hover path; no ID3 cursor scan."
   }
 }
