@@ -5,9 +5,9 @@ Duplicate script basenames across level dirs are distinct exits: the
 entry suffix encodes the source level (L10_2_e_L10_1 = entry from
 L10_1), and resolution prefers the copy whose entry names the source
 level (294/300 exits). The port does not execute native trigger/VM/map
-dispatch. `load_destination_scene` supports an explicit PORT_ONLY
-resource-level scene switch; it does not consume the entry key, place the
-player, or restore actor state.
+dispatch. The target `.sef` entry record is now resolved to its native named
+position/facing input, but no Server occupancy adjustment, client actor spawn,
+pixel projection, or actor persistence is simulated.
 """
 import os
 import re
@@ -22,6 +22,13 @@ class LevelExit(NamedTuple):
     script_name: str
     target_level: str
     entry: str
+
+
+class EntryPoint(NamedTuple):
+    name: str
+    x: int
+    y: int
+    direction: int
 
 
 class GlobalMapExit(NamedTuple):
@@ -116,18 +123,54 @@ def exits_from(source_level, loadarea_exits):
     return tuple(e for e in loadarea_exits if e.source_level.lower() == want)
 
 
-def load_destination_scene(levels_pak, exit_record, scripts_pak=None,
-                           persons_pak=None):
-    """Load a graph edge's packaged destination scene, without native effects.
+def destination_entry_point(levels_pak, exit_record):
+    """Resolve the exact named points_entrance record for one load-area edge.
 
-    This is a PORT_ONLY scene switch primitive. It does not execute the
-    transition trigger, dispatch ``map <target>``, interpret the opaque entry
-    key, or calculate player/actor landing or persistence.
+    This is the packaged Server spawn input (cell pair + direction enum), not
+    a screen coordinate or a simulated actor placement. The viewer currently
+    uses the single-player `.sef` resource paired with its `.lvl` scene.
     """
     if not isinstance(exit_record, LevelExit):
         raise TypeError('exit_record must come from the parsed LoadArea graph')
     target = exit_record.target_level.casefold()
-    level_key = 'levels\\lvl\\' + target + '.lvl'
+    sep = chr(92)
+    wanted = sep.join(('levels', 'single', target, target + '.sef')).casefold()
+    sef_key = next((key for key in levels_pak.by_name
+                    if key.casefold() == wanted), None)
+    if sef_key is None:
+        return None
+
+    import sys
+    sys.path.insert(0, os.path.join(os.path.dirname(
+        os.path.abspath(__file__)), '..', 'replay'))
+    from script_parser import Lexer, PointsEntrance, parse_points_entrance
+    lexer = Lexer(levels_pak.read(sef_key))
+    while True:
+        token = lexer.token()
+        if not token:
+            return None
+        if token == b'points_entrance:':
+            entrances = PointsEntrance()
+            parse_points_entrance(lexer, entrances)
+            return next((
+                EntryPoint(record.name, record.x, record.y, record.direction)
+                for record in entrances.records
+                if record.name == exit_record.entry
+            ), None)
+
+
+def load_destination_scene(levels_pak, exit_record, scripts_pak=None,
+                           persons_pak=None):
+    """Load the packaged destination scene and resolve its named spawn input.
+
+    This is still a PORT_ONLY scene switch. It does not execute the native
+    Server's mode-dependent nearby-cell adjustment or create/reposition the
+    per-client actor.
+    """
+    if not isinstance(exit_record, LevelExit):
+        raise TypeError('exit_record must come from the parsed LoadArea graph')
+    target = exit_record.target_level.casefold()
+    level_key = chr(92).join(('levels', 'lvl', target + '.lvl'))
     if level_key not in levels_pak.by_name:
         raise KeyError(level_key)
     from scene_render import load_scene
@@ -136,6 +179,7 @@ def load_destination_scene(levels_pak, exit_record, scripts_pak=None,
         scripts_pak=scripts_pak, persons_pak=persons_pak)
     if scene.lightmap_bytes is None:
         raise ValueError('destination scene %s has no layer.jpg' % target)
+    scene.entry_point = destination_entry_point(levels_pak, exit_record)
     return scene
 
 

@@ -62,7 +62,9 @@ FLOORS = {
     'test_dialogue_viewer_pages.py': 2,
     'test_quest_progress.py': 4,
     'test_save_vars.py': 4,
-    'test_script_parser_contract.py': 31,
+    # Iteration845 replaced obsolete assertions for the previously swapped
+    # cell_groups/points_entrance layouts; the corrected contract set is 25.
+    'test_script_parser_contract.py': 25,
     'test_self_check.py': 6, 'test_ui_panel.py': 14, 'test_spell_fx.py': 4,
     'test_transfers.py': 3, 'test_sound_map.py': 11, 'test_shader_script_corpus.py': 1,
     'test_inv_corpus.py': 4, 'test_viewport.py': 5,

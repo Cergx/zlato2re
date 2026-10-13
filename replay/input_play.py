@@ -1334,11 +1334,22 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             person for person in scene.persons if person.get('scr_inv')
         ]
         state['scene_changed'] = True
-        state['travel_status'] = (
-            'PORT_ONLY: loaded packaged destination %s from %s. Native hover '
-            'trigger and map dispatch were not executed; entry %s remains '
-            'opaque; player landing and actor persistence are unsupported.'
-            % (scene.name, travel_edge.script_name, travel_edge.entry))
+        if scene.entry_point is None:
+            state['travel_status'] = (
+                'PORT_ONLY: loaded packaged destination %s from %s; native '
+                'hover trigger and map dispatch were not executed, and entry '
+                '%s has no matching packaged points_entrance record.'
+                % (scene.name, travel_edge.script_name, travel_edge.entry))
+        else:
+            point = scene.entry_point
+            state['travel_status'] = (
+                'PORT_ONLY: loaded packaged destination %s from %s; entry %s '
+                'resolves to Server spawn input cell (%d,%d), direction enum '
+                '%d. Native occupancy adjustment, player actor creation or '
+                'repositioning, pixel projection, and persistence are not '
+                'simulated.'
+                % (scene.name, travel_edge.script_name, point.name,
+                   point.x, point.y, point.direction))
         state['dialogue_index'] = None
         state['dialogue_page_kind'] = None
         state['dialogue_page'] = None
@@ -1375,10 +1386,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         viewport['offset'] = (max_x // 2, max_y // 2)
         viewport_status_label.configure(text=state['travel_status'])
         root.title(
-            'zlato2re port viewer — %s [PORT_ONLY SCENE SWITCH; LANDING UNKNOWN]'
+            'zlato2re port viewer — %s [PORT_ONLY ENTRY RECORD; NO ACTOR]'
             % scene.name)
         travel_button.configure(
-            text='Destination scene loaded; landing unsupported',
+            text='Destination scene and entry record resolved',
             state='disabled')
         refresh()
 
@@ -1501,10 +1512,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     if travel_edge is not None:
         tkinter.Label(
             root,
-            text=('PORT_ONLY: selecting this control loads the packaged L1_2 '
-                  'scene from L1_3’s WD_LoadArea mapping. This does not run the '
-                  'native hover/map dispatch or apply the opaque entry key; '
-                  'player landing and actor persistence remain unsupported.'),
+            text=('PORT_ONLY: this control loads the packaged L1_2 scene and '
+                  'resolves the mapped points_entrance spawn input. It does '
+                  'not run native hover/map dispatch, adjust for occupancy, '
+                  'create or reposition the player actor, or map cell values '
+                  'to viewer pixels.'),
             wraplength=max(260, frame_width)).pack()
         travel_button = tkinter.Button(
             root, text='PORT_ONLY: load L1_2 destination scene',

@@ -46,6 +46,7 @@ class TestTravel(unittest.TestCase):
 
         self.assertEqual((scene.name, scene.width, scene.height),
                          ('l1_2', 4032, 2944))
+        self.assertEqual(scene.entry_point, ('L1_2_e_L1_3', 309, 51, 3))
         self.assertTrue(scene.lightmap_bytes)
 
     def test_entry_names_source_level(self):

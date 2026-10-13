@@ -1,43 +1,14 @@
-"""Portable reimplementation of the recovered GoldenLand 2 script block parsers.
+"""Portable parsers for the recovered Server `.sef` section records.
 
-Implements ONLY the contract proven in
-evidence/server-module-save-writer-20261003.json. Where the native behaviour is
-UNKNOWN this module says so explicitly instead of guessing.
+Section dispatch and two native handlers were rechecked against Server.dll:
+`points_entrance:` dispatches to FUN_14031844 and stores named
+`position`/`direction` triples; `cell_groups:` dispatches to FUN_140319A0
+and stores named lists of `cell_` coordinate pairs. Older local parser notes
+had these handlers assigned to the opposite sections; see
+evidence/product-iteration-845.json.
 
-Proven contract
----------------
-lexical    boundary = (byte <= 0x20) OR byte in the 4-byte set '";,  (0x140790C8..CC);
-           the delimiter set overrides the whitespace test; a short read at EOF
-           still yields a trailing partial token.
-values     signed base-10 int32 in EAX; acc = acc*10 + (c-0x30); '-' negates,
-           '+' is accepted; no FPU instruction anywhere in 0x1406B35E.
-direction  exact, CASE-SENSITIVE ladder (0x1401FB1C): seven names have their
-           UP=0 UP_LEFT=1 LEFT=2 DOWN_LEFT=3 DOWN=4 DOWN_RIGHT=5 RIGHT=6 and
-           UP_RIGHT=7 -- a complete 0..7 clockwise enum. UP_RIGHT is the LAST
-           candidate and is the only one tested with `jne`, so a match falls
-           through to 7 while **any unmatched string jumps to 0x1401FCEE and
-           returns 0**. So bad input aliases UP, not UP_RIGHT.
-name:      exact, CASE-SENSITIVE whole-token compare (inlined strcmp).
-cell_      bounded CASE-INSENSITIVE compare of the FIRST 5 BYTES (0x14074330).
-           This is a PREFIX test: b'cell_12' MATCHES. It is not equality.
-records    cell_groups:    12 bytes (x, y, direction) at base + 12*i
-           points_entrance:  8 bytes (x, y)        at base +  8*i, capacity 50
-overflow   full -> the append is SKIPPED silently (no error, no flag)
-unknown    an unrecognised keyword is SKIPPED silently and parsing continues
-}          terminates the block and RETURNS from the handler
-
-UNKNOWN
--------
-(2) BLOCK SHAPE IS INFERRED, NOT PROVEN. The two `}` call sites are read
-    correctly from control flow -- the record-internal one is consumed by the
-    expect-literal helper 0x14006778 and falls through to the loop tail, while
-    a `}` seen at the top of an iteration targets the second epilogue and
-    returns. What is NOT settled is how many records a single brace-delimited
-    block holds, i.e. whether the block needs its own trailing `}` after the
-    record's. Neither `cell_groups` nor `points_entrance` appears in the
-    3,927-file extracted corpus, so no real sample can decide it. Treat the
-    per-block record count as a control-flow inference, not an observed fact.
-
+This module parses the data records. It does not by itself execute map
+transitions, adjust for occupied cells, or spawn/render an actor.
 """
 from __future__ import annotations
 
@@ -45,9 +16,10 @@ from dataclasses import dataclass, field
 
 NUMERIC_CHARSET = b'0123456789.-'
 
-CELL_PREFIX_LEN = 5          # pushl $0x5 at 0x14031AE7
-DELIMITERS = b"\x27\x22\x3b\x2c"   # ALL FOUR bytes at 0x140790C8..CC: ' " ; ,
-QUOTE = 0x22                 # pushl $0x22 -> 0x14006830
+CELL_PREFIX_LEN = 5
+DELIMITERS = b"\x27\x22\x3b\x2c"
+QUOTE = 0x22
+
 
 
 class Lexer:
@@ -211,72 +183,48 @@ def read_pair(lx: Lexer) -> tuple[int, int]:
 
 @dataclass
 class CellGroup:
-    """12-byte semantic record: x, y, direction."""
-    x: int
-    y: int
-    direction: int             # 0..7, see DIRECTION_IDS
+    """One named child group, with up to 50 cell coordinate pairs."""
+    name: str
+    cells: list[tuple[int, int]] = field(default_factory=list)
 
 
 @dataclass
 class CellGroups:
-    base: int = 0
-    capacity: int = 0
-    names: list[str] = field(default_factory=list)
+    capacity: int = 50
     records: list[CellGroup] = field(default_factory=list)
-    dropped_overflow: int = 0
-    skipped_unknown: int = 0
-    terminated_by: str = ''            # 'brace' | 'eof' - which exit ended the block
-
-
-@dataclass
-class PointsEntrance:
-    base: int = 0
-    capacity: int = 50         # [obj+0x194] = 0x32
-    names: list[str] = field(default_factory=list)
-    records: list[tuple[int, int]] = field(default_factory=list)
     dropped_overflow: int = 0
     skipped_unknown: int = 0
     terminated_by: str = ''
 
 
+@dataclass
+class EntrancePoint:
+    """Named Server spawn input: position pair plus facing enum."""
+    name: str
+    x: int
+    y: int
+    direction: int
+
+
+@dataclass
+class PointsEntrance:
+    # The native handler compares its count with an object field at +0x1ce0;
+    # that runtime capacity is not established here.
+    capacity: int | None = None
+    names: list[str] = field(default_factory=list)
+    records: list[EntrancePoint] = field(default_factory=list)
+    dropped_overflow: int = 0
+    skipped_unknown: int = 0
+    terminated_by: str = ''
+
+
+
 def parse_cell_groups(lx: Lexer, out: CellGroups) -> bool:
-    """name: "n" { position <x> <y> direction <d> }
+    """Parse `name: "n" { cell_<...> <x> <y> ... }` child groups.
 
-    Strictly order-dependent, enforced by expect-literal comparisons rather
-    than a dispatch table. Unknown keywords are skipped, never fatal.
-    Returns True on a clean end and records which exit was taken in
-    `out.terminated_by` ('brace' or 'eof'). A SyntaxError means a malformed
-    record -- implementation-defined, since the native does not check
-    0x14006778's return.
+    The Server handler allocates one 50-pair child record per name. A `}`
+    ends that child; the next outer `}` ends the section.
     """
-    while True:
-        tok = lx.token()
-        if not tok:
-            out.terminated_by = 'eof'      # EOF exits via the same epilogue as '}'
-            return True
-        if tok == b'}':
-            out.terminated_by = 'brace'    # top-of-loop '}' -> second epilogue
-            return True
-        if tok != b'name:':
-            out.skipped_unknown += 1
-            continue
-
-        out.names.append(lx.read_quoted().decode('cp1251', 'replace'))
-        expect(lx, b'{')
-        expect(lx, b'position')
-        pair = read_pair(lx)
-        expect(lx, b'direction')
-        direction = resolve_direction(lx.read_quoted())
-        expect(lx, b'}')
-
-        if len(out.records) >= out.capacity:
-            out.dropped_overflow += 1
-            continue
-        out.records.append(CellGroup(pair[0], pair[1], direction))
-
-
-def parse_points_entrance(lx: Lexer, out: PointsEntrance) -> bool:
-    """name: "n" { cell_<anything> <x> <y> }  -> (x, y), stride 8, capacity 50"""
     while True:
         tok = lx.token()
         if not tok:
@@ -289,14 +237,52 @@ def parse_points_entrance(lx: Lexer, out: PointsEntrance) -> bool:
             out.skipped_unknown += 1
             continue
 
-        out.names.append(lx.read_quoted().decode('cp1251', 'replace'))
+        name = lx.read_quoted().decode('cp1251', 'replace')
         expect(lx, b'{')
-        if not match_cell(lx.token()):
+        group = CellGroup(name)
+        while True:
+            tok = lx.token()
+            if not tok:
+                out.terminated_by = 'eof'
+                out.records.append(group)
+                return True
+            if tok == b'}':
+                break
+            if not match_cell(tok):
+                out.skipped_unknown += 1
+                continue
+            pair = read_pair(lx)
+            if len(group.cells) >= out.capacity:
+                out.dropped_overflow += 1
+            else:
+                group.cells.append(pair)
+        out.records.append(group)
+
+
+def parse_points_entrance(lx: Lexer, out: PointsEntrance) -> bool:
+    """Parse `name: "n" { position <x> <y> direction "D" }` records."""
+    while True:
+        tok = lx.token()
+        if not tok:
+            out.terminated_by = 'eof'
+            return True
+        if tok == b'}':
+            out.terminated_by = 'brace'
+            return True
+        if tok != b'name:':
             out.skipped_unknown += 1
             continue
 
-        pair = read_pair(lx)
-        if len(out.records) >= out.capacity:
+        name = lx.read_quoted().decode('cp1251', 'replace')
+        expect(lx, b'{')
+        expect(lx, b'position')
+        x, y = read_pair(lx)
+        expect(lx, b'direction')
+        direction = resolve_direction(lx.read_quoted())
+        expect(lx, b'}')
+
+        if out.capacity is not None and len(out.records) >= out.capacity:
             out.dropped_overflow += 1
             continue
-        out.records.append(pair)
+        out.names.append(name)
+        out.records.append(EntrancePoint(name, x, y, direction))

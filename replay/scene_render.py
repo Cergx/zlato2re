@@ -73,6 +73,10 @@ class Scene:
         self.width, self.height = lightmap
         self.grid_n = 0
         self.placements = []
+        # Set by travel.load_destination_scene when the target .sef contains
+        # the exact named points_entrance record; values remain native cell
+        # inputs and direction enum, not viewer-pixel coordinates.
+        self.entry_point = None
 
         # --- persons (SWITCHABLE EXPERIMENT, not a proven default) ---
         # RS_AddPerson_N in a level's OWN init.scr/core.scr carries

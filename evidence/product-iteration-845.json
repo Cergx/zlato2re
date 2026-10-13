@@ -1,0 +1,79 @@
+{
+  "iteration": 845,
+  "title": "Resolve the keyed L1_2 points_entrance record and Server player spawn input",
+  "status": "PROVEN_KEYED_SERVER_SPAWN_INPUT; WD_LOADAREA_TO_CALLBACK_JOIN_AND_CLIENT_VISIBLE_LANDING_UNPROVEN",
+  "derived_from": [
+    "evidence/product-iteration-844.json",
+    "evidence/product-iteration-842.json",
+    "evidence/native-l1-3-exit-trigger-contract-20260915.json",
+    "evidence/native-lvl-binary-blocks.json",
+    "evidence/server-module-save-writer-20261003.json",
+    "runs/iteration845-entry-key-consumer/sef-section-dispatch.log",
+    "runs/iteration845-entry-key-consumer/points-entrance-handler.log",
+    "runs/iteration845-entry-key-consumer/manual-function-decomp.log",
+    "runs/iteration845-entry-key-consumer/existing-actor-coordinate-path.log",
+    "runs/iteration845-entry-key-consumer/viewer/capture.json"
+  ],
+  "missing_gameplay_contract": "For the statically recovered L1_3 trigger call WD_LoadArea('L1_2','L1_2_e_L1_3'), determine whether that exact key is consumed by the native Server callback that creates or repositions the controlled player, and identify the resulting player-visible landing. Do not equate the target SEF record, the Server actor's grid cell, Client sprite projection, or persistence without a demonstrated join.",
+  "why_this_investigation_can_resolve_it": "The Server .sef section dispatch, target SEF points_entrance parser, named-key map, and per-client actor callback are all present in the analyzed binary. Tracing these bounded functions can establish whether the entry string selects a player spawn/reposition input, while parsing the exact packaged L1_2 SEF verifies the concrete record independently of the L1_3 trigger asset. The existing map handoff evidence bounds the requested key but does not itself establish callback invocation.",
+  "uncertainty_reduced": "Ghidra's actual section dispatch maps points_entrance: to 0x14031844 and cell_groups: to 0x140319A0. This directly contradicts the swapped handlers recorded in older product-iteration-785 and nested server-module-save-writer notes; those historical statements are superseded here. The 0x14031844 handler parses a case-sensitive named record containing position x/y and direction, registers its name, and stores a 12-byte triple. In the packaged L1_2 SEF, exact key L1_2_e_L1_3 resolves to grid pair (309,51), direction DOWN_LEFT (enum 3). Separately, Server FUN_14035368's per-client callback looks up its current entry-name field in this points_entrance map and passes the selected triple through the native coordinate/occupancy adjustment and player actor create/reposition path. This recovers the Server keyed spawn-input contract. It does not prove that Client WD_LoadArea writes that current entry-name field, invokes this callback for this transition, that the per-client actor is the rendered hero, or how the server cell becomes Client pixels. The integrated PORT_ONLY scene loader now attaches and displays the exact matching entry record without creating an actor or asserting landing.",
+  "recovered_contracts": {
+    "level_section_dispatch": {
+      "function": "Server.dll FUN_140312C0",
+      "mapping": {
+        "points_entrance:": "FUN_14031844",
+        "cell_groups:": "FUN_140319A0"
+      },
+      "correction": "Older statements in product-iteration-785 and the nested historical server-module-save-writer record swapped these two handler identities. The direct dispatch comparisons/calls and handler bodies establish the mapping stated here. Preserve the old evidence as historical; this Iteration845 record supersedes its mapping claims."
+    },
+    "points_entrance_record": {
+      "function": "Server.dll FUN_14031844",
+      "fields": ["case-sensitive name", "position x", "position y", "direction enum"],
+      "record_storage": "Name registration is rooted at Server object+0x1a74; records are 12 bytes at the indexed table beginning object+0x1a84. The runtime capacity field at object+0x1ce0 is not assigned a fixed value by this trace.",
+      "resource": "levels\\single\\l1_2\\l1_2.sef, SHA256 25022977de5f491e0654b910b5ae7cad82b38374a892a96b035e41ebf389feac",
+      "entry": {"name": "L1_2_e_L1_3", "x": 309, "y": 51, "direction_name": "DOWN_LEFT", "direction_enum": 3}
+    },
+    "keyed_player_spawn_input": {
+      "function": "Server.dll FUN_14035368, a per-client callback invoked through the analyzed Server API vtable",
+      "selection": "The callback queries the points_entrance name map using the current entry-name string at Server object+0x5f58. If the lookup misses, the callback normalizes to record index 0; absence does not mean that the requested named landing is selected.",
+      "consumer": "The callback obtains the selected x/y/direction triple and uses the Server coordinate/occupancy helper before creating a per-client world actor or repositioning the existing actor. The per-client record is indexed by the callback argument and records the resulting actor id.",
+      "limit": "This proves a native keyed Server player-spawn input and actor create/reposition path, not the upstream writer of +0x5f58, invocation from the named Client WD_LoadArea transition, controlled/rendered hero identity, Client transform, or save persistence."
+    }
+  },
+  "implementation": {
+    "native_player_landing_implemented": false,
+    "port_only_entry_metadata_added": true,
+    "files": [
+      "replay/script_parser.py",
+      "replay/test_script_parser.py",
+      "tests/test_script_parser_contract.py",
+      "replay/travel.py",
+      "tests/test_travel.py",
+      "replay/scene_render.py",
+      "replay/input_play.py"
+    ],
+    "behavior": "Corrected the two SEF section parser contracts. The PORT_ONLY L1_3-to-L1_2 scene switch now resolves the exact destination entry key to parsed position/direction metadata and displays it as a Server spawn input cell. The UI explicitly states that native occupancy adjustment, actor creation/reposition, pixel projection, and persistence are not simulated; the player remains absent. No captured path or actor state is injected."
+  },
+  "verification": {
+    "focused_tests": "python replay/test_script_parser.py: 25 passed; python tests/test_script_parser_contract.py: 25 passed; python tests/test_travel.py: 8 passed.",
+    "full_suite": "python tests/run_all.py: 273 tests passed. The parser-contract test set is now 25 after the corrected section mapping removed assertions that encoded the swapped layouts; tests/run_all.py records that intentional floor adjustment from 31 to 25 and still detects subsequent test loss.",
+    "viewer_smoke": "python .tmp/iteration845_viewer_smoke.py launched the real Tk viewer, programmatically invoked its PORT_ONLY L1_2 transition, observed the destination title and exact keyed status text in the widget tree, then invoked the viewer's Quit control and returned exit code 0. The desktop capture was contaminated by an unrelated foreground Windows/news surface and has been deleted; no visible-window screenshot is claimed. The preserved capture.json records only the viewer title/status; the app-generated play_start.png/play_last.png remain in the run folder.",
+    "static_analysis": "Reused the already-analyzed Server.dll Ghidra program and recorded bounded decompilation of FUN_140312C0, FUN_14031844, FUN_140319A0, FUN_14035368, FUN_14034c4c, and FUN_1403665c. No native GoldenLand process was started or attached."
+  },
+  "cleanup": {
+    "instrumentation": "None installed; no breakpoints or hooks left behind.",
+    "owned_processes": "No GoldenLand or DXWnd process started or attached. Ghidra headless and the Tk viewer smoke returned; no owned process remains.",
+    "artifacts": "Deleted the temporary harness and the two desktop screenshots that showed an unrelated foreground application. Retained Ghidra logs, app-generated scene captures, and non-sensitive viewer state capture under runs/iteration845-entry-key-consumer/."
+  },
+  "remaining_limits": [
+    "No proven dataflow joins Client WD_LoadArea('L1_2','L1_2_e_L1_3') to Server object+0x5f58 or proves that it invokes FUN_14035368.",
+    "The Server per-client actor callback has not been joined to the rendered controlled hero; direction-adjusted Server cell coordinates are not Client pixel/sprite coordinates.",
+    "Native actor persistence and camera placement remain unresolved. The PORT_ONLY viewer intentionally does not create the player."
+  ],
+  "next_milestone": "Iteration846 — trace the writer of Server object+0x5f58 and the call path that invokes FUN_14035368 relative to Client WD_LoadArea/map load. Prove or reject the exact L1_2_e_L1_3 key handoff and rendered-player join. If the callback is not the Client-controlled hero path, pivot to the Client player/party creation or transform handoff; do not simulate Server actor data as pixels.",
+  "state_integrity": {
+    "recorded_at_iteration": 845,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}

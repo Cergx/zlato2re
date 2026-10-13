@@ -103,113 +103,66 @@ class TestDirectionTable(unittest.TestCase):
 
 
 class TestCellGroups(unittest.TestCase):
-    SRC = b'name: "g" { position 10 -20 direction "n" }'
-
-    def test_basic_record(self):
-        out = CellGroups(capacity=4)
-        self.assertTrue(parse_cell_groups(Lexer(self.SRC), out))
-        self.assertEqual(len(out.records), 1)
-        r = out.records[0]
-        self.assertEqual((r.x, r.y), (10, -20))
-        self.assertEqual(out.names, ['g'])
-
-    def test_record_is_12_bytes_semantically(self):
-        out = CellGroups(capacity=4)
-        parse_cell_groups(Lexer(self.SRC), out)
-        self.assertEqual(3 * 4, 12)                 # x, y, direction
-
-    def test_unknown_keyword_is_silently_skipped(self):
-        out = CellGroups(capacity=4)
-        src = b'junk ' + self.SRC
+    def test_named_cell_pairs(self):
+        src = b'name: "g" { cell_1 10 -20 cell_2 3 4 } }'
+        out = CellGroups()
         self.assertTrue(parse_cell_groups(Lexer(src), out))
-        self.assertEqual(out.skipped_unknown, 1)
-        self.assertEqual(len(out.records), 1)       # parsing continued
-
-    def test_overflow_skips_append_silently(self):
-        out = CellGroups(capacity=1)
-        # two blocks parsed into the SAME object: '}' ends a block, so a
-        # second record needs a second block -- the native's capacity guard
-        # is per-object and is what this exercises.
-        src = self.SRC
-        parse_cell_groups(Lexer(src), out)
-        src = self.SRC
-        self.assertTrue(parse_cell_groups(Lexer(src), out))
-        self.assertEqual(len(out.records), 1)
-        self.assertEqual(out.dropped_overflow, 1)
-
-    def test_brace_terminates_the_block(self):
-        out = CellGroups(capacity=4)
-        self.assertTrue(parse_cell_groups(Lexer(self.SRC + b' } junk'), out))
-        self.assertEqual(len(out.records), 1)       # 'junk' after '}' not consumed
+        self.assertEqual(out.records[0].name, 'g')
+        self.assertEqual(out.records[0].cells, [(10, -20), (3, 4)])
         self.assertEqual(out.terminated_by, 'brace')
 
-    def test_complete_record_ending_at_eof_is_a_clean_end(self):
-        # A complete record with no trailing block brace still parses: EOF
-        # leaves through the same epilogue as '}'.
-        out = CellGroups(capacity=4)
-        self.assertTrue(parse_cell_groups(Lexer(self.SRC), out))
-        self.assertEqual(len(out.records), 1)
-        self.assertEqual(out.terminated_by, 'eof')
+    def test_cell_prefix_is_case_insensitive(self):
+        out = CellGroups()
+        parse_cell_groups(Lexer(b'name: "g" { CELL_9 1 2 } }'), out)
+        self.assertEqual(out.records[0].cells, [(1, 2)])
 
-    def test_truncated_record_raises(self):
-        # IMPLEMENTATION-DEFINED edge: the native does not check the return of
-        # 0x14006778, so mid-record EOF behaviour is not proven. Raising keeps
-        # a partial record from being silently accepted.
-        out = CellGroups(capacity=4)
-        with self.assertRaises(SyntaxError):
-            parse_cell_groups(Lexer(b'name: "g" { position 1 2'), out)
+    def test_cell_capacity_is_per_named_group(self):
+        out = CellGroups(capacity=1)
+        parse_cell_groups(Lexer(b'name: "g" { cell_1 1 2 cell_2 3 4 } }'), out)
+        self.assertEqual(out.records[0].cells, [(1, 2)])
+        self.assertEqual(out.dropped_overflow, 1)
 
-    def test_name_is_case_sensitive(self):
-        out = CellGroups(capacity=4)
-        src = b'NAME: { position 1 2 direction "n" }'
-        self.assertTrue(parse_cell_groups(Lexer(src), out))
-        self.assertEqual(len(out.records), 0)
-        # every non-'name:' token is skipped individually, so the whole block
-        # is consumed as unknown keywords and nothing is recorded
-        self.assertGreater(out.skipped_unknown, 1)
-
-    def test_field_order_is_enforced(self):
-        out = CellGroups(capacity=4)
-        with self.assertRaises(SyntaxError):
-            parse_cell_groups(Lexer(b'name: "g" { direction "n" position 1 2 }'), out)
+    def test_unknown_cell_group_tokens_are_skipped(self):
+        out = CellGroups()
+        parse_cell_groups(Lexer(b'name: "g" { junk cell_1 2 3 } }'), out)
+        self.assertEqual(out.records[0].cells, [(2, 3)])
+        self.assertEqual(out.skipped_unknown, 1)
 
 
 class TestPointsEntrance(unittest.TestCase):
-    def test_basic_record(self):
+    SRC = b'name: "p" { position 10 -20 direction "DOWN_LEFT" }'
+
+    def test_basic_named_spawn_record(self):
         out = PointsEntrance()
-        self.assertTrue(parse_points_entrance(Lexer(b'name: "p" { cell_1 5 6 }'), out))
-        self.assertEqual(out.records, [(5, 6)])
+        self.assertTrue(parse_points_entrance(Lexer(self.SRC + b' }'), out))
         self.assertEqual(out.names, ['p'])
+        self.assertEqual((out.records[0].name, out.records[0].x,
+                          out.records[0].y, out.records[0].direction),
+                         ('p', 10, -20, 3))
 
-    def test_record_is_8_bytes_semantically(self):
-        self.assertEqual(2 * 4, 8)                  # x, y
+    def test_record_is_12_bytes_semantically(self):
+        self.assertEqual(3 * 4, 12)                  # x, y, direction
 
-    def test_cell_prefix_is_case_insensitive(self):
+    def test_capacity_is_an_explicit_runtime_parameter(self):
+        out = PointsEntrance(capacity=1)
+        for i in range(2):
+            src = b'name: "p%d" { position %d %d direction "UP" }' % (i, i, i)
+            parse_points_entrance(Lexer(src + b' }'), out)
+        self.assertEqual(len(out.records), 1)
+        self.assertEqual(out.dropped_overflow, 1)
+
+    def test_unknown_tokens_outside_records_are_skipped(self):
         out = PointsEntrance()
-        self.assertTrue(parse_points_entrance(Lexer(b'name: "p" { CELL_9 1 2 }'), out))
-        self.assertEqual(out.records, [(1, 2)])
+        parse_points_entrance(Lexer(
+            b'junk name: "p" { position 1 2 direction "UP" } }'), out)
+        self.assertEqual(out.records[0].name, 'p')
+        self.assertEqual(out.skipped_unknown, 1)
 
-    def test_mismatched_cell_keyword_skips_record(self):
+    def test_wrong_field_order_is_rejected(self):
         out = PointsEntrance()
-        self.assertTrue(parse_points_entrance(Lexer(b'name: "p" { celX_ 1 2 }'), out))
-        self.assertEqual(out.records, [])
-
-    def test_capacity_is_50_and_overflow_silently_skips(self):
-        out = PointsEntrance()
-        # '}' ends the block, so each record is its own block; the capacity
-        # guard is per-object, which is what overflow depends on.
-        for i in range(52):
-            src = b'name: "p%d" { cell_%d %d %d }' % (i, i, i, i)
-            self.assertTrue(parse_points_entrance(Lexer(src), out))
-        self.assertEqual(out.capacity, 50)
-        self.assertEqual(len(out.records), 50)
-        self.assertEqual(out.dropped_overflow, 2)
-
-    def test_unknown_keyword_silently_skipped(self):
-        out = PointsEntrance()
-        src = b'x name: "p" { cell_1 1 2 }'
-        self.assertTrue(parse_points_entrance(Lexer(src), out))
-        self.assertEqual(out.records, [(1, 2)])
+        with self.assertRaises(SyntaxError):
+            parse_points_entrance(
+                Lexer(b'name: "p" { direction "UP" position 1 2 }'), out)
 
 
 if __name__ == '__main__':
