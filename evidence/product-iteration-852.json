@@ -1,0 +1,79 @@
+{
+  "iteration": 852,
+  "title": "Recover disposable gameplay startup and capture Client record admission",
+  "status": "COMPLETED_NATIVE_STARTUP_AND_CALLBACK_CAPTURE",
+  "derived_from": [
+    "evidence/product-iteration-851.json",
+    "evidence/product-iteration-850.json",
+    "runs/iteration835-kotar-quest-execution/manifest.json",
+    "runs/iteration852-startup-callback/manifest.json",
+    "runs/iteration852-startup-callback-single-session/manifest.json",
+    "runs/iteration852-startup-callback-single-session/client-callback-probe.json",
+    "runs/iteration852-startup-callback-single-session/client-record-samples-0x3c.json",
+    "runs/iteration852-startup-callback-single-session/screenshots/after-start-click.png",
+    "runs/iteration852-startup-callback-single-session/screenshots/after-setup-confirm.png",
+    "runs/20261013T043040.064498Z-input-eec11cf5/manifest.json"
+  ],
+  "missing_gameplay_contract": "Determine the runtime source-to-Client admission handoff for native 0x3c records, including which opcode-0x0f fields correspond to observed Client entity types and the consequences of admission for the playable scene.",
+  "why_this_investigation_can_resolve_it": "Iteration850 statically identified the host opcode-0x0f record builder and its Client API +0x50 call, while Iteration851 failed to reach gameplay and had a false-positive pixel-delta gate. Reusing Iteration835's known-good mouse sequence with screenshot-content gates and arming FUN_120c6130 before any click captures the actual native records during startup/loading. A short host input-poll positive-control sample, disabled before mouse input in the same debugger session, distinguishes debugger reachability without leaving the high-frequency breakpoint active through menu interaction.",
+  "uncertainty_reduced": "The proven menu route reached the visible character-setup screen after DRAG@768:147 and an in-game Kotar dialogue scene after DRAG@847:724. With Client FUN_120c6130 already armed before the first click and retained through loading, it hit 23 times and yielded 23 contemporaneous records, each exactly 15 dwords (0x3c bytes), with IDs 0x0 through 0x16 in this startup scene. The high-frequency host poll breakpoint reached 115 hits during its 2-second control sample, then was disarmed and read back as original before either click. Iteration851 had a different, longer menu interaction with 6,710 poll hits and did not reach setup; the observed contrast is not a controlled causal test, so it does not establish that breakpoint timing caused that failure. A first Iteration852 debugger reattach attempt failed before input and was replaced by a single-session method.",
+  "recovered_contracts": {
+    "native_startup_input": {
+      "start_action": "DRAG@768:147 (6 move events; left button held for 0.35s)",
+      "confirm_action": "DRAG@847:724 (6 move events; left button held for 0.35s)",
+      "observed_gates": [
+        "after-start-click.png visibly shows the character setup/skills screen",
+        "after-setup-confirm.png visibly shows the loaded in-game Kotar dialogue scene and HUD"
+      ],
+      "source": "runs/iteration852-startup-callback-single-session/manifest.json and its screenshots; same client points as the successful Iteration835 manifest"
+    },
+    "callback_observation": {
+      "target": "Client FUN_120c6130 at 0x120c6130",
+      "armed_before_first_input": true,
+      "hits": 23,
+      "raw_sample_count": 23,
+      "record_size": "15 dwords / 0x3c bytes per sample",
+      "observed_ids": "0x0 through 0x16 inclusive in this startup scene",
+      "bit_predicate_only": "Two samples, IDs 0x14 and 0x15, have (dword[4] & 0x3e) == 0x20; the predicate is not assigned a gameplay name or meaning.",
+      "semantics": "Raw runtime fields and callback presence are observed; record-field meanings, ownership, actor join, and downstream state changes remain unresolved."
+    },
+    "breakpoint_control": {
+      "host_poll_address": "0x0040ad7c",
+      "host_poll_rearms_in_2s": 114,
+      "host_poll_hits_including_initial": 115,
+      "host_poll_disarmed_and_readback_before_input": true,
+      "client_callback_original_byte": "55",
+      "host_poll_original_byte": "8b",
+      "interpretation": "Positive control proves host poll path reachability. The transient breakpoint was absent during both mouse actions; comparison with Iteration851 is not sufficient to infer causality."
+    },
+    "runtime_identity": {
+      "host": "runtime/disposable/work/game/GoldenLand.exe; image base 0x00400000; SHA-256 7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+      "client": "runtime/disposable/work/game/Client.dll; base 0x12000000; size 1441792; SHA-256 fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+    }
+  },
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "reason": "This milestone recovers and records a native startup/callback contract only. The 0x3c runtime record fields and effects are not yet decoded well enough to implement faithful Client admission or playable state changes."
+  },
+  "verification": {
+    "screenshots": "Both startup and gameplay-state screenshots were directly inspected; their visible UI contents, not pixel deltas, confirmed the two gates.",
+    "callback_capture": "Probe query reports raw_target_counts 0x120c6130=23 and 0x40ad7c=115; context_failures is empty. Sample file contains 23 rows, each with 15 dwords.",
+    "breakpoint_restoration": "Host 0x40ad7c restored/read back as 0x8b and Client 0x120c6130 restored/read back as 0x55; debugger detach returned true.",
+    "runtime_cleanup": "Successful helper manifest status COMPLETED; HKCU restored without errors; disposable work reset after run; cleanup errors empty; no owned game processes remained. Independent process_rows query returned no GoldenLand.exe or DXWnd.exe rows.",
+    "external_effects": "The manifest reports disposable baseline hashes matched before reset and no monitored external writes. Known registry state was snapshotted/restored; tool-controlled temp/application paths were redirected under the run."
+  },
+  "remaining_limits": [
+    "No production reimplementation behavior changed; complete gameplay remains unimplemented.",
+    "The sample IDs and dword positions have not been semantically named; the two bit-predicate matches are not proven doors or any other entity class.",
+    "The host opcode-0x0f builder's optional-field schema is not yet joined field-by-field to these observed runtime records.",
+    "No verified join from Client records to Server actor keys, current instance HP, rendered object identity, or post-admission gameplay effects is established.",
+    "The Iteration851 versus Iteration852 startup contrast is one non-randomized observation; it does not prove that the high-frequency breakpoint caused the Iteration851 failure."
+  ],
+  "next_milestone": "Iteration853 — correlate the 23 captured runtime records against Iteration850's opcode-0x0f writer/read order and Iteration847's Client admission/type-selection logic. Name only field relations supported by both sides; identify the narrowest observed record class with a determinable creation/update effect, then implement and exercise that data-driven Client-record slice in the runnable reimplementation if its semantics are supported. If the producer-to-record join remains ambiguous, pivot after this bounded comparison rather than expanding another request inspector.",
+  "state_integrity": {
+    "recorded_at_iteration": 852,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
