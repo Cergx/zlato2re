@@ -1,0 +1,72 @@
+{
+  "iteration": 869,
+  "title": "Screenshot-gated slot0 L1_3 hit-target-to-actor association",
+  "status": "NATIVE_HIT_TARGET_ASSOCIATION_NARROWED; TRAVEL_AND_DIALOGUE_UNRESOLVED",
+  "missing_gameplay_contract": "Before interacting with a visually selected L1_3 person or exit, determine whether Client owner+0x418 identifies an occupied Client type-2 actor, and whether its ID joins to the exact Server type-2 actor key; separately determine whether the apparent arch/doorway is an actor hit target or a different trigger class.",
+  "why_this_investigation_can_resolve_it": "The proven disposable slot0 harness loads L1_3 from the Quick save and can gate every input on the actual screenshot state and game foreground. A cursor-only hover can sample the Client hit-pointer, Client entity table, Server actor table, and screenshot in the same session without risking an unverified gameplay click. This directly tests the actor-association contract while keeping travel/dialogue semantics open.",
+  "method": "Reused tools/_native_menu_input.py with argument-array invocation, shell=False, bounded timeout, and a pre-launch manifest. Before each menu drag, foreground was verified and three non-void screenshot ROIs were compared with known menu/load/gameplay reference images. Reached slot0 gameplay with the proven DRAG sequence; then issued only cursor-only HOVER at two visibly identified points. ReadProcessMemory used PROCESS_QUERY_INFORMATION|PROCESS_VM_READ only. No debugger, memory writes, or gameplay click.",
+  "findings": [
+    {
+      "contract": "verified slot0 loading and state",
+      "result": "All seven menu/load/gameplay screenshot gates passed. The load UI matched the known selected Quick save/slot0 screenshot. The final gameplay capture visually shows the L1_3 room and its actors/arch; the first run-time sample's owner+0x418 hit pointer was null before hover.",
+      "evidence": "runs/iteration869-l10-route/route-observation.json; runs/iteration869-l10-route/gate-00-menu.png through gate-06-gameplay.png; runs/iteration869-l10-route/baseline.png"
+    },
+    {
+      "contract": "visible person hover association",
+      "result": "At screen point (512,327), the screenshot shows a visible person and the status tooltip reads Вертас with health 21/21 and energy 21/21. Client owner+0x418 became 0x111174b0, exactly the occupied Client type-2 entity ID/slot 22 pointer; its +0x44 name region decodes as Вертас. The same ID 22 uniquely joins to an occupied Server type-2 actor at key/slot 22, object 0x1044edf0. Raw Client action dword +0x24 was 0; the four owner +0x424 dwords and raw owner selection +0x41c were zero. These raw values do not establish action or dialogue semantics. This is the known slot0 character actor, not evidence of a separate NPC or P551 dialogue target.",
+      "evidence": "runs/iteration869-l10-route/hover-512-327.png; runs/iteration869-l10-route/route-observation.json; cross-check against evidence/product-iteration-864.json"
+    },
+    {
+      "contract": "apparent arch/doorway hit-target class",
+      "result": "At visually verified point (425,455), the screenshot still shows the arch/doorway, but Client owner+0x418 is null and no occupied Client type-2 entity ID or Server actor key is associated. This only excludes an actor hit target at that exact point in this loaded frame; the arch may be a cell, trigger, or another non-actor interaction class.",
+      "evidence": "runs/iteration869-l10-route/hover-425-455.png; runs/iteration869-l10-route/route-observation.json"
+    },
+    {
+      "contract": "interpretation boundary",
+      "result": "Cursor-manager raw current/pending values remain 1 and are not interpreted. No gameplay click, target action dispatch, dialogue opening, P551 graph entry, or L10_1 travel was attempted or observed.",
+      "evidence": "runs/iteration869-l10-route/route-observation.json"
+    }
+  ],
+  "uncertainty_reduced": [
+    "A screenshot-visible person hover can be joined in one live slot0 session through Client owner+0x418 to Client entity ID 22 and Server type-2 actor key 22; the matched name and tooltip are Вертас.",
+    "The sampled arch/doorway point (425,455) does not return a Client actor hit target. It is not evidence against a non-actor trigger or a different hit coordinate."
+  ],
+  "implementation_decision": "No executable reimplementation behavior is supported by this observation. Do not treat the Vertas/player hit as an NPC, infer dialogue from raw action fields, or label the arch non-interactable. Recover the native Client cursor/trigger handoff for the known L1_3 T11/exit path before attempting any world click.",
+  "new_executable_gameplay_behavior": [],
+  "verification": {
+    "runtime_session": "runs/20261013T120424.322023Z-input-c4871e3c",
+    "headless_or_ghidra_query": false,
+    "screenshot_gate_count": 7,
+    "screenshot_gate_method": "Three non-void ROI mean-error gates per UI state, threshold 18, plus foreground HWND check before actions; no pixel-delta-only state inference.",
+    "memory_snapshot_count": 3,
+    "memory_read_scope": "Read/query only; no debugger and no target writes.",
+    "runner_return_code": 0,
+    "runner_status": "COMPLETED",
+    "hkcu_restored": true,
+    "disposable_reset_after": true,
+    "cleanup_errors": [],
+    "game_artifacts": [],
+    "owned_game_or_dxwnd_processes_remaining": [],
+    "disposable_base_work_integrity": "Verified after cleanup: 68 game files match base, 2,612 DXWnd files match base except the private dxwnd.ini; baseline metadata/hash checks passed.",
+    "protected_input_hash_scope": "No authoritative game, DXWnd, or legacy input was a write target. This invocation did not collect before/after content hashes for those roots, so it makes no historical content-equality claim.",
+    "runner_completion_evidence": "runs/iteration869-l10-route/runner-completion.json",
+    "execution_manifest": "runs/iteration869-l10-route/execution-manifest.json",
+    "outer_timeout_seconds_planned": 240,
+    "outer_timeout_seconds_actual": 300,
+    "outer_timeout_manifest_discrepancy_reconciled": true
+  },
+  "limits": [
+    "No target action was activated; action value 0x11 remains unconnected to this live target and must not be treated as dialogue.",
+    "The L1_3-to-L1_2 travel edge, L10_1 entry, P551 invocation state, dialogue key, actor-to-save owner mapping, and target interaction semantics remain unresolved.",
+    "The doorway sample only tested one visually selected point. Its null actor hit pointer does not classify the trigger or rule out an adjacent hotspot/cell.",
+    "No production source changed and no new gameplay implementation behavior was added."
+  ],
+  "runtime_effects": {
+    "native_game_process_started": true,
+    "only_disposable_runtime_used": true,
+    "debugger_or_instrumentation_started": false,
+    "world_input": "Slot0 menu navigation only; two cursor-only hovers; no gameplay click.",
+    "cleanup": "The owned game/launcher exited through the proven harness cleanup; HKCU restoration and disposable reset both passed; no owned GoldenLand/DXWnd process remained."
+  },
+  "next_step": "Iteration870: follow the existing L1_3 T11/exit route across the native Client cursor/hit-test handoff to the Server travel event, using the recovered live Vertas ID22/Server-key22 match as a positive control and the null doorway sample as a distinct trigger-class boundary. Do not click until the actual travel cursor/action path or trigger identity is recovered; do not repeat broad archive scans or claim P551 dialogue."
+}

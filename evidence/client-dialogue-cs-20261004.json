@@ -15320,5 +15320,21 @@
     ],
     "implementation": "None; P551 graph entry, key, live state, L10_1 route unresolved.",
     "runtime": "Read-only static trace; no native game, Ghidra, or instrumentation started."
+  },
+  "ITERATION869_SLOT0_L1_ROUTE_HIT_ID_ASSOCIATION": {
+    "iteration": 869,
+    "title": "Screenshot-gated slot0 hover joined to Client ID22 and Server actor key22; doorway point had no actor hit",
+    "claim_status": "NATIVE_HIT_TARGET_ASSOCIATION_NARROWED; TRAVEL_AND_DIALOGUE_UNRESOLVED",
+    "contract": "At the visible person point (512,327), Client owner+0x418 equals occupied Client type-2 entity ID22 and its same numeric ID uniquely matches the occupied Server type-2 actor key22. Screenshot tooltip/name region identifies Vertas. At the visually identified arch point (425,455), the Client hit pointer is null. This association does not establish the action or travel trigger class.",
+    "uncertainty_reduced": "Live visual point-to-Client-ID-to-Server-key join is proven for the known slot0 Vertas actor. The sampled arch coordinate is not a Client actor hit; a non-actor trigger or adjacent hotspot remains possible.",
+    "source_files": [
+      "evidence/product-iteration-869.json",
+      "runs/iteration869-l10-route/route-observation.json",
+      "runs/iteration869-l10-route/hover-512-327.png",
+      "runs/iteration869-l10-route/hover-425-455.png",
+      "runs/iteration869-l10-route/runner-completion.json"
+    ],
+    "implementation": "None; no gameplay click, dialogue opening, action semantics, L10_1 travel, or P551 state recovered.",
+    "runtime": "One screenshot-gated disposable slot0 session; foreground verified before each action; menu drags only plus two cursor-only hovers; ReadProcessMemory only. HKCU restored, disposable reset passed, no cleanup errors, no owned GoldenLand/DXWnd process remains."
   }
 }
