@@ -1,0 +1,28 @@
+{
+  "iteration": 867,
+  "purpose": "Targeted read-only scan for P551 dialogue invocation evidence and an available L10_1 save checkpoint",
+  "command": [
+    "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+    "C:\\re\\zlato2re\\runs\\iteration867-invocation-context\\probe.py"
+  ],
+  "working_directory": "C:\\re\\zlato2re",
+  "shell": false,
+  "timeout_seconds": 120,
+  "stdout_file": "runs/iteration867-invocation-context/stdout.txt",
+  "stderr_file": "runs/iteration867-invocation-context/stderr.txt",
+  "pre_query_inputs": [
+    {
+      "path": "C:\\re\\zlato2game\\Data\\levels.pak",
+      "bytes": 402004345,
+      "sha256": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614"
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Data\\scripts.pak",
+      "bytes": 3000694,
+      "sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46"
+    }
+  ],
+  "save_input_resolution": "Configured authoritative_zlato2/Saves via automation.host_paths.resolve_host_path; per-slot paths and SHA-256 values will be stored in result.json",
+  "protected_output_check": "runs/iteration867-invocation-context was asserted writable under project_root and non-overlapping with configured immutable roots before evidence writes",
+  "query_type": "Offline read-only exact-resource corpus query; no Ghidra, game process, input, or instrumentation"
+}

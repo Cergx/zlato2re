@@ -1,0 +1,61 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 867,
+  "state_integrity": {
+    "recorded_at_iteration": 867,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  },
+  "title": "Configured level scripts and saves do not provide the P551 dialogue invocation state",
+  "status": "NAMED_INVOCATION_BLOCKER_NARROWED; NO_GAMEPLAY_BEHAVIOR_INTEGRATED",
+  "why_this_investigation_can_resolve_it": "Resolve the exact installed debted-woman dialogue/person assets with the project resolver, search every level-owned .scr payload with an established positive control, and inspect all configured save slots with the native-structure save browser. This distinguishes an authored trigger or available L10_1 checkpoint from an unobserved engine interaction path.",
+  "missing_gameplay_contract": "The native entry node and initial LastPhrase/LastAnswer/local state for l10_1\\l10.p551_debted_woman, plus the live Hero actor-to-saved-owner handoff needed to evaluate its money-dependent reply.",
+  "method": "Read the configured authoritative levels.pak/scripts.pak using replay.pak_reader.Pak; resolve the exact l10_1\\l10.p551_debted_woman.d551.age key using DialogueResolver; decode the resolved stream with read_cs; inspect the adjacent person .scr; scan all 570 .scr entries in the complete 10,111-entry levels.pak for ASCII-case-insensitive p551/debted_woman with levels\\single\\l1_3\\scripts\\core.scr as the known RS_StartDialog control; then parse all configured authoritative slot*.sav area keys and dialogue checkpoints using save_browser. Hash all two PAKs and ten save files before/after.",
+  "uncertainty_reduced": [
+    "The exact P551 dialogue key resolves by exact path to scripts\\dialogs\\l10_1\\l10.p551_debted_woman.d551.age.cs (10,547 bytes, SHA-256 9b0611650770e39c51b7ffc3cab514f0a0e5f804c62955544bef36883d7c2de5) and the installed compiled parser returns Tier A with 659 nodes. This identifies the asset, not its native caller or entry state.",
+    "All 570 level-script .scr payloads in the configured levels.pak were extracted; no payload contains p551 or debted_woman. The independent positive-control script levels\\single\\l1_3\\scripts\\core.scr contains exactly one RS_StartDialog and the known L1_3.P1_Kotar entity.",
+    "The adjacent scripts\\persons\\l10.p551_debted_woman.scr is 2,514 bytes (SHA-256 0873593384d6642cba2e2780ce1c0d36890e6a8c42cf87ce4ea3c7e6ce86b016); its contents contain neither the dialogue key nor RS_StartDialog.",
+    "All ten configured save slots were read and hashed; their saved BT_INFO area keys are L1_3, RL_5, L106, L3_1, L1_2_10, L1_1, L25_2, L1_3, L1_2 and L1_3. None is L10_1, so the configured checkpoints do not provide a direct current L10_1 dialogue capture. Existing LastPhrase/LastAnswer values remain area-specific and cannot be substituted as P551 entry globals."
+  ],
+  "new_executable_behavior": [],
+  "implementation_decision": "No evaluator call or production change: the native invocation state is still unknown. Feeding LastPhrase=0, carrying a different save's LastAnswer, treating parser index 0 as the native entry, or inferring a P551 trigger from matching filenames would fabricate semantics.",
+  "verification": {
+    "query_command": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe runs/iteration867-invocation-context/probe.py",
+    "working_directory": "C:\\re\\zlato2re",
+    "shell": false,
+    "timeout_seconds": 120,
+    "exit_code": 0,
+    "stdout_bytes": 410,
+    "stderr_bytes": 0,
+    "positive_control": "PASS; exact L1_3 core.scr selected and its single known RS_StartDialog entity literal found.",
+    "corpus_result": "PASS; 570/570 level .scr entries extracted; 0 target-name matches.",
+    "checkpoint_result": "PASS; ten configured slots parsed and individually SHA-256 hashed; no L10_1 area key.",
+    "content_integrity": "PASS; levels.pak, scripts.pak and all ten configured save files have identical SHA-256 before and after the query.",
+    "captured_logs": [
+      "runs/iteration867-invocation-context/stdout.txt",
+      "runs/iteration867-invocation-context/stderr.txt"
+    ]
+  },
+  "cleanup": {
+    "game_or_ghidra_launched": false,
+    "input_or_instrumentation_used": false,
+    "query_process": "The bounded local Python subprocess exited 0; no owned child or runtime process remains.",
+    "protected_inputs_modified": false
+  },
+  "limits": [
+    "The negative search covers literal P551/debted_woman strings only in the 570 configured level .scr payloads. It does not exclude a native actor-interaction path, a different runtime entity name, binary placement data, or other caller form.",
+    "No configured save slot records area L10_1. BT_INFO area is not a proof of actor presence or conversation state.",
+    "Native graph invocation entry, LastPhrase/LastAnswer/local-state values, actual selected actor, and actor-to-saved-owner identity remain UNKNOWN. This does not establish that the P551 graph is reached in gameplay.",
+    "No gameplay behavior or native parity claim was added. The earlier Iteration861 launcher/matcher causes remain unresolved and this offline query did not revisit them."
+  ],
+  "evidence_paths": [
+    "runs/iteration867-invocation-context/run-manifest.json",
+    "runs/iteration867-invocation-context/probe.py",
+    "runs/iteration867-invocation-context/result.json",
+    "runs/iteration867-invocation-context/stdout.txt",
+    "runs/iteration867-invocation-context/stderr.txt",
+    "evidence/product-iteration-865.json",
+    "evidence/product-iteration-866.json"
+  ],
+  "next": "Iteration868 — obtain actual L10_1 P551 invocation context, not another corpus inspector. Use the proven disposable startup and screenshot-content-gated input path to establish a real game travel route into L10_1, then capture the first P551 dialogue opening and the live actor-to-owner handoff/LastPhrase/LastAnswer state before evaluating its money branch. No configured save is in L10_1 and the scoped level-script search found no literal P551 trigger; do not infer the interaction path. If travel cannot be grounded, pivot to the generic native actor-interaction dispatcher after the required bounded attempts rather than assume node 0, zero globals, or a filename-stem join."
+}

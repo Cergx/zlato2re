@@ -15284,5 +15284,26 @@
       "The specific runtime actor-to-saved-BT_HERO instance handoff is not proven; selected-actor and saved item data are independently concordant.",
       "No assertion is made about money consumers in the six opaque Tier-B files or broader RS_GetMoney absence."
     ]
+  },
+  "PRODUCT_ITERATION867_P551_NATIVE_INVOCATION_CONTEXT_LIMIT": {
+    "confidence": "PROVEN_STATIC",
+    "contract": "Exact P551 consumer assets and the configured level-script/save populations do not provide an actual native invocation state. The P551 parser node index 0 is not proven to be the native entry.",
+    "scope": {
+      "levels_pak_entries": 10111,
+      "level_scr_payloads": 570,
+      "positive_control": "levels\\single\\l1_3\\scripts\\core.scr contains the known RS_StartDialog control",
+      "p551_or_debted_woman_literal_matches": 0,
+      "configured_save_slots": 10,
+      "L10_1_save_slots": 0
+    },
+    "verified_asset": {
+      "dialogue_key": "l10_1\\l10.p551_debted_woman.d551.age",
+      "archive_path": "scripts\\dialogs\\l10_1\\l10.p551_debted_woman.d551.age.cs",
+      "sha256": "9b0611650770e39c51b7ffc3cab514f0a0e5f804c62955544bef36883d7c2de5",
+      "nodes": 659
+    },
+    "not_claimed": "This excludes only literal target-name links in level .scr and L10_1 among configured save BT_INFO area keys. Engine interaction, aliases, binary placement data and the actual P551 native invocation remain unknown. No evaluator invocation or gameplay behavior.",
+    "query": "runs/iteration867-invocation-context/probe.py: exit 0; all 570 script payloads extracted; positive control fired; all source PAK/save hashes unchanged.",
+    "product_evidence": "evidence/product-iteration-867.json"
   }
 }

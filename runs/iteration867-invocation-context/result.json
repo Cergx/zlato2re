@@ -1,0 +1,283 @@
+{
+  "iteration": 867,
+  "classification": "PROVEN_STATIC",
+  "scope": {
+    "archive": "C:\\re\\zlato2game\\Data\\levels.pak",
+    "archive_sha256": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+    "entry_count": 10111,
+    "level_script_count": 570,
+    "all_script_payloads_extracted": true,
+    "search": [
+      "p551",
+      "debted_woman"
+    ],
+    "search_case": "ASCII case-insensitive",
+    "positive_control": {
+      "path": "levels\\single\\l1_3\\scripts\\core.scr",
+      "RS_StartDialog_count": 1,
+      "contains_known_entity": true
+    }
+  },
+  "target_assets": {
+    "dialogue_key": "l10_1\\l10.p551_debted_woman.d551.age",
+    "resolver_path": "scripts\\dialogs\\l10_1\\l10.p551_debted_woman.d551.age.cs",
+    "resolver_method": "path",
+    "dialogue_sha256": "9b0611650770e39c51b7ffc3cab514f0a0e5f804c62955544bef36883d7c2de5",
+    "dialogue_bytes": 10547,
+    "decoded_tier": "A",
+    "decoded_nodes": 659,
+    "person_script_path": "scripts\\persons\\l10.p551_debted_woman.scr",
+    "person_script_sha256": "0873593384d6642cba2e2780ce1c0d36890e6a8c42cf87ce4ea3c7e6ce86b016",
+    "person_script_bytes": 2514,
+    "person_script_contains_dialogue_key": false,
+    "person_script_contains_RS_StartDialog": false
+  },
+  "level_script_target_matches": [],
+  "configured_save_slots": [
+    {
+      "slot": 0,
+      "file": "slot0.sav",
+      "area_key": "L1_3",
+      "LastPhrase": 15151.0,
+      "LastAnswer": 13699.0,
+      "Kotar_povtor": 1.0,
+      "sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438"
+    },
+    {
+      "slot": 1,
+      "file": "slot1.sav",
+      "area_key": "RL_5",
+      "LastPhrase": 6820.0,
+      "LastAnswer": 3991.0,
+      "Kotar_povtor": 6.0,
+      "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+    },
+    {
+      "slot": 2,
+      "file": "slot2.sav",
+      "area_key": "L106",
+      "LastPhrase": 3791.0,
+      "LastAnswer": 568.0,
+      "Kotar_povtor": 3.0,
+      "sha256": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23"
+    },
+    {
+      "slot": 3,
+      "file": "slot3.sav",
+      "area_key": "L3_1",
+      "LastPhrase": 2805.0,
+      "LastAnswer": 2806.0,
+      "Kotar_povtor": 3.0,
+      "sha256": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4"
+    },
+    {
+      "slot": 4,
+      "file": "slot4.sav",
+      "area_key": "L1_2_10",
+      "LastPhrase": 10524.0,
+      "LastAnswer": 14822.0,
+      "Kotar_povtor": 3.0,
+      "sha256": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026"
+    },
+    {
+      "slot": 5,
+      "file": "slot5.sav",
+      "area_key": "L1_1",
+      "LastPhrase": 2162.0,
+      "LastAnswer": 2163.0,
+      "Kotar_povtor": 3.0,
+      "sha256": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027"
+    },
+    {
+      "slot": 6,
+      "file": "slot6.sav",
+      "area_key": "L25_2",
+      "LastPhrase": 11967.0,
+      "LastAnswer": 11970.0,
+      "Kotar_povtor": 3.0,
+      "sha256": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811"
+    },
+    {
+      "slot": 7,
+      "file": "slot7.sav",
+      "area_key": "L1_3",
+      "LastPhrase": 12989.0,
+      "LastAnswer": 13053.0,
+      "Kotar_povtor": 3.0,
+      "sha256": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810"
+    },
+    {
+      "slot": 8,
+      "file": "slot8.sav",
+      "area_key": "L1_2",
+      "LastPhrase": 15151.0,
+      "LastAnswer": 13699.0,
+      "Kotar_povtor": 1.0,
+      "sha256": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168"
+    },
+    {
+      "slot": 9,
+      "file": "slot9.sav",
+      "area_key": "L1_3",
+      "LastPhrase": 15151.0,
+      "LastAnswer": 13699.0,
+      "Kotar_povtor": 1.0,
+      "sha256": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60"
+    }
+  ],
+  "all_inputs_sha256_unchanged": true,
+  "input_hashes_before": [
+    {
+      "path": "C:\\re\\zlato2game\\Data\\levels.pak",
+      "resolved": "C:\\re\\zlato2game\\Data\\levels.pak",
+      "bytes": 402004345,
+      "sha256": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614"
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Data\\scripts.pak",
+      "resolved": "C:\\re\\zlato2game\\Data\\scripts.pak",
+      "bytes": 3000694,
+      "sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46"
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot0.sav",
+      "resolved": "C:\\re\\zlato2game\\Saves\\slot0.sav",
+      "bytes": 159522,
+      "sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438"
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot1.sav",
+      "resolved": "C:\\re\\zlato2game\\Saves\\slot1.sav",
+      "bytes": 495544,
+      "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot2.sav",
+      "resolved": "C:\\re\\zlato2game\\Saves\\slot2.sav",
+      "bytes": 485433,
+      "sha256": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23"
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot3.sav",
+      "resolved": "C:\\re\\zlato2game\\Saves\\slot3.sav",
+      "bytes": 510851,
+      "sha256": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4"
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot4.sav",
+      "resolved": "C:\\re\\zlato2game\\Saves\\slot4.sav",
+      "bytes": 200091,
+      "sha256": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026"
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot5.sav",
+      "resolved": "C:\\re\\zlato2game\\Saves\\slot5.sav",
+      "bytes": 296462,
+      "sha256": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027"
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot6.sav",
+      "resolved": "C:\\re\\zlato2game\\Saves\\slot6.sav",
+      "bytes": 417845,
+      "sha256": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811"
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot7.sav",
+      "resolved": "C:\\re\\zlato2game\\Saves\\slot7.sav",
+      "bytes": 52716,
+      "sha256": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810"
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot8.sav",
+      "resolved": "C:\\re\\zlato2game\\Saves\\slot8.sav",
+      "bytes": 341782,
+      "sha256": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168"
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot9.sav",
+      "resolved": "C:\\re\\zlato2game\\Saves\\slot9.sav",
+      "bytes": 160032,
+      "sha256": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60"
+    }
+  ],
+  "input_hashes_after": [
+    {
+      "path": "C:\\re\\zlato2game\\Data\\levels.pak",
+      "resolved": "C:\\re\\zlato2game\\Data\\levels.pak",
+      "bytes": 402004345,
+      "sha256": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614"
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Data\\scripts.pak",
+      "resolved": "C:\\re\\zlato2game\\Data\\scripts.pak",
+      "bytes": 3000694,
+      "sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46"
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot0.sav",
+      "resolved": "C:\\re\\zlato2game\\Saves\\slot0.sav",
+      "bytes": 159522,
+      "sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438"
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot1.sav",
+      "resolved": "C:\\re\\zlato2game\\Saves\\slot1.sav",
+      "bytes": 495544,
+      "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot2.sav",
+      "resolved": "C:\\re\\zlato2game\\Saves\\slot2.sav",
+      "bytes": 485433,
+      "sha256": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23"
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot3.sav",
+      "resolved": "C:\\re\\zlato2game\\Saves\\slot3.sav",
+      "bytes": 510851,
+      "sha256": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4"
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot4.sav",
+      "resolved": "C:\\re\\zlato2game\\Saves\\slot4.sav",
+      "bytes": 200091,
+      "sha256": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026"
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot5.sav",
+      "resolved": "C:\\re\\zlato2game\\Saves\\slot5.sav",
+      "bytes": 296462,
+      "sha256": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027"
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot6.sav",
+      "resolved": "C:\\re\\zlato2game\\Saves\\slot6.sav",
+      "bytes": 417845,
+      "sha256": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811"
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot7.sav",
+      "resolved": "C:\\re\\zlato2game\\Saves\\slot7.sav",
+      "bytes": 52716,
+      "sha256": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810"
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot8.sav",
+      "resolved": "C:\\re\\zlato2game\\Saves\\slot8.sav",
+      "bytes": 341782,
+      "sha256": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168"
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot9.sav",
+      "resolved": "C:\\re\\zlato2game\\Saves\\slot9.sav",
+      "bytes": 160032,
+      "sha256": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60"
+    }
+  ],
+  "interpretation": {
+    "measured": "No configured level .scr payload names P551 or debted_woman; none of the ten configured save BT_INFO area keys is L10_1.",
+    "not_established": "This does not exclude a native actor-interaction path, a different runtime entity name, or an unsaved/other checkpoint. It does not prove that this .cs graph is reached in gameplay.",
+    "entry_state": "The compiled graph starts at parser node index 0 in the port, but the native invocation's entry node and LastPhrase/LastAnswer values remain UNKNOWN.",
+    "next": "Obtain an actual L10_1 native dialogue invocation through the proven disposable startup/input path, or trace the generic actor-interaction dispatcher that supplies it. Do not substitute LastPhrase=0 or stem association as native evidence."
+  }
+}
