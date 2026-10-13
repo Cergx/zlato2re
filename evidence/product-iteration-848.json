@@ -1,0 +1,65 @@
+{
+  "iteration": 848,
+  "title": "Trace Client type-2 record consumer and producer boundary",
+  "status": "CLIENT_TYPE2_ENTITIES_ARE_CONSUMED_BY_A_CLIENT_FRAME_GEOMETRY_PASS; RECORD_PRODUCER_AND_SERVER_HANDOFF_UNPROVEN",
+  "derived_from": [
+    "evidence/product-iteration-847.json",
+    "evidence/product-iteration-841.json",
+    "evidence/product-iteration-846.json",
+    "runs/iteration847-client-transform/client-transform-trace.json",
+    "runs/iteration848-client-record-source/record-source-trace.json",
+    "runs/iteration809-id3-server-join/identity-sample.json"
+  ],
+  "missing_gameplay_contract": "Determine which host/Client callback supplies FUN_120c6130 type-2 records, and whether record ID and position are handed off from a Server actor or constructed through a separate Client/player/party path.",
+  "why_this_investigation_can_resolve_it": "Iteration847 established the typed Client record-admission path but no source. This iteration tests direct callers and code-pointer-table exposure, then pivots to the real Client frame-loop consumer to confirm how admitted objects participate in gameplay/render preparation without assuming the Server object is the producer.",
+  "uncertainty_reduced": "The owner+0x3d8 ID-keyed Client object table populated by FUN_120c6130 is traversed in FUN_120c8e68 from the Client frame loop FUN_1203c7f0. Occupied objects receive a per-frame virtual callback with Client geometry context and eligible ones enter a bounded geometry-candidate list. Thus the records feed a Client-owned consumer path. Direct xrefs/callers and the DLL entrypoint did not reveal the producer; no Server actor key, pointer, or position transfer was recovered. This materially narrows the producer/consumer boundary while leaving record origin and server/client identity unresolved.",
+  "recovered_contracts": {
+    "record_dispatch_lookup": {
+      "function": "Client.dll FUN_120c6130",
+      "direct_callers": "Ghidra reported no direct callers; function xref is a data pointer at 0x121332f0.",
+      "table": "A 96-byte read from 0x121332d0 contains a 24-entry pointer table; slot 0x121332f0 stores FUN_120c6130.",
+      "limit": "A code-pointer-table entry is not proof of the runtime caller or a complete call path; indirect/external callers remain possible."
+    },
+    "client_frame_consumer": {
+      "functions": "FUN_1203c7f0 calls FUN_120c8e68; FUN_120c8e68 traverses the Client entity owner table.",
+      "registry": "Reads owner+0x3d8 object table, owner+0x3dc occupancy bitmap, and owner+0x3e0 count; invokes each occupied object's vtable+0x0c with owner+0x3f8 geometry context.",
+      "candidate_effect": "Objects whose callback succeeds are appended to the bounded candidate list at DAT_1211a930 while count is below DAT_1211ab34; the geometry/candidate batch is finalized before return.",
+      "claim_boundary": "This confirms downstream Client object consumption, not final camera projection, graphics API submission, Server ownership, or record production."
+    },
+    "client_entry_and_exports": {
+      "exports": "Ordinal_1/GetClientAPI at 0x120ca88c and entry at 0x120e841c.",
+      "entry": "Performs DLL lifecycle work and invokes optional DAT_12121ee8 callback; inspected body does not show typed record production or Server handoff.",
+      "limit": "The lifecycle entrypoint is not evidence that all external/indirect record callbacks have been found."
+    }
+  },
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "reason": "No input record sample, callback handoff, identity conversion, or independent Client player/party constructor was recovered. Synthesizing Client actors from Server entries or captured IDs would invent behavior."
+  },
+  "verification": {
+    "binary_identity": "Client.dll SHA-256 fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16, consistent with Iteration847's local authority/baseline/work identity check.",
+    "static_analysis": "Program-scoped Ghidra Client.dll caller/xref queries for FUN_120c6130; memory read at 0x121332d0; export list; decompilation of entry 0x120e841c, FUN_120c1458, FUN_120c8e68; caller queries for FUN_120c1458 and FUN_120c8e68. See the trace artifact.",
+    "runtime_evidence": "None; no GoldenLand process launch, attach, input, debugger breakpoint, or instrumentation.",
+    "tests": "No production code changed; no behavior test added. Evidence validator is run before commit."
+  },
+  "cleanup": {
+    "instrumentation": "None installed or changed.",
+    "game_runtime": "No game/DXWnd process launched, attached, or controlled in this iteration.",
+    "analysis": "Ghidra MCP calls completed synchronously; no persistent headless job or debugger state was created.",
+    "preexisting_changes": "Preserve unrelated staged, unstaged, and untracked files; only this iteration's evidence and AUTONOMOUS_RE_STATE.md are intended for staging."
+  },
+  "remaining_limits": [
+    "The exact caller/producer and record format feeding FUN_120c6130 remain unknown.",
+    "No evidence links Client record ID/position to the Server actor key or Server world/grid coordinates; Iteration809 ID1/ID3 matches are numeric correlations only.",
+    "No independent Client player/party constructor or ownership transfer has been proven.",
+    "The Client frame consumer's candidate batch is not a recovered final viewport transform or graphics submission contract.",
+    "No executable gameplay behavior was added."
+  ],
+  "next_milestone": "Iteration849 — identify the runtime handoff into FUN_120c6130 by tracing the Client host callback path or, if an owned game is already present in runtime/disposable/work, capture one bounded invocation with input record and caller context. Do not repeat xref-only scans or infer a Server join from numeric IDs.",
+  "state_integrity": {
+    "recorded_at_iteration": 848,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
