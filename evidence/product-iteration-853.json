@@ -1,0 +1,117 @@
+{
+  "iteration": 853,
+  "title": "Correlate live Client records with host writer layout and Client admission fields",
+  "status": "RUNTIME_RECORD_SHAPE_AND_TYPE2_POSITION_FIELDS_CROSSCHECKED; CALLER_PROVENANCE_AND_RESOURCE_IDENTITY_OPEN",
+  "derived_from": [
+    "evidence/product-iteration-850.json",
+    "evidence/product-iteration-847.json",
+    "evidence/product-iteration-852.json",
+    "runs/iteration850-host-client-slot/record-reader-contracts.log",
+    "runs/iteration850-host-client-slot/host-slot50-scan.log",
+    "runs/iteration852-startup-callback-single-session/client-record-samples-0x3c.json",
+    "runs/iteration852-startup-callback-single-session/client-callback-probe.json"
+  ],
+  "missing_gameplay_contract": "Determine how the 23 observed runtime Client records map to the host opcode-0x0f 15-dword writer and the downstream Client type/transform consumer, especially whether an observed type2 record provides enough identity, position, and resource data to drive a rendered playable actor.",
+  "why_this_investigation_can_resolve_it": "Iteration850 pins the host writer's 15-dword size and optional-field read destinations; Iteration847 pins Client record-ID/type dispatch and type2 position consumption; Iteration852 supplies 23 raw runtime samples from the actual Client callback. Comparing corresponding dword indices and the Client dispatch mask can validate a narrow record-to-transform slice without assigning meanings to opaque fields. A bounded search of the live replay/model identifies whether that slice has a real gameplay consumer before adding any code.",
+  "uncertainty_reduced": "The live callback samples have the same 15-dword/0x3c shape as the host handler's local record. Across all 23 records, dword0 is a unique observed ID 0x0..0x16. Applying the Client's established selector `(dword4 & 0x3e)` yields 9 records with mask 0x02 (IDs 0x0..0x7 and 0x16), 12 with mask 0x10 (IDs 0x8..0x13), and 2 with mask 0x20 (IDs 0x14..0x15). The nine mask-0x02 records have nonzero dwords 5/6, and the other fourteen have zero dwords 5/6. This agrees with the proven type2 loader mapping record dwords 5/6 to Client-local position offsets +0x18/+0x1c; the host writer's optional-field table independently maps dwords 5/6 to presence bit 0x008 and dword4 to bit 0x100. The field-index/layout cross-check is recovered; it does not prove the exact runtime callback caller or packet-presence bits for any sample.",
+  "recovered_contracts": {
+    "host_writer_layout": {
+      "host_dispatch": "FUN_004100ec dispatches opcode 0x0f to FUN_0041069c; within the bounded 31-function Client-global reference scan, FUN_0041069c calls Client vtable+0x50 at 0x004107ca with a 15-dword record.",
+      "writer_optional_bits": {
+        "0x008": "record dwords 5 and 6",
+        "0x100": "record dword 4",
+        "other_slots": "The remaining bit-to-dword destinations are preserved in evidence/product-iteration-850.json; no semantic field names are inferred here."
+      },
+      "scope_limit": "The Iteration850 host call census was limited to functions with direct references to DAT_0046d858; it is not a whole-program uniqueness proof."
+    },
+    "client_consumer": {
+      "record_id": "Client FUN_120c6130 indexes/admit records using dword0.",
+      "type_selector": "Client branches on dword4 & 0x3e; selector 0x02 is the proven type2 path.",
+      "type2_position": "The type2 loader copies record dwords 5 and 6 into Client-local position offsets +0x18 and +0x1c. Its update derives local grid fields x/12 and y/9."
+    },
+    "observed_runtime_groups": [
+      {
+        "selector_mask": "0x02",
+        "count": 9,
+        "ids": [
+          "0x0",
+          "0x1",
+          "0x2",
+          "0x3",
+          "0x4",
+          "0x5",
+          "0x6",
+          "0x7",
+          "0x16"
+        ],
+        "dword4_values": [
+          "0x2"
+        ],
+        "dword5_dword6": "Each sample has nonzero values; values are preserved in the source sample file."
+      },
+      {
+        "selector_mask": "0x10",
+        "count": 12,
+        "ids": [
+          "0x8",
+          "0x9",
+          "0xa",
+          "0xb",
+          "0xc",
+          "0xd",
+          "0xe",
+          "0xf",
+          "0x10",
+          "0x11",
+          "0x12",
+          "0x13"
+        ],
+        "dword4_values": [
+          "0x110",
+          "0x310",
+          "0x510"
+        ],
+        "dword5_dword6": "All are zero in this capture; no class meaning inferred."
+      },
+      {
+        "selector_mask": "0x20",
+        "count": 2,
+        "ids": [
+          "0x14",
+          "0x15"
+        ],
+        "dword4_values": [
+          "0x220"
+        ],
+        "dword5_dword6": "Both are zero in this capture; no door/entity semantic label assigned."
+      }
+    ],
+    "implementation_boundary": "The portable viewer currently creates persons from level scripts/SEF and its player from a PORT_ONLY position/input model; it has no native 0x3c Client-record producer or consumer. The Client resource-key lookup source and final viewport/draw join are not identified, so wiring these observations into that viewer would be a disconnected fixture/inspector, not a gameplay behavior."
+  },
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "reason": "The record-to-type2 position fields are now cross-validated, but neither the exact record caller/provenance nor the Client resource identity needed for a visible actor is established. A parser or hardcoded sample actor would not be integrated native behavior and would invent a path through the current viewer architecture."
+  },
+  "verification": {
+    "runtime_source": "Iteration852 callback probe contains 23 target hits and 23 saved samples; each sample row has 15 dwords and an ID from 0 through 0x16.",
+    "grouping": "Grouped raw rows by dword4: value 0x2 for IDs 0..7 and 0x16; 0x110 for IDs 0x9/0xa; 0x510 for ID0x8; 0x310 for IDs0xb..0x13; 0x220 for IDs0x14/0x15. Mask results follow the documented `(dword4 & 0x3e)` expression.",
+    "crosswalk": "The row data were compared by index with Iteration850's reader destination map and Iteration847's Client type2 copy/update trace; no new Ghidra disassembly or runtime experiment was needed.",
+    "production_consumer_search": "Targeted search of replay/tools/automation/tests found the native capture probe and research notes, but no production Client 0x3c-record ingestion path. replay/README.md and replay/scene_render.py describe a separate script/SEF person source and PORT_ONLY player position path.",
+    "runtime_cleanup": "No runtime processes or instrumentation were started in Iteration853; Iteration852 owned processes were already reported stopped."
+  },
+  "remaining_limits": [
+    "The runtime callback's immediate caller/return address was not captured, so the 23 observations are not individually proven to originate from host FUN_0041069c rather than another caller of the same Client slot.",
+    "The host scan in Iteration850 was bounded to direct references of DAT_0046d858 and cannot prove no other call path exists.",
+    "The correspondence between host optional-field presence bits and the values in this runtime sample is not available because no contemporaneous opcode-0x0f wire buffer/context was captured.",
+    "The semantic/resource-key mapping for type2 records and resource-loading result is unknown; Client-local coordinates are not proven to be the current viewer's scene units or a final screen projection.",
+    "The dword4 masks 0x10 and 0x20 have no established gameplay class names; the probe's `ef_door` helper label is not evidence that records 0x14/0x15 are doors.",
+    "No production gameplay behavior changed; full-game integration remains incomplete."
+  ],
+  "next_milestone": "Iteration854 — resolve the concrete type2 asset-identity gap: trace the Client type2 loader FUN_1203784c and its resource lookup backward to the exact record dword(s), then compare those values in the nine observed mask-0x02 records against the native Client resource registry/asset keys. Only if a direct key-to-renderable-person/resource contract and transform units are supported should the runnable game consume it; otherwise pivot to a different executable gameplay gap rather than adding a fixture decoder or expanding the message inspector.",
+  "state_integrity": {
+    "recorded_at_iteration": 853,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
