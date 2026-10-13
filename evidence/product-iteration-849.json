@@ -1,0 +1,60 @@
+{
+  "iteration": 849,
+  "title": "Trace Client API object to type-2 record callback",
+  "status": "GETCLIENTAPI_RETURNS_OBJECT_WITH_FUN_120C6130_AT_VTABLE_PLUS_0X50;_ACTUAL_HOST_CALL_AND_RECORD_SOURCE_UNKNOWN",
+  "derived_from": [
+    "evidence/product-iteration-841.json",
+    "evidence/product-iteration-847.json",
+    "evidence/product-iteration-848.json",
+    "runs/iteration849-client-api-callback/host-callback-trace.json",
+    "runs/iteration809-id3-server-join/identity-sample.json"
+  ],
+  "missing_gameplay_contract": "Trace the host-side caller and record source for the type-2 Client record-admission method FUN_120c6130; determine whether Client record identity/position is supplied from a Server actor or an independent Client/player/party source.",
+  "why_this_investigation_can_resolve_it": "Iteration848 found a Client-local consumer but not a producer. The targeted path through GetClientAPI's returned object and its constructor/vtable can determine whether FUN_120c6130 is an exposed interface method, and thereby constrain where an actual caller must reside without assuming missing direct xrefs disprove an external call.",
+  "uncertainty_reduced": "The returned Client API table assigns DAT_12110f28 to param_2[6] (+0x18). FUN_120caac0 allocates that object as 0x718 bytes and initializes it with FUN_120c6870, whose first dword is the vtable pointer PTR_FUN_121332a0. The 36-pointer table bytes at 0x121332a0 contain FUN_120c6130 at vtable byte offset +0x50 (cell 0x121332f0). Its signature is __thiscall(this, uint* record). Thus record admission is an API-exposed Client method. The host executable's actual invocation, record producer, and any Server identity/position transfer remain unknown.",
+  "recovered_contracts": {
+    "returned_object": {
+      "function": "Client.dll GetClientAPI at 0x120ca88c",
+      "api_field": "param_2[6] = DAT_12110f28 (byte offset +0x18)",
+      "constructor": "FUN_120caac0 allocates 0x718 bytes, calls FUN_120c6870, then assigns DAT_12110f28.",
+      "vtable_setup": "FUN_120c6870 stores &PTR_FUN_121332a0 at object+0.",
+      "evidence": "Ghidra decompilation plus raw program memory read of 0x121332a0 (144 bytes); xrefs to table base include the constructor write at 0x120c689a."
+    },
+    "record_callback": {
+      "vtable": "Base 0x121332a0; FUN_120c6130 is the pointer at 0x121332f0, offset +0x50 (zero-based pointer slot 20).",
+      "signature": "undefined __thiscall FUN_120c6130(void *this, uint *param_1)",
+      "scope": "The Client API object exposes a method shaped to receive a record pointer. Iteration847's record type dispatch and Client ID-keyed registration remain the established callee behavior.",
+      "limit": "Static interface exposure does not prove that the host invokes this slot during gameplay or reveal the record producer/field meanings."
+    }
+  },
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "reason": "The callback slot and argument shape do not supply the record bytes, host call timing, identity mapping, or player/party source. Synthesizing a Client entity from a Server slot or captured ID would invent unsupported gameplay behavior."
+  },
+  "verification": {
+    "binary_identity": "Client.dll SHA-256 fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16 matched the configured authoritative, disposable baseline, and disposable work copies.",
+    "static_analysis": "Client.dll Ghidra program: GetClientAPI decompilation; FUN_120caac0 and FUN_120c6870 decompilation; function signature lookup for FUN_120c6130; raw 144-byte read at vtable base 0x121332a0; xrefs to that base include constructor site 0x120c689a.",
+    "runtime_preflight": "Read-only automation.goldenctl.process_rows found no GoldenLand.exe or dxwnd.exe; attach-only callback capture was skipped, and no process was launched.",
+    "tests": "No production code changed; no behavior test added. Evidence validator is run before commit."
+  },
+  "cleanup": {
+    "instrumentation": "None installed or changed.",
+    "game_runtime": "No game/DXWnd process launched or attached.",
+    "analysis": "Ghidra MCP queries completed synchronously; no headless job or persistent debugger state created.",
+    "preexisting_changes": "Preserve unrelated staged, unstaged, and untracked files; only Iteration849 product evidence and AUTONOMOUS_RE_STATE.md are intended for commit. Raw run trace remains in runs/ and is usually not committed."
+  },
+  "remaining_limits": [
+    "The actual GoldenLand.exe call site for returned Client object vtable+0x50 has not been traced.",
+    "No runtime invocation or record bytes were observed because no owned work-runtime process was present.",
+    "The record's upstream producer, position semantics, and Server-vs-Client/party ownership relation remain unknown.",
+    "Client frame candidate collection still does not establish final screen projection or renderer submission.",
+    "No new gameplay behavior was implemented."
+  ],
+  "next_milestone": "Iteration850 — trace GoldenLand.exe's use of the GetClientAPI-returned object and the call through Client vtable+0x50, using one known API callback as a positive control. Reuse the host handoff static evidence; do not re-run Client-only xref scans. If runtime evidence is pursued, first confirm an owned GoldenLand process already in runtime/disposable/work and capture the callback at break time with record bytes.",
+  "state_integrity": {
+    "recorded_at_iteration": 849,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
