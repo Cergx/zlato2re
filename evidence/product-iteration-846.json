@@ -1,0 +1,73 @@
+{
+  "iteration": 846,
+  "title": "Trace WD_LoadArea entry-key storage into the Server API callback",
+  "status": "PROVEN_WD_LOADAREA_ENTRY_KEY_STAGED_FOR_SERVER_PER_CLIENT_CALLBACK; CALLBACK_TIMING_AND_CLIENT_VISIBLE_PLAYER_JOIN_UNPROVEN",
+  "derived_from": [
+    "evidence/product-iteration-845.json",
+    "evidence/product-iteration-784.json",
+    "evidence/product-iteration-842.json",
+    "runs/iteration846-entry-key-handoff/wd-load-area-writer.log",
+    "runs/iteration846-entry-key-handoff/server-key-offset-xrefs.log",
+    "runs/iteration846-entry-key-handoff/globals-and-arg-accessor.log",
+    "runs/iteration846-entry-key-handoff/server-object-api-table.log",
+    "runs/iteration846-entry-key-handoff/server-global-pointer-writer.log"
+  ],
+  "missing_gameplay_contract": "Determine whether the exact entry string supplied by WD_LoadArea('L1_2','L1_2_e_L1_3') reaches the Server per-client callback's points_entrance lookup, and whether that resulting actor is the controlled Client-rendered player with a recoverable transform.",
+  "why_this_investigation_can_resolve_it": "The cached Server.dll project contains the WD_LoadArea command handler, its staged Server object, the GetServerAPI constructor/return path, and FUN_14035368's function-table entry and field read. Decompiling these bounded functions and following the object/vtable should establish the exact key storage layout and whether the callback method reads that same object field. Existing map-transition and target-SEF evidence supply the independent exact command/key pair.",
+  "uncertainty_reduced": "FUN_1403ff1c copies the typed string argument from DAT_14089748 into a 0x108-byte local record consisting of a four-byte length followed by a 260-byte character buffer, then copies all 0x42 DWORDs to DAT_14088dc4+0x5f54. Thus the string bytes start at object+0x5f58, exactly the field read by FUN_14035368. GetServerAPI allocates the 0x6060-byte Server object, calls constructor FUN_1405cd78, stores that object pointer in DAT_14088dc4 and returns the same pointer in param_2[4]. The constructor installs vtable 0x14092ea0; its +0x08 slot at 0x14092ea8 points to FUN_14035368. That callback reads this+0x5f58 as the name-map key. Therefore the exact WD_LoadArea key is staged on the Server API object and is the key source consumed by that callback if invoked. This closes the entry-key writer/layout gap left by Iteration845, but it does not establish callback timing or Client-visible actor identity.",
+  "recovered_contracts": {
+    "wd_loadarea_key_storage": {
+      "function": "Server.dll FUN_1403ff1c",
+      "source": "DAT_14089748 after FUN_14038c6c(3) validates the active string argument; Iteration784 identifies this as WD_LoadArea's second argument.",
+      "copy_layout": "A 4-byte length followed by char[260], copied as 0x42 DWORDs (0x108 bytes) to DAT_14088dc4+0x5f54.",
+      "name_bytes_offset": "Server object+0x5f58",
+      "command_side_effect": "The handler separately queues the map command through host vtable slot +0x10. Existing Iteration784 evidence routes that command through the registered map callback and Server level-path transition; this is not proof that the transition calls FUN_14035368."
+    },
+    "server_api_object_identity": {
+      "function": "Server.dll GetServerAPI",
+      "allocation": "Allocates 0x6060 bytes, initializes the object with FUN_1405cd78, writes the pointer to DAT_14088dc4, and returns the same pointer through param_2[4].",
+      "vtable": "FUN_1405cd78 installs 0x14092ea0 at object offset 0.",
+      "callback_slot": "Vtable slot +0x08 at 0x14092ea8 points to FUN_14035368. FUN_14035368 reads the string at this+0x5f58 for its points_entrance lookup."
+    },
+    "scoped_offset_census": {
+      "module": "Cached analyzed Server.dll code instructions",
+      "positive_controls": ["0x14025cc0 reads the +0x5f58 key in the entry-keyed random-person selector", "0x140353a9 reads the +0x5f58 key in the per-client callback"],
+      "0x5f58_scalar_hits": 2,
+      "0x5f54_scalar_hits": 7,
+      "limit": "This is an exact-constant instruction census, not a refutation of accesses through aliases, block copies, or computed addresses."
+    }
+  },
+  "implementation": {
+    "production_code_changed": false,
+    "native_player_landing_implemented": false,
+    "reason": "The callback's current map key is now connected to the WD_LoadArea staged string, but the callback's invocation timing and actor-to-Client-rendered-player transform remain unproven. Existing PORT_ONLY metadata display remains accurate and must not synthesize a native actor or pixels."
+  },
+  "verification": {
+    "static_analysis": "Reused the analyzed Server.dll Ghidra headless project with exact-offset instruction census, decompilation of FUN_1403ff1c, FUN_14038c6c, GetServerAPI, FUN_1405cd78, and xrefs/data-window inspection for object vtable 0x14092ea0. The exact callback function xref resolves to the +0x08 table entry.",
+    "commands": [
+      "analyzeHeadless ... srv_p3 -process Server.dll -noanalysis -postScript OffsetUse.java 0x5f58 -postScript FindRefs.java 0x14035368 -postScript FindRefs.java 0x14092ea8",
+      "analyzeHeadless ... srv_p3 -process Server.dll -noanalysis -postScript OffsetUse.java 0x5f54 -postScript DispatchDump.java 0x1403ff1c",
+      "analyzeHeadless ... srv_p3 -process Server.dll -noanalysis -postScript FindRefs.java 0x14088dc4 -postScript FindRefs.java 0x14089748 -postScript DispatchDump.java 0x14038c6c",
+      "analyzeHeadless ... srv_p3 -process Server.dll -noanalysis -postScript DispatchDump.java 0x1405cd78 -postScript DumpDataWindow.java 0x14092ea0 0x40",
+      "analyzeHeadless ... srv_p3 -process Server.dll -noanalysis -postScript DispatchDump.java 0x1405cd01"
+    ],
+    "runtime": "Not performed; no GoldenLand/DXWnd launch, input, debugger attach, screenshot, or memory read.",
+    "production_tests": "Not applicable; no production code changed. Evidence validator is run separately before commit."
+  },
+  "cleanup": {
+    "instrumentation": "None installed; no breakpoints or hooks.",
+    "owned_processes": "All bounded Ghidra headless runs exited; no game or DXWnd process was launched or attached.",
+    "artifacts": "Reproducible Java query scripts and raw headless logs retained under runs/iteration846-entry-key-handoff/."
+  },
+  "remaining_limits": [
+    "No call chain or timing evidence establishes that the map transition invokes the Server API vtable +0x08 callback; only the staged key and callback's matching object-field read are proven.",
+    "The Server callback's per-client actor create/reposition path is not joined to the controlled or rendered Client player/party object.",
+    "Server entry cells and direction are not Client pixel/sprite transforms; camera placement, occupancy, and persistence are not newly resolved."
+  ],
+  "next_milestone": "Iteration847 — pivot to the Client player/party creation and transform handoff. Reuse the proven Server API key staging and the existing BT_HERO/BT_ENTS identity evidence to determine whether the per-client Server actor is mapped to a Client-controlled sprite or whether a distinct player/party creation route owns the visible transform. Implement only a supported executable slice; do not project Server grid coordinates into pixels.",
+  "state_integrity": {
+    "recorded_at_iteration": 846,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
