@@ -1,0 +1,181 @@
+{
+  "iteration": 887,
+  "status": "COMPLETED",
+  "question": "Does the already-observed current-item owner delta appear on a real native inventory surface, and what visible slot/name/icon is shown?",
+  "route": [
+    "DRAG@768:147",
+    "DRAG@847:724",
+    "DRAG@255:573",
+    "DRAG@255:695",
+    "DRAG@753:700",
+    "DRAG@753:700",
+    "DRAG@753:700",
+    "DRAG@255:695",
+    "DRAG@300:685",
+    "DRAG@300:635",
+    "DRAG@753:700",
+    "DRAG@753:700",
+    "DRAG@753:700",
+    "DRAG@300:685",
+    "DRAG@300:553"
+  ],
+  "new_control_probe": {
+    "input": "move-and-hold click",
+    "client_point": [
+      35,
+      650
+    ],
+    "grounding": "An earlier screenshot-content-gated hover at client (35,650) visibly produced the native HUD tooltip 'Инвентарь [I]'; this run clicks that exact HUD control once, not the previously tested I key.",
+    "item_delta_reference": "Iteration885 same-session owner delta kind25/ref1019/amount1; reply-interval observation is not persistence."
+  },
+  "screenshots": [
+    {
+      "label": "farewell-open-before-reply",
+      "path": "runs\\iteration887-inventory-ui\\screenshots\\farewell-open-before-reply.png",
+      "sha256": "7b59232febd97dfb19b3318539bb6ae34a308d78b414c55d170eec58b95a28b1",
+      "size": [
+        1024,
+        768
+      ]
+    },
+    {
+      "label": "reward-notification-after-reply",
+      "path": "runs\\iteration887-inventory-ui\\screenshots\\reward-notification-after-reply.png",
+      "sha256": "aef03fbe773882037484e50b2749d712fa1a0d1dcf8f4eab4f796dabb6e1acbe",
+      "size": [
+        1024,
+        768
+      ]
+    },
+    {
+      "label": "inventory-tooltip-before-click",
+      "path": "runs\\iteration887-inventory-ui\\screenshots\\inventory-tooltip-before-click.png",
+      "sha256": "bd9605e93405bdd73fe16fa27bda9067e61bd26f83b31218c2a6ec358afb029f",
+      "size": [
+        1024,
+        768
+      ]
+    },
+    {
+      "label": "inventory-panel-after-click",
+      "path": "runs\\iteration887-inventory-ui\\screenshots\\inventory-panel-after-click.png",
+      "sha256": "4d979022b1bc5e124f2a97724b3892e64a452b4e7cfae19f2809a9bebc611544",
+      "size": [
+        1024,
+        768
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "name": "farewell-open",
+      "expected": "Kotar farewell phrase and visible '1. Прощайте.' reply row",
+      "region": [
+        230,
+        520,
+        700,
+        575
+      ],
+      "dialogue_open": true,
+      "mean_abs_luma": 0.0,
+      "accepted": true
+    },
+    {
+      "name": "reward-notification",
+      "expected_visible_text": "Получен предмет: Браслет Алдана",
+      "region": [
+        200,
+        700,
+        500,
+        717
+      ],
+      "positive_error": 0.0,
+      "blank_error": 14.802941176470588,
+      "accepted": true
+    },
+    {
+      "name": "inventory-tooltip",
+      "expected_visible_text": "Инвентарь [I]",
+      "region": [
+        0,
+        570,
+        195,
+        630
+      ],
+      "tooltip_reference_error": 0.0,
+      "pre-hover_no-tooltip_error": 102.95239316239316,
+      "accepted": true
+    }
+  ],
+  "cleanup": "The proven menu-input harness owns the disposable DXWnd/game process tree, HKCU snapshot/restore, runtime reset, and cleanup.",
+  "execution_manifest": "runs\\iteration887-inventory-ui\\execution-manifest.json",
+  "hover_input": {
+    "control": "HUD inventory",
+    "client_point": [
+      35,
+      650
+    ],
+    "harness_result": {
+      "key": "HOVER",
+      "screen_point": [
+        44,
+        686
+      ],
+      "client_point": [
+        35,
+        650
+      ],
+      "duration_s": 1.0
+    }
+  },
+  "inventory_control_click": {
+    "client_point": [
+      35,
+      650
+    ],
+    "harness_result": {
+      "key": "DRAG",
+      "screen_point": [
+        44,
+        686
+      ],
+      "client_point": [
+        35,
+        650
+      ],
+      "move_events": 6,
+      "down_events": 1,
+      "up_events": 1,
+      "hold_s": 0.35,
+      "count": 1
+    },
+    "sent_after_reward_and_tooltip_screenshot_gates": true
+  },
+  "inventory_panel_capture": {
+    "screenshot": {
+      "label": "inventory-panel-after-click",
+      "path": "runs\\iteration887-inventory-ui\\screenshots\\inventory-panel-after-click.png",
+      "sha256": "4d979022b1bc5e124f2a97724b3892e64a452b4e7cfae19f2809a9bebc611544",
+      "size": [
+        1024,
+        768
+      ]
+    },
+    "visual_review_required": true,
+    "classification": "not inferred from pixel delta or harness content statistics",
+    "stats": {
+      "sampled_pixels": 3072,
+      "distinct_colors": 2107,
+      "black_ratio": 0.011393,
+      "content_ratio": 0.988607,
+      "max_channel": 183,
+      "mean_channel": 85.121
+    },
+    "question": "Record whether a native inventory panel is visible and the exact item slot/name/icon shown."
+  },
+  "harness": {
+    "return_code": 0,
+    "stdout_path": "runs/iteration887-inventory-ui/harness-stdout.log",
+    "route_drags_intercepted": 15
+  }
+}

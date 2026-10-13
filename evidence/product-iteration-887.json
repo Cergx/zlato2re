@@ -1,0 +1,110 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 887,
+  "title": "Open the native character inventory surface after the Aldan bracelet notification",
+  "status": "NATIVE_CHARACTER_SHEET_AND_ITEM_STRIP_VISIBLE; OWNER_SLOT_TO_PIXEL_JOIN_NOT_DIRECT",
+  "missing_gameplay_contract": "Does a real native UI surface consume the current-item owner delta observed at Iteration885, and what slot/name/icon is visible?",
+  "why_this_investigation_can_resolve_it": "Iteration885 had already observed the Kotar farewell route's live Hero owner changing from ref812/amount1000 to ref1019/amount1 at owner slot1. Iteration563/741 evidence grounded a native HUD control at client (35,650) through the visible tooltip 'Инвентарь [I]', but the prior I-key probe did not open the panel. This run reused the established route, required exact screenshot-content gates for the open farewell, exact reward notification, and exact inventory tooltip, then clicked that specific HUD control once and captured the native screen. It therefore tests the native UI consumer rather than repeating allocator analysis or the keyboard path.",
+  "uncertainty_reduced": [
+    "The screenshot-gated route again reached the exact Kotar farewell reply and the known 'Получен предмет: Браслет Алдана' notification. The native event in this run was confirmed by cropped image comparison against the prior positive notification and same-scene blank control, not by pixel change alone.",
+    "Hover at the previously verified client point (35,650) produced an exact match for the prior native tooltip 'Инвентарь [I]' in the HUD panel crop: reference error 0.0; pre-hover comparison error 102.9524. The inventory click was withheld until this content gate passed.",
+    "One move-and-hold click at (35,650) opened the native character sheet headed 'ХАРАКТЕРИСТИКИ'. Its bottom item strip visibly showed a 1000-coin stack followed immediately by a gold loop/ring/bracelet-shaped icon in the next populated visible cell; remaining cells in that strip were empty in the captured frame.",
+    "The item cell itself did not display a name in the captured screen. The exact text 'Браслет Алдана' was visible only in the preceding acquisition notification. This makes the displayed icon a strong same-route correlation with Iteration885's newly observed ref1019/amount1 item, but not a same-process numeric owner-slot-to-pixel proof.",
+    "The separate Iteration866 crosswalk maps ref1019 to QST_1_0_51. Existing item-catalog code's self-check also passed for the native 1019.itm -> items/res/t_quest_item/qst_1_0_51.bmp path; that asset was not pixel-matched against the on-screen icon here.",
+    "This closes the tested HUD-control question: clicking the screenshot-confirmed inventory control opens a native character/inventory surface that presents an item icon. It does not establish the UI's backing dataflow or save persistence."
+  ],
+  "native_observation": {
+    "run_directory": "runs/20261013T194349.604792Z-input-ed6842f2",
+    "capture_script": "runs/iteration887-inventory-ui/observe.py",
+    "capture_script_sha256": "24047876ad1ecd299de52499c6c457a6ad4a6011134127093d25ffe256eac00c",
+    "execution_manifest": "runs/iteration887-inventory-ui/execution-manifest.json",
+    "execution_manifest_sha256": "04660686133058bfc92de576c3381bdfb78b7bec2b67b2f93dad633811a3e0f5",
+    "observation": "runs/iteration887-inventory-ui/inventory-observation.json",
+    "observation_sha256": "cf34651264cff86cd42f9e51d3d8aee3a4d912888b0ca9f3fbc83ddaeb7a89ec",
+    "runner_output": "runs/iteration887-inventory-ui/harness-stdout.log",
+    "runner_output_sha256": "7cf679ed0f74ba42b86e629525fd3d3045b892d42bc3cf6d054aecfd14f97f90",
+    "launch_manifest": "runs/20261013T194349.604792Z-input-ed6842f2/manifest.json",
+    "launch_manifest_sha256": "a959312bddf4100b851818d8cb05b7d7a5f3323e9e89256f05dc00c38b26cac0",
+    "owned_game": {
+      "pid": 15608,
+      "hwnd": 264068,
+      "executable": "runtime/disposable/work/game/GoldenLand.exe",
+      "client_dll_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+    },
+    "input": "The known 15-DRAG Kotar route was used as setup. DRAG@300:553 was withheld until the farewell screenshot matched its known open-state reference. After the exact reward-notification gate passed, HOVER@35:650 was captured and matched the known inventory tooltip; only then a single move-and-hold click at (35,650) was sent.",
+    "screenshot_gates": {
+      "farewell_open": {
+        "expected": "Kotar farewell phrase and visible '1. Прощайте.' row",
+        "region": [230, 520, 700, 575],
+        "dialogue_open": true,
+        "mean_abs_luma": 0.0,
+        "accepted": true
+      },
+      "item_notification": {
+        "expected": "Получен предмет: Браслет Алдана",
+        "region": [200, 700, 500, 717],
+        "positive_reference_error": 0.0,
+        "same-scene_blank_control_error": 14.802941176470588,
+        "accepted": true
+      },
+      "inventory_hud_tooltip": {
+        "expected": "Инвентарь [I]",
+        "region": [0, 570, 195, 630],
+        "tooltip_reference_error": 0.0,
+        "pre-hover_no-tooltip_error": 102.95239316239316,
+        "accepted": true
+      }
+    },
+    "inventory_panel_screenshot": {
+      "path": "runs/iteration887-inventory-ui/screenshots/inventory-panel-after-click.png",
+      "sha256": "4d979022b1bc5e124f2a97724b3892e64a452b4e7cfae19f2809a9bebc611544",
+      "dimensions": [1024, 768],
+      "visual_observation": "Native character statistics sheet with lower item strip. The first populated visible cell shows the 1000-coin stack; the adjacent populated cell shows a small gold loop/ring/bracelet-shaped icon. The item name is not printed in this panel screenshot."
+    },
+    "reward_screenshot": {
+      "path": "runs/iteration887-inventory-ui/screenshots/reward-notification-after-reply.png",
+      "sha256": "aef03fbe773882037484e50b2749d712fa1a0d1dcf8f4eab4f796dabb6e1acbe"
+    },
+    "harness": {
+      "return_code": 0,
+      "status": "COMPLETED",
+      "route_drags_intercepted": 15,
+      "external_writes": false,
+      "disposable_reset_before_and_after": true,
+      "base_work_hashes_match": true,
+      "hkcu_restored": true,
+      "cleanup_errors": []
+    },
+    "post_run_process_check": [],
+    "saved_game_written": false,
+    "memory_snapshot_after_panel_open": false
+  },
+  "port_audit": {
+    "prior_audit": "evidence/product-iteration-886.json",
+    "result": "The existing strict dialogue evaluator still rejects command 0x05000004 and there is no integrated current-item owner state or command-to-character-panel consumer. replay/item_catalog.py resolves template art only; the inventory viewer is static PORT_ONLY content. No disconnected item grant or screenshot playback was added.",
+    "new_production_code": "NONE",
+    "new_permanent_tests": "NONE"
+  },
+  "implementation_decision": {
+    "decision": "Do not add a production item-state helper or static row. Native UI behavior is now observed, but the runnable port lacks the integrated command, owner-state, and character-panel consumer needed to calculate this row from dialogue execution.",
+    "fidelity_boundary": "The new panel screenshot is a fresh same-route runtime observation, but no same-process memory snapshot linked the visible second populated cell to numeric owner slot1/ref1019. The prior Iteration885 owner delta remains a reply-interval observation, not proof of persistence or a runtime instruction trace. The acquired name came from a separate notification, not the panel cell. The icon was visually described but not matched pixel-by-pixel to the item asset."
+  },
+  "verification": {
+    "offline_controls": "Positive-vs-blank image comparisons reproduced before launch: notification crop mean luma difference 14.8029; inventory-tooltip crop difference from its no-tooltip frame 104.9721. The new-run positive gates both accepted with positive-reference error 0.0.",
+    "runtime": "The established native harness completed with code 0 and screenshot gates passed for the farewell, item notification, and inventory tooltip. The native character sheet is directly visible in the saved screenshot; its presentation is not inferred from sampled-pixel or changed-pixel statistics.",
+    "asset_control": "python replay/item_catalog.py completed its existing self-check for template ID1019 and the QST_1_0_51 icon path; ownership/slot presentation remains outside that module's contract.",
+    "cleanup": "The runner reports external_writes=false, work reset/base hashes matched, HKCU restored, and no cleanup errors. A process_rows post-run check found no GoldenLand.exe or dxwnd.exe."
+  },
+  "limits": [
+    "No same-process owner snapshot after opening the character sheet; the native row icon to Iteration885 owner slot1/ref1019 relation is not directly joined.",
+    "The item cell showed no name; the only observed item name is the acquisition notification 'Браслет Алдана'.",
+    "The exact icon image was not compared pixel-by-pixel against items/res/t_quest_item/qst_1_0_51.bmp.",
+    "No saved-game persistence or reload behavior was tested; runtime state was disposable and reset.",
+    "The port still lacks a general dialogue-command consumer/current-item owner state; no production behavior was added."
+  ],
+  "next": "Iteration888 — Resolve the visible item-cell contract: repeat the established reward route only as setup, open the screenshot-confirmed native character sheet, then hover the visually identified adjacent item cell to test whether its tooltip reports 'Браслет Алдана' and to bind the visible cell to the asset. Use screenshot content gates and the actual screenshot rather than assuming 55px geometry or equating screen position with owner slot1. Then reassess whether the recovered command/owner/presentation contract can be integrated in the strict dialogue-driven playable path; do not add a detached inventory model or playback-only row.",
+  "state_integrity": {
+    "unrelated_worktree_changes_preserved": true,
+    "protected_roots_modified": false
+  }
+}

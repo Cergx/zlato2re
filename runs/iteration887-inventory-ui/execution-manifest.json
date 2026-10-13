@@ -1,0 +1,64 @@
+{
+  "iteration": 887,
+  "purpose": "one screenshot-gated native UI-consumption probe after the established Kotar item-reward route",
+  "outer_execution": {
+    "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+    "script": "C:\\re\\zlato2re\\runs\\iteration887-inventory-ui\\observe.py",
+    "cwd": "C:\\re\\zlato2re",
+    "launcher": "functions.bash invokes this project-local Python script; the established harness launches DxWnd with shell=False",
+    "timeout_seconds": 600,
+    "output_cap_bytes": 1048576
+  },
+  "project_root": "C:\\re\\zlato2re",
+  "run_output": "C:\\re\\zlato2re\\runs\\iteration887-inventory-ui",
+  "protected_roots_read_only": [
+    "C:\\re\\zlato2game",
+    "C:\\re\\dxwnd",
+    "C:\\re\\zlato2legacy"
+  ],
+  "runtime_work": "C:\\re\\zlato2re\\runtime\\disposable\\work",
+  "runtime_baseline": "C:\\re\\zlato2re\\runtime\\disposable\\base",
+  "harness_argv": [
+    "C:\\re\\zlato2re\\tools\\_native_menu_input.py",
+    "--steps",
+    "DRAG@768:147,DRAG@847:724,DRAG@255:573,DRAG@255:695,DRAG@753:700,DRAG@753:700,DRAG@753:700,DRAG@255:695,DRAG@300:685,DRAG@300:635,DRAG@753:700,DRAG@753:700,DRAG@753:700,DRAG@300:685,DRAG@300:553",
+    "--wait-seconds",
+    "150",
+    "--settle-seconds",
+    "2.5",
+    "--hover-seconds",
+    "0.8",
+    "--menu-colors",
+    "1800"
+  ],
+  "harness_cwd": "C:\\re\\zlato2re",
+  "harness_shell": false,
+  "harness_process_launch": "tools._native_menu_input.main() invokes the existing proven DxWnd subprocess with shell=False and exact validated runtime-work executable path",
+  "input_sequence": [
+    "DRAG@768:147",
+    "DRAG@847:724",
+    "DRAG@255:573",
+    "DRAG@255:695",
+    "DRAG@753:700",
+    "DRAG@753:700",
+    "DRAG@753:700",
+    "DRAG@255:695",
+    "DRAG@300:685",
+    "DRAG@300:635",
+    "DRAG@753:700",
+    "DRAG@753:700",
+    "DRAG@753:700",
+    "DRAG@300:685",
+    "DRAG@300:553",
+    "HOVER@35:650 after the screenshot-confirmed reward",
+    "DRAG@35:650 after the screenshot-confirmed inventory tooltip"
+  ],
+  "state_gate": "Before each new input, require screenshot content to match the established open farewell, exact Aldan bracelet reward notification, and exact prior inventory HUD tooltip regions.",
+  "reference_hashes": {
+    "farewell-open": "5893e9c1cdb8a88989d8e03a9bb9dc07133869aa338090297eb57d61603df7a9",
+    "reward-notification": "0b9be3e3ab05bf4aa4978df3942236d6ec055419b5f510a43cc20ef52ca67b3a",
+    "notification-blank": "d58edbb987ccbe62307f3192b47649618aab6d2b8f29fb559ef47c7f481de32d",
+    "inventory-tooltip": "f8db322bd31d781af22aee187875d98e788826ee86407991ee395ca76bbd1fef"
+  },
+  "scope": "No keyboard input, no save, no code instrumentation; one inventory HUD click only after the identical item-reward route."
+}
