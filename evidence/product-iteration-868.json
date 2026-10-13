@@ -1,0 +1,65 @@
+{
+  "iteration": 868,
+  "title": "Trace of queued Server target-interaction action 0x11",
+  "status": "STATIC_PATH_NARROWED; NO_EXECUTABLE_GAMEPLAY_CHANGE",
+  "missing_gameplay_contract": "Does a selected-target queue action 0x11 directly provide or open a dialogue key for P551, or does it only enter a Server-side actor action/state handler?",
+  "why_this_investigation_can_resolve_it": "Iteration 813 already recovered that the ordinary selector-2, zero-world-mode path queues action 0x11 and that the consumer dispatches a type-2 actor through virtual slot +0x34. Following that exact dispatch and action through the existing full Server disassembly can show whether the synchronous path contains an explicit OpenDialog call or forwards a dialogue key, without repeating corpus scans.",
+  "method": "Read-only trace of the prior selector/queue evidence into the concrete Server virtual method and its action-0x11 branch. No new broad inventory, runtime launch, or speculative symbol renaming.",
+  "findings": [
+    {
+      "contract": "queue consumer dispatch",
+      "result": "Iteration 813 records the queued action being dispatched to the type-2 actor virtual method at vtable slot +0x34, FUN_14017798.",
+      "evidence": "evidence/product-iteration-813.json"
+    },
+    {
+      "contract": "action 0x11 forwarding",
+      "result": "FUN_14017798 handles action values 8 through 11 on a dedicated branch; action 0x11 (decimal 17) instead reaches the call to FUN_14021bc8, forwarding the action and arguments.",
+      "evidence": "evidence/native-server-full-disassembly-20260916.txt:29902-30014"
+    },
+    {
+      "contract": "current-state gate and action-0x11 path",
+      "result": "FUN_14021bc8 first checks this+0x168. If that value is 0x0e, the function takes an early return. Otherwise action 0x11 satisfies the >0x10 branch and reaches the common path which reads this+0x5f0; when nonzero it may call FUN_140053f8 with the current index, string VA 0x1408f358, and that field, then returns 1. The disassembly does not show an explicit direct OpenDialog call or an explicit dialogue key argument on this path.",
+      "evidence": "evidence/native-server-full-disassembly-20260916.txt:42150-42160,42500-42518"
+    },
+    {
+      "contract": "interpretation limit",
+      "result": "The action-0x11 synchronous path is narrowed to a state/action handler; it is not evidence that an actual P551 dialogue was opened. The meaning of this+0x5f0, the helper FUN_140053f8, indirect/later event effects, and the current actor's dialogue context remain unknown.",
+      "evidence": "evidence/native-server-full-disassembly-20260916.txt:42150-42160,42500-42518"
+    }
+  ],
+  "uncertainty_reduced": [
+    "Whether queue action 0x11 is itself forwarded as an explicit dialogue key or directly calls OpenDialog: this path does neither in the inspected synchronous branch.",
+    "The action's immediate dispatch route: queue consumer -> type-2 virtual +0x34/FUN_14017798 -> FUN_14021bc8, subject to the existing this+0x168 == 0x0e early-return gate."
+  ],
+  "implementation_decision": "No executable behavior can be integrated from this trace alone. It does not identify the P551 object/entry, a dialogue key, the route to L10_1, or a live invocation state. Do not manufacture a dialogue from the action code.",
+  "new_executable_gameplay_behavior": [],
+  "verification": {
+    "source_lines_read": [
+      "evidence/product-iteration-813.json: queue/type-2 dispatch evidence",
+      "evidence/native-server-full-disassembly-20260916.txt:29902-30014",
+      "evidence/native-server-full-disassembly-20260916.txt:42150-42160",
+      "evidence/native-server-full-disassembly-20260916.txt:42500-42518"
+    ],
+    "runtime_experiment": false,
+    "ghidra_execution": false,
+    "game_or_instrumentation_started": false,
+    "checks": [
+      "Confirmed action 0x11 is forwarded from FUN_14017798 to FUN_14021bc8.",
+      "Confirmed the state-0x0e early-return guard before interpreting the non-0x0e action path.",
+      "Confirmed the inspected path has no direct OpenDialog call and no explicit dialogue-key parameter; helper and indirect/later behavior are unresolved."
+    ]
+  },
+  "limits": [
+    "P551 actual graph entry, target identity, dialogue key, LastPhrase/LastAnswer, and native invocation state are not established.",
+    "The semantics of actor+0x5f0, FUN_140053f8, string VA 0x1408f358, and any downstream or indirect dialogue effect are not established.",
+    "The native route to L10_1 remains unobserved; no archive literal scan was repeated."
+  ],
+  "runtime_effects": {
+    "native_game_process_started": false,
+    "ghidra_process_started": false,
+    "instrumentation_changed": false,
+    "owned_processes_to_clean": [],
+    "cleanup": "No runtime processes or instrumentation were started by this milestone."
+  },
+  "next_step": "Iteration 869: use the proven disposable slot-0 gameplay harness and screenshot-content gates to recover the native route from current gameplay toward L10_1/P551. Only interact with a target after visible screen identity is linked to the live Client-selected actor and Server key; capture dialogue state during loading/interaction. If no grounded route emerges after two materially distinct travel attempts, pivot to the live generic interaction path rather than repeating archive scans or assuming action 0x11 is dialogue."
+}

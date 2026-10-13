@@ -15305,5 +15305,20 @@
     "not_claimed": "This excludes only literal target-name links in level .scr and L10_1 among configured save BT_INFO area keys. Engine interaction, aliases, binary placement data and the actual P551 native invocation remain unknown. No evaluator invocation or gameplay behavior.",
     "query": "runs/iteration867-invocation-context/probe.py: exit 0; all 570 script payloads extracted; positive control fired; all source PAK/save hashes unchanged.",
     "product_evidence": "evidence/product-iteration-867.json"
+  },
+  "ITERATION868_ACTION11_TYPE2_HANDLER": {
+    "iteration": 868,
+    "title": "Queued Server target-interaction action 0x11 reaches a type-2 state/action handler, not a direct dialogue-key call",
+    "claim_status": "STATIC_PATH_NARROWED; NO_EXECUTABLE_GAMEPLAY_CHANGE",
+    "contract": "Iteration 813 establishes selector-2 queue action 0x11 and type-2 vtable+0x34 dispatch to FUN_14017798. For action 0x11, FUN_14017798 forwards to FUN_14021bc8. Subject to the this+0x168 != 0x0e guard, action 0x11 reaches the >0x10 path, reads this+0x5f0 and may call FUN_140053f8 with index/string VA 0x1408f358/that field. This inspected synchronous path contains no direct OpenDialog call and no explicit dialogue-key argument.",
+    "uncertainty_reduced": "Action 0x11 is not itself shown as the dialogue key or direct OpenDialog call. Whether +0x5f0/helper behavior or subsequent indirect events open dialogue remains unknown.",
+    "source_files": [
+      "evidence/product-iteration-813.json",
+      "evidence/native-server-full-disassembly-20260916.txt:29902-30014",
+      "evidence/native-server-full-disassembly-20260916.txt:42150-42160",
+      "evidence/native-server-full-disassembly-20260916.txt:42500-42518"
+    ],
+    "implementation": "None; P551 graph entry, key, live state, L10_1 route unresolved.",
+    "runtime": "Read-only static trace; no native game, Ghidra, or instrumentation started."
   }
 }
