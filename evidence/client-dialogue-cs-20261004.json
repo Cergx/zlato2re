@@ -15499,5 +15499,18 @@
     "product_evidence": "evidence/product-iteration-875.json",
     "finding": "Client diary tab value 0 dispatches FUN_1207fe10, which reads host API +0x44 imported as DAT_12110bbc; the host initializes that pointer from sdb\\diary\\single_quest_lit.sdb. Table keys 482/483 map to the screenshot title/body and script references road/road_1.",
     "limits": "Row state producer, date, runtime key sample, and baseline-versus-Kotar insertion remain unknown; no production behavior changed."
+  },
+  "NATIVE_ITERATION876_CLIENT_DIARY_TAB0_RECORD_INGESTION": {
+    "iteration": 876,
+    "status": "CLIENT_RECEIVER_MAP_AND_TAB0_MEMBERSHIP_PATH_RECOVERED; SERVER_HANDOFF_UNPROVEN",
+    "product_evidence": "evidence/product-iteration-876.json",
+    "finding": "Client FUN_120806bc ingests 0x58-byte records into a map-like structure at diary object+0x1d8 keyed by incoming dword0; FUN_1207fe10 enumerates that structure for tab-0 rows. The Server queue records from Iteration803 are stride/key compatible, but no direct producer or handoff joins them to the Client callback.",
+    "implementation": "No production gameplay change; no producer join means synthesizing row membership would invent semantics. Pivot to the opening L1_3 movement contract in Iteration877; do not revisit RL_5 movement.",
+    "verification": "Read-only Ghidra MCP decompilation/xrefs in Client.dll; cross-checked against Iterations840, 841, 803, 875. No runtime launch or instrumentation.",
+    "state_integrity": {
+      "recorded_at_iteration": 876,
+      "state_max_lesson": 133,
+      "state_lesson_count": 132
+    }
   }
 }

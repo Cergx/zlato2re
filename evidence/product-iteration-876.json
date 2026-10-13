@@ -1,0 +1,70 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 876,
+  "title": "Trace Client diary row-record ingestion",
+  "status": "CLIENT_TAB0_RECORD_MAP_INGESTION_RECOVERED; SERVER_BT_DIARY_JOIN_UNKNOWN; PIVOTED",
+  "missing_gameplay_contract": "Determine what populates the Client diary object's tab-0 record set used by FUN_1207fe10, and whether native Server DAT_14088E04/BT_DIARY records feed the visible row membership.",
+  "why_this_investigation_can_resolve_it": "The localized tab-0 provider and native row text keys were pinned in Iteration875, while Server quest commands already have a measured pending-record writer. A focused read-only trace of the Client batch consumer, its per-record handler, the tab-0 row builder, and the existing Server record layout can recover the receiving-side field and visibility contract and test whether it is directly joined to the Server queue.",
+  "derived_from": [
+    "evidence/product-iteration-875.json",
+    "evidence/product-iteration-840.json",
+    "evidence/product-iteration-841.json",
+    "evidence/product-iteration-803.json",
+    "evidence/product-iteration-801.json",
+    "docs/GHIDRA_MCP.md"
+  ],
+  "query_scope": {
+    "program": "Client.dll",
+    "analysis": "Read-only Ghidra MCP queries against the already-open Client.dll only; explicit program argument on every query. No analysis project opened or modified.",
+    "functions": [
+      "FUN_12081a8c (diary receiver initialization)",
+      "FUN_1208051c (tab selection dispatch)",
+      "FUN_1207fe10 (tab-0 row builder)",
+      "FUN_120806bc (per-record state receiver)",
+      "FUN_120caac0 (Client global object allocation)",
+      "FUN_120813b4 (batch loop, reused from Iteration840)"
+    ],
+    "data_queries": [
+      "xrefs to DAT_12110ba0",
+      "xrefs to FUN_1207fe10",
+      "xrefs to FUN_12003a1c (generic keyed-map lookup)",
+      "read of 0x121298c8 (not used for semantic conclusions)"
+    ]
+  },
+  "recovered_client_contract": {
+    "receiver_object": "FUN_120caac0 allocates a 0x9e0-byte object, calls FUN_12081a8c, and stores it at DAT_12110ba0. FUN_12081a8c initializes a map-like container at object+0x1d8 via FUN_12003a6c.",
+    "batch_entry": "Existing Iteration840 evidence identifies a pointer-table wrapper at 0x120c6f68 that calls FUN_120813b4 with DAT_12110ba0 as receiver; FUN_120813b4 calls FUN_120806bc once per supplied record and advances by 0x58 bytes.",
+    "record_receiver": "FUN_120806bc reads incoming dword0 as a key in this+0x1d8 using FUN_12003600/FUN_12003a1c. For an absent key it requests 0x580 bytes, copies 22 dwords (0x58 bytes) from the input, updates index/bitmap storage at this+0x1e0..0x1ec, and inserts through FUN_120037c0. For an existing key, dword1==0xffffffff selects an update path; otherwise the handler searches/appends a subordinate 0x58-byte record by dword1. These offsets and branch conditions are structural only; no gameplay field names are assigned.",
+    "tab0_consumer": "FUN_1208051c dispatches selected tab 0 to FUN_1207fe10. The builder enumerates the same map at this+0x1d8; it considers only entries whose record dword3 (offset+0x0c) is nonzero, partitions through dword2 (offset+0x08), and uses dword4 (offset+0x10) as a bounded index/bitmap selector. It then requests localized text through the separate DAT_12110bbc provider at vtable+0x28. This establishes a Client-side record-to-list path, not the upstream source.",
+    "row_text_anchor": "Iteration875 crosswalk remains: localized keys 482/483 match the visible title/body and the script references road/road_1. The actual runtime key for the screenshot row was not sampled."
+  },
+  "server_comparison": {
+    "server_facts": "Iteration803 recovered 0x58-byte pending records for RS_StorylineQuestEnable(road) with leading dwords [482, -1, 0, 1], and RS_StageEnable(road, road_1) with leading dwords [482, 483, 0], stored through Server manager DAT_14088E04 and serialized as BT_DIARY.",
+    "compatibility": "The Client handler consumes 0x58-byte records and uses dword0 as its map key and dword1 as a branch/subrecord key. The Server writer's stride and leading key values are structurally compatible with the Client receiver; key 482 also matches the localized title anchor.",
+    "join_result": "No byte-level dataflow, caller, shared buffer, or host callback binding was recovered between Server DAT_14088E04/BT_DIARY and the Client callback table/batch receiver. Iteration841 already bounded the direct GetClientAPI check: the table at 0x12133310 is not directly returned in that 0x58-byte table and its consumer remains unidentified. Matching stride, key, and fields are compatibility/correlation, not a Server-to-Client join."
+  },
+  "uncertainty_reduced": "Client-side row membership is now tied to a concrete 0x58-byte batch receiver and a keyed map/bitmap that FUN_1207fe10 enumerates. This narrows the missing link from an unspecified diary state source to the upstream producer/binding of the Client record batch. The Client receiver layout is compatible with the previously recovered Server quest records, but their relationship remains unknown.",
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "reason": "The receiving-side record and visibility gates are not enough to calculate an actual quest row: no producer connects Server DAT_14088E04/BT_DIARY to the Client batch, and no runtime row-to-key sample exists. Synthesizing the 482 row from the script or adding a guessed date/visibility record would invent behavior. No parser/inspector was added.",
+    "pivot": "The bounded Client trace produced no Server join. The diary metadata branch is not extended; Iteration877 switches to the distinct opening L1_3 movement behavior, leaving the RL_5 movement contract from Iterations755-759 untouched."
+  },
+  "verification": {
+    "static": "Ghidra MCP xrefs/decompilations of FUN_120caac0, FUN_12081a8c, FUN_1208051c, FUN_1207fe10, and FUN_120806bc, plus explicit-program xrefs for DAT_12110ba0, FUN_1207fe10, and FUN_12003a1c. Existing Iterations840/841/803 provide the batch boundary, bounded API-table result, and independent Server writer contract.",
+    "runtime": "No GoldenLand/DXWnd process, screenshot, input, debugger, memory read, or instrumentation was used. No owned process cleanup was needed.",
+    "production_tests": "No production code changed; no gameplay test was added or run. Evidence validator and JSON checks are the only closeout checks."
+  },
+  "remaining_limits": [
+    "The upstream producer and handoff for the Client 0x58-byte diary batch remain unidentified.",
+    "No direct relation to Server DAT_14088E04/BT_DIARY is proven; byte-stride/key compatibility is not identity.",
+    "The exact runtime row key, displayed date source, description-key selection, and baseline-versus-Kotar membership remain unobserved.",
+    "No native quest progression or runnable diary behavior was implemented."
+  ],
+  "next_milestone": "Iteration877 — recover the opening L1_3 click-to-move contract, distinct from the already completed slot1/RL_5 movement work. Use the existing disposable gameplay harness and screenshot/foreground gates to sample player and camera state around one safe ground click in L1_3. Extend the runnable movement behavior only if the native delta/target contract is supported; do not infer travel or actor identity from pixel change alone.",
+  "state_integrity": {
+    "recorded_at_iteration": 876,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
