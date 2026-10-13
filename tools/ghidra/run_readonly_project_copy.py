@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import os
@@ -16,11 +17,23 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from automation.host_paths import assert_writable_target, resolve_host_path
 
+parser = argparse.ArgumentParser()
+parser.add_argument("--run-id", default="iteration862-tooling-recovery")
+parser.add_argument("--address", default="0x14031B64")
+parser.add_argument("--offline-verify-original-logs", action="store_true")
+parser.add_argument("--finalize-existing", action="store_true")
+args = parser.parse_args()
+if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", args.run_id):
+    raise SystemExit("unsafe run id")
+if not re.fullmatch(r"0x[0-9A-Fa-f]{8,16}", args.address):
+    raise SystemExit("address must be a bounded hexadecimal VA")
+
 PROJECT_NAME = "srv_p3"
-CONTROL_ADDRESS = "0x14031B64"
+QUERY_ADDRESS = args.address
 TIMEOUT_SECONDS = 180
 MAX_OUTPUT_BYTES = 2 * 1024 * 1024
-RUN_DIR = ROOT / "runs" / "iteration862-tooling-recovery"
+RUN_DIR = ROOT / "runs" / args.run_id
+MANIFEST_PATH = RUN_DIR / "run-manifest.json"
 
 
 def positive_control_matches(address: str, logs: list[Path]) -> list[str]:
@@ -128,28 +141,34 @@ def reject_path(path: Path) -> None:
     if re.search(r"(?i)(?:ghidra_proj[\\/]){2,}", rendered):
         raise RuntimeError(f"repeated ghidra_proj segment rejected: {rendered}")
 
-if "--offline-verify-original-logs" in sys.argv:
+if args.offline_verify_original_logs:
     paths = [
         RUN_DIR / "query-console.log",
         RUN_DIR / "query-ghidra.log",
         RUN_DIR / "query-script.log",
     ]
-    matches = positive_control_matches(CONTROL_ADDRESS, paths)
+    matches = positive_control_matches(QUERY_ADDRESS, paths)
     print(json.dumps({"positive_control_found": bool(matches), "matched_logs": matches}, sort_keys=True))
     raise SystemExit(0 if matches else 1)
 
-if "--finalize-existing" in sys.argv:
+if args.finalize_existing:
     copy_root = RUN_DIR / "disposable-server-project"
     copy_rep = copy_root / f"{PROJECT_NAME}.rep"
-    manifest_path = RUN_DIR / "disposable-run-manifest.json"
+    manifest_path = RUN_DIR / "run-manifest.json"
+    if not manifest_path.is_file():
+        manifest_path = RUN_DIR / "disposable-run-manifest.json"
     manifest: dict[str, Any] = json.loads(manifest_path.read_text(encoding="utf-8"))
     logs = [Path(path) for path in manifest["logs"]]
     console, stderr, ghidra_log, script_log = logs
-    before = manifest["disposable_project_per_file_sha256_before_query"]
+    address = str(manifest.get("query_address", manifest.get("positive_control_address", QUERY_ADDRESS)))
+    before = manifest.get(
+        "disposable_project_per_file_sha256_before_query",
+        manifest.get("disposable_project_per_file_sha256_before", {}),
+    )
     after = project_hashes(copy_root, PROJECT_NAME)
-    content_unchanged = before == after
+    content_unchanged = bool(before) and before == after
     logs_stable = stable_logs(logs)
-    matches = positive_control_matches(CONTROL_ADDRESS, [console, ghidra_log, script_log])
+    matches = positive_control_matches(address, [console, ghidra_log, script_log])
     console_text = console.read_text(encoding="utf-8", errors="replace").casefold()
     read_only_log = "processing read-only project file: /server.dll" in console_text
     copy_locks = [copy_root / f"{PROJECT_NAME}.lock", *copy_rep.rglob("*.lock")]
@@ -159,14 +178,13 @@ if "--finalize-existing" in sys.argv:
     processes_after = process_rows_for_copy(copy_root)
     cleanup_verified = not processes_after and not any(path.exists() for path in copy_locks)
     output_bytes = sum(path.stat().st_size for path in logs if path.exists())
+    return_code = manifest.get("headless_return_code")
     runner_verified = (
-        logs_stable and bool(matches) and read_only_log and content_unchanged and cleanup_verified
+        return_code == 0 and logs_stable and bool(matches) and read_only_log
+        and content_unchanged and cleanup_verified
     )
     manifest.update({
-        "status": "verified_output_and_content_integrity_exit_status_unknown" if runner_verified else "offline_verification_incomplete",
-        "runner_post_query_exception": "NameError: sha256_files was referenced instead of project_hashes",
-        "headless_return_code": None,
-        "headless_return_code_status": "not retained; runner failed during offline post-processing after the query returned",
+        "status": "passed" if runner_verified else "offline_verification_incomplete",
         "read_only_processing_log": read_only_log,
         "logs_stable": logs_stable,
         "output_bytes": output_bytes,
@@ -187,11 +205,10 @@ if "--finalize-existing" in sys.argv:
         "positive_control_found": bool(matches),
         "content_unchanged": content_unchanged,
         "cleanup_verified": cleanup_verified,
-        "headless_return_code": None,
+        "headless_return_code": return_code,
         "manifest": str(manifest_path),
     }, sort_keys=True))
     raise SystemExit(0 if runner_verified else 1)
-
 
 assert_writable_target(RUN_DIR)
 RUN_DIR.mkdir(parents=True, exist_ok=True)
@@ -223,25 +240,25 @@ copy_hashes_before = project_hashes(copy_root, PROJECT_NAME)
 if source_hashes_before != copy_hashes_before:
     raise SystemExit("project copy does not match source content; refusing query")
 
-console = RUN_DIR / "disposable-console.log"
-stderr = RUN_DIR / "disposable-stderr.log"
-ghidra_log = RUN_DIR / "disposable-ghidra.log"
-script_log = RUN_DIR / "disposable-script.log"
+console = RUN_DIR / "query-console.log"
+stderr = RUN_DIR / "query-stderr.log"
+ghidra_log = RUN_DIR / "query-ghidra.log"
+script_log = RUN_DIR / "query-script.log"
 logs = [console, stderr, ghidra_log, script_log]
 argv = [
     str(headless), str(copy_root), PROJECT_NAME,
     "-process", "Server.dll", "-readOnly", "-noanalysis",
     "-scriptPath", str(script_dir),
-    "-postScript", "DispatchDump.java", CONTROL_ADDRESS,
+    "-postScript", "DispatchDump.java", QUERY_ADDRESS,
     "-scriptlog", str(script_log), "-log", str(ghidra_log),
 ]
 for argument in argv:
     if len(argument) > 240 or ".." in Path(argument).parts:
         raise SystemExit(f"unsafe command argument rejected: {argument}")
-if sum(argument.lower().count("ghidra_proj") for argument in argv) != 0:
-    raise SystemExit("unexpected original project path in disposable command")
+if any(re.search(r"(?i)(?:ghidra_proj[\\/]){2,}", argument) for argument in argv):
+    raise SystemExit("repeated ghidra_proj segment in command arguments")
 
-manifest_path = RUN_DIR / "disposable-run-manifest.json"
+manifest_path = MANIFEST_PATH
 manifest: dict[str, Any] = {
     "status": "prepared",
     "prepared_utc": datetime.now(timezone.utc).isoformat(),
@@ -253,7 +270,7 @@ manifest: dict[str, Any] = {
     "project_file": str(copy_gpr),
     "program": "Server.dll",
     "script": str(script_file),
-    "positive_control_address": CONTROL_ADDRESS,
+    "query_address": QUERY_ADDRESS,
     "argv": argv,
     "shell": False,
     "project_read_only": True,
@@ -262,7 +279,7 @@ manifest: dict[str, Any] = {
     "logs": [str(path) for path in logs],
     "source_project_per_file_sha256_before_copy": source_hashes_before,
     "disposable_project_per_file_sha256_before_query": copy_hashes_before,
-    "source_locks_before_copy": [],
+    "source_locks_before_copy": [str(lock) for lock in source_locks if lock.exists()],
 }
 store_manifest(manifest_path, manifest)
 
@@ -303,10 +320,42 @@ except Exception as exc:
         proc.wait(timeout=10)
     status = "failed"
 
+# Durably record the headless result before any output inspection or project hashing.
 return_code = proc.returncode if proc is not None else None
+manifest.update({
+    "status": "headless_exited",
+    "headless_return_code": return_code,
+    "headless_exited_utc": datetime.now(timezone.utc).isoformat(),
+    "headless_status_before_verification": status,
+    "headless_reason_before_verification": reason,
+    "logs": [str(path) for path in logs],
+})
+store_manifest(manifest_path, manifest)
+
+# Persist query verification independently so a later hash/cleanup failure cannot
+# erase the exit code, log paths, or whether the requested function was observed.
 logs_stable = stable_logs(logs)
 output_bytes = sum(path.stat().st_size for path in logs if path.exists())
-positive_matches = positive_control_matches(CONTROL_ADDRESS, [console, ghidra_log, script_log])
+positive_matches = positive_control_matches(QUERY_ADDRESS, [console, ghidra_log, script_log])
+console_text = console.read_text(encoding="utf-8", errors="replace").casefold()
+read_only_log = "processing read-only project file: /server.dll" in console_text
+query_verified = (
+    status == "completed" and return_code == 0 and logs_stable
+    and bool(positive_matches) and read_only_log
+)
+manifest.update({
+    "query_verifier_success": query_verified,
+    "query_verifier_result": {
+        "headless_return_code_zero": return_code == 0,
+        "logs_stable": logs_stable,
+        "positive_control_found": bool(positive_matches),
+        "positive_control_observed_in": positive_matches,
+        "read_only_processing_log": read_only_log,
+    },
+    "output_bytes": output_bytes,
+})
+store_manifest(manifest_path, manifest)
+
 hashes_after = project_hashes(copy_root, PROJECT_NAME)
 content_unchanged = copy_hashes_before == hashes_after
 copy_locks = [copy_root / f"{PROJECT_NAME}.lock", *copy_rep.rglob("*.lock")]
@@ -314,12 +363,13 @@ process_rows_before_cleanup = process_rows_for_copy(copy_root)
 if process_rows_before_cleanup:
     terminate_owned_rows(process_rows_before_cleanup)
 process_rows_after_cleanup = process_rows_for_copy(copy_root)
-cleanup_verified = not process_rows_after_cleanup
+cleanup_verified = not process_rows_after_cleanup and not any(path.exists() for path in copy_locks)
 
-if (status == "completed" and return_code == 0 and logs_stable and positive_matches
-        and content_unchanged and cleanup_verified):
+if query_verified and content_unchanged and cleanup_verified:
     status = "passed"
-    reason = "read-only positive control found; disposable project content hashes unchanged"
+    reason = "read-only query marker found; disposable project per-file hashes unchanged"
+elif not reason:
+    reason = "query, project content, or owned-process cleanup verification failed"
 manifest.update({
     "status": status,
     "headless_return_code": return_code,
@@ -335,13 +385,14 @@ manifest.update({
     "processes_matching_unique_copy_before_cleanup": process_rows_before_cleanup,
     "processes_matching_unique_copy_after_cleanup": process_rows_after_cleanup,
     "cleanup_verified": cleanup_verified,
-    "output_bytes": output_bytes,
+    "runner_verification_success": query_verified and content_unchanged and cleanup_verified,
     "reason": reason,
 })
 store_manifest(manifest_path, manifest)
 print(json.dumps({
     "status": status,
     "headless_return_code": return_code,
+    "query_verifier_success": query_verified,
     "positive_control_found": bool(positive_matches),
     "content_unchanged": content_unchanged,
     "cleanup_verified": cleanup_verified,

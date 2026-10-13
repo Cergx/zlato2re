@@ -1,0 +1,46 @@
+{
+  "iteration": 861,
+  "title": "Trace Server map-transition path against the staged entry callback",
+  "status": "PROVEN_STATIC_SERVER_MAP_TARGET_TO_LEVEL_PATH_CALL;_ENTRY_CALLBACK_INVOCATION_AND_LANDING_UNPROVEN",
+  "missing_gameplay_contract": "For the packaged L1_3 T11 edge calling WD_LoadArea('L1_2','L1_2_e_L1_3'), determine whether Server transition processing accepts the destination and invokes the entry-keyed per-client callback that can create or reposition the controlled/rendered player.",
+  "why_this_investigation_can_resolve_it": "Prior Iterations784, 843, 845, and 846 independently identified the host map-command route, exact T11 resource/index, target SEF entrance record, staged Server entry-key bytes, and FUN_14035368's matching key read. Decompiling the known Server provider +0x28 transition target can show how the native map string reaches the level-path loader and whether this transition function itself directly invokes the per-client callback, narrowing the remaining dispatch boundary without inventing landing semantics.",
+  "uncertainty_reduced": "The analyzed Server function at 0x14033214 (body 0x14033214..0x140334d4, 705 bytes), previously identified as provider vtable slot +0x28, copies its target string to object+0x2574 on the mode-zero path and directly calls FUN_140312c0(this,param_1) from two branches (call sites 0x1403334d and 0x14033397). This confirms that the native provider transition forwards the target string into the known Server level-path consumer. The decompiled body does not directly call FUN_14035368; however, subordinate calls and indirect dispatch remain possible, so this is not evidence that the per-client callback is absent or not invoked. The staged entry-key bytes at Server object+0x5f58 remain a distinct field and no transfer from that field to the transition string or to a rendered player was recovered.",
+  "contract_evidence": {
+    "trigger_and_target": "Existing evidence product-iteration-843.json: L1_3 T11 maps to trigger_11.csx; packaged tg_exit_L1_2 invokes WD_LoadArea('L1_2','L1_2_e_L1_3'). This invocation did not reparse the archive or re-execute the script.",
+    "entry_key_and_consumer": "Existing evidence product-iteration-846.json: FUN_1403ff1c stages the WD_LoadArea entry argument at Server object+0x5f58; FUN_14035368 reads the same key for points_entrance lookup. Exact callback timing and landing remain unproven.",
+    "map_transition": {
+      "function": "Server.dll FUN_14033214, identified in Iteration784 as provider vtable slot +0x28",
+      "analyzed_body": "0x14033214..0x140334d4, 705 bytes",
+      "mode_zero_behavior": "Copies the target string (length plus 260-byte character buffer) to this+0x2574. It calls FUN_140312c0(this,param_1) at 0x1403334d when FUN_140325fc returns zero, and also at 0x14033397 in the alternate DAT_1407fbc0+0x8c branch.",
+      "entry_callback": "No direct call to FUN_14035368 appears in this function's recovered decompilation. This does not refute indirect or subordinate dispatch, including calls in FUN_140312c0 or FUN_140311d8.",
+      "claim_limit": "Target-to-level-path forwarding is established; destination-load completion, per-client callback timing, player identity, Client transform, camera, occupancy, save persistence, and acceptance are not."
+    }
+  },
+  "verification": {
+    "runner_fix": "tools/ghidra/run_readonly_project_copy.py now writes headless_return_code and log paths to an fsync+replace manifest immediately after subprocess exit, before log verification/project hashing; it separately persists query_verifier_result before project hashing and cleanup. The query below retained exit code 0, logs, and positive-control result.",
+    "runner_command": "python tools/ghidra/run_readonly_project_copy.py --run-id iteration861-travel-handoff --address 0x14033214",
+    "manifest": "runs/iteration861-travel-handoff/run-manifest.json",
+    "logs": [
+      "runs/iteration861-travel-handoff/query-console.log",
+      "runs/iteration861-travel-handoff/query-stderr.log",
+      "runs/iteration861-travel-handoff/query-ghidra.log",
+      "runs/iteration861-travel-handoff/query-script.log"
+    ],
+    "query_result": "analyzeHeadless exited 0; exact ### FUNCTION 14033214 marker found in console, Ghidra, and script logs; read-only processing log present; logs stable; 22,300 bytes total; verifier success.",
+    "project_integrity": "Per-file SHA-256 map of the disposable Server project is identical before/after. Source srv_p3 had no locks before copying. No lock files or project-copy-matching processes remained after cleanup. The separate MCP backend PID 23772 was left untouched; it remained associated with cli_p, not this disposable copy.",
+    "runtime": "No GoldenLand/DXWnd launch, input, debugger, instrumentation, or native gameplay observation occurred.",
+    "code": "No production gameplay code changed; runner reliability improved."
+  },
+  "limits": [
+    "The original Iteration861 launcher failure and the earlier matcher discrepancy retain UNKNOWN historical causes; this query does not retroactively diagnose them.",
+    "The direct map-transition to level-path loader call does not prove transition completion or callback invocation.",
+    "No callback-to-controlled-Client-player identity, landing coordinates, camera placement, persistence, or executable native travel behavior was established.",
+    "No implementation or native runtime behavior was added."
+  ],
+  "next_milestone": "Iteration862 — inspect the known Server post-transition call FUN_140311d8 and adjacent loader/callback dispatch to determine whether the keyed per-client entry callback is invoked at load completion, explicitly preserving indirect-dispatch uncertainty. If no bounded static call path is recoverable, change method to a screenshot-gated native travel observation rather than extending address inventories.",
+  "artifacts": {
+    "runner_source": "tools/ghidra/run_readonly_project_copy.py",
+    "query_manifest": "runs/iteration861-travel-handoff/run-manifest.json",
+    "disposable_project": "runs/iteration861-travel-handoff/disposable-server-project"
+  }
+}
