@@ -1,0 +1,70 @@
+{
+  "iteration": 844,
+  "title": "Trace Client trigger-candidate bounds and separate map clipping from input dispatch",
+  "status": "PROVEN_INDIRECT_GEOMETRY_CALLER_AND_CELL_RELATIVE_BOUNDS; SCREEN_PROJECTION_AND_HOVER_DISPATCH_UNPROVEN",
+  "derived_from": [
+    "evidence/product-iteration-843.json",
+    "evidence/native-client-geometry-live-trace-20260916.json",
+    "evidence/native-client-tdsc-consumers-20260916.json",
+    "evidence/native-geometry-activation-checkpoint-20260916.json",
+    "evidence/native-lvl-binary-blocks.json",
+    "evidence/native-l1-3-exit-trigger-contract-20260915.json",
+    "evidence/native-client-kind20-registration-activation-20260915.json"
+  ],
+  "missing_gameplay_contract": "The L1_3 T11 exit is configured to run WD_LoadArea('L1_2','L1_2_e_L1_3') on hover, but native trigger coordinates, hover-event dispatch, keyed player landing, and actor persistence remain unavailable. Iteration843 joined TDSC trigger identity and descriptor extents; the open question here is whether the Client rectangle path consumes cursor/screen coordinates or map-object geometry and whether it delivers an input event.",
+  "why_this_investigation_can_resolve_it": "A bounded Ghidra call/dataflow trace of the actual indirect vtable caller, its tuple producer, its consumer, and a separate slot+0x10 caller distinguishes map/cell geometry from cursor dispatch without inferring meaning from the trigger asset dimensions. Existing runtime trace evidence provides the return address to correlate the indirect call; no new launch or input experiment is needed.",
+  "uncertainty_reduced": "The coordinate tuple supplied to Client.dll 0x120391F0 is formed from a context object's +0x18/+0x1c values and a selected packed map-cell/placement record. Its producer also normalizes the context values by 12 and 9 for cell-like fields and derives 24x18 tile-local coordinates in a separate map-render path. This bounds the geometry as placement/cell-relative data, not a directly-proven cursor point. The tuple's upstream +0x18/+0x1c writer remains unresolved, so screen, world, and camera origins cannot be distinguished. The consumer is an overlap/candidate collector: FUN_120C8E68 iterates objects, calls the +0x0c virtual geometry method with the tuple, and appends accepted objects to DAT_1211A930 while updating DAT_1211AB30. Its direct effects do not establish T11 hover or script dispatch.",
+  "recovered_contracts": {
+    "indirect_caller_and_prior_claim_correction": {
+      "program": "Client.dll loaded from runtime/disposable/base/game/Client.dll in Ghidra, image base 0x12000000.",
+      "call_site": "FUN_120C8E68 at 0x120C91C2 performs an indirect call through the object's vtable slot +0x0c; its return address is 0x120C91C5. The existing address-assumed native geometry trace recorded this return address for entry at 0x120391F0.",
+      "correction": "This supersedes product-iteration-843.json remaining limit saying no caller was resolved. The current static caller is indirect (so it is not a direct xref to 0x120391F0), but its slot and the prior runtime return-address correlation identify the caller path. The earlier sentence was too broad.",
+      "scope": "The native trace did not capture module base/image identity; it is runtime-correlated but address-assumed. Do not treat it as an independently identity-verified runtime target."
+    },
+    "tuple_producer": {
+      "functions": ["FUN_12037954 at 0x12037954", "FUN_120371D4 at 0x120371D4"],
+      "caller": "Ghidra xrefs to FUN_120371D4 resolve to FUN_12037954 at 0x12037A99.",
+      "coordinate_fields": "FUN_12037954 copies context +0x18/+0x1c to +0x404/+0x408 and computes cell-like fields using division by 12 and 9. FUN_120371D4 derives the tuple at +0x3f8 and adjacent words from those context values, selected-record u16 fields, and entries in the selected record's +0x14/+0x20 tables.",
+      "record_selection": "The selected-record pointer is loaded through object +0x2b4 from a provider/table indexed using object +0x24. The packed record fields and 8-byte entries have no verified semantic labels. The formulas establish relative geometry inputs, not an absolute screen/world projection."
+    },
+    "geometry_consumer": {
+      "function": "FUN_120C8E68 at 0x120C8E68",
+      "dataflow": "Passes context +0x3f8 to each eligible candidate object's vtable +0x0c method. Accepted object pointers are appended to DAT_1211A930; DAT_1211AB30 is updated as the count.",
+      "update_caller": "FUN_1203C7F0 calls FUN_120C8E68 at 0x1203C849 as part of a broader frame/update path.",
+      "dispatch_limit": "The retained Ghidra xrefs show the list base's append site and the count's debug-reporting read from FUN_120C29DC. This bounded xref check does not prove that no alias or indirect consumer exists; no hover event or WD_LoadArea edge was recovered."
+    },
+    "separate_vtable_plus_0x10_path": {
+      "functions": "FUN_1202C8AC calls FUN_1202F17C for tile/compositing work; FUN_1202F17C dispatches the object's separate vtable +0x10 method while processing map-cell origins scaled by 24x18 and clipped surfaces.",
+      "interpretation": "This demonstrates a non-input use of the +0x10 virtual method. Its name/slot must not be interpreted as a pointer activation or click solely from the slot number. The method is distinct from geometry slot +0x0c at 0x120391F0."
+    }
+  },
+  "implementation": {
+    "changed_gameplay_behavior": false,
+    "production_files_changed": [],
+    "test_files_changed": [],
+    "reason": "The trace narrows the geometry interface to placement/cell-relative candidate bounds and corrects the indirect caller, but it does not identify the source transform for context +0x18/+0x1c, prove cursor input, or join candidate collection to T11 OnHover/WD_LoadArea. Implementing a hit/hover behavior would invent the missing coordinate and dispatch contracts."
+  },
+  "verification": {
+    "static_trace": "Ghidra Client.dll decompilation/xrefs for FUN_12037954, FUN_120371D4, FUN_120C8E68, FUN_1203C7F0, FUN_1202C8AC, and FUN_1202F17C; indirect dispatch slots are kept distinct (+0x0c geometry versus +0x10 map-clipping path).",
+    "runtime_correlation": "Reused native-client-geometry-live-trace-20260916.json. It records the +0x0c method's caller return address but is explicitly address-assumed because module-base/image identity was not captured. No new runtime launch, input, breakpoint, or instrumentation was used.",
+    "evidence_validation": "python tools/validate_evidence.py — 1181 evidence files, 0 failures after Iteration844 state and ledger updates."
+  },
+  "cleanup": {
+    "instrumentation": "None used; no new breakpoints or hooks were installed.",
+    "owned_native_processes": "None started or attached during this milestone.",
+    "persistent_runtime_state": "No game or DXWnd runtime changes. Ghidra was read-only; no persistent runtime state required restoration."
+  },
+  "remaining_limits": [
+    "The writer and coordinate origin for context +0x18/+0x1c are unresolved; screen, map/world, and camera-space interpretations are not established.",
+    "No native pointer/cursor input to the geometry tuple is proven.",
+    "The candidate array's end-to-end consumer and any relation to T11 hover remain unresolved; its append/count behavior alone is not event dispatch evidence.",
+    "WD_LoadArea host-map handoff, L1_2_e_L1_3 player landing, camera setup, and actor persistence remain unknown.",
+    "The address-assumed runtime trace did not capture module identity, so its return-address association is corroborating evidence rather than a fully identity-pinned native run."
+  ],
+  "next_milestone": "Iteration 845 — pivot from trigger geometry to the player landing contract for WD_LoadArea('L1_2','L1_2_e_L1_3'). Trace the keyed target-area load through Client/host scene activation to the controlled player actor's position write, reusing Iterations 783/784 and existing points_entrance/BT_HERO evidence. Do not repeat the random-person key lookup or claim that a points_entrance pair is the player landing without a proven join. If the load handoff does not write landing state, follow target-scene player creation or save-hero restoration instead of revisiting rectangle coordinates.",
+  "state_integrity": {
+    "recorded_at_iteration": 844,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
