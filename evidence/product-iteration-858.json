@@ -1,0 +1,103 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 858,
+  "title": "Fresh ID3 LIFE baseline sampled; manual target gate expired before target input",
+  "status": "NO_COMBAT_INPUT_OR_LIFE_TRANSITION; PIVOT_REQUIRED",
+  "missing_gameplay_contract": "Can a native target input be associated with the currently identified Client ID3 / Server actor key3 and a resulting calculated event plus current-instance LIFE transition?",
+  "investigation_rationale": "Iteration820 already recovered the Server event consumer: event[2]&0x400 gates subtraction of event[3] from the receiver's current LIFE at +0x14fc and calls the keyed post-update routine. Iteration814 joined Client ID3 to Server actor key3 but the click was refused because its target sample was stale relative to the reviewed screenshot. This run reused the bounded slot1/RL_5 loader and sampled Client/Server identity and current LIFE in a baseline phase. The observer then waited for an external screenshot/target approval before moving the cursor or taking the immediate-before-target screenshot. That approval was not consumed before timeout, so this attempt could not join input to an event or LIFE transition.",
+  "inputs": [
+    "evidence/product-iteration-814.json",
+    "evidence/product-iteration-820.json",
+    "runs/iteration813-attack-trigger/observe_target_transition.py",
+    "runs/iteration858-id3-life-transition/observe.py",
+    "runs/iteration858-id3-life-transition/observer-source.json",
+    "runs/iteration858-id3-life-transition/runtime-observation.json",
+    "runs/iteration858-id3-life-transition/identity-sample.json",
+    "runs/iteration858-id3-life-transition/baseline-gate.json",
+    "runs/iteration858-id3-life-transition/screenshots/baseline-before-ground-step.png",
+    "runs/iteration858-id3-life-transition/allow-target-input.json"
+  ],
+  "investigation": {
+    "runtime": {
+      "started_utc": "2026-10-13T07:12:09.325868+00:00",
+      "ended_utc": "2026-10-13T07:15:45.777912+00:00",
+      "actual_error": "RuntimeError: fresh screenshot target gate not reviewed",
+      "result": "The runtime reached the loaded RL_5 scene and captured a pre-input baseline identity/LIFE sample plus baseline screenshot. It then timed out waiting for the external approval file before the wrapper moved the cursor, captured immediate-before-target.png, repeated the target identity check, or sent a mouse event. The approval file was written after the bounded wait and is explicitly marked unconsumed. No cursor movement, mouse down/up, attack, or target action was sent.",
+      "manifest_caveat": "runtime-observation.json retains inherited iteration638 schema/run-id/status text from the reused harness. This is raw output and is not treated as Iter858 run metadata; the actual error, timestamps, cleanup and separate Iter858 observer-source provenance are reported here."
+    },
+    "scene_and_target_baseline": {
+      "screenshot": "screenshots/baseline-before-ground-step.png",
+      "screenshot_sha256": "d0b21513f3bc99dcbff74cca38f2c02e32e6eff1ba79a3cda8919a2e3f3d4d72",
+      "content_check": "Visually inspected baseline screenshot content: loaded RL_5 forest gameplay scene with HUD and visible actors, not inferred from pixel change alone.",
+      "client_id3": {
+        "resource": "L0.M14_Ghost_Guard",
+        "display_name": "Илон",
+        "world_position": [931, 779]
+      },
+      "server_actor": {
+        "slot": 3,
+        "key_actor_plus_0x04": 3,
+        "pointer_sample": "0x10588410",
+        "current_LIFE_plus_0x14fc": 99,
+        "decrease_gate_plus_0xf58": 0,
+        "event_receiver_0x69c_raw_dwords": [33686018, 33686018, 33686018, 33686018, 33686018],
+        "raw_dword_interpretation": "Each observed dword is 0x02020202; no event semantics inferred."
+      },
+      "candidate_screen_point": [752, 455],
+      "point_status": "Candidate only; the post-cursor-move screenshot and target identity recheck never occurred, and no input was sent. No screen-to-world mapping is claimed."
+    },
+    "gate": {
+      "wait_seconds": 45,
+      "consumed": false,
+      "reason": "The external approval arrived after the observer's wait expired. The observer never executed the immediate target screenshot/identity gate or input."
+    }
+  },
+  "uncertainty_reduced": [
+    "During the loaded slot1/RL_5 baseline sample, Client ID3 resource L0.M14_Ghost_Guard at world (931,779) joined the sampled Server type2 actor at key3, whose current-instance LIFE was 99 and decrease gate was zero.",
+    "The five sampled actor+0x69c..+0x6ac dwords in that pre-input baseline sample were all 0x02020202. This is a snapshot only, not evidence that an event had been generated or consumed.",
+    "The baseline screenshot's content confirmed loaded gameplay. No post-cursor-move target screenshot, immediate target identity recheck, mouse event, event receiver transition, or LIFE delta was observed.",
+    "The external manual screenshot-approval wait is not a reliable input gate: Iteration814 refused a stale target, and Iteration858 timed out before consuming approval. Do not repeat this manual-gate click method."
+  ],
+  "recovered_contracts": {
+    "native_identity_baseline": "At this runtime sample, Client entity ID3's L0.M14_Ghost_Guard / Илон at (931,779) corresponds numerically to Server type2 actor key3 at slot3, pointer sample 0x10588410, current LIFE 99, decrease gate 0.",
+    "event_boundary": "The static calculated-event consumer contract remains as recorded in product-iteration-820.json; this runtime did not observe a receiver event or invoke that consumer.",
+    "input_boundary": "No target input was delivered. The candidate client point is not presented as a recovered actor projection or hit-test coordinate."
+  },
+  "implementation": {
+    "production_code_changed": false,
+    "executable_gameplay_behavior_added": false,
+    "reason": "There is no delivered input, receiver event, actor mutation, or post-update observation to join. Implementing damage or target semantics from the pre-input snapshot would invent behavior."
+  },
+  "verification": {
+    "observer": "The observer used read-only process-memory snapshots and no debugger or process writes; observer-source.json records modified_source_in_place=false, debugger=false, process_writes=false.",
+    "screenshot": "The baseline screenshot was visually confirmed as the loaded RL_5 gameplay scene. It is not a post-move target screenshot; the target point remained unacted.",
+    "cleanup": {
+      "game_terminated_owned": true,
+      "dxwnd_terminated_owned": true,
+      "hkcu_restored": true,
+      "disposable_reset": true,
+      "baseline_hashes_match": true,
+      "external_writes": false,
+      "owned_orphans_absent": true,
+      "cleanup_ok": true,
+      "post_run_game_process_inventory": []
+    }
+  },
+  "remaining_limits": [
+    "No mouse input was delivered; accepted attack/interaction and Client target descriptor-to-Server actor-key handoff remain unknown.",
+    "No calculated event was captured and no LIFE or ENERGY transition was measured.",
+    "The sampled actor+0x69c..+0x6ac raw dwords are unclassified; their values do not show event state without an observed write/consumer edge.",
+    "Screen-space projection and attackability/hostility gates remain unresolved. Template HP and coordinate-like actor fields are not substitutes for current-instance combat behavior."
+  ],
+  "pivot": {
+    "reason": "This was the second materially equivalent failure of a manually reviewed screenshot/identity gate: Iteration814's target sample was stale relative to its reviewed screenshot; Iteration858's external approval file was not consumed before its 45-second wait expired.",
+    "next_method": "Pivot to the Client-side hover/selection association: trace the existing mouse/hit-test path from the geometry candidate list to cursor/selected-target state, then use an automated same-session hover observation to prove whether a screen point resolves to Client ID3 before any click. Continue to Server actor key/event/LIFE only if that identity handoff is explicit. This avoids another external manual approval delay and directly targets the missing screen-target-to-instance contract.",
+    "do_not_repeat": "Do not retry the same external gate with a longer timeout or send a click at the unvalidated (752,455) candidate."
+  },
+  "state_integrity": {
+    "iteration": 858,
+    "state_lesson_count": 132,
+    "state_max_lesson": 133,
+    "lesson_count_changed": false
+  }
+}
