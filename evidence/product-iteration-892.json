@@ -1,0 +1,72 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 892,
+  "title": "Trace type-6 inventory row hover flag setters",
+  "status": "TYPE6_BUILDER_SETTERS_DO_NOT_SET_HOVER_MASK; ACTUAL_HOVER_CONSUMER_AND_PORT_ITEM_METADATA_JOIN_UNRESOLVED",
+  "missing_gameplay_contract": "Determine whether the type-6 inventory row builder sets row+0x14 to a value satisfying the generic delayed-hover predicate (flags & 0x3e)==0x10; if not, pivot to a port-side current-owner-item to item-template contract instead of repeating UI tracing.",
+  "why_investigation_can_resolve_it": "Iteration891 recovered the generic delayed-hover presenter but left the type-6 row's +0x14 eligibility unknown. Iteration890 supplied the exact type-6 builder, property IDs, row vtable, and base constructor. Following the builder's virtual property dispatch to its concrete type-6 switch cases can establish whether any builder setter mutates the hover flag and identify the next implementation-enabling item-state join if it does not.",
+  "uncertainty_reduced": [
+    "FUN_1204660c calls base constructor FUN_12047ac4, sets the type code at +0xc0 to 6, and installs vtable pointer 0x12126d60. The base constructor's dword write `param_1[5]=0` is at byte offset +0x14, so the type-6 row begins with +0x14 equal to zero.",
+    "The row builder's calls to FUN_1203f6c8 select the newly created row by its builder index and invoke its vtable slot +0x6c with a property ID and two values. For the type-6 vtable, slot +0x6c resolves to FUN_120456b0. That switch dispatches through the table at 0x12126b5c, using property ID as the table index after a separate range check.",
+    "Builder property 0x2a dispatches to 0x12045743 and stores the supplied value at row+0xc8. Property 0x25 dispatches to 0x120457bb and stores at row+0x20 and row+0xb4. Neither touches row+0x14.",
+    "Builder property 3 dispatches to 0x120457e6. It compares the row's +0x98 value with a related object's +0x9c value through FUN_12047ccc; on the update path it writes row+0x1c and row+0xb0 and calls FUN_12047a4c, which recalculates row+0xb8. No inspected branch writes row+0x14.",
+    "The two property-1 calls carry (0x32,0x33) and (0x34,0x35). Their switch cases call FUN_12047c3c, which writes +0x9c, and FUN_12047a9c, which writes +0xa0. FUN_12047a9c clears +0x24/+0x28 only when row+0xc0==1; a type-6 row has +0xc0==6, so this conditional does not apply. None of these writes +0x14.",
+    "The builder also has a conditional property-0x28 call when the item-record field exceeds one. Its switch path writes a string at row+0xf0 and a byte at +0x100, not the hover flags at +0x14. It was included to avoid treating the four unconditional IDs as the full builder call set.",
+    "Thus the traced builder setter sequence leaves the constructor's +0x14 value at zero; it does not establish that no other code can later change that field or that the cursor routine never targets a nested control. The generic type-6 row-to-hover edge remains unproven, but the named builder-setter hypothesis is narrowed: these setters are not the source of the 0x10 hover mask."
+  ],
+  "static_observation": {
+    "program": "Client.dll",
+    "image_base": "0x12000000",
+    "queries": [
+      {"target":"FUN_1205f74c", "method":"decompile exact builder calls and conditional property 0x28", "addresses":["0x1205f74c","0x1205fa5f","0x1205fc4e"]},
+      {"target":"FUN_1203f6c8", "method":"decompile row-index selection and vtable +0x6c property dispatch", "address":"0x1203f6c8"},
+      {"target":"FUN_1204660c/FUN_12047ac4", "method":"decompile type-6 and base constructors", "vtable":"0x12126d60","base_hover_field":"+0x14 = 0"},
+      {"target":"type-6 vtable slot +0x6c", "method":"read the vtable bytes and resolve the slot pointer", "slot_address":"0x12126dcc","address":"0x120456b0"},
+      {"target":"FUN_120456b0 property jump table", "method":"disassemble dispatch prologue and read table entries", "table":"0x12126b5c","property_targets":{"0x01":"0x1204586c","0x03":"0x120457e6","0x25":"0x120457bb","0x28":"0x12045751","0x2a":"0x12045743"}},
+      {"target":"property 0x2a/0x25/0x03/0x01 cases", "method":"disassemble exact switch branches and decompile callees", "ranges":["0x12045743-0x12045782","0x120457bb-0x12045825","0x1204586c-0x1204596d"]},
+      {"target":"conditional property 0x28", "method":"read property table entry and disassemble string-setter branch", "range":"0x12045751-0x120457a2"},
+      {"target":"property-1 helper writes", "method":"decompile direct field setters and row type conditional", "callees":["0x12047c3c","0x12047a9c","0x12047ccc","0x12047a4c"]}
+    ],
+    "builder_property_write_summary": {
+      "0x2a":{"writes":["+0xc8"],"+0x14_written":false},
+      "0x25":{"writes":["+0x20","+0xb4"],"+0x14_written":false},
+      "0x03":{"writes":["+0x1c","+0xb0","+0xb8 via layout helper"],"+0x14_written":false},
+      "0x01":{"writes":["+0x9c","+0xa0","conditional +0x24/+0x28 only for type 1"],"+0x14_written":false},
+      "0x28_conditional":{"writes":["+0xf0 string","+0x100 byte"],"+0x14_written":false}
+    },
+    "hover_conclusion": "The type-6 constructor initializes row+0x14 to zero and none of the builder's traced unconditional or conditional property setters writes row+0x14. Therefore the type-6 row is not shown to satisfy (flags & 0x3e)==0x10 through the builder path. Other mutation paths and nested child hit-test behavior remain unexamined."
+  },
+  "implementation_decision": {
+    "production_code_changed": false,
+    "tests_changed": false,
+    "reason": "The native generic tooltip route still lacks a proven type-6 row admission edge and localized item metadata consumer. Existing code parses saved root-owner item references and resolves selected item-template icons, but the native +0xa8 item reference to items\\data template ID join is not established as a generic mapping. Showing captured IDs or inferring that relationship would invent semantics; no executable inventory/tooltip change is supported in this iteration."
+  },
+  "verification": {
+    "static": "Existing Client.dll MCP program was queried with program selector Client.dll. The type-6 constructor and builder were decompiled, the vtable and dispatch table were read as raw memory, and the relevant code was disassembled forward from the dispatch entry and exact case targets. Property 0x28 conditional path was included. No project save was issued.",
+    "port_audit": "Read-only review of replay/save_reader.py, replay/item_catalog.py, and replay/input_play.py confirmed that saved root-owner records retain kind/reference/amount, and the item-template resolver maps a template ID to artwork but does not create ownership or native slot placement. The UI remains a static preview plus optional saved wallet, not a live owner-backed tooltip.",
+    "runtime": "No native game, headless Ghidra process, debugger, screenshot, or input was started. No production code or regression test changed.",
+    "cleanup": "No process or instrumentation was created by this milestone. No Ghidra save was issued. Unrelated worktree changes were left untouched."
+  },
+  "limits": [
+    "The analysis establishes only that the traced builder setters do not set type-6 row+0x14; other code may mutate it, and nested child widgets may have their own hover flags.",
+    "Whether the type-6 row or any nested inventory child is actually hit-tested by FUN_120c86b8 remains unresolved.",
+    "The exact text supplied to the delayed-hover presenter and the +0x14/+0x18 pending-buffer offset remain unresolved from Iteration891.",
+    "The port has saved root-owner kind/reference/amount fields and item-template icon lookup, but the generic conversion from a saved/live native item reference to a template ID, displayed item name, slot position, and active current-owner UI state remains unresolved.",
+    "No native runtime comparison or executable tooltip behavior was added."
+  ],
+  "evidence_paths": [
+    "evidence/product-iteration-890.json",
+    "evidence/product-iteration-891.json",
+    "replay/save_reader.py",
+    "replay/item_catalog.py",
+    "replay/input_play.py"
+  ],
+  "next": "Iteration893 — Pivot from further tooltip UI tracing to the implementation-enabling identity bridge: determine how native saved/live owner-item reference (+0xa8) maps to the item template/resource record used by items\\data\\%d.itm and Client row resource keys. Start with an exact positive control already evidenced for reference 1019, then prove the conversion path statically/corpus-wide before implementing a calculated saved-owner item display; do not hardcode an observed item or claim slot/tooltip parity.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "invocations_this_turn": 1,
+    "next_milestone_started": false,
+    "recorded_at_iteration": 892
+  }
+}
