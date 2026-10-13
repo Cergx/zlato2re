@@ -1,0 +1,68 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 874,
+  "title": "Screenshot-confirmed native Journal control and storyline row",
+  "status": "PROVEN_RUNTIME_JOURNAL_BUTTON_OPENS_STORYLINE_PANEL",
+  "missing_gameplay_contract": "Identify the actual game-owned Journal activation control and observe the native storyline row shown after the existing Kotar introductory route; do not infer panel identity from the lower-left exclamation marker.",
+  "why_this_investigation_can_resolve_it": "A bounded disposable run reuses the proven menu/character/dialogue mouse path. It captures the in-game HUD, hovers the evidence-backed GPanel candidate only after the HUD is visible, verifies the tooltip identifies `Журнал [J]`, then clicks that verified game-owned control and reads the resulting screen content. This directly tests the missing UI activation behavior without keyboard injection or the prior Windows Widgets marker click.",
+  "derived_from": [
+    "evidence/product-iteration-835.json",
+    "evidence/product-iteration-836.json",
+    "evidence/product-iteration-837.json",
+    "evidence/product-iteration-838.json",
+    "evidence/product-iteration-839.json",
+    "evidence/product-iteration-840.json",
+    "evidence/product-iteration-841.json",
+    "runs/iteration835-kotar-quest-execution/manifest.json",
+    "runs/iteration836-journal-panel/",
+    "runs/iteration874-journal-ui/manifest.json"
+  ],
+  "recovered_contracts": {
+    "activation": {
+      "control": "The GPanel diary candidate at client rect (869,637,66,23) is the visible lower-right Journal control in the loaded HUD.",
+      "hover": "Move-only hover at client (902,648) displays the screenshot-confirmed tooltip `Журнал [J]`.",
+      "input": "A move-then-hold left-button DRAG at client (902,648) opens the native diary/Journal panel. Keyboard `J` was not sent.",
+      "confidence": "PROVEN_RUNTIME for tooltip identity and panel activation in this native run."
+    },
+    "panel": {
+      "tabs_left_to_right": ["Сюжетные", "Несюжетные", "Биографии", "Создания", "История"],
+      "initially_visible_tab": "Сюжетные",
+      "first_visible_row": "11.05.1124 Дорога в Марвию",
+      "selected_row_description": "Шурба-Хал живет в Марвии. Чтобы попасть в Марвию, необходимо узнать, где находятся ворота, которые туда ведут.",
+      "source_capture": "runs/iteration874-journal-ui/screenshots/step-017-journal-click.png"
+    },
+    "dialogue_route": {
+      "scenario": "Fresh disposable character creation followed the previously screenshot-recorded Kotar introductory dialogue through the goodbye line. The dialogue is visibly closed in step-015-goodbye.png before Journal hover/click.",
+      "transition_confirmation": "Every UI state used for subsequent input was checked from screenshot content. The prior click at client (255,695) left the visible choice unchanged; the screenshot-localized row center (300,685) advanced to the next on-screen dialogue page. This is a coordinate correction, not evidence that the earlier route's behavior differed."
+    }
+  },
+  "uncertainty_reduced": "The previously guessed GPanel journal candidate is now runtime-confirmed: its HUD hover tooltip says `Журнал [J]`, and its mouse activation opens the full native Journal panel. The initial storyline tab visibly renders a dated row and its description, establishing the concrete native UI content that an implementation must represent.",
+  "causality_and_source_limits": {
+    "quest_branch_to_row": "UNKNOWN. The row was visible after the Kotar route, but no controlled no-branch comparison or writer/record identity trace proves that the terminal reply inserted this row rather than revealing baseline storyline data.",
+    "entry_record_key_and_provider": "UNKNOWN. This run captures rendered text only; it does not identify the provider object, key, Server diary writer, SDB record, or source script.",
+    "persistence": "Not tested; no save or persistence behavior is claimed."
+  },
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "reason": "The native button and first visible row are proven, but the row's record key/source and causal relationship to quest progression are not. Porting a static screenshot string or attributing it to the selected branch would invent data semantics."
+  },
+  "verification": {
+    "runtime": "Disposable GoldenLand.exe was identified by exact executable path and parented to the owned DXWnd launcher; its GX-Class window was foreground before every input. Menu screenshot showed the main menu; subsequent screenshots visibly showed character setup, Kotar dialogue and the opened Journal panel. The Journal click was made only after the preceding hover screenshot visibly showed `Журнал [J]`.",
+    "input": "Only the established six-move, 0.35-second move-then-hold mouse path was used. No keyboard input, blind marker click, debugger, process memory access, or instrumentation was used.",
+    "cleanup": "Owned GoldenLand PID 4624 was terminated only after its executable path matched runtime/disposable/work/game/GoldenLand.exe; the owned DXWnd Popen was stopped. HKCU restoration succeeded. No exact-path game/DXWnd process remained. All 68 disposable work/game files matched their prelaunch SHA-256 set after reset; no game artifacts were created and no external persistent writes were observed.",
+    "evidence": "Exact argv, cwd, shell=False, resolved paths, launch-time hashes, event log paths, input/client-screen points, per-step screenshot paths, and cleanup results are in runs/iteration874-journal-ui/manifest.json."
+  },
+  "remaining_limits": [
+    "The visible first storyline row is not proven to have been newly inserted by the selected Kotar branch.",
+    "No runtime or static record key/provider-to-text mapping is recovered.",
+    "No production UI or quest behavior was implemented; no save/persistence semantics are inferred.",
+    "The contents or source semantics of the other four tabs were not inspected."
+  ],
+  "next_milestone": "Iteration875 — Starting from the exact runtime-confirmed first storyline row `11.05.1124 Дорога в Марвию`, trace only the tab-0 diary/list provider and its text/date record source, reusing the already established Client diary initialization and the known resource resolver. Separately verify whether the row exists before the Kotar terminal branch or changes after it only if the dataflow remains ambiguous. Do not repeat the Journal click or broaden into the other tabs. Implement the row model only when a concrete provider/data contract and a supported runnable UI surface are established.",
+  "state_integrity": {
+    "recorded_at_iteration": 874,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
