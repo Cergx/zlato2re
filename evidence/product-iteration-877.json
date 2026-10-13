@@ -1,0 +1,271 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 877,
+  "title": "Bounded L1_3 actor-click observation after the Kotar farewell",
+  "status": "ACTOR_CLICK_STATE_DELTA_OBSERVED; GROUND_MOVE_CONTRACT_STILL_OPEN",
+  "missing_gameplay_contract": "Recover the opening L1_3 click-to-move contract: which ground target selects which controlled actor, and what repeatable native position/camera delta one safe ground click produces. This is distinct from the completed slot1/RL_5 movement work.",
+  "why_this_investigation_can_resolve_it": "The proven Iteration874 Kotar branch reaches a closed-dialogue L1_3 HUD. Sampling Client/Server actor identity and raw positions around one bounded click, with screenshot/foreground gates and module validation, can join a visible target to a numeric actor and measure the state delta without inferring path, speed, destination, or travel.",
+  "derived_from": [
+    "evidence/product-iteration-876.json",
+    "evidence/product-iteration-874.json",
+    "evidence/product-iteration-671.json",
+    "runs/iteration869-l10-route/route-observation.json",
+    "runs/movement-slot1-fields/samples.json"
+  ],
+  "runtime_attempt": {
+    "run_id": "iteration877-l1-3-movement",
+    "observer": "runs/iteration877-l1-3-movement/observe.py",
+    "observation": "runs/iteration877-l1-3-movement/movement-observation.json",
+    "harness_run": "runs/20261013T150621.424827Z-input-530b4d11",
+    "harness_manifest": "runs/20261013T150621.424827Z-input-530b4d11/manifest.json",
+    "harness_status": "COMPLETED",
+    "harness_error": null,
+    "memory_access": "OpenProcess(PROCESS_QUERY_INFORMATION|PROCESS_VM_READ); ReadProcessMemory only; no debugger, breakpoints, hooks, or process writes",
+    "input_scope": "proven menu/character/Kotar drags from Iteration874, then one DRAG at client (560,300); no keyboard and no journal click",
+    "foreground": "owned GX-Class window verified foreground before every capture and every input primitive",
+    "module_identity": {
+      "Client.dll": {
+        "base": "0x12000000",
+        "image_size": 1441792,
+        "file_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+      },
+      "Server.dll": {
+        "base": "0x14000000",
+        "image_size": 638976,
+        "file_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+      }
+    }
+  },
+  "dialogue_close_gate": {
+    "method": "after the Kotar goodbye drag, crop the dialogue band x 190-825, y 500-705 and require bright pixels >=130 to be under 8%",
+    "observed_bright_fraction": 0.023383906280007683,
+    "threshold": 0.08,
+    "dialogue_closed": true,
+    "pre_click_frame": "runs/iteration877-l1-3-movement/pre-click.png",
+    "pre_click_sha256": "4ec114a1eb053dbdec2635273ddb0e56b1deccef408232d4f421b57dda25103a"
+  },
+  "click_target_correction": {
+    "intended": "visibly clear floor at client (560,300)",
+    "actual": "tight 24x24 and wide 120x120 crops show Kotar's sprite at the click point, with Vertas nearby; the point is an actor click, not a ground click",
+    "consequence": "This run does not establish a ground-target-to-destination contract. It is an actor-click state-delta observation only."
+  },
+  "native_state_delta": {
+    "post_click_frame": "runs/iteration877-l1-3-movement/post-click.png",
+    "post_click_sha256": "67d4a68f3ae0b7ee0b97aa98f915da12922f72a1ecb6336b3f56e425c6ebcb8c",
+    "pixel_delta_64x48_changed_ratio": 0.67578125,
+    "owner_selection_plus_0x41c": {
+      "before": 0,
+      "after": 0
+    },
+    "owner_action_dwords_plus_0x424": {
+      "before": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "after": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "camera_fields_9590": {
+      "before": [
+        2842,
+        259,
+        710,
+        64
+      ],
+      "after": [
+        2954,
+        307,
+        738,
+        76
+      ]
+    },
+    "viewport_95bc": {
+      "before": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "after": [
+        0,
+        0,
+        1024,
+        720
+      ]
+    },
+    "client_server_position_join": "every listed Client entity position exactly equals the same numeric Server actor-key position in both snapshots; identity is numeric ID/key equality only, not appearance or roster order",
+    "client_position_before_after_delta": {
+      "0": {
+        "before": [
+          2314,
+          568
+        ],
+        "after": [
+          2611,
+          1123
+        ],
+        "delta": [
+          297,
+          555
+        ]
+      },
+      "1": {
+        "before": [
+          2480,
+          436
+        ],
+        "after": [
+          2467,
+          393
+        ],
+        "delta": [
+          -13,
+          -43
+        ]
+      },
+      "2": {
+        "before": [
+          3414,
+          616
+        ],
+        "after": [
+          3414,
+          616
+        ],
+        "delta": [
+          0,
+          0
+        ]
+      },
+      "3": {
+        "before": [
+          3210,
+          778
+        ],
+        "after": [
+          3210,
+          778
+        ],
+        "delta": [
+          0,
+          0
+        ]
+      },
+      "4": {
+        "before": [
+          3306,
+          832
+        ],
+        "after": [
+          3306,
+          832
+        ],
+        "delta": [
+          0,
+          0
+        ]
+      },
+      "5": {
+        "before": [
+          3318,
+          1030
+        ],
+        "after": [
+          3318,
+          1030
+        ],
+        "delta": [
+          0,
+          0
+        ]
+      },
+      "6": {
+        "before": [
+          1729,
+          1356
+        ],
+        "after": [
+          1843,
+          1299
+        ],
+        "delta": [
+          114,
+          -57
+        ]
+      },
+      "7": {
+        "before": [
+          810,
+          2515
+        ],
+        "after": [
+          306,
+          2776
+        ],
+        "delta": [
+          -504,
+          261
+        ]
+      },
+      "22": {
+        "before": [
+          3354,
+          643
+        ],
+        "after": [
+          3510,
+          607
+        ],
+        "delta": [
+          156,
+          -36
+        ]
+      }
+    },
+    "names_raw_cp1251": {
+      "0": "Жрец",
+      "1": "Полковник Драгош",
+      "2": "Верховный Жрец Котар",
+      "3": "Стражник",
+      "4": "Стражник",
+      "5": "Заведующий складом",
+      "6": "Жрец",
+      "7": "Стражник",
+      "22": "Вертас"
+    }
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME actor-click state delta; click-to-move contract remains OPEN",
+    "exact_boundary": "After the verified dialogue close, one click on Kotar's sprite is followed 8s later by changed Client/Server positions for IDs/keys 0, 1, 6, 7, and 22, unchanged positions for IDs/keys 2-5, a changed camera tuple, and a 0.676 pixel-change ratio. Selection/action dwords at owner+0x41c/+0x424 stayed zero. Which actor is controlled, what the click commanded, and whether any delta is movement, camera follow, idle drift, or post-dialogue scripting is UNKNOWN.",
+    "confidence": "HIGH for the sampled numeric before/after state; no behavior semantics claimed."
+  },
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "reason": "The click hit an actor sprite rather than the intended floor, and no repeatable ground-target/state-delta contract was recovered. Extending runnable movement from an actor-click delta would invent destination/path/arrival semantics."
+  },
+  "verification": {
+    "harness": "16/16 steps changed; harness COMPLETED with no error; HKCU restored; disposable reset passed; no cleanup errors; no owned processes remain",
+    "screenshots": "pre-click and post-click frames directly inspected; click-point audit crops confirmed an actor sprite at the target",
+    "memory": "read-only Client owner/table/bitmap walk plus Server world/actor-table walk, with module path/base/size/hash checks on both snapshots",
+    "production_tests": "No production code changed; no gameplay test was added or run. Evidence validator and JSON checks are the only closeout checks."
+  },
+  "remaining_limits": [
+    "No ground-click target/state-delta contract was recovered; the intended floor click missed and hit Kotar.",
+    "The controlled-actor identity for L1_3 movement is still unknown.",
+    "Path, speed, formation, arrival, destination, camera-follow, quest, travel, and combat semantics remain unobserved.",
+    "Only one post-click sample exists; no repeatability or timing profile was measured."
+  ],
+  "next_milestone": "Iteration878 — retry one bounded L1_3 ground click with a screenshot-verified floor target away from all actor sprites, reusing the Iteration877 dialogue-close gate and Client/Server position sampler. Do not reuse client (560,300); confirm the target pixel region contains floor before sending input.",
+  "state_integrity": {
+    "recorded_at_iteration": 877,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
