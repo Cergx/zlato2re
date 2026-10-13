@@ -15834,5 +15834,32 @@
       "evidence/product-iteration-775.json": "fefc5f0ebdf27fcf3181cb85564ffde8ed24198f2991b5537d113b52c08b3c6f",
       "evidence/product-iteration-882.json": "e779ff95ec0b18f4b695463a3b804d6ffb274667ed9488dd5629d134f2c5e8f2"
     }
+  },
+  "NATIVE_ITERATION884_TAG24_COUNT_AND_ALLOCATOR_MODE_ZERO": {
+    "iteration": 884,
+    "status": "STATIC_COUNT_COERCION_AND_MODE_ARGUMENT_RESOLVED; RUNTIME_CONSUMER_OPEN",
+    "evidence_file": "evidence/product-iteration-884.json",
+    "evidence_file_sha256": "661fad8b3441a9234efe28abb469c7ede0660b5f59d987d2adfbda978d07aedd",
+    "static_contract": "The Kotar Tag48 command 0x05000004 has a Tag24 f64 1.0 count child. FUN_14038fa8 materializes Tag24 via truncating fistl into integer 1. RS_PersonAddItem pushes mode 0 into FUN_1404cd28, which forwards that mode as FUN_1404e3a4 arg2; zero selects the alternate branch at 0x1404ea89.",
+    "resolved": [
+      "Kotar node 433 is Tag48 command opcode 0x05000004; child node 436 is Tag24 f64 1.0, not a numeric field of the Tag48 node.",
+      "Tag24 evaluator target 0x1403ab30 returns node+0x40 f64; argument materializer uses truncation control and fistl, giving count 1 for this literal.",
+      "Handler FUN_14041320 passes allocator mode 0. FUN_1404cd28 preserves and forwards it to FUN_1404e3a4 arg2.",
+      "The allocator branches on arg2; zero enters 0x1404ea89, while nonzero enters 0x1404e73d. This establishes selected control-flow, not full zero-mode outcome semantics."
+    ],
+    "provenance": {
+      "server_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+      "disassembly_sha256": "46dcc59ffb848d30c207079a73a3ce0d0f83410a7e68fc05af022095c8f313c0",
+      "dialogue_pak_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "dialogue_resource_sha256": "41537755168509997edd337e55e6b5dbb8c55559f1cf88e883e6c4d5711ce2d0",
+      "product-iteration-883.json": "58d8f521f090d4ac9650a1110e9def27fcdbf29f8faa710e8fee15fee3c5da3a"
+    },
+    "implementation": "None: no integrated CScript command dispatcher or item-owner state; do not add a disconnected item grant.",
+    "unresolved": [
+      "Kotar reply execution in native runtime",
+      "complete mode-zero allocator outcome and final Hero owner/item state",
+      "inventory/UI effect and save persistence"
+    ],
+    "next": "Iteration885: screenshot-gated same-session Kotar reply with read-only before/after Hero owner/current-item snapshots; pivot from static-only investigation."
   }
 }

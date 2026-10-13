@@ -1,0 +1,97 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 884,
+  "title": "Resolve Kotar RS_PersonAddItem count coercion and allocator mode",
+  "status": "STATIC_COUNT_COERCION_AND_MODE_ARGUMENT_RESOLVED; RUNTIME_CONSUMER_OPEN",
+  "missing_gameplay_contract": "Determine the integer count materialized from Kotar's QST_1_0_51 command literal and the mode argument forwarded from RS_PersonAddItem into the current-item allocator; decide whether the known port has an integrated stateful consumer.",
+  "why_this_investigation_can_resolve_it": "The compiled Kotar dialogue node and Server command materializer/handler/allocator disassembly directly connect the numeric argument and callsite stack values, without relying on a runtime grant or inferred template HP/state.",
+  "uncertainty_reduced": [
+    "The compiled command at Kotar node 433 is Tag48 with opcode f64 83886084.0 (0x05000004). Its third child is node 436, which is Tag24 f64 1.0; the command tag itself is not the numeric count literal.",
+    "Server evaluator table at DAT_14090680 maps Tag24 to 0x1403ab30, which loads the node's f64 at +0x40 and returns it. Generic command arg materializer FUN_14038fa8 handles Tag24 at 0x140390bf: marks argument type 0, evaluates it, sets x87 rounding control to truncate (OR 0xC00), then stores with fistl. Therefore this concrete 1.0 child becomes signed integer count 1 in DAT_14089750.",
+    "RS_PersonAddItem handler FUN_14041320 pushes literal zero, then the parsed count global, then item key, and calls FUN_1404cd28 with the resolved item container as this. Its mode argument is exactly 0 for this command path.",
+    "FUN_1404cd28 receives item key, count, mode. Its prologue reads the second explicit stack argument (count); at the allocator call it forwards the original third argument as FUN_1404e3a4's second explicit argument, followed by the current chunk amount. Thus FUN_1404e3a4 sees mode 0 from this handler, not an inferred/nonzero registration mode.",
+    "FUN_1404e3a4 tests its second argument at 0x1404e732. Zero takes the alternate control-flow path beginning at 0x1404ea89; nonzero takes the branch beginning at 0x1404e73d, where the shown manager/owner-slot registration writes occur. The dataflow proves which branch is selected, but the full semantics of the zero-mode path and whether it eventually produces a visible/persisted owner item are not established here."
+  ],
+  "provenance": {
+    "server_module": {
+      "configured_root": "authoritative_zlato2 via automation.host_paths.resolve_host_path",
+      "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+    },
+    "disassembly": {
+      "path": "evidence/native-server-full-disassembly-20260916.txt",
+      "sha256": "46dcc59ffb848d30c207079a73a3ce0d0f83410a7e68fc05af022095c8f313c0",
+      "ranges": {
+        "FUN_1403a914_evaluator_dispatch_and_tag24": [72588, 72776],
+        "FUN_14038fa8_materializer_tag24_truncation": [70519, 70627],
+        "FUN_14041320_RS_PersonAddItem": [81179, 81215],
+        "FUN_1404cd28_allocator_argument_forwarding": [95359, 95575],
+        "FUN_1404e3a4_mode_split_and_alternate_path": [97016, 97714]
+      }
+    },
+    "dialogue_asset": {
+      "archive": "configured pak_data_dir/scripts.pak",
+      "archive_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "archive_entry_count": 4485,
+      "resource": "scripts\\dialogs\\l1_1\\l1_3.p1_kotar.d1.age.cs",
+      "resource_size": 19123,
+      "resource_sha256": "41537755168509997edd337e55e6b5dbb8c55559f1cf88e883e6c4d5711ce2d0",
+      "parse": {
+        "parser": "replay.cs_reader.read_cs; existing host-data resolver and Pak reader",
+        "tier": "A",
+        "header_size": 19123,
+        "end": 19123,
+        "node_count": 1154,
+        "out_of_range_links": 0,
+        "command_node": 433,
+        "command_tag": 48,
+        "command_opcode_f64": 83886084.0,
+        "person_node": 434,
+        "person_tag": 22,
+        "person_string": "Hero",
+        "item_node": 435,
+        "item_tag": 22,
+        "item_key": "QST_1_0_51",
+        "count_node": 436,
+        "count_tag": 24,
+        "count_f64": 1.0
+      }
+    },
+    "prior_native_item_mapping": {
+      "evidence": "evidence/product-iteration-774.json",
+      "mapping": "QST_1_0_51 -> reference/template ID 1019",
+      "meaning": "static/provider mapping; not evidence that this command executed or a live item was created"
+    },
+    "prior_handler_registration": {
+      "evidence": "evidence/product-iteration-767.json",
+      "registration": "0x05000004 -> RS_PersonAddItem -> FUN_14041320"
+    }
+  },
+  "implementation_decision": {
+    "new_executable_gameplay_behavior": "NONE",
+    "reason": "The current runnable port has no integrated Server CScript dispatcher or current-item owner state; replay/item_catalog.py only resolves item art. The evidence now fixes the concrete count and allocator call mode, but does not establish actual Kotar reply execution or the mode-zero branch's final runtime owner/save/UI effects. A disconnected grant would invent those missing semantics.",
+    "fidelity_boundary": "Static count coercion and forwarded mode are proven for this compiled command path. Runtime execution, owner identity/slot, inventory appearance, and persistence remain unobserved."
+  },
+  "verification": {
+    "offline_dialogue_parse": "PASS: existing Pak reader and CScript parser read the exact archive entry; header/parsed size/end all equal 19123, 1154 nodes, zero out-of-range links, and nodes 433-436 contain the exact Tag48 command and Tag24 1.0 child.",
+    "native_static_dataflow": "PASS: raw disassembly lines for the evaluator dispatch, materializer, handler, allocator caller, and callee mode split were inspected; values and stack argument order match the claims.",
+    "module_identity": "PASS: resolved configured immutable Server.dll SHA-256 matches 418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837.",
+    "runtime": "No game, debugger, Ghidra, or instrumentation launched; no runtime claim made.",
+    "tests": "No production code changed; no gameplay regression test is claimed."
+  },
+  "cleanup": {
+    "owned_runtime_processes_launched": 0,
+    "instrumentation_changed": false,
+    "cleanup_required": false
+  },
+  "limits": [
+    "A Kotar reply executing this exact branch in a native run is unproven.",
+    "The mode-zero allocator branch is distinct from the nonzero branch and selected by the handler, but its complete final owner/item/save/UI semantics are still unknown.",
+    "No post-reply Hero owner snapshot proves reference 1019, amount 1, slot placement, or persistence.",
+    "The runnable port still lacks an integrated item-grant command consumer; no behavior was added."
+  ],
+  "next": "Iteration885: pivot from static-only tracing to a same-session, screenshot-gated native Kotar reply bracket with read-only Hero owner/current-item snapshots immediately before and after the proven reply. Reuse the known successful gameplay startup/input route, capture before the reply if admission timing could otherwise miss it, and include an independently verified reference/owner positive control. Do not claim grant, slot placement, or persistence without the post-state comparison.",
+  "state_integrity": {
+    "recorded_at_iteration": 884,
+    "unrelated_working_tree_changes_preserved": true
+  }
+}
