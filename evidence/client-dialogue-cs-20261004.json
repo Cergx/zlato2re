@@ -15371,5 +15371,20 @@
     ],
     "implementation": "None. The raw setter fields have no proven command semantics or downstream consumer; no native travel event was linked.",
     "runtime": "Read-only Client.dll Ghidra MCP analysis and section-aware exact-field scan only; no game, input, debugger, instrumentation, or Ghidra save."
+  },
+  "ITERATION872_NATIVE_SELECTOR20_RAW_IDENTITY_AND_ARCH_HOVER_BOUNDARY": {
+    "iteration": 872,
+    "title": "Bounded native selector-0x20 admission and L1_3 arch hover identity boundary",
+    "claim_status": "PROVEN_RUNTIME_RAW_CAPTURE; SELECTOR_IDENTITY_NAMESPACE_AND_TRAVEL_UNKNOWN",
+    "contract": "With Client FUN_120c6130 armed before the proven slot0 load, 23 callback hits included two selector-0x20 raw descriptors. Their dword1 values were 0 and 1; the descriptors reused transient address 0x1af3c8, which is not a stable identity. Post-load snapshots also contain type2 Client IDs/Server actor keys 0 and 1, but no pointer/dataflow establishes these fields as the same namespace.",
+    "uncertainty_reduced": "At the screenshot-confirmed person hover (512,327), owner+0x418 joins to Client type2 ID22 and Server type2 actor key22; queue dwords are zero. At the apparent arch candidate (425,455), the screenshot shows no actor highlight, owner+0x418 and selection+0x41c are null/zero, and queue+0x424..+0x430 is all zero. No sampled point joins the admissions to the exit or establishes T11/travel semantics.",
+    "source_files": [
+      "evidence/product-iteration-872.json",
+      "runs/iteration872-l10-probe/raw-selector20-admissions.json",
+      "runs/iteration872-l10-probe/route-observation.json",
+      "runs/iteration872-l10-probe/execution-manifest.json"
+    ],
+    "implementation": "No gameplay code or tests. Do not treat raw dword1 numeric equality as identity or classify the apparent arch as a trigger.",
+    "verification": "Screenshot gates passed; callback armed before load; original INT3 byte restored/read back and debugger detached; harness reports disposable reset and baseline hash match, external_writes=false, registry restored, no cleanup errors or owned processes; independent process_rows returned no GoldenLand/DXWnd processes."
   }
 }

@@ -1,0 +1,66 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 872,
+  "title": "Bounded native capture of selector-0x20 admissions and L1_3 hover identity",
+  "status": "PROVEN_RUNTIME_RAW_ADMISSIONS_AND_HOVER_STATE; T11_IDENTITY_AND_TRAVEL_HANDOFF_UNKNOWN",
+  "missing_gameplay_contract": "Do load-time selector-0x20 admission records identify live Client objects, and does the screenshot-verified L1_3 arch/exit candidate associate with that identity or local action state?",
+  "why_this_investigation_can_resolve_it": "Arming Client FUN_120c6130 before loading captures transient admission records; screenshot-content-gated cursor-only hovers then sample owner+0x418 and +0x424..+0x430 in the same native process. Matching raw values can expose candidate identity links without clicking or asserting travel semantics.",
+  "derived_from": [
+    "evidence/product-iteration-869.json",
+    "evidence/product-iteration-870.json",
+    "evidence/product-iteration-871.json",
+    "runs/iteration872-l10-probe/execution-manifest.json",
+    "runs/iteration872-l10-probe/raw-selector20-admissions.json",
+    "runs/iteration872-l10-probe/route-observation.json",
+    "runs/iteration872-l10-probe/client-callback-probe.json"
+  ],
+  "recovered_contracts": {
+    "admission_capture": {
+      "method": "A reversible INT3 at Client FUN_120c6130 was armed before the proven menu/load input path.",
+      "observed": "23 callback hits; exactly two captured descriptors passed the raw selector test (dword4 & 0x3e) == 0x20.",
+      "record_ordinal_21": {
+        "raw_descriptor_dword0": "0x14",
+        "raw_descriptor_dword1": "0x0",
+        "raw_descriptor_dword4": "0x220",
+        "descriptor_sha256": "14ee9aa2d4ba949d886c3353d2a26d041bd16bca9714804e3816645f9e38ff4e"
+      },
+      "record_ordinal_22": {
+        "raw_descriptor_dword0": "0x15",
+        "raw_descriptor_dword1": "0x1",
+        "raw_descriptor_dword4": "0x220",
+        "descriptor_sha256": "6df62e02c2f96211690fb9abef5aaf54857e905b6fb7617dd41b33f7b9447421"
+      },
+      "pointer_reuse": "Both descriptors were captured at transient address 0x1af3c8; the address was reused and is not a cross-record identity."
+    },
+    "same_process_hover_samples": {
+      "gameplay_confirmation": "Menu/load screenshots passed content gates; the later gameplay screenshots visibly show the L1_3 tavern scene and HUD.",
+      "person_point_512_327": "The screenshot displays the Вертас health/energy tooltip. owner+0x418 points to Client type2 ID22; the corresponding observed Server type2 actor key is 22. The four controller queue dwords are zero.",
+      "arch_candidate_425_455": "The cursor-only hover screenshot shows the same scene without an actor highlight. owner+0x418 is null; selection+0x41c and queue+0x424..+0x430 are zero. No selector-0x20 dword1 raw value equals a hit Client entity at this point."
+    },
+    "numeric_value_comparison": "Captured selector-0x20 dword1 values 0 and 1 numerically equal Client type2 entity IDs and Server type2 actor keys 0 and 1 present in the post-load snapshot; these are raw field-value coincidences/associations only. No pointer or recovered dataflow proves that the descriptor dword and actor-key fields share an identity namespace."
+  },
+  "uncertainty_reduced": "The only sampled apparent arch/exit point did not hit a Client actor and left the sampled local selection/action tuple zero. The two transient selector-0x20 descriptor identity words do not match the hovered person ID22; their values 0/1 only numerically match separate type2 entity/actor keys. This rejects an identity join at these sampled points, not every exit point or non-actor trigger. The selector's meaning, T11 runtime identity, downstream consumer, travel event, and destination remain UNKNOWN.",
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "reason": "A single null actor hit and raw numeric equality do not establish selector-0x20 object identity, travel semantics, or a native-to-port behavior contract."
+  },
+  "verification": {
+    "native_modules": "The observed Client.dll and GoldenLand.exe SHA-256 values match project-pinned identities.",
+    "runtime": "Disposable slot0 run used three already-verified menu drags and two cursor-only hovers after foreground and screenshot-content gates. No gameplay click was issued. Callback was armed before load; the original INT3 byte was restored and read back as 0x55, and the debugger detached.",
+    "cleanup": "Harness reports disposable reset true, baseline hashes match true, external_writes false, HKCU restoration passed, no cleanup errors, and no owned processes remaining. Independent post-run process_rows inventory found no GoldenLand.exe or dxwnd.exe.",
+    "tests": "No production code changed and no gameplay tests were added. Evidence validation is run before the evidence/state commit."
+  },
+  "remaining_limits": [
+    "The selector-0x20 descriptor fields and dword1 namespace are unnamed; numeric equality with type2 keys is not proof of object identity.",
+    "Only the arch candidate at client (425,455) and person at (512,327) were sampled; the observation does not classify every T11/exit geometry or non-actor trigger.",
+    "The controller queue was zero at both hovers; no consumer, host/Server event, WD_LoadArea handoff, destination, or player landing was observed.",
+    "No executable gameplay behavior was added to the port."
+  ],
+  "next_milestone": "Iteration873 — Target the single missing identity contract: trace the captured selector-0x20 descriptor dword1 through Client FUN_120c6130's concrete dispatch/storage path, and determine whether it is transformed or stored as a Client object key. Use the two captured values (0 and 1) plus known type2 IDs/Server keys as controls; do not infer T11 or travel from numeric equality alone. If this path does not expose an identity handoff, pivot to a materially different playable contract rather than another broad field census.",
+  "state_integrity": {
+    "recorded_at_iteration": 872,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
