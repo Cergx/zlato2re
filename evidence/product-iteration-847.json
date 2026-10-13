@@ -1,0 +1,76 @@
+{
+  "iteration": 847,
+  "title": "Trace Client entity-record admission and transform consumer",
+  "status": "CLIENT_TYPE2_RECORD_CREATES_A_DISTINCT_ID-KEYED_RENDER-ENTITY_AND_DRIVES_LOCAL_SPRITE_GEOMETRY; SERVER-TO-CLIENT_RECORD_SOURCE_UNPROVEN",
+  "derived_from": [
+    "evidence/product-iteration-755.json",
+    "evidence/product-iteration-756.json",
+    "evidence/product-iteration-757.json",
+    "evidence/product-iteration-809.json",
+    "evidence/product-iteration-831.json",
+    "evidence/product-iteration-832.json",
+    "evidence/product-iteration-846.json",
+    "runs/iteration809-id3-server-join/identity-sample.json",
+    "runs/movement-slot1-fields/static-contract.json",
+    "runs/movement-slot1-fields/observe.py",
+    "runs/iteration847-client-transform/client-transform-trace.json"
+  ],
+  "missing_gameplay_contract": "Determine whether the native per-client Server actor key is transferred to the Client-visible entity record, and recover which Client-owned fields drive the actor transform.",
+  "why_this_investigation_can_resolve_it": "Iteration809 already captured Client entity IDs and Server type2 actor IDs in one native process; Client.dll Ghidra evidence contains the type-dispatch registry, type2 object factory/loader, and the Client object's update method. Following the exact type2 record copy and transform fields can separate object identity from pointer ownership without treating Server coordinates as pixels.",
+  "uncertainty_reduced": "Client type2 entities are distinct Client-owned objects created from record input, stored in a Client registry at the record's numeric entity ID, and loaded from that record into Client-local position fields. The Client transform update derives grid and sprite geometry from those fields. In the captured RL_5 process the selected Client ID1/Cergx and occupied Server type2 actor key1 match numerically, with ID3 as an enemy positive control; no pointer or producer edge connects the Server actor to the Client record. This narrows the visible-player ownership to a separate Client entity instance keyed by ID while leaving the source/handoff open.",
+  "recovered_contracts": {
+    "client_record_registry": {
+      "function": "Client.dll FUN_120c6130",
+      "type_dispatch": "param_1[4] & 0x3e",
+      "type2_factory": "FUN_120c1ef8(2) allocates 0xa68 bytes and initializes it with FUN_12037bdc",
+      "id_and_registration": "Uses *param_1 as indexed Client entity ID, stores the created object in Client owner+0x3d8 table, marks the associated bitmap, and increments the type2 count at owner+0x438.",
+      "scope": "Record admission and Client-object registration are proven; the source of param_1 and its relation to Server execution are not."
+    },
+    "record_to_client_transform": {
+      "functions": "FUN_1203784c calls FUN_120c20cc; FUN_120c20cc copies record dwords to Client object offsets +0x04..+0x3c and duplicates selected fields to +0x148..+0x180.",
+      "position": "Client object+0x18 and +0x1c receive record dwords 5 and 6 respectively.",
+      "resource": "FUN_1203784c resolves the Client resource key and stores the resource handle at object+0xa5c.",
+      "update_dispatch": "Client object vptr+0x08 at 0x12125b30 references FUN_12037954.",
+      "grid_and_geometry": "FUN_12037954 copies +0x18/+0x1c to +0x404/+0x408, derives the Client grid fields by integer x/12 and y/9, and selects animation/frame metadata. FUN_1203766c and FUN_120371d4 derive sprite-frame rectangles/bounds from the Client position and resource metadata.",
+      "limit": "No final viewport/camera projection or draw submission is traced; these Client calculations are not Server-grid projection."
+    },
+    "native_id_crosswalk": {
+      "capture": "runs/iteration809-id3-server-join/identity-sample.json",
+      "client_controlled_actor": "Client selected entity ID1, named Cergx; captured Client-local position [882,733] and grid [73,81].",
+      "transform_sample_check": "Captured ID1 position 882,733 computes [882//12,733//9]=[73,81], matching its Client grid; ID3 position 810,789 computes [810//12,789//9]=[67,87], matching its Client grid.",
+      "server_actor": "Occupied Server type2 table slot1 has actor+0x04 key1.",
+      "positive_control": "Client ID3 Ghost Guard and Server type2 actor key3 also match numerically in the same context.",
+      "claim_boundary": "Numeric IDs match in this captured context. Server and Client pointers/tables are distinct, and no Client-record producer or direct pointer join is proven."
+    }
+  },
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "reason": "The Client transform consumer is now implementation-enabling, but no native Client entity-record input/producer or complete screen projection/draw contract is available to feed the runnable viewer. Existing world/scene rendering remains unchanged; do not synthesize an actor from Server cells or captured paths."
+  },
+  "verification": {
+    "binary_identity": "Client.dll SHA-256 fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16 is identical in authoritative, disposable baseline, and disposable work files and matches runs/movement-slot1-fields/static-contract.json.",
+    "static_analysis": "Program-scoped Ghidra Client.dll decompilation of FUN_120c6130, FUN_120c1ef8, FUN_12037bdc, FUN_1203784c, FUN_120c20cc, FUN_12037954, FUN_1203766c, and FUN_120371d4; read 96 bytes at 0x12125b00 and queried xrefs to the Client vptr and update method. static-contract.json entry-byte controls cover all listed functions except FUN_1203766c; its Ghidra body is 0x1203766c-0x12037768 and its first 32 bytes were independently matched to the mapped authoritative Client.dll.",
+    "native_evidence": "Reused the saved iteration809 read-only identity snapshot; no new runtime observation or input.",
+    "tests": "No production code changed; no behavioral test added. Evidence validation is run separately before commit."
+  },
+  "cleanup": {
+    "instrumentation": "None installed or modified.",
+    "game_runtime": "No game or DXWnd process launched, attached, or controlled in this iteration.",
+    "analysis": "No persistent debugger instrumentation or background Ghidra headless job started; MCP queries completed synchronously.",
+    "preexisting_changes": "Preserved all unrelated staged, unstaged, and untracked files; only Iteration847 evidence/state files will be staged."
+  },
+  "remaining_limits": [
+    "The Client entity record producer and the Server-to-Client record/ID handoff are not connected; identical numeric IDs do not prove shared pointers or record ownership.",
+    "WD_LoadArea's staged entry key is not connected to this Client record or to the Client transform update.",
+    "Party ownership, formation, and the relation between BT_HERO/BT_ENTS restoration and Client entity records remain open.",
+    "The final viewport/camera projection, renderer submission, and native visible-sprite parity are not recovered.",
+    "No production behavior was implemented because there is no recorded Client entity-record input for the executable viewer path."
+  ],
+  "next_milestone": "Iteration848 — trace the producer/consumer boundary feeding FUN_120c6130's type2 Client record, and test whether the record ID and position fields are sourced from the corresponding Server actor or from a separate Client/player/party constructor. Reuse the proven Client-local transform contract and the exact Server key staging evidence; stop at record-source evidence, do not infer final screen projection.",
+  "state_integrity": {
+    "recorded_at_iteration": 847,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}

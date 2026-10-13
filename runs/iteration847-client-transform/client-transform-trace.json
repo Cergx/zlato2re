@@ -1,0 +1,63 @@
+{
+  "iteration": 847,
+  "contract_question": "Does the per-client Server actor map to a Client-controlled sprite, and which data owns the Client transform?",
+  "method": "Read existing iteration809 native Client/Server identity sample and iterations755/832 evidence; program-scoped Ghidra queries against Client.dll; verify the Client.dll file hash in authoritative, disposable baseline, and disposable work copies.",
+  "client_image": {
+    "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "authoritative_baseline_work_match": true,
+    "ghidra_program": "Client.dll",
+    "ghidra_program_image_base": "0x12000000",
+    "prior_static_capture": "runs/movement-slot1-fields/static-contract.json"
+  },
+  "client_registry_admission": {
+    "function": "FUN_120c6130",
+    "record_type": "param_1[4] & 0x3e",
+    "type2_factory": "FUN_120c1ef8(2) allocates 0xa68 bytes and calls FUN_12037bdc",
+    "registry_key": "*param_1",
+    "registry_action": "Stores the newly made Client object in the indexed Client pointer table; marks the matching bitmap bit and increments the type2 count at Client owner+0x438.",
+    "limitation": "The function accepts a record pointer; this trace did not identify the record producer or prove a network origin."
+  },
+  "client_type2_record_copy": {
+    "loader": "FUN_1203784c is the type2 object's vtable +0x04 loader and calls FUN_120c20cc.",
+    "copy_helper": "FUN_120c20cc copies record dwords param_1[0..14] to Client object offsets +0x04..+0x3c, and duplicates selected values to +0x148..+0x180.",
+    "position_fields": {
+      "client_object_plus_0x18": "record dword 5",
+      "client_object_plus_0x1c": "record dword 6"
+    },
+    "resource": "FUN_1203784c resolves the resource key and stores the Client-side resource handle at object+0xa5c."
+  },
+  "client_transform_consumer": {
+    "runtime_observed_vptr": "0x12125b28",
+    "method_vtable_slot": "Client vptr+0x08 at 0x12125b30 points to FUN_12037954 (Ghidra xref and decompile).",
+    "position_to_grid": "When object+0xa60 is zero, FUN_12037954 copies position +0x18/+0x1c to +0x404/+0x408, derives +0x3c0/+0x3cc as x/12 and +0x3c4/+0x3d0 as y/9, and chooses the animation/frame data by fields including +0x24 and +0x28.",
+    "sprite_geometry_helpers": {
+      "FUN_1203766c": "Selects frame offsets/dimensions from the resolved resource and animation fields.",
+      "FUN_120371d4": "Uses the Client object's +0x18/+0x1c position and selected frame metadata to derive additional sprite rectangles/bounds at +0x3d4..+0x400."
+    },
+    "projection_limit": "These functions do not establish final viewport/camera projection or a Client draw submission; no Server grid is converted to pixels."
+  },
+  "native_identity_join": {
+    "source": "runs/iteration809-id3-server-join/identity-sample.json",
+    "client_id1": "Selected Client entity ID1, Cergx, position [882,733], grid [73,81].",
+    "server_id1": "Occupied Server type2 actor slot1 has actor+0x04 key 1.",
+    "positive_control": "Client entity ID3 is the captured Ghost Guard; occupied Server type2 actor slot3 has key 3. Iteration832 states this as a one-context numeric identity join only.",
+    "interpretation": "Client and Server own distinct object tables/pointers. Numeric key equality is observed, but no direct pointer join or record producer connecting this Server actor to FUN_120c6130's Client input was established."
+  },
+  "uncertainty_reduced": "The visible Client entity is built as its own record-backed type2 Client object keyed by entity ID. Its local position fields drive Client grid and sprite geometry. The same native session contains Server actor key1 and Client player ID1, but this equality alone does not prove the Server object supplies the Client record or transform.",
+  "not_recovered": [
+    "Server actor-to-Client record producer or transfer timing",
+    "whether WD_LoadArea's points_entrance callback affects this Client object",
+    "party ownership/formation crosswalk",
+    "final screen projection, draw call, or native sprite render integration",
+    "production input for reproducing Client actor records"
+  ],
+  "raw_query_results": {
+    "xref_to_client_actor_update": "From 0x12125b30 [DATA]",
+    "xref_to_runtime_vptr": [
+      "From 0x12037c63 in FUN_12037bdc [DATA]",
+      "From 0x12037d0e in FUN_12037cd0 [DATA]"
+    ],
+    "ghidra_read_memory_0x12125b00_96_bytes": "ffffffff8b250f12000000007c250f12587d0312cc200c12626c0e12626c0e12507d03127c7d0312587d03124c780312547903120c7b03126c7703125c7d03124c302e4d35395f44656d69736861646f7700000000000000b4f94664305fd43f"
+  },
+  "runtime_or_instrumentation": "None started or modified in iteration847."
+}
