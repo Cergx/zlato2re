@@ -332,7 +332,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         steps = (REACH + 24) // Player.STEP
         start = (port_only_seed['x'] + steps * Player.STEP,
                  port_only_seed['y'])
-    static_hud_layer = None
+
+    travel_edge = None
+    if scene.name.casefold() == 'l1_3' and levels_pak is not None:
+        from travel import exits_from, load_exits
+        loadarea_edges, _globalmap_edges = load_exits(levels_pak)
+        candidates = tuple(
+            edge for edge in exits_from(scene.name, loadarea_edges)
+            if edge.script_name.casefold() == 'tg_exit_l1_2.scr'
+            and edge.target_level.casefold() == 'l1_2')
+        if len(candidates) == 1:
+            travel_edge = candidates[0]
     engine_resources = None
     if not port_only_mode and (scene.name.casefold() == 'l1_3' or movement is not None):
         from pak_reader import Pak
@@ -381,6 +391,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'dialogue_page_kind': None, 'dialogue_page': None,
         'dialogue_error': None, 'dialogue_choice_buttons': [],
         'port_only_active': False, 'port_only_speaker': None, 'walking': False,
+        'scene_changed': False, 'travel_status': None,
         'inventory_visible': False, 'inventory_panel': None,
         'global_map_window': None, 'global_map_photo': None,
         'trade_window': None, 'trade_photo': None,
@@ -447,6 +458,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                   'test control. NPCs do not move; formation and following are unsupported. '
                   'Actor art and HUD remain previews.'),
             wraplength=max(260, frame_width)).pack()
+    dialogue_notice_label = None
     if port_only_mode:
         status_label = tkinter.Label(
             root,
@@ -457,7 +469,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             wraplength=max(260, frame_width))
         status_label.pack()
     elif dialogue_pages:
-        tkinter.Label(
+        dialogue_notice_label = tkinter.Label(
             root,
             text=('Port choice buttons pass generated reply IDs directly as '
                   'LastAnswer; native callback/outgoing requests are not '
@@ -468,9 +480,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                   'command handoff, mixing, and spatial parameters remain '
                   'unresolved. The 0x3583 terminal transition is a separately '
                   'captured clear record, not a claimed state-write result.'),
-            wraplength=max(260, frame_width)).pack()
+            wraplength=max(260, frame_width))
+        dialogue_notice_label.pack()
+    static_hud_notice = None
     if static_hud_layer is not None:
-        tkinter.Label(
+        static_hud_notice = tkinter.Label(
             root,
             text=('PORT_ONLY HUD: gpanel_new.scr bottom-band geometry '
                   '(object top >= 630) and first exact-size declared bitmap '
@@ -478,7 +492,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                   'native state. Dynamic values/slider positions, button hit '
                   'tests/actions, and native transparency/stacking are '
                   'unsupported; no saved-state parity is claimed.'),
-            wraplength=max(260, frame_width)).pack()
+            wraplength=max(260, frame_width))
+        static_hud_notice.pack()
 
     viewport_status_label = tkinter.Label(
         root, text=(movement.status() if movement is not None else
@@ -970,7 +985,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     def compose_world_view():
         if movement is not None:
             return compose_movement_view(scene, movement, sprite, scale)
-        return compose(scene, player, sprite, scale, viewport_offset=viewport['offset'])
+        return compose(scene, player, sprite, scale,
+                       viewport_offset=viewport['offset'])
 
     def clear_dialogue_choice_buttons():
         for button in state['dialogue_choice_buttons']:
@@ -1085,6 +1101,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             else:
                 overlay_y = img.height - 20
             overlay = (
+                'PORT_ONLY scene view — landing/state unsupported'
+                if state['scene_changed'] else
                 'GROUND MOVE — terrain/fixed occupancy; bounded SW routes / HJKL pan / Q quit'
                 if movement is not None else
                 'PORT_ONLY/UNSUPPORTED — arrows: debug step / h j k l: pan view / Run: approach / Q: quit'
@@ -1092,9 +1110,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'CSCRIPT SLICE — arrows: debug nudge / h j k l: pan / D: replay / later edges: captured / Q: quit'
                 if dialogue_pages else
                 'PORT VIEW — arrows: debug nudge / h j k l: pan view / Q: quit')
+            position = (
+                '  (%d,%d)' % (player.x, player.y)
+                if player is not None else '')
             ImageDraw.Draw(img).text(
-                (8, overlay_y), overlay + '  (%d,%d)' % (player.x, player.y),
-                fill=(255, 255, 0))
+                (8, overlay_y), overlay + position, fill=(255, 255, 0))
         holder['img'] = ImageTk.PhotoImage(img)
         holder['frame'] = img
         label.configure(image=holder['img'])
@@ -1222,12 +1242,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         refresh()
 
     def show_kotar_page():
-        if not dialogue_pages:
+        if not dialogue_pages or state['scene_changed']:
             return
         receive_kotar_page(0)
 
     def select_kotar_reply():
+        if not dialogue_pages or state['scene_changed']:
+            return
         index = state['dialogue_index']
+        if index is None:
+            return
         if index in (0, 2):
             try:
                 calculated = _calculated_kotar_page(
@@ -1245,11 +1269,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         edge = captured_reply_transition(dialogue_pages, index)
         if edge is not None:
             receive_kotar_page(edge[0])
-
     def select_calculated_choice(selected_key):
         index = state['dialogue_index']
         page = state['dialogue_page']
-        if (state['dialogue_page_kind'] != 'calculated'
+        if (state['scene_changed']
+                or state['dialogue_page_kind'] != 'calculated'
                 or index not in (1, 2, 3, 4, 5)
                 or selected_key not in page.get('selectable_keys', ())):
             return
@@ -1288,6 +1312,76 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     def quit_viewer():
         state['done'] = True
         refresh()
+    def run_port_only_scene_switch():
+        nonlocal scene, player, viewport_size, sef_inventory_records
+        nonlocal static_hud_layer
+        if (travel_edge is None or state['scene_changed'] or state['done']
+                or state['walking'] or state['inventory_visible']
+                or not presentation.closed):
+            return
+        if any(state[name] is not None for name in (
+                'global_map_window', 'trade_window', 'save_window',
+                'save_scene_window', 'spell_window')):
+            return
+        from travel import load_destination_scene
+        destination = load_destination_scene(
+            levels_pak, travel_edge, scripts_pak=scripts_pak,
+            persons_pak=persons_pak)
+        scene = destination
+        # No player or actor state is carried across this resource-only switch.
+        player = None
+        sef_inventory_records = [
+            person for person in scene.persons if person.get('scr_inv')
+        ]
+        state['scene_changed'] = True
+        state['travel_status'] = (
+            'PORT_ONLY: loaded packaged destination %s from %s. Native hover '
+            'trigger and map dispatch were not executed; entry %s remains '
+            'opaque; player landing and actor persistence are unsupported.'
+            % (scene.name, travel_edge.script_name, travel_edge.entry))
+        state['dialogue_index'] = None
+        state['dialogue_page_kind'] = None
+        state['dialogue_page'] = None
+        state['dialogue_error'] = None
+        clear_dialogue_choice_buttons()
+        if dialogue_reply_button is not None:
+            dialogue_reply_button.pack_forget()
+        if deferred_command_label is not None:
+            deferred_command_label.pack_forget()
+        if audio_status_label is not None:
+            audio_status_label.pack_forget()
+        if dialogue_notice_label is not None:
+            dialogue_notice_label.pack_forget()
+        close_trade_preview()
+        close_save_browser()
+        close_global_map_preview()
+        close_spell_effect_preview()
+        static_hud_layer = None
+        if static_hud_notice is not None:
+            static_hud_notice.configure(
+                text='Destination HUD/state is not recovered; source HUD not carried.')
+        if kotar_button is not None:
+            kotar_button.configure(
+                text='Kotar checkpoint belongs to L1_3; disabled',
+                state='disabled')
+        if kotar_notice_label is not None:
+            kotar_notice_label.pack_forget()
+        inventory_button.configure(
+            text='Actor inventory unknown after scene switch',
+            state='disabled')
+        viewport_size = (scene.width // scale, scene.height // scale)
+        _crop_width, _crop_height, max_x, max_y = viewport_geometry(
+            viewport_size)
+        viewport['offset'] = (max_x // 2, max_y // 2)
+        viewport_status_label.configure(text=state['travel_status'])
+        root.title(
+            'zlato2re port viewer — %s [PORT_ONLY SCENE SWITCH; LANDING UNKNOWN]'
+            % scene.name)
+        travel_button.configure(
+            text='Destination scene loaded; landing unsupported',
+            state='disabled')
+        refresh()
+
 
     def run_port_only_approach():
         if not port_only_mode or state['walking']:
@@ -1334,7 +1428,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             quit_viewer()
         elif state['walking']:
             return
-        elif key == 'd':
+        elif key == 'd' and not state['scene_changed']:
             show_kotar_page()
         elif key == 'v':
             toggle_inventory()
@@ -1343,7 +1437,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         elif key in PAN_KEYMAP:
             pan_dx, pan_dy = PAN_KEYMAP[key]
             pan_viewport(pan_dx * VIEWPORT_STEP, pan_dy * VIEWPORT_STEP)
-        elif key in KEYMAP and movement is None:
+        elif key in KEYMAP and movement is None and player is not None:
             player.step(*KEYMAP[key])
             if port_only_mode:
                 update_port_proximity()
@@ -1401,6 +1495,21 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             command=lambda dx=dx, dy=dy: pan_viewport(dx, dy)).pack(
                 side='left')
     viewport_controls.pack()
+    travel_button = None
+    kotar_button = None
+    kotar_notice_label = None
+    if travel_edge is not None:
+        tkinter.Label(
+            root,
+            text=('PORT_ONLY: selecting this control loads the packaged L1_2 '
+                  'scene from L1_3’s WD_LoadArea mapping. This does not run the '
+                  'native hover/map dispatch or apply the opaque entry key; '
+                  'player landing and actor persistence remain unsupported.'),
+            wraplength=max(260, frame_width)).pack()
+        travel_button = tkinter.Button(
+            root, text='PORT_ONLY: load L1_2 destination scene',
+            command=run_port_only_scene_switch)
+        travel_button.pack()
     if movement is not None:
         route_control_button = tkinter.Button(
             root, text='Enable frozen synthetic occupancy control (SW routes only)',
@@ -1411,18 +1520,21 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             root, text='Run PORT_ONLY approach path',
             command=run_port_only_approach).pack()
     elif movement is None:
-        tkinter.Button(
+        kotar_button = tkinter.Button(
             root, text='Replay initial captured Kotar checkpoint',
-            command=show_kotar_page).pack()
+            command=show_kotar_page)
+        kotar_button.pack()
         if dialogue_pages:
             dialogue_reply_button = tkinter.Button(
                 root, text='Calculate supported CScript reply for 0x3551',
                 command=select_kotar_reply)
-            tkinter.Label(
-                root, text='Kotar_povtor is calculated and carried in local '
-                'CScript state; item/quest command effects and native variable '
-                'readback remain unsupported.',
-                wraplength=max(260, frame_width)).pack()
+            kotar_notice_label = tkinter.Label(
+                root,
+                text='Kotar_povtor uses local calculated CScript state; '
+                'item/quest command effects and native variable readback '
+                'remain unsupported.',
+                wraplength=max(260, frame_width))
+            kotar_notice_label.pack()
     spell_button = tkinter.Button(
         root, text='Preview BoilingBlood effect frames (PORT_ONLY)',
         command=open_spell_effect_preview)

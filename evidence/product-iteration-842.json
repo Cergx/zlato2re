@@ -1,0 +1,82 @@
+{
+  "iteration": 842,
+  "title": "Integrate a PORT_ONLY L1_3 to L1_2 scene switch in the main viewer",
+  "status": "PORT_ONLY_DESTINATION_SCENE_SWITCH_INTEGRATED_NATIVE_TRIGGER_AND_LANDING_UNKNOWN",
+  "missing_gameplay_contract": "Provide one integrated playable-viewer scene change from a real parsed L1_3 WD_LoadArea edge to the verified packaged L1_2 scene, while keeping entry handling, native trigger semantics, player landing, and actor persistence explicitly unsupported.",
+  "why_this_investigation_can_resolve_it": "Existing evidence identifies the compiled L1_3 exit script and WD_LoadArea target; host/Server analysis supplies a bounded map-command path but not landing semantics. The configured levels archive can verify whether L1_2 is a loadable resource. The main viewer can consume that scene without claiming it executed the native transition.",
+  "prior_evidence_reused": [
+    "evidence/native-l1-3-exit-trigger-contract-20260915.json: the L1_3 tg_exit_L1_2.scr route invokes WD_LoadArea('L1_2','L1_2_e_L1_3'); trigger projection/hit and landing remain unresolved.",
+    "evidence/client-dialogue-cs-20261004.json: the host accepts map <target>, stores an entry key, and the map callback loads the named SEF; player landing is not established.",
+    "evidence/product-iteration-784.json: the map/load_area server route is already bounded, but the entry-to-player landing contract is unresolved.",
+    "evidence/product-iteration-841.json: pivoted from a third unsuccessful notice-record research milestone to an integrated travel attempt."
+  ],
+  "uncertainty_reduced": "The L1_3 parsed exit is now tied to a concrete, loadable L1_2 destination scene in the configured levels corpus and the main viewer can display it after an explicit PORT_ONLY action. This establishes resource-level scene-switch feasibility, not native transition execution. It does not reduce uncertainty about trigger hit-testing, host map dispatch, entry interpretation, player spawn/landing, actor persistence, or subsequent playable movement.",
+  "recovered_contracts": {
+    "source_exit": {
+      "source_level": "L1_3",
+      "script": "tg_exit_L1_2.scr",
+      "compiled_call": "WD_LoadArea('L1_2','L1_2_e_L1_3')",
+      "evidence_classification": "Existing static native evidence; not executed in this invocation."
+    },
+    "destination_resource": {
+      "level_key": "l1_2",
+      "configured_archive_resource": "levels\\lvl\\l1_2.lvl",
+      "scene_dimensions": [4032, 2944],
+      "lightmap_present": true,
+      "lightmap_bytes": 7115715,
+      "scene_person_count": 41,
+      "placement_count": 112,
+      "entry_consumed": false
+    }
+  },
+  "implementation": {
+    "changed_gameplay_behavior": true,
+    "behavior": "The main L1_3 viewer now exposes an explicitly labeled PORT_ONLY control for this parsed exit. It loads the packaged L1_2 scene through the common scene renderer, switches the existing main window, removes the source player sprite/source HUD and source-specific dialogue/inventory controls, and labels destination landing and actor state unknown. No entry key, captured player coordinate, or actor state is applied.",
+    "production_files_changed": [
+      "replay/travel.py",
+      "replay/input_play.py",
+      "replay/README.md"
+    ],
+    "test_files_changed": [
+      "tests/test_travel.py",
+      "tests/run_all.py"
+    ]
+  },
+  "verification": {
+    "focused_tests": "python tests/test_travel.py: 8 tests passed after final test naming.",
+    "full_suite": "python tests/run_all.py: 279 tests passed; test_travel.py reported 8. The full suite ran before a name-only cleanup of the new test; the post-rename focused run passed all 8.",
+    "syntax": "python -m py_compile replay/travel.py replay/input_play.py tests/test_travel.py tests/run_all.py completed successfully.",
+    "viewer_smoke": {
+      "result": "The owned Tk viewer loaded L1_3, verified its own window was foreground before invoking the PORT_ONLY button, switched to the L1_2 scene, showed the landing-unknown title, captured the displayed frame and destroyed its own window.",
+      "title": "l1_2 [PORT_ONLY SCENE SWITCH; LANDING UNKNOWN]",
+      "frame_dimensions": [576, 420],
+      "foreground_gate": "Passed immediately before input to the owned viewer window.",
+      "frame_screenshot": "runs/iteration842-travel/play_last.png",
+      "frame_screenshot_sha256": "9e6224111e111e3d2dce77adb0a1fca89b4cd51132b196ac006758198dbae04d",
+      "desktop_screenshot": "runs/iteration842-travel/desktop.png",
+      "desktop_screenshot_sha256": "7a3a97e06dad00119156fe98208b38248ba288e5a7e2c37e2a8a2e06489673a9"
+    },
+    "native_runtime": "No GoldenLand/DXWnd process was launched or interacted with; no native parity claim is made."
+  },
+  "cleanup": {
+    "owned_processes_started": [
+      "The project Tk viewer smoke process exited normally after destroying its own window.",
+      "The full test runner completed with exit status 0."
+    ],
+    "instrumentation": "None applied.",
+    "protected_inputs_or_runtime_mutations": "None; configured resource archives were read only."
+  },
+  "remaining_limits": [
+    "Native trigger collision/hit-testing and its relationship to the compiled hover script are not recovered.",
+    "The transition is not launched through native hover, WD_LoadArea execution, or host map dispatch.",
+    "The entry key L1_2_e_L1_3 remains opaque and is not used to place the player.",
+    "Player landing, camera placement, party/actor restoration, and destination HUD state are unsupported; the player is intentionally absent after the port-only switch.",
+    "No movement or interaction contract is activated in the destination scene by this change; this is not a complete playable travel system or full-game deliverable."
+  ],
+  "next_milestone": "Iteration 843 — recover native trigger hit/hover, WD_LoadArea/host map dispatch, and entry-key landing semantics for the concrete L1_3 to L1_2 edge. Replace the manual PORT_ONLY switch only for supported behavior, then verify destination player/actor state against native evidence.",
+  "state_integrity": {
+    "recorded_at_iteration": 842,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}

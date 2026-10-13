@@ -393,3 +393,16 @@ When a matching packaged `.lvl` resource exists, “Preview packaged scene
 position, changed actors, inventory, or world state. The browser does not
 implement native slot selection, load, save, timestamps, mutation, or any other
 world/party fields.
+
+## Explicit L1_3 to L1_2 scene switch — PORT_ONLY
+
+`python -m replay.input_play --play` exposes one explicit button for the
+parsed L1_3 `tg_exit_L1_2.scr` `WD_LoadArea("L1_2", "L1_2_e_L1_3")` edge. The
+button loads the verified `levels\\lvl\\l1_2.lvl` scene into the main viewer;
+it is a resource-level PORT_ONLY switch, not execution of the native hover
+trigger, queued `map <target>` command, or a claim of native travel parity.
+The entry string remains opaque and is not applied. After the switch the
+viewer shows the L1_2 background without a player sprite or carried actor
+state; player landing, actor persistence, and subsequent gameplay there remain
+unsupported. The only interaction supported by this milestone is the explicit
+scene switch, not walking into or hit-testing the TDSC exit.

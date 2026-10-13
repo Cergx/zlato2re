@@ -4,7 +4,10 @@ Built from SEF trigger -> tg_exit script -> WD_LoadArea(level, entry).
 Duplicate script basenames across level dirs are distinct exits: the
 entry suffix encodes the source level (L10_2_e_L10_1 = entry from
 L10_1), and resolution prefers the copy whose entry names the source
-(294/300 exits). The port executes no transfer: static graph only.
+level (294/300 exits). The port does not execute native trigger/VM/map
+dispatch. `load_destination_scene` supports an explicit PORT_ONLY
+resource-level scene switch; it does not consume the entry key, place the
+player, or restore actor state.
 """
 import os
 import re
@@ -111,6 +114,29 @@ def exits_from(source_level, loadarea_exits):
     """Exits leaving one level (case-insensitive; pak keys are lower)."""
     want = source_level.lower()
     return tuple(e for e in loadarea_exits if e.source_level.lower() == want)
+
+
+def load_destination_scene(levels_pak, exit_record, scripts_pak=None,
+                           persons_pak=None):
+    """Load a graph edge's packaged destination scene, without native effects.
+
+    This is a PORT_ONLY scene switch primitive. It does not execute the
+    transition trigger, dispatch ``map <target>``, interpret the opaque entry
+    key, or calculate player/actor landing or persistence.
+    """
+    if not isinstance(exit_record, LevelExit):
+        raise TypeError('exit_record must come from the parsed LoadArea graph')
+    target = exit_record.target_level.casefold()
+    level_key = 'levels\\lvl\\' + target + '.lvl'
+    if level_key not in levels_pak.by_name:
+        raise KeyError(level_key)
+    from scene_render import load_scene
+    scene = load_scene(
+        levels_pak, target, levels_pak,
+        scripts_pak=scripts_pak, persons_pak=persons_pak)
+    if scene.lightmap_bytes is None:
+        raise ValueError('destination scene %s has no layer.jpg' % target)
+    return scene
 
 
 def transition_resources(levels_pak, source_level):
