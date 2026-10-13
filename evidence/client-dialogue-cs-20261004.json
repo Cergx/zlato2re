@@ -15812,5 +15812,27 @@
     },
     "runtime_observation": "Unique Hero key22 owner39: one stable kind18/ref812/amount1000 record before goodbye; terminal reply not sent, reward delta UNKNOWN.",
     "implementation": "No production gameplay behavior changed."
+  },
+  "NATIVE_ITERATION883_PERSON_ADD_ITEM_OWNER_INSERTION_CONTRACT": {
+    "iteration": 883,
+    "status": "STATIC_INSERTION_OWNER_AND_STACK_FIELDS_RECOVERED; EXECUTABLE_INTEGRATION_BLOCKED",
+    "evidence_file": "evidence/product-iteration-883.json",
+    "evidence_file_sha256": "58d8f521f090d4ac9650a1110e9def27fcdbf29f8faa710e8fee15fee3c5da3a",
+    "static_contract": "FUN_1404cd28 resolves a key and matches current items at +0xa8; stack amounts are +0xb0 with cap +0x34. FUN_1404e3a4/FUN_1404f4fc allocate and register records, storing owner+4 at item +0xac, item reference at +0xa8, and requested amount at +0xb0 on the registration path.",
+    "item_key_reference": "QST_1_0_51 -> 1019 from Iteration774 map evidence; static expected reference only, not a runtime grant.",
+    "unresolved": [
+      "CScript literal 1.0 to handler count conversion",
+      "allocator registration mode value on this CScript command path",
+      "actual post-reply Hero owner record and persistence"
+    ],
+    "implementation": "None: no integrated CScript dispatcher/current-item owner state in the runnable port. Do not invent a disconnected item grant.",
+    "source_sha256": {
+      "evidence/native-server-full-disassembly-20260916.txt": "46dcc59ffb848d30c207079a73a3ce0d0f83410a7e68fc05af022095c8f313c0",
+      "runs/iteration767-cscript-item-command/person_add_item_handler.txt": "15437b4dff47d53f7bfe7ab3909210a84de7cb08eff7c757e80550b9b7d2378a",
+      "evidence/product-iteration-767.json": "ab6f420d37f65c5f0b31a44e5e5ce0552c583d0cb324f17d692b950c247e9a5c",
+      "evidence/product-iteration-774.json": "9a02dbc25aa61b9b3137a0cb8f558a74ceecceff0677bb62dcc3754c1682145a",
+      "evidence/product-iteration-775.json": "fefc5f0ebdf27fcf3181cb85564ffde8ed24198f2991b5537d113b52c08b3c6f",
+      "evidence/product-iteration-882.json": "e779ff95ec0b18f4b695463a3b804d6ffb274667ed9488dd5629d134f2c5e8f2"
+    }
   }
 }

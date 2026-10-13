@@ -1,0 +1,68 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 883,
+  "title": "Trace RS_PersonAddItem into native current-item registry insertion",
+  "status": "STATIC_INSERTION_OWNER_AND_STACK_FIELDS_RECOVERED; EXECUTABLE_INTEGRATION_BLOCKED",
+  "missing_gameplay_contract": "Determine how the known QST_1_0_51 CScript call reaches the Server current-item container, what the native writer stores, and whether the supported port can execute that behavior.",
+  "why_this_investigation_can_resolve_it": "Existing static evidence already identifies the compiled Kotar tag-48 call, the Server command registration/handler, and the current-item allocator. Reading the complete allocator/owner-insertion and handler argument dataflow can connect item identity, count storage, stacking, and owner registry writes without replaying the full dialogue route.",
+  "uncertainty_reduced": [
+    "FUN_1404cd28 resolves its item-key argument through the provider vtable+0x2c; for an existing matching owner item it compares current-item +0xa8 against the resolved reference and operates on amount +0xb0 using stack limit +0x34.",
+    "The primitive reads the owner container's slot-index array at +0x0c and occupancy bitmap at +0x14, then resolves each numeric slot value through manager DAT_14088DF8: span +0x1c, occupancy bitmap +0x20, object pointer table +0x18.",
+    "For an existing stackable owner item whose current quantity is below its +0x34 cap, FUN_1404cd28 adds min(remaining request, cap-current) to +0xb0 and subtracts that amount from its remaining request. It chunks remaining work by the referenced provider item record's +0x30 field before calling FUN_1404e3a4.",
+    "FUN_1404e3a4 independently scans manager-registered objects by resolved +0xa8 reference. Its existing-object path can increment +0xb0 by one when +0x34 is greater than one and current amount is below the cap; otherwise it creates a 0xc0-byte current-item record, initializes it, and calls FUN_1404f4fc.",
+    "FUN_1404f4fc resolves the script item key into current-item +0xa8, stores the registry index in +0xa4, and copies template metadata including +0x34. In FUN_1404e3a4, when its second argument is nonzero, the new item is registered in the global manager bitmap/pointer table, owner+0x04 is copied to item +0xac, the third argument is copied to item +0xb0, and the item registry index is stored in the owner's indexed slot table with its presence bit set.",
+    "The already-proven QST_1_0_51 key maps to provider reference/template ID 1019. Thus 1019 is the statically resolved reference that the allocator's provider lookup would write to +0xa8 for this key; this is not proof that the native runtime created such an object.",
+    "The existing compiled Kotar script contains command 0x05000004(Hero,QST_1_0_51,1.0), and the Server registry maps it to RS_PersonAddItem / FUN_14041320. That handler resolves the person owner and calls FUN_1404cd28 with item/count globals."
+  ],
+  "evidence": {
+    "native_disassembly": {
+      "path": "evidence/native-server-full-disassembly-20260916.txt",
+      "sha256": "46dcc59ffb848d30c207079a73a3ce0d0f83410a7e68fc05af022095c8f313c0",
+      "functions_and_lines": {
+        "FUN_1404cd28_owner_lookup_stack_and_chunking": [95359, 95575],
+        "FUN_1404e3a4_existing_stack_allocation_registration_owner_assignment": [97016, 97455],
+        "FUN_1404f4fc_provider_reference_and_template_copy": [98446, 98505]
+      }
+    },
+    "command_handler": {
+      "path": "runs/iteration767-cscript-item-command/person_add_item_handler.txt",
+      "sha256": "15437b4dff47d53f7bfe7ab3909210a84de7cb08eff7c757e80550b9b7d2378a",
+      "lines": [51, 86]
+    },
+    "prior_product_evidence": {
+      "evidence/product-iteration-767.json": "ab6f420d37f65c5f0b31a44e5e5ce0552c583d0cb324f17d692b950c247e9a5c",
+      "evidence/product-iteration-774.json": "9a02dbc25aa61b9b3137a0cb8f558a74ceecceff0677bb62dcc3754c1682145a",
+      "evidence/product-iteration-775.json": "fefc5f0ebdf27fcf3181cb85564ffde8ed24198f2991b5537d113b52c08b3c6f",
+      "evidence/product-iteration-882.json": "e779ff95ec0b18f4b695463a3b804d6ffb274667ed9488dd5629d134f2c5e8f2"
+    },
+    "source_recheck": "SHA-256 values above were recomputed in this invocation. The QST_1_0_51 -> 1019 mapping and CScript/handler relationship are inherited from the cited earlier evidence, not newly recaptured."
+  },
+  "implementation_decision": {
+    "new_executable_gameplay_behavior": "NONE",
+    "reason": "The repository's replay/cs_dialogue.py evaluates only an explicitly supported subset and rejects unknown commands; the current runnable path has no Server CScript command dispatcher or per-person current-item owner state. replay/item_catalog.py resolves resource art only, and replay/input_play.py exposes a PORT_ONLY inventory preview. Adding an isolated guessed grant model would not integrate with gameplay. The native insertion contract is now more precise, but execution requires resolving CScript argument conversion and the allocator mode argument and connecting it to a real stateful consumer.",
+    "fidelity_boundary": "The compiled literal 1.0 is not evidence that the handler receives integer count 1. The handler's count global is passed into FUN_1404cd28, but the tag-48 numeric conversion and resulting runtime value were not established. The nonzero registration/owner-link condition in FUN_1404e3a4 is visible, but the exact value passed by this CScript handler is not established. Static insertion code does not prove the Kotar reply executed or any Hero inventory changed."
+  },
+  "verification": {
+    "method": "Read-only inspection of existing Server.dll disassembly and preserved CScript handler/product evidence; no new native launch, runtime input, debugger, instrumentation, test, or production-code change.",
+    "static_control": "Addressed instructions in FUN_1404cd28, FUN_1404e3a4, and FUN_1404f4fc show the described bitmap/index tests, matching +0xa8 reference, amount/cap writes, manager/owner insertion writes, and return cleanup; the handler evidence passes the same item and count globals into FUN_1404cd28.",
+    "source_hashes_recomputed": true,
+    "evidence_validator": "PASS: python tools/validate_evidence.py reported 1220 evidence files and 0 failures."
+  },
+  "cleanup": {
+    "owned_runtime_processes_launched": 0,
+    "instrumentation_changed": false,
+    "cleanup_required": false
+  },
+  "limits": [
+    "The tag-48 CScript numeric argument conversion from 1.0 to handler count is UNKNOWN.",
+    "The value of the nonzero mode/registration argument used by FUN_1404e3a4 through this command path is UNKNOWN.",
+    "No post-reply native owner snapshot proves the runtime item reference, amount, stack placement, or save persistence for Hero.",
+    "The current port has no integrated item-grant command executor/current-item owner state, so no product behavior was implemented.",
+    "No user-visible inventory notification or UI behavior was established by the item registry writes."
+  ],
+  "next": "Iteration884: trace tag-48 numeric argument coercion and the RS_PersonAddItem call's forwarded allocator mode through existing CScript evaluator/Server disassembly. Decide whether a genuine stateful gameplay consumer exists before implementing; do not add a standalone grant model. Keep actual Kotar reward execution and resulting Hero owner state unclaimed without an independent runtime post-state sample.",
+  "state_integrity": {
+    "recorded_at_iteration": 883,
+    "unrelated_working_tree_changes_preserved": true
+  }
+}
