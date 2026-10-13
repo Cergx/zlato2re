@@ -14734,5 +14734,16 @@
       "validator": "python tools/validate_evidence.py reported 1166 evidence files and zero failures.",
       "native": "No new native run; no exact item action prerequisite."
     }
+  },
+  "NATIVE_SCRIPT_MONEY_OWNER_SUM_AND_FIRST_RECORD_REPLACEMENT_ITERATION863": {
+    "status": "PROVEN_STATIC",
+    "derived_from": [
+      "evidence/product-iteration-863.json",
+      "runs/iteration863-money-contract/raw-verification.json"
+    ],
+    "contract": "RS_GetMoney code 0x05000008 / FUN_14041120 resolves the script-selected world actor through FUN_14027f7c and actor+0x10 to an owner via DAT_14088df8. FUN_1404c494 sums +0xb0 across owned current item records with dword +0x08 exactly 0x12. The ch_money replacement path FUN_1404c3b4 writes only the first enumerated match and creates nothing if absent; it is not additive.",
+    "lookup_correction": "Ghidra output for FUN_1404bf8c misleadingly shows return zero on both branches. Complete PE-mapped bytes prove the success branch returns the out-pointer from [esp]; only lookup failure yields zero.",
+    "limits": "No current-player or saved owner join, native UI total crosscheck, quest/trade/loot mutation contract, template inference, or production gameplay change. Native menu availability check sent zero inputs; travel projection and landing remain open.",
+    "verification": "Six read-only disposable-project queries retained exit 0 and verifier success; per-file copy hashes unchanged and cleanup passed in each. Complete byte decoding crosschecks six bodies and binding window. No owned game/headless processes or patches remained."
   }
 }

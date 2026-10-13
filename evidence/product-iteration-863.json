@@ -1,0 +1,82 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 863,
+  "title": "Pivot from unassociated travel input to script-visible inventory-backed money",
+  "status": "PROVEN_STATIC_MONEY_AGGREGATION_AND_FIRST_RECORD_REPLACEMENT; OWNER_TO_PLAYER_AND_SAVE_JOIN_OPEN",
+  "missing_gameplay_contract": {
+    "initial": "Join the packaged L1_3 T11 travel trigger to native entry-callback execution and controlled-player landing.",
+    "pivot": "Determine what current state RS_GetMoney reads and what the registered ch_money mutation changes, so inventory/economy code can calculate money from actual owned instances rather than templates or captured UI totals."
+  },
+  "why_this_investigation_can_resolve_it": "A passive use of the proven disposable menu launcher distinguishes naturally acquired foreground from the failed focus-repair methods. With no proven travel screen target, sending another guessed gesture would not resolve the travel contract. Existing Iteration609 names the ch_money registration but deliberately stops before its handler because dialogue was its scope. Following that exact registered handler through its value accessor, setter, owner resolver and item resolver can recover a concrete current-state economy contract. The second direct getter caller supplies a separately registered CScript consumer, RS_GetMoney.",
+  "uncertainty_reduced": [
+    "This native launch naturally foregrounded its verified disposable GX-Class window and reached the actual main menu. No foreground repair or input was used. This is one successful desktop sample, not a diagnosis of Iterations859/860 or evidence of loaded gameplay or travel.",
+    "Money is not established as an actor scalar or template default: the native getter sums item-record +0xb0 values for owned, resolved records whose dword +0x08 is exactly 0x12. The current owner membership and global occupied item table directly determine the records read.",
+    "The ch_money setter is replacement, not addition: it assigns its supplied dword to +0xb0 of the first matching record in enumeration order and returns. It does not update every matching record, clamp the value, or create a record when no match exists.",
+    "RS_GetMoney is bound to command 0x05000008 and FUN_14041120. It resolves a world actor through FUN_14027f7c, uses actor+0x10 to look up an inventory owner, and calls the same sum getter. Missing context, actor or owner yields numeric zero. That actor is not yet joined to the visible player or serialized owner.",
+    "Ghidra incorrectly renders FUN_1404bf8c as always returning zero. Complete section-mapped decoding proves the successful map-lookup branch returns the out-pointer from its local stack slot; only lookup failure returns zero. The owner route is therefore real, not dead code inferred from misleading pseudocode."
+  ],
+  "recovered_contracts": {
+    "registration": {
+      "ch_money": "Server 0x1400f945 pushes handler 0x1400f028, 0x1400f94a pushes name 0x1408e074, followed by registry vtable+0x04 at 0x1400f94f; argument-count descriptor is 5, not decoded as an arity here.",
+      "RS_GetMoney": "0x140428ef..0x14042918 registers name VA 0x14091944 with code 0x05000008 through FUN_14005e78 and binds code to handler 0x14041120 through FUN_14004d00. PE-mapped literal is RS_GetMoney."
+    },
+    "diagnostic_consumer": {
+      "function": "FUN_1400f028, 0x1400f028..0x1400f14a; 291 bytes",
+      "owner_path": "FUN_14027f7c(Server DAT_14088dc4) yields a candidate slot; world bounds and occupancy are checked, actor must exist, (actor+0x14 & 0x3e)==2 and actor+0x150==0. Actor+0x10 is passed to FUN_1404bf8c on DAT_14088df8.",
+      "read_write_modes": "If the command descriptor dword at byte +0x1100 is zero, getter output can be printed with exact literal money: %d. Otherwise FUN_14005020 parses the supplied value and FUN_1404c3b4 replaces the first money record. Numeric text-conversion edge cases are not recovered."
+    },
+    "owner_lookup": {
+      "function": "FUN_1404bf8c, 41 bytes",
+      "contract": "Calls FUN_14004f14 on manager+0x0c with actor+0x10 and an out-pointer initialized to zero. Nonzero lookup status returns the out-pointer at 0x1404bfa8; zero status returns zero at 0x1404bfaf.",
+      "limit": "No general map layout, owner-key semantic name, selected-player identity or save ownership is inferred."
+    },
+    "current_item_lookup": {
+      "function": "FUN_1404dbec, 383 bytes",
+      "contract": "Requires the supplied item key to appear in an occupied owner slot: owner+0x0c key array, +0x10 capacity, +0x14 occupancy bitmap. Also requires the key below DAT_14088df8+0x1c and occupied in manager+0x20. Returns manager+0x18 pointer_array[key], otherwise zero.",
+      "limit": "Money loops assume valid resolved records and dereference the result; this evidence does not invent a skip-null or graceful corruption policy."
+    },
+    "getter": {
+      "function": "FUN_1404c494, 222 bytes",
+      "contract": "Starts total at zero, enumerates occupied owner slots using FUN_1404c1a0, resolves each key through FUN_1404dbec, and adds item+0xb0 only when item+0x08 equals 0x12. No match returns zero. Native accumulation is a dword add; the script wrapper converts its final signed integer with FILD.",
+      "raw_controls": "0x1404c52d cmp edx,0x12; 0x1404c536 add edx,[eax+0xb0].",
+      "limit": "0x12 is the money discriminator on this accessor path; +0xb0 is not generalized to every item's quantity or value."
+    },
+    "setter": {
+      "function": "FUN_1404c3b4, 224 bytes",
+      "contract": "Uses the same owner enumeration and item resolution; first item+0x08==0x12 selects an unconditional dword assignment to item+0xb0, then returns. No matching item returns without creating one. Later matching records remain untouched.",
+      "raw_controls": "0x1404c449 cmp edx,0x12; 0x1404c481 mov [eax+0xb0],edi.",
+      "limit": "This is the registered diagnostic command's setter, not proof that quests, trade or loot use the same mutation path. No debit, credit, affordability or transaction semantics are claimed."
+    },
+    "script_wrapper": {
+      "function": "FUN_14041120, 228 bytes",
+      "contract": "FUN_14038c6c(-1)==0 returns the PE-mapped 0.0 constant at 0x14091478. Otherwise the wrapper begins with zero, resolves an occupied world actor, requires (actor+0x14 & 2)!=0, resolves actor+0x10 through the owner manager and returns FUN_1404c494 as a numeric value when successful.",
+      "limit": "The context guard's internal meaning and which actor FUN_14027f7c chooses remain unresolved. Unlike ch_money, this wrapper does not visibly require actor+0x150==0 or the exact masked discriminator equal to 2."
+    }
+  },
+  "native_observation": {
+    "script": "runs/iteration863-native-travel/launch_gate.py",
+    "foreground_result": "runs/iteration863-native-travel/foreground-gate.json",
+    "launcher_manifest": "runs/20261013T094628.520867Z-input-d3db8e58/manifest.json",
+    "screenshot": "runs/20261013T094628.520867Z-input-d3db8e58/screenshots/step-000-baseline.png",
+    "content_verification": "Direct image inspection shows the GoldenLand main menu with Играть, Загрузить, Сетевая игра, Настройки, Об авторах and Выход. Neither color complexity nor pixel deltas were called gameplay or travel.",
+    "input_actions": 0,
+    "limit": "No slot load, target association, callback capture, staged-key sample or landing observation. This availability check is not counted as executable gameplay progress."
+  },
+  "verification": {
+    "script": "runs/iteration863-money-contract/verify.py",
+    "output": "runs/iteration863-money-contract/raw-verification.json",
+    "command": "python runs/iteration863-money-contract/verify.py",
+    "server_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+    "method": "Reuse tools.pedis PE mapping and Capstone, decode six complete function bodies plus the complete name/code binding window, require exact byte coverage, and assert the critical getter/setter/lookup instructions and literals. The source binary is configured authoritative_zlato2/Server.dll, read only.",
+    "queries": ["runs/iteration863-money-consumer/run-manifest.json", "runs/iteration863-money-accessor/run-manifest.json", "runs/iteration863-money-mutation/run-manifest.json", "runs/iteration863-money-owner/run-manifest.json", "runs/iteration863-script-money/run-manifest.json", "runs/iteration863-current-item/run-manifest.json"],
+    "query_results": "All six hardened-runner queries retained exit 0, captured logs and verifier success. Ten disposable-project per-file content hashes matched before/after in each run; all six cleanup checks passed without copy locks or owned headless processes. Original source-project historical content equality remains UNKNOWN; no rollback or MCP backend termination.",
+    "runtime_cleanup": "Launcher HKCU restoration and disposable reset succeeded, baseline_hashes_match=true and external_writes=false were reported, cleanup_errors empty. The independent verifier found no GoldenLand.exe or dxwnd.exe process. No debugger or instrumentation was applied."
+  },
+  "implementation": {
+    "production_code_changed": false,
+    "new_executable_gameplay_behavior": [],
+    "reason": "The money arithmetic and diagnostic replacement contract are concrete, but the port has no verified current-player owner/item-instance source. Adding an isolated sum helper, another request inspector, template amount or captured 1000-money state would not implement calculated gameplay."
+  },
+  "next_milestone": "Iteration864 — join the native slot0 player and visible money to the recovered owner/item-instance route. Reuse the known screenshot-gated slot0 load and inventory surface from Iteration855; naturally acquired foreground is now available in one sample, but verify it before every action and do not repair focus. Read-only capture the actor selected by the script accessor, actor+0x10 owner key, owner membership and manager item rows; compare the calculated +0xb0 sum with the actual money UI. Prefer a serialized owner/current-instance join and integrate the supported wallet into the runnable game in the same milestone if that input contract closes. Do not rescan enemy templates, implement ch_money as addition, or repeat guessed travel targets.",
+  "state_integrity": {"recorded_at_iteration": 863, "state_max_lesson": 133, "state_lesson_count": 132}
+}
