@@ -1,0 +1,58 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 901,
+  "title": "Fresh ID2 interaction reaches Zemfira dialogue",
+  "status": "NATIVE_DIALOGUE_OPENED_AFTER_ONE_GATED_CLICK; PORT_NOT_CHANGED",
+  "derived_from": [
+    "runs/iteration901-client-interaction/runner-manifest.json",
+    "runs/iteration901-client-interaction/route-observation.json",
+    "runs/iteration901-client-interaction/gate-06-gameplay.png",
+    "runs/iteration901-client-interaction/hover-575-348.png",
+    "evidence/product-iteration-807.json",
+    "evidence/product-iteration-900.json"
+  ],
+  "missing_gameplay_contract": "What observable dialogue transition follows an actual interaction with a live type2 actor, and can that transition be grounded to the hit Client entity/Server actor rather than inferred from a hover or identity join alone?",
+  "why_this_investigation_can_resolve_it": "A fresh screenshot-derived actor-color region was scanned with cursor-only samples, and the single click was allowed only after the same-session owner+0x418 pointer matched unique Client ID2 and a unique Server type2 actor key2. A post-click screenshot and raw before/after snapshots then distinguish visible interaction outcome from passive hover state.",
+  "uncertainty_reduced": [
+    "Iteration897's six-gate disposable slot1 startup route completed again with seven screenshot content gates, including a fresh gameplay screenshot immediately before target qualification; the game was verified foreground at the gates.",
+    "The fresh gameplay frame contained one localized pink/blue actor region. At screenshot-derived point [575,348], owner+0x418 was 0x1098f9c8, equal to the unique Client type2 ID2 object named Земфира; the same process had one Server type2 actor key2 at 0x103d95d0. This is the pre-click target identity association for this run.",
+    "One move-then-hold left click (client [575,348], screen [584,384], 0.35s) passed the fresh screenshot/identity gate. The post-click screenshot after 4s shows an open dialogue panel headed `Земфира: О чем ты хотел поговорить?` with three numbered reply rows. The pre-click gameplay gate shows the same scene without that dialogue panel. Thus one gated actor click was followed by a visible Zemfira topic prompt in this run; this is not a generic actor contract across all actors or scenes.",
+    "The click hit pointer cleared after the click. Tracked Server key2 raw +0x69c dwords stayed [4,43,27,8,4] and current LIFE stayed 44; owner+0x41c remained 0 and owner+0x424..+0x430 stayed four zero dwords; Client ID2 object+0x24 remained raw zero. Cursor-manager current raw changed 12 to 1 while pending raw remained 1. These are raw deltas only; no receiver/event semantics or causality for cursor values are assigned.",
+    "Existing evidence maps Client entity ID2 to resource `L0.P1044_Zemfira` and identifies a candidate person/dialogue asset family, but this run does not prove which Server/CScript resource or state branch generated the visible opening prompt."
+  ],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "tests_added": false,
+    "reason": "The native visual outcome is now observed, but the active dialogue resource binding and entry/state contract have not been traced. Hardcoding the screenshot text or a captured script path into the offline viewer would substitute recorded state for calculated interaction behavior."
+  },
+  "verification": {
+    "runner_manifest": "runs/iteration901-client-interaction/runner-manifest.json; absolute resolved project/runtime paths, argv, cwd, shell=false, and timeout recorded before execution; completed with return_code=0.",
+    "runtime_observation": "runs/iteration901-client-interaction/route-observation.json; fresh target scan found Client ID2 at [575,348], click gate passed, one move-then-hold click was sent, and pre/post snapshots are retained.",
+    "screenshots": "gate-06-gameplay.png is the fresh pre-click gameplay-content gate; hover-575-348.png is the post-click dialogue screenshot. The observer reused the latter filename for both samples, so the pre-click hover image was overwritten; its hash and raw values remain in route-observation.json, and the separately saved gate-06 frame preserves pre-click visual content.",
+    "visible_native_result": "Post-click screenshot visibly contains Zemfira dialogue heading and three numbered reply rows; pre-click gate shows no dialogue panel.",
+    "harness": "runs/20261013T231411.300448Z-input-ae245688; COMPLETED, steps 1-4, HKCU restoration true with no restore errors, disposable reset/hash comparison passed, no game artifacts or cleanup errors.",
+    "process_cleanup": "A post-run tasklist query found no process matching GoldenLand.exe or dxwnd.exe.",
+    "instrumentation": "No debugger, INT3, breakpoint, memory write, or Ghidra save command used."
+  },
+  "cleanup": {
+    "owned_game_and_dxwnd": "No owned GoldenLand.exe or dxwnd.exe remains.",
+    "runtime": "Harness reports reset after and matching base/work hash baseline; no external persistent game/config write was observed.",
+    "registry": "Harness restored its captured HKCU values with no errors.",
+    "unrelated_changes": "No unrelated repository changes were targeted."
+  },
+  "remaining_limits": [
+    "Only one actor, one scene, one activation and one post-click sample were captured. The observation does not establish a universal NPC click rule.",
+    "The exact mapping from the active Server key2 actor to the dialogue CScript resource, selected entry node, state preconditions, and reply effects remains UNKNOWN.",
+    "The tracked Server event dwords and LIFE did not change, but this does not exclude an unobserved event or receiver elsewhere.",
+    "The offline viewer has no integrated actor-click-to-dialogue dispatcher. No production behavior was added; the screenshot text was not injected as calculated output."
+  ],
+  "next_milestone": "Iteration902 — use the observed live ID2/Zemfira prompt and the existing `L0.P1044_Zemfira` resource mapping to trace the exact person-script/dialogue-resource link and opening-state/entry selector that can produce the prompt. Prefer resource/script and targeted consumer analysis; do not repeat the click or treat the visible reply rows as interpreted CScript semantics until the link is proven.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "invocations_this_turn": 1,
+    "next_milestone_started": false,
+    "recorded_at_iteration": 901
+  }
+}

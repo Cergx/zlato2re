@@ -16148,5 +16148,14 @@
     "evidence": "evidence/product-iteration-900.json; runs/iteration900-client-interaction-retry/analysis.json; route-observation.json; runner-manifest.json; outer.stderr.log",
     "cleanup": "No GoldenLand.exe or dxwnd.exe remained; HKCU restore and disposable reset succeeded; game trees 68/68 and non-profile DXWnd files 2611/2611 match.",
     "next": "Iteration901: use fresh screenshot-derived point and JSON-safe metadata, or pivot to static event/Server consumers if no live ID2 hit."
+  },
+  "NATIVE_ITERATION901_ZEMFIRA_CLICK_OPENS_DIALOGUE": {
+    "status": "NATIVE_DIALOGUE_OBSERVED; NO_PORT_IMPLEMENTATION",
+    "claim": "In one bounded same-session slot1 run, a fresh screenshot-derived point [575,348] hit the unique Client type2 ID2 object named Земфира; that pointer joined to the unique Server type2 actor key2. After the one gated 0.35s move-then-hold click, a screenshot 4s later visibly showed a Zemfira dialogue prompt with three numbered reply rows. The pre-click gameplay gate had no dialogue panel.",
+    "evidence": "evidence/product-iteration-901.json; runs/iteration901-client-interaction/route-observation.json; gate-06-gameplay.png (pre-click); hover-575-348.png (post-click dialogue).",
+    "uncertainty_reduced": "The native visible result of this one ID2 activation is a Zemfira topic prompt, not merely a hover. This is a single actor/scene observation, not a universal NPC interaction rule.",
+    "raw_state_limit": "Server key2 +0x69c dwords and LIFE44, owner selection/action fields, and Client ID2 +0x24 remained unchanged in tracked snapshots. Cursor raw changed 12 to 1, meaning unknown. Untracked event/Server consumers remain possible.",
+    "implementation_limit": "Active person-script/dialogue asset binding, entry selector, state preconditions, and reply semantics are not proven. Do not hardcode screenshot text or present captured state as calculated behavior. No production code or tests changed.",
+    "cleanup": "Harness completed with HKCU restored, disposable reset/hash check passing, and no game artifacts/cleanup errors. Post-run process check found no GoldenLand.exe or dxwnd.exe."
   }
 }
