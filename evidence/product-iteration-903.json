@@ -1,0 +1,54 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 903,
+  "title": "Native Tag2 gate semantics narrowed in Zemfira D143",
+  "status": "STATIC_TAG2_BOOLEAN_AND_AND_SUCCESSOR_CONTRACT_RECOVERED; TARGET_RUNTIME_BRANCH_UNRESOLVED",
+  "derived_from": [
+    "evidence/product-iteration-902.json",
+    "evidence/client-dialogue-cs-20261004.json",
+    "runs/iteration903-dialogue-dispatch/run-manifest.json",
+    "runs/iteration903-dialogue-open-dialog/run-manifest.json",
+    "runs/iteration903-tag2-consumer/run-manifest.json",
+    "runs/iteration903-tag2-branch-consumer/run-manifest.json"
+  ],
+  "missing_gameplay_contract": "Which native dialogue-state branch reaches D_Say(886) in Zemfira's D143 graph, and what condition selects its successor?",
+  "why_this_investigation_can_resolve_it": "Trace the exact target graph's unsupported Tag2 node against independent Server.dll consumers: recover expression semantics and the native result-to-successor transfer, then determine whether the root LastPhrase gate reaches the observed D_Say node. Also distinguish resource-cache loading from click-time dispatch so the loader path is not mistaken for the actor event.",
+  "uncertainty_reduced": [
+    "Disposable-project Ghidra query at Server.dll VA 0x1403A010 confirms native expression evaluator FUN_1403A010 dispatches on node+0x3C. Its Tag2/case-2 arm recursively evaluates child pointers at node+0x10 and node+0x14, short-circuits to 0 when either result is zero, and returns 1 only when both are nonzero: Tag2 is boolean AND in this consumer.",
+    "Disposable-project Ghidra query at Server.dll VA 0x1403D944 confirms FUN_1403D944 installs the expression context at this+0x410, evaluates the node at param_2+0xB4 through FUN_1403A010, and chooses the node's +0x08 successor when the result equals the zero constant at 0x14090858; otherwise it chooses +0x0C. The loop continues until DAT_14088DD8 signals completion. Thus the measured Tag2 branch convention is false/zero -> +0x08 and true/nonzero -> +0x0C.",
+    "The exact D143 node 1063 is Tag2, with expression children node1064 (Tag11, string operand `L23_IvlisHome_HelpIvlis` and numeric operand 16) and node1067 (Tag7, string operand `L23_zevfira_povtor` and numeric operand 0); its successor fields point +0x08 to node1070 and +0x0C to node1274. The D143 root's LastPhrase==0 equality branch first enters node1062, whose +0x0C child is node1063. This identifies the first subsequent native condition and both outgoing graph indices without asserting the current runtime values.",
+    "Queries at 0x1400E710 and 0x14043EAC distinguish a resource-cache route from interaction dispatch. FUN_1400E710 is a recursive `scripts\\dialogs` file walk that calls FUN_14043EAC for cached `.scr` entries. FUN_14043EAC formats `.cs` and `.scr` paths, reads the `.scr` file, and passes the `.cs` path plus arguments into parser helpers. The observed call from the cache walker proves these functions alone do not establish that the Zemfira ally comment is used as click-time dialogue dispatch.",
+    "Four hardened read-only headless queries on disposable copies completed with exit code 0 and positive-control markers. For all four, the runner reported per-file disposable-project content hashes unchanged, bounded logs, and verified owned-process/lock cleanup. The writable Server project and MCP backend were not opened concurrently or modified."
+  ],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "tests_added": false,
+    "reason": "The native boolean-AND operation and successor convention are now supported for the generic consumer, but D143 node1063 depends on Tag11/Tag7 operand semantics and runtime values for two L23 variables; the route from either successor to D_Say(886), exact LastPhrase handoff on the observed click, and runtime use of the ally comment remain unproven. Implementing a page or choosing a branch would invent state."
+  },
+  "verification": {
+    "ghidra_queries": [
+      {"address": "0x1400E710", "run": "runs/iteration903-dialogue-dispatch", "headless_return_code": 0, "positive_control_found": true, "disposable_content_unchanged": true, "cleanup_verified": true, "output_bytes": 26002},
+      {"address": "0x14043EAC", "run": "runs/iteration903-dialogue-open-dialog", "headless_return_code": 0, "positive_control_found": true, "disposable_content_unchanged": true, "cleanup_verified": true, "output_bytes": 16234},
+      {"address": "0x1403A010", "run": "runs/iteration903-tag2-consumer", "headless_return_code": 0, "positive_control_found": true, "disposable_content_unchanged": true, "cleanup_verified": true, "output_bytes": 61126},
+      {"address": "0x1403D944", "run": "runs/iteration903-tag2-branch-consumer", "headless_return_code": 0, "positive_control_found": true, "disposable_content_unchanged": true, "cleanup_verified": true, "output_bytes": 13452}
+    ],
+    "independent_native_evidence": "The four contracts come from decompilation of the configured native Server.dll in its existing read-only Ghidra project copied per run; Iteration902's visually inspected native screenshot remains the independent comparison for the D143 phrase/reply strings. No new game runtime or input was used.",
+    "runner": "tools/ghidra/run_readonly_project_copy.py with absolute normalized paths, shell=False, explicit argv, a 180-second timeout, 2 MiB total output cap, per-file pre/post SHA256 checks, marker verification, and cleanup checks. The output/logs and exact arguments are in each run manifest and log set."
+  },
+  "remaining_limits": [
+    "The exact semantics of Tag11 and the comparison/value semantics of Tag7 in node1063 are not established by this milestone.",
+    "The current values/provenance of `L23_IvlisHome_HelpIvlis`, `L23_zevfira_povtor`, and runtime `LastPhrase` at the Iteration901 click are unknown.",
+    "Neither node1070 nor node1274 has yet been traced to D_Say(886); the branch selected by the native runtime remains unknown.",
+    "FUN_1400E710/FUN_14043EAC establish resource-cache parsing only. Runtime use of the ally_sprite.scr trailing comment, scene-directory resolution to the D143 member, and the actual click-time dispatcher remain open.",
+    "Reply selection, effects, and follow-on dialogue remain unobserved; no production gameplay behavior was added."
+  ],
+  "next_milestone": "Iteration904 — use the existing screenshot-gated Zemfira interaction evidence to trace the click-time Server handoff and actual CScript state inputs, not another cache/parser inventory. If a bounded native runtime observation is used, arm capture before loading, distinguish bulk cache loads from the actor-click event, and screenshot-verify the dialogue page. Recover Tag11/Tag7 operands only if they are concretely on the route to D_Say(886).",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "invocations_this_turn": 1,
+    "next_milestone_started": false,
+    "recorded_at_iteration": 903
+  }
+}
