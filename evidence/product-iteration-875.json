@@ -1,0 +1,115 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 875,
+  "title": "Trace the native storyline row localization provider",
+  "status": "STORYLINE_TAB_SINGLE_QUEST_LIT_PROVIDER_BOUND; ROW_MEMBERSHIP_AND_CAUSE_OPEN",
+  "missing_gameplay_contract": "Identify the provider used by the native Journal's first Storyline tab for its visible row title and description, while separating localization from row membership, date generation, and whether the row is baseline or Kotar-route state.",
+  "why_this_investigation_can_resolve_it": "Iteration874 captured the actual Journal and first visible row but no data source. Iterations837-838 identified the tab dispatch and a distinct +0x60 role_perks enumerator. The existing GoldenLand.exe disassembly exposes both quest SDB initialization and API construction; tracing the sibling +0x44 field in Client.dll can test whether the first tab reads the localized quest table without repeating the UI click or opening another project.",
+  "derived_from": [
+    "evidence/product-iteration-874.json",
+    "evidence/product-iteration-837.json",
+    "evidence/product-iteration-838.json",
+    "evidence/product-iteration-796.json",
+    "evidence/product-iteration-803.json",
+    "evidence/product-iteration-772.json",
+    "evidence/native-level-parser-object-init-40f1a8-address-map-dump-20260916.txt",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+    "docs/GHIDRA_MCP.md"
+  ],
+  "recovered_contracts": {
+    "host_resource_initialization": {
+      "host_code": "GoldenLand.exe static disassembly at 0x42cfad pushes string VA 0x485b48; 0x42cfb2 loads object global 0x46c344 into ECX; 0x42cfb8 calls resource initializer 0x408a00.",
+      "resource_string": "The section-mapped host string dump at 0x485b48 contains `sdb\\diary\\single_quest_lit.sdb`.",
+      "api_copy": "Host API builder at 0x42c582/0x42c587 copies global 0x46c344 to API storage 0x46c244. The host API base 0x46c200 is independently established by Iteration838's +0x60 field mapping; this is the +0x44 API input.",
+      "confidence": "PROVEN_STATIC resource initialization and API-field copy. No runtime file-open was captured in this iteration."
+    },
+    "client_consumer": {
+      "api_import": "Client.dll GetClientAPI at 0x120ca88c copies input field +0x44 to DAT_12110bbc at 0x120caa07.",
+      "diary_dispatch": "FUN_1208051c dispatches selected tab value 0 to FUN_1207fe10. The native Iteration874 screenshot identifies the initially visible first tab as `Сюжетные`.",
+      "row_text_access": "FUN_1207fe10 reads DAT_12110bbc and calls its vtable slot +0x28 while building the selected-tab list. Ghidra xrefs to DAT_12110bbc include reads in FUN_1207fe10 (0x12080068 and 0x120801af). This is the localized-text provider used on the tab-0 path; row membership and key production are separate state inputs.",
+      "distinction_from_plus_0x60": "The +0x60 role_perks provider previously resolved in Iteration838 is a different field/global (DAT_12110bac). It is not the provider read by the tab-0 builder FUN_1207fe10. This corrects conflation of the generic tab-list provider with the first Storyline tab's localization source."
+    },
+    "row_text_crosswalk": {
+      "native_screenshot": "runs/iteration874-journal-ui/screenshots/step-017-journal-click.png",
+      "visible_title": "Дорога в Марвию",
+      "visible_description": "Шурба-Хал живет в Марвии. Чтобы попасть в Марвию, необходимо узнать, где находятся ворота, которые туда ведут.",
+      "script_reference_keys": {
+        "road": 482,
+        "road_1": 483,
+        "source": "evidence/product-iteration-796.json and evidence/product-iteration-803.json"
+      },
+      "single_quest_lit_records": {
+        "482": "Дорога в Марвию",
+        "483": "Шурба-Хал живет в Марвии. Чтобы попасть в Марвию, необходимо узнать, где находятся ворота, которые туда ведут. "
+      },
+      "relation": "The native visible title and description exactly match the localized records at keys 482 and 483. The static Kotar terminal script sequence includes RS_StorylineQuestEnable(road) followed by RS_StageEnable(road,road_1); the matching numbers and texts provide a reproducible localization crosswalk, not proof that this sequence inserted or revealed the row. The runtime row-to-key value was not sampled."
+    },
+    "archive_measurement": {
+      "resolver": "replay.host_data.pak_data_dir()",
+      "resolved_data_root": "c:\\re\\zlato2game\\data",
+      "base_archive": {
+        "name": "sdb.pak",
+        "size": 542847,
+        "sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+        "entries": 45,
+        "single_quest_tech": {
+          "size": 9134,
+          "sha256": "4620a2f8fdf3fe64b61bcd321c3c2a545a58ba1b4bc362e6b7369b8e997c025a",
+          "records": 555,
+          "unique_keys": 555,
+          "road": 482,
+          "road_1": 483
+        },
+        "single_quest_lit": {
+          "size": 86124,
+          "sha256": "b3d992d61ac6526595ae065ff670b2227490ed179561d76b08aec21702ea9f16",
+          "records": 555,
+          "unique_keys": 555,
+          "key_482": "Дорога в Марвию",
+          "key_483": "Шурба-Хал живет в Марвии. Чтобы попасть в Марвию, необходимо узнать, где находятся ворота, которые туда ведут. "
+        }
+      },
+      "update_archive": {
+        "name": "sdb.update.3.pak",
+        "size": 473504,
+        "sha256": "b786e031707b5288a04f73d57ac8376f2241c92e01166af2afd1833932144f75",
+        "entries": 7,
+        "single_quest_tech": "absent",
+        "single_quest_lit": {
+          "size": 86122,
+          "sha256": "994daed2b625a8c99e24177f19253792025fe6870270d526709d6ed8e3cd1fa7",
+          "records": 555,
+          "unique_keys": 555,
+          "key_482": "Дорога в Марвию",
+          "key_483": "Шурба-Хал живет в Марвии. Чтобы попасть в Марвию, необходимо узнать, где находятся ворота, которые туда ведут. "
+        }
+      },
+      "format_limit": "The canonical replay.sdb_text.walk_sdb reader uses the project-measured [u32 key][u32 byte length][CP1251 bytes] record walk and requires exact payload closure. It is a measured extractor, not a native-proven container decoder. Both base and patch localized strings are identical at keys 482/483; overlay precedence is not claimed."
+    }
+  },
+  "uncertainty_reduced": "The first Storyline tab's localized text provider is now statically tied end-to-end to the host single_quest_lit SDB object at API +0x44 and Client DAT_12110bbc; the tab-0 row builder reads that provider. The screenshot's exact title/description are present at keys 482/483, which independently match the road/road_1 script references used by the Kotar terminal sequence.",
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "reason": "The localization contract is data-backed and the tab-0 renderer reads the provider, but this does not identify the live record-set producer, row membership/visibility-bit contract, date fields, save persistence, or runtime row-to-key handoff. Existing generic SDB/PAK readers already resolve keyed text; adding a guessed list entry or date would exceed evidence and would not create integrated gameplay behavior."
+  },
+  "unresolved": [
+    "The Client diary object state/list source consumed by FUN_1207fe10 and its direct relationship, if any, to Server DAT_14088E04/BT_DIARY and the quest-drain path.",
+    "Whether native row membership exists before the Kotar terminal sequence or is mutated by it; no no-branch baseline comparison was made because that is not required for the text-provider crosswalk.",
+    "The exact runtime key value used for the screenshot row, despite its exact string match with SDB key 482; no process-memory or callback sample was taken.",
+    "How the description key 483 is selected/rendered and the source/semantics of the displayed date 11.05.1124.",
+    "Which resource revision/overlay precedence is active at runtime; base and update archive carry identical text for the two relevant records."
+  ],
+  "verification": {
+    "static": "Direct read-only Ghidra MCP against the already-open Client.dll (no second project opened): GetClientAPI 0x120ca88c, xrefs to DAT_12110bbc, decompilation of FUN_1208051c and FUN_1207fe10; existing GoldenLand.exe disassembly and section-mapped resource-string dump establish host SDB initialization and field copy. Ghidra's in-session open program list contained only Client.dll.",
+    "data": "Using replay.host_data.pak_data_dir(), replay.pak_reader.Pak, and replay.sdb_text.walk_sdb, both 555-record single_quest_lit payloads closed exactly and yielded unique keys. Assertions verified road->482, road_1->483, and exact title/body matches in base and update PAKs. Captured SHA-256 hashes are recorded above.",
+    "runtime": "No GoldenLand/DXWnd run, input, memory capture, debugger, breakpoint, instrumentation, or new Ghidra project/instance was used. No owned runtime process required cleanup.",
+    "code_tests": "No production code changed; no test suite was run. The bounded asset mapping assertions passed."
+  },
+  "next_milestone": "Iteration876 — trace the producer of the Client diary object's tab-0 record set consumed by FUN_1207fe10 and determine whether its visible-row membership is fed by Server storyline/BT_DIARY state. Use the now-pinned localized text keys 482/483 as anchors; do not revisit the +0x60 role_perks provider, repeat the Journal click, or add another inspector. Implement only if the record-set and visibility contract supports a real integrated row transition; otherwise pivot to another executable gameplay slice.",
+  "state_integrity": {
+    "recorded_at_iteration": 875,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}

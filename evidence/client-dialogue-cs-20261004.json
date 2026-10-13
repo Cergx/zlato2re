@@ -15492,5 +15492,12 @@
       "state_max_lesson": 133,
       "state_lesson_count": 132
     }
+  },
+  "NATIVE_ITERATION875_STORYLINE_ROW_LOCALIZATION_PROVIDER": {
+    "iteration": 875,
+    "status": "STORYLINE_TAB_SINGLE_QUEST_LIT_PROVIDER_BOUND; ROW_MEMBERSHIP_AND_CAUSE_OPEN",
+    "product_evidence": "evidence/product-iteration-875.json",
+    "finding": "Client diary tab value 0 dispatches FUN_1207fe10, which reads host API +0x44 imported as DAT_12110bbc; the host initializes that pointer from sdb\\diary\\single_quest_lit.sdb. Table keys 482/483 map to the screenshot title/body and script references road/road_1.",
+    "limits": "Row state producer, date, runtime key sample, and baseline-versus-Kotar insertion remain unknown; no production behavior changed."
   }
 }
