@@ -1,0 +1,569 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 879,
+  "title": "L1_3 post-dialogue no-ground-input control",
+  "status": "NO_CLICK_CONTROL_POSITION_FIELDS_CHANGED; CAMERA_FIELDS_STABLE",
+  "missing_gameplay_contract": "Separate the L1_3 floor-click response from position/camera changes that may occur after dialogue without ground input; identify the controlled actor and the producer/consumer contract for the sampled position fields.",
+  "why_this_investigation_can_resolve_it": "The Iteration878 run delivered a screenshot-verified floor-texture click and a post-window state delta but lacked a no-input comparison. Iteration879 repeated the same fifteen proven Kotar-route drags through a screenshot-confirmed closed dialogue, then waited 8.185 seconds without further input and sampled the same Client/Server actor positions, camera, viewport, selection/action fields, and image. This directly tests whether such state changes can occur in the no-ground-input interval.",
+  "derived_from": [
+    "evidence/product-iteration-878.json",
+    "evidence/product-iteration-874.json",
+    "runs/iteration879-l1-3-no-click/bootstrap-manifest.json",
+    "runs/iteration879-l1-3-no-click/execution-manifest.json",
+    "runs/iteration879-l1-3-no-click/runner-result.json",
+    "runs/iteration879-l1-3-no-click/movement-observation.json",
+    "runs/iteration879-l1-3-no-click/no-click-before.png",
+    "runs/iteration879-l1-3-no-click/no-click-after.png",
+    "runs/20261013T155251.860415Z-input-0b71e1d8/manifest.json"
+  ],
+  "runtime_attempt": {
+    "run_id": "iteration879-l1-3-no-click",
+    "source_observer": "runs/iteration877-l1-3-movement/observe.py",
+    "source_sha256": "cdb49fad575892178ddc491b05a1072a6de6ca3c880a8d7ae6a24229eb1580b7",
+    "observer": "runs/iteration879-l1-3-no-click/observe.py",
+    "bootstrap_manifest": "runs/iteration879-l1-3-no-click/bootstrap-manifest.json",
+    "execution_manifest": "runs/iteration879-l1-3-no-click/execution-manifest.json",
+    "runner_result": "runs/iteration879-l1-3-no-click/runner-result.json",
+    "harness_run": "C:/re/zlato2re/runs/20261013T155251.860415Z-input-0b71e1d8",
+    "harness_manifest": "C:/re/zlato2re/runs/20261013T155251.860415Z-input-0b71e1d8/manifest.json",
+    "observer_argv": [
+      "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "C:\\re\\zlato2re\\runs\\iteration879-l1-3-no-click\\observe.py"
+    ],
+    "observer_cwd": "C:\\re\\zlato2re",
+    "observer_shell": false,
+    "observer_timeout_seconds": 420,
+    "harness_argv": [
+      "C:\\re\\zlato2re\\tools\\_native_menu_input.py",
+      "--steps",
+      "DRAG@768:147,DRAG@847:724,DRAG@255:573,DRAG@255:695,DRAG@753:700,DRAG@753:700,DRAG@753:700,DRAG@255:695,DRAG@300:685,DRAG@300:635,DRAG@753:700,DRAG@753:700,DRAG@753:700,DRAG@300:685,DRAG@300:553",
+      "--wait-seconds",
+      "150",
+      "--settle-seconds",
+      "2.5",
+      "--hover-seconds",
+      "0.8",
+      "--menu-colors",
+      "1800"
+    ],
+    "harness_cwd": "C:\\re\\zlato2re\\runtime\\disposable\\work",
+    "runtime_work": "C:\\re\\zlato2re\\runtime\\disposable\\work",
+    "input_scope": "exactly 15 DRAGs, ending with the Kotar goodbye at client (300,553); zero ground click, keyboard, journal click, or other input during the 8.185s sample interval",
+    "dialogue_close_gate": {
+      "closed": true,
+      "bright_fraction_ge_130": 0.023360860380257347,
+      "threshold": 0.08
+    },
+    "memory_access": "OpenProcess(PROCESS_QUERY_INFORMATION|PROCESS_VM_READ); ReadProcessMemory only; no debugger, breakpoints, hooks, or process writes",
+    "module_identity": {
+      "Client.dll": {
+        "base": "0x12000000",
+        "image_size": 1441792,
+        "file_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+      },
+      "Server.dll": {
+        "base": "0x14000000",
+        "image_size": 638976,
+        "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+      }
+    },
+    "status": "COMPLETED",
+    "elapsed_between_memory_sample_starts_seconds": 8.184714599978179
+  },
+  "native_state_delta": {
+    "before_screenshot": {
+      "path": "runs/iteration879-l1-3-no-click/no-click-before.png",
+      "sha256": "cad367d85cf37dd78a7d918d45306a2b714b919d82b442202bef4d26f02bba29"
+    },
+    "after_screenshot": {
+      "path": "runs/iteration879-l1-3-no-click/no-click-after.png",
+      "sha256": "7297c4d6270bcd6b8cab342d6830a1e644a7403ea4617249dd7264ee5e70d8c5"
+    },
+    "no_click_pixel_delta_64x48_changed_ratio": 0.0400390625,
+    "client_server_position_deltas_by_numeric_id_key": {
+      "0": {
+        "before": [
+          2178,
+          492
+        ],
+        "after": [
+          2368,
+          600
+        ],
+        "delta": [
+          190,
+          108
+        ]
+      },
+      "1": {
+        "before": [
+          2430,
+          411
+        ],
+        "after": [
+          2430,
+          411
+        ],
+        "delta": [
+          0,
+          0
+        ]
+      },
+      "2": {
+        "before": [
+          3414,
+          616
+        ],
+        "after": [
+          3414,
+          616
+        ],
+        "delta": [
+          0,
+          0
+        ]
+      },
+      "3": {
+        "before": [
+          3210,
+          778
+        ],
+        "after": [
+          3210,
+          778
+        ],
+        "delta": [
+          0,
+          0
+        ]
+      },
+      "4": {
+        "before": [
+          3306,
+          832
+        ],
+        "after": [
+          3306,
+          832
+        ],
+        "delta": [
+          0,
+          0
+        ]
+      },
+      "5": {
+        "before": [
+          3318,
+          1030
+        ],
+        "after": [
+          3318,
+          1030
+        ],
+        "delta": [
+          0,
+          0
+        ]
+      },
+      "6": {
+        "before": [
+          1719,
+          1362
+        ],
+        "after": [
+          1708,
+          1366
+        ],
+        "delta": [
+          -11,
+          4
+        ]
+      },
+      "7": {
+        "before": [
+          717,
+          2563
+        ],
+        "after": [
+          363,
+          2747
+        ],
+        "delta": [
+          -354,
+          184
+        ]
+      },
+      "22": {
+        "before": [
+          3354,
+          643
+        ],
+        "after": [
+          3354,
+          643
+        ],
+        "delta": [
+          0,
+          0
+        ]
+      }
+    },
+    "changed_numeric_ids_keys": [
+      0,
+      6,
+      7
+    ],
+    "camera_before": [
+      2842,
+      259,
+      710,
+      64
+    ],
+    "camera_after": [
+      2842,
+      259,
+      710,
+      64
+    ],
+    "camera_delta": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "viewport_before": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "viewport_after": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "owner_selection_before_after": [
+      0,
+      0
+    ],
+    "owner_action_before_after": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "client_numeric_id_server_key_join": "Every sampled Client position equals the same-numeric-key Server type-2 position in both snapshots; equality is a join check only, not proof that IDs identify the controlled actor.",
+    "paired_iteration878_comparison": {
+      "iteration878_floor_click_client_deltas": {
+        "0": {
+          "before": [
+            2145,
+            529
+          ],
+          "after": [
+            1869,
+            321
+          ],
+          "delta": [
+            -276,
+            -208
+          ]
+        },
+        "1": {
+          "before": [
+            2456,
+            400
+          ],
+          "after": [
+            2479,
+            434
+          ],
+          "delta": [
+            23,
+            34
+          ]
+        },
+        "2": {
+          "before": [
+            3414,
+            616
+          ],
+          "after": [
+            3414,
+            616
+          ],
+          "delta": [
+            0,
+            0
+          ]
+        },
+        "3": {
+          "before": [
+            3210,
+            778
+          ],
+          "after": [
+            3210,
+            778
+          ],
+          "delta": [
+            0,
+            0
+          ]
+        },
+        "4": {
+          "before": [
+            3306,
+            832
+          ],
+          "after": [
+            3306,
+            832
+          ],
+          "delta": [
+            0,
+            0
+          ]
+        },
+        "5": {
+          "before": [
+            3318,
+            1030
+          ],
+          "after": [
+            3318,
+            1030
+          ],
+          "delta": [
+            0,
+            0
+          ]
+        },
+        "6": {
+          "before": [
+            1843,
+            1299
+          ],
+          "after": [
+            1716,
+            1421
+          ],
+          "delta": [
+            -127,
+            122
+          ]
+        },
+        "7": {
+          "before": [
+            342,
+            2757
+          ],
+          "after": [
+            358,
+            2749
+          ],
+          "delta": [
+            16,
+            -8
+          ]
+        },
+        "22": {
+          "before": [
+            3354,
+            643
+          ],
+          "after": [
+            3354,
+            643
+          ],
+          "delta": [
+            0,
+            0
+          ]
+        }
+      },
+      "iteration878_camera_delta": [
+        68,
+        68,
+        17,
+        17
+      ],
+      "iteration879_no_click_client_deltas": {
+        "0": {
+          "before": [
+            2178,
+            492
+          ],
+          "after": [
+            2368,
+            600
+          ],
+          "delta": [
+            190,
+            108
+          ]
+        },
+        "1": {
+          "before": [
+            2430,
+            411
+          ],
+          "after": [
+            2430,
+            411
+          ],
+          "delta": [
+            0,
+            0
+          ]
+        },
+        "2": {
+          "before": [
+            3414,
+            616
+          ],
+          "after": [
+            3414,
+            616
+          ],
+          "delta": [
+            0,
+            0
+          ]
+        },
+        "3": {
+          "before": [
+            3210,
+            778
+          ],
+          "after": [
+            3210,
+            778
+          ],
+          "delta": [
+            0,
+            0
+          ]
+        },
+        "4": {
+          "before": [
+            3306,
+            832
+          ],
+          "after": [
+            3306,
+            832
+          ],
+          "delta": [
+            0,
+            0
+          ]
+        },
+        "5": {
+          "before": [
+            3318,
+            1030
+          ],
+          "after": [
+            3318,
+            1030
+          ],
+          "delta": [
+            0,
+            0
+          ]
+        },
+        "6": {
+          "before": [
+            1719,
+            1362
+          ],
+          "after": [
+            1708,
+            1366
+          ],
+          "delta": [
+            -11,
+            4
+          ]
+        },
+        "7": {
+          "before": [
+            717,
+            2563
+          ],
+          "after": [
+            363,
+            2747
+          ],
+          "delta": [
+            -354,
+            184
+          ]
+        },
+        "22": {
+          "before": [
+            3354,
+            643
+          ],
+          "after": [
+            3354,
+            643
+          ],
+          "delta": [
+            0,
+            0
+          ]
+        }
+      },
+      "iteration879_no_click_camera_delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "comparison_limit": "Separate launches and starting states; the pair is a bounded control comparison, not a deterministic replay or proof of click causation."
+    },
+    "visible_content": "Both no-click frames show the same L1_3 room view and camera framing. The pre-control screenshot contains a bottom item notification that is absent in the post-control screenshot; no gameplay meaning is inferred from its disappearance."
+  },
+  "finding": {
+    "classification": "PROVEN_RUNTIME that numeric position fields for keys 0, 6, and 7 changed during the no-ground-input interval while the sampled camera fields remained exactly stable; the relationship to dialogue/script/idle processing is UNKNOWN. Iteration878's position/camera deltas remain CORRELATION with its floor click.",
+    "uncertainty_reduced": "A post-dialogue position-field change is not specific to a ground click: the control changed IDs/keys 0 (+190,+108), 6 (-11,+4), and 7 (-354,+184) without any ground input. Unlike Iteration878, camera fields remained [2842,259,710,64]. The exact vector pattern differs; no-click changes do not replicate Iteration878's deltas.",
+    "confidence": "HIGH for the screenshot-gated no-click interval and the recorded before/after raw values. The cause of the observed actor-field changes and the role of any numeric key remain UNKNOWN."
+  },
+  "implementation": {
+    "production_code_changed": false,
+    "executable_gameplay_behavior_added": false,
+    "reason": "The control proves only that sampled position fields can change without a ground click, with a stable sampled camera. It does not identify the actor, source of updates, destination, or the click-response path; implementing movement behavior would invent semantics."
+  },
+  "verification": {
+    "observer_and_harness": "No-click observer completed with exit code 0. The input harness completed all 15 planned DRAGs, matching actual client coordinates; final input was the goodbye at (300,553), with no subsequent input. Foreground and content gates passed.",
+    "memory_and_binary": "Client/Server type-2 position entries joined by numeric ID/key at both samples; all positions matched exactly. Client.dll and Server.dll resolved from disposable runtime with expected bases, image sizes, and hashes.",
+    "screenshots": "Direct inspection confirms a closed-dialogue room view at both checkpoints; controller separately rechecked frame hashes, dimensions, content ratio, and dialogue crop threshold from the raw PNG files.",
+    "cleanup": "HKCU restored=True; harness reset after=True; cleanup errors=[]; owned processes after cleanup=[]; explicit disposable reset={'reset': True, 'baseline_hashes_match': True, 'work_root': 'runtime/disposable/work', 'external_writes': False}.",
+    "logs": "observer stderr contains only the existing Pillow Image.getdata DeprecationWarning; observer exited 0. No production code or tests changed."
+  },
+  "remaining_limits": [
+    "Actor position-field changes can occur without the ground click, but their producer could be dialogue/script progression, autonomous behavior, or another unmeasured process; none is distinguished.",
+    "The no-click run changed keys 0, 6, and 7; the floor-click run changed keys 0, 1, 6, and 7. Separate launches and initial states prevent causal attribution from these two runs alone.",
+    "The no-click camera fields stayed stable while Iteration878's changed; this is a comparison, not proof that the click caused the earlier camera shift.",
+    "Numeric Client ID / Server key matches are not semantic identity; controlled actor, destination, path, arrival, and movement algorithm remain UNKNOWN.",
+    "The scene's item-notification banner disappeared between screenshots; its relationship to the prior dialogue or position updates is UNKNOWN.",
+    "No production gameplay behavior was implemented; this milestone reduces uncertainty only."
+  ],
+  "next_milestone": "Iteration880 — Pivot from blind floor-click repetition to a bounded static dataflow trace of complete writers and consumers of the sampled Server type-2 position pair at actor+0x18/+0x1c, then follow any connected caller/request path back to Client input or dialogue/script updates. Do not label numeric actor keys as the player or claim position semantics without independent evidence; stop after the first complete relevant writer/consumer chain or a concrete closure.",
+  "state_integrity": {
+    "recorded_at_iteration": 879,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}

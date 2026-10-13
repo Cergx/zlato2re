@@ -15533,5 +15533,34 @@
       "state_max_lesson": 133,
       "state_lesson_count": 132
     }
+  },
+  "NATIVE_ITERATION879_L13_POST_DIALOGUE_NO_CLICK_CONTROL": {
+    "iteration": 879,
+    "status": "NO_CLICK_CONTROL_POSITION_FIELDS_CHANGED; CAMERA_FIELDS_STABLE",
+    "product_evidence": "evidence/product-iteration-879.json",
+    "finding": "A post-dialogue position-field change is not specific to a ground click: the control changed IDs/keys 0 (+190,+108), 6 (-11,+4), and 7 (-354,+184) without any ground input. Unlike Iteration878, camera fields remained [2842,259,710,64]. The exact vector pattern differs; no-click changes do not replicate Iteration878's deltas.",
+    "classification": "PROVEN_RUNTIME that numeric position fields for keys 0, 6, and 7 changed during the no-ground-input interval while the sampled camera fields remained exactly stable; the relationship to dialogue/script/idle processing is UNKNOWN. Iteration878's position/camera deltas remain CORRELATION with its floor click.",
+    "implementation": "No production code or executable gameplay behavior added; position deltas are not sufficient to infer a ground-click movement contract.",
+    "verification": {
+      "observer_and_harness": "No-click observer completed with exit code 0. The input harness completed all 15 planned DRAGs, matching actual client coordinates; final input was the goodbye at (300,553), with no subsequent input. Foreground and content gates passed.",
+      "memory_and_binary": "Client/Server type-2 position entries joined by numeric ID/key at both samples; all positions matched exactly. Client.dll and Server.dll resolved from disposable runtime with expected bases, image sizes, and hashes.",
+      "screenshots": "Direct inspection confirms a closed-dialogue room view at both checkpoints; controller separately rechecked frame hashes, dimensions, content ratio, and dialogue crop threshold from the raw PNG files.",
+      "cleanup": "HKCU restored=True; harness reset after=True; cleanup errors=[]; owned processes after cleanup=[]; explicit disposable reset={'reset': True, 'baseline_hashes_match': True, 'work_root': 'runtime/disposable/work', 'external_writes': False}.",
+      "logs": "observer stderr contains only the existing Pillow Image.getdata DeprecationWarning; observer exited 0. No production code or tests changed."
+    },
+    "limits": [
+      "Actor position-field changes can occur without the ground click, but their producer could be dialogue/script progression, autonomous behavior, or another unmeasured process; none is distinguished.",
+      "The no-click run changed keys 0, 6, and 7; the floor-click run changed keys 0, 1, 6, and 7. Separate launches and initial states prevent causal attribution from these two runs alone.",
+      "The no-click camera fields stayed stable while Iteration878's changed; this is a comparison, not proof that the click caused the earlier camera shift.",
+      "Numeric Client ID / Server key matches are not semantic identity; controlled actor, destination, path, arrival, and movement algorithm remain UNKNOWN.",
+      "The scene's item-notification banner disappeared between screenshots; its relationship to the prior dialogue or position updates is UNKNOWN.",
+      "No production gameplay behavior was implemented; this milestone reduces uncertainty only."
+    ],
+    "next_milestone": "Iteration880 — Pivot from blind floor-click repetition to a bounded static dataflow trace of complete writers and consumers of the sampled Server type-2 position pair at actor+0x18/+0x1c, then follow any connected caller/request path back to Client input or dialogue/script updates. Do not label numeric actor keys as the player or claim position semantics without independent evidence; stop after the first complete relevant writer/consumer chain or a concrete closure.",
+    "state_integrity": {
+      "recorded_at_iteration": 879,
+      "state_max_lesson": 133,
+      "state_lesson_count": 132
+    }
   }
 }
