@@ -1,0 +1,70 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 870,
+  "title": "Trace Client TDSC hit-test object to its record class and local handler boundary",
+  "status": "PROVEN_STATIC_SELECTOR_0X20_DOOR_RESOURCE_CLASS; LOCAL_HIT_METHOD_HAS_NO_DIRECT_SERVER_TRAVEL_CALL",
+  "missing_gameplay_contract": "Does the native Client hit-test method associated with TDSC/trigger geometry emit or invoke the Server travel handoff, and is the screenshot-tested L1_3 T11/exit target admitted as this Client class?",
+  "why_this_investigation_can_resolve_it": "Iteration843 tied T11 to trigger_11.csx and linked Client geometry methods to TDSC/descriptor fields. Iteration850 recovered the host opcode-0x0f Client-record callback; Iteration859 recovered generic Client vtable+0x10 hit dispatch; Iteration869 showed the tested doorway coordinate has no Client type-2 actor hit. Resolving the constructor and record selector for the vtable containing the geometry methods, then decoding its complete local hit method, tests whether the direct target method itself carries Server travel dispatch without clicking.",
+  "derived_from": [
+    "evidence/product-iteration-843.json",
+    "evidence/product-iteration-850.json",
+    "evidence/product-iteration-859.json",
+    "evidence/product-iteration-869.json",
+    "runs/iteration870-client-door-cursor/analysis.json"
+  ],
+  "recovered_contracts": {
+    "record_class_selector": {
+      "record_admission": "Client.dll FUN_120c6130 extracts selector param_1[4] & 0x3e and calls FUN_120c1ef8(selector); record dword 0 is used as the Client registry ID.",
+      "selector_0x20_factory": "FUN_120c1ef8 allocates 0x3ec bytes and calls constructor FUN_12039410 for selector 0x20; other selectors use separate constructors.",
+      "registration": "FUN_120c6130 stores the returned object in its Client registry keyed by record dword 0 and increments the selector-0x20 count at owner+0x448.",
+      "claim_boundary": "This proves a Client object class exists for selector 0x20. It does not prove that L1_3 T11 is admitted with this selector or identify the live instance."
+    },
+    "door_resource_vtable": {
+      "constructor": "FUN_12039410 writes the object vptr to 0x12125d08 and lazily resolves door_open.ssh and door_close.ssh through FUN_120c01e4.",
+      "table_entries": {
+        "vptr": "0x12125d08",
+        "slot_plus_0x0c_geometry": "0x120391f0",
+        "slot_plus_0x10_hit_or_action_method": "0x12039244",
+        "slot_plus_0x14_next_method": "0x120395d8"
+      },
+      "source": "Ghidra memory read at 0x12125cf0 and constructor decompilation; reference to vptr cell at 0x120394e8 in FUN_12039410."
+    },
+    "local_hit_method_boundary": {
+      "method": "vtable+0x10 -> 0x12039244",
+      "geometry": "Uses receiver+0x184/+0x188 and the same TDSC-derived +0x108/+0x10c and descriptor +0xb4/+0xb8 fields already identified in Iteration843; checks two caller-supplied coordinate arguments and calls 0x12015ab0 for the surface test.",
+      "local_writes": "The inspected method updates receiver-local fields +0x3bc, +0x3d0, +0x3d4 and +0x3d8, then returns a local acceptance value.",
+      "direct_call_census": "The complete bounded vtable method body from 0x12039244 through its returns at 0x120393a8 and 0x12039406 has one direct call, to surface helper 0x12015ab0. No direct host or Server travel call is present in this method body.",
+      "claim_boundary": "This excludes a direct Server travel dispatch from this local method only. It does not exclude a caller-side or asynchronous event path. The T11-to-selector-0x20/runtime-instance join is still unknown."
+    }
+  },
+  "uncertainty_reduced": "The already-known TDSC geometry addresses are entries in a concrete Client class vtable selected by record selector 0x20. Its constructor resolves door_open.ssh/door_close.ssh. The complete local hit method performs coordinate/surface checks and receiver-local state updates, with no direct host/Server travel dispatch. The direct-method travel hypothesis is therefore refuted; the higher-level event consumer remains the live boundary.",
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "reason": "The recovered method is only a local Client hit/state path and has no direct travel dispatch. No runtime T11 instance, action value, or higher-level event handoff was observed. Implementing movement, hit testing, or map transition from this class alone would invent missing Client/Server semantics."
+  },
+  "verification": {
+    "static_analysis": "Read-only Ghidra MCP queries against Client.dll: decompiled FUN_120c6130, FUN_120c1ef8, and FUN_12039410; obtained constructor callers/xref to vptr; decoded the 64-byte vtable-adjacent memory region; disassembled the full 460-byte range containing the vtable+0x10 method (121 instructions). The xref positive control for 0x1202e308 returned known callers 0x120c8988 and 0x120c89f8 in FUN_120c86b8. Exact query arguments and bounded results are preserved in runs/iteration870-client-door-cursor/analysis.json.",
+    "binary_identity": "Ghidra program Client.dll at image base 0x12000000. Binary SHA-256 was not recomputed this iteration; existing Iteration859 evidence pins the disposable Client.dll image.",
+    "runtime": "No game/DXWnd launch, screenshot, click, attach, memory sample, or user-visible transition was performed.",
+    "tests": "No production source changed and no gameplay test was added. The evidence validator is run before commit."
+  },
+  "cleanup": {
+    "game_runtime": "No owned game process started; none required termination.",
+    "instrumentation": "No debugger, breakpoint, patch, or runtime instrumentation installed.",
+    "analysis": "Used read-only Ghidra MCP queries; did not save or open the project in another process. Existing MCP Client.dll program remains open.",
+    "unrelated_work": "Preserve all preexisting staged, unstaged, and untracked files; stage only Iteration870 product evidence, query evidence, state, ledger, and high-water note."
+  },
+  "remaining_limits": [
+    "No live record or object establishes that L1_3 T11/exit is represented by selector 0x20 or this vptr.",
+    "No screenshot point, cursor state, action/cursor identifier, or Client owner+0x418 object association was sampled for the doorway/exit trigger.",
+    "The higher-level consumer after the generic Client hit-test and the Client-to-host/Server travel event remain unresolved.",
+    "The Server-side WD_LoadArea transition and actual landing remain unresolved; no gameplay behavior was implemented."
+  ],
+  "next_milestone": "Iteration871 — trace the upper-level action consumer after the generic Client vtable+0x10 hit dispatch for a non-actor selector-0x20 object. Identify the event writer/host callback that could lead to the Server travel handler; reuse the exact L1_3 T11 evidence and the ID22 actor/null-doorway controls. If action identity cannot be recovered statically, use a screenshot-gated read-only hover only after confirming the live trigger object's class; do not click without the event handoff or an independently grounded travel action.",
+  "state_integrity": {
+    "recorded_at_iteration": 870,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}

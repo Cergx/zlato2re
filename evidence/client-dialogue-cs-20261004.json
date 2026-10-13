@@ -15336,5 +15336,22 @@
     ],
     "implementation": "None; no gameplay click, dialogue opening, action semantics, L10_1 travel, or P551 state recovered.",
     "runtime": "One screenshot-gated disposable slot0 session; foreground verified before each action; menu drags only plus two cursor-only hovers; ReadProcessMemory only. HKCU restored, disposable reset passed, no cleanup errors, no owned GoldenLand/DXWnd process remains."
+  },
+  "ITERATION870_CLIENT_TYPE20_TDSC_HITTEST_NO_SERVER_DISPATCH": {
+    "iteration": 870,
+    "title": "Client selector-0x20 TDSC geometry class and local hit-method boundary",
+    "claim_status": "PROVEN_STATIC_LOCAL_HIT_METHOD_HAS_NO_DIRECT_SERVER_TRAVEL_CALL; T11_INSTANCE_JOIN_UNKNOWN",
+    "contract": "FUN_120c6130 masks record selector bits with 0x3e; selector 0x20 creates a 0x3ec-byte object via FUN_120c1ef8/FUN_12039410. The constructor installs vptr 0x12125d08, whose +0x0c/+0x10 methods are the existing TDSC geometry consumers. The +0x10 method calls only 0x12015ab0 and updates object-local fields; no direct Server travel dispatch is in its bounded body.",
+    "uncertainty_reduced": "A concrete door-resource Client class is linked to the static TDSC geometry methods, and the direct method-level Server-travel hypothesis is refuted. No runtime instance connects this class to L1_3 T11; the caller-side action/event path remains open.",
+    "source_files": [
+      "evidence/product-iteration-843.json",
+      "evidence/product-iteration-850.json",
+      "evidence/product-iteration-859.json",
+      "evidence/product-iteration-869.json",
+      "evidence/product-iteration-870.json",
+      "runs/iteration870-client-door-cursor/analysis.json"
+    ],
+    "implementation": "None; T11 identity, upper-level event dispatch, Server travel, and landing remain unresolved.",
+    "runtime": "Read-only Ghidra MCP static queries only; no game process, input, debugger, instrumentation, or project save."
   }
 }

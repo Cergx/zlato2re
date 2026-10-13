@@ -1,0 +1,84 @@
+{
+  "iteration": 870,
+  "scope": "Read-only Ghidra MCP analysis of Client.dll; one target-specific Client factory/vtable chain from the known L1_3 T11 travel question. No native process, input, runtime instrumentation, program mutation, or save operation.",
+  "missing_gameplay_contract": "Does the Client hit-test method associated with the TDSC/trigger geometry emit or invoke the Server travel handoff, and is the known L1_3 T11/exit instance admitted as this Client class?",
+  "why_this_investigation_can_resolve_it": "Iteration843 linked trigger geometry to Client method addresses, Iter850 recovered the host's type-0x0f record callback, Iter859 recovered generic object-hit dispatch, and Iter869 showed the doorway point is not a Client actor hit. Identifying the constructor and record selector for the vtable containing the geometry methods, then examining the whole activation slot, can test whether the direct target method itself carries a travel dispatch and classify the candidate target without clicking.",
+  "program_scope": {
+    "program": "Client.dll",
+    "image_base": "0x12000000",
+    "binary_hash": "Not recomputed in this iteration; existing product-iteration-859 records the disposable Client.dll SHA-256."
+  },
+  "queries": [
+    {
+      "tool": "mcp__ghidra_mcp_read_memory",
+      "arguments": {"program": "Client.dll", "address": "0x12125cf0", "length": 64},
+      "result_hex": "ffffffff 27260f12 00000000 30260f12 01000000 18260f12 587d0312 948d0312 90910312 f0910312 44920312 d8950312 646f6f725f6f70656e2e737368 000000",
+      "decoded_relevant_values": {
+        "table_base_and_constructor_vptr": "0x12125d08",
+        "table_entries": ["0x12037d58", "0x12038d94", "0x12039190", "0x120391f0", "0x12039244", "0x120395d8"],
+        "geometry_method_slot_plus_0xc": "0x120391f0",
+        "activation_or_hit_method_slot_plus_0x10": "0x12039244",
+        "next_method_slot_plus_0x14": "0x120395d8",
+        "adjacent_string": "door_open.ssh"
+      }
+    },
+    {
+      "tool": "mcp__ghidra_mcp_search_strings",
+      "arguments": {"program": "Client.dll", "search_term": "door_open\\.ssh", "limit": 20},
+      "result": {"matches": [{"address": "0x12125d20", "value": "door_open.ssh", "encoding": "ascii"}], "total": 1}
+    },
+    {
+      "tool": "mcp__ghidra_mcp_get_function_callers",
+      "arguments": {"program": "Client.dll", "address": "0x12039410", "limit": 100},
+      "result": "FUN_120c1ef8 @ 0x120c1ef8"
+    },
+    {
+      "tool": "mcp__ghidra_mcp_get_xrefs_to",
+      "arguments": {"program": "Client.dll", "address": "0x12125d08", "limit": 100},
+      "result": "From 0x120394e8 in FUN_12039410 [DATA]"
+    },
+    {
+      "tool": "mcp__ghidra_mcp_decompile_function",
+      "arguments": {"program": "Client.dll", "address": "0x120c1ef8", "timeout": 90},
+      "relevant_result": "For param_1 == 0x20, allocate 0x3ec bytes with FUN_12003f58, then call FUN_12039410. Other selectors dispatch to distinct constructors."
+    },
+    {
+      "tool": "mcp__ghidra_mcp_decompile_function",
+      "arguments": {"program": "Client.dll", "address": "0x12039410", "timeout": 90},
+      "relevant_result": "Constructor initializes object fields, writes *param_1 = &PTR_LAB_12125d08, and lazily resolves door_open.ssh and door_close.ssh through FUN_120c01e4."
+    },
+    {
+      "tool": "mcp__ghidra_mcp_decompile_function",
+      "arguments": {"program": "Client.dll", "address": "0x120c6130", "timeout": 90},
+      "relevant_result": "Record selector is param_1[4] & 0x3e; factory uses that selector. Record dword 0 indexes the Client object registry. Selector 0x20 increments the Client count at owner+0x448."
+    },
+    {
+      "tool": "mcp__ghidra_mcp_disassemble_bytes",
+      "arguments": {"program": "Client.dll", "start_address": "0x12039244", "end_address": "0x12039410", "restrict_to_execute_memory": true, "max_instructions": 200},
+      "result_scope": "Complete requested 460-byte range disassembled as 121 instructions; vtable slot+0x10 target starts at 0x12039244. Two returns are inside the range, at 0x120393a8 and 0x12039406. The only direct CALL in the range is 0x120392b9 -> 0x12015ab0. It reads receiver+0x184/+0x188 referenced geometry fields, tests the caller-supplied pair at stack+0x10/+0x14 against offsets +0x108/+0x10c and descriptor offsets +0xb4/+0xb8, and updates receiver-local fields +0x3bc/+0x3d0/+0x3d4/+0x3d8. No direct host or Server transfer call appears in this method body."
+    },
+    {
+      "tool": "mcp__ghidra_mcp_decompile_function",
+      "arguments": {"program": "Client.dll", "address": "0x120c6130", "timeout": 90},
+      "relevant_result": "The factory call and selector mask are in the same record-admission callback; object registration follows the factory return."
+    },
+    {
+      "tool": "mcp__ghidra_mcp_get_function_xrefs",
+      "arguments": {"program": "Client.dll", "address": "0x1202e308", "limit": 100},
+      "positive_control": "Returned the expected calls from 0x120c8988 and 0x120c89f8 in FUN_120c86b8, confirming the program-scoped xref query was producing the known Client hit-test references."
+    }
+  ],
+  "reused_independent_evidence": [
+    "evidence/product-iteration-843.json: T11 maps to trigger_11.csx; the Client geometry methods at 0x120391f0 and 0x12039244 consume the expanded TDSC fields at +0x108/+0x10c and host descriptor dimensions at +0xb4/+0xb8. No client projection, Server transition, or landing is proven.",
+    "evidence/product-iteration-850.json: host opcode 0x0f builds a 15-dword record and calls the Client API callback through vtable+0x50; runtime record values/class remain unknown.",
+    "evidence/product-iteration-859.json: generic Client pointer path dispatches vtable+0x10 in reverse scene-object order and stores a returned hit object at owner+0x418; it does not establish a Server action.",
+    "evidence/product-iteration-869.json: visible person at (512,327) joins Client ID22 to Server key22; the arch/doorway point (425,455) returns no Client type-2 actor hit. Neither point was clicked."
+  ],
+  "uncertainty_reduced": "The Client type selector 0x20 constructs a 0x3ec-byte object whose vptr table contains the already-known TDSC/descriptor geometry methods, and whose constructor resolves door_open.ssh/door_close.ssh. The slot+0x10 method performs coordinate/bounds and surface checks and changes only receiver-local fields in the inspected body; its only direct call is the surface helper 0x12015ab0, so the method itself is not the direct Server travel handoff. This identifies a concrete candidate door-resource Client class and closes the direct-method dispatch hypothesis, but does not prove that L1_3 T11 is an instance or that its object carries any particular action.",
+  "unresolved": [
+    "Whether the L1_3 T11/exit entry is represented by a runtime record with selector 0x20 or the particular vptr at 0x12125d08.",
+    "The upper-level consumer/action writer after Client owner+0x418 receives a non-actor hit object.",
+    "The Client-to-host/Server event that causes WD_LoadArea, and the target/landing handoff."
+  ],
+  "runtime": "Not run. No GoldenLand/DXWnd process, gameplay input, debugger, patch, registry write, or project save occurred. No cleanup was needed; the existing Ghidra MCP Client.dll program remained open and unmodified by this analysis."
+}
