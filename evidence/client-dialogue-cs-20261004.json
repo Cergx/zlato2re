@@ -16082,5 +16082,33 @@
       "debugger_or_breakpoints": "none"
     },
     "next": "Iteration898 static Client hit/render eligibility dataflow: compare IDs1/2/3 across the Client object table, FUN_120c8e68 candidate collection, and FUN_1202e308 reverse hit-test; no further guessed-coordinate scan."
+  },
+  "NATIVE_ITERATION898_CLIENT_ID_RENDER_GATES": {
+    "status": "PROVEN_STATIC_SEPARATE_GATES_RENDER_SUBMISSION_UNKNOWN",
+    "question": "Does Client ID-keyed object-table membership establish viewport candidacy, final graphics submission, or hit-test membership for live ID3/Илон?",
+    "method": "Reuse the existing Client.dll Ghidra program and Iteration897 same-session Client ID3/Server key3 baseline. Decompile registration, viewport iteration and reverse hit path; inspect type2 vtable slots and bounded-disassemble its +0x0c target. No runtime input or cursor scan.",
+    "static_findings": {
+      "registration": "FUN_120c6130 keys Client owner+0x3d8 by descriptor dword0 and marks owner+0x3dc occupancy. Iteration847 had previously recovered the type2 object factory.",
+      "viewport_candidate": "FUN_120c8e68 resets 0x1211ab30, scans occupied object-table slots below owner+0x3e0, calls vtable+0x0c with owner+0x3f8 geometry bounds, and appends nonzero results into 0x1211a930 only while count < 0x1211ab34.",
+      "type2_plus_0c": "Vtable 0x12125b28 slot+0x0c points to 0x12037b0c. No Ghidra function was defined there; a bounded 96-byte disassembly reaches RET at 0x12037b56. The method compares coordinate-like +0x3c0/+0x3c4 against padded context bounds, calls 0x12037364 on a pass, and returns 1/0.",
+      "hit_test": "FUN_1202e308 walks scene-context list +0x95d0/count +0x97d0 in reverse, calls member slot+0x10 with scene-relative cursor coordinates, and keeps the first nonzero pointer; caller FUN_120c86b8 stores it at controller owner+0x418. Iteration859 established type2 slot+0x10 surface-mask behavior.",
+      "list_boundary": "Inspected bodies contain no direct candidate-array pointer handoff into the scene hit-test list or final renderer. Xrefs reported the candidate-array write in FUN_120c8e68 and count read in FUN_120c29dc, whose debug label is 'Entity in viewport'; aliases/unexamined consumers are not ruled out."
+    },
+    "runtime_reference": "Iteration897 recorded IDs1/2/3 in the baseline, ID3 resource key raw126, separate Client ID3 and Server key3 pointers, and 12/25/0 hits over 504 local cursor samples. It did not sample candidate-array or scene-list membership.",
+    "uncertainty_reduced": "Object-table membership enables the occupied-slot frame walk but does not prove passing the padded geometry predicate, entry in the bounded viewport-candidate array, final graphics submission, or membership in the separate reverse hit-test list. The +0x0c and +0x10 gates are different methods with different data.",
+    "new_executable_gameplay_behavior": [],
+    "production_code_changed": false,
+    "verification": {
+      "queries": "Existing Client.dll MCP program; decompile FUN_120c6130, FUN_120c8e68, FUN_1202e308, FUN_1202effc, FUN_12037364, FUN_120c29dc; direct xrefs to candidate globals and hit/callback functions; read type2 vtable at 0x12125b28; bounded disassemble_bytes at 0x12037b0c.",
+      "runtime": "No game/DXWnd launch, input, memory sampling, debugger, or breakpoint. Reused Iteration897 only.",
+      "client_sha256": "Reused prior pin from product-iteration-859.json: fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16; not rehashed."
+    },
+    "cleanup": "No runtime process or instrumentation was owned. No explicit Ghidra save command issued; database content integrity was not independently hashed. Unrelated worktree changes preserved.",
+    "remaining_limits": [
+      "Actual viewport-candidate and hit-list membership for IDs1/2/3 was not observed at runtime.",
+      "Whether 0x1211a930 feeds graphics submission or has an indirect alias is unknown.",
+      "The Client-to-Server event/action handoff, target action and combat/LIFE transition remain open."
+    ],
+    "next": "Iteration899: trace the type2 viewport-candidate path to the actual Client graphics submission consumer; begin with bounded references from 0x1211a930 and the frame caller, and pivot if this array is only diagnostic."
   }
 }

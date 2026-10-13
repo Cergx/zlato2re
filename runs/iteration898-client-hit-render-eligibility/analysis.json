@@ -1,0 +1,55 @@
+{
+  "iteration": 898,
+  "program": "Client.dll",
+  "image_base": "0x12000000",
+  "analysis_source": "Existing Ghidra MCP Client.dll program; explicit program name used for each request.",
+  "research_question": "Does Client ID-table membership establish final render submission or hit-test candidacy for ID3 in slot1 RL_5?",
+  "tool_observations": [
+    {
+      "query": "decompile_function 0x120c6130",
+      "result": "Descriptor dword0 is the Client entity ID; the typed factory result is stored at owner+0x3d8 + ID*4, the occupancy bitmap at owner+0x3dc is marked, and type counters are updated. Product 847 provides the prior type2 factory/identity evidence."
+    },
+    {
+      "query": "decompile_function 0x120c8e68",
+      "result": "Resets global candidate count 0x1211ab30, constructs a viewport geometry context into owner+0x3f8, scans occupied entity-table entries below owner+0x3e0, invokes each object's vtable+0x0c with that context, and appends only nonzero results to global pointer array 0x1211a930 while count < capacity 0x1211ab34. Calls 0x1202ee78 and 0x1202effc after enumeration; neither call receives the candidate-array pointer as an explicit argument in this body."
+    },
+    {
+      "query": "read_memory 0x12125b28 length 32",
+      "result": "Type2 vtable entries include +0x0c -> 0x12037b0c and +0x10 -> 0x1203776c. Product 859 records the +0x10 transform and surface-mask hit contract."
+    },
+    {
+      "query": "decompile_function/get_function_by_address 0x12037b0c",
+      "result": "No Ghidra function was defined at this vtable target. A bounded disassemble_bytes query, anchored by the vtable pointer, decoded 0x12037b0c through the method's ret at 0x12037b56; the later instructions at 0x12037b5c are a separate adjacent method."
+    },
+    {
+      "query": "disassemble_bytes 0x12037b0c length 96",
+      "result": "The +0x0c method compares object fields +0x3c0/+0x3c4 against the passed geometry-context bounds (bounds expanded by 11/11 and 5/17 units), calls 0x12037364 when all comparisons pass, and returns 1; any failed comparison returns 0. Field meanings beyond coordinate-like/bound values remain unnamed."
+    },
+    {
+      "query": "decompile_function 0x1202e308 and xrefs to 0x1202e308",
+      "result": "The hit-test walks a distinct scene-context list at this+0x95d0 with count at this+0x97d0 in reverse order, calls each member's vtable+0x10 with scene-relative cursor coordinates, and retains the first nonzero returned object. Xrefs are in FUN_120c86b8, which stores the result at controller owner+0x418."
+    },
+    {
+      "query": "xrefs to 0x1211a930 / 0x1211ab30 / 0x1211ab34",
+      "result": "The Ghidra reference query returned one direct write to the candidate array from FUN_120c8e68; the count is reset/incremented in that function, read in FUN_120c29dc, and capacity is read in FUN_120c8e68. These xrefs do not prove or disprove indirect/aliased consumers."
+    },
+    {
+      "query": "decompile_function 0x1202effc and xrefs",
+      "result": "The scene-context hit-test list is sorted and iterated there; this function is called by FUN_120c8e68. No direct candidate-array-to-hit-list copy or pointer handoff was present in the inspected bodies."
+    }
+  ],
+  "runtime_reference": {
+    "source": "evidence/product-iteration-897.json",
+    "client_ids_in_baseline": [1, 2, 3],
+    "id3_name": "Илон",
+    "id3_resource_key_raw": 126,
+    "id3_client_pointer": "0x10988d10",
+    "server_key3_pointer": "0x103f70a0",
+    "bounded_local_hover_counts": {"1": 12, "2": 25, "3": 0},
+    "scope": "504 screenshot-derived cursor samples only. No runtime candidate-array or scene hit-list membership snapshot was taken."
+  },
+  "result": "Client ID registration means the object can be visited by the frame's occupied-table pass, not that it passes the +0x0c region predicate, enters the bounded candidate array, is finally submitted to graphics, or belongs to the separate +0x95d0 hit-test list. The static paths do not establish the missing pointer/list linkage or final draw contract.",
+  "binary_identity_basis": "Reused the pinned Client.dll SHA-256 in evidence/product-iteration-859.json (fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16); this invocation did not recompute file hashes.",
+  "execution": "No game, DXWnd, headless launcher, debugger, or breakpoint was started. No explicit Ghidra save command was issued. Persistence/integrity of the existing Ghidra database was not independently hashed in this invocation.",
+  "implementation": "No production changes; unsupported final render submission and list-join semantics remain open."
+}

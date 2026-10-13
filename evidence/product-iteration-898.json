@@ -1,0 +1,84 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 898,
+  "title": "Client ID registration, viewport-candidate and reverse hit-test gates",
+  "status": "ID_TABLE_VISIT_IS_CONDITIONAL_VIEWPORT_CANDIDATE;_HIT_LIST_AND_FINAL_GRAPHICS_LINK_UNKNOWN",
+  "derived_from": [
+    "evidence/product-iteration-847.json",
+    "evidence/product-iteration-859.json",
+    "evidence/product-iteration-897.json",
+    "runs/iteration898-client-hit-render-eligibility/analysis.json"
+  ],
+  "missing_gameplay_contract": "For the live Client ID3/Илон object (resource raw126), does membership in the Client ID-keyed object table predict viewport candidacy, final graphics submission, or membership in the mouse hit-test list?",
+  "why_this_investigation_can_resolve_it": "Iteration897 established that IDs1/2/3 and ID3's independent Server key3 object existed in the same slot1 RL_5 baseline, while 504 screenshot-derived cursor samples hit IDs1/2 but not ID3. Reusing the existing Client Ghidra program and tracing registration, the frame's table walk, the vtable+0x0c predicate, and the reverse vtable+0x10 hit path can distinguish registration from each downstream gate without another guessed-coordinate scan.",
+  "uncertainty_reduced": [
+    "FUN_120c6130 indexes the Client object table at owner+0x3d8 with descriptor dword0 (entity ID), marks the occupancy bitmap at owner+0x3dc, and updates type counters. Existing Iteration847 evidence identifies the type2 factory/record path. Thus Client ID3 is a registry key, not a pointer shared with Server actor key3.",
+    "FUN_120c8e68 rebuilds a separate bounded viewport-candidate pointer array each pass: it resets global count 0x1211ab30; scans occupied table slots below the owner+0x3e0 bound; invokes object vtable+0x0c with a viewport geometry context at owner+0x3f8; and appends only nonzero predicate results while count is below 0x1211ab34 into global array 0x1211a930.",
+    "The type2 vtable slot +0x0c points to 0x12037b0c. Ghidra had no function definition there; a bounded disassembly anchored by the vtable entry reaches a coherent method return at 0x12037b56. It compares coordinate-like object fields +0x3c0/+0x3c4 against the passed bounds with asymmetric padding (11/11 and 5/17 units), calls 0x12037364 on the passing branch, and returns 1; failed comparisons return 0. This establishes a geometric eligibility gate before candidate-array insertion, not final draw submission.",
+    "FUN_1202e308 reads a different scene-context pointer list at this+0x95d0 and count at this+0x97d0, walks it in reverse, invokes each object's vtable+0x10 with scene-relative cursor coordinates, and retains the first nonzero returned pointer. FUN_120c86b8 calls it and stores the result at controller owner+0x418. For type2, Iteration859 already established that +0x10 applies entity transform/flip and a surface-mask check.",
+    "No direct pointer handoff from the global viewport-candidate array to the hit-test list or final graphics submission was present in the inspected function bodies. The xref query reports a write to 0x1211a930 in FUN_120c8e68; the global count is also read by FUN_120c29dc, whose debug label is 'Entity in viewport'. Xrefs do not rule out indirect aliases or unexamined consumers.",
+    "Iteration897's runtime IDs1/2/3 and local hit counts (12/25/0 over a bounded 504-point scan) do not include snapshots of the viewport-candidate array or scene hit-test list. Therefore actual per-instance candidate/list membership for those three IDs remains unobserved."
+  ],
+  "contracts": {
+    "id_registry": {
+      "function": "Client.dll FUN_120c6130",
+      "key": "descriptor dword0 / Client entity ID",
+      "table": "Client owner+0x3d8 indexed by ID",
+      "occupancy": "bitmap at Client owner+0x3dc",
+      "limit": "Registration makes the object eligible for the table scan; it does not establish any downstream predicate result or membership in another list."
+    },
+    "viewport_candidate_pass": {
+      "function": "Client.dll FUN_120c8e68",
+      "object_iteration": "Scans occupied slots below owner+0x3e0; invokes each object's vtable+0x0c with geometry context at owner+0x3f8.",
+      "type2_predicate": "vtable 0x12125b28 slot+0x0c = 0x12037b0c; coordinate-like fields +0x3c0/+0x3c4 are compared with the passed bounds, then helper 0x12037364 is called and the method returns true. Exact field semantics are not named.",
+      "append_gate": "Predicate returns nonzero AND global count 0x1211ab30 is below capacity 0x1211ab34; then pointer is written to 0x1211a930 and count increments.",
+      "semantic_boundary": "Viewport/geometry candidate eligibility is supported. Renderer submission, image output, visibility semantics, and per-ID runtime admission are not."
+    },
+    "reverse_scene_hit_test": {
+      "function": "Client.dll FUN_1202e308 called from FUN_120c86b8",
+      "list_and_count": "Scene context +0x95d0 / +0x97d0; distinct from the ID-keyed registry and from the global 0x1211a930 array in the inspected code.",
+      "order_and_gate": "Reverse list traversal; virtual slot+0x10 receives transformed cursor coordinates. The first returned nonzero pointer is retained.",
+      "type2_slot": "+0x10 -> 0x1203776c; Iteration859 established transform/flip and a bounded pixel/key surface check through FUN_12015ab0.",
+      "consumer": "FUN_120c86b8 writes the returned pointer to controller owner+0x418; no target action/damage event is established."
+    },
+    "iteration897_runtime_control": {
+      "client_objects": "IDs1, 2, 3 present in the sampled Client type2 set; ID3 Илон has resource key raw126 and pointer 0x10988d10.",
+      "server_object": "Actor key3 pointer 0x103f70a0, distinct from the Client object; numeric join only.",
+      "bounded_hit_samples": "Client IDs1/2 yielded 12/25 owner+0x418 hits; ID3 yielded zero in 504 screenshot-derived cursor candidates.",
+      "not_sampled": "No per-object global viewport-candidate array or scene hit-list snapshot."
+    }
+  },
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "reason": "The static analysis separates registration, viewport candidate eligibility, and hit testing, but does not recover final renderer submission or the pointer/list handoff needed to implement native-visible, clickable actor behavior. Existing viewer behavior remains unchanged; do not inject the ID3 record or claim screenshot parity."
+  },
+  "verification": {
+    "analysis": "Existing Ghidra MCP Client.dll program, explicit program name on queries. Decompilation of FUN_120c6130, FUN_120c8e68, FUN_1202e308, FUN_1202effc, FUN_12037364 and FUN_120c29dc; direct xref queries for the candidate array/count/capacity and hit-test functions; vtable bytes read at 0x12125b28. The vtable target 0x12037b0c lacked a Ghidra function definition and was examined with a bounded 96-byte disassemble_bytes query anchored by that pointer.",
+    "binary_identity": "Reused Client.dll SHA-256 fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16 recorded by Iteration859; not rehashed this iteration.",
+    "runtime": "No game or DXWnd launched; no memory observation, input, debugger, INT3 breakpoint, or headless runner. Runtime sample facts are reused from Iteration897 only.",
+    "tests": "No production code changed; no behavioral test added. Evidence validator run before commit."
+  },
+  "cleanup": {
+    "game_and_dxwnd_processes": "None launched or owned.",
+    "debugger_and_instrumentation": "None installed or modified.",
+    "ghidra": "Used the already-open Client.dll MCP program. No explicit save command issued. Ghidra database before/after content hashes were not captured; database persistence/integrity is not claimed.",
+    "unrelated_working_tree_changes": "Preserved; only Iteration898 state, product, and evidence-ledger changes are intended for commit."
+  },
+  "remaining_limits": [
+    "No runtime observation establishes which of IDs1/2/3 passed the viewport +0x0c predicate or occupied the global candidate array.",
+    "Final graphics submission and whether the viewport-candidate array feeds it are unresolved; direct xrefs returned by Ghidra cannot rule out indirect aliases.",
+    "No proof connects global viewport candidates at 0x1211a930 to the scene hit-test list at context+0x95d0. The two lists and gates must not be conflated.",
+    "No proof establishes the exact UI meaning of object coordinate-like fields +0x3c0/+0x3c4, resource raw126 semantics, click action, target identity handoff, or combat/LIFE effect.",
+    "Iteration897's zero ID3 hit is local to its screenshot-derived scan region; it remains neither a global no-hit result nor proof of invisibility/unhittability."
+  ],
+  "next_milestone": "Iteration899 — trace the type2 viewport-candidate path from FUN_120c8e68 through the actual Client graphics submission consumer. Start with bounded xrefs/dataflow from 0x1211a930 and the frame caller; distinguish a draw queue from viewport diagnostics. If no native submission link exists, pivot away from cursor scans and record the narrower unresolved boundary rather than assume one."
+  ,
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "invocations_this_turn": 1,
+    "next_milestone_started": false,
+    "recorded_at_iteration": 898
+  }
+}
