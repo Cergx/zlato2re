@@ -1,0 +1,89 @@
+{
+  "iteration": 843,
+  "title": "Join L1_3 TDSC asset index to native trigger descriptor geometry",
+  "status": "PROVEN_STATIC_TRIGGER_RESOURCE_INDEX_AND_GEOMETRY_CONSUMER; INPUT_PROJECTION_AND_NATIVE_TRAVEL_OPEN",
+  "derived_from": [
+    "evidence/product-iteration-718.json",
+    "evidence/native-goldenland-trigger-descriptor-builder-20260916.json",
+    "evidence/native-client-tdsc-consumers-20260916.json",
+    "evidence/native-l1-3-exit-trigger-contract-20260915.json",
+    "evidence/native-l1-3-tdsc-exit-descriptor-20260915.json",
+    "evidence/native-parser-dispatcher-full-disassembly-20260916.txt",
+    "runs/20261013T003722.387976Z-input-90467d6e/manifest.json"
+  ],
+  "missing_gameplay_contract": "The L1_3 T11 edge is statically configured to call WD_LoadArea('L1_2','L1_2_e_L1_3') on hover, but replacing the Iteration842 PORT_ONLY scene switch needs the native pointer/caller-rectangle coordinate path, hover dispatch, host map handoff, and entry landing contract. A first prerequisite is the identity of the native trigger resource index and the descriptor geometry consumed by Client.dll.",
+  "why_this_investigation_can_resolve_it": "The L1_3 TDSC record, host trigger-resource builder, native expanded-record constructor, Client descriptor-index calculation, and Client rectangle consumer form a bounded cross-module chain. An exact-closure parse of the same configured level archive can verify the concrete trigger resource and dimensions without inferring camera projection or native input semantics.",
+  "uncertainty_reduced": "The serialized second TDSC u32 is the trigger asset index used by the native host trigger-resource array. The host TDSC loader copies that second per-record value to expanded-record +0x110; Client.dll uses the value at +0x110 to select a 0xC8-stride trigger descriptor entry, and its rectangle consumer combines the entry's +0xB4/+0xB8 values with TDSC +0x108/+0x10C. For L1_3 T11 the second u32 is 11, and levels.pak contains levels\\pack\\l1_3\\bitmaps\\triggers\\trigger_11.csx (72x97). This closes resource identity/indexing and the stored-coordinate rectangle inputs, but not the screen/world projection or input-to-hover path.",
+  "recovered_contracts": {
+    "archive_identity_and_positive_control": {
+      "configured_archive": "C:\\re\\zlato2game\\Data\\levels.pak, resolved through automation.host_paths.pak_data_dir()",
+      "baseline_copy": "runtime/disposable/base/game/Data/levels.pak",
+      "size_bytes": 402004345,
+      "sha256_both": "CDA3A13D4616E958E0381D06FBD37FC5BCEA289B8C08770560F1B0E240767614",
+      "positive_control": "levels\\lvl\\l1_3.lvl exists and parses as an exact-closure 12-block Level of 733414 bytes.",
+      "tdsc_record_count": 23
+    },
+    "l1_3_trigger_assets": {
+      "unique_serialized_second_u32_values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+      "matching_archive_resources": "Exactly trigger_0.csx through trigger_16.csx exist under levels\\pack\\l1_3\\bitmaps\\triggers.",
+      "edge_record_from_exact_parser": [5, 11, -1, 2933, 21, "L1_3_T11_exit_to_L1_2"],
+      "trigger_11_resource": "levels\\pack\\l1_3\\bitmaps\\triggers\\trigger_11.csx",
+      "decoded_format_dimensions": [72, 97],
+      "dimension_scope": "CSX format dimensions from replay.csx; direct equality with the loaded native descriptor's +0xB4/+0xB8 values was not runtime-read."
+    },
+    "native_tdsc_expansion": {
+      "binary": "runtime/disposable/base/game/GoldenLand.exe",
+      "sha256": "7854019E6C0A6C2BFDE6425C5799AFCA654D174A31CDAA7A624C3E17842109FF",
+      "range": "0x0042702A..0x004271E5",
+      "decode": "110 Capstone instructions, exact end closure; section-derived VMA from tools/pe_map.py",
+      "dataflow": "In each record iteration, the second 0x4011AC scalar-read result is saved at local -0x66C. The TDSC record copy is 0x42 dwords into expanded object+0x334+index*0x114; that saved second scalar is then written to expanded-record +0x110, while the pair returned by 0x4010E8 is written to expanded +0x108/+0x10C. The same second scalar is used to raise host object+0x3D568 to max(value+1)."
+    },
+    "native_trigger_resource_and_client_consumer": {
+      "host_resource_builder": "GoldenLand.exe 0x00426000..0x004260DB builds a counted 0xC8-stride descriptor array, creates levels\\pack\\%s\\bitmaps\\triggers\\trigger_%d resources for zero-based indices, and sizes the array from the TDSC second-word maximum plus one.",
+      "client_descriptor_join": "Client service slot +0x0C resolves TDSC name to a record index; slot +0x1C resolves the expanded record; slot +0x34 returns the descriptor array; the entry is base+(expanded-record+0x110)*0xC8.",
+      "client_rectangle_consumer": "Client.dll 0x120391F0 reads TDSC +0x108/+0x10C and descriptor +0xB4/+0xB8 to form the trigger rectangle and compare against a caller rectangle. 0x12039244 uses the same geometry as an activation gate and sets object +0x3BC on acceptance.",
+      "native_resource_descriptor_loader": "GoldenLand.exe 0x00405050 writes two values from the resource stream into descriptor +0xB4/+0xB8; Client consumes them as rectangle extents. The direct value comparison against trigger_11.csx's 72x97 header remains unobserved."
+    },
+    "field_label_discrepancy": {
+      "current_exact_parser_and_prior_product_record": "product-iteration-718.json and the current exact-closure parser both report (5, 11, -1, 2933, 21, 'L1_3_T11_exit_to_L1_2').",
+      "older_artifact": "native-l1-3-tdsc-exit-descriptor-20260915.json labels this as param2=0 and number=11, inconsistent with the raw parser result and the native builder's second-word asset-index dataflow.",
+      "resolution": "Use the exact parsed tuple and mechanically traced field offsets for this milestone; the older artifact's labels are superseded, not its raw descriptor bytes. The number=21 field remains a distinct unresolved/unused-in-this-slice field."
+    }
+  },
+  "implementation": {
+    "changed_gameplay_behavior": false,
+    "production_files_changed": [],
+    "test_files_changed": [],
+    "reason": "The asset index and native stored-coordinate rectangle inputs are now joined, but screen/world projection, the caller rectangle source, hover dispatch, WD_LoadArea handoff, entry consumption, and landing are not established. Implementing an interactive hit region now would invent a coordinate transform or input contract."
+  },
+  "verification": {
+    "resource_query": "One-off read-only query using automation.host_paths.pak_data_dir(), the existing exact-closure Level/TDSC parser, and replay.csx.decode: positive control present; exact-closure parse of l1_3.lvl; 23 TDSC records; serialized second-word set 0..16; trigger_0..trigger_16 resources present; trigger_11.csx decoded as 72x97. The query scratch script was removed after preserving exact results and archive identity here.",
+    "archive_comparison": "The host-resolved authoritative levels.pak and runtime/disposable/base/game/Data/levels.pak have identical size 402004345 and SHA-256 CDA3A13D4616E958E0381D06FBD37FC5BCEA289B8C08770560F1B0E240767614.",
+    "native_expansion_decode": "One-off section-mapped disassembly using tools/pe_map.py and Capstone 5.0.7; GoldenLand.exe section-derived VA, exact decoded closure for 0x0042702A..0x004271E5. Decoding scratch script removed after retaining range, binary hash, method, and dataflow summary above.",
+    "prior_static_consumers": "evidence/native-goldenland-trigger-descriptor-builder-20260916.json and evidence/native-client-tdsc-consumers-20260916.json; reused, not counted as new.",
+    "native_runtime_attempt": {
+      "command": "python tools/_native_menu_input.py --steps 'DRAG@768:235,DRAG@620:695,DOWN*3,LEFT*3' --wait-seconds 150",
+      "result": "FAILED before the first input: the main menu gate required 1800 distinct colors; content was ready but only 724 distinct colors were sampled. manifest.steps is empty; no screenshot, hover, or game-state observation was produced.",
+      "run_manifest": "runs/20261013T003722.387976Z-input-90467d6e/manifest.json"
+    },
+    "claim_scope": "No new native travel behavior was observed. The runtime attempt only records a startup gate failure; the new resource-index/expansion contract is static plus exact-corpus correlation."
+  },
+  "cleanup": {
+    "instrumentation": "None used this iteration.",
+    "native_run_manifest": "hkcu_restored=true; disposable_reset_after=true; cleanup_errors=[]; game_artifacts=[]; no input steps recorded.",
+    "project_runtime_mutations": "None. The resource archive comparison was read-only; the failed harness reset its disposable work copy."
+  },
+  "remaining_limits": [
+    "The exact live caller rectangle and its screen/world/camera coordinate transform remain UNKNOWN.",
+    "No caller to Client.dll 0x120391F0 was resolved by the current program database; indirect/table dispatch remains possible.",
+    "Client +0xB4/+0xB8 values were not runtime-compared against trigger_11.csx's 72x97 dimensions.",
+    "The native hover dispatcher to the T11 OnHover script, WD_LoadArea host-map handoff, L1_2_e_L1_3 entry-key consumption, player landing, camera setup, and actor persistence remain UNKNOWN.",
+    "The generic launcher failed at its main-menu distinct-color gate before any requested input; do not repeat that gate unchanged or treat it as evidence that the transition fails."
+  ],
+  "next_milestone": "Iteration 844 — pivot away from the failed generic runtime gate and trace the bounded Client caller-coordinate path that supplies the rectangle to the recovered trigger activation gate. Determine whether that rectangle is screen- or map-space; only then implement a native-compatible hit/hover path. Do not repeat prior wrong-point hover probes or claim landing semantics.",
+  "state_integrity": {
+    "recorded_at_iteration": 843,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
