@@ -1,0 +1,60 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 894,
+  "title": "Trace current actor LIFE seeding through native object creation",
+  "status": "CURRENT_INSTANCE_LIFE_INITIALIZER_AND_LEVEL_PARSE_CALLER_PROVEN; DAMAGE_EVENT_AMOUNT_SOURCE_UNRESOLVED; NO_GAMEPLAY_IMPLEMENTATION",
+  "missing_gameplay_contract": "The live Server type-2 actor at key 3 has current LIFE at +0x14fc and the damage consumer subtracts event[3] under event flag 0x400, but its normal instance initialization path and whether it uses current-instance data rather than template HP were unresolved.",
+  "why_investigation_can_resolve_it": "A disposable read-only Server project query at the exact +0x14fc writer identifies the initializer's inputs and stores. A second query at the validated containing caller entry traces the initializer into the named-object parse/create/register path and exposes its receiver gate. This directly connects the field writer to object creation without relying on the earlier unsuccessful target-input route or inferring health from a template.",
+  "uncertainty_reduced": [
+    "Server FUN_14017528 writes the created object's current-LIFE field at +0x14fc as FUN_1400c304(DAT_14088e00, *(int *)(actor + 4)) + 999. The input is the instance's key at +0x04 through the provider global; this initialization path does not read a person-template HP field.",
+    "The same initializer writes +0x1500 from FUN_1400c3b0(provider, key) + 999, +0x1504 from FUN_1400c458(provider, key, 0), then calls FUN_140182f4(actor). Their field semantics beyond previously named LIFE are not inferred here.",
+    "Validated caller FUN_140315f4 parses a `name` record, creates an object via FUN_1405c83c(param_2), stores it in an indexed world table, then passes actor+0x4c and the object to FUN_14005e78 before calling FUN_14017528 when `(actor+0x14 & 2) != 0`. The meaning of FUN_14005e78 is not inferred. This is the exact gate; it is not generalized to every actor subtype.",
+    "This is a fresh-object seed, not evidence that current-instance LIFE equals a template value or is 999. The saved/native RL_5 actor key3 sample remains current LIFE 99 with decrease gate 0 (Iteration858); the seed formula must not be applied over that observed current state absent the actual restore/runtime order.",
+    "The existing event consumer contract is unchanged: under `event[2] & 0x400`, it proposes current LIFE minus `event[3]` through the guarded setter. The initializer trace does not reveal event[3], a received event, a LIFE delta, or death behavior. The prior two manual target-approval attempts remain method failures; no repeat was made."
+  ],
+  "implementation": {
+    "production_code_changed": false,
+    "files": [],
+    "behavior": "No production behavior was added. The native instance-seed formula is now connected to the object parser and keyed provider input, but the provider/stat inputs and combat-event magnitude are not yet portable as a complete calculated transition.",
+    "boundaries": "Do not set a loaded/current actor's LIFE from this seed without proving creation-versus-restore ordering. Do not label +0x604/+0x608 as combat inputs; this iteration found no such dataflow. Do not substitute template HP, invent event values, or claim a native damage/death result."
+  },
+  "verification": {
+    "initializer_query": "python tools/ghidra/run_readonly_project_copy.py --run-id iteration894-actor-life-lifecycle --address 0x14017528: headless return code 0; positive-control function marker found; query verifier and runner verification passed; disposable-project per-file SHA-256 values unchanged; cleanup verified. Decompiled function body is 84 bytes and writes +0x14fc from provider/key calculation plus 999.",
+    "caller_query": "python tools/ghidra/run_readonly_project_copy.py --run-id iteration894-actor-life-callsite --address 0x140315f4: headless return code 0; positive-control marker, query verifier, and runner verification passed; disposable-project per-file SHA-256 values unchanged; cleanup verified. The body is 590 bytes and its decompile contains the guarded call to FUN_14017528.",
+    "caller_boundary": "python tools/fn_bounds.py runtime/disposable/base/game/Server.dll 0x140315f4: VALIDATED entry at 0x140315f4; 575-byte candidate body; 187 decoded instructions, zero bad instructions, four returns. The exact callsite at 0x14031811 is also present in evidence/native-server-full-disassembly-20260916.txt line 61665.",
+    "runtime": "No GoldenLand/DXWnd process, game launch, input, debugger, or instrumentation was used. Each Ghidra query used the hardened runner and an isolated disposable project copy; both manifests record unchanged per-file hashes and clean process/lock cleanup."
+  },
+  "evidence_paths": [
+    "runs/iteration894-actor-life-lifecycle/run-manifest.json",
+    "runs/iteration894-actor-life-lifecycle/query-console.log",
+    "runs/iteration894-actor-life-lifecycle/query-script.log",
+    "runs/iteration894-actor-life-lifecycle/query-ghidra.log",
+    "runs/iteration894-actor-life-callsite/run-manifest.json",
+    "runs/iteration894-actor-life-callsite/query-console.log",
+    "runs/iteration894-actor-life-callsite/query-script.log",
+    "runs/iteration894-actor-life-callsite/query-ghidra.log",
+    "evidence/native-server-full-disassembly-20260916.txt",
+    "evidence/product-iteration-811.json",
+    "evidence/product-iteration-820.json",
+    "evidence/product-iteration-858.json"
+  ],
+  "cleanup": {
+    "source_server_project": "No source locks existed before either disposable query; no source project modification or concurrent writable project access was performed.",
+    "disposable_queries": "Both runner manifests report content_unchanged=true, per-file hash equality, no surviving copy locks/processes, and cleanup_verified=true.",
+    "runtime": "No game/DXWnd processes, debugger, breakpoints, or intentional runtime changes were created."
+  },
+  "limits": [
+    "The helpers behind FUN_1400c304 and the exact meaning of its provider attributes/formula remain unresolved in this milestone; the +999 offset is reported as an observed arithmetic operand, not as a native semantic label.",
+    "The call's `(actor+0x14 & 2)` gate is proven, but this report does not claim every subtype satisfying it is a type-2 combatant.",
+    "The query did not trace restore ordering or confirm whether this seed runs for the already-saved actor key3 in the observed RL_5 load.",
+    "The event producer's relationship to damage, event[3] calculation, source/target actor inputs, actual receipt by the key3 actor, LIFE change, and death/loot remain unresolved."
+  ],
+  "next": "Iteration895 — Trace candidate producer FUN_14055c58 and its callers through event[2]/event[3] dataflow, using the existing FUN_1401ccac guarded LIFE-subtraction path as the sink. Determine whether the producer supplies a concrete calculable amount and which current actors its arguments identify. If the route is not an event producer or does not reach that sink, preserve the negative and pivot; do not repeat the failed manual target-click/approval gate without a new concrete cause.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "invocations_this_turn": 1,
+    "next_milestone_started": false,
+    "recorded_at_iteration": 894
+  }
+}
