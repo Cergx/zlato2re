@@ -12,7 +12,7 @@
     "This native launch naturally foregrounded its verified disposable GX-Class window and reached the actual main menu. No foreground repair or input was used. This is one successful desktop sample, not a diagnosis of Iterations859/860 or evidence of loaded gameplay or travel.",
     "Money is not established as an actor scalar or template default: the native getter sums item-record +0xb0 values for owned, resolved records whose dword +0x08 is exactly 0x12. The current owner membership and global occupied item table directly determine the records read.",
     "The ch_money setter is replacement, not addition: it assigns its supplied dword to +0xb0 of the first matching record in enumeration order and returns. It does not update every matching record, clamp the value, or create a record when no match exists.",
-    "RS_GetMoney is bound to command 0x05000008 and FUN_14041120. It resolves a world actor through FUN_14027f7c, uses actor+0x10 to look up an inventory owner, and calls the same sum getter. Missing context, actor or owner yields numeric zero. That actor is not yet joined to the visible player or serialized owner.",
+    "RS_GetMoney is bound to command 0x05000008 and FUN_14041120. It resolves a world actor through FUN_14027f7c, uses actor+0x10 to look up an inventory owner, and calls the same sum getter. A failed empty-argument signature check, missing actor or missing owner yields numeric zero. SUPERSEDED by Iterations864/865: the selected actor/serialized owner join is now established, and FUN_14038c6c(-1) checks staged argument absence rather than an execution context.",
     "Ghidra incorrectly renders FUN_1404bf8c as always returning zero. Complete section-mapped decoding proves the successful map-lookup branch returns the out-pointer from its local stack slot; only lookup failure returns zero. The owner route is therefore real, not dead code inferred from misleading pseudocode."
   ],
   "recovered_contracts": {
@@ -50,7 +50,7 @@
     "script_wrapper": {
       "function": "FUN_14041120, 228 bytes",
       "contract": "FUN_14038c6c(-1)==0 returns the PE-mapped 0.0 constant at 0x14091478. Otherwise the wrapper begins with zero, resolves an occupied world actor, requires (actor+0x14 & 2)!=0, resolves actor+0x10 through the owner manager and returns FUN_1404c494 as a numeric value when successful.",
-      "limit": "The context guard's internal meaning and which actor FUN_14027f7c chooses remain unresolved. Unlike ch_money, this wrapper does not visibly require actor+0x150==0 or the exact masked discriminator equal to 2."
+      "limit": "SUPERSEDED by Iteration865: FUN_14038c6c(-1) requires the first staged type to be -1 (no arguments); it is not a world/context permission guard. Iteration864 resolves FUN_14027f7c's selected-actor source. Unlike ch_money, this wrapper does not visibly require actor+0x150==0 or the exact masked discriminator equal to 2. Real decoded money consumers instead use RS_GetItemCountI and its key-specific item-reference sum."
     }
   },
   "native_observation": {

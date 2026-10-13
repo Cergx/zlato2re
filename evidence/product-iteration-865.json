@@ -1,0 +1,268 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 865,
+  "state_integrity": {
+    "recorded_at_iteration": 865,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  },
+  "title": "Real script money checks use a named actor and provider-reference item count, not RS_GetMoney",
+  "status": "PROVEN_STATIC_ARGUMENT_SIGNATURE_ITEM_COUNT_AND_THRESHOLD; NO_NEW_GAMEPLAY_BEHAVIOR",
+  "missing_gameplay_contract": "The actual script call, actor/item resolution, numeric return and threshold semantics required to execute a real money-dependent reply using loaded instance inventory.",
+  "why_this_investigation_can_resolve_it": "Parse both installed script archives with existing readers and a known D_Say control; follow a concrete money assignment and threshold through the registered handler, exact mapped native bodies and disposable Ghidra queries. Reuse the independent Iteration864 actor-name/item capture rather than invent a player alias or balance.",
+  "uncertainty_reduced": [
+    "The selected Tier-A consumer reads RS_GetItemCountI(Hero,MON_1_0_1), code0x05000002. RS_GetMoney code0x05000008 has no tag48/f64 occurrence in the 1091 decoded streams across the two archives; six base Tier-B streams remain opaque and are excluded from that negative.",
+    "FUN_14038c6c is an argument-type signature checker, not an execution-context guard. The -1-only signature verifies an empty staged argument list.",
+    "FUN_14040d40 checks signature(3,3,-1), resolves an exact named actor, resolves actor+0x10 owner and calls the key-specific item-count primitive. Its signed dword result is returned via x87 FILD as a numeric value.",
+    "FUN_1404c574 gets the reference through DAT_14088dfc vtable+0x2c and sums occupied records matching item+0xa8, adding item+0xb0 with dword wrap. This is not the kind+0x08==0x12 money getter.",
+    "The Hero string is an exact actor+0x4c name, not a special selected-player alias. The existing independent slot0 capture shows selected actor22 has this exact name.",
+    "Tag10 is ordered left > right in both existing numeric evaluator families, with numeric 0/1 in ST0. In the concrete script money>499 selects the true/false continuation. The decompiler incorrectly presents the numeric return as an EAX pointer; mapped x87 instructions establish the actual return."
+  ],
+  "recovered_contracts": {
+    "argument_guard": {
+      "function": "0x14038c6c",
+      "bytes": 94,
+      "empty_signature": "expected -1 succeeds iff first staged type at0x14089744 is -1",
+      "typed_signature": "Checks listed staged types at stride8; actual0/expected1 and actual1/expected0 are compatible; trailing expected -1 ends the check without checking additional actual arguments. Do not claim exact arity for the two-argument signature."
+    },
+    "registered_handler": {
+      "code": "0x05000002",
+      "literal": "RS_GetItemCountI",
+      "function": "0x14040d40",
+      "bytes": 88,
+      "invalid_signature_return": 0.0,
+      "path": "DAT_14089740 -> FUN_1402914c(world) -> actor+0x10 -> FUN_1404bf8c(manager) -> FUN_1404c574(owner,DAT_14089748) -> FILD signed dword -> ST0",
+      "limit": "The successful-signature handler dereferences the resolved actor without a visible null check. No invented missing-actor zero fallback."
+    },
+    "actor_name_resolution": {
+      "function": "0x1402914c",
+      "bytes": 290,
+      "contract": "Enumerates world slots through vtable+0xf8/+0xfc; requires occupied actor, (actor+0x14 &0x3e)==2, exact bytewise name at+0x4c, and actor+0x150==0. Returns null if no match. The independent selected-actor name control does not capture the +0x150 field."
+    },
+    "reference_count": {
+      "function": "0x1404c574",
+      "bytes": 282,
+      "contract": "Null item key or provider failure returns0. Provider+0x2c receives the item key and an out-buffer. Its output first dword is compared to each occupied item+0xa8; matching item+0xb0 values accumulate modulo2^32. Decompiler uninitialized iStack_41c is resolved by the passed out-buffer and exact raw stack accesses."
+    },
+    "threshold": {
+      "tag": 10,
+      "family_A_target": "0x1403a48a",
+      "family_B_target": "0x1403ae1b",
+      "arm_bytes_each": 66,
+      "contract": "Recursively evaluate +0x10 left then +0x14 right; store/reload left as double, FCOMPP, FNSTSW/SAHF and JA select1 versus0; FILD returns the selected integer in ST0. Unordered comparison selects0. General extended-precision emulation is not implemented."
+    },
+    "representative_script": {
+      "member": "scripts\\dialogs\\l10_1\\l10.p551_debted_woman.d551.age.cs",
+      "assignment_node": 588,
+      "local": "money",
+      "call_node": 590,
+      "args": [
+        "Hero",
+        "MON_1_0_1"
+      ],
+      "predicate_node": 597,
+      "threshold": 499,
+      "true_node": 602,
+      "false_node": 600,
+      "provenance": "Present in both archives; source bytes and linked nodes retained in the reproducible contract artifact."
+    },
+    "independent_name_control": [
+      {
+        "phase": "inventory-open",
+        "selected_key": 22,
+        "exact_name_hex": "4865726f",
+        "item_references": [
+          812,
+          1019
+        ]
+      },
+      {
+        "phase": "money-hover",
+        "selected_key": 22,
+        "exact_name_hex": "4865726f",
+        "item_references": [
+          812,
+          1019
+        ]
+      }
+    ]
+  },
+  "corpus": {
+    "archives": [
+      {
+        "archive": "scripts.pak",
+        "sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+        "entries": 4485,
+        "cs_streams": 555,
+        "decoded_streams": 549,
+        "decoded_nodes": 335203,
+        "closed_streams": 549,
+        "D_Say_calls": 7976,
+        "RS_GetMoney_calls": 0,
+        "RS_GetMoney_any_f64": 0,
+        "RS_GetItemCountI_calls": 311
+      },
+      {
+        "archive": "scripts.update.3.pak",
+        "sha256": "ae78d43b9eba3790e44e5075537f8a52d07ae6c8cbf2489f300fbae769c2a763",
+        "entries": 560,
+        "cs_streams": 542,
+        "decoded_streams": 542,
+        "decoded_nodes": 329930,
+        "closed_streams": 542,
+        "D_Say_calls": 7840,
+        "RS_GetMoney_calls": 0,
+        "RS_GetMoney_any_f64": 0,
+        "RS_GetItemCountI_calls": 310
+      }
+    ],
+    "opaque_not_covered_by_negative": [
+      {
+        "archive": "scripts.pak",
+        "member": "scripts\\dialogs\\l2_1\\l2.p588_kor_aferist.d588.age.cs",
+        "sha256": "a7ed3a4d0fe8ac3b0669d6f9d4380059725bff26d593618cf4f7adf0fe6fa2eb"
+      },
+      {
+        "archive": "scripts.pak",
+        "member": "scripts\\dialogs\\l6_1\\l29_1.p478_escort_leader.d478.age.cs",
+        "sha256": "cd105c92391829857a190b95917a5c65cfd423a4222fd772c1fe2bc7396f4ce6"
+      },
+      {
+        "archive": "scripts.pak",
+        "member": "scripts\\dialogs\\l6_1\\l6_1.p461_sfinks.d461.age.cs",
+        "sha256": "34f3f8a906a618fa7ba6b0ab00e22990300b7128ec4260c8daba337b6505bdc6"
+      },
+      {
+        "archive": "scripts.pak",
+        "member": "scripts\\dialogs\\l9_1\\l9.p610_5alivecitizen.d610.age.cs",
+        "sha256": "20e1132657d596e1b403f46350a8ec739899924210791890ae17485d7e0590a3"
+      },
+      {
+        "archive": "scripts.pak",
+        "member": "scripts\\dialogs\\l9_1\\l9_3.p433_docks_ghost.d433.age.cs",
+        "sha256": "c23b80d04be6fadcdbd93901cc0a5aaa7f51dfd29d759637454a1261e6f79c74"
+      },
+      {
+        "archive": "scripts.pak",
+        "member": "scripts\\dialogs\\zlato_czen_1\\l50.p166_varuh.d166.age.cs",
+        "sha256": "63c61ae614a805bac80135672c9762ebbff04b0378685790035ef1fb19767280"
+      }
+    ],
+    "population_limit": "Archive streams, not unique or live-selected scripts; archive override precedence is not assumed. No claim of RS_GetMoney absence from opaque files, runtime-generated scripts or native code.",
+    "money_assignment_shapes": [
+      {
+        "code": "0x5000002",
+        "args": [
+          "Hero",
+          "MON_1_0_1"
+        ],
+        "count": 569
+      },
+      {
+        "code": "0x5000002",
+        "args": [
+          "Hero",
+          "MONEY"
+        ],
+        "count": 4
+      },
+      {
+        "code": "0x700000a",
+        "args": [
+          150.0,
+          500.0
+        ],
+        "count": 2
+      }
+    ]
+  },
+  "implementation": {
+    "production_code_changed": false,
+    "new_executable_gameplay_behavior": [],
+    "reason_not_integrated": "The exact MON_1_0_1/MONEY provider result has not been joined to the loaded wallet item-reference fields. SavedWalletItem currently retains only kind/amount. Substituting its kind-based money total for the key-specific native call would invent semantics. A real dialogue execution-context/state and presentation join also remains to be exercised."
+  },
+  "verification": {
+    "command": "python tools/probe_iteration865_money.py",
+    "result": "PASS; exact decoder closure for all1091 supported streams, D_Say positive controls7976/7840, mapped complete handler/guard/primitive/name-resolver bodies and both comparison arms. Final run after probe edit passed.",
+    "probe_sha256": "250d75a5db635ee58fbf9c788b246de637a17c1e0b97271421f7f69a1c0274a3",
+    "artifact": "runs/iteration865-money/contract.json",
+    "artifact_sha256": "05c526e676fb73ab68d98d875d900cc01f155d2d287f5dcb7d942d652525e270",
+    "server_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+    "queries": [
+      {
+        "query_address": "0x14038c6c",
+        "headless_return_code": 0,
+        "query_verifier_success": true,
+        "output_bytes": 12089,
+        "cleanup_verified": true,
+        "disposable_project_content_unchanged": true,
+        "reason": "read-only query marker found; disposable project per-file hashes unchanged",
+        "manifest": "runs/iteration865-argument-guard/run-manifest.json"
+      },
+      {
+        "query_address": "0x14040d40",
+        "headless_return_code": 0,
+        "query_verifier_success": false,
+        "output_bytes": 8208,
+        "cleanup_verified": true,
+        "disposable_project_content_unchanged": true,
+        "reason": "query, project content, or owned-process cleanup verification failed",
+        "manifest": "runs/iteration865-item-count/run-manifest.json"
+      },
+      {
+        "query_address": "0x1404c574",
+        "headless_return_code": 0,
+        "query_verifier_success": true,
+        "output_bytes": 15774,
+        "cleanup_verified": true,
+        "disposable_project_content_unchanged": true,
+        "reason": "read-only query marker found; disposable project per-file hashes unchanged",
+        "manifest": "runs/iteration865-owned-item-count/run-manifest.json"
+      },
+      {
+        "query_address": "0x1402914c",
+        "headless_return_code": 0,
+        "query_verifier_success": true,
+        "output_bytes": 16734,
+        "cleanup_verified": true,
+        "disposable_project_content_unchanged": true,
+        "reason": "read-only query marker found; disposable project per-file hashes unchanged",
+        "manifest": "runs/iteration865-person-key/run-manifest.json"
+      },
+      {
+        "query_address": "0x1403a914",
+        "headless_return_code": 0,
+        "query_verifier_success": true,
+        "output_bytes": 67395,
+        "cleanup_verified": true,
+        "disposable_project_content_unchanged": true,
+        "reason": "read-only query marker found; disposable project per-file hashes unchanged",
+        "manifest": "runs/iteration865-numeric-expression/run-manifest.json"
+      }
+    ],
+    "query_miss": "The 0x14040d40 query exited0 but verification was false: log says NO FUNCTION at/containing14040d40. Pivoted to the exact registry pointer and complete88-byte mapped disassembly. This is a missing function definition, not analysis-launch failure or absent handler."
+  },
+  "cleanup": {
+    "game_launched": false,
+    "game_input_sent": false,
+    "instrumentation_used": false,
+    "game_processes_remaining": [],
+    "inventory_positive_control": {
+      "rows": 263,
+      "self_pid": 27424,
+      "found": true
+    },
+    "all_five_query_copies_content_unchanged": true,
+    "per_copy_files_hashed": 10,
+    "all_five_queries_cleanup_verified": true,
+    "terminated_processes": [],
+    "original_ghidra_projects": "Never opened by the query processes; disposable read-only copies used. Historical original-project content equality and original Iteration861 launch/matcher causes remain UNKNOWN."
+  },
+  "remaining_limits": [
+    "MON_1_0_1 and MONEY exact provider-reference values are not captured or proven from a resource mapping. Existing current item references812/1019 are observations, not injected key mappings.",
+    "Wallet-only loading is unchanged; no actor/world restoration, script branch execution, debit/credit, loot/trade or quest effect added.",
+    "Six opaque Tier-B base streams were not decoded.",
+    "No native dialogue threshold event was observed in this invocation."
+  ],
+  "next": "Resolve the exact currency key to owned-reference mapping and retain saved item+0xa8; then integrate a supported real money-assignment/tag10 reply branch in the existing evaluator and runnable presentation, rather than using the unrelated RS_GetMoney sum or another inspector."
+}
