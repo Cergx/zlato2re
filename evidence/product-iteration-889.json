@@ -1,0 +1,110 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 889,
+  "title": "Join the screenshot-confirmed bracelet tooltip to the live Hero owner record",
+  "status": "NATIVE_TOOLTIP_TO_HERO_OWNER_SLOT1_REF1019_JOIN_PROVEN; PORT_EXECUTOR_UNSUPPORTED",
+  "missing_gameplay_contract": "Determine whether the native tooltip at the visually observed second populated inventory cell is backed by the current Hero owner's live item record, and whether the strict playable port can integrate that owner/item presentation without replaying captured state.",
+  "why_this_investigation_can_resolve_it": "Reuse the established Kotar reward path, gate inventory opening and the item hover on screenshot content, then read the native owner and current-item registry through read-only same-process snapshots immediately before and after cursor-only hover. The Server FUN_1404cd28 layout from Iterations882/885 supplies the owner occupancy and item-record lookup; this can directly confirm or refute the prior cross-run slot1/ref1019 correlation.",
+  "uncertainty_reduced": [
+    "The native screenshot after cursor-only hover at client (228,727) visibly shows the ХАРАКТЕРИСТИКИ sheet, the second populated lower-strip cell, and a tooltip titled `Браслет Алдана`, labelled `Уникальный`, weight `0.1 кг`, with the Russian description. The screenshot-content positive crop matched its known Iteration888 reference exactly (mean absolute luma error 0.0); the no-hover control differed by 95.3114.",
+    "In the same process and both immediately before and after that hover, Hero Server actor key22 resolved to owner key39. The visible cell's target reference 1019 had exactly one owner-current-item match in each snapshot: owner occupancy slot1, registry index61, kind25 at +0x08, reference1019 at +0xA8, amount1 at +0xB0. Both reads were stable and the record SHA-256 was identical (e844f29e3c0c7eb0a2ce995dea3478819fa316b8e8b74aa7bdf0c2a77a30f697). This proves the cell-to-owner/item join for this captured run; it does not prove persistence or generic presentation semantics.",
+    "Compared with Iteration885's observed registry index57 for the same owner-slot/kind/reference/amount tuple, this run used registry index61. The observed process-local registry index is therefore not a stable item identity and must not be hardcoded.",
+    "The first Iteration889 attempt stopped safely at the HUD-tooltip content gate before any inventory click: the 1.0s cursor hover image was 100.4229 luma units from the tooltip positive and 4.7076 from its no-tooltip control. The retry restored the 0.25s post-hover settle used by successful Iteration888 and used that same-session no-tooltip capture as the negative control; the inventory HUD tooltip then matched the positive exactly and differed from the negative by 100.4229. The retry advanced through verified sheet/cell gates and completed the owner join.",
+    "The current port still has no integrated item-add/current-owner/tooltip path: `replay/cs_dialogue.py` calculates only D_Say, D_Answer, D_PlaySound and deferred RS_QuestComplete, rejecting other command IDs; `replay/input_play.py` explicitly describes its inventory as a static PORT_ONLY preview with empty slots and sample resource icons. The recovered single-instance association is not enough to implement a generic, calculated item tooltip without hardcoding the captured ref or inventing the row/resource resolver. No production behavior or test changed."
+  ],
+  "native_observation": {
+    "successful_run_directory": "runs/20261013T203737.823906Z-input-ec9d2718",
+    "successful_capture_script": "runs/iteration889-inventory-owner-hover-retry/observe.py",
+    "successful_capture_script_sha256": "e53047a72f5614313ba885c68b352845b21e134dc6171b8a5db1973245bfe786",
+    "successful_execution_manifest": "runs/iteration889-inventory-owner-hover-retry/execution-manifest.json",
+    "successful_execution_manifest_sha256": "938e0f2f06c9a10f6b9425b25aef504143def68ea50dbd8cd28ba0490e76d381",
+    "successful_observation": "runs/iteration889-inventory-owner-hover-retry/item-observation.json",
+    "successful_observation_sha256": "3e4facd4a3cadc13771e4235ccf377875ef298c4ca0d336841cd4e0b2de74a97",
+    "launch_manifest": "runs/20261013T203737.823906Z-input-ec9d2718/manifest.json",
+    "outer_execution": {
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "C:\\re\\zlato2re\\runs\\iteration889-inventory-owner-hover-retry\\observe.py"
+      ],
+      "cwd": "C:\\re\\zlato2re",
+      "shell": false,
+      "timeout_seconds": 540,
+      "return_code": 0,
+      "stdout_log": "runs/iteration889-inventory-owner-hover-retry/runner.stdout.log",
+      "stdout_bytes": 0,
+      "stderr_log": "runs/iteration889-inventory-owner-hover-retry/runner.stderr.log",
+      "stderr_bytes": 250,
+      "stderr_summary": "Only a Pillow Image.getdata deprecation warning; no runtime error."
+    },
+    "harness": {
+      "return_code": 0,
+      "status": "COMPLETED",
+      "route_steps": 15,
+      "menu_colors_gate": 1800,
+      "wait_seconds": 150,
+      "settle_seconds": 2.5,
+      "hover_seconds": 0.8
+    },
+    "reference_screenshot_gates": {
+      "farewell_open_before_no_input_interval": {"mean_abs_luma": 0.0, "accepted": true},
+      "farewell_open_after_no_input_interval": {"mean_abs_luma": 0.0, "accepted": true},
+      "reward_notification_after_reply": {"positive_error": 0.0, "blank_control_error": 14.8029, "accepted": true},
+      "inventory_hud_tooltip": {"positive_error": 0.0, "same_session_no_tooltip_error": 100.4229, "accepted": true},
+      "character_sheet_heading": {"positive_error": 0.0, "no_panel_control_error": 137.4160, "accepted": true},
+      "second_item_cell": {"positive_error": 0.0, "no_panel_control_error": 57.3164, "accepted": true},
+      "bracelet_tooltip_title": {"positive_error": 0.0, "no_hover_control_error": 95.3114, "accepted": true}
+    },
+    "screenshots": {
+      "inventory_hud_tooltip": {"path": "runs/iteration889-inventory-owner-hover-retry/iteration889-inventory-hud-tooltip-before-click.png", "sha256": "36ef52d8f5d442d5fc6f543d28429ec51b02ed7250d9243ebb82a9efb8dce1ad"},
+      "character_sheet_before_item_hover": {"path": "runs/iteration889-inventory-owner-hover-retry/iteration889-character-sheet-before-item-hover.png", "sha256": "b9903b769471eed9b15fa1f42907996b68d9bdbdb98de74fbcc82212d47a9615"},
+      "character_sheet_after_item_hover": {"path": "runs/iteration889-inventory-owner-hover-retry/iteration889-character-sheet-after-item-hover.png", "sha256": "10ee5f1c01c1758262b928b4bee6987af378e51d54f3273e504e1c9536f59d6b"},
+      "farewell_open_before_wait": {"path": "runs/iteration889-inventory-owner-hover-retry/iteration889-farewell-open-before-wait.png", "sha256": "c1028149371dcf5858791e8003b9d81ccf404ba0a196353a750c12b530542661"},
+      "farewell_open_after_wait": {"path": "runs/iteration889-inventory-owner-hover-retry/iteration889-farewell-open-after-wait.png", "sha256": "7f02df6d167f890971ceb73609fb203eb4235977e1e27e7d136904226d6a1ec9"},
+      "farewell_closed_after_reply": {"path": "runs/iteration889-inventory-owner-hover-retry/iteration889-farewell-closed-after-reply.png", "sha256": "c9f52acfe050db44bb2a18d4ef8a799a650168d531cd9bd38e6c3492bc971041"},
+      "farewell_closed_after_wait": {"path": "runs/iteration889-inventory-owner-hover-retry/iteration889-farewell-closed-after-wait.png", "sha256": "cc326817b3e39bf5e4f6443d16b93c71fab8888868e8bcad77c1d51418c2d33c"}
+    },
+    "first_safe_gate_failure": {
+      "run_directory": "runs/20261013T202914.600265Z-input-48fc3314",
+      "execution_manifest": "runs/iteration889-inventory-owner-hover/execution-manifest.json",
+      "execution_manifest_sha256": "aff2e5aea6d0e4c7d02fe1c4b87b33254df686ab1dfaa68b60bd67eac3427af3",
+      "observation": "runs/iteration889-inventory-owner-hover/item-observation.json",
+      "observation_sha256": "c3bf17c2d63afdd2560651e7ea2761b939f13d0322b02d6a895b6978b446bd1c",
+      "hud_gate": {"positive_error": 100.4229, "no_tooltip_control_error": 4.7076, "accepted": false},
+      "inventory_click_sent": false,
+      "item_hover_sent": false
+    },
+    "memory_access": "OpenProcess(PROCESS_QUERY_INFORMATION|PROCESS_VM_READ) and ReadProcessMemory only; no debugger, breakpoint, process writes, item click or save write.",
+    "saved_game_written": false,
+    "instrumentation": "none"
+  },
+  "port_audit": {
+    "dialogue_dispatch": "replay/cs_dialogue.py supports D_Say, D_Answer, D_PlaySound, and deferred RS_QuestComplete; other command IDs raise UnsupportedDialogueScript.",
+    "inventory_surface": "replay/input_play.py and ui_panel.py expose a static PORT_ONLY inventory preview; slots are empty, resource icons are samples, item names/selection/native click semantics are unknown.",
+    "item_owner_consumer": "No integrated RS_PersonAddItem/current-item owner/character-sheet tooltip consumer exists in the runnable path.",
+    "classification": "Current source verified against the existing Iteration888 port audit and the live evaluator/preview code; not a test-count or request-inspector result."
+  },
+  "implementation_decision": {
+    "production_code_changed": false,
+    "tests_changed": false,
+    "reason": "The same-session owner-slot/ref1019/amount1 join is now proven for this visible cell, but the playable evaluator does not execute the item grant and the port has no dynamic current-owner/UI row/tooltip resolver. A static ref1019 row or captured-state injection would violate the fidelity contract.",
+    "resolved_behavior": "For this native run, cursor-hovering the visible second populated inventory cell displayed the bracelet tooltip backed by the unique kind25/ref1019/amount1 record in Hero owner slot1."
+  },
+  "verification": {
+    "offline": "Observer parsed successfully before execution; screenshot reference hashes were checked by the observer. The first attempt's no-tooltip capture independently separates from the positive HUD crop by 100.4229 luma. Retry's content gates accepted the real HUD, sheet/cell and tooltip. The three actual screenshots were visually inspected.",
+    "runtime": "The outer subprocess used shell=False, cwd=project_root, explicit argv, 540s timeout and per-run stdout/stderr logs. Runner and harness both returned 0. The retry manifest records all 15 route steps and screenshot-gated item hover.",
+    "cleanup": "Harness reset returned true with baseline hashes matching and external_writes=false; HKCU restored, disposable reset after, cleanup_errors empty, game_artifacts empty. Post-run base content unchanged and disposable work matches its expected baseline; 68 game and 2612 DXWnd files on each side; no GoldenLand/DXWnd processes remain."
+  },
+  "limits": [
+    "The direct join is limited to this captured native run. It does not prove save persistence, generic tooltip selection semantics, acquisition causality, or that every owner slot uses the same UI ordering.",
+    "Registry index61 differs from Iteration885's index57 for the same reference; do not persist or hardcode either process-local index.",
+    "No generic item-reference-to-tooltip resource resolver, item-row builder contract, script grant executor, or owner-backed port UI was recovered here. No production behavior or permanent test was added.",
+    "The observed numeric reference1019 is directly tied to this tooltip instance in one process, but its complete resource/string/icon mapping and broader item semantics remain unresolved."
+  ],
+  "next": "Iteration890 — Trace the native Client inventory row-builder chain already located at FUN_1203cfd0 and FUN_1205f74c/FUN_1205f148/FUN_1205eb44 from owner collections +0x188/+0x18c/+0x184 to the current item record, row ordering, icon/resource identity, and tooltip metadata lookup. Use the live slot1/ref1019/index61 capture only as a dynamic positive control, never as a hardcoded row. Then implement a calculated owner-backed item presentation only if the complete resolver and runnable state path are supported; otherwise report the exact remaining contract and pivot after two materially equivalent research-only milestones.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "invocations_this_turn": 1,
+    "next_milestone_started": false
+  }
+}
