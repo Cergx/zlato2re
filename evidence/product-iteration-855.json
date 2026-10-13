@@ -1,0 +1,76 @@
+{
+  "iteration": 855,
+  "title": "Open native character inventory and capture visible item tooltips",
+  "status": "NATIVE_INVENTORY_PANEL_OPENED; TOOLTIP_CONTENT_CAPTURED; SAVE_OWNER_JOIN_OPEN",
+  "missing_gameplay_contract": "Join the visible native inventory-row items and their hover tooltips to exact saved item instances and the owning player/container, so the runnable game can calculate and reproduce the displayed inventory rather than replaying a screenshot.",
+  "why_this_investigation_can_resolve_it": "A previously successful, screenshot-content-gated route loads the known slot0 Quick save. The game window can be foreground-verified before each input, and its visible HUD tooltip identifies the inventory hit target. Clicking that exact target and hovering observed row coordinates can prove the native UI contract and expose text that can be compared with slot0 serialized item identifiers, Iteration778's three row builders, and existing item-resource tables.",
+  "uncertainty_reduced": "After the user reported disabling Windows Widgets, the same native slot0 load route followed by DRAG at game-client (35,650) visibly opened the character/inventory panel; the screenshot itself shows GoldenLand content, not the earlier Widgets board. Hovering the visible money and bracelet entries showed exact native tooltips: `Деньги` and `Браслет Алдана`, with the latter labelled `Уникальный`, weight 0.1 kg, and a Russian description. The page identifies the character as `Вертас` and visibly reports level 1, experience 0/100, Fame 0, attributes all 5, life 21/21, energy 21/21, action points 12/12, 1000 money, and the bracelet. This recovers the bounded mouse input -> panel -> item tooltip behavior and provides a native-visible state for future independent comparison. It does not identify the serialized owner or exact row membership.",
+  "derived_from": [
+    "runs/20261013T060302.997915Z-input-45ce34fd/manifest.json",
+    "runs/20261013T060707.101256Z-input-b11afd43/manifest.json",
+    "runs/20261013T061015.648658Z-input-be6c90de/manifest.json",
+    "runs/20261013T060707.101256Z-input-b11afd43/screenshots/step-004-HOVER.png",
+    "runs/20261013T060707.101256Z-input-b11afd43/screenshots/step-005-DRAG.png",
+    "runs/20261013T061015.648658Z-input-be6c90de/screenshots/step-004-DRAG.png",
+    "runs/20261013T061015.648658Z-input-be6c90de/screenshots/step-005-HOVER.png",
+    "runs/20261013T061015.648658Z-input-be6c90de/screenshots/step-006-HOVER.png",
+    "evidence/product-iteration-740.json",
+    "evidence/native-save-load-slot0-20261010.json",
+    "evidence/product-iteration-768.json",
+    "evidence/product-iteration-778.json",
+    "evidence/product-iteration-854.json",
+    "evidence/client-dialogue-cs-20261004.json"
+  ],
+  "native_input_contract": {
+    "startup_and_save_load": "Reused the successful screenshot-content-gated main-menu flow: DRAG@770:235 opens Load, DRAG@210:142 selects top-row Quick save, and DRAG@618:693 loads it. The scene screenshot after the load is the expected L1_3 gameplay interior.",
+    "inventory_target": "In the screenshot-gated loaded game, client point (35,650) is the HUD target whose hover screenshot reads `Инвентарь [I]`. With Widgets disabled per the user's intervention, one DRAG at that point opens the visible character/inventory page. Each DRAG used six move events, one down/up pair, and a 0.35-second hold; the helper checks the GoldenLand HWND is foreground immediately before input.",
+    "visible_row_hover": "On the opened panel, HOVER at client (151,729) showed the tooltip `Деньги`. HOVER at client (228,729) showed `Браслет Алдана` with Unique, weight, and description text. No item click or mutating action was sent."
+  },
+  "native_panel_observation": {
+    "character_name": "Вертас",
+    "page": "Character statistics/skills surface with equipment slots and the bottom item row visible; the inventory HUD hit opened this page.",
+    "visible_values": {
+      "level": 1,
+      "experience": "0/100",
+      "fame": 0,
+      "attributes": {"strength": 5, "constitution": 5, "agility": 5, "attention": 5, "wisdom": 5, "intellect": 5, "luck": 5},
+      "life": "21/21",
+      "energy": "21/21",
+      "action_points": "12/12",
+      "money": 1000,
+      "item_tooltip": "Браслет Алдана",
+      "item_tooltip_type": "Уникальный",
+      "item_tooltip_weight": "0.1 кг"
+    },
+    "item_description": "Когда-то в древности, златогорские торговцы использовали специальные магические браслеты, позволяющие им беспрепятственно проходить через ворота, ведущие в Марвию. Этот браслет сначала принадлежал купцу по имени Алдан, а потом достался Великому Геролю."
+  },
+  "comparison_and_remaining_join": {
+    "slot0_saved_ids": ["ARM_1_05_1", "ELB_1_07_2", "ELB_1_12_2", "ELB_1_13_1", "FOD_1_5_1"],
+    "save_fact": "The baseline slot0.sav SHA-256 and five literal ID offsets are retained in product-iteration-768.json; those bytes are in BT_ENTS/per-level L1_3 data, not a proven player-owned list.",
+    "candidate_only": "ELB_1_13_1 is marked `Unique` in multiple scripts/inventory/inv001_* enemy-template rows, consistent with but not sufficient to identify the screenshot's Unique bracelet. Those templates are not the loaded player's inventory and no direct item-key-to-tooltip-name/resource mapping was found.",
+    "iteration778": "FUN_1203cfd0 invokes three distinct inv_gui row builders (FUN_1205f74c, FUN_1205f148, FUN_1205eb44) over owner fields +0x188, +0x18c, and +0x184. The builders enumerate/filter native registry entries and create UI children, but the screenshot row was not joined to a particular collection, source record, owner, or row index.",
+    "sdb_probe": "A bounded exact-closure walk of staged sdb/items/{lit_names,tech_names,descriptions,itemdescparts,materials}.sdb found 1848/1848/1848/53/15 records, respectively. The initial lit_names strings appear encoded/obfuscated rather than readable Russian, so absence of the literal screenshot names in these decoded payloads is not a meaningful negative and no crosswalk is claimed."
+  },
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "reason": "Native input and tooltip behavior are now directly observed, but the saved item keys, inv_gui collection membership, inventory owner, and item-template-to-tooltip crosswalk are not joined. Recreating the screenshot row as a calculated inventory would be replaying captured content or inventing ownership."
+  },
+  "verification": {
+    "runtime_identity": "The helper's manifests identify the window as `GoldenLand v1.3 (Apr 19 2004 10:44:02)` and include loaded Client.dll validation. The game remained alive for each step; the final inventory/tooltip screenshots were visually inspected for their actual contents.",
+    "visual_gates": "The screenshot-gated menu color threshold passed before inputs; the load step transitioned from the menu to a distinct renderable L1_3 interior. After the inventory input, the screenshot visibly contains the character sheet and the hover screenshots visibly contain the two item tooltips. The initial pre-intervention Widgets screenshot was recorded as Widgets, not misclassified as game inventory.",
+    "cleanup": "The bounded helper reports `reset=true`, disposable work-root baseline hashes matched, `external_writes=false`, registry/HKCU restore errors empty, and cleanup_errors empty. A post-run process inventory found no GoldenLand.exe or dxwnd.exe. No debugger or instrumentation was used; protected input roots were not modified."
+  },
+  "remaining_limits": [
+    "The five slot0 BT_ENTS item-key tokens are still not proven to belong to Вертас or to any of the visible inventory cells.",
+    "The candidate ELB_1_13_1 / Unique relation is not a direct item-ID-to-tooltip mapping; its inventory-script hits include enemy templates.",
+    "The screenshot does not reveal which of Iteration778's three collection builders produced the displayed bottom row, the UI selection/index semantics, or the inventory transfer/equip/use behavior.",
+    "The observed player statistics and 1000-money/bracelet display have not yet been joined to BT_HERO or a saved actor/container state. No reimplementation behavior changed."
+  ],
+  "next_milestone": "Iteration856 — make the inventory-to-player-state join the concrete target: use the native-visible Вертас stats, 1000 money, and `Браслет Алдана` tooltip as independent controls against the existing slot0 BT_HERO/BT_ENTS structures and the Iteration778 row-builder source. Prefer a direct serialized owner/item-key link and integrate the supported player status/inventory slice in the same milestone. Do not repeat the HUD click or scan more generic functions; if this bounded crosswalk cannot identify the owner/item mapping, pivot to a different executable playable-spine gap rather than adding another inspector.",
+  "state_integrity": {
+    "recorded_at_iteration": 855,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
