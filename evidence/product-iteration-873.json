@@ -1,0 +1,48 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 873,
+  "title": "Resolve selector-0x20 descriptor registry identity",
+  "status": "PROVEN_STATIC_DWORD0_REGISTRY_KEY; DWORD1_STORED_AS_RAW_MEMBER",
+  "missing_gameplay_contract": "Does captured selector-0x20 descriptor dword1 become a Client object key, or is it a separate object field?",
+  "why_this_investigation_can_resolve_it": "The prior capture preserved two full selector-0x20 descriptors (dword0=0x14/0x15, dword1=0/1). Read-only Ghidra decompilation of the exact Client callback, selector factory, class vtable initializer, and copy leaf follows those fields through the indexed registry and into the created object without a broad offset census.",
+  "derived_from": [
+    "evidence/product-iteration-847.json",
+    "evidence/product-iteration-870.json",
+    "evidence/product-iteration-872.json",
+    "runs/iteration872-l10-probe/raw-selector20-admissions.json",
+    "runs/iteration873-selector-id-dataflow.json"
+  ],
+  "recovered_contracts": {
+    "typed_admission": {
+      "function": "Client.dll FUN_120c6130, entry 0x120c6130, Ghidra body 0x120c6130..0x120c6308.",
+      "selector": "param_1[4] & 0x3e selects FUN_120c1ef8; selector 0x20 allocates a 0x3ec-byte instance and initializes vptr 0x12125d08.",
+      "initializer_dispatch": "The callback invokes the created object's vtable slot+4 with the full descriptor. The slot at 0x12125d0c points to FUN_12038d94.",
+      "registry_key": "After the initializer call, FUN_120c6130 sets uVar6=*param_1 (descriptor dword0), stores the new object at owner+0x3d8 indexed table[uVar6], and marks the corresponding bitmap bit from the same uVar6.",
+      "record_copy": "FUN_12038d94 calls FUN_120c20cc. The copy leaf copies descriptor dword0 to object+0x04 and dword1 to object+0x08, then duplicates them at +0x148/+0x14c. The copied dword1 is not transformed by this leaf.",
+      "captured_values": "For the two captured descriptors, dword0 values 0x14 and 0x15 are the callback's indexed registry keys; dword1 values 0 and 1 are copied member values, not those keys."
+    }
+  },
+  "uncertainty_reduced": "The raw dword1 values 0/1 are not the registry keys used by FUN_120c6130: dword0 0x14/0x15 selects the type20 object-table entries, while dword1 is preserved at object+0x08/+0x14c. This removes the prior numerical dword1-to-type2-ID0/1 comparison as an object identity join. The role of object+0x08, any consumer interpreting it as an actor key, whether either registry object is T11, and travel dispatch remain UNKNOWN.",
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "reason": "Registration and raw field-copy mechanics alone do not establish the type20 object's action, target, T11 association, or travel behavior; a ported travel action would invent semantics."
+  },
+  "verification": {
+    "analysis_target": "The sole open Ghidra program was Client.dll at image base 0x12000000, executable path /G:/ws/zlato2re/runtime/disposable/base/game/Client.dll. The pinned Client.dll SHA-256 is recorded in evidence/product-iteration-847.json.",
+    "static_queries": "Read-only decompilation of FUN_120c6130, FUN_120c1ef8, FUN_12038d94, and FUN_120c20cc; function-boundary queries for the callback, initializer, and copy leaf; raw 40-byte read of vtable 0x12125d08 confirms slot+4 pointer 0x12038d94; xrefs-to confirms the vtable data reference and initializer-to-copy call.",
+    "runtime": "No game launch, input, process attachment, memory sampling, breakpoint, or other instrumentation. The Ghidra project was neither saved nor closed.",
+    "tests": "No production code changed and no gameplay tests were added. Evidence validation is run before commit."
+  },
+  "remaining_limits": [
+    "The semantic role and consumers of type20 object+0x08/+0x14c remain unknown.",
+    "No proof links registry keys 0x14/0x15 to L1_3 T11 or a particular visible arch/exit point.",
+    "No selector-0x20 hit-to-host/Server event, WD_LoadArea transition, player landing, or executable travel behavior is recovered."
+  ],
+  "next_milestone": "Iteration874 — Pivot from the travel-selector identity branch to visible quest progression. Reuse Iteration835's screenshot-confirmed `Добавлена запись в журнал` cue and Iteration836's known GPanel/diary resource facts to target the missing native journal-entry display contract. Do not repeat the blind marker click that opened Windows Widgets; first recover the actual in-game journal activation/data path or use a screenshot-confirmed game-owned control. Implement only when the native entry text/list source is tied to the actual branch.",
+  "state_integrity": {
+    "recorded_at_iteration": 873,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}

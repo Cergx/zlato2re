@@ -15386,5 +15386,37 @@
     ],
     "implementation": "No gameplay code or tests. Do not treat raw dword1 numeric equality as identity or classify the apparent arch as a trigger.",
     "verification": "Screenshot gates passed; callback armed before load; original INT3 byte restored/read back and debugger detached; harness reports disposable reset and baseline hash match, external_writes=false, registry restored, no cleanup errors or owned processes; independent process_rows returned no GoldenLand/DXWnd processes."
+  },
+  "ITERATION873_SELECTOR20_DWORD0_KEY_DWORD1_OBJECT_FIELD": {
+    "claim": "Client FUN_120c6130 registers selector-0x20 objects by descriptor dword0 at owner+0x3d8; the factory-created object initializer copies dword1 unchanged to object+0x08 and +0x14c. Thus captured dword1 values 0/1 are not the callback registry keys for captured dword0 values 0x14/0x15.",
+    "missing_contract": "Whether selector-0x20 descriptor dword1 is the Client registry key or a separate member value.",
+    "method": "Read-only Ghidra decompilation of Client FUN_120c6130, selector factory FUN_120c1ef8, class initializer FUN_12038d94, copy leaf FUN_120c20cc; vtable bytes at 0x12125d08 and xrefs; compare exact two captured selector-0x20 descriptors from Iteration872.",
+    "recovered": {
+      "registry_key": "dword0; used as pointer-table index and presence-bitmap index at owner+0x3d8",
+      "field_copy": "dword1 copied without transform to created object+0x08 and duplicate +0x14c",
+      "captured_pairs": [
+        [
+          20,
+          0
+        ],
+        [
+          21,
+          1
+        ]
+      ]
+    },
+    "uncertainty_reduced": "Dword1 is not the key used by this callback, so raw equality to separate type2 IDs/Server keys 0/1 is not identity proof.",
+    "unknown": [
+      "semantic role/consumers of object+0x08",
+      "actor identity namespace or relation to T11",
+      "travel action/host handoff/landing"
+    ],
+    "evidence": [
+      "evidence/product-iteration-873.json",
+      "runs/iteration873-selector-id-dataflow.json",
+      "evidence/product-iteration-872.json"
+    ],
+    "implementation": "None; no production code or executable behavior changed.",
+    "verification": "Read-only Ghidra MCP queries; no native runtime or instrumentation; evidence validator to run before commit."
   }
 }

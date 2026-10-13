@@ -1,0 +1,49 @@
+{
+  "iteration": 873,
+  "question": "Does selector-0x20 descriptor dword1 become the Client object registry key?",
+  "method": "Read-only MCP queries against the already-open Client.dll Ghidra program; no second writable project open, no save, no headless process, no native runtime or memory instrumentation.",
+  "program": {
+    "name": "Client.dll",
+    "path": "/Client.dll",
+    "executable_path_reported": "/G:/ws/zlato2re/runtime/disposable/base/game/Client.dll",
+    "language": "x86:LE:32:default",
+    "image_base": "0x12000000",
+    "binary_sha256_pinned_by_existing_product_iteration_847": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+  },
+  "function_boundaries": {
+    "FUN_120c6130": "0x120c6130..0x120c6308",
+    "FUN_120c1ef8": "factory; Ghidra decompile at 0x120c1ef8",
+    "FUN_12038d94": "0x12038d94..0x1203918d",
+    "FUN_120c20cc": "0x120c20cc..0x120c218d"
+  },
+  "vtable_control": {
+    "class_vptr": "0x12125d08",
+    "read_length": 40,
+    "raw_bytes_hex": "587d0312948d031290910312f091031244920312d8950312646f6f725f6f70656e2e737368000000",
+    "slot_plus_4_pointer": "0x12038d94",
+    "xref_control": "Ghidra xrefs-to reports data reference 0x12125d0c -> vtable slot+4 target FUN_12038d94. Separately, xrefs-to FUN_120c20cc includes the call at 0x12038dc4 within FUN_12038d94. FUN_120c6130 performs a virtual +4 call on the factory-created instance."
+  },
+  "static_dataflow": {
+    "admission_dispatch": "FUN_120c6130 computes selector = param_1[4] & 0x3e and passes it to FUN_120c1ef8. For selector 0x20, FUN_120c1ef8 allocates 0x3ec bytes, initializes vptr 0x12125d08 with FUN_12039410, then returns the instance.",
+    "registry_key": "FUN_120c6130 invokes the new object's vtable+4 initializer with the full descriptor, then sets uVar6 = *param_1 (descriptor dword0). It grows the indexed object table at this+0x3d8 if needed and stores the object at table[uVar6]. The same uVar6 selects the associated presence bitmap bit.",
+    "initializer_copy": "Vtable+4 FUN_12038d94 calls FUN_120c20cc(this,param_1). FUN_120c20cc copies descriptor dword0 to object+0x04 and dword1 to object+0x08, and duplicates dword0/dword1 at object+0x148/+0x14c. No transform is shown for these words in this copy leaf.",
+    "other_type20_initialization": "After the copy, FUN_12038d94 resolves resources using object+0x2c/+0x30 and derives local geometry/state. Those later accesses do not change the registry index established by FUN_120c6130."
+  },
+  "capture_controls": {
+    "iteration872_raw_selector20_records": [
+      {"callback_ordinal":21,"descriptor_dword0":"0x14","descriptor_dword1":"0x0","descriptor_dword4":"0x220","expected_registry_key_from_static_dataflow":"0x14"},
+      {"callback_ordinal":22,"descriptor_dword0":"0x15","descriptor_dword1":"0x1","descriptor_dword4":"0x220","expected_registry_key_from_static_dataflow":"0x15"}
+    ],
+    "prior_postload_numeric_control": "Iteration872 snapshot separately contained type2 Client IDs/Server type2 actor keys 0 and 1; only dword1 numerically equals those values. Selector-0x20 object registry keys predicted by the function are dword0 values 20 and 21. This comparison does not prove a shared actor/type2 namespace."
+  },
+  "conclusion": {
+    "claim": "For the recovered selector-0x20 admission path, descriptor dword0 is the Client registry key; descriptor dword1 is copied unchanged to type20-object+0x08 and duplicate +0x14c. Therefore dword1 is not the key used by FUN_120c6130 to register that object.",
+    "remaining_unknown": "The semantic role of type20-object+0x08, whether dword1 is consumed elsewhere as an actor key, whether T11 corresponds to either object key 0x14/0x15, and how a hit reaches host/Server travel remain UNKNOWN.",
+    "implementation_decision": "No gameplay code or test added: raw member storage and registration mechanics do not define object action or travel behavior."
+  },
+  "cleanup": {
+    "ghidra_project": "Existing read-only MCP session only; not saved or closed.",
+    "processes": "No process started by this static query; no game, DXWnd, or headless project process to terminate.",
+    "instrumentation": "None installed."
+  }
+}
