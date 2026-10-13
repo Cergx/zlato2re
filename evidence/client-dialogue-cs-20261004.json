@@ -15923,5 +15923,104 @@
       "replay/input_play.py": "a560da956b4b5c44024aa385645aa8d6a9055edbd05b4847bdd9758769fe910a"
     },
     "next": "Iteration887: test whether the reply-associated owner delta is consumed by an actual native inventory UI and identify visible name/icon/slot only if directly observable. Treat this as a distinct UI-consumption question; do not infer persistence or rerun static allocator-branch analysis."
+  },
+  "NATIVE_ITERATION896_RL5_SCREENSHOT_GATED_IDENTITY": {
+    "schema": "zlato2re.product-iteration.v1",
+    "iteration": 896,
+    "title": "RL5 live hit association resolves Cergx to key1; ID3 gate not reached",
+    "status": "PROVEN_RUNTIME_PARTIAL_IDENTITY_GATE_NOT_CLOSED",
+    "missing_gameplay_contract": "In the loaded slot1 RL_5 scene, which visible target maps through the current Client hit pointer to Client ID3 and Server actor key3, and what five-dword event/current-LIFE change follows its interaction?",
+    "investigation_rationale": "Iteration851's changed-pixel heuristic falsely accepted animated menu rain and its external approval gate expired before input. Reused the proven disposable menu/load route and Iteration858 slot1 save, but added image-content gates for main menu, load menu, selected slot1, and gameplay. The observer sampled the live owner+0x418 pointer and joined it by exact pointer equality to occupied Client type2 entities and numeric IDs to Server type2 actor keys; it clicked only if a fresh screenshot and repeated same-session association uniquely proved ID3/key3.",
+    "uncertainty_reduced": [
+      "All eight image-content gates passed: the main menu, initial load menu, selected slot1 row, two slot1 checkpoints, and three RL_5 gameplay checkpoints were verified from the frame content, not pixel change alone. The harness completed the proven slot1 route in 115.09 seconds.",
+      "The live slot1 scene contained exactly one Client type2 record each for IDs 1, 2, and 3, with CP1251 names Cergx, Земфира, and Илон respectively; the corresponding Server type2 actor-key table contained one actor each for keys 1, 2, and 3. Thus ID3/key3 existed in the same running scene, but this did not associate ID3 with a visible hover.",
+      "At (706,412), the live owner+0x418 hit pointer equaled the occupied Client ID1/Cergx record pointer, which joined to one Server type2 actor key1. The contemporaneous screenshot shows the person hover and a Cergx 80/80 health tooltip, independently consistent with the captured key1 current LIFE 80.",
+      "Two other fixed screenshot-derived candidate points, (756,451) and (644,500), returned a null owner+0x418 pointer. These are only point-specific misses; they do not show ID3 absent from the scene. The screenshots show the actors had moved from the prior fixed-point reference before the hover, explaining why those stale coordinates did not close the ID3 gate.",
+      "Before any target click, Server actor key3's raw event receiver dwords were [5439520,65539,5439520,65540,5439520] (hex [0x530020,0x10003,0x530020,0x10004,0x530020]) and current LIFE at +0x14fc was 99 in the baseline and all three hover snapshots. This is passive pre-action state only; there was no click, so no event-to-LIFE transition or user-input causality was observed."
+    ],
+    "new_executable_gameplay_behavior": [],
+    "production_changes": false,
+    "contracts": {
+      "startup": {
+        "route": [
+          "DRAG@770:235",
+          "DRAG@210:232",
+          "DRAG@618:693"
+        ],
+        "save_slot": 1,
+        "status": "PROVEN_RUNTIME_COMPLETED",
+        "screenshot_gate_thresholds": {
+          "menu": 18,
+          "load_row": 1.2,
+          "slot1_row": 1.2,
+          "gameplay_regions": 18
+        },
+        "gates": 8
+      },
+      "client_id1_hit": {
+        "point_client_xy": [
+          706,
+          412
+        ],
+        "client_entity_id": 1,
+        "client_name": "Cergx",
+        "server_actor_key": 1,
+        "server_actor_pointer": "0x10451fd0",
+        "current_LIFE_plus_0x14fc": 80,
+        "association": "owner+0x418 pointer equals the occupied Client type2 ID1 pointer; Client ID1 equals Server type2 actor key1",
+        "status": "PROVEN_RUNTIME_FOR_THIS_SCREEN_POINT"
+      },
+      "id3_key3": {
+        "client_name": "Илон",
+        "client_resource_key_raw": 126,
+        "server_actor_count": 1,
+        "passive_event_receiver_dwords": [
+          5439520,
+          65539,
+          5439520,
+          65540,
+          5439520
+        ],
+        "passive_current_LIFE_plus_0x14fc": 99,
+        "visible_hit_identity": "UNKNOWN; fixed candidates did not hit ID3",
+        "post_interaction_sample": "NOT PERFORMED: target-input gate remained closed"
+      }
+    },
+    "verification": {
+      "runtime_observer": "runs/iteration896-rl5-event-capture/route-observation.json",
+      "outer_runner_manifest": "runs/iteration896-rl5-event-capture/runner-manifest.json",
+      "execution_manifest": "runs/iteration896-rl5-event-capture/execution-manifest.json",
+      "screenshots": [
+        "runs/iteration896-rl5-event-capture/gate-00-menu.png",
+        "runs/iteration896-rl5-event-capture/gate-01-load.png",
+        "runs/iteration896-rl5-event-capture/gate-02-slot1.png",
+        "runs/iteration896-rl5-event-capture/gate-04-gameplay.png",
+        "runs/iteration896-rl5-event-capture/hover-706-412.png"
+      ],
+      "harness_summary": "COMPLETED; 6 input steps; disposable reset=true; base/work baseline hashes match=true; external_writes=false",
+      "runner": {
+        "shell": false,
+        "timeout_seconds": 540,
+        "elapsed_seconds": 115.09,
+        "exit_code": 0,
+        "stdout_bytes": 0,
+        "stderr_bytes": 0
+      },
+      "cleanup": {
+        "owned_GoldenLand_or_DXWnd_processes_remaining": 0,
+        "breakpoints_or_debugger": "none",
+        "instrumentation_restoration": "not applicable",
+        "disposable_work_reset_and_hashes": "passed"
+      },
+      "scope": "No target input, save, external approval gate, debugger, breakpoint, or process-memory write. Runtime mutations were confined to runtime/disposable/work; screenshots and logs are in project_root/runs/iteration896-rl5-event-capture."
+    },
+    "remaining_limits": [
+      "No tested hover point hit Client ID3; the visible identity gate therefore remained closed and the target was not clicked.",
+      "No post-action event dwords or LIFE sample exists. The passive event buffer and LIFE99 may be initial/stale state and cannot be attributed to a user action.",
+      "The three candidate coordinates were fixed from an older screenshot. The live NPCs moved before first hover, so the two null hits do not disprove ID3's scene presence or hit geometry.",
+      "The event producer/callback was not instrumented. This run did not determine whether the event bytes are refreshed during load, hover, or gameplay simulation."
+    ],
+    "next": "Iteration897: Pivot from stale fixed coordinates to a screenshot-driven, no-click hover scan of the freshly captured slot1 RL_5 frame. Track the visible person positions from the same-session image, sample owner+0x418 after each short cursor-only hover, and stop input until a live pointer uniquely maps to Client ID3 (Илон) and Server actor key3. Do not replay the 858-era coordinates. If a direct identity join is found, record a fresh screenshot and actor event/LIFE before/after a single approved target gesture; if not, choose a materially different scene/save rather than widen the same guessed-coordinate approach.",
+    "cleanup": "The harness restored HKCU, reset disposable work to its baseline and reported unchanged base/work hashes with no external writes. The outer runner observed no GoldenLand.exe or dxwnd.exe processes on exit. No debugger/breakpoint was installed; no target click was sent."
   }
 }
