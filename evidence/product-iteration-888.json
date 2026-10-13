@@ -1,0 +1,80 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 888,
+  "title": "Capture the native hover tooltip for the displayed Aldan bracelet",
+  "status": "NATIVE_ITEM_CELL_HOVER_TOOLTIP_PROVEN; OWNER_SLOT_TO_CELL_JOIN_UNCONFIRMED; PORT_EXECUTOR_UNSUPPORTED",
+  "missing_gameplay_contract": "Does hovering the visually observed gold loop item cell expose the item's native name and metadata, and can the existing playable dialogue path integrate the grant into a real owner/UI state?",
+  "why_this_investigation_can_resolve_it": "Iteration887 opened the native ХАРАКТЕРИСТИКИ sheet and showed the gold-loop icon in the second populated lower-strip cell, but no name was displayed there and the ref1019/owner-slot1 relation was cross-run only. This run reused that route strictly as setup, gated every state-changing input against known screenshot content, derived a hover point from the saved screenshot, and sent only a cursor hover over the item after verifying both the sheet heading and cell. The resulting screenshot directly reveals the tooltip contract. A current-source audit determines whether the port can consume that contract without inventing detached ownership or UI semantics.",
+  "uncertainty_reduced": [
+    "The native HUD hover again matched the exact 'Инвентарь [I]' reference and was withheld before its tooltip-content gate passed. One move-and-hold inventory-control click then opened the native ХАРАКТЕРИСТИКИ sheet.",
+    "The character-sheet header and the second populated item-cell crop each matched the prior native sheet reference with error 0.0. A same-scene no-panel control differed by 137.4160 in the heading crop and 53.9483 in the item-cell crop, so the state gate discriminated actual sheet content rather than mere frame change.",
+    "A cursor-only hover at client (228,727), visually centered on the gold-loop sprite in the saved second populated cell, opened a native item-description panel. Its title is exactly 'Браслет Алдана'; visible metadata reads 'Уникальный' and 'Вес: 0.1 кг'. The description identifies it as a magical bracelet used by gold-town traders to pass gates to Marvia and says it first belonged to the merchant Aldan.",
+    "The title matches the same-run acquisition banner 'Получен предмет: Браслет Алдана'. The hover did not click the item. The cell-to-ref1019/owner-slot1 mapping remains CORRELATION because no same-process memory snapshot was captured; the visual title does not independently establish the numeric item identity.",
+    "The strict port dialogue evaluator supports only D_Say, D_Answer, D_PlaySound, and a deferred RS_QuestComplete request; unsupported command IDs fail closed. The current inventory UI is a static PORT_ONLY preview that explicitly leaves owned slots empty and native name/selection semantics UNKNOWN. There is still no integrated RS_PersonAddItem/current-item-owner/character-sheet consumer. Implementing the observed native tooltip alone would require unsupported grant ownership and dataflow, so no gameplay code was changed."
+  ],
+  "native_observation": {
+    "run_directory": "runs/20261013T200145.514703Z-input-95e63e69",
+    "capture_script": "runs/iteration888-inventory-hover/observe.py",
+    "capture_script_sha256": "582261eb92cd0bdf251d4e599b7d40fe8eee13bdbe68d028dfe27fc0c6a2d295",
+    "execution_manifest": "runs/iteration888-inventory-hover/execution-manifest.json",
+    "execution_manifest_sha256": "a71b6af5d78370bededbd884a7c7b92c456e8dfd69f115dd3445a541a644a64d",
+    "observation": "runs/iteration888-inventory-hover/observation.json",
+    "observation_sha256": "3f4065a5ade3dfbef3d3c707dab4170b2e468427318d8820ee20e6fe417f3bc7",
+    "runner_output": "runs/iteration888-inventory-hover/harness-stdout.log",
+    "runner_output_sha256": "ae91c231676625915c0510e246df3b539dc7ea79ce91ce4396c2d5db1c828ac0",
+    "launch_manifest": "runs/20261013T200145.514703Z-input-95e63e69/manifest.json",
+    "launch_manifest_sha256": "e58be28487fb046905d7c1bf69156241fc3d88858451f573ab3d54c54e73c809",
+    "input": "The 15-DRAG Kotar route was setup only. The final farewell input was sent only after its reference matched (error 0.0); the reward screenshot matched the known positive at error 0.0 and differed from the blank control by 14.8029; the inventory HUD hover matched its exact tooltip reference at error 0.0 and differed from the no-tooltip control by 102.9524. After the inventory-control click, the sheet-heading and gold-loop-cell regions both matched the Iteration887 native screenshot at error 0.0 and were over 5.0 away from the no-panel control. Only then was a cursor-only hover at (228,727) issued; no item click was sent.",
+    "screenshot_gates": {
+      "farewell_open": {"reference_error": 0.0, "accepted": true},
+      "item_reward": {"positive_error": 0.0, "blank_control_error": 14.802941176470588, "accepted": true},
+      "inventory_hud_tooltip": {"positive_error": 0.0, "no_tooltip_control_error": 102.95239316239316, "accepted": true},
+      "character_sheet_heading": {"positive_error": 0.0, "no_panel_control_error": 137.41600955794505, "accepted": true},
+      "item_cell": {"positive_error": 0.0, "no_panel_control_error": 53.94833581718827, "accepted": true}
+    },
+    "screenshots": {
+      "farewell_open": {"path": "runs/iteration888-inventory-hover/screenshots/farewell-open-before-reply.png", "sha256": "1585dae80fb78104505f3a9bbcfc3cc7cdb0a5189bbb5b8b5744b177dc75c6eb"},
+      "reward_notification": {"path": "runs/iteration888-inventory-hover/screenshots/reward-notification-after-reply.png", "sha256": "9e2bb3d324d780a50e7c51b4a0f9bead604c970ba2304773a6422ab74130aa79"},
+      "inventory_hud_tooltip": {"path": "runs/iteration888-inventory-hover/screenshots/inventory-hud-tooltip-before-click.png", "sha256": "cccacfe157a99e476d0696c9adddc854bbbd145b1ee26ef3bfa5954c1e143bec"},
+      "sheet_before_item_hover": {"path": "runs/iteration888-inventory-hover/screenshots/character-sheet-before-item-hover.png", "sha256": "2afe2600acafe35be25c2cbcd17b227b436c6de7e6976ac8293e3bc527770c67"},
+      "sheet_after_item_hover": {"path": "runs/iteration888-inventory-hover/screenshots/character-sheet-after-item-hover.png", "sha256": "75a5c869168ba9803b764a1a26ec2f40e4f10a0af9d9098e48892c0fb65fa6bc"}
+    },
+    "item_hover": {"client_point": [228, 727], "method": "cursor-only hover; no button events", "visible_title": "Браслет Алдана", "visible_rarity": "Уникальный", "visible_weight": "0.1 кг", "description_summary": "A magical bracelet used by gold-town merchants to pass gates to Marvia; first belonged to merchant Aldan."},
+    "harness": {"return_code": 0, "status": "COMPLETED", "route_drags_intercepted": 15},
+    "launch_cleanup": {"hkcu_restored": true, "disposable_reset_after": true, "baseline_hashes_match": true, "external_writes": false, "game_artifacts": [], "cleanup_errors": []},
+    "post_run_game_and_dxwnd_process_rows": [],
+    "saved_game_written": false,
+    "same_process_memory_snapshot": false,
+    "instrumentation": "none"
+  },
+  "port_audit": {
+    "dialogue_evaluator": "replay/cs_dialogue.py supports D_Say, D_Answer, D_PlaySound and deferred RS_QuestComplete only; unsupported commands raise UnsupportedDialogueScript.",
+    "inventory_surface": "replay/input_play.py renders a PORT_ONLY static inventory preview; its own notice says slots stay empty and item names/selection/native click semantics are UNKNOWN.",
+    "RS_PersonAddItem": "No integrated executor or current-item owner consumer exists in the runnable path.",
+    "classification": "Current port source, not a test-count or inspector claim."
+  },
+  "implementation_decision": {
+    "production_code_changed": false,
+    "tests_changed": false,
+    "reason": "The visible tooltip is now native evidence, but the command dispatcher, actor/container ownership, item registry mapping to the UI cell, and persistence are still absent in the playable port. A detached item model or screenshot-only row would not integrate the native behavior and would invent state semantics.",
+    "resolved_behavior": "Native hover over this visually grounded populated cell exposes item name, rarity, weight, and prose description."
+  },
+  "verification": {
+    "offline": "Probe source compiled read-only before execution; screenshot reference hashes matched; sheet-positive control had zero error and no-panel control differed in both gated regions.",
+    "runtime": "Harness returned 0/COMPLETED and all screenshot hashes were recomputed against observation.json. Its bounded stdout was 2,783 bytes. The launch manifest reports focused gameplay, HKCU restored, disposable reset after, no cleanup errors, and no game artifacts. A post-run process_rows query returned no GoldenLand.exe or dxwnd.exe.",
+    "visual": "Inspected before/after panel images and reward banner; the tooltip title and metadata are readable in the native after-hover screenshot, not inferred from pixel delta alone."
+  },
+  "limits": [
+    "The observed item cell is not joined to a same-process owner slot, item reference, or quantity. Keep the Iteration885 ref1019/owner-slot1 mapping as cross-run correlation.",
+    "The item's icon bytes were not compared pixel-for-pixel with the 1019 asset; visual resemblance and same-route notification are not an identity proof.",
+    "No save was written or loaded, so persistence is unknown.",
+    "No production behavior or permanent regression test was added; the port still does not execute RS_PersonAddItem or render an owned native-parity item tooltip."
+  ],
+  "next": "Iteration889 — Use a same-process read-only owner/item-registry snapshot while the screenshot-confirmed character sheet is open, bracketed around the hover at the observed second-cell point, to test whether the visible cell corresponds to owner slot1/ref1019/amount1. Keep identities provisional until that direct join succeeds. Then reassess the dialogue dispatcher and item-presentation integration; do not add a detached item model or screenshot-only row.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "invocations_this_turn": 1,
+    "next_milestone_started": false
+  }
+}

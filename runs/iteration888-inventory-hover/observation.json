@@ -1,0 +1,216 @@
+{
+  "iteration": 888,
+  "status": "COMPLETED",
+  "question": "Does hovering the visibly observed gold loop icon in the second populated character-sheet item cell expose a native item tooltip/name?",
+  "prior_native_reference": "runs/iteration887-inventory-ui/screenshots/inventory-panel-after-click.png",
+  "item_target": {
+    "client_point": [
+      228,
+      727
+    ],
+    "derivation": "visual center of the gold loop sprite in the second populated lower-strip cell in the 1024x768 Iteration887 screenshot; not computed from a presumed slot pitch",
+    "reference_sha256": "4d979022b1bc5e124f2a97724b3892e64a452b4e7cfae19f2809a9bebc611544"
+  },
+  "route": [
+    "DRAG@768:147",
+    "DRAG@847:724",
+    "DRAG@255:573",
+    "DRAG@255:695",
+    "DRAG@753:700",
+    "DRAG@753:700",
+    "DRAG@753:700",
+    "DRAG@255:695",
+    "DRAG@300:685",
+    "DRAG@300:635",
+    "DRAG@753:700",
+    "DRAG@753:700",
+    "DRAG@753:700",
+    "DRAG@300:685",
+    "DRAG@300:553"
+  ],
+  "screenshots": [
+    {
+      "label": "farewell-open-before-reply",
+      "path": "runs\\iteration888-inventory-hover\\screenshots\\farewell-open-before-reply.png",
+      "sha256": "1585dae80fb78104505f3a9bbcfc3cc7cdb0a5189bbb5b8b5744b177dc75c6eb",
+      "dimensions": [
+        1024,
+        768
+      ]
+    },
+    {
+      "label": "reward-notification-after-reply",
+      "path": "runs\\iteration888-inventory-hover\\screenshots\\reward-notification-after-reply.png",
+      "sha256": "9e2bb3d324d780a50e7c51b4a0f9bead604c970ba2304773a6422ab74130aa79",
+      "dimensions": [
+        1024,
+        768
+      ]
+    },
+    {
+      "label": "inventory-hud-tooltip-before-click",
+      "path": "runs\\iteration888-inventory-hover\\screenshots\\inventory-hud-tooltip-before-click.png",
+      "sha256": "cccacfe157a99e476d0696c9adddc854bbbd145b1ee26ef3bfa5954c1e143bec",
+      "dimensions": [
+        1024,
+        768
+      ]
+    },
+    {
+      "label": "character-sheet-before-item-hover",
+      "path": "runs\\iteration888-inventory-hover\\screenshots\\character-sheet-before-item-hover.png",
+      "sha256": "2afe2600acafe35be25c2cbcd17b227b436c6de7e6976ac8293e3bc527770c67",
+      "dimensions": [
+        1024,
+        768
+      ]
+    },
+    {
+      "label": "character-sheet-after-item-hover",
+      "path": "runs\\iteration888-inventory-hover\\screenshots\\character-sheet-after-item-hover.png",
+      "sha256": "75a5c869168ba9803b764a1a26ec2f40e4f10a0af9d9098e48892c0fb65fa6bc",
+      "dimensions": [
+        1024,
+        768
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "name": "farewell-open",
+      "expected": "Kotar farewell phrase and visible '1. Прощайте.' reply row",
+      "region": [
+        230,
+        520,
+        700,
+        575
+      ],
+      "reference_error": 0.0,
+      "accepted": true
+    },
+    {
+      "name": "reward-notification",
+      "expected_visible_text": "Получен предмет: Браслет Алдана",
+      "region": [
+        200,
+        700,
+        500,
+        717
+      ],
+      "positive_reference_error": 0.0,
+      "blank_control_error": 14.802941176470588,
+      "accepted": true
+    },
+    {
+      "name": "inventory-HUD-tooltip",
+      "expected_visible_text": "Инвентарь [I]",
+      "region": [
+        0,
+        570,
+        195,
+        630
+      ],
+      "positive_reference_error": 0.0,
+      "no-tooltip_control_error": 102.95239316239316,
+      "accepted": true
+    },
+    {
+      "name": "character-sheet-and-item-cell",
+      "expected": "native ХАРАКТЕРИСТИКИ page and the gold-loop item cell shown in Iteration887",
+      "regions": {
+        "character_sheet_heading": [
+          278,
+          0,
+          650,
+          45
+        ],
+        "second_populated_item_cell": [
+          198,
+          694,
+          259,
+          760
+        ]
+      },
+      "positive_reference_errors": {
+        "character_sheet_heading": 0.0,
+        "second_populated_item_cell": 0.0
+      },
+      "no-panel_control_errors": {
+        "character_sheet_heading": 137.41600955794505,
+        "second_populated_item_cell": 53.94833581718827
+      },
+      "accepted": true
+    }
+  ],
+  "instrumentation": "none; cursor hover only after the screenshot-gated sheet is open",
+  "save_or_persistence_test": false,
+  "cleanup": "the existing native-input harness owns the disposable process tree, HKCU restoration, and runtime reset",
+  "execution_manifest": "runs\\iteration888-inventory-hover\\execution-manifest.json",
+  "inventory_hud_hover": {
+    "client_point": [
+      35,
+      650
+    ],
+    "result": {
+      "key": "HOVER",
+      "screen_point": [
+        44,
+        686
+      ],
+      "client_point": [
+        35,
+        650
+      ],
+      "duration_s": 1.0
+    }
+  },
+  "character_sheet": {
+    "screenshot": {
+      "label": "character-sheet-before-item-hover",
+      "path": "runs\\iteration888-inventory-hover\\screenshots\\character-sheet-before-item-hover.png",
+      "sha256": "2afe2600acafe35be25c2cbcd17b227b436c6de7e6976ac8293e3bc527770c67",
+      "dimensions": [
+        1024,
+        768
+      ]
+    },
+    "inventory_click_client_point": [
+      35,
+      650
+    ]
+  },
+  "item_hover": {
+    "client_point": [
+      228,
+      727
+    ],
+    "result": {
+      "key": "HOVER",
+      "screen_point": [
+        237,
+        763
+      ],
+      "client_point": [
+        228,
+        727
+      ],
+      "duration_s": 1.5
+    },
+    "screenshot": {
+      "label": "character-sheet-after-item-hover",
+      "path": "runs\\iteration888-inventory-hover\\screenshots\\character-sheet-after-item-hover.png",
+      "sha256": "75a5c869168ba9803b764a1a26ec2f40e4f10a0af9d9098e48892c0fb65fa6bc",
+      "dimensions": [
+        1024,
+        768
+      ]
+    },
+    "post_hover_delta_only_descriptive": 11.977951049804688,
+    "visual_review_required": true
+  },
+  "harness": {
+    "return_code": 0,
+    "route_drags_intercepted": 15,
+    "stdout_path": "runs/iteration888-inventory-hover/harness-stdout.log"
+  }
+}
