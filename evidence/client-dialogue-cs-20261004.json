@@ -15861,5 +15861,38 @@
       "inventory/UI effect and save persistence"
     ],
     "next": "Iteration885: screenshot-gated same-session Kotar reply with read-only before/after Hero owner/current-item snapshots; pivot from static-only investigation."
+  },
+  "NATIVE_ITERATION885_KOTAR_REPLY_HERO_OWNER_DELTA": {
+    "iteration": 885,
+    "status": "NATIVE_REPLY_INTERVAL_HERO_OWNER_DELTA_OBSERVED; EXACT_HANDLER_CAUSALITY_AND_SAVE_PERSISTENCE_UNOBSERVED",
+    "evidence_file": "evidence/product-iteration-885.json",
+    "evidence_file_sha256": "677bd727551f888a863445b9f0644a714a8488d4f9e05f8b307bba2017adef4e",
+    "contract": "A screenshot-gated same-session goodbye reply was bracketed by read-only Hero owner snapshots. During an 8.197s no-input control, Hero actor key22/owner39 retained its sole kind18/ref812/amount1000 item. After the one reply, the same owner contained a stable new kind25/ref1019/amount1 record at slot1/index57, paired with a visually confirmed bracelet notification. It remained present after a further 8.19s no-input wait (10.7s after the pre-reply sample).",
+    "resolved": [
+      "Client party ID22 matches the Server Hero actor key22; its current-item owner is key39 in both snapshots.",
+      "The initial owner record hash is 507ad950b5f359974983db747561465449ac54cbb3348c76cd0209c5c0372ecd; post-reply new record hash is 7d7cd1970da4505341dbfecef026746267fbc4b46fc495b4308e9e303bb5e067.",
+      "The owner delta and cropped notification reduce the uncertainty about the native current-owner outcome during the reply interval."
+    ],
+    "limits": [
+      "No runtime call trace proves the CScript handler or FUN_1404e3a4 zero-mode branch caused the owner delta.",
+      "The item persistence across process restart or save/load is unobserved; saved_game_written=false.",
+      "This does not establish generic item merge/count behavior."
+    ],
+    "implementation": "None: runnable port has no integrated CScript command dispatcher/current-item owner state; do not hardcode the captured reward.",
+    "cleanup": {
+      "disposable_work_reset": true,
+      "baseline_hashes_match": true,
+      "hkcu_restored": true,
+      "external_writes": false,
+      "remaining_game_or_dxwnd_processes": 0
+    },
+    "provenance": {
+      "runner_preflight_sha256": "1bedbd9d7550f04894b39782e57870d53e3822eea5395dddef03f57c0b99e0a8",
+      "execution_manifest_sha256": "45d4a7bbbdb8129af3faa59cbbe5e6aefe4bc371faea92e6214b6a183308164c",
+      "item_observation_sha256": "06dab921439604786428c198ffc215a7ce86ad529f817f51f17f88daabefb862",
+      "harness_run_manifest_sha256": "db7da42ac24ec51969eb2b7df8ae59749542a8eef7129ac5ae18e3d0262af62e",
+      "harness_stdout_sha256": "9f663d617dcbcce025b5239732071ab567aee0c0d8840de6b17586a991d6c2ab",
+      "outer_stderr_sha256": "d446740a5c7e55141f3246697ffb8950e19512f63234b5bb436f57237f2bf58d"
+    }
   }
 }

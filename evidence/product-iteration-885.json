@@ -1,0 +1,180 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 885,
+  "title": "Screenshot-gated Kotar farewell reply followed by live Hero current-item owner delta",
+  "status": "PROVEN_RUNTIME_REPLY_INTERVAL_DELTA_AND_ACQUISITION_NOTIFICATION; SAVE_PERSISTENCE_UNOBSERVED",
+  "missing_gameplay_contract": "After the final Kotar farewell reply, does the native run produce a new item record in the live Hero current-item owner, distinct from idle-time or preexisting inventory?",
+  "why_this_investigation_can_resolve_it": "A single disposable-game session captured the open farewell state and Hero-owner snapshot before and after an 8.197-second no-input control; then, after screenshot gates matched the same farewell phrase and reply row, sent the already-proven goodbye DRAG exactly once and captured the closed-screen notification and the same owner's records twice more.",
+  "uncertainty_reduced": [
+    "The controlled no-input interval left the same Hero owner identity and its sole kind18/reference812/amount1000 record unchanged.",
+    "The post-reply interval contains one additional stable record in the same owner: kind25/reference1019/amount1 at owner slot1 and registry index57; the original slot0 record remains unchanged.",
+    "The dialogue is visibly closed after the one terminal reply; the screenshot crop matches the known positive acquisition-notification image and differs from its same-scene blank control.",
+    "The added record remains present and byte-stable in the read-only snapshots 10.7 seconds after the pre-reply snapshot.",
+    "Reference1019 is independently crosswalked to QST_1_0_51 and reference812 to MON_1_0_1 in prior evidence."
+  ],
+  "native_observation": {
+    "run": "runs/20261013T184835.865329Z-input-e807af5d",
+    "observer": "runs/iteration885-kotar-owner-bracket/observe.py",
+    "observer_sha256": "f1a22ecaf17e3b99b6d2dba1bb2bbae35f385d50266e3ff56ed7273fb8ac16e6",
+    "session_return_code": 0,
+    "session_status": "COMPLETED",
+    "input_steps": 15,
+    "terminal_reply": "The last step in the already-proven route (DRAG@300:553) was sent once, only after the two screenshot gates matched the open Kotar farewell and visible '1. Прощайте.' row.",
+    "no_input_control_s": 8.197,
+    "pre_reply_to_post_reply_s": 2.514,
+    "pre_reply_to_post_wait_s": 10.7,
+    "hero_identity": {
+      "server_actor_key": 22,
+      "actor_name": "Hero",
+      "owner_key_resolved_from_actor_plus_0x10": 39,
+      "client_party_id": 22,
+      "client_party_id_matches_server_actor_key": true,
+      "same_identity_all_snapshots": true
+    },
+    "owner_records_before_and_idle_control": [
+      {
+        "phase": "farewell-open-before-wait",
+        "owner_slot": 0,
+        "registry_index": 56,
+        "kind": 18,
+        "reference": 812,
+        "amount": 1000,
+        "raw_record_sha256": "507ad950b5f359974983db747561465449ac54cbb3348c76cd0209c5c0372ecd"
+      },
+      {
+        "phase": "farewell-open-after-wait",
+        "owner_slot": 0,
+        "registry_index": 56,
+        "kind": 18,
+        "reference": 812,
+        "amount": 1000,
+        "raw_record_sha256": "507ad950b5f359974983db747561465449ac54cbb3348c76cd0209c5c0372ecd"
+      }
+    ],
+    "owner_records_after_reply_and_wait": [
+      {
+        "phase": "farewell-closed-after-reply",
+        "owner_slot": 0,
+        "registry_index": 56,
+        "kind": 18,
+        "reference": 812,
+        "amount": 1000,
+        "raw_record_sha256": "507ad950b5f359974983db747561465449ac54cbb3348c76cd0209c5c0372ecd"
+      },
+      {
+        "phase": "farewell-closed-after-reply",
+        "owner_slot": 1,
+        "registry_index": 57,
+        "kind": 25,
+        "reference": 1019,
+        "amount": 1,
+        "raw_record_sha256": "7d7cd1970da4505341dbbecef026746267fbc4b46fc495b4308e9e303bb5e067"
+      },
+      {
+        "phase": "farewell-closed-after-wait",
+        "owner_slot": 1,
+        "registry_index": 57,
+        "kind": 25,
+        "reference": 1019,
+        "amount": 1,
+        "raw_record_sha256": "7d7cd1970da4505341dbbecef026746267fbc4b46fc495b4308e9e303bb5e067"
+      }
+    ],
+    "screenshot_gates": {
+      "farewell_before_and_after_idle_control": "Both accepted against exact Kotar farewell/reply-row phrase crop; idle control did not advance the dialogue.",
+      "dialogue_closed_after_reply": "Accepted against the closed-dialogue reference crop.",
+      "acquisition_notification": {
+        "expected_text": "Получен предмет: Браслет Алдана",
+        "positive_reference_mean_abs_luma": 0.0,
+        "same_scene_blank_control_mean_abs_luma": 14.802941176470588,
+        "accepted": true,
+        "method": "crop comparison; no OCR"
+      }
+    },
+    "screenshot_sha256": {
+      "farewell_open_before_wait": "a06575074e705972360af64a811759c59a895c676c527481eeeae3838f1fc06f",
+      "farewell_open_after_wait": "0a214165580d1e01946bfe98e6add2d2fc8c3cc018fc07bc48989c49bac006e5",
+      "farewell_closed_after_reply": "ddbcec51dec7defe8e13ffebb819dba95b77c3ff42345629c0909409dde78b0b",
+      "farewell_closed_after_wait": "e28adbede3e799d3ab9de2e5a6aa1cd0fb612101b83398bc0c32f84251163ed1"
+    },
+    "memory_access": "OpenProcess(0x410) and ReadProcessMemory only; no debugger, INT3, process-memory writes, or game code patching.",
+    "saved_game_written": false,
+    "causality_limit": "The new record and notification are observed in the terminal-reply interval, but this run did not instrument the CScript handler call or allocator write path. Report a reply-associated temporal delta, not a proven instruction-level cause."
+  },
+  "native_input_route": [
+    "DRAG@768:147", "DRAG@847:724", "DRAG@255:573", "DRAG@255:695", "DRAG@753:700", "DRAG@753:700", "DRAG@753:700", "DRAG@255:695", "DRAG@300:685", "DRAG@300:635", "DRAG@753:700", "DRAG@753:700", "DRAG@753:700", "DRAG@300:685", "DRAG@300:553"
+  ],
+  "crosswalks": {
+    "reference_1019": "QST_1_0_51; data-backed prior evidence in evidence/product-iteration-866.json and evidence/product-iteration-884.json.",
+    "reference_812": "MON_1_0_1; data-backed prior evidence in evidence/product-iteration-866.json.",
+    "prior_static_call_contract": "evidence/product-iteration-884.json: Kotar Tag48 command 0x05000004 carries Hero, QST_1_0_51 and Tag24 f64 1.0; Tag24 materializes as integer 1; RS_PersonAddItem passes allocator mode0 to FUN_1404e3a4, whose zero branch is 0x1404ea89. This run did not trace that call or prove the branch as the source of the observed delta."
+  },
+  "provenance": {
+    "runtime_modules": {
+      "GoldenLand.exe": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+      "Client.dll": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+      "Server.dll": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+      "dxwnd.exe": "dfd643c4c8983e6352a718905aa4b8cbe63a5fbf5021d31ebf57c6faffa06f61"
+    },
+    "runner_preflight_sha256": "1bedbd9d7550f04894b39782e57870d53e3822eea5395dddef03f57c0b99e0a8",
+    "execution_manifest_sha256": "45d4a7bbbdb8129af3faa59cbbe5e6aefe4bc371faea92e6214b6a183308164c",
+    "item_observation_sha256": "06dab921439604786428c198ffc215a7ce86ad529f817f51f17f88daabefb862",
+    "harness_run_manifest_sha256": "db7da42ac24ec51969eb2b7df8ae59749542a8eef7129ac5ae18e3d0262af62e",
+    "harness_stdout_sha256": "9f663d617dcbcce025b5239732071ab567aee0c0d8840de6b17586a991d6c2ab",
+    "harness_stderr_sha256": "d446740a5c7e55141f3246697ffb8950e19512f63234b5bb436f57237f2bf58d"
+  },
+  "verification": {
+    "outcome": "One complete bounded native scenario; observer status and outer return code are both success.",
+    "independent_owner_positive_control": "Owner key39 was already readable before the terminal response with an independently crosswalked reference812 item; the same owner identity and exact raw record remained stable through the 8.197s no-input interval.",
+    "reference_crosswalk_positive_control": "The new numeric reference1019 maps independently to QST_1_0_51; the original reference812 maps to MON_1_0_1.",
+    "screenshots_visually_inspected": [
+      "runs/iteration885-kotar-owner-bracket/iteration885-farewell-open-before-wait.png",
+      "runs/iteration885-kotar-owner-bracket/iteration885-farewell-closed-after-reply.png"
+    ],
+    "tests": "No repository tests added or run; no production code changed. The exercised surface was the bounded native gameplay scenario and its snapshot/screenshot gates."
+  },
+  "implementation": {
+    "new_executable_gameplay_behavior": "NONE in the reimplementation. Newly observed native behavior is limited to the live owner-record delta and matching acquisition notification above.",
+    "reason": "The current port has no integrated CScript command dispatcher or current-item owner state. Adding a disconnected or captured-path-specific grant would be unsupported and would overstate parity."
+  },
+  "cleanup": {
+    "runtime": "COMPLETED; verified no remaining GoldenLand.exe or dxwnd.exe processes.",
+    "hkcu_restored": true,
+    "hkcu_restore_errors": [],
+    "disposable_work_reset": true,
+    "baseline_hashes_match": true,
+    "external_writes": false,
+    "generated_game_artifacts": [],
+    "run_local_temp_appdata_dirs": "Removed by harness cleanup."
+  },
+  "limits": [
+    "The exact CScript command invocation and allocator write path were not instrumented; the temporal association does not prove instruction-level causality.",
+    "No save was written or reloaded; persistence is unknown.",
+    "One count-one observation does not establish stacking, duplicate merge, quantity splitting, item defaults, or arbitrary-owner behavior.",
+    "No executable item-grant behavior was added to the reimplementation.",
+    "No claim is made that the UI notification alone proves inventory ownership; the record delta is independently read from the same Hero owner.",
+    "The notification and post-reply record were observed within 2.514 seconds of the previous snapshot; exact sub-event ordering is not known."
+  ],
+  "next": "Iteration886 — trace the confirmed mode-zero RS_PersonAddItem path from FUN_1404e3a4 branch 0x1404ea89 through item construction/registry/owner insertion, including generic count and merge behavior. Then integrate a reusable transition into an actual command consumer if the port has one; do not replay the Kotar startup/reply route or infer save persistence.",
+  "evidence_paths": [
+    "runs/iteration885-kotar-owner-bracket/runner-preflight.json",
+    "runs/iteration885-kotar-owner-bracket/execution-manifest.json",
+    "runs/iteration885-kotar-owner-bracket/item-observation.json",
+    "runs/iteration885-kotar-owner-bracket/observe.py",
+    "runs/iteration885-kotar-owner-bracket/harness-stdout.log",
+    "runs/iteration885-kotar-owner-bracket/outer.stderr.log",
+    "runs/iteration885-kotar-owner-bracket/iteration885-farewell-open-before-wait.png",
+    "runs/iteration885-kotar-owner-bracket/iteration885-farewell-open-after-wait.png",
+    "runs/iteration885-kotar-owner-bracket/iteration885-farewell-closed-after-reply.png",
+    "runs/iteration885-kotar-owner-bracket/iteration885-farewell-closed-after-wait.png",
+    "runs/20261013T184835.865329Z-input-e807af5d/manifest.json",
+    "evidence/product-iteration-866.json",
+    "evidence/product-iteration-884.json",
+    "evidence/product-iteration-882.json"
+  ],
+  "state_integrity": {
+    "recorded_at_iteration": 885,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
