@@ -1,0 +1,66 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 859,
+  "title": "Recover Client screen-pointer hit-test path; bounded hover was blocked before input",
+  "status": "STATIC_HIT_TEST_CONTRACT_RECOVERED_RUNTIME_HOVER_BLOCKED_BEFORE_INPUT",
+  "missing_gameplay_contract": "Does the native screen pointer resolve to Client entity ID3 (L0.M14_Ghost_Guard) before target input, and which Client hit-test path and pixel semantics implement that association?",
+  "investigation_rationale": "Iterations814 and858 both failed at external screenshot approval gates, so this milestone replaced approval with an automated same-session, read-only cursor-hover observation using the validated slot1/RL_5 loader. Before runtime, the concrete goal was to trace the Client pointer/hit-test consumer and determine whether its target handoff can be sampled as Client ID3. Static analysis can recover the hit-test contract; the bounded runtime observation could then establish the actual screen-point-to-ID3 mapping without clicking.",
+  "inputs": [
+    "evidence/product-iteration-848.json",
+    "evidence/product-iteration-858.json",
+    "runs/iteration858-id3-life-transition/identity-sample.json",
+    "runs/iteration859-client-hover/observe_hover.py",
+    "runs/iteration859-client-hover/runtime-observation.json",
+    "runs/iteration859-client-hover/runtime-artifacts/dxwnd/dxwnd.gui.log",
+    "runs/iteration859-client-hover/runtime-artifacts/dxwnd/dxwnd.ini"
+  ],
+  "investigation": {
+    "static_client_path": {
+      "frame_pointer": "Client.dll FUN_120c86b8 obtains mouse coordinates through the input vtable +0x04 and calls FUN_1202eaf4 for scene-relative coordinates; FUN_1202eb44 is a separate clamped/cell-like conversion and is not the point passed to the object hit-test.",
+      "object_dispatch": "FUN_1202e308 walks the registered scene objects in reverse order from scene context +0x95d0, invokes each object's vtable +0x10 with the transformed X/Y, and returns the first matching object. The caller writes the returned pointer to Client controller owner+0x418; the Client type-2 path may then call FUN_120c80a4.",
+      "type2_hit_test": "The runtime type-2 entity vtable at 0x12125b28 has slot +0x10 -> 0x1203776c. Ghidra was used to decode that vtable target rather than relying on the default stripped-function-bounds heuristic, which did not cover the non-standard prologue. The method transforms the scene-relative point using entity fields +0x3f4/+0x3f8, +0x3d4/+0x3d8 and optional X flip state at +0x40c/+0x3dc, then calls FUN_12015ab0 with the entity's surface/mask object at +0x410. A zero result sets bit 0 of +0x40c and reports a hit.",
+      "pixel_surface_check": "FUN_12015ab0 checks surface dimensions/bounds at +0xb4/+0xb8, reads a row through +0xbc, branches on representation mode +0xc4 (values 1 or 2), and compares a byte against +0xc2. This supports a per-pixel/key hit test, not just a rectangular entity bound. The exact asset-to-mask construction and portable rendering/projection are not recovered.",
+      "handoff_limit": "FUN_120c80a4 consumes owner+0x418 and updates cursor-manager state through FUN_120292c4. The cursor current field is +0x108. FUN_120c54dc returns a selected party-member key and is not evidence that the hover target is selected. No target action descriptor, Server actor event or damage transition was observed."
+    },
+    "runtime": {
+      "loader": "Reused existing slot1/RL_5 disposable loader through runs/iteration859-client-hover/observe_hover.py; validated disposable Client.dll at base 0x12000000 with SHA-256 fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16.",
+      "attempt": "Disposable GoldenLand.exe PID 24268 under DXWnd PID 26652 launched. The harness failed at focus(hwnd) with RuntimeError: failed to focus disposable game window before screenshot capture, menu interaction, baseline Client sampling, or cursor movement. No gameplay screenshot was captured. The planned cursor-only points (752,455), (704,420), and (650,500) were not sent; no button input was sent.",
+      "result": "No same-session hover association, live owner+0x418 sample, cursor state, or screen-point-to-ID3 result. Runtime manifest status is NOT_RUN / PREREQUISITE_FAILED and screenshots is empty."
+    }
+  },
+  "uncertainty_reduced": [
+    "The native Client hit-test route is now statically traced from input mouse coordinates through scene-relative conversion, reverse-order scene-object dispatch, and controller owner+0x418.",
+    "Client type-2 objects use a surface/mask-based pixel test after per-entity coordinate transform and optional horizontal flip; a candidate screen point cannot be treated as an entity association from geometry alone.",
+    "The earlier Client ID3 identity sample establishes a current runtime entity object and resource/name, but this invocation did not connect it to a screen point."
+  ],
+  "recovered_contracts": {
+    "mouse_hit_test": "PROVEN_STATIC: FUN_120c86b8 -> FUN_1202eaf4 -> FUN_1202e308 -> object vtable+0x10; first matching object pointer is stored at owner+0x418.",
+    "type2_surface_test": "PROVEN_STATIC: vtable target 0x1203776c applies per-object transform/flip fields and calls FUN_12015ab0 on object+0x410; that routine performs a bounded byte/key surface test.",
+    "screen_point_to_id3": "UNKNOWN: runtime failed before gameplay sampling or cursor movement; no live pointer-to-ID association was measured."
+  },
+  "implementation": {
+    "production_code_changed": false,
+    "executable_gameplay_behavior_added": false,
+    "reason": "The static native algorithm is substantially recovered, but the port lacks a supported runtime projection/surface-mask join and this invocation acquired no runtime hover sample. Implementing target selection from candidate coordinates or guessed mask semantics would invent behavior."
+  },
+  "verification": {
+    "binary_identity": "Client.dll validated at the expected disposable path/base/image size and SHA-256 in the runtime manifest.",
+    "static_analysis": "Program-scoped Ghidra Client.dll disassembly/decompilation and memory read of the type-2 vtable at 0x12125b28; the target slot+0x10 was decoded from the actual pointer. FUN_120c86b8, FUN_1202eaf4, FUN_1202eb44, FUN_1202e308, 0x1203776c, FUN_12015ab0, and FUN_120c80a4 were traced. The generic stripped-function-bounds heuristic reported an unvalidated/non-covering bound for 0x1203776c and was not used as the method boundary; the explicit vtable target was disassembled and defined.",
+    "runtime_observation": "No gameplay observation was completed: focus prerequisite failed before screenshot or input. Do not treat as a negative hover result or causal finding.",
+    "cleanup": "Manifest records owned game/DXWnd termination, debugger detached, no patched sites, restored HKCU, disposable reset with baseline hashes matching and external_writes=false, no owned orphans, cleanup.ok=true. A post-run process inventory returned no GoldenLand.exe or dxwnd.exe rows.",
+    "protected_inputs": "Manifest input-integrity flags are true for authoritative_zlato2, authoritative_dxwnd, and legacy_zlato2.",
+    "tests": "No production code changed and no gameplay test was added. Run the evidence validator before committing."
+  },
+  "remaining_limits": [
+    "A fresh screenshot-confirmed loaded scene and cursor-only live sample connecting screen coordinates to Client ID3 remain unobserved.",
+    "Client mask/surface object construction, source asset relation, screen projection, UI/scene layering and pixel coordinate convention are not fully recovered for a portable implementation.",
+    "owner+0x418 hover handoff is not evidence of selected party entity, attack command, Server actor identity, event dispatch or damage.",
+    "No production behavior or native-equivalent port was implemented."
+  ],
+  "next_milestone": "Iteration860 — resolve the focus prerequisite using the existing proven slot1/RL_5 loader and a bounded focus/foreground confirmation before any input. If the foreground gate succeeds, capture screenshot content, verify the Client ID3 object-table pointer, perform only cursor movement to an evidence-supported scene point, and sample owner+0x418 plus cursor fields. If focus fails again, do not retry the same focus method; pivot to a distinct grounded route that advances executable gameplay without bypassing OS focus or inventing hover semantics.",
+  "state_integrity": {
+    "recorded_at_iteration": 859,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
