@@ -1,0 +1,68 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 890,
+  "title": "Recover Client owner collection traversal and inventory row resource loading",
+  "status": "NATIVE_OWNER_COLLECTION_ORDER_AND_ITEM_RESOURCE_PATH_BUILDER_RECOVERED; TOOLTIP_TEXT_RESOLUTION_UNRESOLVED; PORT_ITEM_PRESENTATION_UNSUPPORTED",
+  "missing_gameplay_contract": "Recover how Client's selected-owner collection selectors feed the inventory row builders, in what order live records become displayed rows, and whether the builder's items\\res resource strings resolve the hovered item's title/description or only its visual resources; decide if the port has enough owner/item data for a calculated presentation.",
+  "why_investigation_can_resolve_it": "The live NEXT names the dispatcher and its three row builders. Direct read-only Ghidra analysis of those functions and their collection/key helpers can distinguish selected owner state from static item templates, establish iteration and path fields, and check the row class consumer before port code is changed. Iteration889's visible slot1/ref1019 join is only a positive control, not a hardcoded row.",
+  "uncertainty_reduced": [
+    "Explicit read-only MCP queries targeted the existing Client.dll Ghidra program (x86:LE:32, image base 0x12000000) with the program selector supplied on each query; no headless Ghidra project was launched and no native runtime or instrumentation was used.",
+    "Dispatcher FUN_1203cfd0's selected-record branch writes selected_record+0x10 to panel+0x188, Client object+0x66c to panel+0x18c, and selected_record+0x0c to panel+0x184. Disassembly independently confirms the writes at 0x1203d917, 0x1203d923, and 0x1203d936. Direct callsites then invoke FUN_1205f74c, FUN_1205f148, and FUN_1205eb44 in that order at 0x1203d98d, 0x1203d998, and 0x1203d9a3.",
+    "The three builders use collection selectors +0x188/+0x18c/+0x184 and separate row containers +0x178/+0x17c/+0x180. Each scans descriptor ordinals upward from zero to count-1, checks the descriptor presence bitmap, maps an ordinal through FUN_120a5e90, resolves an active item record through FUN_120a5f60, and skips unresolved/null records. The panel's shared +0x1b8 index is read for each appended row and incremented; FUN_120037c0 inserts the row under that index. Thus within each source collection row insertion follows ascending present ordinal; the three source passes run in dispatcher call order. The starting +0x1b8 value is not initialized by FUN_1205fd50 and was not resolved here, so no zero-based screen-row claim is made.",
+    "Collection descriptor layout used by the builders is count at +0x10, element-key array pointer at +0x0c, and occupancy bitmap pointer at +0x14. FUN_120a5e90 validates the descriptor's occupied ordinal, obtains its key, then validates that key in the global item registry's count/bitmap before returning it (otherwise 0xffffffff). FUN_120a5f60 matches the key in the descriptor and returns the active registry record pointer or null. FUN_120a4b24 retrieves the descriptor by selector through the manager map at this+8. Its Ghidra decompile incorrectly appeared to return zero on both paths; its 0x120a4b24 instruction sequence shows a nonzero lookup returns the out-pointer and a failed lookup returns zero.",
+    "The Client string at 0x12128294 is exactly `items\\res\\%s` (raw bytes also recorded in the query result). The row builders pass the row record's +0x54 and +0x5c values as the `%s` substitution in separate calls, storing the resulting strings at row object+0x44 and +0x48. Builder guard conditions remain distinct from those source fields; no assumption equates them.",
+    "Rows use factory type 6: FUN_12040cf4 allocates a 0x110-byte object and calls FUN_1204660c. The row's vtable initialization method FUN_12045508 consumes the +0x44 resource path first; only when it is absent or the first resource load fails does it try +0x48 as a fallback. This recovers two item resource-key inputs and a primary/fallback resource-load path. It does not show that either path supplies the tooltip title or description.",
+    "The prior same-run Iteration889 slot1/ref1019 observation remains only a positive control. This static route does not make registry index61 stable and does not supply a generic name/description mapping for other references. The current port still exposes empty-slot/static sample inventory preview and the dialogue evaluator rejects unsupported item-add commands; no owner-backed item state or hover-tooltip consumer is integrated."
+  ],
+  "static_observation": {
+    "program": "Client.dll",
+    "image_base": "0x12000000",
+    "queries": [
+      {"target": "FUN_1203cfd0", "method": "decompile and bounded disassembly", "addresses": ["0x1203d917", "0x1203d923", "0x1203d936", "0x1203d98d", "0x1203d998", "0x1203d9a3"]},
+      {"target": "FUN_1205f74c", "method": "decompile", "collection_offset": "0x188", "row_container_offset": "0x178"},
+      {"target": "FUN_1205f148", "method": "decompile", "collection_offset": "0x18c", "row_container_offset": "0x17c"},
+      {"target": "FUN_1205eb44", "method": "decompile", "collection_offset": "0x184", "row_container_offset": "0x180"},
+      {"target": "FUN_120a4b24", "method": "decompile plus instruction validation", "instruction_range": "0x120a4b24-0x120a4b4c"},
+      {"target": "FUN_120a5e90/FUN_120a5f60", "method": "decompile", "role": "sparse ordinal-to-key and key-to-active-record resolution"},
+      {"target": "FUN_12045508", "method": "decompile", "role": "row class resource initialization"},
+      {"target": "0x12128294", "method": "read memory and list string", "hex": "6974656d735c7265735c257300000000", "decoded": "items\\res\\%s"}
+    ],
+    "path_dataflow": [
+      {"callsite": "0x1205fa5f", "builder": "FUN_1205f74c", "format_argument": "record+0x54"},
+      {"callsite": "0x1205fc4e", "builder": "FUN_1205f74c", "format_argument": "record+0x5c"},
+      {"callsite": "0x1205f455/0x1205f644", "builder": "FUN_1205f148"},
+      {"callsite": "0x1205ee57/0x1205f046", "builder": "FUN_1205eb44"}
+    ]
+  },
+  "implementation_decision": {
+    "production_code_changed": false,
+    "tests_changed": false,
+    "reason": "The static owner collection traversal and item visual-resource key path are now known, but no source path yet connects the runnable port's calculated owner item state to the Client records, and no row hover consumer resolves the displayed title/description. Treating `items\\res\\%s` as tooltip text or adding ref1019/current registry index61 would invent or hardcode behavior. Keep the inventory preview explicitly PORT_ONLY until the generic runtime state and tooltip resolver are joined."
+  },
+  "verification": {
+    "static": "The dispatcher field writes and all three direct calls were independently disassembled at the recorded addresses. Row builders, collection helpers, row factory, and row initializer were decompiled from the existing Client.dll program. Resource literal was confirmed by raw memory bytes and the defined-string listing; the initial `items_res` regex returned no match because the literal contains backslashes and was not used as negative evidence.",
+    "port_audit": "Read-only source review of replay/ui_panel.py, replay/input_play.py, and replay/cs_dialogue.py confirms the inventory preview is static with sample artwork outside slots, and unsupported dialogue commands fail closed. No executable owner-current-item or item-tooltip consumer is present in the observed path.",
+    "runtime": "No native game, debugger, instrumentation, headless query, screenshot, or input was started. MCP calls were read-only queries against the existing Client.dll Ghidra program.",
+    "cleanup": "No owned process or instrumentation was created; nothing required termination or restoration. No Ghidra project writes were issued."
+  },
+  "limits": [
+    "Collection selector semantics beyond their source fields and separate row containers are not named; do not call the groups equipped, backpack, or trade sections without evidence.",
+    "The starting value and initialization lifecycle of the shared row index at panel+0x1b8 are unresolved; only increment/use and the three call orders are established.",
+    "The +0x54 and +0x5c keys feed `items\\res\\%s` visual-resource paths; the exact visual class/variant roles are not fully interpreted, and this iteration does not map either key to the localized item name or description.",
+    "No hover/click event path was traced from the row class to the observed tooltip. Native runtime hover semantics, generic metadata joins, save persistence, and a calculated port item grant remain unsupported."
+  ],
+  "evidence_paths": [
+    "evidence/product-iteration-889.json",
+    "replay/ui_panel.py",
+    "replay/input_play.py",
+    "replay/cs_dialogue.py"
+  ],
+  "next": "Iteration891 — Trace the type-6 row class’s actual hover/event dispatch and the character-sheet tooltip presenter to identify the title/description source. Treat `items\\res\\%s` only as visual-resource inputs unless a consumer links them to tooltip text. Implement an owner-backed tooltip only if calculated port owner state and a generic metadata resolver are proven; if this research route yields two consecutive materially equivalent non-enabling milestones, pivot to a different grounded gameplay contract.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "invocations_this_turn": 1,
+    "next_milestone_started": false,
+    "recorded_at_iteration": 890
+  }
+}
