@@ -1,0 +1,84 @@
+{
+  "iteration": 850,
+  "title": "Trace GoldenLand host dispatch into Client record-admission callback",
+  "status": "HOST_MESSAGE_0X0F_BUILDS_15_DWORD_RECORD_AND_CALLS_CLIENT_VTABLE_PLUS_0X50;_RUNTIME_RECORD_AND_SEMANTICS_UNRESOLVED",
+  "derived_from": [
+    "evidence/product-iteration-847.json",
+    "evidence/product-iteration-848.json",
+    "evidence/product-iteration-849.json",
+    "runs/iteration850-host-client-slot/query.json",
+    "runs/iteration850-host-client-slot/host-dispatch-xrefs.log",
+    "runs/iteration850-host-client-slot/host-slot50-scan.log",
+    "runs/iteration850-host-client-slot/record-reader-contracts.log",
+    "runs/iteration850-host-client-slot/dispatcher-context.log"
+  ],
+  "missing_gameplay_contract": "Determine how GoldenLand.exe invokes the Client API record-admission method FUN_120c6130 at Client vtable+0x50 and what record it supplies; establish the producer/consumer handoff before implementing Client-side entity behavior.",
+  "why_this_investigation_can_resolve_it": "Iteration849 identified the returned Client object and exact vtable slot but no host caller. A bounded scan from direct references to the host's Client object, with an independently known host indirect-call path as positive control, can identify a concrete caller and follow the call argument backward into its record construction and dispatcher.",
+  "uncertainty_reduced": "A concrete host callsite now connects the type-0xF ServerMessage handler to the Client API record-admission callback. The host creates a 15-dword local record, fills optional dwords under a bitmask, and passes its address at 0x004107ca through Client vtable+0x50. This resolves the static callsite and caller-built record shape. It does not establish that the callback executes during gameplay, the actual record bytes or runtime class/ID values, or a fully named semantic schema.",
+  "recovered_contracts": {
+    "host_object_and_scan_scope": {
+      "object_global": "DAT_0046d858 (32-bit address 0x0046d858)",
+      "references": 62,
+      "unique_referencing_functions": 31,
+      "scope_limit": "The indirect-call scan covered only the 31 functions with direct Ghidra references to 0x0046d858. It is not a whole-program negative census; paths that obtain the API object by another route were not covered.",
+      "evidence": "runs/iteration850-host-client-slot/host-dispatch-xrefs.log and host-slot50-scan.log"
+    },
+    "actual_host_handoff": {
+      "dispatcher": "FUN_004100ec (ServerMessage dispatcher)",
+      "opcode": "case 0x0f calls FUN_0041069c",
+      "handler": "FUN_0041069c prepares a local 15-dword record, then issues CALL dword ptr [EDX + 0x50] at 0x004107ca with the record address.",
+      "client_callback": "Client object vtable+0x50 is FUN_120c6130, as recovered in Iteration849; that callback consumes a uint * record and admits records into the Client-side object table as recovered in Iteration847.",
+      "positive_control": "Known type-12 host builder FUN_00411410 makes an indirect call at 0x00411524 through [EAX+0xb4]. The bounded scanner saw this among 16 calls in that candidate function, confirming indirect-call instruction coverage. The +0x50 search found one match within the declared 31-function scope.",
+      "evidence": "Ghidra static decompilation/function/caller queries recorded during Iteration850; call census preserved in runs/iteration850-host-client-slot/host-slot50-scan.log and scope predeclared in query.json"
+    },
+    "record_wire_shape": {
+      "record_size": "15 dwords (0x3c bytes) as constructed by this handler",
+      "record_dword_0": "Set to the result returned by FUN_00413018; Client callback later uses record dword 0 as its ID-key input (Iteration847/849 evidence). Do not assign this value a game-level semantic name yet.",
+      "optional_field_presence_bits": {
+        "bit_0x001": "record dword 8",
+        "bit_0x002": "record dword 9",
+        "bit_0x004": "record dword 7",
+        "bit_0x008": "record dwords 5 and 6",
+        "bit_0x010": "record dword 10",
+        "bit_0x020": "record dword 11",
+        "bit_0x040": "record dword 12",
+        "bit_0x100": "record dword 4",
+        "bit_0x200": "record dwords 1 through 3",
+        "bit_0x400": "record dwords 13 and 14"
+      },
+      "base_copy": "FUN_0041304c copies 15 base dwords before conditional wire reads; the exact semantics of those base dwords and the lower-level read helpers remain unresolved.",
+      "evidence": "Ghidra decompilation of FUN_0041069c, FUN_00413018 and FUN_0041304c; bounds/caller identities in record-reader-contracts.log"
+    }
+  },
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "reason": "No existing runnable subsystem consumes these native host type-0x0f records. No runtime record sample was captured and the byte-reader helper semantics/field meanings are not complete. A request inspector, parser-only output, or fabricated entity would not add gameplay and could misstate native behavior.",
+    "consumer_check": "A targeted search of replay, tools, automation, and tests found only existing research/runtime probes and generic Client-frame-record notes; no production gameplay consumer for the type-0x0f host record handoff."
+  },
+  "verification": {
+    "binary_identity": "GoldenLand.exe SHA-256 7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff, matching the project charter identity.",
+    "static_analysis": "Read-only existing GoldenLand.exe Ghidra project: 62 references to 0x0046d858 in 31 unique functions; one vtable+0x50 call in this bounded set at 0x004107ca; positive-control indirect vtable+0xb4 call in FUN_00411410 at 0x00411524; function caller/bounds queries linked FUN_0041069c to dispatcher FUN_004100ec; decompilation identified the 15-dword record construction and bit-gated reads.",
+    "runtime": "No GoldenLand/DXWnd process was launched or attached; no runtime invocation or record bytes were observed.",
+    "tests": "No production code changed, so no gameplay test was added. Evidence validation and state checks run before commit."
+  },
+  "cleanup": {
+    "instrumentation": "None installed or modified.",
+    "game_runtime": "No game or DXWnd process launched or attached.",
+    "analysis": "Read-only Ghidra queries completed; run outputs are under runs/iteration850-host-client-slot/.",
+    "unrelated_changes": "Preserve all pre-existing staged, unstaged, and untracked work. Only evidence/product-iteration-850.json and AUTONOMOUS_RE_STATE.md are intended for this commit."
+  },
+  "remaining_limits": [
+    "FUN_00412e6c, FUN_00412e90 and FUN_00412ef8 helper semantics have not been fully decoded; exact byte/word/dword read behavior and stream advancement remain incomplete.",
+    "No runtime callback, input record bytes, message-0x0f instance, or per-field gameplay values were observed.",
+    "The 15-dword layout's field semantics remain partly opaque; flag-to-slot correspondence is a static reader contract only.",
+    "A Client record's existence does not establish Server actor identity, party ownership, visible position, final projection, or renderer submission.",
+    "No production gameplay behavior was implemented."
+  ],
+  "next_milestone": "Iteration851 — use the now-concrete host callback address and message-0x0f construction path to observe a real type-0x0f record at callback time in a verified project disposable runtime, retaining the 15 raw dwords and message context. Confirm actual callback execution and compare the runtime record against the statically recovered optional-field map. Do not infer field meanings from a single sample; if the event cannot be reached in a bounded native run, preserve that exact blocker and pivot to a separate executable gameplay gap rather than adding a parser-only inspector.",
+  "state_integrity": {
+    "recorded_at_iteration": 850,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
