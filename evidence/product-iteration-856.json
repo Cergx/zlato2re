@@ -1,0 +1,57 @@
+{
+  "iteration": 856,
+  "title": "Cross-check visible inventory entries against saved-state and row-builder evidence",
+  "status": "OWNER_JOIN_OPEN; INV_FIELD_NOT_VALIDATED_AS_TEMPLATE_ID; NO_GAMEPLAY_CHANGE",
+  "missing_gameplay_contract": "Join the visible native character status and bracelet row to a specific serialized BT_HERO/BT_ENTS object, owner, and one of the three inv_gui dynamic row collections so the reimplementation can calculate the displayed state.",
+  "why_this_investigation_can_resolve_it": "Iteration855 supplied independent native-visible controls for character name, seven attributes, LIFE/ENERGY/AP, money, and the Unique bracelet tooltip. Existing slot0 save evidence supplies framed BT_HERO/BT_ENTS bytes and literal item-key candidates; Iteration832 supplies the BT_HERO key lookup path; Iteration778 supplies the native row-builder collection fields. A positive item-template control can reject a tempting but unsupported numeric-field-to-template crosswalk before any UI behavior is implemented.",
+  "inputs": [
+    "evidence/product-iteration-855.json",
+    "evidence/product-iteration-832.json",
+    "evidence/product-iteration-830.json",
+    "evidence/product-iteration-768.json",
+    "evidence/product-iteration-778.json",
+    "evidence/product-iteration-774.json",
+    "replay/save_reader.py",
+    "replay/item_catalog.py",
+    "build/native-stage/scripts/inventory/q51.inv",
+    "build/native-stage/scripts/inventory/inv001_poor_swordsman.inv"
+  ],
+  "investigation": {
+    "saved_state": "The exact-framed BT_HERO parser returns (declared length, raw body) and explicitly assigns no interior field semantics. Existing Iteration832 evidence shows the BT_HERO restore path assigns key 0 and later looks up the same indexed world actor key; the observed native player control is key/slot 1, while table slot 0 and the BT_HERO list contents were not captured. Existing BT_ENTS evidence proves five item-key byte sequences occur in slot0/L1_3, but does not assign them to a typed object, player, or container.",
+    "row_builder": "Iteration778 proves three inv_gui builders enumerate/filter registry entries and populate separate owner collections at +0x188, +0x18c, and +0x184. It does not map the screenshot row, bracelet item key, or player owner to any of those lists.",
+    "item_template_positive_control": "The native provider evidence maps QST_1_0_51 to template ID 1019. Its staged q51.inv row is `item \"QST_1_0_51\" 1 100 1 1 1`, so the first numeric argument in this .inv command is not the known template ID. The bracelet candidate's first numeric argument 36 in inv001_* rows therefore cannot be promoted to a template ID by positional analogy; its meaning and the bracelet key-to-template resolver result remain unknown.",
+    "catalog_boundary": "The existing replay/item_catalog.py accepts a numeric template ID and resolves the .itm inventory icon resource. Its own API contract explicitly does not grant ownership, map an item string key to a template ID, or model row placement."
+  },
+  "uncertainty_reduced": [
+    "The first numeric argument in an inventory `item` row is not a generally valid item-template ID: the positive-control QST_1_0_51 row uses 1, while the Server provider resolves that same key to 1019.",
+    "The tempting inference `ELB_1_13_1 first numeric argument 36 -> template 36` is unsupported and must not be used for the screenshot tooltip or ownership join.",
+    "The BT_HERO reader remains structurally framed but semantically opaque in the portable save reader; the current saved-state code cannot yet calculate the screenshot's status values or select a player-owned item row."
+  ],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_gameplay_behavior_added": false,
+    "reason": "The bounded crosswalk eliminated an unsafe field interpretation but did not identify an owner, item instance, or native collection membership. Rendering the screenshot's bracelet or statistics from captured values would inject state instead of calculating it."
+  },
+  "verification": {
+    "static_evidence": "Re-read exact saved-state, BT_HERO, and inv_gui evidence; checked save_reader.load_hero's exact-span contract; compared the q51.inv positive control with product-iteration-774.json's provider mapping; confirmed the ELB_1_13_1 inventory rows include the unassigned numeric sequence `36 100 1 1 1`.",
+    "scope": "The comparison proves only that the QST row's first numeric argument is not its native template ID. It does not establish the meaning of the .inv arguments or the bracelet's template ID.",
+    "runtime": "No GoldenLand/DXWnd launch, input, memory read, debugger, breakpoint, or instrumentation was used. No process or runtime artifact was created."
+  },
+  "remaining_limits": [
+    "BT_HERO payload interior and its relation to visible stats remain undecoded.",
+    "The slot0 BT_HERO key-0 lookup has not been compared with world actor-table slot 0 or Client ID1 in a live same-process sample.",
+    "No slot0 BT_ENTS item token is joined to a typed item/container object or the visible bracelet.",
+    "ELB_1_13_1 is present in enemy inventory templates and is not proven to be the displayed bracelet.",
+    "The three native inv_gui collections are not joined to the screenshot's row, item key, or player owner.",
+    "The observed character stats, 1000 money, and bracelet tooltip are not decoded from saved player state; no executable status/inventory behavior was added."
+  ],
+  "pivot": {
+    "reason": "The only new positive-control crosswalk rejects an unsafe positional interpretation; the available slot0 save and static row-builder artifacts still do not carry an owner/item join. Repeating the same save-token or row-builder comparison would not close the identity gap.",
+    "next": "Iteration857: pivot to a native travel transition from the known slot0 L1_3 gameplay scene toward the existing L1_2 exit contract. Reuse the screenshot-content-gated menu/load route and the verified mouse-only input path; use actual rendered scene state to select a trigger and require screenshot content plus saved BT_INFO/per-level area key to confirm travel. Only integrate actor landing if the native transition and entry-point consumer are observed."
+  },
+  "state_integrity": {
+    "recorded_at_iteration": 856,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
