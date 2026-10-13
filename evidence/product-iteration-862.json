@@ -1,0 +1,41 @@
+{
+  "iteration": 862,
+  "title": "Close the direct core-script initializer to entrance-callback hypothesis",
+  "status": "PROVEN_STATIC_CORE_SCRIPT_CONTEXT_INITIALIZATION; DIRECT_ENTRANCE_CALLBACK_HYPOTHESIS_CLOSED; NATIVE_TRAVEL_UNRESOLVED",
+  "missing_gameplay_contract": "Does completion of the WD_LoadArea-driven map transition dispatch the staged entry key to Server FUN_14035368 and create/reposition the controlled player at the destination?",
+  "why_this_investigation_can_resolve_it": "Iteration861 places FUN_140311d8 after the Server level-path consumer in the transition function. Its full body can distinguish entry placement from script initialization. Existing host FUN_00418600/FUN_00418988 decompilation provides a second, cross-module check of the immediate post-provider transition tail without repeating a launch or inventory.",
+  "uncertainty_reduced": "FUN_140311d8 is a two-core-script initialization path, not a direct invocation of FUN_14035368. It loads the formatted %s\\scripts\\core.scr and fixed scripts\\dialogs_special\\core.scr, stores the loaded pointers at Server+0x1a64/+0x1a68, and supplies them to FUN_14038958 with contexts at +0x1a48/+0x1a54. The complete 231-byte body has eight call sites, none directly targeting FUN_14035368; its sole virtual call uses DAT_14088e30 slot +0x58, not the Server object slot +0x08. This closes only the direct-callback hypothesis for this initializer. Existing host transition tail calls FUN_00418988 after provider+0x28; that helper refreshes indexed record buffers via provider enumeration slots, not an explicit provider+0x08 dispatch. Subordinate calls, scripts, indirect dispatch elsewhere, and actual landing remain unresolved.",
+  "recovered_contracts": {
+    "core_initializer": {
+      "function": "Server.dll FUN_140311d8",
+      "body": "0x140311d8..0x140312be; 231 bytes",
+      "calls": ["0x1403120b -> FUN_14038c54", "0x1403121f -> DAT_14088e30 vtable+0x58", "0x1403122f -> FUN_1406ad5a", "0x1403123f -> FUN_140060b0", "0x14031264 -> FUN_14038958", "0x14031272 -> FUN_140060b0", "0x14031297 -> FUN_14038958", "0x140312a9 -> FUN_14038c64"],
+      "context_pairs": [{"buffer_pointer_field":"+0x1a64", "context":"+0x1a48", "path_format":"%s\\scripts\\core.scr"},{"buffer_pointer_field":"+0x1a68", "context":"+0x1a54", "path":"scripts\\dialogs_special\\core.scr"}],
+      "literal_provenance": "evidence/native-server-strings-20260916.txt offsets 0x83e74/0x83e88, independently referenced by pushes of VA 0x1408fe74/0x1408fe88 in the function assembly.",
+      "size_argument_correction": "Ghidra emits local_28 without showing its writer; assembly pushes the local address to FUN_140060b0 and then passes that local to FUN_14038958. Do not implement an uninitialized size from the pseudocode.",
+      "limits": "No claim that context initialization executes either script, that its internal helpers cannot indirectly invoke entry placement, or that the formatted prefix identifies a particular runtime directory."
+    },
+    "host_tail_reused": {
+      "source": "runs/iteration784-wd-load-area-bridge/host-query.log",
+      "sequence": "FUN_00418600 calls DAT_0046d830 vtable+0x28 and then FUN_00418988.",
+      "finalizer": "FUN_00418988 enumerates through +0xf8/+0xfc and retrieves records through +0x44, copying fifteen dwords into a 0x3c-stride table with a presence bitmap; it separately uses +0xe4/+0xdc for a 0x28-stride table. This is reused evidence, not new gameplay behavior.",
+      "scope": "No explicit provider+0x08 call in the recovered immediate finalizer body. Indirect behavior of enumerators and other host paths is not excluded."
+    }
+  },
+  "verification": {
+    "command": "python tools/ghidra/run_readonly_project_copy.py --run-id iteration862-transition-completion --address 0x140311d8",
+    "manifest": "runs/iteration862-transition-completion/run-manifest.json",
+    "logs": ["runs/iteration862-transition-completion/query-console.log", "runs/iteration862-transition-completion/query-ghidra.log", "runs/iteration862-transition-completion/query-script.log", "runs/iteration862-transition-completion/query-stderr.log"],
+    "headless_return_code": 0,
+    "query_verifier_success": true,
+    "output_bytes": 12374,
+    "raw_crosscheck": "Mechanically selected all 64 assembly rows from entry through return in evidence/native-server-full-disassembly-20260916.txt; eight call sites agree with the Ghidra output. Two buffer field stores and context addresses agree. The next instruction is padding and the next function starts at 0x140312c0.",
+    "project_integrity": "Ten disposable-project per-file hashes match before/after. Source lock precheck passed. Manifest reports no copy locks or copy-matching processes before/after cleanup, cleanup_verified=true. Headless exit code and query verifier were retained before hash/cleanup bookkeeping.",
+    "runtime": "No game/DXWnd launch, foreground/input, debugger attachment or instrumentation. No unrelated process was terminated."
+  },
+  "implementation": {"production_gameplay_changed": false, "reason": "Neither the initializer nor the host finalizer proves entry-callback timing, transition acceptance, player identity or landing. A synthetic landing or another request inspector would not implement the missing contract."},
+  "pivot": "Close the immediate-finalizer direct-entry-callback route. Iterations861/862 did not enable travel implementation; stop walking adjacent helpers. Next uses the concrete packaged trigger/entry pair and native observation, with no new input justified by guessed screen projection.",
+  "remaining_limits": ["Load acceptance and entrance callback execution are unobserved.", "Controlled-player identity, camera, native hit/hover projection and landing remain unresolved.", "The original Iteration861 launcher failure and prior matcher discrepancy retain unknown historical causes; original-project historical content equality remains UNKNOWN."],
+  "next_milestone": "Iteration863 — change method to a bounded native L1_3 travel observation: reuse proven disposable slot0 startup, screenshot-content gates, and same-session foreground/target association. Capture staged entry key and entry callback through loading, before any possible landing. Never click a guessed trigger point or repeat the failed Iterations859/860 focus-repair tricks. If the verified launcher cannot safely provide input, preserve the no-input limit and pivot to a materially different background-safe playable route, not another focus-repair milestone.",
+  "state_integrity": {"recorded_at_iteration":862, "state_max_lesson":133, "state_lesson_count":132}
+}
