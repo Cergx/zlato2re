@@ -1,0 +1,70 @@
+{
+  "iteration": 851,
+  "title": "Validate runtime reachability of the native Client type-0x0f callback",
+  "status": "HOST_INPUT_POLL_POSITIVE_CONTROL_FIRED; CLIENT_CALLBACK_NOT_OBSERVED_DURING_MAIN_MENU_ONLY_RUN; GAMEPLAY_TRANSITION_NOT_REACHED",
+  "derived_from": [
+    "evidence/product-iteration-850.json",
+    "runs/iteration851-client-type0f-capture/manifest.json",
+    "runs/iteration851-client-type0f-capture/probe-output.jsonl",
+    "runs/iteration851-client-type0f-capture/screenshots/main-menu-before-input.png",
+    "runs/iteration851-client-type0f-capture/screenshots/armed-main-menu.png",
+    "runs/iteration851-client-type0f-capture/screenshots/after-menu-play.png"
+  ],
+  "missing_gameplay_contract": "Observe the native GoldenLand.exe opcode-0x0f builder invoking Client FUN_120c6130 with its 15-dword runtime record during an actual gameplay transition; preserve the raw 0x3c bytes and contemporaneous message context.",
+  "why_this_investigation_can_resolve_it": "Iteration850 supplied the static caller and record shape. Attaching to a fresh, hash-verified disposable launch with both the host input-poll entry and Client callback armed distinguishes a working debugger from an unreachable callback. Screenshot review gates each subsequent input so a rain-animated frame change cannot be treated as a game-state transition.",
+  "uncertainty_reduced": "The verified host input-poll breakpoint fired 6,710 times during the bounded run, proving the debugger/event path was active. The Client callback breakpoint at 0x120c6130 recorded zero hits in this run. The post-click screenshot remained the main menu, so this is not evidence that gameplay does not use the callback; the target gameplay transition was not reached. The content/delta screenshot heuristic was a false positive caused by the animated menu. No runtime record bytes were captured.",
+  "recovered_contracts": {
+    "runtime_identity": {
+      "host": "Disposable runtime/disposable/work/game/GoldenLand.exe; SHA-256 7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff; image base 0x00400000.",
+      "client": "Disposable runtime/disposable/work/game/Client.dll; base 0x12000000; size 1441792; SHA-256 fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16."
+    },
+    "breakpoint_controls": {
+      "host_positive_control": {
+        "address": "0x0040ad7c",
+        "original_byte": "8b",
+        "hit_count": 6710
+      },
+      "client_callback": {
+        "address": "0x120c6130",
+        "original_byte": "55",
+        "hit_count": 0
+      },
+      "interpretation": "Both breakpoints were installed/readback-verified and both original bytes were restored/readback-verified. The positive control is input-loop reachability, not proof that the mouse click was consumed."
+    },
+    "menu_input_observation": {
+      "sent_action": "One project-proven move-then-hold left click at documented client point (768,147).",
+      "post_action_state": "Screenshot still displayed the animated main menu; no character-setup screen or gameplay transition was observed.",
+      "gate_failure": "The screen-delta/content heuristic reported a change because the animated menu changed between frames. It did not classify the game state and is withdrawn as a transition gate.",
+      "evidence": "runs/iteration851-client-type0f-capture/manifest.json and screenshots/after-menu-play.png"
+    },
+    "record_capture": {
+      "samples": 0,
+      "raw_record_bytes": null,
+      "context": null,
+      "reason": "FUN_120c6130 was not hit in the observed main-menu-only run."
+    }
+  },
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "reason": "No supported runtime record sample or downstream game-state effect was observed. Synthesizing a Client actor from the static schema would invent field semantics and would not implement native behavior."
+  },
+  "verification": {
+    "probe": "The debugger output contains 6,710 hits at 0x0040ad7c and zero at 0x120c6130; query: select(.hits!=null)|[.targets,.raw_target_counts[\"0x120c6130\"],([.hits[]|select(.target==\"0x120c6130\")]|length),([.hits[]|select(.target==\"0x40ad7c\")]|length)].",
+    "visual": "The after-menu-play screenshot was inspected directly and remains the GoldenLand main menu; pixel deltas alone are not a valid transition check here.",
+    "cleanup": "Manifest records debugger detach returned true; both code bytes restored; HKCU restored; owned GoldenLand.exe and DXWnd.exe stopped; disposable reset completed and baseline hashes matched.",
+    "external_effects": "TEMP/TMP/APPDATA/LOCALAPPDATA redirected under the run directory. HKCU snapshot/restoration recorded. Other external writes were not independently monitored."
+  },
+  "remaining_limits": [
+    "No actual gameplay transition was reached, so no runtime opcode-0x0f callback record was observed.",
+    "No record dwords or message context were captured; Iteration850's static optional-field map remains an unvalidated runtime contract.",
+    "The recorded mouse SendInput sequence is not proof of game input consumption. The cause of the missing menu transition is unresolved.",
+    "The callback may be used in gameplay; its zero hit count applies only to this main-menu-only bounded run."
+  ],
+  "next_milestone": "Iteration852 — pivot to the executable start/gameplay-entry interaction blocker. Use the proven menu input/control route only with a screenshot gate that confirms the character-setup screen itself (not a pixel delta). Inspect the visible UI state after every action and stop before any unverified confirmation; once native gameplay is visibly reached, return to the 0x120c6130 capture with the 0x40ad7c positive control and record the callback sample. Do not repeat the same unverified click heuristic or claim callback absence in gameplay.",
+  "state_integrity": {
+    "recorded_at_iteration": 851,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
