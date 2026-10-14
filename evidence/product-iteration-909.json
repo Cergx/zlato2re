@@ -1,0 +1,124 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 909,
+  "date": "2026-10-14",
+  "title": "Crosswalk BT_HERO key zero against live Server table slot zero",
+  "status": "NO_DIRECT_TYPE2_KEY0_TO_CLIENT_PLAYER_JOIN; ROOT_LIST_POINTER_UNOBSERVED",
+  "missing_gameplay_contract": "Does the BT_HERO restore path's actor key zero identify the visible Client player (ID1/Server key1), or another object in indexed world-table slot zero?",
+  "investigation_rationale": "Iteration832 statically recovered BT_HERO root restore key zero and its direct key-to-indexed-world-table lookup, while Iterations811/809 establish current LIFE and independent Client ID1/key1 and ID3/key3 controls. A single screenshot-content-gated disposable slot1 load plus read-only Server memory sample can test whether a live type-2 key-zero entry or type-2 slot-zero actor exists and compare the live controls without inferring identity from LIFE, type order, or coordinates.",
+  "prior_static_contract": {
+    "source": "evidence/product-iteration-832.json",
+    "root_restore": "FUN_1403210c calls FUN_1401e424(stream, 0), which assigns actor+0x04 key 0 via FUN_14021658.",
+    "list_consumer": "FUN_14034e1c passes the unique-list object's actor+0x04 key directly to FUN_14016fcc; that function uses the key as the indexed world-table slot with no +1 conversion.",
+    "list_storage": "The BT_HERO unique-object list is separate from the indexed world table at Server global+0x2564; its runtime contents and pointer identity were not read in this milestone.",
+    "current_life_field": "Type-2 actor+0x14fc is mutable current LIFE; template HP is not used as an instance value."
+  },
+  "runtime_method": {
+    "run": "runs/iteration909-root-identity-retry/",
+    "command": [
+      "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "C:\\re\\zlato2re\\runs\\iteration909-root-identity\\capture_root_identity.py"
+    ],
+    "working_directory": "C:\\re\\zlato2re",
+    "shell": false,
+    "timeout_seconds": 900,
+    "source_observer": "runs/iteration813-attack-trigger/observe_target_transition.py",
+    "source_observer_sha256": "d1c76a49cf9a83f5abdcb4ac8e43a13771dd0ffc373343a5d7f1030147aea158",
+    "load_gate": "Native load-menu screenshot showed the selected slot1 row (19:30 06.02.2025; preview caption 'Случайная встреча', 20:46 11.09.1125); manifest's row1 highlight gate passed. The post-load screenshot was visually inspected and showed the active rendered game scene/HUD, not a menu. No area name is inferred from the unrelated Server points_entrance field.",
+    "sample": "At that same foreground checkpoint, open the uniquely path-matched disposable GoldenLand.exe with PROCESS_QUERY_INFORMATION|PROCESS_VM_READ and read the Server table, actor headers, keys1/3, current LIFE, and Client IDs1/3. No debugger, breakpoint, process write, or target/ground gameplay click.",
+    "field_gate_correction": "The first launched attempt stopped before the memory sample because the wrapper incorrectly treated Server object+0x5f58 as current-area identity and required 'RL_5'; it read length 1 and string '0'. Iteration846 proves this field is the staged points_entrance lookup key consumed by a Server callback, not a current-area identifier. The corrected retry records it as raw staged data only. A separate pre-launch wrapper invocation refused because its synthetic observer path resolved to an existing run directory; corrected by placing the observer's synthetic __file__ under the new retry run directory. Neither failure modified protected inputs; the first launched attempt completed cleanup.",
+    "visual_review": "The corrected root-identity screenshot was inspected inline: outdoor game rendering, sprites, HUD and minimap are present. It is not an inferred pixel-difference-only menu transition."
+  },
+  "runtime_observations": {
+    "same_session_server_world_manager": "0x4123910",
+    "actor_table": {
+      "count": 256,
+      "slots_pointer": "0x412a5a8",
+      "bitmap_pointer": "0x412a9c8",
+      "slot0_occupied": true,
+      "slot0_pointer": "0x10365708",
+      "slot0_vtable": "0x1408f530",
+      "slot0_actor_key": 0,
+      "slot0_flags_plus_0x14": 1296,
+      "slot0_matches_type2_vtable_and_flags": false,
+      "slot0_current_life": null,
+      "type2_actor_key0_matches": [],
+      "type2_actor_key0_match_count": 0
+    },
+    "positive_controls": {
+      "client_id1_to_server_key1": {
+        "server_actor_pointer": "0x104594d8",
+        "server_actor_table_slot": 1,
+        "server_actor_key": 1,
+        "server_current_life": 80,
+        "client_pointer": "0x1098ef50",
+        "client_resource_key": 2249347597
+      },
+      "client_id3_to_server_key3": {
+        "server_actor_pointer": "0x1056b4c8",
+        "server_actor_table_slot": 3,
+        "server_actor_key": 3,
+        "server_current_life": 99,
+        "client_pointer": "0x10990440",
+        "client_resource": "L0.M14_Ghost_Guard",
+        "client_resource_key": 126
+      },
+      "pointer_domains": "Server actor pointers and Client object pointers are separate address-space objects; only the existing numeric ID/key joins are recorded, never pointer identity between modules."
+    },
+    "server_points_entrance_field": {
+      "length_plus_0x5f54": 1,
+      "cstring_plus_0x5f58": "0",
+      "interpretation": "Raw staged lookup-key value only; explicitly not used as the current map name or slot identity."
+    },
+    "screenshot": {
+      "path": "runs/iteration909-root-identity-retry/screenshots/root-identity-checkpoint.png",
+      "sha256": "a09905cf75728c1561c8add61b537d21789d196ff93e2adf9462043c6e9f7875",
+      "dimensions": [1024, 768],
+      "distinct_colors": 2737,
+      "visual_state": "Active rendered gameplay with HUD/minimap; visually inspected after the same-session capture."
+    },
+    "target_input_sent": false,
+    "gameplay_transition_sampled": false
+  },
+  "uncertainty_reduced": [
+    "The live indexed world table's slot zero was occupied by a non-type-2 vtable, and a full bounded slot scan found no type-2 actor with actor+0x04 key zero. Thus this sample contains no direct type-2 root-key-zero actor to join to the observed Client ID1/key1 player or ID3/key3 actor.",
+    "In the same sample, Client ID1 joined numerically to Server type-2 actor key1/slot1 at LIFE 80, and Client ID3 joined numerically to Server type-2 actor key3/slot3 at LIFE 99. These independent controls confirm the table/actor read and distinguish the sampled live IDs from slot zero.",
+    "Server object+0x5f58 is a staged points_entrance string, not a current-area identifier. The value '0' was preserved but not interpreted as the loaded area.",
+    "No direct root-list pointer, root-list member, or Client-visible transform/identity relation was measured. The root-to-visible-player semantic remains unresolved rather than disproven globally."
+  ],
+  "implementation": {
+    "production_gameplay_behavior_added": false,
+    "reason": "The current table contains no type-2 key-zero actor and slot zero is non-type-2, but the BT_HERO unique-list runtime object itself was not sampled and no supported player alias or Server actor registry exists in the portable game. Implementing a key-zero/player mapping would invent semantics."
+  },
+  "verification": {
+    "harness_syntax": "python -m py_compile runs/iteration909-root-identity/capture_root_identity.py passed after the state-gate and path correction.",
+    "screenshot_content": "Inspected step-002-slot1-selected.png, post-load-full-30s.png, and root-identity-checkpoint.png. The save row selection and active game scene/HUD are visible; no gameplay target click was sent.",
+    "native_run": "The corrected runner returned code 0 with status COMPLETED_SLOT1MOVE; root_identity.json reports CAPTURED_NO_TARGET_INPUT. The snapshot used ReadProcessMemory only.",
+    "raw_runner_metadata_limit": "The reused slotload helper's runtime-observation.json retains inherited schema/run_id/iteration fields (iteration 638); the separate pre-run run-manifest.json and the bespoke root-identity.json correctly identify this as Iteration909. Do not use those stale inherited fields as run provenance.",
+    "cleanup": "cleanup.ok=true; owned GoldenLand.exe and DXWnd were terminated; owned_orphans=[]; HKCU restoration errors=[]; disposable work reset returned reset=true, baseline_hashes_match=true, external_writes=false. Protected authoritative_zlato2, authoritative_dxwnd, and legacy_zlato2 before/after signatures were identical; input_integrity=true for all three. No instrumentation remained.",
+    "tests": "No production source changed; no gameplay test was added or run."
+  },
+  "artifacts": [
+    {"path":"runs/iteration909-root-identity-retry/root-identity.json","sha256":"109ee82793d76da5b2d0e1246d0099f631d03cd9007dc85693353fd446390a64"},
+    {"path":"runs/iteration909-root-identity-retry/runtime-observation.json","sha256":"ca5170f04924be32535085f972f6f5eec50fbdd1bc07be68672f8970bec006ec"},
+    {"path":"runs/iteration909-root-identity-retry/run-manifest.json","sha256":"b19b07bcc2e14a4b4d45d6d98a71c3134ae029c7e8db61b064252497222f52ea"},
+    {"path":"runs/iteration909-root-identity-retry/screenshots/root-identity-checkpoint.png","sha256":"a09905cf75728c1561c8add61b537d21789d196ff93e2adf9462043c6e9f7875"},
+    {"path":"runs/iteration909-root-identity-retry/screenshots/step-002-slot1-selected.png","sha256":"974a67b662c44152dc682dfdcfc7574ec81c6e3f5b93b096384015e1a244ce40"},
+    {"path":"runs/iteration909-root-identity/capture_root_identity.py","sha256":"5015da8f809df43af27b0bc6964f10b9930872898a5f4c5d68f4ceb1c0cbf490"},
+    {"path":"runs/iteration909-root-identity/run-manifest.json","sha256":"7de89e77facb4df6d347c9a30a98e83ed8a7f8fe68bfba4e040871ad478507f3"},
+    {"path":"runs/iteration909-root-identity/runtime-observation.json","sha256":"be9734ee2d7088b11b641e6a9651baa84f4fd2a43301109fd6072111e29b64e1"},
+    {"path":"runs/iteration909-root-identity/screenshots/root-identity-checkpoint.png","sha256":"b38bd9870800ee9374037a5f0fa054255fc78eea2a4e061a3d7759fd9efc3d66"}
+  ],
+  "remaining_limits": [
+    "The BT_HERO unique pointer list at Server global+0x26e8 and its member pointers were not captured; equality between the statically restored root and any live object remains unknown.",
+    "A non-type-2 object occupies world slot zero in this sample, but the object's semantics and its relation to the BT_HERO list are not established.",
+    "Client-to-Server joins remain numeric ID/key matches; no pointer equality across modules, party ownership, controlled-player transform, or renderer submission is shown.",
+    "LIFE80 and LIFE99 are one-session instance baselines only. No damage event, LIFE delta, death transition, or attackability is inferred; template HP and coordinate-like +0x604/+0x608 remain irrelevant."
+  ],
+  "next": "Iteration910: From the existing same-session actor-key controls, trace the user-reachable combat input/dispatch route into the conditional FUN_1401bbcc -> FUN_1401ccac LIFE event. Reuse FUN_14055c58/FUN_14019674 evidence; resolve the producer/action and target-key handoff before any bounded screenshot-gated native state transition. Do not use actor+0x604/+0x608 absent concrete dataflow, infer current HP from templates, or inject damage. Implement a supported combat slice if the dataflow closes; otherwise pivot to another playable-spine state consumer.",
+  "state_integrity": {
+    "recorded_at_iteration": 909,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
