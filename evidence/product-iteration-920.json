@@ -1,0 +1,162 @@
+{
+  "iteration": 920,
+  "title": "Native item template kind/flags/quantity-limit initialization recovered and independently verified",
+  "status": "IMPLEMENTATION_ENABLING_TEMPLATE_CONTRACT_RECOVERED; FAREWELL_EXECUTION_NOT_IMPLEMENTED",
+  "missing_gameplay_contract": "Calculate the item template inputs required by Kotar RS_PersonAddItem(Hero,QST_1_0_51,1), especially the native quantity limit, instead of guessing from an opaque item record or injecting captured state.",
+  "why_this_investigation": "Iterations804/806/824/825/826 locate the provider record and generic loader but leave its cap source unresolved. The already-identified provider secondary-slot0 method FUN_0041E450 can connect serialized item bytes to metadata+0x30 directly. Existing independently captured current-item records verify the resulting initialization on reward and money controls without another native run.",
+  "reused_not_new": [
+    "Iteration772 already recovered the complete terminal command order: MainQuest write, item grant, StorylineQuestEnable(road), StageEnable(road,road_1), CloseDialog(0). The 1154-node resource graph was rechecked, not counted as a new contract.",
+    "Iterations804/886 already establish metadata-to-instance initialization and mode-zero insertion gates.",
+    "Iterations885/889 already establish native current-owner reward outcome/visible identity. Iteration893 already closes item-reference-to-numeric-template mapping."
+  ],
+  "recovered_contract": {
+    "loader": "GoldenLand.exe FUN_0041E450",
+    "host_sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+    "resource_path": "items\\data\\%i.itm",
+    "prefix_mapping": "file+8/+12/+16 -> metadata+4/+8/+0x30 -> current-item+8/+12/+0x34",
+    "loader_instructions": "Read version at 0x0041E5B0; seek to offset8 at 0x0041E5BB/0x0041E5C5; successive four-byte reads to record+4 at 0x0041E5E1, record+8 at 0x0041E5FD, record+0x30 at 0x0041E619. Section-mapped Capstone independently verifies the prefix instruction sequence.",
+    "version_scope": "Version4 resources 1019 and812; later version-dependent fields and full tail semantics are outside this claim.",
+    "quantity_limit_not_tail": "The limit comes from file offset0x10, not raw file offset0x30 and not an opaque trailing stat.",
+    "controls": [
+      {
+        "template_id": 1019,
+        "member": "items\\data\\1019.itm",
+        "sha256": "5b36d7723207ffc12f0d5604a59263a74575e69f09e606024a4a60372f7efc43",
+        "serialized_offsets": {
+          "kind": 8,
+          "raw_flags": 12,
+          "quantity_limit": 16
+        },
+        "kind": 25,
+        "raw_flags": 40,
+        "quantity_limit": 1,
+        "independent_stable_native_records": 2,
+        "all_raw_record_fields_match": true
+      },
+      {
+        "template_id": 812,
+        "member": "items\\data\\812.itm",
+        "sha256": "d831bb249685653622299c29e2a99acdc6db3453e70fbc5716c2a645dbd1e091",
+        "serialized_offsets": {
+          "kind": 8,
+          "raw_flags": 12,
+          "quantity_limit": 16
+        },
+        "kind": 18,
+        "raw_flags": 3221225472,
+        "quantity_limit": 100000000,
+        "independent_stable_native_records": 4,
+        "all_raw_record_fields_match": true
+      }
+    ]
+  },
+  "uncertainty_actually_reduced": "The concrete template1019 kind25/raw flags40/quantity limit1 and money812 kind18/raw flags3221225472/limit100000000 are calculable from packaged .itm bytes. All three fields match the independent stable current-item raw records (2 reward,4 money samples). This closes the specific cap-source/value blocker retained in earlier metadata work, not all owner initialization or quest execution.",
+  "integration_decision": {
+    "new_gameplay_behavior": false,
+    "production_files_changed": [],
+    "reason": "The strict runnable dialogue session has no grounded initial current-item Hero owner. The native default restore route uses actor+0x2ab0 to select scripts/inventory/%s.inv, but the actual fresh-start inventory-name input is not recovered here. Seeding owner39/ref812/count1000 from capture would inject state. The full farewell also issues quest-manager commands with unresolved ordinary gameplay drain effects; neither skipping them nor treating pending records as completed quests is justified. No inspector, fabricated inventory, or partially advertised farewell execution was added."
+  },
+  "verification": {
+    "commands": [
+      "python runs/iteration920-farewell-contract/query_graph.py",
+      "python tools/ghidra/run_readonly_project_copy.py --project-name host_action_full --run-id iteration920-item-metadata-loader --address 0x0041E450",
+      "python runs/iteration920-farewell-contract/verify_contract.py"
+    ],
+    "query_checkpoint": {
+      "manifest": "runs\\iteration920-item-metadata-loader\\run-manifest.json",
+      "exit": 0,
+      "verifier": true,
+      "copy_content_unchanged": true,
+      "cleanup_verified": true
+    },
+    "query_log_bytes": 86345,
+    "control_verification": "Raw item objects decoded and hash-checked independently against packaged item prefixes; exact field equality, not display text or count-only checks.",
+    "tests": "No production change, permanent tests or UI/gameplay smoke claimed. Reproducible analysis was executed.",
+    "local_script_failure": "Initial scratch inspect.py shadowed Python stdlib inspect; renamed query_graph.py and rerun successfully. Not native analysis evidence.",
+    "historical_tool_failures": "Original Iteration861 launch cause and historical matcher discrepancy remain UNKNOWN; not reinvestigated."
+  },
+  "safety_cleanup": {
+    "native_game_launched": false,
+    "runtime_input": false,
+    "debugger_or_instrumentation": false,
+    "headless_owned_process_cleanup_verified": true,
+    "disposable_project_per_file_content_unchanged": true,
+    "source_project_integrity": {
+      "scope": "all content files in runner pre-copy source manifest",
+      "per_file_before": {
+        "host_action_full.gpr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "host_action_full.rep/idata/00/00000000.prp": "391047f9ce3537d01917b018df76beaa21bbb958080f307c28b40a50b875d7d8",
+        "host_action_full.rep/idata/00/~00000000.db/db.75.gbf": "bd14cb87643a84625217769ac949abd48fb074bfe51300a0db3db23500017cca",
+        "host_action_full.rep/idata/00/~00000000.db/db.76.gbf": "62ec0b5a337caee0768e5d75ab337ab5f3a934364cf06485d75011e6fbb42ca8",
+        "host_action_full.rep/idata/~index.bak": "82ba417045097072cb3994b71f06e6f1bb00f86dc5805f10faaf1c9bb602f755",
+        "host_action_full.rep/idata/~index.dat": "82ba417045097072cb3994b71f06e6f1bb00f86dc5805f10faaf1c9bb602f755",
+        "host_action_full.rep/project.prp": "eed0dd05d2d3f233dbc78736e92e35739c2d317ce0abf0cbdabc6c74a96fe81c",
+        "host_action_full.rep/user/~index.dat": "afed071b228a87fbbb18d8bf39667792d6912c1d1ad2ea2f4f41dac320db8b2f",
+        "host_action_full.rep/versioned/~index.bak": "afed071b228a87fbbb18d8bf39667792d6912c1d1ad2ea2f4f41dac320db8b2f",
+        "host_action_full.rep/versioned/~index.dat": "afed071b228a87fbbb18d8bf39667792d6912c1d1ad2ea2f4f41dac320db8b2f"
+      },
+      "per_file_after": {
+        "host_action_full.gpr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "host_action_full.rep/idata/00/00000000.prp": "391047f9ce3537d01917b018df76beaa21bbb958080f307c28b40a50b875d7d8",
+        "host_action_full.rep/idata/00/~00000000.db/db.75.gbf": "bd14cb87643a84625217769ac949abd48fb074bfe51300a0db3db23500017cca",
+        "host_action_full.rep/idata/00/~00000000.db/db.76.gbf": "62ec0b5a337caee0768e5d75ab337ab5f3a934364cf06485d75011e6fbb42ca8",
+        "host_action_full.rep/idata/~index.bak": "82ba417045097072cb3994b71f06e6f1bb00f86dc5805f10faaf1c9bb602f755",
+        "host_action_full.rep/idata/~index.dat": "82ba417045097072cb3994b71f06e6f1bb00f86dc5805f10faaf1c9bb602f755",
+        "host_action_full.rep/project.prp": "eed0dd05d2d3f233dbc78736e92e35739c2d317ce0abf0cbdabc6c74a96fe81c",
+        "host_action_full.rep/user/~index.dat": "afed071b228a87fbbb18d8bf39667792d6912c1d1ad2ea2f4f41dac320db8b2f",
+        "host_action_full.rep/versioned/~index.bak": "afed071b228a87fbbb18d8bf39667792d6912c1d1ad2ea2f4f41dac320db8b2f",
+        "host_action_full.rep/versioned/~index.dat": "afed071b228a87fbbb18d8bf39667792d6912c1d1ad2ea2f4f41dac320db8b2f"
+      },
+      "all_recorded_source_content_unchanged": true,
+      "historical_pre_861_equality": "UNKNOWN"
+    },
+    "MCP_backend": "Left untouched; no writable concurrent project access.",
+    "unrelated_changes": "Preserved; stable charter excluded from staging."
+  },
+  "artifacts": {
+    "runs/iteration920-farewell-contract/query_graph.py": {
+      "bytes": 1015,
+      "sha256": "2f3b32b9114f7fc3e6cb310822f71eb9888d90fe60763feb7aaba9728e4e9bcb"
+    },
+    "runs/iteration920-farewell-contract/graph.json": {
+      "bytes": 13704,
+      "sha256": "1427ec86bf4ce2fedb336c9cbe69830f074953aacb8959a0097f21332b461b64"
+    },
+    "runs/iteration920-farewell-contract/verify_contract.py": {
+      "bytes": 4818,
+      "sha256": "fa7c48b5bc223c48f397fb4b72df35b50c562d00c8829372887420948ff91099"
+    },
+    "runs/iteration920-farewell-contract/verification.json": {
+      "bytes": 6189,
+      "sha256": "634c8d3146f5a24927fa2e41ab840ae16be70eed5d07c226f0950149f0277fa5"
+    },
+    "runs/iteration920-item-metadata-loader/run-manifest.json": {
+      "bytes": 6722,
+      "sha256": "46bde7adec229405445fe7d5ff4553cf5a6f06ca4d2c1dd4d060360f6d06d3a6"
+    },
+    "runs/iteration920-item-metadata-loader/query-console.log": {
+      "bytes": 40248,
+      "sha256": "2e1cacd25c5bff867d30ec4432b2df20535e04e139fc968498e144940bf6482a"
+    },
+    "runs/iteration920-item-metadata-loader/query-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runs/iteration920-item-metadata-loader/query-script.log": {
+      "bytes": 3302,
+      "sha256": "daa84f8578904620239fd7778d4b7b46184d962627efb0062f9a1e5e7e4a0e4e"
+    },
+    "runs/iteration920-item-metadata-loader/query-ghidra.log": {
+      "bytes": 42795,
+      "sha256": "27f491b1eac7f0099081a8fa8bc37fcfebb65b7a5b8972261f6064dfe8c565f8"
+    }
+  },
+  "central_evidence_key": "ITERATION920_ITEM_TEMPLATE_INITIALIZATION_PREFIX",
+  "remaining_limits": [
+    "No calculated terminal dialogue/current-item insertion in runnable session.",
+    "Fresh-start Hero owner baseline/resource input, all acquired-state persistence and native quest drain timing/effects remain unresolved.",
+    "No native reward-command writer causality asserted from before/after samples.",
+    "Template HP/current-instance HP and travel trigger handoff are not addressed."
+  ],
+  "next": "Iteration921: keep the coherent farewell execution target; obtain the minimal actual Hero baseline inventory-name/owner initialization input using the existing proven fresh-start read-only observer (actor+0x2ab0 is a concrete known restore input), then use packaged .inv resources and recovered template prefix rather than captured inventory injection. Reuse all completed command/quantity/mode-zero facts. Implement the supported session subset only with explicit quest-drain/persistence limits; if the baseline source cannot be established after two equivalent approaches, pivot to another implementation-ready state transition rather than another metadata inspector."
+}
