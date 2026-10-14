@@ -1,0 +1,63 @@
+{
+  "iteration": 928,
+  "status": "NATIVE_BACKED_MIXED_QUEST_COMMAND_PROJECTION; NATURAL_IVLIS_INVOCATION_UNBOUND",
+  "missing_gameplay_contract": "An eligible real Ivlis quest-completion route: owning person/scene/dialogue resource, entry/state inputs, required preceding command effects, and stage-enable/completion ordering that the existing927 consumer rejected.",
+  "why_this_investigation_can_resolve_it": "Use exact SEF scr_dialog resolution with the existing full-key DialogueResolver and known Kotar control rather than infer ownership from filename. Inspect actual convergent command predecessors to identify necessary effects. Compare actual native StageEnable->QuestComplete->NULL-count->fill bytes with the integrated model to recover the ordered pending transition; do not add another request inspector or invent entry state.",
+  "new_executable_behavior": [
+    "The existing QuestRegistrations.enqueue/consume/DiaryRegistrations.receive pipeline now calculates completion after earlier same-root pending stage enables, whether supplied in one batch or retained across enqueue calls.",
+    "An enabled but previously absent road_5 stage is admitted and closed within the same fill. An already closed stage re-enabled immediately before completion ends closed again. Root start date and membership are retained, end date refreshed, pending cleared and diary receives the calculated result.",
+    "The Native writer's second pass copies the same-root pending snapshot with status1, including previous enable records and just-generated open-child records; it does not merely duplicate only the admitted children. Original pending enables stay status0.",
+    "This is executable command-to-diary behavior integrated in the runnable session's existing deferred-command consumer, NOT a new naturally playable Ivlis completion route. No manual completion button, actor placement, captured-state injection or generic unsupported VM fallback was added."
+  ],
+  "new_recovered_contracts": {
+    "ownership": "Exactly one of261 levels.pak SEF files declares the target scr_dialog through exact path resolution: levels\\single\\l23\\l23.sef, person L2_2.P71_Ivlis, sibling-SDB display name Бессмертный Ивлис, raw position127/186, STAY, tribeL23_ivlis. The owning scene is L23 despite the L2_2 dialogue/person filename. This declares template/resource ownership, not live actor identity or screen geometry.",
+    "entry_initializer": "Exact132-byte levels\\single\\l23\\scripts\\init.scr checks RS_IsPersonExistsI(L23,L2_2.P71_Ivlis) and sets RS_SetUndeadState(...,1) if present. It does not initialize the two target dialogue variables. This is scoped to that exact entry script, not an all-corpus absence.",
+    "real_source_sequence": "All8 packaged completion calls directly follow RS_StageEnable(road,road_5), itself preceded by RS_SetLocationAccess(L21_1,2). Local convergent predecessor links do not prove whole-graph feasibility or permission-gate execution.",
+    "diagnostic_boundary": "The old13009/15196 diagnostic hypothesis fails specifically at command node253, id0x07000008: the current evaluator asks for1 argument while the real command has locationL21_1 and numeric2. These are not observed eligible native dialogue inputs; resolving arity alone would not implement the required world effect.",
+    "location_access_producer": "Section-mapped registry instructions at14042F01 register0x07000008 with exact stringRS_SetLocationAccess/handler14041634. Gate-true body builds reference+_state, checks providerDAT1407F9A0+0x14 lookup against-1, converts integer argument to an unsigned-valued double and forwards char reference/value to provider+0x1C. Receiver mutation, variable lifecycle and global-map eligibility consumer remain unclosed; no travel unlock is claimed.",
+    "mixed_pending": "Actual native14059030 then140591B8 then1405A46C count/fill, without allocator hooks, executes four admitted-root ABI cases. Two existing stages at statuses0/0,0/1,1/1 yield7/5/3 pending records; one admitted road_1 with newly queued road_5 yields5. Fill admits the new stage and closes both; count is non-consuming, root remains unchanged before drain, bitmap clears after fill.",
+    "stage_extras_limit": "Stage writer stack+0x10 is status at record-base+8, not an initialized record+0x10 selector. Native stage template flags/selectors/date extras differed from the model's captured925 subset in these synthetic-stack cases. The code's inaccurate initialized-selector comment and incidental child-selector assertion were removed. Child selector0 is explicitly PORT_ONLY neutral metadata ignored by the diary; full wire/header extras are not claimed."
+  },
+  "uncertainty_reduced": [
+    "Closed exact Ivlis owning-scene/person/dialogue-resource link: L23, not a filename guess.",
+    "Pinpointed the unsupported preceding location-access command and the actual required stage5/completion sequence across all8 source calls.",
+    "Recovered and integrated the pending-stage-enable/completion handoff, including new-stage admission, which927 explicitly rejected.",
+    "Read10 existing native saves: none has current BT_INFO areaL23; only slots1/2 have a visitedL23 record. All selected variables are persisted inputs, not proof of fresh initialization or click-time entry; no saved context was injected into the runnable session."
+  ],
+  "verification": {
+    "before": "The original927 enqueue rejects the decoded stage-enable/completion pair with completion requires an admitted root without same-key pending requests.",
+    "after": "verify_batch.py PASS against4 distinct native byte cases plus the split-enqueue variant of the new-stage case. Compared represented key/status/order, Boolean flags, root prefix/start/end date and closed membership; stage opaque extras excluded explicitly.",
+    "ablation": "Removing cloned-record status conversion gives RED; module binding restored in finally and GREEN re-observed.",
+    "source_query": "resolve_invocation.py PASS:261-SEF exact join, Kotar full-key positive control,1546-node exact target parse, all8 predecessor sequences, diagnostic node253 arity and captured native registry/handler listings.",
+    "tests": "11 quest-registration and10 CScript tests OK; final full suite309 tests OK, wall212.03s. Two new transition/boundary regressions cover re-enable/close and new-stage admission/close. Existing unrelated save/travel floor warnings preserved.",
+    "test_correction": "An initial regression used one36-hour duration and wrongly expected normal date addition. Existing native-backed year0-duration decomposition drops whole decomposed days; corrected the test input to two18-hour ticks, preserving the926 clock contract rather than changing it.",
+    "surface": "Actual changed API pipeline and calculated diary row exercised by the throwaway native differential. No new Tk/native-game UI run was performed or claimed in928."
+  },
+  "research_only": [
+    "SEF ownership, persisted-state snapshots and location-access forwarding are implementation-enabling evidence, not restored interaction/travel.",
+    "The first inline join incorrectly used a person-stem index on a full scr_dialog key and returned zero; it was discarded immediately, replaced by the existing full-key resolver and validated with exact Kotar control. It is not absence evidence.",
+    "The unavailable find judge returned402; literal known-helper searches were used instead. No LSP server was available for enqueue references."
+  ],
+  "fidelity_limits": [
+    "Actual L23 entry, live actor identity, LastPhrase/LastAnswer handoff and runtime L23_IvlisHome_HelpIvlis/L23_Ivlis_povtor values remain unknown.",
+    "Tag2 semantics were already recovered at903, not new evidence here; the strict production evaluator still lacks the full Ivlis path and location-access effect.",
+    "Missing-root and pending-root completion, full88-byte records/opaque stage extras, permission semantics, wire/persistence/native UI scheduling remain unsupported.",
+    "No quest completion via natural player interaction, global-map unlock, travel, actor spawn or full-game completion is claimed."
+  ],
+  "remaining_blocker": "Bind the naturally available L23 Ivlis interaction to native-backed entry/state inputs and apply all required effects, including location-access receiver/global-map semantics, before claiming a whole playable completion route.",
+  "cleanup": "No native game/DXWnd, debugger, foreground/input, Ghidra query/project copy or native instrumentation was created. Native byte emulation used bounded project-local Unicorn and immutable Server bytes; no allocator hooks. Differential restores temporary Python binding in finally; process checks show no GoldenLand/DXWnd rows. No owned process/instrumentation needs termination/restoration. Existing MCP/backend, protected inputs, unrelated edits and original861 historical unknowns preserved.",
+  "supersedes": "The stale client-dialogue ledger794 pure-lookup finding is corrected in place to the927/928 completion-writer contract. Historical927 no-same-key-pending limit remains true for927, replaced in the live928 API/docs. Removed the false production stage-selector initialization claim, without pretending to recover opaque bytes.",
+  "artifacts": [
+    "runs/iteration928-ivlis-invocation/resolve_invocation.py",
+    "runs/iteration928-ivlis-invocation/invocation-analysis.json",
+    "runs/iteration928-ivlis-invocation/native_batch.py",
+    "runs/iteration928-ivlis-invocation/native-batch-manifest.json",
+    "runs/iteration928-ivlis-invocation/native-batch.json",
+    "runs/iteration928-ivlis-invocation/native-batch-manifest-v2.json",
+    "runs/iteration928-ivlis-invocation/native-batch-v2.json",
+    "runs/iteration928-ivlis-invocation/verify_batch.py",
+    "runs/iteration928-ivlis-invocation/batch-verification.json",
+    "runs/iteration928-ivlis-invocation/batch-verification-v2.json",
+    "runs/iteration928-ivlis-invocation/stage-writer-listing.json"
+  ]
+}

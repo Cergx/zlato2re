@@ -61,7 +61,7 @@ FLOORS = {
     'test_dialogue_presentation_sequence.py': 1,
     'test_dialogue_viewer_pages.py': 2,
     'test_quest_progress.py': 4,
-    'test_quest_registration.py': 9,
+    'test_quest_registration.py': 11,
     'test_game_clock.py': 6,
     'test_save_vars.py': 4,
     # Iteration845 replaced obsolete assertions for the previously swapped

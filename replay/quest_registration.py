@@ -3,6 +3,7 @@
 794/803/924 establish enable requests and the count/fill admission lifecycle.
 925 closes registration/Client header delivery; 926 adds enqueue-time dates.
 927 projects the admitted-root RS_QuestComplete writer/consumer transition.
+928 adds completion after pending stage enables, including new-stage admission.
 Opaque bytes, native world/script invocation and persistence are NOT modeled.
 """
 from dataclasses import dataclass, replace
@@ -121,15 +122,20 @@ class QuestRegistrations:
                 raise UnsupportedQuestRegistration('unsupported quest command')
             key = catalog.resolve(command.get('reference'))
             if kind == QUEST_COMPLETE:
-                if key not in admitted or any(r.key == key for r in self.pending + tuple(requests)):
-                    raise UnsupportedQuestRegistration('completion requires an admitted root without same-key pending requests')
+                if key not in admitted:
+                    raise UnsupportedQuestRegistration('completion requires an admitted root')
                 root = admitted[key]
-                # Native writer emits two ordered passes over status0 children;
-                # already nonzero children are skipped. Preserve count/order.
+                preceding = tuple(r for r in self.pending + tuple(requests) if r.key == key)
+                if any(r.child_key == -1 for r in preceding):
+                    raise UnsupportedQuestRegistration('completion with a pending root is unsupported')
                 children = tuple(QuestRequest(key, child, 1, 0xffffffff, root.date_words)
                                  for child in root.children
                                  if child not in root.completed_children)
-                requests.extend(children + children)
+                requests.extend(children)
+                # Native second pass copies the same-root pending snapshot,
+                # including earlier enables, changing only their status to1.
+                snapshot = tuple(r for r in self.pending + tuple(requests) if r.key == key)
+                requests.extend(replace(r, value_word=1) for r in snapshot)
                 requests.append(QuestRequest(
                     key, -1, 1, root.flag_word, root.date_words, date_words))
             elif kind == STORYLINE_ENABLE:
@@ -167,7 +173,7 @@ class QuestRegistrations:
                         request.key, request.value_word, request.flag_word, selector,
                         request.date_words)
             else:
-                selector = 0  # Stage writer explicitly initializes record+0x10.
+                selector = 0  # PORT_ONLY neutral child selector; native template extras are opaque.
                 root = roots[request.key]
                 if request.value_word:
                     if request.child_key not in root.children:

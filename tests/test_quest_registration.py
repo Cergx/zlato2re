@@ -36,8 +36,8 @@ class QuestRegistrationTests(unittest.TestCase):
                           root.flag_word, root.selector), (482, 1, 0, 1, 255))
         self.assertEqual(root.children, (483,))
         self.assertEqual(consumed.notification_count, 0)
-        self.assertEqual([decode_descriptor(note.descriptor) for note in descriptors],
-                         [(482, -1, 0, 1, 255), (482, 483, 0, 1, 0)])
+        self.assertEqual(decode_descriptor(descriptors[0].descriptor), (482, -1, 0, 1, 255))
+        self.assertEqual(decode_descriptor(descriptors[1].descriptor)[:4], (482, 483, 0, 1))
         self.assertEqual(descriptors[0].date_words, self.clock.snapshot()[:3])
         self.assertIsNone(descriptors[1].date_words)
         self.assertEqual(consumed.consume(), (consumed, ()))
@@ -125,7 +125,7 @@ class QuestRegistrationTests(unittest.TestCase):
         self.assertEqual((root.children, root.completed_children), ((483,), (483,)))
         self.assertEqual(len(notes), 1)  # Closed children are not re-notified.
 
-    def test_unadmitted_or_same_key_pending_completion_fails_without_mutation(self):
+    def test_unadmitted_or_pending_root_completion_fails_without_mutation(self):
         complete = ({'command_id': 0x07000000, 'reference': 'road'},)
         empty = QuestRegistrations()
         with self.assertRaises(UnsupportedQuestRegistration):
@@ -134,6 +134,47 @@ class QuestRegistrationTests(unittest.TestCase):
         with self.assertRaises(UnsupportedQuestRegistration):
             queued.enqueue(complete, self.catalog, self.clock)
         self.assertEqual((queued.roots, queued.notification_count), ((), 2))
+
+    def test_pending_reenable_is_closed_again_by_completion_before_fill(self):
+        stage = {'command_id': 0x07000001, 'reference': 'road', 'stage_reference': 'road_5'}
+        complete = {'command_id': 0x07000000, 'reference': 'road'}
+        state, notes = QuestRegistrations().enqueue(
+            self.commands + (stage,), self.catalog, self.clock).consume()
+        diary = DiaryRegistrations().receive(notes)
+        later = self.clock.advance(1_080_000)
+        state, notes = state.enqueue((complete,), self.catalog, later).consume()
+        diary = diary.receive(notes)
+        next_date = later.advance(1_080_000).advance(1_080_000)
+        queued = state.enqueue((stage, complete), self.catalog, next_date)
+        self.assertEqual(queued.roots, state.roots)
+        state, notes = queued.consume()
+        diary = diary.receive(notes)
+        root, = state.roots
+        self.assertEqual(set(root.completed_children), set(root.children))
+        self.assertEqual(set(diary.roots[0].completed_children), set(root.children))
+        self.assertEqual((root.value_word, root.date_words, root.end_date_words),
+                         (1, (1124, 5, 11), (1124, 5, 13)))
+        self.assertEqual(diary.storyline_rows(self.catalog)[0].date_text, '13.05.1124')
+        self.assertEqual(state.notification_count, 0)
+
+    def test_new_stage_is_admitted_and_closed_in_one_completion_fill(self):
+        state, notes = QuestRegistrations().enqueue(
+            self.commands, self.catalog, self.clock).consume()
+        diary = DiaryRegistrations().receive(notes)
+        later = self.clock.advance(1_080_000)
+        batch = ({'command_id': 0x07000001, 'reference': 'road', 'stage_reference': 'road_5'},
+                 {'command_id': 0x07000000, 'reference': 'road'})
+        queued = state.enqueue(batch, self.catalog, later)
+        self.assertEqual(queued.roots[0].children, (483,))
+        state, notes = queued.consume()
+        diary = diary.receive(notes)
+        root, = state.roots
+        self.assertEqual(root.children, (483, 487))
+        self.assertEqual(set(root.completed_children), {483, 487})
+        self.assertEqual(set(diary.roots[0].completed_children), {483, 487})
+        row, = diary.storyline_rows(self.catalog)
+        self.assertEqual((row.partition_word, row.date_text, row.descriptions),
+                         (1, '12.05.1124', (self.catalog.text[483], self.catalog.text[487])))
 
 
 if __name__ == '__main__':

@@ -133,11 +133,11 @@ phrase/reply key sequence; captured records provide only independent
 validation, lifecycle IDs, and screenshot-gated row visibility. The selected
 Hero grant is calculated against the current owner; the selected quest-enable
 registration is also calculated. Full callback payload/native wire parity
-remains unsupported. `RS_QuestComplete` is
-preserved in calculated dialogue output as an ordered deferred request carrying
-its ASCII resource reference (for example, `armor`), but this does not resolve
-the request to a native quest key or mutate quest state. The Tk viewer labels
-such requests as unresolved and explicitly reports that no quest state changed.
+remains unsupported. `RS_QuestComplete` is retained as an ordered deferred
+request carrying its ASCII resource reference. The calculated quest consumer
+now resolves it through the packaged technical SDB and projects admitted-root
+completion, including preceding stage enables. This is not a recovered
+Ivlis/world invocation or a complete quest VM; see the bounded contract below.
 The calculated `0x31B4` result matches the native phrase `0x52` record. Its
 two screenshot-proven reply rows resolve to exact SDB text, but only `0x31B7`
 is selectable. Selecting `0x31B7` and then `0x31C9` calculates the native
@@ -628,35 +628,54 @@ native-code oracle, calendar differential/ablation and actual live/next-day
 journal surfaces are under `runs/iteration926-integration/`. The controlled
 next-day GUI run changes elapsed input only, never quest/date state.
 
-## Admitted-root completion projection (Iteration927)
+## Admitted-root completion projection (Iterations927–928)
 
 The existing deferred-command pipeline accepts `RS_QuestComplete(reference)`
-only for a registered root with no same-key pending requests. Native
+for a registered root, including earlier pending stage enables. A pending
+root request remains unsupported. Native
 `140591B8` is the completion writer, not a pure lookup: it resolves the SDB
 reference, retains root start data and visibility, supplies current end data,
 and queues child/root updates. `14004F14` is the lookup it calls.
 
 Root completion changes the raw status to1; drain calculates selector
 `511 - nonzero-root-count`, projected to one byte at the Client boundary.
-Zero-status children are completed; nonzero children are skipped. The observed
-writer emits two child headers per zero-status child before its root header;
-the projection preserves count/order. Repeated root completion refreshes the
-end date without changing start date or repeating already closed children.
-Missing-root and same-key pending paths fail explicitly in this bounded model;
-the missing-root native emulation reached an unmodeled path, not a proven noop.
-Opaque stage timestamp bytes and other quest commands remain unsupported.
+Zero-status admitted children supply completion records. The writer's second
+pass copies the same-root pending snapshot with status1, including preceding
+stage enables and the just-generated child records; the root header follows.
+An enable for a previously absent stage is therefore admitted by fill and then
+closed by its completion copy. Re-enabling an already closed stage before
+completion also ends closed. The original enable is not changed in place.
+Repeated root completion refreshes end date without changing start date.
+Missing-root and pending-root completion fail explicitly in this bounded model;
+missing-root native emulation reached an unmodeled path, not a proven noop.
+Opaque stage template flags/selectors/date bytes are not full-wire modeled.
+The unused child selector0 is an explicit PORT_ONLY neutral projection, not an
+initialized native-field claim.
 
 Eight exact packaged `RS_QuestComplete(road)` calls are in
 `scripts\dialogs\zlato_czen_1\l2_2.p71_ivlis.d71.age.cs`.
-Filename is not a scene/actor identity join. The actual graph entry currently
-fails on tag2 at1338; diagnostic phrase/reply inputs also exceed supported
-arguments. No native Ivlis state or full-graph invocation is recovered.
-Thus this milestone adds the callable completion effect and diary projection,
-**not a new playable completion route**.
+Iteration928 resolves the exact `scr_dialog` key from
+`levels\single\l23\l23.sef`: declared person `L2_2.P71_Ivlis`, display name
+`Бессмертный Ивлис`, raw position `(127,186)`. This is scene/resource ownership,
+not live actor identity or pixel geometry. All eight completion calls directly
+follow `RS_StageEnable(road,road_5)`, preceded by
+`RS_SetLocationAccess(L21_1,2)`. The diagnostic argument error is specifically
+node253's unsupported two-argument location-access command, not evidence of
+invalid native dialogue input. Its native handler constructs `L21_1_state`
+and forwards an unsigned-valued double to a provider; receiver/global-map
+effects remain unresolved. Tag2 at1338 and actual click-time entry/state
+handoff remain unsupported. No configured save has current areaL23.
+Thus the command-to-diary subset is executable, **not a new playable completion
+route**. No manual completion control or recorded-state injection was added.
 
 `runs/iteration927-completion/verify_completion.py` compares actual native
 writer/drain bytes with the integrated model under synthetic ABI fixtures and
 resource-backed references. Its real-node argument extraction is explicitly
 not graph execution. The GUI smoke uses a controlled command input to observe
 the actual renderer; it is not natural gameplay or a new production control.
-Evidence: `evidence/product-iteration-927.json`.
+Iteration928's `runs/iteration928-ivlis-invocation/verify_batch.py` additionally
+compares the real decoded stage-enable/completion pair against four native
+writer/drain cases, including new-stage admission, and a rejecting status-copy
+ablation. Stage opaque extras are explicitly outside that differential.
+Evidence: `evidence/product-iteration-927.json` and
+`evidence/product-iteration-928.json`.
