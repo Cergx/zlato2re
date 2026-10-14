@@ -435,6 +435,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         dialogue_script_nodes = _kotar_script_nodes(scripts_pak)
         dialogue_anchor_records = _kotar_native_anchor_records(dialogue_pages)
     current_inventory = None
+    current_quests = None
+    quest_catalog = None
+    current_diary = None
     items_pak = None
     if dialogue_pages and not port_only_mode:
         from inventory import initialize_fresh_hero_inventory
@@ -446,6 +449,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         current_inventory = initialize_fresh_hero_inventory(
             scripts_pak, sdb_pak, items_pak,
             world_level=0, rng_seed=1)
+        from quest_registration import (DiaryRegistrations, QuestCatalog,
+                                        QuestRegistrations)
+        quest_catalog = QuestCatalog.from_pak(sdb_pak)
+        # Fresh registration projection, matching the native pre-farewell
+        # empty-map control. This is not a saved BT_DIARY restore.
+        current_quests = QuestRegistrations()
+        current_diary = DiaryRegistrations()
     audio_backend = None
     audio_backend_error = None
     if dialogue_pages:
@@ -476,7 +486,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'scene_changed': False, 'travel_status': None,
         'inventory_visible': False, 'inventory_panel': None,
         'current_inventory': current_inventory,
-        'script_state': {}, 'pending_quest_commands': (),
+        'script_state': {}, 'current_quests': current_quests,
+        'current_diary': current_diary,
+        'quest_window': None, 'quest_body': None,
         'calculated_close_requested': False,
         'saved_wallet': None, 'saved_wallet_slot': None,
         'saved_hero_root_state': None,
@@ -566,8 +578,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                   'independent Type12 records. CScript state writes are local '
                   'calculations. OGG playback is a PORT_ONLY DARE route; native '
                   'command handoff, mixing, and spatial parameters remain '
-                  'unresolved. The 0x3583 branch calculates its state write '
-                  'and item grant; quest drain and native close handoff remain unknown.'),
+                  'unresolved. The 0x3583 branch calculates its state write, '
+                  'item grant and quest registration. Native close timing, '
+                  'quest dating/completion and persistence remain unsupported.'),
             wraplength=max(260, frame_width))
         dialogue_notice_label.pack()
     static_hud_notice = None
@@ -606,7 +619,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             'References/amounts: %s.\n'
             'Native-backed fill/grant; PORT_ONLY seed1/zero-reset bootstrap.\n'
             'Native RNG sequence, visible actor identity, item actions, '
-            'quest drain and persistence remain unsupported.\n'
+            'quest dating/completion and persistence remain unsupported.\n'
             % (current.money, len(current.items),
                ', '.join('%d/%d' % (item.item_reference, item.amount)
                          for item in current.items)) if current is not None else '')
@@ -1013,6 +1026,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             ]
             state['scene_changed'] = True
             state['current_inventory'] = None
+            disable_quest_session()
             state['port_only_active'] = False
             state['port_only_speaker'] = None
             state['travel_status'] = (
@@ -1632,12 +1646,90 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 deferred_command_label.pack_forget()
         refresh()
 
+    def update_quest_journal():
+        body = state['quest_body']
+        if body is None:
+            return
+        rows = state['current_diary'].storyline_rows(quest_catalog)
+        text = '\n\n'.join(
+            '%s\n%s' % (row.title, '\n'.join(row.descriptions))
+            for row in rows)
+        body.configure(state='normal')
+        body.delete('1.0', 'end')
+        body.insert('1.0', text or 'No registered storyline quests in this session.')
+        body.configure(state='disabled')
+
+    def close_quest_journal():
+        window = state['quest_window']
+        if window is not None:
+            window.destroy()
+        state['quest_window'] = None
+        state['quest_body'] = None
+
+    def disable_quest_session():
+        close_quest_journal()
+        state['current_quests'] = None
+        state['current_diary'] = None
+        if quest_button is not None:
+            quest_button.configure(
+                text='Quest restore/scene handoff unsupported', state='disabled')
+
+    def open_quest_journal():
+        if state['current_quests'] is None:
+            return
+        window = state['quest_window']
+        if window is not None:
+            window.deiconify()
+            window.lift()
+            return
+        window = tkinter.Toplevel(root)
+        window.title('Storyline journal — calculated registrations')
+        tkinter.Label(
+            window,
+            text=('Calculated session registration and keyed SDB text, not '
+                  'captured playback. Dates are omitted: native clock/date '
+                  'progression is not restored. Raw partition/visibility '
+                  'flags do not establish completion. No save/load parity. '
+                  'Window layout and event-turn scheduling are PORT_ONLY.'),
+            justify='left', wraplength=750).pack(padx=10, pady=8)
+        body = tkinter.Text(window, width=90, height=12, wrap='word')
+        body.pack(padx=10, pady=8)
+        state['quest_window'] = window
+        state['quest_body'] = body
+        tkinter.Button(
+            window, text='Close journal', command=close_quest_journal).pack(pady=8)
+        window.protocol('WM_DELETE_WINDOW', close_quest_journal)
+        update_quest_journal()
+
+    def pull_quest_registrations():
+        if state['done'] or state['current_quests'] is None:
+            return
+        quests = state['current_quests']
+        # Separate non-consuming count and consuming fill, as in native
+        # ordinary processing. Only the registration projection is modeled.
+        count = quests.notification_count
+        if not count:
+            return
+        state['current_quests'], descriptors = quests.consume()
+        state['current_diary'] = state['current_diary'].receive(descriptors)
+        update_quest_journal()
+        if deferred_command_label is not None:
+            keys = ', '.join(str(row.key) for row in
+                             state['current_diary'].storyline_rows(quest_catalog))
+            deferred_command_label.configure(text=(
+                'Calculated MainQuest=%g and item grant; registered quest key(s): %s. '
+                '%d enable requests consumed; pending=0. Dates, completion, '
+                'persistence and native close timing remain unsupported.'
+                % (state['script_state']['L1_Svetlograd_s1_MainQuest'], keys, count)))
+
     def receive_calculated_close(calculated):
         # The script/flag request is calculated. Hiding the local page is a
         # PORT_ONLY presentation action, not a reconstructed Type12 packet.
+        queued_quests = state['current_quests'].enqueue(
+            calculated['deferred_commands'], quest_catalog)
         state['current_inventory'] = calculated['current_inventory']
         state['script_state'] = calculated['script_state']
-        state['pending_quest_commands'] += calculated['deferred_commands']
+        state['current_quests'] = queued_quests
         state['calculated_close_requested'] = True
         clear_dialogue_choice_buttons()
         state['dialogue_index'] = None
@@ -1649,20 +1741,18 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 text='Kotar reopening after the handoff is unsupported',
                 state='disabled')
         if deferred_command_label is not None:
-            requests = ', '.join(
-                command['reference'] + (
-                    '/' + command['stage_reference']
-                    if 'stage_reference' in command else '')
-                for command in state['pending_quest_commands'])
             deferred_command_label.configure(text=(
-                'Calculated MainQuest=%g and item grant. Pending quest requests: %s. '
-                'No quest drain or persistence. Calculated close request; '
-                'local page hiding is PORT_ONLY, native Type12 handoff unresolved.'
-                % (state['script_state']['L1_Svetlograd_s1_MainQuest'], requests)))
+                'Calculated MainQuest=%g and item grant. Quest requests queued: %d. '
+                'Calculated close request; local hiding and event-turn scheduling '
+                'are PORT_ONLY, native Type12 handoff unresolved.'
+                % (state['script_state']['L1_Svetlograd_s1_MainQuest'],
+                   queued_quests.notification_count)))
             deferred_command_label.pack(before=label)
         if state['inventory_visible']:
             inventory_status_label.configure(text=inventory_caption())
         refresh()
+        # Do not drain within the VM or merely by opening the journal.
+        root.after_idle(pull_quest_registrations)
 
     def show_kotar_page():
         if (not dialogue_pages or state['scene_changed']
@@ -1762,6 +1852,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         ]
         state['scene_changed'] = True
         state['current_inventory'] = None
+        disable_quest_session()
         if scene.entry_point is None:
             state['travel_status'] = (
                 'PORT_ONLY: loaded packaged destination %s from %s; native '
@@ -1977,8 +2068,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             kotar_notice_label = tkinter.Label(
                 root,
                 text='Kotar state writes and the selected Hero item grant are '
-                'calculated. Quest requests remain pending; native drain, '
-                'variable readback and close-record handoff are unsupported.',
+                'calculated. Quest registration is consumed on the next port '
+                'event turn; native dating/completion and close timing are unsupported.',
                 wraplength=max(260, frame_width))
             kotar_notice_label.pack()
     spell_button = tkinter.Button(
@@ -1992,6 +2083,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         inventory_button.pack(before=label)
     else:
         inventory_button.pack()
+    quest_button = None
+    if current_quests is not None:
+        quest_button = tkinter.Button(
+            root, text='Open storyline journal (calculated registrations)',
+            command=open_quest_journal)
+        quest_button.pack(before=label)
     saved_owner_items_button = tkinter.Button(
         root, text='Show saved owner-item records (READ_ONLY)',
         command=open_saved_owner_items, state='disabled')

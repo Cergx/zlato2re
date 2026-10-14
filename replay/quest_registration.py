@@ -1,0 +1,173 @@
+"""Calculated storyline/stage registration, not a native packet clone.
+
+794/803/924 establish enable requests and the count/fill admission lifecycle.
+925 closes the host descriptor -> Client diary visibility/key handoff. This
+model projects only registration keys, raw flag words and order selectors.
+Callback timestamps, opaque bytes, completion and persistence are NOT modeled.
+"""
+from dataclasses import dataclass, replace
+
+from sdb_text import walk_sdb
+
+STORYLINE_ENABLE = 0x07000004
+STAGE_ENABLE = 0x07000001
+
+
+class UnsupportedQuestRegistration(ValueError):
+    pass
+
+
+@dataclass(frozen=True)
+class QuestCatalog:
+    references: dict[str, int]
+    text: dict[int, str]
+
+    @classmethod
+    def from_pak(cls, pak):
+        technical = walk_sdb(pak.read(r'sdb\diary\single_quest_tech.sdb'))
+        localized = walk_sdb(pak.read(r'sdb\diary\single_quest_lit.sdb'))
+        references = {text.rstrip('\0'): key for key, text in technical}
+        text = {key: value.rstrip('\0') for key, value in localized}
+        if len(references) != len(technical) or len(text) != len(localized):
+            raise ValueError('duplicate quest technical name or localized key')
+        return cls(references, text)
+
+    def resolve(self, name):
+        try:
+            key = self.references[name]
+        except (KeyError, TypeError) as error:
+            raise UnsupportedQuestRegistration('unknown quest reference') from error
+        if not 0 <= key < 0x7ff or key not in self.text:
+            raise UnsupportedQuestRegistration('quest key cannot be projected to diary')
+        return key
+
+
+@dataclass(frozen=True)
+class EnableRequest:
+    key: int
+    child_key: int  # -1 is the native root sentinel.
+    value_word: int
+    flag_word: int
+
+
+@dataclass(frozen=True)
+class RegisteredQuest:
+    key: int
+    value_word: int
+    flag_word: int
+    selector: int
+    children: tuple[int, ...] = ()
+
+
+@dataclass(frozen=True)
+class DiaryRow:
+    key: int
+    title: str
+    descriptions: tuple[str, ...]
+    partition_word: int
+
+
+def project_descriptor(key, child_key, value_word, flag_word, selector):
+    """The exact host packed header, NOT a complete command0x16 packet."""
+    return ((key & 0x7ff) | ((child_key & 0x7ff) << 11)
+            | ((selector & 0xff) << 22)
+            | (int(bool(value_word)) << 31)
+            | (int(bool(flag_word)) << 30))
+
+
+def decode_descriptor(descriptor):
+    """Host 0x411980's five-field projection; no fabricated trailing bytes."""
+    child = (descriptor >> 11) & 0x7ff
+    return (descriptor & 0x7ff, -1 if child == 0x7ff else child,
+            (descriptor >> 31) & 1, (descriptor >> 30) & 1,
+            (descriptor >> 22) & 0xff)
+
+
+@dataclass(frozen=True)
+class QuestRegistrations:
+    roots: tuple[RegisteredQuest, ...] = ()
+    pending: tuple[EnableRequest, ...] = ()
+
+    @property
+    def notification_count(self):
+        # Native NULL-buffer query counts occupied requests, not capacity.
+        return len(self.pending)
+
+    def enqueue(self, commands, catalog):
+        requests = []
+        known = {root.key for root in self.roots}
+        known.update(request.key for request in self.pending
+                     if request.child_key == -1)
+        for command in commands:
+            kind = command.get('command_id')
+            if kind not in (STORYLINE_ENABLE, STAGE_ENABLE):
+                raise UnsupportedQuestRegistration('unsupported quest command')
+            key = catalog.resolve(command.get('reference'))
+            if kind == STORYLINE_ENABLE:
+                # Existing-root enable export leaves an opaque selector in the
+                # native output. Do not guess it from the stored root ordinal.
+                if key in known or len(known) >= 256:
+                    raise UnsupportedQuestRegistration('existing/full root enable export is unsupported')
+                known.add(key)
+                requests.append(EnableRequest(key, -1, 0, 1))
+            else:
+                child = catalog.resolve(command.get('stage_reference'))
+                if key not in known:
+                    raise UnsupportedQuestRegistration('stage requires an admitted or queued root')
+                requests.append(EnableRequest(key, child, 0, 0xffffffff))
+        return replace(self, pending=self.pending + tuple(requests))
+
+    def consume(self):
+        """The supported buffer-fill registration projection, atomically."""
+        roots = {root.key: root for root in self.roots}
+        descriptors = []
+        for request in self.pending:
+            if request.child_key == -1:
+                selector = 0xff - len(roots)
+                roots[request.key] = RegisteredQuest(
+                    request.key, request.value_word, request.flag_word, selector)
+            else:
+                selector = 0  # Stage writer explicitly initializes record+0x10.
+                root = roots[request.key]
+                if request.child_key not in root.children:
+                    if len(root.children) >= 15:
+                        raise UnsupportedQuestRegistration('fixed native root block capacity exceeded')
+                    roots[request.key] = replace(
+                        root, children=root.children + (request.child_key,))
+            descriptors.append(project_descriptor(
+                request.key, request.child_key, request.value_word,
+                request.flag_word, selector))
+        return QuestRegistrations(tuple(roots.values()), ()), tuple(descriptors)
+
+
+@dataclass(frozen=True)
+class DiaryRegistrations:
+    """Client-side header projection received from calculated notifications."""
+    roots: tuple[RegisteredQuest, ...] = ()
+
+    def receive(self, descriptors):
+        roots = {root.key: root for root in self.roots}
+        for descriptor in descriptors:
+            key, child, value, flag, selector = decode_descriptor(descriptor)
+            if child == -1:
+                if key in roots:
+                    raise UnsupportedQuestRegistration('diary root update metadata is unsupported')
+                roots[key] = RegisteredQuest(key, value, flag, selector)
+            else:
+                if key not in roots:
+                    raise UnsupportedQuestRegistration('child-first diary delivery is unsupported')
+                root = roots[key]
+                if child not in root.children:
+                    roots[key] = replace(root, children=root.children + (child,))
+        return DiaryRegistrations(tuple(roots.values()))
+
+    def storyline_rows(self, catalog):
+        rows = []
+        for root in self.roots:
+            # These are decoded native header fields, not semantic labels.
+            if root.flag_word:
+                rows.append(DiaryRow(
+                    root.key, catalog.text[root.key],
+                    tuple(catalog.text[child] for child in root.children),
+                    root.value_word))
+        return tuple(rows)

@@ -215,7 +215,6 @@ def evaluate_supported_dialogue(nodes, initial_state):
                     request = {
                         'command_id': command,
                         'reference': _string(arg, 'quest'),
-                        'effect': 'UNRESOLVED_NATIVE_QUEST_EFFECT',
                     }
                     if command == RS_STAGE_ENABLE:
                         request['stage_reference'] = _string(arguments[1], 'stage')

@@ -51,8 +51,10 @@ again matching the paired native record and visible reply row.
 The native capture then proves selection of visible row `0x3583` reaches a
 renderable world frame and paired Type12 record ID 7 with zero phrase/replies.
 The `0x3583` choice now evaluates the packaged terminal branch: local main-quest
-flag write, current-owner item grant, retained storyline/stage requests and a
-close request. Local page hiding is PORT_ONLY; no native Type12 record is generated.
+flag write, current-owner item grant, queued storyline/stage requests and a
+close request. The next port event turn consumes the supported registration
+projection; see the journal section below. Local hiding is PORT_ONLY; no
+native Type12 close record is generated.
 Stage-3 `0x3AAD` is displayed
 as plain text, never a button. The captured name “Вертас” remains a fixture
 substitution, not player-identity proof. Altered keys, unanchored outputs,
@@ -63,8 +65,9 @@ The Client dispatcher passes each type-12 reply identifier to the row
 renderer, which retains it. That static dataflow, the observed `0x31AD`
 branch, and the staged native selections do not establish the hidden click
 callback, outgoing submission, or native state update. The port maps explicit
-button IDs directly to CScript `LastAnswer` for the two calculated edges;
-native CScript state-write and quest effects remain unsupported.
+button IDs directly to CScript `LastAnswer`. The bounded local flag, item grant
+and quest registration are calculated; native input/writeback and general
+quest semantics remain unsupported.
 
 Captured incoming pages pass through `interaction.DialoguePresentation`.
 Within this one presentation scope, an unchanged record ID updates the cache
@@ -78,10 +81,10 @@ replies takes the content path; zero phrase / nonzero replies is known not to
 clear but its content semantics remain unsupported. The portable state marks
 that case unsupported and retains its last supported display, not native parity.
 The native Server-to-Client D_PlaySound handoff, audio mixing/spatial parameters,
-linked-object cleanup, general Server VM execution, native player/quest/save
-state readback, and world-side state application remain unimplemented. One
-compiled dialogue reference can now start a PORT_ONLY DARE OGG stream; see
-below.
+linked-object cleanup, general Server VM execution, full player/quest/save
+state reconstruction, and world-side effects outside the bounded calculated
+subset remain unimplemented. One compiled dialogue reference can start a
+PORT_ONLY DARE OGG stream; see below.
 
 ### Bounded compiled CScript dialogue execution
 
@@ -128,8 +131,9 @@ Generated keys and SDB text are independent of native type-12 content. Each
 calculated output is matched to exactly one native record by its complete raw
 phrase/reply key sequence; captured records provide only independent
 validation, lifecycle IDs, and screenshot-gated row visibility. The selected
-Hero grant is calculated against the current owner; native quest drain remains
-unsupported. `RS_QuestComplete` is
+Hero grant is calculated against the current owner; the selected quest-enable
+registration is also calculated. Full callback payload/native wire parity
+remains unsupported. `RS_QuestComplete` is
 preserved in calculated dialogue output as an ordered deferred request carrying
 its ASCII resource reference (for example, `armor`), but this does not resolve
 the request to a native quest key or mutate quest state. The Tk viewer labels
@@ -558,13 +562,46 @@ This matches retained native output from Iterations885/889, not an observed
 instruction-level causal trace.
 
 The session commits validated effects together; native failure/rollback policy
-is not claimed. Quest requests stay pending, not completed or enabled quests.
+was not claimed. Iteration923 retained quest requests; Iteration925 consumes the
+supported registration projection described below, without completion semantics.
 Local dialogue hiding is PORT_ONLY: the native close-flag consumer, generated
 Type12 record and timing remain unknown. Reopening after this handoff is disabled
 rather than resetting state and granting again. Native item actions, modifiers,
-quest drain and save/load persistence remain unsupported. Seed1/reset0 and
+quest dating/completion and save/load persistence remain unsupported. Seed1/reset0 and
 visible-player identity retain the Iteration922 limits. Verification exercises
 the real Tk controls, compares retained raw native records and proves that
 ablating the grant fails the owner-count regression.
 Evidence: `evidence/product-iteration-923.json`; artifacts under
 `runs/iteration923-farewell/`.
+
+## Calculated quest registration and partial storyline journal
+
+The actual `0x3583` farewell now queues the graph's `RS_StorylineQuestEnable`
+and `RS_StageEnable` requests into `quest_registration.QuestRegistrations`.
+References resolve through packaged `single_quest_tech.sdb`; there are no
+captured quest keys, records or journal rows as calculated inputs.
+
+A count query leaves requests untouched. The next port UI event turn consumes
+the supported root/child admission projection. For the packaged Kotar path,
+root482 gains child483 and pending count changes2→0, matching the independent
+Iteration924 native before/query/fill/post-state observation. The native host
+descriptor's sentinel, boolean flag and byte-selector rules are calculated;
+Iteration925 closes command0x16's decoder-to-Client diary callback link.
+
+“Open storyline journal (calculated registrations)” initially shows an empty
+fresh-session registry. After the farewell it displays the resource-resolved
+title and registered child description. Opening the window does not create or
+consume quests; a window already open updates when registration is consumed.
+The existing item grant and local MainQuest write remain intact.
+
+This is **registration, not complete quest execution**. Raw partition/visibility
+words are not relabeled active/completed. Native clock/date progression,
+completion commands, full wire records and persistence remain unsupported;
+dates are deliberately omitted, not fabricated or copied from a capture.
+Existing-root storyline re-enable export and child-without-root input fail
+explicitly. Layout and event-turn scheduling are PORT_ONLY. Resource-only
+scene switches disable this session rather than imply saved/travel restoration.
+
+Evidence: `evidence/product-iteration-925.json`; native differential, rejecting
+registration ablation and actual Tk before/after surfaces are under
+`runs/iteration925-quest-integration/`.

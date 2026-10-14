@@ -158,10 +158,10 @@ class TestKotarCscriptSubset(unittest.TestCase):
         self.assertEqual(after.rng_state_after_fill, before.rng_state_after_fill)
         self.assertEqual([
             (command['command_id'], command['reference'],
-             command.get('stage_reference'), command['effect'])
+             command.get('stage_reference'))
             for command in terminal['deferred_commands']], [
-                (0x07000004, 'road', None, 'UNRESOLVED_NATIVE_QUEST_EFFECT'),
-                (0x07000001, 'road', 'road_1', 'UNRESOLVED_NATIVE_QUEST_EFFECT')])
+                (0x07000004, 'road', None),
+                (0x07000001, 'road', 'road_1')])
         self.assertNotIn('quest_state', terminal['script_state'])
     def test_unoffered_user_reply_is_rejected(self):
         stage1 = _calculated_kotar_page(

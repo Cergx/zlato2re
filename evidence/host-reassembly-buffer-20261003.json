@@ -1827,9 +1827,9 @@
           "leaf": "0x411980",
           "status": "PROVEN_STATIC - a THIRD array kind",
           "definition": "an array whose element is one wire word decoded into several bit-packed fields, rather than a stream of scalars",
-          "element_layout_bits": "0-10 value / 11-21 sentinel-coded / 22-29 signed byte / 30 reserved / 31 flag",
+          "element_layout_bits": "0-10 root key / 11-21 child key or 0x7FF root sentinel / 22-29 unsigned byte selector / 30 visibility input / 31 partition input",
           "bound": "stream-controlled: cmp edi, eax at 0x411A99",
-          "sentinel": "cmp ecx, -1 at 0x411A87 terminates the loop"
+          "sentinel": "CORRECTED Iteration925: cmp ecx,-1 at0x411A87 selects root-only trailing fields; it does not terminate the counted array."
         },
         "ARRAY_SERVER": {
           "count": 3,
@@ -2103,34 +2103,34 @@
           "0x411A15  and edx, 0x7FF           ; bits 0-10   -> field A, always valid",
           "0x411A20  sar ecx, 0xB             ; arithmetic shift right by 11",
           "0x411A23  and ecx, 0x7FF           ; bits 11-21  -> field B",
-          "0x411A29  cmp ecx, 0x7FF           ; ESCAPE SENTINEL: if all ten bits are set, B is not a value",
-          "0x411A31  mov [ebx+4], 0xFFFFFFFF  ; -> B = -1 (a 'none' marker)",
-          "0x411A3F  mov [ebx+4], ecx         ; otherwise B = the 10-bit field",
+          "0x411A29  cmp ecx, 0x7FF           ; all ELEVEN bits set selects the root sentinel",
+          "0x411A31  mov [ebx+4], 0xFFFFFFFF  ; -> root sentinel -1",
+          "0x411A3F  mov [ebx+4], ecx         ; otherwise the eleven-bit child key",
           "0x411A44  sar edx, 0x16            ; arithmetic shift right by 22",
-          "0x411A47  movzx edx, dl            ; bits 22-31, sign-extended via the SAR -> field C (signed byte)",
+          "0x411A47  movzx edx, dl            ; ZERO-extends bits22-29 -> unsigned byte selector",
           "0x411A4D  test eax, 0x80000000     ; tests BIT 31 specifically",
-          "0x411A54  mov [ebx+8], 1           ; -> a boolean flag, taken from the top bit"
+          "0x411A54  mov [ebx+8], 1           ; normalized partition input; bit30 similarly sets [ebx+0xC] at0x411A6B"
         ],
-        "reading": "bit 31 becomes a boolean flag, bits 22-29 become a signed byte (extracted by an arithmetic shift so the sign in bit 29 survives), bits 11-21 become an 11-bit value whose all-ones pattern 0x7FF is a reserved null code stored as -1, and bits 0-10 are the plain value. Bit 30 is not consumed by any instruction seen.",
-        "significance": "this is a FOURTH record shape alongside FIXED, ARRAY_CONSTANT and ARRAY_SERVER: bit-packed fields inside a single wire word. A reimplementation reading type 22 as a flat u32 would lose the flag, the signed byte and the -1 sentinel.",
+        "reading": "CORRECTED Iteration925: bits0-10 root key; bits11-21 child key or root sentinel0x7FF -> -1; bits22-29 unsigned byte selector (MOVZX); bits30/31 normalized boolean inputs to record+0xC/+8. Direct instructions0x411A64..0x411A7F establish bit30; it is not reserved.",
+        "significance": "Counted bit-packed headers feed the actual Client diary callback. Preserve both flags, the unsigned selector and root sentinel; timestamp/trailing fields are separately conditional.",
         "not_proven": [
-          "what the four decoded fields mean",
+          "high-level active/completed semantics of the raw partition/visibility flags",
           "whether other messages use the same 11-bit/flag layout"
         ],
         "bit_layout_CORRECTED": {
-          "status": "PROVEN_STATIC - an earlier table of this node double-assigned bit 31",
-          "error": "'bits 22-31 signed byte' plus 'bit 31 flag' overlapped. `sar edx, 0x16` followed by `movzx edx, dl` keeps only the low 8 bits of the shifted value, i.e. bits 22-29, and the ARITHMETIC shift places the sign in bit 29.",
+          "status": "PROVEN_STATIC - Iteration925 supersedes the earlier signed-byte and missing-bit30 claims",
+          "error": "SUPERSEDED: the previous reading retained SAR sign through MOVZX and omitted the bit30 test. MOVZX zero-extends DL, and native0x411A64 tests bit30 and writes record+0xC.",
           "correct_layout": {
             "bits 0-10": "plain value - `and edx, 0x7FF`",
             "bits 11-21": "11-bit value - `sar ecx, 0xB` + `and ecx, 0x7FF`; `cmp ecx, 0x7FF` escape stores -1",
-            "bits 22-29": "SIGNED 8-bit - `sar edx, 0x16` then `movzx edx, dl`; sign comes from bit 29",
-            "bit 30": "NOT ASSIGNED by any observed instruction - reserved or unused",
+            "bits 22-29": "UNSIGNED 8-bit selector - SAR then MOVZX DL zero-extends to0..255",
+            "bit 30": "boolean flag -> record+0xC, using test0x40000000 at0x411A64",
             "bit 31": "boolean flag - `test eax, 0x80000000`"
           },
-          "reimplementation_consequence": "slice 0-10, 11-21, 22-29, then handle bit 31 as a flag and LEAVE BIT 30 ALONE. Reading bits 22-31 as the signed byte would fold the flag bit into the value's sign and mis-handle bit 30.",
-          "total_bits_accounted": "11 + 11 + 8 + 1 = 31 of 32; bit 30 is the single unassigned bit"
+          "reimplementation_consequence": "Decode root/child keys, unsigned selector and BOTH normalized flags; do not infer completion labels or fabricate conditional clock fields.",
+          "total_bits_accounted": "11 + 11 + 8 + 1 + 1 = 32 of 32"
         },
-        "why_it_is_an_ARRAY_of_bitpacked_words": "this leaf has a back-edge `cmp edi, eax / jb 0x411A07`, so the single u32 read is executed N times - it is an array whose ELEMENT is a bit-packed word, not a scalar record. The bound is stream-controlled (`cmp edi, eax`), with `cmp ecx, -1` at 0x411A87 as a terminate-sentinel read. The `cmp ecx, 0x7FF` is an in-element escape test, NOT the loop bound.",
+        "why_it_is_an_ARRAY_of_bitpacked_words": "The back-edge cmp edi,eax / jb0x411A07 reads a descriptor per counted record. Bound is stream-controlled. The child-key0x7FF escape becomes root sentinel-1 and selects conditional root fields; cmp ecx,-1 does NOT terminate the array.",
         "kind": "ARRAY_BITPACKED"
       },
       "ARRAY_kinds_three": {
@@ -2294,9 +2294,10 @@
       },
       "singleton_0x46D858_scope": {
         "status": "PROVEN_STATIC - Client object identity resolved through the indirect GetClientAPI output-block write",
-        "CORRECTION": "an earlier revision described 0x46D858 as 'the common sink for EVERY decoded message type' on the strength of seven observed vtable slots. That is wrong: counting the leaves that actually reference the global gives 17 of 24, not 24.",
+        "CORRECTION": "SUPERSEDED historical common-sink/leaf-count summary: seven observed vtable slots did not establish every decoded message's sink. Iteration925 additionally refutes the negative type22 classification: native command0x16's decoder reads 0x46D858 at 0x00411AAB and calls its +0x84 slot at 0x00411AB5. Previous aggregate counts are not a current callback-closure census.",
         "not_referencing": {
-          "count": 14,
+          "status": "Historical remaining list, not revalidated here as a downstream callback-closure negative. Type22 removed by the direct Iteration925 instruction proof.",
+          "count": 13,
           "types": [
             2,
             5,
@@ -2306,14 +2307,13 @@
             18,
             19,
             21,
-            22,
             23,
             24,
             30,
             31,
             32
           ],
-          "reading": "these write straight into object fields (e.g. [esi + 0x2354]/[esi + 0x2358]/[esi + 0x2360] in type 7) instead of calling the singleton"
+          "reading": "Remaining historical classifications are retained for provenance, not asserted as absence of downstream global calls. The type22 decoder-to-Client diary link is now closed in ITERATION925_CALCULATED_QUEST_REGISTRATION_AND_DIARY."
         },
         "correct_statement": "0x46D858 is the Client global object pointer exported into GoldenLand GetClientAPI output block +0x18. Its object vptr is 0x121332A0. Type 12 uses slot +0xB4, statically resolved here to 0x120C706C.",
         "initialization": {
@@ -3942,7 +3942,7 @@
     "why": "the validator's lesson-loss guard compares the working state file against git HEAD. Once a lossy edit is COMMITTED, HEAD itself contains the loss and the comparison passes forever. These counters are the independent anchor: they live in the evidence file, only ever increase, and the validator requires the state file to meet or exceed them.",
     "state_max_lesson": 133,
     "state_lesson_count": 132,
-    "recorded_at_iteration": 924,
+    "recorded_at_iteration": 925,
     "iteration_914_note": "Iteration914 did not recover a native L3_1 person-interaction consumer: the 14 exact SEF person placements have resource-resolved scr_dialog references, but the bounded current CScript evaluator still fails closed on unsupported state/command paths and does not prove actor/speaker identity. Pivoted to a manual PORT_ONLY exact-resource L3_1 -> L3_2 scene switch, requiring the unique tg_exit_L3_2.scr edge, packaged L3_2 .lvl, and exact L3_2_e_L3_1 points_entrance record. Tk screenshots/content confirmed the L3_2 scene and entry metadata with no actor; the L1_3 -> L1_2 regression remained. 9 focused and 280 full-suite tests passed. Fixed static_hud_layer initialization for non-HUD scene startup. No native game, Ghidra query, instrumentation, or configured-input writes. Existing Ghidra MCP PID26388 was left untouched. See evidence/product-iteration-914.json and runs/iteration914-l3-1-interaction/.",
     "iteration_903_note": "Iteration903 recovered Server FUN_1403A010 Tag2 as a short-circuit boolean AND and FUN_1403D944 result routing (zero -> node+0x08, nonzero -> node+0x0c). D143 node1063 applies that gate to Tag11(L23_IvlisHome_HelpIvlis,16) and Tag7(L23_zevfira_povtor,0), but operand/runtime state and either successor's path to D_Say886 remain unresolved. FUN_1400E710/FUN_14043EAC are a dialogue resource-cache/read/parse path, not proof of click-time dispatch. Four disposable read-only Ghidra queries passed exit/marker/hash/cleanup checks; no game runtime or production code. See evidence/product-iteration-903.json.",
     "iteration_895_note": "Iteration895 reused the full Iteration812 FUN_14055c58 decompilation rather than rerunning its completed Ghidra query. The normal output branch sets event flag0x401, emits it as dword2, and writes a positive-clamped magnitude to dword3; the Iteration820 FUN_1401ccac receiver subtracts dword3 from receiver LIFE when event flag0x400 is set. Static caller fields are source/target Server actor keys, but no runtime actor pair/event was captured. The formula and gameplay input causality remain open. No code/runtime/instrumentation; see evidence/product-iteration-895.json.",
@@ -4225,7 +4225,8 @@
     "iteration_918_note": "Iteration918 read-only Ghidra confirms Client 0x120391F0 as the +0x0C entry of vtable 0x12125D08 installed by FUN_12039410, which requests door_open_ssh and door_close_ssh; factory caller FUN_120C1EF8. The generic collector/rectangle caller was already established in Iteration844. This narrows class/method ownership but does not join exact L3_1 T38/TDSC resource 38 to a constructed instance. No gameplay behavior, tests, runtime, debugger, or instrumentation. See evidence/product-iteration-918.json and runs/iteration918-client-door-vtable/analysis.json.",
     "iteration_922_note": "Resource-calculated seeded fresh Hero owner integrated in L1_3. CW007F refuted the p=1 certainty shortcut; CRT draw consumption and PC24 comparison now calculated, seed1/reset0 remain PORT_ONLY. Two native output matches do not prove RNG input/call parity. Nine focused and289 full-suite tests pass; actual Tk surface inspected. No item actions/reward/quest/drain/persistence added. Four disposable queries and source/copy hashes/cleanup verified; both owned native runs restored/reset/cleaned, context suspend/resume verified. Original861 failure/matcher/pre-run equality remain UNKNOWN. Lesson max/count unchanged133/132.",
     "iteration_923_note": "Selected Kotar farewell now executes local MainQuest1 and resource-resolved kind25/flags40/cap1 grant into current owner through CScript. Money1000 unchanged; reference1019 amount1 added; storyline/stage requests retained, no captured-clear injection. Native close handoff/drain/persistence unsupported, local hiding PORT_ONLY; native RNG/bootstrap and actor identity limits remain. Offline raw885/889 comparisons pass, real Tk route/4 surfaces inspected, grant ablation RED/restored GREEN, 22 focused and292 full-suite tests pass. No GoldenLand/Ghidra or native instrumentation; owned viewers quit, Python ablation restored. Reuse803/834 conversion/handoff rather than reopening them; next targets actual activation consumer. Lesson133/count132 unchanged.",
-    "iteration_924_note": "Native ordinary farewell observation now proves host NULL-count then allocated-buffer-fill quest handoff: query returned2 without consuming, fill returned2/admitted root482 and child483/cleared pending bits; post-state stable after detach. Host command0x16 batch construction is static, not delivered Client/journal proof. Callback payload, exported normalization, state labels and persistence remain unresolved; no production gameplay change. Offline verifier/negative controls and owned restoration/cleanup passed. See product-iteration-924.json; lesson max/count unchanged133/132."
+    "iteration_924_note": "Native ordinary farewell observation now proves host NULL-count then allocated-buffer-fill quest handoff: query returned2 without consuming, fill returned2/admitted root482 and child483/cleared pending bits; post-state stable after detach. Host command0x16 batch construction is static, not delivered Client/journal proof. Callback payload, exported normalization, state labels and persistence remain unresolved; no production gameplay change. Offline verifier/negative controls and owned restoration/cleanup passed. See product-iteration-924.json; lesson max/count unchanged133/132.",
+    "iteration_925_note": "Calculated graph farewell now queues2 enable requests, non-consuming count precedes buffer-fill registration projection, root482-child483 and pending0 are delivered through native-backed packed-header projection to a separate diary set. Live journal title/body from packaged SDB, no captured data inputs or dates. Exact host0x16 decoder/exported Client object+84 binding closes prior missing link; scoped type22 negative withdrawn. Callback object+18 copies8 words/increments words1,2; native clock/date/completion/persistence remain open. Native924 differential, rejecting ablation, actual already-open Tk journal update,4 new/10 focused/296 full-suite tests pass. No native runtime/headless project mutation; UI cleanup. Lesson max/count unchanged133/132."
   },
   "cs_compiled_dialogue_format": {
     "status": "PROVEN_STATIC - it is a SERIALISED RECORD STREAM, not a virtual machine",
@@ -5280,5 +5281,96 @@
       "runs/20261014T115158.678412Z-input-ebc72bd5/manifest.json"
     ],
     "inherited_manifest_limit": "execution-manifest.json was produced by the reused owner-reader and retained legacy descriptions/outer argv. A POST-RUN CORRECTION marks those enclosing-experiment fields SUPERSEDED; outer-manifest.json and the actual probe script/results are authoritative. No original launch provenance is invented."
+  },
+  "ITERATION925_CALCULATED_QUEST_REGISTRATION_AND_DIARY": {
+    "status": "IMPLEMENTED_REGISTRATION_AND_PROJECTED_DIARY_DELIVERY; CLOCK_COMPLETION_PERSISTENCE_OPEN",
+    "product_evidence": "evidence/product-iteration-925.json",
+    "missing_gameplay_contract": "Turn the executable farewell's ordered enable requests into calculated root/child registration and a resource-resolved journal outcome. Close the callback source and exact host command0x16-to-Client diary binding; do not inject captured callback fields or pretend registration establishes completion.",
+    "new_executable_behavior": {
+      "entry": "The existing runnable L1_3 viewer's actual0x3583 choice evaluates the packaged graph, then queues its RS_StorylineQuestEnable and RS_StageEnable requests.",
+      "reference_inputs": "QuestCatalog resolves exact technical names and localized text from packaged single_quest_tech.sdb/single_quest_lit.sdb; no captured key/record/row is supplied as a calculated input.",
+      "lifecycle": "A non-consuming count query precedes consumption on the next port UI event turn. Consumption changes the backend registration set and emits calculated packed descriptor fields; separate DiaryRegistrations receives/decodes those fields and changes its keyed root/child set. Opening the journal does not create or consume quests.",
+      "selected_outcome": {
+        "before_roots": 0,
+        "queued_requests": 2,
+        "after_pending": 0,
+        "backend_root_prefix": [
+          482,
+          1,
+          0,
+          1,
+          255
+        ],
+        "child_keys": [
+          483
+        ],
+        "decoded_root_descriptor": [
+          482,
+          -1,
+          0,
+          1,
+          255
+        ],
+        "decoded_stage_descriptor": [
+          482,
+          483,
+          0,
+          1,
+          0
+        ],
+        "title": "Дорога в Марвию",
+        "description": "Шурба-Хал живет в Марвии. Чтобы попасть в Марвию, необходимо узнать, где находятся ворота, которые туда ведут.",
+        "preserved_MainQuest": 1,
+        "preserved_money": 1000,
+        "preserved_bracelet_amount": 1
+      },
+      "presentation": "New calculated storyline journal is empty before the farewell and shows the resource-resolved title/child description after delivery. An already-open window updates from the delivered state. Dates are deliberately absent, not zero-filled or copied. Window layout/event-turn cadence and close hiding remain PORT_ONLY.",
+      "explicit_limits": "Completion commands, existing-root storyline re-enable output metadata, child-without-root input, full native records/wire transport, dating and persistence are unsupported. Resource-only scene/load previews disable this session instead of claiming diary restoration. Raw partition/visibility flags are not labeled active/completed. Native root fixed-block capacity is bounded in the selected projection."
+    },
+    "new_recovered_contracts": {
+      "payload_producer": "Retained initialization allocates0x48, calls Server FUN1405BFDC, assigns DAT14088E14. Constructor vptr14092B98; section-mapped +18 cell14092BB0 points to1405BB84. The full callback reaches ret4 at1405BBC1, copies eight dwords from object+10..2C into output0..1C and increments output words1/2 (+4/+8). This is not the host SDB API import; fresh clock initialization/progression and calendar labels remain unresolved.",
+      "inbound_command": "Host ParseServerMessage type22/wire0x16 reaches0x00411980. Native type/count are one byte; descriptors are four little-endian bytes. Packed low11 bits -> root key; next11 -> child key with0x7FF translated to0xFFFFFFFF; bit31/bit30 -> normalized record+8/+C values1/0; bits22..29 -> record+10 byte selector. Conditional raw fields have two-byte LE +14/+34 and one-byte +18/+1C/+24/+28 and corresponding end fields. No calendar names inferred for the implementation.",
+      "exact_client_binding": "At0x00411AAB the decoder loads0x46D858; at0x00411AB5 it calls that object's vtable+84 with count/buffer. The host passes GetClientAPI output block46D840; Client export writes DAT12110F28 at output+18 ->46D858. Constructor FUN120C6870 sets vptr121332A0; +84 is cell12133324, whose section-mapped value is120C6F68. That wrapper reaches120813B4 with DAT12110BA0, then120806BC. This closes the indirect exported-object route despite the earlier absence of a directly exported standalone callback array.",
+      "diary_visibility": "Reuse876's keyed root/sentinel/child receiver and tab0 nonzero+0C gate, +8 partition and +10 selector; reuse875's exact text provider. New registration code does not fabricate physical88-byte records or dates.",
+      "scoped_supersession": "Removed type22 from the historical not_referencing list in the central ledger after direct native instruction proof of its global load/call. Remaining historical negatives/aggregate counts are marked as not revalidated downstream-closure claims; no new whole-population count is inferred."
+    },
+    "verification": {
+      "native_differential": "python runs/iteration925-quest-integration/verify.py: PASS. Runs the actual packaged six-reply chain and resource initialization, compares calculated count/root prefix/child membership with immutable924 break-time data and title/body with independent875 native screenshot crosswalk. Captured native data is an oracle only, never a model input. Full callback decode reachedret; actual Server/Client vtable cells checked from section-mapped bytes.",
+      "ablation": "Suppressing registration consumption in the throwaway Python process fails the native root-count assertion (RED); binding restored in finally and comparison passes (GREEN).",
+      "focused": "4 registration transition/error/descriptor/visibility tests and10 compiled dialogue tests pass. Removed obsolete unresolved-effect wording from the supported enable request dictionaries and corresponding incidental wording assertions; command/reference/order checks remain.",
+      "full_suite": {
+        "command": "python tests/run_all.py",
+        "tests": 296,
+        "result": "OK",
+        "wall_seconds": 213.59,
+        "unrelated_stale_floor_warnings": [
+          "test_save_corpus.py:22",
+          "test_travel.py:9"
+        ]
+      },
+      "actual_surface": "Final real Tk smoke passes. Invoked the actual reply controls with no injected world/quest state. Profile observes receive_calculated_close return with pending2 and both registries empty, then pull_quest_registrations return with pending0/backend and diary root482-child483. Journal kept open across farewell and updates; four screenshots retained. Empty and populated journal plus preserved owner surfaces visually reviewed. All owned viewer runs return0 through Quit; no native game launch or new native instrumentation.",
+      "module_hashes": {
+        "Server.dll": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+        "Client.dll": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+        "GoldenLand.exe": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff"
+      },
+      "development_corrections": "Initial delegated reports repeated known boundaries, then exact producer/decoder queries closed them. Corrected byte-count versus u32 return-width confusion and raw-prefix/stack-index confusion before promotion. No date labels, opaque captured words or guessed root-update selectors entered the port. Final delivery uses a separate receiving registry, not an ignored notification tuple or direct renderer peek at backend state."
+    },
+    "remaining_blocker": "Native clock/date initialization and elapsed-time update inputs are not recovered; dating is absent. Raw flag partitioning is known but high-level completion/progression and persistence remain unsupported. No full-game/start-load/movement-travel/actor-identity completion claim.",
+    "artifact_sha256": {
+      "runs/iteration925-quest-payload/analyze.py": "cf2726ac77f93bcc4875bbe07434a8e70a3f1ecb94806ff83ffbf62e2f5f7f3e",
+      "runs/iteration925-quest-payload/analysis.json": "0173d548714e2d335717c73f8725805ab7a73c29e094d1e89a483ff5bf1f974e",
+      "runs/iteration925-quest-payload/report.json": "250973688e0638a2088bc811e2fbd6c83cfbc8aaa1be7dffe79f618a1347433c",
+      "runs/iteration925-quest-receiver/analyze_type22.py": "bb71bbd6f15bee0da90859d06fe556d1a75d89954006136afef00fd322a8ac8b",
+      "runs/iteration925-quest-receiver/report.json": "9e17b678ba72cb0ebf4ac757f9cb4cdc0719349e705ee2e9a8db40b667abe5fc",
+      "runs/iteration925-quest-integration/verify.py": "647068fdf48a5a2606ea7a7cd831c39bafa33517a68704939d76a005dac61f1a",
+      "runs/iteration925-quest-integration/verification.json": "b2526d6b5604f8c53cc74471710fb4bc3c28ddddbff4b60fa68bc31b204c4cb0",
+      "runs/iteration925-quest-integration/gui-smoke.json": "1db42343a8234b57272f4a1d1e28fcabf29ab18830dd20f77a0e792e0c939df7",
+      "runs/iteration925-quest-integration/journal-before.png": "005f6b437c63cda4a41731a9e773b6815ef80b6b41078ab34142206a645b81e3",
+      "runs/iteration925-quest-integration/journal-after.png": "9627880e4809ba925d254ce4f4658b25704b8228a36dce80db09e0d4dca06261",
+      "runs/iteration925-quest-integration/farewell-before.png": "61812c0fdf64562901ab48670018f839d87bca692b913016144499bd244fe4f9",
+      "runs/iteration925-quest-integration/owner-after.png": "2481f5d36ab2ac397ba9c452a5af88e51defaaf328353037696767764dcc4aa3"
+    },
+    "cleanup": "Owned Tk runs returned0 through Quit, backend close completed; no native game/debugger launch, no GoldenLand/DXWnd processes remain. Existing Ghidra backend/project preserved; GUI helper removed after smoke. Unrelated changes excluded."
   }
 }
