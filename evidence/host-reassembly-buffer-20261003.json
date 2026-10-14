@@ -3942,7 +3942,7 @@
     "why": "the validator's lesson-loss guard compares the working state file against git HEAD. Once a lossy edit is COMMITTED, HEAD itself contains the loss and the comparison passes forever. These counters are the independent anchor: they live in the evidence file, only ever increase, and the validator requires the state file to meet or exceed them.",
     "state_max_lesson": 133,
     "state_lesson_count": 132,
-    "recorded_at_iteration": 923,
+    "recorded_at_iteration": 924,
     "iteration_914_note": "Iteration914 did not recover a native L3_1 person-interaction consumer: the 14 exact SEF person placements have resource-resolved scr_dialog references, but the bounded current CScript evaluator still fails closed on unsupported state/command paths and does not prove actor/speaker identity. Pivoted to a manual PORT_ONLY exact-resource L3_1 -> L3_2 scene switch, requiring the unique tg_exit_L3_2.scr edge, packaged L3_2 .lvl, and exact L3_2_e_L3_1 points_entrance record. Tk screenshots/content confirmed the L3_2 scene and entry metadata with no actor; the L1_3 -> L1_2 regression remained. 9 focused and 280 full-suite tests passed. Fixed static_hud_layer initialization for non-HUD scene startup. No native game, Ghidra query, instrumentation, or configured-input writes. Existing Ghidra MCP PID26388 was left untouched. See evidence/product-iteration-914.json and runs/iteration914-l3-1-interaction/.",
     "iteration_903_note": "Iteration903 recovered Server FUN_1403A010 Tag2 as a short-circuit boolean AND and FUN_1403D944 result routing (zero -> node+0x08, nonzero -> node+0x0c). D143 node1063 applies that gate to Tag11(L23_IvlisHome_HelpIvlis,16) and Tag7(L23_zevfira_povtor,0), but operand/runtime state and either successor's path to D_Say886 remain unresolved. FUN_1400E710/FUN_14043EAC are a dialogue resource-cache/read/parse path, not proof of click-time dispatch. Four disposable read-only Ghidra queries passed exit/marker/hash/cleanup checks; no game runtime or production code. See evidence/product-iteration-903.json.",
     "iteration_895_note": "Iteration895 reused the full Iteration812 FUN_14055c58 decompilation rather than rerunning its completed Ghidra query. The normal output branch sets event flag0x401, emits it as dword2, and writes a positive-clamped magnitude to dword3; the Iteration820 FUN_1401ccac receiver subtracts dword3 from receiver LIFE when event flag0x400 is set. Static caller fields are source/target Server actor keys, but no runtime actor pair/event was captured. The formula and gameplay input causality remain open. No code/runtime/instrumentation; see evidence/product-iteration-895.json.",
@@ -4224,7 +4224,8 @@
     "iteration_916_note": "Iteration916 uniquely joined L3_1 tg_exit_L3_2.scr to resource L3_1_T38_transfer and zero-based TDSC ordinal 29/36 ([5,38,2343,490,17,name]); this does not establish screen or native object identity. The fresh disposable screenshot-gated run stalled at the main-menu input gate and never attached the geometry probe or tested the travel trigger. The user had reported a loaded game; the invocation incorrectly launched a new run. Owned cleanup restored HKCU/runtime and left no GoldenLand/DXWnd processes. See evidence/product-iteration-916.json and runs/iteration916-l3-1-trigger-identity/. Lesson high-water remains 133/132.",
     "iteration_918_note": "Iteration918 read-only Ghidra confirms Client 0x120391F0 as the +0x0C entry of vtable 0x12125D08 installed by FUN_12039410, which requests door_open_ssh and door_close_ssh; factory caller FUN_120C1EF8. The generic collector/rectangle caller was already established in Iteration844. This narrows class/method ownership but does not join exact L3_1 T38/TDSC resource 38 to a constructed instance. No gameplay behavior, tests, runtime, debugger, or instrumentation. See evidence/product-iteration-918.json and runs/iteration918-client-door-vtable/analysis.json.",
     "iteration_922_note": "Resource-calculated seeded fresh Hero owner integrated in L1_3. CW007F refuted the p=1 certainty shortcut; CRT draw consumption and PC24 comparison now calculated, seed1/reset0 remain PORT_ONLY. Two native output matches do not prove RNG input/call parity. Nine focused and289 full-suite tests pass; actual Tk surface inspected. No item actions/reward/quest/drain/persistence added. Four disposable queries and source/copy hashes/cleanup verified; both owned native runs restored/reset/cleaned, context suspend/resume verified. Original861 failure/matcher/pre-run equality remain UNKNOWN. Lesson max/count unchanged133/132.",
-    "iteration_923_note": "Selected Kotar farewell now executes local MainQuest1 and resource-resolved kind25/flags40/cap1 grant into current owner through CScript. Money1000 unchanged; reference1019 amount1 added; storyline/stage requests retained, no captured-clear injection. Native close handoff/drain/persistence unsupported, local hiding PORT_ONLY; native RNG/bootstrap and actor identity limits remain. Offline raw885/889 comparisons pass, real Tk route/4 surfaces inspected, grant ablation RED/restored GREEN, 22 focused and292 full-suite tests pass. No GoldenLand/Ghidra or native instrumentation; owned viewers quit, Python ablation restored. Reuse803/834 conversion/handoff rather than reopening them; next targets actual activation consumer. Lesson133/count132 unchanged."
+    "iteration_923_note": "Selected Kotar farewell now executes local MainQuest1 and resource-resolved kind25/flags40/cap1 grant into current owner through CScript. Money1000 unchanged; reference1019 amount1 added; storyline/stage requests retained, no captured-clear injection. Native close handoff/drain/persistence unsupported, local hiding PORT_ONLY; native RNG/bootstrap and actor identity limits remain. Offline raw885/889 comparisons pass, real Tk route/4 surfaces inspected, grant ablation RED/restored GREEN, 22 focused and292 full-suite tests pass. No GoldenLand/Ghidra or native instrumentation; owned viewers quit, Python ablation restored. Reuse803/834 conversion/handoff rather than reopening them; next targets actual activation consumer. Lesson133/count132 unchanged.",
+    "iteration_924_note": "Native ordinary farewell observation now proves host NULL-count then allocated-buffer-fill quest handoff: query returned2 without consuming, fill returned2/admitted root482 and child483/cleared pending bits; post-state stable after detach. Host command0x16 batch construction is static, not delivered Client/journal proof. Callback payload, exported normalization, state labels and persistence remain unresolved; no production gameplay change. Offline verifier/negative controls and owned restoration/cleanup passed. See product-iteration-924.json; lesson max/count unchanged133/132."
   },
   "cs_compiled_dialogue_format": {
     "status": "PROVEN_STATIC - it is a SERIALISED RECORD STREAM, not a virtual machine",
@@ -5150,5 +5151,134 @@
       "No new native instruction contract was recovered; the progress is integration of existing supported contracts."
     ],
     "next": "Iteration924: recover and integrate the road/road_1 activation outcome. Reuse Iterations794/796/797/803/834: reference conversion482/483 and pending-record insertion/handoff are already recovered, not new blockers. Target ordinary gameplay drain timing, callback/template payload semantics and resulting quest-state changes with one bounded independent producer/drain observation. Do not default to adjacent-function tracing or another request inspector; implement a supported activation subset if grounded, otherwise pivot after two equivalent failures. Keep close-packet timing and persistence separate."
+  },
+  "NATIVE_ITERATION924_ORDINARY_QUEST_COUNT_FILL_HANDOFF": {
+    "status": "COMPLETE_RESEARCH_CONTRACT_RECOVERED",
+    "named_missing_gameplay_contract": "Ordinary Kotar farewell-time processing of the road/road_1 pending requests: actual caller, query-versus-consume behavior, and resulting keyed root/child admission. Callback-generated payload and Client-visible activation semantics remain separate unresolved links.",
+    "new_native_contract": {
+      "initial_state": "Same-session manager DAT_14088E04 receiver 0x0406D028 had pending span0 and root map count0 before arming; no-input control did not add records.",
+      "event_sequence": [
+        {
+          "sequence": 47,
+          "site": "0x1405A21C storyline writer entry",
+          "root_map_count": 0,
+          "pending_records": 0
+        },
+        {
+          "sequence": 48,
+          "site": "0x14059030 stage writer entry",
+          "pending_prefixes": [
+            [
+              482,
+              4294967295,
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "sequence": 49,
+          "site": "0x1405A46C entry",
+          "return_address": "0x0041590F",
+          "pending_prefixes": [
+            [
+              482,
+              4294967295,
+              0,
+              1
+            ],
+            [
+              482,
+              483,
+              0,
+              4294967295
+            ]
+          ],
+          "presence_hex": "0300",
+          "root_map_count": 0
+        },
+        {
+          "sequence": 50,
+          "site": "0x14030A47 return",
+          "return_address": "0x0041590F",
+          "eax": 2,
+          "state_unchanged_from_entry": true
+        },
+        {
+          "sequence": 51,
+          "site": "0x1405A46C entry",
+          "return_address": "0x00415947",
+          "state_unchanged_from_sequence49": true
+        },
+        {
+          "sequence": 52,
+          "site": "0x14030A47 return",
+          "return_address": "0x00415947",
+          "eax": 2,
+          "presence_hex": "0000",
+          "root_map_count": 1
+        }
+      ],
+      "post_state": {
+        "root_key": 482,
+        "root_dwords_0_through_4": [
+          482,
+          1,
+          0,
+          1,
+          255
+        ],
+        "child_count": 1,
+        "child_key": 483,
+        "child_dwords_0_through_5": [
+          482,
+          483,
+          0,
+          4294967295,
+          0,
+          1
+        ],
+        "child_equals_entire_captured_stage_request": true,
+        "stable_after_detach_and_no_input": true,
+        "pending_span": 10,
+        "pending_active_count": 0
+      },
+      "host_count_fill_protocol": "At 0x00415905 the host pushes NULL and calls its Server API vtable+0x84, returning to 0x0041590F. A nonzero count produces allocation count*0x58 through the allocator API. At 0x0041593E it pushes the returned buffer pointer and calls the same API slot, returning to 0x00415947. The first observed call returned2 without consuming; the second returned2, admitted root482/child483 and cleared presence bits. Thus a consumer-entry hit alone is not proof of processing.",
+      "host_outgoing_batch_static_link": "The nonempty fill result reaches 0x00415AD5: appends byte0x16 and count to host object+0x714C, then serializes 0x58-stride records. The descriptor uses record+0 masked to11bits, record+4 masked to11bits shifted11, byte(record+0x10) shifted22, and nonzero record+8/+0x0C to bits31/30. This is a static batch-construction link, not an observed delivered Client packet or journal update.",
+      "entry_argument_capture_limit": "Stack argument/output-buffer bytes were NOT sampled. NULL versus allocated buffer is established by the observed host return addresses plus decoded caller instructions, not a direct argument capture.",
+      "semantic_limit": "Raw zero/nonzero fields are not labeled active, completed or storyline flags globally. Do not transplant captured pointer-like or trailing values into calculated records. Callback time/template inputs and normalization into the exported buffer remain unverified. No saved persistence or native Client diary row-to-packet observation."
+    },
+    "verification": {
+      "native_run": "One completed disposable 15-step route, owned PID19692, return0, OBSERVED_CLEANLY; 136 flushed break-time samples: 1 storyline writer, 1 stage writer, 67 consumer entries and 67 wrapper returns. No input-poll breakpoint or menu-time probe.",
+      "actual_surface": "Agent reviewed farewell-before.png: Kotar text 'Удачи тебе, Вертас...' and visible '1. Прощайте.'; farewell-after.png: dialogue absent, world/HUD visible, bracelet acquisition notification. No new journal-panel input was sent.",
+      "offline_verifier": "python runs/iteration924-quest-drain/verify.py returned PASS. Verified event order, per-record bytes/dwords/SHA, presence-bit occupancy, unchanged count query, exact post root/child, post-detach stability and cleanup. Negative controls rejected count-query consumption, changed stage key and failed detach. Decoded allocation arithmetic gives1->88,2->176,777->68376.",
+      "instrumentation_cleanup": "All four original bytes read back before detach; no pending single-steps or patched sites; detach=true and no debugger errors. No uninstrumented timing-parity claim.",
+      "runtime_cleanup": "Harness cleanup_errors=[], HKCU restored with no restore errors, disposable reset_after=true, game_artifacts=[]; process enumeration found no GoldenLand.exe/DXWnd.exe and no owned PID19692. Unrelated Java/MCP processes left untouched.",
+      "server_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+      "host_sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+      "observer_sha256": "318180a8a846ce68bc8c398b250427dec72537dc465d8bc1942ac8fa18339e01",
+      "observation_sha256": "974b6e235f56ce0069795f818a28f48514a7ed69a5ac6ea46606a8e6367fb9ca",
+      "break_time_jsonl_sha256": "cfbd58545a9f511e0cd3371dd684b57a4c70459deb89211cc1f8ab0494575771",
+      "host_assembly_sha256": "a6afec0c2b2ad40144e59bd0642dd41ef0bfb1093d9d2ff20376ea83d780f20b"
+    },
+    "implementation": {
+      "changed_gameplay_behavior": false,
+      "reason": "The ordinary count/fill trigger and concrete admission transition are newly proven, but the output payload is not simply the captured pending bytes and the Client-visible activation contract remains incomplete. No immediate-drain shortcut, arbitrary raw-state label, captured callback metadata or recorded journal row was injected. This is a materially narrowing native contract milestone, not restored quest execution in the port."
+    },
+    "remaining_blocker": "Calculate or explicitly bound the writer callback payload and exported-record normalization needed for a runnable root/stage-and-journal subset; connect host command0x16 to the already recovered Client diary consumer without assuming delivery.",
+    "product_evidence": "evidence/product-iteration-924.json",
+    "artifacts": [
+      "runs/iteration924-quest-drain/observer.py",
+      "runs/iteration924-quest-drain/outer-manifest.json",
+      "runs/iteration924-quest-drain/quest-observation.json",
+      "runs/iteration924-quest-drain/break-time.jsonl",
+      "runs/iteration924-quest-drain/verify.py",
+      "runs/iteration924-quest-drain/verification.json",
+      "runs/iteration924-quest-drain/host-handoff-assembly.txt",
+      "runs/iteration924-quest-drain/farewell-before.png",
+      "runs/iteration924-quest-drain/farewell-after.png",
+      "runs/20261014T115158.678412Z-input-ebc72bd5/manifest.json"
+    ],
+    "inherited_manifest_limit": "execution-manifest.json was produced by the reused owner-reader and retained legacy descriptions/outer argv. A POST-RUN CORRECTION marks those enclosing-experiment fields SUPERSEDED; outer-manifest.json and the actual probe script/results are authoritative. No original launch provenance is invented."
   }
 }
