@@ -11,7 +11,12 @@ D_SAY = 0x01000004
 D_ANSWER = 0x01000006
 D_QUEST_COMPLETE = 0x07000000
 D_PLAY_SOUND = 0x01000007
-SUPPORTED_STATE = frozenset(('LastPhrase', 'LastAnswer', 'Kotar_povtor'))
+D_CLOSE_DIALOG = 0x01000005
+RS_PERSON_ADD_ITEM = 0x05000004
+RS_STORYLINE_ENABLE = 0x07000004
+RS_STAGE_ENABLE = 0x07000001
+WRITABLE_STATE = frozenset(('Kotar_povtor', 'L1_Svetlograd_s1_MainQuest'))
+SUPPORTED_STATE = frozenset(('LastPhrase', 'LastAnswer')) | WRITABLE_STATE
 
 
 class UnsupportedDialogueScript(ValueError):
@@ -49,28 +54,42 @@ def _name(node):
         raise UnsupportedDialogueScript('state name is not ASCII') from exc
 
 
-def _argument(nodes, call, offset=0x18):
-    arg_index = _link(nodes, call, offset)
-    if arg_index is None:
-        raise UnsupportedDialogueScript('command has no supported argument')
-    if call.dword.get(offset + 4) not in (None, 0):
-        raise UnsupportedDialogueScript('command has more than one argument')
-    return nodes[arg_index]
+def _arguments(nodes, call, count):
+    arguments = []
+    for index in range(count):
+        offset = 0x18 + index * 4
+        arg_index = _link(nodes, call, offset)
+        if arg_index is None:
+            raise UnsupportedDialogueScript('command has no supported argument')
+        arguments.append(nodes[arg_index])
+    if call.dword.get(0x18 + count * 4) not in (None, 0):
+        raise UnsupportedDialogueScript('command has too many arguments')
+    return arguments
+
+
+def _string(node, label):
+    if node.tag != 22 or not isinstance(node.s, bytes):
+        raise UnsupportedDialogueScript('%s argument is not a byte string' % label)
+    try:
+        value = node.s.decode('ascii')
+    except UnicodeDecodeError as exc:
+        raise UnsupportedDialogueScript('%s reference is not ASCII' % label) from exc
+    if not value:
+        raise UnsupportedDialogueScript('%s reference is empty' % label)
+    return value
 
 
 def evaluate_supported_dialogue(nodes, initial_state):
-    """Calculate dialogue output, local writes, and D_PlaySound references.
+    """Calculate the supported Kotar graph, including its farewell requests.
 
-    QuestComplete requests are retained as deferred command records with an
-    explicitly unresolved native effect. D_PlaySound references are collected
-    as port actions; the caller may route them to an audio backend. This does
-    not establish native mixing, spatial parameters, or the Server/Client
-    command handoff.
+    State writes and selected person/item arguments are calculated. The caller
+    applies the recovered current-owner grant. Storyline/stage/QuestComplete
+    requests remain ordered, unresolved records, not completed quests.
+    D_CloseDialog produces a calculated request; native Type12 generation and
+    timing remain unknown. D_PlaySound is a separate PORT_ONLY audio action.
 
-    Supported control flow: tag-49 continuation, tag-7 equality branches,
-    and tag-50 wrappers with convergent continuations. D_Say/D_Answer output
-    and the observed Kotar_povtor assignment are calculated. The graph's first
-    node is the supported entry point.
+    Control flow is limited to tag49 continuations, tag7 equality and
+    convergent tag50 wrappers. The first graph node is the entry point.
     """
     if not nodes or not isinstance(initial_state, dict):
         raise UnsupportedDialogueScript('missing graph or dialogue state')
@@ -85,6 +104,8 @@ def evaluate_supported_dialogue(nodes, initial_state):
     audio_commands = []
     state_writes = []
     deferred_commands = []
+    item_commands = []
+    close_requested = False
 
     while pc is not None:
         if pc in visited:
@@ -128,7 +149,7 @@ def evaluate_supported_dialogue(nodes, initial_state):
             left, right = nodes[left_index], nodes[right_index]
             if left.tag == 23 and right.tag == 24:
                 name = _name(left)
-                if name != 'Kotar_povtor':
+                if name not in WRITABLE_STATE:
                     raise UnsupportedDialogueScript('unsupported state write %r' % name)
                 value = right.f64
                 if not isinstance(value, (int, float)) or not math.isfinite(value):
@@ -140,13 +161,18 @@ def evaluate_supported_dialogue(nodes, initial_state):
                 if name != 'result':
                     raise UnsupportedDialogueScript('unsupported call result target %r' % name)
                 command = _number(right, 'command ID')
-                arg = _argument(nodes, right)
+                count = (3 if command == RS_PERSON_ADD_ITEM else
+                         2 if command == RS_STAGE_ENABLE else 1)
+                arguments = _arguments(nodes, right, count)
+                arg = arguments[0]
                 if command == D_SAY:
                     if arg.tag != 24:
                         raise UnsupportedDialogueScript('D_Say argument is not numeric')
                     key = _number(arg, 'D_Say key')
                     if phrase_key is not None:
-                        return _result(phrase_key, reply_keys, state, audio_commands, state_writes, deferred_commands, visited)
+                        return _result(phrase_key, reply_keys, state, audio_commands,
+                                       state_writes, deferred_commands, visited,
+                                       item_commands, close_requested)
                     phrase_key = key
                 elif command == D_ANSWER:
                     if phrase_key is None or arg.tag != 24:
@@ -176,6 +202,28 @@ def evaluate_supported_dialogue(nodes, initial_state):
                         'reference': quest_reference,
                         'effect': 'UNRESOLVED_NATIVE_QUEST_EFFECT',
                     })
+                elif command == RS_PERSON_ADD_ITEM:
+                    if arguments[2].tag != 24:
+                        raise UnsupportedDialogueScript('item count is not numeric')
+                    item_commands.append({
+                        'command_id': command,
+                        'person': _string(arg, 'RS_PersonAddItem person'),
+                        'reference': _string(arguments[1], 'RS_PersonAddItem item'),
+                        'amount': _number(arguments[2], 'item count'),
+                    })
+                elif command in (RS_STORYLINE_ENABLE, RS_STAGE_ENABLE):
+                    request = {
+                        'command_id': command,
+                        'reference': _string(arg, 'quest'),
+                        'effect': 'UNRESOLVED_NATIVE_QUEST_EFFECT',
+                    }
+                    if command == RS_STAGE_ENABLE:
+                        request['stage_reference'] = _string(arguments[1], 'stage')
+                    deferred_commands.append(request)
+                elif command == D_CLOSE_DIALOG:
+                    if arg.tag != 24 or _number(arg, 'D_CloseDialog argument') != 0:
+                        raise UnsupportedDialogueScript('unsupported close argument')
+                    close_requested = True
                 else:
                     raise UnsupportedDialogueScript('unsupported command 0x%08X' % command)
             else:
@@ -185,12 +233,14 @@ def evaluate_supported_dialogue(nodes, initial_state):
 
         raise UnsupportedDialogueScript('unsupported node tag %d at %d' % (node.tag, pc))
 
-    if phrase_key is None:
-        raise UnsupportedDialogueScript('path produced no D_Say phrase')
-    return _result(phrase_key, reply_keys, state, audio_commands, state_writes, deferred_commands, visited)
+    if phrase_key is None and not close_requested:
+        raise UnsupportedDialogueScript('path produced neither D_Say nor close request')
+    return _result(phrase_key, reply_keys, state, audio_commands, state_writes,
+                   deferred_commands, visited, item_commands, close_requested)
 
 
-def _result(phrase_key, reply_keys, state, audio_commands, state_writes, deferred_commands, visited):
+def _result(phrase_key, reply_keys, state, audio_commands, state_writes,
+            deferred_commands, visited, item_commands, close_requested):
     return {
         'phrase_key': phrase_key,
         'reply_keys': tuple(reply_keys),
@@ -198,5 +248,7 @@ def _result(phrase_key, reply_keys, state, audio_commands, state_writes, deferre
         'audio_commands': tuple(audio_commands),
         'state_writes': tuple(state_writes),
         'deferred_commands': tuple(deferred_commands),
+        'item_commands': tuple(item_commands),
+        'close_requested': close_requested,
         'visited_nodes': len(visited),
     }

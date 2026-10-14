@@ -6,7 +6,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'replay'))
 from inventory import (CurrentInventory, CurrentItem, NativeRandom32,
-                       UnsupportedInventory, initialize_fresh_hero_inventory)
+                       UnsupportedInventory, apply_person_item_commands,
+                       initialize_fresh_hero_inventory)
 
 
 class Resources:
@@ -28,6 +29,15 @@ def initialize(*, level=0, offset=0, chance=100, low=5, high=5, limit=2,
     return initialize_fresh_hero_inventory(
         Resources(script), Resources(sdb), Resources(template),
         world_level=level, rng_seed=rng_seed)
+
+
+
+
+def grant_resources():
+    key = bytes(value ^ 0xaa for value in b'QST_1_0_51')
+    sdb = b'SDB ' + struct.pack('<II', 1019, len(key)) + key
+    template = struct.pack('<IIIIIII', 4, 1019, 0x19, 0x28, 1, 0, 0)
+    return Resources(sdb), Resources(template)
 
 
 class InventoryBehavior(unittest.TestCase):
@@ -95,6 +105,46 @@ class InventoryBehavior(unittest.TestCase):
         self.assertEqual(inventory.money, -0x80000000)
         self.assertEqual(inventory.count_reference(812), -0x80000000)
         self.assertEqual(inventory.count_reference(1019), 20)
+
+    def test_person_item_grant_uses_technical_name_and_preserves_owner_state(self):
+        inventory = CurrentInventory((
+            CurrentItem(0x12, 812, 1000, 0xc0000000, 100000000),
+        ), 7, 0x12345678)
+        sdb, items = grant_resources()
+        result = apply_person_item_commands(inventory, ({
+            'command_id': 0x05000004, 'person': 'Hero',
+            'reference': 'QST_1_0_51', 'amount': 1,
+        },), sdb, items)
+        self.assertEqual(result.count_reference(1019), 1)
+        self.assertEqual(result.money, 1000)
+        self.assertEqual(result.world_level, 7)
+        self.assertEqual(result.rng_state_after_fill, 0x12345678)
+        self.assertEqual(inventory.count_reference(1019), 0)
+
+    def test_person_item_grant_repeats_cap_one_records_without_merging(self):
+        inventory = CurrentInventory((
+            CurrentItem(0x19, 1019, 1, 0x28, 1),
+        ), 0, 1)
+        sdb, items = grant_resources()
+        result = apply_person_item_commands(inventory, ({
+            'command_id': 0x05000004, 'person': 'Hero',
+            'reference': 'QST_1_0_51', 'amount': 1,
+        },), sdb, items)
+        self.assertEqual(result.items, inventory.items + (
+            CurrentItem(0x19, 1019, 1, 0x28, 1),))
+
+    def test_unsupported_person_item_commands_are_atomic(self):
+        inventory = CurrentInventory((), 0, 1)
+        sdb, items = grant_resources()
+        commands = (
+            {'command_id': 0x05000004, 'person': 'Hero',
+             'reference': 'QST_1_0_51', 'amount': 1},
+            {'command_id': 0x05000004, 'person': 'Unknown',
+             'reference': 'QST_1_0_51', 'amount': 1},
+        )
+        with self.assertRaises(UnsupportedInventory):
+            apply_person_item_commands(inventory, commands, sdb, items)
+        self.assertEqual(inventory.items, ())
 
 
 if __name__ == '__main__':

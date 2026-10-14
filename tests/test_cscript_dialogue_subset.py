@@ -15,6 +15,7 @@ from input_play import (_anchor_calculated_kotar_page, _calculated_kotar_page,
                         _kotar_native_anchor_records, _kotar_script_nodes,
                         _observed_kotar_pages)
 from pak_reader import Pak
+from inventory import initialize_fresh_hero_inventory
 
 
 class TestKotarCscriptSubset(unittest.TestCase):
@@ -24,6 +25,7 @@ class TestKotarCscriptSubset(unittest.TestCase):
         cls.levels = Pak(data / 'levels.pak')
         cls.scripts = Pak(data / 'scripts.pak')
         cls.sdb = Pak(data / 'sdb.pak')
+        cls.items = Pak(data / 'items.pak')
         cls.nodes = _kotar_script_nodes(cls.scripts)
         cls.pages = _observed_kotar_pages(cls.levels, cls.sdb, 'l1_3')
         cls.native = json.loads(
@@ -110,7 +112,7 @@ class TestKotarCscriptSubset(unittest.TestCase):
         self.assertEqual(stage3_page['lines'], self.pages[3]['lines'])
         self.assertEqual(stage3_page['selectable_keys'], [0x31B7])
 
-    def test_captured_31b7_to_31c9_branch_and_terminal_clear_boundary(self):
+    def test_calculated_farewell_grants_item_and_retains_pending_quests(self):
         anchors = _kotar_native_anchor_records(self.pages)
         stage1 = _calculated_kotar_page(
             self.levels, self.sdb, 'l1_3', self.nodes, self.pages[0])
@@ -140,25 +142,27 @@ class TestKotarCscriptSubset(unittest.TestCase):
         self.assertEqual(stage5_page['keys'], [0x31CA, 0x3583])
         self.assertEqual(stage5_anchor['viewer_index'], 5)
         self.assertEqual(stage5_page['selectable_keys'], [0x3583])
-        self.assertEqual(stage5_page['terminal_clear_reply_key'], 0x3583)
 
-        with self.assertRaisesRegex(
-                UnsupportedDialogueScript, 'unsupported state write'):
-            evaluate_supported_dialogue(
-                self.nodes, {'LastPhrase': 0x31CA, 'LastAnswer': 0x3583})
-
-        clear = json.loads(
-            (ROOT / 'evidence/scenarios/kotar-dialogue-clear.json')
-            .read_text(encoding='utf-8'))
-        native = json.loads(
-            (ROOT / 'evidence/client-dialogue-cs-20261004.json')
-            .read_text(encoding='utf-8'))[
-                'RUNTIME__KOTAR_TYPE12_STAGE5_VISIBLE_REPLY_3583_20261009']
-        self.assertEqual(
-            native['postselection_transition']['next_type12']['record_prefix_hex']
-            + native['postselection_transition']['next_type12'].get(
-                'reply_entries_hex', ''),
-            clear['record_hex'])
+        before = initialize_fresh_hero_inventory(
+            self.scripts, self.sdb, self.items, world_level=0, rng_seed=1)
+        terminal = _calculated_kotar_page(
+            self.levels, self.sdb, 'l1_3', self.nodes, stage5_page,
+            selected_reply_key=0x3583, current_inventory=before, items_pak=self.items)
+        self.assertEqual(terminal['script_state']['L1_Svetlograd_s1_MainQuest'], 1.0)
+        self.assertTrue(terminal['close_requested'])
+        self.assertEqual(terminal['keys'], [])
+        after = terminal['current_inventory']
+        self.assertEqual(before.count_reference(1019), 0)
+        self.assertEqual(after.count_reference(1019), 1)
+        self.assertEqual((before.money, after.money), (1000, 1000))
+        self.assertEqual(after.rng_state_after_fill, before.rng_state_after_fill)
+        self.assertEqual([
+            (command['command_id'], command['reference'],
+             command.get('stage_reference'), command['effect'])
+            for command in terminal['deferred_commands']], [
+                (0x07000004, 'road', None, 'UNRESOLVED_NATIVE_QUEST_EFFECT'),
+                (0x07000001, 'road', 'road_1', 'UNRESOLVED_NATIVE_QUEST_EFFECT')])
+        self.assertNotIn('quest_state', terminal['script_state'])
     def test_unoffered_user_reply_is_rejected(self):
         stage1 = _calculated_kotar_page(
             self.levels, self.sdb, 'l1_3', self.nodes, self.pages[0])

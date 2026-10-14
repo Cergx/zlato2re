@@ -1,0 +1,80 @@
+{
+  "iteration": 923,
+  "title": "Executable Kotar farewell state write and current-owner item grant",
+  "status": "IMPLEMENTED_SUPPORTED_FAREWELL_EFFECTS; NATIVE_OUTPUT_AGREEMENT; QUEST_DRAIN_UNKNOWN",
+  "missing_gameplay_contract": "Connect the compiled farewell branch's state write and person/item/count command to a calculated current owner, without substituting its captured clear packet or discarding subsequent quest requests.",
+  "why_this_route": "Existing native command/materialization/constructor evidence already supplies the selected executable subset. The missing links are port bindings, not more class/vtable/geometry/provider tracing. Reuse packaged graph topology and independent native raw owner records, then exercise the real reply control.",
+  "reused_contracts": [
+    "Iteration767: RS_PersonAddItem registration/handler and person-owner primitive.",
+    "Iteration772: ordered MainQuest write, item grant, storyline/stage enable requests and close request; quest drain/close record generation remain open.",
+    "Iterations884/886: count1 and allocator mode0; kind0x19 bypasses duplicate rejection; cap<=1 does not merge existing records.",
+    "Iterations893/920: technical-name/template crosswalk and kind25/flags0x28/cap1 metadata, matched by native records.",
+    "Iterations885/889: independent observed current-owner bracelet output; no instruction-level causal trace.",
+    "Iteration922: resource-calculated fresh owner; seed1/reset0 remain PORT_ONLY.",
+    "Iterations796/803/834 already close road/road_1 numeric conversion482/483 and writer handoff. They are unimplemented here, not newly unknown; ordinary drain timing/payload effects remain open."
+  ],
+  "new_links": [
+    "Tag50 assignment now binds L1_Svetlograd_s1_MainQuest to local session state.",
+    "The evaluator materializes all three selected person/item/count arguments from the graph, and the page calculation dispatches them through inventory.apply_person_item_commands.",
+    "The selected current-item record is constructed from technical-name and tag4 resources and appended as a distinct cap-one record without native owner/registry IDs.",
+    "The real 0x3583 button commits the calculated current owner/global state and retains ordered storyline/stage requests instead of invoking receive_captured_clear."
+  ],
+  "terminal_operations": [
+    "L1_Svetlograd_s1_MainQuest=1",
+    "RS_PersonAddItem(Hero,QST_1_0_51,1)",
+    "RS_StorylineQuestEnable(road): unresolved request retained",
+    "RS_StageEnable(road,road_1): unresolved request retained",
+    "D_CloseDialog(0): request calculated; local page hiding PORT_ONLY"
+  ],
+  "executable_outcome": {
+    "before": "Selected seeded fresh owner: kind18/reference812/amount1000.",
+    "after": "Same money plus kind25/reference1019/amount1/flags40/cap1; MainQuest local flag1; two pending symbolic quest requests.",
+    "source": "Actual packaged CScript and provider/template data, not captured item injection.",
+    "unsupported_inputs": "Other persons, command kinds/counts or templates outside kind25/flags0x28/cap1 fail explicitly.",
+    "failure_policy": "Validated effects commit together in the port; native failure/rollback behavior is not claimed.",
+    "presentation": "Reply controls are kept above the scene for visibility. Reopening after this handoff is disabled; local close is not a reconstructed incoming Type12 record. Item slot art/actions remain PORT_ONLY/unsupported."
+  },
+  "verification": {
+    "offline_native_contract": "python runs/iteration923-farewell/verify_native_contract.py: PASS. Exact continuation-linked terminal operations, resource hashes and item prefix; raw0xC0 stable records from successful885/889 runs checked at actual field offsets and SHA256. Derived summaries lacking raw bytes are excluded. Record occurrences are not distinct item identities.",
+    "focused": "python tests/test_cscript_dialogue_subset.py && python tests/test_inventory.py: 10 and12 tests OK, including actual-resource farewell, cap-one repeat and unsupported atomic failure.",
+    "ablation": "Replacing the grant consumer with identity in the throwaway Python process produces one owner-count failure (0 != 1), no errors. Restoration in finally yields a passing regression. No production source mutation.",
+    "actual_UI": "Two clean real Tk smoke runs; final run invokes11 controls, including the full supported reply chain and visible0x3583. Four captures show initial stock, farewell, local close without an inventory overlay, and money1000/two records including1019/1. Farewell, close and after-stock screenshots visually inspected. No choice remains after close; reopen control disabled.",
+    "full_suite": {
+      "command": "python tests/run_all.py",
+      "tests": 292,
+      "result": "OK",
+      "wall_seconds": 214.27,
+      "unrelated_stale_floor_warnings": [
+        "test_save_corpus.py",
+        "test_travel.py"
+      ]
+    },
+    "development_corrections": "The initial offline verifier wrongly treated a tag50 wrapper as a numeric call and then included derived summaries as raw records. Corrected by reading the actual graph and observation schemas: continuations belong to wrappers, cap is raw+0x34, and only raw stable records qualify. These were verifier defects, not native analysis findings."
+  },
+  "remaining_limits": [
+    "Quest reference conversion, native manager-compatible pending records, activation/drain/callback effects and persistence are unimplemented; requests are not enabled/completed quests.",
+    "Native close-flag consumer, generated Type12 packet and timing are unresolved; local hiding is PORT_ONLY.",
+    "Native startup RNG input history, initializer-entry precision, actor/sprite identity and command-call causality remain unproven.",
+    "Native item actions, modifiers, equipment, generic merge semantics and save/load are outside this selected grant subset.",
+    "No new native instruction contract was recovered; the progress is integration of existing supported contracts."
+  ],
+  "artifacts": [
+    "runs/iteration923-farewell/verify_native_contract.py",
+    "runs/iteration923-farewell/contract.json",
+    "runs/iteration923-farewell/ablation.json",
+    "runs/iteration923-farewell/gui-smoke.json",
+    "runs/iteration923-farewell/owner-before.png",
+    "runs/iteration923-farewell/farewell-before-selection.png",
+    "runs/iteration923-farewell/close-after-selection.png",
+    "runs/iteration923-farewell/owner-after.png"
+  ],
+  "cleanup": {
+    "native_or_ghidra_launched": false,
+    "native_instrumentation": "None.",
+    "viewer": "Both owned Tk smoke processes returned0 and exited through their own Quit control; no experiment-owned viewer remains.",
+    "ablation": "In-process function binding restored in finally, green control verified, process exited.",
+    "protected_inputs": "Archives and retained native captures read only. No writable Ghidra project opened or backend terminated. All controlled outputs stay inside project_root.",
+    "unrelated_changes": "Initial unrelated working-tree edits preserved and excluded from scoped staging."
+  },
+  "next": "Iteration924: recover and integrate the road/road_1 activation outcome. Reuse Iterations794/796/797/803/834: reference conversion482/483 and pending-record insertion/handoff are already recovered, not new blockers. Target ordinary gameplay drain timing, callback/template payload semantics and resulting quest-state changes with one bounded independent producer/drain observation. Do not default to adjacent-function tracing or another request inspector; implement a supported activation subset if grounded, otherwise pivot after two equivalent failures. Keep close-packet timing and persistence separate."
+}

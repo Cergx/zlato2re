@@ -435,14 +435,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         dialogue_script_nodes = _kotar_script_nodes(scripts_pak)
         dialogue_anchor_records = _kotar_native_anchor_records(dialogue_pages)
     current_inventory = None
+    items_pak = None
     if dialogue_pages and not port_only_mode:
         from inventory import initialize_fresh_hero_inventory
         from pak_reader import Pak
         # Select the recovered fresh-Hero branch, not a saved owner. The
         # Server reset writes world+0x26c4=0. Seed1 is an explicit PORT_ONLY
         # bootstrap, not recovered native startup RNG provenance or sequence.
+        items_pak = Pak(os.path.join(pak_data_dir(), 'items.pak'))
         current_inventory = initialize_fresh_hero_inventory(
-            scripts_pak, sdb_pak, Pak(os.path.join(pak_data_dir(), 'items.pak')),
+            scripts_pak, sdb_pak, items_pak,
             world_level=0, rng_seed=1)
     audio_backend = None
     audio_backend_error = None
@@ -474,6 +476,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'scene_changed': False, 'travel_status': None,
         'inventory_visible': False, 'inventory_panel': None,
         'current_inventory': current_inventory,
+        'script_state': {}, 'pending_quest_commands': (),
+        'calculated_close_requested': False,
         'saved_wallet': None, 'saved_wallet_slot': None,
         'saved_hero_root_state': None,
         'saved_owner_items_window': None, 'saved_owner_items_photos': [],
@@ -562,8 +566,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                   'independent Type12 records. CScript state writes are local '
                   'calculations. OGG playback is a PORT_ONLY DARE route; native '
                   'command handoff, mixing, and spatial parameters remain '
-                  'unresolved. The 0x3583 terminal transition is a separately '
-                  'captured clear record, not a claimed state-write result.'),
+                  'unresolved. The 0x3583 branch calculates its state write '
+                  'and item grant; quest drain and native close handoff remain unknown.'),
             wraplength=max(260, frame_width))
         dialogue_notice_label.pack()
     static_hud_notice = None
@@ -598,11 +602,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     def inventory_caption():
         current = state['current_inventory']
         current_text = (
-            'Calculated fresh Hero current owner: %d money; %d item records.\n'
-            'Native-backed first fill; PORT_ONLY seed1/zero-reset bootstrap.\n'
-            'Native RNG sequence, visible actor identity, item actions and '
-            'quest rewards remain unsupported.\n'
-            % (current.money, len(current.items)) if current is not None else '')
+            'Calculated Hero current owner: %d money; %d item records.\n'
+            'References/amounts: %s.\n'
+            'Native-backed fill/grant; PORT_ONLY seed1/zero-reset bootstrap.\n'
+            'Native RNG sequence, visible actor identity, item actions, '
+            'quest drain and persistence remain unsupported.\n'
+            % (current.money, len(current.items),
+               ', '.join('%d/%d' % (item.item_reference, item.amount)
+                         for item in current.items)) if current is not None else '')
         wallet = state['saved_wallet']
         if wallet is None:
             wallet_text = ('Wallet unavailable: choose a save slot and load '
@@ -1398,7 +1405,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             button.pack(fill='x')
             state['dialogue_choice_buttons'].append(button)
         if state['dialogue_choice_buttons']:
-            dialogue_choice_frame.pack(before=spell_button, fill='x')
+            dialogue_choice_frame.pack(before=label, fill='x')
 
     def refresh():
         if state['done']:
@@ -1414,7 +1421,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             if (dialogue_choice_frame is not None
                     and state['dialogue_choice_buttons']
                     and not dialogue_choice_frame.winfo_manager()):
-                dialogue_choice_frame.pack(before=spell_button, fill='x')
+                dialogue_choice_frame.pack(before=label, fill='x')
         else:
             if dialogue_choice_frame is not None:
                 dialogue_choice_frame.pack_forget()
@@ -1433,7 +1440,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                             % int(selected_key, 0),
                             state='normal')
                     if not dialogue_reply_button.winfo_manager():
-                        dialogue_reply_button.pack(before=spell_button)
+                        dialogue_reply_button.pack(before=label)
                 else:
                     edge = (captured_reply_transition(dialogue_pages, index)
                             if index is not None else None)
@@ -1444,7 +1451,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                             text='Select captured reply: %s' % edge[1],
                             state='normal')
                         if not dialogue_reply_button.winfo_manager():
-                            dialogue_reply_button.pack(before=spell_button)
+                            dialogue_reply_button.pack(before=label)
         viewport_offset = viewport['offset']
         if movement is not None:
             img = compose_world_view()
@@ -1454,7 +1461,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 scene, player, sprite, port_only_text, scale, dialogue_box,
                 speaker=state['port_only_speaker'],
                 viewport_offset=viewport_offset)
-        elif not presentation.closed:
+        elif not state['calculated_close_requested'] and not presentation.closed:
             page = presentation.content
             img = compose_with_dialogue(
                 scene, player, sprite, page['lines'], scale, dialogue_box,
@@ -1577,6 +1584,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         state['dialogue_page_kind'] = 'calculated'
         state['dialogue_page'] = page
         state['dialogue_error'] = None
+        state['script_state'] = calculated['script_state']
+        state['current_inventory'] = calculated['current_inventory']
         if audio_status_label is not None:
             commands = page.get('audio_commands', ())
             playbacks = page.get('audio_playbacks', ())
@@ -1623,8 +1632,41 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 deferred_command_label.pack_forget()
         refresh()
 
+    def receive_calculated_close(calculated):
+        # The script/flag request is calculated. Hiding the local page is a
+        # PORT_ONLY presentation action, not a reconstructed Type12 packet.
+        state['current_inventory'] = calculated['current_inventory']
+        state['script_state'] = calculated['script_state']
+        state['pending_quest_commands'] += calculated['deferred_commands']
+        state['calculated_close_requested'] = True
+        clear_dialogue_choice_buttons()
+        state['dialogue_index'] = None
+        state['dialogue_page_kind'] = None
+        state['dialogue_page'] = None
+        state['dialogue_error'] = None
+        if kotar_button is not None:
+            kotar_button.configure(
+                text='Kotar reopening after the handoff is unsupported',
+                state='disabled')
+        if deferred_command_label is not None:
+            requests = ', '.join(
+                command['reference'] + (
+                    '/' + command['stage_reference']
+                    if 'stage_reference' in command else '')
+                for command in state['pending_quest_commands'])
+            deferred_command_label.configure(text=(
+                'Calculated MainQuest=%g and item grant. Pending quest requests: %s. '
+                'No quest drain or persistence. Calculated close request; '
+                'local page hiding is PORT_ONLY, native Type12 handoff unresolved.'
+                % (state['script_state']['L1_Svetlograd_s1_MainQuest'], requests)))
+            deferred_command_label.pack(before=label)
+        if state['inventory_visible']:
+            inventory_status_label.configure(text=inventory_caption())
+        refresh()
+
     def show_kotar_page():
-        if not dialogue_pages or state['scene_changed']:
+        if (not dialogue_pages or state['scene_changed']
+                or state['calculated_close_requested']):
             return
         receive_kotar_page(0)
 
@@ -1638,9 +1680,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             try:
                 calculated = _calculated_kotar_page(
                     levels_pak, sdb_pak, scene.name,
-                    dialogue_script_nodes, dialogue_pages[index],
+                    dialogue_script_nodes,
+                    {**dialogue_pages[index], 'script_state': state['script_state']},
                     audio_player=audio_backend,
-                    selected_reply_key=dialogue_pages[index]['selected_reply_key'])
+                    selected_reply_key=dialogue_pages[index]['selected_reply_key'],
+                    current_inventory=state['current_inventory'],
+                    items_pak=items_pak)
                 receive_calculated_kotar_page(
                     calculated, required_index=1 if index == 0 else 3)
             except ValueError as exc:
@@ -1659,17 +1704,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 or index not in (1, 2, 3, 4, 5)
                 or selected_key not in page.get('selectable_keys', ())):
             return
-        # The final 0x3583 edge is a captured incoming clear record, not a
-        # calculated state-write outcome. Keep that distinction explicit.
-        if page.get('terminal_clear_reply_key') == selected_key:
-            receive_captured_clear()
-            return
         try:
             calculated = _calculated_kotar_page(
                 levels_pak, sdb_pak, scene.name, dialogue_script_nodes,
-                page, selected_reply_key=selected_key,
-                audio_player=audio_backend)
-            receive_calculated_kotar_page(calculated)
+                {**page, 'script_state': state['script_state']},
+                selected_reply_key=selected_key, audio_player=audio_backend,
+                current_inventory=state['current_inventory'], items_pak=items_pak)
+            if calculated['close_requested']:
+                receive_calculated_close(calculated)
+            else:
+                receive_calculated_kotar_page(calculated)
         except ValueError as exc:
             state['dialogue_error'] = str(exc)
             refresh()
@@ -1932,9 +1976,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 command=select_kotar_reply)
             kotar_notice_label = tkinter.Label(
                 root,
-                text='Kotar_povtor uses local calculated CScript state; '
-                'item/quest command effects and native variable readback '
-                'remain unsupported.',
+                text='Kotar state writes and the selected Hero item grant are '
+                'calculated. Quest requests remain pending; native drain, '
+                'variable readback and close-record handoff are unsupported.',
                 wraplength=max(260, frame_width))
             kotar_notice_label.pack()
     spell_button = tkinter.Button(
@@ -1944,7 +1988,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     inventory_button = tkinter.Button(
         root, text='Show inventory preview (PORT_ONLY)',
         command=toggle_inventory)
-    inventory_button.pack()
+    if dialogue_pages:
+        inventory_button.pack(before=label)
+    else:
+        inventory_button.pack()
     saved_owner_items_button = tkinter.Button(
         root, text='Show saved owner-item records (READ_ONLY)',
         command=open_saved_owner_items, state='disabled')
@@ -2059,7 +2106,8 @@ def _kotar_script_nodes(pak_scripts):
 
 
 def _calculated_kotar_page(pak_levels, pak_sdb, level, nodes, source_page,
-                           selected_reply_key=None, audio_player=None):
+                           selected_reply_key=None, audio_player=None,
+                           current_inventory=None, items_pak=None):
     """Calculate one supported Kotar output page from explicit reply state."""
     from cs_dialogue import evaluate_supported_dialogue
     from interaction import dialogue_content_for_keys
@@ -2081,9 +2129,16 @@ def _calculated_kotar_page(pak_levels, pak_sdb, level, nodes, source_page,
     initial_state = {'LastPhrase': phrase_key, 'LastAnswer': selected_key}
     initial_state.update(carried_state)
     result = evaluate_supported_dialogue(nodes, initial_state)
-    keys = [result['phrase_key'], *result['reply_keys']]
-    rows = dialogue_content_for_keys(
-        pak_levels, pak_sdb, level, keys[0], keys[1:])
+    if result['item_commands']:
+        from inventory import apply_person_item_commands
+        if current_inventory is None or items_pak is None:
+            raise ValueError('calculated item command requires a current owner and templates')
+        current_inventory = apply_person_item_commands(
+            current_inventory, result['item_commands'], pak_sdb, items_pak)
+    keys = ([] if result['phrase_key'] is None else
+            [result['phrase_key'], *result['reply_keys']])
+    rows = (dialogue_content_for_keys(
+        pak_levels, pak_sdb, level, keys[0], keys[1:]) if keys else [])
     if len(rows) != len(keys) or any(row[2] is None for row in rows):
         raise ValueError('calculated CScript keys did not resolve to exact SDB text')
     audio_playbacks = []
@@ -2100,11 +2155,11 @@ def _calculated_kotar_page(pak_levels, pak_sdb, level, nodes, source_page,
                     'error': str(exc),
                 })
     speakers = {row[0] for row in rows}
-    if len(speakers) != 1:
+    if rows and len(speakers) != 1:
         raise ValueError('calculated dialogue keys resolved inconsistent speakers')
     return {
         'title': 'calculated from compiled Kotar CScript',
-        'speaker': next(iter(speakers)),
+        'speaker': next(iter(speakers)) if speakers else None,
         'lines': [row[2] for row in rows],
         'keys': keys,
         'display_keys': keys,
@@ -2118,6 +2173,9 @@ def _calculated_kotar_page(pak_levels, pak_sdb, level, nodes, source_page,
             if name not in ('LastPhrase', 'LastAnswer')
         },
         'state_writes': result['state_writes'],
+        'item_commands': result['item_commands'],
+        'current_inventory': current_inventory,
+        'close_requested': result['close_requested'],
     }
 
 def _observed_kotar_pages(pak_levels, pak_sdb, level):
@@ -2429,7 +2487,6 @@ def _kotar_native_anchor_records(pages):
             or record_bytes(stage5_next) != record_bytes(clear_data)):
         raise ValueError('captured 0x3583 route does not match the separate CLEAR fixture')
     anchors[-1]['visible_text'] = [stage5_visible_content]
-    anchors[-1]['terminal_clear_reply_key'] = 0x3583
     return anchors
 
 
@@ -2473,7 +2530,6 @@ def _anchor_calculated_kotar_page(page, anchors):
         **page,
         'display_keys': list(display_keys),
         'selectable_keys': list(anchor.get('selectable_keys', ())),
-        'terminal_clear_reply_key': anchor.get('terminal_clear_reply_key'),
         'lines': display_lines,
     }, anchor)
 

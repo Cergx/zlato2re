@@ -3942,7 +3942,7 @@
     "why": "the validator's lesson-loss guard compares the working state file against git HEAD. Once a lossy edit is COMMITTED, HEAD itself contains the loss and the comparison passes forever. These counters are the independent anchor: they live in the evidence file, only ever increase, and the validator requires the state file to meet or exceed them.",
     "state_max_lesson": 133,
     "state_lesson_count": 132,
-    "recorded_at_iteration": 922,
+    "recorded_at_iteration": 923,
     "iteration_914_note": "Iteration914 did not recover a native L3_1 person-interaction consumer: the 14 exact SEF person placements have resource-resolved scr_dialog references, but the bounded current CScript evaluator still fails closed on unsupported state/command paths and does not prove actor/speaker identity. Pivoted to a manual PORT_ONLY exact-resource L3_1 -> L3_2 scene switch, requiring the unique tg_exit_L3_2.scr edge, packaged L3_2 .lvl, and exact L3_2_e_L3_1 points_entrance record. Tk screenshots/content confirmed the L3_2 scene and entry metadata with no actor; the L1_3 -> L1_2 regression remained. 9 focused and 280 full-suite tests passed. Fixed static_hud_layer initialization for non-HUD scene startup. No native game, Ghidra query, instrumentation, or configured-input writes. Existing Ghidra MCP PID26388 was left untouched. See evidence/product-iteration-914.json and runs/iteration914-l3-1-interaction/.",
     "iteration_903_note": "Iteration903 recovered Server FUN_1403A010 Tag2 as a short-circuit boolean AND and FUN_1403D944 result routing (zero -> node+0x08, nonzero -> node+0x0c). D143 node1063 applies that gate to Tag11(L23_IvlisHome_HelpIvlis,16) and Tag7(L23_zevfira_povtor,0), but operand/runtime state and either successor's path to D_Say886 remain unresolved. FUN_1400E710/FUN_14043EAC are a dialogue resource-cache/read/parse path, not proof of click-time dispatch. Four disposable read-only Ghidra queries passed exit/marker/hash/cleanup checks; no game runtime or production code. See evidence/product-iteration-903.json.",
     "iteration_895_note": "Iteration895 reused the full Iteration812 FUN_14055c58 decompilation rather than rerunning its completed Ghidra query. The normal output branch sets event flag0x401, emits it as dword2, and writes a positive-clamped magnitude to dword3; the Iteration820 FUN_1401ccac receiver subtracts dword3 from receiver LIFE when event flag0x400 is set. Static caller fields are source/target Server actor keys, but no runtime actor pair/event was captured. The formula and gameplay input causality remain open. No code/runtime/instrumentation; see evidence/product-iteration-895.json.",
@@ -4223,7 +4223,8 @@
     "iteration_915_note": "Iteration915 screenshot-content-gated the disposable slot3 load to the L3_1 gameplay scene; exact save SHA matches the existing slot3/L3_1 record. Hover point (814,150) reviewed as wall/roof, not a target. One separate screenshot-visible doorway candidate click (812,213) left the screenshot in the same L3_1 scene at 8s/20s; target identity remains unknown, so this does not test or refute tg_exit_L3_2. No actor handoff, entry consumption, or cell-to-pixel mapping recovered. HKCU restore and disposable baseline reset passed; no owned game/DXWnd process remained. No implementation or Ghidra query. See evidence/product-iteration-915.json.",
     "iteration_916_note": "Iteration916 uniquely joined L3_1 tg_exit_L3_2.scr to resource L3_1_T38_transfer and zero-based TDSC ordinal 29/36 ([5,38,2343,490,17,name]); this does not establish screen or native object identity. The fresh disposable screenshot-gated run stalled at the main-menu input gate and never attached the geometry probe or tested the travel trigger. The user had reported a loaded game; the invocation incorrectly launched a new run. Owned cleanup restored HKCU/runtime and left no GoldenLand/DXWnd processes. See evidence/product-iteration-916.json and runs/iteration916-l3-1-trigger-identity/. Lesson high-water remains 133/132.",
     "iteration_918_note": "Iteration918 read-only Ghidra confirms Client 0x120391F0 as the +0x0C entry of vtable 0x12125D08 installed by FUN_12039410, which requests door_open_ssh and door_close_ssh; factory caller FUN_120C1EF8. The generic collector/rectangle caller was already established in Iteration844. This narrows class/method ownership but does not join exact L3_1 T38/TDSC resource 38 to a constructed instance. No gameplay behavior, tests, runtime, debugger, or instrumentation. See evidence/product-iteration-918.json and runs/iteration918-client-door-vtable/analysis.json.",
-    "iteration_922_note": "Resource-calculated seeded fresh Hero owner integrated in L1_3. CW007F refuted the p=1 certainty shortcut; CRT draw consumption and PC24 comparison now calculated, seed1/reset0 remain PORT_ONLY. Two native output matches do not prove RNG input/call parity. Nine focused and289 full-suite tests pass; actual Tk surface inspected. No item actions/reward/quest/drain/persistence added. Four disposable queries and source/copy hashes/cleanup verified; both owned native runs restored/reset/cleaned, context suspend/resume verified. Original861 failure/matcher/pre-run equality remain UNKNOWN. Lesson max/count unchanged133/132."
+    "iteration_922_note": "Resource-calculated seeded fresh Hero owner integrated in L1_3. CW007F refuted the p=1 certainty shortcut; CRT draw consumption and PC24 comparison now calculated, seed1/reset0 remain PORT_ONLY. Two native output matches do not prove RNG input/call parity. Nine focused and289 full-suite tests pass; actual Tk surface inspected. No item actions/reward/quest/drain/persistence added. Four disposable queries and source/copy hashes/cleanup verified; both owned native runs restored/reset/cleaned, context suspend/resume verified. Original861 failure/matcher/pre-run equality remain UNKNOWN. Lesson max/count unchanged133/132.",
+    "iteration_923_note": "Selected Kotar farewell now executes local MainQuest1 and resource-resolved kind25/flags40/cap1 grant into current owner through CScript. Money1000 unchanged; reference1019 amount1 added; storyline/stage requests retained, no captured-clear injection. Native close handoff/drain/persistence unsupported, local hiding PORT_ONLY; native RNG/bootstrap and actor identity limits remain. Offline raw885/889 comparisons pass, real Tk route/4 surfaces inspected, grant ablation RED/restored GREEN, 22 focused and292 full-suite tests pass. No GoldenLand/Ghidra or native instrumentation; owned viewers quit, Python ablation restored. Reuse803/834 conversion/handoff rather than reopening them; next targets actual activation consumer. Lesson133/count132 unchanged."
   },
   "cs_compiled_dialogue_format": {
     "status": "PROVEN_STATIC - it is a SERIALISED RECORD STREAM, not a virtual machine",
@@ -5003,5 +5004,151 @@
     ],
     "verification": "289 full-suite tests OK; nine focused regressions; two native current-owner output matches, not RNG input parity; exhaustive PC24 endpoint; actual Tk surface smoke; four exit0/verified/hash-unchanged/cleanup-verified disposable queries.",
     "next": "Use the calculated current owner to integrate the supported Kotar farewell state-write and mode-zero QST_1_0_51 item-grant subset through CScript, reusing existing contracts. Identify remaining quest-command transaction/drain boundaries before declaring the farewell completed. Do not repeat baseline/provider/geometry confirmations or route through the captured-clear shortcut as calculated execution."
+  },
+  "ITERATION923_KOTAR_FAREWELL_CURRENT_OWNER_GRANT": {
+    "status": "IMPLEMENTED_SUPPORTED_FAREWELL_EFFECTS; NATIVE_OUTPUT_AGREEMENT; QUEST_DRAIN_UNKNOWN",
+    "primary_evidence": "evidence\\product-iteration-923.json",
+    "missing_contract": "Connect the compiled farewell branch's state write and person/item/count command to a calculated current owner, without substituting its captured clear packet or discarding subsequent quest requests.",
+    "uncertainty_reduced": [
+      "Tag50 assignment now binds L1_Svetlograd_s1_MainQuest to local session state.",
+      "The evaluator materializes all three selected person/item/count arguments from the graph, and the page calculation dispatches them through inventory.apply_person_item_commands.",
+      "The selected current-item record is constructed from technical-name and tag4 resources and appended as a distinct cap-one record without native owner/registry IDs.",
+      "The real 0x3583 button commits the calculated current owner/global state and retains ordered storyline/stage requests instead of invoking receive_captured_clear."
+    ],
+    "executable_outcome": {
+      "before": "Selected seeded fresh owner: kind18/reference812/amount1000.",
+      "after": "Same money plus kind25/reference1019/amount1/flags40/cap1; MainQuest local flag1; two pending symbolic quest requests.",
+      "source": "Actual packaged CScript and provider/template data, not captured item injection.",
+      "unsupported_inputs": "Other persons, command kinds/counts or templates outside kind25/flags0x28/cap1 fail explicitly.",
+      "failure_policy": "Validated effects commit together in the port; native failure/rollback behavior is not claimed.",
+      "presentation": "Reply controls are kept above the scene for visibility. Reopening after this handoff is disabled; local close is not a reconstructed incoming Type12 record. Item slot art/actions remain PORT_ONLY/unsupported."
+    },
+    "verification": {
+      "offline_native_contract": "python runs/iteration923-farewell/verify_native_contract.py: PASS. Exact continuation-linked terminal operations, resource hashes and item prefix; raw0xC0 stable records from successful885/889 runs checked at actual field offsets and SHA256. Derived summaries lacking raw bytes are excluded. Record occurrences are not distinct item identities.",
+      "focused": "python tests/test_cscript_dialogue_subset.py && python tests/test_inventory.py: 10 and12 tests OK, including actual-resource farewell, cap-one repeat and unsupported atomic failure.",
+      "ablation": "Replacing the grant consumer with identity in the throwaway Python process produces one owner-count failure (0 != 1), no errors. Restoration in finally yields a passing regression. No production source mutation.",
+      "actual_UI": "Two clean real Tk smoke runs; final run invokes11 controls, including the full supported reply chain and visible0x3583. Four captures show initial stock, farewell, local close without an inventory overlay, and money1000/two records including1019/1. Farewell, close and after-stock screenshots visually inspected. No choice remains after close; reopen control disabled.",
+      "full_suite": {
+        "command": "python tests/run_all.py",
+        "tests": 292,
+        "result": "OK",
+        "wall_seconds": 214.27,
+        "unrelated_stale_floor_warnings": [
+          "test_save_corpus.py",
+          "test_travel.py"
+        ]
+      },
+      "development_corrections": "The initial offline verifier wrongly treated a tag50 wrapper as a numeric call and then included derived summaries as raw records. Corrected by reading the actual graph and observation schemas: continuations belong to wrappers, cap is raw+0x34, and only raw stable records qualify. These were verifier defects, not native analysis findings."
+    },
+    "reused_native_contract": {
+      "status": "PASS",
+      "scope": "offline packaged terminal graph and existing native observations; no native/Ghidra execution",
+      "resources": {
+        "scripts.pak_member": "scripts\\dialogs\\l1_1\\l1_3.p1_kotar.d1.age.cs",
+        "scripts_member_sha256": "41537755168509997edd337e55e6b5dbb8c55559f1cf88e883e6c4d5711ce2d0",
+        "items.pak_member": "items\\data\\1019.itm",
+        "item_template_sha256": "5b36d7723207ffc12f0d5604a59263a74575e69f09e606024a4a60372f7efc43",
+        "template_id": 1019,
+        "version": 4,
+        "kind": 25,
+        "raw_flags": 40,
+        "quantity_limit": 1,
+        "icon_path": "T_QUEST_ITEM\\QST_1_0_51.bmp"
+      },
+      "trigger_guard": {
+        "node": 422,
+        "state": "LastAnswer",
+        "equals": 13699,
+        "true_continuation": 427
+      },
+      "terminal_commands": [
+        {
+          "operation": "state_write",
+          "node": 428,
+          "state": "L1_Svetlograd_s1_MainQuest",
+          "value": 1.0
+        },
+        {
+          "operation": "command",
+          "node": 431,
+          "command_id": 83886084,
+          "arguments": [
+            "Hero",
+            "QST_1_0_51",
+            1.0
+          ]
+        },
+        {
+          "operation": "command",
+          "node": 437,
+          "command_id": 117440516,
+          "arguments": [
+            "road"
+          ]
+        },
+        {
+          "operation": "command",
+          "node": 441,
+          "command_id": 117440513,
+          "arguments": [
+            "road",
+            "road_1"
+          ]
+        },
+        {
+          "operation": "command",
+          "node": 446,
+          "command_id": 16777221,
+          "arguments": [
+            0.0
+          ]
+        }
+      ],
+      "native_observation_comparison": [
+        {
+          "iteration": 885,
+          "stable_matching_records": 2,
+          "reference": 1019,
+          "amount": 1,
+          "kind": 25,
+          "raw_flags": 40,
+          "quantity_limit": 1,
+          "record_sha256": [
+            "7d7cd1970da4505341dbbecef026746267fbc4b46fc495b4308e9e303bb5e067"
+          ]
+        },
+        {
+          "iteration": 889,
+          "stable_matching_records": 5,
+          "reference": 1019,
+          "amount": 1,
+          "kind": 25,
+          "raw_flags": 40,
+          "quantity_limit": 1,
+          "record_sha256": [
+            "e844f29e3c0c7eb0a2ce995dea3478819fa316b8e8b74aa7bdf0c2a77a30f697"
+          ]
+        }
+      ],
+      "unresolved_links": [
+        "Native command call causality: the static graph and output comparison do not prove which native call executed this command.",
+        "Quest-manager drain and CloseDialog close-record generation remain unresolved.",
+        "Native initializer RNG provenance remains unresolved."
+      ],
+      "limits": [
+        "The packaged graph preserves continuation links; it does not infer timing or command-call causality.",
+        "Observed item agreement is output comparison, not proof that this graph caused the captured item.",
+        "No item action/modifier behavior, quest drain, persistence, or captured registry IDs are asserted.",
+        "No native game, debugger, or Ghidra process is launched."
+      ]
+    },
+    "remaining_limits": [
+      "Quest reference conversion, native manager-compatible pending records, activation/drain/callback effects and persistence are unimplemented; requests are not enabled/completed quests.",
+      "Native close-flag consumer, generated Type12 packet and timing are unresolved; local hiding is PORT_ONLY.",
+      "Native startup RNG input history, initializer-entry precision, actor/sprite identity and command-call causality remain unproven.",
+      "Native item actions, modifiers, equipment, generic merge semantics and save/load are outside this selected grant subset.",
+      "No new native instruction contract was recovered; the progress is integration of existing supported contracts."
+    ],
+    "next": "Iteration924: recover and integrate the road/road_1 activation outcome. Reuse Iterations794/796/797/803/834: reference conversion482/483 and pending-record insertion/handoff are already recovered, not new blockers. Target ordinary gameplay drain timing, callback/template payload semantics and resulting quest-state changes with one bounded independent producer/drain observation. Do not default to adjacent-function tracing or another request inspector; implement a supported activation subset if grounded, otherwise pivot after two equivalent failures. Keep close-packet timing and persistence separate."
   }
 }

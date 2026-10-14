@@ -50,9 +50,10 @@ again matching the paired native record and visible reply row.
 
 The native capture then proves selection of visible row `0x3583` reaches a
 renderable world frame and paired Type12 record ID 7 with zero phrase/replies.
-The viewer feeds that separate, exact record fixture only after its
-`0x3583` choice and closes dialogue via `DialoguePresentation`; it does not
-run the unsupported source-side state write. Stage-3 `0x3AAD` is displayed
+The `0x3583` choice now evaluates the packaged terminal branch: local main-quest
+flag write, current-owner item grant, retained storyline/stage requests and a
+close request. Local page hiding is PORT_ONLY; no native Type12 record is generated.
+Stage-3 `0x3AAD` is displayed
 as plain text, never a button. The captured name “Вертас” remains a fixture
 substitution, not player-identity proof. Altered keys, unanchored outputs,
 and unverified edges are rejected. `D` replays the initial page; “Quit
@@ -126,8 +127,9 @@ smoke opens the replay viewer only; it does not launch GoldenLand.
 Generated keys and SDB text are independent of native type-12 content. Each
 calculated output is matched to exactly one native record by its complete raw
 phrase/reply key sequence; captured records provide only independent
-validation, lifecycle IDs, and screenshot-gated row visibility. Native
-item/quest command effects remain unsupported. `RS_QuestComplete` is now
+validation, lifecycle IDs, and screenshot-gated row visibility. The selected
+Hero grant is calculated against the current owner; native quest drain remains
+unsupported. `RS_QuestComplete` is
 preserved in calculated dialogue output as an ordered deferred request carrying
 its ASCII resource reference (for example, `armor`), but this does not resolve
 the request to a native quest key or mutate quest state. The Tk viewer labels
@@ -136,8 +138,8 @@ The calculated `0x31B4` result matches the native phrase `0x52` record. Its
 two screenshot-proven reply rows resolve to exact SDB text, but only `0x31B7`
 is selectable. Selecting `0x31B7` and then `0x31C9` calculates the native
 `0x2A75` and `0x31CA` checkpoints under distinct Type12 anchor and exact row
-text checks. The native-selected `0x3583` route feeds the separately captured
-clear record and is marked record-backed rather than an interpreted VM effect.
+text checks. The `0x3583` route no longer injects its captured clear fixture:
+it calculates the bounded terminal effects described below.
 
 ### Native-supported RL_5 movement with terrain and snapshot-backed routes
 
@@ -531,9 +533,38 @@ with native samples is not proof of matching RNG input/causality. The model is
 discarded on manual destination or saved-area scene switches. Saved BT_HERO
 previews remain separate and do not replace this current owner.
 
-This closes calculated baseline initialization, not reward/quest execution or
-a playable inventory UI. Non-degenerate random quantities, multi-row first fill,
-regeneration, other item kinds, equipment, spending, quest effects, native startup
-RNG provenance and persistence remain unsupported. Existing slot art is still a
-PORT_ONLY preview, not an owned-item layout. Evidence:
+This closes calculated baseline initialization, not a playable inventory UI.
+Non-degenerate random quantities, multi-row first fill, regeneration, equipment,
+spending, native startup RNG provenance and persistence remain unsupported.
+Slot art is a PORT_ONLY preview, not an owned-item layout. Evidence:
 `evidence/product-iteration-922.json`.
+
+## Calculated Kotar farewell grant and pending quest handoff
+
+Iteration923 connects the selectable `0x3583` reply to the compiled CScript
+branch instead of its captured-clear shortcut. It calculates
+`L1_Svetlograd_s1_MainQuest=1`, dispatches
+`RS_PersonAddItem(Hero,QST_1_0_51,1)` to the current owner, retains
+`RS_StorylineQuestEnable(road)` and `RS_StageEnable(road,road_1)` in order,
+and calculates the `D_CloseDialog(0)` request.
+
+The technical provider and tag-4 template supply the item identity and raw fields;
+native process-local owner/registry IDs are never port constants. Supported
+kind25/flags0x28/cap1 items receive a distinct record: existing cap-one records
+are not merged, and kind25 bypasses the mode-zero duplicate rejection. The selected
+grant consumes no calculated RNG draw. The actual farewell button changes the
+current owner from money1000 alone to money1000 plus reference1019/amount1.
+This matches retained native output from Iterations885/889, not an observed
+instruction-level causal trace.
+
+The session commits validated effects together; native failure/rollback policy
+is not claimed. Quest requests stay pending, not completed or enabled quests.
+Local dialogue hiding is PORT_ONLY: the native close-flag consumer, generated
+Type12 record and timing remain unknown. Reopening after this handoff is disabled
+rather than resetting state and granting again. Native item actions, modifiers,
+quest drain and save/load persistence remain unsupported. Seed1/reset0 and
+visible-player identity retain the Iteration922 limits. Verification exercises
+the real Tk controls, compares retained raw native records and proves that
+ablating the grant fails the owner-count regression.
+Evidence: `evidence/product-iteration-923.json`; artifacts under
+`runs/iteration923-farewell/`.

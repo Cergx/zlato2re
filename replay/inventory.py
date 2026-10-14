@@ -142,3 +142,32 @@ def initialize_fresh_hero_inventory(scripts_pak, sdb_pak, items_pak, *,
             items.append(CurrentItem(kind, reference, chunk, flags, limit))
             quantity -= chunk
     return CurrentInventory(tuple(items), world_level, rng.state)
+
+
+def apply_person_item_commands(inventory, commands, sdb_pak, items_pak):
+    """Apply the closed RS_PersonAddItem subset to the named current owner."""
+    additions = []
+    references = None
+    for command in commands:
+        if (command.get('command_id') != 0x05000004
+                or command.get('person') != 'Hero'
+                or command.get('amount') != 1
+                or not isinstance(command.get('reference'), str)):
+            raise UnsupportedInventory('unsupported person item command')
+        if references is None:
+            references = technical_item_references(
+                sdb_pak.read(r'sdb\items\tech_names.sdb'))
+        try:
+            reference = references[command['reference']]
+        except KeyError as error:
+            raise UnsupportedInventory('unknown technical item name') from error
+        template = parse_tag4_item_record(
+            items_pak.read(r'items\data\%d.itm' % reference))
+        if template['template_id'] != reference:
+            raise UnsupportedInventory('technical-name/template identity mismatch')
+        kind, flags, limit = template['unresolved_header']
+        if kind != 0x19 or flags != 0x28 or limit != 1:
+            raise UnsupportedInventory('item is outside the recovered cap-one grant path')
+        additions.append(CurrentItem(kind, reference, 1, flags, limit))
+    return CurrentInventory(inventory.items + tuple(additions),
+                            inventory.world_level, inventory.rng_state_after_fill)
