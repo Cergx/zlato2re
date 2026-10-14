@@ -22,7 +22,7 @@
   },
   "static_contract": {
     "registered_callback": "RS_QuestComplete id 0x07000000 at 0x140403DC calls gate FUN_14038C6C(3); gate-false returns the shared floating constant, gate-true calls FUN_140591B8 then returns the same constant. This handler does not itself reveal a committed quest effect or a command-to-key conversion.",
-    "helper_140591b8": "Function occupies 0x140591B8..0x14059F68 inclusive (3505 bytes). It queries the manager keyed by the first dword using FUN_14004F14; returns zero when the key is absent and one when found, writing the associated value pointer through the output parameter. The eight-dword copy observed by iteration620 is in the caller/consumer path, not this helper. This supersedes the iteration620 helper characterization.",
+    "helper_140591b8": "SUPERSEDED by Iteration927: 0x140591B8..0x14059F68 is the large RS_QuestComplete writer, not a pure lookup. It resolves the technical reference through DAT14088E0C+0x2C, samples the clock via DAT14088E14+0x18, calls 0x14004F14 for admitted-root lookup, preserves start/visibility fields, supplies end fields and queues child/root completion records. Actual native writer->pending->drain execution under synthetic ABI/resource-backed inputs is in evidence/product-iteration-927.json. Missing-root/allocation and live invocation remain unclaimed.",
     "lookup_14004f14": "Linear/binary lookup of the first-dword key in a sorted key/value table; boolean return and output pointer. It is not a struct-copy routine.",
     "consumer_1405a46c": "The manager processing method scans pending-record presence bits and records at stride 0x58. It performs keyed quest lookup and updates whole-quest or matching-stage record fields; a zero-status missing stage may append a child record, while a nonzero-status missing stage is ignored. The pending bitmap is cleared after the drain. It returns the pending-record count. Field labels here are structural; native quest completion semantics and visible progression timing are not claimed.",
     "evidence_links": [
@@ -67,7 +67,7 @@
     "independent_native_execution": "The 8-case native-byte emulator fixture output is runs/iteration794-quest-consumer/native-oracle.json; this is instruction execution of the authoritative unchanged Server.dll bytes, not a live native game experiment."
   },
   "supersedes": {
-    "product_iteration620": "Corrects its claim that 0x140591B8 copies an eight-dword quest structure: the helper is a keyed boolean lookup and output-pointer producer. The caller/consumer owns the record-copy path.",
+    "product_iteration620": "SUPERSEDED correction at927: neither a terminal struct-copy-only characterization nor794's pure-lookup characterization describes140591B8. It is the full completion writer;14004F14 is its keyed lookup. Retain independent620 handler/reference evidence, but use927's causal writer/drain evidence for completion effects.",
     "iteration788_command_usage": "No change to P618 command occurrence counts or reachability evidence; the six source occurrences remain static-only, and command effects remain unresolved."
   },
   "next": "On explicit user resume, recover the CScript ASCII resource-reference to native quest-table key/record mapping using writer and call-site evidence, and determine where the pending record is handed to the 0x1405A46C manager. Keep RS_QuestComplete requests deferred and unmutated until this conversion/dispatch contract is independently established."

@@ -1,0 +1,56 @@
+{
+  "iteration": 927,
+  "status": "SUPPORTED_ADMITTED_ROOT_COMPLETION_PROJECTION; NO_NEW_PLAYABLE_COMPLETION_INVOCATION",
+  "missing_gameplay_contract": "RS_QuestComplete's admitted-root/stage mutation, partition/visibility inputs, completion-date producer and pending-to-diary effects, needed before a real script invocation can complete a quest in the runnable session.",
+  "why_this_investigation_can_resolve_it": "Reuse the closed reference/count-fill/Client decoder/default-clock contracts through926, then execute the actual Server completion writer and drain with controlled admitted-root ABI inputs and the actual SDB resolver boundary. Comparing state and ordered pending output isolates the command effect rather than tracing adjacent functions. Exact packaged command extraction identifies a genuine source invocation without asserting actor ownership or graph eligibility.",
+  "new_executable_behavior": [
+    "Existing QuestRegistrations.enqueue/consume and DiaryRegistrations.receive now accept deferred0x07000000 completion for an already-admitted root with no same-key pending request.",
+    "Completion closes zero-status admitted children, retains start date/visibility/membership, sets root raw status1 and current end date, and projects native selector511 minus nonzero-root count to the existing unsigned-byte Client normalization.",
+    "The existing journal renderer selects end date for the supported nonzero partition, including refresh of an already-open window. Repeated completion refreshes end date without reopening closed children.",
+    "This is a callable calculated command-to-diary subset, not a restored playable Ivlis/world completion route. No production mark-complete control, debug actor or recorded-state injection was added."
+  ],
+  "new_recovered_contracts": {
+    "writer": "0x140591B8 is the full completion writer, not the pure lookup claimed at794. Its gated handler calls with the reference pointer; SDB+0x2C resolves it, clock+0x18 supplies8 words, and0x14004F14 performs admitted-root lookup.",
+    "dates_status": "For the exercised existing-root cases, start8words at+0x14 and visibility+0x0C/tail+0x54 remain; status+8 becomes1 and end8words at+0x34 are supplied by current clock. The typed projection retains only supported date words; it does not serialize a full native record.",
+    "ordered_pending": "With no same-key pending input, zero-status children produce two ordered passes of completion headers followed by the root sentinel header.0/1/2 open children yield1/3/5 pending records. Already nonzero children are skipped. A two-open-child control distinguishes two passes from adjacent duplicates per child.",
+    "selector": "The exercised singleton completed root stores510; existing host/Client byte narrowing supplies254. The writer computes511 minus the number of nonzero roots.",
+    "drain": "Native0x1405A46C NULL query retains pending, while buffer fill consumes it and clears the bitmap. The calculated API preserves the same query-versus-fill separation.",
+    "source": "Exact TierA1546-node resource scripts\\dialogs\\zlato_czen_1\\l2_2.p71_ivlis.d71.age.cs contains8 RS_QuestComplete(road) nodes:263,300,362,461,593,673,840,939. This is resource identity, not runtime actor/scene ownership."
+  },
+  "uncertainty_reduced": [
+    "Recovered a causal writer-to-pending-to-drain completion transition and ordered child/root notifications, replacing794's incorrect pure-lookup characterization.",
+    "Established the second date group's completion-clock source for admitted-root completion and integrated its date selection into the calculated diary.",
+    "Located actual packaged command arguments, but did not establish an eligible full-graph invocation or native Ivlis actor/world binding."
+  ],
+  "verification": {
+    "native_code": "runs/iteration927-completion/verify_completion.py PASS:9 distinct fresh-state/time comparisons (0/1/2 open children across3 completions), plus3 restored green repeats after a completion-suppression RED ablation. Actual Server instruction execution uses synthetic ABI roots and a resource-backed SDB boundary, not live gameplay.",
+    "focused_tests": "python tests/test_quest_registration.py:9 OK; python tests/test_cscript_dialogue_subset.py:10 OK. Re-exercised after the two-pass ordering correction.",
+    "full_suite": "python tests/run_all.py:307 tests OK after the final two-pass ordering correction; wall211.54s. Existing unrelated save/travel floor warnings were preserved.",
+    "actual_ui": "Owned Tk viewer drove the supported Kotar farewell and existing journal callback. A controlled decoded node263 API input, with elapsed1080000ms, produced pending3, status1, child483 closed, start11.05.1124/end12.05.1124, money1000/bracelet1. Captured completed journal visually inspected. This control is NOT full-graph/native actor/world execution.",
+    "graph_controls": "Diagnostic, non-native-observed state hypotheses fail at unsupported Tag2 node1338 for LastPhrase0/LastAnswer0 and at command argument arity for13009/15196. Static +8/+C paths do not prove branch feasibility. Reuse903's established Tag2 contract; do not count duplicate confirmation as new evidence.",
+    "missing_root": "Two materially equivalent synthetic missing-root executions produced UcError; an unmodeled path remains UNKNOWN, not a no-op. API rejects unadmitted/same-key-pending completion rather than inventing it."
+  },
+  "remaining_blocker": "Actual Ivlis person/scene/dialogue-entry ownership and native-backed eligible state/commands remain unbound. The packaged source and controlled API demonstration do not establish a naturally executable player completion route.",
+  "fidelity_limits": [
+    "Permission-gate semantics, missing-root allocation, full88-byte payloads/opaque stage timestamps, full wire transport and save persistence are unsupported.",
+    "Supported projection is limited to admitted roots and known stage-enable-created children/status0 or1. Native UI timing, layout, frame/pause scheduling remain PORT_ONLY.",
+    "No new gameplay movement, interaction, travel, combat or quest-world invocation is claimed. Manual switches/debug actors/read-only displays are not counted as restored gameplay."
+  ],
+  "cleanup": "Owned viewer quit cleanly; GUI helper removed after proof. No GoldenLand/DXWnd/debugger/instrumentation or writable Ghidra project was created by927. Process checks returned no GoldenLand/DXWnd rows. Existing MCP/backend, immutable inputs, unrelated edits and the original861 historical unknowns were preserved.",
+  "supersedes": "Corrects product794 helper140591B8 and its correction of620 in place; preserves unrelated historical794 evidence.",
+  "artifacts": [
+    "runs/iteration927-completion/execute_writer.py",
+    "runs/iteration927-completion/manifest.json",
+    "runs/iteration927-completion/writer-observation.json",
+    "runs/iteration927-completion/manifest-v2.json",
+    "runs/iteration927-completion/writer-observation-v2.json",
+    "runs/iteration927-completion/two-open-children.json",
+    "runs/iteration927-completion/road-candidates.json",
+    "runs/iteration927-completion/script-context.json",
+    "runs/iteration927-completion/verify_completion.py",
+    "runs/iteration927-completion/verification.json",
+    "runs/iteration927-completion/gui/gui-smoke.json",
+    "runs/iteration927-completion/gui/enabled-before-control.png",
+    "runs/iteration927-completion/gui/completed-after-api-control.png"
+  ]
+}

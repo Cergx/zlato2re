@@ -1697,7 +1697,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             text=('Calculated enqueue-time dates, registration and keyed SDB '
                   'text, not captured playback. Native startup/default-rate '
                   'clock calculation; frame/pause scheduling is PORT_ONLY. '
-                  'Raw flags do not establish completion. No speed-control, '
+                  'Admitted-root completion projection is supported; actual '
+                  'Ivlis/world invocation remains unbound. No speed-control, '
                   'save/load, full wire or window-layout parity.'),
             justify='left', wraplength=750).pack(padx=10, pady=8)
         body = tkinter.Text(window, width=90, height=12, wrap='word')
@@ -1726,8 +1727,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                              state['current_diary'].storyline_rows(quest_catalog))
             deferred_command_label.configure(text=(
                 'Calculated MainQuest=%g and item grant; registered quest key(s): %s. '
-                '%d dated enable requests consumed; pending=0. Completion, '
-                'persistence and native close/pause timing remain unsupported.'
+                '%d dated quest requests consumed; pending=0. Native completion '
+                'invocation, persistence and close/pause timing remain unsupported.'
                 % (state['script_state']['L1_Svetlograd_s1_MainQuest'], keys, count)))
 
     def receive_calculated_close(calculated):

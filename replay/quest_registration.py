@@ -1,9 +1,9 @@
 """Calculated storyline/stage registration, not a native packet clone.
 
 794/803/924 establish enable requests and the count/fill admission lifecycle.
-925 closes the host descriptor -> Client diary visibility/key handoff; 926
-adds enqueue-time Y/M/D snapshots from the calculated default-rate clock.
-Opaque bytes, completion and persistence are NOT modeled.
+925 closes registration/Client header delivery; 926 adds enqueue-time dates.
+927 projects the admitted-root RS_QuestComplete writer/consumer transition.
+Opaque bytes, native world/script invocation and persistence are NOT modeled.
 """
 from dataclasses import dataclass, replace
 
@@ -12,6 +12,7 @@ from game_clock import journal_date
 
 STORYLINE_ENABLE = 0x07000004
 STAGE_ENABLE = 0x07000001
+QUEST_COMPLETE = 0x07000000
 
 
 class UnsupportedQuestRegistration(ValueError):
@@ -44,12 +45,13 @@ class QuestCatalog:
 
 
 @dataclass(frozen=True)
-class EnableRequest:
+class QuestRequest:
     key: int
     child_key: int  # -1 is the native root sentinel.
     value_word: int
     flag_word: int
     date_words: tuple[int, int, int]
+    end_date_words: tuple[int, int, int] | None = None
 
 
 @dataclass(frozen=True)
@@ -60,6 +62,8 @@ class RegisteredQuest:
     selector: int
     date_words: tuple[int, int, int]
     children: tuple[int, ...] = ()
+    completed_children: tuple[int, ...] = ()
+    end_date_words: tuple[int, int, int] | None = None
 
 
 @dataclass(frozen=True)
@@ -75,6 +79,7 @@ class DiaryRow:
 class QuestNotification:
     descriptor: int
     date_words: tuple[int, int, int] | None  # Host omits dates for child headers.
+    end_date_words: tuple[int, int, int] | None = None
 
 
 def project_descriptor(key, child_key, value_word, flag_word, selector):
@@ -96,7 +101,7 @@ def decode_descriptor(descriptor):
 @dataclass(frozen=True)
 class QuestRegistrations:
     roots: tuple[RegisteredQuest, ...] = ()
-    pending: tuple[EnableRequest, ...] = ()
+    pending: tuple[QuestRequest, ...] = ()
 
     @property
     def notification_count(self):
@@ -109,23 +114,36 @@ class QuestRegistrations:
         known.update(request.key for request in self.pending
                      if request.child_key == -1)
         date_words = clock.snapshot()[:3]
+        admitted = {root.key: root for root in self.roots}
         for command in commands:
             kind = command.get('command_id')
-            if kind not in (STORYLINE_ENABLE, STAGE_ENABLE):
+            if kind not in (STORYLINE_ENABLE, STAGE_ENABLE, QUEST_COMPLETE):
                 raise UnsupportedQuestRegistration('unsupported quest command')
             key = catalog.resolve(command.get('reference'))
-            if kind == STORYLINE_ENABLE:
+            if kind == QUEST_COMPLETE:
+                if key not in admitted or any(r.key == key for r in self.pending + tuple(requests)):
+                    raise UnsupportedQuestRegistration('completion requires an admitted root without same-key pending requests')
+                root = admitted[key]
+                # Native writer emits two ordered passes over status0 children;
+                # already nonzero children are skipped. Preserve count/order.
+                children = tuple(QuestRequest(key, child, 1, 0xffffffff, root.date_words)
+                                 for child in root.children
+                                 if child not in root.completed_children)
+                requests.extend(children + children)
+                requests.append(QuestRequest(
+                    key, -1, 1, root.flag_word, root.date_words, date_words))
+            elif kind == STORYLINE_ENABLE:
                 # Existing-root enable export leaves an opaque selector in the
                 # native output. Do not guess it from the stored root ordinal.
                 if key in known or len(known) >= 256:
                     raise UnsupportedQuestRegistration('existing/full root enable export is unsupported')
                 known.add(key)
-                requests.append(EnableRequest(key, -1, 0, 1, date_words))
+                requests.append(QuestRequest(key, -1, 0, 1, date_words))
             else:
                 child = catalog.resolve(command.get('stage_reference'))
                 if key not in known:
                     raise UnsupportedQuestRegistration('stage requires an admitted or queued root')
-                requests.append(EnableRequest(key, child, 0, 0xffffffff, date_words))
+                requests.append(QuestRequest(key, child, 0, 0xffffffff, date_words))
         return replace(self, pending=self.pending + tuple(requests))
 
     def consume(self):
@@ -134,26 +152,49 @@ class QuestRegistrations:
         notifications = []
         for request in self.pending:
             if request.child_key == -1:
-                selector = 0xff - len(roots)
-                roots[request.key] = RegisteredQuest(
-                    request.key, request.value_word, request.flag_word, selector,
-                    request.date_words)
+                if request.value_word:
+                    root = roots[request.key]
+                    roots[request.key] = replace(
+                        root, value_word=request.value_word,
+                        flag_word=request.flag_word,
+                        end_date_words=request.end_date_words)
+                    # Actual drain enumerates all roots AFTER setting status.
+                    selector = 0x1ff - sum(bool(r.value_word) for r in roots.values())
+                    roots[request.key] = replace(roots[request.key], selector=selector)
+                else:
+                    selector = 0xff - len(roots)
+                    roots[request.key] = RegisteredQuest(
+                        request.key, request.value_word, request.flag_word, selector,
+                        request.date_words)
             else:
                 selector = 0  # Stage writer explicitly initializes record+0x10.
                 root = roots[request.key]
-                if request.child_key not in root.children:
-                    if len(root.children) >= 15:
-                        raise UnsupportedQuestRegistration('fixed native root block capacity exceeded')
+                if request.value_word:
+                    if request.child_key not in root.children:
+                        raise UnsupportedQuestRegistration('completion child is absent')
+                    if request.child_key not in root.completed_children:
+                        roots[request.key] = replace(
+                            root, completed_children=root.completed_children + (request.child_key,))
+                else:
+                    if request.child_key not in root.children:
+                        if len(root.children) >= 15:
+                            raise UnsupportedQuestRegistration('fixed native root block capacity exceeded')
+                        root = replace(root, children=root.children + (request.child_key,))
                     roots[request.key] = replace(
-                        root, children=root.children + (request.child_key,))
+                        root, completed_children=tuple(c for c in root.completed_children
+                                                       if c != request.child_key))
             descriptor = project_descriptor(
                 request.key, request.child_key, request.value_word,
                 request.flag_word, selector)
             year, month, day = request.date_words
+            end = request.end_date_words
+            projected_end = ((end[0] & 0xffff, end[1] & 0xff, end[2] & 0xff)
+                             if end is not None else None)
             notifications.append(QuestNotification(
                 descriptor,
                 (year & 0xffff, month & 0xff, day & 0xff)
-                if request.child_key == -1 else None))
+                if request.child_key == -1 else None,
+                projected_end))
         return QuestRegistrations(tuple(roots.values()), ()), tuple(notifications)
 
 
@@ -167,18 +208,34 @@ class DiaryRegistrations:
         for notification in notifications:
             key, child, value, flag, selector = decode_descriptor(notification.descriptor)
             if child == -1:
-                if key in roots:
-                    raise UnsupportedQuestRegistration('diary root update metadata is unsupported')
                 if notification.date_words is None:
                     raise UnsupportedQuestRegistration('root notification requires date metadata')
-                roots[key] = RegisteredQuest(
-                    key, value, flag, selector, notification.date_words)
+                if key in roots:
+                    if value != 1 or notification.end_date_words is None:
+                        raise UnsupportedQuestRegistration('unsupported diary root update')
+                    roots[key] = replace(
+                        roots[key], value_word=value, flag_word=flag, selector=selector,
+                        date_words=notification.date_words,
+                        end_date_words=notification.end_date_words)
+                else:
+                    roots[key] = RegisteredQuest(
+                        key, value, flag, selector, notification.date_words,
+                        end_date_words=notification.end_date_words)
             else:
                 if key not in roots:
                     raise UnsupportedQuestRegistration('child-first diary delivery is unsupported')
                 root = roots[key]
-                if child not in root.children:
-                    roots[key] = replace(root, children=root.children + (child,))
+                if value:
+                    if child not in root.children:
+                        raise UnsupportedQuestRegistration('unknown diary completion child')
+                    if child not in root.completed_children:
+                        roots[key] = replace(
+                            root, completed_children=root.completed_children + (child,))
+                else:
+                    if child not in root.children:
+                        root = replace(root, children=root.children + (child,))
+                    roots[key] = replace(root, completed_children=tuple(
+                        c for c in root.completed_children if c != child))
         return DiaryRegistrations(tuple(roots.values()))
 
     def storyline_rows(self, catalog):
@@ -190,5 +247,6 @@ class DiaryRegistrations:
                     root.key, catalog.text[root.key],
                     tuple(catalog.text[child] for child in root.children),
                     root.value_word,
-                    journal_date(root.date_words) if root.value_word == 0 else None))
+                    (journal_date(root.end_date_words) if root.end_date_words is not None else None)
+                    if root.value_word else journal_date(root.date_words)))
         return tuple(rows)

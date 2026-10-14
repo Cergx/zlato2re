@@ -608,12 +608,14 @@ The native zero-duration-year ordinal guard ignores whole decomposed days/months
 the port preserves this behavior rather than substituting normal elapsed-date
 addition. The UI polls monotonic milliseconds every50ms: frame/pause scheduling
 is PORT_ONLY, not native dialogue or uninstrumented timing parity. Clock
-speed-controls and restore are unsupported. Only first-partition date fields
-are projected; the other partition's date is not guessed.
+speed-controls and restore are unsupported. Iteration927 also projects the
+second date group for an admitted-root `RS_QuestComplete` command:
+start date is retained, completion date is captured at enqueue, and the
+receiving diary uses completion date for the nonzero partition.
 
-This is **registration and dating, not complete quest execution**. Raw
-partition/visibility words are not relabeled active/completed. Completion
-commands, full wire records and persistence remain unsupported.
+This is **bounded command/state projection, not complete quest execution**.
+Actual Ivlis/world/script invocation, full wire records and persistence remain
+unsupported. A new completion button or manually placed actor was not added.
 Existing-root storyline re-enable export and child-without-root input fail
 explicitly. Layout and event-turn scheduling are PORT_ONLY. Resource-only
 scene switches disable this session rather than imply saved/travel restoration.
@@ -625,3 +627,36 @@ Iteration926 evidence: `evidence/product-iteration-926.json`; the reproducible
 native-code oracle, calendar differential/ablation and actual live/next-day
 journal surfaces are under `runs/iteration926-integration/`. The controlled
 next-day GUI run changes elapsed input only, never quest/date state.
+
+## Admitted-root completion projection (Iteration927)
+
+The existing deferred-command pipeline accepts `RS_QuestComplete(reference)`
+only for a registered root with no same-key pending requests. Native
+`140591B8` is the completion writer, not a pure lookup: it resolves the SDB
+reference, retains root start data and visibility, supplies current end data,
+and queues child/root updates. `14004F14` is the lookup it calls.
+
+Root completion changes the raw status to1; drain calculates selector
+`511 - nonzero-root-count`, projected to one byte at the Client boundary.
+Zero-status children are completed; nonzero children are skipped. The observed
+writer emits two child headers per zero-status child before its root header;
+the projection preserves count/order. Repeated root completion refreshes the
+end date without changing start date or repeating already closed children.
+Missing-root and same-key pending paths fail explicitly in this bounded model;
+the missing-root native emulation reached an unmodeled path, not a proven noop.
+Opaque stage timestamp bytes and other quest commands remain unsupported.
+
+Eight exact packaged `RS_QuestComplete(road)` calls are in
+`scripts\dialogs\zlato_czen_1\l2_2.p71_ivlis.d71.age.cs`.
+Filename is not a scene/actor identity join. The actual graph entry currently
+fails on tag2 at1338; diagnostic phrase/reply inputs also exceed supported
+arguments. No native Ivlis state or full-graph invocation is recovered.
+Thus this milestone adds the callable completion effect and diary projection,
+**not a new playable completion route**.
+
+`runs/iteration927-completion/verify_completion.py` compares actual native
+writer/drain bytes with the integrated model under synthetic ABI fixtures and
+resource-backed references. Its real-node argument extraction is explicitly
+not graph execution. The GUI smoke uses a controlled command input to observe
+the actual renderer; it is not natural gameplay or a new production control.
+Evidence: `evidence/product-iteration-927.json`.

@@ -94,6 +94,47 @@ class QuestRegistrationTests(unittest.TestCase):
             row, = DiaryRegistrations().receive(notes).storyline_rows(self.catalog)
             self.assertEqual(row.date_text, expected)
 
+    def test_completion_preserves_start_changes_end_and_closes_children(self):
+        state, enabled = QuestRegistrations().enqueue(self.commands, self.catalog, self.clock).consume()
+        diary = DiaryRegistrations().receive(enabled)
+        later = self.clock.advance(1_080_000)
+        queued = state.enqueue(({'command_id': 0x07000000, 'reference': 'road'},), self.catalog, later)
+        self.assertEqual(queued.roots, state.roots)  # No admission at count-query time.
+        result, notes = queued.consume()
+        root, = result.roots
+        self.assertEqual((root.value_word, root.flag_word, root.selector), (1, 1, 510))
+        self.assertEqual(root.date_words, (1124, 5, 11))
+        self.assertEqual(root.end_date_words, (1124, 5, 12))
+        self.assertEqual(root.completed_children, (483,))
+        diary = diary.receive(notes)
+        row, = diary.storyline_rows(self.catalog)
+        self.assertEqual((row.partition_word, row.date_text), (1, '12.05.1124'))
+        self.assertEqual(diary.roots[0].selector, 254)  # Native byte projection.
+        self.assertEqual(row.descriptions, (self.catalog.text[483],))
+
+    def test_repeated_completion_refreshes_end_but_not_start_or_child_membership(self):
+        state, _ = QuestRegistrations().enqueue(self.commands, self.catalog, self.clock).consume()
+        complete = ({'command_id': 0x07000000, 'reference': 'road'},)
+        clock = self.clock.advance(1_080_000)
+        state, _ = state.enqueue(complete, self.catalog, clock).consume()
+        clock = clock.advance(1_080_000).advance(1_080_000)
+        state, notes = state.enqueue(complete, self.catalog, clock).consume()
+        root, = state.roots
+        self.assertEqual((root.date_words, root.end_date_words),
+                         ((1124, 5, 11), (1124, 5, 13)))
+        self.assertEqual((root.children, root.completed_children), ((483,), (483,)))
+        self.assertEqual(len(notes), 1)  # Closed children are not re-notified.
+
+    def test_unadmitted_or_same_key_pending_completion_fails_without_mutation(self):
+        complete = ({'command_id': 0x07000000, 'reference': 'road'},)
+        empty = QuestRegistrations()
+        with self.assertRaises(UnsupportedQuestRegistration):
+            empty.enqueue(complete, self.catalog, self.clock)
+        queued = empty.enqueue(self.commands, self.catalog, self.clock)
+        with self.assertRaises(UnsupportedQuestRegistration):
+            queued.enqueue(complete, self.catalog, self.clock)
+        self.assertEqual((queued.roots, queued.notification_count), ((), 2))
+
 
 if __name__ == '__main__':
     unittest.main()

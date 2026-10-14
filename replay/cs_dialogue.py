@@ -83,8 +83,8 @@ def evaluate_supported_dialogue(nodes, initial_state):
     """Calculate the supported Kotar graph, including its farewell requests.
 
     State writes and selected person/item arguments are calculated. The caller
-    applies the recovered current-owner grant. Storyline/stage/QuestComplete
-    requests remain ordered, unresolved records, not completed quests.
+    applies supported current-owner and quest effects. Quest requests remain
+    ordered and deferred until the separate registration/diary consumer.
     D_CloseDialog produces a calculated request; native Type12 generation and
     timing remain unknown. D_PlaySound is a separate PORT_ONLY audio action.
 
@@ -200,7 +200,6 @@ def evaluate_supported_dialogue(nodes, initial_state):
                     deferred_commands.append({
                         'command_id': command,
                         'reference': quest_reference,
-                        'effect': 'UNRESOLVED_NATIVE_QUEST_EFFECT',
                     })
                 elif command == RS_PERSON_ADD_ITEM:
                     if arguments[2].tag != 24:

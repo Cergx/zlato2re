@@ -202,7 +202,7 @@ class TestKotarCscriptSubset(unittest.TestCase):
         with self.assertRaisesRegex(UnsupportedDialogueScript, 'LastAnswer'):
             evaluate_supported_dialogue(self.nodes, {'LastPhrase': 0x40A2})
 
-    def test_quest_complete_is_preserved_as_unresolved_request_only(self):
+    def test_quest_complete_is_deferred_without_mutating_vm_inputs(self):
 
         def node(tag, f64=None, text=None, links=None):
             return SimpleNamespace(
@@ -231,7 +231,6 @@ class TestKotarCscriptSubset(unittest.TestCase):
         self.assertEqual(result['deferred_commands'], ({
             'command_id': 0x07000000,
             'reference': 'armor',
-            'effect': 'UNRESOLVED_NATIVE_QUEST_EFFECT',
         },))
         self.assertEqual(result['state_writes'], ())
         self.assertNotIn('quest_state', result['state'])
