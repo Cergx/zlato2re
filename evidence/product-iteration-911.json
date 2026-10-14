@@ -1,0 +1,49 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 911,
+  "date": "2026-10-14",
+  "title": "Close the unproven P618 dialogue reachability precondition",
+  "status": "P618_COMMAND_BRANCH_NOT_REACHABLE_THROUGH_PROVEN_DIALOGUE_ROUTE; NO_QUEST_EFFECT_OBSERVED",
+  "missing_gameplay_contract": "A screenshot-confirmed native dialogue route must reach the exact P618 RS_QuestComplete(\"armor\") node before pending-record drain and visible journal state can be compared. The current proven dialogue route does not satisfy that precondition.",
+  "method": "Reconcile the already preserved CScript command scan, Kotar native dialogue evidence, P618 scene/interaction evidence, and the failed alternate P389 identity gate. No native run or input was repeated because the selected route's reachability precondition had already failed in the preserved evidence.",
+  "uncertainty_reduced": [
+    "The command corpus identifies the six P618 RS_QuestComplete calls as the only calls passing the literal \"armor\" in that resource; Iteration796 independently maps armor to native quest key 252 and traces successful lookup into a 0x58 pending queue record. This remains a static reference/request contract, not quest-completion behavior.",
+    "The established screenshot-confirmed Kotar dialogue positive-control resource is present in the Iteration788 command scan, but that scan contains no RS_QuestComplete call for it. The calculated Kotar route therefore cannot be used to observe the exact P618 armor request without switching to another source/scene.",
+    "Iteration795 identified the P618 warehouse manager by native hover/status text in L1_3, but both the move-and-hold and bare-click inputs failed to open its dialogue. That scene's tested interaction path is closed; no P618 CScript execution, request, drain, or quest-state delta was observed.",
+    "The separate P389 L1_1 candidate has a quest-completion source in static evidence, but Iteration827 did not pass the actor-to-pixel/hover identity gate and sent no click. It is not a screenshot-confirmed dialogue route either."
+  ],
+  "evidence": [
+    "evidence/product-iteration-788.json",
+    "runs/iteration788-quest-command/quest_command_scan.json",
+    "runs/iteration788-quest-command/quest_usage_summary.json",
+    "evidence/product-iteration-795.json",
+    "evidence/product-iteration-796.json",
+    "evidence/product-iteration-827.json",
+    "evidence/product-iteration-794.json"
+  ],
+  "implementation_decision": {
+    "new_executable_gameplay_behavior": false,
+    "reason": "No command-bearing dialogue branch was reached and no pending/diary before/after pair exists. The pending queue and drain semantics remain incomplete; adding an inspector, synthetic result, or assumed quest mutation would not implement native behavior.",
+    "code_changed": false
+  },
+  "verification": {
+    "corpus_positive_control": "The stored Iteration788 scan includes the screenshot-confirmed Kotar dialogue resource as a parsed positive control; its RS_QuestComplete match list has no Kotar entry. P618 remains six static armor-reference calls.",
+    "native_state": "No new native run, screenshot, interaction, memory read, or quest-state observation. The route/input failure facts are limited to the prior screenshot-gated Iteration795 and Iteration827 evidence.",
+    "runtime_processes_launched": 0,
+    "instrumentation_changed": false,
+    "protected_inputs_modified": false,
+    "cleanup_required": false
+  },
+  "limits": [
+    "This does not prove that P618 is unreachable in every save, scene state, or interaction mode; it establishes only that the proven Kotar route lacks this call and the tested P618/P389 interaction gates did not open the relevant dialogue.",
+    "No RS_QuestComplete execution, queue drain, journal mutation, save delta, or user-visible quest effect was observed in this iteration.",
+    "Iteration795/827 historical failed input gates are not a substitute for a successful gameplay capture and were not retried."
+  ],
+  "pivot": "Leave the P618 route closed unless a new concrete reachable dialogue source is evidenced. Next, integrate the already grounded Kotar RS_PersonAddItem effect into the stateful dialogue/session path only if the existing runnable input path can consume the actual reached command and current-owner insertion semantics without injecting the Iteration885 capture. The independent native reply-associated ref1019/amount1 owner delta and character-sheet item strip can verify behavior; do not claim save persistence, item-cell identity, or a native UI layout that remains unresolved. If the existing program cannot host this as connected session state, pivot to another executable gameplay behavior rather than a detached owner inspector.",
+  "state_integrity": {
+    "recorded_at_iteration": 911,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132,
+    "unrelated_working_tree_changes_preserved": true
+  }
+}

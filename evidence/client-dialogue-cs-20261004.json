@@ -16247,5 +16247,20 @@
       "state_max_lesson": 133,
       "state_lesson_count": 132
     }
+  },
+  "ITERATION911_QUEST_ROUTE_FEASIBILITY": {
+    "iteration": 911,
+    "status": "P618_COMMAND_BRANCH_NOT_REACHED; NO_QUEST_EFFECT_OBSERVED",
+    "product_evidence": "evidence/product-iteration-911.json",
+    "finding": "The planned native command-to-state observation requires a reachable screenshot-confirmed dialogue branch containing RS_QuestComplete(\"armor\"). The saved positive-control Kotar resource has no RS_QuestComplete match; the name-confirmed P618 actor's two tested input forms did not open dialogue; the alternate P389 route did not pass actor identity.",
+    "uncertainty_reduced": "The proven Kotar dialogue path cannot answer the exact P618 pending/diary question, and the already tested P618/P389 routes have not established command execution. This closes those proposed test preconditions without proving global P618 unreachability.",
+    "new_executable_gameplay_behavior": false,
+    "runtime": "No native launch, input, screenshot, memory read, Ghidra query, or instrumentation in Iteration911; only existing saved evidence was reconciled.",
+    "next": "Iteration912 pivots to integrating the existing native-confirmed Kotar RS_PersonAddItem effect into a stateful dialogue session, only if the CScript branch and owner insertion contract can be connected without captured-state injection or an invented initial owner.",
+    "state_integrity": {
+      "recorded_at_iteration": 911,
+      "state_max_lesson": 133,
+      "state_lesson_count": 132
+    }
   }
 }
