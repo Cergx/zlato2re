@@ -1,0 +1,425 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 930,
+  "milestone": "Unsuccessful native L23 interaction-entry investigation; bounded UI-method pivot, no gameplay implementation",
+  "authorization": {
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "standing": true,
+    "one_milestone_per_invocation": true
+  },
+  "missing_gameplay_contract": "A genuine native entry/live target/click-time context for L23/Ivlis, enabling supported road quest effects without supplied diagnostic state or teleport.",
+  "method": "Reuse proven disposable slot1 loader without INT3; inspect actual screenshots and identify travel controls by tooltip, not icon guesses. After two instantaneous-key attempts did not expose requested panels, use the actual mouse-identified menu control. Stop delayed-command publication and prepublish a bounded known-menu/settings sequence after the decoder failure.",
+  "new_executable_gameplay_behavior": [],
+  "recovered_gameplay_contracts": [],
+  "observations": [
+    "Slot1 gameplay rendered; startup is not the blocker in these runs.",
+    "Tooltip at (976,700) identifies current spell [V]; (558,752) identifies Inspiration, not a map activation.",
+    "Roadside sign hover at (570,307) supplied no tooltip/identity in this sample; this does not prove it noninteractive.",
+    "Hover at (708,390) displayed Cergx, health80/80 and energy50/50; no live BT_HERO/registry crosswalk or field semantics were sampled.",
+    "F1 and ESC instantaneous virtual-key pairs did not expose help/menu in captured samples; two inserted events and foreground checks do not prove native consumption or general keyboard failure.",
+    "Tooltip (44,751) identifies Главное меню [Esc]; move-then-hold click opened the actual menu containing Save, Load, Settings, Menu, Exit, Back.",
+    "Prepublished two-click sequence reached the actual Настройки screen (Video/Sound/Game sections); no settings value was changed and no travel binding was established from this frame."
+  ],
+  "uncertainty_reduced": [
+    "Rejected two visually guessed map controls and established an actual mouse route to the native menu.",
+    "No substantive L23 entry, quest input, variable lifecycle, node267 effect or travel-consumer link was reduced. This is unsuccessful research, not restored gameplay."
+  ],
+  "runs": [
+    {
+      "run_id": "iteration930-native-route",
+      "loader_status": "COMPLETED_SLOT1MOVE",
+      "route_status": "BOUNDED_GATE_TIMEOUT",
+      "error": null,
+      "observed_commands": [
+        {
+          "action": "hover",
+          "point": [
+            976,
+            700
+          ],
+          "settle_seconds": 2,
+          "basis": "Loaded RL_5 screenshot shows a map-shaped lower-right HUD control; hover only to identify it."
+        },
+        {
+          "action": "hover",
+          "point": [
+            558,
+            752
+          ],
+          "settle_seconds": 2,
+          "basis": "Previous hover identified the lower-right control as current spell; now identify the central gold globe icon without activation."
+        },
+        {
+          "action": "hover",
+          "point": [
+            570,
+            307
+          ],
+          "settle_seconds": 2,
+          "basis": "Hover the visible roadside sign in the loaded native scene to identify an actual interaction target; both HUD controls proved to be spells."
+        },
+        {
+          "action": "hover",
+          "point": [
+            708,
+            390
+          ],
+          "settle_seconds": 2,
+          "basis": "Identify the stationary native actor visible in the most recent frame; roadside sign hover supplied no identity or interaction evidence."
+        }
+      ],
+      "cleanup_ok": true,
+      "immutable_inputs_unchanged": {
+        "authoritative_zlato2": true,
+        "authoritative_dxwnd": true,
+        "legacy_zlato2": true
+      },
+      "owned_processes_absent": true
+    },
+    {
+      "run_id": "iteration930-native-help-route",
+      "loader_status": "NOT_RUN / PREREQUISITE_FAILED",
+      "route_status": "FRAME_READY",
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "observed_commands": [
+        {
+          "action": "key",
+          "key": "F1",
+          "settle_seconds": 3,
+          "basis": "Different observation method: use the existing foreground-gated keyboard helper to inspect native help/control information, without repeating the previously silent M-button test (iteration712)."
+        },
+        {
+          "action": "key",
+          "key": "ESC",
+          "settle_seconds": 3,
+          "basis": "Inspect native pause/menu controls using the proven virtual-key helper, with a same-call foreground check; F1 did not display help in this sample."
+        },
+        {
+          "action": "hover",
+          "point": [
+            44,
+            751
+          ],
+          "settle_seconds": 2,
+          "basis": "F1 and ESC both failed to expose help/menu in bounded samples; pivot to mouse tooltip identification rather than another equivalent keyboard attempt."
+        },
+        {
+          "action": "click",
+          "point": [
+            44,
+            751
+          ],
+          "settle_seconds": 3,
+          "basis": "Native tooltip explicitly identifies this control as Главное меню [Esc]; activate by the verified move-then-hold mouse path."
+        }
+      ],
+      "cleanup_ok": true,
+      "immutable_inputs_unchanged": {
+        "authoritative_zlato2": true,
+        "authoritative_dxwnd": true,
+        "legacy_zlato2": true
+      },
+      "owned_processes_absent": true
+    },
+    {
+      "run_id": "iteration930-native-settings-route",
+      "loader_status": "COMPLETED_SLOT1MOVE",
+      "route_status": "FINISHED",
+      "error": null,
+      "observed_commands": [
+        {
+          "action": "click",
+          "point": [
+            44,
+            751
+          ],
+          "basis": "Prior native tooltip and successful menu activation",
+          "settle_seconds": 2
+        },
+        {
+          "action": "click",
+          "point": [
+            511,
+            281
+          ],
+          "basis": "Prior captured native Настройки button",
+          "settle_seconds": 2
+        }
+      ],
+      "cleanup_ok": true,
+      "immutable_inputs_unchanged": {
+        "authoritative_zlato2": true,
+        "authoritative_dxwnd": true,
+        "legacy_zlato2": true
+      },
+      "owned_processes_absent": true
+    }
+  ],
+  "failures": [
+    "Initial wrapper invocation failed before launch because input-before.json was missing; corrected by computing the required snapshot.",
+    "First interactive run ended at its180-second observation bound. It must not be retried merely with a longer external-command gate.",
+    "Second interactive run aborted at json.loads(command file) with Expecting value at character0 before the next input; valid command05 exists afterward. Partial-publication timing is an inference, not captured bytes or a proven filesystem cause.",
+    "Changed method to fully written predetermined command files before loader execution; no third equivalent delayed-command trial."
+  ],
+  "fidelity_limits": [
+    "No L23 entry or Ivlis click, native quest execution, travel, damage, item grant or production gameplay changes.",
+    "Legacy loader COMPLETED_SLOT1MOVE/status iteration638 strings and image-difference moved booleans are inherited harness bookkeeping, not new movement: its floor click was suppressed.",
+    "Native HUD/UI observations are tools, not reimplementation parity.",
+    "No repeated vtable/geometry analysis or Ghidra launch; original861 tooling historical causes remain unknown."
+  ],
+  "remaining_blocker": "Actual L23 access/target/click-time state remains unavailable; command04000005/node267 and variable population/permission remain unresolved.",
+  "cleanup": "All three launched runs verified owned GoldenLand/DXWnd termination, HKCU restore, disposable reset/base hashes, protected input signatures and no owned orphan. No debugger, INT3 or external memory patches. Existing MCP and unrelated processes/changes preserved.",
+  "artifacts": [
+    {
+      "path": "runs/iteration930-native-route/command-01.json",
+      "sha256": "c639628e00026f40652922d9d4d8ff9f274f912dd861b01c6edc9008654cb7fd",
+      "bytes": 159
+    },
+    {
+      "path": "runs/iteration930-native-route/command-02.json",
+      "sha256": "b82b9b8f5bae66ddd315409cbfd2e4596063bb657770b00815ef6c4e62595098",
+      "bytes": 194
+    },
+    {
+      "path": "runs/iteration930-native-route/command-03.json",
+      "sha256": "01b911bc9aee027cc3a38e967b3c17918ca9f53b9b0f87ebfaa441e2093811db",
+      "bytes": 205
+    },
+    {
+      "path": "runs/iteration930-native-route/command-04.json",
+      "sha256": "9227b02505c87a9964faf8ad734c523b8166427f5fac4f5ee27b3ef3b6ce6bc5",
+      "bytes": 202
+    },
+    {
+      "path": "runs/iteration930-native-route/command-05.json",
+      "sha256": "0d0758689400c995da62150d01329a2055c78f219aa568587cab5012388f9685",
+      "bytes": 185
+    },
+    {
+      "path": "runs/iteration930-native-route/input-before.json",
+      "sha256": "d61f87d02020d3e0532a097829a425faafc10fd00af1fcf561f432d0f6e40a51",
+      "bytes": 629
+    },
+    {
+      "path": "runs/iteration930-native-route/route-observation.json",
+      "sha256": "e6c1ae990625fc407f30cc9e70289e519fa966745c5a4f1709c0976c5f510649",
+      "bytes": 4791
+    },
+    {
+      "path": "runs/iteration930-native-route/runtime-observation.json",
+      "sha256": "7930b232a214b0cea59bf3a279443db3fb017da26fcaa3b971cd300223da5384",
+      "bytes": 13673
+    },
+    {
+      "path": "runs/iteration930-native-route/after-command-01.png",
+      "sha256": "f53cafffcd0f71c2817d058fe6f67c9cb267f4a9a813095fc60b764037487c08",
+      "bytes": 1079380
+    },
+    {
+      "path": "runs/iteration930-native-route/after-command-02.png",
+      "sha256": "7340c29bc6ef0f2534a9de1a37ed339e0047d2e058b295e1262df16f930d34e8",
+      "bytes": 930006
+    },
+    {
+      "path": "runs/iteration930-native-route/after-command-03.png",
+      "sha256": "977fc49bfd1455689a4f4548f0e351ea35f797eb4f09191ecce2c5fdb42f77a6",
+      "bytes": 1002224
+    },
+    {
+      "path": "runs/iteration930-native-route/after-command-04.png",
+      "sha256": "da9afce45eec7aad1c494ac2aab65e38593e40e1ab533990ff98818a9141f153",
+      "bytes": 1002880
+    },
+    {
+      "path": "runs/iteration930-native-route/baseline.png",
+      "sha256": "ff2694a945a90bbbcd9a9d2b8325d13c201ce9d3162d7b2e4b5347d6589a7c16",
+      "bytes": 1100980
+    },
+    {
+      "path": "runs/iteration930-native-route/before-command-01.png",
+      "sha256": "dfe618427b00d891e5b13c1558834bbcdd42b7483ac48af448d48c6ebe54c826",
+      "bytes": 1094320
+    },
+    {
+      "path": "runs/iteration930-native-route/before-command-02.png",
+      "sha256": "51f588c516c44b0ee9b61d84f8c4c2bffd45d5dd79dd15ebcd74818ef94fdf04",
+      "bytes": 1000447
+    },
+    {
+      "path": "runs/iteration930-native-route/before-command-03.png",
+      "sha256": "6c79169bbae5e873aff31517ad9a7565936b1cf61f59779fd2d5c76dd945ce54",
+      "bytes": 930283
+    },
+    {
+      "path": "runs/iteration930-native-route/before-command-04.png",
+      "sha256": "a6e8b1daa569e5bd13e74c4dbab43db45bf93c611fd758e4621908804ab28c2b",
+      "bytes": 1001601
+    },
+    {
+      "path": "runs/iteration930-native-route/observe_route.py",
+      "sha256": "4f09c3e02e29494a1a6ce05881a260dec92d29428cb3208142c0c5135b9b109e",
+      "bytes": 4131
+    },
+    {
+      "path": "runs/iteration930-native-help-route/command-01.json",
+      "sha256": "2b43d3d188fb8c3de2d47d6878df8dfd3840de0986648085583b3db3c6196e26",
+      "bytes": 250
+    },
+    {
+      "path": "runs/iteration930-native-help-route/command-02.json",
+      "sha256": "283274aec32a3c085e0d8c5bbd358dbde7568aa5bb449295cc076c619548b429",
+      "bytes": 204
+    },
+    {
+      "path": "runs/iteration930-native-help-route/command-03.json",
+      "sha256": "773890469e731a0b859cf2e3aed76e501db865d379dd077e406551c30c3dc1ae",
+      "bytes": 214
+    },
+    {
+      "path": "runs/iteration930-native-help-route/command-04.json",
+      "sha256": "fda03b65fccbb029104305f62648b573e22bbb194148cf5732f67fc875811bca",
+      "bytes": 200
+    },
+    {
+      "path": "runs/iteration930-native-help-route/command-05.json",
+      "sha256": "d142167d386efb260694e31be61072724334ce9b81a1adc10a7c823dc0312994",
+      "bytes": 181
+    },
+    {
+      "path": "runs/iteration930-native-help-route/input-before.json",
+      "sha256": "d61f87d02020d3e0532a097829a425faafc10fd00af1fcf561f432d0f6e40a51",
+      "bytes": 629
+    },
+    {
+      "path": "runs/iteration930-native-help-route/route-observation.json",
+      "sha256": "b5124e00c6747e34af7481d7d9d14c5e8d0224ccf4dda8e4221f38d9f454d793",
+      "bytes": 5202
+    },
+    {
+      "path": "runs/iteration930-native-help-route/runtime-observation.json",
+      "sha256": "496a2a16c85424d0b6621b568d97a3432b653d1c70e74047427a4cc78d5e8338",
+      "bytes": 14864
+    },
+    {
+      "path": "runs/iteration930-native-help-route/after-command-01.png",
+      "sha256": "0b40c7e264573dea5568811b2095153f0d4609909bf2e21fff25f7302520ad70",
+      "bytes": 1095143
+    },
+    {
+      "path": "runs/iteration930-native-help-route/after-command-02.png",
+      "sha256": "e0eefdb29c637938100974a9e0cb466b2446aa230b48902eb822b1fc29004fa2",
+      "bytes": 1028395
+    },
+    {
+      "path": "runs/iteration930-native-help-route/after-command-03.png",
+      "sha256": "084757e57760aafe00c8cf24df2e4009c8d1a3736e06a756219a2aeee2d8d9cf",
+      "bytes": 994057
+    },
+    {
+      "path": "runs/iteration930-native-help-route/after-command-04.png",
+      "sha256": "49ae4f319b110a0ec08ecdba3f2b544a5b259a3fc9dcefed2669a9a0c7535f77",
+      "bytes": 1035591
+    },
+    {
+      "path": "runs/iteration930-native-help-route/baseline.png",
+      "sha256": "09a95f47e90de955fd4ec970878128c81be4a29b8f4a546c6f46598cae952f5b",
+      "bytes": 1100864
+    },
+    {
+      "path": "runs/iteration930-native-help-route/before-command-01.png",
+      "sha256": "22f5fdf07a0cbdbaaf17876577c413e15dccbc1e4d2787fbe499d3a7dc26879a",
+      "bytes": 1100787
+    },
+    {
+      "path": "runs/iteration930-native-help-route/before-command-02.png",
+      "sha256": "665fc746061373f9c87ef8e6056a7ef16543ab46efdfd92d5a41f5585da3a6cd",
+      "bytes": 1034857
+    },
+    {
+      "path": "runs/iteration930-native-help-route/before-command-03.png",
+      "sha256": "3adeda107cead5fd66b832d0d1384213df2d38e3f439f990628de311aaa08aea",
+      "bytes": 1002377
+    },
+    {
+      "path": "runs/iteration930-native-help-route/before-command-04.png",
+      "sha256": "3cfb606aa065c88b0841991f99a6902c0962730e8bc86afc611acc59cf91b806",
+      "bytes": 993695
+    },
+    {
+      "path": "runs/iteration930-native-settings-route/command-01.json",
+      "sha256": "86a2a77db059b34d46cc9e2c5bd9052da9aba840ee458b18ad91344e8782076d",
+      "bytes": 124
+    },
+    {
+      "path": "runs/iteration930-native-settings-route/command-02.json",
+      "sha256": "88b7fdc1bcfc89ad71e1a7173d44aaf3dd138bc31c531ea8ac2c8a0d7eff664e",
+      "bytes": 121
+    },
+    {
+      "path": "runs/iteration930-native-settings-route/command-03.json",
+      "sha256": "8059753f3ff5ed2ff069ebc93150579fb5c79c40d35cb53653515ac110a3a97d",
+      "bytes": 20
+    },
+    {
+      "path": "runs/iteration930-native-settings-route/input-before.json",
+      "sha256": "d61f87d02020d3e0532a097829a425faafc10fd00af1fcf561f432d0f6e40a51",
+      "bytes": 629
+    },
+    {
+      "path": "runs/iteration930-native-settings-route/route-observation.json",
+      "sha256": "ebb78dbd03c8ff9b1e44601a35ebc5c01d4a33659a1e0ccf316eb3c9ae5f23c8",
+      "bytes": 2771
+    },
+    {
+      "path": "runs/iteration930-native-settings-route/runtime-observation.json",
+      "sha256": "0abd45dd2e5cbe05aeffc41c7aa99e324f2d9b7852fa22594a028ae9f57889ff",
+      "bytes": 13754
+    },
+    {
+      "path": "runs/iteration930-native-settings-route/after-command-01.png",
+      "sha256": "72025e40c55865810fd3f092d5ecebe4de60736f8a6a7634e19313e382942342",
+      "bytes": 1105749
+    },
+    {
+      "path": "runs/iteration930-native-settings-route/after-command-02.png",
+      "sha256": "ace0f242ac45ef435d6d4648c236b5343b3d2462b0e8e9e78422d90ed5605a17",
+      "bytes": 1004044
+    },
+    {
+      "path": "runs/iteration930-native-settings-route/baseline.png",
+      "sha256": "58ff1267dfca7ff20562da2cf26c14105eb45b02af6dc6ffa64056a620cc99ed",
+      "bytes": 1100699
+    },
+    {
+      "path": "runs/iteration930-native-settings-route/before-command-01.png",
+      "sha256": "3dc885e3215d74141af4f55e1dc5cb8ab8114c3f472935b156e9e7396c75eee9",
+      "bytes": 1100693
+    },
+    {
+      "path": "runs/iteration930-native-settings-route/before-command-02.png",
+      "sha256": "9349837a3511f414d4cc307664d8a5117d2cc1555a64136dcdbddc8a9e767f47",
+      "bytes": 1105754
+    }
+  ],
+  "verification": {
+    "native_surface": "Actual gameplay, actor/HUD tooltips, mouse-opened main menu and settings screenshots inspected; no pixel-delta-only state conclusion.",
+    "runtime": "All three completed cleanup verdicts and protected-root signatures asserted before evidence mutation.",
+    "production_changes": "None; no test suite claimed as new gameplay proof."
+  },
+  "planning_reuse": {
+    "already_recovered_not_new": [
+      885,
+      889,
+      920,
+      921,
+      922,
+      923,
+      925,
+      926,
+      927,
+      928
+    ],
+    "decision": "Do not repeat the owner delta, tooltip join, packaged template cap, baseline or executable grant. Pivot to the still-unresolved native close-flag-to-clear delivery of the already-calculated Kotar farewell."
+  },
+  "next": "Iteration931: recover and integrate RS_CloseDialog(0) flag/consumer/scheduler to outgoing presentation clear on the existing calculated Kotar farewell, with native-backed conditions/order and actual runnable-surface verification; no captured-clear injection or PORT_ONLY local hiding as parity."
+}
