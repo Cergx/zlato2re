@@ -1,0 +1,48 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 910,
+  "title": "Combat target request remains outside the proven local Server event route",
+  "status": "RESEARCH_ONLY_LOCAL_COMBAT_HANDOFF_UNRESOLVED_PIVOTED_AFTER_TWO_TARGETED_ROUTES",
+  "missing_gameplay_contract": "Does a user-reachable Client combat target action identify a Server actor key and dispatch into the conditional FUN_1401bbcc -> FUN_1401ccac LIFE event?",
+  "why_this_investigation_can_resolve_it": "Compare the prior outbound target-tuple trace, the local inbound message-type-3 trace, and the distinct host CScript opcode-3 Server-provider call against the already recovered Server animation-cue producer and LIFE consumer. If these byte-valued 3 paths do not join, preserve the unknown boundary and pivot rather than repeating the serializer/receiver scan or attempting a native state mutation without a closed route.",
+  "uncertainty_reduced": [
+    "Iteration905's Client context record and host serializer are statically joined: the Client getter returns the four-dword record at context+0x424; host FUN_0040FEE4 emits outbound command byte 3 plus the raw descriptor kind and tuple values, and a guarded transport branch can submit the packet through sendto. For descriptor kind 2, the serialized dwords remain raw; this does not prove that any tuple dword is a Server actor key.",
+    "Iteration906's inbound Client ParseServerMessage type 3 is a separate server-to-client stream dispatch. Its leaf 0x0041102C consumes no stream fields and makes an indirect callback; its identical numeric byte is not the outbound host command byte 3 and does not carry the Client tuple into a direct Server provider call.",
+    "The observed local host call to Server provider FUN_140294A0 at 0x004167FB is within the compiled-script opcode-3 path. Its first argument is the current script-entry index and its selector/other values come from the CScript stream; this call is not a demonstrated Client target request.",
+    "On the Server side, existing Iteration813 evidence links the type2 actor vtable+0x30 entry FUN_1401bbcc to resource-frame equality callbacks, and Iteration820 links an event with flags bit 0x400 to a conditional current-LIFE subtraction in FUN_1401ccac. The Client request, source/target key handoff, and event callback are still not joined.",
+    "Iteration909's same-session actor identity control supports Client ID1/key1 and ID3/key3 joins for the observed slot1/RL_5 session. It supplies actor identity controls only; no combat request, event, or LIFE delta was captured."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "production_changes": false,
+  "implementation": {
+    "behavior_added": false,
+    "reason": "The local Client-to-Server event route is not closed. Implementing a target action or LIFE mutation would assume the missing receiver/actor-key mapping and could mistake an outbound remote packet, an inbound notification, and a CScript provider call for one protocol. The conditional event consumer remains a static contract, not a user-triggered combat feature."
+  },
+  "verification": {
+    "method": "Evidence synthesis of the already retained read-only Ghidra query results and manifests for Iterations905 and906, the Server event producer/consumer traces from Iterations813 and820, and same-session actor-key identity evidence from Iteration909. No new Ghidra process, game launch, runtime input, debugger, or instrumentation was used.",
+    "existing_query_controls": {
+      "iteration905": "Product evidence reports successful disposable host_action_full queries, positive query markers, unchanged per-file project hashes, and verified cleanup for the Client getter/host serializer and outbound transport call chain.",
+      "iteration906": "Product evidence reports headless exit code 0, positive function marker, unchanged disposable-project per-file hashes, and verified cleanup for the bounded query at host function 0x0041102C. The query established a function boundary only; the reader-closure semantics come from the separately retained full receiver analysis, not an empty decompilation."
+    },
+    "runtime": "None for Iteration910; prior Iteration909 disposable runtime and protected-input cleanup remain recorded in evidence/product-iteration-909.json.",
+    "scope": "No absence claim for indirect callbacks, remote-server handling, or unexamined transports. No native combat transition or damage formula is claimed."
+  },
+  "remaining_limits": [
+    "Remote receiver behavior for outbound command byte 3 and descriptor kind 2 is unavailable in the inspected local host/Client code; a remote server may have the missing mapping.",
+    "The indirect callback invoked by inbound Client message type 3 remains unresolved; the empty reader closure and lack of a direct Server-provider call at that leaf do not disprove a nested indirect route.",
+    "No direct dataflow maps the Client target tuple to Server FUN_140294A0 selector 2 or to named source/target actor keys.",
+    "No actual user action was joined to the Server animation cue, calculated event, FUN_1401ccac LIFE gate, current LIFE before/after, death state, loot, or other combat outcome. Template HP remains inapplicable to current-instance LIFE."
+  ],
+  "pivot_reason": "The targeted outbound tuple and local inbound type-3 investigations both failed to establish the same Client-to-local-Server join. They are distinct findings but materially equivalent attempts to resolve this handoff; do not repeat either route without a concrete new receiver or callsite.",
+  "next": "Iteration911 — Pivot to the already evidenced RS_QuestComplete reference/pending-record path. Use a reachable, screenshot-confirmed dialogue route containing the exact P618 command call (argument 'armor', statically mapped by Iteration796 to key 252) and observe the native pending/diary state before and after the actual branch. First confirm that the command-bearing node is reached in the selected scene; do not substitute an inspector, synthetic evaluator result, or assumed quest mutation. Implement only if native request execution, record drain, and visible state semantics are independently joined. If the branch is not reachable through the proven harness, choose another concrete gameplay route rather than reopening the combat wire-command join.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "recorded_at_iteration": 910,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132,
+    "invocations_this_turn": 1,
+    "next_milestone_started": false
+  },
+  "cleanup": "No process or instrumentation was started in Iteration910; existing Ghidra MCP/backend and project databases were not opened or modified."
+}

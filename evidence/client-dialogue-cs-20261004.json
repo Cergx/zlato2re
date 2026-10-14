@@ -16231,5 +16231,21 @@
     "LIMIT": "The slot1 BT_ENTS bytes have not been decoded and joined to runtime key3, so this does not calculate slot1 actor LIFE. No combat event, transition, or production code was exercised.",
     "EVIDENCE": "evidence/product-iteration-907.json; reuses product-iteration-830/832/810/811/894/820/858 and server-module-save-writer-20261003.json.",
     "NEXT": "Iteration908: implement a lossless, serializer-grounded type-2 BT_ENTS current-LIFE restore slice in the runnable save/load path; do not claim the slot1 runtime key3 join until proven."
+  },
+  "NATIVE_ITERATION910_COMBAT_ROUTE_BOUNDARY": {
+    "iteration": 910,
+    "status": "LOCAL_CLIENT_TO_SERVER_COMBAT_HANDOFF_UNRESOLVED_PIVOTED",
+    "product_evidence": "evidence/product-iteration-910.json",
+    "finding": "Iteration905 joined the Client tuple to host outbound command-byte-3 serialization and a guarded sendto path. Iteration906 established that inbound Client message type 3 is a different server-to-client dispatch with no stream-field reads at its leaf; the local Server provider call at host 0x004167FB is a compiled-CScript opcode-3 path whose first argument is an entry index. These paths do not prove the Client tuple reaches Server FUN_140294A0 selector 2.",
+    "existing_server_route": "FUN_1401bbcc is reached through the type2 animation callback at the resource cue-frame gate; FUN_1401ccac conditionally subtracts event dword3 from current LIFE when event flags include 0x400. The user-action/key/event join remains UNKNOWN.",
+    "uncertainty_reduced": "Three numerically similar byte/opcode values (outbound host command 3, inbound Client message type 3, and CScript opcode 3) are distinguished by direction and payload/argument sources. The local target-request-to-Server-event route is not established; remote server handling and an indirect inbound callback remain unresolved.",
+    "new_executable_gameplay_behavior": false,
+    "pivot": "After two targeted attempts did not close the Client target-request to local Server provider bridge, do not repeat serializer/receiver scans without a new callsite. Next milestone returns to the evidenced RS_QuestComplete pending-record path.",
+    "next": "Iteration911 — screenshot-confirm a reachable dialogue branch containing the known RS_QuestComplete call and join native pending/diary state before and after the actual branch; implement only a fully observed transition.",
+    "state_integrity": {
+      "recorded_at_iteration": 910,
+      "state_max_lesson": 133,
+      "state_lesson_count": 132
+    }
   }
 }
