@@ -16292,8 +16292,7 @@
       "state_max_lesson": 133,
       "state_lesson_count": 132
     }
-  }
-  ,
+  },
   "PORT_ITERATION914_L3_1_RESOURCE_SCENE_SWITCH": {
     "iteration": 914,
     "status": "PORT_ONLY_RESOURCE_SCENE_SWITCH_INTEGRATED; NATIVE_INTERACTION_AND_TRAVEL_UNRESOLVED",
@@ -16309,5 +16308,17 @@
       "state_max_lesson": 133,
       "state_lesson_count": 132
     }
+  },
+  "ITERATION915_NATIVE_L3_1_LOAD_AND_EXIT_CANDIDATE": {
+    "status": "CORRELATION",
+    "missing_contract": "Native identification and activation of L3_1 tg_exit_L3_2, including destination/entry and actor handoff.",
+    "observation": "Screenshot-content gates verified the exact slot3/L3_1 loaded scene. Hover point (814,150) was wall/roof and not a target association. A separate visible doorway candidate click at (812,213) remained in the L3_1 screenshot scene after 8s and 20s; no L3_2 entry or actor handoff was observed.",
+    "uncertainty_reduced": "The disposable native loading baseline and exact slot3 save key are confirmed; one screenshot-visible doorway candidate is not the actual trigger identity. The native trigger identity and handoff remain unknown.",
+    "limits": [
+      "The candidate click does not prove activation or refute the tg_exit_L3_2 trigger.",
+      "No actor identity/position change, entry consumption, or cell-to-pixel mapping was recovered."
+    ],
+    "product_evidence": "evidence/product-iteration-915.json",
+    "run_manifest": "runs/iteration915-l3-1-l3-2/manifest.json"
   }
 }

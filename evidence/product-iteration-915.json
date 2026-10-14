@@ -1,0 +1,81 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 915,
+  "date": "2026-10-14",
+  "title": "Screenshot-gated slot3 load and L3_1 exit candidate test",
+  "status": "NATIVE_L3_1_LOAD_CONFIRMED; TRAVEL_TRIGGER_IDENTITY_AND_HANDOFF_UNRESOLVED",
+  "missing_gameplay_contract": "Identify the native L3_1 object corresponding to the exact tg_exit_L3_2 load-area edge, then recover its trigger activation and L3_2 entry/actor handoff without deriving screen pixels from map-cell coordinates.",
+  "method": "Reused the proven disposable native controller and Iteration789-style slot-load route. Selected the slot3 save only after screenshot-content gate confirmation, then confirmed the loaded L3_1 gameplay scene from screenshot content and exact saved slot SHA association. Hovered one visible screen point, then separately clicked a screenshot-visible doorway with the existing move-and-hold method; each pre-input state was screenshot-gated and the game window was foreground-checked. No target was claimed to be tg_exit_L3_2 without identity evidence.",
+  "uncertainty_reduced": [
+    "The exact slot3 save SHA256 is b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4, matching the disposable base slot3.sav and the prior slot3/L3_1 save-to-area-key record; the load browser showed the selected slot and screenshot-content gates confirmed the loaded L3_1 scene.",
+    "The screenshot point (814,150) was reviewed as wall/roof, not a confirmed door or target. Hover caused no identity association; no click was sent at that point.",
+    "A separate visible-door candidate at client point (812,213) was clicked once. At +8s and +20s, screenshot content still showed the same L3_1 scene and HUD. The view panned, but no L3_2 transition or destination entry was observed.",
+    "The actual tg_exit_L3_2 target was not identified or tested. No actor identity, actor position change, entry consumption, or cell-to-pixel mapping was recovered."
+  ],
+  "implementation_decision": {
+    "new_executable_gameplay_behavior": false,
+    "production_code_changed": false,
+    "permanent_test_added": false,
+    "documentation_updated": false,
+    "behavior": "No game behavior was added. The existing explicit PORT_ONLY scene switch remains the only L3_1-to-L3_2 implementation.",
+    "fidelity_label": "NATIVE_OBSERVATION_ONLY; candidate click is not proven to target the trigger"
+  },
+  "verification": {
+    "commands": [
+      "python runs/iteration915-l3-1-l3-2.py",
+      "python runs/iteration915-l3-1-l3-2/observe_target.py (first attempt stopped before input because the loaded_l3_1 controller screenshot gate was missing; gate added and retry passed)",
+      "python runs/iteration915-l3-1-l3-2/click_candidate.py",
+      "powershell.exe -NoProfile -NonInteractive -Command '$p=Get-CimInstance Win32_Process | Where-Object { $_.Name -in @(\"GoldenLand.exe\",\"dxwnd.exe\") }; if($p){$p | Select-Object ProcessId,Name,ExecutablePath,CommandLine | ConvertTo-Json -Compress}else{\"NONE\"}'"
+    ],
+    "loaded_scene_screenshot": "runs/iteration915-l3-1-l3-2/screenshots/step-003-loaded_l3_1.png",
+    "loaded_scene_screenshot_sha256": "17d034b6f7213f25425fb0129f47fc17278797dbdb8fdbbcaf8f29dd45bee903",
+    "hover_screenshots": [
+      "runs/iteration915-l3-1-l3-2/screenshots/target-candidate-before-hover.png",
+      "runs/iteration915-l3-1-l3-2/screenshots/target-candidate-after-hover.png"
+    ],
+    "click_candidate_screenshots": [
+      "runs/iteration915-l3-1-l3-2/screenshots/door-candidate-before-click.png",
+      "runs/iteration915-l3-1-l3-2/screenshots/door-candidate-after-click-8s.png",
+      "runs/iteration915-l3-1-l3-2/screenshots/door-candidate-after-click-20s.png"
+    ],
+    "post_click_content_gate": "PASS for both screenshots at +8s and +20s; visual review confirms same L3_1 area, not L3_2",
+    "disposable_reset": "PASS; manifest reset=true, baseline_hashes_match=true, external_writes=false",
+    "cleanup": "PASS; HKCU restore true with no errors, cleanup_errors empty, manifest remaining_experiment_processes empty; independent process-name check returned NONE for GoldenLand.exe and dxwnd.exe",
+    "owned_game_processes": {
+      "GoldenLand.exe": {"pid": 25896, "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe", "status": "CLEANED"},
+      "dxwnd.exe": {"pid": 19908, "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.exe", "status": "CLEANED"}
+    },
+    "native_game_launched": true,
+    "ghidra_query_run": false,
+    "instrumentation_changed": false,
+    "configured_inputs_modified": false
+  },
+  "evidence": [
+    "runs/iteration915-l3-1-l3-2/manifest.json",
+    "runs/iteration915-l3-1-l3-2.py",
+    "runs/iteration915-l3-1-l3-2/observe_target.py",
+    "runs/iteration915-l3-1-l3-2/click_candidate.py",
+    "runs/iteration915-l3-1-l3-2/screenshots/step-003-loaded_l3_1.png",
+    "runs/iteration915-l3-1-l3-2/screenshots/target-candidate-before-hover.png",
+    "runs/iteration915-l3-1-l3-2/screenshots/target-candidate-after-hover.png",
+    "runs/iteration915-l3-1-l3-2/screenshots/door-candidate-before-click.png",
+    "runs/iteration915-l3-1-l3-2/screenshots/door-candidate-after-click-8s.png",
+    "runs/iteration915-l3-1-l3-2/screenshots/door-candidate-after-click-20s.png",
+    "runs/iteration914-l3-1-interaction/travel-route.json",
+    "evidence/product-iteration-914.json"
+  ],
+  "limits": [
+    "The first hover helper attempt failed before input because its imported controller had no loaded_l3_1 screenshot stage gate; after adding the gate, the hover retry completed. The failure was a harness configuration issue, not gameplay evidence.",
+    "The earlier hover-point label incorrectly called (814,150) a wooden door; the screenshot review corrected the manifest and helper to wall/roof, with no identity association.",
+    "The click point (812,213) was a visual doorway candidate, not associated with the exact scene trigger or native target identity; its lack of transition does not refute the trigger or travel contract.",
+    "No native L3_2 load/entry or actor state handoff was observed. No scene-cell to screen-pixel mapping was inferred.",
+    "No process remained at the end of the run; the user's statement that the game had loaded is corroborated by the same invocation's screenshot-gated loaded scene, but its disposable process had been cleaned before final verification.",
+    "No Ghidra query or INT3 instrumentation was used. No production implementation or tests changed."
+  ],
+  "pivot": "Iteration916 — establish the exact native screen-hit/test-object identity for tg_exit_L3_2 in the L3_1 scene before another click. Reuse the screenshot-content-gated disposable slot3 load and exact save hash; only test the trigger after its rendered/hit-test identity is tied to the resource object. Record destination/entry and actor fields without projecting cell coordinates to pixels. If two materially distinct identity-association methods fail, pivot to a different implementation-enabling travel or movement contract.",
+  "state_integrity": {
+    "recorded_at_iteration": 915,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
