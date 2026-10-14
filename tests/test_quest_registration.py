@@ -7,9 +7,10 @@ sys.path.insert(0, os.path.join(ROOT, 'replay'))
 sys.path.insert(0, ROOT)
 from host_data import pak_data_dir
 from pak_reader import Pak
+from game_clock import GameClock
 from quest_registration import (DiaryRegistrations, QuestCatalog, QuestRegistrations,
-                                UnsupportedQuestRegistration, decode_descriptor,
-                                project_descriptor)
+                                QuestNotification, UnsupportedQuestRegistration,
+                                decode_descriptor, project_descriptor)
 
 
 class QuestRegistrationTests(unittest.TestCase):
@@ -20,10 +21,11 @@ class QuestRegistrationTests(unittest.TestCase):
             {'command_id': 0x07000004, 'reference': 'road'},
             {'command_id': 0x07000001, 'reference': 'road', 'stage_reference': 'road_1'},
         )
+        cls.clock = GameClock.fresh()
 
     def test_count_query_preserves_pending_and_fill_admits_exact_keys(self):
         empty = QuestRegistrations()
-        queued = empty.enqueue(self.commands, self.catalog)
+        queued = empty.enqueue(self.commands, self.catalog, self.clock)
         self.assertEqual(DiaryRegistrations().storyline_rows(self.catalog), ())
         self.assertEqual(queued.notification_count, 2)
         self.assertEqual(queued.notification_count, 2)
@@ -34,8 +36,10 @@ class QuestRegistrationTests(unittest.TestCase):
                           root.flag_word, root.selector), (482, 1, 0, 1, 255))
         self.assertEqual(root.children, (483,))
         self.assertEqual(consumed.notification_count, 0)
-        self.assertEqual([decode_descriptor(word) for word in descriptors],
+        self.assertEqual([decode_descriptor(note.descriptor) for note in descriptors],
                          [(482, -1, 0, 1, 255), (482, 483, 0, 1, 0)])
+        self.assertEqual(descriptors[0].date_words, self.clock.snapshot()[:3])
+        self.assertIsNone(descriptors[1].date_words)
         self.assertEqual(consumed.consume(), (consumed, ()))
         diary = DiaryRegistrations().receive(descriptors)
         row, = diary.storyline_rows(self.catalog)
@@ -47,27 +51,48 @@ class QuestRegistrationTests(unittest.TestCase):
         for command in ({'command_id': 0x07000000, 'reference': 'road'},
                         {'command_id': 0x07000004, 'reference': 'not_a_quest'}):
             with self.assertRaises(UnsupportedQuestRegistration):
-                empty.enqueue((self.commands[0], command), self.catalog)
+                empty.enqueue((self.commands[0], command), self.catalog, self.clock)
             self.assertEqual((empty.notification_count, empty.roots), (0, ()))
 
     def test_child_without_root_and_existing_root_export_are_explicit_limits(self):
         with self.assertRaises(UnsupportedQuestRegistration):
-            QuestRegistrations().enqueue(self.commands[1:], self.catalog)
-        state, _ = QuestRegistrations().enqueue(self.commands, self.catalog).consume()
+            QuestRegistrations().enqueue(self.commands[1:], self.catalog, self.clock)
+        state, _ = QuestRegistrations().enqueue(self.commands, self.catalog, self.clock).consume()
         with self.assertRaises(UnsupportedQuestRegistration):
-            state.enqueue(self.commands[:1], self.catalog)
-        repeated, _ = state.enqueue(self.commands[1:], self.catalog).consume()
+            state.enqueue(self.commands[:1], self.catalog, self.clock)
+        repeated, _ = state.enqueue(self.commands[1:], self.catalog, self.clock).consume()
         self.assertEqual(repeated.roots, state.roots)
 
     def test_receiver_boolean_flags_and_root_sentinel_not_signed_copy(self):
         decoded = decode_descriptor(project_descriptor(17, -1, 9, 0xffffffff, 254))
         self.assertEqual(decoded, (17, -1, 1, 1, 254))
         hidden = project_descriptor(482, -1, 9, 0, 255)
-        state = DiaryRegistrations().receive((hidden,))
+        state = DiaryRegistrations().receive((QuestNotification(hidden, (1124, 5, 11)),))
         self.assertEqual(state.storyline_rows(self.catalog), ())
         visible = project_descriptor(482, -1, 9, 1, 255)
-        row, = DiaryRegistrations().receive((visible,)).storyline_rows(self.catalog)
+        row, = DiaryRegistrations().receive((QuestNotification(visible, (1124, 5, 11)),)).storyline_rows(self.catalog)
         self.assertEqual(row.partition_word, 1)
+        self.assertIsNone(row.date_text)  # End/second-partition date is not modeled.
+        with self.assertRaises(UnsupportedQuestRegistration):
+            DiaryRegistrations().receive((QuestNotification(visible, None),))
+
+    def test_date_is_captured_at_enqueue_not_later_fill_or_render(self):
+        queued = QuestRegistrations().enqueue(self.commands, self.catalog, self.clock)
+        next_day = self.clock.advance(1_080_000)
+        self.assertNotEqual(next_day.snapshot()[:3], self.clock.snapshot()[:3])
+        consumed, notes = queued.consume()
+        diary = DiaryRegistrations().receive(notes)
+        row, = diary.storyline_rows(self.catalog)
+        self.assertEqual(row.date_text, '11.05.1124')
+        self.assertEqual(consumed.roots[0].date_words, self.clock.snapshot()[:3])
+        self.assertEqual(diary.roots[0].date_words, notes[0].date_words)
+
+    def test_new_day_and_variant_dates_are_not_captured_startup_constants(self):
+        for clock, expected in ((self.clock.advance(1_080_000), '12.05.1124'),
+                                (GameClock.fresh(1), '10.12.1126')):
+            _, notes = QuestRegistrations().enqueue(self.commands, self.catalog, clock).consume()
+            row, = DiaryRegistrations().receive(notes).storyline_rows(self.catalog)
+            self.assertEqual(row.date_text, expected)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,62 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 926,
+  "status": "CALCULATED_DEFAULT_CLOCK_AND_ENQUEUE_TIME_JOURNAL_DATING_INTEGRATED",
+  "missing_gameplay_contract": "Date calculated quest admissions from native fresh-game clock inputs and elapsed arithmetic; prove which snapshot/transport fields the existing Client diary formatter consumes, without treating a captured date as an input.",
+  "why_this_investigation_can_resolve_it": "Iteration925 pinned DAT14088E14, its constructor/vtable/snapshot and registration/Client handoff. Exact startup call arguments and clock methods can recover defaults and arithmetic; the retained writer stack layout and Client formatter can close snapshot timing and Y/M/D projection. Executing those immutable instructions with controlled timer inputs is a materially different independent check from tracing more adjacent fields.",
+  "prior_contracts_reused_not_new": [
+    "875/876: keyed localized diary text, root/child receiver and two raw flag partitions.",
+    "923/924/925: actual packaged farewell state/item effect, request conversion, non-consuming count/fill registration and host0x16-to-Client callback join. None reopened.",
+    "797 retained UTF16 initializer decompile; independent section-mapped bootstrap instructions confirm its input literals."
+  ],
+  "new_executable_behavior": [
+    "The actual calculated0x3583 farewell snapshots the calculated default-rate clock when enqueuing both enable requests; count/fill and diary rendering retain that date rather than recomputing it at admission or display.",
+    "replay/game_clock.py initializes from actual zero/nonzero native variant branch inputs, calculates default60x tick updates, unsigned wrap, pause/start baseline, Gregorian carry/weekday and native duration-ordinal behavior. No captured clock words, quest records or dates are model inputs.",
+    "Calculated notifications carry the existing packed header plus the supported Y/M/D projection with host u16/u8/u8 narrowing. The receiving diary renders the first partition's unsigned D.M.Y prefix; second-partition date fields remain unsupported rather than guessed.",
+    "Actual live journal stays empty until farewell, then displays11.05.1124 Дорога в Марвию with its SDB description. Controlled1080000ms elapsed input changes the calculated admission to12.05.1124 in the actual GUI without quest/date state injection. Already-open windows update; MainQuest1, money1000 and bracelet1019/1 remain intact."
+  ],
+  "new_recovered_contracts": {
+    "native_bootstrap": "At14030110 zero8 stack words;1403012C reads DAT1407FC64+8C. Zero branch1403013B supplies[1124,5,11,0,6,12,0,0]; nonzero14030160 supplies[1126,12,10,0,8,0,0,0].1403018F invokes +1C setter1405BBC4, then1403019A invokes +28 start1405C040. These literals are independently decoded from immutable Server bytes, not copied from the observed1124/5/11 record.",
+    "clock_representation": "Setter1405BBC4 copies8 fields into+10..2C, conditionally decrements month/day fields+14/+18; snapshot1405BB84 copies8 and increments outputwords1/2. Native-code startup execution returns the supplied one-based date/time words. Setter normalizes weekday and derives its ordinal bias. Start refreshes the tick baseline and activates+4; paused update returns before calling the timer.",
+    "timer_and_default_rate": "Server IAT14077158 points on disk to RVA77C8A, IMAGE_IMPORT_BY_NAME timeGetTime; import is WINMM.dll. Constructor multiplier+8 is1.0.1405BC84 subtracts prior tick unsigned, scales by multiplier and float60.0, decomposes year/month/day/hour/minute/second/remainder using exact-width reciprocal/remainder constants and truncating FISTP; carries use1000/60/60/24.",
+    "calendar_and_nonstandard_large_delta": "1405B140 and1405AD58 implement zero-based Gregorian ordinal conversion and4/100/400 leap rules.1405B140 returns0 immediately for input year0. The update's duration tuple with year0 therefore discards whole decomposed days/months; only time-of-day carry advances the calendar. Preserve this actual behavior, not ordinary elapsed-date addition. Native instruction/model differential includes exact-day and large unsigned deltas.",
+    "snapshot_timing": "Storyline writer1405A25D..1405A298 forms request base at esp+6C and calls clock+18 with esp+80: snapshot Y/M/D starts at request+14. Capture occurs inside enqueue writer, before pending insertion/count/fill. Retained924 pending root dwords5..7 equal the registered root's dwords5..7 after fill.",
+    "formatter": "Client1207FE10 first raw partition(+8==0) pushes record+14/year,+18/month,+1C/day at120800C4..CA and formats12129A74='%02u.%02u.%04u'. The second partition uses year+34/month+38/day+3C; its source/end-state meaning is not integrated. Rebuild reads current keyed records, not a new clock sample. The prior925 host decode narrows year/month/day to2/1/1 bytes."
+  },
+  "uncertainty_reduced": "Fresh calendar defaults, timer identity, default elapsed-field mapping/carry/calendar behavior, enqueue snapshot placement and first-partition formatter inputs are now closed enough for executable calculated admission dating. This is implementation progress, not a request inspector or duplicate callback confirmation.",
+  "verification": {
+    "native_instruction_execution": "python runs/iteration926-integration/verify.py: PASS;137 independent Server-byte/model comparisons covering both initialization branches, boundary/random unsigned deltas, sequential updates, tick wrap, Gregorian leap/century/year setter controls. Immutable PE sections are mapped by tools.pe_map and run in project-local Unicorn2.1.4; controlled timeGetTime/configuration imports only. This is native-code emulation, NOT a launched-game/scheduling-parity claim.",
+    "independent_gameplay_oracle": "Hash-pinned native924 quest-observation.json SHA256974b6e235f56ce0069795f818a28f48514a7ed69a5ac6ea46606a8e6367fb9ca confirms initial admission date1124/5/11 and preservation through fill; native874/875 title/date screenshot agrees. Actual resource CScript reply chain3551,31AD,31B4,31B7,31C9,3583 exercised; no captured date used as implementation input.",
+    "negative_control": "Replacing enqueue's supplied clock with a fresh constant startup clock makes the next-day native-date comparison RED; binding restored in finally, GREEN.",
+    "actual_gui": "Two owned actual Tk--play l1_3 runs PASS/errors[]/clean_exit=true. Live monotonic-input and controlled elapsed-input surfaces visually inspected: empty-before,11.05.1124 live-after,12.05.1124 next-day-after. Next-day input changes time only, never quest/date state. Journal remained open throughout the farewell and updated before own Close/Quit.",
+    "focused_tests": "6 clock,6 registration and10 CScript tests OK.",
+    "full_suite": "python tests/run_all.py:304 tests OK; initial212.27s and final conditional-date contract226.32s. Existing unrelated save-corpus/travel floor advisories were preserved.",
+    "headless_and_project_access": "No headless query, project copy or writable Server project was opened. Read-only Client MCP reused the existing backend with explicit Client.dll; authoritative modules/database and backend were not intentionally mutated. Historical861 launcher/matcher causes remain UNKNOWN."
+  },
+  "fidelity_limits": [
+    "Default multiplier1.0 clock calculation only; native speed bootstrap/control and native FPU environment were not sampled. Emulated machine-code agreement is not proof of all native execution environments.",
+    "UI50ms monotonic polling, frame/dialogue pause scheduling, layout and close presentation are PORT_ONLY; native elapsed/timing/pause parity is not claimed.",
+    "Full88-byte records/physical command0x16 packets, second-partition dates, completion labels/commands, existing-root storyline reenable, save/load and travel restoration remain unsupported.",
+    "Fresh supported registration session only; inherited RNG/bootstrap/visible actor identity and captured initial-checkpoint limitations remain. No complete-game claim.",
+    "The agent's earlier client-format.asm mapping error is retained only as an unreliable diagnostic; it was not used as verification. Independently mapped instruction excerpts are in diary-date-contract.txt.",
+    "Historical925 raw verifier targets its original4797f42 API revision; live typed notification/clock callers and tests are migrated, and926 verification supersedes its executable contract exercise."
+  ],
+  "artifacts": [
+    "runs/iteration926-clock-inputs/analyze_clock.py",
+    "runs/iteration926-clock-inputs/analysis.json",
+    "runs/iteration926-diary-date/diary-date-contract.txt",
+    "runs/iteration926-integration/native_clock_oracle.py",
+    "runs/iteration926-integration/native-clock-oracle.json",
+    "runs/iteration926-integration/verify.py",
+    "runs/iteration926-integration/verification-manifest.json",
+    "runs/iteration926-integration/verification.json",
+    "runs/iteration926-integration/gui-live/gui-smoke.json",
+    "runs/iteration926-integration/gui-live/journal-before.png",
+    "runs/iteration926-integration/gui-live/journal-after.png",
+    "runs/iteration926-integration/gui-next-day/gui-smoke.json",
+    "runs/iteration926-integration/gui-next-day/journal-after.png"
+  ],
+  "cleanup": "Both owned Tk runs exited through Quit and backend close. Temporary GUI helper removed after proof. Native game/debugger/instrumentation was not created; process_rows found no GoldenLand/DXWnd. Existing Java/MCP backend left untouched. Isolated analysis dependency remains project-local; intentional outputs are under runs/. Unrelated working changes excluded.",
+  "remaining_blocker": "Quest completion's actual root/stage mutation and second date partition are not integrated; current known raw partition/visibility words are not high-level completed/active semantics. Native world-trigger/travel/player identity and end-to-end save/load remain separate blockers.",
+  "recommended_next": "Iteration927: recover and integrate an actual packaged CScript quest-completion effect through pending processing into the existing live diary, including second date group only where causally supported. Reuse completed request/clock/registration joins; choose a real script invocation/eligible inputs, not a manual mark-complete button or captured-state injection. A bounded native-byte consumer transition or eligible disposable native observation should prove flags/date/member changes. If no reachable supported script/consumer route can be established after two equivalent failures, pivot to another implementation-ready script/inventory contract. One coherent milestone, not routine dependent function-by-function stops."
+}

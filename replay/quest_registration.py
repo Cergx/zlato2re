@@ -1,13 +1,14 @@
 """Calculated storyline/stage registration, not a native packet clone.
 
 794/803/924 establish enable requests and the count/fill admission lifecycle.
-925 closes the host descriptor -> Client diary visibility/key handoff. This
-model projects only registration keys, raw flag words and order selectors.
-Callback timestamps, opaque bytes, completion and persistence are NOT modeled.
+925 closes the host descriptor -> Client diary visibility/key handoff; 926
+adds enqueue-time Y/M/D snapshots from the calculated default-rate clock.
+Opaque bytes, completion and persistence are NOT modeled.
 """
 from dataclasses import dataclass, replace
 
 from sdb_text import walk_sdb
+from game_clock import journal_date
 
 STORYLINE_ENABLE = 0x07000004
 STAGE_ENABLE = 0x07000001
@@ -48,6 +49,7 @@ class EnableRequest:
     child_key: int  # -1 is the native root sentinel.
     value_word: int
     flag_word: int
+    date_words: tuple[int, int, int]
 
 
 @dataclass(frozen=True)
@@ -56,6 +58,7 @@ class RegisteredQuest:
     value_word: int
     flag_word: int
     selector: int
+    date_words: tuple[int, int, int]
     children: tuple[int, ...] = ()
 
 
@@ -65,6 +68,13 @@ class DiaryRow:
     title: str
     descriptions: tuple[str, ...]
     partition_word: int
+    date_text: str | None
+
+
+@dataclass(frozen=True)
+class QuestNotification:
+    descriptor: int
+    date_words: tuple[int, int, int] | None  # Host omits dates for child headers.
 
 
 def project_descriptor(key, child_key, value_word, flag_word, selector):
@@ -93,11 +103,12 @@ class QuestRegistrations:
         # Native NULL-buffer query counts occupied requests, not capacity.
         return len(self.pending)
 
-    def enqueue(self, commands, catalog):
+    def enqueue(self, commands, catalog, clock):
         requests = []
         known = {root.key for root in self.roots}
         known.update(request.key for request in self.pending
                      if request.child_key == -1)
+        date_words = clock.snapshot()[:3]
         for command in commands:
             kind = command.get('command_id')
             if kind not in (STORYLINE_ENABLE, STAGE_ENABLE):
@@ -109,23 +120,24 @@ class QuestRegistrations:
                 if key in known or len(known) >= 256:
                     raise UnsupportedQuestRegistration('existing/full root enable export is unsupported')
                 known.add(key)
-                requests.append(EnableRequest(key, -1, 0, 1))
+                requests.append(EnableRequest(key, -1, 0, 1, date_words))
             else:
                 child = catalog.resolve(command.get('stage_reference'))
                 if key not in known:
                     raise UnsupportedQuestRegistration('stage requires an admitted or queued root')
-                requests.append(EnableRequest(key, child, 0, 0xffffffff))
+                requests.append(EnableRequest(key, child, 0, 0xffffffff, date_words))
         return replace(self, pending=self.pending + tuple(requests))
 
     def consume(self):
         """The supported buffer-fill registration projection, atomically."""
         roots = {root.key: root for root in self.roots}
-        descriptors = []
+        notifications = []
         for request in self.pending:
             if request.child_key == -1:
                 selector = 0xff - len(roots)
                 roots[request.key] = RegisteredQuest(
-                    request.key, request.value_word, request.flag_word, selector)
+                    request.key, request.value_word, request.flag_word, selector,
+                    request.date_words)
             else:
                 selector = 0  # Stage writer explicitly initializes record+0x10.
                 root = roots[request.key]
@@ -134,25 +146,33 @@ class QuestRegistrations:
                         raise UnsupportedQuestRegistration('fixed native root block capacity exceeded')
                     roots[request.key] = replace(
                         root, children=root.children + (request.child_key,))
-            descriptors.append(project_descriptor(
+            descriptor = project_descriptor(
                 request.key, request.child_key, request.value_word,
-                request.flag_word, selector))
-        return QuestRegistrations(tuple(roots.values()), ()), tuple(descriptors)
+                request.flag_word, selector)
+            year, month, day = request.date_words
+            notifications.append(QuestNotification(
+                descriptor,
+                (year & 0xffff, month & 0xff, day & 0xff)
+                if request.child_key == -1 else None))
+        return QuestRegistrations(tuple(roots.values()), ()), tuple(notifications)
 
 
 @dataclass(frozen=True)
 class DiaryRegistrations:
-    """Client-side header projection received from calculated notifications."""
+    """Client-side header/date projection from calculated notifications."""
     roots: tuple[RegisteredQuest, ...] = ()
 
-    def receive(self, descriptors):
+    def receive(self, notifications):
         roots = {root.key: root for root in self.roots}
-        for descriptor in descriptors:
-            key, child, value, flag, selector = decode_descriptor(descriptor)
+        for notification in notifications:
+            key, child, value, flag, selector = decode_descriptor(notification.descriptor)
             if child == -1:
                 if key in roots:
                     raise UnsupportedQuestRegistration('diary root update metadata is unsupported')
-                roots[key] = RegisteredQuest(key, value, flag, selector)
+                if notification.date_words is None:
+                    raise UnsupportedQuestRegistration('root notification requires date metadata')
+                roots[key] = RegisteredQuest(
+                    key, value, flag, selector, notification.date_words)
             else:
                 if key not in roots:
                     raise UnsupportedQuestRegistration('child-first diary delivery is unsupported')
@@ -169,5 +189,6 @@ class DiaryRegistrations:
                 rows.append(DiaryRow(
                     root.key, catalog.text[root.key],
                     tuple(catalog.text[child] for child in root.children),
-                    root.value_word))
+                    root.value_word,
+                    journal_date(root.date_words) if root.value_word == 0 else None))
         return tuple(rows)

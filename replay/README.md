@@ -567,7 +567,7 @@ supported registration projection described below, without completion semantics.
 Local dialogue hiding is PORT_ONLY: the native close-flag consumer, generated
 Type12 record and timing remain unknown. Reopening after this handoff is disabled
 rather than resetting state and granting again. Native item actions, modifiers,
-quest dating/completion and save/load persistence remain unsupported. Seed1/reset0 and
+quest completion and save/load persistence remain unsupported. Seed1/reset0 and
 visible-player identity retain the Iteration922 limits. Verification exercises
 the real Tk controls, compares retained raw native records and proves that
 ablating the grant fails the owner-count regression.
@@ -590,14 +590,30 @@ Iteration925 closes command0x16's decoder-to-Client diary callback link.
 
 “Open storyline journal (calculated registrations)” initially shows an empty
 fresh-session registry. After the farewell it displays the resource-resolved
-title and registered child description. Opening the window does not create or
-consume quests; a window already open updates when registration is consumed.
+enqueue-time date, title and registered child description. Opening the window
+does not create or consume quests; an already-open window updates on admission.
 The existing item grant and local MainQuest write remain intact.
 
-This is **registration, not complete quest execution**. Raw partition/visibility
-words are not relabeled active/completed. Native clock/date progression,
-completion commands, full wire records and persistence remain unsupported;
-dates are deliberately omitted, not fabricated or copied from a capture.
+Iteration926 calculates the native zero-variant startup clock from the actual
+initializer's `[1124,5,11,0,6,12,0,0]` inputs, not the screenshot date. The alternate
+initializer branch is `[1126,12,10,0,8,0,0,0]`. Default-rate elapsed ticks advance
+at60× using recovered calendar arithmetic; month/day snapshots are one-based.
+Requests retain their enqueue-time date across count/fill and diary rendering,
+with the native host's u16/u8/u8 narrowing and Client's unsigned D.M.Y format.
+Native-code emulation independently checks startup, wrap, carries, leap/year
+boundaries and large deltas; retained native924 records/874 screenshot provide
+the independent gameplay-date oracle. No captured clock words are inputs.
+
+The native zero-duration-year ordinal guard ignores whole decomposed days/months;
+the port preserves this behavior rather than substituting normal elapsed-date
+addition. The UI polls monotonic milliseconds every50ms: frame/pause scheduling
+is PORT_ONLY, not native dialogue or uninstrumented timing parity. Clock
+speed-controls and restore are unsupported. Only first-partition date fields
+are projected; the other partition's date is not guessed.
+
+This is **registration and dating, not complete quest execution**. Raw
+partition/visibility words are not relabeled active/completed. Completion
+commands, full wire records and persistence remain unsupported.
 Existing-root storyline re-enable export and child-without-root input fail
 explicitly. Layout and event-turn scheduling are PORT_ONLY. Resource-only
 scene switches disable this session rather than imply saved/travel restoration.
@@ -605,3 +621,7 @@ scene switches disable this session rather than imply saved/travel restoration.
 Evidence: `evidence/product-iteration-925.json`; native differential, rejecting
 registration ablation and actual Tk before/after surfaces are under
 `runs/iteration925-quest-integration/`.
+Iteration926 evidence: `evidence/product-iteration-926.json`; the reproducible
+native-code oracle, calendar differential/ablation and actual live/next-day
+journal surfaces are under `runs/iteration926-integration/`. The controlled
+next-day GUI run changes elapsed input only, never quest/date state.

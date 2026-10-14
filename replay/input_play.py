@@ -21,6 +21,7 @@ southwest native route replanning. H/J/K/L change only its independent camera.
 """
 import os
 import sys
+import time
 
 _REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _REPO not in sys.path:
@@ -438,6 +439,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     current_quests = None
     quest_catalog = None
     current_diary = None
+    current_clock = None
     items_pak = None
     if dialogue_pages and not port_only_mode:
         from inventory import initialize_fresh_hero_inventory
@@ -451,6 +453,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             world_level=0, rng_seed=1)
         from quest_registration import (DiaryRegistrations, QuestCatalog,
                                         QuestRegistrations)
+        from game_clock import GameClock
+        # Native zero-variant startup inputs/default rate; scheduling below
+        # is PORT_ONLY, not restored native frame/pause or speed-control logic.
+        current_clock = GameClock.fresh(tick_ms=int(time.monotonic() * 1000))
         quest_catalog = QuestCatalog.from_pak(sdb_pak)
         # Fresh registration projection, matching the native pre-farewell
         # empty-map control. This is not a saved BT_DIARY restore.
@@ -487,7 +493,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'inventory_visible': False, 'inventory_panel': None,
         'current_inventory': current_inventory,
         'script_state': {}, 'current_quests': current_quests,
-        'current_diary': current_diary,
+        'current_diary': current_diary, 'game_clock': current_clock,
         'quest_window': None, 'quest_body': None,
         'calculated_close_requested': False,
         'saved_wallet': None, 'saved_wallet_slot': None,
@@ -579,8 +585,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                   'calculations. OGG playback is a PORT_ONLY DARE route; native '
                   'command handoff, mixing, and spatial parameters remain '
                   'unresolved. The 0x3583 branch calculates its state write, '
-                  'item grant and quest registration. Native close timing, '
-                  'quest dating/completion and persistence remain unsupported.'),
+                  'item grant and dated quest registration. Native close/pause '
+                  'timing, completion and persistence remain unsupported.'),
             wraplength=max(260, frame_width))
         dialogue_notice_label.pack()
     static_hud_notice = None
@@ -619,7 +625,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             'References/amounts: %s.\n'
             'Native-backed fill/grant; PORT_ONLY seed1/zero-reset bootstrap.\n'
             'Native RNG sequence, visible actor identity, item actions, '
-            'quest dating/completion and persistence remain unsupported.\n'
+            'quest completion and persistence remain unsupported.\n'
             % (current.money, len(current.items),
                ', '.join('%d/%d' % (item.item_reference, item.amount)
                          for item in current.items)) if current is not None else '')
@@ -1652,7 +1658,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         rows = state['current_diary'].storyline_rows(quest_catalog)
         text = '\n\n'.join(
-            '%s\n%s' % (row.title, '\n'.join(row.descriptions))
+            '%s%s\n%s' % ((row.date_text + ' ') if row.date_text else '',
+                         row.title, '\n'.join(row.descriptions))
             for row in rows)
         body.configure(state='normal')
         body.delete('1.0', 'end')
@@ -1670,6 +1677,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         close_quest_journal()
         state['current_quests'] = None
         state['current_diary'] = None
+        state['game_clock'] = None
         if quest_button is not None:
             quest_button.configure(
                 text='Quest restore/scene handoff unsupported', state='disabled')
@@ -1686,11 +1694,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         window.title('Storyline journal — calculated registrations')
         tkinter.Label(
             window,
-            text=('Calculated session registration and keyed SDB text, not '
-                  'captured playback. Dates are omitted: native clock/date '
-                  'progression is not restored. Raw partition/visibility '
-                  'flags do not establish completion. No save/load parity. '
-                  'Window layout and event-turn scheduling are PORT_ONLY.'),
+            text=('Calculated enqueue-time dates, registration and keyed SDB '
+                  'text, not captured playback. Native startup/default-rate '
+                  'clock calculation; frame/pause scheduling is PORT_ONLY. '
+                  'Raw flags do not establish completion. No speed-control, '
+                  'save/load, full wire or window-layout parity.'),
             justify='left', wraplength=750).pack(padx=10, pady=8)
         body = tkinter.Text(window, width=90, height=12, wrap='word')
         body.pack(padx=10, pady=8)
@@ -1710,23 +1718,24 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         count = quests.notification_count
         if not count:
             return
-        state['current_quests'], descriptors = quests.consume()
-        state['current_diary'] = state['current_diary'].receive(descriptors)
+        state['current_quests'], notifications = quests.consume()
+        state['current_diary'] = state['current_diary'].receive(notifications)
         update_quest_journal()
         if deferred_command_label is not None:
             keys = ', '.join(str(row.key) for row in
                              state['current_diary'].storyline_rows(quest_catalog))
             deferred_command_label.configure(text=(
                 'Calculated MainQuest=%g and item grant; registered quest key(s): %s. '
-                '%d enable requests consumed; pending=0. Dates, completion, '
-                'persistence and native close timing remain unsupported.'
+                '%d dated enable requests consumed; pending=0. Completion, '
+                'persistence and native close/pause timing remain unsupported.'
                 % (state['script_state']['L1_Svetlograd_s1_MainQuest'], keys, count)))
 
     def receive_calculated_close(calculated):
         # The script/flag request is calculated. Hiding the local page is a
         # PORT_ONLY presentation action, not a reconstructed Type12 packet.
+        state['game_clock'] = state['game_clock'].update(int(time.monotonic() * 1000))
         queued_quests = state['current_quests'].enqueue(
-            calculated['deferred_commands'], quest_catalog)
+            calculated['deferred_commands'], quest_catalog, state['game_clock'])
         state['current_inventory'] = calculated['current_inventory']
         state['script_state'] = calculated['script_state']
         state['current_quests'] = queued_quests
@@ -2069,7 +2078,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 root,
                 text='Kotar state writes and the selected Hero item grant are '
                 'calculated. Quest registration is consumed on the next port '
-                'event turn; native dating/completion and close timing are unsupported.',
+                'event turn with enqueue-time dates; completion and native '
+                'close/pause timing remain unsupported.',
                 wraplength=max(260, frame_width))
             kotar_notice_label.pack()
     spell_button = tkinter.Button(
@@ -2111,6 +2121,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     _overlay_static_hud(
         compose_world_view(),
         static_hud_layer).save(os.path.join(output_dir, 'play_start.png'))
+    def clock_tick():
+        if state['done'] or state['game_clock'] is None:
+            return
+        state['game_clock'] = state['game_clock'].update(int(time.monotonic() * 1000))
+        root.after(50, clock_tick)
+
+    if current_clock is not None:
+        root.after(50, clock_tick)
     refresh()
     root.mainloop()
     if audio_backend is not None:
