@@ -1,0 +1,65 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 906,
+  "title": "Inbound server message type 3 does not join the outbound target descriptor to the Server provider",
+  "status": "INBOUND_TYPE3_PAYLOAD_FREE_CLIENT_CALLBACK; OUTBOUND_COMMAND3_SERVER_MAPPING_OPEN",
+  "derived_from": [
+    "evidence/host-reassembly-buffer-20261003.json#message_dispatcher",
+    "evidence/client-dialogue-cs-20261004.json#native_client_transition_slot_e8_identity_20260914",
+    "evidence/client-dialogue-cs-20261004.json#CSCRIPT_OPCODE3_SELECTOR2_SERVER_OBJECT_ROUTE",
+    "evidence/client-dialogue-cs-20261004.json#ITERATION905_CLIENT_TARGET_PACKET_HANDOFF",
+    "evidence/native-parser-global-46d830-cross-module-reconciliation-20260916.json",
+    "runs/iteration906-host-type3-receive/run-manifest.json",
+    "runs/iteration906-host-type3-receive/query-script.log"
+  ],
+  "missing_gameplay_contract": "Does the Client target tuple serialized as outbound host command byte 3, including raw descriptor kind 2 and tuple dwords, reach the in-process Server provider FUN_140294a0 with selector 2?",
+  "why_this_investigation_can_resolve_it": "Trace the receive-side message dispatcher and its type-3 leaf, then compare that path with the known Server provider callsite. This can test whether the local inbound type-3 path decodes the outbound tuple or directly invokes the Server provider; it cannot reveal how an unavailable remote server processes a client-to-server packet.",
+  "uncertainty_reduced": [
+    "The successful disposable host_action_full Ghidra query identifies 0x0041102C as a 44-byte function entry. Existing full receiver evidence maps inbound Client:ParseServerMessage type 3 to this leaf and proves its reader closure is empty: it reads no stream field. Its observed body loads object [0x469BC8], gates on [object+0x8C], and invokes an indirect entry at [object+0xE8] with ECX=[0x0046D858], once or twice depending on that gate. The exact indirect callee remains unresolved; the leaf contains no direct Server provider call.",
+    "The inbound message type byte belongs to the Client ParseServerMessage stream, whose types 1..32 dispatch server-to-client messages. It is not evidence that the outbound command byte 3 is received locally as the same record. Inbound type 3 has no tuple payload reads, so no descriptor dword is carried from that leaf to a provider call.",
+    "The Client target serializer contract from Iteration905 remains unchanged: when Client tuple dword0 is nonzero, host FUN_0040FEE4 emits byte 3, the low byte of tuple dword0, tuple dwords +4 and +8, and tuple dword +0xC for kinds {8,9,10,11,12,14,1,2,15}, including kind 2. Tuple dwords remain raw; no target-key or selector meaning is assigned. The built buffer has a guarded outbound sendto route, but the remote receiver is not recovered here.",
+    "The identified local Server provider call at host 0x004167FB (provider object [0x0046D830], vtable +0x3C) is in the compiled-script opcode-3 branch. Its first argument is a current CScript entry index derived from pointer/base/stride, not the Client target tuple. The other observed +0x3C host call at 0x004107EB uses receiver global 0x0046D858, not the Server provider. No explicit call/dataflow join from the outbound descriptor or inbound type-3 leaf to Server.dll FUN_140294A0 selector 2 was found.",
+    "A disposable-project DispatchDump query at 0x0041102C returned headless code 0, the exact function marker, unchanged disposable per-file hashes, and verified cleanup. The query emitted the function boundary but no decompiled C body; instruction-level semantics above rely on the previously preserved full receiver analysis, not on an empty query result."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "tests_added": false,
+    "reason": "The receiver-side type-3 notification is not the missing Server provider handoff. Treating matching byte values as matching protocol semantics would invent a bridge."
+  },
+  "verification": {
+    "ghidra_query": {
+      "project": "host_action_full",
+      "program": "GoldenLand.exe",
+      "query_address": "0x0041102C",
+      "script": "DispatchDump.java",
+      "headless_return_code": 0,
+      "positive_control_found": true,
+      "read_only": true,
+      "disposable_project_content_unchanged": true,
+      "cleanup_verified": true,
+      "output_bytes": 9596,
+      "manifest": "runs/iteration906-host-type3-receive/run-manifest.json",
+      "log": "runs/iteration906-host-type3-receive/query-script.log"
+    },
+    "evidence_review": "Compared the inbound leaf and host provider caller against preserved exact call/dataflow evidence for ParseServerMessage, the Server provider global/vtable, and the Iteration905 outbound tuple writer. The inbound type-3 function query confirmed its function entry, not a decompiled body or a negative search for all indirect callees.",
+    "runtime": "No game launch, input, debugger, or instrumentation. No owned runtime processes remain from the query."
+  },
+  "remaining_limits": [
+    "The remote server receiver for outbound command byte 3 and any server-side mapping of descriptor kind 2 / tuple dwords remain unknown.",
+    "The indirect callback target used by inbound type 3 is unresolved; no claim is made that its nested call graph can never reach the Server provider.",
+    "No explicit Client tuple to host Server provider FUN_0046D830 / Server.dll FUN_140294A0 selector-2 join, live actor mutation, or action-0x11 queue execution was established.",
+    "Outbound tuple fields are preserved as raw values. No tuple dword is labeled as a target key, coordinate, mode, or Server selector."
+  ],
+  "next_milestone": "Iteration907 — Pivot from the unresolved network-command join to a current-instance actor-state route. Reuse the captured slot1/RL_5 actor-key3 baseline and the Iteration895 event producer/receiver evidence; trace state initialization/accessors into the Server LIFE/state-change consumer. Do not revisit actor+0x604/+0x608 unless a concrete consumer dataflow reaches them. Integrate one exact state mutation only if supported; otherwise report the bounded limit and change subsystem.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "invocations_this_turn": 1,
+    "next_milestone_started": false,
+    "recorded_at_iteration": 906,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}

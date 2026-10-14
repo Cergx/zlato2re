@@ -16203,5 +16203,24 @@
       "runs/iteration905-host-transport-submit/run-manifest.json"
     ],
     "CLASSIFICATION": "PROVEN_STATIC for getter->tuple, host command serialization, guarded outbound sendto path; UNKNOWN for receive-side Server dispatch, selector-2 interaction, action-0x11 runtime execution."
+  },
+  "ITERATION906_HOST_TYPE3_RECEIVER": {
+    "MISSING_GAMEPLAY_CONTRACT": "Does the outbound Client target tuple (host command byte 3, raw descriptor kind 2, tuple dwords) reach the local Server provider FUN_140294A0 with selector 2?",
+    "RECEIVE_SIDE_RESULT": "Client ParseServerMessage inbound type 3 maps to leaf 0x0041102C; existing reader-closure evidence shows no stream fields are consumed. The leaf loads object [0x00469BC8], uses its +0x8C field as a gate, and makes an indirect call at [object+0xE8] with ECX=[0x0046D858], once or twice depending on that gate. The exact callback target remains unresolved.",
+    "SEPARATE_PROVIDER_ROUTE": "Host call 0x004167FB uses Server provider object [0x0046D830] vtable +0x3C inside CScript opcode 3; param1 is a current script-entry index computed from the entry array, not the Client target tuple. The observed generic +0x3C call at 0x004107EB uses [0x0046D858], a different receiver.",
+    "OUTBOUND_TUPLE_PRESERVED": "Iteration905 serializer contract remains raw: nonzero tuple dword0 gates output; command byte 3, low byte of tuple dword0, tuple dwords +4/+8, and tuple dword +0xC for kinds {8,9,10,11,12,14,1,2,15} including 2. No tuple dword is assigned target-key/selector semantics.",
+    "UNCERTAINTY_REDUCED": "The inbound message type-3 leaf is a payload-free Client-side notification and is not an explicit Server provider call; its identical numeric byte does not bridge the outbound Client command. The outbound command's remote receiver is not the in-process Server.dll provider.",
+    "NOT_PROVEN": [
+      "The indirect callback target or any nested call graph from inbound type 3.",
+      "How the remote server interprets outbound command 3 and descriptor kind 2.",
+      "Any explicit Client tuple-to-FUN_140294A0 selector-2 call/dataflow join or action-0x11 execution."
+    ],
+    "VERIFICATION": "Read-only disposable host_action_full query at 0x0041102C: headless exit 0, exact function marker, 9596 output bytes, unchanged per-file project hashes and cleanup_verified=true. The query printed the function boundary but no decompiled C; instruction semantics are from the preserved full receiver evidence, not a negative query result.",
+    "EVIDENCE": [
+      "evidence/product-iteration-906.json",
+      "runs/iteration906-host-type3-receive/run-manifest.json",
+      "runs/iteration906-host-type3-receive/query-script.log"
+    ],
+    "NEXT": "Iteration907 pivots to current-instance actor state initialization/accessors and the known LIFE/state-change consumer, reusing the captured key3 identity and Iteration895 event evidence; no coordinate-field scan without connected dataflow."
   }
 }
