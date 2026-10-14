@@ -18,6 +18,16 @@ sys.path.insert(0, str(ROOT))
 from automation.host_paths import assert_writable_target, resolve_host_path
 
 parser = argparse.ArgumentParser()
+parser.add_argument(
+    "--project-name",
+    choices=("srv_p3", "host_action_full", "host_dialogue", "cli_p"),
+    default="srv_p3",
+)
+parser.add_argument(
+    "--script-name",
+    choices=("DispatchDump.java", "FuncAt.java"),
+    default="DispatchDump.java",
+)
 parser.add_argument("--run-id", default="iteration862-tooling-recovery")
 parser.add_argument("--address", default="0x14031B64")
 parser.add_argument("--offline-verify-original-logs", action="store_true")
@@ -28,7 +38,13 @@ if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", args.run_id):
 if not re.fullmatch(r"0x[0-9A-Fa-f]{8,16}", args.address):
     raise SystemExit("address must be a bounded hexadecimal VA")
 
-PROJECT_NAME = "srv_p3"
+PROJECT_NAME = args.project_name
+PROGRAM_NAME = {
+    "srv_p3": "Server.dll",
+    "host_action_full": "GoldenLand.exe",
+    "host_dialogue": "GoldenLand.exe",
+    "cli_p": "Client.dll",
+}[PROJECT_NAME]
 QUERY_ADDRESS = args.address
 TIMEOUT_SECONDS = 180
 MAX_OUTPUT_BYTES = 2 * 1024 * 1024
@@ -36,8 +52,15 @@ RUN_DIR = ROOT / "runs" / args.run_id
 MANIFEST_PATH = RUN_DIR / "run-manifest.json"
 
 
-def positive_control_matches(address: str, logs: list[Path]) -> list[str]:
-    needle = f"### FUNCTION {address.removeprefix('0x')}".casefold()
+def positive_control_matches(
+    address: str, logs: list[Path], script_name: str = "DispatchDump.java"
+) -> list[str]:
+    marker = (
+        f"=== query for {address.removeprefix('0x')}"
+        if script_name == "FuncAt.java"
+        else f"### FUNCTION {address.removeprefix('0x')}"
+    )
+    needle = marker.casefold()
     return [
         path.name for path in logs
         if path.is_file()
@@ -152,7 +175,7 @@ if args.offline_verify_original_logs:
     raise SystemExit(0 if matches else 1)
 
 if args.finalize_existing:
-    copy_root = RUN_DIR / "disposable-server-project"
+    copy_root = RUN_DIR / f"disposable-{PROJECT_NAME}-project"
     copy_rep = copy_root / f"{PROJECT_NAME}.rep"
     manifest_path = RUN_DIR / "run-manifest.json"
     if not manifest_path.is_file():
@@ -168,9 +191,10 @@ if args.finalize_existing:
     after = project_hashes(copy_root, PROJECT_NAME)
     content_unchanged = bool(before) and before == after
     logs_stable = stable_logs(logs)
-    matches = positive_control_matches(address, [console, ghidra_log, script_log])
+    script_name = Path(manifest.get("script", "DispatchDump.java")).name
+    matches = positive_control_matches(address, [console, ghidra_log, script_log], script_name)
     console_text = console.read_text(encoding="utf-8", errors="replace").casefold()
-    read_only_log = "processing read-only project file: /server.dll" in console_text
+    read_only_log = f"processing read-only project file: /{PROGRAM_NAME}".casefold() in console_text
     copy_locks = [copy_root / f"{PROJECT_NAME}.lock", *copy_rep.rglob("*.lock")]
     processes_before = process_rows_for_copy(copy_root)
     if processes_before:
@@ -217,8 +241,9 @@ source_root = (ROOT / "runtime" / "ghidra_proj").resolve(strict=True)
 source_gpr = source_root / f"{PROJECT_NAME}.gpr"
 source_rep = source_root / f"{PROJECT_NAME}.rep"
 script_dir = (ROOT / "tools" / "ghidra").resolve(strict=True)
-script_file = script_dir / "DispatchDump.java"
-copy_root = RUN_DIR / "disposable-server-project"
+script_name = args.script_name
+script_file = script_dir / script_name
+copy_root = RUN_DIR / f"disposable-{PROJECT_NAME}-project"
 copy_gpr = copy_root / f"{PROJECT_NAME}.gpr"
 copy_rep = copy_root / f"{PROJECT_NAME}.rep"
 assert_writable_target(copy_root)
@@ -247,9 +272,9 @@ script_log = RUN_DIR / "query-script.log"
 logs = [console, stderr, ghidra_log, script_log]
 argv = [
     str(headless), str(copy_root), PROJECT_NAME,
-    "-process", "Server.dll", "-readOnly", "-noanalysis",
+    "-process", PROGRAM_NAME, "-readOnly", "-noanalysis",
     "-scriptPath", str(script_dir),
-    "-postScript", "DispatchDump.java", QUERY_ADDRESS,
+    "-postScript", script_name, QUERY_ADDRESS,
     "-scriptlog", str(script_log), "-log", str(ghidra_log),
 ]
 for argument in argv:
@@ -268,8 +293,9 @@ manifest: dict[str, Any] = {
     "disposable_project_root": str(copy_root),
     "project_name": PROJECT_NAME,
     "project_file": str(copy_gpr),
-    "program": "Server.dll",
+    "program": PROGRAM_NAME,
     "script": str(script_file),
+    "script_name": script_name,
     "query_address": QUERY_ADDRESS,
     "argv": argv,
     "shell": False,
@@ -336,9 +362,11 @@ store_manifest(manifest_path, manifest)
 # erase the exit code, log paths, or whether the requested function was observed.
 logs_stable = stable_logs(logs)
 output_bytes = sum(path.stat().st_size for path in logs if path.exists())
-positive_matches = positive_control_matches(QUERY_ADDRESS, [console, ghidra_log, script_log])
+positive_matches = positive_control_matches(
+    QUERY_ADDRESS, [console, ghidra_log, script_log], script_name
+)
 console_text = console.read_text(encoding="utf-8", errors="replace").casefold()
-read_only_log = "processing read-only project file: /server.dll" in console_text
+read_only_log = f"processing read-only project file: /{PROGRAM_NAME}".casefold() in console_text
 query_verified = (
     status == "completed" and return_code == 0 and logs_stable
     and bool(positive_matches) and read_only_log

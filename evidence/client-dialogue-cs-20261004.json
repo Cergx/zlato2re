@@ -16185,5 +16185,23 @@
     "cleanup": "Disposable game tree reset to baseline; DXWnd tree reset except verified private profile; authoritative Client.dll/Server.dll/dxwnd.ini/dxwnd.exe hashes unchanged; post-run process inventory contained no GoldenLand.exe or dxwnd.exe.",
     "classification": "PROVEN_RUNTIME (screenshot gates, sampled pointer values, closed gate, probe cleanup); UNKNOWN (why scan hit did not reproduce; click-time dispatcher and CScript state).",
     "next": "Iteration905 pivots to targeted static trace from owner+0x418 through Client descriptor 2 / FUN_120c7358 to the host API and Server receiver, then test whether it reaches selector-2 interaction/action 0x11. Preserve numeric mode semantics as unresolved."
+  },
+  "ITERATION905_CLIENT_TARGET_PACKET_HANDOFF": {
+    "QUESTION": "Does a supported Client owner+0x418 target descriptor arrive at Server FUN_140294a0 with selector 2 and queue dialogue action 0x11?",
+    "CLIENT_GETTER": "Client vtable 0x121332a0 slot +0x38 (entry at 0x121332d8) points to 0x120c7324. Its bytes decode as add ecx,0x424; mov eax,ecx; ret, returning the address of context+0x424. The existing FUN_120c7358 evidence proves this is the four-dword tuple storage context+0x424..+0x430.",
+    "HOST_SERIALIZER": "FUN_0040fee4 obtains the tuple through DAT_0046d858 vtable+0x38, emits host command byte 3, the first tuple dword as a byte, tuple dwords +4 and +8, and optional tuple dword +0xC for kinds {8,9,10,11,12,14,1,2,15}; kind 2 is included. If host object+0x2134==4 it also appends host command byte 5 and object field+0x63e0. Raw fields only; no mode semantics assigned.",
+    "HOST_PACKET_PATH": "Host call site 0x0040fc23 builds a stack-buffer argument, calls FUN_0040fee4, then jumps to 0x0040fbf4, which passes the buffer to FUN_004135a8. That routine builds/chunks the outbound buffer and calls FUN_004147c4. FUN_004147c4 invokes sendto on socket table DAT_0047d908[param_1] when its state is 1 or 2 and the socket is nonzero; state 0 calls FUN_00414bb0 instead. This is a static outbound-network route, not proof of runtime send in a selected actor scenario.",
+    "SERVER_JOIN": "The host receive-side decode and any mapping from wire command 3 / descriptor kind 2 to Server FUN_140294a0 selector 2 were not established. No Server provider call or action-0x11 queue execution was observed on this path. Server action-0x11 gates remain independent static evidence only.",
+    "METHOD": "Read-only disposable headless queries on host_action_full plus direct read-only Ghidra MCP memory/disassemble dry-run for the Client table slot. The cli_p disposable runner refused because its source project was locked; no project/process was touched.",
+    "UNCERTAINTY_REDUCED": "The Client queue getter and host serializer are now structurally joined, and the serialized tuple has a guarded host network-send path. The unresolved boundary moves from the first host reader to receive-side packet decoding and Server provider dispatch.",
+    "LIMITS": "Static only. No runtime proof that target interaction emits kind 2, that network state allows sendto, that the packet reaches Server.dll, or that current-instance HP / dialogue mode / LastPhrase guards permit action 0x11. Numeric descriptor and mode fields remain raw.",
+    "RUNS": [
+      "runs/iteration905-host-target-route/run-manifest.json",
+      "runs/iteration905-host-target-references/run-manifest.json",
+      "runs/iteration905-host-writer-callsite-context/run-manifest.json",
+      "runs/iteration905-host-output-endpoint/run-manifest.json",
+      "runs/iteration905-host-transport-submit/run-manifest.json"
+    ],
+    "CLASSIFICATION": "PROVEN_STATIC for getter->tuple, host command serialization, guarded outbound sendto path; UNKNOWN for receive-side Server dispatch, selector-2 interaction, action-0x11 runtime execution."
   }
 }

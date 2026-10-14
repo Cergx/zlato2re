@@ -25,12 +25,21 @@ From the repository root in PowerShell:
 ```powershell
 $ghidra = python -m automation.host_paths --get ghidra_headless
 $root = python -m automation.host_paths --get project_root
-$game = python -m automation.host_paths --get authoritative_zlato22
+$game = python -m automation.host_paths --get authoritative_zlato2
 & $ghidra (Join-Path $root "runtime/ghidra_proj") cli_p `
   -process "Client.dll" -noanalysis `
   -scriptPath (Join-Path $root "tools/ghidra") `
   -postScript DispatchDump.java 0x120be808
 ```
+
+For a bounded, hash-checked read-only query against a disposable project copy, use
+`python tools/ghidra/run_readonly_project_copy.py --run-id <id> --project-name <name> --script-name <script> --address <VA>`.
+Supported projects: `srv_p3`/`Server.dll`, `cli_p`/`Client.dll`, and the two imported
+host projects `host_action_full`/`host_dialogue` (`GoldenLand.exe`). The runner
+rejects locked source projects and unsafe paths, captures a manifest before launch,
+uses `shell=False` with a 180-second timeout and bounded logs, then verifies the
+query marker, per-file content hashes, and cleanup. Its disposable project and
+captured logs remain under `runs/<id>/`.
 
 First-time import of a module:
 
@@ -62,9 +71,10 @@ Compile notes (this build):
 - do not call `ins.getOpcode()` — not available in this build.
 
 ### `FuncAt.java <addr>`
-Function containing `addr`: name, entry, body range, size, signature, callers.
-Use for establishing a candidate boundary (still a *candidate* — validate by
-forward-decode before believing it).
+Function containing `addr`: name, entry, body range, signature and callers, plus
+references to the function entry. If no function contains the address, it prints a
+bounded nearby instruction listing without modifying the program. Use for locating
+candidate boundaries; validate by forward-decode before assigning ownership.
 
 ### `FindCsLoader.java`
 Heuristic sweep for container readers. **KNOWN TOO LOOSE** — returns dozens of

@@ -1,0 +1,60 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 905,
+  "title": "Client target descriptor reaches host packet serialization, Server action mapping remains unproven",
+  "status": "STATIC_CLIENT_TO_HOST_NETWORK_HANDOFF_PARTIALLY_CLOSED; SERVER_SELECTOR_MAPPING_OPEN",
+  "derived_from": [
+    "evidence/client-dialogue-cs-20261004.json#ITERATION813_TARGET_QUEUE_AND_FRAME_HIT_TRIGGER",
+    "evidence/product-iteration-904.json",
+    "runs/iteration905-host-target-route/run-manifest.json",
+    "runs/iteration905-host-target-route/query-console.log",
+    "runs/iteration905-host-target-references/run-manifest.json",
+    "runs/iteration905-host-target-references/query-console.log",
+    "runs/iteration905-host-writer-callsite-context/run-manifest.json",
+    "runs/iteration905-host-writer-callsite-context/query-console.log",
+    "runs/iteration905-host-writer-parent-boundary/run-manifest.json",
+    "runs/iteration905-host-writer-parent-boundary/query-console.log",
+    "runs/iteration905-host-client-send-dispatch/run-manifest.json",
+    "runs/iteration905-host-client-send-dispatch/query-console.log",
+    "runs/iteration905-host-output-endpoint/run-manifest.json",
+    "runs/iteration905-host-output-endpoint/query-console.log",
+    "runs/iteration905-host-transport-submit/run-manifest.json",
+    "runs/iteration905-host-transport-submit/query-console.log"
+  ],
+  "missing_gameplay_contract": "Does a supported Client owner+0x418 target descriptor arrive at Server FUN_140294a0 with selector 2, and under what state/mode does that path queue interaction action 0x11?",
+  "why_this_investigation_can_resolve_it": "Read-only static tracing from the existing Client target descriptor storage through the Client API getter and host serializer can identify the host-side wire shape and transport boundary. A receiver-side decode or a proven Server API call is still required before connecting it to FUN_140294a0.",
+  "uncertainty_reduced": [
+    "The Client vtable installed at 0x121332a0 has slot +0x38 at 0x121332d8 pointing to 0x120c7324. The exact instructions at 0x120c7324 are add ecx,0x424; mov eax,ecx; ret: this API getter returns the address of the descriptor tuple at Client context+0x424. The Ghidra API memory read returned bytes 24 73 0c 12 for the slot. A separate headless copy of cli_p was refused because the source project was locked; no process was terminated and no same-project headless open was attempted.",
+    "The previously recorded Client FUN_120c7358 setter writes the four dwords at context+0x424..+0x430. Host FUN_0040fee4 calls the Client API vtable slot +0x38, then reads the tuple. If its first dword is nonzero, it writes host command byte 3, the descriptor-kind byte, tuple dwords +4 and +8, and writes tuple dword +0xC only for kinds {8,9,10,11,12,14,1,2,15}; kind 2 is included. If the host object field +0x2134 equals 4, the same routine also appends command byte 5 and a host field; this state is preserved as raw control flow, not given a semantic label.",
+    "The host instruction listing at 0x40fc23 shows LEA/PUSH of a stack buffer followed by CALL 0x40fee4, then JMP 0x40fbf4. The common block passes the buffer to FUN_004135a8. That routine builds output chunks and calls FUN_004147c4. FUN_004147c4 invokes sendto on a socket selected from DAT_0047d908 when its state is 1 or 2 and a socket exists; its state-zero branch instead calls FUN_00414bb0. Thus the statically recovered Client tuple has a host serialization path to outbound network submission, gated by host/transport state. This is not runtime proof that a particular target event was sent.",
+    "The host receiver of this command and any mapping from wire command byte 3 / descriptor kind 2 to Server FUN_140294a0 selector 2 remain unresolved. No direct Server provider call or Server-side decode of this packet was established. FUN_0040fc94 was inspected and handles host connection/challenge state, not this descriptor's receive decode. The existing Server selector-2 type2 interaction path still queues action 0x11 only on its recorded guarded zero-mode branch; this milestone does not prove that the Client descriptor reaches that path or satisfies those guards."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "tests_added": false,
+    "reason": "The trace closes Client tuple retrieval and a host outbound-network path but not the packet receiver, the Server selector-2 call, or action-0x11 runtime guards. Implementing dialogue/interaction semantics would bridge unresolved receiver behavior. Only the read-only Ghidra runner and FuncAt query helper were extended for this investigation."
+  },
+  "verification": {
+    "host_read_only_queries": "Read-only disposable host_action_full queries at FUN_0040FEE4, its references/call site, FUN_0040FC94, FUN_004135A8, and FUN_004147C4 completed with headless exit code 0, positive query markers, unchanged disposable-project per-file hashes, and cleanup_verified=true. The finalized DispatchDump and FuncAt manifests also passed their query/hash/cleanup checks. Captured manifests and logs are listed in derived_from.",
+    "interior_address_handling": "A DispatchDump query at interior/unfunctionized address 0x0040FC23 returned headless code 0 but did not match the runner's exact function-entry marker. The follow-up FuncAt query passed its query marker and captured a bounded instruction listing; no output was treated as a negative function result.",
+    "client_api_query": "The open Ghidra MCP Client.dll program supplied a read-only table-entry memory read and dry-run disassembly. The disposable cli_p runner refused before copying because the source project was locked; no lock/process was removed and no writable project was opened concurrently.",
+    "scope": "Static evidence only; no game launch, input, debugger, or runtime instrumentation was used."
+  },
+  "remaining_limits": [
+    "No runtime sample proves that FUN_120c80a4 emits kind 2 for the intended actor interaction in the observed scenario or that the transport state gates are satisfied.",
+    "The receive-side packet decoder and mapping from the outbound command to Server.dll are unknown.",
+    "No Client descriptor-to-FUN_140294a0 call with selector 2 was established; no current-instance HP or dialogue-mode value was sampled.",
+    "The Server action-0x11 queue gate is known from independent static evidence but its execution from this Client/network route is not proven.",
+    "Numeric descriptor/mode fields remain raw; no D143 LastPhrase or branch state is inferred."
+  ],
+  "next_milestone": "Iteration906 — trace the host/network receive side for command byte 3 and establish whether its decoded payload is delivered to a Server provider call. Preserve descriptor kind and all tuple dwords; do not equate protocol command 3 with Server selector 2 without an explicit call/dataflow join. If no join is found after two targeted routes, pivot to an independent executable gameplay slice rather than repeating the same serializer scan.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "invocations_this_turn": 1,
+    "next_milestone_started": false,
+    "recorded_at_iteration": 905
+  }
+}

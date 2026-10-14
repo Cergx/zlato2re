@@ -25,6 +25,15 @@ public class FuncAt extends GhidraScript {
             if (best != null)
                 println("NEAREST PRECEDING FUNCTION: " + best.getEntryPoint() + " " + best.getName()
                         + " body " + best.getBody());
+            Address contextStart = toAddr(Math.max(0, target - 0x40));
+            Address contextEnd = toAddr(target + 0x40);
+            println("NEARBY LISTING " + contextStart + " .. " + contextEnd + ":");
+            InstructionIterator listing = currentProgram.getListing().getInstructions(
+                    new AddressSet(contextStart, contextEnd), true);
+            while (listing.hasNext()) {
+                Instruction ins = listing.next();
+                println("   " + ins.getAddress() + " " + ins);
+            }
             return;
         }
         println("NAME        : " + f.getName());
@@ -34,5 +43,20 @@ public class FuncAt extends GhidraScript {
         println("SIG         : " + f.getSignature());
         println("CALLERS     :");
         for (Function c : f.getCallingFunctions(monitor)) println("   " + c.getEntryPoint() + " " + c.getName());
+        println("ENTRY REFERENCES:");
+        ReferenceIterator refs = currentProgram.getReferenceManager().getReferencesTo(f.getEntryPoint());
+        int refCount = 0;
+        while (refs.hasNext()) {
+            Reference ref = refs.next();
+            refCount++;
+            Address from = ref.getFromAddress();
+            Instruction ins = currentProgram.getListing().getInstructionAt(from);
+            Function source = fm.getFunctionContaining(from);
+            println("   REF " + from + " TYPE=" + ref.getReferenceType()
+                    + " SOURCE=" + ref.getSource()
+                    + " FUNCTION=" + (source == null ? "UNKNOWN" : source.getEntryPoint())
+                    + " INSN=" + (ins == null ? "NO_INSTRUCTION" : ins));
+        }
+        println("ENTRY_REFERENCE_COUNT=" + refCount);
     }
 }
