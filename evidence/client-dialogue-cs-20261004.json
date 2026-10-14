@@ -16320,5 +16320,22 @@
     ],
     "product_evidence": "evidence/product-iteration-915.json",
     "run_manifest": "runs/iteration915-l3-1-l3-2/manifest.json"
+  },
+  "ITERATION916_L3_1_TRIGGER_RESOURCE_JOIN": {
+    "status": "STATIC_RESOURCE_JOIN_CONFIRMED; NATIVE_TARGET_IDENTITY_UNKNOWN",
+    "missing_contract": "Identify the native rendered/hit-test object for exact L3_1 resource L3_1_T38_transfer / tg_exit_L3_2, then recover destination/entry and actor handoff.",
+    "observation": "Configured read-only levels.pak parse joins the exact active tg_exit_L3_2.scr SEF record to exactly one TDSC row at zero-based parser ordinal 29/36: [5,38,2343,490,17,\"L3_1_T38_transfer\"]. No runtime identity is established by this join.",
+    "uncertainty_reduced": "Exact L3_1 resource row and zero-based TDSC ordinal identified; 2343,490 remains resource metadata only, not screen coordinates or native object identity.",
+    "native_attempt": "Fresh disposable harness paused at the main menu; no completed load step or L3_1 screenshot was recorded. Geometry probe was not attached and no travel trigger was clicked. Cause of input-gate stall is UNKNOWN.",
+    "cleanup": "PASS: owned disposable processes stopped, HKCU restored, baseline hashes match, external_writes=false, no remaining GoldenLand.exe/dxwnd.exe. Modified disposable dxwnd.ini preserved under runs/iteration916-l3-1-trigger-identity/game-artifacts/.",
+    "product_evidence": "evidence/product-iteration-916.json",
+    "run_manifest": "runs/iteration916-l3-1-trigger-identity/manifest.json",
+    "resource_join_script": "runs/iteration916-l3-1-trigger-identity/trigger-resource-join.py",
+    "limits": [
+      "No live hit-test receiver or screen association",
+      "No trigger activation or L3_2 load",
+      "No entry consumption or actor state handoff",
+      "No code, test, Ghidra DB, protected input, or persistent runtime modification"
+    ]
   }
 }

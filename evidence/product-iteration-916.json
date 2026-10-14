@@ -1,0 +1,63 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 916,
+  "date": "2026-10-14",
+  "title": "L3_1 transition-resource join and interrupted identity pass",
+  "status": "STATIC_RESOURCE_JOIN_CONFIRMED; NATIVE_TARGET_IDENTITY_UNKNOWN",
+  "missing_gameplay_contract": "Identify the native rendered/hit-test object corresponding to L3_1_T38_transfer / tg_exit_L3_2, then recover activation, L3_2 entry, and actor handoff without projecting map cells to pixels.",
+  "method": "Ran the existing exact SEF-to-TDSC resource-name join against configured read-only levels.pak. For native confirmation, checked the named game processes, then (incorrectly, given the user's report that gameplay was already loaded) started a new proven disposable screenshot-gated harness. It paused at the main menu; no verified load-menu or L3_1 screenshot was captured. The geometry INT3 probe was never attached and no trigger click was attempted. Stopped the owned runner and used its ownership-checked cleanup.",
+  "uncertainty_reduced": [
+    "The exact active L3_1 transition script tg_exit_L3_2.scr names resource L3_1_T38_transfer. A case-insensitive exact resource-name join finds exactly one L3_1 TDSC row: parser zero-based ordinal 29 of 36, tuple [5,38,2343,490,17,'L3_1_T38_transfer']. This is an asset/resource join only; ordinal 29 is not asserted as a native object or trigger ID.",
+    "The attempted fresh run did not provide runtime identity evidence: manifest remains at menu, steps is empty, and the screenshot is only the main menu. Therefore no geometry receiver, target screen point, transition, entry consumption, actor identity/position, or native handoff was observed."
+  ],
+  "implementation_decision": {
+    "new_executable_gameplay_behavior": false,
+    "production_code_changed": false,
+    "permanent_test_added": false,
+    "documentation_updated": false,
+    "behavior": "No gameplay behavior added; the exact L3_1-to-L3_2 viewer route remains PORT_ONLY.",
+    "fidelity_label": "STATIC_RESOURCE_JOIN_ONLY; native target identity and handoff unresolved"
+  },
+  "verification": {
+    "commands": [
+      "python runs/iteration916-l3-1-trigger-identity/trigger-resource-join.py",
+      "python -m py_compile tools/_native_door_registration_probe.py runs/iteration916-l3-1-trigger-identity.py .tmp/iteration916_trigger_join.py",
+      "python .tmp/iteration916_cleanup.py",
+      "powershell.exe -NoProfile -NonInteractive -Command '$p=Get-CimInstance Win32_Process | Where-Object { $_.Name -in @(\"GoldenLand.exe\",\"dxwnd.exe\") }; if($p){$p | Select-Object ProcessId,Name,ExecutablePath,CommandLine | ConvertTo-Json -Compress}else{\"NONE\"}'"
+    ],
+    "native_run_manifest": "runs/iteration916-l3-1-trigger-identity/manifest.json",
+    "native_screenshot": "runs/iteration916-l3-1-trigger-identity/screenshots/step-000-menu.png",
+    "native_screenshot_sha256": "c9aa33209673db99da2bf4e9fe85e686ac331e527b1d7868fa13959b10a0c31f",
+    "run_checkpoint": "Main-menu content gate passed; no subsequent controller step was recorded. User input did not advance the harness past its first visual gate; cause is UNKNOWN.",
+    "disposable_cleanup": "PASS; manifest status CLEANED, HKCU restored, disposable baseline hashes matched, external_writes=false, remaining process list empty. A changed disposable dxwnd.ini was preserved in run/game-artifacts.",
+    "owned_processes": {
+      "GoldenLand.exe": {"pid": 1740, "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe", "status": "CLEANED"},
+      "dxwnd.exe": {"pid": 25064, "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.exe", "status": "CLEANED"},
+      "runner": {"pid": 17904, "status": "stopped after the input gate stalled"}
+    },
+    "probe_attached": false,
+    "breakpoints_armed": false,
+    "trigger_click_sent": false,
+    "configured_inputs_modified": false
+  },
+  "evidence": [
+    "runs/iteration916-l3-1-trigger-identity/trigger-resource-join.py",
+    "runs/iteration916-l3-1-trigger-identity/manifest.json",
+    "runs/iteration916-l3-1-trigger-identity/screenshots/step-000-menu.png",
+    "runs/iteration916-l3-1-trigger-identity/game-artifacts/dxwnd/dxwnd.ini",
+    "evidence/product-iteration-914.json",
+    "evidence/product-iteration-915.json"
+  ],
+  "limits": [
+    "The user reported that the game was already loaded; the assistant instead launched a new disposable runtime after a process scan returned NONE. The mismatch was not resolved. The fresh run remained at its menu and was cleaned.",
+    "The native identity probe was not attached; no screen-to-TDSC mapping, live hit-test receiver, trigger activation, L3_2 destination/entry, or actor handoff was recovered.",
+    "Coordinates 2343,490 and TDSC ordinal 29 are not projected to pixels or treated as native identity.",
+    "No production code, tests, Ghidra database, protected input, or persistent runtime change was made."
+  ],
+  "pivot": "Iteration917 — first inspect the actual foreground/native process and use the already loaded game if available; do not launch another disposable load unless it is genuinely absent. Resolve the live identity of exact TDSC resource L3_1_T38_transfer via the existing geometry probe or an independent static record-to-object dataflow. No click until identity association; if process/runtime access still cannot be established, pivot to a static implementation-enabling travel contract rather than repeating the stalled gate.",
+  "state_integrity": {
+    "recorded_at_iteration": 916,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
