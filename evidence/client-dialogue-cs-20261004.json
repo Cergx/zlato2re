@@ -16174,5 +16174,16 @@
       "evidence/native-client-ally-ui-loader-20260914.json",
       "evidence/product-iteration-807.json"
     ]
+  },
+  "NATIVE_ITERATION904_ZEMFIRA_CLICK_HANDOFF_BLOCKED": {
+    "iteration": 904,
+    "status": "PROVEN_RUNTIME_FAIL_CLOSED_TARGET_GATE; NO_CLICK_OR_HANDOFF_OBSERVED",
+    "product_evidence": "evidence/product-iteration-904.json",
+    "product_evidence_sha256": "3bfaa3a98be8a7398b1417b19bfb36179cf4eb5a9577040c55a7d7d6cf92832a",
+    "finding": "Two screenshot-gated disposable slot1 attempts reached outdoor gameplay, not the D143 panel. At the stale Iteration901 point (575,348) owner+0x418 was null. A fresh 16px grid scan found the unique Client type2 ID2 pointer at (736,318) on sample 411, but after the move-then-hold path a fresh identity read was null; the click gate stayed closed. No actor click was sent.",
+    "instrumentation": "Attempt2 armed Server.dll 0x1403D944 and 0x1403A010 before menu input. Both recorded zero hits, but this is not a negative callsite finding because the target click never occurred. Byte/thread restore readback and debugger detach succeeded.",
+    "cleanup": "Disposable game tree reset to baseline; DXWnd tree reset except verified private profile; authoritative Client.dll/Server.dll/dxwnd.ini/dxwnd.exe hashes unchanged; post-run process inventory contained no GoldenLand.exe or dxwnd.exe.",
+    "classification": "PROVEN_RUNTIME (screenshot gates, sampled pointer values, closed gate, probe cleanup); UNKNOWN (why scan hit did not reproduce; click-time dispatcher and CScript state).",
+    "next": "Iteration905 pivots to targeted static trace from owner+0x418 through Client descriptor 2 / FUN_120c7358 to the host API and Server receiver, then test whether it reaches selector-2 interaction/action 0x11. Preserve numeric mode semantics as unresolved."
   }
 }

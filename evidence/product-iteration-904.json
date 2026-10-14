@@ -1,0 +1,63 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 904,
+  "title": "Zemfira click-time handoff probe blocked by unstable target hit",
+  "status": "NO_CLICK_HANDOFF_OBSERVATION; SCREENSHOT_DERIVED_TARGET_CANDIDATE_NOT_REPRODUCED_AFTER_MOVE",
+  "derived_from": [
+    "evidence/product-iteration-901.json",
+    "evidence/product-iteration-903.json",
+    "runs/iteration904-zemfira-handoff/manifest.json",
+    "runs/iteration904-zemfira-handoff/attempt-02/manifest.json",
+    "runs/iteration904-zemfira-handoff/probe_server_dialogue.py",
+    "runs/iteration904-zemfira-handoff/gate-03-gameplay.png",
+    "runs/iteration904-zemfira-handoff/attempt-02/gate-03-gameplay.png",
+    "runs/iteration904-zemfira-handoff/outer.stderr.log",
+    "runs/iteration904-zemfira-handoff/retry-02.stderr.log",
+    "runs/iteration904-zemfira-handoff/retry-scan.stdout.log",
+    "runs/iteration904-zemfira-handoff/retry-scan.stderr.log"
+  ],
+  "missing_gameplay_contract": "Which live Client target / input edge transfers Zemfira D143 into the Server dialogue executor, and what node-1063 CScript state/context is consumed at that interaction?",
+  "why_this_investigation_can_resolve_it": "The native slot-1 startup was screenshot-content-gated; Server.dll breakpoints at FUN_1403D944 (D143 branch walker) and FUN_1403A010 (Tag2 predicate) were armed before the first menu action and retained through the loaded scene. A target click was permitted only after a fresh owner+0x418 pointer match to unique Client ID2 plus a unique same-session Server key2. This design could distinguish a real click-time branch event from startup/resource-cache activity, but the click gate did not open.",
+  "uncertainty_reduced": [
+    "Both runtime attempts reached the same screenshot-content-gated slot-1 outdoor gameplay scene; the D143 dialogue-panel ROI did not appear because no actor click was sent.",
+    "The Iteration901 candidate client point [575,348] was stale in both Iteration904 gameplay frames: owner+0x418 was null there although Client type2 ID2 and Server type2 key2 were each unique and numerically associated in that process.",
+    "In attempt 2, a 16-pixel cursor-only grid scan over client ROI [64,190,790,600] read the unique Client ID2 pointer at [736,318] on sample 411. After the script returned to that point along the move-then-hold trajectory, a fresh full identity read had owner+0x418 == 0; the ID2 click gate correctly stayed closed. The initial scan hit and later null are separate observations; this does not prove a stable target hotspot or explain the discrepancy.",
+    "Breakpoints at 0x1403D944 and 0x1403A010 were byte-readback-verified as armed before menu input on attempt 2. The run recorded zero hits at both sites, but because the actor click did not occur this is not evidence that the click dispatcher/branch is absent or unreachable.",
+    "The first runtime attempt's fixed candidate also failed the fresh target gate and sent no actor click. A prior runner-only attempt failed before launch because its output-directory guard counted its own files; that was corrected before the two runtime attempts and is not native evidence."
+  ],
+  "new_executable_gameplay_behavior": [],
+  "implementation": {
+    "production_code_changed": false,
+    "executable_behavior_added": false,
+    "tests_added": false,
+    "reason": "No verified actor click or Server dialogue handoff was observed. A port-side prompt, branch choice, LastPhrase value, or reply effect would invent semantics. Iteration904 changed only its run-specific observation script; the production game remains unchanged."
+  },
+  "verification": {
+    "runtime_route": "tools/_native_menu_input.py launched the disposable DXWnd/game pair using shell=False; main menu, load menu, slot1 selection, and loaded-game frame passed content ROI gates. The current gameplay screenshot was visually checked and shows the outdoor world, not the Zemfira dialogue panel.",
+    "probe": {
+      "attempt1_sites": ["0x1403D944", "0x14043EAC"],
+      "attempt2_sites": ["0x1403D944", "0x1403A010"],
+      "attempt2_hits": {"0x1403D944": 0, "0x1403A010": 0},
+      "attempt2_restore_readback": {"0x1403D944": true, "0x1403A010": true},
+      "attempt2_thread_restore_readback": {"0x1403D944": true, "0x1403A010": true},
+      "attempt2_detach": true,
+      "probe_errors": []
+    },
+    "identity_gate": "No actor click was sent in either attempt. Attempt1 closed at fixed [575,348]. Attempt2 found an ID2 pointer during its bounded scan but the later identity read was null; gate fail-closed was verified in the persisted manifests.",
+    "cleanup": "Automation manifest reports disposable reset to baseline; game tree matches baseline and DXWnd tree matches baseline apart from its verified private profile. Authoritative Client.dll, Server.dll, dxwnd.ini and dxwnd.exe hashes are unchanged. Process inventory after completion returned no GoldenLand.exe or dxwnd.exe rows. Attempt2 manifest script SHA256 matches the preserved run script."
+  },
+  "remaining_limits": [
+    "No actual target click, D143 prompt transition, LastPhrase/Tag11/Tag7 runtime value, Server dialogue branch, or reply effect was captured.",
+    "The attempt-2 hit pointer was not reproduced by the immediate post-trajectory identity snapshot; possible timing/selection causes are unresolved. Do not treat [736,318] as a stable coordinate or actor identity proof.",
+    "Zero breakpoint hits cannot be interpreted as a negative call-site census because the intended actor click never passed its gate.",
+    "The mapping from Client owner+0x418 / emitted descriptor to a host callback and Server selector/interaction queue remains open."
+  ],
+  "next_milestone": "Iteration905 — pivot from repeated runtime coordinates to targeted static handoff tracing: follow the existing owner+0x418 target path through FUN_120c80a4 and FUN_120c7358 into the host API callback and Server receiver, preserving raw descriptor/mode fields. Determine whether any supported descriptor reaches the Server type2 selector-2 interaction path that queues dialogue action 0x11. Do not infer dialogue semantics from numeric modes or retry the stale coordinates.",
+  "state_integrity": {
+    "standing_authorization": "CONTINUOUS_PROJECT_WORK_ALLOWED",
+    "mode": "USER_AWAY_RUNTIME_ALLOWED",
+    "invocations_this_turn": 1,
+    "next_milestone_started": false,
+    "recorded_at_iteration": 904
+  }
+}
