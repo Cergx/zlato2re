@@ -1,0 +1,70 @@
+{
+  "iteration": 929,
+  "status": "SUPPORTED_EXISTING_NUMERIC_LOCATION_STATE_EFFECT; NATURAL_L23_ROUTE_UNBOUND",
+  "missing_gameplay_contract": "The actual RS_SetLocationAccess provider mutation and readback, required before the Ivlis completion path can legitimately apply its world effect. Actual L23 entry, variable population and global-map eligibility remain separate unresolved links.",
+  "why_this_investigation_can_resolve_it": "Reuse928's handler/reference/unsigned forwarding and target its concrete provider initialization, vtable setter and numeric getter, rather than repeat registry or quest-request inspection. Execute the real handler and provider leaves under declared hash/gate ABI boundaries; compare represented state changes through the existing CScript evaluator and a following predicate.",
+  "new_executable_behavior": [
+    "The existing strict cs_dialogue evaluator accepts the real two-argument0x07000008 command, resolves reference+_state and overwrites a supplied known-existing numeric variable with the unsigned-valued double of the supported signed32 argument word.",
+    "The write uses the existing state/state_writes result pipeline and is visible to following supported predicates, including L21_1_state; caller input and unrelated state remain unchanged.",
+    "Missing/nonnumeric/nonfinite port state and unsupported integer staging fail explicitly. Incomplete world modeling is not silently treated as a missing native variable or ignored effect.",
+    "This is a runnable interpreter subset, not an actual native L23 interaction, fresh world-variable initializer, global-map unlock or complete Ivlis reply route. No manual completion/actor controls or captured-state injection were added."
+  ],
+  "new_recovered_contracts": {
+    "provider_identity": "Verified bootstrap FUN1402FDC0 allocates0x14 bytes, calls constructor14002510 and assigns DAT1407F9A0. Constructor sets vptr1408C410 and calls hash-map initialization14005F88(this+4,8).",
+    "kind_lookup": "Vptr+0x14 is14002118. It calls14006014 on this+4 to obtain a16-byte variable-record pointer, returning record kind at+8, or-1 when absent. This is not an array index.",
+    "mutation": "Vptr+0x1C is140021CC. It finds the same record; absent/kind3 returns-1 without modification. Otherwise it stores only the incoming double at record+0 and returns0; kind+8 and opaque auxiliary+0xC remain unchanged.",
+    "numeric_consumer": "Vptr+0x10 is140020A8. For a present non-kind3 record it copies the double into caller output and returns0. The actual post-set getter reads the new value; this closes variable-level consumption, not the global-map consumer.",
+    "handler_guards": "Real14041634 builds L21_1_state fromL21_1, checks native kind lookup against-1, converts its staged integer word as unsigned and calls the real setter. Controlled absent/kind3/permission-false cases leave the value unchanged; no new variable is created.",
+    "integer_edges": "Native numeric kinds0/1/2 with raw words0,2,7FFFFFFF,80000000,FFFFFFFF produce doubles0,2,2147483647,2147483648,4294967295. The port accepts corresponding supported signed32 source integers and applies uint32 reinterpretation, not signed assignment.",
+    "next_graph_boundary": "The full original1546-node P71 graph under explicitly diagnostic13009/15196 and numericL21_1_state0 now handles node253 with2 arguments, then stops at node267/unsupported0x04000005. No name/effect is inferred for that command and no partial graph result is committed to a live session."
+  },
+  "uncertainty_reduced": [
+    "Replaced an opaque provider+1C forwarding boundary with actual existing-record double mutation, kind guard, metadata preservation and numeric readback.",
+    "Distinguished native absence/string-kind/gate-false no-op from missing port prerequisites; no fake fallback was introduced.",
+    "Integrated the necessary location-state interpreter effect and advanced the existing diagnostic graph boundary without fabricating native entry/state eligibility."
+  ],
+  "verification": {
+    "native_execution": "native_effect.py PASS:18 real-byte handler/provider cases (15 numeric kind/word combinations and3 guard cases), with controlled permission and generic hash-lookup boundaries. Actual handler/type-lookup/setter/getter execute native instructions; registry population/permission/world lifecycle are not established by this ABI fixture.",
+    "native_ablation": "Suppressing the native setter gives RED unchanged7.5 instead of2; original VM bytes restored/read back in finally; restored GREEN.",
+    "port_differential": "verify_effect.py PASS:15 numeric comparisons equal native getter readback; synthetic following predicate selects phrase111 rather than222. Suppressing value conversion changes the following branch RED; Python binding restored in finally and GREEN. The fixture is not a fabricated Ivlis graph entry.",
+    "tests": "12 CScript and11 registration tests OK; final full suite311 tests OK, wall213.58s. Two transition/input-boundary tests cover subsequent branching, unsigned-1 conversion, noninterference and unresolved numeric prerequisites. Existing unrelated save/travel floor warnings preserved.",
+    "headless": "Four hardened disposable-project calls retain code0/logs/verifier independently. Owner/initialization/constructor queries verify successfully. The direct lookup decompile emits NO FUNCTION at/containing14002118 and verifier=false; this is a missing Ghidra definition, not a successful analysis. Method pivoted to section-mapped complete vtable-leaf decoding and native execution without editing the Ghidra database.",
+    "integrity": "All4 disposable-project per-file content comparisons and cleanup checks pass; all recorded original Server-project hashes remain unchanged. Existing Client MCP/backend not opened or modified by these copies.",
+    "surface": "Changed evaluator and following predicate executed through actual API and standalone proof script. No native-game or Tk UI run performed or claimed."
+  },
+  "research_only_or_unsuccessful": [
+    "No proven global-map input route surfaced in the scoped existing harness/evidence search; no speculative foreground navigation was launched. The find judge failed402 and literal known-term searches were used; this is not repository absence evidence.",
+    "Initial global-reference operand-position classification treated PUSH memory reads as writes; corrected MOV-destination classification is retained in provider-xrefs-v2.json and the misleading derived file removed.",
+    "One adjacent registered-name consumer hypothesis was not a getter; its unused misleading probe was removed and no semantic claim retained. No continued adjacent-function tracing.",
+    "Actual L23 entry/actor identity, click-time LastPhrase/LastAnswer and fresh variable population were not recovered. Persisted/diagnostic inputs were not injected into gameplay."
+  ],
+  "fidelity_limits": [
+    "Port effect requires supplied known-existing finite numeric variable inputs; native type metadata, strings, absent-registry behavior, permission gating and fresh initialization are not modeled by that numeric mapping.",
+    "Native guard behavior is proven only under controlled hash/gate boundaries; it does not authorize a missing-port-state no-op.",
+    "Global-map eligibility, destination selection/travel, actual L23 interaction, full Ivlis graph/0x04000005 effect and save persistence remain unsupported.",
+    "No new naturally playable quest-completion route or full-game completion is claimed."
+  ],
+  "remaining_blocker": "Establish actual native L23 interaction/entry and numeric-variable lifecycle, then close all encountered effects including0x04000005 and the true map eligibility/travel consumer; do not repeat provider field inspection.",
+  "cleanup": "No game/DXWnd/debugger/foreground input or external native instrumentation created. VM patches and Python ablations restored and verified. Four owned headless runs exited with clean copy locks/process checks; copied/original content integrity checked. No GoldenLand/DXWnd rows remain. Existing MCP backend, immutable inputs, unrelated edits and original861 historical unknowns preserved. Misleading throwaway derivations removed; intentional reproducible run artifacts retained under project_root.",
+  "artifacts": [
+    "runs/iteration929-location-effect/provider-xrefs-v2.json",
+    "runs/iteration929-location-effect/leaf-0x14002118.json",
+    "runs/iteration929-location-effect/leaf-0x140021cc.json",
+    "runs/iteration929-location-effect/leaf-0x1400214c.json",
+    "runs/iteration929-location-effect/numeric-getter.json",
+    "runs/iteration929-location-effect/native_effect.py",
+    "runs/iteration929-location-effect/native-manifest.json",
+    "runs/iteration929-location-effect/native-effect.json",
+    "runs/iteration929-location-effect/verify_effect.py",
+    "runs/iteration929-location-effect/verification.json",
+    "runs/iteration929-location-effect/query-integrity.json",
+    "runs/iteration929-provider-owner/run-manifest.json",
+    "runs/iteration929-provider-owner/query-script.log",
+    "runs/iteration929-provider-initialization/run-manifest.json",
+    "runs/iteration929-provider-initialization/query-console.log",
+    "runs/iteration929-provider-constructor/run-manifest.json",
+    "runs/iteration929-provider-constructor/query-console.log",
+    "runs/iteration929-variable-lookup/run-manifest.json",
+    "runs/iteration929-variable-lookup/query-console.log"
+  ]
+}

@@ -15,8 +15,9 @@ D_CLOSE_DIALOG = 0x01000005
 RS_PERSON_ADD_ITEM = 0x05000004
 RS_STORYLINE_ENABLE = 0x07000004
 RS_STAGE_ENABLE = 0x07000001
+RS_SET_LOCATION_ACCESS = 0x07000008
 WRITABLE_STATE = frozenset(('Kotar_povtor', 'L1_Svetlograd_s1_MainQuest'))
-SUPPORTED_STATE = frozenset(('LastPhrase', 'LastAnswer')) | WRITABLE_STATE
+SUPPORTED_STATE = frozenset(('LastPhrase', 'LastAnswer', 'L21_1_state')) | WRITABLE_STATE
 
 
 class UnsupportedDialogueScript(ValueError):
@@ -162,7 +163,7 @@ def evaluate_supported_dialogue(nodes, initial_state):
                     raise UnsupportedDialogueScript('unsupported call result target %r' % name)
                 command = _number(right, 'command ID')
                 count = (3 if command == RS_PERSON_ADD_ITEM else
-                         2 if command == RS_STAGE_ENABLE else 1)
+                         2 if command in (RS_STAGE_ENABLE, RS_SET_LOCATION_ACCESS) else 1)
                 arguments = _arguments(nodes, right, count)
                 arg = arguments[0]
                 if command == D_SAY:
@@ -218,6 +219,21 @@ def evaluate_supported_dialogue(nodes, initial_state):
                     if command == RS_STAGE_ENABLE:
                         request['stage_reference'] = _string(arguments[1], 'stage')
                     deferred_commands.append(request)
+                elif command == RS_SET_LOCATION_ACCESS:
+                    variable = _string(arg, 'location') + '_state'
+                    # Only a supplied, known-existing numeric variable is modeled.
+                    # Port absence is not evidence of native lookup failure.
+                    current = state.get(variable)
+                    if not isinstance(current, (int, float)) or not math.isfinite(current):
+                        raise UnsupportedDialogueScript('location access requires existing numeric state %r' % variable)
+                    if arguments[1].tag != 24:
+                        raise UnsupportedDialogueScript('location access value is not numeric')
+                    value = _number(arguments[1], 'location access value')
+                    if not -0x80000000 <= value <= 0x7fffffff:
+                        raise UnsupportedDialogueScript('location access integer staging is unsupported')
+                    value = float(value & 0xffffffff)
+                    state[variable] = value
+                    state_writes.append((variable, value))
                 elif command == D_CLOSE_DIALOG:
                     if arg.tag != 24 or _number(arg, 'D_CloseDialog argument') != 0:
                         raise UnsupportedDialogueScript('unsupported close argument')

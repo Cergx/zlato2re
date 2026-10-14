@@ -659,12 +659,11 @@ Iteration928 resolves the exact `scr_dialog` key from
 `Бессмертный Ивлис`, raw position `(127,186)`. This is scene/resource ownership,
 not live actor identity or pixel geometry. All eight completion calls directly
 follow `RS_StageEnable(road,road_5)`, preceded by
-`RS_SetLocationAccess(L21_1,2)`. The diagnostic argument error is specifically
-node253's unsupported two-argument location-access command, not evidence of
-invalid native dialogue input. Its native handler constructs `L21_1_state`
-and forwards an unsigned-valued double to a provider; receiver/global-map
-effects remain unresolved. Tag2 at1338 and actual click-time entry/state
-handoff remain unsupported. No configured save has current areaL23.
+`RS_SetLocationAccess(L21_1,2)`. At928, node253's two-argument location command
+was unsupported; this did not prove invalid native dialogue input. Iteration929
+closes its existing-numeric-variable mutation and getter contract below.
+Global-map effects, Tag2 at1338 and actual click-time entry/state handoff
+remain unsupported. No configured save has current areaL23.
 Thus the command-to-diary subset is executable, **not a new playable completion
 route**. No manual completion control or recorded-state injection was added.
 
@@ -679,3 +678,37 @@ writer/drain cases, including new-stage admission, and a rejecting status-copy
 ablation. Stage opaque extras are explicitly outside that differential.
 Evidence: `evidence/product-iteration-927.json` and
 `evidence/product-iteration-928.json`.
+
+## Existing numeric location-state effect (Iteration929)
+
+The strict CScript evaluator executes `RS_SetLocationAccess(reference, value)`
+only when a known-existing numeric `<reference>_state` input was supplied.
+It converts the supported signed32 argument word to an unsigned-valued double
+and records the write in the existing calculated script-state pipeline.
+Following supported predicates see that value; caller input remains unchanged.
+Missing or nonnumeric port state fails explicitly: missing world modeling
+is not evidence of a missing native variable. No fresh default is synthesized.
+
+Native provider `DAT_1407F9A0` is constructed by `14002510` with vptr
+`1408C410`. Its `+0x14` method `14002118` returns record kind (not an array
+index), or `-1` when absent. The `+0x1C` setter `140021CC` finds the same
+record and replaces only its double at `+0`, preserving kind at `+8` and
+opaque auxiliary word at `+0xC`. Kind3 is protected. The `+0x10` numeric
+getter `140020A8` reads the new double into its output buffer. Native absent,
+kind3 and permission-false paths do not change the record; these are verified
+ABI cases, not fallback behavior for incomplete port state.
+
+`runs/iteration929-location-effect/native_effect.py` executes the real handler,
+type lookup, setter and numeric getter with controlled permission/hash-lookup
+boundaries. Eighteen native cases include unsigned edges and guard paths.
+The evaluator differential compares fifteen numeric cases and rejects a
+deliberately suppressed write through a following dialogue branch.
+This verifies an executable interpreter subset, **not restored L23 gameplay**.
+
+The full original Ivlis graph with diagnostic13009/15196 and an explicitly
+supplied numeric location state now passes node253 and stops at node267's
+unsupported `0x04000005`. Those inputs remain hypotheses; no actual entry,
+fresh variable population, type3 world model, map selection/travel or save
+persistence is established. The static global-map preview is intentionally
+unchanged. Evidence: `evidence/product-iteration-929.json`.
+

@@ -17,6 +17,26 @@ from input_play import (_anchor_calculated_kotar_page, _calculated_kotar_page,
 from pak_reader import Pak
 from inventory import initialize_fresh_hero_inventory
 
+def location_graph(word):
+    def node(tag, value=None, text=None, links=None):
+        return SimpleNamespace(tag=tag, f64=value, s=text, dword=links or {})
+    def wrapper(left, right, after):
+        return node(50, links={0x10: ('node', left), 0x14: ('node', right),
+                               0x08: ('node', after), 0x0C: ('node', after)})
+    return [
+        wrapper(1, 2, 5), node(23, text=b'result'),
+        node(48, float(0x07000008), links={0x18: ('node', 3), 0x1C: ('node', 4)}),
+        node(22, text=b'L21_1'), node(24, float(word)),
+        node(7, links={0x10: ('node', 6), 0x14: ('node', 7),
+                       0x0C: ('node', 8), 0x08: ('node', 12)}),
+        node(23, text=b'L21_1_state'), node(24, float(word & 0xffffffff)),
+        wrapper(9, 10, 16), node(23, text=b'result'),
+        node(48, float(0x01000004), links={0x18: ('node', 11)}), node(24, 111.0),
+        wrapper(13, 14, 16), node(23, text=b'result'),
+        node(48, float(0x01000004), links={0x18: ('node', 15)}), node(24, 222.0),
+        node(49),
+    ]
+
 
 class TestKotarCscriptSubset(unittest.TestCase):
     @classmethod
@@ -241,6 +261,27 @@ class TestKotarCscriptSubset(unittest.TestCase):
                 UnsupportedDialogueScript, 'reference is not ASCII'):
             evaluate_supported_dialogue(
                 nodes, {'LastPhrase': 0x31AD, 'LastAnswer': 0x3551})
+
+    def test_location_access_changes_following_branch_without_mutating_inputs(self):
+        for word in (2, -1):
+            initial = {'LastPhrase': 0, 'LastAnswer': 0,
+                       'L21_1_state': 7.5, 'unrelated': 99.25}
+            result = evaluate_supported_dialogue(location_graph(word), initial)
+            self.assertEqual(result['phrase_key'], 111)
+            self.assertEqual(result['state']['L21_1_state'], float(word & 0xffffffff))
+            self.assertEqual(result['state']['unrelated'], 99.25)
+            self.assertEqual(initial['L21_1_state'], 7.5)
+
+    def test_location_access_requires_resolved_numeric_world_input(self):
+        for value in (None, 'not numeric', float('nan')):
+            initial = {'LastPhrase': 0, 'LastAnswer': 0}
+            if value is not None:
+                initial['L21_1_state'] = value
+            with self.assertRaises(UnsupportedDialogueScript):
+                evaluate_supported_dialogue(location_graph(2), initial)
+        with self.assertRaises(UnsupportedDialogueScript):
+            evaluate_supported_dialogue(location_graph(0x80000000),
+                                        {'LastPhrase': 0, 'LastAnswer': 0, 'L21_1_state': 0.0})
 
 
 
