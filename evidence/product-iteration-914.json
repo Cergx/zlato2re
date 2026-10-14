@@ -1,0 +1,65 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 914,
+  "date": "2026-10-14",
+  "title": "Pivot from unsupported L3_1 interaction to exact PORT_ONLY L3_2 scene loading",
+  "status": "PORT_ONLY_RESOURCE_SCENE_SWITCH_INTEGRATED; NATIVE_INTERACTION_AND_TRAVEL_UNRESOLVED",
+  "missing_gameplay_contract": "Determine whether one exact person in the selected slot3/L3_1 scene has a supported calculated interaction consumer, beginning at its SEF placement and scr_dialog resource link.",
+  "method": "Read the configured slot3 BT_INFO/BT_PNAME key, exact L3_1 .lvl and single-player SEF. Parsed all 14 people and followed their exact scr_dialog resource links through the existing DialogueResolver/CScript reader. Sampled existing fail-closed dialogue evaluation over the scripts' explicit predicate domains. No resource link was treated as proof of actor identity, speech, or action dispatch. When no route reached a supported consumer, extended only the existing explicit resource-level scene-view control from L3_1 to its exact packaged L3_2 destination and points_entrance record.",
+  "uncertainty_reduced": [
+    "The configured slot3 save's exact area key is L3_1 and resolves to levels\\lvl\\l3_1.lvl and levels\\single\\l3_1\\l3_1.sef; the SEF contains 14 person placements with exact scr_dialog fields.",
+    "Path-qualified SEF dialogue keys resolve to exact packaged CScript members, including Tier-A resources, but the existing evaluator does not produce a complete supported route for the sampled persons. Examples include unsupported state reads/commands in the first two path-qualified scripts; unresolved semantics were not filled in.",
+    "The existing scene/resource graph contains exactly one L3_1 loadarea edge for tg_exit_L3_2.scr to L3_2 with entry L3_2_e_L3_1. Its exact .lvl is renderable (2640x1980) and its points_entrance record is cell (24,154), direction enum 7.",
+    "A real Tk viewer session displayed the L3_1 scene, accepted the explicit PORT_ONLY load button, then displayed L3_2 and its entry-record metadata with no actor. The existing L1_3-to-L1_2 switch also remained functional.",
+    "Launching the generic viewer for the non-HUD saved area exposed an UnboundLocalError in refresh(): static_hud_layer was assigned only for L1_3/HUD-enabled paths. It is now initialized to None before the scene-dependent HUD branch."
+  ],
+  "implementation_decision": {
+    "new_executable_gameplay_behavior": true,
+    "fidelity_label": "PORT_ONLY exact resource-level scene switch; not native travel or actor handoff",
+    "production_code_changed": true,
+    "permanent_test_added": true,
+    "documentation_updated": true,
+    "behavior": "The active generic viewer may explicitly load the exact L3_2 scene using the uniquely matched tg_exit_L3_2.scr resource edge, if the exact destination .lvl and named points_entrance resource both exist. It displays the entry metadata and carries no actor."
+  },
+  "verification": {
+    "focused_tests": "python -m unittest tests.test_travel -v — 9 tests passed, including a new exact L3_1 -> L3_2 resource and entry regression.",
+    "full_suite": "python tests/run_all.py — 280 tests passed.",
+    "visible_app_smoke": "PASS: actual Tk viewer loaded configured slot3/L3_1 at explicit PORT_ONLY start pixels, the displayed button changed the window title to L3_2 [PORT_ONLY ENTRY RECORD; NO ACTOR], and visible status text showed entry L3_2_e_L3_1 at (24,154), direction 7 plus the explicit unsupported handoff limits. The L1_3 -> L1_2 regression also passed. Screenshot content was inspected; this was not pixel-delta-only acceptance.",
+    "commands": [
+      "python -m unittest tests.test_travel -v",
+      "python tests/run_all.py",
+      "Transient smoke harness: python .tmp/iteration914_scene_switch_smoke.py (harness removed after run; ui-smoke-result.json and screenshots retained)"
+    ],
+    "native_game_launched": false,
+    "ghidra_query_run": false,
+    "instrumentation_changed": false,
+    "configured_inputs_modified": false,
+    "owned_processes_remaining": false
+  },
+  "evidence": [
+    "replay/input_play.py",
+    "tests/test_travel.py",
+    "replay/README.md",
+    "runs/iteration914-l3-1-interaction/manifest.json",
+    "runs/iteration914-l3-1-interaction/analysis.json",
+    "runs/iteration914-l3-1-interaction/dialogue-profile.json",
+    "runs/iteration914-l3-1-interaction/cscript-invariance.json",
+    "runs/iteration914-l3-1-interaction/travel-route.json",
+    "runs/iteration914-l3-1-interaction/ui-smoke-result.json",
+    "runs/iteration914-l3-1-interaction/tk-window-l3_1-to-l3_2.png",
+    "runs/iteration914-l3-1-interaction/tk-window-l1_3-to-l1_2.png"
+  ],
+  "limits": [
+    "SEF-to-dialogue resolution is a resource association, not proof of which runtime actor is speaking or that the engine invokes the linked script on the displayed person.",
+    "No sampled L3_1 person route was fully supported by the current evaluator; state writes, commands, and unknown state remain fail-closed. No dialogue or interaction output was fabricated.",
+    "The button is an explicit manual viewer scene load; no proximity/hit test, native trigger activation, map dispatch, occupancy adjustment, actor creation/repositioning, cell-to-pixel projection, persistence, or native travel parity is implemented.",
+    "The L3_1-to-L3_3 edge exists in resources but is not exposed by this narrow two-route control. Three other L3_1 exit targets lack exact packaged .lvl members; no alias is supplied.",
+    "No native game or debugger was launched. The only remaining Python process observed was the existing Ghidra MCP backend PID 26388; its command line identified bridge_mcp_ghidra and it was not owned or terminated by this run."
+  ],
+  "pivot": "Iteration915 — Recover the native L3_1 -> L3_2 trigger/landing handoff using the proven screenshot-content-gated disposable harness. Confirm the loaded scene from screenshot content and exact saved area key before input; only test a trigger when its target is screenshot/identity-associated. Record entry/actor state without mapping cell values to pixels by assumption. If two materially distinct trigger methods fail, pivot to another executable gameplay behavior.",
+  "state_integrity": {
+    "recorded_at_iteration": 914,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}

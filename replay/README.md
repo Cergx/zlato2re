@@ -301,6 +301,23 @@ Arrow input and the `l93_4` movement/proximity/text joins are
 PORT_ONLY. The headless `--smoke` remains pinned to record-backed `l1_3`
 checkpoints and exits without launching GoldenLand.
 
+### PORT_ONLY exact resource-level scene switches
+
+The generic viewer exposes two explicitly requested scene loads: `l1_3` via
+`tg_exit_L1_2.scr` to `l1_2`, and `l3_1` via `tg_exit_L3_2.scr` to `l3_2`.
+Each switch requires one exact route, its packaged destination `.lvl`, and
+the matching named `points_entrance` record. The L3_1 test loads the exact
+2640x1980 L3_2 scene and entry `L3_2_e_L3_1` at cell `(24,154)`, direction
+enum 7. The L3_1-to-L3_3 resource edge is present but is not exposed by this
+two-route control; unavailable destination `.lvl` members also fail closed.
+
+These are manual PORT_ONLY resource-viewer actions, not native travel. They
+do not evaluate trigger proximity, native map dispatch, occupancy adjustment,
+actor creation or repositioning, cell-to-pixel projection, or persistence.
+The destination view intentionally has no player actor. Evidence and the
+actual Tk smoke screenshots are recorded under
+`runs/iteration914-l3-1-interaction/`; no GoldenLand process was launched.
+
 `replay.item_catalog.resolve_item_icon(items_pak, template_id)` implements one
 strict, data-backed resource join. A nonforeground read-only snapshot found
 `QST_1_0_51 -> 1019` in the exact provider map used by the Server item-add
@@ -466,15 +483,20 @@ slice, not native save loading or a complete saved-world restore. It does not
 implement combat, equipment, spending, loot, trade or quest execution. Source
 saves are never modified.
 
-## Explicit L1_3 to L1_2 scene switch — PORT_ONLY
+## Explicit resource-level scene switches — PORT_ONLY
 
-`python -m replay.input_play --play` exposes one explicit button for the
-parsed L1_3 `tg_exit_L1_2.scr` `WD_LoadArea("L1_2", "L1_2_e_L1_3")` edge. The
-button loads the verified `levels\\lvl\\l1_2.lvl` scene into the main viewer;
-it is a resource-level PORT_ONLY switch, not execution of the native hover
-trigger, queued `map <target>` command, or a claim of native travel parity.
-The entry string remains opaque and is not applied. After the switch the
-viewer shows the L1_2 background without a player sprite or carried actor
-state; player landing, actor persistence, and subsequent gameplay there remain
-unsupported. The only interaction supported by this milestone is the explicit
-scene switch, not walking into or hit-testing the TDSC exit.
+The L1_3 viewer exposes one explicit button for the parsed
+`tg_exit_L1_2.scr` `WD_LoadArea("L1_2", "L1_2_e_L1_3")` edge. In the
+slot3/L3_1 saved-area viewer, it exposes a second exact route:
+`tg_exit_L3_2.scr` to the packaged L3_2 scene, with named entry record
+`L3_2_e_L3_1` at Server cell `(24,154)`, direction enum `7`.
+
+Both buttons are explicit resource-level PORT_ONLY scene switches. They do
+not require mover proximity, hit-test or execute a native exit trigger/map
+dispatch, apply entry cells to viewer pixels, create/reposition a player, or
+carry actor/save state. The L3_1 archive also names three exit targets whose
+exact `.lvl` members are absent; they are not aliased or presented as usable
+routes. Native trigger activation, occupancy adjustment, landing transform,
+actor identity and persistence remain unresolved. The supported behavior is
+loading the exact renderable destination scene and displaying its entry-record
+metadata without an actor.

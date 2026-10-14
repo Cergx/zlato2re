@@ -28,6 +28,31 @@ class TestTravel(unittest.TestCase):
         self.assertEqual(exits[0].target_level, 'L1_2')
         self.assertEqual(exits[0].entry, 'L1_2_e_L1_3')
 
+    def test_port_only_l3_1_route_loads_exact_l3_2_scene_and_entry(self):
+        import os
+
+        from automation.host_paths import resolve_host_path
+        from pak_reader import Pak
+        from scene_render import _appearance_paks
+
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        candidates = tuple(
+            edge for edge in exits_from('L3_1', self.loadarea)
+            if edge.script_name.casefold() == 'tg_exit_l3_2.scr'
+            and edge.target_level.casefold() == 'l3_2')
+        self.assertEqual(len(candidates), 1)
+        edge = candidates[0]
+        self.assertEqual(edge.entry, 'L3_2_e_L3_1')
+        scripts, persons = _appearance_paks()
+        scene = load_destination_scene(
+            levels, edge, scripts_pak=scripts, persons_pak=persons)
+
+        self.assertEqual((scene.name, scene.width, scene.height),
+                         ('l3_2', 2640, 1980))
+        self.assertEqual(scene.entry_point, ('L3_2_e_L3_1', 24, 154, 7))
+        self.assertTrue(scene.lightmap_bytes)
+
     def test_port_only_l1_3_exit_loads_renderable_l1_2_scene(self):
         import os
 

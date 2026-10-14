@@ -391,15 +391,28 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                  port_only_seed['y'])
 
     travel_edge = None
-    if scene.name.casefold() == 'l1_3' and levels_pak is not None:
-        from travel import exits_from, load_exits
+    if scene.name.casefold() in ('l1_3', 'l3_1') and levels_pak is not None:
+        from travel import (
+            destination_entry_point, exits_from, load_exits)
         loadarea_edges, _globalmap_edges = load_exits(levels_pak)
-        candidates = tuple(
-            edge for edge in exits_from(scene.name, loadarea_edges)
-            if edge.script_name.casefold() == 'tg_exit_l1_2.scr'
-            and edge.target_level.casefold() == 'l1_2')
-        if len(candidates) == 1:
-            travel_edge = candidates[0]
+        route_by_source = {
+            'l1_3': ('tg_exit_l1_2.scr', 'l1_2'),
+            'l3_1': ('tg_exit_l3_2.scr', 'l3_2'),
+        }
+        route = route_by_source.get(scene.name.casefold())
+        if route is not None:
+            script_name, target_level = route
+            candidates = tuple(
+                edge for edge in exits_from(scene.name, loadarea_edges)
+                if edge.script_name.casefold() == script_name
+                and edge.target_level.casefold() == target_level)
+            if len(candidates) == 1:
+                candidate = candidates[0]
+                target_key = ('levels\\lvl\\' + target_level + '.lvl')
+                if (target_key in levels_pak.by_name
+                        and destination_entry_point(levels_pak, candidate) is not None):
+                    travel_edge = candidate
+    static_hud_layer = None
     engine_resources = None
     if not port_only_mode and (scene.name.casefold() == 'l1_3' or movement is not None):
         from pak_reader import Pak
@@ -1865,15 +1878,18 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     if travel_edge is not None:
         travel_notice_label = tkinter.Label(
             root,
-            text=('PORT_ONLY: this control loads the packaged L1_2 scene and '
-                  'resolves the mapped points_entrance spawn input. It does '
-                  'not run native hover/map dispatch, adjust for occupancy, '
-                  'create or reposition the player actor, or map cell values '
-                  'to viewer pixels.'),
+            text=('PORT_ONLY explicit scene switch: loads packaged %s through '
+                  '%s and resolves its named points_entrance record. It does '
+                  'not require mover proximity, execute native trigger/map '
+                  'dispatch, adjust occupancy, create/reposition the player, '
+                  'or map the entry cell to viewer pixels.'
+                  % (travel_edge.target_level, travel_edge.script_name)),
             wraplength=max(260, frame_width))
         travel_notice_label.pack()
         travel_button = tkinter.Button(
-            root, text='PORT_ONLY: load L1_2 destination scene',
+            root,
+            text=('PORT_ONLY: load %s scene via %s'
+                  % (travel_edge.target_level, travel_edge.script_name)),
             command=run_port_only_scene_switch)
         travel_button.pack()
     if movement is not None:

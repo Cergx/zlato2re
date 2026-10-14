@@ -16293,4 +16293,21 @@
       "state_lesson_count": 132
     }
   }
+  ,
+  "PORT_ITERATION914_L3_1_RESOURCE_SCENE_SWITCH": {
+    "iteration": 914,
+    "status": "PORT_ONLY_RESOURCE_SCENE_SWITCH_INTEGRATED; NATIVE_INTERACTION_AND_TRAVEL_UNRESOLVED",
+    "product_evidence": "evidence/product-iteration-914.json",
+    "finding": "The exact slot3/L3_1 SEF contains 14 placements with scr_dialog links resolving to packaged CScript, but existing evaluator coverage does not establish a supported interaction output or person/speaker identity. Added a manual PORT_ONLY switch only for the unique tg_exit_L3_2.scr -> L3_2 edge when the exact destination .lvl and named points_entrance record are present. Tk window/screenshot content confirmed L3_2 and entry L3_2_e_L3_1 at (24,154), direction 7, with no actor; the L1_3 -> L1_2 path remains functional.",
+    "uncertainty_reduced": "A supported saved-person dialogue consumer remains absent. The L3_1 -> L3_2 resource edge, destination scene, and entry metadata are now connected in the runnable viewer, without claims about native trigger, map dispatch, actor landing, cell projection, or persistence.",
+    "new_executable_gameplay_behavior": true,
+    "runtime": "PORT_ONLY Tk viewer only; no GoldenLand runtime, Ghidra query, instrumentation, or configured-input writes.",
+    "tests": "python -m unittest tests.test_travel -v: 9 passed; python tests/run_all.py: 280 passed.",
+    "next": "Iteration915 — Recover native L3_1 -> L3_2 trigger/landing handoff with screenshot-content gating and exact saved area-key confirmation; do not infer pixel position from entry cells.",
+    "state_integrity": {
+      "recorded_at_iteration": 914,
+      "state_max_lesson": 133,
+      "state_lesson_count": 132
+    }
+  }
 }
