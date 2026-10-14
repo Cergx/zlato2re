@@ -1,0 +1,49 @@
+{
+  "iteration": 919,
+  "title": "Exact L3_1 door-name producer hypothesis rejected; integration route reassessed",
+  "status": "SCOPED_HYPOTHESIS_REFUTED",
+  "missing_gameplay_contract": "Connect the exact L3_1_T38_transfer placement to its live trigger instance and activation-to-travel handoff, without assuming the generic door class is that trigger.",
+  "why_this_investigation": "An exact closure parse of the target level's BLK_DOOR and BLK_TDSC can test the proposed serialized door-name source before further host-to-Client tracing. It cannot prove a runtime registration link.",
+  "reused_evidence": {
+    "iteration844": "Generic candidate geometry caller, indirect vtable+0x0c and placement-derived tuple already established; no new geometry query.",
+    "iteration870": "Selector0x20 factory/constructor, door resources and vtable slots already established; no repeated class query.",
+    "iteration918": "Direct vtable ownership confirmation does not identify T38; no repeated xref query.",
+    "iteration917": "Exact T38 TDSC/resource association is a positive control, not new work."
+  },
+  "observed": {
+    "archive": "Configured levels.pak; SHA256 cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+    "member": "levels\\lvl\\l3_1.lvl",
+    "member_sha256": "f9c25abe5d61c4ac0a3e9fcbc06e43415a35acccc566824a4c30963a20f92947",
+    "tdsc_count": 36,
+    "exact_t38_record": [5, 38, 2343, 490, 17, "L3_1_T38_transfer"],
+    "door_payload_bytes": 569,
+    "door_records": 5,
+    "door_strings_examined": 30,
+    "exact_and_casefold_t38_matches": 0,
+    "other_open_close_names_with_exact_tdsc_matches": 10,
+    "independent_control": "L1_3 has five decoded doors and 23 TDSC records; L1_3_T15_to_open_mainkelya occurs in both blocks.",
+    "closure": "Both complete level block walks and every decoded six-string BLK_DOOR payload close exactly."
+  },
+  "uncertainty_reduced": "The exact T38 name is not a serialized BLK_DOOR field in this L3_1 member. The proposed direct door-name producer join is refuted with working same-level and independent controls. Further selector0x20 adjacent tracing has no demonstrated T38 anchor and is stopped.",
+  "not_established": [
+    "No claim that T38 cannot indirectly reference a door at runtime, or that it belongs to another particular class.",
+    "No runtime registration, screen hit, activation, WD_LoadArea dispatch, landing or actor handoff established.",
+    "No corpus-wide absence claim; the negative denominator is all 30 strings in this one exact member's BLK_DOOR payload."
+  ],
+  "integration_review": {
+    "current_dialogue": "The runnable evaluator already calculates its supported Kotar dialogue subset. Tag50 only writes Kotar_povtor; the goodbye route stops at MainQuest before item-command execution (Iteration912).",
+    "inventory": "Iterations885/886/889 provide independent native current-owner grant outcome, mode-zero insertion gate and visible-item identity. The port has no integrated current-item owner/command consumer; a saved-wallet display or disconnected grant is not an implementation.",
+    "decision": "Pivot away from door tracing to one coherent Kotar farewell-to-current-inventory execution slice. Recover only missing command/owner initialization inputs required by that consumer, then integrate, rather than adding an inspector or manually injecting captured items.",
+    "new_gameplay_behavior": "NONE in this invocation. The scoped producer hypothesis was rejected; no unsupported mechanics were added."
+  },
+  "verification": {
+    "command": "python runs/iteration919-trigger-producer-check/resolve.py",
+    "run_artifact": "runs/iteration919-trigger-producer-check/analysis.json",
+    "tests_added": false,
+    "native_or_ghidra_launched": false,
+    "instrumentation": false,
+    "cleanup": "Only finite local Python analysis/recording commands used. No owned native runtime or debugger created; no instrumentation to restore. Scratch parser moved to its reproducible run directory. Unrelated working-tree changes preserved."
+  },
+  "central_evidence_key": "ITERATION919_L3_1_DOOR_NAME_JOIN_REFUTED",
+  "next": "Iteration920: integrate supported Kotar farewell state/command execution and current-owner item insertion into the runnable session, using Iterations766/884/885/886/889 and the Iteration912 port-path audit. Resolve the smallest owner/template initialization gaps needed by the real consumer; retain explicit limits on persistence and unrelated commands. Do not restart the closed T38 door-name route."
+}
