@@ -16262,5 +16262,20 @@
       "state_max_lesson": 133,
       "state_lesson_count": 132
     }
+  },
+  "ITERATION912_PORT_ITEM_COMMAND_FEASIBILITY": {
+    "iteration": 912,
+    "status": "CURRENT_PORT_PATH_FAILS_BEFORE_PERSONADDITEM; NO_INTEGRATED_OWNER_STATE",
+    "product_evidence": "evidence/product-iteration-912.json",
+    "finding": "The exact native-observed Kotar branch input fails closed in the current evaluator at the preceding L1_Svetlograd_s1_MainQuest write, before RS_PersonAddItem. The live terminal-choice UI instead delivers a captured clear record, and play() has no current owner-state object.",
+    "uncertainty_reduced": "The current port cannot calculate/apply this reward without first adding an unsupported CScript state write and inventing or misjoining initial Hero owner state; the existing saved owner browser is not the live session owner.",
+    "new_executable_gameplay_behavior": false,
+    "runtime": "One bounded offline configured-PAK evaluator query; no native game, Ghidra, input, screenshots, memory sampling, or instrumentation.",
+    "next": "Iteration913 pivots to the start/load gap: connect a user-selected saved BT_PNAME scene key to the actual movement surface only with an explicit PORT_ONLY start where native actor identity/position is unjoined; verify two distinct save scenes or pivot if unsupported.",
+    "state_integrity": {
+      "recorded_at_iteration": 912,
+      "state_max_lesson": 133,
+      "state_lesson_count": 132
+    }
   }
 }

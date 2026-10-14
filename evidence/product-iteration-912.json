@@ -1,0 +1,56 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 912,
+  "date": "2026-10-14",
+  "title": "Close the current Kotar item-command integration path",
+  "status": "CURRENT_PORT_PATH_FAILS_BEFORE_PERSONADDITEM; NO_INTEGRATED_OWNER_STATE",
+  "missing_gameplay_contract": "The port must calculate the screenshot-grounded Kotar reply branch through RS_PersonAddItem and apply its result to the actual session owner, rather than replaying the captured clear record or injecting a captured owner delta.",
+  "method": "Inspected the existing calculated dialogue evaluator, the terminal reply routing, and play() session initialization. Ran one bounded offline positive-control against the configured scripts.pak using the existing _kotar_script_nodes loader and the native-observed LastPhrase=0x31CA/LastAnswer=0x3583 branch input. The loader validated the exact 1,154-node closed Tier-A graph; the existing evaluator returned its fail-closed result before the item command.",
+  "uncertainty_reduced": [
+    "The current evaluator does not calculate the selected 0x3583 branch to the statically recovered RS_PersonAddItem node: it fails closed first on the preceding L1_Svetlograd_s1_MainQuest state write.",
+    "Even if that earlier write were supported, the current UI routes a terminal_clear_reply_key through receive_captured_clear(), which feeds the captured clear record to DialoguePresentation instead of calling _calculated_kotar_page() for that selection.",
+    "The play() session state initializes no current item-owner object. Saved BT_HERO owner records are loaded into a separate read-only snapshot view, not restored into the live movement/dialogue session.",
+    "Consequently, the current architecture has neither a calculated input path to the native command nor a joined initial owner/consumer. Adding an empty Hero owner, substituting a saved snapshot for the live owner, or showing a reward preview row would invent state or replay capture rather than implement the native effect."
+  ],
+  "verification": {
+    "offline_probe": "python .tmp/iteration912_consumer_check.py",
+    "probe_result": "SUPPORTED_EVALUATOR_FAILS_CLOSED: unsupported state write 'L1_Svetlograd_s1_MainQuest'",
+    "probe_exit_code": 0,
+    "positive_control": "_kotar_script_nodes loaded the configured scripts.pak resource via the existing Pak resolver; it verified Tier A, exact stream end, and zero out-of-range links. The probe asserted the independently recorded 1,154-node count before invoking the evaluator.",
+    "code_path_review": "replay/cs_dialogue.py accepts only LastPhrase/LastAnswer/Kotar_povtor writes and has no RS_PersonAddItem handler. replay/input_play.py routes terminal_clear_reply_key to receive_captured_clear(); play() initializes saved_wallet and saved owner views as None and has no live owner state.",
+    "native_runtime_launched": false,
+    "ghidra_query_run": false,
+    "instrumentation_changed": false,
+    "protected_inputs_modified": false,
+    "temporary_probe_removed": true,
+    "owned_processes_remaining": false
+  },
+  "implementation_decision": {
+    "new_executable_gameplay_behavior": false,
+    "production_code_changed": false,
+    "permanent_test_added": false,
+    "reason": "The exact current CScript path cannot be calculated through its preceding state write, the terminal UI still plays a captured clear record, and no supported session-owner initializer/consumer exists. A detached item model or captured-state row would violate the live implementation contract."
+  },
+  "evidence": [
+    "replay/cs_dialogue.py",
+    "replay/input_play.py",
+    "evidence/product-iteration-775.json",
+    "evidence/product-iteration-884.json",
+    "evidence/product-iteration-885.json",
+    "evidence/product-iteration-886.json",
+    "evidence/product-iteration-887.json",
+    "evidence/product-iteration-794.json"
+  ],
+  "limits": [
+    "This closes only the current port input/evaluator path, not the possibility of a different calculated execution path or a future owner-state contract.",
+    "The native Iteration885 owner change remains a reply-interval association, not instruction-level proof that RS_PersonAddItem caused it.",
+    "Iteration887's second inventory icon is not joined to numeric owner slot1/ref1019; no save persistence was tested.",
+    "The assigned L1_Svetlograd_s1_MainQuest variable semantics and any live Hero owner initialization remain unsupported here."
+  ],
+  "pivot": "Iteration913 — Move to the start/load spine gap rather than add an unsupported item-state consumer. Trace the existing save-slot browser through the saved BT_PNAME scene key and the level-resource loader; connect a user-selected, proven saved scene into the actual movement surface only with an explicit, clearly PORT_ONLY actor start where no native position/identity join exists. Do not restore actor, world, inventory, or quest state from captured data. Verify the visible application transitions from two distinct saved level keys, or pivot if no supported scene consumer/start is available.",
+  "state_integrity": {
+    "recorded_at_iteration": 912,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
