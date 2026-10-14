@@ -1,0 +1,144 @@
+"""Native-backed first fill of the fresh Hero current owner.
+
+This calculates the selected path from resources, world scalar and RNG seed.
+The viewer's seed is PORT_ONLY; native startup RNG provenance, random quantity
+ranges, regeneration, item modifiers, quests and persistence remain unresolved.
+"""
+from dataclasses import dataclass
+import struct
+
+from inv_reader import HEADER_RE, ITEM_RE, parse_inv
+from item_catalog import parse_tag4_item_record
+
+_RAND_SCALE = struct.unpack('<f', bytes.fromhex('00010038'))[0]
+
+
+class UnsupportedInventory(ValueError):
+    pass
+
+
+@dataclass(frozen=True)
+class CurrentItem:
+    kind: int
+    item_reference: int
+    amount: int
+    raw_flags: int
+    stack_limit: int
+
+
+@dataclass(frozen=True)
+class CurrentInventory:
+    items: tuple[CurrentItem, ...]
+    world_level: int
+    rng_state_after_fill: int
+
+    def count_reference(self, reference):
+        total = sum(item.amount for item in self.items
+                    if item.item_reference == reference) & 0xffffffff
+        return total - 0x100000000 if total & 0x80000000 else total
+
+    @property
+    def money(self):
+        total = sum(item.amount for item in self.items
+                    if item.kind == 0x12) & 0xffffffff
+        return total - 0x100000000 if total & 0x80000000 else total
+
+
+def _f32(value):
+    return struct.unpack('<f', struct.pack('<f', value))[0]
+
+
+@dataclass
+class NativeRandom32:
+    """Server CRT rand and probability helper in observed x87 CW=0x007f mode."""
+    state: int
+
+    def next15(self):
+        self.state = (self.state * 0x343fd + 0x269ec3) & 0xffffffff
+        return (self.state >> 16) & 0x7fff
+
+    def probability(self, value):
+        value = _f32(value)
+        if not value > 0:
+            return False
+        if value > 1:
+            return True
+        # PC24/round-to-nearest rounds fmuls BEFORE the strict comparison.
+        # Draw32767 therefore produces exactly1 and fails even for p=1.
+        return _f32(self.next15() * _RAND_SCALE) < value
+
+
+def technical_item_references(payload):
+    """Exact-closure SDB records, native provider's XOR-AA technical names."""
+    offset = 4 if payload[:4] == b'SDB ' else 0
+    result = {}
+    while offset < len(payload):
+        if offset + 8 > len(payload):
+            raise ValueError('truncated technical-name header')
+        reference, length = struct.unpack_from('<II', payload, offset)
+        offset += 8
+        if length > len(payload) - offset:
+            raise ValueError('truncated technical name')
+        name = bytes(value ^ 0xaa for value in payload[offset:offset + length]).decode('ascii')
+        offset += length
+        if name in result:
+            raise ValueError('duplicate technical name: ' + name)
+        result[name] = reference
+    return result
+
+
+def initialize_fresh_hero_inventory(scripts_pak, sdb_pak, items_pak, *,
+                                    world_level, rng_seed):
+    """FUN_140489EC's supported fresh, empty-owner subset.
+
+    Caller supplies world+0x26c4 and the CRT seed at loader entry. Regeneration
+    is sampled first even though its result cannot suppress an empty owner's
+    first fill. Return the seed after all selected probability draws.
+    """
+    payload = scripts_pak.read(r'scripts\inventory\hero_items.inv')
+    for line in payload.decode('cp1251').splitlines():
+        line = line.split('//')[0].strip()
+        if line and not (HEADER_RE.fullmatch(line) or ITEM_RE.fullmatch(line)):
+            raise UnsupportedInventory('non-integer or unsupported inventory resource syntax')
+    resource = parse_inv(payload)
+    references = technical_item_references(sdb_pak.read(r'sdb\items\tech_names.sdb'))
+    offset_values = resource['header'].get('level_offset', [0])
+    if len(offset_values) != 1:
+        raise UnsupportedInventory('non-scalar level_offset')
+    if len(resource['items']) != 1:
+        raise UnsupportedInventory('only the selected single-row Hero first fill is closed')
+    rng = NativeRandom32(rng_seed)
+    regeneration = resource['header'].get('regenerate_chance', [100])
+    if len(regeneration) != 1:
+        raise UnsupportedInventory('non-scalar regenerate_chance')
+    rng.probability(0.01 * _f32(regeneration[0]))
+    level = world_level + 1
+    offset = offset_values[0]
+    items = []
+    for row in resource['items']:
+        if len(row['nums']) != 5:
+            raise UnsupportedInventory('inventory row is not the recovered five-column form')
+        minimum_level, maximum_level, chance, minimum_quantity, maximum_quantity = row['nums']
+        if not minimum_level + offset <= level <= maximum_level + offset:
+            continue
+        if not rng.probability(0.01 * _f32(chance)):
+            continue
+        if maximum_quantity > minimum_quantity:
+            raise UnsupportedInventory('non-degenerate native quantity range is not recovered')
+        quantity = minimum_quantity
+        if quantity < 1:
+            continue
+        reference = references[row['id']]
+        template = parse_tag4_item_record(items_pak.read(r'items\data\%d.itm' % reference))
+        if template['template_id'] != reference:
+            raise ValueError('technical-name/template identity mismatch')
+        kind, flags, limit = template['unresolved_header']
+        # Only the selected money constructor/insertion path is closed. Do not
+        # silently extrapolate equipment, scripted/modifier or merge semantics.
+        if kind != 0x12 or flags != 0xc0000000 or limit < 1:
+            raise UnsupportedInventory('item is outside the recovered money first-fill path')
+        while quantity:
+            chunk = min(quantity, limit)
+            items.append(CurrentItem(kind, reference, chunk, flags, limit))
+            quantity -= chunk
+    return CurrentInventory(tuple(items), world_level, rng.state)

@@ -2,8 +2,10 @@
 
 Line grammar (measured on inv008_weapon_trader.inv, 238 files):
   header scalars:  `regenerate_chance 75` (bare key + ints)
-  item rows:       `item "ID" a b c d e` (5 ints; ranges/prices)
+  native five-column row: `item "ID" min_level max_level chance_percent min_qty max_qty`
   `//` comments pass through, including commented-out `//item` rows.
+  Integer tokens only; native fractional parsing and general random generation
+  are not implemented here. Four/six-column resource rows remain raw records.
 """
 from __future__ import annotations
 

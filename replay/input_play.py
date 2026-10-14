@@ -434,6 +434,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             sdb_pak = Pak(os.path.join(pak_data_dir(), 'sdb.pak'))
         dialogue_script_nodes = _kotar_script_nodes(scripts_pak)
         dialogue_anchor_records = _kotar_native_anchor_records(dialogue_pages)
+    current_inventory = None
+    if dialogue_pages and not port_only_mode:
+        from inventory import initialize_fresh_hero_inventory
+        from pak_reader import Pak
+        # Select the recovered fresh-Hero branch, not a saved owner. The
+        # Server reset writes world+0x26c4=0. Seed1 is an explicit PORT_ONLY
+        # bootstrap, not recovered native startup RNG provenance or sequence.
+        current_inventory = initialize_fresh_hero_inventory(
+            scripts_pak, sdb_pak, Pak(os.path.join(pak_data_dir(), 'items.pak')),
+            world_level=0, rng_seed=1)
     audio_backend = None
     audio_backend_error = None
     if dialogue_pages:
@@ -463,6 +473,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'port_only_active': False, 'port_only_speaker': None, 'walking': False,
         'scene_changed': False, 'travel_status': None,
         'inventory_visible': False, 'inventory_panel': None,
+        'current_inventory': current_inventory,
         'saved_wallet': None, 'saved_wallet_slot': None,
         'saved_hero_root_state': None,
         'saved_owner_items_window': None, 'saved_owner_items_photos': [],
@@ -582,9 +593,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'PORT_ONLY/UNKNOWN: 55px slot tiling is STRONG_INFERENCE; slots stay '
         'empty. Resource icons are samples, not owned item icons. Equipment, '
         'item names, selection, and native item-click semantics are UNKNOWN. '
-        'V/button toggles this display; only the selected saved wallet loads.')
+        'V/button toggles this display; saved-wallet previews remain separate.')
 
     def inventory_caption():
+        current = state['current_inventory']
+        current_text = (
+            'Calculated fresh Hero current owner: %d money; %d item records.\n'
+            'Native-backed first fill; PORT_ONLY seed1/zero-reset bootstrap.\n'
+            'Native RNG sequence, visible actor identity, item actions and '
+            'quest rewards remain unsupported.\n'
+            % (current.money, len(current.items)) if current is not None else '')
         wallet = state['saved_wallet']
         if wallet is None:
             wallet_text = ('Wallet unavailable: choose a save slot and load '
@@ -598,7 +616,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'Other world/actor state is NOT restored.\n' %
                 (state['saved_wallet_slot'], wallet.money,
                  root_state.current_life))
-        return wallet_text + inventory_notice
+        return current_text + wallet_text + inventory_notice
 
     sef_inventory_records = [
         person for person in scene.persons if person.get('scr_inv')
@@ -987,6 +1005,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 person for person in scene.persons if person.get('scr_inv')
             ]
             state['scene_changed'] = True
+            state['current_inventory'] = None
             state['port_only_active'] = False
             state['port_only_speaker'] = None
             state['travel_status'] = (
@@ -1698,6 +1717,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             person for person in scene.persons if person.get('scr_inv')
         ]
         state['scene_changed'] = True
+        state['current_inventory'] = None
         if scene.entry_point is None:
             state['travel_status'] = (
                 'PORT_ONLY: loaded packaged destination %s from %s; native '

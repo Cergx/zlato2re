@@ -500,3 +500,40 @@ routes. Native trigger activation, occupancy adjustment, landing transform,
 actor identity and persistence remain unresolved. The supported behavior is
 loading the exact renderable destination scene and displaying its entry-record
 metadata without an actor.
+
+## Calculated fresh-Hero current owner — bounded native-backed subset
+
+Iteration922 adds `inventory.initialize_fresh_hero_inventory`, used automatically
+by the L1_3/Kotar viewer session. It reads `hero_items.inv`, decodes the XOR-AA
+technical-name provider and loads the referenced tag-4 item template. It takes
+explicit world-scalar/RNG-seed inputs, not a save or captured owner/quantity.
+
+The recovered five columns are minimum/maximum level, chance percent, and
+minimum/maximum quantity. The gate uses Server world+0x26c4 plus one and applies
+`level_offset` to both inclusive bounds. Fresh empty-owner first fill cannot be
+suppressed by the regeneration result, but still consumes that native RNG draw.
+The recovered Server CRT RNG advances `seed = seed*0x343fd + 0x269ec3` modulo
+32 bits and returns `(seed>>16)&0x7fff`. Its probability comparison uses the
+observed x87 control word0x007f: 24-bit precision, round-to-nearest. Draw32767
+rounds the product to exactly1, so even chance100 can fail the strict `<`
+comparison. The earlier unrounded certainty assumption was disproved by the
+owned-thread context capture and is not implemented. Degenerate quantity ranges
+return the lower bound without another draw; money quantity is split at its cap.
+
+The resulting current-owner model provides kind-filtered money and exact-reference
+counts with signed-dword accumulation. Two independent no-input native samples
+at world scalar1 match the calculated kind18/reference812/amount1000/cap100000000.
+The viewer explicitly selects world reset0 and seed1 as PORT_ONLY bootstrap
+inputs; native startup seed/history, call ordering and visible-player identity
+are not restored. Its calculated RNG state after first fill is retained for
+future continuation, not claimed identical to the native thread. Output agreement
+with native samples is not proof of matching RNG input/causality. The model is
+discarded on manual destination or saved-area scene switches. Saved BT_HERO
+previews remain separate and do not replace this current owner.
+
+This closes calculated baseline initialization, not reward/quest execution or
+a playable inventory UI. Non-degenerate random quantities, multi-row first fill,
+regeneration, other item kinds, equipment, spending, quest effects, native startup
+RNG provenance and persistence remain unsupported. Existing slot art is still a
+PORT_ONLY preview, not an owned-item layout. Evidence:
+`evidence/product-iteration-922.json`.

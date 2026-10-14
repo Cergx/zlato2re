@@ -3942,7 +3942,7 @@
     "why": "the validator's lesson-loss guard compares the working state file against git HEAD. Once a lossy edit is COMMITTED, HEAD itself contains the loss and the comparison passes forever. These counters are the independent anchor: they live in the evidence file, only ever increase, and the validator requires the state file to meet or exceed them.",
     "state_max_lesson": 133,
     "state_lesson_count": 132,
-    "recorded_at_iteration": 921,
+    "recorded_at_iteration": 922,
     "iteration_914_note": "Iteration914 did not recover a native L3_1 person-interaction consumer: the 14 exact SEF person placements have resource-resolved scr_dialog references, but the bounded current CScript evaluator still fails closed on unsupported state/command paths and does not prove actor/speaker identity. Pivoted to a manual PORT_ONLY exact-resource L3_1 -> L3_2 scene switch, requiring the unique tg_exit_L3_2.scr edge, packaged L3_2 .lvl, and exact L3_2_e_L3_1 points_entrance record. Tk screenshots/content confirmed the L3_2 scene and entry metadata with no actor; the L1_3 -> L1_2 regression remained. 9 focused and 280 full-suite tests passed. Fixed static_hud_layer initialization for non-HUD scene startup. No native game, Ghidra query, instrumentation, or configured-input writes. Existing Ghidra MCP PID26388 was left untouched. See evidence/product-iteration-914.json and runs/iteration914-l3-1-interaction/.",
     "iteration_903_note": "Iteration903 recovered Server FUN_1403A010 Tag2 as a short-circuit boolean AND and FUN_1403D944 result routing (zero -> node+0x08, nonzero -> node+0x0c). D143 node1063 applies that gate to Tag11(L23_IvlisHome_HelpIvlis,16) and Tag7(L23_zevfira_povtor,0), but operand/runtime state and either successor's path to D_Say886 remain unresolved. FUN_1400E710/FUN_14043EAC are a dialogue resource-cache/read/parse path, not proof of click-time dispatch. Four disposable read-only Ghidra queries passed exit/marker/hash/cleanup checks; no game runtime or production code. See evidence/product-iteration-903.json.",
     "iteration_895_note": "Iteration895 reused the full Iteration812 FUN_14055c58 decompilation rather than rerunning its completed Ghidra query. The normal output branch sets event flag0x401, emits it as dword2, and writes a positive-clamped magnitude to dword3; the Iteration820 FUN_1401ccac receiver subtracts dword3 from receiver LIFE when event flag0x400 is set. Static caller fields are source/target Server actor keys, but no runtime actor pair/event was captured. The formula and gameplay input causality remain open. No code/runtime/instrumentation; see evidence/product-iteration-895.json.",
@@ -4222,7 +4222,8 @@
     "iteration_907_note": "Iteration907 reconciled the saved per-level BT_ENTS route with fresh-object seeding: the type-2 restore callback assigns the allocator key and rehydrates serialized current LIFE+0x14fc, while FUN_14017528 belongs to a distinct fresh-object parser route. No production behavior, Ghidra query, or runtime. The saved slot1 record is not byte-decoded or joined to runtime key3; next pivot is an integrated, serializer-grounded save/load actor-state slice. Lesson max/count unchanged at 133/132.",
     "iteration_915_note": "Iteration915 screenshot-content-gated the disposable slot3 load to the L3_1 gameplay scene; exact save SHA matches the existing slot3/L3_1 record. Hover point (814,150) reviewed as wall/roof, not a target. One separate screenshot-visible doorway candidate click (812,213) left the screenshot in the same L3_1 scene at 8s/20s; target identity remains unknown, so this does not test or refute tg_exit_L3_2. No actor handoff, entry consumption, or cell-to-pixel mapping recovered. HKCU restore and disposable baseline reset passed; no owned game/DXWnd process remained. No implementation or Ghidra query. See evidence/product-iteration-915.json.",
     "iteration_916_note": "Iteration916 uniquely joined L3_1 tg_exit_L3_2.scr to resource L3_1_T38_transfer and zero-based TDSC ordinal 29/36 ([5,38,2343,490,17,name]); this does not establish screen or native object identity. The fresh disposable screenshot-gated run stalled at the main-menu input gate and never attached the geometry probe or tested the travel trigger. The user had reported a loaded game; the invocation incorrectly launched a new run. Owned cleanup restored HKCU/runtime and left no GoldenLand/DXWnd processes. See evidence/product-iteration-916.json and runs/iteration916-l3-1-trigger-identity/. Lesson high-water remains 133/132.",
-    "iteration_918_note": "Iteration918 read-only Ghidra confirms Client 0x120391F0 as the +0x0C entry of vtable 0x12125D08 installed by FUN_12039410, which requests door_open_ssh and door_close_ssh; factory caller FUN_120C1EF8. The generic collector/rectangle caller was already established in Iteration844. This narrows class/method ownership but does not join exact L3_1 T38/TDSC resource 38 to a constructed instance. No gameplay behavior, tests, runtime, debugger, or instrumentation. See evidence/product-iteration-918.json and runs/iteration918-client-door-vtable/analysis.json."
+    "iteration_918_note": "Iteration918 read-only Ghidra confirms Client 0x120391F0 as the +0x0C entry of vtable 0x12125D08 installed by FUN_12039410, which requests door_open_ssh and door_close_ssh; factory caller FUN_120C1EF8. The generic collector/rectangle caller was already established in Iteration844. This narrows class/method ownership but does not join exact L3_1 T38/TDSC resource 38 to a constructed instance. No gameplay behavior, tests, runtime, debugger, or instrumentation. See evidence/product-iteration-918.json and runs/iteration918-client-door-vtable/analysis.json.",
+    "iteration_922_note": "Resource-calculated seeded fresh Hero owner integrated in L1_3. CW007F refuted the p=1 certainty shortcut; CRT draw consumption and PC24 comparison now calculated, seed1/reset0 remain PORT_ONLY. Two native output matches do not prove RNG input/call parity. Nine focused and289 full-suite tests pass; actual Tk surface inspected. No item actions/reward/quest/drain/persistence added. Four disposable queries and source/copy hashes/cleanup verified; both owned native runs restored/reset/cleaned, context suspend/resume verified. Original861 failure/matcher/pre-run equality remain UNKNOWN. Lesson max/count unchanged133/132."
   },
   "cs_compiled_dialogue_format": {
     "status": "PROVEN_STATIC - it is a SERIALISED RECORD STREAM, not a virtual machine",
@@ -4970,5 +4971,37 @@
       "Template HP/current-instance HP and travel trigger handoff are not addressed."
     ],
     "next": "Iteration921: keep the coherent farewell execution target; obtain the minimal actual Hero baseline inventory-name/owner initialization input using the existing proven fresh-start read-only observer (actor+0x2ab0 is a concrete known restore input), then use packaged .inv resources and recovered template prefix rather than captured inventory injection. Reuse all completed command/quantity/mode-zero facts. Implement the supported session subset only with explicit quest-drain/persistence limits; if the baseline source cannot be established after two equivalent approaches, pivot to another implementation-ready state transition rather than another metadata inspector."
+  },
+  "ITERATION922_CALCULATED_FRESH_HERO_OWNER_BASELINE": {
+    "status": "IMPLEMENTED_LIMITED_SEEDED_BASELINE; STATIC_CONTRACT_AND_NATIVE_OUTPUT_AGREEMENT",
+    "primary_evidence": "evidence/product-iteration-922.json",
+    "missing_contract": "Recover the selected hero_items.inv first-fill parser, probability, quantity and level gates so the runnable session can calculate a current owner instead of injecting captured money or using a saved wallet.",
+    "uncertainty_reduced": "Closed selected first-fill calculation: integer columns, inclusive level gate, empty-owner regeneration decision, fixed quantity, CRT random draws/consumption and comparison under observed PC24 mode. Refuted the probability-one certainty shortcut and implemented the rejecting endpoint. Explicit seed1 output matches two stable native owner snapshots, but native RNG input/call causality is not proven. Farewell command/quest effects remain separate unresolved links.",
+    "new_behavior": "L1_3/Kotar startup constructs a resource-calculated current-owner model using explicit PORT_ONLY seed1 and zero-reset bootstrap. Recovered CRT draws are consumed by regeneration and row chance, and the after-fill seed is retained. Money/reference counts remain independent of selected saved wallets. The model is discarded on manual destination/saved-area switches.",
+    "limits": [
+      "Native startup RNG seed/consumption history and initializer-entry precision; seed1 is PORT_ONLY",
+      "existing-owner regeneration evolution and item modifiers",
+      "equipment, spending, loot and trade",
+      "terminal farewell CScript state/item/quest integration",
+      "quest-manager drain and persistence",
+      "native startup ordering and visible-player identity"
+    ],
+    "native_precision": [
+      {
+        "thread_id": 26260,
+        "pid": 6580,
+        "flags_requested": "0x10008",
+        "context_size": 716,
+        "context_written": false,
+        "suspend_previous_count": 0,
+        "control_word": "0x7f",
+        "precision_bits": "0x0",
+        "rounding_bits": "0x0",
+        "resume_previous_count": 1,
+        "resume_verified": true
+      }
+    ],
+    "verification": "289 full-suite tests OK; nine focused regressions; two native current-owner output matches, not RNG input parity; exhaustive PC24 endpoint; actual Tk surface smoke; four exit0/verified/hash-unchanged/cleanup-verified disposable queries.",
+    "next": "Use the calculated current owner to integrate the supported Kotar farewell state-write and mode-zero QST_1_0_51 item-grant subset through CScript, reusing existing contracts. Identify remaining quest-command transaction/drain boundaries before declaring the farewell completed. Do not repeat baseline/provider/geometry confirmations or route through the captured-clear shortcut as calculated execution."
   }
 }

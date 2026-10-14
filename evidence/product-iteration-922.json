@@ -1,0 +1,179 @@
+{
+  "iteration": 922,
+  "title": "Calculated resource-backed fresh Hero current-owner first fill",
+  "status": "IMPLEMENTED_LIMITED_BASELINE_INITIALIZATION; NATIVE_OUTPUT_MATCHED; QUEST_EXECUTION_UNRESOLVED",
+  "missing_gameplay_contract": "Recover the selected hero_items.inv first-fill parser, probability, quantity and level gates so the runnable session can calculate a current owner instead of injecting captured money or using a saved wallet.",
+  "why_this_investigation": "Four dependent read-only disposable-project queries close the selected parser/helper links. One bounded no-reply startup observation reads the exact world-level scalar and independent current-item output. These are inputs and outputs of the missing initializer, not adjacent class/vtable or name inventories.",
+  "reused_not_new": [
+    "Iteration921 fresh-Hero producer and return-to-actor+0x10 handoff, FUN_140489EC loader and packaged hero_items.inv resource.",
+    "Iterations866/893 XOR-AA technical-name crosswalk; Iteration920 item kind/flags/stack-limit prefix; existing native owner-count/reference accumulation contract.",
+    "Iteration885 owner/registry observation topology and Iteration852 proven screenshot-content-gated startup input route. Existing quest/item command and pending-record contracts are not newly recovered."
+  ],
+  "new_contracts": {
+    "module": "Server.dll",
+    "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+    "parser": "FUN_14047784: row+0 key, +4 chance percent, +8/+0x0c minimum/maximum quantity, +0x10/+0x14 minimum/maximum level. Authored five-column order is min_level,max_level,chance_percent,min_qty,max_qty. The implementation supports integer tokens only; fractional conversion is not claimed.",
+    "headers": "level_offset -> manager+0x44; regenerate_chance percent -> manager+0x40 via 0.01; chance_decrease -> +0x38 and quantity_decrease -> +0x3c. FUN_140471CC resets the latter three to 1.0 and offset to 0. Decrease/regeneration state evolution is not implemented.",
+    "fresh_gate": "FUN_140489EC returns an existing nonempty owner when regeneration fails; an empty owner still proceeds to first fill. Effective level is signed world+0x26c4 plus one; inclusive lower/upper row bounds both include level_offset.",
+    "probability": "FUN_14006288 handles p<=0 without a draw and p>1 without a draw; otherwise rand()*f32[0x1408D7C4] < p. Factor bytes00010038. CRT rand at0x1406C09F updates the TLS seed with0x343FD/0x269EC3, then returns(seed>>16)&0x7FFF. Under observed x87 CW0x007F (24-bit, nearest), fmuls rounds draw32767 product to1.0: p=1 rejects that draw. No intervening f32 store is necessary for precision-control rounding.",
+    "quantity": "FUN_140061E4 returns the minimum when maximum<=minimum before calling rand. General non-degenerate range scaling/rounding remains unsupported, not inferred from the decompiler.",
+    "selected_result": "Packaged MON_1_0_1 row[1,100,100,1000,1000] passes the level gate for world scalars0..99. With explicit seed1 it calculates kind18/reference812/amount1000/flags0xC0000000/cap100000000; admission is not unconditional. Seed0xDD4F2AD6 on the real header/row yields an empty owner because the row draw is32767. No captured count, owner handle or item bytes enter the calculation.",
+    "zero_reset_limit": "Existing0x1402FE0C writes zero to world+0x26c4 on its reset branch. The viewer selects a PORT_ONLY zero-reset bootstrap and seed1. The native post-load scalar1 is not proof of initializer-entry input; both values pass the level gate. Native RNG input history and initializer-entry precision remain unknown.",
+    "native_precision": {
+      "samples": [
+        {
+          "thread_id": 26260,
+          "pid": 6580,
+          "flags_requested": "0x10008",
+          "context_size": 716,
+          "context_written": false,
+          "suspend_previous_count": 0,
+          "control_word": "0x7f",
+          "precision_bits": "0x0",
+          "rounding_bits": "0x0",
+          "resume_previous_count": 1,
+          "resume_verified": true
+        }
+      ],
+      "observation": "Owned main WOW64 thread after initial gameplay loading; not initializer-entry control-word evidence.",
+      "hypothesis_refuted": "The initial claim that probability1 admits every draw was false. The guard requiring >=53-bit precision failed after the successful context read; this is retained as a refutation, not a tooling failure.",
+      "supported_mode": "24-bit nearest, CW0x007F; other precision modes and the complete pre-load timeline are unsupported."
+    }
+  },
+  "native_observation": {
+    "route": [
+      "DRAG@768:147",
+      "DRAG@847:724"
+    ],
+    "replies_sent": 0,
+    "actual_UI_state": "Initial Kotar greeting and Я слушаю reply directly inspected in gameplay.png.",
+    "samples": 2,
+    "world_level_signed": 1,
+    "effective_level": 2,
+    "stable": true,
+    "Hero_actor_key": 22,
+    "current_owner_key": 39,
+    "item_registry_index": 63,
+    "item": {
+      "kind": 18,
+      "reference": 812,
+      "amount": 1000,
+      "cap": 100000000
+    },
+    "limits": "Read-only post-load snapshots, not an instrumented initializer/item-writer call. The actor/owner identity topology is reused; its addresses and handles are not port constants."
+  },
+  "uncertainty_actually_reduced": "Closed selected first-fill calculation: integer columns, inclusive level gate, empty-owner regeneration decision, fixed quantity, CRT random draws/consumption and comparison under observed PC24 mode. Refuted the probability-one certainty shortcut and implemented the rejecting endpoint. Explicit seed1 output matches two stable native owner snapshots, but native RNG input/call causality is not proven. Farewell command/quest effects remain separate unresolved links.",
+  "integration": {
+    "production_files": [
+      "replay/inventory.py",
+      "replay/input_play.py",
+      "replay/inv_reader.py"
+    ],
+    "new_executable_behavior": "L1_3/Kotar startup constructs a resource-calculated current-owner model using explicit PORT_ONLY seed1 and zero-reset bootstrap. Recovered CRT draws are consumed by regeneration and row chance, and the after-fill seed is retained. Money/reference counts remain independent of selected saved wallets. The model is discarded on manual destination/saved-area switches.",
+    "scope": "Selected single-row money first fill, seeded probability and fixed/reversed quantity endpoints under observed PC24 mode. Fractional syntax, general non-degenerate quantity ranges, multi-row fill and other item kinds fail explicitly. No item action, fake grant or quest completion.",
+    "new_playable_inventory_actions": false,
+    "new_quest_execution": false,
+    "visual_limit": "The visible calculated balance is a surface smoke of the integrated model; slot art remains a PORT_ONLY preview and is not counted as restored gameplay interaction.",
+    "remaining_limits": [
+      "Native startup RNG seed/consumption history and initializer-entry precision; seed1 is PORT_ONLY",
+      "existing-owner regeneration evolution and item modifiers",
+      "equipment, spending, loot and trade",
+      "terminal farewell CScript state/item/quest integration",
+      "quest-manager drain and persistence",
+      "native startup ordering and visible-player identity"
+    ]
+  },
+  "verification": {
+    "native_and_arithmetic": "python runs/iteration922-world-level/verify.py: PASS. Explicit seed1 outputs match two native snapshots; this is output agreement, not RNG input parity. Exhaustive PC24 comparison admits32767/32768 possible p=1 draws and rejects32767. Real-resource seed0xDD4F2AD6 demonstrates an empty owner. Level scalars-1/0/1/99/100 with seed1 yield0/1000/1000/1000/0 money. All source/copy query integrity checks pass.",
+    "focused_tests": "Nine behavioral regressions pass: inclusive/offset level gates, failed regeneration on an empty owner, cap splitting/counts, probability thresholds and draw consumption, CRT sequence, rejecting p=1 endpoint, fixed/reversed quantity, signed totals and fractional-input rejection.",
+    "viewer": "Actual Tk L1_3 session started, inventory control invoked, displayed calculated1000/one record with fidelity limits, screenshot inspected, exited through its own Quit control. Final resource-syntax guard was exercised on real archives.",
+    "headless_queries": [
+      {
+        "run": "iteration922-inv-parser",
+        "address": "0x14047784",
+        "exit": 0,
+        "verifier": true,
+        "copy_content_unchanged": true,
+        "cleanup_verified": true
+      },
+      {
+        "run": "iteration922-probability",
+        "address": "0x14006288",
+        "exit": 0,
+        "verifier": true,
+        "copy_content_unchanged": true,
+        "cleanup_verified": true
+      },
+      {
+        "run": "iteration922-range",
+        "address": "0x140061E4",
+        "exit": 0,
+        "verifier": true,
+        "copy_content_unchanged": true,
+        "cleanup_verified": true
+      },
+      {
+        "run": "iteration922-parser-defaults",
+        "address": "0x140471CC",
+        "exit": 0,
+        "verifier": true,
+        "copy_content_unchanged": true,
+        "cleanup_verified": true
+      }
+    ],
+    "source_integrity": "All10 source project per-file hashes before each copy match hashes after this invocation's queries. Each disposable copy is content-unchanged and cleanup-verified. Historical pre-861 equality and failed-launch/matcher causes remain UNKNOWN.",
+    "suite_history": "First complete suite:285 tests passed, runner returned1 for missing new-module floor. A subsequent286-test suite passed. After the precision correction and three RNG regressions, final289-test suite passed. Only the new inventory module floor was registered/updated; unrelated stale-floor warnings remain unchanged.",
+    "full_suite": {
+      "command": "python tests/run_all.py",
+      "tests": 289,
+      "result": "OK",
+      "wall_seconds": 218.16,
+      "existing_unrelated_stale_floor_warnings": [
+        "test_save_corpus.py",
+        "test_travel.py"
+      ]
+    }
+  },
+  "safety_cleanup": {
+    "runtime": "PID23516 was the verified disposable GoldenLand process. ReadProcessMemory/OpenProcess read-only access; no debugger, breakpoint or memory write. Owned runtime exited; observation remaining_processes=[].",
+    "harness_manifest": "runs/20261014T062107.797898Z-input-4925d6bb/manifest.json",
+    "hkcu_restored": true,
+    "hkcu_restore_errors": [],
+    "disposable_reset_after": true,
+    "cleanup_errors": [],
+    "game_artifacts": [],
+    "headless": "No matching unique-copy processes remain according to all four query manifests. Existing MCP backend was not terminated or opened through these copied projects.",
+    "external_effect_limit": "The harness records successful HKCU restoration and disposable reset, not a complete Procmon census of incidental external OS effects. No protected-input write was intentionally performed.",
+    "precision_probe": {
+      "source": "runs\\iteration922-probability-precision\\observation.json",
+      "harness": {
+        "run": "C:\\re\\zlato2re\\runs\\20261014T064333.439735Z-input-f6ac663f",
+        "status": "FAILED",
+        "result": null,
+        "error": "RuntimeError: native precision is insufficient for the proposed p=1 certainty proof"
+      },
+      "remaining_processes": [],
+      "thread_suspend_resume_verified": true,
+      "context_written": false,
+      "hkcu_restored": true,
+      "disposable_reset_after": true,
+      "cleanup_errors": [],
+      "hkcu_restore_errors": [],
+      "game_artifacts": []
+    }
+  },
+  "artifacts": [
+    "runs/iteration922-world-level/observe.py",
+    "runs/iteration922-world-level/observation.json",
+    "runs/iteration922-world-level/verify.py",
+    "runs/iteration922-world-level/verification.json",
+    "runs/iteration922-world-level/gameplay.png",
+    "runs/iteration922-viewer-smoke/viewer.png",
+    "runs/iteration922-viewer-smoke/result.json",
+    "Each runs/iteration922-{inv-parser,probability,range,parser-defaults}/run-manifest.json retains exact normalized argv/cwd, exit/verifier checkpoints and separate captured console/stderr/Ghidra/script logs.",
+    "runs/iteration922-probability-precision/observe.py",
+    "runs/iteration922-probability-precision/observation.json",
+    "runs/iteration922-probability-precision/gameplay.png"
+  ],
+  "next": "Use the calculated current owner to integrate the supported Kotar farewell state-write and mode-zero QST_1_0_51 item-grant subset through CScript, reusing existing contracts. Identify remaining quest-command transaction/drain boundaries before declaring the farewell completed. Do not repeat baseline/provider/geometry confirmations or route through the captured-clear shortcut as calculated execution."
+}
