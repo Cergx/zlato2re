@@ -1,0 +1,50 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 907,
+  "title": "Separate saved-instance LIFE restoration from fresh actor seeding",
+  "status": "SAVED_TYPE2_CURRENT_LIFE_RESTORE_PATH_RECONCILED; NO_GAMEPLAY_IMPLEMENTATION",
+  "milestone": "Use the live current-instance actor-state route to determine whether RL_5 saved type-2 actor LIFE is restored from BT_ENTS state or overwritten by the fresh-object seed, and relate that current field to the already recovered event consumer without inferring combat inputs.",
+  "missing_gameplay_contract": "For the saved RL_5 actor-state route, does a type-2 object's current LIFE come from its persisted per-level BT_ENTS record or from the fresh-object provider/key seed, and how is the restored object key connected to subsequent LIFE-state consumers?",
+  "why_the_investigation_can_resolve_it": "The previously traced top-level save reader, per-level BT_ENTS reader, type-2 serializer/restore pair, fresh-object seed call path, and event LIFE consumer cover both candidate routes. Reconciling those exact entry points can distinguish saved-state restoration from new-object initialization without treating template HP, actor coordinates, or an unobserved event amount as current LIFE.",
+  "uncertainty_reduced": [
+    "The saved load route FUN_1403210c resolves BT_INFO's saved area key and calls FUN_140325fc for the matching BT_PNAME record. That reader consumes BT_RGINF then BT_ENTS; for each typed record it creates an object, obtains a per-level allocator index, passes the index to the object's restore vtable slot +4, then registers the object in the indexed world actor store. For the observed slot1 save, the resolved area key is RL_5.",
+    "The type-2 BT_ENTS restore callback FUN_1401e758 invokes FUN_14021658(this,index,2), which writes the allocator index to actor+0x04, and restores the type-2 serialized member sequence that includes actor+0x14fc. Independent serializer/restore evidence identifies +0x14fc as the persisted current-LIFE field. The saved BT_ENTS route therefore supplies restored current state; the BT_INFO-to-BT_PNAME/BT_ENTS path is not the fresh-object parser call site.",
+    "The distinct fresh-object parser caller FUN_140315f4 parses a name record, creates and registers the new object, calls FUN_14005e78, then calls FUN_14017528 under the local (actor+0x14 & 2) gate. FUN_14017528 writes current LIFE using FUN_1400c304(provider,key)+999. This is evidence for fresh-object initialization at that parser path, not a rule to overwrite persisted LIFE during the BT_ENTS restore path. The provider semantics remain opaque.",
+    "The current-instance consumer FUN_1401ccac has an event[2]&0x400 path that computes current LIFE at +0x14fc minus event[3] and submits it to FUN_14019674. This closes the field identity through persistence and into one guarded state-change consumer; it does not provide an event producer-to-current-slot3 runtime join or a general combat formula."
+  ],
+  "method": {
+    "kind": "Evidence reconciliation across prior bounded Ghidra decompilations, exact save-area parsing, and same-session identity evidence; no new query or runtime experiment",
+    "sources": [
+      "evidence/host-reassembly-buffer-20261003.json: iteration high-water advanced to 907; state lesson max/count remain 133/132 because no lesson was added.",
+      "evidence/server-module-save-writer-20261003.json: BT_ENTS object-specific serializer/restore contract",
+      "evidence/product-iteration-810.json: type-2 serializer/restore fields including +0x14fc",
+      "evidence/product-iteration-811.json: +0x14fc current LIFE identity, setter, and persistence pair",
+      "evidence/product-iteration-894.json: separate fresh-object seed caller and provider/key formula",
+      "evidence/product-iteration-820.json: current-LIFE event consumer",
+      "evidence/product-iteration-858.json: same-session slot1 RL_5 Client ID3 to Server actor key3 baseline"
+    ],
+    "input_binary_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+    "scope": "Existing evidence only. Iteration894 disposable query manifests/logs and Iterations810/830/832 query artifacts are cited directly; no new Ghidra invocation, native process, input, debugger, or instrumentation was used."
+  },
+  "new_executable_gameplay_behavior": [],
+  "production_changes": false,
+  "verification": {
+    "crosscheck": "Read the cited product records and exact source excerpts for the per-level reader, allocator-to-restore handoff, type-2 serialized member identity, fresh-object seed callsite, and LIFE consumer. Their contracts distinguish the saved BT_ENTS callback route from the FUN_140315f4 fresh-object parser route.",
+    "positive_controls": [
+      "Slot1 saved area key RL_5 is recorded by product-iteration-830, with the exact BT_INFO-to-FUN_140325fc call path.",
+      "The per-level type-2 restore callback is recorded by product-iteration-832 as receiving the allocator-supplied index and writing that index to actor+0x04.",
+      "The type-2 serializer/restore pair records +0x14fc as a serialized direct scalar; product-iteration-811 independently names it LIFE and ties it to serializer and restore sites.",
+      "Product-iteration-894 retains a separate fresh-object creation caller and explicitly warns not to apply its seed over saved/current actor state without the restore join.",
+      "Product-iteration-820 records the event-flag-gated subtraction from receiver current LIFE, not a general damage rule."
+    ],
+    "validation": "Evidence/state validator run before commit; no production code changed, so no behavioral smoke test or gameplay test is claimed.",
+    "runtime_cleanup": "No native runtime, debugger, breakpoint, Ghidra headless process, or disposable copy was started in this milestone; no owned process or instrumentation required cleanup."
+  },
+  "remaining_limits": [
+    "The slot1 runtime key3 actor identity from Iteration858 is not joined to a particular BT_ENTS record or allocator index in the save bytes. The restored-instance field contract is recovered, but this milestone does not decode slot1's actor record or calculate its saved LIFE.",
+    "FUN_1400c304 and other seed-provider outputs remain semantically unresolved; the +999 arithmetic operand is not a current saved-LIFE value or a template-HP substitute.",
+    "The type-2 LIFE consumer is only event-gated. Event generation, event[3] computation, actual delivery to key3, runtime LIFE transition, death, and combat side effects remain unresolved.",
+    "The replay build still lacks an integrated per-level type-2 BT_ENTS object restore/runtime actor state. No production behavior was added because the saved record-to-live actor join and executable consumer are not yet implemented."
+  ],
+  "next": "Iteration908 — Pivot from static combat event/source speculation to the runnable save/load spine: decode the exact type-2 BT_ENTS record framing and serialized +0x14fc field from a configured disposable save, preserve unsupported record types losslessly, and integrate current-LIFE restoration only for typed records whose serializer layout is proven. Do not identify a record as slot1 key3 without a byte-to-allocator/runtime identity join; do not apply the fresh-object +999 seed to restored actors."
+}

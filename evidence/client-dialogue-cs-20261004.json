@@ -16222,5 +16222,14 @@
       "runs/iteration906-host-type3-receive/query-script.log"
     ],
     "NEXT": "Iteration907 pivots to current-instance actor state initialization/accessors and the known LIFE/state-change consumer, reusing the captured key3 identity and Iteration895 event evidence; no coordinate-field scan without connected dataflow."
+  },
+  "ITERATION907_CURRENT_INSTANCE_LIFE_RESTORE": {
+    "MISSING_GAMEPLAY_CONTRACT": "For saved RL_5 type-2 actors, does current LIFE come from the per-level BT_ENTS record or the fresh-object seed, and how is the restored key handed to state consumers?",
+    "RECOVERED_CONTRACT": "FUN_1403210c resolves BT_INFO area key RL_5 and calls FUN_140325fc for the named BT_PNAME record. Its BT_ENTS loop creates each typed object, obtains an allocator index, passes it to restore vtable +4, and registers the object. Type-2 FUN_1401e758 calls FUN_14021658(this,index,2), setting actor+0x04, and restores serialized members including the persisted LIFE field +0x14fc. This is distinct from FUN_140315f4's fresh-object name-record path, which calls FUN_14017528 under its local type gate; that seed uses provider/key+999 and must not be applied over restored LIFE.",
+    "UNCERTAINTY_REDUCED": "Saved type-2 per-level restoration supplies current LIFE and actor key from the serialized record/index route; the fresh-object +999 seed is a separate parser path. The known event consumer subtracts event[3] from current LIFE only under event[2]&0x400, but producer delivery and actual key3 delta remain unproven.",
+    "NO_NEW_GAMEPLAY_BEHAVIOR": true,
+    "LIMIT": "The slot1 BT_ENTS bytes have not been decoded and joined to runtime key3, so this does not calculate slot1 actor LIFE. No combat event, transition, or production code was exercised.",
+    "EVIDENCE": "evidence/product-iteration-907.json; reuses product-iteration-830/832/810/811/894/820/858 and server-module-save-writer-20261003.json.",
+    "NEXT": "Iteration908: implement a lossless, serializer-grounded type-2 BT_ENTS current-LIFE restore slice in the runnable save/load path; do not claim the slot1 runtime key3 join until proven."
   }
 }
