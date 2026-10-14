@@ -1,0 +1,59 @@
+{
+  "iteration": 918,
+  "title": "Client geometry-method vtable ownership and constructor confirmation",
+  "status": "PARTIAL_STATIC_CONTRACT",
+  "missing_gameplay_contract": "Does the exact L3_1_T38_transfer TDSC/resource entry produce or reference the Client selector-0x20 object whose geometry slot points to FUN_120391F0?",
+  "why_this_investigation": "Current NEXT requested xrefs for Client 0x120391F0 and its vtable owner. Xrefs and a direct vtable memory read can establish method ownership; constructor/factory references may constrain the class/resource path.",
+  "observed_results": {
+    "ghidra_program": "Client.dll, image base 0x12000000; Ghidra metadata path /G:/ws/zlato2re/runtime/disposable/base/game/Client.dll",
+    "local_binary": {
+      "path": "runtime/disposable/base/game/Client.dll",
+      "size": 1331200,
+      "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+      "status": "matches charter pin; the Ghidra backing file itself was not separately re-hashed in this invocation"
+    },
+    "xrefs_to_geometry_method": "get_xrefs_to(0x120391F0) reports data xref from 0x12125D14.",
+    "vtable": {
+      "base": "0x12125D08",
+      "memory_read_length": 32,
+      "memory_read_hex": "587d0312948d031290910312f091031244920312d8950312646f6f725f6f7065",
+      "entries": {
+        "+0x00": "0x12037D58",
+        "+0x04": "0x12038D94",
+        "+0x08": "0x12039190",
+        "+0x0C": "0x120391F0",
+        "+0x10": "0x12039244",
+        "+0x14": "0x120395D8"
+      }
+    },
+    "constructor": {
+      "function": "FUN_12039410",
+      "xref_to_vtable": "0x120394E8 [DATA]",
+      "decompile_summary": "Installs PTR_LAB_12125D08 as the instance vptr and resolves door_open_ssh and door_close_ssh resources with FUN_120C01E4.",
+      "caller": "FUN_120C1EF8 @ 0x120C1EF8"
+    },
+    "function_definition": "get_function_by_address(0x120391F0) reports no function found; the address is directly confirmed as a vtable entry, not a defined Ghidra function in this project."
+  },
+  "reuse_not_new": {
+    "evidence/product-iteration-844.json": "Already establishes generic geometry caller FUN_120C8E68 at 0x120C91C2, indirect slot+0x0C call, argument context+0x3F8, and cell-like placement inputs from context+0x18/+0x1C. This invocation did not rediscover or extend that caller dataflow.",
+    "evidence/product-iteration-873.json": "Already documents selector-0x20 constructor/vtable family. Iteration918 adds direct memory/xref confirmation and constructor resource evidence only.",
+    "evidence/product-iteration-917.json": "Already ties L3_1_T38_transfer to TDSC row ordinal29/36, resource index38, and trigger_38.csx (header 88x88), without live object identity."
+  },
+  "uncertainty_reduced": "The Client method at 0x120391F0 is the +0x0C virtual entry of vtable 0x12125D08, installed by constructor FUN_12039410, which requests door open/close resources and is reached through FUN_120C1EF8.",
+  "remaining_limits": [
+    "No direct dataflow joins L3_1_T38_transfer, TDSC ordinal29/resource38, or trigger_38.csx to an instance created by FUN_12039410.",
+    "The door resource names do not establish a particular level record or transition identity.",
+    "No screen/camera transform, travel activation, destination/entry, actor handoff, or gameplay implementation is supported."
+  ],
+  "execution_and_cleanup": {
+    "game_or_dxwnd_launched": false,
+    "debugger_or_instrumentation_used": false,
+    "ghidra_project_saved": false,
+    "source_or_runtime_files_modified": false,
+    "owned_processes_to_clean": [],
+    "cleanup_errors": []
+  },
+  "run_artifact": "runs/iteration918-client-door-vtable/analysis.json",
+  "central_evidence_key": "evidence/host-reassembly-buffer-20261003.json#ITERATION918_CLIENT_DOOR_VTABLE_OWNER",
+  "next": "Iteration919 will use a different producer/registration route: structurally parse the exact L3_1 BLK_DOOR/TDSC fields and trace host-to-Client selector-0x20 admission input to the constructor/resource lookup. If no exact key/dataflow joins in the bounded pass, stop this branch and pivot to an implementation-grounded gameplay contract rather than repeat vtable or screenshot-gate work."
+}
