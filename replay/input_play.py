@@ -587,7 +587,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                   'command handoff, mixing, and spatial parameters remain '
                   'unresolved. The 0x3583 branch calculates its state write, '
                   'item grant, dated quest registration and close prefix. '
-                  'Generation is seeded from the active native anchor. Full '
+                  'Normal-page and close headers are calculated; only the initial '
+                  'generation is seeded from a native checkpoint. Full '
                   'wire/pause timing, completion invocation and persistence '
                   'remain unsupported.'),
             wraplength=max(260, frame_width))
@@ -1601,10 +1602,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             calculated, dialogue_anchor_records)
         if required_index is not None and anchor['viewer_index'] != required_index:
             raise ValueError('calculated page matched an unexpected native checkpoint')
-        result = presentation.receive(anchor['record'], lambda _record: page)
+        delivery = state['dialogue_delivery']
+        if (delivery is None or presentation.closed
+                or delivery.generation != presentation.cached_id):
+            raise ValueError('calculated page lacks a synchronized active dialogue')
+        next_delivery, header = delivery.page(page['keys'][0], page['keys'][1:])
+        result = presentation.receive(header, lambda _record: page)
         if result != 'DISPLAYED':
-            raise ValueError('viewer cache rejected the calculated native anchor')
-        state['dialogue_delivery'] = DialogueDelivery(presentation.cached_id, True)
+            raise ValueError('viewer cache rejected the calculated dialogue header')
+        state['dialogue_delivery'] = next_delivery
         state['dialogue_index'] = anchor['viewer_index']
         state['dialogue_page_kind'] = 'calculated'
         state['dialogue_page'] = page

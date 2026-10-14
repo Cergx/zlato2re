@@ -1,4 +1,4 @@
-"""Admitted close transitions, including generation wrap and inactive reuse."""
+"""Admitted normal/close lifecycle, including wrap and inactive reuse."""
 from pathlib import Path
 import sys
 import unittest
@@ -33,6 +33,38 @@ class TestDialogueDelivery(unittest.TestCase):
         with self.assertRaises(ValueError):
             released.close()
         self.assertEqual(released,DialogueDelivery(124,False))
+
+    def test_consecutive_pages_replace_phrase_and_reply_count(self):
+        import struct
+        delivery=DialogueDelivery(1,True)
+        presentation=DialoguePresentation(1,content={'phrase':99})
+        for generation,phrase,replies in ((2,43,(11,12)),(3,44,(13,)),(4,45,())):
+            delivery,header=delivery.page(phrase,replies)
+            self.assertEqual(struct.unpack('<III',header),(generation,phrase,len(replies)))
+            self.assertEqual(presentation.receive(
+                header,lambda raw: {'phrase':struct.unpack_from('<I',raw,4)[0]}),'DISPLAYED')
+            self.assertEqual(presentation.content,{'phrase':phrase})
+            self.assertEqual((presentation.cached_id,presentation.mirror_id),(generation,generation))
+            self.assertTrue(delivery.active)
+
+    def test_normal_page_preserves_uint32_word_at_generation_wrap(self):
+        import struct
+        delivery,header=DialogueDelivery(0xffffffff,True).page(0xffff1234,(0xffffffff,))
+        self.assertEqual(struct.unpack('<III',header),(0,0xffff1234,1))
+        self.assertEqual(delivery,DialogueDelivery(0,True))
+
+    def test_zero_zero_normal_output_clears_display_without_releasing_context(self):
+        delivery,header=DialogueDelivery(2,True).page(0,())
+        presentation=DialoguePresentation(2,content={'phrase':1})
+        self.assertEqual(presentation.receive(header,lambda _:self.fail('lookup')),'CLEARED')
+        self.assertTrue(presentation.closed)
+        self.assertTrue(delivery.active)
+
+    def test_inactive_context_cannot_publish_a_normal_page(self):
+        delivery=DialogueDelivery(8,False)
+        with self.assertRaises(ValueError):
+            delivery.page(1,(2,))
+        self.assertEqual(delivery,DialogueDelivery(8,False))
 
 
 if __name__=='__main__':

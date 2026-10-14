@@ -1,0 +1,67 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 932,
+  "title": "Resource-calculated normal Kotar output replaces captured presentation headers",
+  "status": "IMPLEMENTED_NATIVE_BACKED_NORMAL_PREFIX_GENERATION; INITIAL_ADMISSION_ROW_BINDINGS_FULL_WIRE_OPEN",
+  "missing_gameplay_contract": "How D_Say/D_Answer build ordered normal output and reset it across consecutive admitted replies, so calculated resource output can advance the actual viewer without sending captured record bytes or IDs.",
+  "method": "Reuse931 prepare-before-VM increment, linked-list header/count and non-close cleanup; recover only the D_Say-to-reset/append link with the full retained mapped Server instructions and one hardened disposable read-only43D44 query. Execute the actual admitted reply/prepare/Say/Answer/list bodies with controlled ABI boundaries. Compare real packaged graph outputs with independent native captures, then drive actual Tk controls with non-initial anchor IDs deliberately poisoned.",
+  "new_executable_behavior": [
+    "DialogueDelivery.page calculates the next uint32 generation and three-word phrase/count prefix from compiled CScript output, retaining active context.",
+    "receive_calculated_kotar_page sends that calculated header to the actual presentation receiver and retains calculated delivery state; it no longer sends anchor.record or reseeds from a matched normal-page record ID.",
+    "The existing real Kotar choice chain now displays five calculated normal pages with IDs2..6 and existing close7 even when every non-initial anchor ID is poisoned. Existing farewell inventory/quest/dated-diary effects remain intact; those effects are not claimed as newly restored here."
+  ],
+  "recovered_contracts": {
+    "new_link": "D_Say01000004 registered handler1403FC10 calls14043D44 with its staged raw word after accepted argument/active-script gates. 43D44 calls431D4 to reset prior output nodes, clears auxiliary block1BC..2BC and inserts the phrase via43CF8. D_Answer1403FC9C appends via43CF8.",
+    "raw_words_and_order": "43CF8 allocates8-byte next/payload nodes; payload+4 is copied as raw uint32. Tail append preserves order and duplicates. High raw-word ABI inputs are preserved, but arbitrary CScript high numeric literal coercion was not exercised.",
+    "reused_not_new": "931 already established43220 active generation increment before VM,43E8C list count, phrase=head payload/count=nodecount-1, following payload copies, and non-close431D4 cleanup retaining active script. Those facts were reused, not counted as new discoveries.",
+    "empty_not_close": "An explicit zero phrase/zero replies normal output clears Client presentation while Server context remains active and native return remains1. No inference of D_Close from prefix alone."
+  },
+  "verification": {
+    "native_command": "python runs/iteration932-page-production/native_pages.py",
+    "native_outputs": 10,
+    "native_boundaries": "Actual1402C6A4/43A74/43220/D_Say/D_Answer/43D44/43CF8/43E8C/431D4 bodies. Controlled VM dispatch, numeric provider, accepted scalar argument gate, heap allocator/free and auxiliary resource boundary; synthetic admitted client22, actor=-1. Not live game execution or actor/aux wire parity.",
+    "cases": "Five consecutive Kotar shapes; stale-list reset and shrinking counts; duplicate ordered replies; uint32 generation wrap; staged raw-word edge; zero/zero active output. All allocated nodes freed and list heads zero after each native reply.",
+    "negative_controls": "Native D_Say reset-call suppression leaves stale words/count (RED). Native generation-increment suppression leaves ID unchanged (RED). UC patches restored/read back; separate final positive executions GREEN.",
+    "differential_command": "python runs/iteration932-page-production/verify_pages.py",
+    "native_port_comparisons": 10,
+    "real_resource_chain": "Packaged l1_3 compiled graph:3551->31AD->31B4->31B7->31C9->3583. Calculated normal headers [2,31A7,2],[3,31B3,2],[4,0052,2],[5,2A75,1],[6,31CA,1] match first12 bytes of five independent retained native records; terminal existing close is[7,0,0]. Native records are comparison oracles in this verification, not normal-header construction inputs.",
+    "actual_gui": "Actual --play l1_3 controls, not installed post-state. All six non-initial anchor IDs replaced with ABCDEF01..ABCDEF06, preserving native keys/row evidence; calculated normal IDs remained2..6, close7. Final context released, item1019 amount1, money812 amount1000, MainQuest1, pending notifications0 and dated road diary key482 intact. Normal-page2/farewell/journal screenshots visually inspected. Own Quit returned successfully; temporary driver archived as raw evidence.",
+    "focused_tests": "7 delivery tests and12 CScript tests OK; four additional semantic regressions cover consecutive changing counts/content, normal wrap/raw word, zero/zero active context, and inactive publishing rejection.",
+    "full_suite": "python tests/run_all.py:318 tests OK, exit0; preexisting save-corpus/travel floor advisories preserved.",
+    "headless_query": "runs/iteration932-say-output/run-manifest.json:43D44, exit0, verifier true,15474 output bytes; logs and exact argv retained before post-query bookkeeping. Disposable project per-file hashes unchanged. Later source per-file hashes also exactly match the manifest baseline; unique-copy process/lock cleanup verified."
+  },
+  "unsuccessful_work_and_pivot": "Two initial oracle attempts reused one rewritten instruction thunk address and repeated the first page although generation advanced. The second measurement/handler trace is retained in native-pages-stale-thunk.json, NOT accepted native behavior evidence. Changed method to distinct instruction addresses for each thunk in the same UC/context; all consecutive shapes pass. Stale Unicorn translated instructions are the supported explanation for the harness discrepancy, not a game-contract claim. No repeated headless-launch failure or new tooling-recovery milestone.",
+  "limits": [
+    "One initial admitted native checkpoint still supplies generation/context bootstrap. No recovered native constructor or actor/client admission.",
+    "Native anchors still constrain unique known phrase/reply sets, visible/selectable row binding and captured player-name substitution. No unrestricted dialogue selection/callback parity.",
+    "Only a three-word presentation prefix is produced. Reply payload/actor/auxiliary/audio serialization, full Type12 wire and host/pause timing remain unimplemented.",
+    "Raw high words were staged ABI inputs; arbitrary numeric literal conversion is not proven. Existing CScript subset limits remain.",
+    "Actor identity/art, seed1 inventory bootstrap, PORT_ONLY world/HUD/audio, natural travel/Ivlis invocation,04000005 lifecycle, combat and persistence remain separate limits. This is not full-game completion."
+  ],
+  "cleanup": "runs/iteration932-page-production/cleanup.json retains source after hashes; headless manifest verifies disposable hashes/locks/process cleanup. No GoldenLand/DXWnd/live debugger/instrumentation launched. Original project and MCP backend preserved; no speculative historical861 rollback or new claim about its unknown causes. GUI returned through own Quit; temporary driver removed from .tmp and retained as raw run source. Unrelated work excluded from scoped commit.",
+  "artifacts": [
+    "runs/iteration932-page-production/native_pages.py",
+    "runs/iteration932-page-production/native-pages.json",
+    "runs/iteration932-page-production/native-pages-stale-thunk.json",
+    "runs/iteration932-page-production/verify_pages.py",
+    "runs/iteration932-page-production/verification.json",
+    "runs/iteration932-page-production/gui/gui-smoke.json",
+    "runs/iteration932-page-production/gui/observing-smoke-source.txt",
+    "runs/iteration932-page-production/cleanup.json",
+    "runs/iteration932-say-output/run-manifest.json",
+    "runs/iteration932-say-output/query-console.log"
+  ],
+  "next": "Iteration933: recover the admitted initial script/LastPhrase/LastAnswer/generation entry links and replace captured initial Kotar content with compiled-resource output; reuse established normal/close behavior, retaining unclosed admission/row limits rather than inventing defaults.",
+  "artifact_sha256": {
+    "runs/iteration932-page-production/native_pages.py": "1a684f6ae0bc4d54510316533593d5e03c6d762a3ce79f842d95d93a3c3ba124",
+    "runs/iteration932-page-production/native-pages.json": "25894b3fc7e6ae1d89c842c935d7dd8c40ab7401cf0152fe326a047bb784cf72",
+    "runs/iteration932-page-production/native-pages-stale-thunk.json": "a4fa3e5b65e70252b3de2352eb76731bf71d5a665ef08b7b6b089cfed9ab3080",
+    "runs/iteration932-page-production/verify_pages.py": "ec36bed238f09a80a0ec09409c345541bb7aaa8dd8f11325484182dabffb6248",
+    "runs/iteration932-page-production/verification.json": "b431912c96cbeef207bd2462afd881b87ab8c4d03166edeb0256ac7ca2a5c066",
+    "runs/iteration932-page-production/gui/gui-smoke.json": "7040ca99ac9b01ad84284c2f1f06a5cc86134dd0436099128743ebf84a58c52a",
+    "runs/iteration932-page-production/gui/observing-smoke-source.txt": "9146313a2810f1713a23349db09fafc629c54d63e57d6cc3f62e5f3b282421c8",
+    "runs/iteration932-page-production/cleanup.json": "eb1147304a4946b30be9f94c8ceea846fb6afbfe8d51495804ca667cda0135ef",
+    "runs/iteration932-say-output/run-manifest.json": "d551b974173e99d9a951e8e40a39eed3c3bee0a513d1583aba904152bb7201dc",
+    "runs/iteration932-say-output/query-console.log": "8e682b825cbf84f95f5d5109146e877ac92700f3fabab84ff0b532cbcf8c830d"
+  }
+}

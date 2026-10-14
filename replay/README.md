@@ -567,9 +567,10 @@ supported registration projection described below, without completion semantics.
 Iteration931 replaces local hiding with calculated close delivery through the
 Client presentation cache. The active generation advances modulo2^32, the
 modeled conversation is released, and the three-word `(generation,0,0)` prefix
-clears both cache mirrors and visible dialogue. Generation starts from the
-active native anchor, not a recovered constructor. Full Type12 payload and
-host/pause scheduling remain unknown. Reopening after this handoff is disabled
+clears both cache mirrors and visible dialogue. Iteration932 seeds generation
+only from the initial admitted native checkpoint; subsequent normal pages and
+close advance calculated state. Constructor, full payload and scheduling remain
+unknown. Reopening after this handoff is disabled
 rather than resetting state and granting again. Native item actions, modifiers,
 quest completion and save/load persistence remain unsupported. Seed1/reset0 and
 visible-player identity retain the Iteration922 limits. Verification exercises
@@ -749,9 +750,42 @@ The actual Tk reply chain verifies closed caches, released modeled context,
 retained reference1019/amount1 and the dated road journal.
 
 Only the three-word presentation prefix is produced. Actor/auxiliary fields,
-audio payloads, full wire serialization, admission, normal-page record
-production, native generation initialization and host delivery cadence remain
-unsupported. Earlier native anchors still supply the active generation and row
-binding; seed1 inventory bootstrap, actor art/placement and HUD layout retain
-their existing PORT_ONLY limits. Evidence: `evidence/product-iteration-931.json`.
+audio payloads, full wire serialization, admission, native generation
+initialization and host delivery cadence remain unsupported. The initial native
+checkpoint still supplies the generation/admission seed and known row binding;
+seed1 inventory bootstrap, actor art/placement and HUD layout retain their
+existing PORT_ONLY limits. Evidence: `evidence/product-iteration-931.json`.
+
+## Calculated normal dialogue output (Iteration932)
+
+Calculated Kotar continuations now publish their own
+`(next_generation, phrase_word, reply_count)` prefix through the real Client
+presentation receiver. They no longer send a captured normal-page record or
+reseed generation from each matching anchor. Ordered phrase/reply content comes
+from the packaged CScript evaluator. Native anchors remain independent
+comparisons and explicit limits on known visible/selectable row bindings.
+
+The newly linked `D_Say/01000004/1403FC10` calls `14043D44`, which frees the
+previous output list and inserts the raw phrase word. `D_Answer` appends through
+`14043CF8`; nodes preserve raw uint32 words, duplicates and order. Reused native
+reply preparation increments generation before VM evaluation, copies the first
+word as phrase and sets count to list length minus one. Non-close reply cleanup
+frees nodes without releasing the active script. An explicit zero/zero normal
+output can clear Client presentation while retaining Server context; it is not
+automatically a close.
+
+Ten real Server-byte outputs cover the five calculated Kotar shapes, consecutive
+list reset/count shrink, duplicate replies, generation wrap and raw-word edges.
+VM/numeric/argument-gate/heap/auxiliary boundaries are controlled, not full native
+game execution; arbitrary high numeric literal coercion remains unproven.
+Reset/generation ablations fail independently. The real packaged five-page chain
+matches five retained native prefixes, then the existing close produces ID7.
+The actual Tk controls also complete with every non-initial anchor generation
+poisoned: calculated IDs remain2..6, close7, with the existing item/quest/dated
+journal effects intact. Screenshots were inspected and own Quit completed.
+
+Initial admission/counter construction, full reply payload serialization, native
+callback selection, unrestricted row binding and host timing remain open.
+Evidence: `evidence/product-iteration-932.json`;
+`runs/iteration932-page-production/` and `runs/iteration932-say-output/`.
 
