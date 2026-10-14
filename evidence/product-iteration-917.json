@@ -1,0 +1,52 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 917,
+  "date": "2026-10-14",
+  "title": "L3_1 T38 trigger asset to native resource-index join",
+  "status": "STATIC_RESOURCE_INDEX_JOIN_CONFIRMED; LIVE_OBJECT_AND_SCREEN_MAPPING_UNKNOWN",
+  "missing_gameplay_contract": "Identify the live Client object and hit-test route for the exact L3_1 transition resource L3_1_T38_transfer, including the coordinate space used by its activation rectangle.",
+  "why_this_investigation_can_resolve_it": "The L3_1 exit SEF record joins exactly to one TDSC record. Existing bounded native static evidence describes how the TDSC asset-index field selects a trigger resource descriptor and how Client geometry code consumes the expanded record and descriptor. Decoding the exact packaged trigger_38.csx resolves which dimensioned resource that row names without launching or clicking the game.",
+  "method": "Checked the process list for GoldenLand.exe and dxwnd.exe; neither was present. Did not launch a new game or interact with the desktop. Read configured authoritative levels.pak, parsed the L3_1 exit SEF and exact-closure L3_1 TDSC rows, derived the trigger-resource member from the serialized second u32 using the already-proven native host builder path convention, and decoded that one CSX member with replay.csx.decode. Reused product-iteration-843 and native-client-tdsc-consumers-20260916.json for the bounded static index/geometry contract; no new Ghidra query was needed.",
+  "uncertainty_reduced": [
+    "The active L3_1 edge tg_exit_L3_2.scr names L3_1_T38_transfer and has exactly one TDSC match: parser ordinal 29/36, tuple [5,38,2343,490,17,'L3_1_T38_transfer'].",
+    "The serialized second u32 is 38. Under the already-proven native trigger builder convention, the corresponding packaged member is levels\\pack\\l3_1\\bitmaps\\triggers\\trigger_38.csx. The exact member is 5141 bytes, SHA-256 1f8f2af1e29313b5e41ab0993b7c9ba499d0fc9e0a876f1dcab5aa997a9ab235; exact-closure CSX decode yields header dimensions 88x88.",
+    "The existing static Client contract consumes an expanded TDSC record and a resource descriptor entry selected through its +0x110 field; the rectangle routine combines TDSC +0x108/+0x10C with descriptor +0xB4/+0xB8. This identifies the resource index/path and packaged CSX dimensions, not the rendered object or screen-space point."
+  ],
+  "implementation": {
+    "production_code_changed": false,
+    "permanent_tests_added": false,
+    "executable_gameplay_behavior_added": false,
+    "reason": "The live receiver identity, direct EF_DOOR-to-this-TDSC-row relation, caller rectangle semantics, map-to-screen/camera transform, and equality of native descriptor extents to the CSX 88x88 header remain unproven. Implementing a native hit region or travel action would invent semantics."
+  },
+  "verification": {
+    "process_scan": "automation.goldenctl.process_rows() returned no GoldenLand.exe or dxwnd.exe process. No foreground screenshot was taken.",
+    "reproducible_query": "python runs/iteration917-l3-1-trigger-contract/resolve.py",
+    "run_artifacts": [
+      "runs/iteration917-l3-1-trigger-contract/manifest.json",
+      "runs/iteration917-l3-1-trigger-contract/analysis.json",
+      "runs/iteration917-l3-1-trigger-contract/resolve.py"
+    ],
+    "archive": "Configured authoritative C:\\re\\zlato2game\\Data\\levels.pak was read only; size 402004345, SHA-256 cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614. No protected input was modified.",
+    "parser_checks": "The existing PAK/level/TDSC readers completed; CSX row and offset-table closure checks passed. Exact resource-name join cardinality was one.",
+    "disassembly_attempt": "python tools/pedis.py 0x00405050 60 was rejected because the helper maps Server.dll by default and 0x00405050 is a GoldenLand.exe address. This was a target/module mismatch, not binary evidence; no disassembly claim was taken from it.",
+    "reused_static_evidence": [
+      "evidence/product-iteration-843.json",
+      "evidence/native-goldenland-trigger-descriptor-builder-20260916.json",
+      "evidence/native-client-tdsc-consumers-20260916.json"
+    ],
+    "runtime": "No game launch, click, debugger attachment, breakpoint, or instrumentation. No production-code behavior or test changed."
+  },
+  "remaining_limits": [
+    "The exact live Client/Server object corresponding to L3_1_T38_transfer is not identified; parser ordinal 29 is not asserted to be a runtime object ID.",
+    "No direct EF_DOOR lookup-string-to-this-TDSC-row join is established.",
+    "The native trigger descriptor +0xB4/+0xB8 fields have not been compared against this CSX header's 88x88 dimensions.",
+    "The TDSC +0x108/+0x10C values are not projected to screen pixels; their caller rectangle, camera transform, hover dispatch, WD_LoadArea handoff, destination entry, and actor landing remain unknown.",
+    "The user-reported loaded game was not available by process name at this check; no new runtime attempt was made."
+  ],
+  "next_milestone": "Iteration918 — Use read-only Ghidra xrefs to Client.dll 0x120391F0 and its containing class/vtable to identify the indirect geometry caller and trace its caller-rectangle inputs back toward the TDSC/resource receiver. Do not relaunch the stalled screenshot-gated runner. If static xrefs do not resolve a concrete receiver, pivot to another supported gameplay contract rather than repeat the same search. No screen mapping or travel implementation until direct dataflow supports it.",
+  "state_integrity": {
+    "recorded_at_iteration": 917,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
