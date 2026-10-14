@@ -9,11 +9,11 @@ player coordinates, HUD, dialogue and controls stay in screen space. Exact
 native crop/step/bounds are NOT proven by this control.
 Levels with SEF `scr_inv` entries expose a read-only linked inventory-resource
 preview; this does not establish merchant, ownership, or transaction semantics.
-The save-slot browser reads configured authoritative saves and can load a
-decoded BT_HERO root wallet into the inventory display. “Show saved owner
-items” resolves those saved +0xa8 references through item templates and
-displays template art when present, without restoring the world, assigning
-slots, or claiming native tooltip parity. The viewer never writes native saves.
+The save-slot browser reads configured authoritative saves and can show
+BT_HERO wallet/owner rows. On non-`rl_5` views, a selected exact saved area
+can load into the generic debug mover only after an explicit user-entered
+source-pixel start; it does not restore actor identity, position, or world
+state. The viewer never writes native saves.
 `--smoke` checks only the record-backed l1_3 checkpoints and exits without
 launching GoldenLand. `--play rl_5` runs the native-supported movement corridor
 at scale 1. Left clicks command entity1; the frozen occupancy control enables
@@ -314,6 +314,60 @@ def walk_from_outside_reach(scene, seed, direction='left'):
         if hit is not None:
             return path, hit
     return path, None
+
+def load_saved_scene_for_port(slot, levels_pak, start_pixels,
+                              scripts_pak=None, persons_pak=None):
+    """Load one exact saved BT_INFO area for a user-chosen PORT_ONLY start.
+
+    The save identifies the area, not the live actor's coordinates or identity.
+    This resolver refuses aliases and requires the viewer caller to supply a
+    start in source pixels; the generic debug Player is not native restore.
+    """
+    from save_browser import SaveSlot
+    from scene_render import load_scene
+
+    if not isinstance(slot, SaveSlot):
+        raise TypeError('slot must come from configured_save_slots')
+    area_key = slot.saved_area_key
+    if (not isinstance(area_key, str) or not area_key
+            or not area_key.isascii()
+            or any(not (char.isalnum() or char == '_') for char in area_key)):
+        raise ValueError('saved BT_INFO area key is not a safe ASCII level name')
+    if area_key not in slot.level_record_names:
+        raise ValueError(
+            'saved area key %r has no exact BT_PNAME record' % area_key)
+    if (not isinstance(start_pixels, (tuple, list))
+            or len(start_pixels) != 2
+            or any(type(value) is not int for value in start_pixels)):
+        raise ValueError(
+            'an explicit integer PORT_ONLY source-pixel start (x,y) is required')
+
+    level_key = 'levels\\lvl\\' + area_key.lower() + '.lvl'
+    if level_key not in levels_pak.by_name:
+        raise KeyError(level_key)
+    scene = load_scene(
+        levels_pak, area_key.lower(), levels_pak,
+        scripts_pak=scripts_pak, persons_pak=persons_pak)
+    if scene.name.casefold() != area_key.casefold():
+        raise ValueError(
+            'loaded scene %r does not match saved area key %r'
+            % (scene.name, area_key))
+    if scene.lightmap_bytes is None:
+        raise ValueError('saved area %s has no renderable layer.jpg' % area_key)
+
+    x, y = start_pixels
+    if not (0 <= x < scene.width and 0 <= y < scene.height):
+        raise ValueError(
+            'PORT_ONLY start (%d,%d) lies outside %s bounds %dx%d'
+            % (x, y, area_key, scene.width, scene.height))
+    player = Player(scene, x, y)
+    if player.blocked(x, y):
+        raise ValueError(
+            'PORT_ONLY start footprint is rejected by the viewer void mask; '
+            'native walkability is unknown')
+    return scene, player
+
+
 
 
 def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
@@ -693,13 +747,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         window.title('Save slot browser — READ_ONLY / PORT_ONLY')
         disclaimer = (
             'READ_ONLY / PORT_ONLY: reads configured authoritative slot files. '
-            'Shows verified BT_SCRN tags and BT_PNAME names, plus the saved '
-            'area key from BT_INFO. The native Server load path passes that '
-            'key to its per-level loader. Packaged-resource previews do NOT '
-            'reconstruct saved player position or complete world state. '
-            'Only the selected BT_HERO wallet can load into the inventory '
-            'display; world/actors, equipment, transactions and native '
-            'save writing are not implemented.')
+            'Shows verified BT_SCRN tags, BT_PNAME names, and the saved area key '
+            'from BT_INFO. Packaged-scene preview is separate from loading. In '
+            'non-RL_5 viewer mode, a slot with an exact matching BT_PNAME and '
+            'levels.pak resource can enter the active PORT_ONLY debug mover '
+            'only after you supply source-pixel start coordinates. This does '
+            'not restore actor identity, position, or world state. Only the '
+            'selected BT_HERO wallet/owner rows are read-only previews; native '
+            'save writing is not implemented.')
 
         tkinter.Label(
             window, text=disclaimer, justify='left',
@@ -744,6 +799,24 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             detail, text='Load wallet into inventory (BT_HERO only)',
             command=lambda: load_selected_wallet(), state='disabled')
         wallet_button.pack(anchor='w', padx=(8, 0), pady=(0, 4))
+        tkinter.Label(
+            detail,
+            text=('PORT_ONLY start (source pixels x,y; required, no default). '
+                  'No saved actor position or identity is restored.'),
+            justify='left', anchor='w', wraplength=370).pack(
+                anchor='w', padx=(8, 0), pady=(4, 2))
+        start_frame = tkinter.Frame(detail)
+        start_frame.pack(anchor='w', padx=(8, 0), pady=(0, 3))
+        tkinter.Label(start_frame, text='x').pack(side='left')
+        start_x_entry = tkinter.Entry(start_frame, width=9)
+        start_x_entry.pack(side='left', padx=(3, 8))
+        tkinter.Label(start_frame, text='y').pack(side='left')
+        start_y_entry = tkinter.Entry(start_frame, width=9)
+        start_y_entry.pack(side='left', padx=(3, 0))
+        port_start_button = tkinter.Button(
+            detail, text='Load area into PORT_ONLY mover',
+            command=lambda: load_selected_saved_area(), state='disabled')
+        port_start_button.pack(anchor='w', padx=(8, 0), pady=(0, 4))
         names_text = tkinter.Text(detail, width=38, height=14, wrap='none')
         names_scroll = tkinter.Scrollbar(
             detail, orient='vertical', command=names_text.yview)
@@ -867,6 +940,103 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             state['save_scene_window'] = preview_window
             state['save_scene_photo'] = photo
 
+        def load_selected_saved_area():
+            nonlocal scene, player, viewport_size, sef_inventory_records
+            nonlocal static_hud_layer
+            selected = table.selection()
+            if not selected or state['walking'] or state['done']:
+                return
+            if movement is not None or port_only_mode:
+                scene_status_label.configure(
+                    text=('Active movement contract is unavailable for this '
+                          'viewer mode; no scene or actor state changed.'))
+                return
+            if not presentation.closed:
+                scene_status_label.configure(
+                    text='Close the active dialogue before loading a saved area.')
+                return
+
+            slot = by_file[selected[0]]
+            try:
+                start = (int(start_x_entry.get().strip()),
+                         int(start_y_entry.get().strip()))
+                destination, port_player = load_saved_scene_for_port(
+                    slot, levels_pak, start,
+                    scripts_pak=scene_scripts, persons_pak=scene_persons)
+            except (KeyError, TypeError, ValueError, OSError) as exc:
+                scene_status_label.configure(
+                    text='PORT_ONLY saved-area load rejected: %s' % exc)
+                return
+
+            scene = destination
+            player = port_player
+            sef_inventory_records = [
+                person for person in scene.persons if person.get('scr_inv')
+            ]
+            state['scene_changed'] = True
+            state['port_only_active'] = False
+            state['port_only_speaker'] = None
+            state['travel_status'] = (
+                'PORT_ONLY: selected %s / %s and user-chosen source-pixel '
+                'start (%d,%d). Only the generic debug mover was created; '
+                'saved actor identity/position, BT_ENTS, inventory, quests, '
+                'and the native load path were not restored.'
+                % (slot.file_name, slot.saved_area_key, start[0], start[1]))
+
+            close_saved_owner_items()
+            close_trade_preview()
+            close_global_map_preview()
+            close_spell_effect_preview()
+            close_save_browser()
+            state['saved_wallet'] = None
+            state['saved_wallet_slot'] = None
+            state['saved_hero_root_state'] = None
+            saved_owner_items_button.configure(state='disabled')
+            if state['inventory_visible']:
+                state['inventory_visible'] = False
+                inventory_status_label.pack_forget()
+            inventory_button.configure(
+                text='Inventory not restored from saved scene', state='disabled')
+            if travel_button is not None:
+                travel_button.configure(
+                    text='Travel route belongs to prior scene; disabled',
+                    state='disabled')
+            if travel_notice_label is not None:
+                travel_notice_label.configure(
+                    text=('Travel handoff is unsupported for this loaded save '
+                          'scene. The L1_2 transition control belongs to the '
+                          'prior scene and is disabled.'))
+            if kotar_button is not None:
+                kotar_button.configure(
+                    text='Dialogue checkpoint belongs to prior scene; disabled',
+                    state='disabled')
+            if dialogue_reply_button is not None:
+                dialogue_reply_button.pack_forget()
+            if dialogue_choice_frame is not None:
+                dialogue_choice_frame.pack_forget()
+            clear_dialogue_choice_buttons()
+            if deferred_command_label is not None:
+                deferred_command_label.pack_forget()
+            if audio_status_label is not None:
+                audio_status_label.pack_forget()
+            if dialogue_notice_label is not None:
+                dialogue_notice_label.pack_forget()
+            if kotar_notice_label is not None:
+                kotar_notice_label.pack_forget()
+            static_hud_layer = None
+            if static_hud_notice is not None:
+                static_hud_notice.configure(
+                    text='Saved-scene HUD/game state is not restored.')
+            viewport_size = (scene.width // scale, scene.height // scale)
+            _crop_width, _crop_height, max_x, max_y = viewport_geometry(
+                viewport_size)
+            viewport['offset'] = (max_x // 2, max_y // 2)
+            viewport_status_label.configure(text=state['travel_status'])
+            root.title(
+                'zlato2re port viewer — %s '
+                '[PORT_ONLY USER START; NO SAVE RESTORE]' % scene.name)
+            refresh()
+
         for slot in slots:
             table.insert(
                 '', 'end', iid=slot.file_name, text=slot.file_name,
@@ -890,23 +1060,52 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             names_text.configure(state='disabled')
 
             area_key = slot.saved_area_key
+            exact_record = area_key in slot.level_record_names
+            safe_key = (
+                isinstance(area_key, str) and area_key.isascii()
+                and area_key and all(
+                    char.isalnum() or char == '_' for char in area_key))
+            resource_key = (
+                'levels\\lvl\\' + area_key.lower() + '.lvl'
+                if safe_key else None)
+            resource_exists = (
+                levels_pak is not None and resource_key is not None
+                and resource_key in levels_pak.by_name)
+            can_load = (
+                resource_exists and exact_record
+                and movement is None and not port_only_mode)
+            port_start_button.configure(
+                state='normal' if can_load else 'disabled')
             if levels_pak is None:
                 scene_status_label.configure(
                     text=('Saved area key (BT_INFO): %s; level resources '
                           'unavailable.' % area_key))
                 preview_button.configure(state='disabled')
+            elif not exact_record:
+                scene_status_label.configure(
+                    text=('Saved area key %r has no exact BT_PNAME record; '
+                          'active scene load is disabled.' % area_key))
+                preview_button.configure(
+                    state='normal' if resource_exists else 'disabled')
+            elif not safe_key or not resource_exists:
+                scene_status_label.configure(
+                    text=('Saved area key %s has no exact safe packaged .lvl; '
+                          'no alias or fuzzy scene load is attempted.'
+                          % area_key))
+                preview_button.configure(
+                    state='normal' if resource_exists else 'disabled')
+            elif movement is not None or port_only_mode:
+                scene_status_label.configure(
+                    text=('Saved area key (BT_INFO): %s; packaged-scene '
+                          'preview only in this movement mode.' % area_key))
+                preview_button.configure(state='normal')
             else:
-                resource_key = 'levels\\lvl\\' + area_key.lower() + '.lvl'
-                if resource_key in levels_pak:
-                    scene_status_label.configure(
-                        text=('Saved area key (BT_INFO): %s; packaged-scene '
-                              'preview only.' % area_key))
-                    preview_button.configure(state='normal')
-                else:
-                    scene_status_label.configure(
-                        text=('Saved area key %s has no matching packaged '
-                              '.lvl; preview unavailable.' % area_key))
-                    preview_button.configure(state='disabled')
+                scene_status_label.configure(
+                    text=('Saved area key (BT_INFO): %s; exact BT_PNAME and '
+                          'packaged .lvl match. Enter an explicit PORT_ONLY '
+                          'start to load into the active debug mover.'
+                          % area_key))
+                preview_button.configure(state='normal')
 
         table.bind('<<TreeviewSelect>>', show_slot_names)
         if slots:
@@ -1662,15 +1861,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     travel_button = None
     kotar_button = None
     kotar_notice_label = None
+    travel_notice_label = None
     if travel_edge is not None:
-        tkinter.Label(
+        travel_notice_label = tkinter.Label(
             root,
             text=('PORT_ONLY: this control loads the packaged L1_2 scene and '
                   'resolves the mapped points_entrance spawn input. It does '
                   'not run native hover/map dispatch, adjust for occupancy, '
                   'create or reposition the player actor, or map cell values '
                   'to viewer pixels.'),
-            wraplength=max(260, frame_width)).pack()
+            wraplength=max(260, frame_width))
+        travel_notice_label.pack()
         travel_button = tkinter.Button(
             root, text='PORT_ONLY: load L1_2 destination scene',
             command=run_port_only_scene_switch)

@@ -16277,5 +16277,20 @@
       "state_max_lesson": 133,
       "state_lesson_count": 132
     }
+  },
+  "PORT_ITERATION913_SAVED_SCENE_ACTIVE_MOVER": {
+    "iteration": 913,
+    "status": "EXACT_SAVED_SCENE_TO_GENERIC_MOVEMENT_INTEGRATED; NATIVE_ACTOR_RESTORE_UNSUPPORTED",
+    "product_evidence": "evidence/product-iteration-913.json",
+    "finding": "Traced the existing selected-save browser, BT_INFO/BT_PNAME parser, exact level-resource loader, and generic Player input path. Implemented a fail-closed resolver requiring a SaveSlot from configured saves, a safe exact area key present in that slot's BT_PNAME records, the exact lower-case levels\\lvl\\<key>.lvl member, a renderable layer.jpg, and a user-supplied integer source-pixel start that passes the viewer's void-mask footprint check. Wired that scene and generic Player into the non-RL_5 active play() session. Added an explicit warning for the disabled prior-scene L1_2 travel handoff.",
+    "uncertainty_reduced": "The selected slot's exact RL_5 and L3_1 keys resolve to their corresponding packaged scenes and can drive the generic viewer Player from explicit source-pixel coordinates; they are no longer static previews only. The visible application loaded slot1.sav/RL_5 and slot3.sav/L3_1 as distinct scenes. A right-arrow event moved the RL_5 generic Player from the chosen (108,233) to (120,233), matching the existing 12-pixel debug-step implementation. An exact scene lookup is a hard gate. The saved L106 key has a BT_PNAME row but no exact levels\\lvl\\l106.lvl member; the resolver raises KeyError rather than aliasing another scene. The prior L1_2 travel button is explicitly disabled after this save-scene switch, and its caption now states that travel handoff for the loaded save scene is unsupported rather than leaving the old L1_2 description visible.",
+    "new_executable_gameplay_behavior": true,
+    "runtime": "PORT_ONLY Tk viewer smoke only; no GoldenLand runtime, Ghidra, native instrumentation, or configured-input writes.",
+    "next": "Iteration914 — Continue the playable spine from the newly active saved-area mover by testing an exact in-scene interaction contract in L3_1: trace the selected area's actual placement/person/script keys to a supported dialogue or action consumer, and integrate only a calculated interaction path with matching packaged resources. Keep unknown actor identity and saved world state limited; if no supported consumer connects, pivot to a different grounded behavior rather than presenting a static preview as interaction.",
+    "state_integrity": {
+      "recorded_at_iteration": 913,
+      "state_max_lesson": 133,
+      "state_lesson_count": 132
+    }
   }
 }

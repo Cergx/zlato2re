@@ -172,6 +172,51 @@ class TestSaveCorpus(unittest.TestCase):
         self.assertEqual(by_number[4].saved_area_key, 'L1_2_10')
         self.assertEqual(by_number[5].saved_area_key, 'L1_1')
 
+    def test_saved_area_loads_into_explicit_port_only_movement(self):
+        from host_data import pak_data_dir
+        from input_play import load_saved_scene_for_port
+        from pak_reader import Pak
+        from save_browser import configured_save_slots
+        from scene_render import _appearance_paks
+
+        slots = {slot.number: slot for slot in configured_save_slots()}
+        levels = Pak(os.path.join(pak_data_dir(), 'levels.pak'))
+        scripts, persons = _appearance_paks()
+        # This is an explicit port test point, not a saved/native coordinate.
+        start = (108, 233)
+        observed_keys = []
+        for number, expected in ((1, 'RL_5'), (3, 'L3_1')):
+            slot = slots[number]
+            self.assertEqual(slot.saved_area_key, expected)
+            self.assertIn(expected, slot.level_record_names)
+            scene, player = load_saved_scene_for_port(
+                slot, levels, start, scripts_pak=scripts,
+                persons_pak=persons)
+            self.assertEqual(scene.name, expected.lower())
+            self.assertIsNotNone(scene.lightmap_bytes)
+            self.assertIs(player.scene, scene)
+            self.assertEqual((player.x, player.y), start)
+            before = (player.x, player.y)
+            player.step(1, 0)
+            self.assertEqual((player.x, player.y), (before[0] + 12, before[1]))
+            observed_keys.append(scene.name.casefold())
+        self.assertEqual(observed_keys, ['rl_5', 'l3_1'])
+
+        with self.assertRaises(ValueError):
+            load_saved_scene_for_port(
+                slots[1]._replace(level_record_names=()), levels, start,
+                scripts_pak=scripts, persons_pak=persons)
+        with self.assertRaises(ValueError):
+            load_saved_scene_for_port(
+                slots[1], levels, None,
+                scripts_pak=scripts, persons_pak=persons)
+        # L106 has a saved BT_PNAME row but no exact levels/lvl/l106.lvl.
+        # Do not fuzzy-map it to an unrelated numeric level.
+        with self.assertRaises(KeyError):
+            load_saved_scene_for_port(
+                slots[2], levels, start,
+                scripts_pak=scripts, persons_pak=persons)
+
 
     def test_dialogue_checkpoints_share_across_travel(self):
         from save_browser import dialogue_checkpoints

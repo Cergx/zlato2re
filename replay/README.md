@@ -421,6 +421,18 @@ When a matching packaged `.lvl` resource exists, “Preview packaged scene
 (PORT_ONLY)” renders that resource scene only. It does not reconstruct saved
 position, changed actors, inventory, or world state.
 
+In the non-`rl_5` viewer, the selected save's `BT_INFO` area can also be
+loaded into the active generic debug mover only when that exact key appears
+among the slot's `BT_PNAME` records and the exact lowercase
+`levels\\lvl\\<key>.lvl` resource exists. This route requires user-entered
+source-pixel `x,y` coordinates; it never chooses a captured/default actor
+position. The start is checked by the viewer's image-derived void mask, not
+native walkability. The result is labelled `PORT_ONLY`: it creates only the
+generic debug `Player`, not native actor identity, saved position, `BT_ENTS`,
+inventory, quest state, or a resumed save. Slots without an exact `.lvl`
+resource (including the observed `L106` slot key) remain preview-only; no
+alias is inferred.
+
 “Load wallet into inventory (BT_HERO only)” loads the selected save's root
 actor `+0x10` owned-item group into local viewer state and displays its calculated
 money total. `save_reader.load_hero_wallet` follows the native root serializer's

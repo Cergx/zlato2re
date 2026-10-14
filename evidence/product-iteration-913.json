@@ -1,0 +1,75 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 913,
+  "date": "2026-10-14",
+  "title": "Load exact saved area keys into an explicit PORT_ONLY mover",
+  "status": "EXACT_SAVED_SCENE_TO_GENERIC_MOVEMENT_INTEGRATED; NATIVE_ACTOR_RESTORE_UNSUPPORTED",
+  "missing_gameplay_contract": "Connect the selected save's BT_INFO area key to the exact packaged scene and an active movement surface without inventing a native actor start or identity.",
+  "method": "Traced the existing selected-save browser, BT_INFO/BT_PNAME parser, exact level-resource loader, and generic Player input path. Implemented a fail-closed resolver requiring a SaveSlot from configured saves, a safe exact area key present in that slot's BT_PNAME records, the exact lower-case levels\\lvl\\<key>.lvl member, a renderable layer.jpg, and a user-supplied integer source-pixel start that passes the viewer's void-mask footprint check. Wired that scene and generic Player into the non-RL_5 active play() session. Added an explicit warning for the disabled prior-scene L1_2 travel handoff.",
+  "uncertainty_reduced": [
+    "The selected slot's exact RL_5 and L3_1 keys resolve to their corresponding packaged scenes and can drive the generic viewer Player from explicit source-pixel coordinates; they are no longer static previews only.",
+    "The visible application loaded slot1.sav/RL_5 and slot3.sav/L3_1 as distinct scenes. A right-arrow event moved the RL_5 generic Player from the chosen (108,233) to (120,233), matching the existing 12-pixel debug-step implementation.",
+    "An exact scene lookup is a hard gate. The saved L106 key has a BT_PNAME row but no exact levels\\lvl\\l106.lvl member; the resolver raises KeyError rather than aliasing another scene.",
+    "The prior L1_2 travel button is explicitly disabled after this save-scene switch, and its caption now states that travel handoff for the loaded save scene is unsupported rather than leaving the old L1_2 description visible."
+  ],
+  "implementation_decision": {
+    "new_executable_gameplay_behavior": true,
+    "production_code_changed": true,
+    "permanent_test_added": true,
+    "documentation_updated": true,
+    "behavior": "The selected exact packaged scene becomes the active generic PORT_ONLY movement scene after the user supplies the start coordinates. This is a limited load/start behavior, not native save restoration.",
+    "fidelity_label": "PORT_ONLY_GENERIC_DEBUG_MOVER; not a recovered native actor resume"
+  },
+  "verification": {
+    "commands": [
+      "python -m py_compile replay/input_play.py tests/test_save_corpus.py .tmp/iteration913_saved_scene_smoke.py",
+      "python tests/test_save_corpus.py"
+    ],
+    "focused_tests": "22 tests passed. New test resolves exact RL_5 and L3_1 scene resources at explicit (108,233), confirms their distinct scene names/lightmaps and generic 12-pixel movement, and rejects a missing exact BT_PNAME record, absent explicit coordinates, and L106's missing exact .lvl resource.",
+    "visible_app_smoke": "PASS: a real Tk viewer process loaded slot1.sav/RL_5 and slot3.sav/L3_1 via the save browser. Window titles and visible PORT_ONLY status text confirmed each loaded key and explicit user start; screenshot content showed distinct packaged scenes; the Right-arrow event was observed moving (108,233)->(120,233). The stale L1_2 travel caption was absent and the unsupported-handoff warning was visible.",
+    "smoke_manifest": "runs/iteration913-saved-scene-load/manifest.json",
+    "smoke_result": "runs/iteration913-saved-scene-load/result.json",
+    "screenshots": {
+      "slot1_rl5": {
+        "path": "runs/iteration913-saved-scene-load/slot1-rl5.png",
+        "sha256": "cd1970f1f43a4ac1f6b4980e5d6db9a65ecdd30e9134e8fd99096b78359e2727"
+      },
+      "slot1_rl5_after_right": {
+        "path": "runs/iteration913-saved-scene-load/slot1-rl5-after-right.png",
+        "sha256": "473e13ee611fc3b026b4f2f972642469f0cae838d7e56929f7df2ad7d1575a7c"
+      },
+      "slot3_l3_1": {
+        "path": "runs/iteration913-saved-scene-load/slot3-l3_1.png",
+        "sha256": "54ad325e5451dc6d9b469881075ebbd7832e1bc7e79f7d28972a0158317b088e"
+      }
+    },
+    "native_game_launched": false,
+    "ghidra_query_run": false,
+    "instrumentation_changed": false,
+    "configured_inputs_modified": false,
+    "owned_viewer_processes_remaining": false
+  },
+  "evidence": [
+    "replay/input_play.py",
+    "tests/test_save_corpus.py",
+    "replay/README.md",
+    "runs/iteration913-saved-scene-load/manifest.json",
+    "runs/iteration913-saved-scene-load/result.json",
+    "runs/iteration913-saved-scene-load/slot1-rl5.png",
+    "runs/iteration913-saved-scene-load/slot1-rl5-after-right.png",
+    "runs/iteration913-saved-scene-load/slot3-l3_1.png"
+  ],
+  "limits": [
+    "The start is user-entered PORT_ONLY input, not read from the saved actor position and not a captured native coordinate. (108,233) is only this smoke's explicit test point.",
+    "The viewer instantiates its generic debug Player. It does not restore actor identity, saved coordinates, BT_ENTS actors/world state, BT_HERO inventory, quests, or native save/load state.",
+    "The initial point and subsequent movement are checked only against the viewer's image-derived void-mask footprint, not native walkability or movement parity.",
+    "The exact scene resource gate disables unsupported/missing keys rather than aliasing them; L106 was exercised as a missing-resource negative.",
+    "No native runtime or differential comparison was run. The implementation contract is PORT_ONLY and does not claim native save-resume fidelity."
+  ],
+  "pivot": "Iteration914 — Continue the playable spine from the newly active saved-area mover by testing an exact in-scene interaction contract in L3_1: trace the selected area's actual placement/person/script keys to a supported dialogue or action consumer, and integrate only a calculated interaction path with matching packaged resources. Keep unknown actor identity and saved world state limited; if no supported consumer connects, pivot to a different grounded behavior rather than presenting a static preview as interaction.",
+  "state_integrity": {
+    "recorded_at_iteration": 913,
+    "state_max_lesson": 133,
+    "state_lesson_count": 132
+  }
+}
