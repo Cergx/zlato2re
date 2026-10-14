@@ -102,8 +102,8 @@ def load_info_area_key(world):
 def load_hero(world):
     """(declared_len, body) for the BT_HERO chunk of world bytes.
     Layout: b'BT_HERO ' + [u32 len] + [body len bytes], ending exactly at
-    the world end (final chunk) in all 10 configured slots. The root wallet
-    subset is decoded by load_hero_wallet; other body fields remain opaque.
+    world end (final chunk) in all 10 configured slots. The root object's saved
+    current LIFE is decoded separately from the root wallet.
     """
     tag = world.find(b'BT_HERO ')
     if tag < 0:
@@ -114,6 +114,31 @@ def load_hero(world):
         raise SavError('BT_HERO span is not exact: len %d world %d tag %d'
                        % (length, len(world), tag))
     return length, body
+
+
+HERO_ROOT_LIFE_OFFSET = 3 * 4 + 0x11c
+
+
+class SavedHeroRootState(NamedTuple):
+    current_life: int
+
+
+def load_hero_root_state(world):
+    """Decode only current LIFE from the serialized BT_HERO root object.
+
+    The native type-2 root restore reads three dwords followed by a 0x11c-byte
+    block; the next signed dword is actor+0x14fc current LIFE. This identifies
+    the serialized root object's field, not its relationship to a visible
+    player or any per-level actor.
+    """
+    try:
+        _length, body = load_hero(world)
+    except struct.error as exc:
+        raise SavError('BT_HERO header is truncated') from exc
+    if HERO_ROOT_LIFE_OFFSET + 4 > len(body):
+        raise SavError('BT_HERO root current-LIFE field is truncated')
+    return SavedHeroRootState(
+        struct.unpack_from('<i', body, HERO_ROOT_LIFE_OFFSET)[0])
 
 
 class SavedWalletItem(NamedTuple):

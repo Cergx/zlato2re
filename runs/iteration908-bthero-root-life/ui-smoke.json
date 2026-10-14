@@ -1,0 +1,24 @@
+{
+  "iteration": 908,
+  "purpose": "Exercise the existing read-only save-browser wallet-load callback with configured slot1.sav and capture the resulting inventory caption.",
+  "source_save": "Configured authoritative_zlato2/Saves/slot1.sav via automation.host_paths; read-only.",
+  "command": [
+    "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+    ".tmp/iteration908_viewer_smoke.py"
+  ],
+  "cwd": "C:\\re\\zlato2re",
+  "shell": false,
+  "timeout_seconds": 30,
+  "stdout_stderr": "runs/iteration908-bthero-root-life/viewer-ui-smoke.log",
+  "capture": "runs/iteration908-bthero-root-life/viewer-loaded-slot1.png",
+  "automation": "Temporary Tk callback wrapper opens the existing Browse save slots button, makes its Treeview selection return the configured slot1.sav ID, and invokes the existing Load wallet into inventory callback. It does not inject saved values or modify game saves.",
+  "retained_harness": "runs/iteration908-bthero-root-life/viewer-smoke-harness.py",
+  "result": {
+    "status": "PASS",
+    "loaded_slot": "slot1.sav",
+    "caption_observed": "Loaded saved wallet — slot1.sav: 64846 money (BT_HERO root owner). BT_HERO root current LIFE: 80; identity with the visible player is unresolved. Other world/actor state is NOT restored.",
+    "process_exit_code": 0,
+    "stdout_stderr_bytes": 0,
+    "screenshot_sha256": "d5895eda0fcb4ce38cacc9624b88427e2e0281c8a567ac4ac88219fc5e3dc268"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 908,
+  "title": "Decode and display saved BT_HERO root current LIFE",
+  "status": "SAVED_BT_HERO_ROOT_LIFE_DECODED_AND_DISPLAYED; PLAYER_JOIN_UNRESOLVED",
+  "milestone": "Test the configured slot1 RL_5 per-level BT_ENTS payload for a directly usable type-2 current-LIFE record, then integrate the independently proven BT_HERO root current-LIFE field into the existing save-load state when the per-level sample does not resolve it.",
+  "missing_gameplay_contract": "The read-only save-load path calculated root wallet money but did not expose the serialized BT_HERO root current-LIFE field. The intended slot1 RL_5 BT_ENTS payload also lacks a decoded type-2 record-to-key3 join in existing evidence.",
+  "why_the_investigation_can_resolve_it": "Existing Server restore evidence gives the exact type-2 BT_HERO stream order and identifies actor+0x14fc as current LIFE. Exact, read-only configured saves provide raw bytes at the corresponding body offset. The existing viewer save-load callback already consumes BT_HERO state, so the recovered field can be integrated into that same bounded state model without claiming player identity or applying a combat mutation.",
+  "native_static_contract": {
+    "binary": {
+      "path": "runtime/disposable/base/game/Server.dll",
+      "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+    },
+    "restore_function": "FUN_1401e424 (0x1401e424) reads three dwords, then 0x11c bytes, then reads the next dword into type-2 actor+0x14fc. This root restore calls FUN_14021658 with key 0; it is not a proven Client-ID1 or per-level key3 identity.",
+    "field_identity": "evidence/product-iteration-811.json identifies type-2 actor+0x14fc as mutable current LIFE and pairs serializer/restore reads/writes. evidence/product-iteration-832.json retains FUN_1401e424's root restore and its key-zero assignment.",
+    "stream_offset": "Three leading 4-byte values plus 0x11c bytes place the serialized current-LIFE signed dword at BT_HERO body offset 0x128."
+  },
+  "configured_save_observations": {
+    "access": "Configured authoritative_zlato2/Saves opened via automation.host_paths; all reads were read-only.",
+    "slot0": {
+      "saved_area": "L1_3",
+      "save_bytes": 159522,
+      "save_sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+      "bt_hero_body_bytes": 2404,
+      "bt_hero_body_sha256": "9a74e43e7a119bc12d77688ce6b2ee338528e4575f0ae2763a8ac054dea8aac1",
+      "body_0x128_bytes": "15000000",
+      "signed_root_current_life": 21
+    },
+    "slot1": {
+      "saved_area": "RL_5",
+      "save_bytes": 495544,
+      "save_sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "world_sha256": "552b688f0aa8e6b9a0a982cb4c3c3bb3cea0b2957371838b82954039abac9c15",
+      "bt_hero_body_bytes": 51359,
+      "bt_hero_body_sha256": "6dbaa1d18880c50a71b341a4106a55ca5634d46d20351d4ecb1eff033d2b5c9c",
+      "body_0x128_bytes": "50000000",
+      "signed_root_current_life": 80
+    },
+    "slot2": {
+      "saved_area": "L106",
+      "save_bytes": 485433,
+      "save_sha256": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23",
+      "bt_hero_body_bytes": 19788,
+      "bt_hero_body_sha256": "3bc6f2b7521feaa59743aca6c132317f70368b249496178408a0f5ebd7eb42ae",
+      "body_0x128_bytes": "3d000000",
+      "signed_root_current_life": 61
+    },
+    "slot1_rl5_pname": {
+      "payload_bytes": 144,
+      "payload_sha256": "e8874ffa9c5369d7fdf4a8a0000a99791e9486667675d49af165809dcc4115d3",
+      "chunks": [
+        ["BT_PNAME", 4],
+        ["BT_RGINF", 36],
+        ["BT_ENTS ", 68]
+      ],
+      "exact_payload_closure": true,
+      "bt_ents_body_hex": "100000000a000000524c5f355f54305f474d01000000000000000e00000074675f657869745f474d2e736372000000001005000000000000000000000000000001000000",
+      "bt_ents_body_sha256": "417e475dd04e97e2b81256c12efbe3ff2b9afdcf2ce05bec33c67d9b316b9a5f",
+      "leading_u32_type_word": 16,
+      "limit": "The chunk closes exactly at 68 bytes. The type-0x10 body layout and its internal record boundary remain unknown; this sample is not a decoded type-2 current-LIFE/key3 record and does not establish that other records or slots lack type 2."
+    }
+  },
+  "implementation": {
+    "files": [
+      "replay/save_reader.py",
+      "replay/input_play.py",
+      "tests/test_save_corpus.py",
+      "replay/README.md"
+    ],
+    "behavior": "Added SavedHeroRootState and load_hero_root_state(world), which exact-span reads the signed dword at BT_HERO body+0x128 and rejects a truncated field. The existing save-browser wallet load now stores this separate root state and displays its LIFE beside the wallet with an explicit visible-player identity disclaimer. No actor pointer, player state, per-level BT_ENTS object, or native LIFE setter is created or changed.",
+    "new_executable_gameplay_behavior": [
+      "The existing save-load path now decodes and retains the serialized BT_HERO root current-LIFE value alongside its root wallet.",
+      "The existing inventory/save caption visibly reports the loaded BT_HERO root LIFE and states that identity with the visible player and other world/actor restoration are unresolved."
+    ]
+  },
+  "verification": {
+    "focused_save_corpus_tests": "python -m unittest discover -s tests -p test_save_corpus.py — PASS, 21 tests. New controls assert slot1 root LIFE 80, a synthetic signed value -17, and rejection of a truncated 0x128 field.",
+    "full_suite": "python -m unittest discover -s tests — PASS, 245 tests; existing Pillow getdata deprecation warnings only.",
+    "ui_smoke": {
+      "command_manifest": "runs/iteration908-bthero-root-life/ui-smoke.json",
+      "retained_harness": "runs/iteration908-bthero-root-life/viewer-smoke-harness.py",
+      "screenshot": "runs/iteration908-bthero-root-life/viewer-loaded-slot1.png",
+      "screenshot_sha256": "d5895eda0fcb4ce38cacc9624b88427e2e0281c8a567ac4ac88219fc5e3dc268",
+      "observed_caption": "Loaded saved wallet — slot1.sav: 64846 money (BT_HERO root owner). BT_HERO root current LIFE: 80; identity with the visible player is unresolved. Other world/actor state is NOT restored.",
+      "result": "The actual Tk viewer loaded configured slot1.sav through its existing save-browser callback; the display showed LIFE 80 and the identity/restoration limits. The temporary selection wrapper only selected the slot; it did not inject saved data."
+    },
+    "native_verification": "No native game or Ghidra process was launched. The added offset uses independent existing Server.dll decompilation and type-2 current-LIFE evidence cited above; configured saves supplied the raw persisted values.",
+    "cleanup": "Both owned viewer processes exited normally with code 0 after WM_CLOSE; their logs were empty. No GoldenLand/DXWnd process, debugger, breakpoint, or instrumentation was started. Source saves were not modified."
+  },
+  "remaining_limits": [
+    "BT_HERO restore supplies key zero; this does not join the root object to the visible Client ID1 or the saved RL_5 type-2 actor key3.",
+    "Slot1 RL_5 BT_ENTS begins with type word 0x10 and its 68-byte object-specific body is not decoded. No exact type-2 BT_ENTS record-to-LIFE/key3 mapping was recovered.",
+    "The displayed value is persisted root-object state only. It is not applied to a portable actor, combat event, HUD health meter, or native Server setter and does not complete save/load.",
+    "No per-level actors, positions, equipment, quest effects, world state, or native save writing are restored."
+  ],
+  "next": "Iteration909: on one screenshot-content-gated disposable slot1/RL_5 native load, compare the BT_HERO root object assigned key0 and indexed world actor slot0 by pointer and +0x14fc against the already observed Client ID1/player key1 and ID3/key3 actors. Capture the root-selection source in the same session only if needed to resolve that exact identity join; do not infer from matching LIFE values, type, order, or coordinates. If slot0/root does not resolve a visible player actor, pivot to a distinct supported gameplay state consumer rather than broadening this save-record inventory."
+}

@@ -397,6 +397,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'scene_changed': False, 'travel_status': None,
         'inventory_visible': False, 'inventory_panel': None,
         'saved_wallet': None, 'saved_wallet_slot': None,
+        'saved_hero_root_state': None,
         'saved_owner_items_window': None, 'saved_owner_items_photos': [],
         'global_map_window': None, 'global_map_photo': None,
         'trade_window': None, 'trade_photo': None,
@@ -522,11 +523,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             wallet_text = ('Wallet unavailable: choose a save slot and load '
                            'its BT_HERO wallet.\n')
         else:
+            root_state = state['saved_hero_root_state']
             wallet_text = (
                 'Loaded saved wallet — %s: %d money (BT_HERO root owner).\n'
-                'Calculated from owned kind-0x12 records; world/actors are '
-                'NOT restored.\n' %
-                (state['saved_wallet_slot'], wallet.money))
+                'BT_HERO root current LIFE: %d; identity with the visible '
+                'player is unresolved.\n'
+                'Other world/actor state is NOT restored.\n' %
+                (state['saved_wallet_slot'], wallet.money,
+                 root_state.current_life))
         return wallet_text + inventory_notice
 
     sef_inventory_records = [
@@ -755,7 +759,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             if not selected or state['walking']:
                 return
             from automation.host_paths import resolve_host_path
-            from save_reader import SavError, load_hero_wallet, load_world
+            from save_reader import (
+                SavError, load_hero_root_state, load_hero_wallet, load_world)
 
             slot = by_file[selected[0]]
             path = (resolve_host_path(
@@ -764,10 +769,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             try:
                 _tag, world = load_world(path.read_bytes())
                 wallet = load_hero_wallet(world)
+                root_state = load_hero_root_state(world)
             except (OSError, SavError) as exc:
-                scene_status_label.configure(text='Wallet load failed: %s' % exc)
+                scene_status_label.configure(
+                    text='Saved root/wallet load failed: %s' % exc)
+                return
             close_saved_owner_items()
             state['saved_wallet'] = wallet
+            state['saved_hero_root_state'] = root_state
             state['saved_wallet_slot'] = slot.file_name
             saved_owner_items_button.configure(state='normal')
             close_save_browser()

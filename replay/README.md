@@ -428,6 +428,13 @@ three inline inventory references, bounded item records and extra-record spans.
 It sums only kind `0x12` amounts with signed 32-bit wrapping, rather than using
 a default balance or treating saved pointers/IDs as live identity.
 
+The save-browser wallet load also reads `load_hero_root_state`'s signed
+`BT_HERO` dword at stream offset `0x128` (three initial dwords plus `0x11c`
+bytes). Native type-2 root restoration writes this field to actor `+0x14fc`
+(current LIFE), so the inventory caption displays the saved root value.
+This does not identify the root as the visible player or as per-level key3;
+it does not restore the per-level actors or apply combat effects.
+
 The calculated saved-owner view now resolves each stored reference through
 the complete technical-name/provider table and the matching numeric `.itm`
 template. The native Server allocator stores its resolver output at current
@@ -441,10 +448,11 @@ inventory screenshot shows 1000 and the money tooltip; slot0's second BT_HERO
 group supplies those same kind/amount pairs. These IDs are observed runtime
 values, not port constants. Evidence: `evidence/product-iteration-864.json`.
 The native writer selects its root through the same script player accessor.
-Other BT_HERO fields and actors remain opaque. The calculated saved-item view is
-a read-only owner-record slice, not native save loading or a complete saved-
-world restore. It does not implement equipment, spending, loot, trade or quest
-execution. Source saves are never modified.
+The root object's serialized current LIFE is the one additional field decoded;
+other BT_HERO fields and actors remain opaque. This is a read-only save-state
+slice, not native save loading or a complete saved-world restore. It does not
+implement combat, equipment, spending, loot, trade or quest execution. Source
+saves are never modified.
 
 ## Explicit L1_3 to L1_2 scene switch — PORT_ONLY
 

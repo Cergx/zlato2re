@@ -29,9 +29,10 @@ def read_slot(n):
         return f.read()
 
 
-def wallet_world(groups):
-    """Build only the bounded root prefix and inline inventory groups."""
+def wallet_world(groups, root_life=0):
+    """Build the bounded BT_HERO prefix, root LIFE word, and inline groups."""
     body = bytearray(3 * 4 + 0x11c + 3 * 4 + 0x600)
+    struct.pack_into('<i', body, 3 * 4 + 0x11c, root_life)
     for items in groups:
         body.extend(struct.pack('<I', items is not None))
         if items is None:
@@ -200,6 +201,24 @@ class TestSaveCorpus(unittest.TestCase):
         _magic, world0 = load_world(read_slot(0))
         length0, _body0 = load_hero(world0)
         self.assertEqual(length0, 2404)
+
+
+    def test_hero_root_current_life_from_native_and_signed_streams(self):
+        from save_reader import load_hero_root_state, load_world
+
+        _magic, world = load_world(read_slot(1))
+        self.assertEqual(load_hero_root_state(world).current_life, 80)
+        signed = load_hero_root_state(
+            wallet_world((None, None, None), -17))
+        self.assertEqual(signed.current_life, -17)
+
+    def test_hero_root_current_life_rejects_truncated_field(self):
+        from save_reader import load_hero_root_state
+
+        body = bytes(3 * 4 + 0x11c + 3)
+        world = b'BT_HERO ' + struct.pack('<I', len(body)) + body
+        with self.assertRaises(SavError):
+            load_hero_root_state(world)
 
     def test_wallet_uses_owned_second_group_and_skips_item_extras(self):
         from save_reader import SavedWalletItem, load_hero_wallet
