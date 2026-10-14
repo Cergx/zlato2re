@@ -495,7 +495,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'script_state': {}, 'current_quests': current_quests,
         'current_diary': current_diary, 'game_clock': current_clock,
         'quest_window': None, 'quest_body': None,
-        'calculated_close_requested': False,
+        'dialogue_delivery': None,
         'saved_wallet': None, 'saved_wallet_slot': None,
         'saved_hero_root_state': None,
         'saved_owner_items_window': None, 'saved_owner_items_photos': [],
@@ -507,6 +507,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'spell_frames': None,
     }
     from interaction import DialoguePresentation
+    from dialogue_delivery import DialogueDelivery
     presentation = DialoguePresentation(cached_id=None)  # PORT_ONLY bootstrap.
     clear_record = None
     if dialogue_pages:
@@ -585,8 +586,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                   'calculations. OGG playback is a PORT_ONLY DARE route; native '
                   'command handoff, mixing, and spatial parameters remain '
                   'unresolved. The 0x3583 branch calculates its state write, '
-                  'item grant and dated quest registration. Native close/pause '
-                  'timing, completion and persistence remain unsupported.'),
+                  'item grant, dated quest registration and close prefix. '
+                  'Generation is seeded from the active native anchor. Full '
+                  'wire/pause timing, completion invocation and persistence '
+                  'remain unsupported.'),
             wraplength=max(260, frame_width))
         dialogue_notice_label.pack()
     static_hud_notice = None
@@ -1481,7 +1484,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 scene, player, sprite, port_only_text, scale, dialogue_box,
                 speaker=state['port_only_speaker'],
                 viewport_offset=viewport_offset)
-        elif not state['calculated_close_requested'] and not presentation.closed:
+        elif not presentation.closed:
             page = presentation.content
             img = compose_with_dialogue(
                 scene, player, sprite, page['lines'], scale, dialogue_box,
@@ -1574,6 +1577,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         page = dialogue_pages[index]
         result = presentation.receive(page['record'], lambda _record: page)
         if result == 'DISPLAYED':
+            state['dialogue_delivery'] = DialogueDelivery(presentation.cached_id, True)
             clear_dialogue_choice_buttons()
             state['dialogue_index'] = index
             state['dialogue_page_kind'] = 'captured'
@@ -1600,6 +1604,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         result = presentation.receive(anchor['record'], lambda _record: page)
         if result != 'DISPLAYED':
             raise ValueError('viewer cache rejected the calculated native anchor')
+        state['dialogue_delivery'] = DialogueDelivery(presentation.cached_id, True)
         state['dialogue_index'] = anchor['viewer_index']
         state['dialogue_page_kind'] = 'calculated'
         state['dialogue_page'] = page
@@ -1727,20 +1732,28 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                              state['current_diary'].storyline_rows(quest_catalog))
             deferred_command_label.configure(text=(
                 'Calculated MainQuest=%g and item grant; registered quest key(s): %s. '
-                '%d dated quest requests consumed; pending=0. Native completion '
-                'invocation, persistence and close/pause timing remain unsupported.'
-                % (state['script_state']['L1_Svetlograd_s1_MainQuest'], keys, count)))
+                '%d dated quest requests consumed; pending=0. Calculated close '
+                'generation %u cleared presentation. Native completion invocation, '
+                'full Type12, persistence and close/pause timing remain unsupported.'
+                % (state['script_state']['L1_Svetlograd_s1_MainQuest'], keys, count,
+                   state['dialogue_delivery'].generation)))
 
     def receive_calculated_close(calculated):
-        # The script/flag request is calculated. Hiding the local page is a
-        # PORT_ONLY presentation action, not a reconstructed Type12 packet.
-        state['game_clock'] = state['game_clock'].update(int(time.monotonic() * 1000))
+        delivery = state['dialogue_delivery']
+        if (delivery is None or presentation.closed
+                or delivery.generation != presentation.cached_id):
+            raise ValueError('calculated close lacks a synchronized active dialogue')
+        next_delivery, close_header = delivery.close()
+        next_clock = state['game_clock'].update(int(time.monotonic() * 1000))
         queued_quests = state['current_quests'].enqueue(
-            calculated['deferred_commands'], quest_catalog, state['game_clock'])
+            calculated['deferred_commands'], quest_catalog, next_clock)
+        if presentation.receive(close_header, lambda _record: None) != 'CLEARED':
+            raise ValueError('calculated close header did not clear presentation')
+        state['game_clock'] = next_clock
         state['current_inventory'] = calculated['current_inventory']
         state['script_state'] = calculated['script_state']
         state['current_quests'] = queued_quests
-        state['calculated_close_requested'] = True
+        state['dialogue_delivery'] = next_delivery
         clear_dialogue_choice_buttons()
         state['dialogue_index'] = None
         state['dialogue_page_kind'] = None
@@ -1753,8 +1766,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if deferred_command_label is not None:
             deferred_command_label.configure(text=(
                 'Calculated MainQuest=%g and item grant. Quest requests queued: %d. '
-                'Calculated close request; local hiding and event-turn scheduling '
-                'are PORT_ONLY, native Type12 handoff unresolved.'
+                'Calculated close prefix delivered through the presentation cache; '
+                'full Type12 payload and host/event-turn timing remain unsupported.'
                 % (state['script_state']['L1_Svetlograd_s1_MainQuest'],
                    queued_quests.notification_count)))
             deferred_command_label.pack(before=label)
@@ -1766,7 +1779,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
     def show_kotar_page():
         if (not dialogue_pages or state['scene_changed']
-                or state['calculated_close_requested']):
+                or (state['dialogue_delivery'] is not None
+                    and not state['dialogue_delivery'].active)):
             return
         receive_kotar_page(0)
 
@@ -2079,8 +2093,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 root,
                 text='Kotar state writes and the selected Hero item grant are '
                 'calculated. Quest registration is consumed on the next port '
-                'event turn with enqueue-time dates; completion and native '
-                'close/pause timing remain unsupported.',
+                'event turn with enqueue-time dates; close clears the presentation '
+                'cache. Full Type12, completion invocation and native close/pause '
+                'timing remain unsupported.',
                 wraplength=max(260, frame_width))
             kotar_notice_label.pack()
     spell_button = tkinter.Button(

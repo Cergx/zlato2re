@@ -564,8 +564,12 @@ instruction-level causal trace.
 The session commits validated effects together; native failure/rollback policy
 was not claimed. Iteration923 retained quest requests; Iteration925 consumes the
 supported registration projection described below, without completion semantics.
-Local dialogue hiding is PORT_ONLY: the native close-flag consumer, generated
-Type12 record and timing remain unknown. Reopening after this handoff is disabled
+Iteration931 replaces local hiding with calculated close delivery through the
+Client presentation cache. The active generation advances modulo2^32, the
+modeled conversation is released, and the three-word `(generation,0,0)` prefix
+clears both cache mirrors and visible dialogue. Generation starts from the
+active native anchor, not a recovered constructor. Full Type12 payload and
+host/pause scheduling remain unknown. Reopening after this handoff is disabled
 rather than resetting state and granting again. Native item actions, modifiers,
 quest completion and save/load persistence remain unsupported. Seed1/reset0 and
 visible-player identity retain the Iteration922 limits. Verification exercises
@@ -711,4 +715,43 @@ unsupported `0x04000005`. Those inputs remain hypotheses; no actual entry,
 fresh variable population, type3 world model, map selection/travel or save
 persistence is established. The static global-map preview is intentionally
 unchanged. Evidence: `evidence/product-iteration-929.json`.
+
+
+## Calculated active dialogue close delivery (Iteration931)
+
+`dialogue_delivery.DialogueDelivery` models the admitted active close
+continuation used by the calculated Kotar farewell. The viewer now delivers its
+computed header to `DialoguePresentation.receive`; drawing and dialogue guards
+use the resulting closed presentation, not a separate local-hide flag. Inventory,
+script state and dated quest/diary state survive the transition.
+
+Registered `D_CloseDialog` (`0x01000005`, `1403FC60`) sets context `+0x5528`
+only after its argument gate and with a non-null active script. The selected-reply
+consumer `1402C6A4` checks its keyed caller against context `+0x2D4` before
+calling `14043A74`. Active reply preparation `14043220` increments `+0x2C0`
+before VM evaluation. The close branch resets the flag, calls `14044000` to
+release the active script, clears the presentation block and retains the new
+generation in its first word.
+
+The flag is **not a unique cause of an empty header**: a no-output VM result can
+also produce zero phrase/reply count while keeping the active context. Native
+close-setter suppression distinguishes those cases by context release/return;
+generation suppression makes the Client treat the clear as an unchanged record.
+The model supports the eligible closing branch, not guessed no-output behavior.
+
+`runs/iteration931-close-delivery/execute_close.py` executes the actual admitted
+reply, prepare, command and cleanup bytes with controlled VM, numeric-service,
+argument-gate, auxiliary-resource and destructor boundaries. Six generation
+cases include uint32 wrap; inactive/gate controls and two restored ablations
+remain separate from native-game execution. The computed6→7 prefix agrees with
+the independent captured terminal record, which is not an implementation input.
+The actual Tk reply chain verifies closed caches, released modeled context,
+retained reference1019/amount1 and the dated road journal.
+
+Only the three-word presentation prefix is produced. Actor/auxiliary fields,
+audio payloads, full wire serialization, admission, normal-page record
+production, native generation initialization and host delivery cadence remain
+unsupported. Earlier native anchors still supply the active generation and row
+binding; seed1 inventory bootstrap, actor art/placement and HUD layout retain
+their existing PORT_ONLY limits. Evidence: `evidence/product-iteration-931.json`.
 

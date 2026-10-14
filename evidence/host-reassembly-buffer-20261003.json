@@ -3942,7 +3942,7 @@
     "why": "the validator's lesson-loss guard compares the working state file against git HEAD. Once a lossy edit is COMMITTED, HEAD itself contains the loss and the comparison passes forever. These counters are the independent anchor: they live in the evidence file, only ever increase, and the validator requires the state file to meet or exceed them.",
     "state_max_lesson": 133,
     "state_lesson_count": 132,
-    "recorded_at_iteration": 930,
+    "recorded_at_iteration": 931,
     "iteration_914_note": "Iteration914 did not recover a native L3_1 person-interaction consumer: the 14 exact SEF person placements have resource-resolved scr_dialog references, but the bounded current CScript evaluator still fails closed on unsupported state/command paths and does not prove actor/speaker identity. Pivoted to a manual PORT_ONLY exact-resource L3_1 -> L3_2 scene switch, requiring the unique tg_exit_L3_2.scr edge, packaged L3_2 .lvl, and exact L3_2_e_L3_1 points_entrance record. Tk screenshots/content confirmed the L3_2 scene and entry metadata with no actor; the L1_3 -> L1_2 regression remained. 9 focused and 280 full-suite tests passed. Fixed static_hud_layer initialization for non-HUD scene startup. No native game, Ghidra query, instrumentation, or configured-input writes. Existing Ghidra MCP PID26388 was left untouched. See evidence/product-iteration-914.json and runs/iteration914-l3-1-interaction/.",
     "iteration_903_note": "Iteration903 recovered Server FUN_1403A010 Tag2 as a short-circuit boolean AND and FUN_1403D944 result routing (zero -> node+0x08, nonzero -> node+0x0c). D143 node1063 applies that gate to Tag11(L23_IvlisHome_HelpIvlis,16) and Tag7(L23_zevfira_povtor,0), but operand/runtime state and either successor's path to D_Say886 remain unresolved. FUN_1400E710/FUN_14043EAC are a dialogue resource-cache/read/parse path, not proof of click-time dispatch. Four disposable read-only Ghidra queries passed exit/marker/hash/cleanup checks; no game runtime or production code. See evidence/product-iteration-903.json.",
     "iteration_895_note": "Iteration895 reused the full Iteration812 FUN_14055c58 decompilation rather than rerunning its completed Ghidra query. The normal output branch sets event flag0x401, emits it as dword2, and writes a positive-clamped magnitude to dword3; the Iteration820 FUN_1401ccac receiver subtracts dword3 from receiver LIFE when event flag0x400 is set. Static caller fields are source/target Server actor keys, but no runtime actor pair/event was captured. The formula and gameplay input causality remain open. No code/runtime/instrumentation; see evidence/product-iteration-895.json.",
@@ -4231,7 +4231,8 @@
     "iteration_927_note": "Integrated callable admitted-root completion projection in the existing script-request/count-fill/diary pipeline: status1, closed children, preserved start/visibility, current end date, native selector and typed Client normalization. Native0/1/2-open-child cases establish two ordered passes then root;9 distinct time/state comparisons plus3 restored green repeats and RED ablation pass. Real Ivlis resource has8 road completion calls but actual actor/world/eligible full-graph invocation remains unbound; GUI controlled API input is not new playable completion. Missing-root UcError twice remains unknown/unsupported; no no-op invention.307 final suite tests and owned Tk GUI/control pass; helper removed and no game/DXWnd process. No native game/debugger/headless project; MCP/unrelated changes/original861 unknowns preserved. Current NEXT928 must establish eligible real invocation, not another writer/counter inspector.",
     "iteration_928_note": "Exact261-SEF/full-key positive-controlled join closes declared Ivlis ownership toL23, not filenameL2_2. All8 completion sequences require SetLocationAccess(L21_1,2), StageEnable(road,road_5), Complete(road); node253 arity boundary identified. Native4 writer/drain cases establish completion copies prior same-root pending stage enables with status1; newly queued stage5 is admitted and closed in same fill. Integrated existing runnable command/diary API;4 distinct native cases plus split-enqueue control/RED ablation/restored GREEN and11 registration/10 CScript/309 full-suite tests pass. Natural actor/entry/state/location receiver/global-map path unbound; saved vars not injected, no playable completion claim. Opaque stage flags/selectors/times not full-wire modeled; false initialized-selector comment removed, neutral child0 PORT_ONLY. No game/debugger/Ghidra/instrumentation/owned process; original861 unknowns/MCP/unrelated changes preserved. Next929 targets actualL23 entry and required location-effect consumer together, not more registry/request inspectors.",
     "iteration_929_note": "Closed DAT1407F9A0 numeric-variable provider: bootstrap1402FDC0/ctor14002510/vptr1408C410; +14 returns kind or-1, +1C stores only record double unless absent/kind3, +10 reads numeric value. Native handler/real leaves under hash/gate ABI boundaries18 cases, metadata/unrelated unchanged, unsigned edges and guards; native setter RED/restored GREEN. Integrated RS_SetLocationAccess existing finite numeric state/uint32-valued double in strict CScript with following predicate;15 native comparisons/model RED/restored GREEN,12 CScript/11 registration/311 full-suite tests pass. Port absence/type not silently mapped to native no-op; no defaults. OriginalP71 diagnostic advances node253 then unsupported04000005/node267; inputs remain hypotheses, no whole/natural route delivered.3 successful disposable queries plus1 NO FUNCTION/verifierfalse retain code0/logs; pivot to native leaf decode, all4 copies/source hashes/cleanup verified. No game/UI/debugger/instrumentation, MCP/immutable inputs/unrelated edits/original861 unknowns preserved. ActualL23 entry/variable lifecycle/map eligibility/full graph remain NEXT930, not more provider field tracing.",
-    "iteration_930_note": "Native slot1 gameplay and mouse-opened menu observed, but no L23 entry/quest context or gameplay implementation. First command gate timed out; second command JSON decoder aborted; prepublished menu/settings route used instead. All launched run cleanup/input checks passed. This unsuccessful route does not materially narrow the quest blocker; choose a grounded implementation route, not more HUD guesses. See product930."
+    "iteration_930_note": "Native slot1 gameplay and mouse-opened menu observed, but no L23 entry/quest context or gameplay implementation. First command gate timed out; second command JSON decoder aborted; prepublished menu/settings route used instead. All launched run cleanup/input checks passed. This unsuccessful route does not materially narrow the quest blocker; choose a grounded implementation route, not more HUD guesses. See product930.",
+    "iteration_931_note": "Calculated active close generation/cache/context lifecycle integrated; native11cases/6comparisons, independent captured-prefix agreement, distinct generation/close ablations, actual GUI closed and retained inventory/dated diary;314tests OK. Full wire/admission/normal-page producer/host timing remain open. No game/debugger; all7 read-only copies/source content and owned cleanup checked. See product931."
   },
   "cs_compiled_dialogue_format": {
     "status": "PROVEN_STATIC - it is a SERIALISED RECORD STREAM, not a virtual machine",
@@ -6034,6 +6035,362 @@
       ],
       "decision": "Do not repeat the owner delta, tooltip join, packaged template cap, baseline or executable grant. Pivot to the still-unresolved native close-flag-to-clear delivery of the already-calculated Kotar farewell."
     },
-    "next": "Iteration931: recover and integrate RS_CloseDialog(0) flag/consumer/scheduler to outgoing presentation clear on the existing calculated Kotar farewell, with native-backed conditions/order and actual runnable-surface verification; no captured-clear injection or PORT_ONLY local hiding as parity."
+    "next": "Iteration931: recover and integrate D_CloseDialog(0) flag/consumer/scheduler to outgoing presentation clear on the existing calculated Kotar farewell, with native-backed conditions/order and actual runnable-surface verification; no captured-clear injection or PORT_ONLY local hiding as parity.",
+    "planning_name_correction_931": "SUPERSEDED931 naming only: the registered command is D_CloseDialog/01000005. Historical930 unsuccessful route and timing findings remain unchanged."
+  },
+  "ITERATION931_CALCULATED_CLOSE_DELIVERY": {
+    "schema": "zlato2re.product-iteration.v1",
+    "iteration": 931,
+    "title": "Calculated admitted close delivery clears the actual presentation and releases modeled conversation",
+    "status": "IMPLEMENTED_NATIVE_BACKED_CLOSE_PREFIX_AND_CONTEXT_LIFECYCLE; FULL_WIRE_ADMISSION_HOST_TIMING_OPEN",
+    "missing_gameplay_contract": "How the eligible active D_CloseDialog(0) reply reaches native presentation clear and context release; replace local painting suppression without using the captured clear as calculated output.",
+    "method": "Reuse613/772 command registration,548 Client clear contract and923/925/926 executable farewell. Full retained Server instruction census pinning known writer, targeted disposable read-only decompilation, actual Server-byte chain execution with declared ABI boundaries, then real runnable reply controls and independent captured-prefix comparison.",
+    "new_executable_behavior": [
+      "The calculated farewell generates the next uint32 generation and a zero-phrase/zero-reply presentation prefix; the real DialoguePresentation receiver clears content and updates both cache mirrors.",
+      "Modeled active conversation is released. The separate calculated-close local-hide flag is removed; rendering/guards now follow actual presentation closure.",
+      "Existing calculated inventory, script and dated quest/diary effects survive closure. Generation6->7, ref1019/amount1 and road journal were observed in the actual Tk surface, not installed from captured post-state."
+    ],
+    "recovered_contracts": {
+      "canonical_command": "D_CloseDialog id01000005 /1403FC60; RS_CloseDialog was a prior planning-name error, corrected here.",
+      "admission": "1402C6A4 checks its keyed caller against context+2D4 before14043A74; no matching-client admission model was invented for the viewer.",
+      "order": "14043A74 writes LastAnswer, clears stale5528, calls real reply prepare43220; active43220 writes LastPhrase, increments2C0 before VM evaluation and prepares output. D_Close sets5528 only when the gate passes and active2CC is non-null.",
+      "close_consumer": "14043A74 observes5528, resets it, calls44000 to release active script/linked nodes, clears context+4 through+2BF and retains2C0 as output word0. It returns0; context2CC/2D0 are cleared by cleanup. Actor-derived auxiliary fields remain outside the prefix.",
+      "nonunique_clear": "Empty VM output can also produce zero phrase/reply count with return1 and active context retained. Close setter suppression demonstrates this; an empty header alone does NOT prove D_Close execution.",
+      "generation": "Counter increment is in43220, not431D4. 431D4 frees the linked output list; its earlier query-run name was exploratory, not a generation claim."
+    },
+    "verification": {
+      "native_command": "python runs/iteration931-close-delivery/execute_close.py",
+      "native_cases": 11,
+      "differential_command": "python runs/iteration931-close-delivery/verify_delivery.py",
+      "native_port_comparisons": 6,
+      "independent_native_capture": "Computed6->7 prefix matches first12 bytes of PROVEN_RUNTIME evidence/scenarios/kotar-dialogue-clear.json; fixture not used in production close construction.",
+      "ablations": "Generation increment suppression yields unchanged Client cache/visible dialogue (RED); close-flag write suppression retains active native context/return1 even with an empty header (RED). Each UC byte patch restored/read back, final native execution GREEN.",
+      "actual_gui": "Actual --play l1_3 GUI, real3551/31AD/31B4/31B7/31C9/3583 controls; no state-injection or captured-clear callback. Presentation closed, mirrors7, modeled activefalse, MainQuest1, inventory812x1000+1019x1, consumed dated road journal. World, inventory and journal screenshots visually inspected; own Quit exited and DARE backend closed.",
+      "focused_tests": "3 new close lifecycle/wrap/reuse tests and12 CScript tests OK.",
+      "full_suite": "python tests/run_all.py:314 tests OK; preexisting save-corpus/travel floor advisories preserved.",
+      "headless_queries": [
+        {
+          "run": "iteration931-close-consumer",
+          "query": "0x14043BF6",
+          "exit": 0,
+          "verifier": true,
+          "copy_content_unchanged": true,
+          "source_content_unchanged": true,
+          "cleanup_verified": true,
+          "output_bytes": 11204
+        },
+        {
+          "run": "iteration931-close-serializer",
+          "query": "0x14043A74",
+          "exit": 0,
+          "verifier": true,
+          "copy_content_unchanged": true,
+          "source_content_unchanged": true,
+          "cleanup_verified": true,
+          "output_bytes": 24883
+        },
+        {
+          "run": "iteration931-reply-delivery",
+          "query": "0x140441D8",
+          "exit": 0,
+          "verifier": true,
+          "copy_content_unchanged": true,
+          "source_content_unchanged": true,
+          "cleanup_verified": true,
+          "output_bytes": 36032
+        },
+        {
+          "run": "iteration931-close-reset",
+          "query": "0x14044000",
+          "exit": 0,
+          "verifier": true,
+          "copy_content_unchanged": true,
+          "source_content_unchanged": true,
+          "cleanup_verified": true,
+          "output_bytes": 15968
+        },
+        {
+          "run": "iteration931-record-generation",
+          "query": "0x140431D4",
+          "exit": 0,
+          "verifier": true,
+          "copy_content_unchanged": true,
+          "source_content_unchanged": true,
+          "cleanup_verified": true,
+          "output_bytes": 12276
+        },
+        {
+          "run": "iteration931-reply-consumer",
+          "query": "0x1402C6A4",
+          "exit": 0,
+          "verifier": true,
+          "copy_content_unchanged": true,
+          "source_content_unchanged": true,
+          "cleanup_verified": true,
+          "output_bytes": 13042
+        },
+        {
+          "run": "iteration931-reply-prepare",
+          "query": "0x14043220",
+          "exit": 0,
+          "verifier": true,
+          "copy_content_unchanged": true,
+          "source_content_unchanged": true,
+          "cleanup_verified": true,
+          "output_bytes": 23223
+        }
+      ]
+    },
+    "uncertainty_reduced": [
+      "Closed the native flag consumer, prepare-before-VM generation order, admitted-reply clear prefix and script-release continuation for the supported branch.",
+      "Distinguished presentation clearing from active-context release; refuted any uniqueness inference from a zero header.",
+      "Replaced the concrete local-hide approximation with a calculated cache/lifecycle transition in the runnable path."
+    ],
+    "remaining_limits": [
+      "Only12-byte presentation prefix; actor/auxiliary fields, audio payloads, full Type12/wire transport and host/pause cadence remain unmodeled.",
+      "Viewer adopts generation and active conversation from its accepted incoming native anchor; no native constructor, initial dialogue admission or general normal-page producer is claimed.",
+      "VM, numeric provider, argument gate, auxiliary-resource and script-destructor boundaries are controlled in the byte oracle. This is not a new launched native-game trace or proof of every original VM effect.",
+      "Native actor placement/identity, seed1 RNG/bootstrap provenance, inventory layout/action/equipment, actual Ivlis invocation/travel and save/load remain unsupported.",
+      "No claim of full-game completion or naturally restored end-to-end gameplay."
+    ],
+    "cleanup": "No GoldenLand/DXWnd/debugger was launched or live instrumentation installed. All7 owned headless queries exited; logs/verifiers persisted, copied/source project content checked, copy locks/processes absent; MCP backend and historical861 unknowns preserved. VM ablations restored. Actual Tk exited through own Quit; temporary GUI driver removed from.tmp and retained as exact raw source under the run. Unrelated changes preserved.",
+    "next": "Iteration932: replace captured normal-page header/generation input with a recovered resource-output-based presentation producer for the existing calculated Kotar chain. Reuse43220 list-to-header contract and its generation increment; close prefix is completed work. Recover only remaining phrase/reply encoding and initialization/admission links needed for the selected producer, and integrate all dependent steps coherently without inventing actor/auxiliary wire fields.",
+    "artifacts": [
+      {
+        "path": "runs/iteration931-close-consumer/run-manifest.json",
+        "sha256": "18086cbb2ad84a89adbf77a36b015330b9d591e0cc3f7c22c0ec1453adc58718",
+        "bytes": 6288
+      },
+      {
+        "path": "runs/iteration931-close-consumer/query-console.log",
+        "sha256": "59675449ea727e1e1487bc58ae252c26a2df6bb423cba37348ac94d8b7315a00",
+        "bytes": 4708
+      },
+      {
+        "path": "runs/iteration931-close-consumer/query-script.log",
+        "sha256": "6afe76e6ab0d71f8bf6b11226a9eae09cd21d0379eb19248028b0fa9e89634f6",
+        "bytes": 1041
+      },
+      {
+        "path": "runs/iteration931-close-consumer/query-stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "runs/iteration931-close-consumer/query-ghidra.log",
+        "sha256": "d9a52592edb6c94a740d396814f6be3bd883d3121b6a22fece97f68f8a5d37f7",
+        "bytes": 5455
+      },
+      {
+        "path": "runs/iteration931-close-serializer/run-manifest.json",
+        "sha256": "dc8927a9ae1e6bc6cea6670303cca24ee88c41452faefe9782d35fecec17fefe",
+        "bytes": 6324
+      },
+      {
+        "path": "runs/iteration931-close-serializer/query-console.log",
+        "sha256": "7fbb0f19c689f06cca24e5c06fcb2eddc04f7711bc6ddb6d54aa10fa1ed7dc4e",
+        "bytes": 10258
+      },
+      {
+        "path": "runs/iteration931-close-serializer/query-script.log",
+        "sha256": "b53368fe38061d900a0213ac88516caf649febe2fa97e4bd06704ea75a9c470e",
+        "bytes": 3260
+      },
+      {
+        "path": "runs/iteration931-close-serializer/query-stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "runs/iteration931-close-serializer/query-ghidra.log",
+        "sha256": "1d7d64eca7d99b608368f0d2ea930276be19d8f91944ba232f294a1fa69262d0",
+        "bytes": 11365
+      },
+      {
+        "path": "runs/iteration931-reply-delivery/run-manifest.json",
+        "sha256": "1c06590eb92936b4fbe674fd6bebce098ae4d4084504d037ee3f0138e76dd2d6",
+        "bytes": 6306
+      },
+      {
+        "path": "runs/iteration931-reply-delivery/query-console.log",
+        "sha256": "138c9cc93f0d872451663c8fc4e4aff25d5c25431ecccd8d9413dc25bb372646",
+        "bytes": 15141
+      },
+      {
+        "path": "runs/iteration931-reply-delivery/query-script.log",
+        "sha256": "0dcdb96703ddca92cf8c9ff19be338fbbb9f5253caa7af65caaec21a0c82997f",
+        "bytes": 4103
+      },
+      {
+        "path": "runs/iteration931-reply-delivery/query-stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "runs/iteration931-reply-delivery/query-ghidra.log",
+        "sha256": "2848d5ceb30be06164051e573f68cad3e3c919c4bd2aa36a38690bfbf65dace9",
+        "bytes": 16788
+      },
+      {
+        "path": "runs/iteration931-close-reset/run-manifest.json",
+        "sha256": "5824997c49264c4416e37f144213b84227e994279d60d8a035a480fd7bba690c",
+        "bytes": 6279
+      },
+      {
+        "path": "runs/iteration931-close-reset/query-console.log",
+        "sha256": "18d2f9a3e6d7063ff727ba7f223a48252b8d8a051c07862c8dc2e291233a2ac4",
+        "bytes": 6637
+      },
+      {
+        "path": "runs/iteration931-close-reset/query-script.log",
+        "sha256": "412652c10aed80ebc7c01969bccf8ad4308de6cb82f9cc70c52f3d552dd7dd24",
+        "bytes": 1847
+      },
+      {
+        "path": "runs/iteration931-close-reset/query-stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "runs/iteration931-close-reset/query-ghidra.log",
+        "sha256": "1f41ff933517583f6b9c21717fa824bfd33628ded387e2d42ec2bd0a676eca1f",
+        "bytes": 7484
+      },
+      {
+        "path": "runs/iteration931-record-generation/run-manifest.json",
+        "sha256": "33b0ab2051f28a5cf6069fdda99d393f133e0e9e4fa958279812c9c1a1308c70",
+        "bytes": 6333
+      },
+      {
+        "path": "runs/iteration931-record-generation/query-console.log",
+        "sha256": "1f7b0e85de55aa00046cd80dfe903dbe8acde10746cf6fea5130cfcdc06f4b33",
+        "bytes": 5469
+      },
+      {
+        "path": "runs/iteration931-record-generation/query-script.log",
+        "sha256": "dc19037ac841d2a297f45eb9a116714cbcc15b4c12ab71498de05e10cc213103",
+        "bytes": 631
+      },
+      {
+        "path": "runs/iteration931-record-generation/query-stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "runs/iteration931-record-generation/query-ghidra.log",
+        "sha256": "0d83d20c84086b9b5e3a397e11abf2c85aec83ee60750b4d914607e0939bad7c",
+        "bytes": 6176
+      },
+      {
+        "path": "runs/iteration931-reply-consumer/run-manifest.json",
+        "sha256": "025a490bcec2cfad6599cb8cbdb33f19f1975a131c6f695dc6d4f3244caf5f0c",
+        "bytes": 6304
+      },
+      {
+        "path": "runs/iteration931-reply-consumer/query-console.log",
+        "sha256": "aeb4dbc76dd72c06b66bc682a58be061f44de6eb84a692fd47c9f2b3cabd23ce",
+        "bytes": 5634
+      },
+      {
+        "path": "runs/iteration931-reply-consumer/query-script.log",
+        "sha256": "60852fbdeecd3cedc39ef7470e4bb715c0301d8c4e36bd20b60d2cad795102d2",
+        "bytes": 1027
+      },
+      {
+        "path": "runs/iteration931-reply-consumer/query-stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "runs/iteration931-reply-consumer/query-ghidra.log",
+        "sha256": "0d15cce3824e41f1452341a8da3470a7a51c580c2025ffba37f67f7a863e7888",
+        "bytes": 6381
+      },
+      {
+        "path": "runs/iteration931-reply-prepare/run-manifest.json",
+        "sha256": "f209ff7ef29b896c325b09deda3efafd8e5eb0f8a1f8b7ac6d96ba3d88be29e1",
+        "bytes": 6296
+      },
+      {
+        "path": "runs/iteration931-reply-prepare/query-console.log",
+        "sha256": "b0bee3b1103c8753a834f919a403d1792362fcadbced5703ca10849011edb16b",
+        "bytes": 9649
+      },
+      {
+        "path": "runs/iteration931-reply-prepare/query-script.log",
+        "sha256": "bce1dff27704ef58b5ead04a5d661a8e1cc4b6facf37171aaa28667998aaf797",
+        "bytes": 2778
+      },
+      {
+        "path": "runs/iteration931-reply-prepare/query-stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "runs/iteration931-reply-prepare/query-ghidra.log",
+        "sha256": "9f9164efe7b4e73c9b208fbfc6658596cda2d6d928a8dfa45e2d803232dd1e5d",
+        "bytes": 10796
+      },
+      {
+        "path": "runs/iteration931-close-delivery/close-field-census.json",
+        "sha256": "72cedb81e7fab357f59bad286cce171ec9d0c43eb12aa23c4ea5f6041d34765f",
+        "bytes": 1214
+      },
+      {
+        "path": "runs/iteration931-close-delivery/execute_close.py",
+        "sha256": "068cd9d54c5fe987112b584038558c51748eb8db609699301235e701aa6cc0ff",
+        "bytes": 5433
+      },
+      {
+        "path": "runs/iteration931-close-delivery/gui/farewell-before.png",
+        "sha256": "e75270746b7374b8eb6583bb73afd5d295393db70e177db25aca58f4c7b5706f",
+        "bytes": 169480
+      },
+      {
+        "path": "runs/iteration931-close-delivery/gui/gui-smoke.json",
+        "sha256": "67c41dd7d5e52017f7cf36f9667f046ee0a7c5f153af76b8e9a6d50aea325c37",
+        "bytes": 2340
+      },
+      {
+        "path": "runs/iteration931-close-delivery/gui/inventory-after-close.png",
+        "sha256": "239f97deaa273b057e38e4dcd932598da3ca04de229a5d06e424e2533bbeaa01",
+        "bytes": 150831
+      },
+      {
+        "path": "runs/iteration931-close-delivery/gui/journal-after-close.png",
+        "sha256": "4095955a2c55e172146ec33da2dddde71a46083819832908cfad2bddb189eb4a",
+        "bytes": 14339
+      },
+      {
+        "path": "runs/iteration931-close-delivery/gui/observing-smoke-source.txt",
+        "sha256": "b7363c3f4014fd83348843de8053b6b64e601f8d7e3f917bb7cb6e3a45fa296d",
+        "bytes": 4876
+      },
+      {
+        "path": "runs/iteration931-close-delivery/gui/viewer-output/play_last.png",
+        "sha256": "1a88ac18be50e03a48cc20236a390debc2a795033ec4e35930d6db3fbba62fbd",
+        "bytes": 297774
+      },
+      {
+        "path": "runs/iteration931-close-delivery/gui/viewer-output/play_start.png",
+        "sha256": "94dc2003c0aa589c820ce733dedcb75458393d983c4eb9203a5e53b5bcde40d4",
+        "bytes": 293226
+      },
+      {
+        "path": "runs/iteration931-close-delivery/gui/world-after-close.png",
+        "sha256": "d649b2e8eb6cc2f8ea4fdf8a808f2748e691584578b43a38b6cff3c1dc6bd1eb",
+        "bytes": 366732
+      },
+      {
+        "path": "runs/iteration931-close-delivery/native-close.json",
+        "sha256": "959296eeead1db20aa2ae1be19831ced3c5ba7c7469b562c1263356f28330b4f",
+        "bytes": 7180
+      },
+      {
+        "path": "runs/iteration931-close-delivery/verify_delivery.py",
+        "sha256": "f75f3769a0e1f75bb4e5a758edccfb46cf518b41681d6c1cdca730ba4bdf440f",
+        "bytes": 1695
+      }
+    ]
   }
 }

@@ -43,6 +43,7 @@ FLOORS = {
     'test_compositor.py': 6, 'test_dialogue.py': 12, 'test_dialogue_corpus.py': 6,
     'test_cscript_dialogue_subset.py': 12,
     'test_dialogue_presentation.py': 6,
+    'test_dialogue_delivery.py': 3,
     'test_global_map.py': 2, 'test_interaction.py': 4, 'test_movement.py': 8,
     'test_person_placement.py': 33,
     'test_render_debug.py': 7,
