@@ -1,0 +1,74 @@
+{
+  "iteration": 921,
+  "title": "Fresh-Hero static owner initializer selects packaged hero_items inventory",
+  "status": "IMPLEMENTATION_ENABLING_BASELINE_RESOURCE_LINK_RECOVERED; NO_NEW_EXECUTABLE_GAMEPLAY",
+  "missing_gameplay_contract": "Identify the data-backed fresh-Hero current-owner initialization input needed for calculated Kotar reward execution, without injecting captured money or owner handles.",
+  "why_this_investigation": "The live Current NEXT proposed reading actor+0x2ab0 as the baseline resource input. A bounded fresh-start read-only observation checks that premise; the already-retained direct restore caller census supplies a different producer route when that current string is empty. Dependent decompilation resolves the exact resource argument and owner destination within this same milestone.",
+  "reused_not_new": [
+    "Iteration885 observer topology, unique Server Hero identity, direct owner/registry occupancy and Client-party join; Iteration852 screenshot references and proven startup input path.",
+    "Iteration800 restore routine and its empty-string guard; Iterations866/893 MON_1_0_1 reference812 crosswalk; Iteration920 template prefix.",
+    "Kotar command order, reward outcome, quantity/mode-zero insertion gates and quest pending-record contracts remain prior work."
+  ],
+  "new_contract": {
+    "module": "Server.dll",
+    "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+    "initializer": "FUN_14018990",
+    "guard": "param_1 dword at +0x220 == 0",
+    "actor_identity": "This branch copies the literal Hero at 0x1408C71C to the bounded name record at actor+0x48 (text+0x4c).",
+    "resource_argument": "0x14018B85 pushes literal hero_items at 0x1408E598; 0x14018B8A pushes scripts\\inventory\\%s.inv at 0x1408E57C; formatter call at 0x14018B9F.",
+    "owner_handoff": "0x14018BB4 calls FUN_140489EC with the formatted path; 0x14018BBC stores EAX to actor+0x10. This branch bypasses the actor+0x2ab0 restore-name path.",
+    "packaged_member": "scripts\\inventory\\hero_items.inv",
+    "member_sha256": "049a33352aa565aea1da593fc8f7d25258ec482a0ccbc144fb2ebe74504d3d8e",
+    "resource_headers_raw": {"regenerate_chance": [1], "chance_decrease": [1], "quantity_decrease": [1]},
+    "resource_item_raw": {"id": "MON_1_0_1", "nums": [1,100,100,1000,1000]},
+    "loader_boundary": "FUN_140489EC allocates/resolves an owner, opens/parses the selected resource via FUN_14047784, tests regeneration/probability and world-level-dependent row guards, draws a quantity, applies the recovered template cap, and invokes mode-zero creation. Exact parser column/header mapping and gate semantics are not yet recovered here."
+  },
+  "native_observation": {
+    "route": ["DRAG@768:147", "DRAG@847:724"],
+    "replies_sent": 0,
+    "actual_UI_state": "Initial Kotar dialogue: greeting to Vertas and reply Я слушаю; screenshot inspected directly, not inferred from pixel change.",
+    "samples": 2,
+    "control_interval": "2 seconds without input between captures",
+    "Hero_actor_key": 22,
+    "Client_party_matches_Hero": true,
+    "equipment_owner_key": 37,
+    "current_owner_key": 39,
+    "current_inventory_name": "Empty direct C string at actor+0x2ab0 in both stable captures. Bytes after the first NUL are uninterpreted and do not supply a resource name.",
+    "observed_item": {"kind":18,"reference":812,"amount":1000,"stable":true},
+    "causality_limit": "No initializer entry, branch selection or item writer was instrumented. Matching resource/native amount is independent corroboration, not a runtime call trace. Current empty name does not prove a resource was never used earlier."
+  },
+  "uncertainty_actually_reduced": "Closed the exact static fresh-Hero resource argument and return-to-current-owner destination: hero_items.inv through FUN_140489EC, not a guessed name from actor+0x2ab0. Found the real packaged baseline row independently of captured quantity1000. Narrowed the remaining calculation prerequisite to the selected loader's parser/gates rather than another template/provider/name census.",
+  "integration_decision": {
+    "new_executable_gameplay_behavior": false,
+    "production_files_changed": [],
+    "reason": "Do not seed the current owner from observations or assume the meaning/order of five raw .inv integers. Supported baseline calculation still requires exact parser and probability/level contracts; full farewell quest-drain effects and persistence remain separate unresolved boundaries. No new inspector or partial farewell implementation added."
+  },
+  "verification": {
+    "command": "python runs/iteration921-hero-baseline/verify_contract.py",
+    "result": "VERIFIED: both live controls, all raw-region/item hashes, Client/Server/owner joins, actual packaged member hash/row, section-mapped Capstone producer instructions and source/copy integrity checks passed.",
+    "headless_queries": [
+      {"run":"iteration921-baseline-producer","address":"0x14018990","exit":0,"verifier":true,"copy_content_unchanged":true,"cleanup_verified":true,"output_bytes":32151},
+      {"run":"iteration921-baseline-loader","address":"0x140489EC","exit":0,"verifier":true,"copy_content_unchanged":true,"cleanup_verified":true,"output_bytes":49527}
+    ],
+    "logs": "Exact normalized argv/cwd, exit code and verifier checkpoint retained in each run-manifest.json; stdout, stderr, Ghidra/script logs retained separately.",
+    "source_integrity": "All source project content files recorded before each copy match current per-file SHA256; each disposable copy is unchanged before/after query. Historical original-project pre-861 equality and failed-launch/matcher causes remain UNKNOWN.",
+    "tests": "No production edits or permanent tests. Native scenario and reproducible offline contract verification executed; no port gameplay verification claimed."
+  },
+  "safety_cleanup": {
+    "native_harness_manifest":"runs/20261014T055925.789082Z-input-f21bad2e/manifest.json",
+    "native_status":"COMPLETED",
+    "HKCU_restored":true,
+    "HKCU_restore_errors":[],
+    "disposable_reset_hash_verified":true,
+    "cleanup_errors":[],
+    "remaining_game_DXWnd_processes":[],
+    "debugger_or_instrumentation":false,
+    "headless_copy_locks_and_owned_processes_remaining":false,
+    "MCP_backend":"Untouched; unlocked source copied, only disposable projects opened read-only.",
+    "unrelated_changes":"Preserved; stable charter excluded from staging."
+  },
+  "artifacts": ["runs/iteration921-hero-baseline/observe.py","runs/iteration921-hero-baseline/observation.json","runs/iteration921-hero-baseline/setup.png","runs/iteration921-hero-baseline/gameplay.png","runs/iteration921-hero-baseline/harness-stdout.log","runs/iteration921-hero-baseline/verify_contract.py","runs/iteration921-hero-baseline/verification.json","runs/iteration921-baseline-producer/run-manifest.json","runs/iteration921-baseline-producer/query-console.log","runs/iteration921-baseline-producer/query-stderr.log","runs/iteration921-baseline-producer/query-script.log","runs/iteration921-baseline-producer/query-ghidra.log","runs/iteration921-baseline-loader/run-manifest.json","runs/iteration921-baseline-loader/query-console.log","runs/iteration921-baseline-loader/query-stderr.log","runs/iteration921-baseline-loader/query-script.log","runs/iteration921-baseline-loader/query-ghidra.log"],
+  "central_evidence_key":"ITERATION921_HERO_BASELINE_RESOURCE_PRODUCER",
+  "remaining_limits": ["Selected .inv parser column/header mapping and RNG/level guards unresolved; do not inject captured counts.","Runtime initializer-call causality not captured.","No calculated terminal reward, native quest-drain effects, or acquired-state save persistence implemented."],
+  "next":"Iteration922: recover the exact FUN_14047784 parser mapping plus FUN_14006288/FUN_140061E4 probability/range semantics used by the now-grounded hero_items loader; implement and integrate the deterministic supported fresh-Hero current-owner baseline and calculated reward/state subset when those guards are supported. Keep quest-drain/persistence limits explicit. No repeat startup/name/provider inspector."
+}
