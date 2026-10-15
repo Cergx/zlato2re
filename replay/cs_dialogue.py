@@ -17,7 +17,9 @@ RS_STORYLINE_ENABLE = 0x07000004
 RS_STAGE_ENABLE = 0x07000001
 RS_SET_LOCATION_ACCESS = 0x07000008
 WRITABLE_STATE = frozenset(('Kotar_povtor', 'L1_Svetlograd_s1_MainQuest'))
-SUPPORTED_STATE = frozenset(('LastPhrase', 'LastAnswer', 'L21_1_state')) | WRITABLE_STATE
+SUPPORTED_STATE = frozenset(('LastPhrase', 'LastAnswer', 'L21_1_state',
+                             'L23_IvlisHome_HelpIvlis',
+                             'L1_Svetlograd_n1_GetWeapon')) | WRITABLE_STATE
 
 
 class UnsupportedDialogueScript(ValueError):
@@ -80,17 +82,53 @@ def _string(node, label):
     return value
 
 
+def _predicate(nodes, index, state, active=None):
+    """Finite numeric comparisons and native short-circuit AND only."""
+    if active is None:
+        active = set()
+    if index in active:
+        raise UnsupportedDialogueScript('cycle in dialogue predicate')
+    active.add(index)
+    try:
+        node = nodes[index]
+        left_index, right_index = _link(nodes, node, 0x10), _link(nodes, node, 0x14)
+        if left_index is None or right_index is None:
+            raise UnsupportedDialogueScript('incomplete dialogue predicate')
+        if node.tag == 2:
+            return (_predicate(nodes, left_index, state, active)
+                    and _predicate(nodes, right_index, state, active))
+        if node.tag not in (7, 10, 11):
+            raise UnsupportedDialogueScript('unsupported predicate tag %d' % node.tag)
+        left, right = nodes[left_index], nodes[right_index]
+        if left.tag != 23 or right.tag != 24:
+            raise UnsupportedDialogueScript('unsupported predicate operands')
+        name = _name(left)
+        if name not in SUPPORTED_STATE or name not in state:
+            raise UnsupportedDialogueScript('unsupported or absent state variable %r' % name)
+        actual, expected = state[name], right.f64
+        if any(not isinstance(value, (int, float)) or not math.isfinite(value)
+               for value in (actual, expected)):
+            raise UnsupportedDialogueScript('predicate operand is not finite numeric state')
+        if node.tag == 7:
+            return actual == expected
+        return actual < expected if node.tag == 11 else actual > expected
+    finally:
+        active.remove(index)
+
+
 def evaluate_supported_dialogue(nodes, initial_state):
     """Calculate the supported Kotar graph, including its farewell requests.
 
     State writes and selected person/item arguments are calculated. The caller
     applies supported current-owner and quest effects. Quest requests remain
     ordered and deferred until the separate registration/diary consumer.
-    D_CloseDialog produces a calculated request; native Type12 generation and
-    timing remain unknown. D_PlaySound is a separate PORT_ONLY audio action.
+    D_CloseDialog produces a calculated request; the admitted delivery context
+    owns generation. Full wire/timing remain open; audio is PORT_ONLY.
 
-    Control flow is limited to tag49 continuations, tag7 equality and
-    convergent tag50 wrappers. The first graph node is the entry point.
+    Control flow is limited to tag49 continuations, finite tag7 equality,
+    tag10 strict-greater/tag11 strict-less and short-circuit tag2 AND,
+    plus convergent tag50 wrappers.
+    Native binary loading binds the first allocated graph node as the entry.
     """
     if not nodes or not isinstance(initial_state, dict):
         raise UnsupportedDialogueScript('missing graph or dialogue state')
@@ -120,22 +158,8 @@ def evaluate_supported_dialogue(nodes, initial_state):
             pc = _link(nodes, node, 0x0C)
             continue
 
-        if node.tag == 7:
-            left_index = _link(nodes, node, 0x10)
-            right_index = _link(nodes, node, 0x14)
-            if left_index is None or right_index is None:
-                raise UnsupportedDialogueScript('incomplete equality predicate')
-            left, right = nodes[left_index], nodes[right_index]
-            if left.tag != 23 or right.tag != 24:
-                raise UnsupportedDialogueScript('unsupported predicate operands')
-            name = _name(left)
-            if name not in SUPPORTED_STATE or name not in state:
-                raise UnsupportedDialogueScript('unsupported or absent state variable %r' % name)
-            expected = right.f64
-            actual = state[name]
-            if not isinstance(expected, (int, float)) or not math.isfinite(expected):
-                raise UnsupportedDialogueScript('predicate constant is not finite')
-            pc = _link(nodes, node, 0x0C if actual == expected else 0x08)
+        if node.tag in (2, 7, 10, 11):
+            pc = _link(nodes, node, 0x0C if _predicate(nodes, pc, state) else 0x08)
             continue
 
         if node.tag == 50:

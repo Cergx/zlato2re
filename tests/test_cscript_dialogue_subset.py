@@ -13,7 +13,8 @@ from automation.host_paths import resolve_host_path
 from cs_dialogue import UnsupportedDialogueScript, evaluate_supported_dialogue
 from input_play import (_anchor_calculated_kotar_page, _calculated_kotar_page,
                         _kotar_native_anchor_records, _kotar_script_nodes,
-                        _observed_kotar_pages)
+                        _observed_kotar_pages, _initial_kotar_page,
+                        _kotar_initial_world_inputs)
 from pak_reader import Pak
 from inventory import initialize_fresh_hero_inventory
 
@@ -38,6 +39,24 @@ def location_graph(word):
     ]
 
 
+def predicate_graph(tag):
+    def node(kind, value=None, text=None, links=None):
+        return SimpleNamespace(tag=kind, f64=value, s=text, dword=links or {})
+    def output(left, call):
+        return node(50, links={0x10: ('node', left), 0x14: ('node', call),
+                               0x08: ('node', 11), 0x0C: ('node', 11)})
+    return [
+        node(tag, links={0x10: ('node', 1), 0x14: ('node', 2),
+                         0x0C: ('node', 3), 0x08: ('node', 7)}),
+        node(23, text=b'L23_IvlisHome_HelpIvlis'), node(24, 7.0),
+        output(4, 5), node(23, text=b'result'),
+        node(48, float(0x01000004), links={0x18: ('node', 6)}), node(24, 111.0),
+        output(8, 9), node(23, text=b'result'),
+        node(48, float(0x01000004), links={0x18: ('node', 10)}), node(24, 222.0),
+        node(49),
+    ]
+
+
 class TestKotarCscriptSubset(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -52,6 +71,58 @@ class TestKotarCscriptSubset(unittest.TestCase):
             (ROOT / 'evidence' / 'client-dialogue-cs-20261004.json')
             .read_text(encoding='utf-8')
         )['RUNTIME_ITERATION762_CSCRIPT_D_SAY_TYPE12_SOURCE']['runtime']['host_type12']
+
+    def test_initial_compiled_page_matches_independent_native_header(self):
+        import struct
+        from dialogue_delivery import DialogueDelivery
+        inputs = _kotar_initial_world_inputs()
+        before = dict(inputs)
+        page = _initial_kotar_page(
+            self.levels, self.sdb, 'l1_3', self.nodes, inputs)
+        self.assertEqual(page['keys'], self.pages[0]['keys'])
+        delivery, header = DialogueDelivery(0, True).page(
+            page['keys'][0], page['keys'][1:])
+        self.assertEqual(header, self.pages[0]['record'][:12])
+        self.assertEqual(struct.unpack_from('<I', header)[0], 1)
+        self.assertTrue(delivery.active)
+        self.assertEqual(inputs, before)
+        self.assertEqual(page['script_state'], before)
+        self.assertFalse(page['close_requested'])
+
+    def test_initial_entry_does_not_default_missing_world_inputs(self):
+        inputs = _kotar_initial_world_inputs()
+        for name in inputs:
+            with self.subTest(missing=name), self.assertRaises(UnsupportedDialogueScript):
+                _initial_kotar_page(
+                    self.levels, self.sdb, 'l1_3', self.nodes,
+                    {key: value for key, value in inputs.items() if key != name})
+
+    def test_strict_numeric_predicates_preserve_equality_boundary(self):
+        for tag, cases in ((11, ((6,111),(7,222),(8,222))),
+                           (10, ((6,222),(7,222),(8,111)))):
+            for actual, phrase in cases:
+                with self.subTest(tag=tag,actual=actual):
+                    result=evaluate_supported_dialogue(predicate_graph(tag), {
+                        'LastPhrase':0, 'LastAnswer':0,
+                        'L23_IvlisHome_HelpIvlis':actual})
+                    self.assertEqual(result['phrase_key'],phrase)
+            with self.assertRaises(UnsupportedDialogueScript):
+                evaluate_supported_dialogue(predicate_graph(tag), {
+                    'LastPhrase':0, 'LastAnswer':0,
+                    'L23_IvlisHome_HelpIvlis':float('nan')})
+
+    def test_and_does_not_read_unsupported_right_operand_when_left_false(self):
+        nodes=predicate_graph(11)
+        nodes.extend((nodes[0], SimpleNamespace(
+            tag=7,f64=None,s=None,dword={0x10:('node',14),0x14:('node',15)}),
+            SimpleNamespace(tag=23,f64=None,s=b'UnrecoveredVariable',dword={}),
+            SimpleNamespace(tag=24,f64=0.0,s=None,dword={})))
+        nodes[0]=SimpleNamespace(tag=2,f64=None,s=None,dword={
+            0x10:('node',12),0x14:('node',13),0x0C:('node',3),0x08:('node',7)})
+        state={'LastPhrase':0,'LastAnswer':0,'L23_IvlisHome_HelpIvlis':7}
+        self.assertEqual(evaluate_supported_dialogue(nodes,state)['phrase_key'],222)
+        with self.assertRaises(UnsupportedDialogueScript):
+            evaluate_supported_dialogue(nodes,{**state,'L23_IvlisHome_HelpIvlis':6})
 
     def test_compiled_graph_calculates_independent_native_stage1_keys(self):
         page = _calculated_kotar_page(

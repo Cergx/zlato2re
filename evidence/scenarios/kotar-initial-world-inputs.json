@@ -1,0 +1,20 @@
+{
+  "status": "PROVEN_RUNTIME_INPUTS",
+  "scope": "Captured numeric world inputs at one fresh no-reply initial Kotar session; NOT a general fresh-world initializer or captured output page. Dialogue reset/first generation are calculated from the native933 contract.",
+  "variables": {
+    "L23_IvlisHome_HelpIvlis": {"raw_hex": "000000000000000000000000", "type_word": 0},
+    "Kotar_povtor": {"raw_hex": "000000000000000000000000", "type_word": 0},
+    "L1_Svetlograd_n1_GetWeapon": {"raw_hex": "000000000000000000000000", "type_word": 0}
+  },
+  "observation": {
+    "path": "runs/iteration934-initial-inputs-complete/observation.json",
+    "sha256": "870bdd6de26100dfae55db1651e904ef02e83deb8fa095b076ad32aa246be6d2",
+    "samples": 2,
+    "reply_inputs": 0
+  },
+  "screen": {
+    "path": "runs/iteration934-initial-inputs-complete/gameplay.png",
+    "sha256": "e86de75d816fc9782f2f077ad185be72175614b87595d7ba9692370f2571c55a",
+    "content": "Initial Kotar greeting and Я слушаю reply; inspected1024x768 screenshot."
+  }
+}

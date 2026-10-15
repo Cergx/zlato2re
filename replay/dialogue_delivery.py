@@ -1,8 +1,8 @@
 """Supported admitted Server reply headers, not full Type12 wire or scheduling.
 
-The caller supplies the initial generation of an admitted active conversation.
-The viewer seeds it once from its initial incoming record, then calculates
-normal-page and close generations. Constructor and actor admission stay separate.
+The viewer's explicitly admitted initial conversation starts at the native
+successful-load reset generation0. Actor/client admission and the Client cache
+constructor remain separate; normal-page and close generations are calculated.
 """
 from dataclasses import dataclass
 import struct

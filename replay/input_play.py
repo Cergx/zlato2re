@@ -535,7 +535,6 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         12, 12, max(24, min(1010, frame_width - 12)),
         max(50, min(dialogue_max_height, frame_height - 12)))
     status_label = None
-    dialogue_reply_button = None
     audio_status_label = (
         tkinter.Label(
             root,
@@ -587,8 +586,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                   'command handoff, mixing, and spatial parameters remain '
                   'unresolved. The 0x3583 branch calculates its state write, '
                   'item grant, dated quest registration and close prefix. '
-                  'Normal-page and close headers are calculated; only the initial '
-                  'generation is seeded from a native checkpoint. Full '
+                  'Initial, normal and close headers are calculated from admitted '
+                  'generation0. Initial world variables are captured native inputs, '
+                  'not a recovered fresh-world initializer. Full '
                   'wire/pause timing, completion invocation and persistence '
                   'remain unsupported.'),
             wraplength=max(260, frame_width))
@@ -1071,10 +1071,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                           'prior scene and is disabled.'))
             if kotar_button is not None:
                 kotar_button.configure(
-                    text='Dialogue checkpoint belongs to prior scene; disabled',
+                    text='Admitted dialogue belongs to prior scene; disabled',
                     state='disabled')
-            if dialogue_reply_button is not None:
-                dialogue_reply_button.pack_forget()
             if dialogue_choice_frame is not None:
                 dialogue_choice_frame.pack_forget()
             clear_dialogue_choice_buttons()
@@ -1438,10 +1436,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         index = state['dialogue_index']
         is_calculated_choice_page = (
             state['dialogue_page_kind'] == 'calculated'
-            and index in (1, 2, 3, 4, 5))
+            and index in (0, 1, 2, 3, 4, 5))
         if is_calculated_choice_page:
-            if dialogue_reply_button is not None:
-                dialogue_reply_button.pack_forget()
             if (dialogue_choice_frame is not None
                     and state['dialogue_choice_buttons']
                     and not dialogue_choice_frame.winfo_manager()):
@@ -1449,33 +1445,6 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         else:
             if dialogue_choice_frame is not None:
                 dialogue_choice_frame.pack_forget()
-            if dialogue_reply_button is not None:
-                from interaction import captured_reply_transition
-                if index in (0, 2):
-                    selected_key = dialogue_pages[index]['selected_reply_key']
-                    if state['dialogue_error'] is not None:
-                        dialogue_reply_button.configure(
-                            text='Unsupported CScript path: %s'
-                            % state['dialogue_error'],
-                            state='disabled')
-                    else:
-                        dialogue_reply_button.configure(
-                            text='Calculate supported CScript reply for 0x%04X'
-                            % int(selected_key, 0),
-                            state='normal')
-                    if not dialogue_reply_button.winfo_manager():
-                        dialogue_reply_button.pack(before=label)
-                else:
-                    edge = (captured_reply_transition(dialogue_pages, index)
-                            if index is not None else None)
-                    if edge is None:
-                        dialogue_reply_button.pack_forget()
-                    else:
-                        dialogue_reply_button.configure(
-                            text='Select captured reply: %s' % edge[1],
-                            state='normal')
-                        if not dialogue_reply_button.winfo_manager():
-                            dialogue_reply_button.pack(before=label)
         viewport_offset = viewport['offset']
         if movement is not None:
             img = compose_world_view()
@@ -1520,7 +1489,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 if movement is not None else
                 'PORT_ONLY/UNSUPPORTED — arrows: debug step / h j k l: pan view / Run: approach / Q: quit'
                 if port_only_mode else
-                'CSCRIPT SLICE — arrows: debug nudge / h j k l: pan / D: replay / later edges: captured / Q: quit'
+                'CSCRIPT SLICE — arrows: debug nudge / h j k l: pan / D: admitted entry / calculated dialogue / Q: quit'
                 if dialogue_pages else
                 'PORT VIEW — arrows: debug nudge / h j k l: pan view / Q: quit')
             position = (
@@ -1574,28 +1543,6 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 % (hit.get('id', '?'), len(port_only_text)))
         return True
 
-    def receive_kotar_page(index):
-        page = dialogue_pages[index]
-        result = presentation.receive(page['record'], lambda _record: page)
-        if result == 'DISPLAYED':
-            state['dialogue_delivery'] = DialogueDelivery(presentation.cached_id, True)
-            clear_dialogue_choice_buttons()
-            state['dialogue_index'] = index
-            state['dialogue_page_kind'] = 'captured'
-            state['dialogue_page'] = page
-            state['dialogue_error'] = None
-        refresh()
-        deferred_commands = page.get('deferred_commands', ())
-        if deferred_command_label is not None and deferred_commands:
-            references = ', '.join(
-                command['reference'] for command in deferred_commands)
-            deferred_command_label.configure(
-                text=('Deferred script command reference(s): %s. Native quest '
-                      'effect is unresolved; no quest state was changed.'
-                      % references))
-            deferred_command_label.pack(before=spell_button)
-        elif deferred_command_label is not None:
-            deferred_command_label.pack_forget()
 
     def receive_calculated_kotar_page(calculated, required_index=None):
         page, anchor = _anchor_calculated_kotar_page(
@@ -1603,8 +1550,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if required_index is not None and anchor['viewer_index'] != required_index:
             raise ValueError('calculated page matched an unexpected native checkpoint')
         delivery = state['dialogue_delivery']
-        if (delivery is None or presentation.closed
-                or delivery.generation != presentation.cached_id):
+        bootstrap = (delivery is not None and delivery.generation == 0
+                     and presentation.cached_id is None and presentation.closed)
+        if (delivery is None or
+                (not bootstrap and delivery.generation != presentation.cached_id)):
             raise ValueError('calculated page lacks a synchronized active dialogue')
         next_delivery, header = delivery.page(page['keys'][0], page['keys'][1:])
         result = presentation.receive(header, lambda _record: page)
@@ -1783,45 +1732,29 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         # Do not drain within the VM or merely by opening the journal.
         root.after_idle(pull_quest_registrations)
 
-    def show_kotar_page():
+    def start_kotar_dialogue():
         if (not dialogue_pages or state['scene_changed']
-                or (state['dialogue_delivery'] is not None
-                    and not state['dialogue_delivery'].active)):
+                or state['dialogue_delivery'] is not None):
             return
-        receive_kotar_page(0)
+        try:
+            calculated = _initial_kotar_page(
+                levels_pak, sdb_pak, scene.name, dialogue_script_nodes,
+                _kotar_initial_world_inputs(), audio_player=audio_backend,
+                current_inventory=state['current_inventory'], items_pak=items_pak)
+            # Native admitted successful-load reset, not actor/client admission.
+            # Client cache None stays the explicitly PORT_ONLY viewer bootstrap.
+            state['dialogue_delivery'] = DialogueDelivery(0, True)
+            receive_calculated_kotar_page(calculated, required_index=0)
+        except ValueError as exc:
+            state['dialogue_error'] = str(exc)
+            refresh()
 
-    def select_kotar_reply():
-        if not dialogue_pages or state['scene_changed']:
-            return
-        index = state['dialogue_index']
-        if index is None:
-            return
-        if index in (0, 2):
-            try:
-                calculated = _calculated_kotar_page(
-                    levels_pak, sdb_pak, scene.name,
-                    dialogue_script_nodes,
-                    {**dialogue_pages[index], 'script_state': state['script_state']},
-                    audio_player=audio_backend,
-                    selected_reply_key=dialogue_pages[index]['selected_reply_key'],
-                    current_inventory=state['current_inventory'],
-                    items_pak=items_pak)
-                receive_calculated_kotar_page(
-                    calculated, required_index=1 if index == 0 else 3)
-            except ValueError as exc:
-                state['dialogue_error'] = str(exc)
-                refresh()
-            return
-        from interaction import captured_reply_transition
-        edge = captured_reply_transition(dialogue_pages, index)
-        if edge is not None:
-            receive_kotar_page(edge[0])
     def select_calculated_choice(selected_key):
         index = state['dialogue_index']
         page = state['dialogue_page']
         if (state['scene_changed']
                 or state['dialogue_page_kind'] != 'calculated'
-                or index not in (1, 2, 3, 4, 5)
+                or index not in (0, 1, 2, 3, 4, 5)
                 or selected_key not in page.get('selectable_keys', ())):
             return
         try:
@@ -1904,8 +1837,6 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         state['dialogue_page'] = None
         state['dialogue_error'] = None
         clear_dialogue_choice_buttons()
-        if dialogue_reply_button is not None:
-            dialogue_reply_button.pack_forget()
         if deferred_command_label is not None:
             deferred_command_label.pack_forget()
         if audio_status_label is not None:
@@ -1989,7 +1920,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         elif state['walking']:
             return
         elif key == 'd' and not state['scene_changed']:
-            show_kotar_page()
+            start_kotar_dialogue()
         elif key == 'v':
             toggle_inventory()
         elif port_only_mode and key in ('return', 'r'):
@@ -2088,13 +2019,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             command=run_port_only_approach).pack()
     elif movement is None:
         kotar_button = tkinter.Button(
-            root, text='Replay initial captured Kotar checkpoint',
-            command=show_kotar_page)
-        kotar_button.pack()
+            root, text='Start admitted Kotar (captured native world inputs)',
+            command=start_kotar_dialogue)
+        kotar_button.pack(before=label)
         if dialogue_pages:
-            dialogue_reply_button = tkinter.Button(
-                root, text='Calculate supported CScript reply for 0x3551',
-                command=select_kotar_reply)
             kotar_notice_label = tkinter.Label(
                 root,
                 text='Kotar state writes and the selected Hero item grant are '
@@ -2231,6 +2159,29 @@ def _validated_stage2_capture(capture):
 _KOTAR_CSCRIPT_RESOURCE = (
     'scripts\\dialogs\\l1_1\\l1_3.p1_kotar.d1.age.cs')
 
+def _kotar_initial_world_inputs():
+    """Read captured native input slots, never infer fresh-world defaults."""
+    import json
+    import math
+    import struct
+    with open(os.path.join(_REPO, 'evidence', 'scenarios',
+                           'kotar-initial-world-inputs.json'), encoding='utf-8') as stream:
+        fixture = json.load(stream)
+    if fixture.get('status') != 'PROVEN_RUNTIME_INPUTS':
+        raise ValueError('initial Kotar world inputs lack runtime provenance')
+    result = {}
+    for name in ('L23_IvlisHome_HelpIvlis', 'Kotar_povtor',
+                 'L1_Svetlograd_n1_GetWeapon'):
+        raw = bytes.fromhex(fixture['variables'][name]['raw_hex'])
+        if len(raw) != 12:
+            raise ValueError('initial numeric slot has invalid framing')
+        value, kind = struct.unpack('<dI', raw)
+        if kind not in (0, 1, 2) or not math.isfinite(value):
+            raise ValueError('initial variable is not an admitted finite numeric slot')
+        result[name] = value
+    return result
+
+
 
 def _kotar_script_nodes(pak_scripts):
     """Load the closed Tier-A graph used by the bounded Kotar evaluator."""
@@ -2246,8 +2197,6 @@ def _calculated_kotar_page(pak_levels, pak_sdb, level, nodes, source_page,
                            selected_reply_key=None, audio_player=None,
                            current_inventory=None, items_pak=None):
     """Calculate one supported Kotar output page from explicit reply state."""
-    from cs_dialogue import evaluate_supported_dialogue
-    from interaction import dialogue_content_for_keys
 
     if level.lower() != 'l1_3' or nodes is None:
         raise ValueError('supported Kotar CScript graph is unavailable')
@@ -2265,6 +2214,27 @@ def _calculated_kotar_page(pak_levels, pak_sdb, level, nodes, source_page,
         raise ValueError('source page script state is not a mapping')
     initial_state = {'LastPhrase': phrase_key, 'LastAnswer': selected_key}
     initial_state.update(carried_state)
+    return _kotar_page_from_state(
+        pak_levels, pak_sdb, level, nodes, initial_state, audio_player,
+        current_inventory, items_pak)
+
+
+def _initial_kotar_page(pak_levels, pak_sdb, level, nodes, world_state,
+                        audio_player=None, current_inventory=None, items_pak=None):
+    """Evaluate admitted initial entry with supplied world inputs and native reset."""
+    if level.lower() != 'l1_3' or nodes is None or not isinstance(world_state, dict):
+        raise ValueError('admitted Kotar entry or world inputs unavailable')
+    initial_state = {**world_state, 'LastPhrase': 0, 'LastAnswer': 0}
+    return _kotar_page_from_state(
+        pak_levels, pak_sdb, level, nodes, initial_state, audio_player,
+        current_inventory, items_pak)
+
+
+def _kotar_page_from_state(pak_levels, pak_sdb, level, nodes, initial_state,
+                           audio_player, current_inventory, items_pak):
+    from cs_dialogue import evaluate_supported_dialogue
+    from interaction import dialogue_content_for_keys
+
     result = evaluate_supported_dialogue(nodes, initial_state)
     if result['item_commands']:
         from inventory import apply_person_item_commands
@@ -2487,7 +2457,7 @@ def _kotar_native_anchor_records(pages):
 
     anchors = []
     selectable_by_index = {
-        0: [],
+        0: [int(pages[0]['selected_reply_key'], 0)],
         1: [0x3aad, 0x31ad],
         2: [0x31b4],
         3: [0x31b7],

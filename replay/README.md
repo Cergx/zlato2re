@@ -17,16 +17,18 @@ python -m replay.input_play --smoke --output runs/<run-id>/playable-smoke
 
 The viewer resolves immutable archives through `automation.host_paths` and
 opens `l1_3` at scale 7 by default (`--scale` adjusts for smaller displays).
-It renders resource-backed actors with the port player sprite. “Replay initial
-captured Kotar checkpoint” shows the initial type-12 page. The
-“Calculate supported CScript reply for 0x3551” control evaluates the compiled
-`l1_3.p1_kotar.d1.age.cs` graph from `LastPhrase=0x40A2` and `LastAnswer=0x3551`.
-It calculates phrase `0x31A7` and replies `0x3AAD` / `0x31AD`; output keys are
-checked against an independent native type-12 record before display. That
-record anchors only the viewer cache; native record-ID generation is not
-emulated.
+It renders resource-backed actors with the port player sprite. “Start admitted
+Kotar (captured native world inputs)” evaluates the compiled initial entry and
+calculates phrase `0x40A2`, reply `0x3551`, and presentation ID1. Three numeric
+world inputs come from a screenshot-confirmed no-reply native sample, not a
+recovered fresh-world initializer. Native admitted reset supplies LastPhrase0,
+LastAnswer0 and Server generation0; actor/client admission remains explicit and
+the blank Client cache stays a PORT_ONLY bootstrap.
 
-On the initial calculated phrase `0x31A7`, the port exposes two **port input**
+The initial reply is a calculated `Choose 0x3551` control. All subsequent normal
+headers and close generation are calculated; captured records supply independent
+comparisons and known row/name bindings, never output bytes or generation IDs.
+On the calculated phrase `0x31A7`, the port exposes two **port input**
 buttons keyed by generated reply IDs and exact SDB text. The port passes the
 chosen ID explicitly as `LastAnswer`; this does not reconstruct the native
 callback or outgoing request. Both calculated full key sequences uniquely
@@ -567,9 +569,9 @@ supported registration projection described below, without completion semantics.
 Iteration931 replaces local hiding with calculated close delivery through the
 Client presentation cache. The active generation advances modulo2^32, the
 modeled conversation is released, and the three-word `(generation,0,0)` prefix
-clears both cache mirrors and visible dialogue. Iteration932 seeds generation
-only from the initial admitted native checkpoint; subsequent normal pages and
-close advance calculated state. Constructor, full payload and scheduling remain
+clears both cache mirrors and visible dialogue. Iteration934 calculates initial
+generation1 from the admitted native reset0; normal pages and close advance
+calculated state. Actor/client admission, full payload and scheduling remain
 unknown. Reopening after this handoff is disabled
 rather than resetting state and granting again. Native item actions, modifiers,
 quest completion and save/load persistence remain unsupported. Seed1/reset0 and
@@ -750,10 +752,10 @@ The actual Tk reply chain verifies closed caches, released modeled context,
 retained reference1019/amount1 and the dated road journal.
 
 Only the three-word presentation prefix is produced. Actor/auxiliary fields,
-audio payloads, full wire serialization, admission, native generation
-initialization and host delivery cadence remain unsupported. The initial native
-checkpoint still supplies the generation/admission seed and known row binding;
-seed1 inventory bootstrap, actor art/placement and HUD layout retain their
+audio payloads, full wire serialization, actor/client admission and host delivery
+cadence remain unsupported. Iteration934 calculates the admitted reset and first
+generation; captured native world inputs and known row/name bindings remain
+explicit limits. Seed1 inventory bootstrap, actor art/placement and HUD layout retain
 existing PORT_ONLY limits. Evidence: `evidence/product-iteration-931.json`.
 
 ## Calculated normal dialogue output (Iteration932)
@@ -784,8 +786,41 @@ The actual Tk controls also complete with every non-initial anchor generation
 poisoned: calculated IDs remain2..6, close7, with the existing item/quest/dated
 journal effects intact. Screenshots were inspected and own Quit completed.
 
-Initial admission/counter construction, full reply payload serialization, native
-callback selection, unrestricted row binding and host timing remain open.
+Actor/client admission, full reply payload serialization, native callback
+selection, unrestricted row binding and host timing remain open.
 Evidence: `evidence/product-iteration-932.json`;
 `runs/iteration932-page-production/` and `runs/iteration932-say-output/`.
+
+## Calculated initial Kotar entry (Iteration934)
+
+`_initial_kotar_page` executes the same resource-output/effects path as later
+replies. Native binary loading allocates nodes in stream order and sets controller
+`+0xB4` to pointer-array element0; the dispatcher starts there. The admitted open
+reset from Iteration933 supplies LastPhrase0/LastAnswer0 and generation0. The
+first generated prefix is `(1,0x40A2,1)`; no captured initial record is delivered.
+The obsolete captured initial/reply controls and callbacks are removed.
+
+Two no-reply native sessions reached the actual initial greeting. The first read
+the two planned inputs. Complete evaluation exposed a third dependency after
+the initial reply command: `L1_Svetlograd_n1_GetWeapon`. A second session captured
+all three named inputs together twice: it, `L23_IvlisHome_HelpIvlis` and
+`Kotar_povtor` each held numeric0. These are **captured world inputs** in
+`evidence/scenarios/kotar-initial-world-inputs.json`, not generated defaults.
+The numeric getter reads the slot double unless its type word is3. Raw type words
+were0 for the world inputs and1 for LastPhrase/LastAnswer; both snapshots were stable.
+
+The initial path now uses native finite strict-less Tag11, strict-greater Tag10,
+equality Tag7 and short-circuit AND Tag2. Tag10 was recovered only when full entry
+evaluation required it after the first phrase. Unsupported variables/operators
+and nonfinite numeric predicates still fail closed. Twenty-three actual native
+predicate cases agree; making strict boundaries inclusive fails both equality
+boundary cases, and restoration passes.
+
+Actual Tk controls complete initial entry through farewell with every anchor ID,
+including the initial one, poisoned: computed IDs1..6 then close7, with existing
+inventory grant and dated road journal intact. Native and calculated greeting
+screens were inspected. This restores admitted initial dialogue calculation,
+not natural actor interaction, complete startup/world initialization, native
+callback/wire parity, unrestricted choices, travel or save/load.
+Evidence: `evidence/product-iteration-934.json`.
 

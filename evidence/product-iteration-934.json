@@ -1,0 +1,119 @@
+{
+  "schema": "zlato2re.product-iteration.v1",
+  "iteration": 934,
+  "title": "Calculated admitted initial Kotar dialogue replaces captured initial output",
+  "status": "IMPLEMENTED_INITIAL_COMPILED_ENTRY_WITH_CAPTURED_NATIVE_WORLD_INPUTS; FRESH_WORLD_PRODUCER_AND_ACTOR_ADMISSION_OPEN",
+  "missing_gameplay_contract": "Ground the numeric world inputs and first-node binding needed to calculate the complete initial Kotar phrase/replies, not replay a captured header/content or invent fresh defaults.",
+  "method": "Reuse the proven921/922 no-reply disposable startup,631 named registry topology and933 reset/operator contracts. Add read-only named slot sampling under actual screenshot-content gates, then evaluate the full initial compiled path. Its post-phrase dependency justified one second no-reply sample including a third named variable. One hardened read-only3E020 query and mapped instructions close the first-node root assignment. Recover only the additionally required finite Tag10 comparison; integrate the same evaluator/output/effect path used for later replies.",
+  "new_executable_behavior": [
+    "Start admitted Kotar evaluates the real packaged graph at its initial entry with supplied captured world inputs and native LastPhrase0/LastAnswer0 reset. It calculates40A2/3551 and the three-word generation1 header; no initial captured output record is delivered.",
+    "The first3551 choice and all supported later choices use the calculated-page path. Native admitted generation reset0 replaces initial-anchor generation seeding; subsequent normal and close transitions retain the existing calculated state.",
+    "Removed obsolete captured initial/reply callbacks and controls. The new admitted entry control is visibly placed above the dialogue surface. Captured records remain independent comparisons and limited row/name bindings, not record bytes/IDs supplied to presentation.",
+    "Existing farewell item grant, quest requests, dated journal registration and close7 remain integrated and verified, but are prior behavior rather than newly restored effects."
+  ],
+  "native_inputs": {
+    "fixture": "evidence/scenarios/kotar-initial-world-inputs.json",
+    "scope": "Captured numeric world INPUTS from a screenshot-confirmed fresh no-reply native session; NOT a calculated fresh-world initializer or captured output injection.",
+    "values": {
+      "L23_IvlisHome_HelpIvlis": {
+        "double": 0.0,
+        "type_word": 0
+      },
+      "Kotar_povtor": {
+        "double": 0.0,
+        "type_word": 0
+      },
+      "L1_Svetlograd_n1_GetWeapon": {
+        "double": 0.0,
+        "type_word": 0
+      }
+    },
+    "controls": "LastPhrase and LastAnswer were both0.0/type_word1. Provider vtable1408C410,256 buckets and878 visited registry nodes. All selected raw12-byte slot records and pointers matched between two same-session no-input samples. The getter1400220C accepts non-type3 slots and executes fld qword[slot]; no absent-name default was used.",
+    "sessions": "Two independently owned disposable no-reply sessions, two snapshots each. First captured the two planned world variables plus reset controls; full output evaluation then exposed GetWeapon after the first answer command. Second captured all three inputs and controls together. Both screenshots visibly show the native initial greeting and Я слушаю reply. No dialogue reply was sent.",
+    "remaining_provenance_limit": "Actual observed values/types are grounded. The native creation/initialization and pre-dialogue write history producing those values are not yet reconstructed.",
+    "fixture_sha256": "8d03db182cc434f24f37e7d86ef151193bf4b09fc53d717d5b0048da748b22b2"
+  },
+  "recovered_contracts": {
+    "entry_binding": "Native3E020 allocates pointer-array elements in stream order, then loads element0 and assigns controller+B0/+B8/+B4; mapped store to+B4 at1403E253. Existing38904 forwards script+4 controller to3D944, which reads+B4 for its first expression. Thus the existing parser's first node is the supported initial entry, not a captured branch index.",
+    "numeric_read": "Live provider global1407F9A0 points to vtable1408C410; reused name registry at provider+4 resolves record+4 slot pointers. Vtable+C getter1400220C follows the same name resolver and reads an f64 for slot type_word!=3. Sampled world words were0, reset control words1; no interpretation as template HP or actor fields.",
+    "required_post_phrase_operator": "Tag10 mapped arm1403A48A compares ordered numeric leaves using fcompp/sahf and ja: strict greater-than. Six actual native cases include below/equal/above7, negative and fractional inputs. Equality is false. Tag11 strict-less, Tag7 equality, short-circuit Tag2 AND and933 admitted reset are reused, not new discoveries.",
+    "full_initial_path": "The complete initial graph needs GetWeapon as well as the two first-phrase inputs. The current sample produces phrase40A2, reply3551, dobroe_utro audio command and no state writes. All three world values are retained as carried input state. No placeholder/zero fallback supplies a missing variable."
+  },
+  "verification": {
+    "native_commands": [
+      "python runs/iteration934-initial-inputs/observe.py",
+      "python runs/iteration934-initial-inputs-complete/observe.py"
+    ],
+    "native_sample_status": "Both CAPTURED, harness exit0, no replies, screenshot content inspected, no debugger or process writes. Raw numeric records and provenance are retained in observation.json files.",
+    "native_predicate_and_port_command": "python runs/iteration934-initial-inputs/verify_initial.py",
+    "native_predicate_comparisons": 23,
+    "independent_initial_match": "Resource-calculated keys and header[1,16546,1] match the independent preexisting native startup-kotar record. That record supplies neither generated content nor generation; only known row/name bindings remain in the viewer.",
+    "ablations": "In-memory strict< and> changed to inclusive<=/>=. Both equality-boundary consumer cases fail (2 failures, no errors). Original helper restored in finally; all16 CScript tests pass afterward. Production source was not patched by the ablation.",
+    "actual_gui": "Actual --play l1_3 controls: admitted entry,3551/31AD/31B4/31B7/31C9/3583. Poisoned every anchor ID, including the initial one, with ABCDEF00..06: calculated IDs still1..6 then close7. Baseline and final visible-control runs also pass; all own Quit paths return cleanly. Final script/MainQuest1, money812x1000, item1019x1, diary root482 and zero pending quest notifications remain intact. Native greeting, calculated greeting, closed-world and journal screenshots inspected.",
+    "focused_tests": "16 CScript and7 delivery tests OK. Four new semantic regressions cover initial independent header, missing world inputs, strict finite comparison boundaries/nonfinite rejection and AND short-circuit behavior.",
+    "full_suite": "python tests/run_all.py:322 tests OK, exit0; preexisting save-corpus/travel count advisories preserved. Final UI control placement/caption additionally exercised through actual GUI.",
+    "headless": "runs/iteration934-resource-root/run-manifest.json:3E020, exit0/verifiertrue,67547 bytes, exact argv and logs retained; copied project content unchanged and unique-copy process/lock cleanup verified. Source project after hashes also match its pre-copy baseline."
+  },
+  "scoped_failures_and_corrections": [
+    "Initial complete evaluation exposed GetWeapon after the first answer and then the required Tag10 arm; these were missing contracts, not reasons to inject assumed zeros or stop at first phrase. A second targeted native sample and six native comparison cases resolved them within this milestone.",
+    "One evaluator edit omitted its closing docstring; edit validation caught it and the exact boundary was immediately read/fixed before execution. One UI patch was rejected atomically because its late anchor used pre-insertion line numbers; reread and corrected the anchor.",
+    "One derived baseline GUI smoke stopped before opening a window because it expected one output-path constant but the source contained two. Corrected its observed assertion and completed baseline/final surface verification. No game evidence came from that preflight failure."
+  ],
+  "limits": [
+    "Three numeric values are captured world inputs, not an executable native fresh-world population producer. No missing-name/default-world inference.",
+    "Entry is explicitly admitted; native actor/client admission and natural interaction/startup invocation remain unrecovered. Client cache None remains the existing PORT_ONLY blank viewer bootstrap.",
+    "Native records still constrain supported visible/selectable rows and captured player-name substitution. Port choice IDs do not reconstruct native callbacks/outgoing requests.",
+    "Only12-byte presentation prefixes are produced; full Type12 reply/actor/aux/audio payloads and host/pause cadence remain open. Audio/HUD/actor art, seed1 inventory bootstrap and viewport retain PORT_ONLY limits.",
+    "No new natural travel, combat, equipment, Ivlis invocation,04000005 lifecycle or save/load persistence. This is not full-game completion."
+  ],
+  "cleanup": "Both native runs: HKCU restored without errors, disposable reset completed, no remaining game/DXWnd processes, no debugger/instrumentation. Work game/client/server hashes match base after reset. Headless source/copy content hashes and owned cleanup passed; MCP/backend and historical861 unknowns preserved. All three GUI runs cleanly returned through own Quit. Temporary GUI drivers archived as raw run source and removed from.tmp. Unrelated changes excluded from scoped commit.",
+  "artifacts": [
+    "runs/iteration934-initial-inputs/observe.py",
+    "runs/iteration934-initial-inputs/observation.json",
+    "runs/iteration934-initial-inputs-complete/observe.py",
+    "runs/iteration934-initial-inputs-complete/observation.json",
+    "runs/iteration934-initial-inputs-complete/gameplay.png",
+    "runs/20261015T022337.444976Z-input-fb81a025/manifest.json",
+    "runs/20261015T023148.453810Z-input-31fba760/manifest.json",
+    "runs/iteration934-initial-inputs/root-binding-instructions.json",
+    "runs/iteration934-initial-inputs/tag10-native.json",
+    "runs/iteration934-initial-inputs/tag10-instructions.json",
+    "runs/iteration934-initial-inputs/verify_initial.py",
+    "runs/iteration934-initial-inputs/verification.json",
+    "runs/iteration934-initial-inputs/ablation-negative.log",
+    "runs/iteration934-initial-inputs/ablation-restored.log",
+    "runs/iteration934-initial-inputs/gui/gui-smoke.json",
+    "runs/iteration934-initial-inputs/gui/observing-smoke-source.txt",
+    "runs/iteration934-initial-inputs/gui-visible/gui-smoke.json",
+    "runs/iteration934-initial-inputs/gui-visible/normal-page-0.png",
+    "runs/iteration934-initial-inputs/gui-visible/observing-smoke-source.txt",
+    "runs/iteration934-initial-inputs/cleanup.json",
+    "runs/iteration934-resource-root/run-manifest.json",
+    "runs/iteration934-resource-root/query-console.log"
+  ],
+  "next": "Iteration935: recover the actual fresh numeric world-state producer for these three names, including creation and any writes before initial dialogue, and replace captured input bootstrap when supported. Native missing-name fallback or zeroed allocation alone is not proof of the observed starting state; keep scope tied to startup execution, not an adjacent numeric-helper inventory.",
+  "artifact_sha256": {
+    "runs/iteration934-initial-inputs/observe.py": "1ac2ff88c87cd2d0cac916c32e13ff2e4b58afe5b2bbb234a7bca8f450bf93d1",
+    "runs/iteration934-initial-inputs/observation.json": "d7f5e825a2589a2948454c0257d6e8bd5dca63592a16422eeb10445e8594dbbc",
+    "runs/iteration934-initial-inputs-complete/observe.py": "0c2e4ebc5dc6940e2d3db0b6e78e36d0c483ab0685162216928beb2ce3f21db8",
+    "runs/iteration934-initial-inputs-complete/observation.json": "870bdd6de26100dfae55db1651e904ef02e83deb8fa095b076ad32aa246be6d2",
+    "runs/iteration934-initial-inputs-complete/gameplay.png": "e86de75d816fc9782f2f077ad185be72175614b87595d7ba9692370f2571c55a",
+    "runs/20261015T022337.444976Z-input-fb81a025/manifest.json": "e584458cfc5420c487a099e6f2dd509c5594ab7306615c4559f4fe6c1b2e5e73",
+    "runs/20261015T023148.453810Z-input-31fba760/manifest.json": "061ba345999682fe011beb0af081aab8d04526efa613fddef352b368873cedae",
+    "runs/iteration934-initial-inputs/root-binding-instructions.json": "1881361c901a7c8323bb8fd2abba9c133cf6140f7b00aae52af91646e96d588e",
+    "runs/iteration934-initial-inputs/tag10-native.json": "96405ac61f9d5d1fdabe6cf02def9980d4790d85dd2574590e36c5983271b958",
+    "runs/iteration934-initial-inputs/tag10-instructions.json": "fc76d32856568223f74d554e3261ef907d481dce483537479b9021536dcff66a",
+    "runs/iteration934-initial-inputs/verify_initial.py": "f3afd89e65476b2587e1056ef88531a7c629bdf831504150435e3deab7db9900",
+    "runs/iteration934-initial-inputs/verification.json": "4f9d30044ad1a4b5c1cf67881084b9fb45d1a8878a12d155595b0c2a9818772a",
+    "runs/iteration934-initial-inputs/ablation-negative.log": "4be9b64fde36a6bdba6286fa4f65e7ec42c5ce2798eb8dd347d3092a0bb54370",
+    "runs/iteration934-initial-inputs/ablation-restored.log": "7bbb3813dfe4ed181ce7ddea88ef803230c850458589ab98911582fe182821f7",
+    "runs/iteration934-initial-inputs/gui/gui-smoke.json": "b7f878c7a17298b1f58344a63b6a5dbca34760459d8a52d7dcf3c3dca5a85115",
+    "runs/iteration934-initial-inputs/gui/observing-smoke-source.txt": "1807a85fbfa6333193c5a2acfa2c807ab302b391cf2d4bd9b1a9a109fd2a4a70",
+    "runs/iteration934-initial-inputs/gui-visible/gui-smoke.json": "6d8ee5f7f1d4fc7e0d5862c7933f0867313bfd1bcb5fba31c7a29b1923b3a7b4",
+    "runs/iteration934-initial-inputs/gui-visible/normal-page-0.png": "ec8b5e6496611cb19bb6851383d65b4c749352837aa62265c5818eb8f620c2a1",
+    "runs/iteration934-initial-inputs/gui-visible/observing-smoke-source.txt": "51a434774fb300fa116ae2d3860289f82536be4ec0666b3b34354bbad7c6adfd",
+    "runs/iteration934-initial-inputs/cleanup.json": "13ac39809110ed98542f6737e377bd190a50cd5a45cf207237c61ba17d997483",
+    "runs/iteration934-resource-root/run-manifest.json": "8c6d5b63bf6e4b8642768c79feca7ccc30f711fbd57a6ea246a632c2c867d1a0",
+    "runs/iteration934-resource-root/query-console.log": "828729dde28be59277a744590051d6306385fb417a0732e065672a7f738c6609"
+  }
+}
