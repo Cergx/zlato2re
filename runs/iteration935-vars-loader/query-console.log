@@ -1,0 +1,890 @@
+INFO  Using log config file: jar:file:/C:/Users/serfe/AppData/Local/ghidra_12.1.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: C:\re\zlato2re\runs\iteration935-vars-loader\query-ghidra.log (LoggingInitialization)  
+INFO  Loading user preferences: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (963 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: SHA1PRNG (SecureRandomFactory)  
+INFO  Trust manager disabled, cacerts have not been set (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (2820 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (20 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BSim\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SystemEmulation\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\8051\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FunctionID\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PyGhidra\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SwiftDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BytePatterns\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FileFormats\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Decompiler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\DecompilerDependent\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\GnuDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PDB\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\WildcardAssembler\ghidra_scripts
+    C:\re\zlato2re\tools\ghidra
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Base\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\MicrosoftCodeAnalyzer\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\DATA\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\PIC\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\Atmel\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\JVM\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\VersionTracking\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger-rmi-trace\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger\ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Opening existing project: C:\re\zlato2re\runs\iteration935-vars-loader\disposable-srv_p3-project\srv_p3 (HeadlessAnalyzer)  
+INFO  Opening project: C:\re\zlato2re\runs\iteration935-vars-loader\disposable-srv_p3-project\srv_p3 (HeadlessProject)  
+INFO  REPORT: Processing read-only project file: /Server.dll (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: DispatchDump.java '0x140017E0'  (HeadlessAnalyzer)  
+INFO  SCRIPT: C:\re\zlato2re\tools\ghidra\DispatchDump.java (HeadlessAnalyzer)  
+INFO  DispatchDump.java> ### FUNCTION 140017e0 FUN_140017e0 body [[140017e0, 14001fd2]] size 2035 (GhidraScript)  
+INFO  DispatchDump.java> ### DECOMPILED C ### (GhidraScript)  
+INFO  DispatchDump.java> 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 __thiscall FUN_140017e0(void *this,undefined4 param_1)
+
+{
+  int iVar1;
+  uint uVar2;
+  int iVar3;
+  int iVar4;
+  void *this_00;
+  void *this_01;
+  void *this_02;
+  void *this_03;
+  undefined4 *puVar5;
+  byte *pbVar6;
+  int local_a80 [330];
+  double local_558;
+  byte local_550 [260];
+  char local_44c [260];
+  CHAR local_348 [260];
+  undefined4 local_244;
+  undefined4 local_240;
+  undefined4 local_23c;
+  undefined4 local_238;
+  undefined4 local_234;
+  undefined4 local_230;
+  undefined4 local_22c;
+  undefined4 local_228;
+  undefined4 local_224;
+  undefined4 local_220;
+  undefined4 local_21c;
+  undefined4 local_218;
+  undefined4 local_214;
+  undefined4 local_210;
+  undefined4 local_20c;
+  undefined4 local_208;
+  undefined4 local_204;
+  undefined4 local_200;
+  undefined4 local_1fc;
+  undefined4 local_1f8;
+  undefined4 local_1f4;
+  undefined4 local_1f0;
+  undefined4 local_1ec;
+  undefined4 local_1e8;
+  undefined4 local_1e4;
+  undefined4 local_1e0;
+  undefined4 local_1dc;
+  undefined4 local_1d8;
+  undefined4 local_1d4;
+  undefined4 local_1d0;
+  undefined4 local_1cc;
+  undefined4 local_1c8;
+  undefined4 local_1c4;
+  undefined4 local_1c0;
+  undefined4 local_1bc;
+  undefined4 local_1b8;
+  undefined4 local_1b4;
+  undefined4 local_1b0;
+  undefined4 local_1ac;
+  undefined4 local_1a8;
+  undefined4 local_1a4;
+  undefined4 local_1a0;
+  undefined4 local_19c;
+  undefined4 local_198;
+  undefined4 local_194;
+  undefined4 local_190;
+  undefined4 local_18c;
+  undefined4 local_188;
+  undefined4 local_184;
+  undefined4 local_180;
+  undefined4 local_17c;
+  undefined4 local_178;
+  undefined4 local_174;
+  undefined4 local_170;
+  undefined4 local_16c;
+  undefined4 local_168;
+  undefined4 local_164;
+  undefined4 local_160;
+  undefined4 local_15c;
+  undefined4 local_158;
+  undefined4 local_154;
+  undefined4 local_150;
+  undefined4 local_14c;
+  undefined4 local_148;
+  undefined4 local_144;
+  int local_140;
+  CHAR local_13c [260];
+  void *local_1c;
+  undefined1 *puStack_18;
+  undefined4 local_14;
+  
+  local_14 = 0xffffffff;
+  puStack_18 = &LAB_14075010;
+  local_1c = ExceptionList;
+  ExceptionList = &local_1c;
+  FUN_14001750((int)this);
+  iVar1 = FUN_140060b0(param_1);
+  if (iVar1 == 0) {
+    ExceptionList = local_1c;
+    return 0;
+  }
+  FUN_14003668(local_a80);
+  local_14 = 0;
+  FUN_14003538(local_a80,iVar1);
+  puVar5 = &DAT_1408c040;
+  pbVar6 = local_550;
+  for (iVar4 = 0x41; iVar4 != 0; iVar4 = iVar4 + -1) {
+    *(undefined4 *)pbVar6 = *puVar5;
+    puVar5 = puVar5 + 1;
+    pbVar6 = pbVar6 + 4;
+  }
+LAB_1400186c:
+  do {
+    while( true ) {
+      iVar4 = FUN_140032e4(local_a80,(char *)local_550,0x104);
+      if (iVar4 != 0) {
+        if (iVar1 != 0) {
+          (**(code **)(*DAT_14088e24 + 8))();
+        }
+        local_14 = 0xffffffff;
+        FUN_140036bc(local_a80);
+        ExceptionList = local_1c;
+        return 1;
+      }
+      iVar4 = -1;
+      uVar2 = FUN_14074260(this_00,local_550,&DAT_1408c438);
+      if (uVar2 == 0) {
+        iVar4 = 0;
+      }
+      uVar2 = FUN_14074260(this_01,local_550,(byte *)s_DWORD_1408c43c);
+      if (uVar2 == 0) {
+        iVar4 = 1;
+      }
+      uVar2 = FUN_14074260(this_02,local_550,(byte *)s_float_1408c444);
+      if (uVar2 == 0) {
+        iVar4 = 2;
+      }
+      uVar2 = FUN_14074260(this_03,local_550,(byte *)s_string_1408c44c);
+      if (uVar2 == 0) {
+        iVar4 = 3;
+      }
+      if (-1 < iVar4) break;
+      if (iVar4 == 2) {
+LAB_14001921:
+        iVar3 = FUN_140032e4(local_a80,(char *)local_550,0x104);
+        if (iVar3 == 0) {
+          local_558 = _DAT_1408c020;
+          iVar3 = FUN_140031b8(local_a80,&local_558);
+          if (iVar3 == 0) {
+            iVar3 = (**(code **)(*(int *)this + 0x14))();
+            if (iVar3 == -1) {
+              (**(code **)(*(int *)this + 0x18))(local_550,iVar4,_DAT_1408c020);
+              (**(code **)(*(int *)this + 0x1c))(local_550);
+            }
+            else {
+              local_244 = 0;
+              local_240 = 0;
+              local_23c = 0;
+              local_238 = 0;
+              local_234 = 0;
+              local_230 = 0;
+              local_22c = 0;
+              local_228 = 0;
+              local_224 = 0;
+              local_220 = 0;
+              local_21c = 0;
+              local_218 = 0;
+              local_214 = 0;
+              local_210 = 0;
+              local_20c = 0;
+              local_208 = 0;
+              local_204 = 0;
+              local_200 = 0;
+              local_1fc = 0;
+              local_1f8 = 0;
+              local_1f4 = 0;
+              local_1f0 = 0;
+              local_1ec = 0;
+              local_1e8 = 0;
+              local_1e4 = 0;
+              local_1e0 = 0;
+              local_1dc = 0;
+              local_1d8 = 0;
+              local_1d4 = 0;
+              local_1d0 = 0;
+              local_1cc = 0;
+              local_1c8 = 0;
+              local_1c4 = 0;
+              local_1c0 = 0;
+              local_1bc = 0;
+              local_1b8 = 0;
+              local_1b4 = 0;
+              local_1b0 = 0;
+              local_1ac = 0;
+              local_1a8 = 0;
+              local_1a4 = 0;
+              local_1a0 = 0;
+              local_19c = 0;
+              local_198 = 0;
+              local_194 = 0;
+              local_190 = 0;
+              local_18c = 0;
+              local_188 = 0;
+              local_184 = 0;
+              local_180 = 0;
+              local_17c = 0;
+              local_178 = 0;
+              local_174 = 0;
+              local_170 = 0;
+              local_16c = 0;
+              local_168 = 0;
+              local_164 = 0;
+              local_160 = 0;
+              local_15c = 0;
+              local_158 = 0;
+              local_154 = 0;
+              local_150 = 0;
+              local_14c = 0;
+              local_148 = 0;
+              local_144 = 0;
+              FUN_1406ad5a((undefined1 *)&local_244,
+                           (byte *)s_Duplicating_declaration_of___s__i_1408c454);
+              MessageBoxA((HWND)0x0,(LPCSTR)&local_244,s_Error_1408c480,0x10);
+            }
+          }
+        }
+      }
+    }
+    if (iVar4 < 2) {
+      iVar3 = FUN_140032e4(local_a80,(char *)local_550,0x104);
+      if (iVar3 == 0) {
+        local_140 = 0;
+        iVar3 = FUN_14003390(local_a80,&local_140);
+        if (iVar3 == 0) {
+          iVar3 = (**(code **)(*(int *)this + 0x14))();
+          if (iVar3 == -1) {
+            (**(code **)(*(int *)this + 0x18))(local_550,iVar4,_DAT_1408c020);
+            if (iVar4 == 0) {
+              (**(code **)(*(int *)this + 0x1c))(local_550,(double)local_140);
+            }
+            else if (iVar4 == 1) {
+              (**(code **)(*(int *)this + 0x1c))
+                        (local_550,
+                         (double)((float)local_140 +
+                                 *(float *)(&DAT_1408c148 + (local_140 >> 0x1f) * -4)));
+            }
+          }
+          else {
+            local_13c[0] = '\0';
+            local_13c[1] = '\0';
+            local_13c[2] = '\0';
+            local_13c[3] = '\0';
+            local_13c[4] = '\0';
+            local_13c[5] = '\0';
+            local_13c[6] = '\0';
+            local_13c[7] = '\0';
+            local_13c[8] = '\0';
+            local_13c[9] = '\0';
+            local_13c[10] = '\0';
+            local_13c[0xb] = '\0';
+            local_13c[0xc] = '\0';
+            local_13c[0xd] = '\0';
+            local_13c[0xe] = '\0';
+            local_13c[0xf] = '\0';
+            local_13c[0x10] = '\0';
+            local_13c[0x11] = '\0';
+            local_13c[0x12] = '\0';
+            local_13c[0x13] = '\0';
+            local_13c[0x14] = '\0';
+            local_13c[0x15] = '\0';
+            local_13c[0x16] = '\0';
+            local_13c[0x17] = '\0';
+            local_13c[0x18] = '\0';
+            local_13c[0x19] = '\0';
+            local_13c[0x1a] = '\0';
+            local_13c[0x1b] = '\0';
+            local_13c[0x1c] = '\0';
+            local_13c[0x1d] = '\0';
+            local_13c[0x1e] = '\0';
+            local_13c[0x1f] = '\0';
+            local_13c[0x20] = '\0';
+            local_13c[0x21] = '\0';
+            local_13c[0x22] = '\0';
+            local_13c[0x23] = '\0';
+            local_13c[0x24] = '\0';
+            local_13c[0x25] = '\0';
+            local_13c[0x26] = '\0';
+            local_13c[0x27] = '\0';
+            local_13c[0x28] = '\0';
+            local_13c[0x29] = '\0';
+            local_13c[0x2a] = '\0';
+            local_13c[0x2b] = '\0';
+            local_13c[0x2c] = '\0';
+            local_13c[0x2d] = '\0';
+            local_13c[0x2e] = '\0';
+            local_13c[0x2f] = '\0';
+            local_13c[0x30] = '\0';
+            local_13c[0x31] = '\0';
+            local_13c[0x32] = '\0';
+            local_13c[0x33] = '\0';
+            local_13c[0x34] = '\0';
+            local_13c[0x35] = '\0';
+            local_13c[0x36] = '\0';
+            local_13c[0x37] = '\0';
+            local_13c[0x38] = '\0';
+            local_13c[0x39] = '\0';
+            local_13c[0x3a] = '\0';
+            local_13c[0x3b] = '\0';
+            local_13c[0x3c] = '\0';
+            local_13c[0x3d] = '\0';
+            local_13c[0x3e] = '\0';
+            local_13c[0x3f] = '\0';
+            local_13c[0x40] = '\0';
+            local_13c[0x41] = '\0';
+            local_13c[0x42] = '\0';
+            local_13c[0x43] = '\0';
+            local_13c[0x44] = '\0';
+            local_13c[0x45] = '\0';
+            local_13c[0x46] = '\0';
+            local_13c[0x47] = '\0';
+            local_13c[0x48] = '\0';
+            local_13c[0x49] = '\0';
+            local_13c[0x4a] = '\0';
+            local_13c[0x4b] = '\0';
+            local_13c[0x4c] = '\0';
+            local_13c[0x4d] = '\0';
+            local_13c[0x4e] = '\0';
+            local_13c[0x4f] = '\0';
+            local_13c[0x50] = '\0';
+            local_13c[0x51] = '\0';
+            local_13c[0x52] = '\0';
+            local_13c[0x53] = '\0';
+            local_13c[0x54] = '\0';
+            local_13c[0x55] = '\0';
+            local_13c[0x56] = '\0';
+            local_13c[0x57] = '\0';
+            local_13c[0x58] = '\0';
+            local_13c[0x59] = '\0';
+            local_13c[0x5a] = '\0';
+            local_13c[0x5b] = '\0';
+            local_13c[0x5c] = '\0';
+            local_13c[0x5d] = '\0';
+            local_13c[0x5e] = '\0';
+            local_13c[0x5f] = '\0';
+            local_13c[0x60] = '\0';
+            local_13c[0x61] = '\0';
+            local_13c[0x62] = '\0';
+            local_13c[99] = '\0';
+            local_13c[100] = '\0';
+            local_13c[0x65] = '\0';
+            local_13c[0x66] = '\0';
+            local_13c[0x67] = '\0';
+            local_13c[0x68] = '\0';
+            local_13c[0x69] = '\0';
+            local_13c[0x6a] = '\0';
+            local_13c[0x6b] = '\0';
+            local_13c[0x6c] = '\0';
+            local_13c[0x6d] = '\0';
+            local_13c[0x6e] = '\0';
+            local_13c[0x6f] = '\0';
+            local_13c[0x70] = '\0';
+            local_13c[0x71] = '\0';
+            local_13c[0x72] = '\0';
+            local_13c[0x73] = '\0';
+            local_13c[0x74] = '\0';
+            local_13c[0x75] = '\0';
+            local_13c[0x76] = '\0';
+            local_13c[0x77] = '\0';
+            local_13c[0x78] = '\0';
+            local_13c[0x79] = '\0';
+            local_13c[0x7a] = '\0';
+            local_13c[0x7b] = '\0';
+            local_13c[0x7c] = '\0';
+            local_13c[0x7d] = '\0';
+            local_13c[0x7e] = '\0';
+            local_13c[0x7f] = '\0';
+            local_13c[0x80] = '\0';
+            local_13c[0x81] = '\0';
+            local_13c[0x82] = '\0';
+            local_13c[0x83] = '\0';
+            local_13c[0x84] = '\0';
+            local_13c[0x85] = '\0';
+            local_13c[0x86] = '\0';
+            local_13c[0x87] = '\0';
+            local_13c[0x88] = '\0';
+            local_13c[0x89] = '\0';
+            local_13c[0x8a] = '\0';
+            local_13c[0x8b] = '\0';
+            local_13c[0x8c] = '\0';
+            local_13c[0x8d] = '\0';
+            local_13c[0x8e] = '\0';
+            local_13c[0x8f] = '\0';
+            local_13c[0x90] = '\0';
+            local_13c[0x91] = '\0';
+            local_13c[0x92] = '\0';
+            local_13c[0x93] = '\0';
+            local_13c[0x94] = '\0';
+            local_13c[0x95] = '\0';
+            local_13c[0x96] = '\0';
+            local_13c[0x97] = '\0';
+            local_13c[0x98] = '\0';
+            local_13c[0x99] = '\0';
+            local_13c[0x9a] = '\0';
+            local_13c[0x9b] = '\0';
+            local_13c[0x9c] = '\0';
+            local_13c[0x9d] = '\0';
+            local_13c[0x9e] = '\0';
+            local_13c[0x9f] = '\0';
+            local_13c[0xa0] = '\0';
+            local_13c[0xa1] = '\0';
+            local_13c[0xa2] = '\0';
+            local_13c[0xa3] = '\0';
+            local_13c[0xa4] = '\0';
+            local_13c[0xa5] = '\0';
+            local_13c[0xa6] = '\0';
+            local_13c[0xa7] = '\0';
+            local_13c[0xa8] = '\0';
+            local_13c[0xa9] = '\0';
+            local_13c[0xaa] = '\0';
+            local_13c[0xab] = '\0';
+            local_13c[0xac] = '\0';
+            local_13c[0xad] = '\0';
+            local_13c[0xae] = '\0';
+            local_13c[0xaf] = '\0';
+            local_13c[0xb0] = '\0';
+            local_13c[0xb1] = '\0';
+            local_13c[0xb2] = '\0';
+            local_13c[0xb3] = '\0';
+            local_13c[0xb4] = '\0';
+            local_13c[0xb5] = '\0';
+            local_13c[0xb6] = '\0';
+            local_13c[0xb7] = '\0';
+            local_13c[0xb8] = '\0';
+            local_13c[0xb9] = '\0';
+            local_13c[0xba] = '\0';
+            local_13c[0xbb] = '\0';
+            local_13c[0xbc] = '\0';
+            local_13c[0xbd] = '\0';
+            local_13c[0xbe] = '\0';
+            local_13c[0xbf] = '\0';
+            local_13c[0xc0] = '\0';
+            local_13c[0xc1] = '\0';
+            local_13c[0xc2] = '\0';
+            local_13c[0xc3] = '\0';
+            local_13c[0xc4] = '\0';
+            local_13c[0xc5] = '\0';
+            local_13c[0xc6] = '\0';
+            local_13c[199] = '\0';
+            local_13c[200] = '\0';
+            local_13c[0xc9] = '\0';
+            local_13c[0xca] = '\0';
+            local_13c[0xcb] = '\0';
+            local_13c[0xcc] = '\0';
+            local_13c[0xcd] = '\0';
+            local_13c[0xce] = '\0';
+            local_13c[0xcf] = '\0';
+            local_13c[0xd0] = '\0';
+            local_13c[0xd1] = '\0';
+            local_13c[0xd2] = '\0';
+            local_13c[0xd3] = '\0';
+            local_13c[0xd4] = '\0';
+            local_13c[0xd5] = '\0';
+            local_13c[0xd6] = '\0';
+            local_13c[0xd7] = '\0';
+            local_13c[0xd8] = '\0';
+            local_13c[0xd9] = '\0';
+            local_13c[0xda] = '\0';
+            local_13c[0xdb] = '\0';
+            local_13c[0xdc] = '\0';
+            local_13c[0xdd] = '\0';
+            local_13c[0xde] = '\0';
+            local_13c[0xdf] = '\0';
+            local_13c[0xe0] = '\0';
+            local_13c[0xe1] = '\0';
+            local_13c[0xe2] = '\0';
+            local_13c[0xe3] = '\0';
+            local_13c[0xe4] = '\0';
+            local_13c[0xe5] = '\0';
+            local_13c[0xe6] = '\0';
+            local_13c[0xe7] = '\0';
+            local_13c[0xe8] = '\0';
+            local_13c[0xe9] = '\0';
+            local_13c[0xea] = '\0';
+            local_13c[0xeb] = '\0';
+            local_13c[0xec] = '\0';
+            local_13c[0xed] = '\0';
+            local_13c[0xee] = '\0';
+            local_13c[0xef] = '\0';
+            local_13c[0xf0] = '\0';
+            local_13c[0xf1] = '\0';
+            local_13c[0xf2] = '\0';
+            local_13c[0xf3] = '\0';
+            local_13c[0xf4] = '\0';
+            local_13c[0xf5] = '\0';
+            local_13c[0xf6] = '\0';
+            local_13c[0xf7] = '\0';
+            local_13c[0xf8] = '\0';
+            local_13c[0xf9] = '\0';
+            local_13c[0xfa] = '\0';
+            local_13c[0xfb] = '\0';
+            local_13c[0xfc] = '\0';
+            local_13c[0xfd] = '\0';
+            local_13c[0xfe] = '\0';
+            local_13c[0xff] = '\0';
+            local_13c[0x100] = '\0';
+            local_13c[0x101] = '\0';
+            local_13c[0x102] = '\0';
+            local_13c[0x103] = '\0';
+            FUN_1406ad5a(local_13c,(byte *)s_Duplicating_declaration_of___s__i_1408c454);
+            MessageBoxA((HWND)0x0,local_13c,s_Error_1408c480,0x10);
+          }
+        }
+      }
+      goto LAB_1400186c;
+    }
+    if (iVar4 == 2) goto LAB_14001921;
+    if ((iVar4 == 3) && (iVar4 = FUN_140032e4(local_a80,(char *)local_550,0x104), iVar4 == 0)) {
+      local_44c[0] = '\0';
+      iVar4 = FUN_14003258(local_a80,local_44c,0x104);
+      if (iVar4 == 0) {
+        iVar4 = (**(code **)(*(int *)this + 0x14))();
+        if (iVar4 == -1) {
+          (**(code **)(*(int *)this + 0x18))(local_550,3,_DAT_1408c020);
+          (**(code **)(*(int *)this + 0x20))(local_550,local_44c);
+        }
+        else {
+          local_348[0] = '\0';
+          local_348[1] = '\0';
+          local_348[2] = '\0';
+          local_348[3] = '\0';
+          local_348[4] = '\0';
+          local_348[5] = '\0';
+          local_348[6] = '\0';
+          local_348[7] = '\0';
+          local_348[8] = '\0';
+          local_348[9] = '\0';
+          local_348[10] = '\0';
+          local_348[0xb] = '\0';
+          local_348[0xc] = '\0';
+          local_348[0xd] = '\0';
+          local_348[0xe] = '\0';
+          local_348[0xf] = '\0';
+          local_348[0x10] = '\0';
+          local_348[0x11] = '\0';
+          local_348[0x12] = '\0';
+          local_348[0x13] = '\0';
+          local_348[0x14] = '\0';
+          local_348[0x15] = '\0';
+          local_348[0x16] = '\0';
+          local_348[0x17] = '\0';
+          local_348[0x18] = '\0';
+          local_348[0x19] = '\0';
+          local_348[0x1a] = '\0';
+          local_348[0x1b] = '\0';
+          local_348[0x1c] = '\0';
+          local_348[0x1d] = '\0';
+          local_348[0x1e] = '\0';
+          local_348[0x1f] = '\0';
+          local_348[0x20] = '\0';
+          local_348[0x21] = '\0';
+          local_348[0x22] = '\0';
+          local_348[0x23] = '\0';
+          local_348[0x24] = '\0';
+          local_348[0x25] = '\0';
+          local_348[0x26] = '\0';
+          local_348[0x27] = '\0';
+          local_348[0x28] = '\0';
+          local_348[0x29] = '\0';
+          local_348[0x2a] = '\0';
+          local_348[0x2b] = '\0';
+          local_348[0x2c] = '\0';
+          local_348[0x2d] = '\0';
+          local_348[0x2e] = '\0';
+          local_348[0x2f] = '\0';
+          local_348[0x30] = '\0';
+          local_348[0x31] = '\0';
+          local_348[0x32] = '\0';
+          local_348[0x33] = '\0';
+          local_348[0x34] = '\0';
+          local_348[0x35] = '\0';
+          local_348[0x36] = '\0';
+          local_348[0x37] = '\0';
+          local_348[0x38] = '\0';
+          local_348[0x39] = '\0';
+          local_348[0x3a] = '\0';
+          local_348[0x3b] = '\0';
+          local_348[0x3c] = '\0';
+          local_348[0x3d] = '\0';
+          local_348[0x3e] = '\0';
+          local_348[0x3f] = '\0';
+          local_348[0x40] = '\0';
+          local_348[0x41] = '\0';
+          local_348[0x42] = '\0';
+          local_348[0x43] = '\0';
+          local_348[0x44] = '\0';
+          local_348[0x45] = '\0';
+          local_348[0x46] = '\0';
+          local_348[0x47] = '\0';
+          local_348[0x48] = '\0';
+          local_348[0x49] = '\0';
+          local_348[0x4a] = '\0';
+          local_348[0x4b] = '\0';
+          local_348[0x4c] = '\0';
+          local_348[0x4d] = '\0';
+          local_348[0x4e] = '\0';
+          local_348[0x4f] = '\0';
+          local_348[0x50] = '\0';
+          local_348[0x51] = '\0';
+          local_348[0x52] = '\0';
+          local_348[0x53] = '\0';
+          local_348[0x54] = '\0';
+          local_348[0x55] = '\0';
+          local_348[0x56] = '\0';
+          local_348[0x57] = '\0';
+          local_348[0x58] = '\0';
+          local_348[0x59] = '\0';
+          local_348[0x5a] = '\0';
+          local_348[0x5b] = '\0';
+          local_348[0x5c] = '\0';
+          local_348[0x5d] = '\0';
+          local_348[0x5e] = '\0';
+          local_348[0x5f] = '\0';
+          local_348[0x60] = '\0';
+          local_348[0x61] = '\0';
+          local_348[0x62] = '\0';
+          local_348[99] = '\0';
+          local_348[100] = '\0';
+          local_348[0x65] = '\0';
+          local_348[0x66] = '\0';
+          local_348[0x67] = '\0';
+          local_348[0x68] = '\0';
+          local_348[0x69] = '\0';
+          local_348[0x6a] = '\0';
+          local_348[0x6b] = '\0';
+          local_348[0x6c] = '\0';
+          local_348[0x6d] = '\0';
+          local_348[0x6e] = '\0';
+          local_348[0x6f] = '\0';
+          local_348[0x70] = '\0';
+          local_348[0x71] = '\0';
+          local_348[0x72] = '\0';
+          local_348[0x73] = '\0';
+          local_348[0x74] = '\0';
+          local_348[0x75] = '\0';
+          local_348[0x76] = '\0';
+          local_348[0x77] = '\0';
+          local_348[0x78] = '\0';
+          local_348[0x79] = '\0';
+          local_348[0x7a] = '\0';
+          local_348[0x7b] = '\0';
+          local_348[0x7c] = '\0';
+          local_348[0x7d] = '\0';
+          local_348[0x7e] = '\0';
+          local_348[0x7f] = '\0';
+          local_348[0x80] = '\0';
+          local_348[0x81] = '\0';
+          local_348[0x82] = '\0';
+          local_348[0x83] = '\0';
+          local_348[0x84] = '\0';
+          local_348[0x85] = '\0';
+          local_348[0x86] = '\0';
+          local_348[0x87] = '\0';
+          local_348[0x88] = '\0';
+          local_348[0x89] = '\0';
+          local_348[0x8a] = '\0';
+          local_348[0x8b] = '\0';
+          local_348[0x8c] = '\0';
+          local_348[0x8d] = '\0';
+          local_348[0x8e] = '\0';
+          local_348[0x8f] = '\0';
+          local_348[0x90] = '\0';
+          local_348[0x91] = '\0';
+          local_348[0x92] = '\0';
+          local_348[0x93] = '\0';
+          local_348[0x94] = '\0';
+          local_348[0x95] = '\0';
+          local_348[0x96] = '\0';
+          local_348[0x97] = '\0';
+          local_348[0x98] = '\0';
+          local_348[0x99] = '\0';
+          local_348[0x9a] = '\0';
+          local_348[0x9b] = '\0';
+          local_348[0x9c] = '\0';
+          local_348[0x9d] = '\0';
+          local_348[0x9e] = '\0';
+          local_348[0x9f] = '\0';
+          local_348[0xa0] = '\0';
+          local_348[0xa1] = '\0';
+          local_348[0xa2] = '\0';
+          local_348[0xa3] = '\0';
+          local_348[0xa4] = '\0';
+          local_348[0xa5] = '\0';
+          local_348[0xa6] = '\0';
+          local_348[0xa7] = '\0';
+          local_348[0xa8] = '\0';
+          local_348[0xa9] = '\0';
+          local_348[0xaa] = '\0';
+          local_348[0xab] = '\0';
+          local_348[0xac] = '\0';
+          local_348[0xad] = '\0';
+          local_348[0xae] = '\0';
+          local_348[0xaf] = '\0';
+          local_348[0xb0] = '\0';
+          local_348[0xb1] = '\0';
+          local_348[0xb2] = '\0';
+          local_348[0xb3] = '\0';
+          local_348[0xb4] = '\0';
+          local_348[0xb5] = '\0';
+          local_348[0xb6] = '\0';
+          local_348[0xb7] = '\0';
+          local_348[0xb8] = '\0';
+          local_348[0xb9] = '\0';
+          local_348[0xba] = '\0';
+          local_348[0xbb] = '\0';
+          local_348[0xbc] = '\0';
+          local_348[0xbd] = '\0';
+          local_348[0xbe] = '\0';
+          local_348[0xbf] = '\0';
+          local_348[0xc0] = '\0';
+          local_348[0xc1] = '\0';
+          local_348[0xc2] = '\0';
+          local_348[0xc3] = '\0';
+          local_348[0xc4] = '\0';
+          local_348[0xc5] = '\0';
+          local_348[0xc6] = '\0';
+          local_348[199] = '\0';
+          local_348[200] = '\0';
+          local_348[0xc9] = '\0';
+          local_348[0xca] = '\0';
+          local_348[0xcb] = '\0';
+          local_348[0xcc] = '\0';
+          local_348[0xcd] = '\0';
+          local_348[0xce] = '\0';
+          local_348[0xcf] = '\0';
+          local_348[0xd0] = '\0';
+          local_348[0xd1] = '\0';
+          local_348[0xd2] = '\0';
+          local_348[0xd3] = '\0';
+          local_348[0xd4] = '\0';
+          local_348[0xd5] = '\0';
+          local_348[0xd6] = '\0';
+          local_348[0xd7] = '\0';
+          local_348[0xd8] = '\0';
+          local_348[0xd9] = '\0';
+          local_348[0xda] = '\0';
+          local_348[0xdb] = '\0';
+          local_348[0xdc] = '\0';
+          local_348[0xdd] = '\0';
+          local_348[0xde] = '\0';
+          local_348[0xdf] = '\0';
+          local_348[0xe0] = '\0';
+          local_348[0xe1] = '\0';
+          local_348[0xe2] = '\0';
+          local_348[0xe3] = '\0';
+          local_348[0xe4] = '\0';
+          local_348[0xe5] = '\0';
+          local_348[0xe6] = '\0';
+          local_348[0xe7] = '\0';
+          local_348[0xe8] = '\0';
+          local_348[0xe9] = '\0';
+          local_348[0xea] = '\0';
+          local_348[0xeb] = '\0';
+          local_348[0xec] = '\0';
+          local_348[0xed] = '\0';
+          local_348[0xee] = '\0';
+          local_348[0xef] = '\0';
+          local_348[0xf0] = '\0';
+          local_348[0xf1] = '\0';
+          local_348[0xf2] = '\0';
+          local_348[0xf3] = '\0';
+          local_348[0xf4] = '\0';
+          local_348[0xf5] = '\0';
+          local_348[0xf6] = '\0';
+          local_348[0xf7] = '\0';
+          local_348[0xf8] = '\0';
+          local_348[0xf9] = '\0';
+          local_348[0xfa] = '\0';
+          local_348[0xfb] = '\0';
+          local_348[0xfc] = '\0';
+          local_348[0xfd] = '\0';
+          local_348[0xfe] = '\0';
+          local_348[0xff] = '\0';
+          local_348[0x100] = '\0';
+          local_348[0x101] = '\0';
+          local_348[0x102] = '\0';
+          local_348[0x103] = '\0';
+          FUN_1406ad5a(local_348,(byte *)s_Duplicating_declaration_of___s__i_1408c454);
+          MessageBoxA((HWND)0x0,local_348,s_Error_1408c480,0x10);
+        }
+      }
+    }
+  } while( true );
+}
+
+ (GhidraScript)  
+INFO  DispatchDump.java> ### STRING XREFS IN BODY ### (GhidraScript)  
+INFO  DispatchDump.java>   1400181b  CALL 0x14001750   -> 14001750  "UìéÅÍD$$RPè[C" (GhidraScript)  
+INFO  DispatchDump.java>   14001826  CALL 0x140060b0   -> 140060b0  "WVUV(j" (GhidraScript)  
+INFO  DispatchDump.java>   14001833  JZ 0x14001fbe   -> 14001fbe  "3ÀMôd" (GhidraScript)  
+INFO  DispatchDump.java>   1400183f  CALL 0x14003668   -> 14003668  "Wù¸" (GhidraScript)  
+INFO  DispatchDump.java>   14001855  CALL 0x14003538   -> 14003538  "USé\$ÛtVShÆ¸" (GhidraScript)  
+INFO  DispatchDump.java>   1400187e  CALL 0x140032e4   -> 140032e4  "SÙËèøÿÿÀt	¸þÿÿÿ[Â" (GhidraScript)  
+INFO  DispatchDump.java>   14001885  JNZ 0x14001e74   -> 14001e74  "EàÀt$PÿRÇEüÿÿÿÿõÿÿè#" (GhidraScript)  
+INFO  DispatchDump.java>   1400189c  CALL 0x14074260   -> 14074260  "UìWVSu}x" (GhidraScript)  
+INFO  DispatchDump.java>   140018a6  JNZ 0x140018aa   -> 140018aa  "h<ÄÀúÿÿPè¥)" (GhidraScript)  
+INFO  DispatchDump.java>   140018b6  CALL 0x14074260   -> 14074260  "UìWVSu}x" (GhidraScript)  
+INFO  DispatchDump.java>   140018c0  JNZ 0x140018c7   -> 140018c7  "hDÄÀúÿÿPè)" (GhidraScript)  
+INFO  DispatchDump.java>   140018d3  CALL 0x14074260   -> 14074260  "UìWVSu}x" (GhidraScript)  
+INFO  DispatchDump.java>   140018dd  JNZ 0x140018e4   -> 140018e4  "hLÄÀúÿÿPèk)" (GhidraScript)  
+INFO  DispatchDump.java>   140018f0  CALL 0x14074260   -> 14074260  "UìWVSu}x" (GhidraScript)  
+INFO  DispatchDump.java>   140018fa  JNZ 0x14001901   -> 14001901  "ö}
+þté]ÿÿÿþ" (GhidraScript)  
+INFO  DispatchDump.java>   14001903  JGE 0x1400190f   -> 1400190f  "þ" (GhidraScript)  
+INFO  DispatchDump.java>   14001908  JZ 0x14001921   -> 14001921  "õÿÿÀúÿÿh" (GhidraScript)  
+INFO  DispatchDump.java>   1400190a  JMP 0x1400186c   -> 1400186c  "õÿÿÀúÿÿh" (GhidraScript)  
+INFO  DispatchDump.java>   14001912  JLE 0x14001cb2   -> 14001cb2  "õÿÿÀúÿÿh" (GhidraScript)  
+INFO  DispatchDump.java>   1400191b  JNZ 0x14001ae5   -> 14001ae5  "þ~ýÿÿõÿÿÀúÿÿh" (GhidraScript)  
+INFO  DispatchDump.java>   14001933  CALL 0x140032e4   -> 140032e4  "SÙËèøÿÿÀt	¸þÿÿÿ[Â" (GhidraScript)  
+INFO  DispatchDump.java>   1400193a  JNZ 0x1400186c   -> 1400186c  "õÿÿÀúÿÿh" (GhidraScript)  
+INFO  DispatchDump.java>   14001959  CALL 0x140031b8   -> 140031b8  "WVUSéÍ\$è" (GhidraScript)  
+INFO  DispatchDump.java>   14001960  JNZ 0x1400186c   -> 1400186c  "õÿÿÀúÿÿh" (GhidraScript)  
+INFO  DispatchDump.java>   14001ac2  CALL 0x1406ad5a   -> 1406ad5a  "Uìì EVEèEàEÇEìB" (GhidraScript)  
+INFO  DispatchDump.java>   14001ada  CALL dword ptr [0x14077150]   -> 14077150  "R|" (GhidraScript)  
+INFO  DispatchDump.java>   14001ae0  JMP 0x1400186c   -> 1400186c  "õÿÿÀúÿÿh" (GhidraScript)  
+INFO  DispatchDump.java>   14001ae8  JNZ 0x1400186c   -> 1400186c  "õÿÿÀúÿÿh" (GhidraScript)  
+INFO  DispatchDump.java>   14001b00  CALL 0x140032e4   -> 140032e4  "SÙËèøÿÿÀt	¸þÿÿÿ[Â" (GhidraScript)  
+INFO  DispatchDump.java>   14001b07  JNZ 0x1400186c   -> 1400186c  "õÿÿÀúÿÿh" (GhidraScript)  
+INFO  DispatchDump.java>   14001b26  CALL 0x14003258   -> 14003258  "WVSùt$ötrÏèä" (GhidraScript)  
+INFO  DispatchDump.java>   14001b2d  JNZ 0x1400186c   -> 1400186c  "õÿÿÀúÿÿh" (GhidraScript)  
+INFO  DispatchDump.java>   14001c8f  CALL 0x1406ad5a   -> 1406ad5a  "Uìì EVEèEàEÇEìB" (GhidraScript)  
+INFO  DispatchDump.java>   14001ca7  CALL dword ptr [0x14077150]   -> 14077150  "R|" (GhidraScript)  
+INFO  DispatchDump.java>   14001cad  JMP 0x1400186c   -> 1400186c  "õÿÿÀúÿÿh" (GhidraScript)  
+INFO  DispatchDump.java>   14001cc4  CALL 0x140032e4   -> 140032e4  "SÙËèøÿÿÀt	¸þÿÿÿ[Â" (GhidraScript)  
+INFO  DispatchDump.java>   14001ccb  JNZ 0x1400186c   -> 1400186c  "õÿÿÀúÿÿh" (GhidraScript)  
+INFO  DispatchDump.java>   14001ce8  CALL 0x14003390   -> 14003390  "WVUSìÙËè°ÿÿÿËèI÷ÿÿÀ" (GhidraScript)  
+INFO  DispatchDump.java>   14001cef  JNZ 0x1400186c   -> 1400186c  "õÿÿÀúÿÿh" (GhidraScript)  
+INFO  DispatchDump.java>   14001e51  CALL 0x1406ad5a   -> 1406ad5a  "Uìì EVEèEàEÇEìB" (GhidraScript)  
+INFO  DispatchDump.java>   14001e69  CALL dword ptr [0x14077150]   -> 14077150  "R|" (GhidraScript)  
+INFO  DispatchDump.java>   14001e6f  JMP 0x1400186c   -> 1400186c  "õÿÿÀúÿÿh" (GhidraScript)  
+INFO  DispatchDump.java>   14001e79  JZ 0x14001e87   -> 14001e87  "ÇEüÿÿÿÿõÿÿè#" (GhidraScript)  
+INFO  DispatchDump.java>   14001e94  CALL 0x140036bc   -> 140036bc  "SÙCÀt3" (GhidraScript)  
+INFO  DispatchDump.java>   14001ef7  JMP 0x1400186c   -> 1400186c  "õÿÿÀúÿÿh" (GhidraScript)  
+INFO  DispatchDump.java>   14001f34  JMP 0x1400186c   -> 1400186c  "õÿÿÀúÿÿh" (GhidraScript)  
+INFO  DispatchDump.java>   14001f62  JNZ 0x1400186c   -> 1400186c  "õÿÿÀúÿÿh" (GhidraScript)  
+INFO  DispatchDump.java>   14001f96  JMP 0x1400186c   -> 1400186c  "õÿÿÀúÿÿh" (GhidraScript)  
+INFO  DispatchDump.java>   14001fb9  JMP 0x1400186c   -> 1400186c  "õÿÿÀúÿÿh" (GhidraScript)  

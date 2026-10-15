@@ -1,0 +1,177 @@
+{
+  "errors": [],
+  "steps": [
+    "Start admitted Kotar",
+    "Choose 0x3551:",
+    "Choose 0x31AD:",
+    "Choose 0x31B4:",
+    "Choose 0x31B7:",
+    "Choose 0x31C9:",
+    "Choose 0x3583:",
+    "Show inventory preview",
+    "Hide inventory preview",
+    "Open storyline journal",
+    "Quit viewer"
+  ],
+  "screenshots": [
+    {
+      "label": "normal-page-0",
+      "path": "C:\\re\\zlato2re\\runs\\iteration935-startup-state\\gui\\normal-page-0.png",
+      "sha256": "9272ae305235b06feb9b81d1004201b058cc286b6a175d74029617a516398213",
+      "size": [
+        600,
+        1057
+      ]
+    },
+    {
+      "label": "normal-page-1",
+      "path": "C:\\re\\zlato2re\\runs\\iteration935-startup-state\\gui\\normal-page-1.png",
+      "sha256": "d460cde9ac5a66755b1f4d5ccdf9685339168d1f72c746819672d3be113904a0",
+      "size": [
+        600,
+        1057
+      ]
+    },
+    {
+      "label": "normal-page-2",
+      "path": "C:\\re\\zlato2re\\runs\\iteration935-startup-state\\gui\\normal-page-2.png",
+      "sha256": "6967c70b446ba44c955ff434d4003bad0152f888861d64fa6894bf57b8a89f09",
+      "size": [
+        600,
+        1057
+      ]
+    },
+    {
+      "label": "normal-page-3",
+      "path": "C:\\re\\zlato2re\\runs\\iteration935-startup-state\\gui\\normal-page-3.png",
+      "sha256": "3ea59b3fe8571b5ca85fe04c191b5d1e37930bd0c69d9daee08fc2d2196a71c3",
+      "size": [
+        600,
+        1057
+      ]
+    },
+    {
+      "label": "normal-page-4",
+      "path": "C:\\re\\zlato2re\\runs\\iteration935-startup-state\\gui\\normal-page-4.png",
+      "sha256": "21e2f322c9373aba38490aab530b461d2c8fcabefc0a9a1ff3f3624d1439756c",
+      "size": [
+        600,
+        1057
+      ]
+    },
+    {
+      "label": "normal-page-5",
+      "path": "C:\\re\\zlato2re\\runs\\iteration935-startup-state\\gui\\normal-page-5.png",
+      "sha256": "9b482986352e5a8d9d1a2e1fb1a788674e0746614729992c264ab05686e542fd",
+      "size": [
+        600,
+        1057
+      ]
+    },
+    {
+      "label": "world-after-close",
+      "path": "C:\\re\\zlato2re\\runs\\iteration935-startup-state\\gui\\world-after-close.png",
+      "sha256": "7fe8d29b087043aead0ff74476b4b08d7efdaa15f87da99165862a5284609702",
+      "size": [
+        600,
+        1057
+      ]
+    },
+    {
+      "label": "inventory-after-close",
+      "path": "C:\\re\\zlato2re\\runs\\iteration935-startup-state\\gui\\inventory-after-close.png",
+      "sha256": "ca206a839530f84e5c576beb1641a1bbaf8df46ba894cee1a4d0980fbcfcc6e8",
+      "size": [
+        600,
+        1057
+      ]
+    },
+    {
+      "label": "journal-after-close",
+      "path": "C:\\re\\zlato2re\\runs\\iteration935-startup-state\\gui\\journal-after-close.png",
+      "sha256": "529caffadb4cc501babd6a765e38b74ce9624b2327e3da6dfc41d89b580c995c",
+      "size": [
+        924,
+        364
+      ]
+    }
+  ],
+  "normal_pages": [
+    {
+      "generation": 1,
+      "keys": [
+        16546,
+        13649
+      ]
+    },
+    {
+      "generation": 2,
+      "keys": [
+        12711,
+        15021,
+        12717
+      ]
+    },
+    {
+      "generation": 3,
+      "keys": [
+        12723,
+        12724,
+        15021
+      ]
+    },
+    {
+      "generation": 4,
+      "keys": [
+        82,
+        12727,
+        15021
+      ]
+    },
+    {
+      "generation": 5,
+      "keys": [
+        10869,
+        12745
+      ]
+    },
+    {
+      "generation": 6,
+      "keys": [
+        12746,
+        13699
+      ]
+    }
+  ],
+  "poisoned_anchor_ids": [
+    2882400000,
+    2882400001,
+    2882400002,
+    2882400003,
+    2882400004,
+    2882400005,
+    2882400006
+  ],
+  "inventory_before": [
+    [
+      812,
+      1000
+    ]
+  ],
+  "inventory_after": [
+    [
+      812,
+      1000
+    ],
+    [
+      1019,
+      1
+    ]
+  ],
+  "journal_keys": [
+    482
+  ],
+  "journal_text": "11.05.1124 Дорога в Марвию\nШурба-Хал живет в Марвии. Чтобы попасть в Марвию, необходимо узнать, где находятся ворота, которые туда ведут. \n",
+  "success": true,
+  "clean_exit": true
+}

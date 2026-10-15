@@ -18,12 +18,13 @@ python -m replay.input_play --smoke --output runs/<run-id>/playable-smoke
 The viewer resolves immutable archives through `automation.host_paths` and
 opens `l1_3` at scale 7 by default (`--scale` adjusts for smaller displays).
 It renders resource-backed actors with the port player sprite. “Start admitted
-Kotar (captured native world inputs)” evaluates the compiled initial entry and
+Kotar (packaged initial world state)” evaluates the compiled initial entry and
 calculates phrase `0x40A2`, reply `0x3551`, and presentation ID1. Three numeric
-world inputs come from a screenshot-confirmed no-reply native sample, not a
-recovered fresh-world initializer. Native admitted reset supplies LastPhrase0,
-LastAnswer0 and Server generation0; actor/client admission remains explicit and
-the blank Client cache stays a PORT_ONLY bootstrap.
+world inputs are parsed from explicit `int` declarations in packaged
+`scripts\dialogs_special\zlato_vars.scr`, independently checked against no-reply
+native samples. Native admitted reset supplies LastPhrase0, LastAnswer0 and
+Server generation0; actor/client admission remains explicit and the blank Client
+cache stays a PORT_ONLY bootstrap.
 
 The initial reply is a calculated `Choose 0x3551` control. All subsequent normal
 headers and close generation are calculated; captured records supply independent
@@ -754,8 +755,8 @@ retained reference1019/amount1 and the dated road journal.
 Only the three-word presentation prefix is produced. Actor/auxiliary fields,
 audio payloads, full wire serialization, actor/client admission and host delivery
 cadence remain unsupported. Iteration934 calculates the admitted reset and first
-generation; captured native world inputs and known row/name bindings remain
-explicit limits. Seed1 inventory bootstrap, actor art/placement and HUD layout retain
+generation; Iteration935 supplies the three initial inputs from packaged declarations.
+Known row/name bindings remain explicit limits. Seed1 inventory bootstrap, actor art/placement and HUD layout retain
 existing PORT_ONLY limits. Evidence: `evidence/product-iteration-931.json`.
 
 ## Calculated normal dialogue output (Iteration932)
@@ -804,8 +805,9 @@ Two no-reply native sessions reached the actual initial greeting. The first read
 the two planned inputs. Complete evaluation exposed a third dependency after
 the initial reply command: `L1_Svetlograd_n1_GetWeapon`. A second session captured
 all three named inputs together twice: it, `L23_IvlisHome_HelpIvlis` and
-`Kotar_povtor` each held numeric0. These are **captured world inputs** in
-`evidence/scenarios/kotar-initial-world-inputs.json`, not generated defaults.
+`Kotar_povtor` each held numeric0. These independent observations remain in
+`evidence/scenarios/kotar-initial-world-inputs.json`; Iteration935 removes that
+fixture from production startup and reads the authored declarations instead.
 The numeric getter reads the slot double unless its type word is3. Raw type words
 were0 for the world inputs and1 for LastPhrase/LastAnswer; both snapshots were stable.
 
@@ -823,4 +825,28 @@ screens were inspected. This restores admitted initial dialogue calculation,
 not natural actor interaction, complete startup/world initialization, native
 callback/wire parity, unrestricted choices, travel or save/load.
 Evidence: `evidence/product-iteration-934.json`.
+
+## Packaged initial Kotar world inputs (Iteration935)
+
+Native `FUN_140017E0` loads the explicitly named
+`scripts\dialogs_special\zlato_vars.scr` resource. Its integer arm reads the name
+and signed integer, checks for an existing variable, registers a missing name as
+kind0, then invokes the numeric setter with the declared value. Literal call
+sites are `0x1400E993` in `FUN_1400E948` and `0x14035258` in
+`FUN_140351EC`. The three needed declarations are authored `int … 0`, matching
+the two retained initial-dialogue runtime samples' kind0/value0 slots.
+
+`_kotar_initial_world_inputs(scripts_pak)` now parses those three declarations
+from the actual archive. Missing, duplicated, mistyped or out-of-range declarations
+fail closed; unrelated declarations are outside this supported subset. No captured
+slot fixture or missing-name default supplies production startup values.
+The actual GUI initial-to-farewell chain still calculates IDs1–6 then close7,
+the existing item grant and dated journal entry with captured bootstrap reads blocked.
+
+This replaces one captured world-input dependency, not native actor admission,
+the complete variable grammar/world initializer, a census of all pre-dialogue
+writes, new dialogue branches or new quest effects. Full wire/callback/pause,
+equipment/combat/travel, completion invocation and persistence limits remain.
+Evidence: `evidence/product-iteration-935.json`; `runs/iteration935-startup-state/`.
+
 

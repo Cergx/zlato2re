@@ -587,8 +587,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                   'unresolved. The 0x3583 branch calculates its state write, '
                   'item grant, dated quest registration and close prefix. '
                   'Initial, normal and close headers are calculated from admitted '
-                  'generation0. Initial world variables are captured native inputs, '
-                  'not a recovered fresh-world initializer. Full '
+                  'generation0. The three initial world inputs come from packaged '
+                  'int declarations; full world initialization remains unsupported. Full '
                   'wire/pause timing, completion invocation and persistence '
                   'remain unsupported.'),
             wraplength=max(260, frame_width))
@@ -1739,7 +1739,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         try:
             calculated = _initial_kotar_page(
                 levels_pak, sdb_pak, scene.name, dialogue_script_nodes,
-                _kotar_initial_world_inputs(), audio_player=audio_backend,
+                _kotar_initial_world_inputs(scripts_pak), audio_player=audio_backend,
                 current_inventory=state['current_inventory'], items_pak=items_pak)
             # Native admitted successful-load reset, not actor/client admission.
             # Client cache None stays the explicitly PORT_ONLY viewer bootstrap.
@@ -2019,7 +2019,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             command=run_port_only_approach).pack()
     elif movement is None:
         kotar_button = tkinter.Button(
-            root, text='Start admitted Kotar (captured native world inputs)',
+            root, text='Start admitted Kotar (packaged initial world state)',
             command=start_kotar_dialogue)
         kotar_button.pack(before=label)
         if dialogue_pages:
@@ -2159,26 +2159,31 @@ def _validated_stage2_capture(capture):
 _KOTAR_CSCRIPT_RESOURCE = (
     'scripts\\dialogs\\l1_1\\l1_3.p1_kotar.d1.age.cs')
 
-def _kotar_initial_world_inputs():
-    """Read captured native input slots, never infer fresh-world defaults."""
-    import json
-    import math
-    import struct
-    with open(os.path.join(_REPO, 'evidence', 'scenarios',
-                           'kotar-initial-world-inputs.json'), encoding='utf-8') as stream:
-        fixture = json.load(stream)
-    if fixture.get('status') != 'PROVEN_RUNTIME_INPUTS':
-        raise ValueError('initial Kotar world inputs lack runtime provenance')
+def _kotar_initial_world_inputs(pak_scripts):
+    """Load the supported int declarations, not captured slots or absent defaults.
+
+    Native FUN_140017E0 registers kind0 then sets the declared numeric value.
+    This is the initial Kotar subset, not the complete native variable grammar.
+    """
+    import re
+    required = {'L23_IvlisHome_HelpIvlis', 'Kotar_povtor',
+                'L1_Svetlograd_n1_GetWeapon'}
+    source = pak_scripts.read('scripts\\dialogs_special\\zlato_vars.scr')
     result = {}
-    for name in ('L23_IvlisHome_HelpIvlis', 'Kotar_povtor',
-                 'L1_Svetlograd_n1_GetWeapon'):
-        raw = bytes.fromhex(fixture['variables'][name]['raw_hex'])
-        if len(raw) != 12:
-            raise ValueError('initial numeric slot has invalid framing')
-        value, kind = struct.unpack('<dI', raw)
-        if kind not in (0, 1, 2) or not math.isfinite(value):
-            raise ValueError('initial variable is not an admitted finite numeric slot')
-        result[name] = value
+    for line in source.decode('cp1251').splitlines():
+        tokens = line.partition('//')[0].split()
+        if len(tokens) < 2 or tokens[1] not in required:
+            continue
+        name = tokens[1]
+        if (name in result or len(tokens) != 3 or tokens[0] != 'int'
+                or re.fullmatch(r'[+-]?[0-9]+', tokens[2]) is None):
+            raise ValueError('unsupported initial int declaration: %s' % name)
+        value = int(tokens[2], 10)
+        if not -(1 << 31) <= value < (1 << 31):
+            raise ValueError('initial int outside native signed range: %s' % name)
+        result[name] = float(value)
+    if result.keys() != required:
+        raise ValueError('packaged initial Kotar declarations are incomplete')
     return result
 
 

@@ -3942,7 +3942,7 @@
     "why": "the validator's lesson-loss guard compares the working state file against git HEAD. Once a lossy edit is COMMITTED, HEAD itself contains the loss and the comparison passes forever. These counters are the independent anchor: they live in the evidence file, only ever increase, and the validator requires the state file to meet or exceed them.",
     "state_max_lesson": 133,
     "state_lesson_count": 132,
-    "recorded_at_iteration": 934,
+    "recorded_at_iteration": 935,
     "iteration_914_note": "Iteration914 did not recover a native L3_1 person-interaction consumer: the 14 exact SEF person placements have resource-resolved scr_dialog references, but the bounded current CScript evaluator still fails closed on unsupported state/command paths and does not prove actor/speaker identity. Pivoted to a manual PORT_ONLY exact-resource L3_1 -> L3_2 scene switch, requiring the unique tg_exit_L3_2.scr edge, packaged L3_2 .lvl, and exact L3_2_e_L3_1 points_entrance record. Tk screenshots/content confirmed the L3_2 scene and entry metadata with no actor; the L1_3 -> L1_2 regression remained. 9 focused and 280 full-suite tests passed. Fixed static_hud_layer initialization for non-HUD scene startup. No native game, Ghidra query, instrumentation, or configured-input writes. Existing Ghidra MCP PID26388 was left untouched. See evidence/product-iteration-914.json and runs/iteration914-l3-1-interaction/.",
     "iteration_903_note": "Iteration903 recovered Server FUN_1403A010 Tag2 as a short-circuit boolean AND and FUN_1403D944 result routing (zero -> node+0x08, nonzero -> node+0x0c). D143 node1063 applies that gate to Tag11(L23_IvlisHome_HelpIvlis,16) and Tag7(L23_zevfira_povtor,0), but operand/runtime state and either successor's path to D_Say886 remain unresolved. FUN_1400E710/FUN_14043EAC are a dialogue resource-cache/read/parse path, not proof of click-time dispatch. Four disposable read-only Ghidra queries passed exit/marker/hash/cleanup checks; no game runtime or production code. See evidence/product-iteration-903.json.",
     "iteration_895_note": "Iteration895 reused the full Iteration812 FUN_14055c58 decompilation rather than rerunning its completed Ghidra query. The normal output branch sets event flag0x401, emits it as dword2, and writes a positive-clamped magnitude to dword3; the Iteration820 FUN_1401ccac receiver subtracts dword3 from receiver LIFE when event flag0x400 is set. Static caller fields are source/target Server actor keys, but no runtime actor pair/event was captured. The formula and gameplay input causality remain open. No code/runtime/instrumentation; see evidence/product-iteration-895.json.",
@@ -6657,5 +6657,52 @@
       "runs/iteration934-resource-root/run-manifest.json": "8c6d5b63bf6e4b8642768c79feca7ccc30f711fbd57a6ea246a632c2c867d1a0",
       "runs/iteration934-resource-root/query-console.log": "828729dde28be59277a744590051d6306385fb417a0732e065672a7f738c6609"
     }
+  },
+  "ITERATION935_PACKAGED_INITIAL_WORLD_INPUTS": {
+    "status": "PROVEN_STATIC_AND_RUNTIME_CONTROL_COMPARISON_IMPLEMENTED_SUBSET",
+    "product": "evidence/product-iteration-935.json",
+    "new_behavior": "Actual admitted initial Kotar evaluation now obtains three initial world values from packaged declarations, not evidence/scenarios/kotar-initial-world-inputs.json. Existing calculated continuation, grants and journal unchanged. No new dialogue branch, quest effect or natural actor interaction is claimed.",
+    "uncertainty_reduced": "All three zeros are explicit packaged int declarations consumed by native variable loading, rather than inferred from absent state or allocation. Production reads that source. Full pre-dialogue write history is not claimed.",
+    "verification": {
+      "source_and_native_comparison": "runs/iteration935-startup-state/verification.json",
+      "gui": "runs/iteration935-startup-state/gui/gui-smoke.json",
+      "captured_bootstrap_reads_blocked": true,
+      "poisoned_anchor_ids": [
+        2882400000,
+        2882400001,
+        2882400002,
+        2882400003,
+        2882400004,
+        2882400005,
+        2882400006
+      ],
+      "computed_generations": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "close_generation": 7,
+      "journal_keys": [
+        482
+      ],
+      "focused_tests": 17,
+      "full_suite": 323,
+      "full_suite_status": "PASS; unrelated preexisting save/travel floors advisory only. Changed CScript floor subsequently raised16->17; focused17 rerun passes.",
+      "screens_visually_inspected": [
+        "normal-page-0.png",
+        "journal-after-close.png"
+      ],
+      "project_integrity": "runs/iteration935-startup-state/project-integrity.json"
+    },
+    "limits": [
+      "Only three authored int declarations supported; not complete native variable grammar or full world initialization.",
+      "No exhaustive pre-dialogue write census; resource initial values agree with two retained live snapshots.",
+      "Native actor/client admission and blank Client cache bootstrap remain explicit/PORT_ONLY.",
+      "Known row/name/selectability bindings, full wire/callback/pause timing, player identity/art remain open.",
+      "Seed1 inventory RNG, equipment/combat/travel, Ivlis/04000005 and save/load persistence remain open."
+    ]
   }
 }

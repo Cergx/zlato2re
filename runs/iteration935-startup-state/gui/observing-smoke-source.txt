@@ -1,0 +1,18 @@
+from pathlib import Path
+import ast,sys,builtins
+ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
+from automation.host_paths import assert_writable_target
+assert_writable_target(ROOT/'.tmp/iteration935_gui.py')
+source=ROOT/'runs/iteration934-initial-inputs/gui/observing-smoke-source.txt'
+tree=ast.parse(source.read_text(encoding='utf-8'));changes=0
+for node in ast.walk(tree):
+ if isinstance(node,ast.Constant) and node.value=='runs/iteration934-initial-inputs/gui':
+  node.value='runs/iteration935-startup-state/gui';changes+=1
+assert changes==2,changes
+real_open=builtins.open
+def without_captured_bootstrap(file,*args,**kwargs):
+ if str(file).endswith('kotar-initial-world-inputs.json'):
+  raise AssertionError('production attempted captured world input bootstrap')
+ return real_open(file,*args,**kwargs)
+builtins.open=without_captured_bootstrap
+exec(compile(ast.fix_missing_locations(tree),str(source),'exec'),globals())

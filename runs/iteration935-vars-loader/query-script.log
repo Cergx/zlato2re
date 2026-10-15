@@ -1,0 +1,18 @@
+2026-10-15 08:13:03 INFO  DispatchDump.java> ### FUNCTION 140017e0 FUN_140017e0 body [[140017e0, 14001fd2]] size 2035  
+2026-10-15 08:13:03 INFO  DispatchDump.java> ### DECOMPILED C ###  
+2026-10-15 08:13:03 INFO  DispatchDump.java> ### STRING XREFS IN BODY ###  
+2026-10-15 08:13:03 INFO  DispatchDump.java>   1400181b  CALL 0x14001750   -> 14001750  "UìéÅÍD$$RPè[C"  
+2026-10-15 08:13:03 INFO  DispatchDump.java>   1400183f  CALL 0x14003668   -> 14003668  "Wù¸"  
+2026-10-15 08:13:03 INFO  DispatchDump.java>   1400189c  CALL 0x14074260   -> 14074260  "UìWVSu}x"  
+2026-10-15 08:13:03 INFO  DispatchDump.java>   140018b6  CALL 0x14074260   -> 14074260  "UìWVSu}x"  
+2026-10-15 08:13:03 INFO  DispatchDump.java>   140018d3  CALL 0x14074260   -> 14074260  "UìWVSu}x"  
+2026-10-15 08:13:03 INFO  DispatchDump.java>   140018f0  CALL 0x14074260   -> 14074260  "UìWVSu}x"  
+2026-10-15 08:13:03 INFO  DispatchDump.java>   14001903  JGE 0x1400190f   -> 1400190f  "þ"  
+2026-10-15 08:13:03 INFO  DispatchDump.java>   14001959  CALL 0x140031b8   -> 140031b8  "WVUSéÍ\$è"  
+2026-10-15 08:13:03 INFO  DispatchDump.java>   14001ac2  CALL 0x1406ad5a   -> 1406ad5a  "Uìì EVEèEàEÇEìB"  
+2026-10-15 08:13:03 INFO  DispatchDump.java>   14001ada  CALL dword ptr [0x14077150]   -> 14077150  "R|"  
+2026-10-15 08:13:03 INFO  DispatchDump.java>   14001c8f  CALL 0x1406ad5a   -> 1406ad5a  "Uìì EVEèEàEÇEìB"  
+2026-10-15 08:13:03 INFO  DispatchDump.java>   14001ca7  CALL dword ptr [0x14077150]   -> 14077150  "R|"  
+2026-10-15 08:13:03 INFO  DispatchDump.java>   14001e51  CALL 0x1406ad5a   -> 1406ad5a  "Uìì EVEèEàEÇEìB"  
+2026-10-15 08:13:03 INFO  DispatchDump.java>   14001e69  CALL dword ptr [0x14077150]   -> 14077150  "R|"  
+2026-10-15 08:13:03 INFO  DispatchDump.java>   14001e79  JZ 0x14001e87   -> 14001e87  "ÇEüÿÿÿÿõÿÿè#"  

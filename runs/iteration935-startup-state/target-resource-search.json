@@ -1,0 +1,16 @@
+{
+  "scope": "All non-.cs scripts.pak members; positive control compiled Kotar resource exists and is excluded deliberately",
+  "scanned": 3930,
+  "hits": [
+    {
+      "member": "scripts\\dialogs_special\\zlato_vars.scr",
+      "size": 65726,
+      "sha256": "4bf64fd7d3b68cc4dcabf05d564cd986a3d26c59825d8f0257c2848a24f0e726",
+      "names": [
+        "L23_IvlisHome_HelpIvlis",
+        "Kotar_povtor",
+        "L1_Svetlograd_n1_GetWeapon"
+      ]
+    }
+  ]
+}

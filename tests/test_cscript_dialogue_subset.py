@@ -75,7 +75,7 @@ class TestKotarCscriptSubset(unittest.TestCase):
     def test_initial_compiled_page_matches_independent_native_header(self):
         import struct
         from dialogue_delivery import DialogueDelivery
-        inputs = _kotar_initial_world_inputs()
+        inputs = _kotar_initial_world_inputs(self.scripts)
         before = dict(inputs)
         page = _initial_kotar_page(
             self.levels, self.sdb, 'l1_3', self.nodes, inputs)
@@ -90,12 +90,35 @@ class TestKotarCscriptSubset(unittest.TestCase):
         self.assertFalse(page['close_requested'])
 
     def test_initial_entry_does_not_default_missing_world_inputs(self):
-        inputs = _kotar_initial_world_inputs()
+        inputs = _kotar_initial_world_inputs(self.scripts)
         for name in inputs:
             with self.subTest(missing=name), self.assertRaises(UnsupportedDialogueScript):
                 _initial_kotar_page(
                     self.levels, self.sdb, 'l1_3', self.nodes,
                     {key: value for key, value in inputs.items() if key != name})
+
+    def test_packaged_initial_inputs_reject_missing_ambiguous_or_invalid_ints(self):
+        names = ('L23_IvlisHome_HelpIvlis', 'Kotar_povtor',
+                 'L1_Svetlograd_n1_GetWeapon')
+        declarations = ['int %s %s' % (name, value)
+                        for name, value in zip(names, (-2147483648, 7, 2147483647))]
+        def load(lines):
+            archive = SimpleNamespace(
+                read=lambda resource: ('\r\n'.join(lines)).encode('cp1251'))
+            return _kotar_initial_world_inputs(archive)
+        self.assertEqual(load(declarations),
+                         dict(zip(names, (-2147483648.0, 7.0, 2147483647.0))))
+        invalid = [
+            declarations[1:],
+            declarations + [declarations[0]],
+            ['float %s 0' % names[0]] + declarations[1:],
+            ['int %s 2147483648' % names[0]] + declarations[1:],
+            ['int %s -2147483649' % names[0]] + declarations[1:],
+            ['int %s 1.5' % names[0]] + declarations[1:],
+        ]
+        for lines in invalid:
+            with self.subTest(declarations=lines), self.assertRaises(ValueError):
+                load(lines)
 
     def test_strict_numeric_predicates_preserve_equality_boundary(self):
         for tag, cases in ((11, ((6,111),(7,222),(8,222))),

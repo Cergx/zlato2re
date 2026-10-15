@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "resource": "scripts\\dialogs_special\\zlato_vars.scr",
+  "resource_sha256": "4bf64fd7d3b68cc4dcabf05d564cd986a3d26c59825d8f0257c2848a24f0e726",
+  "declarations": [
+    {
+      "line": 275,
+      "declaration": "int L1_Svetlograd_n1_GetWeapon 0"
+    },
+    {
+      "line": 277,
+      "declaration": "int Kotar_povtor 0"
+    },
+    {
+      "line": 569,
+      "declaration": "int L23_IvlisHome_HelpIvlis 0"
+    }
+  ],
+  "values": {
+    "L1_Svetlograd_n1_GetWeapon": 0.0,
+    "Kotar_povtor": 0.0,
+    "L23_IvlisHome_HelpIvlis": 0.0
+  },
+  "native_raw_slot_comparison": {
+    "L1_Svetlograd_n1_GetWeapon": {
+      "value": 0.0,
+      "kind": 0,
+      "agrees": true
+    },
+    "Kotar_povtor": {
+      "value": 0.0,
+      "kind": 0,
+      "agrees": true
+    },
+    "L23_IvlisHome_HelpIvlis": {
+      "value": 0.0,
+      "kind": 0,
+      "agrees": true
+    }
+  },
+  "captured_bootstrap_reads_blocked": true,
+  "initial_keys": [
+    16546,
+    13649
+  ],
+  "calculated_header": "01000000a240000001000000",
+  "native_header": "01000000a240000001000000",
+  "native_control": "evidence/scenarios/kotar-initial-world-inputs.json",
+  "limit": "Subset source/value equivalence, not a complete pre-dialogue write census or actor admission."
+}

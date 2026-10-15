@@ -1,0 +1,99 @@
+{
+  "iteration": 935,
+  "status": "IMPLEMENTED_SUPPORTED_SUBSET",
+  "missing_gameplay_contract": "Authored source and numeric record creation path for the three initial Kotar inputs, replacing captured world-state injection.",
+  "method": "Targeted exact-name PAK search, exact Server literal xrefs, bounded disposable read-only decompilation of the actual resource consumer and integer loader arm; independent retained no-reply controls.",
+  "uncertainty_reduced": "All three zeros are explicit packaged int declarations consumed by native variable loading, rather than inferred from absent state or allocation. Production reads that source. Full pre-dialogue write history is not claimed.",
+  "resource": "scripts\\dialogs_special\\zlato_vars.scr",
+  "resource_sha256": "4bf64fd7d3b68cc4dcabf05d564cd986a3d26c59825d8f0257c2848a24f0e726",
+  "declarations": [
+    {
+      "line": 275,
+      "declaration": "int L1_Svetlograd_n1_GetWeapon 0"
+    },
+    {
+      "line": 277,
+      "declaration": "int Kotar_povtor 0"
+    },
+    {
+      "line": 569,
+      "declaration": "int L23_IvlisHome_HelpIvlis 0"
+    }
+  ],
+  "native_contract": {
+    "literal_va": "0x1408DF30",
+    "literal_xref_instructions": [
+      "0x1400E988",
+      "0x1403524D"
+    ],
+    "load_calls": [
+      "0x1400E993 -> 0x140017E0",
+      "0x14035258 -> 0x140017E0"
+    ],
+    "containing_functions": [
+      "0x1400E948",
+      "0x140351EC"
+    ],
+    "loader": "FUN_140017E0",
+    "integer_arm": "Read name and signed int; existing-name getter vtable+0x14; if absent register vtable+0x18 with kind0, then numeric setter vtable+0x1C with declared double. Existing kind/setter contracts reused from929.",
+    "loader_query": "runs/iteration935-vars-loader/run-manifest.json",
+    "loader_arm_log_lines": "query-console.log:273-290",
+    "containing_query": "runs/iteration935-vars-startup/run-manifest.json",
+    "containing_query_limit": "Headless exit0 and full containing-function output; strict requested-address verifier false. Not reported as a verified positive-control query.",
+    "historical861": "Original launch failure and historical matcher discrepancy causes remain UNKNOWN; not re-investigated."
+  },
+  "new_executable_behavior": "Actual admitted initial Kotar evaluation now obtains three initial world values from packaged declarations, not evidence/scenarios/kotar-initial-world-inputs.json. Existing calculated continuation, grants and journal unchanged. No new dialogue branch, quest effect or natural actor interaction is claimed.",
+  "implementation": [
+    "replay/input_play.py",
+    "tests/test_cscript_dialogue_subset.py",
+    "replay/README.md"
+  ],
+  "verification": {
+    "source_and_native_comparison": "runs/iteration935-startup-state/verification.json",
+    "gui": "runs/iteration935-startup-state/gui/gui-smoke.json",
+    "captured_bootstrap_reads_blocked": true,
+    "poisoned_anchor_ids": [
+      2882400000,
+      2882400001,
+      2882400002,
+      2882400003,
+      2882400004,
+      2882400005,
+      2882400006
+    ],
+    "computed_generations": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "close_generation": 7,
+    "journal_keys": [
+      482
+    ],
+    "focused_tests": 17,
+    "full_suite": 323,
+    "full_suite_status": "PASS; unrelated preexisting save/travel floors advisory only. Changed CScript floor subsequently raised16->17; focused17 rerun passes.",
+    "screens_visually_inspected": [
+      "normal-page-0.png",
+      "journal-after-close.png"
+    ],
+    "project_integrity": "runs/iteration935-startup-state/project-integrity.json"
+  },
+  "cleanup": {
+    "gui_clean_exit": true,
+    "temporary_driver_removed": true,
+    "game_debugger_instrumentation": "None launched or attached; no owned game process or live patch created.",
+    "ghidra": "Both copies and source per-file content SHA256 unchanged; no unique-copy process or lock remains; MCP/backend untouched."
+  },
+  "remaining_limits": [
+    "Only three authored int declarations supported; not complete native variable grammar or full world initialization.",
+    "No exhaustive pre-dialogue write census; resource initial values agree with two retained live snapshots.",
+    "Native actor/client admission and blank Client cache bootstrap remain explicit/PORT_ONLY.",
+    "Known row/name/selectability bindings, full wire/callback/pause timing, player identity/art remain open.",
+    "Seed1 inventory RNG, equipment/combat/travel, Ivlis/04000005 and save/load persistence remain open."
+  ],
+  "next": "Iteration936: native-backed first equipment action for already independently identified Hero-owned bracelet1019, with exact action/owner/equipment mutation links and before/after controls; do not infer equip from item kind or mere ownership."
+}

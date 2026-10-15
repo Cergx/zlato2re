@@ -1,0 +1,50 @@
+{
+  "iteration": 935,
+  "commands_exercised": [
+    {
+      "argv": [
+        "python",
+        "tests/run_all.py"
+      ],
+      "result": "323 tests OK; changed CScript floor warning subsequently resolved by raising16->17; preexisting unrelated save/travel floor advisories preserved"
+    },
+    {
+      "argv": [
+        "python",
+        ".tmp/iteration935_gui.py"
+      ],
+      "result": "Two successful actual GUI runs, final caption visually inspected; clean exits; source archived and temporary file removed"
+    },
+    {
+      "argv": [
+        "python",
+        "tests/test_cscript_dialogue_subset.py"
+      ],
+      "result": "17 tests OK after final production/caption changes"
+    },
+    {
+      "argv": [
+        "python",
+        "runs/iteration935-startup-state/verify.py"
+      ],
+      "result": "PASS native slot values/types and independent initial header with captured bootstrap reads blocked"
+    },
+    {
+      "argv": [
+        "python",
+        "tools/validate_evidence.py"
+      ],
+      "result": "1272 evidence files; failures0"
+    }
+  ],
+  "project_integrity": "project-integrity.json",
+  "artifacts": {
+    "runs/iteration935-startup-state/verify.py": "b7654def3b2dc143fe3c6494732bb3a6a74c10bd257e5d3a051e1a33df233fb0",
+    "runs/iteration935-startup-state/verification.json": "28c09acda021d064e5b486acf3f82563d1fbe828d0afd22cad9c44036fc6208f",
+    "runs/iteration935-startup-state/project-integrity.json": "83df06e1998507fab68fb9280ffc0fd39c814500139daa93eadfd40eb20a663a",
+    "runs/iteration935-startup-state/gui/observing-smoke-source.txt": "7bb0afb5bebe42033548d08359ebfa8507533311f595c241928db0d8aeaeb236",
+    "runs/iteration935-startup-state/gui/gui-smoke.json": "d0f89e8e9eadc64060d8be155c12e4695935afe258132a283a867c59c73b0283",
+    "runs/iteration935-startup-state/gui/normal-page-0.png": "9272ae305235b06feb9b81d1004201b058cc286b6a175d74029617a516398213",
+    "runs/iteration935-startup-state/gui/journal-after-close.png": "529caffadb4cc501babd6a765e38b74ce9624b2327e3da6dfc41d89b580c995c"
+  }
+}
