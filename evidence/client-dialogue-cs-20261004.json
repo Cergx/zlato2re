@@ -16948,5 +16948,612 @@
       "runs/iteration939-fresh-owner-consumer/run-manifest.json": "cf4a226d5ef0266046028443ea87268cac9ef4cab83187b2a459b6b59bc5b41f",
       "runs/iteration939-fresh-owner-consumer/query-console.log": "5bbf6ad1b67d3b084669ddbab78f44f995334c037650c77747c82a394ce13212"
     }
+  },
+  "NATIVE_ITERATION940_P382_P618_COMMANDS_AND_INPUT_ADMISSION_BOUNDARY": {
+    "iteration": 940,
+    "status": "RECOVERED_REQUIRED_COMMAND_CONTRACTS_AND_NATIVE_P618_IDENTITY; ACQUISITION_ADMISSION_OPEN",
+    "new_executable_gameplay_behavior": false,
+    "production_files_changed": [],
+    "missing_gameplay_contract": "Normal P382/P618 dialogue admission plus actual item/characteristic inputs, inter-person handoff and complete bow/arrow/quest/experience completion, without fabricated checkpoint state.",
+    "why_this_method": "Recover exact registered IDs from the complete767 initializer, pivot undefined LAB decompilation to section-mapped complete handlers and verify actual callable primitives. Replace795/911 pixel-only guesses with exact Server name->Client numeric ID->live hit pointer; then eliminate cursor traversal as an input-time identity confounder.",
+    "derived_from": [
+      "evidence/product-iteration-939.json",
+      "evidence/product-iteration-865.json",
+      "runs/iteration767-cscript-item-command/registry.txt",
+      "runs/iteration940-command-contract/decode.py",
+      "runs/iteration940-command-contract/mapped-commands.json",
+      "runs/iteration940-command-contract/verify_item_test.py",
+      "runs/iteration940-command-contract/native-item-test.json",
+      "runs/iteration940-command-contract/verify_item_transfer.py",
+      "runs/iteration940-command-contract/native-item-transfer.json",
+      "runs/iteration940-native-admission/observe.py",
+      "runs/iteration940-native-admission/observation.json",
+      "runs/iteration940-native-admission/manifest.json",
+      "runs/iteration940-native-admission/screenshots/floor-gate.png",
+      "runs/iteration940-native-admission/screenshots/loaded.png",
+      "runs/iteration940-native-admission/screenshots/pre-step-001-menu.png",
+      "runs/iteration940-native-admission/screenshots/pre-step-002-load_menu.png",
+      "runs/iteration940-native-admission/screenshots/pre-step-003-slot0_selected.png",
+      "runs/iteration940-native-admission/screenshots/revealed.png",
+      "runs/iteration940-native-admission/screenshots/step-000-menu.png",
+      "runs/iteration940-native-admission/screenshots/step-001-load_menu.png",
+      "runs/iteration940-native-admission/screenshots/step-002-slot0_selected.png",
+      "runs/iteration940-native-admission/screenshots/step-003-loaded_candidate.png",
+      "runs/iteration940-native-admission/screenshots/target-postclick-12s.png",
+      "runs/iteration940-native-admission/screenshots/target-postclick-4s.png",
+      "runs/iteration940-native-admission/screenshots/target-preclick.png",
+      "runs/iteration940-settled-admission/observe.py",
+      "runs/iteration940-settled-admission/observation.json",
+      "runs/iteration940-settled-admission/manifest.json",
+      "runs/iteration940-settled-admission/screenshots/floor-gate.png",
+      "runs/iteration940-settled-admission/screenshots/loaded.png",
+      "runs/iteration940-settled-admission/screenshots/pre-step-001-menu.png",
+      "runs/iteration940-settled-admission/screenshots/pre-step-002-load_menu.png",
+      "runs/iteration940-settled-admission/screenshots/pre-step-003-slot0_selected.png",
+      "runs/iteration940-settled-admission/screenshots/revealed.png",
+      "runs/iteration940-settled-admission/screenshots/step-000-menu.png",
+      "runs/iteration940-settled-admission/screenshots/step-001-load_menu.png",
+      "runs/iteration940-settled-admission/screenshots/step-002-slot0_selected.png",
+      "runs/iteration940-settled-admission/screenshots/step-003-loaded_candidate.png",
+      "runs/iteration940-settled-admission/screenshots/target-postclick-12s.png",
+      "runs/iteration940-settled-admission/screenshots/target-postclick-4s.png",
+      "runs/iteration940-settled-admission/screenshots/target-preclick.png",
+      "runs/iteration940-transfer-primitive/run-manifest.json",
+      "runs/iteration940-transfer-primitive/query-console.log",
+      "runs/iteration940-intelligence-helper/run-manifest.json",
+      "runs/iteration940-intelligence-helper/query-console.log",
+      "runs/iteration940-exp-primitive/run-manifest.json",
+      "runs/iteration940-exp-primitive/query-console.log",
+      "runs/iteration940-item-test/run-manifest.json",
+      "runs/iteration940-item-test/query-console.log",
+      "runs/iteration940-item-transfer/run-manifest.json",
+      "runs/iteration940-item-transfer/query-console.log",
+      "runs/iteration940-characteristic-get/run-manifest.json",
+      "runs/iteration940-characteristic-get/query-console.log",
+      "runs/iteration940-exp-add/run-manifest.json",
+      "runs/iteration940-exp-add/query-console.log"
+    ],
+    "registrations": {
+      "0x05000000": {
+        "name": "RS_TestPersonHasItem",
+        "handler": "0x14040144"
+      },
+      "0x05000001": {
+        "name": "RS_PersonTransferItemI",
+        "handler": "0x140401dc"
+      },
+      "0x04000000": {
+        "name": "RS_GetPersonParameterI",
+        "handler": "0x140404f0"
+      },
+      "0x04000005": {
+        "name": "RS_AddExp",
+        "handler": "0x14040d04"
+      }
+    },
+    "item_test_contract": {
+      "signature": "(3,3,-1): two string arguments; trailing actual arguments are not exact-arity checked by the865 guard.",
+      "resolution": "Exact primary type2 named-person resolver1402914C, then fallback14029270 if null; owner from actor+10 via1404BF8C. Missing actor/owner returns0.0.",
+      "predicate": "Actual1404C574 provider-key count with dword wrap, interpreted signed; returns1.0 iff count>0, else0.0. Not the count itself, not a kind test, not sum across equipment and current owners.",
+      "native_byte_execution": {
+        "status": "PASS",
+        "scope": "Synthetic declared actor/owner registry with actual Server command, signature, name resolver and signed count bytes; provider+2c is a declared reference resolution boundary. Not native dialogue admission or port gameplay.",
+        "module_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+        "cases": [
+          {
+            "case": "present_positive",
+            "fixture": {},
+            "return_f64": 1.0,
+            "provider_calls": [
+              {
+                "input": "QST_1_0_1",
+                "out_reference": 971,
+                "success": true
+              }
+            ],
+            "native_entries": {
+              "0x14040144": 1,
+              "0x14038c6c": 1,
+              "0x1402914c": 1,
+              "0x1404bf8c": 1,
+              "0x1404c574": 1,
+              "0x1404dbec": 2
+            },
+            "inventory_unchanged": true,
+            "instructions": 707
+          },
+          {
+            "case": "missing_from_current_owner",
+            "fixture": {
+              "present": false
+            },
+            "return_f64": 0.0,
+            "provider_calls": [
+              {
+                "input": "QST_1_0_1",
+                "out_reference": 971,
+                "success": true
+              }
+            ],
+            "native_entries": {
+              "0x14040144": 1,
+              "0x14038c6c": 1,
+              "0x1402914c": 1,
+              "0x1404bf8c": 1,
+              "0x1404c574": 1,
+              "0x1404dbec": 1
+            },
+            "inventory_unchanged": true,
+            "instructions": 556
+          },
+          {
+            "case": "zero_amount",
+            "fixture": {
+              "quantity": 0
+            },
+            "return_f64": 0.0,
+            "provider_calls": [
+              {
+                "input": "QST_1_0_1",
+                "out_reference": 971,
+                "success": true
+              }
+            ],
+            "native_entries": {
+              "0x14040144": 1,
+              "0x14038c6c": 1,
+              "0x1402914c": 1,
+              "0x1404bf8c": 1,
+              "0x1404c574": 1,
+              "0x1404dbec": 2
+            },
+            "inventory_unchanged": true,
+            "instructions": 705
+          },
+          {
+            "case": "negative_signed_amount",
+            "fixture": {
+              "quantity": 4294967295
+            },
+            "return_f64": 0.0,
+            "provider_calls": [
+              {
+                "input": "QST_1_0_1",
+                "out_reference": 971,
+                "success": true
+              }
+            ],
+            "native_entries": {
+              "0x14040144": 1,
+              "0x14038c6c": 1,
+              "0x1402914c": 1,
+              "0x1404bf8c": 1,
+              "0x1404c574": 1,
+              "0x1404dbec": 2
+            },
+            "inventory_unchanged": true,
+            "instructions": 705
+          },
+          {
+            "case": "wrapped_sum_zero",
+            "fixture": {
+              "wrap": true
+            },
+            "return_f64": 0.0,
+            "provider_calls": [
+              {
+                "input": "QST_1_0_1",
+                "out_reference": 971,
+                "success": true
+              }
+            ],
+            "native_entries": {
+              "0x14040144": 1,
+              "0x14038c6c": 1,
+              "0x1402914c": 1,
+              "0x1404bf8c": 1,
+              "0x1404c574": 1,
+              "0x1404dbec": 3
+            },
+            "inventory_unchanged": true,
+            "instructions": 879
+          },
+          {
+            "case": "missing_provider_reference",
+            "fixture": {
+              "provider": false
+            },
+            "return_f64": 0.0,
+            "provider_calls": [
+              {
+                "input": "QST_1_0_1",
+                "out_reference": 971,
+                "success": false
+              }
+            ],
+            "native_entries": {
+              "0x14040144": 1,
+              "0x14038c6c": 1,
+              "0x1402914c": 1,
+              "0x1404bf8c": 1,
+              "0x1404c574": 1
+            },
+            "inventory_unchanged": true,
+            "instructions": 320
+          },
+          {
+            "case": "type10_fallback",
+            "fixture": {
+              "actor_type": 16
+            },
+            "return_f64": 1.0,
+            "provider_calls": [
+              {
+                "input": "QST_1_0_1",
+                "out_reference": 971,
+                "success": true
+              }
+            ],
+            "native_entries": {
+              "0x14040144": 1,
+              "0x14038c6c": 1,
+              "0x1402914c": 1,
+              "0x14029270": 1,
+              "0x1404bf8c": 1,
+              "0x1404c574": 1,
+              "0x1404dbec": 2
+            },
+            "inventory_unchanged": true,
+            "instructions": 865
+          },
+          {
+            "case": "wrong_exact_name",
+            "fixture": {
+              "actor_name": "hero"
+            },
+            "return_f64": 0.0,
+            "provider_calls": [],
+            "native_entries": {
+              "0x14040144": 1,
+              "0x14038c6c": 1,
+              "0x1402914c": 1,
+              "0x14029270": 1
+            },
+            "inventory_unchanged": true,
+            "instructions": 388
+          },
+          {
+            "case": "invalid_argument_type",
+            "fixture": {
+              "signature": false
+            },
+            "return_f64": 0.0,
+            "provider_calls": [],
+            "native_entries": {
+              "0x14040144": 1,
+              "0x14038c6c": 1
+            },
+            "inventory_unchanged": true,
+            "instructions": 39
+          }
+        ]
+      }
+    },
+    "handoff_static_contract": {
+      "signature": "(3,3,3,0,-1): source name, destination name, reference key, numeric amount. Numeric types0/1 are compatible as865 proves.",
+      "actor_resolution": "Direct F8/FC world enumeration, masked actor type2 or0x10, byte-exact names+4C; this handler does not use primary resolver1402914C or its actor+150 filter. Both actor+10 owners are resolved; successful primitive result updates each OWNER+18 dirty0->1/nonzero->2, not actor+18.",
+      "call": "14048790(manager, reference-key, source-owner-key, destination-owner-key, requested amount).",
+      "primitive": "Verified full602-byte decompilation and mapped bytes: same owner keys return1 before lookups. Distinct owners must resolve. Negative requested quantity becomes bounded remaining1000000. Repeated1404C690 reference search: full candidate path calls1404A04C with mode0, short remainder path subtracts source+B0 and calls destination1404CD28. Missing candidate returns0 only when current remaining equals ORIGINAL requested raw dword, otherwise1 with a notification; thus normalized negative requests need separate treatment even before progress. Positive-request partial exhaustion and remaining<=0 return1. This is not all-or-nothing/full-request success or unconditional item creation.",
+      "external_effects": "World1402EE60 before the loop and140482E8 after progress/zero request/normalized-negative exhaustion remain unclosed. Dynamic partial-stack creation, result notifications and persistence are not verified.",
+      "native_probe_limit": {
+        "status": "OPEN_PROVIDER_28_GAP",
+        "module_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+        "scope": "Research fixture only. World1402EE60 and notification140482E8 are declared recorded boundaries. Actual handoff is NOT VERIFIED; provider+28 name lookup and subsequent creation/allocation are not supplied. No port/game state or live memory is modified.",
+        "cases_passed": 0,
+        "error": "{'eip': '0x0', 'last': ['0x1404a821', '0x1404a824', '0x1404a826', '0x1404aefd', '0x1404af03', '0x1404a836', '0x1404a838', '0x1404a83e', '0x1404a843', '0x1404a845', '0x1404a84b', '0x1404a852', '0x1404a858', '0x1404a85a', '0x1404a85b', '0x1404a861'], 'error': 'UcError()'}",
+        "failed_eip": "0x0",
+        "last_instructions": [
+          "0x1404a821",
+          "0x1404a824",
+          "0x1404a826",
+          "0x1404aefd",
+          "0x1404af03",
+          "0x1404a836",
+          "0x1404a838",
+          "0x1404a83e",
+          "0x1404a843",
+          "0x1404a845",
+          "0x1404a84b",
+          "0x1404a852",
+          "0x1404a858",
+          "0x1404a85a",
+          "0x1404a85b",
+          "0x1404a861"
+        ],
+        "instruction_count": 1496,
+        "reference_provider": [
+          {
+            "input": "QST_1_0_1",
+            "out_reference": 971,
+            "success": true
+          }
+        ],
+        "boundaries": [
+          {
+            "entry": "0x1402ee60",
+            "ecx": "0x20010000",
+            "args_raw": [
+              67,
+              77
+            ]
+          }
+        ],
+        "limit": "Mode0 reached provider vtable+28 at1404A861, fetched zero because this fixture supplies only provider+2C. No complete transfer, owner mutation, partial/negative quantity case, or ablation is claimed."
+      }
+    },
+    "characteristic_static_contract": {
+      "signature": "(3,3,-1)",
+      "intelligence": "Literal14091824 selects equality branch140408E5. Actor resolved through1402914C; actor+4 key -> characteristic manager DAT14088E00 helper1400D4C0; signed EAX converted by FILD to numeric result. No invented missing-actor default: recognized arms dereference resolved actor.",
+      "helper": "Full127-byte helper: synchronizes manager to requested key via14007E20 if needed; manager+60 scalar passes float helper14007FB0(value,10), then1400619C conversion; adds manager+17C if manager+C!=0; adds2 when characteristic1400CB64(key,0x15)>=10; clamps to1 or config DAT1407FB64+8C ceiling. Helper formula, keyed synchronization and actual Hero startup value remain unresolved.",
+      "setter_precedent": "Retained811 setter140409D4 INTELLIGENCE arm uses distinct1400ACF8(manager,key,value,1); not a direct actor field write."
+    },
+    "experience_static_contract": {
+      "signature": "(0,-1): ONE numeric argument; PUSH0 is a type tag, not a zero-argument declaration.",
+      "handler": "14040D04 obtains current Hero key through14027F7C(world), calls140529FC(characteristic manager, Hero key, staged numeric amount), returns constant0.0.",
+      "primitive": "Full713-byte140529FC uses14025DC0 world population/group data and config DAT1407FC64+8C; dispatches award shares through140520E0. It is not grounded as unconditional Hero.experience+=40. Exact complete party/companion/distribution and level-up effects remain unimplemented."
+    },
+    "native_admission": [
+      {
+        "run": "runs/iteration940-native-admission",
+        "target": {
+          "server": {
+            "slot": 5,
+            "pointer": "0x10af5150",
+            "actor_key": 5,
+            "flags_raw": 66,
+            "event_receiver_plus_0x69c_raw_dwords": [
+              1716142736,
+              3789737322,
+              2389298901,
+              67372120,
+              67372036
+            ],
+            "current_LIFE_plus_0x14fc": 59,
+            "exact_name_cp1251": "L1.P618_Svet_1Zav",
+            "action_plus168_raw": 0
+          },
+          "client": {
+            "slot": 5,
+            "entity_id": 5,
+            "pointer": "0x1118d4e0",
+            "vtable": "0x12125b28",
+            "resource_key_raw": 264,
+            "flags_raw": 66,
+            "action_dword_plus_0x24_raw": 0,
+            "name_region_cp1251": "Заведующий складом"
+          }
+        },
+        "observed_surface": "Direct screenshot review: world/HUD remained visible at4s/12s, no dialogue panel. This is not a globally absent dialogue or proof of event consumption.",
+        "target_click_count": 1,
+        "fresh_preclick_identity_join": true,
+        "owner_raw_action_words_post12s": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "owner_raw_selection_post12s": 0,
+        "cleanup": {
+          "hkcu_restored": true,
+          "disposable_reset_hashes_match": true,
+          "external_writes_reported": false,
+          "remaining_game_dxwnd": []
+        },
+        "method_limit": "Existing move-and-hold helper traverses through client8,8 after the fresh gate. Post frame shifts camera and loses hit; causality of the shift is not isolated."
+      },
+      {
+        "run": "runs/iteration940-settled-admission",
+        "target": {
+          "server": {
+            "slot": 5,
+            "pointer": "0x10d3dcc0",
+            "actor_key": 5,
+            "flags_raw": 66,
+            "event_receiver_plus_0x69c_raw_dwords": [
+              1716142736,
+              3789737322,
+              2389298901,
+              67372120,
+              67372036
+            ],
+            "current_LIFE_plus_0x14fc": 59,
+            "exact_name_cp1251": "L1.P618_Svet_1Zav",
+            "action_plus168_raw": 0
+          },
+          "client": {
+            "slot": 5,
+            "entity_id": 5,
+            "pointer": "0x1118b690",
+            "vtable": "0x12125b28",
+            "resource_key_raw": 264,
+            "flags_raw": 66,
+            "action_dword_plus_0x24_raw": 0,
+            "name_region_cp1251": "Заведующий складом"
+          }
+        },
+        "observed_surface": "Direct screenshot review: world/HUD remained visible at4s/12s, no dialogue panel. This is not a globally absent dialogue or proof of event consumption.",
+        "target_click_count": 1,
+        "fresh_preclick_identity_join": true,
+        "owner_raw_action_words_post12s": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "owner_raw_selection_post12s": 0,
+        "cleanup": {
+          "hkcu_restored": true,
+          "disposable_reset_hashes_match": true,
+          "external_writes_reported": false,
+          "remaining_game_dxwnd": []
+        },
+        "button_delivery": {
+          "key": "SETTLED_HOLD",
+          "client_point": [
+            400,
+            596
+          ],
+          "cursor_reposition_events": 0,
+          "hold_s": 0.35,
+          "samples": [
+            {
+              "phase": "immediately_before_down",
+              "hit_pointer": "0x1118b690"
+            },
+            {
+              "phase": "held_100ms",
+              "hit_pointer": "0x1118b690"
+            },
+            {
+              "phase": "before_release",
+              "hit_pointer": "0x1118b690"
+            }
+          ],
+          "down_events": 1,
+          "up_events": 1
+        }
+      }
+    ],
+    "closed_retry_route": "Two bounded left-button methods admit no visible dialogue: traversal-based identity gate then zero-traversal identity held at button-down/duringhold/release. Do not rerun stale coordinates, extend dwell, or claim a third same-method preflight as progress. Native identity is now joined; next recover the actual input-mode/button/selection consumer, with a positive control, rather than another pointer census.",
+    "queries": {
+      "transfer-primitive": {
+        "manifest": "runs/iteration940-transfer-primitive/run-manifest.json",
+        "function_query_verified": true,
+        "output_bytes": 21822,
+        "content_unchanged": true,
+        "cleanup_verified": true,
+        "reason": "Function decompilation verified"
+      },
+      "intelligence-helper": {
+        "manifest": "runs/iteration940-intelligence-helper/run-manifest.json",
+        "function_query_verified": true,
+        "output_bytes": 12662,
+        "content_unchanged": true,
+        "cleanup_verified": true,
+        "reason": "Function decompilation verified"
+      },
+      "exp-primitive": {
+        "manifest": "runs/iteration940-exp-primitive/run-manifest.json",
+        "function_query_verified": true,
+        "output_bytes": 25973,
+        "content_unchanged": true,
+        "cleanup_verified": true,
+        "reason": "Function decompilation verified"
+      },
+      "item-test": {
+        "manifest": "runs/iteration940-item-test/run-manifest.json",
+        "function_query_verified": false,
+        "output_bytes": 8204,
+        "content_unchanged": true,
+        "cleanup_verified": true,
+        "reason": "NO FUNCTION at registered LAB address; pivoted to complete section-mapped bytes, not absence of a handler"
+      },
+      "item-transfer": {
+        "manifest": "runs/iteration940-item-transfer/run-manifest.json",
+        "function_query_verified": false,
+        "output_bytes": 8228,
+        "content_unchanged": true,
+        "cleanup_verified": true,
+        "reason": "NO FUNCTION at registered LAB address; pivoted to complete section-mapped bytes, not absence of a handler"
+      },
+      "characteristic-get": {
+        "manifest": "runs/iteration940-characteristic-get/run-manifest.json",
+        "function_query_verified": false,
+        "output_bytes": 8258,
+        "content_unchanged": true,
+        "cleanup_verified": true,
+        "reason": "NO FUNCTION at registered LAB address; pivoted to complete section-mapped bytes, not absence of a handler"
+      },
+      "exp-add": {
+        "manifest": "runs/iteration940-exp-add/run-manifest.json",
+        "function_query_verified": false,
+        "output_bytes": 8192,
+        "content_unchanged": true,
+        "cleanup_verified": true,
+        "reason": "NO FUNCTION at registered LAB address; pivoted to complete section-mapped bytes, not absence of a handler"
+      }
+    },
+    "integration_decision": "No production change: new native-byte predicate controls and static handlers materially narrow the named acquisition contract, but neither live attempt admits P618 and actual Hero intelligence/complete transfer/experience effects are unclosed. Adding a manual NPC/reward, diagnostic LastPhrase49/LastAnswer2068, captured bow, fake intelligence, or detached grant API would invent gameplay.",
+    "verification_commands": [
+      "python runs/iteration940-command-contract/decode.py",
+      "python runs/iteration940-command-contract/verify_item_test.py",
+      "python runs/iteration940-command-contract/verify_item_transfer.py (OPEN_PROVIDER_28_GAP; zero passing transfers)",
+      "python runs/iteration940-native-admission/observe.py",
+      "python runs/iteration940-settled-admission/observe.py"
+    ],
+    "cleanup": {
+      "remaining_game_dxwnd": [],
+      "live_debugger_or_instrumentation": false,
+      "live_memory_writes": false,
+      "owned_query_cleanup_verified": true,
+      "protected_roots_rehashed": false,
+      "protected_input_writes": false,
+      "runtime_scope": "Only disposable/work changed by named game runs; both controller cleanups restored HKCU and baseline. Incidental trusted tool/OS effects were not independently Procmon-censused."
+    },
+    "next_step": "Iteration941 recover native gameplay input-mode/button/selection admission consumer for the identified P618 actor, reusing940 pointer association; no third left-click/dwell retry or new inspector milestone. Reuse recovered command mappings and nine predicate controls. Integrate only normal calculated P382/P618 route after real admission, Hero intelligence initialization, transfer provider/allocation and complete experience/group effects are proven.",
+    "artifact_sha256": {
+      "runs/iteration940-command-contract/decode.py": "608cd6e090b52ab3c2c5c8664afefa6ea5b87ad342f16ddd491f9ca24ebb1dc6",
+      "runs/iteration940-command-contract/mapped-commands.json": "28a665f207d056c3e5f63ff9c8cd8cd7c20c8d8f54196aa10986ab1a967cac6c",
+      "runs/iteration940-command-contract/verify_item_test.py": "c46531ddb25d80a87a9cc86efe6fdbd68e1ca5b4d36837cff6c0dc0f3ce4efff",
+      "runs/iteration940-command-contract/native-item-test.json": "93b6180ecdf3343ad539a5a7f983ca45c319162467c019e03be5717471e16abc",
+      "runs/iteration940-command-contract/verify_item_transfer.py": "7f411304e5c27d4cd0eb4eec5dee20b8a1345865fee5d1b244f6bfec4d200788",
+      "runs/iteration940-command-contract/native-item-transfer.json": "b0255d2ce059780162b1dbe7374cb5215f9e21e35d4d36857a6ac9b666840436",
+      "runs/iteration940-native-admission/observe.py": "ef348ff9c0e14114f04c44dcb348d44396737603bb291cc8e9e2ce279b90d8a2",
+      "runs/iteration940-native-admission/observation.json": "c4fbb6c5812552d1bfce06f400e25ed269f1e6ef93b4956f0cb108c5a35a565c",
+      "runs/iteration940-native-admission/manifest.json": "7d4d549016ca843db725d7262f02eeb7b5a04f367c4376de334eea52d372db71",
+      "runs/iteration940-native-admission/screenshots/floor-gate.png": "f00c9717a7d7fceb3f4e4b539b75226e2eb772f8ea18c4ba4f29da05e2bfdc81",
+      "runs/iteration940-native-admission/screenshots/loaded.png": "721dbd36a5514a1857aa80f56608348fea8dcfa499f5e47c4c7a64a0b80d13b7",
+      "runs/iteration940-native-admission/screenshots/pre-step-001-menu.png": "7b9fdddead1245813c9b9687ce5e432dfdc35a519fc09356b040eba604d577e4",
+      "runs/iteration940-native-admission/screenshots/pre-step-002-load_menu.png": "36735d5c8203572f3778616b067b66d4dcfcfd17b5efe6032475825a4be184fd",
+      "runs/iteration940-native-admission/screenshots/pre-step-003-slot0_selected.png": "19e6920d207b44018475862d7e7b6ae80b26240fac077cbd88334d31c4068723",
+      "runs/iteration940-native-admission/screenshots/revealed.png": "449d737bdd0c713de14ea3253f4a310c4f350ee98050b4d77f6b5065c03b39b4",
+      "runs/iteration940-native-admission/screenshots/step-000-menu.png": "a672fa3ea9a595bfa610bd28eae6a1c3a9ef2f480709596c0fe24ff0c1771806",
+      "runs/iteration940-native-admission/screenshots/step-001-load_menu.png": "36735d5c8203572f3778616b067b66d4dcfcfd17b5efe6032475825a4be184fd",
+      "runs/iteration940-native-admission/screenshots/step-002-slot0_selected.png": "19e6920d207b44018475862d7e7b6ae80b26240fac077cbd88334d31c4068723",
+      "runs/iteration940-native-admission/screenshots/step-003-loaded_candidate.png": "94a1569b7912dedf23353c8db20f975ebf0c25cdc9ade8879fa316fe276dc58e",
+      "runs/iteration940-native-admission/screenshots/target-postclick-12s.png": "3834019c7f4cbb78cfa1c30c97d45f1f6c35ddf04f85e3be8cc37b3af480ca28",
+      "runs/iteration940-native-admission/screenshots/target-postclick-4s.png": "170154e89f7f8635e6e01592df47088bbcefbf8491c00ddbddca11905dabe1de",
+      "runs/iteration940-native-admission/screenshots/target-preclick.png": "598473f4b3f0bf5e1e26d50bfce56c70e773897e46d9f958b9d5ba8754b46473",
+      "runs/iteration940-settled-admission/observe.py": "18b4f3d8fedfd4b49351b8f33c0dcb80f6911ffc70361c2bb2131fb7d8ee5ae8",
+      "runs/iteration940-settled-admission/observation.json": "421c45a58304c1f974aea57182567aecba782b7edccff0711d3cc2bddc21c9ee",
+      "runs/iteration940-settled-admission/manifest.json": "49a279043833dcff07612f57840761bca35237da1898765f7727254f15e71daf",
+      "runs/iteration940-settled-admission/screenshots/floor-gate.png": "1972403d491cb5e0498aa6015ba0df6b83784a23fafad8ed9d761879486a2895",
+      "runs/iteration940-settled-admission/screenshots/loaded.png": "1e47e1936c3924e4cd4115047bc4d5532f30f1d3e9165ebbd4dec417fe04c99e",
+      "runs/iteration940-settled-admission/screenshots/pre-step-001-menu.png": "14a3099dde13fe5381bb99f0282bd63480e1b494395a44a76e8dd8861c37cdd6",
+      "runs/iteration940-settled-admission/screenshots/pre-step-002-load_menu.png": "36735d5c8203572f3778616b067b66d4dcfcfd17b5efe6032475825a4be184fd",
+      "runs/iteration940-settled-admission/screenshots/pre-step-003-slot0_selected.png": "19e6920d207b44018475862d7e7b6ae80b26240fac077cbd88334d31c4068723",
+      "runs/iteration940-settled-admission/screenshots/revealed.png": "b7c34409bfa6871e9cf9dc78614f725d966abfc9bbab0925736b1d6b2f109ae6",
+      "runs/iteration940-settled-admission/screenshots/step-000-menu.png": "d83e1555c49b05f98c60ec80159729bb5c1aa781ddf730872e88d161624b7672",
+      "runs/iteration940-settled-admission/screenshots/step-001-load_menu.png": "36735d5c8203572f3778616b067b66d4dcfcfd17b5efe6032475825a4be184fd",
+      "runs/iteration940-settled-admission/screenshots/step-002-slot0_selected.png": "19e6920d207b44018475862d7e7b6ae80b26240fac077cbd88334d31c4068723",
+      "runs/iteration940-settled-admission/screenshots/step-003-loaded_candidate.png": "845483ba9268a03bf93f0022f6d5c61e69fe2fd16eb390dc5bd82a7a3d4f412c",
+      "runs/iteration940-settled-admission/screenshots/target-postclick-12s.png": "f7b0c68f0b13e8d7ec72411a59a21d11fbbe0d4cee1321e97e448022eb2bd023",
+      "runs/iteration940-settled-admission/screenshots/target-postclick-4s.png": "d6fa1d2032796fc39625b1fdc95ab462b5eba761a648c597522289e745653286",
+      "runs/iteration940-settled-admission/screenshots/target-preclick.png": "49d2cc2245c0b1085647c2b06ea976c8fd47db829cf5265875ec669eada3f067",
+      "runs/iteration940-transfer-primitive/run-manifest.json": "e2d0f661a973b073d4bd9b5bac2d0423cc8297ba75f67d2b17e9ebcf1a7cfc8f",
+      "runs/iteration940-transfer-primitive/query-console.log": "8cb149e494f8cb87d2846dda0c929a406081a0eccd944aa52bac228e37a559c0",
+      "runs/iteration940-intelligence-helper/run-manifest.json": "176a04b27debfdeae844aa6eb481b14a46c5c05be21b46e4269e5067ff3bbabf",
+      "runs/iteration940-intelligence-helper/query-console.log": "b35ada1992a93477f3c4e8d59dcab44a49f7afd80dc1b3a7e394b89bea32eb9d",
+      "runs/iteration940-exp-primitive/run-manifest.json": "ce825bb95e04b5c1ae2fbc006859aedca8c8f349ac9d92b5e1e2bfaa0f3854cb",
+      "runs/iteration940-exp-primitive/query-console.log": "258e921650b55a971435a7ed846f29d1b91041c51a0a9d7c6f1380ad32d238e1",
+      "runs/iteration940-item-test/run-manifest.json": "caf21bdc187006466353b72ec2a47946a5287a1559178c410f255fa7a0d60af3",
+      "runs/iteration940-item-test/query-console.log": "5dbbb4c3f7a32db35d73999a78614bedcf4b84cdb84f879d4381c02abfe598db",
+      "runs/iteration940-item-transfer/run-manifest.json": "37612b6dde00f9bb978d78b3e7271f0f81a95ae1339ad230a43fb12f59502a07",
+      "runs/iteration940-item-transfer/query-console.log": "054ce8cff7ae205ab08a7481c1065e5f5d1f3c086a3f78566e84db2ba2e348cd",
+      "runs/iteration940-characteristic-get/run-manifest.json": "acf1cf70b46880c0480188a8aafee5b071c8c8f630b18be35edc27a2af13ba10",
+      "runs/iteration940-characteristic-get/query-console.log": "d4b98d8f7aadbb4f4ae846834dcd8d49e2128c27cc1b93dd3393fd13ac7bbe61",
+      "runs/iteration940-exp-add/run-manifest.json": "a97d13a45dd71977b111425bc5b6dd9bd13951f6d5670f09c163094053d273a9",
+      "runs/iteration940-exp-add/query-console.log": "93f68503d32a0e40786f763df0682cc32e9ced538450b1be88548ee47dfb629b"
+    }
   }
 }

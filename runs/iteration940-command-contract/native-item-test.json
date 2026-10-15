@@ -1,0 +1,203 @@
+{
+  "status": "PASS",
+  "scope": "Synthetic declared actor/owner registry with actual Server command, signature, name resolver and signed count bytes; provider+2c is a declared reference resolution boundary. Not native dialogue admission or port gameplay.",
+  "module_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+  "cases": [
+    {
+      "case": "present_positive",
+      "fixture": {},
+      "return_f64": 1.0,
+      "provider_calls": [
+        {
+          "input": "QST_1_0_1",
+          "out_reference": 971,
+          "success": true
+        }
+      ],
+      "native_entries": {
+        "0x14040144": 1,
+        "0x14038c6c": 1,
+        "0x1402914c": 1,
+        "0x1404bf8c": 1,
+        "0x1404c574": 1,
+        "0x1404dbec": 2
+      },
+      "inventory_unchanged": true,
+      "instructions": 707
+    },
+    {
+      "case": "missing_from_current_owner",
+      "fixture": {
+        "present": false
+      },
+      "return_f64": 0.0,
+      "provider_calls": [
+        {
+          "input": "QST_1_0_1",
+          "out_reference": 971,
+          "success": true
+        }
+      ],
+      "native_entries": {
+        "0x14040144": 1,
+        "0x14038c6c": 1,
+        "0x1402914c": 1,
+        "0x1404bf8c": 1,
+        "0x1404c574": 1,
+        "0x1404dbec": 1
+      },
+      "inventory_unchanged": true,
+      "instructions": 556
+    },
+    {
+      "case": "zero_amount",
+      "fixture": {
+        "quantity": 0
+      },
+      "return_f64": 0.0,
+      "provider_calls": [
+        {
+          "input": "QST_1_0_1",
+          "out_reference": 971,
+          "success": true
+        }
+      ],
+      "native_entries": {
+        "0x14040144": 1,
+        "0x14038c6c": 1,
+        "0x1402914c": 1,
+        "0x1404bf8c": 1,
+        "0x1404c574": 1,
+        "0x1404dbec": 2
+      },
+      "inventory_unchanged": true,
+      "instructions": 705
+    },
+    {
+      "case": "negative_signed_amount",
+      "fixture": {
+        "quantity": 4294967295
+      },
+      "return_f64": 0.0,
+      "provider_calls": [
+        {
+          "input": "QST_1_0_1",
+          "out_reference": 971,
+          "success": true
+        }
+      ],
+      "native_entries": {
+        "0x14040144": 1,
+        "0x14038c6c": 1,
+        "0x1402914c": 1,
+        "0x1404bf8c": 1,
+        "0x1404c574": 1,
+        "0x1404dbec": 2
+      },
+      "inventory_unchanged": true,
+      "instructions": 705
+    },
+    {
+      "case": "wrapped_sum_zero",
+      "fixture": {
+        "wrap": true
+      },
+      "return_f64": 0.0,
+      "provider_calls": [
+        {
+          "input": "QST_1_0_1",
+          "out_reference": 971,
+          "success": true
+        }
+      ],
+      "native_entries": {
+        "0x14040144": 1,
+        "0x14038c6c": 1,
+        "0x1402914c": 1,
+        "0x1404bf8c": 1,
+        "0x1404c574": 1,
+        "0x1404dbec": 3
+      },
+      "inventory_unchanged": true,
+      "instructions": 879
+    },
+    {
+      "case": "missing_provider_reference",
+      "fixture": {
+        "provider": false
+      },
+      "return_f64": 0.0,
+      "provider_calls": [
+        {
+          "input": "QST_1_0_1",
+          "out_reference": 971,
+          "success": false
+        }
+      ],
+      "native_entries": {
+        "0x14040144": 1,
+        "0x14038c6c": 1,
+        "0x1402914c": 1,
+        "0x1404bf8c": 1,
+        "0x1404c574": 1
+      },
+      "inventory_unchanged": true,
+      "instructions": 320
+    },
+    {
+      "case": "type10_fallback",
+      "fixture": {
+        "actor_type": 16
+      },
+      "return_f64": 1.0,
+      "provider_calls": [
+        {
+          "input": "QST_1_0_1",
+          "out_reference": 971,
+          "success": true
+        }
+      ],
+      "native_entries": {
+        "0x14040144": 1,
+        "0x14038c6c": 1,
+        "0x1402914c": 1,
+        "0x14029270": 1,
+        "0x1404bf8c": 1,
+        "0x1404c574": 1,
+        "0x1404dbec": 2
+      },
+      "inventory_unchanged": true,
+      "instructions": 865
+    },
+    {
+      "case": "wrong_exact_name",
+      "fixture": {
+        "actor_name": "hero"
+      },
+      "return_f64": 0.0,
+      "provider_calls": [],
+      "native_entries": {
+        "0x14040144": 1,
+        "0x14038c6c": 1,
+        "0x1402914c": 1,
+        "0x14029270": 1
+      },
+      "inventory_unchanged": true,
+      "instructions": 388
+    },
+    {
+      "case": "invalid_argument_type",
+      "fixture": {
+        "signature": false
+      },
+      "return_f64": 0.0,
+      "provider_calls": [],
+      "native_entries": {
+        "0x14040144": 1,
+        "0x14038c6c": 1
+      },
+      "inventory_unchanged": true,
+      "instructions": 39
+    }
+  ]
+}

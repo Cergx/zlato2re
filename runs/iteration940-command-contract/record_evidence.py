@@ -1,0 +1,58 @@
+from pathlib import Path
+import sys,json,hashlib,os,struct
+ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
+from automation.host_paths import assert_writable_target,resolve_host_path
+from automation.goldenctl import process_rows
+from tools.evidence_write import put
+assert ROOT==resolve_host_path('project_root')
+def load(rel):return json.loads((ROOT/rel).read_text(encoding='utf-8'))
+base='runs/iteration940-command-contract/'
+test=load(base+'native-item-test.json');failed=load(base+'native-item-transfer.json');mapped=load(base+'mapped-commands.json')
+assert test['status']=='PASS' and len(test['cases'])==9 and failed['status']=='OPEN_PROVIDER_28_GAP' and failed['cases_passed']==0
+queries={}
+for label in ('transfer-primitive','intelligence-helper','exp-primitive','item-test','item-transfer','characteristic-get','exp-add'):
+ rel='runs/iteration940-'+label+'/run-manifest.json';q=load(rel)
+ assert q['headless_return_code']==0 and q['cleanup_verified'] and q['disposable_project_content_unchanged']
+ expected=label in ('transfer-primitive','intelligence-helper','exp-primitive');assert q['query_verifier_success']==expected
+ queries[label]={'manifest':rel,'function_query_verified':expected,'output_bytes':q['output_bytes'],'content_unchanged':True,'cleanup_verified':True,'reason':'Function decompilation verified' if expected else 'NO FUNCTION at registered LAB address; pivoted to complete section-mapped bytes, not absence of a handler'}
+runtime=[];artifacts=[base+n for n in ('decode.py','mapped-commands.json','verify_item_test.py','native-item-test.json','verify_item_transfer.py','native-item-transfer.json')]
+for name in ('native-admission','settled-admission'):
+ rel='runs/iteration940-'+name;data=load(rel+'/observation.json');manifest=load(rel+'/manifest.json')
+ assert data['status']=='IDENTITY_GATED_TARGET_CLICK_CAPTURED' and not data['remaining_processes'] and not data.get('cleanup_error')
+ assert manifest['status']=='CLEANED' and manifest['hkcu_restored'] and not manifest['cleanup_errors']
+ assert manifest['disposable_reset_after']['baseline_hashes_match'] and not manifest['disposable_reset_after']['external_writes']
+ snaps={s['phase']:s for s in data['snapshots']};before=snaps['target-preclick'];assert before['hit_target_client_entity_ids']==[5]
+ target=data['target'];assert target['server']['exact_name_cp1251']=='L1.P618_Svet_1Zav' and target['client']['entity_id']==target['server']['actor_key']==5
+ assert target['client']['name_region_cp1251']=='Заведующий складом'
+ assert before['owner_hit_target_plus_0x418']==target['client']['pointer']
+ item={'run':rel,'target':target,'observed_surface':'Direct screenshot review: world/HUD remained visible at4s/12s, no dialogue panel. This is not a globally absent dialogue or proof of event consumption.','target_click_count':1,'fresh_preclick_identity_join':True,'owner_raw_action_words_post12s':snaps['target-postclick-12s']['owner_action_dwords_raw_plus_0x424'],'owner_raw_selection_post12s':snaps['target-postclick-12s']['owner_selection_raw_plus_0x41c'],'cleanup':{'hkcu_restored':True,'disposable_reset_hashes_match':True,'external_writes_reported':False,'remaining_game_dxwnd':[]}}
+ if name=='settled-admission':
+  record=data['settled_button_delivery'];assert record['cursor_reposition_events']==0 and record['down_events']==record['up_events']==1
+  assert all(s['hit_pointer']==target['client']['pointer'] for s in record['samples'])
+  item['button_delivery']=record
+ else:item['method_limit']='Existing move-and-hold helper traverses through client8,8 after the fresh gate. Post frame shifts camera and loses hit; causality of the shift is not isolated.'
+ runtime.append(item);artifacts.extend([rel+'/observe.py',rel+'/observation.json',rel+'/manifest.json'])
+ artifacts.extend(str(p.relative_to(ROOT)).replace('\\','/') for p in sorted((ROOT/rel/'screenshots').glob('*.png')))
+rows=process_rows();assert any(r['pid']==os.getpid() for r in rows)
+remaining=[r for r in rows if r['name'].casefold() in ('goldenland.exe','dxwnd.exe')];assert not remaining
+for label in queries:artifacts.extend(['runs/iteration940-'+label+'/run-manifest.json','runs/iteration940-'+label+'/query-console.log'])
+evidence={'iteration':940,'status':'RECOVERED_REQUIRED_COMMAND_CONTRACTS_AND_NATIVE_P618_IDENTITY; ACQUISITION_ADMISSION_OPEN','new_executable_gameplay_behavior':False,'production_files_changed':[],
+'missing_gameplay_contract':'Normal P382/P618 dialogue admission plus actual item/characteristic inputs, inter-person handoff and complete bow/arrow/quest/experience completion, without fabricated checkpoint state.',
+'why_this_method':'Recover exact registered IDs from the complete767 initializer, pivot undefined LAB decompilation to section-mapped complete handlers and verify actual callable primitives. Replace795/911 pixel-only guesses with exact Server name->Client numeric ID->live hit pointer; then eliminate cursor traversal as an input-time identity confounder.',
+'derived_from':['evidence/product-iteration-939.json','evidence/product-iteration-865.json','runs/iteration767-cscript-item-command/registry.txt',*artifacts],
+'registrations':{'0x05000000':{'name':'RS_TestPersonHasItem','handler':'0x14040144'},'0x05000001':{'name':'RS_PersonTransferItemI','handler':'0x140401dc'},'0x04000000':{'name':'RS_GetPersonParameterI','handler':'0x140404f0'},'0x04000005':{'name':'RS_AddExp','handler':'0x14040d04'}},
+'item_test_contract':{'signature':'(3,3,-1): two string arguments; trailing actual arguments are not exact-arity checked by the865 guard.','resolution':'Exact primary type2 named-person resolver1402914C, then fallback14029270 if null; owner from actor+10 via1404BF8C. Missing actor/owner returns0.0.','predicate':'Actual1404C574 provider-key count with dword wrap, interpreted signed; returns1.0 iff count>0, else0.0. Not the count itself, not a kind test, not sum across equipment and current owners.','native_byte_execution':test},
+'handoff_static_contract':{'signature':'(3,3,3,0,-1): source name, destination name, reference key, numeric amount. Numeric types0/1 are compatible as865 proves.','actor_resolution':'Direct F8/FC world enumeration, masked actor type2 or0x10, byte-exact names+4C; this handler does not use primary resolver1402914C or its actor+150 filter. Both actor+10 owners are resolved; successful primitive result updates each OWNER+18 dirty0->1/nonzero->2, not actor+18.','call':'14048790(manager, reference-key, source-owner-key, destination-owner-key, requested amount).','primitive':'Verified full602-byte decompilation and mapped bytes: same owner keys return1 before lookups. Distinct owners must resolve. Negative requested quantity becomes bounded remaining1000000. Repeated1404C690 reference search: full candidate path calls1404A04C with mode0, short remainder path subtracts source+B0 and calls destination1404CD28. Missing candidate returns0 only when current remaining equals ORIGINAL requested raw dword, otherwise1 with a notification; thus normalized negative requests need separate treatment even before progress. Positive-request partial exhaustion and remaining<=0 return1. This is not all-or-nothing/full-request success or unconditional item creation.','external_effects':'World1402EE60 before the loop and140482E8 after progress/zero request/normalized-negative exhaustion remain unclosed. Dynamic partial-stack creation, result notifications and persistence are not verified.','native_probe_limit':failed},
+'characteristic_static_contract':{'signature':'(3,3,-1)','intelligence':'Literal14091824 selects equality branch140408E5. Actor resolved through1402914C; actor+4 key -> characteristic manager DAT14088E00 helper1400D4C0; signed EAX converted by FILD to numeric result. No invented missing-actor default: recognized arms dereference resolved actor.','helper':'Full127-byte helper: synchronizes manager to requested key via14007E20 if needed; manager+60 scalar passes float helper14007FB0(value,10), then1400619C conversion; adds manager+17C if manager+C!=0; adds2 when characteristic1400CB64(key,0x15)>=10; clamps to1 or config DAT1407FB64+8C ceiling. Helper formula, keyed synchronization and actual Hero startup value remain unresolved.','setter_precedent':'Retained811 setter140409D4 INTELLIGENCE arm uses distinct1400ACF8(manager,key,value,1); not a direct actor field write.'},
+'experience_static_contract':{'signature':'(0,-1): ONE numeric argument; PUSH0 is a type tag, not a zero-argument declaration.','handler':'14040D04 obtains current Hero key through14027F7C(world), calls140529FC(characteristic manager, Hero key, staged numeric amount), returns constant0.0.','primitive':'Full713-byte140529FC uses14025DC0 world population/group data and config DAT1407FC64+8C; dispatches award shares through140520E0. It is not grounded as unconditional Hero.experience+=40. Exact complete party/companion/distribution and level-up effects remain unimplemented.'},
+'native_admission':runtime,
+'closed_retry_route':'Two bounded left-button methods admit no visible dialogue: traversal-based identity gate then zero-traversal identity held at button-down/duringhold/release. Do not rerun stale coordinates, extend dwell, or claim a third same-method preflight as progress. Native identity is now joined; next recover the actual input-mode/button/selection consumer, with a positive control, rather than another pointer census.',
+'queries':queries,
+'integration_decision':'No production change: new native-byte predicate controls and static handlers materially narrow the named acquisition contract, but neither live attempt admits P618 and actual Hero intelligence/complete transfer/experience effects are unclosed. Adding a manual NPC/reward, diagnostic LastPhrase49/LastAnswer2068, captured bow, fake intelligence, or detached grant API would invent gameplay.',
+'verification_commands':['python runs/iteration940-command-contract/decode.py','python runs/iteration940-command-contract/verify_item_test.py','python runs/iteration940-command-contract/verify_item_transfer.py (OPEN_PROVIDER_28_GAP; zero passing transfers)','python runs/iteration940-native-admission/observe.py','python runs/iteration940-settled-admission/observe.py'],
+'cleanup':{'remaining_game_dxwnd':remaining,'live_debugger_or_instrumentation':False,'live_memory_writes':False,'owned_query_cleanup_verified':True,'protected_roots_rehashed':False,'protected_input_writes':False,'runtime_scope':'Only disposable/work changed by named game runs; both controller cleanups restored HKCU and baseline. Incidental trusted tool/OS effects were not independently Procmon-censused.'},
+'next_step':'Iteration941 recover native gameplay input-mode/button/selection admission consumer for the identified P618 actor, reusing940 pointer association; no third left-click/dwell retry or new inspector milestone. Reuse recovered command mappings and nine predicate controls. Integrate only normal calculated P382/P618 route after real admission, Hero intelligence initialization, transfer provider/allocation and complete experience/group effects are proven.',
+'artifact_sha256':{rel:hashlib.sha256((ROOT/rel).read_bytes()).hexdigest() for rel in artifacts}}
+assert_writable_target(ROOT/'evidence/product-iteration-940.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2),encoding='utf-8')
+assert_writable_target(ROOT/'evidence/client-dialogue-cs-20261004.json');put('NATIVE_ITERATION940_P382_P618_COMMANDS_AND_INPUT_ADMISSION_BOUNDARY',evidence)
+print(json.dumps({'recorded_iteration':940,'native_item_predicate_cases':len(test['cases']),'native_transfers_verified':0,'native_actor_identity_runs':2,'new_gameplay_behavior':False,'remaining_game_dxwnd':remaining}))
