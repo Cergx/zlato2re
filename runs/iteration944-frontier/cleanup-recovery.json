@@ -1,0 +1,14 @@
+{
+  "status": "RECOVERED_AFTER_TRANSIENT_PROCESS_EXIT",
+  "original_status_preserved": "manifest.json CLEANUP_FAILED; observation.json FAILED; probe.json AssertionError retained unchanged",
+  "initial_failure": "PermissionError WinError5; child GoldenLand.exe PID6224 parent21040 had no queryable image path; no termination attempted against that ambiguous PID",
+  "subsequent_process_inventory": [],
+  "inventory_method": "automation.goldenctl.process_rows filtered GoldenLand.exe and dxwnd.exe returned []",
+  "recovery_command": "python -m automation.disposable reset",
+  "reset": true,
+  "baseline_hashes_match": true,
+  "work_root": "runtime/disposable/work",
+  "external_writes_reported_by_reset": false,
+  "instrumentation": "All6 armed byte originals read back exactly; DebugActiveProcessStop returned true before recovery",
+  "limitations": "Generic debugger AssertionError and transient child/process-reset PermissionError causes remain UNKNOWN. No speculative external cleanup. Original failed run is not relabeled COMPLETED."
+}

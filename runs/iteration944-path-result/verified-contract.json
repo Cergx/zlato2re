@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "contract": "Native path search leaves5DC1 because frontier empties; independent passive terrain graph proves source and target disconnected even without occupancy",
+  "native_request": [
+    282,
+    90,
+    276,
+    114,
+    0,
+    283732688,
+    9,
+    22,
+    5,
+    283719972,
+    1,
+    1
+  ],
+  "frontier_counter": 13253,
+  "native_closed_count": 13254,
+  "native_goal_visited": false,
+  "native_source_visited": true,
+  "width": 348,
+  "height": 348,
+  "passive_source_cell": [
+    284,
+    91
+  ],
+  "target_cell": [
+    276,
+    114
+  ],
+  "source_terrain_blocked": false,
+  "target_terrain_blocked": false,
+  "terrain_relaxed_component_size": 13403,
+  "target_in_relaxed_component": false,
+  "native_closed_subset_of_relaxed": true,
+  "alternate_actor": {
+    "id": 1,
+    "name": "L1_2.P382_Weaponary_Leader",
+    "cell": [
+      207,
+      44
+    ],
+    "in_relaxed_terrain_component": true,
+    "limit": "Terrain-only candidate, not native path or dialogue admission proof"
+  },
+  "runs": [
+    {
+      "name": "iteration944-path-result",
+      "original_status": "CLEANED",
+      "recovered": false,
+      "instrumented_sites": 7
+    },
+    {
+      "name": "iteration944-frontier",
+      "original_status": "CLEANUP_FAILED",
+      "recovered": true,
+      "instrumented_sites": 6
+    },
+    {
+      "name": "iteration944-terrain",
+      "original_status": "CLEANED",
+      "recovered": false,
+      "instrumented_sites": 0
+    }
+  ],
+  "limitations": [
+    "No physical door or asset identity from terrain connectivity; no global unreachable claim after world changes.",
+    "A relaxed graph proves impossibility here but is not a port of native route ordering/cost/footprint/diagonal behavior.",
+    "Failed frontier probe original error and cleanup are retained; subsequent independent inventory/reset recovery verified."
+  ]
+}

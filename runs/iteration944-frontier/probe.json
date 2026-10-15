@@ -1,0 +1,119 @@
+{
+  "sites": [
+    "0x14017aa4",
+    "0x14010d38",
+    "0x14002a16",
+    "0x14011cfc",
+    "0x140204cc",
+    "0x1401857e"
+  ],
+  "counts": {
+    "target-preclick:0x14017aa4": 1,
+    "target-preclick:0x14010d38": 1,
+    "target-preclick:0x14002a16": 1,
+    "target-preclick:0x14011cfc": 1,
+    "target-preclick:0x140204cc": 1,
+    "target-preclick:0x1401857e": 1
+  },
+  "arm": [
+    {
+      "address": "0x14017aa4",
+      "original": "57",
+      "verified": true
+    },
+    {
+      "address": "0x14010d38",
+      "original": "57",
+      "verified": true
+    },
+    {
+      "address": "0x14002a16",
+      "original": "33",
+      "verified": true
+    },
+    {
+      "address": "0x14011cfc",
+      "original": "33",
+      "verified": true
+    },
+    {
+      "address": "0x140204cc",
+      "original": "85",
+      "verified": true
+    },
+    {
+      "address": "0x1401857e",
+      "original": "e8",
+      "verified": true
+    }
+  ],
+  "restore": [
+    {
+      "address": "0x14017aa4",
+      "original": "57",
+      "readback": "57",
+      "matches": true
+    },
+    {
+      "address": "0x14010d38",
+      "original": "57",
+      "readback": "57",
+      "matches": true
+    },
+    {
+      "address": "0x14002a16",
+      "original": "33",
+      "readback": "33",
+      "matches": true
+    },
+    {
+      "address": "0x14011cfc",
+      "original": "33",
+      "readback": "33",
+      "matches": true
+    },
+    {
+      "address": "0x140204cc",
+      "original": "85",
+      "readback": "85",
+      "matches": true
+    },
+    {
+      "address": "0x1401857e",
+      "original": "e8",
+      "readback": "e8",
+      "matches": true
+    }
+  ],
+  "validated_modules": {
+    "GoldenLand.exe": {
+      "raw_records": 2,
+      "identity": [
+        "c:\\re\\zlato2re\\runtime\\disposable\\work\\game\\goldenland.exe",
+        4194304,
+        581632
+      ],
+      "sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff"
+    },
+    "Client.dll": {
+      "raw_records": 1,
+      "identity": [
+        "c:\\re\\zlato2re\\runtime\\disposable\\work\\game\\client.dll",
+        301989888,
+        1441792
+      ],
+      "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+    },
+    "Server.dll": {
+      "raw_records": 1,
+      "identity": [
+        "c:\\re\\zlato2re\\runtime\\disposable\\work\\game\\server.dll",
+        335544320,
+        638976
+      ],
+      "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+    }
+  },
+  "error": "AssertionError()",
+  "detach": true
+}

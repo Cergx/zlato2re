@@ -1,0 +1,131 @@
+{
+  "sites": [
+    "0x14017aa4",
+    "0x140204a4",
+    "0x140204cc",
+    "0x140204ec",
+    "0x14010d38",
+    "0x1402080c",
+    "0x1401857e"
+  ],
+  "counts": {
+    "target-preclick:0x14017aa4": 1,
+    "target-preclick:0x140204a4": 1,
+    "target-preclick:0x14010d38": 1,
+    "target-preclick:0x140204cc": 1,
+    "target-preclick:0x1402080c": 1,
+    "target-preclick:0x1401857e": 1
+  },
+  "arm": [
+    {
+      "address": "0x14017aa4",
+      "original": "57",
+      "verified": true
+    },
+    {
+      "address": "0x140204a4",
+      "original": "c7",
+      "verified": true
+    },
+    {
+      "address": "0x140204cc",
+      "original": "85",
+      "verified": true
+    },
+    {
+      "address": "0x140204ec",
+      "original": "c7",
+      "verified": true
+    },
+    {
+      "address": "0x14010d38",
+      "original": "57",
+      "verified": true
+    },
+    {
+      "address": "0x1402080c",
+      "original": "8b",
+      "verified": true
+    },
+    {
+      "address": "0x1401857e",
+      "original": "e8",
+      "verified": true
+    }
+  ],
+  "restore": [
+    {
+      "address": "0x14017aa4",
+      "original": "57",
+      "readback": "57",
+      "matches": true
+    },
+    {
+      "address": "0x140204a4",
+      "original": "c7",
+      "readback": "c7",
+      "matches": true
+    },
+    {
+      "address": "0x140204cc",
+      "original": "85",
+      "readback": "85",
+      "matches": true
+    },
+    {
+      "address": "0x140204ec",
+      "original": "c7",
+      "readback": "c7",
+      "matches": true
+    },
+    {
+      "address": "0x14010d38",
+      "original": "57",
+      "readback": "57",
+      "matches": true
+    },
+    {
+      "address": "0x1402080c",
+      "original": "8b",
+      "readback": "8b",
+      "matches": true
+    },
+    {
+      "address": "0x1401857e",
+      "original": "e8",
+      "readback": "e8",
+      "matches": true
+    }
+  ],
+  "validated_modules": {
+    "GoldenLand.exe": {
+      "raw_records": 2,
+      "identity": [
+        "c:\\re\\zlato2re\\runtime\\disposable\\work\\game\\goldenland.exe",
+        4194304,
+        581632
+      ],
+      "sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff"
+    },
+    "Client.dll": {
+      "raw_records": 1,
+      "identity": [
+        "c:\\re\\zlato2re\\runtime\\disposable\\work\\game\\client.dll",
+        301989888,
+        1441792
+      ],
+      "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+    },
+    "Server.dll": {
+      "raw_records": 1,
+      "identity": [
+        "c:\\re\\zlato2re\\runtime\\disposable\\work\\game\\server.dll",
+        335544320,
+        638976
+      ],
+      "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+    }
+  },
+  "pending_at_close": {},
+  "detach": true
+}
