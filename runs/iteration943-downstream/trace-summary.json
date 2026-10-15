@@ -1,0 +1,773 @@
+{
+  "run": "iteration943-downstream",
+  "status": "PASS",
+  "trace_rows": 29,
+  "site_counts": {
+    "0x1401f854": 21,
+    "0x14017aa4": 1,
+    "0x14017ad1": 1,
+    "0x14017eac": 1,
+    "0x14017f0b": 1,
+    "0x14017f1a": 1,
+    "0x14017f5f": 1,
+    "0x1401d50c": 1,
+    "0x14017f72": 1
+  },
+  "source": "0x10450548",
+  "target": "0x10af50b0",
+  "click": {
+    "key": "SETTLED_HOLD",
+    "client_point": [
+      384,
+      596
+    ],
+    "cursor_reposition_events": 0,
+    "hold_s": 0.35,
+    "samples": [
+      {
+        "phase": "immediately_before_down",
+        "hit_pointer": "0x1118d330"
+      },
+      {
+        "phase": "held_100ms",
+        "hit_pointer": "0x1118d330"
+      },
+      {
+        "phase": "before_release",
+        "hit_pointer": "0x1118d330"
+      }
+    ],
+    "down_events": 1,
+    "up_events": 1
+  },
+  "armed_restored": 10,
+  "cleanup": "CLEANED",
+  "events": [
+    {
+      "site": "0x1401f854",
+      "phase": "floor-gate",
+      "registers": {
+        "edi": 272958792,
+        "esi": 272968912,
+        "ebx": 272958792,
+        "edx": 90,
+        "ecx": 272968912,
+        "eax": 4,
+        "ebp": 1763604,
+        "esp": 1761968
+      },
+      "stack": [
+        335664363,
+        2,
+        4,
+        284,
+        90,
+        0,
+        0
+      ],
+      "source_state": null,
+      "source_queue": null
+    },
+    {
+      "site": "0x1401f854",
+      "phase": "floor-gate",
+      "registers": {
+        "edi": 272958792,
+        "esi": 272968912,
+        "ebx": 272958792,
+        "edx": 0,
+        "ecx": 272968912,
+        "eax": 0,
+        "ebp": 1763604,
+        "esp": 1761968
+      },
+      "stack": [
+        335664381,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "source_state": null,
+      "source_queue": null
+    },
+    {
+      "site": "0x1401f854",
+      "phase": "floor-gate",
+      "registers": {
+        "edi": 0,
+        "esi": 274091616,
+        "ebx": 274101736,
+        "edx": 49,
+        "ecx": 274101736,
+        "eax": 208,
+        "ebp": 274091616,
+        "esp": 1767692
+      },
+      "stack": [
+        335661751,
+        2,
+        4,
+        208,
+        49,
+        274091616,
+        1767756
+      ],
+      "source_state": null,
+      "source_queue": null
+    },
+    {
+      "site": "0x1401f854",
+      "phase": "floor-gate",
+      "registers": {
+        "edi": 0,
+        "esi": 274091616,
+        "ebx": 274101736,
+        "edx": 0,
+        "ecx": 274101736,
+        "eax": 0,
+        "ebp": 274091616,
+        "esp": 1767692
+      },
+      "stack": [
+        335661769,
+        0,
+        0,
+        0,
+        0,
+        274091616,
+        1767756
+      ],
+      "source_state": null,
+      "source_queue": null
+    },
+    {
+      "site": "0x1401f854",
+      "phase": "revealed",
+      "registers": {
+        "edi": 0,
+        "esi": 279793392,
+        "ebx": 279803512,
+        "edx": 0,
+        "ecx": 279803512,
+        "eax": 69787888,
+        "ebp": 279793392,
+        "esp": 1767692
+      },
+      "stack": [
+        335661895,
+        2,
+        4,
+        25,
+        308,
+        279793392,
+        1767756
+      ],
+      "source_state": null,
+      "source_queue": null
+    },
+    {
+      "site": "0x1401f854",
+      "phase": "revealed",
+      "registers": {
+        "edi": 0,
+        "esi": 279793392,
+        "ebx": 279803512,
+        "edx": 4,
+        "ecx": 279803512,
+        "eax": 0,
+        "ebp": 279793392,
+        "esp": 1767692
+      },
+      "stack": [
+        335661913,
+        0,
+        0,
+        0,
+        0,
+        279793392,
+        1767756
+      ],
+      "source_state": null,
+      "source_queue": null
+    },
+    {
+      "site": "0x1401f854",
+      "phase": "revealed",
+      "registers": {
+        "edi": 0,
+        "esi": 282808704,
+        "ebx": 282818824,
+        "edx": 1,
+        "ecx": 282818824,
+        "eax": 69787464,
+        "ebp": 282808704,
+        "esp": 1767692
+      },
+      "stack": [
+        335661548,
+        2,
+        4,
+        138,
+        154,
+        282808704,
+        1767756
+      ],
+      "source_state": null,
+      "source_queue": null
+    },
+    {
+      "site": "0x1401f854",
+      "phase": "revealed",
+      "registers": {
+        "edi": 0,
+        "esi": 282808704,
+        "ebx": 282818824,
+        "edx": 4,
+        "ecx": 282818824,
+        "eax": 0,
+        "ebp": 282808704,
+        "esp": 1767692
+      },
+      "stack": [
+        335661566,
+        0,
+        0,
+        0,
+        0,
+        282808704,
+        1767756
+      ],
+      "source_state": null,
+      "source_queue": null
+    },
+    {
+      "site": "0x1401f854",
+      "phase": "revealed",
+      "registers": {
+        "edi": 0,
+        "esi": 274058952,
+        "ebx": 274069072,
+        "edx": 3,
+        "ecx": 274069072,
+        "eax": 69782384,
+        "ebp": 274058952,
+        "esp": 1767692
+      },
+      "stack": [
+        335661895,
+        2,
+        4,
+        215,
+        126,
+        274058952,
+        0
+      ],
+      "source_state": null,
+      "source_queue": null
+    },
+    {
+      "site": "0x1401f854",
+      "phase": "revealed",
+      "registers": {
+        "edi": 0,
+        "esi": 274058952,
+        "ebx": 274069072,
+        "edx": 4,
+        "ecx": 274069072,
+        "eax": 0,
+        "ebp": 274058952,
+        "esp": 1767692
+      },
+      "stack": [
+        335661913,
+        0,
+        0,
+        0,
+        0,
+        274058952,
+        0
+      ],
+      "source_state": null,
+      "source_queue": null
+    },
+    {
+      "site": "0x14017aa4",
+      "phase": "target-preclick",
+      "registers": {
+        "edi": 272958792,
+        "esi": 67348912,
+        "ebx": 279924912,
+        "edx": 59415792,
+        "ecx": 272958792,
+        "eax": 336127144,
+        "ebp": 1763604,
+        "esp": 1762004
+      },
+      "stack": [
+        335716622,
+        279924912,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "source_state": null,
+      "source_queue": null
+    },
+    {
+      "site": "0x14017ad1",
+      "phase": "target-preclick",
+      "registers": {
+        "edi": 272958792,
+        "esi": 67348912,
+        "ebx": 279924912,
+        "edx": 59415792,
+        "ecx": 67320056,
+        "eax": 0,
+        "ebp": 272958792,
+        "esp": 1760832
+      },
+      "stack": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8409736
+      ],
+      "source_state": null,
+      "source_queue": null
+    },
+    {
+      "site": "0x14017eac",
+      "phase": "target-preclick",
+      "registers": {
+        "edi": 272958792,
+        "esi": 67348912,
+        "ebx": 279924912,
+        "edx": 59415792,
+        "ecx": 67320056,
+        "eax": 0,
+        "ebp": 272958792,
+        "esp": 1760832
+      },
+      "stack": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8409736
+      ],
+      "source_state": null,
+      "source_queue": null
+    },
+    {
+      "site": "0x14017f0b",
+      "phase": "target-preclick",
+      "registers": {
+        "edi": 272958792,
+        "esi": 67348912,
+        "ebx": 279924912,
+        "edx": 0,
+        "ecx": 0,
+        "eax": 67368872,
+        "ebp": 272958792,
+        "esp": 1760832
+      },
+      "stack": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8409736
+      ],
+      "source_state": null,
+      "source_queue": null
+    },
+    {
+      "site": "0x14017f1a",
+      "phase": "target-preclick",
+      "registers": {
+        "edi": 272958792,
+        "esi": 67348912,
+        "ebx": 279924912,
+        "edx": 0,
+        "ecx": 0,
+        "eax": 67368872,
+        "ebp": 272958792,
+        "esp": 1760832
+      },
+      "stack": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8409736
+      ],
+      "source_state": null,
+      "source_queue": null
+    },
+    {
+      "site": "0x14017f5f",
+      "phase": "target-preclick",
+      "registers": {
+        "edi": 272958792,
+        "esi": 272968912,
+        "ebx": 279924912,
+        "edx": 0,
+        "ecx": 272958792,
+        "eax": 3,
+        "ebp": 272958792,
+        "esp": 1760824
+      },
+      "stack": [
+        279924912,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "source_state": null,
+      "source_queue": null
+    },
+    {
+      "site": "0x1401d50c",
+      "phase": "target-preclick",
+      "registers": {
+        "edi": 272958792,
+        "esi": 272968912,
+        "ebx": 279924912,
+        "edx": 0,
+        "ecx": 272958792,
+        "eax": 3,
+        "ebp": 272958792,
+        "esp": 1760820
+      },
+      "stack": [
+        335642468,
+        279924912,
+        8,
+        0,
+        0,
+        0,
+        0
+      ],
+      "source_state": null,
+      "source_queue": null
+    },
+    {
+      "site": "0x1401f854",
+      "phase": "target-preclick",
+      "registers": {
+        "edi": 272958792,
+        "esi": 279924912,
+        "ebx": 272968912,
+        "edx": 276,
+        "ecx": 272968912,
+        "eax": 4,
+        "ebp": 8,
+        "esp": 1760724
+      },
+      "stack": [
+        335657818,
+        4,
+        4,
+        276,
+        114,
+        8,
+        272958792
+      ],
+      "source_state": null,
+      "source_queue": null
+    },
+    {
+      "site": "0x1401f854",
+      "phase": "target-preclick",
+      "registers": {
+        "edi": 272958792,
+        "esi": 279924912,
+        "ebx": 272968912,
+        "edx": 4,
+        "ecx": 272968912,
+        "eax": 0,
+        "ebp": 8,
+        "esp": 1760776
+      },
+      "stack": [
+        335664515,
+        0,
+        0,
+        0,
+        0,
+        276,
+        114
+      ],
+      "source_state": null,
+      "source_queue": null
+    },
+    {
+      "site": "0x1401f854",
+      "phase": "target-preclick",
+      "registers": {
+        "edi": 272958792,
+        "esi": 272968912,
+        "ebx": 279924912,
+        "edx": 6,
+        "ecx": 272968912,
+        "eax": 0,
+        "ebp": 272958792,
+        "esp": 1760812
+      },
+      "stack": [
+        335642482,
+        0,
+        17,
+        0,
+        0,
+        0,
+        0
+      ],
+      "source_state": null,
+      "source_queue": null
+    },
+    {
+      "site": "0x14017f72",
+      "phase": "target-preclick",
+      "registers": {
+        "edi": 272958792,
+        "esi": 272968912,
+        "ebx": 279924912,
+        "edx": 8,
+        "ecx": 272968912,
+        "eax": 336129580,
+        "ebp": 272958792,
+        "esp": 1760832
+      },
+      "stack": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8409736
+      ],
+      "source_state": null,
+      "source_queue": null
+    },
+    {
+      "site": "0x1401f854",
+      "phase": "target-preclick",
+      "registers": {
+        "edi": 0,
+        "esi": 274091616,
+        "ebx": 274101736,
+        "edx": 43,
+        "ecx": 274101736,
+        "eax": 204,
+        "ebp": 274091616,
+        "esp": 1767692
+      },
+      "stack": [
+        335661751,
+        2,
+        4,
+        204,
+        43,
+        274091616,
+        1767756
+      ],
+      "source_state": null,
+      "source_queue": null
+    },
+    {
+      "site": "0x1401f854",
+      "phase": "target-preclick",
+      "registers": {
+        "edi": 0,
+        "esi": 274091616,
+        "ebx": 274101736,
+        "edx": 4,
+        "ecx": 274101736,
+        "eax": 0,
+        "ebp": 274091616,
+        "esp": 1767692
+      },
+      "stack": [
+        335661769,
+        0,
+        0,
+        0,
+        0,
+        274091616,
+        1767756
+      ],
+      "source_state": null,
+      "source_queue": null
+    },
+    {
+      "site": "0x1401f854",
+      "phase": "target-postclick-4s",
+      "registers": {
+        "edi": 0,
+        "esi": 279793392,
+        "ebx": 279803512,
+        "edx": 1,
+        "ecx": 279803512,
+        "eax": 69787888,
+        "ebp": 279793392,
+        "esp": 1767692
+      },
+      "stack": [
+        335661895,
+        2,
+        4,
+        67,
+        279,
+        279793392,
+        1767756
+      ],
+      "source_state": null,
+      "source_queue": null
+    },
+    {
+      "site": "0x1401f854",
+      "phase": "target-postclick-4s",
+      "registers": {
+        "edi": 0,
+        "esi": 279793392,
+        "ebx": 279803512,
+        "edx": 8,
+        "ecx": 279803512,
+        "eax": 0,
+        "ebp": 279793392,
+        "esp": 1767692
+      },
+      "stack": [
+        335661913,
+        0,
+        0,
+        0,
+        0,
+        279793392,
+        1767756
+      ],
+      "source_state": null,
+      "source_queue": null
+    },
+    {
+      "site": "0x1401f854",
+      "phase": "target-postclick-4s",
+      "registers": {
+        "edi": 0,
+        "esi": 282808704,
+        "ebx": 282818824,
+        "edx": 2,
+        "ecx": 282818824,
+        "eax": 69787464,
+        "ebp": 282808704,
+        "esp": 1767692
+      },
+      "stack": [
+        335661548,
+        2,
+        4,
+        177,
+        184,
+        282808704,
+        1767756
+      ],
+      "source_state": null,
+      "source_queue": null
+    },
+    {
+      "site": "0x1401f854",
+      "phase": "target-postclick-4s",
+      "registers": {
+        "edi": 0,
+        "esi": 282808704,
+        "ebx": 282818824,
+        "edx": 8,
+        "ecx": 282818824,
+        "eax": 0,
+        "ebp": 282808704,
+        "esp": 1767692
+      },
+      "stack": [
+        335661566,
+        0,
+        0,
+        0,
+        0,
+        282808704,
+        1767756
+      ],
+      "source_state": null,
+      "source_queue": null
+    },
+    {
+      "site": "0x1401f854",
+      "phase": "target-postclick-4s",
+      "registers": {
+        "edi": 0,
+        "esi": 274058952,
+        "ebx": 274069072,
+        "edx": 4,
+        "ecx": 274069072,
+        "eax": 69782384,
+        "ebp": 274058952,
+        "esp": 1767692
+      },
+      "stack": [
+        335661895,
+        2,
+        4,
+        260,
+        92,
+        274058952,
+        0
+      ],
+      "source_state": null,
+      "source_queue": null
+    },
+    {
+      "site": "0x1401f854",
+      "phase": "target-postclick-4s",
+      "registers": {
+        "edi": 0,
+        "esi": 274058952,
+        "ebx": 274069072,
+        "edx": 8,
+        "ecx": 274069072,
+        "eax": 0,
+        "ebp": 274058952,
+        "esp": 1767692
+      },
+      "stack": [
+        335661913,
+        0,
+        0,
+        0,
+        0,
+        274058952,
+        0
+      ],
+      "source_state": null,
+      "source_queue": null
+    }
+  ],
+  "gate_result_counts": {}
+}

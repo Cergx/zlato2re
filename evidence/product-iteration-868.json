@@ -1,15 +1,15 @@
 {
   "iteration": 868,
-  "title": "Trace of queued Server target-interaction action 0x11",
-  "status": "STATIC_PATH_NARROWED; NO_EXECUTABLE_GAMEPLAY_CHANGE",
+  "title": "SUPERSEDED943 queued action-0x11 route; retained direct type-2 handler analysis",
+  "status": "SUPERSEDED943_QUEUE_DISPATCH_ASSUMPTION; DIRECT_HANDLER_STATIC_ONLY",
   "missing_gameplay_contract": "Does a selected-target queue action 0x11 directly provide or open a dialogue key for P551, or does it only enter a Server-side actor action/state handler?",
-  "why_this_investigation_can_resolve_it": "Iteration 813 already recovered that the ordinary selector-2, zero-world-mode path queues action 0x11 and that the consumer dispatches a type-2 actor through virtual slot +0x34. Following that exact dispatch and action through the existing full Server disassembly can show whether the synchronous path contains an explicit OpenDialog call or forwards a dialogue key, without repeating corpus scans.",
-  "method": "Read-only trace of the prior selector/queue evidence into the concrete Server virtual method and its action-0x11 branch. No new broad inventory, runtime launch, or speculative symbol renaming.",
+  "why_this_investigation_can_resolve_it": "WITHDRAWN943: this investigation assumed queued action0x11 used the generic virtual+0x34 dispatch. The actual FUN_1401f48c compares action0x11 at1401F517 and branches to dedicated1401F6BC before generic1401F645. Retained direct-handler decoding does not identify this queue path.",
+  "method": "Historical read-only direct type-2 handler trace; its connection to queued action0x11 is withdrawn by Iteration943 mapped complete consumer decoding.",
   "findings": [
     {
-      "contract": "queue consumer dispatch",
-      "result": "Iteration 813 records the queued action being dispatched to the type-2 actor virtual method at vtable slot +0x34, FUN_14017798.",
-      "evidence": "evidence/product-iteration-813.json"
+      "contract": "WITHDRAWN943 queue consumer dispatch",
+      "result": "Queued action0x11 bypasses type-2 virtual+0x34/FUN_14017798:1401F517->1401F6BC. Dedicated branch resolves source+2670 target, checks target+2680 and queues target action0x12; that action can call1404410C. Generic direct-handler facts below remain static-only and are not this queue route.",
+      "evidence": "evidence/product-iteration-943.json; evidence/native-server-full-disassembly-20260916.txt:39123-39388"
     },
     {
       "contract": "action 0x11 forwarding",
@@ -23,13 +23,13 @@
     },
     {
       "contract": "interpretation limit",
-      "result": "The action-0x11 synchronous path is narrowed to a state/action handler; it is not evidence that an actual P551 dialogue was opened. The meaning of this+0x5f0, the helper FUN_140053f8, indirect/later event effects, and the current actor's dialogue context remain unknown.",
-      "evidence": "evidence/native-server-full-disassembly-20260916.txt:42150-42160,42500-42518"
+      "result": "The retained direct FUN_14017798->FUN_14021bc8 branch is not the dedicated queue action0x11 path. No P551 runtime dialogue was established by Iteration868. Current live P618 evidence and remaining gate are in product-iteration-943.json.",
+      "evidence": "evidence/product-iteration-943.json"
     }
   ],
   "uncertainty_reduced": [
-    "Whether queue action 0x11 is itself forwarded as an explicit dialogue key or directly calls OpenDialog: this path does neither in the inspected synchronous branch.",
-    "The action's immediate dispatch route: queue consumer -> type-2 virtual +0x34/FUN_14017798 -> FUN_14021bc8, subject to the existing this+0x168 == 0x0e early-return gate."
+    "Retained: a direct FUN_14017798 call with action17 forwards to FUN_14021bc8 subject to state0x0e guard.",
+    "WITHDRAWN943: queued action17 was not shown to take that direct-handler path; the complete queue consumer selects dedicated1401F6BC."
   ],
   "implementation_decision": "No executable behavior can be integrated from this trace alone. It does not identify the P551 object/entry, a dialogue key, the route to L10_1, or a live invocation state. Do not manufacture a dialogue from the action code.",
   "new_executable_gameplay_behavior": [],

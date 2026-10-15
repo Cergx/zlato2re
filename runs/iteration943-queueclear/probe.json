@@ -1,0 +1,173 @@
+{
+  "sites": [
+    "0x14017aa4",
+    "0x14017ad1",
+    "0x14017eac",
+    "0x14017f0b",
+    "0x14017f1a",
+    "0x14017f5f",
+    "0x14017f72",
+    "0x1401d50c",
+    "0x1401f854",
+    "0x14034228"
+  ],
+  "counts": {
+    "floor-gate:0x1401f854": 6,
+    "revealed:0x1401f854": 6,
+    "target-preclick:0x14017aa4": 1,
+    "target-preclick:0x14017ad1": 1,
+    "target-preclick:0x14017eac": 1,
+    "target-preclick:0x14017f0b": 1,
+    "target-preclick:0x14017f1a": 1,
+    "target-preclick:0x14017f5f": 1,
+    "target-preclick:0x1401d50c": 1,
+    "target-preclick:0x1401f854": 5,
+    "target-preclick:0x14017f72": 1,
+    "target-postclick-4s:0x1401f854": 10
+  },
+  "arm": [
+    {
+      "address": "0x14017aa4",
+      "original": "57",
+      "verified": true
+    },
+    {
+      "address": "0x14017ad1",
+      "original": "85",
+      "verified": true
+    },
+    {
+      "address": "0x14017eac",
+      "original": "3b",
+      "verified": true
+    },
+    {
+      "address": "0x14017f0b",
+      "original": "74",
+      "verified": true
+    },
+    {
+      "address": "0x14017f1a",
+      "original": "8b",
+      "verified": true
+    },
+    {
+      "address": "0x14017f5f",
+      "original": "e8",
+      "verified": true
+    },
+    {
+      "address": "0x14017f72",
+      "original": "8b",
+      "verified": true
+    },
+    {
+      "address": "0x1401d50c",
+      "original": "57",
+      "verified": true
+    },
+    {
+      "address": "0x1401f854",
+      "original": "56",
+      "verified": true
+    },
+    {
+      "address": "0x14034228",
+      "original": "55",
+      "verified": true
+    }
+  ],
+  "restore": [
+    {
+      "address": "0x14017aa4",
+      "original": "57",
+      "readback": "57",
+      "matches": true
+    },
+    {
+      "address": "0x14017ad1",
+      "original": "85",
+      "readback": "85",
+      "matches": true
+    },
+    {
+      "address": "0x14017eac",
+      "original": "3b",
+      "readback": "3b",
+      "matches": true
+    },
+    {
+      "address": "0x14017f0b",
+      "original": "74",
+      "readback": "74",
+      "matches": true
+    },
+    {
+      "address": "0x14017f1a",
+      "original": "8b",
+      "readback": "8b",
+      "matches": true
+    },
+    {
+      "address": "0x14017f5f",
+      "original": "e8",
+      "readback": "e8",
+      "matches": true
+    },
+    {
+      "address": "0x14017f72",
+      "original": "8b",
+      "readback": "8b",
+      "matches": true
+    },
+    {
+      "address": "0x1401d50c",
+      "original": "57",
+      "readback": "57",
+      "matches": true
+    },
+    {
+      "address": "0x1401f854",
+      "original": "56",
+      "readback": "56",
+      "matches": true
+    },
+    {
+      "address": "0x14034228",
+      "original": "55",
+      "readback": "55",
+      "matches": true
+    }
+  ],
+  "validated_modules": {
+    "GoldenLand.exe": {
+      "raw_records": 2,
+      "identity": [
+        "c:\\re\\zlato2re\\runtime\\disposable\\work\\game\\goldenland.exe",
+        4194304,
+        581632
+      ],
+      "sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff"
+    },
+    "Client.dll": {
+      "raw_records": 1,
+      "identity": [
+        "c:\\re\\zlato2re\\runtime\\disposable\\work\\game\\client.dll",
+        301989888,
+        1441792
+      ],
+      "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+    },
+    "Server.dll": {
+      "raw_records": 1,
+      "identity": [
+        "c:\\re\\zlato2re\\runtime\\disposable\\work\\game\\server.dll",
+        335544320,
+        638976
+      ],
+      "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+    }
+  },
+  "pending_at_close": {},
+  "detach": true
+}

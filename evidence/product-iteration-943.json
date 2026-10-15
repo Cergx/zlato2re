@@ -1,0 +1,800 @@
+{
+  "iteration": 943,
+  "status": "PROVEN_RUNTIME_INTERACTION_QUEUE_CANCELLED_BY_SOURCE5DC_GATE",
+  "named_missing_contract": "First real downstream transition after Hero22 -> P618 key5 actor virtual14017AA4, including why queued17 does not reach dialogue",
+  "completion_boundary": "B: mode/dialogue-guard/enqueue failure and queue-readiness stall hypotheses refuted; actual source5DC cancellation branch discards pending17. Concrete upstream path-search result is next. No new port gameplay feature.",
+  "production_changes": false,
+  "new_playable_behavior": false,
+  "contract": {
+    "admitted_setup": {
+      "classification": "PROVEN_RUNTIME",
+      "source_key": 22,
+      "target_key": 5,
+      "source_name": "Hero",
+      "target_name": "L1.P618_Svet_1Zav",
+      "mode_getter_return": 0,
+      "active_dialogue_guard_passes": true,
+      "source_plus2670_after": 5,
+      "target_plus2674_after": 1,
+      "state_setup_call": "1401D50C(source,target,8)",
+      "source_enqueue_sequence": [
+        [
+          4,
+          4,
+          276,
+          114
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          17,
+          0,
+          0
+        ]
+      ],
+      "limit": "Resource-calculated owner/current-item state not changed in the port; these are observed native actors, never injected into gameplay."
+    },
+    "cancellation": {
+      "classification": "PROVEN_RUNTIME",
+      "proof": {
+        "reset_call": "0x1401857e",
+        "return_address": "0x14018583",
+        "flag_loaded_from_source_plus5dc": 1,
+        "before": {
+          "read": 3,
+          "write": 5,
+          "current": [
+            4,
+            4,
+            276,
+            114
+          ],
+          "owner": "0x10450738",
+          "pending": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              17,
+              0,
+              0
+            ]
+          ]
+        },
+        "after": {
+          "read": 3,
+          "write": 3,
+          "current": [
+            0,
+            4,
+            276,
+            114
+          ],
+          "owner": "0x10450738",
+          "pending": []
+        },
+        "observed_readiness_gate_calls": 250,
+        "source_action_dispatches": [
+          [
+            4,
+            286,
+            95
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            276,
+            114
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "break_time_rows": [
+        {
+          "time": 1792105873.766278,
+          "phase": "target-preclick",
+          "site": "0x1401f8ec",
+          "tid": 10884,
+          "registers": {
+            "edi": 0,
+            "esi": 336127144,
+            "ebx": 44,
+            "edx": 68138928,
+            "ecx": 272969408,
+            "eax": 1,
+            "ebp": 272959288,
+            "esp": 1767756
+          },
+          "stack_raw": "83850114130000000000000000000000c01af010d443431083020000",
+          "owner": 67083496,
+          "owner_fields": {
+            "0x418": 286840032,
+            "0x41c": 0,
+            "0x420": 0,
+            "0x424": 0,
+            "0x428": 0,
+            "0x42c": 0,
+            "0x430": 0,
+            "0x434": 0,
+            "0x6e8": 1,
+            "0x6f0": 0
+          },
+          "input_fields": {
+            "0xf4c": 0,
+            "0xf58": 0,
+            "0xf94": 368,
+            "0xf98": 548
+          },
+          "world": 67451128,
+          "actors": {
+            "source": {
+              "pointer": "0x10450738",
+              "fields": {
+                "0x4": 22,
+                "0x10": 43,
+                "0x14": 66,
+                "0x18": 3354,
+                "0x1c": 643,
+                "0x28": 7,
+                "0x168": 0,
+                "0x5e0": 272978880,
+                "0x604": 279,
+                "0x608": 71,
+                "0x638": 0,
+                "0x63c": 0,
+                "0x14fc": 21,
+                "0x1504": 12,
+                "0x2670": 5,
+                "0x2674": 0,
+                "0x2784": 4294967295,
+                "0x2990": 4,
+                "0x2bbc": 0
+              },
+              "action_raw": "02000000040000001e0100005f0000000000000000000000000000000000000004000000040000001401000072000000000000000000000000000000000000000000000011000000000000000000000002020202020202020202020202020202020202020202020202020000000000001f00011ea8a02a080202020202020202",
+              "path_raw": "0100000000000000000000000202020202020202000000000202020202020202020202020202020202020202020202020202020202020202020202020202020202020203020202020202020200000000040000000000000002020202020202020202020202020202020202020202020200000080020202020000484202020202",
+              "provider_plus244_raw": "00000000",
+              "queue_raw": "02000000040000001e0100005f0000000000000000000000000000000000000004000000040000001401000072000000000000000000000000000000000000000000000011000000000000000000000002020202020202020202020202020202020202020202020202020000000000001f00011ea8a02a080202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020203020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020000000000001f00011e8ba02a0802020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020303000000050000000400000004000000140100007200000038074510",
+              "interaction_raw": "0202020208000000a00f0000504600000500000000000000000000000000000000020202020202020202020202020202020202020202020202020202030202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020000000000001f00011ec9a02a0802020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202ffffffff",
+              "state_fields": {
+                "0x5f0": 0,
+                "0x5f4": 0,
+                "0x634": 0,
+                "0x638": 0,
+                "0x63c": 0,
+                "0x640": 1,
+                "0x644": 0,
+                "0x2664": 8,
+                "0x2670": 5,
+                "0x2674": 0,
+                "0x2678": 0
+              }
+            },
+            "target": {
+              "pointer": "0x10af5150",
+              "fields": {
+                "0x4": 5,
+                "0x10": 23,
+                "0x14": 66,
+                "0x18": 3318,
+                "0x1c": 1030,
+                "0x28": 3,
+                "0x168": 0,
+                "0x5e0": 279792304,
+                "0x604": 276,
+                "0x608": 114,
+                "0x638": 1,
+                "0x63c": 0,
+                "0x14fc": 59,
+                "0x1504": 23,
+                "0x2670": 4294967295,
+                "0x2674": 1,
+                "0x2784": 3,
+                "0x2990": 0,
+                "0x2bbc": 1936390922
+              },
+              "action_raw": "6bfc6b6b6c09fc73fcbb0e6b6b6c1f6b6bbb6b6b0e6b6b6c09fc73fcbb0e6b6b6c1fbb6b6b0ebb6b6b6c09fc73fcbbfcfd6c1ffc6b6b0efc6b6b6c09fc6a73020ebbfd6c1fbb0e6abb026b6b6c09fc6a73020ebbfd6c1f0e6abb02fc6b6b6c09fc7c736afc026b6b6c1f6afc020ebb0e6c0a7cfb6a73026b6b6c1f6afc020ebb",
+              "path_raw": "000000000000000000000000040004040404040400000000e0e2fbea20ece0e3e8e820f2e5ede5e90d0a090d0a09534b494c4c5f4e4154524000000040000000040404040400040404040404010000000400000000000000528a7a4b90424a666acde2e1d5ce698e5804040404040404ffffffff040404040000000005000000",
+              "provider_plus244_raw": "00000000",
+              "queue_raw": "6bfc6b6b6c09fc73fcbb0e6b6b6c1f6b6bbb6b6b0e6b6b6c09fc73fcbb0e6b6b6c1fbb6b6b0ebb6b6b6c09fc73fcbbfcfd6c1ffc6b6b0efc6b6b6c09fc6a73020ebbfd6c1fbb0e6abb026b6b6c09fc6a73020ebbfd6c1f0e6abb02fc6b6b6c09fc7c736afc026b6b6c1f6afc020ebb0e6c0a7cfb6a73026b6b6c1f6afc020ebb0e6c0a7cfb6a73026b6b6c1ffcbb0ebb6b6b6c0abc73fcbb6b6b6c1f6a6b02c10e6b6b6c0a73fc6abb026b6b6c1fbb6b6bfd6a6b026c09bbfc73bfb2be6c1fbb6b6bfd6a6b026c09bbfc73bfb2be6c1fbb6b6bfd6a6b026c09bbfc73bf80be6c1fbbfd6a6b036c09bb6afc02beb4bd6c1f0e6b6bc10e6b6b6c090ebbfcbcbefc6c1f6a6b02bb6a6b026c096afc036b6bbb6b6b6c1f0efd6b6bbb6b6b6c090e736afc02bb6b6b6c1fbb6b6b0ebb6b6b6c090e6a73020ebb6b6b6c1f0efc6b6bbb6b6b6c090e6a7302fc0e6b6b6c0c6c130efc0ebb0e6c0a73fc73fc6b6b6c1ffc6b6bbb0e6b6b6c0afc730ebbfd6c1fbb6b6b0ebb6b6b6c09bb73fcbb6b6bfd6c1f6a0e026b6b6abb026c09fc73fcbb0e6c206a6b020ebb6b6b6c096afc0273fcbb6c20fc6b6b0efc0e6c09fc6a7302bbfc6b6b6c1fbbfc0ebb0e6c0afb6a7302fc6b6b6c1fbb0ebbfcbb6c0a6a7c0273fc6b6b6c1ffc73bbfcbb6c0a6a7c0273fc6b6b6c1f0ebb0ebb0e6c0a6a7303fc6b6b6c1ffc6a6b046c0afc0ebb6b6bfd0000000000000000000000006a6b036c1f0efd6a6b036c0a5051af10",
+              "interaction_raw": "0e6b6bbb0efd6c0928230000983a0000ffffffff01000000000000001f0000006c315f315c6c312e703631385f737665745f317a61762e643631382e61676500643338322e616765000000000000000000000000000000000000000087f5ffff87f5fffffe000000e9c5ffff00010000000000005051af1000ffffff7905000064caffff054b315508ea55100000620300000000000000008402620300000000000000007f000000c000620300000000000000000000000000000000d82b00000000000000000000110000000000790b0000000000000000b04aad10010000000300000000019400207daf104851af106cda1a00fc0100004851af107b050000790b00727f00000000000000f0e02a0028da0100000100005051af10000000007f00000003000000",
+              "state_fields": {
+                "0x5f0": 0,
+                "0x5f4": 0,
+                "0x634": 0,
+                "0x638": 1,
+                "0x63c": 0,
+                "0x640": 0,
+                "0x644": 0,
+                "0x2664": 158137614,
+                "0x2670": 4294967295,
+                "0x2674": 1,
+                "0x2678": 0
+              }
+            }
+          },
+          "server_globals": {
+            "0x14088dc0": 0,
+            "0x14088dc4": 67451128,
+            "0x14088de8": 67499944,
+            "0x14088e00": 67487936
+          },
+          "dialogue_fields": {
+            "0x2c0": 0,
+            "0x2cc": 0,
+            "0x2d0": 0,
+            "0x2d4": 4294967295,
+            "0x5528": 0
+          },
+          "world_vtable_raw": "a80a0314ec510314685303140c630314ec890214bcd10514907b031434580314c0fd02147802031414320314d834031448800314e8800314b0d10514a0940214",
+          "world_mode": 0,
+          "current_queue_pointer": null,
+          "current_queue_raw": null,
+          "reset_queue_raw": "02000000040000001e0100005f0000000000000000000000000000000000000004000000040000001401000072000000000000000000000000000000000000000000000011000000000000000000000002020202020202020202020202020202020202020202020202020000000000001f00011ea8a02a080202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020203020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020000000000001f00011e8ba02a0802020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020303000000050000000400000004000000140100007200000038074510",
+          "preproducer_gates_raw": {
+            "0x12110cd0+0x951": "00",
+            "0x12110bec+0x198": "00000000",
+            "0x12110eb0+0x25": "00",
+            "0x12110ecc+0x4": "00",
+            "0x1211099c+0xc": "00000000",
+            "0x12110ce0+0x68": "ffffffff",
+            "0x12110ed4+0x13c": "00000000"
+          },
+          "selection_table": 64677896,
+          "selected_sources": {
+            "0": {
+              "record": 64668040,
+              "key": 22
+            }
+          }
+        },
+        {
+          "time": 1792105873.7670846,
+          "phase": "target-preclick",
+          "site": "0x1401f902",
+          "tid": 10884,
+          "registers": {
+            "edi": 0,
+            "esi": 336127144,
+            "ebx": 44,
+            "edx": 68138928,
+            "ecx": 272969408,
+            "eax": 3,
+            "ebp": 272959288,
+            "esp": 1767756
+          },
+          "stack_raw": "83850114130000000000000000000000c01af010d443431083020000",
+          "owner": 67083496,
+          "owner_fields": {
+            "0x418": 286840032,
+            "0x41c": 0,
+            "0x420": 0,
+            "0x424": 0,
+            "0x428": 0,
+            "0x42c": 0,
+            "0x430": 0,
+            "0x434": 0,
+            "0x6e8": 1,
+            "0x6f0": 0
+          },
+          "input_fields": {
+            "0xf4c": 0,
+            "0xf58": 0,
+            "0xf94": 368,
+            "0xf98": 548
+          },
+          "world": 67451128,
+          "actors": {
+            "source": {
+              "pointer": "0x10450738",
+              "fields": {
+                "0x4": 22,
+                "0x10": 43,
+                "0x14": 66,
+                "0x18": 3354,
+                "0x1c": 643,
+                "0x28": 7,
+                "0x168": 0,
+                "0x5e0": 272978880,
+                "0x604": 279,
+                "0x608": 71,
+                "0x638": 0,
+                "0x63c": 0,
+                "0x14fc": 21,
+                "0x1504": 12,
+                "0x2670": 5,
+                "0x2674": 0,
+                "0x2784": 4294967295,
+                "0x2990": 0,
+                "0x2bbc": 0
+              },
+              "action_raw": "02000000040000001e0100005f0000000000000000000000000000000000000004000000040000001401000072000000000000000000000000000000000000000000000011000000000000000000000002020202020202020202020202020202020202020202020202020000000000001f00011ea8a02a080202020202020202",
+              "path_raw": "0100000000000000000000000202020202020202000000000202020202020202020202020202020202020202020202020202020202020202020202020202020202020203020202020202020200000000040000000000000002020202020202020202020202020202020202020202020200000080020202020000484202020202",
+              "provider_plus244_raw": "00000000",
+              "queue_raw": "02000000040000001e0100005f0000000000000000000000000000000000000004000000040000001401000072000000000000000000000000000000000000000000000011000000000000000000000002020202020202020202020202020202020202020202020202020000000000001f00011ea8a02a080202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020203020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020000000000001f00011e8ba02a0802020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020303000000030000000000000004000000140100007200000038074510",
+              "interaction_raw": "0202020208000000a00f0000504600000500000000000000000000000000000000020202020202020202020202020202020202020202020202020202030202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020000000000001f00011ec9a02a0802020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202ffffffff",
+              "state_fields": {
+                "0x5f0": 0,
+                "0x5f4": 0,
+                "0x634": 0,
+                "0x638": 0,
+                "0x63c": 0,
+                "0x640": 1,
+                "0x644": 0,
+                "0x2664": 8,
+                "0x2670": 5,
+                "0x2674": 0,
+                "0x2678": 0
+              }
+            },
+            "target": {
+              "pointer": "0x10af5150",
+              "fields": {
+                "0x4": 5,
+                "0x10": 23,
+                "0x14": 66,
+                "0x18": 3318,
+                "0x1c": 1030,
+                "0x28": 3,
+                "0x168": 0,
+                "0x5e0": 279792304,
+                "0x604": 276,
+                "0x608": 114,
+                "0x638": 1,
+                "0x63c": 0,
+                "0x14fc": 59,
+                "0x1504": 23,
+                "0x2670": 4294967295,
+                "0x2674": 1,
+                "0x2784": 3,
+                "0x2990": 0,
+                "0x2bbc": 1936390922
+              },
+              "action_raw": "6bfc6b6b6c09fc73fcbb0e6b6b6c1f6b6bbb6b6b0e6b6b6c09fc73fcbb0e6b6b6c1fbb6b6b0ebb6b6b6c09fc73fcbbfcfd6c1ffc6b6b0efc6b6b6c09fc6a73020ebbfd6c1fbb0e6abb026b6b6c09fc6a73020ebbfd6c1f0e6abb02fc6b6b6c09fc7c736afc026b6b6c1f6afc020ebb0e6c0a7cfb6a73026b6b6c1f6afc020ebb",
+              "path_raw": "000000000000000000000000040004040404040400000000e0e2fbea20ece0e3e8e820f2e5ede5e90d0a090d0a09534b494c4c5f4e4154524000000040000000040404040400040404040404010000000400000000000000528a7a4b90424a666acde2e1d5ce698e5804040404040404ffffffff040404040000000005000000",
+              "provider_plus244_raw": "00000000",
+              "queue_raw": "6bfc6b6b6c09fc73fcbb0e6b6b6c1f6b6bbb6b6b0e6b6b6c09fc73fcbb0e6b6b6c1fbb6b6b0ebb6b6b6c09fc73fcbbfcfd6c1ffc6b6b0efc6b6b6c09fc6a73020ebbfd6c1fbb0e6abb026b6b6c09fc6a73020ebbfd6c1f0e6abb02fc6b6b6c09fc7c736afc026b6b6c1f6afc020ebb0e6c0a7cfb6a73026b6b6c1f6afc020ebb0e6c0a7cfb6a73026b6b6c1ffcbb0ebb6b6b6c0abc73fcbb6b6b6c1f6a6b02c10e6b6b6c0a73fc6abb026b6b6c1fbb6b6bfd6a6b026c09bbfc73bfb2be6c1fbb6b6bfd6a6b026c09bbfc73bfb2be6c1fbb6b6bfd6a6b026c09bbfc73bf80be6c1fbbfd6a6b036c09bb6afc02beb4bd6c1f0e6b6bc10e6b6b6c090ebbfcbcbefc6c1f6a6b02bb6a6b026c096afc036b6bbb6b6b6c1f0efd6b6bbb6b6b6c090e736afc02bb6b6b6c1fbb6b6b0ebb6b6b6c090e6a73020ebb6b6b6c1f0efc6b6bbb6b6b6c090e6a7302fc0e6b6b6c0c6c130efc0ebb0e6c0a73fc73fc6b6b6c1ffc6b6bbb0e6b6b6c0afc730ebbfd6c1fbb6b6b0ebb6b6b6c09bb73fcbb6b6bfd6c1f6a0e026b6b6abb026c09fc73fcbb0e6c206a6b020ebb6b6b6c096afc0273fcbb6c20fc6b6b0efc0e6c09fc6a7302bbfc6b6b6c1fbbfc0ebb0e6c0afb6a7302fc6b6b6c1fbb0ebbfcbb6c0a6a7c0273fc6b6b6c1ffc73bbfcbb6c0a6a7c0273fc6b6b6c1f0ebb0ebb0e6c0a6a7303fc6b6b6c1ffc6a6b046c0afc0ebb6b6bfd0000000000000000000000006a6b036c1f0efd6a6b036c0a5051af10",
+              "interaction_raw": "0e6b6bbb0efd6c0928230000983a0000ffffffff01000000000000001f0000006c315f315c6c312e703631385f737665745f317a61762e643631382e61676500643338322e616765000000000000000000000000000000000000000087f5ffff87f5fffffe000000e9c5ffff00010000000000005051af1000ffffff7905000064caffff054b315508ea55100000620300000000000000008402620300000000000000007f000000c000620300000000000000000000000000000000d82b00000000000000000000110000000000790b0000000000000000b04aad10010000000300000000019400207daf104851af106cda1a00fc0100004851af107b050000790b00727f00000000000000f0e02a0028da0100000100005051af10000000007f00000003000000",
+              "state_fields": {
+                "0x5f0": 0,
+                "0x5f4": 0,
+                "0x634": 0,
+                "0x638": 1,
+                "0x63c": 0,
+                "0x640": 0,
+                "0x644": 0,
+                "0x2664": 158137614,
+                "0x2670": 4294967295,
+                "0x2674": 1,
+                "0x2678": 0
+              }
+            }
+          },
+          "server_globals": {
+            "0x14088dc0": 0,
+            "0x14088dc4": 67451128,
+            "0x14088de8": 67499944,
+            "0x14088e00": 67487936
+          },
+          "dialogue_fields": {
+            "0x2c0": 0,
+            "0x2cc": 0,
+            "0x2d0": 0,
+            "0x2d4": 4294967295,
+            "0x5528": 0
+          },
+          "world_vtable_raw": "a80a0314ec510314685303140c630314ec890214bcd10514907b031434580314c0fd02147802031414320314d834031448800314e8800314b0d10514a0940214",
+          "world_mode": 0,
+          "current_queue_pointer": null,
+          "current_queue_raw": null,
+          "reset_queue_raw": "02000000040000001e0100005f0000000000000000000000000000000000000004000000040000001401000072000000000000000000000000000000000000000000000011000000000000000000000002020202020202020202020202020202020202020202020202020000000000001f00011ea8a02a080202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020203020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020000000000001f00011e8ba02a0802020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020303000000030000000000000004000000140100007200000038074510",
+          "preproducer_gates_raw": {
+            "0x12110cd0+0x951": "00",
+            "0x12110bec+0x198": "00000000",
+            "0x12110eb0+0x25": "00",
+            "0x12110ecc+0x4": "00",
+            "0x1211099c+0xc": "00000000",
+            "0x12110ce0+0x68": "ffffffff",
+            "0x12110ed4+0x13c": "00000000"
+          },
+          "selection_table": 64677896,
+          "selected_sources": {
+            "0": {
+              "record": 64668040,
+              "key": 22
+            }
+          }
+        }
+      ],
+      "dataflow": "1401856E loads source+5DC into EAX; test/jz at18574/18576; lea queue at18578 leaves EAX unchanged; call1857E->1F8EC has observed EAX1. Entry/ret breakpoint pair with caller18583 shows read3/write5 to3/3 and208 reset0. Pending0 and17 discarded. No state forcing.",
+      "readiness_control": "Consumer run241 and corrected causal run250 exact source-queue gate samples return1, not a false readiness/range gate. One source movement4 dispatch observed before queue collapse; zero source17 dispatch.",
+      "later_effect": "No dedicated1F6BC or4410C entry observed in those bounded instrumented slices; post12s gameplay screenshots contain no dialogue panel. Wall-clock duration under debugger is not uninstrumented game time."
+    },
+    "dedicated_queue_consumer": {
+      "classification": "PROVEN_STATIC",
+      "route": "1F517 compares action17 ->1F6BC, resolves source2670 target; target2680/script-name and2BBC select reject/target-orientation/target action18. Action18 branch1F65B may call4410C or282D0. Generic1F645 virtual34 is bypassed for17.",
+      "supersedes": "Iteration868 queued17-to-17798 assumption only; direct17798->21BC8 disassembly remains valid for direct calls."
+    },
+    "candidate_upstream_writer": {
+      "classification": "PROVEN_STATIC",
+      "route": "14020444 sets source5DC1 at204A4 before14010D38(request source+5B0), zero search result branches2080C, nonzero clears5DC at204EC.",
+      "unknown": "Actual runtime writer/search return and reason for5DC1 were not sampled. Do not infer an occupied destination, collision, unreachable route, or global no-path rule."
+    }
+  },
+  "verification": {
+    "commands": [
+      "python runs/iteration943-downstream/observe.py",
+      "python runs/iteration943-consumer/observe.py",
+      "python runs/iteration943-queueclear/observe.py",
+      "python runs/iteration943-queueclear-fixed/probe.py",
+      "python runs/iteration943-queueclear-fixed/observe.py",
+      "python runs/iteration943-downstream/decode.py",
+      "python runs/iteration943-downstream/verify.py"
+    ],
+    "native_runs": [
+      {
+        "run": "iteration943-downstream",
+        "trace_rows": 29,
+        "site_counts": {
+          "0x1401f854": 21,
+          "0x14017aa4": 1,
+          "0x14017ad1": 1,
+          "0x14017eac": 1,
+          "0x14017f0b": 1,
+          "0x14017f1a": 1,
+          "0x14017f5f": 1,
+          "0x1401d50c": 1,
+          "0x14017f72": 1
+        },
+        "gate_result_counts": {},
+        "armed_restored": 10,
+        "cleanup": "CLEANED"
+      },
+      {
+        "run": "iteration943-consumer",
+        "trace_rows": 244,
+        "site_counts": {
+          "0x14017aa4": 1,
+          "0x14017f72": 1,
+          "0x1401f4a3": 241,
+          "0x1401f517": 1
+        },
+        "gate_result_counts": {
+          "1": 241
+        },
+        "armed_restored": 11,
+        "cleanup": "CLEANED"
+      },
+      {
+        "run": "iteration943-queueclear",
+        "trace_rows": 35,
+        "site_counts": {
+          "0x1401f854": 27,
+          "0x14017aa4": 1,
+          "0x14017ad1": 1,
+          "0x14017eac": 1,
+          "0x14017f0b": 1,
+          "0x14017f1a": 1,
+          "0x14017f5f": 1,
+          "0x1401d50c": 1,
+          "0x14017f72": 1
+        },
+        "gate_result_counts": {},
+        "armed_restored": 10,
+        "cleanup": "CLEANED"
+      },
+      {
+        "run": "iteration943-queueclear-fixed",
+        "trace_rows": 319,
+        "site_counts": {
+          "0x1401f8ec": 4,
+          "0x1401f902": 4,
+          "0x1401f517": 20,
+          "0x14021bc8": 39,
+          "0x14017aa4": 1,
+          "0x14017f72": 1,
+          "0x1401f4a3": 250
+        },
+        "gate_result_counts": {
+          "1": 250
+        },
+        "armed_restored": 9,
+        "cleanup": "CLEANED"
+      }
+    ],
+    "mapped_decode": {
+      "ranges": 9,
+      "instructions": 521,
+      "module_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+    },
+    "visual_checks": [
+      "downstream/screenshots/target-postclick-12s.png: gameplay/HUD/no panel",
+      "consumer/screenshots/target-postclick-12s.png: gameplay/HUD/no panel",
+      "queueclear-fixed/screenshots/target-postclick-12s.png: gameplay/HUD/no panel"
+    ],
+    "adapter_failure": "iteration943-queueclear nested AST substitution changed the startswith discriminator as well as replacement tuple, retaining the original10 sites. Its trace is dispatch/enqueue corroboration only, NOT causal reset evidence. Corrected direct AST assembly checks exact site tuple before launch and records actual9 sites. All failed-method artifacts retained. No gameplay-failure or negative-consumer claim from wrong-site run.",
+    "negative_control": "Actual queue gate and movement4 branch hit in same validated consumer, with all armed bytes restored; negative dedicated17 count scoped to these slices only."
+  },
+  "cleanup": {
+    "runs_cleaned": 4,
+    "armed_restored_sites": 40,
+    "debuggers_detached": 4,
+    "hkcu_restored": true,
+    "disposable_baseline_hashes_match": true,
+    "external_writes_reported_by_reset": false,
+    "remaining_processes": [],
+    "external_effects_limit": "Normal bounded Windows/DXWnd effects permitted; no Procmon capture, so incidental external OS/tool writes not exhaustively observed."
+  },
+  "limits": [
+    "No new production gameplay; no P382/P618 dialogue entry, quest/XP/equipment/transfer integration.",
+    "source5DC runtime producer and path-search result, geometry/occupancy/range semantics unresolved; no rule fabricated.",
+    "Existing normal startup Kotar visual control reused from942 rather than repeated.",
+    "Generic direct action17 helper is not queued17; historical868 route corrected in place."
+  ],
+  "artifacts": [
+    {
+      "path": "runs/iteration943-downstream/observe.py",
+      "bytes": 3208,
+      "sha256": "2460117ba7e095ec311095315f7d5087e64d9f2dc44de1e579de7fabcca5f706"
+    },
+    {
+      "path": "runs/iteration943-downstream/probe.py",
+      "bytes": 2256,
+      "sha256": "b26396dbb3765d2bcaea4707f0606c6dde5bf1f720ae8f7d8c4d76af6e470785"
+    },
+    {
+      "path": "runs/iteration943-downstream/plan.json",
+      "bytes": 527,
+      "sha256": "9c27a2c6a0aa8fe1b1f0bf15b6667a321c7446ad226b78141e46abca3e569641"
+    },
+    {
+      "path": "runs/iteration943-downstream/manifest.json",
+      "bytes": 391757,
+      "sha256": "aa479e484c7935d6253dec96197bffb697e947fc4e6b7213ab1f7ebebac0b690"
+    },
+    {
+      "path": "runs/iteration943-downstream/observation.json",
+      "bytes": 78521,
+      "sha256": "c5985cedcdb46f64d5b79a862997747afbcff30e0ff32131925bf3746ffab937"
+    },
+    {
+      "path": "runs/iteration943-downstream/probe.json",
+      "bytes": 3799,
+      "sha256": "767ef4f2f05bff9ede586f67a1744863da8b9b0777c29889d26e80a46f764f6f"
+    },
+    {
+      "path": "runs/iteration943-downstream/hits.jsonl",
+      "bytes": 65045,
+      "sha256": "8a66c647f1485968944ff954f46bd35d7d322ee0d29e6c9f522389f4fdc96ea1"
+    },
+    {
+      "path": "runs/iteration943-downstream/trace-summary.json",
+      "bytes": 15147,
+      "sha256": "3a16273a235dc0d5fdef2481a585b8273ffae0ad394e3fe2f59ca2b8f05dc0c5"
+    },
+    {
+      "path": "runs/iteration943-downstream/screenshots/target-preclick.png",
+      "bytes": 585543,
+      "sha256": "b37659384aaea9ff4517d4b80969f5dfd5047d8ebc2c3a48c3443bd0d886aad6"
+    },
+    {
+      "path": "runs/iteration943-downstream/screenshots/target-postclick-4s.png",
+      "bytes": 583778,
+      "sha256": "8ac506cf7ed06767ae8df6030247cafd4fcdbc8901655012cfc5caa3d2fcd925"
+    },
+    {
+      "path": "runs/iteration943-downstream/screenshots/target-postclick-12s.png",
+      "bytes": 583867,
+      "sha256": "3571106fcdb288da85281c1321a5c4e434758f3da30596757c12aeb92a56e1c1"
+    },
+    {
+      "path": "runs/iteration943-consumer/observe.py",
+      "bytes": 623,
+      "sha256": "261ebfa074611b10ca21deb2defa7127ee6bc6ff02f9edeba94e65a8f0fce2c3"
+    },
+    {
+      "path": "runs/iteration943-consumer/probe.py",
+      "bytes": 2260,
+      "sha256": "16ad52396cb16884cb73c994d730e89cbda966bd128464ada7302fd4f053585d"
+    },
+    {
+      "path": "runs/iteration943-consumer/plan.json",
+      "bytes": 527,
+      "sha256": "9c27a2c6a0aa8fe1b1f0bf15b6667a321c7446ad226b78141e46abca3e569641"
+    },
+    {
+      "path": "runs/iteration943-consumer/manifest.json",
+      "bytes": 391727,
+      "sha256": "0c16df2da0371d0bd2b212005ae39cd6a4f98d59435f172fcd4f83df6796dac0"
+    },
+    {
+      "path": "runs/iteration943-consumer/observation.json",
+      "bytes": 71754,
+      "sha256": "aaca6d2c3bae7cf9ad95fb726851cb240ccf54a77b15b8c00989e469a7c66dd8"
+    },
+    {
+      "path": "runs/iteration943-consumer/probe.json",
+      "bytes": 3826,
+      "sha256": "8720e829927ef6dec80b0cac3ab206f2baf61790465bd3ee24f9f668aa2f139b"
+    },
+    {
+      "path": "runs/iteration943-consumer/hits.jsonl",
+      "bytes": 1868982,
+      "sha256": "d58633249a3085f24c5e3d372de74a99a36cea2715f2fad1e2056b3d4ee290df"
+    },
+    {
+      "path": "runs/iteration943-consumer/trace-summary.json",
+      "bytes": 6288,
+      "sha256": "a0b0bd67b8f9c508102477964d0de65e2ed0b383405d2e31bc1f83aba627af43"
+    },
+    {
+      "path": "runs/iteration943-consumer/screenshots/target-preclick.png",
+      "bytes": 598538,
+      "sha256": "aaaf9c6067c1c32b8396a1f35713fe5d79a39b2368f12da2efeba5e97d38a2ae"
+    },
+    {
+      "path": "runs/iteration943-consumer/screenshots/target-postclick-4s.png",
+      "bytes": 599269,
+      "sha256": "0ee5abcb3407b63dc1f3b37996696406cb74ce6d16ef0d25ff1635f2ba26f9ca"
+    },
+    {
+      "path": "runs/iteration943-consumer/screenshots/target-postclick-12s.png",
+      "bytes": 596568,
+      "sha256": "15cb67ae9527ebc255f2175aa9d8823de4dc499e772ef45be14a827a43b2073d"
+    },
+    {
+      "path": "runs/iteration943-queueclear/observe.py",
+      "bytes": 558,
+      "sha256": "de184e7c37d2c84407bff4ab7690c6abfcc2975f52100e198b40d572701b369d"
+    },
+    {
+      "path": "runs/iteration943-queueclear/probe.py",
+      "bytes": 699,
+      "sha256": "2e937b92f6d32832a1d25f258b4377790fd429e9ae375529c3c6b16ad6f94a3c"
+    },
+    {
+      "path": "runs/iteration943-queueclear/plan.json",
+      "bytes": 527,
+      "sha256": "9c27a2c6a0aa8fe1b1f0bf15b6667a321c7446ad226b78141e46abca3e569641"
+    },
+    {
+      "path": "runs/iteration943-queueclear/manifest.json",
+      "bytes": 391758,
+      "sha256": "1fb34d06662c15f740baa107b3d61f669619b239d4366c3c0f3ca212faf2e7df"
+    },
+    {
+      "path": "runs/iteration943-queueclear/observation.json",
+      "bytes": 78626,
+      "sha256": "4d0b46738808c852043911d25b9a8288e498e9e2c412a15ce7d52bd4e12097fe"
+    },
+    {
+      "path": "runs/iteration943-queueclear/probe.json",
+      "bytes": 3800,
+      "sha256": "7efb575bbd048d5ba4d55d353311344508c5fdb8237ca6f3ea276a7d15dea871"
+    },
+    {
+      "path": "runs/iteration943-queueclear/hits.jsonl",
+      "bytes": 166121,
+      "sha256": "4d00ddea8bcaaa65675de8dc034e095b9c41d1d48930bad9282c7cebb805ee43"
+    },
+    {
+      "path": "runs/iteration943-queueclear/trace-summary.json",
+      "bytes": 28764,
+      "sha256": "8fe66696a63ae7d9e6d263a88059aa2c78df74c1fb7f47ee01af8f4089c39cf2"
+    },
+    {
+      "path": "runs/iteration943-queueclear/screenshots/target-preclick.png",
+      "bytes": 583456,
+      "sha256": "ae4413a4b43c6b255a1f48bbd2339653a6609ef2ffaf33420b0121b17eff5fee"
+    },
+    {
+      "path": "runs/iteration943-queueclear/screenshots/target-postclick-4s.png",
+      "bytes": 583649,
+      "sha256": "4e4afa7309cd94720bb8542af76cc5aeed515542c7a54c3c81e8eed046bcfa80"
+    },
+    {
+      "path": "runs/iteration943-queueclear/screenshots/target-postclick-12s.png",
+      "bytes": 586304,
+      "sha256": "52e52eb723717fbc3ebcad3a2d5ed01959c4af9d4d6cf4da4c96741719f56c70"
+    },
+    {
+      "path": "runs/iteration943-queueclear-fixed/observe.py",
+      "bytes": 564,
+      "sha256": "f8e4f86d9c83341d6e1cee4bfe70954d4920c6527e42ff958f72acab96517dfe"
+    },
+    {
+      "path": "runs/iteration943-queueclear-fixed/probe.py",
+      "bytes": 2202,
+      "sha256": "aedfd87dcc24be8af45a800531d390b37500925114870f14389a1473eb392cad"
+    },
+    {
+      "path": "runs/iteration943-queueclear-fixed/plan.json",
+      "bytes": 527,
+      "sha256": "9c27a2c6a0aa8fe1b1f0bf15b6667a321c7446ad226b78141e46abca3e569641"
+    },
+    {
+      "path": "runs/iteration943-queueclear-fixed/manifest.json",
+      "bytes": 391854,
+      "sha256": "8c4b30644bba30590c86f00142c5bd6139aca98e4152890f2190763b24c8f3cf"
+    },
+    {
+      "path": "runs/iteration943-queueclear-fixed/observation.json",
+      "bytes": 66469,
+      "sha256": "944a3d99e2ac3a525db3aefa3f0e6f978aad0e00efa6d6db32bf20fd6ab136fb"
+    },
+    {
+      "path": "runs/iteration943-queueclear-fixed/probe.json",
+      "bytes": 3689,
+      "sha256": "9eeff7fc894f585794e19d98902c27a819d994fc72af9c21bdbbedc631aacbd0"
+    },
+    {
+      "path": "runs/iteration943-queueclear-fixed/hits.jsonl",
+      "bytes": 2288881,
+      "sha256": "3ea7b159a6f94c218f949d55d8053e3a81cb91d0b195e6a42c309d626777ecd2"
+    },
+    {
+      "path": "runs/iteration943-queueclear-fixed/trace-summary.json",
+      "bytes": 59211,
+      "sha256": "30da406f5a4317fc372f95ded0f10c3f726b8afb395212241b36aa31459e767f"
+    },
+    {
+      "path": "runs/iteration943-queueclear-fixed/screenshots/target-preclick.png",
+      "bytes": 590091,
+      "sha256": "f0dda4247e50a72eb0962f29312f652b7ffa7001c8e5600bc407ccc1d83015c1"
+    },
+    {
+      "path": "runs/iteration943-queueclear-fixed/screenshots/target-postclick-4s.png",
+      "bytes": 591157,
+      "sha256": "d9e405e78d2f64378425bb451280cc0a351eeb5cd6ecadeb4da16b82f5a1601b"
+    },
+    {
+      "path": "runs/iteration943-queueclear-fixed/screenshots/target-postclick-12s.png",
+      "bytes": 591193,
+      "sha256": "5330f8cf18fb825fd666c66bf190fd5a4001a4799aaa8139c6b6cfddf807308d"
+    },
+    {
+      "path": "runs/iteration943-downstream/decode.py",
+      "bytes": 1358,
+      "sha256": "240540831fcc50314cf3186014ac5b1d13a4a2555a48d14f159ecdb9baba99bc"
+    },
+    {
+      "path": "runs/iteration943-downstream/mapped-consumer-disassembly.txt",
+      "bytes": 33214,
+      "sha256": "7f64176a736147f3638294e7ee413aafd4f27bcdb2e49ab926061f6292956644"
+    },
+    {
+      "path": "runs/iteration943-downstream/verify.py",
+      "bytes": 6068,
+      "sha256": "8a6307673c797b244223929c2f161280d5c8bcef2fcc884bdae2731e6b90f038"
+    },
+    {
+      "path": "runs/iteration943-queueclear-fixed/causal-proof.json",
+      "bytes": 849,
+      "sha256": "2a54ef5824b88d19cce2bc5ef4f66278d13fc08734d6cc95d83fea5a8de0af91"
+    }
+  ],
+  "derived_from": [
+    "evidence/product-iteration-942.json",
+    "evidence/product-iteration-941.json",
+    "evidence/product-iteration-813.json",
+    "evidence/product-iteration-868.json",
+    "evidence/native-server-full-disassembly-20260916.txt:39123-39388,40449-40483,30876-30892"
+  ],
+  "next": "Iteration944: Recover the actual producer of Hero+0x5DC=1 that cancels the admitted P618 interaction at1401857E. Reuse943 proven dispatch, mode0,2670=5/target2674=1, queued movement4 then0 then17 and exact reset read/write3/5->3/3; do not replay input/transport/enqueue or generic868 handler research. Target actual14020444/14010D38 path-search request/result and source+5B0..5DC,604..610,550/554/5D8, actor footprint/world occupancy; identify the failed predicate and native supported approach/range handling, not a longer wait or new cursor gesture. Static204A4 sets5DC before search and204EC clears on success; runtime writer/result not yet proven, so do not label failure as collision/unreachable or force flag0. Queue17 has dedicated1F6BC consumer and target12 can call4410C; generic17798->21BC8 is not queued17. Only after normal dialogue recover intelligence/provider28/allocation/notifications/complete quest effects before authored bow713+50 arrows integration. No captured actors/items/seeds, direct dialogue invocation, forced paths/fake stats/grants/XP. Preserve938 owner/ammo and all wear/stat/stack/travel/combat/Ivlis/persistence/art/identity and861 historical limits. Inputs immutable, disposable-only runtime, owned cleanup, unrelated work preserved. One coherent milestone then evidence/verification/scoped commit/update single NEXT and END; no /loop."
+}

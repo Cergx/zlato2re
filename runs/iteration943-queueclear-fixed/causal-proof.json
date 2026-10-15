@@ -1,0 +1,65 @@
+{
+  "reset_call": "0x1401857e",
+  "return_address": "0x14018583",
+  "flag_loaded_from_source_plus5dc": 1,
+  "before": {
+    "read": 3,
+    "write": 5,
+    "current": [
+      4,
+      4,
+      276,
+      114
+    ],
+    "owner": "0x10450738",
+    "pending": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        17,
+        0,
+        0
+      ]
+    ]
+  },
+  "after": {
+    "read": 3,
+    "write": 3,
+    "current": [
+      0,
+      4,
+      276,
+      114
+    ],
+    "owner": "0x10450738",
+    "pending": []
+  },
+  "observed_readiness_gate_calls": 250,
+  "source_action_dispatches": [
+    [
+      4,
+      286,
+      95
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      4,
+      276,
+      114
+    ],
+    [
+      0,
+      0,
+      0
+    ]
+  ]
+}
