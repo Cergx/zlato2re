@@ -1,0 +1,724 @@
+{
+  "status": "PASS",
+  "scope": "Exact packaged graph and strict evaluator conditional grant slice only; declared LastPhrase49/LastAnswer2068 is a diagnostic, not native admission or a restored playable scene. No item commands applied to port state.",
+  "resources": {
+    "warehouse": {
+      "path": "scripts\\dialogs\\l1_1\\l1.p618_svet_1zav.d618.age.cs",
+      "sha256": "fb07b00fe4d6612213a4385815ca624901654764887d6db9b446cad05da9f598",
+      "nodes": 523,
+      "exact_closure": true
+    },
+    "leader": {
+      "path": "scripts\\dialogs\\l1_1\\l1_2.p382_weaponary_leader.d382.age.cs",
+      "sha256": "21521f69cedec1a7611e5acc0d92a58c1212852bb886d57ab6a65c4b815b7353",
+      "nodes": 474,
+      "exact_closure": true
+    },
+    "kotar": {
+      "path": "scripts\\dialogs\\l1_1\\l1_3.p1_kotar.d1.age.cs",
+      "sha256": "41537755168509997edd337e55e6b5dbb8c55559f1cf88e883e6c4d5711ce2d0",
+      "nodes": 1154,
+      "exact_closure": true
+    }
+  },
+  "conditional_input": {
+    "LastPhrase": 49,
+    "LastAnswer": 2068,
+    "L1_Svetlograd_n1_GetWeapon": 0
+  },
+  "conditional_output": {
+    "phrase_key": 2117,
+    "reply_keys": [
+      2075
+    ],
+    "state": {
+      "LastPhrase": 49,
+      "LastAnswer": 2068,
+      "L1_Svetlograd_n1_GetWeapon": 0
+    },
+    "audio_commands": [],
+    "state_writes": [],
+    "deferred_commands": [],
+    "item_commands": [
+      {
+        "command_id": 83886084,
+        "person": "Hero",
+        "reference": "BOW_1_01_1",
+        "amount": 1
+      },
+      {
+        "command_id": 83886084,
+        "person": "Hero",
+        "reference": "ARW_1_0_2",
+        "amount": 50
+      }
+    ],
+    "close_requested": false,
+    "visited_nodes": 80
+  },
+  "wrong_answer_control": {
+    "rejected": "path produced neither D_Say nor close request"
+  },
+  "unsupported_entry_and_completion": {
+    "warehouse_initial": "unsupported call result target 'item'",
+    "warehouse_completion": "unsupported state write 'L1_Svetlograd_n1_GetWeapon'",
+    "leader_initial": "unsupported call result target 'intel'"
+  },
+  "templates": {
+    "BOW_1_01_1": {
+      "reference": 713,
+      "prefix": [
+        3,
+        149,
+        1
+      ],
+      "sha256": "8a71b0ba1bf099229a7cf324b31e0f19f5b47e6e81c2c5ba5aabf5521476b972"
+    },
+    "ARW_1_0_2": {
+      "reference": 919,
+      "prefix": [
+        10,
+        3221225752,
+        50
+      ],
+      "sha256": "a1e77adbb8ee09bb49d59a4014c9f5759af25d562490774dd03ff6553299b817"
+    },
+    "QST_1_0_1": {
+      "reference": 971,
+      "prefix": [
+        25,
+        2147483688,
+        1
+      ],
+      "sha256": "b07897540dade0d527002738ca2dd0c70b4f69332ae5b07f894b85a956a7b3d0"
+    }
+  },
+  "selected_nodes": {
+    "warehouse": {
+      "26": {
+        "tag": 7,
+        "dword": {
+          "0x10": [
+            "node",
+            27
+          ],
+          "0x14": [
+            "node",
+            28
+          ],
+          "0xc": [
+            "node",
+            369
+          ],
+          "0x8": [
+            "node",
+            29
+          ]
+        },
+        "f64": null,
+        "s": null
+      },
+      "27": {
+        "tag": 23,
+        "dword": {
+          "0x48": 11
+        },
+        "f64": null,
+        "s": "LastPhrase"
+      },
+      "28": {
+        "tag": 24,
+        "dword": {},
+        "f64": 49.0,
+        "s": null
+      },
+      "370": {
+        "tag": 7,
+        "dword": {
+          "0x10": [
+            "node",
+            371
+          ],
+          "0x14": [
+            "node",
+            372
+          ],
+          "0xc": [
+            "node",
+            375
+          ],
+          "0x8": [
+            "node",
+            373
+          ]
+        },
+        "f64": null,
+        "s": null
+      },
+      "371": {
+        "tag": 23,
+        "dword": {
+          "0x48": 11
+        },
+        "f64": null,
+        "s": "LastAnswer"
+      },
+      "372": {
+        "tag": 24,
+        "dword": {},
+        "f64": 2068.0,
+        "s": null
+      },
+      "376": {
+        "tag": 50,
+        "dword": {
+          "0x10": [
+            "node",
+            377
+          ],
+          "0x14": [
+            "node",
+            378
+          ],
+          "0xc": [
+            "node",
+            380
+          ],
+          "0x8": [
+            "node",
+            380
+          ]
+        },
+        "f64": null,
+        "s": null
+      },
+      "378": {
+        "tag": 48,
+        "dword": {
+          "0xc": 0,
+          "0x8": 0,
+          "0x18": [
+            "node",
+            379
+          ]
+        },
+        "f64": 16777220.0,
+        "s": null
+      },
+      "379": {
+        "tag": 24,
+        "dword": {},
+        "f64": 2117.0,
+        "s": null
+      },
+      "380": {
+        "tag": 50,
+        "dword": {
+          "0x10": [
+            "node",
+            381
+          ],
+          "0x14": [
+            "node",
+            382
+          ],
+          "0xc": [
+            "node",
+            386
+          ],
+          "0x8": [
+            "node",
+            386
+          ]
+        },
+        "f64": null,
+        "s": null
+      },
+      "382": {
+        "tag": 48,
+        "dword": {
+          "0xc": 0,
+          "0x8": 0,
+          "0x18": [
+            "node",
+            383
+          ],
+          "0x1c": [
+            "node",
+            384
+          ],
+          "0x20": [
+            "node",
+            385
+          ]
+        },
+        "f64": 83886084.0,
+        "s": null
+      },
+      "386": {
+        "tag": 50,
+        "dword": {
+          "0x10": [
+            "node",
+            387
+          ],
+          "0x14": [
+            "node",
+            388
+          ],
+          "0xc": [
+            "node",
+            392
+          ],
+          "0x8": [
+            "node",
+            392
+          ]
+        },
+        "f64": null,
+        "s": null
+      },
+      "388": {
+        "tag": 48,
+        "dword": {
+          "0xc": 0,
+          "0x8": 0,
+          "0x18": [
+            "node",
+            389
+          ],
+          "0x1c": [
+            "node",
+            390
+          ],
+          "0x20": [
+            "node",
+            391
+          ]
+        },
+        "f64": 83886084.0,
+        "s": null
+      },
+      "392": {
+        "tag": 50,
+        "dword": {
+          "0x10": [
+            "node",
+            393
+          ],
+          "0x14": [
+            "node",
+            394
+          ],
+          "0xc": [
+            "node",
+            374
+          ],
+          "0x8": [
+            "node",
+            374
+          ]
+        },
+        "f64": null,
+        "s": null
+      },
+      "394": {
+        "tag": 48,
+        "dword": {
+          "0xc": 0,
+          "0x8": 0,
+          "0x18": [
+            "node",
+            395
+          ]
+        },
+        "f64": 16777222.0,
+        "s": null
+      },
+      "395": {
+        "tag": 24,
+        "dword": {},
+        "f64": 2075.0,
+        "s": null
+      },
+      "481": {
+        "tag": 48,
+        "dword": {
+          "0xc": 0,
+          "0x8": 0,
+          "0x18": [
+            "node",
+            482
+          ]
+        },
+        "f64": 16777220.0,
+        "s": null
+      },
+      "485": {
+        "tag": 48,
+        "dword": {
+          "0xc": 0,
+          "0x8": 0,
+          "0x18": [
+            "node",
+            486
+          ],
+          "0x1c": [
+            "node",
+            487
+          ]
+        },
+        "f64": 83886080.0,
+        "s": null
+      },
+      "490": {
+        "tag": 48,
+        "dword": {
+          "0xc": 0,
+          "0x8": 0,
+          "0x18": [
+            "node",
+            491
+          ],
+          "0x1c": [
+            "node",
+            492
+          ]
+        },
+        "f64": 67108864.0,
+        "s": null
+      },
+      "493": {
+        "tag": 11,
+        "dword": {
+          "0x10": [
+            "node",
+            494
+          ],
+          "0x14": [
+            "node",
+            495
+          ],
+          "0xc": [
+            "node",
+            518
+          ],
+          "0x8": [
+            "node",
+            496
+          ]
+        },
+        "f64": null,
+        "s": null
+      },
+      "498": {
+        "tag": 11,
+        "dword": {
+          "0x10": [
+            "node",
+            499
+          ],
+          "0x14": [
+            "node",
+            500
+          ],
+          "0xc": [
+            "node",
+            513
+          ],
+          "0x8": [
+            "node",
+            501
+          ]
+        },
+        "f64": null,
+        "s": null
+      },
+      "503": {
+        "tag": 7,
+        "dword": {
+          "0x10": [
+            "node",
+            504
+          ],
+          "0x14": [
+            "node",
+            505
+          ],
+          "0xc": [
+            "node",
+            508
+          ],
+          "0x8": [
+            "node",
+            506
+          ]
+        },
+        "f64": null,
+        "s": null
+      }
+    },
+    "leader": {
+      "148": {
+        "tag": 50,
+        "dword": {
+          "0x10": [
+            "node",
+            149
+          ],
+          "0x14": [
+            "node",
+            150
+          ],
+          "0xc": [
+            "node",
+            151
+          ],
+          "0x8": [
+            "node",
+            151
+          ]
+        },
+        "f64": null,
+        "s": null
+      },
+      "149": {
+        "tag": 23,
+        "dword": {
+          "0x48": 27
+        },
+        "f64": null,
+        "s": "L1_Svetlograd_n1_GetWeapon"
+      },
+      "150": {
+        "tag": 24,
+        "dword": {},
+        "f64": 3.0,
+        "s": null
+      },
+      "153": {
+        "tag": 48,
+        "dword": {
+          "0xc": 0,
+          "0x8": 0,
+          "0x18": [
+            "node",
+            154
+          ],
+          "0x1c": [
+            "node",
+            155
+          ]
+        },
+        "f64": 117440515.0,
+        "s": null
+      },
+      "158": {
+        "tag": 48,
+        "dword": {
+          "0xc": 0,
+          "0x8": 0,
+          "0x18": [
+            "node",
+            159
+          ],
+          "0x1c": [
+            "node",
+            160
+          ]
+        },
+        "f64": 117440513.0,
+        "s": null
+      },
+      "163": {
+        "tag": 48,
+        "dword": {
+          "0xc": 0,
+          "0x8": 0,
+          "0x18": [
+            "node",
+            164
+          ],
+          "0x1c": [
+            "node",
+            165
+          ],
+          "0x20": [
+            "node",
+            166
+          ],
+          "0x24": [
+            "node",
+            167
+          ]
+        },
+        "f64": 83886081.0,
+        "s": null
+      },
+      "164": {
+        "tag": 22,
+        "dword": {
+          "0x48": 5
+        },
+        "f64": null,
+        "s": "Hero"
+      },
+      "165": {
+        "tag": 22,
+        "dword": {
+          "0x48": 18
+        },
+        "f64": null,
+        "s": "L1.P618_Svet_1Zav"
+      },
+      "166": {
+        "tag": 22,
+        "dword": {
+          "0x48": 10
+        },
+        "f64": null,
+        "s": "QST_1_0_1"
+      },
+      "167": {
+        "tag": 24,
+        "dword": {},
+        "f64": 1.0,
+        "s": null
+      },
+      "183": {
+        "tag": 50,
+        "dword": {
+          "0x10": [
+            "node",
+            184
+          ],
+          "0x14": [
+            "node",
+            185
+          ],
+          "0xc": [
+            "node",
+            186
+          ],
+          "0x8": [
+            "node",
+            186
+          ]
+        },
+        "f64": null,
+        "s": null
+      },
+      "184": {
+        "tag": 23,
+        "dword": {
+          "0x48": 27
+        },
+        "f64": null,
+        "s": "L1_Svetlograd_n1_GetWeapon"
+      },
+      "185": {
+        "tag": 24,
+        "dword": {},
+        "f64": 3.0,
+        "s": null
+      },
+      "188": {
+        "tag": 48,
+        "dword": {
+          "0xc": 0,
+          "0x8": 0,
+          "0x18": [
+            "node",
+            189
+          ],
+          "0x1c": [
+            "node",
+            190
+          ]
+        },
+        "f64": 117440515.0,
+        "s": null
+      },
+      "193": {
+        "tag": 48,
+        "dword": {
+          "0xc": 0,
+          "0x8": 0,
+          "0x18": [
+            "node",
+            194
+          ],
+          "0x1c": [
+            "node",
+            195
+          ]
+        },
+        "f64": 117440513.0,
+        "s": null
+      },
+      "198": {
+        "tag": 48,
+        "dword": {
+          "0xc": 0,
+          "0x8": 0,
+          "0x18": [
+            "node",
+            199
+          ],
+          "0x1c": [
+            "node",
+            200
+          ],
+          "0x20": [
+            "node",
+            201
+          ],
+          "0x24": [
+            "node",
+            202
+          ]
+        },
+        "f64": 83886081.0,
+        "s": null
+      },
+      "199": {
+        "tag": 22,
+        "dword": {
+          "0x48": 5
+        },
+        "f64": null,
+        "s": "Hero"
+      },
+      "200": {
+        "tag": 22,
+        "dword": {
+          "0x48": 18
+        },
+        "f64": null,
+        "s": "L1.P618_Svet_1Zav"
+      },
+      "201": {
+        "tag": 22,
+        "dword": {
+          "0x48": 10
+        },
+        "f64": null,
+        "s": "QST_1_0_1"
+      },
+      "202": {
+        "tag": 24,
+        "dword": {},
+        "f64": 1.0,
+        "s": null
+      }
+    }
+  },
+  "remaining_contracts": [
+    "Actual actor/dialogue admission to P382/P618",
+    "Receiving semantics of05000000 item query and04000000 characteristic query for these paths",
+    "Full terminal GetWeapon write, quest stage/complete,04000005 effect and close",
+    "Native creation/insertion for eligible weapon plus50-arrow stack",
+    "Session actor/owner/travel continuity"
+  ],
+  "no_production_changes": true
+}

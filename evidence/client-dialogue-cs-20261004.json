@@ -16583,5 +16583,370 @@
       "runs/iteration938-equip-central/run-manifest.json": "40e89999f1142bf747d02560205d6b0deb4ae01cb7736e5f091d82f4015f44af",
       "runs/iteration938-equip-central/query-console.log": "2cf201d60dc5b66bcd58a92075088ad30cf6fb4836bf96c2bd5efcb706490e34"
     }
+  },
+  "NATIVE_ITERATION939_FRESH_DESCRIPTOR_CONSUMER_AND_AUTHORED_BOW_SOURCE": {
+    "iteration": 939,
+    "status": "RESEARCH_ONLY_DIRECT_FRESH_PRODUCER_HYPOTHESIS_REFUTED_AND_AUTHORED_BOW_ROUTE_NARROWED",
+    "new_executable_gameplay_behavior": false,
+    "production_files_changed": [],
+    "missing_gameplay_contract": "A legitimate eligible item producer feeding the calculated session, without injecting the native slot5 bow or inventing an equipment owner.",
+    "why_this_method": "Reuse921 fresh initializer and770 empty-owner factory facts; execute its actual16C24->499AC subordinate on empty and occupied owners to distinguish item creation from descriptor consumption. Once that direct producer hypothesis is refuted, pivot to the authored GetWeapon/P382/P618 route, using the existing strict evaluator and exact resources rather than repeating native hover probes.",
+    "derived_from": [
+      "evidence/product-iteration-770.json",
+      "evidence/product-iteration-921.json",
+      "evidence/product-iteration-922.json",
+      "evidence/product-iteration-938.json",
+      "runs/iteration939-producer-contract/verify_fresh_consumer.py",
+      "runs/iteration939-producer-contract/fresh-consumer.json",
+      "runs/iteration939-producer-contract/verify_authored_route.py",
+      "runs/iteration939-producer-contract/authored-route.json",
+      "runs/iteration939-fresh-owner-consumer/run-manifest.json",
+      "runs/iteration939-fresh-owner-consumer/query-console.log"
+    ],
+    "proven_static": [
+      "Retained14018990 fresh branch allocates owner to actor+109C then calls14016C24. Already-proven hero_items money producer at actor+10 is reused, not rediscovered.",
+      "14016C24 reads actor+109C through140499AC, then calls external provider slot+C with two6-word descriptors and actor destinations+8/+6B0; returned handle is stored at actor+5E0. It is not a direct item grant/create call.",
+      "140499AC resolves existing owner and occupied current items, initializes descriptor entries toFFFFFFFF and copies item+A8 references selected by flag maskFFF000. Full body996 bytes in the retained query; direct native source does not create items. External provider side effects and full fresh-world initialization are not refuted by this experiment."
+    ],
+    "native_byte_execution": {
+      "status": "PASS",
+      "hypothesis_refuted": "Fresh initializer subordinate14016C24 creates or grants starting equipment. It instead consumes the owner109C through140499AC and passes two6-word descriptors to appearance providers.",
+      "scope": "Exactly14016C24 and actual downstream499AC with real registry lookup. Declared external descriptor/appearance providers return controlled handles. Not whole fresh-world initialization, actor stat formulas or runtime call causality.",
+      "module_sha256": [
+        "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+        "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+      ],
+      "cases": [
+        {
+          "input_owner": 77,
+          "owner_items": [],
+          "calls": [
+            {
+              "role": "descriptor-provider",
+              "words": [
+                4294967295,
+                4294967295,
+                4294967295,
+                4294967295,
+                4294967295,
+                4294967295
+              ]
+            },
+            {
+              "role": "descriptor-provider",
+              "words": [
+                4294967295,
+                4294967295,
+                4294967295,
+                4294967295,
+                4294967295,
+                4294967295
+              ]
+            },
+            {
+              "role": "appearance-provider",
+              "words": [
+                4660,
+                4294967295,
+                4294967295,
+                4294967295,
+                4294967295,
+                4294967295
+              ],
+              "target_offset": 8
+            },
+            {
+              "role": "appearance-provider",
+              "words": [
+                4660,
+                4294967295,
+                4294967295,
+                4294967295,
+                4294967295,
+                4294967295
+              ],
+              "target_offset": 1712
+            }
+          ],
+          "owner_item_state_unchanged": true,
+          "entries": {
+            "0x14016c24": 1,
+            "0x140499ac": 1,
+            "0x1404bf8c": 1,
+            "0x14004f14": 1
+          },
+          "instructions": 469
+        },
+        {
+          "input_owner": 68,
+          "owner_items": [
+            1,
+            2
+          ],
+          "calls": [
+            {
+              "role": "descriptor-provider",
+              "words": [
+                4294967295,
+                713,
+                4294967295,
+                4294967295,
+                4294967295,
+                4294967295
+              ]
+            },
+            {
+              "role": "descriptor-provider",
+              "words": [
+                4294967295,
+                4294967295,
+                4294967295,
+                4294967295,
+                4294967295,
+                4294967295
+              ]
+            },
+            {
+              "role": "appearance-provider",
+              "words": [
+                4660,
+                713,
+                4294967295,
+                4294967295,
+                4294967295,
+                4294967295
+              ],
+              "target_offset": 8
+            },
+            {
+              "role": "appearance-provider",
+              "words": [
+                4660,
+                4294967295,
+                4294967295,
+                4294967295,
+                4294967295,
+                4294967295
+              ],
+              "target_offset": 1712
+            }
+          ],
+          "owner_item_state_unchanged": true,
+          "entries": {
+            "0x14016c24": 1,
+            "0x140499ac": 1,
+            "0x1404bf8c": 1,
+            "0x14004f14": 1
+          },
+          "instructions": 571
+        },
+        {
+          "input_owner": 67,
+          "owner_items": [
+            3
+          ],
+          "calls": [
+            {
+              "role": "descriptor-provider",
+              "words": [
+                4294967295,
+                4294967295,
+                4294967295,
+                4294967295,
+                4294967295,
+                4294967295
+              ]
+            },
+            {
+              "role": "descriptor-provider",
+              "words": [
+                4294967295,
+                4294967295,
+                4294967295,
+                4294967295,
+                4294967295,
+                4294967295
+              ]
+            },
+            {
+              "role": "appearance-provider",
+              "words": [
+                4660,
+                4294967295,
+                4294967295,
+                4294967295,
+                4294967295,
+                4294967295
+              ],
+              "target_offset": 8
+            },
+            {
+              "role": "appearance-provider",
+              "words": [
+                4660,
+                4294967295,
+                4294967295,
+                4294967295,
+                4294967295,
+                4294967295
+              ],
+              "target_offset": 1712
+            }
+          ],
+          "owner_item_state_unchanged": true,
+          "entries": {
+            "0x14016c24": 1,
+            "0x140499ac": 1,
+            "0x1404bf8c": 1,
+            "0x14004f14": 1
+          },
+          "instructions": 510
+        }
+      ],
+      "declared_boundaries": {
+        "140891BC+88/vslot0": "Record6-word descriptor; return1234",
+        "140891BC+98/vslot0C": "Record descriptor and destination8/6B0; return5678 without writing modeled item state"
+      },
+      "cleanup": {
+        "live_processes_started": 0,
+        "instrumentation": false
+      },
+      "harness_sha256": "bbed18061563433535bd23a60f9260518ce96e734a765308c24d5b5cdf24dc51"
+    },
+    "authored_pivot": {
+      "resources": {
+        "warehouse": {
+          "path": "scripts\\dialogs\\l1_1\\l1.p618_svet_1zav.d618.age.cs",
+          "sha256": "fb07b00fe4d6612213a4385815ca624901654764887d6db9b446cad05da9f598",
+          "nodes": 523,
+          "exact_closure": true
+        },
+        "leader": {
+          "path": "scripts\\dialogs\\l1_1\\l1_2.p382_weaponary_leader.d382.age.cs",
+          "sha256": "21521f69cedec1a7611e5acc0d92a58c1212852bb886d57ab6a65c4b815b7353",
+          "nodes": 474,
+          "exact_closure": true
+        },
+        "kotar": {
+          "path": "scripts\\dialogs\\l1_1\\l1_3.p1_kotar.d1.age.cs",
+          "sha256": "41537755168509997edd337e55e6b5dbb8c55559f1cf88e883e6c4d5711ce2d0",
+          "nodes": 1154,
+          "exact_closure": true
+        }
+      },
+      "independent_extractor_control": "P382 andP618 exact payloads byte-equal corpus/dialogs-base/l1_1 independent BurutPak extraction.",
+      "conditional_input": {
+        "LastPhrase": 49,
+        "LastAnswer": 2068,
+        "L1_Svetlograd_n1_GetWeapon": 0
+      },
+      "conditional_output": {
+        "phrase_key": 2117,
+        "reply_keys": [
+          2075
+        ],
+        "state": {
+          "LastPhrase": 49,
+          "LastAnswer": 2068,
+          "L1_Svetlograd_n1_GetWeapon": 0
+        },
+        "audio_commands": [],
+        "state_writes": [],
+        "deferred_commands": [],
+        "item_commands": [
+          {
+            "command_id": 83886084,
+            "person": "Hero",
+            "reference": "BOW_1_01_1",
+            "amount": 1
+          },
+          {
+            "command_id": 83886084,
+            "person": "Hero",
+            "reference": "ARW_1_0_2",
+            "amount": 50
+          }
+        ],
+        "close_requested": false,
+        "visited_nodes": 80
+      },
+      "templates": {
+        "BOW_1_01_1": {
+          "reference": 713,
+          "prefix": [
+            3,
+            149,
+            1
+          ],
+          "sha256": "8a71b0ba1bf099229a7cf324b31e0f19f5b47e6e81c2c5ba5aabf5521476b972"
+        },
+        "ARW_1_0_2": {
+          "reference": 919,
+          "prefix": [
+            10,
+            3221225752,
+            50
+          ],
+          "sha256": "a1e77adbb8ee09bb49d59a4014c9f5759af25d562490774dd03ff6553299b817"
+        },
+        "QST_1_0_1": {
+          "reference": 971,
+          "prefix": [
+            25,
+            2147483688,
+            1
+          ],
+          "sha256": "b07897540dade0d527002738ca2dd0c70b4f69332ae5b07f894b85a956a7b3d0"
+        }
+      },
+      "scope": "Conditional packaged graph computation only, not observed native admission, whole dialogue execution or port grant application. No LastPhrase/LastAnswer checkpoint is injected into playable state.",
+      "new_link": "P618 LastPhrase49 / reply2068 selects D_Say2117, RS_PersonAddItem(Hero,BOW_1_01_1,1), RS_PersonAddItem(Hero,ARW_1_0_2,50), D_Answer2075. Bow resolves713/kind3/cap1 and arrows cap50. This is a real authored grant source, not a saved-item bootstrap.",
+      "entry_and_completion_blockers": {
+        "warehouse_initial": "unsupported call result target 'item'",
+        "warehouse_completion": "unsupported state write 'L1_Svetlograd_n1_GetWeapon'",
+        "leader_initial": "unsupported call result target 'intel'"
+      },
+      "handoff_resource_facts": "P382 has GetWeapon state writes and05000001(Hero,L1.P618_Svet_1Zav,QST_1_0_1,1) calls at163/198; unsupported command name/semantics are not guessed. P618 initial page computes05000000(Hero,QST_1_0_1) into local item and04000000(Hero,INTELLIGENCE) into intel before branch selection. Its grant completion also requires GetWeapon write, quest effects,04000005(40) and calculated close.",
+      "wrong_answer_control": {
+        "rejected": "path produced neither D_Say nor close request"
+      }
+    },
+    "closed_route": "CLOSED: treating the direct fresh initializer subordinate14016C24 as an eligible-item producer. This does not prove the whole startup has no weapons, characterize external provider side effects, or refute later authored grants.",
+    "integration_decision": "No production change: currently reachable calculated money/bracelet remain ineligible. P618 has a concrete conditional grant but initial reads, native actor/dialogue admission and full terminal effects remain unimplemented. A manual reward button, seeded dialogue context, detached constructor API or captured bow would not restore gameplay.",
+    "diagnostic_corrections": [
+      "Exploratory wrong-shape tag21/dword3C command scan returned0; discarded, not recorded as a negative. Existing evaluator shows commands are tag48/f64; actual Kotar grant positive control fires.",
+      "Wrong-answer0 yields strict no-page rejection, not an empty successful page; diagnostic records the exception."
+    ],
+    "query": {
+      "path": "runs/iteration939-fresh-owner-consumer/run-manifest.json",
+      "address": "0x140499AC",
+      "exit": 0,
+      "output_bytes": 34575,
+      "verifier": true,
+      "content_unchanged": true,
+      "cleanup_verified": true
+    },
+    "verification_commands": [
+      "python runs/iteration939-producer-contract/verify_fresh_consumer.py",
+      "python runs/iteration939-producer-contract/verify_authored_route.py"
+    ],
+    "cleanup": {
+      "process_inventory_positive_control": "Current Python PID present",
+      "remaining_game_dxwnd": [],
+      "live_game_input_debugger_started": false,
+      "live_memory_patches": false,
+      "query_copy_cleanup_verified": true,
+      "protected_input_writes": false,
+      "protected_roots_rehashed": false
+    },
+    "next_step": "Iteration940: pursue the concrete P382/P618 authored weapon acquisition end-to-end, not another fresh-owner inventory census. Recover missing item-count/characteristic and command05000001 handoff semantics plus native actor admission; integrate only the reachable calculated route with full grant/completion effects. No fake manually admitted NPC or dialogue checkpoint.",
+    "artifact_sha256": {
+      "runs/iteration939-producer-contract/verify_fresh_consumer.py": "367b450ded30356f21201e195e660fd8de14b1b9c873e7ac203bafefca6c1b13",
+      "runs/iteration939-producer-contract/fresh-consumer.json": "b92ea972923ce36f955b81825e8cbe6ec1783e19c2195babbb9d8203c930d813",
+      "runs/iteration939-producer-contract/verify_authored_route.py": "0e0673c145be29f081df45d4341bfa1f65cfd9545e7204f8e2ad2b35d905f16a",
+      "runs/iteration939-producer-contract/authored-route.json": "815b3b1dda76451b03e7f3c1dba9126ae64ac68250619fedf726c3926c843c76",
+      "runs/iteration939-fresh-owner-consumer/run-manifest.json": "cf4a226d5ef0266046028443ea87268cac9ef4cab83187b2a459b6b59bc5b41f",
+      "runs/iteration939-fresh-owner-consumer/query-console.log": "5bbf6ad1b67d3b084669ddbab78f44f995334c037650c77747c82a394ce13212"
+    }
   }
 }

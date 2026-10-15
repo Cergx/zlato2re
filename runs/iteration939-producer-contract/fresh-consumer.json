@@ -1,0 +1,205 @@
+{
+  "status": "PASS",
+  "hypothesis_refuted": "Fresh initializer subordinate14016C24 creates or grants starting equipment. It instead consumes the owner109C through140499AC and passes two6-word descriptors to appearance providers.",
+  "scope": "Exactly14016C24 and actual downstream499AC with real registry lookup. Declared external descriptor/appearance providers return controlled handles. Not whole fresh-world initialization, actor stat formulas or runtime call causality.",
+  "module_sha256": [
+    "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+    "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+  ],
+  "cases": [
+    {
+      "input_owner": 77,
+      "owner_items": [],
+      "calls": [
+        {
+          "role": "descriptor-provider",
+          "words": [
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295
+          ]
+        },
+        {
+          "role": "descriptor-provider",
+          "words": [
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295
+          ]
+        },
+        {
+          "role": "appearance-provider",
+          "words": [
+            4660,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295
+          ],
+          "target_offset": 8
+        },
+        {
+          "role": "appearance-provider",
+          "words": [
+            4660,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295
+          ],
+          "target_offset": 1712
+        }
+      ],
+      "owner_item_state_unchanged": true,
+      "entries": {
+        "0x14016c24": 1,
+        "0x140499ac": 1,
+        "0x1404bf8c": 1,
+        "0x14004f14": 1
+      },
+      "instructions": 469
+    },
+    {
+      "input_owner": 68,
+      "owner_items": [
+        1,
+        2
+      ],
+      "calls": [
+        {
+          "role": "descriptor-provider",
+          "words": [
+            4294967295,
+            713,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295
+          ]
+        },
+        {
+          "role": "descriptor-provider",
+          "words": [
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295
+          ]
+        },
+        {
+          "role": "appearance-provider",
+          "words": [
+            4660,
+            713,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295
+          ],
+          "target_offset": 8
+        },
+        {
+          "role": "appearance-provider",
+          "words": [
+            4660,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295
+          ],
+          "target_offset": 1712
+        }
+      ],
+      "owner_item_state_unchanged": true,
+      "entries": {
+        "0x14016c24": 1,
+        "0x140499ac": 1,
+        "0x1404bf8c": 1,
+        "0x14004f14": 1
+      },
+      "instructions": 571
+    },
+    {
+      "input_owner": 67,
+      "owner_items": [
+        3
+      ],
+      "calls": [
+        {
+          "role": "descriptor-provider",
+          "words": [
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295
+          ]
+        },
+        {
+          "role": "descriptor-provider",
+          "words": [
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295
+          ]
+        },
+        {
+          "role": "appearance-provider",
+          "words": [
+            4660,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295
+          ],
+          "target_offset": 8
+        },
+        {
+          "role": "appearance-provider",
+          "words": [
+            4660,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295
+          ],
+          "target_offset": 1712
+        }
+      ],
+      "owner_item_state_unchanged": true,
+      "entries": {
+        "0x14016c24": 1,
+        "0x140499ac": 1,
+        "0x1404bf8c": 1,
+        "0x14004f14": 1
+      },
+      "instructions": 510
+    }
+  ],
+  "declared_boundaries": {
+    "140891BC+88/vslot0": "Record6-word descriptor; return1234",
+    "140891BC+98/vslot0C": "Record descriptor and destination8/6B0; return5678 without writing modeled item state"
+  },
+  "cleanup": {
+    "live_processes_started": 0,
+    "instrumentation": false
+  },
+  "harness_sha256": "bbed18061563433535bd23a60f9260518ce96e734a765308c24d5b5cdf24dc51"
+}
