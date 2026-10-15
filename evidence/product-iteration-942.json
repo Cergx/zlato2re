@@ -1,0 +1,839 @@
+{
+  "iteration": 942,
+  "status": "PROVEN_RUNTIME_P618_KIND2_TO_ACTOR_VIRTUAL_ENTRY",
+  "named_missing_contract": "Live P618 input producer -> actual host entry/source -> Server selector2 -> exact actor virtual entry",
+  "completion_boundary": "B: input/transport/selected-source failure hypothesis decisively refuted by live kind2 source22/target5 dispatch; bounded validated gesture pivot identifies downstream actor-virtual/action completion as the next route. Not a new port gameplay feature.",
+  "production_changes": false,
+  "new_playable_behavior": false,
+  "contract": {
+    "identity": {
+      "source": {
+        "slot": 22,
+        "pointer": "0x10450738",
+        "actor_key": 22,
+        "flags_raw": 66,
+        "event_receiver_plus_0x69c_raw_dwords": [
+          33686018,
+          33686018,
+          33686018,
+          33686018,
+          33686018
+        ],
+        "current_LIFE_plus_0x14fc": 21,
+        "exact_name_cp1251": "Hero",
+        "action_plus168_raw": 0
+      },
+      "target": {
+        "server": {
+          "slot": 5,
+          "pointer": "0x10af5150",
+          "actor_key": 5,
+          "flags_raw": 66,
+          "event_receiver_plus_0x69c_raw_dwords": [
+            1716142736,
+            3789737322,
+            2389298901,
+            67372120,
+            67372036
+          ],
+          "current_LIFE_plus_0x14fc": 59,
+          "exact_name_cp1251": "L1.P618_Svet_1Zav",
+          "action_plus168_raw": 0
+        },
+        "client": {
+          "slot": 5,
+          "entity_id": 5,
+          "pointer": "0x1118d4e0",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 264,
+          "flags_raw": 66,
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Заведующий складом"
+        }
+      }
+    },
+    "trajectory_result": {
+      "phase": "P618-click",
+      "descriptor": [
+        1,
+        3346,
+        1147,
+        0
+      ],
+      "owner_hit_at_emission": 0,
+      "classification": "kind1 ground coordinates, not kind2 actor interaction",
+      "limit": "Camera shift observed in screenshots; its exact cause and historical940 failure cause are UNKNOWN. Not a controlled causal camera ablation."
+    },
+    "settled_result": {
+      "delivery": {
+        "key": "SETTLED_HOLD",
+        "client_point": [
+          384,
+          564
+        ],
+        "cursor_reposition_events": 0,
+        "hold_s": 0.35,
+        "samples": [
+          {
+            "phase": "immediately_before_down",
+            "hit_pointer": "0x1118d4e0"
+          },
+          {
+            "phase": "held_100ms",
+            "hit_pointer": "0x1118d4e0"
+          },
+          {
+            "phase": "before_release",
+            "hit_pointer": "0x1118d4e0"
+          }
+        ],
+        "down_events": 1,
+        "up_events": 1
+      },
+      "descriptor": [
+        2,
+        5,
+        0,
+        0
+      ],
+      "host_call_args": [
+        0,
+        2,
+        5,
+        0,
+        0
+      ],
+      "server_entry_args": [
+        0,
+        2,
+        5,
+        0,
+        0
+      ],
+      "host_entry_index": 0,
+      "selected_source_key": 22,
+      "actor_virtual_receiver": "0x10450738",
+      "actor_virtual_target": "0x10af5150",
+      "actor_virtual_caller_return": "0x1402a10e",
+      "runtime_entry": "Server14017AA4",
+      "limit": "Function ENTRY with exact actor pair, not proof of its completed side effects or opened dialogue. Wire packet bytes/framing were not sampled."
+    },
+    "first_live_transition_rows": [
+      {
+        "time": 1792087396.1920288,
+        "phase": "P618-click",
+        "site": "0x120c7358",
+        "tid": 3356,
+        "registers": {
+          "edi": 65531808,
+          "esi": 67003200,
+          "ebx": 66755816,
+          "edx": 66755816,
+          "ecx": 66755816,
+          "eax": 0,
+          "ebp": 1768428,
+          "esp": 1767760
+        },
+        "stack_raw": "068c0c1201000000120d00007b0400000000000000000000e5ffffff",
+        "owner": 66755816,
+        "owner_fields": {
+          "0x418": 0,
+          "0x41c": 0,
+          "0x420": 0,
+          "0x424": 0,
+          "0x428": 0,
+          "0x42c": 0,
+          "0x430": 0,
+          "0x434": 0,
+          "0x6e8": 1,
+          "0x6f0": 0
+        },
+        "input_fields": {
+          "0xf4c": 1,
+          "0xf58": 0,
+          "0xf94": 384,
+          "0xf98": 596
+        },
+        "world": 67123448,
+        "preproducer_gates_raw": {
+          "0x12110cd0+0x951": "00",
+          "0x12110bec+0x198": "00000000",
+          "0x12110eb0+0x25": "00",
+          "0x12110ecc+0x4": "00",
+          "0x1211099c+0xc": "00000000",
+          "0x12110ce0+0x68": "ffffffff",
+          "0x12110ed4+0x13c": "00000000"
+        },
+        "selection_table": 64350216,
+        "selected_sources": {
+          "0": {
+            "record": 64340360,
+            "key": 22
+          }
+        }
+      },
+      {
+        "time": 1792087883.655888,
+        "phase": "P618-settled-click",
+        "site": "0x120c7358",
+        "tid": 10236,
+        "registers": {
+          "edi": 286840119,
+          "esi": 5,
+          "ebx": 67411176,
+          "edx": 0,
+          "ecx": 67411176,
+          "eax": 0,
+          "ebp": 1768428,
+          "esp": 1767748
+        },
+        "stack_raw": "8e810c1202000000050000000000000000000000e89c04049ff91a00",
+        "owner": 67411176,
+        "owner_fields": {
+          "0x418": 286840032,
+          "0x41c": 0,
+          "0x420": 0,
+          "0x424": 0,
+          "0x428": 0,
+          "0x42c": 0,
+          "0x430": 0,
+          "0x434": 0,
+          "0x6e8": 1,
+          "0x6f0": 0
+        },
+        "input_fields": {
+          "0xf4c": 1,
+          "0xf58": 0,
+          "0xf94": 384,
+          "0xf98": 564
+        },
+        "world": 67778808,
+        "preproducer_gates_raw": {
+          "0x12110cd0+0x951": "00",
+          "0x12110bec+0x198": "00000000",
+          "0x12110eb0+0x25": "00",
+          "0x12110ecc+0x4": "00",
+          "0x1211099c+0xc": "00000000",
+          "0x12110ce0+0x68": "ffffffff",
+          "0x12110ed4+0x13c": "00000000"
+        },
+        "selection_table": 65005576,
+        "selected_sources": {
+          "0": {
+            "record": 64995720,
+            "key": 22
+          }
+        }
+      },
+      {
+        "time": 1792087883.7011256,
+        "phase": "P618-settled-click",
+        "site": "0x4167fb",
+        "tid": 10236,
+        "registers": {
+          "edi": 67778808,
+          "esi": 336146080,
+          "ebx": 66912232,
+          "edx": 0,
+          "ecx": 67778808,
+          "eax": 0,
+          "ebp": 2,
+          "esp": 1763612
+        },
+        "stack_raw": "00000000020000000500000000000000000000000e000400e8fffc03",
+        "owner": 67411176,
+        "owner_fields": {
+          "0x418": 286840032,
+          "0x41c": 0,
+          "0x420": 0,
+          "0x424": 2,
+          "0x428": 5,
+          "0x42c": 0,
+          "0x430": 0,
+          "0x434": 0,
+          "0x6e8": 1,
+          "0x6f0": 0
+        },
+        "input_fields": {
+          "0xf4c": 1,
+          "0xf58": 0,
+          "0xf94": 384,
+          "0xf98": 564
+        },
+        "world": 67778808,
+        "preproducer_gates_raw": {
+          "0x12110cd0+0x951": "00",
+          "0x12110bec+0x198": "00000000",
+          "0x12110eb0+0x25": "00",
+          "0x12110ecc+0x4": "00",
+          "0x1211099c+0xc": "00000000",
+          "0x12110ce0+0x68": "ffffffff",
+          "0x12110ed4+0x13c": "00000000"
+        },
+        "selection_table": 65005576,
+        "selected_sources": {
+          "0": {
+            "record": 64995720,
+            "key": 22
+          }
+        }
+      },
+      {
+        "time": 1792087883.7018244,
+        "phase": "P618-settled-click",
+        "site": "0x140294a0",
+        "tid": 10236,
+        "registers": {
+          "edi": 67778808,
+          "esi": 336146080,
+          "ebx": 66912232,
+          "edx": 0,
+          "ecx": 67778808,
+          "eax": 0,
+          "ebp": 2,
+          "esp": 1763608
+        },
+        "stack_raw": "fe67410000000000020000000500000000000000000000000e000400",
+        "owner": 67411176,
+        "owner_fields": {
+          "0x418": 286840032,
+          "0x41c": 0,
+          "0x420": 0,
+          "0x424": 2,
+          "0x428": 5,
+          "0x42c": 0,
+          "0x430": 0,
+          "0x434": 0,
+          "0x6e8": 1,
+          "0x6f0": 0
+        },
+        "input_fields": {
+          "0xf4c": 1,
+          "0xf58": 0,
+          "0xf94": 384,
+          "0xf98": 564
+        },
+        "world": 67778808,
+        "preproducer_gates_raw": {
+          "0x12110cd0+0x951": "00",
+          "0x12110bec+0x198": "00000000",
+          "0x12110eb0+0x25": "00",
+          "0x12110ecc+0x4": "00",
+          "0x1211099c+0xc": "00000000",
+          "0x12110ce0+0x68": "ffffffff",
+          "0x12110ed4+0x13c": "00000000"
+        },
+        "selection_table": 65005576,
+        "selected_sources": {
+          "0": {
+            "record": 64995720,
+            "key": 22
+          }
+        }
+      },
+      {
+        "time": 1792087883.7023504,
+        "phase": "P618-settled-click",
+        "site": "0x14017aa4",
+        "tid": 10236,
+        "registers": {
+          "edi": 272959288,
+          "esi": 67807664,
+          "ebx": 279925072,
+          "edx": 59874584,
+          "ecx": 272959288,
+          "eax": 336127144,
+          "ebp": 1763604,
+          "esp": 1762004
+        },
+        "stack_raw": "0ea102145051af100000000000000000000000000000000000000000",
+        "owner": 67411176,
+        "owner_fields": {
+          "0x418": 286840032,
+          "0x41c": 0,
+          "0x420": 0,
+          "0x424": 2,
+          "0x428": 5,
+          "0x42c": 0,
+          "0x430": 0,
+          "0x434": 0,
+          "0x6e8": 1,
+          "0x6f0": 0
+        },
+        "input_fields": {
+          "0xf4c": 1,
+          "0xf58": 0,
+          "0xf94": 384,
+          "0xf98": 564
+        },
+        "world": 67778808,
+        "preproducer_gates_raw": {
+          "0x12110cd0+0x951": "00",
+          "0x12110bec+0x198": "00000000",
+          "0x12110eb0+0x25": "00",
+          "0x12110ecc+0x4": "00",
+          "0x1211099c+0xc": "00000000",
+          "0x12110ce0+0x68": "ffffffff",
+          "0x12110ed4+0x13c": "00000000"
+        },
+        "selection_table": 65005576,
+        "selected_sources": {
+          "0": {
+            "record": 64995720,
+            "key": 22
+          }
+        }
+      }
+    ],
+    "normal_control": {
+      "status": "VERIFIED_NORMAL_STARTUP_DIALOGUE_CONTROL",
+      "rows": 703,
+      "known_startup_named_entry_hits_14035368": 1,
+      "panel_samples": [
+        {
+          "screenshot": "runs\\iteration942-dialogue-control-canonical\\screenshots\\normal-dialogue-0.png",
+          "sha256": "6802b4c956ee599f3cd026cb211b43155dbf778596b88ddcb6611b4811f0f0e7",
+          "reply_band_mean": 140.04956916099772
+        },
+        {
+          "screenshot": "runs\\iteration942-dialogue-control-canonical\\screenshots\\normal-dialogue-2.png",
+          "sha256": "f60571b84f0c4394eeec51a1a459282db681e0ae33403cd570d6a8751f532934",
+          "reply_band_mean": 140.04956916099772
+        },
+        {
+          "screenshot": "runs\\iteration942-dialogue-control-canonical\\screenshots\\normal-dialogue-4.png",
+          "sha256": "428a2f386243dd47a61e78c241af0f4ae52cec7ea7e4bd43f74ba1f4cc1368cb",
+          "reply_band_mean": 140.04956916099772
+        },
+        {
+          "screenshot": "runs\\iteration942-dialogue-control-canonical\\screenshots\\normal-dialogue-8.png",
+          "sha256": "f50dbe4b2fcf33dd2c19f80e19cd5f7fa3d5a6e94c7a53489f9eeda557e8cc32",
+          "reply_band_mean": 140.04956916099772
+        }
+      ],
+      "restore_sites": 11,
+      "cleanup": "CLEANED",
+      "limit": "Automatic existing Kotar startup, visually confirmed; not a kind2 actor-click positive control. Server14035368 is the existing named-entry/spawn path, NOT a dialogue-open function. Settled P618 kind2 independently proves the input/host/Server/actor-virtual bridge."
+    },
+    "negative_scope": {
+      "settled_total_rows": 1626,
+      "settled_34228_entries": 0,
+      "settled_35368_entries": 0,
+      "screen": "No P618 dialogue in captured4s/12s wall-clock post-input frames under debugger. No arbitrary extended wait.",
+      "not_claimed": "No proof of absent uninstrumented dialogue entry globally;35368 is named-entry/spawn and is not an OpenDialog probe. Source/target positions and complete action/path state were not sampled."
+    }
+  },
+  "verification": {
+    "commands": [
+      "python runs/iteration942-live-boundary/observe.py",
+      "python runs/iteration942-dialogue-control/observe.py",
+      "python runs/iteration942-settled-boundary/observe.py",
+      "python runs/iteration942-live-boundary/verify_trace.py",
+      "python runs/iteration942-live-boundary/verify_trace.py iteration942-settled-boundary-fixed"
+    ],
+    "trace_rows": {
+      "trajectory": 1779,
+      "settled": 1626,
+      "startup_control": 703
+    },
+    "raw_counts_match_persisted_rows": true,
+    "raw_derived_hit_record_field_correction": "The trajectory observation inherited940 memory_access=ReadProcessMemory-only text; that field is SUPERSEDED by probe.json verified reversible INT3 arm/restore records. No data-state write occurred.",
+    "harness_failures": "Two initial attempts stopped before arming/input at module identity assertions; diagnostic control exposed duplicate host Toolhelp records with identical path/base/size. Canonical identity set validation rejects conflicting bases. First assertion cause is not independently localized. First settled adapter failed before target down on namespace ns collision; corrected to settled_namespace, then actual settled run passed. These are not gameplay progress."
+  },
+  "runs": [
+    {
+      "run": "iteration942-live-boundary",
+      "status": "FAILED",
+      "error": "RuntimeError('AssertionError()')",
+      "input_records_excluding_menu": 0,
+      "armed_and_restored_sites": 0,
+      "debugger_detached": null,
+      "cleanup": "CLEANED",
+      "hkcu_restored": true,
+      "base_work_hashes_match": true,
+      "native_counts": {}
+    },
+    {
+      "run": "iteration942-dialogue-control",
+      "status": "FAILED",
+      "error": "RuntimeError(\"AssertionError(('module', 'GoldenLand.exe', [{'name': 'GoldenLand.exe', 'path': 'C:\\\\\\\\re\\\\\\\\zlato2re\\\\\\\\runtime\\\\\\\\disposable\\\\\\\\work\\\\\\\\game\\\\\\\\GoldenLand.exe', 'base': '0x400000', 'image_size': 581632, 'file_sha256': '7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff'",
+      "input_records_excluding_menu": 0,
+      "armed_and_restored_sites": 0,
+      "debugger_detached": null,
+      "cleanup": "CLEANED",
+      "hkcu_restored": true,
+      "base_work_hashes_match": true,
+      "native_counts": {}
+    },
+    {
+      "run": "iteration942-live-boundary-canonical",
+      "status": "IDENTITY_GATED_TARGET_CLICK_CAPTURED",
+      "error": null,
+      "input_records_excluding_menu": 2,
+      "armed_and_restored_sites": 11,
+      "debugger_detached": true,
+      "cleanup": "CLEANED",
+      "hkcu_restored": true,
+      "base_work_hashes_match": true,
+      "native_counts": {
+        "baseline:0x120c7358": 33,
+        "baseline:0x120c86b8": 33,
+        "floor-gate:0x120c7358": 213,
+        "floor-gate:0x120c86b8": 212,
+        "floor-gate:0x120c8c4e": 7,
+        "floor-gate:0x4167fb": 1,
+        "floor-gate:0x140294a0": 1,
+        "revealed:0x120c7358": 194,
+        "revealed:0x120c86b8": 194,
+        "revealed:0x120c80a4": 2,
+        "target-preclick:0x120c7358": 3,
+        "target-preclick:0x120c86b8": 3,
+        "target-preclick:0x120c80a4": 3,
+        "P618-click:0x120c7358": 183,
+        "P618-click:0x120c86b8": 182,
+        "P618-click:0x120c80a4": 26,
+        "P618-click:0x120c8c4e": 10,
+        "P618-click:0x4167fb": 1,
+        "P618-click:0x140294a0": 1,
+        "target-postclick-4s:0x120c7358": 235,
+        "target-postclick-4s:0x120c86b8": 235,
+        "target-postclick-12s:0x120c7358": 4,
+        "target-postclick-12s:0x120c86b8": 3
+      }
+    },
+    {
+      "run": "iteration942-dialogue-control-canonical",
+      "status": "ESTABLISHED_NORMAL_DIALOGUE_CONTROL_CAPTURED",
+      "error": null,
+      "input_records_excluding_menu": 0,
+      "armed_and_restored_sites": 11,
+      "debugger_detached": true,
+      "cleanup": "CLEANED",
+      "hkcu_restored": true,
+      "base_work_hashes_match": true,
+      "native_counts": {
+        "startup-before-accept:0x120c7358": 230,
+        "startup-before-accept:0x14035368": 1,
+        "startup-before-accept:0x120c86b8": 50,
+        "startup-before-accept:0x120c8c4e": 19,
+        "normal-dialogue-control:0x120c7358": 202,
+        "normal-dialogue-control:0x120c86b8": 201
+      }
+    },
+    {
+      "run": "iteration942-settled-boundary",
+      "status": "FAILED",
+      "error": "TypeError('list indices must be integers or slices, not str')",
+      "input_records_excluding_menu": 1,
+      "armed_and_restored_sites": 11,
+      "debugger_detached": true,
+      "cleanup": "CLEANED",
+      "hkcu_restored": true,
+      "base_work_hashes_match": true,
+      "native_counts": {
+        "baseline:0x120c7358": 34,
+        "baseline:0x120c86b8": 34,
+        "floor-gate:0x120c7358": 220,
+        "floor-gate:0x120c86b8": 219,
+        "floor-gate:0x120c8c4e": 8,
+        "floor-gate:0x4167fb": 1,
+        "floor-gate:0x140294a0": 1,
+        "revealed:0x120c7358": 83,
+        "revealed:0x120c86b8": 83,
+        "revealed:0x120c80a4": 2,
+        "target-preclick:0x120c7358": 3,
+        "target-preclick:0x120c86b8": 3,
+        "target-preclick:0x120c80a4": 3,
+        "P618-settled-click:0x120c7358": 1
+      }
+    },
+    {
+      "run": "iteration942-settled-boundary-fixed",
+      "status": "IDENTITY_GATED_TARGET_CLICK_CAPTURED",
+      "error": null,
+      "input_records_excluding_menu": 2,
+      "armed_and_restored_sites": 11,
+      "debugger_detached": true,
+      "cleanup": "CLEANED",
+      "hkcu_restored": true,
+      "base_work_hashes_match": true,
+      "native_counts": {
+        "baseline:0x120c7358": 34,
+        "baseline:0x120c86b8": 34,
+        "floor-gate:0x120c7358": 222,
+        "floor-gate:0x120c86b8": 221,
+        "floor-gate:0x120c8c4e": 8,
+        "floor-gate:0x4167fb": 1,
+        "floor-gate:0x140294a0": 1,
+        "revealed:0x120c7358": 99,
+        "revealed:0x120c86b8": 99,
+        "revealed:0x120c80a4": 2,
+        "target-preclick:0x120c7358": 3,
+        "target-preclick:0x120c86b8": 3,
+        "target-preclick:0x120c80a4": 3,
+        "P618-settled-click:0x120c7358": 90,
+        "P618-settled-click:0x120c86b8": 89,
+        "P618-settled-click:0x120c80a4": 89,
+        "P618-settled-click:0x4167fb": 1,
+        "P618-settled-click:0x140294a0": 1,
+        "P618-settled-click:0x14017aa4": 1,
+        "target-postclick-4s:0x120c7358": 205,
+        "target-postclick-4s:0x120c86b8": 205,
+        "target-postclick-4s:0x120c80a4": 205,
+        "target-postclick-12s:0x120c7358": 4,
+        "target-postclick-12s:0x120c86b8": 3,
+        "target-postclick-12s:0x120c80a4": 3
+      }
+    }
+  ],
+  "cleanup": {
+    "all_six_runs": "CLEANED",
+    "instrumented_runs": 4,
+    "restored_and_readback_verified_sites_total": 44,
+    "debugger_detached_all_instrumented_runs": true,
+    "pending_single_step_none": true,
+    "hkcu_restored_all": true,
+    "base_work_hashes_match_all": true,
+    "remaining_game_dxwnd": [],
+    "protected_inputs": "No configured input paths targeted; complete protected-root hashes were not re-enumerated. Runtime module hashes and disposable base/work reset checks passed.",
+    "external_effects": "Normal game/DXWnd/Windows/debugger transient effects; no Procmon capture, so other incidental OS writes remain unknown. reset external_writes=false is not a whole-OS audit."
+  },
+  "limits": [
+    "No new executable port gameplay behavior; production contracts/tests/docs intentionally unchanged for this native investigation.",
+    "Actual actor virtual body branch, action/path completion, native dialogue trigger and provider28/intelligence/item/XP chain remain unresolved.",
+    "Existing normal automatic Kotar dialogue is a visual positive control, not a synthetic replacement for P618 interaction."
+  ],
+  "artifacts": [
+    {
+      "path": "runs/iteration942-live-boundary/observation.json",
+      "bytes": 11013,
+      "sha256": "1e813eeed8d48636554244c5fb8f124247ab22664b9b6f18e77fb5c664b4589e"
+    },
+    {
+      "path": "runs/iteration942-live-boundary/manifest.json",
+      "bytes": 391805,
+      "sha256": "8ab29847e85cfaa3c7cdb205d0c1c9bc780f8d87367a14b931344bb2ce9e7002"
+    },
+    {
+      "path": "runs/iteration942-live-boundary/probe.json",
+      "bytes": 310,
+      "sha256": "9a88a4d73676808875dee409b176aca4aae7f7be8d4a9a9e349209492a48c73f"
+    },
+    {
+      "path": "runs/iteration942-dialogue-control/observation.json",
+      "bytes": 25065,
+      "sha256": "7b1035c46553a89ac66083b0b1abe4f09b7ef844c261efad61dd0c0d8c1dc723"
+    },
+    {
+      "path": "runs/iteration942-dialogue-control/manifest.json",
+      "bytes": 386250,
+      "sha256": "75453157fa88cea073398ff5dd51c73a03134a4e12d2b5d4a357a58b915bb6e6"
+    },
+    {
+      "path": "runs/iteration942-dialogue-control/probe.json",
+      "bytes": 11406,
+      "sha256": "51d9b787ab286ffd3e980a7c00dd1c3b4b045d28a4ce056aa6102a10c36575f9"
+    },
+    {
+      "path": "runs/iteration942-live-boundary-canonical/observation.json",
+      "bytes": 73497,
+      "sha256": "67dc1269dc82d1fc4064b1145767ea57a4aaf5d2c13f150bb0a9604c339ac182"
+    },
+    {
+      "path": "runs/iteration942-live-boundary-canonical/manifest.json",
+      "bytes": 391967,
+      "sha256": "5e74331f73216d15f26953faaba02a30b7bedffe8ecffbfd2b5dae08f66b4ab2"
+    },
+    {
+      "path": "runs/iteration942-live-boundary-canonical/probe.json",
+      "bytes": 4398,
+      "sha256": "879d4a6f48e8b528917dbd2c599ecc1fb693edda14be405099816504113279ea"
+    },
+    {
+      "path": "runs/iteration942-live-boundary-canonical/hits.jsonl",
+      "bytes": 1383789,
+      "sha256": "ee723c00a18571bb6d25fcce73ebde6f0c24ce88528c39ab3ae747b2657de080"
+    },
+    {
+      "path": "runs/iteration942-dialogue-control-canonical/observation.json",
+      "bytes": 1492,
+      "sha256": "fea52c7b3105a32ba0b12e4003eed225abb6b2ef0f013dc888467273d1274efc"
+    },
+    {
+      "path": "runs/iteration942-dialogue-control-canonical/manifest.json",
+      "bytes": 389093,
+      "sha256": "e63d170c9a3966982b4e239089999754ab110400e345af5b693c1b81b5d15002"
+    },
+    {
+      "path": "runs/iteration942-dialogue-control-canonical/probe.json",
+      "bytes": 3856,
+      "sha256": "d8be4814615e53a5b151c57d5b831a32d860adfd442af7ac0cd09a04d421fb7d"
+    },
+    {
+      "path": "runs/iteration942-dialogue-control-canonical/hits.jsonl",
+      "bytes": 554672,
+      "sha256": "07b0c0db0df1f2262510eb453ab864b6e45fa9c907f401fe214fd0615f7cbc4e"
+    },
+    {
+      "path": "runs/iteration942-settled-boundary/observation.json",
+      "bytes": 47356,
+      "sha256": "91591021ad0e7e5f0aa451fceee61176a4c9886edb51a2c2490ce7b5823437d7"
+    },
+    {
+      "path": "runs/iteration942-settled-boundary/manifest.json",
+      "bytes": 391855,
+      "sha256": "39b07ea45d18dac3c3fc69bda9478435448be8b282c0e6597c0e1057b84d1cf9"
+    },
+    {
+      "path": "runs/iteration942-settled-boundary/probe.json",
+      "bytes": 4061,
+      "sha256": "876e33f0c441eaa5fbe53e54b1c359f55e931f7f2dc927e6545546c27bc24741"
+    },
+    {
+      "path": "runs/iteration942-settled-boundary/hits.jsonl",
+      "bytes": 539327,
+      "sha256": "335fa0e1400373d07f16f2f18acf7c590ce351b2f969add67dfa6d671baeb857"
+    },
+    {
+      "path": "runs/iteration942-settled-boundary-fixed/observation.json",
+      "bytes": 70320,
+      "sha256": "cf8d99a7f78caea9b9fc8d65ed1083fc9d0d8b64a471ce8927094e29ae4f44f1"
+    },
+    {
+      "path": "runs/iteration942-settled-boundary-fixed/manifest.json",
+      "bytes": 391950,
+      "sha256": "695bea4029699e1f0478b648861f50d33c83d8d46806e4cfbb04ee37b0781ad8"
+    },
+    {
+      "path": "runs/iteration942-settled-boundary-fixed/probe.json",
+      "bytes": 4528,
+      "sha256": "5624e46b7d3251b7159b3c451e736524cf6d6cd6de3ed158b95dea18d1e2bf68"
+    },
+    {
+      "path": "runs/iteration942-settled-boundary-fixed/hits.jsonl",
+      "bytes": 1278840,
+      "sha256": "5048f8b4b5f2490152f327276092cca18a9f825baa41e868b50057177b76e5b6"
+    },
+    {
+      "path": "runs/iteration942-live-boundary-canonical/trace-summary.json",
+      "bytes": 19284,
+      "sha256": "c3cb4ef444f0716678513cc3b142b3afb89c1434d3b11684e8a35b729c1c91f9"
+    },
+    {
+      "path": "runs/iteration942-settled-boundary-fixed/trace-summary.json",
+      "bytes": 20824,
+      "sha256": "e5c699696a6924dc22fbc72065d8f3a6f012d6ddd04a6352287810876b5e148c"
+    },
+    {
+      "path": "runs/iteration942-dialogue-control-canonical/verified-control.json",
+      "bytes": 1485,
+      "sha256": "121184247eac7add892e91f647bf7400a5ba9265bb572318052fe2f876fe882a"
+    },
+    {
+      "path": "runs/iteration942-live-boundary/probe.py",
+      "bytes": 7234,
+      "sha256": "43d8df3e0326eec36a8456be3db9e8d500e2de75108148c82f48858eb4f59591"
+    },
+    {
+      "path": "runs/iteration942-live-boundary/observe.py",
+      "bytes": 2985,
+      "sha256": "d738c3cb7afed850aa9d841154650808ec32634ed1da2c3ab9ff82bfbc49b3fd"
+    },
+    {
+      "path": "runs/iteration942-live-boundary/verify_trace.py",
+      "bytes": 2589,
+      "sha256": "2309742fceee24ac17f25fd2b051de7342c15cc81b5288c790897f9a7ba731f1"
+    },
+    {
+      "path": "runs/iteration942-live-boundary/preproducer-disassembly.txt",
+      "bytes": 17381,
+      "sha256": "60ed4c23cb0b8b2843eb4fe4fff68dca06761276f2c4032322480b7d625c3951"
+    },
+    {
+      "path": "runs/iteration942-dialogue-control/observe.py",
+      "bytes": 3050,
+      "sha256": "2ae8e4fab55aeeb5ec4aea52eeb5b670d78a7eda6cb92842c2049c81889c076c"
+    },
+    {
+      "path": "runs/iteration942-settled-boundary/observe.py",
+      "bytes": 2369,
+      "sha256": "c92af66980430faae936fe13a86e04bdb7d4b7402520f54bea30887e63adda54"
+    },
+    {
+      "path": "runs/iteration942-live-boundary-canonical/screenshots/target-preclick.png",
+      "bytes": 584800,
+      "sha256": "78ea37f27c1a4bfff54c77eb9de70a0362bc2065a399265f829405606902ea37"
+    },
+    {
+      "path": "runs/iteration942-live-boundary-canonical/screenshots/target-postclick-4s.png",
+      "bytes": 572488,
+      "sha256": "b4379605502cba6aab37d96b4f7a729da8df105c2dfde3612b1f419351c78fdc"
+    },
+    {
+      "path": "runs/iteration942-live-boundary-canonical/screenshots/target-postclick-12s.png",
+      "bytes": 575457,
+      "sha256": "1eb3e728da4e3eb32c73dfef84aed0e8f15fe6806ba759c09a0cc2f2b0af48a5"
+    },
+    {
+      "path": "runs/iteration942-settled-boundary-fixed/screenshots/target-preclick.png",
+      "bytes": 593859,
+      "sha256": "9c96f3b138d5cbf2694bcb2cd0ae58694ca7aba46a87f721de4cbdbf0c678085"
+    },
+    {
+      "path": "runs/iteration942-settled-boundary-fixed/screenshots/target-postclick-4s.png",
+      "bytes": 593838,
+      "sha256": "aacf6f4162fc77fc94d0b6b5f39eb35f9162d6f61d197c7420aad866002d8c58"
+    },
+    {
+      "path": "runs/iteration942-settled-boundary-fixed/screenshots/target-postclick-12s.png",
+      "bytes": 593899,
+      "sha256": "e40f27d306c33d7d93404abd8ce1647c1d5a0e5c0e017b78636c0eb4058e45e5"
+    },
+    {
+      "path": "runs/iteration942-dialogue-control-canonical/screenshots/normal-dialogue-8.png",
+      "bytes": 566572,
+      "sha256": "f50dbe4b2fcf33dd2c19f80e19cd5f7fa3d5a6e94c7a53489f9eeda557e8cc32"
+    }
+  ],
+  "derived_from": [
+    "runs/iteration942-live-boundary/observation.json",
+    "runs/iteration942-live-boundary/manifest.json",
+    "runs/iteration942-live-boundary/probe.json",
+    "runs/iteration942-dialogue-control/observation.json",
+    "runs/iteration942-dialogue-control/manifest.json",
+    "runs/iteration942-dialogue-control/probe.json",
+    "runs/iteration942-live-boundary-canonical/observation.json",
+    "runs/iteration942-live-boundary-canonical/manifest.json",
+    "runs/iteration942-live-boundary-canonical/probe.json",
+    "runs/iteration942-live-boundary-canonical/hits.jsonl",
+    "runs/iteration942-dialogue-control-canonical/observation.json",
+    "runs/iteration942-dialogue-control-canonical/manifest.json",
+    "runs/iteration942-dialogue-control-canonical/probe.json",
+    "runs/iteration942-dialogue-control-canonical/hits.jsonl",
+    "runs/iteration942-settled-boundary/observation.json",
+    "runs/iteration942-settled-boundary/manifest.json",
+    "runs/iteration942-settled-boundary/probe.json",
+    "runs/iteration942-settled-boundary/hits.jsonl",
+    "runs/iteration942-settled-boundary-fixed/observation.json",
+    "runs/iteration942-settled-boundary-fixed/manifest.json",
+    "runs/iteration942-settled-boundary-fixed/probe.json",
+    "runs/iteration942-settled-boundary-fixed/hits.jsonl",
+    "runs/iteration942-live-boundary-canonical/trace-summary.json",
+    "runs/iteration942-settled-boundary-fixed/trace-summary.json",
+    "runs/iteration942-dialogue-control-canonical/verified-control.json",
+    "runs/iteration942-live-boundary/probe.py",
+    "runs/iteration942-live-boundary/observe.py",
+    "runs/iteration942-live-boundary/verify_trace.py",
+    "runs/iteration942-live-boundary/preproducer-disassembly.txt",
+    "runs/iteration942-dialogue-control/observe.py",
+    "runs/iteration942-settled-boundary/observe.py",
+    "runs/iteration942-live-boundary-canonical/screenshots/target-preclick.png",
+    "runs/iteration942-live-boundary-canonical/screenshots/target-postclick-4s.png",
+    "runs/iteration942-live-boundary-canonical/screenshots/target-postclick-12s.png",
+    "runs/iteration942-settled-boundary-fixed/screenshots/target-preclick.png",
+    "runs/iteration942-settled-boundary-fixed/screenshots/target-postclick-4s.png",
+    "runs/iteration942-settled-boundary-fixed/screenshots/target-postclick-12s.png",
+    "runs/iteration942-dialogue-control-canonical/screenshots/normal-dialogue-8.png"
+  ],
+  "next": "Iteration943: Reuse942 settled immediate-hit/zero-traversal recipe and exact Hero22 -> P618 key5 actor-virtual admission. Trace the first missing downstream branch inside Server14017AA4 and its action/update route, sampling real mode globals, source+2670, target+2674 and actual action/path state at break time. Reuse941 static body and868 action0x11 handler; determine whether the real branch reaches1D50C/1F854, a path/range/state gate, and the actual script/dialogue trigger. Do not redo input/transport/source selection, move/dwell variants, serializer/vtable scans or synthetic predicate matrices. Normal startup dialogue is visually proven;14035368 is named-entry/spawn, NOT a dialogue opener. No captured state, LastPhrase/Answer seeds, fake stats/items/XP, direct dialogue invocation or code-path forcing. Only after normal P382/P618 dialogue entry recover intelligence/provider+28/allocation/notifications/complete quest effects before authored bow713+50 arrows integration. Preserve remaining travel/combat/persistence/art/identity boundaries and861 historical unknowns. One milestone, evidence/cleanup/scoped commit/update this single NEXT, then END; no /loop."
+}

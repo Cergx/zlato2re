@@ -1,0 +1,30 @@
+{
+  "status": "VERIFIED_NORMAL_STARTUP_DIALOGUE_CONTROL",
+  "rows": 703,
+  "known_startup_named_entry_hits_14035368": 1,
+  "panel_samples": [
+    {
+      "screenshot": "runs\\iteration942-dialogue-control-canonical\\screenshots\\normal-dialogue-0.png",
+      "sha256": "6802b4c956ee599f3cd026cb211b43155dbf778596b88ddcb6611b4811f0f0e7",
+      "reply_band_mean": 140.04956916099772
+    },
+    {
+      "screenshot": "runs\\iteration942-dialogue-control-canonical\\screenshots\\normal-dialogue-2.png",
+      "sha256": "f60571b84f0c4394eeec51a1a459282db681e0ae33403cd570d6a8751f532934",
+      "reply_band_mean": 140.04956916099772
+    },
+    {
+      "screenshot": "runs\\iteration942-dialogue-control-canonical\\screenshots\\normal-dialogue-4.png",
+      "sha256": "428a2f386243dd47a61e78c241af0f4ae52cec7ea7e4bd43f74ba1f4cc1368cb",
+      "reply_band_mean": 140.04956916099772
+    },
+    {
+      "screenshot": "runs\\iteration942-dialogue-control-canonical\\screenshots\\normal-dialogue-8.png",
+      "sha256": "f50dbe4b2fcf33dd2c19f80e19cd5f7fa3d5a6e94c7a53489f9eeda557e8cc32",
+      "reply_band_mean": 140.04956916099772
+    }
+  ],
+  "restore_sites": 11,
+  "cleanup": "CLEANED",
+  "limit": "Automatic existing Kotar startup, visually confirmed; not a kind2 actor-click positive control. Server14035368 is the existing named-entry/spawn path, NOT a dialogue-open function. Settled P618 kind2 independently proves the input/host/Server/actor-virtual bridge."
+}

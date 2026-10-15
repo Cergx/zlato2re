@@ -18156,5 +18156,463 @@
       "runs/iteration941-actor-interaction/query-console.log": "0af8af84843a921d3bd7da113202271447795b88f93dce267b7486033e77bae2",
       "runs/iteration941-actor-interaction/query-script.log": "a7a46fc680e8097a57ddeec8bb11a176c1091231b06a56046fefa0d61cdd42e8"
     }
+  },
+  "ITERATION942_LIVE_P618_ACTOR_VIRTUAL_ADMISSION": {
+    "iteration": 942,
+    "status": "PROVEN_RUNTIME_P618_KIND2_TO_ACTOR_VIRTUAL_ENTRY",
+    "product": "evidence/product-iteration-942.json",
+    "contract": {
+      "identity": {
+        "source": {
+          "slot": 22,
+          "pointer": "0x10450738",
+          "actor_key": 22,
+          "flags_raw": 66,
+          "event_receiver_plus_0x69c_raw_dwords": [
+            33686018,
+            33686018,
+            33686018,
+            33686018,
+            33686018
+          ],
+          "current_LIFE_plus_0x14fc": 21,
+          "exact_name_cp1251": "Hero",
+          "action_plus168_raw": 0
+        },
+        "target": {
+          "server": {
+            "slot": 5,
+            "pointer": "0x10af5150",
+            "actor_key": 5,
+            "flags_raw": 66,
+            "event_receiver_plus_0x69c_raw_dwords": [
+              1716142736,
+              3789737322,
+              2389298901,
+              67372120,
+              67372036
+            ],
+            "current_LIFE_plus_0x14fc": 59,
+            "exact_name_cp1251": "L1.P618_Svet_1Zav",
+            "action_plus168_raw": 0
+          },
+          "client": {
+            "slot": 5,
+            "entity_id": 5,
+            "pointer": "0x1118d4e0",
+            "vtable": "0x12125b28",
+            "resource_key_raw": 264,
+            "flags_raw": 66,
+            "action_dword_plus_0x24_raw": 0,
+            "name_region_cp1251": "Заведующий складом"
+          }
+        }
+      },
+      "trajectory_result": {
+        "phase": "P618-click",
+        "descriptor": [
+          1,
+          3346,
+          1147,
+          0
+        ],
+        "owner_hit_at_emission": 0,
+        "classification": "kind1 ground coordinates, not kind2 actor interaction",
+        "limit": "Camera shift observed in screenshots; its exact cause and historical940 failure cause are UNKNOWN. Not a controlled causal camera ablation."
+      },
+      "settled_result": {
+        "delivery": {
+          "key": "SETTLED_HOLD",
+          "client_point": [
+            384,
+            564
+          ],
+          "cursor_reposition_events": 0,
+          "hold_s": 0.35,
+          "samples": [
+            {
+              "phase": "immediately_before_down",
+              "hit_pointer": "0x1118d4e0"
+            },
+            {
+              "phase": "held_100ms",
+              "hit_pointer": "0x1118d4e0"
+            },
+            {
+              "phase": "before_release",
+              "hit_pointer": "0x1118d4e0"
+            }
+          ],
+          "down_events": 1,
+          "up_events": 1
+        },
+        "descriptor": [
+          2,
+          5,
+          0,
+          0
+        ],
+        "host_call_args": [
+          0,
+          2,
+          5,
+          0,
+          0
+        ],
+        "server_entry_args": [
+          0,
+          2,
+          5,
+          0,
+          0
+        ],
+        "host_entry_index": 0,
+        "selected_source_key": 22,
+        "actor_virtual_receiver": "0x10450738",
+        "actor_virtual_target": "0x10af5150",
+        "actor_virtual_caller_return": "0x1402a10e",
+        "runtime_entry": "Server14017AA4",
+        "limit": "Function ENTRY with exact actor pair, not proof of its completed side effects or opened dialogue. Wire packet bytes/framing were not sampled."
+      },
+      "first_live_transition_rows": [
+        {
+          "time": 1792087396.1920288,
+          "phase": "P618-click",
+          "site": "0x120c7358",
+          "tid": 3356,
+          "registers": {
+            "edi": 65531808,
+            "esi": 67003200,
+            "ebx": 66755816,
+            "edx": 66755816,
+            "ecx": 66755816,
+            "eax": 0,
+            "ebp": 1768428,
+            "esp": 1767760
+          },
+          "stack_raw": "068c0c1201000000120d00007b0400000000000000000000e5ffffff",
+          "owner": 66755816,
+          "owner_fields": {
+            "0x418": 0,
+            "0x41c": 0,
+            "0x420": 0,
+            "0x424": 0,
+            "0x428": 0,
+            "0x42c": 0,
+            "0x430": 0,
+            "0x434": 0,
+            "0x6e8": 1,
+            "0x6f0": 0
+          },
+          "input_fields": {
+            "0xf4c": 1,
+            "0xf58": 0,
+            "0xf94": 384,
+            "0xf98": 596
+          },
+          "world": 67123448,
+          "preproducer_gates_raw": {
+            "0x12110cd0+0x951": "00",
+            "0x12110bec+0x198": "00000000",
+            "0x12110eb0+0x25": "00",
+            "0x12110ecc+0x4": "00",
+            "0x1211099c+0xc": "00000000",
+            "0x12110ce0+0x68": "ffffffff",
+            "0x12110ed4+0x13c": "00000000"
+          },
+          "selection_table": 64350216,
+          "selected_sources": {
+            "0": {
+              "record": 64340360,
+              "key": 22
+            }
+          }
+        },
+        {
+          "time": 1792087883.655888,
+          "phase": "P618-settled-click",
+          "site": "0x120c7358",
+          "tid": 10236,
+          "registers": {
+            "edi": 286840119,
+            "esi": 5,
+            "ebx": 67411176,
+            "edx": 0,
+            "ecx": 67411176,
+            "eax": 0,
+            "ebp": 1768428,
+            "esp": 1767748
+          },
+          "stack_raw": "8e810c1202000000050000000000000000000000e89c04049ff91a00",
+          "owner": 67411176,
+          "owner_fields": {
+            "0x418": 286840032,
+            "0x41c": 0,
+            "0x420": 0,
+            "0x424": 0,
+            "0x428": 0,
+            "0x42c": 0,
+            "0x430": 0,
+            "0x434": 0,
+            "0x6e8": 1,
+            "0x6f0": 0
+          },
+          "input_fields": {
+            "0xf4c": 1,
+            "0xf58": 0,
+            "0xf94": 384,
+            "0xf98": 564
+          },
+          "world": 67778808,
+          "preproducer_gates_raw": {
+            "0x12110cd0+0x951": "00",
+            "0x12110bec+0x198": "00000000",
+            "0x12110eb0+0x25": "00",
+            "0x12110ecc+0x4": "00",
+            "0x1211099c+0xc": "00000000",
+            "0x12110ce0+0x68": "ffffffff",
+            "0x12110ed4+0x13c": "00000000"
+          },
+          "selection_table": 65005576,
+          "selected_sources": {
+            "0": {
+              "record": 64995720,
+              "key": 22
+            }
+          }
+        },
+        {
+          "time": 1792087883.7011256,
+          "phase": "P618-settled-click",
+          "site": "0x4167fb",
+          "tid": 10236,
+          "registers": {
+            "edi": 67778808,
+            "esi": 336146080,
+            "ebx": 66912232,
+            "edx": 0,
+            "ecx": 67778808,
+            "eax": 0,
+            "ebp": 2,
+            "esp": 1763612
+          },
+          "stack_raw": "00000000020000000500000000000000000000000e000400e8fffc03",
+          "owner": 67411176,
+          "owner_fields": {
+            "0x418": 286840032,
+            "0x41c": 0,
+            "0x420": 0,
+            "0x424": 2,
+            "0x428": 5,
+            "0x42c": 0,
+            "0x430": 0,
+            "0x434": 0,
+            "0x6e8": 1,
+            "0x6f0": 0
+          },
+          "input_fields": {
+            "0xf4c": 1,
+            "0xf58": 0,
+            "0xf94": 384,
+            "0xf98": 564
+          },
+          "world": 67778808,
+          "preproducer_gates_raw": {
+            "0x12110cd0+0x951": "00",
+            "0x12110bec+0x198": "00000000",
+            "0x12110eb0+0x25": "00",
+            "0x12110ecc+0x4": "00",
+            "0x1211099c+0xc": "00000000",
+            "0x12110ce0+0x68": "ffffffff",
+            "0x12110ed4+0x13c": "00000000"
+          },
+          "selection_table": 65005576,
+          "selected_sources": {
+            "0": {
+              "record": 64995720,
+              "key": 22
+            }
+          }
+        },
+        {
+          "time": 1792087883.7018244,
+          "phase": "P618-settled-click",
+          "site": "0x140294a0",
+          "tid": 10236,
+          "registers": {
+            "edi": 67778808,
+            "esi": 336146080,
+            "ebx": 66912232,
+            "edx": 0,
+            "ecx": 67778808,
+            "eax": 0,
+            "ebp": 2,
+            "esp": 1763608
+          },
+          "stack_raw": "fe67410000000000020000000500000000000000000000000e000400",
+          "owner": 67411176,
+          "owner_fields": {
+            "0x418": 286840032,
+            "0x41c": 0,
+            "0x420": 0,
+            "0x424": 2,
+            "0x428": 5,
+            "0x42c": 0,
+            "0x430": 0,
+            "0x434": 0,
+            "0x6e8": 1,
+            "0x6f0": 0
+          },
+          "input_fields": {
+            "0xf4c": 1,
+            "0xf58": 0,
+            "0xf94": 384,
+            "0xf98": 564
+          },
+          "world": 67778808,
+          "preproducer_gates_raw": {
+            "0x12110cd0+0x951": "00",
+            "0x12110bec+0x198": "00000000",
+            "0x12110eb0+0x25": "00",
+            "0x12110ecc+0x4": "00",
+            "0x1211099c+0xc": "00000000",
+            "0x12110ce0+0x68": "ffffffff",
+            "0x12110ed4+0x13c": "00000000"
+          },
+          "selection_table": 65005576,
+          "selected_sources": {
+            "0": {
+              "record": 64995720,
+              "key": 22
+            }
+          }
+        },
+        {
+          "time": 1792087883.7023504,
+          "phase": "P618-settled-click",
+          "site": "0x14017aa4",
+          "tid": 10236,
+          "registers": {
+            "edi": 272959288,
+            "esi": 67807664,
+            "ebx": 279925072,
+            "edx": 59874584,
+            "ecx": 272959288,
+            "eax": 336127144,
+            "ebp": 1763604,
+            "esp": 1762004
+          },
+          "stack_raw": "0ea102145051af100000000000000000000000000000000000000000",
+          "owner": 67411176,
+          "owner_fields": {
+            "0x418": 286840032,
+            "0x41c": 0,
+            "0x420": 0,
+            "0x424": 2,
+            "0x428": 5,
+            "0x42c": 0,
+            "0x430": 0,
+            "0x434": 0,
+            "0x6e8": 1,
+            "0x6f0": 0
+          },
+          "input_fields": {
+            "0xf4c": 1,
+            "0xf58": 0,
+            "0xf94": 384,
+            "0xf98": 564
+          },
+          "world": 67778808,
+          "preproducer_gates_raw": {
+            "0x12110cd0+0x951": "00",
+            "0x12110bec+0x198": "00000000",
+            "0x12110eb0+0x25": "00",
+            "0x12110ecc+0x4": "00",
+            "0x1211099c+0xc": "00000000",
+            "0x12110ce0+0x68": "ffffffff",
+            "0x12110ed4+0x13c": "00000000"
+          },
+          "selection_table": 65005576,
+          "selected_sources": {
+            "0": {
+              "record": 64995720,
+              "key": 22
+            }
+          }
+        }
+      ],
+      "normal_control": {
+        "status": "VERIFIED_NORMAL_STARTUP_DIALOGUE_CONTROL",
+        "rows": 703,
+        "known_startup_named_entry_hits_14035368": 1,
+        "panel_samples": [
+          {
+            "screenshot": "runs\\iteration942-dialogue-control-canonical\\screenshots\\normal-dialogue-0.png",
+            "sha256": "6802b4c956ee599f3cd026cb211b43155dbf778596b88ddcb6611b4811f0f0e7",
+            "reply_band_mean": 140.04956916099772
+          },
+          {
+            "screenshot": "runs\\iteration942-dialogue-control-canonical\\screenshots\\normal-dialogue-2.png",
+            "sha256": "f60571b84f0c4394eeec51a1a459282db681e0ae33403cd570d6a8751f532934",
+            "reply_band_mean": 140.04956916099772
+          },
+          {
+            "screenshot": "runs\\iteration942-dialogue-control-canonical\\screenshots\\normal-dialogue-4.png",
+            "sha256": "428a2f386243dd47a61e78c241af0f4ae52cec7ea7e4bd43f74ba1f4cc1368cb",
+            "reply_band_mean": 140.04956916099772
+          },
+          {
+            "screenshot": "runs\\iteration942-dialogue-control-canonical\\screenshots\\normal-dialogue-8.png",
+            "sha256": "f50dbe4b2fcf33dd2c19f80e19cd5f7fa3d5a6e94c7a53489f9eeda557e8cc32",
+            "reply_band_mean": 140.04956916099772
+          }
+        ],
+        "restore_sites": 11,
+        "cleanup": "CLEANED",
+        "limit": "Automatic existing Kotar startup, visually confirmed; not a kind2 actor-click positive control. Server14035368 is the existing named-entry/spawn path, NOT a dialogue-open function. Settled P618 kind2 independently proves the input/host/Server/actor-virtual bridge."
+      },
+      "negative_scope": {
+        "settled_total_rows": 1626,
+        "settled_34228_entries": 0,
+        "settled_35368_entries": 0,
+        "screen": "No P618 dialogue in captured4s/12s wall-clock post-input frames under debugger. No arbitrary extended wait.",
+        "not_claimed": "No proof of absent uninstrumented dialogue entry globally;35368 is named-entry/spawn and is not an OpenDialog probe. Source/target positions and complete action/path state were not sampled."
+      }
+    },
+    "verification": {
+      "commands": [
+        "python runs/iteration942-live-boundary/observe.py",
+        "python runs/iteration942-dialogue-control/observe.py",
+        "python runs/iteration942-settled-boundary/observe.py",
+        "python runs/iteration942-live-boundary/verify_trace.py",
+        "python runs/iteration942-live-boundary/verify_trace.py iteration942-settled-boundary-fixed"
+      ],
+      "trace_rows": {
+        "trajectory": 1779,
+        "settled": 1626,
+        "startup_control": 703
+      },
+      "raw_counts_match_persisted_rows": true,
+      "raw_derived_hit_record_field_correction": "The trajectory observation inherited940 memory_access=ReadProcessMemory-only text; that field is SUPERSEDED by probe.json verified reversible INT3 arm/restore records. No data-state write occurred.",
+      "harness_failures": "Two initial attempts stopped before arming/input at module identity assertions; diagnostic control exposed duplicate host Toolhelp records with identical path/base/size. Canonical identity set validation rejects conflicting bases. First assertion cause is not independently localized. First settled adapter failed before target down on namespace ns collision; corrected to settled_namespace, then actual settled run passed. These are not gameplay progress."
+    },
+    "cleanup": {
+      "all_six_runs": "CLEANED",
+      "instrumented_runs": 4,
+      "restored_and_readback_verified_sites_total": 44,
+      "debugger_detached_all_instrumented_runs": true,
+      "pending_single_step_none": true,
+      "hkcu_restored_all": true,
+      "base_work_hashes_match_all": true,
+      "remaining_game_dxwnd": [],
+      "protected_inputs": "No configured input paths targeted; complete protected-root hashes were not re-enumerated. Runtime module hashes and disposable base/work reset checks passed.",
+      "external_effects": "Normal game/DXWnd/Windows/debugger transient effects; no Procmon capture, so other incidental OS writes remain unknown. reset external_writes=false is not a whole-OS audit."
+    },
+    "limits": [
+      "No new executable port gameplay behavior; production contracts/tests/docs intentionally unchanged for this native investigation.",
+      "Actual actor virtual body branch, action/path completion, native dialogue trigger and provider28/intelligence/item/XP chain remain unresolved.",
+      "Existing normal automatic Kotar dialogue is a visual positive control, not a synthetic replacement for P618 interaction."
+    ],
+    "next": "Iteration943: Reuse942 settled immediate-hit/zero-traversal recipe and exact Hero22 -> P618 key5 actor-virtual admission. Trace the first missing downstream branch inside Server14017AA4 and its action/update route, sampling real mode globals, source+2670, target+2674 and actual action/path state at break time. Reuse941 static body and868 action0x11 handler; determine whether the real branch reaches1D50C/1F854, a path/range/state gate, and the actual script/dialogue trigger. Do not redo input/transport/source selection, move/dwell variants, serializer/vtable scans or synthetic predicate matrices. Normal startup dialogue is visually proven;14035368 is named-entry/spawn, NOT a dialogue opener. No captured state, LastPhrase/Answer seeds, fake stats/items/XP, direct dialogue invocation or code-path forcing. Only after normal P382/P618 dialogue entry recover intelligence/provider+28/allocation/notifications/complete quest effects before authored bow713+50 arrows integration. Preserve remaining travel/combat/persistence/art/identity boundaries and861 historical unknowns. One milestone, evidence/cleanup/scoped commit/update this single NEXT, then END; no /loop."
   }
 }
