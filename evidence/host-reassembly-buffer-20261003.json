@@ -3942,7 +3942,7 @@
     "why": "the validator's lesson-loss guard compares the working state file against git HEAD. Once a lossy edit is COMMITTED, HEAD itself contains the loss and the comparison passes forever. These counters are the independent anchor: they live in the evidence file, only ever increase, and the validator requires the state file to meet or exceed them.",
     "state_max_lesson": 133,
     "state_lesson_count": 132,
-    "recorded_at_iteration": 935,
+    "recorded_at_iteration": 936,
     "iteration_914_note": "Iteration914 did not recover a native L3_1 person-interaction consumer: the 14 exact SEF person placements have resource-resolved scr_dialog references, but the bounded current CScript evaluator still fails closed on unsupported state/command paths and does not prove actor/speaker identity. Pivoted to a manual PORT_ONLY exact-resource L3_1 -> L3_2 scene switch, requiring the unique tg_exit_L3_2.scr edge, packaged L3_2 .lvl, and exact L3_2_e_L3_1 points_entrance record. Tk screenshots/content confirmed the L3_2 scene and entry metadata with no actor; the L1_3 -> L1_2 regression remained. 9 focused and 280 full-suite tests passed. Fixed static_hud_layer initialization for non-HUD scene startup. No native game, Ghidra query, instrumentation, or configured-input writes. Existing Ghidra MCP PID26388 was left untouched. See evidence/product-iteration-914.json and runs/iteration914-l3-1-interaction/.",
     "iteration_903_note": "Iteration903 recovered Server FUN_1403A010 Tag2 as a short-circuit boolean AND and FUN_1403D944 result routing (zero -> node+0x08, nonzero -> node+0x0c). D143 node1063 applies that gate to Tag11(L23_IvlisHome_HelpIvlis,16) and Tag7(L23_zevfira_povtor,0), but operand/runtime state and either successor's path to D_Say886 remain unresolved. FUN_1400E710/FUN_14043EAC are a dialogue resource-cache/read/parse path, not proof of click-time dispatch. Four disposable read-only Ghidra queries passed exit/marker/hash/cleanup checks; no game runtime or production code. See evidence/product-iteration-903.json.",
     "iteration_895_note": "Iteration895 reused the full Iteration812 FUN_14055c58 decompilation rather than rerunning its completed Ghidra query. The normal output branch sets event flag0x401, emits it as dword2, and writes a positive-clamped magnitude to dword3; the Iteration820 FUN_1401ccac receiver subtracts dword3 from receiver LIFE when event flag0x400 is set. Static caller fields are source/target Server actor keys, but no runtime actor pair/event was captured. The formula and gameplay input causality remain open. No code/runtime/instrumentation; see evidence/product-iteration-895.json.",
@@ -6704,5 +6704,41 @@
       "Known row/name/selectability bindings, full wire/callback/pause timing, player identity/art remain open.",
       "Seed1 inventory RNG, equipment/combat/travel, Ivlis/04000005 and save/load persistence remain open."
     ]
+  },
+  "ITERATION936_BRACELET_ACTIVATION_ADMISSION": {
+    "status": "RESEARCH_ONLY_SCOPED_BRACELET_ACTIVATION_ROUTE_CLOSED; EQUIPMENT_IMPLEMENTATION_UNSUPPORTED",
+    "product": "evidence/product-iteration-936.json",
+    "new_gameplay": false,
+    "uncertainty_reduced": [
+      "Bracelet1019 is kind25 in five retained raw stable item records; these are repeated observations of the same item, not five identities.",
+      "Actual inventory handler120697EC event0x49 calls1205E390. Its ordinary transfer branch admits kinds0..17 or28 only after service+0x58 approves. Kind25 returns0 without that service call.",
+      "Rejected event0x49 enters12061344, whose kind filter only admits19/20/22; kind25 exits without another owner lookup or transfer. Thus this exact selected-item activation route cannot supply a bracelet equipment transition.",
+      "Event0x4B calls120976A8, which permits19/20/21/26 only after service approval; actual kind25 event returns without transfer or eligibility-service call.",
+      "Allowed native event0x49 branches emit five stack arguments: item index, owner+0x188, owner+0x18c, mode8 if+0x1D4==0 else7, and literal0. Ghidra omits the fifth0 in the decompiled calls; actual push instructions and execution establish it. Concrete destination-owner semantic roles, physical event mapping and Server application remain unresolved."
+    ],
+    "limits": [
+      "No generic claim that bracelet1019 can never be used or equipped through any other native route. The event49/event4B candidate route is closed.",
+      "No physical double/right click mapping established, because the live route stopped before item input.",
+      "No exact native destination wear slot, owner mutation, item stat effects, Server transport/consumer or persistence closed.",
+      "Only the selected decoded predicate and admitted synthetic events execute; actor/service/row boundaries remain controlled."
+    ],
+    "verification": {
+      "script": "runs/iteration936-equipment-action/verify_native_admission.py",
+      "result": "runs/iteration936-equipment-action/native-admission.json",
+      "predicate_cases": 143,
+      "event_cases": 21,
+      "coverage": "Kinds0..32 and unsigned high controls, service approval0/1, invalid/clear registry controls; event49 mode and service-rejection cases plus event4B kind25.",
+      "positive_controls": "Kinds0/17/28 with service approval reach actual transfer call; service0 suppresses it. Allowed use-kind predicates also exercise service approval.",
+      "ablation": "Forcing only the ordinary classification to true for kind25 emits [1,39,41,8,0]; fresh restored native predicate emits nothing and actually enters the fallback. This is a verifier-power control, not native equipment success.",
+      "boundaries": {
+        "0x12003A1C": "Selected row lookup returns the admitted registry index",
+        "0x120C54DC": "Selected actor returns22",
+        "service+0x58": "Controlled0/1 with exact actor/item arguments",
+        "0x120A4B24": "Pre-event owner lookup; return ignored, kind25 fallback rejects before further owner access",
+        "0x120AEEF0": "Auxiliary UI reset",
+        "0x120A38E8": "Record all five transfer arguments; do not execute native transport"
+      },
+      "limits": "Actual Client code. Controlled occupied item registry, row lookup and actor/service boundaries. Transfer emission observed, not Server execution or actual owner mutation. Synthetic event0x49 is not yet mapped to a physical mouse gesture."
+    }
   }
 }

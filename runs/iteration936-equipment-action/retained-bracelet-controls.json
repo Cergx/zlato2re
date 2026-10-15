@@ -1,0 +1,41 @@
+{
+  "source": "runs/iteration889-inventory-owner-hover-retry/item-observation.json",
+  "records": [
+    {
+      "phase": "farewell-closed-after-reply",
+      "kind": 25,
+      "reference": 1019,
+      "amount": 1,
+      "sha256": "e844f29e3c0c7eb0a2ce995dea3478819fa316b8e8b74aa7bdf0c2a77a30f697"
+    },
+    {
+      "phase": "farewell-closed-after-wait",
+      "kind": 25,
+      "reference": 1019,
+      "amount": 1,
+      "sha256": "e844f29e3c0c7eb0a2ce995dea3478819fa316b8e8b74aa7bdf0c2a77a30f697"
+    },
+    {
+      "phase": "inventory-hud-tooltip-before-click",
+      "kind": 25,
+      "reference": 1019,
+      "amount": 1,
+      "sha256": "e844f29e3c0c7eb0a2ce995dea3478819fa316b8e8b74aa7bdf0c2a77a30f697"
+    },
+    {
+      "phase": "character-sheet-before-item-hover",
+      "kind": 25,
+      "reference": 1019,
+      "amount": 1,
+      "sha256": "e844f29e3c0c7eb0a2ce995dea3478819fa316b8e8b74aa7bdf0c2a77a30f697"
+    },
+    {
+      "phase": "character-sheet-after-item-hover",
+      "kind": 25,
+      "reference": 1019,
+      "amount": 1,
+      "sha256": "e844f29e3c0c7eb0a2ce995dea3478819fa316b8e8b74aa7bdf0c2a77a30f697"
+    }
+  ],
+  "limit": "Repeated observations, not distinct item identities; no new gameplay capture."
+}

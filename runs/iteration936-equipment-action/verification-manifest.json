@@ -1,0 +1,54 @@
+{
+  "iteration": 936,
+  "classification": "Research-only; no production behavior changed",
+  "commands_exercised": [
+    {
+      "argv": [
+        "python",
+        "runs/iteration936-equipment-action/observe.py"
+      ],
+      "exit_code": 1,
+      "result": "Reference variant gate stopped before reward reply/item activation; actual farewell inspected; owned cleanup and runtime content restoration passed"
+    },
+    {
+      "argv": [
+        "python",
+        "runs/iteration936-equipment-action/verify_native_admission.py"
+      ],
+      "exit_code": 0,
+      "result": "143 native predicate cases,21 native admitted event cases; force-gate ablation detects transfer and restored native kind25 rejects"
+    },
+    {
+      "argv": [
+        "python",
+        "runs/iteration936-equipment-action/record.py"
+      ],
+      "exit_code": 0,
+      "result": "Contract, failure boundary, retained controls and cleanup recorded"
+    },
+    {
+      "argv": [
+        "python",
+        "tools/validate_evidence.py"
+      ],
+      "exit_code": 0,
+      "result": "1273 evidence files; failures0"
+    }
+  ],
+  "full_suite": "Not run: no production or permanent test changes",
+  "artifacts_sha256": {
+    "execution-manifest.json": "3a5f54899b42e59f48b4542fc3a44104073339d4ea233032756bfa3b95058c76",
+    "harness-stdout.log": "3295c9e50981e76c76b5b75567995628f48a536d33ededbbeb5d4c2b28c1d573",
+    "item-observation.json": "c7fd066154b61014b35bfd0bb6370b486fb0270b57e68bd249cdc72cf9d48a78",
+    "iteration889-farewell-open-before-wait.png": "ce52fedcbb06bf6a23e6e611ccc96fc77a74e26f07136fe85f1e984938e62d75",
+    "native-admission-mapped.json": "5466fa086b6edb27c826333d0eb8afe87fbf4d051154c72ab8e0d2b4b529032a",
+    "native-admission.json": "23a6259b99abbc3f5fe99593fcbfe885f759d9d9caa430ac46639af27ab3e076",
+    "observe.py": "562c59880eb18f67795a02a757a80fcafbf889d6074366982c99491f55106bbc",
+    "observer-adaptation.json": "80920ca467bf3923873be4c3551dda5b04148a457654558509599d5240732246",
+    "record.py": "34a542f803af5f4c1b27310b669d14d70c20c89a9c1ad8e25cf915ee2444ab08",
+    "retained-bracelet-controls.json": "1f1c3a2aba8c2d727723039f999acee07501e742ef21a5f053a036c3ccd13d8a",
+    "row-constructor-mapped.json": "7a40b6ba38d8480ab97a46edf576fe11e37235fbf51e028645b09494c6067ff7",
+    "verify_native_admission.py": "714b8b3b603fe37927bd947e3446ec04cce5acde09678f1276975de1ca3c2cdd"
+  },
+  "next_milestone_started": false
+}

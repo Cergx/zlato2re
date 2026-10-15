@@ -1,0 +1,32 @@
+{
+  "reset": true,
+  "baseline_hashes_match": true,
+  "work_root": "runtime/disposable/work",
+  "external_writes": false
+}
+{"index": 1, "monotonic_s": 67.013, "content_ratio": 0.999674, "distinct_colors": 2269, "delta_from_previous_step": {"changed_ratio": 1.0}}
+{"index": 2, "monotonic_s": 73.459, "content_ratio": 0.765625, "distinct_colors": 1190, "delta_from_previous_step": {"changed_ratio": 1.0}}
+{"index": 3, "monotonic_s": 79.936, "content_ratio": 0.76888, "distinct_colors": 1628, "delta_from_previous_step": {"changed_ratio": 0.626302}}
+{"index": 4, "monotonic_s": 86.375, "content_ratio": 0.76888, "distinct_colors": 1601, "delta_from_previous_step": {"changed_ratio": 0.146159}}
+{"index": 5, "monotonic_s": 92.826, "content_ratio": 0.76888, "distinct_colors": 1609, "delta_from_previous_step": {"changed_ratio": 0.148438}}
+{"index": 6, "monotonic_s": 99.297, "content_ratio": 0.76888, "distinct_colors": 1617, "delta_from_previous_step": {"changed_ratio": 0.156901}}
+{"index": 7, "monotonic_s": 105.777, "content_ratio": 0.76888, "distinct_colors": 1623, "delta_from_previous_step": {"changed_ratio": 0.159505}}
+{"index": 8, "monotonic_s": 112.254, "content_ratio": 0.76888, "distinct_colors": 1624, "delta_from_previous_step": {"changed_ratio": 0.172526}}
+{"index": 9, "monotonic_s": 118.734, "content_ratio": 0.76888, "distinct_colors": 1622, "delta_from_previous_step": {"changed_ratio": 0.031901}}
+{"index": 10, "monotonic_s": 125.206, "content_ratio": 0.76888, "distinct_colors": 1621, "delta_from_previous_step": {"changed_ratio": 0.025065}}
+{"index": 11, "monotonic_s": 131.678, "content_ratio": 0.76888, "distinct_colors": 1622, "delta_from_previous_step": {"changed_ratio": 0.025391}}
+{"index": 12, "monotonic_s": 138.143, "content_ratio": 0.76888, "distinct_colors": 1618, "delta_from_previous_step": {"changed_ratio": 0.018229}}
+{"index": 13, "monotonic_s": 144.623, "content_ratio": 0.76888, "distinct_colors": 1620, "delta_from_previous_step": {"changed_ratio": 0.015625}}
+{"index": 14, "monotonic_s": 151.096, "content_ratio": 0.76888, "distinct_colors": 1622, "delta_from_previous_step": {"changed_ratio": 0.015625}}
+{
+  "reset": true,
+  "baseline_hashes_match": true,
+  "work_root": "runtime/disposable/work",
+  "external_writes": false
+}
+{
+  "run": "C:\\re\\zlato2re\\runs\\20261015T073929.280614Z-input-573e2c6d",
+  "status": "FAILED",
+  "result": null,
+  "error": "RuntimeError: refusing terminal reply: visible farewell content gate failed: {'phase': 'before no-input interval', 'expected_screen': \"Kotar farewell phrase and visible '1. \u041f\u0440\u043e\u0449\u0430\u0439\u0442\u0435.' reply row\", 'dialogue_open': True, 'region': [230, 520, 700, 575], 'mean_abs_luma': 13.371992263056093, 'changed_gt8_fraction': 0.09945841392649904, 'accepted': False}"
+}

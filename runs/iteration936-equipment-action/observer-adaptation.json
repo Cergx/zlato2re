@@ -1,0 +1,11 @@
+{
+  "source": "runs\\iteration889-inventory-owner-hover-retry\\observe.py",
+  "source_sha256": "e53047a72f5614313ba885c68b352845b21e134dc6171b8a5db1973245bfe786",
+  "changes": {
+    "output_path": 3,
+    "snapshot": 1,
+    "action": 1,
+    "setup_settle": 1
+  },
+  "transformed_source_sha256": "f0b28880e807dc35cc5e5e41fa2a9d9f3ef1fbfc5e88aca2ea122e96cd5db22e"
+}

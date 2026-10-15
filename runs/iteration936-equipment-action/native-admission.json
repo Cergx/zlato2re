@@ -1,0 +1,3614 @@
+{
+  "status": "PASS",
+  "module_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+  "native_predicate_cases": [
+    {
+      "kind": 0,
+      "service": 0,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 0
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 0,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 1,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 1
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 1,
+      "service": 0,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 0
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 1,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 1,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 1
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 2,
+      "service": 0,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 0
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 2,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 1,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 1
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 3,
+      "service": 0,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 0
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 3,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 1,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 1
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 4,
+      "service": 0,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 0
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 4,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 1,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 1
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 5,
+      "service": 0,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 0
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 5,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 1,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 1
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 6,
+      "service": 0,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 0
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 6,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 1,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 1
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 7,
+      "service": 0,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 0
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 7,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 1,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 1
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 8,
+      "service": 0,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 0
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 8,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 1,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 1
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 9,
+      "service": 0,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 0
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 9,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 1,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 1
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 10,
+      "service": 0,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 0
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 10,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 1,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 1
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 11,
+      "service": 0,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 0
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 11,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 1,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 1
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 12,
+      "service": 0,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 0
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 12,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 1,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 1
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 13,
+      "service": 0,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 0
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 13,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 1,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 1
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 14,
+      "service": 0,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 0
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 14,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 1,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 1
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 15,
+      "service": 0,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 0
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 15,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 1,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 1
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 16,
+      "service": 0,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 0
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 16,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 1,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 1
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 17,
+      "service": 0,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 0
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 17,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 1,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 1
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 18,
+      "service": 0,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 42,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 18,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 42,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 19,
+      "service": 0,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 42,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 19,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 42,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 20,
+      "service": 0,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 42,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 20,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 42,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 21,
+      "service": 0,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 42,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 21,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 42,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 22,
+      "service": 0,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 42,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 22,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 42,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 23,
+      "service": 0,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 42,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 23,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 42,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 24,
+      "service": 0,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 42,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 24,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 42,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 25,
+      "service": 0,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 42,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 25,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 42,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 26,
+      "service": 0,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 42,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 26,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 42,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 27,
+      "service": 0,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 42,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 27,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 42,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 28,
+      "service": 0,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 0
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 28,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 1,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 1
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 29,
+      "service": 0,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 29,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 30,
+      "service": 0,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 30,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 31,
+      "service": 0,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 31,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 32,
+      "service": 0,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 32,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 2147483647,
+      "service": 0,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 2147483647,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 4294967295,
+      "service": 0,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 4294967295,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 0,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": false,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 31,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 0,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 2,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 21,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 0,
+      "service": 1,
+      "event": null,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 4294967295,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 21,
+      "native_entries": {
+        "0x1205e390": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 0,
+      "service": 0,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 0,
+      "service": 1,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 1,
+      "service": 0,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 1,
+      "service": 1,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 2,
+      "service": 0,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 2,
+      "service": 1,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 3,
+      "service": 0,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 3,
+      "service": 1,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 4,
+      "service": 0,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 4,
+      "service": 1,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 5,
+      "service": 0,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 5,
+      "service": 1,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 6,
+      "service": 0,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 6,
+      "service": 1,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 7,
+      "service": 0,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 7,
+      "service": 1,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 8,
+      "service": 0,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 8,
+      "service": 1,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 9,
+      "service": 0,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 9,
+      "service": 1,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 10,
+      "service": 0,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 10,
+      "service": 1,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 11,
+      "service": 0,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 11,
+      "service": 1,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 12,
+      "service": 0,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 12,
+      "service": 1,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 13,
+      "service": 0,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 13,
+      "service": 1,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 14,
+      "service": 0,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 14,
+      "service": 1,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 15,
+      "service": 0,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 15,
+      "service": 1,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 16,
+      "service": 0,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 16,
+      "service": 1,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 17,
+      "service": 0,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 17,
+      "service": 1,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 18,
+      "service": 0,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 18,
+      "service": 1,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 40,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 19,
+      "service": 0,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 0
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 19,
+      "service": 1,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 1,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 1
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 20,
+      "service": 0,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 0
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 20,
+      "service": 1,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 1,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 1
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 21,
+      "service": 0,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 0
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 21,
+      "service": 1,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 1,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 1
+        }
+      ],
+      "instruction_count": 54,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 22,
+      "service": 0,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 44,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 22,
+      "service": 1,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 44,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 23,
+      "service": 0,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 44,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 23,
+      "service": 1,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 44,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 24,
+      "service": 0,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 44,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 24,
+      "service": 1,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 44,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 25,
+      "service": 0,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 44,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 25,
+      "service": 1,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 44,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 26,
+      "service": 0,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 0
+        }
+      ],
+      "instruction_count": 56,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 26,
+      "service": 1,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 1,
+      "calls": [
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 1
+        }
+      ],
+      "instruction_count": 56,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 27,
+      "service": 0,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 44,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 27,
+      "service": 1,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 44,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 28,
+      "service": 0,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 44,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 28,
+      "service": 1,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 44,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 29,
+      "service": 0,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 44,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 29,
+      "service": 1,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 44,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 30,
+      "service": 0,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 44,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 30,
+      "service": 1,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 44,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 31,
+      "service": 0,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 44,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 31,
+      "service": 1,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 44,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 32,
+      "service": 0,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 44,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 32,
+      "service": 1,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 44,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 2147483647,
+      "service": 0,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 44,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 2147483647,
+      "service": 1,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 44,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 4294967295,
+      "service": 0,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 44,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 4294967295,
+      "service": 1,
+      "event": null,
+      "predicate": "0x120976a8",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [],
+      "instruction_count": 44,
+      "native_entries": {
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    }
+  ],
+  "native_event_cases": [
+    {
+      "kind": 0,
+      "service": 1,
+      "event": 73,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "owner_lookup",
+          "key": 39
+        },
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 1
+        },
+        {
+          "kind": "transfer_boundary",
+          "args": [
+            1,
+            39,
+            41,
+            8,
+            0
+          ]
+        }
+      ],
+      "instruction_count": 133,
+      "native_entries": {
+        "0x120697ec": 1,
+        "0x1205e390": 1
+      },
+      "transfer_calls": [
+        [
+          1,
+          39,
+          41,
+          8,
+          0
+        ]
+      ]
+    },
+    {
+      "kind": 0,
+      "service": 1,
+      "event": 73,
+      "predicate": "0x1205e390",
+      "state": 1,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "owner_lookup",
+          "key": 39
+        },
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 1
+        },
+        {
+          "kind": "transfer_boundary",
+          "args": [
+            1,
+            39,
+            41,
+            7,
+            0
+          ]
+        }
+      ],
+      "instruction_count": 133,
+      "native_entries": {
+        "0x120697ec": 1,
+        "0x1205e390": 1
+      },
+      "transfer_calls": [
+        [
+          1,
+          39,
+          41,
+          7,
+          0
+        ]
+      ]
+    },
+    {
+      "kind": 17,
+      "service": 1,
+      "event": 73,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "owner_lookup",
+          "key": 39
+        },
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 1
+        },
+        {
+          "kind": "transfer_boundary",
+          "args": [
+            1,
+            39,
+            41,
+            8,
+            0
+          ]
+        }
+      ],
+      "instruction_count": 133,
+      "native_entries": {
+        "0x120697ec": 1,
+        "0x1205e390": 1
+      },
+      "transfer_calls": [
+        [
+          1,
+          39,
+          41,
+          8,
+          0
+        ]
+      ]
+    },
+    {
+      "kind": 17,
+      "service": 1,
+      "event": 73,
+      "predicate": "0x1205e390",
+      "state": 1,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "owner_lookup",
+          "key": 39
+        },
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 1
+        },
+        {
+          "kind": "transfer_boundary",
+          "args": [
+            1,
+            39,
+            41,
+            7,
+            0
+          ]
+        }
+      ],
+      "instruction_count": 133,
+      "native_entries": {
+        "0x120697ec": 1,
+        "0x1205e390": 1
+      },
+      "transfer_calls": [
+        [
+          1,
+          39,
+          41,
+          7,
+          0
+        ]
+      ]
+    },
+    {
+      "kind": 18,
+      "service": 1,
+      "event": 73,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 18,
+      "calls": [
+        {
+          "kind": "owner_lookup",
+          "key": 39
+        }
+      ],
+      "instruction_count": 158,
+      "native_entries": {
+        "0x120697ec": 1,
+        "0x1205e390": 1,
+        "0x12061344": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 18,
+      "service": 1,
+      "event": 73,
+      "predicate": "0x1205e390",
+      "state": 1,
+      "occupied": true,
+      "index": 1,
+      "return": 18,
+      "calls": [
+        {
+          "kind": "owner_lookup",
+          "key": 39
+        }
+      ],
+      "instruction_count": 158,
+      "native_entries": {
+        "0x120697ec": 1,
+        "0x1205e390": 1,
+        "0x12061344": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 19,
+      "service": 1,
+      "event": 73,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "owner_lookup",
+          "key": 39
+        },
+        {
+          "kind": "owner_lookup",
+          "key": 37
+        }
+      ],
+      "instruction_count": 162,
+      "native_entries": {
+        "0x120697ec": 1,
+        "0x1205e390": 1,
+        "0x12061344": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 19,
+      "service": 1,
+      "event": 73,
+      "predicate": "0x1205e390",
+      "state": 1,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "owner_lookup",
+          "key": 39
+        },
+        {
+          "kind": "owner_lookup",
+          "key": 37
+        }
+      ],
+      "instruction_count": 162,
+      "native_entries": {
+        "0x120697ec": 1,
+        "0x1205e390": 1,
+        "0x12061344": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 22,
+      "service": 1,
+      "event": 73,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "owner_lookup",
+          "key": 39
+        },
+        {
+          "kind": "owner_lookup",
+          "key": 37
+        }
+      ],
+      "instruction_count": 160,
+      "native_entries": {
+        "0x120697ec": 1,
+        "0x1205e390": 1,
+        "0x12061344": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 22,
+      "service": 1,
+      "event": 73,
+      "predicate": "0x1205e390",
+      "state": 1,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "owner_lookup",
+          "key": 39
+        },
+        {
+          "kind": "owner_lookup",
+          "key": 37
+        }
+      ],
+      "instruction_count": 160,
+      "native_entries": {
+        "0x120697ec": 1,
+        "0x1205e390": 1,
+        "0x12061344": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 25,
+      "service": 1,
+      "event": 73,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 25,
+      "calls": [
+        {
+          "kind": "owner_lookup",
+          "key": 39
+        }
+      ],
+      "instruction_count": 158,
+      "native_entries": {
+        "0x120697ec": 1,
+        "0x1205e390": 1,
+        "0x12061344": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 25,
+      "service": 1,
+      "event": 73,
+      "predicate": "0x1205e390",
+      "state": 1,
+      "occupied": true,
+      "index": 1,
+      "return": 25,
+      "calls": [
+        {
+          "kind": "owner_lookup",
+          "key": 39
+        }
+      ],
+      "instruction_count": 158,
+      "native_entries": {
+        "0x120697ec": 1,
+        "0x1205e390": 1,
+        "0x12061344": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 26,
+      "service": 1,
+      "event": 73,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 26,
+      "calls": [
+        {
+          "kind": "owner_lookup",
+          "key": 39
+        }
+      ],
+      "instruction_count": 158,
+      "native_entries": {
+        "0x120697ec": 1,
+        "0x1205e390": 1,
+        "0x12061344": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 26,
+      "service": 1,
+      "event": 73,
+      "predicate": "0x1205e390",
+      "state": 1,
+      "occupied": true,
+      "index": 1,
+      "return": 26,
+      "calls": [
+        {
+          "kind": "owner_lookup",
+          "key": 39
+        }
+      ],
+      "instruction_count": 158,
+      "native_entries": {
+        "0x120697ec": 1,
+        "0x1205e390": 1,
+        "0x12061344": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 28,
+      "service": 1,
+      "event": 73,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "owner_lookup",
+          "key": 39
+        },
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 1
+        },
+        {
+          "kind": "transfer_boundary",
+          "args": [
+            1,
+            39,
+            41,
+            8,
+            0
+          ]
+        }
+      ],
+      "instruction_count": 133,
+      "native_entries": {
+        "0x120697ec": 1,
+        "0x1205e390": 1
+      },
+      "transfer_calls": [
+        [
+          1,
+          39,
+          41,
+          8,
+          0
+        ]
+      ]
+    },
+    {
+      "kind": 28,
+      "service": 1,
+      "event": 73,
+      "predicate": "0x1205e390",
+      "state": 1,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "owner_lookup",
+          "key": 39
+        },
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 1
+        },
+        {
+          "kind": "transfer_boundary",
+          "args": [
+            1,
+            39,
+            41,
+            7,
+            0
+          ]
+        }
+      ],
+      "instruction_count": 133,
+      "native_entries": {
+        "0x120697ec": 1,
+        "0x1205e390": 1
+      },
+      "transfer_calls": [
+        [
+          1,
+          39,
+          41,
+          7,
+          0
+        ]
+      ]
+    },
+    {
+      "kind": 29,
+      "service": 1,
+      "event": 73,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 29,
+      "calls": [
+        {
+          "kind": "owner_lookup",
+          "key": 39
+        }
+      ],
+      "instruction_count": 156,
+      "native_entries": {
+        "0x120697ec": 1,
+        "0x1205e390": 1,
+        "0x12061344": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 29,
+      "service": 1,
+      "event": 73,
+      "predicate": "0x1205e390",
+      "state": 1,
+      "occupied": true,
+      "index": 1,
+      "return": 29,
+      "calls": [
+        {
+          "kind": "owner_lookup",
+          "key": 39
+        }
+      ],
+      "instruction_count": 156,
+      "native_entries": {
+        "0x120697ec": 1,
+        "0x1205e390": 1,
+        "0x12061344": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 0,
+      "service": 0,
+      "event": 73,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "owner_lookup",
+          "key": 39
+        },
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 0
+        }
+      ],
+      "instruction_count": 170,
+      "native_entries": {
+        "0x120697ec": 1,
+        "0x1205e390": 1,
+        "0x12061344": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 28,
+      "service": 0,
+      "event": 73,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 28,
+      "calls": [
+        {
+          "kind": "owner_lookup",
+          "key": 39
+        },
+        {
+          "kind": "selected_actor"
+        },
+        {
+          "kind": "service58",
+          "args": [
+            22,
+            1
+          ],
+          "return": 0
+        }
+      ],
+      "instruction_count": 170,
+      "native_entries": {
+        "0x120697ec": 1,
+        "0x1205e390": 1,
+        "0x12061344": 1
+      },
+      "transfer_calls": []
+    },
+    {
+      "kind": 25,
+      "service": 1,
+      "event": 75,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "owner_lookup",
+          "key": 39
+        }
+      ],
+      "instruction_count": 106,
+      "native_entries": {
+        "0x120697ec": 1,
+        "0x120976a8": 1
+      },
+      "transfer_calls": []
+    }
+  ],
+  "ablation": {
+    "forced_gate_red": {
+      "kind": 25,
+      "service": 1,
+      "event": 73,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 0,
+      "calls": [
+        {
+          "kind": "owner_lookup",
+          "key": 39
+        },
+        {
+          "kind": "ABLATION_force_equip_predicate"
+        },
+        {
+          "kind": "transfer_boundary",
+          "args": [
+            1,
+            39,
+            41,
+            8,
+            0
+          ]
+        }
+      ],
+      "instruction_count": 81,
+      "native_entries": {
+        "0x120697ec": 1,
+        "0x1205e390": 1
+      },
+      "transfer_calls": [
+        [
+          1,
+          39,
+          41,
+          8,
+          0
+        ]
+      ]
+    },
+    "restored_green": {
+      "kind": 25,
+      "service": 1,
+      "event": 73,
+      "predicate": "0x1205e390",
+      "state": 0,
+      "occupied": true,
+      "index": 1,
+      "return": 25,
+      "calls": [
+        {
+          "kind": "owner_lookup",
+          "key": 39
+        }
+      ],
+      "instruction_count": 158,
+      "native_entries": {
+        "0x120697ec": 1,
+        "0x1205e390": 1,
+        "0x12061344": 1
+      },
+      "transfer_calls": []
+    }
+  },
+  "scope": "Actual Client code. Controlled occupied item registry, row lookup and actor/service boundaries. Transfer emission observed, not Server execution or actual owner mutation. Synthetic event0x49 is not yet mapped to a physical mouse gesture.",
+  "boundaries": {
+    "0x12003A1C": "Selected row lookup returns the admitted registry index",
+    "0x120C54DC": "Selected actor returns22",
+    "service+0x58": "Controlled0/1 with exact actor/item arguments",
+    "0x120A4B24": "Pre-event owner lookup; return ignored, kind25 fallback rejects before further owner access",
+    "0x120AEEF0": "Auxiliary UI reset",
+    "0x120A38E8": "Record all five transfer arguments; do not execute native transport"
+  },
+  "conclusion": "Kind25 reaches neither ordinary event49 transfer nor its kind19/20/22 fallback; candidate bracelet1019 is unsupported by this equipment activation route. Other native routes are not globally excluded."
+}

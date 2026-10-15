@@ -1,0 +1,280 @@
+{
+  "attempt": 1,
+  "method_change": "New item activation experiment, not a repeat of hover evidence",
+  "prior_attempt": null,
+  "iteration": 936,
+  "observer_script": "C:\\re\\zlato2re\\runs\\iteration936-equipment-action\\observe.py",
+  "observer_script_sha256": "562c59880eb18f67795a02a757a80fcafbf889d6074366982c99491f55106bbc",
+  "native_contract_source": {
+    "path": "evidence/native-server-full-disassembly-20260916.txt",
+    "line_range": [
+      95392,
+      95484
+    ],
+    "function": "Server FUN_1404cd28 at 0x1404cd28; direct owner/registry bitmap access, numeric item index, item field reads"
+  },
+  "named_contract": "Native activation admission and owner/equipment mutation for verified Hero bracelet1019",
+  "purpose": "Reuse proven gates, sample both actor owners before/no-action/after one double-click; right-click alternative only if owners and known panel remain unchanged",
+  "outer_process": {
+    "argv": [
+      "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "C:\\re\\zlato2re\\runs\\iteration936-equipment-action\\observe.py"
+    ],
+    "cwd": "C:\\re\\zlato2re",
+    "shell": false,
+    "timeout_seconds": 540,
+    "stdout": "C:\\re\\zlato2re\\runs\\iteration936-equipment-action\\runner.stdout.log",
+    "stderr": "C:\\re\\zlato2re\\runs\\iteration936-equipment-action\\runner.stderr.log"
+  },
+  "harness_arguments": [
+    "C:\\re\\zlato2re\\tools\\_native_menu_input.py",
+    "--steps",
+    "DRAG@768:147,DRAG@847:724,DRAG@255:573,DRAG@255:695,DRAG@753:700,DRAG@753:700,DRAG@753:700,DRAG@255:695,DRAG@300:685,DRAG@300:635,DRAG@753:700,DRAG@753:700,DRAG@753:700,DRAG@300:685,DRAG@300:553",
+    "--wait-seconds",
+    "150",
+    "--settle-seconds",
+    "2.5",
+    "--hover-seconds",
+    "0.8",
+    "--menu-colors",
+    "1800"
+  ],
+  "working_directory": "C:\\re\\zlato2re",
+  "resolved_paths": {
+    "project_root": "C:\\re\\zlato2re",
+    "run_target": "C:\\re\\zlato2re\\runs\\iteration936-equipment-action",
+    "runtime_work": "C:\\re\\zlato2re\\runtime\\disposable\\work",
+    "dxwnd_executable": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.exe",
+    "game_executable": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe",
+    "client_module": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Client.dll",
+    "server_module": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Server.dll"
+  },
+  "dxwnd_child_arguments": [
+    "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.exe",
+    "/C:dxwnd.ini",
+    "/R:1"
+  ],
+  "dxwnd_child_cwd": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd",
+  "input_scope": {
+    "route": [
+      "DRAG@768:147",
+      "DRAG@847:724",
+      "DRAG@255:573",
+      "DRAG@255:695",
+      "DRAG@753:700",
+      "DRAG@753:700",
+      "DRAG@753:700",
+      "DRAG@255:695",
+      "DRAG@300:685",
+      "DRAG@300:635",
+      "DRAG@753:700",
+      "DRAG@753:700",
+      "DRAG@753:700",
+      "DRAG@300:685",
+      "DRAG@300:553"
+    ],
+    "terminal_reply": "DRAG@300:553 exactly once after two screenshot gates; after the reward, open the inventory UI, then move the cursor to the verified second item cell once without clicking; sample Hero owner/current-item records before and after the hover",
+    "item_activation": "At most one double-click and one conditional right-click at screenshot/owner-verified item; no drag/drop, save, debugger or process writes"
+  },
+  "screenshot_gate": {
+    "farewell_open_region": [
+      230,
+      520,
+      700,
+      575
+    ],
+    "item_notification_region": [
+      200,
+      700,
+      500,
+      717
+    ],
+    "item_notification_positive_control": {
+      "path": "runs\\iteration881-kotar-farewell-bracket\\farewell-closed-after-reply.png",
+      "sha256": "0b9be3e3ab05bf4aa4978df3942236d6ec055419b5f510a43cc20ef52ca67b3a"
+    },
+    "item_notification_blank_control": {
+      "path": "runs\\iteration881-kotar-farewell-bracket\\farewell-closed-after-wait.png",
+      "sha256": "d58edbb987ccbe62307f3192b47649618aab6d2b8f29fb559ef47c7f481de32d"
+    },
+    "item_notification_gate": {
+      "positive_mean_abs_luma_lt": 2.0,
+      "blank_mean_abs_luma_gt_positive_plus": 5.0,
+      "positive_vs_blank_reference_mean_abs_luma": 14.8029
+    },
+    "inventory_hud_tooltip_region": [
+      0,
+      570,
+      195,
+      630
+    ],
+    "inventory_sheet_regions": {
+      "heading": [
+        278,
+        0,
+        650,
+        45
+      ],
+      "second_item_cell": [
+        198,
+        694,
+        259,
+        760
+      ]
+    },
+    "item_tooltip_title_region": [
+      120,
+      490,
+      350,
+      526
+    ],
+    "inventory_hud_positive_control": {
+      "path": "runs\\iteration888-inventory-hover\\screenshots\\inventory-hud-tooltip-before-click.png",
+      "sha256": "cccacfe157a99e476d0696c9adddc854bbbd145b1ee26ef3bfa5954c1e143bec"
+    },
+    "inventory_no_panel_control": {
+      "path": "runs\\iteration889-inventory-owner-hover\\iteration889-inventory-hud-tooltip-before-click.png",
+      "sha256": "913017594d46214a25474b19d9691a32ca1259c3734b9e79626af5f446475f04"
+    },
+    "item_tooltip_positive_control": {
+      "path": "runs\\iteration888-inventory-hover\\screenshots\\character-sheet-after-item-hover.png",
+      "sha256": "75a5c869168ba9803b764a1a26ec2f40e4f10a0af9d9098e48892c0fb65fa6bc"
+    },
+    "item_tooltip_no_hover_control": {
+      "path": "runs\\iteration888-inventory-hover\\screenshots\\character-sheet-before-item-hover.png",
+      "sha256": "2afe2600acafe35be25c2cbcd17b227b436c6de7e6976ac8293e3bc527770c67"
+    },
+    "cropped_gates": {
+      "positive_mean_abs_luma_lt": 2.0,
+      "negative_control_mean_abs_luma_gt_positive_plus": 5.0
+    },
+    "reference_screenshots": {
+      "farewell_open": {
+        "path": "runs\\iteration874-journal-ui\\screenshots\\step-014-choice.png",
+        "sha256": "5893e9c1cdb8a88989d8e03a9bb9dc07133869aa338090297eb57d61603df7a9"
+      },
+      "farewell_closed": {
+        "path": "runs\\iteration874-journal-ui\\screenshots\\step-015-goodbye.png",
+        "sha256": "0bdf8f49673423a396bb1f14c9063341b24fd3036c29d4825da178074fa8ec4a"
+      },
+      "item_notification_positive": {
+        "path": "runs\\iteration881-kotar-farewell-bracket\\farewell-closed-after-reply.png",
+        "sha256": "0b9be3e3ab05bf4aa4978df3942236d6ec055419b5f510a43cc20ef52ca67b3a"
+      },
+      "item_notification_blank": {
+        "path": "runs\\iteration881-kotar-farewell-bracket\\farewell-closed-after-wait.png",
+        "sha256": "d58edbb987ccbe62307f3192b47649618aab6d2b8f29fb559ef47c7f481de32d"
+      },
+      "inventory_hud_positive": {
+        "path": "runs\\iteration888-inventory-hover\\screenshots\\inventory-hud-tooltip-before-click.png",
+        "sha256": "cccacfe157a99e476d0696c9adddc854bbbd145b1ee26ef3bfa5954c1e143bec"
+      },
+      "inventory_no_panel_control": {
+        "path": "runs\\iteration889-inventory-owner-hover\\iteration889-inventory-hud-tooltip-before-click.png",
+        "sha256": "913017594d46214a25474b19d9691a32ca1259c3734b9e79626af5f446475f04"
+      },
+      "character_sheet_positive": {
+        "path": "runs\\iteration888-inventory-hover\\screenshots\\character-sheet-before-item-hover.png",
+        "sha256": "2afe2600acafe35be25c2cbcd17b227b436c6de7e6976ac8293e3bc527770c67"
+      },
+      "item_tooltip_positive": {
+        "path": "runs\\iteration888-inventory-hover\\screenshots\\character-sheet-after-item-hover.png",
+        "sha256": "75a5c869168ba9803b764a1a26ec2f40e4f10a0af9d9098e48892c0fb65fa6bc"
+      },
+      "item_tooltip_no_hover_control": {
+        "path": "runs\\iteration888-inventory-hover\\screenshots\\character-sheet-before-item-hover.png",
+        "sha256": "2afe2600acafe35be25c2cbcd17b227b436c6de7e6976ac8293e3bc527770c67"
+      }
+    },
+    "text_similarity_thresholds": {
+      "mean_abs_luma_lt": 2.0,
+      "changed_gt8_fraction_lt": 0.02
+    },
+    "calibration": {
+      "positive_same_route_farewell": {
+        "path": "runs/20261013T155251.860415Z-input-0b71e1d8/screenshots/step-014-DRAG.png",
+        "sha256": "7ec156306bd9871d683f7b8096eee1a6d11a256c011c4fbd6ffd6717de1f1986",
+        "mean_abs_luma": 0.0,
+        "changed_gt8_fraction": 0.0
+      },
+      "negative_different_dialogue": {
+        "path": "runs/iteration874-journal-ui/screenshots/step-013-scroll.png",
+        "sha256": "329ef677c95b568b5bffdea109d753aeb5477997e587e9aafa0ac4ff354d9610",
+        "mean_abs_luma": 15.8038,
+        "changed_gt8_fraction": 0.1188
+      },
+      "positive_same_route_closed": {
+        "path": "runs/20261013T155251.860415Z-input-0b71e1d8/screenshots/step-015-DRAG.png",
+        "sha256": "078de45a0fc81f6dfe006df7ffdb634079d68f9214070fe1fa600c6c8ea883cf",
+        "mean_abs_luma": 0.0032,
+        "changed_gt8_fraction": 0.0002
+      }
+    }
+  },
+  "focus_acquisition": "Iteration889 targets only the validated disposable GX-Class HWND: ShowWindow(SW_RESTORE), attach only to the target game input thread, BringWindowToTop, SetForegroundWindow, bounded retries; every input still requires GetForegroundWindow()==hwnd.",
+  "memory_access": "OpenProcess(PROCESS_QUERY_INFORMATION|PROCESS_VM_READ); ReadProcessMemory only; no debugger or writes",
+  "prelaunch_checks": {
+    "game_or_dxwnd_processes": [],
+    "runtime_work_sha256": {
+      "game_executable": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+      "dxwnd_executable": "dfd643c4c8983e6352a718905aa4b8cbe63a5fbf5021d31ebf57c6faffa06f61",
+      "client_module": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+      "server_module": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+    },
+    "disposable_baseline_metadata_exists": true,
+    "disposable_reset_preflight": {
+      "status_at_manifest_write": "pending; reset is executed by the proven menu harness before launch",
+      "runner": "C:\\re\\zlato2re\\tools\\_native_menu_input.py",
+      "reset_method": "automation.lifecycle.reset() from tools/_native_menu_input.py::main",
+      "reset_callsite_lines": [
+        365,
+        368
+      ]
+    },
+    "run_target_under_project_root": true,
+    "run_target_outside_protected_roots": true,
+    "run_target_path_characters": 49
+  },
+  "status": "FAILED",
+  "actual_harness": {
+    "return_code": 1,
+    "stdout_log": "runs/iteration936-equipment-action/harness-stdout.log",
+    "summary": {
+      "run": "C:\\re\\zlato2re\\runs\\20261015T073929.280614Z-input-573e2c6d",
+      "status": "FAILED",
+      "result": null,
+      "error": "RuntimeError: refusing terminal reply: visible farewell content gate failed: {'phase': 'before no-input interval', 'expected_screen': \"Kotar farewell phrase and visible '1. Прощайте.' reply row\", 'dialogue_open': True, 'region': [230, 520, 700, 575], 'mean_abs_luma': 13.371992263056093, 'changed_gt8_fraction': 0.09945841392649904, 'accepted': False}"
+    },
+    "actual_disposable_reset_result": {
+      "reset": true,
+      "baseline_hashes_match": true,
+      "work_root": "runtime/disposable/work",
+      "external_writes": false
+    },
+    "harness_run_directory": "runs\\20261015T073929.280614Z-input-573e2c6d",
+    "harness_manifest_cleanup": {
+      "status": "FAILED",
+      "hkcu_restored": true,
+      "disposable_reset_after": true,
+      "cleanup_errors": [],
+      "game_artifacts": []
+    }
+  },
+  "actual_disposable_reset_result": {
+    "reset": true,
+    "baseline_hashes_match": true,
+    "work_root": "runtime/disposable/work",
+    "external_writes": false
+  },
+  "postrun_runtime_integrity": {
+    "base_content_unchanged": true,
+    "disposable_work_matches_expected_baseline": true,
+    "base_game_file_count": 68,
+    "base_dxwnd_file_count": 2612,
+    "work_game_file_count": 68,
+    "work_dxwnd_file_count": 2612,
+    "remaining_game_or_dxwnd_processes": [],
+    "interpretation": "Exact tree SHA-256 comparison against the project-local disposable baseline and explicit private DXWnd profile hash."
+  },
+  "error": null
+}

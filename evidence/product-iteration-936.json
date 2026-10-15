@@ -1,0 +1,107 @@
+{
+  "iteration": 936,
+  "status": "RESEARCH_ONLY_SCOPED_BRACELET_ACTIVATION_ROUTE_CLOSED; EQUIPMENT_IMPLEMENTATION_UNSUPPORTED",
+  "missing_gameplay_contract": "Native item-action admission, exact owner/wear-slot transition and resulting state change for Hero-owned bracelet1019.",
+  "method_and_pivot": "Reuse889 owned-item identity and proven gated route; live attempt safely rejected a different farewell text variant before the terminal reward reply or any item action. Pivot to the actual inventory handler and execute Client bytes under declared row/actor/service boundaries instead of retrying startup or tracing adjacent render helpers.",
+  "uncertainty_actually_reduced": [
+    "Bracelet1019 is kind25 in five retained raw stable item records; these are repeated observations of the same item, not five identities.",
+    "Actual inventory handler120697EC event0x49 calls1205E390. Its ordinary transfer branch admits kinds0..17 or28 only after service+0x58 approves. Kind25 returns0 without that service call.",
+    "Rejected event0x49 enters12061344, whose kind filter only admits19/20/22; kind25 exits without another owner lookup or transfer. Thus this exact selected-item activation route cannot supply a bracelet equipment transition.",
+    "Event0x4B calls120976A8, which permits19/20/21/26 only after service approval; actual kind25 event returns without transfer or eligibility-service call.",
+    "Allowed native event0x49 branches emit five stack arguments: item index, owner+0x188, owner+0x18c, mode8 if+0x1D4==0 else7, and literal0. Ghidra omits the fifth0 in the decompiled calls; actual push instructions and execution establish it. Concrete destination-owner semantic roles, physical event mapping and Server application remain unresolved."
+  ],
+  "new_executable_gameplay_behavior": false,
+  "production_files_changed": [],
+  "integration_decision": "Do not add a fake bracelet equip control, hardcoded slot, reject-only inspector or unsupported owner mutation. Preserve the source/code contract and choose an admitted kind-compatible owned item for a real transition.",
+  "static_queries": {
+    "backend": "Existing MCP Client.dll queried read-only; no writable headless copy or database mutation requested. Backend historical import path is not used as the current input; actual Client bytes are independently SHA256-pinned.",
+    "core_addresses": [
+      "0x120697EC",
+      "0x1205E390",
+      "0x12061344",
+      "0x120976A8"
+    ],
+    "diagnostics_not_gameplay": "Earlier constructor/resource-loader/row render/cleanup lookups did not resolve activation. MCP had no function at12045A18; mapped bytes show rendering-related code. No such lookup is counted as implementation-enabling progress.",
+    "module_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "proof": "runs/iteration936-equipment-action/native-admission-mapped.json"
+  },
+  "native_byte_execution": {
+    "script": "runs/iteration936-equipment-action/verify_native_admission.py",
+    "result": "runs/iteration936-equipment-action/native-admission.json",
+    "predicate_cases": 143,
+    "event_cases": 21,
+    "coverage": "Kinds0..32 and unsigned high controls, service approval0/1, invalid/clear registry controls; event49 mode and service-rejection cases plus event4B kind25.",
+    "positive_controls": "Kinds0/17/28 with service approval reach actual transfer call; service0 suppresses it. Allowed use-kind predicates also exercise service approval.",
+    "ablation": "Forcing only the ordinary classification to true for kind25 emits [1,39,41,8,0]; fresh restored native predicate emits nothing and actually enters the fallback. This is a verifier-power control, not native equipment success.",
+    "boundaries": {
+      "0x12003A1C": "Selected row lookup returns the admitted registry index",
+      "0x120C54DC": "Selected actor returns22",
+      "service+0x58": "Controlled0/1 with exact actor/item arguments",
+      "0x120A4B24": "Pre-event owner lookup; return ignored, kind25 fallback rejects before further owner access",
+      "0x120AEEF0": "Auxiliary UI reset",
+      "0x120A38E8": "Record all five transfer arguments; do not execute native transport"
+    },
+    "limits": "Actual Client code. Controlled occupied item registry, row lookup and actor/service boundaries. Transfer emission observed, not Server execution or actual owner mutation. Synthetic event0x49 is not yet mapped to a physical mouse gesture."
+  },
+  "live_attempt": {
+    "run": "runs/iteration936-equipment-action/",
+    "harness_run": "runs\\20261015T073929.280614Z-input-573e2c6d",
+    "return_code": 1,
+    "error": "RuntimeError: refusing terminal reply: visible farewell content gate failed: {'phase': 'before no-input interval', 'expected_screen': \"Kotar farewell phrase and visible '1. Прощайте.' reply row\", 'dialogue_open': True, 'region': [230, 520, 700, 575], 'mean_abs_luma': 13.371992263056093, 'changed_gt8_fraction': 0.09945841392649904, 'accepted': False}",
+    "actual_screen": "Visually inspected native farewell variant starts Хм... Какой ты нетерпеливый, mentions the bracelet and ends with visible 1. Прощайте. Its content differs from the874 reference, so the gate correctly refused input. Not a load failure, absence of dialogue, or item-action failure.",
+    "new_item_actions_sent": 0,
+    "terminal_reward_reply_sent": false,
+    "full_owner_action_samples": "Not reached; no before/after equipment mutation was observed.",
+    "relaunches": 0
+  },
+  "verification": {
+    "command": "python runs/iteration936-equipment-action/verify_native_admission.py",
+    "result": "PASS:143 predicate controls,21 event controls, ablation RED/restored GREEN. No production change, full suite not rerun.",
+    "development_corrections": [
+      "Initial oracle lacked the existing .omp/tooling/iteration926-native-engine import path; reused it, no package installation.",
+      "An oracle expectation omitted the fifth native transfer argument. Read actual call-site pushes and corrected the expectation; native transport was not changed.",
+      "One edit was rejected for unseen/shifted anchors; reread and applied the corrected anchors."
+    ],
+    "artifacts_sha256": {
+      "observe.py": "562c59880eb18f67795a02a757a80fcafbf889d6074366982c99491f55106bbc",
+      "observer-adaptation.json": "80920ca467bf3923873be4c3551dda5b04148a457654558509599d5240732246",
+      "verify_native_admission.py": "714b8b3b603fe37927bd947e3446ec04cce5acde09678f1276975de1ca3c2cdd",
+      "native-admission.json": "23a6259b99abbc3f5fe99593fcbfe885f759d9d9caa430ac46639af27ab3e076",
+      "native-admission-mapped.json": "5466fa086b6edb27c826333d0eb8afe87fbf4d051154c72ab8e0d2b4b529032a",
+      "retained-bracelet-controls.json": "1f1c3a2aba8c2d727723039f999acee07501e742ef21a5f053a036c3ccd13d8a",
+      "item-observation.json": "c7fd066154b61014b35bfd0bb6370b486fb0270b57e68bd249cdc72cf9d48a78",
+      "execution-manifest.json": "3a5f54899b42e59f48b4542fc3a44104073339d4ea233032756bfa3b95058c76",
+      "iteration889-farewell-open-before-wait.png": "ce52fedcbb06bf6a23e6e611ccc96fc77a74e26f07136fe85f1e984938e62d75"
+    }
+  },
+  "cleanup": {
+    "game": {
+      "status": "FAILED",
+      "hkcu_restored": true,
+      "disposable_reset_after": true,
+      "cleanup_errors": [],
+      "game_artifacts": []
+    },
+    "runtime_content": {
+      "base_content_unchanged": true,
+      "disposable_work_matches_expected_baseline": true,
+      "base_game_file_count": 68,
+      "base_dxwnd_file_count": 2612,
+      "work_game_file_count": 68,
+      "work_dxwnd_file_count": 2612,
+      "remaining_game_or_dxwnd_processes": [],
+      "interpretation": "Exact tree SHA-256 comparison against the project-local disposable baseline and explicit private DXWnd profile hash."
+    },
+    "instrumentation": "ReadProcessMemory only; no debugger/breakpoint/process memory writes. Native-byte ablation affects only throwaway emulated state, with fresh restored GREEN control.",
+    "mcp": "Existing backend retained; no terminate, rename, patch, reanalysis or save requested.",
+    "historical861": "Original launch/matcher unknowns unchanged.",
+    "unrelated_changes": "Preserved; no production files, stable charter or reference files staged."
+  },
+  "remaining_limits": [
+    "No generic claim that bracelet1019 can never be used or equipped through any other native route. The event49/event4B candidate route is closed.",
+    "No physical double/right click mapping established, because the live route stopped before item input.",
+    "No exact native destination wear slot, owner mutation, item stat effects, Server transport/consumer or persistence closed.",
+    "Only the selected decoded predicate and admitted synthetic events execute; actor/service/row boundaries remain controlled."
+  ],
+  "next": "Iteration937: change scenario to an actually eligible live owned item, preferably an existing equipped item from native-confirmed slot5; recover and integrate a verified unequip/reequip or equip transition through the Server mutation, not another classifier/request inspector. Require concrete identity/slot/owner and service approval, preserve no-action controls, no debug item injection."
+}

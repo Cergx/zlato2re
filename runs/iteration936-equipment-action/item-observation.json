@@ -1,0 +1,448 @@
+{
+  "iteration": 889,
+  "screenshot_gates": [
+    {
+      "phase": "before no-input interval",
+      "expected_screen": "Kotar farewell phrase and visible '1. Прощайте.' reply row",
+      "dialogue_open": true,
+      "region": [
+        230,
+        520,
+        700,
+        575
+      ],
+      "mean_abs_luma": 13.371992263056093,
+      "changed_gt8_fraction": 0.09945841392649904,
+      "accepted": false
+    }
+  ],
+  "snapshots": [
+    {
+      "phase": "farewell-open-before-wait",
+      "memory_sample_monotonic_s": 572037.8951554,
+      "point_client_xy": null,
+      "pid": 20564,
+      "executable_path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe",
+      "modules": {
+        "Client.dll": {
+          "name": "Client.dll",
+          "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Client.dll",
+          "base": "0x12000000",
+          "image_size": 1441792,
+          "file_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+        },
+        "Server.dll": {
+          "name": "Server.dll",
+          "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Server.dll",
+          "base": "0x14000000",
+          "image_size": 638976,
+          "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+        }
+      },
+      "owner_pointer": "0x4102e60",
+      "client_entities": [
+        {
+          "slot": 0,
+          "entity_id": 0,
+          "pointer": "0x10fe9398",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 134,
+          "flags_raw": 66,
+          "position_raw": [
+            2555,
+            713
+          ],
+          "action_dword_plus_0x24_raw": 5,
+          "name_region_cp1251": "Жрец"
+        },
+        {
+          "slot": 1,
+          "entity_id": 1,
+          "pointer": "0x10fe9e10",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 250,
+          "flags_raw": 66,
+          "position_raw": [
+            2538,
+            445
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Полковник Драгош"
+        },
+        {
+          "slot": 2,
+          "entity_id": 2,
+          "pointer": "0x10fefe88",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 135,
+          "flags_raw": 66,
+          "position_raw": [
+            3414,
+            616
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Верховный Жрец Котар"
+        },
+        {
+          "slot": 3,
+          "entity_id": 3,
+          "pointer": "0x10ff0900",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 94,
+          "flags_raw": 66,
+          "position_raw": [
+            3210,
+            778
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Стражник"
+        },
+        {
+          "slot": 4,
+          "entity_id": 4,
+          "pointer": "0x10ff1378",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 94,
+          "flags_raw": 66,
+          "position_raw": [
+            3306,
+            832
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Стражник"
+        },
+        {
+          "slot": 5,
+          "entity_id": 5,
+          "pointer": "0x10fd5300",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 264,
+          "flags_raw": 66,
+          "position_raw": [
+            3318,
+            1030
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Заведующий складом"
+        },
+        {
+          "slot": 6,
+          "entity_id": 6,
+          "pointer": "0x10fd5d78",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 134,
+          "flags_raw": 66,
+          "position_raw": [
+            1843,
+            1299
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Жрец"
+        },
+        {
+          "slot": 7,
+          "entity_id": 7,
+          "pointer": "0x10fd67f0",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 94,
+          "flags_raw": 66,
+          "position_raw": [
+            810,
+            2515
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Стражник"
+        },
+        {
+          "slot": 22,
+          "entity_id": 22,
+          "pointer": "0x10ffd7a8",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 2147483648,
+          "flags_raw": 66,
+          "position_raw": [
+            3354,
+            643
+          ],
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Вертас"
+        }
+      ],
+      "server_type2_actor_count_by_key": {
+        "0": 1,
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "22": 1
+      },
+      "server_type2_positions": {
+        "0": {
+          "slot": 0,
+          "pointer": "0x1046aa28",
+          "actor_key": 0,
+          "name_region_cp1251": "L0.P741_priest1",
+          "position_raw": [
+            2555,
+            713
+          ],
+          "flags_raw": 66
+        },
+        "1": {
+          "slot": 1,
+          "pointer": "0x106c7088",
+          "actor_key": 1,
+          "name_region_cp1251": "L1_2.P382_Weaponary_Leader",
+          "position_raw": [
+            2538,
+            445
+          ],
+          "flags_raw": 66
+        },
+        "2": {
+          "slot": 2,
+          "pointer": "0x10576810",
+          "actor_key": 2,
+          "name_region_cp1251": "L1_3.P1_Kotar",
+          "position_raw": [
+            3414,
+            616
+          ],
+          "flags_raw": 66
+        },
+        "3": {
+          "slot": 3,
+          "pointer": "0x1046d748",
+          "actor_key": 3,
+          "name_region_cp1251": "L0.P744_oficer1",
+          "position_raw": [
+            3210,
+            778
+          ],
+          "flags_raw": 66
+        },
+        "4": {
+          "slot": 4,
+          "pointer": "0x10d78950",
+          "actor_key": 4,
+          "name_region_cp1251": "L0.P744_oficer1",
+          "position_raw": [
+            3306,
+            832
+          ],
+          "flags_raw": 66
+        },
+        "5": {
+          "slot": 5,
+          "pointer": "0x10d7e008",
+          "actor_key": 5,
+          "name_region_cp1251": "L1.P618_Svet_1Zav",
+          "position_raw": [
+            3318,
+            1030
+          ],
+          "flags_raw": 66
+        },
+        "6": {
+          "slot": 6,
+          "pointer": "0x10ed0838",
+          "actor_key": 6,
+          "name_region_cp1251": "L0.P741_priest1",
+          "position_raw": [
+            1843,
+            1299
+          ],
+          "flags_raw": 66
+        },
+        "7": {
+          "slot": 7,
+          "pointer": "0x10b180f0",
+          "actor_key": 7,
+          "name_region_cp1251": "L1_2.P134_Svetlograd_Guardian",
+          "position_raw": [
+            810,
+            2515
+          ],
+          "flags_raw": 66
+        },
+        "22": {
+          "slot": 22,
+          "pointer": "0x10f359d8",
+          "actor_key": 22,
+          "name_region_cp1251": "Hero",
+          "position_raw": [
+            3354,
+            643
+          ],
+          "flags_raw": 66
+        }
+      },
+      "current_item_records": {
+        "server_identity_rows": [
+          {
+            "slot": 0,
+            "actor_key": 22
+          }
+        ],
+        "script_selected_actor_key": 22,
+        "hero_server_actor_key": 22,
+        "hero_server_actor_slot": 22,
+        "hero_server_actor_pointer": "0x10f359d8",
+        "hero_server_actor_header_raw": [
+          336127144,
+          22,
+          2147483648,
+          37,
+          39,
+          66
+        ],
+        "hero_server_actor_name_region_cp1251": "Hero",
+        "hero_server_actor_name_region_raw": "4865726f000000026ab1922db629009f64f31010a5c70410000000000000000010db1a0014db1a007ced1a00c50600005edeffffee0700003adefffff007000000000000d859f31010f8ffff79050000c5dbffff20e07e04e8fe1a0000008d0320e07e049e7b43000afc4000000000000002000000020000c0008d0300020000000200000000000000000000d82b000000000000000000004e000000000092290000000000000000e804fe1001000000030000000001d800a885f310d059f31000000000fc010000d059f3107b050000922900bb7f000000000000000300000020e00104f0070000d859f310a31141007f0000007f0000002b01000066657400f0070000000000000000000000000000",
+        "server_owner_key_from_hero_actor_plus_0x10": 39,
+        "server_item_manager_pointer": "0x416ce28",
+        "server_owner_map_pair_count": 39,
+        "server_owner_pointer": "0x10ff1df0",
+        "server_owner_slots": [
+          {
+            "slot": 0,
+            "pointer": 64
+          }
+        ],
+        "current_item_registry_probe": {
+          "label": "Server current-item object registry",
+          "manager": "0x416ce28",
+          "count": 1000,
+          "table": "0x4174d00",
+          "bitmap": "0x416cfa0",
+          "bitmap_semantics": "direct byte-array pointer",
+          "table_offset": "0x18",
+          "count_offset": "0x1c",
+          "bitmap_offset": "0x20",
+          "status": "read_ok",
+          "occupied_count": 65
+        },
+        "item_records": [
+          {
+            "owner_slot": 0,
+            "item_registry_index": 64,
+            "registry_bit_occupied": true,
+            "pointer": "0x10ff7470",
+            "global_current_item_pointer": "0x10ff7470",
+            "kind_u32_at_0x08": 18,
+            "max_stack_raw_u32_at_0x34": 100000000,
+            "item_reference_u32_at_0xA8": 812,
+            "amount_raw_u32_at_0xB0": 1000,
+            "amount_signed_i32_at_0xB0": 1000,
+            "record_read_stable": true,
+            "first_read_sha256": "cc0ff97cb5e2ad2effcaeb197d4b19ff32f55fff97ec6aa4db73f44e86877033",
+            "record_sha256": "cc0ff97cb5e2ad2effcaeb197d4b19ff32f55fff97ec6aa4db73f44e86877033",
+            "raw_0xC0": "482209141063001112000000000000c00100000000000000000000000000000001000000000000000000000000000000ffffffff00e1f50501000000010000000100000001000000010000000100000001000000801b361000000000000000000000000000000000000000008049561000000000000000000000000000000000609f0411bb9f04110ea004114da0041183a00411b0a00411e2a0041109a1041128a10411400000002c03000027000000e8030000640000000000000000000000"
+          }
+        ],
+        "client_party_slot": 0,
+        "client_party_member_id": 22,
+        "client_party_member_name": "Вертас",
+        "client_party_bit_present": true,
+        "client_party_sample_error": null,
+        "client_party_member_matches_hero": true,
+        "identity_contract": "Unique live Server type-2 actor whose inline +0x4c CP1251 name is exactly Hero (the script-selected identity table is recorded separately); actor+0x10 -> owner container via the manager's key/value map; occupied owner-container item index -> manager +0x18 current-item pointer table guarded by direct bitmap +0x20"
+      },
+      "camera_fields_9590_raw": [
+        2842,
+        259,
+        710,
+        64
+      ],
+      "viewport_95bc_raw": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "owner_selection_raw_plus_0x41c": 0,
+      "owner_action_dwords_raw_plus_0x424": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "screenshot": "runs\\iteration936-equipment-action\\iteration889-farewell-open-before-wait.png",
+      "association_contract": "Client ID and Server key are matched only by numeric equality; positions/camera are raw fields, otherwise uninterpreted",
+      "both_actor_owners": {
+        "actor_plus_0c": {
+          "key": 37,
+          "pointer": "0x10fe04e8",
+          "records": []
+        },
+        "actor_plus_10": {
+          "key": 39,
+          "pointer": "0x10ff1df0",
+          "records": [
+            {
+              "slot": 0,
+              "index": 64,
+              "kind": 18,
+              "reference": 812,
+              "amount": 1000,
+              "raw": "482209141063001112000000000000c00100000000000000000000000000000001000000000000000000000000000000ffffffff00e1f50501000000010000000100000001000000010000000100000001000000801b361000000000000000000000000000000000000000008049561000000000000000000000000000000000609f0411bb9f04110ea004114da0041183a00411b0a00411e2a0041109a1041128a10411400000002c03000027000000e8030000640000000000000000000000"
+            }
+          ]
+        }
+      },
+      "screenshot_sha256": "ce52fedcbb06bf6a23e6e611ccc96fc77a74e26f07136fe85f1e984938e62d75",
+      "screenshot_stats": {
+        "sampled_pixels": 3072,
+        "distinct_colors": 1622,
+        "black_ratio": 0.23112,
+        "content_ratio": 0.76888,
+        "max_channel": 198,
+        "mean_channel": 45.143
+      }
+    }
+  ],
+  "named_contract": "Native activation admission and owner/equipment mutation for verified Hero bracelet1019",
+  "interpretation_limit": "Read-only same-process Client/Server inventory snapshot. Owner-container slot values are numeric current-item indices and must pass the Server current-item registry bitmap at manager+0x20 before reading item fields +0x08/+0x34/+0xa8/+0xb0. Pointer values are process-local. The screenshot notification or any delta alone does not establish speaker ownership, branch causality, or persistence.",
+  "status": "FAILED",
+  "harness": {
+    "return_code": 1,
+    "stdout_log": "runs/iteration936-equipment-action/harness-stdout.log",
+    "summary": {
+      "run": "C:\\re\\zlato2re\\runs\\20261015T073929.280614Z-input-573e2c6d",
+      "status": "FAILED",
+      "result": null,
+      "error": "RuntimeError: refusing terminal reply: visible farewell content gate failed: {'phase': 'before no-input interval', 'expected_screen': \"Kotar farewell phrase and visible '1. Прощайте.' reply row\", 'dialogue_open': True, 'region': [230, 520, 700, 575], 'mean_abs_luma': 13.371992263056093, 'changed_gt8_fraction': 0.09945841392649904, 'accepted': False}"
+    },
+    "actual_disposable_reset_result": {
+      "reset": true,
+      "baseline_hashes_match": true,
+      "work_root": "runtime/disposable/work",
+      "external_writes": false
+    },
+    "harness_run_directory": "runs\\20261015T073929.280614Z-input-573e2c6d",
+    "harness_manifest_cleanup": {
+      "status": "FAILED",
+      "hkcu_restored": true,
+      "disposable_reset_after": true,
+      "cleanup_errors": [],
+      "game_artifacts": []
+    }
+  },
+  "postrun_runtime_integrity": {
+    "base_content_unchanged": true,
+    "disposable_work_matches_expected_baseline": true,
+    "base_game_file_count": 68,
+    "base_dxwnd_file_count": 2612,
+    "work_game_file_count": 68,
+    "work_dxwnd_file_count": 2612,
+    "remaining_game_or_dxwnd_processes": [],
+    "interpretation": "Exact tree SHA-256 comparison against the project-local disposable baseline and explicit private DXWnd profile hash."
+  },
+  "cleanup_or_reset_validation_failed": {
+    "reset_result_ok": true,
+    "harness_cleanup_ok": false,
+    "integrity_ok": true
+  }
+}
